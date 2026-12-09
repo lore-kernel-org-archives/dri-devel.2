@@ -2,60 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A519606A697
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D865606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nWQZ0IqD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k2jPahfx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOr1MWxe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9256F10E11B;
-	Wed,  9 Dec 2026 08:14:22 +0000 (UTC)
-X-Greylist: delayed 628 seconds by postgrey-1.36 at gabe;
- Wed, 09 Dec 2026 08:14:16 UTC
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4D94110E11B
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:14:16 +0000 (UTC)
-Date: Wed, 9 Dec 2026 09:03:43 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
- s=2020; t=1796803425;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=xHS55SAR2hGVkdXjFAmdUswxkQCCdmKS1bGNeDj8byQ=;
- b=nWQZ0IqDXuxyv4Uau/nE4TNM8URqyl0RSljiIGkY0hAQZ8qJtjXVtirfT+e3DzpFAgbMxE
- nyFZaXzhh4+ZEPecQqIhvmtUBmAXXeeHPodKV3w0jNRnBHa0pIC6EkthdSuwV+9Ok/2c43
- zE8Egih1SSddgBkLrc17XXZPcvViVmvixUZcViL6umKuhyOrKvNsOxVmMhica3w+q9TkwT
- fVRiPwSYiZ6MrE7ynNVfVyWNw+1l+yrwkg+uaZUEvW9ibJu2YCd50FTrJOKEFCfh/tcZhz
- g9rBMAKZ+fdJ4EOniQr7KLY3uzSCD5l1/YobnB/1zwejpIIbBuhQAs0nyHPXaw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
- s=2020e; t=1796803425;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=xHS55SAR2hGVkdXjFAmdUswxkQCCdmKS1bGNeDj8byQ=;
- b=k2jPahfxnml3feWrbKliz8/4ma1kf4tfvanZTvrhIxbpKLlr5V+bEZnzJJByTC/aPTdJR8
- 7uvCS66wMtRnx1Bg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Liu Ying <victor.liu@nxp.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Dmitry Baryshkov <lumag@kernel.org>,
- dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] drm/imx/dc: use raw spinlock for interrupt regmap
-Message-ID: <20261209080343.7BM-0n1P@linutronix.de>
-References: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7581810E3C2;
+	Wed,  9 Dec 2026 08:26:01 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C2FA410E1F0
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:25:55 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6098D44F41;
+ Wed,  9 Dec 2026 08:25:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744A81F0092B;
+ Wed,  9 Dec 2026 08:25:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796804755;
+ bh=lH9HIrf/YNMNJYzejuoPEmfVX8WeYn8/Yid2JODteoc=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=EOr1MWxeikmEkg6OaVOaR9SCF4+SN4dxJ1/gPaUFTx9OiEC0N+qqH+nlGjSQ/QkzL
+ l4SrBKnfy5Zp5D7DpO4rf2rZWmahiIK/5fJDS/9Z5nl/iCQNBV8AKjqbIAUhUqNc4A
+ Z3tWPkoJze4INpP8wNTL4KkGqRkgppZh2UogjGRM7o06681mpIL2WVBICIzfebzloO
+ z+9IuK+MvV31JQEF+pp/SjQ04PFTtO52ZhYEJUdP2QGYrqBSDisb8cT61AP4SrQUTv
+ dbs15bF8gstqrZ7FD2ZR/feFtURlbgB0X3gLaG9Ma9OCECANSXEmvVT905jZQfmjvE
+ wjyNXwsbVd/LQ==
+Date: Wed, 9 Dec 2026 09:25:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Alessandro Zini <alessandro.zini@siemens.com>
+Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, maarten.lankhorst@linux.intel.com, 
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+ thierry.reding@gmail.com, sam@ravnborg.org, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, Wang Yang <yang.wang-wy@siemens.com>
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add Goworld
+Message-ID: <20261209-pastel-lorikeet-of-tenacity-2fc3ce@quoll>
+References: <20261207150206.561354-1-alessandro.zini@siemens.com>
+ <20261207150206.561354-2-alessandro.zini@siemens.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261207150206.561354-2-alessandro.zini@siemens.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,30 +55,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-09 10:50:46 [+0800], ShanShanZhang wrote:
-> dc_ic_irq_handler() is installed as a chained interrupt handler with
-> irq_set_chained_handler_and_data(). Chained handlers run in hardirq
-> context. It reads interrupt status and enable registers through a
-> fast_io regmap.
+On Mon, Dec 07, 2026 at 04:02:04PM +0100, Alessandro Zini wrote:
+> Add the vendor prefix for Shantou Goworld Display Technology Co., Ltd.,
+> the manufacturer of the TFM19048B LVDS panel.
 > 
-> Regmap implements fast_io with spinlock_t by default. On PREEMPT_RT,
-> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
-> context.
-> 
-> Set .use_raw_spinlock so regmap uses a raw spinlock. The protected
-> accesses are MMIO register reads and are atomic-safe. Behavior is
-> unchanged without PREEMPT_RT.
-> 
-> Fixes: 37571feb6c08 ("drm/imx: Add i.MX8qxp Display Controller interrupt controller")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Sebastian
+Best regards,
+Krzysztof
+
