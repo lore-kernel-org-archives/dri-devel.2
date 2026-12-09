@@ -2,79 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAF4606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD9B606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=URnVLMd2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ltqb3U3T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 157CF10E649;
-	Wed,  9 Dec 2026 21:08:18 +0000 (UTC)
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com
- [209.85.160.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E565910EA53
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 21:08:11 +0000 (UTC)
-Received: by mail-oa1-f43.google.com with SMTP id
- 586e51a60fabf-4adf4431ca0so369975fac.2
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 13:08:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796850491; x=1797455291; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=sDkgoxDISV40S0vWuFwNdkbCBHOj19Tvx8BmXNnuKHQ=;
- b=URnVLMd2q4SQ5kzPZMNw7dgPxoAlJvxkcOcCuu2dvE9PHtu+iTe20GE7kbt8QwGvKi
- mbmnaH6yDNhFjCASKBZ/9sPHENZmnujVnswzRg0JPxPtcRguwwqsiUNpkh+t3Naa8QF6
- UubwYJ01ZmrHMAqOr/8JSpTVTQg6D5Eccd2Kqac/VRILafV72lfu3WjGlQolIxLQ3Xma
- TqyPmTVTkECRbzFRLx6jxFg6vOppDQypK0+XV/pw1oqJfjuQx1tgspWhnRf6cbeJup5T
- Hm9ctKpPDdCHGZRjftwn1SlQJ6AqYr4Q3cToddyVtsS/8U+4cU80pM28LlpYgHG8zmgR
- EjFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796850491; x=1797455291;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=sDkgoxDISV40S0vWuFwNdkbCBHOj19Tvx8BmXNnuKHQ=;
- b=npgYvXvJNzAgFzD+GEgplLENBj8YtwaeDn7D0zz5OftvHJ2FNoRgJfzixFIAAuTB84
- FtoDmqhE02FTkxsjYh6DtBKRMXFsprvx6H86LUkonmfKmHrI8oAU8B6eYtVSJ8fP7oMn
- l4HUw9KTsmp64ou3v06ZqmSkW7K6Tr0OiVQPK74Ho0vRZ5Vm8/OsqoBylTK2sd28Jxop
- lN4F7chg+5feX6QGoiJiesf/7b2AuuY01htl63xM3SkVRz/SrjsUIUkqDOXDP807nFSD
- PyQOWmC9X9Awfhyjd7z+eBl9G50BgzJ4iACjmoD7dBM8lwocftTDR2iMzAmf8NdMqxdD
- TIIA==
-X-Gm-Message-State: AB4q+uHA4z4RU5g9/ckXS7Lqjd70mLy4egCAnbQzxwYjkpFiGdMbkpZy
- EnP5Zf2S/I1jaFNMtjV/0C2trhNuzc0UYVawrZKlbkpv5YxHoK54r84H
-X-Gm-Gg: AZFdTZd99qRmP6PS8V58f5bGvM6aiT9OXwv3dFaZTw+O7cvN+vs//Hvu4n3Obz/mJM7
- tEq0hDe0qm/vS1qBoNtx9JSrk1/BpvObGGTwdB1xiu8KUQbXfMws9TCVG5eK72vorfWrR7lgxuf
- hdlFS8R0HFSpkoy6xuwJ7K1IpqV7SceulkCPb6iQNqFgnHjT+O5odpY6EADi+4yMJGU8cXQNj/6
- wWhpxyWmQjifvOchr/aP66ayWOWGD9cEalazkZGT3BKDnqPPb6HJCKBzqjbQwR36keHaV43M4Mm
- QCK1L64IihL2QAODTHqZxbz02fPIR1Aprqc51eN372dNR0Q+JLHgN3Uru73tdMxBiZ8kQlIV2J6
- 3tw/5ioRlbAuW1ffKk4jD/TtMD5a6l1FnTdGDYZpf6U3e4X0N0dbZqN3t9jG8Ej0tolXmNHjWoT
- lcl14SYopuEko2euOAlYX1L/ayScwXo+Twv7jWZP69WyOP7oaD/hvuoMbgbnlpr/VE8HNeeEQzt
- MsDB+BAaV4x4ZZN7G3TXIakvVfdurAXp6REmBq3Wu5+g4XT0jtUeEuIU5jLGi88zdSvnXi6OSFk
- PNWjbFhlHIlbvnxkhbEpEzb9G0EKQwCw7epzU1e58sQ5ezqKoSGmNd7Z7pCkK8p6VtO0snWXi7k
- 5DskPCjab9Q==
-X-Received: by 2002:a05:6870:e311:b0:4bf:1877:9efc with SMTP id
- 586e51a60fabf-4f514c70718mr3028320fac.41.1796850491125; 
- Wed, 09 Dec 2026 13:08:11 -0800 (PST)
-Received: from localhost.localdomain ([72.12.197.23])
- by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4f4c1038851sm2753550fac.12.2026.12.09.13.08.09
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 09 Dec 2026 13:08:10 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: louis.chauvet@bootlin.com
-Cc: dri-devel@lists.freedesktop.org, oaroraetimis@gmail.com,
- hamohammed.sa@gmail.com, simona@ffwll.ch, melissa.srw@gmail.com,
- corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- tipreaditya@gmail.com
-Subject: Re: [PATCH v2] drm/vkms: Keep composition enabled for concurrent users
-Date: Wed,  9 Dec 2026 16:07:38 -0500
-Message-ID: <20261209210738.57957-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261129210542.53757-1-tipreaditya@gmail.com>
-References: <20261129210542.53757-1-tipreaditya@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B85CC10EBD7;
+	Wed,  9 Dec 2026 21:11:03 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0FB7F10EBD7
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 21:10:57 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 39CAE61503;
+ Wed,  9 Dec 2026 21:10:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B003F1F00A04;
+ Wed,  9 Dec 2026 21:10:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796850655;
+ bh=1CiWmCrWrNMoqUtnnl+TrHiRVRESXlmhjGvI1bwq5pg=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=Ltqb3U3TRL+rnVzWh7MFdXCbb8uIeAABuGh0RcL8HFFwycOAlCtRFCD4Nd+1P73RK
+ QM3Ju2BXxbm0WK3wY6BEknH+afV6hhrnEjauQk++xARnOBktNkTIKQd0RRX/SQkzhY
+ bH8bY3/QJ2lPft8pb4gdlk890gvMmInK2a70PhaMByKnZ3EUP5uSaKydzzsm1q9KaP
+ g+sBUsRMxn/BJlZkujMCUVTdQgKYTl27h5/hd26/vwfrcSWs3BGBkdygeiLgdV+o0b
+ SFhpfeTD7rMsHNe3SDWkr+0PhSA3zeke/fVhsONBOScm9HhDwne+id+KhixxfHCKpJ
+ vd4WnQdiena8A==
+Date: Wed, 9 Dec 2026 15:10:53 -0600
+From: Rob Herring <robh@kernel.org>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Cc: Oded Gabbay <ogabbay@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 15/19] accel: ethosu: Validate resize operations
+Message-ID: <20261209211053.GA677964-robh@kernel.org>
+References: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
+ <20261120-ethosu-fixes-v5-15-52d459acdb84@kernel.org>
+ <CAPsqS2TKu+m+0tzJmA-z_3oLsVMJeGZzy_=-fNLzW3YJrGe_xg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPsqS2TKu+m+0tzJmA-z_3oLsVMJeGZzy_=-fNLzW3YJrGe_xg@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,19 +55,104 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Sat, Nov 28, 2026 at 01:32:10PM +0100, Tomeu Vizoso wrote:
+> Hi Rob,
+> 
+> On Fri, Nov 20, 2026 at 3:58 PM Rob Herring (Arm) <robh@kernel.org> wrote:
+> >
+> > Resize input coordinates are controlled by the scale, offset, and step
+> > registers. Require those values to be explicitly programmed and validate
+> > their scale and step relationships before calculating feature-map bounds.
+> >
+> > KERNEL_WIDTH_M1 and KERNEL_HEIGHT_M1 specify the input dimensions for
+> > resize, not a convolution footprint to add to each sampling coordinate.
+> > Compute the final sampling position using the signed resize offset,
+> > check it against the input dimensions, and include the upper sample
+> > only for interpolation modes that use it.
+> >
+> > Pass zero-based maximum coordinates to feature-map validation, as for
+> > other operations. Keep the block-step relationship based on the stored
+> > M1 block dimensions, as required by the hardware.
+> >
+> > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+> > ---
+> > v5:
+> >  - Use signed resize offsets and the programmed input dimensions.
+> >  - Account for interpolation mode when including an upper sample.
+> >  - Avoid adding input dimensions to the sampling footprint or converting
+> >    the maximum coordinate to an element count.
+> >  - Do not validate an accumulator input for resize as the accumulator is
+> >    never used for resize.
+> >
+> > v3:
+> >  - Fix width and height calculations to account for kernel size reported
+> >    by sashiko
+> >
+> > v2:
+> >  - new patch
+> > ---
+> >  drivers/accel/ethosu/ethosu_device.h |   8 ++
+> >  drivers/accel/ethosu/ethosu_gem.c    | 161 ++++++++++++++++++++++++++++++++++-
+> >  2 files changed, 168 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
+> > index 368daac25acc..6aa7f035f32c 100644
+> > --- a/drivers/accel/ethosu/ethosu_device.h
+> > +++ b/drivers/accel/ethosu/ethosu_device.h
+> ...
+> > +
+> > +static int calc_sizes_resize(struct drm_device *ddev,
+> > +                            struct ethosu_validated_cmdstream_info *info,
+> > +                            struct cmd_state *st, u16 mode)
+> > +{
+> > +       struct ethosu_device *edev = to_ethosu_device(ddev);
+> > +       u32 ifm_width, ifm_height;
+> > +       u64 len;
+> > +       int ret;
+> > +
+> > +       if (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_WIDTH_M1) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_HEIGHT_M1) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_SCALE_N_M1) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_SCALE_N_M1) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_OFFSET) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_OFFSET) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X) ||
+> > +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y))
+> > +               return -EINVAL;
+> > +
+> > +       ret = resize_axis_size(st, 0, st->ofm.width, st->ofm_blk_width,
+> > +                              st->ifm.width, mode, &ifm_width);
+> > +       if (ret)
+> > +               return ret;
+> > +       ret = resize_axis_size(st, 1, st->ofm.height[2], st->ofm_blk_height,
+> > +                              st->ifm.height[2], mode, &ifm_height);
+> > +       if (ret)
+> > +               return ret;
+> > +
+> > +       ret = feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
+> > +                              ifm_width, ifm_height, st->ifm.depth, false, &len);
+> 
+> If I'm not mistaken, st->ifm.depth contains IFM_DEPTH_M1, but the
+> pseudocode in the U85 TRM at 3.10.11 shows the hardware using the
+> depth in OFM_DEPTH_M1 instead. Can you please check?
+> 
+> The same problem seems to happen for depthwise (3.10.3) and for
+> pooling other than
+> reduce_sum (3.10.10).
 
-Just following up on v2. Are there any remaining concerns with the
-composer reference-counting approach?
+Yes. In fact, we should only require IFM_DEPTH_M1 set for conv and 
+pooling reduce_sum.
 
-The IGT CRC/writeback regression test passes with this patch applied.
+Given it worked, that also probably means mesa is needlessly setting it 
+in some cases...
 
-Thanks,
-Aditya
+Rob
