@@ -2,46 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD73606A32F
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0462D606A33F
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tjrjsl58
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2481D112402;
-	Wed,  9 Dec 2026 16:03:03 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 71D791123E4
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:02:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 88CE661D3A;
- Wed,  9 Dec 2026 16:02:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13B911F0092B;
- Wed,  9 Dec 2026 16:02:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796832175;
- bh=gUBsXh5/diX8qIAPbcaidWMNaXqdwmt0QTFZYBCF45o=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Tjrjsl58NT+g5D96Fvci0Sje3rLU3c5exVXCtV+q7nh5KghSYE9/yXfwJTsh8UJk+
- 3ZRAjMiGb2q+m2Jg1xLso/mmkbK7tvhEmmxgivUFqW8AV/VQPdfzEf8K3PTeXu6Z6i
- /tLfNMpua8+m6AW9m5gnSMUzwnKslwmY8+I4JW5+J48Peq+0kQCXQCUeHLaF+XJy/7
- M7Vv6iGsbd5xHLWaMV7GDR/mcVuzeSoJPqaR9wMZIIZQakhKMRnlewx41FBmhcfN+p
- sFCDbDrGeE0ul6FZ8kd0dIiVQ8cSI7zFXdcENDXPK37sfvoVC8Qd/ceTXxrVPzBGvw
- SfGdKD/ippzQw==
-Message-ID: <sashiko-outbox-259124@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: display: panel: Add Renesas
- R63350-based panels
-To: "Devon Openheim" <devopenm@proton.me>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
-References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
- <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C42E1123EB;
+	Wed,  9 Dec 2026 16:04:57 +0000 (UTC)
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 369381123EB
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:04:51 +0000 (UTC)
+Received: from localhost (localhost.localdomain [127.0.0.1])
+ by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A783B40E0268; 
+ Wed,  9 Dec 2026 16:04:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+ by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+ with ESMTP id b48BPOLk8cvc; Wed,  9 Dec 2026 16:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+ t=1796832285; bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=ADYdLREEDY/wEEdNY5xloPsVyjY4yczRUvl1FAsHPFTH0rLrImzNNhXx1N2gRY33p
+ W8rOXJK6k9bPF9xRviPEoF+YGB31jWOIfnL9ftWLMo4P7PCLgoczrbugQF+7qc53Og
+ Cmk7PA/bpAk2ek6TGYElQtLNATa5a+nvQWRXnaTY1D08Aqq6yQxCFNw8SyoUUPOFcl
+ wEkjtAcwD4WyZixd80P7Vz1V1eIaQFxN1z56XXS5sCAn0Ruaa7NyD6rpX2Yti7gebi
+ g20Lf8+Wh2V20g4QlPGV7fBp0CVg2mFazPt1PMKIIjTJycSR74EUH1TYBOFwB2vJGZ
+ h6mbiE+DpduDwE8SZgF9klnuEMIHaRdXPeU1GFMQKfQg8Y1LHqfGOa7TCwzNfAO9Nu
+ UJw1ss39eLesIkt0nSA91gUY9zLZa7yUjU5W9EJ8oYPVJZYkQdBNsB40iAqZJaSuk4
+ yFNgyfAUFSzSrao659Y1ovQQ2ij7DHlCf31/qKRG2mClS4pfx6365kFpzurlCrel5O
+ qXEat6HxelZJgdViCI8OvQOluaHOTDm8Z8L/UyNbxMtSmbp8Os+PS9xVt+3zoVZRze
+ zGADi9bC3Y50CA15/+Su8BdjmOWs3Q9+ts2te5R+3DW7w9AROZcIT1pae5F5gcjqmL
+ mZsAHOgOLNwMKG/q/JkR8+Zg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest
+ SHA256) (No client certificate requested)
+ by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6A0B640E0244;
+ Wed,  9 Dec 2026 16:04:02 +0000 (UTC)
+Date: Wed, 9 Dec 2026 08:03:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org,
+ linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:02:54 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5a1p7qud3z.fsf@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,51 +92,28 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: display: panel: unused panel_in label in
-  renesas,r63350.yaml
---
+On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+> final shared mapping contains zeros.
 
-commit baa7586816204a7f5fa9dc4d349464d230598a6e
-Author: Devon Openheim <devopenm@proton.me>
+Sounds to me like something you decided. And you're changing the behavior of
+an interface which might not need to zero the memory. Instead of adding the
+*choice* for callers of that interface to make and not touch existing users.
 
-dt-bindings: display: panel: Add Renesas R63350-based panels
+Or better yet do explicit clearing calls where it is absolutely needed.
 
-This commit adds a Device Tree binding schema for Renesas R63350 MIPI-DSI
-panels and adds a corresponding MAINTAINERS entry.
+So no, not what you're doing now.
 
-> diff --git a/Documentation/devicetree/bindings/display/panel/renesas,r633=
-50.yaml b/Documentation/devicetree/bindings/display/panel/renesas,r63350.ya=
-ml
-> new file mode 100644
-> index 0000000000000..aedcf362090f2
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
+-- 
+Regards/Gruss,
+    Boris.
 
-[ ... ]
-
-> +            port {
-> +                panel_in: endpoint {
-> +                    remote-endpoint =3D <&mdss_dsi0_out>;
-> +                };
-> +            };
-
-[Severity: Low]
-Can the panel_in label be dropped from this example?  Nothing in the
-example references &panel_in, so scripts/dtc/dt-check-style --mode=3Dstrict
-flags it as an unused label, which new bindings are expected to pass
-without warnings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-renesas-r6=
-3350-panel-v1-0-7b15fc57c50d@proton.me?part=3D1
+https://people.kernel.org/tglx/notes-about-netiquette
