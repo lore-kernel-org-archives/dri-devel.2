@@ -2,52 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E05606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:29:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9C9606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=OrVfjs5Y
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EFCCD10E87C;
-	Wed,  9 Dec 2026 21:29:31 +0000 (UTC)
-Received: from mailout-l3b-97.contactoffice.com
- (mailout-l3b-97.contactoffice.com [212.3.242.97])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 00F7810EC94
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 21:29:24 +0000 (UTC)
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
- by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 8875A6B14;
- Wed,  9 Dec 2026 22:29:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796851760; 
- s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com; 
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
- bh=j6yz4h4XyhD75q8bnHg1FX0C/MbNW+tCGr8kzO57CVE=;
- b=OrVfjs5Y4xGMzCbl/IMgm8vzHcpxuhazCX8T3J4iaTlnY34YcexHPcwttodgB89B
- ph7YWiZyRZHomf8lhjfNDDFNe/Tntm8Rw+WlB2IRUf2yva9TYP/SPyQFsh6hamt4r9D
- iduaThWxIccpKi4HY09v6fskEg/3+hunB0T4BX3Mqz60wdoilv7y08AzcC6rhEu2oTq
- 4rVozSagHhaYgiHdJlxlBgvT5CoqtIX0o7kouK/IyJaeTNgBzpdsRW7KkZmSkNhY8EM
- wfQpNfA+oUe7zs8rbdS5fu3uAT+/fB9O7+oPfuLFm3Ff3eI4QXkqtBJmuJ2q6UZljF0
- WGey7BOThw==
-Received: by smtp.mailfence.com with ESMTPSA ;
- Wed, 9 Dec 2026 22:29:18 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: Maarten Lankhorst <dev@lankhorst.se>
-Cc: Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
- cgroups@vger.kernel.org
-Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by
- another task be charged to?
-Date: Wed, 9 Dec 2026 22:29:20 +0100 (CET)
-Message-ID: <20261209212725.81184-1-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
-References: <20261209034500.665907-1-brianwitte@mailfence.com>
- <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B729C10ECA2;
+	Wed,  9 Dec 2026 21:31:36 +0000 (UTC)
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4403510ECA2
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 21:31:30 +0000 (UTC)
+Received: from smtp1.mailbox.org (smtp1.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jl8Cz0gMBzKmk7;
+ Wed, 09 Dec 2026 22:31:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; t=1796851887;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
+ b=kGBZ3uBxMRjlluvlUIG7KgGQ1P/B277mMA/L/c6iw9WX7csiiQShkcHNg+JwY4Q9pHQhcr
+ 0cAem4ybIcVxFn5DDloHJVOufUI+yPq7+hItdwgL1qRzQz3N/hIDKzU/gfyhjjlSaca5RZ
+ /Jg6Ypkz6S7EVgbAvpAz8Ld6QjAesn51TSTqxWcdQ1vsYfEEaqos52Y87Ip0lQJkeidyJK
+ MV4M911ojE+Rs8gB6pd1SDoDQ9G1uckfm6iBMiPPZ/rvs6ujDc19aS7/utqTZpVsXDCrMY
+ H09SP4jUU3SKPrQmpftB/Zg4DIUMogl0wEWM5hibGWf9mDBxqhEzpPtFb5Xqzw==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CO-INDEX: adOIzRZcNNvN0EHURl+Jd/GRHWkAhGH9Qjel0VBDMpY=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 22:31:21 +0100
+Message-Id: <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
+Cc: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
+ <linux-pwm@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, "Boris Brezillon"
+ <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+From: "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Daniel Almeida" <daniel.almeida@collabora.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Michal
+ Wilczynski" <m.wilczynski@samsung.com>, "Drew Fustini"
+ <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+X-MBO-RS-ID: 7e2778fc09fc7b3429c
+X-MBO-RS-META: 4hbewites4sgoqop1kckpp4rxz4zfqop
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,78 +77,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maarten,
+On Wed Dec 9, 2026 at 7:58 PM CET, Daniel Almeida wrote:
+> Based on a patch by Maurice Hieronymus.
 
-On 12/9/26 17:40, Maarten Lankhorst wrote:
-> Failing would mean glitching. Charging it only to the compositor would mean that process can go over limit.
+Sorry, your question on v6 got lost in my inbox. I'm happy with the
+Co-developed-by, so feel free to restore it:
 
-Thanks, the compositor case is a good one. Here's how I currently see
-it, but I may well be missing something.
+Co-developed-by: Maurice Hieronymus <mhi@mailbox.org>
+Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 
-Charging the compositor is roughly what happens today:
+If it goes in as is, the "Based on a patch by" line is fine with me too.
+Thanks for carrying this forward.
 
-  client allocates     -> charged to client
-  evicted to GTT       -> charge dropped
-  compositor moves it  -> charged to compositor  (client escapes max)
-
-With the charge kept on the creator, a limit hit would be the last
-step rather than the first:
-
-  creator at dmem.max
-    -> evict the creator's other buffers
-    -> else try the next placement (GTT)
-    -> else fail
-
-So a compositor texturing from the buffer should keep working, from
-GTT (one run: 532 -> 40.5 GB/s, no failed submissions).
-
-What I think can still fail:
-
-  scanout pin, dGPU      -> VRAM only, no GTT fallback
-  creator has nothing    -> nothing to evict
-  left to evict
-                         => atomic commit fails = your glitch
-
-amdgpu, nouveau and xe (DGFX) seem to pin scanout to VRAM only. That's
-from reading the code; I'm writing a test for it.
-
-One idea for that case only:
-
-  - driver sets a flag in ttm_operation_ctx on scanout pins
-  - pinner outside the creator's cgroup, eviction didn't help
-      -> charge the creator past dmem.max instead of failing
-  - overage <= what others have pinned, visible in dmem.current
-  - creator's next allocation evicts its own buffers first
-
-CS and driver workers would stay held to the limit, since otherwise
-a client could escape dmem.max through the compositor.
-
-> Maybe double charging shared buffers would solve this, so that all clients would have their own counters?
-> I don't think this would be a great solution either.
-
-I agree it wouldn't be a great fit either:
-
-  - counters are hierarchical -> a common parent counts it twice
-  - a TTM resource has one pool -> whose min/max applies?
-  - the move-back question remains
-
-To sum up, what I'd currently propose:
-
-  1. always charge the buffer's creator
-  2. enforce the creator's dmem.max, evicting and falling back first
-  3. for scanout pins on behalf of others, either
-       a) fail, and add an exception later, or
-       b) the ttm_operation_ctx flag above
-
-Does that seem reasonable, and would you start with 3a or 3b? I'm
-happy to wait for other opinions before posting anything.
-
-Thanks,
-Brian
+Best,
+Maurice
