@@ -2,91 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E588606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964E0606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=izTkaafA
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GBPcbd0r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B8BB10FFE2;
-	Wed,  9 Dec 2026 08:27:05 +0000 (UTC)
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com
- [209.85.218.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 068FA10FFE2
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:26:58 +0000 (UTC)
-Received: by mail-ej1-f51.google.com with SMTP id
- a640c23a62f3a-c5588e01920so192823066b.0
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 00:26:58 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DC7FC10FFFC;
+	Wed,  9 Dec 2026 08:28:38 +0000 (UTC)
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
+ [209.85.221.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 37E1A11203E
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:28:33 +0000 (UTC)
+Received: by mail-wr1-f44.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58c9aso273706f8f.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 00:28:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=fairphone.com; s=fair; t=1796804817; x=1797409617; darn=lists.freedesktop.org;
- h=in-reply-to:references:subject:cc:to:from:message-id:date
- :content-type:content-transfer-encoding:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=7x0l2YudK5pRyKvXHLX/IZs2O55ff/PcWaDt+d/z8Dc=;
- b=izTkaafA75mDyst+ve512MwYcfZ3hJofqEN3Dy0cfAUcg5nRBkB4YIQz+Dl5WqsKzk
- GJim9aPdgRdlop+4zNGFkdHenbaCRb0cv25jhtpmi/UVaGyDgrcQnaZPNDtUgBIaOowS
- JNcNUgHFNCez6Va45thiQh974SNNip6puSe8aXuK+J7AQlJRMMhvyLcJ1ySY6XoYyvna
- e1lVAi07b/xx9oy5xNvkxg9bMhOiLT6I5KZxfIE+gzqzDwuBFpfHQwbJLqMkgXXBB3NK
- Bj6zEHYBjeTgS8WbmtNLW+1OaDtPsqAObq3OO1S+ErmAUNBOCEtnGrLY48kaGln3Y7e1
- eXWQ==
+ d=linaro.org; s=google; t=1796804912; x=1797409712; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
+ b=GBPcbd0rHUURt4G+kTU6lb9JRdwqi2b+/oXw1MxfMPDwFIoBrHSyNyyzcLqd/P4ZlV
+ zFhdKgk4Znc/Dbhig/SiCnWWqnkTd80S+N9o6X/CaG1Dh7dH2bVuJXa6zKhTl4bNJ/3R
+ wbp8Zk+wNivxzDc+CS5myMIizp8ibeZVRNK7xfGE1/+go4MuhSYtXtOqhPpUUSZW/vLE
+ co1xrBPhJYmRSbSBWQooq7uJrejaXT5jfHh8oY0hhxmqWeS9ieJR9e1AltGsIpaI92LH
+ 0J0PSTBnc1BJ4ionZTYWRKAGCsXSQVz1KmzcNld5+4ikhPxR+b6Hz6+C6gMf6FzPk0KK
+ xWjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796804817; x=1797409617;
- h=in-reply-to:references:subject:cc:to:from:message-id:date
- :content-type:content-transfer-encoding:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1796804912; x=1797409712;
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=7x0l2YudK5pRyKvXHLX/IZs2O55ff/PcWaDt+d/z8Dc=;
- b=yC3T52Px+9WuootvUOsuOyYJ5BM3pGO8TtyT5tnokoMuTilbWMI5dBrSuLHFCa1QXf
- jBo7JWq6lGDco6XxdWWPmJmfXdwT4k/Hh0IIgAwK+JodoSq0OCCv2Mp351WBgFBSP/2Q
- P5GQ1f7u/qZNYFguo3sykj6WhMWNa679GFtozvJMStxG9RpetnrjoSdLz0pVg384fgr/
- TRkGJjHCE74crmYv38uarhagFVNSi/jsmKtbORksv1S9ScbcnPZKlji7VKUnAiz4p2lQ
- gaOXu01VM9Rje0HM0jjSRfdughCTCyLpNmhhZH91qPWaLsFZ45PAU7dRL21RB4Ljrfhr
- pCzQ==
+ bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
+ b=NGADNsu5eP5sE0t3gSiG8BBkCOKKrTohneamgTE+VKlFJh1x4uoSXLGYp0EGOmN0MQ
+ hDatsCpLrx2PiALRvw8aSVuirTE1Oi8kAv9Dl58iqgihzT3tq/9M2qedB2RT3CH4ggRv
+ PC6HmMEpK/EIeSQEW86Qbes0H1Z7OtPiVSkEow9CmOE/HH7DAZyngRgEY6RkbHBilXbl
+ hgvw9403KzBPtfhdn3NFjeTuQ9MO9wOSEYzzhFpdAjucrJ/HFbXeOF9bCXFNc2EvMMtV
+ WfPUxYpoYFHk9AFO+LrM6zD568Iy9wwh6UyUN98hIVPyr1mGFOdm88uLWeC7ZKnnuhAO
+ tbew==
 X-Forwarded-Encrypted: i=1;
- AL+hErFSSY7ddSQry60dr1IL5J6Thd1M3crir0TE/zXqrWLcYRFC2WyBhRdRR2EyZ0Gj0bkUkBg2i51uuh8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHYhso0dAHdM5w8kHyzQDTs3Rfc2xjVaCK1j+vGvir0f6rZZ1RT
- Cvotvjl8qxpCH5OctBpacjbnu6f4GSZabeCkpbd4V48nRFxbXgFoUTb8Dh43u0diePA=
-X-Gm-Gg: AZFdTZfH8ojl9uJ01NSOt4qJLRs4+8CXFmK/zKkxcLZhdUPm3hKk8vN9Xvl+2Suvrnw
- mV8ru3pIm3M1fwhCUFoFF1WUQc4URUxr9oGAHKYl+pBQfsvA5Uf0Oqmt/yl5for8MBSjKaY7tSK
- S+k3tvq4tdANXalIhioOYSUsddlwbQCrOG3uCMKVGT8/vR8wHkQzYDk+LSuFT4DAA0DW5eKqGyO
- F1hzpxF6nMFKdSz2Gg6sPyfLdEGdKKI8E0dTTLrk31MsFFAvRo+uvMt2y/nkFH3KE1QGqlRkFrP
- VrvXHedG+OSmrTUdtvLT14sjFGJ3P5HrY0TaXoiRLMYPwh33fzmNn3AhwQjwVKW2BStgN7zgeI7
- 6fnVXgt/YwTtiwmIV2G4HvCueAvnt2bbVFe4BxhcHfsdtHYlVyUkdU/fBS4nmVhh1C56iN7ijG1
- ylitgJiDSbXXFx3/wErIcRCWFbzJU5WU64x7Mv9gL0CiTRkyjMnRzGC8P7Eyynx6TH7cikLB3ZQ
- C01c8d4USlBN1l25i6lAekGir8zAd/dLSIJRmvc98oHDKpMAKvqQQhiuN25k8MVosd18gOD+yu3
- GWKpkjNwHoAolsPZrz91QpH3ZM+auX7yogstQMFhd+t4umt6pF2SrCiflDhaNzZxLqg/BqBAMw=
- =
-X-Received: by 2002:a17:906:d54f:b0:c55:88ad:b4 with SMTP id
- a640c23a62f3a-c5595995b34mr163739866b.1.1796804817422; 
- Wed, 09 Dec 2026 00:26:57 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl.
- [144.178.202.138]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5597bf7c19sm59087566b.34.2026.12.09.00.26.56
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 00:26:57 -0800 (PST)
+ AL+hErGSl9YfVa26by+rdp5nrftSrKIjKNSzHrZzD+PVp68LN4tsRWEc7E9CmR2x/85kbZaxpenPEDE0zIE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/81pwX+PqjyLixKyrqfdXBXn6OIpwLIDOGyB380R6frPQJWkHu
+ fV24q2zIHeWsiMdb39o+88T+J+MpftArcAXMG+SgeIL5ZPGXIqPq/VWy0cV1A7pc/zU=
+X-Gm-Gg: AZFdTZdROECyd8ZUoEsJwzBoY2bsItMIh3rnCn1NEqodt5MLb3HqWuUxCaOuJl26eit
+ by8FKQsGrXQyszC3+DXEHTAdBoUmv/WRJ+d4rNUvfsMWtP4uUu33AlW2oD6rQXxM33jqlvlqoG2
+ x4ZRFCvhKw5C4l25CiItIu99qPxc66uQ0Y2pcyFSkd9FZw2x3fK9YYC8gPAWlAMtFwiULBSHDC2
+ znkrHW2SK2ivUJ+P6+3laJaHU0Lhus1MPC/7JDOgXrtlBNOgvupyhNbebrliwfD7kDIaaAnhLmJ
+ vwXJ6YZlqVpLfVourKLeihQPPjA5yVSp4WJ51Rl0PkaYRSQGgkg2tcRiBDvni6HJrVqoHoZMURo
+ Ct7CSCOOB4rj27DhsvBa8to2U82pFieDwffLz4KHK7ass2w6du52j22TXfC2I3ixC9Kzt+VdJgf
+ T0HcZp1QRbSREfybyoWOFPIHeIK4z67Lx9hcsqyI8RYvmCE1uN4PoRsKyRe3BrepFvEbNzNxyBX
+ L97wXtViPIcsf/xUafy+Mbg2LtkZXJNv5GCUuR4y/+pTzsm3bTfPkwzC0KTQG4vUk53XHikV3YY
+ 3wn+2hCFi8JmD27R4eK2N5yjFvv9iwsNNZQu5u7isShfT24glFY=
+X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id
+ 5b1f17b1804b1-4bc0ecc4d19mr35575425e9.4.1796804911512; 
+ Wed, 09 Dec 2026 00:28:31 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc0ed6441esm20044785e9.0.2026.12.09.00.28.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 00:28:30 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Zinan Zhou <zinan@mieulab.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20260718090710.70534-1-zinan@mieulab.com>
+References: <20260718090710.70534-1-zinan@mieulab.com>
+Subject: Re: [PATCH] drm/meson: constrain the DW-HDMI regmap range
+Message-Id: <179680491056.738493.7254228410067024072.b4-ty@b4>
+Date: Wed, 09 Dec 2026 09:28:30 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 09:26:56 +0100
-Message-Id: <DNG25D9Z31SU.NWOOC9E85025@fairphone.com>
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Bjorn Andersson" <andersson@kernel.org>, "erebion" <erebion@erebion.eu>
-Cc: "Neil Armstrong" <neil.armstrong@linaro.org>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-arm-msm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <phone-devel@vger.kernel.org>, "Luca Weiss" <luca.weiss@fairphone.com>
-Subject: Re: [PATCH v5 01/12] arm64: dts: qcom: sm6350-lena: Add flash LED
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261116-pdx213-upstream-3-v5-0-7318a19806eb@erebion.eu>
- <20261116-pdx213-upstream-3-v5-1-7318a19806eb@erebion.eu>
- <axM0l9pKpBmsjAGD@zenbook>
-In-Reply-To: <axM0l9pKpBmsjAGD@zenbook>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,86 +92,33 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Bjorn,
+Hi,
 
-On Fri Dec 4, 2026 at 10:46 PM CET, Bjorn Andersson wrote:
-> On Mon, Nov 16, 2026 at 11:50:31PM +0100, erebion wrote:
->> Add a node for the camera flash LED found on the Xperia 10 III
->>=20
->> Reviewed-by: Luca Weiss <luca.weiss@fairphone.com>
->> Signed-off-by: erebion <erebion@erebion.eu>
->
-> Please use your real/full name.
+On Sat, 18 Jul 2026 18:07:10 +0900, Zinan Zhou wrote:
+> The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
+> register. A regmap traversal can consequently read one byte past the
+> directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
+> from offset 0x8000 as DWC registers. On the older indirect interface, the
+> address is truncated to 16 bits and aliases register zero.
+> 
+> Limit the regmap to 0x7e12, the last register defined by the supported
+> Synopsys HDMI controller. This also keeps register iteration below the
+> Meson TOP register window at offset 0x8000.
+> 
+> [...]
 
+Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-fixes)
 
-As per latest versions of the docs
-https://www.kernel.org/doc/html/latest/process/submitting-patches.html#sign=
--your-work-the-developer-s-certificate-of-origin
-it says "using a known identity".
+[1/1] drm/meson: constrain the DW-HDMI regmap range
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079
 
-I have met erebion multiple times at different events, so I can vouch
-for them, in case that's what's needed here. And they have their website
-and everything under this identity.
-
-Regards
-Luca
-
->
-> Regards,
-> Bjorn
->
->> ---
->>  .../boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts      | 15 ++++++++=
-+++++++
->>  1 file changed, 15 insertions(+)
->>=20
->> diff --git a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts=
- b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
->> index 6e2bbf4f060ac..4d78c500d00d3 100644
->> --- a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
->> +++ b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
->> @@ -4,9 +4,11 @@
->>   */
->>  /dts-v1/;
->> =20
->> +#include <dt-bindings/leds/common.h>
->>  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
->>  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->>  #include "sm6350.dtsi"
->> +#include "pm6150l.dtsi"
->>  #include "pm6350.dtsi"
->> =20
->>  / {
->> @@ -302,6 +304,19 @@ touchscreen@48 {
->>  	};
->>  };
->> =20
->> +&pm6150l_flash {
->> +	status =3D "okay";
->> +
->> +	led-0 {
->> +		function =3D LED_FUNCTION_FLASH;
->> +		color =3D <LED_COLOR_ID_WHITE>;
->> +		led-sources =3D <1>;
->> +		led-max-microamp =3D <150000>;
->> +		flash-max-microamp =3D <1000000>;
->> +		flash-max-timeout-us =3D <1280000>;
->> +	};
->> +};
->> +
->>  &pm6350_gpios {
->>  	vol_down_n: vol-down-n-state {
->>  		pins =3D "gpio2";
->>=20
->> --=20
->> 2.53.0
->>=20
-
+-- 
+Neil
 
