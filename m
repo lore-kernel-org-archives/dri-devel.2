@@ -2,71 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A6A606A329
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6827606A33E
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=SsvRFWCx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYZusARu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF6A910EC42;
-	Wed,  9 Dec 2026 19:00:15 +0000 (UTC)
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
- [165.173.180.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4377210EC42
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:00:10 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796842807; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=mzdyHxr2KV6ypLOPIXyoFVbvHrKoBtNLlk1pjnDBIRTL2xGATCVtnKFYZuO9jyzcdECDA8SW2EMf6w+8TX4b2MxNjZVzKioYaIf3dMjC643AHTUuVO19JdBhbqLqYSv/KSa3VQh5GgBKekHHimg+zHxEoftRk1zrCBLJ9t3wQVY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796842807;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=XtULciNAuBrFTdlbokP7Qe7Ba3mgl6xIV83k86D8AO4=; 
- b=KOyYJYVcAiL+aTxs7AV5WLUugdL05nvXpQWzWG/kD6crOVjeXlwy25hxb27lCr26xF+HK61LLHcQq145uOhvYG1EWLhoyBc2spF2JQEqYqUo7Hqti6isGbGUPTNeneNaetLxwJGFAk13wNsW3jHIpJY1XjtjOxFb4w0P2nTYX2k=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
- dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=SsvRFWCxT5R/eydc62gdhTWwet+dL6XH3Gve6Uys6QxoBfhD6md+sjPMTEj11c/7B6A1ZDUSFWg9ZZAlTo61mQUqa2Ey04QPpR1IYZ7lw2BUkHdNq7jnvmbC1TVPelTasZFuom/dN7f6pj7eSvfHbPukuoUOJFTyP2Ui85GkQHE=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=XtULciNAuBrFTdlbokP7Qe7Ba3mgl6xIV83k86D8AO4=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796842806072440.51928360883437; 
- Wed, 9 Dec 2026 11:00:06 -0800 (PST)
-From: Daniel Almeida <daniel.almeida@collabora.com>
-Date: Wed, 09 Dec 2026 15:58:49 -0300
-Subject: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D23410E228;
+	Wed,  9 Dec 2026 19:04:04 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A1D5C10E228
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:03:57 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 022CD60E28;
+ Wed,  9 Dec 2026 19:03:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751481F0092B;
+ Wed,  9 Dec 2026 19:03:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796843036;
+ bh=hzRm1hMVV8wJLdk69zMB+DbrVRPhxwyO3faTtIpMrLU=;
+ h=Subject:From:In-Reply-To:Date:Cc:References:To;
+ b=lYZusARuUguLNkZSyBaZ0PvHRHXBkzG/OdtJsa78tESNBC/iR9oPtGgEWpW+vd76a
+ Y7gcsfcyr+NoIDWeaE3R9ip0WMNLgBJ0K31r+tcaqbvkLTKkpiEMEbGBuHCiT9976D
+ erbK3v5PMZCPO+Sm/uKmJ1Y2KssDTuLYRTGHbd5fmRhub6I9DMA7B+sYADeptKhufv
+ tHDIxspWo3cZsnK4yuah/xdw9Bu8Ng5gCWFdsHjxrySSfRzp+AJlq4BboZeY/fsW/A
+ ZZb8lVfa/T8qrkgN9vTQXKhjjMltvDq4Qqe6nlkkl5ZcRMjBUdGQgRBpLgqXbqMgAW
+ 1cqMS3I5tXPBw==
+Received: from smtpclient.apple (localhost [127.0.0.1])
+ by Daniels-MacBook-Air-2.local (Postfix) with ESMTP id 3C19D697EFEF;
+ Wed,  9 Dec 2026 16:03:54 -0300 (-03)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Danilo Krummrich <dakr@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
- linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Maurice Hieronymus <mhi@mailbox.org>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
+From: Daniel Almeida <daniel.almeida@kernel.org>
+In-Reply-To: <axmhwE-xiVI4ZrBi@um790>
+Date: Wed, 9 Dec 2026 16:03:44 -0300
+Cc: Danilo Krummrich <dakr@kernel.org>, Alvin Sun <alvin.sun@linux.dev>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Ke Sun <sunke@kylinos.cn>,
+ rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ driver-core@lists.linux.dev
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <9ADC30BE-C02C-4D26-9372-E3918E116B3A@kernel.org>
+References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
+ <1103933C-C9A7-48C8-8890-449313716EB5@collabora.com>
+ <bdcd1d986e007a67.1796804438@smtp.migadu.com>
+ <DNGC4PLQMI18.39JYY9M09JURO@kernel.org> <axmhwE-xiVI4ZrBi@um790>
+To: Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,152 +73,62 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some drivers derive their configuration from a clock rate and cannot
-tolerate the rate changing underneath them. In C, they claim rate
-exclusivity with clk_rate_exclusive_get(), after which the clock
-framework refuses rate changes from other consumers until
-clk_rate_exclusive_put() is called.
 
-Add ExclusiveClk<T>, which takes a Clk<T> in any state and holds rate
-exclusivity until it is dropped. ExclusiveClk::new() calls
-clk_rate_exclusive_get(), and dropping the ExclusiveClk or calling
-ExclusiveClk::into_inner() calls clk_rate_exclusive_put().
-ExclusiveClk dereferences to the Clk<T>, so the rate can still be read
-and changed through it. Since a Clk cannot be cloned, the ExclusiveClk
-is the only handle to the consumer that holds the exclusivity.
 
-There are no users yet. pwm-th1520 will be the first.
+> On 9 Dec 2026, at 15:45, Deborah Brouwer =
+<deborah.brouwer@collabora.com> wrote:
+>=20
+> On Wed, Dec 09, 2026 at 05:16:15PM +0100, Danilo Krummrich wrote:
+>> On Wed Dec 9, 2026 at 9:20 AM CET, Alvin Sun wrote:
+>>> I rebased the series onto drm-rust-next and it no longer builds. The =
+DRM file
+>>> private data can't store a Vm anymore: Vm now has a second lifetime, =
+the
+>>> MMU's resource lifetime ('iomem). It is an existential lifetime only
+>>> reachable through with_mmu(), so it can't be named in the pool's =
+element
+>>> type.
+>>>=20
+>>> Danilo, you said the pool "can (and should) stay in the drm::File =
+private
+>>> data". What did you have in mind?
+>>=20
+>> Yes, I think you are hitting a constraint in the DRM core code.
+>> DriverFile::open() should receive Pin<&RegistrationData>, such that =
+one can use
+>> with_project_ref(); patch in [1].
+>>=20
+>=20
+> Hi Danilo, thanks very much for your help with this.
+> By exposing the registration data as pinned, it makes it much easier =
+to adapt
+> to the new self-referential design for TyrDrmRegistrationData as =
+you've
+> demonstrated with your branch for Alvin.
+>=20
+> Alvin, I tested Danilo's changes this morning and it is compiling and =
+passing
+> igt tests. So hopefully you can incorporate this into v8.
+>=20
+> Daniel, i'm not opposed to changing the ownership struct for groups =
+and VMs,
+> but let's not make Alvin's ioctl series depend on that ownership =
+change.
+> Let's do it as a follow up.
+>=20
 
-Based on a patch by Maurice Hieronymus.
+I was under the impression that the ownership change would be the only =
+way to
+solve this, but apparently I was mistaken.
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
----
- rust/kernel/clk.rs | 102 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
+No concerns from me for a follow up.
 
-diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
-index f4f2f8d046af..bf614f3834d6 100644
---- a/rust/kernel/clk.rs
-+++ b/rust/kernel/clk.rs
-@@ -802,6 +802,108 @@ fn drop(&mut self) {
-             unsafe { bindings::clk_disable_unprepare(self.clk.as_raw()) };
-         }
-     }
-+
-+    /// A [`Clk`] with exclusive control over its rate.
-+    ///
-+    /// While an [`ExclusiveClk`] exists, no other consumer of the same clock
-+    /// may change its rate. The rate can still be changed through the
-+    /// [`ExclusiveClk`] itself, which dereferences to the [`Clk`] in its
-+    /// current state.
-+    ///
-+    /// The [`Clk`] is moved into the [`ExclusiveClk`], and a [`Clk`] cannot be
-+    /// cloned, so only the [`ExclusiveClk`] refers to the consumer handle that
-+    /// holds the exclusivity.
-+    ///
-+    /// Since `clk_rate_exclusive_put()` may sleep, an [`ExclusiveClk`] must not
-+    /// be dropped in atomic context.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// `clk_rate_exclusive_get()` has been called on the wrapped [`Clk`], and
-+    /// the matching `clk_rate_exclusive_put()` has not been called yet.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use kernel::clk::{
-+    ///     Clk,
-+    ///     Enabled,
-+    ///     ExclusiveClk,
-+    ///     Hertz,
-+    /// };
-+    /// use kernel::device::{
-+    ///     Bound,
-+    ///     Device,
-+    /// };
-+    ///
-+    /// fn lock_rate(dev: &Device<Bound>) -> Result<ExclusiveClk<Enabled>> {
-+    ///     let clk = Clk::<Enabled>::get(dev, None)?;
-+    ///     clk.set_rate(Hertz::from_mhz(24))?;
-+    ///
-+    ///     ExclusiveClk::new(clk)
-+    /// }
-+    /// ```
-+    pub struct ExclusiveClk<T: ClkState>(Clk<T>);
-+
-+    impl<T: ClkState> ExclusiveClk<T> {
-+        /// Takes exclusive control over the rate of `clk`.
-+        ///
-+        /// No other consumer of the clock may change its rate until the
-+        /// returned [`ExclusiveClk`] is dropped or [`ExclusiveClk::into_inner`]
-+        /// is called. This may sleep.
-+        ///
-+        /// Equivalent to the kernel's [`clk_rate_exclusive_get`] API.
-+        ///
-+        /// [`clk_rate_exclusive_get`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_rate_exclusive_get
-+        #[inline]
-+        pub fn new(clk: Clk<T>) -> Result<Self> {
-+            // SAFETY: By the type invariants of `Clk`, `clk.as_raw()` is a valid
-+            // argument for `clk_rate_exclusive_get()`.
-+            to_result(unsafe { bindings::clk_rate_exclusive_get(clk.as_raw()) })?;
-+
-+            // INVARIANT: `clk_rate_exclusive_get()` succeeded, and the matching
-+            // `clk_rate_exclusive_put()` is called when the `ExclusiveClk` is
-+            // dropped or consumed by `into_inner()`.
-+            Ok(Self(clk))
-+        }
-+
-+        /// Releases the exclusive control over the rate and returns the [`Clk`].
-+        /// This may sleep.
-+        ///
-+        /// Equivalent to the kernel's [`clk_rate_exclusive_put`] API.
-+        ///
-+        /// [`clk_rate_exclusive_put`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_rate_exclusive_put
-+        #[inline]
-+        pub fn into_inner(self) -> Clk<T> {
-+            let this = ManuallyDrop::new(self);
-+
-+            // SAFETY: By the type invariants, `clk_rate_exclusive_get()` was
-+            // called on `this.0` and not yet balanced, so this balances it.
-+            unsafe { bindings::clk_rate_exclusive_put(this.0.as_raw()) };
-+
-+            // SAFETY: `this` is wrapped in `ManuallyDrop`, so the `Clk` is moved
-+            // out exactly once and the `Drop` of `ExclusiveClk` does not run.
-+            unsafe { ptr::read(&this.0) }
-+        }
-+    }
-+
-+    impl<T: ClkState> Deref for ExclusiveClk<T> {
-+        type Target = Clk<T>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<T> {
-+            &self.0
-+        }
-+    }
-+
-+    impl<T: ClkState> Drop for ExclusiveClk<T> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, `clk_rate_exclusive_get()` was
-+            // called on `self.0` and not yet balanced, so this balances it.
-+            unsafe { bindings::clk_rate_exclusive_put(self.0.as_raw()) };
-+        }
-+    }
- }
- 
- #[cfg(CONFIG_COMMON_CLK)]
-
--- 
-2.56.1
+-- Daniel
 
