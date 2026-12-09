@@ -2,61 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FB2606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D720606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4egBJGm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfg/oMrK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B181112055;
-	Wed,  9 Dec 2026 08:38:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D349B11204A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 99370112064;
+	Wed,  9 Dec 2026 08:38:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3685811203E;
+ Wed,  9 Dec 2026 08:38:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 6BAA161CB2;
+ Wed,  9 Dec 2026 08:38:22 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796805502;
+ b=FfjyL741b79uVQlG7Yagioviv1XVcBGg9ZV82rejkEVvyHBIFfsnWNzc4SBqUnlpFDI5
+ aUxm5TAr5xrjM9+hMlU170GwezDUZUFq76TIiId6tvzpNJx4pQu1hUxVYqACLjlshFye2
+ YV/kRJVpkhmGzR4rqb4sM4K2JN1FENFxQFljHzbaRMp7KBmyHAo/gnAj0QH3AVvh6GwI9
+ o4oIoSHJ6FUyIo13o0ECHOpJvNW7uDAfsDXVUvRRLb3k1v6oYjHiaOTL7ujP/PPcG3KAx
+ Fzdve88oobZVm9iasaCkKREQh6pbFJAEsguptp17870R+vDz+Y9xDZQMD5QpgciCaLQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796805502;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=ttl6C5ORg58I4IT7eOygcD1yev3Ynl/Yw1TmuSHLaL0=;
+ b=BVG1hcldP/d8rVt/zBQtJNh0x+Ba2kuD5yoxdA7FaFoJAKKbRWOCBB39lFzCcqKM/LXf
+ y4Qxu0/WbMo/uvhL5LH0GozmqkrxREwMmcpH2QehPFWj1eJaQsIm/osirRWWk0Op8If0F
+ IuIVN997kQXzW6MrOc1Xzpf28qEcYgdZcFU0/JSmgtPN45Nfaz6wXE+p1uzzs4gy4ZR2z
+ Kie84+wTT6J8Cjwtrfhkpx3JrrK1MrgneBVKBhpamXP0g7YneVfrxkX7a3FEYQ+chcdpF
+ oVH879x89PYuWrZxaAoSbEgjZAjF+xciigmUoQMYpvUN1SCmsnxVPTjCjwDarL9e6aw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 95C2B1F00936;
  Wed,  9 Dec 2026 08:38:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796805501; x=1828341501;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=y5kMaF7X/vRP35OMJF5nADdhcGuPTbHViGSuDl4d7lo=;
- b=b4egBJGmpbhIypZI98WhkPtRdhOPoPa8AKB9g7geswMmL9TSaHVD5lnx
- +LSa3rNnd7ZBJ84lGa3PPKDNtyh2HnCcTlKMUu2EN52qCvIGGGY8c0Cux
- LrlmQD7Bh7CDkBEtTf6JbKrq2iW+dqdFRFrmQmRHJU/xPo0eck3IkxjIh
- 7yaBoNxZS4DplVdEhSBX265snDip8EUlu8sG+vYTyCOLjh9v1WYQavlb8
- MjOgmKv59bojqZowywrDCuqoc2AIzjqrzA4lFlw/etSMlNX9nZL3paPEj
- s7isXgOqFtL3U37nNm1z7kVGqxx9v+irByAAxR7Ld7FGjwBgNscJ/zb05 Q==;
-X-CSE-ConnectionGUID: Bef6QHo1S5qf8EAs4yKASA==
-X-CSE-MsgGUID: g4d+pBL7S9+d83hLOiG31A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5786154"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5786154"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:38:21 -0800
-X-CSE-ConnectionGUID: 3pEkja/eSfuhRHPnRi819A==
-X-CSE-MsgGUID: rcdJ3Qs4TxeNF9Hvqj79cQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15311173"
-Received: from varungup-desk.iind.intel.com ([10.190.238.71])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:38:20 -0800
-From: Arvind Yadav <arvind.yadav@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: matthew.brost@intel.com, himal.prasad.ghimiray@intel.com,
- thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
- tejas.upadhyay@intel.com
-Subject: [PATCH v2 3/3] drm/xe/svm: Flush AUTORESET work before querying VMA
- attributes
-Date: Wed,  9 Dec 2026 14:07:55 +0530
-Message-ID: <20261209083755.3298600-4-arvind.yadav@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209083755.3298600-1-arvind.yadav@intel.com>
-References: <20261209083755.3298600-1-arvind.yadav@intel.com>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796805502;
+ bh=ttl6C5ORg58I4IT7eOygcD1yev3Ynl/Yw1TmuSHLaL0=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=dfg/oMrKIWys2xR+0egavxtnV1r2l5YaQozDqxSu4G7FJ120Tn8MyCYmNgFnufGgo
+ zibFddwwFgjkvMEeJ9u9v1oUhT6cT5gkvUQ89oOqBMKOnUWiLElS3EopKLbOV0evX9
+ WP/cej39vexcNt1eJQQtOMv/tuvQAxydT61QtGilXFrCKJPXCYVt5At0fsBcxQjq0R
+ /NFyBZII4HEqJ7trEw/LsOm8ZhGN9K6DVcJh1yLvfMlLo/5B7Z3KYfRlJMaldElX02
+ sWz1qCxrKBwOERnR2aZ+tJ37RaqU7deo++MmuHWeSy3K0m6mqX0RVkkNVftQo/L+tn
+ l4q/Eq51YSy8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id EA996517C7;
+ Wed,  9 Dec 2026 08:38:20 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Date: Wed, 09 Dec 2026 18:38:12 +1000
+Subject: [PATCH v2] drm/nouveau: don't wait for buffer idle on every move
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-nouveau-bo-wait-v2-1-ebf21c4d9026@redhat.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNOw7CMBAFrxJtzSLbOOFTcQ+Uwp8N3oIY2YkBR
+ bk7Jj3ljPTmLZApMWW4NAskKpw5jhXUrgEXzHgnZF8ZlFCdVOKMY5wLmRltxJfhCekkB9d562z
+ bQl09Ew383oq3vnLgPMX02Q6K/Nn/rSJR4qC7gyYtjtL5ayIfzLR38QH9uq5f6n5NPq8AAAA=
+X-Change-ID: 20261209-nouveau-bo-wait-e81fc6dbcb55
+To: Lyude Paul <lyude.paul@maintainer.cc>, 
+ Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ Dave Airlie <airlied@redhat.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1803; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=ph9K4Ne7Oh+Q+ODsHJCzmgyml7WPfya/NvDEHKkDHu4=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrGRN3eM/8Pa5EehSwr/zpyXbSI90zjWNBAAMpJ
+ A8/i4zp7EeJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxkTdwAKCRAMdPNZecSG
+ vprbD/4u0TbVz1pc4haBwazTonuri3ipt3tgmNpYSpkFkm5sM6AAp3RMTEjjpULcsFeuYoHCKSc
+ 07hiAU9sN5YmkhUVDJDUGggBGuKuh7YD2asfHtEJU5rQ2nTy0iGX2wAWfUV2+DxsaDOKnHEM+x5
+ wNtgwapCvxha54KofiTn9S5ikqjG/4HE5TJV7S4vjqTwXy/CXoF38WHqOCnTQxTLA24BfUqTfS+
+ qaHRKyHBq/JvcHLnCN+UyOoqk19QXgXpvvCqicXQC29zwr+iso3rZhKbKeF00tZXfLn9HPYuKee
+ J8TmKRdjUYoGla1SrowN8HE4g6ssTVvz4PJSOeFk/7lkBYBJnIaV3qegJFYoPij0RS/b3wW5So2
+ d20OEc5ksQ61ZZcT4M/aKEov8zgrO2JYxCkxspg+QBN5Q/NiDejlzI5V2iJN8Qw5hs7VdfXXHwO
+ onA3Ifo8wCKI2hulN7T0+JC/chPbM0ns5ZBCGmce8plXyQGOOU8xmGoH3JqHNloe00vqd5CRjx1
+ V8QPllNBvNY+03P+u0xuSHjZpcRHSqcl7BC5o0Z22T5uutAQWLiKsvBlyY1vKSn5e+HfI9e10zs
+ clH/w27RNVL7MgNKcgcCU1TMmg55g6637lI6Of1lUrUJh8Q1LqBx11hVTmZj0Vpt9YgiGya7gO8
+ +EK388k/L7Pwqtg==
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,6 +103,7 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: airlied@redhat.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -75,37 +112,62 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CPU unmap queues AUTORESET work for SVM garbage collection. An
-attribute query can run before GC finishes and return old attributes
-even after the CPU unmap has completed.
+From: Dave Airlie <airlied@redhat.com>
 
-Call xe_svm_flush() before taking vm->lock in
-xe_vm_query_vmas_attrs_ioctl(). The flush must run outside vm->lock
-because the GC worker also takes that lock.
+When bo waits were moved into drivers, nouveau took the big hammer
+approach and waited on every move.
 
-Fixes: 418807860e94 ("drm/xe/uapi: Add UAPI for querying VMA count and memory attributes")
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
+Null moves can be skipped.
+
+Due to async VM_BIND jobs, TT/VRAM moves must wait for bookkeeping
+reservations.
+
+v2: wait on all moves from TT/VRAM rather than relying on
+nouveau_fence_sync(), which skips BOOKKEEP fences (Sashiko).
+
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
- drivers/gpu/drm/xe/xe_vm.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v2:
+- Handle sashiko review, and just ship sync for new bos
+- Link to v1: https://lore.kernel.org/r/20261209-nouveau-bo-wait-v1-1-f4634e4071cd@redhat.com
+---
+ drivers/gpu/drm/nouveau/nouveau_bo.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index 9b4f05e4f162..e8859508841f 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -2381,6 +2381,9 @@ int xe_vm_query_vmas_attrs_ioctl(struct drm_device *dev, void *data, struct drm_
- 	if (XE_IOCTL_DBG(xe, !vm))
- 		return -EINVAL;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb92575eb4..6f4fc45fe398 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -1154,6 +1154,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 	struct nouveau_drm_tile *new_tile = NULL;
+ 	int ret = 0;
  
-+	/* Make AUTORESET updates from completed CPU unmaps visible. */
-+	xe_svm_flush(vm);
++	if (old_reg && old_reg->mem_type != TTM_PL_SYSTEM) {
++		ret = ttm_bo_wait_ctx(bo, ctx);
++		if (ret)
++			return ret;
++	}
 +
- 	err = down_write_killable(&vm->lock);
- 	if (err)
- 		goto put_vm;
+ 	if (new_reg->mem_type == TTM_PL_TT) {
+ 		ret = nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
+ 		if (ret)
+@@ -1162,9 +1168,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 
+ 	drm_gpuvm_bo_gem_evict(obj, evict);
+ 	nouveau_bo_move_ntfy(bo, new_reg);
+-	ret = ttm_bo_wait_ctx(bo, ctx);
+-	if (ret)
+-		goto out_ntfy;
+ 
+ 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+ 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261209-nouveau-bo-wait-e81fc6dbcb55
+
+Best regards,
 -- 
-2.43.0
+Dave Airlie <airlied@redhat.com>
+
 
