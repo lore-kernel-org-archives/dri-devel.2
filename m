@@ -2,87 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02AF606A327
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2AC606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IAKhT7mc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JgS/LnyT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=idX8oFrx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dNidrXmA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46CE11125FE;
-	Wed,  9 Dec 2026 19:26:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D032112601;
+	Wed,  9 Dec 2026 19:26:40 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 737FD1125FA
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:26:19 +0000 (UTC)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DF9331125FD
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:26:28 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9IfCPG008777
- for <dri-devel@lists.freedesktop.org>; Wed, 9 Dec 2026 19:26:18 GMT
+ 6B9JKUF71658501
+ for <dri-devel@lists.freedesktop.org>; Wed, 9 Dec 2026 19:26:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=oR5QqeePKOs
- UJv2rELItWrQEZPCtOmE2QZKBghNtt4g=; b=IAKhT7mcDaanM4mV5IA7CpPaM3B
- m2L9E4yHwcewKl3kKdVb/ehZpFFNy/jMmH/8dNZkjIWE1cQT/UXjOkK6gAxgfgM3
- iDIBQaLUB1+sSKJe8JitB92G7DRU0V5WAxGUmWPlb7zgpjuozAMW/OCK3WG9SHWG
- G1iFleo0ef2HXQ3Tih8kqjWOii7c+16NEwIn/4zSII3C2iKmR/9c8UJ4No60FDOn
- fCcTEgdmy1MBGKndOWt4uTzRXybaa5Vxpq8tBoYsIEQtJ+1VQQxrOmuEA2FpbmuF
- jBco/duqKKkUOvsK4oAVFUEBRL6NOewJnedQNzjC/rrOAPDjYmNzAt6Sr3Q==
+ :mime-version:references:subject:to; s=qcppdkim1; bh=J9zelvfkRzW
+ Dv38uYA7r4ylfWsriF8ohaU82kQQxNhM=; b=idX8oFrxtP+tRdNiZW0Q8n7gh9a
+ Qldf/jWlTY5C2soimiW739BlXQlabxOhcIDe1Z5V34J7l1UNwgxWCvnYj6qWGq0l
+ 7vAUI2LAqV9qgW8CWU8cilXHAIEFdpoxKpUulcNrkj83FSogooMIy1lkTd2RJZu8
+ hsksGD3xfnYsL72/PpA/NQ+mCuey8ccpgrM8peUnJVn0BfDZtqvbgl0N6ebTitSs
+ HmOqOM95tggpvrIrlo8D1HV9bsOGIMgY3BhMTI2C1EgTS+HDYeluqyg/mAWiEsKV
+ Ha28X/Wq2vF8X5FK5Tpl62i4mKL1eESJtvZmGMg3wT788nlCRMYiQrRtVbw==
 Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
  [209.85.216.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg005m9-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv9gvk-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 19:26:18 +0000 (GMT)
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 19:26:27 +0000 (GMT)
 Received: by mail-pj1-f69.google.com with SMTP id
- 98e67ed59e1d1-3b5c5797c3eso1286700a91.1
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 11:26:18 -0800 (PST)
+ 98e67ed59e1d1-3b40b011aa4so610751a91.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 11:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796844377; x=1797449177;
+ d=oss.qualcomm.com; s=google; t=1796844387; x=1797449187;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oR5QqeePKOsUJv2rELItWrQEZPCtOmE2QZKBghNtt4g=;
- b=JgS/LnyTf8tv7C5M7LWCckrGpfd6T2xWE1cgM9BTum27fz6ikMrCz1JV6cPNd+gjZH
- X3JuhNklp5uPk0lPETrjIqLy6DGXbW7Z8pyCeMD8eU5UFBhI3TfpjFbX/CiN2s4Okfb+
- BbRE2z4eOyNzexHtADWP1x7j2gQ2RYCWpzHJQc6+DJg/WIgD3Fc7estvJ53QS7pT4hF9
- 4iFeyV6rty6MLw0OmHwuwfm5Jnd8XokvwoRWq8Qf/I0PmN85uQjAVmAKaRUlQ6d9wwkT
- xnM8YCNsNEQNI4zjZzNvbXFUhuM2ZjuNMaK0DaRmGokRY3IFWMesZwamE1yPT2qSXd55
- Bmzw==
+ bh=J9zelvfkRzWDv38uYA7r4ylfWsriF8ohaU82kQQxNhM=;
+ b=dNidrXmAnIZJgUlBIau+zfFpOG3ffYa10VU0NZ0+r3DBVTnwFZPEmFgJiN2XvXVKjQ
+ FmwbWPPttamAdW1tEPEvTz2nh359BYPYMAehZYyR0TaSqtA74dzJV4KFBJYHFLCEwgkc
+ 20FHYz4z8/dkNhTDP7V0l3PZ0cp4GPbrhAdStjHBQlcfTTxMKhnI2l8PdV7zOcLBly1q
+ 70K/jXeKrtYtjEqzBTcK6IFSj0lNha3SD2D6IDEn4VOcf+tnTdB3nlWmQ6DWKnkC/Sq6
+ QF8PJrnJ1DuX+OoX3oMjKb1y9eSnakoZLrCVFmRA2uRq49TdfAEzlAZI4wkGIbfRmfjl
+ ntVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796844377; x=1797449177;
+ d=1e100.net; s=20260707; t=1796844387; x=1797449187;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=oR5QqeePKOsUJv2rELItWrQEZPCtOmE2QZKBghNtt4g=;
- b=Zh1V9Q61/CEqQgkCePnMw75IOs7YQQjLD/9Y8P0TScu9PMf8GOAxbBJLlkKX9uQte4
- sk0QpIh+4sgHP2iAQpXjOg9Zipo7zTTQGfOVHNaPeYKW+1Oc4UXpXQZYX0Rr9QcFWcis
- ZJIo3AAWG68EGmhI0h+BJisljA/KZ8fn/2bVgNiEAhaO22q4dSWavnlxLDE6nKgi5s+o
- 8fwO1HZPhjW4zh2qc6hOpnFDWvleeOLbmeqwZhfwN5F8PXoLHZ2R/1L7zZ+Bvee9+eP2
- mMPZeg8/i7mRmD9sOyf3hvU/k6mepe1x4TOzZdh5dENuSENc7tuQRkdlScF+GVoabd3W
- AQaA==
+ bh=J9zelvfkRzWDv38uYA7r4ylfWsriF8ohaU82kQQxNhM=;
+ b=r7opRYbLea/hil6Dozj4qTErze04aOH6hl+jaC1M5gm1ICS9Tq44CcqStzXwkFD9My
+ hU9gIHdJgljveeV+5IXEExTG+KdMgnAgPAkQY2idcl8ei7TujTtC8uouWa2bMg7MBbQD
+ 5irkdS37+KSe95bLP9/JU0+SH3oc5TvbBgmleQC1cvUcPLlAqOzpA36Y8y2k639RxRer
+ RjYYu0dFrpX2CihWj9J9eyUdPOR4Azq635m5khwj+RhZkZrWEZRs9jYeqX9/fuCGA/AZ
+ c6D5UaF2fUd5i2W9Ur7OQ1affK5YD8BZNMfMVDgRiKiNdAcXamy/D1G+BR30xHH5xAni
+ Hq5A==
 X-Forwarded-Encrypted: i=1;
- AL+hErHGYXmpU8/zDCXPFlVqiUGOlVzehy9S182NMCM5zWMJl50keIH5R3jcz7XDFvH5YKKadJX7thJ2Jgc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uElcPE7mAmsP8jWwgOZG8CqBP9NPuyHy6s/rBZ5dSWOJ5rTsT87
- FjdVrLv2mDn/FmDUbNY+a8l/dM67+29ytlzmOzq+0kshtWuksj7yRW9okiflqAtW+C/ylI96Twa
- iX435WogkmIxfDQ25+r1FmgBHbHBGZcV93M5bVwTzfO1KHozHHxN2X+EC2GsliqjYn+Dk5V0=
-X-Gm-Gg: AZFdTZe6eo69CWpR9qYeyLewdZVHZPMcw6sH0dOEc21j5N05kElTAjzhK1yOJ7NgH/8
- ozsGpwDcyXEyYsc7qKJ+ZDM9YBhGtbqEc7umoXAmCy/3qLNQVVrs7ccuUBg9dawb0hLkkWQ1hiB
- 7upS9Q/WlzFCTpa5lmsMnoTt6bzpfBCRVGBavH/P4z2OfgMPxshRMQmPj9kZbhlXYhGdQLTDoIF
- 9iyEDSaOCKFqMYSqWdQrt3C50oUETzgYHj9/HHOtBlSu8lOUawPJ0DOqB2ylZvNcQGdctT1ojvN
- UgKcMviu6wxYC5OQpwAnXXxwEBuZcRyJLSmkLZr+Pwh/n2PIhUPjSgU1WzRofCHth1BEccDfPtR
- wf5YJ2Qd2VrNUVsf7H6wQWeSlWXQsNMxM0Tpmkv6zVZ9AD7UtiwKN6V6DyCACmpVYOlfylaoI+D
- s9
-X-Received: by 2002:a17:90a:da8b:b0:3b4:22d:e078 with SMTP id
- 98e67ed59e1d1-3b86f0eb7fbmr4090326a91.1.1796844376789; 
- Wed, 09 Dec 2026 11:26:16 -0800 (PST)
-X-Received: by 2002:a17:90a:da8b:b0:3b4:22d:e078 with SMTP id
- 98e67ed59e1d1-3b86f0eb7fbmr4090301a91.1.1796844376256; 
- Wed, 09 Dec 2026 11:26:16 -0800 (PST)
+ AL+hErHfehMC5/s2xEXlR5ouVU5PUJWBNL5rY6UlvZrO6lQz9RmMT5st2Btz3e/xRt9dHKXtS7bGLko8M2E=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGhaKyKcJ1scsuWuBxQKnZ1T6a34/F+QS8jxPvBvEMcJZ57JKab
+ H6iNrXKaMZvV65lQRGD5YeatGXj9JpJSQP1X0n5hSKAUMQFObjz/kNpoks7zXKW1jjEmegw4i3G
+ 0sQD6Ns33/ZXLR2x4W7JPcXYo0kCNiwZGiAa6rbgFwk3GUiP1cu1/UohE/tcQV1Mvx1DWe8s=
+X-Gm-Gg: AZFdTZdrMmHaqT48+ZCpW6FTjDkkJqG9LMlLuDyn/7/hB0dOSTHapkMPpJsrA9qvrjR
+ TiUVM6zU4lu7CkhYu8qmVU9B16ubGN/KknnMAsZ87Hlv8nwDZB9BeeYQAG9J9yAkbtwIl2lOvH/
+ KPXXcbfve4EVmY7dwF0GxTpdwTQIFew+H5tKaqAt6Y+0ooPOLfdH7yeuPwaeXa5rwV8ZG4M8rsw
+ g/om1Gzmh7p6LJxaMhnK73TMqyfPkmmJLRhY6JrmhnG7QjP3F2whp2QforHq16wN7v7KqL8KJEX
+ SP9eA/ojzz02wXTUdJl/x8ZE6CRJgo/fDrHaDc7aVyEII2V7KPSM252mB57kfQCfxDDHcAuy75m
+ WUxQP56wdHJSoN1+zhXDs9VqBT4SbYe9+W3Y6iCmUAu/7ytO+wWxj4IGlhglE4Zq4P4MrI6z2v/
+ cZ
+X-Received: by 2002:a17:90b:4a8b:b0:3ac:adce:60be with SMTP id
+ 98e67ed59e1d1-3b86f361753mr4188154a91.21.1796844386553; 
+ Wed, 09 Dec 2026 11:26:26 -0800 (PST)
+X-Received: by 2002:a17:90b:4a8b:b0:3ac:adce:60be with SMTP id
+ 98e67ed59e1d1-3b86f361753mr4188116a91.21.1796844386024; 
+ Wed, 09 Dec 2026 11:26:26 -0800 (PST)
 Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.26.06
+ 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.26.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 11:26:15 -0800 (PST)
+ Wed, 09 Dec 2026 11:26:25 -0800 (PST)
 From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>,
@@ -109,43 +109,41 @@ Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
  netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
  ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
  Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: [PATCH v4 7/9] wifi: ath12k: migrate firmware loading to
- qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
-Date: Thu, 10 Dec 2026 00:54:49 +0530
-Message-ID: <20261209192451.2978605-8-mukesh.ojha@oss.qualcomm.com>
+Subject: [PATCH v4 8/9] soc: qcom: mdt_loader: remove qcom_mdt_load()
+Date: Thu, 10 Dec 2026 00:54:50 +0530
+Message-ID: <20261209192451.2978605-9-mukesh.ojha@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: DtwTvY5uNQSBed0pR70nvoQH40NLJ_28
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX75l/VyHzqu0l
- 4Gzb9qh+TyqA7jR44E+yHUUshVrr0XlSiGe4HOEpxFZhe+QllVJlDkIHohZRE/jjcIKBGz9QtL6
- ZmPATkTifOzEoDYvifuU45y/67bssepdUu8oyfCOQKN7bzeqGZWw8wwI7aQkOPWHTFMRwD4zDwK
- eRa+T4G/oAd89ozlABXVuXS7jK0NbJUbUUEFtiZKo4Zb6gvEkMNjDzJWOl8VNe0bN3kdyD0q2G6
- UTzZGOL+BbZiB7Mv3LPxJ6BtS7uc0ziYIclHzN5wEOku6+Mitf32PPVe4J8coISIj5cKjmmfZfA
- 2ZtFfZo5H7IFH8Fs9fI7Vk/3Xv8GI2bwO3ctNoo5cQzkzvbITZTcwTZQ0A9dYSuCnckM35HNm10
- nTNvectwEU+z4rEQIlKqagqvGeSBFRoQbW66v2BFVADv6qiZC96Yh4vJkbNhcBxLQ1+p2k4I+jZ
- eY3vE+vbz7gpWop2/PA==
-X-Proofpoint-ORIG-GUID: DtwTvY5uNQSBed0pR70nvoQH40NLJ_28
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX9vMyPVIFGZV/
- cdZz3Kc3a7Fe2+yQm2R+O7jPzJnfZ+HjUN/mFxMcV4XtFx8m79CxYOn7MATs4j7Ahouf6c/rY02
- ChgKyl71udVHp8h/MTbHr7JNQeL1r4o=
-X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b19ab5a cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfXxZV71M9G7kPe
+ IbwBdIQgg3Up9rGJ82dpGNXSb8eGb2Byl4Zt8W7PGKeo6nrgWQUABIy7v5RWnqSKwZSFDcImJ+h
+ UDoB+N9EqL1fs2/bzUkqBlnZLoDRia0=
+X-Proofpoint-ORIG-GUID: A1iUDQhfSO75M5UoNATLmVoF4fQFPUpf
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19ab63 cx=c_pps
  a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=tFPd4D2tFowRDCwbfnIA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=GTbpKQ6npsRNubDcNtEA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: A1iUDQhfSO75M5UoNATLmVoF4fQFPUpf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX7Bb6HGRQP6SR
+ IHpduG+Vuxyw789EwITRh+fsrJhthYbSLBt+EE29gwwMu8cX8GEAUlPwBLpsz0TTSitFBlDXaoI
+ RIEOPwR6bMZ6RUbL41CW2Fk+lX9ywqi/1MDjz691h4eZN6m7iISZ5mwNQvIVYBCXGGWpLUEqlxR
+ 6mQQEoTtpTeug6npK599l2PJmrw7Zkm4iSgFbYLMLUzcBgtECv2MQifJT4vejdVHjciYb/3II2V
+ V+WgUe26kRBiGvILI1A12cIhjwB9BIj1Yvs5qAzptZYKnyp7IMVbS18fmN/mED2Jw119ZiO0G5/
+ 1neYVyOX6CcvHdCWcETWm6TGxum9dNRwBhbHyJoMf96kd8zJHT47QfwYs/Whb9JUBNCaysSsTMZ
+ +maHPwihibBuJ0NH7NfNBjIsZR1lLOJUDByqMReUY43efy+piZAGRRBgH36eE+b1EHrS72yYRWN
+ 3pIxOdRjWZPxRwLGrNg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090073
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090073
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -165,101 +163,160 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath12k_ahb_power_up() calls qcom_mdt_load(), which bundles metadata
-initialization, memory setup, and segment loading into a single API that
-does not expose a PAS context. Later it calls qcom_pas_auth_and_reset() for
-TrustZone authentication, which is the intended behaviour. However, a new
-qcom_mdt_pas_load() has recently been introduced that works with a PAS
-context and can handle everything qcom_mdt_load() provides, along with
-additional functionality such as shmbridge creation and retrieving memory
-from the shmbridge buffer when the same remote processor needs to run while
-Linux runs at EL2.
+All callers have been migrated to qcom_mdt_pas_load(), which takes an
+explicit qcom_pas_context instead of a raw pas_id and delegates memory
+setup to the context.  Remove the now-unused qcom_mdt_load() wrapper
+along with its EXPORT_SYMBOL_GPL and header declaration.
 
-Replace qcom_mdt_load() with qcom_pas_context_init() +
-qcom_mdt_pas_load() and replace qcom_pas_auth_and_reset() with
-qcom_pas_prepare_and_auth_reset(), using a stack-allocated struct
-qcom_pas_context in ath12k_ahb_power_up(). The non-scm_auth path
-retains qcom_mdt_load_no_init() with the caller-provided mem_region.
-
-Apply the same pattern to ath12k_ahb_load_auth_shared_fw() for
-consistency.
-
-Acked-by: Jeff Johnson <jjohnson@kernel.org>
 Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/ahb.c | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ drivers/soc/qcom/mdt_loader.c       | 59 ++++++++++-------------------
+ include/linux/soc/qcom/mdt_loader.h | 12 ------
+ 2 files changed, 19 insertions(+), 52 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/ahb.c b/drivers/net/wireless/ath/ath12k/ahb.c
-index 8a3919675134..75d3141f968f 100644
---- a/drivers/net/wireless/ath/ath12k/ahb.c
-+++ b/drivers/net/wireless/ath/ath12k/ahb.c
-@@ -418,6 +418,7 @@ static int ath12k_ahb_power_up(struct ath12k_base *ab)
- 	struct ath12k_ahb_rproc_info *rproc_info = ab_ahb->rproc_info;
- 	char fw_name[ATH12K_USERPD_FW_NAME_LEN];
- 	char fw2_name[ATH12K_USERPD_FW_NAME_LEN];
-+	struct qcom_pas_context ctx;
- 	struct device *dev = ab->dev;
- 	const struct firmware *fw, *fw2;
- 	unsigned long time_left;
-@@ -451,14 +452,15 @@ static int ath12k_ahb_power_up(struct ath12k_base *ab)
- 		ATH12K_AHB_UPD_SWID;
+diff --git a/drivers/soc/qcom/mdt_loader.c b/drivers/soc/qcom/mdt_loader.c
+index c6ec67e1da09..fd638833b17e 100644
+--- a/drivers/soc/qcom/mdt_loader.c
++++ b/drivers/soc/qcom/mdt_loader.c
+@@ -329,7 +329,8 @@ static bool qcom_mdt_bins_are_split(const struct firmware *fw)
+  * @dev:	device handle to associate resources with
+  * @fw:		firmware object for the mdt file
+  * @fw_name:	name of the firmware, for construction of segment file names
+- * @mem_region:	allocated memory region to load firmware into
++ * @mem_region:	virtual address of the memory region to load firmware into,
++ *		or NULL to have the region mapped internally with ioremap_wc()
+  * @mem_phys:	physical address of allocated memory region
+  * @mem_size:	size of the allocated memory region
+  * @reloc_base:	adjusted physical address after relocation
+@@ -344,6 +345,7 @@ int qcom_mdt_load_no_init(struct device *dev, const struct firmware *fw,
+ 	const struct elf32_phdr *phdrs;
+ 	const struct elf32_phdr *phdr;
+ 	const struct elf32_hdr *ehdr;
++	void __iomem *mapped = NULL;
+ 	phys_addr_t mem_reloc;
+ 	phys_addr_t min_addr = PHYS_ADDR_MAX;
+ 	ssize_t offset;
+@@ -353,12 +355,22 @@ int qcom_mdt_load_no_init(struct device *dev, const struct firmware *fw,
+ 	int ret = 0;
+ 	int i;
  
- 	/* Load FW image to a reserved memory location */
--	if (ab_ahb->scm_auth_enabled)
--		ret = qcom_mdt_load(dev, fw, fw_name, pasid, rproc_info->mem_region,
--				    rproc_info->mem_phys, rproc_info->mem_size,
--				    NULL);
--	else
-+	if (ab_ahb->scm_auth_enabled) {
-+		qcom_pas_context_init(&ctx, dev, pasid,
-+				      rproc_info->mem_phys, rproc_info->mem_size);
-+		ret = qcom_mdt_pas_load(&ctx, fw, fw_name, NULL);
-+	} else {
- 		ret = qcom_mdt_load_no_init(dev, fw, fw_name, rproc_info->mem_region,
- 					    rproc_info->mem_phys, rproc_info->mem_size,
- 					    NULL);
+-	if (!fw || !mem_region || !mem_phys || !mem_size)
++	if (!fw || !mem_phys || !mem_size)
+ 		return -EINVAL;
+ 
+ 	if (!mdt_header_valid(fw))
+ 		return -EINVAL;
+ 
++	if (!mem_region) {
++		mapped = ioremap_wc(mem_phys, mem_size);
++		if (!mapped) {
++			dev_err(dev, "unable to map memory region: %pa+%zx\n",
++				&mem_phys, mem_size);
++			return -ENOMEM;
++		}
++		mem_region = (__force void *)mapped;
 +	}
- 	if (ret) {
- 		ath12k_err(ab, "Failed to load MDT segments: %d\n", ret);
- 		goto err_fw;
-@@ -492,7 +494,7 @@ static int ath12k_ahb_power_up(struct ath12k_base *ab)
++
+ 	is_split = qcom_mdt_bins_are_split(fw);
+ 	ehdr = (struct elf32_hdr *)fw->data;
+ 	phdrs = (struct elf32_phdr *)(fw->data + ehdr->e_phoff);
+@@ -437,39 +449,13 @@ int qcom_mdt_load_no_init(struct device *dev, const struct firmware *fw,
+ 	if (reloc_base)
+ 		*reloc_base = mem_reloc;
  
- 	if (ab_ahb->scm_auth_enabled) {
- 		/* Authenticate FW image using peripheral ID */
--		ret = qcom_pas_auth_and_reset(pasid);
-+		ret = qcom_pas_prepare_and_auth_reset(&ctx);
- 		if (ret) {
- 			ath12k_err(ab, "failed to boot the remote processor %d\n", ret);
- 			goto err_fw2;
-@@ -1056,6 +1058,7 @@ static int ath12k_ahb_load_auth_shared_fw(struct ath12k_base *ab,
- 					  struct ath12k_ahb_rproc_info *rproc_info,
- 					  const char *fw_name, u32 pasid)
++	if (mapped)
++		iounmap(mapped);
++
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(qcom_mdt_load_no_init);
+ 
+-/**
+- * qcom_mdt_load() - load the firmware which header is loaded as fw
+- * @dev:	device handle to associate resources with
+- * @fw:		firmware object for the mdt file
+- * @fw_name:	name of the firmware, for construction of segment file names
+- * @pas_id:	PAS identifier
+- * @mem_region:	allocated memory region to load firmware into
+- * @mem_phys:	physical address of allocated memory region
+- * @mem_size:	size of the allocated memory region
+- * @reloc_base:	adjusted physical address after relocation
+- *
+- * Returns 0 on success, negative errno otherwise.
+- */
+-int qcom_mdt_load(struct device *dev, const struct firmware *fw,
+-		  const char *fw_name, int pas_id, void *mem_region,
+-		  phys_addr_t mem_phys, size_t mem_size,
+-		  phys_addr_t *reloc_base)
+-{
+-	int ret;
+-
+-	ret = __qcom_mdt_pas_init(dev, fw, fw_name, pas_id, mem_phys, NULL);
+-	if (ret)
+-		return ret;
+-
+-	return qcom_mdt_load_no_init(dev, fw, fw_name, mem_region, mem_phys,
+-				     mem_size, reloc_base);
+-}
+-EXPORT_SYMBOL_GPL(qcom_mdt_load);
+-
+ /**
+  * qcom_mdt_pas_load - Loads and authenticates the metadata of the firmware
+  * (typically contained in the .mdt file), followed by loading the actual
+@@ -489,21 +475,14 @@ EXPORT_SYMBOL_GPL(qcom_mdt_load);
+ int qcom_mdt_pas_load(struct qcom_pas_context *ctx, const struct firmware *fw,
+ 		      const char *firmware, phys_addr_t *reloc_base)
  {
-+	struct qcom_pas_context ctx;
+-	void __iomem *mem_region;
  	int ret;
  
- 	const struct firmware *fw __free(firmware) = NULL;
-@@ -1074,14 +1077,16 @@ static int ath12k_ahb_load_auth_shared_fw(struct ath12k_base *ab,
- 	ath12k_dbg(ab, ATH12K_DBG_AHB, "loading firmware %s, size %zd\n", fw_name,
- 		   fw->size);
- 
--	ret = qcom_mdt_load(ab->dev, fw, fw_name, pasid, rproc_info->mem_region,
--			    rproc_info->mem_phys, rproc_info->mem_size, NULL);
-+	qcom_pas_context_init(&ctx, ab->dev, pasid,
-+			      rproc_info->mem_phys, rproc_info->mem_size);
-+
-+	ret = qcom_mdt_pas_load(&ctx, fw, fw_name, NULL);
- 	if (ret) {
- 		ath12k_err(ab, "failed to load RO firmware %s: %d\n", fw_name, ret);
- 		return ret;
- 	}
- 
--	ret = qcom_pas_auth_and_reset(pasid);
-+	ret = qcom_pas_prepare_and_auth_reset(&ctx);
+ 	ret = __qcom_mdt_pas_init(ctx->dev, fw, firmware, ctx->pas_id, ctx->mem_phys, ctx);
  	if (ret)
- 		ath12k_err(ab, "failed to authenticate and boot shared firmware: %d\n",
- 			   ret);
+ 		return ret;
+ 
+-	mem_region = qcom_pas_ctx_map(ctx);
+-	if (!mem_region)
+-		return -ENOMEM;
+-
+-	ret = qcom_mdt_load_no_init(ctx->dev, fw, firmware, (__force void *)mem_region,
+-				    ctx->mem_phys, ctx->mem_size, reloc_base);
+-	iounmap(mem_region);
+-	return ret;
++	return qcom_mdt_load_no_init(ctx->dev, fw, firmware, NULL,
++				     ctx->mem_phys, ctx->mem_size, reloc_base);
+ }
+ EXPORT_SYMBOL_GPL(qcom_mdt_pas_load);
+ 
+diff --git a/include/linux/soc/qcom/mdt_loader.h b/include/linux/soc/qcom/mdt_loader.h
+index 74886f772d46..f49de7b388bc 100644
+--- a/include/linux/soc/qcom/mdt_loader.h
++++ b/include/linux/soc/qcom/mdt_loader.h
+@@ -15,10 +15,6 @@ struct qcom_pas_context;
+ #if IS_ENABLED(CONFIG_QCOM_MDT_LOADER)
+ 
+ ssize_t qcom_mdt_get_size(const struct firmware *fw);
+-int qcom_mdt_load(struct device *dev, const struct firmware *fw,
+-		  const char *fw_name, int pas_id, void *mem_region,
+-		  phys_addr_t mem_phys, size_t mem_size,
+-		  phys_addr_t *reloc_base);
+ 
+ int qcom_mdt_pas_load(struct qcom_pas_context *ctx, const struct firmware *fw,
+ 		      const char *firmware, phys_addr_t *reloc_base);
+@@ -37,14 +33,6 @@ static inline ssize_t qcom_mdt_get_size(const struct firmware *fw)
+ 	return -ENODEV;
+ }
+ 
+-static inline int qcom_mdt_load(struct device *dev, const struct firmware *fw,
+-				const char *fw_name, int pas_id,
+-				void *mem_region, phys_addr_t mem_phys,
+-				size_t mem_size, phys_addr_t *reloc_base)
+-{
+-	return -ENODEV;
+-}
+-
+ static inline int qcom_mdt_pas_load(struct qcom_pas_context *ctx,
+ 				    const struct firmware *fw, const char *firmware,
+ 				    phys_addr_t *reloc_base)
 -- 
 2.56.1
 
