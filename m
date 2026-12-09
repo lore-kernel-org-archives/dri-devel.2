@@ -2,45 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990EE606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 18:19:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88ED5606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 18:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9pQuXby
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNbMzeQH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2DE510E18F;
-	Wed,  9 Dec 2026 18:19:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3B16710E1CA
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 18:19:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6408360DB6;
- Wed,  9 Dec 2026 18:19:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B0F1F00A06;
- Wed,  9 Dec 2026 18:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796840361;
- bh=fyBnQ3YDHfdcuhunTMJrQKlpQXKI3nLQIQeEAdeJy48=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=M9pQuXby8oYlEMSXUPghGVKU/jxTpBvNY4bO6llAzAzP3cDRF7zbFYFU5xF/A/3Ux
- T0Juv8qgNXoOPBpK12zV9NZ39A87Vou7JfBAm9qj/W5kTf9EniwJ//n5ILWacl4F9p
- i/HAl+RWn48dicUnKfCv1TIaTGKzXLFtwn409iww5zIEIjIveQ6DeBpuMiIq6pO6lx
- DBYMtWATpq+a8xbeb0ynWMy47M0iMHOoJN3HCipOCSRgc7XwkUnhCsBEX9mBJnVyW9
- BBACjzPV1lWWokER2Tm9+/ovv6VQUhXj88kukcBg2G1I2NGC5iozzD/sJrLiII4sbd
- or8DfwLL5aPsA==
-Message-ID: <sashiko-outbox-259349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 09/12] drm/tidss: oldi: Add power domain support
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-beagley-ai-display-v6-9-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
- <20261209-beagley-ai-display-v6-9-191e4892223a@ideasonboard.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id EBB5210EA56;
+	Wed,  9 Dec 2026 18:42:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C5E8410EA56
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 18:42:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796841745; x=1828377745;
+ h=message-id:subject:from:to:cc:date:in-reply-to:
+ references:content-transfer-encoding:mime-version;
+ bh=pO7bHcdRDEYfXLwd5zQbSX4O54bLo62gZG6ivMPu1ss=;
+ b=cNbMzeQH5mRFjgFsh9cyJFw7t6jl5yrAXQXJVncgdhSUHAo7V5c8hx/L
+ gDwU6YmrGBrF8xP/QSuLfTcJlTGgWfzsgwug24bVfESZaNSTHegmMS79q
+ t0zTIMhjPdlDVEshu5e22uRBnRoeKsduGuRzgeeVyAzjYOjA41VUHooYc
+ k64SaH/Y6txvXy3G1KwKOLD1ZsLy1lXJyNBPbIqOvEC4aa4E8QTspoHb9
+ uleOdrgjwNnuaIAbXcHbYztPMA4LnSmWPim5BwG8msBrxUW/qh1QmN3gb
+ 2+6qnsCvbq5KfbVaRCcVpHs/23iuYOcaIy/oX4C+mkhrtVQvWYVCu3e0s Q==;
+X-CSE-ConnectionGUID: vkKc+sQTSc20xsMs27lUPQ==
+X-CSE-MsgGUID: 6CqJdKujQWuK4IO+KzWmEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5830902"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5830902"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 10:34:23 -0800
+X-CSE-ConnectionGUID: ts876tb2RQOujVxzmTNf0A==
+X-CSE-MsgGUID: KxbD6PU3Q2G6pA8SMNOOFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15358424"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO [10.245.245.60])
+ ([10.245.245.60])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 10:34:21 -0800
+Message-ID: <1ff2b0186ceb1e9bc53fa409666e80d148c90d4b.camel@linux.intel.com>
+Subject: Re: [PATCH] drm/ttm: Cut down overly verbose comments
+From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+To: Natalie Vock <nat@pixelcluster.dev>, Arunpravin Paneer Selvam
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>, 
+ Matthew Brost <matthew.brost@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Date: Wed, 09 Dec 2026 19:34:19 +0100
+In-Reply-To: <20261002195952.18218-1-nat@pixelcluster.dev>
+References: <20261002195952.18218-1-nat@pixelcluster.dev>
+Organization: Intel Sweden AB, Registration Number: 556189-6027
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:19:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,108 +67,184 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/tidss: async OLDI pm_runtime_put() skips dispc suspend
-  and leaks fclk
-- [Medium] drm/tidss: tidss_oldi_atomic_pre_enable() ignores
-  pm_runtime_get_sync() error
---
+On Fri, 2026-10-02 at 21:59 +0200, Natalie Vock wrote:
+> There's no need to explain every background detail behind the
+> implementation, and the excessive verbosity makes it almost a bit
+> annoying to read through.
+>=20
+> Signed-off-by: Natalie Vock <nat@pixelcluster.dev>
 
-commit 6e6156fc017c65c12ebdc80d817eb11042210bcb
-Author: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Reviewed-by: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-drm/tidss: oldi: Add power domain support
 
-This commit enables runtime PM on OLDI auxiliary devices so the device
-framework manages their power domains during bridge enable and disable.
-For dual-link mode, it creates secondary OLDI devices first and adds a
-DL_FLAG_PM_RUNTIME device link from the primary OLDI TX to its companion.
-
-> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
-idss_oldi.c
-> index f790b370bb87c..1288ca75a606c 100644
-> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
-> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-
-[ ... ]
-
-> @@ -247,6 +250,8 @@ static void tidss_oldi_atomic_pre_enable(struct drm_b=
-ridge *bridge,
->  	if (oldi->link_type =3D=3D OLDI_MODE_SECONDARY_CLONE_SINGLE_LINK)
->  		return;
-> =20
-> +	WARN_ON(pm_runtime_get_sync(oldi->dev) < 0);
+> ---
+>=20
+> I remember that there was some confusion about what the exact cgroup
+> semantics were and how they interacted with TTM, and I think I
+> might've
+> gone this overboard with documenting literally everything in comments
+> as
+> a misguided attempt to remove that confusion.
+>=20
+> These comments even ended up sounding almost exactly like LLM slop,
+> down
+> to details like phrasing and excessive use of dashes. That's
+> somewhere
+> between impressive and disheartening if you consider that I actually
+> wrote every word in these comments by hand. Either way, even though
+> it
+> wasn't generated by an LLM this time, the slop should still go.
+>=20
+> ---
+> =C2=A0drivers/gpu/drm/ttm/ttm_bo.c | 56 +++++----------------------------=
+-
+> --
+> =C2=A01 file changed, 7 insertions(+), 49 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo.c
+> b/drivers/gpu/drm/ttm/ttm_bo.c
+> index 53c68e29ebc21..8f1b1981dd43f 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo.c
+> @@ -532,14 +532,6 @@ static int ttm_bo_alloc_at_place(struct
+> ttm_buffer_object *bo,
+> =C2=A0					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 force_space ?
+> &alloc_state->limit_pool
+> =C2=A0							=C2=A0 : NULL);
+> =C2=A0		if (ret) {
+> -			/*
+> -			 * -EAGAIN means the charge failed, which we
+> treat
+> -			 * like an allocation failure. Therefore,
+> return an
+> -			 * error code indicating the allocation
+> failed -
+> -			 * either -EBUSY if the allocation should be
+> -			 * retried with eviction, or -ENOSPC if
+> there should
+> -			 * be no second attempt.
+> -			 */
+> =C2=A0			if (!alloc_state->in_evict)
+> =C2=A0				alloc_state->may_try_low =3D
+> may_evict;
+> =C2=A0			if (ret =3D=3D -EAGAIN)
+> @@ -549,33 +541,9 @@ static int ttm_bo_alloc_at_place(struct
+> ttm_buffer_object *bo,
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	/*
+> -	 * cgroup protection plays a special role in eviction.
+> -	 * Conceptually, protection of memory via the dmem cgroup
+> controller
+> -	 * entitles the protected cgroup to use a certain amount of
+> memory.
+> -	 * There are two types of protection - the 'low' limit is a
+> -	 * "best-effort" protection, whereas the 'min' limit
+> provides a hard
+> -	 * guarantee that memory within the cgroup's allowance will
+> not be
+> -	 * evicted under any circumstance.
+> -	 *
+> -	 * To faithfully model this concept in TTM, we also need to
+> take cgroup
+> -	 * protection into account when allocating. When allocation
+> in one
+> -	 * place fails, TTM will default to trying other places
+> first before
+> -	 * evicting.
+> -	 * If the allocation is covered by dmem cgroup protection,
+> however,
+> -	 * this prevents the allocation from using the memory it is
+> "entitled"
+> -	 * to. To make sure unprotected allocations cannot push new
+> protected
+> -	 * allocations out of places they are "entitled" to use, we
+> should
+> -	 * evict buffers not covered by any cgroup protection, if
+> this
+> -	 * allocation is covered by cgroup protection.
+> -	 *
+> -	 * Buffers covered by 'min' protection are a special case -
+> the 'min'
+> -	 * limit is a stronger guarantee than 'low', and thus
+> buffers protected
+> -	 * by 'low' but not 'min' should also be considered for
+> eviction.
+> -	 * Buffers protected by 'min' will never be considered for
+> eviction
+> -	 * anyway, so the regular eviction path should be triggered
+> here.
+> -	 * Buffers protected by 'low' but not 'min' will take a
+> special
+> -	 * eviction path that only evicts buffers covered by neither
+> 'low' or
+> -	 * 'min' protections.
+> +	 * If allocation fails and we back off to some other domain,
+> that's technically a kind
+> +	 * of eviction happening, so try harder to evict something
+> if cgroup protections are
+> +	 * supposed to prevent evictions.
+> =C2=A0	 */
+> =C2=A0	if (!alloc_state->in_evict) {
+> =C2=A0		may_evict |=3D dmem_cgroup_below_min(NULL,
+> alloc_state->charge_pool);
+> @@ -634,28 +602,18 @@ static s64 ttm_bo_evict_cb(struct ttm_lru_walk
+> *walk, struct ttm_buffer_object *
+> =C2=A0
+> =C2=A0	/*
+> =C2=A0	 * If may_try_low is not set, then we're trying to evict
+> unprotected
+> -	 * buffers in favor of a protected allocation for
+> charge_pool. Explicitly skip
+> -	 * buffers belonging to the same cgroup here - that cgroup
+> is definitely protected,
+> -	 * even though dmem_cgroup_state_evict_valuable would allow
+> the eviction because a
+> -	 * cgroup is always allowed to evict from itself even if it
+> is protected.
+> +	 * buffers in favor of a protected allocation for
+> charge_pool, so evicting
+> +	 * from charge_pool itself makes no sense.
+> =C2=A0	 */
+> =C2=A0	if (!evict_walk->alloc_state->may_try_low &&
+> =C2=A0			bo->resource->css =3D=3D evict_walk-
+> >alloc_state->charge_pool)
+> =C2=A0		return 0;
+> =C2=A0
+> =C2=A0	limit_pool =3D evict_walk->alloc_state->limit_pool;
 > +
->  	connector =3D drm_atomic_get_new_connector_for_encoder(state,
->  							     bridge->encoder);
->  	if (WARN_ON(!connector))
-
-[Severity: Medium]
-Should tidss_oldi_atomic_pre_enable() return early when
-pm_runtime_get_sync(oldi->dev) fails?
-
-As written, a failed power-domain resume only warns and falls through to
-tidss_oldi_config(), tidss_oldi_set_serial_clk(), and
-tidss_oldi_tx_power(oldi, true).  That writes DISPC_VP_DSS_OLDI_CFG, spins
-on DSS_SYSSTATUS, and enables LVDS IO power on an unpowered OLDI TX.
-
-Returning early on error avoids programming the unpowered hardware while
-keeping usage_count balanced with tidss_oldi_atomic_post_disable(), since
-pm_runtime_get_sync() increments usage_count even when it fails.
-
-> @@ -292,6 +297,8 @@ static void tidss_oldi_atomic_post_disable(struct drm=
-_bridge *bridge,
-> =20
->  	/* Clear OLDI Config */
->  	tidss_disable_oldi(oldi->tidss, oldi->parent_vp);
-> +
-> +	pm_runtime_put(oldi->dev);
->  }
-
-[Severity: Medium]
-Can this asynchronous pm_runtime_put(oldi->dev) prevent tidss_dev from
-suspending during tidss_unbind() and leak dispc->fclk?
-
-Each OLDI auxiliary device is a child of tidss_dev, and tidss_dev does not
-ignore children for runtime PM.  In tidss_unbind(),
-drm_atomic_helper_shutdown() calls tidss_oldi_atomic_post_disable(), and
-immediately afterwards tidss_unbind() tears down runtime PM on tidss_dev:
-
-drivers/gpu/drm/tidss/tidss_drv.c:tidss_unbind() {
-	...
-	drm_atomic_helper_shutdown(ddev);
-
-	tidss_irq_uninstall(ddev);
-	...
-	pm_runtime_dont_use_autosuspend(dev);
-	pm_runtime_disable(dev);
-	...
-}
-
-Because pm_runtime_put() queues suspend asynchronously on pm_wq, oldi->dev
-can still be RPM_ACTIVE when pm_runtime_dont_use_autosuspend() runs.  With
-tidss_dev->power.child_count non-zero, rpm_check_suspend_allowed() returns
--EBUSY, skipping tidss_pm_runtime_suspend() and dispc_runtime_suspend().
-
-Once pm_runtime_disable() runs, the later child suspend can no longer
-suspend tidss_dev, permanently leaking the clk_prepare_enable() reference
-on dispc->fclk and leaving DSS clocked across unbind or module removal.
-
-In dual-link mode, pm_runtime_put_sync() on oldi->dev alone is also not
-enough because rpm_suspend_suppliers() idles companion_dev asynchronously
-via pm_request_idle(), keeping child_count non-zero until companion_dev
-suspends as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-beagley-ai=
--display-v6-0-191e4892223a@ideasonboard.com?part=3D9
+> =C2=A0	/*
+> =C2=A0	 * If there is no explicit limit pool, find the root of the
+> shared subtree between
+> -	 * evictor and evictee. This is important so that recursive
+> protection rules can
+> -	 * apply properly: Recursive protection distributes cgroup
+> protection afforded
+> -	 * to a parent cgroup but not used explicitly by a child
+> cgroup between all child
+> -	 * cgroups (see docs of effective_protection in
+> mm/page_counter.c). However, when
+> -	 * direct siblings compete for memory, siblings that were
+> explicitly protected
+> -	 * should get prioritized over siblings that weren't. This
+> only happens correctly
+> -	 * when the root of the shared subtree is passed to
+> -	 * dmem_cgroup_state_evict_valuable. Otherwise, the
+> effective-protection
+> -	 * calculation cannot distinguish direct siblings from
+> unrelated subtrees and the
+> -	 * calculated protection ends up wrong.
+> +	 * evictor and evictee so cgroup recursive protection
+> semantics apply properly.
+> =C2=A0	 */
+> =C2=A0	if (!limit_pool) {
+> =C2=A0		ancestor =3D dmem_cgroup_get_common_ancestor(bo-
+> >resource->css,
