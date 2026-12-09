@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E70606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FCA606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGZxUpBL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZoPwBma
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92BF311248F;
-	Wed,  9 Dec 2026 16:57:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9AD8B1124A3;
+	Wed,  9 Dec 2026 16:59:23 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AEDED11248F
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:57:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB0591124A3
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:59:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C06F760DD0;
- Wed,  9 Dec 2026 16:57:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FDE81F00936;
- Wed,  9 Dec 2026 16:57:08 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DDB1661E81;
+ Wed,  9 Dec 2026 16:59:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC0F1F0092B;
+ Wed,  9 Dec 2026 16:59:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796835428;
- bh=rlOPMl7aywwOMQ3Gsqk5wko23Oe46iImkXckK/YPnjs=;
+ s=k20260515; t=1796835555;
+ bh=J+jX2J9BE2Dsz8TTllmP8/HoLM59f6FaIXtrN1b/ep0=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=mGZxUpBLmNmZuzhp7x9FOfYgvXxobZlSzG/ChkQiA1PrmyhspsHV0RQoYTccNKtXj
- cjSRaq5QVXcWJvAJHRt+G/eOwrcsqPRtlncLSD1DJApH3YD7GeElNvW+4nFuMuQPKV
- dYaXLhxt25CCmi0bRSncV6kwUMPKfmAtKQxRJ/KnPLomPjAZHLhJz8JV4iyGl9oLZ0
- +bQrWqzUhzPWutVBykJFTOoQZBfrNYwyD2dg7Mo6lju0mEnh5WonE1Dkt9L5pqg9pH
- ombOoK+CGvwR8OhJQE/wtrBV99MNEFeoH/3I9ReMnSfjf/QE9+MClxfc6LgCazRsim
- b2rAHwkSn+dOA==
-Message-ID: <sashiko-outbox-259207@kernel.org>
+ b=BZoPwBmadlSkfvgdc9fRfdYRjVVPGuUrnWjIK4OFogya67Migpn1DnYLOaWc2rhB3
+ JQ/tbba/bL/FlM3FVpgJ7Nj8IMOOsPeqX4osgFn8/Wti2NxIobOTG1fK8LROpdHn8X
+ veAQ033bcCIfDwp9jrm3ka1q8oC7vC7+HbXtWpQ/lWb5ArxMK1dsAZyxoV58+CUFRQ
+ JLhYc6Qf9GxoDKguToZyA3GszRxq1hsxsVRTeAYrB34mV7NAgWP+U3ReNqfZj1Yqe2
+ nJetkeUaLXnOj3L0iHgrvQf0CLBiBi8PEoNsK3Zv0JUUHGzQUPQMk5abBe+RhLVpWz
+ Zhr3NK7PntQIw==
+Message-ID: <sashiko-outbox-259212@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 16/17] drm/panthor: Prevent missed post-yield cleanup
- due to reset
+Subject: Re: [PATCH v3 14/17] drm/panthor: Route HW component PM through
+ access windows
 To: "Karunika Choo" <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209161518.3540772-17-karunika.choo@arm.com>
+In-Reply-To: <20261209161518.3540772-15-karunika.choo@arm.com>
 References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-17-karunika.choo@arm.com>
+ <20261209161518.3540772-15-karunika.choo@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:57:07 +0000
+Date: Wed, 09 Dec 2026 16:59:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,323 +59,536 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 14 potential
 issues to consider:
-- [High] drm/panthor: reset abort clears reset.pending and loses slow
-  reset
-- [High] drm/panthor: panthor_device_reset_work() races with
+- [High] drm/panthor: missing panthor_sched_suspend() in
+  panthor_aw_post_yield_work()
+- [High] drm/panthor: unconditional panthor_sched_resume() causes AW
+  ping-pong
+- [High] drm/panthor: concurrent TOCTOU and ABA races in
   panthor_aw_resume()
-- [High] drm/panthor: panthor_sched_pre_reset() runs before
-  panthor_aw_pre_reset()
-- [Medium] drm/panthor: TOCTOU on window reopen during reset leaves MCU
-  unbooted
-- [Medium] drm/panthor: panthor_aw_post_reset() sets GPU_GRANTED before
-  window check
-- [Medium] drm/panthor: delayed INT_CLEAR in panthor_aw_irq_raw_hander()
-  drops close IRQ
-- [Medium] drm/panthor: panthor_gpu_suspend() soft reset lacks AW reset
-  state
-- [Medium] drm/panthor: panthor_pwr_reset_soft() and l2_power_on() miss
-  AW check
-- [Medium] drm/panthor: panthor_fw_mcu_halted() sets fast reset on GPU
-  access loss
-- [Low] drm/panthor: panthor_aw_handle_window_closed() misses
-  SUSPEND_PENDING state
+- [High] drm/panthor: panthor_aw_ensure_gpu_access() lacks
+  drm_dev_enter() guard
+- [High] drm/panthor: panthor_device_reset_work() races with AW HW
+  component resume
+- [Medium] drm/panthor: __panthor_aw_suspend() leaves state as
+  SUSPEND_PENDING
+- [Medium] drm/panthor: WQ_MEM_RECLAIM sched->wq waits on non-reclaim
+  aw->wq
+- [Medium] drm/panthor: wrong fast-reset fallback layer around
+  panthor_aw_resume()
+- [Medium] drm/panthor: undrained post_yield_work and unhandled -EAGAIN
+  on system PM/unplug
+- [Medium] drm/panthor: queue_run_job() can call panthor_aw_resume()
+  during system suspend
+- [Medium] drm/panthor: unbounded -EAGAIN retry loop in
+  panthor_device_resume_and_get()
+- [Medium] drm/panthor: hot-path locks and MMIO write in
+  panthor_device_resume_and_get()
+- [Medium] drm/panthor: post-yield suspend flushes GPU caches on closed
+  access window
+- [Medium] drm/panthor: panthor_aw_resume() mishandles WINDOW_CLOSED
+  before HW resume
 --
 
-commit 0cc2ebafb2439f988852aabccf77839d6555fc6a
+commit 952cf1125a1a3a5baf3e5959b802debb71442671
 Author: Karunika Choo <karunika.choo@arm.com>
 
-drm/panthor: Prevent missed post-yield cleanup due to reset
+drm/panthor: Route HW component PM through access windows
 
-This commit adds a PANTHOR_AW_STATE_RESET_ACTIVE access-window state to
-ignore reset-induced window open/close events and schedule post-yield
-cleanup if the window is closed after reset. It also aborts reset
-preparation when the access window is not granted, suppresses firmware
-restart errors after access loss, and clears pending reset flags on
-power resume.
+This commit moves hardware component suspend and resume under the access
+window PM hooks when AW support is present, defers post-yield cleanup to
+a workqueue, and ensures GPU access is acquired in
+panthor_device_resume_and_get().
 
 > diff --git a/drivers/gpu/drm/panthor/panthor_aw.c b/drivers/gpu/drm/panth=
 or/panthor_aw.c
-> index 204ac4d4ffd15..7227be300647f 100644
+> index 67d2bf8f8c7a0..cd874e3758e49 100644
 > --- a/drivers/gpu/drm/panthor/panthor_aw.c
 > +++ b/drivers/gpu/drm/panthor/panthor_aw.c
-> @@ -280,6 +280,9 @@ static void panthor_aw_handle_window_closed(struct pa=
-nthor_aw *aw)
->  		return;
-> =20
->  	switch (atomic_read(&aw->state)) {
-> +	case PANTHOR_AW_STATE_RESET_ACTIVE:
-> +		/* Ignore this WINDOW_CLOSED as part of reset operation. */
-> +		return;
->  	case PANTHOR_AW_STATE_GPU_GRANTED:
->  		panthor_aw_schedule_post_yield_work(aw);
->  		break;
-
-[Severity: Low]
-Should this switch also handle PANTHOR_AW_STATE_SUSPEND_PENDING?
-
-Now that panthor_aw_post_reset() can transition aw->state to
-PANTHOR_AW_STATE_SUSPEND_PENDING while a WINDOW_CLOSED interrupt is already
-in flight, panthor_aw_handle_window_closed() can observe SUSPEND_PENDING and
-fall into the default case, logging a spurious "Unexpected WINDOW_CLOSED
-received" warning.
 
 [ ... ]
 
-> @@ -654,5 +661,46 @@ bool panthor_aw_has_gpu_access(struct panthor_device=
- *ptdev)
->  	if (!ptdev->aw)
->  		return true;
+> @@ -114,6 +122,66 @@ static int panthor_aw_state_wait(struct panthor_aw *=
+aw,
+>  	return panthor_aw_wait_cond(aw, atomic_read(&aw->state) =3D=3D target, =
+timeout_ms);
+>  }
 > =20
-> -	return (atomic_read(&ptdev->aw->state) =3D=3D PANTHOR_AW_STATE_GPU_GRAN=
-TED);
-> +	switch (atomic_read(&ptdev->aw->state)) {
-> +	case PANTHOR_AW_STATE_GPU_GRANTED:
+> +static int panthor_aw_state_wait_transition(struct panthor_aw *aw, u32 t=
+imeout_ms)
+> +{
+> +	return panthor_aw_wait_cond(
+> +		aw,
+> +		(atomic_read(&aw->state) =3D=3D PANTHOR_AW_STATE_READY ||
+> +		 atomic_read(&aw->state) =3D=3D PANTHOR_AW_STATE_GPU_GRANTED),
+> +		timeout_ms);
+> +}
+> +
+> +static void panthor_aw_post_yield_work(struct work_struct *work)
+> +{
+> +	struct panthor_aw *aw =3D
+> +		container_of(work, struct panthor_aw, post_yield_work);
+> +	struct panthor_device *ptdev =3D aw->ptdev;
+> +	struct device *dev =3D ptdev->base.dev;
+> +	int ret;
+> +
+> +	scoped_guard(spinlock_irqsave, &aw->lock) {
+> +		/* Something else has progressed the state to READY. */
+> +		if (atomic_read(&aw->state) !=3D PANTHOR_AW_STATE_SUSPEND_PENDING)
+> +			return;
+> +	}
+
+[Severity: Medium]
+Does anything actually advance aw->state out of
+PANTHOR_AW_STATE_SUSPEND_PENDING before panthor_aw_post_yield_work() runs?
+
+In panthor_aw_suspend(), after panthor_device_suspend_hw_components()
+finishes, __panthor_aw_suspend() returns 0 on
+PANTHOR_AW_STATE_SUSPEND_PENDING without setting the state to
+PANTHOR_AW_STATE_READY.  If WINDOW_IRQ_WINDOW_CLOSED fires just before
+panthor_aw_suspend() masks the IRQ, the device finishes runtime suspend
+still in PANTHOR_AW_STATE_SUSPEND_PENDING, so panthor_aw_post_yield_work()
+then calls panthor_sched_resume() and immediately wakes the GPU back up.
+
+During system sleep, pm_runtime_force_resume() can also see
+PANTHOR_AW_STATE_SUSPEND_PENDING before post_yield_work runs and fail
+system resume with -EAGAIN.
+
+> +
+> +	/*
+> +	 * Ensure in-progress resume is completed and prevent future RPM suspend
+> +	 * to keep the clocks turned on when accessing HW registers.
+> +	 */
+> +	pm_runtime_get_noresume(dev);
+> +	pm_runtime_barrier(dev);
+> +
+> +	ret =3D panthor_device_suspend_hw_components(ptdev);
+> +	if (ret)
+> +		dev_warn(dev, "Failed to suspend hardware components.");
+
+[Severity: High]
+Can panthor_device_suspend_hw_components() run here without first calling
+panthor_sched_suspend()?
+
+Unlike panthor_device_suspend(), neither panthor_aw_post_yield_work() nor
+the PANTHOR_AW_STATE_SUSPEND_PENDING branch of panthor_aw_resume()
+suspends and unbinds scheduler CSG slots or synchronizes with sched->lock.
+panthor_mmu_suspend() still releases every AS slot and resets
+vm->as.active_cnt to 0 and vm->as.id to -1 while groups remain bound in
+sched->csg_slots[].
+
+When hardware resumes later, tick_ctx_apply() skips group_bind_locked()
+and CSG programming because group->csg_id >=3D 0, leaving groups running
+against an unprogrammed MCU with no MMU AS.  Any later eviction in
+group_unbind_locked() then calls panthor_vm_idle() on active_cnt =3D=3D 0,
+triggering a refcount_t underflow and a vm->as.id =3D=3D -1 warning.
+
+[Severity: Medium]
+Does panthor_device_suspend_hw_components() stall on closed-window cache
+flushes here?
+
+When post_yield_work (or the PANTHOR_AW_STATE_SUSPEND_PENDING branch of
+panthor_aw_resume()) runs, the access window is already closed.
+panthor_mmu_suspend() calls panthor_mmu_as_disable() ->
+panthor_gpu_flush_caches() for every active AS slot, and each call waits
+100 ms in wait_event_timeout() for GPU_IRQ_CLEAN_CACHES_COMPLETED while
+holding hw_component_lock, slots_lock, and cache_flush_lock.
+
+Even after follow-up commit "drm/panthor: Tolerate access-window loss
+during HW waits", panthor_gpu_flush_caches() only checks
+panthor_aw_has_gpu_access() after the 100 ms timeout expires, so every
+yield still sleeps 100 ms per active address space (at least AS 0 plus
+each active user VM).  At this commit alone, it also leaves
+GPU_IRQ_CLEAN_CACHES_COMPLETED stuck in pending_reqs and triggers a
+spurious reset.
+
+> +
+> +	scoped_guard(spinlock_irqsave, &aw->lock)
+> +		panthor_aw_state_set(aw, PANTHOR_AW_STATE_READY);
+> +
+> +	/*
+> +	 * schedule an immediate tick to re-evaluate if there is any additional
+> +	 * work. This will request access to the GPU again and if the driver has
+> +	 * gone idle, it will yield GPU access via the runtime suspend path.
+> +	 */
+> +	panthor_sched_resume(ptdev);
+> +
+> +	pm_runtime_put_autosuspend(dev);
+> +}
+
+[Severity: High]
+Can this unconditional panthor_sched_resume() create an arbitration
+ping-pong loop between idle and busy access windows?
+
+When AW0 finishes work and enters its 50 ms autosuspend window, another
+window AW1 requesting the GPU causes the arbiter to send
+PART_CMD_YIELD_IDLE to AW0.  AW0 yields and runs
+panthor_aw_post_yield_work(), which queues an immediate tick_work().
+
+tick_work() calls panthor_device_resume_and_get() ->
+panthor_aw_ensure_gpu_access() before checking whether any group is
+runnable, sending VM_ARB_GPU_REQUEST even though AW0 is idle.  The arbiter
+then yields AW1, grants AW0, and immediately issues PART_CMD_YIELD_IDLE to
+AW0 again, preventing autosuspend and continuously cycling HW suspend and
+resume.
+
+> +
+> +static bool panthor_aw_schedule_post_yield_work(struct panthor_aw *aw)
+> +{
+> +	lockdep_assert_held(&aw->lock);
+> +
+> +	if (panthor_aw_state_try_set(aw, PANTHOR_AW_STATE_GPU_GRANTED,
+> +				     PANTHOR_AW_STATE_SUSPEND_PENDING)) {
+> +		queue_work(aw->wq, &aw->post_yield_work);
 > +		return true;
-> +	case PANTHOR_AW_STATE_RESET_ACTIVE:
-> +		return panthor_aw_is_open(ptdev->aw);
-> +	default:
-> +		break;
 > +	}
 > +
 > +	return false;
 > +}
-> +
-> +int panthor_aw_pre_reset(struct panthor_device *ptdev)
-> +{
-> +	struct panthor_aw *aw =3D ptdev->aw;
-> +
-> +	if (!aw)
-> +		return 0;
-> +
-> +	guard(spinlock_irqsave)(&aw->lock);
-> +
-> +	if (!panthor_aw_state_try_set(ptdev->aw, PANTHOR_AW_STATE_GPU_GRANTED,
-> +				      PANTHOR_AW_STATE_RESET_ACTIVE))
-> +		return -EAGAIN;
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Can panthor_aw_pre_reset() race with panthor_aw_resume() and run a GPU reset
-concurrently with panthor_device_resume_hw_components()?
-
-panthor_aw_request() sets aw->state to PANTHOR_AW_STATE_GPU_GRANTED on
-WINDOW_OPENED, before panthor_aw_resume() calls
-panthor_device_resume_hw_components(). Because panthor_aw_pre_reset() does
-not synchronize with ptdev->pm.hw_component_lock or check
-ptdev->pm.hw_component_state, an ioctl path such as
-panthor_query_timestamp_info() can resume hardware components while reset is
-running:
-
-CPU0                              CPU1
-panthor_aw_resume()
-  panthor_aw_request()
-    state =3D GPU_GRANTED
-  panthor_device_resume_hw_components()
-                                  panthor_device_reset_work()
-                                    panthor_aw_pre_reset()
-                                      state =3D RESET_ACTIVE
-                                    panthor_hw_soft_reset()
-    panthor_pwr_resume()            <-- clears PWR_IRQ_RESET_COMPLETED
-    ... fails, suspends HW ...
-  __panthor_aw_suspend()            <-- RESET_ACTIVE unhandled, 5s timeout
-
-Besides racing PWR, MMU, and FW register programming, if
-panthor_device_resume_hw_components() fails due to the concurrent reset, its
-error path suspends hardware underneath the reset worker (which can fail
-panthor_fw_post_reset() and permanently unplug the device) and
-__panthor_aw_suspend() stalls for 5 seconds waiting for READY while
-panthor_aw_post_reset() restores GPU_GRANTED with hardware suspended.
-
-> +void panthor_aw_post_reset(struct panthor_device *ptdev)
-> +{
-> +	struct panthor_aw *aw =3D ptdev->aw;
-> +
-> +	if (!aw)
-> +		return;
-> +
-> +	guard(spinlock_irqsave)(&aw->lock);
-> +
-> +	panthor_aw_state_try_set(aw, PANTHOR_AW_STATE_RESET_ACTIVE,
-> +				 PANTHOR_AW_STATE_GPU_GRANTED);
-> +
-> +	if (!panthor_aw_is_open(aw))
-> +		panthor_aw_schedule_post_yield_work(aw);
->  }
 
 [Severity: Medium]
-Can panthor_aw_post_reset() expose a transient PANTHOR_AW_STATE_GPU_GRANTED
-state when the hardware window is already closed?
+Should aw->wq be allocated with WQ_MEM_RECLAIM?
 
-panthor_aw_state_try_set() publishes GPU_GRANTED and wakes aw->waitqueue
-before the MMIO read in panthor_aw_is_open(aw) transitions the state to
-PANTHOR_AW_STATE_SUSPEND_PENDING. Lockless readers such as
-panthor_aw_has_gpu_access() and panthor_aw_resume() can observe GPU_GRANTED
-during that window and proceed as if GPU access were active just before
-post_yield_work suspends hardware components.
+tick_work() and queue_run_job() run on sched->wq (allocated with
+WQ_MEM_RECLAIM for the dma-fence signaling path) and now wait in
+panthor_device_resume_and_get() for post_yield_work to clear
+PANTHOR_AW_STATE_SUSPEND_PENDING (and for msg_retry_work when the send
+FIFO is busy).  Because aw->wq is allocated without WQ_MEM_RECLAIM, worker
+allocation can stall under memory reclaim waiting on a Panthor dma-fence,
+blocking the scheduler until PANTHOR_AW_STATE_TRANSITION_TIMEOUT_MS
+expires.
 
-Checking panthor_aw_is_open(aw) first under aw->lock and transitioning
-directly from RESET_ACTIVE to SUSPEND_PENDING when closed avoids the
-transient state and spurious wakeup.
+[ ... ]
 
-[Severity: Medium]
-Can delayed INT_CLEAR in panthor_aw_irq_raw_hander() drop a WINDOW_CLOSED
-interrupt that arrives right after panthor_aw_post_reset()?
-
-panthor_aw_irq_raw_hander() clears INT_CLEAR at the very end, after
-panthor_aw_handle_window_closed() has already released aw->lock:
-
-CPU0 (aw irq)                     CPU1
-status =3D INT_STAT (CLOSED)
-panthor_aw_handle_window_closed()
-  sees RESET_ACTIVE, returns
-                                  panthor_aw_post_reset()
-                                    state =3D GPU_GRANTED
-                                    panthor_aw_is_open() =3D=3D true
-                                  <window closes, latches new CLOSED>
-gpu_write(..., INT_CLEAR, status) <-- clears newly latched WINDOW_CLOSED
-
-Because no further interrupt fires, aw->state stays stuck in GPU_GRANTED on
-a closed window and post-yield cleanup is missed. Clearing INT_CLEAR before
-processing window events would prevent wiping a newly latched interrupt.
-
-[Severity: Medium]
-When panthor_aw_post_reset() schedules post_yield_work, can
-panthor_fw_mcu_halted() cause the next resume to skip reloading firmware?
-
-panthor_aw_post_yield_work() calls panthor_device_suspend_hw_components() ->
-panthor_fw_suspend() -> panthor_fw_pre_reset(ptdev, false). Because
-panthor_fw_mcu_halted() returns true whenever !panthor_aw_has_gpu_access(),
-panthor_fw_wait_mcu_halted() succeeds immediately and sets
-ptdev->reset.fast =3D true even though the hung MCU was never cleanly halte=
-d.
-
-On the next resume via panthor_aw_ensure_gpu_access() -> panthor_aw_resume()
--> panthor_fw_post_reset(), which lacks the fast-to-slow fallback of
-panthor_device_resume(), panthor_reload_fw_sections() is skipped on
-corrupted or unhalted firmware RAM.
-
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/p=
-anthor/panthor_device.c
-> index f8549a1baef80..9257ef02acfd7 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.c
-> +++ b/drivers/gpu/drm/panthor/panthor_device.c
-> @@ -140,14 +140,27 @@ static void panthor_device_reset_work(struct work_s=
-truct *work)
->  		return;
+> @@ -463,23 +548,48 @@ int panthor_aw_resume(struct panthor_device *ptdev)
+>  	struct panthor_aw *aw =3D ptdev->aw;
+>  	int ret;
 > =20
->  	panthor_sched_pre_reset(ptdev);
-> +	if (panthor_aw_pre_reset(ptdev) =3D=3D -EAGAIN) {
-> +		atomic_set(&ptdev->reset.pending, 0);
-> +		panthor_sched_post_reset(ptdev, false);
-> +		goto out_dev_exit;
+> +	/* resume hw components directly if AW is not supported */
+>  	if (!aw)
+> -		return 0;
+> +		return panthor_device_resume_hw_components(ptdev);
+> =20
+>  	panthor_aw_irq_resume(&aw->irq);
+> -	enable_and_queue_work(aw->wq, &aw->msg_retry_work);
+> +	if (atomic_read(&ptdev->pm.state) =3D=3D PANTHOR_DEVICE_PM_STATE_RESUMI=
+NG)
+> +		enable_and_queue_work(aw->wq, &aw->msg_retry_work);
+
+[Severity: Medium]
+Can queue_run_job() enter panthor_aw_resume() while system suspend is
+tearing down hardware or after clocks are disabled?
+
+panthor_sched_pre_suspend() only disables tick_work, leaving per-queue
+drm_gpu_scheduler workers running on non-freezable sched->wq during
+pm_runtime_force_suspend():
+
+CPU0                              CPU1 (sched->wq)
+panthor_device_system_suspend()
+  pm_runtime_force_suspend()
+    pm_runtime_disable()
+    panthor_device_suspend()
+      panthor_aw_suspend()
+      clk_disable_unprepare()
+                                  queue_run_job()
+                                    panthor_device_resume_and_get()
+                                      rpm_resume() -> 1 (RPM_ACTIVE)
+                                      panthor_aw_ensure_gpu_access()
+                                        panthor_aw_resume()
+                                          panthor_aw_irq_resume() <-- MMIO
+
+Because pm_runtime_force_suspend() leaves runtime_status and last_status
+at RPM_ACTIVE with disable_depth > 0, rpm_resume() returns 1 and
+panthor_aw_resume() proceeds without checking ptdev->pm.state, writing AW
+registers and resuming hardware against clock-gated MMIO.
+
+> =20
+> +again:
+>  	ret =3D panthor_aw_request(aw);
+> +	if (ret)
+> +		goto err_out;
+> +
+> +	ret =3D panthor_device_resume_hw_components(ptdev);
+>  	if (ret) {
+> -		drm_warn(&ptdev->base, "Timedout waiting for GPU to be granted");
+> +		/* Yield GPU access if HW components failed to resume */
+> +		__panthor_aw_suspend(aw);
+>  		goto err_out;
+>  	}
+> =20
+> -	return 0;
+> +	switch (atomic_read(&aw->state)) {
+> +	case PANTHOR_AW_STATE_SUSPEND_PENDING:
+> +		/*
+> +		 * WINDOW_CLOSED won the race. Suspend components before the
+> +		 * caller can disable clocks. post_yield_work will transition
+> +		 * state to READY after this PM transition completes.
+> +		 */
+> +		panthor_device_suspend_hw_components(ptdev);
+> +		ret =3D -EAGAIN;
+> +		break;
+> +	case PANTHOR_AW_STATE_GPU_GRANTED:
+> +		return 0;
+> +	default:
+> +		goto again;
 > +	}
 
 [Severity: High]
-Can running panthor_sched_pre_reset() before panthor_aw_pre_reset()
-terminate innocent groups and underflow vm->as.active_cnt when the access
-window is already closed?
+Can concurrent panthor_aw_resume() callers and panthor_aw_post_yield_work()
+race here when the device is already RPM_ACTIVE?
 
-panthor_aw_post_yield_work() suspends FW and MMU (resetting
-vm->as.active_cnt to 0 via panthor_vm_release_as_locked()) without calling
-panthor_sched_suspend(), leaving groups bound in sched->csg_slots[]. When
-panthor_sched_pre_reset() runs panthor_sched_suspend() over a closed window,
-every bound CSG slot times out waiting for acks and escalates to termination
-before panthor_aw_pre_reset() returns -EAGAIN, and group_unbind_locked() ->
-panthor_vm_idle() decrements the zeroed vm->as.active_cnt, triggering a
-refcount underflow.
+tick_work(), queue_run_job(), and panthor_query_timestamp_info() can call
+panthor_aw_ensure_gpu_access() -> panthor_aw_resume() concurrently without
+common serialization, and pm_runtime_barrier() in post_yield_work returns
+immediately in RPM_ACTIVE:
 
-Note that moving panthor_aw_pre_reset() ahead of panthor_sched_pre_reset()
-as-is would stall cancel_delayed_work_sync(&sched->tick_work) while
-RESET_ACTIVE is set, so quiescing scheduler work needs to be separated from
-panthor_sched_suspend().
+CPU0 (resume A)           CPU1 (post_yield_work)    CPU2 (resume B)
+panthor_aw_resume()
+  resume_hw_components()
+  sees SUSPEND_PENDING
+                          suspend_hw_components()
+                          state =3D READY
+                                                    panthor_aw_resume()
+                                                      state =3D GPU_GRANTED
+                                                      resume_hw_components()
+                                                      returns 0, uses GPU
+  suspend_hw_components() <-- shuts down active HW
+
+A similar race lets CPU0 observe CPU2's new GPU_GRANTED state and return 0
+before CPU2 has resumed hardware, or lets a failing caller invoke
+__panthor_aw_suspend() while another caller is resuming hardware.  In
+addition, panthor_aw_irq_resume() is called unconditionally even when
+ptdev->pm.state !=3D PANTHOR_DEVICE_PM_STATE_RESUMING, asymmetric with the
+err_out path.
+
+[Severity: Medium]
+Can the default: goto again branch leave hw_component_state marked ACTIVE
+when WINDOW_CLOSED arrives before panthor_device_resume_hw_components()?
+
+On the RPM_ACTIVE path (panthor_aw_ensure_gpu_access()),
+pm_runtime_barrier() in post_yield_work does not block:
+
+CPU0 (panthor_aw_resume)          CPU1 (post_yield_work)
+panthor_aw_request() -> GRANTED
+  <WINDOW_CLOSED -> SUSPEND_PENDING>
+                                  suspend_hw_components() (no-op)
+                                  state =3D READY
+resume_hw_components()
+  writes HW regs on closed AW
+  hw_component_state =3D ACTIVE
+switch (aw->state) -> READY
+  default: goto again;
+panthor_aw_request() -> GRANTED
+resume_hw_components() -> 0       <-- skips HW init (already ACTIVE)
+
+Once follow-up commit "drm/panthor: Tolerate access-window loss during HW
+waits" makes closed-window waits return 0, the first
+panthor_device_resume_hw_components() marks hw_component_state ACTIVE
+without initializing hardware, and default: goto again does not suspend
+components before retrying.  If a second caller re-acquires GPU_GRANTED
+before CPU0 enters panthor_fw_start()'s wait, CPU0 instead hits -ETIMEDOUT
+and revokes the second caller's grant via __panthor_aw_suspend().
 
 [Severity: High]
-Does clearing ptdev->reset.pending here (and after panthor_aw_post_reset()
-when GPU access is lost mid-reset) lose the slow-reset requirement after a
-hang?
+Can panthor_device_reset_work() race with
+panthor_device_resume_hw_components() during runtime-active GPU
+reacquisition?
 
-Unlike the runtime PM suspend bailout earlier in panthor_device_reset_work()
-that leaves ptdev->reset.pending set so panthor_device_resume() forces
-ptdev->reset.fast =3D false, clearing reset.pending to 0 allows
-panthor_aw_post_yield_work() to overwrite ptdev->reset.fast =3D true and
-prevents panthor_device_resume() from forcing a slow reset. Subsequent
-resumes then skip panthor_reload_fw_sections() and can repeatedly fail to
-boot the MCU.
+Because post_yield_work suspends hardware while ptdev->pm.state stays
+PANTHOR_DEVICE_PM_STATE_ACTIVE, panthor_aw_request() can transition
+aw->state to PANTHOR_AW_STATE_GPU_GRANTED before
+panthor_device_resume_hw_components() runs:
 
->  	panthor_fw_pre_reset(ptdev, true);
->  	panthor_mmu_pre_reset(ptdev);
+CPU0 (timestamp ioctl)            CPU1 (panthor_device_reset_work)
+panthor_aw_resume()
+  panthor_aw_request() -> GRANTED
+  resume_hw_components()
+    lock(hw_component_lock)
+    panthor_fw_start() (sleeping)
+                                  pm.state =3D=3D ACTIVE
+                                  panthor_sched_pre_reset()
+                                  panthor_fw_pre_reset()
+                                    MCU_CONTROL_DISABLE <-- collides
+    panthor_fw_start() fails
+    mmu/gpu/pwr_suspend()         panthor_fw_post_reset() fails
+                                  panthor_device_unplug() <-- fatal
+
+Even after follow-up commit "drm/panthor: Prevent missed post-yield
+cleanup due to reset" adds panthor_aw_pre_reset(),
+panthor_device_reset_work() still does not acquire hw_component_lock or
+check hw_component_state, and panthor_query_timestamp_info() is not
+stopped by panthor_sched_pre_reset().  In this commit alone, a reset while
+the window is closed also unplugs the device immediately.
+
+[ ... ]
+
+> +int panthor_aw_ensure_gpu_access(struct panthor_device *ptdev)
+> +{
+> +	int ret;
 > +
->  	panthor_hw_soft_reset(ptdev);
+> +	if (!ptdev->aw)
+> +		return 0;
+> +
+> +again:
+> +	ret =3D panthor_aw_resume(ptdev);
+> +	if (ret !=3D -EAGAIN)
+> +		return ret;
+> +
+> +	ret =3D panthor_aw_state_wait_transition(
+> +		ptdev->aw, PANTHOR_AW_STATE_TRANSITION_TIMEOUT_MS);
+> +	if (ret)
+> +		return ret;
+> +
+> +	goto again;
+> +}
+
+[Severity: High]
+Does panthor_aw_ensure_gpu_access() need a drm_dev_enter() guard to
+prevent post-unplug MMIO and a NULL pointer dereference?
+
+queue_run_job() (whose per-queue scheduler workers are not stopped by
+panthor_sched_unplug()) and panthor_query_timestamp_info() both call
+panthor_device_resume_and_get() without holding drm_dev_enter().  After
+panthor_device_unplug() runs panthor_fw_unplug() (freeing section BOs and
+setting ptdev->fw->vm =3D NULL), pm_runtime_resume_and_get() still returns 0
+because panthor_device_resume() skips hardware on !drm_dev_enter().
+
+panthor_aw_ensure_gpu_access() -> panthor_aw_resume() then touches AW MMIO
+and calls panthor_device_resume_hw_components() -> panthor_fw_resume() ->
+panthor_vm_active(ptdev->fw->vm), immediately dereferencing NULL vm->ptdev
+before panthor_vm_active() checks drm_dev_enter().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/p=
+anthor/panthor_device.c
+> index ba5252c27410f..f8549a1baef80 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.c
+> +++ b/drivers/gpu/drm/panthor/panthor_device.c
+
+[ ... ]
+
+> @@ -577,11 +579,11 @@ int panthor_device_resume(struct device *dev)
+>  			atomic_set(&ptdev->reset.pending, 0);
+>  		}
+> =20
+> -		ret =3D panthor_device_resume_hw_components(ptdev);
+> +		ret =3D panthor_aw_resume(ptdev);
+>  		if (ret && ptdev->reset.fast) {
+>  			drm_err(&ptdev->base, "Fast reset failed, trying a slow reset");
+>  			ptdev->reset.fast =3D false;
+> -			ret =3D panthor_device_resume_hw_components(ptdev);
+> +			ret =3D panthor_aw_resume(ptdev);
+>  		}
 
 [Severity: Medium]
-Should panthor_gpu_suspend() also transition the access window to
-PANTHOR_AW_STATE_RESET_ACTIVE around panthor_hw_soft_reset()?
+Should the fast-to-slow reset fallback wrap
+panthor_device_resume_hw_components() rather than panthor_aw_resume()?
 
-panthor_gpu_suspend() is the other caller of panthor_hw_soft_reset() when
-!ptdev->reset.fast, and both panthor_aw_suspend() and the error path of
-panthor_device_resume_hw_components() invoke it while aw->state is
-GPU_GRANTED and aw->irq is active. A reset-induced WINDOW_CLOSED event then
-moves aw->state to SUSPEND_PENDING so __panthor_aw_suspend() returns 0
-without sending VM_ARB_GPU_STOPPED, leaving the arbiter tracking this AW as
-still granted and rejecting future VM_ARB_GPU_REQUEST calls with -EEXIST.
+Wrapping panthor_aw_resume() treats AW-level errors (-EAGAIN from
+PANTHOR_AW_STATE_SUSPEND_PENDING, -ETIMEDOUT, -EOPNOTSUPP) as firmware
+fast-reset failures, logging a spurious error and clearing
+ptdev->reset.fast so the next resume does a full firmware reload.  For
+-EAGAIN, post_yield_work is blocked in pm_runtime_barrier() until
+panthor_device_resume() returns, so the immediate retry is guaranteed to
+fail again; for -ETIMEDOUT, it doubles the 5-second wait.
 
-> +
->  	panthor_hw_l2_power_on(ptdev);
->  	panthor_mmu_post_reset(ptdev);
->  	ret =3D panthor_fw_post_reset(ptdev);
-> +	if (ret && !panthor_aw_has_gpu_access(ptdev))
-> +		ret =3D 0;
-> +
-> +	panthor_aw_post_reset(ptdev);
->  	atomic_set(&ptdev->reset.pending, 0);
->  	panthor_sched_post_reset(ptdev, ret !=3D 0);
+Conversely, when panthor_aw_ensure_gpu_access() calls panthor_aw_resume()
+while RPM_ACTIVE, there is no fast-to-slow reset fallback if fast firmware
+resume fails.
 
-[Severity: Medium]
-Can a transient window close-and-reopen during reset leave L2 off or the
-MCU unbooted?
-
-If WINDOW_STATUS_WINDOW_OPEN is 0 during panthor_hw_l2_power_on() or
-panthor_fw_post_reset(), L2 power-on failure is ignored and
-panthor_fw_post_reset() either fails (suppressed to 0 here) or returns 0
-early with ptdev->fw->booted =3D=3D false. Because panthor_aw_post_reset() =
-does
-a separate live panthor_aw_is_open(aw) read and WINDOW_OPENED was ignored in
-RESET_ACTIVE, a window reopen before panthor_aw_post_reset() skips
-post_yield_work and resumes scheduling on an uninitialized GPU.
-
-> diff --git a/drivers/gpu/drm/panthor/panthor_pwr.c b/drivers/gpu/drm/pant=
-hor/panthor_pwr.c
-> index 66a2c54b070dc..eef400c4bc6fb 100644
-> --- a/drivers/gpu/drm/panthor/panthor_pwr.c
-> +++ b/drivers/gpu/drm/panthor/panthor_pwr.c
-> @@ -113,6 +113,9 @@ static int panthor_pwr_reset(struct panthor_device *p=
-tdev, u32 reset_cmd)
->  		if (reset_pending(ptdev)) {
->  			drm_WARN(&ptdev->base, 1, "Reset already pending");
->  		} else {
-> +			if (!panthor_aw_has_gpu_access(ptdev))
-> +				return 0;
-> +
->  			ptdev->pwr->pending_reqs |=3D PWR_IRQ_RESET_COMPLETED;
->  			gpu_write(pwr->irq.iomem, INT_CLEAR, PWR_IRQ_RESET_COMPLETED);
->  			panthor_pwr_write_command(ptdev, reset_cmd, 0);
+> @@ -650,7 +652,7 @@ int panthor_device_suspend(struct device *dev)
+>  		 * The end of the reset will happen in the resume path though.
+>  		 */
+>  		panthor_sched_suspend(ptdev);
+> -		panthor_device_suspend_hw_components(ptdev);
+> +		panthor_aw_suspend(ptdev);
+>  		drm_dev_exit(cookie);
+>  	}
 
 [Severity: Medium]
-Can panthor_pwr_reset_soft() and panthor_pwr_l2_power_on() fail with
-spurious errors before reaching this check when the access window is already
-closed?
+Are post_yield_work and the new -EAGAIN return from
+panthor_device_resume() handled on system PM and device unplug?
 
-panthor_pwr_reset()'s sole caller, panthor_pwr_reset_soft(), reads
-PWR_STATUS first and returns -EOPNOTSUPP with a "RESET_SOFT not allowed"
-error when the closed window reads back 0. Likewise,
-panthor_pwr_l2_power_on() lacks the panthor_aw_has_gpu_access() check that
-panthor_pwr_l2_power_off() has, so it logs a spurious warning and returns
--EPERM on a closed window.
+panthor_device_system_suspend() does not flush or disable
+aw->post_yield_work before pm_runtime_force_suspend().  Because
+pm_runtime_force_suspend() invokes panthor_device_suspend() without
+setting RPM_SUSPENDING, pm_runtime_barrier() in post_yield_work does not
+wait for it, allowing panthor_device_suspend_hw_components() to run
+concurrently with panthor_sched_suspend().
+
+In addition, only panthor_device_resume_and_get() retries -EAGAIN from
+panthor_aw_resume().  panthor_device_system_resume() (via
+pm_runtime_force_resume()) propagates -EAGAIN and fails system resume,
+while panthor_device_unplug() hits drm_WARN_ON() on pm_runtime_get_sync()
+and skips hardware teardown.
+
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/p=
+anthor/panthor_device.h
+> index fd7787a5ddffe..7587b77d24cd9 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.h
+> +++ b/drivers/gpu/drm/panthor/panthor_device.h
+
+[ ... ]
+
+> @@ -473,8 +477,26 @@ static inline int panthor_device_resume_and_get(stru=
+ct panthor_device *ptdev)
+>  	 * succeeded. Given resume errors are not expected, this is probably
+>  	 * something we can live with.
+>  	 */
+> -	if (ret && atomic_cmpxchg(&ptdev->pm.recovery_needed, 1, 0) =3D=3D 1)
+> -		pm_runtime_set_suspended(ptdev->base.dev);
+> +	if (ret) {
+> +		if (atomic_cmpxchg(&ptdev->pm.recovery_needed, 1, 0) =3D=3D 1)
+> +			pm_runtime_set_suspended(ptdev->base.dev);
+> +
+> +		if (ret =3D=3D -EAGAIN) {
+> +			ret =3D panthor_aw_wait_transition_complete(ptdev);
+> +			if (ret)
+> +				return ret;
+> +
+> +			goto again;
+> +		}
+
+[Severity: Medium]
+Can this unbounded -EAGAIN retry loop spin forever on a non-AW runtime PM
+error?
+
+rpm_callback() in drivers/base/power/runtime.c converts -EACCES from
+supplier or PM domain callbacks into -EAGAIN.  When that happens on an
+AW-enabled device while aw->state is already PANTHOR_AW_STATE_READY or
+PANTHOR_AW_STATE_GPU_GRANTED, panthor_aw_wait_transition_complete()
+returns 0 immediately without sleeping, turning goto again into a tight
+infinite busy-loop.
+
+Similarly, the goto again loop in panthor_aw_ensure_gpu_access() has no
+retry bound or unplug check and uses an uninterruptible wait, so repeated
+window closures can hang callers indefinitely.
+
+> +
+> +		return ret;
+> +	}
+> +
+> +	ret =3D panthor_aw_ensure_gpu_access(ptdev);
+> +	if (ret) {
+> +		pm_runtime_put_autosuspend(ptdev->base.dev);
+> +		return ret;
+> +	}
+
+[Severity: Medium]
+Can panthor_aw_ensure_gpu_access() avoid taking locks and writing MMIO on
+the steady-state active fast path?
+
+queue_run_job(), tick_work(), and panthor_query_timestamp_info() call
+panthor_device_resume_and_get() on every active job, tick, and timestamp
+query.  Even when aw->state is already PANTHOR_AW_STATE_GPU_GRANTED and
+hw_component_state is PANTHOR_DEVICE_PM_STATE_ACTIVE, panthor_aw_resume()
+unconditionally takes pirq->lock (with an uncached INT_MASK MMIO write),
+aw->lock, and the global hw_component_lock mutex.  Gating
+panthor_aw_irq_resume() on PANTHOR_DEVICE_PM_STATE_RESUMING and checking
+the steady granted-and-active state first would avoid that contention.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209161518.3540=
-772-1-karunika.choo@arm.com?part=3D16
+772-1-karunika.choo@arm.com?part=3D14
