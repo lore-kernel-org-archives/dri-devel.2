@@ -2,148 +2,108 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65F7606A699
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71AB606A32A
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Phjl0uvu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ce30oFSy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZNZ9EJl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21A83112600;
-	Wed,  9 Dec 2026 19:26:49 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BAEBF1125F9
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:26:37 +0000 (UTC)
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9Fg3l62095738
- for <dri-devel@lists.freedesktop.org>; Wed, 9 Dec 2026 19:26:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=zoEQL1NENhh
- Ipvcfl9pANJnCtAsJtq3TQep56LuQZmw=; b=Phjl0uvua66SvXKM9WIfgHIwggk
- wASSgZ0be2JgKeI1rzbwQE8jRlALWWRT1u4hSOTfgdSHZ7ZT+NFNKQnWwnwk/Bfc
- P6bGILCrM1iu6gimTNZiemERub/66/FtskvUG1iLjh6/wU9ydvCtbHALhMnT1k7/
- +vrkibQ+JXRKKbjom1/Jzda6tyYxCiCetuZ68z7obJSvDk0b6iF8CfkpxPkDZcgy
- LCTgQgPxN1V4t3nzQwtgFtxREpDcR0glBnAeAifH4AUim59x9WnYQ2HqYYubH56a
- tVH/KGFJ63FUpsbeN4vN6CR4IKzPHl2QgwxLbB5mlhzkUzQARt+vledbi5w==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com
- [209.85.215.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8muhd96-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 19:26:37 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id
- 41be03b00d2f7-cddf142187aso778491a12.2
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 11:26:37 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5EABE112606;
+	Wed,  9 Dec 2026 19:33:14 +0000 (UTC)
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com
+ [209.85.208.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 909D9112605
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:33:08 +0000 (UTC)
+Received: by mail-ed1-f46.google.com with SMTP id
+ 4fb4d7f45d1cf-6b7ddb99db4so1826491a12.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 11:33:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796844787; cv=none;
+ d=google.com; s=arc-20260327;
+ b=VS9KPVk/IMJChKV5YNIOvCDB3SnwdYqulvhWsVHbbNi3aZZwFVt9xj5QnyNEsO9Jkz
+ 7QProIgDwfuNLYvAfwd9TDrSv44Mi+I5b1XM4iNtUlu1MneGNQesTO4ZppxNFeRDgSvG
+ JmgL225O+jfwBZf/nnmfPh1cSRnQKBallVO5C57L0gSUXmDgF7+SrJU+1mWYi5Mg13YN
+ jjVrGHimiC4ZGC7XaF3m9N8vp9mvL+rIjfF8Ywc5nEZ286kbtn5cTf/KWTlH41H8u1IR
+ N2XzARUSYb0JYvjpPyfgB2HVt66DnPdKhw3/Ap/nip/1YQbjaMUFc9yYONgd1CivZOyH
+ G+Kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=4DxAaeSXmePE4icCIEXU3ktBKVwM1Azb0LA8JHbafN4=;
+ fh=bj0OGuVoMa1Ov3vTycEX9kog2qaT5RVAIwUYC1S58MY=;
+ b=Z1WEebjcQ3lrDixU1YVqBXv+ODydF9Y+y63H7T8t3+rxw/Hrq59//NikiLRTTl7KC5
+ ya6iGmwvCDJj8Jl04op3rXBautJ+huxTzAwynH95Rv8Fje1hd9XrEiIQHhtXZIzKpnNp
+ TFS+umFBeA4bwkEo9k+hROVGMndL+MZTub6ICtah6g6HlGmNLut/7ypsEQ6pCgD1nQ9n
+ oW+TcwmvpRG30Q4ec2f7b5GdqFtKULflp9pIXUmVsfEu96ZDcSzKbiYgnXXQqQ9arMqo
+ BXUkVTvk8FN2AzSICaHetsmH3kNQlUIdH71z2C8DfRWM9EguuQ3pVdiZvaHWCse5ga+V
+ Th4A==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796844396; x=1797449196;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=zoEQL1NENhhIpvcfl9pANJnCtAsJtq3TQep56LuQZmw=;
- b=ce30oFSyDMEYOAaFzUFm3ePJPTM8XFkucijtepM+QjSqhlsbXh2pwpOzRjlAq6vXol
- 3xcEX9USkBcEQD70mUxSDtGgWzFsS2CjJFJ+HOgbnUebmj17PoJkKuAK+JbLUlQtx26S
- wpnGoAPURSj7N82ehBO3mdbFx17e9nL4JPKnBC/OdAWLmGkY4c6tGiHAUH8wCVFbNN3u
- EH1Jkcse0ceynmeO2gU47Vn0IoLBiiCbbkepG7jJ3bzQuXx6GFRnaEOANSc5a9O3bXa1
- irhqJaShOkzO9kVDrIn4Ml/eSl+8z1m20xBP7pq9jMk3PMRHEVusR0Ghkes+hdLSXjc5
- XbZA==
+ d=gmail.com; s=20260707; t=1796844787; x=1797449587; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=4DxAaeSXmePE4icCIEXU3ktBKVwM1Azb0LA8JHbafN4=;
+ b=oZNZ9EJlSbSlrC4C/g2siM8nfQ16j8XYYknjvyRq9t8aYF9JjI4Pekyxoq/CYLj5tE
+ lP9ybWta5hk0T2Dz2R6jpwjVrdBy7ZiMMZQItjQDEqtH9IhqdKEIscc2XkVsaI49M1Hu
+ 1+8xqypOPop6EyIx5TsbHOt5zjOYh2kly97a83kjgfwKuZ0BL/6JbDZY6qTgGx2QGRMG
+ 6uWsPk3hTbuJDJdK6pdl2X00XrQmwgT1RmebAf5vyTTwcekE06P1tAc6xNuBRt3Z7RuN
+ /vrBCYXIF3ks4sxEZNfW2bcMlD58o2JRLzbt/pGS9NlPED7z5QFg9MRt9LQwO7jXsnM8
+ pAJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796844396; x=1797449196;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=zoEQL1NENhhIpvcfl9pANJnCtAsJtq3TQep56LuQZmw=;
- b=M8soX3M2Vu8GnlZxLQmu07BN8HA9yJq/DKtOQhYFuCQ4ZWSGLwFPPffURS2mMhrgKb
- n+wyotBiBEXGHtczKO/FOpCKAX6rQ/c3S6xWw7tdsz8WwdjoL+exNZvVx0S1uv6fZJiL
- T15zYCpsppiU8WSHf0VZwwlhICEpiZ67QgcDvJ9XUp0ww6EtabkmMlnBgyt/b8zZbLIA
- n5E3jMyhWnnpGVP/S6AF9OVGoXKJQf9lHZYr6eYLvRL2H7XCdo5T8n7+E5jTwvS7VY1K
- +IBAUzKYjByUGhAnHDKjseK4e81kDkU1tevYfrEiQoaqmUlRFEgbAGO1x9rEXCqwn5nw
- /RLw==
+ d=1e100.net; s=20260707; t=1796844787; x=1797449587;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=4DxAaeSXmePE4icCIEXU3ktBKVwM1Azb0LA8JHbafN4=;
+ b=VTgk+6iOX5RpWaPKoIr8+57JMFwRi3cD5BYnXoJ2fW/bckWEVfRi8O1KHWVL3dXBj3
+ Fg6QjYIMnqykdnHNBKkCDyJ50uMN9Z96hnbgfkQFEmHrKf6Z9SuDW0Szxus+ryfufHcm
+ 9N4gZulP101WZfJC9ysaDsNJCnCJxAaprIDUpCLmQb/tWcsn0ZriX+86Dp3kRnJWZCf3
+ BHN3YYS6AFZp5YiK7uSNe1aIa+go9FPxVB/vzWYNCRborYAMi5F7YhOlwWy4CWLcye7Z
+ 3jA1B5i/ad3CzUOzTq3eSojhJyj7YeKyosRtak3OV6IRIlCORObiavECtMAq54vOqx+Q
+ 2zcQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGlJrI16JqZxnwnUl3GmGgXIkQDdhmP9doolQ03G1sTCrSc3xAeyQJMyQg7yYO9ecqKz8an8qjtlLY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFEPjiKDraYCmb1z76nUzSNE8WCrgNK0lrJvglvXRhQ2wFQp/uH
- SbmFdi8vzdxcnmzGDJFMEAoM2hAM7lwyhf7VwwWYnfanS8F6h5z6KHa+RFbQKo80j3rWIvP6KtY
- 2MXjTrcQnFUx2PcpqX9ffbIrWM/KNHEcubJJ7MDVsSzlgD9QFJJxtZxtE5KOfKvQdTzC7ehA=
-X-Gm-Gg: AZFdTZdO8o55DYsJruwvxxhbak6DNuWQo2wr0FqSiItxooe+lHHzdCxvoDomVzjvQ41
- b88QLHqn40Q0U2FZmK737HLJGBMF+OkVPtMd1PzKCBY4QeVhFOjBVk1TNjOyhqPj3gaqFra9CHD
- hbzwayOm96CqcYLyZcIl+gbGnldaqakeTxq54jmhvt6fv7mEGw4dRx1+SVSr6iEj+3W6D32eaOh
- uFxQ8T7VZDXy0sTpbK4ah+2rgmYVvfXpkF4jJbBB9+B93GGj58wHcC0286eeeE/0a1MBxQFpZpu
- q9iWcsEax/9w26dFErcTc1IkCSckJlSbgm/2xnG2nubdfYf4n8BZSqwbXecuCCZUmIJHlUK8BoM
- ss+FBU1CYVhQIhDrBoDB+9szNQdnEkryRte6LEocjcYVCDWJG4SvmoIohx7qtW+9THAuqvABoOd
- DL
-X-Received: by 2002:a17:90b:1d04:b0:3b0:d070:3c46 with SMTP id
- 98e67ed59e1d1-3b86f59700emr3661220a91.12.1796844396354; 
- Wed, 09 Dec 2026 11:26:36 -0800 (PST)
-X-Received: by 2002:a17:90b:1d04:b0:3b0:d070:3c46 with SMTP id
- 98e67ed59e1d1-3b86f59700emr3661189a91.12.1796844395769; 
- Wed, 09 Dec 2026 11:26:35 -0800 (PST)
-Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.26.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 11:26:35 -0800 (PST)
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- "Bryan O'Donoghue" <bod@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
- netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
- ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
- Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: [PATCH v4 9/9] firmware: qcom: pas: remove qcom_pas_auth_and_reset()
-Date: Thu, 10 Dec 2026 00:54:51 +0530
-Message-ID: <20261209192451.2978605-10-mukesh.ojha@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+ AL+hErHwJgbtb2K2DU3wYGhF/mfb/dje+OH46qQ/wXFAlh2K/xNcoRapTYsMJtwOCWY/osZ7m/jPi1fQqB4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFH5VPJZ/shq+cxzM2cofjTK26sbUTDNx8cKuGgewLUwlgG62Mu
+ 5KEMD4JvmNbJzA2Djk4sKFCx64DbPda19fQk1lqUg2SdMM9fbT1B4hGrjw7d88AMbxI5bSfgljz
+ 8kAUx/2ysndS4PRDb96R7U4W9SfqQX1k=
+X-Gm-Gg: AZFdTZfs5GBQ4XuJLvPwhilNb+igyDWCDtR6R37uQr7nwNZ94Ot2YK82DJCjEGPmWl6
+ TSzGdtCElJ7ZgbopPXjjnnxZHAjRur9j6Fsibp+NBMwraO+BJtcGeXpx6m8oHWkuoR+jFC/pBRJ
+ eSajK3tI0WoyWYsNzo1LdCOUljfo7rEWlDEKqoMJpzkc7zYjSRwlDE478mdJg7BM9TFSEyWsa8m
+ KN0iJLWE/+Fg6zZCeujdvBQBeKABfd6XUjZFGjh9xRcPUeCo3vFG7ITlhAtw9Gj5w2uP2JzSp3X
+ Wd/ppxNz6g2nvMRidPBhcHvS2RWEtgx7F0JUs/myvqjilnYNN4gNXaQcw5fpmPb4uzZB6LEyHf2
+ XgmWZrp5hZa+4ZZlvsco7ApPYZSPtE5sypcBrmOTC9e84mWwrzNu2nz5pfukmokn9vpk=
+X-Received: by 2002:a05:6402:13cd:b0:6bc:3179:8ed4 with SMTP id
+ 4fb4d7f45d1cf-6be65df9eaemr2368951a12.17.1796844786776; Wed, 09 Dec 2026
+ 11:33:06 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b19ab6d cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=sV0Ut8U-cAKt8JUqj3YA:9 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-GUID: BizllhPpCcVPdnFQXHT2pm4aKM6fUloG
-X-Proofpoint-ORIG-GUID: BizllhPpCcVPdnFQXHT2pm4aKM6fUloG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfXxeee1RqvvyZ0
- 3v8JMEyuJTajib/KLJNt8Jb+Kf8Q9lS6q8E+NqihZKBaJojVPdJobuXtAkuw38ey9qQ8R+aJhbP
- DTtii7qLihkqXT3Coe5r3JJOhnEAwOg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfXyBKYDPJFUjIk
- 8UUxe2VkNPKVrQwhSuTa0SDrze13qVvDa1BFw5/BDfJoEx0nC5rSNJZCnV8ITKbgaWSoVWhar/s
- wtw9LLWmj6kv9OrlHRWwTehuWuvQ/f1mpKurVDejnFCecOoHfA1KV53zz39P7YI3Urt2saBHLEV
- cVVDDqypjh1WPUqbRXM/PA0zeuC4zEKyM81su0LTipfy2NOOuG81mUTYktGi+2R1fPqNZBtkxS/
- iDhy2BIybBIEi2glaiIYktuG7DGDMNNsyYbd+62oHZ9nCxKFCEKOOZ+dmhIwU1ZuxflacOjOR/j
- ST6BtwmQVSBv/eszrfa9AwVnQxf3ts6Fevxu4um6Nl5uhJqo0lxtCmqNW03QHTH+2e2hhy6em3n
- hyZ9yE28MrHQSdQc9vR0S02+32hCWuoLgdCwaxm088wsc3vjLURLMltSBIvcUMwj0sa8zjKVBHK
- MUu9RTlYEZn0Z6bC8DQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 phishscore=0 malwarescore=0 spamscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090073
+References: <CAMeQTsZbLYpPKySm9ubYc8pw0t62ZEdKkkzc4h3Hdjq-9pGO6A@mail.gmail.com>
+ <20261113085341.61992-1-jttelaak@hotmail.com>
+ <CAFGNeajPo8DrqNbM+86AQz0LT98a69_+T7R8DoKAX4Q2LJE0kw@mail.gmail.com>
+ <CAFGNeage70+BaM6SP-q7YAgp-tgrATuO7m-eEoN6ERr0mC55aA@mail.gmail.com>
+ <17f2783e-9157-458b-8463-f98395e391ca@suse.de>
+ <CAFGNeagxEcfPuEHFt3TxKhCDoZ0HODpXwXcKpuBxKK=09FkRMw@mail.gmail.com>
+ <CAFGNeaiYntE7dQ=-sgaM8gRKuZ+wQ-479ShXKW8v99YVSdHn5w@mail.gmail.com>
+ <CAMeQTsazkHgYiCnSEC67useW++0WEY8E0RS1ShssWybrWCGuiw@mail.gmail.com>
+ <CAFGNeajczb-2Xcjfaj82hc-hprJXRHsr8uSudO32j6S17T+YQw@mail.gmail.com>
+ <CAMeQTsb-Tjzu6i8Fa4X6Ta-JdRPd6vf--eEePTzZKvPuPX5GGg@mail.gmail.com>
+ <CAPY4CJ5=+fXRX=29uS_oxwVQxstAf4WoFNVSYaUiYmWEjar5Kw@mail.gmail.com>
+ <CAMeQTsab5H7F5CFvd_XkDndmMiBXRSYBhrMHAf9jynzEqaWp+w@mail.gmail.com>
+ <CAPY4CJ4Pq0gXUdGiEp-6srpVUBxYUXPQgOAJr1PJK3SeVn_Rew@mail.gmail.com>
+ <CAFGNeahyKxLV1fMp_diNAvXN2JrdRVPt7NRJ5SDuLrfGQ1V3Nw@mail.gmail.com>
+ <CAFGNeahDm=GM8J=C0hmVBN5HS0thoMJZNVW4srW6WoAFHaxNdQ@mail.gmail.com>
+ <CAFGNeajVapHL-mQUr1=BR-O5cMng_f-YJ6=7g4+_sedUbpXiJg@mail.gmail.com>
+ <CAFGNeagt99cZXXg6i8pi293wN4aD5e33hqrKeLmWmU48BtYqHg@mail.gmail.com>
+In-Reply-To: <CAFGNeagt99cZXXg6i8pi293wN4aD5e33hqrKeLmWmU48BtYqHg@mail.gmail.com>
+From: Gabriel Gama <operatingsystemsdepression@gmail.com>
+Date: Wed, 9 Dec 2026 16:32:54 -0300
+X-Gm-Features: Aa3M54oUT7edyHaynOIkLvcV5bmc23K510wGNE52v99hCNRNEzeQHIMmrnaZO3g
+Message-ID: <CAFGNeajT2Z8=k6nL3-j8DodPB_b58X3DT8t0O17Rgp81QR-Nwg@mail.gmail.com>
+Subject: Re: [RFC] drm/gma500: SGX535 render ownership,
+ MMU and failure handling
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org
+Content-Type: multipart/alternative; boundary="0000000000003b7e1106623887dc"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -155,156 +115,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All callers have been migrated to qcom_pas_prepare_and_auth_reset(),
-which additionally sets up a shmbridge over firmware memory before
-TrustZone authentication.  Remove the bare pas_id-only wrapper, its
-EXPORT_SYMBOL_GPL, the header declaration, the auth_and_reset ops slot
-from struct qcom_pas_ops and both backend implementations.
+--0000000000003b7e1106623887dc
+Content-Type: text/plain; charset="UTF-8"
 
-The internal helper functions (__qcom_scm_pas_auth_and_reset,
-__qcom_pas_tee_auth_and_reset) remain as they are called directly by
-their respective prepare_and_auth_reset implementations.
+Hello! I hope everyone is well. I'm working on the atomic KMS
+implementation, Can I send partial incremental implementation patches for
+this?
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
----
- drivers/firmware/qcom/qcom_pas.c       | 16 ----------------
- drivers/firmware/qcom/qcom_pas.h       |  3 ---
- drivers/firmware/qcom/qcom_pas_tee.c   |  6 ------
- drivers/firmware/qcom/qcom_scm.c       |  7 +++----
- include/linux/firmware/qcom/qcom_pas.h |  1 -
- 5 files changed, 3 insertions(+), 30 deletions(-)
+I physically tested my series on a Dell Inspiron Mini 12 and on a fully
+emulated GMA500 in QEMU
 
-diff --git a/drivers/firmware/qcom/qcom_pas.c b/drivers/firmware/qcom/qcom_pas.c
-index 7fb3eae7cedd..689dc10250ca 100644
---- a/drivers/firmware/qcom/qcom_pas.c
-+++ b/drivers/firmware/qcom/qcom_pas.c
-@@ -184,22 +184,6 @@ struct resource_table *qcom_pas_get_rsc_table(struct qcom_pas_context *ctx,
- }
- EXPORT_SYMBOL_GPL(qcom_pas_get_rsc_table);
- 
--/**
-- * qcom_pas_auth_and_reset() - Authenticate the given peripheral firmware
-- *			       and reset the remote processor
-- * @pas_id:	peripheral authentication service id
-- *
-- * Return: 0 on success.
-- */
--int qcom_pas_auth_and_reset(u32 pas_id)
--{
--	if (!ops_ptr)
--		return -ENODEV;
--
--	return ops_ptr->auth_and_reset(ops_ptr->dev, pas_id);
--}
--EXPORT_SYMBOL_GPL(qcom_pas_auth_and_reset);
--
- /**
-  * qcom_pas_prepare_and_auth_reset() - Prepare, authenticate, and reset the
-  *				       remote processor
-diff --git a/drivers/firmware/qcom/qcom_pas.h b/drivers/firmware/qcom/qcom_pas.h
-index 481343669e1d..52a101fbd34d 100644
---- a/drivers/firmware/qcom/qcom_pas.h
-+++ b/drivers/firmware/qcom/qcom_pas.h
-@@ -18,8 +18,6 @@ struct device;
-  * @get_rsc_table:		Peripheral get resource table callback.
-  * @prepare_and_auth_reset:	Peripheral prepare firmware authentication and
-  *				reset callback.
-- * @auth_and_reset:		Peripheral firmware authentication and reset
-- *				callback.
-  * @set_remote_state:		Peripheral set remote state callback.
-  * @shutdown:			Peripheral shutdown callback.
-  * @mem_protect_video_var:	Optional video secure memory protection callback.
-@@ -39,7 +37,6 @@ struct qcom_pas_ops {
- 			       size_t *output_rt_size);
- 	int (*prepare_and_auth_reset)(struct device *dev,
- 				      struct qcom_pas_context *ctx);
--	int (*auth_and_reset)(struct device *dev, u32 pas_id);
- 	int (*set_remote_state)(struct device *dev, u32 state, u32 pas_id);
- 	int (*shutdown)(struct device *dev, u32 pas_id);
- 	int (*mem_protect_video_var)(struct device *dev, u32 cp_start,
-diff --git a/drivers/firmware/qcom/qcom_pas_tee.c b/drivers/firmware/qcom/qcom_pas_tee.c
-index 1fca2712d791..525b8a02ae82 100644
---- a/drivers/firmware/qcom/qcom_pas_tee.c
-+++ b/drivers/firmware/qcom/qcom_pas_tee.c
-@@ -331,11 +331,6 @@ static int __qcom_pas_tee_auth_and_reset(struct device *dev, u32 pas_id,
- 	return ret;
- }
- 
--static int qcom_pas_tee_auth_and_reset(struct device *dev, u32 pas_id)
--{
--	return __qcom_pas_tee_auth_and_reset(dev, pas_id, 0, 0);
--}
--
- static int qcom_pas_tee_prepare_and_auth_reset(struct device *dev,
- 					       struct qcom_pas_context *ctx)
- {
-@@ -412,7 +407,6 @@ static struct qcom_pas_ops qcom_pas_ops_tee = {
- 	.init_image		= qcom_pas_tee_init_image,
- 	.mem_setup		= qcom_pas_tee_mem_setup,
- 	.get_rsc_table		= qcom_pas_tee_get_rsc_table,
--	.auth_and_reset		= qcom_pas_tee_auth_and_reset,
- 	.prepare_and_auth_reset	= qcom_pas_tee_prepare_and_auth_reset,
- 	.set_remote_state	= qcom_pas_tee_set_remote_state,
- 	.shutdown		= qcom_pas_tee_shutdown,
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index e246749363ba..35a87ad25829 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -868,7 +868,7 @@ static void *qcom_scm_pas_get_rsc_table(struct device *dev,
- 	return tbl_ptr;
- }
- 
--static int qcom_scm_pas_auth_and_reset(struct device *dev, u32 pas_id)
-+static int __qcom_scm_pas_auth_and_reset(struct device *dev, u32 pas_id)
- {
- 	int ret;
- 	struct qcom_scm_desc desc = {
-@@ -905,7 +905,7 @@ static int qcom_scm_pas_prepare_and_auth_reset(struct device *dev,
- 	 * memory region and then invokes a call to TrustZone to authenticate.
- 	 */
- 	if (!ctx->use_tzmem)
--		return qcom_scm_pas_auth_and_reset(dev, ctx->pas_id);
-+		return __qcom_scm_pas_auth_and_reset(dev, ctx->pas_id);
- 
- 	/*
- 	 * When Linux runs @ EL2 Linux must create the shmbridge itself and then
-@@ -915,7 +915,7 @@ static int qcom_scm_pas_prepare_and_auth_reset(struct device *dev,
- 	if (ret)
- 		return ret;
- 
--	ret = qcom_scm_pas_auth_and_reset(dev, ctx->pas_id);
-+	ret = __qcom_scm_pas_auth_and_reset(dev, ctx->pas_id);
- 	qcom_tzmem_shm_bridge_delete(handle);
- 
- 	return ret;
-@@ -1015,7 +1015,6 @@ static struct qcom_pas_ops qcom_pas_ops_scm = {
- 	.init_image		= qcom_scm_pas_init_image,
- 	.mem_setup		= qcom_scm_pas_mem_setup,
- 	.get_rsc_table		= qcom_scm_pas_get_rsc_table,
--	.auth_and_reset		= qcom_scm_pas_auth_and_reset,
- 	.prepare_and_auth_reset	= qcom_scm_pas_prepare_and_auth_reset,
- 	.set_remote_state	= qcom_scm_pas_set_remote_state,
- 	.shutdown		= qcom_scm_pas_shutdown,
-diff --git a/include/linux/firmware/qcom/qcom_pas.h b/include/linux/firmware/qcom/qcom_pas.h
-index d80aa2b43def..417831df81d1 100644
---- a/include/linux/firmware/qcom/qcom_pas.h
-+++ b/include/linux/firmware/qcom/qcom_pas.h
-@@ -48,7 +48,6 @@ struct resource_table *qcom_pas_get_rsc_table(struct qcom_pas_context *ctx,
- 					      void *input_rt, size_t input_rt_size,
- 					      size_t *output_rt_size);
- int qcom_pas_mem_setup(u32 pas_id, phys_addr_t addr, phys_addr_t size);
--int qcom_pas_auth_and_reset(u32 pas_id);
- int qcom_pas_prepare_and_auth_reset(struct qcom_pas_context *ctx);
- int qcom_pas_set_remote_state(u32 state, u32 pas_id);
- int qcom_pas_shutdown(u32 pas_id);
--- 
-2.56.1
 
+Em ter., 24 de nov. de 2026 19:57, Gabriel Gama <
+operatingsystemsdepression@gmail.com> escreveu:
+
+> Hello!
+>
+> Some good news from my side: I finally managed to get Wayland and XWayland
+> running on the GMA500, including dual-monitor support!
+>
+> It was quite difficult, but reusing the existing DRM/KMS infrastructure
+> helped a lot. Both hardware-accelerated 2D and 3D are working in tests, and
+> I'm still working on their full integration with Wayland
+>
+> Something that surprised me is that Wayland with CPU rendering feels much
+> faster than Xorg with CPU rendering on my Mini 12.
+>
+> It was difficult (very difficult), but definitely worth it! Surprisingly,
+> getting Wayland working was easier than getting Xorg working.
+>
+> I'll also start working on atomic modesetting in my experimental driver
+> soon. Hopefully, this work can benefit other hardware supported by gma500
+> if it eventually makes it upstream
+>
+> Thanks, Gabriel
+>
+
+--0000000000003b7e1106623887dc
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Hello! I hope everyone is well. I&#39;m working on the at=
+omic KMS implementation, Can I send partial incremental implementation patc=
+hes for this?=C2=A0<div dir=3D"auto"><br></div><div dir=3D"auto">I physical=
+ly tested my series on a Dell Inspiron Mini 12 and on a fully emulated GMA5=
+00 in QEMU</div><div dir=3D"auto"><br></div></div><br><div class=3D"gmail_q=
+uote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Em ter., =
+24 de nov. de 2026 19:57, Gabriel Gama &lt;<a href=3D"mailto:operatingsyste=
+msdepression@gmail.com">operatingsystemsdepression@gmail.com</a>&gt; escrev=
+eu:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;b=
+order-left:1px #ccc solid;padding-left:1ex"><div dir=3D"auto"><p>Hello!</p>
+<p>Some good news from my side: I finally managed to get Wayland and XWayla=
+nd running on the GMA500, including dual-monitor support!</p>
+<p>It was quite difficult, but reusing the existing DRM/KMS infrastructure =
+helped a lot. Both hardware-accelerated 2D and 3D are working in tests, and=
+ I&#39;m still working on their full integration with Wayland</p>
+<p>Something that surprised me is that Wayland with CPU rendering feels muc=
+h faster than Xorg with CPU rendering on my Mini 12.</p>
+<p>It was difficult (very difficult), but definitely worth it! Surprisingly=
+, getting Wayland working was easier than getting Xorg working.</p>
+<p>I&#39;ll also start working on atomic modesetting in my experimental dri=
+ver soon. Hopefully, this work can benefit other hardware supported by gma5=
+00 if it eventually makes it upstream</p>
+<p>Thanks,
+Gabriel</p></div>
+</blockquote></div>
+
+--0000000000003b7e1106623887dc--
