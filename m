@@ -2,53 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BE7606A686
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949A6606A336
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOfla5lt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8trz8O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46CE211234B;
-	Wed,  9 Dec 2026 15:16:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 049B8112362;
+	Wed,  9 Dec 2026 15:21:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 84B5511234B
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:16:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24D4311237C;
+ Wed,  9 Dec 2026 15:21:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 54961448E8;
- Wed,  9 Dec 2026 15:16:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA481F00A1B;
- Wed,  9 Dec 2026 15:16:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D40B407EF;
+ Wed,  9 Dec 2026 15:21:05 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796829664;
+ b=Jhm/k39qWKGgbtojSuaksho07McbftuuClzjc5lBon+8piTTtAmYBJn42fdlmPceP18R
+ PuJPP2V98SpPBTUPspqIX80piXKSMmp0yKOnESlUewoMUtnpGBNTMPnqY//W2iTAHgFI4
+ rfrrBp676LJineFJpIl2O9OkoIs2YD5xMmpIz0FYYkvfetoH9ttyEpH4rJfIlj7qQfVN5
+ 7316l5Yaa64SPj9rxfDDtNRxC8B95IQIIoO1xOerVqrji8BdDfQ7bw/Q81y3FJc5ZMAj4
+ pYF71S5Rdo8lM/xXGyiSWRJPlAp5L+lcUrxSDNaSrDSGQCLdUITm/nBYaVGIxwpKI3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796829664;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=M8UbVfgLJtlrybj4zJ8DvkgcYWsjmq2srGjCUTrD47U=;
+ b=QIaW3TbC1KNSuWD/7ZNaaMoG5HezL7mH3gkDLGp1pycvi4ayI7X953lFKNGQq3g/W9Hx
+ MzY9KKud1cZcZZJjmZXVoH83biiutLh/LVojlthEZOfBqKiwZOiGZkneTwOaeWzBPfsll
+ lmItKY/7p0bXzwtaLyCxjCQFV7S8D3Au9UY6BcBPV8dyrry5b4TTDMVXRJ9Z2edQLaZuD
+ +gbtBBlguufCYlSSMgcfAGTUfqBCib/seH6wRIWtplfzLrQLOSQWOqw3oK+tV0F4FyWNL
+ sHx4lWJXzskcdEVMThc0ZQY2rCxSI9zxD+FWbLCVBYs3vQQ45HGiNwrO1Eu0ZQYHVqQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 54BD01F00936;
+ Wed,  9 Dec 2026 15:21:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796829365;
- bh=3z1RdJKpZvvgw/d9ynsZ3fQ4tsDa6S5xkVrNYCh039U=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=hOfla5lt0Bnj3Sd6pMNkbAIRxbEdJyCa4denE+AZerG4zCpmp+fA3kFYGFbzEeoTi
- QQ+76jezVj5VlipS9RKkrdm0TQKE3/2tNyu3pKIpYKylgMjZIO97QMghyFCVAf1yLz
- a0Kl7sL2S6zNhqRHs5BN1pMZi4rplPBKWRer2m8Hb3hnqHx5angEDYOXUJbHHfqeHJ
- vBdvyLTRCKBU0Uyj5iELRJpTvrvesqHDyW6SJ/khL1mh63JqKKuDp8ht3qw5hpko0t
- g+Lgz4JOQnFQGm5fTsWk414xJzAScqeElsGr80drjG/n1AuoM2wJpyhJaS74wQrviw
- PdeP9mJLLz22w==
-Date: Wed, 9 Dec 2026 16:16:01 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
- michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
- Leonhard Hesse <leonhard.hesse@bshg.com>,
- =?utf-8?B?TcOgeGlt?= Pedraza Padilla <maximpedraza@gmail.com>, 
- David Airlie <airlied@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 1/6] drm/panel: Add sro_enable_resources hook
-Message-ID: <axlwUu4wWb7VESkd@houat>
-References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
- <20261202103901.577431-2-dario.binacchi@amarulasolutions.com>
+ s=k20260515; t=1796829664;
+ bh=M8UbVfgLJtlrybj4zJ8DvkgcYWsjmq2srGjCUTrD47U=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=nc8trz8OaeB4Dws6iG6yOtui5b+B1UD8GagxW2KB8gQil6gy5pBX5rkwQul9Op6hR
+ nsC2O0dwCpct+A5zYODDui6/FJeH6fnvTgUm3+p7ymQIjbHSgm9LK5cPO+QV7x1dC/
+ /vwfF+QxkT+gicf0HgKIANURO1NSz7QMN596iJHs+wB1s3+4fDvFJ5o1OiQZMS2E+B
+ jGOEPzx7gWIOCQ61Kc/aA4j641YEutCsD0+RTRVr7a+orjnnmcBVQm7JJGbS7S7mMO
+ J9fTahXSq20PeAwxXo5ulTXNQJ8vuD1QwX+GjR+le7ssrSXmFGA2ea4KArxrqsViN+
+ +mj6HSWrtytsg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id AC3FA519F5;
+ Wed,  9 Dec 2026 15:21:03 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 15:21:02 +0000
+Subject: [PATCH v2] drm/amdgpu: Unreserve the GART BO before freeing it on
+ bind failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
- protocol="application/pgp-signature"; boundary="35sxvj6ltzbdfc5p"
-Content-Disposition: inline
-In-Reply-To: <20261202103901.577431-2-dario.binacchi@amarulasolutions.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261209-amdgpu-gart-v2-1-cc05c81ee75c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAN5xGWsC/yXMSQqAMAxA0atI1hZscL6KuKhtrBEcaFUE8e5WX
+ b7F/xd4ckwe6ugCRwd7XuYAjCPQg5otCTbBgAnmEpNKqMnYdRdWuU1II1H3ZaqKrINQrI56Pr9
+ b0/72ezeS3t4F3PcDzr/+v28AAAA=
+X-Change-ID: 20261209-amdgpu-gart-1d12cf84a75b
+To: alexander.deucher@amd.com, christian.koenig@amd.com
+Cc: simona@ffwll.ch, Felix.Kuehling@amd.com, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ airlied@gmail.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796829662; l=2324;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=L8kesouyyIJHWrStBGZzVZKKMuCwpDS9UlQKqiCC9Dg=;
+ b=sNWnIWllLYHjGtI+24u4V15p0xWCOlmoWrNODEk4iR6B5PubX1JgiJPO795A769rcvX5c7ULa
+ BB4X4wT6F4pCCJHpeHxsYV32qQFD/qGJNLa4FHcKE5BL7cmn0uhi08z
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,104 +94,80 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: shyckless@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
---35sxvj6ltzbdfc5p
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RFC PATCH v2 1/6] drm/panel: Add sro_enable_resources hook
-MIME-Version: 1.0
+When amdgpu_ttm_alloc_gart() fails in amdgpu_gart_table_ram_alloc(),
+the code calls amdgpu_gart_table_ram_free() while the BO is still
+reserved:
 
-On Wed, Dec 02, 2026 at 11:38:49AM +0100, Dario Binacchi wrote:
-> When a panel is read out as active, the panel bridge prepares and
-> enables it, so that its driver holds the resources it releases when
-> the panel is unprepared. Doing so also resets and initializes a panel
-> that is already displaying an image.
->=20
-> Add the sro_enable_resources hook, for a panel driver to acquire its
-> resources without touching the hardware. On success the panel is
-> marked as prepared and enabled.
->=20
-> Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
->=20
-> ---
->=20
-> Changes in v2:
-> - Rename the hook to sro_enable_resources
-> - Call the hook from the panel bridge install state added by the
->   state readout series
->=20
->  drivers/gpu/drm/drm_panel.c |  8 ++++++++
->  include/drm/drm_panel.h     | 10 ++++++++++
->  2 files changed, 18 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-> index ad521b6894ca..0286934de676 100644
-> --- a/drivers/gpu/drm/drm_panel.c
-> +++ b/drivers/gpu/drm/drm_panel.c
-> @@ -360,6 +360,14 @@ panel_bridge_install_state(struct drm_bridge *bridge,
->  {
->  	struct drm_panel *panel =3D drm_bridge_to_panel(bridge);
-> =20
-> +	/* Take over the running panel without reprogramming it */
-> +	if (panel->funcs && panel->funcs->sro_enable_resources &&
-> +	    !panel->funcs->sro_enable_resources(panel)) {
-> +		panel->prepared =3D true;
-> +		panel->enabled =3D true;
-> +		return;
-> +	}
-> +
->  	if (!panel->prepared)
->  		drm_panel_prepare(panel);
+	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
+	if (ret)
+		amdgpu_gart_table_ram_free(adev);
+	amdgpu_bo_unreserve(bo);
 
-I assume this is based on my previous patch?
+	return 0;
 
-I think we should make this one standalone and merge it instead, the
-other one will never be merged because it's obviously wrong, but this
-one is what we should be doing.
+amdgpu_gart_table_ram_free() reserves the same BO again, so it waits
+for a reservation that the current task already holds. If the wait is
+interrupted and the cleanup returns, amdgpu_gart_table_ram_alloc()
+still returns success although adev->gart.bo has been cleared, and
+gmc_v9_0_sw_init() goes on without the GART table.
 
-> diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-> index d9059a9606fc..f64b4771a54a 100644
-> --- a/include/drm/drm_panel.h
-> +++ b/include/drm/drm_panel.h
-> @@ -136,6 +136,16 @@ struct drm_panel_funcs {
->  	 * Allows panels to create panels-specific debugfs files.
->  	 */
->  	void (*debugfs_init)(struct drm_panel *panel, struct dentry *root);
-> +
-> +	/**
-> +	 * @sro_enable_resources:
-> +	 *
-> +	 * Acquire the resources of a panel found enabled when the hardware
-> +	 * state was read out, without touching the hardware.
-> +	 *
-> +	 * This function is optional.
-> +	 */
-> +	int (*sro_enable_resources)(struct drm_panel *panel);
+Unreserve the BO before calling amdgpu_gart_table_ram_free(), and return
+the error from amdgpu_ttm_alloc_gart() instead of reporting success.
 
-It's a nit, but I'd rather stick with the atomic_sro prefix here.
+Found with a static analysis tool and checked by hand.
 
-Thanks
-Maxime
+Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU")
+Cc: stable@vger.kernel.org
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Changes in v2:
+- Return ret at the end instead of a separate return in the error
+  branch, and add Christian's Reviewed-by (Christian).
 
---35sxvj6ltzbdfc5p
-Content-Type: application/pgp-signature; name="signature.asc"
+v1: https://lore.kernel.org/all/20261209-amdgpu-gart-v1-1-873601df54d7@gmail.com/
 
------BEGIN PGP SIGNATURE-----
+Compile tested on x86_64 (W=1, no new warnings). This path is only
+used when gmc_v9_0 puts the GART table in system memory
+(adev->gmc.real_vram_size == 0), and I don't have such a system to test
+it.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxlwsQAKCRAnX84Zoj2+
-dumnAX99tQfx/gDuBH3AWsF8HECVA33WLEwug2JJVef7wru6VfiItzFL6aUtCx/e
-SlVKexkBgPII0u++tJm/OknF7zWuijEqu/ZFW//Z7FR7Ps9syqWrIWAZnpUM/UrQ
-wQoW1XxvzA==
-=JbQh
------END PGP SIGNATURE-----
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+index c4c21dbbbdbf..614c112062e8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+@@ -200,11 +200,11 @@ int amdgpu_gart_table_ram_alloc(struct amdgpu_device *adev)
+ 	adev->gart.ptr = page_to_virt(p);
+ 	/* Make GART table accessible in VMID0 */
+ 	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
++	amdgpu_bo_unreserve(bo);
+ 	if (ret)
+ 		amdgpu_gart_table_ram_free(adev);
+-	amdgpu_bo_unreserve(bo);
+ 
+-	return 0;
++	return ret;
+ 
+ error_resv:
+ 	amdgpu_bo_unreserve(bo);
 
---35sxvj6ltzbdfc5p--
+
+
+
