@@ -2,67 +2,211 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7419606A335
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2057F606A685
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RwFVMaJ1
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=lLMoC516
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 30CC610E86C;
-	Wed,  9 Dec 2026 15:32:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0EA210E23A
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:31:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796830318; x=1828366318;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=Gee3Tf/uIfwZDlIPqh0DjutEXIap/7Pi78TOqPIwsdo=;
- b=RwFVMaJ1osINIbD7nsZR1j+tFPH/z9GZ4Nu0eISXoBMN016iyzFUy25H
- MXVdRHu+6mYyEgdjfAoex6K295kO6qvE8mDKy9yFuGOrcZBQwD6lD/iKS
- NXiuOjdLx9NusCzroW214HLtWWuNNRcbcURZah3R2XjHHsZojOSS2vBD2
- YkSEhWkvNqkzFTs1X/jSSTaa7X7NQarOSC8zEXKat5YK4uEs+azDyNpxL
- Wo6UqwCKX3RXfSy2WzQYx/I9B9DanDpY4O5qPnyBs0CSz0uVHGp5mAzPC
- VcrFETdDPTGBZu0dnGG5dZDVXChgMxxYvI18tgXfxwjIif2YnwbNAo4N7 w==;
-X-CSE-ConnectionGUID: vQLFpeD0Q1aqwRGAnywEkg==
-X-CSE-MsgGUID: mxmrDca5SXKYli0gvuLZzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5694447"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5694447"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 07:28:12 -0800
-X-CSE-ConnectionGUID: Id2+uryUS4GxIIJzZ6RKCg==
-X-CSE-MsgGUID: Dj6qlhMAQMOcSTgr9rZplQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17240954"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.42])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 07:28:08 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Pengpeng Hou <hppiscas@163.com>, Sandy Huang <hjc@rock-chips.com>, Heiko
- =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding
- <damon.ding@rock-chips.com>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- Pengpeng Hou <hppiscas@163.com>
-Subject: Re: [PATCH] drm/rockchip: vop: use
- IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
-In-Reply-To: <179635110183.74470.16936220701661292951@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <179635110183.74470.16936220701661292951@163.com>
-Date: Wed, 09 Dec 2026 17:28:05 +0200
-Message-ID: <6bf7ea3e4aaeb3690d13cf3184eaf25484717b18@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7332B10E23A;
+	Wed,  9 Dec 2026 15:32:08 +0000 (UTC)
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E21BF1123A5
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:31:59 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1796830318; mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+; d=gmx.de;
+ s=s31663417:rsa-sha256:laG3wBXnLIzxEwJ5UaQ7PFjJhU51
+ J6PECwbn1yH87r9m7RdUT4ufZuRepywS5DCaa+//LmJiYxH0BGvqRG622YJn0VIB9bvWghw3zHR
+ PIbCVlwIPHOmgWPco65hARbZfNJCDuoxF0c9h7OEvByW8X7VOSVjQXYcsv2AoYO1UYmoCaWQ+R2
+ a4VyuyCL+cXjPiSOH2AJkAwGmdnZvXMZuxbTQlKcCg1TInr5H/qqsOfJJKd3CJtbcjKUjr2xHi5
+ uy/q/seHj4tSmOh7dVeBGpyHDK+m38ksEd4HmfM04qo2y748S2ZDONBZQp9IRpvYe51UZzGqLxj
+ 3jFeEAnRuT8FwA==;
+Message-Instance: m=1; h=sha256: u35HniT0n+t8Pz4xjR5jsmV67KySOR3h9Ts44gHK7EI=:
+ 0e2gTiSv867dUt06U3LBiT7Bg1gKDW+re9Wz+8rywC4=, sha512:
+ VPmLHN74XIVQmBLYv6F98WU0B3SExx/4QqEF0hMmVdFnCwxVik3IlQ91EKnaLqvsTUVbqckYQk067zHSinyG7g==:
+ AZfieRIDQbehVcEizneUVkwI8oL8brRlpsEB46V4aKBIFVRnxc5pJAEakUKrT3Pt21F7N7yKKFNvSSVRqkp1fg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+ s=s31663417; t=1796830308; x=1797435108; i=deller@gmx.de;
+ bh=g8x7W1SIBJusYcutJHlGQPn3P0Gy9fe8tw884Oji2xk=;
+ h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+ References:From:In-Reply-To:Content-Type:
+ Content-Transfer-Encoding:cc:content-transfer-encoding:
+ content-type:date:from:message-id:mime-version:reply-to:subject:
+ to;
+ b=lLMoC516vpfMmzsT1fnZ4q1aigaOHKgEeALGx+iUVopVVxc7CbnittSnPAiscdLq
+ hzByd26v6Ve3RhENCICGOKx/zS2Ac3IzjCFxeu21nK9iJjXKVT5Jn+XeF25ScfmV4
+ wKnYm3nv3exISobM48LNDgGPq+gHvmichTNmtQ3NnkkUKlazrZFEbCwB+pTrO4Vlw
+ +1WE4xLYG6iKe8CaYRItE8eEII40COItfqzst7r0VwoNlvidIjl/mP0nNijcBYRBT
+ Xz7wmcUlbgtYl49dxqgc9va5X/rtccpMn2128kEw0bQdtV4bss5mFUHJ3Lxa5jXx5
+ HdEmchiU9YY1v1xoYA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MnJlW-1yKVol30JY-00bpQV; Wed, 09
+ Dec 2026 16:31:47 +0100
+Message-ID: <4e183774-6ccc-49b7-85ff-4ead942e2ba3@gmx.de>
+Date: Wed, 9 Dec 2026 16:31:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] video: fbdev: Free color map if framebuffer fails to
+ register
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
+References: <20261127053242.361218-1-haoxiang_li2024@163.com>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <20261127053242.361218-1-haoxiang_li2024@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:5ZvgdYrSifF+xRHXFcyjUlu4sS7FxVBZ0hN0J66fz/ho9JyAQe7
+ 6fLAZb+udEPQ9tG4hX3n5f7ahv4XFSOL0tl+RaA7NBDZ0CZphSjXLiBjsgInkCAUPvZSdvl
+ ieAGHXAYcUoyHyVkWaJwhdG9KmtrzrFOaz8pHg5nvHY6N5YzJysP6OALYnJMezcgmSWlEnh
+ L2hjQVWSae1bA+LihfhCA==
+UI-OutboundReport: notjunk:1;M01:P0:pI5LuLXQczA=;N+LDxHCplGWsxr654b7SWNx0jqf
+ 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
+ Nq8=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,71 +218,26 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026, Pengpeng Hou <hppiscas@163.com> wrote:
-> Rockchip VOP's eDP CRC callbacks return the unavailable result if
-> Analogix DP is modular, even when VOP is itself in a module. The
-> provider exports the start and stop interfaces.
->
-> Use the same reachability test for both callbacks. Retain the existing
-> output and chip checks.
->
-> The issue was found by our static-analysis tool and manually reviewed.
-
-Arguably, using IS_REACHABLE() is almost always an error.
-
-The actual problem seems to be using plain #ifdef on a tristate
-DRM_ANALOGIX_DP config symbol.
-
-
-BR,
-Jani.
-
->
-> Fixes: 6cca3869c598 ("drm/rockchip: Fix link error when CONFIG_DRM_ANALOGIX_DP undefined")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+On 11/27/26 06:32, Haoxiang Li wrote:
+> gfb_set_fbinfo() allocates color map via fb_alloc_cmap().
+> If register_framebuffer() fails, the memory should be freed.
+> Add a goto label and call fb_dealloc_cmap() to do so.
+>=20
+> Fixes: 2d378b917988 ("sparc64: Add very basic XVR-1000 framebuffer drive=
+r.")
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 > ---
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built rockchip_drm_vop.o for arm64 with Clang 18 and W=1, with
-> DRM_ROCKCHIP=m and DRM_ANALOGIX_DP=m. The patched object references both
-> Analogix CRC entry points; the original did not reference both. No
-> display CRC was measured.
->
->  drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-> index 69e72727da24f33ced4724b673babb594ab96d07..0860b189918a64a6a5eb1b00545caffbd14b53c6 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-> @@ -32,7 +32,7 @@
->  #include <drm/drm_self_refresh_helper.h>
->  #include <drm/drm_vblank.h>
->  
-> -#ifdef CONFIG_DRM_ANALOGIX_DP
-> +#if IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
->  #include <drm/bridge/analogix_dp.h>
->  #endif
->  
-> @@ -1669,7 +1669,7 @@ static struct drm_crtc_state *vop_crtc_create_state(struct drm_crtc *crtc)
->  	return &crtc_state->base;
->  }
->  
-> -#ifdef CONFIG_DRM_ANALOGIX_DP
-> +#if IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
->  static struct drm_connector *vop_get_edp_connector(struct vop *vop)
->  {
->  	struct drm_connector *connector;
->
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
->
+>   drivers/video/fbdev/sunxvr1000.c | 7 +++++--
+>   1 file changed, 5 insertions(+), 2 deletions(-)
+applied.
 
--- 
-Jani Nikula, Intel
+Thanks!
+Helge
