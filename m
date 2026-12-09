@@ -2,88 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1129606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0699606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trCTbhbC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MK9F9GVU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3DA0C10E69A;
-	Wed,  9 Dec 2026 13:37:22 +0000 (UTC)
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
- [209.85.221.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C164F10E69A
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 13:37:15 +0000 (UTC)
-Received: by mail-wr1-f46.google.com with SMTP id
- ffacd0b85a97d-4a42b34e930so901077f8f.2
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 05:37:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796823434; x=1797428234; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=GWGThoe2ROuLxLxbS8nmDv1r71BOo0WhYXujZzZx96A=;
- b=trCTbhbC988vqy8pANpfU/151prPes/LodBY15fVTj4nItkLBC/5NSA7NLEgldwU3c
- O8I9N18RLXK8iNoGAuU57dnzA5MRB4G/8zTixZa5zCU1j9YuBOCns9SIAjEuY42WV4T3
- HLtAs6GEkcUjLKlaHaDCE/gH511NX/Ltw604Yx0eXz2sN2XiEUg5LU0c0mEJjzqV1LBx
- um23SBtvmdtdvN//aZuNDxnAtRKVHxLtYXiEV0UW2xh/B+hwcWfr83vjBdL+TUYDITOd
- meB9zs5oTAm6LrATtmXzKasBAGwKn0RwsVvu3pLJmuQ5KtfQ+gkV6MLLvRQTWVNnATf9
- 5vKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796823434; x=1797428234;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=GWGThoe2ROuLxLxbS8nmDv1r71BOo0WhYXujZzZx96A=;
- b=zgACdC4LkaMTuQYjNHuxfN5RSW1NLkgye4z3hsKxqH1iEsuPjQ0ocJ74F25uAfhqkn
- h+wtoRoOOkOeOkXo08irUFzRX3u+SkBFYlTKOiF7v4JmKzPCsK/Jvpn6E9XCd39HeqW3
- T0pqSG1PFNjk003pUOz1ftgtfnDVlObcN9+JIWKF4MuPuc7KqBKEDeGvwaC/QrahDFju
- Hc0NLXd3gwOoSXCDELrR78NAay09YPHUFTlowol8GT9kf+pJ7r0W/Iwm+uAJevdUge6V
- igvDhCx+wmj8ZNqwEF8nacY1FBKSSr2Yt4H/LzjMXrQ3TnQcFWCFa2vfeSnOGppNGBZs
- DRKA==
-X-Forwarded-Encrypted: i=1;
- AL+hErH9qpIyvdFwiiqtTN2o5gVuusy399X5H67Igi75RdpG5u9egFYFuYKlW8VE7PeGYChI3eOItOKzKgY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH+N0JoCTxTC7hr/GkIa3aSUTLgGMfEOXgOn6qp53/ZqwD9ZqP0
- 0EMo/Bj1P9sm7EFfsF3j1iN9+ZxfznDCA5DCzCgdFJPK9Pb4KgqWDL0/
-X-Gm-Gg: AZFdTZeJh/hS8qn1IgEOfJe+80tAgDnbn0an5LRumVHS72o4pu8Mbw57lIYCt5DgcMJ
- SPO80BtiztGjNj8HWi3QkDKabv6J2a8jUUexa5XKJbJMIPrMIc5h+6QecWQBtnba6WxAYpXRyeY
- ZrqfLpTwsyaXZLPdPNn59zOGOhj1CrYRu3KYZ0/CVuLVXkZlGf8fM2XHTBUWZtnK47VOJnjm6ZT
- Jw5BGYOtc5EA20e5638+1uzfgikLACbWP1B21w5eNCqFtD+ZK488Scg+3TJnzTeY3SgcojwlhUd
- A3H29reAq68kqworbDiN8Al9PZrlDGamtFQScbsNiSzLxOTLRbv1ZeYvP77oI/kCeZ6GoXLtMbj
- 7gWojMufAX6ppOqtsMnRFc1UE3SuvZTCXA9SEO0cOpaZWAelXC1sMmQpi8P0r1SgjmwN/XwEd5e
- Fp3w7bz3zOWCiDpjVDlwTvsCLMbhZT32sCS94w16W1zLo2VhRxjeV2QPYYd6hZW4SouyWmUioUG
- GvIDgomjQugzKwB47+1i6wQvvwDMa0Qnn8OZOA3XJI6Vj+VnCA3tThTvC1Z+qnD/g2V7AbI8cf/
- 5AtX8N1qr8nCUPUWj2DkoKwy1J8NUv0=
-X-Received: by 2002:a05:6000:1cf:b0:4a6:d298:8328 with SMTP id
- ffacd0b85a97d-4e04d345afcmr3835617f8f.54.1796823433585; 
- Wed, 09 Dec 2026 05:37:13 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e0298adfc2sm6372336f8f.48.2026.12.09.05.37.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 05:37:13 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Harry Wentland <harry.wentland@amd.com>,
- =?utf-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/vkms: init vblank after modeset
-Date: Wed,  9 Dec 2026 14:37:05 +0100
-Message-ID: <axlY3HIZC25cC6ii@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179682289807.2752957.14542667601623158033.b4-ty@b4>
-References: <20261209090712.478143-1-oaroraetimis@gmail.com>
- <179682289807.2752957.14542667601623158033.b4-ty@b4>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4A3EB10E7FD;
+	Wed,  9 Dec 2026 13:38:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6E19B10E7FD
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 13:38:26 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0AD6F4360A;
+ Wed,  9 Dec 2026 13:38:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10731F00A13;
+ Wed,  9 Dec 2026 13:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796823505;
+ bh=2+NFG5OX5U5Buo9vh5eSstFJNGXk00/sz9clwDpqvr0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=MK9F9GVUF42TcLsLvr34jwDTtIVyBTr/eN6po6S1/+BkUzY4I9yrsuYJKuaFFpzQz
+ 6VADcgWJuycmNzunfyUkeEpYmJ8osaveUZ7KRXdwSBgfnJvov9rDwGt0DCWHXiuBFp
+ pEYl0uWzKscP7WOt097u071c43CFqD4srCnTNegW3MsZ/6VB5r6fFQJ2d04AmovPSE
+ IKDkRckrpCp19Reo8dbTagQ0+SK806pVujFoXkP+i8NZzA1PahFIOxyoLXojO5kjcN
+ I1//k6yPgdW9WLmfWBq73HeE0dc8bGdPX1RDlyg1Q9/sMSvjIrAiafVQhcwwrAa4Cd
+ mgT8RBBprLLKA==
+Message-ID: <sashiko-outbox-258816@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/msm/dp: don't skip the EDID read after detect()
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261209131935.604069-1-shengchao.guo@oss.qualcomm.com>
+References: <20261209131935.604069-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 13:38:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,41 +49,131 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 02:28:18PM +0100, Louis Chauvet wrote:
-> 
-> On Wed, 09 Dec 2026 10:07:11 +0100, Oarora Etimis wrote:
-> > drm_vblank_init() registers its drmm release before vkms_modeset_init()
-> > allocates the CRTCs, so the CRTCs are freed before the vblank timer is
-> > canceled. An in-flight commit can re-enable a CRTC after
-> > drm_atomic_helper_shutdown() and re-arm the timer; the timer callback
-> > then runs on freed memory at the final drm_dev_put().
-> > 
-> > Call drm_vblank_init() after vkms_modeset_init().
-> > 
-> > [...]
-> 
-> Applied, thanks!
-> 
-> [1/1] drm/vkms: init vblank after modeset
->       commit: 45fbe4a3df446c5beebba91b5c4cd2c377e8c7ed
-> 
-> Best regards,
-> -- 
-> Louis Chauvet <louis.chauvet@bootlin.com>
->
-Dear Louis 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/msm/dp: repeated msm_dp_hpd_plug_handle() disrupts active
+  LTTPR links
+- [High] drm/msm/dp: unlocked race between msm_dp_hpd_plug_handle() and
+  link training
+- [Medium] drm/msm/dp: redundant DPCD and EDID AUX I/O under KMS locks
+  on every probe
+- [Low] drm/msm/dp: commit cites non-existent
+  drm_bridge_connector_detect_ctx()
+--
 
-Sorry,please hold off on applying this one i found problem, and I'm working on a v2 ring now
+commit 735002eea22f6f0c90030c2f7cf489d70dbf06ff
+Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-I will send it soon
+drm/msm/dp: don't skip the EDID read after detect()
 
-Thank you,
-Oarora
+This commit removes the early return in msm_dp_hpd_plug_handle() when
+dp->plugged is already set, skipping only pm_runtime_resume_and_get() so
+that msm_dp_display_process_hpd_high() still runs.
+
+> drm_bridge_connector_detect_ctx() calls the bridge's .detect() and then
+> .hpd_notify().
+
+[Severity: Low]
+drm_bridge_connector_detect_ctx() does not exist; the function in
+drivers/gpu/drm/display/drm_bridge_connector.c is
+drm_bridge_connector_detect().
+
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index 503808940aba0..f102b64e5d666 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+> @@ -417,13 +417,17 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_dis=
+play_private *dp)
+> =20
+>  	guard(mutex)(&dp->plugged_lock);
+> =20
+> -	if (dp->plugged)
+> -		return 0;
+> -
+> -	ret =3D pm_runtime_resume_and_get(&pdev->dev);
+> -	if (ret) {
+> -		DRM_ERROR("failed to pm_runtime_resume\n");
+> -		return ret;
+> +	/*
+> +	 * .detect() runs right before .hpd_notify() and already sets
+> +	 * dp->plugged, holding the runtime PM reference, when it finds a DPRX.
+> +	 * Don't take another one, but still read the sink caps and EDID.
+> +	 */
+> +	if (!dp->plugged) {
+> +		ret =3D pm_runtime_resume_and_get(&pdev->dev);
+> +		if (ret) {
+> +			DRM_ERROR("failed to pm_runtime_resume\n");
+> +			return ret;
+> +		}
+>  	}
+> =20
+>  	msm_dp_aux_enable_xfers(dp->aux, true);
+
+[Severity: High]
+Can running msm_dp_display_process_hpd_high() on every connector probe
+disrupt an active DisplayPort link?
+
+Every connector probe runs drm_bridge_connector_detect() ->
+msm_dp_bridge_detect() -> drm_bridge_connector_hpd_notify() ->
+msm_dp_hpd_plug_handle().  Inside msm_dp_display_process_hpd_high(),
+msm_dp_display_lttpr_init() calls drm_dp_lttpr_init().
+
+Whenever lttpr_count > 0, drm_dp_lttpr_init() switches LTTPRs to
+transparent mode and back to non-transparent mode.  Per DP 2.0 section
+3.6.7, switching from non-transparent to transparent mode on an active
+link resets LTTPR state and breaks link sync without retraining.
+
+Re-running msm_dp_display_process_hpd_high() on an active link also
+zeroes the trained dp->link->phy_params voltage swing and pre-emphasis
+levels via msm_dp_link_reset_phy_params_vx_px(), and clears
+dp->link->sink_request in msm_dp_link_process_request().
+
+[Severity: High]
+Could repeated msm_dp_hpd_plug_handle() calls race with link training and
+PHY teardown in nonblocking atomic commits?
+
+Nonblocking atomic commits run msm_atomic_commit_tail() from commit_work()
+without holding dp->plugged_lock, dev->mode_config.mutex, or
+connection_mutex:
+
+CPU0                                  kworker (commit_work)
+drm_bridge_connector_detect()         msm_dp_display_prepare_link()
+  msm_dp_hpd_plug_handle()              msm_dp_ctrl_on_link()
+    lock(&dp->plugged_lock)               msm_dp_ctrl_link_train_1()
+    msm_dp_display_process_hpd_high()       old_v_level =3D v_level
+      msm_dp_link_reset_phy_params_vx_px()
+        phy_params.v_level =3D 0;     <-- clobbers active training
+                                            if (old_v_level !=3D v_level)
+                                              tries =3D 0;
+
+Because msm_dp_hpd_plug_handle() now runs on already-plugged connectors,
+it races on dp->link->phy_params, dp->link->lttpr_count, and
+dp->panel->link_info during link training, and on dp->phy_initialized
+with msm_dp_display_host_phy_init() and msm_dp_display_host_phy_exit().
+
+[Severity: Medium]
+Does re-running msm_dp_display_process_hpd_high() on every probe of an
+already-connected display add redundant AUX I/O under global KMS locks?
+
+drm_mode_getconnector() holds dev->mode_config.mutex and
+drm_helper_probe_single_connector_modes() holds
+dev->mode_config.connection_mutex across drm_bridge_connector_detect() ->
+msm_dp_hpd_plug_handle().
+
+Repeating DPCD cap reads, LTTPR AUX accesses, and a full I2C-over-AUX
+EDID read via drm_edid_read_ddc() on every probe stalls concurrent KMS
+operations for tens of milliseconds.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209131935.6040=
+69-1-shengchao.guo@oss.qualcomm.com?part=3D1
