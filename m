@@ -2,55 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03A8606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 22:29:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD48606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 22:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nyyln+wp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WA5aEVs9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26F5010ECD5;
-	Wed,  9 Dec 2026 22:29:26 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CD26F10ECD5
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 22:29:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 151B3112722;
+	Wed,  9 Dec 2026 22:39:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2D355112724
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 22:39:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0BB4360AA2;
- Wed,  9 Dec 2026 22:29:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA151F00A04;
- Wed,  9 Dec 2026 22:29:15 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id ED7A242ABF;
+ Wed,  9 Dec 2026 22:39:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEFF71F00A04;
+ Wed,  9 Dec 2026 22:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796855358;
- bh=//84olOTE4Ay8tNfTFMfdpsMZ3toh+GXiR2MPz0ofUc=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=Nyyln+wpfH9Q3SPQHK8O4lZmgG/WJQK3r1vCBia2Qg937M+E+ffAOI1+9VFi2L7Ay
- pxMNBe+rKHwuXqUody1H6YuSmCwUxIom28WdeHUQr0HSHYO5kTcMgdBR4BkMW2d9Vz
- adO3FpXDVoHMbCcGquslqXBcnC26GCPsmR/HGyGbBZhrGS/3iykkB4jGQU8KFEFMMe
- bFHShbYPJjNydPHmzIdNJull+VAo/iWpEevpKaKRBGVwOIunSkhQJJ+8ur2iheedAN
- iPOGClyC16w5JXq2rhbEvOWrdA5ODUKZNbvNDuPHalr4QtDMWcx3A6H2DtjcAbXKpg
- /RpJ/27gOPYhw==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+ s=k20260515; t=1796855971;
+ bh=qfQtxK6nIYRVfU/OKDwetJS9lLDRhIJUhg452ceN+1g=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=WA5aEVs9sFkpJRRU0diagxMLYF1pvuFFKo3gryWF7VqSB/fjz3B8WbXD3sIWfaohD
+ KWUySdZp7Z3vteITjOh1c/F+RrKnKJOOVfzSXFmQbgl0rYLDDF2Gy62CJvN+gDKNed
+ nEIf+PdyZLXMOlTZGV8KC10uUgdO63llMe9kwl/nxbA61ld6MaYj4v4m+XcyH8WP4y
+ 8rG7KhIMdQueGPDmBv78hhtuKKEwQFkqXlIPnoXoaSMpZMJ5ODHZ2w0LpXZwPn4FkZ
+ 2YAPQpIsXY5ZZnLtwzdV0ypnojrWw+TO9b+/ibr2obu1BirqIGrH+f41+xwQG8r87I
+ EIajEBFyJfPpA==
+Message-ID: <sashiko-outbox-259811@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/gem: Add some cleanup
+To: "Rob Clark" <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261209222850.1572823-1-robin.clark@oss.qualcomm.com>
+References: <20261209222850.1572823-1-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 23:29:14 +0100
-Message-Id: <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
-Subject: Re: linux-next: switch to the unified DRM branch
-Cc: "Dave Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Rodrigo Vivi" <rodrigo.vivi@intel.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "Jani Nikula"
- <jani.nikula@linux.intel.com>, "Joonas Lahtinen"
- <joonas.lahtinen@linux.intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
- "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- "Alice Ryhl" <aliceryhl@google.com>, "Alex Deucher"
- <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, <dri-devel@lists.freedesktop.org>,
- <linux-next@vger.kernel.org>
-To: "Mark Brown" <broonie@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
- <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
-In-Reply-To: <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 22:39:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,57 +48,64 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 9, 2026 at 11:20 PM CET, Mark Brown wrote:
-> On Wed, Dec 09, 2026 at 03:38:06PM +0100, Danilo Krummrich wrote:
->
->> The unified DRM branch discussed in [1] is now in place, with drm-rust a=
-s the
->> first tree fully covered by it.
->
-> For want of a name I have followed the name of the git repo and called
-> this drm-tip.
->
->> Could you please remove drm-rust/for-linux-next and drm/drm-next from li=
-nux-next
->> and add drm-for-linux-next from the drm-tip repository [2] instead?
->
->> Please wait for an ACK from the corresponding DRM maintainers.
->
-> I have added the drm-tip tree, but given your comment about acks I've
-> left the drm and drm-rust trees for now (hopefully this doesn't go too
-> badly).  I have listed you, David and drm-devel as contacts for the
-> drm-tip tree.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/gem: DEFINE_FREE(gem_put) dereferences ERR_PTR values
+- [Low] drm/gem: public gem_put and gem_ref cleanup helpers omit drm_
+  prefix
+--
 
-For drm-rust/for-linux-next feel free to remove it; for drm I talked to Dav=
-e and
-he seemed fine with that too, but I rather have him or Sima reply here.
+commit 23793effb5bb63f0fda3cf3a67c60866553f5e1f
+Author: Rob Clark <robin.clark@oss.qualcomm.com>
 
-Keeping both shouldn't cause any issues, the drm and drm-rust merges should=
- just
-become a no-op.
+drm/gem: Add some cleanup
 
->> Please keep drm/drm-fixes and drm-rust/for-linux-next-fixes for pending-=
-fixes.
->> If you prefer, we can also provide a drm-tip/drm-for-linux-next-fixes br=
-anch
->> analogous to drm-tip/drm-for-linux-next, but containing only fixes for t=
-he
->> current release.
->
-> While it doesn't typically generate problems with conflicts it seems as
-> well to have your fixes branch if you're building one anyway, we should
-> definitely keep the fixes expose to pending-fixes as Thorsten mentioned.
+This commit adds scope-based cleanup helpers (gem_put and gem_ref) to
+include/drm/drm_gem.h for automatic drm_gem_object_put() unwinding.
 
-Ok, I will add drm-tip/drm-for-linux-next-fixes and let you know once it is
-ready.
+> diff --git a/include/drm/drm_gem.h b/include/drm/drm_gem.h
+> index 56dd15921c7a9..dce0043a90aed 100644
+> --- a/include/drm/drm_gem.h
+> +++ b/include/drm/drm_gem.h
 
-Thanks,
-Danilo
+[ ... ]
+
+> @@ -586,6 +587,9 @@ drm_gem_object_put(struct drm_gem_object *obj)
+>  		__drm_gem_object_put(obj);
+>  }
+> =20
+> +DEFINE_FREE(gem_put, struct drm_gem_object *, if (_T) drm_gem_object_put=
+(_T))
+
+[Severity: Medium]
+Should this check !IS_ERR_OR_NULL(_T) instead of if (_T)?
+
+GEM helpers such as drm_gem_prime_import_dev() return ERR_PTR() on
+failure.  If a caller uses __free(gem_put) with one and returns early
+on IS_ERR(obj), drm_gem_object_put() passes the error pointer to
+kref_put() and dereferences &obj->refcount, causing a kernel Oops.
+
+> +DEFINE_LOCK_GUARD_1(gem_ref, struct drm_gem_object, drm_gem_object_get(_=
+T->lock), drm_gem_object_put(_T->lock))
+
+[Severity: Low]
+Should gem_put and gem_ref carry a drm_gem_ prefix (for example,
+drm_gem_object_put and drm_gem_object_ref)?
+
+Other public symbols in include/drm/drm_gem.h and existing DRM cleanup
+helpers like drm_bridge_put and drm_sched_pending_job_iter keep the
+drm_ prefix.  Leaving these unprefixed exposes generic names such as
+__free_gem_put and class_gem_ref_t wherever drm_gem.h is included.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209222850.1572=
+823-1-robin.clark@oss.qualcomm.com?part=3D1
