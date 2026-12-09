@@ -2,44 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE91B606A32F
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DD6606A690
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCTo8LOO
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P63ZNwcq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45BB610EBF3;
-	Wed,  9 Dec 2026 16:42:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 19D2C10EC21
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:42:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 02D5B44630;
- Wed,  9 Dec 2026 16:42:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7D31F00936;
- Wed,  9 Dec 2026 16:42:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796834553;
- bh=bkRgbeiGzFOSbdsE3rchdS5gsg159vlAOnQ4EeCa2Y0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cCTo8LOOQVPSSbX97iPsOgJQGdt3U/nGHTYjo8VGs7819DZ+eFOh1tBoXgdaHL7Yj
- daQw1tKlQJIrH6fho8BysFbhgCBw4MZVom82ocI++0vgk9d6uEveD03ZjwttEf7cOx
- +B6jrWLGReBag+zoM2dXX/T540EkD/4sbK1JxjtkSjt2JT+1PV7zF41U0eJYH9kkOg
- 4vZXUN2ODn4n83zkhEH36uR7gcAPhmUtyPwnfqyYB69EyCYf+nzWEvi+Q/fvr9H+f4
- OIHspJyOX+pC6FbqxC8SZiQWTaOn/RSDkfGFPWp2EP7pynB3dpNyNgxq/uZnY4HX+1
- +REiQ94ThvwcA==
-Message-ID: <sashiko-outbox-259180@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 13/17] drm/panthor: Quiesce scheduler tick during
- system suspend
-To: "Karunika Choo" <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209161518.3540772-14-karunika.choo@arm.com>
-References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-14-karunika.choo@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 545FA10EC09;
+	Wed,  9 Dec 2026 16:46:25 +0000 (UTC)
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A360110EC09
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:46:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ sang-engineering.com; h=date:from:to:cc:subject:message-id
+ :references:mime-version:content-type:in-reply-to; s=k1; bh=YT3K
+ 4dvsgWHZKuxp8y9+A7XhTuQjxTQEg4w+lB7GDY8=; b=P63ZNwcq83Kt7ECsZtEK
+ OSHwA6ViISr2zXJHdo9AfKRC8EJSAwa+/0zRIgX9p0x79GDWdGwSQk7y+COl+SK9
+ cpjunUFIw/Yc7yCIgil/gepuJJsoJOnVAqO13CktyA5lxM2WrewTS2YgIXGXfsac
+ oJie1vwslUwgR1DqYuDqrMU2OhiyTjh4xNqeY3p3d0/pOSgY3i7onTXFvurYakNO
+ D4EX5JHUMaMlw93yoMshq60I0eygzD5QN2kO7b23W69TwUjzsdz1AV8eZNQbHqYc
+ 4AvvmPTxHX9pRyOdYYLEGnlSQtXJphtx1f0Hkn/Y0Jbsp290yHmma+w0ljLSPn21
+ rA==
+Received: (qmail 366238 invoked from network); 9 Dec 2026 17:46:16 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted,
+ authenticated); 9 Dec 2026 17:46:16 +0100
+X-UD-Smtp-Session: l3s3148p1@xzCJMjZiarIujnuP
+Date: Wed, 9 Dec 2026 17:46:15 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Carlos Munoz <carlos@kenati.com>,
+ Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing
+ bounce buffer in sh_mobile_xfer()
+Message-ID: <axmF0oMsCPJ5B_12@shikoro>
+References: <20261208163248.1658285-1-lee@kernel.org>
+ <20261208163248.1658285-4-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:42:33 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="+GYpQ2XCAf5cSnei"
+Content-Disposition: inline
+In-Reply-To: <20261208163248.1658285-4-lee@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,92 +58,144 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/panthor: panthor_sched_post_resume() unconditionally
-  queues tick_work
-- [Low] drm/panthor: missing Fixes trailer for forced-suspend tick race
-  fix
---
+--+GYpQ2XCAf5cSnei
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 32d946539f330dbb4f60a5922a2d49a4775230b2
-Author: Karunika Choo <karunika.choo@arm.com>
+On Tue, Dec 08, 2026 at 04:31:46PM +0000, Lee Jones wrote:
+> sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
+> time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
+> or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
+> channel is still active or its callback is running, causing a
+> use-after-free.  In addition, sh_mobile_i2c_cleanup_dma() reads
+> pd->dma_direction before dmaengine_terminate_sync() and without
+> re-checking it afterwards, which can race with
+> sh_mobile_i2c_dma_callback() to select the wrong channel or double
+> unmap the buffer.
 
-> drm/panthor: Quiesce scheduler tick during system suspend
->
-> A scheduler tick can run during forced system suspend and access GPU
-> registers after the clocks have been disabled.
->
-> Add system suspend callbacks that disable and drain tick work before
-> forced suspend. Re-enable and queue a fresh tick after forced resume or
-> when suspend fails.
->
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+That are two different issues then?
 
-[Severity: Low]
-This fixes a race where tick_work can run during forced system suspend.
-Should this include:
-
-  Fixes: 4bdca1150792 ("drm/panthor: Add the driver frontend block")
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/pa=
-nthor/panthor_sched.c
-> index c46f69ade7a06..a9863070ea0b2 100644
-> --- a/drivers/gpu/drm/panthor/panthor_sched.c
-> +++ b/drivers/gpu/drm/panthor/panthor_sched.c
-> @@ -4047,6 +4047,21 @@ void panthor_job_update_resvs(struct drm_exec *exe=
-c, struct drm_sched_job *sched
->  				DMA_RESV_USAGE_BOOKKEEP, DMA_RESV_USAGE_BOOKKEEP);
->  }
+>=20
+> Select the DMA channel from the immutable message direction flag rather
+> than mutable pd->dma_direction, terminate and synchronise the channel
+> on timeout or NACK before calling i2c_put_dma_safe_msg_buf(), and
+> re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
+> double unmapping.  Normal completions continue to unmap in
+> sh_mobile_i2c_dma_callback() before advancing pd->pos and
+> pd->stop_after_dma without incurring dmaengine_terminate_sync()
+> overhead.
+>=20
+> Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buff=
+er")
+> Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f14=
+0f3
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>=20
+> v1 =3D> v2:
+>  - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so no=
+rmal DMA completions avoid dmaengine_terminate_sync() overhead
+>  - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap f=
+inishes before SW_DONE can wake sh_mobile_xfer()
+>=20
+>  drivers/i2c/busses/i2c-sh_mobile.c | 15 ++++++++++-----
+>  1 file changed, 10 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-=
+sh_mobile.c
+> index 0d10742a8ec0..cf4552c61df4 100644
+> --- a/drivers/i2c/busses/i2c-sh_mobile.c
+> +++ b/drivers/i2c/busses/i2c-sh_mobile.c
+> @@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void =
+*dev_id)
 > =20
-> +void panthor_sched_pre_suspend(struct panthor_device *ptdev)
-> +{
-> +	struct panthor_scheduler *sched =3D ptdev->scheduler;
+>  static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, boo=
+l terminate)
+>  {
+> -	struct dma_chan *chan =3D pd->dma_direction =3D=3D DMA_FROM_DEVICE
+> +	struct dma_chan *chan =3D (pd->msg->flags & I2C_M_RD)
+>  				? pd->dma_rx : pd->dma_tx;
+> =20
+>  	/* only allowed from thread context! */
+> -	if (terminate)
+> +	if (terminate) {
+> +		if (IS_ERR_OR_NULL(chan))
+> +			return;
+>  		dmaengine_terminate_sync(chan);
+> +		if (pd->dma_direction =3D=3D DMA_NONE)
+> +			return;
+> +	}
+
+Basically OK, but I think this logic is easier to understand:
+
+	if (terminate && !IS_ERR_OR_NULL(chan))
+		dmaengine_terminate_sync(chan);
+
+	if (pd->dma_direction !=3D DMA_NONE) {
+		unmap();
+		direction =3D NONE;
+	}
+
+> =20
+>  	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
+>  			 pd->msg->len, pd->dma_direction);
+> @@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data=
+ *pd,
+>  					pd->sr & (ICSR_TACK | SW_DONE),
+>  					pd->adap.timeout);
+> =20
+> +			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
+> +				sh_mobile_i2c_cleanup_dma(pd, true);
 > +
-> +	disable_delayed_work_sync(&sched->tick_work);
-> +}
-> +
-> +void panthor_sched_post_resume(struct panthor_device *ptdev)
-> +{
-> +	struct panthor_scheduler *sched =3D ptdev->scheduler;
-> +
-> +	enable_delayed_work(&sched->tick_work);
-> +	panthor_sched_resume(ptdev);
-> +}
 
-[Severity: Medium]
-Does calling panthor_sched_resume() unconditionally here wake an already
-runtime-suspended GPU on every system resume?
+Hmm, instead of handling all these corner cases when to do cleanup, why
+not move i2c_put_dma_safe_msg_buf() to a later point when we know that
+the cleanup has definitely been done?
 
-When the GPU is idle before system suspend, pm_runtime_force_resume()
-leaves it in RPM_SUSPENDED and returns 0.  Queueing tick_work via
-panthor_sched_resume() then invokes panthor_device_resume_and_get(),
-forcing a full runtime resume, firmware boot, and a redundant second tick.
+>  			/* 'stop_after_dma' tells if DMA xfer was complete */
+>  			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
+>  						 pd->stop_after_dma);
+>  		}
+> =20
+>  		if (!time_left) {
+> -			if (pd->dma_direction !=3D DMA_NONE)
+> -				sh_mobile_i2c_cleanup_dma(pd, true);
+> -
+>  			err =3D -ETIMEDOUT;
+>  			break;
+>  		}
+> --=20
+> 2.56.1.987.g2ec0ab4260-goog
+>=20
 
-On a failed pm_runtime_force_resume(), panthor_device_system_resume()
-still calls panthor_sched_post_resume(), queueing tick_work on the failed
-device, clearing ptdev->pm.recovery_needed, and triggering drm_WARN_ON()
-on repeated failure.
+--+GYpQ2XCAf5cSnei
+Content-Type: application/pgp-signature; name=signature.asc
 
-On a failed pm_runtime_force_suspend() (such as -EINVAL when pm.state is
-not PANTHOR_DEVICE_PM_STATE_ACTIVE), runtime PM stays RPM_ACTIVE, so
-queueing tick_work allows register accesses while pm.state is inactive.
+-----BEGIN PGP SIGNATURE-----
 
-Keeping enable_delayed_work(&sched->tick_work) unconditional preserves
-balance with panthor_sched_pre_suspend(), while panthor_sched_resume()
-could be guarded on the device having actually resumed and being active.
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZhdIACgkQFA3kzBSg
+KbZAiw//e/fLJ63pMVNIUMIoKM5o8GuDn6E6Ju68WgHtdz0J8lnygyoORD/khw/O
+Bn1UsFlaAYhy+qLFWoC0jqjp9jRK9Iwf4ovduShoayB5wL2zaK7GDn1X6lX9S2vH
+/ROixPeB/nZRyTtQG2R2fFm0fOJ/YoW0QAnOGY+ZC7bHTq/fvvkD4iP4mJmPG6lK
+4PCu2ATa2bCtD8s7QKrRFYUFCtqVPxwZyyTkK/AjMh4n6i/EbZvvB4t5V8u5AajC
+m5Bxviw75+T09c8m3OlavfI2HRYs7O6M5OfIhGamdcaK7B+uwi+ZPTlAtUEAsMtA
+8hd0yzPYcT7spquNeA5HdJVBMTBgPhPO06Tm58C6JYrzf6dCa14BGRjpUy/aChMf
+ifJzMjy6TIs+PKwY63nypz77VxMj9EDwEom/IvBoxlO+c78Ul93BJB5DIBO6bOeX
+udbniokFmi8gRbHZWG5wrCCH0m8vB4P0QwGfMDpqlcaOwggmYfhvxsP6obYHz5w6
++W3ydtr7MMoNefQ7EcFoqQQr10YrFjzTP/Of56xq/NQObkWOjdoxIQWz0bCO/+HX
+D+PHZsRKkpy1gmP6TvFlGflP7/yKTqdUqGDQzmmagM4Dlu9JOCHTEkVTZGE04xRi
+vtdRqpQiHzY5y49pX1IltWdmwltsT77VT/dWr2SdjK1wktK4ZOs=
+=7IFf
+-----END PGP SIGNATURE-----
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209161518.3540=
-772-1-karunika.choo@arm.com?part=3D13
+--+GYpQ2XCAf5cSnei--
