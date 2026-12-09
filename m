@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F98606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 06:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4E1606A330
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 06:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCL5+XNY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbNUyy70
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46E7310E54D;
-	Wed,  9 Dec 2026 06:53:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 905AD10E97B;
+	Wed,  9 Dec 2026 06:56:30 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F34310E54D
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 06:53:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D725410E97B
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 06:56:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2A60644114;
- Wed,  9 Dec 2026 06:53:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFD3D1F00936;
- Wed,  9 Dec 2026 06:53:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 62EB944F91;
+ Wed,  9 Dec 2026 06:56:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341A61F00A04;
+ Wed,  9 Dec 2026 06:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796799233;
- bh=dwE7wDC8lSm7iLKtC0m+LPgJVLPUPHd43dIGPwlUiqg=;
+ s=k20260515; t=1796799384;
+ bh=qPcUmftQ8CHgC0LlrhI/hC31JHOX0MqsaxsNjSuuEcA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=jCL5+XNYzcy42UjYcbmupBi4GU5mPJbtMjhlPKUYPOvkbNBMzGJQj9944i7naZfJ3
- 3/Gjln2p66fePj9/wefyFlyG+HdUHPUamQ9JG6MRPyfiqAcNdcmUDWNNHSFyD9Z7Z+
- gcWZlJmuMtZh7qiwOiy0W7hMt9PHh7sYjWx5X0qLXnRCV+QniygjggLaI4t4FuTJgD
- v4+k4BE55OCy/BcrGd7VothNcMHa6JFJyO8boID1iUnlzDGx17iVYRne1Pt3YOMRci
- keL5iqQbCkcWwOn+UIBIzwMiFxqxZfhIk3YE2XUy1oxOJnm0Ygoka8aGbh2R0IqsxT
- lxJ/L24b37r3Q==
-Message-ID: <sashiko-outbox-258174@kernel.org>
+ b=TbNUyy703qaVcsqYRpVjvnzI9lnGruHmeyWM7eQQsIvm+YK+FF/uAVxpLHMzOJbmX
+ O7cpfO1UB5ZkASNAZvmHdNnZZi6bh84uzul2ZFaKk9e4n5dlva6J2DM1UbwXKawxkP
+ IT6vvuhj9FxtttFMQOwVsD8Ods1aOuwPVO9Rg4Rjyuu2jRH43C8GXW8fSsYIZhsf4y
+ U5+7rJ43/wqqKgXkn8jHlSjeci/GJApSWdSS7UrVn3NViNCsxXVyno9bI6ZK0zA+Yb
+ ypdzGQpl60NyL5UPlRQRwkC8bmqklACPG3gEs/jVFFAZiqQ9PgHus0Zi+IXdCvpE/F
+ mpdDqI1qjLc+g==
+Message-ID: <sashiko-outbox-258192@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] accel/amdxdna: Don't report another process's
- BO usage without CAP_PERFMON
+Subject: Re: [PATCH RFC 1/2] accel/amdxdna: Only show other processes'
+ hardware contexts with CAP_PERFMON
 To: "Suyuan Wang" <shyckless@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209-amdxdna-query-perm-v1-2-1eef72bd1564@gmail.com>
+In-Reply-To: <20261209-amdxdna-query-perm-v1-1-1eef72bd1564@gmail.com>
 References: <20261209-amdxdna-query-perm-v1-0-1eef72bd1564@gmail.com>
- <20261209-amdxdna-query-perm-v1-2-1eef72bd1564@gmail.com>
+ <20261209-amdxdna-query-perm-v1-1-1eef72bd1564@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:53:52 +0000
+Date: Wed, 09 Dec 2026 06:56:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,76 +62,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] accel/amdxdna: unconditional perfmon_capable() breaks audit
-  and self-queries
+- [Low] accel/amdxdna: premature audited perfmon_capable() in hwctx
+  queries
 --
 
-commit af4895521ce35a13c99dc0a5b22467308b43be41
+commit 0188f68dade4edb92fc4a5a2b49d62240c43ff38
 Author: Suyuan Wang <stevewong@hust.edu.cn>
 
-accel/amdxdna: Don't report another process's BO usage without CAP_PERFMON
+accel/amdxdna: Only show other processes' hardware contexts with CAP_PERFMON
 
-This commit restricts DRM_AMDXDNA_BO_USAGE queries for other processes
-to callers with CAP_PERFMON or CAP_SYS_ADMIN, and uses
-amdxdna_client_is_current() to match clients for unprivileged callers.
+This commit restricts the DRM_AMDXDNA_QUERY_HW_CONTEXTS and
+DRM_AMDXDNA_HW_CONTEXT_ALL queries so that callers without CAP_PERFMON
+or CAP_SYS_ADMIN only see hardware contexts belonging to their own
+process.
 
-> diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/=
-amdxdna_gem.c
-> index 3de8e1b55aea4..1bb671e213627 100644
-> --- a/drivers/accel/amdxdna/amdxdna_gem.c
-> +++ b/drivers/accel/amdxdna/amdxdna_gem.c
+> diff --git a/drivers/accel/amdxdna/aie2_pci.c b/drivers/accel/amdxdna/aie=
+2_pci.c
+> index 6c1bed08f34a9..277234f073ebb 100644
+> --- a/drivers/accel/amdxdna/aie2_pci.c
+> +++ b/drivers/accel/amdxdna/aie2_pci.c
 
 [ ... ]
 
-> @@ -1602,6 +1603,7 @@ int amdxdna_drm_get_bo_usage(struct drm_device *dev=
-, struct amdxdna_drm_get_arra
->  	size_t min_sz =3D min(args->element_size, sizeof(struct amdxdna_drm_bo_=
-usage));
->  	char __user *buf =3D u64_to_user_ptr(args->buffer);
->  	struct amdxdna_dev *xdna =3D to_xdna_dev(dev);
+> @@ -846,6 +847,7 @@ static int aie2_hwctx_status_cb(struct amdxdna_hwctx =
+*hwctx, void *arg)
+>  static int aie2_get_hwctx_status(struct amdxdna_client *client,
+>  				 struct amdxdna_drm_get_info *args)
+>  {
 > +	bool all =3D perfmon_capable();
+>  	struct amdxdna_drm_get_array array_args;
+>  	struct amdxdna_dev *xdna =3D client->xdna;
 >  	struct amdxdna_client *tmp_client;
->  	struct amdxdna_drm_bo_usage tmp;
-> =20
-> @@ -1616,12 +1618,17 @@ int amdxdna_drm_get_bo_usage(struct drm_device *d=
-ev, struct amdxdna_drm_get_arra
->  	if (!tmp.pid)
->  		return -EINVAL;
-> =20
-> +	/* Other processes need CAP_PERFMON */
-> +	if (!all && tmp.pid !=3D task_tgid_nr(current))
-> +		return -EPERM;
-> +
->  	tmp.total_usage =3D 0;
->  	tmp.internal_usage =3D 0;
->  	tmp.heap_usage =3D 0;
-> =20
+> @@ -857,6 +859,10 @@ static int aie2_get_hwctx_status(struct amdxdna_clie=
+nt *client,
+>  	array_args.buffer =3D args->buffer;
+>  	array_args.num_element =3D args->buffer_size / array_args.element_size;
 >  	list_for_each_entry(tmp_client, &xdna->client_list, node) {
-> -		if (tmp.pid !=3D tmp_client->pid)
-> +		if (all ? tmp.pid !=3D tmp_client->pid :
-> +			  !amdxdna_client_is_current(tmp_client))
->  			continue;
-> =20
->  		mutex_lock(&tmp_client->mm_lock);
+> +		/* Contexts of other processes need CAP_PERFMON */
+> +		if (!all && !amdxdna_client_is_current(tmp_client))
+> +			continue;
+> +
+>  		ret =3D amdxdna_hwctx_walk(tmp_client, &array_args,
+>  					 aie2_hwctx_status_cb);
+>  		if (ret)
 
-[Severity: Medium]
-Should perfmon_capable() be called only when tmp.pid differs from
-task_tgid_nr(current)?
+[Severity: Low]
+Can calling perfmon_capable() unconditionally at entry trigger spurious
+LSM capability audit denials and set PF_SUPERPRIV unnecessarily?
 
-Calling perfmon_capable() at function entry runs audited capable() checks
-before input validation or the self-PID check.  That produces spurious
-LSM audit denials on self-queries by confined processes and sets
-PF_SUPERPRIV even on self-queries or invalid ioctls.
+perfmon_capable() calls capable() without CAP_OPT_NOAUDIT, so a
+DAC-privileged process confined by SELinux will log a spurious audit
+denial even on a self-only query, and a granted check sets PF_SUPERPRIV
+when no other process's contexts exist.
 
-Branching the client loop on all also forces privileged self-queries onto
-the open-time tmp_client->pid instead of amdxdna_client_is_current().  If
-a privileged process queries its own PID on an inherited or passed DRM
-fd, it skips its own client and gets 0.
+aie2_query_ctx_status_array() has the same issue and also calls
+perfmon_capable() before validating args->element_size and
+args->num_element.
 
-Computing bool other =3D tmp.pid !=3D task_tgid_nr(current) after validating
-tmp.pid, checking if (other && !perfmon_capable()), and branching the
-loop on other avoids both problems.
+Consider validating arguments first, checking
+amdxdna_client_is_current(tmp_client) before lazily testing privilege
+only when a foreign client is seen, and using capable_noaudit(CAP_PERFMON)
+|| capable_noaudit(CAP_SYS_ADMIN).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-amdxdna-qu=
-ery-perm-v1-0-1eef72bd1564@gmail.com?part=3D2
+ery-perm-v1-0-1eef72bd1564@gmail.com?part=3D1
