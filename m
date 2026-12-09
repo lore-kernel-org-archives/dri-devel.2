@@ -2,53 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C030B606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF78D606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiwrBh08
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlo7GiNe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 309F611230A;
-	Wed,  9 Dec 2026 14:38:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EBBFE1122E8;
+	Wed,  9 Dec 2026 14:46:26 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2A8DF11230A
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:38:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD3EE1122E8;
+ Wed,  9 Dec 2026 14:46:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0C3EF61FCC;
- Wed,  9 Dec 2026 14:38:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E4B1F00A11;
- Wed,  9 Dec 2026 14:38:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 06B4E6248E;
+ Wed,  9 Dec 2026 14:46:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FDD1F0092B;
+ Wed,  9 Dec 2026 14:46:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796827090;
- bh=UvImmrmzpqOAtpxMf1vKav8WeNT4SrJSe5/iVOYbrqA=;
- h=Date:Subject:Cc:To:From;
- b=kiwrBh08a6wvFjlZp3yKt3B+fSQEa9LrXspJ4Rwv4LH43uNGsNG3UOfhOCCw3kxzx
- VMw0gFv1RxYMwwNdPZ0XjAdrTtjhs4OtNf+UX9aSwsLD5Ace8ozCIdbV8UT+kM97Oq
- ruXYBU++tUVJYybo2M4DcBvCN3ljFmTZJsx1nE021iFpL7X5P9kwhf1ivKi0flWnG0
- hEon6c622eiAbHYHRXQuVkcy9aMo2ASJsj6ymilnYs6KYR8FaS2ghV7rPCWz9Ulz7n
- fBVjycLpn3EWs8bxXXLEQoAE3Tm7rhL0mvo/jdY+ZESh4AGxESvhCA//31YvAo7LBx
- OWrDQrEfURv/g==
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 15:38:06 +0100
-Message-Id: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
-Subject: linux-next: switch to the unified DRM branch
-Cc: "Dave Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Rodrigo Vivi" <rodrigo.vivi@intel.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "Jani Nikula"
- <jani.nikula@linux.intel.com>, "Joonas Lahtinen"
- <joonas.lahtinen@linux.intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
- "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- "Alice Ryhl" <aliceryhl@google.com>, "Alex Deucher"
- <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, <dri-devel@lists.freedesktop.org>,
- <linux-next@vger.kernel.org>
-To: "Mark Brown" <broonie@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
+ s=k20260515; t=1796827579;
+ bh=COpPDQTw+kmkOhRPZ+G2by1U6Sa8nETl9MtAtoHav28=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=nlo7GiNeNMA9ZWbWwBvMa/1ctc4FMOVdxvXMe4X0RhNlaGIXW4mtXBDl3h6sHAK5N
+ ZIDYhUUAy1gDWYDCEmeoyvWVf15hrYikZJUujbOE/etubx4qXNXe+cx6r+rpe7AVMF
+ 3jx2kwIdQ5a770a5JCV9DM2VW2JiNJvFvlfGdFWkary/CDW4fCF7Hp1R9Kh87fkJS5
+ EJ4mCsWGzshD817rl7cgY/Llpwo8f6yzIT+Uqb9fsQSMYKg4f81rPm2RX8GXXlHy8T
+ VOGGIExlc18iTs7D33VL40VDXHoJ0V4r34QY9xc7V/YnjqFTl8rx7dc5R1soejxWBo
+ R0sN1FdpBbjtw==
+Message-ID: <sashiko-outbox-258961@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/i915: Apply upper limit to sg element size
+To: "Krzysztof Karas" <krzysztof.karas@intel.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261209142548.1703944-1-krzysztof.karas@intel.com>
+References: <20261209142548.1703944-1-krzysztof.karas@intel.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 14:46:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,60 +50,77 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915: i915_sg_segment_size() unnecessarily halves SWIOTLB
+  DMA limits
+- [Medium] drm/i915: i915_set_dma_info() leaves max_seg_size at UINT_MAX
+--
 
-The unified DRM branch discussed in [1] is now in place, with drm-rust as t=
-he
-first tree fully covered by it.
+commit c3e7110ce92421569fddf6e4cb63c4d59575fa8c
+Author: Krzysztof Karas <krzysztof.karas@intel.com>
 
-The branch contains drm-fixes, drm-next, the -fixes and -next-fixes branche=
-s of
-drm-misc, drm-rust, drm-intel, drm-xe and drm-amdgpu, and
-drm-rust/for-linux-next. Conflicts between these inputs are resolved on our
-side.
+drm/i915: Apply upper limit to sg element size
 
-Eventually, it will also cover the other trees' for-linux-next branches, wi=
-th
-each tree retaining its own cutoff for the upcoming merge window, as descri=
-bed
-in [1]. For now, please keep their existing inputs. Their maintainers can a=
-sk to
-remove their separate -next/for-linux-next inputs once they are covered by =
-the
-unified branch.
+This commit halves the maximum scatterlist segment size returned by
+i915_sg_segment_size() to prevent 32-bit sg->length overflows when
+iommu_dma_map_sg() pads segments across the 4 GiB PCI DMA boundary.
 
-You may continue to see some of the same conflicts you have been seeing so =
-far
-until the other trees have switched and their separate development inputs h=
-ave
-been removed. Merging the unified branch before the remaining DRM developme=
-nt
-branches should minimize conflicts in the meantime.
+> diff --git a/drivers/gpu/drm/i915/i915_scatterlist.h b/drivers/gpu/drm/i9=
+15/i915_scatterlist.h
+> index 6cf8a298849fd..ca5099586995f 100644
+> --- a/drivers/gpu/drm/i915/i915_scatterlist.h
+> +++ b/drivers/gpu/drm/i915/i915_scatterlist.h
+> @@ -142,6 +142,14 @@ static inline unsigned int i915_sg_segment_size(stru=
+ct device *dev)
+>  {
+>  	size_t max =3D min_t(size_t, UINT_MAX, dma_max_mapping_size(dev));
+> =20
+> +	/*
+> +	 * The iommu_dma_map_sg() function ensures iova allocation does not
+> +	 * cross DMA segment boundary by padding. This can cause overflow
+> +	 * detection to fire when checking for sg->length limits.
+> +	 * Halve the maximum segment size to avoid that.
+> +	 */
+> +	max /=3D 2;
 
-Could you please remove drm-rust/for-linux-next and drm/drm-next from linux=
--next
-and add drm-for-linux-next from the drm-tip repository [2] instead?
+[Severity: Medium]
+Does halving max after taking the minimum with dma_max_mapping_size(dev)
+unnecessarily cut SWIOTLB segment limits from 256 KiB to 128 KiB?
 
-Please wait for an ACK from the corresponding DRM maintainers.
+On untrusted IOMMU devices such as Thunderbolt/USB4 eGPUs,
+iommu_dma_max_mapping_size() returns 256 KiB from
+swiotlb_max_mapping_size(dev), and iommu_dma_map_sg_swiotlb() maps each
+scatterlist entry individually without running the padding loop.
 
-Please keep drm/drm-fixes and drm-rust/for-linux-next-fixes for pending-fix=
-es.
-If you prefer, we can also provide a drm-tip/drm-for-linux-next-fixes branc=
-h
-analogous to drm-tip/drm-for-linux-next, but containing only fixes for the
-current release.
+Halving the limit to 128 KiB doubles scatterlist entries and per-entry
+IOMMU map/unmap calls for contiguous runs over 128 KiB, such as 2 MiB
+THP folios.  Using min_t(size_t, UINT_MAX / 2, dma_max_mapping_size(dev))
+prevents the sg->length overflow without shrinking smaller SWIOTLB limits.
 
-Thanks,
-Danilo
+[Severity: Medium]
+Should i915_set_dma_info() also update dma_set_max_seg_size() instead of
+leaving it at UINT_MAX?
 
-[1] https://lore.kernel.org/dri-devel/DMW50R7OLMBC.2937FMZK59SIH@kernel.org=
-/
-[2] https://gitlab.freedesktop.org/drm/tip.git
+External dma-buf exporters such as udmabuf size scatterlist segments from
+dma_get_max_seg_size() in get_sg_table().  Importing a > 4 GiB udmabuf
+behind an IOMMU still builds segments up to 4 GiB - 4 KiB, hitting the
+sg->length overflow in iommu_dma_map_sg() and failing with -EINVAL.
+
+Commit 1b1d3710380d ("drm/xe: Apply upper limit to sg element size") also
+updated xe_set_dma_info().  Setting dma_set_max_seg_size() from
+i915_sg_segment_size() after dma_set_mask() in i915_set_dma_info() keeps
+the advertised limit in sync without seeing the default 32-bit DMA mask.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142548.1703=
+944-1-krzysztof.karas@intel.com?part=3D1
