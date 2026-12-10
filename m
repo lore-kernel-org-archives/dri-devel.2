@@ -2,62 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4096A606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD68606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZzJLA1k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKNRnZ5T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E36710ED6D;
-	Thu, 10 Dec 2026 17:47:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 191DF10E160;
+	Thu, 10 Dec 2026 17:49:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9077110E225;
- Thu, 10 Dec 2026 17:46:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89BB410ED7C
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 17:49:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7994A45E4F;
- Thu, 10 Dec 2026 17:46:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 522BA1F00A04;
- Thu, 10 Dec 2026 17:46:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 44D0F45DE2;
+ Thu, 10 Dec 2026 17:49:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AE71F00A04;
+ Thu, 10 Dec 2026 17:49:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796924811;
- bh=sC80EEqf4jlfHau6D5TZjY1RwQOjGOQ82t+vYkR+tj4=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=JZzJLA1ki3UYS8wYU+XDqoujK6ZPUYnl9POW0Y1x3cPoa6+C9l3P1eFTmeioTJt3I
- TQICMe5pcmKTH0w+5113JqyQlohapAlMCxTEywhcEa6Zbwq19R2rvUhBhnndjq/yfj
- gNbBxYngpTQvNTNtssXIN2yEBCdz3i9mhgjgeLqsuZvNLEbs2ivQcfscU5RLyl+iaO
- j7RWOvDD/Yq8jolo/KUPLFRCkR+LKpLlRqEVAj7KUxvWNc+sSNBfCs+AJYF3NV7KLD
- KFM0LRu32AajxfdkZN7XcmefNoAW1gtsbOE3ckS17nl9mRAR6UGuK42qD2qmRD3EA9
- ezsaz0m2M3Hng==
-From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Thu, 10 Dec 2026 18:45:20 +0100
-Subject: [PATCH RFT v2 16/16] drm/msm/a6xx: Wire up IFPC on A623
+ s=k20260515; t=1796924958;
+ bh=CUAxGy3GmWuRjvnOP8zIlCanNFVzprRHuSPTDOebn7Y=;
+ h=Date:From:To:Cc:In-Reply-To:References:Subject;
+ b=nKNRnZ5TtzwtiIjPLi3JWS0R5PseRaDzAsKVdp60eynoyOkwDuly82jrKkMpRV9O2
+ reVGfQKAPEN5xC8j6HuCAOJZvpzODl2GsAQ5M1ssD3YpuF3AyIRbtTaoQenX+FLodC
+ bvhmwFIEZjMxNH52Jmwnz/oV4yMc1Y03t0ZVbDTdQ/yUogaq3/EV2UWimkBCtkSn+S
+ 2LdjWhvOjKYlJVp9YrB2Ex/mfUv0VpkvMvAfrybGA9n+xY1GHMn0Cj4QXpgArGkpk6
+ tu6aQH8XxsAV60I5aXXQBnPBbU8tjGrVMVILFTsRaiuptOevYmQ8L4hR0t8dGlzKmG
+ AdeE++vSg5VNQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+ by mailfauth.ams.internal (Postfix) with ESMTP id 07F54198003A;
+ Thu, 10 Dec 2026 12:49:15 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+ by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:49:15 -0500
+X-ME-Sender: <xms:F-Yaa-ZduZG9aqereVWo_QFEw2ozoAUVWfE4Yr02i636RXw5Tu01KQ>
+ <xme:F-Yaa8Ny4HW6JDLz4eTH9znFUaKX1HPjlIk4D6eUqCCzmJrsRJQtYVuFZVqAUu7Tq
+ naZ89SRsBT_6f35dSnRb3LMd3PWHx42uvUG5bM5rP05mMu1WsIVZJdd>
+X-ME-Proxy-Cause: dmFkZTFKhrSy0KXMwYHOLritgXjHYRTwI5jOcNxfifSgHghk188Re3IIff62WwRkj0SCMa
+ QbIO7EtvOq5G76UeIjxJRlepQnFWnh1RZNcGZKkwnueHTZPLpLMNo1oWsbe+ezISnT1JB6
+ JtNBcXhrMIMvkrFPc/Lwemp8fknKHhOpjtktEhgCrW6US/vsRVPnA+NgN9M/nfWY8F1Loq
+ GsCDKWC7JEdrl+zQsYuegtDy445Q7od3ps4UWpi/ADkL91ZBLU5RSyTCXOZcQLPnM1EZeP
+ X/e7ag8w0Nlg2HsVuBqRsS6jBeqieBLjfeY7xYnJgP1RwOZFLPuk5PWqZPfnYRklpSDoCG
+ jgscHWre5poBypR/B8Q7VUkjLK2Q9NNaSoMspenTxmXEiKocb0igySTPNE2RzOVXVv9MbD
+ Fs7ZZ6qF5rmoMKNlhoHPenahfrWgbqM2hACAA/aFCY0YfXnRhwQ3qhX6msLLKjdJtn0Pe4
+ teXfWhHMR0X6uPmbvqvIq7vyhCnuG8RE40K3nLykMyN8Ow/Ou0kWIweltXvQyZErsRUYtk
+ TiXi70WqlEeVrbd4Sou0Zl2aD2zrrgCuPHVOro+slyLQ0h2W0DtbHfT5LDHq06IMjW5vkd
+ Hctf45t99rPMh4XAz+Vz3SYCLSaEAuoMmmCZ8i/r6vlGOGAe4dzlIIGm6zxw
+X-ME-Proxy: <xmx:GuYaa_7cA5koZRVzRAR3XEYHAH9KZBUr6NNwM0jotx_wnNtBEtYMiA>
+ <xmx:G-YaawybXHn6Kc7CYliyEb6GiAQh1n1x_2JjHK2FgJlU13OBfWoYlA>
+ <xmx:G-Yaax-z3j_iouo6NjUk-IUKJNF6RFpbqdQGIzlL5T-uxT_g2QrJMA>
+ <xmx:G-Yaa0EIx5zvzdmZOv7McmKrDc_LwHuLoZ7au-8XrHBwAlxyK4dPFA>
+ <xmx:G-Yaa7CigAfAsSO4UFdKGDSH_9SZ0dWZiJaGqNvTy66ZlNsIA3qM4y39>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+ id 76202F80093; Thu, 10 Dec 2026 12:49:11 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Date: Thu, 10 Dec 2026 18:48:50 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Mikhail Rudenko" <xyzzy@yandex-team.ru>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>,
+ "Javier Martinez Canillas" <javierm@redhat.com>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>,
+ "Maxime Ripard" <mripard@kernel.org>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Peter Jones" <pjones@redhat.com>,
+ "Helge Deller" <deller@gmx.de>, "Hans de Goede" <hansg@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, 
+ "Randy Dunlap" <rdunlap@infradead.org>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Message-Id: <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
+In-Reply-To: <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
+References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
+ <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
+Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on aperture
+ ackquisition
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-topic-a6xx_ifpc-v2-16-84b7f1c14eef@oss.qualcomm.com>
-References: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
-In-Reply-To: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Danila Tikhonov <danila@mainlining.org>, Jonathan Marek <jonathan@marek.ca>, 
- Bjorn Andersson <andersson@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=1408;
- i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=QxP1QL/XpdCNptD0GB4EpbfwoyXCRgbxeQwkN7BgSyo=;
- b=RkYvng1j+u2gfTnkfv5MxeacpUKUNywYnr0dNAJkmd+gOlGQq+J6+LCR1x9uzTD6NEfN2ANuR
- by9uZAlpL66BdVT3FDXhomlBraUk6WRLIH+EfmFKQi7MUMWSmqZZjUP
-X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
- pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,50 +90,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-A623 is a member of the A650 family (together with A620). Reuse the
-same IFPC tables to enable the feature on this SKU. KGSL doesn't do so,
-but that may change soon.
 
-Keep this a separate commit in case we need to revert it.
+On Thu, 10 Dec 2026, at 18:41, Mikhail Rudenko wrote:
+> With keep_bootcon, EFI earlycon can keep writing to the firmware
+> framebuffer while a graphics driver takes over. Add a handoff option
+> that unregisters it after framebuffer/drm device successfully acquires
+> its aperture or when a conflicting-device removal helper is
+> called. The option opt-in, default behavior is preserved.
+>
+> When handoff option is effective, unregister the EFI earlycon when a
+> graphics device driver ackquires aperture (unless it was unregistered
+> earlier).
+>
 
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Why would we ever want non-handoff behavior? Shouldn't we just do this
+by default?
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-index 3daef8483043..8f377f7911fa 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-@@ -1216,7 +1216,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 		.gmem = SZ_512K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
--			ADRENO_QUIRK_HAS_HW_APRIV,
-+			ADRENO_QUIRK_HAS_HW_APRIV |
-+			ADRENO_QUIRK_IFPC,
- 		.funcs = &a6xx_gpu_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a690_hwcg,
-@@ -1224,6 +1225,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			.gbif_cx = a640_gbif,
- 			.gmu_cgc_mode = 0x00020200,
- 			.prim_fifo_threshold = 0x00010000,
-+			.ifpc_reglist = &a650_ifpc_reglist,
-+			.pwrup_reglist = &a650_pwrup_reglist,
- 			.bcms = (const struct a6xx_bcm[]) {
- 				{ .name = "SH0", .buswidth = 16 },
- 				{ .name = "MC0", .buswidth = 4 },
-
--- 
-2.56.1
+(note that this is a question, not an invitation to respin the series
+with that change without any discussion whatsoever)
 
