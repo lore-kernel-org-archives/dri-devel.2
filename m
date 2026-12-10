@@ -2,98 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD82606A32F
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBD1606A331
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HEegTRkt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ukwfd3FF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E8C5110E8B1;
-	Thu, 10 Dec 2026 10:03:29 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D0FF1112898
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 10:03:23 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-3874cf36e63so739033eec.0
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:03:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796897003; cv=none;
- d=google.com; s=arc-20260327;
- b=M8PiANx/zatK4P3MXQdL1iWvOUa+uw9/izbaylncX92b2oW1qPpjhTAQjbT5aDHXqp
- Whju6rpl7HMmW9om8rgYQr6Hsoqx0swdkHl52xUXjbGsHQh1rib2XdADV1LXGzovTZ19
- vbxQ/qAyJBkHu+C1WftkKOtOQrc9DmCMllKyDV9QyJaNTW2+XiKgVeb6XLrs949988T7
- Vpeq4pTVduf+q78a9AFsQxBd9gbXd3uP1imXmfyh/VA0F/q7zyqXIrlSdAIQ82rImhLP
- wX0r4MuRFFLZx7V6NxxB57Ti9Fhqd1xgixn+tpXRalWlleuadu3hLacC6nawGJxEwYZo
- M/zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=XpNrzc7f5gquI5to6tMJnZIpPwEvaFOmQfbTMCNHFPc=;
- fh=KjpVsTYbJ+CaWO7Vah6nYL/TqvnBmPZyIO0/lVNOebk=;
- b=OGzNXVpTSrpjN03Lj0I9dPY4sPVypKM4u3kOuM1le+OnuZyYuBFCVHhS67miBMI1NI
- 7e0z4lEsq247OO1hrl2REC4pN5u5VCS7EhTSyZGgrUQkO6RtCgsI+tR4fxdQeCKo6fQk
- 4++tMmYs56AZwN7bzD8FADP3hPpkC1mrKHfDV9wUB6HuDCWhygyb8JWBSKjx/LROBG7e
- TyailIalvbYCe7nrpRaWuxL9LtQVHY7OAn9GCOaBJgnw0/TId9ZJn4GrsVzZq95+M/Is
- NgTaRrP3yxOFa1l6dEyXBpjrTrasPamO99XMhQ8iVmSQnWeGYlg9m35cWtuOGDM0fJij
- +NVA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796897003; x=1797501803; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=XpNrzc7f5gquI5to6tMJnZIpPwEvaFOmQfbTMCNHFPc=;
- b=HEegTRktSAG4dxjVA6e4L9cbLnwX2SDpmNPIVZuBSIg3AIFutyZAC6SNAGXrdEQlbK
- T3bnRt4DTbDrMV6QvjxYulaTNXlyi1scna14FPhZNkPLzfV5S30RwutKNUTAuOZ0RHeI
- 6b/HHMYQWZo1SpLPfMf5dZ6p1fbyJ1AkHnp+ctR/qsdvYOegfeRA5Zkfyw3iMdP4sIKf
- PFCYosrvp3CazZIyYNNQ+FtK5m5hyU8AUBhlxMnLw/RY7WvWq7/b82twv5gw6JzUwtOS
- HQaNVef0fC4AtGPFYK/+oiLTTK7My+JtUk6fkqRhOXrPTJYXefgxmUU2TWme8mrr1TMv
- MvGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796897003; x=1797501803;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=XpNrzc7f5gquI5to6tMJnZIpPwEvaFOmQfbTMCNHFPc=;
- b=cticdB09opK6fxHj04NRMFYCvalXZjcsOwoENlv1h8RtNTv7GqLHVd1tcEmwQq+jVq
- sAnkZSI4ZHR0axHCpcmde7d0eq+b3VgdoCz7q+hKj/cqAPXhZ2trl7ntuyeSWJyPKwSI
- 9NAZ+UbA+pdMCcOcRvSd5XjIlh6zlA6aK149z0dXKUQypy/515YjxyPUDU5n/s+REx3+
- VBrwf3PV+RjD+WotDQy9soH7ScsFlo5Snls1PvPnU1u2kqUXuz8VB6WQQMKioP89gSS7
- q/hcWLMlA5bYz5GUWBxCtRyJsDD6xk6qEuP8Pd40kDKhjPAAVv4CAG+Fq3p8mGq4vqT7
- 2x1g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGeQtPQVSoIWKRhJWTu6/cHqLHf2e0Rt7cx3GKsKOUGEZ2ag4cdYj2Uv8fgOohB0CnwC0fAOrIeqz0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFBOU3nqbEJUOs7zmFsqalfOVSPK7R8Ozmrf/8srzRgeH/3Pob3
- lktsAWjjhkZ6v/Q4xt1OQaBRCjE/Mag4gb8OmBDtk8fZ5ILj5gffmTnZ0jpmsn8kRZGXTCcGldR
- WcYIfJ550liG36osddGX0LjymNVHO2Mk=
-X-Gm-Gg: AZFdTZfZuGjg9nruNfQauLWMUeFBFQXkywlZnCbKQbRtdAoL2ILcQIE1m6l/JPAQJ+i
- gffozVMdSs9fQ7BKrU4ed8vr8qBrBUYgLo5ZMlHXW6CI8LAALEhDQJVWw9YXfwvJresx2l5DIJw
- Sk8q+hxIEG2uFSzjbAYqZqFmz/Vg5wEYp6OKbPCxhpJtcEVNK2QTZg++6LdFb386E6qWK7NZukM
- AarK/6qWw3fUslodeinklAuEXXfsAPaYrw94vmWPjxQCBtqr0Z7vlu419DhzmM9pkzketHXdoof
- jwr+Sf79t9F1AFvpgJqmWXBqzGPDKw9YoSro9FOz4HSA6WI4RCWxODz34qHXimSW0vFDUx1SbbA
- lMnB4E+1TcBiqxzgZ4TmHmEx5KZOWPaxN4LCaHUtoVQKCw+J0AUmnU4Lho05wwHCOFsBz/Q==
-X-Received: by 2002:a05:7300:b0a9:b0:389:abd8:9f87 with SMTP id
- 5a478bee46e88-389bc3c65e2mr4807667eec.29.1796897002797; Thu, 10 Dec 2026
- 02:03:22 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8AD3E1128F1;
+	Thu, 10 Dec 2026 10:06:24 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC5F81128F1;
+ Thu, 10 Dec 2026 10:06:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 16B7E6261B;
+ Thu, 10 Dec 2026 10:06:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796897177;
+ b=QW6OkTdSWgQd4+DEXL4MGNc9lAQ4RJe3KBW9YnTaevbANdxdUuVVOrQLyvS8l1tVyXiB
+ D2VmVEFDg3mUHP5dObNO/82XbpzT9OMnoodk0zGXe5b3dpgR2u9iZE1pvVKqozypUOAiP
+ jzYR/zsLDFHZQWLsgCZZPYqPTExVyQQHthPPHTiAoW0ivFSfe2AhUYJie/9zA3AbMj6Y4
+ 9EnsW7r63spWHStEcgP3VUcmq2sHHTEJu88b8LFqGVNeRZJCBoocW76hgcTvzsLlfYAqC
+ rwvvnpPr2daaAa+wDOvJte31oVLzJwR6qoqU8V3bWa8TZZlVR6zD8qTvLBGOcZ5wSFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796897177;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=nR7ck20nqSltLhDQ3+weO5aQlBMXV28b18S/QsGuKN4=;
+ b=H2Ue2PWsGGB+qCTakH3trSWF1KgZshHYWOAMnhOOMolNx99SZITu+1wmMR3h8sZODtw8
+ EX7SntfOAdF+LUkBCdBuHUvqgFVDyXhGiitfiDwMosGoRn4fXW4qaV56bde8ODfCWWHqz
+ tmM1lZpMkZPqcIpdnqia8NW1VTePhXOVdQpcfyJKUl//UxzhICgeofP5TUdfboKsinz1o
+ PhoDUdSwNH+/SPp/6GEJdY6XuY4CQrBpTyg+cDR4JGbwXLk6P9rhnmNSpkB2X5Y6SWNq2
+ fhtohCbwjbrjLN6p9C4ANC8mwIvNIA9wmq459V/3MabFLTMF8XidZ4H/L9xU/+z8fuQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0579F1F0092B;
+ Thu, 10 Dec 2026 10:06:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796897177;
+ bh=nR7ck20nqSltLhDQ3+weO5aQlBMXV28b18S/QsGuKN4=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=Ukwfd3FFAkWzmACX0YmiNlOW+n77M2rkvcmeqjvFgPohI4sAZ+i+Y4y1GrwU3gfom
+ 6VuHOmJkIPagbu4SIQxryIDChaJ5lsfQM9czDDtHc0b9oqqU7okHwQDQrKX9ujv3DU
+ RAJy4xbVusZaJi9stI68bj9pF3uKCzfxWpe4HtJQgqkh4/KJMqLnhQqalcmwjrJtiX
+ LMojtpUMZETWbqo27Lxme6t5PGUi4/YuVG8o2b/iNPPw8OLGU4r8a5X/TIkq6WZMVL
+ 15a7FKCizRJu+KKinQtfXGyuGEVgMF/2DxpsMUWbk3Q9mu1oAroFnOn8ri8w6mXsIz
+ C+Um8j7jTQR6A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 5CB1651F17;
+ Thu, 10 Dec 2026 10:06:16 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Subject: [PATCH v4 0/3] drm/amd/pm: overdrive support for smu8 (Carrizo/Stoney)
+Date: Thu, 10 Dec 2026 05:05:25 -0500
+Message-Id: <20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
-In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Thu, 10 Dec 2026 11:03:11 +0100
-X-Gm-Features: Aa3M54rwcIxZI78zv-bvc6bWh2EHDKmJjg_Tbs60OTbUDpCtNlhkJ65CF0GgyRI
-Message-ID: <CAH9NwWdkEozfRH+eVHBFozebL0U6FcKN_vp72XQCQsEvv_UNSQ@mail.gmail.com>
-Subject: Re: [PATCH 0/7] drm/etnaviv: Report GPU clock changes to userspace
-To: Lucas Stach <l.stach@pengutronix.de>,
- Russell King <linux+etnaviv@armlinux.org.uk>, 
- Christian Gmeiner <christian.gmeiner@gmail.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBQFf4XctTV9QAuu/A/jotCL1EQwLW00h
+ H+3xYUmxuUkZ+Ys4NFZ9HAoFnAYrbfTmKDcFdANerwgsSYxcMolY0wQfws1mSI642xEUnJaa6E
+ qaSoFSbo77O1jC57Ob/ahvWI350peDNbPk3tuj5Hl3d94ZIQSJUVPVWv6TjdHnH3YowmQ21F8b
+ E6rH1sku5R1Q7VmTKL6std1fQHO61H6+wAAAA==
+X-Change-ID: 20261113-smu8-overdrive-4208a3756d57
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org,
- stable+noautosel@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+ Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897175; l=4479;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=ecxJFJE6U8/05xfI4pgWMncc4QAhKSZtcoCxazDW1AE=;
+ b=3eEVWQIY7485yVF3+zb1QZdQIJz+Qt/21CUk7hu0JJZyHt2lBdv7/IFfGl6C59pwFaGm5vg8R
+ Ypko5STe1M6CuIqToEGaxcTQaibOxZ9QRquuuADlb5WFqS/1EvRU2kq
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,78 +98,102 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hornejd@etsu.edu
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
+This series implements pp_od_clk_voltage for the smu8 backend, so the
+graphics DPM levels of Carrizo and Stoney can be underclocked and
+undervolted, or overclocked where the VBIOS declares an overdrive
+limit. It uses the existing smu7 format, so no new interface is added,
+and stays behind PP_OVERDRIVE_MASK.
 
->
-> Userspace that converts GPU cycle counts to time, like Mesa, needs the
-> core clock rate a job ran at. The thermal cooling device can change
-> this rate at any time, and userspace has no way to learn about it.
->
-> This series adds a CLOCK_HISTORY ioctl that returns the last clock
-> rate changes of a GPU with their timestamps. Userspace compares them
-> with the fence timestamp of a job and knows the rate the job ran at.
-> A trace event reports the same changes.
->
-> For this a job must run at a single rate. Today the cooling device
-> changes the clock while a job is running, which can also hang the GPU.
-> On a GC7000 rev 6009 I toggled the cooling state every 200 ms during
-> glmark2 runs and got 25 hang recoveries in 24 runs. With this series I
-> got none in 34 runs. So the first patches fix the cooling device:
->
-> - Patch 1 fixes the GPU state after a failed init and after unbind.
->   Patch 4 uses this state to decide if the clock can be changed.
-> - Patches 2-4 change the order of the cooling device registration,
->   skip requests that keep the clock and close a race with runtime
->   suspend.
-> - Patch 5 makes a clock change wait for the queued jobs.
-> - Patch 6 adds the trace event.
-> - Patch 7 keeps the last 256 changes in a ring buffer and adds the
->   ioctl to read them.
->
-> Tested on GC7000 rev 6214 (i.MX8MQ), and with backports to 6.6 on
-> GC7000 rev 6009 (i.MX8QM) and to 6.12 on GC2000 rev 5108 (i.MX6Q,
-> FSCALE path).
->
-> Link to the Mesa MR implementing the userspace side:
-> https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46538
->
-> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
-> ---
-> Christian Gmeiner (7):
->       drm/etnaviv: Don't set up a GPU on resume that is not initialized
->       drm/etnaviv: Register the cooling device last and unregister it first
->       drm/etnaviv: Skip cooling requests that keep the clock
->       drm/etnaviv: Don't change the clock of a suspended GPU
->       drm/etnaviv: Change the GPU clock between jobs
->       drm/etnaviv: Add a GPU clock change trace event
->       drm/etnaviv: Add an ioctl to read back GPU clock changes
->
->  drivers/gpu/drm/etnaviv/Makefile               |   5 +-
->  drivers/gpu/drm/etnaviv/etnaviv_drv.c          |  20 ++-
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c          | 240 ++++++++++++++++++++++---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.h          |  12 ++
->  drivers/gpu/drm/etnaviv/etnaviv_trace.h        |  62 +++++++
->  drivers/gpu/drm/etnaviv/etnaviv_trace_points.c |   9 +
->  include/uapi/drm/etnaviv_drm.h                 |  62 ++++++-
->  7 files changed, 378 insertions(+), 32 deletions(-)
-> ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> change-id: 20261116-etnaviv-gpu-freq-trace-52e421b3f72d
+smu8 uploads two voltages per graphics DPM level: GfxVid from
+vdd_gfx_dependency_on_sclk and GnbVid from vddc_dependency_on_sclk.
+The series only edits GfxVid. On the A10-8700P, editing it moves the
+VDDGFX voltage the SMU reports (SMUSVI_GFX_CURRENTVID); the BKDGs
+(50742, 55072, table 9) put VDDGFX on its own SVI2 port, separate from
+VDD and VDDNB. GnbVid keeps its VBIOS value. The allowed range is the
+GfxVid range of the enabled VBIOS levels, so nothing goes above the
+highest stock graphics voltage.
 
-Gentle ping - I would love to land this work in the next kernel version (7.5).
+Of the other APU backends with overdrive, cyan_skillfish also edits the
+voltage (OD_VDDC); smu10 (Raven/Picasso), renoir, vangogh, yellow_carp,
+smu_v13_0_4, smu_v13_0_5, smu_v14_0_0 and smu_v15_0_0 allow clock edits
+only. I can send a clock-only version if that is preferred.
 
--- 
-greets
---
-Christian Gmeiner, MSc
+Patch 2 depends on "drm/amd/pm: keep smu8 sclk level lookups within
+the table" [1], which is a fix on its own.
 
-https://christian-gmeiner.info/privacypolicy
+Known limitation: DCE 11.0 reads the sclk levels only once, so after a
+large underclock its bandwidth calculations still assume the VBIOS
+clocks. smu7 and vega10 overdrive have the same issue on DCE 11.2/11.22
+(Polaris, VegaM) and DCE 12.0 (Vega10); the fix belongs in DC.
+
+Tested on an A10-8700P (ASUS X555DA) with v2 of [1], on a kernel with
+KASAN, UBSAN and lockdep: underclocking, undervolting, invalid input, a
+commit racing another writer's edits, and S3. This VBIOS has no
+overdrive limit; with firmware patched to set one, the top level ran
+at 847 MHz instead of 800 under a short GPU load. Stoney is untested;
+Tested-by from Stoney owners would be welcome, or the series can be
+limited to CHIP_CARRIZO.
+
+Changes in v4 (after the reviews of v3 by Timur Kristóf and Sashiko):
+- Dropped v3 1/4, which moved smu8_populate_umdpstate_clocks(); 2/3
+  declares it instead (Timur)
+- 1/3: read the levels once, after the first clock table upload, so a
+  resume keeps the user's settings (Sashiko)
+- 2/3: upload the levels as checked by the commit, not later edits
+  (Sashiko)
+- 2/3: name the dependency on [1]; explain why two levels cannot share
+  a clock (Sashiko)
+- 2/3: drop the claims that a level switches to its new clock the next
+  time the GPU enters it and that no other backend forces a level
+  change (Timur)
+- 3/3: drop the same claim from the kernel-doc (Timur)
+- 3/3: say in the kernel-doc that a clock is rounded down
+- Cover: what GfxVid and GnbVid drive, which other APUs have overdrive
+  (Timur), and which DCE versions share the known limitation
+- 1/3, 2/3, 3/3: corrected and trimmed comments and commit messages
+
+Changes in v3:
+- Sent the lookup fix (v2 1/5) on its own [1]
+- 3/4: removed two redundant comments
+- Rebased onto amd-staging-drm-next
+
+Changes in v2 (only 4/5 was resent [2], after the Sashiko review):
+- 4/5: resend SclkHardMin after a commit
+- 4/5: keep the exact clock for a level's VBIOS clock and the OD_RANGE
+  limits
+
+I used an AI coding assistant (Claude Code) for this series. It wrote
+the code, the changelogs and a draft of this letter, and wrote and ran
+the test scripts on my hardware. I reviewed the series and the test
+results, and I am responsible for it.
+
+[1] https://lore.kernel.org/amd-gfx/20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu/
+[2] https://lore.kernel.org/amd-gfx/179481705669.12281.9149615824591242380@etsu.edu/
+v3: https://lore.kernel.org/amd-gfx/20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu/
+v1: https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
+
+---
+Joshua Horne (3):
+      drm/amd/pm: show the smu8 overdrive sclk table
+      drm/amd/pm: allow editing the smu8 overdrive sclk table
+      drm/amd/pm: stop disabling overdrive on Carrizo and Stoney
+
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c                 |   6 +
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c     |   1 -
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 297 ++++++++++++++++++++-
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |   9 +
+ 4 files changed, 311 insertions(+), 2 deletions(-)
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261113-smu8-overdrive-4208a3756d57
+
+
