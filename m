@@ -2,46 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9998606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD5E606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fUx7DIBb
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SCl2hH+r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 455E0112F00;
-	Thu, 10 Dec 2026 21:49:03 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B1284112F2C
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 21:48:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4FFF7112EE0;
+	Thu, 10 Dec 2026 21:49:09 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1523B112EE0
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 21:49:03 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id B68E44E41963;
- Thu, 10 Dec 2026 21:48:54 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 97E251A1A27;
+ Thu, 10 Dec 2026 21:49:01 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 697F260861;
- Thu, 10 Dec 2026 21:48:54 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 65CC460861;
+ Thu, 10 Dec 2026 21:49:01 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id AA0A211ED1317; Thu, 10 Dec 2026 22:48:42 +0100 (CET)
+ with ESMTPSA id 8004B11ED1349; Thu, 10 Dec 2026 22:48:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796939329; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding; bh=qBGbKc4fnNkfv8+27SRvki1Gt1PnYzmZW1iaIPQ9gmQ=;
- b=fUx7DIBbJqT1BRAKv/uCi7WHan11AIvX6KSUh6Aw3VwU370eif/v/ne95OpzR2SEwqz2BU
- yuW0SbFVqHk6ktDOl9unedDYWwhO1Wm5iOjvPTJcloFRjaGC/LSFBJ+fsrri0ZsOYNun/R
- bBux9EU5TerGeBlkjkdy2VXdrVJtWTFMfHCgJTbH3Freb4LMC9U46pciLhR3UI0MlV2G10
- uFbK2L7qiBPbEl77MotpLvtup2L5EkD40rwIScaDeZm8W/Y4+1Yg/nDnWtEqZmCRu9grUO
- F3Mgx9j9N4E5ECUQ4KY4mxXswbxfVx6gLoYoH/HWMML0sy9+UBeR8/WdsMj3Ew==
+ t=1796939335; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=5ULh2BOzilLnMjpEbCoPkfcJbejNAQ/0QTdQnTgO2yM=;
+ b=SCl2hH+rADg9LOSEG2SenFL72p32IvuvOAeFu4YcCEyjA70H5gqjCLObFijIAPeE3PZ6Bb
+ OFpDcTC7yuJiYNcQ2BAogJy3GZuaYc02GEVQK9b7ULWLzUnUBpz9h0qJtBd3c1kKceZv0f
+ nGzIMlAN/5nLOPx1Va73UkoEt1XZ0+6kOZ3bkQm7mdWo4/oG3gsddeIHfS7neHkC/ppT9Y
+ sB3HDIGds51pib/bQLB9BxgXWHYyz2DlcHeT0uXpFeSCwwKCFKFDtqgC/W5rbM/xsqbuXS
+ h1Cv6SmReHRpOE14KeMqv/VfHPsAaOAY347M3XzrraiSF1axEfE9VrKL3XPWxQ==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Subject: [PATCH v3 0/4] drm/bridge: ite-it66121: use bulk read, improve
- probe logging
-Date: Thu, 10 Dec 2026 22:48:30 +0100
-Message-Id: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
+Date: Thu, 10 Dec 2026 22:48:31 +0100
+Subject: [PATCH v3 1/4] drm/bridge: ite-it66121: check for read errors
+ reading IDs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOQQ6CMBBFr2K6dkxbBMSV9zAuaDvFGqBkWomGc
- HcLLow7Xb7Jz3szsYDkMLDjZmKEowvO9wmy7Ybpa903CM4kZpLLQnCRg6EOXEznWBRCCmh9AwN
- 5hYBEngJU+qAt2kNd2pIlzUBo3WNNnC9vDnd1Qx0X77K4uhA9PdcfRrHs/siNAjiU1hRVtUeuk
- J+U97F1/U77ji3BUX6UQpY/KGVSGoWVyutM58Z+K+d5fgErXOLvNwEAAA==
-X-Change-ID: 20261015-drm-ite-it66121-log-probe-errors-9c8cfef8a7f7
+Message-Id: <20261210-drm-ite-it66121-log-probe-errors-v3-1-aa52866e5416@bootlin.com>
+References: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
+In-Reply-To: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
 To: Phong LE <ple@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
  Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
@@ -76,45 +74,73 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This small series improves it66121_probe() in various ways:
+it66121_probe() calls regmap_read() four times to read the vendor and
+device ID registers, without error checking. This leads to silently
+continuing using invalid ID values when any of the reads fail (which has
+happened and is being fixed [0]).
 
- * use a bulk read for reading the vendor and device ID registers
- * log errors in ID reading and matching instead of failing silently
- * on successful probe be quiet on !DEBUG, more informative on DEBUG
-
-Note there is a separate series fixing probing on the BeagleBone Black
-rev.D [0]. That is orthogonal and they overall improve probing of this
-chip.
+Adding error checking on all 4 regmap_read()s would be annoying, so switch
+to regmap_bulk_read().
 
 [0] https://lore.kernel.org/lkml/20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com/
 
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+
 ---
+
 Changes in v3:
-- Fix various small issues
-- Link to v2: https://patch.msgid.link/20261127-drm-ite-it66121-log-probe-errors-v2-0-dbe9b5a3c5df@bootlin.com
+- Use u8, not __u8
 
 Changes in v2:
-- Split patch 1 in two parts
-- Use just a u8[4] array for the bulk read
-- Link to v1: https://patch.msgid.link/20261015-drm-ite-it66121-log-probe-errors-v1-0-7fd6994e0be0@bootlin.com
-
+- Use just a u8 array (Javier)
+- Split v1 patch 1 in two parts (Javier)
 ---
-Luca Ceresoli (4):
-      drm/bridge: ite-it66121: check for read errors reading IDs
-      drm/bridge: ite-it66121: simplify getting the chip IDs
-      drm/bridge: ite-it66121: log an error if the IDs do not match
-      drm/bridge: ite-it66121: make successful probe quiet
+ drivers/gpu/drm/bridge/ite-it66121.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
- drivers/gpu/drm/bridge/ite-it66121.c | 32 ++++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 12 deletions(-)
----
-base-commit: 4265ca8f2638b4bfc6868ad49677089382d2df9a
-change-id: 20261015-drm-ite-it66121-log-probe-errors-9c8cfef8a7f7
+diff --git a/drivers/gpu/drm/bridge/ite-it66121.c b/drivers/gpu/drm/bridge/ite-it66121.c
+index 14e95d1a1406..4eddb1dc27bc 100644
+--- a/drivers/gpu/drm/bridge/ite-it66121.c
++++ b/drivers/gpu/drm/bridge/ite-it66121.c
+@@ -1570,7 +1570,8 @@ static const struct it66121_chip_info it66xx_chip_info[] = {
+ 
+ static int it66121_probe(struct i2c_client *client)
+ {
+-	u32 revision_id, vendor_ids[2] = { 0 }, device_ids[2] = { 0 };
++	u8 chip_id_regs[4];
++	u32 revision_id;
+ 	struct device_node *ep;
+ 	int ret, i;
+ 	struct it66121_ctx *ctx;
+@@ -1634,19 +1635,19 @@ static int it66121_probe(struct i2c_client *client)
+ 	if (IS_ERR(ctx->regmap))
+ 		return PTR_ERR(ctx->regmap);
+ 
+-	regmap_read(ctx->regmap, IT66121_VENDOR_ID0_REG, &vendor_ids[0]);
+-	regmap_read(ctx->regmap, IT66121_VENDOR_ID1_REG, &vendor_ids[1]);
+-	regmap_read(ctx->regmap, IT66121_DEVICE_ID0_REG, &device_ids[0]);
+-	regmap_read(ctx->regmap, IT66121_DEVICE_ID1_REG, &device_ids[1]);
++	ret = regmap_bulk_read(ctx->regmap, IT66121_VENDOR_ID0_REG,
++			       &chip_id_regs, sizeof(chip_id_regs));
++	if (ret)
++		return dev_err_probe(dev, ret, "Error reading device IDs\n");
+ 
+ 	/* Revision is shared with DEVICE_ID1 */
+-	revision_id = FIELD_GET(IT66121_REVISION_MASK, device_ids[1]);
+-	device_ids[1] &= IT66121_DEVICE_ID1_MASK;
++	revision_id = FIELD_GET(IT66121_REVISION_MASK, chip_id_regs[3]);
++	chip_id_regs[3] &= IT66121_DEVICE_ID1_MASK;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(it66xx_chip_info); i++) {
+ 		chip_info = &it66xx_chip_info[i];
+-		if ((vendor_ids[1] << 8 | vendor_ids[0]) == chip_info->vid &&
+-		    (device_ids[1] << 8 | device_ids[0]) == chip_info->pid) {
++		if ((chip_id_regs[1] << 8 | chip_id_regs[0]) == chip_info->vid &&
++		    (chip_id_regs[3] << 8 | chip_id_regs[2]) == chip_info->pid) {
+ 			ctx->id = chip_info->id;
+ 			break;
+ 		}
 
-Best regards,
---  
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+-- 
+2.56.1
 
