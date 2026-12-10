@@ -2,54 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10390606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD619606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=UxSP3CF0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBOeupHx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 66FF9112F69;
-	Thu, 10 Dec 2026 22:05:48 +0000 (UTC)
-Received: from mailout-l3b-97.contactoffice.com
- (mailout-l3b-97.contactoffice.com [212.3.242.97])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C244810E187
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 22:05:02 +0000 (UTC)
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
- by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 1751E6D29;
- Thu, 10 Dec 2026 23:05:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796940298; 
- s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com; 
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
- bh=UPdFo4Uh+ebDGIUdagYeDinSRHFcFU9rK0d5UDSCSWw=;
- b=UxSP3CF0We7NifmFCGZlKRp4nfjG2/lwMrq8MiXCfudJJLCoeYY86x6XdZ31vLbr
- bfzgS4dPZ2B8rby+9Z4SavDAvFbo/rlEBi0vXMi4HO/1u3Z2EI4AkV775EapGDivyvu
- U3im02R3pjoLi6JpILztHMJV9hvzH7NdHqzB8Bf2UUT4vJH7wxDU4oCcYcH+YAnUCe+
- YYK9IQ5OqrTNG03bfNLAwnXN/ymoLa/J7HD4cZAukx3+RGbdhv8rXp5ZobsB8E2g3Zb
- TqHL9vzhvBks21APBL+Dwp9dfyN0TZOi2OfjucB28hg8TBmjtXvHHSZLFaYae9ySntJ
- fPYy7U4rMg==
-Received: by smtp.mailfence.com with ESMTPSA ;
- Thu, 10 Dec 2026 23:04:56 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: Maarten Lankhorst <dev@lankhorst.se>
-Cc: Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
- cgroups@vger.kernel.org
-Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by
- another task be charged to?
-Date: Thu, 10 Dec 2026 23:04:58 +0100 (CET)
-Message-ID: <20261210220434.10197-1-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
-References: <20261209034500.665907-1-brianwitte@mailfence.com>
- <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
- <20261209212725.81184-1-brianwitte@mailfence.com>
- <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F59710EDDD;
+	Thu, 10 Dec 2026 22:19:38 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5938B112F85
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 22:19:31 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 38E17618EE;
+ Thu, 10 Dec 2026 22:19:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B971F00936;
+ Thu, 10 Dec 2026 22:19:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796941169;
+ bh=NUsqX/3a6yWOivDKZsP+8tuBDS/Ajvg86v8+R93/fSs=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=PBOeupHxe89bRuyBbdc5CVbZvqiAHN7epa98vX6ctNGPFkUCTp/Zj8Q1ib4fMkopf
+ D/BOfgDp+VPndkKea5myFvkHiOMg5ejoAfjPdpjpU2yiZR9rys2Um7tqJPq5JNgkzg
+ nWQRYDbMbjXDmvgkeHI8MFeJFwFyVFx4XnXCsEy8C8oqMYyuZh5KpAC3777ZqqusIs
+ nXrtZacPAGAjf2CUiC3j0gIf9PtdexdRzQtKFPtakSxmOeTTEX4NMlWpFsRjTORTTM
+ kMpkp/lKUtWQ4fmunulFoTbbSedA+x/eP0AFPEWe8URUtiBXr33sdxy7MtQBKZCVxC
+ OidzJe+cAkKzw==
+Message-ID: <sashiko-outbox-262144@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/etnaviv: set the 32-bit coherent DMA mask later
+To: "Jared Kangas" <jkangas@redhat.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210-upstream-etnaviv-dma-mask-v1-1-82eb9e1ad8a7@redhat.com>
+References: <20261210-upstream-etnaviv-dma-mask-v1-1-82eb9e1ad8a7@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CO-INDEX: ml7BAvpi319T5a21kfzHSTYStUKDmWXI4+wyB3uaSL4=
+Date: Thu, 10 Dec 2026 22:19:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,52 +49,110 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maarten,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/etnaviv: 40-bit DMA mask not narrowed for 32-bit MMUv1 GPUs
+- [Medium] drm/etnaviv: dma_set_mask() called before of_dma_configure()
+--
 
-On 12/10/26 11:38, Maarten Lankhorst wrote:
-> Scanout in VRAM is usually a hard requirement on discrete.
+commit 0e167abb828363b8efca660fc90bf33ecf642893
+Author: Icenowy Zheng <uwu@icenowy.me>
 
-Understood, no GTT fallback then.
+drm/etnaviv: set the 32-bit coherent DMA mask later
 
-> I'm not sure whether a separate switch is required [...] it could be
-> having a default behavior or an explicit max is enough.
+This commit sets a 40-bit coherent DMA mask alongside the 40-bit DMA mask
+before calling of_dma_configure(), then narrows the coherent DMA mask to
+32 bits afterward so of_dma_configure() does not clip the main DMA mask.
 
-Agreed on the split; an explicit max is enough: implicit pins counted,
-not limited, until someone sets one. With creator charging the pin
-counts against the pool that holds the charge (bo->resource->css), so
-a client buffer pinned by the compositor counts against the client,
-as in your 2025 xe patch [1].
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.c b/drivers/gpu/drm/etna=
+viv/etnaviv_drv.c
+> index ec1352c1b09fa..fea1db0bfde1f 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> @@ -656,9 +656,11 @@ static int etnaviv_pdev_probe(struct platform_device=
+ *pdev)
+>  	 * To make things easy, we set the dma_coherent_mask to 32
+>  	 * bit to make sure we are allocating the command buffers and
+>  	 * TLBs in the lower 4 GiB address space.
+> +	 *
+> +	 * As coherent_mask may mislead of_dma_configure(), set it to
+> +	 * the same with main dma mask temporarily as a hack.
+>  	 */
+> -	if (dma_set_mask(dev, DMA_BIT_MASK(40)) ||
+> -	    dma_set_coherent_mask(dev, DMA_BIT_MASK(32))) {
+> +	if (dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40))) {
+>  		dev_dbg(dev, "No suitable DMA available\n");
+>  		return -ENODEV;
+>  	}
 
-The scanout failure I reported isn't about pin counting. amdgpu's
-first scanout moves the buffer within VRAM to make it contiguous,
-and the new copy is charged before the old one is freed. Client at
-its limit, compositor in another cgroup, R9700, series at
-97101f08fa87, n = 10 each:
+[Severity: High]
+Can preserving a 40-bit streaming DMA mask allow GPU DMA to alias lower
+4 GiB physical memory on 32-bit MMUv1 GPUs or buses where
+of_dma_get_range() returns -ENODEV?
 
-  client's dmem.max               pin
-  current                         -ENOMEM
-  current + buffer size           OK
-  current, scanned out before     OK, no move
-  current, buffer evicted first   -ENOMEM
+Previously, of_dma_configure() fell back to the 32-bit coherent_dma_mask
+on -ENODEV, clipping dev->dma_mask to 32 bits.  With a 40-bit coherent
+mask before of_dma_configure(), dev->dma_mask stays 40-bit and
+dev->bus_dma_limit stays 0.
 
-Proposal: a display pin may take the second copy past dmem.max until
-the copy completes (~3 ms here), and an evicted buffer may come back
-past the creator's max by its size, shown in dmem.current. Everything
-else stays at the limit until max_pin exists.
+On a system with 64-bit dma_addr_t and RAM above 4 GiB, such as TI DRA7xx
+under CONFIG_ARM_LPAE=3Dy where bb2d sits under target-module@59000000
+without dma-ranges, etnaviv_bind() sees dma_addressing_limited() return
+false and leaves priv->shm_gfp_mask without GFP_DMA32.
 
-If that matches what you had in mind, I'll post the series with this
-as a ttm_operation_ctx flag. Or should it wait for charge_pin()?
-If you respin the 2025 pin series, I can run it on amdgpu with the
-same scanout test.
+etnaviv_iommu_global_init() also selects ETNAVIV_IOMMU_V1 without
+narrowing dev->dma_mask.  When an unprivileged render-node user allocates
+or imports a BO above 4 GiB, dma_map_sgtable() does not bounce it through
+SWIOTLB.
 
-[1] https://lore.kernel.org/all/20250819114932.597600-8-dev@lankhorst.se/
+Both etnaviv_iommuv1_map() (storing paddr into u32 pgtable_cpu[index])
+and etnaviv_iommu_map_gem() (assigning the DMA address minus memory_base
+to u32 iova) then silently truncate the upper bits, directing GPU DMA to
+aliased lower-4 GiB physical pages.
 
-Brian
+> @@ -674,6 +676,13 @@ static int etnaviv_pdev_probe(struct platform_device=
+ *pdev)
+>  		of_node_put(first_node);
+>  	}
+> =20
+> +	/*
+> +	 * Now as of_dma_configure() is done, we're now safe to set
+> +	 * coherent_dma_mask to the real value.
+> +	 */
+> +	if (dma_set_coherent_mask(dev, DMA_BIT_MASK(32)))
+> +		return -ENODEV;
+
+[Severity: Medium]
+Should of_dma_configure() be called before setting the DMA masks instead
+of using a temporary 40-bit coherent mask?
+
+dma_set_mask() is the only caller of dma_setup_need_sync(), which
+snapshots dev_is_dma_coherent() into DEV_FLAG_DMA_SKIP_SYNC.  Calling it
+before of_dma_configure() runs dma_supported(), arch_dma_set_mask(), and
+dma_setup_need_sync() before DT coherency, IOMMU, and dma_ops are set up.
+
+On a coherent-default architecture such as RISC-V with dma-noncoherent in
+DT, DEV_FLAG_DMA_SKIP_SYNC is latched to true from dma_default_coherent
+and never cleared when arch_setup_dma_ops(dev, false) runs.
+
+With this patch removing the accidental 32-bit SWIOTLB fallback that
+previously reset dma_skip_sync, etnaviv_gem_cpu_prep() and
+etnaviv_gem_cpu_fini() silently skip cache maintenance on ETNA_BO_CACHED
+buffers, causing CPU/GPU data corruption.
+
+Moving of_dma_configure() ahead of dma_set_mask(dev, DMA_BIT_MASK(40)) and
+dma_set_coherent_mask(dev, DMA_BIT_MASK(32)) removes the temporary mask
+and ensures dma_setup_need_sync() sees the configured DMA state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-upstream-e=
+tnaviv-dma-mask-v1-1-82eb9e1ad8a7@redhat.com?part=3D1
