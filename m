@@ -2,45 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56813606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:40:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8VRNLw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F25606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:50:31 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B8DD010E4DA;
-	Thu, 10 Dec 2026 02:39:54 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75D2D10E4DA
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:39:48 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5DD684348D;
- Thu, 10 Dec 2026 02:39:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3711F0092B;
- Thu, 10 Dec 2026 02:39:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796870388;
- bh=GMXk0D/pWq2G8wrfMRgUyZYxSe5ARthY6fGaqEAskBE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Hm8VRNLwXnnaEvr15W04fRiiEDvXYdVD+902g44D7ZguE7o3gFWKBQgmuDco6PtuA
- U2ZASxkVJPUVcnWzLkVkMPvW7GEMZ3wqaMw6Fu9R8fBjiBSPBK1xSnfnop93k/V4z3
- 5AlvwAAoYgZJMGgcMe+zX9/WjELKTrSsZ0cN1HSWo+8STWiDbWcljSgusGsw1bWzPB
- pNcmcRXmCMEC7qKRqb80miH20CDkKo0NKaUayQm82r8M6+aQsRk3NL5AhOazluMZSx
- FIpWM5EnluUYiZDnAjZQNBzGNdr1UXzgYqqSfNWmjcRTIQ19U+Ta8ex7gNiDvr//To
- nj/jWN1bWIWFw==
-Message-ID: <sashiko-outbox-259999@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/3] drm/rockchip: Use the IOMMU default domain and
- switch to GEM DMA helpers
-To: "Chaoyi Chen" <kernel@airkyi.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210020651.167-2-kernel@airkyi.com>
-References: <20261210020651.167-1-kernel@airkyi.com>
- <20261210020651.167-2-kernel@airkyi.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C89FA10E198;
+	Thu, 10 Dec 2026 02:50:30 +0000 (UTC)
+X-Greylist: delayed 157929 seconds by postgrey-1.36 at gabe;
+ Thu, 10 Dec 2026 02:50:28 UTC
+Received: from smtp.cecloud.com (smtp-pop-umt-2.cecloud.com [1.203.97.240])
+ by gabe.freedesktop.org (Postfix) with ESMTP id A8EBF10E198;
+ Thu, 10 Dec 2026 02:50:28 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp.cecloud.com (Postfix) with ESMTP id F0A47900118;
+ Thu, 10 Dec 2026 10:50:24 +0800 (CST)
+X-MAIL-GRAY: 0
+X-MAIL-DELIVERY: 1
+X-SKE-CHECKED: 1
+X-ABS-CHECKED: 1
+X-ANTISPAM-LEVEL: 2
+Received: from [10.56.52.9] (unknown [39.156.73.12])
+ by smtp.cecloud.com (postfix) whith ESMTP id
+ P849909T281470413304176S1796871024039927_; 
+ Thu, 10 Dec 2026 10:50:24 +0800 (CST)
+X-IP-DOMAINF: 1
+X-RL-SENDER: pengli01@cestc.cn
+X-SENDER: pengli01@cestc.cn
+X-LOGIN-NAME: pengli01@cestc.cn
+X-FST-TO: alex.hung@amd.com
+X-RCPT-COUNT: 12
+X-LOCAL-RCPT-COUNT: 0
+X-MUTI-DOMAIN-COUNT: 0
+X-SENDER-IP: 39.156.73.12
+X-ATTACHMENT-NUM: 0
+X-UNIQUE-TAG: <3d6ab78b62de3997214e54ddeecf0ddb>
+X-System-Flag: 0
+Message-ID: <38aa7e17-d07b-4690-856b-500060b03266@cestc.cn>
+Date: Thu, 10 Dec 2026 10:50:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 02:39:47 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amd/display: Drop unneeded semicolons
+To: Alex Hung <alex.hung@amd.com>, "austin.zheng" <austin.zheng@amd.com>,
+ "jun.lei" <jun.lei@amd.com>, "harry.wentland" <harry.wentland@amd.com>,
+ "sunpeng.li" <sunpeng.li@amd.com>,
+ "alexander.deucher" <alexander.deucher@amd.com>,
+ "christian.koenig" <christian.koenig@amd.com>, airlied <airlied@gmail.com>,
+ simona <simona@ffwll.ch>
+Cc: siqueira <siqueira@igalia.com>, amd-gfx <amd-gfx@lists.freedesktop.org>,
+ dri-devel <dri-devel@lists.freedesktop.org>
+References: <202612081458123176402@cestc.cn>
+ <85fe6297-c873-4609-8f5c-b0dfbce0ffbf@amd.com>
+Content-Language: en-US
+From: Li Peng <pengli01@cestc.cn>
+In-Reply-To: <85fe6297-c873-4609-8f5c-b0dfbce0ffbf@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,221 +67,110 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/rockchip: removing ARM_DMA_USE_IOMMU handling breaks 32-bit
-  ARM IOMMU
-- [High] drm/rockchip: rockchip_gem_alloc_buf() forces vmap on IOMMU
-  dumb buffers
-- [High] drm/rockchip: missing dma_set_max_seg_size() breaks ARM32 PRIME
-  imports
-- [Low] drm/rockchip: commit message wrongly claims switch to GEM DMA
-  helpers
---
+Hi Alex,
 
-commit 3ebf647cf37452a110de4f31f9d5bd84b4464045
-Author: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Updated to v2.
 
-drm/rockchip: Use the IOMMU default domain and switch to GEM DMA helpers
+Signed-off-by: Li Peng <pengli01@cestc.cn>
+---
+ drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This commit replaces the private unmanaged IOMMU paging domain and drm_mm
-allocator with the first IOMMU-backed VOP's default domain, attaching other
-VOPs to it during bind.  It also converts GEM buffer allocation, mmap, and
-PRIME import/export to use the DMA mapping API on drm_dev_dma_dev().
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+index 384bdb0410f1..599e90e8ab47 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+@@ -102,7 +102,7 @@ void dmub_dcn60_reset(struct dmub_srv *dmub)
+ 	const uint32_t timeout_us = 1 * 1000 * 1000; //1s
+ 	const uint32_t poll_delay_us = 1; //1us
+ 	uint32_t i = 0;
+-	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;;
++	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;
+ 
+ 	REG_GET(DMCUB_CNTL,
+ 			DMCUB_ENABLE, &enabled);
+-- 
+2.53.0
 
-> drm/rockchip: Use the IOMMU default domain and switch to GEM DMA helpers
-> ...
-> So it's time to use the IOMMU default domain and switch to GEM DMA
-> helper:
 
-[Severity: Low]
-Is the commit message accurate about switching to GEM DMA helpers?
 
-The diff keeps struct rockchip_gem_object and its custom callbacks in
-rockchip_drm_gem.c rather than adopting drm_gem_dma_helper APIs such as
-struct drm_gem_dma_object or DRM_GEM_DMA_DRIVER_OPS.  Instead, it switches
-the backing implementation to direct kernel DMA mapping API calls
-(dma_alloc_attrs(), dma_mmap_attrs(), and dma_get_sgtable_attrs()).
+On 12/9/26 05:40, Alex Hung wrote:
+> Hi Li,
+> 
+> Thanks for the patch. Unfortunately it does not apply for two reasons:
+> 
+> 1. The patch is whitespace-damaged. It was sent base64-encoded and all
+>    tabs were converted to spaces, so none of the hunks match the
+>    source. Please send patches with git send-email (see
+>    Documentation/process/email-clients.rst).
+> 
+> 2. The dml2_core_dcn6_funcs_mode_support.c changes are already in
+>    amd-staging-drm-next via commit 86a6826c595f ("drm/amd/display:
+>    remove extra trailing semicolon from a couple of statements").
+> 
+> Only the dmub_dcn60.c change is still needed. Could you please rebase
+> on the latest amd-staging-drm-next, drop the dml2 hunks, and resend a
+> v2 with just the dmub_dcn60.c fix?
+> 
+> Thanks,
+> Alex
+> 
+> On 12/8/26 00:58, Li Peng wrote:
+>> [Some people who received this message don't often get email from pengli01@cestc.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>>
+>> Drop unneeded semicolons.
+>>
+>> Signed-off-by: Li Peng <pengli01@cestc.cn>
+>> ---
+>>   .../dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c   | 4 ++--
+>>   drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c             | 2 +-
+>>   2 files changed, 3 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+>> index 71d14fb8c830..5dd22003f165 100644
+>> --- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+>> +++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+>> @@ -328,7 +328,7 @@ void dcn6_ms_calculate_writeback_bandwidth(
+>>                  }
+>>          }
+>>
+>> -       DML_LOG_DEBUG_2D_ARRAY_DOUBLE(outputs->WriteBandwidth, display_cfg->num_planes, DML2_MAX_WRITEBACK);;
+>> +       DML_LOG_DEBUG_2D_ARRAY_DOUBLE(outputs->WriteBandwidth, display_cfg->num_planes, DML2_MAX_WRITEBACK);
+>>          DML_LOG_FUNC_EXIT();
+>>   }
+>>
+>> @@ -4255,7 +4255,7 @@ enum dml2_status dml2_core_dcn6_funcs_validate_solution(struct dml2_core_instanc
+>>          enum dml2_status status = DML2_STATUS_OK;
+>>          struct dml2_core_calculate_ms_context *calc_ms_ctx = &core->scratch.mode_support_locals.calc_ms_ctx;
+>>          struct dml2_calculate_mcache_allocation_in_out *calc_mcache_allocation_params =
+>> -                       &core->scratch.mode_support_locals.calc_mcache_allocation_params;;
+>> +                       &core->scratch.mode_support_locals.calc_mcache_allocation_params;
+>>          struct dml2_core_internal_display_mode_lib *mode_lib = &core->clean_me_up.mode_lib;
+>>          unsigned int i;
+>>
+>> diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+>> index 8c3cc51c07a3..be666bd651d8 100644
+>> --- a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+>> +++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+>> @@ -101,7 +101,7 @@ void dmub_dcn60_reset(struct dmub_srv *dmub)
+>>          const uint32_t timeout_us = 1 * 1000 * 1000; //1s
+>>          const uint32_t poll_delay_us = 1; //1us
+>>          uint32_t i = 0;
+>> -       uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;;
+>> +       uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;
+>>
+>>          REG_GET(DMCUB_CNTL,
+>>                          DMCUB_ENABLE, &enabled);
+>> -- 
+>> 2.53.0
+> 
 
-[ ... ]
 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/dr=
-m/rockchip/rockchip_drm_drv.c
-> index 350fc18106ec7..31a55f1339655 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-
-[ ... ]
-
-> @@ -59,15 +56,6 @@ int rockchip_drm_dma_attach_device(struct drm_device *=
-drm_dev,
->  	if (!private->domain)
->  		return 0;
-> =20
-> -	if (IS_ENABLED(CONFIG_ARM_DMA_USE_IOMMU)) {
-> -		struct dma_iommu_mapping *mapping =3D to_dma_iommu_mapping(dev);
-> -
-> -		if (mapping) {
-> -			arm_iommu_detach_device(dev);
-> -			arm_iommu_release_mapping(mapping);
-> -		}
-> -	}
-> -
->  	ret =3D iommu_attach_device(private->domain, dev);
->  	if (ret) {
->  		DRM_DEV_ERROR(dev, "Failed to attach iommu device\n");
-
-[ ... ]
-
-> @@ -88,58 +76,91 @@ void rockchip_drm_dma_detach_device(struct drm_device=
- *drm_dev,
-
-[ ... ]
-
-> -	private->domain =3D iommu_paging_domain_alloc(private->iommu_dev);
-> -	if (IS_ERR(private->domain)) {
-> -		ret =3D PTR_ERR(private->domain);
-> -		private->domain =3D NULL;
-> -		return ret;
-> -	}
-> +	private->domain =3D iommu_get_domain_for_dev(private->iommu_dev);
-> +	if (!private->domain)
-> +		return 0;
-> =20
-> -	geometry =3D &private->domain->geometry;
-> -	start =3D geometry->aperture_start;
-> -	end =3D geometry->aperture_end;
-> +	list_for_each_entry(dma_dev, &private->iommu_devs, list) {
-> +		if (iommu_get_domain_for_dev(dma_dev->dev) =3D=3D private->domain)
-> +			continue;
-> =20
-> -	DRM_DEBUG("IOMMU context initialized (aperture: %#llx-%#llx)\n",
-> -		  start, end);
-> -	drm_mm_init(&private->mm, start, end - start + 1);
-> -	mutex_init(&private->mm_lock);
-> +		ret =3D iommu_attach_device(private->domain, dma_dev->dev);
-
-[Severity: High]
-Does removing the CONFIG_ARM_DMA_USE_IOMMU handling break IOMMU attachment
-on 32-bit ARM Rockchip SoCs?
-
-On 32-bit ARM, CONFIG_ROCKCHIP_IOMMU selects CONFIG_ARM_DMA_USE_IOMMU,
-which forces group->default_domain to IOMMU_DOMAIN_IDENTITY, and
-arm_setup_iommu_dma_ops() pre-attaches each VOP to its own unmanaged
-dma_iommu_mapping->domain before rockchip_drm_bind() runs.  On dual-VOP
-SoCs such as RK3288, rockchip_drm_init_iommu() calls
-iommu_attach_device(private->domain, dma_dev->dev) for the second VOP while
-it is still attached to its own unmanaged domain, so
-__iommu_attach_group() fails with -EBUSY and breaks driver bind.
-
-This regression reverses 8490cad4dc4e ("drm/rockchip: Detach from ARM DMA
-domain in attach_device").  In this commit, single-VOP 32-bit ARM SoCs also
-fail with -EBUSY in vop_enable() -> rockchip_drm_dma_attach_device(),
-though commit "drm/rockchip: vop: Drop rockchip_drm_dma_attach/detach_devic=
-e()"
-later drops those calls while leaving the dual-VOP bind failure unresolved.
-
-Sharing the ARM DMA mapping via arm_iommu_detach_device() and
-arm_iommu_attach_device() under CONFIG_ARM_DMA_USE_IOMMU (as in
-exynos_drm_dma.c) would avoid the -EBUSY failure.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_gem.c b/drivers/gpu/dr=
-m/rockchip/rockchip_drm_gem.c
-> index b55113a7a00b9..e50d752d61e31 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_gem.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_gem.c
-> @@ -20,153 +18,19 @@
-
-[ ... ]
-
-> -static int rockchip_gem_alloc_dma(struct rockchip_gem_object *rk_obj,
-> +static int rockchip_gem_alloc_buf(struct rockchip_gem_object *rk_obj,
->  				  bool alloc_kmap)
->  {
->  	struct drm_gem_object *obj =3D &rk_obj->base;
->  	struct drm_device *drm =3D obj->dev;
-> +	struct rockchip_drm_private *private =3D drm->dev_private;
-> =20
->  	rk_obj->dma_attrs =3D DMA_ATTR_WRITE_COMBINE;
-> =20
-> -	if (!alloc_kmap)
-> +	if (!alloc_kmap && !private->domain)
->  		rk_obj->dma_attrs |=3D DMA_ATTR_NO_KERNEL_MAPPING;
-> =20
-> -	rk_obj->kvaddr =3D dma_alloc_attrs(drm->dev, obj->size,
-> +	rk_obj->kvaddr =3D dma_alloc_attrs(drm_dev_dma_dev(drm), obj->size,
->  					 &rk_obj->dma_addr, GFP_KERNEL,
->  					 rk_obj->dma_attrs);
-
-[Severity: High]
-Does omitting DMA_ATTR_NO_KERNEL_MAPPING and switching to dma_alloc_attrs()
-force permanent kernel vmalloc mappings for every IOMMU-backed userspace
-dumb buffer?
-
-Previously, rockchip_gem_alloc_iommu() only called vmap() when alloc_kmap
-was true.  On 32-bit ARM (CONFIG_ARM_DMA_USE_IOMMU),
-arm_iommu_alloc_attrs() honors DMA_ATTR_NO_KERNEL_MAPPING, so dropping it
-whenever private->domain is set maps every userspace dumb buffer into the
-small 32-bit vmalloc region and can exhaust vmalloc space with -ENOMEM.
-
-On 64-bit ARM (CONFIG_IOMMU_DMA), iommu_dma_alloc() ignores
-DMA_ATTR_NO_KERNEL_MAPPING and always runs vmap()/vunmap() on blocking
-non-contiguous dma_alloc_attrs() allocations, triggering cross-CPU kernel
-TLB shootdowns during normal framebuffer churn once freed buffers exceed
-lazy_max_pages().  Avoiding upfront kernel mappings under CONFIG_IOMMU_DMA
-requires dma_alloc_noncontiguous() with on-demand vmap().
-
-[ ... ]
-
-> @@ -450,86 +247,32 @@ struct sg_table *rockchip_gem_prime_get_sg_table(st=
-ruct drm_gem_object *obj)
-
-[ ... ]
-
->  struct drm_gem_object *
->  rockchip_gem_prime_import_sg_table(struct drm_device *drm,
->  				   struct dma_buf_attachment *attach,
->  				   struct sg_table *sg)
->  {
-> -	struct rockchip_drm_private *private =3D drm->dev_private;
->  	struct rockchip_gem_object *rk_obj;
-> -	int ret;
-> +
-> +	if (drm_prime_get_contiguous_size(sg) < attach->dmabuf->size) {
-> +		DRM_ERROR("buffer chunks must be mapped contiguously\n");
-> +		return ERR_PTR(-EINVAL);
-> +	}
-
-[Severity: High]
-Can PRIME dma-buf imports larger than 64 KiB fail with -EINVAL here on
-32-bit ARM because dma_set_max_seg_size() is never called on the VOP DMA
-device?
-
-Neither Rockchip DRM nor rockchip-iommu configures max_segment_size on
-private->iommu_dev, leaving dma_get_max_seg_size() at the default 64 KiB.
-On 32-bit ARM (CONFIG_ARM_DMA_USE_IOMMU), arm_iommu_map_sg() splits
-multi-entry scatterlists at 64 KiB and allocates each chunk with a separate
-first-fit __alloc_iova() call, so an alignment hole or freed-buffer gap in
-IOVA space yields non-contiguous chunks that fail this check and break
-zero-copy GPU or video imports.
-
-On 64-bit ARM (CONFIG_IOMMU_DMA), keeping the 64 KiB default also prevents
-__finalise_sg() from coalescing output segments above 64 KiB and triggers
-CONFIG_DMA_API_DEBUG warnings on imported segments longer than 64 KiB.
-Calling dma_set_max_seg_size(private->iommu_dev, UINT_MAX) (as in
-mtk_drm_drv.c and exynos_drm_dma.c) avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210020651.167-=
-1-kernel@airkyi.com?part=3D1
