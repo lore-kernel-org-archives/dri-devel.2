@@ -2,47 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1743606A697
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9BC606A327
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKxct5lB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qm57rfXN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2F77010E023;
-	Thu, 10 Dec 2026 19:39:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 35C9F112E04;
+	Thu, 10 Dec 2026 19:43:36 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 42E2610E023
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:38:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EBE5110E542;
+ Thu, 10 Dec 2026 19:43:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 97DBB45388;
- Thu, 10 Dec 2026 19:38:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223EE1F0092B;
- Thu, 10 Dec 2026 19:38:53 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BC92645F14;
+ Thu, 10 Dec 2026 19:43:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6691A1F00A07;
+ Thu, 10 Dec 2026 19:43:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796931533;
- bh=uGvkWjv9hFXJmAhniUglYS11/K7x/I6BcJ9FB1oY2ZY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=iKxct5lBadQ5tFOWgce3c5Q08T0aervq+xdcfLmNTYv9XcbknzkxNe6XOexj+22Hv
- uc7bpCOQXcUhNamnv9fIZzg/KRWr+zwKpi1f21rDfsaj3BM9PQ3cizXCrGXyM7B11E
- pcjjoeD8OrKgTdPiIsUOT/z5RWRrykxUbpoyjTU6E4acb3CTO+xo460fh+H2nWfpHr
- vzbdTSmt+4gFJxeF0ap/Gdx6pMBsXR7tORbYtXEvaDGwndWot0VWoeYVWL6inpjQTk
- vb9WwTUdZgQciGqoyGvtRwsWpsPS/s5+6VVebgpCwbFVAhjbY+y89ZyYq6qmlKzIuC
- adVzLrxXz2yfg==
-Message-ID: <sashiko-outbox-261937@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 21/21] phy: cadence-torrent: allow forcing a PHY
- re-configuration
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1796931809;
+ bh=DXuWdGVeo05R+VXJqO3WSHwBPlpuXOzOcFicbft1hJ0=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=Qm57rfXNcdRQWfNgKA6ppxFjoD5ctVU8oh39jn7zeSU3kgBDtMYlKU7M22425WHSS
+ xRWWyanNX1uryM5IbeEtnjSYzUezaxBbkQklzyMu8eeWZL9SYIELDqvmpF6Q0XaXI4
+ nD7UOvJziYtFi04dyk+mgV6Rs9oHyd4NkCYiSAeVCAAnqT4zh0mi7nuLebhhyR6y+T
+ 7emsrmZRGe3ro3PAFoJDt/rv7USI8aetUtGqpxxl2wGEdFnkPnwEoQeMem9cJVUcHy
+ GUTWNb1JDmGVrIk5xsE37RtKCSurn5QgbMwFglD9Rc00/RXad7NL2n9vu6LGq8Bqok
+ tjSTl71GlTniA==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:38:52 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 20:43:23 +0100
+Message-Id: <DNHB5UJTJ6ET.2XU8NEY2GKLWK@kernel.org>
+Subject: Re: [PATCH v3 1/7] drm/sysfs: add a dev_type attribute
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Alex
+ Deucher" <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, "Jani Nikula" <jani.nikula@linux.intel.com>,
+ "Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, "Rodrigo Vivi"
+ <rodrigo.vivi@intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>, "Matthew
+ Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
+ <thomas.hellstrom@linux.intel.com>, "Lyude Paul" <lyude@redhat.com>, "Min
+ Ma" <mamin506@gmail.com>, "Lizhi Hou" <lizhi.hou@amd.com>, "Oded Gabbay"
+ <ogabbay@kernel.org>, <amd-gfx@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ <nouveau@lists.freedesktop.org>
+To: "Mario Limonciello" <mario.limonciello@amd.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
+ <20261210-amd-staging-drm-next-v3-1-455f9141ea0b@amd.com>
+In-Reply-To: <20261210-amd-staging-drm-next-v3-1-455f9141ea0b@amd.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,74 +63,52 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] phy: cadence-torrent: force_reconfigure omits APB/CDB and WIZ
-  reset
---
+On Thu Dec 10, 2026 at 8:35 PM CET, Mario Limonciello wrote:
+> Userspace has no generic way to tell whether a DRM device is a
+> discrete or an integrated one.  A sysfs file can be read directly by
+> scripts and udev rules, while an IOCTL needs a program to open the
+> device and issue it.
+>
+> Add a dev_type enum to struct drm_device that drivers set with
+> drm_dev_set_dev_type() before registering the device.  Expose it as a
+> read-only dev_type file on the card, render and accel nodes.  It reads
+> "integrated" or "discrete".
+>
+> The file is only present when a driver sets the type, so a driver that
+> has not been converted does not report a wrong answer.
+>
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> Acked-by: Christian K=C3=B6nig <christian.koenig@amd.com>
 
-commit 15b9641c81fa8a1dcb9bcfa997ed410743ec4439
-Author: Benjamin Robin <benjamin.robin@bootlin.com>
+One nit below, but either way:
 
-phy: cadence-torrent: allow forcing a PHY re-configuration
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
 
-This commit adds a force_reconfigure module parameter to
-phy-cadence-torrent so cdns_torrent_phy_probe() ignores the
-already-configured state and runs the configuration path even when the
-bootloader has already configured the PHY.
+> +/**
+> + * drm_dev_set_dev_type - set whether the device is discrete or integrat=
+ed
+> + * @dev: DRM device
+> + * @type: the device type
+> + *
+> + * Reports @type to userspace in the "dev_type" sysfs attribute. Call th=
+is
+> + * before drm_dev_register().
 
-> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
-nce/phy-cadence-torrent.c
-> index fb5bacdda3afa..984d89b34df57 100644
-> --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+I'd probably be even more explicit about this any say "must be called befor=
+e
+drm_dev_register()".
 
-[ ... ]
-
-> @@ -5132,7 +5137,12 @@ static int cdns_torrent_phy_probe(struct platform_=
-device *pdev)
->  	if (ret)
->  		goto cleanup;
-> =20
-> -	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> +	/* When forced, ignore a configuration left by the bootloader and always
-> +	 * re-configure the PHY from scratch.
-> +	 */
-> +	if (!tp_force_reconfigure)
-> +		tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> +
->  	if (!tp_data->already_configured) {
->  		bool ref_clk_changed =3D false;
-> =20
-
-[Severity: Medium]
-Does forcing already_configured to false actually reset the CDB registers
-back to hardware defaults?
-
-When tp_force_reconfigure is set, cdns_torrent_phy_probe() asserts lnk_rst
-and phy_rst before tp_configure_links(), without pulsing apb_rst.  Those
-resets do not clear the CDB register bank (tp_phy_off() asserts both and
-tp_phy_on() deasserts them without reprogramming CDB registers).
-
-tp_configure_links() relies on power-on defaults and skips registers not
-used by the target setup, such as unmatched lane registers in
-tp_find_cfg_write_lanes_reg() and unused PLLs.  If the bootloader programmed
-a different protocol or PLL mapping, stale values remain in those registers.
-
-On TI K3 platforms, drivers/phy/ti/phy-j721e-wiz.c:wiz_probe() also checks
-P_ENABLE and P_ENABLE_FORCE independently and skips wiz_init() (including
-the por_en reset and lane mode setup), so force_reconfigure leaves the
-parent WIZ wrapper unreset as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
-e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D21
+> + */
+> +static inline void drm_dev_set_dev_type(struct drm_device *dev,
+> +					enum drm_dev_type type)
+> +{
+> +	dev->dev_type =3D type;
+> +}
