@@ -2,51 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86DA606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10390606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ebqb/olI
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=UxSP3CF0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B05610E21E;
-	Thu, 10 Dec 2026 22:02:57 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 853D610E21E
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 22:02:50 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 5A2061A1A29
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 22:02:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 27E0D60861;
- Thu, 10 Dec 2026 22:02:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 4098F11ED136A; Thu, 10 Dec 2026 23:02:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796940164; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=mg1TU0PncvjLyxeU7OK07qL8y28+VvNd19681kwCi0g=;
- b=ebqb/olI4TzmwYFdSSrs2R4J7bm541R6JpXZ/rmwK90cQC7Ac8+7QEKkSLORsoRfCtOrUX
- JtG5miCEC2+m6/suJmcdZ9zmU83jT4TBlAuodYZBYoBSoe3cWf7XH7bdYPbhXuR+bl+AQu
- GA6U9unKfFsfr1s96tSyTfiy0Jg90hHfWsdeEznrt+PeMpRC/CZeMCWh/mkj7np2iHYE4A
- ICMRws+phIqa0h+2PZdbL3sP954+HJWVfedgbn54DWqbIeJThMh9ieNCexnpEZ69HYKmzL
- TYHhOpGXH0Rdd8WtQtNdzgZ7ucl3iILn3B+cSDEe1HmqSqIstpeXc+MWNEKnNQ==
+	by gabe.freedesktop.org (Postfix) with ESMTP id 66FF9112F69;
+	Thu, 10 Dec 2026 22:05:48 +0000 (UTC)
+Received: from mailout-l3b-97.contactoffice.com
+ (mailout-l3b-97.contactoffice.com [212.3.242.97])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C244810E187
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 22:05:02 +0000 (UTC)
+Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
+ by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 1751E6D29;
+ Thu, 10 Dec 2026 23:05:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796940298; 
+ s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com; 
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
+ bh=UPdFo4Uh+ebDGIUdagYeDinSRHFcFU9rK0d5UDSCSWw=;
+ b=UxSP3CF0We7NifmFCGZlKRp4nfjG2/lwMrq8MiXCfudJJLCoeYY86x6XdZ31vLbr
+ bfzgS4dPZ2B8rby+9Z4SavDAvFbo/rlEBi0vXMi4HO/1u3Z2EI4AkV775EapGDivyvu
+ U3im02R3pjoLi6JpILztHMJV9hvzH7NdHqzB8Bf2UUT4vJH7wxDU4oCcYcH+YAnUCe+
+ YYK9IQ5OqrTNG03bfNLAwnXN/ymoLa/J7HD4cZAukx3+RGbdhv8rXp5ZobsB8E2g3Zb
+ TqHL9vzhvBks21APBL+Dwp9dfyN0TZOi2OfjucB28hg8TBmjtXvHHSZLFaYae9ySntJ
+ fPYy7U4rMg==
+Received: by smtp.mailfence.com with ESMTPSA ;
+ Thu, 10 Dec 2026 23:04:56 +0100 (CET)
+From: Brian Witte <brianwitte@mailfence.com>
+To: Maarten Lankhorst <dev@lankhorst.se>
+Cc: Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
+ cgroups@vger.kernel.org
+Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by
+ another task be charged to?
+Date: Thu, 10 Dec 2026 23:04:58 +0100 (CET)
+Message-ID: <20261210220434.10197-1-brianwitte@mailfence.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
+References: <20261209034500.665907-1-brianwitte@mailfence.com>
+ <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
+ <20261209212725.81184-1-brianwitte@mailfence.com>
+ <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 23:02:43 +0100
-Message-Id: <DNHE4IRVH7RF.3B4E82QKR9BZG@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v3 1/4] drm/bridge: ite-it66121: check for read errors
- reading IDs
-Cc: <dri-devel@lists.freedesktop.org>
-To: <sashiko-reviews@lists.linux.dev>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
- <20261210-drm-ite-it66121-log-probe-errors-v3-1-aa52866e5416@bootlin.com>
- <sashiko-outbox-262133@kernel.org>
-In-Reply-To: <sashiko-outbox-262133@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CO-INDEX: ml7BAvpi319T5a21kfzHSTYStUKDmWXI4+wyB3uaSL4=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,53 +61,51 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 10, 2026 at 10:59 PM CET, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/bridge: ite-it66121: missing Fixes trailer on bug-fix commit
-> --
->
-> commit d093eabd98b017fd0ea0a4aef3c7d8bd5c7c9eab
-> Author: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
->> drm/bridge: ite-it66121: check for read errors reading IDs
->>
->> it66121_probe() calls regmap_read() four times to read the vendor and
->> device ID registers, without error checking. This leads to silently
->> continuing using invalid ID values when any of the reads fail (which has
->> happened and is being fixed [0]).
->>
->> Adding error checking on all 4 regmap_read()s would be annoying, so swit=
-ch
->> to regmap_bulk_read().
->>
->> [0] https://lore.kernel.org/lkml/20261105-drm-ite-it66121-fix-reset-v2-1=
--02039d66af29@bootlin.com/
->>
->> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
-> [Severity: Low]
-> This fixes the unchecked regmap_read() calls in it66121_probe() that were
-> introduced with the driver.  Should this include:
->
->   Fixes: 988156dc2fc9 ("drm: bridge: add it66121 driver")
+Hi Maarten,
 
-No, I don't think it should. The fix is in another series [0], as said in
-the cover letter, and it has a (correct) Fixes tag.
+On 12/10/26 11:38, Maarten Lankhorst wrote:
+> Scanout in VRAM is usually a hard requirement on discrete.
 
-[0] https://lore.kernel.org/lkml/20261105-drm-ite-it66121-fix-reset-v2-1-02=
-039d66af29@bootlin.com/
+Understood, no GTT fallback then.
 
-Luca
+> I'm not sure whether a separate switch is required [...] it could be
+> having a default behavior or an explicit max is enough.
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Agreed on the split; an explicit max is enough: implicit pins counted,
+not limited, until someone sets one. With creator charging the pin
+counts against the pool that holds the charge (bo->resource->css), so
+a client buffer pinned by the compositor counts against the client,
+as in your 2025 xe patch [1].
+
+The scanout failure I reported isn't about pin counting. amdgpu's
+first scanout moves the buffer within VRAM to make it contiguous,
+and the new copy is charged before the old one is freed. Client at
+its limit, compositor in another cgroup, R9700, series at
+97101f08fa87, n = 10 each:
+
+  client's dmem.max               pin
+  current                         -ENOMEM
+  current + buffer size           OK
+  current, scanned out before     OK, no move
+  current, buffer evicted first   -ENOMEM
+
+Proposal: a display pin may take the second copy past dmem.max until
+the copy completes (~3 ms here), and an evicted buffer may come back
+past the creator's max by its size, shown in dmem.current. Everything
+else stays at the limit until max_pin exists.
+
+If that matches what you had in mind, I'll post the series with this
+as a ttm_operation_ctx flag. Or should it wait for charge_pin()?
+If you respin the 2025 pin series, I can run it on amdgpu with the
+same scanout test.
+
+[1] https://lore.kernel.org/all/20250819114932.597600-8-dev@lankhorst.se/
+
+Brian
