@@ -2,51 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAD1606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EEA606A692
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L0IkjBAX
+	dkim=pass (2048-bit key) header.d=lankhorst.se header.i=@lankhorst.se header.a=rsa-sha256 header.s=default header.b=jkRW0cf3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB77D10E3F8;
-	Thu, 10 Dec 2026 10:33:28 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 874B510FCA8
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 10:33:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796898800;
- bh=ZNK1QMy6qFl8OwDyuUc+DzvaJadxpHBxPQQaKj4XRRI=;
- h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
- b=L0IkjBAXWURt9YRauWTtWLI74HF5yJGnZVocKOF8G217PIskakDzK6mIpfjEIyUp1
- UNpBQTqcFqWhYWte7qgYRFoGSdkzbjKrb+h0rwQlu9xfvt/IdkWDqJ6hGz2Mn6UMZh
- hHLMEyWH3pNJCP/RFIxZ+uTyNIR3w5MwimFBBQVb5ZyIP+NeDOfFQuGVlY21fcRkMi
- XTqg7Ig5v0okj3vep6Qz7EGoZ5+ig0jL8bhDuhbAhw08FVJH+GHI8WrSaUMtTDSllH
- HYFQcRbNNKMUbJ+zgEVRzr2gyQo4z61GhEqJ2Lcz8PUHQmzRwapXHa+3dfrAH9vM59
- ZLfrq1QfP5YVA==
-Received: from fedora-25.home (unknown [100.64.0.11])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: bbrezillon)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 849E417E0A07;
- Thu, 10 Dec 2026 11:33:20 +0100 (CET)
-Date: Thu, 10 Dec 2026 11:33:16 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Guangliu Ding <guangliu.ding@nxp.com>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, Xianzhong Li <xianzhong.li@nxp.com>
-Subject: Re: [PATCH] drm/panthor: Serialize VM operations with MMU suspend
-Message-ID: <20261210113316.74cb43b0@fedora-25.home>
-In-Reply-To: <20261210-master-v1-1-64ce344db99b@nxp.com>
-References: <20261210-master-v1-1-64ce344db99b@nxp.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C4E1210E34F;
+	Thu, 10 Dec 2026 10:37:05 +0000 (UTC)
+Received: from lankhorst.se (unknown [141.105.120.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 51F7910E34F
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 10:36:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lankhorst.se;
+ s=default; t=1796899017;
+ bh=Kv1+ISRk1vRhGwhw4bJz2k3JKCZsmZLa2ehJNKPVFLk=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=jkRW0cf3b3Shbmfo4D2owszW16VnrTCldsw2RzzK4SsXkbpbPgRwGv1Qi6BKVvR/z
+ lO7WCJ5/ywwV34srKg7trRyB7uPZE5jQ4p0zI7pC3H3FxYt/fkoVRkeSJVIs8CjW7h
+ 6nNMfmrWxh+RUgoVst851fIMlQZ7x1J5xb4Rrsgk9NEnrYkDG+sy8D86LTlNhTQDSP
+ sOopkfMfrv5At2IOk7ljfROAti1L44tTKZ8FSmul4QHW34Sq9vpNmw9axcNo66x+0e
+ pX0Lv1MGMKAgX13WIKcl6fzdD80WQi8KG7JhAR7Q7ihAcnl+6zfqc6cLa02N6jo1aT
+ k7CJGbwUQu3Ug==
+Message-ID: <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
+Date: Thu, 10 Dec 2026 11:38:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by
+ another task be charged to?
+To: Brian Witte <brianwitte@mailfence.com>
+Cc: Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
+ cgroups@vger.kernel.org
+References: <20261209034500.665907-1-brianwitte@mailfence.com>
+ <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
+ <20261209212725.81184-1-brianwitte@mailfence.com>
+Content-Language: en-US
+From: Maarten Lankhorst <dev@lankhorst.se>
+In-Reply-To: <20261209212725.81184-1-brianwitte@mailfence.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -59,145 +55,96 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Guangliu,
+Hey,
 
-On Thu, 10 Dec 2026 17:54:15 +0800
-Guangliu Ding <guangliu.ding@nxp.com> wrote:
+On 12/9/26 22:29, Brian Witte wrote:
+> Hi Maarten,
+> 
+> On 12/9/26 17:40, Maarten Lankhorst wrote:
+>> Failing would mean glitching. Charging it only to the compositor would mean that process can go over limit.
+> 
+> Thanks, the compositor case is a good one. Here's how I currently see
+> it, but I may well be missing something.
+> 
+> Charging the compositor is roughly what happens today:
+> 
+>   client allocates     -> charged to client
+>   evicted to GTT       -> charge dropped
+>   compositor moves it  -> charged to compositor  (client escapes max)
+> 
+> With the charge kept on the creator, a limit hit would be the last
+> step rather than the first:
+> 
+>   creator at dmem.max
+>     -> evict the creator's other buffers
+>     -> else try the next placement (GTT)
+>     -> else fail
+> 
+> So a compositor texturing from the buffer should keep working, from
+> GTT (one run: 532 -> 40.5 GB/s, no failed submissions).
+> 
+> What I think can still fail:
+> 
+>   scanout pin, dGPU      -> VRAM only, no GTT fallback
+>   creator has nothing    -> nothing to evict
+>   left to evict
+>                          => atomic commit fails = your glitch
+> 
+> amdgpu, nouveau and xe (DGFX) seem to pin scanout to VRAM only. That's
+> from reading the code; I'm writing a test for it.
 
-> VM_BIND operations can execute while runtime suspend tears down the MMU
-> address spaces.
-
-Don't we have the same problem with a reset, where the reset might kick
-in in the middle of a synchronous VM_BIND (async VM_BIND queues are
-stopped before the reset, so we're at least good on that front).
-
-> Stopping VM_BIND schedulers across suspend is unsuitable:
-> bind requests do not acquire a runtime PM reference, so queued operations
-> can remain blocked until another user resumes the GPU. Scheduler control
-> also does not cover synchronous VM_BIND operations.
-
-It's not entirely clear to me what the problem is if a VM gets evicted
-in the middle of a VM_BIND. panthor_mmu_as_disable()) will force a
-flush and unlock the range (the UNLOCK should probably happen after the
-UPDATE, to make sure we don't let accesses go through in that short
-period of time where the page table might not be entirely up-to-date).
-When the map/unmap operation (sync or async) gets to
-panthor_vm_unlock_region(), it should see a non-resident VM and skip
-the unlock. Can you elaborate a bit on what the problem is, maybe with
-a sequence showing exactly what the race is about?
+Scanout in VRAM is usually a hard requirement on discrete. It's the only way it
+can guarantee the memory bandwidth.
 
 > 
-> Add an MMU-wide read/write semaphore to serialize VM operations against
-> AS teardown. Take the read side around map/unmap execution, before the
-> per-VM operation mutex, and the write side during MMU suspend, before
-> the AS slots mutex.
+> One idea for that case only:
 > 
-> Release the write side after the AS slots have been disabled and
-> released. This allows VM_BIND operations to continue updating software
-> page tables while the GPU is suspended, without requiring a resume.
-> Leave GPU reset scheduler handling unchanged.
+>   - driver sets a flag in ttm_operation_ctx on scanout pins
+>   - pinner outside the creator's cgroup, eviction didn't help
+>       -> charge the creator past dmem.max instead of failing
+>   - overage <= what others have pinned, visible in dmem.current
+>   - creator's next allocation evicts its own buffers first
 > 
-> Assisted-by: Github-Copilot:gpt-6.1-sol
-> Signed-off-by: Guangliu Ding <guangliu.ding@nxp.com>
-> Signed-off-by: Xianzhong Li <xianzhong.li@nxp.com>
-> ---
-> Runtime suspend can tear down MMU address spaces while a synchronous or
-> asynchronous VM_BIND is updating page tables. This patch serializes
-> VM_BIND with address-space teardown without stopping the bind queues.
-> ---
->  drivers/gpu/drm/panthor/panthor_mmu.c | 17 +++++++++++++++++
->  1 file changed, 17 insertions(+)
+> CS and driver workers would stay held to the limit, since otherwise
+> a client could escape dmem.max through the compositor.
 > 
-> diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
-> index 0e2ba526e57a..6485920aa546 100644
-> --- a/drivers/gpu/drm/panthor/panthor_mmu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
-> @@ -102,6 +102,14 @@ struct panthor_mmu {
->  		/** @vm.list: List containing all VMs. */
->  		struct list_head list;
->  
-> +		/**
-> +		 * @vm.op_sem: Serialize VM_BIND operations against AS teardown.
-> +		 *
-> +		 * Take the read side before the per-VM op_lock and the write
-> +		 * side before as.slots_lock in suspend.
-> +		 */
-> +		struct rw_semaphore op_sem;
+>> Maybe double charging shared buffers would solve this, so that all clients would have their own counters?
+>> I don't think this would be a great solution either.
+> 
+> I agree it wouldn't be a great fit either:
+> 
+>   - counters are hierarchical -> a common parent counts it twice
+>   - a TTM resource has one pool -> whose min/max applies?
+>   - the move-back question remains
+> 
+> To sum up, what I'd currently propose:
+> 
+>   1. always charge the buffer's creator
+>   2. enforce the creator's dmem.max, evicting and falling back first
+>   3. for scanout pins on behalf of others, either
+>        a) fail, and add an exception later, or
+>        b) the ttm_operation_ctx flag above
+> 
+> Does that seem reasonable, and would you start with 3a or 3b? I'm
+> happy to wait for other opinions before posting anything.I've been playing around with an idea to add some pin accounting as well, just never had a reason to yet.
 
-I would name that one suspend_lock since that's what you're trying to
-protect against.
+It seems it would fit well here. We would basically have 2 forms of accounting:
+- Explicit pinning (eg user calls an ioctl to pin a BO
+- Implicit pinning (pagetables, display, cross-device non-dynamic dma-buf, etc)
 
-Regards,
+The api would be charge_pin(size, explicit = true/false), to account for various behaviors.
 
-Boris
+Userspace would be able to control it by setting a r/w max_pin and a r/o currently_pinned member for each cgroup.
 
-> +
->  		/** @vm.reset_in_progress: True if a reset is in progress. */
->  		bool reset_in_progress;
->  
-> @@ -1930,10 +1938,15 @@ static irqreturn_t panthor_mmu_irq_threaded_handler(int irq, void *data)
->   * get flushed to the main memory, and no further access to these VMs are
->   * possible.
->   *
-> + * Serialize AS teardown with both synchronous and asynchronous VM_BIND
-> + * operations. Once the slots are released, VM_BIND can update software page
-> + * tables without waking the GPU.
-> + *
->   * We also suspend the MMU IRQ.
->   */
->  void panthor_mmu_suspend(struct panthor_device *ptdev)
->  {
-> +	down_write(&ptdev->mmu->vm.op_sem);
->  	mutex_lock(&ptdev->mmu->as.slots_lock);
->  	for (u32 i = 0; i < ARRAY_SIZE(ptdev->mmu->as.slots); i++) {
->  		struct panthor_vm *vm = ptdev->mmu->as.slots[i].vm;
-> @@ -1945,6 +1958,7 @@ void panthor_mmu_suspend(struct panthor_device *ptdev)
->  		}
->  	}
->  	mutex_unlock(&ptdev->mmu->as.slots_lock);
-> +	up_write(&ptdev->mmu->vm.op_sem);
->  
->  	panthor_irq_suspend(&ptdev->mmu->irq);
->  }
-> @@ -2759,6 +2773,7 @@ panthor_vm_exec_op(struct panthor_vm *vm, struct panthor_vm_op_ctx *op,
->  	if (op_type == DRM_PANTHOR_VM_BIND_OP_TYPE_SYNC_ONLY)
->  		return 0;
->  
-> +	down_read(&vm->ptdev->mmu->vm.op_sem);
->  	mutex_lock(&vm->op_lock);
->  	vm->op_ctx = op;
->  
-> @@ -2801,6 +2816,7 @@ panthor_vm_exec_op(struct panthor_vm *vm, struct panthor_vm_op_ctx *op,
->  
->  	vm->op_ctx = NULL;
->  	mutex_unlock(&vm->op_lock);
-> +	up_read(&vm->ptdev->mmu->vm.op_sem);
->  
->  	return ret;
->  }
-> @@ -3443,6 +3459,7 @@ int panthor_mmu_init(struct panthor_device *ptdev)
->  		return ret;
->  
->  	INIT_LIST_HEAD(&mmu->vm.list);
-> +	init_rwsem(&mmu->vm.op_sem);
->  	ret = drmm_mutex_init(&ptdev->base, &mmu->vm.lock);
->  	if (ret)
->  		return ret;
-> 
-> ---
-> base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
-> change-id: 20261210-master-f65626eaad3f
-> 
-> Best regards,
-> --  
-> Guangliu Ding <guangliu.ding@nxp.com>
-> 
+For implicit pinning, max default size would be infinite, and a prohibition for explicit pinning unless the max_pin member is set.
+I'm not sure whether a separate switch is required to requiring account for implicit pinning in the cgroup or not, it could be having a default behavior or an explicit max is enough.
 
+Kind regards,
+~Maarten Lankhorst
