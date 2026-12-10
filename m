@@ -2,113 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077BE606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 18:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E416606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 18:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvdxPb7r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFBm4bZq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4737610ED7B;
-	Thu, 10 Dec 2026 18:46:12 +0000 (UTC)
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com
- [209.85.208.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E836610ED7B
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:46:05 +0000 (UTC)
-Received: by mail-lj1-f182.google.com with SMTP id
- 38308e7fff4ca-3b02653366bso111051fa.3
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 10:46:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796928364; cv=none;
- d=google.com; s=arc-20260327;
- b=S/zpYMxFFaBWGyuDdxOvQVySMTVnlEYyUDQjpniMVlaN8i32oZvauBQNeUOXt130aG
- UYtDDlPSSNW+c6g1JUlSA5PHOP+ePcdkfY6MRJZqBbokUXiRA1wTjG82obGw2L7mn/3l
- ba2omgEqrIjxoKd9QDPSopJXW386J0bRalmobsFz/DWxNZ9CalmOCjaNcuRZVv60bga3
- f/PvYI3mvMm/3bUQSXF+S1wNo2GPl04fpvNwS6RTyPtdNxY3sVpnIXZgTuaE6rqgkq0A
- opDuCWB41iWk/z5WDUK9lc8yR0zawfsFdStzXgdO+t42WtwsDA/lVfmbVoRHJIKqSdNY
- o70w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=ivpHEfi9T8ipSxGp2SjJ3nGGXeZ/ewvU5Igt0RnNxGk=;
- fh=LbT6ZZTiYJIKEDWt/Kw6ZALe7JY66Pm3EBQTnhBmCkc=;
- b=lXp/cl+3yFiuEQLvO4cJHT1fcWTeUkdat7c9+Iqexeq8apywF2u52Wd4nETdix1LRD
- pDimmHrlRUo8ajobt4QBW1iwfesPBY3ZZACYRRO0c04UFO6QiGGOIAJzGFM3l6ywHZEN
- xcnjrzbow2Vz0X0ksYJHePb3Lr0gW0QDR3BQnzH7S2jTi6nlVImM5rftNa34pmAeptyM
- Ldg7F32W4a1rGc668AQ4a0LwuufAqRp4QV4Kz6lqJuaiX62xua+ZIxPrkrcPb++7BgNE
- +Ju/OrUzPpzCgadUF4GcOfxXIulpvR1A6r4tnqAAYs0MhQSIQOSWSb7M8xG712dSkDuD
- dbgw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796928364; x=1797533164; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ivpHEfi9T8ipSxGp2SjJ3nGGXeZ/ewvU5Igt0RnNxGk=;
- b=PvdxPb7rFuPZ9U0AS5VI94x+Q6oDhSJfcaCzyo1DYATM2UybTe/RDtlaswIWzqgEh/
- Yzta5TBM+XXf8d3GvS9azufXhgIqJn5QzR6qSQI7vOOfTazoMNgCr0M5qYs2nFVvLK4v
- so2cQ/2jTBPeSqUuVPnIUA55dudavLE8pkNeikksKsZFFzAD1YUQjU0MlQzlzf71ojgv
- 8FE9xM3S3RcDC7L5bqfwKdGJteoURKd7L1xwogbH6N4+joZr7ysAg4YQVUtGoTnSh05s
- 9HIZtN4H00fgHjI/cWW8AV/CZDoOL6Hep3mfqEgZ5VmcBbN+xOYrPfJo8MTWfZTJZVxA
- sePw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796928364; x=1797533164;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ivpHEfi9T8ipSxGp2SjJ3nGGXeZ/ewvU5Igt0RnNxGk=;
- b=NvDWdB5H6xfBDC1ozYMT6YF+1LfFtE+htQMgLGBnmgOT7g4rOTrkWx5EYx3l6R10dV
- 8JX1D9J0hVkIzhJm84T1vhLA9SGs5WeWS1TEGMesf0ic8uWlRUnSFPe53R46MCocQH1w
- 3eMrMXeFBX0PW3zCB5U7ICQMTuqbzHRvjuz5R2VgypQZeIPOdIAAGMChdXibGG/8z6nA
- U/GBl0NGmD2ugDHvYQwG9Zd8fEwOeUyTJMf3zGd/SkP8TJgIuXI+LIuXSPsPxOsNUckf
- fe2ct3cgbWRES67MfAzIyhtvszgQVrcpqL5SazLJsGXEr0BOhAl/kd4VpyOasMnV+b0x
- ZPqw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFOtdIzqTi62Ic4vZ1LxzXld8ETXhU/91ZibVfatY0enh56K5317PJFopLUQ4aWAanT23yY9kEsW5M=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGoEmBqU8yQLGvAcY7C/HrvCvgfUODJX2PUuiums9w66YUlKpzC
- Wx/9MVw516XcVjjziyTgUnpb3Rpnh46tcCaYOKUn43/nXdV+hhD8ud7kDLf3f+YM/X6yi4fyGog
- SboYiT87SA+7hn5gDG/OfydA3g/rj0mk=
-X-Gm-Gg: AZFdTZdOREHClWwL9tADg4qPwjiI+LotTIUTCmL+pUF0ElWBDQH2NNTgGzuIW+PdSx8
- IJVNMgdzQnRG9vdsk5XyRcpnWqqVTFJCE4sUQyXTYgiaqF48P/3gMtltzs9U6OERplBNVkSNO1P
- g79WeQASo5g+gpKSPTuPlgaU3c7WpUNtz/L9r7ZmbZe4JSNcONTn84mEccvrMCVgGLa2u8xu0zq
- qXjZonpR3kUYdLRZAf9oXvgQfqkq4/7hgA/g5eH9dzNohmFlh5MV0nGkaBoI5f+4fPc4jxmOvei
- yE+tSeZj7oLLFWg+giWWvcW9/x8Fche9MZPa2lDK4sR2bV0sDFSBwDy0l+oP1UjEazWYcF9zcFf
- v7sBR1uDXKGXBDZ3joFYePnHdAHEFKtr2snUkWuAIJsTK1oGbrh3zxLBUIaNEnSJVV7L542+kC0
- Bn14xXfsVoimzFGxz4XZGxZGLxwJvNVDbmgfBmVWDO7T0/LNEBNpd2bomjc8FCkNYbR8fwB9vzI
- OgwkkMjLMNM4Yy+SOd1fxLhgtj9b7ZZmhOgTy7MS1Ur7isUM5kERz67PMuxN/YtnCfl41lNH+di
- wEzLI76kF/yvQyAXWZY=
-X-Received: by 2002:a05:6512:3b8e:b0:5c1:57b6:c731 with SMTP id
- 2adb3069b0e04-5c5053f26c8mr52998e87.0.1796928363753; Thu, 10 Dec 2026
- 10:46:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8329910ED9C;
+	Thu, 10 Dec 2026 18:53:20 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 061A610ED9C
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:53:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id BEC3D600FD;
+ Thu, 10 Dec 2026 18:53:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A93C1F00A15;
+ Thu, 10 Dec 2026 18:53:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796928792;
+ bh=Q8XBKGdJwGg1fuJgoUzR/y+FPtjLRdXt33R85GVZyhc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=MFBm4bZqaC22fOpTqUPn07nubfOuy1b505gKpddWz0i+VY+5wv5/1QXLaquU2w8Fc
+ HUAnVmsEFQn3y7iLocpjp5pNLjCOBP4NKrj3YMFz98QQXmi+pXUaijhC/0MY8m8Avw
+ 0t25nN6S2Hz+H+Mzah5MtsmEsdvm/uyAMD1UHwcdNx+3jzcmcggB0mQtHvRSnfIZVN
+ aK4DalJs2PCihYoZhxyemoA7Rw/QNRaRpXulXWJNThMMN38KBjrPpjEQwHGgeuOsvW
+ dOAk4/JHgMU5K/AJUcW4uJbGWmf29MxQzRBQoE8R9u4KoOkkAQ5APnFxCbKRpuFvQC
+ hR1Tz1DY6BjlQ==
+Message-ID: <sashiko-outbox-261880@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 18/21] phy: cadence-torrent: rework suspend/resume to
+ restore link config
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-2-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-2-xinmengs@nvidia.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 10 Dec 2026 19:45:50 +0100
-X-Gm-Features: Aa3M54qYQaq2gP2n-WcIzAl5VspcRjUbmP50TBPONy0ijr34lCF2lHLHply2TY4
-Message-ID: <CANiq72=pQOHrTYdXFPA7DE57LJiTUL_wd=-uL9vx9_pE8ASVKw@mail.gmail.com>
-Subject: Re: [PATCH v6 1/7] rust: uaccess: support bounded forward buffer
- traversal
-To: Simon Song <xinmengs@nvidia.com>
-Cc: dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev, 
- linux-pci@vger.kernel.org, alex@shazbot.org, jgg@nvidia.com, 
- yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, 
- airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, 
- boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, 
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, 
- tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, 
- smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, 
- aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, 
- linux-kernel@vger.kernel.org, zhiwang@kernel.org, zhiw@nvidia.com, 
- boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, 
- work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, 
- dri-devel@lists.freedesktop.org, peter@colberg.org, 
- "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 18:53:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,33 +53,221 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 4:47=E2=80=AFPM Simon Song <xinmengs@nvidia.com> wr=
-ote:
->
-> VFIO PCI drivers need to bound user-buffer transfers delegated to C
-> and traverse device-specific fields without fetching preceding bytes.
-> UserSlice should cover that use without a separate VFIO buffer type.
->
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Reviewed-by: Gary Guo <gary@garyguo.net>
-> Reviewed-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] phy: cadence-torrent: tp_resume_noirq() accesses DPTX MMIO
+  while DP PD is off
+- [Medium] phy: cadence-torrent: uninitialized rst_asserted deasserts
+  unpowered links
+- [Medium] phy: cadence-torrent: tp_resume_noirq() error path desyncs
+  rst_asserted
+- [Medium] phy: cadence-torrent: tp_resume_noirq() unconditionally
+  restarts active links
+- [Medium] phy: cadence-torrent: tp_resume_noirq() skips
+  tp_dp_phy_init() on DP restore
+- [Medium] phy: cadence-torrent: tp_suspend_noirq() disables refclks
+  before apb_rst
+- [Medium] phy: cadence-torrent: missing mutex in tp_suspend_noirq() /
+  tp_resume_noirq()
+--
 
-Since they are public now, extending the documentation a bit could be
-useful here, i.e. for which cases one would use them (and/or an
-example) and what to look out.
+commit aed2a1e02c4eadc3e997fcd621cc12f48450b2d5
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-But that can be added later:
+phy: cadence-torrent: rework suspend/resume to restore link config
 
-Acked-by: Miguel Ojeda <ojeda@kernel.org>
+This commit reworks suspend and resume to track PHY and link reset
+states via rst_asserted flags, keep reference clocks enabled when links
+remain powered on, and reconfigure and restart links on resume when
+needed.
 
-Cheers,
-Miguel
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 6e36a19053dfa..5b159aa156337 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+
+[ ... ]
+
+> @@ -2817,18 +2867,20 @@ static int cdns_torrent_phy_probe(struct platform=
+_device *pdev)
+> =20
+>  	tp_data->already_configured =3D tp_is_already_configured(tp_data);
+>  	if (!tp_data->already_configured) {
+> -		ret =3D tp_ref_clks_init(tp_data);
+> +		bool ref_clk_changed =3D false;
+> +
+> +		ret =3D tp_ref_clks_init(tp_data, &ref_clk_changed);
+>  		if (ret)
+>  			goto cleanup;
+> =20
+>  		/* First be sure that all the links and the torrent PHY are in reset */
+>  		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> -			ret =3D reset_control_assert(tp_data->links[i].lnk_rst);
+> +			ret =3D tp_control_link_reset(&tp_data->links[i], true);
+>  			if (ret)
+>  				goto cleanup;
+>  		}
+> =20
+> -		ret =3D reset_control_assert(tp_data->phy_rst);
+> +		ret =3D tp_control_phy_reset(tp_data, true);
+>  		if (ret)
+>  			goto cleanup;
+
+[Severity: Medium]
+Can leaving rst_asserted false when already_configured is true cause
+tp_resume_noirq() to deassert resets for unpowered links?
+
+Because tp_data is zero-allocated and the already_configured branch
+skips tp_control_link_reset() and tp_control_phy_reset(), rst_asserted
+stays false for the PHY and every link even when nb_phy_on is zero.  On
+a multilink PHY where one link is powered on and off while another is
+never used, tp_resume_noirq() restores resets from !rst_asserted and
+deasserts the unused link's lnk_rst while phy_rst stays asserted.  If no
+link was ever powered on, both phy_rst and lnk_rst are deasserted on
+resume and left deasserted when the next tp_suspend_noirq() cuts the ref
+clocks and asserts apb_rst.
+
+[ ... ]
+
+> @@ -3054,52 +3106,100 @@ static int tp_refclk_driver_resume(struct tp_dat=
+a *tp_data)
+> =20
+>  static int tp_suspend_noirq(struct device *dev)
+>  {
+> +	int ret =3D 0;
+>  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
+
+[Severity: Medium]
+Should tp_suspend_noirq() and tp_resume_noirq() acquire tp_data->lock?
+
+All phy_ops callbacks serialize register writes and state updates with
+tp_data->lock.  The DisplayPort consumer cdns-mhdp8546 has no PM
+callbacks and queues hpd_work on the non-freezable system_wq, so a work
+item queued before suspend_device_irqs() can race with noirq suspend or
+resume:
+
+CPU0                              CPU1
+tp_resume_noirq()                 cdns_mhdp_hpd_work()
+  reset_control_assert(phy_rst)     ...
+  tp_configure_links()                phy_configure()
+    tp_reg_set_bits(...)                tp_phy_configure()
+                                          guard(mutex)(&tp_data->lock)
+                                          tp_dp_set_rate(...)  <-- race
+
+Unsynchronized register read-modify-writes, reset toggles, and accesses
+to nb_phy_on and rst_asserted can corrupt PHY configuration or cause
+tp_resume_noirq() to time out and fail resume.
+
+>  	tp_data->already_configured =3D false;
+> -	tp_ref_clks_uninit(tp_data);
+> +	if (!tp_data->nb_phy_on) {
+> +		tp_ref_clks_uninit(tp_data);
+> +		ret =3D reset_control_assert(tp_data->apb_rst);
+> +	}
+> =20
+> -	return 0;
+> +	return ret;
+>  }
+
+[Severity: Medium]
+Does this leave the reference clocks permanently disabled if
+reset_control_assert(tp_data->apb_rst) fails?
+
+When a suspend_noirq callback returns an error, device_suspend_noirq()
+aborts without setting is_noirq_suspended, so tp_resume_noirq() will not
+run to re-enable the clocks.  Because tp_ref_clks_init() is never called
+from tp_phy_on(), subsequent phy_power_on() calls will time out waiting
+for CMN ready.  Asserting apb_rst before calling tp_ref_clks_uninit()
+and clearing already_configured avoids this.
+
+[ ... ]
+
+> +		/* Then configure all the registers */
+> +		ret =3D tp_configure_links(tp_data);
+> +		if (ret)
+> +			goto failed;
+
+[Severity: Medium]
+Does restoring a DisplayPort link here miss tp_dp_phy_init()?
+
+cdns-mhdp8546 calls phy_init() only during probe and has no PM callbacks
+to re-invoke it on resume.  tp_configure_links() reprograms the SD0801
+CDB registers, but tp_dp_phy_init() is the only place that enables DP
+AUX (PHY_AUX_CTRL), configures active lanes via tp_dp_set_lanes(), and
+deasserts DPTX PHY_RESET.  If the DPTX block lost power during suspend,
+tp_start_link() -> tp_dp_run() will time out and fail resume.
+
+[ ... ]
+
+> +	/* For each link, if it was powered on and not held in reset,
+> +	 * wait for the link to start up.
+> +	 */
+> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> +		const struct tp_link *link =3D &tp_data->links[i];
+> +
+> +		if (link->phy->power_count && !link->rst_asserted) {
+> +			ret =3D tp_start_link(tp_data, link);
+> +			if (ret)
+> +				goto failed;
+> +		}
+> +	}
+
+[Severity: High]
+Can calling tp_start_link() from tp_resume_noirq() access DPTX MMIO
+registers while the DisplayPort power domain is still powered off?
+
+On TI K3 SoCs such as J721E and J784S4, the Torrent PHY's dptx_phy
+region resides in the MHDP power domain, separate from the serdes power
+domain.  Because cdns-mhdp8546 keeps the PHY powered on across suspend
+and has no PM callbacks, genpd_suspend_noirq() powers off the MHDP
+domain during suspend, and on resume the supplier serdes4 runs
+tp_resume_noirq() before consumer mhdp runs genpd_resume_noirq() to
+power it back on.  tp_start_link() -> tp_dp_run() then accesses
+tp_data->base while that power domain is off, which can cause an
+external abort (SError) or hang the interconnect.
+
+[Severity: Medium]
+Should this tp_start_link() loop be inside the reconfiguration if-block
+above?
+
+When the PHY keeps its configuration across suspend (such as during
+s2idle), the reconfiguration block is skipped, yet this loop still
+runs.  Because tp_suspend_noirq() clears already_configured,
+tp_start_link() calls tp_dp_run() on active DisplayPort links and cycles
+live POWERSTATE_A0 lanes through POWERSTATE_A2 and back without consumer
+link retraining, disrupting active display output.
+
+[ ... ]
+
+> +failed:
+> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i)
+> +		tp_control_link_reset(&tp_data->links[i], true);
+> =20
+> +	tp_control_phy_reset(tp_data, true);
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Does updating rst_asserted to true in this error path desynchronize it
+from nb_phy_on and power_count?
+
+When tp_resume_noirq() fails with nb_phy_on > 0, the PM core logs the
+error and continues resuming.  Leaving phy_rst asserted with
+rst_asserted =3D=3D true while nb_phy_on stays non-zero causes later
+tp_phy_on() calls on sibling links to skip deasserting phy_rst and time
+out, and causes future suspend/resume cycles to leave powered-on links
+permanently stuck in reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D18
