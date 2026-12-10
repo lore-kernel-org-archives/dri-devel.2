@@ -2,55 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1182606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21572606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIuGWPr
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Eldd0V4f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D47010E8BE;
-	Thu, 10 Dec 2026 14:20:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7F5E110E8BE
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:20:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 14B06440AD;
- Thu, 10 Dec 2026 14:20:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBE01F00A12;
- Thu, 10 Dec 2026 14:20:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796912422;
- bh=Wuv88Ylw0s55ad/tACREJZHYLbuKDsRlU4L/bhFP46g=;
- h=Date:From:Cc:To:In-Reply-To:References:Subject;
- b=nBIuGWPrpZBRsJQGsuOXFaMzU7F2nD2PZlSen/sg4UpZ0oMVdc9mCio4dMfk/fTQW
- iqkv8IC/idjTHaY5PTAWHUm57KT3Qbqrgn0weJTixuIRklsPmPkxMjHapdIFi2IA4Z
- uzLSeLckmFrO62DzXXmHGqY9tzI2QMNkXNHpbbddyPbh2KMZjYer5I1RC5x3WjYD1N
- UI6aNYA6oRDYDJyhMC0sHMbFmWbHKlBY9+MMshHp79lViynG4Jejz9nNiTnq/XZQLn
- zDQuHija0b4YJrHn5GrtOzzTIGnvshdyrAp4+geWNfYQ+jnWS38yt845+YoLFL5O/v
- K5P/tloDXHjGQ==
-Date: Thu, 10 Dec 2026 08:20:20 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8DD55112B39;
+	Thu, 10 Dec 2026 14:20:40 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A3AA112B2B
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:20:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796912432;
+ bh=bGPP/O9eTXiqG3LxxJ1Q9Dco6Q8fNmLphaDUPsSh4N0=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=Eldd0V4fcPR53UCmLe5b/yaBreeIE8BiftHD2iJN+AQX7ASrkDAZEPP8A7MXYd7wS
+ FwV/AbHyAkTVr9eGoJm02hYi+az/m4e0V1woZTT44WCFII6Za3Ks9IKYISw1AxVWQ2
+ Hn7L86Zj+VsF+G6W1nxnwQg8aiaIwvqx5EgUlMFwYR+tRc6nMWv7UDlFhq/vG5uN/X
+ qL8+Z9GhjBXPVl6aQ7Ca9eRBhtJvXhAOQ8sxaMFoY2Uz6TOi0peaJr66Y8RRCvreGs
+ 0kpWZKEJAJwXdKotQpEF8F7NWH2PmwjpCjoP+BVuPUkMV/hAAc/R7NUKjAeKw9nvoQ
+ bBCTKwfuSQirA==
+Received: from fedora-25.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id CF26817E0564;
+ Thu, 10 Dec 2026 15:20:31 +0100 (CET)
+Date: Thu, 10 Dec 2026 15:20:24 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Christian Gmeiner <christian.gmeiner@gmail.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, Lukas
+ Zapolskas <lukas.zapolskas@arm.com>, Paul Toadere <paul.toadere@arm.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>
+Subject: Re: [PATCH v2 2/3] drm/panthor: Report the CS fatal errors through
+ GROUP_GET_STATE
+Message-ID: <20261210152024.381df1e3@fedora-25.home>
+In-Reply-To: <CAH9NwWeEACOzj8De8P3+MtT9W46QqG7aWtiBo-1S5nLftkbWTA@mail.gmail.com>
+References: <20261104-panthor-fault-info-v2-v2-0-673b31f3840c@igalia.com>
+ <20261104-panthor-fault-info-v2-v2-2-673b31f3840c@igalia.com>
+ <20261119094846.5cc0f99a@fedora1.home>
+ <CAH9NwWeEACOzj8De8P3+MtT9W46QqG7aWtiBo-1S5nLftkbWTA@mail.gmail.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- linux-kernel@vger.kernel.org, Chris Diamand <chris.diamand@arm.com>, 
- David Airlie <airlied@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
- nd@arm.com, Steven Price <steven.price@arm.com>, 
- Simona Vetter <simona@ffwll.ch>, Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Akash Goel <akash.goel@arm.com>, devicetree@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Liviu Dudau <liviu.dudau@arm.com>
-To: Karunika Choo <karunika.choo@arm.com>
-In-Reply-To: <20261209161518.3540772-2-karunika.choo@arm.com>
-References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-2-karunika.choo@arm.com>
-Message-Id: <179691238722.3053474.3872393807560705820.robh@kernel.org>
-Subject: Re: [PATCH v3 01/17] dt-bindings: gpu: panthor: Add v15
- virtualization driver schemas
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,102 +66,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 10 Dec 2026 14:09:40 +0100
+Christian Gmeiner <christian.gmeiner@gmail.com> wrote:
 
-On Wed, 09 Dec 2026 16:14:53 +0000, Karunika Choo wrote:
-> Mali 5th-Gen AM GPUs expose privileged register blocks outside the job
-> submission window. Add a system binding for AM_SYSTEM and for AM_ASSIGN
-> (on partition-capable GPUs). Add an arbitration binding that identifies
-> the PARTITION_CONTROL and RESOURCE_GROUP register ranges and interrupts
-> by hardware index.
+> > > @@ -1412,10 +1421,20 @@ cs_slot_process_fatal_event_locked(struct panthor_device *ptdev,
+> > >       info = cs_iface->output->fatal_info;
+> > >
+> > >       if (group) {
+> > > +             struct panthor_queue *queue = cs_id < group->queue_count ?
+> > > +                                           group->queues[cs_id] : NULL;
+> > > +
+> > >               drm_warn(&ptdev->base, "CS_FATAL: pid=%d, comm=%s\n",
+> > >                        group->task_info.pid, group->task_info.comm);
+> > >
+> > >               atomic_or(BIT(cs_id), &group->fatal_queues);  
+> >
+> > We also update fatal_queues in the tiler OOM path if we get passed
+> > inconsistent properties. Dunno if we should set execption=OUT_OF_MEMORY
+> > in that case. fatal_queues is also forced "all-set" if the FW becomes
+> > unresponsive in the tick update path, which could qualify as
+> > FIRMWARE_INTERNAL_ERROR. My point being that, for any bit set in
+> > fatal_queues, we should probably have a valid queue->fatal.exception
+> > value set, even if it's not necessarily the HW telling us what went
+> > wrong, so the UMD doesn't have to guess.
+> >  
 > 
-> Add a separate binding to describe GPU resource assignments.
+> Agreed. Besides the real CS_FATAL, two paths set bits:
 > 
-> - Static assignment of partition controls, slices, and access windows to
->   resource groups, as well as the AXI bus for each resource group.
-> - Initial assignment of access windows and slices to partitions.
+> - group_process_tiler_oom(), when growing the heap fails with
+>   something other than -ENOMEM. I would report
+>   DRM_PANTHOR_EXCEPTION_OOM there, as you suggest.
 > 
-> The system node references resource group configurations through
-> arm,resource-assignments, and the arbitration node references partition
-> configurations through arm,partition-assignments. Each entry pairs a
-> phandle with the global resource-group or partition-control ID.
+> - tick_ctx_init(), which flags all queues. This is not the FW hang
+>   case. It runs when the VM has an unhandled fault and no CS_FATAL
+>   was reported.
 > 
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
-> ---
-> v3:
-> - Squash the AM_SYSTEM and arbitration binding patches.
-> - Require the Zena CSS compatible followed by the generic Mali
->   compatible on system and arbitration nodes.
-> - Move resource-group and partition configurations into a separate
->   arm,mali-gen5-am-assignments binding. Each arm,resource-assignments
->   or arm,partition-assignments entry pairs a configuration phandle with
->   a global resource-group or partition-control ID, respectively.
-> - Document that a partition's slices and access windows must belong to
->   its resource group. Each nonzero partition slice mask must be
->   contiguous. A zero or omitted slice mask leaves that partition
->   inactive at boot.
-> - Document that the AM_SYSTEM and GPU nodes must describe the same DMA
->   coherency, either explicitly or through their DMA parents.
-> - Require matching reg and reg-names counts on the system node. Clarify
->   that arbitration reg-names and interrupt-names must contain the same
->   names, but may list them in different orders.
-> - Limit #address-cells and #size-cells on system and arbitration nodes
->   to one or two. Correct the GIC interrupt specifiers in the examples.
-> - Add a partitioned GPU example showing the system, arbitration and GPU
->   nodes together.
+> For the second one I would not make up an exception. Lukas proposed a
+> group state flag, so I plan to add DRM_PANTHOR_GROUP_STATE_VM_FAULT
+> and leave the exception at zero. Userspace then reads the details
+> from VM_GET_STATE.
 > 
-> v2:
-> - Add an optional AM_ASSIGN register range and require it when the
->   assignments node is present.
-> - Describe resource-group assignments for AXI buses, partition controls,
->   slices and access windows. Add a four-resource-group example.
-> - Allow gpu-arbitration children under the system node and describe
->   #address-cells, #size-cells and ranges.
-> - Drop the panthor-system node-name restriction and remove gpu-supply
->   from the system schema and example.
-> - Use named register and interrupt arrays for arbitration resources,
->   with pc0 through pc3 and rg0 through rg3 on partition-capable GPUs.
-> - Add partition child nodes for initial access-window and slice masks.
->   Add a partition-capable arbitration example.
-> - Reference arm,mali-gen5-am.yaml for GPU child nodes and move the
->   MAINTAINERS update to the GPU binding patch.
-> 
->  .../gpu/arm,mali-gen5-am-arbitration.yaml     | 167 +++++++++++++
->  .../gpu/arm,mali-gen5-am-assignments.yaml     | 152 ++++++++++++
->  .../bindings/gpu/arm,mali-gen5-am-system.yaml | 229 ++++++++++++++++++
->  3 files changed, 548 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
-> 
+> Would that work for you?
 
-My bot found errors running 'make dt_binding_check' on your patch:
-
-yamllint warnings/errors:
-./Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml:102:1: [warning] too many blank lines (2 > 1) (empty-lines)
-
-dtschema/dtc warnings/errors:
-
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261209161518.3540772-2-karunika.choo@arm.com
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
-
+Yep, that works too.
