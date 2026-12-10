@@ -2,46 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3A5606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:29:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B023B606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiYqDMne
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JjViTzk/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A5EF10E8D4;
-	Thu, 10 Dec 2026 14:29:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DDE6A10E8D4
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:29:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E11B762925;
- Thu, 10 Dec 2026 14:29:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CAA1F0092B;
- Thu, 10 Dec 2026 14:29:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796912950;
- bh=7BrB8MC0Ho0an1TMySUYOEQyleSmEKqn8dQrRPDOpkg=;
- h=Date:From:To:Cc:Subject;
- b=TiYqDMneRH9UGEOsuAcJtJDV+Q5BtFkriJtGLCBXafRGuTealK7+ZJ8mibFx5ScQD
- qCW4U6PgHgE1SIY2HEdt/CQfrgqkW8D6M41EjWQCYV6zhFzXhaBIsPRqzHgdqPkcq2
- vyuCmc26Ni+dqQgSRIJZgrhBSCzRiiz+qaJ6rPEQGeSqfCSsnQ9x3GevfuD4wGhJlU
- yLig+6jDfN4lmuJNYJBBpiCz16TpX7Rq0V+GLx+LNrr/3bojQ7857LAjYyAfmQ4ouN
- O11/bl9DmXr9+Uwl/8u8ptVlQTyjuJx2diLMz04UHpliEQbL8IvpZuL/0dN2KEk5n7
- np1fJkV2mqxsQ==
-Date: Thu, 10 Dec 2026 14:29:06 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
- DRI <dri-devel@lists.freedesktop.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Pengpeng Hou <hppiscas@163.com>,
- =?iso-8859-1?Q?Rapha=EBl?= Gallais-Pou <raphael.gallais-pou@foss.st.com>
-Subject: linux-next: manual merge of the drm-tip tree with the drm tree
-Message-ID: <axq3MliwtNjjHPNt@sirena.org.uk>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 16C6510E8DA;
+	Thu, 10 Dec 2026 14:30:56 +0000 (UTC)
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
+ [209.85.218.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 42A8D10E8DA
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:30:49 +0000 (UTC)
+Received: by mail-ej1-f70.google.com with SMTP id
+ a640c23a62f3a-c55c654be69so46205366b.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 06:30:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796913047; x=1797517847;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=viQaEtdH117iNxB21PE4ztADohkkaUqrwEV7OSHFDcA=;
+ b=JjViTzk/weLm8oiBUoFpyIWNSeV57+Ug5ayQgx4xpo7x9azLrZ94xWypeSQKgZp7j/
+ 0iD1+E+dyfUZtRvlw3Ds0J0UpJYZd0Zb+FRVE4AjbkD4E9CTxUcPda+rTYIEBR89lNeb
+ E17YEDqP1Vsdcznt8NZZbyn33SoOpqFLWj7Exk8vb1mVd0tdofPON4yH5KWGXhXHQOzl
+ uuNNMOo2fxLCt2EuRVbPXeI1rMGNQsNhapk3bKmeXXK7htSEFIIM2Rqr2+mBfuZ+1BnL
+ VK6EY/K6nSO1lzTjwlQ5JJgtiIV0mitu3WFTdq8ExdzWqDuEmbjpQGUF8TYT9ULWB9YU
+ y/iQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796913047; x=1797517847;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=viQaEtdH117iNxB21PE4ztADohkkaUqrwEV7OSHFDcA=;
+ b=kjNVtQPvLvkobW5TMDAxyjmrUjSg2EyppabnnPD3Si2cce4YzESdtpqndQiCBhGm6I
+ qHsV88CFunN8njuUuwE+E95ukFlM0Q3kGp66yMRsEH+gpYJBD6XMH/n/8puvnxBZe1ao
+ XRZJzWH6Ijrb0XB3sgTmLlMAnIzFAGwOswtVTHxuBKZDOieFAllLjmX0327jufDwviw9
+ HzFryjBpkCLfy1VTciLwfealfg+GojWdKjmtZfGxaViKZRfR+jMKiSYuP2NBDAmEU0o2
+ i9xROJuKWYuq0xZkLxEBHku8nOD7cA83xuaVMkkup2kPAvcKfYd3QHh0IIiWEbAHKELB
+ RU7A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEBUD368HftxzgUlI4SY19QA8RYnu7VYFMb2wVcV2Q2Y/sDt4Dq5dHj9isw0CborpzhQquKN5lMa3Q=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH9j6TUmYU5lJySV3s26sSR7j0UNi/R6fwOT6tbxwHjQI0AGYTs
+ LDFhmwKtJDdA16Axf6ng2mQpKFep+UuvfznU0r5Znpl908QEjPHNR3OHX+ZUpb2qP3RDgzPadiu
+ e5jRV5uDrfqzABkyBQA==
+X-Received: from edsw14.prod.google.com ([2002:aa7:da4e:0:b0:6bb:9d61:a5c4])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:7951:b0:c25:5159:6a25 with SMTP id
+ a640c23a62f3a-c55ac46586bmr206379266b.6.1796913046928; 
+ Thu, 10 Dec 2026 06:30:46 -0800 (PST)
+Date: Thu, 10 Dec 2026 14:30:36 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="YyIf7Zr0my9aeEKC"
-Content-Disposition: inline
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAIu3GmsC/x2MSQqEQAwAvyI5G+iFUfAr4kE7GQ24kXYGRfrvN
+ h6roOqGyCocoSluUP5LlG3NYMsCwtSvI6NQZnDGVdZZg8el2OviHQ4/mQm/cuKHazKBgiHvIZe
+ 7ctbvte1SegCIjEgdZQAAAA==
+X-Change-Id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp;
+ fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3100; i=aliceryhl@google.com; 
+ h=from:subject:message-id;
+ bh=SeU3lHS6Dtg5APCj//sSZBfBH+FeS1fkuEsSyI8MFIs=; 
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrGreRCma8NmxSTkF00cLTx/h32sNausw1CvwJd
+ c7O/QQfpO6JAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxq3kQAKCRAEWL7uWMY5
+ RvJrEACqo/qKXJTXQs3wz7cfOFW2tqvpdPxiJ/P8aGpnxVpO+ydVDv4vzXe4Jt8WAoEusYrmNQ3
+ bpGBY/15xVXP15WqhlpQ4uhPxFSbKo2khzHfPa1QTabHZjY5LFWT+fX/khm1W8GzEdGHoUKsCsG
+ N/Ps9QZztWiZkCG/e9RU5xZRQeSt6cq7g6azpK/ag4PdmUN4Ps9UjxBqoj136HJ6pM+q0IGCstt
+ e9sFJzoBVW9yHopKMr/0a+/4hebNrLwdKZ7wmG0YN/P2I5NbUMAVpXHV4UXb+aY9lBdgut6jrmv
+ Op/ohJaFu4HzwAT3+io4ptOpE50C/lY7qBjaxsWz7c7N55ZwI6NUpMOkB5NxLtVmJ9CIh96wqqb
+ Ns49Pqt/lxnAP/N22oA6L/Zek+c8n4j9yAY539DMVB4oJNge7pivDDVFBrQ5QtogrR1LP0ChduZ
+ FRAf6/AEl1y5sSowxWjWK6wEDuv+KUJupWY1zL+ZtIY8Y9lnv7lDKbfQB06Y7OPPds1Jjqhgtlp
+ Q/LXJRlNnUVad7yhTAzUeVUOg2PZbsviC/ewLjEUJ5oQYUAna06s5Ho7mkRPc9e3wUJ5bMhtaGN
+ PaVUQnbdjFdiDa+eQKzOFCq960lIpOiMojDMmbucvn1WyqbInHTe7nXrz9pWWba3KVsrEYu8jjp
+ MFOm5mZkkQ3Yi3w==
+X-Mailer: b4 0.14.3
+Message-ID: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+Subject: [PATCH] rust: io: register: assert RegisterArrayLoc index bound in
+ offset()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ "=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>,
+ dri-devel@lists.freedesktop.org, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ driver-core@lists.linux.dev, llvm@lists.linux.dev, 
+ Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,203 +103,92 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 32-bit ARM with Rust 1.85.0 and CLIPPY=1, building Tyr with
+CONFIG_DRM_TYR=y fails to link with an undefined reference to
+rust_build_error in AddressSpaceManager::as_start_update().
 
---YyIf7Zr0my9aeEKC
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+    ld.lld: error: undefined symbol: rust_build_error
+    >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
+    >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
 
-Hi all,
+In most other cases where bounds-checks have failed in this
+manner, it was because the index came from the caller, so if the
+function is not marked #[inline(always)] and doesn't get inlined, the
+bounds check is not optimized out. But this isn't the case for
+as_start_update(), as the relevant bounds check occurs within the
+function, rather than in the caller.
 
-Today's linux-next merge of the drm-tip tree got conflicts in:
+For some reason, marking as_start_update() with #[inline(always)] seems
+to fix it anyway, but as far as I can tell, this is a matter of ordering
+of optimization passes and seems quite fragile.
 
-  drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-  drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+However, a much more direct fix is to add the bounds information that
+the compiler needs to optimize this out as an unchecked assertion. Thus,
+add a call to assert_unchecked() to RegisterArrayLoc::offset().
 
-between commit:
+Reported-by: Miguel Ojeda <ojeda@kernel.org>
+Closes: https://lore.kernel.org/r/20261210082013.12462-1-ojeda@kernel.org
+Fixes: 20ba6a1dbcb9 ("rust: io: add `register!` macro")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+---
+ rust/kernel/io/register.rs | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-  500905638f35e ("Merge tag 'drm-rust-next-2026-12-08' of https://gitlab.fr=
-eedesktop.org/drm/rust/kernel into drm-next")
+diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
+index 08129e20698d..ec76a0fc69bf 100644
+--- a/rust/kernel/io/register.rs
++++ b/rust/kernel/io/register.rs
+@@ -172,6 +172,10 @@ pub trait RegisterArray: Sized {
+ }
+ 
+ /// Location of an array register.
++///
++/// # Invariants
++///
++/// `self.0 < T::SIZE`.
+ pub struct RegisterArrayLoc<T: RegisterArray>(usize, PhantomData<T>);
+ 
+ impl<T: RegisterArray> RegisterArrayLoc<T> {
+@@ -180,6 +184,7 @@ impl<T: RegisterArray> RegisterArrayLoc<T> {
+     pub fn new(idx: usize) -> Self {
+         build_assert!(idx < T::SIZE);
+ 
++        // INVARIANT: `idx < T::SIZE` is checked by `build_assert!` above.
+         Self(idx, PhantomData)
+     }
+ 
+@@ -187,6 +192,7 @@ pub fn new(idx: usize) -> Self {
+     #[inline(always)]
+     pub fn try_new(idx: usize) -> Option<Self> {
+         if idx < T::SIZE {
++            // INVARIANT: `idx < T::SIZE` was just checked above.
+             Some(Self(idx, PhantomData))
+         } else {
+             None
+@@ -209,6 +215,9 @@ impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
+ {
+     #[inline(always)]
+     fn offset(self) -> usize {
++        // SAFETY: By the type invariants, `self.0 < T::SIZE`.
++        unsafe { core::hint::assert_unchecked(self.0 < T::SIZE) };
++
+         T::OFFSET + self.0 * T::STRIDE
+     }
+ }
 
-=66rom the drm tree and commit:
+---
+base-commit: 34a06dc40a08a7e85cb1a4cb4325f197a43bc035
+change-id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
 
-  35501a67cc239 ("drm/stm: select REGMAP_MMIO")
+Best regards,
+-- 
+Alice Ryhl <aliceryhl@google.com>
 
-=66rom the drm-tip tree.  This went wose than I'd hoped, I think I might
-merge drm-tip before drm tomorrow, that seems more likely to DTRT.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-index bce1ff1d00a47,1410476da4b77..0000000000000
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-@@@ -119,20 -119,79 +119,20 @@@ int get_brightness_range(const struct a
-  }
-  EXPORT_IF_KUNIT(get_brightness_range);
- =20
- -/* Rescale userspace [0..max] to the firmware curve's [0..255]. */
- -static inline u32 scale_input_to_fw(int max, u64 input)
- -{
- -	return DIV_ROUND_CLOSEST_ULL(input * AMDGPU_MAX_BL_LEVEL, max);
- -}
- -
- -/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [0..max] */
- -static inline u32 scale_fw_to_input(int max, u64 input)
- -{
- -	return DIV_ROUND_CLOSEST_ULL(input * max, AMDGPU_MAX_BL_LEVEL);
- -}
- -
- -static u32 backlight_signal_to_luminance(const struct amdgpu_dm_backlight=
-_caps *caps,
- -					 u32 signal)
- -{
- -	u32 lower_signal, upper_signal;
- -	u32 lower_lum, upper_lum;
- -	int i;
- -
- -	if (!caps->data_points)
- -		return DIV_ROUND_CLOSEST(signal * 100, AMDGPU_MAX_BL_LEVEL);
- -
- -	if (signal < caps->luminance_data[0].input_signal) {
- -		lower_signal =3D 0;
- -		lower_lum =3D 0;
- -		upper_signal =3D caps->luminance_data[0].input_signal;
- -		upper_lum =3D caps->luminance_data[0].luminance;
- -	} else if (signal >=3D
- -		   caps->luminance_data[caps->data_points - 1].input_signal) {
- -		lower_signal =3D caps->luminance_data[caps->data_points - 1].input_sign=
-al;
- -		lower_lum =3D caps->luminance_data[caps->data_points - 1].luminance;
- -		upper_signal =3D caps->max_input_signal;
- -		upper_lum =3D 100;
- -	} else {
- -		for (i =3D 1;
- -		     i < caps->data_points &&
- -		     signal > caps->luminance_data[i].input_signal;
- -		     i++)
- -			;
- -
- -		lower_signal =3D caps->luminance_data[i - 1].input_signal;
- -		upper_signal =3D caps->luminance_data[i].input_signal;
- -		lower_lum =3D caps->luminance_data[i - 1].luminance;
- -		upper_lum =3D caps->luminance_data[i].luminance;
- -	}
- -
- -	if (upper_signal =3D=3D lower_signal)
- -		return upper_lum;
- -
- -	return lower_lum + DIV_ROUND_CLOSEST((upper_lum - lower_lum) *
- -					     (signal - lower_signal),
- -					     upper_signal - lower_signal);
- -}
- -
- +/*
- + * The power module maps the percentage to nits or, through its LUT built=
- from
- + * the ATIF curve, to PWM, so pass userspace's [0..max] through linearly.
- + */
-  STATIC_IFN_KUNIT
-  u32 convert_brightness_to_millipercent(const struct amdgpu_dm_backlight_c=
-aps *caps,
-  				       u32 user_brightness)
-  {
-  	unsigned int min, max;
- -	u32 signal, luminance;
- =20
-  	if (!get_brightness_range(caps, &min, &max))
- -		return DIV_ROUND_CLOSEST_ULL((u64)user_brightness * 100000,
- -					     MAX_BACKLIGHT_LEVEL);
- +		max =3D MAX_BACKLIGHT_LEVEL;
- =20
- -	user_brightness =3D clamp(user_brightness, min, max);
- -	if (amdgpu_dc_debug_mask & DC_DISABLE_CUSTOM_BRIGHTNESS_CURVE)
- -		return DIV_ROUND_CLOSEST_ULL((u64)user_brightness * 100000, max);
- -
- -	signal =3D scale_input_to_fw(max, user_brightness);
- -	luminance =3D backlight_signal_to_luminance(caps, signal);
- -
- -	return min_t(u32, luminance * 1000, 100000);
- +	return DIV_ROUND_CLOSEST_ULL((u64)min(user_brightness, max) * 100000, ma=
-x);
-  }
-  EXPORT_IF_KUNIT(convert_brightness_to_millipercent);
- =20
-diff --combined drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backl=
-ight_test.c
-index dcbfbca607f1f,1feb82d85722c..0000000000000
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-@@@ -1335,29 -1335,6 +1335,29 @@@ static void dm_test_brightness_to_milli
-  	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(NULL, 32768), 5=
-0001U);
-  }
- =20
- +/**
- + * dm_test_brightness_to_millipercent_aux - Test AUX brightness to millip=
-ercent
- + * @test: The KUnit test context
- + *
- + * Over AUX the user level runs over 0..1000 * aux_max_input_signal and m=
-aps
- + * linearly to 0..100%, with no curve even when ATIF gives one
- + */
- +static void dm_test_brightness_to_millipercent_aux(struct kunit *test)
- +{
- +	struct amdgpu_dm_backlight_caps caps =3D {};
- +
- +	caps.aux_support =3D true;
- +	caps.aux_min_input_signal =3D 1;
- +	caps.aux_max_input_signal =3D 512;
- +	caps.data_points =3D 1;
- +	caps.luminance_data[0].input_signal =3D 128;
- +	caps.luminance_data[0].luminance =3D 10;
- +
- +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 0), 0U);
- +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 256000),=
- 50000U);
- +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 512000),=
- 100000U);
- +}
- +
-  /**
-   * dm_test_millipercent_to_user_pwm - Test PWM millipercent back to brigh=
-tness
-   * @test: The KUnit test context
-@@@ -1962,7 -1939,6 +1962,7 @@@ static struct kunit_case dm_backlight_t
-  	KUNIT_CASE(dm_test_brightness_to_user_midpoint_pwm),
-  	/* convert_brightness_to_millipercent / convert_millipercent_to_user */
-  	KUNIT_CASE(dm_test_brightness_to_millipercent_pwm),
- +	KUNIT_CASE(dm_test_brightness_to_millipercent_aux),
-  	KUNIT_CASE(dm_test_millipercent_to_user_pwm),
-  	KUNIT_CASE(dm_test_brightness_to_user_above_max),
-  	KUNIT_CASE(dm_test_brightness_range_zero_signals),
-
---YyIf7Zr0my9aeEKC
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsatzEACgkQJNaLcl1U
-h9Bl2Qf/dhquskMSTEIKrwpTLZ1msHoKSRNrmw0bBlL77YYTgLAqIk/oWPkq71Qv
-1dHwu94li6pK9saXO2+ysyDq+qEZ7m66DWZZD2zvKYqYeYDcNpUWrTocbSRpnAe7
-QOq62jguFB436j32OX0f6tsjKfOcwEDp8v9BvkuHNjc/q21xi2AHEYt3czTF1atG
-2gH6/gUTQYe54SBDqEGLHOJUGDnmEpOmF8oZZaEkC/AAlAOUrxcLiNjDn7UZ1NXE
-sGs1bCYeEk7NLEIyPg19CNDl0mtgi8ZO3J3m9YO3/PnwHglfypLp7McY17lTrmq/
-NyHPXXR6+NRy6OjNSliylrKbVDvwtQ==
-=9KRQ
------END PGP SIGNATURE-----
-
---YyIf7Zr0my9aeEKC--
