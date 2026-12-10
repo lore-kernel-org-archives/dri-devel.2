@@ -2,71 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACDE606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C9C606A681
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Jq8T4zzP
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c5dQEnxv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBA2610E090;
-	Thu, 10 Dec 2026 16:52:31 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6572410E8DE
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 16:52:25 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id B7D2E1A1A1D;
- Thu, 10 Dec 2026 16:52:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 7402A60887;
- Thu, 10 Dec 2026 16:52:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id CBD6611ED12B8; Thu, 10 Dec 2026 17:52:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796921536; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=wk1ZMaf3CaFytzkamOFa9qYC+i1DuccMRkwEqD6LDE0=;
- b=Jq8T4zzPcJywWMDhGRXfy9to6bpQs2Qkvg0Znj38V0m5vfzfUXUKOtSUHjZxbElyOVfMww
- 2jkgODO1a+RA7kRwMgxTRvVkTLtq6tHmWdbLnEN70g6EsKvl1FO8r5IQx5i9JhNxMtudJ/
- FeAAiPkV0v6xvnM0XQbE106APSFsphB534rzwPnSmlNooazlRJxaIJLgxZo+VAhEHPZl4q
- 9Q3uTac20jcHKdnAucT+Et8xJM86UkEevuGvwmmQoFJ/pE5NvAG8TX/Bq3XlDq2vCDUkcE
- EcOvlrxaSmvDea1rdVteOa5HYqGmMYEbjd+M1VXGu8oDe8OGgnMM5qy0GrHnAw==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset
- handles only on success
-Date: Thu, 10 Dec 2026 17:52:07 +0100
-Message-ID: <mHH3d8w6RLqjinVSps0NNg@bootlin.com>
-In-Reply-To: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
- <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 816A410E8DE;
+	Thu, 10 Dec 2026 16:52:47 +0000 (UTC)
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A4B310E8DE
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 16:52:41 +0000 (UTC)
+Received: by mail-dl1-f52.google.com with SMTP id
+ a92af1059eb24-1b5adf7eacdso144931c88.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 08:52:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796921561; x=1797526361; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=nnZVKAM9L1Gx2JU63hFzM09NnuJdOHhctBepu0M9M7I=;
+ b=c5dQEnxvPsrXCIle1pW7YYMM0m/XPkfhRpUpyksKWl4le097Ez0h5IlZL3/sqqlGDx
+ tykEm3oU6DP9l+gZsgNg34Jljdqa5O4BrBH6R+fmtD5on9KhZQEeB32jc6KhG812K1dy
+ cWUoxM9yHP2nBvCYbjfgcpXca/cetQphDah40CzytfP4h5WQbA0gF11AlJS/yI64ZlMz
+ 0H9ot+ZIqxHZh/z6JDy/AqXw7A+wDa26aFKm/7yd6TR2sxfxbW+LLKNLyOpZznb+Zas1
+ 7zEXf/ayxO0SpaqyXfVvY5kCgpKj44dPhMn5Nhwlx2KqhTj9Ki5omC4PUWj2/MCCVher
+ rLyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796921561; x=1797526361;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=nnZVKAM9L1Gx2JU63hFzM09NnuJdOHhctBepu0M9M7I=;
+ b=2a4iDAWcFo5TOZ/nr0VhJxiA3iOVsSRkMhyqz325txSFfq5xzScny/pShFeUMliP7r
+ 1sBHZNatXpnyt4jzzEAH0m50t6KGpfNwmoQd13J5uC98S/ccy9/7LRg+hJNh6QIeqlEH
+ hcmdv0AhdanL2NYcXaeTjQ7vKlkkYv158JljOx0jF6prIr2Z+R5gzTpqQbUjMrCFdd2Y
+ hUX6p7demPixmymR+wjdcPUepkREhxZQxtHFUgwXGRnGRvZjnlp4UElmtE7aBSt7IQAM
+ l8rdIfAhegoklpi+3Nj2+/ULogmocczEqnBavb7o8ZiY39ouTnZ3ExjAsk7oXqHjYlcP
+ Xhew==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGYUzT2HUqEeeyDxoC4opobk2VmfiSDr4dh29qbT2x+B6i/+HXAyhW8z/0HT3VXHLTXuAjLxSGtQIA=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8Dv2kZd87ovpEMSANLhEFVt1Im121CFQVhTq4wlDn6U98v1YFx
+ ZtVb+6cjUjvXb8vXFB09VRKrey6kVfSgnnEAGJ1arlT+B+tk/kqDyDwfFBceec3wbo4=
+X-Gm-Gg: AZFdTZe7Ai+UELC/vbNyrnYL12PqoW7/TI3NBV1dPJmEdRKcXH47yRpDQQ8djY32xGB
+ ItBHJtDqwV//NOPbSaP+/fXnbpCNR3aN7eGKDFPYAKjWEViB6slyFkgbvVzx/3cqjAdJBUHJ64e
+ 1deRSUJ0RE2yYJYGR3a7adx+XUDplswOEV6PhEAJauTZ+S1IQ3OoCuvxZI/+fJYvD/Ns9Ysr3Ib
+ qEzAAMZ0X9ptj+s5N1txPKO9FxT19oTE0O+devL1UQozcity2BNwNP6gmW58Wu0lo+a6ryjLA2Q
+ O+zNPoaA/5q//HhpSzDHxNy4JyZxE7aHiLHbWOVTBrQc04g8mn0CHeLDjLPUbozWJWoKP+Qsms8
+ YEQV+glahkWGoVA/134SJwsKQThjEuj9znkyZ8n2CdfzHlOub7OTanE4PpzsR1FPWRcNEXQbsfo
+ nWiXPxY7+nBE3YWvJGZoxpYK/BmIUStUm4VtTrhfQBAdqO8sSaeq171lh6sTNKCdI/YiPwqIogD
+ KV+KJdQrszkRLusOadfVK3rBjJIPEkqAeHCaT3+rc5SNuaGAbKFpTJMLuWr3ZTEQqW+oznEp28e
+ ZsPm1laLgXeBTeehUUG4Tc+W5R2ck54zux7lW6GRcgEERA9C/aGK
+X-Received: by 2002:a05:7022:ec86:b0:1b4:e533:ff50 with SMTP id
+ a92af1059eb24-1b614e02728mr187719c88.40.1796921560337; 
+ Thu, 10 Dec 2026 08:52:40 -0800 (PST)
+Received: from nagraj.tail8a2ac.ts.net
+ ([2401:4900:894c:e10f:3b44:3f7a:4fad:eddf])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b614b11af1sm627888c88.1.2026.12.10.08.52.36
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 08:52:39 -0800 (PST)
+From: Sumit Semwal <sumit.semwal@linaro.org>
+To: christian.koenig@amd.com
+Cc: phasta@kernel.org, akpm@linux-foundation.org, kuba@kernel.org,
+ sumits@kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Sumit Semwal <sumit.semwal@linaro.org>
+Subject: [PATCH 0/2] Update Sumit Semwal's email address
+Date: Thu, 10 Dec 2026 22:22:25 +0530
+Message-ID: <20261210165228.111290-1-sumit.semwal@linaro.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,80 +84,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 5:39=E2=80=AFPM, Philipp Zabel wrote:
-> On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
-> > On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
-> > > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
-> > > > Retrieve clock and reset handles into local variables in tp_of_get_=
-clk()
-> > > > and tp_of_get_reset(), and store them in tp_data only after a succe=
-ssful
-> > > > lookup. A failed lookup then leaves the corresponding zero-initiali=
-zed
-> > > > field NULL instead of storing an error pointer, simplifying subsequ=
-ent
-> > > > error handling.
-> > > >=20
-> > > > No functional change intended.
-> > > >=20
-> > > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > > > ---
-> > > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++--=
-=2D-----------
-> > > >  1 file changed, 23 insertions(+), 19 deletions(-)
-> > > >=20
-> > > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/ph=
-y/cadence/phy-cadence-torrent.c
-> > > > index 05ebed86c5db..62fc47e15de7 100644
-> > > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *=
-tp_data)
-> > > >  static int tp_of_get_reset(struct tp_data *tp_data)
-> > > >  {
-> > > >  	struct device *dev =3D tp_data->dev;
-> > > > +	struct reset_control *rst;
-> > > > =20
-> > > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(de=
-v, 0);
-> > > > -	if (IS_ERR(tp_data->phy_rst)) {
-> > > > -		dev_err(dev, "%s: failed to get reset\n",
-> > > > -			dev->of_node->full_name);
-> > > > -		return PTR_ERR(tp_data->phy_rst);
-> > > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
-> > >=20
-> > > Is there a reason this reset control is not requested by its name
-> > > "torrent_reset"?
-> >=20
-> > Hello, yes, it is simply for compatibility reasons. In most device
-> > trees, the reset has no name since it is the only reset. Only the device
-> > trees with "torrent_reset" and "torrent_apb" resets have names specifie=
-d.
->=20
-> Makes sense, thanks. Could you replace this with:
->=20
-> 	rst =3D devm_reset_control_get_exclusive(dev, NULL);
->=20
-> ? It maps to the same call:
->=20
-> 	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
->=20
-> I'd like to remove the _by_index() API once all users are moved away
-> from it.
+I am moving into a new role outside Linaro, so my Linaro email ID
+will stop working soon.
 
-Yes, no problem, already done in my working tree.
+Update .mailmap and MAINTAINERS to point to my @kernel.org address.
+While at it, remove myself from the couple of areas that are not of
+my interest anymore.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+I think we can take these via the drm-misc tree.
 
+Sumit Semwal (2):
+  mailmap: Update Sumit Semwal's email address
+  MAINTAINERS: Update Sumit Semwal's email address and cleanup
 
+ .mailmap    | 3 ++-
+ MAINTAINERS | 8 +++-----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+-- 
+2.53.0
 
