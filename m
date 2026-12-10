@@ -2,125 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A99606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 09:58:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FBB60A2626
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=GTcY6mFJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMv49OSY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5F17710E833;
-	Thu, 10 Dec 2026 09:58:35 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11020139.outbound.protection.outlook.com [52.101.46.139])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A68C2112225;
- Thu, 10 Dec 2026 09:58:29 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RZgEF6gxBPEIv6rUG8SVF536LGBH8C8HkMYcr6XgcnORcl5lTq7hhJR0Djz+TwLN6leChKLlZGEvLt/maHVNs7EEl5b6Zi4OxMWk18dKV2GDurBjMILKEZFrqDwFKJnG1N/NMASowvH5mKF5YyPMA5UccmGYirEYDjNGgQr+sykrXfRuoErGWMMM9VjwVEyDV/g/K0az3QegcQlNtdG30P5dfRolenmyKsHNhaemdc6v0wsnnEBp47g+kMNOmZkpf/ORnIlPUSv/irLZPBWFRlhDBAOEdiqnhsnZLDpMSlq1fxNyko6VBnmA5s5aTQuB4410f8NNmt1R1S/2qp1xvg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HRX1lLXYR+/uJI1vhfpxUuaAsJnbJ0bvLExvzULvYhc=;
- b=eedmMpbMe/gsrPUVHfWq/l6XvzB7vonlgunHm1yFlJJ9DDSXQOQa240rElMOj11Y1TG3MnTxEeXh/qcZXZE4RbexiIN/T9IlSoWO6M1E3M/MXlhhNPA4PgGnZcuUbnEfpg+8n/P0B3htusGoYtRDhG9QMVJXwIEakY7A0Ws4BDAKaAAI3xU0Py/3dtIkEe3zs8147+gO9KbJm6KLnOmaL2p/FIQAg1/urhVyov63JTywyBR0g5+K4wV3AnTZEtnH0Ww6OoK4bmJuRfzl9FBCnMapvjWocPWu94XPs+OmB74Tm3+W3DDq6Trni23FQyv/T8qBVGHIWNT1+11qrAk2wA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.etsu.edu; dmarc=pass action=none
- header.from=mail.etsu.edu; dkim=pass header.d=mail.etsu.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.etsu.edu;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HRX1lLXYR+/uJI1vhfpxUuaAsJnbJ0bvLExvzULvYhc=;
- b=GTcY6mFJiMZKS+pwyJzMHPxOtbCNhEOJvHi80qYmD14x9DQ9CFQZtuV787NFoWaboIXyMhDpr6gpQNq+2ftZsbO/8228I7lGKUaOWK3o8k9AFj2kuruDinKG798TJx2+okckWAvFa32YCKvcTRlrWxVYK6X9g6dOqaNIsfhvoyxySiFZiz/QSN5or2REMiB360pbePP+T//CDlg+1XeEGsLBMI5S1pMka1g9MoysLjKIdUKpNdfu1U150x3b41VdIhYhOw1uNhXz0YsDXyVTpb7Cs0jvUnKvpL+uUsQ/KbDuuzoCx9aMSbfWwrQG9AV+RmfMKpyzkN2fgT6OQGSH7A==
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:24f::13)
- by MN0P222MB0648.NAMP222.PROD.OUTLOOK.COM (2603:10b6:208:382::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 09:58:26 +0000
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab]) by EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 09:58:26 +0000
-From: "Horne, Joshua David" <HORNEJD@mail.etsu.edu>
-To: =?iso-8859-1?Q?Timur_Krist=F3f?= <timur.kristof@gmail.com>, Alex Deucher
- <alexander.deucher@amd.com>, Kenneth Feng <kenneth.feng@amd.com>
-CC: =?iso-8859-1?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lijo Lazar
- <lijo.lazar@amd.com>, "amd-gfx@lists.freedesktop.org"
- <amd-gfx@lists.freedesktop.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 1/4] drm/amd/pm: move smu8_populate_umdpstate_clocks()
- up
-Thread-Topic: [PATCH v3 1/4] drm/amd/pm: move smu8_populate_umdpstate_clocks()
- up
-Thread-Index: AQHdiI0Ap5SKMo7Z0ky7Tk49W/fLLA==
-Date: Thu, 10 Dec 2026 09:58:26 +0000
-Message-ID: <EA2P222MB066451190E21F94C2F79C6CDE0542@EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM>
-References: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
- <20261205-smu8-overdrive-v3-1-46890aa116e7@etsu.edu>
- <22362c7f8f4f62cd927765756d1c7ddb70867648.camel@gmail.com>
-In-Reply-To: <22362c7f8f4f62cd927765756d1c7ddb70867648.camel@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.etsu.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: EA2P222MB0664:EE_|MN0P222MB0648:EE_
-x-ms-office365-filtering-correlation-id: 9f5a9896-b30b-40ac-2fe0-08df56a422cf
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|7416014|23010399003|1800799024|786006|366016|11063799006|4143699003|18002099003|22082099003|38070700021|56012099006|10067099003;
-x-microsoft-antispam-message-info: Ev71pp6VF4V950vIeXwrjiArqtitVhlnfNZDNlXL93hIhCyfTf+UxaYaR5MkwAmRXWHh7YDE3SobTbyYQkfTwvcLAD44nwoEg5KPnOVj3bJM9j3InVTTxsf3oYumo1tB0bko3a0EPpgtGVKeA42zg59UKOXNdfRaGfvm51950rdhcBhGLd7M9SLSVDgbu+qta5tvhZ66i6TzE+TASuJgK7gplRoYvclKqV6+YAILlovinrayWCUWiUXJQeh/EwdD9tC3tPfsiTt0J9XBnybrCJYCUONh0M+lg2MW2CMS0RJbipsRX+v+lg+0Sg/mpAl8Sf/SR8FhbHRckxj2UGcf4o4mdwDm5OvHfB0E2OYXVvOqeS/6J0oKTMoTLHl9GtLMwAvXIN7quFy/4LzmV8urARvn7o1FFJdHizLEDTfqm+lScOaKsEK24kIh3YoowSgGAVqOhTy+ZRGa1QGDvrpcCLJYP+XyrxCVLMp3uLiR0ZOkpEgklFMP7MK4kJDAxFFgLFmoLCD1TXqAI5wZzXlMA4H2+YADu1JGZR3yuHth2LpjDD7L2F7bNg5tB83VtfcA/zYxnyKGq8itxN0o/786q7l3HHJl0y9L4RVWVrGy9rG9bIFt22MEb3Qc5uQxRr7eetVn/8NnYOJbg5oxY7oF+ky6ehbzLwgP0FLNZkSmMg40+CTf5smEqiHnaTuOTSQPeFaNCVn7lBHyoYxAlu0YzhZSQXUjbDHGif4kSYs3AC8=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(786006)(366016)(11063799006)(4143699003)(18002099003)(22082099003)(38070700021)(56012099006)(10067099003);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?BcuTnh5dS4qkhLKTT+tS+e6+V2kvP3fmyZ7OMpDBI0ClffxlvJzY7y9FsZ?=
- =?iso-8859-1?Q?tZDDQqPt5LEvycizt70Hdy1+O9GJu7kMHOcUFb1EOuO/6Wx2HDW+/9z486?=
- =?iso-8859-1?Q?OHi/1JLOU1ixDVGzTXQ2TRqWV9mGtNZ6X3Dhn/xp6ukKNZA1IHS/a1TRGW?=
- =?iso-8859-1?Q?t23p3dPFwqB5GGhz13HTL96RLxQ0FoYW4UwzrNJpcxOxWZQsyT+VCQxqbt?=
- =?iso-8859-1?Q?3s658wLh9gGjRm6MPnisUFU44YblYeWfFUNeWfMf9XMsDOrvtmvgOWn34J?=
- =?iso-8859-1?Q?TwDJCIvWIs9KnsejnHCzk1YoWrPOs4SghTzUCT105vo1JrirVPIXz9nEMF?=
- =?iso-8859-1?Q?M3DDmD01HplzovDTzNUeCANaB+7HZUoo3QdldSPPPAoz3RF/5XDd1RFoHW?=
- =?iso-8859-1?Q?wa6iSC3aq6tjAruziE4peIzEYfPhwxmd5wC4kRjuLG4uk3uZjB1Yzh1GqK?=
- =?iso-8859-1?Q?Mmtz0Yhu44Xii49AdkJJbiCoGX/EGFhFKHlgYvsDI/m9fVltBlN81L+ywN?=
- =?iso-8859-1?Q?uWJuMWHR718WJUr6yxz3LVZ8uiZ+Xz8/7k4qkyoKxNfdvNwXMHe4Crt/fm?=
- =?iso-8859-1?Q?hXQQDQhpC+yCXVlwj3djbHZhadwg6wIjmN8mT9OizQZttwNPqfA+gw6/a8?=
- =?iso-8859-1?Q?r3xVR2afCi9Ekg0xxo4tjaE9wEPNpD0R9TryczABIQWfqXKO34SXSLupBk?=
- =?iso-8859-1?Q?RnQMXkm3DMG7oFZxGGYruPgcKmciZJS5eSrBhWfpxRESmvygehudofD/ig?=
- =?iso-8859-1?Q?5fKM67lRg0TeNETZlTM4hnAW/qZ967oVSqw7SgLt9JyWYaqTHDLuFEJd66?=
- =?iso-8859-1?Q?9Q7Nn78zPD+BxQSIvvKIL/TuL/UxYJBgODgmAuFCtDYYS99B5y/KfvDk5D?=
- =?iso-8859-1?Q?Fx3/GIMQtQXBUw3OFEQkxuBr8w+oTs+5BJVQFF3dWXwyBaIsgeNM9yZFYK?=
- =?iso-8859-1?Q?t5F9j6Z6gwgzJYvVdRukY603jLNolrDokq6z5yl6kwLWcG2kotHJVlIviG?=
- =?iso-8859-1?Q?CdWqdBwl+En8b3ATqOI8JSJDB6dMRu80ndtme/8rMQishKDD+5X0waAc2/?=
- =?iso-8859-1?Q?k5IAvIVGk5oJ1tbmU0ACt9Avy7xCsoJfeE6KjK4NTNq3GN43qkUikeHn2Y?=
- =?iso-8859-1?Q?5eVBcvqBXdvEiDs8FCjSWh68engR2zVG0p5uT3q79QT3rvx/O95ubc3CTB?=
- =?iso-8859-1?Q?XSOgOdpKlInDki/Mpc06yiQoDPPPp4lf73LhRs0CUkMNd+vrUNx5rY5HyH?=
- =?iso-8859-1?Q?l2vJymW4EeHypwiVaFd5HAcflmi7UHTVq0PYBw4TnITNTjKreqfpKoSzzH?=
- =?iso-8859-1?Q?eAK1tCoJf7JZ5pUDqthszbkRs9GplfyIzTv+4hV/ZGfbazsBDP930ByuHh?=
- =?iso-8859-1?Q?yDtf2v1aEG+aCnZShDS+363MAd+5LtH5jfYQaEV8j9TddYt+ufLFL2+ji6?=
- =?iso-8859-1?Q?+ZYz5Yluf0OZ8nXaAWwOfVrO2W/b7IR5Icd5FicjznEIZ/WLH0V/GIyLf/?=
- =?iso-8859-1?Q?udNhz4wDkZKvaXZDKdI8t+54MjbiWIgDNcjTD2p8HWIK2pWHMmOWokOHbc?=
- =?iso-8859-1?Q?UW7LyHn2XzijYGH6cjXtsYuRpH4Jxy7ul8T2/CXqywU79fKEdHcPlWGLwa?=
- =?iso-8859-1?Q?zBOXqHe43pjjINS+DvU9fck/B6tdzVhC//10dq4RIjk/oluXrs311aytio?=
- =?iso-8859-1?Q?vJ7nIRh9D4W6cV0VsWI5lOc3uWYozntL4z4pUu8y0bH3toXWg8qVznr22S?=
- =?iso-8859-1?Q?q+HJgby9TgY3bhyHgoTfsWvOFW6K3VvjIsNyASCtBuSLZj?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30D6D10E29B;
+	Thu, 10 Dec 2026 10:02:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B671F10E20A;
+ Thu, 10 Dec 2026 10:02:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B5460625BC;
+ Thu, 10 Dec 2026 10:02:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796896969;
+ b=HG0njFB4++2ExwXowI24Fipa0i/2kll5t6nWu1UWaIGK8qbnhNGAqu9OvLlQs39jTj2z
+ yl+JUkGpvgMFcFjf4cBqSp6Rfe+5CLVc1mTwMj+611sa7q+hCxlzQN6Oodr8NrlCQHLU7
+ W1AotENZ6+UH0TI/ef33qBGEhwZZ7AQiISHnnsG68evJaOdQs5dPuMsaR+JER5mAnj5Zb
+ bclP+GU+ycgTQhAhBfQwEDgVp8ijWbSScItR5I02yRxk8UOoIov3GHiDc52Qp+lGYk2wA
+ ggv8Gi+BfVWenrBeanoNLFTUVuPffxnxmixSu0rzhzTL2y0ppZyO8C2I0NAvjEY7ktA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796896969;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:In-Reply-To:
+ References:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=Z/E8eBy00ozoBTl1x+O9nG63z2U/ucHleaGbGcg/0ZY=;
+ b=MWIPRIfKikh8SLh2BeRoYT/SVpuaX7p+1031uQ/VmVf/bH5Gngep14MUifKE+2wFWnnS
+ gDcYqXzuFB9rLL16ERNDHopPQ/Ml2G2sH7BraLv8DX3ONxUxjtmOcp/30bN/HBNdj1+34
+ baVwW9mJA5eJBkoAL3WZKMOnmEvYDZ1QTALfyncyTmkYIIdzOA169O1CtteRvokiPcCQU
+ g/qMQRVeyRsaSKxt/94dmiZaKYmsQIU7sPtEnFmkGLCVAlmRI9QMOf53UqRFEsGpcG3Vi
+ CtRGLxuWvnOiNKIAPoqDXCjL0h70lzikveY89Czp6BCjgGbML7BxpSh3cIEusV+9/ZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id A26251F00A06;
+ Thu, 10 Dec 2026 10:02:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796896969;
+ bh=Z/E8eBy00ozoBTl1x+O9nG63z2U/ucHleaGbGcg/0ZY=;
+ h=From:Date:Subject:To:Cc:In-Reply-To:References:Reply-To;
+ b=QMv49OSYSMh0FNWtrjLBXrc8/iflta0wUdqlN+3bG4KknvjUnaL6nWR2MPs/NPFLt
+ 1xBcYokxNXZKZNoWDWUxORzyuec14xu83U/oDckIyrraOSPdbq1fGCyHlV/W+T7n/+
+ OggMZX8WWtzS+zL44cPCJyrdu/IkHJoB0rSVaSUWQ2EZctczv8FHMRrIP8e7p7Njhz
+ sOBg0wDjbt2N++V6He0x/rwM6AY9+V7xk23Xesi4gbCoZQsC5xctpE8sOdBbvJswWC
+ 4SCKRjdalEDbcKr2d29LosGTypTr5eexWtTHBpiFbPYi8lqnsJfeuNlfivGtYJ023m
+ tGsH7tgJMgGOA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id F2B7B51EDB;
+ Thu, 10 Dec 2026 10:02:47 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Date: Thu, 10 Dec 2026 05:02:47 -0500
+Subject: [PATCH v2] drm/amd/pm: keep smu8 sclk level lookups within the table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: mail.etsu.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9f5a9896-b30b-40ac-2fe0-08df56a422cf
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:58:26.7824 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 962441d5-5055-4349-bad3-baec43c3d741
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: a2jgfjZJT2RnK1Kftq4G6LaFu9iVYKBkCmTF+RPT0z9AveCfQjfDU+62Nx5f5GjWhEq6hjvzzBajxuawX1zszA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0P222MB0648
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBCFr0Jm7Zi2/AiuvIdhoWUqFaSkQ4mGc
+ HcLHsDl9/Le+xZg8pYYzskCnmbL1g0R1CEB3d6GB6FtIoMSqpBK5MivUCLrvsPeuS6MaOwbTZo
+ boaqsKk8EcTp6ivF+e61/zOH+JD1tX1ujtTw5/9m9s9x6fxSzRIkki6jSlKWZvtDE4UhNgHpd1
+ y+H8I9kyQAAAA==
+X-Change-ID: 20261205-smu8-sclk-lookup-fix-f35f0294987e
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+In-Reply-To: <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
+References: <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796896967; l=2590;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=OfqXx2vAjBapF8+1aP1skUfaUMXzDhH5ZG6E+CFbmN0=;
+ b=8611WZjRtFnDBZJTwd6UwzjxFhYNHG/e9Sb/r8DgBFCXwNgRoC7hXdrOxoIhOqRcHR40H1Dr3
+ UIgBAJzaHI2DJGymArQQGzW6nXxZkqs6N8fe3A70XdfGv4BpJQ5Zmfl
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -131,17 +100,77 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hornejd@etsu.edu
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> I would prefer to just add a forward declaration in the patch that will=
-=0A=
-> use this function, in order to avoid the extra churn.=0A=
-=0A=
-OK, I will drop this patch and add the forward declaration in the patch=0A=
-that calls it in v4.=
+From: Joshua Horne <hornejd@etsu.edu>
+
+smu8_get_sclk_level() returns the table size for a minimum clock above
+the highest level and -1 for a maximum clock below the lowest level,
+and the callers send that to the SMU as the level index.
+
+This happens each time DPM is started, at every driver load and resume:
+smu8_program_bootup_state() looks up the boot engine clock from the
+IntegratedSystemInfo table, which can be below the lowest graphics
+level (200 MHz vs. 300 MHz on an A10-8700P), so
+PPSMC_MSG_SetSclkSoftMax is sent with 0xffffffff. Applying the
+performance level sends a valid limit right after, which hides it.
+
+Select the nearest level instead.
+
+Fixes: bdecc20a986b ("drm/amd/powerplay: add Carrizo dpm support")
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
+---
+v1 was patch 1/5 of the smu8 overdrive series [1] and was then sent on
+its own.
+
+v1 was tested as part of that series on an A10-8700P (ASUS X555DA),
+and v2 with v4 of the series. On that machine, after a resume, 6.18
+sends SetSclkSoftMax with level 0xffffffff for the 200 MHz bootup
+clock; with v2 it sends level 0.
+
+I used an AI coding assistant (Claude Code) while working on this. It
+found the bug, wrote the change and a draft of the changelog, and wrote
+and ran the test scripts. I reviewed the change and the changelog, ran
+the tests on my hardware, and I am responsible for the patch.
+
+Changes in v2:
+- Use clamp_t() instead of casting the table size for clamp() (Timur)
+- Drop the comment that restated the clamp
+- Drop the sentence on the display's minimum engine clock: DC already
+  rounds it up to a table level (Timur)
+- Say that the bootup lookup also runs at resume
+- Link to v1: https://patch.msgid.link/20261205-smu8-sclk-lookup-fix-v1-1-e16f35ce434c@etsu.edu
+
+[1] https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
+---
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+index 5a3f697a37a2..5f0e79b32dfc 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -123,7 +123,7 @@ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 	default:
+ 		break;
+ 	}
+-	return i;
++	return clamp_t(int, i, 0, table->count - 1);
+ }
+ 
+ static uint32_t smu8_get_uvd_level(struct pp_hwmgr *hwmgr,
+
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261205-smu8-sclk-lookup-fix-f35f0294987e
+
+
+
