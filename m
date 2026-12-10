@@ -2,45 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEB9606A32F
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4CC606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUy6vqRu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hI8pxFFA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 297D610ED60;
-	Thu, 10 Dec 2026 17:33:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 90F0810E2F3;
+	Thu, 10 Dec 2026 17:34:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8853410ED69;
- Thu, 10 Dec 2026 17:33:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEF310E2F3
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 17:34:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5D63045220;
- Thu, 10 Dec 2026 17:33:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D7E1F0092B;
- Thu, 10 Dec 2026 17:33:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 44D5240AA9;
+ Thu, 10 Dec 2026 17:34:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C337C1F00936;
+ Thu, 10 Dec 2026 17:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796924004;
- bh=1jr//RhFZrlJWdoIhJjXgtNVAe4qoAmHoDDMx2GrlUo=;
+ s=k20260515; t=1796924052;
+ bh=5eErOgl2/5hdiJefRWAAzy3naZFNdvOioH7S1wC4/lM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nUy6vqRuizcfn8RxLyzkAqLGgljBO3CmL4K3ljDFIy/6dMp8Oql94ffcbxgO3FqyZ
- 3SxfSC8RlSl1u/oLpL8RvBAGaNGHxKDWyUiBwRVy4CL2kJcJxzj28WLl827GHt1ds+
- NUEeAS07km/fhPTKgteM7nO6wIeskOUVRYUgov50S9i+UDfD9IC+6n1RVRGFPDgtB/
- QHNdGSd2WdMztc7BQws2KR/blYLYXZlC1luWnY3qnxBfM0Vdfh7q5ePRJcl1g1h5NT
- iNGOz8P8SbXsTDpfmdUIQenNIFCAYwR4a34t/hppzMbPn4QtgQ/AJ1Lceyqvl7qtQr
- kJ+DVRhmWCGMA==
-Message-ID: <sashiko-outbox-261754@kernel.org>
+ b=hI8pxFFADaBOep2DnbmKxYvNKu5vmqKqtO/6bCtdLVuwAtpPbkAr4PYGuqkG2ZhN3
+ TNcXsLrG3X1mxkQ9aajpDEFEh2LCNfoywNdIWqV00ugHDiJF/tbypI7Q0cVxxsmbHo
+ EBc6g/4SYaW61P6syBd8VfsNKmZC9m67GXMmylRqXvGNKLfoznPJouiLfNyfyeFvr0
+ 4hP+hKexDyE0GMYif1P8Gjrp3z1fkdJL77EtoQoF6TY4DFYS7ra3l8xV+6XAngn7CF
+ TxqnFt6knqtQOvUjN87bi2P6J146tpV2I1qsrfEfvYUvB0VfOPRN2BFJ4Dtaw7klVV
+ hFdaF5ASBTM1g==
+Message-ID: <sashiko-outbox-261756@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/drm_gpusvm: Convert drm_gpusvm_range flags to u16
-To: "Jonathan Cavitt" <jonathan.cavitt@intel.com>,
- dri-devel@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210172424.1280627-3-jonathan.cavitt@intel.com>
-References: <20261210172424.1280627-1-jonathan.cavitt@intel.com>
- <20261210172424.1280627-3-jonathan.cavitt@intel.com>
+Subject: Re: [PATCH v3 13/21] phy: cadence-torrent: rework ref clock init
+ and probe cleanup
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-13-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-13-2ccdd4be45dd@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:33:23 +0000
+Date: Thu, 10 Dec 2026 17:34:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,93 +57,101 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/gpusvm: build failure in amdxdna_gem.c after flags u16
-  conversion
-- [Low] drm/gpusvm: stale range->flags.partial_unmap in DOC: Examples
-- [Low] drm/gpusvm: stale @flags.inline_dma_mapping in drm_gpusvm_pages
-  doc
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] phy: cadence-torrent: tp_ref_clk_init() truncates rate and omits
+  name
 --
 
-commit 6c5f5faa8afbd866d7fe522c5ed6d99cf762a8de
-Author: Jonathan Cavitt <jonathan.cavitt@intel.com>
+commit ac05e894e0a2cd4e0dc088a35c81ab91e2096dc2
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-drm/drm_gpusvm: Convert drm_gpusvm_range flags to u16
+phy: cadence-torrent: rework ref clock init and probe cleanup
 
-This commit replaces struct drm_gpusvm_range_flags with a u16 bitmask and
-updates drm_gpusvm and xe_svm to use DRM_GPUSVM_RANGE_FLAGS_* constants.
+This commit factors reference clock setup into tp_ref_clk_init() and
+tp_ref_clks_init(), defers enabling the ref clocks until after PHY subnode
+parsing and APB reset deassertion, and simplifies probe cleanup and remove
+reset ordering.
 
-> diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-> index 7980c25f806d9..a3050069be476 100644
-> --- a/drivers/gpu/drm/drm_gpusvm.c
-> +++ b/drivers/gpu/drm/drm_gpusvm.c
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 62fc47e15de70..92f8c7ab55f14 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
 
 [ ... ]
 
-> @@ -2059,18 +2059,16 @@ void drm_gpusvm_range_set_unmapped(struct drm_gpu=
-svm_range *range,
->  				   unsigned int pages_count,
->  				   const struct mmu_notifier_range *mmu_range)
->  {
-> -	struct drm_gpusvm_range_flags range_flags =3D {
-> -		.__flags =3D range->flags.__flags,
-> -	};
-> +	u16 flags =3D range->flags;
-> =20
->  	drm_gpusvm_pages_set_unmapped(range->gpusvm, pages, pages_count);
-> =20
-> -	range_flags.unmapped =3D true;
-> +	flags |=3D DRM_GPUSVM_RANGE_FLAGS_UNMAPPED;
->  	if (drm_gpusvm_range_start(range) < mmu_range->start ||
->  	    drm_gpusvm_range_end(range) > mmu_range->end)
-> -		range_flags.partial_unmap =3D true;
-> +		flags |=3D DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP;
->  	/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
-> -	WRITE_ONCE(range->flags.__flags, range_flags.__flags);
-> +	WRITE_ONCE(range->flags, flags);
+> @@ -2461,87 +2466,84 @@ static int tp_of_get_clk(struct tp_data *tp_data)
+>  	return 0;
 >  }
+> =20
+> -static int cdns_torrent_clk(struct tp_data *tp_data)
+> +static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *cl=
+k, const char *name,
+> +			   enum cdns_torrent_ref_clk *p_ref_clk_rate)
+>  {
+> -	unsigned long ref_clk1_rate;
+> -	unsigned long ref_clk_rate;
+> +	struct device *dev =3D tp_data->dev;
+> +	u32 ref_clk_rate;
+>  	int ret;
+> =20
+> -	ret =3D clk_prepare_enable(tp_data->clk);
+> +	ret =3D clk_prepare_enable(clk);
+>  	if (ret) {
+> -		dev_err(tp_data->dev, "Failed to prepare ref clock: %d\n", ret);
+> +		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
+>  		return ret;
+>  	}
+> =20
+> -	ref_clk_rate =3D clk_get_rate(tp_data->clk);
+> +	ref_clk_rate =3D clk_get_rate(clk);
+>  	if (!ref_clk_rate) {
+> -		dev_err(tp_data->dev, "Failed to get ref clock rate\n");
+> +		dev_err(dev, "Failed to get %s ref clock rate\n", name);
+>  		ret =3D -EINVAL;
+>  		goto disable_clk;
+>  	}
+> =20
+>  	switch (ref_clk_rate) {
+>  	case REF_CLK_19_2MHZ:
+> -		tp_data->ref_clk_rate =3D CLK_19_2_MHZ;
+> +		*p_ref_clk_rate =3D CLK_19_2_MHZ;
+>  		break;
+>  	case REF_CLK_25MHZ:
+> -		tp_data->ref_clk_rate =3D CLK_25_MHZ;
+> +		*p_ref_clk_rate =3D CLK_25_MHZ;
+>  		break;
+>  	case REF_CLK_100MHZ:
+> -		tp_data->ref_clk_rate =3D CLK_100_MHZ;
+> +		*p_ref_clk_rate =3D CLK_100_MHZ;
+>  		break;
+>  	case REF_CLK_156_25MHZ:
+> -		tp_data->ref_clk_rate =3D CLK_156_25_MHZ;
+> +		*p_ref_clk_rate =3D CLK_156_25_MHZ;
+>  		break;
+>  	default:
+> -		dev_err(tp_data->dev, "Invalid ref clock rate\n");
+> +		dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
+>  		ret =3D -EINVAL;
+>  		goto disable_clk;
+>  	}
 
 [Severity: Low]
-Should the DOC: Examples block in drivers/gpu/drm/drm_gpusvm.c also be
-updated for this change?  The __driver_garbage_collector() example still
-checks range->flags.partial_unmap, which is no longer valid C now that
-range->flags is a u16 and should test DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP.
+Should ref_clk_rate remain unsigned long to match clk_get_rate()?  On 64-bit
+platforms, narrowing it to u32 truncates any misconfigured rate >=3D 2^32 H=
+z,
+which could silently match a valid REF_CLK_* case or log a wrong frequency.
 
-[ ... ]
-
-> diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
-> index a78fec1cd3f5b..adaa529c53f51 100644
-> --- a/include/drm/drm_gpusvm.h
-> +++ b/include/drm/drm_gpusvm.h
-> @@ -148,26 +148,11 @@ struct drm_gpusvm_pages {
->  	u16 flags;
->  };
-
-[Severity: High]
-Does the conversion of struct drm_gpusvm_pages.flags to u16 in commit
-"drm/drm_gpusvm: Convert drm_gpusvm_pages flags to u16" break the build
-when CONFIG_DRM_ACCEL_AMDXDNA is enabled?
-
-drivers/accel/amdxdna/amdxdna_gem.c embeds struct drm_gpusvm_pages in
-struct amdxdna_umap and still accesses mapp->pages.flags.unmapped in
-amdxdna_hmm_invalidate(), amdxdna_umap_match(), amdxdna_umap_stale(),
-amdxdna_hmm_unreg_umaps(), and amdxdna_gem_umap_populate().  Those sites
-need to test mapp->pages.flags & DRM_GPUSVM_PAGES_FLAGS_UNMAPPED in that
-earlier commit to keep the series bisectable.
-
-[Severity: Low]
-In the kernel-doc for struct drm_gpusvm_pages in include/drm/drm_gpusvm.h,
-the @dma_addr and @inline_addr descriptions still refer to
-@flags.inline_dma_mapping after commit "drm/drm_gpusvm: Convert
-drm_gpusvm_pages flags to u16".  Should those be updated to reference
-DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING?
+Also, the default branch omits name from the error message, losing the
+distinction between the main and PLL1 reference clocks.  Using unsigned long
+for ref_clk_rate and printing name with %lu Hz would address both.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210172424.1280=
-627-1-jonathan.cavitt@intel.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D13
