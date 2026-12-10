@@ -2,80 +2,152 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA3C606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 04:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37684606A325
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 04:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXV2QsEe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ivWbaFCj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFAE510ECB0;
-	Thu, 10 Dec 2026 04:14:53 +0000 (UTC)
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com
- [209.85.214.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9AE4110ED2D
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 04:14:47 +0000 (UTC)
-Received: by mail-pl1-f179.google.com with SMTP id
- d9443c01a7336-2ed3df47bc7so5217745ad.0
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 20:14:47 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9ED0B10E776;
+	Thu, 10 Dec 2026 04:15:33 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9E2A10E776;
+ Thu, 10 Dec 2026 04:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796876087; x=1797480887; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=hMYPSsLw9C56gtPGCDCmi+X3eAoCkZ6JeSkh3Q9+m0E=;
- b=rXV2QsEeCnbtYMJWncGviXuPzOl8rW5EMTcjtYGlFBgrELAiIfew8dMK/Q+B9DZ/g8
- 9HsAZ8eD3UF1tPfoOl70rJ0cwhAFE0vTGO/b+8xBSEY/vl+CiIBQMAu2D1ZtYBDtO0JF
- 77oDUmBcTMkUj/pRy7fJaIlPHBVBDv0RJhKn1Splqa7OHVvyZtL2hoif3/muzvua+PTd
- B/cyjTRnuvxATTp/KGL7tgeh2OnXzy93juaoiQIgTuB9yMre2QSa+3pHekNIa+GCKbJp
- GcHilFW4rifDxk/nRJT1b7nZXzLyegGPwB/KE3ordBsHzVQtjlrmr427zFmtri7Bl4j2
- gttQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796876087; x=1797480887;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=hMYPSsLw9C56gtPGCDCmi+X3eAoCkZ6JeSkh3Q9+m0E=;
- b=pmoSPbUoJ18oEIdaF6Obb184194F5SasryeVTtmOR/rGUCUg9aGYYTMNr0g1b+ST2D
- fZpF3Ya6wctm3d1iJi90h4oW9KIVqVtnIykMANvvVwoC89QAxvghhaVAGgRg0mrz/wg8
- PixsJtoNkI2XutM+bRH7wxRF3H5MrHmVjedBap2vhSoc+tsVvKO+U/jbdJAcHjSyfWnH
- wtkaummp4cS0F1gvz1MWiy5qkXJNqhqZkDHbY/MKN2nJ6X7nH/oTkdbyyrZkBwJjjrx9
- v9IJhgkFyKHAmiHBX6d4IL4Mi2UwdJyr4153dhRXeQs8tyvshcpyyM9fy2MFu7/iAFH7
- mtMQ==
-X-Gm-Message-State: APuU4Z+yis3CJ+MraOQ6Wheoh837ATY77JIAistau34Crb/laAj8I69O
- hpnjYWLcleNRcSDHN5N/X5paOlYYPHruCtO2sEjKfMTS4iWtvZoD1NSU
-X-Gm-Gg: AZFdTZejrqORnPFyQ5Iu1895VqcD47E8gtQhjEWMH4zw3q8n1an/zLbJvePY6PiLuK6
- FbwRBNi2l1Bf4KK74FbpyVQpGQjG7XD2bKZctYoPvmkorqwcNJ1VMAf6Dme5rxw8vb+ds4H4MPQ
- 4rACr/fl/x7MnUxe6d/bYi0avgeG7gMO+3Eh6zclbrv4VYx/pO1iYISl51V8ILBwVXR3oarzdiY
- 7M02DZ/ho/QM2+rkAr5G3lxWij/X8ND5GC6+kKIVVk7JcKwggO44gufjGl4k/u/50uLHJTrKGJz
- FUXy33vmmAymjjcydyq/wGi6+Qv2xDQ2G5o39o3zM3lmNFxTM7Kq/+jmGlxdmC+P+iXYnMH+XBj
- oSfEdET+piTDc6caQpchk/qw/XDvlJIoB8dyGZLV0U025SB5Fh5sneiqxUjEelGtd4udzAJq3+Q
- wLkA9TgzO1dNUN9yyMNh4Oci8HNyGB5lfsZyc2LsWD6Vv/EIM05qxgLaL6s6KjssS+ovxKy4L/l
- WbhwqbVKEGTIq1zKCfW/v1XQRceKNGcjSZfe2gb7ldO5X9szgfPYCG906BRdM1xtXcbuP7DkAmc
- MEYV/Me/pT/KX566ALAFpyeeEc7wx/RYlpPbemXejvSZ0YCCiARHqj0ih48oCGCGeg1Esn0MUZE
- aiXXA7IE3s604zdnIYorCF0wMdOTyAUZ6/+s=
-X-Received: by 2002:a05:6a21:a109:b0:3ef:2f72:c7e5 with SMTP id
- adf61e73a8af0-41cd6e944f4mr5533156637.2.1796876086947; 
- Wed, 09 Dec 2026 20:14:46 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce17473fde5sm2596436a12.21.2026.12.09.20.14.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 20:14:46 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org
-Subject: [PATCH v4] dma-buf/sync_file: don't truncate the size of the fence
- info array
-Date: Thu, 10 Dec 2026 13:14:32 +0900
-Message-ID: <20261210041432.5286-1-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <20261210002201.1967-1-z2ad0nam@gmail.com>
-References: <20261210002201.1967-1-z2ad0nam@gmail.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796876128; x=1828412128;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=OxRgvX14OQdzDy1AUrOd+oyMeM/rSoQzr0AtC5hZxIY=;
+ b=ivWbaFCj6A8tH3jOwQMNZCODxJbsqrijVF6kLojQ47AAX4SPTuen5r8s
+ kRpwSMdbfUt9oHZVwc+mxQxBL73D5O3l4EdCR2Ext2Ud72FqTG2sjOVH9
+ BmL5sLx6y18NDPyWHzn9Zl6OmdHm3tCa+/ECJsRwur/pNj1KWaXSxl0aW
+ q3YQTpvPqAmi21RV/4T9NYtjbXSbykAG8u/fsOq1IIkkHu6TmApJngjOD
+ j8yb9YlyCY9rFu3oydZ+6+htA7H64DnhDbqhf61qEspmy64iTbv8NSiXc
+ hHCLqVQEQXHq8fqavqjv5OCW2ixFVtENSyDGM/zt13rxXSR3JQi77haZM Q==;
+X-CSE-ConnectionGUID: rWs7tZ2CSkSkQmuXsP+esw==
+X-CSE-MsgGUID: 4aKRZKbARDqtSiUAi8dBLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5770287"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5770287"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 20:15:27 -0800
+X-CSE-ConnectionGUID: ioy/VULgQqq5JqSMFW1HCA==
+X-CSE-MsgGUID: kUqm+wapTVqBeGIvmJuWbQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17428851"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 20:15:27 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 20:15:26 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 20:15:26 -0800
+Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.4) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 20:15:24 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d0U8Zcima36xe+CBx3av+kHgkUExqX+KeC0n0EBomsD+gN/JACzvf560/BeAVDQOVfrBOUqHScvAUxGk48/VBlKbBH4VL4yKJFc60bKhj7JPRu7jQYKL9rq6Tif+wXzXvVry7ujldJazkPwJ06c5b8dhjlsvSLuxyW5oMLtf87O+fPJNHPOxQ6P/IhGdn2DkgrpoFhsrL278+CtEt/OcFXq4wJr6BoQ76Z9i5sInugvAoafy8wP7fn+babMCvzJxeJ/tzRcehk0zMTz0nnaRfTLJP1Ff2toOb35A3dLYnEzlBuD6bblrx1lPuwDTuATzJpWi/IBfvlhKYu7fbw6K/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OxRgvX14OQdzDy1AUrOd+oyMeM/rSoQzr0AtC5hZxIY=;
+ b=wB31zPPLmb2mTRXzN8rvpV1Dy6jpT56QSDLHF0JQH9uikJbsKxnp/ihJHrP0EMvl2kQnhOJtoFG8H8Gro1M6LeqEjXkcOspqTvdUefscLHAdWlNilHIKBk6enhda90u4aDofEqq9zGxm+e36yu5H9wFjvgdR9X242Ebk4KHFyaaCxoV8UodoMUNLMalzxdDuHB6webEp9FgG8s40BTHj2BsVu3xeuv/CFzUptO2M6vgmhq69D4WAGbSPJu3xvPDJMoOuReRPJU/6D8H2F6d0lBBsYST3vZowSxKW/sc91qfFH/ytevQk2OWOsMFoCJb6lr6FYbhZMmreif2Zn5ihcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by DS4PPF2D9C959A2.namprd11.prod.outlook.com (2603:10b6:f:fc02::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 10 Dec
+ 2026 04:15:12 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 04:15:11 +0000
+Date: Wed, 9 Dec 2026 20:15:09 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <hanindhito@bagus.my.id>
+CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, <intel-xe@lists.freedesktop.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+Subject: Re: [PATCH 1/2] drm/xe: Limit the sg segment size of dma-buf
+ mappings of TT BOs
+Message-ID: <axonTU2xuyd+3fW/@gsse-cloud1.jf.intel.com>
+References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
+ <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
+X-ClientProxiedBy: MW4PR04CA0078.namprd04.prod.outlook.com
+ (2603:10b6:303:6b::23) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DS4PPF2D9C959A2:EE_
+X-MS-Office365-Filtering-Correlation-Id: 993eb5e9-43d7-4cbd-dbc9-08df56742f18
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|23010399003|10067099003|261022075727099003|56012099006|261021123027099003|261102130727099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003|261028144727099003|261022105027099003|22082099003|18002099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: zlu9WA3Ks+ZHE7+pucZqGqOEXaaTCNJNsBFqf5wOJDjcIMPnUkU8Fp3fre7F7uQPigi5HjKJkFhH8N9OKAFl/KgA+3vDKNK2u/40x/azGd1IX7tMnrE9mk/vPLpZtGvo71P5afF87Fl0VfwcedYRbJaQJoXfPU/2I5nPXdu2wwhgKrh9bNrTsQfnMJxNPQEvExhKZIDGd3C/8tys74CyJymvRy7xp8Fo+HO3teIBiHf/YuqGqg/PMw8cjLm199k/nPw2m/KgEno2KQCV4nz6Izt4ksydcd0ZvAeyE9Jt5ccQDq9icRDhu5no2wylz4WoVXj4XOw1xp7dPyCfQPyXz2yKkrGxw2Ze4IXTMrhs9vMtU0PUWV8PeQNBq7yfmVRxt72eGCkXNutiKjwLfDp4f5cdPhJJdlgZKOStwMXi5ez9c5q6uIMzOoVmiLAUn2M9273JOArzsiQkTSj49VMndW0bX3Pu6Q5aTVE5SrARG/t6fFnGKAFnXO754Bu81VOH15mLZTlGYyGxgaWmMCnnduVTv9udxUkFxRoRHex/dJa8LDyo3fUj8kzjCDAKxhxVl7U+/H4gBSMC+qfeVKanU/FZG+v/xW7CC8FQ8lKlnVD4WuBBr5DMBl/NJR1FtZ+n
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(261022075727099003)(56012099006)(261021123027099003)(261102130727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003)(261028144727099003)(261022105027099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ya69+OmntK00CUL1Eq6uMW4sgfPnD5YCTHHAZ3i/prdXV2hwm16+Jh/rZ/dd?=
+ =?us-ascii?Q?1QC4Sy8MdYZQQP+WYg75IFDjBtcceY24JFWLKIlKxzpEVzWYoHvz0G+Xqxw7?=
+ =?us-ascii?Q?IQE4oe6h+xPcAJpgAexTgR+TNYZNxSc0PFr0ee6+ir3HiJdQiZML1XD4i/n/?=
+ =?us-ascii?Q?m+V8x13mnoHXXTXoSAGVWkOTiNo6c0wrhQ1AkojuQE/2+5wGzzkpHbn5yrGR?=
+ =?us-ascii?Q?ohsIoB502Y/W0VkyRCVSNesRd5XPHD9QK5/0i7ACXbIhZOlI9BttXPXtQ8UI?=
+ =?us-ascii?Q?uy97Tdxf9LCUiYAUUgXI0QAKkO7Oh/qVsVBUXtXRGiHeAqbchcrzoViPZS95?=
+ =?us-ascii?Q?kvR79q8vHLJ07mQyHTAgHeI/UBJhrjTpfzvQYPo415cVd5YP/hLbVarU7Bbw?=
+ =?us-ascii?Q?nIi2EBO2EttlwVyngE/kH7EdVY4ViwtHe7Z0zCNs3AfUhzEOp5PrI/kVB3Ir?=
+ =?us-ascii?Q?egV2jTSwZsnGfVcaRXsj93IKxBKjr0e83tdpxB6hEwVe3phXuar5RAR21mpN?=
+ =?us-ascii?Q?IkF/HJajEeEkDzJusSQcSvMIncKPFD0McbmYLX9RzfNeDB6YcB/fVom2NO63?=
+ =?us-ascii?Q?2zNJwOnPf+IVBSnB64EsDaFayxNcyiWwmL4KEmXPrjW3VSUh1fFdIZRQmEBh?=
+ =?us-ascii?Q?KUqfuIrx9FpplPzTHPG/S7dUt5j2yI2LtewXkJMJaw4qT2wHyi8yebWCI/fo?=
+ =?us-ascii?Q?K8UWAgjv3EUPpl7ejllgZBJenojIOvTKOzDESA0qSqGmSU5CEsDFdzpFKUed?=
+ =?us-ascii?Q?oZxpIsp/bePC8Cnp/+0SJKBvMLCCB94hV46oj9tk2MJEEU6h42uXUt7T6K0P?=
+ =?us-ascii?Q?FjYkh6Kq2aeQjATfwWPqebUXUgnhmRqk5UI5/vAV+3fOiKGtUhA4RCgIo0xY?=
+ =?us-ascii?Q?3tz3Sf9HhN5zKeg44Ghveu0yiY9E6QCiDIvLnD1stCeRxVeIzAadwcmO7ffY?=
+ =?us-ascii?Q?IYj04/K6FJoPR2FCJtX5/s50ZmUPMndqVfKD8w2+68DLTcWznh4ghL6M94Mw?=
+ =?us-ascii?Q?Lqy5IGh2QxPWosika/lCKxPDqPfWIxeOyqB04cT8/d4F558+K2k6Ru6wSEco?=
+ =?us-ascii?Q?sQDfxMks/ndVVsIGsxOygzGwvy+ugCz8hTURPYM4yp+PCkxqBwhL4SzcxKKC?=
+ =?us-ascii?Q?au7wEqJJoKwQ8wV29ZqGjjQ3dM6UNeXTq4bF3OCchAoTAr8GhbwakLN6jEqN?=
+ =?us-ascii?Q?DyR/e/mbXruN0ZACJ7Zeu6r+dxQ6njCBBVfd+fiBFWA8PrvE8NrGL7oxJjCS?=
+ =?us-ascii?Q?hvcYtQed0K1d6uwTObnQ0xrQEs+rbXBqiiBCn3KyhD8rP54kTuFCSiXf8epk?=
+ =?us-ascii?Q?jnEXWs3ihEm7k5FyCZrFrPUQj4sVtzEP4vUhAhw2mZ/bCdRS6xnHC3AJkG99?=
+ =?us-ascii?Q?//RKPpzuFX6GooqlncQvY3098DNSTd7OKe3K+EuRDGREA5QRsa9KTPaS2ZRt?=
+ =?us-ascii?Q?PtCPZBeE/4ateyprA56A0CUX+NoEB+ihgyhaCZlcDU6G9ErZMEuHgEIJp1jL?=
+ =?us-ascii?Q?eRan3qLB10DmZhNzlOMxT40NWI/JnXf54Nx8/g3EkWxFdWGOLyFyadCVUmNb?=
+ =?us-ascii?Q?SqN389uHnUzQCJb+oQjrJWf7qq3HL1B6cYSb+tgtg28VNzgsN4O8QywehAHO?=
+ =?us-ascii?Q?baFFHj2G+enFKpywPaz/0jHChb5JYAz7GeYBYJY+hr0YZKRReMYqzctRCYJd?=
+ =?us-ascii?Q?/zVjeBhLt0oia+7UguE77bz2BP6D55QJQvtzTtfOJBDzjz1S7LE6keLD50dU?=
+ =?us-ascii?Q?whGk8ffhRNqBy0HuqaRw1UvgjwmIwFc=3D?=
+X-Exchange-RoutingPolicyChecked: PtEUSVzfh+8fT/ErQWHBiR8dVkJXc8Gh6u3gNJlSjZyOO+EzObIXGtA+XRuWi1X9Vev97SG8Yw8nWHEtLeq3Ho0tzVNB0URF8l2JXyK5Ak5P1LyL4RpsU5VA19ndkBFXdX3g3ic/5p5qcfhFH6xpaiUOMNeemr8+MhS8kkOcFbznpDqz6l/olE1WMnaC6uWG3yWMZBMZ+eiVGjRd7Td5azuZqnyQgjBrD9CvuqFnXQvIa7ehAjn3olozEzyL5dFw8pmLfh9u62PVy8Zn7KsnqexOUAZh3ZYgG+E97+fwYyY4nWsgKum83sDXb4tsb3KYYd/SsYHiDYzXgZMdAWdDaQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 993eb5e9-43d7-4cbd-dbc9-08df56742f18
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:15:11.7768 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zM4zuCFa8ze9CAcHXtjZVFjovRNrJYDe31W6Vwt7stPYYQgVCvCjRr315JV+2tYuvC61kRzLDS/cdgpsjgXRkg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF2D9C959A2
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,132 +159,148 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sync_file_ioctl_fence_info() counts the fences with
-dma_fence_unwrap_for_each() and stores num_fences * sizeof(*fence_info)
-in a __u32. The iterator returns the entries of a dma_fence_array again
-for every dma_fence_chain link that contains it, so the count is not
-limited by the number of fences that exist, and a user with access to a
-render node can make it large enough for the multiplication to wrap.
-kzalloc() then returns a buffer much smaller than num_fences entries,
-and the second loop writes fence info past its end, an out-of-bounds
-write on the kernel heap:
+On Tue, Dec 08, 2026 at 07:55:24PM +0000, Bagus Hanindhito via B4 Relay wrote:
+> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+> 
+> xe_dma_buf_map() builds the sg table of a BO in XE_PL_TT with
+> drm_prime_pages_to_sg(), which merges physically contiguous pages into
+> segments of up to UINT_MAX & PAGE_MASK bytes. When the importer is
+> behind an IOMMU, iommu_dma_map_sg() pads segments so that none of them
+> crosses the importer's DMA segment boundary (4 GiB for PCI devices) and
+> adds the padding to the length of the previous segment. With segments
+> larger than 2 GiB this overflows the 32-bit sg->length.
+> 
+> Without commit 1c8f6308e557 ("iommu/dma: Catch scatterlist length
+> overflows") the length wraps, iommu_map_sg() maps less than the
+> allocated IOVA range and the error path frees the IOVA range without
+> unmapping it. Every retry of the mapping then logs
+> "DMAR: ERROR: DMA PTE for vPFN 0x... already set" once per page. With
+> that commit the mapping fails with -EINVAL. Either way a second GPU
+> cannot import the BO.
+> 
+> This is the overflow that xe_sg_segment_size() already avoids for the
+> sg tables of xe's own TT mappings. Build the dma-buf sg table with
+> sg_alloc_table_from_pages_segment() and the segment size limit of the
+> importing device.
+> 
+> Seen with two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation
+> mode: an 8 GiB host USM allocation in a Level Zero context spanning both
+> GPUs, used from the second GPU, made VM_BIND on that GPU fail. With this
+> patch, host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy correctly to
+> and from the second GPU, with no DMAR errors.
+> 
+> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+> Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
 
-  BUG: KASAN: slab-out-of-bounds in sync_file_ioctl+0x9eb/0xaf0
-  Write of size 4 at addr ffff888013a84c40 by task python3/115
-  [...]
-  The buggy address is located 0 bytes to the right of
-   allocated 64-byte region [ffff888013a84c00, ffff888013a84c40)
+I'm little confused by the problem here.
 
-Allocate the array with kcalloc() and keep the count in a size_t, so
-the multiplication is checked. Increment the count with size_add(),
-which saturates instead of wrapping around on 32-bit, where size_t is
-no wider than the old counter. A count too large for kmalloc() already
-failed with -ENOMEM, but only after a warning in the allocator, so
-check it against KMALLOC_MAX_SIZE first and fail without the warning.
-Do this before the num_fences = 0 size query as well, which would
-otherwise report a count that cannot be retrieved, truncated to the
-__u32 in struct sync_file_info on 64-bit.
+Xe set dma-segment size here:
 
-The copy to userspace also used the size from the first loop. Signaled
-chain links can be garbage collected before the second loop, which
-then fills fewer entries, so copy only the entries that were filled.
+ 677 static int xe_set_dma_info(struct xe_device *xe)
+ 678 {
+ 679         unsigned int mask_size = xe->info.dma_mask_size;
+ 680         int err;
+ 681
+ 682         dma_set_max_seg_size(xe->drm.dev, xe_sg_segment_size(xe->drm.dev));
+ 683
+ 684         err = dma_set_mask(xe->drm.dev, DMA_BIT_MASK(mask_size));
+ 685         if (err)
+ 686                 goto mask_err;
+ 687
+ 688         err = dma_set_coherent_mask(xe->drm.dev, DMA_BIT_MASK(mask_size));
+ 689         if (err)
+ 690                 goto mask_err;
+ 691
+ 692         return 0;
+ 693
+ 694 mask_err:
+ 695         drm_err(&xe->drm, "Can't set DMA mask/consistent mask (%d)\n", err);
+ 696         return err;
+ 697 }
 
-The problem was found, and this change and its tests were prepared,
-with the help of an AI coding assistant (Claude).
+And drm_prime_pages_to_sg should fish out this value, right?
 
-Fixes: 519f490db07e ("dma-buf/sync-file: fix warning about fence containers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
----
-Changes in v4:
-- Check the count against KMALLOC_MAX_SIZE before the num_fences = 0
-  size query, so the query no longer returns a truncated count (pointed
-  out by the Sashiko review of v3).
+ 850 struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
+ 851                                        struct page **pages, unsigned int nr_pages)
+ 852 {
+ 853         struct sg_table *sg;
+ 854         size_t max_segment = 0;
+ 855         int err;
+ 856
+ 857         sg = kmalloc_obj(struct sg_table);
+ 858         if (!sg)
+ 859                 return ERR_PTR(-ENOMEM);
+ 860
+ 861         if (dev)
+ 862                 max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
+ 863         if (max_segment == 0)
+ 864                 max_segment = UINT_MAX;
+ 865         err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
+ 866                                                 (unsigned long)nr_pages << PAGE_SHIFT,
+ 867                                                 max_segment, GFP_KERNEL);
+ 868         if (err) {
+ 869                 kfree(sg);
+ 870                 sg = ERR_PTR(err);
+ 871         }
+ 872         return sg;
+ 873 }
+ 874 EXPORT_SYMBOL(drm_prime_pages_to_sg);
 
-Changes in v3 (v1 and v2 were not posted to a list):
-- Don't use __GFP_NOWARN. kcalloc() still warns on 64-bit for a size
-  above KMALLOC_MAX_SIZE, so check the count against that first.
-- Drop the u64 count and the U32_MAX check. Count in a size_t and
-  leave the multiplication to kcalloc(). size_add() keeps the count
-  from wrapping on 32-bit.
+i.e., after Xe calls dma_set_max_seg_size, shouldn't
+dma_max_mapping_size return the same value as xe_sg_segment_size?
 
-v3: https://lore.kernel.org/dri-devel/20261210002201.1967-1-z2ad0nam@gmail.com/
+Matt
 
-Tested in QEMU/KVM on x86_64 with mainline 07aa4b02beee and KASAN.
-The reproducer's call fails with -ENOMEM, with no KASAN report and no
-warning. The size query now fails with -ENOMEM for a count one above
-the limit and for the reproducer's count, and still reports a count at
-the limit. Ordinary sync_files (a single fence, 500 merged fences, a
-timeline export of them, the size query) report the same counts and
-entries as before. The v3 results for the garbage collection case
-were not rerun, that part is unchanged. Not tested on 32-bit, on GPU
-hardware, or with a count above U32_MAX. A reproducer is available.
-
- drivers/dma-buf/sync_file.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-index 2166bbdf7e..b4f1c85964 100644
---- a/drivers/dma-buf/sync_file.c
-+++ b/drivers/dma-buf/sync_file.c
-@@ -298,10 +298,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 	struct sync_fence_info *fence_info = NULL;
- 	struct dma_fence_unwrap iter;
- 	struct sync_file_info info;
--	unsigned int num_fences;
- 	struct dma_fence *fence;
-+	size_t num_fences;
- 	int ret;
--	__u32 size;
- 
- 	if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
- 		return -EFAULT;
-@@ -309,9 +308,18 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 	if (info.flags || info.pad)
- 		return -EINVAL;
- 
-+	/*
-+	 * The entries of a fence array are returned again for every chain
-+	 * link which uses it, so this count is not limited by the number of
-+	 * fences which exist. Saturate instead of wrapping around, and refuse
-+	 * more entries than can be allocated below, also for the size query.
-+	 */
- 	num_fences = 0;
- 	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
--		++num_fences;
-+		num_fences = size_add(num_fences, 1);
-+
-+	if (num_fences > KMALLOC_MAX_SIZE / sizeof(*fence_info))
-+		return -ENOMEM;
- 
- 	/*
- 	 * Passing num_fences = 0 means that userspace doesn't want to
-@@ -329,8 +337,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 	if (info.num_fences < num_fences)
- 		return -EINVAL;
- 
--	size = num_fences * sizeof(*fence_info);
--	fence_info = kzalloc(size, GFP_KERNEL);
-+	fence_info = kcalloc(num_fences, sizeof(*fence_info), GFP_KERNEL);
- 	if (!fence_info)
- 		return -ENOMEM;
- 
-@@ -342,8 +349,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 		info.status = info.status <= 0 ? info.status : status;
- 	}
- 
-+	/* Signaled chain links can be garbage collected between the loops. */
- 	if (copy_to_user(u64_to_user_ptr(info.sync_fence_info), fence_info,
--			 size)) {
-+			 num_fences * sizeof(*fence_info))) {
- 		ret = -EFAULT;
- 		goto out;
- 	}
+> ---
+>  drivers/gpu/drm/xe/xe_dma_buf.c | 24 +++++++++++++++++++-----
+>  1 file changed, 19 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+> index 90c9b90de..1339b0b48 100644
+> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
+> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+> @@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+>  
+>  	switch (bo->ttm.resource->mem_type) {
+>  	case XE_PL_TT:
+> -		sgt = drm_prime_pages_to_sg(obj->dev,
+> -					    bo->ttm.ttm->pages,
+> -					    obj->size >> PAGE_SHIFT);
+> -		if (IS_ERR(sgt))
+> -			return sgt;
+> +		sgt = kmalloc_obj(*sgt);
+> +		if (!sgt)
+> +			return ERR_PTR(-ENOMEM);
+> +
+> +		/*
+> +		 * Limit the segment size for the importer: iommu_dma_map_sg()
+> +		 * pads segments so that none of them crosses the importer's DMA
+> +		 * segment boundary, and the padding of a segment close to 4 GiB
+> +		 * overflows sg->length. See xe_sg_segment_size().
+> +		 */
+> +		r = sg_alloc_table_from_pages_segment(sgt, bo->ttm.ttm->pages,
+> +						      obj->size >> PAGE_SHIFT, 0,
+> +						      obj->size,
+> +						      xe_sg_segment_size(attach->dev),
+> +						      GFP_KERNEL);
+> +		if (r) {
+> +			kfree(sgt);
+> +			return ERR_PTR(r);
+> +		}
+>  
+>  		if (dma_map_sgtable(attach->dev, sgt, dir,
+>  				    DMA_ATTR_SKIP_CPU_SYNC))
+> 
+> -- 
+> 2.51.0
+> 
+> 
