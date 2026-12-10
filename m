@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F2B606A331
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BC6606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKwC52Wc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMK5d7QI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AE21C10E6E0;
-	Thu, 10 Dec 2026 13:38:38 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7095C10E051
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 13:38:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E10A0112AED;
+	Thu, 10 Dec 2026 13:39:01 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D0DF112AA9
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 13:38:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C3F0C6126D;
- Thu, 10 Dec 2026 13:38:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 606BD1F00936;
- Thu, 10 Dec 2026 13:38:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2514A430C0;
+ Thu, 10 Dec 2026 13:38:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C197B1F00A06;
+ Thu, 10 Dec 2026 13:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796909888;
- bh=nirgTDIY6JYmmd/3NISWn1Z9FaELLFe657/r14YMlwU=;
+ s=k20260515; t=1796909935;
+ bh=lwpT9svSFCVQAaBhPRyQ07XhKfOk2Ba1z+RCa3j7PFU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BKwC52WcCIsPGMW4MCNLXGwSszUqESGrSFma4IFS8//JGIhNVPfaUwD9BzHkMGOif
- 7mXcjikBW4b5E8p/peLGf2BNOmFfMG4DOWDkey8ptCWn+zCR7rPzb+zH4SHGF7mD+X
- ajZdpLPoNc/3ZzzUMsOL2RvJfXJOUdQ9n9F3nHXrqhyc3a+2ikXS6fARxlLygRVf3t
- 8D6mJDzuxcjHbrWp6HjlqIqelkd6KOQjfkw0jwS5DrrsYwxbeeatrYStWKM2p1/hQ5
- SR2f85q1zASY/61A6pUxtAvANX3q4He1Y04ubMFFFSlYLRGa47FVdhE0C50E7jzVNu
- clgPLXsw5R7pA==
-Message-ID: <sashiko-outbox-261172@kernel.org>
+ b=VMK5d7QID2Qjrqql7R2awC/GDk+5/U9HDIUbpyhAUuX61MVHjS0AnX5wRQx+UU916
+ q5XtJURc2rR/XXRoo+sMtyB2tL/KwfYoLlb5ABYQLirDomqZjyYsYwEbo8s9mLShoI
+ itvCEqnR/9I+uvh54kKCdR0BKnfhSSH+cWnh1ZdbgQbnKNOPA965d8M2CvzvuQ5CiP
+ B8CewwCfIcp35xdge4ASHLhEk0iK6zdd84Xw7jXhEq9shyqDFazF4ZNbzMd/WdmhB0
+ U2Jq7AlVl1JmNchzUc/IxpKNh8oWGXgZaJkw82gETr0omFoOENj7Dcao35wh7Uzr5i
+ IO0awrGxwx7oQ==
+Message-ID: <sashiko-outbox-261174@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v2 2/2] drm/sun4i: backend: report coverage
- blending for alpha-capable planes
-To: "Yang Siyuan" <hsyysy@163.com>
-Cc: dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261210132216.1032735-3-hsyysy@163.com>
-References: <20261210132216.1032735-1-hsyysy@163.com>
- <20261210132216.1032735-3-hsyysy@163.com>
+Subject: Re: [PATCH 1/2] misc: fastrpc: Place SDM845 SLPI session buffers in
+ their SID window
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-sdm845-slpi-v1-1-b6060bab638a@oss.qualcomm.com>
+References: <20261210-sdm845-slpi-v1-0-b6060bab638a@oss.qualcomm.com>
+ <20261210-sdm845-slpi-v1-1-b6060bab638a@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:38:07 +0000
+Date: Thu, 10 Dec 2026 13:38:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,93 +54,108 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/sun4i: missing drm_plane_cleanup() on error in
-  sun4i_layer_init_one()
-- [Low] drm/sun4i: missing Fixes trailer for
-  validate_blend_mode_for_alpha_formats()
-- [Low] drm/sun4i: inaccurate DE1 premultiply hardware claim in commit
-  message
+- [High] misc: fastrpc: dangling *obuf in fastrpc_buf_alloc() causes
+  UAF/double-free
+- [High] misc: fastrpc: freeing out-of-window IOVA poisons LIFO IOVA
+  rcache
 --
 
-commit c911939c4988ed9b6d2dba2b6ce5553da4e9cd00
-Author: Yang Siyuan <hsyysy@163.com>
+commit 88e32ed1e954f0cf0d9c24c259a18acb3eda963e
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-> drm/sun4i: backend: report coverage blending for alpha-capable planes
->
-> The DE1 backend planes expose ARGB8888, ARGB4444 and ARGB1555, but the
-> driver does not create a blend mode property for them, so the new
-> validate_blend_mode_for_alpha_formats() also warns on A10, A20, A31 and
-> A33:
->
->   sun4i-drm display-engine: [drm] [PLANE:31:plane-0] pixel format with
->   alpha exposed but blend mode not setup. Please fix.
->
-> The backend blends a layer onto the pipe below with the layer's own alpha
-> channel and has no premultiply control, which is the DRM "coverage"
-> equation.  Advertise DRM_MODE_BLEND_COVERAGE for these planes as well.
+misc: fastrpc: Place SDM845 SLPI session buffers in their SID window
 
-[Severity: Low]
-Is it accurate to say the DE1 backend hardware has no premultiply control?
+This commit sets the DMA mask of each SDM845 SLPI session to the top of its
+session ID window so IOVAs carry the session ID bits directly, and validates
+that allocated buffers and dma-buf mappings fall inside that window.
 
-SUN4I_BACKEND_ATTCTL_REG0() in sun4i_backend.h omits the LAY_PREMULCTL
-field (bits 21:20), and sun4i_backend_bind() leaves the registers zeroed.
-Stating that the driver does not program premultiply control avoids
-recording an unverified hardware limit across all seven DE1 SoC variants.
+> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+> index ea0adc8f8d750..ba56b7d507daf 100644
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
 
-Also, sun4i_layer_formats and sun4i_backend_layer_formats expose
-DRM_FORMAT_RGBA5551 and DRM_FORMAT_RGBA4444 in addition to the three ARGB
-formats listed above.
+[ ... ]
 
->
-> Signed-off-by: Yang Siyuan <hsyysy@163.com>
-
-[Severity: Low]
-This fixes the warning added by validate_blend_mode_for_alpha_formats().
-Should this include:
-
-  Fixes: 860e748bddcc ("drm: ensure blend mode supported if pixel format wi=
-th alpha exposed")
-
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/=
-sun4i_layer.c
-> index d65587d96d9ee..0e6e0d1d91183 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
-> @@ -228,6 +228,13 @@ static struct sun4i_layer *sun4i_layer_init_one(stru=
-ct drm_device *drm,
->  	drm_plane_create_zpos_property(&layer->plane, layer->id,
->  				       0, SUN4I_BACKEND_NUM_LAYERS - 1);
+> @@ -533,6 +551,14 @@ static int fastrpc_buf_alloc(struct fastrpc_user *fl=
+, struct device *dev,
 > =20
-> +	ret =3D drm_plane_create_blend_mode_property(&layer->plane,
-> +						   BIT(DRM_MODE_BLEND_COVERAGE));
-> +	if (ret) {
-> +		dev_err(drm->dev, "Couldn't add blend mode property\n");
-> +		return ERR_PTR(ret);
+>  	buf =3D *obuf;
+> =20
+> +	if (fl->sctx && fl->sctx->sid &&
+> +	    !fastrpc_in_sid_window(fl->cctx, fl->sctx, buf->dma_addr, buf->size=
+)) {
+> +		dev_err(dev, "buffer %pad outside session %d window\n",
+> +			&buf->dma_addr, fl->sctx->sid);
+> +		fastrpc_buf_free(buf);
+> +		return -ENOMEM;
 > +	}
+> +
+>  	if (fl->sctx && fl->sctx->sid)
+>  		buf->dma_addr +=3D fastrpc_sid_offset(fl->cctx, fl->sctx);
+> =20
 
-[Severity: Medium]
-Does this error path leave &layer->plane on drm->mode_config.plane_list
-after layer is freed, causing a use-after-free?
+[Severity: High]
+Does this error path leave *obuf pointing to freed memory?
 
-layer is allocated with devm_kzalloc(drm->dev, ...) inside the devres
-group component_bind() opens on adev->parent for sun4i_tcon_bind().  If
-drm_plane_create_blend_mode_property() fails, component_bind() frees
-layer via devres_release_group() while &layer->plane stays on plane_list.
+__fastrpc_buf_alloc() already sets *obuf =3D buf, so freeing buf here witho=
+ut
+clearing *obuf leaves a dangling pointer.  When fastrpc_get_args() fails,
+fastrpc_internal_invoke() drops the context and fastrpc_context_free() calls
+fastrpc_buf_free(ctx->buf) again, causing a use-after-free and double free.
 
-sun4i_drv_bind() then calls drm_mode_config_cleanup(), which walks
-plane_list and runs plane->funcs->destroy(plane) on the freed memory.
-Calling drm_plane_cleanup(&layer->plane) before returning ERR_PTR(ret)
-would unlink it first.
+Setting *obuf =3D NULL on error, or assigning *obuf only after validation
+succeeds, avoids this.
+
+[ ... ]
+
+> @@ -2495,6 +2528,16 @@ static int fastrpc_cb_init(struct platform_device =
+*pdev)
+>  		dma_bits =3D cctx->soc_data->dma_addr_bits_cdsp;
+> =20
+>  	spin_unlock_irqrestore(&cctx->lock, flags);
+> +
+> +	if (cctx->sid_in_iova && sid) {
+> +		u32 pos =3D cctx->soc_data->sid_pos;
+> +
+> +		rc =3D dma_set_mask_and_coherent(dev, ((u64)sid << pos) | DMA_BIT_MASK=
+(pos));
+> +		if (rc)
+> +			dev_err(dev, "session %u DMA window setup failed\n", sid);
+> +		return rc;
+> +	}
+> +
+>  	rc =3D dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
+>  	if (rc) {
+>  		dev_err(dev, "%u-bit DMA enable failed\n", dma_bits);
+
+[Severity: High]
+Can freeing an out-of-window IOVA permanently poison the per-CPU IOVA rcach=
+e?
+
+Setting the DMA mask constrains only the upper limit_pfn, so addresses below
+(sid << pos) stay allocatable if the 4 GiB window fills or fragments.  When
+a cacheable-size allocation (up to 32 pages) lands there, fastrpc_buf_alloc=
+()
+or fastrpc_map_attach() frees it into the top of the per-CPU LIFO rcache.
+
+Because iova_magazine_pop() pops LIFO and checks only the upper bound
+(mag->pfns[i] <=3D limit_pfn), every subsequent allocation of that size on
+that CPU pops the same below-window PFN, rejects it, and pushes it right
+back onto the top of cpu_rcache->loaded.
+
+This traps that CPU and size class in an unrecoverable -ENOMEM loop for the
+lifetime of the rpmsg channel, even after all valid buffers are freed and
+the session is reopened.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210132216.1032=
-735-1-hsyysy@163.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-sdm845-slp=
+i-v1-0-b6060bab638a@oss.qualcomm.com?part=3D1
