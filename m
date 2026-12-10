@@ -2,75 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44669606A325
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3226606A32F
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fxr9sHvB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgyrKSGw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9CD8E112B28;
-	Thu, 10 Dec 2026 14:07:40 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CC00810E067;
- Thu, 10 Dec 2026 14:07:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796911655; x=1828447655;
- h=mime-version:content-transfer-encoding:in-reply-to:
- references:subject:from:cc:to:date:message-id;
- bh=iII1mhV8Z+eXO2DL1IBsnZ7HVytI+t1u3EwSadbyK6o=;
- b=Fxr9sHvBTE7npe9iESp8RID6H32T0nlEo8BMCV1E9QJMh8YfnAMSdO3F
- IMapE+ERdASAQ0bjt7L/2CZE7mB3Ew6ZHxzKyf2kNw/lpj35nbUKqH4qe
- 2Jb/7MtMQdoa7zPquK9EXrtLzwx+KwHuKzU/PQSvOJVY+NYVZ6jPx7GG0
- 3SNxhVavH/38oNld6bCskBz+bSZ63bXHYHxIz6q8uC3tHu4wglSeKCEEW
- UKcok/+QK4rcZIx1NbAC2RPtFePbMy9Mwj2P35I+pWnIr79ehEuLxfGrF
- uGOdxxfZXDeL9vHid6H1ObAAWYsmzXdAq4gKsqaIOIsFXhEsGbw3n5OKr g==;
-X-CSE-ConnectionGUID: mU5FQgWMTZCcTzMsVl5rPA==
-X-CSE-MsgGUID: 8gNhmdLYTsWVGJnky7RA8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5779494"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5779494"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 06:07:34 -0800
-X-CSE-ConnectionGUID: XcCUeMaORD+F9Zek03eoOA==
-X-CSE-MsgGUID: rtlnFw1wQsWzJW+xp8LWjA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15704205"
-Received: from hrotuna-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.215])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 06:07:28 -0800
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5812C10EA20;
+	Thu, 10 Dec 2026 14:11:52 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 86E7C112B2A;
+ Thu, 10 Dec 2026 14:11:46 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B4F1261414;
+ Thu, 10 Dec 2026 14:11:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5110C1F00936;
+ Thu, 10 Dec 2026 14:11:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796911905;
+ bh=Glu/5H5L6Xsm7dS/ZoWAVdLijfE1GGcuX/firkS5AQg=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=KgyrKSGwj55zkdoWfQZLKYcH1Bl/ZS+daK0zShfI/le/pKJhnTpqRRj9fFj3QzLwo
+ a6zUR9N8UDzlM2jHKd45lfHCUcL/vRU7f3BPdxllRQPIhB5KoTEGtdpMt90MC1D5zS
+ bgs7dRAtKzc4wTW1lL4bmDICzQ6mz6Ux8gmK8WCt7PZaLIluIqxnvx7brjcv72/mta
+ HWS2lOz86gykgWTksCnguC08jH0A7+N96S9k+2qyWAJSsBT6HVUg7K+aQGcn00uBI9
+ Z51qq9XOaqoaz83yDQqeys3RLz7NVZk0wVCt1EGeRZBNXUf5olVp0kEArLtgpT5xrt
+ Pmsd+rABjMnhQ==
+Message-ID: <sashiko-outbox-261248@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 2/2] drm/xe/i2c: Fix teardown race condition in
+ xe_i2c_remove
+To: "Heikki Krogerus" <heikki.krogerus@linux.intel.com>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210135058.977642-3-heikki.krogerus@linux.intel.com>
+References: <20261210135058.977642-1-heikki.krogerus@linux.intel.com>
+ <20261210135058.977642-3-heikki.krogerus@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
- <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
- <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
- <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-To: "Lazar, Lijo" <lijo.lazar@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>,
- Jani Nikula <jani.nikula@linux.intel.com>, Lyude Paul <lyude@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Mario Limonciello <superm1@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>,
- Thomas =?utf-8?q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin <tursulin@ursulin.net>
-Date: Thu, 10 Dec 2026 16:07:26 +0200
-Message-ID: <179691164619.136079.9426672205250245524@jlahtine-mobl>
-User-Agent: alot/0.13.dev2+g40c57d620
+Date: Thu, 10 Dec 2026 14:11:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,81 +51,99 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Quoting Lazar, Lijo (2026-12-10 08:06:45)
->=20
->=20
-> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
-> >=20
-> >=20
-> > On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> >>
-> >>
-> >> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
-> >>> Userspace has no generic way to tell whether a DRM device is a
-> >>> discrete or an integrated GPU.=C2=A0 A sysfs file can be read directl=
-y by
-> >>> scripts and udev rules, while an IOCTL needs a program to open the
-> >>> device and issue it.
-> >>>
-> >>> Add a gpu_type enum to struct drm_device that drivers can set before
-> >>> registering the device, and expose it as a read-only gpu_type file on
-> >>> the card and render nodes.=C2=A0 It reads "integrated" or "discrete".
-> >>>
-> >>> The file is only present when a driver sets the type, so a driver that
-> >>> has not been converted does not report a wrong answer.
-> >>>
-> >>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> >>> ---
-> >>> =C2=A0 Documentation/ABI/testing/sysfs-class-drm |=C2=A0 9 ++++++++
-> >>> =C2=A0 drivers/gpu/drm/drm_sysfs.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 38 ++++++++++++++++++=
-++=20
-> >>> + ++++++++++
-> >>> =C2=A0 include/drm/drm_device.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 25 +++=
-+++++++++++++++++
-> >>> =C2=A0 3 files changed, 72 insertions(+)
-> >>>
-> >>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/=20
-> >>> Documentation/ABI/testing/sysfs-class-drm
-> >>> index d23fed5e29a74..fc28b32357293 100644
-> >>> --- a/Documentation/ABI/testing/sysfs-class-drm
-> >>> +++ b/Documentation/ABI/testing/sysfs-class-drm
-> >>> @@ -6,3 +6,12 @@ Description:
-> >>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 used to displa=
-y the boot sequence.=C2=A0 If a display connected to
-> >>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 the device was=
- used to display the boot sequence the file will
-> >>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 be present and=
- contain "1".
-> >>> +
-> >>> +What:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /sys/class/drm/.../g=
-pu_type
-> >>
-> >> Can this be made as a generic dev_type?
-> >>
-> >> Thanks,
-> >> Lijo
-> >>
-> >=20
-> > Yeah of course.=C2=A0 Where are you going with this?=C2=A0 I wonder is =
-the enum=20
-> > sufficient enough when making this generic?
->=20
-> I thought accel type (+ any variants) could use the same.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/xe/i2c: incomplete IRQ teardown sync in xe_i2c_remove()
+  leaves UAF
+- [Low] drm/xe/i2c: unconditional xe_irq_synchronize_irq() in
+  xe_i2c_remove()
+--
 
-dev_type with "iGPU" or "dGPU" returns for integrated and discrete
-GPUs respectively might make this easier to consume, indeed.
+commit 3fd0d107ec41bced41d35e266ac1dc0838e3f98e
+Author: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-Regards, Joonas
+drm/xe/i2c: Fix teardown race condition in xe_i2c_remove
 
-> Thanks,
-> Lijo
+This patch adds a xe_irq_synchronize_irq() call between xe_i2c_irq_reset()
+and xe_amc_exit() in xe_i2c_remove() to wait for in-flight interrupt
+handlers before freeing AMC structures.
+
+> diff --git a/drivers/gpu/drm/xe/xe_i2c.c b/drivers/gpu/drm/xe/xe_i2c.c
+> index 27784636b7b78..ad84497fb6c29 100644
+> --- a/drivers/gpu/drm/xe/xe_i2c.c
+> +++ b/drivers/gpu/drm/xe/xe_i2c.c
+
+[ ... ]
+
+> @@ -322,6 +323,7 @@ static void xe_i2c_remove(void *data)
+>  	unsigned int i;
+> =20
+>  	xe_i2c_irq_reset(xe);
+> +	xe_irq_synchronize_irq(xe);
+>  	xe_amc_exit(i2c);
+
+[Severity: Medium]
+Does xe_irq_synchronize_irq() actually prevent a use-after-free on i2c->amc
+here?
+
+xe_i2c_remove() runs while xe->irq.enabled is still set and dg1_irq_handler=
+()
+remains active for other GPU interrupts.  xe_i2c_irq_reset() ends with a
+posted MMIO write clearing ACPI_INTR_EN with no posting read, and leaves any
+already-latched I2C_IRQ status bit set.
+
+Because no software gate is cleared before xe_irq_synchronize_irq(), a late
+or latched I2C_IRQ can still enter xe_i2c_irq_handler() while xe_amc_exit()
+runs:
+
+CPU0                                CPU1 (<hardirq>)
+xe_i2c_remove()
+  xe_i2c_irq_reset()
+    /* posted write, not flushed */
+  xe_irq_synchronize_irq()
+                                    /* latched I2C_IRQ fires */
+  xe_amc_exit()                     dg1_irq_handler()
+    cancel_work_sync(&amc->work)      xe_i2c_irq_handler()
+    kfree(i2c->amc)                     xe_i2c_handle_smbus_alert()
+                                          xe_amc_handle_alert()
+                                            queue_work(&i2c->amc->work)
+                                              <-- use-after-free
+    i2c->amc =3D NULL
+
+Clearing xe->i2c at the end of xe_i2c_remove() also has no trailing
+xe_irq_synchronize_irq() or READ_ONCE()/WRITE_ONCE() pairing with
+xe_i2c_irq_handler() before devres frees struct xe_i2c.
+
+Adding a posting read in xe_i2c_irq_reset(), disabling the IRQ path in
+xe_i2c_irq_present() before xe_irq_synchronize_irq(), and clearing i2c->amc
+before kfree() would close both windows.
+
+[Severity: Low]
+Can xe_irq_synchronize_irq() end up synchronizing an unowned IRQ in boot
+survivability mode?
+
+Unlike xe_i2c_irq_reset(), xe_i2c_remove() calls xe_irq_synchronize_irq()
+without checking xe_i2c_irq_present().  In boot survivability mode,
+enable_boot_survivability_mode() calls xe_i2c_probe(), and __xe_pci_probe()
+returns early before xe_irq_install() ever allocates or requests an IRQ.
+
+On non-MSI-X platforms with I2C such as Battlemage, xe_irq_synchronize_irq()
+then calls synchronize_irq(pdev->irq) on whatever legacy INTx GSI
+pcim_enable_device() assigned (or IRQ 0), potentially waiting on unrelated
+devices' handlers.
+
+Guarding xe_irq_synchronize_irq() with xe_i2c_irq_present() avoids this and
+skips unnecessary synchronization when XE_I2C_EP_CAP_IRQ is absent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210135058.9776=
+42-1-heikki.krogerus@linux.intel.com?part=3D2
