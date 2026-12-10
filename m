@@ -2,59 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED02A606A682
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A51606A325
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=h+eICEt2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfG0hjY6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 43E88112D18;
-	Thu, 10 Dec 2026 17:41:39 +0000 (UTC)
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net
- [93.77.172.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8FF8112D3A
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 17:41:30 +0000 (UTC)
-Received: from mail-nwsmtp-smtp-corp-main-66
- (mail-nwsmtp-smtp-corp-main-66.yp-c.yandex.net)
- by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id 30213C07C2;
- Thu, 10 Dec 2026 20:41:28 +0300 (MSK)
-Received: from [127.0.1.1]
- by mail-nwsmtp-smtp-corp-main-66 with ESMTPSA id JfXLnW1Xva60-mjO1WkUv;
- Thu, 10 Dec 2026 20:41:27 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
- s=default; t=1796924487;
- bh=OqdMasHrHcKGha/PZLo9skthT30erPiOjBi+FmC+jCQ=;
- h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
- b=h+eICEt2BcpB0fyy32YYkMcIj+Gd2QlBBh0q59ov6AZQCwNn2WLoROPAujxePFrfN
- TB4qajScCSuhRReRhESZJvms7R+r8n/OtX7ALDyNrcfl54upS8Xo+1ynkx5HeQgwOg
- IuYn2C+8+KnE0kO6VauPonNwvMrC2g8mRMlLdSfo=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-66;
- dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Thu, 10 Dec 2026 20:41:12 +0300
-Subject: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on aperture
- ackquisition
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC30F10E1B9;
+	Thu, 10 Dec 2026 17:45:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8161F10E909;
+ Thu, 10 Dec 2026 17:45:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B68E461F66;
+ Thu, 10 Dec 2026 17:45:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF65B1F00936;
+ Thu, 10 Dec 2026 17:45:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796924722;
+ bh=w1COVRdpThSVzjSfv+ikFkolLwPUJC9PcVb9hClKMpQ=;
+ h=From:Subject:Date:To:Cc;
+ b=EfG0hjY6YhJS6TIVH1vfaqUpKj73RivcO9/qrcI9c82sLmgqDcoJSqII61ubi1KXd
+ WnrY5s0TdUZCoqS7l5AD58/BO3y0R/S5mI6UzTXDqNO4s1Lk6iZMz5WhsbXQnJ4wnN
+ dTvw00lf/ED3L8lC45+ufUdIfPXc404TIy7R4yAUZt1c0dUIHmMheiWLw6XE2UOlwK
+ nPfNzRRDi6xmIa7Xsd3MEF5M76/cFLsVMKiVmf0kyYImEeQt4UsWoGRAeq+zlKEZrH
+ aM1DOhE9XDfY7YSQwL1viyhyNNcAa9HlzeKScJKc1iLlncuTtdT0wQkmBeSOs/EhJy
+ 9CPgUa+A518mQ==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [PATCH v2 00/16] IFPC support for A6xx
+Date: Thu, 10 Dec 2026 18:45:04 +0100
+Message-Id: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
-In-Reply-To: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
-To: Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
- Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBREf4V0bUkfgNaV/2GIqeUi1wjFXiAYw
+ r9bcO1mkpPMnFkYQUAgdk4WFmBCQt9FUIeEucZ2D+BYRWZKqEIKLfjge3TcFvN8w7p3PNdGV8c
+ M8soaFld9gBrn3Xgtf0zj/Qlu2DRbo0EafPjsl5Pcev/tk+SCF8aoUyatsVpdPFH6Hu3L+bZNY
+ 7ByXdcvgsHfrMcAAAA=
+X-Change-ID: 20261030-topic-a6xx_ifpc-5393d74e5da9
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Danila Tikhonov <danila@mainlining.org>, Jonathan Marek <jonathan@marek.ca>, 
+ Bjorn Andersson <andersson@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Demeter Barna <me@fromdisposition.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=3371;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=sOHUb25Dy1tGAAWKNdXUxthZys25EJk1Xh8s8Sjfn7I=;
+ b=SfXV+CbBtCRtaKRf+zvTSrOuuk9FRmWEGSmUq4DbXwyq4YUufnFXdIURRa7hCstkdakryVUTP
+ e54OoF/cNozAImuH+O78GELO0MIaJJVPepliYQiKqp/TDYGiHzYJK3w
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,194 +73,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With keep_bootcon, EFI earlycon can keep writing to the firmware
-framebuffer while a graphics driver takes over. Add a handoff option
-that unregisters it after framebuffer/drm device successfully acquires
-its aperture or when a conflicting-device removal helper is
-called. The option opt-in, default behavior is preserved.
+This series wires up IFPC on all A6xx GPUs that support it. I was able
+to validate it via a limited smoke test (kmscube not faulting +
+watching the newly added ifpc counter go up; I only have remote access
+to some of these) on SDM845 and SM8150.
 
-When handoff option is effective, unregister the EFI earlycon when a
-graphics device driver ackquires aperture (unless it was unregistered
-earlier).
+Please give this a test on your boards - expected behavior is no change
+except lower power consumption.
 
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  5 +++-
- drivers/firmware/efi/Kconfig                    |  1 +
- drivers/firmware/efi/earlycon.c                 | 36 +++++++++++++++++++++++--
- drivers/video/aperture.c                        | 13 ++++++++-
- include/linux/efi.h                             |  7 +++++
- 5 files changed, 58 insertions(+), 4 deletions(-)
+Changes in v2:
+- Split up the big 'Add A6xx IFPC' patch
+- Add a metric ton of bugfixes (thanks, robots)
+- Wire up all GPUs
+- Add the missing IFPC enable/disable markers in .submit
+- Don't use the perfcntr scaffolding for the IFPC counter
+- Add the 'Restore perf selectors after IFPC' patch for a6x
+- Also set GMU_CX_GMU_WFI_CONFIG=0x2 for A680 (thanks Akhil!)
+- Pick up tags
+- Link to v1: https://patch.msgid.link/20261030-topic-a6xx_ifpc-v1-0-6992841a9a32@oss.qualcomm.com
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd94..829bb01cc10d0 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1532,7 +1532,10 @@ Kernel parameters
- 			memory mapped framebuffer (if available). On cache
- 			coherent non-x86 systems that use system memory for
- 			the framebuffer, pass the 'ram' option so that it is
--			mapped with the correct attributes.
-+			mapped with the correct attributes. Pass 'handoff' with
-+			keep_bootcon to retain EFI earlycon until a graphics
-+			driver acquires a firmware framebuffer aperture. Options
-+			may be combined, e.g. earlycon=efifb,ram,handoff.
- 
- 		linflex,<addr>
- 			Use early console provided by Freescale LINFlexD UART
-diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
-index 29e0729299f5b..3dcfcd64b1f32 100644
---- a/drivers/firmware/efi/Kconfig
-+++ b/drivers/firmware/efi/Kconfig
-@@ -219,6 +219,7 @@ config EFI_DISABLE_PCI_DMA
- config EFI_EARLYCON
- 	def_bool y
- 	depends on SERIAL_EARLYCON && !ARM
-+	select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)
- 	select FONT_SUPPORT
- 	select ARCH_USE_MEMREMAP_PROT
- 
-diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
-index 4ff21ee4a0526..1ec2bfd42bf05 100644
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@ -14,15 +14,25 @@
- 
- #include <asm/early_ioremap.h>
- 
--static const struct console *earlycon_console __initdata;
-+static struct console *earlycon_console;
- static const struct font_desc *font;
- static u16 cur_line_y, max_line_y;
- static u32 efi_x_array[1024];
- static u32 efi_x, efi_y;
- static u64 fb_base;
- static bool fb_wb;
-+static bool fb_handoff;
- static void *efi_fb;
- 
-+void efi_earlycon_unregister(void)
-+{
-+	if (!earlycon_console || !fb_handoff)
-+		return;
-+
-+	if (console_is_registered(earlycon_console))
-+		unregister_console(earlycon_console);
-+}
-+
- /*
-  * EFI earlycon needs to use early_memremap() to map the framebuffer.
-  * But early_memremap() is not usable for 'earlycon=efifb keep_bootcon',
-@@ -216,6 +226,28 @@ efi_earlycon_write(struct console *con, const char *str, unsigned int num)
- 	}
- }
- 
-+static void __init efi_earlycon_parse_options(const char *opt)
-+{
-+	fb_wb = false;
-+	fb_handoff = false;
-+
-+	if (!opt)
-+		return;
-+
-+	while (*opt) {
-+		size_t len = strcspn(opt, ",");
-+
-+		if (len == 3 && !strncmp(opt, "ram", len))
-+			fb_wb = true;
-+		else if (len == 7 && !strncmp(opt, "handoff", len))
-+			fb_handoff = true;
-+
-+		opt += len;
-+		if (*opt)
-+			opt++;
-+	}
-+}
-+
- static int __init efi_earlycon_setup(struct earlycon_device *device,
- 				     const char *opt)
- {
-@@ -230,7 +262,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
- 	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
- 		fb_base |= (u64)si->ext_lfb_base << 32;
- 
--	fb_wb = opt && !strcmp(opt, "ram");
-+	efi_earlycon_parse_options(opt);
- 
- 	xres = si->lfb_width;
- 	yres = si->lfb_height;
-diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-index 2b5a1e666e9b2..249b037562103 100644
---- a/drivers/video/aperture.c
-+++ b/drivers/video/aperture.c
-@@ -2,6 +2,7 @@
- 
- #include <linux/aperture.h>
- #include <linux/device.h>
-+#include <linux/efi.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/pci.h>
-@@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
- 					      resource_size_t base,
- 					      resource_size_t size)
- {
--	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-+	int ret;
-+
-+	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-+	if (!ret)
-+		efi_earlycon_unregister();
-+
-+	return ret;
- }
- EXPORT_SYMBOL(devm_aperture_acquire_for_platform_device);
- 
-@@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t base, resource_size_t size)
- int aperture_remove_conflicting_devices(resource_size_t base, resource_size_t size,
- 					const char *name)
- {
-+	efi_earlycon_unregister();
-+
- 	/*
- 	 * If a driver asked to unregister a platform device registered by
- 	 * sysfb, then can be assumed that this is a driver for a display
-@@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
- 	resource_size_t base, size;
- 	int bar, ret = 0;
- 
-+	efi_earlycon_unregister();
-+
- 	sysfb_disable(&pdev->dev);
- 
- 	for (bar = 0; bar < PCI_STD_NUM_BARS; ++bar) {
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 3ac5befcfbc05..615202866223f 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -719,6 +719,13 @@ efi_guid_to_str(const efi_guid_t *guid, char *out)
- }
- 
- extern void efi_init (void);
-+#ifdef CONFIG_EFI_EARLYCON
-+void efi_earlycon_unregister(void);
-+#else
-+static inline void efi_earlycon_unregister(void)
-+{
-+}
-+#endif
- #ifdef CONFIG_EFI
- extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode, if possible */
- #else
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Sean Paul <sean@poorly.run>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Danila Tikhonov <danila@mainlining.org>
+To: Jonathan Marek <jonathan@marek.ca>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
 
--- 
-2.56.1
+---
+Konrad Dybcio (16):
+      drm/msm/a6xx: Name CP_ME_INIT ordinals
+      drm/msm/a6xx: Configure GMU WFI state
+      drm/msm/adreno: Use chip IDs for model helpers
+      drm/msm/a6xx: Protect GMU DTCM in the A660-family CP_PROTECT table
+      drm/msm/a6xx: Program SP_DBG_ECO_CNTL ECO on A635
+      drm/msm/a6xx: Fix up some magic writes for A690
+      drm/msm/a6xx: Clear boot slumber before legacy GMU shutdown
+      drm/msm/a6xx: Expose GMU IFPC entry count in debugfs
+      drm/msm/a6xx: Add A6xx IFPC support
+      drm/msm/a6xx: Restore perf selectors after IFPC
+      drm/msm/a6xx: Add IFPC tables for Adreno 630
+      drm/msm/a6xx: Add IFPC tables for Adreno 640/680
+      drm/msm/a6xx: Add IFPC tables for Adreno 650 family
+      drm/msm/a6xx: Wire up IFPC on A615-family GPUs
+      drm/msm/a6xx: Wire up IFPC on A690
+      [RFT] drm/msm/a6xx: Wire up IFPC on A623
+
+ drivers/gpu/drm/msm/Makefile                       |   2 +-
+ drivers/gpu/drm/msm/adreno/a6xx_catalog.c          | 293 ++++++++++++++++++++-
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c              |   3 +
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c              | 230 +++++++++++++---
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.h              |  12 +-
+ drivers/gpu/drm/msm/adreno/a6xx_hfi.c              |  11 +-
+ drivers/gpu/drm/msm/adreno/a8xx_gpu.c              |  31 +--
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h            | 115 ++++----
+ drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml  |   1 +
+ .../gpu/drm/msm/registers/adreno/adreno_pm4.xml    |  28 ++
+ 10 files changed, 594 insertions(+), 132 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261030-topic-a6xx_ifpc-5393d74e5da9
+
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
