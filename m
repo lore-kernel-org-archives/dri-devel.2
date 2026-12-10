@@ -2,141 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F54C606A325
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94405606A336
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YHEwBMXX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hvTAOBgK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EBDs5QQV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A3BA4112B23;
-	Thu, 10 Dec 2026 14:01:02 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D79EC112B38
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:00:48 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BAAJIn02667649
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:00:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- Ed3LX5nqMHrlAgRV0iR98uX23tOovJpqWPrVqPf9Z30=; b=YHEwBMXXL9/ZWSnR
- 4PuOzsl2HFewlF8rhd7E2KjmyB7kC0tqFnynjutHzbBCnEEp2DfBOPWBQmIoJ/Ul
- xCFSK08fNy0XdkbBPDxxe0QNIqqCDlPTga/5IYzqMIaFwY556nlOho/1Rv9UUFEW
- 3w2IdXWmZAxXZ4Qaa15W0b5J+pR1FAy6tQXwSq0KWzTrgsS8vXYSz8H7JPE4DNJq
- LYF/Jdi1hp5QC8YHnIw8zh6P4+aBrur5oV7Am51hTDZ7Zq7phMDQyLm5deHa+gdN
- 1DRSUFLEpnWqgrXFNzewZmijMISL9mTTn580irprOt5skPI1MjYJVa9PzB1qM/WR
- 6v6ICA==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s0rf4-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:00:46 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-5360b8cf8f5so3982731cf.3
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 06:00:46 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0DCC9112B24;
+	Thu, 10 Dec 2026 14:06:14 +0000 (UTC)
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7DA4A112B24
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:06:08 +0000 (UTC)
+Received: by mail-dl1-f54.google.com with SMTP id
+ a92af1059eb24-1b3ae17c535so85308c88.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 06:06:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796911245; x=1797516045;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Ed3LX5nqMHrlAgRV0iR98uX23tOovJpqWPrVqPf9Z30=;
- b=hvTAOBgKL7VT4zFPPSb3kF9hec9trYfptxf0X67ReYD/oyZ19w33AUiV5v/llcGP2X
- fd5dDYXMmC+Th+FOmoVGxdMNJYuakfUo4iKRsvEg+Cs4xj/HPQatPddj8jh7VZ7uc/Yq
- pfyEmGprQfdu0kXJ/iYUklBSWtwJ89UjC66MdW2pEnGkpb/ZjBE5S8Ljt0+7xiw8kEtO
- 2j/FKvf99RKSEl7OQLane/j1xvJOBLvRTFqki/3TQ2stUZiZ30kVwqEHTdVRal6cxkBk
- 1v/KRBkAHPMtbtG6JMwNISOOvYPeDLjz5n7KRsomC1cVO4xId78u4wLEjrRMJviO64oF
- JFYw==
+ d=gmail.com; s=20260707; t=1796911568; x=1797516368; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=h0rQ/pRmoomF1EmMRrVV7dL++O2/Y2xAwH3ZPzVGvAU=;
+ b=EBDs5QQVelld40nyOI1KiAaU63Ttx6InVlWDwzOGqM+Hni/cn8lJVmpidIje9aFI6r
+ x06gr4+6kEO8q9tFgDe+3ClNVvJcH3weNeJZfQHH39Vbae6iJklwwPfDOG0hQkB1lnt+
+ fCPuONwdQPKp8Jyvis5nrVi1Giby0cU86hYWXxAqfJDM9R6OV32mEDQreoFgNndX6oXu
+ xj9xPBY/sCv1fScqbN5sjB66JqUrpp/wD3FGym1k88ZasSYxu/tuOjj92ncs4Ebja0Y2
+ lhXOgxpzqUMqIhM9NZk88+wHem38g82nnzY6SeHxTI7XIiYNvAuUG5YFenLzmoYrPFUG
+ LCQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796911245; x=1797516045;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ed3LX5nqMHrlAgRV0iR98uX23tOovJpqWPrVqPf9Z30=;
- b=IGoM0fzX9/7oQhkrcnFkYrB+dYiElbFGb9xzTiK75cT2ONIpTAQ7m1H1S62K57qE5C
- Yy6C+z9QigPXXRE440ZZtDCo9LzcKdk3IYilTgRYSCKrLkZukcLzQ9P+R7aj+I21i/XT
- elDJewUAEZDUPg8NW4C4nOTg7k+7O3auKewi7ZGISNGTI8PVu52J1O0UWQvpul7vYLrM
- DyPKFqImoKTa6NhrzWEA06mGW5RWMKOUfIUy1Ry69Nq2lwazMu4tDstr9Z/iv9k+43sf
- lZ6WgWGDGdkxnjgcK1d7UyT764pXhARCCJNzXRdnQPwRc2Uq4BIdMqlJV5/MjXmgkt46
- vbgw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHZQeGg7UOf+L6YmB2uw7sHeLhF8zpuKJPOz/yibar1EymyGSRG3cu8RMoW+dnaRAAS/yZQjL/Lm30=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z829xRCZuzdXRgP6Sochtesv6olJLnUs8FvHUhw03sL6p+CPMiu
- c3UUHjZEkCTg7tTo4U9ct6gUkICrP/0emxTK2z3ChjDgy/vmGYETMR7vjdJf4xBzI7A4oaLO4ST
- cA0Lb7Yeg5SsycNpUhm2WmTIL4Kali0IuRhQZgany4kQ8aFQA+dkTNckmj9c8vRnrZoYTv3s=
-X-Gm-Gg: AZFdTZcyAtc7mJkpLaIds0Uaxcf+5cAb5vv1l1qYeeF+7HGAk3Kmw4Et4BW46HXimzP
- W69rgp4Ie6JhAiO8ZIOoJHfZyYt8KB8L+GfITtIMuAILAkgt5RUYREYvIN2Ux+bCWvkzLWgTneC
- kM4K1G4SICbPqRhhveSihWQuX+NayEOWvIT1XSxh+2xBWozkzQu9+hBu8AddrpJlt5mEkHYjuLf
- kU69VtYy780A0M1bt8uSKAod5GXYsdjLtvmuma4VFC+eotdC+MA71nzaBfgs3phmkcyOTAuMs0D
- DD5Q/tsce/TPbIxzmcJ7sc08hxyD0ZcnloMGqhroj4KYymQpzeyk5W3hQviMUvJEslm4SDDc40e
- Rr5++tzUgvLBwPIo7hN/86EIzxVW8QoIhYnaKltszz7qU3uqYGrOUIq/nbSpGKgBR7HED+Yg=
-X-Received: by 2002:a05:622b:298:20b0:55d:3123:cc62 with SMTP id
- d75a77b69052e-55e84fa7380mr65813731cf.1.1796911245287; 
- Thu, 10 Dec 2026 06:00:45 -0800 (PST)
-X-Received: by 2002:a05:622b:298:20b0:55d:3123:cc62 with SMTP id
- d75a77b69052e-55e84fa7380mr65808511cf.1.1796911242120; 
- Thu, 10 Dec 2026 06:00:42 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
+ d=1e100.net; s=20260707; t=1796911568; x=1797516368;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=h0rQ/pRmoomF1EmMRrVV7dL++O2/Y2xAwH3ZPzVGvAU=;
+ b=WImqxHxgBQcl9nQNa6caX5D4as9Pxjd0oNHRbQ2y2qWgiGhNFb0AqJ9+n0R9wPgX7E
+ B6FQm6iOpWreno4umHVz/3LMywKF4Xn98/N0LY5YM24rBzFcJ9GFWmOxmk/03xbG4vN3
+ AQjuQWS94hqf9HlKOsLngZKoCGeFz6XZ8S6KT2vJUFi2itddBamPSrDtqVrH0FI4xrg3
+ k+qDZk/6f7HxV5dZ9vnYYzKNsqBf7Xq79Ku9rU67uzNwCcHHmPlUW2/GSJAQbhM9ssbi
+ w2oOIgeLDo4XiN6klLILIG/sAiSYXh7FOoXLGehcPcSk8klkfQs4C5AeX4pbPY9kMx4q
+ T+0g==
+X-Gm-Message-State: APuU4Z9ieUK+02cZtuVrokzRI4SwRHBXWuegymC+pcB6Q65wBBpnGH/l
+ A9INYat47alqeTIxz8NjrdT1M6vD7pMV2Xd3v+GlM/Bdzb/mY1EdusKN
+X-Gm-Gg: AZFdTZfEWeRXxfa2uBnvLS6OMfkxQt+j+VcI6jFL5cxblkHrqboddnlK87GW8KyCjZn
+ n3NoW3++62+r8IT60H7whVB8jwKteFnj/lGt/kQnUVtBQVB3Fkv/8d+Mf60wdOhLm3YmrV6Jvcf
+ mkktsO4hNwAanwiC55DvXsLHxU/zaxNkEIKHTVNgSYL6QZV9TNhO7J+yEuDfjJ6VWxtTfOfFPOT
+ UsFh4Ttdms2PGDrG/iK2HvqniXHHlc/98o9hDeORAFzFgfbcQGbXOi+3XpwbXpMSbQIhp2pjk1l
+ BgHtYMbeexOghFpkcy9W80JaIJOTSG8dkeSkPhviVy+yb1gzJQWhFeSLeOtfaK64AFyynnP7IaJ
+ 31aU+4GIxmYQv85mif+77w9VMn8sn91hui9iBJuKV+RpLmXmqC5dbk3TRcq9xXUhn8aWdQeJHcC
+ +kqyEUb1T7/cc/PJAuP+F6B5a5KlKKSffeFpmokOFndDOMYS9FabS7h5UE3TfhVC/G3p4QV6PlI
+ H1faGzcQvJQYppjcyF/Wr07CiTDQ5Q4JqqbiuO+XRfN+3fpL/o+7VpHlfbAJ6BS7cFH/7qRN4/B
+ Lu2koweLsR6G+jYJZ8l3ku3+gFhAXVnpp0/UwFxE/B2qJXkoDaCiIsIKDvH5XzJIaLw73+pmH6+
+ 2VnDjjpEkJ5mM7HNkZ/05mGc3EqfICdRqRcKc8DOYkr+/hdgd9OMr5ZAG
+X-Received: by 2002:a05:701a:ccd8:20b0:144:fd17:3b21 with SMTP id
+ a92af1059eb24-1b601ae746dmr6642133c88.0.1796911567413; 
+ Thu, 10 Dec 2026 06:06:07 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5597bf7ce1sm193523666b.39.2026.12.10.06.00.39
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 06:00:41 -0800 (PST)
-Message-ID: <904d5a6e-4426-4046-8062-fef9d50a613e@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 15:00:39 +0100
+ a92af1059eb24-1b5fe5a16ccsm20295615c88.2.2026.12.10.06.06.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 06:06:06 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org
+Subject: [PATCH v5] dma-buf/sync_file: don't truncate the size of the fence
+ info array
+Date: Thu, 10 Dec 2026 23:05:27 +0900
+Message-ID: <20261210140551.48711-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261210041432.5286-1-z2ad0nam@gmail.com>
+References: <20261210041432.5286-1-z2ad0nam@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sdm845: Describe the SLPI fastrpc
- compute banks
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org
-References: <20261210-sdm845-slpi-v1-0-b6060bab638a@oss.qualcomm.com>
- <20261210-sdm845-slpi-v1-2-b6060bab638a@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261210-sdm845-slpi-v1-2-b6060bab638a@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfX+n5fG9R8vOsh
- Mu5Ns6dkksS2dHMJXe+BjmEOhn+Y5Ab069cSqBRYm7/UwhbdDQyq+Wo4f/vBayUGB+duvlyHhjW
- 480w82ytEzlUxnxIcYn1yhSsdGqPQuNeYnk/qUrLD6hiyqw57LIflR104UKKD7aVG97rHq/IQGG
- mtyuyiDYCIiDhQJy7/8irFvdk2/HGDehIUN8ADm4nEl9j+duizdgbRoxPGoejrT7BDH2onl1QHR
- gTNra0jAyTpABtmAPrCyHhE3q9cn1MMDubNhCMYJSaTVDEWLz2GpeD/In5du8Gc1+S/5TO3bQte
- kGBygDeXRkOGkk5RM2HtjXEQGRBVYR/z9WRCppnDtelRsixXK/0oQlTsKhsT5rvPrj3gH8MckCS
- QW+1YHY4Oq2A8HToIQt5ynWFOJx8EFOAkKJhcges6VCLyp9FGZ7dRX4eHsOSiMeXY9YCD337g4Z
- Yikn2UsTashUS/8Yvdg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfX2dFGWeyptnGf
- 4GvcXtXGL+Qncg6LNCod8L3RwPx0dBcZ2mTNGgGdOKGUZtSKRrsDLdp3HOIqFnAEZaOjhlNg3y9
- uMxoWMQMbyJzQ+n+f7tg6oDMhTtqkt0=
-X-Proofpoint-ORIG-GUID: hDrykXRNMB-Fyv6lnZDExZs7KS9xyfJr
-X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1ab08e cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=dwSrJAkDpYlKAi3w9eMA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-GUID: hDrykXRNMB-Fyv6lnZDExZs7KS9xyfJr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
- priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100055
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -148,50 +88,135 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 2:21 PM, Dmitry Baryshkov wrote:
-> The SLPI fastrpc node has a single compute bank with session ID 0 and
-> no iommus, so its sessions go out on the SLPI's default stream 0x7a0.
-> That stream is owned by the hypervisor and only reaches memory assigned
-> to SSC_Q6: any buffer outside the fastrpc reserved pool is a fatal SMMU
-> fault that resets the SoC.
-> 
-> The SLPI has compute banks on streams 0x7a1-0x7a3, selected by session
-> IDs 1-3, the same layout as later SoCs. Describe them instead.
-> 
-> This depends on the fastrpc driver placing SDM845 SLPI session buffers
-> in their session ID window.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
-> Depends on patch 1 ("misc: fastrpc: Place SDM845 SLPI session buffers in
-> their SID window"). Please merge this only after it has landed.
-> ---
->  arch/arm64/boot/dts/qcom/sdm845.dtsi | 17 +++++++++++++++--
->  1 file changed, 15 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845.dtsi b/arch/arm64/boot/dts/qcom/sdm845.dtsi
-> index 97897dd1ecf8..f08ec998da3f 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sdm845.dtsi
-> @@ -3525,9 +3525,22 @@ fastrpc {
->  					#address-cells = <1>;
->  					#size-cells = <0>;
->  
-> -					compute-cb@0 {
-> +					compute-cb@1 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <0>;
-> +						reg = <1>;
-> +						iommus = <&apps_smmu 0x7a1 0x0>;
+sync_file_ioctl_fence_info() counts the fences with
+dma_fence_unwrap_for_each() and stores num_fences * sizeof(*fence_info)
+in a __u32. The iterator returns the entries of a dma_fence_array again
+for every dma_fence_chain link that contains it, so the count is not
+limited by the number of fences that exist, and a user with access to a
+render node can make it large enough for the multiplication to wrap.
+kzalloc() then returns a buffer much smaller than num_fences entries,
+and the second loop writes fence info past its end, an out-of-bounds
+write on the kernel heap:
 
-no dma-coherent?
+  BUG: KASAN: slab-out-of-bounds in sync_file_ioctl+0x9eb/0xaf0
+  Write of size 4 at addr ffff888013a84c40 by task python3/115
+  [...]
+  The buggy address is located 0 bytes to the right of
+   allocated 64-byte region [ffff888013a84c00, ffff888013a84c40)
 
-Konrad
+Keep the count in a u64, which does not wrap around in practice, also
+on 32-bit. A count too large for kmalloc() whose size did not wrap
+already failed with -ENOMEM, but only after a warning in the allocator,
+and the num_fences = 0 size query reported such a count although it
+could not be retrieved, wrapped to 32 bits once it passed U32_MAX.
+Check the count against KMALLOC_MAX_SIZE right after counting, so both
+fail with -ENOMEM without the warning, and allocate the array with
+kcalloc() instead of computing its size by hand.
+
+The copy to userspace also used the size from the first loop. Signaled
+chain links can be garbage collected before the second loop, which
+then fills fewer entries, so copy only the entries that were filled.
+
+The problem was found, and this change and its tests were prepared,
+with the help of an AI coding assistant (Claude).
+
+Fixes: 519f490db07e ("dma-buf/sync-file: fix warning about fence containers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+---
+Changes in v5:
+- Count in a u64 again, incremented with ++, instead of a size_t with
+  size_add(), as suggested by Christian König in his review of v3.
+
+Changes in v4:
+- Check the count against KMALLOC_MAX_SIZE before the num_fences = 0
+  size query, so the query no longer returns a truncated count (pointed
+  out by the Sashiko review of v3).
+
+Changes in v3 (v1 and v2 were not posted to a list):
+- Don't use __GFP_NOWARN. kcalloc() still warns on 64-bit for a size
+  above KMALLOC_MAX_SIZE, so check the count against that first.
+- Drop the u64 count and the U32_MAX check. Count in a size_t and
+  leave the multiplication to kcalloc(). size_add() keeps the count
+  from wrapping on 32-bit.
+
+v4: https://lore.kernel.org/dri-devel/20261210041432.5286-1-z2ad0nam@gmail.com/
+v3: https://lore.kernel.org/dri-devel/20261210002201.1967-1-z2ad0nam@gmail.com/
+
+Runtime tested on v4 with QEMU/KVM, x86_64, KASAN and mainline
+07aa4b02beee: the reproducer's call and the size query for its count
+fail with -ENOMEM with no KASAN report or warning, a count at the limit
+is still reported, and ordinary sync_files report the same counts and
+entries as before. v5 only changes how the counter is kept and was
+compile tested on x86_64 and i386 with W=1 and sparse, with no new
+warnings. Not tested at runtime on 32-bit or on GPU hardware. A
+reproducer is available.
+
+ drivers/dma-buf/sync_file.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
+index 2166bbdf7e..b098d6434a 100644
+--- a/drivers/dma-buf/sync_file.c
++++ b/drivers/dma-buf/sync_file.c
+@@ -298,10 +298,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+ 	struct sync_fence_info *fence_info = NULL;
+ 	struct dma_fence_unwrap iter;
+ 	struct sync_file_info info;
+-	unsigned int num_fences;
+ 	struct dma_fence *fence;
++	u64 num_fences;
+ 	int ret;
+-	__u32 size;
+ 
+ 	if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+ 		return -EFAULT;
+@@ -309,10 +308,19 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+ 	if (info.flags || info.pad)
+ 		return -EINVAL;
+ 
++	/*
++	 * The entries of a fence array are returned again for every chain
++	 * link which uses it, so this count is not limited by the number of
++	 * fences which exist. Refuse more entries than can be allocated
++	 * below, also for the size query.
++	 */
+ 	num_fences = 0;
+ 	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
+ 		++num_fences;
+ 
++	if (num_fences > KMALLOC_MAX_SIZE / sizeof(*fence_info))
++		return -ENOMEM;
++
+ 	/*
+ 	 * Passing num_fences = 0 means that userspace doesn't want to
+ 	 * retrieve any sync_fence_info. If num_fences = 0 we skip filling
+@@ -329,8 +337,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+ 	if (info.num_fences < num_fences)
+ 		return -EINVAL;
+ 
+-	size = num_fences * sizeof(*fence_info);
+-	fence_info = kzalloc(size, GFP_KERNEL);
++	fence_info = kcalloc(num_fences, sizeof(*fence_info), GFP_KERNEL);
+ 	if (!fence_info)
+ 		return -ENOMEM;
+ 
+@@ -342,8 +349,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+ 		info.status = info.status <= 0 ? info.status : status;
+ 	}
+ 
++	/* Signaled chain links can be garbage collected between the loops. */
+ 	if (copy_to_user(u64_to_user_ptr(info.sync_fence_info), fence_info,
+-			 size)) {
++			 num_fences * sizeof(*fence_info))) {
+ 		ret = -EFAULT;
+ 		goto out;
+ 	}
