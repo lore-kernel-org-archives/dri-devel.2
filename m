@@ -2,51 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FAC606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEB9606A32F
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FoeWpbKQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUy6vqRu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8194C10E917;
-	Thu, 10 Dec 2026 17:31:34 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA681112CE8
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 17:31:27 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 12B0A1A1A21;
- Thu, 10 Dec 2026 17:31:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id DA5AC60861;
- Thu, 10 Dec 2026 17:31:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 4A70311ED1318; Thu, 10 Dec 2026 18:31:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796923881; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=mnS1dIhhsZtEQYKW+q8QSu4MWe528s4E/lNKKscM91w=;
- b=FoeWpbKQSSq+6uXDw+SGQT5UHuXpKQz7rC1SbCcI5ulTvlxHD4roolBQaNqCywFasPbPO+
- ZdzaQ2hCgbWYgBCGf0w2w2J+DZU5XEH1uGaY3B5zwxXoYHTBT4rQgLY5ybEkmnQ7bMqwNx
- lT1gOsYX/2P6CWBP9Lc9RJd//njHyYee+RZilnbh9WNNzuIkQJC+CHVILdaIYcNhPvTzIY
- 2I+f4bo8DJyZrIW2PBrWcYXvH1C20Y2UnJYLA8/WHUrshG9D+uibBW11rm4YQzUbJUGEcb
- fJGdWR2uRhBCrYvRPj0spoHybzfFYiO8P8ApjPLjIIwgovDXZ9WFqS4U9n88zQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v3 11/21] phy: cadence-torrent: rework subnode parsing and
- lane validation
-Date: Thu, 10 Dec 2026 18:31:18 +0100
-Message-ID: <ih2vbs7IRUaBaE2l87SMVw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261713@kernel.org>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-11-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261713@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 297D610ED60;
+	Thu, 10 Dec 2026 17:33:31 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8853410ED69;
+ Thu, 10 Dec 2026 17:33:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5D63045220;
+ Thu, 10 Dec 2026 17:33:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D7E1F0092B;
+ Thu, 10 Dec 2026 17:33:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796924004;
+ bh=1jr//RhFZrlJWdoIhJjXgtNVAe4qoAmHoDDMx2GrlUo=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=nUy6vqRuizcfn8RxLyzkAqLGgljBO3CmL4K3ljDFIy/6dMp8Oql94ffcbxgO3FqyZ
+ 3SxfSC8RlSl1u/oLpL8RvBAGaNGHxKDWyUiBwRVy4CL2kJcJxzj28WLl827GHt1ds+
+ NUEeAS07km/fhPTKgteM7nO6wIeskOUVRYUgov50S9i+UDfD9IC+6n1RVRGFPDgtB/
+ QHNdGSd2WdMztc7BQws2KR/blYLYXZlC1luWnY3qnxBfM0Vdfh7q5ePRJcl1g1h5NT
+ iNGOz8P8SbXsTDpfmdUIQenNIFCAYwR4a34t/hppzMbPn4QtgQ/AJ1Lceyqvl7qtQr
+ kJ+DVRhmWCGMA==
+Message-ID: <sashiko-outbox-261754@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/drm_gpusvm: Convert drm_gpusvm_range flags to u16
+To: "Jonathan Cavitt" <jonathan.cavitt@intel.com>,
+ dri-devel@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+In-Reply-To: <20261210172424.1280627-3-jonathan.cavitt@intel.com>
+References: <20261210172424.1280627-1-jonathan.cavitt@intel.com>
+ <20261210172424.1280627-3-jonathan.cavitt@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 10 Dec 2026 17:33:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,90 +51,97 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 6:11=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: integer overflow in tp_set_used_lanes()
->   lane check
-> --
->=20
-> commit a24a9b1238e2c1abd7cd1bbefe12fac6023593e8
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rework subnode parsing and lane validation
->=20
-> This commit extracts per-subnode PHY setup into tp_add_phy_from_of_subnod=
-e(),
-> replaces the total lane count check with available and used lane bitmasks,
-> moves max_bit_rate into struct tp_link, and maps the DPTX register resour=
-ce
-> once when a DP link is present.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index a9cc6fef87c7d..05ebed86c5dbd 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -2544,6 +2540,173 @@ static int cdns_torrent_clk(struct tp_data *tp_=
-data)
-> >  	return ret;
-> >  }
-> > =20
-> > +static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 n=
-um_lanes)
-> > +{
-> > +	u8 mask_available_lanes;
-> > +	u8 mask_lanes;
-> > +
-> > +	if (((mlane + num_lanes) > MAX_NUM_LANES) || num_lanes =3D=3D 0)
-> > +		goto invalid_lanes;
-> > +
-> > +	mask_lanes =3D GENMASK_U8(mlane + num_lanes - 1, mlane);
-> > +	mask_available_lanes =3D tp_data->init_data->mask_available_lanes;
-> > +
-> > +	if ((mask_lanes & mask_available_lanes) !=3D mask_lanes)
-> > +		goto invalid_lanes;
-> > +
-> > +	if (mask_lanes & tp_data->mask_used_lanes)
-> > +		goto invalid_lanes;
-> > +
-> > +	tp_data->mask_used_lanes |=3D mask_lanes;
-> > +	return 0;
->=20
-> [Severity: Medium]
-> Can mlane + num_lanes overflow u32 and bypass the lane validation here?
->=20
-> tp_add_phy_from_of_subnode() passes the u32 devicetree properties reg and
-> cdns,num-lanes directly to tp_set_used_lanes().  With mlane =3D 2 and
-> num_lanes =3D 0xffffffff, mlane + num_lanes wraps to 1, GENMASK_U8(0, 2)
-> evaluates to 0, and both bitmask checks pass.
->=20
-> The truncated u8 values on struct tp_link (mlane =3D 2, num_lanes =3D 255)
-> then cause out-of-bounds indexing into the 4-element lane register arrays
-> such as tp_data->reg_tx_lane_cdb[] in tp_phy_init().
->=20
-> Checking mlane >=3D MAX_NUM_LANES || num_lanes =3D=3D 0 ||
-> num_lanes > MAX_NUM_LANES - mlane avoids the wrap-around.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/gpusvm: build failure in amdxdna_gem.c after flags u16
+  conversion
+- [Low] drm/gpusvm: stale range->flags.partial_unmap in DOC: Examples
+- [Low] drm/gpusvm: stale @flags.inline_dma_mapping in drm_gpusvm_pages
+  doc
+--
 
-The user really should not put that in the DTS, however since the fix
-it quite simple, this will be fix in v4
+commit 6c5f5faa8afbd866d7fe522c5ed6d99cf762a8de
+Author: Jonathan Cavitt <jonathan.cavitt@intel.com>
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+drm/drm_gpusvm: Convert drm_gpusvm_range flags to u16
 
+This commit replaces struct drm_gpusvm_range_flags with a u16 bitmask and
+updates drm_gpusvm and xe_svm to use DRM_GPUSVM_RANGE_FLAGS_* constants.
 
+> diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
+> index 7980c25f806d9..a3050069be476 100644
+> --- a/drivers/gpu/drm/drm_gpusvm.c
+> +++ b/drivers/gpu/drm/drm_gpusvm.c
 
+[ ... ]
+
+> @@ -2059,18 +2059,16 @@ void drm_gpusvm_range_set_unmapped(struct drm_gpu=
+svm_range *range,
+>  				   unsigned int pages_count,
+>  				   const struct mmu_notifier_range *mmu_range)
+>  {
+> -	struct drm_gpusvm_range_flags range_flags =3D {
+> -		.__flags =3D range->flags.__flags,
+> -	};
+> +	u16 flags =3D range->flags;
+> =20
+>  	drm_gpusvm_pages_set_unmapped(range->gpusvm, pages, pages_count);
+> =20
+> -	range_flags.unmapped =3D true;
+> +	flags |=3D DRM_GPUSVM_RANGE_FLAGS_UNMAPPED;
+>  	if (drm_gpusvm_range_start(range) < mmu_range->start ||
+>  	    drm_gpusvm_range_end(range) > mmu_range->end)
+> -		range_flags.partial_unmap =3D true;
+> +		flags |=3D DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP;
+>  	/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
+> -	WRITE_ONCE(range->flags.__flags, range_flags.__flags);
+> +	WRITE_ONCE(range->flags, flags);
+>  }
+
+[Severity: Low]
+Should the DOC: Examples block in drivers/gpu/drm/drm_gpusvm.c also be
+updated for this change?  The __driver_garbage_collector() example still
+checks range->flags.partial_unmap, which is no longer valid C now that
+range->flags is a u16 and should test DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP.
+
+[ ... ]
+
+> diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
+> index a78fec1cd3f5b..adaa529c53f51 100644
+> --- a/include/drm/drm_gpusvm.h
+> +++ b/include/drm/drm_gpusvm.h
+> @@ -148,26 +148,11 @@ struct drm_gpusvm_pages {
+>  	u16 flags;
+>  };
+
+[Severity: High]
+Does the conversion of struct drm_gpusvm_pages.flags to u16 in commit
+"drm/drm_gpusvm: Convert drm_gpusvm_pages flags to u16" break the build
+when CONFIG_DRM_ACCEL_AMDXDNA is enabled?
+
+drivers/accel/amdxdna/amdxdna_gem.c embeds struct drm_gpusvm_pages in
+struct amdxdna_umap and still accesses mapp->pages.flags.unmapped in
+amdxdna_hmm_invalidate(), amdxdna_umap_match(), amdxdna_umap_stale(),
+amdxdna_hmm_unreg_umaps(), and amdxdna_gem_umap_populate().  Those sites
+need to test mapp->pages.flags & DRM_GPUSVM_PAGES_FLAGS_UNMAPPED in that
+earlier commit to keep the series bisectable.
+
+[Severity: Low]
+In the kernel-doc for struct drm_gpusvm_pages in include/drm/drm_gpusvm.h,
+the @dma_addr and @inline_addr descriptions still refer to
+@flags.inline_dma_mapping after commit "drm/drm_gpusvm: Convert
+drm_gpusvm_pages flags to u16".  Should those be updated to reference
+DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210172424.1280=
+627-1-jonathan.cavitt@intel.com?part=3D2
