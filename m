@@ -2,45 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B50E606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 09:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E1C606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 09:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHyOU/gU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFFAC1128CB;
-	Thu, 10 Dec 2026 09:15:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E9DF10E081;
+	Thu, 10 Dec 2026 09:20:22 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F2F7112852;
- Thu, 10 Dec 2026 09:15:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5167510E081
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 09:20:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9290461EE4;
- Thu, 10 Dec 2026 09:15:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FCC51F0092B;
- Thu, 10 Dec 2026 09:15:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 64A006242E;
+ Thu, 10 Dec 2026 09:20:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A0D1F0092B;
+ Thu, 10 Dec 2026 09:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796894124;
- bh=fjRS0yvGHkTQ6OkF4V0dl5h3qjgdcAKQEV0L4v8A6U4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mHyOU/gUjlElenfenm/GPz3830MLGOs3J/UKpDeuKXLTCoVjxF/6Au+BRrPjekJa9
- FtGgLscghx6l8an5a1If3EpnWEGU60CAt0fu5vmio4Y3dAOC8ylujEw2U+62UUMTH4
- TOVbbv1QH3xuiK60Ot8zZqcsPuWB7S9uYpRiw9GBUeP4vIarL37aEu7MvtWVxQp/Mh
- gU61KXPfzed0U7v7LvWTX+fIfFfL6jWRgUyi/iD1wOMumpcrmoOLnuYx5yUvgfryHy
- 0Zi8ZjLi3WsHpa0jPqQcLpwdSsnVxPQJ8ysV90oFSPD5oLAp2BFUhrRfgO5Lgr7hmb
- aI5pUWwh7E36w==
-Message-ID: <sashiko-outbox-260646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] drm/edid: use container_of_const() to get at the
- enclosing displayid struct
-To: "Jani Nikula" <jani.nikula@intel.com>, dri-devel@lists.freedesktop.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <4a6f78de8d55d054befa95244c567454e221aa8c.1796893097.git.jani.nikula@intel.com>
-References: <cover.1796893097.git.jani.nikula@intel.com>
- <4a6f78de8d55d054befa95244c567454e221aa8c.1796893097.git.jani.nikula@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1796894415;
+ bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=FGnhq2NwDOJayd0twTf8dIsjR4T8uVVd2Qu7KAhsXWuAJKxDhQDu4fqrnT0lp84Rf
+ 00inP6m7bYFyY+2V0D1Uedhg4EaleNya9x1pbySVkqWopqk/0ZGyLUHJJ73FtaOYrJ
+ cHW3kk3bl32Nw8DrUCicl4XVYJaU76UaUY4b11Wn5/xwXoB+IrDgmuydv6/fQOkLeZ
+ nZ7tixn71leUzCaJwBuainoHJVLWtCBpDEtYZv+mhG62brNPoJffmj6rXf7Lpw5Sxx
+ Yh2NChTvLfh3Nbzo9sB4VGzUpXflhirwstK4My6CIyTl2NddXttYeFJD2FebwnTfFm
+ z3aSvU2xdNGgg==
+Date: Thu, 10 Dec 2026 09:20:01 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org,
+ =?iso-8859-1?Q?Cl=E9ment?= Le Goffic <clement.legoffic@foss.st.com>,
+ Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ Akash Asthana <akashast@codeaurora.org>,
+ Alain Volmat <alain.volmat@foss.st.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Antti Laakso <antti.laakso@linux.intel.com>,
+ Asmaa Mnebhi <asmaa@nvidia.com>,
+ Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+ Carlos Munoz <carlos@kenati.com>, Carlos Song <carlos.song@nxp.com>,
+ Cedric Madianga <cedric.madianga@gmail.com>,
+ Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>,
+ Enrico Zanda <e.zanda1@gmail.com>,
+ Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+ Gao Pan <pandy.gao@nxp.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev,
+ Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+ Johan Hovold <johan@kernel.org>, Khalil Blaiech <kblaiech@nvidia.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+ Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>,
+ Roja Rani Yarubandi <rojay@codeaurora.org>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
+ Siemens Networks <michael.lawnick.ext@nsn.com>,
+ Suneel Garapati <sgarapati@marvell.com>,
+ Vadim Pasternak <vadimp@mellanox.com>,
+ Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
+ drivers
+Message-ID: <20261210092001.GY12361@kernel.org>
+References: <20261208163248.1658285-1-lee@kernel.org>
+ <axniCDnkOnPp2RCj@zenone.zhora.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:15:23 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axniCDnkOnPp2RCj@zenone.zhora.eu>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,61 +91,29 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/edid: missed container_of_const() in
-  drm_displayid_parse_display_params()
---
+On Thu, 10 Dec 2026, Andi Shyti wrote:
 
-commit c2a92d2325105c9bf7082af0761e8b5554a7ca5a
-Author: Jani Nikula <jani.nikula@intel.com>
+> Hi Lee,
+> 
+> meanwhile...
+> 
+> > Lee Jones (9):
+> >   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+> >     lpi2c_imx_dma_xfer()
+> >   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+> 
+> ... I pushed these first two patches to i2c/i2c-fixes while we
+> sort out the reviews elsewhere.
 
-drm/edid: use container_of_const() to get at the enclosing displayid struct
+Thank you Andi.
 
-This commit replaces direct casts from struct displayid_block pointers to
-their enclosing DisplayID block structs with container_of_const() in
-drivers/gpu/drm/drm_edid.c.
-
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b0bfcd283b2c7..6292f8c3fb591 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
-
-[ ... ]
-
-> @@ -6800,8 +6800,8 @@ static void drm_get_monitor_range(struct drm_connec=
-tor *connector,
->  static void drm_parse_vesa_mso_data(struct drm_connector *connector,
->  				    const struct displayid_block *block)
->  {
-> -	struct displayid_vesa_vendor_specific_block *vesa =3D
-> -		(struct displayid_vesa_vendor_specific_block *)block;
-> +	const struct displayid_vesa_vendor_specific_block *vesa =3D
-> +		container_of_const(block, typeof(*vesa), base);
->  	struct drm_display_info *info =3D &connector->display_info;
-> =20
->  	if (block->num_bytes < 3) {
-
-[Severity: Low]
-Should drm_displayid_parse_display_params() also be converted to
-container_of_const()?
-
-It is the only remaining parser in drivers/gpu/drm/drm_edid.c that still
-casts block directly to const struct displayid_display_params_block *,
-even though that struct embeds struct displayid_block base.
-
-Using container_of_const(block, typeof(*params), base) there keeps the
-compile-time check consistent across all DisplayID block parsers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796893097.gi=
-t.jani.nikula@intel.com?part=3D6
+-- 
+Lee Jones
