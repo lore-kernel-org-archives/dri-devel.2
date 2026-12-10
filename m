@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DCD606A327
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7642606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guVxJg8f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM5D8XYa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C629B10EDB1;
-	Thu, 10 Dec 2026 19:26:59 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 01D7110E1C1
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3976410EDBA;
+	Thu, 10 Dec 2026 19:27:00 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 082DF10EDB1
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 784BB60627;
+ by sea.source.kernel.org (Postfix) with ESMTP id D6DFE41153;
  Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1275C1F00936;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F53C1F0092B;
  Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796930810;
- bh=vYo5+NOYptCe4o4cqL17rNjrchutcAU3z0RjltU403Q=;
+ bh=NM+MQtTZp+sjKLL/9rhN4Uhr8SnyIi8wY6551C52FC0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=guVxJg8flNel5mgozmW26Bx2RWu0lzeVtKty61V+KhdtQlZEklBZwmYcw/2HtzEsG
- sKCSlKOU9mOaM++/ILEuAh/tVxmK1nIM64+vyOqrXFzF40D6fyQk2060CPyXGdqx8C
- wjAOeWcd5XZKuAmj9FsksuC9WdZ18oMRw2cj0qrmPH2QRw/oi9gRTaPleSsCXkYAzt
- D3Z6CSjxblFzaxMuv4EUP6SQLqGzPB3SiwcojVSLzCautC1muLb0Kdg1jMQThz5kQJ
- 2ePScFj0WSW+T2GXgcLIqchzWcZNwAu8TbSxYp2M4gE+hSbGxbEdYNaA8v0hyPlJmJ
- 5rKTzDh/g+rDw==
-Message-ID: <sashiko-outbox-261921@kernel.org>
+ b=cM5D8XYatOK8Q5Vcy9cBwvwkmxmYRuGjl4g4d85FkYt/eRKu82cKA5d81ZXHc8vzp
+ TnHOAE3W6zOiEWC+sCR10dvVHPdeW+jz/fgnsnVGGBw10qz6Ft9KWJSGvusxTq9iGA
+ IUCWhY4Gf37LjxtoNyMNIsIMKLZf71240SrkCM4x6NtA73QQjVN0PSM/OBskiKhIrL
+ Rf9b0N8+2IyqqH0XZJoJu7pxC49x1nLd6WI3VbGqScLPkCJvTcK9ln06Om+DJ2p8k9
+ /87TlCoLNXwTDsfzwylDB3x0CVAqikfWUMT5KHhc023CweQtTB7E8/Xlxud2K18nNW
+ /mVjoCBd2qn0Q==
+Message-ID: <sashiko-outbox-261922@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/9] media: iris: migrate firmware loading to
+Subject: Re: [PATCH v4 5/9] media: venus: migrate firmware loading to
  qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
 To: "Mukesh Ojha" <mukesh.ojha@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261209192451.2978605-5-mukesh.ojha@oss.qualcomm.com>
+In-Reply-To: <20261209192451.2978605-6-mukesh.ojha@oss.qualcomm.com>
 References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
- <20261209192451.2978605-5-mukesh.ojha@oss.qualcomm.com>
+ <20261209192451.2978605-6-mukesh.ojha@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:26:49 +0000
+Date: Thu, 10 Dec 2026 19:26:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,59 +60,59 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] media: iris: DMA metadata leak via qcom_mdt_pas_load() on TZ
-  init error
-- [Low] media: iris: stale qcom_mdt_load() comments in
-  iris_detect_firmware()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] firmware: qcom: PAS metadata leak on res.result[0] error via
+  venus_load_fw()
 --
 
-commit b026380e4614e1b4f83782e22301d9ae4d298649
+commit 1915f02748ccdf65650074fbaee08a9e78710c59
 Author: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-media: iris: migrate firmware loading to qcom_mdt_pas_load() and qcom_pas_p=
-repare_and_auth_reset()
+media: venus: migrate firmware loading to qcom_mdt_pas_load() and qcom_pas_=
+prepare_and_auth_reset()
 
-This commit embeds a struct qcom_pas_context in struct iris_core and
-migrates iris firmware loading and authentication from qcom_mdt_load()
-and qcom_pas_auth_and_reset() to qcom_mdt_pas_load() and
-qcom_pas_prepare_and_auth_reset().
+This commit embeds a struct qcom_pas_context in struct video_firmware and
+switches the TrustZone firmware loading and boot paths in venus_load_fw()
+and venus_boot() from qcom_mdt_load() and qcom_pas_auth_and_reset() to
+qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
 
-> diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/m=
-edia/platform/qcom/iris/iris_firmware.c
-> index 16e19c65c7ba0..b0f07a9e5a054 100644
-> --- a/drivers/media/platform/qcom/iris/iris_firmware.c
-> +++ b/drivers/media/platform/qcom/iris/iris_firmware.c
-> @@ -200,6 +200,9 @@ static int iris_load_fw_to_memory(struct iris_core *c=
-ore)
+> diff --git a/drivers/media/platform/qcom/venus/firmware.c b/drivers/media=
+/platform/qcom/venus/firmware.c
+> index bf830d7d06cf9..5547a342d2c7c 100644
+> --- a/drivers/media/platform/qcom/venus/firmware.c
+> +++ b/drivers/media/platform/qcom/venus/firmware.c
+> @@ -116,21 +116,22 @@ static int venus_load_fw(struct venus_core *core, c=
+onst char *fwname,
 >  		goto err_release_fw;
 >  	}
 > =20
-> +	qcom_pas_context_init(&core->pas_ctx, dev, IRIS_PAS_ID, mem_phys,
-> +			      res_size);
-> +
->  	mem_virt =3D memremap(mem_phys, res_size, MEMREMAP_WC);
->  	if (!mem_virt) {
->  		ret =3D -ENOMEM;
-> @@ -208,9 +211,7 @@ static int iris_load_fw_to_memory(struct iris_core *c=
-ore)
-> =20
->  	memset(mem_virt, 0, res_size);
-> =20
-> -	ret =3D qcom_mdt_load(dev, firmware, fw_name,
-> -			    IRIS_PAS_ID, mem_virt, mem_phys, res_size, NULL);
+> -	mem_va =3D memremap(*mem_phys, *mem_size, MEMREMAP_WC);
+> -	if (!mem_va) {
+> -		dev_err(dev, "unable to map memory region %pa size %#zx\n", mem_phys, =
+*mem_size);
+> -		ret =3D -ENOMEM;
+> -		goto err_release_fw;
+> -	}
 > -
-> +	ret =3D qcom_mdt_pas_load(&core->pas_ctx, firmware, fw_name, NULL);
+> -	if (core->use_tz)
+> -		ret =3D qcom_mdt_load(dev, mdt, fwname, VENUS_PAS_ID,
+> -				    mem_va, *mem_phys, *mem_size, NULL);
+> -	else
+> +	if (core->use_tz) {
+> +		qcom_pas_context_init(&core->fw.pas_ctx, dev, VENUS_PAS_ID,
+> +				      *mem_phys, *mem_size);
+> +		ret =3D qcom_mdt_pas_load(&core->fw.pas_ctx, mdt, fwname, NULL);
+> +	} else {
 
 [Severity: Medium]
-Can this leak the coherent DMA metadata buffer when TrustZone rejects
-metadata initialization?
+Can this leak the PAS metadata buffer when TrustZone returns a non-zero
+res.result[0]?
 
-Before this change, qcom_mdt_load() passed a NULL context, so
-qcom_scm_pas_init_image() always freed mdata_buf.  With a non-NULL
-core->pas_ctx, if the SMC call returns 0 and res.result[0] is non-zero,
-mdata_buf is saved in ctx->ptr instead of being freed:
+Previously qcom_mdt_load() passed a NULL ctx, so qcom_scm_pas_init_image()
+always freed mdata_buf.  With qcom_mdt_pas_load(), venus_load_fw() passes
+a non-NULL ctx with keep_mdt_buf false into qcom_pas_init_image() ->
+qcom_scm_pas_init_image():
 
 drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
     ...
@@ -128,32 +128,23 @@ drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
 	return ret ? : res.result[0];
 }
 
-qcom_pas_init_image() only calls qcom_pas_metadata_release(ctx) when
-!ret, so a non-zero res.result[0] leaves ctx->ptr unreleased
-(qcom_scm_pas_prep_and_init_image() has the same bug on the tzmem
-path).
+When __qcom_scm_pas_init_image() returns 0 with a non-zero res.result[0],
+qcom_scm_pas_init_image() stores mdata_buf in ctx->ptr instead of freeing
+it, and qcom_scm_pas_prep_and_init_image() has the same issue on the
+use_tzmem path via no_free_ptr(mdata_buf).
 
-iris_load_fw_to_memory() returns without releasing core->pas_ctx, and
-the next load attempt from iris_open() -> iris_core_init() zeroes
-core->pas_ctx in qcom_pas_context_init(), permanently leaking the DMA
-buffer.
+qcom_pas_init_image() then checks if (!ret && ctx && !ctx->keep_mdt_buf)
+and skips qcom_pas_metadata_release(ctx) because ret is non-zero, leaving
+mdata_buf leaked.
 
-Folding res.result[0] into ret before deciding whether to free mdata_buf
-in qcom_scm_pas_init_image() and qcom_scm_pas_prep_and_init_image()
-would avoid the leak.
+During error recovery, venus_sys_error_handler() retries venus_boot()
+every 10 ms on failure, and each retry zeroes core->fw.pas_ctx via
+qcom_pas_context_init(), leaking another coherent DMA (or TZMem) buffer.
 
->  	if (!ret)
->  		iris_detect_firmware(core, fw_name, mem_virt, res_size, desc);
-
-[Severity: Low]
-As reported by Konrad Dybcio on v1 [1], the comment block above
-iris_detect_firmware() still refers to qcom_mdt_load() in two places
-even though this patch replaces the only call in iris_firmware.c with
-qcom_mdt_pas_load().
-
-[1] https://lore.kernel.org/r/ce3f58f7-f500-49f8-89cd-611d8e1ac6ac@oss.qual=
-comm.com
+Checking both ret and res.result[0] before keeping mdata_buf in
+qcom_scm_pas_init_image() and qcom_scm_pas_prep_and_init_image() would
+prevent the leak.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209192451.2978=
-605-1-mukesh.ojha@oss.qualcomm.com?part=3D4
+605-1-mukesh.ojha@oss.qualcomm.com?part=3D5
