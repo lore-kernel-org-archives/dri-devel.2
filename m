@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B27606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:24:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8021A606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OKqAOMCQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SswN9zQd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C79CB112CE5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C17E1112CDB;
 	Thu, 10 Dec 2026 17:24:36 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BA7F10E1E1;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 47A1910ED61;
  Thu, 10 Dec 2026 17:24:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796923471; x=1828459471;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=fGwSauQB9mm0nNfY+jKfz518IqfVxB2xNgHXSSSnZY4=;
- b=OKqAOMCQ50aJwsDWR7Nfr96JXJxTNL0PC1hU4nAHpFQcsEf53cHsrEe8
- cwYKeTGeXsjyOC2+LtiB3ko+YuIBV9NihCiVXDYqZF0JVsyAbZsV6sJ0l
- GUrRlkxHJbuJ2OjtkezLw8G7EwbPfhAvdWVTTu7EeQxMWqwPUjVk5jAiT
- HGeVIJcQAtvgBRV4NWH6cqJmsEpV0gzhm7HEUM6npk06YtwNSnXqWq0Ds
- RHmOdYITsiYwsfhghgUxW64ieVCkCjXbTYJS99ABXVhxQm544lvVkD57C
- zs6QR1pXP7ZMHt5xV91YkoEuJLQDyd5Zb5/hmitRjlxrgRaRajcSS8kt9 Q==;
-X-CSE-ConnectionGUID: uZ55fSlHTLarNUzLMRI4pw==
-X-CSE-MsgGUID: kqMFKSAURE+3u6NX1TBW6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5935769"
+ bh=blLQh7DM5dmCcUBDv5+VQ4Uf6yzyXah/PwrrmgPlvLo=;
+ b=SswN9zQdNO0X/z0YE/DbaY8RxcdbcdxYq9si6TrDdytIDPgWPeQbJCkv
+ MLhLjXT1DrvBjG6etIk1zK69icTPACjkwrDPlvcoNoR74h/92RCHW4vAK
+ u8iH5WGzp/OAedgSBg3SU1272lbo6qVMBWiaeU6zfmUlYon6j+/XyBp6g
+ MgYnQzAGbWL2owYadk3JuED40ZqzjCg8wssVC1ldOhEFBt32XnITAF2Gn
+ ReTH3fanoPhy6hUGYPBn2Hhp1A5jLbbmgaAZ5cMByzLDDThyuFydcIUIx
+ 5wb8zLqrSFtpBMOw7zT7MxSUR+s7lX5FTyztQjTinbu2LDk30ob1baAq/ w==;
+X-CSE-ConnectionGUID: /mOTcYq9Q2iw2Gc+vV3xZQ==
+X-CSE-MsgGUID: YZ4Wv0yCTn+1bNI+Zxja3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5935767"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5935769"
+   d="scan'208";a="5935767"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 09:24:25 -0800
-X-CSE-ConnectionGUID: zD1Vw4QoTqCs9KVwhBgcBA==
-X-CSE-MsgGUID: UcwfTzBIQ2q+3Krqat0ibA==
+X-CSE-ConnectionGUID: lpUiSA8EScGofGoiG429pg==
+X-CSE-MsgGUID: cilxsEyEQ16ZQbRR/rXG/w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="16182155"
+   d="scan'208";a="16182152"
 Received: from rabbit.fm.intel.com ([10.36.54.170])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 09:24:24 -0800
@@ -44,9 +44,9 @@ From: Jonathan Cavitt <jonathan.cavitt@intel.com>
 To: dri-devel@lists.freedesktop.org
 Cc: alex.zuo@intel.com, jonathan.cavitt@intel.com,
  intel-xe@lists.freedesktop.org
-Subject: [PATCH 2/2] drm/drm_gpusvm: Convert drm_gpusvm_range flags to u16
-Date: Fri, 11 Dec 2026 01:24:24 +0800
-Message-ID: <20261210172424.1280627-3-jonathan.cavitt@intel.com>
+Subject: [PATCH 1/2] drm/drm_gpusvm: Convert drm_gpusvm_pages flags to u16
+Date: Fri, 11 Dec 2026 01:24:23 +0800
+Message-ID: <20261210172424.1280627-2-jonathan.cavitt@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210172424.1280627-1-jonathan.cavitt@intel.com>
 References: <20261210172424.1280627-1-jonathan.cavitt@intel.com>
@@ -72,7 +72,7 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, drm_gpusvm_range stores its flags as a drm_gpusvm_range_flags
+Currently, drm_gpusvm_pages stores its flags as a drm_gpusvm_pages_flags
 structure, which uses a union to store specific flag identifiers in the
 same place the raw flag value is used.  This allows users to type pun
 specific flag properties to or from the raw flag value using struct
@@ -86,182 +86,272 @@ anyways as it's inconsistent with the way we manage flags in almost
 every other case.
 
 Just use a u16 and some defined BIT masks to represent and read the
-flags for drm_gpusvm_range.
+flags for drm_gpusvm_pages.
 
 Signed-off-by: Jonathan Cavitt <jonathan.cavitt@intel.com>
 ---
- drivers/gpu/drm/drm_gpusvm.c | 12 +++++-------
- drivers/gpu/drm/xe/xe_svm.c  | 25 +++++++++++--------------
- include/drm/drm_gpusvm.h     | 34 ++++++++++++----------------------
- 3 files changed, 28 insertions(+), 43 deletions(-)
+ drivers/gpu/drm/drm_gpusvm.c | 48 +++++++++++++++---------------------
+ drivers/gpu/drm/xe/xe_svm.c  |  8 +-----
+ drivers/gpu/drm/xe/xe_svm.h  |  2 +-
+ include/drm/drm_gpusvm.h     | 48 +++++++++++++-----------------------
+ 4 files changed, 39 insertions(+), 67 deletions(-)
 
 diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index 7980c25f806d..a3050069be47 100644
+index de2fa2684e84..7980c25f806d 100644
 --- a/drivers/gpu/drm/drm_gpusvm.c
 +++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -749,7 +749,7 @@ drm_gpusvm_range_alloc(struct drm_gpusvm *gpusvm,
- 	range->itree.start = ALIGN_DOWN(fault_addr, chunk_size);
- 	range->itree.last = ALIGN(fault_addr + 1, chunk_size) - 1;
- 	INIT_LIST_HEAD(&range->entry);
--	range->flags.migrate_devmem = migrate_devmem ? 1 : 0;
-+	range->flags |= migrate_devmem ? DRM_GPUSVM_RANGE_FLAGS_MIGRATE_DEVMEM : 0;
+@@ -1236,10 +1236,8 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
  
- 	return range;
- }
-@@ -2059,18 +2059,16 @@ void drm_gpusvm_range_set_unmapped(struct drm_gpusvm_range *range,
- 				   unsigned int pages_count,
- 				   const struct mmu_notifier_range *mmu_range)
+ 	dev = svm_pages->drm->dev;
+ 
+-	if (svm_pages->flags.has_dma_mapping) {
+-		struct drm_gpusvm_pages_flags flags = {
+-			.__flags = svm_pages->flags.__flags,
+-		};
++	if (svm_pages->flags & DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING) {
++		u16 flags = svm_pages->flags;
+ 		const struct drm_pagemap_addr *addrs =
+ 			drm_gpusvm_pages_first_dma(svm_pages, NULL);
+ 		bool use_iova = dma_use_iova(&svm_pages->state);
+@@ -1287,9 +1285,9 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 		}
+ 
+ 		/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
+-		flags.has_devmem_pages = false;
+-		flags.has_dma_mapping = false;
+-		WRITE_ONCE(svm_pages->flags.__flags, flags.__flags);
++		flags &= ~(DRM_GPUSVM_PAGES_FLAGS_HAS_DEVMEM_PAGES |
++			   DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING);
++		WRITE_ONCE(svm_pages->flags, flags);
+ 
+ 		drm_pagemap_put(svm_pages->dpagemap);
+ 		svm_pages->dpagemap = NULL;
+@@ -1308,15 +1306,12 @@ static void __drm_gpusvm_free_pages(struct drm_gpusvm *gpusvm,
  {
--	struct drm_gpusvm_range_flags range_flags = {
--		.__flags = range->flags.__flags,
--	};
-+	u16 flags = range->flags;
+ 	lockdep_assert_held(&gpusvm->notifier_lock);
  
- 	drm_gpusvm_pages_set_unmapped(range->gpusvm, pages, pages_count);
+-	if (svm_pages->flags.inline_dma_mapping) {
+-		struct drm_gpusvm_pages_flags flags = {
+-			.__flags = svm_pages->flags.__flags,
+-		};
++	if (svm_pages->flags & DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING) {
++		u16 flags = svm_pages->flags & ~DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING;
  
--	range_flags.unmapped = true;
-+	flags |= DRM_GPUSVM_RANGE_FLAGS_UNMAPPED;
- 	if (drm_gpusvm_range_start(range) < mmu_range->start ||
- 	    drm_gpusvm_range_end(range) > mmu_range->end)
--		range_flags.partial_unmap = true;
-+		flags |= DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP;
- 	/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
--	WRITE_ONCE(range->flags.__flags, range_flags.__flags);
-+	WRITE_ONCE(range->flags, flags);
+ 		svm_pages->inline_addr = (struct drm_pagemap_addr){};
+-		flags.inline_dma_mapping = false;
+ 		/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
+-		WRITE_ONCE(svm_pages->flags.__flags, flags.__flags);
++		WRITE_ONCE(svm_pages->flags, flags);
+ 		return;
+ 	}
+ 
+@@ -1460,7 +1455,8 @@ bool drm_gpusvm_pages_valid(struct drm_gpusvm *gpusvm,
+ {
+ 	lockdep_assert_held(&gpusvm->notifier_lock);
+ 
+-	return svm_pages->flags.has_devmem_pages || svm_pages->flags.has_dma_mapping;
++	return svm_pages->flags & (DRM_GPUSVM_PAGES_FLAGS_HAS_DEVMEM_PAGES |
++				   DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING);
  }
- EXPORT_SYMBOL_GPL(drm_gpusvm_range_set_unmapped);
+ EXPORT_SYMBOL_GPL(drm_gpusvm_pages_valid);
  
+@@ -1598,7 +1594,7 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 	int err = 0;
+ 	struct dev_pagemap *pagemap = NULL;
+ 	struct drm_pagemap *dpagemap;
+-	struct drm_gpusvm_pages_flags flags;
++	u16 flags;
+ 	struct dma_iova_state *state = &svm_pages->state;
+ 
+ 	lockdep_assert_held(&gpusvm->notifier_lock);
+@@ -1606,7 +1602,7 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 	*state = (struct dma_iova_state){};
+ 	svm_pages->state_offset = 0;
+ 
+-	flags.__flags = svm_pages->flags.__flags;
++	flags = svm_pages->flags;
+ 
+ 	for (i = 0, j = 0; i < npages; ++j) {
+ 		struct page *page = hmm_pfn_to_page(pfns[i]);
+@@ -1707,7 +1703,7 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 		}
+ 		i += 1 << order;
+ 		num_dma_mapped = i;
+-		flags.has_dma_mapping = true;
++		flags |= DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING;
+ 	}
+ 
+ 	if (dma_use_iova(state)) {
+@@ -1718,23 +1714,23 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 	}
+ 
+ 	if (pagemap)
+-		flags.has_devmem_pages = true;
++		flags |= DRM_GPUSVM_PAGES_FLAGS_HAS_DEVMEM_PAGES;
+ 
+ 	if (drm_gpusvm_pages_inlinable(svm_pages, j, npages)) {
+ 		struct drm_pagemap_addr addr = svm_pages->dma_addr[0];
+ 
+ 		kvfree(svm_pages->dma_addr);
+ 		svm_pages->inline_addr = addr;
+-		flags.inline_dma_mapping = true;
++		flags |= DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING;
+ 	}
+ 
+ 	/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
+-	WRITE_ONCE(svm_pages->flags.__flags, flags.__flags);
++	WRITE_ONCE(svm_pages->flags, flags);
+ 
+ 	return 0;
+ 
+ err_unmap:
+-	svm_pages->flags.has_dma_mapping = true;
++	svm_pages->flags |= DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING;
+ 	__drm_gpusvm_unmap_pages(gpusvm, svm_pages, num_dma_mapped);
+ 	return err;
+ }
+@@ -1868,7 +1864,7 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
+ 	 * drm_gpusvm_range_set_unmapped() flags the whole array in one go under
+ 	 * the write lock, so any instance answers for all of them here.
+ 	 */
+-	if (svm_pages[0].flags.unmapped) {
++	if (svm_pages[0].flags & DRM_GPUSVM_PAGES_FLAGS_UNMAPPED) {
+ 		drm_gpusvm_notifier_unlock(gpusvm);
+ 		err = -EFAULT;
+ 		goto err_free;
+@@ -2041,13 +2037,9 @@ void drm_gpusvm_pages_set_unmapped(struct drm_gpusvm *gpusvm,
+ 	lockdep_assert_held_write(&gpusvm->notifier_lock);
+ 
+ 	for (i = 0; i < pages_count; ++i) {
+-		struct drm_gpusvm_pages_flags flags = {
+-			.__flags = pages[i].flags.__flags,
+-		};
+-
+-		flags.unmapped = true;
++		u16 flags = pages[i].flags | DRM_GPUSVM_PAGES_FLAGS_UNMAPPED;
+ 		/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
+-		WRITE_ONCE(pages[i].flags.__flags, flags.__flags);
++		WRITE_ONCE(pages[i].flags, flags);
+ 	}
+ }
+ EXPORT_SYMBOL_GPL(drm_gpusvm_pages_set_unmapped);
 diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index ec788fcd7e56..57449579cd5d 100644
+index bc6902b5bf57..ec788fcd7e56 100644
 --- a/drivers/gpu/drm/xe/xe_svm.c
 +++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -169,7 +169,7 @@ xe_svm_range_notifier_event_begin(struct xe_vm *vm, struct drm_gpusvm_range *r,
- 	range_debug(range, "NOTIFIER");
+@@ -66,13 +66,7 @@ static bool xe_svm_range_in_vram(struct xe_svm_range *range)
+ 	 * Advisory only check whether the range is currently backed by VRAM
+ 	 * memory.
+ 	 */
+-
+-	struct drm_gpusvm_pages_flags flags = {
+-		/* Pairs with WRITE_ONCE in drm_gpusvm.c */
+-		.__flags = READ_ONCE(range->pages.flags.__flags),
+-	};
+-
+-	return flags.has_devmem_pages;
++	return READ_ONCE(range->pages.flags) & DRM_GPUSVM_PAGES_FLAGS_HAS_DEVMEM_PAGES;
+ }
  
- 	/* Skip if already unmapped or if no binding exist */
--	if (range->base.flags.unmapped || !range->tile_present)
-+	if ((range->base.flags & DRM_GPUSVM_RANGE_FLAGS_UNMAPPED) || !range->tile_present)
- 		return 0;
- 
- 	range_debug(range, "NOTIFIER - EXECUTE");
-@@ -1189,12 +1189,9 @@ bool xe_svm_range_needs_migrate_to_vram(struct xe_svm_range *range, struct xe_vm
+ static bool xe_svm_range_has_vram_binding(struct xe_svm_range *range)
+diff --git a/drivers/gpu/drm/xe/xe_svm.h b/drivers/gpu/drm/xe/xe_svm.h
+index ffc1cc808102..e07707a867b4 100644
+--- a/drivers/gpu/drm/xe/xe_svm.h
++++ b/drivers/gpu/drm/xe/xe_svm.h
+@@ -163,7 +163,7 @@ void *xe_svm_private_page_owner(struct xe_vm *vm, bool force_smem);
+ static inline bool xe_svm_range_has_dma_mapping(struct xe_svm_range *range)
  {
- 	struct xe_vm *vm = range_to_vm(&range->base);
- 	u64 range_size = xe_svm_range_size(range);
--	struct drm_gpusvm_range_flags flags = {
--		/* READ_ONCE pairs with WRITE_ONCE in drm_gpusvm_range_set_unmapped() */
--		.__flags = READ_ONCE(range->base.flags.__flags),
--	};
-+	u16 range_flags = READ_ONCE(range->base.flags);
+ 	lockdep_assert_held(&range->base.gpusvm->notifier_lock);
+-	return range->pages.flags.has_dma_mapping;
++	return range->pages.flags & DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING;
+ }
  
--	if (!flags.migrate_devmem || !dpagemap)
-+	if (!(range_flags & DRM_GPUSVM_RANGE_FLAGS_MIGRATE_DEVMEM) || !dpagemap)
- 		return false;
- 
- 	xe_assert(vm->xe, IS_DGFX(vm->xe));
-@@ -1278,12 +1275,12 @@ static int __xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
- 	struct xe_validation_ctx vctx;
- 	struct drm_exec exec;
- 	struct xe_svm_range *range = NULL;
--	struct drm_gpusvm_range_flags range_flags;
- 	struct dma_fence *fence;
- 	struct drm_pagemap *dpagemap;
- 	struct xe_tile *tile = gt_to_tile(gt);
- 	int migrate_try_count = ctx.devmem_only ? 3 : 1;
- 	ktime_t start = xe_gt_stats_ktime_get(), bind_start, get_pages_start;
-+	u16 range_flags;
- 	int err = 0;
- 
- 	lockdep_assert_held(&vm->lock);
-@@ -1323,8 +1320,9 @@ static int __xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
- 		goto retry;
- 
- 	/* READ_ONCE pairs with WRITE_ONCE in drm_gpusvm_range_set_unmapped() */
--	range_flags.__flags = READ_ONCE(range->base.flags.__flags);
--	if (ctx.devmem_only && !range_flags.migrate_devmem) {
-+	range_flags = READ_ONCE(range->base.flags);
-+	if (ctx.devmem_only &&
-+	    !(range_flags & DRM_GPUSVM_RANGE_FLAGS_MIGRATE_DEVMEM)) {
- 		err = -EACCES;
- 		goto err_out;
- 	}
-@@ -1794,13 +1792,12 @@ int xe_svm_alloc_vram(struct xe_svm_range *range, const struct drm_gpusvm_ctx *c
- 	struct xe_device *xe = vm->xe;
- 	int err, retries = 1;
- 	bool write_locked = false;
--	struct drm_gpusvm_range_flags flags = {
--		/* READ_ONCE pairs with WRITE_ONCE in drm_gpusvm_range_set_unmapped() */
--		.__flags = READ_ONCE(range->base.flags.__flags),
--	};
-+	/* READ_ONCE pairs with WRITE_ONCE in drm_gpusvm_range_set_unmapped() */
-+	u16 range_flags = READ_ONCE(range->base.flags);
- 
- 	lockdep_assert_held(&range->lock);
--	xe_assert(range_to_vm(&range->base)->xe, flags.migrate_devmem);
-+	xe_assert(range_to_vm(&range->base)->xe,
-+		  range_flags & DRM_GPUSVM_RANGE_FLAGS_MIGRATE_DEVMEM);
- 	range_debug(range, "ALLOCATE VRAM");
- 
- 	migration_state = drm_gpusvm_scan_mm(&range->base,
+ /**
 diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
-index a78fec1cd3f5..adaa529c53f5 100644
+index b43432af5637..a78fec1cd3f5 100644
 --- a/include/drm/drm_gpusvm.h
 +++ b/include/drm/drm_gpusvm.h
-@@ -148,26 +148,11 @@ struct drm_gpusvm_pages {
- 	u16 flags;
+@@ -106,27 +106,10 @@ struct drm_gpusvm_notifier {
+ 	} flags;
  };
  
 -/**
-- * struct drm_gpusvm_range_flags - Range-level GPU SVM flags
+- * struct drm_gpusvm_pages_flags - Structure representing a GPU SVM pages flags
 - *
-- * @migrate_devmem: Flag indicating whether the range can be migrated to device memory
-- * @unmapped: Flag indicating if the range has been unmapped
-- * @partial_unmap: Flag indicating if the range has been partially unmapped
-- * @__flags: All flags in u16 form (used for READ_ONCE)
+- * @unmapped: Flag indicating if the pages has been unmapped
+- * @has_devmem_pages: Flag indicating if the pages has devmem pages
+- * @has_dma_mapping: Flag indicating if the pages has a DMA mapping
+- * @inline_dma_mapping: Flag indicating if the pages have an inline DMA mapping
+- * @__flags: Flags for pages in u16 form (used for READ_ONCE)
 - */
--struct drm_gpusvm_range_flags {
+-struct drm_gpusvm_pages_flags {
 -	union {
 -		struct {
--			/* All flags below must be set upon creation */
--			u16 migrate_devmem	: 1;
 -			/* All flags below must be set / cleared under notifier lock */
--			u16 unmapped		: 1;
--			u16 partial_unmap	: 1;
+-			u16 unmapped : 1;
+-			u16 has_devmem_pages : 1;
+-			u16 has_dma_mapping : 1;
+-			u16 inline_dma_mapping : 1;
 -		};
 -		u16 __flags;
 -	};
 -};
-+/* Migrate devmem flag must be set upon creation */
-+#define DRM_GPUSVM_RANGE_FLAGS_MIGRATE_DEVMEM	BIT(0)
-+/* All other flags must be set/cleared under notifier lock */
-+#define DRM_GPUSVM_RANGE_FLAGS_UNMAPPED		BIT(1)
-+#define DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP	BIT(2)
++#define DRM_GPUSVM_PAGES_FLAGS_UNMAPPED			BIT(0)
++#define DRM_GPUSVM_PAGES_FLAGS_HAS_DEVMEM_PAGES		BIT(1)
++#define DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING		BIT(2)
++#define DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING	BIT(3)
  
  /**
-  * struct drm_gpusvm_range - Structure representing a GPU SVM range
-@@ -177,7 +162,12 @@ struct drm_gpusvm_range_flags {
-  * @refcount: Reference count for the range
-  * @itree: Interval tree node for the range (inserted in GPU SVM notifier)
-  * @entry: List entry to fast interval tree traversal
-- * @flags: Flags for range see &struct drm_gpusvm_range_flags
-+ * @flags: Flags for range; The flags are
-+ * - DRM_GPUSVM_RANGE_FLAGS_MIGRATE_DEVMEM: Flag indicating whether the range can be
-+ *   					    migrated to device memory
-+ * - DRM_GPUSVM_RANGE_FLAGS_UNMAPPED: Flag indicating if the range has been unmapped
-+ * - DRM_GPUSVM_RANGE_FLAGS_PARTIAL_UNMAP: Flag indicating if the range has been
-+ *   					   partially unmapped
+  * struct drm_gpusvm_pages - Structure representing a GPU SVM mapped pages
+@@ -141,11 +124,16 @@ struct drm_gpusvm_pages_flags {
+  * @state: DMA IOVA state for mapping.
+  * @state_offset: DMA IOVA offset for mapping.
+  * @notifier_seq: Notifier sequence number of the range's pages
+- * @flags: Flags for the range; see &struct drm_gpusvm_pages_flags
++ * @flags: Flags for the range; The flags are
++ * - DRM_GPUSVM_PAGES_FLAGS_UNMAPPED: Flag indicating if the pages has been unmapped
++ * - DRM_GPUSVM_PAGES_FLAGS_HAS_DEVMEM_PAGES: Flag indicating if the pages has devmem pages
++ * - DRM_GPUSVM_PAGES_FLAGS_HAS_DMA_MAPPING: Flag indicating if the pages has a DMA mapping
++ * - DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING: Flag indicating if the pages have an inline
++ *   						DMA mapping
   *
-  * This structure represents a GPU SVM range used for tracking memory ranges
-  * mapped in a DRM device.
-@@ -188,7 +178,7 @@ struct drm_gpusvm_range {
- 	struct kref refcount;
- 	struct interval_tree_node itree;
- 	struct list_head entry;
--	struct drm_gpusvm_range_flags flags;
+  * @dma_addr and @inline_addr share storage, discriminated by
+- * @flags.inline_dma_mapping. Driver should use drm_gpusvm_pages_first_dma()
+- * to access the correct DMA address.
++ * flags & DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING. Driver should use
++ * drm_gpusvm_pages_first_dma() to access the correct DMA address.
+  */
+ struct drm_gpusvm_pages {
+ 	struct drm_device *drm;
+@@ -157,7 +145,7 @@ struct drm_gpusvm_pages {
+ 	struct dma_iova_state state;
+ 	unsigned long state_offset;
+ 	unsigned long notifier_seq;
+-	struct drm_gpusvm_pages_flags flags;
 +	u16 flags;
  };
  
  /**
+@@ -441,15 +429,13 @@ static inline const struct drm_pagemap_addr *
+ drm_gpusvm_pages_first_dma(const struct drm_gpusvm_pages *svm_pages,
+ 			   bool *contiguous)
+ {
+-	struct drm_gpusvm_pages_flags flags = {
+-		/* READ_ONCE pairs with the WRITE_ONCE of the flag writers */
+-		.__flags = READ_ONCE(svm_pages->flags.__flags),
+-	};
++	/* READ_ONCE pairs with the WRITE_ONCE of the flag writers */
++	u16 flags = READ_ONCE(svm_pages->flags);
+ 
+ 	if (contiguous)
+-		*contiguous = flags.inline_dma_mapping;
++		*contiguous = flags & DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING;
+ 
+-	if (flags.inline_dma_mapping)
++	if (flags & DRM_GPUSVM_PAGES_FLAGS_INLINE_DMA_MAPPING)
+ 		return &svm_pages->inline_addr;
+ 
+ 	return READ_ONCE(svm_pages->dma_addr);
 -- 
 2.43.0
 
