@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA401606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9E7606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APrSJCKp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AoT33ogb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EECC511288B;
-	Thu, 10 Dec 2026 08:14:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7000A11287D;
+	Thu, 10 Dec 2026 08:14:49 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 03F0B112877;
- Thu, 10 Dec 2026 08:14:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5A56C10EBA5;
+ Thu, 10 Dec 2026 08:14:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796890477; x=1828426477;
+ t=1796890476; x=1828426476;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=0dwBVDaaz0XYoGeXEmOlWcxjNaJCN2p1uW9f0j+6vLo=;
- b=APrSJCKp6FEJobGXbEDC5SG+yURWNQ5M3piUm6G4nlV8ieYY4ziEnE6A
- Gs4FyopWGkfqC5nwjkmOVtv8MBcbsjMa3EETDv+MewwUUfP3mGTt+B4Ts
- bWmIck84YodCtROOwRouG1jZ7/4wls+reX9fiqoPJmLtnARL1tYPxPsGy
- w5qW1dp2SGjVW7ZH1zVlkXMRSbXcxhTb1ryp8pV4eCwDKRVH7dQWV81Js
- DQtK2Il6LjMsnU0iIXopq7v2iTgVsxuPtaeBWvkM3Ir0tHJF0Ac1xS/0q
- lDfyTz+D6CQIdzxt5x8ho+e96ynSJLqUH6RaS6EQdmV7bmhbYSuRfW8Wd w==;
-X-CSE-ConnectionGUID: 8XJLA6jvRB2DB+9p51cc5w==
-X-CSE-MsgGUID: HbJkEwS1R6e/72Ixq+IWNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5956576"
+ bh=t/3lsPw2+DLip9TjL8x71C5UvvofyhlE1SaVq0xwXJQ=;
+ b=AoT33ogb74vSWltLNt3LtWZfUOpI1MDE+pJxytxTKfyA3skaeDrBN/ue
+ cXxyh8RLu2Gkvypiko+ZEhks+NHR89FuSTDDUeTsWZV+E0fhEgpcD3ty9
+ AkOn9yEud8nUKxCpjLvhSLtcbj1b3Eyp1DxtuTXEOavLaeVCgmFT7BTG3
+ CjpKmCYPiADBgM1dEl/eciQ/iGtSFDkmGHcF01KUqhy4apZF6u8qmazny
+ xgdQpA9eDBF23wm8U0dzrwLrkD7CahttVQ4+J1Vx2w9dWgpczuuxgiVdR
+ rh7c8Y/MUVkdbM3OTgHOO+0NxvqMQw4StCF71NktqTTEdqI1f+vGAZG27 Q==;
+X-CSE-ConnectionGUID: v6fmOuBjReuJ8J+vfXnDsg==
+X-CSE-MsgGUID: X7I/t7LySnullNZaN1PabA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5956573"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5956576"
+   d="scan'208";a="5956573"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 00:14:37 -0800
-X-CSE-ConnectionGUID: +zO/IP7GSQusxcCPBo+Yzg==
-X-CSE-MsgGUID: lS3aR9YfRo2+O90XtHu6Sg==
+ 10 Dec 2026 00:14:35 -0800
+X-CSE-ConnectionGUID: cY9Nwu/GR/6G6xVCHrg9gg==
+X-CSE-MsgGUID: okrl4oC2ToerFAg7Z/ZJCQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15479095"
+   d="scan'208";a="15479089"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa006.jf.intel.com with ESMTP; 10 Dec 2026 00:14:35 -0800
+ by orviesa006.jf.intel.com with ESMTP; 10 Dec 2026 00:14:32 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 10 Dec 2026 13:39:09 +0530
-Subject: [PATCH v7 11/13] drm/dp: Add a helper for the DP BW margin
- overhead
+Date: Thu, 10 Dec 2026 13:39:08 +0530
+Subject: [PATCH v7 10/13] drm/i915/dp: Prune the modes not fitting the DP
+ symbol timing generator
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-vlk-64036-dp-symbol-tg-v7-11-3565f5ad9bf3@intel.com>
+Message-Id: <20261210-vlk-64036-dp-symbol-tg-v7-10-3565f5ad9bf3@intel.com>
 References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
 In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -75,142 +75,281 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the SSC/REF_CLK and FEC margin part of the BW overhead from
-drm_dp_bw_overhead(), as it doesn't depend on the timings of the stream.
-This allows calculating the BW of a stream whose symbol alignment padding
-is accounted for by other means, for instance by an effective bpp.
+The LL symbol timings of a mode have to fit the TRANS_LLSYM_HTOTAL and
+TRANS_LLSYM_CHUNK_SIZE registers when the symbol based timing generator
+is used. Instead of accepting such modes and silently falling back to the
+pixel based timing generator, reject them in the mode validation, the
+same as for the transcoder timing limits.
+
+Factor out the LL symbol cycle count computation, to be used both by the
+mode validation and by the computation of the timing generator
+parameters. The mode validation uses the minimum link bpp, as a mode not
+fitting with that doesn't fit with any other bpp either.
 
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/display/drm_dp_helper.c | 86 +++++++++++++++++++++------------
- include/drm/display/drm_dp_helper.h     |  1 +
- 2 files changed, 57 insertions(+), 30 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c     | 173 +++++++++++++++++++++-------
+ drivers/gpu/drm/i915/display/intel_dp.h     |   7 ++
+ drivers/gpu/drm/i915/display/intel_dp_mst.c |   8 ++
+ 3 files changed, 149 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
-index 2b6ce05556b0dcc07bb1fd91436b56097ab339b6..8dc873fa643e88158eab7f95596c71ad6c111acf 100644
---- a/drivers/gpu/drm/display/drm_dp_helper.c
-+++ b/drivers/gpu/drm/display/drm_dp_helper.c
-@@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int pixels, int dsc_slice_count,
- EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 6a9da67a524edf1413bca13bfd47f06209608850..bb58474d928d69c32f19510cfba05ab25a2fc6f7 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -1577,6 +1577,14 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+ 		if (status != MODE_OK)
+ 			continue;
  
- /**
-- * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-- * @lane_count: DP link lane count
-- * @hactive: pixel count of the active period in one scanline of the stream
-- * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-- * @bpp_x16: bits per pixel in .4 binary fixed point
-+ * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP link stream
-  * @flags: DRM_DP_OVERHEAD_x flags
-  *
-- * Calculate the BW allocation overhead of a DP link stream, depending
-- * on the link's
-- * - @lane_count
-- * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
-- * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
-+ * Calculate the part of the BW allocation overhead of a DP link stream which
-+ * only depends on the link's
-  * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
-  * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
-- * as well as the stream's
-- * - @hactive timing
-- * - @bpp_x16 color depth
-- * - compression mode (@dsc_slice_count != 0)
-- * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-- * channel coding efficiency, for that see
-- * @drm_dp_link_bw_channel_coding_efficiency().
-+ * and not on the stream's timings, that is the overhead excluding the one
-+ * from the symbol alignment padding calculated by drm_dp_bw_overhead(). This
-+ * is useful if the symbol alignment is accounted for in another way, for
-+ * instance by the stream's effective bpp.
-  *
-  * Returns the overhead as 100% + overhead% in 1ppm units.
-  */
--int drm_dp_bw_overhead(int lane_count, int hactive,
--		       int dsc_slice_count,
--		       int bpp_x16, unsigned long flags)
-+int drm_dp_bw_margin_overhead(unsigned long flags)
- {
--	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
--	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
- 	u32 overhead = 1000000;
--	int symbol_cycles;
--
--	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
--		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 " FXP_Q4_FMT "\n",
--			      lane_count, hactive,
--			      FXP_Q4_ARGS(bpp_x16));
--		return 0;
--	}
- 
- 	/*
- 	 * DP Standard v2.1 2.6.4.1
-@@ -4845,6 +4823,54 @@ int drm_dp_bw_overhead(int lane_count, int hactive,
- 	WARN_ON((flags & DRM_DP_BW_OVERHEAD_UHBR) &&
- 		(flags & DRM_DP_BW_OVERHEAD_FEC));
- 
-+	return overhead;
-+}
-+EXPORT_SYMBOL(drm_dp_bw_margin_overhead);
++		if (!intel_dp_mode_valid_symbol_tg(connector, intel_dp, false, mode,
++						   max_link_clock, output_format,
++						   mode_rate <= max_rate,
++						   dsc ? dsc_slice_count : 0)) {
++			status = MODE_H_ILLEGAL;
++			continue;
++		}
 +
-+/**
-+ * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-+ * @lane_count: DP link lane count
-+ * @hactive: pixel count of the active period in one scanline of the stream
-+ * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-+ * @bpp_x16: bits per pixel in .4 binary fixed point
-+ * @flags: DRM_DP_OVERHEAD_x flags
-+ *
-+ * Calculate the BW allocation overhead of a DP link stream, depending
-+ * on the link's
-+ * - @lane_count
-+ * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
-+ * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
-+ * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
-+ * as well as the stream's
-+ * - @hactive timing
-+ * - @bpp_x16 color depth
-+ * - compression mode (@dsc_slice_count != 0)
-+ * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-+ * channel coding efficiency, for that see
-+ * @drm_dp_link_bw_channel_coding_efficiency().
-+ *
-+ * Returns the overhead as 100% + overhead% in 1ppm units.
-+ */
-+int drm_dp_bw_overhead(int lane_count, int hactive,
-+		       int dsc_slice_count,
-+		       int bpp_x16, unsigned long flags)
+ 		if (!dsc)
+ 			dsc_slice_count = 0;
+ 
+@@ -3818,6 +3826,88 @@ int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+ /* Number of symbols the transcoder link layer processes in a symbol cycle */
+ #define LL_SYMBOLS_PER_CYCLE	4
+ 
++struct intel_dp_symbol_tg_cycles {
++	int hactive;
++	int hblank;
++	int chunk;
++};
++
++/* dsc_slices is 0 for an uncompressed stream */
++static void intel_dp_symbol_tg_calc_cycles(struct intel_dp *intel_dp,
++					   int hdisplay, int htotal,
++					   int link_bpp_x16, int dsc_slices,
++					   enum intel_output_format output_format,
++					   bool is_uhbr,
++					   struct intel_dp_symbol_tg_cycles *cycles)
 +{
-+	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
-+	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
-+	u32 overhead;
-+	int symbol_cycles;
++	int symbol_size = is_uhbr ? 32 : 8;
++	u8 rx_min_hblank;
++	int hblank_pixels;
 +
-+	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
-+		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 "
-+			      FXP_Q4_FMT "\n",
-+			      lane_count, hactive,
-+			      FXP_Q4_ARGS(bpp_x16));
-+		return 0;
++	cycles->chunk = 0;
++
++	if (dsc_slices) {
++		int slice_width = DIV_ROUND_UP(hdisplay, dsc_slices);
++		int chunk_bytes = DIV_ROUND_UP(slice_width * link_bpp_x16, 16 * 8);
++
++		cycles->chunk = DIV_ROUND_UP(chunk_bytes * 8,
++					     LL_SYMBOLS_PER_CYCLE * symbol_size);
++		cycles->hactive = dsc_slices * (cycles->chunk + 1);
++	} else {
++		int hact_width = hdisplay;
++		int pix_bpp_x16 = link_bpp_x16;
++
++		/* YUV 4:2:0 without DSC: half the Hactive at twice the bpp */
++		if (output_format == INTEL_OUTPUT_FORMAT_YCBCR420) {
++			hact_width /= 2;
++			pix_bpp_x16 *= 2;
++		}
++
++		cycles->hactive = DIV_ROUND_UP(DIV_ROUND_UP(hact_width, LL_SYMBOLS_PER_CYCLE) *
++					       pix_bpp_x16, 16 * symbol_size);
 +	}
 +
-+	overhead = drm_dp_bw_margin_overhead(flags);
++	hblank_pixels = htotal - hdisplay;
++	cycles->hblank = DIV_ROUND_UP(DIV_ROUND_UP(hblank_pixels, LL_SYMBOLS_PER_CYCLE) *
++				      link_bpp_x16, 16 * symbol_size);
 +
- 	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive,
- 						  dsc_slice_count,
- 						  bpp_x16, symbol_size,
-diff --git a/include/drm/display/drm_dp_helper.h b/include/drm/display/drm_dp_helper.h
-index f497c9f3a55040aa86eaaa48a1c9e28edf496ef2..d1d34f01b7ede0c71fea7fd8e404d7c7ad7055ca 100644
---- a/include/drm/display/drm_dp_helper.h
-+++ b/include/drm/display/drm_dp_helper.h
-@@ -1029,6 +1029,7 @@ int drm_dp_pcon_convert_rgb_to_ycbcr(struct drm_dp_aux *aux, u8 color_spc);
- #define DRM_DP_BW_OVERHEAD_FEC		BIT(3)
- #define DRM_DP_BW_OVERHEAD_DSC		BIT(4)
++	/* DP 2.1: the minimum Hblank is 5 LL symbol cycles for 8b/10b, 3 for 128b/132b */
++	cycles->hblank = max(cycles->hblank, is_uhbr ? 3 : 5);
++
++	/* The Rx minimum Hblank, if the sink enumerates it */
++	rx_min_hblank = intel_dp->rx_min_hblank[is_uhbr];
++	if (rx_min_hblank & DP_RX_MIN_HBLANK_ENABLE)
++		cycles->hblank = max(cycles->hblank,
++				     (rx_min_hblank & DP_RX_MIN_HBLANK_MASK) +
++				     (is_uhbr ? 3 : 5));
++}
++
++static bool intel_dp_symbol_tg_cycles_in_range(const struct intel_dp_symbol_tg_cycles *cycles)
++{
++	return cycles->hactive + cycles->hblank <= TRANS_LLSYM_HTOTAL_MASK + 1 &&
++		cycles->chunk <= TRANS_LLSYM_CHUNK_SIZE_MASK;
++}
++
++/*
++ * Check if the LL symbol timings of a mode fit the symbol based timing
++ * generator registers, for the given link rate and link bpp. The lower the
++ * bpp, the fewer cycles, so this can be called with the minimum bpp to prune
++ * the modes which can't be supported with any bpp.
++ */
++static bool intel_dp_symbol_tg_mode_valid(struct intel_dp *intel_dp,
++					  const struct drm_display_mode *mode,
++					  int link_rate, int link_bpp_x16, int dsc_slices,
++					  enum intel_output_format output_format)
++{
++	struct intel_dp_symbol_tg_cycles cycles;
++
++	intel_dp_symbol_tg_calc_cycles(intel_dp, mode->hdisplay, mode->htotal,
++				       link_bpp_x16, dsc_slices, output_format,
++				       drm_dp_is_uhbr_rate(link_rate), &cycles);
++
++	return intel_dp_symbol_tg_cycles_in_range(&cycles);
++}
++
+ /* 64 x 64 -> 128 bit multiplication, result as {lo, hi} */
+ static void intel_dp_mul_u64_u64(u64 a, u64 b, u64 res[2])
+ {
+@@ -3864,6 +3954,40 @@ void intel_dp_symbol_tg_select_mn(struct intel_crtc_state *crtc_state)
+ 								      &crtc_state->dpll_hw_state));
+ }
  
-+int drm_dp_bw_margin_overhead(unsigned long flags);
- int drm_dp_bw_overhead(int lane_count, int hactive,
- 		       int dsc_slice_count,
- 		       int bpp_x16, unsigned long flags);
++/*
++ * Check if the LL symbol timings of a mode can be supported by the symbol
++ * based timing generator, if that is used for the given link, either with an
++ * uncompressed stream (if @uncompressed_ok) or with DSC (if @dsc_slice_count
++ * is not 0), at the minimum link bpp.
++ */
++bool intel_dp_mode_valid_symbol_tg(struct intel_connector *connector,
++				   struct intel_dp *intel_dp, bool is_mst,
++				   const struct drm_display_mode *mode,
++				   int link_rate,
++				   enum intel_output_format output_format,
++				   bool uncompressed_ok, int dsc_slice_count)
++{
++	struct intel_display *display = to_intel_display(connector);
++	int min_bpp_x16, min_compressed_bpp_x16;
++
++	if (!intel_dp_use_symbol_tg(display, is_mst, drm_dp_is_uhbr_rate(link_rate)))
++		return true;
++
++	min_bpp_x16 = intel_dp_mode_min_link_bpp_x16(connector, mode, output_format);
++	if (uncompressed_ok &&
++	    intel_dp_symbol_tg_mode_valid(intel_dp, mode, link_rate,
++					  min_bpp_x16, 0, output_format))
++		return true;
++
++	min_compressed_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
++									 output_format);
++
++	return dsc_slice_count &&
++		intel_dp_symbol_tg_mode_valid(intel_dp, mode, link_rate,
++					      min_compressed_bpp_x16,
++					      dsc_slice_count, output_format);
++}
++
+ /* Compute the DP link layer (LL) symbol based timing generator parameters */
+ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
+ 			       struct intel_crtc_state *crtc_state,
+@@ -3876,9 +4000,8 @@ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
+ 	struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
+ 	bool is_uhbr = intel_dp_is_uhbr(crtc_state);
+ 	int symbol_size = is_uhbr ? 32 : 8;
+-	int hactive_cycles, hblank_cycles, chunk_cycles = 0;
+-	int hblank_pixels;
+-	u8 rx_min_hblank;
++	struct intel_dp_symbol_tg_cycles cycles;
++	int hactive_cycles, hblank_cycles, chunk_cycles;
+ 	int dsc_slices, link_bpp_x16;
+ 	u32 ch_num, ch_den, ssc_num, ssc_den, spread_x1000, link_rate_mbps;
+ 	u32 rate_gcd, ssc_gcd;
+@@ -3903,43 +4026,15 @@ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (crtc_state->dsc.compression_enable) {
+-		int slice_width = DIV_ROUND_UP(adjusted_mode->crtc_hdisplay, dsc_slices);
+-		int chunk_bytes = DIV_ROUND_UP(slice_width * link_bpp_x16, 16 * 8);
+-
+-		chunk_cycles = DIV_ROUND_UP(chunk_bytes * 8,
+-					    LL_SYMBOLS_PER_CYCLE * symbol_size);
+-		hactive_cycles = dsc_slices * (chunk_cycles + 1);
+-	} else {
+-		int hact_width = adjusted_mode->crtc_hdisplay;
+-		int pix_bpp_x16 = link_bpp_x16;
+-
+-		/* YUV 4:2:0 without DSC: half the Hactive at twice the bpp */
+-		if (crtc_state->output_format == INTEL_OUTPUT_FORMAT_YCBCR420) {
+-			hact_width /= 2;
+-			pix_bpp_x16 *= 2;
+-		}
+-
+-		hactive_cycles = DIV_ROUND_UP(DIV_ROUND_UP(hact_width, LL_SYMBOLS_PER_CYCLE) *
+-					      pix_bpp_x16, 16 * symbol_size);
+-	}
+-
+-	hblank_pixels = adjusted_mode->crtc_htotal - adjusted_mode->crtc_hdisplay;
+-	hblank_cycles = DIV_ROUND_UP(DIV_ROUND_UP(hblank_pixels, LL_SYMBOLS_PER_CYCLE) *
+-				     link_bpp_x16, 16 * symbol_size);
+-
+-	/* DP 2.1: the minimum Hblank is 5 LL symbol cycles for 8b/10b, 3 for 128b/132b */
+-	hblank_cycles = max(hblank_cycles, is_uhbr ? 3 : 5);
+-
+-	/* The Rx minimum Hblank, if the sink enumerates it */
+-	rx_min_hblank = intel_dp->rx_min_hblank[is_uhbr];
+-	if (rx_min_hblank & DP_RX_MIN_HBLANK_ENABLE)
+-		hblank_cycles = max(hblank_cycles,
+-				    (rx_min_hblank & DP_RX_MIN_HBLANK_MASK) +
+-				    (is_uhbr ? 3 : 5));
++	intel_dp_symbol_tg_calc_cycles(intel_dp, adjusted_mode->crtc_hdisplay,
++				       adjusted_mode->crtc_htotal, link_bpp_x16,
++				       dsc_slices, crtc_state->output_format,
++				       is_uhbr, &cycles);
++	hactive_cycles = cycles.hactive;
++	hblank_cycles = cycles.hblank;
++	chunk_cycles = cycles.chunk;
+ 
+-	if (hactive_cycles + hblank_cycles > TRANS_LLSYM_HTOTAL_MASK + 1 ||
+-	    chunk_cycles > TRANS_LLSYM_CHUNK_SIZE_MASK) {
++	if (!intel_dp_symbol_tg_cycles_in_range(&cycles)) {
+ 		drm_dbg_kms(display->drm,
+ 			    "LL symbol timings out of range (hactive %d, hblank %d, chunk %d), using pixel TG\n",
+ 			    hactive_cycles, hblank_cycles, chunk_cycles);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+index ea79e9870ae37b5d9d97ee71f5068a7af67a35a2..589084b068581101ba7efb0b8f864c9017f37dd2 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.h
++++ b/drivers/gpu/drm/i915/display/intel_dp.h
+@@ -16,6 +16,7 @@ enum port;
+ struct drm_connector_state;
+ struct drm_dp_desc;
+ struct drm_dp_vsc_sdp;
++struct drm_display_mode;
+ struct drm_encoder;
+ struct drm_modeset_acquire_ctx;
+ struct intel_atomic_state;
+@@ -218,6 +219,12 @@ int intel_dp_dsc_min_src_compressed_bpp(void);
+ int intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state,
+ 				const struct drm_connector_state *conn_state);
+ bool intel_dp_use_symbol_tg(struct intel_display *display, bool is_mst, bool is_uhbr);
++bool intel_dp_mode_valid_symbol_tg(struct intel_connector *connector,
++				   struct intel_dp *intel_dp, bool is_mst,
++				   const struct drm_display_mode *mode,
++				   int link_rate,
++				   enum intel_output_format output_format,
++				   bool uncompressed_ok, int dsc_slice_count);
+ void intel_dp_symbol_tg_select_mn(struct intel_crtc_state *crtc_state);
+ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
+ 			       struct intel_crtc_state *crtc_state,
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+index 5f4b75928193b316eac47b81314d559f004057ed..0f0bcfa0476bb2a3af5d5eb652a52dee34885025 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+@@ -1658,6 +1658,14 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+ 		if (*status != MODE_OK)
+ 			continue;
+ 
++		if (!intel_dp_mode_valid_symbol_tg(connector, intel_dp, true, mode,
++						   max_link_clock, INTEL_OUTPUT_FORMAT_RGB,
++						   mode_rate <= max_rate,
++						   dsc ? dsc_slice_count : 0)) {
++			*status = MODE_H_ILLEGAL;
++			continue;
++		}
++
+ 		if (!dsc)
+ 			dsc_slice_count = 0;
+ 
 
 -- 
 2.25.1
