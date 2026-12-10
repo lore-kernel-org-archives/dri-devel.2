@@ -2,61 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76839606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 05:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AE2606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 05:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCzXuZfj
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZlA44VS1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC82E10FE10;
-	Thu, 10 Dec 2026 05:37:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44B2210E287;
- Thu, 10 Dec 2026 05:37:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AD7314490D;
- Thu, 10 Dec 2026 05:37:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9531A1F0092B;
- Thu, 10 Dec 2026 05:37:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796881059;
- bh=9ProfJQIDV+pyZB7D4hD40LXna7X36p194FvMaAP2FE=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=jCzXuZfjU3eBe/rq7lT7vsYElsJRfv5qcb9k6A0OzD+ucmB1G1VlvIedU9Aw9+93B
- a0EoCUd5qZ9wZq1ggEGWISyIwJr6LemF/hiuXY/r4yZhPkEejIemKFtiE6Wv2e3Xk4
- m8KaC6XRqBrk/ZT3nQICHIOOjcwrCFJVgislun1nATU/cfpDpeeuN91UbUhvYhvCIt
- lQ4kCeV/XnCNOqGRCrb/BaEA8cF+TTyoUEdVFRGYaobNTJYmqiq28fQLWvG0CdlyfA
- 4D3LO9sNITtiRoL3jrBFI1mZO3i5PDLXyBt+V4HOaQHa4J/1Ez3X0Jv/SDIMbupxtj
- q4USLU4YlhYtQ==
-Message-ID: <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
-Date: Wed, 9 Dec 2026 23:37:36 -0600
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0796210E778;
+	Thu, 10 Dec 2026 05:48:58 +0000 (UTC)
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com
+ [209.85.167.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1865B10E1B0
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 05:48:52 +0000 (UTC)
+Received: by mail-oi1-f199.google.com with SMTP id
+ 5614622812f47-55bf11583d9so908526b6e.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 21:48:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796881731; x=1797486531;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+ b=ZlA44VS1HyWIrV2267AIOsGc4Dvo+0/MTnibaKd+VhNu9KYmIqL8uhhMe5pMgxDUOX
+ gIYd8AvmB3YnqjDi4L0tqdDweXYxcZVMUaerwLCxG+2/aPaeHfz65idLOVYtgC6p9DAw
+ uujHm9llSn8fWcU8ayv+fPDeoHHno+JamotRysSGx+eS9ef9Qx3qkJCxryBdJ9ps0fLj
+ P0Z33IYqcfu0Sa+EiV478vmGge8A3/D4aT0oItD1H0acVsuuEtjwYVwP+SjapCj6NcZ0
+ 5Lzzx9ZtS7vab+IEsOeOqQMZEj+ubi4loFV84nP9LhCQ85vdmwpbvTPqQT11jbI4yPxz
+ zc2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796881731; x=1797486531;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+ b=O2QNNKXavg0KlKfcYuWtilO/mc0FSSdw4LcfapWlWkIj58cDxX87JKr/NjytjxTI9e
+ CGtsi1DAwjTgtnAWKJMN60NpUh+Z6WgPr4MVa6Pn6ECkyR3cq4NAAD+UrM3iaOJRrlRh
+ J9XORXUWVg9e6xpK+qvqZj1e8CoNo1n9RBDR6Zc6vXS16n6ex688lAvVZOs95GRhQRBm
+ KKUqCoZ0trrI6efqN9Nut7vMfxJ5o4bw2vkEyCQAJnxNOP4N/QjSdKr03YzRrMsmmlHy
+ sWJkDzeP2FCOcVxkEnWHw2yK24BTrnCwTz49pqsM5SjZHw91JtPdWbBpnPwdqbt4IYtf
+ Oosg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHSCPPpRAPnc5QMJrOP+bUvvD+gmnPBF7Mky63p/h0JuUzLiF8U8dfM2p/Ms4V7ftsM/E/2HiJ39Zo=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z90H6hQSHW/JisB+M8+9djCXY5K/2GNqxWTMAsH1I0bZIbSnh8P
+ 1CIFvMjA9xLAndepKLWxPAGavmrvZomA5zuuFTH4c0iXHB+UOtAhcBMnUW10QcwSGCIcjgcGdUT
+ ggJ/RaWg7Zg==
+X-Received: from jabko1.prod.google.com ([2002:a05:6638:8f01:b0:622:9529:ee52])
+ (user=yidilin job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:2387:b0:4d6:9133:cfed
+ with SMTP id 5614622812f47-57fab15b082mr1315532b6e.50.1796881730918; Wed, 09
+ Dec 2026 21:48:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:48:43 +0800
+In-Reply-To: <20261112061736.4014993-1-yidilin@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-To: "Lazar, Lijo" <lijo.lazar@amd.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
- <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261112061736.4014993-1-yidilin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210054845.1646409-1-yidilin@google.com>
+Subject: [PATCH v2 0/2] drm/mediatek: dp: Fix AUX reply handling
+From: Yidi Lin <yidilin@google.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: CK Hu <ck.hu@mediatek.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Fei Shao <fshao@chromium.org>, 
+ dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Yidi Lin <yidilin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,163 +80,65 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series fixes how mtk_dp waits for AUX replies.
 
+Patch 1 fixes I2C-over-AUX NACK (and I2C_DEFER) replies being reported
+as timeouts. The controller raises a different receive-complete status
+depending on the reply code, and the driver only waited for one of
+them.
 
-On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> 
-> 
-> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
->> Userspace has no generic way to tell whether a DRM device is a
->> discrete or an integrated GPU.  A sysfs file can be read directly by
->> scripts and udev rules, while an IOCTL needs a program to open the
->> device and issue it.
->>
->> Add a gpu_type enum to struct drm_device that drivers can set before
->> registering the device, and expose it as a read-only gpu_type file on
->> the card and render nodes.  It reads "integrated" or "discrete".
->>
->> The file is only present when a driver sets the type, so a driver that
->> has not been converted does not report a wrong answer.
->>
->> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
->> ---
->>   Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
->>   drivers/gpu/drm/drm_sysfs.c               | 38 +++++++++++++++++++++ 
->> ++++++++++
->>   include/drm/drm_device.h                  | 25 ++++++++++++++++++++
->>   3 files changed, 72 insertions(+)
->>
->> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/ 
->> Documentation/ABI/testing/sysfs-class-drm
->> index d23fed5e29a74..fc28b32357293 100644
->> --- a/Documentation/ABI/testing/sysfs-class-drm
->> +++ b/Documentation/ABI/testing/sysfs-class-drm
->> @@ -6,3 +6,12 @@ Description:
->>           used to display the boot sequence.  If a display connected to
->>           the device was used to display the boot sequence the file will
->>           be present and contain "1".
->> +
->> +What:        /sys/class/drm/.../gpu_type
-> 
-> Can this be made as a generic dev_type?
-> 
-> Thanks,
-> Lijo
-> 
+Patch 2 is v2 of "drm/mediatek: dp: Wait for the complete AUX reply
+before reading it" [1]. v1 waited for receive-complete or the 400 us
+timeout status, and treated the timeout as a failure. That broke AUX
+reads with a CSOT MNB601LS1-6 eDP panel on MT8189. The panel starts its
+reply ~275 us after the request, within the 300 us the DP spec allows,
+but a 16-byte reply ends ~440 us after the request. The controller's
+timeout counter runs from the end of the request to the end of the
+reply (confirmed by MediaTek), so with the default threshold (~425 us)
+it expired while the reply was still being received. v2 only treats the
+timeout as a failure if no reply has started.
 
-Yeah of course.  Where are you going with this?  I wonder is the enum 
-sufficient enough when making this generic?
+Tested on ChromeOS kernels (v6.6; v6.1 for MT8188) with the series
+applied:
+- MT8189 eDP: CSOT MNB601LS1-6, CMN 0x1162, BOE 0x0e08, BOE 0x0b34
+- MT8196 eDP: AUO 0xfeb9 (defers 16-byte EDID reads)
+- MT8188 external DP: 4K monitor with DDC/CI, displayed at 3840x2160@60
+- MT8195 eDP and external DP: AUX transfers only (EDID, DPCD, I2C,
+  DDC/CI); the display was not enabled in that setup
 
->> +Date:        December 2026
->> +Contact:    Linux DRI developers <dri-devel@vger.kernel.org>
->> +Description:
->> +        This file indicates whether the device is an integrated or a
->> +        discrete GPU.  It contains "integrated" or "discrete".  The
->> +        file is not present if the driver does not report the GPU
->> +        type.
->> diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
->> index 7b16d32b6ff65..5307c251981ba 100644
->> --- a/drivers/gpu/drm/drm_sysfs.c
->> +++ b/drivers/gpu/drm/drm_sysfs.c
->> @@ -543,8 +543,46 @@ static const struct attribute_group 
->> display_attr_group = {
->>       .is_visible = boot_display_visible,
->>   };
->> +static ssize_t gpu_type_show(struct device *dev, struct 
->> device_attribute *attr,
->> +                 char *buf)
->> +{
->> +    struct drm_minor *minor = dev_get_drvdata(dev);
->> +
->> +    switch (minor->dev->gpu_type) {
->> +    case DRM_GPU_INTEGRATED:
->> +        return sysfs_emit(buf, "integrated\n");
->> +    case DRM_GPU_DISCRETE:
->> +        return sysfs_emit(buf, "discrete\n");
->> +    default:
->> +        return -ENODEV;
->> +    }
->> +}
->> +static DEVICE_ATTR_RO(gpu_type);
->> +
->> +static struct attribute *gpu_type_attrs[] = {
->> +    &dev_attr_gpu_type.attr,
->> +    NULL
->> +};
->> +
->> +static umode_t gpu_type_visible(struct kobject *kobj, struct 
->> attribute *a,
->> +                int n)
->> +{
->> +    struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
->> +
->> +    if (minor->dev->gpu_type == DRM_GPU_UNKNOWN)
->> +        return 0;
->> +
->> +    return a->mode;
->> +}
->> +
->> +static const struct attribute_group gpu_type_attr_group = {
->> +    .attrs = gpu_type_attrs,
->> +    .is_visible = gpu_type_visible,
->> +};
->> +
->>   static const struct attribute_group *card_dev_groups[] = {
->>       &display_attr_group,
->> +    &gpu_type_attr_group,
->>       NULL
->>   };
->> diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
->> index 75f030d027ee4..bae2acfd51d4f 100644
->> --- a/include/drm/drm_device.h
->> +++ b/include/drm/drm_device.h
->> @@ -67,6 +67,21 @@ enum switch_power_state {
->>       DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
->>   };
->> +/**
->> + * enum drm_gpu_type - kind of GPU a &drm_device drives
->> + */
->> +enum drm_gpu_type {
->> +    /** @DRM_GPU_UNKNOWN: The driver does not report the GPU type. */
->> +    DRM_GPU_UNKNOWN = 0,
->> +    /**
->> +     * @DRM_GPU_INTEGRATED: An integrated GPU, for example an APU or SoC
->> +     * GPU sharing system memory.
->> +     */
->> +    DRM_GPU_INTEGRATED,
->> +    /** @DRM_GPU_DISCRETE: A discrete GPU. */
->> +    DRM_GPU_DISCRETE,
->> +};
->> +
->>   /**
->>    * struct drm_device - DRM device structure
->>    *
->> @@ -105,6 +120,16 @@ struct drm_device {
->>        */
->>       struct device *dma_dev;
->> +    /**
->> +     * @gpu_type:
->> +     *
->> +     * Whether the device is a discrete or an integrated GPU. Drivers 
->> that
->> +     * know should set this before calling drm_dev_register(). It is
->> +     * exposed to userspace through the "gpu_type" sysfs attribute, 
->> which
->> +     * is hidden while this is %DRM_GPU_UNKNOWN.
->> +     */
->> +    enum drm_gpu_type gpu_type;
->> +
->>       /**
->>        * @managed:
->>        *
->>
-> 
+EDID and DPCD reads returned the same data as before on all of them, and
+there were no AUX errors. Before -> after:
+
+| | EDID via the DDC adapter | I2C NACK |
+| --- | --- | --- |
+| MT8189, BOE 0x0b34 | 256 B: 266 -> 6.5 ms | -ETIMEDOUT (10-20 ms) -> -EREMOTEIO (~0.5 ms) |
+| MT8189, CSOT MNB601LS1-6 | 256 B: 275 -> 12 ms | -ETIMEDOUT -> -EREMOTEIO (~0.9 ms) |
+| MT8196, AUO 0xfeb9 | 256 B: 547 -> 23 ms | -ETIMEDOUT -> -EREMOTEIO (~0.5 ms) |
+| MT8188, external | 256 B: 268 -> 10.8 ms | -ETIMEDOUT (19 ms) -> -EREMOTEIO (0.8 ms) |
+| MT8195, eDP | 128 B: 148 -> 3.1 ms | - |
+| MT8195, external | 256 B: 276-547 -> 10.5 ms | -EIO -> -EREMOTEIO (0.8 ms) |
+
+[1] https://lore.kernel.org/r/20261112061736.4014993-1-yidilin@google.com
+
+An AI coding assistant helped with the analysis, the test tools and drafting
+the commit messages. I reviewed and tested all of it and take
+responsibility for the series.
+
+Yidi Lin (2):
+  drm/mediatek: dp: Handle I2C-over-AUX NACK replies
+  drm/mediatek: dp: Wait for the complete AUX reply before reading it
+
+ drivers/gpu/drm/mediatek/mtk_dp.c | 91 +++++++++++++++++++------------
+ 1 file changed, 56 insertions(+), 35 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
