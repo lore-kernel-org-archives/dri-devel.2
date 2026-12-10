@@ -2,83 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34337606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D31606A325
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gx/FiBuA
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=FjQYDpTD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9A561112B46;
-	Thu, 10 Dec 2026 14:25:40 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F526112B47
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:25:34 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bc1cb35093so5129215e9.0
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 06:25:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796912732; x=1797517532; darn=lists.freedesktop.org;
- h=content-type:in-reply-to:from:content-language:references:cc:to
- :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=/MaHg8A/qLY+VJ0j+aCT8OaU7kR5y8MC7N/wcASopMQ=;
- b=gx/FiBuAmAEAiFs4tYM1e+WNCovlVkvCIA/sTisKCybv7rvB3YXat/Kr3lnambt/A2
- 6NMsx59tSUKsrq3+SeatOiOsUPPGUR6arNhVem2VfbIzK/VGBb17dxHPuHYIVLs7spsj
- 0gBvmo0thPBjF7bsfDsUxfx1nFDJr2dm0m0ngTYUbda4/nnn3tNiQfS1Vn9rvfVacdm0
- IrWqgRcYPT2UAgbFO/KmwdtfWIxiJXEqUvOFeTIu3iG+Gs/dQu7f1H/BXbS7uEXa3C2B
- InwsVrGjfSHWsbzIbx6V4wQ6Na6nZSBrldk4u9rFcP3RAPLISkU7V8Gqgn40c6/LGRe8
- Owwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796912732; x=1797517532;
- h=content-type:in-reply-to:from:content-language:references:cc:to
- :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=/MaHg8A/qLY+VJ0j+aCT8OaU7kR5y8MC7N/wcASopMQ=;
- b=vyS6ZZGH2Pe+OoqHowXe1SvsogiDabYbOBpuN2+biezYM2NPRGHEXFsTunTteUC+JG
- /rbMQ8Gd9CXD9FqIV1odDDxw1OgEhfbqMcQtQsrUas0tv7nNPUWUTcJWtF+7bCE7ZQOk
- IGzDRJzJXeP3ZaZ3qbtKfJ4egGBwg8Ma3DhqWcqCr5p7uDm8f+U4jiSiwj6BvqcGHsqg
- Fx6MCgI5xtJef7OdsWIj1QQPukhslrR4i2VP+Df7jxhLDj0jGb/l/U4hhepMsS6AVm6a
- cVqUHjYCe6F8UBMpql7gecFYI7vNTPwZfi2WDjdaO2TtxXYBgmKFaa+qQIgrGpj/urpQ
- 0fmg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGvjSvyNI0g6/2tLCw6ZCPKCOnd7UYUVO7HGF4nUSEUpPUSu8KdEe5g4+gFVMqRoHAtMRh2i1YkzwA=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8qzcb7vK1a9cvxeHQotaHbFjYL5HFxAJFwiflun6pEyODr6MXh
- +dEUbFQcCEjHNV7w4FpkKeknQleHcD0jl/gLvmWb/DuITkYsnpOyPwom
-X-Gm-Gg: AZFdTZcv6IMRWjlcCX5wMYBiMCRiE6P7PTv4QyuV20bwllPjStESQCPU+Q9Crqxq2G0
- lx1qD5EgjSKNYAghSW21oBoCFGyvA6u+xHqh2htKUyzJu8Pw9TW79KOLY9XHgvVpSJ+I9lmL7Jh
- w3gs+uLDEtT5jFlrr1Lgx3PWtNeRhRHNuPkZJ3CHuDSIWY9AlJHtnaYyhvKDW1vWbarbz+HxbcL
- zi5D86mCGKnAkzIqIxpkPRz53yXUgDGqtI2bVR6XsgfElU0630cgA4i0HV/ENNoQj+Teo5Ljx+n
- ailRdEcbY8ke998H2bzyonpQoJiNF9iEf0olmjzH1X4PCYZzPwIL6YjlXAupdqDpy93IqK7snu8
- 0GqQox6gLvPrPOaPIpWTcJlY2ykqs/VPELic/nafKoZNA01UvK+ogJTBEG5vnXZxQL9JHJY5W3w
- ffG3oORk9FBbvy9IWpEF9aQ4KkyQHovzBSC+xA/HezEut2u1mGYky20Oa5OLGil5fkZIasFIwkD
- p9yA9e1Js8xJR4oeeMU7Fqf4/vPnm8DD/2A9eopgNXxpulOfiFbbuEb1PvirFH+byzFc9j2UvEI
- PLBSlSkJnk7HxLDxxRytxbcXUVmr12Ohhs/2LbWytOyCJvQKrvPLIabHlaAsXy/uewT9qkV3UpR
- UJqjl4NBMG/OaxFELA2X0pfLJqEF8JAOk3NsEJCI=
-X-Received: by 2002:a05:600d:10f:b0:4bc:2463:d83d with SMTP id
- 5b1f17b1804b1-4bc2463d86cmr11074825e9.15.1796912732125; 
- Thu, 10 Dec 2026 06:25:32 -0800 (PST)
-Received: from [192.168.0.41] (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1a12c1f6sm67558725e9.0.2026.12.10.06.25.30
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 06:25:31 -0800 (PST)
-Message-ID: <53bc6bb4-efff-4293-8ffa-7ff0a7ca8dcd@gmail.com>
-Date: Thu, 10 Dec 2026 14:25:29 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5229A112B4C;
+	Thu, 10 Dec 2026 14:26:07 +0000 (UTC)
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
+ [185.132.180.163])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 04623112B4C;
+ Thu, 10 Dec 2026 14:26:00 +0000 (UTC)
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+ by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6BA5Ogeq3555233; Thu, 10 Dec 2026 14:25:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=dk201812; bh=bwCJBIZrR056KMgq2+fKj4P
+ 10Rt+7X0fbNoseu40y5o=; b=FjQYDpTDJHEbSxT1TmSKfb71JIPjZoZH/+5k6vF
+ J4G4RL1oYfFsrg2Jzd12yBvIlHK92gCBqoQdrQ4fLjytp0r4Xf+E94R82LIIwZEs
+ 0MLzlzeONDpqMnXSoMxvL5jfiTXrlBu+4n80yvrp3y4Ta//hOQDrIzAxAdUWNTrN
+ rsCO50zpipKaWLBnunJhEI+9D1bu3knhAgdeYAToQfEfUQCyYnnvtZdV9xFqVt1c
+ 4JOmcKZ0QCoHngQF3uIE2lZNIEum4i928MP4omIUpUfWNHhEOaRTHBJTOUzEZOWf
+ 1s41Z13/GwVVD4fGyB3onCp/PTv0HJN6NIvIgRtpQQHu9HQ==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjjwu-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Thu, 10 Dec 2026 14:25:41 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 14:25:39 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH v6 0/6] drm/imagination: Commonize firmware segment loading
+Date: Thu, 10 Dec 2026 16:25:18 +0200
+Message-ID: <20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: cleanup dead dcn10_dwb.c
-To: sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <20261210133822.555802-1-julianbraha@gmail.com>
- <sashiko-outbox-261189@kernel.org>
-Content-Language: en-US
-From: Julian Braha <julianbraha@gmail.com>
-In-Reply-To: <sashiko-outbox-261189@kernel.org>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------WHLSvRBRwP1uVllJCgRLxxuR"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAE+2GmsC/43Pz07EIBAG8FfZcBbDnxna3ZPvYfYAdOhiLDWld
+ tVN3126HqzpoV4gXzL8vuHGMg2RMjsdbmygKebYpxLMw4H5i00t8diUzJRQRkqF3AH3fdf1KX4
+ RD1eeqe0ojfy1t01MLZd13dRVCEi+YkV5GyjEj3vD8/kn53f3Qn5c2GXiEvPYD5/3FSa5zP2/b
+ ZJccHM0WAWLynr9FLt2JP9YXrGlblK/YDn2QVVAwNCgRO0FiA2o1yDsg7qANTgAjcEZDRsQ1mC
+ 1D0IBEYJyQFKWewPiGjzug1hAZ61UTgA16u+X53n+BgXOreMlAgAA
+X-Change-ID: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <linux-hardening@vger.kernel.org>, Alexandru Dadu
+ <alexandru.dadu@imgtec.com>, Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912739; l=2974;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=bC3O5ZXlwN/Xl4o7PslmNYS7VYzNhiwFpVuSRi2DAqU=;
+ b=r2DKVuz7ELsVyTfkj4U2cKW4bPaZ5SN8E1nzOhq83DX3dBuCW2for8iLSBycoElDpBtQxzM27
+ wj7CqiiC1s5BMK2eU2olcmvwh+mtr+IV6RnTSOzErJQ3HgOQ+wVhd0k
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-GUID: UdqlZYPyvdDRi5HKR0_Z7_-VuG1pZn2O
+X-Proofpoint-ORIG-GUID: UdqlZYPyvdDRi5HKR0_Z7_-VuG1pZn2O
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX03gtsvP5rXcD
+ CemAGRiGddqUcw7Tu2o2BYhNiSq0PrnR7K8Bm4vgha+FrnUbN6/9bZpM+fvnYIBB3GZPxtinvPJ
+ mYU0UClE+FxKB5wt1LJXzMv+TB2JCQ4Y+aYloP5iycOnkJN33/eKYzfGA5tfjup+yqJ8VVkSpkw
+ c4eyUvjlTZwO8/xhh+ZtFABp6ZFxveCsIXR+vepfZJSwayMX966u8KjLn8bJq9SJSx+Yfjachmb
+ NeIy6e/xugl1dWTKaiLXqmrVk5pZipqtOLF8pAJBz9LPNFKRhIk2EECHXpbZbyZaiY7mKqdhwQy
+ CSbO+hZb/zSTFIKTKNc9PJpPMYORqX/yFHWm9JR/fRB7K07Raqe0B0DCYRerACJ884onUWkpCPG
+ VqFXz0VwupyiCYQ/MOX8zXM0LpDuMKwPk7kfQ0cX/zsU1kpUpOLa6aiIixIUzoB9KJXDG4NkzsX
+ XvLQ880hE4ybsh6AmKA==
+X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1ab665 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=bY6A6RxI0ycB90LytJAA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX7XBu/r3IYoa5
+ HxlnMwoD0g00plXHMv2raQyEg7ePnmbtsvfjvISfElf0nWKiIdVFHiiZAMUaL87oCRjiY8JP86o
+ ucNCFD2lc+BziDsXI5tTjPstgVGfiQI=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,107 +98,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------WHLSvRBRwP1uVllJCgRLxxuR
-Content-Type: multipart/mixed; boundary="------------WZWXiuQaoBiPit8cGUWct005";
- protected-headers="v1"; hp="clear"
-Message-ID: <53bc6bb4-efff-4293-8ffa-7ff0a7ca8dcd@gmail.com>
-Date: Thu, 10 Dec 2026 14:25:29 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: cleanup dead dcn10_dwb.c
-To: sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <20261210133822.555802-1-julianbraha@gmail.com>
- <sashiko-outbox-261189@kernel.org>
-Content-Language: en-US
-From: Julian Braha <julianbraha@gmail.com>
-In-Reply-To: <sashiko-outbox-261189@kernel.org>
+- Clean up and refactor the PowerVR firmware-loading path.
+- Remove duplications in segment-loading logic and removes the firmware 
+  blob after processing.
+- Save firmware metadata at runtime in a kernel-internal format.
+- Fix the sizes of firmware header fields.
+- Remove duplicate GPU-address helper function.
+- Implement a direct lookup when configureing the segment MMU.
 
---------------WZWXiuQaoBiPit8cGUWct005
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+Changes in v6:
+- Rebase on a more recent drm-misc-next.
+- Link to v5: https://patch.msgid.link/20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com
 
-On 12/10/26 13:46, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/amd/display: deleting dcn10_dwb.c leaves orphaned
->   dcn10_dwb.h
-> --
->=20
-> commit c7c0dcb318c027b43cab6dac71ae05cf831e790f
-> Author: Julian Braha <julianbraha@gmail.com>
->=20
-> drm/amd/display: cleanup dead dcn10_dwb.c
->=20
-> This commit removes the unused file
-> drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c, which is not built by=
+Changes in v5:
+- Use an already existing function to decode firmware bvnc instead of PVR_GPU_ID_ macros.
+- Fix stray closing parenthesis in some pvr_fw_info.c drm_err() messages.
+- Make pvr_fw_segment_descs static and move the struct pvr_fw_segment_desc definition in the .c file.
 
-> any Makefile or included anywhere.
->=20
->> diff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c b/driver=
-s/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c
->> deleted file mode 100644
->> index e9efbb49586e1..0000000000000
->> --- a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c
->> +++ /dev/null
->> @@ -1,131 +0,0 @@
-> [ ... ]
->=20
->> -void dcn10_dwbc_construct(struct dcn10_dwbc *dwbc10,
->> -		struct dc_context *ctx,
->> -		const struct dcn10_dwbc_registers *dwbc_regs,
->> -		const struct dcn10_dwbc_shift *dwbc_shift,
->> -		const struct dcn10_dwbc_mask *dwbc_mask,
->> -		int inst)
-> [Severity: Low]
-> Should drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.h be removed alon=
-g
-> with dcn10_dwb.c?
->=20
-> Deleting dcn10_dwb.c removes the only definition of dcn10_dwbc_construc=
-t(),
-> leaving an orphaned prototype and unused DWB definitions in dcn10_dwb.h=
-=2E
->=20
-> The only remaining include in
-> drivers/gpu/drm/amd/display/dc/resource/dcn10/dcn10_resource.c uses non=
-e of
-> those definitions and can be dropped as well.
->=20
-> -- Sashiko AI review =C2=B7 https://sashiko.dev/#/
-> patchset/20261210133822.555802-1-julianbraha@gmail.com?part=3D1
->=20
+- Link to v4: https://patch.msgid.link/20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com
 
-There's always more dead code...
+Changes in v4:
+- Remove ID field from pvr_fw_segment until it's actually needed.
+- Restore the original order of the function calls in pvr_remove().
+- Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
 
-Anyway, yes it looks like Sashiko's findings are genuine. Will send a v2
-to cleanup this header and the unnecessary #include too
+Changes in v3:
+- Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
+- Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
 
-- Julian Braha
+Changes in v2:
+- Added small updates to target some Sashiko remarks.
+- Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
 
+---
+Alessio Belle (1):
+      drm/imagination: Avoid loop in configure_seg_mmu()
 
---------------WZWXiuQaoBiPit8cGUWct005--
+Alexandru Dadu (2):
+      drm/imagination: Fix size of FW header members
+      drm/imagination: Save metadata from firmware
 
---------------WHLSvRBRwP1uVllJCgRLxxuR
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Matt Coster (3):
+      drm/imagination: Remove get_fw_obj_gpu_addr()
+      drm/imagination: Release firmware after init
+      drm/imagination: Generalize FW segment loading
 
------BEGIN PGP SIGNATURE-----
+ drivers/gpu/drm/imagination/Makefile       |   1 +
+ drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
+ drivers/gpu/drm/imagination/pvr_device.h   |  15 -
+ drivers/gpu/drm/imagination/pvr_fw.c       | 542 +++++++++--------------------
+ drivers/gpu/drm/imagination/pvr_fw.h       | 184 ++++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 349 +++++++++++++++++++
+ drivers/gpu/drm/imagination/pvr_fw_info.h  |  16 +-
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 117 +++----
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  50 +--
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  44 ++-
+ drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
+ 11 files changed, 767 insertions(+), 632 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
 
-wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxq2WQUDAAAAAAAKCRDElYPCBXNxICjC
-AQD4WlI1BbLvLRJYqFJA4M0mSRmCK7xiJQ3akZFVGIqMrwD/ce4al7kWEd6OgEOFCZ8q23yIZD8S
-9L5hYVajRbwqPw4=
-=JlBO
------END PGP SIGNATURE-----
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
---------------WHLSvRBRwP1uVllJCgRLxxuR--
