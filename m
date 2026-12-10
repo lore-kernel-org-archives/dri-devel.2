@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1E1606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 18:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9934606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 18:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxaCB3D2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ni6GUO3i
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 22753112D86;
-	Thu, 10 Dec 2026 18:22:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EBF85112D86
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:22:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6261310ED70;
+	Thu, 10 Dec 2026 18:28:36 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4445910ED70
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:28:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7093F60EEB;
- Thu, 10 Dec 2026 18:22:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154F51F0092B;
- Thu, 10 Dec 2026 18:22:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E6DBA45B1C
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:28:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83AC1F0092B;
+ Thu, 10 Dec 2026 18:28:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796926956;
- bh=FVlpHjeVG5E0GrqpD7dSzDbK0Yhm5hflj3iivOS6du4=;
+ s=k20260515; t=1796927309;
+ bh=Kf1LoV60KhjNYLm0t3DunrdZkxp8YxOD/yDO5Xa/KfY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oxaCB3D23q0L+BbOiab0jKbbkFiX3xjIHK0yW3ZOe9hwJaUn1Mc8fLvGmq07puqJy
- gAjhARyc0TY41zk+G9PPGQkD4f8T1Qo4t3qitCeqHXxew9bzeZ3en07aHXn/AuQCFq
- sUZTjCL2KCchG3PK3I5JhLIuXc2HnmCSwZkjoGZbu6rEAf37dwD97CCxgGZ2bkCkVk
- FjJLw4+6o7dNNAWJugYHJMEuBZAABH0twGlDyV+O2S4VIoQrmw3IPioKJgpDG0HHq9
- b94peSpHhpwamYZXtY7wgm8Mbq2xqIg1O4TJBRxoTS9dvd6yXtAFkWFIlugpRffOTE
- aOJxjiJIJ07MQ==
-Message-ID: <sashiko-outbox-261838@kernel.org>
+ b=ni6GUO3igFXKGMlWceZZAECVc1QWRpoXvdb+ceV3lyhhKfa4N2+Z2u6szjBjMpvpZ
+ gQfhS3h91rt91XkchMvRZ4x1JjJnzif19JJ+Sl6evU5uWJNQHzjkjWzMHukC+xh3nI
+ nBv5cpLo9Z1aJ9day+pzY3I8t42ryRXwFu4Ey2CvUaZVwfPTVl8vd2TTQlOPJRS05b
+ 1BUwHXuVhCDL42gER4s7d4vNP8py/2LSUfFbqW8OAeZPLRIt5BbR2KBz8Efxin8ubC
+ 3C8omqCgxnWFx8g0/IEh6JMN7SbzvSMF4bZ+23+MIEzB8WSZ/JCjgZzXEKEX7lXNVb
+ 24LDkaxHxxhQw==
+Message-ID: <sashiko-outbox-261848@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
-To: "Gray David" <3059305632@qq.com>
+Subject: Re: [PATCH RFT v2 16/16] drm/msm/a6xx: Wire up IFPC on A623
+To: "Konrad Dybcio" <konradybcio@kernel.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
-References: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
+In-Reply-To: <20261210-topic-a6xx_ifpc-v2-16-84b7f1c14eef@oss.qualcomm.com>
+References: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
+ <20261210-topic-a6xx_ifpc-v2-16-84b7f1c14eef@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:22:35 +0000
+Date: Thu, 10 Dec 2026 18:28:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,92 +61,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] misc: fastrpc: 0xefffffff DMA mask fails probe under direct
-  DMA/passthrough
-- [Medium] misc: fastrpc: fastrpc_cb_init() does not reserve IOVAs below
-  0x80000000
+- [Medium] drm/msm/a6xx: unsynchronized access to ifpc_counter_last and
+  ifpc_count
+- [Medium] drm/msm/a6xx: A623 IFPC pwrup_reglist accesses A660-only
+  UCHE_CMDQ_CONFIG
 --
 
-commit 1e74bb2ee3eb11fb5a519ee69d9ca0454f237520
-Author: Gray David <3059305632@qq.com>
+commit 37bc3da9edeee4ce711586d36347557b47a1dbde
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
+drm/msm/a6xx: Wire up IFPC on A623
 
-This commit adds a dma_limit_cdsp field to struct fastrpc_soc_data and
-uses it to call dma_set_mask_and_coherent(dev, 0xefffffff) for SC8280XP
-CDSP compute context banks in fastrpc_cb_init().
+This commit enables IFPC on Adreno 623 by adding ADRENO_QUIRK_IFPC and
+wiring the A623 catalog entry to the A650 IFPC and power-up register
+lists.
 
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index ea0adc8f8d750..0b3c12bae4c0c 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
+> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/=
+msm/adreno/a6xx_catalog.c
+> index 3daef84830434..8f377f7911fad 100644
+> --- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+> +++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+> @@ -1216,7 +1216,8 @@ static const struct adreno_info a6xx_gpus[] =3D {
+>  		.gmem =3D SZ_512K,
+>  		.inactive_period =3D DRM_MSM_INACTIVE_PERIOD,
+>  		.quirks =3D ADRENO_QUIRK_HAS_CACHED_COHERENT |
+> -			ADRENO_QUIRK_HAS_HW_APRIV,
+> +			ADRENO_QUIRK_HAS_HW_APRIV |
+> +			ADRENO_QUIRK_IFPC,
+
+[Severity: Medium]
+Does enabling ADRENO_QUIRK_IFPC expose a data race on
+a6xx_gpu->ifpc_counter_last and a6xx_gpu->ifpc_count?
+
+On runtime resume, msm_devfreq_resume() clears df->suspended and restarts
+devfreq polling before msm_gpu_hw_init() runs.  hw_init() then writes
+ifpc_counter_last under gpu->lock and gmu.lock, while devfreq polling
+reads and updates ifpc_counter_last under gpu->devfreq.lock only:
+
+CPU0                                 CPU1
+msm_gpu_submit()
+  pm_runtime_get_sync()
+    a6xx_gmu_pm_resume()
+      msm_devfreq_resume()
+        df->suspended =3D false
+  msm_gpu_hw_init()
+    hw_init() [gpu->lock, gmu.lock]
+                                     msm_devfreq_get_dev_status()
+                                       lock(&df->lock)
+                                       a6xx_gpu_busy()
+                                         a6xx_ifpc_count_update()
+      ifpc_counter_last =3D ...              read/write ifpc_counter_last
+                                             <-- data race
+
+Because the two paths share no lock, concurrent updates can corrupt the
+IFPC delta accounting.
+
+Separately, a6xx_debugfs_init() exposes ifpc_count via debugfs_create_u32(),
+so debugfs reads perform plain unlocked loads racing with the plain +=3D
+update in a6xx_ifpc_count_update().
 
 [ ... ]
 
-> @@ -2495,6 +2496,17 @@ static int fastrpc_cb_init(struct platform_device =
-*pdev)
->  		dma_bits =3D cctx->soc_data->dma_addr_bits_cdsp;
-> =20
->  	spin_unlock_irqrestore(&cctx->lock, flags);
-> +	if (cctx->domain_id =3D=3D CDSP_DOMAIN_ID && cctx->soc_data->dma_limit_=
-cdsp) {
-> +		rc =3D dma_set_mask_and_coherent(dev,
-> +					       cctx->soc_data->dma_limit_cdsp);
-> +		if (rc) {
-> +			dev_err(dev, "DMA limit %#llx setup failed\n",
-> +				cctx->soc_data->dma_limit_cdsp);
-> +			return rc;
-> +		}
-> +		return 0;
-> +	}
-> +
->  	rc =3D dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
->  	if (rc) {
->  		dev_err(dev, "%u-bit DMA enable failed\n", dma_bits);
+> @@ -1224,6 +1225,8 @@ static const struct adreno_info a6xx_gpus[] =3D {
+>  			.gbif_cx =3D a640_gbif,
+>  			.gmu_cgc_mode =3D 0x00020200,
+>  			.prim_fifo_threshold =3D 0x00010000,
+> +			.ifpc_reglist =3D &a650_ifpc_reglist,
+> +			.pwrup_reglist =3D &a650_pwrup_reglist,
 
 [Severity: Medium]
-Will passing 0xefffffff to dma_set_mask_and_coherent() fail probe when
-the compute context bank uses an identity IOMMU domain?
+Is REG_A6XX_UCHE_CMDQ_CONFIG (0x0e3c) in a650_pwrup_reglist actually
+implemented on Adreno 623?
 
-When booting with iommu.passthrough=3D1 (or
-CONFIG_IOMMU_DEFAULT_PASSTHROUGH=3Dy), qcom_smmu_def_domain_type() does
-not force IOMMU_DOMAIN_DMA for qcom,fastrpc-compute-cb, so the device
-attaches to IOMMU_DOMAIN_IDENTITY.  device_iommu_mapped() still returns
-true because dev->iommu_group is set, but iommu_setup_dma_ops() leaves
-use_dma_iommu(dev) false and dma_set_mask() falls back to
-dma_direct_supported().
+A623 is ADRENO_6XX_GEN3, yet a6xx_gpu_state.h isolates 0x0e3c in
+a660_registers[] and both a6xx_get_crashdumper_registers() and
+a6xx_get_ahb_gpu_registers() skip it when !adreno_is_a660_family() as
+unsupported on older generations.  hw_init() never writes it on GEN3.
 
-Because 0xefffffff is smaller than both DMA_BIT_MASK(32) and arm64's
-zone_dma_limit (0xffffffff on SC8280XP), dma_direct_supported() rejects
-it with -EIO.  fastrpc_cb_devices_create() then tears down all compute
-context banks and aborts fastrpc_rpmsg_probe().
+In hw_init(), a6xx_patch_pwrup_reglist() reads pwrup_reglist via AHB
+after setting REG_A6XX_CP_AHB_CNTL to 0x1 (error on default slave
+response), and SQE restores it on every IFPC exit.  If 0x0e3c is
+unimplemented on A623, those accesses trigger CP AHB errors or GPU hangs.
 
-Keeping DMA_BIT_MASK(32) and capping dev->bus_dma_limit (or applying
-the cap only when use_dma_iommu(dev) is true) would avoid breaking
-direct/passthrough DMA.
-
-[Severity: Medium]
-Does capping the DMA mask at 0xefffffff prevent IOVAs from spilling
-below 0x80000000?
-
-iommu_dma_init_domain() initializes the IOVA domain lower bound at PFN
-1 (0x1000), and iommu_dma_alloc_iova() aligns each allocation to a
-power-of-two size boundary via alloc_iova_fast(..., true).  Large
-buffers can therefore spill below 0x80000000 well before the 1.75 GiB
-window is exhausted (for example, four 300 MiB buffers align to 512 MiB
-boundaries and place the fourth at 0x60000000).
-
-When that happens, Linux DMA allocation and mapping succeed instead of
-returning -ENOMEM, and CDSP QuRT later rejects the IOVA with
-AEE_EQURTMEMMAPCREATE on FASTRPC_IOCTL_MEM_MAP or FASTRPC_IOCTL_INVOKE
-(or leaves FASTRPC_IOCTL_ALLOC_DMA_BUF returning an unusable dmabuf
-fd).
-
-Reserving [0, 0x80000000) with dma_iova_try_alloc(), similar to
-iris_reserve_iova_region() in
-drivers/media/platform/qcom/iris/iris_probe.c, would enforce the lower
-bound without consuming physical memory.
+Should A623 use a power-up reglist without REG_A6XX_UCHE_CMDQ_CONFIG, or
+has 0x0e3c been verified on A623 silicon?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9324A0BD5FE=
-C4C8F34258EC75BB4F80E7105@qq.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-a6xx=
+_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com?part=3D16
