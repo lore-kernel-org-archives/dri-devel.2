@@ -2,63 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C6606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:07:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B16E606A334
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=KT6fvWGr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAEcpkXF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D23C10ED1D;
-	Thu, 10 Dec 2026 16:07:05 +0000 (UTC)
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
- [210.118.77.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3380010ED1D
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 16:06:59 +0000 (UTC)
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
- by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261210160657euoutp02a691ecff08c3802d7e10b655cc4316e4~v8CToheSv0631206312euoutp02G
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 16:06:57 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
- 20261210160657euoutp02a691ecff08c3802d7e10b655cc4316e4~v8CToheSv0631206312euoutp02G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796918817;
- bh=IBZRKWyBZeXCzU9PHqLb7HGNq/zu77lTBivZ3wuikdM=;
- h=From:To:Cc:Subject:Date:References:From;
- b=KT6fvWGr0nGlafQ7vZqIY+BT1zm87qLz9zcizHVPSl4TyO4a1bcmc5TzdXa6WD0M4
- l7qnXnxvHghdV4Z0XvWlWjsPLvb07JmQ6qmMeGpsVmT7e3TtqNKPb1/OxDLokZm8Bd
- oMSUx9I87stZCiZw1PD52WHRibFO4QMbTu9W94T0=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
- eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
- 20261210160656eucas1p273663e3afc0527f3c23d9e29e8a9bba7~v8CSuYENt2563225632eucas1p2s;
- Thu, 10 Dec 2026 16:06:56 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
- eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
- 20261210160656eusmtip18afbc98c42596d237f1d548279b45719~v8CSHsyuD0297302973eusmtip1x;
- Thu, 10 Dec 2026 16:06:55 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Neil Armstrong
- <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Luca
- Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH] drm/bridge: Create the private object state before calling
- attach
-Date: Thu, 10 Dec 2026 17:06:45 +0100
-Message-ID: <20261210160647.410525-1-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F93110E0BE;
+	Thu, 10 Dec 2026 16:12:31 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 215DB10E0BE
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 16:12:25 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id CBBC9457CE;
+ Thu, 10 Dec 2026 16:12:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779311F00A06;
+ Thu, 10 Dec 2026 16:12:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796919144;
+ bh=S1d0clrphyjjg4Sdu3eODPsrdfazbA5xnKFo7ZEK/Pw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ZAEcpkXFXXbDzsplx9UiMI0S15ZExoeh/WTtzvBJNIAKc2yprAZnqlZh/6nO1ZWv6
+ PHInDm9v7mnySY11xGLUwyHDxDrC5bT8DO0aQCE/iM914E6cxKDiBHCCMCUvyFg2Vo
+ czEkiQeQgqmtZQthEWaDG4UDaW3OCT0TluUuZhwoHCiC+H72Ou/pdtkgbMUTtnvdXL
+ bpigBsNxykflrUUeeunL8doafwBGcIDQznnx8PTElalE7UBPP39lxb3tDklvRNDGYK
+ F3Q2IuUFGMm2jKacFzwNFW1IBSJaAV0qMICioNTnkNiJFqdPDBwoWd184rmuKbwwe3
+ yOct2Tt2LGmjw==
+Message-ID: <sashiko-outbox-261565@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 06/21] phy: cadence-torrent: replace regmap with
+ readw/writew
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-6-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-6-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261210160656eucas1p273663e3afc0527f3c23d9e29e8a9bba7
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210160656eucas1p273663e3afc0527f3c23d9e29e8a9bba7
-X-EPHeader: CA
-X-CMS-RootMailID: 20261210160656eucas1p273663e3afc0527f3c23d9e29e8a9bba7
-References: <CGME20261210160656eucas1p273663e3afc0527f3c23d9e29e8a9bba7@eucas1p2.samsung.com>
+Date: Thu, 10 Dec 2026 16:12:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,64 +53,117 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_bridge_attach() initialized the bridge's private object, and thus
-its state, only after the bridge's attach hook returned. An attach hook
-that triggers atomic operations, for example by sending a hotplug event
-or by attaching a downstream bridge that does, can therefore run while
-the bridge still has no state.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] phy: cadence-torrent: dev_dbg() in tp_reg_read() floods polling
+  loops
+- [Low] phy: cadence-torrent: commit message contradicts polling and
+  dev_dbg diff
+--
 
-Initialize the private object before calling the attach hook and tear it
-down if the hook fails. While at it, stop ignoring the return value of
-drm_atomic_private_obj_init(), so an allocation failure now fails the
-attach instead of leaving a bridge without a state.
+commit 22cb993df8fa38a0ef873243534a1dcd32d2d435
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-Suggested-by: Maxime Ripard <mripard@kernel.org>
-Link: https://lore.kernel.org/all/axq-LARQE7pal48N@houat/
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
- drivers/gpu/drm/drm_bridge.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+phy: cadence-torrent: replace regmap with readw/writew
 
-diff --git a/drivers/gpu/drm/drm_bridge.c b/drivers/gpu/drm/drm_bridge.c
-index b6cdbc172f68..32e1b4d28f89 100644
---- a/drivers/gpu/drm/drm_bridge.c
-+++ b/drivers/gpu/drm/drm_bridge.c
-@@ -671,17 +671,23 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
- 		list_add(&bridge->chain_node, &encoder->bridge_chain);
- 	mutex_unlock(&encoder->bridge_chain_mutex);
- 
-+	/* The bridge must have a state before its attach hook runs. */
-+	ret = drm_atomic_private_obj_init(bridge->dev, &bridge->base,
-+					  bridge->name,
-+					  &drm_bridge_priv_state_funcs);
-+	if (ret)
-+		goto err_reset_bridge;
-+
- 	if (bridge->funcs->attach) {
- 		ret = bridge->funcs->attach(bridge, encoder, flags);
- 		if (ret < 0)
--			goto err_reset_bridge;
-+			goto err_fini_private_obj;
- 	}
- 
--	drm_atomic_private_obj_init(bridge->dev, &bridge->base, bridge->name,
--				    &drm_bridge_priv_state_funcs);
--
- 	return 0;
- 
-+err_fini_private_obj:
-+	drm_atomic_private_obj_fini(&bridge->base);
- err_reset_bridge:
- 	bridge->dev = NULL;
- 	bridge->encoder = NULL;
--- 
-2.43.0
+This commit replaces the regmap and regmap_field register access layer in
+the Cadence Torrent PHY driver with direct readw/writew and readl/writel
+helpers, adds per-access dev_dbg() tracing, and embeds the refclk structs
+in struct tp_data.
 
+> use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
+> polling (regmap_field_read_poll_timeout) is replaced by
+> readl_poll_timeout().
+>
+> Each access is traced with dev_dbg to aid validation of the driver.
+
+[Severity: Low]
+Does this description match the diff?  The regmap_field_read_poll_timeout()
+calls on 16-bit CDB registers in tp_dp_configure_rate() and tp_phy_on() are
+replaced by read_poll_timeout(tp_reg_read, ...), while readl_poll_timeout()
+only replaces regmap_read_poll_timeout() on 32-bit DPTX registers.
+
+Because the four DPTX polling loops call readl_poll_timeout() directly
+instead of tp_reg_dptx_read(), those reads are also not traced with
+dev_dbg().
+
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 6f4a3579b0567..3aaf028e85389 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+
+[ ... ]
+
+> @@ -693,6 +519,109 @@ static const struct coefficients vltg_coeff[4][4] =
+=3D {
+
+[ ... ]
+
+> +static void tp_reg_write(const struct tp_reg_base *ctx, u32 reg, u16 val)
+> +{
+> +	u32 offset =3D reg << ctx->reg_offset_shift;
+> +
+> +	writew(val, ctx->base + offset);
+> +	dev_dbg(ctx->dev, "write: 0x%08X =3D 0x%04X", ctx->block_off + offset, =
+val);
+> +}
+> +
+> +static u16 tp_reg_read(const struct tp_reg_base *ctx, u32 reg)
+> +{
+> +	u32 offset =3D reg << ctx->reg_offset_shift;
+> +	u16 val =3D readw(ctx->base + offset);
+> +
+> +	dev_dbg(ctx->dev, "read: 0x%08X =3D 0x%04X", ctx->block_off + offset, v=
+al);
+> +	return val;
+> +}
+
+[ ... ]
+
+> +static void tp_reg_dptx_write(const struct tp_data *tp_data, u32 reg, u3=
+2 val)
+> +{
+> +	writel(val, tp_data->base + reg);
+> +	dev_dbg(tp_data->dev, "write (dptx): 0x%08X =3D 0x%04X", reg, val);
+> +}
+> +
+> +static u32 tp_reg_dptx_read(const struct tp_data *tp_data, u32 reg)
+> +{
+> +	u32 val =3D readl(tp_data->base + reg);
+> +
+> +	dev_dbg(tp_data->dev, "read (dptx): 0x%08X =3D 0x%04X", reg, val);
+> +	return val;
+> +}
+
+[Severity: Low]
+Can the dev_dbg() call in tp_reg_read() flood the log during polling?
+tp_dp_configure_rate() passes tp_reg_read to four zero-sleep
+read_poll_timeout() loops (up to 5 ms each), and tp_phy_on() passes it to
+two more.
+
+With dynamic debug or DEBUG enabled, those tight loops emit an unthrottled
+burst of messages that can evict earlier traced writes and distort timing
+into spurious -ETIMEDOUT failures during DisplayPort rate changes.
+
+All six dev_dbg() format strings also omit a trailing newline, and
+tp_reg_dptx_write()/tp_reg_dptx_read() format 32-bit u32 values with
+0x%04X instead of 0x%08X.
+
+Since readw()/writew()/readl()/writel() already provide rwmmio_read and
+rwmmio_write tracepoints, dropping these dev_dbg() calls would also allow
+removing the dev and block_off/reg_off fields from struct tp_reg_base and
+struct tp_reg_field.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D6
