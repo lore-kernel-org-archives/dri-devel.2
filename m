@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8AC660A2616
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 15:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCFA60A5BC7
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 15:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YL6sX/3Y
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v6kd9ruo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 281DC112BD3;
-	Thu, 10 Dec 2026 15:00:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC7C1112BC8;
+	Thu, 10 Dec 2026 15:00:15 +0000 (UTC)
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE676112BC8
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 15:00:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D1CBD112BCF
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 15:00:09 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 7B1A11A1A15;
- Thu, 10 Dec 2026 15:00:04 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id A408C1A1A17;
+ Thu, 10 Dec 2026 15:00:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 48B73604ED;
- Thu, 10 Dec 2026 15:00:04 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 759DF604ED;
+ Thu, 10 Dec 2026 15:00:08 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id C17A411ED12C6; Thu, 10 Dec 2026 15:59:57 +0100 (CET)
+ with ESMTPSA id 2025C11ED12C4; Thu, 10 Dec 2026 16:00:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796914801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796914805; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=VlcnufoUR9t0iZT379e19tf+Cu86tuTCxBd3N3exesY=;
- b=YL6sX/3Yu1vph1iOTHkyD/Iei29HJCiuoCXhHY7VOKWw8r7xJ/410PHaH2GEgpy1BndKZ+
- QMvt5lZ4+mn+0mYUpnOYkiwRHZeIi7wXDE+7YUs77FHj0LVdd475Lb0RzQwrJNQCYR2q6N
- rpe2NN5q+QQnjMAJiUkSHGYPYoxp/+elEqogBczhGTPf3+JsCs8myDC1RR2BZezky0Wlcp
- Gp5c2CDTeQ6xm6WCieIf1puqci75Sj3VdOz0pF2zlVuSwtFaL1uswabRZhVOoGTUj8GJwO
- /kEvcQC9epKQhWyeq+A3cCJd80JMaiUGejuixBCMjs2N1orNr4CUJpmJ1tV5iw==
+ bh=l4Bn2uPqq7VP0SDyrb25gOKQw6Ath76c+7toxC2VQ9o=;
+ b=v6kd9ruoXXsOiVtzgz3z2VIDNi0NAn9TtW4OqXK54sZRfb5N1DtcNzo1tQMDD36lJl4wyW
+ /gD8iTGW9egx0EQru+Z/vl4xN650/bjMkuujgFR5K9U/Vq3QRFzrKHrYTJ5q0BIwphG3Un
+ KHFgvPgkxLJha5mn0Zenutuc4KEaKDTadjPR6+hWaklVTAc9l5b1lcIAA6Km9n2FTPifJG
+ 0VF7oH8EP529WPCU0yZCqwcjfNAY0rAHYdkft+pRlqg/scGcnTnDAtQQSQFPJgLyXXWwC1
+ K0dbE4y6tf0jWSyNqhdM1BahvV6ESW5FD1ZQJOoK6yLQ5kFj97c8qgC9vMYkEw==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:28 +0100
-Subject: [PATCH v3 20/21] phy: cadence-torrent: support 8 lanes on the
- sd0801 PHY
+Date: Thu, 10 Dec 2026 15:57:29 +0100
+Subject: [PATCH v3 21/21] phy: cadence-torrent: allow forcing a PHY
+ re-configuration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-20-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -86,32 +86,51 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Cadence Torrent PHY (sd0801) supports up to 8 lanes, but the driver
-capped the number of lanes at 4. Raise MAX_NUM_LANES to 8, enlarging the
-links array and the per-lane register base arrays (TX/RX lane CDB and PHY
-PCS lane CDB) accordingly, so the full 8-lane capability can be used.
+In case the Torrent PHY was configured by the bootloader, the driver
+currently detects it as "already configured" and skips configuring it at
+probe, relying on the bootloader's programming. While this is usually
+desired, it can be useful to be able to reconfigure the PHY completely.
 
-The per-compatible available-lane masks remain unchanged, so this alone
-does not enable lanes 4 through 7 for the currently matched devices.
+Add a module parameter that, when set, ignores the "already configured"
+state at probe and always re-configures the PHY from scratch, by first
+putting it in reset. This is convenient for debugging and for platforms
+where the bootloader configuration cannot be trusted.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index eecdc4b49c47..fb5bacdda3af 100644
+index fb5bacdda3af..984d89b34df5 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -22,7 +22,7 @@
+@@ -21,6 +21,11 @@
+ #include <linux/platform_device.h>
  #include <linux/reset.h>
  
++static bool tp_force_reconfigure;
++module_param_named(force_reconfigure, tp_force_reconfigure, bool, 0444);
++MODULE_PARM_DESC(force_reconfigure,
++		 "Always re-configure the Torrent PHY at probe, even if already configured.");
++
  #define DEFAULT_NUM_LANES	4
--#define MAX_NUM_LANES		4
-+#define MAX_NUM_LANES		8
+ #define MAX_NUM_LANES		8
  #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
+@@ -5132,7 +5137,12 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto cleanup;
  
- #define POLL_TIMEOUT_US		5000
+-	tp_data->already_configured = tp_is_already_configured(tp_data);
++	/* When forced, ignore a configuration left by the bootloader and always
++	 * re-configure the PHY from scratch.
++	 */
++	if (!tp_force_reconfigure)
++		tp_data->already_configured = tp_is_already_configured(tp_data);
++
+ 	if (!tp_data->already_configured) {
+ 		bool ref_clk_changed = false;
+ 
 
 -- 
 2.56.1
