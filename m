@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63891606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3BE606A33A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdRoK3Kp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNl6gsPd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C8269112D61;
-	Thu, 10 Dec 2026 17:46:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 41DCD112D5E;
+	Thu, 10 Dec 2026 17:46:25 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC56F112D54;
- Thu, 10 Dec 2026 17:46:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 04F79112D5F;
+ Thu, 10 Dec 2026 17:46:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C3D3A401BE;
+ by sea.source.kernel.org (Postfix) with ESMTP id E21B7410CD;
+ Thu, 10 Dec 2026 17:46:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2825C1F00936;
  Thu, 10 Dec 2026 17:46:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5B61F0092B;
- Thu, 10 Dec 2026 17:46:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796924773;
- bh=aQTX+z7WSo2GjCyzY9P5o8NWMw/uWRMANM6sqkg4WOw=;
+ s=k20260515; t=1796924778;
+ bh=SzENuIprznx3le4DVhnqdqUnRSosgXASwiPsN0PANnw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=KdRoK3KpJdvPbP5G+K+T92tEQBTWPDAv/TC0R/MXrVU2nRAQcv9mikv2s9uwErYnC
- xnXhMuoisq/jmfiqfkXDBgZNGJ4x/8JQjSnYApaORuyNVeCTGMrBi/mx+IVfRj/7Ax
- ba3WrChuyZFxkxX/lD7WY2V6+1bnu2Dl5htwAybD/8duIYbKiPVTCfrd3Pe+MamQ9j
- 9ckJYXJdKTG4wcbKqXpTpX+KFeA9Rb5VAiK3XF5BWfezuq3swY3ODq4wx/LSecuBUH
- FHt+kzOPIzM+ZwAn86b9kee6f6GOIDLFgicwXWuK9VvvuBnv3fcqJK1E+a00NC7tB+
- SDZtzcZli2fOA==
+ b=SNl6gsPdE9rbWhqxlA2q/aQo3Irli+rOwHiJA46rff1rqtOF2NFqwl05OgEVFKuS6
+ J2P69S8OZ7cwR663vzu6c9Al0epgBvuUkn/AoRgyl8IlR3pb80dJKQ4LvqtmeS40/f
+ Z966bdHZYNodX8ojXCTejgqnlTpVIvReeuMzPeW8TysrRshUu2CsF9AEEKDCUNUe0F
+ 0PZNXBavzUk+ohBwc9yJSWmt/9VQV6yHjyCQXZ8hcnxdHJs69C3MKwWIVcjozmYkmc
+ jQKKNN6BHEzjY75qmevOpxbLVy0xaQ2uToHGNbYjqPvqGdWkvOc5zz82zUsr2rscE4
+ DV9IiOsxxZAtQ==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Thu, 10 Dec 2026 18:45:13 +0100
-Subject: [PATCH v2 09/16] drm/msm/a6xx: Add A6xx IFPC support
+Date: Thu, 10 Dec 2026 18:45:14 +0100
+Subject: [PATCH v2 10/16] drm/msm/a6xx: Restore perf selectors after IFPC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-topic-a6xx_ifpc-v2-9-84b7f1c14eef@oss.qualcomm.com>
+Message-Id: <20261210-topic-a6xx_ifpc-v2-10-84b7f1c14eef@oss.qualcomm.com>
 References: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 In-Reply-To: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -51,11 +51,11 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=5787;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=5232;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=bVTKP5KLBruN5gAX0phEgESL1vAEIIDBiN+oHWAbEa8=;
- b=m+gmsTpPtIa4wJibFYkfKkZXIcKwQSspBqdgigeY8bMcuUWTSvgaFzX3mlcTQTRRNC3sDosyh
- K93SHFWzsrNBXPQdiqdVEYnIEPqPB17AjyD9t0bh8tpPSSCd5QTK4Fl
+ bh=1zm74tWgRJMV4UB0JNIAUCJ2qRu0xTZqdvma0Dbb34A=;
+ b=CC3P4K/Qw8qk1zWxnnZe3YCI3J8OFeUJp7389U5cqOMVXCrpOJiqdDx8TVdgLPxfIZLts1hnK
+ laNVGGoWstNBVcz2nmbI+rw+FhCWSmMK2eD0kF6pZP+RSwZaZ38Ii17
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -78,172 +78,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-IFPC is largely supported by the current upstream driver, add the
-missing plumbing that's specific to A6xx, based on kgsl.
+Record A6xx perf counter SELECT pairs in the IFPC power-up list and
+update its length when the stream is configured. Preserve A7xx
+pipe/aperture triples.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c | 68 +++++++++++++++++++++++++++++++----
- drivers/gpu/drm/msm/adreno/a6xx_hfi.c | 11 +++---
- 2 files changed, 68 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c | 55 ++++++++++++++++++++++++++---------
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.h |  6 ++--
+ 2 files changed, 45 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-index 68e64c296bab..7a9d42da08c5 100644
+index 7a9d42da08c5..0788ad62f48f 100644
 --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
 +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-@@ -390,6 +390,9 @@ static void a6xx_submit(struct msm_gpu *gpu, struct msm_gem_submit *submit)
- 	OUT_PKT7(ring, CP_EVENT_WRITE, 1);
- 	OUT_RING(ring, CP_EVENT_WRITE_0_EVENT(PC_CCU_INVALIDATE_COLOR));
- 
-+	OUT_PKT7(ring, CP_SET_MARKER, 1);
-+	OUT_RING(ring, 0x101); /* IFPC disable */
+@@ -939,6 +939,8 @@ static void a6xx_patch_pwrup_reglist(struct msm_gpu *gpu)
+ 		}
+ 		lock->list_length += reglist->count * 2;
+ 	}
 +
- 	/* Submit the commands */
- 	for (i = 0; i < submit->nr_cmds; i++) {
- 		switch (submit->cmd[i].type) {
-@@ -439,6 +442,9 @@ static void a6xx_submit(struct msm_gpu *gpu, struct msm_gem_submit *submit)
- 	OUT_RING(ring, upper_32_bits(rbmemptr(ring, fence)));
- 	OUT_RING(ring, submit->seqno);
- 
-+	OUT_PKT7(ring, CP_SET_MARKER, 1);
-+	OUT_RING(ring, 0x100); /* IFPC enable */
-+
- 	trace_msm_gpu_submit_flush(submit, adreno_gpu->funcs->get_timestamp(gpu));
- 
- 	a6xx_flush(gpu, ring);
-@@ -898,6 +904,43 @@ static void a7xx_patch_pwrup_reglist(struct msm_gpu *gpu)
- 	a6xx_gpu->dynamic_sel_reglist_offset = dyn_pwrup_reglist_count;
++	a6xx_gpu->dynamic_sel_reglist_offset = lock->list_length;
  }
  
-+static void a6xx_patch_pwrup_reglist(struct msm_gpu *gpu)
-+{
-+	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
-+	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
-+	const struct adreno_reglist_list *reglist;
-+	void *ptr = a6xx_gpu->pwrup_reglist_ptr;
-+	struct cpu_gpu_lock *lock = ptr;
-+	u32 *dest = (u32 *)&lock->regs[0];
-+	int i;
-+
-+	lock->gpu_req = lock->cpu_req = lock->turn = 0;
-+	lock->list_length = 0;
-+
-+	/* Static IFPC-only registers */
-+	reglist = adreno_gpu->info->a6xx->ifpc_reglist;
-+	if (reglist) {
-+		for (i = 0; i < reglist->count; i++) {
-+			*dest++ = reglist->regs[i];
-+			*dest++ = gpu_read(gpu, reglist->regs[i]);
-+		}
-+		lock->list_length += reglist->count * 2;
-+	}
-+
-+	/* The CP sees IFPC-only and IFPC + preemption as one list from list_offset */
-+	lock->list_offset = lock->list_length;
-+
-+	/* Static IFPC + preemption registers */
-+	reglist = adreno_gpu->info->a6xx->pwrup_reglist;
-+	if (reglist) {
-+		for (i = 0; i < reglist->count; i++) {
-+			*dest++ = reglist->regs[i];
-+			*dest++ = gpu_read(gpu, reglist->regs[i]);
-+		}
-+		lock->list_length += reglist->count * 2;
-+	}
-+}
-+
  static int a7xx_preempt_start(struct msm_gpu *gpu)
+@@ -2617,6 +2619,8 @@ perfcntr_select(struct msm_ringbuffer *ring, enum adreno_pipe pipe,
+ 		uint32_t regidx, uint32_t *countables, uint32_t nr,
+ 		uint32_t **reglist)
  {
++	struct adreno_gpu *adreno_gpu = to_adreno_gpu(ring->gpu);
++
+ 	OUT_PKT4(ring, regidx, nr);
+ 	for (unsigned i = 0; i < nr; i++)
+ 		OUT_RING(ring, countables[i]);
+@@ -2625,13 +2629,18 @@ perfcntr_select(struct msm_ringbuffer *ring, enum adreno_pipe pipe,
+ 		return;
+ 
+ 	for (unsigned i = 0; i < nr; i++) {
+-		/*
+-		 * Bitfield is in same position on a7xx, but only 2 bits..
+-		 * which is sufficient for NONE/BR/BV:
+-		 */
+-		*(*reglist)++ = A8XX_CP_APERTURE_CNTL_HOST_PIPEID(pipe);
+-		*(*reglist)++ = regidx + i;
+-		*(*reglist)++ = countables[i];
++		if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu)) {
++			/*
++			 * Bitfield is in same position on a7xx, but only 2 bits..
++			 * which is sufficient for NONE/BR/BV:
++			 */
++			*(*reglist)++ = A8XX_CP_APERTURE_CNTL_HOST_PIPEID(pipe);
++			*(*reglist)++ = regidx + i;
++			*(*reglist)++ = countables[i];
++		} else {
++			*(*reglist)++ = regidx + i;
++			*(*reglist)++ = countables[i];
++		}
+ 	}
+ }
+ 
+@@ -2642,10 +2651,10 @@ a6xx_perfcntr_configure(struct msm_gpu *gpu, struct msm_ringbuffer *ring,
  	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
-@@ -920,15 +963,19 @@ static int a7xx_preempt_start(struct msm_gpu *gpu)
+ 	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
+ 	enum adreno_pipe pipe = PIPE_NONE;
+-	uint32_t *reglist = NULL;
+-	uint32_t *reglist_sel_start;
++	u32 *reglist_sel_start = NULL;
++	u32 *reglist = NULL;
  
- static int a6xx_cp_init(struct msm_gpu *gpu)
- {
-+	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
-+	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
- 	struct msm_ringbuffer *ring = gpu->rb[0];
+-	if (to_adreno_gpu(gpu)->info->family >= ADRENO_7XX_GEN1) {
++	if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu)) {
+ 		WARN_ON(!a6xx_gpu->pwrup_reglist_emitted);
  
--	OUT_PKT7(ring, CP_ME_INIT, 8);
-+	OUT_PKT7(ring, CP_ME_INIT, 10);
- 
- 	OUT_RING(ring, CP_ME_INIT_0_MAX_CONTEXT |
- 		       CP_ME_INIT_0_ERROR_DETECTION_CONTROL |
- 		       CP_ME_INIT_0_HEADER_DUMP |
- 		       CP_ME_INIT_0_DEFAULT_RESET_STATE |
--		       CP_ME_INIT_0_UCODE_WORKAROUND_MASK);
-+		       CP_ME_INIT_0_UCODE_WORKAROUND_MASK |
-+		       CP_ME_INIT_0_OPERATION_MODE_MASK |
-+		       CP_ME_INIT_0_REGISTER_INIT_LIST_WITH_SPINLOCK);
- 
- 	/* Enable multiple hardware contexts */
- 	OUT_RING(ring, 0x00000003);
-@@ -943,9 +990,12 @@ static int a6xx_cp_init(struct msm_gpu *gpu)
- 	/* No workarounds enabled */
- 	OUT_RING(ring, 0x00000000);
- 
--	/* Pad rest of the cmds with 0's */
--	OUT_RING(ring, 0x00000000);
--	OUT_RING(ring, 0x00000000);
-+	/* Operation mode mask */
-+	OUT_RING(ring, 0x00000002);
+ 		struct cpu_gpu_lock *lock = a6xx_gpu->pwrup_reglist_ptr;
+@@ -2665,6 +2674,18 @@ a6xx_perfcntr_configure(struct msm_gpu *gpu, struct msm_ringbuffer *ring,
+ 		 * start modifying the SEL entries:
+ 		 */
+ 		dma_wmb();
++	} else if (adreno_gpu->info->quirks & ADRENO_QUIRK_IFPC) {
++		WARN_ON(!a6xx_gpu->pwrup_reglist_emitted);
 +
-+	OUT_RING(ring, lower_32_bits(a6xx_gpu->pwrup_reglist_iova));
-+	OUT_RING(ring, upper_32_bits(a6xx_gpu->pwrup_reglist_iova));
-+	OUT_RING(ring, 0);
- 
- 	a6xx_flush(gpu, ring);
- 	return a6xx_idle(gpu, ring) ? 0 : -EINVAL;
-@@ -1510,8 +1560,12 @@ static int hw_init(struct msm_gpu *gpu)
- 	/* Enable the SQE_to start the CP engine */
- 	gpu_write(gpu, REG_A6XX_CP_SQE_CNTL, 1);
- 
--	if (adreno_is_a7xx(adreno_gpu) && !a6xx_gpu->pwrup_reglist_emitted) {
--		a7xx_patch_pwrup_reglist(gpu);
-+	if (!a6xx_gpu->pwrup_reglist_emitted) {
-+		if (adreno_is_a7xx(adreno_gpu))
-+			a7xx_patch_pwrup_reglist(gpu);
-+		else
-+			a6xx_patch_pwrup_reglist(gpu);
++		struct cpu_gpu_lock *lock = a6xx_gpu->pwrup_reglist_ptr;
 +
- 		a6xx_gpu->pwrup_reglist_emitted = true;
++		reglist = (uint32_t *)&lock->regs[0] +
++			a6xx_gpu->dynamic_sel_reglist_offset;
++		reglist_sel_start = reglist;
++
++		/* Remove any previous SEL entries before updating the list. */
++		lock->list_length = a6xx_gpu->dynamic_sel_reglist_offset;
++		dma_wmb();
  	}
  
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-index 5b4459826037..8b80e986d098 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-@@ -855,7 +855,7 @@ static int a6xx_hfi_feature_ctrl_msg(struct a6xx_gmu *gmu, u32 feature, u32 enab
+ 	for (unsigned i = 0; i < stream->nr_groups; i++) {
+@@ -2725,7 +2746,12 @@ a6xx_perfcntr_configure(struct msm_gpu *gpu, struct msm_ringbuffer *ring,
+ 	 */
+ 	if (reglist) {
+ 		struct cpu_gpu_lock *lock = a6xx_gpu->pwrup_reglist_ptr;
+-		unsigned nr_regs = (reglist - reglist_sel_start) / 3;
++		unsigned int nr_regs = (reglist - reglist_sel_start);
++
++		if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu))
++			nr_regs /= 3;
++		else
++			nr_regs /= 2;
  
- #define IFPC_LONG_HYST 0x1680
+ 		/*
+ 		 * Ensure CP sees updates to the pwrup_reglist before it
+@@ -2733,8 +2759,11 @@ a6xx_perfcntr_configure(struct msm_gpu *gpu, struct msm_ringbuffer *ring,
+ 		 */
+ 		dma_wmb();
  
--static int a6xx_hfi_enable_ifpc(struct a6xx_gmu *gmu)
-+static int a7xx_hfi_enable_ifpc(struct a6xx_gmu *gmu)
- {
- 	if (gmu->idle_level != GMU_IDLE_STATE_IFPC)
- 		return 0;
-@@ -1059,6 +1059,7 @@ static int a6xx_hfi_start_v1(struct a6xx_gmu *gmu, int boot_state)
+-		/* Update dynamic reglist len to include new SEL reg programming: */
+-		lock->dynamic_list_len = a6xx_gpu->dynamic_sel_reglist_offset + nr_regs;
++		/* Include the new SEL register entries in the restore list. */
++		if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu))
++			lock->dynamic_list_len = a6xx_gpu->dynamic_sel_reglist_offset + nr_regs;
++		else
++			lock->list_length = a6xx_gpu->dynamic_sel_reglist_offset + 2 * nr_regs;
  
- int a6xx_hfi_start(struct a6xx_gmu *gmu, int boot_state)
- {
-+	struct a6xx_gpu *a6xx_gpu = container_of(gmu, struct a6xx_gpu, gmu);
- 	int ret;
+ 		WARN_ON_ONCE(reglist > (uint32_t *)((uint8_t *)lock + PWRUP_REGLIST_SIZE));
+ 	}
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
+index c1c2ef72db22..f210bd6c9462 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
+@@ -122,9 +122,9 @@ struct a6xx_gpu {
+ 	bool pwrup_reglist_emitted;
  
- 	if (gmu->legacy)
-@@ -1081,9 +1082,11 @@ int a6xx_hfi_start(struct a6xx_gmu *gmu, int boot_state)
- 	if (ret)
- 		return ret;
+ 	/*
+-	 * Offset of start of SEL regs appended to pwrup_reglist.  This
+-	 * is equal to lock->dynamic_list_len if no SEL regs are appended
+-	 * to the end of the dynamic reglist.
++	 * Offset of SEL registers appended to pwrup_reglist. This is measured
++	 * in u32 words on A6xx and triplets on A7xx. For A7xx, it is equal to
++	 * lock->dynamic_list_len when no SEL regs are appended.
+ 	 */
+ 	uint16_t dynamic_sel_reglist_offset;
  
--	ret = a6xx_hfi_enable_ifpc(gmu);
--	if (ret)
--		return ret;
-+	if (!adreno_is_a6xx(&a6xx_gpu->base)) {
-+		ret = a7xx_hfi_enable_ifpc(gmu);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	ret = a6xx_hfi_send_thinmem_config(gmu);
- 	if (ret)
 
 -- 
 2.56.1
