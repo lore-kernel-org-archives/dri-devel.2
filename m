@@ -2,77 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34CE606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 11:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E7C606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:08:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UFJ1OGcR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 60F9E1129F7;
-	Thu, 10 Dec 2026 11:43:59 +0000 (UTC)
-Received: from bg1.exmail.qq.com (bg1.exmail.qq.com [114.132.67.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEFD310E87E
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 11:43:57 +0000 (UTC)
-X-QQ-mid: esmtpsz10t1796903017t7d9287ce
-X-QQ-Originating-IP: UWBdos/nlNJSXvl2wSnkfkTTEDaWQrJ/m3x4/Z1hayQ=
-Received: from [127.0.0.1] ( [180.159.160.209])
- by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 10 Dec 2026 19:43:33 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13464666976083004731
-EX-QQ-RecipientCnt: 32
-Message-ID: <33BEAC2641A440DC+ecaacc1f-d13f-4fea-b6b5-2bbc79135190@radxa.com>
-Date: Thu, 10 Dec 2026 19:43:32 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9829E10E298;
+	Thu, 10 Dec 2026 12:08:01 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2219010E298
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 12:07:55 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id C6BD6C08CB9;
+ Thu, 10 Dec 2026 12:08:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 45E85604ED;
+ Thu, 10 Dec 2026 12:07:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 5D13311ED1242; Thu, 10 Dec 2026 13:07:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796904467; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=6+nZdF8F8kmeU9pGmfQ+BLPe/fIdnSJlbSSELtApIDs=;
+ b=UFJ1OGcR/oTVdnF3y1afZWEzIvNkHQEY/Qgx/V6pZqaaAZ0pwpJHIKFkDhqwmJi759wFOj
+ ShNzOTJZbpDXMp3TKfZYXF9al+zPXk9IXk2LdbUmVVZ8wXQg4UnjBBb5WrMukVECKJ3WuE
+ 2hAnMYheTSIKUigH9stsJEEKo3L3X5xqxgyng2/SZxKwEg50HDi5xEBTo6hoU7DNbTsOO5
+ l5JkUxwn/qfSZtzHxUNMC4HN9nGJ2pQLEdKghXCrt2b5gVF8uPInUKN2RWodc9cD30SGxo
+ Isk/MOza8YQJ9dIFuBePio/wJz8MpAIevXJm6gvb0MJOfQDzfGgDY6yv9JXjsA==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: sc8280xp: add Radxa Dragon Q8B
-To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-gpio@vger.kernel.org, Stephen Chen <stephen@radxa.com>,
- Junhao Xie <bigfoot@radxa.com>, dragon@radxa.com,
- Daniele Briguglio <hello@superkali.me>
-References: <20261029-q8b-dts-v4-0-e8e7438f5545@radxa.com>
- <20261029-q8b-dts-v4-3-e8e7438f5545@radxa.com>
- <179581156894.3905807.15541615145912093878.b4-review@b4>
-From: Xilin Wu <sophon@radxa.com>
-Organization: Radxa Computer (Shenzhen) Co., Ltd
-In-Reply-To: <179581156894.3905807.15541615145912093878.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MGJGmSOirBlJzFzu0ArF+s1Nec6QfQJXNR6/sxFZQvj9q6hSKSGu/soB
- QXiR7hQzVaVCbnApLbpFO4UD6nMbc+fsbuI9Qkp50Vh30Ue3tkdoYtCJ+EkXJ4jBLgjqMzg
- nx8yvGiLvANkagXfseIsHsEYA79we4sUKTShPB/R+trwwC4oNW3RqX6wDXmSDx1+A18ySOI
- UpjAXaBv/jMfyP3imb1EbNqeOBxw6SKtuR2qEUPj7uphsfxEfNCgMl88ev6YcQ04QWy+3TQ
- SglgYiQOkD95rKHnEtCGjF3bsjoWHOYKsz1YXX9vsM7w/x6osKRNC42+AwF7rJoWWikZLWJ
- tRi38FPLwAhU8IO2SwHrCwnK25CYb8yvNI6kuuXCBEWTWpBol8qZAyxTXqC5AIXWXEwfmlW
- 7ghZTCTQe82G8B6OvYSDsWu6/d+HDe5gC2Zr6mDuz0PTozIRIQx0QJN+qV6CXVzw1uWJwKv
- xixFM1JOvTxxOQyWpwyr851SHPbRjGk0forN4E7ZRG3HKK5Wy2QN4+tuLVe16y+WMV3XMe4
- R4A3D/ZqHRiZtHKfT7RJQUr6fTtqxQvkHGLrz42oN0LzTe0f021xDRWRKDftTLYM5f6nvuc
- jDhzCUmcQKO/xrj3UC6OhYthZyhllWIpYxYXw/zXeXgF0tilQ4TnaVD10cR1TCoA8Tc9v4k
- Q/FusEjw/IPUfEf7ESxH2DBhYeI6gGJzgPrn+PdbFxLAKBglaWGiC185o4CwTjWEcjXmKxA
- yVXQ97ukMiDJvtgFjuuBhyVVoTuRXmpzKLlo4JLvnXJTljpH2e73P4JLTJPgwUy3keCLNaF
- 0X+brFnBTK3UsBVLz2cUddtKPjVWb34hGQk4D54j3rTzIIh6r2FIx9OZ5VFOAfZb1UIZXcR
- 7IWTU8iKPCl3Tm1MBtFB/IaRB/l0HqaPB+QXFBsv0hV7NKigvZeI075vjC5hza3PXxzjZ0I
- hWIq6cheSMDGP6NviQxY2tuvkIs/KHRBgbHjbv1vDMCpZoExJ4HPmtqoQQsSZmmQ6+EX4NB
- sT2dWJwXw/rx/CwRMpDLb1MEngy1A=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 13:07:43 +0100
+Message-Id: <DNH1GYJGW2B4.6O5QWU2DDOYU@bootlin.com>
+Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
+ resources on unplug
+Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
+ <Frank.Li@kernel.org>
+To: <sashiko-reviews@lists.linux.dev>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
+ <sashiko-outbox-233947@kernel.org>
+In-Reply-To: <sashiko-outbox-233947@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,94 +58,155 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sophon@radxa.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/28/2026 4:32 AM, Christopher Obbard wrote:
->> Add initial device tree support for the Radxa Dragon Q8B,
->> a single-board computer based on the Qualcomm Snapdragon 8cx Gen 3
->> SC8280XP platform.
->>
->> Describe the following hardware:
->>
->> - UFS and microSD storage
->> - Two M.2 M-key PCIe connectors
->> - An M.2 E-key connector for Wi-Fi and Bluetooth
->> - The TC9563 (QPS615) PCIe switch and its downstream topology
->> - Two USB-C ports with DisplayPort alternate mode
->> - USB Type-A ports
->> - HDMI 2.1 output through the Chrontel CH7218A bridge
->> - WCD9385 headset audio
->> - GPU, video, ADSP and CDSP remote processors
->> - RTC, EEPROM, thermal sensors and the 40-pin expansion header
->>
->> Co-developed-by: Stephen Chen <stephen@radxa.com>
->> Signed-off-by: Stephen Chen <stephen@radxa.com>
->> Co-developed-by: Junhao Xie <bigfoot@radxa.com>
->> Signed-off-by: Junhao Xie <bigfoot@radxa.com>
->> Tested-by: Daniele Briguglio <hello@superkali.me>
->> Signed-off-by: Xilin Wu <sophon@radxa.com>
->>
->> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
->> index 88230c4e00ea9..cab70c36e420b 100644
->> --- a/arch/arm64/boot/dts/qcom/Makefile
->> +++ b/arch/arm64/boot/dts/qcom/Makefile
->> @@ -335,6 +335,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
->>   sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
->> +sc8280xp-radxa-dragon-q8b-el2-dtbs	:= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-el2.dtbo
->> +dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-radxa-dragon-q8b-el2.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
->> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
->> new file mode 100644
->> index 0000000000000..e0fae337ab667
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
->> @@ -0,0 +1,2053 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
->> + */
->> +
->> +/dts-v1/;
->> +
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/leds/common.h>
->> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->> +
->> +#include "sc8280xp.dtsi"
->> +#include "sc8280xp-pmics.dtsi"
->> +
->> +/delete-node/ &pil_video_mem;
->> +/delete-node/ &pil_nsp1_mem;
->> +/delete-node/ &remoteproc_nsp1;
->> +
->> +/ {
->> +	model = "Radxa Dragon Q8B";
->> +	compatible = "radxa,dragon-q8b", "qcom,sc8280xp";
->> +	chassis-type = "embedded";
->> +
->> +	aliases {
->> +		serial0 = &uart17;
->> +		serial1 = &uart2;
->> +	};
-> 
-> It would be good to include stdout-path so that userspace knows the
-> default serial console.
-> 
+On Wed Nov 25, 2026 at 7:16 PM CET, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] drm/bridge: ti-sn65dsi86: release action registered on wrong
+>   device
+> - [High] drm/bridge: ti-sn65dsi86: unprotected HPD and debugfs callbacks
+>   on unplug
+> - [Medium] drm/bridge: unchecked devm_add_action() in
+>   ti_sn_bridge_atomic_pre_enable()
 
-I believe that would slow down the boot process even when the serial 
-console is not needed.
+...
 
--- 
-Best regards,
-Xilin Wu <sophon@radxa.com>
+>> @@ -1176,26 +1188,57 @@ static void ti_sn_bridge_atomic_enable(struct dr=
+m_bridge *bridge,
+> [ ... ]
+>> +static void ti_sn_bridge_release_resources(void *data)
+>> +{
+>> +	struct ti_sn65dsi86 *pdata =3D (struct ti_sn65dsi86 *)data;
+>> +
+>> +	if (!pdata->refclk)
+>> +		ti_sn65dsi86_disable_comms(pdata);
+>> +
+>> +	pm_runtime_put_sync(pdata->dev);
+>> +}
+>>
+>>  static void ti_sn_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+>>  					   struct drm_atomic_commit *state)
+>>  {
+>>  	struct ti_sn65dsi86 *pdata =3D bridge_to_ti_sn65dsi86(bridge);
+>> +	int idx;
+>> +
+>> +	if (!drm_bridge_enter(bridge, &idx))
+>> +		return;
+>>
+>>  	pm_runtime_get_sync(pdata->dev);
+>>
+>>  	if (!pdata->refclk)
+>>  		ti_sn65dsi86_enable_comms(pdata, state);
+>>
+>> +	devm_add_action(pdata->dev, ti_sn_bridge_release_resources, pdata);
+>
+> [Severity: Medium]
+> Does an allocation failure in devm_add_action() leak the runtime PM
+> reference and comms state?
+>
+> If devm_add_action() fails with -ENOMEM, ti_sn_bridge_release_resources()
+> is never queued, so a later ti_sn_bridge_atomic_post_disable() hits
+> WARN_ON(IS_ERR(dr)) in devm_release_action() and skips releasing the
+> resources.  Using devm_add_action_or_reset() would run
+> ti_sn_bridge_release_resources() immediately on failure.
+
+This is theoretically true, but small allocations cannot fail in the
+practice, so I'm not going to introduce more complex code to keep track of
+a failure that cannot happen in the real world.
+
+However I'm switching to devm_add_action_or_reset(), because that's a very
+cheap change.
+
+>> +
+>>  	/* td7: min 100 us after enable before DSI data */
+>>  	usleep_range(100, 110);
+>> +
+>> +	drm_bridge_exit(idx);
+>>  }
+>>
+>>  static void ti_sn_bridge_atomic_post_disable(struct drm_bridge *bridge,
+>>  					     struct drm_atomic_commit *state)
+>>  {
+>>  	struct ti_sn65dsi86 *pdata =3D bridge_to_ti_sn65dsi86(bridge);
+>> +	int idx;
+>> +
+>> +	if (!drm_bridge_enter(bridge, &idx))
+>> +		return;
+>>
+>>  	/* semi auto link training mode OFF */
+>>  	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0);
+>> @@ -1204,17 +1247,21 @@ static void ti_sn_bridge_atomic_post_disable(str=
+uct drm_bridge *bridge,
+>>  	/* disable DP PLL */
+>>  	regmap_write(pdata->regmap, SN_PLL_ENABLE_REG, 0);
+>>
+>> -	if (!pdata->refclk)
+>> -		ti_sn65dsi86_disable_comms(pdata);
+>> +	devm_release_action(pdata->dev, ti_sn_bridge_release_resources, pdata)=
+;
+>
+> [Severity: High]
+> Should ti_sn_bridge_release_resources() be registered on
+> &pdata->bridge_aux->dev instead of pdata->dev?
+
+Yes, fix queued for v5.
+
+>> @@ -1475,7 +1535,7 @@ static void ti_sn_bridge_remove(struct auxiliary_d=
+evice *adev)
+>>  	if (!pdata)
+>>  		return;
+>>
+>> -	drm_bridge_remove(&pdata->bridge);
+>> +	drm_bridge_unplug(&pdata->bridge);
+>
+> [Severity: High]
+> Are ti_sn_bridge_hpd_enable(), ti_sn_bridge_hpd_disable() and status_show=
+()
+> still exposed to device resource accesses or runtime PM leaks on unplug?
+>
+> In DisplayPort mode with an IRQ, ti_sn_bridge_hpd_enable() takes a runtim=
+e
+> PM reference with pm_runtime_get_sync(pdata->dev) and accesses
+> pdata->regmap until ti_sn_bridge_hpd_disable() runs:
+>
+> drivers/gpu/drm/bridge/ti-sn65dsi86.c:ti_sn_bridge_hpd_enable() {
+> 	...
+> 	pm_runtime_get_sync(pdata->dev);
+> 	...
+> 	if (client->irq) {
+> 		ret =3D regmap_set_bits(pdata->regmap, SN_IRQ_EVENTS_EN_REG,
+> 				      HPD_REMOVAL_EN | HPD_INSERTION_EN);
+> 	...
+> }
+>
+> Neither HPD callback checks drm_bridge_enter(), and
+> ti_sn_bridge_hpd_enable() does not register a devres cleanup action for i=
+ts
+> runtime PM reference.  If the bridge is unplugged while HPD is enabled, t=
+he
+> runtime PM reference is leaked across device unbind (keeping regulators a=
+nd
+> refclk enabled), or a subsequent HPD disable accesses pdata->regmap after
+> drm_bridge_unplug() completes.
+>
+> Similarly, status_show() in connector debugfs calls
+> pm_runtime_get_sync(pdata->dev) and regmap_read(pdata->regmap, ...) witho=
+ut
+> drm_bridge_enter() and drm_bridge_exit() protection.
+
+Correct, adding drm_bridge_enter/exit() to ti_sn_bridge_hpd_enable(),
+ti_sn_bridge_hpd_disable() and status_show() too in v5.
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
