@@ -2,162 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3235606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 20:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889CE606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 20:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X0BhMHq5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4vfzjaM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 63DB110EDCC;
-	Thu, 10 Dec 2026 20:21:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D342B112E95;
- Thu, 10 Dec 2026 20:21:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796934079; x=1828470079;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-id:content-transfer-encoding: mime-version;
- bh=ny6f6k4/1Mzt+lRkfNTv9S+u5VAKsfE+b7cmvEwUbdg=;
- b=X0BhMHq52/4gix6FkjiCOCDsxuyqC+xfZpfUtQmISyh8gWpJo3D2SSAa
- hijwZ53XFk2vmlCeZq/USSGSQ8WLH/WB1UL4fJuvZNcBKK1wWKEjiW1Ai
- eT23+DXwL9Ne9TRcGMn+zfQ3rwcORCfiErAbLj9DJsoP6usWF6ZppArWm
- QM6qTAGyhJNyyNwIkb1hoE4Nn3A1o48PzsPT6GSpZwvaTahy1oWAcHWY1
- EL3CbxLjGEBIvLZvisFiQgQBrdYyIfGazzk6VQh+dBW0CZjbWn74LqLCG
- uZrH42jVXA49Nb4WemMP8WavyLRXpVIIVK3GjCPfd0vnF/GXZFB2aIiR1 A==;
-X-CSE-ConnectionGUID: YkaCQpk+Tw6Ry4NVfumYyw==
-X-CSE-MsgGUID: V2/YjR8lSXi9HdXj6SUeaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5930168"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5930168"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 12:21:18 -0800
-X-CSE-ConnectionGUID: 0bsTpkH5T1SZCbCTc9XxAg==
-X-CSE-MsgGUID: phW52foDSOOUzFgCdKtEoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17641478"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 12:21:19 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 12:21:18 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 12:21:18 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.61)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 12:21:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kojJXJzMU9a2kLKxfN1Ef0uzzXGYag2WAlFyQFws7rxe1ADHSEJNcgudj40NE1hNZoaBPlwoWL3zV5KgQ4OO+b5bA+wkZ+MVgGwUnBxs+m07Kio5FrKrqEd8d20XgAOY7m2yZ/99SS5OCFkEriqCPBPg9G5O8XNt6zfiq65asxMJPXN74kxX0Bnl1Tg85upcnxKykda9cJhqWU+hBHNzcmE8FeQumqOF6a00vji8/qLVEyZhUlEsII6hpRWJicg0wMp8EeNabmat1f0sZL4c3t6N/XiDUw2o1upg1l6VGbly+pGWyM68WGLB/7sbELuvV+NfBSvd14jTICBqSqkZAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ny6f6k4/1Mzt+lRkfNTv9S+u5VAKsfE+b7cmvEwUbdg=;
- b=Mb2F1yMOZkVIpCOX0ow1170T3Q3B0rEgwpSBGqzLm6FEstcwfx2BSE5v6hWWNze018cRXh6SOSiSOJy3t+O8e732n4mR+baeK7gEdcVW8gGtlyQyaZ/9bftwlNgaNVDW3EntGARNmQ2tqCk6rJSgRIuBqDbRbYiJ2gAVoL1i6wx9yBII8hV7sC1vckAfzalJ+alnGdMfLL0P6iJ97dtnrggebm731eBYiIc81V7WzMpFnNV79CS3jhkL5sPVto7x8jOYkNSbtJW7Nh78lqDqroSDoTwBfCL97i0gpRCGOl6LcBnSN+oNsxtbyJEK5FV8/dp9S+e1ayVqzdoaODG/PA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from EA3PR11MB986640.namprd11.prod.outlook.com
- (2603:10b6:303:309::14) by PH3PPFA07D87DA6.namprd11.prod.outlook.com
- (2603:10b6:518:1::d3e) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 20:21:12 +0000
-Received: from EA3PR11MB986640.namprd11.prod.outlook.com
- ([fe80::3730:4166:198a:d33a]) by EA3PR11MB986640.namprd11.prod.outlook.com
- ([fe80::3730:4166:198a:d33a%6]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 20:21:12 +0000
-From: "Souza, Jose" <jose.souza@intel.com>
-To: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Vivi, 
- Rodrigo" <rodrigo.vivi@intel.com>
-CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "Landwerlin, Lionel G" <lionel.g.landwerlin@intel.com>, "Palli, Tapani"
- <tapani.palli@intel.com>
-Subject: Re: [PATCH 0/3] drm/xe: Add query for the applied workarounds
-Thread-Topic: [PATCH 0/3] drm/xe: Add query for the applied workarounds
-Thread-Index: AQHdiC5AYegafkbenku20z7cHxYL7LdWt54A
-Date: Thu, 10 Dec 2026 20:21:12 +0000
-Message-ID: <0038755e61fc082fcbe6fcf88e39bd112265e6cd.camel@intel.com>
-References: <cover.1796855765.git.rodrigo.vivi@intel.com>
-In-Reply-To: <cover.1796855765.git.rodrigo.vivi@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: EA3PR11MB986640:EE_|PH3PPFA07D87DA6:EE_
-x-ms-office365-filtering-correlation-id: 43ce5a22-b78c-4f51-b131-08df56fb225d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|376014|366016|23010399003|18002099003|11063799006|5023799004|56012099006|38070700021|22082099003|261022105027099003|261026140227099003|261021121427099003|260925022911599003|260925021911599003|260925021311599003|261009223027099003|261028144727099003|10067099003|261102123227099003|261021123027099003;
-x-microsoft-antispam-message-info: jp6y3jGwbYzBXujg8ZWsgYOhwNbDRQsxuC8GJ5Dqq/ODd2knXfqkoplYYriiLTlC3Toyw88UsfrTKs9hggeczZqSNbkCL+h3R1OY1Ow2IBpIhK9gV/zpMhE1Fvg9U5nrr/ZQaTJ2hB+dVPLUdKRniz0RHiuv14QgsPn385v0cC9sGCx4de+0CjRXUkTU0nrd7bZRHzgtCdQ4dBgFJQHyelcau0sO6sAWwMDP7KYpKnVyoSGz0LiEPz4nzMPR0tiUUizoSFMuQbf40M/i8Bto2lc4MAEyw4iikShNGoiBUMGfIkqRL2QXuvJXJCt5hqQGzC8ncNiNstIvZ8NdUaaiNQ6U+2DmSIentTLzv9fdCUlbDSn9eK6wagA3+YP0y9tuPY+mOuwOI2DXYfOIHKfyaSmxvpIrpgV+bH3Lry2AdOMzCoRhsMCutGMPcoY5jqDcvzCy1oU+5tWjgC3C/vi1YNdBFgZXkkw5ujcuFJPk4t9Kz/qWpma0tXswoD/VzxqA04LlSCrpbWlY0SHixkp3Ytrk0PIFICPw5zijsxwRTJMO1DvCxmEgS6KgOQIDdKUMxjBVFB55vQN0HslJ75SVWgJEZx/PH+JohqBngdjgIoy35TxgwLOhR1HTlV1cm6/st4imvQ62zdQlln3nt+MPz73TesHbdwqEdMTXmdlBEAk=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:EA3PR11MB986640.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(18002099003)(11063799006)(5023799004)(56012099006)(38070700021)(22082099003)(261022105027099003)(261026140227099003)(261021121427099003)(260925022911599003)(260925021911599003)(260925021311599003)(261009223027099003)(261028144727099003)(10067099003)(261102123227099003)(261021123027099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?WmlrL1o4NFREek9JZWJGVVhCdDB6UDdpaWlXdWJ6SzVDUnVQa0RxMEtyS3BZ?=
- =?utf-8?B?blFmaDdmcVJ6YW5NczBnSktaYnFmTERnWUkyMTFLelJBdi9lQmxhWCt5aTIw?=
- =?utf-8?B?czVFcER1OTU1a3FwMm8zWEhvcDVsWC9ZV3I0YmR4NDIxR1hiOWlOck41ejF6?=
- =?utf-8?B?VmtFOEtrYVBIZHA4K2ZBTzAxRWhvNmNhM0VoUGpiNWtBS29Fd01lUVhpSlpl?=
- =?utf-8?B?SnJKdE9VZkE5Rlp4cGw0THN1QUovVjIxUTdscHJMdi9Odi9UM2VialZDQXBT?=
- =?utf-8?B?dG5DTXJUaytWbEhIUVRwMG1sMHM1aHpkQU5WQjF2VXhOdkVHcU44d3ZLVnU3?=
- =?utf-8?B?VlVpeWhzeXNlUS9vK280eDBCTWNiVS8wdUFiTERpOXFpanlHeWhjTys2TWJF?=
- =?utf-8?B?aEhpUm5GalR0ZzcvRkp5eGhLaDNlSzRHblBVcitTN0tycE5YVjVxbDlCTTJU?=
- =?utf-8?B?dFVub1pQUmNxUHFqaWxpQzFzamYyUTlOL29LYkhlVlFJc1A4RjRxT2RLbXlH?=
- =?utf-8?B?K1FZRFRQTzJOeERjaWZ0dCtIcitsK0xDSXJYdUd4dUJZZHpybE91TnpFQ1Ar?=
- =?utf-8?B?ZUFNZloyQmU4VUo1cjZxSkRYMmg3OGNrdFBVRWx2Y1dVV3RxR3BPbXNvTlNX?=
- =?utf-8?B?ejYrS2V6YjBTMUlBbjc0a2dlMGEwUmw0RzBNNmtVajZSWjhabWtRMDVHVnFy?=
- =?utf-8?B?cUVrSmlsL0U1RDFHVktCLyt3Q3RNOHBldkgyckMzZ050dmFqdDlxU0J3cTVF?=
- =?utf-8?B?azYzQllFTi92VzEzTE9yNVRQOG5MTU5EcHBBS2d4NUI4Sm93cFhDVzdENURy?=
- =?utf-8?B?RWZyYUlDQ2ZoVDc5SnJJdDBWSlNiOWhTV2U5L3ROelNkVjRVSXkwN0llcUZP?=
- =?utf-8?B?N1hTZ1lLaFQzQTVXN0NzMzdzTjlnR0ppQkhCR001WVdnRFhGQkRZWTZkY3c3?=
- =?utf-8?B?WUFibmE4RlJKUjlFNUxCNSsxRU85QjFKWHUrOXdwZWhJa2FmS2N1andNS0I1?=
- =?utf-8?B?Uy80MG9ReWpoakFFbEYvdDhpeEU3RmpTdk9sejlDamd3clFIQ3Nia2Fhb3Jx?=
- =?utf-8?B?TW91bGEwelpWam1nL2VISlhsc1d3MGFZZU9NSi9Xc1UySjE0dDB6VVdvd083?=
- =?utf-8?B?UFViVkJHWFpxcU0zbnY4c3VHYyt5NnQzUzY0OW9MbEZqeXBIK0lXdGs5YU9W?=
- =?utf-8?B?TTh5UVRlZnJzNUZ6S01DQ09rb1dCaXJQUVpzWkZmaGo4SnJ5ZC9nbTJhMmtk?=
- =?utf-8?B?a1duYkpYOGw5d2pldnR3bDRCT1I1aUdQRGMrWktyemVxbFVMc2xHTzB2YkZP?=
- =?utf-8?B?a2MzTklrYUk5cDgyNVAxd3E2S3FSWFduZVpoRUVvakJqNkJEdzgwQXZIRTI4?=
- =?utf-8?B?eWdOR3hPejdGQk0rYU9RQkFtTXVpdC9ReEhrSE80WkIvRy9uQTkrNnoyVTZG?=
- =?utf-8?B?L25vY1RtNTZVV1VVczJic090MmNOTHNDMWl1a1NIQmU2YXdsdkRzd1lUeXgx?=
- =?utf-8?B?Z3lSNlFzSXY3Z1hlYUJiS2l6aTh0c212OGsyamlPMTF2Mlc0QlovL0VaaUlr?=
- =?utf-8?B?bitEbC9GeXQvMFZ6d2FMNHhmaE9SMlNkcWlYNE8zbTE1TmVWd2hxY0x0UXJj?=
- =?utf-8?B?MUUzMmI2Ylg4S0lTYzIzQi93SjFrQmFMNEJMTlZNaklwN29ydmJ6WUdHSXFw?=
- =?utf-8?B?UGt6Y1k0cE9oMGZpcXU0a1VENVFIT1FFMzhBMmFoK1ZYVmY4Q2l6RUc1NmRX?=
- =?utf-8?B?UXFxUTZoSjRCTExENzg3dnFjRGtkWWRzNDh1cjFoeWVvVkFhL1BMMXBpNlkv?=
- =?utf-8?B?d2tPRHZvbmpnS2Y2Z1pSVHl4bWFOWmczd0c0NDZvaWVoVnpqdm1BUUZGMFBO?=
- =?utf-8?B?OG1mM3JUTTlIVlk0ZkdHNVRZVjBtU1VsZUZVQytjRnZXcWVwOWZkY25oSk5K?=
- =?utf-8?B?NmFpY2QyVE5ycDVaYlpVeFQ5SGIzSmNwYTg0cmZzbmYzUmZiZWRkeFRYbk9i?=
- =?utf-8?B?V2ZiN29oSEZ2SXI1WnFnWldQTVgwU3pWRTQzZjZYMWxwQXNIVFk3T1NselZY?=
- =?utf-8?B?K3dKOTB0TjQvckQ0VW1jcGl6QW1oYVFYVmdYcEhPWXo4RFM5bTV1VXZsK2ts?=
- =?utf-8?B?R3JkZXB3QnIrc1BwakZJRkhXOGsybWxKcGdDWnArS3dlMjRuNS9MSnlJRGRP?=
- =?utf-8?B?SklBU0ZmUkpjUkpXOC9jTk4rSmVIbkVqdkM4WmJUdnBOL3pRRHpCYjZlemhk?=
- =?utf-8?B?MlBZVGJsUnZJVGJXaHJKNXhJd1MrUXByclV4ODlKTFl0U0RiNWpnSjlpQTdq?=
- =?utf-8?B?RjQ2bExUeG9FYmNmdTFKZVZ1QlFnUzZrbVNPYktWWFpBRVNHVDh5dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <5EFFC1674E85F64B975FDB448050F687@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB43B10E07E;
+	Thu, 10 Dec 2026 20:21:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E328310E021;
+ Thu, 10 Dec 2026 20:18:42 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 336E762F2A;
+ Thu, 10 Dec 2026 20:18:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E011F00A04;
+ Thu, 10 Dec 2026 20:18:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796933921;
+ bh=Y3txRL62CXzkAvqeGqxHb1rPxjDIvD3dqwxzkigvQP0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=U4vfzjaMExXxM8sxRwejG+RRbd1JJ7sRb6cpIComvEq84XLHme9HjQm2UybKvxZ+C
+ WBJInvQpxZ9BBMsygH9Y3ke0x1x6+KnuKv1l18kbAHcI6znBcn8XhdaqAB0QTjaQ2J
+ UcJOHEhpTRqtobMiXlt8NwG4uMjFW4DAMYJCGKh7hE6Kq9RHjmaRLaW7Hrg96i/db2
+ +3nxmDHDYH61fBr5Q3Gvih0DQ58/56QlicDn4wGOy8/gFRSENMGsU05BaOSNvP7M/5
+ ZK5WUXX7cO2FV5yT1hkMYMlla0kaURl+Sv4YIPSb34KM4E0cLFeZc8fUpCkEkMfhpM
+ 9b6bMsbKEFOhQ==
+Message-ID: <sashiko-outbox-261987@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] drm/i915/gt: Report request watchdog cancellation
+ as a context reset
+To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210195937.1486041-6-rodrigo.vivi@intel.com>
+References: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
+ <20261210195937.1486041-6-rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: krjiTLkYCHeL7OrOCjJQXerXhDywdhGaCTxPEs6AzzcPxMSIP58JodL9K7cYUo5uTAdOGgEUocmGZtU08pfjCtu57Rj5cOG7ra4sPurmp17o6XrSU6tF3bmrKdRXPUjXrwh/O74KukGJrtpKAs8jlqQek68tT4R94z5ZgoQHiJQhC+BJF/NCa75A6eVfFW7B0+zxDir+BTC+dhH7vUiHBI95HOmZ136gUP/FOB/9MCsbj9o6DQ8Yg8P8Ux93FtT0pfNDgkbdgmKWvY7yjhPuKPjcnsifcjeW3ToyxWEaegFiQx19kR/ZaxWeN1BLacCR1FFGANtHtExq/rOah7lr7A==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: EA3PR11MB986640.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 43ce5a22-b78c-4f51-b131-08df56fb225d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 20:21:12.1033 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 5KeP+UK6MDT2s6taWDR9KIUV56cbJ7cVvByX8l8AtTWc4n0pAbYBiKDw5w+wCch0fYPKbA+v2xITpIA/TRBfxQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPFA07D87DA6
-X-OriginatorOrg: intel.com
+Date: Thu, 10 Dec 2026 20:18:41 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -168,51 +51,283 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhlIGNoYW5nZXMgdG8geGVfZHJtLmggbG9vayBnb29kIHRvIG1lLiBJIHdhc24ndCBpbnZvbHZl
-ZCBpbiB0aGlzLCBzbw0KSSB0aGluayBUYXBhbmkgb3IgTGlvbmVsIHdlcmUgYW5kIHByb2JhYmx5
-IGFscmVhZHkgaGF2ZSBpdCBpbXBsZW1lbnRlZA0KaXQgb24gTWVzYSBJIHdpbGwgYXNrIGFyb3Vu
-ZC4NCg0KQnV0IGFjayBvbiB0aGUgc2Vjb25kIHBhdGNoLg0KDQpBY2tlZC1ieTogSm9zw6kgUm9i
-ZXJ0byBkZSBTb3V6YSA8am9zZS5zb3V6YUBpbnRlbC5jb20+DQoNCk9uIFdlZCwgMjAyNi0xMi0w
-OSBhdCAxNzo0MCAtMDUwMCwgUm9kcmlnbyBWaXZpIHdyb3RlOg0KPiBTb21lIHdvcmthcm91bmRz
-IG5lZWQgYm90aCB0aGUga2VybmVsIGFuZCB1c2Vyc3BhY2UuIFVzZXJzcGFjZSBjYW4ndA0KPiB0
-ZWxsIGlmIHRoZSBydW5uaW5nIGtlcm5lbCBoYXMgaXRzIHBhcnQsIHNvIGl0IGVpdGhlciBhc3N1
-bWVzIGl0IG9yDQo+IGd1ZXNzZXMgZnJvbSB0aGUga2VybmVsIHZlcnNpb24uDQo+IA0KPiBUaGlz
-IGFkZHMgYSBxdWVyeSB3aXRoIHRoZSBpZHMgb2YgdGhlIHdvcmthcm91bmRzIHhlIGFwcGxpZWQg
-b24gdGhlDQo+IGRldmljZS4gTWVzYSB1c2VzIGl0IGZvciBXYV8xNDAyNjc4MTc5Mi4gRWFjaCBl
-bnRyeSBoYXMgZmxhZ3MsIHNvIHRoZQ0KPiB3b3JrYXJvdW5kcyBhcHBsaWVkIGJ5IEd1QyBjYW4g
-YmUgYWRkZWQgbGF0ZXIuDQo+IA0KPiBQYXRjaCAxIHRyYWNrcyB0aGUgd2hpdGVsaXN0IGVudHJp
-ZXMsIHNvIFdhXzE0MDI0OTk3ODUyIHNob3dzIHVwLg0KPiBQYXRjaCAzIG1ha2VzIHN1cmUgbmV3
-IHdvcmthcm91bmQgbmFtZXMga2VlcCB3b3JraW5nIHdpdGggdGhlIHF1ZXJ5Lg0KPiANCj4gVGVz
-dGVkIG9uIEJNRzogdGhlIHF1ZXJ5IG1hdGNoZXMgZGVidWdmcywgdGhlIElHVCB0ZXN0IHBhc3Nl
-cywgYW5kDQo+IGlyaXMgYW5kIGFudiB1c2UgaXQuDQo+IA0KPiBNZXNhOiBodHRwczovL2dpdGxh
-Yi5mcmVlZGVza3RvcC5vcmcvbWVzYS9tZXNhLy0vbWVyZ2VfcmVxdWVzdHMvNDcyODENCj4gSUdU
-Og0KPiBodHRwczovL2xvcmUua2VybmVsLm9yZy9yL2NvdmVyLjE3OTY4NTU3NjMuZ2l0LnJvZHJp
-Z28udml2aUBpbnRlbC5jb20NCj4gDQo+IFRlc3Qtd2l0aDogY292ZXIuMTc5Njg1NTc2My5naXQu
-cm9kcmlnby52aXZpQGludGVsLmNvbQ0KPiANCj4gQW4gQUkgY29kaW5nIGFzc2lzdGFudCB3cm90
-ZSBtb3N0IG9mIHRoZSBjb2RlIGFuZCB0aGUgSUdUIHRlc3QuIEkNCj4gcmV2aWV3ZWQgYW5kIHRl
-c3RlZCBhbGwgb2YgaXQuDQo+IA0KPiBSb2RyaWdvIFZpdmkgKDMpOg0KPiDCoCBkcm0veGU6IFRy
-YWNrIGFjdGl2ZSB3aGl0ZWxpc3QgZW50cmllcw0KPiDCoCBkcm0veGU6IEFkZCBxdWVyeSBmb3Ig
-dGhlIGFwcGxpZWQgd29ya2Fyb3VuZHMNCj4gwqAgZHJtL3hlL3Rlc3RzOiBDaGVjayB0aGUgd29y
-a2Fyb3VuZCBuYW1lcw0KPiANCj4gwqBkcml2ZXJzL2dwdS9kcm0veGUvdGVzdHMveGVfcnRwX3Rh
-Ymxlc190ZXN0LmMgfMKgIDUzICsrKysrKysrKw0KPiDCoGRyaXZlcnMvZ3B1L2RybS94ZS94ZV9k
-ZXZpY2UuY8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB8wqDCoCA0ICsNCj4gwqBkcml2
-ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlX3R5cGVzLmjCoMKgwqDCoMKgwqDCoMKgwqAgfMKgwqAg
-NiArDQo+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX2d0X3R5cGVzLmjCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoCB8wqDCoCAyICsNCj4gwqBkcml2ZXJzL2dwdS9kcm0veGUveGVfcXVlcnkuY8Kg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHzCoCAzNCArKysrKysNCj4gwqBkcml2ZXJz
-L2dwdS9kcm0veGUveGVfcmVnX3doaXRlbGlzdC5jwqDCoMKgwqDCoMKgwqDCoCB8wqDCoCA3ICst
-DQo+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX3JlZ193aGl0ZWxpc3QuaMKgwqDCoMKgwqDCoMKg
-wqAgfMKgwqAgMiAtDQo+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX3dhLmPCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB8IDEwMw0KPiArKysrKysrKysrKysrKysrKy0NCj4g
-wqBkcml2ZXJzL2dwdS9kcm0veGUveGVfd2EuaMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgIHzCoMKgIDMgKw0KPiDCoGluY2x1ZGUvdWFwaS9kcm0veGVfZHJtLmjCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHzCoCA0NSArKysrKysrKw0KPiDCoDEw
-IGZpbGVzIGNoYW5nZWQsIDI1MSBpbnNlcnRpb25zKCspLCA4IGRlbGV0aW9ucygtKQ0K
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Critical] drm/i915: unreferenced rq->context dereference in
+  intel_gt_watchdog_work()
+- [Critical] drm/i915: missing rcu_read_lock() around mark_guilty() in
+  watchdog reset
+- [High] drm/i915: banning after i915_request_cancel() breaks revocation
+  and GuC state
+- [Medium] drm/i915: completion race in intel_gt_watchdog_work() bans
+  healthy context
+- [Medium] drm/i915: watchdog and __i915_request_reset() race causes
+  double accounting
+- [Medium] drm/i915: watchdog -EINTR hides later hang in
+  __i915_request_reset()
+- [Medium] drm/i915: intel_gt_watchdog_work() checks and bans child
+  instead of parent ctx
+- [Medium] drm/i915: intel_gt_watchdog_work() skips accounting on
+  -EAGAIN requests
+--
+
+commit 2a63c803348afdf4038c2a457e1588588bc3c0b1
+Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
+
+drm/i915/gt: Report request watchdog cancellation as a context reset
+
+This commit accounts request watchdog cancellations in the same way as
+GPU hangs, marking started requests guilty and unstarted requests
+innocent and banning the context according to the hang policy.  It also
+skips duplicate accounting in __i915_request_reset() when the request
+already has -EINTR set.
+
+> diff --git a/drivers/gpu/drm/i915/gt/intel_gt_requests.c b/drivers/gpu/dr=
+m/i915/gt/intel_gt_requests.c
+> index 93298820bee2c..1714b90c10375 100644
+> --- a/drivers/gpu/drm/i915/gt/intel_gt_requests.c
+> +++ b/drivers/gpu/drm/i915/gt/intel_gt_requests.c
+
+[ ... ]
+
+> @@ -261,7 +264,16 @@ void intel_gt_watchdog_work(struct work_struct *work)
+>  				  rcu_dereference(timeline),
+>  				  f->seqno);
+>  			rcu_read_unlock();
+> +
+> +			banned =3D false;
+> +			if (!READ_ONCE(rq->fence.error) &&
+> +			    !intel_context_is_banned(rq->context))
+> +				banned =3D __i915_request_watchdog_reset(rq);
+
+[Severity: Medium]
+Can this ban a healthy context if rq completes right as the watchdog
+fires?
+
+If the GPU completes and signals rq between !i915_request_completed(rq)
+and i915_request_cancel(), rq->fence.error is still 0.
+i915_request_started(rq) returns true for a signaled request, so
+__i915_request_watchdog_reset() calls mark_guilty() and sets banned to
+true on non-recoverable contexts.
+
+i915_request_cancel() then sees i915_request_signaled(rq) in
+i915_request_set_error_once() and becomes a no-op, yet
+intel_context_ban() still runs and permanently bans the context even
+though the request succeeded.  Accounting and banning should wait until
+i915_request_set_error_once(rq, -EINTR) atomically claims an unsignaled
+request.
+
+[Severity: Medium]
+What happens if rq was previously marked -EAGAIN during an unrelated
+innocent reset?
+
+__i915_request_reset(rq, false) sets rq->fence.error to -EAGAIN and
+replays the request with its watchdog timer still armed.  When the
+replayed request later hits the watchdog, !READ_ONCE(rq->fence.error) is
+false so __i915_request_watchdog_reset() is skipped.
+
+i915_request_cancel(rq, -EINTR) then overwrites non-fatal -EAGAIN with
+-EINTR via i915_request_set_error_once().  If cancellation escalates to
+a reset, __i915_request_reset() sees -EINTR and also skips mark_guilty()
+and intel_context_ban(), regressing guilty accounting and banning.
+
+[Severity: Medium]
+Should intel_context_is_banned() and intel_context_ban() operate on
+intel_context_to_parent(rq->context) for GuC parallel contexts?
+
+user_engines() configures watchdog.timeout_us on every child context as
+well as the parent, so child requests enter intel_gt_watchdog_work().
+Child contexts have no .revoke callback, and execbuf and GuC submission
+check CONTEXT_BANNED on the parent, so banning a child neither revokes
+the GuC context nor rejects subsequent parallel submissions.
+
+In addition, because each parent and child has its own CONTEXT_BANNED
+bit, all expiring requests of one parallel submission pass
+!intel_context_is_banned(rq->context) and account the same timeout
+multiple times.
+
+> +
+>  			i915_request_cancel(rq, -EINTR);
+> +
+> +			if (banned)
+> +				intel_context_ban(rq->context, NULL);
+>  		}
+>  		i915_request_put(rq);
+>  	}
+
+[Severity: Critical]
+Can rq->context be freed before intel_context_ban(rq->context, NULL)
+runs?
+
+__rq_arm_watchdog() only takes a reference on rq, not on rq->context,
+and rq only keeps ce->active pinned until i915_request_retire().  If
+userspace closes the GEM context while rq is in flight,
+i915_request_cancel() can sleep (for example in
+guc_context_cancel_request() -> i915_sw_fence_wait()) while rq retires
+and ce is freed:
+
+CPU0 (watchdog.work)                  CPU1 (retire / context_close)
+intel_gt_watchdog_work()
+  !i915_request_completed(rq)
+  __i915_request_watchdog_reset(rq)
+  i915_request_cancel(rq, -EINTR)
+    i915_sw_fence_wait(fence)
+                                      i915_request_retire(rq)
+                                        intel_context_unpin(ce)
+                                      __guc_context_destroy(ce)
+                                        kfree(ve)
+  intel_context_ban(rq->context, ...) <-- use-after-free
+
+The same retirement window also allows rq->context to be freed before
+intel_context_is_banned() and __i915_request_watchdog_reset().
+intel_context_ban() then writes to freed ce->flags and invokes
+ce->ops->revoke().
+
+[Severity: High]
+Does calling intel_context_ban(rq->context, NULL) after
+i915_request_cancel() break revocation across the submission backends?
+
+Because __i915_request_reset() now skips banning when rq->fence.error is
+-EINTR, CONTEXT_BANNED is still clear while cancellation and reset run:
+
+- On ring submission, ring_context_revoke() returns early when rq is
+  NULL, leaving subsequent queued requests active after reset instead of
+  skipping them.
+- On execlists, subsequent queued requests are still schedulable during
+  cancellation and reset rewind, so they can be submitted before
+  CONTEXT_BANNED is set.
+- On GuC, guc_context_cancel_request() waits on the full unbanned
+  preemption timeout, scrubs LRC state, and re-enables scheduling in
+  guc_context_unblock() (letting queued requests run on scrubbed state)
+  right before guc_context_revoke() flushes submissions and disables
+  scheduling again.
+
+> diff --git a/drivers/gpu/drm/i915/gt/intel_reset.c b/drivers/gpu/drm/i915=
+/gt/intel_reset.c
+> index 6053f3e8aa27c..1f01750d71f2c 100644
+> --- a/drivers/gpu/drm/i915/gt/intel_reset.c
+> +++ b/drivers/gpu/drm/i915/gt/intel_reset.c
+> @@ -125,6 +125,8 @@ static void mark_innocent(struct i915_request *rq)
+> =20
+>  void __i915_request_reset(struct i915_request *rq, bool guilty)
+>  {
+> +	/* Already accounted by the request watchdog */
+> +	bool cancelled =3D READ_ONCE(rq->fence.error) =3D=3D -EINTR;
+>  	bool banned =3D false;
+> =20
+>  	RQ_TRACE(rq, "guilty? %s\n", str_yes_no(guilty));
+> @@ -135,10 +137,12 @@ void __i915_request_reset(struct i915_request *rq, =
+bool guilty)
+>  		i915_request_set_error_once(rq, -EIO);
+>  		if (!i915_request_signaled(rq))
+>  			__i915_request_skip(rq);
+> -		banned =3D mark_guilty(rq);
+> +		if (!cancelled)
+> +			banned =3D mark_guilty(rq);
+>  	} else {
+>  		i915_request_set_error_once(rq, -EAGAIN);
+> -		mark_innocent(rq);
+> +		if (!cancelled)
+> +			mark_innocent(rq);
+>  	}
+>  	rcu_read_unlock();
+> =20
+> @@ -146,6 +150,16 @@ void __i915_request_reset(struct i915_request *rq, b=
+ool guilty)
+>  		intel_context_ban(rq->context, rq);
+>  }
+
+[Severity: Medium]
+Can intel_gt_watchdog_work() and __i915_request_reset() race and account
+the same request twice?
+
+intel_gt_watchdog_work() runs on unordered_wq with no reset or scheduler
+locks held and calls mark_guilty() before setting -EINTR, while
+__i915_request_reset() reads rq->fence.error before
+i915_request_set_error_once() and ignores its return value:
+
+CPU0 (watchdog.work)                  CPU1 (engine/GT/GuC reset)
+intel_gt_watchdog_work()
+  READ_ONCE(rq->fence.error) =3D=3D 0
+  __i915_request_watchdog_reset(rq)
+    mark_guilty(rq)
+                                      __i915_request_reset(rq, true)
+                                        cancelled =3D (error =3D=3D -EINTR)
+                                        i915_request_set_error_once(-EIO)
+                                        mark_guilty(rq)  <-- double count
+  i915_request_cancel(rq, -EINTR)
+
+This double-counts ctx->guilty_count and file_priv->ban_score, races on
+the unlocked ctx->hang_timestamp[] shift loop in mark_guilty(), and can
+prematurely trip CONTEXT_FAST_HANG_JIFFIES on recoverable contexts.
+
+> +
+> +bool __i915_request_watchdog_reset(struct i915_request *rq)
+> +{
+> +	if (!i915_request_started(rq)) {
+> +		mark_innocent(rq);
+> +		return false;
+> +	}
+> +
+> +	return mark_guilty(rq);
+> +}
+
+[Severity: Critical]
+Is rcu_read_lock() missing around mark_guilty() here?
+
+Previously __i915_request_reset() was the only caller of mark_guilty()
+and held an outer rcu_read_lock() across it.  Inside mark_guilty(), the
+internal rcu_read_lock() is released after taking ctx->ref and before
+calling client_mark_guilty(), which dereferences ctx->file_priv.
+
+ctx->file_priv has no reference count and is freed via kfree_rcu() in
+i915_driver_postclose(), so calling __i915_request_watchdog_reset()
+without rcu_read_lock() allows a write use-after-free when userspace
+closes the DRM fd:
+
+CPU0 (watchdog.work)                  CPU1 (close fd)
+__i915_request_watchdog_reset(rq)
+  mark_guilty(rq)
+    rcu_read_lock()
+    kref_get_unless_zero(&ctx->ref)
+    rcu_read_unlock()
+    client_mark_guilty(ctx, banned)
+      file_priv =3D ctx->file_priv
+                                      i915_driver_postclose()
+                                        context_close(ctx)
+                                        kfree_rcu(file_priv, rcu)
+                                      ... RCU grace period frees file_priv
+      xchg(&file_priv->hang_timestamp, ...)
+                                      <-- use-after-free
+
+Holding rcu_read_lock() across client_mark_guilty() (or
+__i915_request_watchdog_reset()) and reading ctx->file_priv with
+READ_ONCE() would keep file_priv alive.
+
+[Severity: Medium]
+What if a request has not started when __i915_request_watchdog_reset()
+runs, but starts executing and hangs before cancellation stops it?
+
+__i915_request_watchdog_reset() samples i915_request_started(rq) before
+i915_request_cancel(rq, -EINTR) halts hardware execution.  If rq is
+still queued, it is marked innocent and banned stays false, then
+i915_request_cancel() stamps rq->fence.error with -EINTR.
+
+If rq then starts on hardware and hangs non-preemptably, cancellation
+escalates to a reset and calls __i915_request_reset(rq, true).  Because
+rq->fence.error is -EINTR, __i915_request_reset() skips mark_guilty()
+and intel_context_ban(), dropping guilty accounting and banning for an
+actual GPU hang.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210195937.1486=
+041-5-rodrigo.vivi@intel.com?part=3D1
