@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69DC606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C94606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CaWh0xN8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=St/NmvQx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45538112DF3;
-	Thu, 10 Dec 2026 19:27:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E081E10EDCB;
+	Thu, 10 Dec 2026 19:27:19 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C312E112DF3
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF885112DF2
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A0872440B5;
- Thu, 10 Dec 2026 19:26:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FAF1F00936;
- Thu, 10 Dec 2026 19:26:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D55FF43DA0;
+ Thu, 10 Dec 2026 19:26:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73291F0092B;
+ Thu, 10 Dec 2026 19:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796930814;
- bh=vu8P8FjHjPg9k6bDFuFiLDQ89jHc37yfDyxShCcyrvA=;
+ s=k20260515; t=1796930812;
+ bh=lSH7eNj+vlvzxgmRF+SSzBIWdYmeMx9MJ3O3BEfPas8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=CaWh0xN83vsN4lOa6jMpx0yfd4+5RVcVlvXeuPveBfn8yQ3CoSJ2pa6oM5SH5QvcW
- N4iBwRubRqksGQmwuEUYS4v/5Lz1xshZw8eJoE/ASFwtJttKbRFGf5UXquyMsHGsro
- yXU4BUoGFuED9ajRJelNYksh8R/bbclKULHA+WbT1PL3+kkBeSwTC71AMBgF12i5q9
- vIoCPqYeFIur3/cL6U9zec+Cl7zGph4kQ59N8ZXY6ZKUd5QFOdrGfax8ZUedKxLgBg
- xG+M7npHDEAI72Oca592tVIp0/I59FlXazHTXu3CjyEci9N1cvQ5k3aLn6r337VfaD
- xuYdfBKsV7HHw==
-Message-ID: <sashiko-outbox-261925@kernel.org>
+ b=St/NmvQxpPQ+TDE8bN1Gp5+tixc+ofUrV2h6IM2tbgtok5Al3askb9bg2a/TUTZu/
+ FoWN7uVddiflD1D2d8mJWRUOzeoRcxSZ7RAMT46f9i2hE0JJt/unt6qHd1GlU84zGV
+ mddIfswthEfkYcqKWRRiU2S802CVz4Yc8Y1PaR8ppbSVDBTEYG24dynYW4Q3Z2vebz
+ +UWKmM4P1iGHxfYn/uxLfxxvqJywNOzpF6uW8jhQaT/YUgHVa/sZHVbHW669colU28
+ LU6lYTF9w/0BJB6w6iYYuJPSLvgy3MBi+HQM/kTcZImxgfWWQiijYAXf41rg3ItswG
+ ricSDjf+lwaLA==
+Message-ID: <sashiko-outbox-261924@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 8/9] soc: qcom: mdt_loader: remove qcom_mdt_load()
+Subject: Re: [PATCH v4 7/9] wifi: ath12k: migrate firmware loading to
+ qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
 To: "Mukesh Ojha" <mukesh.ojha@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261209192451.2978605-9-mukesh.ojha@oss.qualcomm.com>
+In-Reply-To: <20261209192451.2978605-8-mukesh.ojha@oss.qualcomm.com>
 References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
- <20261209192451.2978605-9-mukesh.ojha@oss.qualcomm.com>
+ <20261209192451.2978605-8-mukesh.ojha@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:26:52 +0000
+Date: Thu, 10 Dec 2026 19:26:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,95 +62,98 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] soc: qcom: mdt_loader: undisclosed mapping change in
-  qcom_mdt_load_no_init()
+- [Medium] wifi: ath12k: DMA metadata buffer leak on non-zero SCM PIL
+  status
 --
 
-commit d8a9eab997da6b0c065a8765549a99d2ab290e92
+commit ba02af4307efaf7c267f7da69c2d82cb88da2067
 Author: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-soc: qcom: mdt_loader: remove qcom_mdt_load()
+wifi: ath12k: migrate firmware loading to qcom_mdt_pas_load() and qcom_pas_=
+prepare_and_auth_reset()
 
-This commit removes the unused qcom_mdt_load() wrapper along with its export
-and header declaration, and moves the ioremap_wc()/iounmap() handling from
-qcom_mdt_pas_load() into qcom_mdt_load_no_init() when mem_region is NULL.
+This commit converts ath12k_ahb_power_up() and
+ath12k_ahb_load_auth_shared_fw() from qcom_mdt_load() and
+qcom_pas_auth_and_reset() to qcom_mdt_pas_load() and
+qcom_pas_prepare_and_auth_reset() with a stack-allocated struct
+qcom_pas_context.
 
-> diff --git a/drivers/soc/qcom/mdt_loader.c b/drivers/soc/qcom/mdt_loader.c
-> index c6ec67e1da09e..fd638833b17ef 100644
-> --- a/drivers/soc/qcom/mdt_loader.c
-> +++ b/drivers/soc/qcom/mdt_loader.c
+> diff --git a/drivers/net/wireless/ath/ath12k/ahb.c b/drivers/net/wireless=
+/ath/ath12k/ahb.c
+> index 8a3919675134c..75d3141f968f0 100644
+> --- a/drivers/net/wireless/ath/ath12k/ahb.c
+> +++ b/drivers/net/wireless/ath/ath12k/ahb.c
 
 [ ... ]
 
-> @@ -353,12 +355,22 @@ int qcom_mdt_load_no_init(struct device *dev, const=
- struct firmware *fw,
->  	int ret =3D 0;
->  	int i;
+> @@ -451,14 +452,15 @@ static int ath12k_ahb_power_up(struct ath12k_base *=
+ab)
+>  		ATH12K_AHB_UPD_SWID;
 > =20
-> -	if (!fw || !mem_region || !mem_phys || !mem_size)
-> +	if (!fw || !mem_phys || !mem_size)
->  		return -EINVAL;
-> =20
->  	if (!mdt_header_valid(fw))
->  		return -EINVAL;
-> =20
-> +	if (!mem_region) {
-> +		mapped =3D ioremap_wc(mem_phys, mem_size);
-> +		if (!mapped) {
-> +			dev_err(dev, "unable to map memory region: %pa+%zx\n",
-> +				&mem_phys, mem_size);
-> +			return -ENOMEM;
-> +		}
-> +		mem_region =3D (__force void *)mapped;
+>  	/* Load FW image to a reserved memory location */
+> -	if (ab_ahb->scm_auth_enabled)
+> -		ret =3D qcom_mdt_load(dev, fw, fw_name, pasid, rproc_info->mem_region,
+> -				    rproc_info->mem_phys, rproc_info->mem_size,
+> -				    NULL);
+> -	else
+> +	if (ab_ahb->scm_auth_enabled) {
+> +		qcom_pas_context_init(&ctx, dev, pasid,
+> +				      rproc_info->mem_phys, rproc_info->mem_size);
+> +		ret =3D qcom_mdt_pas_load(&ctx, fw, fw_name, NULL);
+> +	} else {
+>  		ret =3D qcom_mdt_load_no_init(dev, fw, fw_name, rproc_info->mem_region,
+>  					    rproc_info->mem_phys, rproc_info->mem_size,
+>  					    NULL);
 > +	}
-> +
->  	is_split =3D qcom_mdt_bins_are_split(fw);
-
-[ ... ]
-
-> @@ -489,21 +475,14 @@ EXPORT_SYMBOL_GPL(qcom_mdt_load);
->  int qcom_mdt_pas_load(struct qcom_pas_context *ctx, const struct firmwar=
-e *fw,
->  		      const char *firmware, phys_addr_t *reloc_base)
->  {
-> -	void __iomem *mem_region;
->  	int ret;
-> =20
->  	ret =3D __qcom_mdt_pas_init(ctx->dev, fw, firmware, ctx->pas_id, ctx->m=
-em_phys, ctx);
->  	if (ret)
->  		return ret;
-> =20
-> -	mem_region =3D qcom_pas_ctx_map(ctx);
-> -	if (!mem_region)
-> -		return -ENOMEM;
-> -
-> -	ret =3D qcom_mdt_load_no_init(ctx->dev, fw, firmware, (__force void *)m=
-em_region,
-> -				    ctx->mem_phys, ctx->mem_size, reloc_base);
-> -	iounmap(mem_region);
-> -	return ret;
-> +	return qcom_mdt_load_no_init(ctx->dev, fw, firmware, NULL,
-> +				     ctx->mem_phys, ctx->mem_size, reloc_base);
->  }
+>  	if (ret) {
+>  		ath12k_err(ab, "Failed to load MDT segments: %d\n", ret);
+>  		goto err_fw;
 
 [Severity: Medium]
-Should this commit also change the qcom_mdt_load_no_init() API and refactor
-qcom_mdt_pas_load() without mentioning it in the commit message?
+Can this leak the coherent DMA metadata buffer allocated in
+qcom_scm_pas_init_image() when TrustZone rejects the firmware?
 
-The commit message describes only removing the unused qcom_mdt_load()
-wrapper, yet the diff also drops the !mem_region -EINVAL check in
-qcom_mdt_load_no_init() and open-codes ioremap_wc() with dev_err().
+Previously qcom_mdt_load() passed a NULL ctx, so qcom_scm_pas_init_image()
+always freed mdata_buf.  With a non-NULL ctx, if
+__qcom_scm_pas_init_image() returns 0 with a non-zero res.result[0],
+mdata_buf is saved into ctx->ptr instead of being freed:
 
-This duplicates qcom_pas_ctx_map() from 0b0379fcf9ce ("remoteproc: qcom:
-pas: Map/unmap subsystem region before auth_and_reset"), and since all other
-callers pass a mapped mem_region, only qcom_mdt_pas_load() uses NULL.
+drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
+    ...
+	ret =3D __qcom_scm_pas_init_image(dev, pas_id, mdata_phys, &res);
+	if (ret < 0 || !ctx) {
+		dma_free_coherent(dev, size, mdata_buf, mdata_phys);
+	} else {
+		ctx->ptr =3D mdata_buf;
+		ctx->phys =3D mdata_phys;
+		ctx->size =3D size;
+	}
 
-Accepting NULL also turns an accidental NULL from a caller whose own mapping
-failed into a silent internal ioremap_wc() instead of failing with -EINVAL.
-Keeping qcom_pas_ctx_map() and iounmap() in qcom_mdt_pas_load() avoids both
-issues, or the API change could be split into its own commit.
+	return ret ? : res.result[0];
+}
+
+Back in qcom_pas_init_image(), qcom_pas_metadata_release(ctx) only runs
+when !ret, so a non-zero res.result[0] skips releasing ctx->ptr:
+
+drivers/firmware/qcom/qcom_pas.c:qcom_pas_init_image() {
+    ...
+	ret =3D ops_ptr->init_image(ops_ptr->dev, pas_id, metadata, size, ctx);
+	if (!ret && ctx && !ctx->keep_mdt_buf)
+		qcom_pas_metadata_release(ctx);
+
+	return ret;
+}
+
+Because ath12k_ahb_power_up() returns on error without calling
+qcom_pas_metadata_release(&ctx), the stack-local ctx goes out of scope
+and mdata_buf is permanently leaked.  ath12k_ahb_load_auth_shared_fw()
+has the same issue.
+
+Checking res.result[0] before retaining mdata_buf in
+qcom_scm_pas_init_image() (and the same pattern in
+qcom_scm_pas_prep_and_init_image() on the TZMem path) would avoid the
+leak.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209192451.2978=
-605-1-mukesh.ojha@oss.qualcomm.com?part=3D8
+605-1-mukesh.ojha@oss.qualcomm.com?part=3D7
