@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE214606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADFD606A330
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqBYDs9h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7cow2Si
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 00EF1112D43;
-	Thu, 10 Dec 2026 17:45:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E5CCB112D4F;
+	Thu, 10 Dec 2026 17:45:55 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C4E0112D3A;
- Thu, 10 Dec 2026 17:45:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B7B2E112D3A;
+ Thu, 10 Dec 2026 17:45:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B21826191F;
+ by tor.source.kernel.org (Postfix) with ESMTP id 398D661D37;
+ Thu, 10 Dec 2026 17:45:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC0A1F00A07;
  Thu, 10 Dec 2026 17:45:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702351F00A10;
- Thu, 10 Dec 2026 17:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796924743;
- bh=IGpJVYfW0C8ZZBOuDNK22MUKeCSEiFaV/DDEy8U5hNE=;
+ s=k20260515; t=1796924748;
+ bh=jUulcIhfwgAigKIvqSAib8CI5beMmxryGvEsnOL4T9k=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=CqBYDs9hU5Uns+EtOQEwKqRdvQG+POHGQNergWiy5I6AFmYRdos/04tHzsdx7Ldec
- QM+JocZsP1xhV+d+lhhKmNBiII0iF/1DnxDKpL4sjZ+vb7aC9i1FjhL70cLpbF0AYp
- X4rvW7rKzt706Sup31uEzwxca5F9pTXdZvoPYB2D/OPWtw5Tu8v9O04q59rj8IHy96
- ufiv9D2Waxlva+f6DVps75RIxoYqRqLB7h1c/SgTBi1eiXHfaQ8To1Ue0vFdgRugrd
- 5713UgbBWf79ZlLQRgF6QNvNLq51FXlmv/b5jiHhct93OGGGTTIdoRnLWPJ69yB20c
- x3YHo1c9XYkWA==
+ b=c7cow2SiZwGEFsgQ4VJH8y3FisYdgle4cFo4/cUUf6EDJat6bMjC0Ce8li05LV+mS
+ ZCMFHPW59SZd9tP1czn3K5Xvt0HVPs2j3HPgADIJV+v2Vw8AmmQGb2xfJBmoq4TUzT
+ XMqTwf2fsIiRG+wiz49xVJiIyYrJmPQwCxReC+RIbk+t6U6iPxeqiqR8ck8EMt/aQy
+ bqhLAUh+1TUIvh7QiqfAcKc2UcuurpXmdDKhI6p2IIKd0h/2HCcIQkYVOiZHYG3Il3
+ fLrZtuZi9Zr0XITZv3zlzWi6b3QqooPesGCpyAQyLrJbb0/tasBN6oPlmQVBlaiAQm
+ z9AXn308uyhnQ==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Thu, 10 Dec 2026 18:45:08 +0100
-Subject: [PATCH v2 04/16] drm/msm/a6xx: Protect GMU DTCM in the A660-family
- CP_PROTECT table
+Date: Thu, 10 Dec 2026 18:45:09 +0100
+Subject: [PATCH v2 05/16] drm/msm/a6xx: Program SP_DBG_ECO_CNTL ECO on A635
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-topic-a6xx_ifpc-v2-4-84b7f1c14eef@oss.qualcomm.com>
+Message-Id: <20261210-topic-a6xx_ifpc-v2-5-84b7f1c14eef@oss.qualcomm.com>
 References: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 In-Reply-To: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -52,11 +51,11 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=1097;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=918;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=hzYLJyrm6ZQIZ59o6UkqCbAdkMppQ1ggvQSEu53ksHc=;
- b=Y5C/1TobMIf7bZ2MDQtCspTleGtK17NsNOAP7ElZSQlF0jUVsN98VdUNOGwEjfJdrnbmte1fc
- 23ZvnxZ+yBnBK+n0s0xneMBkXyRYXxD6svbarivBV0FqqGCzIM+8Jhs
+ bh=F+2ITizZy4hErrh0/mnra6jQS8deO7Y/IVbHU+Nh/VI=;
+ b=XmlS6W5SAzwDulhaMzNlbCzJnAkjpf71UKk1X4S+uS2Zwphvwm50OblYDJjNmbxTu6VE+BMxh
+ qHJToceyN+JAuqBQcWobkynyv6C7p/M24f0YV9hh1T9mGOr6LDMGVTo
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -79,29 +78,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-The a660_protect table protects the GMU ITCM (0x1a400-0x1c3ff) but not
-the DTCM that immediately follows it (GMU_CM3_DTCM_START is 0x1c400).
-Add a no-read/no-write span for 0x1c400-0x1e3ff so the DTCM is
-protected like the ITCM, matching the downstream KGSL table.
+Port over a workaround from kgsl to align with recommendations for this
+SKU.
 
-Fixes: f6d62d091cfd ("drm/msm/a6xx: add support for Adreno 660 GPU")
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-index 04a9e4ca408b..cf0720c8e015 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-@@ -622,6 +622,7 @@ static const u32 a660_protect_regs[] = {
- 	A6XX_PROTECT_RDONLY(0x0fc00, 0x1fff),
- 	A6XX_PROTECT_NORDWR(0x18400, 0x1fff),
- 	A6XX_PROTECT_NORDWR(0x1a400, 0x1fff),
-+	A6XX_PROTECT_NORDWR(0x1c400, 0x1fff),
- 	A6XX_PROTECT_NORDWR(0x1f400, 0x0443),
- 	A6XX_PROTECT_RDONLY(0x1f844, 0x007b),
- 	A6XX_PROTECT_NORDWR(0x1f860, 0x0000),
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+index d2ebe7a044de..00d71383b443 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+@@ -1335,6 +1335,11 @@ static int hw_init(struct msm_gpu *gpu)
+ 		gpu_write(gpu, REG_A6XX_PC_DBG_ECO_CNTL,
+ 			  adreno_gpu->info->a6xx->prim_fifo_threshold);
+ 
++	/* Fixup for SP instruction fetching */
++	if (adreno_is_7c3(adreno_gpu))
++		gpu_rmw(gpu, REG_A6XX_SP_DBG_ECO_CNTL, GENMASK(2, 1),
++			FIELD_PREP(GENMASK(2, 1), 0x3));
++
+ 	/* Set the AHB default slave response to "ERROR" */
+ 	gpu_write(gpu, REG_A6XX_CP_AHB_CNTL, 0x1);
+ 
 
 -- 
 2.56.1
