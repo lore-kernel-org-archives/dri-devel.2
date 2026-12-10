@@ -2,60 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D26606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8348F606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:18:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jE7PrgJs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE03110E1D3;
-	Thu, 10 Dec 2026 03:09:36 +0000 (UTC)
-Received: from smtp.cecloud.com (smtp-pop-umt-2.cecloud.com [1.203.97.240])
- by gabe.freedesktop.org (Postfix) with ESMTP id 0218410E1D3;
- Thu, 10 Dec 2026 03:09:35 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp.cecloud.com (Postfix) with ESMTP id 91711900112;
- Thu, 10 Dec 2026 11:09:33 +0800 (CST)
-X-MAIL-GRAY: 0
-X-MAIL-DELIVERY: 1
-X-SKE-CHECKED: 1
-X-ABS-CHECKED: 1
-X-ANTISPAM-LEVEL: 2
-Received: from [10.56.52.9] (unknown [39.156.73.12])
- by smtp.cecloud.com (postfix) whith ESMTP id
- P849909T281470413304176S1796872172725817_; 
- Thu, 10 Dec 2026 11:09:33 +0800 (CST)
-X-IP-DOMAINF: 1
-X-RL-SENDER: pengli01@cestc.cn
-X-SENDER: pengli01@cestc.cn
-X-LOGIN-NAME: pengli01@cestc.cn
-X-FST-TO: alex.hung@amd.com
-X-RCPT-COUNT: 12
-X-LOCAL-RCPT-COUNT: 0
-X-MUTI-DOMAIN-COUNT: 0
-X-SENDER-IP: 39.156.73.12
-X-ATTACHMENT-NUM: 0
-X-UNIQUE-TAG: <e06c3526f180f537bca1aea84e31ff8a>
-X-System-Flag: 0
-Message-ID: <bde4f552-1309-4765-9338-2616043478eb@cestc.cn>
-Date: Thu, 10 Dec 2026 11:09:32 +0800
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: drop unneeded semicolon
-From: Li Peng <pengli01@cestc.cn>
-To: Alex Hung <alex.hung@amd.com>, "austin.zheng" <austin.zheng@amd.com>,
- "jun.lei" <jun.lei@amd.com>, "harry.wentland" <harry.wentland@amd.com>,
- "sunpeng.li" <sunpeng.li@amd.com>,
- "alexander.deucher" <alexander.deucher@amd.com>,
- "christian.koenig" <christian.koenig@amd.com>, airlied <airlied@gmail.com>,
- simona <simona@ffwll.ch>
-Cc: siqueira <siqueira@igalia.com>, amd-gfx <amd-gfx@lists.freedesktop.org>,
- dri-devel <dri-devel@lists.freedesktop.org>
-References: <202612081458123176402@cestc.cn>
- <85fe6297-c873-4609-8f5c-b0dfbce0ffbf@amd.com>
- <38aa7e17-d07b-4690-856b-500060b03266@cestc.cn>
-Content-Language: en-US
-In-Reply-To: <38aa7e17-d07b-4690-856b-500060b03266@cestc.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC01A10E0CF;
+	Thu, 10 Dec 2026 03:18:28 +0000 (UTC)
+X-Greylist: delayed 68255 seconds by postgrey-1.36 at gabe;
+ Thu, 10 Dec 2026 03:18:22 UTC
+Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D02E310E0CF
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 03:18:22 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=S3xIv+0d5brg+fJwxQ/siM3vd3yqpzsp6DvH0L7f0HQ=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796872699; v=1; x=1797477499;
+ b=jE7PrgJsSti2zwPfaGdHDhC1iA/xAYDbsuz6s0DgfBE5g2hrPlfaxUNXITr08G+HaGXSn2/v
+ z6akXogKSfFntcV2cVtl/BQ1XhGK41p7ZK1DllWFicW2Joa40YK/soVwjo5AlEXbB+u/t1RjNlp
+ dVcSpDL3f+M5vip7vO2EdxsM=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 78efaf2dbbdd16e1;
+ Thu, 10 Dec 2026 03:18:19 +0000
+X-Mizu-Trace-ID: 78efaf2dbbdd16e1
+X-Migadu-Flow: FLOW_OUT
+From: Alvin Sun <alvin.sun@linux.dev>
+To: Deborah Brouwer <deborah.brouwer@collabora.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sami Tolvanen <samitolvanen@google.com>, dri-devel@lists.freedesktop.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sunke@kylinos.cn
+Subject: Re: [PATCH v2 0/2] drm/tyr: unmap regions out-of-sync with gpuvm
+In-Reply-To: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
+References: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Date: Thu, 10 Dec 2026 03:18:19 +0000
+Message-ID: <2797b42ad7e3fd21.1796872699@smtp.migadu.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,57 +52,33 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Signed-off-by: Li Peng <pengli01@cestc.cn>
----
- drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On Mon, 07 Dec 2026 10:16:02 -0700 Deborah Brouwer <deborah.brouwer@collabora.com> wrote:
 
-diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
-index 384bdb0410f1..599e90e8ab47 100644
---- a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
-+++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
-@@ -102,7 +102,7 @@ void dmub_dcn60_reset(struct dmub_srv *dmub)
- 	const uint32_t timeout_us = 1 * 1000 * 1000; //1s
- 	const uint32_t poll_delay_us = 1; //1us
- 	uint32_t i = 0;
--	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;;
-+	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;
- 
- 	REG_GET(DMCUB_CNTL,
- 			DMCUB_ENABLE, &enabled);
--- 
-2.53.0
+> This series prepares for the introduction of the vm_bind ioctl [1]
+> by keeping track of regions that may be out of sync with
+> gpuvm and allowing these regions to be unmapped.
 
+I tested this series on my RK3588S board, on top of my Tyr ioctl series
+rebased to drm-rust-next.
 
-On 12/10/26 10:50, Li Peng wrote:
-> Hi Alex,
-> 
-> Updated to v2.
-> 
-> Signed-off-by: Li Peng <pengli01@cestc.cn>
-> ---
->  drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
-> index 384bdb0410f1..599e90e8ab47 100644
-> --- a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
-> +++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
-> @@ -102,7 +102,7 @@ void dmub_dcn60_reset(struct dmub_srv *dmub)
->  	const uint32_t timeout_us = 1 * 1000 * 1000; //1s
->  	const uint32_t poll_delay_us = 1; //1us
->  	uint32_t i = 0;
-> -	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;;
-> +	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;
->  
->  	REG_GET(DMCUB_CNTL,
->  			DMCUB_ENABLE, &enabled);
+I wrote the test tool with AI assistance. It maps 8 MiB, injects one
+allocation failure into an UNMAP of the middle of that range, then unmaps
+the whole range again. Without this series the second UNMAP returns EINVAL
+and the range cannot be unmapped again; destroying the VM triggers
+io-pgtable warnings.
 
+The branch with the test:
+https://github.com/alvinsun039/linux-torvalds/tree/tyr-mark-failed-v2-test
 
+Tested-by: Alvin Sun <alvin.sun@linux.dev>
+
+Best regards,
+Alvin
