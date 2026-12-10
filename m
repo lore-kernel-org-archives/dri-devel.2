@@ -2,79 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F0F606A339
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D1A606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 14:57:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=V62IJg5U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXZtLZXM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47D9410E89C;
-	Thu, 10 Dec 2026 14:55:09 +0000 (UTC)
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
- [185.132.180.163])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 79CFC10E89C;
- Thu, 10 Dec 2026 14:55:03 +0000 (UTC)
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
- by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6BA5Ogg13555233; Thu, 10 Dec 2026 14:54:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=i
- 7Kd8EqlyvSc9CO4M3Xrivei9UnNN+cYDbpR8XQhNSQ=; b=V62IJg5U/qXvnqVcO
- utoBF3MwbfRqwpBrKXIFQhqRDJmDzGkEUF9w7HnfN8N/VVyzVgKiEQHMyHiouAut
- wsIFNjsUkSrQulMjd7xk8eW9tyg3sf/vKjKAsBuVkMqqv8KuAfP5+zjjG1NG5S0C
- 90scy3aR6HNM3FKzHiRZhyspDVXs8TmVp0oCan4AWAI/PpDKpsH8O3bxiOlgibNo
- J+MJ0CKztiTYAYEYE2lp+dgi8drruxlbcLGRf0WqK5OlspxVIGzUDUmAmiXlaQPA
- dPyFSj6scyRtmDeGQwhXznga5OqD2rbV6dR4wpTB+sTZEmhTrqn/t2PI5lggPIWO
- kTZiw==
-Received: from hhmail02.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjkk8-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Thu, 10 Dec 2026 14:54:52 +0000 (GMT)
-Received: from NP-A-BELLE.kl.imgtec.org (172.25.2.98) by
- HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 14:54:51 +0000
-From: Alessio Belle <alessio.belle@imgtec.com>
-To: Luigi Santivetti <luigi.santivetti@imgtec.com>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Karl Mehltretter
- <kmehltretter@gmail.com>
-CC: Faith Ekstrand <faith.ekstrand@collabora.com>, Sarah Walker
- <sarah.walker@imgtec.com>, Frank Binns <frank.binns@imgtec.com>,
- <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-In-Reply-To: <20260912063021.43076-1-kmehltretter@gmail.com>
-References: <20260912063021.43076-1-kmehltretter@gmail.com>
-Subject: Re: [PATCH] drm/imagination: Fix PowerVR UAPI constant references
- in kernel-doc
-Message-ID: <179691449107.185841.10006366187849284090.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:54:51 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id F3E0E10E9EC;
+	Thu, 10 Dec 2026 14:57:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1BA1610E9EC
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 14:57:00 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A643141F35;
+ Thu, 10 Dec 2026 14:56:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0D21F0092B;
+ Thu, 10 Dec 2026 14:56:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796914619;
+ bh=aH9pJvPo5B8C6PHO0UoYbAbLppOiTdFkWQmjU1SNxvQ=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=HXZtLZXM6Q99MXv07Ls0tUUx2/C96oco3dDbRgo3+qBXKJlDfriRTDEsbK4B/Ep4U
+ mx+tIHTWIfhjANohpcLaK3KCzbt3EzjzBidCume0ZhMuXIVTA7+uQPTb9dbTAuCckP
+ dBj7aDkq0nquw3SFxgOoNGYZYT5Cht9PBp5VtxmcLy8AUe+BYdr/UMQBAfypeH02B1
+ yhmGC/rlPG6HEcgnU1uIakMItJDn4FSJ4cVDgY5dU+M7nMZWVYyby9pLnrIaAh8sxw
+ ydzulDha6CWpVgsIp2QaokboSxXpo59s/C8J1JklOGg9tqBlr27N7pFDNsuuwLj15o
+ jPR6N+gc6P3tQ==
+Date: Thu, 10 Dec 2026 14:56:55 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
+ DRI <dri-devel@lists.freedesktop.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>,
+ Pengpeng Hou <hppiscas@163.com>
+Subject: Re: linux-next: manual merge of the drm-tip tree with the drm tree
+Message-ID: <b160bcb0-0e96-4143-aeb6-3819f9862558@sirena.org.uk>
+References: <axq3MliwtNjjHPNt@sirena.org.uk>
+ <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Proofpoint-GUID: 1rNM2tdzpB1li0cmt3glZkrlldd6J15Y
-X-Proofpoint-ORIG-GUID: 1rNM2tdzpB1li0cmt3glZkrlldd6J15Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX+LVW2X8hOtzn
- oHUvyRYDQBmUQzkSwundVPaF68BSfMZYkxDlo6cpOZdaDRABBxZF3o0vbqefusSqmTPQWslE9vp
- kZKr0aaGKgdlelCJt5oiTkYrQid6z6v8PM2O28rwMOAiEI+cHBnNnomclLsYofkFQ5VLiOJbK76
- 9HEg020uXErkdOky5eV7LffyNGYMyUq5bZKiYOva8/YYEhflgyRYySq4LMceg/NV6Ud0k/JEh/z
- PRaRFYhhKnveuk+/gLEyJCI87PauVFdR7cnEA3rjBBzCQkpf4XY16QeR0HtNYxBHTSaDLg+ORes
- Xy23rD8nFnDMt5J3+aJY0w0o8KgMtnFt8FK8jp1SsDcTyT6IVpi0gfZjUAj5gtBFSLmAg3WU3hs
- fxgAV6uYSxdwiZvtXLA15jHrEEJwhBEQPtnw/2J0CJyj8VV3YotvOiYqM7hnsBDSAUNAFXZmhcH
- 4lQnyqpORc5Rwrlnxlw==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1abd3c cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=YuoiNoESggIA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=3vK7UadtuwA7WpSuRLUA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX0bPyGbXya3U1
- sHLdmdeM/uSYghM2RkUvLBPlHuMvu5tIjnIooNEuqkrR5fYWf9t3tcj+iXxSYZl4asRfM3jlvlm
- ux4GqCKq7OymemrDZCUlBd9HWfdMt90=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="T+6MKsn29KBJtQiW"
+Content-Disposition: inline
+In-Reply-To: <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
+X-Cookie: You are as I am with You.
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,34 +57,46 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Sep 2026 08:30:21 +0200, Karl Mehltretter wrote:
-> The PowerVR UAPI comments contain misspellings of the enhancement query
-> selector, two buffer object flags, and the job submission ioctl. The
-> correct names were already present in the UAPI definitions when these
-> comments were introduced.
-> 
-> Use DRM_PVR_DEV_QUERY_ENHANCEMENTS_GET, DRM_PVR_BO_PM_FW_PROTECT,
-> DRM_PVR_BO_ALLOW_CPU_USERSPACE_ACCESS, and DRM_IOCTL_PVR_SUBMIT_JOBS in
-> the corresponding comments.
-> 
-> [...]
 
-Applied to drm-misc-next, thanks!
+--T+6MKsn29KBJtQiW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-[1/1] drm/imagination: Fix PowerVR UAPI constant references in kernel-doc
-      commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
+On Thu, Dec 10, 2026 at 03:51:17PM +0100, Raphael Gallais-Pou wrote:
+> On 12/10/26 15:29, Mark Brown wrote:
 
-The propagation of these fixes to the rest of the driver will be done
-separately.
+> > from the drm-tip tree.  This went wose than I'd hoped, I think I might
+> > merge drm-tip before drm tomorrow, that seems more likely to DTRT.
 
-Best regards,
--- 
-Alessio Belle <alessio.belle@imgtec.com>
+> I'm truly sorry for this trouble.
+> I don't recall having merge conflict when I push onto drm-misc-fixes earlier
+> this week, which is odd considering your conflict.
 
+> If there anything that I can do to help ?
+
+This should all be sorted out by the transition to the drm-tip tree once
+that's completed I think, it just looks like a typical noisy DRM conflict.
+
+--T+6MKsn29KBJtQiW
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsavbYACgkQJNaLcl1U
+h9B6hgf/ZuLSARgfldoIwOoLgNtwP6/JiWmFh6apEIiohhbyaDZAGFbw1CgRqiLc
+ed1OQJ27o2lIbIQ4QhK8d/tmL59M7kizj6wgffW2pbrU2Nbv4O+wu4K2Crc5/cM0
+9kTUlhAPdi+gND/fBj/zgHmVvUVMXycW3F+cpZ5heGK8JE+/w1StcUQKnKQurMtB
+oHW22avgBqP/csi9mm28wQSCdPox34YqAv4Sy0tayYl1mZpenZo8ekvgm8sHXxWw
+pjWmvCIbweQyA4e6XfeHHRc4k9s6OAcwemg+QRZlttGamu0NKPXvxewydqss+RjH
+vOWtUUbEkwa2ieb2755V2AmA8iPkoA==
+=MWUK
+-----END PGP SIGNATURE-----
+
+--T+6MKsn29KBJtQiW--
