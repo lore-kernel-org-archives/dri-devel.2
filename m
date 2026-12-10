@@ -2,127 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA7F606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96BE606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lo6JNLsR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xv5zYiZI
+	dkim=pass (1024-bit key, unprotected) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=kVHvGf5k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 338C110E7F8;
-	Thu, 10 Dec 2026 02:16:24 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AD3C810E7F8
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:16:12 +0000 (UTC)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BA28cIY513198
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:16:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=qcppdkim1; bh=pI/wrlRqmggGKDiqqs1VttZ45TAkB0E+phx
- Hu+HJg9o=; b=Lo6JNLsRIU3s2U4RhF4kW2vR1qFora8UveEJocJwHu4h29vhjiu
- PuNcvFSFXncfvCHr7/VMQFeDbNHIwhOH5ZIk0Lrll3+SLZJn+Jkp4NDlOZ2TG3Ok
- x3W2d81cjUcYre/dVeqHhf2dEF7UPl0vvG5Wzh+T3+E7AAAZscAK94Lohe9ETHBr
- GySstFwUytJV5y49cWkiIjHfzfHIzFSJBBUUOVfGWOCDd1o4EOmtcjKKhbIev9tm
- ch/V+wndYkGjTGjpj7E/nPT4YJ4g3MtrXFyXB9p5FAmUikmvGHpefJqj/P0n1LKm
- 2mm9NVlXxpGHrPAqUjja+KU9906S49zXQSg==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
- [209.85.214.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k1jry-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:16:11 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id
- d9443c01a7336-2f04004edf1so11446635ad.3
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 18:16:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796868970; x=1797473770;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pI/wrlRqmggGKDiqqs1VttZ45TAkB0E+phxHu+HJg9o=;
- b=Xv5zYiZIeHkyvASqqxWeT2yL/xZRZbXN9ogqD/FA/LoXaBWEsC07RYDTUlP8JBOTLg
- lKOIHvRQeNpscF0aK1/5QgpIB63mrZu2MwRHtTOhVAk6LOw6Gtl3lMxPWVZ/906HZTqD
- reC4W2gBWUDdDRy8pqRkg+esOEVs6pABRNiLz4YWEn+R6CrlkYz7lmpmZPYHfkmztdJL
- 3BO6B64ADO4UzoHWa7eB6LyTqtj14u+PTyW7VMXi7izsX7RwWO3yLaeGs3BlnM+F8pf3
- HjfNbBGu39mM0fYpBggRYEwkZks5t3es/2Lvlder3iNczueENgDYXNTECb8ufcOfMYHa
- Kq1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796868970; x=1797473770;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pI/wrlRqmggGKDiqqs1VttZ45TAkB0E+phxHu+HJg9o=;
- b=GxCB2o0RsPjkpv9s6lGsqyL8A5thq71YHdVCIHC1uXfvgm+eUOmZ68jQXZJlw/G29W
- 6sUQndGl3uL/+3/ypdCEzTQy3sPECn834BwmsGz9ObkgYemCCSWHe91ekl8ylNOb85nE
- 7pOuKvO9AhwDUeQUf1k2g6wWt8uI83ApW9B4OmGs9ib9lJFtBAmwnQIyrMUsUdLlDiS5
- O1+t9cU9GhUh9DGMfyGfU2eYmLk7lGlz0T3WVZk2WklI6vEJr57MKY4WQ8jg2jM1+Ip2
- 17FsBc+94k+L+Kxe8x7ltKH5YGxvCLf8ZE6b6dMBXwmwVmDef4ilYfmUmb7tKJQuCNMJ
- JELw==
-X-Gm-Message-State: AB4q+uGvYZJ44Cwap0SyoVdJa0xFOPLWLiqjblKzSMANukh31qu7YwBH
- BhzCAb3CpL3jnx/LBk+wtamNeY6nG8kdhHyFf4F9/niLOpohQnHRILK6g9o7vqdjLJsnrjw4jDA
- 1ZAWN/aTJPO5Z625Yr+3+0XbsmrSF9Mqj2gcrihEWMfyHNzgjfkV+2VA0pimHOFWmx3Kwkqq4Qu
- x4mxQ=
-X-Gm-Gg: AZFdTZcjH0QZ4sXZ8s93sR+I+Iak4Dit0u+/qB6+t2XyT8q0R6bGLWn+VWhEaHccyhU
- JvHRfThFCwdaXBnPu+DBMMhP3JMCx7ttvkk8X0pfu5XI0p+zCwNx8nSdKyulms9ckod1CqVn7tG
- x8C+2Ep0p6m+OkIWynnnyIBOpT/iMYNL0KTnmjtXL1YYMQACumUpDL8n8XoqUZf8QyPy30kcAPq
- oEyLLdfdCNxTjZsW+Qc+DkizUvC97u13iru6hrcsa7zkcCliMEdNfmfXUeXd0l2dqR9lD1Psclu
- Be8Wv2hn92H+1BNcZeHs+UQhYQuBvqR/Mhr7b6gXOeB7ZwFHiQzcYCgbxee78OHbIPx/NOLI9lc
- hAVIYm0yFYAJidDcb/u5eNB0GQnfc/GchEd8cO3DKoAUchJEFcu4jVgHj+lmXBV5BG5H0tSCkXx
- mT/E2Ua6RY1A1bd0LKdKMtiQSKaD4C7rCNcy1AW4JWQB+YbCPCyM2BPhS6vyT/
-X-Received: by 2002:a17:903:8cc:b0:2f3:ca00:8b22 with SMTP id
- d9443c01a7336-2f42c5586a1mr41526935ad.65.1796868970178; 
- Wed, 09 Dec 2026 18:16:10 -0800 (PST)
-X-Received: by 2002:a17:903:8cc:b0:2f3:ca00:8b22 with SMTP id
- d9443c01a7336-2f42c5586a1mr41526715ad.65.1796868969713; 
- Wed, 09 Dec 2026 18:16:09 -0800 (PST)
-Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net.
- [67.168.198.145]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3e0a30sm27636365ad.53.2026.12.09.18.16.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 18:16:09 -0800 (PST)
-From: Rob Clark <robin.clark@oss.qualcomm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Clark <robin.clark@oss.qualcomm.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1359310E1CB;
+	Thu, 10 Dec 2026 02:19:10 +0000 (UTC)
+Received: from bg1.exmail.qq.com (bg1.exmail.qq.com [114.132.67.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1477310E1CB
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:19:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
+ s=altu2504; t=1796868436;
+ bh=tjbF2C59jVZQ8n4nT16x0yM6tuahBbBrdlJ35QiJdME=;
+ h=From:To:Subject:Date:Message-Id;
+ b=kVHvGf5kHbPOVhIqFn1ilu52ceWgLdqmhkcntEJN6uNOL+NO71d3CLdbpFw0Trd/s
+ hsTqB3Y1JFZfk9XR0KzSm5qhLbPlRy2UhsY9WrarqqpilH2+nEqo+8XNnmpyM3dCXQ
+ 2UPfh1KXkevFJ1sZm2bGM753IDNgKTnTwrt3K/fQ=
+X-QQ-mid: zesmtpgz7t1796868434t8f7aefc0
+X-QQ-Originating-IP: oi1qyuzY7FERIeNGXfyArncuZY6GWJmw9pPFWk96pPg=
+Received: from DESKTOP-8BT1A2O.localdomain ( [61.154.14.86])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Thu, 10 Dec 2026 10:07:04 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7823255666568310734
+From: Chaoyi Chen <kernel@airkyi.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+ =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v2] drm/gem: Add some cleanup
-Date: Wed,  9 Dec 2026 18:16:04 -0800
-Message-ID: <20261210021604.1586988-1-robin.clark@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: yS5ayO0isq_n7PqBninH7Tq1BlW5OV3U
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwOCBTYWx0ZWRfX7eWIjoGhQ/PA
- 36R060moaPtAtRcvZoZCF7CnrzH6lCQJi0u0UCEEu17A7v1LHw6DIsndWCNqp1oOVSLkTsOtTqO
- +P41yvr697chlu1tYX52RzkV0/2nYU0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwOCBTYWx0ZWRfX5LhwBiCY0RRh
- Qd6JZG90vGRP0L8MJVbvO04haV/iAaIpEkccuzOW+MbCSX37255CSBLvdkNdSMuDDl2kyC2wjPq
- H4M731V0d/P8iID1Ypx+pXzLLMfg1sOPVQ00RGoBFvQpG9vvjVMQjk0R1mo3Jnc0zZo8+P1UIoi
- rFo4hQLZf9pC1qMTSDlKAfXjxTSXMFkKv9Khf2B9CDDZI+3HOYPhJITZD4f+RDlZQBVID00Jqof
- 2kUpGV9IcQvrbL3/JFqzMq1aEd/5OcnQ45bJJyvA6Qrr33ZZ/nP63Xffeu0fymcL+NbRrA+7aw6
- tMD3iu43bUU871LSd/BlDDesS4AdgNin12k/7wCi3n3FUmYPDaN9XcALExOtFqEmsT7vsVCuOpD
- wRM4zJAGGf80yjrJKOZzjxYvcZvjztGYG94/HugpJwP040EiCyC6/fQ3n3VALFhgMNmKMYKqYFj
- 4BbZQXYWE1qwh5ZgEyA==
-X-Proofpoint-ORIG-GUID: yS5ayO0isq_n7PqBninH7Tq1BlW5OV3U
-X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b1a0b6b cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=K3_YPpXzQf2qwYZgzNcA:9 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100008
+ Simona Vetter <simona@ffwll.ch>
+Cc: Chen-Yu Tsai <wenst@chromium.org>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Simon Xue <xxm@rock-chips.com>, Tim Surber <me@timsurber.de>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Subject: [RFC PATCH 2/3] drm/rockchip: vop: Drop
+ rockchip_drm_dma_attach/detach_device()
+Date: Thu, 10 Dec 2026 10:06:50 +0800
+Message-Id: <20261210020651.167-3-kernel@airkyi.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20261210020651.167-1-kernel@airkyi.com>
+References: <20261210020651.167-1-kernel@airkyi.com>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NBUSIVIw0bNzoXrMk7VlLzlyNdxg5DpSUwgGE+MN6R+90Sbk8AQsCAdE
+ l9AJSHSs9vPASp36mJwypqgenyn620+6HVBcd33gELgH/gnQ8gNPmjIhT4SaNgCFs/AyKTA
+ 8u5zuYIR79rKIox+oTxVmQmHqQARqi7XZut+NQ0+CT3wmRRwYduWuwFNx2hMKSXtzQf39pu
+ 4PmbL9UVJxnSTPut8c0Iu1a7eFj9pmm7kzctcN/5MbOaZQjIFHgn4a3vOsAkhRGg3DyIEdi
+ Sm+ZmZfKTW94PJnvIEDGWNK7xOSmNE/HLTsTmhKYnUt04cs8nY2rTihxE2+G/eOlp7CKmsQ
+ btTZcTEZiQ/FcxFBgL5c3S5qyQ7q6PGJzv4S+vESFaZnzibTRivmTUoGGzkCPlbSExRIoH0
+ mIH4IdsVpmmB7qzn4bkEWW8cWi2LJVDIG6krd3WDbXHIqlL6r1qtASKiiLqnY3ylohJaHNP
+ byGrQPK9XFCLNkjhf0+oqpIq0s5mSzmfZPPzHBR/m9eSSJ71kjr0syJJ88gZ2YDQryctTld
+ rIPlIhH33IPUxB1fF43JYuUz4xBGw9DvCCmbJBzyIiGvhWNMqysHAQ6r6tDvmT+mM0Vx4+Z
+ eGnItwuWgfuD9soIVWMFRMP5v54eiV3ENfYESGYAnuAQSJStuVMmNVIJNf+z5SX2cRbDmDA
+ ddG3jzsLPDHYu2CzmMg7GDBrbHK1n5y5TrZ6M0Z8kzWHsSPBQPORDeQlXxDoV+9+GpKvRs9
+ H4nBA6bvYQUICLt5dLbEw8dIUsySa3jLHsE892jdAHXcHLZziI/kF3polBululSZo42iT4X
+ KpAnTzYufzm7g2TNFznnkZPFb93foSl8q0T9rdDr7vCFu8q/LHwD9Z+O3MxpPAwEdnQiiWS
+ Td/CGTo8rX1tRUIkr18bWQD+B2LMVcUewLAo1Cn4UGvJppDydWAnqekVIQkcBnEW+93SENV
+ ERK8fhEdkQep88Vaj5j6hTqe6EY4GfipB3uNSgOuj+7myNyIUI9iEYfw879ksMIXqX/VH27
+ wjsqNViF66swFIiUDDKcrmG20M8XEstSHf4t4tNA==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,46 +88,71 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-This lets you do things like:
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-	struct drm_gem_object *obj __free(gem_put) =
-		drm_gem_object_lookup(file, handle);
+Attaching the IOMMU at CRTC enable time, after the VOP driver has
+enabled the clock shared with the MMU, dates back to when the VOP MMU
+DT node had no clocks and power domain of its own.
 
-or:
+The rockchip-iommu driver now handles the MMU clocks and power domain
+itself through runtime PM and re-enables iommu on resume, so we no
+longer need to explicitly manage whether the IOMMU is enabled via
+rockchip_drm_dma_attach/detach_device().
 
-	guard(gem_ref)(obj);
+Drop these things.
 
-And get automagic drm_gem_object_put()s, to simplify error unwinding,
-and such.
-
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 ---
- include/drm/drm_gem.h | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
-diff --git a/include/drm/drm_gem.h b/include/drm/drm_gem.h
-index ed329408acbe..f10a39c1b32b 100644
---- a/include/drm/drm_gem.h
-+++ b/include/drm/drm_gem.h
-@@ -34,6 +34,7 @@
-  * OTHER DEALINGS IN THE SOFTWARE.
-  */
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+index b418545adcf2..033ca366f436 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+@@ -636,19 +636,6 @@ static int vop_enable(struct drm_crtc *crtc, struct drm_crtc_state *old_state)
+ 	if (WARN_ON(ret < 0))
+ 		goto err_disable_core;
  
-+#include <linux/cleanup.h>
- #include <linux/kref.h>
- #include <linux/dma-buf.h>
- #include <linux/dma-resv.h>
-@@ -586,6 +587,9 @@ drm_gem_object_put(struct drm_gem_object *obj)
- 		__drm_gem_object_put(obj);
- }
+-	/*
+-	 * Slave iommu shares power, irq and clock with vop.  It was associated
+-	 * automatically with this master device via common driver code.
+-	 * Now that we have enabled the clock we attach it to the shared drm
+-	 * mapping.
+-	 */
+-	ret = rockchip_drm_dma_attach_device(vop->drm_dev, vop->dev);
+-	if (ret) {
+-		DRM_DEV_ERROR(vop->dev,
+-			      "failed to attach dma mapping, %d\n", ret);
+-		goto err_disable_dclk;
+-	}
+-
+ 	spin_lock(&vop->reg_lock);
+ 	for (i = 0; i < vop->len; i += 4)
+ 		writel_relaxed(vop->regsbak[i / 4], vop->regs + i);
+@@ -699,8 +686,6 @@ static int vop_enable(struct drm_crtc *crtc, struct drm_crtc_state *old_state)
  
-+DEFINE_FREE(gem_put, struct drm_gem_object *, if (!IS_ERR_OR_NULL(_T)) drm_gem_object_put(_T))
-+DEFINE_LOCK_GUARD_1(gem_ref, struct drm_gem_object, drm_gem_object_get(_T->lock), drm_gem_object_put(_T->lock))
-+
- int drm_gem_handle_create(struct drm_file *file_priv,
- 			  struct drm_gem_object *obj,
- 			  u32 *handlep);
+ 	return 0;
+ 
+-err_disable_dclk:
+-	clk_disable(vop->dclk);
+ err_disable_core:
+ 	vop_core_clks_disable(vop);
+ err_put_pm_runtime:
+@@ -767,11 +752,6 @@ static void vop_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	vop->is_enabled = false;
+ 
+-	/*
+-	 * vop standby complete, so iommu detach is safe.
+-	 */
+-	rockchip_drm_dma_detach_device(vop->drm_dev, vop->dev);
+-
+ 	clk_disable(vop->dclk);
+ 	vop_core_clks_disable(vop);
+ 	pm_runtime_put(vop->dev);
 -- 
-2.56.1
+2.53.0
 
