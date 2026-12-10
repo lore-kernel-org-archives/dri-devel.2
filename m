@@ -2,120 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F19C606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3726606A336
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=HHiP13gI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yqs0xMvj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CAB6A1129C5;
-	Thu, 10 Dec 2026 10:25:47 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11021089.outbound.protection.outlook.com [52.101.52.89])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 996C01129C5;
- Thu, 10 Dec 2026 10:25:41 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pAxos3QyElK55X4HQywzgtz1UuM6FcXLnbVVigrzLoT8xZm9K0HFz3JitiHfX9TciheFyesfVbef0pwWCXbFRuPCxv2PlDlIeDrEPqOsRWUfeZFhi1wCBPh0awPnBur3nwz4rZ/fntA2SC6cDAYADlmf3ATsVpxOt/9+Ygg0zqem6Hi+orPNMR4dKfpidgApWPAbRsNLU/Dwsm9CrfTmW0JLspRRg8Q+3cbeYPxLmCvpbkEDbhxlp9JBBodTuFvn4AxunZJ69oi0/RoV/P3dVy5NO31OmuFdmMl588DjdJ4+6C0xVJypZDSPHKUNJs/rtOCI5w4l3cwF8GOSl8pgmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=K3WqkI1grAUskvuOpQV+Squu7XYzn9YvU5YC7yWWaTA=;
- b=HsARH1YX6SATRpsUgPabTEyXBe7WoqgRS+zf9SCeBSUjwIBTGPTV8YMwYIaITPuVpsHvA9duoU/EQt3P2v8gmKfi2ueaA+iBYDn+yqSwdHpMp7JxzdpnavLCI/4KA5auzNxPAx1tJSt0oDZjxNzJIib/RBIVBctDfLPTdt6QK5S03d6KP0OQaqm1ihDG2zsHSrwZJt1BBUvwdhDjQGjbT9i+BMZ4XlN0f+I2IdGVqPzsvgIQwBYkjNL9QZ4t8s1ZX9ij/nOtL6qtGkO979DsjvSHKyygmhTANZ5WaI+jqD+WO8g65np+yj4s1KIhMxGoiibiApnMtJOEY0Tf1BF7Rw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.etsu.edu; dmarc=pass action=none
- header.from=mail.etsu.edu; dkim=pass header.d=mail.etsu.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.etsu.edu;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=K3WqkI1grAUskvuOpQV+Squu7XYzn9YvU5YC7yWWaTA=;
- b=HHiP13gIxfqjOVUOiJqeCwE7f7WVCvybLm9IK1R94DrVCj83XzrcY/0A5R87M8OLPh12MvlHlM3fgeWauNLeJddI9TiSC4ImZGmA6B9FCVY0I5Q14HluNDqkqtG99j+sOREzSTI9FXdRQ5jMsVhJ0h0fP/n9wfeYXDKjINkMvASBKDxxgQt0x5F4Ebilyyxhi6tvZ6BD2ETo7VzneLskEkm/zc1CwnhoPH5HR/JMtkP9fd4C3mzfFlvjKIjxHto3XH6JekDTlB5JZ38keI7GP0qHTTZ/RrWg5mO3dHlNqUbPGtneIPKTUEPu+tYWVagJsABWfL2i3BHrmzHmRKTjAw==
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:24f::13)
- by PH0P222MB0578.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:4b::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 10:25:38 +0000
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab]) by EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 10:25:38 +0000
-From: "Horne, Joshua David" <HORNEJD@mail.etsu.edu>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v3 3/4] drm/amd/pm: allow editing the smu8 overdrive sclk
- table
-Thread-Topic: [PATCH v3 3/4] drm/amd/pm: allow editing the smu8 overdrive sclk
- table
-Thread-Index: AQHdiJDMfqGBSijHi0mkahi3jiBRFA==
-Date: Thu, 10 Dec 2026 10:25:38 +0000
-Message-ID: <EA2P222MB066412A28EB5C78FF757CC65E0542@EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM>
-References: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
- <20261205-smu8-overdrive-v3-3-46890aa116e7@etsu.edu>
- <sashiko-outbox-252163@kernel.org>
-In-Reply-To: <sashiko-outbox-252163@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.etsu.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: EA2P222MB0664:EE_|PH0P222MB0578:EE_
-x-ms-office365-filtering-correlation-id: ea56187a-1eae-4645-b004-08df56a7ef85
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|786006|23010399003|1800799024|366016|376014|11063799006|4143699003|5023799004|56012099006|22082099003|18002099003|10067099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|38070700021|261026121527099003;
-x-microsoft-antispam-message-info: nam1tprXU9/zHa/J4F3MILrfNBtPmYxxq0FIfDrLnDBY4oZddti2H/Hqh2y65wPCwPnrS2gphYFHhFfdDYDDDtkpeNyaZ7zDCcMxRNW05Xzs6FEUd5JxdSCIKEzO6GGl9G9JYA4paLmKp5UISV+XNJEY2LALzhrNqIgW8eqoUUmiwSzsrsY2Zh0F1+dhpnYWn9XK5+1wy7Kt0Z8lAtcXLBu1s7JnqOUkmruN7iPilDHZiiUdK5FKFFGr++u/0IOiHC+c84KdnxXDQis300kZ3ZFWC4ahvCxyDkoH0xLJEy6qVaUlLUhY8ng7bl7YblmpvH54WbO3s+xnYZaup5q9fkxuhZYSVos4b1GvjhTfl6crUqI+fXPLgO3uHNIT1Ew3Q4rJ2cW4fCKtKb9Yj1w65TYuOhJfz7FeC7CdssgGKp2+nNm69nmTKs8vkcCv1bhzk4DEebUfcyoF+L6tlLkGzrOt+yzFDig5/tecK6v2RlP1ocegUlC829owzd2yu6ga20oB40E5yBdUfI1lGumPi/HO2AjGGNDmSOccChA6DlE4ERTWVhtO8tlCGmO/gEjwX2TBpOMIZtDw/tawDReb9fyidugOPaYBhZ7oHE0vkumG/jpuAIfF5t9KksKGCMRqxevBmiSXQ9lEkWxk0rhuHO7+n5lpiZcVZ+8fJa0WnZs=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(786006)(23010399003)(1800799024)(366016)(376014)(11063799006)(4143699003)(5023799004)(56012099006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(38070700021)(261026121527099003);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?QL1VZ5tt6VtXayAkR8FjCIek8jMq9KFKsE8TF+WEMTsnWOF32pDxT0AcY7?=
- =?iso-8859-1?Q?osh9yjh/u76bc5E5/Mchg33TOX30cCoCmqgSOQ/J8Et5ay8UXUIxt0AWu4?=
- =?iso-8859-1?Q?tQbKx1ERqpdWDEB2Hp5cBdlYdGjdExGEqHlix5dJQV7ZdhOK2ppvR2z0ax?=
- =?iso-8859-1?Q?eP9zLwFFbAcGpyusKfXlRyDmYD4rT3+ZLdQt/DV6odYCUTcndjgELXTqRQ?=
- =?iso-8859-1?Q?qVTdwLk0bxlztRNdCalV/uo3GGCSfI9fscllzwHszFAjStOkaWMsJ1XTMC?=
- =?iso-8859-1?Q?jGnWB2zUZQaCaY8m3oZkdA9bsTLgTXnPdUmZgxR+mkZXXN5/YWhKwxIEiP?=
- =?iso-8859-1?Q?uDK+ZVM9CtgRF+VrG48Y/pWqjrQJZD/FSLoBvSzNDzjy93BVlbvDZNetLD?=
- =?iso-8859-1?Q?W6GC3TP8RpuGCKoZdM8SgcZPKVMAhNBHK5ElwsZxLgKH//Bf3G/QO6WwpS?=
- =?iso-8859-1?Q?rRTbVl8FbHfMYS7/GMZngot3Oz5ddU4u9uhOoYDE5hUVAUzfpHIM4xUrKL?=
- =?iso-8859-1?Q?UEy5+wf2v5ynzDhf2N33V0qc1REUpeDVggcVqNmJLeLJcDgDHtx2a29HnZ?=
- =?iso-8859-1?Q?4dX3BpTDlv5sHd+UWvsHrZkDRghgIrf1+Ivvl6e0ChST/L5mOe0yQ319j0?=
- =?iso-8859-1?Q?8vtGYPbiY0EJ9o+BREh+wk5M77yubxtiUCzGfVqWQ4vvrn7QzBN/BFZ5k1?=
- =?iso-8859-1?Q?3bMeP3ER7XlPxjC1RNC/+gnho53AIlP/TVAIb8+H/K/sp7kvHtwclu+71L?=
- =?iso-8859-1?Q?fM5NtktxuenixFzbl6jvewi74jxQihoHvrlChS179j0esM6YSz6ADDN2Uu?=
- =?iso-8859-1?Q?X7Q/tE5SbXPyBzLiJOJruX28nSqQAyxRVi0Pav9aN9rHr9GECzM2E8lHbX?=
- =?iso-8859-1?Q?+balRm5WAHeiPr9mU/iOsJMtMji/jyDeJjhBqvFoICrET3NNYmWWFLelZp?=
- =?iso-8859-1?Q?SYmGyVUCO1sYLsfHTZIVNv+qZG6BYmYk9NZY7XpSN+omUNmUdU6JfctsI3?=
- =?iso-8859-1?Q?vtC2NrVuTsbV+uYrI1F71Nt/H3QRnkI+C4erQlHXf37EyxVc5kbn81txIl?=
- =?iso-8859-1?Q?TrDorCO/AXJKrozfvTssTRFde3YpnTRCzTNLmvq976nFlz6PQvJhJ7D1fu?=
- =?iso-8859-1?Q?XT1XjGkQp15rI+I81cuFBpXghcAsVgpxfHDVu+ngolC6PyefvJOUmnXqEi?=
- =?iso-8859-1?Q?k2wArkSLfdTHo5ukbaFqqzOodXN6wvF9Gmz7hPmGb0QBm/NGdfAm3GaKbh?=
- =?iso-8859-1?Q?TUYARbq0YbO9t6O5v1AgCA7Kb3P6GnYds9LAh+jdoZP8sKjBJabrVSePAf?=
- =?iso-8859-1?Q?sMBwJ2ixSLEoeJ4Hp5PPKgH3KSUXmkrvAOtD71vqdfTKZ48qFh0zLtP4qp?=
- =?iso-8859-1?Q?w+js2+VX2+75beeFlMqlWMKL/Lm3/3rI6+RphVWQ7MXQvVyBBuvTEkW2GK?=
- =?iso-8859-1?Q?n3+vBlaJXJFuxiN17bzbp/iHKcqOl5b5Ppy/OR2a2lUrxYUj/dGVfX+C0x?=
- =?iso-8859-1?Q?msWxwhGPZPsfAgdewTCOSX3cztBCSDiO3PU1Y192qkdDTAy4AS5NwKcW99?=
- =?iso-8859-1?Q?tqRMQaDDRyCH3wERMxA1fPq0KG65wvnXf2NTEAAgmJO25I37XXihKF8XaV?=
- =?iso-8859-1?Q?CzIVb6o6qIBF19L83kfFd9ix9GpEh3j0PqSFu+HLb6sMkjtCdf1JMCKX+m?=
- =?iso-8859-1?Q?pwL8DiA2lq4ssia+LjdY7RGJyASt9GWzYgYywg6u1aqmIvjrom99f1r74T?=
- =?iso-8859-1?Q?W+xxFlvg0mM1jRK5lvaw7In1tMs0MF1I0S7SpLBzaxrWPe?=
-Content-Type: text/plain; charset="iso-8859-1"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2FD1610E06F;
+	Thu, 10 Dec 2026 10:27:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B61110E06F
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 10:27:20 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 8D08B60E51;
+ Thu, 10 Dec 2026 10:27:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B4B1F00A07;
+ Thu, 10 Dec 2026 10:27:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796898439;
+ bh=J7aJy6GK3YxWrdF5jS8mvhbo0bF46HX6TA2oLwxUAno=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Yqs0xMvjrjvT5oAnquLHVkQrV4Dtq8PLUjB5jtBv3V3K6LKw5chIOfzbr1NDkiZyB
+ axShxLbnIhdzCvGyaCmoJKq30zxXwEcOyurLx2UMllRc+kfXrRVZRo2/OtwhvE+c9q
+ +RBHdC9PmF0FAV9Wq5Hg31i3vWQVibQRRG5joDyMcz1T9HWjkRb50bAjTIFGBKkmfs
+ bo57D371Gr32wOIy0uRcaBF/9PgcKdQw0dErrUWUjowo/ws4EA6xEIsnXk+6zMT02b
+ HB776qXx8QitLKaH777mqYCGvzrqzVJa+IMpt7pazWr07fRIKTmq08kWYS/GOd79EP
+ JoSFSmzh8C0ew==
+Message-ID: <sashiko-outbox-260808@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] misc: fastrpc: add multi-domain context manage ioctl
+To: "Anandu Krishnan E" <anandu.e@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210-b4-fastrpc-mdctx-v1-fixed-v1-2-6f6e56bac731@oss.qualcomm.com>
+References: <20261210-b4-fastrpc-mdctx-v1-fixed-v1-0-6f6e56bac731@oss.qualcomm.com>
+ <20261210-b4-fastrpc-mdctx-v1-fixed-v1-2-6f6e56bac731@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: mail.etsu.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: ea56187a-1eae-4645-b004-08df56a7ef85
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 10:25:38.7104 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 962441d5-5055-4349-bad3-baec43c3d741
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 1VXR0aYBIIdoXp0cfWNe0w+/1PQJa6ythgQQEGI/48nnIPQlVGwCSNVQYGYRU8Afuk9OOfB2K5SsXNUZ06owrw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0P222MB0578
+Date: Thu, 10 Dec 2026 10:27:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,40 +50,351 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> - [Medium] drm/amd/pm: smu8_get_sclk_level() returns invalid index after=
-=0A=
->   OD SCLK edits=0A=
-=0A=
-The index past the end of the table and the -1 are fixed by=0A=
-"drm/amd/pm: keep smu8 sclk level lookups within the table", which the=0A=
-series depends on and which this review ran without:=0A=
-https://lore.kernel.org/amd-gfx/20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c=
-1116@etsu.edu/=0A=
-A level above the SMU's enabled maximum can only be named when every=0A=
-enabled level is underclocked below the display minimum. vega10, which=0A=
-also sends level indices, bounds them by its table, not by the levels=0A=
-the SMU enables, so v4 does not add a clamp.=0A=
-=0A=
-> - [Low] drm/amd/pm: smu8_od_commit_sclk_table() validates hidden=0A=
->   disabled levels=0A=
-=0A=
-This is intended. smu8_get_sclk_level() walks all table entries,=0A=
-including the levels the SMU does not enable, and the power states=0A=
-refer to the levels by clock, so every level has to stay above the one=0A=
-before it. The case where OD_RANGE allows a clock that the commit then=0A=
-refuses needs a VBIOS that declares an overdrive limit at or above the=0A=
-first level the SMU does not enable. A VBIOS whose levels beyond the=0A=
-enabled ones do not increase would refuse every commit. In both cases=0A=
-the commit fails with "OD sclk levels must increase" and nothing is=0A=
-uploaded. v4 2/3 states the rule in a comment and in the commit=0A=
-message.=0A=
-https://lore.kernel.org/amd-gfx/20261210-smu8-overdrive-v4-2-24f71f1ad13a@e=
-tsu.edu/=
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] misc: fastrpc: cross-fd file pinning allows permanent reference
+  cycle leaks
+- [Medium] misc: fastrpc: owner DSP process released before mdctx
+  teardown on close
+- [Medium] misc: fastrpc: missing duplicate session check in
+  single-domain mdctx
+- [Medium] misc: fastrpc: fastrpc_create_context() accepts single-member
+  context
+- [Medium] misc: fastrpc: ABA race on copy_to_user() rollback in
+  fastrpc_mdctx_manage()
+- [Medium] misc: fastrpc: unbounded fastrpc_create_context() exhausts
+  global ID pool
+- [Medium] misc: fastrpc: unskipped RPC timeouts stall
+  fastrpc_device_release()
+- [Low] misc: fastrpc: unused forward declaration of
+  fastrpc_get_dsp_type()
+- [Low] misc: fastrpc: uninitialized trailing stack padding in
+  fastrpc_mdctx_rpc()
+--
+
+commit 49decc09664feac5c8aabbd7317bbd4c589752ed
+Author: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+
+misc: fastrpc: add multi-domain context manage ioctl
+
+This commit adds the FASTRPC_IOCTL_MDCTX_MANAGE ioctl to create and destroy
+multi-domain contexts across FastRPC sessions, tracking owned contexts on
+each open file descriptor and tearing them down on close.
+
+> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+> index b5acc37c83c27..8a44882d35b07 100644
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
+
+[ ... ]
+
+> @@ -375,6 +379,38 @@ struct fastrpc_user {
+>  	struct kref refcount;
+>  };
+> =20
+
+[ ... ]
+
+> +static u32 fastrpc_get_dsp_type(const char *domain);
+> +static int fastrpc_mdctx_destroy(struct fastrpc_mdctx *mdctx);
+
+[Severity: Low]
+Is this forward declaration of fastrpc_get_dsp_type() still needed?  Its
+only caller in the file is fastrpc_rpmsg_probe(), which appears after its
+definition.
+
+[ ... ]
+
+> @@ -1863,6 +1899,21 @@ static int fastrpc_device_release(struct inode *in=
+ode, struct file *file)
+>  	}
+>  	spin_unlock(&fl->lock);
+> =20
+> +	/* Tear down any multi-domain contexts this fd still owns. */
+> +	do {
+> +		struct fastrpc_mdctx *mdctx;
+> +
+> +		spin_lock(&fl->lock);
+> +		mdctx =3D list_first_entry_or_null(&fl->mdctxs,
+> +						 struct fastrpc_mdctx, node);
+> +		if (mdctx)
+> +			list_del(&mdctx->node);
+> +		spin_unlock(&fl->lock);
+> +		if (!mdctx)
+> +			break;
+> +		fastrpc_mdctx_destroy(mdctx);
+> +	} while (1);
+
+[Severity: Medium]
+Should this loop run before fastrpc_release_current_dsp_process(fl)?
+
+Right now, closing an fd that still owns a multi-domain context sends
+FASTRPC_RMID_INIT_RELEASE to tear down the owner's remote DSP process first,
+and only then sends FASTRPC_MDCTX_REMOVE referencing that already released
+client_id.  This inverts the teardown order used for explicit
+FASTRPC_MDCTX_REMOVE and for pinned peer members (whose fput() runs in
+fastrpc_mdctx_free() after deregistration).
+
+[ ... ]
+
+> @@ -2464,6 +2521,327 @@ static const struct file_operations fastrpc_fops =
+=3D {
+>  	.compat_ioctl =3D fastrpc_device_ioctl,
+>  };
+> =20
+> +/*
+> + * Register or deregister a multi-domain context on one DSP. The context=
+ id and
+> + * the peer info (instance, physical and client ids of every session in =
+the
+> + * context) are handed to the root PD, which registers them with the sec=
+ure
+> + * resource manager. Sent on the member's own session @fl (the caller ho=
+lds
+> + * its fd).
+> + */
+> +static int fastrpc_mdctx_rpc(struct fastrpc_user *fl, u32 req, u64 ctx,
+> +			     u32 id, u32 *instance_ids, u32 *phys_ids,
+> +			     s32 *client_ids, u32 num)
+> +{
+> +	struct fastrpc_invoke_args args[5] =3D { 0 };
+> +	struct {
+> +		u32 req;
+> +		u32 pad;
+> +		u64 ctx;
+> +		u32 id;
+> +		u32 num_domains;
+> +		u32 num_phy_ids;
+> +		u32 num_tgids;
+> +		u32 rsvd_len;
+> +	} inargs =3D { 0 };
+> +
+> +	inargs.req =3D req;
+> +	inargs.ctx =3D ctx;
+> +	inargs.id =3D id;
+> +	inargs.num_domains =3D num;
+> +	inargs.num_phy_ids =3D num;
+> +	inargs.num_tgids =3D num;
+> +
+> +	args[0].ptr =3D (u64)(uintptr_t)&inargs;
+> +	args[0].length =3D sizeof(inargs);
+
+[Severity: Low]
+Can inargs leak 4 bytes of uninitialized kernel stack padding to the DSP?
+
+The fields of inargs end at offset 36, while the 8-byte alignment of u64 ctx
+pads sizeof(inargs) to 40 bytes.  Without CONFIG_INIT_STACK_ALL_ZERO or
+-fzero-init-padding-bits=3Dall, the =3D { 0 } initializer is not guaranteed=
+ to
+zero unnamed trailing padding, which fastrpc_get_args() then copies into the
+DMA buffer.  Adding an explicit trailing u32 pad2 field or zeroing inargs
+with memset() would avoid this.
+
+[ ... ]
+
+> +static int fastrpc_mdctx_destroy(struct fastrpc_mdctx *mdctx)
+> +{
+> +	int err =3D 0, ret;
+> +	u32 i;
+> +
+> +	for (i =3D 0; i < mdctx->num_members; i++) {
+> +		ret =3D fastrpc_mdctx_rpc(fastrpc_mdctx_member_fl(mdctx, i),
+> +					FASTRPC_MDCTX_REMOVE, mdctx->ctx, i,
+> +					mdctx->instance_ids, mdctx->phys_ids,
+> +					mdctx->client_ids, mdctx->num_members);
+> +		if (ret && !err)
+> +			err =3D ret;
+> +		if (mdctx->single_domain)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can an unresponsive DSP stall fastrpc_device_release() for many minutes when
+an fd owns multiple contexts?
+
+Each fastrpc_mdctx_rpc() call uses kernel=3Dtrue and waits uninterruptibly =
+for
+10 * HZ in fastrpc_wait_for_response() while cctx->rpdev is still non-NULL.
+Because neither fastrpc_device_release() nor fastrpc_mdctx_destroy() skips a
+channel that already returned -ETIMEDOUT, closing an fd with M contexts (up
+to 1023) stalls in uninterruptible sleep for M * 10 seconds per hung DSP
+while holding session slots and delaying teardown of healthy peers.
+Tracking timed-out channels across the teardown loop in
+fastrpc_device_release() would cap the wait to one timeout per unresponsive
+DSP.
+
+[ ... ]
+
+> +static int fastrpc_create_context(struct fastrpc_user *fl,
+> +				  struct fastrpc_ioctl_mdctx_manage *manage)
+> +{
+> +	struct fastrpc_mdctx *mdctx;
+> +	s32 *fds;
+> +	u32 i, num;
+> +	int err, id, registered =3D 0;
+> +
+> +	/*
+> +	 * Each member is a distinct session; the most a context can group is
+> +	 * every domain contributing a full session table. Bound the count by
+> +	 * that to cap the array allocations below, without a magic maximum.
+> +	 */
+> +	if (!manage->num_client_fds || manage->num_client_fds > FASTRPC_MDCTX_M=
+AX_MEMBERS)
+> +		return -EINVAL;
+
+[Severity: Medium]
+Should this reject manage->num_client_fds < 2 instead of only 0?
+
+Both the UAPI comment and the comment later in fastrpc_create_context()
+state that a context groups multiple sessions and that the DSP resource
+manager distinguishes single-domain from cross-domain contexts by comparing
+the first two members.  Passing num_client_fds =3D=3D 1 sends 1-element arr=
+ays
+to the DSP, which risks misregistration or an out-of-bounds read if firmware
+indexes [0] and [1].
+
+[ ... ]
+
+> +		/*
+> +		 * Pin every member except the owning fd. Pinning the owner would
+> +		 * keep its refcount above zero, so its release -- which drains and
+> +		 * tears this context down -- could never run, leaking the context.
+> +		 * The owner stays live on its own while the context is operated on.
+> +		 */
+> +		if (mfl =3D=3D fl)
+> +			fput(file);
+> +		else
+> +			mdctx->files[i] =3D file;
+> +	}
+
+[Severity: High]
+Can two open fastrpc fds pin each other in a reference cycle and leak
+permanently until reboot?
+
+Skipping fget() when mfl =3D=3D fl only prevents a self-reference.  If a cl=
+ient
+opens fd_A and fd_B, creates a context on fd_A referencing fd_B, and creates
+a second context on fd_B referencing fd_A, then closes both fds (or is
+killed), both struct file refcounts stay at 1.  Because fastrpc_fops has no
+.flush callback and fl->mdctxs is only drained in fastrpc_device_release(),
+neither release can ever run, permanently leaking both files, contexts, IDA
+slots, and scarce hardware session slots (repeating this 7 times exhausts
+all 14 sessions on a channel and fails all later open() calls with -EBUSY).
+Representing a context as an anon_inode fd (which cannot be passed back as a
+member) would keep the reference graph acyclic.
+
+> +
+> +	/*
+> +	 * A context groups either several sessions on one domain or one session
+> +	 * on each of several distinct domains, never a mix: the DSP resource
+> +	 * manager tells the two apart by comparing the first two members, so
+> +	 * reject anything else here rather than let it misregister.
+> +	 */
+> +	mdctx->single_domain =3D true;
+> +	for (i =3D 1; i < num; i++)
+> +		if (fastrpc_mdctx_member_cctx(mdctx, i) !=3D
+> +		    fastrpc_mdctx_member_cctx(mdctx, 0))
+> +			mdctx->single_domain =3D false;
+> +	if (!mdctx->single_domain) {
+> +		u32 j;
+> +
+> +		for (i =3D 0; i < num; i++)
+> +			for (j =3D i + 1; j < num; j++)
+> +				if (fastrpc_mdctx_member_cctx(mdctx, i) =3D=3D
+> +				    fastrpc_mdctx_member_cctx(mdctx, j)) {
+> +					err =3D -EINVAL;
+> +					goto err_free;
+> +				}
+> +	}
+
+[Severity: Medium]
+Does single-domain validation allow duplicate sessions in the same context?
+
+When mdctx->single_domain is true, the pairwise uniqueness loop is skipped
+entirely.  A caller can pass the same fd (or a dup() of it) repeatedly -- up
+to FASTRPC_MDCTX_MAX_MEMBERS (70) copies on a DSP with 14 session slots --
+sending duplicate client_id entries to the DSP resource manager.  Checking
+pairwise uniqueness of fastrpc_mdctx_member_fl() when single_domain is true
+would prevent this.
+
+> +
+> +	id =3D ida_alloc_range(&fastrpc_mdctx_ida, 1, FASTRPC_MDCTX_ID_MAX - 1,
+> +			     GFP_KERNEL);
+> +	if (id < 0) {
+> +		err =3D id;
+> +		goto err_free;
+> +	}
+
+[Severity: Medium]
+Can a single client on a non-secure device node exhaust fastrpc_mdctx_ida
+for the entire system?
+
+fastrpc_mdctx_ida is a single global 1023-entry pool shared across all DSP
+domains and both non-secure and secure device nodes, with no per-fd or
+per-domain quota on fl->mdctxs.  An untrusted client with access to
+/dev/fastrpc-cdsp can allocate all 1023 IDs (without even attaching or
+creating a PD) and cause FASTRPC_MDCTX_SETUP to fail with -ENOSPC for
+privileged clients on unrelated secure domains such as
+/dev/fastrpc-adsp-secure.
+
+[ ... ]
+
+> +	spin_lock(&fl->lock);
+> +	list_add_tail(&mdctx->node, &fl->mdctxs);
+> +	spin_unlock(&fl->lock);
+
+[ ... ]
+
+> +	switch (manage.req) {
+> +	case FASTRPC_MDCTX_SETUP:
+> +		err =3D fastrpc_create_context(fl, &manage);
+> +		if (!err && copy_to_user(argp, &manage, sizeof(manage))) {
+> +			/*
+> +			 * Userspace never received the context id and so can never
+> +			 * remove it; tear it down here rather than leak it until
+> +			 * this fd is closed.
+> +			 */
+> +			fastrpc_delete_context(fl, manage.ctx);
+> +			err =3D -EFAULT;
+> +		}
+> +		break;
+
+[Severity: Medium]
+Can the copy_to_user() error path destroy a different, live context on the
+same fd?
+
+fastrpc_create_context() publishes mdctx on fl->mdctxs before copy_to_user()
+runs, and fastrpc_device_ioctl() does not serialize concurrent ioctls on the
+same fd.  Because ida_alloc_range() immediately recycles freed IDs, a
+concurrent REMOVE and SETUP can reuse manage.ctx before rollback runs:
+
+CPU0                                CPU1
+fastrpc_mdctx_manage(SETUP)
+  fastrpc_create_context()
+    id =3D ida_alloc_range(...) /* 1 */
+    list_add_tail(mdctx_A, &fl->mdctxs)
+  copy_to_user() /* fails */
+                                    fastrpc_mdctx_manage(REMOVE, 1)
+                                      fastrpc_delete_context(fl, 1)
+                                        ida_free(..., 1)
+                                    fastrpc_mdctx_manage(SETUP)
+                                      ida_alloc_range(...) /* 1 */
+                                      list_add_tail(mdctx_C, ...)
+  fastrpc_delete_context(fl, 1)  <-- destroys live mdctx_C
+
+Deferring list_add_tail(&mdctx->node, &fl->mdctxs) until after
+copy_to_user() succeeds and calling fastrpc_mdctx_destroy(mdctx) directly on
+failure avoids both premature visibility and this ABA race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-fastrpc=
+-mdctx-v1-fixed-v1-0-6f6e56bac731@oss.qualcomm.com?part=3D2
