@@ -2,98 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A3C606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148B6606A327
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Avkwnu4Q
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lLmybx9M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF33F112F16;
-	Thu, 10 Dec 2026 21:50:58 +0000 (UTC)
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D550112F16
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 21:50:48 +0000 (UTC)
-Received: by mail-dl1-f49.google.com with SMTP id
- a92af1059eb24-1b546061d58so685256c88.1
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 13:50:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796939447; cv=none;
- d=google.com; s=arc-20260327;
- b=eALPpD9iOTGuGIKYwo19AJmOJF5zrqI4B1Susa06sKdDHRMMkcKt1p+hoB7+OQ4T2R
- aOoEJvHhBYEsNoYt0dl7Tsi71pudzLuDUvtJqkxnH/g48tFDithcR9FlvEg2uaPNhN/r
- wzGyBdZ46e6gX3fPp0go3GGozJtYEK0PJvHY19fM08Mm/iiE9j/ps49RXGjwkJB9+EEN
- WzbVutWtiqeIvYV/TaBH+pdkVvkD8J+fd4KjFMTWA/An8ruPQJJCNy/4o02mtZeHNJoQ
- C+Uxjm4rUt3HyzQRhQb47vmmZFswLPHfPjnE8k6MrmA4RTGT4IwFb+jVzKXBW8JuwCOK
- sU5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
- fh=WzWavAznNjEV/OJbuG/Cu67Kacu2u7eyEQnyemMke9w=;
- b=T1/toq/YjDchyB+kBtz+aHZqH0KyFAbASv2Itt2D7yK01t5Ynqb9PSpqm6hxT3bg/s
- LJn+YwT5XKb1NswAEmHSUTjjdZ0cQAFYs2QZi9c0rv0aIU38e/+GMN2Yg2lwMQmc9XZs
- e5jfdXK2tL3rG5+MZDekVDH7XJoipCpk6k8WDwew8U87m9nc9qjfQTd/yKmCi30EDORg
- pe/aV/B7SKGcgv1rUjkDCWRSNN5tLYvKvqCSOd52/OIZqek8nblO6emvnD+/DMbh08nG
- t5iSLvZmrjAR48cNGD3gq1ESIzklmAfJHIyE1QNIkiCRuk/xX2URjwq9enrI7id5/VA0
- qV0Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796939447; x=1797544247; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
- b=Avkwnu4QHsQ9Xl2u6ZQZVTcVjogPo6mwqSBe0Df6Wwmq1g6C1FEnXJd1RhDDgLm1nh
- g2SzX3nxLqUYw1I4VwajWi2b7ULKxbPmbRL0vSFnSPw7f4J9kokx3OUOm50NWhH0qjIR
- HoI23JW5zCKnMJtu4hx5MDbZjjIh2VjvOLeIWtzY4RBP+a/dLE5hl9VIsfnntRqo22q6
- lzhqQ7nvsDcZ6hhuG4dZzv1ARj1/Wx4OPjTEQIJzVDFZcHutv+cKV1+q1e0KgEQTmwpl
- h7dZnMkICouIPSch6JgOEhRn8XFZfWcLVwh1HMCAyjG1PAxEqIErcTiO94JdBAXt6HcF
- 4kyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796939447; x=1797544247;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
- b=Wup7QucOwahjW+c5JjXyKHxLdK5x9NtjuljKe7+sgCio8o9kA/1LJ+mxFDZAqJya24
- agxpCOk7eaQ01R7SloqUmp1teZw+I6ZBIZIcINlPlg6tY9AYq7fOemZKNULBNniAGjdE
- yVrb6AGJ1sxcQAhd4wdjjrCzbYs/OvKisAZhANAnHtiLkW6JuhFBMMCC4wCjQsdq5vFH
- jlnZzFuaKU9JRzs6xbFw+ImOSEhxOMVfuGSh/ZAIcvfQctx8zwcCC//FUmjpFRo6d4D9
- RZrOvapxzb8LY8DXTQ0yMpVGlpie965+s65g8SlbrRjE8HYG3zCZHit/OSJLzxnwl6AC
- uWgg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHAVlITSMhLPGcnMND/b1fZE36aNFnpF4/3FY4dbyg0embcpTsD12vyfK/vuc79HzT3zafV7m8s6aM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFCfjR7l2ybwrHHsDCWix7uC6q98evwb3ktN3vvRnGnXDXCqRAu
- RqQUVzFhgwB+lFRgqhak1KSJHQmbllnk2FwaSbY2hghJKNuJ9vHZIA9otwyUwRQFBgXMDANUTE6
- i5HP38TE5yJNkFf3YXf2n0SMC5/0z1AE=
-X-Gm-Gg: AZFdTZfO1M9zozP3uDHFAnnd3ZwYhTpkjUOPOUtEObJsSW5E9HccmZXkkC7+1sxvKDH
- 8l5uRXXdLrrJ+KjYzVnuKESAu6z+hgFooGWMQMqfYeToi0+0mt7y4sUvr9+AKZJe6obNZMTh7aO
- P/YaHNIcH4J8KcGfuuNYoeT5z4ejd+EzjKhfgU37ZxvGfmA5b1SRd7MtUD2DmDEAKamwHq2EQP2
- FN+043vHMr74yRij9oWRl2PTZK5qJz9nDwYbkonngKR9Oq8zbzx4sMhkFo8iM3k6biMDjjXQA7Q
- Lb/Z0qoiuOzNy2pSgsbhJb0PxY6q9BXHZ6HiZmahFW7X4j06BFGIVcO92ySGsBYXpl4ar9rDVKS
- iCf6gUBAAM8Tffo704CN6JDVH5Il7M5e/xne9XGn+din/f/n9IL5cORHJA/alc+HPK3GOJg==
-X-Received: by 2002:a05:7300:4306:b0:387:7d6:a91e with SMTP id
- 5a478bee46e88-389e35a7231mr500788eec.6.1796939447124; Thu, 10 Dec 2026
- 13:50:47 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6FEAE10E035;
+	Thu, 10 Dec 2026 21:53:59 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A642C10E035
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 21:53:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796939632;
+ bh=HlDUXqTe/yO2neGByDiV5ZhpgWaEGMdjlw6BgI/zico=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=lLmybx9MFPscZObPxURtBAQfAM7Kbi6XG2uYhOI7w9ZCW3EZ6chO6CaivgvS1FW/+
+ biZNxz2qeygFv1fd4xhHCBISl/i75QK1IrJ0F1k2wlyzRdfArYfLhrTQQj99w4nXb0
+ 7lmcnUagQaji4rmdE7Yfxk4HsEW5IssFdSBzpSen3ihmfygbD60eSsXwzu+tCXUvxd
+ wJIMoTKFVt1sb3rcn6vUj9kaIFqaKgo1dh4I/Zi2cmdfZQsCHcvy/ePTLIlkWvWqwY
+ VQHz5wevm6kxJvDiUUhVsbUe/eRjasZufUMJeJ3N0F49T5seWpfDIRJHCAZvoZbcXe
+ x1u5fvaIFifGA==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 36A0317E0183;
+ Thu, 10 Dec 2026 22:53:51 +0100 (CET)
+Message-ID: <d6313f5c-5e5c-4194-9f1c-4590fa2106a1@collabora.com>
+Date: Thu, 10 Dec 2026 23:53:50 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208-etnaviv-rpm-reset-v2-1-fb986c0c611a@baylibre.com>
-In-Reply-To: <20261208-etnaviv-rpm-reset-v2-1-fb986c0c611a@baylibre.com>
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Thu, 10 Dec 2026 22:50:34 +0100
-X-Gm-Features: Aa3M54rWsYB2yLcruBED0p57vn88fhLzxneG4_SYYBKkDKIZrVmLxhL3Gz89v5k
-Message-ID: <CAH9NwWc1o+dDsrVRHi8RyYyzJ1Dap9CxFt+tMefG6wAc9CR-Tg@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/etnaviv: hold the core in reset while runtime
- suspended
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Lucas Stach <l.stach@pengutronix.de>,
- Russell King <linux+etnaviv@armlinux.org.uk>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Philipp Zabel <p.zabel@pengutronix.de>,
- Simon Lenain <simon.lenain@thalesgroup.com>, 
- LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>,
- Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
- etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Kevin Hilman <khilman@baylibre.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+ with PHY enable/disable
+To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
+ andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
+ rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
+ luca.ceresoli@bootlin.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ royalnet026@gmail.com, me@timsurber.de
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, stable@vger.kernel.org
+References: <20261207102634.179537-1-rmxpzlb@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261207102634.179537-1-rmxpzlb@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,103 +61,117 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
+On 12/7/26 12:26 PM, Frank Zhang wrote:
+> The following panic was observed during system reboot, it can also be
+> triggered by the following sequences:
+> 
+> - Disable the HDMI drm display, open and close the HDMI PCM device.
+> - Enable the HDMI drm display and start audio stream on the HDMI PCM
+>   device, then switch the HDMI drm display to disable, stop and close
+>   audio stream.
 
-> The reset is asserted at probe and released once, in etnaviv_gpu_init(),
-> and is never asserted again. Runtime suspend only stops the clocks, and the
-> power domain may then cut power to the core. On the next runtime resume,
-> the domain powers the core up again while the reset is still deasserted.
->
-> On the Amlogic A311D NPU, the power domain lifts isolation on a core that
-> is out of reset, which locks up the SoC on the first runtime resume after
-> a runtime suspend. Toggling the reset again solves the problem.
->
-> From an existing comment in the driver, the reset must be deasserted with
-> the clock running, so handle it together with the clocks. This way the
-> reset is properly handled whether or not CONFIG_PM is enabled.
->
-> Fixes: 6bde14ba5f7e ("drm/etnaviv: add optional reset support")
-> Tested-by: Kevin Hilman <khilman@baylibre.com>
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
-> This was found while running the MobileNetV1 demo with Teflon on the
-> Khadas VIM3 (Amlogic A311D).
-> ---
-> Changes in v2:
-> - Drop the _rst rename of the clock helpers and keep
->   etnaviv_gpu_reset_deassert() as suggested by Christian
-> - rebased on drm-misc-next
-> - Link to v1: https://patch.msgid.link/20261030-etnaviv-rpm-reset-v1-1-f45761846329@baylibre.com
-> ---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 15 +++++++++------
->  1 file changed, 9 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> index 2744a2b6e74e..9faf52889922 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> @@ -842,12 +842,6 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
->                 goto pm_put;
->         }
->
-> -       ret = etnaviv_gpu_reset_deassert(gpu);
-> -       if (ret) {
-> -               dev_err(gpu->dev, "GPU reset deassert failed\n");
-> -               goto fail;
-> -       }
+I don't think the first trigger case is valid anymore, at least I wasn't able to
+reproduce since fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for
+dw-hdmi-qp").  Please confirm and drop it from the list.
+
+[...]
+
+> Use `tmds_char_rate` as PHY state indicator, and use mutex lock to
+> serialize PHY state transitions with HDMI audio callbacks, ensuring
+> registers are only accessed while the PHY is enabled.
+> 
+> Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
+
+Backporting is not possible without picking the dependent commit, so maybe add
+
+Depends-on: 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
+
+Note this is not an official kernel trailer, though it has been used occasionally
+for quite some time.
+
+Probably a better alternative would be to append the info to the Cc line:
+
+Cc: stable@vger.kernel.org # 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
+
+Also drop the empty lines between the trailers.
+
+> Cc: stable@vger.kernel.org
+> 
+> Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus (RK3588)
+> Tested-by: Tim Surber <me@timsurber.de> # FriendlyElec CM3588 NAS (RK3588)
+
+Normally you should consider removing previous T-b/R-b tags when non-trivial
+changes were implied.  Also, when doing this, document it in the changelog and
+request a new round of testing/reviews.
+
+The code changes LGTM - there are still a few nitpicks below.  With all those
+addressed, you may add:
+
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+
+I was able to verify this using the 2nd reproducer, hence:
+
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com> # Radxa ROCK 5B (RK3588)
+
+[...]
+
+> @@ -82,7 +82,10 @@ struct dw_hdmi_qp {
+>  	struct regmap *regm;
+>  	int main_irq;
+>  
+> -	/* Guards curr_conn between atomic hooks and HPD notify readers */
+> +	/*
+> +	 * Guards curr_conn between atomic hooks and HPD notify readers
+> +	 * Guards tmds_char_rate between atomic enable/disable and audio callbacks
+> +	 */
+
+Please make it a single sentence, e.g.:
+
+    /*
+     * Guards curr_conn and tmds_char_rate, which are updated by the atomic
+     * hooks and read from the HPD notify and HDMI audio paths.
+     */
+
+>  	struct mutex mutex;
+>  	struct drm_connector *curr_conn;
+>  	unsigned long tmds_char_rate;
+
+[...]
+
+> @@ -578,12 +583,13 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+>  		dev_dbg(hdmi->dev, "%s mode=DVI\n", __func__);
+>  	}
+>  
+> -	drm_connector_get(connector);
+> -	scoped_guard(mutex, &hdmi->mutex)
+> -		hdmi->curr_conn = connector;
 > -
->         etnaviv_hw_identify(gpu);
->
->         if (gpu->identity.model == 0) {
-> @@ -1669,8 +1663,14 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
->         if (ret)
->                 goto disable_clk_core;
->
-> +       ret = etnaviv_gpu_reset_deassert(gpu);
-> +       if (ret)
-> +               goto disable_clk_shader;
-> +
->         return 0;
->
-> +disable_clk_shader:
-> +       clk_disable_unprepare(gpu->clk_shader);
->  disable_clk_core:
->         clk_disable_unprepare(gpu->clk_core);
->  disable_clk_bus:
-> @@ -1683,6 +1683,9 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
->
->  static int etnaviv_gpu_clk_disable(struct etnaviv_gpu *gpu)
->  {
-> +       /* The core may lose power: keep it in reset until it is clocked again */
-> +       reset_control_assert(gpu->rst);
-> +
->         clk_disable_unprepare(gpu->clk_shader);
->         clk_disable_unprepare(gpu->clk_core);
->         clk_disable_unprepare(gpu->clk_bus);
->
-> ---
-> base-commit: 1fc19b0580073a577dd996939b57365958ce7354
-> base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-> change-id: 20261023-etnaviv-rpm-reset-4259b2c517c4
->
-> Best regards,
-> --
-> Jerome
->
+>  	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+>  
+> +	drm_connector_get(connector);
+> +	scoped_guard(mutex, &hdmi->mutex) {
+> +		hdmi->curr_conn = connector;
+> +		hdmi->tmds_char_rate = (op_mode ? 0 : conn_state->hdmi.tmds_char_rate);
 
-Pushed to drm-misc-fixes.
+hdmi->tmds_char_rate is expected to be 0 here, so this would make it a bit more
+readable:
 
--- 
-greets
---
-Christian Gmeiner, MSc
+    if (!op_mode)
+        hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
 
-https://christian-gmeiner.info/privacypolicy
+> +	}
+
+Insert a new line here.
+
+>  	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
+>  	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
+
+Cristian
