@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F740606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DCD606A327
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow9kNU8T
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guVxJg8f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C206C10E1C1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C629B10EDB1;
 	Thu, 10 Dec 2026 19:26:59 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 03B2F10E039
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 01D7110E1C1
  for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4998761269;
- Thu, 10 Dec 2026 19:26:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D644E1F0092B;
- Thu, 10 Dec 2026 19:26:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 784BB60627;
+ Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1275C1F00936;
+ Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796930809;
- bh=rfUBCm3du3IylW66LfYvcgG3RIMPIV+1DpxKIaUbbII=;
+ s=k20260515; t=1796930810;
+ bh=vYo5+NOYptCe4o4cqL17rNjrchutcAU3z0RjltU403Q=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ow9kNU8TZuKjKBF+c+wYoAdW03/Y/lZqxeyHloYq8Y7f5T1MgK/xMgApV1kzesz0k
- 7YAzWLGhtI1o5NIITguQAP2/8zz3+Q1qumuHpdNLyClaeMXS9va3nQ4nmfUOGyJFUb
- oBGLboK+h0tcQqtQ7GEXvKdrGWnw0wkq3D1B6qBeXwv0fL1QD1IJEfic8t6rCFg25y
- wh7b4upd7y9vDXmPfSU7jNxrIeRFsJNX7wS+Q+ibvsK8sdLDsuaUraEO2CAZn13/AU
- XdGKLYr0tZ30ZWgLq0vcfQnqKkvf9nAPCT9LiucpVqjz4tx08GGil17UcDM2WdTFvF
- EA6hF5AbtHa9w==
-Message-ID: <sashiko-outbox-261919@kernel.org>
+ b=guVxJg8flNel5mgozmW26Bx2RWu0lzeVtKty61V+KhdtQlZEklBZwmYcw/2HtzEsG
+ sKCSlKOU9mOaM++/ILEuAh/tVxmK1nIM64+vyOqrXFzF40D6fyQk2060CPyXGdqx8C
+ wjAOeWcd5XZKuAmj9FsksuC9WdZ18oMRw2cj0qrmPH2QRw/oi9gRTaPleSsCXkYAzt
+ D3Z6CSjxblFzaxMuv4EUP6SQLqGzPB3SiwcojVSLzCautC1muLb0Kdg1jMQThz5kQJ
+ 2ePScFj0WSW+T2GXgcLIqchzWcZNwAu8TbSxYp2M4gE+hSbGxbEdYNaA8v0hyPlJmJ
+ 5rKTzDh/g+rDw==
+Message-ID: <sashiko-outbox-261921@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/9] remoteproc: qcom_wcnss: migrate to
+Subject: Re: [PATCH v4 4/9] media: iris: migrate firmware loading to
  qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
 To: "Mukesh Ojha" <mukesh.ojha@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261209192451.2978605-3-mukesh.ojha@oss.qualcomm.com>
+In-Reply-To: <20261209192451.2978605-5-mukesh.ojha@oss.qualcomm.com>
 References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
- <20261209192451.2978605-3-mukesh.ojha@oss.qualcomm.com>
+ <20261209192451.2978605-5-mukesh.ojha@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:26:48 +0000
+Date: Thu, 10 Dec 2026 19:26:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,53 +62,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] remoteproc: qcom_wcnss: DMA metadata leak on init_image
-  res.result[0] error
-- [Medium] remoteproc: qcom_wcnss: permanent ioremap_wc() duplicates map
-  in wcnss_load()
+- [Medium] media: iris: DMA metadata leak via qcom_mdt_pas_load() on TZ
+  init error
+- [Low] media: iris: stale qcom_mdt_load() comments in
+  iris_detect_firmware()
 --
 
-commit 498fdc8516c4dfdf75575ae2f3d0013e92dfb129
+commit b026380e4614e1b4f83782e22301d9ae4d298649
 Author: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-remoteproc: qcom_wcnss: migrate to qcom_mdt_pas_load() and qcom_pas_prepare=
-_and_auth_reset()
+media: iris: migrate firmware loading to qcom_mdt_pas_load() and qcom_pas_p=
+repare_and_auth_reset()
 
-This commit allocates a qcom_pas_context in wcnss_probe() and switches
-wcnss_load() to qcom_mdt_pas_load() and wcnss_start() to
-qcom_pas_prepare_and_auth_reset(), while keeping the existing
-devm_ioremap_wc() mapping for wcnss_da_to_va().
+This commit embeds a struct qcom_pas_context in struct iris_core and
+migrates iris firmware loading and authentication from qcom_mdt_load()
+and qcom_pas_auth_and_reset() to qcom_mdt_pas_load() and
+qcom_pas_prepare_and_auth_reset().
 
-> diff --git a/drivers/remoteproc/qcom_wcnss.c b/drivers/remoteproc/qcom_wc=
-nss.c
-> index 02f38fe29f20f..840fa67a6928b 100644
-> --- a/drivers/remoteproc/qcom_wcnss.c
-> +++ b/drivers/remoteproc/qcom_wcnss.c
-
-[ ... ]
-
-> @@ -157,9 +158,7 @@ static int wcnss_load(struct rproc *rproc, const stru=
-ct firmware *fw)
->  	struct qcom_wcnss *wcnss =3D rproc->priv;
->  	int ret;
+> diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/m=
+edia/platform/qcom/iris/iris_firmware.c
+> index 16e19c65c7ba0..b0f07a9e5a054 100644
+> --- a/drivers/media/platform/qcom/iris/iris_firmware.c
+> +++ b/drivers/media/platform/qcom/iris/iris_firmware.c
+> @@ -200,6 +200,9 @@ static int iris_load_fw_to_memory(struct iris_core *c=
+ore)
+>  		goto err_release_fw;
+>  	}
 > =20
-> -	ret =3D qcom_mdt_load(wcnss->dev, fw, rproc->firmware, WCNSS_PAS_ID,
-> -			    (__force void *)wcnss->mem_region, wcnss->mem_phys,
-> -			    wcnss->mem_size, &wcnss->mem_reloc);
-> +	ret =3D qcom_mdt_pas_load(wcnss->pas_ctx, fw, rproc->firmware, &wcnss->=
-mem_reloc);
->  	if (ret)
->  		return ret;
+> +	qcom_pas_context_init(&core->pas_ctx, dev, IRIS_PAS_ID, mem_phys,
+> +			      res_size);
+> +
+>  	mem_virt =3D memremap(mem_phys, res_size, MEMREMAP_WC);
+>  	if (!mem_virt) {
+>  		ret =3D -ENOMEM;
+> @@ -208,9 +211,7 @@ static int iris_load_fw_to_memory(struct iris_core *c=
+ore)
+> =20
+>  	memset(mem_virt, 0, res_size);
+> =20
+> -	ret =3D qcom_mdt_load(dev, firmware, fw_name,
+> -			    IRIS_PAS_ID, mem_virt, mem_phys, res_size, NULL);
+> -
+> +	ret =3D qcom_mdt_pas_load(&core->pas_ctx, firmware, fw_name, NULL);
 
 [Severity: Medium]
-Can this leak the coherent DMA metadata buffer when TrustZone rejects the
-firmware metadata?
+Can this leak the coherent DMA metadata buffer when TrustZone rejects
+metadata initialization?
 
-Previously qcom_mdt_load() passed a NULL PAS context, so
-qcom_scm_pas_init_image() always freed mdata_buf.  With a non-NULL pas_ctx,
-when the SMC transport succeeds (ret =3D=3D 0) but TrustZone returns a non-=
-zero
-status in res.result[0], mdata_buf is saved in ctx->ptr instead of freed:
+Before this change, qcom_mdt_load() passed a NULL context, so
+qcom_scm_pas_init_image() always freed mdata_buf.  With a non-NULL
+core->pas_ctx, if the SMC call returns 0 and res.result[0] is non-zero,
+mdata_buf is saved in ctx->ptr instead of being freed:
 
 drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
     ...
@@ -124,32 +128,32 @@ drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
 	return ret ? : res.result[0];
 }
 
-qcom_pas_init_image() only calls qcom_pas_metadata_release(ctx) when !ret,
-so the error path leaks the coherent buffer and a later wcnss_load()
-overwrites ctx->ptr.  Freeing mdata_buf in qcom_scm_pas_init_image() when
-ret || res.result[0] || !ctx would avoid the leak.
+qcom_pas_init_image() only calls qcom_pas_metadata_release(ctx) when
+!ret, so a non-zero res.result[0] leaves ctx->ptr unreleased
+(qcom_scm_pas_prep_and_init_image() has the same bug on the tzmem
+path).
 
-[Severity: Medium]
-Does keeping the permanent devm_ioremap_wc() mapping in
-wcnss_alloc_memory_region() double the vmalloc footprint during
-wcnss_load()?
+iris_load_fw_to_memory() returns without releasing core->pas_ctx, and
+the next load attempt from iris_open() -> iris_core_init() zeroes
+core->pas_ctx in qcom_pas_context_init(), permanently leaking the DMA
+buffer.
 
-qcom_mdt_pas_load() calls qcom_pas_ctx_map() -> ioremap_wc() while
-wcnss->mem_region is still mapped.  On 32-bit ARM, each ioremap_wc()
-allocates a fresh vmalloc area, doubling peak usage to 20 MB on MSM8974
-and risking -ENOMEM under vmalloc pressure during boot or recovery.
+Folding res.result[0] into ret before deciding whether to free mdata_buf
+in qcom_scm_pas_init_image() and qcom_scm_pas_prep_and_init_image()
+would avoid the leak.
 
-Keeping wcnss->mem_region mapped across qcom_pas_prepare_and_auth_reset()
-also leaves the carveout in HLOS Stage-1 page tables during execution,
-defeating the transient-mapping XPU mitigation from commit 0b0379fcf9ce
-("remoteproc: qcom: pas: Map/unmap subsystem region before
-auth_and_reset").
+>  	if (!ret)
+>  		iris_detect_firmware(core, fw_name, mem_virt, res_size, desc);
 
-Since wcnss_da_to_va() is only used during rproc_coredump(), dropping the
-permanent mapping and mapping transiently in a .coredump callback, as
-qcom_pas_coredump() does in drivers/remoteproc/qcom_q6v5_pas.c, would avoid
-both issues.
+[Severity: Low]
+As reported by Konrad Dybcio on v1 [1], the comment block above
+iris_detect_firmware() still refers to qcom_mdt_load() in two places
+even though this patch replaces the only call in iris_firmware.c with
+qcom_mdt_pas_load().
+
+[1] https://lore.kernel.org/r/ce3f58f7-f500-49f8-89cd-611d8e1ac6ac@oss.qual=
+comm.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209192451.2978=
-605-1-mukesh.ojha@oss.qualcomm.com?part=3D2
+605-1-mukesh.ojha@oss.qualcomm.com?part=3D4
