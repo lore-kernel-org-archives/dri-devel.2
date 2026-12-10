@@ -2,100 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04255606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 04:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F89606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 04:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QU3Z+3u8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aUY1L29
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67B8E10E89B;
-	Thu, 10 Dec 2026 04:27:04 +0000 (UTC)
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com
- [209.85.167.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D76A010EC68
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 04:26:58 +0000 (UTC)
-Received: by mail-lf1-f52.google.com with SMTP id
- 2adb3069b0e04-5be53e5fce1so193290e87.1
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 20:26:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796876817; cv=none;
- d=google.com; s=arc-20260327;
- b=JOCfiSHEzplCVaZv6f9qMgCmHkTy/LUS02Pkar5wWCMpkwiSskUtmxYmNhbLYMwarJ
- 4WKbdDwXmpqkoZGkGLONnjWHMh/La+3adCZlNhxlM0y6PDHj8ShF84dCWUIzW4403y1E
- Xm9DCj+/7CPp09P+e3p3n1wn2bVt7yerl3+zgELv3BOe2urHXxjdzNbVxe+mpOdtNtMq
- 29bwMmRp9bA/c5u7cZEsisaTpSlIPV2umzcLsCOT6xNgG+kyLt2Rm8RtTpC5FyP3sfO4
- 5R1lNeOjM54NiQWycoCr9uZmXXTRDW+ZPOdrNLCDJ8GRaPtE+yn2Xk8hoMb9QXOPjFam
- IBpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=0HIyqBNupSELjYdql1A6duBWH7eKie+Cel1GHHnXX2Y=;
- fh=yre6up4Mn47W6/1V3dGS9vyfNjBTAKjdFFI1Rp869xw=;
- b=LMXRixQ3QIPOkC7IWsmP56Qr7OsPsN3C9cazRVncU7llBUVinUiV0pTxj0E9uidyHG
- Bd3Jo6tRcmgUB0H88EKvhZSUjIqa0iRddICdtLjFvvaF/hPOi7OgOOyAgIB5G6gXRmTL
- onlFfyTgOZdhR1Al+4Bl5bhIvFWNrVfiBp8G/3f93fGsSCrwLGXA4abCBuoFF722wOfw
- 69qaqKZpzut70g/j0+h7J/tIeMF/AKMX4eOU9iL5/wVkr7nvZW2S3obZFGDFWo1kuCAB
- jTX7eqCg1v+WGYpf1LJboX8fzBR+6baZP0URIVoy9VqiNG2GXyoqCDr/5tcEW+BEYuiJ
- RoXA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C69F10E214;
+	Thu, 10 Dec 2026 04:27:21 +0000 (UTC)
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
+ [74.125.82.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D62C510EC68
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 04:27:15 +0000 (UTC)
+Received: by mail-dy1-f181.google.com with SMTP id
+ 5a478bee46e88-38747f42472so2731178eec.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 20:27:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796876817; x=1797481617; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=0HIyqBNupSELjYdql1A6duBWH7eKie+Cel1GHHnXX2Y=;
- b=QU3Z+3u8R58/4pYoE4Cst38ydB7wlfb3LGwnWus1nWEtfOf9L88h9pJepPD7t2j9IR
- bLXOxtg/FUV03ooxS02X1kdSE15QrTP21soYGtlsTtwbs6sPawChpttbz1DZR+lyoT1Q
- 3wUR7dqBbhhBcoAUpv06S0E/RBEeecc57jY1zrPxQ+BPi9CHKBWHfnLFi/kkalnIVySR
- NTO9iZPIvRAi3Yeg7ShTtXqNEt/v0LqXTnW0sqQF5moTCC38umrQYskXNukxSL3SB6AJ
- GXBlUZrJP1Qq1LCrP84z9W9vp5l3QnIsKDHiNHqOqXRcwEQNuQLSor6VOActWp/QnrVW
- ZHVw==
+ d=gmail.com; s=20260707; t=1796876835; x=1797481635; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Psd04mNn5bTkIKMvsOWBeZV5/WqhG2rHcx1jy6NyBh4=;
+ b=0aUY1L29L9AS/Cb4IFy6XW1704V9inOIpCi01fVdfmQrcoxHaIDj2ovs39csvoZz/Z
+ nFZUGUCb0tnyoXVrcL6aaHFCg5O9GOGkFW8zennB+phtXOgeyu7XSKwnUYv8IOj8lz5F
+ bLj27MJihLMqcat+nCtJeaEySLM92sbXvYYVSCkPv6VaIH7wt3VnWgTFRgMlz0roTy9L
+ fOxu+7uAF0MaAb9cqS37n3+vTXCzFpvYuF9I22O6F5vRnvl5t/wMFhNU+6wiEdWKt0sw
+ mDQyBJzoyopWWyczV8dqXdDnOl5yBOs9Ua/vEpBJtU49zcUTYVV3WCA9MKFHW9TtThCE
+ ++9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796876817; x=1797481617;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=0HIyqBNupSELjYdql1A6duBWH7eKie+Cel1GHHnXX2Y=;
- b=myCViJG//Fe7KCKU1ArusRnTOp+n/Kc/hB4CUyAxjLCNh0/eAoCKgzXERSytijTp8p
- aKHZv0peuXqBopaBkpu9iHctpVihsFr/MjONIIWrjTekvFOJAERwG1LIa4w3V/WNrVpC
- qhhPjfleNF8lOXeDurntkP/vhJnCPJ2x/1405z/WfU1eG1Wk+LxJmoMWIUSX2QvZO11j
- FubND3OCKU9wPWUC/5XoADPYX3DMSSKSJeHUsnjNEMczYvAEvBPcAhm3TbhdQa0jibnd
- odvqtu/y57eADahbbqcS91JQ3SAUO6g/dhPi8I1cRiiYxflFSlL8+P3A6N4DgQz43KnZ
- 9taQ==
+ d=1e100.net; s=20260707; t=1796876835; x=1797481635;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Psd04mNn5bTkIKMvsOWBeZV5/WqhG2rHcx1jy6NyBh4=;
+ b=DFhMpfacMG8FSmQB2kQpL+RqTQ5pt+UFfsWmIdLBFVYF3MJFPs0JQhuwsapqILVC95
+ QyJvdeoM2BT9BTLW1mrmb/VpP9SPtUhd/DCEzMe+qHoHgfBKBzYHtCOYKXQ6Q6EP03Px
+ hoaBKIOQ9ffxcaQfdDW97i1DZZSjkKegGK74H4Aremq1EmjLBMJxHa6Z6cBvMmE5j5JL
+ UkJF4TzE0T5XUY+8tfK5hEO+Oev14963UVNfeI0IqhXNsDEkaUCugLDU5cLg6qKGBMxm
+ Stp7DCpj5yKQCKF7Bf83yj59+YFt5+WA1t6W+N9cI7d28loCQXG4ZNxWPeB8F5kTgFt8
+ JIBA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHmKuu6K9MfMc44lDffOUGc6qxBf4pZNy6o2muKfNArYkCDuQsNKLFI4cjrZMbb5sQ5jXg6YZRR3VY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFnUqAUEv3DCPWTUsAvnEKuMJU5tD/40BoIgTm1kQchgdnjVJtB
- cAJ6dEB/mKKKO+G3fy4L5oTqthLhtFdAbacxqmX6z27Uq0haHNKqXrlFF73vyMe+lLOKDUlzvXp
- xLORy+hW273MSQgCcC5Epq1Z9ExrPhSY=
-X-Gm-Gg: AZFdTZchfMISPCKGrdBToxYTCtH9sBSqGo48OJTh/uYvSZhZf9wusyf6i6jQwSop+UP
- 35pBeYoVQjZGeDYHipPHA3ZRyctUFbsUpbKD0ehduu8ND650FnpS5n/ydMlOOnyQ6d0UEXDfzu7
- mCHjwY6tdJj6FE4bgV5P7pSbV5DKWZUJFGm3x0Uuz8o8ovogB1+kLNb5ZTNMSh0+QAFFMLdsr+r
- /3Hna+6F633EWxDhBakBeJFztEY0ahUdSXnsFcpQ+WpP27PzneNvGIeU1x0K+VlrVymksRhG5jZ
- MhTehr+kBKL7tujvcoViRERn5ovNKkYaZK5Qe5Vmv4CWX7VGLpS0ZjCCJV7XK1YGu8WPqbiX8YD
- GbNjK+y/A9Koy6heJZ3AAumib98e8uMgmSFcO/k9m1qfbPtDe4hjlfNbKHGzrfqXQDUTgZT7HJb
- 5NmBGmX7jkaweOw25kXjck/10=
-X-Received: by 2002:a05:6512:3b26:b0:5c1:4fda:9a09 with SMTP id
- 2adb3069b0e04-5c3b4c22fffmr1175133e87.63.1796876816603; Wed, 09 Dec 2026
- 20:26:56 -0800 (PST)
+ AL+hErEGqdHdM9Wi2n8tI6PAA1pierc/IbYIfXglXKOZPG6f3ZvkssUEeK0mXeu+kCuAjpBKkTiJY1CpxJA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEq9U8PHaT9xoay8tshYVWVSfCzkOlZHWKAqo8B8HQwofXx0taj
+ QOs4YDIYZ/i1N7oA5YUgoBtpwjXRw+HjKi9J5tWZ+F1wpIHP5AVohGQ9
+X-Gm-Gg: AZFdTZeEog4aKUXCKttV4kru0Q+xzVwUVZlO3jd+I0dosmqRG7KUVONJ3ZLH+vxY+aY
+ ChHZuK0nLSv0tgeslGa5YOKWhgZD+9oRhm+zwLXd6fz0Fd0E2PtAkFFDZz8lv8uTFPjDJR+xRko
+ 8L+SIMDZnaOA8TtTbJxKaIMhgV4GGjG2yViYU/jL5DkPrBDFR/3LnvWacTdc5OwDJwPsCKBwn4V
+ ekeXiuL2Q7ICje6uKZTRBY5TnIqEhxtH4YghKmi4HlkXHfnbL3LlbF7WBbpRAwqtNAFIDipOJWq
+ EZn1okpjCMG0VSVgn2i8c5HCkD+4y4fYbEpojMysaHOc5xmWt3odluyaqoGehbzVtamTJpmMz8Y
+ mGPOwssba8WMFweV59/DCIWh2Pyl/1OnyyazCIqwnqjfUZ99ekoLLtPBR2Sv/RogzbCOuqbczig
+ Bn+8wLTm2adZs6UynQoLOs2wTg2Ab2qoffVNlG0p4ntycB/jmOKSrLVgJBGKSqCt86CvIMyBK0d
+ KGOG0yNFBIlmYxtXqjYxbKd4WUftMoPBzMha2S4IYlqV2t5khHa/Po6q+etIpC4uplOVs0/7Q1J
+ PVHADBwwwumU6S2db6x8LO/oOIx+5BqM5Ua823k2J8I9QlKBLqh9RGLAHWjeZOYa44A5wuya3tq
+ HtSXseBhVXqHaAUivRu+bpOUBiebwwWNb2M+Y0nvMkj8OcK4e4rzKHrnt6uXTnOVgXQZw+HSLS0
+ gC6g==
+X-Received: by 2002:a05:7301:5091:b0:386:a93c:a637 with SMTP id
+ 5a478bee46e88-389bc39d46amr5031619eec.34.1796876834815; 
+ Wed, 09 Dec 2026 20:27:14 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e35])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389be5382fcsm13015162eec.0.2026.12.09.20.27.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 20:27:14 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ Jiang Liu <gerry@linux.alibaba.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH v2 0/2] drm/amdgpu: fix the S3 suspend abort reset on soc15
+ dGPUs
+Date: Wed,  9 Dec 2026 20:27:07 -0800
+Message-ID: <20261210042709.270006-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209-ch13726a-drop-120-v1-0-955aa0fdfef5@gmail.com>
- <20261209-ch13726a-drop-120-v1-2-955aa0fdfef5@gmail.com>
-In-Reply-To: <20261209-ch13726a-drop-120-v1-2-955aa0fdfef5@gmail.com>
-From: Aaron Kling <webgeek1234@gmail.com>
-Date: Wed, 9 Dec 2026 22:26:44 -0600
-X-Gm-Features: Aa3M54oJbxO9JuuwvxR3QmB8_1Y_FWZHATTEuMH5XrBYqMKKMKyFRtbSrIWLubQ
-Message-ID: <CALHNRZ8eMfyyyen1bt4SVeYN5kOwo3+754VvOSEVpBgsLLwcpw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] drm/panel: chipwealth-ch13726a: Switch to command mode
-To: webgeek1234@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,61 +89,74 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 6:28=E2=80=AFPM Aaron Kling via B4 Relay
-<devnull+webgeek1234.gmail.com@kernel.org> wrote:
->
-> From: Aaron Kling <webgeek1234@gmail.com>
->
-> Video mode was used to support the 120 hz mode. Since that doesn't work
-> properly and has been dropped, switch to command mode which works as
-> expected on the 60 hz mode. Also enable gram in the init sequence, which
-> is necessary for cmd mode.
->
-> Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-> ---
->  drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c | 5 ++---
->  1 file changed, 2 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c b/drivers/=
-gpu/drm/panel/panel-chipwealth-ch13726a.c
-> index 3d13f257c4456..4adda1904bda1 100644
-> --- a/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c
-> +++ b/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c
-> @@ -65,7 +65,7 @@ static int ch13726a_on(struct ch13726a_panel *ctx)
->         ctx->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
->
->         mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xf0, 0x50);
-> -       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xb9, 0x00);
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xb9, 0x11);
->
->         mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
->
-> @@ -268,8 +268,7 @@ static int ch13726a_probe(struct mipi_dsi_device *dsi=
-)
->
->         dsi->lanes =3D 4;
->         dsi->format =3D MIPI_DSI_FMT_RGB888;
-> -       dsi->mode_flags =3D MIPI_DSI_MODE_VIDEO |
-> -                         MIPI_DSI_CLOCK_NON_CONTINUOUS;
-> +       dsi->mode_flags =3D MIPI_DSI_CLOCK_NON_CONTINUOUS;
->
->         ctx->panel.prepare_prev_first =3D true;
->
->
-> --
-> 2.56.0
+Since the S3 suspend abort reset was enabled for dGPUs, an aborted
+suspend or a pm_test suspend leaves a Radeon VII (Vega 20) with a white
+screen on every output and dead HDMI/DP audio. The reset undoes the
+vbios init, which nothing redoes, and it clears the config space of the
+HD audio function after the PCI core restored it.
 
-Sashiko is suggesting that this change should also call
-mipi_dsi_dcs_set_tear_on_multi. However, I do not see the downstream
-init sequence sending 0x35, and downstream does use cmd mode. I will
-look into this and see if the finding is correct.
+Tested on a Radeon VII with 7.3.8 and
 
-Aaron
+  echo devices > /sys/power/pm_test; echo mem > /sys/power/state
+
+Without the series the display is garbage and the audio controller
+reads all ones; with v1 both work and the compositor keeps running.
+v2 narrows both fixes to full resets and is build-tested only, on
+next-20261208.
+
+Two problems on this path remain open; I could not find their cause:
+
+- After an abort before the noirq phase (pm_test=devices), UVD
+  interrupts no longer reach the IH. Every UVD fence completes only
+  through the fallback timer: the resume takes 4 s longer and VA-API
+  H.264 decode of 30 frames takes 9.8 s instead of 0.13 s, until a
+  reboot. UVD0 shows INT_OVERRUN in UVD_MASTINT_EN, and an amdgpu_iv
+  trace has no entries from client 16. An abort after the noirq
+  phase (pm_test=platform), whose noirq ASIC reset comes first,
+  leaves UVD working. This happens with or without this series.
+
+- After a pm_test=platform cycle, whose resume-time reset fails with
+  "psp is not working correctly before mode1 reset!", the next
+  pm_test=devices abort fails its MODE1 reset with -ETIME and the GPU
+  does not resume.
+
+soc21_common_resume() and soc24_common_resume() also reset the ASIC on
+an aborted suspend without posting the card again, so they may have the
+same problem. I have no hardware to check them.
+
+The analysis, patches and messages were written with Claude Code
+(Claude Opus 5.5); I reproduced and tested the fixes on hardware.
+
+Changes in v2:
+- patch 1: post only after a MODE1, BACO or PCI reset, and never on an
+  SR-IOV VF. A MODE2 reset keeps the post and original Raven skips the
+  reset, so posting there is wrong (review).
+- patch 2: save the live state of the audio function before the reset
+  instead of restoring the PCI core's saved state, which may be the
+  one from enumeration after an abort before the noirq phase. Only
+  touch function 1 when it is the HD audio function of a display
+  function 0, only on a full reset, and skip it when runtime
+  suspended (review).
+- Link to v1: https://lore.kernel.org/dri-devel/20261209040158.12894-1-rosenp@gmail.com/
+
+Rosen Penev (2):
+  drm/amdgpu: post the card after the S3 suspend abort reset on soc15
+  drm/amdgpu: restore the HD audio function after the S3 suspend abort
+    reset
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  2 +-
+ drivers/gpu/drm/amd/amdgpu/soc15.c         | 83 +++++++++++++++++++++-
+ 3 files changed, 84 insertions(+), 2 deletions(-)
+
+-- 
+2.56.1
+
