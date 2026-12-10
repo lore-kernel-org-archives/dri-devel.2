@@ -2,44 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C58B606A681
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 18:18:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F5A606A32F
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 18:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaHmGT7q
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BJSs0RUE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E643010ED8D;
-	Thu, 10 Dec 2026 18:18:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D4793112D93
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:18:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 74FB944849
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:18:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4553B1F00936;
- Thu, 10 Dec 2026 18:18:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796926724;
- bh=SW/DOfnJbSxidlU+hJipnEh+QoS/wvy0SAspBmjN/e0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LaHmGT7qs8ww2gqX4L/CEz9QY+TDSxMrmC+/lukQvhuclDmKPFT/q8zHPE/GJI5NG
- kVWNKrlzoDXkRu0lpRZQOzG0ir56vKpEBZhUyPzvXl5Ak4Wa84Z3/2lJMe/dLiir9v
- QOkc+CSmQeES+4XN1M5vx1uBUeDFD+kp/xj5MLyY9P4InIFvtP5bheA1LKOlH5bdWY
- lIn+avcnxNbtH2KzeEi89KK3Hxl2wK0FIeApWq6XKPojj5EqKmrhtH3aCdhQn3wsC4
- 7chgSz2d8RcgwNEmW9ZwTwMzmFyxTeCSrXijyph81MkElJ6VDfEIXWoBa04+WRGSqr
- Ge2gk658tOrWw==
-Message-ID: <sashiko-outbox-261825@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 12/16] drm/msm/a6xx: Add IFPC tables for Adreno 640/680
-To: "Konrad Dybcio" <konradybcio@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-topic-a6xx_ifpc-v2-12-84b7f1c14eef@oss.qualcomm.com>
-References: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
- <20261210-topic-a6xx_ifpc-v2-12-84b7f1c14eef@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3673B112D94;
+	Thu, 10 Dec 2026 18:18:56 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4697D10E64F;
+ Thu, 10 Dec 2026 18:18:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796926729; x=1828462729;
+ h=date:from:to:cc:subject:message-id:mime-version;
+ bh=hJdJ58G25rl8cezr1ryOiz2yCAHqZmfuhHY7RnfDN5Q=;
+ b=BJSs0RUEqb3IDY9dj0/GtidozlsLuKnMqQNQzUH12qtzaieGibqVz21m
+ IajirJ7rQ756k1HZ1bxWMn2tvl2goGB/yOsTEJKE1398WA0gLRGDhslID
+ jAms094c8LDYPHegrcMaYIqikVwb7PM3X7bWWZBoGyTuMndYBf6fuZZqw
+ TJV7OFXZOCfDFuoQY+RLqZxq924D7QqEr56IoCvv854TC44EMJ1mTT8cx
+ z8qpTI0W1eq97gAakV4/0Gpj7YpcD/gESg79FnXvyoTQurDMDbgRFY+Gt
+ t2bGfJtbgEI8xzihbAIt2ddgNL09WY5Sy9kAiaA6KdFGaDSZsFKUasxed g==;
+X-CSE-ConnectionGUID: vPKUAXNFQ/Oez6AbXCimrg==
+X-CSE-MsgGUID: YHaDrvyNRLKlMc3RcmBj1A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5813590"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5813590"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 10:18:48 -0800
+X-CSE-ConnectionGUID: MM8O0/nfTOiCO9JTskXpQg==
+X-CSE-MsgGUID: QZVofVRZSBm8VfgypRjjQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="17296626"
+Received: from ncintean-mobl1.ger.corp.intel.com (HELO fedora)
+ ([10.245.245.225])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 10:18:45 -0800
+Date: Thu, 10 Dec 2026 19:18:34 +0100
+From: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-xe-next-fixes
+Message-ID: <axrs-vFKvNkJ8wDo@fedora>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:18:42 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,154 +70,77 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/msm/a6xx: a640_pwrup_reglist_regs omits
-  REG_A6XX_RBBM_NC_MODE_CNTL
-- [Medium] drm/msm/a6xx: lockless pwrup_reglist race in
-  a6xx_perfcntr_configure()
-- [Low] drm/msm/a6xx: data race on ifpc_counter_last and ifpc_count
---
+Hi Dave, Simona
 
-commit 9f0269fc41cd51da6fbd20e0ad8ccb161000d529
-Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The first drm-xe-next-fixes towards 7.5.
 
-drm/msm/a6xx: Add IFPC tables for Adreno 640/680
+This is mostly new hardware enabling discussed on IRC plus the retired VRAM patch that
+was needing the drm-misc-next backport.
+(BTW The "Retired" naming was used by the corresponding drm_ras patches
+ when they were merged. This being a follow-up.)
 
-This commit adds the a640_pwrup_reglist register table and enables
-ADRENO_QUIRK_IFPC along with the IFPC and power-up register lists for
-Adreno 640 and Adreno 680 in a6xx_catalog.c.
+We're lifting the CRI force_probe. There will be a -fixes series coming up
+to address its media address bit limitation. Still under review.
 
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/=
-msm/adreno/a6xx_catalog.c
-> index 4f28ecafd6e34..e3e4f17efeede 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> @@ -816,6 +816,43 @@ static const u32 a630_pwrup_reglist_regs[] =3D {
-> =20
->  DECLARE_ADRENO_REGLIST_LIST(a630_pwrup_reglist);
-> =20
-> +static const u32 a640_pwrup_reglist_regs[] =3D {
+Thanks,
+Thomas
 
-[ ... ]
+drm-xe-next-fixes-2026-12-10:
+Core Changes:
+- drm/xe/nvlp: add new PCI ID (Matt Atwood)
 
-> +	REG_A6XX_UCHE_MODE_CNTL,
-> +	REG_A6XX_RB_NC_MODE_CNTL,
-> +	REG_A6XX_TPL1_NC_MODE_CNTL,
-> +	REG_A6XX_SP_NC_MODE_CNTL,
-> +	REG_A6XX_PC_DBG_ECO_CNTL,
-> +	REG_A6XX_RB_CONTEXT_SWITCH_GMEM_SAVE_RESTORE_ENABLE,
-> +	REG_A6XX_UCHE_GBIF_GX_CONFIG,
-> +	REG_A6XX_UCHE_CLIENT_PF,
-> +	REG_A6XX_RBBM_GBIF_CLIENT_QOS_CNTL,
-> +	REG_A6XX_RBBM_PERFCTR_CNTL,
-> +};
-> +
-> +DECLARE_ADRENO_REGLIST_LIST(a640_pwrup_reglist);
+Driver Changes:
+- drm/xe/cri: Drop force_probe requirement (Daniel Charles)
+- drm/xe: Expose retired VRAM pages via drm-ras (Aravind Iddamsetty)
+- drm/xe: Remove the 256G VRAM limit in the identity map (Matthew Brost)
+The following changes since commit 32a9c50fa39e6c60860c101cbf3c09a1db12b138:
 
-[Severity: Medium]
-Should a640_pwrup_reglist_regs also include REG_A6XX_RBBM_NC_MODE_CNTL?
+  Merge tag 'drm-misc-next-2026-12-04' of https://gitlab.freedesktop.org/drm/misc/kernel into drm-next (2026-12-07 14:15:17 +1000)
 
-On Adreno 680 (SC8180X, UBWC 3.1), a6xx_set_ubwc_config() programs
-REG_A6XX_RBBM_NC_MODE_CNTL to the non-default value 1 alongside the other
-four UBWC registers already listed here.  In a6xx.xml, RBBM_NC_MODE_CNTL
-(0x0534) sits in the same 0x05xx RBBM range as REG_A6XX_RBBM_PERFCTR_CNTL
-(which resets to 0 on IFPC per commit 6c6915bfea21 ("drm/msm: add
-PERFCTR_CNTL to ifpc_reglist")), and all A8xx IFPC reglists restore
-REG_A8XX_RBBM_NC_MODE_CNTL.
+are available in the Git repository at:
 
-If REG_A6XX_RBBM_NC_MODE_CNTL is lost during GX collapse on Adreno 680, it
-reverts to 0 after the first IFPC cycle and leaves the GPU macrotile
-configuration inconsistent with hw_init(), display, and userspace.
+  https://gitlab.freedesktop.org/drm/xe/kernel.git tags/drm-xe-next-fixes-2026-12-10
 
-[ ... ]
+for you to fetch changes up to 0305271b007d331df4ca0a60ce864aa31bee472f:
 
-> @@ -1117,7 +1154,8 @@ static const struct adreno_info a6xx_gpus[] =3D {
->  		},
->  		.gmem =3D SZ_1M,
->  		.quirks =3D ADRENO_QUIRK_HAS_CACHED_COHERENT |
-> -			  ADRENO_QUIRK_4GB_VA,
-> +			  ADRENO_QUIRK_4GB_VA |
-> +			  ADRENO_QUIRK_IFPC,
->  		.inactive_period =3D DRM_MSM_INACTIVE_PERIOD,
+  drm/xe/cri: Drop force_probe requirement (2026-12-10 18:29:10 +0100)
 
-[Severity: Medium]
-Can enabling ADRENO_QUIRK_IFPC on Adreno 640 and 680 expose a race between
-a6xx_perfcntr_configure() and SQE reading pwrup_reglist?
+----------------------------------------------------------------
+Core Changes:
+- drm/xe/nvlp: add new PCI ID (Matt Atwood)
 
-a6xx_cp_init() passes CP_ME_INIT_0_REGISTER_INIT_LIST_WITH_SPINLOCK, so SQE
-acquires struct cpu_gpu_lock, loads lock->list_length, and walks
-lock->regs[] on IFPC exit or preemption switch.  When a global perfcntr
-stream closes, msm_perfcntrs_stream_release() releases its counters without
-resetting lock->list_length back to dynamic_sel_reglist_offset, leaving
-those SEL entries active in pwrup_reglist.
+Driver Changes:
+- drm/xe/cri: Drop force_probe requirement (Daniel Charles)
+- drm/xe: Expose retired VRAM pages via drm-ras (Aravind Iddamsetty)
+- drm/xe: Remove the 256G VRAM limit in the identity map (Matthew Brost)
 
-When a second stream runs sel_worker() -> a6xx_perfcntr_configure() (added
-in commit "drm/msm/a6xx: Restore perf selectors after IFPC"), it neither
-acquires cpu_gpu_lock nor holds guard(ifpc_disable)(gpu):
+----------------------------------------------------------------
+Aravind Iddamsetty (1):
+      drm/xe: Expose retired VRAM pages via drm-ras
 
-CPU (sel_worker)                  SQE (IFPC exit / preemption)
-----------------                  ----------------------------
-                                  acquire cpu_gpu_lock
-                                  load lock->list_length (Stream 1)
-                                  walk static reglist entries...
-a6xx_perfcntr_configure()
-  lock->list_length =3D offset
-  dma_wmb()
-                                  read regidx (old_regidx)
-  perfcntr_select()
-    *reglist++ =3D new_regidx
-    *reglist++ =3D new_countable
-                                  read val (new_countable)
-                                    <-- torn SEL register write
-                                  release cpu_gpu_lock
+Daniel Charles (1):
+      drm/xe/cri: Drop force_probe requirement
 
-Stream 2's ringbuffer packets only program Stream 2's own SEL registers, so
-an old_regidx clobbered by SQE (which may already belong to a local
-ctx->perfctx context) is never restored.  Acquiring cpu_gpu_lock or
-disabling IFPC around pwrup_reglist updates and resetting lock->list_length
-on stream release would close this race.
+Matt Atwood (1):
+      drm/xe/nvlp: add new PCI ID
 
-[Severity: Low]
-Can enabling ADRENO_QUIRK_IFPC on Adreno 640 and 680 trigger a data race on
-a6xx_gpu->ifpc_counter_last and a6xx_gpu->ifpc_count?
+Matthew Brost (1):
+      drm/xe: Remove the 256G VRAM limit in the identity map
 
-During runtime resume, a6xx_gmu_pm_resume() calls msm_devfreq_resume()
-before hw_init() runs.  Devfreq polling then invokes
-a6xx_ifpc_count_update() under only df->lock, while hw_init() writes
-ifpc_counter_last under gpu->lock and gmu.lock:
-
-CPU0                              CPU1
-----                              ----
-a6xx_gmu_pm_resume()
-  msm_devfreq_resume()
-... -> hw_init()
-  [gpu->lock, gmu.lock]
-                                  msm_devfreq_get_dev_status()
-                                    [df->lock]
-                                    ... -> a6xx_ifpc_count_update()
-                                      if (cur >=3D ifpc_counter_last)
-  ifpc_counter_last =3D gmu_read(..)
-                                      ifpc_count +=3D
-                                        cur - ifpc_counter_last
-                                        <-- data race / underflow
-
-Because a6xx_ifpc_count_update() reads ifpc_counter_last twice without
-READ_ONCE(), a concurrent update from hw_init() can underflow the
-subtraction and corrupt ifpc_count, which debugfs_create_u32() also reads
-without synchronization.  Protecting ifpc_counter_last and ifpc_count with
-a shared lock (or READ_ONCE()/WRITE_ONCE() as appropriate) would prevent
-the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-a6xx=
-_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com?part=3D12
+ drivers/gpu/drm/xe/xe_drm_ras.c      | 78 +++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_drm_ras.h      |  1 +
+ drivers/gpu/drm/xe/xe_migrate.c      | 83 ++++++++++++++++++++++++++++--------
+ drivers/gpu/drm/xe/xe_pci.c          |  1 -
+ drivers/gpu/drm/xe/xe_ras.c          |  2 +
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 58 +++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.h |  2 +
+ include/drm/intel/pciids.h           |  1 +
+ 8 files changed, 207 insertions(+), 19 deletions(-)
