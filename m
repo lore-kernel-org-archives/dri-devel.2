@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C96606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243CC606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOihwaSO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFMUVenb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9144B1128AE;
-	Thu, 10 Dec 2026 08:29:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 767A210E260;
+	Thu, 10 Dec 2026 08:37:22 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45BD91128AB;
- Thu, 10 Dec 2026 08:29:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A7F910E5C7;
+ Thu, 10 Dec 2026 08:37:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1EC7D41A91;
- Thu, 10 Dec 2026 08:29:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF10B1F0092B;
- Thu, 10 Dec 2026 08:29:20 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B5C5940A77;
+ Thu, 10 Dec 2026 08:37:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71B271F00A04;
+ Thu, 10 Dec 2026 08:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796891361;
- bh=x/Ra6wpUBtaquKf/zK1mnXNBJySnArnrT+GmZB+jMVw=;
+ s=k20260515; t=1796891835;
+ bh=gMs9saB9Xx79X3+UtF9G6HtmKiJ+e0zuCRMq9DFF8P4=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QOihwaSOce640DjafPIck9/Dh4bG0VDR45MsNxGka19Wr6tn71SmYS5//j+uey5ad
- jmqZ/TpAltglBY1gb06to9y5XX726DVZnBeu0KsQQ6iHQKH0N9PNLx4NheQQsE26B7
- 0j1tlZaRywBzO+5dCfahYCsJYnYNfdMG8efq7TMjTLoj3wLwjmekVGcCF3WeK6btK1
- bPBZgNXN33gNS3UmbqvchhgJuNK0dMNG6EUBHnAgx9PY9yWOki+AFfL8jUTBW1U46g
- roQ8mw2HX7Qkgn6c9P+uW4/IOw1aV42EJ+yYy4Yn4Z+Q7T80bE60RxdLshTbPVNiWP
- zDZVEAr8wCAGg==
-Message-ID: <sashiko-outbox-260531@kernel.org>
+ b=EFMUVenbXWvjVGPP4PEIxm+c2R9bE7AfRfA6qtc/2cko543ZsoxfxSkfsXPuG4R5x
+ YmN35hD+E1gvkFEHRzbBAcvGmvZEWn6gIEzgwT9ufa69QQDhysx8AX6vDkfJWh7aWk
+ 7LPaMXkQ0mSr5zebeTXxHy8iKliI0+u2RSh3xkn6EVn/7/VL8ukbnvnh5ZzQLD1jQZ
+ ybZwQIJ7el4GCXD751rD4CocT0sq1aoL0lMIUTS5lYm2agitvCSxwEN+BQWpfAlROA
+ GU+0raB25U889vMeSVs/ElqoUH9XQSTY85NhEZlCHzUHke+xdutOQAej7nngFmiZhF
+ 37m93okF5zhLQ==
+Message-ID: <sashiko-outbox-260545@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 01/13] drm/i915/dp: Factor out the DSC slice count
- and link bpp lookup
+Subject: Re: [PATCH v7 07/13] drm/i915/display: Program the DP symbol based
+ timing generator
 To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-1-3565f5ad9bf3@intel.com>
+In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-7-3565f5ad9bf3@intel.com>
 References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
- <20261210-vlk-64036-dp-symbol-tg-v7-1-3565f5ad9bf3@intel.com>
+ <20261210-vlk-64036-dp-symbol-tg-v7-7-3565f5ad9bf3@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:29:20 +0000
+Date: Thu, 10 Dec 2026 08:37:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,77 +60,94 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/dp: intel_dp_compute_dsc_slices_and_link_bpp() ignores
-  slice_config
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/i915/display: hsw_audio_codec_enable() skips DP MST/eDP
+  symbol TG audio
+- [Medium] drm/i915/display: stale AUD_CONFIG_BE fields across symbol TG
+  transitions
 --
 
-commit 7225cbc3ffa055d9133f8da8a4bde4847e3b83b4
+commit 7e8f5ef90c40e2f50e9f92e793a0c937aa4797f6
 Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-drm/i915/dp: Factor out the DSC slice count and link bpp lookup
+drm/i915/display: Program the DP symbol based timing generator
 
-This commit factors out the DSC slice count and link bpp lookup from
-intel_dp_compute_min_hblank() into a new helper
-intel_dp_compute_dsc_slices_and_link_bpp().
+This commit programs and reads out the DP link layer symbol based timing
+generator registers (Data M/N, HACT/HTOTAL/CHUNK_SIZE, and TRANSCONF
+enable).  It also pairs the TRANSCONF x1 early count scaling with the
+Hblank Early count in enable_audio_dsc_wa().
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index bc7d86d83cc91..d441f1d2d29e3 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -3684,6 +3684,35 @@ intel_dp_queue_modeset_retry_for_link(struct intel=
-_atomic_state *state,
->  	}
->  }
+> diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm=
+/i915/display/intel_audio.c
+> index 32f8c5e55319f..e1b4e7fdc22a9 100644
+> --- a/drivers/gpu/drm/i915/display/intel_audio.c
+> +++ b/drivers/gpu/drm/i915/display/intel_audio.c
+
+[ ... ]
+
+> @@ -524,9 +538,17 @@ static void enable_audio_dsc_wa(struct intel_encoder=
+ *encoder,
+>  	else if (DISPLAY_VER(display) >=3D 12)
+>  		val |=3D HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
 > =20
-> +static int intel_dp_compute_dsc_slices_and_link_bpp(const struct intel_c=
-rtc_state *crtc_state,
-> +						    struct intel_connector *connector,
-> +						    int *dsc_slices, int *link_bpp_x16)
-> +{
-> +	struct intel_display *display =3D to_intel_display(crtc_state);
-> +	const struct drm_display_mode *adjusted_mode =3D
-> +					&crtc_state->hw.adjusted_mode;
-> +
-> +	*dsc_slices =3D 0;
-> +
-> +	if (crtc_state->dsc.compression_enable) {
-> +		*dsc_slices =3D intel_dp_dsc_get_slice_count(connector,
-> +							   adjusted_mode->crtc_clock,
-> +							   adjusted_mode->crtc_hdisplay,
-> +							   intel_crtc_num_joined_pipes(crtc_state));
-> +		if (!*dsc_slices) {
-> +			drm_dbg(display->drm, "failed to calculate dsc slice count\n");
-> +			return -EINVAL;
-> +		}
-> +
-> +		*link_bpp_x16 =3D crtc_state->dsc.compressed_bpp_x16;
-> +	} else {
-> +		*link_bpp_x16 =3D intel_dp_output_format_link_bpp_x16(crtc_state->outp=
-ut_format,
-> +								    crtc_state->pipe_bpp);
-> +	}
-> +
-> +	return 0;
-> +}
+> -	if (crtc_state->dsc.compression_enable &&
+> -	    crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
+> -	    crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
+> +	if (crtc_state->dp_symbol_tg.enable) {
+> +		/*
+> +		 * The Hblank Early count and the Early Count Scaling (x1,
+> +		 * programmed in intel_enable_transcoder()) are a pair.
+> +		 */
+> +		val &=3D ~HBLANK_START_COUNT_MASK(cpu_transcoder);
+> +		val |=3D HBLANK_START_COUNT(cpu_transcoder,
+> +					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
+> +	} else if (crtc_state->dsc.compression_enable &&
+> +		   crtc_state->hw.adjusted_mode.hdisplay >=3D 3840 &&
+> +		   crtc_state->hw.adjusted_mode.vdisplay >=3D 2160) {
+>  		/* Get hblank early enable value required */
+>  		val &=3D ~HBLANK_START_COUNT_MASK(cpu_transcoder);
+>  		hblank_early_prog =3D calc_hblank_early_prog(encoder, crtc_state);
 
-[Severity: Low]
-Can intel_dp_compute_dsc_slices_and_link_bpp() read
-intel_dsc_line_slice_count(&crtc_state->dsc.slice_config) instead of
-recomputing the slice count with intel_dp_dsc_get_slice_count()?
+[Severity: High]
+As reported by Kandpal, Suraj on v3 [1], does hsw_audio_codec_enable()
+skip enable_audio_dsc_wa() for DP MST and eDP streams using the symbol
+timing generator?
 
-crtc_state->dsc.compression_enable is only set in
-intel_dp_dsc_compute_config() immediately after
-intel_dp_dsc_get_slice_config() populates crtc_state->dsc.slice_config
-with the same inputs.
+drivers/gpu/drm/i915/display/intel_audio.c:hsw_audio_codec_enable() {
+	...
+	/* Enable Audio WA for 4k DSC usecases */
+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP))
+		enable_audio_dsc_wa(encoder, crtc_state);
+	...
+}
 
-Reading slice_config directly drops the unreachable -EINVAL error path
-and lets this helper return void without taking a connector argument,
-which also avoids looking up connector from an otherwise unused
-conn_state in intel_dp_compute_min_hblank() and future callers.
+intel_enable_transcoder() sets TRANSCONF_PIXEL_COUNT_SCALING_X1 for all
+dp_symbol_tg.enable streams, including DP MST.  Checking only
+INTEL_OUTPUT_DP leaves HBLANK_EARLY_ENABLE_TGL and HBLANK_START_COUNT
+unprogrammed in AUD_CONFIG_BE, which can corrupt or hang audio.
+
+Using intel_crtc_has_dp_encoder(crtc_state) here would cover DP MST and
+eDP as well.
+
+[Severity: Medium]
+Can stale per-transcoder fields in AUD_CONFIG_BE leak across mode
+transitions on the same transcoder?
+
+intel_disable_transcoder() clears TRANSCONF_PIXEL_COUNT_SCALING_MASK on
+disable, but hsw_audio_codec_disable() never clears AUD_CONFIG_BE.
+Switching to a non-symbol-TG, non-4K-DSC DP mode without a power-well reset
+leaves the stale HBLANK_START_COUNT active, risking audio glitches or hangs.
+
+Similarly, the new dp_symbol_tg.enable branch never clears
+NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder), so a non-zero limit from a
+prior 4K+DSC pixel-TG mode persists after switching to symbol-TG mode.
+Clearing these per-transcoder AUD_CONFIG_BE fields on disable would fix bot=
+h.
+
+[1] https://lore.kernel.org/r/DS4PPFE901A304F0DB640226A78E22EC0AFE36A2@DS4P=
+PFE901A304F.namprd11.prod.outlook.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-vlk-64036-=
-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com?part=3D1
+dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com?part=3D7
