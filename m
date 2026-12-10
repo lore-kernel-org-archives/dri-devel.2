@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A462606A32E
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 15:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712CA606A325
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 15:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTfdmq4g
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dwmjtwz7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B53B710ED4B;
-	Thu, 10 Dec 2026 15:54:37 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA672112C27
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 15:54:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D3B2610E076;
+	Thu, 10 Dec 2026 15:55:24 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 300DE112C43
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 15:55:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 769F945962;
- Thu, 10 Dec 2026 15:54:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4705D1F00A04;
- Thu, 10 Dec 2026 15:54:31 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8DB3E62F84;
+ Thu, 10 Dec 2026 15:55:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318841F00A18;
+ Thu, 10 Dec 2026 15:55:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796918071;
- bh=mAk/vgYERCFjmMYkAvEq/jtWSmkdRFVcHj0LUIsS+0E=;
+ s=k20260515; t=1796918117;
+ bh=Ek0QnSMpNKmIAnkLGsu98Ikzo0wJc1GLyPjdSFtigRg=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=OTfdmq4g3i3sL3zl2ce1tKdr5m0qwxoAVIY+3/QMYuMuemQQ0V5JpWyN78VAqUMVb
- +KIj/fr48SHJ6iMzT4Rze2xKspICJVTIIsqmqfvkQnreyxcKMEbQ8KDKg0LRIcyUxv
- ti57GJxks1/bzR+BIA+H8dBV1px0uTwJf2UMHVwkH6gVEIPFTR6s/0hdZ1n18qbUDc
- QWItQBtufrfFT5xGlTRIxjBOeXgoBYnTc38rhYP4gIKGCW7QMTdV8BQxuZMoCVXFAO
- ZrNEa2ohSPNyLxgXlYAClij65wwRseCRRmp9rVGH8l+8pa4XXpxb9NfEbiez6b9jSC
- tlPpwEmyds2wA==
-Message-ID: <sashiko-outbox-261517@kernel.org>
+ b=Dwmjtwz7qjRzuwIEPLmQJZ1dIBvUahiE8Upow+3YG0kR/GAJmGYM6OzDlnneoW4K6
+ NWwOKOzbk+g6I+mj/MiYFphYpWZvbFkkb5uNUiuxDZmVNkpwtSyBApeq49DXLhtRGY
+ H4HixrxTxTmSp+6J59ihAfJMV5jxdG+lvnKcqdOfrHBGBgOMx8P7N3w0aBZ4fXfks+
+ TrVC4ECxpHjz0dXvadKtpNmkV4t2/nu01sT8GCYxmlqz0OuJ4uDEcucwAJkOdy6Hdt
+ 2dgkz55IV8lFyFHY8lIX6vSb+sEwPRGqG68mo24dSqUFNJiHushqpGwXmxrFSit3Fm
+ 98phd+eoWf+Jw==
+Message-ID: <sashiko-outbox-261523@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] iommu/arm-smmu-qcom: Program the GPU PRR again
- after a reset
+Subject: Re: [PATCH v2 2/2] drm/msm/a6xx: Set the GMU up again when
+ restoring from hibernation
 To: "Abel Vesa" <abel.vesa@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
+In-Reply-To: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-2-8926bd171780@oss.qualcomm.com>
 References: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com>
- <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
+ <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-2-8926bd171780@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:54:30 +0000
+Date: Thu, 10 Dec 2026 15:55:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,124 +53,297 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] iommu/arm-smmu-qcom: stale PRR cache on
-  pm_runtime_resume_and_get() failure
-- [Medium] iommu/arm-smmu-qcom: stale cached PRR state on runtime PM
-  failure
-- [Low] iommu/arm-smmu-qcom: missing Fixes trailer for commit
-  7f2ef1bfc758
+- [High] drm/msm/a6xx: a6xx_gmu_resume() allows GMU_WARM_BOOT after
+  hibernation restore
+- [Medium] drm/msm/a6xx: GMU-wrapper and RGMU GPUs skip zap shader
+  reload on restore
+- [Medium] drm/msm/a6xx: a6xx_gmu_restored() ignores
+  a6xx_gmu_acd_notify() failure
+- [Medium] drm/msm/a6xx: a6xx_zap_shader_init() skips PAS shutdown if
+  zap_loaded is false
+- [Medium] drm/msm/a6xx: a6xx_destroy() omits qcom_pas_shutdown() for
+  per-GPU zap_loaded
+- [Medium] drm/msm/a6xx: zap shader reload races storage resume in
+  dpm_resume()
 --
 
-commit 2db877e22e77f9d324b8f957229ecb96629964ba
+commit 5cd06c8c01cb80f0303f3e8763a9e9fd407c98e1
 Author: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
-> iommu/arm-smmu-qcom: Program the GPU PRR again after a reset
->
-> The GPU driver sets the PRR (partially resident region) page address and
-> enables PRR for its context bank once, when it creates its first
-> pagetable. Both live in SMMU registers, which are lost whenever the SMMU
-> loses its state, such as when a hibernation image is restored after a
-> power cycle. arm_smmu_device_reset() then programs the context banks
-> again, but not the PRR configuration, so the GPU accesses to PRR mapped
-> pages fault from then on.
->
-> Remember the PRR address and context bank, and program them again from
-> the Adreno SMMU reset hook.
->
-> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+drm/msm/a6xx: Set the GMU up again when restoring from hibernation
 
-[Severity: Low]
-This looks like a bug fix for PRR support across SMMU resets.  Should this
-include:
+This commit adds a hibernation restore callback for Adreno A6xx/A7xx/A8xx
+GPUs to re-synchronize the RSC sleep state, re-program RPMH/PDC sequences,
+re-run GMU secure init, re-notify AOSS of ACD state, and reload the zap
+shader on the next resume.
 
-  Fixes: 7f2ef1bfc758 ("iommu/arm-smmu: Add support for PRR bit setup")
-
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/a=
-rm/arm-smmu/arm-smmu-qcom.c
-> index 795e8ec7e8faf..10b13767310df 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/=
+adreno/a6xx_gmu.c
+> index 48f61b62b58a1..2ef02f092bdde 100644
+> --- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
 
 [ ... ]
 
-> @@ -191,11 +210,8 @@ static void qcom_adreno_smmu_set_prr_bit(const void =
-*cookie, bool set)
->  		return;
->  	}
-> =20
-> -	reg =3D  arm_smmu_cb_read(smmu, cfg->cbndx, ARM_SMMU_CB_ACTLR);
-> -	reg &=3D ~GFX_ACTLR_PRR;
-> -	if (set)
-> -		reg |=3D FIELD_PREP(GFX_ACTLR_PRR, 1);
-> -	arm_smmu_cb_write(smmu, cfg->cbndx, ARM_SMMU_CB_ACTLR, reg);
-> +	qsmmu->prr_cbndx =3D set ? cfg->cbndx : -1;
-> +	qcom_adreno_smmu_write_prr_bit(smmu, cfg->cbndx, set);
->  	pm_runtime_put_autosuspend(smmu->dev);
+> @@ -1328,6 +1356,55 @@ static int a6xx_gmu_gxpd_put(struct a6xx_gmu *gmu)
+>  	return 0;
 >  }
+> =20
+> +static int a6xx_gmu_acd_notify(struct a6xx_gmu *gmu);
+> +
+> +/*
+> + * Restoring a hibernation image usually follows a power cycle, but not =
+always:
+> + * an aborted hibernation goes through the restore callbacks as well. Se=
+t up on
+> + * the next resume what may be lost, and check the state of the RSC then.
+> + */
+> +void a6xx_gmu_restore(struct adreno_gpu *adreno_gpu)
+> +{
+> +	struct a6xx_gpu *a6xx_gpu =3D to_a6xx_gpu(adreno_gpu);
+> +
+> +	if (adreno_has_gmu_wrapper(adreno_gpu))
+> +		return;
+> +
+> +	a6xx_gpu->zap_reload =3D true;
+> +	set_bit(GMU_STATUS_RESTORED, &a6xx_gpu->gmu.status);
+> +}
 
 [Severity: Medium]
-Can returning early on pm_runtime_resume_and_get() failure leave
-qsmmu->prr_cbndx armed after PRR is torn down?
+As reported by Akhil P Oommen on RFC [1], should GMU-wrapper and RGMU GPUs
+still set a6xx_gpu->zap_reload on restore?
 
-msm_iommu_pagetable_destroy() calls set_prr_bit(cookie, false) and
-immediately frees iommu->prr_page.  Since rpm_resume() leaves the device
-resumable after a resume callback error, a later SMMU reset can run
-qcom_adreno_smmu500_reset() with the stale prr_cbndx and prr_addr.
+GPUs using a6xx_gmuwrapper_funcs (such as A610, A612, and A702) still load a
+zap shader and submit CP_SET_SECURE_MODE in hw_init() before the
+adreno_has_gmu_wrapper() early return.  Because a6xx_gmuwrapper_funcs omits
+.restore and a6xx_gmu_restore() returns early for GMU wrappers before setti=
+ng
+zap_reload, a6xx_zap_shader_init() leaves zap_loaded true after a power cyc=
+le
+and skips reloading the wiped zap shader, causing hw_init() to fail or hang.
 
-That reprograms ARM_SMMU_GFX_PRR_CFG_LADDR/UADDR with the freed page
-address and re-enables GFX_ACTLR_PRR, so GPU writes to that page will be
-silently dropped if it is reallocated to a GPU buffer.
+> +/* Called with the GMU clocks on, before anything relies on the state be=
+low */
+> +static void a6xx_gmu_restored(struct a6xx_gpu *a6xx_gpu)
+> +{
+> +	struct a6xx_gmu *gmu =3D &a6xx_gpu->gmu;
+> +	u32 val;
+> +
+> +	if (!test_and_clear_bit(GMU_STATUS_RESTORED, &gmu->status))
+> +		return;
+> +
+> +	/*
+> +	 * The RSC is asleep if it was put to sleep, by us before an aborted
+> +	 * hibernation or by the kernel that loaded the image, and then it only
+> +	 * needs to be woken up. If it is not, it went through a power cycle
+> +	 * and lost its sequence too.
+> +	 */
+> +	val =3D gmu_read_rscc(gmu, REG_A6XX_GPU_RSCC_RSC_STATUS0_DRV0);
+> +	dev_dbg(gmu->dev, "restored, RSC status %#x\n", val);
+> +	if (val & a6xx_rsc_sleep_mask(gmu)) {
+> +		set_bit(GMU_STATUS_PDC_SLEEP, &gmu->status);
+> +	} else {
+> +		clear_bit(GMU_STATUS_PDC_SLEEP, &gmu->status);
+> +		a6xx_gmu_rpmh_program(gmu);
+> +	}
+> +
+> +	/* Redoing these is harmless if they survived */
+> +	clear_bit(GMU_STATUS_SECURE_INIT, &gmu->status);
+> +	/* The AOSS assumes ACD to be disabled after a reset */
+> +	if (gmu->acd_table.enable_by_level)
+> +		a6xx_gmu_acd_notify(gmu);
+> +}
 
-Updating qsmmu->prr_cbndx before pm_runtime_resume_and_get(), matching
-qcom_adreno_smmu_set_stall(), avoids leaving stale PRR state armed.
+[Severity: Medium]
+Should a6xx_gmu_restored() propagate an error from a6xx_gmu_acd_notify()
+instead of discarding it?
 
-> @@ -203,6 +219,7 @@ static void qcom_adreno_smmu_set_prr_addr(const void =
-*cookie, phys_addr_t page_a
+If qmp_send() fails here, a6xx_gmu_resume() continues into a6xx_hfi_start()
+-> a6xx_hfi_enable_acd() and enables ACD on the GMU while AOSS still assumes
+ACD is disabled after reset.  Because GMU_STATUS_RESTORED was already clear=
+ed
+at the top of the function, later resumes will not retry the AOSS
+notification either.  Returning the error to a6xx_gmu_resume() (and only
+clearing GMU_STATUS_RESTORED on success, or tracking ACD state in a separate
+status bit) would avoid enabling ACD out of sync with AOSS.
+
+> @@ -1353,6 +1430,8 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
+>  	if (ret)
+>  		goto rpm_put;
+> =20
+> +	a6xx_gmu_restored(a6xx_gpu);
+> +
+>  	ret =3D a6xx_gmu_secure_init(a6xx_gpu);
+>  	if (ret)
+>  		goto disable_clk;
+
+[Severity: High]
+Can a6xx_gmu_resume() erroneously pick GMU_WARM_BOOT here when the kernel
+that loaded the hibernation image initialized the GPU?
+
+When the loader kernel runs a6xx_gmu_fw_start(), it sets
+REG_A7XX_CX_MISC_TCM_RET_CNTL (on A7xx/A8xx) or REG_A6XX_GMU_GENERAL_7 (on
+legacy A6xx) to 1.  On the restored kernel's first resume, a6xx_gmu_resume()
+reads that register and selects GMU_WARM_BOOT, so a6xx_gmu_fw_start() skips
+a6xx_gmu_fw_load():
+
+drivers/gpu/drm/msm/adreno/a6xx_gmu.c:a6xx_gmu_resume() {
+	...
+	if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu)) {
+		status =3D a6xx_cx_misc_read(a6xx_gpu, REG_A7XX_CX_MISC_TCM_RET_CNTL) =3D=
+=3D 1 ?
+			GMU_WARM_BOOT : GMU_COLD_BOOT;
+	} else if (gmu->legacy) {
+		status =3D gmu_read(gmu, REG_A6XX_GMU_GENERAL_7) =3D=3D 1 ?
+			GMU_WARM_BOOT : GMU_COLD_BOOT;
+	...
+}
+
+That leaves the loader kernel's ITCM/DTCM state paired with the restored
+kernel's DRAM buffers (icache, dcache, dummy, hfi).  If the hibernated kern=
+el
+never opened DRM before hibernating, its gmu->icache and gmu->dummy BOs are
+still zero-filled, leading to GMU firmware faults and GPU lockups.  Forcing
+GMU_COLD_BOOT when GMU_STATUS_RESTORED was set would reload both TCM and the
+DRAM firmware regions.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/=
+adreno/a6xx_gpu.c
+> index b28874ef95769..49464a015de92 100644
+> --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+
+[ ... ]
+
+> @@ -1134,15 +1135,28 @@ static int a6xx_ucode_load(struct msm_gpu *gpu)
+> =20
+>  int a6xx_zap_shader_init(struct msm_gpu *gpu)
 >  {
->  	struct arm_smmu_domain *smmu_domain =3D (void *)cookie;
->  	struct arm_smmu_device *smmu =3D smmu_domain->smmu;
-> +	struct qcom_smmu *qsmmu =3D to_qcom_smmu(smmu);
+> -	static bool loaded;
+> +	struct a6xx_gpu *a6xx_gpu =3D to_a6xx_gpu(to_adreno_gpu(gpu));
 >  	int ret;
 > =20
->  	ret =3D pm_runtime_resume_and_get(smmu->dev);
-> @@ -211,10 +228,8 @@ static void qcom_adreno_smmu_set_prr_addr(const void=
- *cookie, phys_addr_t page_a
->  		return;
->  	}
+> -	if (loaded)
+> +	/*
+> +	 * After a hibernation restore the zap shader is gone if the hardware
+> +	 * was power cycled, but not if hibernation was aborted. Shut it down
+> +	 * either way, so that it can be loaded again.
+> +	 */
+> +	if (a6xx_gpu->zap_reload) {
+> +		a6xx_gpu->zap_reload =3D false;
+> +		if (a6xx_gpu->zap_loaded) {
+> +			qcom_pas_shutdown(GPU_PAS_ID);
+> +			a6xx_gpu->zap_loaded =3D false;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does gating qcom_pas_shutdown(GPU_PAS_ID) on a6xx_gpu->zap_loaded miss the
+case where the loader kernel authenticated the zap shader?
+
+If the system hibernated after adreno_bind() but before any DRM client open=
+ed
+the GPU, zap_loaded is false in the hibernation image.  If the boot kernel
+opened the GPU while restoring the image, GPU_PAS_ID is still authenticated
+and XPU-locked in TrustZone, so skipping qcom_pas_shutdown() causes
+adreno_zap_shader_load() -> zap_shader_load_mdt() -> qcom_mdt_load() to wri=
+te
+into XPU-protected memory and fail or trigger an XPU violation.
+
+> +
+> +	if (a6xx_gpu->zap_loaded)
+>  		return 0;
 > =20
-> -	writel_relaxed(lower_32_bits(page_addr),
-> -				smmu->base + ARM_SMMU_GFX_PRR_CFG_LADDR);
-> -	writel_relaxed(upper_32_bits(page_addr),
-> -				smmu->base + ARM_SMMU_GFX_PRR_CFG_UADDR);
-> +	qsmmu->prr_addr =3D page_addr;
-> +	qcom_adreno_smmu_write_prr_addr(smmu, page_addr);
->  	pm_runtime_put_autosuspend(smmu->dev);
+>  	ret =3D adreno_zap_shader_load(gpu, GPU_PAS_ID);
+> =20
+> -	loaded =3D !ret;
+> +	a6xx_gpu->zap_loaded =3D !ret;
+>  	return ret;
 >  }
 
 [Severity: Medium]
-Similarly, if pm_runtime_resume_and_get() fails here during
-msm_iommu_pagetable_create(), does qsmmu->prr_addr retain the previously
-freed PRR page address?
+Now that zap_loaded lives on struct a6xx_gpu instead of a static variable,
+should a6xx_destroy() call qcom_pas_shutdown(GPU_PAS_ID) when zap_loaded is
+true?
 
-msm_iommu_pagetable_destroy() never clears prr_addr, and
-msm_iommu_pagetable_create() calls set_prr_addr() and set_prr_bit(true)
-in separate runtime PM windows.  If set_prr_addr() fails, set_prr_bit()
-still runs and can trigger a reset with the old freed prr_addr.
+On a component unbind/rebind cycle, adreno_unbind() frees struct a6xx_gpu v=
+ia
+a6xx_destroy() without shutting down GPU_PAS_ID in TrustZone.  The newly
+bound struct a6xx_gpu starts with zap_loaded =3D=3D false and zap_reload =
+=3D=3D false,
+so the next hw_init() tries to reload the zap shader while GPU_PAS_ID is
+still authenticated in TrustZone.
 
-That can silently drop GPU writes to a reallocated buffer at the old page
-while leaving the new prr_page unprotected.  Updating qsmmu->prr_addr
-before pm_runtime_resume_and_get() and clearing it when PRR is disabled
-would prevent restoring a dangling physical address.
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/adreno/adreno_device.c b/drivers/gpu/drm=
+/msm/adreno/adreno_device.c
+> index eb96a2b35518b..becce6f239302 100644
+> --- a/drivers/gpu/drm/msm/adreno/adreno_device.c
+> +++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
+> @@ -403,8 +403,28 @@ static int adreno_system_resume(struct device *dev)
+>  	return pm_runtime_force_resume(dev);
+>  }
+> =20
+> +static int adreno_system_restore(struct device *dev)
+> +{
+> +	struct msm_gpu *gpu =3D dev_to_gpu(dev);
+> +	struct adreno_gpu *adreno_gpu;
+> +
+> +	if (!gpu)
+> +		return 0;
+> +
+> +	adreno_gpu =3D to_adreno_gpu(gpu);
+> +	if (adreno_gpu->funcs->restore)
+> +		adreno_gpu->funcs->restore(adreno_gpu);
+> +
+> +	return adreno_system_resume(dev);
+> +}
+
+[Severity: Medium]
+Can reloading the zap shader here race with storage resume during
+dpm_resume(PMSG_RESTORE)?
+
+adreno_system_resume() restarts drm_sched's submit_wq, which is not
+WQ_FREEZABLE.  If any GPU job remained queued in a scheduler entity across
+hibernation, a kworker can immediately run it while backing storage devices
+are still suspended:
+
+dpm_resume(PMSG_RESTORE)             kworker (sched->submit_wq)
+adreno_system_restore()
+  a6xx_gmu_restore()
+    zap_reload =3D true
+  adreno_system_resume()
+    drm_sched_wqueue_start()
+                                     msm_job_run() -> msm_gpu_submit()
+                                       ... -> a6xx_zap_shader_init()
+                                         qcom_mdt_load()
+                                           request_firmware_into_buf()
+                                             <-- uncached rootfs read before
+                                                 storage has resumed
+
+For split-MDT zap shaders (.mdt plus .bXX segments), mdt_load_split_segment=
+()
+calls request_firmware_into_buf(), which passes FW_OPT_NOCACHE and bypasses
+the suspend firmware cache.  If that filesystem read fails, hw_init() retur=
+ns
+early without releasing GMU_OOB_GPU_SET, and msm_gpu_submit() ignores the
+msm_gpu_hw_init() error and submits commands to a GPU still in secure mode.
+
+[1] https://lore.kernel.org/r/4d591c0a-8488-4293-b2f2-fb77d87a5d5b@oss.qual=
+comm.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-drm-msm=
--a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com?part=3D1
+-a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com?part=3D2
