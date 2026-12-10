@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAD8606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 23:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF61606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 23:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTj9LBXY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QN4R8ISj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F0CA5113056;
-	Thu, 10 Dec 2026 23:53:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6F2EC113059;
+	Thu, 10 Dec 2026 23:54:03 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8FD8C113056
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 23:53:22 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF121113059
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 23:53:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CB57B60601;
- Thu, 10 Dec 2026 23:53:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646381F0092B;
- Thu, 10 Dec 2026 23:53:21 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7264561218;
+ Thu, 10 Dec 2026 23:53:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156481F00936;
+ Thu, 10 Dec 2026 23:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796946801;
- bh=WE5zaLQPZMV+KS/6vlfosNJ2k3WS8pg7wLANwTKsQcQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=eTj9LBXY/YezAViP2vOvILxAEMs1a+YXgyy+W6uf3kWC07TaXnvgyWu/HVSTS46ZU
- 7kipGD3QkUmdufc1C4S+Cuj85SBfebrfA448Bt59tvOCJmgBNHxofg1qC+vUaATc47
- ANJiFcK/iaiboXDKhQ/6WsST4+5kX7ovvdRv5Z1IVsDwGBTpFKi6QSOl6X0vfY/vXU
- 0ZbHnVuy9x+IewdBqgxOcd9xHx7alBKuOHgpalOEWbbesvZuX6dmdfqp0INqB4nDeS
- 8L/3LsqAU3fRMf6Pp12M1fmgLiPgIITSkxjmW2MMBCA4v6YLaIKL8sNuf+oc3Yr8Ud
- j/XMVO54eyUhg==
-Message-ID: <sashiko-outbox-262217@kernel.org>
+ s=k20260515; t=1796946837;
+ bh=sjJzaX64bNW0U6kz+xGoEjdHoSD2cVzs4kaEEwkjT9Q=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=QN4R8ISjRorNGSp0kXJQHsNrsmVRFjkbcreWqILurt21mWzmbuBYvAdAXvaEanbGd
+ gLOqk1uFJyFi/NAKI/RqqENhjBs4BZJmdXa94EpTLp/WOuFAT/p17FliMTgQW25IgK
+ 7H52OO/nYLmWnG3JusThnPwIRXKFZSspdzcygF8bBP06qTWhZEkPPwG6dyjSA48/LX
+ G1T2rxfiap/WNvkQoIVOD6gr+p6+wbwBj5CrRvXMXWGlduaNP5/D9cqTDSlOUQ+Cg5
+ 6b83s7voUQNHr84ufCG2mifKmFZGxqSOnIbb0StK9E/V3oyPiV09TJFf93SvFcCYYf
+ w/wAeQNoGbiRw==
+Message-ID: <sashiko-outbox-262218@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/7] drm/prime: drm_gem_prime_handle_to_dmabuf() cleanup
+Subject: Re: [PATCH v3 5/7] drm/prime: drm_gem_prime_mmap() cleanup
 To: "Rob Clark" <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-Cc: media-ci@linuxtv.org
-In-Reply-To: <20261210234218.19900-7-robin.clark@oss.qualcomm.com>
+In-Reply-To: <20261210234218.19900-6-robin.clark@oss.qualcomm.com>
 References: <20261210234218.19900-1-robin.clark@oss.qualcomm.com>
- <20261210234218.19900-7-robin.clark@oss.qualcomm.com>
+ <20261210234218.19900-6-robin.clark@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 23:53:21 +0000
+Date: Thu, 10 Dec 2026 23:53:56 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,47 +60,49 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/prime: split NULL __free() obj decl in
-  drm_gem_prime_handle_to_dmabuf()
+- [Low] drm/prime: __free(kfree) declared as NULL at top of
+  drm_gem_prime_mmap()
 --
 
-commit 6eedfb4b3145b7eb97083a5cdb54dcad9225bfba
+commit 9d1fdd1302062134dafce99751a9e5a175b2784e
 Author: Rob Clark <robin.clark@oss.qualcomm.com>
 
-drm/prime: drm_gem_prime_handle_to_dmabuf() cleanup
+drm/prime: drm_gem_prime_mmap() cleanup
 
-This commit converts drm_gem_prime_handle_to_dmabuf() to use guard(mutex)
-and __free() cleanup helpers for file_priv->prime.lock, obj, and dmabuf.
+This commit converts priv and fil in drm_gem_prime_mmap() to use
+__free(kfree) and removes the out label.
 
 > diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-> index 63bd62be3fa17..30b0c7a5f7279 100644
+> index fe3436d1235db..63bd62be3fa17 100644
 > --- a/drivers/gpu/drm/drm_prime.c
 > +++ b/drivers/gpu/drm/drm_prime.c
-> @@ -432,21 +432,19 @@ struct dma_buf *drm_gem_prime_handle_to_dmabuf(stru=
-ct drm_device *dev,
->  			       struct drm_file *file_priv, uint32_t handle,
->  			       uint32_t flags)
+> @@ -760,8 +760,8 @@ EXPORT_SYMBOL(drm_gem_dmabuf_vunmap);
+>   */
+>  int drm_gem_prime_mmap(struct drm_gem_object *obj, struct vm_area_struct=
+ *vma)
 >  {
-> -	struct drm_gem_object *obj;
-> +	struct drm_gem_object *obj __free(drm_gem_put) =3D NULL;
-> +	struct dma_buf *dmabuf __free(dma_buf) =3D NULL;
->  	int ret =3D 0;
-> -	struct dma_buf *dmabuf;
+> -	struct drm_file *priv;
+> -	struct file *fil;
+> +	struct drm_file *priv __free(kfree) =3D NULL;
+> +	struct file *fil __free(kfree) =3D NULL;
+>  	int ret;
 > =20
-> -	mutex_lock(&file_priv->prime.lock);
-> +	guard(mutex)(&file_priv->prime.lock);
->  	obj =3D drm_gem_object_lookup(file_priv, handle);
+>  	/* Add the fake offset */
+> @@ -782,10 +782,8 @@ int drm_gem_prime_mmap(struct drm_gem_object *obj, s=
+truct vm_area_struct *vma)
+> =20
+>  	priv =3D kzalloc_obj(*priv);
+>  	fil =3D kzalloc_obj(*fil);
 
 [Severity: Low]
-Could obj be defined and initialized in a single statement after
-guard(mutex)(&file_priv->prime.lock)?
+Can priv and fil be defined and initialized directly at the kzalloc_obj()
+calls instead of being declared as NULL at the top of drm_gem_prime_mmap()?
 
-Per include/linux/cleanup.h, __free() variables should be initialized at
-their declaration rather than declared NULL at the top of the function.
-Defining obj after guard(mutex) (and declaring dmabuf after obj) also
-keeps the teardown order aligned with acquisition, so dmabuf and obj are
-released before file_priv->prime.lock is unlocked.
+As documented in include/linux/cleanup.h, defining __free() variables in
+one statement at their point of allocation keeps their scope tight (here,
+after the early-returning obj->funcs->mmap path) and avoids unwind-ordering
+hazards if other scope-based cleanups are added later.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210234218.1990=
-0-1-robin.clark@oss.qualcomm.com?part=3D6
+0-1-robin.clark@oss.qualcomm.com?part=3D5
