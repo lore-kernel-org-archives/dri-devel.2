@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7642606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4256606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM5D8XYa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1FECJ8C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3976410EDBA;
-	Thu, 10 Dec 2026 19:27:00 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 082DF10EDB1
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17B1E112DF2;
+	Thu, 10 Dec 2026 19:27:12 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2754A10EDCB
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:26:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D6DFE41153;
- Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F53C1F0092B;
- Thu, 10 Dec 2026 19:26:50 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9C3426143A;
+ Thu, 10 Dec 2026 19:26:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371771F00936;
+ Thu, 10 Dec 2026 19:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796930810;
- bh=NM+MQtTZp+sjKLL/9rhN4Uhr8SnyIi8wY6551C52FC0=;
+ s=k20260515; t=1796930811;
+ bh=1kPPKM0LGJJS4FcEW/H3I2fbXmJCGWWCPMW9V1NkzwY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=cM5D8XYatOK8Q5Vcy9cBwvwkmxmYRuGjl4g4d85FkYt/eRKu82cKA5d81ZXHc8vzp
- TnHOAE3W6zOiEWC+sCR10dvVHPdeW+jz/fgnsnVGGBw10qz6Ft9KWJSGvusxTq9iGA
- IUCWhY4Gf37LjxtoNyMNIsIMKLZf71240SrkCM4x6NtA73QQjVN0PSM/OBskiKhIrL
- Rf9b0N8+2IyqqH0XZJoJu7pxC49x1nLd6WI3VbGqScLPkCJvTcK9ln06Om+DJ2p8k9
- /87TlCoLNXwTDsfzwylDB3x0CVAqikfWUMT5KHhc023CweQtTB7E8/Xlxud2K18nNW
- /mVjoCBd2qn0Q==
-Message-ID: <sashiko-outbox-261922@kernel.org>
+ b=n1FECJ8Cq8OdQ/djZl6W2Wspu1p4OyumDdS67YFt00xohPcTQ5THV9r2FJZVQuuQw
+ 8mkFoE2lYG9fLlVssdVSCPz0y6a0alSC1MJIq8jpT4xtx+vj6mt1d9g1Ga4rVHTJeI
+ vAcLSsD4P9W5RlbGDuNVO9+QOnaUtLcv+BDvihvmpZVE57WWdnS/YjcZV+w5LZTbP5
+ 4Ee44Vpf7TLHIZlY4MeJHNqMnk+ybfeflvKTTqZLzVTNwEdGAd2lFniM33Cj4JBSxD
+ 9GsDhn/EUYB8cG3xzBK0/pIrS+WZ9H8fs96iIC9C+UOKq2sJbxXENUsYML4F0TVIlh
+ DLuvtS6iSxvhQ==
+Message-ID: <sashiko-outbox-261923@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/9] media: venus: migrate firmware loading to
+Subject: Re: [PATCH v4 6/9] net: ipa: migrate firmware loading to
  qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
 To: "Mukesh Ojha" <mukesh.ojha@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261209192451.2978605-6-mukesh.ojha@oss.qualcomm.com>
+In-Reply-To: <20261209192451.2978605-7-mukesh.ojha@oss.qualcomm.com>
 References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
- <20261209192451.2978605-6-mukesh.ojha@oss.qualcomm.com>
+ <20261209192451.2978605-7-mukesh.ojha@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -62,60 +62,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] firmware: qcom: PAS metadata leak on res.result[0] error via
-  venus_load_fw()
+- [Medium] net: ipa: leak metadata buffer on TZ error in
+  ipa_firmware_load()
 --
 
-commit 1915f02748ccdf65650074fbaee08a9e78710c59
+commit 922a61fa15fdac3b44b9c8f9ac7330c360956ca8
 Author: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-media: venus: migrate firmware loading to qcom_mdt_pas_load() and qcom_pas_=
-prepare_and_auth_reset()
+net: ipa: migrate firmware loading to qcom_mdt_pas_load() and qcom_pas_prep=
+are_and_auth_reset()
 
-This commit embeds a struct qcom_pas_context in struct video_firmware and
-switches the TrustZone firmware loading and boot paths in venus_load_fw()
-and venus_boot() from qcom_mdt_load() and qcom_pas_auth_and_reset() to
-qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
+This commit replaces the open-coded memremap()/qcom_mdt_load()/memunmap()
+and qcom_pas_auth_and_reset() calls in ipa_firmware_load() with
+qcom_pas_context_init(), qcom_mdt_pas_load(), and
+qcom_pas_prepare_and_auth_reset().
 
-> diff --git a/drivers/media/platform/qcom/venus/firmware.c b/drivers/media=
-/platform/qcom/venus/firmware.c
-> index bf830d7d06cf9..5547a342d2c7c 100644
-> --- a/drivers/media/platform/qcom/venus/firmware.c
-> +++ b/drivers/media/platform/qcom/venus/firmware.c
-> @@ -116,21 +116,22 @@ static int venus_load_fw(struct venus_core *core, c=
-onst char *fwname,
->  		goto err_release_fw;
+> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+> index fa26f36f64e58..883bafbc67bd0 100644
+> --- a/drivers/net/ipa/ipa_main.c
+> +++ b/drivers/net/ipa/ipa_main.c
+
+[ ... ]
+
+> @@ -615,24 +614,18 @@ static int ipa_firmware_load(struct device *dev)
 >  	}
 > =20
-> -	mem_va =3D memremap(*mem_phys, *mem_size, MEMREMAP_WC);
-> -	if (!mem_va) {
-> -		dev_err(dev, "unable to map memory region %pa size %#zx\n", mem_phys, =
-*mem_size);
+>  	phys =3D res.start;
+> -	size =3D (size_t)resource_size(&res);
+> -	virt =3D memremap(phys, size, MEMREMAP_WC);
+> -	if (!virt) {
+> -		dev_err(dev, "unable to remap firmware memory\n");
 > -		ret =3D -ENOMEM;
-> -		goto err_release_fw;
+> -		goto out_release_firmware;
 > -	}
-> -
-> -	if (core->use_tz)
-> -		ret =3D qcom_mdt_load(dev, mdt, fwname, VENUS_PAS_ID,
-> -				    mem_va, *mem_phys, *mem_size, NULL);
-> -	else
-> +	if (core->use_tz) {
-> +		qcom_pas_context_init(&core->fw.pas_ctx, dev, VENUS_PAS_ID,
-> +				      *mem_phys, *mem_size);
-> +		ret =3D qcom_mdt_pas_load(&core->fw.pas_ctx, mdt, fwname, NULL);
-> +	} else {
+> +	qcom_pas_context_init(&ctx, dev, IPA_PAS_ID, phys, resource_size(&res));
+> =20
+> -	ret =3D qcom_mdt_load(dev, fw, path, IPA_PAS_ID, virt, phys, size, NULL=
+);
+> +	ret =3D qcom_mdt_pas_load(&ctx, fw, path, NULL);
+>  	if (ret) {
+>  		dev_err(dev, "error %d loading \"%s\"\n", ret, path);
+> -	} else {
+> -		ret =3D qcom_pas_auth_and_reset(IPA_PAS_ID);
+> -		if (ret)
+> -			dev_err(dev, "error %d authenticating \"%s\"\n", ret, path);
+> +		goto out_release_firmware;
+>  	}
 
 [Severity: Medium]
-Can this leak the PAS metadata buffer when TrustZone returns a non-zero
-res.result[0]?
+Can this leak the DMA coherent metadata buffer allocated in
+qcom_scm_pas_init_image() when TrustZone rejects the firmware metadata?
 
-Previously qcom_mdt_load() passed a NULL ctx, so qcom_scm_pas_init_image()
-always freed mdata_buf.  With qcom_mdt_pas_load(), venus_load_fw() passes
-a non-NULL ctx with keep_mdt_buf false into qcom_pas_init_image() ->
-qcom_scm_pas_init_image():
+Previously, qcom_mdt_load() passed a NULL PAS context, so
+qcom_scm_pas_init_image() always freed mdata_buf.  With a non-NULL ctx,
+when __qcom_scm_pas_init_image() returns 0 with a non-zero res.result[0],
+mdata_buf is saved in ctx->ptr instead of freed:
 
 drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
-    ...
+	...
 	ret =3D __qcom_scm_pas_init_image(dev, pas_id, mdata_phys, &res);
 	if (ret < 0 || !ctx) {
 		dma_free_coherent(dev, size, mdata_buf, mdata_phys);
@@ -128,23 +132,15 @@ drivers/firmware/qcom/qcom_scm.c:qcom_scm_pas_init_image() {
 	return ret ? : res.result[0];
 }
 
-When __qcom_scm_pas_init_image() returns 0 with a non-zero res.result[0],
-qcom_scm_pas_init_image() stores mdata_buf in ctx->ptr instead of freeing
-it, and qcom_scm_pas_prep_and_init_image() has the same issue on the
-use_tzmem path via no_free_ptr(mdata_buf).
+qcom_pas_init_image() only calls qcom_pas_metadata_release(ctx) when !ret,
+so returning non-zero res.result[0] skips cleanup and ipa_firmware_load()
+discards ctx on error, leaking the buffer.  The tzmem path in
+qcom_scm_pas_prep_and_init_image() has the same issue.
 
-qcom_pas_init_image() then checks if (!ret && ctx && !ctx->keep_mdt_buf)
-and skips qcom_pas_metadata_release(ctx) because ret is non-zero, leaving
-mdata_buf leaked.
-
-During error recovery, venus_sys_error_handler() retries venus_boot()
-every 10 ms on failure, and each retry zeroes core->fw.pas_ctx via
-qcom_pas_context_init(), leaking another coherent DMA (or TZMem) buffer.
-
-Checking both ret and res.result[0] before keeping mdata_buf in
-qcom_scm_pas_init_image() and qcom_scm_pas_prep_and_init_image() would
-prevent the leak.
+Freeing mdata_buf when res.result[0] is non-zero in the SCM init helpers
+(or releasing ctx->ptr in qcom_pas_init_image() regardless of ret when
+!ctx->keep_mdt_buf) would prevent the leak.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209192451.2978=
-605-1-mukesh.ojha@oss.qualcomm.com?part=3D5
+605-1-mukesh.ojha@oss.qualcomm.com?part=3D6
