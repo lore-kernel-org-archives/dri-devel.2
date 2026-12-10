@@ -2,43 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9198606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0DA606A32E
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHHinRSA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GfyVV9jV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3DEE210E058;
-	Thu, 10 Dec 2026 13:12:26 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1CCFE10E058
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 13:12:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4712D612D0;
- Thu, 10 Dec 2026 13:12:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06F51F0092B;
- Thu, 10 Dec 2026 13:12:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796908339;
- bh=m1pPmePhFVDRyuK7z9eonqELx5Y86CtHVKIjbPttBK0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=WHHinRSA9yXuQyX6KVxkVUGVu0wyEcOm0o9MDyANsnYlUGptYeHyuv/rsel93kicV
- 7tJ6EOz5GET2RQFti9hNo6kcQCYR1WPfxuqnXJ5qFjjLjCwTXaaVBfP3ybZIW0cSEQ
- tLVFyE9tDbC5w9PZby6GbMeMzW6Px6L0tmttyBheKbHkwzk+dKe6x2ask8S+5hC9ns
- WIEL+deDOMUJQfgt5eQeqN7qNEVtaRTR899aQmSiPm4E7zWl1JVzDUWh7SpSpi7f38
- Suo/77//VWVRIcrIqIyqT5fLMOqeh8GQNqcNeWPxdHy7SpKjoOAxeqvCU4uaimD//t
- wz+519W/Nwjtw==
-Message-ID: <sashiko-outbox-261124@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] misc: fastrpc: Sync mapped buffers around invocations
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-fix-fastrpc-v1-1-66a78df488c9@oss.qualcomm.com>
-References: <20261210-fix-fastrpc-v1-1-66a78df488c9@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E19710E8E1;
+	Thu, 10 Dec 2026 13:12:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F827112A98;
+ Thu, 10 Dec 2026 13:12:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796908366; x=1828444366;
+ h=message-id:subject:from:to:cc:date:in-reply-to:
+ references:content-transfer-encoding:mime-version;
+ bh=2D9jpYFsGFRQYsuMgJDnSzK/uaq82NXoitY6oDnAzXI=;
+ b=GfyVV9jVxCJf5dBaLA6Cm2M1eEAzojGY4PSuL7pYTbEhtfla4+y3gJqF
+ PLbvmBWHQi/zJtqEP3Wcab3kgZDPBA/WgHxw7+1/qPA1/xOgm5m0B8pZg
+ sSSCd2OznE72394Y8/SJZqU+7A7BLzlUepDTdQPRNsDYJNqgkMdeTNKXw
+ kOqyAxz2uhfYHzHyGemE48dkXX9ut4F1j5MypKGzlc6vWLHhkIWpD5TKX
+ 3RprRxumid20Y/WYPu+Cj1/zOImfhGo5UMYB3/+Bg2IGA25YVKBLh5O5Y
+ 8luyyPa5JpiaPOqNs1tO1SnHR409J5THFSZI8vTCvBqgFfPgY0ZALTxEc w==;
+X-CSE-ConnectionGUID: DtfjypGdRviifsRlK+Ergg==
+X-CSE-MsgGUID: 1IJ0riwVRVe/LAYxGhQ0XA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5804641"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5804641"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 05:12:45 -0800
+X-CSE-ConnectionGUID: yJnOuRv+RjiZQbf6yYvy6Q==
+X-CSE-MsgGUID: QmdnMfekQJeRluo7ZIlHWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15601218"
+Received: from ncintean-mobl1.ger.corp.intel.com (HELO [10.245.245.225])
+ ([10.245.245.225])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 05:12:44 -0800
+Message-ID: <a956422417be50cdf0def0bce4defded6cc5ded4.camel@linux.intel.com>
+Subject: Re: [PATCH v2 0/3] drm/xe/svm: Fix VMA lifetime during AUTORESET
+From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: Arvind Yadav <arvind.yadav@intel.com>, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, himal.prasad.ghimiray@intel.com, 
+ rodrigo.vivi@intel.com, tejas.upadhyay@intel.com
+Date: Thu, 10 Dec 2026 14:12:40 +0100
+In-Reply-To: <axnc3xcRApMeBAjx@gsse-cloud1.jf.intel.com>
+References: <20261209083755.3298600-1-arvind.yadav@intel.com>
+ <b061dd184948a562c85eddb86eaf6dcdbc8e702b.camel@linux.intel.com>
+ <axnc3xcRApMeBAjx@gsse-cloud1.jf.intel.com>
+Organization: Intel Sweden AB, Registration Number: 556189-6027
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:12:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,281 +69,247 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Critical] misc: fastrpc: dma_sync_single_range on coalesced sg in
-  fastrpc_map_sync()
-- [High] misc: fastrpc: u64 overflow in fastrpc_map_sync() underflows
-  sync size
-- [High] misc: fastrpc: UAF on CB device map->attach->dev in
-  fastrpc_map_sync()
-- [Medium] misc: fastrpc: direct DMA sync on imported dma-buf in
-  fastrpc_map_sync()
-- [Medium] misc: fastrpc: TOCTOU VMA lookup in fastrpc_put_args() syncs
-  wrong offset
-- [Medium] misc: fastrpc: DMA_FROM_DEVICE before input sync in
-  fastrpc_get_args()
-- [Medium] misc: fastrpc: unconditional mmap_read_lock and sg walk on
-  coherent devices
-- [Medium] misc: fastrpc: redundant cache sync on dma_alloc_coherent
-  buffers
-- [Low] misc: fastrpc: copy_to_user() error skips DMA sync in
-  fastrpc_put_args()
---
+On Wed, 2026-12-09 at 14:57 -0800, Matthew Brost wrote:
+> On Wed, Dec 09, 2026 at 10:35:42AM +0100, Thomas Hellstr=C3=B6m wrote:
+> > On Wed, 2026-12-09 at 14:07 +0530, Arvind Yadav wrote:
+> > > Fault service and SVM garbage collection both take vm->lock for
+> > > read.
+> > > AUTORESET can therefore replace and free a VMA while a fault
+> > > worker
+> > > still uses it. This caused a KASAN use-after-free in
+> > > __xe_svm_handle_pagefault().
+> >=20
+> > Wait, we shouldn't be modifying VMAs under a read VM lock and then
+> > patch over that with a refcount?
+> >=20
+>=20
+> The locking scheme is that the garbage collector lock + VM lock in
+> read
+> mode is enough to get exclusive access to the VMAs for modification.
+> However, if you destroy a VMA that another fault thread holds, this
+> becomes an issue.
 
-commit dfd4d69ae359226708e8b958f8b3418cb37b3363
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+But the vm lock is essentially there to protect vma insertion and
+removal, and whatever VMA state needing protection? Isn't the vm lock
+in write mode when doing this a strong invariant we can't violate?
+Meaning that the vm lock in read mode is enough to protect a vma from
+removal?=20
 
-misc: fastrpc: Sync mapped buffers around invocations
+Now vma tree traversing becomes "Yeah you need the vm lock in read mode
+and to avoid the tree structure corruption while traversing you also
+need the snap_mutex which was originally added for traversers that
+couldn't take the vm lock, but the tree structure may still change
+while traversing unless you are in the garbage collector, and you also
+need a vma reference when you drop the snap_mutex so the vma doesn't
+disappear under you".
 
-This commit adds cache maintenance around FastRPC invocations for mapped
-dma-buf arguments by syncing each argument's range for the device in
-fastrpc_get_args() and syncing output ranges back for the CPU in
-fastrpc_put_args().
+TBH I'm very much against this. Such things makes the driver
+unmaintainable even if it happens to work at the moment.
 
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index ea0adc8f8d750..b97d09259b5c5 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
-> @@ -1157,6 +1157,56 @@ static struct fastrpc_phy_page *fastrpc_phy_page_s=
-tart(struct fastrpc_invoke_buf
+>=20
+> > Wouldn't a VM lock in write mode fix this?
+>=20
+> My suggestion was to avoid taking the VM lock in write mode at all
+> costs
+> in the fault handler, as I didn't want to mess with the locking.
+>=20
+> >=20
+> > Refcounts in the VM is generally bad because IIRC vma refcounts vm
+>=20
+>=20
+> We certainly have a VM ref in the page fault handler, so I'm not sure
+> what the downside of holding a VMA ref would be. Both are transient
+> refs
+> held only for the duration of the fault handler.
 
-[ ... ]
+To me it sounds like a workaround for not wanting to take a proper lock
+for a potential latency issue, trading maintainability for
+optimizations which was why we abandoned the i915 driver?
 
-> +static void fastrpc_map_sync(struct fastrpc_map *map, u64 start, u64 len,
-> +			     enum dma_data_direction dir, bool for_device)
-> +{
-> +	struct device *dev =3D map->attach->dev;
-> +	struct scatterlist *sg;
-> +	u64 end, pos =3D 0;
-> +	unsigned int i;
+>=20
+> If we really don't want to refcount the VMA, another option is to
+> copy
+> it (or a subset of the information we need to resolve a fault) under
+> the
+> VMA lookup lock. I think this works, as AFAIK the VMA is a read-only
+> piece of memory in the fault handler.
+>=20
+> The general idea behind why all of this is safe is that if the VMA
+> changes, e.g., the garbage collector runs in parallel with a fault,
+> an
+> MMU notifier will have fired, and the fault will restart + we should
+> look up a new VMA. The only thing we need to ensure is that our local
+> VMA memory doesn't disappear out from under us.
 
-[Severity: Medium]
-Should a dma-buf importer call DMA-API sync primitives directly on an
-imported sg_table instead of delegating to the exporter?
+...and that it doesn't break when someone in the future tries to change
+the code and doesn't see this and that complex locking rule above.
 
-Calling dma_sync_*() on map->table bypasses exporter locking, skips kernel
-vmap cache maintenance (such as flush_kernel_vmap_range() in system_heap),
-breaks peer-to-peer or non-RAM exporters, and is incompatible with
-CONFIG_DMABUF_DEBUG where dma_buf_wrap_sg_table() clears page_link, offset,
-and length.  Delegating via dma_buf_end_cpu_access() and
-dma_buf_begin_cpu_access() lets the exporter sync its own unwrapped table.
+Thanks,
+Thomas
 
-> +
-> +	if (map->attr & FASTRPC_ATTR_SECUREMAP)
-> +		return;
 
-[Severity: Medium]
-Does this also run full-range cache maintenance on buffers allocated via
-FASTRPC_IOCTL_ALLOC_DMA_BUFF?
-
-Buffers exported with fastrpc_dma_buf_ops in fastrpc_dmabuf_alloc() are
-allocated with dma_alloc_coherent() and mapped to userspace with
-dma_mmap_coherent(), which maps them uncached (MT_NORMAL_NC) on non-coherent
-arm64 SoCs.  Syncing them on every invocation adds unnecessary cache
-maintenance proportional to buffer size; skipping sync when
-map->buf->ops =3D=3D &fastrpc_dma_buf_ops and the exporting buf->dev is
-non-coherent avoids this regression.
-
-> +
-> +	if (start >=3D map->size)
-> +		return;
-> +	end =3D min(start + len, map->size);
-
-[Severity: High]
-Can start + len overflow u64 and cause b - a to underflow?
-
-When fastrpc_map_create() hits a cached entry in fl->maps, it returns witho=
-ut
-checking len <=3D map->size, so userspace can pass an arbitrary u64 len to
-fastrpc_map_sync().  If 0 < start < map->size and start + len wraps below
-start, then end < start, and in a segment covering both, b < a causes b - a
-to underflow to near U64_MAX.
-
-Passing that size to dma_sync_single_range_for_{device,cpu}() performs
-out-of-bounds cache maintenance below the buffer, causing a kernel data abo=
-rt
-on arm64 across a DRAM bank boundary or crashing while walking mem_map on
-32-bit ARM.  Computing end =3D start + min(len, map->size - start) avoids t=
-he
-wraparound.
-
-> +
-> +	for_each_sgtable_dma_sg(map->table, sg, i) {
-> +		u64 seg_start =3D pos, seg_end =3D pos + sg_dma_len(sg);
-> +		u64 a, b;
-> +
-> +		pos =3D seg_end;
-> +		if (seg_end <=3D start)
-> +			continue;
-> +		if (seg_start >=3D end)
-> +			break;
-> +
-> +		a =3D max(seg_start, start);
-> +		b =3D min(seg_end, end);
-> +		if (for_device)
-> +			dma_sync_single_range_for_device(dev, sg_dma_address(sg),
-> +							 a - seg_start, b - a, dir);
-> +		else
-> +			dma_sync_single_range_for_cpu(dev, sg_dma_address(sg),
-> +						      a - seg_start, b - a, dir);
-> +	}
-
-[Severity: Critical]
-Can passing IOMMU-coalesced scatterlist segments to
-dma_sync_single_range_for_{device,cpu}() corrupt unrelated physical memory?
-
-When dma_buf_map_sgt_unlocked() maps a multi-page discontiguous dma-buf (su=
-ch
-as a system_heap buffer) through iommu_dma_map_sg(), __finalise_sg()
-coalesces disjoint physical pages into fewer DMA segments in table->nents
-with sg_dma_len(sg) spanning multiple non-contiguous pages.  Unlike
-iommu_dma_sync_sg_for_{cpu,device}(), iommu_dma_sync_single_for_{cpu,device=
-}()
-translates only the starting IOVA once via iommu_iova_to_phys() and calls
-arch_sync_dma_for_{cpu,device}(phys, size, dir) assuming physical contiguit=
-y.
-
-On non-coherent arm64 and ARM SoCs, arch_sync_dma_for_cpu() then invalidates
-D-cache lines linearly across [phys, phys + size), discarding dirty data in
-unrelated adjacent physical pages (or faulting on an unmapped physical hole)
-while leaving the remaining discontiguous pages of the dma-buf unsynced.
-
-[ ... ]
-
-> @@ -1213,17 +1263,15 @@ static int fastrpc_get_args(u32 kernel, struct fa=
-strpc_invoke_ctx *ctx)
->  			continue;
-> =20
->  		if (ctx->maps[i]) {
-> -			struct vm_area_struct *vma =3D NULL;
-> +			u64 off =3D fastrpc_map_offset(ctx->args[i].ptr);
-> =20
->  			rpra[i].buf.pv =3D (u64) ctx->args[i].ptr;
-> -			pages[i].addr =3D ctx->maps[i]->dma_addr;
-> +			pages[i].addr =3D ctx->maps[i]->dma_addr + off;
-> =20
-> -			mmap_read_lock(current->mm);
-> -			vma =3D vma_lookup(current->mm, ctx->args[i].ptr);
-> -			if (vma)
-> -				pages[i].addr +=3D (ctx->args[i].ptr & PAGE_MASK) -
-> -						 vma->vm_start;
-> -			mmap_read_unlock(current->mm);
-> +			fastrpc_map_sync(ctx->maps[i],
-> +					 off + (ctx->args[i].ptr & ~PAGE_MASK), len,
-> +					 i < inbufs ? DMA_TO_DEVICE : DMA_FROM_DEVICE,
-> +					 true);
-
-[Severity: Medium]
-Can syncing output buffers with DMA_FROM_DEVICE in ctx->olaps order discard
-dirty input data when buffers overlap?
-
-fastrpc_get_buff_overlaps() sorts input and output arguments together by
-ascending start address and descending end address via olaps_cmp().  If an
-output buffer starts before or encloses an overlapping input buffer, its
-DMA_FROM_DEVICE sync runs before the input buffer's DMA_TO_DEVICE sync.
-
-On 32-bit ARM, arch_sync_dma_for_device(..., DMA_FROM_DEVICE) invalidates L1
-and outer caches without cleaning (v7_dma_inv_range and outer_inv_range),
-discarding the overlapping CPU input data before it is cleaned to RAM.  Usi=
-ng
-DMA_TO_DEVICE or DMA_BIDIRECTIONAL for the pre-invoke sync avoids this and
-matches the commit message.
-
-[ ... ]
-
-> @@ -1313,7 +1361,15 @@ static int fastrpc_put_args(struct fastrpc_invoke_=
-ctx *ctx,
->  	inbufs =3D REMOTE_SCALARS_INBUFS(ctx->sc);
-> =20
->  	for (i =3D inbufs; i < ctx->nbufs; ++i) {
-> -		if (!ctx->maps[i]) {
-> +		if (ctx->maps[i]) {
-> +			u64 ptr =3D ctx->args[i].ptr;
-> +
-> +			if (ctx->args[i].length)
-> +				fastrpc_map_sync(ctx->maps[i],
-> +						 fastrpc_map_offset(ptr) + (ptr & ~PAGE_MASK),
-> +						 ctx->args[i].length,
-> +						 DMA_FROM_DEVICE, false);
-
-[Severity: High]
-Can fastrpc_map_sync() dereference a freed context-bank device during DSP
-subsystem restart or rpmsg removal?
-
-dma_buf_attach() stores sess->dev in attach->dev without taking a
-get_device() reference, and fastrpc_internal_invoke() calls fastrpc_put_arg=
-s()
-before checking ctx->retval =3D=3D -EPIPE:
-
-CPU0                            CPU1
-fastrpc_rpmsg_remove()
-  fastrpc_notify_users()
-    ctx->retval =3D -EPIPE
-    complete(&ctx->work)
-  fastrpc_cb_devices_destroy()
-    platform_device_unregister()
-                                fastrpc_internal_invoke()
-                                  fastrpc_wait_for_completion()
-                                  fastrpc_put_args()
-                                    fastrpc_map_sync()
-                                      dma_sync_single_range_for_cpu()
-                                        iommu_get_dma_domain(dev)
-                                          <-- use-after-free
-
-Once platform_device_unregister() runs, dev is freed and dev->iommu_group is
-cleared, causing a use-after-free or NULL pointer dereference in
-iommu_get_dma_domain().
-
-[Severity: Medium]
-Can calling fastrpc_map_offset(ptr) a second time in fastrpc_put_args()
-invalidate the wrong offset in the dma-buf?
-
-While fastrpc_internal_invoke() waits for DSP completion, another thread in
-current->mm can unmap, remap, or split the VMA at ptr.  Re-querying
-current->mm then returns 0 or a shifted offset, leaving the DSP's actual
-output range stale in CPU caches and invalidating an unrelated range of the
-dma-buf.  Saving the offset computed in fastrpc_get_args() in kernel-private
-ctx state avoids the second lookup.
-
-[Severity: Medium]
-Are the syncs actually no-ops on cache-coherent devices, as the commit
-message states?
-
-fastrpc_put_args() unconditionally calls fastrpc_map_offset(ptr) before
-fastrpc_map_sync(), acquiring mmap_read_lock(current->mm) on every mapped
-output buffer even on coherent SoCs (such as SM8550) and on
-FASTRPC_ATTR_SECUREMAP mappings, doubling mmap_lock read contention on the
-invoke path.
-
-In addition, fastrpc_map_sync() enters for_each_sgtable_dma_sg() without an
-early dma_dev_need_sync(dev) check; since fastrpc_cb_init() leaves
-max_segment_size at the 64 KiB default, large buffers are walked across
-hundreds or thousands of segments twice per invocation even on coherent
-devices.
-
-> +		} else {
->  			void *src =3D (void *)(uintptr_t)rpra[i].buf.pv;
->  			void *dst =3D (void *)(uintptr_t)ctx->args[i].ptr;
->  			u64 len =3D rpra[i].buf.len;
-
-[Severity: Low]
-If copy_to_user() fails for an unmapped output buffer and jumps to
-cleanup_fdlist, are later mapped output buffers left unsynced for the CPU?
-
-Exiting the loop early skips fastrpc_map_sync(..., DMA_FROM_DEVICE, false)
-for any remaining mapped output buffers that the DSP has already written to,
-leaving their CPU cache lines stale.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-fix-fastrp=
-c-v1-1-66a78df488c9@oss.qualcomm.com?part=3D1
+>=20
+> Matt
+>=20
+> > which refcounts xef, which the drm core typically expects to be
+> > freed
+> > after close completes because then the drm core drops the module
+> > refcount. Extending the refcount chain further will make this hard
+> > to
+> > follow and fragile.
+> >=20
+> > Thanks,
+> > Thomas
+> >=20
+> >=20
+> >=20
+> > >=20
+> > > Following Matt's suggestion, add VMA references for fault service
+> > > and
+> > > SVM prefetch. Replace VMAs during AUTORESET instead of changing
+> > > attributes that readers may still use. If a fault finds that its
+> > > VMA
+> > > was replaced, look it up again and retry with the new attributes.
+> > >=20
+> > > Also flush pending SVM garbage collection before querying VMA
+> > > attributes, so queries see resets from completed CPU unmaps
+> > >=20
+> > > =C2=A0=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > =3D=3D
+> > > =C2=A0BUG: KASAN: slab-use-after-free in
+> > > __xe_svm_handle_pagefault+0x297/0x1460 [xe]
+> > > =C2=A0Read of size 8 at addr ffff88813f879b70 by task
+> > > kworker/u65:3/3115
+> > >=20
+> > > =C2=A0CPU: 0 UID: 0 PID: 3115 Comm: kworker/u65:3 Kdump: loaded
+> > > Tainted: G
+> > > S=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 W=C2=A0 O=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 7.3.0-lgci-xe-svm-22oct #16 PREEMPT(full)
+> > > =C2=A0Tainted: [S]=3DCPU_OUT_OF_SPEC, [W]=3DWARN, [O]=3DOOT_MODULE
+> > > =C2=A0Hardware name: ASUS System Product Name/PRIME Z790-P WIFI, BIOS
+> > > 1002
+> > > 03/31/2023
+> > > =C2=A0Workqueue: xe_page_fault_work_queue xe_pagefault_queue_work [xe=
+]
+> > > =C2=A0Call Trace:
+> > > =C2=A0 <TASK>
+> > > =C2=A0 dump_stack_lvl+0x91/0xf0
+> > > =C2=A0 print_report+0xd1/0x610
+> > > =C2=A0 ? __xe_svm_handle_pagefault+0x297/0x1460 [xe]
+> > > =C2=A0 ? __virt_addr_valid+0x1b2/0x350
+> > > =C2=A0 ? kasan_complete_mode_report_info+0x6a/0x210
+> > > =C2=A0 ? __xe_svm_handle_pagefault+0x297/0x1460 [xe]
+> > > =C2=A0 kasan_report+0xa3/0xe0
+> > > =C2=A0 ? __xe_svm_handle_pagefault+0x297/0x1460 [xe]
+> > > =C2=A0 __asan_load8+0x8b/0xe0
+> > > =C2=A0 __xe_svm_handle_pagefault+0x297/0x1460 [xe]
+> > > =C2=A0 ? lock_acquire+0x1b0/0x320
+> > > =C2=A0 ? xe_vm_find_overlapping_vma+0x88/0x310 [xe]
+> > > =C2=A0 ? __pfx___xe_svm_handle_pagefault+0x10/0x10 [xe]
+> > > =C2=A0 ? rcu_is_watching+0x21/0x60
+> > > =C2=A0 ? __mutex_lock+0x1172/0x18b0
+> > > =C2=A0 ? find_held_lock+0x31/0x90
+> > > =C2=A0 ? xe_vm_find_overlapping_vma+0xa1/0x310 [xe]
+> > > =C2=A0 ? __kasan_check_write+0x14/0x30
+> > > =C2=A0 ? __mutex_unlock_slowpath+0x10f/0x660
+> > > =C2=A0 ? __pfx___mutex_unlock_slowpath+0x10/0x10
+> > > =C2=A0 ? mutex_unlock+0x12/0x20
+> > > =C2=A0 ? xe_vm_find_overlapping_vma+0xa1/0x310 [xe]
+> > > =C2=A0 xe_svm_handle_pagefault+0x5c/0x140 [xe]
+> > > =C2=A0 xe_pagefault_queue_work+0x19ad/0x2450 [xe]
+> > > =C2=A0 process_one_work+0x5ae/0xdd0
+> > > =C2=A0 ? __lock_acquire+0x58a/0x2820
+> > > =C2=A0 ? __schedule+0x22a6/0x3670
+> > > =C2=A0 ? __pfx_process_one_work+0x10/0x10
+> > > =C2=A0 ? __pfx_xe_pagefault_queue_work+0x10/0x10 [xe]
+> > > =C2=A0 ? assign_work+0xe4/0x1d0
+> > > =C2=A0 worker_thread+0x3b4/0x6a0
+> > > =C2=A0 ? __pfx_worker_thread+0x10/0x10
+> > > =C2=A0 kthread+0x204/0x250
+> > > =C2=A0 ? kthread+0xf1/0x250
+> > > =C2=A0 ? __pfx_kthread+0x10/0x10
+> > > =C2=A0 ret_from_fork+0x465/0x6a0
+> > > =C2=A0 ? __pfx_ret_from_fork+0x10/0x10
+> > > =C2=A0 ? __switch_to+0x26f/0x740
+> > > =C2=A0 ? __pfx_kthread+0x10/0x10
+> > > =C2=A0 ret_from_fork_asm+0x1a/0x30
+> > > =C2=A0 </TASK>
+> > >=20
+> > > =C2=A0Allocated by task 522570:
+> > > =C2=A0 kasan_save_stack+0x26/0x60
+> > > =C2=A0 kasan_save_track+0x14/0x40
+> > > =C2=A0 kasan_save_alloc_info+0x37/0x60
+> > > =C2=A0 __kasan_kmalloc+0xc3/0xd0
+> > > =C2=A0 __kmalloc_cache_noprof+0x2b4/0x6c0
+> > > =C2=A0 xe_vma_create+0xe3/0xe60 [xe]
+> > > =C2=A0 new_vma+0x416/0x540 [xe]
+> > > =C2=A0 vm_bind_ioctl_ops_parse+0xc3e/0x1110 [xe]
+> > > =C2=A0 xe_vm_alloc_vma+0x243/0xd60 [xe]
+> > > =C2=A0 xe_vm_alloc_madvise_vma+0x92/0xd0 [xe]
+> > > =C2=A0 xe_vm_madvise_ioctl+0x783/0x14f0 [xe]
+> > > =C2=A0 drm_ioctl_kernel+0x143/0x200
+> > > =C2=A0 drm_ioctl+0x419/0x790
+> > > =C2=A0 xe_drm_ioctl+0x9e/0xf0 [xe]
+> > > =C2=A0 __x64_sys_ioctl+0xd5/0x130
+> > > =C2=A0 x64_sys_call+0x2b5/0x27e0
+> > > =C2=A0 do_syscall_64+0xef/0x6c0
+> > > =C2=A0 entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> > >=20
+> > > =C2=A0Freed by task 17929:
+> > > =C2=A0 kasan_save_stack+0x26/0x60
+> > > =C2=A0 kasan_save_track+0x14/0x40
+> > > =C2=A0 kasan_save_free_info+0x3b/0x60
+> > > =C2=A0 __kasan_slab_free+0x6f/0xa0
+> > > =C2=A0 kfree+0x2bb/0x600
+> > > =C2=A0 xe_vma_free+0x5a/0x70 [xe]
+> > > =C2=A0 xe_vma_destroy_late+0xae/0xf0 [xe]
+> > > =C2=A0 xe_vma_destroy+0xda/0xf20 [xe]
+> > > =C2=A0 xe_vm_alloc_vma+0x304/0xd60 [xe]
+> > > =C2=A0 xe_vm_alloc_cpu_addr_mirror_vma+0x8f/0xd0 [xe]
+> > > =C2=A0 xe_svm_garbage_collector+0x388/0x5d0 [xe]
+> > > =C2=A0 xe_svm_garbage_collector_work_func+0x2a/0x40 [xe]
+> > > =C2=A0 process_one_work+0x5ae/0xdd0
+> > > =C2=A0 worker_thread+0x3b4/0x6a0
+> > > =C2=A0 kthread+0x204/0x250
+> > > =C2=A0 ret_from_fork+0x465/0x6a0
+> > > =C2=A0 ret_from_fork_asm+0x1a/0x30
+> > >=20
+> > > Changes in v2:
+> > > - Use VMA references instead of taking vm->lock for write. (Matt)
+> > > - Replace AUTORESET VMAs and preserve old attributes for readers.
+> > > - Recheck the VMA before acquiring an SVM range.
+> > > - Hold VMA references for SVM prefetch.
+> > > - Avoid the GC mutex for BO and userptr lookup hits.
+> > > - Flush pending GC before querying VMA attributes.
+> > > - Split the changes into three patches.
+> > >=20
+> > > Arvind Yadav (3):
+> > > =C2=A0 drm/xe: Add reference counting to VMAs
+> > > =C2=A0 drm/xe/svm: Fix VMA use-after-free during AUTORESET
+> > > =C2=A0 drm/xe/svm: Flush AUTORESET work before querying VMA attribute=
+s
+> > >=20
+> > > =C2=A0drivers/gpu/drm/xe/xe_pagefault.c |=C2=A0=C2=A0 5 +-
+> > > =C2=A0drivers/gpu/drm/xe/xe_svm.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+ |=C2=A0 94 +++++++++++++++---------
+> > > ---
+> > > =C2=A0drivers/gpu/drm/xe/xe_svm.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+ |=C2=A0=C2=A0 4 +-
+> > > =C2=A0drivers/gpu/drm/xe/xe_vm.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 | 103
+> > > +++++++++++++++++++++++++++-
+> > > --
+> > > =C2=A0drivers/gpu/drm/xe/xe_vm.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 |=C2=A0 20 ++++++
+> > > =C2=A0drivers/gpu/drm/xe/xe_vm_types.h=C2=A0 |=C2=A0 17 ++++-
+> > > =C2=A06 files changed, 186 insertions(+), 57 deletions(-)
