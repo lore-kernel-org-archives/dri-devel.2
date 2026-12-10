@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0107B606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56813606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTjMLknz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8VRNLw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 72C9510E3D6;
-	Thu, 10 Dec 2026 02:39:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEC1B10E3D6
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:39:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B8DD010E4DA;
+	Thu, 10 Dec 2026 02:39:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75D2D10E4DA
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 02:39:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C09AF61201;
- Thu, 10 Dec 2026 02:39:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680501F0092B;
- Thu, 10 Dec 2026 02:39:11 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5DD684348D;
+ Thu, 10 Dec 2026 02:39:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3711F0092B;
+ Thu, 10 Dec 2026 02:39:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796870351;
- bh=Doxh5aHMYMs5vjYN085Xlfi1JEIQNMIJ1QFH8bsXpfk=;
+ s=k20260515; t=1796870388;
+ bh=GMXk0D/pWq2G8wrfMRgUyZYxSe5ARthY6fGaqEAskBE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KTjMLknzhpyfmbRMSqWq3mrzoHuXv+ht0//p2L1oe0mK8rEPxAimNNhlDmc2/gCig
- s/xfrCZ2n3DBs1fdud27oxUv4ub3/dzGX/l80SCgy758dhedigLS8ZZfNA9c38BGLe
- fwjn7nXZZvC3lkApio0hN+sOxjyClQFAoIkw5HXHZeLk8nkltV7fMuSa35wVUob3QZ
- sjycrxb42dWVG9RL3EJ+baoMJntpLV2S7IN9RARdR50y4SiXdJ1OOA6L+YlubK7yIc
- LSkslbm+uAmXj5OX11V9jFrOkCwI5WHEfWYgGSteVNrSUWT/ROn9drgy2W85eHmaRN
- MDSozyyXvDynQ==
-Message-ID: <sashiko-outbox-259998@kernel.org>
+ b=Hm8VRNLwXnnaEvr15W04fRiiEDvXYdVD+902g44D7ZguE7o3gFWKBQgmuDco6PtuA
+ U2ZASxkVJPUVcnWzLkVkMPvW7GEMZ3wqaMw6Fu9R8fBjiBSPBK1xSnfnop93k/V4z3
+ 5AlvwAAoYgZJMGgcMe+zX9/WjELKTrSsZ0cN1HSWo+8STWiDbWcljSgusGsw1bWzPB
+ pNcmcRXmCMEC7qKRqb80miH20CDkKo0NKaUayQm82r8M6+aQsRk3NL5AhOazluMZSx
+ FIpWM5EnluUYiZDnAjZQNBzGNdr1UXzgYqqSfNWmjcRTIQ19U+Ta8ex7gNiDvr//To
+ nj/jWN1bWIWFw==
+Message-ID: <sashiko-outbox-259999@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/3] drm/rockchip: vop: Drop
- rockchip_drm_dma_attach/detach_device()
+Subject: Re: [RFC PATCH 1/3] drm/rockchip: Use the IOMMU default domain and
+ switch to GEM DMA helpers
 To: "Chaoyi Chen" <kernel@airkyi.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210020651.167-3-kernel@airkyi.com>
+In-Reply-To: <20261210020651.167-2-kernel@airkyi.com>
 References: <20261210020651.167-1-kernel@airkyi.com>
- <20261210020651.167-3-kernel@airkyi.com>
+ <20261210020651.167-2-kernel@airkyi.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 02:39:11 +0000
+Date: Thu, 10 Dec 2026 02:39:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,119 +60,212 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/rockchip: rockchip_drm_init_iommu() fails with -EBUSY on
-  ARM32 multi-VOP
-- [Medium] drm/rockchip: vop_enable() breaks git bisect with -EBUSY at
-  parent commit
-- [Medium] drm/rockchip: vop_crtc_atomic_disable() uses async
-  pm_runtime_put()
+- [High] drm/rockchip: removing ARM_DMA_USE_IOMMU handling breaks 32-bit
+  ARM IOMMU
+- [High] drm/rockchip: rockchip_gem_alloc_buf() forces vmap on IOMMU
+  dumb buffers
+- [High] drm/rockchip: missing dma_set_max_seg_size() breaks ARM32 PRIME
+  imports
+- [Low] drm/rockchip: commit message wrongly claims switch to GEM DMA
+  helpers
 --
 
-commit 19982a038e0a7a0ba13e76e94371bd7fe7ad5eb8
+commit 3ebf647cf37452a110de4f31f9d5bd84b4464045
 Author: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-drm/rockchip: vop: Drop rockchip_drm_dma_attach/detach_device()
+drm/rockchip: Use the IOMMU default domain and switch to GEM DMA helpers
 
-This commit removes the rockchip_drm_dma_attach_device() and
-rockchip_drm_dma_detach_device() calls from vop_enable() and
-vop_crtc_atomic_disable(), relying on runtime PM in the rockchip-iommu
-driver to manage the MMU state.
+This commit replaces the private unmanaged IOMMU paging domain and drm_mm
+allocator with the first IOMMU-backed VOP's default domain, attaching other
+VOPs to it during bind.  It also converts GEM buffer allocation, mmap, and
+PRIME import/export to use the DMA mapping API on drm_dev_dma_dev().
 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/dr=
-m/rockchip/rockchip_drm_vop.c
-> index b418545adcf22..033ca366f436b 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-> @@ -636,19 +636,6 @@ static int vop_enable(struct drm_crtc *crtc, struct =
-drm_crtc_state *old_state)
->  	if (WARN_ON(ret < 0))
->  		goto err_disable_core;
-> =20
-> -	/*
-> -	 * Slave iommu shares power, irq and clock with vop.  It was associated
-> -	 * automatically with this master device via common driver code.
-> -	 * Now that we have enabled the clock we attach it to the shared drm
-> -	 * mapping.
-> -	 */
-> -	ret =3D rockchip_drm_dma_attach_device(vop->drm_dev, vop->dev);
-> -	if (ret) {
-> -		DRM_DEV_ERROR(vop->dev,
-> -			      "failed to attach dma mapping, %d\n", ret);
-> -		goto err_disable_dclk;
-> -	}
-> -
->  	spin_lock(&vop->reg_lock);
->  	for (i =3D 0; i < vop->len; i +=3D 4)
->  		writel_relaxed(vop->regsbak[i / 4], vop->regs + i);
+> drm/rockchip: Use the IOMMU default domain and switch to GEM DMA helpers
+> ...
+> So it's time to use the IOMMU default domain and switch to GEM DMA
+> helper:
 
-[Severity: High]
-Can relying solely on rockchip_drm_init_iommu() for IOMMU attachment break
-32-bit ARM platforms with multiple VOPs (such as RK3288)?
+[Severity: Low]
+Is the commit message accurate about switching to GEM DMA helpers?
 
-When CONFIG_ARM_DMA_USE_IOMMU is enabled, iommu_get_default_domain_type()
-sets each group's default_domain to IOMMU_DOMAIN_IDENTITY, while
-arm_setup_iommu_dma_ops() allocates and attaches a separate unmanaged
-paging domain per VOP during probe.
-
-Without first detaching and releasing that per-device mapping via
-arm_iommu_detach_device() and arm_iommu_release_mapping(),
-rockchip_drm_init_iommu() calls iommu_attach_device() for the secondary
-VOP, and __iommu_attach_group() returns -EBUSY because group->domain is
-neither default_domain nor blocking_domain.  This aborts
-rockchip_drm_bind() and breaks display initialization on boot.
-
-[Severity: Medium]
-Does splitting this removal out of commit "drm/rockchip: Use the IOMMU
-default domain and switch to GEM DMA helpers" break git bisect?
-
-At that preceding commit, rockchip_drm_init_iommu() already attaches
-secondary VOPs to private->domain, while rockchip_drm_dma_attach_device()
-still unconditionally calls iommu_attach_device(private->domain, dev) from
-vop_enable().
-
-On the first CRTC enable for a secondary VOP (such as vopl on RK3399),
-__iommu_attach_group() sees group->domain is already a non-default domain
-and returns -EBUSY.  Folding this removal into that preceding commit (or
-returning early in rockchip_drm_dma_attach_device() when already attached)
-would preserve bisectability.
+The diff keeps struct rockchip_gem_object and its custom callbacks in
+rockchip_drm_gem.c rather than adopting drm_gem_dma_helper APIs such as
+struct drm_gem_dma_object or DRM_GEM_DMA_DRIVER_OPS.  Instead, it switches
+the backing implementation to direct kernel DMA mapping API calls
+(dma_alloc_attrs(), dma_mmap_attrs(), and dma_get_sgtable_attrs()).
 
 [ ... ]
 
-> @@ -767,11 +752,6 @@ static void vop_crtc_atomic_disable(struct drm_crtc =
-*crtc,
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/dr=
+m/rockchip/rockchip_drm_drv.c
+> index 350fc18106ec7..31a55f1339655 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+
+[ ... ]
+
+> @@ -59,15 +56,6 @@ int rockchip_drm_dma_attach_device(struct drm_device *=
+drm_dev,
+>  	if (!private->domain)
+>  		return 0;
 > =20
->  	vop->is_enabled =3D false;
-> =20
-> -	/*
-> -	 * vop standby complete, so iommu detach is safe.
-> -	 */
-> -	rockchip_drm_dma_detach_device(vop->drm_dev, vop->dev);
+> -	if (IS_ENABLED(CONFIG_ARM_DMA_USE_IOMMU)) {
+> -		struct dma_iommu_mapping *mapping =3D to_dma_iommu_mapping(dev);
 > -
->  	clk_disable(vop->dclk);
->  	vop_core_clks_disable(vop);
->  	pm_runtime_put(vop->dev);
+> -		if (mapping) {
+> -			arm_iommu_detach_device(dev);
+> -			arm_iommu_release_mapping(mapping);
+> -		}
+> -	}
+> -
+>  	ret =3D iommu_attach_device(private->domain, dev);
+>  	if (ret) {
+>  		DRM_DEV_ERROR(dev, "Failed to attach iommu device\n");
 
-[Severity: Medium]
-Can the asynchronous pm_runtime_put(vop->dev) here leave the VOP power
-domain and IOMMU enabled after component unbind?
+[ ... ]
 
-With rockchip_drm_dma_detach_device() removed, disabling the IOMMU hardware
-in rk_iommu_suspend() depends on vop->dev completing runtime suspend.  In
-rockchip_drm_unbind(), drm_atomic_helper_shutdown() calls
-vop_crtc_atomic_disable(), which queues an async suspend on pm_wq.
+> @@ -88,58 +76,91 @@ void rockchip_drm_dma_detach_device(struct drm_device=
+ *drm_dev,
 
-Immediately afterwards, the same thread runs component_unbind_all() ->
-vop_unbind() -> pm_runtime_disable(dev).  __pm_runtime_barrier() cancels
-that pending suspend request instead of running it, leaving vop->dev, its
-power domain, and its linked iommu->dev runtime-active with IOMMU paging
-enabled while unbound (and rockchip_iommu_cleanup() does not detach the
-primary VOP).
+[ ... ]
 
-Using pm_runtime_put_sync(vop->dev) here would ensure the suspend completes
-before vop_unbind().
+> -	private->domain =3D iommu_paging_domain_alloc(private->iommu_dev);
+> -	if (IS_ERR(private->domain)) {
+> -		ret =3D PTR_ERR(private->domain);
+> -		private->domain =3D NULL;
+> -		return ret;
+> -	}
+> +	private->domain =3D iommu_get_domain_for_dev(private->iommu_dev);
+> +	if (!private->domain)
+> +		return 0;
+> =20
+> -	geometry =3D &private->domain->geometry;
+> -	start =3D geometry->aperture_start;
+> -	end =3D geometry->aperture_end;
+> +	list_for_each_entry(dma_dev, &private->iommu_devs, list) {
+> +		if (iommu_get_domain_for_dev(dma_dev->dev) =3D=3D private->domain)
+> +			continue;
+> =20
+> -	DRM_DEBUG("IOMMU context initialized (aperture: %#llx-%#llx)\n",
+> -		  start, end);
+> -	drm_mm_init(&private->mm, start, end - start + 1);
+> -	mutex_init(&private->mm_lock);
+> +		ret =3D iommu_attach_device(private->domain, dma_dev->dev);
+
+[Severity: High]
+Does removing the CONFIG_ARM_DMA_USE_IOMMU handling break IOMMU attachment
+on 32-bit ARM Rockchip SoCs?
+
+On 32-bit ARM, CONFIG_ROCKCHIP_IOMMU selects CONFIG_ARM_DMA_USE_IOMMU,
+which forces group->default_domain to IOMMU_DOMAIN_IDENTITY, and
+arm_setup_iommu_dma_ops() pre-attaches each VOP to its own unmanaged
+dma_iommu_mapping->domain before rockchip_drm_bind() runs.  On dual-VOP
+SoCs such as RK3288, rockchip_drm_init_iommu() calls
+iommu_attach_device(private->domain, dma_dev->dev) for the second VOP while
+it is still attached to its own unmanaged domain, so
+__iommu_attach_group() fails with -EBUSY and breaks driver bind.
+
+This regression reverses 8490cad4dc4e ("drm/rockchip: Detach from ARM DMA
+domain in attach_device").  In this commit, single-VOP 32-bit ARM SoCs also
+fail with -EBUSY in vop_enable() -> rockchip_drm_dma_attach_device(),
+though commit "drm/rockchip: vop: Drop rockchip_drm_dma_attach/detach_devic=
+e()"
+later drops those calls while leaving the dual-VOP bind failure unresolved.
+
+Sharing the ARM DMA mapping via arm_iommu_detach_device() and
+arm_iommu_attach_device() under CONFIG_ARM_DMA_USE_IOMMU (as in
+exynos_drm_dma.c) would avoid the -EBUSY failure.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_gem.c b/drivers/gpu/dr=
+m/rockchip/rockchip_drm_gem.c
+> index b55113a7a00b9..e50d752d61e31 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_gem.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_gem.c
+> @@ -20,153 +18,19 @@
+
+[ ... ]
+
+> -static int rockchip_gem_alloc_dma(struct rockchip_gem_object *rk_obj,
+> +static int rockchip_gem_alloc_buf(struct rockchip_gem_object *rk_obj,
+>  				  bool alloc_kmap)
+>  {
+>  	struct drm_gem_object *obj =3D &rk_obj->base;
+>  	struct drm_device *drm =3D obj->dev;
+> +	struct rockchip_drm_private *private =3D drm->dev_private;
+> =20
+>  	rk_obj->dma_attrs =3D DMA_ATTR_WRITE_COMBINE;
+> =20
+> -	if (!alloc_kmap)
+> +	if (!alloc_kmap && !private->domain)
+>  		rk_obj->dma_attrs |=3D DMA_ATTR_NO_KERNEL_MAPPING;
+> =20
+> -	rk_obj->kvaddr =3D dma_alloc_attrs(drm->dev, obj->size,
+> +	rk_obj->kvaddr =3D dma_alloc_attrs(drm_dev_dma_dev(drm), obj->size,
+>  					 &rk_obj->dma_addr, GFP_KERNEL,
+>  					 rk_obj->dma_attrs);
+
+[Severity: High]
+Does omitting DMA_ATTR_NO_KERNEL_MAPPING and switching to dma_alloc_attrs()
+force permanent kernel vmalloc mappings for every IOMMU-backed userspace
+dumb buffer?
+
+Previously, rockchip_gem_alloc_iommu() only called vmap() when alloc_kmap
+was true.  On 32-bit ARM (CONFIG_ARM_DMA_USE_IOMMU),
+arm_iommu_alloc_attrs() honors DMA_ATTR_NO_KERNEL_MAPPING, so dropping it
+whenever private->domain is set maps every userspace dumb buffer into the
+small 32-bit vmalloc region and can exhaust vmalloc space with -ENOMEM.
+
+On 64-bit ARM (CONFIG_IOMMU_DMA), iommu_dma_alloc() ignores
+DMA_ATTR_NO_KERNEL_MAPPING and always runs vmap()/vunmap() on blocking
+non-contiguous dma_alloc_attrs() allocations, triggering cross-CPU kernel
+TLB shootdowns during normal framebuffer churn once freed buffers exceed
+lazy_max_pages().  Avoiding upfront kernel mappings under CONFIG_IOMMU_DMA
+requires dma_alloc_noncontiguous() with on-demand vmap().
+
+[ ... ]
+
+> @@ -450,86 +247,32 @@ struct sg_table *rockchip_gem_prime_get_sg_table(st=
+ruct drm_gem_object *obj)
+
+[ ... ]
+
+>  struct drm_gem_object *
+>  rockchip_gem_prime_import_sg_table(struct drm_device *drm,
+>  				   struct dma_buf_attachment *attach,
+>  				   struct sg_table *sg)
+>  {
+> -	struct rockchip_drm_private *private =3D drm->dev_private;
+>  	struct rockchip_gem_object *rk_obj;
+> -	int ret;
+> +
+> +	if (drm_prime_get_contiguous_size(sg) < attach->dmabuf->size) {
+> +		DRM_ERROR("buffer chunks must be mapped contiguously\n");
+> +		return ERR_PTR(-EINVAL);
+> +	}
+
+[Severity: High]
+Can PRIME dma-buf imports larger than 64 KiB fail with -EINVAL here on
+32-bit ARM because dma_set_max_seg_size() is never called on the VOP DMA
+device?
+
+Neither Rockchip DRM nor rockchip-iommu configures max_segment_size on
+private->iommu_dev, leaving dma_get_max_seg_size() at the default 64 KiB.
+On 32-bit ARM (CONFIG_ARM_DMA_USE_IOMMU), arm_iommu_map_sg() splits
+multi-entry scatterlists at 64 KiB and allocates each chunk with a separate
+first-fit __alloc_iova() call, so an alignment hole or freed-buffer gap in
+IOVA space yields non-contiguous chunks that fail this check and break
+zero-copy GPU or video imports.
+
+On 64-bit ARM (CONFIG_IOMMU_DMA), keeping the 64 KiB default also prevents
+__finalise_sg() from coalescing output segments above 64 KiB and triggers
+CONFIG_DMA_API_DEBUG warnings on imported segments longer than 64 KiB.
+Calling dma_set_max_seg_size(private->iommu_dev, UINT_MAX) (as in
+mtk_drm_drv.c and exynos_drm_dma.c) avoids both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210020651.167-=
-1-kernel@airkyi.com?part=3D2
+1-kernel@airkyi.com?part=3D1
