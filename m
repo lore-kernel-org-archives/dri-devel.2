@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30391606A325
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6491606A32F
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBaZgHsX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec/i71ws
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 910411128BD;
-	Thu, 10 Dec 2026 08:44:04 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66F8E1128B8;
- Thu, 10 Dec 2026 08:43:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 493E110E15B;
+	Thu, 10 Dec 2026 08:45:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D4A7910E115;
+ Thu, 10 Dec 2026 08:45:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0860243382;
- Thu, 10 Dec 2026 08:43:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFE41F00A11;
- Thu, 10 Dec 2026 08:43:57 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3EF536231E;
+ Thu, 10 Dec 2026 08:45:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E029B1F00A18;
+ Thu, 10 Dec 2026 08:45:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796892237;
- bh=HJu0Cxb2D/ppenPoOlj5/LEMwdFPbZBUCG0jKYK0jxs=;
+ s=k20260515; t=1796892308;
+ bh=qArThGChGJ36+OjouqM9MG9n+yOkklNkUnQIICMnGE0=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=nBaZgHsXH0yV/CciNazuidYwMkYwLwNtEKv23Jg/573HH0Gp9yDU01Gd2NfWmJE1N
- khqpCesG+F5NtmCTXQiacfSNAFqV7d6atGE4UeL6nLa7V8Qhm0kIwIGjC+/IWscw53
- JR0fnX+4AnEJvAMCJhz/cIc+i0/fYMhibw3W8VE3gTxq7KcwsiQNYHabn8mF9g+4Db
- C2yqI2rFat0h5sJUjDOMJOkysfs033H2VzHoBkza2Ln6FHYTG/IBh1rKvVS6i9ev+N
- +gtDnBV9lTOdT0FVSY62QXeXlXYr5bunxqiTnf6zhw0MjC87pssJdFLlauGFF5IV7y
- azxwtjS8a+Igw==
-Message-ID: <sashiko-outbox-260557@kernel.org>
+ b=ec/i71wsCSLR5YLgjuef29Ar20tiejgvGtNIUUo57ouYFSoxYmGjBAG8dN4V1mk2u
+ H46L3g4UlLyPQffkXobUbwvug677zzcv828oKT4cCN4ZaXuQLKFTYNobKHDOcrGned
+ nolLW283A0yyJhtpLR8NcP4B3c8IKsG6SVfKXJBWdE9vzWrC0ong2UF22xPwD4qUdE
+ 3SepYW0ff8RFSmHHrNlHkif1VopDjfkHV9qGI/ldgn+syn+RGFPDJM5+TB2upcffIS
+ BcYOcbmqInGImXlur3oHqLPqLrIR165fTLev/bHInBB2BrlnpvwduElK9YKkUOO+0U
+ LDoZ+SqpreK0Q==
+Message-ID: <sashiko-outbox-260562@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 11/13] drm/dp: Add a helper for the DP BW margin
- overhead
+Subject: Re: [PATCH v7 09/13] drm/i915/dp: Select the symbol TG Data M/N
+ matching the active PLL
 To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-11-3565f5ad9bf3@intel.com>
+In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-9-3565f5ad9bf3@intel.com>
 References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
- <20261210-vlk-64036-dp-symbol-tg-v7-11-3565f5ad9bf3@intel.com>
+ <20261210-vlk-64036-dp-symbol-tg-v7-9-3565f5ad9bf3@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:43:57 +0000
+Date: Thu, 10 Dec 2026 08:45:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,58 +60,86 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/dp: wrong DRM_DP_OVERHEAD_* flag names in
-  drm_dp_bw_margin_overhead() doc
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915/dp: stale dp_symbol_tg Data M/N in
+  intel_encoders_update_prepare()
+- [Medium] drm/i915/dp: unlocked dp_symbol_tg M/N mutation in
+  icl_set_active_port_dpll()
 --
 
-commit 48ba92cea6f04778fa699a3e95f89a66ab1b4db5
+commit 809d0bd564ea7444262361e0c130ad9013b3bd39
 Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-drm/dp: Add a helper for the DP BW margin overhead
+drm/i915/dp: Select the symbol TG Data M/N matching the active PLL
 
-This commit splits the SSC/REF_CLK and FEC margin overhead calculation out
-of drm_dp_bw_overhead() into a new exported helper,
-drm_dp_bw_margin_overhead().
+This commit adds an .is_ssc_enabled DPLL manager hook (implemented for
+xe3plpd) and calls intel_dp_symbol_tg_select_mn() from
+icl_set_active_port_dpll() to select the DP symbol timing generator Data M/N
+values matching the active PLL's SSC state.
 
-> diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/di=
-splay/drm_dp_helper.c
-> index 2b6ce05556b0d..8dc873fa643e8 100644
-> --- a/drivers/gpu/drm/display/drm_dp_helper.c
-> +++ b/drivers/gpu/drm/display/drm_dp_helper.c
-> @@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int=
- pixels, int dsc_slice_count,
->  EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
+> diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/=
+drm/i915/display/intel_dpll_mgr.c
+> index b28fa4785c60a..b99cf41c2646b 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+
+[ ... ]
+
+> @@ -3313,6 +3315,9 @@ void icl_set_active_port_dpll(struct intel_crtc_sta=
+te *crtc_state,
 > =20
->  /**
-> - * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-> - * @lane_count: DP link lane count
-> - * @hactive: pixel count of the active period in one scanline of the str=
-eam
-> - * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-> - * @bpp_x16: bits per pixel in .4 binary fixed point
-> + * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP =
-link stream
->   * @flags: DRM_DP_OVERHEAD_x flags
->   *
-> - * Calculate the BW allocation overhead of a DP link stream, depending
-> - * on the link's
-> - * - @lane_count
-> - * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
-> - * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
-> + * Calculate the part of the BW allocation overhead of a DP link stream =
-which
-> + * only depends on the link's
->   * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
->   * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
+>  	crtc_state->intel_dpll =3D port_dpll->pll;
+>  	crtc_state->dpll_hw_state =3D port_dpll->hw_state;
+> +
+> +	/* The DP symbol TG Data M/N depends on if the active PLL uses SSC */
+> +	intel_dp_symbol_tg_select_mn(crtc_state);
+>  }
 
-[Severity: Low]
-Should these flag names use the DRM_DP_BW_OVERHEAD_ prefix instead of
-DRM_DP_OVERHEAD_?  The macros defined in include/drm/display/drm_dp_helper.h
-and checked in drm_dp_bw_margin_overhead() are DRM_DP_BW_OVERHEAD_FEC and
-DRM_DP_BW_OVERHEAD_SSC_REF_CLK, so the doc names nonexistent flags.
+[Severity: Medium]
+Does intel_encoders_update_prepare() also need to copy dp_symbol_tg.data_m
+and dp_symbol_tg.data_n from old_crtc_state?
+
+icl_set_active_port_dpll() now updates Data M/N at commit time alongside
+intel_dpll and dpll_hw_state, which intel_encoders_update_prepare() copies
+from old_crtc_state for non-modeset commits as fixed in a59308a5fb23
+("drm/i915: Fix fastsets on TypeC ports following a non-blocking modeset").
+
+When a non-blocking Type-C modeset switches between an SSC-enabled LT PHY P=
+LL
+and a TBT PLL after a later commit duplicates the preliminary state, a
+fastset triggers a pipe state mismatch warning in verify_crtc_state(), and a
+plane flip leaves stale Data M/N in crtc->base.state.
+
+Copying data_m and data_n from old_crtc_state->dp_symbol_tg in
+intel_encoders_update_prepare() avoids this without breaking BIOS-inherited
+readout states whose dp_symbol_tg.mn[] array is zeroed.
+
+[Severity: Medium]
+Can intel_dp_symbol_tg_select_mn() race with a concurrent atomic check
+duplicating crtc->base.state?
+
+During a non-blocking modeset, intel_atomic_commit() swaps new_crtc_state
+into crtc->base.state, queues the commit work, and drops crtc->base.mutex.
+The worker later calls icl_set_active_port_dpll() without crtc->base.mutex
+and writes all four 64-bit dp_symbol_tg.data_m/data_n fields in-place:
+
+kworker (Commit A)                   CPU1 (Commit B)
+intel_atomic_commit_tail()
+  ...
+  icl_set_active_port_dpll()
+    intel_dp_symbol_tg_select_mn()
+      tg->data_m[0] =3D ...;
+                                     drm_atomic_get_crtc_state()
+                                       intel_crtc_duplicate_state()
+                                         kmemdup(crtc->state, ...)  <-- race
+      tg->data_n[1] =3D ...;
+
+Because drm_atomic_get_crtc_state() and intel_atomic_check() do not wait for
+Commit A's hw_done, a concurrent ioctl such as DRM_MODE_ATOMIC_TEST_ONLY or
+a fastset can read a torn mix of SSC-enabled and SSC-disabled Data M/N
+values, causing a KCSAN data race or spurious fastset failures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-vlk-64036-=
-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com?part=3D11
+dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com?part=3D9
