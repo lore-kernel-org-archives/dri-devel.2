@@ -2,64 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889CF606A330
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E049A606A31A
+	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BnuXP1kE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3e9+JMZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A427F10E34C;
-	Thu, 10 Dec 2026 22:45:02 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 177B310E34C
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 22:44:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796942694;
- bh=pWNkb8pkHtBWzgcCqQ7/377l1muy4tviumHAFylw4AI=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=BnuXP1kEjX+ms/JG0+Npf3ST0onjHzBeqXEEt28cDU/2Q2E1RG8b1vYZWLjOlA70M
- zM5fgNZk1qFF7bI7RHPtJBE5cLmFUe4MgcDAj+ZcziBJteUjoJbRPt5Ls9DG9YJXhq
- QW9ga3QsMiEwZJiM6FixOIa8PS0hnPBCI4PmSoMdwggipcYR7nO2Yi7wh/Iz8uIK0C
- 8avgT4A7zPyclqnNarDDqd80aweHQNLftxdGKU9Q9Yl3gbnySk3ozHHlTl4ESU6bUo
- tVTQ6UjUXuSHkY0AmB8A5Iqp0ax40BPOvCpB0Kz6h3kGuFWDaOKRb5+gq32EcDyTBc
- PdfL2uXRNtf0w==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange x25519) (No client certificate requested)
- (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id D72AE17E03FF;
- Thu, 10 Dec 2026 23:44:53 +0100 (CET)
-Message-ID: <5cd21fa4-fac1-4d36-97c4-19b6f64daeae@collabora.com>
-Date: Fri, 11 Dec 2026 00:44:53 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3813D112F8D;
+	Thu, 10 Dec 2026 22:56:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D020B10E71A;
+ Thu, 10 Dec 2026 22:56:08 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id E3E09612A3;
+ Thu, 10 Dec 2026 22:56:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5171F0092B;
+ Thu, 10 Dec 2026 22:56:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796943367;
+ bh=nDvlHyrPoTSt4/AViG7LolabytZxxWRih8AdLBKwG2M=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=J3e9+JMZnn+QHvQPR+bxucLBV2Pm7AittKu6khtZjrdjsiA8aOaC7QzXN+TqOzxFF
+ EQ9cTo+mjy/OgSvfP/JNuZbkid84Dxl1ID9tAXVW4ptJNNJP8+4V3ylYP7MAs/CduG
+ yfwSHdvK2BgFk4VE9EIJq43J8DK/n2fyWXy1WbvmEHBmwmue6vA5QBjk0U3jRORIbD
+ oeNwpahvQ0iUr1dCtpqHx4sZdjNkNJ37QAi7CG2sWMoqD2FPUin6aK6faVuduV+tfu
+ UfkeIzQXt/owZ0NGGSi0VrcOWYrWvvp/kP4GISllgFmPb+2Evyz4OS/LrVYKaXu32E
+ gLkOfk0bu5wGA==
+Message-ID: <sashiko-outbox-262182@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/xe/pm: Skip flat CCS TT eviction for suspend-to-idle
+To: =?utf-8?b?xYF1a2FzeiBTb2JhbGE=?= <lsobala1@gmail.com>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
+References: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Skip audio infoframe clear when
- off
-To: Daniel Golle <daniel@makrotopia.org>, sashiko-bot@kernel.org
-Cc: Frank Zhang <rmxpzlb@gmail.com>, Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
- <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Sugar Zhang <sugar.zhang@rock-chips.com>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <0a97c0848f480651ae1cc53ca461f0373d5fa481.1796609448.git.daniel@makrotopia.org>
- <sashiko-outbox-258570@kernel.org>
- <179692929240.1375443.1580997866861419125@makrotopia.org>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <179692929240.1375443.1580997866861419125@makrotopia.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 22:56:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,75 +49,74 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 9:07 PM, Daniel Golle wrote:
-> On Wed, Dec 09, 2026 at 11:16:37AM +0000, sashiko-bot@kernel.org wrote:
->> [Severity: High]
->> Can this unlocked check on hdmi->tmds_char_rate race with PHY power-off
->> in dw_hdmi_qp_bridge_atomic_disable() or PHY power-on in
->> dw_hdmi_qp_bridge_atomic_enable()?
-> 
-> Yes. The test only narrows the window. atomic_disable() clears
-> tmds_char_rate and calls phy.ops->disable() without taking any lock the
-> ALSA path holds, so a PCM close running at the same time can pass the
-> test and still reach PKTSCHED_PKT_EN after the PHY is off. The existing
-> tests in dw_hdmi_qp_audio_enable(), dw_hdmi_qp_audio_prepare() and
-> dw_hdmi_qp_audio_disable() have the same gap, and atomic_enable()
-> publishes tmds_char_rate before phy.ops->init().
-> 
->> Publishing hdmi->tmds_char_rate only after a successful
->> hdmi->phy.ops->init() and serializing it with PHY power transitions under
->> a lock ordered consistently with connector->hdmi.infoframes.lock would
->> close both windows.
-> 
-> Frank Zhang's v8 [1] does that. It writes tmds_char_rate under
-> hdmi->mutex after phy.ops->init() and clears it under the same mutex
-> before phy.ops->disable(), and every audio and audio infoframe callback
-> tests it with hdmi->mutex held around its register accesses. The
-> infoframe paths take connector->hdmi.infoframes.lock first and
-> hdmi->mutex inside it, and atomic_enable() releases hdmi->mutex before
-> drm_atomic_helper_connector_hdmi_update_infoframes(), so the order is
-> the same everywhere.
-> 
-> Its dw_hdmi_qp_bridge_clear_audio_infoframe() contains the early return
-> this patch adds, under the lock. v8 was posted two days before this
-> patch and I missed it. Please consider this patch withdrawn in favour of
-> Frank's.
-> 
->> [Severity: Medium]
->> Does returning early here leave stale audio packet enable bits in
->> PKTSCHED_PKT_EN active after the next DPMS wake?
-> 
-> As far as the code goes, yes, provided PKTSCHED_PKT_EN keeps its value
-> while the HDPTX PHY is off. I have not checked that on hardware. After a
-> PCM close during DPMS off, the clear callback returns early and
-> dw_hdmi_qp_audio_disable_regs() is skipped as well, so on wake the ACR,
-> AUDS and AUDI enables are still set while no stream is open. v8 returns
-> early in the same place and behaves the same way.
-> 
-> The next prepare goes through dw_hdmi_qp_bridge_write_audio_infoframe(),
-> which clears and rewrites the infoframe and the enables, so the stale
-> state lasts until audio is opened again. Which state is intended after a
-> close is not clear from the driver either: the comment in
-> dw_hdmi_qp_audio_disable_regs() says ACR, AUDI and AUDS stay on after a
-> close for sink compatibility, while the clear callback switches them off
-> on every close with the display on.
-> 
-> Frank, Cristian: which of the two do you consider correct? If it is
-> "off", clearing the three bits in atomic_disable() before
-> phy.ops->disable() would make the DPMS case match, and it could go on
-> top of v8.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/xe: xe_bo_evict_all_user() skips TT eviction on SR-IOV VF
+  s2idle
+--
 
-I think that's an inconsistency that should be handled separately, i.e. decide
-based on some extensive testing and/or additional research whether the clear
-hook should keep ACR/AUDS/AUDI enabled, as the comment says, or whether the
-comment should go.
+commit 11a6d60caec00c63239c6122ae48245faf36fe78
+Author: =C5=81ukasz Sobala <lsobala1@gmail.com>
 
-Cristian
+drm/xe/pm: Skip flat CCS TT eviction for suspend-to-idle
+
+This commit passes an s2idle flag into xe_bo_evict_all_user() so that
+integrated GPUs with flat CCS skip evicting user BOs from XE_PL_TT to
+XE_PL_SYSTEM during suspend-to-idle.
+
+> diff --git a/drivers/gpu/drm/xe/xe_bo_evict.c b/drivers/gpu/drm/xe/xe_bo_=
+evict.c
+> index 7661fca7f278f..24ad5e6c45221 100644
+> --- a/drivers/gpu/drm/xe/xe_bo_evict.c
+> +++ b/drivers/gpu/drm/xe/xe_bo_evict.c
+
+[ ... ]
+
+> @@ -130,8 +132,13 @@ int xe_bo_evict_all_user(struct xe_device *xe)
+>  		 *
+>  		 * This can be further improved by only evicting objects that we know =
+have actually
+>  		 * used a compression enabled PAT index.
+> +		 *
+> +		 * During suspend-to-idle all system memory, including stolen memory, =
+keeps its
+> +		 * contents, so the CCS state survives. Evicting there only costs time=
+ on suspend
+> +		 * and stalls userspace on resume, when every BO has to be moved back =
+on next use.
+>  		 */
+> -		if (mem_type =3D=3D XE_PL_TT && (IS_DGFX(xe) || !xe_device_has_flat_cc=
+s(xe)))
+> +		if (mem_type =3D=3D XE_PL_TT &&
+> +		    (IS_DGFX(xe) || !xe_device_has_flat_ccs(xe) || s2idle))
+>  			continue;
+
+[Severity: High]
+Can skipping XE_PL_TT eviction during s2idle corrupt compressed user BOs
+in an SR-IOV VF guest?
+
+After xe_bo_evict_all() skips TT eviction, xe_pm_suspend() still runs
+xe_gt_suspend() -> xe_uc_suspend() -> xe_guc_softreset().  On a VF,
+xe_guc_softreset() sends XE_GUC_ACTION_CLIENT_SOFT_RESET, wiping GuC's
+VF state and its registered CCS save/restore contexts.
+
+If the hypervisor pauses and live-migrates the VM during guest s2idle,
+GuC cannot save flat CCS metadata from host stolen memory and the driver
+never evicted the BOs into guest RAM.  After resuming on the destination
+host, those BOs stay in XE_PL_TT with invalid CCS metadata.
+
+Excluding VFs from the s2idle skip (s2idle && !IS_SRIOV_VF(xe)) would
+avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-xe-s2idle-=
+no-evict-v1-1-96c43a44e590@gmail.com?part=3D1
