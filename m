@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83DE606A697
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB819606A68D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sny/MSCe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5IVC/In
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3D89610E8B0;
-	Fri, 11 Dec 2026 08:52:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75B8310E352;
- Fri, 11 Dec 2026 08:52:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5632B10E2AF;
+	Fri, 11 Dec 2026 08:52:33 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4EEE10E2AF;
+ Fri, 11 Dec 2026 08:52:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1C09544128;
- Fri, 11 Dec 2026 08:52:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B22C1F0092B;
- Fri, 11 Dec 2026 08:52:10 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1FFFD601FE;
+ Fri, 11 Dec 2026 08:52:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724B11F0093B;
+ Fri, 11 Dec 2026 08:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796979131;
- bh=pPJEyEUVX80eUiHw4czaOsmeqNLaCR0FOPEAJ6snh9E=;
+ s=k20260515; t=1796979146;
+ bh=y0RGHXkXKkS813OKSDTmvBR4i34cC9ggvrjSyhLGKXY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Sny/MSCexfFo3NqbWAaQg8k5QW1pDwGOhqKj6ecxQ95QufpMSQeqRkUbi1djGBb+c
- cCu0H2wT14Ug13B8PSwjvQHi0kOJQlp5+XXSwiafdE1Y3eyjD9QFwH8dOlGKdYey8I
- SSzHo9jSEpanm+z3MY0Q5AMSPclCx/u9kulzpKuao610hR2cQzs96eVh4Un0LI0tBc
- Oa/15VzVtxx1PBadTYqB2C/cqCGNdLAiHCnQddV6gGmPAEu5iGdT09MWzT6D0z68xy
- ORzQvlkgwREvMK6MsQ1QcSAbbHDyeaZNIGXn2+pCDPoN5pxFZ5bSLU3duJJklkFAXq
- vFnPrFUoNwcmw==
-Message-ID: <sashiko-outbox-262923@kernel.org>
+ b=N5IVC/InPjDuEyiyayEbS2YSPxgqDFyvbrQKweZNReCdtLS2Hp8M29VfIMKlTUa9+
+ JBGxNJQmxLZu+jYqhTEJr0ltOTeymQx7p44dDGlYdpQfu4UTK6LVDaS+J/Vd3esLZS
+ ZANlu0j9uu5fj9KJkdp0/+nDAjduhnl2xYFi3TYpEw21lIIbNqSkyN/b9pR7HpC9Ta
+ Ai0vHHbK2VxyempK7Kj5fVNHkHzjnGk+XvVijVtQB4RnMs+QXMGQGTO9pyBTb11qzF
+ OstBZbLTXjRTg7VIfCLE9Xcob1f+WMdhiWKBYrkmUQy1MhD0Qk4oYf+5ya8XFO0IyF
+ SlupcsRN2LbGg==
+Message-ID: <sashiko-outbox-262925@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/17] dma-shared-buf: Add dma_shared_buf_map()
+Subject: Re: [PATCH 03/17] dma-shared-buf: Add struct dma_shared_buf
 To: "Alistair Popple" <apopple@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org,
  vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-7-7bb2331c1de5@nvidia.com>
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-3-7bb2331c1de5@nvidia.com>
 References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-7-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-3-7bb2331c1de5@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:52:10 +0000
+Date: Fri, 11 Dec 2026 08:52:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,101 +56,105 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dma-buf: commit message and kernel-doc contradict
-  dma_shared_buf_map()
+- [Medium] dma-shared-buf: over-allocates dma_addr_list in
+  dma_shared_buf_map_addrs()
 --
 
-commit 2902a588d7675e3fac5cb20859c7cad9f42acf68
+commit 268cd22de4956e5ace5715308601c627a7c82780
 Author: Alistair Popple <apopple@nvidia.com>
 
-dma-shared-buf: Add dma_shared_buf_map()
+dma-shared-buf: Add struct dma_shared_buf
 
-This commit adds dma_shared_buf_map(), a helper for dma-buf exporters to
-map a buffer using a default type preference order.
+This commit introduces the dma-shared-buf helper library to map physical
+memory ranges (system memory or PCI P2P MMIO) into an opaque
+dma_shared_buf holding a dma_addr_list for dma-buf importers.
 
 > diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
 d-buf.c
-> index 969703f1c47af..4c74f1b0bde3a 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
+> new file mode 100644
+> index 0000000000000..e89c724753ebd
+> --- /dev/null
 > +++ b/drivers/dma-buf/dma-shared-buf.c
-> @@ -522,6 +522,63 @@ dma_shared_buf_map_iommufd(struct p2pdma_provider *p=
-rovider,
->  }
->  EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_iommufd, "DMA_BUF");
-> =20
-> +/**
-> + * dma_shared_buf_map - Helper for an exporter to call to map a buffer
-> + *                      according to mutually accepted types
-> + * @dev: The importing device
-> + * @dir: Direction of the DMA transfer
-> + * @types: Mask of enum dma_shared_buf_type describing which types the
-> + *         exporter accepts.
-> + * @provider: The p2pdma provider of all of @ranges when they are PCI MM=
-IO,
-> + *            NULL for system memory
+> @@ -0,0 +1,338 @@
+
 [ ... ]
-> + * Convenience function for exporters that can map more than one type. P=
-2P
-> + * types are chosen in preference to system memory types when permitted.
-> + * Exporters with a different preference order can call the map helpers
-> + * directly.
-> + *
-> + * The P2P types are for MMIO only and require @provider so are skipped =
-if none
-> + * is provided.
-[ ... ]
-> +struct dma_shared_buf *
-> +dma_shared_buf_map(struct device *dev, enum dma_data_direction dir,
-> +		   unsigned int types, struct p2pdma_provider *provider,
-> +		   const struct phys_vec *ranges, size_t nr_ranges,
-> +		   unsigned long attrs)
+
+> +static int dma_shared_buf_map_addrs(struct dma_shared_buf *shared_buf,
+> +				    struct p2pdma_provider *provider,
+> +				    const struct phys_vec *ranges,
+> +				    size_t nr_ranges, unsigned long attrs)
 > +{
-> +	if (types & DMA_SHARED_BUF_IOMMUFD)
-> +		return dma_shared_buf_map_iommufd(provider, ranges, nr_ranges);
+
+[ ... ]
+
+> +	addrs =3D kvzalloc(struct_size(addrs, ranges, nr_ranges), GFP_KERNEL);
+> +	if (!addrs)
+> +		return -ENOMEM;
+> +	addrs->size =3D size;
+> +	addrs->nr_ranges =3D nr_ranges;
+> +	addrs->attrs =3D attrs;
 > +
 > +	if (provider) {
-> +		if (types & DMA_SHARED_BUF_P2P_DMA_LIST)
-> +			return dma_shared_buf_map_p2p_dma_list(dev, dir,
-> +							       provider, ranges,
-> +							       nr_ranges);
-> +		if (types & DMA_SHARED_BUF_P2P_SGT)
-> +			return dma_shared_buf_map_p2p_sgt(dev, dir, provider,
-> +							  ranges, nr_ranges);
-> +
-> +		/* MMIO is never mapped as a system memory type */
-> +		return ERR_PTR(-EOPNOTSUPP);
+> +		switch (pci_p2pdma_map_type(provider, dev)) {
+> +		case PCI_P2PDMA_MAP_BUS_ADDR:
+> +			for (i =3D 0; i < nr_ranges; i++) {
+> +				addrs->ranges[i].addr =3D
+> +					pci_p2pdma_bus_addr_map(provider,
+> +								ranges[i].paddr);
+> +				addrs->ranges[i].len =3D ranges[i].len;
+> +			}
+> +			addrs->bus_addr =3D true;
+> +			goto out;
+> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
+> +			addrs->attrs |=3D DMA_ATTR_MMIO;
+> +			break;
+> +		default:
+> +			ret =3D -EINVAL;
+> +			goto err_free;
+> +		}
 > +	}
 > +
-> +	if (types & DMA_SHARED_BUF_DMA_LIST)
-> +		return dma_shared_buf_map_dma_list(dev, dir, ranges, nr_ranges,
-> +						   attrs);
-> +	if (types & DMA_SHARED_BUF_SGT)
-> +		return dma_shared_buf_map_sgt(dev, dir, ranges, nr_ranges,
-> +					      attrs);
-> +	return ERR_PTR(-EOPNOTSUPP);
-> +}
+> +	if (dma_iova_try_alloc(dev, &addrs->state, 0, size)) {
+> +		for (i =3D 0; i < nr_ranges; i++) {
+> +			ret =3D dma_iova_link(dev, &addrs->state,
+> +					    ranges[i].paddr, mapped,
+> +					    ranges[i].len, dir, addrs->attrs);
+> +			if (ret)
+> +				goto err_iova;
+> +			mapped +=3D ranges[i].len;
+> +		}
+> +		ret =3D dma_iova_sync(dev, &addrs->state, 0, mapped);
+> +		if (ret)
+> +			goto err_iova;
+> +		addrs->ranges[0].addr =3D addrs->state.addr;
+> +		addrs->ranges[0].len =3D mapped;
+> +		addrs->nr_ranges =3D 1;
+> +		goto out;
+> +	}
 
-[Severity: Low]
-Do the commit message and kernel-doc match what dma_shared_buf_map()
-actually does?
+[Severity: Medium]
+Does this over-allocate addrs on the IOMMU path?  When dma_iova_try_alloc()
+succeeds, all nr_ranges segments coalesce into a single IOVA entry
+(addrs->nr_ranges =3D 1), while the full nr_ranges allocation stays pinned
+until dma_shared_buf_unmap() frees it.
 
-The commit message and kernel-doc say P2P types are preferred over system
-memory types with fallback to system memory.  Instead, the helper checks
-DMA_SHARED_BUF_IOMMUFD first, partitions P2P and system memory strictly by
-@provider without fallback, and prefers DMA_LIST over SGT within each.
+For a fragmented 1 GiB buffer of 4 KiB pages (262,144 ranges), this falls
+back to vmalloc and pins ~4 MiB of unused memory per mapping when only one
+range entry is needed.  Unsupported pci_p2pdma_map_type() results also
+allocate and zero addrs only to free it immediately.
 
-Also, @types is documented as the types the exporter accepts rather than
-the mutually accepted types (importer types filtered by exporter support).
-Clarifying both prevents exporter authors from passing an unfiltered mask
-or assuming P2P falls back to system memory.
+Checking pci_p2pdma_map_type() and calling dma_iova_try_alloc() with a local
+struct dma_iova_state before kvzalloc() (as dma_buf_phys_vec_to_sgt() does)
+would size addrs to 1 entry on the IOVA path and skip allocation when P2P
+routing is unsupported.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D7
+red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D3
