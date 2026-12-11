@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A649606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A329
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDWnuyKs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P0b0r0yN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 495F6112534;
-	Fri, 11 Dec 2026 06:51:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3FBCC112966;
+	Fri, 11 Dec 2026 06:51:31 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 005E71125D0;
- Fri, 11 Dec 2026 06:51:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF5131125CA;
+ Fri, 11 Dec 2026 06:51:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796971879; x=1828507879;
+ t=1796971874; x=1828507874;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
- b=kDWnuyKsj7MZxbxPkwp/+6511DYU/Dq4/UBmFkdEBbDS1i6NnYNEHsMh
- kIvxlEe8codcMjOf9HRX587jopTob9vosFpJXDTv37jvDDuZ/agwJnvZL
- SWyCHl7JG2m0TiMYFGkFKAWw/iCTFDTqTSXN9yS9hOZInT9Zx4H+zn4sP
- xrr3Iqb9lMwTBbkwX0BnBpHn53zkgscSYluPtbcrAwhtX8btnc+YYyE6+
- yjqL4285Zbn2e/U7tIzOD655CqhkI5jiE2j7MoHczb6YilDrQhecOWLd2
- Vhz0tVCqcnTyxJ/14ekYny2cReAbzMrU05QeP3wXUdVSNJ23bLCqdj4iG A==;
-X-CSE-ConnectionGUID: KmvWtJWDQOGxu3n2Hl6JFA==
-X-CSE-MsgGUID: uwik8mdPRL6kT5U/UMkr7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912856"
+ bh=waQM9G9i0s8sOZX5laf1UNDEWLH9WhfpOmVmthLTtck=;
+ b=P0b0r0yNumgYSFUgYIXQE5BCfGC6STbg7orLpmHbNfNkWKQ7lqAWEs4V
+ huP9GtEk2uCgMAm4mBzGv4LwZog1kxRNSEjZh2MI2Jb3ygEFH8KtzKdLW
+ iVusn8/OEiCHYCkMo3/uoZSjRybVTI1SSzFIMmQkuFZS1DARnIsKpVeAq
+ hzoGy+UwfONV9B7QIYC0eHNtlX5zQqUMA2Pnb8gzVuP4lB4ShaR9Um09T
+ Q3jIh0jFseaLqXpXSM9dh0yXaQFfRaZjXhCrkJZVPZtpTcMYvgbkziT7k
+ ivjsyWHJsgqw9QrcPhRhNT9O5t1tcHRgWOEjZpc05RNTLTxZ6hqB/fami g==;
+X-CSE-ConnectionGUID: SgHGxExfR4udnQ/ucw4X5A==
+X-CSE-MsgGUID: GCc4oIuLQpi15mhDJ4tRQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912838"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912856"
+   d="scan'208";a="5912838"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:54 -0800
-X-CSE-ConnectionGUID: LbBcw/VyT8qos9+TeVyiDQ==
-X-CSE-MsgGUID: B0kikzmUSLGu26+3dGrmfQ==
+X-CSE-ConnectionGUID: eT3HKmGWRVa+A5K74wmJ9w==
+X-CSE-MsgGUID: WSwERCL3T/iYbKezSSkObw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347261"
+   d="scan'208";a="16347255"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 22:50:53 -0800
+ 10 Dec 2026 22:50:52 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -53,9 +53,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v8 19/29] drm/xe: Add IOVA-based xe_res_cursor variant
-Date: Thu, 10 Dec 2026 22:50:32 -0800
-Message-Id: <20261211065042.961733-20-matthew.brost@intel.com>
+Subject: [PATCH v8 17/29] drm/xe: Add Kconfig.profile options for BO defrag
+ configuration
+Date: Thu, 10 Dec 2026 22:50:30 -0800
+Message-Id: <20261211065042.961733-18-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
@@ -82,20 +83,29 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
-the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
-is described by a struct dma_iova_state and is a single contiguous IOVA
-range, so the cursor walks it as one segment.
+Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
+- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
+  work run
+- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
+- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
+  interval
 
-Add an is_iova flag to struct xe_res_cursor to distinguish this case.
-When set, xe_res_dma() returns the IOVA backing the current position
-(state->addr + cursor offset), xe_res_next() advances within the single
-contiguous segment, and xe_res_is_vram() returns false since IOVA
-mappings never point to same-device VRAM.
+Update xe_bo.c to use these Kconfig options as defaults via #ifdef
+guards, maintaining backward compatibility with hardcoded values when
+not configured.
 
-The flag is explicitly cleared in the existing xe_res_first(),
-xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
-values cannot leak into the new path.
+Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
+set less than 2M by returning early from xe_bo_defrag_update() (and
+xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
+worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
+limit is at least 2M. A limit of 2M or more must be 2M aligned, which
+is enforced with a BUILD_BUG_ON.
+
+v4:
+ - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
+ - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
+v8:
+ - Fix size limit comment, any value below 2M disables defrag (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -111,124 +121,155 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_res_cursor.h | 52 +++++++++++++++++++++++++++++-
- 1 file changed, 51 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.c         | 33 +++++++++++++++++++++++++++++-
+ 2 files changed, 63 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
-index c3a037e5f34e..b3ff92b4d837 100644
---- a/drivers/gpu/drm/xe/xe_res_cursor.h
-+++ b/drivers/gpu/drm/xe/xe_res_cursor.h
-@@ -24,6 +24,7 @@
- #ifndef _XE_RES_CURSOR_H_
- #define _XE_RES_CURSOR_H_
+diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+index dd3985e502b8..32bc358e6968 100644
+--- a/drivers/gpu/drm/xe/Kconfig.profile
++++ b/drivers/gpu/drm/xe/Kconfig.profile
+@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
+ 	  set kept younger than this is never backed up and can cause OOM.
+ 	  Only set if that risk is preferred over thrashing a hot working
+ 	  set. 0 disables.
++
++config DRM_XE_BO_DEFRAG_SIZE_LIMIT
++	int "Maximum bytes to defrag per work run"
++	default 33554432
++	range 0 1073741824
++	help
++	  Maximum number of bytes the defrag worker will process in a single run
++	  before yielding and rescheduling itself. Set to less than large page
++	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
++	  defrag move synchronously reallocates and re-copies a BO's backing
++	  store, which is not free. If a large
++	  number of BOs become eligible at once, processing them all in one
++	  worker run would hold things up for a long, unbounded stretch.
++	  Instead, cap the work done per run and requeue, spreading the defrag
++	  effort out over time.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MS
++	int "Default delay before defrag worker run (ms)"
++	default 25
++	range 1 1000
++	help
++	  Default delay before (re)running the defrag worker, in milliseconds.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++	int "Upper bound for defrag worker interval (ms)"
++	default 15000
++	range 100 1000000
++	help
++	  Upper bound for the (exponentially backed off) defrag worker interval,
++	  in milliseconds, so repeated failures don't push the retry arbitrarily
++	  far out. 15000 ms = 15 seconds.
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 9b21ca2b0801..5a38298d00bc 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -62,17 +62,34 @@
+  * Only pages a move truly reallocates are charged; pages harvested from the old
+  * backing are free, so an object larger than the budget is upgraded in
+  * budget-sized slices across runs.
++ *
++ * Set below 2M to disable defrag completely, otherwise must be 2M aligned.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#else
+ #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++#endif
++
++/* Defrag is compiled in only with a size limit of at least 2M. */
++#define XE_BO_DEFRAG_ENABLED		(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M)
  
-+#include <linux/dma-mapping.h>
- #include <linux/scatterlist.h>
+ /* Default delay before (re)running the defrag worker, in milliseconds. */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MS		25
++#endif
  
- #include <drm/drm_pagemap.h>
-@@ -67,6 +68,12 @@ struct xe_res_cursor {
- 	u64 dma_start;
- 	/** @dma_seg_size: Size of the current DMA segment. */
- 	u64 dma_seg_size;
-+	/**
-+	 * @is_iova: Whether the cursor walks a single contiguous IOVA
-+	 * mapping described by a struct dma_iova_state. When true, the
-+	 * DMA address is @dma_start + @start and never points to VRAM.
-+	 */
-+	bool is_iova;
- };
+ /*
+  * Upper bound for the (exponentially backed off) defrag worker interval, in
+  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++#endif
  
- static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
-@@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
+ static void xe_bo_defrag_worker(struct work_struct *w);
+ 
+@@ -1258,6 +1275,10 @@ static void xe_bo_defrag_fini(void *arg)
+  */
+ int xe_bo_defrag_init_early(struct xe_device *xe)
  {
- 	cur->sgl = NULL;
- 	cur->dma_addr = NULL;
-+	cur->is_iova = false;
- 	if (!res)
- 		goto fallback;
- 
-@@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
- 	cur->dma_addr = NULL;
- 	cur->sgl = sg->sgl;
- 	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = false;
- 	__xe_res_sg_next(cur);
- }
- 
-@@ -256,6 +265,40 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
- 	__xe_res_dma_next(cur);
- 	cur->sgl = NULL;
- 	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = false;
-+}
++	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
++	BUILD_BUG_ON(XE_BO_DEFRAG_ENABLED &&
++		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
 +
-+/**
-+ * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
-+ *
-+ * @state: struct dma_iova_state describing a single contiguous IOVA mapping
-+ * @start: Start of the range
-+ * @size: Size of the range
-+ * @cur: cursor object to initialize
-+ *
-+ * Start walking over the range of an allocation that was DMA mapped using the
-+ * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
-+ * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
-+ * calls to xe_res_next() advance within that range and xe_res_dma() returns
-+ * the IOVA backing the current position. xe_res_is_vram() always returns false
-+ * for such a cursor.
-+ */
-+static inline void xe_res_first_iova(struct dma_iova_state *state,
-+				     u64 start, u64 size,
-+				     struct xe_res_cursor *cur)
-+{
-+	XE_WARN_ON(!state);
-+	XE_WARN_ON(start + size > dma_iova_size(state));
-+
-+	cur->node = NULL;
-+	cur->start = start;
-+	cur->remaining = size;
-+	cur->size = size;
-+	cur->dma_addr = NULL;
-+	cur->sgl = NULL;
-+	cur->dma_start = state->addr;
-+	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = true;
- }
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+ 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+@@ -1295,6 +1316,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
+ 	unsigned long delay;
  
- /**
-@@ -284,6 +327,10 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+ 	lockdep_assert_held(&xe->mem.defrag.lock);
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	if (xe->mem.defrag.suspended)
  		return;
- 	}
+@@ -1394,6 +1416,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  * xe_bo_defrag_supported() - Whether background defragmentation is usable
+  * @xe: xe device instance
+  *
++ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
++ *
+  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+  * platform that requires CCS save/restore this interacts badly with CCS
+  * metadata migration (which is currently broken for VF migration), so disable
+@@ -1404,7 +1428,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  */
+ static bool xe_bo_defrag_supported(struct xe_device *xe)
+ {
+-	return !IS_VF_CCS_NEEDED(xe);
++	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
+ }
  
-+	/* IOVA cursors are a single segment, fully consumed by the above. */
-+	if (XE_WARN_ON(cur->is_iova))
+ static bool xe_bo_needs_defrag(struct xe_bo *bo)
+@@ -1440,6 +1464,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 
+ 	xe_bo_assert_held(bo);
+ 	xe_assert(xe, xe_bo_needs_defrag(bo));
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	/*
+ 	 * Under the dma-resv lock only the dying-BO path in the worker can
+@@ -1479,6 +1504,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
 +		return;
 +
- 	if (cur->dma_addr) {
- 		cur->start += size;
- 		__xe_res_dma_next(cur);
-@@ -335,7 +382,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
-  */
- static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
- {
--	if (cur->dma_addr)
-+	if (cur->is_iova || cur->dma_addr)
- 		return cur->dma_start + cur->start;
- 	else if (cur->sgl)
- 		return sg_dma_address(cur->sgl) + cur->start;
-@@ -352,6 +399,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
-  */
- static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
- {
-+	if (cur->is_iova)
-+		return false;
-+
- 	if (cur->dma_addr)
- 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
+ 	if (list_empty(&bo->defrag_link))
+ 		return;
  
+@@ -1498,6 +1526,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
++
+ 	if (xe_bo_needs_defrag(bo))
+ 		xe_bo_defrag_add(bo);
+ 	else
 -- 
 2.34.1
 
