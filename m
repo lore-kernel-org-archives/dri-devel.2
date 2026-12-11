@@ -2,65 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D389C606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35404606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=znBDGq4Z
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sy2x5JtZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 41E1C11328D;
-	Fri, 11 Dec 2026 09:30:12 +0000 (UTC)
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B33810E0C4
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:30:02 +0000 (UTC)
-Received: by mail-dl1-f50.google.com with SMTP id
- a92af1059eb24-1b265399b07so53978c88.0
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 01:30:02 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A18C511328A;
+	Fri, 11 Dec 2026 09:30:15 +0000 (UTC)
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
+ [74.125.82.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 808B5113282
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:29:58 +0000 (UTC)
+Received: by mail-dy1-f175.google.com with SMTP id
+ 5a478bee46e88-3874e580e2cso110966eec.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 01:29:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796981402; x=1797586202; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796981398; x=1797586198; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Pzq81563K3hP17px4XKan1v4FXWoM4a1xOluNbLT8Bc=;
- b=znBDGq4Z4hHxMqBrKUB203S+ONY0c7GlkB/JLIMW0TgcL7ML8WuinwDTa0+Ol44S59
- o0ql/zYyJg7C5LHx4pIjSKGGrBOv81abhtMuQLmUU4BW/5UH7bJuQaH6pFI7ktgP4Hzx
- fOGUfzE+u84GFC9I6KjfhSwdnfzRtLKMWG+0kA+LAluWEzerzk6jsashX61/FeY742Nn
- WYNb1KGh4GE3QnXygxRmRNBPcN3usEdNbaZKuRIsKjLZVi6hynS8nFFFyjXA/85VnPfh
- JPURcxVsdb8I2Da3D66sMJ0LDrPtUFSLVb+50xNXHWvtpWNkR+yqAWJk/UKfINuYB5g9
- nzlA==
+ bh=g5uXmlqhEdBoXhtdrteVvsNo7xgtFQTtNJuiCl7eQVs=;
+ b=Sy2x5JtZ2TKEJfZNCcqR/9NgpuC5HzZU6Su0yKOJYudnYbP5+dmXdKEYio9gOuvS3w
+ 4LZ/I3d3+6cn/vPJc3aOE7W+5s36zGqCvjcCdOSx4m4hYF/CfQfWdtqbtzDeOupDJxEw
+ qM/+USdhDGTR5ii0QaxDLY98TD5Rgf0DCHwwlPIb9QiE3Qynp2Lsp+EjC2G+s/dwVtF3
+ jxJq3tlPgFM6wx3uz1svNAY5QX4eY6a3A0Cw2pEykDj48aat8FAmGeO7CriOSJ69ishG
+ KGVi2Pr1KPyBMW/96IufZ/bHAXXAARglWSXsuwAqFN4WpFF4zBIG80xkNWqNL+d+ehj1
+ LP/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796981402; x=1797586202;
+ d=1e100.net; s=20260707; t=1796981398; x=1797586198;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Pzq81563K3hP17px4XKan1v4FXWoM4a1xOluNbLT8Bc=;
- b=YXh19n8yV4a4Yb+FGkPAA82654KCY+V8P9rIqqiMGK2GVJM/CzfFz/wVj0WoTWSYwA
- mHQtV2R4caXsPxzdU3QX2wAwZrebddrb1b2iFjzRq8VxSatZZRjxlkTX+ilfHcbhvDnd
- PZ2acp4eq1AViGDS9kePNAj1kfQit8f38qbol6+KwO9wWoJUNEZT7ViixhCbysw25JTF
- 3+doWtWCSj1HCcUMe2CCZfwCVfvEy8vEkDs7oyMRxejsWbgNTAdUDiSrUMxjsFD4oPDx
- EPEZ7dBrggPx8F9ZjgH/pv7H3qTJQgAu65Y/rBXj302a6Cno9FreU+ARJLPMjhHEm5sV
- dPQw==
+ bh=g5uXmlqhEdBoXhtdrteVvsNo7xgtFQTtNJuiCl7eQVs=;
+ b=a/SR9JfhpiwXZvYZu9/vixE/g/FORkK/MkCsKBFI+b7FdXdDOeEyXRx1EiEg8LI6/b
+ tAlwC1YltbCGCV1lizQNhoh4YSRXp1fAziAySIRN0v3AzdvEeudVuonMRDijSeGuo2gS
+ vPKRX4szji+6PCauZUaYJn4ZCZy+W4rjb7rBlf1OzFrpZch1roDmUy9RrOvET3iuG6bP
+ OffDDQrlIoSnznzcVDuOv3uwtyykAwv3J8brWFHVSVG++jD9kJqQJtmy7mZD3IotQ8lk
+ eIF9JxerZD7HaIa6NGJLxn6R+AkM3ME7aLMvc+73aRwyIIAqUTNIpc71QH3CXOIP0VYt
+ 1Ezg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHwPG73PUWhv+Icv9qia9niDFbAE8hjc4JfsHPzGhv9EHm1b0UDKKeLmNzwWuyujDUU5OWnxQgC6No=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEkw4NYeG/hofeYYICH72ftjzph2mmGIfZWRW8m20GY92hS/f5e
- TtI5I5IXEKHFnksejNH01A3Yd9VbQgAu7Cpnou8OwuJ9quAIdqntZ3BD
-X-Gm-Gg: AZFdTZcsVQXzgmhUT569nw8PWodc0EgUg1Klu0IK7oDuER/zl8pZxRPBqDH+591b8wc
- wbXdoufomplj4hMGJDuJypCj1cORMPWzbccAR79iFTcgOfmLyII4MD2kTSaibmN07KQTmWt5mL3
- eyfqkVs9VIiMMyKNgZUB82JxOiQ+OJYlhfcqxSDVrCqCQvKetkE9gvrcpU8XJuqj3OgQJicea2y
- jMS1dF3UDTuuvTHHedixdbt+X4iRNEoUrQxI+bPntxGLGX7OpNeVVZu6/SxHCJJSnntofNmgOxJ
- IkG5O4pbNXWkmwA/kqoOJNtQ2wsz3KZkAA4td0oYs9quYRcLs8DYqBfA0JzkiG7LQV2i4sfDK3e
- ZGfw34fqMxwEQLr/ippv+rbR00m8OQCqbVDMkB+8TjZ/LKmeH8UfTted390QEXMD7NQQa7Fp7ci
- PJXv+k1zHCxo2D5kFn7WYeU2kyA5JAh6HtymoVvaJSTdtGpKGEk4XjcYWqfCh2fMGfuNoOl48hJ
- pifSkz+/7AVUUqY+HYTOty80nGH4yvwRi6zeiVxbL+Uw2HbkN+kPmLcU9PtFzo1J0nt4R8NLXTS
- +UOFuhYUMWKx/8U1GBUDMb+TbCwvMVWoD7SzH6fcpKXpqOKEbHWfKEjaWybYFUurvUUxG9Iwsd2
- 24fc=
-X-Received: by 2002:a05:7300:c7cb:b0:386:c9b4:86e9 with SMTP id
- 5a478bee46e88-389e36008e0mr2517628eec.2.1796981401507; 
- Fri, 11 Dec 2026 01:30:01 -0800 (PST)
+ AL+hErG5AWAHtZSLiA0uANYHrTcXq479co37FrQhzugfsAD1Ww70q3a0Y27ep/KG6Fdnkrm17ecXKTgtb6Y=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF2yzLg5j+giQiXGUmJon5xgjLNs3rnRVZrgHeSJt/ZYgDgUApf
+ DL1nD6QOEzy5zrkQ4K0ZrhIWBbxaN0K3nV6bm2aIyQ9LdKNgA1BfgKyv
+X-Gm-Gg: AZFdTZfg5OWmCHG3H1uhaR1AJ8q4kUCQor3wTzLJfBXFkuOv3DERqyA0pngR5t1kqim
+ 3J5zCUdi7317/YUpv8uD5i7fMicMGqWtLi7+otACS0Qzup9al5PjBOQfBqlHqCQYqDJXYViBCCG
+ J+jGjKw5TY9orAjEGSDhY1gv9UPBUElSoJ2iNotI8btP/y+fiv7KAjWcvoZED84tIpUGmxCRA6N
+ 3f3NjicmgUMWBoky+gk5av7M5m8DFMNqttfM8Cos4ImXzJcARtVa+6cCesboOLjBqL8gA1EyYrt
+ ydFNiDezXSUSO/mJe+PQ0MIFQb/W+fVPBHJj1Xlf5AccZydUuJnABwFrce94Luqr2J39vy2jKe/
+ IPC/r1zb0HQqiAiBJSCH9b9x396QZeDyZ8Ay8CRJ7wrfXjjiIwijrQkoxg4AQJ7hhU3bbqJdNyP
+ H2amQJNxf9Bm5cTdu/0J5OsysZQ91DeHo8qZx5AcyoDhOS6RwzkkdMeH6E2xjMMmXeaQg56lCwQ
+ UF7whpbdkDEdxF9pMkEj9kjHBmhv9Yl9LGawbFQ0ciAI99oPvKA0Pw80/jhtmqmMvkPJrrXfsef
+ zFzZLjNKoeWxMo/WbIeq6rXtHcDvRm+R4edeiwpKZMLqguXIiui74/c94ffdmJlCsiIgj2gQ7wK
+ dP34=
+X-Received: by 2002:a05:7301:78c:b0:384:cea9:a109 with SMTP id
+ 5a478bee46e88-389ea3ee7b8mr733304eec.0.1796981397469; 
+ Fri, 11 Dec 2026 01:29:57 -0800 (PST)
 Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389e773cf81sm3862109eec.7.2026.12.11.01.29.57
+ 5a478bee46e88-389e773cf81sm3862109eec.7.2026.12.11.01.29.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 01:30:01 -0800 (PST)
+ Fri, 11 Dec 2026 01:29:57 -0800 (PST)
 From: Jiwoo Kim <arpe1618@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>
@@ -75,10 +76,10 @@ Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject: [PATCH v5 3/3] drm/msm: Destroy the VM_BIND entity when its queue is
- closed
-Date: Fri, 11 Dec 2026 18:29:39 +0900
-Message-ID: <20261211092939.789-4-arpe1618@gmail.com>
+Subject: [PATCH v5 2/3] drm/msm: Release the pins and ops of a killed VM_BIND
+ job
+Date: Fri, 11 Dec 2026 18:29:38 +0900
+Message-ID: <20261211092939.789-3-arpe1618@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211092939.789-1-arpe1618@gmail.com>
 References: <20261211092939.789-1-arpe1618@gmail.com>
@@ -104,181 +105,240 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The entity of a VM_BIND submitqueue is attached to the per-VM scheduler,
-and msm_gem_vm_close() calls drm_sched_fini() on that scheduler when the
-file is closed, which frees its run queues. The submitqueue, and with it
-the entity, is only destroyed on its final put, though, and every
-VM_BIND job holds a reference to it.
+msm_vma_job_run() applies the pgtable updates that vm_bind_job_prepare()
+queued for a VM_BIND job, drops the GEM object references that
+vm_op_enqueue() took for them, and unpins the BOs of the job. When the
+entity of a job is killed, e.g. on SIGKILL while the process exits, the
+scheduler frees the job without running it. msm_vma_job_free() then
+frees the queued ops without applying them and without dropping their
+references, and leaves the BOs pinned. Besides the leaks, the VM no
+longer matches its pgtables: for example, the pages of a VMA that was
+unmapped from the VM are still mapped.
 
-msm_gem_vm_close() waits for the fences of VM_BIND jobs first, but when
-a job is killed, e.g. on SIGKILL while the process exits, the scheduler
-signals the fence of the job before it frees the job. The free can then
-drop the last reference to the queue after drm_sched_fini() has run, and
-the final put calls drm_sched_entity_destroy(), which reads the freed
-run queue in drm_sched_entity_flush().
+The scheduler only frees a killed job once its dependencies have
+signalled and the job queued before it on the same entity has run or
+been killed, so the jobs that it depends on, and those queued before it
+on its entity, have run and applied their updates by then, unless they
+were killed themselves. In msm_vma_job_free(), apply the queued updates
+the way msm_vma_job_run() does on error: skip the maps, but apply the
+unmaps, so that the references that the ops hold are only dropped once
+their pages are unmapped, and mark the VM unusable. Killed jobs can be
+freed concurrently, but as they only unmap, their order does not
+matter. If one of the unmaps comes before the map it undoes, which a
+job of another queue has not applied yet, that map is skipped, as the
+killed job marks the VM unusable under mmu_lock before it drops the
+lock. Move that part of msm_vma_job_run() into a helper for this. Also
+clear bos_pinned once msm_vma_job_run() has unpinned the BOs, as
+msm_job_run() does for submits, and unpin the BOs of a job that still
+has them pinned, taking the object lock, as the job's fence does not
+keep them busy anymore.
 
-Destroy the VM_BIND entity when userspace closes the queue, on file
-close or with DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE, instead of on the final
-put, and refuse new VM_BIND jobs on a closed queue. In the
-DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE path, do it after dropping ctxlock, as
-destroying the entity waits for the jobs queued on it.
+The scheduler signals the fence of a killed job before it frees the
+job, so a job that waits for it can apply its updates first. A map into
+a range that the killed job still has to unmap then fails, as the pages
+are still mapped, and marks the VM unusable.
 
-As a result, DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE on a VM_BIND queue now
-waits (killably) for the jobs already queued on it, and a fatal signal
-during that wait cancels the remaining ones, where they used to still
-run. On file close, the jobs still queued when the wait gives up are now
-always cancelled, as they already were when the exiting process had
-been killed by SIGKILL, instead of being left on the entity. Cancelled
-jobs apply their unmaps, release their pins and references, and mark
-the VM unusable.
+msm_ioctl_vm_bind() frees the job when the ioctl fails, without waiting
+for its dependencies or the previous jobs of its queue, so the queued
+updates of such a job must not be applied. Move the freeing itself
+into vm_bind_job_free(), and call that directly from there.
 
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. It has not been reproduced, and the change
-has only been compile-tested.
+The patch and its changelog were drafted with an AI coding assistant.
+The issue has not been reproduced, and the change has only been
+compile-tested.
 
-Fixes: 92395af63a99 ("drm/msm: Add VM_BIND submitqueue")
 Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
 Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-214234@kernel.org
 Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
 ---
-The scoped_guard() in msm_submitqueue_remove() relies on commit
-ea69d489d3a6 ("drm/msm: Rework queuelock"), so trees older than v7.3
-need a manual backport.
+At commit 2e6a8a1fe2b2, msm_vma_job_run() still unpinned the BOs under
+the object lock, and msm_gem_vm_unusable() did not exist yet, so older
+stable trees need an adapted backport.
 
-If DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE should rather not block, the destroy
-of closed VM_BIND queues could instead be deferred to file close, e.g.
-with a per-context list of them. That would also keep the ioctl out of
-a killable wait for the queued jobs, which the freezer cannot interrupt.
+Julius Bairaktaris' "drm/msm: Keep objects of queued VM_BIND unmaps
+busy", now in msm-next, keeps the objects of queued unmaps busy with
+the job's fence. For a killed job, the scheduler signals that fence
+before it calls free_job(), so these objects are no longer busy for the
+short time until this patch applies the unmaps. Without this patch, the
+unmaps of a killed job are never applied. This also applies to the
+jobs that patch 3 cancels when the file is closed. Closing that window
+would need the objects to stay pinned until their unmaps are applied.
 
- drivers/gpu/drm/msm/msm_gem_vma.c     |  5 +++
- drivers/gpu/drm/msm/msm_gpu.h         |  6 ++++
- drivers/gpu/drm/msm/msm_submitqueue.c | 50 +++++++++++++++++++--------
- 3 files changed, 47 insertions(+), 14 deletions(-)
+Not addressed here, as before this patch:
+- The error path of msm_ioctl_vm_bind() still frees the queued ops of a
+  failed job without applying them or dropping their references. Their
+  unmaps could only be applied after the job's dependencies and the
+  previous jobs of its queue, i.e. by queuing the job anyway.
+- The issues in the error handling of vm_bind_job_prepare() that
+  Sashiko listed for v2: a VMA left in the VM when vm_op_enqueue()
+  fails, which a later remap of a MAP_NULL area turns into a NULL
+  dereference, and the vm_bo reference in msm_gem_vm_sm_step_remap().
+
+ drivers/gpu/drm/msm/msm_gem_vma.c | 96 ++++++++++++++++++++++++++-----
+ 1 file changed, 83 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 46f91a426882..5b0b5be87cdc 100644
+index 9b641fae5f1e..46f91a426882 100644
 --- a/drivers/gpu/drm/msm/msm_gem_vma.c
 +++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1618,6 +1618,11 @@ msm_ioctl_vm_bind(struct drm_device *dev, void *data, struct drm_file *file)
- 	if (ret)
- 		goto out_post_unlock;
- 
-+	if (queue->vm_bind_closed) {
-+		ret = -ENOENT;
-+		goto out_unlock;
-+	}
-+
- 	if (args->flags & MSM_VM_BIND_FENCE_FD_IN) {
- 		struct dma_fence *in_fence;
- 
-diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.h
-index bbf8a42076c6..3162bffc7a86 100644
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -627,6 +627,12 @@ struct msm_gpu_submitqueue {
- 	struct kref ref;
- 	struct drm_sched_entity *entity;
- 
-+	/**
-+	 * @vm_bind_closed: the queue was closed by userspace, and its VM_BIND
-+	 * entity is being or has been destroyed.  Protected by @lock.
-+	 */
-+	bool vm_bind_closed;
-+
- 	/** @_vm_bind_entity: used for @entity pointer for VM_BIND queues */
- 	struct drm_sched_entity _vm_bind_entity[0];
+@@ -713,16 +713,17 @@ static const struct drm_gpuvm_ops msm_gpuvm_ops = {
+ 	.sm_step_unmap = msm_gem_vm_sm_step_unmap,
  };
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index cdfc7a6c6848..83c76c7732b5 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -89,9 +89,6 @@ void msm_submitqueue_destroy(struct kref *kref)
  
- 	idr_destroy(&queue->fence_idr);
- 
--	if (queue->entity == &queue->_vm_bind_entity[0])
--		drm_sched_entity_destroy(queue->entity);
+-static struct dma_fence *
+-msm_vma_job_run(struct drm_sched_job *_job)
++/*
++ * Apply the pgtable updates queued for a job, and drop the references that
++ * the ops hold.  If ret is an error, or one occurs, the remaining maps are
++ * skipped, but the unmaps are still applied, as the pages they unmap must
++ * not be freed while they are still mapped.
++ */
++static int
++vm_bind_job_apply_ops(struct msm_vm_bind_job *job, int ret)
+ {
+-	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
+-	struct drm_device *dev = job->vm->drm;
+ 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
+-	struct drm_gem_object *obj;
+-	int ret, err;
 -
- 	msm_context_put(queue->ctx);
+-	vm_dbg("");
++	int err;
  
- 	kfree(queue);
-@@ -117,6 +114,25 @@ struct msm_gpu_submitqueue *msm_submitqueue_get(struct msm_context *ctx,
+ 	mutex_lock(&vm->mmu_lock);
+ 	vm->mmu->prealloc = &job->prealloc;
+@@ -732,7 +733,8 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 	 * pgtable updates of the VM, so that once it is set, the maps of every
+ 	 * job that runs later are skipped.
+ 	 */
+-	ret = vm->unusable ? -EINVAL : 0;
++	if (vm->unusable && !ret)
++		ret = -EINVAL;
+ 
+ 	while (!list_empty(&job->vm_ops)) {
+ 		struct msm_vm_op *op =
+@@ -779,6 +781,21 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 	vm->mmu->prealloc = NULL;
+ 	mutex_unlock(&vm->mmu_lock);
+ 
++	return ret;
++}
++
++static struct dma_fence *
++msm_vma_job_run(struct drm_sched_job *_job)
++{
++	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
++	struct drm_device *dev = job->vm->drm;
++	struct drm_gem_object *obj;
++	int ret;
++
++	vm_dbg("");
++
++	ret = vm_bind_job_apply_ops(job, 0);
++
+ 	/* This also dumps the VM log: */
+ 	if (ret)
+ 		msm_gem_vm_unusable(job->vm);
+@@ -789,16 +806,23 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 		msm_gem_unpin_active(obj);
+ 	}
+ 
++	job->bos_pinned = false;
++
+ 	mutex_unlock(&dev->gem_lru_mutex);
+ 
+ 	/* VM_BIND ops are synchronous, so no fence to wait on: */
  	return NULL;
  }
  
 +/*
-+ * The VM_BIND scheduler is torn down by msm_gem_vm_close() when the file is
-+ * closed, but a VM_BIND queue can outlive that, as long as a job still holds
-+ * a reference to it.  So destroy the VM_BIND entity here, when userspace
-+ * closes the queue, rather than on the final put.  Both ways a queue is taken
-+ * off ctx->submitqueues come through here.
++ * Free a job, whether it ran or not.  Ops that are still queued are freed
++ * without being applied.  Their object references are not dropped, as the
++ * pages of their unmaps may still be mapped, but note that this does not
++ * keep the shrinker from purging or evicting those objects.
 + */
-+static void msm_submitqueue_close_vm_bind(struct msm_gpu_submitqueue *queue)
-+{
-+	if (queue->entity != &queue->_vm_bind_entity[0])
-+		return;
-+
-+	mutex_lock(&queue->lock);
-+	queue->vm_bind_closed = true;
-+	mutex_unlock(&queue->lock);
-+
-+	drm_sched_entity_destroy(queue->entity);
-+}
-+
- void msm_submitqueue_close(struct msm_context *ctx)
+ static void
+-msm_vma_job_free(struct drm_sched_job *_job)
++vm_bind_job_free(struct msm_vm_bind_job *job)
  {
- 	struct msm_gpu_submitqueue *queue, *tmp;
-@@ -129,8 +145,7 @@ void msm_submitqueue_close(struct msm_context *ctx)
- 	 * be any more user ioctls coming our way
- 	 */
- 	list_for_each_entry_safe(queue, tmp, &ctx->submitqueues, node) {
--		if (queue->entity == &queue->_vm_bind_entity[0])
--			drm_sched_entity_flush(queue->entity, MAX_WAIT_SCHED_ENTITY_Q_EMPTY);
-+		msm_submitqueue_close_vm_bind(queue);
- 		list_del(&queue->node);
- 		msm_submitqueue_put(queue);
- 	}
-@@ -336,7 +351,7 @@ int msm_submitqueue_query(struct drm_device *drm, struct msm_context *ctx,
+-	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
+ 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
+ 	struct drm_gem_object *obj;
  
- int msm_submitqueue_remove(struct msm_context *ctx, u32 id)
- {
--	struct msm_gpu_submitqueue *entry;
-+	struct msm_gpu_submitqueue *entry, *queue = NULL;
+@@ -806,7 +830,20 @@ msm_vma_job_free(struct drm_sched_job *_job)
  
- 	if (!ctx)
- 		return 0;
-@@ -348,16 +363,23 @@ int msm_submitqueue_remove(struct msm_context *ctx, u32 id)
- 	if (!id)
- 		return -ENOENT;
+ 	atomic_sub(job->prealloc.count, &vm->prealloc_throttle.in_flight);
  
--	guard(rwsem_write)(&ctx->ctxlock);
--
--	list_for_each_entry(entry, &ctx->submitqueues, node) {
--		if (entry->id == id) {
--			list_del(&entry->node);
--			msm_submitqueue_put(entry);
--			return 0;
-+	scoped_guard(rwsem_write, &ctx->ctxlock) {
-+		list_for_each_entry(entry, &ctx->submitqueues, node) {
-+			if (entry->id == id) {
-+				list_del(&entry->node);
-+				queue = entry;
-+				break;
-+			}
- 		}
- 	}
- 
--	return -ENOENT;
-+	if (!queue)
-+		return -ENOENT;
+-	drm_sched_job_cleanup(_job);
++	drm_sched_job_cleanup(&job->base);
 +
-+	/* Not under ctxlock: destroying the entity can wait for its jobs */
-+	msm_submitqueue_close_vm_bind(queue);
-+	msm_submitqueue_put(queue);
-+
-+	return 0;
++	/*
++	 * A job that was killed before it ran still has its BOs pinned.  The
++	 * job's fence does not keep them busy anymore, so take the object lock
++	 * to unpin them.
++	 */
++	if (job->bos_pinned) {
++		job_foreach_bo(obj, job) {
++			msm_gem_lock(obj);
++			msm_gem_unpin_locked(obj);
++			msm_gem_unlock(obj);
++		}
++	}
+ 
+ 	job_foreach_bo (obj, job)
+ 		drm_gem_object_put(obj);
+@@ -832,6 +869,34 @@ msm_vma_job_free(struct drm_sched_job *_job)
+ 	kfree(job);
  }
  
++static void
++msm_vma_job_free(struct drm_sched_job *_job)
++{
++	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
++
++	/*
++	 * A job that the scheduler frees without having run it was killed,
++	 * e.g. because its entity was destroyed.  Its queued updates were
++	 * already applied to the VM's address space, but not to its pgtables.
++	 * The scheduler has waited for the job's dependencies, and for the job
++	 * before it on the entity to run or be killed, so apply its unmaps now,
++	 * before the references to the unmapped objects are dropped, and give
++	 * up on the VM, as its maps are skipped.  Killed jobs only unmap, so
++	 * the order in which they are freed does not matter.
++	 *
++	 * The scheduler signals the fence of a killed job before it frees the
++	 * job, so a job that waits for it can apply its updates first.  A map
++	 * into a range that this job still has to unmap then fails, and marks
++	 * the VM unusable.
++	 */
++	if (!list_empty(&job->vm_ops)) {
++		vm_bind_job_apply_ops(job, -ECANCELED);
++		msm_gem_vm_unusable(job->vm);
++	}
++
++	vm_bind_job_free(job);
++}
++
+ static const struct drm_sched_backend_ops msm_vm_bind_ops = {
+ 	.run_job = msm_vma_job_run,
+ 	.free_job = msm_vma_job_free
+@@ -1672,8 +1737,13 @@ msm_ioctl_vm_bind(struct drm_device *dev, void *data, struct drm_file *file)
+ 	}
+ 
+ 	if (!IS_ERR_OR_NULL(job)) {
++		/*
++		 * Not msm_vma_job_free(): the job's dependencies and the
++		 * previous jobs of the queue may not have completed, so its
++		 * queued updates must not be applied here.
++		 */
+ 		if (ret)
+-			msm_vma_job_free(&job->base);
++			vm_bind_job_free(job);
+ 	} else {
+ 		/*
+ 		 * If the submit hasn't yet taken ownership of the queue
 -- 
 2.43.0
 
