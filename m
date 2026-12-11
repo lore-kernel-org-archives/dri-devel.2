@@ -2,46 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E798606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4382606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axfK5MP/
+	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=GoKMYzs+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E6D4410E8AA;
-	Fri, 11 Dec 2026 09:11:53 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8FED410E8AA;
- Fri, 11 Dec 2026 09:11:47 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 49E7043AA1;
- Fri, 11 Dec 2026 09:11:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE201F0092B;
- Fri, 11 Dec 2026 09:11:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796980307;
- bh=q6/GbPNHIXtJqlJ7Q7jGmO0NcMlyga8aRfJCCe8huEA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=axfK5MP/U2k3LLyBpdWUt0ldpW7RrMo33XpQa7O8G2LTrtplwEuRhn6sBVf5c5vvF
- aq4CfbibcRoGVim5WqhzBzZewnTdTinb77LkQ6oo5Ra2c+WNIOOxtwPtM5PtbmH9+T
- PDc0KlXpndpU9op7EceboDWtlXZW9bylWyY9lByWe5Y/2Roaep8CqJZ8qGBkOFBM5J
- PlKCq2fTJyLlFU3FKlWw8L3rdO1hWt7lm6ZWvT7bnPa7SHNhRccG7f/ZPINu+r3oFA
- zcfVXD+ajAuikek/eVX7hthEB0G9/bMRm/bkzuPjFHcAHryOtPda5eH4W7rkORKRdY
- /0Ne5Ms4QMqfw==
-Message-ID: <sashiko-outbox-262966@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/17] drm/xe/dma-buf: Map with the dma_shared_buf helpers
-To: "Alistair Popple" <apopple@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org,
- vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-16-7bb2331c1de5@nvidia.com>
-References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-16-7bb2331c1de5@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1456910E926;
+	Fri, 11 Dec 2026 09:12:32 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D5F6210E2DB
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:12:25 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bc22955e6cso7191435e9.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 01:12:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ursulin.net; s=google; t=1796980344; x=1797585144; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=aHId/spzyJpIGOXmg/A+NNdk2O0xp+ZLhvrfrIkRCME=;
+ b=GoKMYzs+rVZdoA+0t6KiZHCzilHCWZjj4wds5ILeUi+++b2/8HUmglgHmT0T8zvkKo
+ oFlHmn8vg+cEWc2RJVGytuzi6Bj9Sp6wYNiHe0pHhvZ746Q1ppcrrJAS2tV6y65LZ1Ti
+ JmUL9xCQXnzDgQzV+lhbfrV4enT+Fugu5Wsoxwca31JY/95TPCrdJNVfeUcBYDUMZVyy
+ i1LKEJi5ivHYDlkZHLW/U7D/sTZvCs6MbyAq9gzHgTZrYOZvb7R2KJ4R6wWaE67quyIX
+ XhuPp4bhCzjVYN6mohwCNxQz1ZBWlKuxTo1SlF7H2/ZtbhwVZ5TfPjX+9oaCF1e8hG7g
+ Y7Hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796980344; x=1797585144;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aHId/spzyJpIGOXmg/A+NNdk2O0xp+ZLhvrfrIkRCME=;
+ b=axGKaKvMhvpn3yuE33J2mGL943AMUSDOHWvxvULtNWf+c7JlRvgE+NAZ6LciBxB7O9
+ f0HR5tEoANoq3J77dEZKJV2ThFftV1XB4UotRdrsMINA/FbXgN9Uklr7HZS87HY2x7om
+ Qr43HB4gHKQo0l1x2CJENWpGfOPWwrtaxqxR7M1/wG3YVeqn8Ov/wYKomReRktinDLbU
+ xeCeHghE50Wi2dYFamI7jUmRHuuerKXLKvfQQm3MBgDnAhQhVwKYmnOtctTMpV9JQ8wE
+ FwBrCbgG9cczFeXBSQpVAMu0C0OhUFCvAU0yvhi1KwP9Wye3owKDuUhWfml7RIewtvgZ
+ TF4Q==
+X-Gm-Message-State: APuU4Z+SQIWMh4Gt7cL44V+kkhKL5F2lNwhikwRU95JTdEG5Ep2OFXZy
+ ckavs4x6YAMeyLwM1fJxii4zzo77Vuc957EJCBspUcbchRVh2bWPDTHQhCYkWI2pFtE=
+X-Gm-Gg: AZFdTZeiP1pGt3RQTLAN2Jmc0cp+g6rupc7uoyTiolsZALm7MyRh+mSFPsiIJYaK7tv
+ VhUwVW3Fj/ARn5flu8NnLT9kY39N6IkZujNuFRSvc2xnhVEJB9DPLRaH4IRVRwjq/HVdW/8zEI0
+ ly6BvjCHNXF/i1ULIfLrGJ/Hy4TkLoRUn8hhn2BVBN95J4QT8KxIP8Z3psGMTNNiE589o/n+6Zd
+ 4L30WsbPCAGiFv3tEl2VJ3BdVnl1tx8AMTItxITn/c6cERAucl4gXFucAcIp7gWFLry0YCVjOoB
+ hvwW+k1E8mNIwv0HF0T4mSwiwUlvv8KxLL4wVDNuBWlLkoiL7K+/U9YHtbOecxkFiHF4aW69TWt
+ PfuHZ+fuDdGuM7N7NHgrtOH/Gu7ehxsE6iTNrhdEy3B9BIGkqpDW1/g9n4Inff7e60TSf0wELuu
+ Yipjf4nMQagybTb0SDFZcsCeXGcRnyBA1cIdV5KO093fzCsZfz8Ww5IgX5+ZuQkhWQhEfMLN35z
+ aN3pF4CN+kUv6MBl1WZtIp0gRNgDVP8MYWiqczRHQHRlbm6bvpPIIwFosrbxMgPxgWVoeYKQ7ci
+ CQE6/jLY0zFGpIONMeL5WOjG1U07dwu/P9k9/MFpPwAk+w==
+X-Received: by 2002:a05:600c:3ba4:b0:49f:e772:6ddf with SMTP id
+ 5b1f17b1804b1-4bc27a4ef4bmr37573725e9.32.1796980343670; 
+ Fri, 11 Dec 2026 01:12:23 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a4a86fcsm35264315e9.10.2026.12.11.01.12.23
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 01:12:23 -0800 (PST)
+Message-ID: <8a9fca7c-1f20-4ede-b1f6-f12a0177f022@ursulin.net>
+Date: Fri, 11 Dec 2026 09:12:22 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:11:46 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] drm/i915: Fix silent request watchdog cancellation
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+ Andi Shyti <andi.shyti@kernel.org>, Ian Romanick <ian.d.romanick@intel.com>
+References: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,353 +87,80 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] drm/xe: use-after-free of p2pdma_provider in xe_dma_buf_map()
-  on unplug
-- [High] drm/xe: xe_bo_pci_dev_remove_all() skips revoking pinned VRAM
-  dma-bufs
-- [High] drm/xe: dma-buf mapping drops SWIOTLB max mapping and SG
-  segment size limits
-- [High] drm/xe: DMA_SHARED_BUF_IOMMUFD bypasses RLIMIT_MEMLOCK for
-  pinned system RAM
-- [Medium] drm/xe: missing peer2peer check for pinned VRAM BOs in
-  xe_dma_buf_ranges()
-- [Medium] drm/xe: xe_dma_buf_attach() leaves peer2peer set without
-  p2pdma provider
-- [Medium] drm/xe: xe_dma_buf_attach() omits p2pdma provider check for
-  peer2peer
-- [Medium] drm/xe: xe_dma_buf_ranges() hits XE_WARN_ON on VRAM-pinned BO
-  without P2P
-- [Medium] drm/xe: kvmalloc fallback and IOMMU overallocation in
-  xe_dma_buf_map()
-- [Low] drm/xe: xe_dma_buf_unmap() issues per-range
-  arch_sync_dma_flush()
---
 
-commit e6b3a64a5e56feceb2293ef1095769308e6e5ee6
-Author: Alistair Popple <apopple@nvidia.com>
 
-drm/xe/dma-buf: Map with the dma_shared_buf helpers
+On 10/12/2026 19:59, Rodrigo Vivi wrote:
+> The i915 request watchdog (20 s default) has two problems that break
+> long Vulkan compute, e.g. llama.cpp on DG2, ADL and MTL:
+> 
+> 1. A cancelled request records no reset. ANV returns VK_SUCCESS and
+>     apps silently get wrong results.
+> 2. Time spent queued counts. Short requests queued behind others get
+>     cancelled, while xe only counts time spent running.
 
-This commit switches Xe's dma-buf exporter to map system memory and VRAM
-buffers through dma_shared_buf_map() and dma_shared_buf_unmap(), replacing
-the driver's custom sg_table and dma_map_resource() paths.  It also
-initializes PCI P2PDMA during VRAM probe to obtain a provider for the VRAM
-BAR and enables DMA_SHARED_BUF_IOMMUFD mappings.
+Yes, and e8dbb566b338 that is referenced in patch 1 recorded that I was 
+raising this issue from the start, but we still had to do it like it was 
+done. :( Ie. tie it to dma-fence lifetime and not the actual execution.
 
-> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_=
-buf.c
-> index 97299ca8f8316..9c794e2b2699c 100644
-> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
-> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+It could be that changing this requires revisiting the top level 
+DRM/dma-fence discussion. Sounds like xe is already not compliant with 
+the rules mandated back in late 2020/early 2021?
 
-[ ... ]
+Regards,
 
-> @@ -138,49 +144,60 @@ static struct sg_table *xe_dma_buf_map(struct dma_b=
-uf_attachment *attach,
-> =20
->  	switch (bo->ttm.resource->mem_type) {
->  	case XE_PL_TT:
-> -		sgt =3D drm_prime_pages_to_sg(obj->dev,
-> -					    bo->ttm.ttm->pages,
-> -					    obj->size >> PAGE_SHIFT);
-> -		if (IS_ERR(sgt))
-> -			return sgt;
-> -
-> -		if (dma_map_sgtable(attach->dev, sgt, dir,
-> -				    DMA_ATTR_SKIP_CPU_SYNC))
-> -			goto error_free;
-> -		break;
-> -
-> +		*provider =3D NULL;
-> +		return dma_shared_buf_ranges_from_pages(bo->ttm.ttm->pages,
-> +							obj->size >> PAGE_SHIFT,
-> +							nr_ranges);
+Tvrtko
 
-[Severity: High]
-Can this regression break dma-buf mappings under SWIOTLB and produce
-oversized scatterlist segments for legacy importers?
 
-Previously, drm_prime_pages_to_sg() clamped contiguous runs to
-dma_max_mapping_size(), dma_map_sgtable() enforced dma_get_max_seg_size()
-and dma_get_seg_boundary() in __finalise_sg(), and
-xe_ttm_vram_mgr_alloc_sgt() capped VRAM segments at SZ_2G.
+> Patch 1 reports the cancel as a context reset, so ANV returns
+> VK_ERROR_DEVICE_LOST. It's the stable fix.
+> 
+> Patches 2-3 stop counting queued time. A single request running past
+> the timeout is still cancelled, now with an error.
+> 
+> Why not exactly like xe: xe counts the context's own runtime, using a
+> marker written into the context image on every restore. That is a
+> bigger change to every context than this needs. Here, time preempted
+> by other clients still counts, so it is never stricter than today.
+> 
+> Testing on DG2 (Arc A370M, GuC), GPU capped at 900 MHz, same kernel,
+> only i915.ko swapped. llama.cpp GLM-OCR on a full page, 3 runs each:
+> - no patches: garbage output, exit 0, watchdog cancels in dmesg
+> - patch 1 only: ErrorDeviceLost
+> - all patches: correct text, no cancels
+> - xe (job timeout 10 s): correct text, byte-identical to i915
+> 
+> A synthetic Vulkan test gives the same results. Short jobs are
+> unaffected and IGT BAT is identical. Not tested: execlists and
+> virtual engines.
+> 
+> Tool use: the analysis, the patches and this letter were written
+> with Claude Code (Claude Opus 5.5) and reviewed by me.
+> 
+> Link: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16166
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> 
+> Rodrigo Vivi (3):
+>    drm/i915/gt: Report request watchdog cancellation as a context reset
+>    drm/i915/gt: Record request start time in the initial breadcrumb
+>    drm/i915: Don't count queued time in the request watchdog
+> 
+>   drivers/gpu/drm/i915/gt/gen8_engine_cs.c    | 14 +++++-
+>   drivers/gpu/drm/i915/gt/intel_gt_requests.c | 15 +++++++
+>   drivers/gpu/drm/i915/gt/intel_reset.c       | 18 +++++++-
+>   drivers/gpu/drm/i915/gt/intel_reset.h       |  1 +
+>   drivers/gpu/drm/i915/i915_request.c         | 50 +++++++++++++++++++++
+>   drivers/gpu/drm/i915/i915_request.h         |  1 +
+>   6 files changed, 96 insertions(+), 3 deletions(-)
+> 
+> 
+> base-commit: e83cb74fcf79862fb1034af8c6584ad407f01ed4
 
-dma_shared_buf_ranges_from_pages() merges adjacent pages with no maximum
-length and xe_ttm_vram_mgr_alloc_ranges() drops the SZ_2G clamp.  On
-direct-DMA paths, dma_shared_buf_map_addrs() passes unsplit ranges directly
-to dma_map_phys(), which fails in swiotlb_find_slots() whenever a
-contiguous run exceeds 256 KiB.
-
-For legacy dma_buf_map_sgt() importers, dma_addr_list_to_sgt() splits
-entries only at MAX_SG_ENT_SZ (~4 GiB) without checking
-dma_get_max_seg_size() or dma_get_seg_boundary(), handing hardware
-oversized sg_dma_len() entries.
-
->  	case XE_PL_VRAM0:
->  	case XE_PL_VRAM1:
-> -		r =3D xe_ttm_vram_mgr_alloc_sgt(xe_bo_device(bo),
-> -					      bo->ttm.resource, 0,
-> -					      bo->ttm.base.size, attach->dev,
-> -					      dir, &sgt);
-> -		if (r)
-> -			return ERR_PTR(r);
-> -		break;
-> +		*provider =3D xe_vram_p2pdma_provider(xe_bo_device(bo));
-> +		/*
-> +		 * Buffer is only in VRAM when peer2peer is possible which is
-> +		 * checked during attach.
-> +		 */
-> +		if (XE_WARN_ON(!*provider))
-> +			return ERR_PTR(-EINVAL);
-
-[Severity: Medium]
-Can a VRAM-pinned buffer hit XE_WARN_ON(!*provider) when CONFIG_PCI_P2PDMA
-is disabled?
-
-A discrete GPU buffer with XE_BO_FLAG_VRAM0 | XE_BO_FLAG_SYSTEM can be
-pinned in XE_PL_VRAM0 for display scanout in __xe_pin_fb_vma().  Because
-xe_bo_can_migrate() ignores pin state, xe_dma_buf_attach() succeeds with
-attach->peer2peer =3D=3D false, and a dynamic importer bypasses
-xe_dma_buf_pin() because dma_buf_pin_on_map() returns false.
-
-xe_dma_buf_ranges() then skips migration because xe_bo_is_pinned(bo) is
-true, enters case XE_PL_VRAM0, gets NULL from xe_vram_p2pdma_provider(),
-and triggers XE_WARN_ON(!*provider) (panicking when panic_on_warn=3D1).
-
-[Severity: Medium]
-Does xe_dma_buf_attach() leave attach->peer2peer enabled when P2P mapping
-cannot actually succeed?
-
-xe_dma_buf_attach() only clears attach->peer2peer when
-pci_p2pdma_distance() < 0, which can still return a non-negative distance
-for a non-PCI child of a PCI device (via find_parent_pci_dev()) or when
-pdev->non_mappable_bars is set.  dma_shared_buf_map_addrs() then calls
-pci_p2pdma_map_type(), which rejects !pdev->p2pdma and !dev_is_pci(dev).
-
-Checking xe_vram_p2pdma_provider() and dev_is_pci(attach->dev) in
-xe_dma_buf_attach() would let migratable buffers fall back to XE_PL_TT and
-reject VRAM-only buffers at attach time instead of failing with -EINVAL or
-warning at map time.
-
-> +		return xe_ttm_vram_mgr_alloc_ranges(xe_bo_device(bo),
-> +						    bo->ttm.resource,
-> +						    nr_ranges);
-
-[Severity: Medium]
-Does this return VRAM ranges and a non-NULL provider even when
-attach->peer2peer is false?
-
-When a dynamic importer attaches with attach->peer2peer =3D=3D false to a
-migratable BO pinned in XE_PL_VRAM0 (such as a scanout framebuffer),
-xe_dma_buf_ranges() skips migration because xe_bo_is_pinned(bo) is true and
-enters case XE_PL_VRAM0.  With CONFIG_PCI_P2PDMA=3Dy,
-xe_vram_p2pdma_provider() returns a valid provider and dma_shared_buf_map()
-can map VRAM P2P or IOMMUFD ranges for a non-P2P attachment.
-
-xe_dma_buf_ranges() should reject !attach->peer2peer in the VRAM branch
-without warning.
-
->  	default:
->  		return ERR_PTR(-EINVAL);
->  	}
-> +}
-> +
-> +static struct dma_shared_buf *
-> +xe_dma_buf_map(struct dma_buf_attachment *attach, unsigned int types,
-> +	       enum dma_data_direction dir)
-> +{
-> +	struct dma_shared_buf *shared_buf;
-> +	struct p2pdma_provider *provider;
-> +	struct phys_vec *ranges;
-> +	size_t nr_ranges;
-> =20
-> -	return sgt;
-> +	ranges =3D xe_dma_buf_ranges(attach, &provider, &nr_ranges);
-> +	if (IS_ERR(ranges))
-> +		return ERR_CAST(ranges);
-> =20
-> -error_free:
-> -	sg_free_table(sgt);
-> -	kfree(sgt);
-> -	return ERR_PTR(-EBUSY);
-> +	/*
-> +	 * dma_shared_buf_map() maps VRAM as one of the P2P types and system
-> +	 * memory as one of the system memory types. DMA_SHARED_BUF_IOMMUFD
-> +	 * can be mapped for both.
-> +	 */
-> +	types &=3D DMA_SHARED_BUF_DMA_LIST | DMA_SHARED_BUF_SGT |
-> +		 DMA_SHARED_BUF_P2P_DMA_LIST | DMA_SHARED_BUF_P2P_SGT |
-> +		 DMA_SHARED_BUF_IOMMUFD;
-
-[Severity: High]
-Does enabling DMA_SHARED_BUF_IOMMUFD for system-memory BOs allow an
-unprivileged local user to bypass RLIMIT_MEMLOCK?
-
-With CONFIG_IOMMUFD_VFIO_CONTAINER=3Dy, any local user can open
-world-writable /dev/vfio/vfio and call IOMMU_IOAS_ALLOC and
-IOMMU_IOAS_MAP_FILE on an exported Xe dma-buf.  iopt_alloc_dmabuf_pages()
-sets IOPT_PAGES_ACCOUNT_NONE, so iopt_map_dmabuf() pins the BO via
-dma_buf_pin() -> xe_dma_buf_pin() -> ttm_bo_pin() with no RLIMIT_MEMLOCK
-accounting.
-
-Unlike vfio-pci (which only exports PCI MMIO BARs), Xe exports XE_PL_TT
-system RAM, allowing an unprivileged user to permanently pin up to TTM's
-50% system memory limit out of reach of xe->mem.shrinker and risk host OOM.
-
-> +	shared_buf =3D dma_shared_buf_map(attach->dev, dir, types, provider,
-> +					ranges, nr_ranges,
-> +					DMA_ATTR_SKIP_CPU_SYNC);
-
-[Severity: High]
-Can dma_shared_buf_map() hit a use-after-free on provider during PCI device
-removal or slot reset?
-
-xe_vram_p2pdma_provider() calls pcim_p2pdma_provider(), which returns an
-unreferenced interior pointer into devm-allocated struct pci_p2pdma.
-Neither xe_dma_buf_map() nor xe_dma_buf_ranges() enters drm_dev_enter() or
-an RCU read section, and both sleep in GFP_KERNEL allocations before
-dma_shared_buf_map_addrs() dereferences provider:
-
-CPU0                                 CPU1
-xe_pci_remove()                      xe_dma_buf_map()
-  xe_device_remove()                   xe_dma_buf_ranges()
-    drm_dev_unplug(&xe->drm)             xe_vram_p2pdma_provider()
-    xe_bo_pci_dev_remove_all()             -> &p2p->mem[LMEM_BAR]
-  devres_release_all()                 xe_ttm_vram_mgr_alloc_ranges()
-    pci_p2pdma_release()                 (sleeps in kvmalloc_array)
-    devm_kfree(p2p)                  dma_shared_buf_map()
-                                       dma_shared_buf_map_addrs()
-                                         provider->owner  <-- use-after-free
-
-Neither drm_dev_unplug() nor synchronize_rcu() in pci_p2pdma_release()
-waits for xe_dma_buf_map(), so dma_shared_buf_map_addrs() can dereference
-freed provider->owner and provider->bus_offset.  Any VRAM map after unbind
-also hits WARN_ON(!p2p) in pcim_p2pdma_provider() and XE_WARN_ON(!*provider=
-).
-
-> +
-> +	kvfree(ranges);
-
-[Severity: Medium]
-Does the switch to kvmalloc_array() and dma_shared_buf_map_addrs()
-introduce vmalloc fallbacks and retained IOMMU overallocation on large or
-fragmented buffers?
-
-Previously, drm_prime_pages_to_sg() and xe_ttm_vram_mgr_alloc_sgt() used
-order-0 chained scatterlist allocations.  Now every xe_dma_buf_map()
-allocates a contiguous phys_vec array via kvmalloc_array() (dropping
-__GFP_DIRECT_RECLAIM above PAGE_SIZE, i.e. more than 256 ranges) and frees
-it with kvfree(), which can fall back to vmalloc and trigger lazy vmap
-purge TLB shootdown IPIs on dynamic map/unmap cycles.
-
-In addition, dma_shared_buf_map_addrs() allocates addrs for all nr_ranges
-via kvzalloc() before calling dma_iova_try_alloc().  When IOVA coalescing
-succeeds and collapses addrs->nr_ranges to 1, the full nr_ranges-sized
-allocation is retained for the lifetime of the mapping.
-
-> +	return shared_buf;
->  }
-> =20
->  static void xe_dma_buf_unmap(struct dma_buf_attachment *attach,
-> -			     struct sg_table *sgt,
-> -			     enum dma_data_direction dir)
-> +			     struct dma_shared_buf *shared_buf)
->  {
-> -	if (sg_page(sgt->sgl)) {
-> -		dma_unmap_sgtable(attach->dev, sgt, dir, 0);
-> -		sg_free_table(sgt);
-> -		kfree(sgt);
-> -	} else {
-> -		xe_ttm_vram_mgr_free_sgt(attach->dev, dir, sgt);
-> -	}
-> +	dma_shared_buf_unmap(shared_buf, false);
-
-[Severity: Low]
-Does this regress direct-DMA unmap performance on arm64 by issuing a
-full-system barrier per range?
-
-Previously, dma_unmap_sgtable() routed direct-DMA unmaps through
-dma_direct_unmap_sg(), which called arch_sync_dma_flush() once after the
-loop.  dma_shared_buf_unmap_addrs() instead loops over addrs->nr_ranges
-calling dma_unmap_phys(), which hardcodes flush =3D true and executes dsb(s=
-y)
-on every range for non-coherent direct-DMA importers on arm64.
-
-> diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
-> index dcedd8cfd731e..c41d7e9baaad9 100644
-> --- a/drivers/gpu/drm/xe/xe_vram.c
-> +++ b/drivers/gpu/drm/xe/xe_vram.c
-
-[ ... ]
-
-> @@ -320,6 +321,11 @@ int xe_vram_probe(struct xe_device *xe)
->  		return err;
->  	drm_info(&xe->drm, "VISIBLE VRAM: %pa, %pa\n", &lmem_bar.io_start, &lme=
-m_bar.io_size);
-> =20
-> +	/* Required to export VRAM to other devices for peer to peer DMA */
-> +	err =3D pcim_p2pdma_init(to_pci_dev(xe->drm.dev));
-> +	if (err && err !=3D -EOPNOTSUPP)
-> +		return err;
-
-[Severity: Medium]
-When pcim_p2pdma_init() returns -EOPNOTSUPP (for example because
-pdev->non_mappable_bars is set under CONFIG_PCI_P2PDMA=3Dy), why does
-xe_dma_buf_attach() still leave attach->peer2peer set?
-
-Because pci_p2pdma_distance() does not check pdev->non_mappable_bars,
-unpinned migratable SYSTEM | VRAM buffers stay in VRAM instead of migrating
-to XE_PL_TT and then fail with XE_WARN_ON(!*provider) and -EINVAL in
-xe_dma_buf_ranges().  This also leaves the !xe_vram_p2pdma_provider(xe)
-check in xe_ttm_vram_mgr_alloc_ranges() unreachable.
-
-[ ... ]
-
-> @@ -355,6 +361,21 @@ int xe_vram_probe(struct xe_device *xe)
->  	return devm_add_action_or_reset(xe->drm.dev, vram_fini, xe);
->  }
-> =20
-> +/**
-> + * xe_vram_p2pdma_provider - Get the p2pdma provider of the VRAM BAR
-> + * @xe: xe device
-> + *
-> + * Return: the provider, or NULL if the device has no VRAM BAR or the BAR
-> + * cannot be used for PCI peer-to-peer DMA
-> + */
-> +struct p2pdma_provider *xe_vram_p2pdma_provider(struct xe_device *xe)
-> +{
-> +	if (!IS_DGFX(xe))
-> +		return NULL;
-> +
-> +	return pcim_p2pdma_provider(to_pci_dev(xe->drm.dev), LMEM_BAR);
-> +}
-
-[Severity: High]
-Does xe_bo_pci_dev_remove_all() revoke active P2P mappings for pinned VRAM
-dma-bufs before xe_pci_remove() completes?
-
-pcim_p2pdma_provider() requires all MMIO DMA mappings created from the
-provider to be cleaned up before driver remove() returns.  During
-xe_device_remove(), ttm_resource_manager_evict_all() skips pinned VRAM BOs,
-and xe_bo_pci_dev_remove_pinned() calls xe_bo_dma_unmap_pinned(), which
-does nothing when ttm_bo->ttm is NULL and never calls
-dma_buf_invalidate_mappings().
-
-Active peer-to-peer DMA mappings targeting LMEM_BAR therefore remain live
-after xe_pci_remove() and pci_p2pdma_release(), allowing peer devices to
-issue DMA to a removed or reassigned BAR.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D16
