@@ -2,43 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF61606A31A
-	for <dri-devel@archiver.kernel.org>; Thu, 10 Dec 2026 23:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DACC606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 00:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QN4R8ISj
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=soHlMpR2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F2EC113059;
-	Thu, 10 Dec 2026 23:54:03 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EF121113059
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 23:53:57 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7264561218;
- Thu, 10 Dec 2026 23:53:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156481F00936;
- Thu, 10 Dec 2026 23:53:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796946837;
- bh=sjJzaX64bNW0U6kz+xGoEjdHoSD2cVzs4kaEEwkjT9Q=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QN4R8ISjRorNGSp0kXJQHsNrsmVRFjkbcreWqILurt21mWzmbuBYvAdAXvaEanbGd
- gLOqk1uFJyFi/NAKI/RqqENhjBs4BZJmdXa94EpTLp/WOuFAT/p17FliMTgQW25IgK
- 7H52OO/nYLmWnG3JusThnPwIRXKFZSspdzcygF8bBP06qTWhZEkPPwG6dyjSA48/LX
- G1T2rxfiap/WNvkQoIVOD6gr+p6+wbwBj5CrRvXMXWGlduaNP5/D9cqTDSlOUQ+Cg5
- 6b83s7voUQNHr84ufCG2mifKmFZGxqSOnIbb0StK9E/V3oyPiV09TJFf93SvFcCYYf
- w/wAeQNoGbiRw==
-Message-ID: <sashiko-outbox-262218@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/7] drm/prime: drm_gem_prime_mmap() cleanup
-To: "Rob Clark" <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210234218.19900-6-robin.clark@oss.qualcomm.com>
-References: <20261210234218.19900-1-robin.clark@oss.qualcomm.com>
- <20261210234218.19900-6-robin.clark@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 23:53:56 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0AB1210E151;
+	Fri, 11 Dec 2026 00:52:45 +0000 (UTC)
+Received: from mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6DF1210E151
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 00:52:39 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=PuFGpOrxdl/xKo0BP9Fp2r5Am6T3NMsbycKsv98HOQ4=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796950357; v=1; x=1797555157;
+ b=soHlMpR2jPCMdUza1RLbJ2yivwahCH1U3kiQq8LZSRGdumaZVI78Dzg1B+u8ONA48Xz9uWkm
+ Jkc7z6X4VDARa2X1J05e432iAv5PH3UHY8HJKCwWly03Op9tS+/0XahzSPQNipC2kiiH2upn+FR
+ Yk9Rq3N93vFgattBhtESHk54=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 4e0e216b8aa219e4;
+ Fri, 11 Dec 2026 00:52:37 +0000
+X-Mizu-Trace-ID: 4e0e216b8aa219e4
+X-Migadu-Flow: FLOW_OUT
+From: Alvin Sun <alvin.sun@linux.dev>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur Özkan <work@onurozkan.dev>, Alvin Sun <alvin.sun@linux.dev>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] rust: drm: expose pinned registration data
+In-Reply-To: <20261209161032.1613851-1-dakr@kernel.org>
+References: <20261209161032.1613851-1-dakr@kernel.org>
+Date: Fri, 11 Dec 2026 00:52:37 +0000
+Message-ID: <63ead6cf8cf536b2.1796950357@smtp.migadu.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,60 +44,32 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/prime: __free(kfree) declared as NULL at top of
-  drm_gem_prime_mmap()
---
+On Wed,  9 Dec 2026 17:10:17 +0100 Danilo Krummrich <dakr@kernel.org> wrote:
+> DriverFile::open() receives an ordinary shared reference to registration
+> data, so drivers cannot use pin-init's with_project_ref() to project
+> self-referential fields together and preserve their lifetime
+> relationships.
+>
+> Registration structurally pins its data from initialization until the
+> data is dropped. Expose this guarantee by passing Pin<&RegistrationData>
+> through registration_data_with() and DriverFile::open().
+>
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-commit 9d1fdd1302062134dafce99751a9e5a175b2784e
-Author: Rob Clark <robin.clark@oss.qualcomm.com>
+I rebased my Tyr VM/BO ioctl series onto the latest drm-rust-next on top
+of this patch. Tyr boots and passes the Panthor GEM and VM IGT tests on
+my RK3588S board.
 
-drm/prime: drm_gem_prime_mmap() cleanup
+Tested-by: Alvin Sun <alvin.sun@linux.dev>
 
-This commit converts priv and fil in drm_gem_prime_mmap() to use
-__free(kfree) and removes the out label.
-
-> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-> index fe3436d1235db..63bd62be3fa17 100644
-> --- a/drivers/gpu/drm/drm_prime.c
-> +++ b/drivers/gpu/drm/drm_prime.c
-> @@ -760,8 +760,8 @@ EXPORT_SYMBOL(drm_gem_dmabuf_vunmap);
->   */
->  int drm_gem_prime_mmap(struct drm_gem_object *obj, struct vm_area_struct=
- *vma)
->  {
-> -	struct drm_file *priv;
-> -	struct file *fil;
-> +	struct drm_file *priv __free(kfree) =3D NULL;
-> +	struct file *fil __free(kfree) =3D NULL;
->  	int ret;
-> =20
->  	/* Add the fake offset */
-> @@ -782,10 +782,8 @@ int drm_gem_prime_mmap(struct drm_gem_object *obj, s=
-truct vm_area_struct *vma)
-> =20
->  	priv =3D kzalloc_obj(*priv);
->  	fil =3D kzalloc_obj(*fil);
-
-[Severity: Low]
-Can priv and fil be defined and initialized directly at the kzalloc_obj()
-calls instead of being declared as NULL at the top of drm_gem_prime_mmap()?
-
-As documented in include/linux/cleanup.h, defining __free() variables in
-one statement at their point of allocation keeps their scope tight (here,
-after the early-returning obj->funcs->mmap path) and avoids unwind-ordering
-hazards if other scope-based cleanups are added later.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210234218.1990=
-0-1-robin.clark@oss.qualcomm.com?part=3D5
+Best regards,
+Alvin
