@@ -2,90 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC78F606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1713606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aomw1DpE
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Tzoyo7a8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4482D1134D9;
-	Fri, 11 Dec 2026 15:47:21 +0000 (UTC)
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com
- [74.125.82.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 73AA81134E2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:47:15 +0000 (UTC)
-Received: by mail-dy1-f177.google.com with SMTP id
- 5a478bee46e88-3874d36674dso90108eec.1
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:47:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797004035; x=1797608835; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=I1n9xpHVqRRVImsnST4Z8y7NAjSAvtky/M2xusDKWX0=;
- b=aomw1DpEgDpuhE4sSVNkNwUYUKFFZ8/JvN2Tcjc4Mr9Uepu3l6ymj+yVKqEjO3rPxv
- JNsxKc82gE3d/WBDX65kywlsnGJMNdK61UnWtYEFxtHoVejuFPXptKDI0Z92JJy307c3
- 7F1CJL2jlmksVfOG6XmkdLGRCO1klyKtNMB7pPJ2zlpSPeBEbweXlEGMbsYLEK00WlWq
- AjeaWtOOfYeHHiYJ8/2VKkpWd+X86m5QGQoHfIrqpmT20jvNcdNiIGj6lIv7UrbvPq29
- grhXIf35MQ+5oUK0Ind2Ifle4YK3HW0VfA9eeE8ANDpzwFix8Z5Ugkxcgq5j8P1kdZDi
- 1dRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797004035; x=1797608835;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=I1n9xpHVqRRVImsnST4Z8y7NAjSAvtky/M2xusDKWX0=;
- b=Wu+BOjdVv4NhXtCNT51eukl2jw5yFSf+R7veqoAhcJV+hbzhB/Tc/6QzbQr/2jlN6k
- +Xy3VjOrJGZ8TRNtyNuhUJ+egXAnfchpZVXMjKMEEM3XcZ5SDhxFNBgyHTmoDZR+ndWB
- PYv4waQC3sJb4XruqO9rfmoy+PqjCP/8vmsJHsBNYxGWfNO77FoPeTTsgShMEk880IRy
- SZYRXQLWn2yfnpXIBboOsI5eoydriwwON4ddQv5sf+9QNLL8r/dh41jT34UdczFWj12R
- aggLFlZmu9Sfnf2Oslp/p9S+UTXkRu0cT1XtEkprlisvwNr+04NXGZ3LdMEgzJmgiaKU
- INCQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEw1kEqdMKmjviWUh1qrkXMlVEvu+uarZSoI5OtC6PN4tfpH4gB+eQZVsfw484u7tpc8HGqYuc8nGY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/4QckiRT616SgJbrpQbc3yojAMTwLYS1S0tls1n/XG0u2asg8u
- oiq57XCtFcYKDou4OnNH53hnPFB9uar7pH5NYlYzYEYMtD6PlLN63+Y0
-X-Gm-Gg: AZFdTZfPy3DTLiloGU+WMNdqUefIcz6YNCKjaHORloeYjOxwkn3Q49ZF66HKoLNUotT
- YOxuFza0Ee43CC2zr+mTSgDpxOWdWW8mP8DJ2qEorJ0NpdrEmcJfn56F7qPwCB4DTKXu5vbmYX2
- 9VkhDczNhSvhFfItcJSp0EruJ6FE6dbwDjcfq1pvlKYS+4Z6zT/WUGJBvlH05LIU1QTfvRONjGB
- k3w7eFkc2CIb33QaThDm0oEnTveABhmfmLnMGxH1Yexc2jQe5W+q+hZNFhdnDD5dy6GZjA8AJGj
- 9QivKasXxp+8C8Kap6C0S00wVAzfkpi8UobtAkxA0iIrrzmZ/T/oNaAlaBC2EOGW8wGnKYLgKjH
- eqa0Ie/ufMpdme+A9wXM9jJckO5vQqdggLez4z9RMW51epLIIK1cE5KmPtB93pw66jNrTd22t9O
- pPBoSZK5+rgzxBSyaIbxqnYC4RAhv4DE6sQ3jSuBoM13RRb+w9NWEwCfaqlchpsJhkhvoyXC9xd
- zhbBQRDF3cIz23dqRsXQ6HLTn+eyynluQAYTD7lBosZe13Q1sJgk0A7WQCsbSINZIAeU5syNDAw
- g+ASwHw2BCozJwA+84hypWZVuq7CeXVjzuzHVXtTSAWdxmLrCefVwh8sTE0NtjAHrDEl3xVIxhk
- N3Uc=
-X-Received: by 2002:a05:701a:cbd2:20b0:1b5:5a76:dfea with SMTP id
- a92af1059eb24-1b614ce4cd4mr4073931c88.0.1797004034525; 
- Fri, 11 Dec 2026 07:47:14 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b618941205sm7128196c88.1.2026.12.11.07.47.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 07:47:14 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Anna Maniscalco <anna.maniscalco2000@gmail.com>,
- Julius Bairaktaris <julius@bairaktaris.de>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v6 4/4] drm/msm: Destroy the VM_BIND entities before their
- scheduler
-Date: Sat, 12 Dec 2026 00:46:49 +0900
-Message-ID: <20261211154649.1780-5-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211154649.1780-1-arpe1618@gmail.com>
-References: <20261211154649.1780-1-arpe1618@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 538B410E398;
+	Fri, 11 Dec 2026 15:51:09 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id F344110E398;
+ Fri, 11 Dec 2026 15:51:03 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B7007143D;
+ Fri, 11 Dec 2026 07:51:00 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A8F8D3F7B4;
+ Fri, 11 Dec 2026 07:50:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797004263; bh=XaSlHBvu1K43fibq/xuazWB4wFCGuVM1eO5nHxOiZPA=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=Tzoyo7a8KZ0/ljya8QFujz4ttYbG2mb/E8XfT2RMNUUlJ3H9M3492k7P/cxOXq2rB
+ R3AZddKFyfKFMENDFE+4hAZsVYjJRT6oFWmr+BKb2DVKvBCpAY7uxNR1/CkbbQbuwE
+ 5/ZXYsrYrBKBMSLArSGXtdZCrm2vvNr+49FSuhNY=
+Message-ID: <21ace9d0-c23a-4a6f-95e3-aa2ba8d1965b@arm.com>
+Date: Fri, 11 Dec 2026 15:50:47 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] iommu/arm-smmu-qcom: Program the GPU PRR again
+ after a reset
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Will Deacon <will@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+References: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com>
+ <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,233 +61,38 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The entity of a VM_BIND submitqueue is attached to the per-VM scheduler,
-and msm_gem_vm_close() calls drm_sched_fini() on that scheduler when the
-file is closed, which frees its run queues. The submitqueue, and with it
-the entity, is only destroyed on its final put, though, and every
-VM_BIND job holds a reference to it, also after userspace has closed
-the queue.
+On 10/12/2026 3:30 pm, Abel Vesa wrote:
+[...]
+> +static void qcom_adreno_smmu_set_prr_bit(const void *cookie, bool set)
+> +{
+> +	struct arm_smmu_domain *smmu_domain = (void *)cookie;
+> +	struct arm_smmu_device *smmu = smmu_domain->smmu;
+> +	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
+> +	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
+> +	int ret;
+> +
+> +	ret = pm_runtime_resume_and_get(smmu->dev);
 
-msm_gem_vm_close() waits for the fences of VM_BIND jobs first, but when
-a job is killed, e.g. on SIGKILL while the process exits, the scheduler
-signals the fence of the job before it frees the job. The free can then
-drop the last reference to the queue after drm_sched_fini() has run, and
-the final put calls drm_sched_entity_destroy(), which reads the freed
-run queue in drm_sched_entity_flush().
+Oh, and I guess you could also change this to get_if_active, as there 
+would now clearly be no need to wake the SMMU up just for some register 
+writes that will be done by the next resume anyway.
 
-Keep the VM_BIND queues of a VM on a list until their entity has been
-destroyed. Once msm_gem_vm_close() has waited for the VM_BIND jobs, and
-before it tears down the scheduler, have it destroy the entities of the
-queues that are still on that list, closed or not. The final put of a
-queue now only destroys its entity if that has not happened yet, in
-which case the scheduler is still alive.
+Cheers,
+Robin.
 
-This does not change which VM_BIND jobs are cancelled: after that wait,
-the entities have no jobs left, unless merging the fence of a job into
-vm->last_fence failed. Closing a queue still neither waits for its jobs
-nor cancels them.
-
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. It has not been reproduced, and the change
-has only been compile-tested.
-
-Fixes: 92395af63a99 ("drm/msm: Add VM_BIND submitqueue")
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
----
-v6: reworked after Sashiko's review of v5. v5 destroyed the entity when
-userspace closed the queue, which made DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE
-wait for and, on a fatal signal, cancel the jobs of the queue. Now
-closing a queue behaves as in msm-next, and msm_gem_vm_close() destroys
-the entities after its wait for the VM_BIND jobs.
-
-If the reference count of a queue has already dropped to zero when
-msm_submitqueue_destroy_vm_bind_entities() finds it, the final put is
-waiting for bind_queues_lock. The entity then has no jobs, so it is
-destroyed under the lock, and the final put skips it.
-
-Trees older than v7.3 lack ea69d489d3a6 ("drm/msm: Rework queuelock"),
-and there ctx->queuelock is a spinning rwlock, which
-msm_submitqueue_create() and msm_submitqueue_remove() hold where this
-patch takes bind_queues_lock. Those trees need ea69d489d3a6 or an
-adapted backport.
-
- drivers/gpu/drm/msm/msm_gem.h         | 12 ++++++
- drivers/gpu/drm/msm/msm_gem_vma.c     |  8 ++++
- drivers/gpu/drm/msm/msm_gpu.h         |  4 ++
- drivers/gpu/drm/msm/msm_submitqueue.c | 58 ++++++++++++++++++++++++++-
- 4 files changed, 80 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_gem.h b/drivers/gpu/drm/msm/msm_gem.h
-index 3825e8f07a14..6b101307100a 100644
---- a/drivers/gpu/drm/msm/msm_gem.h
-+++ b/drivers/gpu/drm/msm/msm_gem.h
-@@ -78,6 +78,18 @@ struct msm_gem_vm {
- 	 */
- 	struct drm_gpu_scheduler sched;
- 
-+	/**
-+	 * @bind_queues: The VM_BIND submitqueues whose entity is attached to
-+	 * @sched and not destroyed yet, including the ones that userspace has
-+	 * closed already but that jobs still hold.
-+	 *
-+	 * Protected by @bind_queues_lock.
-+	 */
-+	struct list_head bind_queues;
-+
-+	/** @bind_queues_lock: Protects @bind_queues */
-+	struct mutex bind_queues_lock;
-+
- 	/**
- 	 * @prealloc_throttle: Used to throttle VM_BIND ops if too much pre-
- 	 * allocated memory is in flight.
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 5849e19741d4..da2bec3544a6 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1020,6 +1020,8 @@ msm_gem_vm_create(struct drm_device *drm, struct msm_mmu *mmu, const char *name,
- 			goto err_free_dummy;
- 
- 		init_waitqueue_head(&vm->prealloc_throttle.wait);
-+		INIT_LIST_HEAD(&vm->bind_queues);
-+		mutex_init(&vm->bind_queues_lock);
- 	}
- 
- 	drm_gpuvm_init(&vm->base, name, flags, drm, dummy_gem,
-@@ -1084,6 +1086,12 @@ msm_gem_vm_close(struct drm_gpuvm *gpuvm)
- 	if (vm->last_fence)
- 		dma_fence_wait(vm->last_fence, false);
- 
-+	/*
-+	 * A VM_BIND queue, closed or not, can outlive the file as long as a
-+	 * job still holds it, so destroy the entities before the scheduler:
-+	 */
-+	msm_submitqueue_destroy_vm_bind_entities(vm);
-+
- 	/* Kill the scheduler now, so we aren't racing with it for cleanup: */
- 	drm_sched_stop(&vm->sched, NULL);
- 	drm_sched_fini(&vm->sched);
-diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.h
-index bbf8a42076c6..d75603dfb6ff 100644
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -612,6 +612,8 @@ static inline int msm_gpu_convert_priority(struct msm_gpu *gpu, int prio,
-  * @lock:      submitqueue lock for serializing submits on a queue
-  * @ref:       reference count
-  * @entity:    the submit job-queue
-+ * @vm_bind_node: for a VM_BIND submitqueue, node in the VM's list of them,
-+ *             see &msm_gem_vm.bind_queues
-  */
- struct msm_gpu_submitqueue {
- 	int id;
-@@ -626,6 +628,7 @@ struct msm_gpu_submitqueue {
- 	struct mutex lock;
- 	struct kref ref;
- 	struct drm_sched_entity *entity;
-+	struct list_head vm_bind_node;
- 
- 	/** @_vm_bind_entity: used for @entity pointer for VM_BIND queues */
- 	struct drm_sched_entity _vm_bind_entity[0];
-@@ -741,6 +744,7 @@ int msm_submitqueue_query(struct drm_device *drm, struct msm_context *ctx,
- 		struct drm_msm_submitqueue_query *args);
- int msm_submitqueue_remove(struct msm_context *ctx, u32 id);
- void msm_submitqueue_close(struct msm_context *ctx);
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm);
- 
- void msm_submitqueue_destroy(struct kref *kref);
- 
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index cdfc7a6c6848..cf0c26216744 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -89,8 +89,20 @@ void msm_submitqueue_destroy(struct kref *kref)
- 
- 	idr_destroy(&queue->fence_idr);
- 
--	if (queue->entity == &queue->_vm_bind_entity[0])
--		drm_sched_entity_destroy(queue->entity);
-+	if (queue->entity == &queue->_vm_bind_entity[0]) {
-+		struct msm_gem_vm *vm = to_msm_vm(queue->ctx->vm);
-+
-+		/*
-+		 * Unless msm_submitqueue_destroy_vm_bind_entities() destroyed
-+		 * the entity already, its scheduler is still alive.
-+		 */
-+		mutex_lock(&vm->bind_queues_lock);
-+		if (!list_empty(&queue->vm_bind_node)) {
-+			list_del_init(&queue->vm_bind_node);
-+			drm_sched_entity_destroy(queue->entity);
-+		}
-+		mutex_unlock(&vm->bind_queues_lock);
-+	}
- 
- 	msm_context_put(queue->ctx);
- 
-@@ -117,6 +129,43 @@ struct msm_gpu_submitqueue *msm_submitqueue_get(struct msm_context *ctx,
- 	return NULL;
- }
- 
-+/*
-+ * Called by msm_gem_vm_close() when the file is closed, before it tears down
-+ * the VM_BIND scheduler.  The VM_BIND queues of the file, including the ones
-+ * that userspace closed already, can outlive that as long as a job still holds
-+ * them, and their final put would then destroy the entity after the scheduler.
-+ */
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm)
-+{
-+	struct msm_gpu_submitqueue *queue;
-+
-+	mutex_lock(&vm->bind_queues_lock);
-+
-+	while ((queue = list_first_entry_or_null(&vm->bind_queues,
-+						 struct msm_gpu_submitqueue,
-+						 vm_bind_node))) {
-+		list_del_init(&queue->vm_bind_node);
-+
-+		/*
-+		 * The final put is in progress, and waits for bind_queues_lock
-+		 * before it frees the queue.  No job holds the queue anymore,
-+		 * so there are no jobs on the entity to wait for.
-+		 */
-+		if (!kref_get_unless_zero(&queue->ref)) {
-+			drm_sched_entity_destroy(queue->entity);
-+			continue;
-+		}
-+
-+		/* Destroying the entity can wait for the jobs queued on it: */
-+		mutex_unlock(&vm->bind_queues_lock);
-+		drm_sched_entity_destroy(queue->entity);
-+		msm_submitqueue_put(queue);
-+		mutex_lock(&vm->bind_queues_lock);
-+	}
-+
-+	mutex_unlock(&vm->bind_queues_lock);
-+}
-+
- void msm_submitqueue_close(struct msm_context *ctx)
- {
- 	struct msm_gpu_submitqueue *queue, *tmp;
-@@ -266,6 +315,11 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
- 
- 	list_add_tail(&queue->node, &ctx->submitqueues);
- 
-+	if (vm) {
-+		guard(mutex)(&to_msm_vm(vm)->bind_queues_lock);
-+		list_add_tail(&queue->vm_bind_node, &to_msm_vm(vm)->bind_queues);
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.43.0
-
+> +	if (ret < 0) {
+> +		dev_err(smmu->dev, "failed to get runtime PM: %d\n", ret);
+> +		return;
+> +	}
+> +
+> +	qsmmu->prr_cbndx = set ? cfg->cbndx : -1;
+> +	qcom_adreno_smmu_write_prr_bit(smmu, cfg->cbndx, set);
+> +	pm_runtime_put_autosuspend(smmu->dev);
+> +}
