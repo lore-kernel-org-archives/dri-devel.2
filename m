@@ -2,131 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A91606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D29606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y/FV4oG2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUzoW8n5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPjDdWOS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E5F1610EE37;
-	Fri, 11 Dec 2026 17:08:03 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5AE5310EE3A
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:52 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBH4EIT4071166
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=/rNIr/4rKZo
- GqgRd9mVcQe4gqXYZnzvRF3h+FR3Maq4=; b=Y/FV4oG2tSQb16AgyYgCanSYm/a
- p+kbKH0bweBARvlAAhUuGRJ1Wnma4+ppgaIJKqeFrkmnk/ZSSCCh2IV3rh/Ej21Q
- iIUv5lML87Q7B4y2gl0EiG5YlqhftI5pEhA9xss1/yoF3Wg8T84CCYfTxtVqdMxj
- XiZJZUTvyzERMVdMcJEvARtZJ+ITRymcDRASLP8miCVXEz7Nb0xYP5E3exAoYtbW
- V5XTw9NX1UZ/T2j8OKFoFjba3s7IJQ5pw7Tu801NAQtBPTruNgd6AOk63q0G2PLc
- HrlBmt6Y3QYF1Dy5f4BU124Fk/hJAF6UAOMPBT2pBKL9HlwKE6qPErV+mOg==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgn8h00gn-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:51 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id
- 98e67ed59e1d1-3b5361fb600so1022592a91.1
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:07:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5015210EE36;
+	Fri, 11 Dec 2026 17:08:24 +0000 (UTC)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D37F610EE3A
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:08:18 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4aa5833c263so824869f8f.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:08:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797008870; x=1797613670;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=/rNIr/4rKZoGqgRd9mVcQe4gqXYZnzvRF3h+FR3Maq4=;
- b=aUzoW8n5qO4xl+bZwe020rySWDHBnj1qgzkjUqcyKXdiDv7COjOXUvP6xs7s5C0OZh
- z94fqJ+k02qKKgSW7iAOb+/J9QfGAfv1kUspRItrbhZYZbJ/pSvcr/Bi7dnVBRFYBAed
- fdQ/HW04/OkErkkZwOKN5rvWmTExHDRQr8jOqVApPZBMZ08E+2bRrNUHSPRVEEtbJgO9
- DLsrssvud6G4IqIExhHmT9sGYch+CxeL1Pl6mKa4iRsQinSSdMLbCtz0qg//vX0/ch0S
- 5quDxUWIC1RNWXcxvxryxAScaybgOWTOqF1jISo9ilntwAxrsCIEdFCqExEIlhbbydXl
- fa1Q==
+ d=gmail.com; s=20260707; t=1797008897; x=1797613697; darn=lists.freedesktop.org;
+ h=content-type:content-transfer-encoding:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
+ b=kPjDdWOSj3iXCKQcxjoO0t12GRQuQOSPxi6lbqiiu897+/wo7PcKjsAO7KEUB/sKtL
+ A1C5Q4my9MgkMXIFzlGHq0NCuOLcg3VzMAGr/52M5uV/y+FHCIrtHcLI9J5izy/tNE1Z
+ 57uGXepPBKqI83TMaUrneekeoBG3zaY11XlE0/UWqXa3nqoEI68jKjp4rsLTHkmSVr97
+ QFN7tEEuGLi3JbeTvUn1rDjE5bdI0v7LDhIQMk8RvHms2H1J/V7ZjNvFb2pCzAGwTDZl
+ eoJMwvFaKnCFAJry8/KTSkD0yJ3gKHsHVP38pmn3IGC8R0+oiGoVuE+MINZElVzksEmD
+ 1ZKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797008870; x=1797613670;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/rNIr/4rKZoGqgRd9mVcQe4gqXYZnzvRF3h+FR3Maq4=;
- b=1TQmBrthz6h+GBtzvQ+upA+ovUJgdBKsoYtIuuA6jTQdGizg3bR1taxWW2wkkfIoW5
- Z43UO+4lDuwLwg0gXvlEZJfsvvTrR1dU1BQMEEUDWYPbUrWxgJdp4r9tu6MzLPPuPfP2
- ouy9R+7Muzu1DocyBWd7BU1Hld27uXcG6dvdonwjqkalNuPsNHm6sDhHhmBprDiZxixH
- vXniwpyxOYcLbFZtM8d7eV77TC1ZQaKNKojHc/7opAAT0TxQchme2/fkd3udk23Trk7A
- L4qGzG/iwQI9mMx3E4nI42nSYwkjPiISq/ftPLc9ni2H4ADMscS+EGq2eoxiGg4jD1lQ
- Uatw==
+ d=1e100.net; s=20260707; t=1797008897; x=1797613697;
+ h=content-type:content-transfer-encoding:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
+ b=G6qM7ArcD+CizgNbdKM+nxFFR2V5G3Iz715H8rilO7KEHVc7ZXUQgg8xOjWsiTEVSD
+ Ayc1UuVCXMaUwIplMkKO/ZBnMmc+5LwGfWiYz+Lv6xZfZk2lCOM9WP4STP2OvTGlH50+
+ A/edlIMOzOdQgC+c4csA810dq3sQ5Q3Tm6wADDbnxjQ1vWKw0kO/A8yO04cVEZSLlomr
+ V+1mHtu2EeHNn3A24/ZaxENisvbEn8h7ZgGwoU26HbdKEWZMm4FHS+VeP9+y797UwToz
+ JLwlsBfCLAHRrmx2eRrXEmb7tobOnhjKhpWeEWgsHxZsqUFbBqVfljKD0EFcq95++e4s
+ 8jtQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFNA8Noh+zvEglXt0JczcMxnxd31Kxz23kqSjuws8sPnjUrVwELYeu6lLVcT1nlht/J3pmRv3AYOmA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH2OUrjUgtFmDQbQr/39skq1qfq26emM3mMvPNViJ2FBxAZPZgr
- cecJrozgmmH7rd8WrGhFlewIYDO38ecG/6VJIRhmcRRgcWOLH5CJnHtERP7x3OJ2CKoOyzGV15x
- N4z6a9YjBjM+m80CZiZX2LiJ/j8zC9bxBr+ZjCfxgIdbqMb7/ylTwpugnjAqnDgirFzJnl9E=
-X-Gm-Gg: AZFdTZfEzT7K1AX3sbcoOOOYNtB5KVSNfOhQJYX53Tgq28QWpsoLFcawcL7gfg4FYTq
- FBIw0uZVDRM/INfso6ryWz27Q/QJMBSoL7HvmWVxPfpZlkM1z6OQKVZllp67E5h5VIMspakigx6
- djlwUgDqepqgZ69rFZiS9b3b/e34f+mJ+nzh59ZyBi3mlaSMY/xW6a+1uQ5fb8dTg90+KwCSE4z
- anrGVXmd4PGQMTkCc8pNbt4tDBXvGBnvy3QPCGVddji2FXeZTvtbcRygsd/SVDCNzNUSHuHze8t
- t+ywwtz9xaJl8V6DpZtek94PDV/m3tZvRU2PU+CL2Z62zeMTz8pweQNziXfcR4hmOARcd008tkU
- iKm446/Dh8pGEWPrcbHxF2l8/b+VUFMlG981Ce6twhHfvic1pxU6mSy4CGh0IRePUe1hK1wkm
-X-Received: by 2002:a17:90b:4c0e:b0:3b5:aa21:c5d2 with SMTP id
- 98e67ed59e1d1-3b8ba877f84mr2954376a91.54.1797008870310; 
- Fri, 11 Dec 2026 09:07:50 -0800 (PST)
-X-Received: by 2002:a17:90b:4c0e:b0:3b5:aa21:c5d2 with SMTP id
- 98e67ed59e1d1-3b8ba877f84mr2954328a91.54.1797008869648; 
- Fri, 11 Dec 2026 09:07:49 -0800 (PST)
-Received: from hu-anane-hyd.qualcomm.com ([202.46.23.25])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf08f1f9sm4577453a91.14.2026.12.11.09.07.46
+ AL+hErFec0AENIE2NsN/N14ckfyQ2rKkn8wegET4WbJtT+5FTq5/LlvyNGgr9XWoez49r70iNIZ/5UHVk+s=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGkAvjcrdHG3xipjYDzIUcofzrKcTeL1NdTGA5UypLIXW0EIK6P
+ mNOKit0z7T4Vf8U2HUdBWaU7Rn+3avtwYABRA9KyfcFrkJ/xregKCQff
+X-Gm-Gg: AZFdTZfCn7K2pXK6SvAcCwlqtYldUwzpCKKLY0nzxEAdzdKoZttPgG3BzCqlmw2esMx
+ uDCya8cjwAu6keFstXyO6+A6Ym/41VtrRpaaLk3Hu6ZIqp2Nh0g8UcYJo+qcyVnRCWH+fH8tqS4
+ gE5fTUfuwTY7wLvkRSNoMu97Emk/qiTj65iBt4qWQU3mKLTVYxSt+2G42YroY+ZsHIq9DqmuN8M
+ vspakqZQULYJiq3UHN9JMoKGv7HJ4VJj1JDl1rQeR82SZ0coohdbEg7BDb79GaRybTSBJsUk2gL
+ wYZI7stf0rINYZGIEaGdguEQ5Z49/olSSaLkFol14zaYPxOcFHG22m+VBLS52SssUDbhr5Ulsro
+ lNE3vG6jdq3nVCyF/eyhha+i5FawojZk3T9UOlhGMxD6Ijl7oGOZjb13UyrKRbWQkcpsdRuie5k
+ ovBnUz8JnD67E+6czVglx/7GQQ19MlmI0Hqf0L1Z68vI9DOIY3xhZ51lMnNReMLtW6sg5+muLJL
+ HJHAe3s8/Y+5ktEEyxdhWd4mfrCo7irja2IHHaTL5HeandrVtthlqxzk2JGzeq1KmsKgYvem2rP
+ 3ruUxOFfDv0iylNh15/fdRTAYlwwcIdOnfJg9U+XQSSdo8yQwh7jSXZDKQbLl7A0BYJg/P4KojR
+ f47RVytrMjnz8hKcTvSBukfQuhOrTKr0evU3ZyyLpM04ty2dY0p8MwKvmP4mU1oEl0mu8AcYBYJ
+ 4MUySU0fTGHIN3b1NuZgr5zmF9alqe+8kUqeeNVFUricHlhsdNpt12ICQAJ7doj9BQfgz+lASOG
+ 4YXBonRRIPeWEEkeLYIEJM0QDSrVno62rpN5NN+7O/jxv4HjMWkeWH2lgdF+YdxZ3ANKfAn1g80
+ 4g==
+X-Received: by 2002:a05:6000:2483:b0:4a6:4ac6:d950 with SMTP id
+ ffacd0b85a97d-4e33f40c2b7mr5680096f8f.39.1797008897066; 
+ Fri, 11 Dec 2026 09:08:17 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net.
+ [213.161.4.90]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e34243cae4sm8021533f8f.36.2026.12.11.09.08.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:07:49 -0800 (PST)
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- quic_bkumar@quicinc.com, quic_chennak@quicinc.com,
- dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH 2/2] misc: fastrpc: expose unsigned PD node for
- compute-capable ADSP
-Date: Fri, 11 Dec 2026 22:37:44 +0530
-Message-Id: <20261211170744.3263129-1-anandu.e@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cb4d9a71-ac2a-4b36-8a73-eb7dc500796a@oss.qualcomm.com>
-References: <cb4d9a71-ac2a-4b36-8a73-eb7dc500796a@oss.qualcomm.com>
+ Fri, 11 Dec 2026 09:08:16 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Yang Siyuan <hsyysy@163.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Simona Vetter <simona@ffwll.ch>, Samuel Holland <samuel@sholland.org>,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 1/2] drm/sun4i: mixer: report coverage blending
+ for alpha-capable planes
+Date: Fri, 11 Dec 2026 18:08:15 +0100
+Message-ID: <9CfTnV8tQoyAUuo1t3o_cg@gmail.com>
+In-Reply-To: <20261210132216.1032735-2-hsyysy@163.com>
+References: <20261210132216.1032735-1-hsyysy@163.com>
+ <20261210132216.1032735-2-hsyysy@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX9XF3pM0f6TST
- Lv326XJ9rKZChw7MJc8Cn5ASm6Wi7GY08VWb8Ytx+kP1qODwbVe43aaYNdAMwNmzPi0FU1o3HBU
- gyN79TmzPE1r5CytfCp/y+zK/IEd620=
-X-Authority-Analysis: v=2.4 cv=JfUpPkKV c=1 sm=1 tr=0 ts=6b1c2de7 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=Yy5O9RkrHAmZlcD1VIMA:9
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX4BXRVVp93bkA
- +tNFByVPDQrjcA+dkMhBOfbqmZUjjgD5O3ieYc7kqpf/qDUVq/YhmlVwSQnm8gSb+CQg2BScX/O
- uclIAxXjYzPDbJwXhvgfTBBriaLMn8s/TnYmu+w4Ucn9XlYRwi6zGtrt2J56BqmoAuPOGdDZk+o
- bjmQyWlu8iBCaukaOBHPl5+HPiuRJ1IqMk5Z7hhrRiaCusuZQXQc+qAVjobjZal6j8PekXoOmvS
- EdYHk8uNoFx01HHhKjS8somGMxwTneGOmEG5r4rCXoYdrYlQ/MQeMTUJpHvIbOSM31MLFGk1Ipc
- ufw44s5hra+VtO3mOBxzLr/mxCMLU41moAct85xvrIdJs9fyOpHan3k2d87bHb8hhNSwsAx+oYL
- D6eOnMARmJIIXUC1J1z1l0d2Fk1tkapJ/ka1PEI5je6fRvbb8qtuCb5rjLCQv1IYMixDg0lF47n
- FGWLuIIvOOJJtRlqf2Q==
-X-Proofpoint-ORIG-GUID: -UUR-LKoEzMbY2YmuG5h_K2Yh1X9k8oA
-X-Proofpoint-GUID: -UUR-LKoEzMbY2YmuG5h_K2Yh1X9k8oA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 suspectscore=0 impostorscore=0 phishscore=0
- priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110067
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -138,22 +95,92 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Konrad,
+Dne =C4=8Detrtek, 10. december 2026 ob 14:22:15 Srednjeevropski standardni =
+=C4=8Das je Yang Siyuan napisal(a):
+> Linux 7.3 added validate_blend_mode_for_alpha_formats(), which warns once
+> per plane that exposes a pixel format with an alpha channel but has no
+> blend mode property:
+>=20
+>   sun4i-drm display-engine: [drm] [PLANE:35:plane-0] pixel format with
+>   alpha exposed but blend mode not setup. Please fix.
+>=20
+> The mixer blends a layer using its own alpha channel: ALPHA_MODE is set
+> to PIXEL when plane alpha is opaque and to COMBINED otherwise, while
+> BLEND_PREMULTIPLY keeps its reset value.  That is straight alpha, i.e. the
+> DRM "coverage" blending equation.
+>=20
+> Advertise exactly DRM_MODE_BLEND_COVERAGE on every mixer layer that can
+> expose an alpha format (UI always, VI on DE3 and later).  This matches the
+> existing register programming, keeps userspace behaviour unchanged and
+> satisfies the validation.  Premultiplied blending would require driving
+> BLEND_PREMULTIPLY and is left as a follow-up.
+>=20
+> The DE1 backend planes are handled by the next patch.
+>=20
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
-On 11/27/26 11:06 AM, Konrad Dybcio wrote:
-> With capability discovery in place, can we drop the domain_id
-> handling from the driver altogether?
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Good question. I'd rather not fold that into this series -- I'll look
-into it separately and send it as its own follow-up if it turns out
-to be feasible, instead of mixing a domain_id rework into the
-capability-query/unsigned-node change here.
+Best regards,
+Jernej
 
-Anandu
+> ---
+>  drivers/gpu/drm/sun4i/sun8i_ui_layer.c | 7 +++++++
+>  drivers/gpu/drm/sun4i/sun8i_vi_layer.c | 9 +++++++++
+>  2 files changed, 16 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c b/drivers/gpu/drm/sun=
+4i/sun8i_ui_layer.c
+> index 00756ab..57bc603 100644
+> --- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
+> @@ -283,6 +283,13 @@ struct sun8i_layer *sun8i_ui_layer_init_one(struct d=
+rm_device *drm,
+>  		return ERR_PTR(ret);
+>  	}
+> =20
+> +	ret =3D drm_plane_create_blend_mode_property(&layer->plane,
+> +						   BIT(DRM_MODE_BLEND_COVERAGE));
+> +	if (ret) {
+> +		dev_err(drm->dev, "Couldn't add blend mode property\n");
+> +		return ERR_PTR(ret);
+> +	}
+> +
+>  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
+>  					     0, plane_cnt - 1);
+>  	if (ret) {
+> diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c b/drivers/gpu/drm/sun=
+4i/sun8i_vi_layer.c
+> index 09f668c..ab95c55 100644
+> --- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
+> @@ -436,6 +436,15 @@ struct sun8i_layer *sun8i_vi_layer_init_one(struct d=
+rm_device *drm,
+>  		}
+>  	}
+> =20
+> +	if (layer->cfg->de_type >=3D SUN8I_MIXER_DE3) {
+> +		ret =3D drm_plane_create_blend_mode_property(&layer->plane,
+> +							   BIT(DRM_MODE_BLEND_COVERAGE));
+> +		if (ret) {
+> +			dev_err(drm->dev, "Couldn't add blend mode property\n");
+> +			return ERR_PTR(ret);
+> +		}
+> +	}
+> +
+>  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
+>  					     0, plane_cnt - 1);
+>  	if (ret) {
+>=20
+
+
+
+
