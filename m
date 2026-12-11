@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1498606A325
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07283606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRideut2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9xHf3k4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B4FBD113180;
-	Fri, 11 Dec 2026 02:21:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 72A74113141;
+	Fri, 11 Dec 2026 02:22:14 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A9CE3113180;
- Fri, 11 Dec 2026 02:21:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B2D810E354;
+ Fri, 11 Dec 2026 02:22:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2CE8C60A79;
- Fri, 11 Dec 2026 02:21:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF5F1F0093B;
- Fri, 11 Dec 2026 02:21:40 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id ED61061103;
+ Fri, 11 Dec 2026 02:22:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B571F0093B;
+ Fri, 11 Dec 2026 02:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955700;
- bh=rwoDvbNpSg7m8bXdQ7bqmLa6n+N7U3d31xUy8T/L/9Y=;
+ s=k20260515; t=1796955727;
+ bh=etbuxNneJteLU5BT4YyR+Rw7B1bxxO2ZrqWAzR/ekqw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=MRideut2X/cRJw3wbVqxO0Q7gM/utWLZjI3QyqAyxwE+qa7MDSEGX4JTWb+T+j5zH
- GA/iiUNPic6kpx5R/1GenF1MFPmflCj31w4WhWT+C7JRv+jtb4WXZm1HoksSzci5NE
- zS3cpc6akFMgzb1M1mSyH284WJeJOBWs+4DE/XUT/OHrNJLBq9teUQkr/Y8W8qIfJD
- vuTB/iuuj+/GhUuY454YDaVAGph1AkwpxeWVp+nw9iFrrrJIoI77F+TK3zrgQEZAfL
- ZJd1kh8QYQGv5nJyC9fEWdMiMIxsFCGfFOaDh5hxPO86XJAWhWkW0QFbwJTJu6rtBJ
- uvVP0i3Z6+hHQ==
-Message-ID: <sashiko-outbox-262362@kernel.org>
+ b=l9xHf3k4M08u+5UMsqoNIOvFK2f5fDoBxASnG6nG2ASi60/JN4Fx4boc6KCldIncX
+ iC85MduKkMHHt4KQkS1hFbksmflbgXjRPHaysv2CVRHQ5n1eCd6xf/u7jE7GcMO3YR
+ nPhfz9/WlZM0Z1j2rksmwNE9W+ogl3QpquvQz+Yjp9DfvyTamChDUi8tVx6/xMQw3x
+ jKmJH4OwA0XiSaVZTOQM0VqeGZ6/HBeEQBLGLjPmzPnAqaCY8uCykxxRJtpec/6hs8
+ yEmEjrLyAlAsuM32URlrXRitWV2ciXAzWNkNwZHxpvDMiN8Y1JHWkjxiLODnWkTz+2
+ BuEwdvtTvGW7g==
+Message-ID: <sashiko-outbox-262364@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/30] drm/ttm: Add ttm_bo_defrag()
+Subject: Re: [PATCH v7 13/30] drm/xe: Implement the ttm_device_funcs.defrag
+ callback
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-9-matthew.brost@intel.com>
+In-Reply-To: <20261211015728.724000-14-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-9-matthew.brost@intel.com>
+ <20261211015728.724000-14-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:21:40 +0000
+Date: Fri, 11 Dec 2026 02:22:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,167 +60,210 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] drm/ttm: container fence added to ghost dma_resv in
-  ttm_bo_defrag_release_old_tt()
-- [Medium] drm/ttm: ttm_bo_defrag() double-counts borrowed pages via
-  ttm_tt_populate()
-- [Low] drm/ttm: ttm_device_funcs.defrag kernel-doc omits tt alloc/free
-  invariants
+- [Critical] drm/xe: unzeroed defrag pages readable via
+  xe_bo_vm_access() before copy
+- [High] drm/xe: xe_bo_defrag() double-maps borrowed pages with unsynced
+  sg unmap
+- [High] drm/xe: xe_bo_defrag() defers old sg unmap past borrowed page
+  lifetime
+- [High] drm/xe: TOCTOU race on xe_wedged() and banned migrate queue in
+  xe_bo_defrag()
+- [Medium] drm/xe: defrag fence triggers dma_resv container WARN_ON in
+  TTM
+- [Medium] drm/xe: non-IOVA xe_bo_defrag() CCS pass copies borrowed
+  pages
 --
 
-commit 279eb602039fdd0b9e55001f66061bacb841f546
+commit 699e44b9b949f13240391cd3b430ef1f130ec23b
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/ttm: Add ttm_bo_defrag()
+drm/xe: Implement the ttm_device_funcs.defrag callback
 
-This commit adds ttm_bo_defrag() and the optional ttm_device_funcs.defrag
-callback to re-back a buffer object with preallocated beneficial-order pages
-while borrowing already-optimal chunks from the old tt.
+This patch implements xe_bo_defrag() and wires it up as
+ttm_device_funcs.defrag so TTM can re-back system-memory Xe BOs with
+beneficial-order pages.  It DMA-maps the new tt, invalidates existing
+VMAs, schedules an asynchronous GPU copy via xe_migrate_copy_defrag(),
+and attaches the resulting fence to the BO's reservation object.
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
-bo_util.c
-> index d81dd3738dc02..fdfc5ac058531 100644
-> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index 382f4664287c9..580d2a47c0b22 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
 
 [ ... ]
 
-> @@ -643,6 +644,144 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_o=
-bject *bo,
->  	return 0;
+> @@ -1547,6 +1546,87 @@ static int xe_bo_move(struct ttm_buffer_object *tt=
+m_bo, bool evict,
+>  	return ret;
 >  }
 > =20
-> +/*
-> + * Release @old_tt once the copy out of it has finished: hang it on a gh=
-ost
-> + * object fenced by @bo's kernel fences (which include the defrag copy),=
- or
-> + * tear it down synchronously if the ghost can't be created.
-> + */
-> +static void ttm_bo_defrag_release_old_tt(struct ttm_buffer_object *bo,
-> +					 struct ttm_tt *old_tt)
+> +static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
+> +			struct ttm_tt *old_tt,
+> +			struct ttm_operation_ctx *ctx)
 > +{
-> +	struct ttm_resource *res =3D bo->resource;
-> +	struct ttm_buffer_object *ghost;
-> +	struct dma_fence *fence =3D NULL;
-> +	int ret;
-> +
-> +	ret =3D dma_resv_get_singleton(bo->base.resv, DMA_RESV_USAGE_KERNEL,
-> +				     &fence);
-> +	if (!ret && fence) {
-> +		/* The ghost holds only @old_tt, @bo keeps its resource. */
-> +		bo->resource =3D NULL;
-> +		ret =3D ttm_buffer_object_transfer(bo, &ghost);
-> +		bo->resource =3D res;
-> +		if (!ret) {
-> +			ghost->ttm =3D old_tt;
-> +			dma_resv_add_fence(&ghost->base._resv, fence,
-> +					   DMA_RESV_USAGE_KERNEL);
-
-[Severity: Medium]
-Can dma_resv_add_fence() here trigger WARN_ON(dma_fence_is_container(fence))
-when bo->base.resv has more than one unsignaled kernel fence?
-
-When count > 1, dma_resv_get_singleton() wraps the fences in a
-dma_fence_array container, and dma_resv_add_fence() explicitly forbids addi=
-ng
-container fences.  Reserving slots on &ghost->base._resv and adding each
-DMA_RESV_USAGE_KERNEL fence individually (or using dma_resv_copy_fences() as
-ttm_bo_pipeline_gutting() does) would avoid the warning and the extra
-dma_fence_array allocation.
 
 [ ... ]
 
-> +	new_tt->defrag =3D &defrag;
-> +	ret =3D ttm_tt_populate(bdev, new_tt, &populate_ctx);
-> +	new_tt->defrag =3D NULL;
+> +	/* Wedged queues skip submission, don't commit uncopied backing. */
+> +	if (xe_wedged(xe))
+> +		return -ENODEV;
+
+[Severity: High]
+Can a concurrent wedge or banned migrate queue still commit uncopied,
+unzeroed pages after this check?
+
+xe_wedged() is tested once before xe_bo_move_notify() can sleep in
+xe_bo_trigger_rebind() -> dma_resv_wait_timeout(), and before the
+asynchronous copy runs on migrate->q.  Neither __xe_migrate_copy() nor
+xe_migrate_job_push() checks whether the device is wedged or migrate->q
+is banned.  During a PCIe FLR, xe_pci_reset_prepare() wedges the device
+and kills migrate->q without draining in-flight migrate copies:
+
+CPU0                              CPU1
+xe_bo_defrag()
+  if (xe_wedged(xe)) /* false */
+  xe_bo_move_notify()
+    dma_resv_wait_timeout()
+                                  xe_pci_reset_prepare()
+                                    xe_wedge_get(xe)
+                                    xe_device_suspend()
+                                      guc_exec_queue_kill(migrate->q)
+  xe_migrate_copy_defrag()
+  return 0  <-- new_tt committed
+  /* guc_exec_queue_run_job() skips copy;
+   * ghost BO frees old_tt on errored fence */
+                                  xe_pci_reset_done()
+                                    xe_wedge_put(xe)
+
+Because ttm_pool_prealloc_fill() allocates replacement pages with
+GFP_USER (without __GFP_ZERO), skipping the copy silently loses the BO's
+data and exposes uninitialized physical RAM once the device unwedges (or
+even while wedged via xe_bo_vm_access(), which does not check
+xe_wedged()).  A banned migrate->q under xe.wedged=3D0 hits the same path
+without xe_wedged() ever being set.
+
+> +	ret =3D dma_resv_reserve_fences(ttm_bo->base.resv, 1);
 > +	if (ret)
-> +		goto err_destroy;
+> +		return ret;
 > +
-> +	/* CPU mappings of @old_tt must not outlive the copy out of it. */
-> +	ttm_bo_unmap_virtual(bo);
-> +
-> +	bo->ttm =3D new_tt;
-> +	ret =3D bdev->funcs->defrag(bo, old_tt, ctx);
-> +	if (ret) {
-> +		bo->ttm =3D old_tt;
-> +		ttm_pool_defrag_disown(new_tt, old_tt);
-> +		ttm_tt_unpopulate(bdev, new_tt);
-> +		goto err_destroy;
-> +	}
-> +
-> +	ttm_pool_defrag_disown(old_tt, new_tt);
-> +	ttm_bo_defrag_release_old_tt(bo, old_tt);
+> +	/* TTM unmaps the new tt when it unpopulates it on failure. */
+> +	ret =3D xe_tt_map_sg(xe, ttm_bo->ttm);
+> +	if (ret)
+> +		return ret;
 
-[Severity: Medium]
-Does populating new_tt via ttm_tt_populate() double-count all borrowed pages
-until the ghost BO finishes unpopulating old_tt?
+[Severity: High]
+Does mapping all of ttm_bo->ttm here create a conflicting second DMA
+mapping for pages borrowed from old_tt?
 
-For non-EXTERNAL tts, ttm_tt_populate() charges the full new_tt->num_pages =
-to
-ttm_pages_allocated before ttm_pool_defrag_alloc() runs.  Upgrading a single
-beneficial-order chunk in a large BO can push ttm_pages_allocated over the
-limit and trigger synchronous ttm_global_swapout() under bo->base.resv.
+ttm_bo_defrag() copies unchanged struct page pointers from old_tt into
+new_tt, so xe_tt_map_sg() creates a second live DMA_BIDIRECTIONAL mapping
+while old_xe_tt->sg is still mapped.  ttm_pool_defrag_disown() only
+clears tt->pages[] and leaves xe_tt->sg intact, and xe_tt_unmap_sg()
+later calls dma_unmap_sgtable(..., DMA_BIDIRECTIONAL, 0) without
+DMA_ATTR_SKIP_CPU_SYNC.
 
-Drivers using TTM_TT_FLAG_EXTERNAL hit the same double-counting in their
-populate hook while old_tt ghosts are in flight, because tt->defrag is
-TTM-private and old_tt accounting is not adjusted on disown.  In xe, that
-inflates shrinker counts during subsequent preallocations.
+Once the copy fence signals, userspace can fault and write to a borrowed
+page before ttm_bo_delayed_delete() unmaps old_xe_tt->sg.  On SWIOTLB
+this bounces old_tt's stale pre-defrag buffer back over the live page,
+and on non-coherent DMA hosts it invalidates dirty CPU cache lines,
+silently corrupting the BO.  On an error unwind after xe_tt_map_sg(),
+unpopulating new_tt similarly invalidates dirty CPU cache lines on
+old_tt's live borrowed pages because xe_tt_map_sg() skipped syncing on
+map.  Later patches in this series avoid double-mapping on the IOVA
+path, but the sg fallback path remains affected.
+
+[Severity: High]
+Can old_xe_tt->sg be unmapped after the borrowed pages have already been
+freed back to the buddy allocator?
+
+After xe_bo_defrag() returns 0, ttm_bo_defrag_release_old_tt() moves
+old_tt to a resource-less ghost BO destroyed asynchronously on bdev->wq.
+The ghost pins struct ttm_buffer_object, not new_tt's pages, so as soon
+as the copy fence signals, another path can unpopulate new_tt and free
+the borrowed pages before the ghost runs:
+
+CPU0                              kworker (bdev->wq)
+xe_bo_shrink() / xe_ttm_bo_purge()
+  /* copy fence signaled */
+  ttm_tt_unpopulate(new_tt)
+    __free_pages_gpu_account(P)
+                                  ttm_bo_delayed_delete(ghost)
+                                    xe_tt_unmap_sg(xe, old_tt)
+                                      dma_unmap_sgtable(old_xe_tt->sg)
+                                        <-- use-after-free on P
+
+Because xe_tt_unmap_sg() passes attrs 0, SWIOTLB bounce-back or
+non-coherent cache invalidation can corrupt pages already reallocated to
+another owner, and under IOMMU sg fallback the freed pages stay mapped
+to the GPU until the work item runs.  On PCI unbind,
+xe_bo_pci_dev_remove_all() and pci_dma_cleanup() also run before devm
+teardown flushes xe->ttm.wq.
 
 [ ... ]
 
-> diff --git a/include/drm/ttm/ttm_device.h b/include/drm/ttm/ttm_device.h
-> index 5618aef462f21..174ce518fa9d0 100644
-> --- a/include/drm/ttm/ttm_device.h
-> +++ b/include/drm/ttm/ttm_device.h
-> @@ -208,6 +208,31 @@ struct ttm_device_funcs {
->  	 * adding fences that may force a delayed delete
->  	 */
->  	void (*release_notify)(struct ttm_buffer_object *bo);
+> +	fence =3D xe_migrate_copy_defrag(migrate, bo, res, res, old_xe_tt->sg,
+> +				       need_ccs);
+
+[Severity: Medium]
+On FlatCCS integrated GPUs using the non-IOVA path, does the CCS pass in
+xe_migrate_copy_defrag() re-copy borrowed pages across the entire BO?
+
+Later patches in this series skip borrowed pages for the data pass and
+for IOVA-packed CCS passes, but the non-IOVA fallback still invokes
+__xe_migrate_copy() with dst_packed_pages =3D 0.  In that mode
+XE_MIGRATE_COPY_DEFRAG_CCS falls through to xe_migrate_ccs_copy() over
+every 4 MB chunk of the BO even for unchanged borrowed pages.  With the
+budget-sliced defrag worker upgrading large BOs in 32 MB slices, each
+partial pass re-copies CCS metadata for the whole BO, turning an O(N)
+defrag into O(N^2 / B) migrate jobs and CCS transfers.
+
+> +	xe_pm_runtime_put(xe);
+> +	if (IS_ERR(fence))
+> +		return PTR_ERR(fence);
 > +
-> +	/**
-> +	 * @defrag: Switch a buffer object over to a defragmented tt.
-> +	 *
-> +	 * @bo: The buffer object. @bo->ttm already points at the new,
-> +	 * populated tt.
-> +	 * @old_tt: The tt @bo was backed by. Chunks shared between @old_tt and
-> +	 * @bo->ttm (the same struct page at the same index) already hold the
-> +	 * right content and need no copy.
-> +	 * @ctx: The operation context.
-> +	 *
-> +	 * Called by ttm_bo_defrag() with @bo's dma-resv lock held. The driver
-> +	 * must copy the content of every chunk of @old_tt that is not shared
-> +	 * into @bo->ttm, ordered after all existing accesses to @bo, add a
-> +	 * DMA_RESV_USAGE_KERNEL fence covering the copy to @bo's dma-resv, and
-> +	 * point all device mappings of @bo at @bo->ttm. @old_tt is kept
-> +	 * populated until @bo's kernel fences signal.
-> +	 *
-> +	 * On error the driver must leave no device mapping referencing, and
-> +	 * nothing in flight writing to, @bo->ttm; TTM then restores @old_tt.
-> +	 *
-> +	 * Optional. Without it ttm_bo_defrag() returns -EOPNOTSUPP.
-> +	 */
-> +	int (*defrag)(struct ttm_buffer_object *bo, struct ttm_tt *old_tt,
-> +		      struct ttm_operation_ctx *ctx);
->  };
+> +	dma_resv_add_fence(ttm_bo->base.resv, fence, DMA_RESV_USAGE_KERNEL);
+> +	dma_fence_put(fence);
 
-[Severity: Low]
-Should this kernel-doc spell out the ttm_tt_unpopulate() and ttm_tt_populat=
-e()
-requirements for drivers implementing .defrag?
+[Severity: Medium]
+Does adding the copy fence to ttm_bo->base.resv trip
+WARN_ON(dma_fence_is_container(fence)) when TTM releases old_tt?
 
-ttm_bo_defrag() zeroes borrowed slots in tt->pages[] before calling
-ttm_tt_unpopulate(), so a driver implementing .defrag must tolerate NULL
-entries in a populated tt->pages[] (unlike existing hooks such as
-amdgpu_ttm_tt_unpopulate() that dereference ttm->pages[i] unconditionally).
+For VM-private BOs, ttm_bo->base.resv is the shared xe_vm_resv(vm),
+which can already hold unsignaled DMA_RESV_USAGE_KERNEL fences from
+another context such as VM binds in xe_pt_update_ops_run().  When
+xe_bo_defrag() returns 0, ttm_bo_defrag_release_old_tt() calls
+dma_resv_get_singleton(bo->base.resv, DMA_RESV_USAGE_KERNEL, &fence) and
+passes the result straight to dma_resv_add_fence(&ghost->base._resv,
+...).  With two or more unsignaled kernel fences,
+dma_resv_get_singleton() returns a dma_fence_array container, tripping
+the container WARN_ON() in dma_resv_add_fence().  Unwrapping the fences
+(or passing the copy fence directly) before adding them to the ghost
+reservation would avoid this.
 
-In addition, because ttm_pool_alloc() populates new_tt->pages[] with pages
-borrowed from old_tt and ttm_pool_defrag_disown() is TTM-private, a driver's
-ttm_tt_populate() cannot fail and unwind with ttm_pool_free() after
-ttm_pool_alloc() succeeds without freeing old_tt's live pages.
+> +	xe_bo_defrag_update(bo);
+> +
+> +	return 0;
+
+[Severity: Critical]
+Can userspace read uninitialized physical memory from the new tt via
+xe_bo_vm_access() before the asynchronous GPU copy finishes?
+
+ttm_pool_prealloc_fill() allocates replacement pages with GFP_USER
+without __GFP_ZERO, and xe_bo_defrag() returns 0 immediately while
+bo->ttm already points at new_tt and the GPU copy is queued behind any
+in-flight DMA_RESV_USAGE_BOOKKEEP fences.  On a non-fault-mode VM where
+xe_bo_trigger_rebind() does not wait for bookkeeping fences, a long GPU
+job keeps the copy stalled after the BO lock is released.
+
+During that window, reading the BO's mmap through /proc/self/mem or
+process_vm_readv() enters xe_bo_vm_access() -> ttm_bo_access() ->
+ttm_bo_vm_access_kmap(), which kmaps bo->ttm->pages without waiting for
+DMA_RESV_USAGE_KERNEL fences and copies the unzeroed pages directly to
+userspace.  Waiting for DMA_RESV_USAGE_KERNEL fences in xe_bo_vm_access()
+(or ttm_bo_access()) would close this leak.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D8
+00-1-matthew.brost@intel.com?part=3D13
