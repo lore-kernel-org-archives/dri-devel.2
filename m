@@ -2,95 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 726EF606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DABC606A329
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:00:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o/2VYnYL
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=spCjK3fa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEC841131A3;
-	Fri, 11 Dec 2026 08:00:26 +0000 (UTC)
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com
- [74.125.224.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC0E010E38E
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 00:56:07 +0000 (UTC)
-Received: by mail-yx1-f50.google.com with SMTP id
- 956f58d0204a3-67db0791748so371868d50.1
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 16:56:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796950567; cv=none;
- d=google.com; s=arc-20260327;
- b=o9NSQFB+8AXhbuMC4l3M084iIsxBRpD5BqWruZyQEMJdESO8JbxyJ/6t/jRsxNyZKi
- 49IMbHmFax6vRtAhvXCK45w1qs4CztPVfR6Kxa80I9pkItKrkIm9bRaTf1PW4rk0BXPW
- 1Wq8LXDY9Bc8TBdSGp8xJN/dr7clGK5nIyDaqBDCZn2Q/z3VoJz2l8lJjHO/1uS+Ue5m
- j+eOakSAi5L6qH3pt7sx94BapNJHZEVn2KQVpmCRIZidS955IMJ536RL9lqsWYaD1FFQ
- /5mOB7QuUneR73bNoShnMykgKgIdNI08B527yS4EkEhmhpWLTmHGbzA3fnnlQcZMZgzu
- e17Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=6bXx7KbhdJTQXH0US6F5hju+LegBltUTh6sAAaaxTHc=;
- fh=yocVYsphKof3fGbQzO2RFYEbZbViHsPhX8Z5dhn6ARs=;
- b=WxXDxQPXYwvBonpyugYnYV49B8yj0oFw1iS7ofsCvP6WE7iLuV+DmAu8hBjtkFqqSa
- 0vl6dcT7+9/Jc5Yno7iI+ut480gxMxyUGQTYDVu98MFEjdQbc60yE9ARjQ6hB7czhSor
- 71ka6dzMmfSknJU+IK7KD3wcryJ/o4knQmb3VYY7x1pisoZzdRp/m8CRdddZoxyOm+kq
- iHxJH7wXwqxBIJe+SG5o+n31VCPzE7+B6xmYCosuK7aXv17A0MdYeAMsPE1SPTHeP27O
- J12KBl9EIYSwcNtfQfgTRH5CCEwI49qcfxJ0av3eyZmnAPfoEgXMuflWn2fdYxrJ5rYz
- fo2A==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796950567; x=1797555367; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=6bXx7KbhdJTQXH0US6F5hju+LegBltUTh6sAAaaxTHc=;
- b=o/2VYnYLvgneas1gyladJJHYmdQVntK7RELQ0UoxwIuU1acYbZ3gPuyE7UWg1iHcfy
- q/fCtOlTdlw8OD+BwDdC4oBMMnNQgpJwAYW/vSQVHaN451O2NNvKL1csTwC+hQx7DzP7
- rgDbOvO1QwQdlDnTntBLExQUZgh9umtGyvi+TN81513OX+LrMHECPy1WtDZJu80kVriY
- mq+yqP4KUutlhyrpLuvCsDeghbIJFxmOsNHvS6n0rTCucC+Cu/MX8God2SN05z6GKnKm
- n61w7SPmqTO0Ij9aXPxHKeQq6Bi2irq2z0n3AQluXp5dVO6V5sG4jM0bIorGL0OIELuX
- WqJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796950567; x=1797555367;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=6bXx7KbhdJTQXH0US6F5hju+LegBltUTh6sAAaaxTHc=;
- b=CY3OayIRErQ2FT53y6Idkz3anc71qAujrOkinRfLI2jlij24+k6M7wpvZaHgLjUrND
- UV/WVY9sUJ1G6oVigIvgA1b8EQr1uP4KLvKi82I8XDynloGZP5OpZadBpIFwI1vT1UMQ
- 4lGeD61cxDnwWhpalwye2n7I391foaGCfiQh9Z8AAEfGW3KeMle46AyB5/CA7+H6u7wH
- L1IvrX0L9GyqUQL+1EV5C4UXacK7AuwafH5GDsi4hIULt5IQ7l5GwvI+kU0qOfGKx824
- YmccXHRDDqMktEZUJBAwktFgScWI8uODc3AZEPkHgxfLCnuYK2vkWhW1S/WrClpgrcTF
- ntyQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHcF6sNBFWYKsqHEH50k6DkOszk36p8+B0Mbtr2LqdIY10wLv6ynKSr0mP9PLudu5V07b+me4ctwKA=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+59W+No4CG5yFFko2jGwtk0PwnTDhWLZi8yLVT/BWx85cQWE8r
- HZKfhBBSPS+REIXzg/wtau1fbtuAO1MvPapBflJOGRO1imT+V3eqkeVycTKURN/XYgpkJhHHViz
- jrthfY+HHykrKNFfaUP3J21xbIGuUjm4=
-X-Gm-Gg: AZFdTZdQmXn7iwJAIacUB2Oa2Pzn7DO7KbEyDkjhQVnHHI64xhrUW07jtHeCaMAeGMZ
- Ts9q+EMjTr/Xz7993td6eggoSrxQSStIDa9pBzlfNXKQRz/4BjLc985RGJXdH6vFVQ+yqTRoFg4
- hyq6w7SdAEoKqFxMR3JK/Vl3X04Ysoyga1aM2nXhojGuWMC4NqZIMTVxSiTl+QkAOk/sia9f6oH
- lvy1ZFs6p+I4e79jvyTh8z87p+u4DsZwoovK4X1EcuZnj3v45sNQJUXJFEx4zVAwDaSa1zpYnI7
- 1fJm0/YDDjuiSpcKxnonKCIO1gcH5xrrlqDIJO0VuSX/g1Z6qG19NtJptYzjoHggAs8FJBDnDZZ
- iA0D9n8qik6/fGMA1BAtQX2UAr6wJ65bTT/pnlQ==
-X-Received: by 2002:a05:690e:4011:b0:680:3741:9731 with SMTP id
- 956f58d0204a3-680500e9a61mr751968d50.48.1796950566578; Thu, 10 Dec 2026
- 16:56:06 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 94BE61131A1;
+	Fri, 11 Dec 2026 08:00:31 +0000 (UTC)
+X-Greylist: delayed 26466 seconds by postgrey-1.36 at gabe;
+ Fri, 11 Dec 2026 04:53:10 UTC
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch
+ [109.224.244.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F76610E0C5
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 04:53:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1796964788; x=1797223988;
+ bh=k5tqhxNy5ysr70O+D8RQDMJfDr7piwmhYlHv5WakDHs=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=spCjK3fajx62EV4fPYkr7t6LFWLj2kPIAxKXf9UE59n+wfFGH/HTuF7XPbXj1rQ/Z
+ iIRRTilnTP44vsZMrlsiJfuEBlb1tuB3vkk/qsXsJg0xmJO/+KAIYX0P2wdgBAlB64
+ UnXDHpzgO/rOHN5qsEIOqE2LTJJN4XCV5cL5s4nVhnd6VuZD4Qw31iPQ22/grYakJl
+ vuFl/vraW0Su+s5Luo4ypS6Vp1ak9JKToYf5d7dDGWEVK1gI43AD9xU8WkXw08Pzb3
+ qZ6z4AflhLuhylbhSZFIHA3Axb+7kRlCUN36USb+eNOqzvkdZ7itNJt8AGBZnY6O3F
+ YVwlxPCK251wg==
+Date: Fri, 11 Dec 2026 04:53:01 +0000
+To: "j@gnu.org" <j@gnu.org>
+From: Scott Wells <gscottwells@protonmail.com>
+Cc: "tzimmermann@suse.de" <tzimmermann@suse.de>,
+ "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
+ "mripard@kernel.org" <mripard@kernel.org>,
+ "airlied@gmail.com" <airlied@gmail.com>, "simona@ffwll.ch" <simona@ffwll.ch>,
+ "robin.clark@oss.qualcomm.com" <robin.clark@oss.qualcomm.com>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across restore,
+ hotplug and pan
+Message-ID: <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
+In-Reply-To: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com>
+References: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com>
+Feedback-ID: 4313314:user:proton
+X-Pm-Message-ID: 264da01cd3507a9ccdf45096c6351cd1eaa750af
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
-In-Reply-To: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
-From: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
-Date: Fri, 11 Dec 2026 01:55:40 +0100
-X-Gm-Features: Aa3M54ow6Bo6JY9tElEhO1HFRLJlY0YuMn-eWHICeLO_-uuJKe6JRFdmtv6rXzQ
-Message-ID: <CAMmVqTF5u_GO6xFwQm_2BpaM_-uPi-gU6B1-=6HdrM93EUc3uw@mail.gmail.com>
-Subject: Re: [PATCH] drm/xe/pm: Skip flat CCS TT eviction for suspend-to-idle
-To: lsobala1@gmail.com
-Cc: Matthew Brost <matthew.brost@intel.com>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Matthew Auld <matthew.auld@intel.com>, 
- Lucas De Marchi <demarchi@kernel.org>, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Fri, 11 Dec 2026 08:00:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -103,14 +60,132 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Sashiko review [1] is correct: SR-IOV VFs still need the eviction for
-s2idle. I will address this in v2, after other feedback.
+Hello Anush and DRM maintainers,
 
-[1] https://lore.kernel.org/all/sashiko-outbox-262182@kernel.org/
+A follow-up to my earlier GTX 1060 reproduction on Pop!_OS
+7.2.15-76070215-generic with NVIDIA 580.178.04: I restored
+modeset=3D1 fbdev=3D1 by reloading nvidia_drm and sampled DRM state
+while the device descriptor remained open, as well as after close.
+The desktop remained on Intel during the test.
+
+After explicit sysfs framebuffer powerdown (blank=3D4), the two
+configured CRTCs remained enable=3D1 active=3D0. Opening card1 with
+os.open(..., os.O_RDWR) did not change that state at the open
+snapshot. After os.close(fd), both were enable=3D1 active=3D1; the
+sysfs blank value remained 4 throughout. No explicit modesetting
+ioctl was issued. The other CRTCs remained disabled/inactive.
+Kernel taint was 12289 throughout.
+
+This is consistent with the last-close restore mechanism discussed
+in the thread. It is not a runtime call trace; concurrent events
+have not been excluded. My explicit sysfs blanking procedure is
+still distinct from the automatic fbcon blanking experiment.
+
+Three ordinary application launch sequences (Proton Mail, Heroic,
+and Noita through Heroic/Proton) also reactivated the outputs after
+explicit blanking. Actual app device access has not been traced.
+Explicit blanking with Proton Mail still running reduced sampled
+NVIDIA power from 27 W/P0 to 9 W/P8 (35 MiB unchanged), and the
+monitor reported no signal.
+
+With nvidia_drm reloaded using modeset=3D1 fbdev=3D0, all CRTCs stayed
+disabled/inactive through the same open/close test and application
+launches. The Intel console, NVIDIA-exclusive dual-monitor desktop
+and a CUDA smoke test worked with this runtime workaround.
+
+The earlier visual corruption did not recur after module reload,
+even with fbdev=3D1; I am treating that symptom separately. There
+has been no intervening fresh boot, candidate kernel runtime test,
+patch test or kernel call tracing. This is corroborating evidence,
+not a Tested-by result.
+
+System76 issue: https://github.com/pop-os/linux/issues/494
+
+Thank you,
+
+G. Scott Wells
+
+
+Sent with Proton Mail secure email.
+
+On Thursday, December 10th, 2026 at 2:31 PM, Scott Wells <gscottwells@proto=
+nmail.com> wrote:
+
+> Hello Anush and DRM maintainers,
+>=20
+> I reproduced the blanked-output reactivation behavior on physical
+> NVIDIA hardware. This is a corroborating observation on an unpatched
+> kernel, not a test of your proposed correction.
+>=20
+> Environment:
+> - Pop!_OS 26.04, kernel 7.2.15-76070215-generic
+> - Proprietary NVIDIA driver 580.178.04, GTX 1060 6GB (10de:1c03)
+> - Intel UHD 770 (8086:a780), Core i7-14700K, MSI MPG Z790 Carbon WiFi
+> - nvidia_drm modeset=3DY, fbdev=3DY
+> - Two NVIDIA DisplayPort outputs, 3840x2160 at approximately 60 Hz
+> - COSMIC exclusively on Intel; all virtual consoles mapped to Intel
+> - No NVIDIA DRM clients or checked device consumers reported before
+>   the controlled test
+>=20
+> After verifying that fb0 and card1 belonged to the NVIDIA device, I
+> requested framebuffer power-down:
+>=20
+>     echo 4 | sudo tee /sys/class/graphics/fb0/blank
+>=20
+> Both enabled CRTCs became inactive. I then opened and closed the DRM
+> primary device without issuing explicit modesetting requests:
+>=20
+>     python3 -c 'import os; fd =3D os.open("/dev/dri/card1", os.O_RDWR); o=
+s.close(fd)'
+>=20
+> Debugfs state (/sys/kernel/debug/dri/1/state):
+>=20
+>                         before open/close    after open/close
+>     crtc-0 enable              1                    1
+>     crtc-0 active              0                    1
+>     crtc-1 enable              1                    1
+>     crtc-1 active              0                    1
+>=20
+> The framebuffer sysfs blank value remained 4. Kernel taint remained
+> 12289. The outputs became active without an explicit unblank request.
+> The sysfs blank value is not an independent TIOCL_BLANKEDSCREEN
+> measurement; my test differs from the automatic fbcon blanking test.
+> State was sampled before and after the open/close pair, not between
+> those operations.
+>=20
+> The NVIDIA device had previously been detached and reattached during
+> this boot. I have not yet repeated the test following a fresh boot,
+> traced the kernel call path, or tested the proposed patch.
+>=20
+> The available System76 candidate (85665d8) still uses the older
+> DRM helper layout. Its unforced framebuffer restore calls the ordinary
+> modeset commit, which passes active=3Dtrue on atomic drivers, without
+> checking the previous blanking request. The candidate has not been
+> booted or runtime-tested.
+>=20
+> I would be interested in testing a revised correction on this hardware.
+> Please let me know if additional measurements would be useful.
+>=20
+> Regards,
+>=20
+> G. Scott Wells, Security+, A+
+> Senior Systems Engineer =E2=80=94 Enterprise Endpoint & Directory Service=
+s
+>=20
+> Savvy Mac Systems, LLC
+> Cross-platform systems engineering (Windows =C2=B7 macOS =C2=B7 Linux)
+>=20
+> Website: https://savvymacsystems.com
+> GitHub: https://github.com/SavvyMac
+> LinkedIn: https://linkedin.com/in/scott-wells-7b4b615
+>=20
+>=20
+>=20
+> Sent with Proton Mail secure email.
