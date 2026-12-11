@@ -2,48 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55318606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:36:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64202606A325
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjWAOdTK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blzt/CH2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA7041132B0;
-	Fri, 11 Dec 2026 15:35:54 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A51B51132AA
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:35:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C7813113492;
+	Fri, 11 Dec 2026 15:35:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 17D711134CA
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:35:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BD9A36371E;
- Fri, 11 Dec 2026 15:35:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B811F01566;
- Fri, 11 Dec 2026 15:35:46 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BC254414DA;
+ Fri, 11 Dec 2026 15:35:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE351F01566;
+ Fri, 11 Dec 2026 15:35:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797003347;
- bh=nDIJqXqb6xui74rLMndr9kopwQ48X43lElBBlVR+mwQ=;
- h=From:Subject:Date:To:Cc;
- b=WjWAOdTKrDcyV5w9hqnEoy9tWV0FrkQW16ocbO3X60Rh6Py9z27XH88HWELRmvSXq
- 5Hkgne1ESWq7n+89BvnGjM4Ot9MaeGwnWRAZgqE956mTpNYABYyiOMMEaxYWkvCLVt
- eCBsaFRuINUIod36mgn1hli6MdEOOE3Vy/cepb3By5wO/3LfRn2bx7iDPeO58ASZ/l
- gRvgtNbKP0QZYbQiedtBqHykq19dsURr84SIMB53Aj/VvOW7NKyhQlTCdfkJ67uqE4
- v1eLee2lElJ8//bM8eQyc/XyN5xUk6yz/RjhrlypDdlZbvMWhy3NK02phZqhbiDiLw
- R4FqCL2PmQP1Q==
+ s=k20260515; t=1797003350;
+ bh=61cjLR8XV0gIFdCO2OwQ7bndd0DnK60fnlY1rsyS5Dg=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=blzt/CH2YhWsQYsdlUF/+8WY01OV6pjjO9KMHIKtc8MGwHwotkcTEPMu7DCC0ZgMg
+ fjwv+nSkJTkMcffIWPP8JNDNfFL04bfh9x2CJZkCNDDp/5QJGUMjlTKluYigxikJta
+ ANg7/JMKElh+jnK4f72VN6XTLvD7P7l4ueEkLOhJTHRPV8sjZA5eOadmYLRMMc/594
+ xuF7d2R2is79VyjEMjzype3QgaiT4XecIlvp/aIx0/N4kn7mHFHbseiUzB723b6lSe
+ cXomUlJIvEbz1/Bplxra9byXKCW1mpjbBXrXsFboV5on7F0LTawk2QWPL1B+Dbfmr2
+ PpWLvy2UvcWVw==
 From: Maxime Ripard <mripard@kernel.org>
-Subject: [PATCH v11 00/30] drm: Implement state readout support
-Date: Fri, 11 Dec 2026 16:35:21 +0100
-Message-Id: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
+Date: Fri, 11 Dec 2026 16:35:22 +0100
+Subject: [PATCH v11 01/30] drm/atomic_sro: Create drm_atomic_sro_state
+ container
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23SzW7bMAwH8FcxdA4HkjL1kdPeY+hBluTWWGO3s
- mu0KPLuQxxsMWYdJYA//UXyW825DHlW5+ZblbwO8zCN6twQnRoVX8L4nGFI6twoRha0GiGVC8x
- LWDKUHNL0sQCh69H5SFGjOjXqreR++NzQX0/3c8nvH8M8LPdL1YU5Q5wul2E5NzfwMswRxvy5A
- CMbIAK26lb7MszLVL62fCttxVsSj1xJshIgUBuSaJIUdP/zdy5jfv0xleeNW/kvYbBlXSMYEJy
- 0vnc2dt66A6EfhGFTIzQgJHEsWbP34Ui0e8LXiBYQxBtjxHqHOe2JU3Mv9XR/fZzgMpUMb69hv
- BFzXmAVQOjFY2JE3XM8ZJBHBo+2luFGSB8oRBuE2uM3zD+CkKRGGEAwMSLHROj9kbA7ot4JCwg
- sWcjoZCXqA+EeBGF1Hg4QYpetM9xm6o698DuCayu+ekAIxkbuWulcPhKEe6PaT0JAQBYvjlMr/
- +3F9Xr9A1j3XuaOAwAA
-X-Change-ID: 20250730-drm-state-readout-108f089c1c30
+Message-Id: <20261211-drm-state-readout-v11-1-7f0b26824fa4@kernel.org>
+References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
+In-Reply-To: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -53,14 +47,14 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Jyri Sarha <jyri.sarha@iki.fi>, 
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona.vetter@ffwll.ch>
+ Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12052; i=mripard@kernel.org;
- h=from:subject:message-id; bh=R6l/HBGiOlfwvpDclUWzhXfWYmd1LYdALKYhePemccI=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEs5SWV//XThZu3Jzo+0hDe3/O8MdP4bPn+wsfF1m5
- mexydYsHVNZGIQ5GWTFFFmeyISdXt6+uMrBfuUPmDmsTCBDGLg4BWAij3Yw1lnbdh1ceIrbm3Wd
- 0fOZtZ2+bG6cpr9Fpm89+eT9OslUmweiq9fwaSXfuHI0rKGXrXO/L2N9WUatT9RFgVerfutrMHg
- sOvvxdHLK+Ve1/U8uCpxZYPQn6cf0CCthDQGuq7G/254f2aIOAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21818; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=aqVI9Ra/i2VR5mSM3chCHSHGyBzj1snbzXLEdrZUAds=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEs46by++D8iUPr745Q/R85vU3hs1JCw/ZzPzzBdFX
+ V6e/xtudUxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJBG9grJVYmpDsuers5jkr
+ knhPW+2Wf5WyrdYw0o6Dnae+qfn65bjkTd8dehX7n8WrmcdKnH0ew9hwZwL/hj15ESUbb74T7Vk
+ uUdK01D/+wb9nvrpv7tbZSa7TiOcI9jh3XULz9yRbw6kLTqkDAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -81,253 +75,740 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+The SRO infrastructure needs a state container to collect the readout
+states for all KMS objects. Unlike drm_atomic_commit which tracks old
+and new states for atomic commits, this container only holds a single
+state per object: the one read out from the hardware.
 
-Here's a series that implement what i915 calls "fastboot", ie,
-initializing the initial KMS state from the hardware state at boot, to
-skip the first modeset if the firmware already set up the display.
+Create struct drm_atomic_sro_state with arrays for planes, CRTCs,
+connectors, and private objects, along with accessors to get and set
+individual object states within it.
 
-This series creates the infrastructure in KMS to create that state by
-relying on driver specific hooks. It also implements some infrastructure
-to check during non-blocking commits that the readout helpers work
-properly by reading out the state that was just committed and comparing
-it to what was supposed to be committed.
-
-This relies on another set of driver hooks to compare the entities
-states, with helpers providing the default implementation.
-
-It then implements the readout support in the TIDSS driver, and was
-tested with the SK-AM62 board. This board in particular is pretty
-interesting, since it relies on an DPI to HDMI bridge, and uses the
-drm_bridge_connector infrastructure.
-
-So the readout works with the current state of the art on embedded-ish
-platforms.
-
-Unlike the earlier RFCs, it now works fine: the state is picked up
-properly, doesn't trigger a modeset if what was programmed is the one
-the first modeset tries to pick as well, will switch properly if it
-isn't, etc.
-
-Let me know what you think,
-Maxime
-
+Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
-Changes in v11:
-- Test dev->mode_config.funcs before dereferencing it
-- display-connector: Test if a bridge supports SRO by check if readout
-  is in drm_bridge_funcs, not the private_obj funcs which would always
-  be true if the kernel parameter doesn't have it's default value.
-- Fix depmod error on too long symbols
-- Add missing header
-- Improve logging
-- Link to v10: https://lore.kernel.org/r/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org
+ drivers/gpu/drm/Makefile                   |   1 +
+ drivers/gpu/drm/drm_atomic_state_readout.c | 461 +++++++++++++++++++++++++++++
+ include/drm/drm_atomic_state_readout.h     | 227 ++++++++++++++
+ 3 files changed, 689 insertions(+)
 
-Changes in v10:
-- Export the kernel parameter, and make the its prefix and values
-  consistent with the rest of the names
-- Create a helper to create a GEM object to represent the readout
-  buffer.
-- Dropped the patches to support GEM-less framebuffers
-- Create a helper to lookup the refresh rate from a htotal, vtotal and
-  struct clk.
-- Only compare the plane src rect size since we can't read back the
-  origin
-- Fix some bisectability issues
-- Fix some sashiko issues
-- Link to v9: https://lore.kernel.org/r/20261120-drm-state-readout-v9-0-a67c2b45b8ec@kernel.org
+diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
+index 2c6bc093a923..e94b77497514 100644
+--- a/drivers/gpu/drm/Makefile
++++ b/drivers/gpu/drm/Makefile
+@@ -32,10 +32,11 @@ endif
+ # Enable -Werror in CI and development
+ subdir-ccflags-$(CONFIG_DRM_WERROR) += -Werror
+ 
+ drm-y := \
+ 	drm_atomic.o \
++	drm_atomic_state_readout.o \
+ 	drm_atomic_uapi.o \
+ 	drm_auth.o \
+ 	drm_blend.o \
+ 	drm_bridge.o \
+ 	drm_cache.o \
+diff --git a/drivers/gpu/drm/drm_atomic_state_readout.c b/drivers/gpu/drm/drm_atomic_state_readout.c
+new file mode 100644
+index 000000000000..dc9e1cbfe0d8
+--- /dev/null
++++ b/drivers/gpu/drm/drm_atomic_state_readout.c
+@@ -0,0 +1,461 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include <drm/drm_atomic.h>
++#include <drm/drm_atomic_state_readout.h>
++#include <drm/drm_bridge.h>
++#include <drm/drm_connector.h>
++#include <drm/drm_crtc.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_plane.h>
++#include <drm/drm_print.h>
++#include <linux/module.h>
++#include <linux/sched/mm.h>
++
++#include "drm_internal.h"
++#include "drm_crtc_internal.h"
++
++static unsigned int max_connector_index(struct drm_device *dev)
++{
++	struct drm_connector_list_iter conn_iter;
++	struct drm_connector *connector;
++	unsigned int max = 0;
++
++	drm_connector_list_iter_begin(dev, &conn_iter);
++	drm_for_each_connector_iter(connector, &conn_iter)
++		max = max(max, connector->index);
++	drm_connector_list_iter_end(&conn_iter);
++
++	return max;
++}
++
++static unsigned int count_private_obj(struct drm_device *dev)
++{
++	struct drm_mode_config *config = &dev->mode_config;
++	struct drm_private_obj *obj;
++	unsigned int count = 0;
++
++	list_for_each_entry(obj, &config->privobj_list, head)
++		count++;
++
++	return count;
++}
++
++/**
++ * drm_atomic_sro_state_get_device - get the DRM device from an SRO state
++ * @state: SRO state
++ *
++ * RETURNS:
++ *
++ * The &struct drm_device associated with the SRO state.
++ */
++struct drm_device *
++drm_atomic_sro_state_get_device(struct drm_atomic_sro_state *state)
++{
++	return state->dev;
++}
++EXPORT_SYMBOL(drm_atomic_sro_state_get_device);
++
++static int drm_atomic_sro_state_init(struct drm_device *dev,
++				     struct drm_atomic_sro_state *state)
++{
++	int err;
++
++	state->planes =
++		kzalloc_objs(*state->planes, dev->mode_config.num_total_plane);
++	if (!state->planes)
++		return -ENOMEM;
++
++	state->crtcs = kzalloc_objs(*state->crtcs, dev->mode_config.num_crtc);
++	if (!state->crtcs) {
++		err = -ENOMEM;
++		goto err_free_planes;
++	}
++
++	state->max_connector_index = max_connector_index(dev);
++	state->connectors = kzalloc_objs(*state->connectors,
++					 state->max_connector_index + 1);
++	if (!state->connectors) {
++		err = -ENOMEM;
++		goto err_free_crtcs;
++	}
++
++	state->private_objs =
++		kzalloc_objs(*state->private_objs, count_private_obj(dev));
++	if (!state->private_objs)  {
++		err = -ENOMEM;
++		goto err_free_connectors;
++	}
++
++	state->num_private_objs = 0;
++
++	drm_dev_get(dev);
++	state->dev = dev;
++
++	return 0;
++
++err_free_connectors:
++	kfree(state->connectors);
++err_free_crtcs:
++	kfree(state->crtcs);
++err_free_planes:
++	kfree(state->planes);
++	return err;
++}
++
++/**
++ * drm_atomic_sro_state_alloc - allocate an SRO state container
++ * @dev: DRM device to allocate the state for
++ *
++ * Allocates and initializes a &struct drm_atomic_sro_state that can hold
++ * readout states for all KMS objects on @dev.
++ *
++ * The returned state must be freed with drm_atomic_sro_state_free().
++ *
++ * RETURNS:
++ *
++ * A new &struct drm_atomic_sro_state on success, an error pointer on
++ * failure.
++ */
++struct drm_atomic_sro_state *drm_atomic_sro_state_alloc(struct drm_device *dev)
++{
++	struct drm_atomic_sro_state *state;
++	int ret;
++
++	might_alloc(GFP_KERNEL);
++
++	state = kzalloc_obj(*state);
++	if (!state)
++		return ERR_PTR(-ENOMEM);
++
++	ret = drm_atomic_sro_state_init(dev, state);
++	if (ret) {
++		kfree(state);
++		return ERR_PTR(ret);
++	}
++
++	return state;
++}
++EXPORT_SYMBOL(drm_atomic_sro_state_alloc);
++
++/**
++ * drm_atomic_sro_state_free - free an SRO state container
++ * @state: SRO state to free
++ *
++ * Frees a &struct drm_atomic_sro_state previously allocated with
++ * drm_atomic_sro_state_alloc(). Any states left in the container are
++ * also freed.
++ */
++void drm_atomic_sro_state_free(struct drm_atomic_sro_state *state)
++{
++	struct drm_device *dev = state->dev;
++	unsigned int i;
++
++	for (i = 0; i < state->num_private_objs; i++) {
++		struct drm_private_obj *obj = state->private_objs[i].ptr;
++		struct drm_private_state *obj_state = state->private_objs[i].state;
++
++		if (!obj || !obj_state)
++			continue;
++
++		obj->funcs->atomic_destroy_state(obj, obj_state);
++		state->private_objs[i].state = NULL;
++		state->private_objs[i].ptr = NULL;
++	}
++
++	kfree(state->private_objs);
++
++	for (i = 0; i <= state->max_connector_index; i++) {
++		struct drm_connector *conn = state->connectors[i].ptr;
++		struct drm_connector_state *conn_state =
++			state->connectors[i].state;
++
++		if (!conn)
++			continue;
++
++		if (conn_state)
++			conn->funcs->atomic_destroy_state(conn, conn_state);
++
++		state->connectors[i].state = NULL;
++		state->connectors[i].ptr = NULL;
++		drm_connector_put(conn);
++	}
++
++	kfree(state->connectors);
++
++	for (i = 0; i < state->dev->mode_config.num_crtc; i++) {
++		struct drm_crtc *crtc = state->crtcs[i].ptr;
++		struct drm_crtc_state *crtc_state =
++			state->crtcs[i].state;
++
++		if (!crtc || !crtc_state)
++			continue;
++
++		crtc->funcs->atomic_destroy_state(crtc, crtc_state);
++		state->crtcs[i].state = NULL;
++		state->crtcs[i].ptr = NULL;
++	}
++
++	kfree(state->crtcs);
++
++	for (i = 0; i < state->dev->mode_config.num_total_plane; i++) {
++		struct drm_plane *plane = state->planes[i].ptr;
++		struct drm_plane_state *plane_state =
++			state->planes[i].state;
++
++		if (!plane || !plane_state)
++			continue;
++
++		plane->funcs->atomic_destroy_state(plane, plane_state);
++		state->planes[i].state = NULL;
++		state->planes[i].ptr = NULL;
++	}
++
++	kfree(state->planes);
++	kfree(state);
++
++	drm_dev_put(dev);
++}
++EXPORT_SYMBOL(drm_atomic_sro_state_free);
++
++/**
++ * drm_atomic_sro_state_print - prints drm atomic SRO state
++ * @state: SRO state to print
++ * @p: drm printer
++ *
++ * This function prints the SRO state snapshot using the drm printer which is
++ * passed to it. This snapshot can be used for debugging purposes.
++ */
++void drm_atomic_sro_state_print(const struct drm_atomic_sro_state *state,
++				struct drm_printer *p)
++{
++	struct drm_mode_config *config = &state->dev->mode_config;
++	int i;
++
++	if (!p) {
++		drm_err(state->dev, "invalid drm printer\n");
++		return;
++	}
++
++	drm_dbg_atomic(state->dev, "Printing readout state %p\n", state);
++
++	for (i = 0; i < config->num_total_plane; i++) {
++		struct drm_plane_state *plane_state = state->planes[i].state;
++
++		if (!plane_state)
++			continue;
++
++		drm_atomic_plane_print_state(p, plane_state);
++	}
++
++	for (i = 0; i < config->num_crtc; i++) {
++		struct drm_crtc_state *crtc_state = state->crtcs[i].state;
++
++		if (!crtc_state)
++			continue;
++
++		drm_atomic_crtc_print_state(p, crtc_state);
++	}
++
++	for (i = 0; i <= state->max_connector_index; i++) {
++		struct drm_connector_state *conn_state = state->connectors[i].state;
++
++		if (!conn_state)
++			continue;
++
++		drm_atomic_connector_print_state(p, conn_state);
++	}
++
++	for (i = 0; i < state->num_private_objs; i++) {
++		struct drm_private_state *obj_state = state->private_objs[i].state;
++
++		if (!obj_state)
++			continue;
++
++		drm_atomic_private_obj_print_state(p, obj_state);
++	}
++}
++EXPORT_SYMBOL(drm_atomic_sro_state_print);
++
++/**
++ * drm_atomic_sro_get_plane_state - get the plane state from an SRO state
++ * @state: SRO state container
++ * @plane: plane to get the state for
++ *
++ * RETURNS:
++ *
++ * The &struct drm_plane_state for @plane, or NULL if not yet read out.
++ */
++struct drm_plane_state *
++drm_atomic_sro_get_plane_state(struct drm_atomic_sro_state *state,
++			       struct drm_plane *plane)
++{
++	unsigned int index = drm_plane_index(plane);
++
++	if (index >= state->dev->mode_config.num_total_plane)
++		return NULL;
++
++	return state->planes[index].state;
++};
++EXPORT_SYMBOL(drm_atomic_sro_get_plane_state);
++
++/**
++ * drm_atomic_sro_set_plane_state - store a plane state into an SRO state
++ * @state: SRO state container
++ * @plane: plane the state belongs to
++ * @plane_state: plane state to store
++ */
++void drm_atomic_sro_set_plane_state(struct drm_atomic_sro_state *state,
++				    struct drm_plane *plane,
++				    struct drm_plane_state *plane_state)
++{
++	unsigned int index = drm_plane_index(plane);
++
++	state->planes[index].ptr = plane;
++	state->planes[index].state = plane_state;
++
++	drm_dbg_atomic(plane->dev,
++		       "Added [PLANE:%d:%s] %p state to readout state %p\n",
++		       plane->base.id, plane->name, plane_state, state);
++}
++EXPORT_SYMBOL(drm_atomic_sro_set_plane_state);
++
++/**
++ * drm_atomic_sro_get_crtc_state - get the CRTC state from an SRO state
++ * @state: SRO state container
++ * @crtc: CRTC to get the state for
++ *
++ * RETURNS:
++ *
++ * The &struct drm_crtc_state for @crtc, or NULL if not yet read out.
++ */
++struct drm_crtc_state *
++drm_atomic_sro_get_crtc_state(struct drm_atomic_sro_state *state,
++			      struct drm_crtc *crtc)
++{
++	unsigned int index = drm_crtc_index(crtc);
++
++	if (index >= state->dev->mode_config.num_crtc)
++		return NULL;
++
++	return state->crtcs[index].state;
++};
++EXPORT_SYMBOL(drm_atomic_sro_get_crtc_state);
++
++/**
++ * drm_atomic_sro_set_crtc_state - store a CRTC state into an SRO state
++ * @state: SRO state container
++ * @crtc: CRTC the state belongs to
++ * @crtc_state: CRTC state to store
++ */
++void drm_atomic_sro_set_crtc_state(struct drm_atomic_sro_state *state,
++				   struct drm_crtc *crtc,
++				   struct drm_crtc_state *crtc_state)
++{
++	unsigned int index = drm_crtc_index(crtc);
++
++	state->crtcs[index].ptr = crtc;
++	state->crtcs[index].state = crtc_state;
++
++	drm_dbg_atomic(state->dev,
++		       "Added [CRTC:%d:%s] %p state to readout state %p\n",
++		       crtc->base.id, crtc->name, crtc_state, state);
++}
++EXPORT_SYMBOL(drm_atomic_sro_set_crtc_state);
++
++/**
++ * drm_atomic_sro_get_connector_state - get the connector state from an SRO state
++ * @state: SRO state container
++ * @connector: connector to get the state for
++ *
++ * RETURNS:
++ *
++ * The &struct drm_connector_state for @connector, or NULL if not yet
++ * read out.
++ */
++struct drm_connector_state *
++drm_atomic_sro_get_connector_state(struct drm_atomic_sro_state *state,
++				   struct drm_connector *connector)
++{
++	unsigned int index = drm_connector_index(connector);
++
++	/*
++	 * The connectors array is sized at allocation time. A
++	 * connector registered since then has no state in the
++	 * container.
++	 */
++	if (index > state->max_connector_index)
++		return NULL;
++
++	return state->connectors[index].state;
++};
++EXPORT_SYMBOL(drm_atomic_sro_get_connector_state);
++
++/**
++ * drm_atomic_sro_set_connector_state - store a connector state into an SRO state
++ * @state: SRO state container
++ * @conn: connector the state belongs to
++ * @conn_state: connector state to store
++ *
++ * Takes a reference on @conn which is released when the state is
++ * installed or freed.
++ */
++void drm_atomic_sro_set_connector_state(struct drm_atomic_sro_state *state,
++					struct drm_connector *conn,
++					struct drm_connector_state *conn_state)
++{
++	unsigned int index = drm_connector_index(conn);
++
++	drm_connector_get(conn);
++	state->connectors[index].ptr = conn;
++	state->connectors[index].state = conn_state;
++
++	drm_dbg_atomic(conn->dev,
++		       "Added [CONNECTOR:%d:%s] %p state to readout state %p\n",
++		       conn->base.id, conn->name, conn_state, state);
++}
++EXPORT_SYMBOL(drm_atomic_sro_set_connector_state);
++
++/**
++ * drm_atomic_sro_get_private_obj_state - get a private object state from an SRO state
++ * @state: SRO state container
++ * @obj: private object to get the state for
++ *
++ * RETURNS:
++ *
++ * The &struct drm_private_state for @obj, or NULL if not yet read out.
++ */
++struct drm_private_state *
++drm_atomic_sro_get_private_obj_state(struct drm_atomic_sro_state *state,
++				     struct drm_private_obj *obj)
++{
++	unsigned int i;
++
++	for (i = 0; i < state->num_private_objs; i++)
++		if (obj == state->private_objs[i].ptr)
++			return state->private_objs[i].state;
++
++	return NULL;
++}
++EXPORT_SYMBOL(drm_atomic_sro_get_private_obj_state);
++
++/**
++ * drm_atomic_sro_set_private_obj_state - store a private object state into an SRO state
++ * @state: SRO state container
++ * @obj: private object the state belongs to
++ * @obj_state: private object state to store
++ */
++void drm_atomic_sro_set_private_obj_state(struct drm_atomic_sro_state *state,
++					  struct drm_private_obj *obj,
++					  struct drm_private_state *obj_state)
++{
++	unsigned int index = state->num_private_objs;
++
++	state->private_objs[index].ptr = obj;
++	state->private_objs[index].state = obj_state;
++	state->num_private_objs += 1;
++
++	drm_dbg_atomic(state->dev,
++		       "Added new private object %p state %p to readout state %p\n", obj,
++		       obj_state, state);
++}
++EXPORT_SYMBOL(drm_atomic_sro_set_private_obj_state);
+diff --git a/include/drm/drm_atomic_state_readout.h b/include/drm/drm_atomic_state_readout.h
+new file mode 100644
+index 000000000000..4b1a92291cc1
+--- /dev/null
++++ b/include/drm/drm_atomic_state_readout.h
+@@ -0,0 +1,227 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++
++#ifndef DRM_ATOMIC_SRO_H_
++#define DRM_ATOMIC_SRO_H_
++
++struct drm_connector;
++struct drm_connector_state;
++struct drm_crtc;
++struct drm_crtc_state;
++struct drm_device;
++struct drm_plane;
++struct drm_plane_state;
++struct drm_printer;
++struct drm_private_obj;
++struct drm_private_state;
++
++/**
++ * struct __drm_atomic_sro_plane - plane entry of a &struct drm_atomic_sro_state
++ */
++struct __drm_atomic_sro_plane {
++	/**
++	 * @ptr:
++	 *
++	 * The plane the entry belongs to, or NULL if no state has been
++	 * stored for it. Set by drm_atomic_sro_set_plane_state().
++	 */
++	struct drm_plane *ptr;
++
++	/**
++	 * @state:
++	 *
++	 * The plane state read out from hardware, or NULL if there is
++	 * none. The &struct drm_atomic_sro_state owns it until it
++	 * leaves the container in one of two ways: it is installed as
++	 * &drm_plane.state, or it is destroyed by
++	 * drm_atomic_sro_state_free().
++	 */
++	struct drm_plane_state *state;
++};
++
++/**
++ * struct __drm_atomic_sro_crtc - CRTC entry of a &struct drm_atomic_sro_state
++ */
++struct __drm_atomic_sro_crtc {
++	/**
++	 * @ptr:
++	 *
++	 * The CRTC the entry belongs to, or NULL if no state has been
++	 * stored for it. Set by drm_atomic_sro_set_crtc_state().
++	 */
++	struct drm_crtc *ptr;
++
++	/**
++	 * @state:
++	 *
++	 * The CRTC state read out from hardware, or NULL if there is
++	 * none. The &struct drm_atomic_sro_state owns it until it
++	 * leaves the container in one of two ways: it is installed as
++	 * &drm_crtc.state, or it is destroyed by
++	 * drm_atomic_sro_state_free().
++	 */
++	struct drm_crtc_state *state;
++};
++
++/**
++ * struct __drm_atomic_sro_connector - connector entry of a &struct drm_atomic_sro_state
++ */
++struct __drm_atomic_sro_connector {
++	/**
++	 * @ptr:
++	 *
++	 * The connector the entry belongs to, or NULL if no state has
++	 * been stored for it. Set by drm_atomic_sro_set_connector_state(),
++	 * which takes a reference on it. The reference is dropped when
++	 * @ptr is set back to NULL.
++	 */
++	struct drm_connector *ptr;
++
++	/**
++	 * @state:
++	 *
++	 * The connector state read out from hardware, or NULL if there
++	 * is none. The &struct drm_atomic_sro_state owns it until it
++	 * leaves the container in one of two ways: it is installed as
++	 * &drm_connector.state, or it is destroyed by
++	 * drm_atomic_sro_state_free().
++	 */
++	struct drm_connector_state *state;
++};
++
++/**
++ * struct __drm_atomic_sro_private_obj - private object entry of a &struct drm_atomic_sro_state
++ */
++struct __drm_atomic_sro_private_obj {
++	/**
++	 * @ptr:
++	 *
++	 * The private object the entry belongs to. Set by
++	 * drm_atomic_sro_set_private_obj_state().
++	 */
++	struct drm_private_obj *ptr;
++
++	/**
++	 * @state:
++	 *
++	 * The private object state read out from hardware, or NULL if
++	 * there is none. The &struct drm_atomic_sro_state owns it until
++	 * it leaves the container in one of two ways: it is installed
++	 * as &drm_private_obj.state, or it is destroyed by
++	 * drm_atomic_sro_state_free().
++	 */
++	struct drm_private_state *state;
++};
++
++/**
++ * struct drm_atomic_sro_state - container for the states read out from hardware
++ *
++ * Holds the state of the KMS objects of a &struct drm_device as read
++ * out from the hardware, before they are installed as the current
++ * state of those objects. It is the output of
++ * &drm_mode_config_helper_funcs.atomic_sro_build_state, and the input
++ * of &drm_mode_config_helper_funcs.atomic_sro_install_state.
++ *
++ * Drivers should use drm_atomic_sro_get_plane_state() and its CRTC,
++ * connector and private object counterparts to look up a state, and
++ * the matching drm_atomic_sro_set_plane_state() functions to store one.
++ *
++ * A container is allocated with drm_atomic_sro_state_alloc() and freed
++ * with drm_atomic_sro_state_free().
++ */
++struct drm_atomic_sro_state {
++	/**
++	 * @dev:
++	 *
++	 * The DRM device the states belong to. The container holds a
++	 * reference on it, taken by drm_atomic_sro_state_alloc() and
++	 * released by drm_atomic_sro_state_free().
++	 */
++	struct drm_device *dev;
++
++	/**
++	 * @planes:
++	 *
++	 * The plane entries, indexed by drm_plane_index().
++	 * &drm_mode_config.num_total_plane entries are allocated.
++	 */
++	struct __drm_atomic_sro_plane *planes;
++
++	/**
++	 * @crtcs:
++	 *
++	 * The CRTC entries, indexed by drm_crtc_index().
++	 * &drm_mode_config.num_crtc entries are allocated.
++	 */
++	struct __drm_atomic_sro_crtc *crtcs;
++
++	/**
++	 * @connectors:
++	 *
++	 * The connector entries, indexed by drm_connector_index().
++	 * @max_connector_index + 1 entries are allocated.
++	 */
++	struct __drm_atomic_sro_connector *connectors;
++
++	/**
++	 * @max_connector_index:
++	 *
++	 * The highest connector index on @dev when the container was
++	 * allocated. Connectors registered afterwards have no entry in
++	 * @connectors, and thus no state.
++	 */
++	unsigned int max_connector_index;
++
++	/**
++	 * @private_objs:
++	 *
++	 * The private object entries. Unlike the other arrays, they
++	 * aren't indexed by an object index.
++	 * drm_atomic_sro_set_private_obj_state() appends each entry in
++	 * the order the states are stored, and
++	 * drm_atomic_sro_get_private_obj_state() searches for the
++	 * object. One entry per private object on @dev is allocated.
++	 */
++	struct __drm_atomic_sro_private_obj *private_objs;
++
++	/**
++	 * @num_private_objs:
++	 *
++	 * The number of entries of @private_objs in use.
++	 */
++	unsigned int num_private_objs;
++};
++
++struct drm_atomic_sro_state *drm_atomic_sro_state_alloc(struct drm_device *dev);
++void drm_atomic_sro_state_free(struct drm_atomic_sro_state *state);
++void drm_atomic_sro_state_print(const struct drm_atomic_sro_state *state,
++				struct drm_printer *p);
++
++struct drm_device *
++drm_atomic_sro_state_get_device(struct drm_atomic_sro_state *state);
++
++struct drm_plane_state *
++drm_atomic_sro_get_plane_state(struct drm_atomic_sro_state *state,
++			       struct drm_plane *plane);
++void drm_atomic_sro_set_plane_state(struct drm_atomic_sro_state *state,
++				    struct drm_plane *plane,
++				    struct drm_plane_state *plane_state);
++struct drm_crtc_state *
++drm_atomic_sro_get_crtc_state(struct drm_atomic_sro_state *state,
++			      struct drm_crtc *crtc);
++void drm_atomic_sro_set_crtc_state(struct drm_atomic_sro_state *state,
++				   struct drm_crtc *crtc,
++				   struct drm_crtc_state *crtc_state);
++struct drm_connector_state *
++drm_atomic_sro_get_connector_state(struct drm_atomic_sro_state *state,
++				   struct drm_connector *connector);
++void drm_atomic_sro_set_connector_state(struct drm_atomic_sro_state *state,
++					struct drm_connector *conn,
++					struct drm_connector_state *conn_state);
++struct drm_private_state *
++drm_atomic_sro_get_private_obj_state(struct drm_atomic_sro_state *state,
++				     struct drm_private_obj *private_obj);
++void drm_atomic_sro_set_private_obj_state(struct drm_atomic_sro_state *state,
++					  struct drm_private_obj *obj,
++					  struct drm_private_state *obj_state);
++
++#endif /* DRM_ATOMIC_SRO_H_ */
 
-Changes in v9:
-- Add drm_atomic_get_connector_for_encoder_locked to make locks handling
-  easier
-- Drop drm_atomic_private_obj_set_name()
-- Turn drm_atomic_sro_install_state into a hook and a helper
-- Clarify bridge bus flags and formats expectations
-- Add bridge install_state hook
-- Fix a whole bunch of sashiko issues
-- Ease the framebuffer comparisons, since it's often impossible to
-  readout the offsets, width and height from the registers
-- Ease the plane comparisons since it's often impossible to readout the
-  src_x and src_y coordinates
-- Ease the plane zpos comparison and only compare one of zpos or
-  normalized_zpos, dependending on mode_config.normalize_zpos value
-- Only compare connector states if both states are bound to a crtc
-- Clarify vblank expectations for the CRTCs, and add unit tests
-- Split the tidss readout support into multiple patches to ease review
-- Link to v8: https://lore.kernel.org/r/20261106-drm-state-readout-v8-0-cbe78624e1bc@kernel.org
-
-Changes in v8:
-- Convert ingenic to properly allocated bridge
-- Improve locking
-- Export more functions needed to compile helpers as modules
-- Fix idempotency of drm_atomic_private_obj_fini
-- Fix DP-MST private objects name
-- Handle framebuffers without a GEM object in drm_gem_plane_helper_prepare_fb
-- Improve SRO container accessors safety
-- Add documentation for kernel parameter
-- Drop some easy to trigger WARN calls
-- Handle plane, connector and encoder masks better when doing a partial
-  update (and readout)
-- Only compare the states if they are both active, other comparisons
-  improvements
-- More kunit tests to test kernel parameter behaviour, DPMS
-- Fix memomry leaks in kunit tests
-- Fix bridge_connector of bridges with and whithout SRO support
-- Improve runtime_pm handling for tidss hw_reset
-- Tentative support for tidss OLDI and multiple plane and CRTCs
-- Improve error handling for sii902x
-- Implement readout state for panel bridge 
-- Link to v7: https://lore.kernel.org/r/20261029-drm-state-readout-v7-0-25e5163d75c3@kernel.org
-
-Changes in v7:
-- Add kunit tests for state readout handling
-- Fix kunit test breakages
-- Fix sashiko reviews
-- Rename drm_atomic_sro.c to drm_atomic_state_readout.c
-- Improve documentation
-- Fix comparisons macros and functions
-- Improve tidss readout implementation
-- When committing after a commit, only readout and compare the objects
-  part of that commit (and we have the locks for)
-- Add kunit tests for the read-out logic
-- Improve tidss read-out implementation
-- Improve si902x read-out implementation
-- Link to v6: https://lore.kernel.org/r/20261015-drm-state-readout-v6-0-6cc02cd10998@kernel.org
-
-Changes in v6:
-- Fix private_obj_init error handling
-- Fix bridge name lifetime
-- Show the bridge name in print_state
-- Rebase on current drm-misc-next
-- Link to v5: https://lore.kernel.org/r/20260907-drm-state-readout-v5-0-5fa1ac7a5148@kernel.org
-
-Changes in v5:
-- Implement readout for bridge/display-connector
-- Implement readout for tidss encoders
-- Fix sii902 readout implementation
-- Add atomic_print_state implementation to tidss crtc
-- Rebase over latest changes. In particular, the CRTC conversion to
-  atomic_create_state and the introduction of crtc's hw_reset made me
-  create a new helper and hook to trigger a device-wide hw_reset
-- Add a bunch of NULL pointer checks everywhere
-- Fix compare macros calls to __stringify
-- Create documentation section for sro
-- Fix error path in drm_atomic_sro_state_init
-- Improve bisectability
-- Link to v4: https://lore.kernel.org/r/20260629-drm-state-readout-v4-0-5966657980ed@kernel.org
-
-Changes in v4:
-- Dropped the HACK patch that went into the v3 resend
-- Hopefully the kernel.org smtp works this time
-- Link to v3: https://lore.kernel.org/r/20260626-drm-state-readout-v3-0-d5825e3299a8@kernel.org
-
-Changes in v3:
-- Rebase on top of the current drm-misc-next, with rename of
-  drm_atomic_state and the various preliminary series merged.
-- Use drm_printf_indent when possible
-- Change the access mode for the atomic_readout parameter from 000 to
-  400
-- Use drm_drv_uses_atomic_modeset() instead of drm_core_check_feature()
-- Introduce a hw_reset hook to deal with device hardware reset when
-  needed (ie, SRO fails or is disabled)
-- Improve mode flags readout
-- Fix plane alpha readout
-- Add sii902x state readout
-
-- Link to v2: https://lore.kernel.org/r/20260423-drm-state-readout-v2-0-8549f87cb978@kernel.org
-
-Changes in v2:
-- Get rid of patches already applied
-- Rebase on top of the current atomic_create_state work
-- Use the SRO prefix everywhere
-- Create our own states container structure instead of trying to plumb
-  it into a drm_atomic_state
-- Make a lot more use of helpers
-- Add a hook to enable the hardware resources when the readout state
-  becomes active
-- Move all the tidss readout code into tidss_dispc.c
-- Write documentation
-- Add drm_private_obj and drm_bridge name for easier debugging
-- Add drm_private_obj_is_bridge()
-- Link to v1: https://lore.kernel.org/r/20250902-drm-state-readout-v1-0-14ad5315da3f@kernel.org
-
----
-Maxime Ripard (30):
-      drm/atomic_sro: Create drm_atomic_sro_state container
-      drm/atomic_sro: Create kernel parameter to force or disable readout
-      drm/atomic_sro: Add atomic state readout infrastructure
-      drm/atomic_sro: Create documentation
-      drm/bridge: Handle bridges with hardware state readout
-      drm/mode-config: Read out hardware state in drm_mode_config_create_initial_state
-      drm/atomic_sro: Provide helpers to implement hardware state readout
-      drm/mode-config: Introduce hw_reset hook
-      drm/modeset-helper: Add drm_mode_config_helper_hw_reset()
-      drm/atomic_helper: Compare actual and readout states once the commit is done
-      drm/atomic-state-helper: Provide comparison macros
-      drm/atomic-state-helper: Provide atomic_compare_state helpers
-      drm/atomic-helper: Document State Read-Out as a state initialization approach
-      drm/tests: Add tests for the atomic state readout
-      drm/encoder: Create atomic_sro_get_current_crtc hook
-      drm/bridge: display-connector: Implement readout support
-      drm/bridge_connector: Implement hw readout for connector
-      drm/atomic_sro: Provide helpers to find the refresh rate from a clock
-      drm/tidss: Implement hw_reset
-      drm/tidss: dispc: Add hardware state readout helpers
-      drm/tidss: crtc: Implement hardware state readout
-      drm/tidss: encoder: Implement hardware state readout
-      drm/tidss: kms: Hook up hardware state readout
-      drm/tidss: plane: Implement hardware state readout
-      drm/tidss: encoder: Implement atomic_sro_get_current_crtc
-      drm/bridge: sii902x: Implement hw state readout
-      drm/panel: Implement state readout support
-      [DO NOT MERGE] fixup! drm/tidss: dispc: Add hardware state readout helpers
-      [DO NOT MERGE] drm/tidss: oldi: Implement hardware state readout
-      [HACK] drm/panel: Prepare and enable panels read out as active
-
- Documentation/admin-guide/kernel-parameters.txt    |   12 +
- Documentation/gpu/drm-kms-helpers.rst              |   26 +
- drivers/gpu/drm/Kconfig.debug                      |   19 +
- drivers/gpu/drm/Makefile                           |    2 +
- drivers/gpu/drm/bridge/display-connector.c         |   75 +
- drivers/gpu/drm/bridge/sii902x.c                   |  130 +-
- drivers/gpu/drm/display/drm_bridge_connector.c     |   65 +-
- drivers/gpu/drm/drm_atomic_helper.c                |   45 +
- drivers/gpu/drm/drm_atomic_state_helper.c          |   20 +-
- drivers/gpu/drm/drm_atomic_state_readout.c         |  902 +++++++++
- drivers/gpu/drm/drm_atomic_state_readout_helper.c  | 1687 ++++++++++++++++
- drivers/gpu/drm/drm_bridge.c                       |  160 +-
- drivers/gpu/drm/drm_mode_config.c                  |   79 +-
- drivers/gpu/drm/drm_modeset_helper.c               |   31 +
- drivers/gpu/drm/drm_panel.c                        |  152 ++
- drivers/gpu/drm/tests/.kunitconfig                 |    2 +
- drivers/gpu/drm/tests/Makefile                     |    4 +
- .../tests/drm_atomic_state_readout_refresh_test.c  |  323 +++
- .../gpu/drm/tests/drm_atomic_state_readout_test.c  | 2121 ++++++++++++++++++++
- drivers/gpu/drm/tidss/tidss_crtc.c                 |  132 ++
- drivers/gpu/drm/tidss/tidss_dispc.c                |  417 +++-
- drivers/gpu/drm/tidss/tidss_dispc.h                |   25 +
- drivers/gpu/drm/tidss/tidss_encoder.c              |   57 +
- drivers/gpu/drm/tidss/tidss_kms.c                  |   21 +-
- drivers/gpu/drm/tidss/tidss_oldi.c                 |  157 ++
- drivers/gpu/drm/tidss/tidss_plane.c                |  245 +++
- include/drm/drm_atomic.h                           |   72 +
- include/drm/drm_atomic_state_readout.h             |  243 +++
- include/drm/drm_atomic_state_readout_helper.h      |  305 +++
- include/drm/drm_bridge.h                           |  131 ++
- include/drm/drm_connector.h                        |   75 +
- include/drm/drm_crtc.h                             |   80 +
- include/drm/drm_encoder.h                          |   18 +
- include/drm/drm_mode_config.h                      |   62 +
- include/drm/drm_modeset_helper.h                   |    1 +
- include/drm/drm_modeset_helper_vtables.h           |   63 +
- include/drm/drm_plane.h                            |   75 +
- 37 files changed, 7968 insertions(+), 66 deletions(-)
----
-base-commit: 1beb2c8b02e989c172f00d24993adb8ce3248eaf
-change-id: 20250730-drm-state-readout-108f089c1c30
-
-Best regards,
 -- 
-Maxime Ripard <mripard@kernel.org>
+2.56.1
 
