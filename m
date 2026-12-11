@@ -2,90 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08C2606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4408C606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRjNBO/k
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3xH9HpG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1884210E308;
-	Fri, 11 Dec 2026 13:47:05 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9F2D710E3CF;
- Fri, 11 Dec 2026 13:46:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9146310E0FF;
+	Fri, 11 Dec 2026 13:53:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0246910E0FF
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:53:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3324940336;
- Fri, 11 Dec 2026 13:46:58 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796996818;
- b=B/PlmwkCaS7oQ5UhhntnSXJtVFzGszVeibre8fZdpqJ//qeBKzj5iIaTq/gy7t0F3MY0
- 0DcETC3E5a65pxYxqM+60gtUtl1ex975ipinHb9xYNi5Vg4jsm9NHPcJ6fQcwAgxa8R1o
- H+YAcBrpDidyigfqKg6mNzoM+X0I3gszKf/+eiU1rEiLoDriemndnPqg+wpRZuYjHDSaV
- 91p2fU14XiNlTDl7qPwOjZk+fJHgTJSJlvgSa5PDksLxrpjwxImicX8btUcuMfbGPLxWC
- 4z/+fcZcO4GHxpCqJ+WpPYT5VXhZen77kaes71LpzDhQMreaI5UKY5Q6oNREL/oxKag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796996818;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=2wdWo6GtVgAqyoBQb4jzDMfZN2K1tP3icpnl4EZccfA=;
- b=t8PVzvSUi4Xl/z68x4xXN1pAHZ4joMESeBhKazZi3TrorJ4Uf7pMB0fxewxpbzHXpOGX
- w8JdYW+KMKnTq6JNDg/suGxHmSfMQcvn2OkH92k4dwAdPa9qrkzuDpUwN8GzkTpokm8Aj
- J6epXYs7CECv1Fzr/wi3IHg2Txf/IPPaLS3l3YRDr6Gc/FV9S40LYt8oN+ReJZbd1mvPq
- sLY+9an7mTUQ7YueB3lkdOVnigE01ugKf+BHhYV8XFJQTyUoowpcSfhUX3uMpr6GJI8h8
- Kc/k+PJOqd44/Hjm/N77zEOMIghPyXHgap96Bj16x/AqBBeM27dOXWgpc2jI6ff0yQQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 890021F0092B;
- Fri, 11 Dec 2026 13:46:57 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0E49562810;
+ Fri, 11 Dec 2026 13:53:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A70921F0092B;
+ Fri, 11 Dec 2026 13:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796996818;
- bh=2wdWo6GtVgAqyoBQb4jzDMfZN2K1tP3icpnl4EZccfA=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=mRjNBO/k3rMp81Dw94pzh3L6N2nX/rp1o/K8QmZhZYAoNi2TDj6kSr1Z1spuAH5m0
- fJHFDF6rfUaiqgOExhsj/z4d6L7r+tbKTBiiqbq+YsMGBc8jhuUCH/JS1ZOzGzVgEA
- dQrLsX0H8kyRHB9fWQFT5temU846VnSga9VLwTRrJ+gTn20++H3CGk8BFNvx67Kfgq
- BH4BNhlrrrGmSW5rpP4JqHuBuAQhYZsmmvSQKH4X9vqivaOiI20Eybhcov4CiSyhxg
- I3gd7WuaLtz4OXD7srfdFM+AtjbpsFXz0KzqAn9JVj+1DRwH8J8nfyzXxAw+/4m5nw
- qjdnonozMs00g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id D672E52846;
- Fri, 11 Dec 2026 13:46:56 +0000 (UTC)
-From: =?utf-8?q?=C5=81ukasz_Sobala_via_B4_Relay?=
- <devnull+lsobala1.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:46:48 +0100
-Subject: [PATCH] drm/xe/pm: Keep BO eviction for VFs on non-hibernation sleep
+ s=k20260515; t=1796997226;
+ bh=4J0ql6MSCTI/Jhn/8kT46eQxuFGn0wlHolS/BApzffE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=n3xH9HpGheHpvY4lhFqfHU5GGkeNuc27ry6xNFZ+2/LC1h+V1qjSThHY20oVFOBLv
+ f/bUifs2c7toJq1DkNTfmTgqV1/tiQrz/BnfyyvPK2aay7xTRivX6QRGsaXnV+tOpw
+ k73Hk5CYLXKlMAyQ47Y4Rk/VRqRYCgsi+nUDn6xEXS2WoMPHDpBn/BQNBvL9PvTiAq
+ sug/YsT79sEHPuS9Vv3YndMhGoPTsaGiRYoUxQVtI95yDRhOPiKJA3hjWAj2uKi8B/
+ Z+dn1TEq94NzOowxs1WFik56sgzJexKZoUWA4Nr/ndNalEVPZnjFJcyNXn6sS6Hzeq
+ bST2tBQU8o2Bg==
+Message-ID: <sashiko-outbox-263568@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 RESEND] drm/panel: panel-lg-ld070wx3: Add support for
+ get_orientation() op
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261211134127.167532-1-clamor95@gmail.com>
+References: <20261211134127.167532-1-clamor95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-xe-pm-vf-evict-v1-1-7e4f71637384@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAMAzAviI9W7BlKvoV8SCzag/q2GQMZH93e
- AwkeSGIVwkwVi94iRr0vgpQXYE9lmsX1LUwcMMdMREmQXdi3LDI9kE2xpA0g+W2hxI5L5umfzj
- NOX8y21eTYAAAAA==
-X-Change-ID: 20261211-xe-pm-vf-evict-24441e09c257
-To: Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Matthew Auld <matthew.auld@intel.com>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- =?utf-8?q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796996816; l=2158;
- i=lsobala1@gmail.com; s=20261210; h=from:subject:message-id;
- bh=3flo7qJ/xmddQXacw+/q2gtFiEqzTVcdKE5Ov8MuDqw=;
- b=aRzlxH5FfdJdISBq8yn2UX963AsmjXcclk/cEUKdhcDwt/TBldLuRcKY+a8N+9CtJDTtTZZoH
- wopbtwSEejYAdVuOgt5mzUjxpHrT/wrt5vd0Wpf8tpTxkSKl64zzEFk
-X-Developer-Key: i=lsobala1@gmail.com; a=ed25519;
- pk=nfAcY66GdE+B34/xZ5p4WSzVNGCNw6apXNJuPuTZXgY=
-X-Endpoint-Received: by B4 Relay for lsobala1@gmail.com/20261210 with
- auth_id=1828
-X-Original-From: =?utf-8?q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 13:53:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,71 +50,55 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: lsobala1@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Łukasz Sobala <lsobala1@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/panel: lg,ld070wx3-sl01 binding rejects newly parsed
+  rotation property
+--
 
-Commit be082ef8157b ("drm/xe/pm: skip BO eviction on iGPU for
-non-hibernation sleep") skips BO eviction on iGPU unless entering
-hibernation, since system RAM and stolen memory keep their contents.
+commit 03f9824edd1aa43183538e74ec8ea6d09421f0d5
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-A VF needs the eviction anyway. On suspend the GuC is soft reset, which
-drops the CCS save/restore contexts the VF registered for migration.
-They are only registered again on resume. If the VM is migrated in
-between, the flat CCS state of BOs left in TT is not saved and is lost.
+drm/panel: panel-lg-ld070wx3: Add support for get_orientation() op
 
-Keep evicting on VFs, as before that commit.
+This commit parses the devicetree panel orientation in lg_ld070wx3_probe()
+and exposes it through a new get_orientation() panel callback.
 
-The Sashiko AI review found this issue in an earlier patch of mine [1]
-that made a similar change. An AI coding assistant (Claude Code, Claude
-Opus 5.5) wrote the code change. I reviewed it and tested drm-tip with
-it on a Lunar Lake laptop, where it has no effect. I have no means
-to test the VF case myself.
+> diff --git a/drivers/gpu/drm/panel/panel-lg-ld070wx3.c b/drivers/gpu/drm/=
+panel/panel-lg-ld070wx3.c
+> index 0280addb6500d..eed1dc1e1bc31 100644
+> --- a/drivers/gpu/drm/panel/panel-lg-ld070wx3.c
+> +++ b/drivers/gpu/drm/panel/panel-lg-ld070wx3.c
 
-Link: https://lore.kernel.org/all/sashiko-outbox-262182@kernel.org/ [1]
-Fixes: be082ef8157b ("drm/xe/pm: skip BO eviction on iGPU for non-hibernation sleep")
-Suggested-by: Matthew Auld <matthew.auld@intel.com>
-Signed-off-by: Łukasz Sobala <lsobala1@gmail.com>
----
-Follow-up to my earlie patch, which should be dropped, as suggested
-by Matthew Auld:
-https://lore.kernel.org/all/20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com/
----
- drivers/gpu/drm/xe/xe_pm.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index 19a46f3907fa..8bac2d3301b2 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -175,7 +175,11 @@ static void xe_rpm_lockmap_release(const struct xe_device *xe)
-  */
- bool xe_pm_needs_bo_evict(struct xe_device *xe, bool hibernate)
- {
--	return IS_DGFX(xe) || hibernate;
-+	/*
-+	 * A VF loses its GuC CCS save/restore contexts on suspend, so the
-+	 * flat CCS state would be lost if the VM were migrated meanwhile.
-+	 */
-+	return IS_DGFX(xe) || hibernate || IS_SRIOV_VF(xe);
- }
- 
- /**
+> @@ -133,6 +143,10 @@ static int lg_ld070wx3_probe(struct mipi_dsi_device =
+*dsi)
+>  	if (ret < 0)
+>  		return dev_err_probe(dev, ret, "failed to get supplies\n");
+> =20
+> +	ret =3D drm_of_get_panel_orientation(dev->of_node, &priv->orientation);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to get orientation\n");
 
----
-base-commit: c5778c6366dde1c876e72d116475178242030578
-change-id: 20261211-xe-pm-vf-evict-24441e09c257
+[Severity: Low]
+Should Documentation/devicetree/bindings/display/panel/lg,ld070wx3-sl01.yaml
+also be updated to allow the rotation property?
 
-Best regards,
--- 
-Łukasz Sobala <lsobala1@gmail.com>
+The binding references panel-common.yaml#, which defines rotation, but sets
+additionalProperties: false without listing rotation under properties.  Any
+devicetree adding rotation to an lg,ld070wx3-sl01 node will fail dtbs_check
+unless rotation: true is listed there.
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211134127.1675=
+32-1-clamor95@gmail.com?part=3D1
