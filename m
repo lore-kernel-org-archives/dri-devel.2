@@ -2,62 +2,134 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67523606A33F
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00841606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d7V+1TXE
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L0iqDWfw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Co6d66LJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C701A10E8B9;
-	Fri, 11 Dec 2026 10:34:42 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44D491131AA;
- Fri, 11 Dec 2026 10:34:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 505771131AB;
+	Fri, 11 Dec 2026 10:35:31 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 626AA1131AB
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 10:35:20 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BB8pRWa3405958
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 10:35:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ EF7vsyDSXWuyiyqpYBEhnO9CbYuSbEe6QjhkTzGeBpQ=; b=L0iqDWfwtfk1FyUu
+ xNdLPtQgqhZyL7AoPpovOjbkWv1XDVAG9HC7nRP9WFLJQ88xk+KbD60zcNuqscoS
+ 60zyAY1Z7kfkUJig3FBtLqCCDx/cMZc7hCdGLyZ+rDz5zqW2n9ZKSxrwUhK9mabY
+ mLuzuNlUrCwo5YHfkoY8uyO38LdqcT0Fs13Y0nmX9W/3Z1iUoVR1r9tu88vkG+YS
+ HPXmbgUo+xC1dFPbvMITIEADYPWV+kOXUeTUitjS53Day2zvhxa56eToP2H55bjG
+ u0dpKPynkZhJKh6+23NIrJXvvZBe2J4fo77ib38e1+FB2ijKXofB4XmlLLRCPZnu
+ TEHb9w==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xba4n0-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 10:35:19 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-923d08a0c21so901566d6.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 02:35:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796985277; x=1828521277;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=WUal96Fvr/eou6j4S/HL6nYkVJMkHslI3XNGW3a3XXk=;
- b=d7V+1TXE8x1GL2VNhP+4n/sCLjPPDQ5OnQw3vGXPHMx2B4pXsI5Denlq
- DGC6nWlTZG0iG5HFh/pOw8Er5yZIxYYtOFKZgLrYGHqq23mYU8UQ8SN/E
- wKToPsTmx9XqRwZ4kyjDz1vz2Rp3S3dDMIXAyzDuL7O9xcFUzwawZsNcn
- ZRqIirObCVsL8+bBvYJmf/pk8RWsA1BuAiiVsbY/mcry3yhMrhcMOJrg0
- QAG6OqhWz/yF8uB3jL7BqrDyaCor8oflSN95Tq/7IqkmrhyiYDyaEgysQ
- s28huioqGtaayVjAblHgLxNhEcoGTfCwcpGIfcmVMisSTEOdct3XfJprS g==;
-X-CSE-ConnectionGUID: XGtQcWCBRe679n6qTU0PrA==
-X-CSE-MsgGUID: 9TBFFZs2RKGhAikci6fDEA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5909594"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5909594"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 02:34:37 -0800
-X-CSE-ConnectionGUID: MzhJDR14Sb6GMaFCRsH2+w==
-X-CSE-MsgGUID: XpPMLV0NR66S4+o8nzDc9A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15874265"
-Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.244.194])
- ([10.245.244.194])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 02:34:35 -0800
-Message-ID: <e51fdb4d-8cff-43e5-96bb-d10919869cbb@intel.com>
-Date: Fri, 11 Dec 2026 10:34:32 +0000
+ d=oss.qualcomm.com; s=google; t=1796985319; x=1797590119;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=EF7vsyDSXWuyiyqpYBEhnO9CbYuSbEe6QjhkTzGeBpQ=;
+ b=Co6d66LJvewtCZigRUKXFlv0PakWic/PZ25S9gUUy7UiXJbuNNfNFIzBYFJS0ayx2Y
+ m1adrFaf/++cC8XERA0DKxu1skLQ+Tq7uGddZ6Bx6afqsHtyIu4xpQVGypADLbgAqprR
+ ycRolgl/ampxSWNKWjrBiM24dKJ7+nltD3kBqJ5eTiFXFg48OiMtQVqWJx00XtR6ixpZ
+ XN0u3iTzKr9ulp5yXFQfO3IeaWzSx6dt9pDWxr8t0fcS8V6/SiPynEx9DQx/FRXMEwy/
+ pNMEbZWDb3kiAAm/dwvPjWX03hzVn1qqx71stnKXKVylcV2XrqtpI1Y8YCjrM3QksJQ7
+ Sn8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796985319; x=1797590119;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=EF7vsyDSXWuyiyqpYBEhnO9CbYuSbEe6QjhkTzGeBpQ=;
+ b=qrYoPrndUJ4Evt7bvTTiRD/F2t/j1MTvn+YNuyjwHpdUY9txyvnqfe0OKvNRDWlDGh
+ 4UMFy1pi3DA5SYLuggEEP8DqnJ/aqJYIKrE2q2PDB0Mi5Y/mI73n9B+M6aHA+rfz1RKN
+ WFU7rVqY6KrJhymAqvPzZJjOVEIJV+vHwChqaGgb+PQPSG8P0SEKMkLLIthKT36/Hu/t
+ YfyumbKhh0Neu2JGgBwJMYhLNvmnE1eC4otJW3CfYEckbYnTs7j/JMGyikmsLdVvqO+f
+ 7xCJ+bxThaUZBKLKaOx/DuVxy4IpSpLKoa20DcbfGP8JATlfNKQTj1lOhiqRqFi4D9/C
+ 1qfg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFc4Z7deD3YsrAkSnyRU+atbwgMtbugM+fzKeMg2RPBTpA0qgJfQDzo7QL/us/0Me9uBmCzQq+PWto=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8icobKFvaXqOxs0vWGpvLNz30/H1fMdrhPHd63bjdWiQev1BgR
+ QcY2IDZ1/4oJ9jebvuTOvUFmlg+22fQQ/WVgXlA3AVBdl8ckQbuIFo9dCrL+YsNkIQRxZLA2Vwf
+ NRtj5SSfTlBq/dqXMNgpyi+dd476L5kMSYtxFSNfLwcx98HLhtcRYx5mIkWYdqw2GJNLQJk0=
+X-Gm-Gg: AZFdTZftHWBbiQGHK8MoatOK3/KwO/ePtvweYImSJxrO0Sfb5jLxLUl+GaZUcQs8pUv
+ CS8saM7xm3jcca3qUi/5iAYf/mtd7NcusIlkkgvT5fYPM1i3xB6z2CnigIMtGpUsRPH+3V56Re0
+ OiJwgPwZhfXzjLHaz0t65PLgaee3Ujv9OIN3MMkEGvXQUOHc5YKnQLNRLb3HGogBpScaEI/cNxf
+ C9z3UbNYu9+Hf+JppbxA1MeBlWX7p3Ezxsq6RM+cQXrlk9BoGZvSvjXFL+k657z8FA6FeWxGzm0
+ 2CUj0iqS/Ahqsc7AsS7GGSzygZPSznOZnAAuhuF8VfOvprwzjGqXhGt66Iq8lVmZoaYxBIiGCP8
+ /XF5d1FPsfZp2/UosQsvqsiGYICOVz2lq0mTXtgEUIvQOU0U/yT7OAM0gEMgvElsMILeZWkY=
+X-Received: by 2002:ad4:5c63:0:b0:921:f3fe:2536 with SMTP id
+ 6a1803df08f44-923e5743715mr41995536d6.5.1796985318669; 
+ Fri, 11 Dec 2026 02:35:18 -0800 (PST)
+X-Received: by 2002:ad4:5c63:0:b0:921:f3fe:2536 with SMTP id
+ 6a1803df08f44-923e5743715mr41994666d6.5.1796985317890; 
+ Fri, 11 Dec 2026 02:35:17 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c55d0985528sm65548766b.44.2026.12.11.02.35.16
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 02:35:17 -0800 (PST)
+Message-ID: <baa0c715-db59-4eb9-bc03-84cfd8a06a76@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 11:35:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/xe/pm: Skip flat CCS TT eviction for suspend-to-idle
-To: lsobala1@gmail.com, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lucas De Marchi <demarchi@kernel.org>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v6 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>
+References: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: t-07q8BF3j6mRHhxiSmOcHJUWgBEfIJQ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX2ypIyPoQHsfR
+ kcjreyN8v/o7sDfBqun3zhlT0v8OgZyVaZntHKKPcjDrLer+k6k7S8ArH1GHDVT1NHjycujy+ft
+ EG6Ej7IbtAOoKqwwFPOmKCzWW7fu/rAcUhU1iLR5XIg1dW2j6vgqFAXrIdxgwdR7+30aQ4pYnDJ
+ Z5+DuAfH/LZaPU4fOcurdIxRJw6ZJgXms8T5Q0i7arlh0htK1K9P5XvGYZALlsP9WjcdPxvFNZf
+ CgmwmZwuN1ohEmYuSQnWsp/2gGuk/UaZSz1870oJ9g1T0GQjf8sLOWiKJOOJUM+qwBQPcevKdIX
+ RoaEjt5xY+199WjKZEtSnOgWcp8G0tT/PM+uHZgOBAk0Gk3D3pmK0eDINQRAr9BryjxB0lObFJA
+ vZvWl3PcvaGDoc4EOdk+tKz3lmzJ6cWDQ0MpioSL588DaoIe8pznLB3XMGiwiIT+pkXgmhuM4Wl
+ f+DCZZWGRD0Cu337Glw==
+X-Proofpoint-GUID: t-07q8BF3j6mRHhxiSmOcHJUWgBEfIJQ
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1bd1e7 cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=pmH0eLSRch3y0TGSWkgA:9 a=QEXdDO2ut3YA:10 a=1HOtulTD9v-eNWfpl4qZ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX7hc9JNzcPcQn
+ JfuSHBjamF0iSf/WpymJwPZ0CchCLhz0kEfOFpTaLvTvdIJKncE8NZqOlmnE4q7NEp24eDl58W0
+ J79ZNW9+P12bLfIG0locwOWPsGe7ZHM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110041
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,210 +141,45 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/2026 22:37, Łukasz Sobala via B4 Relay wrote:
-> From: Łukasz Sobala <lsobala1@gmail.com>
+On 12/2/26 10:09 AM, Qianhui Xu wrote:
+> Some platforms provide more than one reset for the MDSS hardware block.
+> On SM8750 the display clock controller exposes a second one,
+> DISP_CC_MDSS_CORE_INT2_BCR, which belongs to the second MDSS core domain
+> that dispcc describes with its own GDSC (mdss_int2_gdsc) and its own
+> clock family (disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).
 > 
-> Commit be7eeaba2a11 ("drm/xe: handle flat ccs during hibernation on igpu")
-> evicts all user BOs from TT to SYSTEM on igpu with flat CCS, because the
-> CCS state lives in stolen memory, which is not part of the hibernation
-> image. The eviction runs on every system suspend though, including
-> suspend-to-idle, where all memory keeps its contents and the CCS state
-> survives.
+> Allow the resets property to list one or two resets, keeping the MDSS
+> core reset as the first entry so that existing device trees describing
+> a single reset remain valid.
 > 
-> This costs some speed, growing with the amount of user BO memory in TT.
-> On a Lunar Lake laptop (Zenbook S 14) shortly after boot, 651 MiB of BOs
-> were evicted on suspend and moved back on first use in the ~8 seconds
-> after resume. With more GPU memory in use, the PM notifier phase of
-> suspend took 6-7 seconds and the desktop was unresponsive for about 5
-> seconds after every resume.
-> 
-> Skip the TT eviction when entering suspend-to-idle. xe_pm_suspend() uses
-> pm_suspend_target_state. The PM notifier runs before that is set, so it
-> checks the default mem sleep state; if that guess is wrong,
-> xe_pm_suspend() still evicts. Hibernation, S3, runtime D3cold and dgfx
-> are unchanged. With this change the desktop responds immediately after
-> resume. S3 could not be tested, as this laptop does not resume from it.
-> 
-> An AI coding assistant (Claude Code, Claude Opus 5.5) found the cause
-> from kernel logs and an xe_bo_move trace and wrote the code change. I
-> reviewed it, rewrote parts of this message and tested s2idle and
-> hibernation.
-> 
-> Fixes: be7eeaba2a11 ("drm/xe: handle flat ccs during hibernation on igpu")
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Signed-off-by: Łukasz Sobala <lsobala1@gmail.com>
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 > ---
-> This affects all integrated GPUs with flat CCS (Lunar Lake and newer).
-> This is my first kernel patch, so please let me know if anything about
-> the submission should be done differently.
-
-Patch looks correct. However, there is already something similar to this 
-in drm-tip (with some extra stuff). See: 
-https://patchwork.freedesktop.org/series/177963/
-
-Which tree was this patch based on? Anyway, might be good if you could 
-grab drm-tip and confirm the new suspend stuff is working for you?
-
-If all good, please go ahead and send a fix for the VF thing from 
-sashiko on top of drm-tip. I think just a small change to 
-xe_pm_needs_bo_evict() is needed.
-
-> ---
->   drivers/gpu/drm/xe/tests/xe_bo.c |  2 +-
->   drivers/gpu/drm/xe/xe_bo_evict.c | 17 +++++++++++++----
->   drivers/gpu/drm/xe/xe_bo_evict.h |  6 ++++--
->   drivers/gpu/drm/xe/xe_pm.c       | 15 ++++++++++++---
->   4 files changed, 30 insertions(+), 10 deletions(-)
+>  .../devicetree/bindings/display/msm/mdss-common.yaml          | 4 +++-
+>  .../devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml     | 3 ++-
+>  2 files changed, 5 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/xe/tests/xe_bo.c b/drivers/gpu/drm/xe/tests/xe_bo.c
-> index 6a17e13d58cf..fad7be8881c1 100644
-> --- a/drivers/gpu/drm/xe/tests/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/tests/xe_bo.c
-> @@ -469,7 +469,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
->   			goto cleanup_external;
->   		}
->   
-> -		err = xe_bo_evict_all(xe);
-> +		err = xe_bo_evict_all(xe, false);
->   		if (err) {
->   			KUNIT_FAIL(test, "evict err=%pe\n", ERR_PTR(err));
->   			goto cleanup_all;
-> diff --git a/drivers/gpu/drm/xe/xe_bo_evict.c b/drivers/gpu/drm/xe/xe_bo_evict.c
-> index 7661fca7f278..24ad5e6c4522 100644
-> --- a/drivers/gpu/drm/xe/xe_bo_evict.c
-> +++ b/drivers/gpu/drm/xe/xe_bo_evict.c
-> @@ -107,12 +107,14 @@ void xe_bo_notifier_unprepare_all_pinned(struct xe_device *xe)
->   /**
->    * xe_bo_evict_all_user - evict all non-pinned user BOs from VRAM
->    * @xe: xe device
-> + * @s2idle: entering suspend-to-idle, so igpu flat CCS state survives and
-> + *          user BOs in TT do not need to be evicted
->    *
->    * Evict non-pinned user BOs (via GPU).
->    *
->    * Evict == move VRAM BOs to temporary (typically system) memory.
->    */
-> -int xe_bo_evict_all_user(struct xe_device *xe)
-> +int xe_bo_evict_all_user(struct xe_device *xe, bool s2idle)
->   {
->   	struct ttm_device *bdev = &xe->ttm;
->   	u32 mem_type;
-> @@ -130,8 +132,13 @@ int xe_bo_evict_all_user(struct xe_device *xe)
->   		 *
->   		 * This can be further improved by only evicting objects that we know have actually
->   		 * used a compression enabled PAT index.
-> +		 *
-> +		 * During suspend-to-idle all system memory, including stolen memory, keeps its
-> +		 * contents, so the CCS state survives. Evicting there only costs time on suspend
-> +		 * and stalls userspace on resume, when every BO has to be moved back on next use.
->   		 */
-> -		if (mem_type == XE_PL_TT && (IS_DGFX(xe) || !xe_device_has_flat_ccs(xe)))
-> +		if (mem_type == XE_PL_TT &&
-> +		    (IS_DGFX(xe) || !xe_device_has_flat_ccs(xe) || s2idle))
->   			continue;
->   
->   		if (man) {
-> @@ -147,6 +154,8 @@ int xe_bo_evict_all_user(struct xe_device *xe)
->   /**
->    * xe_bo_evict_all - evict all BOs from VRAM
->    * @xe: xe device
-> + * @s2idle: entering suspend-to-idle, so igpu flat CCS state survives and
-> + *          user BOs in TT do not need to be evicted
->    *
->    * Evict non-pinned user BOs first (via GPU), evict pinned external BOs next
->    * (via GPU), wait for evictions, and finally evict pinned kernel BOs via CPU.
-> @@ -157,13 +166,13 @@ int xe_bo_evict_all_user(struct xe_device *xe)
->    * This function should be called before the device goes into a suspend state
->    * where the VRAM loses power.
->    */
-> -int xe_bo_evict_all(struct xe_device *xe)
-> +int xe_bo_evict_all(struct xe_device *xe, bool s2idle)
->   {
->   	struct xe_tile *tile;
->   	u8 id;
->   	int ret;
->   
-> -	ret = xe_bo_evict_all_user(xe);
-> +	ret = xe_bo_evict_all_user(xe, s2idle);
->   	if (ret)
->   		return ret;
->   
-> diff --git a/drivers/gpu/drm/xe/xe_bo_evict.h b/drivers/gpu/drm/xe/xe_bo_evict.h
-> index e8385cb7f5e9..7a40bd43452e 100644
-> --- a/drivers/gpu/drm/xe/xe_bo_evict.h
-> +++ b/drivers/gpu/drm/xe/xe_bo_evict.h
-> @@ -6,10 +6,12 @@
->   #ifndef _XE_BO_EVICT_H_
->   #define _XE_BO_EVICT_H_
->   
-> +#include <linux/types.h>
-> +
->   struct xe_device;
->   
-> -int xe_bo_evict_all(struct xe_device *xe);
-> -int xe_bo_evict_all_user(struct xe_device *xe);
-> +int xe_bo_evict_all(struct xe_device *xe, bool s2idle);
-> +int xe_bo_evict_all_user(struct xe_device *xe, bool s2idle);
->   int xe_bo_notifier_prepare_all_pinned(struct xe_device *xe);
->   void xe_bo_notifier_unprepare_all_pinned(struct xe_device *xe);
->   int xe_bo_restore_early(struct xe_device *xe);
-> diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-> index d95f0d128ed4..e96fe3db1751 100644
-> --- a/drivers/gpu/drm/xe/xe_pm.c
-> +++ b/drivers/gpu/drm/xe/xe_pm.c
-> @@ -194,7 +194,7 @@ int xe_pm_suspend(struct xe_device *xe)
->   	xe_display_pm_suspend(xe);
->   
->   	/* FIXME: Super racey... */
-> -	err = xe_bo_evict_all(xe);
-> +	err = xe_bo_evict_all(xe, pm_suspend_target_state == PM_SUSPEND_TO_IDLE);
->   	if (err)
->   		goto err_display;
->   
-> @@ -460,12 +460,21 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
->   	{
->   		struct xe_validation_ctx ctx;
->   
-> +		/*
-> +		 * The target sleep state is not known yet at this point, so
-> +		 * assume the default one. If that guess is wrong and eviction
-> +		 * is skipped here, xe_pm_suspend() still evicts, since
-> +		 * pm_suspend_target_state is accurate by then.
-> +		 */
-> +		bool s2idle = action == PM_SUSPEND_PREPARE &&
-> +			      pm_suspend_default_s2idle();
-> +
->   		reinit_completion(&xe->pm_block);
->   		xe_pm_block_begin_signalling();
->   		xe_pm_runtime_get(xe);
->   		(void)xe_validation_ctx_init(&ctx, &xe->val, NULL,
->   					     (struct xe_val_flags) {.exclusive = true});
-> -		err = xe_bo_evict_all_user(xe);
-> +		err = xe_bo_evict_all_user(xe, s2idle);
->   		xe_validation_ctx_fini(&ctx);
->   		if (err)
->   			drm_dbg(&xe->drm, "Notifier evict user failed (%d)\n", err);
-> @@ -648,7 +657,7 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
->   	xe_display_pm_runtime_suspend(xe);
->   
->   	if (xe->d3cold.allowed) {
-> -		err = xe_bo_evict_all(xe);
-> +		err = xe_bo_evict_all(xe, false);
->   		if (err)
->   			goto out_resume;
->   	}
-> 
-> ---
-> base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
-> change-id: 20261210-xe-s2idle-no-evict-86d75e22d0b6
-> 
-> Best regards,
+> diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+> index c6305a6e03346..51ef4cc74e818 100644
+> --- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+> +++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+> @@ -84,8 +84,10 @@ properties:
+>            - const: cpu-cfg
+>  
+>    resets:
+> +    minItems: 1
+>      items:
+> -      - description: MDSS_CORE reset
+> +      - description: MDSS core reset
+> +      - description: MDSS core INT2 interrupt controller reset
 
+I'm not sure the INT here means 'interrupt controller'.. Dmitry?
+
+Konrad
