@@ -2,74 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEBF606A325
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:29:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBC4606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAr8ppP+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyNgLxW6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D79D10E9C4;
-	Fri, 11 Dec 2026 15:29:33 +0000 (UTC)
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
- [209.85.214.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0519011348B
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:29:27 +0000 (UTC)
-Received: by mail-pl1-f181.google.com with SMTP id
- d9443c01a7336-2f45de3b78eso3351095ad.2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:29:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797002966; x=1797607766; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=7ysBYnh3rSVMIjW2Hnkyz+1pJG8OYROA4rF+I6RNLJY=;
- b=wAr8ppP+h1pYeoUorY6jsukRu9dwKkctvENFZmN9CKVPsdGIP0D8LPrRV5l/H8iIwo
- r5Z9Wzit1mLWVx9MQc+2X+65VUqoGT4SKwJ3s9QWrpkX478honGX3UeTguY11w5DXI2J
- WCKytLTUIDKY62RA5nF2oKlaiFMyt6q2HKfUzrxV8QvofXH/fEfFWLlpLVMEP3KXFLmp
- 8MYGIsdvvUOwEjcA4V3ooYvbaJf6zk+ruLtKuNyjliarBVF43p08gmzBmmZC3EPiRNny
- mZE1yKbZKcO6m2pJKh+gzzNQ+n6BPYNFLk+XLnWkNyZ/RRPmIWRDsdSAwwF/vMjCHr9z
- 4yAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797002966; x=1797607766;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=7ysBYnh3rSVMIjW2Hnkyz+1pJG8OYROA4rF+I6RNLJY=;
- b=doVcFEpYwWQuH2E7Y0t0t+jslRB3C2dCCwS6V0yOMFfFZZf/mnSOjooPr1cH5+fZ0T
- MikyD82OLriIsyH12HUTMJzWJeJPrBUJ1MBK26VB28fh9+mK5amlLikuviiYexwU2LUm
- IgVT9eD+oFSRzN8IFG2RxaE48urfiUMqFhJ9/p0SQr/MFAECQQxDEGRsX/eRUd238/cp
- swVbAUtQI/DZ4FvstQo82P8S3GfA3/4yMrCTqLN26Nz85Nuj0EaCneYhat7oeDzlFxNC
- eyrvrOH5qZH4vid3vsP9qbAZ0VmSX9q1XHzXJmvCWtE5P/Xnohi4F04C2MLucU/uPNDS
- 5O3Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErGgMhyMY4gXwaZN1gvmF0ZMn4m2aQLOYqtW+C6XNauAJAGZtTYmOkwnDU4pFA9jE+hFBUm+wL6kI4M=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH/8kvu2AzJ+84hUxwqMe1OO4yAxo0KUyp0Hkr6UhE64V/YLv+H
- +4ZMStDXLiG4iNSCyLph7hBpQa7rb0eh5oaS+0SLEf5QSpSC76IogHHl
-X-Gm-Gg: AZFdTZcUWMdwdFRfYXjwC/SMQ7A3qiOPMh2ivIFoOIAU2W+21pR0XYLEs7kI9L06mL1
- V+h8pkEI0k23Cwiswu/t4noTSWsYriWlZoAtRqd2IAw60/5H3xHZMVNciMWbi1lOvOuTeXZBoe3
- K7DtTfFmfV8jsu/Tt7B8VDPclPmzTUbhCJfzJ604ch2X0DvtyBMVwCoGHPQt0bE8TTJiR40cGEh
- eQXdw9kAzfFjRMUTRzwXVcTQ2UpcG954Li4JOn0DjBGseowPbjWZCi+gAYz7DJgzfDWZ08NQOK0
- 9Z7QamEwyBzA89InjRz2Lblbn92lHbU3AxBH/PgvWSCjhZAfQwtzWKbAhvFUHIKq6nZXHbg36/t
- tg3P3bW87TdgN7swa+lkaGviSaHalhzUxNihLYZBlcqVQKxA7CnBESbKV/KKcvrRDw5gCpFcKTg
- 6/B5MuTllog23L436B/xv721/QOz7McqXGxYGM0eULPEJHvWMiGFib5deG8DlOfyVE2DI/D1Zaf
- oAPYTsCNE7IP1l3zbR6S1tvlWeuTNRr+gDf7Y89PuAnC9BTy54VXpleTxks1sVwsA8+RjoTacTY
- V+kviOGvDGz3D+zHWBmRP4hkfg==
-X-Received: by 2002:a17:902:d2c2:b0:2ef:d8ce:83e6 with SMTP id
- d9443c01a7336-2f47b4caec2mr52412965ad.0.1797002966250; 
- Fri, 11 Dec 2026 07:29:26 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f47d9a1d23sm21109695ad.43.2026.12.11.07.29.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 07:29:25 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Li Sheng <wirsbf@gmail.com>
-Subject: [PATCH] accel/habanalabs: reject oversized VMA in hl_hw_block_mmap()
-Date: Fri, 11 Dec 2026 23:29:21 +0800
-Message-ID: <20261211152921.3704854-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id F1098113473;
+	Fri, 11 Dec 2026 15:30:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E34EB113473
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:30:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id D5BBA62F67;
+ Fri, 11 Dec 2026 15:30:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7211F01562;
+ Fri, 11 Dec 2026 15:30:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797003026;
+ bh=xJWRLSEByigqbwDnp/Y9LKeBZ0zWtUmfsQEgs0Y4JdI=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=WyNgLxW6xJe8RaRtLhFgLP1vpTcNTWV1Bb5BV7ZOqiQfsu0YQ74WnwMGg/YTvo4rz
+ J+pk0kZA1EYrlxQ8oDWJh6SIfK10LBugCCi+RkrVT6Wj06WYz8ijBL7aguJaLx5W7d
+ P/bIN2qMTmU+pas+7HEde46xVR26QUbj5qbkG3Okczu8cZwobQrj2FhCfCgUO0mdAb
+ RZIrWMYzJY1UpXfq41KnFnaFj3yxqqyxghMRcrPRYyLiXXUPWMpddwFzv86EzyK0UE
+ mwZiJZSVmcEEfXQxZcjHztC5yT3aiTZ+EAi6tuBABplqPxvqQ7lA00J8tXiaNvKVSh
+ uUX/kiBuc/ttw==
+Date: Fri, 11 Dec 2026 16:30:23 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
+ michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
+ Leonhard Hesse <leonhard.hesse@bshg.com>,
+ =?utf-8?B?TcOgeGlt?= Pedraza Padilla <maximpedraza@gmail.com>, 
+ David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>,
+ Frank Li <Frank.Li@nxp.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Marek Vasut <marex@denx.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
+Message-ID: <axwWzDCCK_OHmxZl@houat>
+References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
+ <20261202103901.577431-5-dario.binacchi@amarulasolutions.com>
+ <axlyHTzqvNwrLoRA@houat>
+ <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha384;
+ protocol="application/pgp-signature"; boundary="zkn4birumtkqahjo"
+Content-Disposition: inline
+In-Reply-To: <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,69 +67,63 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hl_hw_block_mmap() truncates both vma->vm_pgoff (up to 33 bits after
-HL_MMAP_OFFSET_VALUE_GET()) and (vma->vm_end - vma->vm_start) when
-assigning them to u32 block_id and block_size. On 64-bit kernels, a
-MAP_SHARED mmap() request of size (1ULL << 32) + hw_block_size passes
-the exact-size check in gaudi2_block_mmap(), which passes the truncated
-u32 block_size to remap_pfn_range() (mapping PTEs only for the first
-block_size bytes) while establishing an oversized VMA spanning
-(1ULL << 32) + hw_block_size with vma->vm_private_data = lnode and
-lnode->mapped_size = block_size.
 
-A subsequent partial munmap() calls hw_block_vm_close(), where
-lnode->mapped_size - (vma->vm_end - vma->vm_start) becomes <= 0,
-freeing lnode and dropping a context reference via hl_ctx_put() while
-the remaining split VMA still retains vma->vm_private_data pointing to
-the freed lnode, leading to a slab use-after-free, double list_del(),
-and ctx reference underflow when closed.
+--zkn4birumtkqahjo
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
+MIME-Version: 1.0
 
-Reject vma->vm_pgoff > U32_MAX and (vma->vm_end - vma->vm_start) > U32_MAX
-with -EINVAL before modifying vma->vm_pgoff or truncating to u32.
+On Fri, Dec 11, 2026 at 03:43:49PM +0100, Dario Binacchi wrote:
+> Hi Maxime,
+>=20
+> On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Maxime Ripard <mripard@kernel.org>=
+ wrote:
+> >
+> > Hi,
+> >
+> > On Wed, Dec 02, 2026 at 11:38:52AM +0100, Dario Binacchi wrote:
+> > > +     /* The clock rate is rounded and may not match the one of the m=
+ode */
+> > > +     if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mx=
+sfb->clk,
+> > > +                                                      mode->htotal,
+> > > +                                                      mode->vtotal,
+> > > +                                                      &pixel_clock))
+> > > +             return -EINVAL;
+> > > +
+> > > +     mode->clock =3D DIV_ROUND_CLOSEST(pixel_clock, 1000);
+> > > +
+> >
+> > Why do you need to round things down here? the helper above should make
+> > that unnecessary?
+>=20
+> You are right, a plain division is enough. Dropped in v3.
 
-Fixes: d00697fbe13c ("habanalabs: add new mem ioctl op for mapping hw blocks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
- drivers/accel/habanalabs/common/memory.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+That's not what I meant, I was wondering why you were rounding down the
+clock returned by the helper, but I just realized that it's because
+mode->clock is in khz, when the helper returns a frequency in hertz.
 
-diff --git a/drivers/accel/habanalabs/common/memory.c b/drivers/accel/habanalabs/common/memory.c
-index 361cff577..e6b77f454 100644
---- a/drivers/accel/habanalabs/common/memory.c
-+++ b/drivers/accel/habanalabs/common/memory.c
-@@ -1462,9 +1462,14 @@ int hl_hw_block_mmap(struct hl_fpriv *hpriv, struct vm_area_struct *vma)
- 	struct hl_vm_hw_block_list_node *lnode;
- 	struct hl_device *hdev = hpriv->hdev;
- 	struct hl_ctx *ctx = hpriv->ctx;
-+	unsigned long vma_size;
- 	u32 block_id, block_size;
- 	int rc;
- 
-+	vma_size = vma->vm_end - vma->vm_start;
-+	if (vma->vm_pgoff > U32_MAX || vma_size > U32_MAX)
-+		return -EINVAL;
-+
- 	/* We use the page offset to hold the block id and thus we need to clear
- 	 * it before doing the mmap itself
- 	 */
-@@ -1472,7 +1477,7 @@ int hl_hw_block_mmap(struct hl_fpriv *hpriv, struct vm_area_struct *vma)
- 	vma->vm_pgoff = 0;
- 
- 	/* Driver only allows mapping of a complete HW block */
--	block_size = vma->vm_end - vma->vm_start;
-+	block_size = vma_size;
- 
- 	if (!access_ok((void __user *) (uintptr_t) vma->vm_start, block_size)) {
- 		dev_err(hdev->dev,
--- 
-2.56.1
+Maxime
 
+--zkn4birumtkqahjo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxwXCgAKCRAnX84Zoj2+
+dveXAYCcmJX1dwTPqgo6te7FL9oeTa07Gyu4tPh2AORCrekwWKVhn3hexnq3uOyg
+jkdVEU8BgKm5PGYM4GSoXUrPXAu5QGgMJc9UKmL4OzPvPgFB/TzjYYsyiaoQPi9V
+8QXHpRuRmA==
+=1gol
+-----END PGP SIGNATURE-----
+
+--zkn4birumtkqahjo--
