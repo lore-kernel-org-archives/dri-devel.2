@@ -2,138 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA87B606A33A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADC1606A334
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hmcRmlcR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZpJeHd95
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=R5YATxuz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F17210E2DC;
-	Fri, 11 Dec 2026 09:53:19 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 929FD10E2DC
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:53:07 +0000 (UTC)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BB8pCoT2380312
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:53:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- TMeipt9GuFOSqwvAJnDsjJTZPqObS87Hb9OKK6XoTps=; b=hmcRmlcRMukPYS8J
- m1Up2z3mYCp0i/7sSCDwUA49LXUykHdlOmO8QCbEWYqRU2XMbAsPbLN9cF71T0aP
- Bjz2cCfIw/mEWMIji6M16OJFqSDfJKbYz56slKExfttpXalv7cH8wflJH6zOKc82
- ldhtLM9XHG1U9I/XgHGBUDMw/Jj42AC6FAor3O60rBAlCY5qw/DuafDgI9nVW8OW
- rlyBBG/i3+JjFRabqaBouOF0vUbk3iDXH40Vvr30xRrvo4CjKjrFF7FewPfgFuoJ
- oMc3hRGoc/vH5HxIV7Uw0frW7qXn5LTSpjdFke+JsQf5+ApxjipMEeKexPH4jj/P
- 24/F9w==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fb9uq7-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:53:06 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55e7c8ba388so2289951cf.0
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 01:53:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796982786; x=1797587586;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=TMeipt9GuFOSqwvAJnDsjJTZPqObS87Hb9OKK6XoTps=;
- b=ZpJeHd95wbmiSryFugUYtVC0NvDdbxE/W1giEXs53fLH5gUX7wK8d7OhHocGF+OaLP
- mpXXaFgQHou6eHu2rdIBCQpj4/IzlkdgM1wM1Akq+dzoQRfaHlIOboCVbHid89Pc3c4Z
- H0wAaoZhSyVJMPasaVVQDSRskPSFRCvZFHjo/3mNPayU4l2JI1BVoVjbD2qr2YATtfo3
- yFi0+qiuTdW+8PuXJCvLfOFeXT/AxT+SZuUcRO6X0eOzcOeiUPpXRFTNnQcHrK+ReP0N
- faKqY5DDYxcDLh9OvmBMav0cY3AxlfVeJE4yxo7meZCuOK2gyTqDfQ6Jyf0e/pnZoSzu
- n4Xg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796982786; x=1797587586;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=TMeipt9GuFOSqwvAJnDsjJTZPqObS87Hb9OKK6XoTps=;
- b=aROiXiGWAS0/TmYFn305NcECpI0GcEZnuFmWwGnD6tn8rVNE85wjjQKBu02wZErUyA
- 4+sXQTu22m4OsZ4BhtAK0o44x1KE3WVJ7pCZSAOZsveK2zN7/l00BSk5o16mD06h1hfm
- B7DGbVV4ah1lxRfdQZTIe/NOPlPebjvmCaghnJC6VrFP/9aXaJi6EmrtoTtAkKedwnN6
- RSY5mSET4swfsxp86Ivr2Y2Vi3gnLmbqt/uv1BA3l6HaFi0ULFRxXfR7FrdSYAbyjHBh
- Rk7rPPOqMkRD3yLqLaKdFndjNddR6QEsXgeYNxRSEvZ7VA1OMT5N73hyl23nMnG33HQ8
- nRsQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEDAopZgUF1YCp36xscxily8qbl0UlCVzOLyzVoxp1tyakhYNAyCoOeBzDPH8BscmJqKgK4CLPyi7I=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+Cl2pFJkHrJhGb22xJaAYES9+eLUIefSvOkuo0tBjaxc/TANHu
- QjX5y22jV5vDcWepRKF9ibKDAxNmwsgwwsYqTbJKtDLvfTYJT2GpF6aFhaochjNXDK3tEeZc0dm
- qxhTgxaJ8ZoPuES5R3HhMijblVNSPZjUkBKVDRx4CAKxE5TtdFgMbEO3iGV/e44LJ6mW9LBc=
-X-Gm-Gg: AZFdTZeG5zXX5/FUGlhcSp8VODiFxYc/kwAZIyFlF+6CRjQaRteJPvGjL/ZdooEPUaP
- WYXNEqB4bm5U1gITXH3pB7hnsErT4XLV1pTwb5s3RhtrTGN4gNM0KQcJx91quXAhkxuI+BtNjt3
- LqxO40r0ZID0AJ+JAP+M1Int8/VPp7eToi65ODM4YN2rIXPUcjfZY2M+PtJXvU1Nkrcwml0x39o
- 0DwE0n0c7sMbTQaJY5UqswfUJir8YZtqT3AsfmdNfstMaDma8wH+zy7jAHvtlMxzGUXFHlY7EZU
- ZOQRJhSZuAIEWwOFwFK4L3dzSWiAY7Pp3ffCZu5WMc2Dc7tn+X0UjfGqtpUBlea6qNMtgrEdtiz
- 9BVUzXPkGtro8yvF9Xt65OKXxAtmPTKbq2NnLS4vIb8bSe0+QX99MGoT6zRa/1fQRea/FcAk=
-X-Received: by 2002:a05:622b:105:20b0:55c:2657:9cb8 with SMTP id
- d75a77b69052e-55e9fd250a5mr6275151cf.5.1796982785987; 
- Fri, 11 Dec 2026 01:53:05 -0800 (PST)
-X-Received: by 2002:a05:622b:105:20b0:55c:2657:9cb8 with SMTP id
- d75a77b69052e-55e9fd250a5mr6274981cf.5.1796982785553; 
- Fri, 11 Dec 2026 01:53:05 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c55d0972fa5sm62700766b.33.2026.12.11.01.53.02
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 01:53:04 -0800 (PST)
-Message-ID: <2b8e0d46-031e-48ef-a9d3-0be13ba0385e@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 10:53:02 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4B76710E381;
+	Fri, 11 Dec 2026 09:55:06 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 516DF10E43B
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796982898;
+ bh=8TFhOZuU2jsJcrm0jVjOVw+ATUq+tbotjEEsgDREWV4=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=R5YATxuzpw6BJtdvNLYAxZlnC5eIc3nalsw11IRFAsMqzyevlup/iUrqlnahyPuSj
+ G2y/K7koiilgFxgbY0cs3AXrdCeEBmniyS0J6b46huAjoH4FH9TK6zXgolXcPkVp3Y
+ jvAk1MIZLAlou5vM7zp67vCxynB0NUtMGlDC3Cl4A9U2mbwnOhGzt+vm8F8f8Pwz9D
+ jRJN8GytASq9smNX15VuzMltm8eZ3gQtsrHl8OhcM/jNFshiEEETFYEmt/9Nas1tdS
+ LEKPCFY1FhOZAo1KePoUnHvOdrCIJsOvXL97ei/3oBlpeqXlhw00bR6cC2CRRGcJiJ
+ 2A3TcaDLJNhlg==
+Received: from fedora-25.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 646BA17E0620;
+ Fri, 11 Dec 2026 10:54:58 +0100 (CET)
+Date: Fri, 11 Dec 2026 10:54:48 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Guangliu Ding <guangliu.ding@nxp.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [EXT] Re: [PATCH] drm/panthor: Serialize VM operations with MMU
+ suspend
+Message-ID: <20261211105448.4af81356@fedora-25.home>
+In-Reply-To: <PAXPR04MB8350178CA666B1F60BC73B24F3532@PAXPR04MB8350.eurprd04.prod.outlook.com>
+References: <20261210-master-v1-1-64ce344db99b@nxp.com>
+ <20261210113316.74cb43b0@fedora-25.home>
+ <PAXPR04MB8350178CA666B1F60BC73B24F3532@PAXPR04MB8350.eurprd04.prod.outlook.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 09/10] arm64: dts: qcom: sm8250-lg-timelm: enable USB
- Type-C
-To: Abdur Rofik <rofikcoga@gmail.com>, linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Ivon Argel <ivonargel13@gmail.com>
-References: <20261118120714.31505-1-rofikcoga@gmail.com>
- <20261118120714.31505-10-rofikcoga@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261118120714.31505-10-rofikcoga@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzOSBTYWx0ZWRfX5rqlpk4x1LTb
- iWjKvS7qxeQYKB+UPdiQZ7fCNnB3epCyVU+uRtOh7SsPWF8oaaUmus6CXUEUqerwX8zuIBQDwiP
- +CSu7EZXeaRU4d0/Fah4Ar8FmOFLuPk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzOSBTYWx0ZWRfXw7dsYmgIcM1R
- p1tFl476Tp7JRjKJaTmO0ukFwwy/TSWbTkR2WCYeGyYym9p9YXQhVg2vF0oiq7iYe2wyd9D5wBZ
- BXgd1L7o+2bom2Zicin1vE7lQwItsEv3KL8bcvT1uuy6mxvNNsCSeCe2OLqNWHLtXg6zlgpVmTw
- cbOFNUU/12sq6Utr63GJ5PrZO7NReZGYXvV1mAKSrrufNxDcLIoxwsnVCPsaWvpgaYK41XBOs+g
- UDPO7O45pzNf7+TKsFhgNGJVGz5pRcNvtAXixykNvB8P7vt9Iec1Ip/B28Jttdnc019uj5q7las
- HHsKzzOsJDq6Cx5jt4C31DKpIdVY/7pvRy/2OiH86HXO8qNNGTdvVVKIIMW8fxQMGXLyBDREIV2
- TJP6M4mMEotaqKY/KZjHBQUVwi6NTjSEQLRye3L55M2MZbqB2FwkM9MHGRDFxVgzEjIHoHTz0E2
- eGMrKJYrKv/8MmPFR8A==
-X-Proofpoint-ORIG-GUID: l0sGq3RExgwdhDNAIHlCnlvuOk2pU5BU
-X-Proofpoint-GUID: l0sGq3RExgwdhDNAIHlCnlvuOk2pU5BU
-X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1bc802 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=pGLkceISAAAA:8 a=q4xH9G2NSYfFoaas9PUA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
- malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110039
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,51 +63,96 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/18/26 1:07 PM, Abdur Rofik wrote:
-> Enable the PM8150B Type-C controller in sink mode with PDO_VAR up to
-> 9V/3A, and connect the OF graph endpoints for USB DWC3 and SuperSpeed
-> QMP PHY orientation switching.
-> 
-> Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
-> ---
->  arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts | 48 +++++++++++++++++++
->  1 file changed, 48 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-> index be5b894b677bb..12ca5ea921fff 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-> @@ -10,6 +10,7 @@
->  #include <dt-bindings/input/input.h>
->  #include <dt-bindings/phy/phy.h>
->  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-> +#include <dt-bindings/usb/pd.h>
->  #include "sm8250.dtsi"
->  #include "pm8150.dtsi"
->  #include "pm8150b.dtsi"
-> @@ -556,6 +557,45 @@ volume_down_state: volume-down-state {
->  	};
->  };
->  
-> +&pm8150b_typec {
-> +	status = "okay";
-> +
-> +	vdd-pdphy-supply = <&vreg_l2a_3p1>;
-> +
-> +	connector {
-> +		compatible = "usb-c-connector";
-> +
-> +		power-role = "sink";
-> +		data-role = "device";
+On Fri, 11 Dec 2026 03:08:18 +0000
+Guangliu Ding <guangliu.ding@nxp.com> wrote:
 
-I'dve expected "dual" for both power and data roles
+> Hi Boris
+> 
+> Attach related log when running vulkan cts on i.MX937-frdm, G310 V2 GPU.
+> The CTS log shows a cache flush timeout first, followed by a WARN in __arm_lpae_map() during synchronous VM_BIND
+> and an AS disable failure on the runtime suspend worker.
+> 
+> [243385.858886] panthor 4d900000.gpu: [drm] *ERROR* Flush caches timeout
 
-Konrad
+I guess the first thing would be to figure out why this flush request
+fails when a page table update is in progress. AFAICT, the as.slots_lock
+guarantees that the VM eviction (as_disable()) and PT range flush
+(vm_unlock_range()) won't happen concurrently. The rest of the PT
+update logic is mostly about modify the PT from the CPU, so, unless I'm
+missing something, there's no reason for it to cause a HW hang.
+
+> [243385.866239] ------------[ cut here ]------------
+> [243385.870960] WARNING: CPU: 3 PID: 6580 at /usr/src/kernel/drivers/iommu/io-pgtable-arm.c:370 __arm_lpae_map+0x4d0/0x520
+
+This tells us that the map request was done on an already mapped region,
+which would point to some sort of corruption (drm_gpuvm internal tree
+not matching the state of the page table?).
+
+> [243385.881746] Modules linked in: overlay wave5 mxc_jpeg_encdec wave5_ctrl coda v4l2_jpeg at24 snd_soc_fsl_sai snd_soc_fsl_asrc snd_soc_fsl_micfil imx_pcm_dma snd_soc_fsl_utils flexcan can_dev snd_soc_audio_graph_card2 polyval_ce rpmsg_ctrl snd_soc_imx_card snd_soc_fsl_mqs rpmsg_char snd_soc_dmic panthor moal(O) gpu_sched drm_gpuvm drm_exec mlan(O) fuse
+> [243385.912882] CPU: 3 UID: 0 PID: 6580 Comm: deqp-vk Tainted: G           O        6.18.54-2.2.0-g7ad456843c63 #1 PREEMPT
+> [243385.923738] Tainted: [O]=OOT_MODULE
+> [243385.927306] Hardware name: NXP i.MX937 FRDM board (DT)
+> [243385.932516] pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+> [243385.939552] pc : __arm_lpae_map+0x4d0/0x520
+> [243385.943816] lr : __arm_lpae_map+0x11c/0x520
+> [243385.948080] sp : ffff80008ba93650
+> [243385.951468] x29: ffff80008ba93660 x28: 0000000000002000 x27: 0000000000002000
+> [243385.958679] x26: 00000000fffcc000 x25: 0060000000000f44 x24: 0000000000001000
+> [243385.965577] panthor 4d900000.gpu: [drm] Failed to cleanly suspend MCU
+> [243385.965889] x23: 00000000fffcc000 x22: 0000000000000003 x21: 000000018952a000
+> [243385.972602] ------------[ cut here ]------------
+> [243385.979609] x20: 0000000000000000 x19: ffff0000e46b6c00 x18: 0000000000000000
+> [243385.979618] x17: 0000000000000000 x16: 0000000000000000 x15: ffff80008ba93950
+> [243385.979627] x14: ffff0000e46b6c00 x13: 0000000000000cc0 x12: 0000000000010000
+> [243385.979636] x11: 0000000000000001 x10: 0000000000000001
+> [243385.984345] panthor 4d900000.gpu: [drm] drm_WARN_ON(panthor_mmu_as_disable(ptdev, i))
+> [243385.991534]  x9 : ffff0000ec1b0e60
+> [243385.991540] x8 : 0000000000000001 x7 : 0000000000000002 x6 : 0000000000000000
+> [243385.991548] x5 : 0000000000000034 x4 : 0000000000000002 x3 : 0000000000000009
+> 
+> [243385.998822] WARNING: CPU: 0 PID: 37954 at /usr/src/kernel/drivers/gpu/drm/panthor/panthor_mmu.c:1782 panthor_mmu_suspend+0xa4/0x120 [panthor]
+> [243386.005955] x2 : 00000000000fffcc
+> [243386.200003] ---[ end trace 0000000000000000 ]---
+> [243386.203218]  drm_gpuvm drm_exec mlan(O) fuse
+> [243386.227223] CPU: 0 UID: 0 PID: 37954 Comm: kworker/0:0 Tainted: G        W  O        6.18.54-2.2.0-g7ad456843c63 #1 PREEMPT
+> [243386.238512] Tainted: [W]=WARN, [O]=OOT_MODULE
+> [243386.242947] Hardware name: NXP i.MX937 FRDM board (DT)
+> [243386.248158] Workqueue: pm pm_runtime_work
+> [243386.252255] pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+> [243386.259292] pc : panthor_mmu_suspend+0xa4/0x120 [panthor]
+> [243386.264787] lr : panthor_mmu_suspend+0xa4/0x120 [panthor]
+> [243386.270272] sp : ffff80008c213bf0
+> [243386.273661] x29: ffff80008c213bf0 x28: 0000000000000000 x27: 0000000000000000
+> [243386.280880] x26: ffff0001ff033328 x25: 0000000000000008 x24: 00000000000f4240
+> [243386.288100] x23: ffffab14b430a230 x22: ffffab14b4309db8 x21: ffff000085805800
+> [243386.295310] x20: ffff00008404b800 x19: 0000000000000000 x18: 000000000000000a
+> [243386.302521] x17: 3539333961623830 x16: 3030386666666620 x15: 3a35317820303030
+> [243386.309731] x14: 3030303030303030 x13: 205d383136393739 x12: 2e3538333334325b
+> [243386.316942] x11: 203a353178203030 x10: 3030303030303030 x9 : 3030303030203a36
+> [243386.324153] x8 : 0000000000000001 x7 : 205d383136393739 x6 : 0000000000000000
+> [243386.331363] x5 : ffff0001ff029408 x4 : 0000000000000001 x3 : 0000000000000000
+> [243386.338574] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0000853e11c0
+> [243386.345785] Call trace:
+> [243386.348308]  panthor_mmu_suspend+0xa4/0x120 [panthor] (P)
+> [243386.353802]  panthor_device_suspend+0x11c/0x154 [panthor]
+> [243386.359288]  pm_generic_runtime_suspend+0x2c/0x44
+> [243386.364071]  __rpm_callback+0x48/0x210
+> [243386.367905]  rpm_callback+0x74/0x80
+> [243386.371473]  rpm_suspend+0x10c/0x56c
+> [243386.375130]  pm_runtime_work+0xc4/0xc8
+> [243386.378961]  process_one_work+0x150/0x298
+> [243386.383051]  worker_thread+0x180/0x2f4
+> [243386.386882]  kthread+0x12c/0x204
+> [243386.390193]  ret_from_fork+0x10/0x20
+> [243386.393851] ---[ end trace 0000000000000000 ]---
+
+Just to be clear, I'm not saying the extra lock is not the right fix,
+but I'd like to better understand what's happening before taking a
+decision, and those backtraces alone don't help much.
