@@ -2,69 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48380606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702B1606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:25:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=iM15rIPS
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hSEr3Eix
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AFEDD10E97F;
-	Fri, 11 Dec 2026 12:23:40 +0000 (UTC)
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EAB1110E969;
- Fri, 11 Dec 2026 12:23:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
- s=iohv2404; t=1796991756;
- bh=KOzPV0X18PLIh7OLktvQwehDv21aX3HihnS9wY/ljGc=;
- h=From:To:Subject:Date:Message-ID:MIME-Version;
- b=iM15rIPS9bRj1GbFJCcf54iCz0PRjGnY3FIb5yCdiuQ0aEDOyRXZCLlYmHiOM+PAo
- wvMC83dGJB7efAtxzUoFxUGycvLj78lb277UkarXKmbiLlR+egTAYWuUVK111ZwYF1
- 0IDJ4FXtX4A13AyA0Sbk8HRTg4raNq4XtF5gewCU=
-X-QQ-mid: zesmtpsz4t1796991740t1d19bce1
-X-QQ-Originating-IP: jrE0NYnnU6g/F/NWFih2s1BFsFBWj7bK3/kDog4+gvU=
-Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
- by bizesmtp.qq.com (ESMTP) with 
- id ; Fri, 11 Dec 2026 20:22:17 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 6595846395876144666
-EX-QQ-RecipientCnt: 14
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C820810E3A7;
+	Fri, 11 Dec 2026 12:25:41 +0000 (UTC)
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
+ [45.254.49.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F8B110E3A7
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 12:25:34 +0000 (UTC)
+Received: from AAStation.lan (unknown [58.206.232.49])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 709bc1fa5;
+ Fri, 11 Dec 2026 20:25:30 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Melissa Wen <mwen@igalia.com>,
+ =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+ dri-devel@lists.freedesktop.org
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Mary Guillemard <mary@mary.zone>,
- Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
- James Jones <jajones@nvidia.com>, nouveau@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Peiyang He <peiyang_he@smail.nju.edu.cn>
-Subject: [RFC PATCH] drm/nouveau/uvmm: use valid_domains in select_page_shift
-Date: Fri, 11 Dec 2026 20:22:01 +0800
-Message-ID: <A12FB3660A114EBE+20261211122201.2892447-1-peiyang_he@smail.nju.edu.cn>
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v2] drm/v3d: initialize the core count before the IRQs are
+ armed
+Date: Fri, 11 Dec 2026 20:25:26 +0800
+Message-ID: <20261211122527.1170941-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-263053@kernel.org>
+References: <sashiko-outbox-263053@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: Nt+z/y60tPnUa/B32q54FCezia4XHSLHRJeyY0l4Hb9hUtIqy2+zBjjs
- ahHbeJxxvd+SjGNtHOwKsbdCKLX7Bj7CmD//LbmgJEECk99KMooak3VF8xEErHrmG2cylt6
- mFs50FGwbVKRMf3nBfrGYO7xz5HastzvVVl9xmmlM5u0FWmj5FB+SXsvPQqUOGz96IpvMge
- ELjq9JgIwnFFiE0yQ6fSaAr+2SLAJXt5uZN08wc2PB429oc+4yGVjLpG3YwipfQVQa8BOBV
- 2IcqbjUvFlEGEBYHqSk23/rNeoRPvC8N+IOdMHBNlgV7eLAj/xD5fOG+P1MWCsa98vMBvIo
- aVOoG/Cm6NlJEO+o3ko1SF7WQSxzwmMkaex3XHM6HacThCWbVdnJEaZ6dSw22dauAGH1swZ
- PhiefGKAe6g2lleco1KApuEV6UHxFs0BOE6RCt6mCWXAlMxAddQgdfD2k82rR4hKOh3cyg8
- 76ULmimswvF74UjcEcIScjGMvutCHXseCgydIKPaINTEK8avQYVx1KPwuMFnvC3t4Waqg9b
- stlwFJ5nOADBymz192lHc6fsrQk7wlXYqgC0zV4TRvZ9KkgmnPUrV99WlLURyHRrnAxk142
- nyejHpLAWmnYIv2vAr6M1XTS1TPsZkQmGC7q0ozu+DoJ7MWogrVhbZ0Dd7vfal2olHFAtzi
- Ep9IsK8Gr0OjBFSlPoLm9+pDZqWisc4wfQP7SbPT1+c2eoB2bdQZOnL/kuVt4EZqeq4sGch
- 6W4O9Vm4hsbAtYC/TtN1kaPtJagfmPt4O5JGipacj9DrNQZq058gjrHF2l4JSAMb+Lufeqp
- 3plWX20fWQthNftkh+qA/9+vmcOyHRR3DK5f+gZPCC2CvmrcbhH3gKe960dmf9/34GjNiBn
- JmnXlEOJ9zV27TAWDLvV63HpmYCX/IhWpkYMAJJEwOb71qrQ9GmGEFKikvGREwx43yfVMLx
- m07fhYr3EqatIjxUDxZGUYYyJhmb5/ltSw95+Nuxnn4yxKx+cfzgScRN4IkDjjl/muKfJpl
- ryIUVLCI3EX4At/x2Bi3PlyL8Uze0yGKhFtKaMRJzPZs+PR8WkSIvMDBXgacY=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
+X-HM-Tid: 0aa26510d08a03a1kunm63f64abadbd70
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUNJVkgdSUtIHkxDTEtIGFYeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+ VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+ b=hSEr3EixQuIXNn0hZUSmL6/9OhL5PM2WL53vKWXaB4LKgFMvhUyWtLT8lXxTomvfoHMkC4X2RFhDkQsouFt5Qd9TzQlQZ1BV4F1szNUgEMJerdUQ7GiW2aEpAav6uu2vCj9ZBwVo+ul2HOSbtS85/Uhh3PlyjQRFSiSnDX+bPJM=;
+ s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
+ bh=ImZcpng6QEzZXERXrggQOrpZjNUqUweBLuxIfkjWtcs=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,84 +65,97 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-select_page_shift() runs during VM_BIND prepare/unwind before
-bind_lock_validate() locks the BO's dma_resv or validates its placement.
-When the mapping alignment does not fit nvbo->page, it casts
-nvbo->bo.resource via nouveau_mem() and reads mem->mem.type. This
-exposes two UAF paths (see the Link tag for logs):
+v3d_platform_drm_probe() registers the interrupt handlers before the
+device is powered, so a shared interrupt delivered while the GPU is
+still off runs the handler on unpowered hardware.  Moving the request
+after pm_runtime_resume_and_get() is not enough: the first
+v3d_irq_enable(), executed from v3d_power_resume(), runs with
+v3d->cores still zero because the field is only assigned from
+V3D_HUB_IDENT1 later in the probe.  Core interrupts are therefore
+neither cleared nor enabled, and a latched core interrupt can reach
+v3d_irq() and dereference queue->active_job once the handler is
+registered.  Under CONFIG_PM=n the error paths also leave the
+manually resumed GPU powered while the MMU page tables are freed.
 
-1. Type confusion on TTM_PL_SYSTEM resources: a BO currently in
-   TTM_PL_SYSTEM (e.g. created without VRAM/GART domains or evicted to
-   system memory) is backed by a plain struct ttm_resource rather than
-   struct nouveau_mem. Reading mem->mem.type reads past the end of the
-   ttm_resource allocation and can hit an adjacent freed slab object.
-   This path shares the same root cause as CVE-2026-98517. But that fix
-   covers only the asynchronous op_map() path, not this earlier
-   prepare/unwind path.
+The crash seen when the interrupt arrives during the window:
 
-2. Race with concurrent migration: since dma_resv is not held here, a
-   concurrent nouveau_bo_move() can replace and free the struct
-   nouveau_mem behind bo.resource while select_page_shift() reads it.
+ BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
+ Read of size 8 at addr 0000000000000128 by task insmod/79
+ Call Trace:
+  <IRQ>
+  v3d_irq+0x22e/0x670 [v3d]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
 
-Using bo.resource here may be semantically wrong. uvma->page_shift is
-chosen once during prepare to pre-allocate page tables via
-nouveau_uvmm_vmm_get() and persists across later migrations. bo.resource
-only reflects the BO's transient current placement (which may not be a
-nouveau_mem and may change before dma_resv is held), not the domains the
-BO may reside in over its lifetime. For a BO allowed in both VRAM and
-GART, inspecting only the current resource can pick a page shift
-incompatible with the other domain after migration, and can even differ
-between prepare and unwind if the BO moves in between.
+Read the identification registers before arming the IRQs, run
+v3d_irq_enable() again with the real core count, and suspend the GPU
+on the error path when runtime PM is disabled.
 
-Checking nvbo->valid_domains instead may be better. It is set once
-at BO creation (in nouveau_gem_new() or
-nouveau_gem_prime_import_sg_table()) to the *immutable* bitmask of
-permitted GPU-mappable domains (VRAM and/or GART). This matches how
-nouveau_bo_alloc() selects nvbo->page up front, ensuring the downgraded
-page shift remains compatible with all allowed domains across migrations
-and deterministic between prepare and unwind.
-
-Replacing bo.resource with nvbo->valid_domains fixes both UAF paths at
-once. select_page_shift() no longer touches bo.resource or
-nouveau_mem(), and only reads an immutable field inside struct
-nouveau_bo (pinned by the op's GEM reference). Thus a TTM_PL_SYSTEM BO
-cannot cause a ttm_resource-to-nouveau_mem OOB read (while
-bind_lock_validate() still rejects non-VRAM/GART BOs with -EINVAL), and
-concurrent nouveau_bo_move() can no longer cause a UAF in
-select_page_shift().
-
-Fixes: c488a94e7e14 ("drm/nouveau/uvmm: Allow larger pages")
-Link: https://lore.kernel.org/all/B4383D47831D6091+9872b3fc-abcd-427f-a6b4-665fcc52bef6@smail.nju.edu.cn/
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+Fixes: ffd7371ed417 ("drm/v3d: Allocate all resources before enabling the clock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+ drivers/gpu/drm/v3d/v3d_drv.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
- drivers/gpu/drm/nouveau/nouveau_uvmm.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+V1 -> V2: Read V3D_HUB_IDENT1 and set v3d->cores before the IRQs are
+    armed, run v3d_irq_enable() again so the core interrupts are cleared
+    and enabled with the real core count, suspend the GPU on the error
+    path when CONFIG_PM is disabled, and point Fixes: at the commit
+    that moved v3d_irq_init() in front of the power-up.  Suggested by
+    the sashiko review of v1.
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-index 2026fe6b48c6..9b1138c9d130 100644
---- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-@@ -480,7 +480,6 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
- 	if (op_map_aligned_to_page_shift(op, nvbo->page))
- 		return nvbo->page;
+Link: https://lore.kernel.org/r/20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn
+
+The v2 module was built out of tree against 7.4.0-rc6
+(292ac9b693fa) with the DRM scheduler module from that tree and a
+tree-out drm_exec module; the only modpost warnings are the four
+drm_exec symbols resolved by that module, and a W=1 build is otherwise
+clean.  The same forged v3d platform device was re-used: core0 INT_STS
+is pre-seeded with V3D_INT_FLDONE, v3d_irq_enable() clears the modeled
+status, and one interrupt is injected after v3d_irq_init() returns
+(window held for 1 s).  With this patch the injection reads
+intsts=00000000, the handler returns IRQ_NONE, the driver reports
+"Initialized v3d 1.0.0", and the guest powers off cleanly with no
+warning.  Reproducer available on request.
+
+diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
+index 8d914dbc3315..728414ad5f23 100644
+--- a/drivers/gpu/drm/v3d/v3d_drv.c
++++ b/drivers/gpu/drm/v3d/v3d_drv.c
+@@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(v3d->clk))
+ 		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
  
--	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
- 	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
- 	int i;
+-	ret = v3d_irq_init(v3d);
+-	if (ret)
+-		return ret;
+-
+ 	v3d_perfmon_init(v3d);
  
-@@ -491,9 +490,10 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
- 			continue;
+ 	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
+@@ -436,6 +432,12 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	ident3 = V3D_READ(V3D_HUB_IDENT3);
+ 	v3d->rev = V3D_GET_FIELD(ident3, V3D_HUB_IDENT3_IPREV);
  
- 		/* Skip incompatible domains. */
--		if ((mem->mem.type & NVIF_MEM_VRAM) && !vmm->page[i].vram)
-+		if ((nvbo->valid_domains & NOUVEAU_GEM_DOMAIN_VRAM) &&
-+		    !vmm->page[i].vram)
- 			continue;
--		if ((mem->mem.type & NVIF_MEM_HOST) &&
-+		if ((nvbo->valid_domains & NOUVEAU_GEM_DOMAIN_GART) &&
- 		    (!vmm->page[i].host || vmm->page[i].shift > PAGE_SHIFT))
- 			continue;
++	v3d_irq_enable(v3d);
++
++	ret = v3d_irq_init(v3d);
++	if (ret)
++		goto runtime_pm_put;
++
+ 	pm_runtime_set_autosuspend_delay(dev, 50);
+ 	pm_runtime_use_autosuspend(dev);
  
+@@ -456,6 +458,8 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	drm_dev_unregister(drm);
+ runtime_pm_put:
+ 	pm_runtime_put_sync_suspend(dev);
++	if (!IS_ENABLED(CONFIG_PM))
++		v3d_power_suspend(dev);
+ gem_destroy:
+ 	v3d_gem_destroy(drm);
+ dma_free:
 -- 
 2.43.0
+
