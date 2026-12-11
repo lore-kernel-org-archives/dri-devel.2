@@ -2,90 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35404606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088F9606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sy2x5JtZ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lmI3YD5o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A18C511328A;
-	Fri, 11 Dec 2026 09:30:15 +0000 (UTC)
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
- [74.125.82.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 808B5113282
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:29:58 +0000 (UTC)
-Received: by mail-dy1-f175.google.com with SMTP id
- 5a478bee46e88-3874e580e2cso110966eec.3
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 01:29:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796981398; x=1797586198; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=g5uXmlqhEdBoXhtdrteVvsNo7xgtFQTtNJuiCl7eQVs=;
- b=Sy2x5JtZ2TKEJfZNCcqR/9NgpuC5HzZU6Su0yKOJYudnYbP5+dmXdKEYio9gOuvS3w
- 4LZ/I3d3+6cn/vPJc3aOE7W+5s36zGqCvjcCdOSx4m4hYF/CfQfWdtqbtzDeOupDJxEw
- qM/+USdhDGTR5ii0QaxDLY98TD5Rgf0DCHwwlPIb9QiE3Qynp2Lsp+EjC2G+s/dwVtF3
- jxJq3tlPgFM6wx3uz1svNAY5QX4eY6a3A0Cw2pEykDj48aat8FAmGeO7CriOSJ69ishG
- KGVi2Pr1KPyBMW/96IufZ/bHAXXAARglWSXsuwAqFN4WpFF4zBIG80xkNWqNL+d+ehj1
- LP/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796981398; x=1797586198;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=g5uXmlqhEdBoXhtdrteVvsNo7xgtFQTtNJuiCl7eQVs=;
- b=a/SR9JfhpiwXZvYZu9/vixE/g/FORkK/MkCsKBFI+b7FdXdDOeEyXRx1EiEg8LI6/b
- tAlwC1YltbCGCV1lizQNhoh4YSRXp1fAziAySIRN0v3AzdvEeudVuonMRDijSeGuo2gS
- vPKRX4szji+6PCauZUaYJn4ZCZy+W4rjb7rBlf1OzFrpZch1roDmUy9RrOvET3iuG6bP
- OffDDQrlIoSnznzcVDuOv3uwtyykAwv3J8brWFHVSVG++jD9kJqQJtmy7mZD3IotQ8lk
- eIF9JxerZD7HaIa6NGJLxn6R+AkM3ME7aLMvc+73aRwyIIAqUTNIpc71QH3CXOIP0VYt
- 1Ezg==
-X-Forwarded-Encrypted: i=1;
- AL+hErG5AWAHtZSLiA0uANYHrTcXq479co37FrQhzugfsAD1Ww70q3a0Y27ep/KG6Fdnkrm17ecXKTgtb6Y=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF2yzLg5j+giQiXGUmJon5xgjLNs3rnRVZrgHeSJt/ZYgDgUApf
- DL1nD6QOEzy5zrkQ4K0ZrhIWBbxaN0K3nV6bm2aIyQ9LdKNgA1BfgKyv
-X-Gm-Gg: AZFdTZfg5OWmCHG3H1uhaR1AJ8q4kUCQor3wTzLJfBXFkuOv3DERqyA0pngR5t1kqim
- 3J5zCUdi7317/YUpv8uD5i7fMicMGqWtLi7+otACS0Qzup9al5PjBOQfBqlHqCQYqDJXYViBCCG
- J+jGjKw5TY9orAjEGSDhY1gv9UPBUElSoJ2iNotI8btP/y+fiv7KAjWcvoZED84tIpUGmxCRA6N
- 3f3NjicmgUMWBoky+gk5av7M5m8DFMNqttfM8Cos4ImXzJcARtVa+6cCesboOLjBqL8gA1EyYrt
- ydFNiDezXSUSO/mJe+PQ0MIFQb/W+fVPBHJj1Xlf5AccZydUuJnABwFrce94Luqr2J39vy2jKe/
- IPC/r1zb0HQqiAiBJSCH9b9x396QZeDyZ8Ay8CRJ7wrfXjjiIwijrQkoxg4AQJ7hhU3bbqJdNyP
- H2amQJNxf9Bm5cTdu/0J5OsysZQ91DeHo8qZx5AcyoDhOS6RwzkkdMeH6E2xjMMmXeaQg56lCwQ
- UF7whpbdkDEdxF9pMkEj9kjHBmhv9Yl9LGawbFQ0ciAI99oPvKA0Pw80/jhtmqmMvkPJrrXfsef
- zFzZLjNKoeWxMo/WbIeq6rXtHcDvRm+R4edeiwpKZMLqguXIiui74/c94ffdmJlCsiIgj2gQ7wK
- dP34=
-X-Received: by 2002:a05:7301:78c:b0:384:cea9:a109 with SMTP id
- 5a478bee46e88-389ea3ee7b8mr733304eec.0.1796981397469; 
- Fri, 11 Dec 2026 01:29:57 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389e773cf81sm3862109eec.7.2026.12.11.01.29.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 01:29:57 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Anna Maniscalco <anna.maniscalco2000@gmail.com>,
- Julius Bairaktaris <julius@bairaktaris.de>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v5 2/3] drm/msm: Release the pins and ops of a killed VM_BIND
- job
-Date: Fri, 11 Dec 2026 18:29:38 +0900
-Message-ID: <20261211092939.789-3-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211092939.789-1-arpe1618@gmail.com>
-References: <20261211092939.789-1-arpe1618@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6AA6311328E;
+	Fri, 11 Dec 2026 09:30:35 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012065.outbound.protection.outlook.com
+ [40.107.200.65])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D9B011328E
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:30:29 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NIdKYp07U1g4Sf70SLWloVffQMWwVZ4n/O5K1hMrMZuEiONQS7ygxlqsiT5xLnXfjrNPo4CPg64Ey5eEcbIHTlPXFGnqhjyBc13jrxe41KnQKLrdSTJmPBwd9z/+/xAjBhmBO04bxrj+N6JeWUgRs6Vdi9LJZstK/lCX6yorNq3TpFu2zo3IFX3CNLPyKUN1u8o6nmW4Yn5ChNIdlQ9x/WM0PDKvZMW2Wqg3O790P1QqOqGjNPdkN268CQlrWOrgWfIxUMPPollHp8Dq0jI0C4ncrh5Gm439DDn05x5IC10Bz3aNTXbZeT+yx1nkT1eyec5rs7GwCt3ukB8vv+Dzww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lAcaHaoxkYIDCsRDhNEvd6luWjl+lvN/ZGvmdgdxNic=;
+ b=K3eF+5CTdMTjYoKhYJoT4aFji3pcEIXtJ46xrWk3KXKps98sesAM5cAbnhvdaS9H01tz5UyzHdZ8ZQjBUo08PMPB5zgyrtpfTiMK8inxy9XYnWQIfG0UN3Nc1ZdFDsZtt1pkq8wSYgZN+gFWfOinB7zrxNB9nMMOp5UNQ9HSyDrGp+87u8x93SDvAjRSF+Wun/Ky739FwVsL+Am8HONUb+Y1t37H5knd6GL72duwvehulF8CcuwyZWw6ScqUDqsuisBsslDhWwbYfFr2LMFNwZ93usqWm42B8Z6u64RYwdoUuFCnQPlFb4XOPoL1Va6XR7gsv+bye1wfzmantuvl3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lAcaHaoxkYIDCsRDhNEvd6luWjl+lvN/ZGvmdgdxNic=;
+ b=lmI3YD5obUiq2AcaL55cjDdtrohI4rXVF0aBE+KyGiJMolc4HVwqJLwNqLeWZLybp0Q8Yfc8LjE7+O092tWppUUqJMVRakWwWIX1lKb4jCCX+/vZgXhPqydwLh06dk04BQh8TwahJDvm4roJPiy1wgzukS3ncZTZV1hqYMZX1RiHeA5KlETpqUMCrKXOzQdiSMJxwLccm+l38YArecs+402m37ddPuGTdWyEnKRmZGL9WCnLvPVI5YAY5uCy6btAo4r8PoqWdmfe5JV53dK12VW15etSSffTdaLaTOzoJ+pwumRVf7GbG/o4R7GH3kl/XDGNWnI9gRsCHsVpC1j4FA==
+Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
+ by BN7PPFDE2ACDA69.namprd12.prod.outlook.com
+ (2603:10b6:40f:fc02::6e6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 09:30:25 +0000
+Received: from IA1PR12MB9030.namprd12.prod.outlook.com
+ ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
+ ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 09:30:24 +0000
+From: Manish Honap <mhonap@nvidia.com>
+To: Jonathan Cameron <jic23@kernel.org>, Yishai Hadas <yishaih@nvidia.com>
+CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, "sumit.semwal@linaro.org"
+ <sumit.semwal@linaro.org>, Alex Williamson <alex@shazbot.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
+ <virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
+ <linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
+ <dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
+ <linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
+ <linux-cxl@vger.kernel.org>, Manish Honap <mhonap@nvidia.com>
+Subject: RE: [PATCH v2 1/9] vfio/virtio: Release vfio-pci-core state when
+ legacy I/O setup fails
+Thread-Topic: [PATCH v2 1/9] vfio/virtio: Release vfio-pci-core state when
+ legacy I/O setup fails
+Thread-Index: AQHdhX7UvJnhDLzxAkaVHqsv04W23bdSzZ0AgAC7cACABAbVgA==
+Date: Fri, 11 Dec 2026 09:30:24 +0000
+Message-ID: <IA1PR12MB903027C4EBFA21DD5C168A4BBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+ <20261206123843.1727988-2-mhonap@nvidia.com>
+ <6955ea0e-fe3a-4618-bc1c-679f7bac03a0@nvidia.com>
+ <20261208192628.3057e8d0@jic23-hlaptop>
+In-Reply-To: <20261208192628.3057e8d0@jic23-hlaptop>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|BN7PPFDE2ACDA69:EE_
+x-ms-office365-filtering-correlation-id: dd9b6cfc-a2d7-4663-8071-08df576962a6
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|7416014|376014|366016|1800799024|23010399003|11063799006|4143699003|5023799004|56012099006|22082099003|18002099003|38070700021|261022105027099003|10067099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003;
+x-microsoft-antispam-message-info: dKxDDJsn0pQQZAdDOTTLm50ANkkRgbI9ou3p6rp/ZNo07gdivid/yZ22OvBcOIToM3dRPsND+9zPa/djh1buLjHiClTW6J7Br1qNTJMFy5GjvIOOKKMg3EOW9PwJdfdgjBTWXv2B90yy8FlcbwFTMwWK+f0iLDe+Qzaa9md1hzRTTCuk49TWvapJRd6PDM5jS6+meMSnQtnHv7SbxUk5f1gBcAwWYEADCxmWK61IkqGJAqL0765nlJvcnb2B+LJaCKqoaWLCijm09PzrGKpXf1SAIrwFjG1OKx/HPv/m/RBO0/AmbkziGhedgjT5czVlTr5HRpTHXp8tSF/rSEbC6ovbdI6aWrY3/IpQ1dnE2lqiakF2RYKYhlE6lKWejRpHcXm+p9tuTmqWDLmQ7NfGc7OcsYcL5PX3K/PrcVjxelhCSJznkxhNovkgfjQLxCTS2g8B5dHSP948J8QdyVAD/5umtAJGC7n5L7FaHlLNOFxBKBFVWIdKxlkG1fJajJxNCmpTOZ+0E0/jGL8ekeZ9tLf2ooqXlrny3PwHe1MT19vwdIKKXaYwQDiMyzEXLzXLpoNu66FXq3uswB7nmLmRVbDah2SuorkL1sZs3vi1IdhgHmM6Nb9W3M0g/o3DXgF/vIVu3rzD0lJ0lKGT12Ldg013XpZGhgSd1sDs3nz0s6IJ50G/gdNI6+okjxbu9xYUcm940dEPzmTQWw3OLJ320XkdhjIHfdwbNslCBvliDfk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA1PR12MB9030.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(5023799004)(56012099006)(22082099003)(18002099003)(38070700021)(261022105027099003)(10067099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?3Jyr4cdKk8+AX+p3SFVkaBVNsfwThcv9Vg1aZrhUFseDDIjStmkamQYH7bY1?=
+ =?us-ascii?Q?HWxIJQmTFxo+FkQa155b0LugQ+9VoPJEeGY7p/DYaa0C7c++mEvjHfotF5sZ?=
+ =?us-ascii?Q?uBQOj7uyY5XqtYW6cG2FbC1kW+AyRxS8WMuIQ9agJC/sreRUhn6/0bTMBtuy?=
+ =?us-ascii?Q?qwf+p+iFwp/kcx/H/1rgqQzfxU0vXU09xkHJV4dBP5GQdqBbTjg4jzYe4U2/?=
+ =?us-ascii?Q?Jo1m2YFUwRjegscS7YVoWpQaFwe2pgJnl7+IRWXStLDlS84AIvYjCN9kMMke?=
+ =?us-ascii?Q?8DnaPwgrGSKgFq89ZIBXFn5GXkbl3Svs/l5vGIv6//vDj7+a/lBblhWhQk1h?=
+ =?us-ascii?Q?jRRTat79tEfxQFFdX4zWdNpWtZ7tNwRpmKYudSCM2WYYB/Ma97zbmEXDPvvt?=
+ =?us-ascii?Q?6r+CPIjSpdYHPJAzvjXML4EMO4MRAhK2BII1G1lQHsuLAiux3nqch3GsXYDD?=
+ =?us-ascii?Q?FRGG2GOZKTVEa2v6zFRYVqoJvsylghGDOUpZwYjMnUIgFLMXh0Oe8M3PAdQv?=
+ =?us-ascii?Q?0M0ivNMSjy1mTn6GzjP02lbQSu4LJNckLspalzYrb8q73/uuY1yPDsCzdiuv?=
+ =?us-ascii?Q?Ly4hB0pqqR00QoH5KHFaQXr2aLT676/3CmC/2oqZxcN5SDZGfpXEuh4nQujM?=
+ =?us-ascii?Q?19NV66+GxvJHiOfRHwEKBAwTMyuvVCO9ijVBoi1DMrvtTzSt4rH7ufmEu8jF?=
+ =?us-ascii?Q?NbOfyH4DBmdBGIZHtccKrEJH5oRDSoSk84t2w/yicebPfKdeK2PM1Cl6a6er?=
+ =?us-ascii?Q?VpbLHUK4qn2T3dg5wv2mYwytyENkADXRfr/tfR+mdEwcQe0xthauZ0HinrGY?=
+ =?us-ascii?Q?FoOIggBjdrSoa8AT7/NymnlIIw0TbB3imPwv66itUPYS1qjwQR+xDJJIPrSV?=
+ =?us-ascii?Q?++toPGAMzo5Jg/zGtty1cHIoQ50yWLgymedziNyPmsaHd3omIWuf7wlF/e6l?=
+ =?us-ascii?Q?shp4Y31WOPaDsEmYFEi8g4vnjWSoiSUDZ2rYCsu02ziVTTEo2HLRdzi01ofA?=
+ =?us-ascii?Q?TrbV78ggKq4gQBl2hiwiEVWquotW84s5mvRdRNVYJAmkiWX8dia4PZDT/sg+?=
+ =?us-ascii?Q?s8bHo0cPOfssZ4TnUas2mbxfKnhUVHY71PuGZbLOgK4m1TD06cyLa+CW4hRT?=
+ =?us-ascii?Q?gg/KkTtxWGNhXxkSfBpg3OMQm/FM4m0VK764Jv7e8wsCx3bNAfix3sQo/cST?=
+ =?us-ascii?Q?YbwajxO2qJ1wmbTV85LPFT92dn6tFaModbYnImeMvGRdcE9eBFz5+GgzKeTn?=
+ =?us-ascii?Q?XY+wct2L63Ort5qKPEbmXL4CA0LKefegxx5bTs/bDzgpIaOhLHGAWATRLa+z?=
+ =?us-ascii?Q?IORwg2CE43Tth/q/DLQWjjJ5bmHSSf9QjedLJQeeOC7laTKjEqrp/cT3R4e1?=
+ =?us-ascii?Q?d96R+AFtSJ6MRHVSijcY1FvgDx/KGR+3wpIa6F9Zb9sXl1KYZidDzUiJeUK6?=
+ =?us-ascii?Q?sqCldUtV20GH/aUismUVyRMr7cweuxFnYQNqNiIvFThwn70GQ92cupBxuUbA?=
+ =?us-ascii?Q?pP4K4iiehuiGSJJLjmklrEoyDCXgUGqKlMLEdk2xezxAIWiUP+/CEIxk/W8C?=
+ =?us-ascii?Q?i7bWiY4pLuQ82jveXAU7K3QK+D5JMbzdJlcGmolwWK6FUVgToMWxPHN2ByHu?=
+ =?us-ascii?Q?SQr0KiPiiJ7kfqeI6SM6/cwQUAeZX2Kn5BXeZRP7h/1IHFUQ+ljguXNvH4R+?=
+ =?us-ascii?Q?1OqbvDk1MiZfcVoVwTB5pODawUULSoqPPo6QdmjkqXbWdbD/?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dd9b6cfc-a2d7-4663-8071-08df576962a6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 09:30:24.7453 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: D+OX2uJpAKE8OpRaOtLhEOzQCyOp7MtVLprNUhOh5TjG2xA2hGPgbuUsc8B62epiBAZgqP184Sc3hVxLPvuqQQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFDE2ACDA69
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,248 +133,98 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-msm_vma_job_run() applies the pgtable updates that vm_bind_job_prepare()
-queued for a VM_BIND job, drops the GEM object references that
-vm_op_enqueue() took for them, and unpins the BOs of the job. When the
-entity of a job is killed, e.g. on SIGKILL while the process exits, the
-scheduler frees the job without running it. msm_vma_job_free() then
-frees the queued ops without applying them and without dropping their
-references, and leaves the BOs pinned. Besides the leaks, the VM no
-longer matches its pgtables: for example, the pages of a VMA that was
-unmapped from the VM are still mapped.
 
-The scheduler only frees a killed job once its dependencies have
-signalled and the job queued before it on the same entity has run or
-been killed, so the jobs that it depends on, and those queued before it
-on its entity, have run and applied their updates by then, unless they
-were killed themselves. In msm_vma_job_free(), apply the queued updates
-the way msm_vma_job_run() does on error: skip the maps, but apply the
-unmaps, so that the references that the ops hold are only dropped once
-their pages are unmapped, and mark the VM unusable. Killed jobs can be
-freed concurrently, but as they only unmap, their order does not
-matter. If one of the unmaps comes before the map it undoes, which a
-job of another queue has not applied yet, that map is skipped, as the
-killed job marks the VM unusable under mmu_lock before it drops the
-lock. Move that part of msm_vma_job_run() into a helper for this. Also
-clear bos_pinned once msm_vma_job_run() has unpinned the BOs, as
-msm_job_run() does for submits, and unpin the BOs of a job that still
-has them pinned, taking the object lock, as the job's fence does not
-keep them busy anymore.
 
-The scheduler signals the fence of a killed job before it frees the
-job, so a job that waits for it can apply its updates first. A map into
-a range that the killed job still has to unmap then fails, as the pages
-are still mapped, and marks the VM unusable.
+> -----Original Message-----
+> From: Jonathan Cameron <jic23@kernel.org>
+> Sent: Wednesday, December 9, 2026 12:56 AM
+> To: Yishai Hadas <yishaih@nvidia.com>
+> Cc: Manish Honap <mhonap@nvidia.com>; jgg@ziepe.ca;
+> sumit.semwal@linaro.org; Alex Williamson <alex@shazbot.org>;
+> kvm@vger.kernel.org; virtualization@lists.linux.dev; linux-
+> media@vger.kernel.org; dri-devel@lists.freedesktop.org; linaro-mm-
+> sig@lists.linaro.org; linux-cxl@vger.kernel.org
+> Subject: Re: [PATCH v2 1/9] vfio/virtio: Release vfio-pci-core state when=
+ legacy
+> I/O setup fails
+>=20
+> External email: Use caution opening links or attachments
+>=20
+>=20
+> On Tue, 8 Dec 2026 10:15:36 +0200
+> Yishai Hadas <yishaih@nvidia.com> wrote:
+>=20
+> > On 06/12/2026 14:38, mhonap@nvidia.com wrote:
+> > > From: Manish Honap <mhonap@nvidia.com>
+> > >
+> > > virtiovf_pci_init_device() returns the error of
+> > > virtiovf_init_legacy_io() without undoing vfio_pci_core_init_dev(),
+> > > and
+> > > vfio_init_device() does not call .release when .init fails, so the
+> > > mutexes vfio_pci_core_init_dev() initialized are never destroyed.
+> > >
+> >
+> > Skipping mutex_destroy() here has no real effect, as the device is
+> > freed right after .init fails. vfio_pci_core_init_dev() itself doesn't
+> > destroy its mutexes on error either. So this is more of a cleanup, and
+> > we can consider dropping the Fixes tag.
+> >
+> > Reviewed-by: Yishai Hadas <yishaih@nvidia.com>
+> Agree that Fixes tag not really appropriate for mutex_destroy() but good =
+to call
+> this anyway as maybe it'll do more than destroy the mutex in the future. =
+If
+> nothing else, saves us checking if there is anything else to clean up.
+>=20
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-msm_ioctl_vm_bind() frees the job when the ioctl fails, without waiting
-for its dependencies or the previous jobs of its queue, so the queued
-updates of such a job must not be applied. Move the freeing itself
-into vm_bind_job_free(), and call that directly from there.
+Ack.
 
-The patch and its changelog were drafted with an AI coding assistant.
-The issue has not been reproduced, and the change has only been
-compile-tested.
+> >
+> > > Call vfio_pci_core_release_dev() on that error.
+> > >
+> > > Fixes: eb61eca0e8c3 ("vfio/virtio: Introduce a vfio driver over
+> > > virtio devices")
+> > > Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> > > ---
+> > >   drivers/vfio/pci/virtio/main.c | 5 ++++-
+> > >   1 file changed, 4 insertions(+), 1 deletion(-)
+> > >
+> > > diff --git a/drivers/vfio/pci/virtio/main.c
+> > > b/drivers/vfio/pci/virtio/main.c index 123ff5193812..f1ca774889f8
+> > > 100644
+> > > --- a/drivers/vfio/pci/virtio/main.c
+> > > +++ b/drivers/vfio/pci/virtio/main.c
+> > > @@ -69,7 +69,10 @@ static int virtiovf_pci_init_device(struct vfio_de=
+vice
+> *core_vdev)
+> > >      * The vfio_device_ops.init() callback is set to virtiovf_pci_ini=
+t_device()
+> > >      * only when legacy I/O is supported. Now, let's initialize it.
+> > >      */
+> > > -   return virtiovf_init_legacy_io(virtvdev);
+> > > +   ret =3D virtiovf_init_legacy_io(virtvdev);
+> > > +   if (ret)
+> > > +           vfio_pci_core_release_dev(core_vdev);
+>=20
+> I'd put a blank line here just to make it a tiny bit easier to read.
+>=20
 
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-214234@kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
----
-At commit 2e6a8a1fe2b2, msm_vma_job_run() still unpinned the BOs under
-the object lock, and msm_gem_vm_unusable() did not exist yet, so older
-stable trees need an adapted backport.
+Okay, I will add this.
 
-Julius Bairaktaris' "drm/msm: Keep objects of queued VM_BIND unmaps
-busy", now in msm-next, keeps the objects of queued unmaps busy with
-the job's fence. For a killed job, the scheduler signals that fence
-before it calls free_job(), so these objects are no longer busy for the
-short time until this patch applies the unmaps. Without this patch, the
-unmaps of a killed job are never applied. This also applies to the
-jobs that patch 3 cancels when the file is closed. Closing that window
-would need the objects to stay pinned until their unmaps are applied.
+Thanks,
+Manish
 
-Not addressed here, as before this patch:
-- The error path of msm_ioctl_vm_bind() still frees the queued ops of a
-  failed job without applying them or dropping their references. Their
-  unmaps could only be applied after the job's dependencies and the
-  previous jobs of its queue, i.e. by queuing the job anyway.
-- The issues in the error handling of vm_bind_job_prepare() that
-  Sashiko listed for v2: a VMA left in the VM when vm_op_enqueue()
-  fails, which a later remap of a MAP_NULL area turns into a NULL
-  dereference, and the vm_bo reference in msm_gem_vm_sm_step_remap().
-
- drivers/gpu/drm/msm/msm_gem_vma.c | 96 ++++++++++++++++++++++++++-----
- 1 file changed, 83 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 9b641fae5f1e..46f91a426882 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -713,16 +713,17 @@ static const struct drm_gpuvm_ops msm_gpuvm_ops = {
- 	.sm_step_unmap = msm_gem_vm_sm_step_unmap,
- };
- 
--static struct dma_fence *
--msm_vma_job_run(struct drm_sched_job *_job)
-+/*
-+ * Apply the pgtable updates queued for a job, and drop the references that
-+ * the ops hold.  If ret is an error, or one occurs, the remaining maps are
-+ * skipped, but the unmaps are still applied, as the pages they unmap must
-+ * not be freed while they are still mapped.
-+ */
-+static int
-+vm_bind_job_apply_ops(struct msm_vm_bind_job *job, int ret)
- {
--	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
--	struct drm_device *dev = job->vm->drm;
- 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
--	struct drm_gem_object *obj;
--	int ret, err;
--
--	vm_dbg("");
-+	int err;
- 
- 	mutex_lock(&vm->mmu_lock);
- 	vm->mmu->prealloc = &job->prealloc;
-@@ -732,7 +733,8 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 	 * pgtable updates of the VM, so that once it is set, the maps of every
- 	 * job that runs later are skipped.
- 	 */
--	ret = vm->unusable ? -EINVAL : 0;
-+	if (vm->unusable && !ret)
-+		ret = -EINVAL;
- 
- 	while (!list_empty(&job->vm_ops)) {
- 		struct msm_vm_op *op =
-@@ -779,6 +781,21 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 	vm->mmu->prealloc = NULL;
- 	mutex_unlock(&vm->mmu_lock);
- 
-+	return ret;
-+}
-+
-+static struct dma_fence *
-+msm_vma_job_run(struct drm_sched_job *_job)
-+{
-+	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
-+	struct drm_device *dev = job->vm->drm;
-+	struct drm_gem_object *obj;
-+	int ret;
-+
-+	vm_dbg("");
-+
-+	ret = vm_bind_job_apply_ops(job, 0);
-+
- 	/* This also dumps the VM log: */
- 	if (ret)
- 		msm_gem_vm_unusable(job->vm);
-@@ -789,16 +806,23 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 		msm_gem_unpin_active(obj);
- 	}
- 
-+	job->bos_pinned = false;
-+
- 	mutex_unlock(&dev->gem_lru_mutex);
- 
- 	/* VM_BIND ops are synchronous, so no fence to wait on: */
- 	return NULL;
- }
- 
-+/*
-+ * Free a job, whether it ran or not.  Ops that are still queued are freed
-+ * without being applied.  Their object references are not dropped, as the
-+ * pages of their unmaps may still be mapped, but note that this does not
-+ * keep the shrinker from purging or evicting those objects.
-+ */
- static void
--msm_vma_job_free(struct drm_sched_job *_job)
-+vm_bind_job_free(struct msm_vm_bind_job *job)
- {
--	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
- 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
- 	struct drm_gem_object *obj;
- 
-@@ -806,7 +830,20 @@ msm_vma_job_free(struct drm_sched_job *_job)
- 
- 	atomic_sub(job->prealloc.count, &vm->prealloc_throttle.in_flight);
- 
--	drm_sched_job_cleanup(_job);
-+	drm_sched_job_cleanup(&job->base);
-+
-+	/*
-+	 * A job that was killed before it ran still has its BOs pinned.  The
-+	 * job's fence does not keep them busy anymore, so take the object lock
-+	 * to unpin them.
-+	 */
-+	if (job->bos_pinned) {
-+		job_foreach_bo(obj, job) {
-+			msm_gem_lock(obj);
-+			msm_gem_unpin_locked(obj);
-+			msm_gem_unlock(obj);
-+		}
-+	}
- 
- 	job_foreach_bo (obj, job)
- 		drm_gem_object_put(obj);
-@@ -832,6 +869,34 @@ msm_vma_job_free(struct drm_sched_job *_job)
- 	kfree(job);
- }
- 
-+static void
-+msm_vma_job_free(struct drm_sched_job *_job)
-+{
-+	struct msm_vm_bind_job *job = to_msm_vm_bind_job(_job);
-+
-+	/*
-+	 * A job that the scheduler frees without having run it was killed,
-+	 * e.g. because its entity was destroyed.  Its queued updates were
-+	 * already applied to the VM's address space, but not to its pgtables.
-+	 * The scheduler has waited for the job's dependencies, and for the job
-+	 * before it on the entity to run or be killed, so apply its unmaps now,
-+	 * before the references to the unmapped objects are dropped, and give
-+	 * up on the VM, as its maps are skipped.  Killed jobs only unmap, so
-+	 * the order in which they are freed does not matter.
-+	 *
-+	 * The scheduler signals the fence of a killed job before it frees the
-+	 * job, so a job that waits for it can apply its updates first.  A map
-+	 * into a range that this job still has to unmap then fails, and marks
-+	 * the VM unusable.
-+	 */
-+	if (!list_empty(&job->vm_ops)) {
-+		vm_bind_job_apply_ops(job, -ECANCELED);
-+		msm_gem_vm_unusable(job->vm);
-+	}
-+
-+	vm_bind_job_free(job);
-+}
-+
- static const struct drm_sched_backend_ops msm_vm_bind_ops = {
- 	.run_job = msm_vma_job_run,
- 	.free_job = msm_vma_job_free
-@@ -1672,8 +1737,13 @@ msm_ioctl_vm_bind(struct drm_device *dev, void *data, struct drm_file *file)
- 	}
- 
- 	if (!IS_ERR_OR_NULL(job)) {
-+		/*
-+		 * Not msm_vma_job_free(): the job's dependencies and the
-+		 * previous jobs of the queue may not have completed, so its
-+		 * queued updates must not be applied here.
-+		 */
- 		if (ret)
--			msm_vma_job_free(&job->base);
-+			vm_bind_job_free(job);
- 	} else {
- 		/*
- 		 * If the submit hasn't yet taken ownership of the queue
--- 
-2.43.0
+> > > +   return ret;
+> > >   }
+> > >   #endif
+> > >
+> >
 
