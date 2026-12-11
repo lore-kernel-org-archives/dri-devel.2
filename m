@@ -2,68 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7AA606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA46606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePp+SDOj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgXfj4WZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 197971133D5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 916411133DA;
 	Fri, 11 Dec 2026 13:24:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4E40A1133CC
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 918211133CE
  for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:23:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2EBDE403A0;
- Fri, 11 Dec 2026 13:23:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9A5AD627D3;
+ Fri, 11 Dec 2026 13:23:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796995434;
- b=PZ+bGbQ75L/DaxP/t6mC8MwVoHnS8UrTfVcqavkbIZZS/Yel/vkJzmTAVsvZFq/x12OO
- 3GOcXAUtSzWFZlNJPHq04/QCiNQI7uSnqTILY1NRpV//yC+aj7JEO1vMQXvuVf9LUqspy
- Gk7M5I9ZPt8Wk8zzMfIuBPOnU3UbUz1ms2OFYKVWovcTQbUTHTYx5iYuFN/rFWKthsBWu
- AOe0IL0E0Fi9drt6aQOCTtsIu8szdrIBOJPQe5eeYCiHGRIKUR/QFYrmhPDFpw3uSYovz
- /APlA1zPu5c0C6b6XRpkPDqOBAnUOl7o3seHRSTlynbNwlCKxVHUOoBPHnuZ7R++7BQ==
+ t=1796995433;
+ b=qiFHO0hkXrN0fq96i/+pgYW8P7oduqdnz3O6DjlUiuV5RCam//gAG50mvunJcdO7rs9S
+ yvT6N7YLmYuybRWmXwcT5sdn7ZDzgWszd6OQpsTkIy/hdbYpAJCMEJcfOnTLfNmHBFdNT
+ PL0p5awhL4GzVBd+SMsNMksmD0grmaFb+D/gsSfThfyfumd/z9infqvPkVbXDAOlbfTTC
+ m325+TN49Cxfy+uHIApun2eTIv0SyCR6VvtERMiIo+gt/5phxWhHENDqFXVwRZPaAHI9X
+ mW3TviptaWCoC8udJ++RLV8N4/HCR+cEbk+CrtisrXRoJknZ9iIKdPml0rSDD41BEig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796995434;
+ c=relaxed/relaxed; t=1796995433;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
- b=BcWo+WQbZfLxEXe3tS6ImuT8VMcwo+TqToJnqNyGvFiq2GxYkU0E4q/9ux53g3f5+V6A
- 5qvksFbmikAw0Tr2/lTU7yze/gEwpfQzD10BQr2eTbxgsVpC538+Th5+OC/Q5MGhh9/95
- 1Z+Z1LadBJ1nZjGd7nP7l1CD1rak8el3UB/REQmpeJM+6qEmoNE4S+9ff05HroyNNtHfx
- CVA0GECL2tVlo2fzKuZKYUe4BhwVhMATfrI2WVTQo4NJS2HX9ojkj/ons6I1pUpphAQlV
- R+amELEZk75XiZX0t21VkZVEhzjmn2gP1me0aMAbqTOzLcnHjxYDiHDTwV3x7phhYOw==
+ bh=iYSH9KnFuMacZHJfQUuzIENJR5mQp5CeNxeOXQh66nM=;
+ b=MsYR0WTZCAjEsUHosWrdQTGQW+l/q7/xjY/PWJCFMV4D6YwT1SvEgQmh21e7N0VXiu1T
+ pnHUrW1+1Gxo3TTE2/KM4WIbGob0QKtULeLWzUIqxMGuu04xI2UUc+AmlOzpTf3NfIF9B
+ gMWknWoIopQ4niP/b+iwyCuAO63uBF/NEbiALdFKYLw6Aqbsq5UzHk4YRGmkf8ZKLN19y
+ zcM7yqkctqvYdEIzGAbEhsCs7HQY9XRlVzlvLVcjpcBWGm5YIu3SQzKOD1+fDrL/U8KEg
+ o5PFT6uM/fM6V0IjrzHjBfUN+yS6ymcJxspALOCT0nPVUbUskEFGZ4TKfOTe4KuuMDA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 4B5E11F00A11;
- Fri, 11 Dec 2026 13:23:53 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 9B5B21F00A04;
+ Fri, 11 Dec 2026 13:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796995434;
- bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
+ s=k20260515; t=1796995433;
+ bh=iYSH9KnFuMacZHJfQUuzIENJR5mQp5CeNxeOXQh66nM=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ePp+SDOjrhmi1t9T9H99CUhgm7PfyylqD8XrdKjcqaGQ7CEO6qa3NtxeTQKOwipbX
- LZk9swXOMJedEDGVNqmx5JGAf5E9MjIjXzII4HTm7nHaO4ah34v+irIM2lpC8DnQCV
- FRoH+GBHPtApebS3IqHOlcvbCrilS1lYRlPh9149RYRpqb3hVKXH5qB6LK5gcbcNu+
- rxbkdLY95EyI5OUyBbNyEGkTY3X4U4aiTKxcqB6jtPYBfABsMkU2ynnd0p05KNm5zY
- MnmYt1v2YRzeuB2VeaWAD+ZsBsaeus5XKT4PbeCCe5fodttMsYr/+H4hWCB8HYqkxB
- RLyF90fGe3i+w==
+ b=bgXfj4WZWiEl/OMNjf9m8Iv3n2oc98e2tmeQ8812gRPuj3RuNZniis41yXIGDqyE3
+ x/MdAQEbsca1E9LwIn6OsRuR8C+nZNSY/MVAquLIhyyITiXwU59HKy3Chzvm+j1oLo
+ kHZr/baZp7kS/3U4dYJzrzLzBm/cS+DEXdzXRXc7PCdnKFxmkfnkv2QJBsygAY8KzO
+ aa/U8qflUvbYZXj/m147/CkiXCIpU6nniiO/6tqwurbWVttVObZRllv7hdDlsLII1Z
+ 2fU4lxbaTqXO0kONjuYH2JXAxAJLlmAqfviDj2+Zvuyb6RscsXCPibUX7SQbUYOtuw
+ sjS5BrKs2cOMA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C805152834;
+ by lkml.kernel.org (Postfix) with ESMTP id 21F9A52828;
  Fri, 11 Dec 2026 13:23:52 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 16:23:54 +0300
-Subject: [PATCH RFC v2 4/5] dt-bindings: display: Describe the Securifi
- Almond+ LCD
+Date: Fri, 11 Dec 2026 16:23:51 +0300
+Subject: [PATCH RFC v2 1/5] drm/mipi-dbi: Stop pixel writes when window
+ setup fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-almondplus-drm-gpio-rfc-v2-4-b018f31ac0bf@gmail.com>
+Message-Id: <20261211-b4-almondplus-drm-gpio-rfc-v2-1-b018f31ac0bf@gmail.com>
 References: <20261211-b4-almondplus-drm-gpio-rfc-v2-0-b018f31ac0bf@gmail.com>
 In-Reply-To: <20261211-b4-almondplus-drm-gpio-rfc-v2-0-b018f31ac0bf@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -76,11 +76,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995430; l=3312;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995430; l=3329;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=XJmV6RAEZHWhVZeA8RhgIV/ejLsUzCPuOgqq/qLnFBc=;
- b=5eA9KI4paaaokGhXz2IbW5r/NzUsWDTM1XG967Tu9UuESQcXSNrFa/7u75Ifmrlxt2OcUE/FB
- GrWCGRrKTfPCsYQKJAhDFxJulXiI2gprXm3dCFipWI07lFYMZCg4J3z
+ bh=WpLZvhYdyjFAuLVSC+S/MPDOn8vJEdxLr2nhApnIRHA=;
+ b=UO/5bXJAOVa8Dxqhugw5CuX9vqOxbQPYelaJMV/CR/Qwr1qD5OnR9faoZiQYeJtk/c+TbOU0l
+ Vomh5ck8BG9DILf0HERx2H8r3gg/cRl6hFd/ceBN/uOikiQ711e9uVV
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -108,110 +108,95 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Describe the 16-bit 8080-style GPIO bus, panel controls and backlight
-of the ILI9488-based 480x320 display on the Almond+ router.
+A DCS column or page address failure leaves the display window
+undefined. Stop the framebuffer update or blanking operation before
+sending pixels if either address command fails. Log pixel transfer
+failures during blanking as well.
 
+Fixes: 02dd95fe3169 ("drm/tinydrm: Add MIPI DBI support")
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../display/panel/securifi,almondplus-panel.yaml   | 90 ++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+ drivers/gpu/drm/drm_mipi_dbi.c | 38 +++++++++++++++++++++++++-------------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml b/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
-new file mode 100644
-index 000000000000..383f36d7b84e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
-@@ -0,0 +1,90 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/panel/securifi,almondplus-panel.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
+index 25cf04d029f7..f6b081582b1e 100644
+--- a/drivers/gpu/drm/drm_mipi_dbi.c
++++ b/drivers/gpu/drm/drm_mipi_dbi.c
+@@ -253,21 +253,25 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
+ }
+ EXPORT_SYMBOL(mipi_dbi_buf_copy);
+ 
+-static void mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
+-					unsigned int xs, unsigned int xe,
+-					unsigned int ys, unsigned int ye)
++static int mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
++				       unsigned int xs, unsigned int xe,
++				       unsigned int ys, unsigned int ye)
+ {
+ 	struct mipi_dbi *dbi = &dbidev->dbi;
++	int ret;
+ 
+ 	xs += dbidev->left_offset;
+ 	xe += dbidev->left_offset;
+ 	ys += dbidev->top_offset;
+ 	ye += dbidev->top_offset;
+ 
+-	mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
+-			 xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
+-	mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
+-			 ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
++	ret = mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
++			       xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
++	if (ret)
++		return ret;
 +
-+title: Securifi Almond+ LCD panel
++	return mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
++				ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
+ }
+ 
+ static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
+@@ -298,8 +302,10 @@ static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
+ 		tr = src->vaddr; /* TODO: Use mapping abstraction properly */
+ 	}
+ 
+-	mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1, rect->y1,
+-				    rect->y2 - 1);
++	ret = mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1,
++					  rect->y1, rect->y2 - 1);
++	if (ret)
++		goto err_msg;
+ 
+ 	if (fb->format->format == DRM_FORMAT_XRGB8888)
+ 		dst_format = drm_format_info(dbidev->pixel_format);
+@@ -404,7 +410,7 @@ static void mipi_dbi_blank(struct mipi_dbi_dev *dbidev)
+ 	struct mipi_dbi *dbi = &dbidev->dbi;
+ 	const struct drm_format_info *dst_format;
+ 	size_t len;
+-	int idx;
++	int idx, ret;
+ 
+ 	if (!drm_dev_enter(drm, &idx))
+ 		return;
+@@ -414,9 +420,15 @@ static void mipi_dbi_blank(struct mipi_dbi_dev *dbidev)
+ 
+ 	memset(dbidev->tx_buf, 0, len);
+ 
+-	mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1);
+-	mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
+-			     (u8 *)dbidev->tx_buf, len);
++	ret = mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1);
++	if (ret)
++		goto out;
 +
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The Securifi Almond+ router has a 480 by 320 ILI9488-based LCD connected
-+  to the Cortina GPIO controller by a 16-bit Intel 8080 style parallel bus.
-+  Command and parameter transfers use D0 through D7. Pixel transfers
-+  use all 16 lines.
-+
-+allOf:
-+  - $ref: panel-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: securifi,almondplus-panel
-+
-+  backlight: true
-+
-+  cs-gpios:
-+    description: Active-low chip select.
-+    maxItems: 1
-+
-+  data-gpios:
-+    description: Parallel data lines ordered from D0 to D15.
-+    minItems: 16
-+    maxItems: 16
-+
-+  dc-gpios:
-+    description: High for data and low for commands.
-+    maxItems: 1
-+
-+  rd-gpios:
-+    description: Active-low read strobe.
-+    maxItems: 1
-+
-+  reset-gpios: true
-+
-+  wr-gpios:
-+    description: Active-low write strobe.
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - backlight
-+  - cs-gpios
-+  - data-gpios
-+  - dc-gpios
-+  - rd-gpios
-+  - reset-gpios
-+  - wr-gpios
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    panel {
-+        compatible = "securifi,almondplus-panel";
-+        backlight = <&backlight>;
-+        cs-gpios = <&gpio4 21 GPIO_ACTIVE_LOW>;
-+        data-gpios = <&gpio4 0 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 1 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 2 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 3 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 4 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 5 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 6 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 7 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 8 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 9 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 10 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 11 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 12 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 13 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 14 GPIO_ACTIVE_HIGH>,
-+                     <&gpio4 15 GPIO_ACTIVE_HIGH>;
-+        dc-gpios = <&gpio4 22 GPIO_ACTIVE_HIGH>;
-+        rd-gpios = <&gpio4 23 GPIO_ACTIVE_LOW>;
-+        reset-gpios = <&gpio4 20 GPIO_ACTIVE_LOW>;
-+        wr-gpios = <&gpio4 18 GPIO_ACTIVE_LOW>;
-+    };
++	ret = mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
++				   (u8 *)dbidev->tx_buf, len);
++	if (ret)
++		drm_err_ratelimited(drm, "Failed to blank display: %d\n", ret);
++out:
+ 
+ 	drm_dev_exit(idx);
+ }
 
 -- 
 2.53.0
