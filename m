@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640E5606A325
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B000606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrntukJL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/5/zMQS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5EA71113479;
-	Fri, 11 Dec 2026 15:36:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0597A10E4E0;
+	Fri, 11 Dec 2026 15:37:01 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA2091134BD
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:36:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED53110E8C6
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:36:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1F6BB618AE;
- Fri, 11 Dec 2026 15:36:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452081F01562;
- Fri, 11 Dec 2026 15:36:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 63059612DA;
+ Fri, 11 Dec 2026 15:36:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9951F01565;
+ Fri, 11 Dec 2026 15:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797003405;
- bh=pt3lRRmnGN/7XU6vQzcbF0xHcJ68aFVzurPMPle9rbU=;
+ s=k20260515; t=1797003412;
+ bh=qaJ4OdIAJD9r4isAvm025I2mEFJ9c4biuReKbd+zyFE=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=HrntukJLo6zoCegFEv7Zgo0vKYOTYkkz9E76FWxZGMkY6FEcEiHLT87xIcCm5CXKU
- LytyFCri6fMqgbYx8rNGx+MXZ9jH8J+EOCe3Pi1YX3+/ySSeo0g0M7Lg9z+WVLHVOR
- 1qhywRIARVGqsG691r0FUyOb/0kSxnYTZC87LgE5sL9kIcUR2bTXs8D0EAmzTsegXk
- 3uaq7iGRjLRXcnMS3EmQBEkDe+GLRys0OS4gBnJwXKZ5FeIaOEJFY/euAdnF/U6gLQ
- qbZvSOu79rTIWt1/wJ51meUXL16thvwmqSdb0N9FYSBJZUKQtdkzxPlo0QO8jNeZg4
- tWLIe32/zyNYw==
+ b=F/5/zMQSRS0gni0szKyfDDPmCm/QhxzR04a4ZYYtTaTd2qUKrkZQKnq13pdbPaxzu
+ M2sNs88BtcX5oTSJQ2GJ0cMZt2lTfMFFuPhSeffbqVSoGft3eWokmORAC/1DsroTZg
+ N1Y9jU4Q4NGn+V/kW3/0P9bUulsFlW1fwe+k26+aX9gLExBJyP8Fgxa5SFzkyZRSPh
+ eRvmS8ONog4GboiTVcULFpzrXE5qViuOlov+OVlBmKX4wj/e02SxIVeRQT6Swj+unZ
+ L0Ou7/ozu8YgAyWNSTVFGYyjKfuq0gdhqSnctMCotYi9Jtdeo9v8/+QMTRfnD7F+Wt
+ 93lHs5KRegTKA==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 11 Dec 2026 16:35:39 +0100
-Subject: [PATCH v11 18/30] drm/atomic_sro: Provide helpers to find the
- refresh rate from a clock
+Date: Fri, 11 Dec 2026 16:35:41 +0100
+Subject: [PATCH v11 20/30] drm/tidss: dispc: Add hardware state readout helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-drm-state-readout-v11-18-7f0b26824fa4@kernel.org>
+Message-Id: <20261211-drm-state-readout-v11-20-7f0b26824fa4@kernel.org>
 References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 In-Reply-To: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -49,12 +48,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=23044; i=mripard@kernel.org;
- h=from:subject:message-id; bh=E+2O7kAmhAbEkdL68oS1UOk/woEkUKziKk8jt49+Ko8=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEl5TU/8H28xW7azcbzIjWKpz8XeBfZPentf2WtK06
- E9YX7xfx1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZjI1LeMDVu+N70/Pq+DRbQs
- dldFVcZmVv3IvUe+Fxs71MZOk1n7qLb2mdvWFVoZQfeOnmL/w2LBxNiw+468mbTW5uv/X6ZKfKg
- Kf8p0ailTxNFd/vwTC3OSuvknPnJL5Ft45O61cufQ2Ih8/0kA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19800; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=Y/N6OfUdfiO3zwPfmh1o6ZLxDC8RC38F5lUKe+0pUU8=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEt4RTledHOcvUHRrWHIoWdn0EKNR0+Id5/fPm/F83
+ w2Wpbt/dkxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJ9EgyNvw972C6MzOgeMLL
+ pHSXcpeQ4lkSV3qq4ierHdlx9+gL8Uucb45kWUnX1EuZntr/cKHqLsb6ktllF9o2SP0zeMGzY39
+ ddI+X7fQqNx09AzPzhXr9khwvPTeedNZMLluR7tjH+z1rIicA
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,672 +74,570 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The timings a driver reads out of the hardware don't hold the refresh
-rate, but a display mode needs one. It can be derived from the rate of
-the pixel clock instead.
+The state readout of the tidss CRTCs, planes and OLDI transmitters has
+to decode what the firmware programmed in the DISPC registers back into
+KMS state. However, the driver only has helpers to program those
+registers.
 
-Provide drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance() to
-match the pixel clock rate against the ones of the 30, 50 and 60 Hz
-standard refresh rates, with and without the 1000/1001 factor, for a
-given mode size. The tolerance is a parameter, since the accuracy of a
-clock depends on the hardware.
+Add helpers to read out the video ports: whether one is enabled, its
+display mode, its bus format and its bus flags. The timing registers
+don't hold the refresh rate, so dispc_vp_readout_mode() derives it from
+the video port clock rate with
+drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance(), and fails
+if the rate isn't within 5% of a standard one, like
+dispc_vp_set_clk_rate(). The bus format is decoded from the DATALINES
+field, along with the OLDI mapping on the AM65x video ports that drive
+an OLDI transmitter.
 
-Add drm_atomic_helper_sro_find_refresh_from_clk(), using the 0.5%
-tolerance VESA DMT defines for the pixel clock.
+Add helpers to read out the planes: whether one is enabled, the video
+port, overlay layer and position it is routed to with
+dispc_ovr_get_plane(), its picture and output sizes, its format, global
+alpha and blend mode, its pixel and row increments, and the DMA address
+it fetches from.
 
-Add a KUnit suite for both, running on a mock clock. It needs the common
-clock framework, so it has its own configuration option depending on it,
-instead of making DRM_KUNIT_TEST depend on it, which would disable all
-the other DRM tests where it isn't available.
+dispc_vp_init() also disables DPIENABLE for every video port, which
+would shut down a pipeline the firmware left running. Skip the ones
+that are enabled, so that their output keeps running until it is read
+out.
+
+Finally, split dispc_vp_set_dpi_output() out of dispc_vp_setup(), so
+that the CRTC can record the DPI output state of a video port it takes
+over without going through a full setup.
 
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/Kconfig.debug                      |  19 ++
- drivers/gpu/drm/drm_atomic_state_readout_helper.c  | 181 ++++++++++++
- drivers/gpu/drm/tests/.kunitconfig                 |   2 +
- drivers/gpu/drm/tests/Makefile                     |   3 +
- .../tests/drm_atomic_state_readout_refresh_test.c  | 323 +++++++++++++++++++++
- include/drm/drm_atomic_state_readout_helper.h      |  15 +
- 6 files changed, 543 insertions(+)
+ drivers/gpu/drm/tidss/tidss_dispc.c | 357 +++++++++++++++++++++++++++++++++++-
+ drivers/gpu/drm/tidss/tidss_dispc.h |  23 +++
+ 2 files changed, 376 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/Kconfig.debug b/drivers/gpu/drm/Kconfig.debug
-index b909cd0a619f..7d9d40258fd1 100644
---- a/drivers/gpu/drm/Kconfig.debug
-+++ b/drivers/gpu/drm/Kconfig.debug
-@@ -82,10 +82,29 @@ config DRM_KUNIT_TEST
- 	  please refer to the KUnit documentation in
- 	  Documentation/dev-tools/kunit/.
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index e186c63ba5fb..d5b9c8fb62ae 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -19,10 +19,11 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/regmap.h>
+ #include <linux/sys_soc.h>
  
- 	  If in doubt, say "N".
- 
-+config DRM_ATOMIC_SRO_REFRESH_KUNIT_TEST
-+	tristate "KUnit tests for the DRM state readout refresh rate helpers" if !KUNIT_ALL_TESTS
-+	depends on DRM && KUNIT && COMMON_CLK
-+	select DRM_KUNIT_TEST_HELPERS
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds unit tests for the DRM helpers deriving a refresh
-+	  rate from a pixel clock when reading out the hardware state.
-+	  They run on a mock clock, and thus need the common clock
-+	  framework. This option is not useful for distributions or
-+	  general kernels, but only for kernel developers working on DRM
-+	  and associated drivers.
-+
-+	  For more information on KUnit and unit tests in general,
-+	  please refer to the KUnit documentation in
-+	  Documentation/dev-tools/kunit/.
-+
-+	  If in doubt, say "N".
-+
- config DRM_TTM_KUNIT_TEST
- 	tristate "KUnit tests for TTM" if !KUNIT_ALL_TESTS
- 	depends on DRM && KUNIT && MMU && (UML || COMPILE_TEST)
- 	select DRM_TTM
- 	select DRM_BUDDY
-diff --git a/drivers/gpu/drm/drm_atomic_state_readout_helper.c b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
-index b086061c9d17..8a9039aa50d2 100644
---- a/drivers/gpu/drm/drm_atomic_state_readout_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
-@@ -16,11 +16,15 @@
- #include <drm/drm_plane.h>
- #include <drm/drm_print.h>
- #include <drm/drm_rect.h>
- #include <drm/drm_vblank.h>
- 
-+#include <linux/clk.h>
- #include <linux/gfp.h>
-+#include <linux/limits.h>
-+#include <linux/math.h>
-+#include <linux/math64.h>
- #include <linux/sched/mm.h>
- #include <linux/slab.h>
- 
- static void drm_atomic_helper_sro_gem_dma_free(struct drm_gem_object *gem_obj)
++#include <drm/drm_atomic_state_readout_helper.h>
+ #include <drm/drm_blend.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_fb_dma_helper.h>
+ #include <drm/drm_framebuffer.h>
+ #include <drm/drm_gem_dma_helper.h>
+@@ -1149,10 +1150,16 @@ void dispc_vp_enable(struct dispc_device *dispc, u32 hw_videoport)
  {
-@@ -133,10 +137,187 @@ drm_atomic_helper_sro_create_gem_dma_object(struct drm_device *dev,
- 
- 	return dma_obj;
+ 	VP_REG_FLD_MOD(dispc, hw_videoport, DISPC_VP_CONTROL, 1,
+ 		       DISPC_VP_CONTROL_ENABLE_MASK);
  }
- EXPORT_SYMBOL(drm_atomic_helper_sro_create_gem_dma_object);
  
-+static unsigned long calc_pixel_clock_hz(unsigned int htotal,
-+					 unsigned int vtotal,
-+					 unsigned int refresh,
-+					 unsigned int freq_div)
++bool dispc_vp_is_enabled(struct dispc_device *dispc, u32 hw_videoport)
 +{
-+	u64 rate = (u64)htotal * vtotal * refresh;
-+
-+	return div_u64(rate * 1000, freq_div);
++	return FIELD_GET(DISPC_VP_CONTROL_ENABLE_MASK,
++			 dispc_vp_read(dispc, hw_videoport, DISPC_VP_CONTROL));
 +}
 +
-+static bool pixel_clock_within_tolerance(unsigned long expected,
-+					 unsigned long actual,
-+					 unsigned int tolerance)
+ void dispc_vp_disable(struct dispc_device *dispc, u32 hw_videoport)
+ {
+ 	VP_REG_FLD_MOD(dispc, hw_videoport, DISPC_VP_CONTROL, 0,
+ 		       DISPC_VP_CONTROL_ENABLE_MASK);
+ }
+@@ -1399,10 +1406,155 @@ int dispc_vp_set_clk_rate(struct dispc_device *dispc, u32 hw_videoport,
+ 		hw_videoport, clk_get_rate(dispc->vp_clk[hw_videoport]), rate);
+ 
+ 	return 0;
+ }
+ 
++int dispc_vp_readout_mode(struct dispc_device *dispc,
++			  u32 hw_videoport,
++			  struct drm_display_mode *mode)
 +{
-+	unsigned long long lowest = (unsigned long long)expected * (1000 - tolerance);
-+	unsigned long long highest = (unsigned long long)expected * (1000 + tolerance);
++	struct tidss_device *tidss = dispc->tidss;
++	struct drm_device *dev = &tidss->ddev;
++	struct clk *clk = dispc->vp_clk[hw_videoport];
++	unsigned long pixel_clock;
++	unsigned int refresh;
++	u16 hdisplay, hfp, hsw, hbp;
++	u16 vdisplay, vfp, vsw, vbp;
++	u32 val;
 +
-+	do_div(lowest, 1000);
-+	do_div(highest, 1000);
++	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_SIZE_SCREEN);
++	hdisplay = FIELD_GET(DISPC_VP_SIZE_SCREEN_HDISPLAY_MASK, val) + 1;
++	vdisplay = FIELD_GET(DISPC_VP_SIZE_SCREEN_VDISPLAY_MASK, val) + 1;
 +
-+	return actual >= lowest && actual <= highest;
++	mode->hdisplay = hdisplay;
++	mode->vdisplay = vdisplay;
++
++	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_TIMING_H);
++	hsw = FIELD_GET(DISPC_VP_TIMING_H_SYNC_PULSE_MASK, val) + 1;
++	hfp = FIELD_GET(DISPC_VP_TIMING_H_FRONT_PORCH_MASK, val) + 1;
++	hbp = FIELD_GET(DISPC_VP_TIMING_H_BACK_PORCH_MASK, val) + 1;
++
++	mode->hsync_start = hdisplay + hfp;
++	mode->hsync_end = hdisplay + hfp + hsw;
++	mode->htotal = hdisplay + hfp + hsw + hbp;
++
++	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_TIMING_V);
++	vsw = FIELD_GET(DISPC_VP_TIMING_V_SYNC_PULSE_MASK, val) + 1;
++	vfp = FIELD_GET(DISPC_VP_TIMING_V_FRONT_PORCH_MASK, val);
++	vbp = FIELD_GET(DISPC_VP_TIMING_V_BACK_PORCH_MASK, val);
++
++	mode->vsync_start = vdisplay + vfp;
++	mode->vsync_end = vdisplay + vfp + vsw;
++	mode->vtotal = vdisplay + vfp + vsw + vbp;
++
++	/*
++	 * Tolerate the same 5% difference that dispc_vp_set_clk_rate()
++	 * accepts when programming the clock.
++	 */
++	refresh = drm_atomic_helper_sro_find_refresh_rate_with_tolerance(dev,
++									     clk,
++									     mode->htotal,
++									     mode->vtotal,
++									     50,
++									     &pixel_clock);
++	if (!refresh)
++		return -EINVAL;
++
++	mode->clock = pixel_clock / 1000;
++
++	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_POL_FREQ);
++	if (FIELD_GET(DISPC_VP_POL_FREQ_IVS_MASK, val))
++		mode->flags |= DRM_MODE_FLAG_NVSYNC;
++	else
++		mode->flags |= DRM_MODE_FLAG_PVSYNC;
++
++	if (FIELD_GET(DISPC_VP_POL_FREQ_IHS_MASK, val))
++		mode->flags |= DRM_MODE_FLAG_NHSYNC;
++	else
++		mode->flags |= DRM_MODE_FLAG_PHSYNC;
++
++	mode->type |= DRM_MODE_TYPE_DRIVER;
++	drm_mode_set_name(mode);
++	drm_mode_set_crtcinfo(mode, 0);
++
++	return 0;
 +}
 +
-+static const unsigned int refresh_tries[] = {30, 50, 60};
-+static const unsigned int refresh_factors_tries[] = {1000, 1001};
-+
-+/**
-+ * drm_atomic_helper_sro_find_refresh_rate_with_tolerance - match a clock to a refresh rate
-+ * @dev: DRM device
-+ * @clk: pixel clock driving the display
-+ * @htotal: total horizontal size of the mode, blanking included
-+ * @vtotal: total vertical size of the mode, blanking included
-+ * @tolerance: maximum difference between the rate of @clk and the pixel
-+ *             clock of a standard mode, in per mille. Must be lower
-+ *             than 1000.
-+ * @pixel_clock_hz: optional location to store the pixel clock rate of
-+ *                  the matching standard mode, in Hz
-+ *
-+ * The timings a driver reads out of the hardware don't hold the refresh
-+ * rate, which a &struct drm_display_mode needs. The driver can derive it
-+ * from the rate of the pixel clock instead, assuming that the mode uses
-+ * one of the 30, 50 and 60 Hz standard refresh rates, with or without
-+ * the 1000/1001 factor of the NTSC compatible ones (29.97 and 59.94 Hz,
-+ * for example).
-+ *
-+ * This function computes the pixel clock rate each of those refresh
-+ * rates would require for @htotal and @vtotal, and picks the one
-+ * closest to the rate of @clk.
-+ *
-+ * The refresh rate it returns is the nominal one, 60 for 59.94 Hz. The
-+ * 1000/1001 factor is only visible in @pixel_clock_hz, which is set to
-+ * the pixel clock rate of the standard mode, not to the actual rate of
-+ * @clk. It is left untouched if no standard mode matches.
-+ *
-+ * Returns:
-+ * The refresh rate in Hz, which is either 30, 50 or 60, or 0 if the
-+ * rate of @clk is further than @tolerance from the pixel clock of every
-+ * standard mode, or if @tolerance is invalid.
-+ */
-+unsigned int
-+drm_atomic_helper_sro_find_refresh_rate_with_tolerance(struct drm_device *dev,
-+						       struct clk *clk,
-+						       unsigned int htotal,
-+						       unsigned int vtotal,
-+						       unsigned int tolerance,
-+						       unsigned long *pixel_clock_hz)
++int dispc_vp_get_bus_format(struct dispc_device *dispc, u32 hw_videoport,
++			    u32 *bus_fmt)
 +{
-+	unsigned long actual_clk_rate = clk_get_rate(clk);
-+	unsigned long best_clk_rate = 0;
-+	unsigned long best_rate_diff = ULONG_MAX;
-+	unsigned int best_refresh = 0;
-+	unsigned int i, j;
++	static const u32 datalines_to_width[] = { 12, 16, 18, 24, 30, 36 };
++	struct tidss_device *tidss = dispc->tidss;
++	struct drm_device *dev = &tidss->ddev;
++	u32 datalines, data_width;
++	unsigned int i;
 +
-+	if (tolerance >= 1000)
-+		return 0;
++	datalines = VP_REG_GET(dispc, hw_videoport, DISPC_VP_CONTROL,
++			       DISPC_VP_CONTROL_DATALINES_MASK);
 +
-+	drm_dbg(dev, "Actual clock rate is %lu\n", actual_clk_rate);
++	if (datalines < ARRAY_SIZE(datalines_to_width)) {
++		data_width = datalines_to_width[datalines];
++	} else {
++		drm_dbg(dev, "Unknown DATALINES encoding %u on %s\n",
++			datalines, dispc->feat->vp_name[hw_videoport]);
++		return -EINVAL;
++	}
 +
-+	for (i = 0; i < ARRAY_SIZE(refresh_tries); i++) {
-+		for (j = 0; j < ARRAY_SIZE(refresh_factors_tries); j++) {
-+			unsigned int try_refresh = refresh_tries[i];
-+			unsigned int try_factor = refresh_factors_tries[j];
-+			unsigned long try_clk_rate = calc_pixel_clock_hz(htotal,
-+									 vtotal,
-+									 try_refresh,
-+									 try_factor);
-+			unsigned long diff;
++	if (dispc_vp_is_am65x_oldi(dispc->feat, hw_videoport)) {
++		u32 oldi_cfg = dispc_vp_read(dispc, hw_videoport,
++					     DISPC_VP_DSS_OLDI_CFG);
++		u32 map = FIELD_GET(DISPC_VP_DSS_OLDI_CFG_MAP_MASK, oldi_cfg);
 +
-+			drm_dbg(dev, "Evaluating refresh %u, factor %u, rate %lu\n",
-+				try_refresh, try_factor, try_clk_rate);
-+
-+			if (try_clk_rate == actual_clk_rate) {
-+				drm_dbg(dev, "Found exact match. Stopping.\n");
-+				best_refresh = try_refresh;
-+				best_clk_rate = try_clk_rate;
-+				goto out;
++		for (i = 0; i < ARRAY_SIZE(dispc_bus_formats); i++) {
++			if (dispc_bus_formats[i].is_oldi_fmt &&
++			    dispc_bus_formats[i].data_width == data_width &&
++			    dispc_bus_formats[i].am65x_oldi_mode_reg_val == map) {
++				*bus_fmt = dispc_bus_formats[i].bus_fmt;
++				return 0;
 +			}
++		}
 +
-+			diff = abs_diff(actual_clk_rate, try_clk_rate);
-+			if (diff < best_rate_diff) {
-+				drm_dbg(dev, "Found new candidate. Difference is %lu\n", diff);
-+				best_refresh = try_refresh;
-+				best_clk_rate = try_clk_rate;
-+				best_rate_diff = diff;
-+			}
++		drm_dbg(dev, "Unknown OLDI mapping %u on %s\n", map,
++			dispc->feat->vp_name[hw_videoport]);
++		return -EINVAL;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(dispc_bus_formats); i++) {
++		if (!dispc_bus_formats[i].is_oldi_fmt &&
++		    dispc_bus_formats[i].data_width == data_width) {
++			*bus_fmt = dispc_bus_formats[i].bus_fmt;
++			return 0;
 +		}
 +	}
 +
-+	/*
-+	 * The clock rate doesn't exactly match any standard refresh
-+	 * rate, but the clock driver might not be able to produce the
-+	 * exact rate and round it instead. Accept the closest standard
-+	 * rate if the clock is within the tolerance of its pixel clock.
-+	 *
-+	 * Otherwise, the mode we would report would be plain wrong.
-+	 * Report the configuration as unsupported by returning 0, so
-+	 * that the caller falls back on the regular initialization
-+	 * path.
-+	 */
-+	if (!pixel_clock_within_tolerance(best_clk_rate, actual_clk_rate, tolerance)) {
-+		drm_dbg_atomic(dev,
-+			       "Clock rate %lu doesn't match any standard refresh rate\n",
-+			       actual_clk_rate);
++	return -EINVAL;
++}
++
++u32 dispc_vp_get_bus_flags(struct dispc_device *dispc, u32 hw_videoport)
++{
++	u32 flags = 0;
++	u32 val;
++
++	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_POL_FREQ);
++	if (FIELD_GET(DISPC_VP_POL_FREQ_IPC_MASK, val))
++		flags |= DRM_BUS_FLAG_PIXDATA_DRIVE_NEGEDGE;
++	else
++		flags |= DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE;
++
++	if (FIELD_GET(DISPC_VP_POL_FREQ_IEO_MASK, val))
++		flags |= DRM_BUS_FLAG_DE_LOW;
++	else
++		flags |= DRM_BUS_FLAG_DE_HIGH;
++
++	if (FIELD_GET(DISPC_VP_POL_FREQ_RF_MASK, val))
++		flags |= DRM_BUS_FLAG_SYNC_DRIVE_POSEDGE;
++	else
++		flags |= DRM_BUS_FLAG_SYNC_DRIVE_NEGEDGE;
++
++	return flags;
++}
++
+ /* OVR */
+ static void dispc_k2g_ovr_set_plane(struct dispc_device *dispc,
+ 				    u32 hw_plane, u32 hw_videoport,
+ 				    u32 x, u32 y, u32 layer)
+ {
+@@ -1471,10 +1623,97 @@ void dispc_ovr_enable_layer(struct dispc_device *dispc,
+ 
+ 	OVR_REG_FLD_MOD(dispc, hw_videoport, DISPC_OVR_ATTRIBUTES(layer),
+ 			!!enable, DISPC_OVR_ATTRIBUTES_ENABLE_MASK);
+ }
+ 
++/**
++ * dispc_ovr_get_plane - find the overlay layer a plane is routed to
++ * @dispc: the dispc
++ * @hw_plane: the plane to look for
++ * @hw_videoport: returned video port the plane is routed to
++ * @x: returned X position of the plane
++ * @y: returned Y position of the plane
++ * @layer: returned overlay layer index the plane is routed to
++ *
++ * Reads the overlay manager registers to find which video port, at
++ * which position and in which layer, a plane is currently routed to.
++ * The layer index matches the normalized zpos the plane was committed
++ * with, as that is what dispc_ovr_set_plane() uses as the layer index.
++ *
++ * The CHANNELIN field of a disabled layer keeps its stale value, so
++ * only the enabled layers are considered.
++ *
++ * RETURNS:
++ *
++ * 0 on success, -ENODEV if the plane is not routed to any enabled
++ * overlay layer.
++ */
++int dispc_ovr_get_plane(struct dispc_device *dispc, u32 hw_plane,
++			u32 *hw_videoport, int *x, int *y, u32 *layer)
++{
++	u32 vp, l;
++
++	switch (dispc->feat->subrev) {
++	case DISPC_K2G: {
++		u32 val;
++
++		/*
++		 * On K2G there is only one plane and no overlay
++		 * manager: the position is programmed in the VID
++		 * pipeline registers.
++		 */
++		val = dispc_vid_read(dispc, hw_plane, DISPC_VID_K2G_POSITION);
++		*hw_videoport = 0;
++		*layer = 0;
++		*x = val & 0xffff;
++		*y = val >> 16;
 +		return 0;
 +	}
++	case DISPC_AM625:
++	case DISPC_AM62L:
++	case DISPC_AM65X:
++	case DISPC_J721E:
++		for (vp = 0; vp < dispc->feat->num_vps; vp++) {
++			for (l = 0; l < dispc->feat->num_vids; l++) {
++				u32 attrs = dispc_ovr_read(dispc, vp,
++							   DISPC_OVR_ATTRIBUTES(l));
 +
-+out:
-+	drm_dbg_atomic(dev, "Best candidate is %u Hz, pixel clock rate %lu Hz",
-+		       best_refresh, best_clk_rate);
++				if (!(attrs & DISPC_OVR_ATTRIBUTES_ENABLE_MASK))
++					continue;
 +
-+	if (pixel_clock_hz)
-+		*pixel_clock_hz = best_clk_rate;
++				if (FIELD_GET(DISPC_OVR_ATTRIBUTES_CHANNELIN_MASK,
++					      attrs) != dispc->feat->vid_info[hw_plane].hw_id)
++					continue;
 +
-+	return best_refresh;
++				*hw_videoport = vp;
++				*layer = l;
++
++				if (dispc->feat->subrev == DISPC_J721E) {
++					u32 attrs2 = dispc_ovr_read(dispc, vp,
++								    DISPC_OVR_ATTRIBUTES2(l));
++
++					*x = FIELD_GET(DISPC_OVR_ATTRIBUTES2_POSX_MASK,
++						       attrs2);
++					*y = FIELD_GET(DISPC_OVR_ATTRIBUTES2_POSY_MASK,
++						       attrs2);
++				} else {
++					*x = FIELD_GET(DISPC_OVR_ATTRIBUTES_POSX_MASK,
++						       attrs);
++					*y = FIELD_GET(DISPC_OVR_ATTRIBUTES_POSY_MASK,
++						       attrs);
++				}
++
++				return 0;
++			}
++		}
++
++		return -ENODEV;
++	default:
++		return -ENODEV;
++	}
 +}
-+EXPORT_SYMBOL(drm_atomic_helper_sro_find_refresh_rate_with_tolerance);
 +
-+/**
-+ * drm_atomic_helper_sro_find_refresh_rate - match a clock to a refresh rate
-+ * @dev: DRM device
-+ * @clk: pixel clock driving the display
-+ * @htotal: total horizontal size of the mode, blanking included
-+ * @vtotal: total vertical size of the mode, blanking included
-+ * @pixel_clock_hz: optional location to store the pixel clock rate of
-+ *                  the matching standard mode, in Hz
-+ *
-+ * Same as drm_atomic_helper_sro_find_refresh_rate_with_tolerance(),
-+ * with a tolerance of 0.5%, which is the one VESA DMT defines for the
-+ * pixel clock.
-+ *
-+ * Returns:
-+ * The refresh rate in Hz, which is either 30, 50 or 60, or 0 if the
-+ * rate of @clk is further than 0.5% from the pixel clock of every
-+ * standard mode.
-+ */
-+unsigned int
-+drm_atomic_helper_sro_find_refresh_rate(struct drm_device *dev,
-+					struct clk *clk,
-+					unsigned int htotal,
-+					unsigned int vtotal,
-+					unsigned long *pixel_clock_hz)
+ /* CSC */
+ enum csc_ctm {
+ 	CSC_RR, CSC_RG, CSC_RB,
+ 	CSC_GR, CSC_GG, CSC_GB,
+ 	CSC_BR, CSC_BG, CSC_BB,
+@@ -2043,10 +2282,21 @@ static const struct {
+ 	{ DRM_FORMAT_UYVY, 0x3f, },
+ 
+ 	{ DRM_FORMAT_NV12, 0x3d, },
+ };
+ 
++static u32 dispc_plane_find_fourcc_by_dss_code(u8 code)
 +{
-+	/*
-+	 * VESA DMT defines a tolerance of 0.5% on the pixel clock,
-+	 * while the CVT spec reuses that tolerance in its examples, so
-+	 * it looks to be a good default tolerance. Define it to 5 per
-+	 * mille to avoid floating point operations.
-+	 */
-+	return drm_atomic_helper_sro_find_refresh_rate_with_tolerance(dev,
-+									  clk,
-+									  htotal,
-+									  vtotal,
-+									  5,
-+									  pixel_clock_hz);
-+}
-+EXPORT_SYMBOL(drm_atomic_helper_sro_find_refresh_rate);
++	unsigned int i;
 +
- static int
- drm_atomic_helper_sro_readout_plane_state(struct drm_device *dev,
- 					  struct drm_atomic_sro_state *state,
- 					  struct drm_plane *plane)
++	for (i = 0; i < ARRAY_SIZE(dispc_color_formats); ++i)
++		if (dispc_color_formats[i].dss_code == code)
++			return dispc_color_formats[i].fourcc;
++
++	return 0;
++}
++
+ static void dispc_plane_set_pixel_format(struct dispc_device *dispc,
+ 					 u32 hw_plane, u32 fourcc)
  {
-diff --git a/drivers/gpu/drm/tests/.kunitconfig b/drivers/gpu/drm/tests/.kunitconfig
-index 5be8e71f45d5..0710a9f4c927 100644
---- a/drivers/gpu/drm/tests/.kunitconfig
-+++ b/drivers/gpu/drm/tests/.kunitconfig
-@@ -1,5 +1,7 @@
- CONFIG_KUNIT=y
-+CONFIG_COMMON_CLK=y
- CONFIG_DRM=y
- CONFIG_DRM_VKMS=y
- CONFIG_DRM_FBDEV_EMULATION=y
- CONFIG_DRM_KUNIT_TEST=y
-+CONFIG_DRM_ATOMIC_SRO_REFRESH_KUNIT_TEST=y
-diff --git a/drivers/gpu/drm/tests/Makefile b/drivers/gpu/drm/tests/Makefile
-index b11a07094b32..79125515bd0e 100644
---- a/drivers/gpu/drm/tests/Makefile
-+++ b/drivers/gpu/drm/tests/Makefile
-@@ -27,6 +27,9 @@ obj-$(CONFIG_DRM_KUNIT_TEST) += \
- 	drm_rect_test.o \
- 	drm_sysfb_modeset_test.o \
- 	drm_fixp_test.o \
- 	drm_kunit_edid.o
+ 	unsigned int i;
  
-+obj-$(CONFIG_DRM_ATOMIC_SRO_REFRESH_KUNIT_TEST) += \
-+	drm_atomic_state_readout_refresh_test.o
-+
- CFLAGS_drm_mm_test.o := $(DISABLE_STRUCTLEAK_PLUGIN)
-diff --git a/drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.c b/drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.c
-new file mode 100644
-index 000000000000..8b5187385132
---- /dev/null
-+++ b/drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.c
-@@ -0,0 +1,323 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Kunit test for the DRM atomic state readout refresh rate helpers
-+ */
-+
-+#include <drm/drm_atomic_state_readout_helper.h>
-+#include <drm/drm_device.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_kunit_helpers.h>
-+
-+#include <kunit/clk.h>
-+#include <kunit/test.h>
-+
-+#include <linux/clk.h>
-+#include <linux/clk-provider.h>
-+
-+/*
-+ * The helpers only read the rate of the clock, so the tests drive them
-+ * with a mock clock that reports whatever rate it was created with.
-+ */
-+
-+struct sro_refresh_test_clk {
-+	struct clk_hw hw;
-+	unsigned long rate;
-+};
-+
-+static unsigned long
-+sro_refresh_test_clk_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
+@@ -2208,16 +2458,105 @@ void dispc_plane_setup(struct dispc_device *dispc, u32 hw_plane,
+ 	else
+ 		VID_REG_FLD_MOD(dispc, hw_plane, DISPC_VID_ATTRIBUTES, 0,
+ 				DISPC_VID_ATTRIBUTES_PREMULTIPLYALPHA_MASK);
+ }
+ 
++void dispc_plane_get_picture_size(struct dispc_device *dispc, u32 hw_plane,
++				  unsigned int *width, unsigned int *height)
 +{
-+	struct sro_refresh_test_clk *tclk =
-+		container_of(hw, struct sro_refresh_test_clk, hw);
++	u32 val;
++	u16 w, h;
 +
-+	return tclk->rate;
++	val = dispc_vid_read(dispc, hw_plane, DISPC_VID_PICTURE_SIZE);
++	w = FIELD_GET(DISPC_VID_PICTURE_SIZE_MEMSIZEX_MASK, val);
++	h = FIELD_GET(DISPC_VID_PICTURE_SIZE_MEMSIZEY_MASK, val);
++
++	*width = w + 1;
++	*height = h + 1;
 +}
 +
-+static const struct clk_ops sro_refresh_test_clk_ops = {
-+	.recalc_rate = sro_refresh_test_clk_recalc_rate,
-+};
-+
-+static struct clk *sro_refresh_test_clk_create(struct kunit *test,
-+					       unsigned long rate)
++void dispc_plane_get_size(struct dispc_device *dispc, u32 hw_plane,
++			  unsigned int *width, unsigned int *height)
 +{
-+	struct clk_init_data init = {
-+		.name = "sro-refresh-test-clk",
-+		.ops = &sro_refresh_test_clk_ops,
-+	};
-+	struct sro_refresh_test_clk *tclk;
-+	struct clk *clk;
-+	int ret;
++	bool lite = dispc->feat->vid_info[hw_plane].is_lite;
 +
-+	tclk = kunit_kzalloc(test, sizeof(*tclk), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, tclk);
-+
-+	tclk->rate = rate;
-+	tclk->hw.init = &init;
-+
-+	ret = clk_hw_register_kunit(test, NULL, &tclk->hw);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	clk = clk_hw_get_clk_kunit(test, &tclk->hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-+
-+	return clk;
++	if (!lite) {
++		u32 val = dispc_vid_read(dispc, hw_plane, DISPC_VID_SIZE);
++		*width = FIELD_GET(DISPC_VID_SIZE_SIZEX_MASK, val) + 1;
++		*height = FIELD_GET(DISPC_VID_SIZE_SIZEY_MASK, val) + 1;
++	} else {
++		dispc_plane_get_picture_size(dispc, hw_plane, width, height);
++	}
 +}
 +
-+struct sro_refresh_test_priv {
-+	struct drm_device drm;
-+};
-+
-+static struct drm_device *sro_refresh_test_drm_create(struct kunit *test)
++const struct drm_format_info *
++dispc_plane_get_current_format(struct dispc_device *dispc, u32 hw_plane)
 +{
-+	struct sro_refresh_test_priv *priv;
-+	struct device *dev;
++	const struct drm_format_info *info;
++	u32 fourcc;
++	u32 val;
 +
-+	dev = drm_kunit_helper_alloc_device(test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
++	val = dispc_vid_read(dispc, hw_plane, DISPC_VID_ATTRIBUTES);
++	fourcc = dispc_plane_find_fourcc_by_dss_code(
++		FIELD_GET(DISPC_VID_ATTRIBUTES_FORMAT_MASK, val));
++	if (!fourcc)
++		return ERR_PTR(-EINVAL);
 +
-+	priv = drm_kunit_helper_alloc_drm_device(test, dev,
-+						 struct sro_refresh_test_priv,
-+						 drm, DRIVER_MODESET);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++	info = drm_format_info(fourcc);
++	if (!info)
++		return ERR_PTR(-EINVAL);
 +
-+	return &priv->drm;
++	return info;
 +}
 +
-+/* Value of the pixel clock the helpers must leave untouched on failure */
-+#define SRO_REFRESH_TEST_UNSET	-1UL
-+
-+/* Use drm_atomic_helper_sro_find_refresh_rate() and its tolerance */
-+#define SRO_REFRESH_TEST_DEFAULT_TOLERANCE	-1
-+
-+struct sro_refresh_test_case {
-+	const char *desc;
-+	unsigned int htotal;
-+	unsigned int vtotal;
-+	unsigned long clk_rate;
-+	int tolerance;
-+	unsigned int refresh;
-+	unsigned long pixel_clock;
-+};
-+
-+/*
-+ * The tolerance of the default helper is 5 per mille, so the bounds are
-+ * 99.5% and 100.5% of the pixel clock of the standard mode. The
-+ * 1920x1080 mode, 2200x1125 once blanking is included, runs at
-+ * 148.5 MHz at 60 Hz, and 74.175824 MHz at 29.97 Hz.
-+ */
-+static const struct sro_refresh_test_case sro_refresh_test_cases[] = {
-+	{
-+		.desc = "1080p60",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 148500000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 60, .pixel_clock = 148500000,
-+	},
-+	{
-+		.desc = "1080p59.94",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 148351648,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 60, .pixel_clock = 148351648,
-+	},
-+	{
-+		.desc = "1080p50",
-+		.htotal = 2640, .vtotal = 1125, .clk_rate = 148500000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 50, .pixel_clock = 148500000,
-+	},
-+	{
-+		.desc = "1080p30",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 74250000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 30, .pixel_clock = 74250000,
-+	},
-+	{
-+		.desc = "1080p29.97",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 74175824,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 30, .pixel_clock = 74175824,
-+	},
-+	{
-+		.desc = "720p50",
-+		.htotal = 1980, .vtotal = 750, .clk_rate = 74250000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 50, .pixel_clock = 74250000,
-+	},
-+	{
-+		.desc = "VGA at 25.175 MHz reports the 59.94 Hz pixel clock",
-+		.htotal = 800, .vtotal = 525, .clk_rate = 25175000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 60, .pixel_clock = 25174825,
-+	},
-+	{
-+		.desc = "clock 0.4% above the standard rate",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 149094000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 60, .pixel_clock = 148500000,
-+	},
-+	{
-+		.desc = "clock on the upper bound",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 149242500,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 60, .pixel_clock = 148500000,
-+	},
-+	{
-+		.desc = "clock above the upper bound",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 149242501,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
-+	},
-+	{
-+		.desc = "clock on the lower bound",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 73804944,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 30, .pixel_clock = 74175824,
-+	},
-+	{
-+		.desc = "clock below the lower bound",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 73804943,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
-+	},
-+	{
-+		.desc = "clock 0.6% above the standard rate",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 149391000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
-+	},
-+	{
-+		.desc = "clock 0.6% above the standard rate, 1% tolerance",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 149391000,
-+		.tolerance = 10,
-+		.refresh = 60, .pixel_clock = 148500000,
-+	},
-+	{
-+		.desc = "exact clock, no tolerance",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 148500000,
-+		.tolerance = 0,
-+		.refresh = 60, .pixel_clock = 148500000,
-+	},
-+	{
-+		.desc = "clock 1 Hz off, no tolerance",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 148500001,
-+		.tolerance = 0,
-+		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
-+	},
-+	{
-+		.desc = "clock matching no standard rate",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 100000000,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
-+	},
-+	{
-+		.desc = "stopped clock",
-+		.htotal = 2200, .vtotal = 1125, .clk_rate = 0,
-+		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
-+		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
-+	},
-+};
-+
-+static void sro_refresh_test_desc(const struct sro_refresh_test_case *c,
-+				  char *desc)
++u8 dispc_plane_get_global_alpha(struct dispc_device *dispc, u32 hw_plane)
 +{
-+	strscpy(desc, c->desc, KUNIT_PARAM_DESC_SIZE);
++	return FIELD_GET(DISPC_VID_GLOBAL_ALPHA_GLOBALALPHA_MASK,
++			 dispc_vid_read(dispc, hw_plane,
++					DISPC_VID_GLOBAL_ALPHA));
 +}
 +
-+KUNIT_ARRAY_PARAM(sro_refresh, sro_refresh_test_cases, sro_refresh_test_desc);
-+
-+/*
-+ * Test that drm_atomic_helper_sro_find_refresh_rate() and its
-+ * tolerance variant return the nominal refresh rate, 30, 50 or 60 Hz,
-+ * and the pixel clock rate of the standard mode, whose pixel clock is
-+ * the closest to the rate of the clock, as long as it is within the
-+ * tolerance, boundaries included. Otherwise, they return 0 and leave
-+ * the pixel clock rate untouched.
-+ */
-+static void drm_test_sro_refresh_from_clk(struct kunit *test)
++dma_addr_t dispc_plane_get_dma_addr(struct dispc_device *dispc, u32 hw_plane)
 +{
-+	const struct sro_refresh_test_case *c = test->param_value;
-+	unsigned long pixel_clock = SRO_REFRESH_TEST_UNSET;
-+	struct drm_device *drm;
-+	unsigned int refresh;
-+	struct clk *clk;
++	u64 lo = dispc_vid_read(dispc, hw_plane, DISPC_VID_BA_0);
++	u64 hi = dispc_vid_read(dispc, hw_plane, DISPC_VID_BA_EXT_0);
 +
-+	drm = sro_refresh_test_drm_create(test);
-+	clk = sro_refresh_test_clk_create(test, c->clk_rate);
++	return (hi << 32) | lo;
++}
 +
-+	if (c->tolerance == SRO_REFRESH_TEST_DEFAULT_TOLERANCE)
-+		refresh = drm_atomic_helper_sro_find_refresh_rate(drm, clk,
-+								  c->htotal,
-+								  c->vtotal,
-+								  &pixel_clock);
++u32 dispc_plane_get_pixel_inc(struct dispc_device *dispc, u32 hw_plane)
++{
++	return dispc_vid_read(dispc, hw_plane, DISPC_VID_PIXEL_INC);
++}
++
++u32 dispc_plane_get_row_inc(struct dispc_device *dispc, u32 hw_plane)
++{
++	return dispc_vid_read(dispc, hw_plane, DISPC_VID_ROW_INC);
++}
++
++u16 dispc_plane_get_blend_mode(struct dispc_device *dispc, u32 hw_plane)
++{
++	u32 val = dispc_vid_read(dispc, hw_plane, DISPC_VID_ATTRIBUTES);
++
++	if (FIELD_GET(DISPC_VID_ATTRIBUTES_PREMULTIPLYALPHA_MASK, val))
++		return DRM_MODE_BLEND_PREMULTI;
 +	else
-+		refresh = drm_atomic_helper_sro_find_refresh_rate_with_tolerance(drm,
-+										 clk,
-+										 c->htotal,
-+										 c->vtotal,
-+										 c->tolerance,
-+										 &pixel_clock);
-+
-+	KUNIT_EXPECT_EQ(test, refresh, c->refresh);
-+	KUNIT_EXPECT_EQ(test, pixel_clock, c->pixel_clock);
++		return DRM_MODE_BLEND_COVERAGE;
 +}
 +
-+/*
-+ * Test that drm_atomic_helper_sro_find_refresh_rate() accepts a
-+ * NULL pixel clock pointer, for the callers that only need the refresh
-+ * rate.
-+ */
-+static void drm_test_sro_refresh_from_clk_no_pixel_clock(struct kunit *test)
+ void dispc_plane_enable(struct dispc_device *dispc, u32 hw_plane, bool enable)
+ {
+ 	VID_REG_FLD_MOD(dispc, hw_plane, DISPC_VID_ATTRIBUTES, !!enable,
+ 			DISPC_VID_ATTRIBUTES_ENABLE_MASK);
+ }
+ 
++bool dispc_plane_is_enabled(struct dispc_device *dispc, u32 hw_plane)
 +{
-+	struct drm_device *drm;
-+	unsigned int refresh;
-+	struct clk *clk;
-+
-+	drm = sro_refresh_test_drm_create(test);
-+	clk = sro_refresh_test_clk_create(test, 148500000);
-+
-+	refresh = drm_atomic_helper_sro_find_refresh_rate(drm, clk, 2200,
-+							  1125, NULL);
-+	KUNIT_EXPECT_EQ(test, refresh, 60);
++	return FIELD_GET(DISPC_VID_ATTRIBUTES_ENABLE_MASK,
++			 dispc_vid_read(dispc, hw_plane, DISPC_VID_ATTRIBUTES));
 +}
 +
-+/*
-+ * Test that drm_atomic_helper_sro_find_refresh_rate_with_tolerance()
-+ * rejects a tolerance of 1000 per mille or more, since it would accept
-+ * any rate, and returns 0 without touching the pixel clock rate.
-+ */
-+static void drm_test_sro_refresh_from_clk_invalid_tolerance(struct kunit *test)
+ static u32 dispc_vid_get_fifo_size(struct dispc_device *dispc, u32 hw_plane)
+ {
+ 	return VID_REG_GET(dispc, hw_plane, DISPC_VID_BUF_SIZE_STATUS,
+ 			   DISPC_VID_BUF_SIZE_STATUS_BUFSIZE_MASK);
+ }
+@@ -2371,15 +2710,19 @@ static void dispc_vp_init(struct dispc_device *dispc)
+ 	for (i = 0; i < dispc->feat->num_vps; i++) {
+ 		/* Enable the gamma Shadow bit-field for all VPs*/
+ 		VP_REG_FLD_MOD(dispc, i, DISPC_VP_CONFIG, 1,
+ 			       DISPC_VP_CONFIG_GAMMAENABLE_MASK);
+ 
+-		if (dispc->feat->has_vp_control_dpienable) {
+-			/* Disable DPIENABLE for all VPs */
++		/*
++		 * Disable DPIENABLE for all VPs, but the ones left
++		 * enabled, by the firmware for example, so that their
++		 * output keeps running and can be read out.
++		 */
++		if (dispc->feat->has_vp_control_dpienable &&
++		    !dispc_vp_is_enabled(dispc, i))
+ 			VP_REG_FLD_MOD(dispc, i, DISPC_VP_CONTROL, 0,
+ 				       DISPC_VP_CONTROL_DPIENABLE_MASK);
+-		}
+ 	}
+ }
+ 
+ static void dispc_initial_config(struct dispc_device *dispc)
+ {
+@@ -2706,15 +3049,21 @@ static void dispc_vp_set_color_mgmt(struct dispc_device *dispc,
+ 		dispc_k2g_vp_set_ctm(dispc, hw_videoport, ctm);
+ 	else
+ 		dispc_k3_vp_set_ctm(dispc, hw_videoport, ctm);
+ }
+ 
++void dispc_vp_set_dpi_output(struct dispc_device *dispc, u32 hw_videoport,
++			     bool dpi_output)
 +{
-+	unsigned long pixel_clock = SRO_REFRESH_TEST_UNSET;
-+	struct drm_device *drm;
-+	unsigned int refresh;
-+	struct clk *clk;
-+
-+	drm = sro_refresh_test_drm_create(test);
-+	clk = sro_refresh_test_clk_create(test, 148500000);
-+
-+	refresh = drm_atomic_helper_sro_find_refresh_rate_with_tolerance(drm,
-+									     clk,
-+									     2200,
-+									     1125,
-+									     1000,
-+									     &pixel_clock);
-+	KUNIT_EXPECT_EQ(test, refresh, 0);
-+	KUNIT_EXPECT_EQ(test, pixel_clock, SRO_REFRESH_TEST_UNSET);
++	dispc->vp_data[hw_videoport].dpi_output = dpi_output;
 +}
 +
-+static struct kunit_case drm_atomic_sro_refresh_tests[] = {
-+	KUNIT_CASE_PARAM(drm_test_sro_refresh_from_clk, sro_refresh_gen_params),
-+	KUNIT_CASE(drm_test_sro_refresh_from_clk_no_pixel_clock),
-+	KUNIT_CASE(drm_test_sro_refresh_from_clk_invalid_tolerance),
-+	{}
-+};
-+
-+static struct kunit_suite drm_atomic_sro_refresh_test_suite = {
-+	.name = "drm_atomic_sro_refresh",
-+	.test_cases = drm_atomic_sro_refresh_tests,
-+};
-+
-+kunit_test_suite(drm_atomic_sro_refresh_test_suite);
-+
-+MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
-+MODULE_DESCRIPTION("Kunit test for the DRM atomic state readout refresh rate helpers");
-+MODULE_LICENSE("GPL");
-diff --git a/include/drm/drm_atomic_state_readout_helper.h b/include/drm/drm_atomic_state_readout_helper.h
-index 76d9ae00515c..8077d7f9774c 100644
---- a/include/drm/drm_atomic_state_readout_helper.h
-+++ b/include/drm/drm_atomic_state_readout_helper.h
-@@ -4,10 +4,11 @@
- #define DRM_ATOMIC_SRO_HELPER_H_
+ void dispc_vp_setup(struct dispc_device *dispc, u32 hw_videoport,
+ 		    const struct drm_crtc_state *state, bool newmodeset,
+ 		    bool dpi_output)
+ {
+-	dispc->vp_data[hw_videoport].dpi_output = dpi_output;
++	dispc_vp_set_dpi_output(dispc, hw_videoport, dpi_output);
+ 	dispc_vp_set_default_color(dispc, hw_videoport, 0);
+ 	dispc_vp_set_color_mgmt(dispc, hw_videoport, state, newmodeset);
+ }
  
- #include <linux/string_choices.h>
- #include <linux/types.h>
+ int dispc_runtime_suspend(struct dispc_device *dispc)
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.h b/drivers/gpu/drm/tidss/tidss_dispc.h
+index dcd4d3b18ef4..ce48c75b19ad 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.h
++++ b/drivers/gpu/drm/tidss/tidss_dispc.h
+@@ -109,14 +109,17 @@ dispc_irq_t dispc_read_and_clear_irqstatus(struct dispc_device *dispc);
  
-+struct clk;
- struct drm_atomic_commit;
- struct drm_atomic_sro_state;
- struct drm_bridge;
- struct drm_bridge_state;
- struct drm_connector;
-@@ -22,10 +23,24 @@ struct drm_printer;
+ void dispc_ovr_set_plane(struct dispc_device *dispc, u32 hw_plane,
+ 			 u32 hw_videoport, u32 x, u32 y, u32 layer);
+ void dispc_ovr_enable_layer(struct dispc_device *dispc,
+ 			    u32 hw_videoport, u32 layer, bool enable);
++int dispc_ovr_get_plane(struct dispc_device *dispc, u32 hw_plane,
++			u32 *hw_videoport, int *x, int *y, u32 *layer);
  
- struct drm_gem_dma_object *
- drm_atomic_helper_sro_create_gem_dma_object(struct drm_device *dev,
- 					    dma_addr_t dma_addr, size_t size);
+ void dispc_vp_prepare(struct dispc_device *dispc, u32 hw_videoport,
+ 		      const struct drm_crtc_state *state);
+ void dispc_vp_enable(struct dispc_device *dispc, u32 hw_videoport);
++bool dispc_vp_is_enabled(struct dispc_device *dispc, u32 hw_videoport);
+ void dispc_vp_disable(struct dispc_device *dispc, u32 hw_videoport);
+ void dispc_vp_unprepare(struct dispc_device *dispc, u32 hw_videoport);
+ bool dispc_vp_go_busy(struct dispc_device *dispc, u32 hw_videoport);
+ void dispc_vp_go(struct dispc_device *dispc, u32 hw_videoport);
+ int dispc_vp_bus_check(struct dispc_device *dispc, u32 hw_videoport,
+@@ -126,24 +129,44 @@ enum drm_mode_status dispc_vp_mode_valid(struct dispc_device *dispc,
+ 					 const struct drm_display_mode *mode);
+ int dispc_vp_enable_clk(struct dispc_device *dispc, u32 hw_videoport);
+ void dispc_vp_disable_clk(struct dispc_device *dispc, u32 hw_videoport);
+ int dispc_vp_set_clk_rate(struct dispc_device *dispc, u32 hw_videoport,
+ 			  unsigned long rate);
++void dispc_vp_set_dpi_output(struct dispc_device *dispc, u32 hw_videoport,
++			     bool dpi_output);
+ void dispc_vp_setup(struct dispc_device *dispc, u32 hw_videoport,
+ 		    const struct drm_crtc_state *state, bool newmodeset,
+ 		    bool dpi_output);
++int dispc_vp_readout_mode(struct dispc_device *dispc,
++			  u32 hw_videoport,
++			  struct drm_display_mode *mode);
++int dispc_vp_get_bus_format(struct dispc_device *dispc, u32 hw_videoport,
++			    u32 *bus_fmt);
++u32 dispc_vp_get_bus_flags(struct dispc_device *dispc, u32 hw_videoport);
  
-+unsigned int
-+drm_atomic_helper_sro_find_refresh_rate_with_tolerance(struct drm_device *dev,
-+						       struct clk *clk,
-+						       unsigned int htotal,
-+						       unsigned int vtotal,
-+						       unsigned int tolerance,
-+						       unsigned long *pixel_clock_hz);
-+unsigned int
-+drm_atomic_helper_sro_find_refresh_rate(struct drm_device *dev,
-+					struct clk *clk,
-+					unsigned int htotal,
-+					unsigned int vtotal,
-+					unsigned long *pixel_clock_hz);
-+
- int
- drm_atomic_helper_sro_readout_planes_state(struct drm_device *dev,
- 					   struct drm_atomic_sro_state *state,
- 					   struct drm_atomic_commit *commit);
- int
+ int dispc_runtime_suspend(struct dispc_device *dispc);
+ int dispc_runtime_resume(struct dispc_device *dispc);
+ 
+ int dispc_plane_check(struct dispc_device *dispc, u32 hw_plane,
+ 		      const struct drm_plane_state *state,
+ 		      u32 hw_videoport);
+ void dispc_plane_setup(struct dispc_device *dispc, u32 hw_plane,
+ 		       struct drm_plane_state *state,
+ 		       u32 hw_videoport);
++void dispc_plane_get_picture_size(struct dispc_device *dispc, u32 hw_plane,
++				  unsigned int *width, unsigned int *height);
++void dispc_plane_get_size(struct dispc_device *dispc, u32 hw_plane,
++			  unsigned int *width, unsigned int *height);
++const struct drm_format_info *
++dispc_plane_get_current_format(struct dispc_device *dispc, u32 hw_plane);
++u8 dispc_plane_get_global_alpha(struct dispc_device *dispc, u32 hw_plane);
++dma_addr_t dispc_plane_get_dma_addr(struct dispc_device *dispc, u32 hw_plane);
++u32 dispc_plane_get_pixel_inc(struct dispc_device *dispc, u32 hw_plane);
++u32 dispc_plane_get_row_inc(struct dispc_device *dispc, u32 hw_plane);
++u16 dispc_plane_get_blend_mode(struct dispc_device *dispc, u32 hw_plane);
+ void dispc_plane_enable(struct dispc_device *dispc, u32 hw_plane, bool enable);
++bool dispc_plane_is_enabled(struct dispc_device *dispc, u32 hw_plane);
+ const u32 *dispc_plane_formats(struct dispc_device *dispc, unsigned int *len);
+ 
+ int dispc_reset_hw(struct dispc_device *dispc);
+ int dispc_init(struct tidss_device *tidss);
+ void dispc_remove(struct tidss_device *tidss);
 
 -- 
 2.56.1
