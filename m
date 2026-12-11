@@ -2,161 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E8C606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A982606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cSUi2C9J;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BSmelO0x
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uhYLMEBn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7560810EE50;
-	Fri, 11 Dec 2026 18:05:43 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C867210EE44
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:05:31 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBH48uj4071031
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:05:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:reply-to:subject:to; s=
- qcppdkim1; bh=pfTXmzi8hcgYYV2j1Cu0VcPZtg+oh5yq/QQJ8SsTQTk=; b=cS
- Ui2C9Jono3dvHMj7Xquweta9/BF0ecQwm+AXpzqgZJ8xdWQUp2UqrJ68/JJnPoFl
- 4DMK8UoLvcmKGSXii9tNbhXN8erP4CovDXiUFFn+gpKh/Wj791mYRB8/Xj1jlsZe
- 5pBMQ//7uK7Ppu15/aqj8BP9AnqAkXkrzt2cf71okIp3ykpDoDwzssmGcY00DpZd
- IVFjzzWDr3TLCeDqDLNN8Ca40Zp1Tbnx/NUiRzv3dcfvIJsdMbV03tAVsWaA/DqB
- 3SKLD8xgLpCXERPWnrMBxnFH6w1n7fWPZvEJqflZ44OutQpAcI19ZpfP8CDJjgYQ
- 2Oob0uUR8XXjYs+sh+Bg==
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com
- [209.85.161.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgn8h08au-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:05:30 +0000 (GMT)
-Received: by mail-oo1-f69.google.com with SMTP id
- 006d021491bc7-71ad1fd4f2eso1140730eaf.3
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 10:05:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797012330; cv=none;
- d=google.com; s=arc-20260327;
- b=LA2rnskkQTBGuBJBU8/fhhbz83RfjGSNurkjadnmYbR2s7KrL96SN71seKQ2TA5K38
- ifU9BhXfc7M5D5GypFVz00JrVxoYZHNfphktICs/gSPsb5WaVySB/ddnV9a1AGX7Heq/
- EStn7ITBO9evAm0zAukexMm1tQlI/OXxQmvPEXwL+t9UJ/n6IMP56lUNk2TYQP7x0/EB
- ppPI7J+xa8qCVmr2hXHozgp9+vA+Hm1dBsIXiD47+Zjb61yTpgLt/Cy0c634uypcmwdX
- hS2WTUTiyX13H88iFS0x/bGW6lyQv23PsMz1Nw++d/dOGtnjlyfTG6lSgOyaeTnsrA/S
- h6/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :reply-to:in-reply-to:references:mime-version:dkim-signature;
- bh=pfTXmzi8hcgYYV2j1Cu0VcPZtg+oh5yq/QQJ8SsTQTk=;
- fh=OW77xjVXj7vQw4SYHgwwoV8JZV9qLnnCXf9SZT8b2Ww=;
- b=bcCVTSz5MuV7xtiS17AQVfLnuZppHRH4W9wWD0+7TVaTZirnANK58zEG1awvmyPWfh
- 5Jnrx6B7a+H+7SYmaChXzDjUg9fDvICk+CZtblHZh5IH4hJn/Q+EMkiZIf1Dw3B/zuZs
- s7SgsZXa6KpsKA+4S0SzBj04AGa97gJoAB57LIHNVJCTcl1njjbAHIjUZ+4BobauzEld
- 9lGquyQtvyxTvBQNAWAnUEVBhioPMQ96RW2xBGNqJSKxgFU4B2u7fHlTatboC6s+5iso
- KeeBHwcL7vELj5/gYfkR89T+B3qcFl1DouVnUB6InMV/oUlz58QftdDF2VMPodMFspvM
- h8Cg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797012330; x=1797617130;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=pfTXmzi8hcgYYV2j1Cu0VcPZtg+oh5yq/QQJ8SsTQTk=;
- b=BSmelO0xLRMmXVERMqAlzwbCPTH3TPGs4ksHKQXzfC33iy/tFk+h8U5MtKGIwyPnJP
- kdlH/TqsZ6XYbffwANO7hRSnmo7YVifIlkZw0fbA46qKq231DKjH5i5Knt3qt+vTUvl/
- xjcUV7lv5cp6oCa4Y2Ys7nl6sEp7BCiBVAxc6M9jvE5B+wcRnyhH96MVFjn4KNtBccIQ
- AQFy3VVN5hKPWhe9YEH4kCgNYR23+/vkm2mUTZL76D3n9nya1D/v3fk611PUa9T0SN3+
- o1u6rGqprTgq+J4gFK4kuaSNxX7uTO/XXunmYOWlHbEAv8qrb5vEG5EAypBt1I06+w3f
- facg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797012330; x=1797617130;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=pfTXmzi8hcgYYV2j1Cu0VcPZtg+oh5yq/QQJ8SsTQTk=;
- b=NmN13e6iVtL1nPu2ytx0ZTMp6RiCDOGGl0Z4cteapoKOYSQ6yodB2zS8ocKqOH5M+E
- bxV8/xGbvxtWjTvpb8u3adsPzrmduup51JSCEDNZygKxSGxBu0OxJB7u2Q4/uKU9kTgD
- 6Dcbv6pMOoNRSw70TUu1xGOxKd+gyqHu03VegW6Ocexlj1t7UsA8yONGILyNMixZRGmp
- 9dCPkvbvswx6d2sTWHYn7OI+nSwWgQh4RJfWpDO2TGdXbsvnxnyUYNMMaovgHzGVsZBe
- rIqtLdQbA8KGooX7YcpNsDkUatEoHedVUMftYGd8wTtFOvfmbygYpTOzLZ2mdiGiHwzU
- JmbQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFC7xFNdgPWK+UKfOcQpH+vQuF9GBc7n5AuCkMudjyqB5+UbvUJ3Z21vbyPIZ0y3D9PUiu4FTt/niM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8Gdrd8tQ33t1uGwKd7XJN56C0VmW+NGUpDPn9Z7cOA64dM6iNv
- shrxnprzV4y8uQ9Aox5GTboZLNpDoaeZ/I4TSMwHSFrW1g9sYvPO9nFZPiD7l34o78h6i3pgQdJ
- Ru+hGRdCN5M65fPvCECWuJecBddnHYhmjN4XAxz2U/n/FMaTBxB+r4T0re799aTghKFJr8yLigd
- tJbVZ7yXAHNgn6oLSFsMcP22HzuA8TtE8eUfDEm8mJG8v7sg==
-X-Gm-Gg: AZFdTZdtMiyzBB2MdTCGU/LnLKpsG7Drb5y/VA2zk111ojPtJUNJm04HBhHzOHcsu93
- gkXoX2DSSfpglsLxZ5pQUJOFxmFUWT8PiCXpzFAiT0pxKLhQc7UX0qHzs/APkoANd7NSJC8vLcC
- QVz/NBuu7RWQm/D8+0QRRgJ4u0WqMlp95OyiISmvIpV/V1fSqOU8qgsTfnAKdzPVpkvNDEjZZ7/
- IvtZhMoRtFVBkPgfsD2Bw==
-X-Received: by 2002:a05:6820:1f11:b0:708:c97f:5541 with SMTP id
- 006d021491bc7-71c4cf2ca45mr2910618eaf.37.1797012330038; 
- Fri, 11 Dec 2026 10:05:30 -0800 (PST)
-X-Received: by 2002:a05:6820:1f11:b0:708:c97f:5541 with SMTP id
- 006d021491bc7-71c4cf2ca45mr2910572eaf.37.1797012329561; Fri, 11 Dec 2026
- 10:05:29 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 096FF10E3E7;
+	Fri, 11 Dec 2026 18:08:31 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011071.outbound.protection.outlook.com [52.101.52.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A3AD310E3E7;
+ Fri, 11 Dec 2026 18:08:24 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RsjccuryboQruFQk3q77yGmyAXp0lyuxqFMV0v+W+B+sjtBo8os5l2CwCoLsIkBvs2lf9zRACRunKWug6I0G+0hrC0sqgSDJnK15V47TT87c85jpXxJ9Lq8JWAeV1j/JhfcvqZ5k8hB25MvpDH7siREQlfmpgyXTQySIBjXvd7L80zgCwkYOIIK8wowjrrnJUrSzDSEHmEeY0W9RL0RZ9lEm9riA79SW2vxlzHCeP1HtJHteuEal2mWVAvkp175l7E954Xo/Cm3Jd1VmhPEQC0aGVbunOlQBvF7buFX8WL47FgYSEuawUM28rdXc9eV/E4v7Mnvu3gJYw09oo53Odg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4cldvz4etLPg35wPEMrWqbvqb/CEdt8EKUMga97SwNQ=;
+ b=E5IKZWZlCoFeiPJY8bc1oXeEuNR93MrsdZ4FdLM3cftZkGdIWnJ/EkBKkMtpBvhFttZqQ2sWB3gOgkpxPV9Yf/ODvn82E2yU+JHHz7bq6YqIqLLF7tqG5CFlfGVyQK3ROxAr9490yv2NKHromX1IZCPkGx9MpQbffZSLSfIoqvWjwzwUaJsHUQ+Tkh6FkO68Zkdw1m1GUCJ+knBE2OJ7q3fKq7QoUKWNbpkaVpRHMR5sV77sdwf7TG8z0FVAb1TFhLC2W2vCId4x8R681b9iMI0Y9fB2JgFc/qnkHKQl5Ath0Ddsz6cWJdgJ4GNZQIcoGCekBCiVDNJboDw4ZuhBBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4cldvz4etLPg35wPEMrWqbvqb/CEdt8EKUMga97SwNQ=;
+ b=uhYLMEBns+B/Mf/zuELuhudSbduKFNhZUfW+bs1l5zo907nzJCxblo0pJGnWoxRC6UrQMAUQ/F9w/uoykAaC+4oaXG+eZYkWv35VvhbtT0z+jXqD6AhTqy70hciymlWHxp5oXXK8eXS1tLnBOzNarqhiubZlK45b1odhahiJtb0=
+Received: from PH7PR12MB6812.namprd12.prod.outlook.com (2603:10b6:510:1b6::15)
+ by PH8PR12MB7255.namprd12.prod.outlook.com (2603:10b6:510:224::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
+ 2026 18:08:18 +0000
+Received: from PH7PR12MB6812.namprd12.prod.outlook.com
+ ([fe80::a6a8:1bde:c3fb:1069]) by PH7PR12MB6812.namprd12.prod.outlook.com
+ ([fe80::a6a8:1bde:c3fb:1069%6]) with mapi id 15.21.0688.009; Fri, 11 Dec 2026
+ 18:08:18 +0000
+From: "Deucher, Alexander" <Alexander.Deucher@amd.com>
+To: "Liang, Prike" <Prike.Liang@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>, "dri-devel@lists.freedesktop.org"
+ <dri-devel@lists.freedesktop.org>, "maarten.lankhorst@linux.intel.com"
+ <maarten.lankhorst@linux.intel.com>, "mripard@kernel.org"
+ <mripard@kernel.org>
+CC: "tzimmermann@suse.de" <tzimmermann@suse.de>,
+ =?utf-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>, "Li, Sun peng (Leo)"
+ <Sunpeng.Li@amd.com>
+Subject: RE: [PATCH 1/3] drm/vblank: Stop drm_crtc_wait_one_vblank() when
+ vblank is turned off
+Thread-Topic: [PATCH 1/3] drm/vblank: Stop drm_crtc_wait_one_vblank() when
+ vblank is turned off
+Thread-Index: AQHdfYP7FjN5LweW30qEpL5aXcLW5LdXheWAgACztiA=
+Date: Fri, 11 Dec 2026 18:08:18 +0000
+Message-ID: <PH7PR12MB6812BA09968F36CBCAE04B3DF7532@PH7PR12MB6812.namprd12.prod.outlook.com>
+References: <20261126085528.820182-1-Prike.Liang@amd.com>
+ <MW4SPRMB002593B24F2A6521EF3F4662FB532@MW4SPRMB0025.namprd12.prod.outlook.com>
+In-Reply-To: <MW4SPRMB002593B24F2A6521EF3F4662FB532@MW4SPRMB0025.namprd12.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-Mentions: Prike.Liang@amd.com
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-11T18:06:40.0000000Z;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD Public
+ v26; MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH7PR12MB6812:EE_|PH8PR12MB7255:EE_
+x-ms-office365-filtering-correlation-id: 7666022d-5c95-46e9-2b17-08df57b1bc00
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|376014|1800799024|4143699003|11063799006|261009223027099003|261009221227099003|38070700021|22082099003|18002099003|56012099006|10067099003|261102130727099003|261026140227099003|261021121427099003|261022115727099003|261022075727099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261102123227099003;
+x-microsoft-antispam-message-info: vmc26h27zIoxTQsjDBO8AQSQRcD/rVGgyGxRTNiNiGvrmsLoIgNBHHTnabWazz2Kt6OAqKwAJuoDiWA/XrwYdL2VHffKp+L072bvcpPJE0wwZNw6PoU0YjVZJ3ipasClUgCXSljV+hpW+2tYTuqYSRIAqra46gfFDIKg74+gDF03bFfbuLdMB8q8+depFtJUGe2veT4iHfxKuP/JZtEfy+nSJqSpII30N8zFN1fdGBsGCD0Uth270qrccj5whPsRg+fGen3AU3ZuT6o+2wsN76rrWnV5I/qFIdcIIc+gf8EYGzkwHyGuwyu9HMwydDTO7vqHJCzMJ5IRNX1En0zAgpE25a0Ac1XpxVKyTT/p1i7poKK1pAPpBBkHD2uqLTaUxFheWJcQpFVY8QNF1lnOxLS6LYvYjbRDjv0P74dX3RGbf6jTG7BvHzv38BJebGEzhjS3pcZ2abzaYgVRvbS4p3L0adSbwH79Vjo5Sk3pOVfejYGf8LI/NYBU0V/UamfjmHohI6/v/Q/oP+A2YUYeSKvoifRvtK3QHq6uKM8B011kSAh2uNeZX4lO3K5/VEGsrZFP5ThXtqJ+I41OBU44MZIWY51Sx2VD8DzXOgIpi5zMfi56BX0I05s9YXNVQddijSgUZeP9q8fJn5hPI0W2I7gryOl1a36X4jPppwS2LK+pG/t5VbCgg0Xq/qCHqLUU
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB6812.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(4143699003)(11063799006)(261009223027099003)(261009221227099003)(38070700021)(22082099003)(18002099003)(56012099006)(10067099003)(261102130727099003)(261026140227099003)(261021121427099003)(261022115727099003)(261022075727099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261102123227099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cENzazlhdTdRSnlvWjhKVng3Mm5lL1Z6ejBxc25ybGpTTVZPbzF1UWMvZUkv?=
+ =?utf-8?B?Y2wwbnUya2dNUVhzSzV1Q1IwMU9vQW41eVlZU2VKbGNFTUJBRXBneEdvbHhB?=
+ =?utf-8?B?bW5ndUllL3lmelo3ZzFwVWF6clJCMXg4ak5ZZmViQnd4SkNPakFqa21hTGRk?=
+ =?utf-8?B?UzFkRStwdjNENE1yVUVQemtOZi83YnZaRzdMSTRNYUZ3elFhQUIyTjkxeUpB?=
+ =?utf-8?B?b1VXMnk2bjF2N2Z6ZEI3MDJQdTlNWWM5ckpzbWxMQkdKQlh1ajJZVnA3dEFF?=
+ =?utf-8?B?bGtwMjNXTkZad2ViaTcxQXdxbUtTb1F5V2hzK21XQ1VmbWI0aGFSaXNJOFlV?=
+ =?utf-8?B?TDdvaStaaDE3UEV4L0JnMU9nRlJpNXlSejdQb1hSNnRjNWp2ME54THVYdTV2?=
+ =?utf-8?B?cmJUdU5oVUQydnh5dEdzcnFXbFBUYmZ2SFRwdlBucDRSS1dhVGcyNlkzZ2JV?=
+ =?utf-8?B?TzRmNE1LYlorSHN2eWw3T3orcDR5UVI3RWRVM3ZzR3RscXhQekE2YWdQRzBy?=
+ =?utf-8?B?Z1ppaVdNQitDb0lnOWhydWQyNE85TGR1VnhRODhYOFRCWXg0VVYyQjVRaThM?=
+ =?utf-8?B?eklIUlI3R2hiQ2FuY1FCNzdlOWhEdUQ1WVB1K3N2bldPUGZOZ3dTVWlwaXBS?=
+ =?utf-8?B?RlBOVlV0YTNIMjJZNU9UcGxBZVQwMWJ3dld5cDY2eW8xQ3NCeWVQNytKY2hW?=
+ =?utf-8?B?SjZzdGJDaWVSdWFCUFNHcFZ4a0NqTDZDbjA2cURhSkxsOEQxbUNzczhsMzBw?=
+ =?utf-8?B?Q1VpclRiL25TcUJCcWFFczVManF1NjY1N3ZqWitiUkxPN0c4Qm5GQTIvWVIw?=
+ =?utf-8?B?L0JIL0V4UjFKTEZGV21OVEdsaDBHWUFMMDFxY1RUd3BLMWVhM1lpTG4wNHhO?=
+ =?utf-8?B?a0xGcURIdnJTZ0FGc1dMRGowTmlsaG80bGx0VEcyU1RsUUZuWEpyNlBNRG9Y?=
+ =?utf-8?B?MmpRMk9oakJ2eFdxWS9YZE9mZ24wT0U0RjZacTFLTE5yR0ZUZlA1Y2NJMW1x?=
+ =?utf-8?B?ME1pQXdjZ1JDY0JxbVpGV3pFdXk5eGFtS2VyWVk5anJyNGhPVGp5TEJmcnNX?=
+ =?utf-8?B?RU1rWmgwaGxMYnNvSHBrNVBwald0ZEZyb3NXRXZjQTFGS2loMEVUaW52UHJO?=
+ =?utf-8?B?WVRQbjhhVkRxNi9QZkllQlQ4a0JOYzlocithakRRbW1qSkFvVHlEMUdaeVVp?=
+ =?utf-8?B?S2VGVmtvQkxCVkRSV2V2TXU3N0tvZENiZXZLR1hvTGEyclNkNSt1TTdsNVlr?=
+ =?utf-8?B?czU1K1lwTjJxdGNCSWFlbklWTDlVN0NNUWNjMGJzamRjcm9jN1A2Ti8yR2Zp?=
+ =?utf-8?B?UXNhcWhLbjZFN0x1cGIxZ0hMT1pSNitHQ0VTMnVwUTBDTVlLd0U5b0xQQnFn?=
+ =?utf-8?B?anE1bURKT3VORzlqaVdrSzd0eWxodEYwMEVyYk96VXNTb1hJWEhpVUxGWHJQ?=
+ =?utf-8?B?VGp3bnRQazIyandDUlEwbW11ZzZEM1R2UEJsUWVqM3hBNGZ4dHNLSDJiQnZI?=
+ =?utf-8?B?ejgzcE9DOHFNeGtVU3llTXRYdFVCK3VNRWhnd3dsRXFMenF2K0NrS0xkdENN?=
+ =?utf-8?B?R1dOQytZMmFHaUFSaUpKbWx2c2t3Um4vZGJNdFpPVU0rWUFSTk1ZMW1BWDdI?=
+ =?utf-8?B?YUlqVGUxSHg1dW04cUZHd1JHMTgzVTIvSjl4WlJ1QUErWlVuRlRoZTA5Z0g0?=
+ =?utf-8?B?VW1IM0lsUFZiUFljcUFac0JRc2EwMHNZWFU5RFFJTXcwUkxTQWpVQ1pKS3lP?=
+ =?utf-8?B?Rmd4T1ZTcEU3aWEzSkhiNitWSXoyZnJFT3MvZ2FnQ0djVWFaM1NnSUhhWmli?=
+ =?utf-8?B?RDNmVmRybG44Q3U2S3hWWm0rVll0NGkrK1RjdjU1WHhkU3JTSk14NEw0Tkcr?=
+ =?utf-8?B?aVp2dGk1cWJCd2Q3Ylk5NVZkL214UUcxVzBGd0pnK2w2S1hYQ3NpaU42NXBN?=
+ =?utf-8?B?cXRlL1R0OEFBKyt0WWFtUjV3RlhmZ3h3ejlvUHZFbmkrcDVyR2JvNUFoWWNZ?=
+ =?utf-8?B?b1BtVG1EWG4xSzQ4OFlyc0h6bUhZU3RELy9CaERieXp5a0F2ZC8wS09aUkpV?=
+ =?utf-8?B?Rnhzc0FpNkhrQU5ZajRUdW1hbTJpOWVEYXliZk9kaG5aRGVDSDk0K3RYZUUw?=
+ =?utf-8?B?eEVuSlB4NkYvdHBjdGtSaEsxVVBzbkk0NWVVWFQ4RGQvMGU5T2U4UDYxUUtR?=
+ =?utf-8?B?b3pQTm5SNlRXdzcvS0xJV0dsUkwvNE5uajJPSzREMURmL0VpK1dvTGNYRFZ3?=
+ =?utf-8?B?TnQwUDhmZlhJUHNtOHJ6NGVHK2hwdnBsa3pReDU2VGVrdDFLQkhEMVN2RE9Z?=
+ =?utf-8?Q?AzQI3v51WrcyIyAn8P?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
- <20261106-ubwc-format-docs-v2-5-82949f88f030@oss.qualcomm.com>
-In-Reply-To: <20261106-ubwc-format-docs-v2-5-82949f88f030@oss.qualcomm.com>
-From: Rob Clark <rob.clark@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 10:05:18 -0800
-X-Gm-Features: Aa3M54q9lSmbUxxNBntioSwOJhA7xOMYuHwTzdJnPi_d7B9-ftKlWRxR4dngLqs
-Message-ID: <CACSVV032apuRvawudR1ZhPPhHYH9Pkur0JHruN3rVcRBD9A_qw@mail.gmail.com>
-Subject: Re: [PATCH v2 5/8] drm/fourcc: describe the Qualcomm UBWC layout
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- "Bryan O'Donoghue" <bod@kernel.org>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Jordan Crouse <jordan@cosmicpenguin.net>,
- linux-media@vger.kernel.org,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Robert Mader <robert.mader@collabora.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Tupili Krishna Gowtham Reddy <tupilikr@qti.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MSBTYWx0ZWRfXx/r0yEqXOBeW
- v0oRFlfq4XsgThc7GskmTdSUdkkDjaF5DqGMJk/sbZWrpdaDJzJ7IHWoJtmQWgO/uMocFozM0C4
- Iyqir0Pn5URBkznsZ/kMVJ2EWzOyH84=
-X-Authority-Analysis: v=2.4 cv=JfUpPkKV c=1 sm=1 tr=0 ts=6b1c3b6a cx=c_pps
- a=lVi5GcDxkcJcfCmEjVJoaw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8 a=8gS9gtLOVaDHrmEqHEYA:9
- a=QEXdDO2ut3YA:10 a=rBiNkAWo9uy_4UTK5NWh:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MSBTYWx0ZWRfX5rgo8KqhZ6Ct
- 1yAjOTOB1qU3N0NCgav94LT7U3emmpfByLQ8jleltjRVb1aHZHwo+xOcWmUHvDAlbsyRUT053ND
- Gq+B4yy9TGyAD+LRWoW9HIbRSmw+uEDRKLP9c8OwTbj39Xlob8TbE4/x9X41O8MoZ3kWoGWmC29
- 7pIvnZtjnXrVCjsfoUl2OmCCGFmwlwj5FdBdR//Lbe+eDAfrUAGAAC5CvIsHwo/6na+4t2TY7Uj
- lt5XA7X/Y96+g1qsh7LCue7Erp50EKqXWpWojP/+GqtdWpWZwyug6TkuRHVGYqL5kRGUrvAOA9A
- ADgKQzViKx6udy4JMX2fw89lL/SKnkam0piG0YXvWRaPODv0Xhfx1bVjff61bs2STUGa77VYcaI
- h6RcVwk2rlqedZT2rdlE/pYt5siTupXR/VdnnHactafxwIsh7Lj4GvZE9b93/7tIgPwXEs0c/2f
- shdTqr5DjrKtC9sMRZg==
-X-Proofpoint-ORIG-GUID: 3PRs5yCZP-vxkjYLCVDLumjv3HuT9cPC
-X-Proofpoint-GUID: 3PRs5yCZP-vxkjYLCVDLumjv3HuT9cPC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 suspectscore=0 impostorscore=0 phishscore=0
- priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110071
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6812.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7666022d-5c95-46e9-2b17-08df57b1bc00
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 18:08:18.4708 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 719gtCSS4mRuNMeACBwxe8+ENw0x3ENxCaXoZrZXyFLRqbg+1DRGqoDtLj+NjgZoq04v9QFRiyRxRfU6K9WZDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7255
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -167,157 +145,111 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: rob.clark@oss.qualcomm.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 6, 2026 at 5:44=E2=80=AFAM Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com> wrote:
->
-> The DRM_FORMAT_MOD_QCOM_COMPRESSED description talks about macrotiles
-> but does not say where the metadata is, what the pitch refers to or how
-> large the planes are. The msm driver derives all of that from the width
-> and the height, and the GPU drivers and video decoders allocate buffers
-> to match, so the layout is uAPI whether it is written down or not.
->
-> Document it for the formats the display controller supports: the
-> metadata before the data in each plane, the tile sizes and alignments,
-> and the CbCr plane following the Y plane in the first buffer. The
-> display controller has always fetched it from there, ignoring
-> offsets[1] and pitches[1], and existing userspace depends on it: turnip
-> reports offset 0 for both planes. V4L2_PIX_FMT_QC08C and
-> V4L2_PIX_FMT_QC10C are the same layouts for NV12 and P030.
->
-> The layout is stricter than the display controller or the camera need,
-> as they can address the metadata and the data of each plane separately,
-> but other users depend on it. The video firmware takes a single address
-> per frame and places all four sections itself, and the Adreno texture
-> descriptor for multi-planar YUV has only one address per plane, finding
-> the data after the metadata. Buffers shared with these devices have
-> to follow it.
->
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  include/uapi/drm/drm_fourcc.h | 64 +++++++++++++++++++++++++++++++++++++=
-+-----
->  1 file changed, 57 insertions(+), 7 deletions(-)
->
-> diff --git a/include/uapi/drm/drm_fourcc.h b/include/uapi/drm/drm_fourcc.=
-h
-> index 0bb049f91524..2c9f56df64c0 100644
-> --- a/include/uapi/drm/drm_fourcc.h
-> +++ b/include/uapi/drm/drm_fourcc.h
-> @@ -820,13 +820,63 @@ extern "C" {
->  /*
->   * Qualcomm Compressed Format
->   *
-> - * Refers to a compressed variant of the base format that is compressed.
-> - * Implementation may be platform and base-format specific.
-> - *
-> - * Each macrotile consists of m x n (mostly 4 x 4) tiles.
-> - * Pixel data pitch/stride is aligned with macrotile width.
-> - * Pixel data height is aligned with macrotile height.
-> - * Entire pixel data buffer is aligned with 4k(bytes).
-> + * Universal Bandwidth Compression (UBWC), a lossless compression used b=
-y the
-> + * GPU, display controller, video accelerators and camera. The compresse=
-d
-> + * contents depend on the UBWC version and memory configuration of the
-> + * platform and are only meant to be accessed by the hardware. The layou=
-t of
-> + * the buffer depends only on the format and the size.
-> + *
-> + * Each plane consists of a metadata section followed by a data section,=
- and
-> + * the planes follow each other, all in the buffer referenced by handles=
-[0],
-> + * starting at offsets[0]. Each section starts on a 4096-byte boundary a=
-nd its
-> + * size is rounded up to a multiple of 4096 bytes. The metadata holds on=
-e byte
-> + * for each tile of the data. pitches[0] is the stride of the first plan=
-e's
-> + * data and must match the value below; all other strides and offsets ar=
-e
-> + * computed from the width and height of the framebuffer.
-> + *
-> + * For a width x height framebuffer, with subsampled planes being
-> + * DIV_ROUND_UP(width, 2) x DIV_ROUND_UP(height, 2) samples:
-> + *
-> + * RGB formats with 2 or 4 bytes per pixel (cpp), one plane:
-> + *   data: pitch ALIGN(width * cpp, 256), ALIGN(height, 16) lines
-> + *   metadata: 16x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 16), 6=
-4),
-> + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> + *
-> + * DRM_FORMAT_NV12, two planes, Y then CbCr (V4L2_PIX_FMT_QC08C):
-> + *   Y data: pitch ALIGN(width, 128), ALIGN(height, 32) lines
-> + *   Y metadata: 32x8 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 32),=
- 64),
-> + *   ALIGN(DIV_ROUND_UP(height, 8), 16) lines
-> + *   CbCr data: pitch ALIGN(width, 128),
-> + *   ALIGN(DIV_ROUND_UP(height, 2), 32) lines
-> + *   CbCr metadata: 16x8 sample tiles,
-> + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
-> + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 8), 16) lines
-> + *
-> + * DRM_FORMAT_P010, two planes, Y then CbCr, 16 bits per sample:
-> + *   Y data: pitch ALIGN(width * 2, 256), ALIGN(height, 16) lines
-> + *   Y metadata: 32x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 32),=
- 64),
-> + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> + *   CbCr data: pitch ALIGN(width * 2, 256),
-> + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
-> + *   CbCr metadata: 16x4 sample tiles,
-> + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
-> + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
-> + *
-> + * DRM_FORMAT_P030, two planes, Y then CbCr (V4L2_PIX_FMT_QC10C):
-> + *   Y data: pitch DIV_ROUND_UP(width, 192) * 256, ALIGN(height, 16) lin=
-es
-> + *   Y metadata: 48x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 48),=
- 64),
-> + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> + *   CbCr data: pitch DIV_ROUND_UP(width, 192) * 256,
-> + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
-> + *   CbCr metadata: 24x4 sample tiles,
-> + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 24), 64),
-> + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
-> + *
-> + * Two-plane images are allocated as a single buffer holding both planes=
-,
-> + * with the CbCr metadata following the Y data, so the CbCr plane starts=
- at
-> + * offsets[0] + Y metadata size + Y data size. handles[1] must refer to =
-the
-> + * same buffer as handles[0]; offsets[1] and pitches[1] are ignored, use=
-rspace
-> + * should set them to the CbCr plane offset and the CbCr data stride.
-
-On the GPU side we have one pointer per plane (so two pointers for
-semi-planar, three for planar), but each pointer points to UBWC meta
-data, followed by color data at an offset as described above.  So
-maybe for the last para, wording like:
-
-"For example, semi-planar images are allocated as a single buffer per
-logical plane, with each buffer containing both metadata and pixel
-data for that plane.  The pitches[n] is the pitch of the pixel data
-for that plane, with the size and pitch of the metadata derived from
-that.  For fully-planar (3 plane) images, the Cb and Cr planes must
-have the same pitch."
-
-BR,
--R
-
->   */
->  #define DRM_FORMAT_MOD_QCOM_COMPRESSED fourcc_mod_code(QCOM, 1)
->
->
-> --
-> 2.47.3
->
+UHVibGljDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogTGlhbmcsIFBy
+aWtlIDxQcmlrZS5MaWFuZ0BhbWQuY29tPg0KPiBTZW50OiBGcmlkYXksIERlY2VtYmVyIDExLCAy
+MDI2IDI6MjMgQU0NCj4gVG86IGFtZC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnOyBkcmktZGV2
+ZWxAbGlzdHMuZnJlZWRlc2t0b3Aub3JnOw0KPiBtYWFydGVuLmxhbmtob3JzdEBsaW51eC5pbnRl
+bC5jb207IG1yaXBhcmRAa2VybmVsLm9yZw0KPiBDYzogdHppbW1lcm1hbm5Ac3VzZS5kZTsgVmls
+bGUgU3lyasOkbMOkIDx2aWxsZS5zeXJqYWxhQGxpbnV4LmludGVsLmNvbT47DQo+IHN0YWJsZUB2
+Z2VyLmtlcm5lbC5vcmc7IERldWNoZXIsIEFsZXhhbmRlciA8QWxleGFuZGVyLkRldWNoZXJAYW1k
+LmNvbT47DQo+IExpLCBTdW4gcGVuZyAoTGVvKSA8U3VucGVuZy5MaUBhbWQuY29tPg0KPiBTdWJq
+ZWN0OiBSRTogW1BBVENIIDEvM10gZHJtL3ZibGFuazogU3RvcCBkcm1fY3J0Y193YWl0X29uZV92
+YmxhbmsoKSB3aGVuDQo+IHZibGFuayBpcyB0dXJuZWQgb2ZmDQo+DQo+IEFNRCBHZW5lcmFsDQo+
+DQo+IEhpIGZvbGtzLA0KPg0KPiBJJ2QgbGlrZSB0byBnZXQgZTg1OGVmNGNjY2U5ICgiZHJtL3Zi
+bGFuazogU3RvcCBkcm1fY3J0Y193YWl0X29uZV92YmxhbmsoKQ0KPiB3aGVuIHZibGFuayBpcyB0
+dXJuZWQgb2ZmIikgYmFja3BvcnRlZCB0byBsaW51eC03LjMueSBvbmNlIGl0IHJlYWNoZXMgbWFp
+bmxpbmUuIEl0DQo+IGZpeGVzIGEgb25lLXNlY29uZCBzdGFsbCBhbmQgYSBzcHVyaW91cyB0aW1l
+b3V0IHdhcm5pbmcgdGhhdCBjYW4gb2NjdXIgaWYgdmJsYW5rDQo+IGlzIGRpc2FibGVkIHdoaWxl
+IGEgY2FsbGVyIGlzIHdhaXRpbmcuDQo+DQo+IElmIHY3LjQtcmM3IHNoaXBzIHdpdGhvdXQgdGhl
+IGZpeCwgY291bGQgeW91IHBsZWFzZSBjaGVycnktcGljayBpdCBpbnRvIGRybS1taXNjLQ0KPiBm
+aXhlcyBmb3IgdGhlIGZpbmFsIDcuNCByZWxlYXNlIGFuZCBhZGQgQ2M6IHN0YWJsZUB2Z2VyLmtl
+cm5lbC5vcmcgIyB2Ny4zIHRvIHRoZQ0KPiBjaGVycnktcGljayBmb3Igc3RhYmxlIHBpY2t1cD8N
+Cg0KQExpYW5nLCBQcmlrZSBJIHRoaW5rIHlvdSBoYXZlIGRybS1taXNjIGFjY2VzcyBub3csIHNv
+IHlvdSBjYW4gdXNlIGRpbSB0byBjaGVycnktcGljayBkaXJlY3RseSB0byBkcm0tbWlzYy1maXhl
+cyBhbmQgYWRkIHRoZSBzdGFibGUgY2MuDQoNCkFsZXgNCg0KDQo+DQo+IFJlZ2FyZHMsDQo+ICAg
+ICAgIFByaWtlDQo+DQo+ID4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gPiBGcm9tOiBM
+aWFuZywgUHJpa2UgPFByaWtlLkxpYW5nQGFtZC5jb20+DQo+ID4gU2VudDogVGh1cnNkYXksIE5v
+dmVtYmVyIDI2LCAyMDI2IDQ6NTUgUE0NCj4gPiBUbzogYW1kLWdmeEBsaXN0cy5mcmVlZGVza3Rv
+cC5vcmc7IGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmcNCj4gPiBDYzogdHppbW1lcm1h
+bm5Ac3VzZS5kZTsgTGlhbmcsIFByaWtlIDxQcmlrZS5MaWFuZ0BhbWQuY29tPjsgVmlsbGUNCj4g
+PiBTeXJqw6Rsw6QgPHZpbGxlLnN5cmphbGFAbGludXguaW50ZWwuY29tPg0KPiA+IFN1YmplY3Q6
+IFtQQVRDSCAxLzNdIGRybS92Ymxhbms6IFN0b3AgZHJtX2NydGNfd2FpdF9vbmVfdmJsYW5rKCkg
+d2hlbg0KPiA+IHZibGFuayBpcyB0dXJuZWQgb2ZmDQo+ID4NCj4gPiBkcm1fY3J0Y192Ymxhbmtf
+b2ZmKCkgdHVybnMgb2ZmIHRoZSB2YmxhbmsgaW50ZXJydXB0IGV2ZW4gd2hpbGUNCj4gPiBzb21l
+b25lIGhvbGRzIGEgdmJsYW5rIHJlZmVyZW5jZSBhbmQgd2FpdHMgZm9yIGEgdmJsYW5rLiBJdCB0
+aGVuIHdha2VzIHVwIHRoZQ0KPiB2Ymxhbmsgd2FpdCBxdWV1ZS4NCj4gPiBEUk1fSU9DVExfV0FJ
+VF9WQkxBTksgc3RvcHMgd2FpdGluZyBhdCB0aGlzIHBvaW50LCBiZWNhdXNlIGl0cyB3YWl0DQo+
+ID4gY29uZGl0aW9uIGFsc28gY2hlY2tzIHdoZXRoZXIgdmJsYW5rIGlzIHN0aWxsIGVuYWJsZWQu
+DQo+ID4NCj4gPiBkcm1fY3J0Y193YWl0X29uZV92YmxhbmsoKSBvbmx5IGNoZWNrcyB3aGV0aGVy
+IHRoZSB2YmxhbmsgY291bnQgaGFzDQo+IGNoYW5nZWQuDQo+ID4gT25jZSB2YmxhbmsgaXMgb2Zm
+LCB0aGUgY291bnQgZG9lc24ndCBjaGFuZ2UsIHNvIHRoZSB3b2tlbiB3YWl0ZXINCj4gPiBzbGVl
+cHMgYWdhaW4gdW50aWwgdGhlIHdhaXQgdGltZXMgb3V0IGFmdGVyIG9uZSBzZWNvbmQgYW5kIHdh
+cm5zDQo+ID4gInZibGFuayB3YWl0IHRpbWVkIG91dCIuIFRoaXMgaGFwcGVucywgZm9yIGV4YW1w
+bGUsIHdoZW4gdGhlIGZiZGV2DQo+ID4gZGFtYWdlIHdvcmtlciBvciBGQklPX1dBSVRGT1JWU1lO
+QyB3YWl0cyBmb3IgYSB2Ymxhbmsgd2hpbGUgdGhlIGRyaXZlcg0KPiB0dXJucyB0aGUgQ1JUQyBv
+ZmYgZm9yIHN1c3BlbmQgb3IgYSBHUFUgcmVzZXQuDQo+ID4NCj4gPiBNYWtlIGRybV9jcnRjX3dh
+aXRfb25lX3ZibGFuaygpIGFsc28gc3RvcCB3YWl0aW5nIHdoZW4gdmJsYW5rIGlzDQo+ID4gdHVy
+bmVkIG9mZiwgYW5kIHJldHVybiAtRUlOVkFMIGlmIG5vIHZibGFuayBwYXNzZWQsIHRoZSBzYW1l
+IGVycm9yDQo+ID4gdGhhdA0KPiA+IGRybV92YmxhbmtfZ2V0KCkgcmV0dXJucyB3aGVuIHZibGFu
+ayBpcyBvZmYuIFRoZSB3YWl0IGNvbmRpdGlvbiBpcw0KPiA+IGNoZWNrZWQgYmVmb3JlIGdvaW5n
+IHRvIHNsZWVwLCBzbyB0aGlzIGFsc28gY292ZXJzIHZibGFuayBiZWluZyB0dXJuZWQNCj4gPiBv
+ZmYgYmV0d2VlbiBkcm1fdmJsYW5rX2dldCgpIGFuZCB0aGUgd2FpdC4gV2FpdHMgdGhhdCBzZWUg
+YSB2Ymxhbmsgb3IgdGltZQ0KPiBvdXQgYmVoYXZlIGFzIGJlZm9yZS4NCj4gPg0KPiA+IFRoZSB0
+d28gY2FzZXMgZGlmZmVyIGluIHRoYXQgZHJtX2NydGNfd2FpdF9vbmVfdmJsYW5rKCkgd2FybnMg
+InZibGFuayBub3QNCj4gYXZhaWxhYmxlIg0KPiA+IGlmIGRybV92YmxhbmtfZ2V0KCkgZmFpbHMs
+IGJ1dCBkb2Vzbid0IHdhcm4gaWYNCj4gPiBkcm1fY3J0Y192Ymxhbmtfb2ZmKCkgZW5kcyB0aGUg
+d2FpdC4gVGhhdCBpcyBpbnRlbnRpb25hbDogaXQncyBhDQo+ID4gZmFpbHVyZSB0byBjYWxsIHRo
+ZSBmdW5jdGlvbiB3aGlsZSB2YmxhbmsgaXMgb2ZmLCBidXQgYSB3YWl0ZXIsIHN1Y2gNCj4gPiBh
+cyB0aGUgZmJkZXYgZGFtYWdlIHdvcmtlciwgY2FuJ3Qga2VlcCB0aGUgQ1JUQyBmcm9tIGJlaW5n
+IHR1cm5lZCBvZmYNCj4gPiBtZWFud2hpbGUuIFRoZSBlcnJvciBvbmx5IHRlbGxzIHRoZSBjYWxs
+ZXIgdGhhdCBubyBtb3JlIHZibGFua3MgYXJlIGNvbWluZy4NCj4gPg0KPiA+IExpbms6DQo+ID4g
+aHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8yMDI2MTExOTA4MjQyNC41NTQ4NDEtMS1QcmlrZS5M
+aWFuZ0BhbWQuY29tDQo+ID4gRml4ZXM6IGU4NDUwZjUxYTRiMyAoImRybS9pcnE6IEltcGxlbWVu
+dCBhIGdlbmVyaWMgdmJsYW5rX3dhaXQNCj4gPiBmdW5jdGlvbiIpDQo+ID4gQ2M6IFRob21hcyBa
+aW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPg0KPiA+IENjOiBWaWxsZSBTeXJqw6Rsw6Qg
+PHZpbGxlLnN5cmphbGFAbGludXguaW50ZWwuY29tPg0KPiA+IEFzc2lzdGVkLWJ5OiBDb3BpbG90
+OmNsYXVkZS1vcHVzLTUuNQ0KPiA+IFNpZ25lZC1vZmYtYnk6IFByaWtlIExpYW5nIDxQcmlrZS5M
+aWFuZ0BhbWQuY29tPg0KPiA+IFJldmlld2VkLWJ5OiBWaWxsZSBTeXJqw6Rsw6QgPHZpbGxlLnN5
+cmphbGFAbGludXguaW50ZWwuY29tPg0KPiA+IC0tLQ0KPiA+ICBkcml2ZXJzL2dwdS9kcm0vZHJt
+X3ZibGFuay5jIHwgMTYgKysrKysrKysrKysrKy0tLQ0KPiA+ICAxIGZpbGUgY2hhbmdlZCwgMTMg
+aW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkNCj4gPg0KPiA+IGRpZmYgLS1naXQgYS9kcml2
+ZXJzL2dwdS9kcm0vZHJtX3ZibGFuay5jDQo+ID4gYi9kcml2ZXJzL2dwdS9kcm0vZHJtX3ZibGFu
+ay5jIGluZGV4IGY5MGZiMmQxM2U0Mi4uMDJhYmVkNTMyNGNlIDEwMDY0NA0KPiA+IC0tLSBhL2Ry
+aXZlcnMvZ3B1L2RybS9kcm1fdmJsYW5rLmMNCj4gPiArKysgYi9kcml2ZXJzL2dwdS9kcm0vZHJt
+X3ZibGFuay5jDQo+ID4gQEAgLTEzMDMsNyArMTMwMyw5IEBAIEVYUE9SVF9TWU1CT0woZHJtX2Ny
+dGNfdmJsYW5rX3B1dCk7DQo+ID4gICAqDQo+ID4gICAqIFRoaXMgd2FpdHMgZm9yIG9uZSB2Ymxh
+bmsgdG8gcGFzcyBvbiBAY3J0YywgdXNpbmcgdGhlIGlycSBkcml2ZXIgaW50ZXJmYWNlcy4NCj4g
+PiAgICogSXQgaXMgYSBmYWlsdXJlIHRvIGNhbGwgdGhpcyB3aGVuIHRoZSB2YmxhbmsgaXJxIGZv
+ciBAY3J0YyBpcyBkaXNhYmxlZCwgZS5nLg0KPiA+IC0gKiBkdWUgdG8gbGFjayBvZiBkcml2ZXIg
+c3VwcG9ydCBvciBiZWNhdXNlIHRoZSBjcnRjIGlzIG9mZi4NCj4gPiArICogZHVlIHRvIGxhY2sg
+b2YgZHJpdmVyIHN1cHBvcnQgb3IgYmVjYXVzZSB0aGUgY3J0YyBpcyBvZmYuIFRoZSB3YWl0DQo+
+ID4gKyB0ZXJtaW5hdGVzDQo+ID4gKyAqIGVhcmx5IHdpdGggYW4gZXJyb3IgaWYgZHJtX2NydGNf
+dmJsYW5rX29mZigpIGRpc2FibGVzIHRoZSB2YmxhbmsNCj4gPiArIGlycSBiZWZvcmUNCj4gPiAr
+ICogYSB2YmxhbmsgcGFzc2VzLg0KPiA+ICAgKg0KPiA+ICAgKiBSZXR1cm5zOiAwIG9uIHN1Y2Nl
+c3MsIG5lZ2F0aXZlIGVycm9yIG9uIGZhaWx1cmVzLg0KPiA+ICAgKi8NCj4gPiBAQCAtMTMyMywx
+NCArMTMyNSwyMiBAQCBpbnQgZHJtX2NydGNfd2FpdF9vbmVfdmJsYW5rKHN0cnVjdCBkcm1fY3J0
+Yw0KPiAqY3J0YykNCj4gPiAgICAgICBsYXN0ID0gZHJtX3ZibGFua19jb3VudChkZXYsIHBpcGUp
+Ow0KPiA+DQo+ID4gICAgICAgcmV0ID0gd2FpdF9ldmVudF90aW1lb3V0KHZibGFuay0+cXVldWUs
+DQo+ID4gLSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxhc3QgIT0gZHJtX3ZibGFua19j
+b3VudChkZXYsIHBpcGUpLA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBsYXN0
+ICE9IGRybV92YmxhbmtfY291bnQoZGV2LCBwaXBlKSB8fA0KPiA+ICsgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAhUkVBRF9PTkNFKHZibGFuay0+ZW5hYmxlZCksDQo+ID4gICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIG1zZWNzX3RvX2ppZmZpZXMoMTAwMCkpOw0KPiA+DQo+ID4g
+ICAgICAgZHJtX1dBUk4oZGV2LCByZXQgPT0gMCwgInZibGFuayB3YWl0IHRpbWVkIG91dCBvbiBj
+cnRjICVpXG4iLA0KPiA+IHBpcGUpOw0KPiA+DQo+ID4gKyAgICAgaWYgKCFyZXQpDQo+ID4gKyAg
+ICAgICAgICAgICByZXQgPSAtRVRJTUVET1VUOw0KPiA+ICsgICAgIGVsc2UgaWYgKGxhc3QgPT0g
+ZHJtX3ZibGFua19jb3VudChkZXYsIHBpcGUpKQ0KPiA+ICsgICAgICAgICAgICAgcmV0ID0gLUVJ
+TlZBTDsgLyogZHJtX2NydGNfdmJsYW5rX29mZigpIGVuZGVkIHRoZSB3YWl0ICovDQo+ID4gKyAg
+ICAgZWxzZQ0KPiA+ICsgICAgICAgICAgICAgcmV0ID0gMDsNCj4gPiArDQo+ID4gICAgICAgZHJt
+X3ZibGFua19wdXQoZGV2LCBwaXBlKTsNCj4gPg0KPiA+IC0gICAgIHJldHVybiByZXQgPyAwIDog
+LUVUSU1FRE9VVDsNCj4gPiArICAgICByZXR1cm4gcmV0Ow0KPiA+ICB9DQo+ID4gIEVYUE9SVF9T
+WU1CT0woZHJtX2NydGNfd2FpdF9vbmVfdmJsYW5rKTsNCj4gPg0KPiA+IC0tDQo+ID4gMi4zNC4x
+DQo+DQoNCg==
