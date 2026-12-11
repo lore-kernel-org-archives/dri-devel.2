@@ -2,54 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96299606A330
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BA8606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qo4XeNiE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJnNl3Wj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04D4B10E624;
-	Fri, 11 Dec 2026 19:57:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9C6E410FB17;
+	Fri, 11 Dec 2026 19:59:03 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4705510FB17
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 19:57:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0871E10FB17
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 19:58:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2294C600C0;
- Fri, 11 Dec 2026 19:57:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEC131F01563;
- Fri, 11 Dec 2026 19:57:21 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1C610600C0;
+ Fri, 11 Dec 2026 19:58:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1421F01562;
+ Fri, 11 Dec 2026 19:58:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797019045;
- bh=L4TEb82OuCfAneeJ+ymD1OJD8gydx3wSD7Gb/+eVIGU=;
- h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=Qo4XeNiEkNFGO58BwhHYH3k+9kz8+RsPcuZCvs4w6Er9eNVjCcP4btxzaePwa2n0M
- MbZwDHuVGYdmOG9XRFa3IxCgDb9ATzIyP3Q23DjuK/a9Eea8kTBvLxUFjs8ukQA2jY
- am6sNXNEbH2nH8mM4YiT6/HeSxMLC8Cl4N7wn4DZw0UteshfSvJa9eKqSla7GdEnUO
- OJDuM9JqYTXIsS56pn60DsOBJWogRiztEeFB4XB0bUehG1p+yy5wc8J8upfnAgrhAS
- mm5x+iRhfo95Z9MfU6jPGtiuuAo0tmmm48xuIwC+om4qyWTBMs7wZGVjdXmSx21ikW
- EUO0u5PYGzmVA==
+ s=k20260515; t=1797019135;
+ bh=lnuyGPKwmo1JZA+TlVJjziwvRJR3dTeYY4LfMhM6Iac=;
+ h=From:To:Cc:In-Reply-To:References:Subject:Date;
+ b=CJnNl3WjXC+epAArW+xuU9w6EDJNUHVXKIHvOjpCwzqmufv4aKXdGoeUokzQ0PK+w
+ 4ihqQz4ypG8hBKRtX3oJK9slY1OoMQ8ClMO+84x4A+Qh9n6d1BAz4wNz0eMoPkjY4n
+ NVUDejpb1vJNxg0K+WSMv+rDa1J6knO8+RFCbMOq0oELGStYQ9fwNxrYfsovxkZP96
+ 8WaVJilxI3TABMNAsgtPMw5F2GJx4VK0c/V/fBxyG2VcYSZ2ZrHVEdMAT+ycOwX2hp
+ dJQ0QBtfHP/7kiHmNK2jKOcEkyE+ogIWxeRkEjOLLBvc1H3De1EEMc39kYrJC1gLX2
+ X906A5szP+PQw==
+From: Daniel Almeida <daniel.almeida@kernel.org>
+To: dakr@kernel.org, simona@ffwll.ch, airlied@gmail.com, 
+ aliceryhl@google.com, Daniel Almeida <daniel.almeida@collabora.com>
+Cc: Sami Tolvanen <samitolvanen@google.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org
+In-Reply-To: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
+References: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
+Subject: Re: [PATCH RESEND 0/3] drm/tyr: KUnit tests and fixes for the
+ firmware parser
+Message-Id: <179701911548.740899.14688264073177926888.b4-ty@b4>
+Date: Fri, 11 Dec 2026 16:58:35 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 0/2] rust: impl_flags: add convenience functions
-From: Daniel Almeida <daniel.almeida@kernel.org>
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-References: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-Date: Fri, 11 Dec 2026 16:57:03 -0300
-Message-Id: <179701902339.637975.14248796053452664942.b4-review@b4>
 X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,27 +55,32 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 13:09:09 +0100, Andreas Hindborg <a.hindborg@kernel.org> wrote:
-> rust: impl_flags: add convenience functions
+On Fri, 27 Nov 2026 15:01:36 -0300, Daniel Almeida wrote:
+> drm/tyr: KUnit tests and fixes for the firmware parser
 > 
-> Add a few convenience functions that make it easier to work with the
-> `impl_flags` module and C APIs.
-> 
-> These conversion functions are useful when assigning flags to C structs in
-> Rust abstractions:
+> Tyr's firmware parser has no tests at all. Assuming well-formed files in
+> linux-firmware, it means that the error paths in the parser are not
+> tested. This is a bad combination for code that directly consumes
+> userspace data.
 > 
 > [...]
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+Applied to drm-rust-next, thanks!
 
--- 
-Best,
-Daniel
+I added Sami's Co-developed-by and Signed-off-by to patches 2 and 3, as
+agreed on the list.
+
+[1/3] drm/tyr: add KUnit tests for the firmware parser
+      commit: 17864eacc8706a4566b2daec23304cc97f7fb48c
+[2/3] drm/tyr: reject firmware sections that overlap
+      commit: 36a64ae1bcc756bda6045722057814bc97eebf9a
+[3/3] drm/tyr: reject firmware sections with oversized data
+      commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
 
