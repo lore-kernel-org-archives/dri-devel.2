@@ -2,54 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1713606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:51:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B321D606A681
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Tzoyo7a8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuzhW2Bz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 538B410E398;
-	Fri, 11 Dec 2026 15:51:09 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id F344110E398;
- Fri, 11 Dec 2026 15:51:03 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B7007143D;
- Fri, 11 Dec 2026 07:51:00 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A8F8D3F7B4;
- Fri, 11 Dec 2026 07:50:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797004263; bh=XaSlHBvu1K43fibq/xuazWB4wFCGuVM1eO5nHxOiZPA=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=Tzoyo7a8KZ0/ljya8QFujz4ttYbG2mb/E8XfT2RMNUUlJ3H9M3492k7P/cxOXq2rB
- R3AZddKFyfKFMENDFE+4hAZsVYjJRT6oFWmr+BKb2DVKvBCpAY7uxNR1/CkbbQbuwE
- 5/ZXYsrYrBKBMSLArSGXtdZCrm2vvNr+49FSuhNY=
-Message-ID: <21ace9d0-c23a-4a6f-95e3-aa2ba8d1965b@arm.com>
-Date: Fri, 11 Dec 2026 15:50:47 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0C3001134EB;
+	Fri, 11 Dec 2026 15:51:43 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6CCBB1134EB
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:51:37 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3BA2F41A1D
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:51:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEE51F01565;
+ Fri, 11 Dec 2026 15:51:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797004297;
+ bh=0DK7TPLX8AtEsw5PA/8Xhfbzi18we8ju0rFdwWaAch8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=BuzhW2BzrUx1ZW3eKJxfN11cmlsHB9Y8eD/Qt8jNZ/blG1YbBzHOW52vpFy19eCX1
+ 7Ugtxpf2OkGec2NIrRt3QiQrELmqGizZyOgaAu+X1LoUvzcJsxOsEYo/pdJsVblRHv
+ raLkvNV13dNjO3df1X58VFovQBkdqCVnbvWnEN/5k5mVwDg5g799irurAfALLDXXMq
+ 0j15GOKE5ewBDUZL0wY+MRoVWhL2gsxqSAVMXBMTT9e8/VPDbmRREWxN5T4EueiqTr
+ FMAuVFZRN77SfAjRr8FT4BRj5WTTzG51L8faRXJug0DWtSmqzmULYwhtCSnnqDf8iK
+ GZUkMWMQzuStw==
+Message-ID: <sashiko-outbox-263876@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 01/30] drm/atomic_sro: Create drm_atomic_sro_state
+ container
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261211-drm-state-readout-v11-1-7f0b26824fa4@kernel.org>
+References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
+ <20261211-drm-state-readout-v11-1-7f0b26824fa4@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] iommu/arm-smmu-qcom: Program the GPU PRR again
- after a reset
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Will Deacon <will@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-References: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com>
- <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 15:51:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,39 +51,59 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/2026 3:30 pm, Abel Vesa wrote:
-[...]
-> +static void qcom_adreno_smmu_set_prr_bit(const void *cookie, bool set)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm: stray trailing semicolons after SRO getter function
+  definitions
+--
+
+commit e68613680bb5498cd2ea78c04e317628d7257ff1
+Author: Maxime Ripard <mripard@kernel.org>
+
+drm/atomic_sro: Create drm_atomic_sro_state container
+
+This commit introduces struct drm_atomic_sro_state and its allocation,
+printing, and per-object state accessor helpers to hold hardware readout
+states for DRM KMS objects.
+
+> diff --git a/drivers/gpu/drm/drm_atomic_state_readout.c b/drivers/gpu/drm=
+/drm_atomic_state_readout.c
+> new file mode 100644
+> index 0000000000000..dc9e1cbfe0d81
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_atomic_state_readout.c
+> @@ -0,0 +1,461 @@
+
+[ ... ]
+
+> +struct drm_plane_state *
+> +drm_atomic_sro_get_plane_state(struct drm_atomic_sro_state *state,
+> +			       struct drm_plane *plane)
 > +{
-> +	struct arm_smmu_domain *smmu_domain = (void *)cookie;
-> +	struct arm_smmu_device *smmu = smmu_domain->smmu;
-> +	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
-> +	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
-> +	int ret;
+> +	unsigned int index =3D drm_plane_index(plane);
 > +
-> +	ret = pm_runtime_resume_and_get(smmu->dev);
-
-Oh, and I guess you could also change this to get_if_active, as there 
-would now clearly be no need to wake the SMMU up just for some register 
-writes that will be done by the next resume anyway.
-
-Cheers,
-Robin.
-
-> +	if (ret < 0) {
-> +		dev_err(smmu->dev, "failed to get runtime PM: %d\n", ret);
-> +		return;
-> +	}
+> +	if (index >=3D state->dev->mode_config.num_total_plane)
+> +		return NULL;
 > +
-> +	qsmmu->prr_cbndx = set ? cfg->cbndx : -1;
-> +	qcom_adreno_smmu_write_prr_bit(smmu, cfg->cbndx, set);
-> +	pm_runtime_put_autosuspend(smmu->dev);
-> +}
+> +	return state->planes[index].state;
+> +};
+
+[Severity: Low]
+There is a stray trailing semicolon after the closing brace of
+drm_atomic_sro_get_plane_state(), and the same stray semicolon appears on
+drm_atomic_sro_get_crtc_state() and drm_atomic_sro_get_connector_state().
+These create empty file-scope declarations that trigger -Wpedantic or
+-Wextra-semi warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
+readout-v11-0-7f0b26824fa4@kernel.org?part=3D1
