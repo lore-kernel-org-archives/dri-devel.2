@@ -2,51 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7249606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 00:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68E760A2603
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvw43Tb5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8mJoS5T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 23F7510E38E;
-	Fri, 11 Dec 2026 00:56:30 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AF2E510E38E
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 00:56:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4E04510EDFA;
+	Fri, 11 Dec 2026 01:05:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 553DE10EDFA
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 01:05:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 68450449C9;
- Fri, 11 Dec 2026 00:56:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99B71F0093B;
- Fri, 11 Dec 2026 00:56:19 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 80E546122A;
+ Fri, 11 Dec 2026 01:05:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83ECC1F0092B;
+ Fri, 11 Dec 2026 01:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796950583;
- bh=HxfGxSjOfUFji3MUjC8JAMD8KfIk6sd3zjETBwWpH3U=;
+ s=k20260515; t=1796951106;
+ bh=XPH58qhv8EV/enCauZGXKxmsxf99DYmH/2c+1e8MUdY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Dvw43Tb5mYDo2fdo4YrEgnSef0VXOFN9YUFhjdZAPlSwedV6fxx9VJRHu8vC0TOhO
- faz0Dzgpk+2SBW+GnNLv6EZ3KzEhIUNjrwN/YABdUmi00ly+X6l7jjagDaxAgCkVFM
- m4m5CIaOGsHtVC1qbAUa0C2cZP/VW/tZBt/Mlq7qyLL0bP+uNN0YrkTgkDepNUys9n
- kY2upYEMOT4VXvwZaFThn05WNbQxbj+Q91LDaN+SLno6meNRTpqwmoTKckEZp+vqcD
- oNDFrJ5eqmk/K/Tc7XV4Xl3ogU4R5w1DH+7u79CJyu6zq/HZQ4Ah1PjBfnLE0K/01A
- qUlpKWBK9O80g==
+ b=j8mJoS5Tpno0vCMJN7Sd3AuNQ3gCWwrDs3wweoamd+I0SlGnsUXlz/jjngJik/zNR
+ 7dIh4A0Hb4H3l6kTS2SEnb8RFNUv6GJyLiOdfh7afHw8dhRI4cmXsP0VeVM6KhzRsU
+ 5BglIJpLL59KPfMqZ7ZyM1UEj3PjBvtfiQke8KM12yTO8w7vaEEGwl6FtPosEZsNOu
+ LvDp1keRO4cJw63isud1kYlS3wCD/EQJF14Iah1P/nj4E64jmlcag/XMkEY4446GEM
+ Aas82TKWAT717zS0YAgWI+QTrXKwM3N0HaGi/ptNRkMflvLCf2zvBc3EOAcl8bwrlc
+ D9X0jFp9F1nvA==
 From: Danilo Krummrich <dakr@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- llvm@lists.linux.dev
-Subject: Re: [PATCH] rust: io: register: assert RegisterArrayLoc index bound
- in offset()
-Date: Fri, 11 Dec 2026 01:56:16 +0100
-Message-ID: <20261211005616.2850932-1-dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: aliceryhl@google.com, airlied@gmail.com, simona@ffwll.ch,
+ daniel.almeida@collabora.com, ojeda@kernel.org, boqun@kernel.org,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, tmgross@umich.edu, tamird@kernel.org,
+ acourbot@nvidia.com, work@onurozkan.dev, alvin.sun@linux.dev,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] rust: drm: expose pinned registration data
+Date: Fri, 11 Dec 2026 02:05:00 +0100
+Message-ID: <20261211010500.2885136-1-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
-References: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+In-Reply-To: <20261209161032.1613851-1-dakr@kernel.org>
+References: <20261209161032.1613851-1-dakr@kernel.org>
 X-Patch-Reply: applied
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -63,23 +58,23 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 14:30:36 +0000, Alice Ryhl wrote:
-> [PATCH] rust: io: register: assert RegisterArrayLoc index bound in offset()
+On Wed,  9 Dec 2026 17:10:17 +0100, Danilo Krummrich wrote:
+> [PATCH] rust: drm: expose pinned registration data
 
 Applied, thanks!
 
-  Branch: driver-core-next
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+  Branch: drm-rust-next
+  Tree:   https://gitlab.freedesktop.org/drm/rust/kernel.git
 
-[1/1] rust: io: register: assert RegisterArrayLoc index bound in offset()
-      commit: 5d06c4fafb59
+[1/1] rust: drm: expose pinned registration data
+      commit: 85ff7fba9a15
 
 The patch will appear in the next linux-next integration (typically within 24
 hours on weekdays).
