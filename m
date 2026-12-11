@@ -2,111 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147F5606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 04:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978A5606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 04:58:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tnMt9PgL
+	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=elgujMV8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A5AE10E146;
-	Fri, 11 Dec 2026 04:45:43 +0000 (UTC)
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com
- [209.85.222.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BAAC910E146
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 04:45:36 +0000 (UTC)
-Received: by mail-qk1-f170.google.com with SMTP id
- af79cd13be357-945e6d9ceeaso28345485a.0
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 20:45:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796964336; cv=none;
- d=google.com; s=arc-20260327;
- b=QN9U+Ol7LoHEs9PCHqIVWYcv2FBnsv+tLy9ZpvHEy/ZJZ+T8HL5WZrlnhbKdK4wJWQ
- x0bw8WdLL24ftnToMILc1cLIDgBfoYfpB8IYubKx33FBt/KOA8kKa5s6KKsr18AXDaWI
- STS27k3HLbe0zhC9JlVO3z2mZp6/T/6qSwJr5vJH8P6SbAk7giWOZerb12PJECzlT0M1
- QSotWJPWGlNEB1Nz6u4tvS6W2yrbmWbbjF0M42iSc65iuCFO10uEhibCJN2qE9hQGNLC
- nPqf3nzzlLYqcrUNMcNH8cwez8tQ3GCHEmd3MgDDnKGAG94868StFY4+sNj626dckIco
- SAKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
- fh=ZkWgl7LZEH8X6h8q3DTTOnDkFSrgt2Zl9XBzyRSZKAI=;
- b=XrzFTa+panEmPU89H9RoPwcpvo77p9wtz1ob7UCsG+4Y7GTR7f6D6BbqumiMabdVhY
- ocu7jJu0yFPSnTvQc4h3ime3aEKHX+NUJ/tuN0OxKjeRFrX4Ufut0AZWlfmC+6iChB/Q
- 8D+1GK9X6ekDn8p7SwXOjOyL60bPvY0KPdE7dRAcQLAWRm107rI36v2uxIOEFCuSSJ3s
- yPor3kOggeh/ACAPGoyCJdLzph7/eiQYvIaWFVRZdyeE+9w7ejynZrAavxOVaptCMf/3
- W7H+Ipx8rBtA60MCBk/hAuT/ZA34b+dQks1z8tflV46R4YpbtX7M0AEtOrDjT5LWWnxe
- rS4A==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796964336; x=1797569136; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
- b=tnMt9PgLN1VM95aPRcg/61RSC354/VL5JL3IybcKn8JDx1QTAT/d1Gi0kczXl19X/f
- lTxFx2iNJTCldw8F+34wRvlgyuDUd9JurfwcafM9qnOvjwuAQ9YhtTiiG4JEbttVFf9E
- MSkQhLQChDcyQmjwHmJiVEY1VLiqyJ6xBb7DmF0G/oWoxYuLHSfud41C2YFEgXYwkVz8
- Lv3xukY3AI62DIt9X+Sh6Z9jwY9kQQDKwBvK/QZPhQdXBcTZ/LOoqpFBA7l3BXA8Z/k7
- /OkS5cjP/GTzJ2hbZ9vgm9AWGydmiYt8GfDc6/XgHFBqw89eY9tYDy+tOt7tOfBfElmE
- bbDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796964336; x=1797569136;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
- b=Vnm5+Ww7eZ0hSmAWYqKyIL4PhTebqwfwaNJnN1r7mbhvc0pGj7AmScg3be+dOVsHHh
- 183rL8YyV2uSvXgtVA73xeinBREbPazimqQ2212SU/a7xrK/sjyQH0eBWl0HCywWkMRR
- 98509M+/0/lQjjM9+5cLXi16D/TrzOnBnVwtEmLVdRLLSjCrAArvSkiK4ZfrQwqMTYWw
- lXDJYsD8HhSlBiF8zqV0751h1yaRZnqf+4UTPHBcAnSIpK5w4RefvwaJiJaelFcKft3M
- oU/PHDVy4RWeZj0Zj8M2OPGsjRsV5+Onl9P6H7WJlSsegQWngF/Yc1TT2E5auPqOZbEa
- BvPg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEVjgo09mcOWYoRSkncpsy4uM8uCVrxwKrqYp+9QvjgPdPHAnBsbnpVaBej6I1llfoNV+OjIWy7YRM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/oB4PvveUxKIoK8WRqizL9LVjFOFoyGixK+jPwcwUBa2dsPivi
- Aexde5l16n4XMscIYNIFtiPgLFCvueiqdt04Hm0zeTxqc3Nhq7MCSzizKgdQLxgPRTbuC6MQsy3
- xMihEe4hG/6uGmjfIBRSuCk8e3nKZWIw=
-X-Gm-Gg: AZFdTZciwI7iWayQ6gumHYQ20ZeP2rcwVq4xt9n89hCrBa8y8sDEhNc1Q+WVA0b/8S5
- Dg4TiISnGi+mMSkXMQqqImOydmck8jfFIQJIPjlWoVbWJJCQgdeSpNrtK/NH9m47qkFK00yo1qC
- 9zlJZFOeX72pyfKDRMHhfaZTkNKD8258H/cFhZgQNQm4PQBIv/lQM2gZk9ktiz0y5KqEdOicUvk
- GbvuDOHEXBXjv5MPBMxiukVWToxTyrY1W7J4FYdpOSkV4E/eK8KD7EkYuJ+/dYQ+5/ThTnAdljx
- hsNbsh+atIkJby6h8fICUgtIpFKkKRt7seASnU/dD5p0ilEBfdAwSdGCdZf8RxokXrjzdeFsd+7
- PKWc+ocq0uo/JDvMgK6boXzeefw8vrve84UX7y7UqO4qNhEqn9eQbbyh3Of16UlziuJYW7YF9Lv
- opp+63wqnusOSZRVi358lqiw==
-X-Received: by 2002:a05:620a:2941:b0:949:7920:9d09 with SMTP id
- af79cd13be357-94ae6ce4e07mr205663285a.35.1796964335614; Thu, 10 Dec 2026
- 20:45:35 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2FF810E202;
+	Fri, 11 Dec 2026 04:58:34 +0000 (UTC)
+X-Greylist: delayed 338 seconds by postgrey-1.36 at gabe;
+ Fri, 11 Dec 2026 04:58:28 UTC
+Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B692A10E202;
+ Fri, 11 Dec 2026 04:58:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+ s=iohv2404; t=1796965098;
+ bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version;
+ b=elgujMV89ehfV6flHSw1gP8yn5I/B1ID1m6vx4oqrUEDmwMvfZy1iT3ZN8C5djb+Y
+ mIGVl6kvKf42meMgBvWI445GRX+5xWP0WoWVb1ISf8C19JaWxSMcJZf04nkvKYXGAR
+ ug2rh49eNa7fyjSlQTWPIC1RhpcouJDucDvCHm48=
+X-QQ-mid: esmtpsz18t1796964729t8fd577d5
+X-QQ-Originating-IP: fTqulPf5pxTcQqLYZJDUC/y3x/9SC5QCLb/s2KgG+4I=
+Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Fri, 11 Dec 2026 12:52:07 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 11983653415504330521
+EX-QQ-RecipientCnt: 12
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ stable@vger.kernel.org, Simona Vetter <simona@ffwll.ch>,
+ nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Peiyang He <peiyang_he@smail.nju.edu.cn>
+Subject: [PATCH] drm/nouveau/uvmm: reject OP_MAP_SPARSE overlapping same-job
+ OP_UNMAP
+Date: Fri, 11 Dec 2026 12:51:37 +0800
+Message-ID: <9AFF213AF8BB1CEC+20261211045137.2865420-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261016160700.3831336-1-sashal@kernel.org>
- <20261016160700.3831336-7-sashal@kernel.org>
- <vaif4BJtRCizzGlGyucUTw@nvidia.com>
-In-Reply-To: <vaif4BJtRCizzGlGyucUTw@nvidia.com>
-From: Dave Airlie <airlied@gmail.com>
-Date: Fri, 11 Dec 2026 14:45:22 +1000
-X-Gm-Features: Aa3M54qPbfs_gokrQ6DKYEa9gXdnopLHe6erhK9t1w0x9X5JPyDzKLdNQF0m2-A
-Message-ID: <CAPM=9tyo+bQ=-2M1CnvDTwutKG3vZiqXypSLUdsVfm4Bg7FwkQ@mail.gmail.com>
-Subject: Re: [PATCH v2 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
- while the GPU is powered
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Sasha Levin <sashal@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, Aaron Kling <webgeek1234@gmail.com>, 
- Diogo Ivo <diogo.ivo@bootlin.com>, Svyatoslav Ryhel <clamor95@gmail.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: MMsP1bRL/869uMnDrViAL1a4O27ZSKC2FmAoUWMlQedXUmtovuADkQ6a
+ UrGFkfRUe4iSlLEr9rnFjW8aI3Lb9VBGbDzVL0u/yzeSl2ZI6f7TCV//phn8de/VSXTBngn
+ DlYifqtOCOWXPsgEgONzM5d/OorKQMGbbjPZ9FWIGUC2JOq3tZ4PViuNUqZjh5W2+DwHv0h
+ YjNf8M8pqzitq8rm7495iF4v+h2jgYNZOBjbiKuUy+DKIHjZb5gkZhD7LI4C7varlegqrPK
+ KitoyqroD5XtlrmVOhudYT7nmCOna55OcxhW3kWct0JYDLdiaqoMJOPDyILccqPHJJsrB6Q
+ Q7Ko+PwpWZG2CBF8Z3OATrnverPNZg9mK8UJ0mG3FX3eQW/MVB7730gZMNa8waWLHJhjpC7
+ uw6AvDZApwXOpqeWX50nAljGy4Q+dwmNYAEgR70Z75c4bL4l06LNsukvNR7PziMtmH/sKXg
+ kSqYbV6tGXeukYnCi7eUcGIbhS8Eswoj716bJHYbzuqFr8kKj8ibZyQT2jxbpJOQbpJdHKi
+ d7Sub9OoVfCqgHnrn++Or4X4d83Bme7V6JgSW+rQ32b+iYFoNI7eLosGoGJGmIQPV9cXx/8
+ 3pnXCSv0YvLYJgujeD00WCXkX4nnGThY1MmN9WRXCtyWSYzo7HoI2FSUCRuO3SL65uuL/qM
+ Z+zkM+bnUFrthrFjISfR74q4zxCS2Jqf6ihVZPaiBbmNo0u7E7GEC6j4iZGAaXapkBrXY92
+ RAwf79xv6awZE/wq6XXzQ/xFDDPoFt3PAbq7UHh9/JAcfLEC9hQtCGjij6ZnsBLWJOJPO8L
+ gqDvwOKI0xIIf2edE4eCf1/H+caxv4MOg0UgpKKExQxBhHteLwO9I7hwCGlGkKbgxlNjSWv
+ vrPzwOjcZ2YgUYuL2KRQqGEgxOX82QnGAHVlANSEH/hkapdNm8VxSyAm8uBBZvfRYnxSzP4
+ pPkNSewoJ/Wwp632075D+DyVAtDpX8DfjlEACpXeVbhyPW9eKU3bcyx/HJRLxHqexBZAvPm
+ MuyKbNndSQpmfSJXfA
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,56 +77,156 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 26 Nov 2026 at 17:09, Mikko Perttunen <mperttunen@nvidia.com> wrote=
-:
->
-> On Saturday, October 17, 2026 1:06=E2=80=AFAM Sasha Levin wrote:
-> > Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
-> > ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
-> > bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
-> > (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
-> > 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
-> > nvkm_device_ctor() stall until an asynchronous SError. How often depend=
-s
-> > on the board; one board fails on every boot.
-> >
-> > nouveau powers the GPU up with the fuse clock gated: since commit
-> > 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fus=
-e
-> > driver only enables that clock around its own fuse reads. NVIDIA's
-> > downstream nvgpu driver enables the fuse clock along with the other GPU
-> > clocks whenever the GPU is powered. Do the same: take an optional "fuse=
-"
-> > clock and keep it enabled from before the GPU rail is turned on until
-> > after it is turned off. The clock is optional so that device trees that
-> > lack it keep working as before.
-> >
-> > Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
-> > this patch, the GPU failed to come up in 27 of 109 boots; with it, in 1=
-1
-> > of 291, none of them with a garbage BOOT_0. On the board that failed on
-> > every boot, 38 of 40 boots now succeed. The remaining failures are
-> > mostly a register read that stalls until an SError; wherever the consol=
-e
-> > shows when, nouveau had already finished probing. Such stalls also occu=
-r
-> > without this patch and are a separate problem. The Jetson Nano, which
-> > shares the Tegra210 GPU node, still works (24 of 24 boots).
-> >
-> > Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
-> > Assisted-by: LLM
-> > Signed-off-by: Sasha Levin <sashal@kernel.org>
+In nouveau_uvmm_bind_job_submit(), OP_UNMAP removes the target GPUVA
+from drm_gpuvm immediately, while deferring the raw hardware unmap
+nvif_vmm_raw_unmap() to run() and page table teardown
+nvif_vmm_raw_put() to cleanup(). In contrast, OP_MAP_SPARSE
+synchronously marks the range sparse via nouveau_uvmm_vmm_sparse_ref()
+during submit().
 
-Since the later tegra enablement seems to depend on this, is there a
-plan to land it
+When a single VM_BIND job contains an OP_UNMAP followed by an
+overlapping OP_MAP_SPARSE, drm_gpuvm_interval_empty() already sees an
+empty range, allowing OP_MAP_SPARSE to overwrite a covering PDE with
+NVKM_VMM_PDE_SPARSE (ERR_PTR(-EBUSY)). When run() subsequently executes
+the deferred OP_UNMAP, nvkm_vmm_iter() dereferences that sentinel PDE
+as a struct nvkm_vmm_pt and causes a general protection fault.
 
-Acked-by: Dave Airlie <airlied@redhat.com> for the nouveau bit if needed.
+Across separate jobs, bind_validate_map_sparse() already prevents this
+by waiting for any in-flight job with an overlapping OP_UNMAP to
+complete. However, it does not check preceding ops in the *current* job,
+which is not yet on sched->job.list.head and cannot wait on itself.
 
-Dave.
+Check preceding ops in the same job inside bind_validate_map_sparse()
+and return -EINVAL if an OP_MAP_SPARSE overlaps an earlier OP_UNMAP.
+This mirrors both the VA-range overlap check already used for cross-job
+OP_UNMAP in bind_validate_map_sparse() and the existing handling of
+dirty sparse regions, which waits across jobs in
+bind_validate_map_common() and returns -EINVAL within the same job in
+nouveau_uvmm_bind_job_submit().
+
+Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+Found during fuzzing with a tool built on top of Syzkaller.
+We mannually wrote PoC and tested the bug is still present
+in the latest nouveau code and confirmed the fix is valid.
+
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+CPU: 0 UID: 0 PID: 9526 Comm: kworker/0:4 Not tainted 7.1.0 #47 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: nouveau_sched_wq_9865 drm_sched_run_job_work
+RIP: 0010:nvkm_vmm_iter+0x7b5/0x21b0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:572
+Code: df e8 3f 1e 38 fc 4c 89 3b eb 0c e8 f5 7a c9 fb eb 0d e8 ee 7a c9 fb 4c 8b b4 24 98 00 00 00 49 8d 5e 20 49 89 df 49 c1 ef 03 <43> 80 3c 2f 00 74 08 48 89 df e8 1c 1d 38 fc 48 8b 84 24 e0 00 00
+RSP: 0018:ffffc9000a82f1e0 EFLAGS: 00010202
+RAX: ffffffff85f8562b RBX: 0000000000000010 RCX: ffff888123d30000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000006
+RBP: ffffc9000a82f428 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffffbfff1f7cc7f R12: ffffc9000a82f324
+R13: dffffc0000000000 R14: fffffffffffffff0 R15: 0000000000000002
+FS:  0000000000000000(0000) GS:ffff88826273e000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f3b78a20d58 CR3: 000000011ccb4000 CR4: 0000000000752ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ nvkm_vmm_ptes_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:710 [inline]
+ nvkm_vmm_raw_unmap+0x12b/0x150 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:1878
+ nvkm_uvmm_mthd_raw_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:444 [inline]
+ nvkm_uvmm_mthd_raw drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:483 [inline]
+ nvkm_uvmm_mthd+0x2fb9/0x43e0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:503
+ nvkm_ioctl_path drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:278 [inline]
+ nvkm_ioctl+0x341/0x810 drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:300
+ nvif_object_ioctl drivers/gpu/drm/nouveau/nvif/object.c:46 [inline]
+ nvif_object_mthd+0x2fb/0x420 drivers/gpu/drm/nouveau/nvif/object.c:127
+ nvif_vmm_raw_unmap+0xf4/0x130 drivers/gpu/drm/nouveau/nvif/vmm.c:172
+ nouveau_uvmm_sm+0x6a6/0x830 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
+ nouveau_uvmm_bind_job_run+0xbf/0x130 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
+ nouveau_job_run drivers/gpu/drm/nouveau/nouveau_sched.c:350 [inline]
+ nouveau_sched_run_job+0x67/0xc0 drivers/gpu/drm/nouveau/nouveau_sched.c:364
+ drm_sched_run_job_work+0x905/0xd00 drivers/gpu/drm/scheduler/sched_main.c:1268
+ process_one_work kernel/workqueue.c:3314 [inline]
+ process_scheduled_works+0xa83/0x14c0 kernel/workqueue.c:3397
+ worker_thread+0x932/0xe20 kernel/workqueue.c:3478
+ kthread+0x38d/0x480 kernel/kthread.c:436
+ ret_from_fork+0x4f9/0xb50 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c | 32 ++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6b48c6..760a73bb2ee3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -1081,13 +1081,33 @@ bind_validate_op(struct nouveau_job *job,
+ 	return nouveau_uvmm_validate_range(uvmm, op->va.addr, op->va.range);
+ }
+ 
+-static void
+-bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
++static int
++bind_validate_map_sparse(struct nouveau_job *job, struct bind_job_op *cur_op)
+ {
++	struct nouveau_uvmm_bind_job *cur_job = to_uvmm_bind_job(job);
+ 	struct nouveau_sched *sched = job->sched;
+ 	struct nouveau_job *__job;
+ 	struct bind_job_op *op;
+-	u64 end = addr + range;
++	u64 addr = cur_op->va.addr;
++	u64 end = addr + cur_op->va.range;
++
++	/* Reject creating a sparse region overlapping a preceding OP_UNMAP in
++	 * the same job: OP_UNMAP defers raw page table teardown to run() and
++	 * cleanup(), while OP_MAP_SPARSE synchronously marks PDEs/PTEs sparse
++	 * during submit().
++	 */
++	list_for_each_op(op, &cur_job->ops) {
++		if (op == cur_op)
++			break;
++
++		if (op->op == OP_UNMAP) {
++			u64 op_addr = op->va.addr;
++			u64 op_end = op_addr + op->va.range;
++
++			if (!(end <= op_addr || addr >= op_end))
++				return -EINVAL;
++		}
++	}
+ 
+ again:
+ 	spin_lock(&sched->job.list.lock);
+@@ -1110,6 +1130,8 @@ bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
+ 		}
+ 	}
+ 	spin_unlock(&sched->job.list.lock);
++
++	return 0;
+ }
+ 
+ static int
+@@ -1171,7 +1193,9 @@ bind_validate_region(struct nouveau_job *job)
+ 		switch (op->op) {
+ 		case OP_MAP_SPARSE:
+ 			sparse = true;
+-			bind_validate_map_sparse(job, op_addr, op_range);
++			ret = bind_validate_map_sparse(job, op);
++			if (ret)
++				return ret;
+ 			fallthrough;
+ 		case OP_MAP:
+ 			ret = bind_validate_map_common(job, op_addr, op_range,
+-- 
+2.43.0
+
+
