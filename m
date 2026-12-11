@@ -2,124 +2,123 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686DA606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A91606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KDDsnlvj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kg3Nhq7A
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y/FV4oG2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUzoW8n5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D254010EE10;
-	Fri, 11 Dec 2026 17:07:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E5F1610EE37;
+	Fri, 11 Dec 2026 17:08:03 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DA5E10EE36
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5AE5310EE3A
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:52 +0000 (UTC)
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBH47lb4070970
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:34 GMT
+ 6BBH4EIT4071166
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:51 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=O8gRCpGs7+/
- erhUfOrb+xUwNUboVHk2bjTinq65Pe3k=; b=KDDsnlvjPBhjxzbJeYQhnFpcne5
- R/v9GtxHRCtH8JRH3zl4G7WkU8Gp/3an0ptc7eR1r3haqIN7ZRiPRI5uulYP5FPh
- 2fvc203UQe2tctKhbB1FHv+tse/EgfDGw6Wy+iLpMQETTyvlS8s0FJKrdn91Q83Q
- +TdmhWC2teRO1ze6kJD7lJOLD7KgCfxsbpZSmtOVcstq1Yvpj1DNBY9rbjSu0RoI
- 7eShRtkHJa5WmmsGor7Yo25qzNshzciM/LuR3hHUg9MJeAn9IgtreWrWcHOJzWuP
- ke/5V9A9w5NErn9qAvoRWbGeAYTcvZ58J9/A0U1RQi0lK8Z0EJCrGCBJbEw==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
- [209.85.216.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgn8h00f9-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=/rNIr/4rKZo
+ GqgRd9mVcQe4gqXYZnzvRF3h+FR3Maq4=; b=Y/FV4oG2tSQb16AgyYgCanSYm/a
+ p+kbKH0bweBARvlAAhUuGRJ1Wnma4+ppgaIJKqeFrkmnk/ZSSCCh2IV3rh/Ej21Q
+ iIUv5lML87Q7B4y2gl0EiG5YlqhftI5pEhA9xss1/yoF3Wg8T84CCYfTxtVqdMxj
+ XiZJZUTvyzERMVdMcJEvARtZJ+ITRymcDRASLP8miCVXEz7Nb0xYP5E3exAoYtbW
+ V5XTw9NX1UZ/T2j8OKFoFjba3s7IJQ5pw7Tu801NAQtBPTruNgd6AOk63q0G2PLc
+ HrlBmt6Y3QYF1Dy5f4BU124Fk/hJAF6UAOMPBT2pBKL9HlwKE6qPErV+mOg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
+ [209.85.216.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgn8h00gn-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:34 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id
- 98e67ed59e1d1-3b427e5a37dso1139747a91.2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:07:34 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:07:51 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id
+ 98e67ed59e1d1-3b5361fb600so1022592a91.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:07:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797008853; x=1797613653;
+ d=oss.qualcomm.com; s=google; t=1797008870; x=1797613670;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=O8gRCpGs7+/erhUfOrb+xUwNUboVHk2bjTinq65Pe3k=;
- b=kg3Nhq7AguzUDaIv9geELpVlSTtlsqbkkSxdY6eUX7F1yrPz7ySIk8v/dE/HyLsQOI
- 90TvH4OWJXCC/2QlP/Io+IuCizSfhhJBYz1dITk+pgyPE0MPbS1PN6s6PDqsXorW9yvH
- P4/O+lq6I48TIf/kUknHyj/QptaY3wRqE42j7IY90jEXGZxYjmY4FKEmWZgxbkuMp53F
- +K4t0ebmVopMOtDuD9fTMCFbhVlvmnEyxX8KJ7vouRTQTTCQ6z9LLFzBbStn5ppTtbzr
- p1VUCXB2QPd1lQHrwj98rpMprEPlrOARbHM8z4NdV4q1B7Hgl5rcr/z8t7KEV+Omfmk6
- hcsQ==
+ bh=/rNIr/4rKZoGqgRd9mVcQe4gqXYZnzvRF3h+FR3Maq4=;
+ b=aUzoW8n5qO4xl+bZwe020rySWDHBnj1qgzkjUqcyKXdiDv7COjOXUvP6xs7s5C0OZh
+ z94fqJ+k02qKKgSW7iAOb+/J9QfGAfv1kUspRItrbhZYZbJ/pSvcr/Bi7dnVBRFYBAed
+ fdQ/HW04/OkErkkZwOKN5rvWmTExHDRQr8jOqVApPZBMZ08E+2bRrNUHSPRVEEtbJgO9
+ DLsrssvud6G4IqIExhHmT9sGYch+CxeL1Pl6mKa4iRsQinSSdMLbCtz0qg//vX0/ch0S
+ 5quDxUWIC1RNWXcxvxryxAScaybgOWTOqF1jISo9ilntwAxrsCIEdFCqExEIlhbbydXl
+ fa1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797008853; x=1797613653;
+ d=1e100.net; s=20260707; t=1797008870; x=1797613670;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=O8gRCpGs7+/erhUfOrb+xUwNUboVHk2bjTinq65Pe3k=;
- b=g38GwMKbefvw6aV6xbndNolzJJa8zDHxx0FkWRbTtwUcccmQNmfBFIA3yTwNlAo78b
- y7BGyOGukgMITKpWIK9/CYWRKzoq8z1GUIV/H+fecUIB3KTU85GTXmmkxfwF4jtmQGwo
- hWBoMmJY3Nix7Cxotz/SCzoXXfNkZpByFXVSWZ19e+DUdkI8x9q7wwSknDE/z5CzfU5Y
- nQ+1RmlXuB9NHxm9gIzPU2Suw3QqxbWQsv8caYi2PP/xuyJcmItuMWbrq8OVemo9PkSj
- R4OTAn1HwBVU0pxi7FNCNPMavIahFqTXMqcQKiEq4RBGGjB09lELL1ukgiiuv4eOwDfF
- c+Pw==
+ bh=/rNIr/4rKZoGqgRd9mVcQe4gqXYZnzvRF3h+FR3Maq4=;
+ b=1TQmBrthz6h+GBtzvQ+upA+ovUJgdBKsoYtIuuA6jTQdGizg3bR1taxWW2wkkfIoW5
+ Z43UO+4lDuwLwg0gXvlEZJfsvvTrR1dU1BQMEEUDWYPbUrWxgJdp4r9tu6MzLPPuPfP2
+ ouy9R+7Muzu1DocyBWd7BU1Hld27uXcG6dvdonwjqkalNuPsNHm6sDhHhmBprDiZxixH
+ vXniwpyxOYcLbFZtM8d7eV77TC1ZQaKNKojHc/7opAAT0TxQchme2/fkd3udk23Trk7A
+ L4qGzG/iwQI9mMx3E4nI42nSYwkjPiISq/ftPLc9ni2H4ADMscS+EGq2eoxiGg4jD1lQ
+ Uatw==
 X-Forwarded-Encrypted: i=1;
- AL+hErE47bRmcjoHEIxj4/9bMYLS4YJsJv+ih5vV3afAwJT0cNOytcu4WYyT2xmGFhl6pKoTNIrJdYiaAwk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEi08rTQGXenHuLZjlIHy5wK+L+Rvzyhd2i2YfNWNLjza3Lasjb
- jx+9WhrHRPvg67djITcV1dX13rpBGq2d5SyKNawNBMKqo4p/YzVduh2iE2KSX9JWf0DrzszuIHh
- O7UpTgr6PKLQNZ1kq7cNT0Y4lAe2ucYR/2H67+LE7ZZKp741UMlkFr+ZuEPIr5EzDSudmtEM=
-X-Gm-Gg: AZFdTZdvOILCDk8uCbOeiNgViugN+GvQEgy/gEYlW1u247F978oMVwKTx19oOBb8Z6A
- eZvhg092T8Bgg1cVIuUvqPknR77z9kBn0m2jQr9qMza32kFwvefVtvGa1NPX5QHObSXs5AiACXw
- EZ44dBzP1El9d3f3Wj/A0M6M0FmR1biUbmb/8lRm8HcZ/mbU41lsHDbBYT88dkZT7aHFWoqxuZp
- j+6pjF3niDChcBLJcghE7Tlvl4Vb6HV9nPVKnsTFQ3AD2Kx9qC8e1/ttp7E9gR7e7qLMKvnjCe3
- iz5ygzKZxnEoqL92fr8x5u5VFXjHQOuOdCNMBi/JRs1ebp/LjMl7OM873PiHJnLdSstYTNnaOmm
- 3uLmO2AbRXUi4Yu/zxxcAZeL72992wSbdIbmseq+H/uqNzF8O433UYq6QLPmDdBAZ6A3U9jV5
-X-Received: by 2002:a17:90b:3852:b0:3b4:d4a3:3639 with SMTP id
- 98e67ed59e1d1-3b8ba804188mr2690671a91.62.1797008853071; 
- Fri, 11 Dec 2026 09:07:33 -0800 (PST)
-X-Received: by 2002:a17:90b:3852:b0:3b4:d4a3:3639 with SMTP id
- 98e67ed59e1d1-3b8ba804188mr2690642a91.62.1797008852511; 
- Fri, 11 Dec 2026 09:07:32 -0800 (PST)
+ AL+hErFNA8Noh+zvEglXt0JczcMxnxd31Kxz23kqSjuws8sPnjUrVwELYeu6lLVcT1nlht/J3pmRv3AYOmA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH2OUrjUgtFmDQbQr/39skq1qfq26emM3mMvPNViJ2FBxAZPZgr
+ cecJrozgmmH7rd8WrGhFlewIYDO38ecG/6VJIRhmcRRgcWOLH5CJnHtERP7x3OJ2CKoOyzGV15x
+ N4z6a9YjBjM+m80CZiZX2LiJ/j8zC9bxBr+ZjCfxgIdbqMb7/ylTwpugnjAqnDgirFzJnl9E=
+X-Gm-Gg: AZFdTZfEzT7K1AX3sbcoOOOYNtB5KVSNfOhQJYX53Tgq28QWpsoLFcawcL7gfg4FYTq
+ FBIw0uZVDRM/INfso6ryWz27Q/QJMBSoL7HvmWVxPfpZlkM1z6OQKVZllp67E5h5VIMspakigx6
+ djlwUgDqepqgZ69rFZiS9b3b/e34f+mJ+nzh59ZyBi3mlaSMY/xW6a+1uQ5fb8dTg90+KwCSE4z
+ anrGVXmd4PGQMTkCc8pNbt4tDBXvGBnvy3QPCGVddji2FXeZTvtbcRygsd/SVDCNzNUSHuHze8t
+ t+ywwtz9xaJl8V6DpZtek94PDV/m3tZvRU2PU+CL2Z62zeMTz8pweQNziXfcR4hmOARcd008tkU
+ iKm446/Dh8pGEWPrcbHxF2l8/b+VUFMlG981Ce6twhHfvic1pxU6mSy4CGh0IRePUe1hK1wkm
+X-Received: by 2002:a17:90b:4c0e:b0:3b5:aa21:c5d2 with SMTP id
+ 98e67ed59e1d1-3b8ba877f84mr2954376a91.54.1797008870310; 
+ Fri, 11 Dec 2026 09:07:50 -0800 (PST)
+X-Received: by 2002:a17:90b:4c0e:b0:3b5:aa21:c5d2 with SMTP id
+ 98e67ed59e1d1-3b8ba877f84mr2954328a91.54.1797008869648; 
+ Fri, 11 Dec 2026 09:07:49 -0800 (PST)
 Received: from hu-anane-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f254cad2sm2200968b3a.39.2026.12.11.09.07.28
+ 98e67ed59e1d1-3b8bf08f1f9sm4577453a91.14.2026.12.11.09.07.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:07:31 -0800 (PST)
+ Fri, 11 Dec 2026 09:07:49 -0800 (PST)
 From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-To: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>,
  Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
  Arnd Bergmann <arnd@arndb.de>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  quic_bkumar@quicinc.com, quic_chennak@quicinc.com,
  dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH 1/2] misc: fastrpc: query the dsp capabilities during
- probe time
-Date: Fri, 11 Dec 2026 22:37:26 +0530
-Message-Id: <20261211170726.3263052-1-anandu.e@oss.qualcomm.com>
+Subject: Re: [PATCH 2/2] misc: fastrpc: expose unsigned PD node for
+ compute-capable ADSP
+Date: Fri, 11 Dec 2026 22:37:44 +0530
+Message-Id: <20261211170744.3263129-1-anandu.e@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201104847.46613-1-muralikrishna2444b@gmail.com>
-References: <20261201104847.46613-1-muralikrishna2444b@gmail.com>
+In-Reply-To: <cb4d9a71-ac2a-4b36-8a73-eb7dc500796a@oss.qualcomm.com>
+References: <cb4d9a71-ac2a-4b36-8a73-eb7dc500796a@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX3bXZoEEK7g/C
- BAmn2cLmWERLusKR2/E9cilTpymA9En/ym+/O5+3hnhDaXpZd/Cch2InquUoE3qU1VD9oYZhXKb
- j2qf2ih8ikuAGA5G/NfLzkL77vJkbCQ=
-X-Authority-Analysis: v=2.4 cv=JfUpPkKV c=1 sm=1 tr=0 ts=6b1c2dd6 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX9XF3pM0f6TST
+ Lv326XJ9rKZChw7MJc8Cn5ASm6Wi7GY08VWb8Ytx+kP1qODwbVe43aaYNdAMwNmzPi0FU1o3HBU
+ gyN79TmzPE1r5CytfCp/y+zK/IEd620=
+X-Authority-Analysis: v=2.4 cv=JfUpPkKV c=1 sm=1 tr=0 ts=6b1c2de7 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=hDJjOirhyjLFdGVp-xIA:9
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfXxyfCaa87TxVJ
- J7AiUatzfTXQPC2oATpDiAN3Zj0y3S3ynS3gjxB5YpFGyOn+wPQiPSXxWEpaGn908TzDXpM27u8
- P/Rb//IwBPKOPyrrsqVI/MCKw0sLPi9U7zcDu6cIL3Og44/YN1zt3/0x9gs4Yu1EsKjARYpLHmk
- pcUyGQ+uVWYIeo2jJ0Qyi6Pa345FYcsk1jsEin06zTFX+CcKpP86VwheLm9zM52K3GXOvf1YneY
- 8QJrMrV4fChf45SkzvBWb+Asq6D3Sj2KbetIP6LgmcTxPzr25ENKFU+ue8NhDgdo7n/XOYk52Ny
- eK/C5ZVy6Ft8ip2i4zBw4xcV/udg3AYsAhwU3YH8ZocS2fgmaDFVU65tVLSxYzeEzF4CA3qLNMn
- 6M6PA161ZE6gJ2bKsTM+honXWLgFXB+nLWMfmenwwLvE3ufHhoe/RNpHua9gOnYCBQQPjxTOu9d
- /kmbSl/yI4U/FQjR0yQ==
-X-Proofpoint-ORIG-GUID: PnCLq8y28FzkxKwTDfZ1lXAsBUf71_1O
-X-Proofpoint-GUID: PnCLq8y28FzkxKwTDfZ1lXAsBUf71_1O
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=Yy5O9RkrHAmZlcD1VIMA:9
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX4BXRVVp93bkA
+ +tNFByVPDQrjcA+dkMhBOfbqmZUjjgD5O3ieYc7kqpf/qDUVq/YhmlVwSQnm8gSb+CQg2BScX/O
+ uclIAxXjYzPDbJwXhvgfTBBriaLMn8s/TnYmu+w4Ucn9XlYRwi6zGtrt2J56BqmoAuPOGdDZk+o
+ bjmQyWlu8iBCaukaOBHPl5+HPiuRJ1IqMk5Z7hhrRiaCusuZQXQc+qAVjobjZal6j8PekXoOmvS
+ EdYHk8uNoFx01HHhKjS8somGMxwTneGOmEG5r4rCXoYdrYlQ/MQeMTUJpHvIbOSM31MLFGk1Ipc
+ ufw44s5hra+VtO3mOBxzLr/mxCMLU41moAct85xvrIdJs9fyOpHan3k2d87bHb8hhNSwsAx+oYL
+ D6eOnMARmJIIXUC1J1z1l0d2Fk1tkapJ/ka1PEI5je6fRvbb8qtuCb5rjLCQv1IYMixDg0lF47n
+ FGWLuIIvOOJJtRlqf2Q==
+X-Proofpoint-ORIG-GUID: -UUR-LKoEzMbY2YmuG5h_K2Yh1X9k8oA
+X-Proofpoint-GUID: -UUR-LKoEzMbY2YmuG5h_K2Yh1X9k8oA
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
@@ -146,67 +145,15 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Murali,
+Hi Konrad,
 
-Thanks for the very thorough review.
+On 11/27/26 11:06 AM, Konrad Dybcio wrote:
+> With capability discovery in place, can we drop the domain_id
+> handling from the driver altogether?
 
-On Tue, Dec 01, 2026 at 04:18:37PM +0530, Murali Krishna wrote:
-> I think this abort path currently deadlocks, and that the series makes
-> an existing bug much easier to reach rather than introducing one.
-[...]
-> Vinayak's "misc: fastrpc: make put_work scheduling lock-free" fixes
-> that lock, and I think this series needs it underneath rather than
-> alongside
-
-Agreed, this is a real deadlock and not just theoretical given how
-often the probe-time query is now in flight. I'll rebase v2 on top of
-Vinayak's "make put_work scheduling lock-free" fix rather than trying
-to work around it here.
-
-> There is a third change in this area now, too: Shawn Guo's "misc:
-> fastrpc: Keep compute-cb devices across channel removal" [...]
-
-Noted, thanks for flagging it -- v2 will be rebased to account for
-that overlap as well so we don't end up with a conflicting teardown
-path.
-
-> Second, a behaviour change I did not see mentioned. [...] Queueing
-> the query only for ADSP, and leaving the other domains registering
-> inline as they do today, would keep the new asynchrony confined to
-> the domain that actually needs it.
-
-That's a fair point -- only ADSP needs the queried attribute to decide
-node registration today, so there's no reason to make every domain pay
-the latency. I'll scope the async query to ADSP only in v2 and have
-the other domains continue registering inline as before.
-
-Worth mentioning: we have several more capability-dependent features
-planned on top of this series, and that's actually part of the
-motivation for moving the query to probe time in the first place --
-having the attributes already queried and cached before any device
-node is registered means those follow-on features can just consult
-cctx->dsp_attributes instead of each one re-deriving or re-querying
-capability on its own. So this isn't only about the ADSP node; it's
-laying the groundwork for that broader capability-driven direction.
-
-> Which leads to a question rather than a comment. [...] Does
-> compute-capability vary by firmware image at runtime, or only by SoC?
-
-It's intentionally queried rather than hard-coded per-SoC: there are
-more capability-dependent decisions coming in follow-on work, and
-going through the query path now means we centralize on "ask the DSP
-what it supports" instead of growing a parallel soc_data table that
-has to be kept in sync by hand for every new SoC/firmware combination.
-So while compute-capability itself may happen to track the SoC today,
-the intent is to make effective use of the queried capability more
-broadly rather than special-case ADSP via soc_data.
-
-> Two small things: [...] checkpatch --strict [...] kref_init() [...]
-
-Both taken for v2 -- will fix the alignment and move kref_init() ahead
-of the list_add_tail().
-
-Thanks again for the detailed read-through and for running the
-mechanical checks.
+Good question. I'd rather not fold that into this series -- I'll look
+into it separately and send it as its own follow-up if it turns out
+to be feasible, instead of mixing a domain_id rework into the
+capability-query/unsigned-node change here.
 
 Anandu
