@@ -2,61 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D19C606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772BB606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:00:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QA1iSwEO
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OsIa+x8E
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DBD6611319E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E229211319F;
 	Fri, 11 Dec 2026 08:00:25 +0000 (UTC)
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com
- [162.62.57.137])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F22210E199
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796925757; bh=u6YA55I58rBgiv2REE2uXrKZeWX4RjmaBtswxh/10u0=;
- h=From:To:Cc:Subject:Date;
- b=QA1iSwEOlMR2hkhyYLtKgd6XPpMVqhPYSsn8xDSmmJUxMLZcTYBnIJQ+/xw1A/syl
- 3z0IcT0i7fJUL3so9thexw4afyGbawVpKJakTS0JqZYSUUDqvNwlGaWTBLhOWeWmNZ
- Zu22hDwN46SYbB+XZLfc0dsRT5iO9W0ASZWUVZ3s=
-Received: from aosc-gaokun3.lan ([113.200.136.234])
- by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
- id A232A30; Fri, 11 Dec 2026 02:02:34 +0800
-X-QQ-mid: xmsmtpt1796925754tk0swh73r
-Message-ID: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
-X-QQ-XMAILINFO: M2SvzgchpLqfMcucQ6CBZCxuaWTVR9jiL3wi8xx+05vg4oeDio+T2Piq0OoY37
- L+M+mkcZOtkF9t2XLOGaQTRbssNaOMtizKCwrr7NvBK56sq4kN+m4pAegLw6F+REf0XpZ9F3ETIt
- Reh4BS3xW5/5I+ZxvR3Yr4swpG7VZ5XuljI4PgVaIMQ9f9GkDjN5QEVS0jzDQrQngJ122neoCutq
- M4aNKLYvwHd2dGhAaPhjnz/4iCcl/A+ZQ9FCnj4laKGSQYrGkhvTLbkuxXtjQCpjetxwjNuujVkn
- Cx3YecGPR5ae1KICQgijXthoDRcQ4b2n5Kp83iYcG43OLI58R+T/CvvOtQHeerMDCI7Z/Me+ohRP
- Dry34sa3ql3yxMZ3iFikPn8ciVJAADcSl8C6Tp374eWei03BdMm0ieldAgYe8UWfxSYAAPDKB/oO
- aNTL5z4nFuz5h1USpYLLo3eih7GClBt8FrzpP6Xg7Fnn4zfwVKM+pFPaOw9MgUrx2N7CDtvpKHyA
- D9kkk5bMe9Y70ECLys0FsSd1QcQK+VjPtI0qS9LDQ+MJ6yM8ZWJYd0jga58/WOP2ZA1HkCk7c2Be
- 5Kw0yT1iYDKwmXpV8NMmHAkhLedxKuMRaiGvwsOSegCHp4snbJTEiev1Newo/GKW/DVjv6ZftPD0
- CNSz7Szoh1S32XNjROjAdyjikOyq4B9czF94gECQr8rOI04Y4O7hiKIwjcKnB1xm1ZFTmHAowyID
- gRZDCkG8TdwWRGSLVL0I8yOGlgZfN7/MQE6p2M3ikQBmqJHc51Y1NU/nDL8pph5Ijom4r/A4f5nF
- 24HVoNu9bfoyVwBvwr1N31O7VO92NgrSZuP4AObUe8HUkojskhOZMd0ZLT2P3dwZ/OYW8I4r8mAl
- IgeNQSzumUe0wakIEcBRhZAFCe9GEttfgv0saEvIe9nC0U3v1lD1hOj9J/OUXFCJcVANqVy93RpB
- rBsRDUgOrtLNoWay2E7lc6hO25aQUtsl6UUWompnWOWW3mkJNLqsyotdw+9r8knEN5gG/iOjqY6X
- 5ZJArqLtATOAPvZRM5pJlTfDtjMm4DUmQc5KRJ0ZcCvEjyRAXSOZv1YRX1bnoYjta9TXEOx1PVSv
- AoAiQLSYirTvHNodwlyWogQBK1W9/7SnabkHqz
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Gray David <3059305632@qq.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Shawn Guo <shengchao.guo@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
-Date: Fri, 11 Dec 2026 02:02:34 +0800
-X-OQ-MSGID: <20261210180234.14697-1-3059305632@qq.com>
-X-Mailer: git-send-email 2.56.1
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com
+ [209.85.128.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 02B2710E1BA
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 03:41:16 +0000 (UTC)
+Received: by mail-yw1-f176.google.com with SMTP id
+ 00721157ae682-8b4e2ec4b42so3112087b3.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 19:41:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=chrisdown.name; s=google; t=1796960476; x=1797565276;
+ darn=lists.freedesktop.org; 
+ h=user-agent:content-disposition:content-type:mime-version:cc:to
+ :subject:from:message-id:date:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=uh6Qrp/9rr1Y42qVJUQBFpUJ9F0Oe0WEspxIoPZ/e6Q=;
+ b=OsIa+x8Eh1qjCR8JCS/rIMEMigXl1NVJE9g0ft4SfqUcmPHhBZyZmW87ZMO13/hAZu
+ R4WdvLACTcvh1hb/QM6SjeBGRtDF3FHyvvF4H6NDf485BajM2EOPfopGitqlvBPsbdPd
+ +SUTEivAoH1YIdvWP/nuUsE5FhGxafGWMTrQE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796960476; x=1797565276;
+ h=user-agent:content-disposition:content-type:mime-version:cc:to
+ :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=uh6Qrp/9rr1Y42qVJUQBFpUJ9F0Oe0WEspxIoPZ/e6Q=;
+ b=deYXeG0BUGAkuq4dggZlHZJRrno6/M7/V83tMnmQxAQzhTlwqOBqqKRR7zSGcDVIyQ
+ Eze1E5pbyt50MYEHVMVHDkt74ILil9sDoY6SYPdQK7ekmKaGX11Ird+GlWIDkJchdF4N
+ BsgGwHv3m0Bzg0AVghqixACu+LuiF8g0ZVBkXPS1X9W2bZAR4vFS3WwXg2Vi3Nunx3AF
+ i1AmbrR+ZqGgthNVwfIXdUO3KGsp7z/BQWRMnWiPFHHN/JG0cgQ4NVYOOogjrKccCw8L
+ On6KuUebJXeYmIjNa/u7tpZjgu7QPlrCkdni9I1kEQaVUg+0zuRvrp8LhHkrQXDrmTIz
+ HuYA==
+X-Gm-Message-State: APuU4Z8JSfV0mVVY+ZGEou/8Ir8zsqSze9E9gxIo2HCEESUUXxGvAkzO
+ Mg1XkzYewdCwDSlYaH0AfnadKV5GIJejV+0E41FIrQNLTwnnot3RajBIOXPZpuQZHVo=
+X-Gm-Gg: AZFdTZcr07eIjls3WrydXn5Mx4+LohK2M/3xegQOk7EgNUde+dZV79OjHs/Cto0jM1/
+ kl85C1DGwxRAjaMn5/RojRn5vckjLwZKW3+TfXu+CG3uJwyJkaiPFJCeThypir6O0sxmjDHwA2u
+ 05D7o5n0E2TYO+gKswXB1e8VquF+vID4viKwtrFXGSd1peZMhV+cQ66sc99y4+mtpgr+tf+jASs
+ u76gpm/yPFAi+EHzZeynsu7znkiytXwOcT3+d7tjMysm3JBdFuiwXpTMgOekaHNmT7isu+J5tXP
+ W2cFl20415qqtYGnXYDg1mbYPOtfwCAuXCFREIpTI/2Z7WkoZb7y/K/s7usdnPcRICdDKYpY0sn
+ dyVMVy9zqUINN2GZRFG39syugbs7gGBRN/qAOKDwn8UAVYQcC/WH3uR32KEM0iEXcK92DdCMY5c
+ rTzOk1df5FYI//fZPoRVESKVI7nJU7fDCtLvkuyvxhdrZOAkt0VaOvTllJZnVK2sQAeTEfgdPdx
+ Mr1k5F+aw2Qg12kfV73PkUNSeA+m5+80TsE/yBxl7JaualKp4ViLv/aUOBY+wTA6nAFHc2jePyX
+ sviXi9BXrJlc8DYGHevy9wPEx0oFMojenRA1ZDJRchIpbWADH+gqE/JAOvHJ4kbsrTEZBvePNTr
+ aQbl2T/1yXzc/doKPQZPom6IzaEFbKX2mF6bwfufuRhZgs7gwwtY7gLGdnxERcv6JcaZGM88BJf
+ ybNn1Np000+f5yNG9SneADTV8lVDaiFNWAOsHNcDSc2BqEsPaJfaHXJgYNK10HXpEtTmutkIvKs
+ I2kOqQ/ILexqmjOkpE=
+X-Received: by 2002:a05:690c:6d82:b0:8b3:7782:675d with SMTP id
+ 00721157ae682-8b75eaf37e4mr8461077b3.47.1796960475746; 
+ Thu, 10 Dec 2026 19:41:15 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b75ec1691bsm5175457b3.41.2026.12.10.19.41.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 19:41:15 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:41:12 -0500
+Message-ID: <4392a1898f282679524976034d9d66ad5dd26812.1796960450.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] drm/log: Give each drm_log console a unique name
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Jocelyn Falempe <jfalempe@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>,
+ kernel-team@meta.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-Mailman-Approved-At: Fri, 11 Dec 2026 08:00:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,110 +90,128 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Qualcomm SC8280XP (Hexagon v68 CDSP, firmware
-CDSP.HT.2.6-00722-MAKENA-1 on Huawei MateBook E Go), the CDSP QuRT
-kernel (qurt_mapping_create) rejects 32-bit IOVAs in the top 256 MiB
-window (>= 0xf0000000) as well as below 0x80000000, returning
-AEE_EQURTMEMMAPCREATE (0x8000054d):
+drm_log_register() registers a console for each DRM device.
+Unfortunately, all of them are called drm_log with index -1. printk then
+gives each one the index of the console= option it matches, or 0 when
+it's enabled by default, so with three GPUs and console=drm_log0,
+/proc/consoles shows:
 
-adsprpc:CDSP:fastrpc_loader.c: mapping_create failed for addr: 0x2ff800000
+    drm_log0             -W- (E  Np  )
+    drm_log0             -W- (E  Np  )
+    drm_log0             -W- (E  Np  )
 
-Because of_dma_configure() and fastrpc_cb_init() configure a full 32-bit
-DMA mask (0xffffffff), iommu-dma allocates top-down starting at
-0xff800000, causing every CDSP user PD creation
-(FASTRPC_IOCTL_INIT_CREATE) to fail out of the box.
+Their printing threads are all called pr/drm_log-1 as well, since
+nbcon_alloc() names the thread before printk has chosen the index. As
+console= goes by the name and index, it also can't enable the console
+of one GPU without the others.
 
-A reserved-memory iommu-addresses region cannot express this constraint
-on existing SC8280XP DTBs since the fastrpc node has #size-cells = <0>.
+This gets worse with the per-console loglevel series [0]. This series
+adds /sys/class/console/<name><index> for each console. With it applied,
+the second and third console above each print
 
-Add an optional dma_limit_cdsp field to struct fastrpc_soc_data and
-configure both streaming and coherent DMA masks via
-dma_set_mask_and_coherent(dev, 0xefffffff) for SC8280XP CDSP compute
-context banks. This keeps top-down iommu-dma IOVA allocations below
-0xf0000000 (within the valid 0x80000000..0xefffffff window).
+    sysfs: cannot create duplicate filename '/devices/virtual/console/drm_log0'
 
-Match SC8280XP via of_machine_is_compatible("qcom,sc8280xp") in
-fastrpc_rpmsg_probe() when using default_soc_data so existing SC8280XP
-DTBs work without requiring a new DT compatible.
+and get no directory, so there is no way to set their loglevel.
 
-Tested on Huawei MateBook E Go (SC8280XP) with fastrpc_test and ONNX
-Runtime QNN HTP v68 inference.
+Let's fix this by giving each console a unique index.
 
-Analysis and patch drafting were assisted by AI; all changes were
-reviewed and tested on hardware by the author.
-
-Signed-off-by: Gray David <3059305632@qq.com>
+Link: https://lore.kernel.org/r/cover.1796617059.git.chris@chrisdown.name [0]
+Link: https://lore.kernel.org/r/axrdlRWteFEe_aDw@pathway [1]
+Fixes: f7b42442c4ac ("drm/log: Introduce a new boot logger to draw the kmsg on the screen")
+Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- drivers/misc/fastrpc.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/gpu/drm/clients/drm_log.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ea0adc8..0b3c12b 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -306,6 +306,7 @@ struct fastrpc_session_ctx {
- };
+diff --git a/drivers/gpu/drm/clients/drm_log.c b/drivers/gpu/drm/clients/drm_log.c
+index 9df4217dc322..c9f145249e8b 100644
+--- a/drivers/gpu/drm/clients/drm_log.c
++++ b/drivers/gpu/drm/clients/drm_log.c
+@@ -6,6 +6,7 @@
  
- struct fastrpc_soc_data {
-+	u64 dma_limit_cdsp;
- 	u32 sid_pos;
- 	u32 dma_addr_bits_cdsp;
- 	u32 dma_addr_bits_default;
-@@ -2495,6 +2496,17 @@ static int fastrpc_cb_init(struct platform_device *pdev)
- 		dma_bits = cctx->soc_data->dma_addr_bits_cdsp;
+ #include <linux/console.h>
+ #include <linux/font.h>
++#include <linux/idr.h>
+ #include <linux/init.h>
+ #include <linux/iosys-map.h>
+ #include <linux/module.h>
+@@ -29,6 +30,8 @@ static unsigned int scale;
+ module_param(scale, uint, 0444);
+ MODULE_PARM_DESC(scale, "Integer scaling factor for drm_log, default is 0 (auto)");
  
- 	spin_unlock_irqrestore(&cctx->lock, flags);
-+	if (cctx->domain_id == CDSP_DOMAIN_ID && cctx->soc_data->dma_limit_cdsp) {
-+		rc = dma_set_mask_and_coherent(dev,
-+					       cctx->soc_data->dma_limit_cdsp);
-+		if (rc) {
-+			dev_err(dev, "DMA limit %#llx setup failed\n",
-+				cctx->soc_data->dma_limit_cdsp);
-+			return rc;
-+		}
-+		return 0;
-+	}
++static DEFINE_IDA(drm_log_ida);
 +
- 	rc = dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
- 	if (rc) {
- 		dev_err(dev, "%u-bit DMA enable failed\n", dma_bits);
-@@ -2627,6 +2639,17 @@ static const struct fastrpc_soc_data kaanapali_soc_data = {
- 	.poll_mode_supported = true,
- };
+ /**
+  * DOC: overview
+  *
+@@ -348,6 +351,7 @@ static void drm_log_client_unregister(struct drm_client_dev *client)
+ 	struct drm_log *dlog = client_to_drm_log(client);
  
-+/*
-+ * SC8280XP CDSP QuRT (qurt_mapping_create) rejects 32-bit IOVAs in the top
-+ * 256 MiB window (>= 0xf0000000) with AEE_EQURTMEMMAPCREATE.
-+ */
-+static const struct fastrpc_soc_data sc8280xp_soc_data = {
-+	.sid_pos = 32,
-+	.dma_addr_bits_cdsp = 32,
-+	.dma_addr_bits_default = 32,
-+	.dma_limit_cdsp = 0xefffffff,
-+};
+ 	unregister_console(&dlog->con);
++	ida_free(&drm_log_ida, dlog->con.index);
+ 
+ 	mutex_lock(&dlog->lock);
+ 	drm_log_free_scanout(client);
+@@ -439,14 +443,14 @@ static void drm_log_unlock(struct console *con, unsigned long flags)
+ 	mutex_unlock(&dlog->lock);
+ }
+ 
+-static void drm_log_register_console(struct console *con)
++static void drm_log_register_console(struct console *con, int index)
+ {
+ 	strscpy(con->name, "drm_log");
+ 	con->write_thread = drm_log_write_thread;
+ 	con->device_lock = drm_log_lock;
+ 	con->device_unlock = drm_log_unlock;
+ 	con->flags = CON_PRINTBUFFER | CON_NBCON;
+-	con->index = -1;
++	con->index = index;
+ 
+ 	register_console(con);
+ }
+@@ -458,22 +462,29 @@ static void drm_log_register_console(struct console *con)
+ void drm_log_register(struct drm_device *dev)
+ {
+ 	struct drm_log *new;
++	int index;
+ 
+ 	new = kzalloc_obj(*new);
+ 	if (!new)
+ 		goto err_warn;
+ 
++	index = ida_alloc_max(&drm_log_ida, SHRT_MAX, GFP_KERNEL);
++	if (index < 0)
++		goto err_free;
 +
- static const struct fastrpc_soc_data default_soc_data = {
- 	.sid_pos = 32,
- 	.dma_addr_bits_cdsp = 32,
-@@ -2730,6 +2753,9 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	unsigned long flags;
+ 	mutex_init(&new->lock);
+ 	if (drm_client_init(dev, &new->client, "drm_log", &drm_log_client_funcs))
+-		goto err_free;
++		goto err_free_index;
  
- 	soc_data = device_get_match_data(rdev);
-+	if (soc_data == &default_soc_data &&
-+	    of_machine_is_compatible("qcom,sc8280xp"))
-+		soc_data = &sc8280xp_soc_data;
+ 	drm_client_register(&new->client);
  
- 	err = of_property_read_string(rdev->of_node, "label", &domain);
- 	if (err) {
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-	drm_log_register_console(&new->con);
++	drm_log_register_console(&new->con, index);
+ 
+-	drm_dbg(dev, "Registered with drm log as %s\n", new->con.name);
++	drm_dbg(dev, "Registered with drm log as %s%d\n", new->con.name, new->con.index);
+ 	return;
+ 
++err_free_index:
++	ida_free(&drm_log_ida, index);
+ err_free:
+ 	kfree(new);
+ err_warn:
+
+base-commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
 -- 
 2.56.1
 
