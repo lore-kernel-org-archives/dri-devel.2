@@ -2,52 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3461C606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A649606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=itf6j940
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDWnuyKs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 02E0B112968;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 495F6112534;
 	Fri, 11 Dec 2026 06:51:27 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8D8B6112737;
- Fri, 11 Dec 2026 06:51:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 005E71125D0;
+ Fri, 11 Dec 2026 06:51:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796971880; x=1828507880;
+ t=1796971879; x=1828507879;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=OaeXX71dLyd7d0zvN03c71VmOe+Z/YrHyvhAo1/EkqE=;
- b=itf6j940VO72QbXascUVFNMDQ9Flsz9DjN2QtcI13OSJOPF0mjmbG7Oz
- ZroeA3h2PE0RSOnGBlpbSs1Mbz1uzTxhEmfnFNiFjTVBS0mmqVJLAZek+
- Mz3a6s/ptER5r/rBeWp1AP1y5C/uSu60wOgJZ1AbjCQjK/CU6OG+9oESP
- yzqiJIzJDDfRrCvgJEVQ1aced1O8oaMKtQjhuZfmAG9XEhnMdGzV2jdGk
- qnN/AOs9NDIn7qQQ0DkFa8fFddJZHawrcXeC36Oe7Dx/ZEWkH1ElSqBL1
- NgW2I4mBE1DiUBgKtSaUYkzmXpkUneGqWLXEt60igz23NDri3DV+5h5dl A==;
-X-CSE-ConnectionGUID: 37EkwhGfSbe+R4JbeHpR0w==
-X-CSE-MsgGUID: UeDd5J8uQGSP3LPhGYwWCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912871"
+ bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
+ b=kDWnuyKsj7MZxbxPkwp/+6511DYU/Dq4/UBmFkdEBbDS1i6NnYNEHsMh
+ kIvxlEe8codcMjOf9HRX587jopTob9vosFpJXDTv37jvDDuZ/agwJnvZL
+ SWyCHl7JG2m0TiMYFGkFKAWw/iCTFDTqTSXN9yS9hOZInT9Zx4H+zn4sP
+ xrr3Iqb9lMwTBbkwX0BnBpHn53zkgscSYluPtbcrAwhtX8btnc+YYyE6+
+ yjqL4285Zbn2e/U7tIzOD655CqhkI5jiE2j7MoHczb6YilDrQhecOWLd2
+ Vhz0tVCqcnTyxJ/14ekYny2cReAbzMrU05QeP3wXUdVSNJ23bLCqdj4iG A==;
+X-CSE-ConnectionGUID: KmvWtJWDQOGxu3n2Hl6JFA==
+X-CSE-MsgGUID: uwik8mdPRL6kT5U/UMkr7A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912856"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912871"
+   d="scan'208";a="5912856"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:54 -0800
-X-CSE-ConnectionGUID: 6l+3GURBQLaOsSudmxNjkA==
-X-CSE-MsgGUID: mdW0FzZiQjq+/NPC9L2gMQ==
+X-CSE-ConnectionGUID: LbBcw/VyT8qos9+TeVyiDQ==
+X-CSE-MsgGUID: B0kikzmUSLGu26+3dGrmfQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347267"
+   d="scan'208";a="16347261"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:53 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Matthew Auld <matthew.auld@intel.com>, stable@vger.kernel.org
-Subject: [PATCH v8 21/29] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-Date: Thu, 10 Dec 2026 22:50:34 -0800
-Message-Id: <20261211065042.961733-22-matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v8 19/29] drm/xe: Add IOVA-based xe_res_cursor variant
+Date: Thu, 10 Dec 2026 22:50:32 -0800
+Message-Id: <20261211065042.961733-20-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
@@ -74,56 +82,153 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
-callback with only a bo reference held. Unlike the other pinned
-callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
-so on device removal it can race with an importer unpinning an exported
-bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
-tt, resulting in a double DMA unmap and sg table free. The imported-bo
-branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
-lock is held.
+Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
+the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
+is described by a struct dma_iova_state and is a single contiguous IOVA
+range, so the cursor walks it as one segment.
 
-Take the bo lock around the unmap.
+Add an is_iova flag to struct xe_res_cursor to distinguish this case.
+When set, xe_res_dma() returns the IOVA backing the current position
+(state->addr + cursor offset), xe_res_next() advances within the single
+contiguous segment, and xe_res_is_vram() returns false since IOVA
+mappings never point to same-device VRAM.
 
-Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+The flag is explicitly cleared in the existing xe_res_first(),
+xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
+values cannot leak into the new path.
+
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
 Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: stable@vger.kernel.org # v6.16+
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_res_cursor.h | 52 +++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 2505d40cdd4c..29d24727e57b 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2689,8 +2689,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
- int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
--	struct ttm_tt *tt = ttm_bo->ttm;
-+	struct ttm_tt *tt;
+diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
+index c3a037e5f34e..b3ff92b4d837 100644
+--- a/drivers/gpu/drm/xe/xe_res_cursor.h
++++ b/drivers/gpu/drm/xe/xe_res_cursor.h
+@@ -24,6 +24,7 @@
+ #ifndef _XE_RES_CURSOR_H_
+ #define _XE_RES_CURSOR_H_
  
-+	/*
-+	 * The caller only holds a reference: without the lock, a concurrent
-+	 * unpin followed by eviction or destruction may unmap, or free, the
-+	 * same tt.
++#include <linux/dma-mapping.h>
+ #include <linux/scatterlist.h>
+ 
+ #include <drm/drm_pagemap.h>
+@@ -67,6 +68,12 @@ struct xe_res_cursor {
+ 	u64 dma_start;
+ 	/** @dma_seg_size: Size of the current DMA segment. */
+ 	u64 dma_seg_size;
++	/**
++	 * @is_iova: Whether the cursor walks a single contiguous IOVA
++	 * mapping described by a struct dma_iova_state. When true, the
++	 * DMA address is @dma_start + @start and never points to VRAM.
 +	 */
-+	xe_bo_lock(bo, false);
-+	tt = ttm_bo->ttm;
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
++	bool is_iova;
+ };
  
-@@ -2705,6 +2712,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 				       &xe_tt->ttm);
- 		}
- 	}
-+	xe_bo_unlock(bo);
+ static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
+@@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
+ {
+ 	cur->sgl = NULL;
+ 	cur->dma_addr = NULL;
++	cur->is_iova = false;
+ 	if (!res)
+ 		goto fallback;
  
- 	return 0;
+@@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
+ 	cur->dma_addr = NULL;
+ 	cur->sgl = sg->sgl;
+ 	cur->mem_type = XE_PL_TT;
++	cur->is_iova = false;
+ 	__xe_res_sg_next(cur);
  }
+ 
+@@ -256,6 +265,40 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
+ 	__xe_res_dma_next(cur);
+ 	cur->sgl = NULL;
+ 	cur->mem_type = XE_PL_TT;
++	cur->is_iova = false;
++}
++
++/**
++ * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
++ *
++ * @state: struct dma_iova_state describing a single contiguous IOVA mapping
++ * @start: Start of the range
++ * @size: Size of the range
++ * @cur: cursor object to initialize
++ *
++ * Start walking over the range of an allocation that was DMA mapped using the
++ * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
++ * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
++ * calls to xe_res_next() advance within that range and xe_res_dma() returns
++ * the IOVA backing the current position. xe_res_is_vram() always returns false
++ * for such a cursor.
++ */
++static inline void xe_res_first_iova(struct dma_iova_state *state,
++				     u64 start, u64 size,
++				     struct xe_res_cursor *cur)
++{
++	XE_WARN_ON(!state);
++	XE_WARN_ON(start + size > dma_iova_size(state));
++
++	cur->node = NULL;
++	cur->start = start;
++	cur->remaining = size;
++	cur->size = size;
++	cur->dma_addr = NULL;
++	cur->sgl = NULL;
++	cur->dma_start = state->addr;
++	cur->mem_type = XE_PL_TT;
++	cur->is_iova = true;
+ }
+ 
+ /**
+@@ -284,6 +327,10 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+ 		return;
+ 	}
+ 
++	/* IOVA cursors are a single segment, fully consumed by the above. */
++	if (XE_WARN_ON(cur->is_iova))
++		return;
++
+ 	if (cur->dma_addr) {
+ 		cur->start += size;
+ 		__xe_res_dma_next(cur);
+@@ -335,7 +382,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+  */
+ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+ {
+-	if (cur->dma_addr)
++	if (cur->is_iova || cur->dma_addr)
+ 		return cur->dma_start + cur->start;
+ 	else if (cur->sgl)
+ 		return sg_dma_address(cur->sgl) + cur->start;
+@@ -352,6 +399,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+  */
+ static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
+ {
++	if (cur->is_iova)
++		return false;
++
+ 	if (cur->dma_addr)
+ 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
+ 
 -- 
 2.34.1
 
