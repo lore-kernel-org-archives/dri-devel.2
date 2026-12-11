@@ -2,150 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17584606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:38:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D795606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KfKn66Uh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iADziUtT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZv1684Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A7AB10E74C;
-	Fri, 11 Dec 2026 18:38:10 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E953510EE81
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:37:58 +0000 (UTC)
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBGuBWD787107
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:37:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- He9v0ddyuTxrmnMR5oNf7DDwOnjmUnGMuh8Kd+n5sNI=; b=KfKn66Uh1SbGpoAQ
- hr7LaqhWPdUEe+jpaG0KNr/kXEo1SqRB4oJa7QSsVrUUDYk88utnvtBU2k6XJBXh
- 52Xy06mq3Dvjh0gP8RKunV9atwv8Zpz4lCwmcgD7B7DamRbwrhp+y6dIu7YhBA34
- Pfuyo0M9L4CfTh8oLtY9w50F39/AiyuB7QHxWvooULo87SaMCg7IbcQ5U3bo354W
- 9Mmuo0jY32KMUWF8PZGHggyxtDFegi8NBV9VT5oM/rwnKla/kr8dQLlALG2PpxoT
- pccvXL8lmc9IqTvkMhQxPmgkSk9HN8f0nxSh+1YwggV4Afl129NU95O8IgaCLret
- MyHsCA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv2u33-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:37:48 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-55b9c13273dso18185881cf.1
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 10:37:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797014267; x=1797619067;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=He9v0ddyuTxrmnMR5oNf7DDwOnjmUnGMuh8Kd+n5sNI=;
- b=iADziUtTrkQGwnn6L6PPJaU3aNTvCNfmfxOhfXYXz0WFghL3vs/JQofeUNmNgof6fD
- 5fBu6jc+BnAoeyAsvvSTtsdV7TKD+gYHZR7vRFlufTXxnqZRFeUzzHjMC20AJ8II+0+3
- B2qLYH2sZPthw+sWW2vka+2/kczMdYdcr9bIZekLynMjZ6vCpRc+tuRTzWM+T8F8kGBc
- bKkma2rnA0zfLb3H73ZeE2F5KgVHtB+58stUMvg6Mt1AFGRk1iDx8Qw0/mvnTvrueupe
- JIFnpxQdgdmoz6fs7r3PKlp+n5TUhA0CpVodhq7jtbfATOO/KQQEd/UHlIMATpQdDb71
- wwsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014267; x=1797619067;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=He9v0ddyuTxrmnMR5oNf7DDwOnjmUnGMuh8Kd+n5sNI=;
- b=QW5lIsZ5X/K18qR1Xj/tryY8ZE4cTHoVvWVBphFpNeHE+QcMdz3K9l5O67Fr1k6XG6
- cnxpFQnZgq3UV9wDvOcH4VwNl9ZhqdNhLSNHnH1pCPFNpLtmpIWuR86tj2UWhFOLrYpt
- BF5hOcvVAD6rzHveKHfy+H2RqtY5NEou64swgy6W9tiIdY6b0X75VvfF95TeFaKor47w
- PhsleVUbIRUSy0VnooulTXizHaRih/X6Mrjk0gYUknsHNBlZSNNggtLoCbdGXKAA2sMP
- h46XcqQb+lVelH+P4C0gLkzsdFRr7fwZTfb4sK4nEKtigbh1ObdG1T6yWGpxPjUMwtiS
- RyNQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHUbM8Fmi2N8063n4HUSLKl4HysvIeuXxjhdhuJPafh45k3/vibiqR4u5H/2K4M1jJKhYbRvgxiuSs=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/nLNW6QnnUudRvnvDvOUv190Sf4xFhVxqTD36ZkTBPUBHwCowp
- o+m5BscfAEiz19VMu5qS0DnXwNqk7Tj7yuS0x+WmBj7N8mRX6QYFErRR963Kx/+BdW/ZHbZoNy+
- T0cdIIOR2lIZiw7Ehb+fzSNI+fWDAdOB9Y5skc4VumUuBrn4Hoi2QjL2wWZQfBgnEuH/mFHY=
-X-Gm-Gg: AZFdTZcbqZJzog5BJ4bVLxPfyQ6b6yeJhpG8VSkdMNNiJB32/Z8o3B1vGF4l/LpSggv
- wEM++uw6apToJgs+hLW2Ut53tRiO6IP9E6icfoKBWHuiPBUndvxdJY4iEMCd6i8JZsDkQUfseVM
- s2S2Q8gx8DNl9tbFocf8wkpyPhgFaZlf5dCRBZsDmRonLWothbsACo7uDHTT7OaDSLlJnhetcsg
- xO5Cy2b1K/jvAyWxFPW0OkOtWBp4YdXPnEQd57mkJHeOM1JzUwkrXRDSTXdWtJkojPosSQXbjSR
- 6gbdN52kOLUxxlY9kRMwrY9siMOULs7fXeB/IDEKNE0W+0nn/wPDPt4TEinIKldFSLjBoI27Let
- ye0Ref0EFlYBkNK5xQcWVdyt5Ii+h+PqJ89ZfF3xD87z9LG2RFH78lBEsCVF/MVi21oEtnOdG4t
- Hr1C2LZPO6PVBxR1Ajk42UO2M8fbXZgjD+cMtHTV1ilOaSatG229i2N0EAwpeTbg==
-X-Received: by 2002:a05:622a:34b:b0:55a:5056:d3b9 with SMTP id
- d75a77b69052e-55e990ee911mr63622781cf.19.1797014266540; 
- Fri, 11 Dec 2026 10:37:46 -0800 (PST)
-X-Received: by 2002:a05:622a:34b:b0:55a:5056:d3b9 with SMTP id
- d75a77b69052e-55e990ee911mr63622261cf.19.1797014265897; 
- Fri, 11 Dec 2026 10:37:45 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c504a67e41sm671539e87.83.2026.12.11.10.37.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:37:43 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:37:41 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Rob Clark <rob.clark@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Bryan O'Donoghue <bod@kernel.org>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Jordan Crouse <jordan@cosmicpenguin.net>,
- linux-media@vger.kernel.org,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Robert Mader <robert.mader@collabora.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Tupili Krishna Gowtham Reddy <tupilikr@qti.qualcomm.com>
-Subject: Re: [PATCH v2 5/8] drm/fourcc: describe the Qualcomm UBWC layout
-Message-ID: <rs5t437t347kz4adrmcy5wiogldszqyc2gmj75gevwtlpwoks7@37oetntws7dp>
-References: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
- <20261106-ubwc-format-docs-v2-5-82949f88f030@oss.qualcomm.com>
- <CACSVV032apuRvawudR1ZhPPhHYH9Pkur0JHruN3rVcRBD9A_qw@mail.gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E448610E67D;
+	Fri, 11 Dec 2026 18:45:29 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 70EA810E36A
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:45:05 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 59567628B2
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:45:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F09EF1F01562;
+ Fri, 11 Dec 2026 18:45:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797014704;
+ bh=PfU6ooaWuEKfeXFJiJv8b3DxkCfutzpB2rC9fDRsmYk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=bZv1684QjE3fO/DmSExY00SuLEAjMz3YjRaMEuxyRYGbetMkaa98Ku81qnoke3zwK
+ gX2+JxxFGxn2mQM386gyN5IEiXN5wyk0QP6dgEMFSIICYTAIksR+ULggSGMftC2suo
+ se67AvEhdAk2hX3qgfVLiKvKRPvPXXCt5aEmbN/U0lyxVK+BVLCjAm1y5pS//mVoby
+ uFVVgQYxqqFXAeXKCRoqcYTmlvPnRGyn2KiWmo5KWreJGZbNIRn+uRWoYcnviUDVk4
+ SCEES8OyE2SuZTibKF09p8VblCtFLQDOLfRoOpJndG+F9EFgbaDBNnUeQdMzRZ+YSM
+ baN2uy+4paLMw==
+Message-ID: <sashiko-outbox-264310@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 14/30] drm/tests: Add tests for the atomic state
+ readout
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261211-drm-state-readout-v11-14-7f0b26824fa4@kernel.org>
+References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
+ <20261211-drm-state-readout-v11-14-7f0b26824fa4@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CACSVV032apuRvawudR1ZhPPhHYH9Pkur0JHruN3rVcRBD9A_qw@mail.gmail.com>
-X-Proofpoint-GUID: gQttNNuj-T3YSL8-Bj_I6m0ifuSzTIbT
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c42fc cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=nrNJsVwv3dqPWtM2-JcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NCBTYWx0ZWRfX3O1ljVtYJ25U
- gNMrPfNwa1idIqQdVGJqUeVIjRDk6MmQUkJT2M/kQQTTPqbLoNRDZ/2njpSWRYRkKHuy6TkKUJi
- O6bOv+S+14GqnSPGxVCyq7hOSE7gihNxFCW+nAa5XoT+cdBZfCLQmMgkaltSCYJRv1n2FJU8j2m
- fnAhxQfH2hXp3CI5PF/oekOWkRPVT/mv7Zoe43+pMm9M2Xv8aRY2br5OTygtLDkSEpEDQNcfh4n
- 4frSfT0sZ5s+XhoLqzY2ogaus862odPrUUTN7f+mzgNvET8hMkcIKzTiPh4PfpM5YWiw54R2UgT
- wS2gQY0N1CT5RixUzxrujBycGRdSpuj3KQaWkOCdJcZei5OMsjkOcdklWyiNCk+NnUdJAxHyFai
- SzjgY0rykh8dSCoZdRZlHvibGjl+ew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NCBTYWx0ZWRfX7GSLGoZy2Ulg
- szk30UTVWULRlUoxrqZdaTI4TmcPAuqnLIV8cvBtBQYpRw2ywmcFSe6radE7PO1z3wQPp4Q0pjV
- d6keOkAdKe061Vo7sJOSbx2FGbpH98M=
-X-Proofpoint-ORIG-GUID: gQttNNuj-T3YSL8-Bj_I6m0ifuSzTIbT
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 phishscore=0 spamscore=0 lowpriorityscore=0
- suspectscore=0 malwarescore=0 classifier=typeunknown authscore=0 authtc=
- authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612110074
+Date: Fri, 11 Dec 2026 18:45:03 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -156,149 +51,314 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 10:05:18AM -0800, Rob Clark wrote:
-> On Fri, Nov 6, 2026 at 5:44 AM Dmitry Baryshkov
-> <dmitry.baryshkov@oss.qualcomm.com> wrote:
-> >
-> > The DRM_FORMAT_MOD_QCOM_COMPRESSED description talks about macrotiles
-> > but does not say where the metadata is, what the pitch refers to or how
-> > large the planes are. The msm driver derives all of that from the width
-> > and the height, and the GPU drivers and video decoders allocate buffers
-> > to match, so the layout is uAPI whether it is written down or not.
-> >
-> > Document it for the formats the display controller supports: the
-> > metadata before the data in each plane, the tile sizes and alignments,
-> > and the CbCr plane following the Y plane in the first buffer. The
-> > display controller has always fetched it from there, ignoring
-> > offsets[1] and pitches[1], and existing userspace depends on it: turnip
-> > reports offset 0 for both planes. V4L2_PIX_FMT_QC08C and
-> > V4L2_PIX_FMT_QC10C are the same layouts for NV12 and P030.
-> >
-> > The layout is stricter than the display controller or the camera need,
-> > as they can address the metadata and the data of each plane separately,
-> > but other users depend on it. The video firmware takes a single address
-> > per frame and places all four sections itself, and the Adreno texture
-> > descriptor for multi-planar YUV has only one address per plane, finding
-> > the data after the metadata. Buffers shared with these devices have
-> > to follow it.
-> >
-> > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> > ---
-> >  include/uapi/drm/drm_fourcc.h | 64 ++++++++++++++++++++++++++++++++++++++-----
-> >  1 file changed, 57 insertions(+), 7 deletions(-)
-> >
-> > diff --git a/include/uapi/drm/drm_fourcc.h b/include/uapi/drm/drm_fourcc.h
-> > index 0bb049f91524..2c9f56df64c0 100644
-> > --- a/include/uapi/drm/drm_fourcc.h
-> > +++ b/include/uapi/drm/drm_fourcc.h
-> > @@ -820,13 +820,63 @@ extern "C" {
-> >  /*
-> >   * Qualcomm Compressed Format
-> >   *
-> > - * Refers to a compressed variant of the base format that is compressed.
-> > - * Implementation may be platform and base-format specific.
-> > - *
-> > - * Each macrotile consists of m x n (mostly 4 x 4) tiles.
-> > - * Pixel data pitch/stride is aligned with macrotile width.
-> > - * Pixel data height is aligned with macrotile height.
-> > - * Entire pixel data buffer is aligned with 4k(bytes).
-> > + * Universal Bandwidth Compression (UBWC), a lossless compression used by the
-> > + * GPU, display controller, video accelerators and camera. The compressed
-> > + * contents depend on the UBWC version and memory configuration of the
-> > + * platform and are only meant to be accessed by the hardware. The layout of
-> > + * the buffer depends only on the format and the size.
-> > + *
-> > + * Each plane consists of a metadata section followed by a data section, and
-> > + * the planes follow each other, all in the buffer referenced by handles[0],
-> > + * starting at offsets[0]. Each section starts on a 4096-byte boundary and its
-> > + * size is rounded up to a multiple of 4096 bytes. The metadata holds one byte
-> > + * for each tile of the data. pitches[0] is the stride of the first plane's
-> > + * data and must match the value below; all other strides and offsets are
-> > + * computed from the width and height of the framebuffer.
-> > + *
-> > + * For a width x height framebuffer, with subsampled planes being
-> > + * DIV_ROUND_UP(width, 2) x DIV_ROUND_UP(height, 2) samples:
-> > + *
-> > + * RGB formats with 2 or 4 bytes per pixel (cpp), one plane:
-> > + *   data: pitch ALIGN(width * cpp, 256), ALIGN(height, 16) lines
-> > + *   metadata: 16x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 16), 64),
-> > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> > + *
-> > + * DRM_FORMAT_NV12, two planes, Y then CbCr (V4L2_PIX_FMT_QC08C):
-> > + *   Y data: pitch ALIGN(width, 128), ALIGN(height, 32) lines
-> > + *   Y metadata: 32x8 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 32), 64),
-> > + *   ALIGN(DIV_ROUND_UP(height, 8), 16) lines
-> > + *   CbCr data: pitch ALIGN(width, 128),
-> > + *   ALIGN(DIV_ROUND_UP(height, 2), 32) lines
-> > + *   CbCr metadata: 16x8 sample tiles,
-> > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
-> > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 8), 16) lines
-> > + *
-> > + * DRM_FORMAT_P010, two planes, Y then CbCr, 16 bits per sample:
-> > + *   Y data: pitch ALIGN(width * 2, 256), ALIGN(height, 16) lines
-> > + *   Y metadata: 32x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 32), 64),
-> > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> > + *   CbCr data: pitch ALIGN(width * 2, 256),
-> > + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
-> > + *   CbCr metadata: 16x4 sample tiles,
-> > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
-> > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
-> > + *
-> > + * DRM_FORMAT_P030, two planes, Y then CbCr (V4L2_PIX_FMT_QC10C):
-> > + *   Y data: pitch DIV_ROUND_UP(width, 192) * 256, ALIGN(height, 16) lines
-> > + *   Y metadata: 48x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 48), 64),
-> > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> > + *   CbCr data: pitch DIV_ROUND_UP(width, 192) * 256,
-> > + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
-> > + *   CbCr metadata: 24x4 sample tiles,
-> > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 24), 64),
-> > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
-> > + *
-> > + * Two-plane images are allocated as a single buffer holding both planes,
-> > + * with the CbCr metadata following the Y data, so the CbCr plane starts at
-> > + * offsets[0] + Y metadata size + Y data size. handles[1] must refer to the
-> > + * same buffer as handles[0]; offsets[1] and pitches[1] are ignored, userspace
-> > + * should set them to the CbCr plane offset and the CbCr data stride.
-> 
-> On the GPU side we have one pointer per plane (so two pointers for
-> semi-planar, three for planar), but each pointer points to UBWC meta
-> data, followed by color data at an offset as described above.  So
-> maybe for the last para, wording like:
-> 
-> "For example, semi-planar images are allocated as a single buffer per
-> logical plane, with each buffer containing both metadata and pixel
-> data for that plane.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] drm/tests: NULL deref on non-aborting KUNIT_EXPECT in
+  readout/install tests
+- [Medium] drm/tests: unsynchronized mutation of global
+  drm_atomic_sro_status
+- [Medium] drm/tests: unchecked kunit_add_action_or_reset() in cropped
+  plane test
+- [Low] drm/tests: uninitialized dma_obj read after
+  kunit_warning_suppress()
+- [Low] drm/tests: compare tests never verify drm_printer mismatch
+  output
+- [Low] drm/tests: UAF in drm_mode_config_cleanup() on cropped plane
+  test OOM
+- [Low] drm/tests: leak of sro_state and object states on KUNIT_ASSERT
+  abort
+- [Low] drm/tests: KUNIT_ASSERT abort leaks modeset locks and
+  ww_acquire_ctx
+--
 
-As I wrote, this would break Venus/Iris. There the firmware expects a
-single address for the whole image.
+commit 1c2ddf669454065e9b1ab965478013074a8c5b48
+Author: Maxime Ripard <mripard@kernel.org>
 
-> The pitches[n] is the pitch of the pixel data
-> for that plane, with the size and pitch of the metadata derived from
-> that.  For fully-planar (3 plane) images, the Cb and Cr planes must
-> have the same pitch."
+drm/tests: Add tests for the atomic state readout
 
-The patch doesn't document 3-plane formats, but I can add it.
+This commit adds KUnit test suites for the DRM atomic state readout
+infrastructure, covering the state container, readout and comparison
+helpers, initial state creation, and the GEM DMA readout helper.
 
-> 
-> BR,
-> -R
-> 
-> >   */
-> >  #define DRM_FORMAT_MOD_QCOM_COMPRESSED fourcc_mod_code(QCOM, 1)
-> >
-> >
-> > --
-> > 2.47.3
-> >
+> diff --git a/drivers/gpu/drm/tests/drm_atomic_state_readout_test.c b/driv=
+ers/gpu/drm/tests/drm_atomic_state_readout_test.c
+> new file mode 100644
+> index 0000000000000..0eaee73e7d8f8
+> --- /dev/null
+> +++ b/drivers/gpu/drm/tests/drm_atomic_state_readout_test.c
+> @@ -0,0 +1,2121 @@
 
--- 
-With best wishes
-Dmitry
+[ ... ]
+
+> +static void drm_test_sro_state_set_get(struct kunit *test)
+> +{
+
+[ ... ]
+
+> +	sro_state =3D drm_atomic_sro_state_alloc(&priv->drm);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, sro_state);
+> +
+> +	plane_state =3D priv->plane->funcs->atomic_create_state(priv->plane);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_state);
+> +
+> +	crtc_state =3D priv->crtc->funcs->atomic_create_state(priv->crtc);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
+
+[Severity: Low]
+Can a failed assertion here leak sro_state and the previously created
+object states?
+
+drm_atomic_sro_state_alloc() takes a reference on priv->drm that is only
+released by drm_atomic_sro_state_free().  If a later KUNIT_ASSERT_* aborts
+the test kthread, sro_state is never freed, keeping priv->drm alive past
+teardown and leaking the device along with its vblank worker kthread.
+
+The same pattern appears in drm_test_sro_state_install(),
+drm_test_sro_state_install_replaces_state(),
+drm_test_sro_state_install_partial(), and the drm_test_sro_compare_*()
+tests where state1 and state2 are not cleaned up via KUnit actions.
+
+[ ... ]
+
+> +static void drm_test_sro_readout_state(struct kunit *test)
+> +{
+> +	struct mock_privobj_state *privobj_state;
+> +	struct sro_test_priv *priv =3D mock_device_with_sro_create(test);
+> +	int ret;
+> +
+> +	ret =3D drm_atomic_helper_sro_readout_state(&priv->drm);
+> +	KUNIT_EXPECT_EQ(test, ret, 0);
+> +
+> +	/* The states read out have been installed on the objects */
+> +	KUNIT_EXPECT_TRUE(test, priv->crtc->state->enable);
+> +	KUNIT_EXPECT_TRUE(test, priv->crtc->state->active);
+> +	KUNIT_EXPECT_TRUE(test, priv->plane->state->visible);
+> +	KUNIT_EXPECT_EQ(test, priv->plane->state->crtc_x, SRO_TEST_CRTC_X);
+> +	KUNIT_EXPECT_EQ(test, priv->plane->state->crtc_y, SRO_TEST_CRTC_Y);
+> +	KUNIT_EXPECT_PTR_EQ(test, priv->connector.state->crtc, priv->crtc);
+
+[Severity: Medium]
+Should KUNIT_EXPECT_EQ(test, ret, 0) be KUNIT_ASSERT_EQ(test, ret, 0) to
+avoid a NULL pointer dereference?
+
+If drm_atomic_helper_sro_readout_state() fails, for example with -ENOTSUPP
+when booted with drm.atomic_readout=3D0, KUNIT_EXPECT_EQ() continues and
+dereferences priv->crtc->state, priv->plane->state, and
+priv->connector.state while they are NULL.
+
+The same issue occurs in drm_test_mode_config_initial_state_readout()
+after KUNIT_EXPECT_EQ(test, ret, 0), and in drm_test_sro_state_install()
+where KUNIT_EXPECT_PTR_EQ(test, priv->crtc->state, crtc_state) does not
+stop execution before dereferencing priv->crtc->state->active.
+
+[ ... ]
+
+> +static void drm_test_sro_readout_and_compare(struct kunit *test)
+> +{
+
+[ ... ]
+
+> +	drm_modeset_acquire_init(&ctx, 0);
+> +
+> +	commit =3D drm_kunit_helper_atomic_state_alloc(test, &priv->drm, &ctx);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, commit);
+> +
+> +	crtc_state =3D drm_atomic_get_crtc_state(commit, priv->crtc);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
+
+[Severity: Low]
+Will a failed KUNIT_ASSERT_* between drm_modeset_acquire_init() and
+drm_modeset_acquire_fini() leak the modeset locks and ww_acquire_ctx?
+
+A failed assertion exits the test kthread directly without calling
+drm_modeset_drop_locks(&ctx) or drm_modeset_acquire_fini(&ctx).  That
+triggers lockdep's debug_check_no_locks_held() on exit and leaves acquired
+locks linked on the exited kthread's stack frame, hitting
+WARN_ON(!list_empty(&lock->head)) in drm_modeset_lock_fini() during
+teardown.
+
+drm_test_sro_readout_and_compare_scope(),
+drm_test_sro_readout_no_modeset(), and
+drm_test_sro_readout_and_compare_blanked() have the same unprotected
+assertions while ctx is active and modeset locks are held.
+
+[ ... ]
+
+> +static void drm_test_sro_readout_mode_exit(struct kunit *test)
+> +{
+> +	drm_atomic_sro_status =3D (unsigned long)test->priv;
+> +}
+> +
+> +/*
+> + * Test that a device whose objects all implement the readout and
+> + * comparison hooks can be read out, unless the readout is disabled
+> + * entirely.
+> + */
+> +static void drm_test_sro_readout_mode_disabled(struct kunit *test)
+> +{
+> +	struct sro_test_priv *priv;
+> +	int ret;
+> +
+> +	priv =3D mock_device_with_sro_create(test);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
+> +
+> +	drm_atomic_sro_status =3D DRM_ATOMIC_SRO_ENABLED;
+> +	ret =3D drm_atomic_helper_sro_readout_state(&priv->drm);
+> +	KUNIT_EXPECT_EQ(test, ret, 0);
+> +
+> +	drm_atomic_sro_status =3D DRM_ATOMIC_SRO_DISABLED;
+> +	ret =3D drm_atomic_helper_sro_readout_state(&priv->drm);
+> +	KUNIT_EXPECT_EQ(test, ret, -ENOTSUPP);
+> +}
+
+[Severity: Medium]
+Can overwriting the global drm_atomic_sro_status race with live DRM
+drivers?
+
+CONFIG_DRM_KUNIT_TEST can run on non-UML systems alongside real display
+drivers.  Live blocking atomic commits read drm_atomic_sro_status without
+synchronization in drm_atomic_sro_device_can_readout(), and
+drm_bridge_attach() uses it to pick a bridge's private-state vtable:
+
+CPU0 (kunit)                      CPU1 (live DRM driver)
+drm_test_sro_readout_mode_...()
+  drm_atomic_sro_status =3D
+    DRM_ATOMIC_SRO_SKIP_MISSING_READOUT
+                                  drm_bridge_attach()
+                                    reads drm_atomic_sro_status <-- race
+                                    binds drm_bridge_priv_state_funcs_with_=
+sro
+  drm_test_sro_readout_mode_exit()
+    drm_atomic_sro_status =3D old
+
+This causes a data race under KCSAN and can temporarily flip SRO policy on
+live commits or permanently bind the wrong bridge state ops when a bridge
+attaches concurrently.
+
+[ ... ]
+
+> +static void drm_test_sro_compare_plane_cropped(struct kunit *test)
+> +{
+
+[ ... ]
+
+> +	ret =3D drm_framebuffer_init(&priv->drm, fb, &mock_fb_funcs);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +	kunit_add_action_or_reset(test, mock_fb_cleanup, fb);
+> +
+> +	/* The framebuffer the readout reconstructs, as large as the source */
+> +	hw_fb =3D kunit_kzalloc(test, sizeof(*hw_fb), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, hw_fb);
+> +	hw_fb->dev =3D &priv->drm;
+> +	hw_fb->format =3D drm_format_info(DRM_FORMAT_XRGB8888);
+> +	hw_fb->width =3D 640;
+> +	hw_fb->height =3D 480;
+> +	hw_fb->pitches[0] =3D 3200;
+> +	ret =3D drm_framebuffer_init(&priv->drm, hw_fb, &mock_fb_funcs);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +	kunit_add_action_or_reset(test, mock_fb_cleanup, hw_fb);
+
+[Severity: Medium]
+Should the return values of kunit_add_action_or_reset() be checked here?
+
+If kunit_add_action_or_reset() fails with -ENOMEM, it immediately runs
+mock_fb_cleanup(), dropping the framebuffer refcount to zero and cleaning
+it up.  Continuing without checking the error then calls
+drm_framebuffer_get() on the zero-refcount cleaned-up fb or hw_fb.
+
+> +	expected =3D priv->plane->funcs->atomic_create_state(priv->plane);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, expected);
+> +	drm_framebuffer_get(fb);
+> +	expected->fb =3D fb;
+
+[ ... ]
+
+> +	actual =3D priv->plane->funcs->atomic_create_state(priv->plane);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, actual);
+
+[Severity: Low]
+Can an allocation failure for actual cause a use-after-free on fb during
+test teardown?
+
+If allocating actual fails, KUNIT_ASSERT_NOT_ERR_OR_NULL() aborts before
+expected is destroyed, leaving fb's refcount at 2.  During LIFO teardown,
+mock_fb_cleanup() drops the refcount to 1 without unlinking fb from
+mode_config.fb_list, kunit_kzalloc()'s cleanup frees fb, and
+drm_mode_config_cleanup() then walks the freed fb on fb_list.
+
+[ ... ]
+
+> +/*
+> + * Test that plane states differing by a single field compare as
+> + * different, and that the mismatching field is reported through the
+> + * printer.
+> + */
+> +static void drm_test_sro_compare_plane_mismatch(struct kunit *test)
+> +{
+
+[ ... ]
+
+> +	p =3D drm_kunit_helper_printer(test, LOGLEVEL_ERR);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, p);
+
+[ ... ]
+
+> +	identical =3D drm_atomic_helper_plane_compare_state(priv->plane, p,
+> +							  state1, state2);
+> +	KUNIT_EXPECT_FALSE(test, identical);
+
+[Severity: Low]
+Does this test actually verify that the mismatching field is reported
+through the printer?
+
+The commit message and comments here (and on
+drm_test_sro_compare_plane_identical()) state that mismatch reporting
+through the drm_printer is checked, but drm_kunit_helper_printer() only
+forwards output to kunit_log() and none of the compare tests inspect the
+logged output.
+
+[ ... ]
+
+> +static void drm_test_sro_gem_dma_create_custom_driver(struct kunit *test)
+> +{
+> +	struct drm_gem_dma_object *dma_obj;
+> +	struct drm_device *drm;
+> +
+> +	if (!IS_ENABLED(CONFIG_BUG))
+> +		kunit_skip(test, "requires CONFIG_BUG");
+> +
+> +	drm =3D sro_test_gem_device_create(test, &sro_test_gem_custom_driver);
+> +
+> +	kunit_warning_suppress(test) {
+> +		dma_obj =3D drm_atomic_helper_sro_create_gem_dma_object(drm,
+> +								      SRO_TEST_DMA_ADDR,
+> +								      PAGE_SIZE);
+> +		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
+> +	}
+> +
+> +	KUNIT_ASSERT_TRUE(test, IS_ERR(dma_obj));
+> +	KUNIT_EXPECT_EQ(test, PTR_ERR(dma_obj), -EOPNOTSUPP);
+> +}
+
+[Severity: Low]
+Can dma_obj be read uninitialized after kunit_warning_suppress()?
+
+kunit_warning_suppress() expands to a loop whose condition is
+kunit_start_suppress_warning(test), which records a non-aborting
+KUNIT_FAIL() and returns NULL on allocation failure.  If the loop body is
+skipped, IS_ERR(dma_obj) and PTR_ERR(dma_obj) read an uninitialized stack
+variable, which can also trigger -Wmaybe-uninitialized.  Initializing
+dma_obj to NULL or checking it inside the block avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
+readout-v11-0-7f0b26824fa4@kernel.org?part=3D14
