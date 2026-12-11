@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D49A606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:07:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911DA606A33C
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPCys4SF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTontzXn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C7299112587;
-	Fri, 11 Dec 2026 07:07:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02688112861;
+	Fri, 11 Dec 2026 07:08:00 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB7EF112587;
- Fri, 11 Dec 2026 07:06:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6AF59112591;
+ Fri, 11 Dec 2026 07:07:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8290E40954;
- Fri, 11 Dec 2026 07:06:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4929E1F0092B;
- Fri, 11 Dec 2026 07:06:58 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 542DB43F72;
+ Fri, 11 Dec 2026 07:07:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19AF01F0181B;
+ Fri, 11 Dec 2026 07:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796972818;
- bh=nGVxjRuUxwkHjY08XogRBpQDWisAfr6JUUYvGXqcLIY=;
+ s=k20260515; t=1796972873;
+ bh=vPxEyGD/B+2QWAqmzeqSbCPfN2GCEMY8iOXvoXg5KXw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=FPCys4SFDz4P9pWg8dqo+qVO0+8Tj5x5Hz2T4X3vw3ta8nFxHbE8vqNgRfLmChap/
- WHjMtf1xVKSwwcalUzMF6UhecQJscpzxJ7CieSIT65hQEEw+4x6tPJL2OFwBAwBm1D
- CxfW2Zfyme31/zAQYZNG+2k2pus4irWg0SHIuZCXT3FucI2BV5ugtATpn9slCQpz+4
- /DKA9T0ioNoPIlLCcNfULUf5tmYJolybXkFXHvLayL3+qqrgik3mEfurduZI+nh+ca
- SCOLk52bONycP+wOPi2gU9xBbUBEkbQvLcdVeF4XuDV4uCfJHVfaK70e70iDuZiwom
- KS8unucLW3SOA==
-Message-ID: <sashiko-outbox-262728@kernel.org>
+ b=iTontzXns+0Ur2fwleXBjtB/aZfX3nD8Edh4OKGZIs+fx2Au9bNxcXQ0Xaawg/bfm
+ vrpBR8imcLU5K5wwlhdT3xSh9/gF+gd4+rP6B/lL88oD1Q8jSjSaJARJbkQKgL7DUL
+ Z7rXNhqbORD9liCbJkvwzjhcj0bRoKiX7DU7P+1QUf7IEuwF4GPfybK+OWE0ge6X8Z
+ 2+zCtNwspT8uSXoO+0ui6cEVT8kOoqjEmK3z4Ql7od7NObknm8o8e5x4CEouPRRtcg
+ PNHcgpfcwEVAwnZKXLCflb8+KikjvZa8Y/yBVNr8BF9y5hfh6/oKJsgZ96dytgTkh8
+ J8ylV8085AuMQ==
+Message-ID: <sashiko-outbox-262730@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 04/29] drm/ttm: Introduce ttm_pool_alloc_iter for
- __ttm_pool_alloc()
+Subject: Re: [PATCH v8 02/29] drm/ttm/pool: Add ttm_pool_page_order_nodma()
+ helper
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211065042.961733-5-matthew.brost@intel.com>
+In-Reply-To: <20261211065042.961733-3-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
- <20261211065042.961733-5-matthew.brost@intel.com>
+ <20261211065042.961733-3-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:06:57 +0000
+Date: Fri, 11 Dec 2026 07:07:52 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,60 +62,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/ttm: unused write-only alloc field in struct
-  ttm_pool_alloc_iter
+- [Low] drm/ttm: ttm_pool_page_order_nodma() breaks ttm_pool API
+  consistency
 --
 
-commit b20b896b05c230482479c40eba8b7c5d55b16dc6
+commit cb7be955a5a4dd50e7b672068e744973a9f81bb8
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
+drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
 
-This commit refactors __ttm_pool_alloc() to bundle its loop state into
-struct ttm_pool_alloc_iter and move per-order page acquisition and order
-fallback into helper functions.
+This commit adds and exports ttm_pool_page_order_nodma() to return the
+allocation order stored in page->private for non-dma_alloc TTM pools, and
+calls it from ttm_pool_page_order().
 
 > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
 l.c
-> index 1753529b9a015..eceafb7c89a6c 100644
+> index 16fd125d73754..c6fbcdba9bdb3 100644
 > --- a/drivers/gpu/drm/ttm/ttm_pool.c
 > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -862,16 +862,90 @@ static unsigned int ttm_pool_alloc_find_order(unsig=
-ned int highest,
->  	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
+> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
+d long num_to_free)
+>  	return num_pages;
 >  }
 > =20
-> +/*
-> + * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc()=
- loop
-> + *
-> + * Bundles the immutable inputs and the mutable per-order state that the
-> + * allocation phase helpers share, so the main loop reads as a short seq=
-uence
-> + * of named phases rather than one deeply nested block.
-> + */
-> +struct ttm_pool_alloc_iter {
-> +	/* Immutable for the duration of the allocation. */
-> +	struct ttm_pool *pool;
-> +	struct ttm_tt *tt;
-> +	const struct ttm_operation_ctx *ctx;
-> +	struct ttm_pool_alloc_state *alloc;
-> +	gfp_t gfp_flags;
+[ ... ]
+> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> +{
+> +	return p->private;
+> +}
+> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
 > +
-> +	/* Mutated as the loop walks the orders. */
-> +	unsigned int order;
-> +	enum ttm_caching page_caching;
-> +	bool allow_pools;
-> +};
+>  /* Return the allocation order based for a page */
+>  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
+ge *p)
+>  {
+> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
+ol *pool, struct page *p)
+>  		return dma->vaddr & ~PAGE_MASK;
+>  	}
+> =20
+> -	return p->private;
+> +	return ttm_pool_page_order_nodma(p);
+>  }
 
 [Severity: Low]
-Can the alloc field be dropped from struct ttm_pool_alloc_iter?
+As reported by Natalie Vock on v6 [1], why not export the existing
+ttm_pool_page_order() instead of adding a pool-less
+ttm_pool_page_order_nodma() helper?
 
-__ttm_pool_alloc() initializes it.alloc, but neither the iterator helpers
-nor __ttm_pool_alloc() ever read it; __ttm_pool_alloc() continues to pass
-the local alloc parameter directly, and no subsequent patch in this series
-reads it->alloc either.
+Every other public ttm_pool_*() function in include/drm/ttm/ttm_pool.h
+takes struct ttm_pool *pool as its first argument.  Exporting a _nodma
+variant breaks that convention and leaks TTM's internal page->private
+split between dma_alloc and non-dma_alloc pools into the public API.
+
+The callers in this series also have access to the pool: Xe call sites in
+drivers/gpu/drm/xe/xe_bo.c have struct xe_device *xe (&xe->ttm.pool), and
+ttm_pool.c callers already have pool or &bdev->pool.  Exporting
+ttm_pool_page_order() avoids the wrapper and handles both pool types.
+
+[1] https://lore.kernel.org/r/L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211065042.9617=
-33-1-matthew.brost@intel.com?part=3D4
+33-1-matthew.brost@intel.com?part=3D2
