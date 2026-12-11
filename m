@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA4D606A331
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A37B60A2636
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:57:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NVWhOnzJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=edfImiRw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A033110E03C;
-	Fri, 11 Dec 2026 01:57:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A188C11312B;
+	Fri, 11 Dec 2026 01:57:46 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69F2F10E078;
- Fri, 11 Dec 2026 01:57:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C2BCE10E03C;
+ Fri, 11 Dec 2026 01:57:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796954257; x=1828490257;
+ t=1796954260; x=1828490260;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Q101RlCTcRB4Hh7ssZtGkl2UFOnW4tZFBdbHLvuscWM=;
- b=NVWhOnzJERJ33Kr7LSEeGkfGz890Sy78cyugKzg1dzW0+v2n+Br5ausI
- kzTqMO7t14ECMq6Wco2rC+xFBRKx54Y2wrZPZ4UvgJ0DBWxVEfU5oWUqS
- 228J9Sd3OQ476PBgJCEsUKFWBDDu+BTevB2cJ9Gdej0OckexjkyjGY/P5
- yI8xne4u0DPYpBgXBtYpbTxnTpItYtUxb42+aMdRZJiiliQxoEeQcTt3r
- MbFCFz3CGAysWbsl2PPirEdCwQ05hK5sGFqgSAgK4uAZ0RF/b9suEkpHD
- llEbgLboATFmyn2UWiC1oCwzjiHwjt/UoqJ+/BR64sahieCK1Qkvh0ZT5 Q==;
-X-CSE-ConnectionGUID: 6xOgiD1rRVaLGbyCS1aVgQ==
-X-CSE-MsgGUID: jWmVRQDvSMCVSUYfGOG3Rw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958099"
+ bh=yWt/n77F5f1Ye2PmotCMZurSHan828l0WXK0vEOfOpw=;
+ b=edfImiRws2U2aELgKbgKeoIFpNDpcLFEHha6sB/8FfFJuLLqnaqdMb2/
+ lG98Ovo3WV17qiAQqDBwWrqj62mtrkOQJaGQ9ZMMGn7D6PUqsGQV5eFs0
+ qXYbfKwp9f78fM6299NnfydlDLShsgcV7jed38MsU+6iP5wLulBmr3yrb
+ TEGm0wKp6nsjyy45pm+hAvJjInSSPWdmY0pXY0UzvcgHYdv4FR/7jCfN+
+ dJgo95CkFqV8VdIYJAHqUZDJKBWvSL9cTtoxf6ZZAyC89cBNr6eo2mvom
+ tNJpOklnZDXUl4BW9FksIH9A9IHCwdy6jJ3Zj6WaEIwedCiOYO+P+t8FH A==;
+X-CSE-ConnectionGUID: XnrbWxnTS/ygBBU92Ndneg==
+X-CSE-MsgGUID: ut9Ni6ArRAGv7TAWcVIE8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958117"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958099"
+   d="scan'208";a="5958117"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 17:57:34 -0800
-X-CSE-ConnectionGUID: U9LeuZWWSlaV3Iu+YpyooA==
-X-CSE-MsgGUID: TH4ubI7XQHugfcurbkavRg==
+ 10 Dec 2026 17:57:35 -0800
+X-CSE-ConnectionGUID: R3Gm2HygRMqR/71NxboVpw==
+X-CSE-MsgGUID: UyUh5Ae1R+eENGwICJ4Nlg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228795"
+   d="scan'208";a="7228801"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:34 -0800
@@ -53,10 +53,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 01/30] drm/ttm/pool: Allow backing off reclaim at the
- beneficial order
-Date: Thu, 10 Dec 2026 17:56:59 -0800
-Message-Id: <20261211015728.724000-2-matthew.brost@intel.com>
+Subject: [PATCH v7 03/30] drm/ttm: Record sub-optimal page order allocations
+ in ttm_tt
+Date: Thu, 10 Dec 2026 17:57:01 -0800
+Message-Id: <20261211015728.724000-4-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -83,21 +83,20 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allocating at the pool's beneficial order normally uses
-__GFP_RETRY_MAYFAIL to push hard for a contiguous high-order page. When
-beneficial-order allocations have recently been failing, this retry just
-burns CPU cycles in reclaim/compaction before falling back to a smaller
-order anyway.
+When __ttm_pool_alloc() fails to allocate a chunk at the device's
+beneficial order and falls back to a smaller order, the object ends up
+backed by a sub-optimal set of pages. Nothing currently records this, so
+a driver has no way to know an object would benefit from being re-backed
+with beneficial-order pages later.
 
-Add a beneficial_reclaim_backoff flag to struct ttm_operation_ctx and
-plumb it through to ttm_pool_alloc_page(). When set, the beneficial
-order is treated like the orders we already consider not worth stalling
-for: __GFP_RECLAIM is cleared so the allocation skips reclaim/compaction
-entirely, and the __GFP_NORETRY clearing / __GFP_RETRY_MAYFAIL promotion
-is skipped. Together this makes the allocator back off quickly to a
-smaller order instead of stalling.
+Add TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED to struct ttm_tt page_flags,
+cleared at the start of every fresh allocation (in both ttm_pool_alloc()
+and ttm_pool_restore_and_alloc()). Set it in __ttm_pool_alloc() when an
+allocation at exactly the beneficial order fails before dropping to a
+lower order.
 
-This is a no-op until a caller opts in.
+Drivers can use this hint to queue the buffer object for later
+defragmentation.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -114,68 +113,284 @@ Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 12 ++++++++----
- include/drm/ttm/ttm_bo.h       |  7 +++++++
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 85 ++++++++++++++++++++++++++++++++--
+ drivers/gpu/drm/ttm/ttm_tt.c   |  1 +
+ include/drm/ttm/ttm_tt.h       | 44 +++++++++++++++++-
+ 3 files changed, 124 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 6894536e85ce..16fd125d7375 100644
+index c6fbcdba9bdb..cc8f02ffe7b7 100644
 --- a/drivers/gpu/drm/ttm/ttm_pool.c
 +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -160,7 +160,8 @@ static int ttm_pool_nid(struct ttm_pool *pool)
+@@ -91,6 +91,11 @@ struct ttm_pool_dma {
+  * @dma_addr: Pointer to the next tt dma_address entry to populate if any.
+  * @remaining_pages: Remaining pages to populate.
+  * @tt_caching: The requested cpu-caching for the pages allocated.
++ * @nr_suboptimal_pages: Number of pages backed below the pool's beneficial
++ * order that could be upgraded (see ttm_pool_account_chunk()).
++ * @first_page: The tt's first page pointer, to derive the current offset.
++ * @num_pages: Number of pages in the tt.
++ * @beneficial_order: The pool's beneficial order.
+  */
+ struct ttm_pool_alloc_state {
+ 	struct page **pages;
+@@ -98,6 +103,10 @@ struct ttm_pool_alloc_state {
+ 	dma_addr_t *dma_addr;
+ 	pgoff_t remaining_pages;
+ 	enum ttm_caching tt_caching;
++	pgoff_t nr_suboptimal_pages;
++	struct page **first_page;
++	pgoff_t num_pages;
++	unsigned int beneficial_order;
+ };
  
- /* Allocate pages of size 1 << order with the given gfp_flags */
- static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
--					unsigned int order)
-+					unsigned int order,
-+					bool beneficial_reclaim_backoff)
+ /**
+@@ -587,6 +596,41 @@ static pgoff_t ttm_pool_unmap_and_free(struct ttm_pool *pool, struct page *page,
+ 	return nr;
+ }
+ 
++/*
++ * Account a chunk of @nr pages about to be committed at the current offset.
++ * Only chunks below the beneficial order that sit in a beneficial-order aligned
++ * region fully inside the tt count as sub-optimal: the unaligned trailing tail
++ * can never be backed at the beneficial order.
++ *
++ * Called from the commit step itself (before any restore snapshot is taken), so
++ * the count is never lost when an interrupted restore is resumed.
++ */
++static void ttm_pool_account_chunk(struct ttm_pool_alloc_state *alloc,
++				   pgoff_t nr)
++{
++	pgoff_t bnr = 1UL << alloc->beneficial_order;
++	pgoff_t off = alloc->pages - alloc->first_page;
++
++	if (alloc->beneficial_order && nr < bnr &&
++	    round_down(off, bnr) + bnr <= alloc->num_pages)
++		alloc->nr_suboptimal_pages += nr;
++}
++
++/*
++ * Publish the sub-optimal accounting of a completed allocation to @tt, and
++ * derive the beneficial-order failed flag from it so the two never disagree,
++ * e.g. after a resumed restore that cleared the flag.
++ */
++static void ttm_pool_alloc_state_finish(struct ttm_tt *tt,
++					const struct ttm_pool_alloc_state *alloc)
++{
++	tt->nr_suboptimal_pages = alloc->nr_suboptimal_pages;
++	if (alloc->nr_suboptimal_pages)
++		tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++	else
++		tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++}
++
+ /* Populate the page-array using the most recent allocated multi-order page. */
+ static void ttm_pool_allocated_page_commit(struct page *allocated,
+ 					   dma_addr_t first_dma,
+@@ -595,6 +639,8 @@ static void ttm_pool_allocated_page_commit(struct page *allocated,
  {
- 	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
- 	unsigned long attr = DMA_ATTR_FORCE_CONTIGUOUS;
-@@ -180,10 +181,12 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
- 	 * Do not add latency to the allocation path for allocations orders
- 	 * device tolds us do not bring them additional performance gains.
- 	 */
--	if (order && beneficial_order && order != beneficial_order)
-+	if (order && beneficial_order &&
-+	    (beneficial_reclaim_backoff || order != beneficial_order))
- 		gfp_flags &= ~__GFP_RECLAIM;
+ 	pgoff_t i;
  
--	if (beneficial_order && order == beneficial_order) {
-+	if (!beneficial_reclaim_backoff &&
-+	    beneficial_order && order == beneficial_order) {
- 		gfp_flags &= ~__GFP_NORETRY;
- 		gfp_flags |= __GFP_RETRY_MAYFAIL;
++	ttm_pool_account_chunk(alloc, nr);
++
+ 	for (i = 0; i < nr; ++i)
+ 		*alloc->pages++ = allocated++;
+ 
+@@ -787,7 +833,8 @@ static void ttm_pool_free_range(struct ttm_pool *pool, struct ttm_tt *tt,
  	}
-@@ -830,7 +833,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		if (!p) {
- 			page_caching = ttm_cached;
- 			allow_pools = false;
--			p = ttm_pool_alloc_page(pool, gfp_flags, order);
-+			p = ttm_pool_alloc_page(pool, gfp_flags, order,
-+						ctx->beneficial_reclaim_backoff);
- 		}
+ }
+ 
+-static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
++static void ttm_pool_alloc_state_init(struct ttm_pool *pool,
++				      const struct ttm_tt *tt,
+ 				      struct ttm_pool_alloc_state *alloc)
+ {
+ 	alloc->pages = tt->pages;
+@@ -795,6 +842,10 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
+ 	alloc->dma_addr = tt->dma_address;
+ 	alloc->remaining_pages = tt->num_pages;
+ 	alloc->tt_caching = tt->caching;
++	alloc->nr_suboptimal_pages = 0;
++	alloc->first_page = tt->pages;
++	alloc->num_pages = tt->num_pages;
++	alloc->beneficial_order = ttm_pool_beneficial_order(pool);
+ }
+ 
+ /*
+@@ -812,6 +863,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			    struct ttm_pool_alloc_state *alloc,
+ 			    struct ttm_pool_tt_restore *restore)
+ {
++	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
+ 	enum ttm_caching page_caching;
+ 	gfp_t gfp_flags = GFP_USER;
+ 	pgoff_t caching_divide;
+@@ -862,6 +914,16 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
  		/* If that fails, lower the order if possible and retry. */
  		if (!p) {
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 53d130a02111..cd3d3980dbce 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -187,6 +187,13 @@ struct ttm_operation_ctx {
- 	 * when multiple BOs share the same reservation object @resv.
- 	 */
- 	bool allow_res_evict;
+ 			if (order) {
++				/*
++				 * Failing to allocate at the device's beneficial
++				 * order means we are about to back this object
++				 * with a sub-optimal (smaller order) set of
++				 * pages. Record it so the driver can later try to
++				 * defragment the object back to beneficial order.
++				 */
++				if (beneficial_order && order == beneficial_order)
++					tt->page_flags |=
++						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+ 				--order;
+ 				page_caching = tt->caching;
+ 				allow_pools = true;
+@@ -922,13 +984,19 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		   struct ttm_operation_ctx *ctx)
+ {
+ 	struct ttm_pool_alloc_state alloc;
++	int ret;
+ 
+ 	if (WARN_ON(ttm_tt_is_backed_up(tt)))
+ 		return -EINVAL;
+ 
+-	ttm_pool_alloc_state_init(tt, &alloc);
++	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++	ttm_pool_alloc_state_init(pool, tt, &alloc);
++
++	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
++	if (!ret)
++		ttm_pool_alloc_state_finish(tt, &alloc);
+ 
+-	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
++	return ret;
+ }
+ EXPORT_SYMBOL(ttm_pool_alloc);
+ 
+@@ -958,7 +1026,8 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	if (!restore) {
+ 		gfp_t gfp = GFP_KERNEL | __GFP_NOWARN;
+ 
+-		ttm_pool_alloc_state_init(tt, &alloc);
++		tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++		ttm_pool_alloc_state_init(pool, tt, &alloc);
+ 		if (ctx->gfp_retry_mayfail)
+ 			gfp |= __GFP_RETRY_MAYFAIL;
+ 
+@@ -973,6 +1042,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		tt->restore = restore;
+ 	} else {
+ 		alloc = restore->snapshot_alloc;
++
+ 		if (ttm_pool_restore_valid(restore)) {
+ 			ret = ttm_pool_restore_commit(restore, tt->backup,
+ 						      ctx, &alloc);
+@@ -988,11 +1058,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			kfree(tt->restore);
+ 			tt->restore = NULL;
+ 
++			ttm_pool_alloc_state_finish(tt, &alloc);
+ 			return 0;
+ 		}
+ 	}
+ 
+-	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
++	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
++	if (!ret)
++		ttm_pool_alloc_state_finish(tt, &alloc);
++
++	return ret;
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+index b645a1818184..66d86c45fc2a 100644
+--- a/drivers/gpu/drm/ttm/ttm_tt.c
++++ b/drivers/gpu/drm/ttm/ttm_tt.c
+@@ -164,6 +164,7 @@ static void ttm_tt_init_fields(struct ttm_tt *ttm,
+ 	ttm->caching = caching;
+ 	ttm->restore = NULL;
+ 	ttm->backup = NULL;
++	ttm->nr_suboptimal_pages = 0;
+ }
+ 
+ int ttm_tt_init(struct ttm_tt *ttm, struct ttm_buffer_object *bo,
+diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
+index 406437ad674b..4e428ec3c8be 100644
+--- a/include/drm/ttm/ttm_tt.h
++++ b/include/drm/ttm/ttm_tt.h
+@@ -90,6 +90,14 @@ struct ttm_tt {
+ 	 * TTM_TT_FLAG_BACKED_UP: TTM internal only. This is set if the
+ 	 * struct ttm_tt has been (possibly partially) backed up.
+ 	 *
++	 * TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED: Set by the TTM pool allocator
++	 * when at least one chunk that could have been allocated at the pool's
++	 * beneficial order had to fall back to a smaller order. This indicates
++	 * that a sub-optimal set of pages was chosen for this object, and can
++	 * be used by drivers to queue the buffer object for later
++	 * defragmentation. Drivers should access this via the
++	 * ttm_tt_is_beneficial_order_failed() helper.
++	 *
+ 	 * TTM_TT_FLAG_PRIV_POPULATED: TTM internal only. DO NOT USE. This is
+ 	 * set by TTM after ttm_tt_populate() has successfully returned, and is
+ 	 * then unset when TTM calls ttm_tt_unpopulate().
+@@ -101,8 +109,9 @@ struct ttm_tt {
+ #define TTM_TT_FLAG_EXTERNAL_MAPPABLE	BIT(3)
+ #define TTM_TT_FLAG_DECRYPTED		BIT(4)
+ #define TTM_TT_FLAG_BACKED_UP	        BIT(5)
++#define TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED	BIT(6)
+ 
+-#define TTM_TT_FLAG_PRIV_POPULATED	BIT(6)
++#define TTM_TT_FLAG_PRIV_POPULATED	BIT(7)
+ 	uint32_t page_flags;
+ 	/** @num_pages: Number of pages in the page array. */
+ 	uint32_t num_pages;
+@@ -126,6 +135,12 @@ struct ttm_tt {
+ 	enum ttm_caching caching;
+ 	/** @restore: Partial restoration from backup state. TTM private */
+ 	struct ttm_pool_tt_restore *restore;
 +	/**
-+	 * @beneficial_reclaim_backoff: Back off from direct reclaim at the
-+	 * pool's beneficial order. Useful when beneficial-order allocation has
-+	 * recently been failing, to avoid burning CPU cycles in
-+	 * reclaim/compaction before falling back to a smaller order anyway.
++	 * @nr_suboptimal_pages: Number of pages backed below the pool's
++	 * beneficial order that could be upgraded to it. Recorded by the pool
++	 * allocator on populate. Use ttm_tt_suboptimal_pages() to access.
 +	 */
-+	bool beneficial_reclaim_backoff;
- 	/**
- 	 * @resv: Reservation object to be used together with
- 	 * @allow_res_evict.
++	pgoff_t nr_suboptimal_pages;
+ };
+ 
+ /**
+@@ -179,6 +194,33 @@ static inline void ttm_tt_clear_backed_up(struct ttm_tt *tt)
+ 	tt->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
+ }
+ 
++/**
++ * ttm_tt_is_beneficial_order_failed() - Whether the tt is backed at a
++ * sub-optimal page order
++ * @tt: The struct ttm_tt.
++ *
++ * Return: true if the pool allocator had to fall back below the pool's
++ * beneficial order when backing this tt, false otherwise.
++ */
++static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt *tt)
++{
++	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++}
++
++/**
++ * ttm_tt_suboptimal_pages() - Pages backed below the pool's beneficial order
++ * @tt: The struct ttm_tt.
++ *
++ * Only chunks in a beneficial-order aligned region that fully fits in @tt are
++ * counted, i.e. pages that could be upgraded to the beneficial order.
++ *
++ * Return: The number of such pages recorded on the last populate.
++ */
++static inline pgoff_t ttm_tt_suboptimal_pages(const struct ttm_tt *tt)
++{
++	return tt->nr_suboptimal_pages;
++}
++
+ /**
+  * ttm_tt_create
+  *
 -- 
 2.34.1
 
