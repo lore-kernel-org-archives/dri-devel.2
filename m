@@ -2,55 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCF2606A338
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3492E606A331
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GfA5F9Ep
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PaKWzNk0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 460FB1125E7;
-	Fri, 11 Dec 2026 06:51:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4BF0C1125B8;
+	Fri, 11 Dec 2026 06:51:18 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8F0071126E2;
- Fri, 11 Dec 2026 06:51:07 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ABD431128D0;
+ Fri, 11 Dec 2026 06:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796971868; x=1828507868;
+ t=1796971869; x=1828507869;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=WOIieJvyjEumQfqMbJnApDSVZEZ1yaZuTQ+pKwqDQ6k=;
- b=GfA5F9Ep7BYJkxtwP2CEl+Ur0AanY7H0dE/8NF0DVaDfWDPkd+dpdBXL
- oW00fULeIB8UFmH9gVhb1ULV/Z95YWPnosPQ3IoaHaT5giCZ+nkbhuG/U
- m7IecUZtSPS878QFQLohUCZ5IHlrJYXIQZ+9A4oM/UF5dFOzDIpE9TNDZ
- DRGSViF+Jg8kn+PdJcDY13+9ITcoLvnEUGKkTe6T1zQjeP2er3Xet0s0n
- OugyBuSQHM9TQ19WCKCS22J/jjottaivQ9JteSSITnXxAIb9kBXGdQFSK
- YpwwK7zNHpLpfgDE1ecMpn2spHHZZf1bS9eVvlhVLlMUQ8dlvDAUKAbRs w==;
-X-CSE-ConnectionGUID: RewSORznROG8c+pEHM33jw==
-X-CSE-MsgGUID: K3UvA7BQQTi91PgmET7zwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912765"
+ bh=g9xsgwJtJpcEYq96lwTECtEO6INQWwyaeAEpHaPg5pk=;
+ b=PaKWzNk0eSRUtpJt5FYZp+POoRBnxMNJ53+/kLoxpa3xhzjC0IPmwNpo
+ rJ12UI8J+I25uO3b5LKtPt/wMD2m+T69DfTeoWI5RF2hm+HoTkbPUg4OJ
+ fvcaoAFapF5IIOUXutb7Lqqk7eEdL+R7NI+nOcOo0OHBBM+e7lBBvrUrm
+ TKbK7P+I6t9okPPUEVt78dGAV1zTquvu4kcpY23vL6QhPwYThjorRBeoW
+ Rgo+cJJoGemCTr63FbkSV41z/Ivo3xMe604nseXskF2pLHVr0RNWIHZAn
+ ccQ9sk0vuVnsKJ94j+vZdoiXtYG2nJaiWLKPR8P7pocIz8fA3uWqseaKv w==;
+X-CSE-ConnectionGUID: Upo2bxHeRMeRcy5u1inygg==
+X-CSE-MsgGUID: 64vz/oEvRa+rKKpThsSWgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912796"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912765"
+   d="scan'208";a="5912796"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:53 -0800
-X-CSE-ConnectionGUID: aWE2RTwFTMaBy0x3Q8HN+Q==
-X-CSE-MsgGUID: Rk0ZrJjsTMOabfYplH2eYA==
+X-CSE-ConnectionGUID: elwkNNr9TRSEcObCbvgbAg==
+X-CSE-MsgGUID: s7TgwsOrSpuSm5HJ/Fn6ag==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347234"
+   d="scan'208";a="16347243"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:52 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v8 10/29] drm/xe: Add debugfs stats for DMA-mapped pages per
- order
-Date: Thu, 10 Dec 2026 22:50:23 -0800
-Message-Id: <20261211065042.961733-11-matthew.brost@intel.com>
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v8 13/29] drm/xe: Implement the ttm_device_funcs.defrag
+ callback
+Date: Thu, 10 Dec 2026 22:50:26 -0800
+Message-Id: <20261211065042.961733-14-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
@@ -72,544 +77,166 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Implement &ttm_device_funcs.defrag so ttm_bo_defrag() can re-back Xe BOs
+with beneficial-order pages.
 
-Expose per-page-order DMA mapping counts for the system memory that the
-xe driver maps for GPU access, split into two categories: TTM buffer
-objects, and the GPU SVM / userptr ranges (which share a single
-drm_gpusvm instance per VM).
+TTM hands the callback the BO already pointing at the new tt, which shares
+every chunk it did not replace with the old, still populated tt. DMA map
+the new tt, invalidate the BO's VMAs so they rebind to it, and relocate
+the contents on the GPU via xe_migrate_copy_defrag(), reading the old
+pages through the old tt's sg table. The copy fence is added to the BO's
+kernel fences, behind which TTM releases the old tt, so the callback need
+not block.
 
-The stats are visible at:
+Only BOs with system placement are defragged, so the tt never carries
+DGFX FlatCCS backup pages the copy would drop. On a wedged device fail
+rather than commit uncopied backing.
 
-  <debugfs>/dri/<N>/dma_mapped_pages
-
-and are broken out into two rows (bo, svm/userptr), one column per page
-order, mirroring the layout of the TTM pool page_pool stat.
-
-For TTM BOs the per-order counts are derived from the DMA scatter-gather
-table: each mapped segment is physically contiguous, so its page count is
-split into the largest power-of-two runs (a segment of N pages contributes
-a 2^k chunk for the largest k with 2^k <= N, repeated for the remainder).
-Driving the accounting off the sg table rather than the pages[] array keeps
-it correct even when pages[] entries are cleared while still DMA-mapped,
-as happens on the defrag page-borrowing path. Dma-buf BOs are not
-accounted for in dma_mapped_pages stats.
-
-For the SVM and userptr ranges the accounting is driven by the drm_gpusvm
-@dma_map_account callback, which fires at the exact point chunks are
-DMA-mapped and unmapped. This makes the accounting symmetric by
-construction and avoids driver-side walks that could drift across
-migration, partial unmaps and the iova vs non-iova paths. Only
-DRM_INTERCONNECT_SYSTEM entries are real DMA maps and counted; device
-interconnect (VRAM, P2P) entries are skipped, so the counter reflects only
-system pages actually mapped through the DMA layer.
-
-The callback is shared between the full SVM instance (fault mode) and the
-core drm_gpusvm_pages-only instance used for userptr, so userptr
-mappings are accounted in both the CONFIG_DRM_XE_GPUSVM=y and =n (but
-CONFIG_DRM_GPUSVM=y) configurations, into the same svm/userptr counter.
-
-The counters are per-CPU, so the map and unmap paths do not contend on
-shared cachelines; only their sum over all CPUs is meaningful.
-
-Since the counts are only ever consumed through debugfs, gate the counter
-storage and all accounting on CONFIG_DEBUG_FS so that builds without
-debugfs carry no extra accounting or device state; the drm_gpusvm callback
-is simply left unregistered in that case.
-
-On device teardown assert that every counter has returned to zero, to
-catch any unbalanced accounting (a leaked DMA mapping) during testing.
-
+v7:
+ - New patch (Natalie)
 v8:
- - Adjust for dma_map_account() taking a chunk count (Sashiko)
- - Use per-CPU counters rather than device-global atomics (Sashiko)
+ - Document that the wedged check is best effort (Sashiko)
 
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 54 ++++++++++++++++--
- drivers/gpu/drm/xe/xe_debugfs.c      | 26 +++++++++
- drivers/gpu/drm/xe/xe_device.c       | 82 ++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_device.h       |  4 ++
- drivers/gpu/drm/xe/xe_device_types.h | 20 +++++++
- drivers/gpu/drm/xe/xe_svm.c          |  8 ++-
- drivers/gpu/drm/xe/xe_svm.h          |  4 +-
- drivers/gpu/drm/xe/xe_userptr.c      | 65 ++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_userptr.h      |  7 +++
- 9 files changed, 262 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c | 92 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 89 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index c89b39b503fe..d55cddaa529a 100644
+index 3d8d251992a1..f7a9d041f7f1 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -8,6 +8,7 @@
- #include <linux/dma-buf.h>
- #include <linux/nodemask.h>
- #include <linux/nospec.h>
-+#include <linux/percpu.h>
+@@ -1541,9 +1541,8 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		bo->lru_stamp = jiffies;
  
- #include <drm/drm_drv.h>
- #include <drm/drm_dumb_buffers.h>
-@@ -398,6 +399,50 @@ struct xe_ttm_tt {
- 	bool purgeable;
- };
+ 	/*
+-	 * On failure TTM restores the BO's previous backing (for a defrag move
+-	 * only after we return, while bo->ttm is still the new tt), so leave
+-	 * the defrag list membership untouched.
++	 * On failure TTM restores the BO's previous backing, so leave the
++	 * defrag list membership untouched.
+ 	 */
+ 	if (!ret)
+ 		xe_bo_defrag_update(bo);
+@@ -1551,6 +1550,92 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	return ret;
+ }
  
 +/*
-+ * xe_tt_account_dma_pages - account DMA-mapped tt pages per order
-+ * @xe: the xe device
-+ * @xe_tt: the xe_ttm_tt whose sg table to walk
-+ * @sign: +1 to add, -1 to subtract
++ * xe_bo_defrag() - &ttm_device_funcs.defrag callback
++ * @ttm_bo: The buffer object, now backed by the new tt.
++ * @old_tt: The previous, still populated tt.
++ * @ctx: The operation context.
 + *
-+ * Walk the tt's DMA scatter-gather table and split each (physically
-+ * contiguous) segment into the largest power-of-two page runs: a segment of N
-+ * pages contributes a 2^k chunk for the largest k with 2^k <= N, repeated for
-+ * the remainder. Accumulate the count of 2^k pages into
-+ * xe->mem.dma_mapped_pages[k]. Driving this off the sg table rather than
-+ * tt->pages keeps the accounting correct even when pages[] entries are cleared
-+ * while still DMA-mapped (e.g. the defrag page-borrowing path).
++ * Relocate the contents of the chunks ttm_bo_defrag() replaced from @old_tt
++ * into @ttm_bo's new tt entirely on the GPU and switch the device mappings
++ * over: the new tt is DMA mapped, VMAs are invalidated so they rebind to it,
++ * and the copy fence is added to the BO's kernel fences, behind which TTM
++ * releases @old_tt.
++ *
++ * Return: 0 on success, negative error code on failure, in which case nothing
++ * references or writes the new tt.
 + */
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+static void xe_tt_account_dma_pages(struct xe_device *xe,
-+				    struct xe_ttm_tt *xe_tt, int sign)
++static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
++			struct ttm_tt *old_tt,
++			struct ttm_operation_ctx *ctx)
 +{
-+	struct scatterlist *sg;
-+	unsigned int i;
++	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
++	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
++	struct xe_ttm_tt *old_xe_tt = container_of(old_tt, struct xe_ttm_tt, ttm);
++	struct ttm_resource *res = ttm_bo->resource;
++	bool need_ccs = !IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo);
++	struct xe_migrate *migrate;
++	struct dma_fence *fence;
++	int ret;
 +
-+	for_each_sgtable_sg(xe_tt->sg, sg, i) {
-+		unsigned long nr_pages = sg->length >> PAGE_SHIFT;
++	xe_bo_assert_held(bo);
 +
-+		while (nr_pages) {
-+			unsigned int order = min_t(unsigned int,
-+						   __fls(nr_pages),
-+						   MAX_PAGE_ORDER);
-+			unsigned long chunk = 1UL << order;
++	/*
++	 * Only BOs with system placement are defragged (see
++	 * xe_bo_needs_defrag()), so the tt never carries DGFX FlatCCS backup
++	 * pages the copy would drop.
++	 */
++	xe_assert(xe, bo->flags & XE_BO_FLAG_SYSTEM);
++	xe_assert(xe, res->mem_type == XE_PL_TT);
 +
-+			this_cpu_add(xe->mem.dma_mapped_pages[order],
-+				     (long)chunk * sign);
++	if (!xe_bo_defrag_supported(xe))
++		return -EOPNOTSUPP;
 +
-+			nr_pages -= chunk;
-+		}
-+	}
-+}
-+#else
-+static void xe_tt_account_dma_pages(struct xe_device *xe,
-+				    struct xe_ttm_tt *xe_tt, int sign)
-+{
-+}
-+#endif
++	/*
++	 * Wedged queues skip submission, don't commit uncopied backing. Best
++	 * effort only: if the device is wedged or reset once the copy is
++	 * queued, the copy is skipped and the replaced chunks read back as
++	 * zeroes, as TTM zeroes the preallocated chunks.
++	 */
++	if (xe_wedged(xe))
++		return -ENODEV;
 +
- static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
- {
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-@@ -427,6 +472,7 @@ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
- 		return ret;
- 	}
- 
-+	xe_tt_account_dma_pages(xe, xe_tt, 1);
- 	return 0;
- }
- 
-@@ -435,6 +481,7 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 
- 	if (xe_tt->sg) {
-+		xe_tt_account_dma_pages(xe, xe_tt, -1);
- 		dma_unmap_sgtable(xe->drm.dev, xe_tt->sg,
- 				  DMA_BIDIRECTIONAL, 0);
- 		sg_free_table(xe_tt->sg);
-@@ -1890,11 +1937,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 			ttm_bo->sg = NULL;
- 			xe_tt->sg = NULL;
- 		} else if (xe_tt->sg) {
--			dma_unmap_sgtable(ttm_to_xe_device(ttm_bo->bdev)->drm.dev,
--					  xe_tt->sg,
--					  DMA_BIDIRECTIONAL, 0);
--			sg_free_table(xe_tt->sg);
--			xe_tt->sg = NULL;
-+			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
-+				       &xe_tt->ttm);
- 		}
- 	}
- 
-diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
-index 52c50496fa35..1cf21988db1f 100644
---- a/drivers/gpu/drm/xe/xe_debugfs.c
-+++ b/drivers/gpu/drm/xe/xe_debugfs.c
-@@ -8,6 +8,7 @@
- #include <linux/array_size.h>
- #include <linux/bits.h>
- #include <linux/debugfs.h>
-+#include <linux/mmzone.h>
- #include <linux/fault-inject.h>
- #include <linux/string_helpers.h>
- 
-@@ -349,6 +350,28 @@ static int dgfx_pcie_link_residencies_show(struct seq_file *m, void *data)
- 	return 0;
- }
- 
-+static int dma_mapped_pages_show(struct seq_file *m, void *data)
-+{
-+	struct xe_device *xe = m->private;
-+	unsigned int i;
++	ret = dma_resv_reserve_fences(ttm_bo->base.resv, 1);
++	if (ret)
++		return ret;
 +
-+	seq_printf(m, "%-11s ", "");
-+	for (i = 0; i < NR_PAGE_ORDERS; i++)
-+		seq_printf(m, " ---%2u---", i);
-+	seq_printf(m, "\n%-11s:", "bo");
-+	for (i = 0; i < NR_PAGE_ORDERS; i++)
-+		seq_printf(m, " %8ld", xe_device_dma_mapped_pages_sum
-+			   (xe->mem.dma_mapped_pages, i));
-+	seq_printf(m, "\n%-11s:", "svm/userptr");
-+	for (i = 0; i < NR_PAGE_ORDERS; i++)
-+		seq_printf(m, " %8ld", xe_device_dma_mapped_pages_sum
-+			   (xe->mem.dma_mapped_pages_svm, i));
-+	seq_puts(m, "\n");
++	/* TTM unmaps the new tt when it unpopulates it on failure. */
++	ret = xe_tt_map_sg(xe, ttm_bo->ttm);
++	if (ret)
++		return ret;
++
++	ret = xe_bo_move_notify(bo, ctx);
++	if (ret)
++		return ret;
++
++	migrate = bo->tile ? bo->tile->migrate : xe->tiles[0].migrate;
++	xe_assert(xe, migrate);
++
++	trace_xe_bo_move(bo, XE_PL_TT, XE_PL_TT, false);
++	if (xe_rpm_reclaim_safe(xe))
++		xe_pm_runtime_get(xe);
++	else
++		xe_pm_runtime_get_noresume(xe);
++
++	fence = xe_migrate_copy_defrag(migrate, bo, res, res, old_xe_tt->sg,
++				       need_ccs);
++	xe_pm_runtime_put(xe);
++	if (IS_ERR(fence))
++		return PTR_ERR(fence);
++
++	dma_resv_add_fence(ttm_bo->base.resv, fence, DMA_RESV_USAGE_KERNEL);
++	dma_fence_put(fence);
++
++	xe_bo_defrag_update(bo);
 +
 +	return 0;
 +}
-+DEFINE_SHOW_ATTRIBUTE(dma_mapped_pages);
 +
- static const struct drm_info_list debugfs_list[] = {
- 	{"info", info, 0},
- 	{ .name = "sriov_info", .show = sriov_info, },
-@@ -768,6 +791,9 @@ void xe_debugfs_register(struct xe_device *xe)
- 
- 	xe_ttm_vram_debugfs_init(xe, root);
- 
-+	debugfs_create_file("dma_mapped_pages", 0444, root, xe,
-+			    &dma_mapped_pages_fops);
-+
- 	for_each_tile(tile, xe, tile_id)
- 		xe_tile_debugfs_register(tile);
- 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index d1a6ed2d1500..5bdb5c60374d 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -8,7 +8,9 @@
- #include <linux/aperture.h>
- #include <linux/delay.h>
- #include <linux/error-injection.h>
-+#include <linux/mmzone.h>
- #include <linux/nodemask.h>
-+#include <linux/percpu.h>
- #include <linux/units.h>
- #include <linux/workqueue.h>
- 
-@@ -382,6 +384,80 @@ bool xe_device_is_admin_only(const struct xe_device *xe)
- /* Number of allocated struct xe_device */
- static atomic_t xe_device_count;
- 
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+/**
-+ * xe_device_dma_mapped_pages_sum() - Sum a per-CPU DMA-mapped pages counter
-+ * @counters: The per-CPU counter array, &xe_device.mem.dma_mapped_pages or
-+ * &xe_device.mem.dma_mapped_pages_svm
-+ * @order: The page order to sum
-+ *
-+ * Not synchronized against concurrent updates, so the result is a snapshot.
-+ *
-+ * Return: The number of DMA-mapped pages of @order over all CPUs.
-+ */
-+long xe_device_dma_mapped_pages_sum(long __percpu *counters, unsigned int order)
-+{
-+	long sum = 0;
-+	int cpu;
-+
-+	for_each_possible_cpu(cpu)
-+		sum += per_cpu_ptr(counters, cpu)[order];
-+
-+	return sum;
-+}
-+
-+static void xe_device_dma_mapped_pages_fini(struct drm_device *dev, void *dummy)
-+{
-+	struct xe_device *xe = to_xe_device(dev);
-+
-+	free_percpu(xe->mem.dma_mapped_pages);
-+	free_percpu(xe->mem.dma_mapped_pages_svm);
-+}
-+
-+static int xe_device_dma_mapped_pages_init(struct xe_device *xe)
-+{
-+	size_t size = array_size(NR_PAGE_ORDERS, sizeof(long));
-+
-+	xe->mem.dma_mapped_pages = __alloc_percpu(size, __alignof__(long));
-+	xe->mem.dma_mapped_pages_svm = __alloc_percpu(size, __alignof__(long));
-+	if (!xe->mem.dma_mapped_pages || !xe->mem.dma_mapped_pages_svm) {
-+		xe_device_dma_mapped_pages_fini(&xe->drm, NULL);
-+		return -ENOMEM;
-+	}
-+
-+	/* Registered first, so released after xe_device_destroy() */
-+	return drmm_add_action_or_reset(&xe->drm,
-+					xe_device_dma_mapped_pages_fini, NULL);
-+}
-+
-+static void xe_device_assert_dma_pages_zero(struct xe_device *xe)
-+{
-+	unsigned int i;
-+
-+	/*
-+	 * All BOs, userptr VMAs and SVM ranges must have been torn down by the
-+	 * time the device is destroyed, so every DMA-mapped-pages counter must
-+	 * have returned to zero. A non-zero value indicates unbalanced
-+	 * accounting, i.e. a missing unmap-side decrement.
-+	 */
-+	for (i = 0; i < NR_PAGE_ORDERS; i++) {
-+		xe_assert(xe, !xe_device_dma_mapped_pages_sum
-+			  (xe->mem.dma_mapped_pages, i));
-+		xe_assert(xe, !xe_device_dma_mapped_pages_sum
-+			  (xe->mem.dma_mapped_pages_svm, i));
-+	}
-+}
-+#else
-+static int xe_device_dma_mapped_pages_init(struct xe_device *xe)
-+{
-+	return 0;
-+}
-+
-+static void xe_device_assert_dma_pages_zero(struct xe_device *xe)
-+{
-+}
-+#endif
-+
- static void xe_device_destroy(struct drm_device *dev, void *dummy)
- {
- 	struct xe_device *xe = to_xe_device(dev);
-@@ -405,6 +481,8 @@ static void xe_device_destroy(struct drm_device *dev, void *dummy)
- 
- 	ttm_device_fini(&xe->ttm);
- 
-+	xe_device_assert_dma_pages_zero(xe);
-+
- 	if (atomic_dec_and_test(&xe_device_count))
- 		wake_up_var(&xe_device_count);
- }
-@@ -473,6 +551,10 @@ int xe_device_init_early(struct xe_device *xe)
- {
- 	int err;
- 
-+	err = xe_device_dma_mapped_pages_init(xe);
-+	if (err)
-+		return err;
-+
- 	err = ttm_device_init(&xe->ttm, &xe_ttm_funcs, xe->drm.dev,
- 			      xe->drm.anon_inode->i_mapping,
- 			      xe->drm.vma_offset_manager,
-diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
-index 6b1e48369bdd..eede8d6f8718 100644
---- a/drivers/gpu/drm/xe/xe_device.h
-+++ b/drivers/gpu/drm/xe/xe_device.h
-@@ -57,6 +57,10 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr);
- 
- void xe_device_wmb(struct xe_device *xe);
- 
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+long xe_device_dma_mapped_pages_sum(long __percpu *counters, unsigned int order);
-+#endif
-+
- static inline struct xe_file *to_xe_file(const struct drm_file *file)
- {
- 	return file->driver_priv;
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index b1674a9e6c8c..fd163510c8e2 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -311,6 +311,26 @@ struct xe_device {
- 		struct xe_shrinker *shrinker;
- 		/** @mem.stolen_mgr: stolen memory manager. */
- 		struct xe_ttm_stolen_mgr *stolen_mgr;
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+		/**
-+		 * @mem.dma_mapped_pages: number of DMA-mapped pages per page
-+		 * order currently live for this device, for TTM BOs. A per-CPU
-+		 * array of NR_PAGE_ORDERS counters, of which only the sum over
-+		 * all CPUs is meaningful as a mapping can be accounted on one
-+		 * CPU and unaccounted on another. Only accounted when
-+		 * CONFIG_DEBUG_FS is enabled, since it is solely exposed
-+		 * through debugfs.
-+		 */
-+		long __percpu *dma_mapped_pages;
-+		/**
-+		 * @mem.dma_mapped_pages_svm: number of DMA-mapped pages per
-+		 * page order currently live for this device, for SVM ranges
-+		 * and userptr VMAs (both share a single drm_gpusvm instance).
-+		 * Per-CPU like @mem.dma_mapped_pages. Only accounted when
-+		 * CONFIG_DEBUG_FS is enabled.
-+		 */
-+		long __percpu *dma_mapped_pages_svm;
-+#endif
- 	} mem;
- 
- 	/** @sriov: device level virtualization data */
-diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index bc6902b5bf57..3f90b8314132 100644
---- a/drivers/gpu/drm/xe/xe_svm.c
-+++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -24,6 +24,7 @@
- #include "xe_tile.h"
- #include "xe_tlb_inval.h"
- #include "xe_ttm_vram_mgr.h"
-+#include "xe_userptr.h"
- #include "xe_vm.h"
- #include "xe_vm_types.h"
- #include "xe_vram_types.h"
-@@ -850,6 +851,9 @@ static const struct drm_gpusvm_ops gpusvm_ops = {
- 	.range_alloc = xe_svm_range_alloc,
- 	.range_free = xe_svm_range_free,
- 	.invalidate = xe_svm_invalidate,
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+	.dma_map_account = xe_userptr_dma_map_account,
-+#endif
- };
- 
- static const unsigned long fault_chunk_sizes[] = {
-@@ -947,8 +951,8 @@ int xe_svm_init(struct xe_vm *vm)
- 		}
- 	} else {
- 		err = drm_gpusvm_init(&vm->svm.gpusvm, "Xe SVM (simple)",
--				      NULL, 0, 0, 0, NULL,
--				      NULL, 0);
-+				      NULL, 0, 0, 0,
-+				      xe_userptr_gpusvm_ops_get(), NULL, 0);
- 		if (err)
- 			goto out_err;
- 	}
-diff --git a/drivers/gpu/drm/xe/xe_svm.h b/drivers/gpu/drm/xe/xe_svm.h
-index ffc1cc808102..f8b908a74ba9 100644
---- a/drivers/gpu/drm/xe/xe_svm.h
-+++ b/drivers/gpu/drm/xe/xe_svm.h
-@@ -249,6 +249,7 @@ struct drm_pagemap *xe_drm_pagemap_from_fd(int fd, u32 region_instance);
- 
- #else
- #include <linux/interval_tree.h>
-+#include "xe_userptr.h"
- #include "xe_vm.h"
- 
- struct drm_pagemap_addr;
-@@ -296,7 +297,8 @@ int xe_svm_init(struct xe_vm *vm)
- {
- #if IS_ENABLED(CONFIG_DRM_GPUSVM)
- 	return drm_gpusvm_init(&vm->svm.gpusvm, "Xe SVM (simple)",
--			       NULL, 0, 0, 0, NULL, NULL, 0);
-+			       NULL, 0, 0, 0,
-+			       xe_userptr_gpusvm_ops_get(), NULL, 0);
- #else
- 	return 0;
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
-index 39806ca9f54a..3a3f2ec34fa6 100644
---- a/drivers/gpu/drm/xe/xe_userptr.c
-+++ b/drivers/gpu/drm/xe/xe_userptr.c
-@@ -7,10 +7,75 @@
- #include "xe_userptr.h"
- 
- #include <linux/mm.h>
-+#include <linux/percpu.h>
-+
-+#include <drm/drm_pagemap.h>
- 
- #include "xe_tlb_inval.h"
- #include "xe_trace_bo.h"
- 
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+/*
-+ * xe_userptr_dma_map_account() - drm_gpusvm DMA-mapping accounting callback
-+ * @gpusvm: The GPU SVM the mapping belongs to
-+ * @addr: The address descriptor of the first chunk being (un)mapped
-+ * @nr: Number of consecutive chunks of @addr->order, positive when they were
-+ *      DMA-mapped, negative when they are being unmapped
-+ *
-+ * Account, per page order, the system-memory pages DMA-mapped for GPU access
-+ * through the drm_gpusvm_pages instance shared by userptr (and, in fault mode,
-+ * SVM). Only DRM_INTERCONNECT_SYSTEM entries are real DMA maps and counted;
-+ * device interconnect (VRAM, P2P) entries are skipped. The counts are solely
-+ * exposed through debugfs, so the callback is only registered when
-+ * CONFIG_DEBUG_FS is enabled.
-+ */
-+void xe_userptr_dma_map_account(struct drm_gpusvm *gpusvm,
-+				const struct drm_pagemap_addr *addr,
-+				long nr)
-+{
-+	struct xe_vm *vm = container_of(gpusvm, struct xe_vm, svm.gpusvm);
-+	unsigned int order = addr->order;
-+
-+	if (addr->proto != DRM_INTERCONNECT_SYSTEM)
-+		return;
-+
-+	/*
-+	 * The CPU-PTE map order reported by hmm can exceed MAX_PAGE_ORDER
-+	 * (e.g. an order-18 1GB mapping), so clamp the array index to avoid an
-+	 * out-of-bounds access. Clamping is symmetric across the map and unmap
-+	 * calls, so the per-order counters stay balanced.
-+	 */
-+	order = min(order, (unsigned int)NR_PAGE_ORDERS - 1);
-+
-+	this_cpu_add(vm->xe->mem.dma_mapped_pages_svm[order],
-+		     (long)(1UL << addr->order) * nr);
-+}
-+
-+static const struct drm_gpusvm_ops xe_userptr_gpusvm_ops = {
-+	.dma_map_account = xe_userptr_dma_map_account,
-+};
-+#endif
-+
-+/**
-+ * xe_userptr_gpusvm_ops_get() - Accounting ops for the simple gpusvm instance
-+ *
-+ * The core drm_gpusvm_pages-only instance used for userptr (and, in fault
-+ * mode, shared with SVM) is initialised with these ops so that DMA-mapped
-+ * system pages are accounted and exposed through debugfs. Returns NULL when
-+ * CONFIG_DEBUG_FS is disabled, in which case no accounting is kept and the
-+ * instance is initialised without ops.
-+ *
-+ * Return: Pointer to the restricted &drm_gpusvm_ops, or NULL.
-+ */
-+const struct drm_gpusvm_ops *xe_userptr_gpusvm_ops_get(void)
-+{
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+	return &xe_userptr_gpusvm_ops;
-+#else
-+	return NULL;
-+#endif
-+}
-+
- static void xe_userptr_assert_in_notifier(struct xe_vm *vm)
- {
- 	lockdep_assert(lockdep_is_held_type(&vm->svm.gpusvm.notifier_lock, 0) ||
-diff --git a/drivers/gpu/drm/xe/xe_userptr.h b/drivers/gpu/drm/xe/xe_userptr.h
-index 179f2aca26a3..cd343fd3e776 100644
---- a/drivers/gpu/drm/xe/xe_userptr.h
-+++ b/drivers/gpu/drm/xe/xe_userptr.h
-@@ -151,6 +151,12 @@ struct xe_userptr {
- };
- 
- #if IS_ENABLED(CONFIG_DRM_GPUSVM)
-+
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+void xe_userptr_dma_map_account(struct drm_gpusvm *gpusvm,
-+				const struct drm_pagemap_addr *addr, long nr);
-+#endif
-+
- void xe_userptr_remove(struct xe_userptr_vma *uvma);
- int xe_userptr_setup(struct xe_userptr_vma *uvma, unsigned long start,
- 		     unsigned long range);
-@@ -161,6 +167,7 @@ int __xe_vm_userptr_needs_repin(struct xe_vm *vm);
- int xe_vm_userptr_check_repin(struct xe_vm *vm);
- int xe_vma_userptr_pin_pages(struct xe_userptr_vma *uvma);
- int xe_vma_userptr_check_repin(struct xe_userptr_vma *uvma);
-+const struct drm_gpusvm_ops *xe_userptr_gpusvm_ops_get(void);
- #else
- static inline void xe_userptr_remove(struct xe_userptr_vma *uvma) {}
- 
+ /**
+  * xe_bo_bump_lru_locked() - Bump a BO on the LRU and stamp its last use
+  * @bo: The buffer object, reserved by the caller.
+@@ -2271,6 +2356,7 @@ const struct ttm_device_funcs xe_ttm_funcs = {
+ 	.ttm_tt_destroy = xe_ttm_tt_destroy,
+ 	.evict_flags = xe_evict_flags,
+ 	.move = xe_bo_move,
++	.defrag = xe_bo_defrag,
+ 	.io_mem_reserve = xe_ttm_io_mem_reserve,
+ 	.io_mem_pfn = xe_ttm_io_mem_pfn,
+ 	.access_memory = xe_ttm_access_memory,
 -- 
 2.34.1
 
