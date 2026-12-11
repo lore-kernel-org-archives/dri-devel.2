@@ -2,84 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D29606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31712606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPjDdWOS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGXiG+uV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5015210EE36;
-	Fri, 11 Dec 2026 17:08:24 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D37F610EE3A
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:08:18 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4aa5833c263so824869f8f.2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:08:18 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D40210EE3A;
+	Fri, 11 Dec 2026 17:09:07 +0000 (UTC)
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
+ [209.85.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 06BB210EE3A
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:09:01 +0000 (UTC)
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4bb666304fdso8089315e9.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:09:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797008897; x=1797613697; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797008939; x=1797613739; darn=lists.freedesktop.org;
  h=content-type:content-transfer-encoding:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
- b=kPjDdWOSj3iXCKQcxjoO0t12GRQuQOSPxi6lbqiiu897+/wo7PcKjsAO7KEUB/sKtL
- A1C5Q4my9MgkMXIFzlGHq0NCuOLcg3VzMAGr/52M5uV/y+FHCIrtHcLI9J5izy/tNE1Z
- 57uGXepPBKqI83TMaUrneekeoBG3zaY11XlE0/UWqXa3nqoEI68jKjp4rsLTHkmSVr97
- QFN7tEEuGLi3JbeTvUn1rDjE5bdI0v7LDhIQMk8RvHms2H1J/V7ZjNvFb2pCzAGwTDZl
- eoJMwvFaKnCFAJry8/KTSkD0yJ3gKHsHVP38pmn3IGC8R0+oiGoVuE+MINZElVzksEmD
- 1ZKA==
+ bh=vGm2Wjzrz/K/UvA0W+rfpGQLeuut4kdCDuYAHdJ315g=;
+ b=lGXiG+uV1QX2p83mo04COS7ppI7/BSFCxL1aS7l7vCm8QYteoAEDd6zw+FD65oqi3t
+ 09RRIrCzgJ1e5yYNRKzzimDBFWlPyE2kc24gO2viMiSVm43Zi8g2F9v3TBUVeSc+mqd9
+ Njp5nceu5bmPRX8LJsonTjbv3qrpVbTLzDIoXXYDJQjEyfHOtm9NOGYoHdHh+1aJIDnY
+ wyzEYBnXfj2i8EqMd487NCQxFXgEvNJwYhpEzh737mHQcqX2QQWtnEqYd85ixTSTFyrD
+ GqrnEeibPzotUQmEe4tYoSW7mEa2+Cfjwi4QNS7KM3STC/tkoo6ftYPvNHfHQdf2J1td
+ nY/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797008897; x=1797613697;
+ d=1e100.net; s=20260707; t=1797008939; x=1797613739;
  h=content-type:content-transfer-encoding:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
- b=G6qM7ArcD+CizgNbdKM+nxFFR2V5G3Iz715H8rilO7KEHVc7ZXUQgg8xOjWsiTEVSD
- Ayc1UuVCXMaUwIplMkKO/ZBnMmc+5LwGfWiYz+Lv6xZfZk2lCOM9WP4STP2OvTGlH50+
- A/edlIMOzOdQgC+c4csA810dq3sQ5Q3Tm6wADDbnxjQ1vWKw0kO/A8yO04cVEZSLlomr
- V+1mHtu2EeHNn3A24/ZaxENisvbEn8h7ZgGwoU26HbdKEWZMm4FHS+VeP9+y797UwToz
- JLwlsBfCLAHRrmx2eRrXEmb7tobOnhjKhpWeEWgsHxZsqUFbBqVfljKD0EFcq95++e4s
- 8jtQ==
+ bh=vGm2Wjzrz/K/UvA0W+rfpGQLeuut4kdCDuYAHdJ315g=;
+ b=LUjmqq8/JC88n2ybOp/9YSsCpnvXTP7YRmAIcWG++crA1Pq3KyBggt0XYLoGjYEIHw
+ f//ajkp5E1HAmcCXzzRS4fHeDf1kWa2iOvFI167VzuvMBanZJzw7MFVysmSUfq+0wEa+
+ LVcpLNX3bAG02kQ8mDqXhGLm6XSlEl4LDyUeSWOBb6r/GAIFfeS34Jwdu7HRWjJtb29g
+ D2pVrct0dfTksnML2XypFJ8GLLV2KdGLVyatNmgP0EEJQcY0P21UsGkoWQaqAsm6XbTr
+ AIHjbU+Hzjxim9uu3VCfD+ao9jsXOimVnxhZSBN4uZtH5EbOlPeB+rBvx/ewd2oyI28J
+ +o7Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFec0AENIE2NsN/N14ckfyQ2rKkn8wegET4WbJtT+5FTq5/LlvyNGgr9XWoez49r70iNIZ/5UHVk+s=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGkAvjcrdHG3xipjYDzIUcofzrKcTeL1NdTGA5UypLIXW0EIK6P
- mNOKit0z7T4Vf8U2HUdBWaU7Rn+3avtwYABRA9KyfcFrkJ/xregKCQff
-X-Gm-Gg: AZFdTZfCn7K2pXK6SvAcCwlqtYldUwzpCKKLY0nzxEAdzdKoZttPgG3BzCqlmw2esMx
- uDCya8cjwAu6keFstXyO6+A6Ym/41VtrRpaaLk3Hu6ZIqp2Nh0g8UcYJo+qcyVnRCWH+fH8tqS4
- gE5fTUfuwTY7wLvkRSNoMu97Emk/qiTj65iBt4qWQU3mKLTVYxSt+2G42YroY+ZsHIq9DqmuN8M
- vspakqZQULYJiq3UHN9JMoKGv7HJ4VJj1JDl1rQeR82SZ0coohdbEg7BDb79GaRybTSBJsUk2gL
- wYZI7stf0rINYZGIEaGdguEQ5Z49/olSSaLkFol14zaYPxOcFHG22m+VBLS52SssUDbhr5Ulsro
- lNE3vG6jdq3nVCyF/eyhha+i5FawojZk3T9UOlhGMxD6Ijl7oGOZjb13UyrKRbWQkcpsdRuie5k
- ovBnUz8JnD67E+6czVglx/7GQQ19MlmI0Hqf0L1Z68vI9DOIY3xhZ51lMnNReMLtW6sg5+muLJL
- HJHAe3s8/Y+5ktEEyxdhWd4mfrCo7irja2IHHaTL5HeandrVtthlqxzk2JGzeq1KmsKgYvem2rP
- 3ruUxOFfDv0iylNh15/fdRTAYlwwcIdOnfJg9U+XQSSdo8yQwh7jSXZDKQbLl7A0BYJg/P4KojR
- f47RVytrMjnz8hKcTvSBukfQuhOrTKr0evU3ZyyLpM04ty2dY0p8MwKvmP4mU1oEl0mu8AcYBYJ
- 4MUySU0fTGHIN3b1NuZgr5zmF9alqe+8kUqeeNVFUricHlhsdNpt12ICQAJ7doj9BQfgz+lASOG
- 4YXBonRRIPeWEEkeLYIEJM0QDSrVno62rpN5NN+7O/jxv4HjMWkeWH2lgdF+YdxZ3ANKfAn1g80
- 4g==
-X-Received: by 2002:a05:6000:2483:b0:4a6:4ac6:d950 with SMTP id
- ffacd0b85a97d-4e33f40c2b7mr5680096f8f.39.1797008897066; 
- Fri, 11 Dec 2026 09:08:17 -0800 (PST)
+ AL+hErGe/c/LOEbe+k8Oz9/LNYpnVylPTWEZSF4wtrdRBEIPcCPQOLyn6rpMP9/Q2/h2HhmdtaWUZhN74vc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+eU8U9yXKj2G1IIKElR5BTQfh8lVJ5XlE4v0sXvIEdqyu848We
+ lh0BfgO2nG3AeBd8yW4vlJhhdByhu1U2qaY7GaDw6ZskfR10tKj7chOy
+X-Gm-Gg: AZFdTZcGDcV9eJRgQc23ZYIGcPznpeZ/jeems+hLbXgZy2aMG4aItQwG5CJ1DHBSiy0
+ kPVbOBTgveKBWYtO4BE3rQCKi8MsinDzmUanCPpXyJD8FTaUyy/y4izDXp11a7NnL3r1/yFT8Xk
+ MQBznMET/Yc+hYfyyEsCGNkd5iB0HZHy3zlSd5Vt8NYAgm/nhXNW7Q6JY9yLeS07wmhn6LXJ0TZ
+ rjJlRsWIbJVQQBh4SuT1UEFvxhnQfmIV60ve5FsAkoob14qvHaNLTSFiaepoCM4RQJ8H2a/7cT4
+ TboKCPqCUa1gl42IxpEbTvR31iTDqhwEPsRqlIVph2O9r5xP7KVa79WCUK0VGX7Ro1ppxif/IN1
+ V7VspHRw2grprKokAzqb2DhmlsHiqKqQIDZYSacZmBnkJGEZbDppa833BeNSJ0eT2t2lCjvDim+
+ +5WKtEk2Z9mzyZXtyzjed93M2qBFbaB2xqDmcwwKHpZzCk0QPKzOGHwgJ27WOts5eRHPfeT6rg/
+ WWSB1L8jOA4r1uI+xmzUXuhUB6g2pL2w1W9ErL1R8OY1P1zpGLZoJXUiB7A/ZzUSrnjwZGxHFxq
+ jmH31+EQBFhUj0217NGM9gK2bjOzWoI0muZDmdpn3XhPys6t8YfZgBK3L2UW6Ib6claeQZxcAMe
+ CrW4E6RqeMj+F5zoSAPZGbgqloEhMgru24XPw16TFF4PvQxNtPsmoTvgvFTF12lwYIzhQvM43dI
+ OlupJ4/aG5nG1ZDYJXZiq82IREf0lBCTnJDLkTKQJBvUq0NuTBOT5p2OyAOSeEgM2yL83dtf6mQ
+ NVZe5DnyEYH6GSPkXCmT4oupZHDUXUt7LI9L0Sbu5y5zg9db6Vvnq1I6UHxg8gqPA==
+X-Received: by 2002:a05:600c:a4a:b0:4bc:78e:3a81 with SMTP id
+ 5b1f17b1804b1-4bc318b3bd6mr1377025e9.3.1797008939174; 
+ Fri, 11 Dec 2026 09:08:59 -0800 (PST)
 Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net.
  [213.161.4.90]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e34243cae4sm8021533f8f.36.2026.12.11.09.08.15
+ 5b1f17b1804b1-4bc29f65e3bsm61076475e9.0.2026.12.11.09.08.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:08:16 -0800 (PST)
+ Fri, 11 Dec 2026 09:08:58 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>, Yang Siyuan <hsyysy@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  Simona Vetter <simona@ffwll.ch>, Samuel Holland <samuel@sholland.org>,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 1/2] drm/sun4i: mixer: report coverage blending
- for alpha-capable planes
-Date: Fri, 11 Dec 2026 18:08:15 +0100
-Message-ID: <9CfTnV8tQoyAUuo1t3o_cg@gmail.com>
-In-Reply-To: <20261210132216.1032735-2-hsyysy@163.com>
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Yang Siyuan <hsyysy@163.com>
+Subject: Re: [PATCH RESEND v2 2/2] drm/sun4i: backend: report coverage
+ blending for alpha-capable planes
+Date: Fri, 11 Dec 2026 18:08:57 +0100
+Message-ID: <6_kpeE71Q5WpEQ7eDUkLTQ@gmail.com>
+In-Reply-To: <20261210132216.1032735-3-hsyysy@163.com>
 References: <20261210132216.1032735-1-hsyysy@163.com>
- <20261210132216.1032735-2-hsyysy@163.com>
+ <20261210132216.1032735-3-hsyysy@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -103,27 +103,19 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dne =C4=8Detrtek, 10. december 2026 ob 14:22:15 Srednjeevropski standardni =
+Dne =C4=8Detrtek, 10. december 2026 ob 14:22:16 Srednjeevropski standardni =
 =C4=8Das je Yang Siyuan napisal(a):
-> Linux 7.3 added validate_blend_mode_for_alpha_formats(), which warns once
-> per plane that exposes a pixel format with an alpha channel but has no
-> blend mode property:
+> The DE1 backend planes expose ARGB8888, ARGB4444 and ARGB1555, but the
+> driver does not create a blend mode property for them, so the new
+> validate_blend_mode_for_alpha_formats() also warns on A10, A20, A31 and
+> A33:
 >=20
->   sun4i-drm display-engine: [drm] [PLANE:35:plane-0] pixel format with
+>   sun4i-drm display-engine: [drm] [PLANE:31:plane-0] pixel format with
 >   alpha exposed but blend mode not setup. Please fix.
 >=20
-> The mixer blends a layer using its own alpha channel: ALPHA_MODE is set
-> to PIXEL when plane alpha is opaque and to COMBINED otherwise, while
-> BLEND_PREMULTIPLY keeps its reset value.  That is straight alpha, i.e. the
-> DRM "coverage" blending equation.
->=20
-> Advertise exactly DRM_MODE_BLEND_COVERAGE on every mixer layer that can
-> expose an alpha format (UI always, VI on DE3 and later).  This matches the
-> existing register programming, keeps userspace behaviour unchanged and
-> satisfies the validation.  Premultiplied blending would require driving
-> BLEND_PREMULTIPLY and is left as a follow-up.
->=20
-> The DE1 backend planes are handled by the next patch.
+> The backend blends a layer onto the pipe below with the layer's own alpha
+> channel and has no premultiply control, which is the DRM "coverage"
+> equation.  Advertise DRM_MODE_BLEND_COVERAGE for these planes as well.
 >=20
 > Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
@@ -133,19 +125,18 @@ Best regards,
 Jernej
 
 > ---
->  drivers/gpu/drm/sun4i/sun8i_ui_layer.c | 7 +++++++
->  drivers/gpu/drm/sun4i/sun8i_vi_layer.c | 9 +++++++++
->  2 files changed, 16 insertions(+)
+>  drivers/gpu/drm/sun4i/sun4i_layer.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 >=20
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c b/drivers/gpu/drm/sun=
-4i/sun8i_ui_layer.c
-> index 00756ab..57bc603 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-> @@ -283,6 +283,13 @@ struct sun8i_layer *sun8i_ui_layer_init_one(struct d=
-rm_device *drm,
->  		return ERR_PTR(ret);
->  	}
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/=
+sun4i_layer.c
+> index d65587d..0e6e0d1 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
+> @@ -228,6 +228,13 @@ static struct sun4i_layer *sun4i_layer_init_one(stru=
+ct drm_device *drm,
+>  	drm_plane_create_zpos_property(&layer->plane, layer->id,
+>  				       0, SUN4I_BACKEND_NUM_LAYERS - 1);
 > =20
 > +	ret =3D drm_plane_create_blend_mode_property(&layer->plane,
 > +						   BIT(DRM_MODE_BLEND_COVERAGE));
@@ -154,31 +145,9 @@ rm_device *drm,
 > +		return ERR_PTR(ret);
 > +	}
 > +
->  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
->  					     0, plane_cnt - 1);
->  	if (ret) {
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c b/drivers/gpu/drm/sun=
-4i/sun8i_vi_layer.c
-> index 09f668c..ab95c55 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-> @@ -436,6 +436,15 @@ struct sun8i_layer *sun8i_vi_layer_init_one(struct d=
-rm_device *drm,
->  		}
->  	}
+>  	return layer;
+>  }
 > =20
-> +	if (layer->cfg->de_type >=3D SUN8I_MIXER_DE3) {
-> +		ret =3D drm_plane_create_blend_mode_property(&layer->plane,
-> +							   BIT(DRM_MODE_BLEND_COVERAGE));
-> +		if (ret) {
-> +			dev_err(drm->dev, "Couldn't add blend mode property\n");
-> +			return ERR_PTR(ret);
-> +		}
-> +	}
-> +
->  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
->  					     0, plane_cnt - 1);
->  	if (ret) {
 >=20
 
 
