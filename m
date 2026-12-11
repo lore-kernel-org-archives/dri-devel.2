@@ -2,54 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E765606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282D7606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=u5xA8RJ2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xr+fk9rE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C93FD1134C5;
-	Fri, 11 Dec 2026 15:44:31 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 2CA951134C5;
- Fri, 11 Dec 2026 15:44:25 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BCABF143D;
- Fri, 11 Dec 2026 07:44:21 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 71C383F7B4;
- Fri, 11 Dec 2026 07:44:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797003864; bh=e6JPpakk4oaVrZfcXB/1Nln/+fx34Gzl+hwUAiyoW+w=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=u5xA8RJ2hWOERSeYfOpyvsciujp/OuZATTU0PNDkS7/DXcDvrwuWSDfYW93Vph8sY
- 7QEdGrHJbE9tSIssLDVnwvoTqmD8n2auNMl0+1ljPOUr0gDOKFvONys5KYzq5aTIAo
- 9NFaAUeMwPr48uC4GevD/hjhBtqioXl2eAj4YHWE=
-Message-ID: <b674e7e6-5184-47e4-8bdc-a9ba532f63cd@arm.com>
-Date: Fri, 11 Dec 2026 15:44:12 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8CBEA1134CC;
+	Fri, 11 Dec 2026 15:45:00 +0000 (UTC)
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
+ [209.85.210.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9EF11134CC
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:44:54 +0000 (UTC)
+Received: by mail-pf1-f174.google.com with SMTP id
+ d2e1a72fcca58-8e12426e874so82948b3a.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:44:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797003894; x=1797608694; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
+ b=Xr+fk9rE/vryBGcC7dOQqgOEm01tGqSHrXZD3KV3+UufkI/CvPheJJY/vt9phs/S3O
+ hfJnfk1z02tvJ+gBRtauXGA51eO5aRQ91sCCntO9jIXgZn5FNZDiE+oYthtVNeNK9Y/e
+ ibr9ozVSfcg4+oMNNDVyk3eUZt+0YdsuM8DPfTPqokmB+yW05EC/A5wUPeHbFKaXflao
+ EIKvZshQQBd3+iiIpn0SnBm+uIkz+V/DqNEn8WARlUDNzQWgVt3PY2bndxCCkX/+cfu9
+ fef6DlRhOhsbVVIDTQBXzBZV/VmnfbyL1Meiuxbh7zWYB8TBg5R/SnrYt3PSgQ6xonzG
+ IzAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797003894; x=1797608694;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
+ b=ljlfZlf1+3SHD6mX1c1GOW1hu2g5ojH58w/yE3bRl5LWRWvEtcSIWCEH7niWIzYzHk
+ zn5Gw0rAgMTevA3fM4Q8LapwD3BW4nhkgC79lBgso1iEEfv+CTIg6wmiFMZrdhNFfy7V
+ RIEZnnijWejdFCiSzEqE/2KA2P735YKq4pLULojnW2pCCk09PHHNbAITggyjFKokk9Rz
+ u2582KTVMdUoKtR0E7NS+dB/kjrU7gaRIQzRh9ShG3roZ41OVBI0Q4hjRebgOnC6Knj6
+ q7my5xGpQRipNaHk0aQIRFnxiIXXcAaRpaFcPLFr6hJ+cYW2L3vDWFk3y4YXhThX642R
+ vVLw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE/zhuAj4iOE1Bb/ITMNrWcKxbXgxWB5qJhZh3yMEwyqmjwubIys3TUiA0zmD/Z7iG2c7sm+zyr4d4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEOix/jeQXfK21iZGx5VFcrTEjEeIGzxiwuYWi9Z7OP22DqZEzM
+ BFK99oWanXUimVFF7kbaMA5J+pJhaY+g6RthJTN1eDIjO0r//x8qec4u
+X-Gm-Gg: AZFdTZftCOoFq4++R8I1xXQomBOFOYYZWw+2W5DUab7PXTd3lXfpcled13l0QfkWBk0
+ P5XOb3zWZl9S3wk40A8zC0Z+bUbM1EE28p4l1uy3YrhWV18dHiLdjrqMZXTzsETo1EzYp0wIUXx
+ 1Xdr+MGRNdLFuqQkvatw46AmMi+Q+5apPK/qGRYUqa8EKdmp+H4liE2/gBeESDRZnlgOP10uAOw
+ dsSDcCW5HJ2wzJBBdMcc6DVvN/p3wIadwffGCAhPoTPVsikYQLLQMtalrD6zjQB6PdEKGhChKK7
+ vl4+px+u+qMZqG07h/WnRaD07Dak4gvAYKFrb3nhBGGTsN8HfTBXx6/pGiQL7YsLB9UOs+7g08y
+ 3PXlf415HgkS6CZRLF0a7PKJibTSNqxwB1DMC8oh84vWba33r1DvHpKYmfYk9AJVBDGzZLwTCAt
+ fQqsLr5qim4xqIa+S2P7ErcilL1SRyFC6u+qJ1xYfT3TZn56rf0srxYikCNGYv8Y1kp6vUErD3h
+ 87pIJO59/L7x+YYUUE5ar7PScnGVbTwf37jm1zYwVdkAhPabq84XIU5P/W/S0U1WpwZCHDajDJu
+ N4Qf37jMlq68Q9KoTZQHytPa+Q==
+X-Received: by 2002:a17:90b:46:b0:3b4:f23:43f6 with SMTP id
+ 98e67ed59e1d1-3b8ba8a0c8emr3816124a91.4.1797003894144; 
+ Fri, 11 Dec 2026 07:44:54 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b8bea50206sm4305930a91.0.2026.12.11.07.44.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 07:44:53 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH] accel/habanalabs: Fix pointer wraparound in CQ and TS offset
+ validation
+Date: Fri, 11 Dec 2026 23:44:49 +0800
+Message-ID: <20261211154449.3721432-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] iommu/arm-smmu-qcom: Program the GPU PRR again
- after a reset
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Will Deacon <will@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-References: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com>
- <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-1-8926bd171780@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,197 +82,97 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/2026 3:30 pm, Abel Vesa wrote:
-> The GPU driver sets the PRR (partially resident region) page address and
-> enables PRR for its context bank once, when it creates its first
-> pagetable. Both live in SMMU registers, which are lost whenever the SMMU
-> loses its state, such as when a hibernation image is restored after a
-> power cycle. arm_smmu_device_reset() then programs the context banks
-> again, but not the PRR configuration, so the GPU accesses to PRR mapped
-> pages fault from then on.
-> 
-> Remember the PRR address and context bank, and program them again from
-> the Adreno SMMU reset hook.
-> 
-> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> ---
->   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 93 +++++++++++++++++++++---------
->   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h |  3 +
->   2 files changed, 69 insertions(+), 27 deletions(-)
-> 
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> index 795e8ec7e8fa..10b13767310d 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> @@ -177,44 +177,59 @@ static void qcom_adreno_smmu_set_stall(const void *cookie, bool enabled)
->   	}
->   }
->   
-> -static void qcom_adreno_smmu_set_prr_bit(const void *cookie, bool set)
-> +static void qcom_adreno_smmu_write_prr_bit(struct arm_smmu_device *smmu, int cbndx, bool set)
+validate_and_get_ts_record(), _hl_interrupt_ts_reg_ioctl(), and
+_hl_interrupt_wait_ioctl() add user-supplied 64-bit offsets (ts_offset
+and cq_offset) directly to kernel pointers before comparing against the
+end of the buffer. A large u64 offset wraps around the 64-bit address
+space and bypasses the bounds check, allowing out-of-bounds kernel memory
+reads and writes via DRM_IOCTL_HL_WAIT_CS. In addition,
+set_record_cq_info() silently truncates the u64 cq_offset to u32.
 
-Do we actually need two separate callbacks here anyway? AFAICS the only 
-time we set the PRR bit is when we're also setting the address, and when 
-we clear it we're also freeing the underlying PRR page, at which point 
-also clearing the stale address cached by the SMMU/driver doesn't seem 
-like a bad idea either.
+Fix this by comparing the u64 offsets directly against the maximum
+element counts before any pointer arithmetic, widening
+set_record_cq_info() to take u64 cq_offset, and logging the maximum
+element count instead of the raw kernel end pointer ts_cb_last.
 
-I guess we might want to consider physical address 0 to be valid 
-(although qcom_adreno_smmu500_reset() here seems to assume otherwise), 
-but even then maybe set_prr_addr(-1) could still represent a 
-sufficiently clear "disable" call?
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: d64a29af120e ("habanalabs: add validity check for cq counter offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+ .../habanalabs/common/command_submission.c    | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-Thanks,
-Robin.
-
->   {
-> -	struct arm_smmu_domain *smmu_domain = (void *)cookie;
-> -	struct arm_smmu_device *smmu = smmu_domain->smmu;
-> -	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
-> -	u32 reg = 0;
-> -	int ret;
-> +	u32 reg;
->   
-> -	ret = pm_runtime_resume_and_get(smmu->dev);
-> -	if (ret < 0) {
-> -		dev_err(smmu->dev, "failed to get runtime PM: %d\n", ret);
-> -		return;
-> -	}
-> -
-> -	reg =  arm_smmu_cb_read(smmu, cfg->cbndx, ARM_SMMU_CB_ACTLR);
-> +	reg =  arm_smmu_cb_read(smmu, cbndx, ARM_SMMU_CB_ACTLR);
->   	reg &= ~GFX_ACTLR_PRR;
->   	if (set)
->   		reg |= FIELD_PREP(GFX_ACTLR_PRR, 1);
-> -	arm_smmu_cb_write(smmu, cfg->cbndx, ARM_SMMU_CB_ACTLR, reg);
-> -	pm_runtime_put_autosuspend(smmu->dev);
-> +	arm_smmu_cb_write(smmu, cbndx, ARM_SMMU_CB_ACTLR, reg);
->   }
->   
-> -static void qcom_adreno_smmu_set_prr_addr(const void *cookie, phys_addr_t page_addr)
-> +static void qcom_adreno_smmu_write_prr_addr(struct arm_smmu_device *smmu, phys_addr_t page_addr)
->   {
-> -	struct arm_smmu_domain *smmu_domain = (void *)cookie;
-> -	struct arm_smmu_device *smmu = smmu_domain->smmu;
-> -	int ret;
-> -
-> -	ret = pm_runtime_resume_and_get(smmu->dev);
-> -	if (ret < 0) {
-> -		dev_err(smmu->dev, "failed to get runtime PM: %d\n", ret);
-> -		return;
-> -	}
-> -
->   	writel_relaxed(lower_32_bits(page_addr),
->   				smmu->base + ARM_SMMU_GFX_PRR_CFG_LADDR);
->   	writel_relaxed(upper_32_bits(page_addr),
->   				smmu->base + ARM_SMMU_GFX_PRR_CFG_UADDR);
-> +}
-> +
-> +static void qcom_adreno_smmu_set_prr_bit(const void *cookie, bool set)
-> +{
-> +	struct arm_smmu_domain *smmu_domain = (void *)cookie;
-> +	struct arm_smmu_device *smmu = smmu_domain->smmu;
-> +	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
-> +	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
-> +	int ret;
-> +
-> +	ret = pm_runtime_resume_and_get(smmu->dev);
-> +	if (ret < 0) {
-> +		dev_err(smmu->dev, "failed to get runtime PM: %d\n", ret);
-> +		return;
-> +	}
-> +
-> +	qsmmu->prr_cbndx = set ? cfg->cbndx : -1;
-> +	qcom_adreno_smmu_write_prr_bit(smmu, cfg->cbndx, set);
-> +	pm_runtime_put_autosuspend(smmu->dev);
-> +}
-> +
-> +static void qcom_adreno_smmu_set_prr_addr(const void *cookie, phys_addr_t page_addr)
-> +{
-> +	struct arm_smmu_domain *smmu_domain = (void *)cookie;
-> +	struct arm_smmu_device *smmu = smmu_domain->smmu;
-> +	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
-> +	int ret;
-> +
-> +	ret = pm_runtime_resume_and_get(smmu->dev);
-> +	if (ret < 0) {
-> +		dev_err(smmu->dev, "failed to get runtime PM: %d\n", ret);
-> +		return;
-> +	}
-> +
-> +	qsmmu->prr_addr = page_addr;
-> +	qcom_adreno_smmu_write_prr_addr(smmu, page_addr);
->   	pm_runtime_put_autosuspend(smmu->dev);
->   }
->   
-> @@ -608,6 +623,28 @@ static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
->   	return ret;
->   }
->   
-> +/*
-> + * The PRR configuration is lost whenever the SMMU loses its state, such as
-> + * across hibernation, so program it again along with the rest.
-> + */
-> +static int qcom_adreno_smmu500_reset(struct arm_smmu_device *smmu)
-> +{
-> +	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
-> +	int ret;
-> +
-> +	ret = arm_mmu500_reset(smmu);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (qsmmu->prr_addr)
-> +		qcom_adreno_smmu_write_prr_addr(smmu, qsmmu->prr_addr);
-> +
-> +	if (qsmmu->prr_cbndx >= 0)
-> +		qcom_adreno_smmu_write_prr_bit(smmu, qsmmu->prr_cbndx, true);
-> +
-> +	return 0;
-> +}
-> +
->   static const struct arm_smmu_impl qcom_smmu_v2_impl = {
->   	.init_context = qcom_smmu_init_context,
->   	.cfg_probe = qcom_smmu_cfg_probe,
-> @@ -655,7 +692,7 @@ static const struct arm_smmu_impl qcom_adreno_smmu_v2_impl = {
->   static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
->   	.init_context = qcom_adreno_smmu_init_context,
->   	.def_domain_type = qcom_smmu_def_domain_type,
-> -	.reset = arm_mmu500_reset,
-> +	.reset = qcom_adreno_smmu500_reset,
->   	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
->   	.write_sctlr = qcom_adreno_smmu_write_sctlr,
->   	.tlb_sync = qcom_smmu_tlb_sync,
-> @@ -691,6 +728,8 @@ static struct arm_smmu_device *qcom_smmu_create(struct arm_smmu_device *smmu,
->   
->   	qsmmu->smmu.impl = impl;
->   	qsmmu->data = data;
-> +	qsmmu->prr_addr = 0;
-> +	qsmmu->prr_cbndx = -1;
->   
->   	return &qsmmu->smmu;
->   }
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
-> index 8addd453f5f1..c4b6944eaf0e 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
-> @@ -12,6 +12,9 @@ struct qcom_smmu {
->   	bool bypass_quirk;
->   	u8 bypass_cbndx;
->   	u32 stall_enabled;
-> +	/* GPU PRR configuration, to program it again after a reset */
-> +	phys_addr_t prr_addr;
-> +	int prr_cbndx;
->   };
->   
->   enum qcom_smmu_impl_reg_offset {
-> 
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index ba4257bda..a6cbb3adc 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -3212,7 +3212,7 @@ static int hl_cs_wait_ioctl(struct hl_fpriv *hpriv, void *data)
+ }
+ 
+ static inline void set_record_cq_info(struct hl_user_pending_interrupt *record,
+-					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
++					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
+ {
+ 	record->ts_reg_info.cq_cb = cq_cb;
+ 	record->cq_kernel_addr = (u64 *) cq_cb->kernel_address + cq_offset;
+@@ -3223,20 +3223,19 @@ static int validate_and_get_ts_record(struct device *dev,
+ 					struct hl_ts_buff *ts_buff, u64 ts_offset,
+ 					struct hl_user_pending_interrupt **req_event_record)
+ {
+-	struct hl_user_pending_interrupt *ts_cb_last;
+-
+-	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-						ts_offset;
+-	ts_cb_last = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-			(ts_buff->kernel_buff_size / sizeof(struct hl_user_pending_interrupt));
++	u64 max_ts_offset = ts_buff->kernel_buff_size /
++				sizeof(struct hl_user_pending_interrupt);
+ 
+ 	/* Validate ts_offset not exceeding last max */
+-	if (*req_event_record >= ts_cb_last) {
+-		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(0x%llx)\n",
+-				ts_offset, (u64)(uintptr_t)ts_cb_last);
++	if (ts_offset >= max_ts_offset) {
++		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(%llu)\n",
++			ts_offset, max_ts_offset);
+ 		return -EINVAL;
+ 	}
+ 
++	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
++						ts_offset;
++
+ 	return 0;
+ }
+ 
+@@ -3331,8 +3330,7 @@ static int _hl_interrupt_ts_reg_ioctl(struct hl_device *hdev, struct hl_ctx *ctx
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+@@ -3404,8 +3402,7 @@ static int _hl_interrupt_wait_ioctl(struct hl_device *hdev, struct hl_ctx *ctx,
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+-- 
+2.56.1
 
