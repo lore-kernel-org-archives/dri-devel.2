@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D54D606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82511606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC3bWA3e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAZuabzW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 72B3410EA06;
-	Fri, 11 Dec 2026 18:49:02 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8F49F10E374
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:48:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D6E8510EE87;
+	Fri, 11 Dec 2026 18:49:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B8C8310EE8F
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:49:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B4B506111A;
- Fri, 11 Dec 2026 18:48:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445141F01562;
- Fri, 11 Dec 2026 18:48:55 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 473B0400D5;
+ Fri, 11 Dec 2026 18:49:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76441F01562;
+ Fri, 11 Dec 2026 18:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797014935;
- bh=3U4YDUXJtOxo4NZDr48rLLXApr403bZ0/ZpCqyxYmhw=;
+ s=k20260515; t=1797014941;
+ bh=cpvhZ64790dsKjVlXa8Zag68QKIaCpmXayaX3K45er4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DC3bWA3eznYyI1yuCciPsuOjDkAJB2f3hybj05z4GTmbuExWYcRu9aYT09KnNiNdQ
- kDBJ+zCrS0FTw44lmPNmPNmBmxH6Fvta4ypmqXh14kaWQ2+RqEuR/P3sz6CS2oqg7A
- AW2OzpyCM8crPd2kUg/vGFGWCEv2nVsx4iG0qQuYzcbh8L60qHBZyBANsrxlYuIs1l
- WFcHUp8uuVaxVtRiXWx/tLUeJXFpIAMys3a+ZPHCaojn5FynFFRxU6f+tKkzUbsKEi
- mY7g1Ur8UBtN4JFbReE1jOgvShVr8+/nqpOoB5rrltp+/EkO7ZQ6PYbmYxmzS4l+1d
- tyBbFKm1bZaiA==
-Message-ID: <sashiko-outbox-264321@kernel.org>
+ b=nAZuabzWWmKddEIHroYDWHYzY6iI6gFcwEs8jtmXigJ2Nyb+JyUwcA8VBF8vg/Qgn
+ Jtzj1BiSrt62D6qKsP8fRXRzK8ylb/ye/GNuaig5pFrnO6pLxaUx04gMmQnyWwHAan
+ A0nEnhLfDqpenKWj0WGUU6ULCR3XxqRVfk0i85jk05NW37amlwWXYZFHrlroQkZrbR
+ SGKlfvsgiHZYhR7KnvYDODNPVlR9f53iI98MI52VSc6xaD6AeqBMmsOCa2dKepdtAe
+ Hn1KeBjUyrhpcNapeIm/eytRfOZHb45MZ3Qj0QZG6Xeg8TTQr0imoHRiJsucgVQPR7
+ KmzO7AGL8aJsw==
+Message-ID: <sashiko-outbox-264322@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/3] drm/panthor: Add perf setup and session management
+Subject: Re: [PATCH v9 3/3] drm/panthor: Expose performance counter queries
+ and ioctls
 To: "Lukas Zapolskas" <lukas.zapolskas@arm.com>
 Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261211-panthor-performance-counters-v9-1-7d063d245dc3@arm.com>
+In-Reply-To: <20261211-panthor-performance-counters-v9-3-7d063d245dc3@arm.com>
 References: <20261211-panthor-performance-counters-v9-0-7d063d245dc3@arm.com>
- <20261211-panthor-performance-counters-v9-1-7d063d245dc3@arm.com>
+ <20261211-panthor-performance-counters-v9-3-7d063d245dc3@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:48:54 +0000
+Date: Fri, 11 Dec 2026 18:49:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,172 +60,395 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] drm/panthor: imported dma-buf allowed for perf ringbuf
-  without CPU sync
-- [Medium] drm/panthor: internal sentinel enumerators exposed in UAPI
-  perf block enum
-- [Low] drm/panthor: signed format specifier for u32 handle in
-  panthor_perf_bo_get()
-- [Low] drm/panthor: PANTHOR_PERF_EM_BITS decoupled from UAPI
-  enable_mask arrays
-- [Low] drm/panthor: session_try_sample() return doc contradicts async
-  caller
+- [High] drm/panthor: PERF_SESSION ioctls race with GPU reset
+- [Medium] drm/panthor: DEV_QUERY_PERF_INFO succeeds when perf is
+  disabled
+- [Medium] drm/panthor: perf start/stop ioctls hold SRCU and op_lock
+  across 1s FW waits
+- [Medium] drm/panthor: GLB_PERFCNT_EN omitted from ack_irq_mask causing
+  100ms stalls
+- [Medium] drm/panthor: perf sessions leak runtime PM refs on
+  panthor_perf_unplug()
+- [Medium] drm/panthor: perf START/STOP/SAMPLE race with prior automatic
+  FW samples
+- [Medium] drm/panthor: missing DMA memory barriers on perf FW
+  ringbuffer and config
+- [Medium] drm/panthor: perf ringbuffer BO left write-combine on
+  non-coherent GPUs
+- [Low] drm/panthor: session_try_start() user_data is dead and
+  misdocumented
+- [Low] drm/panthor: PANTHOR_UOBJ_DECL omits pad1 for
+  drm_panthor_perf_info
+- [Low] drm/panthor: missing distinct-BO check in
+  panthor_perf_session_create()
 --
 
-commit 129b21de046ad49cf1e2c1071df582a1c0dd083e
+commit ae51cbbeddc9586aebf830a872f037091ccb2f67
 Author: Lukas Zapolskas <lukas.zapolskas@arm.com>
 
-drm/panthor: Add perf setup and session management
+drm/panthor: Expose performance counter queries and ioctls
 
-This commit adds performance counter subsystem initialization, per-file
-session pools, UAPI definitions, and session lifecycle management for
-Panthor.
+This commit exposes DRM_PANTHOR_DEV_QUERY_PERF_INFO and the five
+performance counter session ioctls, adds UAPI documentation, bumps the
+driver minor version to 1.10, and introduces a scope-based wrapper around
+drm_dev_enter() and drm_dev_exit().
 
-> diff --git a/drivers/gpu/drm/panthor/panthor_perf.c b/drivers/gpu/drm/pan=
-thor/panthor_perf.c
-> new file mode 100644
-> index 0000000000000..4a3306857ff2a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panthor/panthor_perf.c
-> @@ -0,0 +1,907 @@
-
-[ ... ]
-
-> +/**
-> + * PANTHOR_PERF_EM_BITS - Number of bits in a user-facing enable mask. T=
-his must correspond
-> + *                        to the maximum number of counters available fo=
-r selection on the newest
-> + *                        Mali GPUs (128 as of the Mali-Gx15).
-> + */
-> +#define PANTHOR_PERF_EM_BITS (2 * BITS_PER_TYPE(u64))
-
-[Severity: Low]
-As reported by Liviu Dudau on v7 [1], should PANTHOR_PERF_EM_BITS be
-defined in include/uapi/drm/panthor_drm.h and used to size the
-*_enable_mask arrays in struct drm_panthor_perf_session_create?
-
-Right now panthor_perf_init_em() copies PANTHOR_PERF_EM_BITS bits from
-each hardcoded __u64[2] UAPI mask without a shared constant or
-compile-time size check, so the two definitions can silently drift out
-of sync if either side changes.
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/pant=
+hor/panthor_drv.c
+> index 09cc3f699154a..844fa1955f54a 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
 
 [ ... ]
 
-> +	obj =3D drm_gem_object_lookup(file, handle);
-> +	if (!obj) {
-> +		drm_err(ddev, "Could not find handle %d!\n", handle);
-> +		return -EINVAL;
-> +	}
+> @@ -182,7 +183,8 @@ panthor_get_uobj_array(const struct drm_panthor_obj_a=
+rray *in, u32 min_stride,
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_submit, syncs), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_create, ringbuf_size), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_vm_bind_op, syncs), \
+> -		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size))
+> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size), \
+> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_perf_info, shader_blocks))
 
 [Severity: Low]
-Should this format specifier be %u instead of %d since handle is a u32?
-Invalid handles with bit 31 set will otherwise be logged as negative
-numbers.
+Should PANTHOR_UOBJ_DECL() for struct drm_panthor_perf_info use pad1
+instead of shader_blocks?
 
+struct drm_panthor_perf_info ends with __u32 pad1 (40 bytes total), and
+sibling structs like drm_panthor_csif_info specify their trailing pad
+field.  Using shader_blocks sets min_size to 36 bytes, so
+panthor_set_uobj() accepts truncated 36-to-39-byte buffers instead of
+returning -EINVAL.
+
+[ ... ]
+
+> @@ -959,6 +961,10 @@ static int panthor_ioctl_dev_query(struct drm_device=
+ *ddev, void *data, struct d
+>  			args->size =3D sizeof(ptdev->mmu_info);
+>  			return 0;
+> =20
+> +		case DRM_PANTHOR_DEV_QUERY_PERF_INFO:
+> +			args->size =3D sizeof(ptdev->perf_info);
+> +			return 0;
 > +
-> +	if (required_flags &&
-> +	    (drm_gem_is_imported(obj) ||
-> +	     (to_panthor_bo(obj)->flags & required_flags) !=3D required_flags))=
- {
-> +		ret =3D -EINVAL;
-> +		goto err_put;
-> +	}
+>  		default:
+>  			return -EINVAL;
+>  		}
+> @@ -992,6 +998,9 @@ static int panthor_ioctl_dev_query(struct drm_device =
+*ddev, void *data, struct d
+>  	case DRM_PANTHOR_DEV_QUERY_MMU_INFO:
+>  		return PANTHOR_UOBJ_SET(args->pointer, args->size, ptdev->mmu_info);
+> =20
+> +	case DRM_PANTHOR_DEV_QUERY_PERF_INFO:
+> +		return PANTHOR_UOBJ_SET(args->pointer, args->size, ptdev->perf_info);
+> +
+>  	default:
+>  		return -EINVAL;
+>  	}
 
 [Severity: Medium]
-Can an imported dma-buf be passed as ringbuf_handle and written through
-a persistent vmap without dma-buf CPU synchronization?
+Should DRM_PANTHOR_DEV_QUERY_PERF_INFO return -EOPNOTSUPP when
+ptdev->perf is NULL?
 
-panthor_perf_session_create() passes required_flags =3D 0 for
-ringbuf_handle, bypassing drm_gem_is_imported().  drm_gem_vmap() then
-uses dma_buf_vmap(), but writes to session->samples omit
-dma_buf_begin_cpu_access() / dma_buf_end_cpu_access(), risking stale data.
-
-Gating the check on required_flags also allows passing a native
-DRM_PANTHOR_BO_NO_MMAP BO as ringbuf_handle even though userspace cannot
-mmap it.  Rejecting imported buffers and DRM_PANTHOR_BO_NO_MMAP
-unconditionally would avoid both issues.
+panthor_perf_init() populates ptdev->perf_info before calling
+panthor_perf_setup_fw_buffer().  If firmware layout validation fails,
+panthor_perf_init() frees perf, leaves ptdev->perf NULL, and returns 0.
+Without a ptdev->perf check here, both the size query and the data copy
+succeed with unvalidated metadata, causing userspace to allocate and mmap
+the ring and control BOs before failing at PERF_SESSION_CREATE.
 
 [ ... ]
 
-> + * Return:
-> + *  - 0 to request a new sample and wait,
-> + *  - 1 to skip the re-request and go directly to wait
-> + *  - negative error code on invalid transitions or state
-> + */
-> +static int session_try_sample(struct panthor_perf_session *session, u64 =
-user_data)
+> +static int panthor_ioctl_perf_session_create(struct drm_device *ddev, vo=
+id *data,
+> +					     struct drm_file *file)
+> +{
+> +	struct drm_panthor_perf_session_create *args =3D data;
+> +
+> +	CLASS(panthor_drm_dev, cookie)(ddev);
+> +	if (cookie < 0)
+> +		return cookie;
+> +
+> +	return panthor_perf_session_create(file, args);
+> +}
 
-[Severity: Low]
-Does this Return description contradict what session_try_sample() and its
-caller do?
+[Severity: High]
+Can the five PERF_SESSION ioctls race with panthor_device_reset_work()
+between panthor_perf_pre_reset() and panthor_perf_post_reset()?
 
-session_try_sample() never returns 0 and returns 1 to request a new
-sample; session_try_start() and session_try_stop() likewise return 0 for
-a no-op and 1 when firmware work is needed.
+panthor_perf_pre_reset() sets perf->fw_events_paused =3D true and drops
+perf->op_lock before the GPU, MMU, and firmware reset run.  Unlike
+panthor_perf_pool_destroy(), none of the five session ioctls check
+perf->fw_events_paused under perf->op_lock:
 
-The follow-up commit "drm/panthor: Implement performance counter firmware
-sampling" rewrites this comment to say returning 1 means the caller
-should wait for completion, which still contradicts session_sample()
-returning immediately after perf_fw_request_sample().
+CPU0 (reset work)                 CPU1 (perf ioctl)
+panthor_perf_pre_reset()
+  lock(&perf->op_lock)
+  perf_disable()
+  perf->fw_events_paused =3D true
+  unlock(&perf->op_lock)
+panthor_mmu_post_reset()
+  fw->vm->as.id =3D -1
+                                  panthor_perf_session_create()
+                                    panthor_perf_session_add()
+                                      lock(&perf->op_lock)
+                                      perf_enable()
+                                        perfcnt_as =3D -1  <-- invalid AS
+                                        req |=3D GLB_PERFCNT_EN
+                                        ring doorbell during reset
+panthor_fw_post_reset()
+panthor_perf_post_reset()
+  perf_enable()  <-- -EAGAIN, fw_events_paused stays true
+
+If GLB_PERFCNT_EN is left pending in glb_iface->input->req,
+panthor_perf_post_reset() skips perf_resume_fw_events(), permanently
+wedging performance counter events.  panthor_perf_session_destroy() has
+the same missing check, and a racing session_sample() can ring the
+doorbell while the MCU is halted and leave pending_sample stuck true so
+later SAMPLE and STOP calls fail with -EBUSY.
+
+[Severity: Medium]
+Can panthor_perf_fw_start_sampling() and panthor_perf_fw_stop_sampling()
+stall for 100 ms on every enable or disable handshake?
+
+Both functions wait on GLB_PERFCNT_EN via panthor_fw_glb_wait_acks(),
+which busy-polls for 10 us and then sleeps in wait_event_timeout() on
+ptdev->fw->req_waitqueue.  However, panthor_fw_init_global_iface() omits
+GLB_PERFCNT_EN from glb_iface->input->ack_irq_mask, so firmware does not
+raise a global IRQ when acknowledging it.  Whenever the MCU takes longer
+than 10 us, the caller stalls for the full 100 ms under perf->op_lock.
+
+> +
+> +static int panthor_ioctl_perf_session_start(struct drm_device *ddev, voi=
+d *data,
+> +					    struct drm_file *file)
+> +{
+> +	struct panthor_file *pfile =3D file->driver_priv;
+> +	struct drm_panthor_perf_session_start *args =3D data;
+> +
+> +	CLASS(panthor_drm_dev, cookie)(ddev);
+> +	if (cookie < 0)
+> +		return cookie;
+> +
+> +	if (args->pad0)
+> +		return -EINVAL;
+> +
+> +	return panthor_perf_session_start(pfile, args->handle, args->user_data);
+> +}
+
+[Severity: Medium]
+Can panthor_ioctl_perf_session_start() and
+panthor_ioctl_perf_session_stop() stall GPU reset and DRM unplug across
+their 1000 ms firmware waits?
+
+Both handlers hold drm_unplug_srcu via CLASS(panthor_drm_dev, cookie)
+while session_start() and session_stop() hold perf->op_lock across the
+uninterruptible wait_event_timeout() in panthor_perf_request_sync().  If
+firmware is unresponsive, holding perf->op_lock blocks
+panthor_perf_pre_reset() and holding drm_unplug_srcu blocks
+drm_dev_unplug() on any DRM device.  Because session_try_start() and
+session_try_stop() return 1 while already starting or stopping, N
+concurrent callers serialize into N * 1000 ms of stalls.
+
+Releasing perf->op_lock and drm_unplug_srcu before wait_event_timeout()
+would avoid holding either across the sleep.
+
+> +
+> +static int panthor_ioctl_perf_session_sample(struct drm_device *ddev, vo=
+id *data,
+> +					     struct drm_file *file)
+> +{
+> +	struct panthor_file *pfile =3D file->driver_priv;
+> +	struct drm_panthor_perf_session_sample *args =3D data;
+> +
+> +	CLASS(panthor_drm_dev, cookie)(ddev);
+> +	if (cookie < 0)
+> +		return cookie;
+> +
+> +	if (args->pad0)
+> +		return -EINVAL;
+> +
+> +	return panthor_perf_session_sample(pfile, args->handle, args->user_data=
+);
+> +}
+
+[Severity: Medium]
+Are DMA memory barriers missing when consuming firmware perf samples and
+publishing perf configuration?
+
+Both glb_iface and perf->rb->kmap are mapped as weakly ordered Normal
+memory on ARM64.  panthor_perf_handle_fw_events() reads sample blocks
+after reading glb_iface->output->perfcnt_insert without a dma_rmb(), then
+clears PRFCNT_EN and SAMPLE_REASON and advances perfcnt_extract without a
+dma_mb().  On ARM64, speculative reads can observe stale counter data,
+and perfcnt_extract can become visible to the MCU before counter reads or
+acknowledgement clears complete.
+
+Similarly, panthor_perf_fw_start_sampling() writes perfcnt config and
+perfcnt_extract before setting GLB_PERFCNT_EN in glb_iface->input->req
+without a dma_wmb(), allowing an awake MCU to observe GLB_PERFCNT_EN
+before the config writes are visible.
+
+[ ... ]
+
+> +static int panthor_ioctl_perf_session_destroy(struct drm_device *ddev, v=
+oid *data,
+> +					      struct drm_file *file)
+> +{
+> +	struct panthor_file *pfile =3D file->driver_priv;
+> +	struct drm_panthor_perf_session_destroy *args =3D data;
+> +
+> +	CLASS(panthor_drm_dev, cookie)(ddev);
+> +	if (cookie < 0)
+> +		return cookie;
+> +
+> +	if (args->pad0)
+> +		return -EINVAL;
+> +
+> +	return panthor_perf_session_destroy(pfile, args->handle);
+> +}
+
+[Severity: Medium]
+Do open perf sessions leak their runtime PM references on
+panthor_perf_unplug()?
+
+panthor_perf_session_create() takes a runtime PM reference via
+panthor_device_resume_and_get(), normally dropped on PERF_SESSION_DESTROY.
+Once drm_dev_unplug() runs, DESTROY returns -ENODEV, and
+panthor_perf_unplug() detaches sessions from perf->session_list without
+dropping their runtime PM references (unlike panthor_sched_unplug()).  As
+a result, pm_runtime_put_sync_suspend() in panthor_device_unplug() sees
+usage_count > 0 and skips panthor_device_suspend(), leaving clocks enabled
+on driver removal.
+
+When the stale fd is later closed, panthor_perf_pool_destroy() still calls
+pm_runtime_put_noidle() and pm_runtime_put_autosuspend() after
+drm_dev_enter() fails, corrupting usage_count if the driver has been
+re-bound.
 
 > diff --git a/include/uapi/drm/panthor_drm.h b/include/uapi/drm/panthor_dr=
 m.h
-> index a2ff0f4ec6915..314ad00dd4c6e 100644
+> index 314ad00dd4c6e..99d5e79274885 100644
 > --- a/include/uapi/drm/panthor_drm.h
 > +++ b/include/uapi/drm/panthor_drm.h
 
 [ ... ]
 
-> +/**
-> + * enum drm_panthor_perf_block_type - Performance counter supported bloc=
-k types.
-> + */
-> +enum drm_panthor_perf_block_type {
-> +	/** @DRM_PANTHOR_PERF_BLOCK_METADATA: Internal use only. */
-> +	DRM_PANTHOR_PERF_BLOCK_METADATA =3D 0,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_FW: The FW counter block. */
-> +	DRM_PANTHOR_PERF_BLOCK_FW,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_CSHW: The CSHW counter block. */
-> +	DRM_PANTHOR_PERF_BLOCK_CSHW,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_TILER: The tiler counter block. */
-> +	DRM_PANTHOR_PERF_BLOCK_TILER,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_MEMSYS: A memsys counter block. */
-> +	DRM_PANTHOR_PERF_BLOCK_MEMSYS,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_SHADER: A shader core counter block. */
-> +	DRM_PANTHOR_PERF_BLOCK_SHADER,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_FIRST: Internal use only. */
-> +	DRM_PANTHOR_PERF_BLOCK_FIRST =3D DRM_PANTHOR_PERF_BLOCK_FW,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_LAST: Internal use only. */
-> +	DRM_PANTHOR_PERF_BLOCK_LAST =3D DRM_PANTHOR_PERF_BLOCK_SHADER,
-> +
-> +	/** @DRM_PANTHOR_PERF_BLOCK_MAX: Internal use only. */
-> +	DRM_PANTHOR_PERF_BLOCK_MAX =3D DRM_PANTHOR_PERF_BLOCK_LAST + 1,
-> +};
+> + * 2. Use DRM_IOCTL_PANTHOR_BO_CREATE to create two BOs: a ring buffer o=
+f at
+> + *    least ``sample_slots * sample_size`` bytes and a control buffer for
+> + *    &struct drm_panthor_perf_ringbuf_control. Set DRM_PANTHOR_BO_WB_MM=
+AP on the
+> + *    control BO so both CPU mappings support atomic index accesses. Bot=
+h buffers
+> + *    start at BO offset zero. Obtain their offsets with
+> + *    DRM_IOCTL_PANTHOR_BO_MMAP_OFFSET and mmap() them with MAP_SHARED.
 
 [Severity: Medium]
-Should the internal-only enumerators (DRM_PANTHOR_PERF_BLOCK_METADATA,
-_FIRST, _LAST, and _MAX) be kept out of the UAPI header?
+Should the documentation and panthor_perf_session_create() also use
+DRM_PANTHOR_BO_WB_MMAP for the sample ringbuffer BO?
 
-Once merged, DRM_PANTHOR_PERF_BLOCK_LAST and _MAX cannot be removed from
-UAPI, yet their values would have to change whenever a new counter block
-type is added, breaking userspace compiled against this header.
+Without DRM_PANTHOR_BO_WB_MMAP, should_map_wc() maps the ringbuffer BO as
+write-combine on non-coherent GPUs and DMA-maps an sg_table for it even
+though the GPU never accesses session->ring_buf.  When multiple firmware
+samples accumulate before publication, session_accumulate_sample() does
+64-bit read-modify-writes directly on session->samples inside the
+high-priority sample worker, hitting uncached DRAM reads on every counter.
 
-Since all four are only used in panthor_perf.c, defining them in a
-private driver header and assigning DRM_PANTHOR_PERF_BLOCK_FW =3D 1 in
-UAPI would keep internal sentinels out of the ABI.
+> + * 3. Pass an eventfd, the BO handles, counter set, enable masks and
+> + *    slot count to DRM_IOCTL_PANTHOR_PERF_SESSION_CREATE. On success, t=
+he ioctl
+> + *    writes the session handle to &drm_panthor_perf_session_create.hand=
+le.
+> + *    The session starts stopped, with both control indices initialized =
+to zero.
+> + * 4. Call DRM_IOCTL_PANTHOR_PERF_SESSION_START. It waits for and discar=
+ds a
+> + *    clearing sample to exclude counter data from before the start comm=
+and. Then
+> + *    use DRM_IOCTL_PANTHOR_PERF_SESSION_SAMPLE to request samples async=
+hronously.
 
-[1] https://lore.kernel.org/r/attuN9c169vUGVm0@e142607
+[Severity: Medium]
+Can an earlier automatic firmware sample prematurely complete a START,
+STOP, or SAMPLE request?
+
+panthor_perf_handle_fw_events() runs without perf->op_lock and invokes
+session_emit_sample() for any non-empty firmware ringbuffer without
+verifying that the sample post-dates the session's request:
+
+CPU0 (sample_work)                CPU1 (PERF_SESSION_START)
+automatic sample queued
+panthor_perf_handle_fw_events()
+  extract_idx !=3D insert_idx
+                                  session_start()
+                                    session_try_start()
+                                      state =3D STARTING
+                                    perf_fw_request_sample()
+                                    wait_event_timeout(...)
+  session_emit_sample()
+    session_is_starting() -> true
+    state =3D ACTIVE  <-- completed by pre-start sample
+    wake_up(&session->state_wq)
+                                  returns 0; real clearing sample
+                                  later accumulates pre-start counters
+
+The same race lets an earlier automatic sample complete STOP (dropping
+the final interval's counters) or satisfy a manual SAMPLE request with the
+new user_data and an older timestamp.
+
+[ ... ]
+
+>  	/**
+> -	 * @control_handle: Handle to the BO containing a contiguous 16 byte ra=
+nge, used for the
+> -	 * insert and extract indices for the ringbuffer. The BO must be create=
+d with
+> -	 * DRM_IOCTL_PANTHOR_BO_CREATE and DRM_PANTHOR_BO_WB_MMAP.
+> +	 * @control_handle: Handle to a separate BO containing
+> +	 * &struct drm_panthor_perf_ringbuf_control at offset zero. The BO must=
+ be
+> +	 * created with DRM_IOCTL_PANTHOR_BO_CREATE and DRM_PANTHOR_BO_WB_MMAP.
+>  	 */
+>  	__u32 control_handle;
+
+[Severity: Low]
+Does panthor_perf_session_create() verify that ringbuf_handle and
+control_handle refer to different BOs?
+
+The UAPI requires a separate control BO at offset zero, but
+panthor_perf_session_create() never checks ringbuffer.obj =3D=3D control.ob=
+j.
+If userspace passes the same WB-mapped BO for both handles, publishing
+slot 0 overwrites control->extract_idx with timestamp_start_ns and
+hdr->timestamp_end_ns with insert_idx, causing later SAMPLE calls to fail
+with -ENOSPC and STOP calls to fail with -EBUSY.
+
+[ ... ]
+
+> +struct drm_panthor_perf_session_start {
+> +	/** @handle: Performance counter session handle. */
+> +	__u32 handle;
+> +
+> +	/** @pad0: MBZ. */
+> +	__u32 pad0;
+> +
+> +	/** @user_data: User provided data for automatic samples. */
+> +	__u64 user_data;
+> +};
+
+[Severity: Low]
+Is user_data in struct drm_panthor_perf_session_start ever observable by
+userspace?
+
+session_try_start() stores user_data in session->user_data, but
+session_emit_sample() discards the clearing sample and only publishes on
+manual SAMPLE or STOP requests, both of which overwrite session->user_data
+first.  Automatic samples are never emitted, so this field is dead and the
+documentation does not match the implementation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-panthor-pe=
-rformance-counters-v9-0-7d063d245dc3@arm.com?part=3D1
+rformance-counters-v9-0-7d063d245dc3@arm.com?part=3D3
