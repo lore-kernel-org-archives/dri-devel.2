@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7020A606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A32606A331
 	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Uapk1uIu
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VyHvvOZI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9147C1131F5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 593801131F0;
 	Fri, 11 Dec 2026 08:33:37 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013063.outbound.protection.outlook.com
- [40.107.201.63])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3DC621131E0;
- Fri, 11 Dec 2026 08:33:29 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012046.outbound.protection.outlook.com [52.101.53.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 324E81131EB;
+ Fri, 11 Dec 2026 08:33:31 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GdJlCScYD47fm+60nYBHdmadZLuUNsx7QnLAz2hhVnPVNo9Ytq7WQdCnXbcidgICzQG/jTJr9NWbTce4+13EKgr9ATCCtBUHuyqhCO5GwPCHbueIlpR3B+9SW7YTfIX8X5MBWTAErGqrn5WKI48xFH43XEAzdqZe6kEl87Y2g60ESQTuJw46kWsHvV5POzP7RJm3rG4xCCoK7k7xfrhb6n2v8p/nAK/rMSe+S6Z0xaDBD1+of2QS6KlTAss9AgXaLwN2besAi4LN3iH+zzB/Wwn6JiPBRixmsS8zS8KklF5D3ZHGkJxIJkHEKu3BpLxUzRiTuNIPIBC31BMVqUvc0Q==
+ b=te2OUmqZCmX6GNdYK84Xw2SH/d6DC9cy35BqHnrFUkv3vitrkEZdv1UGImCmx4FO9TQYyOpCkIjn2uJ9d/Axf5YTE3Ihp49ESEaKO80lUvEjkCjNL6ZoxhsNV61dxNr/3MpwscUlL1WZshA1eLHlzEoosPeD5XWAhlnPBACXU8gM1xeabtL3nQaoLFfCmS3vTsNhy0SQAfLLCVaapBerZfFkqOCwCGU75O2wYIlvj6p8Id0rYkypFKpRQgv/CFp5tZvxKBwtzF4Ow+CafMMTMEn3HqwtZx9o7b5Q4n1LaTRmzaNSzACDfZUhRWvXlqpahBUUFgkZ3M8sEh0J9dyU7A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GgDTsTsZ9jWjGx+lTGKoNgQdL4HYuYSSvO3IbF2sXxw=;
- b=LHMdf3en3lBKYQcyAnjj1OxVToDABfywQ+ANwrfG14v0dVHpzIOs6yv7PnBu8qeaSLuXYCbrxhoJ7CNEmccyh/I0Z94GvPw5pZqGyAhRwaCaz7IgvFg9FXZol/lfhgwebGKROXeVOVrgQmnfU57DOYQ4CKNfEne0mxWFPEcEO4z7LFPMeES82NVvokFwZWL856U6f3+rWVTMMGYutkVJ50aJAGvxETkfu8k2Z24mb6ixXQofcA20kR+Wc5zDYLonUhdGWrzHmP/ayNASwLARj+GHAmkyAZsPqBgvsL9EHcNgrBiG6ZQay+4sEGbJ56ZJxWoEZzkeLX3kMy/zN7azXg==
+ bh=neUYclfqBk9z8Ofdklcn7B2u22cakr4+O2JyXDAjjBM=;
+ b=zLLfUxykY+NHqHsXVaQ7ClV6QPzaUwOoTjqKP0eUn5MtAcwNA33OTRINkcGRLKeTFXFMNp/3rHMNIYdq3E9gCHy4x999VNcdHfeLTsIlelog968BozG3+cy2SBq83cZECSu1fXcuKUxhahG2Wqyc4E+J6PO1ZeMI1fCDzpxnOiCX0Nt2cqAEDDOdiQmOcbBgJHNitSc3N0nKyMU/3PNweFWPPzEp+gY0XNv7l7g0GaEA1uIfh3oaxL4iT76YBaIURaFMQuMZLcVQuWWEkL1xF7BalqSXKUHjsjsxgyrnwj796A7HEXTSsPQzLRNcuS1bozBLgQ/ZZFY9Ut7Cqm49YA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GgDTsTsZ9jWjGx+lTGKoNgQdL4HYuYSSvO3IbF2sXxw=;
- b=Uapk1uIuCf5nezlnCIU6AfxVu4gJVRCkAdfsp8rOsSRTidb1YidFvUk3QdbSWTPX/TdubaCJC2KvUz9gpPqW+nETd36og/RFWeuffM1nWqBKo5FWYhd2PXoyAEJA9y2pbATIcIeg+Qswyp1pwi40Qo2/Wl1qen6gPX+6uUPsILeJAcsvab1F5ijfBs8UbjatnJRUoq6tNKwRcwPurglGwovyMabnglgkgJFtLdcPJtfN3KagIZCHBGdOrMh3vG7ePx4HTRY13h0ItQbXYKltipR3PtnX2BdU2oVr4cPK33G4u6js8HC78NgXF3uASf/qhTrhh7vMcWI/xND4oXv/bw==
+ bh=neUYclfqBk9z8Ofdklcn7B2u22cakr4+O2JyXDAjjBM=;
+ b=VyHvvOZIjhIGcXLcXkkH8DOjpA4LGLnbgMMoApOY261WPAUzHKr+Mv8cKiwyB9BPi60e67Rh3ITJYGO1IphbUYSG0RGFzFS7v+IDyJy+B5M/e6PSHJL/GBYjB3Szn09gcU9lC7ILuV7KJJAQ8EoctF3QpQJS6abuVAhctMsD7sh80JpqPMgc1iU0zOUBEMFkxvyuPAF3gAJiq4gqNzlLF/uhaV/qIMbVBJDmNP+3Ny31Z8ryxYzAGVmqFklXLLZAtY7mZlNzLPPjGaPhujF7CrIYeX8swrHX0+9+14vZu5rHg+IVqcgh6aHpu+nfwgk9O6eVDAA1aJOD03Pa2RD/Xg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by MN0PR12MB6317.namprd12.prod.outlook.com
- (2603:10b6:208:3c2::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
- 2026 08:33:23 +0000
+ (2603:10b6:806:52d::14) by DS7PR12MB6357.namprd12.prod.outlook.com
+ (2603:10b6:8:96::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 08:33:18 +0000
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 08:33:23 +0000
+ 08:33:18 +0000
 From: Alistair Popple <apopple@nvidia.com>
-Date: Fri, 11 Dec 2026 19:32:05 +1100
-Subject: [PATCH 09/17] dma-buf: Allow exporters to map with the
- dma_shared_buf helpers
+Date: Fri, 11 Dec 2026 19:32:04 +1100
+Subject: [PATCH 08/17] dma-buf: Factor out the pin and fence wait around
+ the exporter's map
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dmabuf_shared_buf-v1-9-7bb2331c1de5@nvidia.com>
+Message-Id: <20261211-dmabuf_shared_buf-v1-8-7bb2331c1de5@nvidia.com>
 References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
 In-Reply-To: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
 To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
@@ -74,82 +73,82 @@ Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
  Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com, 
  Danilo Krummrich <dakr@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
  Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
- Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>
+ Alistair Popple <apopple@nvidia.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977949; l=9447;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977949; l=3745;
  i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
- bh=7cp8YtXhwODPc1rcS263T0S7KBmhRV9XqsoRNt3d1sk=;
- b=AXWqtk/ZkiKjOQp5GTm5hKinFf34KCy7geVePnnvEsT6wYbvvaqyC7u0oJaXapkl77zwDGwQp
- rXd+gDZ1YrxBvBc7kvX3wYG4sq0zEK8TTEIYt+S3Ecir4qKCPdwzZjg
+ bh=r/JspFp+FqVCsT6eZ0OqoEalk3AjQG/zlHJA7+FFhKU=;
+ b=Am1ltFAqMor7f7mgs863HUPJJg4wKVSHhmQJthk9WNBvkGgqMaYC63nT3rRiWoqF3POJHmD8F
+ Lxf6L4Y9snkAkkL5BHtziLclCy4V7YTsFU80jxYXpQt/Jgk/13gh+uT
 X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
  pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
-X-ClientProxiedBy: SY5PR01CA0044.ausprd01.prod.outlook.com
- (2603:10c6:10:1f8::7) To SA3PR12MB598757.namprd12.prod.outlook.com
+X-ClientProxiedBy: SY5P282CA0061.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:203::6) To SA3PR12MB598757.namprd12.prod.outlook.com
  (2603:10b6:806:52d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|MN0PR12MB6317:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6647acce-a5cf-4aa3-80f3-08df57616b0e
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS7PR12MB6357:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9d94e96f-01ed-4899-3e98-08df57616801
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|23010399003|366016|1800799024|261102130727099003|11063799006|6133799003|261009223027099003|261022113327099003|261026140227099003|18002099003|22082099003|261026121527099003|56012099006|921020|261022075727099003|261102123227099003|261026130827099003|261022105027099003|10067099003|261021123027099003|261021130227099003|261021121427099003|261021135927099003|261022115727099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: 2xz1pMMMb9XlgZ9S3uxy1S9xS1/JsUvmESubTwiO88Xd+EOaVkugqc2Sq+db8Zn5lmt3XyYTr4Pe+6U+nJ0V1y6sHyDxFEUSCj5e7do9QNJYBX7JxjYlIPsa8iO/2d5TV4hjA8xGSxfRs9COCPQDMKbYmvXMvtYEWFcEEGpnwweUc7jmWPoHeJHkvHTu7G2ybDDBrz5Wg+Ap9aW/QW75DLrQLEvAJP8E2pxBjhB9JTOj4rlXxPiNozNgqMX+prqwEqW+X/TgpdeL8x3WRLNa3q/eTG0hd9WT+k5PiPH44+SmZfqoX8kJYW/rOvQl2sP9bTH8cMnCxNVtxt4DOA2m+IcZkD37VDGyY71rqfAokvHi1FTXH7SUwtKuPX/QU1XaMP4RBNg+2I17Js7Ze5d/YtjqhBGD+5xVpsl6K+y3Mo0rvwjY5BZ4T0lEc2vchlLiqlChKIgNsVY9Sx1+0asHiAH59AJdfKG8GkH8h985VySUOIp48lDGnHENpVawE64UDSuv6VcFUFmEvznIE18J+EEzDOiswC6Y1BKGxQbhGBT3GJIyO0Vc9XoQCqUjZzwfE5oXziiWoZZdSXhM6iaEiZ0TTHc4/v/g6kSZnpLAZNu9bHXsn4PZWcxme1LoSVKJ0V4YWf151HxFI9Jifevm5z08BKjUxdMqg8yYAvpHviaxAVQkKGCoSeFlL6bRVG5qsvWEQTEdZTWgdWvZ990gHA==
+ ARA:13230040|376014|7416014|23010399003|1800799024|366016|11063799006|261009223027099003|921020|22082099003|18002099003|56012099006|261026140227099003|261021121427099003|261021123027099003|261102123227099003|261102130727099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: hJJ/u+jQahUKXPAxYYpn6O+M1jZGlGKJxYyx/pdpWdJjIjZatmDvWPlA4V1Z6xt+OWtqkCfAdypN69Ufm3CTO7E32zZJste5A4oHFD7/vSgVmMvFHEsS2VczwupdIlMOvYbs2PoahKZNh/mHbIH1M+nFzVwqRJSkN7hX4AndcunxRHzl4BpF5AmF85cvZVG7Csk4C+CdA9//8wT0jl4TEW93uYETu8NM+5rBllD3LquoMFQiL7Rassrg6goQLRA8qtpEdfUzj0IBzUAiar13bF5junobH2oBFrkANSJQcKt6C7HgtuwN1yRyvp6AkTcMAFv4xheo0ZhXmIF9IV2Mr7OOVlw2/0QjZQJihGV6KDzWg0mPAeHp7laF9ZEKSXPn/bxuMCK5YSSnaSjgW3EEr/9fpQWAXjYdgUCaFJ1X8Ar8fc9La/BEBNKRUH8F7Av2UQ1UhiPGoxNwpnK+o0rRnu3I3neXTWzGHm8xZ2ECV1AH+K5mU0OKQDOaXg0lglZKj4sleK+d5qurQh1P8VA3xwJb0Z1QIrZW/T9ZtJMThoi+YKQQO6QXafVdt7rC86aF7LdvyGajooHeMj6qrE39ipX5sUhyu8YQ3T57vkllrMQFGboBSIl1BEsjzJlR6LuGUW8m3SIdSJKns5ubjDJuo6G4gwE5GuXjxL9yWQe9torpesEiq7JNCtQkT/XssNOzYL2XNSBYxo7977wgZ/yC0A==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(261102130727099003)(11063799006)(6133799003)(261009223027099003)(261022113327099003)(261026140227099003)(18002099003)(22082099003)(261026121527099003)(56012099006)(921020)(261022075727099003)(261102123227099003)(261026130827099003)(261022105027099003)(10067099003)(261021123027099003)(261021130227099003)(261021121427099003)(261021135927099003)(261022115727099003)(261028144727099003);
+ SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(56012099006)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ci9BZEdsWUpUVFZYa2NpcXVaM2Z4b3h1eC90RkJrZGNuRHFlTjQxVnNCemE4?=
- =?utf-8?B?UHRYa3RJZmJLSGpUTktGa3kzM1huZU1Bc1lTOE1jbzdZRlI0cU5BYzdBQzVw?=
- =?utf-8?B?b3I3RFNVNVlKU29sTXhjclNqbm9BSFdReWdkdXYrMzdFNnorZWp2N1htS0RE?=
- =?utf-8?B?SXpEKzhoMnZDTXNhVkEvQWtHMHpYZXEzTG1RK0RnV0E1YzdOTW12K0djWjVO?=
- =?utf-8?B?N1hZMWx0RVVNVk1rV0pOM2JOeVZTMC91ekNveWZ5SGljdHVpd3RPR3B0VVI4?=
- =?utf-8?B?b1ByRGdPV3YyTGMzTVY4S25KZlpiTjRYMFpuek1pTTR0WEpFNHZtYnd0OFRC?=
- =?utf-8?B?OWpVb1FvRWJERFRYS053S2tBTVBsckR0ZHRKNHRpeTVYV2VsdGpXdHdZaWhI?=
- =?utf-8?B?M2RteWRUQjNUUGgyeDdMY3lQb3BMZWNKVGtvUjZjanVoazJIY2NJeVd2VUFV?=
- =?utf-8?B?MG9aeE9ncFQzeVJVdGRSWWZIcDVFNk9RRStnNXdwY2E1blAyMzhyd2luSmg4?=
- =?utf-8?B?UHRJYi9lQU5hNFMzbUZ1cnc2THh5RG9FMVRxcjB4UmVZamdKbHhXenlnZHlw?=
- =?utf-8?B?NlJueWtnTEM1bDROWkdZY0tJblZrbXZPbHNvNm9lQUQ0QlI4Yzd0L2gyVUZh?=
- =?utf-8?B?Ry9sam1HZWdBVS9FY0tuek9zaFIyRnJiRzNSTE9xaFNiMDBIUkw1ZGJ4RVgy?=
- =?utf-8?B?alVMbkVUazRGZWt4Wi96OVNxeEFsY1lScFdteWs2RnhqVGN5Q3p0VWhvSE96?=
- =?utf-8?B?RjdkMXJNVjNJUERZb1JhbWZ2MFl3dkY2SlBaL1kzalQwQStIZDU1WGxTZDJD?=
- =?utf-8?B?SkM1d3BKb0hGV3ltRE9FSE1RZDRIcjFEbDU4MDdVMXFhM2hYajRHLzUybEhI?=
- =?utf-8?B?SEdWbVhuNnRZK0ZJM2RFRm80aFF6TWpiOVJqVkhUY3Bra0JvSFBKdnUrMGwy?=
- =?utf-8?B?UWhVb0hDTjV5K09lTlh1cUd3WFY2N3N3M2FLd0h0QmZHUlZqRG5VZ3JLQU1J?=
- =?utf-8?B?TllCaHVmNkJuL014T3Q1dmlhSU4zMnMzS3VmZ0YyeGlpQWN6SVdjazRFNUhQ?=
- =?utf-8?B?bE9kbytVKzBoUWFYdnRUclJFRko4cTJGQVZ1VFQ4V3U1Z1VHOU9wZjlnR0lH?=
- =?utf-8?B?UkFsQU1ENXNqSitscUdGMXlCeUVvM2tWZ2JGYmpLOEszZDNDTnN6VnB5UFd1?=
- =?utf-8?B?ek1kTE5lZjlqUFBSbGwxT0xwQWI1NGY2L0RuK1E4dm80RXdZUkl4eDNPRlJp?=
- =?utf-8?B?LzV4T3pkTGtaemxIaS9sNGlIWDE2YjVSbDU0dEpLNlI5UXNKaW9JeWMvaVdP?=
- =?utf-8?B?Qlp0UDdhMHBtMFg0aU96WUpjYXR1cVNqT25uYlNNYjVUeityM2lVdG43VU40?=
- =?utf-8?B?SkJ3UXVocEk0OEcrTnluc2RjTWlOWkhJa2JJaHpxZHZSaTZ1YWtpaUpWWVY0?=
- =?utf-8?B?Sml6TllKb0QyV2NRTkNPSFlQWVUwTi9LWDZoYkp5a3pKQmtSeGFiTFBnQ3hO?=
- =?utf-8?B?YTVhbzAwRXpwanZ0MWt6VkJlWHRyRTJIaVUyb1JqWkgzblcxMUNBRWJFNnlG?=
- =?utf-8?B?RTFsODh5UlYwa2ludnBreGlUcUx5NW5WaitYbXVtdlFqSnBsMUhjUkIzd3Jj?=
- =?utf-8?B?cWRxc2RoMVFObHc3R3RpUGRlTld6Zks1WnNhSmdOM3hIVVU4MDNwRTYzdWpq?=
- =?utf-8?B?eTNyZm5pVXpHcVV0azc2VUlEMjlEYTltUm5GNEF1R2FjQWwwMjF6YUt6SHJx?=
- =?utf-8?B?M1k4ZWRGRUlRUXhnbjFGcFphL2x1MkZNTXdTdVRaQWdFaWZwZGExcUUwZnhi?=
- =?utf-8?B?Qnd2U0pLMlRjTERETzlZT3pScGEvRlBlWXRJMmFMenpRbEc1b1BOOHJvQk1J?=
- =?utf-8?B?VWZsOEwycDRPdERHbElXVHhQaURJbjErVlRBQkdKeVJ1SXlDaS9ONUIyQVZq?=
- =?utf-8?B?eGlVOE5XR1pWYURtYXVQaUNkZm43bFhaNTk5WFRXWnhaODNnWkRVUXdhZVM5?=
- =?utf-8?B?UTVNbE1FUWhTYXJKaE9HM2lRSjNIRk9ZZWZCNlV5RE1KM3J5bGMrK3BuT2Nj?=
- =?utf-8?B?VmFVZDkvbnEvM2s0WTJDWVFkcHlJMmRTNEZYMkFpNkpmMEFOL2pSa3llOG5T?=
- =?utf-8?B?VjFUcnNVYXpUSGpyT0R6N1FyQ1U0UFB1NWFLVHVIaEMvUTdYWTU3R3ZhYk5x?=
- =?utf-8?B?VFV6Y0VwOHIzMGhZbDdjS3FoN0NWNnFhWWIwbnJmd05PYmdsY1VvM2tFdHZ3?=
- =?utf-8?B?UkphSHVEb0VnalowVEhzSjh2K045OEgwMUovN2dtVXlSSHkya3UraG5xUlNw?=
- =?utf-8?B?SGNxM0ZNeGcvZGpsM1JJSkozMWlvaEk2aVg3Uk15bUpCd0c1bURtZz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eHhZZlMxM1FmaENrSDZxWHFqcVcycjJwYWptYmRIUHpMQVFEWkVqOHRpU085?=
+ =?utf-8?B?ZHQvZjJOVHFqWFZvS2xZYjZtUC9lZ1VtWVhueHVnVXBEVFcwUUQyWC9aRXFI?=
+ =?utf-8?B?anV0WDduZmUxSCs0SkJrRXExczFJWWtGM3JmTndDWHAvL3pBMUcyQmtxbGxw?=
+ =?utf-8?B?Tkp5aWxSQ2FabXBQTktQejA0ZlByS3lYczNaWDMrVUdDaGtmRFlVRDR5anZZ?=
+ =?utf-8?B?aEhlbFZTaHZ5azlSc1RVdG5pUzRTelFVbGhVK0s0NFJQT2gwMVp5bzk0UXhS?=
+ =?utf-8?B?Mk9Oa1MvTElUQ04wWWVHTWlvdzNTSm5uais3WCtmaWR4M2h2c1ZPclZqdnA3?=
+ =?utf-8?B?YkxRVURJWFpnL0E3TDZ3YSt2ckpBTkVPTnlHN2VyQ1pWOVVPVnFacE56QUVH?=
+ =?utf-8?B?U2xhdTAxb3dCc1FNWFN4Q0JYL3FTZ3VucHFBTk9NNkxzNnN2dUNMak8wVEZo?=
+ =?utf-8?B?ZVNKUlk3bFVqUDV0Yy9QMGtiQXRkalhoOWFVZGtpeXZkR1pXc3JqZ3RUUlps?=
+ =?utf-8?B?RGdDVlBWNWlmOG9ZYnVRK05YbXNxTXQrNGllL21aN0U5bHlBdnlrS2JVUUkx?=
+ =?utf-8?B?K0lvOU0vSktlb3FXVUI4YzNlY1RzYnI1VXlmNWZwbHRWK2JGTTRzRDBqS0RO?=
+ =?utf-8?B?dERHbmcySGdsYUE3elJ3MGI4cEFheHlrck01TjBaL3JqelJ3Nm5XN2NwbXBF?=
+ =?utf-8?B?SENuLzE1akxsbUMrUDJmZklRbWwzSnBEYVUvQStTaFgreTI1VTBJVU9qeFBO?=
+ =?utf-8?B?Y3lIWUY2UnorWnFxNHR2RUxYWTl0bmdZdnljallaY09aZWxRMlo5M3RMMjI4?=
+ =?utf-8?B?Y2l3czhLekgyUFRMVlhERXBlcDk2MC9kMWZTQU9EYUp6Y2dkNGNoam9yZHBT?=
+ =?utf-8?B?eTRRdWxiNnFqVnlQNGRndmxRQjBDVzVWemVtU3Y1MjNHRzB4bFFTNWVIWEkx?=
+ =?utf-8?B?QjhGWVVrRnVxMTVrODVRSko5RWlpakp6UzBzZ0k2cytFYUtyTnhZNFlkZzBH?=
+ =?utf-8?B?V1ZyOW1lWlNiYWN0TmhvWTFSVU5kTGU4bGxTU0M1SmEyeG4rNU42VTM1cmw4?=
+ =?utf-8?B?ZTJFYUF3Lzg0VldkN2U5NHNmZW5yRFJaMWd0emZxK0FaWXRNZzJQeDhWSXNt?=
+ =?utf-8?B?Zi9Oa2Nkenl6ejNFWW91dnFjNnNnK1pHZmU3VmZYbTlob2wrTmpDcnZLSUli?=
+ =?utf-8?B?RXE1Nzl3aGVYWFJiTFZ0em9YYlhybW9hZW5yanV1WHVndjBuYUtjVXRXM2hM?=
+ =?utf-8?B?SWVZM3hqK3lLU0FvSUJyNGFiSUl6QnV3NGc1UjJXY2Uxend0RE5FTVhRaHkw?=
+ =?utf-8?B?bnl6Rk9RdFY2dHRDV2FQR0wrdytKMEY4YktEME9vQ3grNlNjSmdPMURwVXJV?=
+ =?utf-8?B?bnBWcDhsYW1XY014bDB2cml2Q2NMczR5M2hkM3FIMG1PMElvU09IcFlWdjJX?=
+ =?utf-8?B?NzBaZTFLai9ReC9QcVZwakYxaFM0T3BlcGp4bk9CcGRsMlpNMXlEYU51V0s4?=
+ =?utf-8?B?aDFLQnVzTGlIRmd0a0ZjRWNqSnlraEg1WnVEdkhiUE8vWG9meWJvR2w4QVJ2?=
+ =?utf-8?B?UCtuL05iL0RTZXZrcllhbGh5eEo5dW1xeHI1RmRueldtNmNjUERKRnlwUlVE?=
+ =?utf-8?B?eHVBdjI0ZVRhOFhNdENRVFozNUM4ZmVOcCtueWVabjNxU2pXTDBJVmE2R3M2?=
+ =?utf-8?B?SFFOeDZTSTVWUFAzZFFVdEpwbS9GUkhQVzYvai9nejJLQVBYWWpVcmZObExG?=
+ =?utf-8?B?YmJTN0o0d2xEbTlMQnVFQzhTby96SXlBdG9Uc0hMTFVCNHVBdVNwNjRlNEw5?=
+ =?utf-8?B?QXlKclExYzZHcDJ0d3MreWFpUWxpajRlcmVncEZjYzZLd3NZVjBISjgveGVP?=
+ =?utf-8?B?UjBab2hLYXlEbHR6Q0NsTytvendmTjkycFFSaU5NM2VWK1pNNUl6OXJLMjVx?=
+ =?utf-8?B?elhvRzJ4dXROS0laOFdWd0pOT04wT3pnMk5MdXlCVVJxbFVNaG5TSi85Tkk4?=
+ =?utf-8?B?VUpxMnN5ZVAycVZQQjhwckxyUDVkY1BGTG4zTjMrbnAvT0kxb2ZrMktXUnR3?=
+ =?utf-8?B?MGRVazgvdFVZVjJ6YlAvTW1kcFg4anFxdHI5ZVZOM1lHT3hnRGNTNmhGUEp2?=
+ =?utf-8?B?S0MxcXBac0Z0a1JKMktLZ29GQUZqQkZUT3FPa1JGQjVnZlcvL3ZzM3NXbzE0?=
+ =?utf-8?B?M0FwM0FIQTdIOUhmU2U4TnYyMGx4bC9LRitlL0cxbW4vOCt6WWdXNElTNkRO?=
+ =?utf-8?B?YTZQOTJyWm1GbjhhNU9Zd0lMZzhhRlNBTFZzSlBSci9rZFNob3l5NlEvSk53?=
+ =?utf-8?B?NmxLeG5oZHRhdkZKSzZ2K1luQjhmQk51bXp6TnpkaVpXRlg2OHVpQT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6647acce-a5cf-4aa3-80f3-08df57616b0e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9d94e96f-01ed-4899-3e98-08df57616801
 X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 08:33:23.0528 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 08:33:17.9320 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OQJOlHZJLppY+qVpvOeaT0NrgK1J8rQCPuZDgtBHcBjIr9e6SlJ6MAiWbDsBix8uZQddPIPRESoaaBKN04U1Qg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6317
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3j996fTMcD0tsMYwCQkeYenDWqsOutLZRHvhzTDwuHcb2OMhHVPgJWopsxWJTStFtcVSX8vIPLJRAsghxqP7Dg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6357
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -169,253 +168,129 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently exporters must create an sg_table even if they can't use the
-DMA API to create one. For example vfio-pci and uverbs export MMIO which
-doesn't have struct page and call dma_buf_phys_vec_to_sgt() from their
-map_dma_buf() to create it for the importing device. iommufd, which
-needs to program domains itself, reaches it through a private vfio
-interface since no dma-buf API provides the address of a buffer.
+dma_buf_map_sgt() pins the buffer for static importers of exporters with
+a pin callback, calls the exporter, and waits for the buffer's fences on
+behalf of static importers. A second way of mapping an attachment is
+about to need the same steps around a different middle, so move them
+into dma_buf_map_pin(), dma_buf_map_wait() and dma_buf_map_unpin(). No
+functional change.
 
-Add a second type of dma_buf_op which allows exporters to map with the
-dma_shared_buf helpers instead of returning an sg_table. map() is passed
-the types of mapping the importer accepts. The exporter uses the
-dma-shared-buf APIs to create a mapping for the importer. These allocate
-a struct dma_shared_buf holding the result, which map() returns. unmap()
-frees it with dma_shared_buf_unmap(). An exporter implements either one
-pair of operations or the other, and no new exporters should be added
-that use the old ops.
-
-The core does none of the mapping and does not allocate the
-dma_shared_buf. It only calls the exporter, so the exporter decides
-which types of importer it supports and owns what it mapped the same way
-it currently owns the sg_table map_dma_buf() returns.
-
-This will allow for the eventual removal of dma_buf_{un}map_sgt() and
-the associated sg_table handling in dma-buf exporters and importers once
-all have been converted to use the new operations.
-
-Co-developed-by: Jason Gunthorpe <jgg@nvidia.com>
-Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 Signed-off-by: Alistair Popple <apopple@nvidia.com>
 ---
- drivers/dma-buf/dma-buf.c | 87 ++++++++++++++++++++++++++++++++++++++++++++---
- include/linux/dma-buf.h   | 39 +++++++++++++++++++--
- 2 files changed, 118 insertions(+), 8 deletions(-)
+ drivers/dma-buf/dma-buf.c | 72 ++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 46 insertions(+), 26 deletions(-)
 
 diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-index 9251851fcdaa..d3ebe4d48e09 100644
+index 0b8da0c0bc5f..9251851fcdaa 100644
 --- a/drivers/dma-buf/dma-buf.c
 +++ b/drivers/dma-buf/dma-buf.c
-@@ -33,6 +33,8 @@
- #include <uapi/linux/dma-buf.h>
- #include <uapi/linux/magic.h>
- 
-+#include "dma-shared-buf-priv.h"
-+
- #define CREATE_TRACE_POINTS
- #include <trace/events/dma_buf.h>
- 
-@@ -714,11 +716,15 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
- 	int ret;
- 
- 	if (WARN_ON(!exp_info->priv || !exp_info->ops
--		    || !exp_info->ops->map_dma_buf
--		    || !exp_info->ops->unmap_dma_buf
- 		    || !exp_info->ops->release))
- 		return ERR_PTR(-EINVAL);
- 
-+	/* Exporters must provide exactly one of the map and unmap pairs */
-+	if (WARN_ON(!exp_info->ops->map_dma_buf != !exp_info->ops->unmap_dma_buf ||
-+		    !exp_info->ops->map != !exp_info->ops->unmap ||
-+		    !exp_info->ops->map_dma_buf == !exp_info->ops->map))
-+		return ERR_PTR(-EINVAL);
-+
- 	if (WARN_ON(!exp_info->ops->pin != !exp_info->ops->unpin))
- 		return ERR_PTR(-EINVAL);
- 
-@@ -933,6 +939,75 @@ static void dma_buf_unwrap_sg_table(struct sg_table **sg_table)
- 	kfree(copy);
+@@ -946,6 +946,43 @@ dma_buf_pin_on_map(struct dma_buf_attachment *attach)
+ 	       !dma_buf_attachment_is_dynamic(attach);
  }
  
 +/*
-+ * Call the exporter's map() callback to map the attachment as one of @types.
-+ * The exporter allocates the mapping and frees it from its unmap() callback.
++ * Pin the buffer for importers with static attachments, if the exporter
++ * supports pinning.
 + */
-+static struct dma_shared_buf *
-+__dma_buf_map_shared_buf(struct dma_buf_attachment *attach, unsigned int types,
-+			 enum dma_data_direction dir)
++static int dma_buf_map_pin(struct dma_buf_attachment *attach)
 +{
-+	struct dma_shared_buf *shared_buf;
++	int ret;
 +
-+	dma_resv_assert_held(attach->dmabuf->resv);
++	if (!dma_buf_pin_on_map(attach))
++		return 0;
 +
-+	shared_buf = attach->dmabuf->ops->map(attach, types, dir);
-+	if (!shared_buf)
-+		shared_buf = ERR_PTR(-ENOMEM);
-+	if (IS_ERR(shared_buf))
-+		return shared_buf;
-+
-+	/* Exporters must map one of the types the importer accepts */
-+	if (WARN_ON(!(dma_shared_buf_type(shared_buf) & types))) {
-+		attach->dmabuf->ops->unmap(attach, shared_buf);
-+		return ERR_PTR(-EINVAL);
-+	}
-+	return shared_buf;
++	ret = attach->dmabuf->ops->pin(attach);
++	/*
++	 * Catch exporters making buffers inaccessible even when
++	 * attachments preventing that exist.
++	 */
++	WARN_ON_ONCE(ret == -EBUSY);
++	return ret;
 +}
 +
-+static void __dma_buf_unmap_shared_buf(struct dma_buf_attachment *attach,
-+				       struct dma_shared_buf *shared_buf)
++static void dma_buf_map_unpin(struct dma_buf_attachment *attach)
 +{
-+	attach->dmabuf->ops->unmap(attach, shared_buf);
++	if (dma_buf_pin_on_map(attach))
++		attach->dmabuf->ops->unpin(attach);
 +}
 +
-+/*
-+ * Get the sg_table for an attachment. For legacy exporters this is returned
-+ * directly from the map_dma_buf() callback. Modern exporters return a
-+ * dma_shared_buf, so the dma-shared-buf API must be used to obtain the
-+ * sg_table in those cases.
-+ */
-+static struct sg_table *
-+dma_buf_map_sg_table(struct dma_buf_attachment *attach,
-+		     enum dma_data_direction dir)
++/* Importers with static attachments don't wait for fences themselves */
++static long dma_buf_map_wait(struct dma_buf_attachment *attach)
 +{
-+	unsigned int types = DMA_SHARED_BUF_SGT;
-+	struct dma_shared_buf *shared_buf;
++	if (dma_buf_attachment_is_dynamic(attach))
++		return 0;
 +
-+	if (attach->dmabuf->ops->map_dma_buf)
-+		return attach->dmabuf->ops->map_dma_buf(attach, dir);
-+
-+	if (attach->peer2peer)
-+		types |= DMA_SHARED_BUF_P2P_SGT;
-+
-+	shared_buf = __dma_buf_map_shared_buf(attach, types, dir);
-+	if (IS_ERR(shared_buf))
-+		return ERR_CAST(shared_buf);
-+	return dma_shared_buf_sgt(shared_buf);
++	return dma_resv_wait_timeout(attach->dmabuf->resv,
++				     DMA_RESV_USAGE_KERNEL, true,
++				     MAX_SCHEDULE_TIMEOUT);
 +}
 +
-+static void dma_buf_unmap_sg_table(struct dma_buf_attachment *attach,
-+				   struct sg_table *sg_table,
-+				   enum dma_data_direction dir)
-+{
-+	if (attach->dmabuf->ops->unmap_dma_buf) {
-+		attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, dir);
-+		return;
-+	}
-+
-+	__dma_buf_unmap_shared_buf(attach, dma_shared_buf_from_sgt(sg_table));
-+}
-+
- static inline bool
- dma_buf_attachment_is_dynamic(struct dma_buf_attachment *attach)
- {
-@@ -1038,6 +1113,8 @@ static long dma_buf_map_wait(struct dma_buf_attachment *attach)
-  *     - &dma_buf_ops.unpin()
-  *     - &dma_buf_ops.map_dma_buf()
-  *     - &dma_buf_ops.unmap_dma_buf()
-+ *     - &dma_buf_ops.map()
-+ *     - &dma_buf_ops.unmap()
-  *     - &dma_buf_ops.vmap()
-  *     - &dma_buf_ops.vunmap()
+ /**
+  * DOC: locking convention
   *
-@@ -1243,7 +1320,7 @@ struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
- 	if (ret)
- 		return ERR_PTR(ret);
+@@ -1202,16 +1239,9 @@ struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
  
--	sg_table = attach->dmabuf->ops->map_dma_buf(attach, direction);
-+	sg_table = dma_buf_map_sg_table(attach, direction);
+ 	dma_resv_assert_held(attach->dmabuf->resv);
+ 
+-	if (dma_buf_pin_on_map(attach)) {
+-		ret = attach->dmabuf->ops->pin(attach);
+-		/*
+-		 * Catch exporters making buffers inaccessible even when
+-		 * attachments preventing that exist.
+-		 */
+-		WARN_ON_ONCE(ret == -EBUSY);
+-		if (ret)
+-			return ERR_PTR(ret);
+-	}
++	ret = dma_buf_map_pin(attach);
++	if (ret)
++		return ERR_PTR(ret);
+ 
+ 	sg_table = attach->dmabuf->ops->map_dma_buf(attach, direction);
  	if (!sg_table)
- 		sg_table = ERR_PTR(-ENOMEM);
+@@ -1219,16 +1249,10 @@ struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
  	if (IS_ERR(sg_table))
-@@ -1276,7 +1353,7 @@ struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
- 	return sg_table;
+ 		goto error_unpin;
  
- error_unmap:
--	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
-+	dma_buf_unmap_sg_table(attach, sg_table, direction);
+-	/*
+-	 * Importers with static attachments don't wait for fences.
+-	 */
+-	if (!dma_buf_attachment_is_dynamic(attach)) {
+-		ret = dma_resv_wait_timeout(attach->dmabuf->resv,
+-					    DMA_RESV_USAGE_KERNEL, true,
+-					    MAX_SCHEDULE_TIMEOUT);
+-		if (ret < 0)
+-			goto error_unmap;
+-	}
++	ret = dma_buf_map_wait(attach);
++	if (ret < 0)
++		goto error_unmap;
++
+ 	ret = dma_buf_wrap_sg_table(&sg_table);
+ 	if (ret)
+ 		goto error_unmap;
+@@ -1256,9 +1280,7 @@ struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
  	sg_table = ERR_PTR(ret);
  
  error_unpin:
-@@ -1335,7 +1412,7 @@ void dma_buf_unmap_sgt(struct dma_buf_attachment *attach,
- 	dma_resv_assert_held(attach->dmabuf->resv);
+-	if (dma_buf_pin_on_map(attach))
+-		attach->dmabuf->ops->unpin(attach);
+-
++	dma_buf_map_unpin(attach);
+ 	return sg_table;
+ }
+ EXPORT_SYMBOL_NS_GPL(dma_buf_map_sgt, "DMA_BUF");
+@@ -1314,9 +1336,7 @@ void dma_buf_unmap_sgt(struct dma_buf_attachment *attach,
  
  	dma_buf_unwrap_sg_table(&sg_table);
--	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
-+	dma_buf_unmap_sg_table(attach, sg_table, direction);
- 	dma_buf_map_unpin(attach);
+ 	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
+-
+-	if (dma_buf_pin_on_map(attach))
+-		attach->dmabuf->ops->unpin(attach);
++	dma_buf_map_unpin(attach);
  }
  EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_sgt, "DMA_BUF");
-diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
-index b138b77212c9..2e26d2432c5e 100644
---- a/include/linux/dma-buf.h
-+++ b/include/linux/dma-buf.h
-@@ -19,6 +19,7 @@
- #include <linux/scatterlist.h>
- #include <linux/list.h>
- #include <linux/dma-mapping.h>
-+#include <linux/dma-shared-buf.h>
- #include <linux/fs.h>
- #include <linux/dma-fence.h>
- #include <linux/wait.h>
-@@ -117,8 +118,9 @@ struct dma_buf_ops {
- 	 * @map_dma_buf:
- 	 *
- 	 * This is called by dma_buf_map_sgt() and is used to map a
--	 * shared &dma_buf into device address space, and it is mandatory. It
--	 * can only be called if @attach has been called successfully.
-+	 * shared &dma_buf into device address space. It can only be called if
-+	 * @attach has been called successfully. Exporters must provide either
-+	 * this and @unmap_dma_buf or @map and @unmap.
- 	 *
- 	 * This call may sleep, e.g. when the backing storage first needs to be
- 	 * allocated, or moved to a location suitable for all currently attached
-@@ -174,7 +176,8 @@ struct dma_buf_ops {
- 	 * @unmap_dma_buf:
- 	 *
- 	 * This is called by dma_buf_unmap_sgt() and should unmap and
--	 * release the &sg_table allocated in @map_dma_buf, and it is mandatory.
-+	 * release the &sg_table allocated in @map_dma_buf. It must be provided
-+	 * if @map_dma_buf is.
- 	 * For static dma_buf handling this might also unpin the backing
- 	 * storage if this is the last mapping of the DMA buffer.
- 	 */
-@@ -182,6 +185,36 @@ struct dma_buf_ops {
- 			      struct sg_table *,
- 			      enum dma_data_direction);
  
-+	/**
-+	 * @map:
-+	 *
-+	 * The replacement for @map_dma_buf, used by exporters that map with
-+	 * the dma-shared-buf API instead of building an sg_table. Called for
-+	 * both legacy importers which need an sg_table and importers which
-+	 * use the dma-shared-buf API.
-+	 *
-+	 * @types is a mask of enum dma_shared_buf_type describing which types
-+	 * the importer accepts. The exporter maps one of them by passing the
-+	 * physical ranges of the buffer to the helper for that type, eg.
-+	 * dma_shared_buf_map_dma_list() for a DMA_SHARED_BUF_DMA_LIST, or to
-+	 * dma_shared_buf_map() to choose between several types.
-+	 *
-+	 * Returns the mapping returned by the helper, -EOPNOTSUPP if the
-+	 * exporter can't map any of @types or another ERR_PTR on error.
-+	 */
-+	struct dma_shared_buf *(*map)(struct dma_buf_attachment *attach,
-+				      unsigned int types,
-+				      enum dma_data_direction dir);
-+
-+	/**
-+	 * @unmap:
-+	 *
-+	 * Called to unmap a mapping returned by @map. The exporter unmaps and
-+	 * frees it with dma_shared_buf_unmap().
-+	 */
-+	void (*unmap)(struct dma_buf_attachment *attach,
-+		      struct dma_shared_buf *shared_buf);
-+
- 	/* TODO: Add try_map_dma_buf version, to return immed with -EBUSY
- 	 * if the call would block.
- 	 */
 
 -- 
 2.54.0
