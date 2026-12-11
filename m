@@ -2,50 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2261B606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01E3606A31A
 	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OZwCZ48v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m0PpEscA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEFA210EAFA;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DEE4D10EADB;
 	Sat, 12 Dec 2026 09:32:09 +0000 (UTC)
-X-Greylist: delayed 3640 seconds by postgrey-1.36 at gabe;
- Sat, 12 Dec 2026 07:46:31 UTC
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C25D810E4D1
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 07:46:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=th
- M9L8iKHhwvYytn4WsJIdBidWpd+FQij8DzfN1PhE4=; b=OZwCZ48vz3ypcF7Wwf
- nxBkm/b97jV30yyPp9t2f6Z0WS9sowOuT/js+TQ6fVmrSIj6VG+gfKnVIbJTBRhB
- ardDRiFKA0AaEPGdhC0cXtCQ+CaGqsf8Rxxye7AMbkOJv4BIO5EXWjkde1N6t4g9
- 2cuC1kM4XHzBKBr2KxWedPRhw=
-Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
- by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
- _____wDnj9Gw+xxr0i0KPQ--.12254S3; 
- Sat, 12 Dec 2026 15:46:16 +0800 (CST)
-From: ZiYue Luo <yyymoon3@163.com>
-To: mamin506@gmail.com,
-	lizhi.hou@amd.com,
-	ogabbay@kernel.org
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Ziyue Luo <yyymoon3@163.com>, stable@vger.kernel.org
-Subject: [PATCH 1/2] accel/amdxdna: Use unlocked dma-buf vmap in
- amdxdna_cbuf_clear()
-Date: Sat, 12 Dec 2026 15:45:47 +0800
-Message-ID: <20261212074548.176094-2-yyymoon3@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212074548.176094-1-yyymoon3@163.com>
-References: <20261212074548.176094-1-yyymoon3@163.com>
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
+ [209.85.221.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 120F01133DC
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:30:09 +0000 (UTC)
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-491971ac844so699271f8f.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 05:30:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796995807; x=1797600607; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=lHPsbO4XmFXcVhTcAPbvKuXACoTwFjA3KeGsAbTVIl4=;
+ b=m0PpEscAEf0/IoFUYQt3X4LK1FOGYUEFxC9mBz24jqWkd0rYhPiY7VGdrjYOrgGUU9
+ WDfYc7LR/j49ag6maNOR0MRWg3ANR4Vq9rsNe6V+xd0I3pdKbU52fCbn9M/6rVDaigQi
+ 0GOQts353ruumWNwOLyE4pLNKqRmyNTBf73OIPfdIKEub4VdKPPKCCcwfiVOg51uIkcG
+ 9I9MvG7iSCoch7k8cke+fVDADQ+p48rvy5J737yrPcmLC5qB1Xbw0Z/oyzzVw9OhEBf5
+ hiEmfGoH1EsDWapwnxksl2ynmGCZJBjENNW9C08OkzH24CLdywRH06GVVf4svBdEC3q0
+ ZnOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796995807; x=1797600607;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=lHPsbO4XmFXcVhTcAPbvKuXACoTwFjA3KeGsAbTVIl4=;
+ b=WB/MFUQnrDg2dbJD9UQaqNdxSQpdgtCNCH2mJRnwNT14nm0HS8+/5vejST836tc5uN
+ sMreTixH628lICJjeGM5GM9hrLiOild/17I9vM/tUVw5P8fA0oOqGQbmEM+aqZiVoqXJ
+ EDlRo2OtiNK5BrK7jXsKrk5hGAt7IWJrLn9ksAgDeG4r7cyj0USvKMYzHjDq5XdxN83z
+ UuUJHx48ZbACqJdUz7hJ1fWdbznO2XojCzie2INjT5BmtnRwHtSFCazD34B4Yw0vHIpM
+ xGa1q3qZVEyWL2l1R55l0llk/9h+xWAN3wkVa+9vmr2jEZ6iV1ES1nKboW6XfvaIdflO
+ MQbw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF9nEQxslsR35/VwFs7zV0kKXmJP3h1wpHvwT8T73F5xINOrJcW3DEa66b9HZZv+yhA8UG2zjMTjCg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEqUsQpoUGRyTItZagxaAG8I+FtVU+6j2pVXVG2W0N/KnZtIQCp
+ C/1/Mi6tQP0RYEKidZV4VPiavLmcLqrCkuITYyRM+pLp+grZmjOEl3pD
+X-Gm-Gg: AZFdTZceoAlW1aJVA83sBUDegFn9U451wkSDA0cwPJ7HHhFjAID4s9Zg848c6puedEZ
+ IFn+MNays8OxJp7co5ZgVu5/5Un33oKIZePTntLsPNo1fAxvGtUaZi7kOMefgpTremHrwAIv6GU
+ QftiVk3nGC/S4WMJtH6FLlsUYcNLKwUffTo2YVWXiWfTse0RnoR1ciQgTRmYhyYQrzTKONRlcOk
+ LDiPrXNBUSyUU4UlO9oMzccgopeEnXtCe9FD1f4u7RIsL5dS2U7MxH1R+8GvoTwe4ncuDAqYqwT
+ dbh6IV5texODNbovCHj5JmnPtvXuMG0cEp9WZFFFFE43szbDiTvfPsbzC51pO4BDNebR3Upl5rd
+ Cg+749sn3zQybWruPrAvTpJn9/oKKtLgE55Tjx+D56+N2QrxbAy/t2yBc4d64fj7NK0OZeqE4qg
+ jQMuwN5jv7U1J3hix408Ujv51WO9nh8IN9aBnOnwSZiTcJ3apqesHTo3OCy/tGZaIcT3VKUcbJ1
+ p5bUQ1lJXky574rYq6aby4QjOx5w2LZCPnkH38YBGRtg2A8HVwSz4fwjBDOE4tfQf/wPgi4CNwp
+ jePNZPGL3BVLHrnNs3n6M1kdY4siXPcj6ghxdWKU7O9sIYUQwdRvNQEY1K4=
+X-Received: by 2002:a05:6000:607:b0:4a6:ed6f:7a6d with SMTP id
+ ffacd0b85a97d-4e33e3b679emr4657828f8f.28.1796995807080; 
+ Fri, 11 Dec 2026 05:30:07 -0800 (PST)
+Received: from macbook-m1-fed.lan ([159.147.128.1])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e3418b1d99sm5677940f8f.11.2026.12.11.05.30.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 05:30:06 -0800 (PST)
+From: =?UTF-8?q?Manuel=20Jes=C3=BAs=20Romero=20Mateos?= <manu4.2012@gmail.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Jonathan Hunter <jonathanh@nvidia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ linux-tegra@vger.kernel.org,
+ =?UTF-8?q?Manuel=20Jes=C3=BAs=20Romero=20Mateos?= <manu4.2012@gmail.com>
+Subject: [PATCH] drm/tegra: Use the imported dma-buf's reservation object
+Date: Fri, 11 Dec 2026 14:29:39 +0100
+Message-ID: <20261211132939.190237-1-manu4.2012@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnj9Gw+xxr0i0KPQ--.12254S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1DWF1xGr4rCrWDGFW3Jrb_yoW8Zry3pF
- ZI9rZxCr45tw18uayqkF4q9rZ0ya93G3y8Kr4Dt3y3AFn8ZFnrXFy3AF9a9rWDKw4xCr4S
- vrW7t3Z8Xr12yF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pt2Nu_UUUUU=
-X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC1AgTNWsc+8it8QAA3i
 X-Mailman-Approved-At: Sat, 12 Dec 2026 09:31:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -61,59 +92,86 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ziyue Luo <yyymoon3@163.com>
+tegra_bo_import() creates the GEM object with drm_gem_object_init(),
+which gives it a private reservation object, and never replaces it.
+drm_gem_prime_import_dev() does replace it for the drivers that go
+through it (obj->resv = dma_buf->resv), but Tegra DRM has its own import
+path and skips that step.
 
-amdxdna_get_cbuf() exports a carveout dma-buf via dma_buf_export() and
-immediately calls amdxdna_cbuf_clear(dbuf) without locking dbuf->resv.
-Inside amdxdna_cbuf_clear(), dma_buf_vmap() and dma_buf_vunmap() are
-called directly, both of which require the caller to hold dbuf->resv and
-enforce it via dma_resv_assert_held().
+The private reservation object of an imported buffer is always empty, so
+the fences that the exporting device attaches to the dma-buf are
+invisible to the plane: tegra_plane_prepare_fb() calls
+drm_gem_plane_helper_prepare_fb(), which asks obj->resv for the write
+fences, finds none, and the atomic commit does not wait for anything.
+The flip is applied at the next vblank even if the exporter is still
+writing the buffer.
 
-This triggers lockdep assertion warnings whenever a carveout buffer is
-allocated with lockdep enabled.
+This shows up when a buffer rendered by another DRM device is scanned
+out by Tegra DRM, as on Tegra X1, where nouveau (GM20B) renders and
+tegra-drm drives the display. With a Wayland compositor (labwc/wlroots
+on Mesa NVK + zink) rendering a linear XRGB8888 buffer on nouveau, a
+band of tearing is visible whenever the compositor's GPU job takes
+longer than the time left before the vblank.
 
-Use dma_buf_vmap_unlocked() and dma_buf_vunmap_unlocked() instead so
-dbuf->resv is properly acquired and released around the vmap/vunmap
-operations.
+Tracing dma_fence, drm_vblank and gpu_scheduler events for 4 seconds on
+a 60 Hz panel, with nouveau adding its job fences with
+DMA_RESV_USAGE_WRITE (as upstream does), and the compositor's job
+(about 10 ms of GPU time) depending on a client's job:
 
-Fixes: 3cc5d7a59519 ("accel/amdxdna: Add carveout memory support for non-IOMMU systems")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+                      flips applied before     dma_fence_wait_start
+                      their GPU job ended      events
+  without this patch  66 of 77 (85%)           0
+  with this patch      0 of 77 (0%)            79
+
+Without the patch the flips were up to 33 ms early. With it, every flip
+waits for the compositor's job and the tearing is gone.
+
+Sharing the dma-buf's reservation object is safe: bo->dma_buf holds a
+reference to the dma-buf for as long as the GEM object lives, and
+drm_gem_object_release() only finalizes the embedded reservation object.
+
+Fixes: 2e8d8749f6f9 ("drm/tegra: Support DMA API for display controllers")
+Signed-off-by: Manuel Jesús Romero Mateos <manu4.2012@gmail.com>
 ---
-Note: This issue was identified during an AI-assisted static code audit.
-The full call chain and preconditions (including dma_buf_vmap() and
-dma_buf_vunmap() asserting dma_resv_assert_held(dmabuf->resv)) were
-manually traced and verified against drm-misc-fixes and torvalds/linux.
-Compile-tested on x86_64 with W=1 and checked with Sparse (C=2); no
-hardware runtime testing was performed.
+Notes for the maintainers (not part of the commit message):
 
- drivers/accel/amdxdna/amdxdna_cbuf.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ - Tested on a Nintendo Switch Lite (Tegra X1, T210B01) with a v7.4-rc6
+   based tree (Linux-NX) that carries the board's device tree and the
+   nouveau support for the Tegra GPU. The patch only touches tegra-drm
+   and does not depend on those; I have not tried other Tegra SoCs.
 
-diff --git a/drivers/accel/amdxdna/amdxdna_cbuf.c b/drivers/accel/amdxdna/amdxdna_cbuf.c
-index a504560aa..b82646594 100644
---- a/drivers/accel/amdxdna/amdxdna_cbuf.c
-+++ b/drivers/accel/amdxdna/amdxdna_cbuf.c
-@@ -222,12 +222,12 @@ static int amdxdna_cbuf_clear(struct dma_buf *dbuf)
- {
- 	struct iosys_map vmap = IOSYS_MAP_INIT_VADDR(NULL);
+ - The fence-wait counts above come from the dma_fence_wait_start
+   tracepoint; the early flips come from matching each
+   drm_vblank_event_delivered with the gpu_scheduler job of the
+   compositor that was queued before it.
+
+ - I looked for other users of the reservation object of an imported
+   object in drivers/gpu/drm/tegra and found none that this would
+   change: the only other match of "resv" there is
+   iommu_get_resv_regions() in drm.c, which is unrelated.
+
+ drivers/gpu/drm/tegra/gem.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
+index e6aa6dae4ec8..563d4e9ca615 100644
+--- a/drivers/gpu/drm/tegra/gem.c
++++ b/drivers/gpu/drm/tegra/gem.c
+@@ -495,6 +495,9 @@ static struct tegra_bo *tegra_bo_import(struct drm_device *drm,
+ 	get_dma_buf(buf);
+ 	bo->dma_buf = buf;
  
--	dma_buf_vmap(dbuf, &vmap);
-+	dma_buf_vmap_unlocked(dbuf, &vmap);
- 	if (!vmap.vaddr)
- 		return -EFAULT;
++	/* Share the exporter's fences, or plane fences never see its GPU jobs. */
++	bo->gem.resv = buf->resv;
++
+ 	return bo;
  
- 	memset(vmap.vaddr, 0, dbuf->size);
--	dma_buf_vunmap(dbuf, &vmap);
-+	dma_buf_vunmap_unlocked(dbuf, &vmap);
- 
- 	return 0;
- }
+ detach:
 -- 
-2.53.0
+2.56.1
 
