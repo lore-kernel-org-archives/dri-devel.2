@@ -2,45 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD69606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B1A606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iFNhg/wE
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Bt84a4K/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92C4C10E142;
-	Fri, 11 Dec 2026 17:41:59 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 311DD10E2FC
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:41:53 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1601E1476;
- Fri, 11 Dec 2026 09:41:50 -0800 (PST)
-Received: from e142607 (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 048263F7B4;
- Fri, 11 Dec 2026 09:41:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797010912; bh=0zKPeDxm8ioy2EtjWxOKDcdm7llMr8R6viiyPqCAPBY=;
- h=From:To:Cc:Subject:Date:From;
- b=iFNhg/wECQ3VpgbcNdbbxm5M5shv0fjJTpTesdA5o0Ww1j5Nh7WcYKa5pjJvAQWdG
- Z3lIzPKwO8IZq2Bh7N2jpZpqoxDDXeI/EnvdHrtKYmAUK5qoNDElywu+PZ1cm9RHbP
- Dly2RlbO91SdQSx9iZNnpYmyaojSXZdZ77EAsVjE=
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>
-Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
- Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Alice Ryhl <aliceryhl@google.com>, Laura Nao <laura.nao@collabora.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/panthor: Ignore FAULT_ADDRESS on SHAREABILITY and
- CACHEABILITY faults.
-Date: Fri, 11 Dec 2026 17:41:44 +0000
-Message-ID: <20261211174144.259762-1-liviu.dudau@arm.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 858BE10E2FC;
+	Fri, 11 Dec 2026 17:44:09 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E01710E409
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:44:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797011041;
+ bh=z2V0tmg0o58CQxmxyd9sjDJW5xwoToc/J7jFIxLPuhY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=Bt84a4K/E3It8XiPWEUtzdyDCq0oQTrbICq/p2JMSqpQgjiUyQuk+5Wm21619ZIQW
+ 4V7T4Kc1jyLJXnYq/OOiKTIrP4Ib0rujXLcxBVpM60AAmyuazyHSSGOvm8zpLItkfv
+ 0HWOLhgIylzzMNzgWdxNCgUlVJ5kWQ/EvQd1DdNkwqR/UtnbuMCuJq7ACmbsPAUk9M
+ Kfb+128ZOMfEyFFFj5xu28VWRN+KYk5FlVsfz/xTgEV0AN2I/ar4sdy58KO4p5RQYI
+ nH+3sj6U6I3OANhaHqo1ZwEI7ecmoYB5gXP6Jd0HONzX714MI0+tKkUHPY692FXgvZ
+ aFLcjoTVfJUBQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C3217E061F;
+ Fri, 11 Dec 2026 18:44:00 +0100 (CET)
+Message-ID: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
+Date: Fri, 11 Dec 2026 19:43:59 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 68/74] drm/connector: Remove drmm_connector_hdmi_ini2()
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
+ <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
+ <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
+ Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
+ Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
+Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
+ linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
+References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
+ <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
+ <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,47 +76,67 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GPUs before v15 the FAULT_ADDRESS information reported when
-a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
-should not be trusted. Zero the value before printing it.
+Hi Luca,
 
-Related to CVE-2025-14818.
+On 12/11/26 4:30 PM, Luca Ceresoli wrote:
+> Hello Cristian,
+> 
+> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
+>> All callers have been converted to the new drmm_connector_hdmi_init()
+>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
+>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
+>>
+>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> 
+> Any news about removing the old drmm_connector_hdmi_ini2()?
+> 
+> As of current drm-misc-next it is used only by tests, so I guess the test
+> need to be converted to the new _init() API first. After all, testing a
+> function that is unused outside of testing is pretty useless, isn't it? :)
+> 
+> So I was wondering whether you have a specific series to do that.
 
-Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
----
- drivers/gpu/drm/panthor/panthor_gpu.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
+happy with:
 
-diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-index d5666264c1fe6..7bc272c1b211e 100644
---- a/drivers/gpu/drm/panthor/panthor_gpu.c
-+++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-@@ -104,9 +104,17 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
- 	if (status & GPU_IRQ_FAULT) {
- 		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
- 		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
-+		u32 exception_type = fault_status & 0xFF;
- 
-+		/*
-+		 * For GPU_SHAREABILITY_FAULT and GPU_CACHEABILITY_FAULT
-+		 * address data is corrupted and cannot be trusted
-+		 */
-+		if (exception_type == DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT ||
-+		    exception_type == DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT)
-+			address = 0;
- 		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
--			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
-+			 fault_status, panthor_exception_name(ptdev, exception_type),
- 			 address);
- 	}
- 	if (status & GPU_IRQ_PROTM_FAULT)
--- 
-2.56.1
+  [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
 
+The remaining 5 patches are just tests that need R-b/A-b, and some of them have
+a runtime dependency on a couple of commits from drm-misc-fixes that haven't
+been merged back to drm-misc-next yet.
+
+Now I'm wondering why b4 didn't pick you among the target email recipients. The
+only bridge-related changes in that series are for
+drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
+
+  $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
+  Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
+  Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
+  Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
+  David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
+  Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
+  Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
+  [...]
+
+So you are not listed as maintainer, and b4 seems to trigger separate
+invocations, and both exclude non-maintainers:
+
+  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
+  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
+
+I added you manually to the recipients list in the cover letter so you won't
+miss the next revision(s).
+
+Regards,
+Cristian
+
+[1] https://lore.kernel.org/all/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com/
