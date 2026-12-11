@@ -2,139 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5A5606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 22:11:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82941606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 22:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p6oRjKLJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hZIZPbqK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2K9oLME
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A90F610E0E1;
-	Fri, 11 Dec 2026 22:11:03 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E556110E0E1
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:10:52 +0000 (UTC)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBK7jQC441862
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:10:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- EcyAPXfnmTl6WE6geryWAKkj/EPJrw3Gi1wHzLkuQgI=; b=p6oRjKLJNEhvfmVr
- 8W/Cdm/H+9Ed1Tj3rj0D2THU/Ra0Qcy9+HiXZRBPVWO/XWkVwiYvPUdd6qnCh/H0
- sGBQ8uOXwxHuCampyAENIOND68/r/ao9iugZvDA7Ic2HssqpFt/jod+RnBmVkQqI
- aID5dvTbT8CPGnTF0XAtekcRg+aRnv9IUiwj6w/qHcXN0ESb2OnrF6RVDN7/YgxM
- a9hQ2GSszB+qwu0JUR136K6Fn36/TqkQxdVA4RwZxL34tchQ5tuON52UXL4Su1sj
- Yt2bA87ldrTIr6F+62NR9zc3XgzQguueedjC3VlZqBaJFRC7blLzTqoaCRFcwqzi
- 6GXMow==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com
- [209.85.217.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgkd7ssb0-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:10:51 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id
- ada2fe7eead31-7d2dffa1186so439708137.1
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 14:10:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797027051; x=1797631851;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=EcyAPXfnmTl6WE6geryWAKkj/EPJrw3Gi1wHzLkuQgI=;
- b=hZIZPbqKDGGjVzKKhxxSU3EdveFFQPKngUE6oR/djSSqLYBc2kbJyAQH6nGhFSykac
- X/sAiK8+URxOlsfT1BSkxnhbTxK3GG6R5eiiZyhb1jLnWho8phRLCN2nxwPB9PeULRSC
- 47CUrZzv5acnh+WLjnTX8bX+3We3lKMIAwREYLT6MXrUl91hUKFJszMto88iNzac+tlU
- D3ezE/zeTydR12uRjxHRzw7JIWTCTZbkl/ZlHp0rYPuZ5eCS0UVTnvLHyYqDjlnRcAqc
- raNSN1A2Y6ahfwcOV7XJ2ayoeWbQPD5zQgg5CGiGrCYxNr7HGXv81NHlzCcLVkRZA9tk
- K5XA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797027051; x=1797631851;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=EcyAPXfnmTl6WE6geryWAKkj/EPJrw3Gi1wHzLkuQgI=;
- b=M50G4yM8QhJ68cYAwdVwcHWGEAosSu9CeRgPeBSARJOhFSjoF8OEzmyTZ/vD48F4vp
- 9USpYVSUubZ6OPrWeCgLcwvqOkLLRe7aHMJbl+JF6byIIf/1Nz6Uxr6OfBPgHLuADZIu
- hhQh3j6RxvcEkVmu08iuIHc0TcmN4oEXSQ7cQQFIGfBvQ0eFzFh3EmM/WMtq97su6RRT
- 76S/JWiWKPQCQTKwT/AROHvmw9XKop0oEiWjCEAK2bzCUqP4QNsgx9auOrnLjZLZ2RT9
- Rn4lY599aaLBzLPs6I8cGkxlyHLARUvKtgmkGvgWkOarDvOtDBeqy7+1OfVis48FKDNV
- NhXg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFl/DqR+Ccb8qR9IVr1LBhZM0TIyO9tx3v6vCJWG0RyxdHm8cZJKcm48oUwlzXS/qi3rJlQbNYKRrg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGRof4o3kHNOV9x8h2SlyVVi6wZn10zDcZVdmAdzvZeziF6WbSy
- ycQJA7YVOzCWwnwTLDpeVpm5x7/o/IwAVTZiiyJoiG479Vti6Ltqk0uHBYfchRpxtM9fAMnPB6N
- 5dtUB6Iy+cqiNskWviynZ7kcsM2blLbFYxgeY4lNCDMnAjEAt6A5jQhElHECLy1XxwxHd1HU=
-X-Gm-Gg: AZFdTZeVp623BjKTMXgZ4M5864sihF18GMbza1zrp331Ub7ORuNWsyh3jk1xZfoCGTK
- iXye2gW3STC9tIMLqWGvXfrubU3gWVijgU0OXGy5gh15TbMfsssMOsz5Sh1i+6GxsLCLHgnbs7T
- R5ILCu3Pm1Qz3plTlOPO4S+wQdxCxtncoa87sBynmSDGsizFP466iQ8FNRY2BpPnh/vjGzLz0ST
- FEJi3DObPsaDT9QtlAARqHABg4+M+OVK+ENYruPmayCknw3Sm8wNkhZ8YgFxdwfxl0lekWvvA/F
- 2KdLW2ASugZqbEZUr1bzITB30uOnAON+KXjAEr06dajEz06Dhc2FGzlVQhOISC4Nbv8TzXr9ZwJ
- DNyfhmvCs8tAjuYnVgQm1VPWHC4e1QMMHXYOhVv+vAiDukuZkdY3EaL/tDF5MhFlYEIUiC/bvPJ
- QN465j0CQckNOOiFm4PoBpnqzwjSWeRsNAEO3hKF4Sn2yEwKn48eHuTrU3F1g801A7sn8vWzXoj
- JZctck=
-X-Received: by 2002:a05:6102:3590:b0:7db:153e:1a13 with SMTP id
- ada2fe7eead31-7db729fe4e1mr3172009137.0.1797027051072; 
- Fri, 11 Dec 2026 14:10:51 -0800 (PST)
-X-Received: by 2002:a05:6102:3590:b0:7db:153e:1a13 with SMTP id
- ada2fe7eead31-7db729fe4e1mr3171998137.0.1797027050659; 
- Fri, 11 Dec 2026 14:10:50 -0800 (PST)
-Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr.
- [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e34225184dsm6744257f8f.31.2026.12.11.14.10.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 14:10:49 -0800 (PST)
-Date: Fri, 11 Dec 2026 23:10:46 +0100
-From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
- Andrey Derkach <gabin278@gmail.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] misc: fastrpc: Keep compute-cb devices across channel
- removal
-Message-ID: <axx05vTcQqrsomAa@tern>
-References: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E349310E42B;
+	Fri, 11 Dec 2026 22:11:34 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0A1810E3B9
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:11:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 321AC4054C
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:11:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 023D11F01563;
+ Fri, 11 Dec 2026 22:11:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797027088;
+ bh=q+VHUlBxhXg9vBe7vT3yUkZ0CxXBmkouTBt7PGMZBRA=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=k2K9oLMERUEAET6RYe/gt7udJQLnNEbABtVe51q/wjY+/wmDLMOhJowACHUo3rqkO
+ xyBKUvaILiLqJSLYUGVmiMEh959es+c6D7hel0+uXXTSjVAoHyz9FDY/sa0CZDZPQy
+ G81cBtdA+5diDqTfMrvjC53GLY6VKseCrAzTGhQVkHnpCW7m2+ytL/VSVwKF99mpJ9
+ b5s32ZXhhy26XaYM0+0jCkf3Ak87lOxtUb9l6bshhOe628iaFmrEdiEnweZ08h+zQK
+ BFGqLdw2L2b/hTgNvwtEAZdQF/maSMsOGn/niYNJULVfDCS3jYYXXJA/pGltrTCSqP
+ 7NbSwNQHfWwhw==
+Message-ID: <sashiko-outbox-264659@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH DO NOT MERGE v11 29/30] drm/tidss: oldi: Implement
+ hardware state readout
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261211-drm-state-readout-v11-29-7f0b26824fa4@kernel.org>
+References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
+ <20261211-drm-state-readout-v11-29-7f0b26824fa4@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfXzTSbOz8G4O4a
- gFI1fTx90nbT4SaAOqIz+9T6wkGcNvVqvrmU+Dn6ud/DAscfjEW+fQx6hvEOb0+C8YIQh0Vo1eH
- 5cOZepv4mEx6vx1W1vwdyiw6My1FUT8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfXxFEvJJG88Rqf
- D5d+7tmINceRSP379V572ywww5csiY48a2YBkA65kdDVgMyxCt2K21YbWKiYIphEhA68sVKCM+P
- prc4UX/gU9HBNJLA3tB3aejALCdCue6P4h02XsKhsSdxHZWxS2vB1HXZmSx8ibNMLnrVfx+jfEi
- 6B8lVI17+pJPwR25kzWC1tcMHYWbScOroHEbKZZjS6UFgCk82jNhSRA+NRQb70tMG80RDFtwRpb
- qLHKaDNmeCtRk+s45vo+BDGEtlPJbWQESlphVl6OzQMBaERZOeYEqK/BxAPgnMkesXe9emlj2ZE
- 6TUyuxIMtO/PhDwUDoTLsZ6u2aAW/Ko0aLX9yeizM83vcudl8FVk86ark13dHol1cIBn4UogTa3
- AGp5u3mMV17DzD6y2EXFG1oWC9gYGOkKX3f9z+El+yynxoB69MVYgIdX9DJCauQKy8eTwDwJ0KK
- RAzWdfFaNByvIFCnYeA==
-X-Proofpoint-GUID: HjV8qR3gWOdEkVyozT4Hr_TjSyr40PSU
-X-Proofpoint-ORIG-GUID: HjV8qR3gWOdEkVyozT4Hr_TjSyr40PSU
-X-Authority-Analysis: v=2.4 cv=MJf1C8Zl c=1 sm=1 tr=0 ts=6b1c74eb cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=IMhub2P-MAQHQC_nrvoA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_05,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 suspectscore=0 bulkscore=0
- malwarescore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110088
+Date: Fri, 11 Dec 2026 22:11:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,77 +51,254 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shawn,
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] drm/tidss: unchecked tidss_runtime_get() in
+  tidss_oldi_read_config()
+- [Medium] drm/tidss: connector readout binds inactive CRTC when
+  OLDI_ENABLE set
+- [Medium] drm/tidss: OLDI readout omits link-mode validation against
+  link_type
+- [Medium] drm/tidss: OLDI readout ignores OLDI_PD_CTRL IO and bandgap
+  power state
+- [Medium] drm/tidss: tidss_oldi_atomic_check() misses mode_changed on
+  bus change
+- [Low] drm/tidss: commit message falsely claims AM65x uses tidss_oldi
+  bridge
+- [Low] drm/tidss: unused bitfield.h and drm_panel.h includes in
+  tidss_oldi.c
+--
 
-On Tue, Dec 01, 2026 at 04:44:30PM +0800, Shawn Guo wrote:
-> The memory of an exported dma-buf, of an invoke context and of the init,
-> map and mmap buffers of a fastrpc_user is allocated against a compute-cb
-> device. Userspace may release it only after the channel has been removed,
-> e.g. when a fastrpc daemon closes its dma-bufs in response to the remote
-> processor crashing, but fastrpc_rpmsg_remove() destroys the compute-cb
-> devices right away.
+commit 6e9e4a87ce1ec7f7d7a4ffccaf99fb242aebfefe
+Author: Maxime Ripard <mripard@kernel.org>
 
-I tested this on the Glymur CRD, with adsprpcd and adsprpcd_audiopd
-attached, 10 ADSP crash recoveries (remoteproc debugfs "crash") per
-boot. A boot passes if there is no oops or SoC reset and the ADSP is
-running at the end.
+drm/tidss: oldi: Implement hardware state readout
 
-On v7.4-rc6, ADSP recovery resets the SoC (PSHOLD), after a NoC error
-in some runs, and this patch fixes it:
+This commit implements the atomic state readout and connector readout hooks
+for the tidss OLDI bridge driver and wires up bridge state comparison.
 
-  v7.4-rc6 + 7b982a5e39b1 ("ASoC: codecs: lpass-va-macro: manage
-  clocks in runtime PM", for an unrelated audio reset):
-                                              3/5 pass, 2 SoC resets
-  + 81b3908cf7b9, 112dc91edd51 and this patch: 8/8 pass
+> On the AM65x and the AM625, an OLDI transmitter sits between a video
+> port and the panel or the bridge it drives.
 
-For v7.4 and stable, this patch needs those two linux-next commits
-("misc: fastrpc: iterate CB nodes manually instead of
-of_platform_populate" and "misc: fastrpc: move ADSP duplicate session
-creation to the driver"). With them it applies to v7.4-rc6 with only
-the context of the fastrpc_rpmsg_remove() hunk adjusted.
+[Severity: Low]
+Does AM65x actually use the tidss_oldi bridge?
 
-On current mainline and on linux-next, which have 5cb8f2410bee ("misc:
-fastrpc: drop the DSP-response reference on channel removal"), this
-patch fixes the page allocator oops Andrey described, but the ADSP
-then fails to restart after a NoC error in most runs. I reported that
-in the 5cb8f2410bee thread [1]. Without that put, this patch passes
-everywhere:
+In tidss_kms.c:tidss_is_dpi_output(), AM65x models the OLDI TX as part of
+the DSS itself on VP0 with no oldi-transmitters DT node, so
+tidss_oldi_init() returns early there and AM65x OLDI readout is handled in
+tidss_dispc.c:dispc_vp_get_bus_format() instead.
 
-  mainline 03b7d7c0643b + 7b982a5e39b1, 81b3908cf7b9, 112dc91edd51:
-    + this patch:                             1/3 pass, ADSP offline
-    + this patch, no put on channel removal:  8/8 pass
+> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
+idss_oldi.c
+> index f767b0c115ac3..0ad4ef34ba640 100644
+> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
+> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+> @@ -5,6 +5,7 @@
+>   * Aradhya Bhatia <a-bhatia1@ti.com>
+>   */
+> =20
+> +#include <linux/bitfield.h>
+>  #include <linux/clk.h>
+>  #include <linux/of.h>
+>  #include <linux/of_graph.h>
+> @@ -13,8 +14,12 @@
+>  #include <linux/regmap.h>
+> =20
+>  #include <drm/drm_atomic_helper.h>
+> +#include <drm/drm_atomic_state_readout.h>
+> +#include <drm/drm_atomic_state_readout_helper.h>
+>  #include <drm/drm_bridge.h>
+> +#include <drm/drm_connector.h>
+>  #include <drm/drm_of.h>
+> +#include <drm/drm_panel.h>
 
-  next-20261210:
-    as is:                                    0/3, page allocator oops
-    + this patch:                             4/8 pass, ADSP offline
-    + this patch, no put on channel removal:  6/6 pass
+[Severity: Low]
+Neither linux/bitfield.h nor drm/drm_panel.h is used in tidss_oldi.c; both
+includes can be dropped.
 
-The patch doesn't apply to linux-next as posted: there,
-fastrpc_rpmsg_probe() creates the CB devices before registering the
-misc devices (create failure goes to err_free_data), and the
-err_depopulate path still calls of_platform_depopulate(rdev). I ported
-it by dropping the err_invalidate_sessions label and calling
-fastrpc_cb_sessions_invalidate() instead of of_platform_depopulate()
-there, and in fastrpc_rpmsg_remove(). I can send that diff if it
-helps for v2.
+[ ... ]
 
-Adding "misc: fastrpc: fix use-after-free of fastrpc_user in dma-buf
-ops" on top didn't change the outcome on linux-next (7/8 boots with
-the ADSP offline), so I don't have a result for that one either way.
+> @@ -350,6 +355,154 @@ tidss_oldi_mode_valid(struct drm_bridge *bridge,
+>  	return MODE_OK;
+>  }
+> =20
+> +static u32 tidss_oldi_read_config(struct tidss_oldi *oldi)
+> +{
+> +	u32 cfg;
+> +
+> +	tidss_runtime_get(oldi->tidss);
+> +	cfg =3D tidss_get_oldi_config(oldi->tidss, oldi->parent_vp);
+> +	tidss_runtime_put(oldi->tidss);
+> +
+> +	return cfg;
+> +}
 
-For v2:
+[Severity: Medium]
+Can tidss_runtime_get() fail here and leave the DSS suspended for the MMIO
+read?
 
-Tested-by: Loïc Minier <loic.minier@oss.qualcomm.com> # Glymur CRD, v7.4-rc6, mainline and next-20261210
+tidss_runtime_get() wraps pm_runtime_resume_and_get(), which drops its usage
+reference on error. Ignoring a negative return both reads
+DISPC_VP_DSS_OLDI_CFG while the DSS is powered down and underflows the
+runtime PM usage count in the unconditional tidss_runtime_put() call.
 
-[1] https://lore.kernel.org/all/20261127104354.8452-5-srini@kernel.org/
+Returning an error from tidss_oldi_read_config() and passing cfg out via a
+pointer (matching tidss_plane_atomic_readout_state()) would let callers
+abort readout on resume failure.
 
-Thanks,
-- Loïc
+> +static int
+> +tidss_oldi_bridge_readout_state(struct drm_bridge *bridge,
+> +				struct drm_atomic_sro_state *state,
+> +				struct drm_bridge_state *bridge_state,
+> +				struct drm_crtc_state *crtc_state,
+> +				struct drm_connector_state *conn_state)
+> +{
+> +	struct tidss_oldi *oldi =3D drm_bridge_to_tidss_oldi(bridge);
+> +	const struct oldi_bus_format *bus_fmt =3D NULL;
+> +	unsigned int i;
+> +	u32 cfg, map, flags;
+> +
+> +	cfg =3D tidss_oldi_read_config(oldi);
+> +
+> +	/* The transmitter is off, there is nothing to read out. */
+> +	if (!(cfg & OLDI_ENABLE))
+> +		return 0;
+
+[Severity: Medium]
+Should readout also check OLDI_PD_CTRL through oldi->io_ctrl?
+
+tidss_oldi_atomic_pre_enable() enables the PHY by clearing the active-low
+lane and bandgap power-down bits in OLDI_PD_CTRL via tidss_oldi_tx_power().
+If firmware sets OLDI_ENABLE while leaving those power-down bits asserted,
+both tidss_oldi_bridge_readout_state() and
+tidss_oldi_bridge_connector_readout() treat the transmitter as active, so
+fastboot skips tidss_oldi_atomic_pre_enable() and leaves the display blank.
+
+> +	/*
+> +	 * The most significant bit of the data mapping field carries
+> +	 * the dual-link flag rather than the LVDS mapping: mask it out
+> +	 * before looking for the bus format the mapping corresponds
+> +	 * to.
+> +	 */
+> +	map =3D cfg & (OLDI_MAP & ~BIT(3));
+
+[Severity: Medium]
+Should the link-mode bits in cfg be validated against oldi->link_type?
+
+tidss_oldi_config() programs BIT(3), OLDI_DUALMODESYNC, and OLDI_CLONE_MODE
+according to oldi->link_type (with OLDI_MASTERSLAVE and OLDI_SRC cleared).
+Masking BIT(3) out without checking those bits lets readout succeed when
+firmware configured a mismatched or unsupported link mode, causing fastboot
+to skip reprogramming. If firmware left dual-link enabled on a single-link
+DT setup, a later tidss_oldi_atomic_post_disable() will also leave the
+companion lane powered on. Returning -EINVAL on mismatch would fall back to
+a regular reset.
+
+[ ... ]
+
+> +	bridge_state->input_bus_cfg.format =3D bus_fmt->input_bus_fmt;
+> +	bridge_state->output_bus_cfg.format =3D bus_fmt->bus_fmt;
+
+[ ... ]
+
+> +	flags =3D conn_state->connector->display_info.bus_flags;
+> +
+> +	if (cfg & OLDI_DEPOL) {
+> +		flags &=3D ~DRM_BUS_FLAG_DE_HIGH;
+> +		flags |=3D DRM_BUS_FLAG_DE_LOW;
+> +	} else if (flags & DRM_BUS_FLAG_DE_LOW) {
+> +		flags &=3D ~DRM_BUS_FLAG_DE_LOW;
+> +		flags |=3D DRM_BUS_FLAG_DE_HIGH;
+> +	}
+> +
+> +	bridge_state->output_bus_cfg.flags =3D flags;
+> +
+> +	flags &=3D ~(DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE |
+> +		   DRM_BUS_FLAG_SYNC_SAMPLE_NEGEDGE);
+> +	flags |=3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
+> +		 DRM_BUS_FLAG_SYNC_SAMPLE_POSEDGE;
+> +	bridge_state->input_bus_cfg.flags =3D flags;
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Will a first commit that changes only the LVDS mapping or DE polarity
+trigger a modeset to reprogram the OLDI?
+
+If firmware leaves the pipeline active at the panel's native timings with a
+different mapping (for example JEIDA instead of SPWG) or inverted
+OLDI_DEPOL, drm_atomic_bridge_chain_check() updates bridge_state to the
+panel's negotiated format and flags, but tidss_oldi_atomic_check() never
+compares old and new bridge state to set crtc_state->mode_changed.
+tidss_oldi_atomic_pre_enable() is then skipped, leaving DISPC_VP_DSS_OLDI_C=
+FG
+misprogrammed and causing a readout comparison mismatch.
+
+> +static int
+> +tidss_oldi_bridge_connector_readout(struct drm_bridge *bridge,
+> +				    struct drm_atomic_sro_state *state,
+> +				    struct drm_connector_state *conn_state)
+> +{
+> +	struct tidss_oldi *oldi =3D drm_bridge_to_tidss_oldi(bridge);
+> +	struct drm_connector *connector =3D conn_state->connector;
+> +	struct drm_crtc_state *crtc_state;
+> +	struct drm_encoder *encoder;
+> +	struct drm_crtc *crtc;
+> +
+> +	/* The transmitter is off, there is nothing to read out. */
+> +	if (!(tidss_oldi_read_config(oldi) & OLDI_ENABLE))
+> +		return 0;
+> +
+> +	encoder =3D bridge->encoder;
+> +	if (!encoder->funcs || !encoder->funcs->atomic_sro_get_current_crtc)
+> +		return -ENODEV;
+> +
+> +	crtc =3D encoder->funcs->atomic_sro_get_current_crtc(encoder);
+> +	if (!crtc)
+> +		return -ENODEV;
+> +
+> +	crtc_state =3D drm_atomic_sro_get_crtc_state(state, crtc);
+> +	if (!crtc_state)
+> +		return -ENODEV;
+> +
+> +	crtc_state->encoder_mask |=3D drm_encoder_mask(encoder);
+> +	crtc_state->connector_mask |=3D drm_connector_mask(connector);
+> +
+> +	/*
+> +	 * drm_atomic_set_crtc_for_connector() takes a connector
+> +	 * reference when setting the crtc pointer, which is later
+> +	 * released by __drm_atomic_helper_connector_destroy_state().
+> +	 * The readout bypasses that path, so take the reference
+> +	 * explicitly.
+> +	 */
+> +	drm_connector_get(connector);
+> +	conn_state->crtc =3D crtc;
+> +	conn_state->best_encoder =3D encoder;
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can this bind the connector to an inactive CRTC if firmware left
+OLDI_ENABLE set while the video port is disabled?
+
+Because tidss_encoder_get_current_crtc() returns the statically wired CRTC
+from possible_crtcs, skipping a check on crtc_state->active leaves
+crtc_state->enable false while crtc_state->connector_mask and
+conn_state->crtc are populated. Subsequent atomic commits on that CRTC will
+then fail with -EINVAL in drm_atomic_helper_check_modeset() on the
+enabled/connectors mismatch check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
+readout-v11-0-7f0b26824fa4@kernel.org?part=3D29
