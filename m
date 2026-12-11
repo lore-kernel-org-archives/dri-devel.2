@@ -2,45 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9A8606A33F
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDDE606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6VZbWJ4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9a6Qv0R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFA5B11316F;
-	Fri, 11 Dec 2026 02:23:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BFB5C11316F;
- Fri, 11 Dec 2026 02:23:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8FEA84049C;
- Fri, 11 Dec 2026 02:23:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56E5B1F0092B;
- Fri, 11 Dec 2026 02:23:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955831;
- bh=eo1tGe/AMcl+DXTraMIWaH+Y2MWP8uB3apL005KSdno=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=L6VZbWJ4texNOra6eaHRFNDrpWQS8pmXJm/8WF5GYh9ACDAscyXq1msgEOrHIjAV7
- 7Y8za/qThXItrzgAH2DTVdlzRlg/qtKVh/m3HIfyR61rBa044VerhmiI3T/YB8gGQz
- 6ObjZoIL9huswrdyDG7Ivv3WFTZI18Rly2ZpzhVsqnpzZYvCxjDScOw7bzokRDFZ3r
- KQ9yXC0Vxhs5J1rY5xa1+7Z3T8zejBxupr+k64vocmgNAhDWO2VM9mcSLVK1JErGru
- 0o+01B2i4arGSP/QNy0UGmlgwDBrhrZBlstqS/Ruc3o11CODnVMMVq+46oIQP5oc52
- QMRlJGelfwTuQ==
-Message-ID: <sashiko-outbox-262368@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 30/30] drm/xe: Make BO defrag tunables configurable
- via sysfs
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-31-matthew.brost@intel.com>
-References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-31-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C43CF113182;
+	Fri, 11 Dec 2026 02:24:16 +0000 (UTC)
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
+ [74.125.82.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C149113185
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 02:24:10 +0000 (UTC)
+Received: by mail-dy1-f178.google.com with SMTP id
+ 5a478bee46e88-38431138772so325559eec.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:24:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796955849; x=1797560649; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=k0cOuAFvJ0yu2HthHaIxt3TqjCY0A/4CrvtdIT5Vm+U=;
+ b=P9a6Qv0RsV4Odx07X43OvCKAiYlhMxnutUz3XK8DV8bUeuFIFZQxl80F4AfyJzo0PE
+ WT7zq+5Kj1E+jVdEK44hO+PfL3f13nErmcG29Bu2jFBPO4S58eaosjj9ihpB/90pXz5n
+ SgdxUqs3AnpaD2PnmR+eVT03qYeNZ1ShBv47cTM8aYKIOnQ+tMoVt05sXWbIdgG5G19p
+ iDOdHEO22f6LQ//yU1Cs73281lBIieW7JoLRtjMqn+GSDGVeJYi9WNbArtOQW/sRUxf9
+ LJQiFdP8r35/LptptfoQ84cbL6maCNvy4QatE91YLR0JE4EpcUI3VGhIByDWnTE60ykP
+ baLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796955849; x=1797560649;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=k0cOuAFvJ0yu2HthHaIxt3TqjCY0A/4CrvtdIT5Vm+U=;
+ b=do2KniGBohbMqWgHyl139LnQveRQv0uNp8mG46EwgbL5GjiGn6Ze//N1oPz5zlwr2I
+ R+eogskzA0srudjU9O+nir00k5FqmPEAr78DRU8SWOIhJbcGUdbpZP/RZdMliDz5Kq87
+ fcEd5UqwPIy+LRPLr6q8fru08O7l+UEjII/FS7RwT0OA0rHlT3e0jGvr6gl2YMEUeeUa
+ e81SxttpB7zL9LHdzASPria/WtQxCrShYcD0yJdJok9V0wYkNH9a5QKeU/29/FNnkL51
+ xQOnVzAHc4Rh4P9wS6gHLb1dTu3UONGQ3yJcXygm/CK94BU1A/XwDKVSQRcoW2Cavy7K
+ L9Dg==
+X-Gm-Message-State: AB4q+uEmwuc2KZTddweLd4qwH/avjOioNAQpyPD16Dm4Xha0EG6Z2fYj
+ NfyAsrgQBsx059rQZMfV7WhV09N2FJ+0QG90YIcTuVz7vGVs34sXHra/koKolNgC
+X-Gm-Gg: AZFdTZcRMCe8x6hjb6A3eg3viuSv7vQs8rhwziG1KEfYguRXYdB2diWuGYnlNSOdrsU
+ TcNZM+6om5twdgp5AGt09j6EJo3H4cb1FWQTiSo4QL3DpsobX7O9FLXF16jyQxr45fex3Q+qJEZ
+ xim82kgGt+jaFQBdtzWSn3aJJpxJsAom3R5eUxW6JHGvmKfU0IIP4DmAGJCGO9UalVorzOYIqEV
+ mAc3SZGDl/s+sfrc2ivgopi9rtQrPyM6dsK1WvIuw0nDp0qOT6toDk1WmnW4Z92ow8GtCJ/agmM
+ kVr7QjLBbHOPr4le/nY281NJasNW5BALaixOxJd9cLdLtPJY7EfaAMF+uJwwSImvSNgMN8+VHUh
+ ytJbCA3xygRTb88ji28IUcfhNn5gHx2KSFTZyil9j000NMQ0fYFXruAnH2ieF+tZ95m9aE4h8Em
+ 9oetnDh1SJRR1Fe1qQ9fLZp5y9oP9o0IVL/F9oP55RpshS/Tmf3Jtyh4hKCfXJHFKh6twMVbOAN
+ qR0uVPfk4ib52tFy01LpDXJPXRWd7NP6IoSaDY0e2r7iZ/n/tr/STzD1WSU4oCkXJC6rOUJRFVP
+ ULvZ3lDPJA2IlLVnorZj9aViLRCAqlHGNEdNLxIaW/ENSZfgY1dGtUlGPEjLgbdmJKzUrq/T+d8
+ MMHEpI5BpBqH/F/A+4YLmNMOAuE89FOPnX6Kl9xpQ2738ojrHYw==
+X-Received: by 2002:a05:7300:7c01:b0:385:5b47:8aad with SMTP id
+ 5a478bee46e88-389e361d641mr1035954eec.19.1796955849386; 
+ Thu, 10 Dec 2026 18:24:09 -0800 (PST)
+Received: from localhost ([2405:201:c01e:618d:9f9e:c307:1b71:25b])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389e77bd117sm763861eec.26.2026.12.10.18.24.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 18:24:08 -0800 (PST)
+From: Karthik Sarvan <karthiks1mail@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: louis.chauvet@bootlin.com, oaroraetimis@gmail.com, tzimmermann@suse.de,
+ melissa.srw@gmail.com, simona@ffwll.ch,
+ Karthik Sarvan <karthiks1mail@gmail.com>
+Subject: Re: [PATCH] drm/vkms: Add DRM_FORMAT_XBGR8888 support to writeback
+Date: Fri, 11 Dec 2026 07:53:52 +0530
+Message-ID: <20261211022352.41373-1-karthiks1mail@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261124054953.39432-1-karthiks1mail@gmail.com>
+References: <20261124054953.39432-1-karthiks1mail@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:23:50 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,72 +84,17 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: xe_bo_defrag_worker() ignores mode and suspend inside
-  per-BO loop
---
+Hi Louis,
 
-commit b44991598535899ca2206ee0ecdc803b7275c1eb
-Author: Matthew Brost <matthew.brost@intel.com>
+Just a gentle ping on this patch. Let me know if anything else is needed.
 
-drm/xe: Make BO defrag tunables configurable via sysfs
-
-This commit exposes runtime sysfs tunables for BO defragmentation mode,
-per-run size limit, and worker intervals, and reports those values in the
-bo_defrag debugfs file.
-
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 1d632e3e8f82c..396e764438c18 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-
-[ ... ]
-
-> @@ -2751,7 +2899,7 @@ static void xe_bo_defrag_worker(struct work_struct =
-*w)
->  	 * active work make progress; any remaining work is handled by a
->  	 * follow-up run scheduled below.
->  	 */
-> -	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
-> +	while (defrag_bytes < size_limit) {
->  		struct xe_bo *first, *bo;
->  		u64 consumed =3D 0;
->  		bool needs_more =3D false;
-> @@ -2762,7 +2910,8 @@ static void xe_bo_defrag_worker(struct work_struct =
-*w)
-> =20
->  			/* Progress, reset interval */
->  			if (defrag_bytes)
-> -				xe->mem.defrag.interval_ms =3D XE_BO_DEFRAG_INTERVAL_MS;
-> +				xe->mem.defrag.interval_ms =3D
-> +					xe->mem.defrag.interval_default_ms;
-> =20
->  			do {
->  				first =3D list_first_entry_or_null(&xe->mem.defrag.list,
-
-[Severity: Medium]
-Should xe_bo_defrag_worker() check mem.defrag.mode and mem.defrag.suspended
-on each iteration of the budget loop?
-
-Both xe_bo_defrag_set_mode() (leaving XE_BO_DEFRAG_MODE_ON) and
-xe_bo_defrag_suspend() block in cancel_delayed_work_sync().  Because the
-loop never checks those flags, the worker keeps dequeuing BOs up to
-size_limit (now up to 1 GiB) with __GFP_RETRY_MAYFAIL 2 MiB allocations.
-
-Breaking out under the existing xe->mem.defrag.lock critical section when
-mem.defrag.suspended is set or mem.defrag.mode !=3D XE_BO_DEFRAG_MODE_ON
-would let the worker exit after the current BO.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D30
+Thanks,
+Karthik Sarvan
