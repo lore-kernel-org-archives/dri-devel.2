@@ -2,44 +2,106 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1A5606A325
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230F7606A325
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULX0Xagt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cp2eOEgR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4ACC010E7FA;
-	Fri, 11 Dec 2026 02:30:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 092D410EDE5
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 02:30:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B3B0144530;
- Fri, 11 Dec 2026 02:30:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8743A1F00A10;
- Fri, 11 Dec 2026 02:30:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796956252;
- bh=tsUq5x2LQ5cJUqLW2FrRHV00kvx+wmmi9ovlcF1yrjE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ULX0XagtDUNjXW5hc4fwi0sPW1xseajTnsumOE6zfLtnHSD6UuKVa5qIuqZzhgwrQ
- hXcVM7ZZiSa5014xtiHGay385dRn6hwsA3X/IVgFO2iBmH9Ss2vU3hN1TdooMsCbdd
- FbF0fka27h7yEWi08e7uZgnUwdFtfS2gvRnPzLncHVXoZcKUM89uDuEa5p9dar0w4T
- MyHdyTCtvye+p8gztRIdmYDbK/Zj6aNYcE8BjLg08CI+lOBBoAOyvEzAPH7Jk8zlGW
- GuBWx2drmA/J1Xa0h8zi9DSTnNIB0JP2QwfBox4q6/0jPEA7Xi+P+RZhYIHxsXgfx9
- ueaCFoyW5kaxw==
-Message-ID: <sashiko-outbox-262381@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/mediatek: dp: Order bridge detach before remove
- with a device link
-To: "Hank Liou" <hank.liou@mediatek.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211-mtk-dp-hpd-irq-v2-1-5c5ea04bd70c@mediatek.com>
-References: <20261211-mtk-dp-hpd-irq-v2-1-5c5ea04bd70c@mediatek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F3B610E382;
+	Fri, 11 Dec 2026 02:34:14 +0000 (UTC)
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com
+ [74.125.224.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A590210E382
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 02:34:08 +0000 (UTC)
+Received: by mail-yx1-f41.google.com with SMTP id
+ 956f58d0204a3-68048ac7992so446233d50.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 18:34:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796956447; cv=none;
+ d=google.com; s=arc-20260327;
+ b=GGhny6zTLeQt1yroegm+7oQVRAXxdZVsEkQuYNXJoqBtJ2kiWSpAcI+/sZHdG6SIxs
+ f84C9K+04QN2IMC8E8XqCklsz5/GWsFeIPFT1WkfFgfEhbgGkwd70qExX4ajJn23l4M2
+ 9NnSTH0DpTtYtfBH8qUlLWedPJ2pPrue19qe0Wx8EnrYSE4sRNibm3m9dv2AcYYLfGQB
+ lrY6eEryEoNadfHtJe6Rb93pNBBFz/Jmr8UaHrElPSZolgPONctNx+1WvFfynXMw2igW
+ buNFcMnQmOH7CKOBbO1oWx2b+7UrzCRGKDwPDZSYwWShBfis1dHJ7EQmPtSmebrcFE0N
+ 2znw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=IedtR18zrB5VK4zDkngFCII50BUj5acC7GKKf2VYpNI=;
+ fh=ZB2NtwstYDYHv/J6uRQFdM3IlWXpBa6dZk9RSPs72mg=;
+ b=a9kYpQvEOW79EnANNWAiNiXn2m7sPjoYrscNuMfxK9G2VVrwzmGNObTERbBJ5YPxZ3
+ J/1ihmpFzF/VE4W4JwjcO1N3HvA73hw+4vefHNg22pOgWgqyN991/CpeypaohYQApd4k
+ v9enXHXSfgnFN2FCDwwJxONwknSvYOZKp4+U/rBDCmh5jrcvxhs9nIl3NslZxPfZycQx
+ USUO32rynkzvdrGE3cOrPDzmpWmJVc6Ap9KD2Wu+nfDAEito+Uxc0SwbwAZtglL9TsvA
+ heuqr8ZCbaYEeZDqU5UjJoWbZ04dJbBohbn8kzwxFwbUZ8JxOnvW/rUq7OkuJHCAtKo8
+ Bh7Q==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796956447; x=1797561247; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=IedtR18zrB5VK4zDkngFCII50BUj5acC7GKKf2VYpNI=;
+ b=cp2eOEgR+lfG3DJlvlQ0b3S0AXU3Hx/MF95lCHIEdoUlu0tNpkcCQbombM5RNWwyht
+ 59LkWZBsMoiNDHZWE3K9N2PzC9uoAaT85hsEByFYWnDcFGcYydNd0W0eBVT1inmr+3Al
+ 3ftyzK4TNq9+wj5rkeFQijW5iCt4QFuXt/H+nyU2WkcZ+buCZvw6MnZn8OoFLMRRg9uh
+ BeDbyjgRSQObceZEhGw90w5h4kWP26txh6m5p0bfXriabzErW1lre5sAjfLUMQ7WAXS9
+ XFL+NOHiQqEpZiRSCVyeCk+M/29aLc6BPgxjRMJpMxnUROXoAp/g+VROPlIjy+pEprR0
+ 30MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796956447; x=1797561247;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=IedtR18zrB5VK4zDkngFCII50BUj5acC7GKKf2VYpNI=;
+ b=LTbwhpcZkVrHbR0d75VuNhPBesI2cOmJqUMWGM3YQ8GJmfsDddKt9H2P+cjX7pJHyd
+ uq1q1/sfS0ah2pvuEZguYnldCAu754LdWSl45imASEmGz3MEhHEsNQjrRoeSzuAWpEn+
+ KlQm3ByoKTIJLgsF9Aph1BcxFfJDdl9xmEXtPSVgcoLsZGN2wP06XdhjWNMIaH4xpMFo
+ Jt7Rvh+ReE1P66jtEuDeZtWimtlBUVpib/hN1XMmVyqiRSDQaFbaYjEobx+Deurj7yQk
+ yhH8aFCdgNw8hC6F9N9U+NR0DGLvXI1RZ6zp3lByzaLCyD/BGerY9rKXS3gm0vHuvIs1
+ yV1w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH5F6GDnVOcGlorquC6AmLjWBjR96TFOe9Ao2xNGL4yocPLMguYcUerRwmmlV5E6gEolW+RuzxfZvk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9lJ9ezcYItw4eG2SAdzJcp4el+roq1eZ9MKi0PfuuqyiiSHq5Y
+ 9N4Nu544BxUKWMqGQKTTi8I+d/SZliV+D5pLnFDEUGWPmsXZELJlhu0m713V/vF7DZdCICWG8db
+ 8pD3lX5E9sauXuYF6NX+tvIBghhSJRX4=
+X-Gm-Gg: AZFdTZe6G567Jt9C3B5F6U7ev53tBdbudAO1v/kFQKGaOscGd/WaeqB8jDMwCEaDeBo
+ HO4iHXhI/q1PzPT7S05LtTjgAfeAEOrlW/1xN85OgSfDFTQGK3B9/dhwgBzunGoskNIYwn8qhXv
+ MoOu87dAk3SL5F6yffzs4hnGeZMvU5tQTLrUkxVo67I5bsYtdjkZ4Wz47jxe5AaG5OEwHFTnsph
+ YW3ZYlxJvc5tL69BXvxffj6kk06L/F+rdUl38FBGLF2Mw1yoor5qnubTUBgrrqkA13EkD/9uLe4
+ TAZ4s5MLTNZUf2bE9LMqUC+3H4ahhg7sxyHDasEepOcT6n3JUkWqSj08g5/sFkMBpkm5ItUS3J3
+ nowefnGm3Y0uwdRo76qzWHYG2wSUHrSjf4AqZ7A==
+X-Received: by 2002:a05:690e:1913:b0:67d:99fc:2e27 with SMTP id
+ 956f58d0204a3-6805009584dmr740767d50.40.1796956447437; Thu, 10 Dec 2026
+ 18:34:07 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:30:52 +0000
+References: <20261015-pvr-unmap-all-loop-v1-1-54c676d41269@gmail.com>
+ <4b40967e490164aae89911c15208a4b90fa77fca.camel@imgtec.com>
+In-Reply-To: <4b40967e490164aae89911c15208a4b90fa77fca.camel@imgtec.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Fri, 11 Dec 2026 11:33:56 +0900
+X-Gm-Features: Aa3M54ovDUbwwshFpxtIlEjgcCy0USierFr3HBe_hbYCfZ01Hx0WArIy1EQ7FIw
+Message-ID: <CAKbEznsyk=i3ge10i9dw-mtyszwqHEFBVCgd1hQPgFtrwTk9BQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/imagination: Don't retry a failed unmap in
+ pvr_vm_unmap_all()
+To: Alessio Belle <Alessio.Belle@imgtec.com>
+Cc: Luigi Santivetti <Luigi.Santivetti@imgtec.com>, 
+ "tzimmermann@suse.de" <tzimmermann@suse.de>, 
+ "imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>,
+ "simona@ffwll.ch" <simona@ffwll.ch>, 
+ "opensource@mtcoster.net" <opensource@mtcoster.net>, 
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "airlied@gmail.com" <airlied@gmail.com>, 
+ "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>, 
+ "mripard@kernel.org" <mripard@kernel.org>,
+ Brendan King <Brendan.King@imgtec.com>, 
+ Alexandru Dadu <alexandru.dadu@imgtec.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,145 +112,41 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/mediatek: dp: device link misses detach before remove on
-  dual-MMSYS SoCs
-- [Medium] drm/mediatek: dp: probe race leaves device link stuck in
-  DL_STATE_AVAILABLE
-- [Medium] drm/mediatek: dp: attach vs unbind race adds link during
-  DL_DEV_UNBINDING
-- [Medium] drm/mediatek: dp: stale managed device link on
-  mtk_dp_bridge_attach() error
---
+Hi,
 
-commit b5548e5f9b0edfd627ed073492c439613e83824b
-Author: Hank Liou <hank.liou@mediatek.com>
+On Thu, Dec 10, 2026 at 9:27=E2=80=AFPM Alessio Belle <Alessio.Belle@imgtec=
+.com> wrote:
+>
+> Could you manually free the VA as suggested by Sashiko (essentially what =
+the
+> second half of pvr_vm_gpuva_unmap() does) if this fails? Leaving the WARN=
+_ON is
+> good.
 
-drm/mediatek: dp: Order bridge detach before remove with a device link
+Sure, I'll do that.
 
-This commit adds a DL_FLAG_AUTOREMOVE_CONSUMER device link from the DRM
-device to the DisplayPort device in mtk_dp_bridge_attach() so that bridge
-detach runs before platform remove, and cancels debounce_timer in
-mtk_dp_bridge_detach() after disabling the HPD IRQ.
+> The missed unmapping still needs fixing (not just here) - that can be don=
+e
+> separately.
 
-> diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek=
-/mtk_dp.c
-> index 974c4fff6fd3b..7730d91869766 100644
-> --- a/drivers/gpu/drm/mediatek/mtk_dp.c
-> +++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-> @@ -2329,6 +2329,17 @@ static int mtk_dp_bridge_attach(struct drm_bridge =
-*bridge,
->  		return ret;
->  	}
-> =20
-> +	/*
-> +	 * The DRM device uses this bridge until drm_encoder_cleanup() calls
-> +	 * .detach. Make it a consumer so it is always unbound before us and
-> +	 * .detach runs before .remove.
-> +	 */
-> +	if (!device_link_add(bridge->dev->dev, mtk_dp->dev,
-> +			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
-> +		ret =3D -EINVAL;
-> +		goto err_aux_register;
-> +	}
-> +
->  	ret =3D mtk_dp_poweron(mtk_dp);
->  	if (ret)
->  		goto err_aux_register;
+Yes, I had left the missed unmapping as is, since fixing it requires
+restructuring the unmap path so that it cannot fail.
 
-[Severity: High]
-Does linking only bridge->dev->dev guarantee that mtk_dp_bridge_detach()
-runs before mtk_dp_remove() on MT8188 and MT8195?
+As you suggested, freeing only the software resources (the VA and its
+GEM reference) on failure looks good for now.
+I'll note the PTE cleanup in a TODO comment.
 
-Both SoCs configure two MMSYS devices (vdosys0 for edp_tx and vdosys1 for
-dp_tx), while bridge->dev->dev points only to whichever mediatek-drm
-device bound second as drm_master.  mtk_drm_kms_deinit() only calls
-component_unbind_all(drm->dev, drm) for that single master device.
-
-If vdosys0 is drm_master and dp_tx is unbound while a userspace client
-holds /dev/dri/card* open, mtk_drm_unbind() never unbinds dp_intf1 and
-drm_dev_put() does not drop drm->ref to zero.  mtk_dp_remove() then runs
-with the HPD IRQ still enabled, leaving the debounce_timer race unfixed.
-
-When userspace later closes the DRM fd, drm_mode_config_cleanup() runs
-mtk_dp_bridge_detach() against the already removed mtk_dp device, causing
-use-after-free accesses to regmap/MMIO, the freed IRQ, and phy_dev.
-
-[Severity: Medium]
-Can a concurrent mtk_dpi_probe() call mtk_dp_bridge_attach() while
-mtk_dp->dev is still in DL_DEV_PROBING and leave the device link stuck in
-DL_STATE_AVAILABLE?
-
-mtk_drm_probe() returns 0 after component_master_add_with_match(), so
-bridge->dev->dev is already DL_DEV_DRIVER_BOUND.  In mtk_dp_probe(),
-devm_drm_bridge_add() publishes the bridge before pm_runtime_get_sync()
-and before driver_bound() runs:
-
-CPU0 (mtk_dp_probe)               CPU1 (mtk_dpi_probe)
-devm_drm_bridge_add()
-pm_runtime_get_sync()
-                                  mtk_drm_bind()
-                                    ...
-                                      mtk_dp_bridge_attach()
-                                        device_link_add()
-                                          -> DL_STATE_DORMANT
-driver_bound(mtk_dp->dev)
-  -> DL_STATE_AVAILABLE           <-- stuck; consumer already bound
-
-Because bridge->dev->dev is already bound, the link never reaches
-DL_STATE_ACTIVE.  A later mtk_dp unbind then skips unbinding the consumer,
-runs mtk_dp_remove() without .detach, and hits a WARN_ON() in
-device_links_driver_cleanup().
-
-[Severity: Medium]
-What happens if mtk_dp_bridge_attach() races with an unbind of mtk_dp?
-
-mtk_dp_bridge_attach() runs under component_mutex without holding
-device_lock(mtk_dp->dev), while __device_release_driver() does not hold
-component_mutex:
-
-CPU0 (mtk_dp_bridge_attach)       CPU1 (__device_release_driver)
-                                  device_links_busy(mtk_dp->dev)
-                                    -> DL_DEV_UNBINDING
-device_link_add()
-  -> DL_STATE_SUPPLIER_UNBIND
-  returns non-NULL
-mtk_dp_poweron()                  mtk_dp_remove()  <-- concurrent teardown
-enable_irq()                      device_links_driver_cleanup()
-                                    WARN_ON(...)
-
-Because device_link_add() still returns non-NULL when the supplier is in
-DL_DEV_UNBINDING, mtk_dp_bridge_attach() powers on the PHY and enables the
-HPD IRQ concurrently with mtk_dp_remove() and devres teardown, causing
-use-after-free and triggering a WARN_ON() in device_links_driver_cleanup().
-
-[Severity: Medium]
-Does a failure in mtk_dp_poweron() or attaching mtk_dp->next_bridge leave
-a stale DL_STATE_ACTIVE device link behind?
-
-When mtk_drm_bind() runs from a sub-component's component_add(), both
-bridge->dev->dev and mtk_dp->dev are already DL_DEV_DRIVER_BOUND, so the
-link starts in DL_STATE_ACTIVE.  If mtk_dp_bridge_attach() fails, only
-the sub-component probe fails while bridge->dev->dev stays bound.
-
-__device_links_no_driver() never runs to drop the managed link, so a later
-unbind of mtk_dp spuriously unbinds mediatek-drm even though attachment
-failed.
-
-Moving device_link_add() after mtk_dp_poweron() and next_bridge attachment
-avoids this on attach errors, though a later mtk_drm_kms_init() failure
-has the same issue unless link lifetime is tied to component bind/unbind.
+Since this only adds to the error path and doesn't change the
+structure, I'll keep Alexandru's R-b.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-mtk-dp-hpd=
--irq-v2-1-5c5ea04bd70c@mediatek.com?part=3D1
+Thanks,
+Gyeyoung
