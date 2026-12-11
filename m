@@ -2,153 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92728606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 20:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A214F606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 20:20:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F79uVAEH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKRawe+K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F3CC810E9FF;
-	Fri, 11 Dec 2026 20:10:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3974610E9FF;
- Fri, 11 Dec 2026 20:09:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797019796; x=1828555796;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=Rg3Ku+vWtH5QG7UcW3RiD3NFILjbzlW/1ogzw+Q6sQc=;
- b=F79uVAEHSOchzvksXKrTZ9/LC93HZSix6y9NTWSsimIMDJrK9JDXAWZR
- C43I3590s5aT1ExCUWi2ck+Badd1mx63YZ4ni3XfPGHkLJMKXaSaFWfh9
- AejkVFWGExoTEnybZx8SpQlaRERlW+UnxDBH4YT73gegxLyY3hv7jL+8V
- 7EzBUw9rB6JfCfXm2agmnvg1/jFRmxSL4m52MN/keC9qLg72bs53LuEvg
- +JWvwx3LseFjt1fsUiDNn140ad5aWuKiTaruaAL35yDhvR800yZSO7KN2
- X1WCroj3DN3Ern4HjnXki8RgM2hmm7Mfwjg1eZNQWcHiMEBgZbajkYzjB A==;
-X-CSE-ConnectionGUID: DXUUnbNWSbKaSyBWp3zP1g==
-X-CSE-MsgGUID: Np8+iRXNR6qf3+t+wY+M0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5959801"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5959801"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 12:09:55 -0800
-X-CSE-ConnectionGUID: /Lz4s9mfSTiz9rfpQcz5EA==
-X-CSE-MsgGUID: tUiYXNo9QaipOQo54g4U6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15966628"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 12:09:55 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:09:54 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 12:09:54 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.69) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:09:53 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ag9BJVfqGaHv453FACUmMR4XA2Y1RjfmBiv/BXOUGPjwmx4oPmUPHNvQtb59d4H9GkRZEp9qCqKXe1TyuGBh1xrqRlVAMnQfv25Chl//GqRDMrCE72kyMRXHQXfgsxNws73F/NAY2D9JLrEvWCI0pb4iIGQ0aIs+urDjYYeXSew3US+z8/4/Cd8I7zwXF063vPIf6X95qltKxEmEyJiPg4C69Nwi8/3qDCS1nwWSCES6VcrBX2vZGo8Du7X56jxxaCn7ynmQxHsSYFxe3m326ECp7K7TJipQbznmgJe2szmukupT0hY4fX5bC6skkCAyL1KSQBNLli685wS5ZLACtA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BEJK9NLDyR330aqXhBh5V+IV2avVeXfWfTIH6kXp5cg=;
- b=OHIvQPIOREDREzI+Z0cNF8hmaBYhdAyaRNfYFz8URxUV6R4KLEnKy86cW6kJZetxhrlsM4cN092s3kHvrMAxG4rhJKGudv3jnodARPh1/AazDMYIoT2zKdLdEaRSnUFY0wggnLqelxCKspZ2nHzWRAbJlBZ6TQY2OTtMctCAPg/4d8meSgsHmk85FL9oMgHxsz9UT7H0EdyFlERuQ+jPTJqkPpo5mXwW7WEl6lPNfLD8nYJmx+uy90SfzicJRy35DYKVGWtQPtifOrilHRRiKvJAc9taILpBOxFRPd6m2pITV3xEentZvhZ/b3FhlDu02TDyWs0B/h+1LI6A98yfSw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by FT1PR11MB683923.namprd11.prod.outlook.com (2603:10b6:170:24::14)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 20:09:49 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 20:09:49 +0000
-Date: Fri, 11 Dec 2026 12:09:47 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
-CC: <dri-devel@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>, Tejas Upadhyay
- <tejas.upadhyay@intel.com>
-Subject: Re: [PATCH v4 3/3] drm/xe/bo: Put the parent BO and VM last in
- xe_ttm_bo_destroy()
-Message-ID: <axxYi2At/t1mZziC@gsse-cloud1.jf.intel.com>
-References: <cover.1797012992.git.sanjay.kumar.yadav@intel.com>
- <4fdbce1aca4e0fcc31f99255366e5ed9705e7254.1797012992.git.sanjay.kumar.yadav@intel.com>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4fdbce1aca4e0fcc31f99255366e5ed9705e7254.1797012992.git.sanjay.kumar.yadav@intel.com>
-X-ClientProxiedBy: MW4P220CA0012.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:303:115::17) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19D1510EA0E;
+	Fri, 11 Dec 2026 20:20:35 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DDCEC10EA0E
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 20:20:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 97A0844905
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 20:20:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66EA41F01562;
+ Fri, 11 Dec 2026 20:20:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797020428;
+ bh=AvCreG1eE2+wT0CG1HlNiIXOpzF+foItdJX+MXNrP4g=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=UKRawe+K/YQLr6TWXnSjISsGAqZI1513Tf3yE8B2OsFUONzZaNF42Yv577USJxszB
+ so06oPhEpZM2J62a6GwqWMIurSx5wnHsdmPE8fKPf8L4iikhsFnjo2fFeq6f0MTxTl
+ JSt6MODQqzwSbfkvyETr+Cp7e+dwODVBSSlU/axO0ybyY4LJozI/2LroghmzSuu1Dp
+ /0vvMIod1tELaYPiPDe8ifoUT0CBWTkivvrWpU2oezHyGEcEsViI4rvqtGXSY+MJzt
+ XZGj/FE2P7Amn8TAMqabvuc7tPoOvkY3wm0WTnUCY+GJeQnowgLMYbF4mcZx3N8hGT
+ m47zJYCsOZnzQ==
+Message-ID: <sashiko-outbox-264515@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 21/30] drm/tidss: crtc: Implement hardware state
+ readout
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261211-drm-state-readout-v11-21-7f0b26824fa4@kernel.org>
+References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
+ <20261211-drm-state-readout-v11-21-7f0b26824fa4@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|FT1PR11MB683923:EE_
-X-MS-Office365-Filtering-Correlation-Id: be8a3a33-3a40-40d0-87da-08df57c2b5a7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|22082099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|10067099003|261026121527099003|56012099006|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: ui5l1iWaByNHpT8zwCAH3U58gaV/vjF6FDTlqloXuNVIVuhQoKtLWF8+mudpkiRAb2iqaW6bCRc9ccSWwOCXDkayYS/vI9Tk5C6LI9j/zeIJbaGo1Jb0OZNhLlTfOU4KWvLnmqxw+b/X72zh69cwAzUvsVVQyepizzdIbIPFP3MqIMPdqVNIsioyepRvGR4Nb+8DsOLhKglefPIdle6GQUZketUSiOlGZnyxyqJzBxAg7Ue85G+tPrexYZWelzqCO3xEjN7NiLtQgIQqp+KeHmwNe7KAHPU2rTygwafBD7SovSut5RxfGDs3oQ+HUsxUICB0dSbiak5Vp2oeKfwihASTKmCohpBvCnzMM+Yh2v1Z/U2yuGyfjaPV8hRt5rJ4fF8b+RNi0xmtaOO5xBCnxoyJpeQYwQ33JeCIfsHXINcEKU9odjR4e3cbVaZcpH0us3HxBca1QHn3iw/m5REvZyzuj5uVMIOIQrdiAutZYEMo5ioJqEdH5ARfrNjxDOGvhZllL2Gd9jWvYLpiUMXBOnCDM1s4SRYc5P1CW7bbeT8ViTM0X1bGezBKgk2WVmdMdeXYcU7aGLuwyhaytq0B9ZMJUmNDZL41WSV8eYbkHKoz8CXmwjnxTWXbUvCk1t4sOlVh5pJ+vY2HTKceH67jNtuOYx6eUsgANwuf9aL+0yo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003)(261026121527099003)(56012099006)(18002099003)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?3RzU6CtpOhLWUSCPONqy3Gt4fdzvTkD+P2fGHwcjA02aQPoJYXym/cY3Ov?=
- =?iso-8859-1?Q?QzEhj/boMv4sHeTXkUnXHD0bXo30IJiBHtUqRAsQI3YcD6sFgmxP/WVrLl?=
- =?iso-8859-1?Q?lk1+rJEskawgpgPYutpH5OVV8YH44RYo3ZgX/BM83YQz7sv2tHSZA7b0T1?=
- =?iso-8859-1?Q?ftXTJVQmsqZTml7T2emgaHwvZ6RC4/YB1Iu5/ZQg+/JvFLxl6QFhcvYqnG?=
- =?iso-8859-1?Q?4PYzH/CRY9LgEzeYuXHXbOCJL95vHWpIppusJ2pZdi+jzIhmRoEHL2Kcii?=
- =?iso-8859-1?Q?fcuV9GsXfipqtWTMo+CeOvtziQfPxkTjegrmTgGwueoiH9kA+ocUb1VDsd?=
- =?iso-8859-1?Q?jNC10WlAQsKhtcgfQWPvJvtv/mzkjGndV3jdhRi9wpT421GZ2rhoO887/G?=
- =?iso-8859-1?Q?5QcuwiPvY+wv1BwaP4yod09jWqv1iFJnr3VQgqjf4j9JuDTjjq1OXVBYgN?=
- =?iso-8859-1?Q?JbVOv6XPpQpeBhYVx12QoL/jW+KG0PMQY5N94u/d/cS7NF9vfZXzKWbDht?=
- =?iso-8859-1?Q?xj86sXPFz/JmnWOLVF6bI0OqwO/1g09rbYOxAp6upKb53YnxkbsfepVR4E?=
- =?iso-8859-1?Q?fJBOyNzejFJ8YC9GA1wNkPSHJP6sfznbjr4EL1dcf0HvDMhHOhc6/k4MOv?=
- =?iso-8859-1?Q?/J18HgiaFplo3lrnhY9OUrypeZNjzdKSA/zc4LhAaFSqqrgOtqcVo5r+K7?=
- =?iso-8859-1?Q?eh632gDA3b4em1Bt5C2/x01x/25qMv8uMkGFzZdU/akLT0XxJOjjaN4C4U?=
- =?iso-8859-1?Q?q7WNsYiQewC7kchqVp1bwMSzknnArBZTorHtCzVajcmTbEQRcQdXV2+Z3d?=
- =?iso-8859-1?Q?GVtUbdvP/08iyXWEX3wwNLBDDS8g6LFECqFRSqeVfyTReIuCQ/tJ1ZT9hH?=
- =?iso-8859-1?Q?DxswXHAXP0wcneij+v7Fimegui+4iiZ2KEmdpuCPCMN7g1I1eB+eiviZQL?=
- =?iso-8859-1?Q?Aj54VYdHi2HKwYO9yB5aFaN+7wIrZ5HVwhQCvRi4Egu3wYEsrFnxmGeVUk?=
- =?iso-8859-1?Q?QksG5bCYTkE5K1YOr4vzdFB2/cSgoUfvkRQbXInYswIjCNoAhtkF6p8ds3?=
- =?iso-8859-1?Q?ZyvmUeSgWirFg6BcZ6BduMkSab902hxwIVN/Dr0O6zYhS9+AYNHIkaslH0?=
- =?iso-8859-1?Q?n4AKyAtTMgl07Z2JsXeRFH7RletgLCJbSoYs0iEwpNtdpPNAHnVmsl8vUA?=
- =?iso-8859-1?Q?Lj6NhMz8rTgGgv9o0SKRvf0MHeuep0pVuUS+cSCXgtgEevmfp1aiyTob+/?=
- =?iso-8859-1?Q?nhBT6dJm+FtSSXC1BjjMwCfygl2DL1UjS+u0t0YfmwucDzoox+F+ssRwqa?=
- =?iso-8859-1?Q?swUKYsI9F8PaRJ/N01ZrQ2Baj5VvPBm30w2XoK9jtf7oS6uEbgEpGaZfTG?=
- =?iso-8859-1?Q?Qfrd6WfKhOvy0qHsjDIDP+ohjz6UepxTvGaf6VLOWWFQd59zi4rhnoIZYR?=
- =?iso-8859-1?Q?EOl8wYlLz4ZHgGwLDdwtI4wAVdpg6g2YbvOSVdjxlktlTtxDnt4E/UV7tT?=
- =?iso-8859-1?Q?mROzXnu8BZRScOiEkIlEq/+n+t5T0nzjfUcp3MYik8K75KIUN/nePV6op6?=
- =?iso-8859-1?Q?cVIdAAGF3hsPrqlGe334Tlg7GCJHWsxZFetO3W/3rOI5hiFOqAK8jhIPsz?=
- =?iso-8859-1?Q?xZZtyHGgIGxSO9NVxK7cyNbq00vTAXcLYmD+n5XE6VSERMdOhZZ20Bu6g3?=
- =?iso-8859-1?Q?j679NkL4bv15k+MBa092a0rrH4EpGheacjsyGFnFX3N1QVrTX8+zT+Iyky?=
- =?iso-8859-1?Q?FWBwYvG//gKnNensgIxXf038D7Q8wy8EiAdrNhvCW454xtH9L/VrHnh7Ms?=
- =?iso-8859-1?Q?+RpCMbHJVrwSHU4E/E77/K4GYjHVVAg=3D?=
-X-Exchange-RoutingPolicyChecked: SYRyYC4pNfgKFoy3reHDZwNKBwKlaKlcW7igMbF0rLzNWodYMbP/ujr5T3hDItBzRwC2MSa2sbeKHmAGlhhtgH5M2JjWCbNjIcf4/xxhVnTTSSQI87Tj3wcbTV62OmasGU1Dt3XIYIUl4wdHCzDoXQ/okkRpjdHS9ZgFspsOkCdwt+5CgWe4N+INqIOFF9alLf27OJ1Ipteju/CEscMKzyihcxQKu108dz5sjyZazwh603uSKrOgiW2I0ni6ZPcHwCL9OA4KI7V6iJlVhR7883da6z6s5Nsshde/uvDtJf6BwrdusbECda7EuKYTKVjXY6AmfNvNaiT/zehi0go7yw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: be8a3a33-3a40-40d0-87da-08df57c2b5a7
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:09:49.4154 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pnaQqHiS26VFwurFU1fC1QNBAeIEux2cDnD2JKMAP9CK11KIhEkF/jp9wyJQ1N5OfgFTtYCsHM60658e5qHM0A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB683923
-X-OriginatorOrg: intel.com
+Date: Fri, 11 Dec 2026 20:20:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -159,82 +51,267 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 01:11:23AM +0530, Sanjay Yadav wrote:
-> xe_ttm_bo_destroy() puts the VM and the parent BO before it is done with
-> the device. Since drm_gpuvm holds a device reference, either put can
-> lead to the last device put, possibly from another context such as the
-> deferred VM free, while xe_ttm_bo_destroy() still uses the device for
-> the vram_userfault lock.
-> 
-> Do both puts last.
-> 
-> v4:
-> - Split out from the VM put fix.
-> 
-> Fixes: c2d72717e0a9 ("drm/gpuvm: take refcount on DRM device")
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] drm/tidss: GAMMAENABLE latched with uninitialized LUT after
+  CRTC takeover
+- [Medium] drm/tidss: unchecked tidss_runtime_get() in
+  tidss_crtc_readout_state()
+- [Medium] drm/tidss: exact bus_flags check in
+  tidss_crtc_compare_state()
+- [Medium] drm/tidss: missing CTM and gamma_lut readout in
+  tidss_crtc_readout_state()
+- [Medium] drm/tidss: leak of PM and vp_clk refs on tidss_probe()
+  failure
+- [Medium] drm/tidss: runtime PM autosuspend window between CRTC readout
+  and install
+- [Medium] drm/tidss: tidss_crtc_install_state() leaves VP enabled on
+  clock error
+- [Low] drm/tidss: tidss_crtc_compare_state() compares bus state with
+  inactive CRTC
+--
 
-Cc: stable@vger.kernel.org
+commit fe8c32bfbd7c5d9057599578b9799b74368f288a
+Author: Maxime Ripard <mripard@kernel.org>
 
-Same on last patch, but we can add those when merging.
+drm/tidss: crtc: Implement hardware state readout
 
-> Cc: Matthew Brost <matthew.brost@intel.com>
+This commit implements the hardware state readout, installation, and
+comparison hooks for tidss CRTCs so firmware-enabled video ports can be
+taken over without a modeset.
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+> diff --git a/drivers/gpu/drm/tidss/tidss_crtc.c b/drivers/gpu/drm/tidss/t=
+idss_crtc.c
+> index d2664bda53a99..c72194e93bde1 100644
+> --- a/drivers/gpu/drm/tidss/tidss_crtc.c
+> +++ b/drivers/gpu/drm/tidss/tidss_crtc.c
 
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-> Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
-> Signed-off-by: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
-> ---
->  drivers/gpu/drm/xe/xe_bo.c | 13 +++++++++----
->  1 file changed, 9 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index c89b39b503fe..c098407286b9 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -2097,6 +2097,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
->  {
->  	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
->  	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
-> +	struct xe_bo *parent = bo->parent_obj;
-> +	struct xe_vm *vm = NULL;
->  	struct xe_tile *tile;
->  	u8 id;
->  
-> @@ -2118,10 +2120,7 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
->  #endif
->  
->  	if (bo->vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
-> -		xe_vm_put(bo->vm);
-> -
-> -	if (bo->parent_obj)
-> -		xe_bo_put(bo->parent_obj);
-> +		vm = bo->vm;
->  
->  	mutex_lock(&xe->mem_access.vram_userfault.lock);
->  	if (!list_empty(&bo->vram_userfault_link))
-> @@ -2129,6 +2128,12 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
->  	mutex_unlock(&xe->mem_access.vram_userfault.lock);
->  
->  	kfree(bo);
-> +
-> +	/* Either put may lead to the last device put, so don't use @xe after */
-> +	if (parent)
-> +		xe_bo_put(parent);
-> +	if (vm)
-> +		xe_vm_put(vm);
+[ ... ]
+
+> @@ -372,6 +376,131 @@ static struct drm_crtc_state *tidss_crtc_create_sta=
+te(struct drm_crtc *crtc)
+>  	return &tstate->base;
 >  }
->  
->  static void xe_gem_object_free(struct drm_gem_object *obj)
-> -- 
-> 2.43.0
-> 
+> =20
+> +static int tidss_crtc_readout_state(struct drm_crtc *crtc,
+> +				    struct drm_atomic_sro_state *state,
+> +				    struct drm_crtc_state *crtc_state)
+> +{
+> +	struct drm_device *ddev =3D crtc->dev;
+> +	struct tidss_device *tidss =3D to_tidss(ddev);
+> +	struct dispc_device *dispc =3D tidss->dispc;
+> +	struct tidss_crtc_state *tstate =3D to_tidss_crtc_state(crtc_state);
+> +	struct tidss_crtc *tcrtc =3D
+> +		to_tidss_crtc(crtc);
+> +	struct drm_display_mode mode =3D {};
+> +	int ret;
+> +
+> +	tidss_runtime_get(tidss);
+> +
+> +	if (!dispc_vp_is_enabled(dispc, tcrtc->hw_videoport))
+> +		goto out;
+
+[Severity: Medium]
+Should the return value of tidss_runtime_get() be checked here?
+
+tidss_runtime_get() wraps pm_runtime_resume_and_get(), which drops the
+usage reference on failure.  Continuing on a negative return reads DISPC
+registers while the DSS power domain and fclk are off, and the
+unconditional tidss_runtime_put() on exit underflows the runtime PM usage
+count.
+
+[ ... ]
+
+> +	tstate->bus_flags =3D dispc_vp_get_bus_flags(dispc, tcrtc->hw_videoport=
+);
+> +	ret =3D dispc_vp_get_bus_format(dispc, tcrtc->hw_videoport,
+> +				      &tstate->bus_format);
+> +	if (ret)
+> +		goto err_runtime_put;
+
+[Severity: Medium]
+Does tidss_crtc_readout_state() need to read out or reject active CTM and
+gamma_lut state?
+
+tidss_crtc_create() enables CTM and gamma_lut on all tidss CRTCs, and
+tidss_crtc_compare_state() calls drm_atomic_helper_crtc_compare_state(),
+which checks both blobs.  Leaving them NULL here causes post-commit state
+verification to fail whenever userspace sets CTM or gamma_lut on a
+blocking commit.  If firmware left color management enabled at boot, a
+subsequent non-modeset commit also skips dispc_vp_set_color_mgmt(),
+leaving the firmware transform active in hardware while KMS reports none.
+
+[ ... ]
+
+> +out:
+> +	tidss_runtime_put(tidss);
+> +	return 0;
+
+[Severity: Medium]
+Can runtime PM autosuspend power down DSS between tidss_crtc_readout_state()
+and tidss_crtc_install_state()?
+
+tidss_probe() enables runtime PM autosuspend (1000 ms) before calling
+drm_mode_config_create_initial_state() with no outer runtime PM reference
+held.  If plane, connector, or bridge readout (for example slow or timing
+out I2C transfers) exceeds the delay, DSS can suspend before install runs:
+
+tidss_probe()                       kworker (autosuspend)
+tidss_crtc_readout_state()
+  tidss_runtime_get() (usage 0->1)
+  ...
+  tidss_runtime_put() (usage 1->0)
+/* plane/connector/bridge readout */
+                                    dispc_runtime_suspend()
+                                      /* disables fclk/DSS */ <-- resets VP
+tidss_crtc_install_state()
+  tidss_runtime_get()
+  /* installs active on dead VP */
+
+Holding a runtime PM reference across drm_mode_config_create_initial_state()
+would close this window.
+
+[ ... ]
+
+> +static void tidss_crtc_install_state(struct drm_crtc *crtc,
+> +				     struct drm_crtc_state *crtc_state)
+> +{
+> +	struct tidss_crtc *tcrtc =3D to_tidss_crtc(crtc);
+> +	struct drm_device *ddev =3D crtc->dev;
+> +	struct tidss_device *tidss =3D to_tidss(ddev);
+> +	int ret;
+> +
+> +	/*
+> +	 * The video port wasn't enabled in hardware: nothing to take
+> +	 * over for it, and enabling the clock and the vblank reporting
+> +	 * would leak their reference for a CRTC that no disable will
+> +	 * ever release.
+> +	 */
+> +	if (!crtc_state->active)
+> +		return;
+> +
+> +	ret =3D tidss_runtime_get(tidss);
+> +	if (ret < 0)
+> +		goto err_inactive;
+> +
+> +	ret =3D dispc_vp_enable_clk(tidss->dispc, tcrtc->hw_videoport);
+> +	if (ret !=3D 0) {
+> +		tidss_runtime_put(tidss);
+> +		goto err_inactive;
+> +	}
+
+[Severity: Medium]
+Can these runtime PM and vp_clk references leak if tidss_probe() fails
+after drm_mode_config_create_initial_state()?
+
+If drm_dev_register() or aperture_remove_all_conflicting_devices() fails,
+tidss_probe() unwinds through err_drm_dev_unreg / err_irq_uninstall
+without calling drm_atomic_helper_shutdown().  That skips
+tidss_crtc_atomic_disable(), leaking the runtime PM usage count and
+vp_clk enable/prepare count (devm_clk_get() only calls clk_put()) and
+leaving vblank enabled and the video port running.
+
+> +	/*
+> +	 * dispc_vp_unprepare() only clears DPIENABLE for video ports
+> +	 * that dispc_vp_setup() flagged as DPI outputs, which hasn't
+> +	 * run for a video port enabled before the driver probed.
+> +	 */
+> +	dispc_vp_set_dpi_output(tidss->dispc, tcrtc->hw_videoport,
+> +				tcrtc->dpi_output);
+> +
+> +	/* Turn vertical blanking interrupt reporting on. */
+> +	drm_crtc_vblank_on(crtc);
+> +
+> +	return;
+
+[Severity: High]
+Will the first non-modeset pageflip latch DISPC_VP_CONFIG.GAMMAENABLE
+against an uninitialized gamma LUT?
+
+tidss_runtime_get() during readout runs dispc_runtime_resume() ->
+dispc_vp_init(), which unconditionally sets shadow GAMMAENABLE =3D 1 for
+all video ports.  Since fastboot skips tidss_crtc_atomic_enable() and
+tidss_crtc_install_state() does not program the default identity LUT, the
+first pageflip hits tidss_crtc_atomic_flush() -> dispc_vp_set_color_mgmt()
+with color_mgmt_changed and newmodeset both false, returns early without
+calling dispc_vp_set_gamma(), and latches GAMMAENABLE via dispc_vp_go(),
+blacking out or corrupting the display.
+
+> +err_inactive:
+> +	/*
+> +	 * This hook can't fail. Without the references taken above, a
+> +	 * later tidss_crtc_atomic_disable() would release references
+> +	 * it doesn't hold, so install the CRTC as inactive instead:
+> +	 * the next modeset will fully program the video port.
+> +	 */
+> +	drm_warn(ddev, "[CRTC:%d:%s] Couldn't take over the video port: %d\n",
+> +		 crtc->base.id, crtc->name, ret);
+> +	crtc_state->active =3D false;
+> +}
+
+[Severity: Medium]
+When dispc_vp_enable_clk() fails, doesn't this leave the video port
+enabled in hardware while KMS treats the CRTC as inactive?
+
+Because crtc->state->active is false, crtc_needs_disable() skips
+tidss_crtc_atomic_disable() on later commits.  A subsequent modeset then
+reprograms live timing, polarity, and OLDI registers in
+tidss_crtc_atomic_enable() while DISPC_VP_CONTROL.ENABLE is still 1, and
+disable or shutdown commits leave the video port and planes active.
+Since tidss_runtime_get() is already held on the clock error path,
+disabling the overlay layers and video port before tidss_runtime_put()
+would keep hardware and KMS state in sync.
+
+> +static bool tidss_crtc_compare_state(struct drm_crtc *crtc,
+> +				     struct drm_printer *p,
+> +				     struct drm_crtc_state *expected,
+> +				     struct drm_crtc_state *actual)
+> +{
+> +	struct tidss_crtc_state *t_expected =3D to_tidss_crtc_state(expected);
+> +	struct tidss_crtc_state *t_actual =3D to_tidss_crtc_state(actual);
+> +	bool ret =3D drm_atomic_helper_crtc_compare_state(crtc, p, expected, ac=
+tual);
+> +
+> +	/*
+> +	 * Both inactive: the bus configuration wasn't read out from the
+> +	 * disabled pipeline, and the committed one is stale anyway.
+> +	 */
+> +	if (!expected->active && !actual->active)
+> +		return ret;
+
+[Severity: Low]
+Should this guard be (!expected->active || !actual->active) instead?
+
+When only one state is inactive, drm_atomic_helper_crtc_compare_state()
+has already returned false, and falling through compares bus_format and
+bus_flags against zeroed readout or stale committed values, logging
+spurious mismatch errors.
+
+> +	STATE_CHECK_U32_X(ret, p, crtc->name, t_expected, t_actual, bus_format);
+> +	STATE_CHECK_U32_X(ret, p, crtc->name, t_expected, t_actual, bus_flags);
+
+[Severity: Medium]
+Can this raw u32 comparison of bus_flags produce false-positive mismatches
+on bridges or panels that omit optional polarity flags?
+
+dispc_vp_get_bus_flags() always populates all three polarity pairs
+(PIXDATA_DRIVE_*, DE_*, SYNC_DRIVE_*), while tidss_bridge_atomic_check()
+copies the downstream bridge or display_info flags verbatim without
+filling defaults, masking unsupported bits, or reflecting that
+dispc_vp_prepare() forces DE_HIGH on AM65x OLDI.  Bridges such as
+ti-tfp410 omit DRM_BUS_FLAG_SYNC_DRIVE_* (and tidss_oldi leaves DE unset
+when the panel omits it), so every blocking atomic commit will report a
+bus_flags mismatch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
+readout-v11-0-7f0b26824fa4@kernel.org?part=3D21
