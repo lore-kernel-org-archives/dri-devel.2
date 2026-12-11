@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F00606A329
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5D3606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxIlWGdQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHirwK9G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 266C3112C0E;
-	Fri, 11 Dec 2026 07:15:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 755811124BA;
+	Fri, 11 Dec 2026 07:16:58 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8650C112C0E
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:15:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 086D210E08F;
+ Fri, 11 Dec 2026 07:16:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 92DC961D06;
- Fri, 11 Dec 2026 07:15:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F6C1F0093B;
- Fri, 11 Dec 2026 07:15:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 92D9560D2F;
+ Fri, 11 Dec 2026 07:16:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C88E1F0092B;
+ Fri, 11 Dec 2026 07:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796973305;
- bh=Iapawn0nC3kB5S34ye3jFTi3Gy4g/XkUdcRgXznZAxM=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=RxIlWGdQJrGdl91fj3as+71Td54YCwID2Fqd7/f9WvSjGLzM43EVcaGKxX3uZ+ulm
- Cd9TapHqcx/xm7uE/3CvCLZ9uumQIIyqM0qyvV9nwOdAZ8kT5K2R4Ub4T7y/MNPkxO
- 2RnSrT/cDSpNrL1jGbD7XylKW+1F88hgxepSrIFUj5wXjqJen8b3n7x/agXoexyxNV
- T/oMMiPVYAMbYMJAOMO9U9ROyKLQtwXWARREFQg2h0wqnxdd6udeCRrMPYTh9/mYyE
- QxpJSO16jwHwstdztLC+MMUlnlh0JcJ4l03Gu+0PKUUk1Wj0NxpTY0cqiRYuYg31w1
- VDvkgxpb4FBJg==
-Message-ID: <sashiko-outbox-262749@kernel.org>
+ s=k20260515; t=1796973410;
+ bh=7nZU3HEGNatMWqZxgpq2Ep7ZCKjTYVQZpLjeXVy/5Tw=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=CHirwK9GUZvJsZFDVKCkAAl5jHtDKrEsOg9KhdOumH9KgaiN5p2W7Rr3ScKExjblT
+ FjJG0tIFrBPsgLO0fOF6fDpbSgwK1wew116IYPotU9EfFn380IXgi/EHUz/v8fg++o
+ RHM2M0J+4/rhY1mjtlILcCwVkBwvXKsqWjBfCKkqH2Gnf24ffcdSCgqF5tiSMyN8im
+ K5KeQJBqfXmYn8WTLKiZ7hewHsxAqNU4HqCeqcIEXK7MErIZWNMY6mD/yTFkhVSiw2
+ vKuEOMsaJFA91iT8Bn4PPT7IJmGQQtUJOJxEbCwd2XBxoiINSPCFGDx7FQyYaIP5Zq
+ 8P5yn/mqMfajA==
+Message-ID: <sashiko-outbox-262751@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] drm/msm/dpu: don't reassign resources on color
- management changes
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211065643.14520-2-beat@softbase.tech>
-References: <20261211065643.14520-1-beat@softbase.tech>
- <20261211065643.14520-2-beat@softbase.tech>
+Subject: Re: [PATCH v8 10/29] drm/xe: Add debugfs stats for DMA-mapped pages
+ per order
+To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261211065042.961733-11-matthew.brost@intel.com>
+References: <20261211065042.961733-1-matthew.brost@intel.com>
+ <20261211065042.961733-11-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:15:04 +0000
+Date: Fri, 11 Dec 2026 07:16:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,63 +55,75 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/msm/dpu: dpu_crtc_check_mode_changed() ignores
-  already-reserved DSPPs
+- [Low] drm/xe: unannotated data race in
+  xe_device_dma_mapped_pages_sum()
 --
 
-commit d58ffe3ba6de5a537319d975f685e867fa5ad3f1
-Author: Beat M. Liechti <beat@softbase.tech>
+commit a6bbca2c53919c07e58b2377b9c8f61439e1b82a
+Author: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-drm/msm/dpu: don't reassign resources on color management changes
+drm/xe: Add debugfs stats for DMA-mapped pages per order
 
-This commit stops reassigning CRTC hardware resources on
-color_mgmt_changed in dpu_crtc_atomic_check(), and instead marks
-mode_changed in dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT is
-enabled on a CRTC that had neither.
+This commit adds per-CPU per-page-order DMA mapping counters for TTM BOs and
+SVM/userptr ranges, gated on CONFIG_DEBUG_FS and exposed via
+<debugfs>/dri/<N>/dma_mapped_pages.  On device teardown, it asserts that all
+counters have returned to zero.
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/m=
-sm/disp/dpu1/dpu_crtc.c
-> index 77a2d1f6700d0..8489cafdd7d89 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> @@ -1516,6 +1516,12 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_st=
-ate *old_crtc_state,
->  	    (!clone_mode_requested && clone_mode_enabled))
->  		new_crtc_state->mode_changed =3D true;
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index d1a6ed2d1500c..5bdb5c60374d7 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+
+[ ... ]
+
+> @@ -382,6 +384,80 @@ bool xe_device_is_admin_only(const struct xe_device =
+*xe)
+>  /* Number of allocated struct xe_device */
+>  static atomic_t xe_device_count;
 > =20
-> +	/* CTM and GAMMA_LUT need DSPPs, which are only reserved on modeset */
-> +	if (new_crtc_state->enable &&
-> +	    !old_crtc_state->ctm && !old_crtc_state->gamma_lut &&
-> +	    (new_crtc_state->ctm || new_crtc_state->gamma_lut))
-> +		new_crtc_state->mode_changed =3D true;
+> +#if IS_ENABLED(CONFIG_DEBUG_FS)
+> +/**
+> + * xe_device_dma_mapped_pages_sum() - Sum a per-CPU DMA-mapped pages cou=
+nter
+> + * @counters: The per-CPU counter array, &xe_device.mem.dma_mapped_pages=
+ or
+> + * &xe_device.mem.dma_mapped_pages_svm
+> + * @order: The page order to sum
+> + *
+> + * Not synchronized against concurrent updates, so the result is a snaps=
+hot.
+> + *
+> + * Return: The number of DMA-mapped pages of @order over all CPUs.
+> + */
+> +long xe_device_dma_mapped_pages_sum(long __percpu *counters, unsigned in=
+t order)
+> +{
+> +	long sum =3D 0;
+> +	int cpu;
 > +
->  	return 0;
->  }
+> +	for_each_possible_cpu(cpu)
+> +		sum +=3D per_cpu_ptr(counters, cpu)[order];
+> +
+> +	return sum;
+> +}
 
-[Severity: Medium]
-Should this check whether the CRTC already has DSPPs assigned, rather than
-testing old_crtc_state->ctm and old_crtc_state->gamma_lut?
+[Severity: Low]
+Should the plain load from per_cpu_ptr(counters, cpu)[order] be wrapped in
+data_race(READ_ONCE(...))?
 
-When userspace clears both CTM and GAMMA_LUT (e.g. toggling Night Light
-off), dpu_crtc_atomic_check() skips dpu_crtc_assign_resources(), so the
-CRTC keeps its reserved DSPPs.  Re-enabling either before another modeset
-then sets mode_changed =3D true even though DSPPs are already assigned.
-
-Non-modeset atomic commits then fail with -EINVAL in drm_atomic_check_only(=
-),
-and commits with allow_modeset trigger an unnecessary full modeset.
-
-Checking DSPP ownership in old_cstate->mixers would avoid this, provided
-dpu_crtc_assign_resources() also clears mixers[i].hw_dspp to NULL when DSPPs
-are not reserved (and clears mixers/num_mixers when !crtc_state->enable).
+When dma_mapped_pages_show() reads these counters while another CPU updates
+the same per-CPU slot via this_cpu_add() in xe_tt_account_dma_pages() or
+xe_userptr_dma_map_account(), the unmarked load triggers KCSAN data-race
+reports under CONFIG_KCSAN=3Dy and allows compiler load tearing.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211065643.1452=
-0-1-beat@softbase.tech?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211065042.9617=
+33-1-matthew.brost@intel.com?part=3D10
