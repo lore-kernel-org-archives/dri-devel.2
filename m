@@ -2,51 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB14606A32C
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83987606A684
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=hVhsYdGU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZBKB7nz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA5A510EBD8;
-	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
-Received: from mail-106110.protonmail.ch (mail-106110.protonmail.ch
- [79.135.106.110])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88FC210EE52
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 18:14:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1797012860; x=1797272060;
- bh=h7DVBAbooWoZJBMoPO6aW6Zr+vD1xkJ0scgr6cnSqYg=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=hVhsYdGUTvr1GwdhrWsxZ8608LTm+HHPYLagauxR1VgCFWvVTGiJhBvKIZRW8f8Kw
- JRN3aArJuLSvuqmoaGk9ClKs68dukZMDuD+g+4o0ITeKL+7Eq/IzSAmwO527IWYjIm
- pP1tHK0KrLdK1ZaH01Rq1BiKxc9C01ZTYcif4V6Zj4beaQCkdMYszTMwH9b85iJdYC
- js1aRyZP4CpasIlS9+SFbw6wLJ+aQjDpnSkBwigVp4Hkd6D26xiFGeANsrpTVVFhAY
- Ed2KMDLiGad77mZj8SwhpUHNdBUbvPO+shqqvcet/ZLZQPuOjS/iRfjAquEpmaJhAv
- iLCv450kLJJ8A==
-Date: Fri, 11 Dec 2026 18:14:13 +0000
-To: "j@gnu.org" <j@gnu.org>
-From: Scott Wells <gscottwells@protonmail.com>
-Cc: "tzimmermann@suse.de" <tzimmermann@suse.de>,
- "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
- "mripard@kernel.org" <mripard@kernel.org>,
- "airlied@gmail.com" <airlied@gmail.com>, "simona@ffwll.ch" <simona@ffwll.ch>,
- "robin.clark@oss.qualcomm.com" <robin.clark@oss.qualcomm.com>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across restore,
- hotplug and pan
-Message-ID: <jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com>
-In-Reply-To: <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
-References: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com>
- <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
-Feedback-ID: 4313314:user:proton
-X-Pm-Message-ID: 7db607c19c160ab4cfb531963081419a0571d58f
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8EB2410ED21;
+	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F16FD10E2FC
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 17:39:43 +0000 (UTC)
+Received: by mail-dy2-f6.google.com with SMTP id
+ 5a478bee46e88-33e48934fa8so234196eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 09:39:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797010783; x=1797615583; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=k8onISZRRyEqYZveCF4BLp4x8fIP7Me9+Pbxtk+Ts0w=;
+ b=CZBKB7nzbmX8CcrNgdRkNFr4qlB3BxKTECBTWCvMGI4hhmI3WST1RU1E8Pabh3fT/a
+ yzr1QhhXPETI6HM99WSPJvp7qrdaPfqgvhXoxI9GJOHmatdDlQntvLQwlxivd7HK90Pb
+ mv+B2hKym7A+s/6eRgiq5fUkzGAvkDPDBozsird9H3F6Pxh8ierl/sgsM8OY4XVkWxUU
+ j52fJw71PpeW+G7w6xWkAbky4eKaGlGxaPBbad2WvB2Wc9J3WmuS/IWvSnytKL6XPw/7
+ 0dHFFJpspndaOExyS5sHmkLSXaRh/ZeHlvqHALiF/zPudaRlXEQSOk3mS6fcI9kSSW1n
+ 0uZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797010783; x=1797615583;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=k8onISZRRyEqYZveCF4BLp4x8fIP7Me9+Pbxtk+Ts0w=;
+ b=omRyuLN/t07IeVaSN6c6zBHCjE/wq3sa2VK7ak0w5xud9/wwsjUVEQYwW+72sLqIoe
+ xoQGVpJqv0YDsAKKRAxWS0MobbHIPc6i1QAClCFiBEj/dBHup7zoGTC02nz6Ay1xjqAX
+ gstpccRRUGCTpL8DEvnfZYtEdkaNkl85UEBV8jK833nJrn0TKRZXqH2kac3hNkMdXPK+
+ 43XMR2BiXASA7OVRqhCBnnAickJ2yTM0u+9jf9puC3r6Nckzm7Gfngib4N4gLEv6XaNH
+ zwB6agJbexj+TzfOSRFLN0Y9+I/9bKsdW6qoP10FSg2hPOym64hisE03fF0xScHIe8cf
+ Hsdw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHBS+6uazgaP90FEycjT2YufaFCH0svXmTH9G1EHt2x8EfndHurcl78i9O3H91zQG74JHvgtwrK0W0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHJ03Pg/ahS7mSUvYCenK5nJhzHuyBuHDFyLb1ygbzd0Ru38ktK
+ Z/jGyAkTS7+XJqiE6B5ZS04zqFnGVKuFF1Uh2CEsJeZXyHH5ZkGLEMM=
+X-Gm-Gg: AZFdTZfJ6Kj2v1vtzNZjIjTBEpNjWucec+umm8sstWfkl2ArlR3Fni1dTantnumu1ma
+ 3dCarPzofHA+iYm89CXOTBNpzhgeqIiu4rnrJtwKGjBABE4VsxoW48a8akpXjkSbSWxCMuE6idO
+ Xkr0+f+ojL4NYQnDzgea226IPVI65JjpipMp4jy1fgBYERSi7CI8vZSuFSNhHAB0BGjvAArUdR7
+ OQ5i6fJJikQZVRUKsaidepB/vVncudBsGLELKmtXBTCMoKINVGrHZGWrfazqX78KTJayWot6rdD
+ 20k8ZmKTxnKA3KGWvimvnxau5H7BbHdnlzJQzlA3M5e3Hk5kwTJaN9RMw7k9KG4JwhgRQHMLGPN
+ ZFOMyi9cAH6pfiTATvqqU10q6yX7r74VHcecgOBSI0mY0BxxuTSEBtjcGl4m0pR6GeKwNVBCFpS
+ qUmkszN+chAzd8IRkeg3FX4m3fIyG82p3ZYaqtpPgscKdmxvan4ABNbHi8IwdoAsAUdKqNhdxaO
+ JLoah6OpT14mr5khqN3LVVagVbvtywlbK1rlGPrdunZA1/rvJ+v2JPfp8MtCE8uYz/Cx+GewOGs
+ wk5H6JuavPvwQiUXvqa10w==
+X-Received: by 2002:a05:7300:1911:b0:389:e21a:d976 with SMTP id
+ 5a478bee46e88-389e36c2f14mr3379834eec.35.1797010782822; 
+ Fri, 11 Dec 2026 09:39:42 -0800 (PST)
+Received: from localhost ([2a09:bac1:36a0:108::242:99])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389e77b9345sm8105644eec.24.2026.12.11.09.39.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 09:39:42 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+ Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ quic_bkumar@quicinc.com, quic_chennak@quicinc.com,
+ dmitry.baryshkov@oss.qualcomm.com
+Subject: Re: [PATCH 1/2] misc: fastrpc: query the dsp capabilities during
+ probe time
+Date: Fri, 11 Dec 2026 23:06:53 +0530
+Message-ID: <20261211173701.19260-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211170726.3263052-1-anandu.e@oss.qualcomm.com>
+References: <20261127-master-v1-1-f998ec22497b@oss.qualcomm.com>
+ <20261201104847.46613-1-muralikrishna2444b@gmail.com>
+ <20261211170726.3263052-1-anandu.e@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sat, 12 Dec 2026 09:31:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -59,245 +95,48 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Anush and DRM maintainers,
+On Fri, Dec 11, 2026 at 10:37:26PM +0530, Anandu Krishnan E wrote:
+> Agreed, this is a real deadlock and not just theoretical given how
+> often the probe-time query is now in flight. I'll rebase v2 on top of
+> Vinayak's "make put_work scheduling lock-free" fix rather than trying
+> to work around it here.
 
-On December 11, System76's package repositories supplied a kernel update fr=
-om revision ed6a3da to 85665d8:
+Thanks, that sounds right. If v2 depends on it, naming that patch as a
+prerequisite in the cover letter would help whoever picks the series up.
 
-Previous:
-7.2.15-76070215.202611011338~1794956642~26.04~ed6a3da
+> I'll scope the async query to ADSP only in v2 and have
+> the other domains continue registering inline as before.
 
-Updated:
-7.2.15-76070215.202611011338~1796324496~26.04~85665d8
+Thanks. The ADSP node will still show up to ten seconds late on a DSP
+that does not answer, so a line about that in the commit message would
+still be worth having.
 
-I installed the update through the normal APT package upgrade process. The =
-NVIDIA kernel modules were successfully rebuilt through DKMS, and I reboote=
-d into the newly installed kernel, verifying the running build through /pro=
-c/version.
+> Worth mentioning: we have several more capability-dependent features
+> planned on top of this series, [...] those follow-on features can just
+> consult cctx->dsp_attributes instead of each one re-deriving or
+> re-querying capability on its own.
 
-The proprietary NVIDIA driver remains at 580.178.04. The COSMIC compositor =
-was also updated from revision 0681eaf to aef7e8b.
+That answers my question, thanks. It would help to say this in the
+commit message too, since otherwise the next reviewer is likely to ask
+the same soc_data question.
 
-As predicted by my previous source-code inspection of 85665d8, the framebuf=
-fer reactivation defect remains reproducible on the updated kernel.
+One thing to check against the ADSP-only scoping: if the probe-time
+query only runs for ADSP, the other domains still fill
+cctx->dsp_attributes lazily on the FASTRPC_IOCTL_GET_DSP_INFO path, so a
+follow-on feature on those domains could not assume the attributes are
+already cached at probe. That may be fine for what you have planned, but
+it seems worth deciding before the follow-on work depends on it.
 
-The reproduction occurred following a fresh boot, without preceding experim=
-ental hardware reassignment or NVIDIA module reloading. COSMIC was running =
-exclusively on Intel integrated graphics, and all 63 virtual consoles were =
-mapped to Intel.
+I am happy to apply and build-test v2 on linux-next when it is out, the
+same way as before. I still have no Qualcomm hardware, so that would be
+build and static checks only.
 
-With modeset=3DY and fbdev=3DY, I repeated the explicit sysfs framebuffer p=
-owerdown procedure, sampling debugfs DRM state before, during and after ope=
-ning /dev/dri/card1 with O_RDWR and closing the descriptor.
-
-| Measurement | Initial | Powerdown | Open | Closed |
-|---|---:|---:|---:|---:|
-| fb0/blank | 4 | 4 | 4 | 4 |
-| CRTC 59 enable/active | 1/1 | 1/0 | 1/0 | 1/1 |
-| CRTC 69 enable/active | 1/1 | 1/0 | 1/0 | 1/1 |
-
-The other two CRTCs remained disabled and inactive throughout. No explicit =
-modesetting ioctl was issued. Kernel taint remained unchanged at 12289.
-
-These results match those obtained on ed6a3da and establish that prior expe=
-rimental hardware reassignment and NVIDIA module reloading are not necessar=
-y prerequisites for reproduction.
-
-The observations remain consistent with the suspected last-close framebuffe=
-r restoration mechanism. However, I have not directly traced the kernel cal=
-l sequence or conclusively excluded concurrent device activity. My explicit=
- sysfs blanking procedure also remains distinct from the automatic fbcon bl=
-anking procedure described in the upstream discussion.
-
-I subsequently reloaded only nvidia_drm with modeset=3D1 fbdev=3D0 and repe=
-ated the descriptor-open and descriptor-close experiment.
-
-All four NVIDIA display controllers remained disabled and inactive througho=
-ut.
-
-The runtime mitigation also produced the following changes in sampled NVIDI=
-A telemetry:
-
-| Measurement | fbdev=3D1 | fbdev=3D0 |
-|---|---:|---:|
-| Display activity | On | Off |
-| Performance state | P0 | P8 |
-| Power consumption | 26 W | 9 W |
-| Graphics memory | 35 MiB | 3 MiB |
-| Active display controllers | 2 | 0 |
-
-These are individual graphics card telemetry samples, rather than sustained=
- or whole-system power measurements.
-
-I subsequently completed additional regression testing on the updated kerne=
-l with framebuffer emulation disabled:
-
-- NVIDIA computation and computation context release.
-- Native NVIDIA graphics and audio hardware detachment and restoration.
-- Successful computation following hardware restoration.
-- Hardware-accelerated NVIDIA-exclusive dual-monitor operation at 3840x2160=
- on both monitors.
-- Graceful return to Intel-exclusive desktop operation.
-- Preservation of all 63 Intel virtual console mappings.
-- No additional kernel taint.
-
-The independent Intel emergency console and recovery shortcut were also suc=
-cessfully tested following the reboot, including authentication through the=
- recovery console.
-
-The runtime mitigation therefore remains effective on both tested System76 =
-kernel revisions without preventing normal accelerated NVIDIA desktop opera=
-tion or computation on this hardware.
-
-This is additional physical-hardware evidence on an unpatched kernel, not a=
- Tested-by result for the proposed upstream correction. Persistent framebuf=
-fer configuration and the proposed patch itself have not yet been tested.
-
-I remain available to test a revised or backported correction and provide a=
-dditional diagnostics if useful.
-
-System76 issue:
-https://github.com/pop-os/linux/issues/494
-
-Thank you,
-
-G. Scott Wells
-
-
-Sent with Proton Mail secure email.
-
-
-
-
-On Thursday, December 10th, 2026 at 9:53 PM, Scott Wells <gscottwells@proto=
-nmail.com> wrote:
-
-> Hello Anush and DRM maintainers,
->=20
-> A follow-up to my earlier GTX 1060 reproduction on Pop!_OS
-> 7.2.15-76070215-generic with NVIDIA 580.178.04: I restored
-> modeset=3D1 fbdev=3D1 by reloading nvidia_drm and sampled DRM state
-> while the device descriptor remained open, as well as after close.
-> The desktop remained on Intel during the test.
->=20
-> After explicit sysfs framebuffer powerdown (blank=3D4), the two
-> configured CRTCs remained enable=3D1 active=3D0. Opening card1 with
-> os.open(..., os.O_RDWR) did not change that state at the open
-> snapshot. After os.close(fd), both were enable=3D1 active=3D1; the
-> sysfs blank value remained 4 throughout. No explicit modesetting
-> ioctl was issued. The other CRTCs remained disabled/inactive.
-> Kernel taint was 12289 throughout.
->=20
-> This is consistent with the last-close restore mechanism discussed
-> in the thread. It is not a runtime call trace; concurrent events
-> have not been excluded. My explicit sysfs blanking procedure is
-> still distinct from the automatic fbcon blanking experiment.
->=20
-> Three ordinary application launch sequences (Proton Mail, Heroic,
-> and Noita through Heroic/Proton) also reactivated the outputs after
-> explicit blanking. Actual app device access has not been traced.
-> Explicit blanking with Proton Mail still running reduced sampled
-> NVIDIA power from 27 W/P0 to 9 W/P8 (35 MiB unchanged), and the
-> monitor reported no signal.
->=20
-> With nvidia_drm reloaded using modeset=3D1 fbdev=3D0, all CRTCs stayed
-> disabled/inactive through the same open/close test and application
-> launches. The Intel console, NVIDIA-exclusive dual-monitor desktop
-> and a CUDA smoke test worked with this runtime workaround.
->=20
-> The earlier visual corruption did not recur after module reload,
-> even with fbdev=3D1; I am treating that symptom separately. There
-> has been no intervening fresh boot, candidate kernel runtime test,
-> patch test or kernel call tracing. This is corroborating evidence,
-> not a Tested-by result.
->=20
-> System76 issue: https://github.com/pop-os/linux/issues/494
->=20
-> Thank you,
->=20
-> G. Scott Wells
->=20
->=20
-> Sent with Proton Mail secure email.
->=20
-> On Thursday, December 10th, 2026 at 2:31 PM, Scott Wells <gscottwells@pro=
-tonmail.com> wrote:
->=20
-> > Hello Anush and DRM maintainers,
-> >
-> > I reproduced the blanked-output reactivation behavior on physical
-> > NVIDIA hardware. This is a corroborating observation on an unpatched
-> > kernel, not a test of your proposed correction.
-> >
-> > Environment:
-> > - Pop!_OS 26.04, kernel 7.2.15-76070215-generic
-> > - Proprietary NVIDIA driver 580.178.04, GTX 1060 6GB (10de:1c03)
-> > - Intel UHD 770 (8086:a780), Core i7-14700K, MSI MPG Z790 Carbon WiFi
-> > - nvidia_drm modeset=3DY, fbdev=3DY
-> > - Two NVIDIA DisplayPort outputs, 3840x2160 at approximately 60 Hz
-> > - COSMIC exclusively on Intel; all virtual consoles mapped to Intel
-> > - No NVIDIA DRM clients or checked device consumers reported before
-> >   the controlled test
-> >
-> > After verifying that fb0 and card1 belonged to the NVIDIA device, I
-> > requested framebuffer power-down:
-> >
-> >     echo 4 | sudo tee /sys/class/graphics/fb0/blank
-> >
-> > Both enabled CRTCs became inactive. I then opened and closed the DRM
-> > primary device without issuing explicit modesetting requests:
-> >
-> >     python3 -c 'import os; fd =3D os.open("/dev/dri/card1", os.O_RDWR);=
- os.close(fd)'
-> >
-> > Debugfs state (/sys/kernel/debug/dri/1/state):
-> >
-> >                         before open/close    after open/close
-> >     crtc-0 enable              1                    1
-> >     crtc-0 active              0                    1
-> >     crtc-1 enable              1                    1
-> >     crtc-1 active              0                    1
-> >
-> > The framebuffer sysfs blank value remained 4. Kernel taint remained
-> > 12289. The outputs became active without an explicit unblank request.
-> > The sysfs blank value is not an independent TIOCL_BLANKEDSCREEN
-> > measurement; my test differs from the automatic fbcon blanking test.
-> > State was sampled before and after the open/close pair, not between
-> > those operations.
-> >
-> > The NVIDIA device had previously been detached and reattached during
-> > this boot. I have not yet repeated the test following a fresh boot,
-> > traced the kernel call path, or tested the proposed patch.
-> >
-> > The available System76 candidate (85665d8) still uses the older
-> > DRM helper layout. Its unforced framebuffer restore calls the ordinary
-> > modeset commit, which passes active=3Dtrue on atomic drivers, without
-> > checking the previous blanking request. The candidate has not been
-> > booted or runtime-tested.
-> >
-> > I would be interested in testing a revised correction on this hardware.
-> > Please let me know if additional measurements would be useful.
-> >
-> > Regards,
-> >
-> > G. Scott Wells, Security+, A+
-> > Senior Systems Engineer =E2=80=94 Enterprise Endpoint & Directory Servi=
-ces
-> >
-> > Savvy Mac Systems, LLC
-> > Cross-platform systems engineering (Windows =C2=B7 macOS =C2=B7 Linux)
-> >
-> > Website: https://savvymacsystems.com
-> > GitHub: https://github.com/SavvyMac
-> > LinkedIn: https://linkedin.com/in/scott-wells-7b4b615
-> >
-> >
-> >
-> > Sent with Proton Mail secure email.
+Thanks,
+Murali Krishna
