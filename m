@@ -2,121 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47CA606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAA7606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JfsH1nMs
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=I6vu0mdd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 36A2F10E4A7;
-	Fri, 11 Dec 2026 15:05:12 +0000 (UTC)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
- [209.85.128.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 23BD410E991
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:05:06 +0000 (UTC)
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bc2f602ac1so2794045e9.2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:05:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797001504; x=1797606304; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:organization
- :autocrypt:content-language:references:cc:to:subject:reply-to:from
- :user-agent:mime-version:date:message-id:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Hv4uSe7W5/J1IrIQLVvGc52RWjQxzoor3ThEH1UlZcc=;
- b=JfsH1nMsPR221ijqrhHnEbl3xwlUIdolc4ehtMgKnkwzk5GtfbA9Kela1r7OyfmbNR
- CN/D63rQ2YV6NoPChhtyGHOrsX01UwNU7UQoIqHm/j0PgER1o4tLJLQF2KzI9pVW4VlT
- +p14ID+mJCeAaJXT3IKARlqC+NEGCaexOnsZ5ADaJX6PaaQiqcAkfgn+Rk7Zf7pbGQS6
- 8M4wypoTEWlR1Un1I30QsTMXwhTu37ObJ+UqHdyNcAMoqv3Vv+9Ha0IVzW3kocGUbcqd
- 3xqjSEM7bdze8pPRVne/WoTFuP2Zfart7f8UX2pcT1uw83hu7Rku7wtJRVkcxqk6NSfk
- zJXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797001504; x=1797606304;
- h=content-transfer-encoding:content-type:in-reply-to:organization
- :autocrypt:content-language:references:cc:to:subject:reply-to:from
- :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Hv4uSe7W5/J1IrIQLVvGc52RWjQxzoor3ThEH1UlZcc=;
- b=HugkDaA4iI0NHiDgA4QhqlgMAlLqJfYRkH3bkfE5aSu6fckiSbuYZTTaX3D4PzeFJ+
- b1ENO15j+MQlwCnnoqOUAvStF2Nfu95NrAf/yCzuBSQJl5ot/v8PN46J+HcUlTP5RM1h
- QHMUwje8hP8/TBsyG/xZjxlEFSx267oJI/C9jYR4xrafp/skod5e8TWmySEE8NPCTL6g
- WmqHbO/jAuMaJlf8Ovc9vGvTVb9s72WhVEPPzRRnzNmxnxzJSRt5TIYDYIOfG71Q8Mpj
- uRu8Y/JPkji8yMWz6k1gvnJ6yy7h50w38zFBjJ9zQpyj2ZctW1q4uzeG/kpohaXqaNKd
- N81w==
-X-Forwarded-Encrypted: i=1;
- AL+hErGJISS8Vs/lEy3Na96Rotbqh6Nrwwwh+lHXdRq/qKBAVGGg0DVMZ0cB0NJ62DDYIl/zb0cnCNX8rf0=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9XmDAqtHxVIhPGo5tt6DvnxqTiBprjpcVmKEEz1zB6AmVa5tsU
- b1rzzkXmyyaLzh9eLNn1dLAamGmvXxG5U+KNVql/AWAo396XGM1YkKaJSecVL7Ot9RE=
-X-Gm-Gg: AZFdTZcCQkyEPnuuny1PkVy3P5Y7lr5T0OfHcJBf8eXdmSWzmCapjXJY1+Fu90wZgAS
- TqZ76M5Svf1ayIYcaLl41XneMKHCEu+hw36cT+RXrss98VWNRfKr24irZxXiqRP1kBwzUZ6n2WS
- K23bhZR/4u161tNJH2ryAwd21HqUzJPm7yb2/XblU7MnnT90pcnCwa+5oRveKXlvigF+TDGi2Ox
- MCdFrXxSTC+RG6z1L14ZsYSPYN00v577VB4146llAV/z/OPrmggyYet6Bh5a/bkOqV5aaEJbNTh
- bHtgJOUNZcXHkSUchyXTaW4qnwyHxxzq9+Aa4iJpEj27fReXc9ayD1aTnR9IULPrnIyGooPR7aA
- Ud+GQZoIBYb5UlcdGIkonkYAv+xXkyp09ZVDnYVBRDPJ65Zm0aVvaWF2i0eXdvgZyxxI333/RXo
- Zqh1Rrunc9/PWLbD1cfPACAL16aVYpb9yTw4ts7ArbV8xeh+aYtVTGuy3NGOvLvrX4RxxzVh71p
- taNQOert8niOf5oNdoR4u9KrfmEvJMI6DRBNvpHylbIjfc7L5/GoCkEH+v0llrL6gxRVHKEcrRg
- l+oOWJuilI7u98sloYhWw7zWsLf/fSv0vlz+4GFBo3FCW/z6o5U/sZmcqVHSRJ1BUotrAPwmXrX
- zUzpkIDdezUZo6hvhNnl6USivedE=
-X-Received: by 2002:a05:600c:670e:b0:4bb:c507:3d74 with SMTP id
- 5b1f17b1804b1-4bc27a3fcc4mr55637985e9.30.1797001504130; 
- Fri, 11 Dec 2026 07:05:04 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:1642:30f4:8fc:e2d2?
- ([2a01:e0a:106d:1080:1642:30f4:8fc:e2d2])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a4b80e4sm53044615e9.12.2026.12.11.07.05.02
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 07:05:03 -0800 (PST)
-Message-ID: <66df53ae-469f-412c-bec8-29652ec65eca@linaro.org>
-Date: Fri, 11 Dec 2026 16:05:02 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6AA8E10E373;
+	Fri, 11 Dec 2026 15:17:30 +0000 (UTC)
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com
+ [203.205.221.221])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34ECC10E0FC;
+ Fri, 11 Dec 2026 15:17:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1797002240; bh=kE9IeUyD+t8Ipma/FWz3/ZrvwBKwr7XR3/T+RbXLJB4=;
+ h=From:To:Cc:Subject:Date;
+ b=I6vu0mddshj4pfXXgVGPwhb4I2+rKOYDgLclCPx4EpdT05In0gygGqsIEk2Q1B67Z
+ gC89+GuztoexRHVgaTnHZu+PCcGvmJSB4raJDbZrKGcXSwHlXqn/gS8KVxBYMtAcf+
+ CIK/2yu3G86PF8v7RZgD9W+wiPA2ktomsMI9CKn8=
+Received: from ThinkPad-T14 ([240e:428:9025:7fb5:e2ec:2bb4:b99:b9cc])
+ by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+ id 4523A40E; Fri, 11 Dec 2026 23:17:18 +0800
+X-QQ-mid: xmsmtpt1797002238tqlsh1udc
+Message-ID: <tencent_B1D1FBC3322AC921FDC1642262E379ECCE05@qq.com>
+X-QQ-XMAILINFO: Nx5J06Esz7r72N3IRIqU7A30QXR6nuweHUsCaSjlLVC0DevIbo1fgr9dAB+MwM
+ liW/BpsixjldhWrmQ7mimh2+vSLUY8x0+/yRTu5dds7wg1juxgVyBjIxCZ2Oa/KFYl5t9R/VsJZQ
+ iR3QOj/2rx6dD5rKhWIh+3kJ8TqgJGMMODsEWYd9ZpiUjaKAcRGkAlYm8R3JoafNWsGdaP3oIn1m
+ +GsJaWGaO8jilqyzo/Ec7204gY+8kyBlvaDvRaUw8bOjKz5o/AiJg7yLhVgsCN9gKD0ID14BTUk0
+ f2PKEjfyreNeAoZfO8i/QhbKSaM7b8uuSYPSoVleexTDsx/namgPGi6NPE+fP/vF8qLACspjxxiE
+ cxjP7VsonetOPKEfC1CueaijhGYAo/V8wGV9PaCYZeT+nfQEws7QC4kgcPuIRRIzuCTZMqJ4Rigc
+ 8YElHfYRTOvHd/z/l3LlP/LQUnmv3ou2mKnQ3DWTN7IaOEO8iMXE4Re+sUR0/wmKNX9IGqSK/6Xu
+ T6nZqEH4EbJssFcJGsNN2e+75rIZRHg1FpnJ1OQWUteDyjnbnCscO5o7KMrthbnM6WnTdUGIkY2P
+ 51I5Myfs6NaV9MTJawjPgsYxkgueFtjUNSRqOSEEMMxQIiR0IrIAF9QxNiyVw0tZR2P4d6QfVdcn
+ l8KHdRyXuy7lSxXhLm7n78vtZUmTqX4FEiCGTKjN/eH9ywpshEL3jKB5BnOoeZ23SQrDpLrKYkuk
+ UWfklPUsWpkFPxiSCY4Kep+TvyVYH80JqciaSINvguM1rOjx3j4IjEt0u0zvMMZCAWYsZy1Wy6XP
+ MYzSCk76z0uHwdug20yxHZO18STtUiKpgnZpkTHnM4Cj+o6adeR2hQvUc2miiY8U3QUAvzDGA8QL
+ A1l7sOfB8IIImjLiSx0VS9KUaygrdXLQPgal5anccKnTUnLf49p+Tmmu2bGcpq+78zTcodnvsakf
+ Ogicp8X78/o3wF0ZPD/1zSMGP8C9o6E20QEVDl+5BW9IrXM2LEWt2CehwCQfx/Dc/4zWEsd7A=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Yitian Shao <fighters390@qq.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Subject: [PATCH v5 0/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP
+Date: Fri, 11 Dec 2026 23:17:12 +0800
+X-OQ-MSGID: <20261211151717.178036-1-fighters390@qq.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v6 07/13] pmdomain: amlogic: meson-ee-pwrc: power up
- memories for boot-enabled domains
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-kernel-dev@aliel.fr
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
- <CAPx+jO_xhY+xmQ+6Mcj2OhKN3P9J-wWv=qJVB6gXk6GJ_n-KnQ@mail.gmail.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <CAPx+jO_xhY+xmQ+6Mcj2OhKN3P9J-wWv=qJVB6gXk6GJ_n-KnQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -128,110 +60,84 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 15:36, Ulf Hansson wrote:
-> On Tue, Dec 1, 2026 at 9:14 PM Ronald Claveau via B4 Relay
-> <devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
->>
->> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
->>
->> When a power domain is found already powered on at probe time (typically
->> the VPU domain left enabled by the bootloader), the driver registers the
->> genpd in the ON state with GENPD_FLAG_ALWAYS_ON and never calls
->> meson_ee_pwrc_on(). As a result, the memory power-down bits of the domain
->> are not touched.
->>
->> pwrc_ee_is_powered_off() only checks the top-level sleep bit, so a
->> bootloader that enabled the VPU without waking every memory block
->> leaves those memories powered down, and nothing in the genpd framework
->> will wake them since pm_runtime_resume_and_get() is a no-op for an
->> always-on domain.
->>
->> This is a preparatory change: a following patch drops the explicit
->> HHI_MEM_PD_REG0 write from the meson_dw_hdmi driver, which relies on the
->> power domain to power the HDMITX memory.
->>
->> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> 
-> This looks like a standalone improvement for the pmdomain driver that
-> I could pick up for v7.5? Please let me know if you want me to queue
-> this.
+This series makes HDR work on pre-ICL eDP panels that decode the metadata
+through the Intel AUX HDR interface instead of a gamut metadata DIP.
 
-Yes please queue it, and add my:
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Patch 1 removes the LSPCON check from intel_dp_has_gamut_metadata_dip(),
+which made the helper answer the wrong question.
 
-Thanks,
-Neil
+Patch 2 attaches HDR_OUTPUT_METADATA on eDP when the panel's TCON advertises
+PQ decoding, and skips the infoframe when no DIP is available.
 
-> 
-> Kind regards
-> Uffe
-> 
-> 
->> ---
->>   drivers/pmdomain/amlogic/meson-ee-pwrc.c | 19 ++++++++++++++-----
->>   1 file changed, 14 insertions(+), 5 deletions(-)
->>
->> diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
->> index 338f70d77bf0..b3ae5cd7bea8 100644
->> --- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
->> +++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
->> @@ -392,11 +392,21 @@ static int meson_ee_pwrc_off(struct generic_pm_domain *domain)
->>          return 0;
->>   }
->>
->> +static void meson_ee_pwrc_mem_power_up(struct meson_ee_pwrc_domain *dom)
->> +{
->> +       int i;
->> +
->> +       for (i = 0; i < dom->desc.mem_pd_count; i++)
->> +               regmap_update_bits(dom->pwrc->regmap_hhi,
->> +                                  dom->desc.mem_pd[i].reg,
->> +                                  dom->desc.mem_pd[i].mask, 0);
->> +}
->> +
->>   static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
->>   {
->>          struct meson_ee_pwrc_domain *pwrc_domain =
->>                  container_of(domain, struct meson_ee_pwrc_domain, base);
->> -       int i, ret;
->> +       int ret;
->>
->>          if (pwrc_domain->desc.top_pd)
->>                  regmap_update_bits(pwrc_domain->pwrc->regmap_ao,
->> @@ -404,10 +414,7 @@ static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
->>                                     pwrc_domain->desc.top_pd->sleep_mask, 0);
->>          udelay(20);
->>
->> -       for (i = 0 ; i < pwrc_domain->desc.mem_pd_count ; ++i)
->> -               regmap_update_bits(pwrc_domain->pwrc->regmap_hhi,
->> -                                  pwrc_domain->desc.mem_pd[i].reg,
->> -                                  pwrc_domain->desc.mem_pd[i].mask, 0);
->> +       meson_ee_pwrc_mem_power_up(pwrc_domain);
->>
->>          udelay(20);
->>
->> @@ -478,6 +485,8 @@ static int meson_ee_pwrc_init_domain(struct platform_device *pdev,
->>            * prepare/enable counters won't be in sync.
->>            */
->>          if (dom->num_clks && dom->desc.is_powered_off && !dom->desc.is_powered_off(dom)) {
->> +               meson_ee_pwrc_mem_power_up(dom);
->> +
->>                  ret = clk_bulk_prepare_enable(dom->num_clks, dom->clks);
->>                  if (ret)
->>                          return ret;
->>
->> --
->> 2.56.1
->>
->>
+Patch 3 refuses HDR support on an LSPCON whose port cannot transmit the
+gamut metadata DIP.
+
+Patch 4 writes the content luminance unconditionally.
+
+Patch 5 makes a metadata change force a full modeset on connectors that use
+the AUX HDR interface, instead of relying on mode_changed, which
+intel_crtc_check_fastset() clears again for a metadata-only change. This is
+the fastset issue Ville described: the AUX HDR interface also sets up the PQ
+decode and the segmented backlight, so the TCON has to be reprogrammed even
+when nothing else in the mode changes.
+
+v5:
+ - Add patch 5, following Ville's suggestion to flag connectors_changed
+   instead of mode_changed for connectors using the AUX HDR interface.
+ - Patch 4 now carries the Tested-by from Daniel Green. Patches 1-4 are
+   otherwise unchanged from v4.
+
+v4:
+ - Reword the patch 1 commit message: the gamut metadata DIP exists
+   regardless of LSPCON; lspcon_write_infoframe() uses the same DIP.
+ - Patch 4 drops the luminance check instead of inverting it, since
+   INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX already selects which value the
+   TCON uses.
+ - Added the Reviewed-by tags.
+
+v3:
+ - Drop the LSPCON check from intel_dp_has_gamut_metadata_dip() and move it
+   to intel_dp_add_properties().
+ - Fold the checks into intel_dp_hdr_metadata_supported().
+ - Add the LSPCON DIP check as a separate patch.
+
+v2:
+ - Do not skip the infoframe on LSPCON.
+ - Only attach the property when the Intel AUX HDR backlight interface is in
+   use, to avoid reading the untagged union.
+
+Testing: CometLake-U (Gen9.5) laptop with a 3840x2160 10bpc eDP panel that
+advertises BT2020 + ST2084. With patches 1-4 applied the connector exposes
+HDR_OUTPUT_METADATA, GNOME 50 offers the HDR switch, the DP Colorspace
+property switches to BT2020_RGB with eotf PQ, and a 4K HDR10 HEVC file plays
+with VA-API while the output stays in BT2020/PQ. The TCON HDR backlight
+interface was already in use before the change. Patch 5 is compile-tested
+only; I have not re-run the runtime test for v5.
+
+Yitian Shao (5):
+  drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
+  drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
+  drm/i915/display: Check gamut metadata DIP support in LSPCON HDR
+    detection
+  drm/i915/dp: Always write the HDR content luminance
+  drm/i915/display: Force a full modeset on HDR metadata change
+
+ drivers/gpu/drm/i915/display/intel_atomic.c   | 18 +++++++++--
+ drivers/gpu/drm/i915/display/intel_dp.c       | 32 ++++++++++++++++---
+ .../drm/i915/display/intel_dp_aux_backlight.c |  8 +++--
+ .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
+ drivers/gpu/drm/i915/display/intel_lspcon.c   |  5 +++
+ 5 files changed, 57 insertions(+), 9 deletions(-)
+
+-- 
+2.53.0
 
