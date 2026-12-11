@@ -2,45 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAEE8606A329
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 20:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42C2606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 20:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YE7xY8Y9
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ON5VzySj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4363110EA0A;
-	Fri, 11 Dec 2026 20:04:59 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 43FB310E90D
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 20:04:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F0ECA42A71
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 20:04:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C147E1F01563;
- Fri, 11 Dec 2026 20:04:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797019492;
- bh=eNUNaKfPJbLPbz06E+SlteDHihaauC+LnaSjayNQb9g=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=YE7xY8Y9RV9U3yGxy444ISHncQqGVthINIVhj5zvO6VNZeyiaNsGnLLUhzV4jkGJ2
- WgIEwYWM6eGGoh+p3+RuyTb//LqsJpPsqOGh3rCEgUSobhDZzFpGxRqED10PiQ04rR
- /PuH2FB/e9vBD7cRcB+aWygx/hLGhkAvwQXp5JQ/l7MROHByxkym0F1EUX6fhNkr9Y
- XBou7dcyM+mWWcQuLyZGPFpFbNexzgCpIXmqraYNz1Oc+E5RtOoeEXbJweATkaVadP
- 6zc4po7zluiTuxeJJVBLaEVhJzlLBT+O2t8OA+PXcY15UApSjIBygciIUpsdij8lQq
- mqGtoapDdBpJw==
-Message-ID: <sashiko-outbox-264498@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 20/30] drm/tidss: dispc: Add hardware state readout
- helpers
-To: "Maxime Ripard" <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211-drm-state-readout-v11-20-7f0b26824fa4@kernel.org>
-References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
- <20261211-drm-state-readout-v11-20-7f0b26824fa4@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1ED3A10E9DC;
+	Fri, 11 Dec 2026 20:05:07 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D401C10EA43
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 20:05:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797019499;
+ bh=/KKfuLVbim28o13SKyAGbHVBGfRChs+Ni0JX3O6cAl0=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=ON5VzySjO8hSoOwHb5QYNYJiLkB0ybUYXDf8VGrLvWGweRUDT0xjZr++XsRCbYSX7
+ FilKEvaId+LJMDeldwXS9ZVHNI1mYtv5VK2q3uLhk3qcBHpkm62YpXX/QIZE9zdCEj
+ 98bHN69YjLwirsRheox/nWMn0pywJUezh0k7DP5Sz8oXo4YC7YtgUAaMHUkHYvLrZf
+ Gfst+lFhT4FM+QJMm6MfjmOCTbhbpveq7QHtSPiSQVMBiE22vWShlfzEPLHd5fUMK7
+ qU2scUin5JrSuR/1dclaY4la5cvrpp9HxM4le8wvK2DocepOnhKcYA6r/IYkdwlsVg
+ VcGPPFopo8T9g==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id E7A2E17E0223;
+ Fri, 11 Dec 2026 21:04:58 +0100 (CET)
+Message-ID: <2d87b070-a640-49b1-8fd4-dbc575c45eb0@collabora.com>
+Date: Fri, 11 Dec 2026 22:04:58 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:04:52 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/bridge: synopsys: dw-hdmi-qp: set up DDC before the
+ shared IRQ
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <5C81731F-C3C5-4F56-AB41-DE5F51C0F18A@stu.pku.edu.cn>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <5C81731F-C3C5-4F56-AB41-DE5F51C0F18A@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,207 +62,135 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/tidss: dispc_vp_init() sets GAMMAENABLE on active firmware
-  VPs
-- [Medium] drm/tidss: dispc_vp_readout_mode() truncates pixel_clock to
-  kHz
-- [Medium] drm/tidss: dispc_vp_get_bus_flags() decodes RF without
-  checking ONOFF
-- [Medium] drm/tidss: dispc_vp_get_bus_flags() causes post-commit
-  bus_flags mismatches
-- [Low] drm/tidss: commit message cites nonexistent SRO helper name
-- [Low] drm/tidss: dispc_plane_get_row_inc() returns u32 for signed
-  ROW_INC register
---
+On 12/8/26 2:25 PM, Yuanfu Xie wrote:
+> dw_hdmi_qp_i2c_adapter() adds the DDC adapter before it stores the
+> driver data: devm_i2c_add_adapter() is at
+> drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c:524 and hdmi->i2c = i2c at
 
-commit 84ac1d0142efdf009e3fa9a626b2f977e921ccf3
-Author: Maxime Ripard <mripard@kernel.org>
+Please drop redundant/useless information from the commit messages.  The path is
+already obvious from the diff itself, while the line numbers are not relevant at
+all, as the code is evolving by a large margin.
 
-drm/tidss: dispc: Add hardware state readout helpers
+> :531 (master 292ac9b693fa).  devm_i2c_add_adapter() registers the
+> adapter with the i2c core and sysfs before it returns, so a transfer can
+> reach dw_hdmi_qp_i2c_xfer() while hdmi->i2c is still NULL.  The same
+> window covers the interrupt path: dw_hdmi_qp_bind() requests
+> dw_hdmi_qp_main_hardirq() with IRQF_SHARED at :1143 but does not create
+> the adapter until :1176, and the handler loads hdmi->i2c (:1052) and
+> stores i2c->stat (:1057) on every interrupt on the shared line.
+> 
+> An i2c transfer in that window runs dw_hdmi_qp_i2c_xfer() with hdmi->i2c
+> NULL: it loads the pointer (:423) and locks &i2c->lock (:445), a read
+> through the NULL pointer, and the transfer task dies in the Oops.  Trace
+> from a v7.3 KASAN test kernel with an unmodified dw_hdmi_qp module built
+> out of tree; the transfer came from a second CPU while the bind thread
+> was held for 1.5 s right after i2c_register_adapter() by a kretprobe
+> test module:
+> 
+>  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+>  Read of size 8 at addr 00000000000007b0 by task dwqp_trig/79
+>  CPU: 1 UID: 0 PID: 79 Comm: dwqp_trig Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   __mutex_lock+0x109/0x1500
+>   dw_hdmi_qp_i2c_xfer+0x1a9/0x9c0 [dw_hdmi_qp]
+>   __i2c_transfer+0x268/0xcd0
+>   i2c_transfer+0xcf/0x160
+>   dwqp_trig_fn+0xf4/0x150 [dwqp_trig]
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 00000000000007b0
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-This commit adds DISPC register readout helpers for video ports and
-planes, preserves DPIENABLE on firmware-enabled video ports in
-dispc_vp_init(), and splits dispc_vp_set_dpi_output() out of
-dispc_vp_setup().
+I don't think there's any value in providing stack traces for instrumented code,
+at least not in the commit description.  dwqp_trig_fn() is not part of the
+mainline kernel, this is presumably coming from your test module.
 
-> Add helpers to read out the video ports: whether one is enabled, its
-> display mode, its bus format and its bus flags. The timing registers
-> don't hold the refresh rate, so dispc_vp_readout_mode() derives it from
-> the video port clock rate with
-> drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance(), and fails
-> if the rate isn't within 5% of a standard one, like
-> dispc_vp_set_clk_rate().
+Also, DDC traffic from DRM itself cannot happen before the bind completes, since
+the bridge connector gets initialized only afterwards in the platform driver
+(see dw_hdmi_qp_rockchip_bind()).  The only remaining path is userspace via
+i2c-dev within a tiny window, so this is hardening rather than a real-world fix.
 
-[Severity: Low]
-This isn't a bug, but the helper called in dispc_vp_readout_mode() is
-drm_atomic_helper_sro_find_refresh_rate_with_tolerance(), not
-drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance().
-
-> diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/=
-tidss_dispc.c
-> index e186c63ba5fb9..d5b9c8fb62ae5 100644
-> --- a/drivers/gpu/drm/tidss/tidss_dispc.c
-> +++ b/drivers/gpu/drm/tidss/tidss_dispc.c
-
-[ ... ]
-
-> @@ -1401,6 +1408,151 @@ int dispc_vp_set_clk_rate(struct dispc_device *di=
-spc, u32 hw_videoport,
->  	return 0;
->  }
-> =20
-> +int dispc_vp_readout_mode(struct dispc_device *dispc,
-> +			  u32 hw_videoport,
-> +			  struct drm_display_mode *mode)
-> +{
-
-[ ... ]
-
-> +	refresh =3D drm_atomic_helper_sro_find_refresh_rate_with_tolerance(dev,
-> +									     clk,
-> +									     mode->htotal,
-> +									     mode->vtotal,
-> +									     50,
-> +									     &pixel_clock);
-> +	if (!refresh)
-> +		return -EINVAL;
+> 0x7b0 is the address of the lock-magic word: &i2c->lock sits at offset
+> 0x758, right after the embedded i2c_adapter (its size is in R12 in the
+> Oops), and the magic check reads 0x58 bytes into the mutex.  On a kernel
+> without KASAN the same lock operation faults in __mutex_lock() and the
+> transfer task is killed by the Oops.
+> 
+> Set hdmi->i2c before the adapter is added and clear it again in the
+> failure path of devm_i2c_add_adapter().  Create the DDC adapter before
+> dw_hdmi_qp_bind() requests the shared interrupt, so that neither a
+> transfer nor the hardirq handler can run against a half-set-up adapter;
+> the error handling of the moved call is unchanged.
+> 
+> Fixes: 5bd0d8e687bf ("drm/bridge: synopsys: Add DW HDMI QP TX Controller support library")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 13 ++++++++-----
+>  1 file changed, 8 insertions(+), 5 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+> dw_hdmi_qp module built out of tree from unmodified v7.3 source (the
+> test kernel does not build this driver): an i2c transfer to the adapter
+> from a second CPU while the bind thread was held for 1.5 s right after
+> i2c_register_adapter() by a kretprobe test module produced the report
+> above in 3/3 runs.  With this patch applied the same test gave no report
+> in 1/1 run and the adapter registered normally once the bind continued;
+> the negative-control module was built from an earlier copy of this patch
+> whose only difference is two explanatory comments.  checkpatch --strict
+> is clean.  The bind order is the same on master 292ac9b693fa, where the
+> patch applies.
+> 
+> A reproducer is available privately on request.
+> 
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> index cfd1b18c06e6..8242b8096a7c 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> @@ -734,14 +734,16 @@ static struct i2c_adapter
+>  
+>  	i2c_set_adapdata(adap, hdmi);
+>  
+> +	hdmi->i2c = i2c;
 > +
-> +	mode->clock =3D pixel_clock / 1000;
-
-[Severity: Medium]
-Should this use DIV_ROUND_CLOSEST(pixel_clock, 1000) instead of truncating?
-
-For standard 640x480@59.94Hz (25175 kHz),
-drm_atomic_helper_sro_find_refresh_rate_with_tolerance() returns
-25174825 Hz, which truncates to 25174 kHz.  Because drm_mode_match_clock()
-compares KHZ2PICOS(clock) (39721 vs 39723), drm_mode_equal() rejects the
-read-out mode and fails post-commit comparison in
-drm_atomic_helper_crtc_compare_state().
-
-[ ... ]
-
-> +u32 dispc_vp_get_bus_flags(struct dispc_device *dispc, u32 hw_videoport)
-> +{
-> +	u32 flags =3D 0;
-> +	u32 val;
-> +
-> +	val =3D dispc_vp_read(dispc, hw_videoport, DISPC_VP_POL_FREQ);
-> +	if (FIELD_GET(DISPC_VP_POL_FREQ_IPC_MASK, val))
-> +		flags |=3D DRM_BUS_FLAG_PIXDATA_DRIVE_NEGEDGE;
-> +	else
-> +		flags |=3D DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE;
-> +
-> +	if (FIELD_GET(DISPC_VP_POL_FREQ_IEO_MASK, val))
-> +		flags |=3D DRM_BUS_FLAG_DE_LOW;
-> +	else
-> +		flags |=3D DRM_BUS_FLAG_DE_HIGH;
-> +
-> +	if (FIELD_GET(DISPC_VP_POL_FREQ_RF_MASK, val))
-> +		flags |=3D DRM_BUS_FLAG_SYNC_DRIVE_POSEDGE;
-> +	else
-> +		flags |=3D DRM_BUS_FLAG_SYNC_DRIVE_NEGEDGE;
-
-[Severity: Medium]
-Should this check DISPC_VP_POL_FREQ_ONOFF_MASK before decoding
-DISPC_VP_POL_FREQ_RF_MASK?
-
-Hardware only uses the RF bit when ONOFF is set; when firmware leaves
-ONOFF at its reset value of 0, HSYNC/VSYNC are driven on the opposite
-pixel-clock edge from IPC, so reading RF directly can report an inverted
-DRM_BUS_FLAG_SYNC_DRIVE_* flag during boot readout.
-
-> +
-> +	return flags;
-> +}
-
-[Severity: Medium]
-Can unconditionally setting all three polarity flags here cause
-post-commit bus_flags comparison failures?
-
-tidss_bridge_atomic_check() copies downstream bus_flags into
-tcrtc_state->bus_flags without normalizing unset polarity flags or
-stripping non-polarity flags, and dispc_vp_prepare() forces IEO to 0 on
-AM65x OLDI.  With a panel that only sets a subset of flags (such as
-rocktech_rk101ii01d_ct) or sets DRM_BUS_FLAG_DATA_MSB_TO_LSB (such as
-panel-lvds), dispc_vp_get_bus_flags() will not match the committed
-bus_flags under exact equality in tidss_crtc_compare_state() and
-drm_atomic_helper_bridge_compare_state().
-
-[ ... ]
-
-> @@ -2210,12 +2460,101 @@ void dispc_plane_setup(struct dispc_device *disp=
-c, u32 hw_plane,
->  				DISPC_VID_ATTRIBUTES_PREMULTIPLYALPHA_MASK);
->  }
-> =20
-
-[ ... ]
-
-> +u32 dispc_plane_get_row_inc(struct dispc_device *dispc, u32 hw_plane)
-> +{
-> +	return dispc_vid_read(dispc, hw_plane, DISPC_VID_ROW_INC);
-> +}
-
-[Severity: Low]
-Should dispc_plane_get_row_inc() return s32 instead of u32 (here and in
-tidss_dispc.h)?
-
-DISPC_VID_ROW_INC holds a signed 32-bit byte increment, as modeled by
-pixinc().  In follow-up commit "drm/tidss: plane: Implement hardware state
-readout", tidss_plane_readout_fb() adds the u32 return value directly into
-fb->pitches[0], so a firmware-programmed negative ROW_INC would wrap around
-to a bogus pitch instead of letting the caller reject row_inc < 1.
-
-[ ... ]
-
-> @@ -2373,11 +2712,15 @@ static void dispc_vp_init(struct dispc_device *di=
-spc)
->  		VP_REG_FLD_MOD(dispc, i, DISPC_VP_CONFIG, 1,
->  			       DISPC_VP_CONFIG_GAMMAENABLE_MASK);
-> =20
-> -		if (dispc->feat->has_vp_control_dpienable) {
-> -			/* Disable DPIENABLE for all VPs */
-> +		/*
-> +		 * Disable DPIENABLE for all VPs, but the ones left
-> +		 * enabled, by the firmware for example, so that their
-> +		 * output keeps running and can be read out.
-> +		 */
-> +		if (dispc->feat->has_vp_control_dpienable &&
-> +		    !dispc_vp_is_enabled(dispc, i))
->  			VP_REG_FLD_MOD(dispc, i, DISPC_VP_CONTROL, 0,
->  				       DISPC_VP_CONTROL_DPIENABLE_MASK);
-> -		}
+>  	ret = devm_i2c_add_adapter(hdmi->dev, adap);
+>  	if (ret) {
+>  		dev_warn(hdmi->dev, "cannot add %s I2C adapter\n", adap->name);
+> +		hdmi->i2c = NULL;
+>  		devm_kfree(hdmi->dev, i2c);
+>  		return ERR_PTR(ret);
 >  	}
->  }
+>  
+> -	hdmi->i2c = i2c;
+>  	dev_info(hdmi->dev, "registered %s I2C bus driver\n", adap->name);
+>  
+>  	return adap;
+> @@ -1311,6 +1313,11 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct
+>  	dw_hdmi_qp_init_hw(hdmi);
+>  
+>  	hdmi->main_irq = plat_data->main_irq;
+> +
+> +	hdmi->bridge.ddc = dw_hdmi_qp_i2c_adapter(hdmi);
+> +	if (IS_ERR(hdmi->bridge.ddc))
+> +		return ERR_CAST(hdmi->bridge.ddc);
+> +
+>  	ret = devm_request_threaded_irq(dev, plat_data->main_irq,
+>  					dw_hdmi_qp_main_hardirq, NULL,
+>  					IRQF_SHARED, dev_name(dev), hdmi);
 
-[Severity: High]
-Can setting DISPC_VP_CONFIG_GAMMAENABLE_MASK unconditionally here blank or
-corrupt a firmware-enabled display on the first page flip?
+This is potentially introducing additional issues (see Sashiko's report), i.e.
+the adapter is now live without an IRQ handler both at bind and unbind time.
 
-During initial state readout, tidss_runtime_get() invokes
-dispc_runtime_resume() -> dispc_initial_config() -> dispc_vp_init(),
-staging GAMMAENABLE=3D1 in the shadow register without programming the
-hardware gamma LUT RAM.  Because a read-out active CRTC skips
-tidss_crtc_atomic_enable(), the first non-modeset commit in
-tidss_crtc_atomic_flush() returns early from dispc_vp_set_color_mgmt()
-(since color_mgmt_changed and newmodeset are both false) and calls
-dispc_vp_go(), latching GAMMAENABLE=3D1 against an uninitialized or zeroed
-LUT.
-
-Skipping GAMMAENABLE on already-enabled video ports (or programming the
-default linear gamma LUT for them) would avoid corrupting scanout.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
-readout-v11-0-7f0b26824fa4@kernel.org?part=3D20
+Cristian
