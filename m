@@ -2,54 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A318606A335
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEE0606A336
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VOYSnA2g
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pnx+LK+K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E776113139;
-	Fri, 11 Dec 2026 01:58:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 77092113134;
+	Fri, 11 Dec 2026 01:58:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8C35F1130F4;
- Fri, 11 Dec 2026 01:57:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DB952113131;
+ Fri, 11 Dec 2026 01:57:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796954267; x=1828490267;
+ t=1796954278; x=1828490278;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=eGuEOESPvFQdYtX04c5SGop/vRW5PsioJ9Hor3ebg+I=;
- b=VOYSnA2g2KF6x85sGK/Ml7FeXr8UbMbGljWenYhlbLmx5gjajmAUrW70
- sP6lQKydIMJClfGUc951mg0C1WGWLG/oPtmxZ9Unk1REoVFzOwXbp3rMc
- EjlQEkJdqVEoaSbIIkWdJY6VZKyK4XVwEDselmql0b6tVYBWRfHtIDJPS
- 7Ixh9W/Y/yiCRGmMUFHIYVySLQzI+LOjiGvNyKVSkzX4JVyXx0uOzhyv/
- dfCRzJmoJbhSxkFpMByl885j3kroDAxbaAOgLAadTPJBqno0MY6jvHuxr
- RAYBvV9s7RG03zkD8Qu2HG1vvShGBg2gq8qqcveTX8BL4ii0OLU4gK5b4 A==;
-X-CSE-ConnectionGUID: zpGFDONgS3KNVGI3ei40iQ==
-X-CSE-MsgGUID: MnZkj4BRTBWtCImFU1CS/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958170"
+ bh=vP1C1e1cGIvYP0dKVEe/d5Z9DKRNQ9EzTVJi3sLU0cc=;
+ b=Pnx+LK+K2wFa+saKvVUEsOdJVl2w7HLQoexMP74QKsZrzh29DMYGdK5N
+ XHgK9awiSqNyHAt3HxS40sUGPIcOU6M8Fw9eOh3H/aJqFKomt/hntcekZ
+ aogiMye34n2y+riXJloNsV1dHemERmAB/XeBmjHYQ3A9QXDfA3jn3tcAt
+ rmiZNKOS3i5pnkWPzkzVlhUb8BksS8/FQzI8TwErdLM3C80REhL8dmPpd
+ tw/aQCGBpBpXbePH8bGzLKu0PvUUFzDzeHYnmsgTyoneO/KKWHob87TTL
+ iTvIINPeW38J6qYDni61YtX81t312H4ytlKGmcHvMV3TAnJXUPk5AQAR/ g==;
+X-CSE-ConnectionGUID: czFEFq8lRkmVjAVly7z65g==
+X-CSE-MsgGUID: dUJSXhxSTxmEHgBaC2OGAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958258"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958170"
+   d="scan'208";a="5958258"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 17:57:35 -0800
-X-CSE-ConnectionGUID: okopHb/+Rb2ddS0GGFXsHw==
-X-CSE-MsgGUID: GCepFI1kTJSM88Ro1xyLPw==
+ 10 Dec 2026 17:57:37 -0800
+X-CSE-ConnectionGUID: Boyq34z0RHuSMfasfuHBPw==
+X-CSE-MsgGUID: T2JWp3ydRGqUyFmTI1FkWQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228819"
+   d="scan'208";a="7228843"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 17:57:34 -0800
+ 10 Dec 2026 17:57:35 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 09/30] drm/gpusvm: Add a DMA-mapping accounting callback
-Date: Thu, 10 Dec 2026 17:57:07 -0800
-Message-Id: <20261211015728.724000-10-matthew.brost@intel.com>
+Subject: [PATCH v7 17/30] drm/xe: Add Kconfig.profile options for BO defrag
+ configuration
+Date: Thu, 10 Dec 2026 17:57:15 -0800
+Message-Id: <20261211015728.724000-18-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -76,156 +83,191 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
+- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
+  work run
+- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
+- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
+  interval
 
-Drivers that use the GPU SVM core to DMA-map system memory for GPU
-access may want to keep track of how many pages they have mapped, for
-example to expose statistics or to detect leaks. Doing this accounting
-in the driver around drm_gpusvm_get_pages() / drm_gpusvm_unmap_pages()
-is error prone: the number, order and kind of the dma_addr[] entries can
-change between map and unmap (migration, partial unmaps, the iova vs
-non-iova paths), which makes symmetric accounting hard to get right.
+Update xe_bo.c to use these Kconfig options as defaults via #ifdef
+guards, maintaining backward compatibility with hardcoded values when
+not configured.
 
-Add an optional @dma_map_account callback to struct drm_gpusvm_ops and
-invoke it once per &drm_pagemap_addr entry at the exact points where the
-entry is DMA-mapped (sign == +1) in drm_gpusvm_get_pages() and unmapped
-(sign == -1) in __drm_gpusvm_unmap_pages(). Since the map error path and
-every unmap/free path funnel through __drm_gpusvm_unmap_pages() for the
-entries that were actually mapped, the accounting is symmetric by
-construction. The callback receives the full &drm_pagemap_addr so the
-driver can use the order and the proto field to distinguish system
-memory mappings from device interconnect mappings.
+Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
+set less than 2M by returning early from xe_bo_defrag_update() (and
+xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
+worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
+limit is at least 2M. A limit of 2M or more must be 2M aligned, which
+is enforced with a BUILD_BUG_ON.
 
-The callback must also be usable by the core drm_gpusvm_pages-only API
-(mm == NULL), as used e.g. for userptr-style mappings. Relax
-drm_gpusvm_init() to allow such users to pass a restricted @ops that
-only implements the page-level hooks; the full-SVM hooks (@invalidate)
-and the chunk configuration must still be unset in that mode.
+v4:
+ - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
+ - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
 
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/drm_gpusvm.c | 41 ++++++++++++++++++++++++++++--------
- include/drm/drm_gpusvm.h     | 19 +++++++++++++++++
- 2 files changed, 51 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.c         | 33 +++++++++++++++++++++++++++++-
+ 2 files changed, 63 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index de2fa2684e84..92f46aad71f3 100644
---- a/drivers/gpu/drm/drm_gpusvm.c
-+++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -503,8 +503,16 @@ int drm_gpusvm_init(struct drm_gpusvm *gpusvm,
- 			return -EINVAL;
- 		mmgrab(mm);
- 	} else {
--		/* No full SVM mode, only core drm_gpusvm_pages API. */
--		if (ops || num_chunks || mm_range || notifier_size)
-+		/*
-+		 * No full SVM mode, only core drm_gpusvm_pages API. A
-+		 * restricted @ops that only implements the page-level hooks
-+		 * (e.g. @dma_map_account) is allowed; the full-SVM hooks must
-+		 * not be set.
-+		 */
-+		if (num_chunks || mm_range || notifier_size)
-+			return -EINVAL;
-+		if (ops && (ops->invalidate || ops->range_alloc ||
-+			    ops->range_free))
- 			return -EINVAL;
- 	}
- 
-@@ -1240,9 +1248,12 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
- 		struct drm_gpusvm_pages_flags flags = {
- 			.__flags = svm_pages->flags.__flags,
- 		};
-+		bool contiguous;
- 		const struct drm_pagemap_addr *addrs =
--			drm_gpusvm_pages_first_dma(svm_pages, NULL);
-+			drm_gpusvm_pages_first_dma(svm_pages, &contiguous);
- 		bool use_iova = dma_use_iova(&svm_pages->state);
-+		bool needs_account = gpusvm->ops &&
-+			gpusvm->ops->dma_map_account;
- 
- 		/*
- 		 * IOVA is reserved for the whole range but only the linked
-@@ -1260,14 +1271,18 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
- 
- 		/*
- 		 * With IOVA and no device page the unlink above tore every
--		 * entry down, and that is also when the range may be folded
--		 * to one entry, which must not be walked per entry. dpagemap
--		 * is set before the first device_map(), so it is also right
--		 * on the error path, where the flags are not published yet.
-+		 * entry down, but the per-entry walk is still needed when the
-+		 * driver accounts the mappings. A folded (inline) mapping has
-+		 * a single entry describing the whole range, so it must be
-+		 * re-read for every iteration instead of indexed by @j.
-+		 * dpagemap is set before the first device_map(), so it is also
-+		 * right on the error path, where the flags are not published
-+		 * yet.
- 		 */
- 		for (i = 0, j = 0;
--		     (!use_iova || dpagemap) && i < npages; j++) {
--			const struct drm_pagemap_addr *addr = &addrs[j];
-+		     (!use_iova || dpagemap || needs_account) && i < npages; j++) {
-+			const struct drm_pagemap_addr *addr =
-+				contiguous ? &addrs[0] : &addrs[j];
- 
- 			if (addr->proto == DRM_INTERCONNECT_SYSTEM) {
- 				/*
-@@ -1283,6 +1298,10 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
- 			} else if (dpagemap && dpagemap->ops->device_unmap)
- 				dpagemap->ops->device_unmap(dpagemap,
- 							    dev, addr);
+diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+index dd3985e502b8..32bc358e6968 100644
+--- a/drivers/gpu/drm/xe/Kconfig.profile
++++ b/drivers/gpu/drm/xe/Kconfig.profile
+@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
+ 	  set kept younger than this is never backed up and can cause OOM.
+ 	  Only set if that risk is preferred over thrashing a hot working
+ 	  set. 0 disables.
 +
-+			if (needs_account)
-+				gpusvm->ops->dma_map_account(gpusvm, addr, -1);
++config DRM_XE_BO_DEFRAG_SIZE_LIMIT
++	int "Maximum bytes to defrag per work run"
++	default 33554432
++	range 0 1073741824
++	help
++	  Maximum number of bytes the defrag worker will process in a single run
++	  before yielding and rescheduling itself. Set to less than large page
++	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
++	  defrag move synchronously reallocates and re-copies a BO's backing
++	  store, which is not free. If a large
++	  number of BOs become eligible at once, processing them all in one
++	  worker run would hold things up for a long, unbounded stretch.
++	  Instead, cap the work done per run and requeue, spreading the defrag
++	  effort out over time.
 +
- 			i += 1 << addr->order;
- 		}
- 
-@@ -1705,6 +1724,10 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
- 				(addr, DRM_INTERCONNECT_SYSTEM, order,
- 				 dma_dir);
- 		}
-+		if (gpusvm->ops && gpusvm->ops->dma_map_account)
-+			gpusvm->ops->dma_map_account(gpusvm,
-+						     &svm_pages->dma_addr[j],
-+						     1);
- 		i += 1 << order;
- 		num_dma_mapped = i;
- 		flags.has_dma_mapping = true;
-diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
-index b43432af5637..fb6c1fa78e2d 100644
---- a/include/drm/drm_gpusvm.h
-+++ b/include/drm/drm_gpusvm.h
-@@ -75,6 +75,25 @@ struct drm_gpusvm_ops {
- 	void (*invalidate)(struct drm_gpusvm *gpusvm,
- 			   struct drm_gpusvm_notifier *notifier,
- 			   const struct mmu_notifier_range *mmu_range);
++config DRM_XE_BO_DEFRAG_INTERVAL_MS
++	int "Default delay before defrag worker run (ms)"
++	default 25
++	range 1 1000
++	help
++	  Default delay before (re)running the defrag worker, in milliseconds.
 +
-+	/**
-+	 * @dma_map_account: Account a DMA-mapping change (optional)
-+	 * @gpusvm: Pointer to the GPU SVM
-+	 * @addr: The address descriptor of the chunk being (un)mapped
-+	 * @sign: +1 when @addr has just been DMA-mapped, -1 when it is being
-+	 *        unmapped
-+	 *
-+	 * Called once per &drm_pagemap_addr entry, when the entry is
-+	 * DMA-mapped by drm_gpusvm_get_pages() (@sign == +1) and when it is
-+	 * unmapped (@sign == -1), so the driver can keep symmetric accounting
-+	 * of the pages it has mapped for GPU access. The @addr->proto field
-+	 * can be used to distinguish system-memory mappings from device
-+	 * interconnect mappings. May be provided in both full SVM mode and the
-+	 * core drm_gpusvm_pages-only mode.
-+	 */
-+	void (*dma_map_account)(struct drm_gpusvm *gpusvm,
-+				const struct drm_pagemap_addr *addr,
-+				int sign);
- };
++config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++	int "Upper bound for defrag worker interval (ms)"
++	default 15000
++	range 100 1000000
++	help
++	  Upper bound for the (exponentially backed off) defrag worker interval,
++	  in milliseconds, so repeated failures don't push the retry arbitrarily
++	  far out. 15000 ms = 15 seconds.
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 434167275f16..4f7f81ff3997 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -61,17 +61,34 @@
+  * Only pages a move truly reallocates are charged; pages harvested from the old
+  * backing are free, so an object larger than the budget is upgraded in
+  * budget-sized slices across runs.
++ *
++ * Set to 0 to disable defrag completely, otherwise must be 2M aligned.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#else
+ #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++#endif
++
++/* Defrag is compiled in only with a size limit of at least 2M. */
++#define XE_BO_DEFRAG_ENABLED		(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M)
  
- /**
+ /* Default delay before (re)running the defrag worker, in milliseconds. */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MS		25
++#endif
+ 
+ /*
+  * Upper bound for the (exponentially backed off) defrag worker interval, in
+  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++#endif
+ 
+ static void xe_bo_defrag_worker(struct work_struct *w);
+ 
+@@ -1257,6 +1274,10 @@ static void xe_bo_defrag_fini(void *arg)
+  */
+ int xe_bo_defrag_init_early(struct xe_device *xe)
+ {
++	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
++	BUILD_BUG_ON(XE_BO_DEFRAG_ENABLED &&
++		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
++
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+ 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+@@ -1294,6 +1315,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
+ 	unsigned long delay;
+ 
+ 	lockdep_assert_held(&xe->mem.defrag.lock);
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	if (xe->mem.defrag.suspended)
+ 		return;
+@@ -1372,6 +1394,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  * xe_bo_defrag_supported() - Whether background defragmentation is usable
+  * @xe: xe device instance
+  *
++ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
++ *
+  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+  * platform that requires CCS save/restore this interacts badly with CCS
+  * metadata migration (which is currently broken for VF migration), so disable
+@@ -1382,7 +1406,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  */
+ static bool xe_bo_defrag_supported(struct xe_device *xe)
+ {
+-	return !IS_VF_CCS_NEEDED(xe);
++	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
+ }
+ 
+ static bool xe_bo_needs_defrag(struct xe_bo *bo)
+@@ -1415,6 +1439,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 
+ 	xe_bo_assert_held(bo);
+ 	xe_assert(xe, xe_bo_needs_defrag(bo));
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	/*
+ 	 * Under the dma-resv lock only the dying-BO path in the worker can
+@@ -1454,6 +1479,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
++
+ 	if (list_empty(&bo->defrag_link))
+ 		return;
+ 
+@@ -1473,6 +1501,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
++
+ 	if (xe_bo_needs_defrag(bo))
+ 		xe_bo_defrag_add(bo);
+ 	else
 -- 
 2.34.1
 
