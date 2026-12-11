@@ -2,102 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1774E606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 05:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A38606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 05:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EDdpoJ8K
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EzoLvGWm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 01B8810E060;
-	Fri, 11 Dec 2026 05:16:56 +0000 (UTC)
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com
- [209.85.222.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75FCF10E06C
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 05:16:49 +0000 (UTC)
-Received: by mail-qk1-f173.google.com with SMTP id
- af79cd13be357-94961ed97bcso58658085a.1
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 21:16:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796966208; cv=none;
- d=google.com; s=arc-20260327;
- b=FpklaM25yC6xLsgLA+dMAzd+XZ/SaHpumuHg59JAlfFWVSIT19ODwW4Ta0xh3Pgx2w
- Us7cFSRNDzTf5zSWrQ+pmcosvitJ8sCB7QJrPl+tOhS4/Pm/JHQBVLnGssclL5+XmQHN
- yfPnxsAWes6dCLqHzGaWWGtgJ59uxCCqO1nIBw6GFPBjuqPqQLlOvPxn2U6BfGzWNn5z
- E7G5mv/NpPA/bwyvWqrVEFqF9vGilDcfLA9Qn3+YyYx/mBQYT7fMqj5r4wI/+QqFY9py
- vkF6SNOtplqQEH39Uax//CM2UR11rrHybWvQDhiKGTaZPbBn6aSCUOGfVbKdcoy2JUfz
- 9JPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
- fh=wmXgqbYIrg+uj27+FKzKoL7M9kUc2x+khaMrCswfd0w=;
- b=A0WVJzV8+SCgy8Wm0KqBDcI0a3i6L8rhNrAChaocSkoh2UmTNkI/pYiARshaU7d9El
- YD4Zp2E0oKyKYuwnqr6ysr6affb8yMLEuC3KOPTyQVC2eV9k29sUyBzlebsItG72eiaW
- jdh64E+iYqoFDUZhU+QbnlCkPGuzRVlM+BUyBhNIWBy7WbWgmJtSbrgesLREwrEPiUtK
- 5miJmS/0GxxXjafwzJxbBO5VkVPiN+emM5yHqym3d2Q1J6pl8NXeBiz7e8L4Q1Ox532i
- cS4ySb5sUDaVBI5xf6zzrqENE+VsFbFUahrvVmwid2s9uL6myoFytCwd08pBK3WoATBe
- +Upg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796966208; x=1797571008; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
- b=EDdpoJ8KdNXdnhlFwzX9IHX3jjx4mLKJeKj1dF+LehenbA8uBr8ag7BctpIRFvHaoz
- i5x9J0EhWfaneGrOkhlWVIEjl8Au3/F99AhmkI4R+pQlz/mkIW437Gb1NAuro7iSpT7C
- /u/EkIGfZZgebkxJXZxfaUtLC/9rX/wwyBpR8jlRXi5oqkgBWj8BfGMTPoFBYPcOdae3
- Z6szxOMPNMLCx0nJ6pF+vplVpUpuMz2x5/nYAqFd1Ugg+lE4HpgeUbkSP81AWqzYLIkS
- j2Y1XI9JKQSrZybfcyhqfL40WLfwWMA6vSRzjp5Z7VaLvGyBgFyl7+me0VYfp78M1HV8
- 0AIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796966208; x=1797571008;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
- b=S8W7PSl+Ww3BX31Hps1v5lRFz2ctBFdG3+bGwKvQcSW3kfa9+Jw4X5OFC/VAED3lLU
- rr48BILv5r/x6nvfHSf/SCj/4Zv3D+4bWqV0E6m672H7Pcuir92vukthmdmIx2jPoyRK
- 7YVFM7PF8WFI9zwhhnTDNOF3Sg9DCmvdqWzZx3YOVWE2fymiHKE3hDM0rHlxhb6671zv
- VRRQ5tnPcBV7UKcCWcW0TFdd6nw4hEr3uWiJUz8yUxqIQ9HmUhWuZOydIDiUso1p46i/
- 7IC/xYxPFFWiq+SxtUOjDqlj87dfsTko8p3B8lIMN/JYzZUXRyBJNbSgy3Sow5SJtD58
- vNsA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHHzQ3EIIy3Hw/JWaZzg59Bsxyhr3F1bIGEZ5X1PB8I0G3BCJaPrzTXesTY0NATecAYNrJhQwC3fy8=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+K/kgAB45UcRMO4NG+ENoNfrJvFaoX3L6uqWuuz8yH+GI5vWuO
- m5cPPf1e+WRVcnZV7voIiLs6ZURkL1UOOuWo2ez/3qxOBRikZHz25H/IIOWE4T5mDn+0sWFJsd1
- +Pu9iupIFjCoKkwISQjE5yXc8ZS12+Xk=
-X-Gm-Gg: AZFdTZcMxGxVxDKU2BtE9ZRhA2eIU9Fy89xkR3KpWU0hWmca/WMJYNGmzz5wWL8zd6i
- VVyw0KummBJeJcoaO1HX0fc/u2bJOStxWmS58VGNJeL9ELCyp4lZAnsCkw/8Vyzv5Ff2VhDWjOO
- 73ieJs4k/QwRmgd0FjqUTsDeuG01nf/csa8OdfvaZdSHTC8IWSxJkH1HRGU64tRzDCGhQbIyYc2
- EesSO7XmUgJZWdrmOT3lzgAOVAHxM/knV6ehzNt9RkxMIF5AXOeIJu7xbOEsT1T36prRmFCKCVX
- H7CC0fgxfzY6EFX3YLOwYwyJ4+AQddb4zN0c5cDQ9Bkk54cDBcmJI5hMFrvQCEf7M8QMd2rDwvK
- +TkpVXfnPaD5sWjTcnJThS8mfgGKqLLtj9D33cc57bO2l45kCpSVJH7164ktkjoz/5uN1Nag4av
- crfDyIaOBQfs47hyGcTwb4jw==
-X-Received: by 2002:a05:620a:6cc2:b0:93c:7040:bf7b with SMTP id
- af79cd13be357-94ae6aa8021mr205680185a.9.1796966208329; Thu, 10 Dec 2026
- 21:16:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE29810E188;
+	Fri, 11 Dec 2026 05:53:56 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010005.outbound.protection.outlook.com [52.101.46.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB7AC10E2D5;
+ Fri, 11 Dec 2026 05:53:50 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k4zdWygH8Xbd5KhFvAL9Y3+6zGFUwG63yQHScQ65WIXO5UeO0xoFLNI89pprh0vDnIIC6uGzutcrQJYfvn2UXtaxkl4wBJiS/NPI+GH63Vn1cMNmpsJbTga+UXmRnIzx5exNRzBzDld378dbMZg5uFUeTfrT0araP7k+i/uwLfqJxfD8aANQxkK+mfIAjm/+uISm5xudyxfUueD5ymjMg+TXitDMcMs2AGv358FfT5NAo46qgSZS33wrmSyYu/yF5hUP4uKFRKiXMI9RoBFBiHCAT0GBhFse5eXTD3aL9fOUukZOpHEuO8JVMi+A1+1hrHCZ/H6GAcFk00c4ffFfvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WHY4wwTZXzElkyJDWCv0DZacmJ/cSWyIT9VVftrO3Xw=;
+ b=Fm4l+7aWfXaA/TQyM8cho6byYdZHsC1UkZIOdRz+gaIldoHi32GY4msADmp2ZwLrWMqaffWDalc/oJeFUADtOWCumXkv2G7ywaENwYY9BLmGTQ2OdNglgvfeyFtK6jzTMM/c74c8zRGsbhWel8Bs6N3PoAnnszHXKmyYesSan1V3wttG4sJCj2m/Z0o2c7U0z1ZcLNnYSF2/nP8KJ2aH5GWLE/q7OHsl6tgUx8A9v9rzumJq4Udn1+betD7OfFUOhqF/0K2diCLB7F4oZ207YV3YbUnpXqisxbAX2ttU93MfeEHnKza4W6rjgHivUf0IAWfWZSebdn672Nw2CXIFSQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WHY4wwTZXzElkyJDWCv0DZacmJ/cSWyIT9VVftrO3Xw=;
+ b=EzoLvGWmtwfPAhacXJc9+SSuqapeDagwp7FgsMeupOlq4Ru5tDEfKJOosnXiEN09Vn1WWE2acY0AjF20jczgTqX8x61NBl1FmlDRbLWr//3vo/dwAPAMRPvvX70MlF5mM9++63wLDaZQtx2KSGJpm2C77rADf+iDvA4mEsu2G2d2LlFgYD4MAOI4h31oq2XDBNj2gKbB5fS+i8UNHu5U3sOcCXIGsqZBnj2JEKOJAXj9nfLr0kxodxYn5tHrjkUJhrCrAThBt7bkJQBjgLWu2kc16E3Wx8hJknwm0o7/tJZSecThFT/lgt+2okVOURpFxYT6hy4bxM714MIX9mdYog==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by CH8PR12MB249853.namprd12.prod.outlook.com (2603:10b6:610:702::12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 05:53:46 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 05:53:45 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: devicetree@vger.kernel.org
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>,
+ Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>,
+ Svyatoslav Ryhel <clamor95@gmail.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Dave Airlie <airlied@gmail.com>
+Subject: Re: [PATCH v2 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
+ while the GPU is powered
+Date: Fri, 11 Dec 2026 14:53:35 +0900
+Message-ID: <1U1eYbfLSGe_yTknxWab-g@nvidia.com>
+In-Reply-To: <CAPM=9tyo+bQ=-2M1CnvDTwutKG3vZiqXypSLUdsVfm4Bg7FwkQ@mail.gmail.com>
+References: <20261016160700.3831336-1-sashal@kernel.org>
+ <vaif4BJtRCizzGlGyucUTw@nvidia.com>
+ <CAPM=9tyo+bQ=-2M1CnvDTwutKG3vZiqXypSLUdsVfm4Bg7FwkQ@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: TY6P286CA0013.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:3b8::14) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
- <CAPM=9tyN6OmP5j=bG+Jev=0oBMxzWv3TV0cRK8KozdPvKcxeYw@mail.gmail.com>
- <pId5Ep6SRVyZFHputFkh0g@nvidia.com>
-In-Reply-To: <pId5Ep6SRVyZFHputFkh0g@nvidia.com>
-From: Dave Airlie <airlied@gmail.com>
-Date: Fri, 11 Dec 2026 15:16:35 +1000
-X-Gm-Features: Aa3M54pTjYqXPLqXo-1n_84Bmh3Padf4l7iw5u6w96TRVZK-XWPhRGtU2xodZtA
-Message-ID: <CAPM=9twf95G-OdLutU78nfJNd7y=z4MM1toGXHzNWaK_UEPjXA@mail.gmail.com>
-Subject: Re: [PATCH 00/19] drm/nouveau: Enable the GV11B GPU on Tegra194
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: linux-tegra@vger.kernel.org, Lyude Paul <lyude@redhat.com>, 
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, Thierry Reding <treding@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|CH8PR12MB249853:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8253fc3b-f26e-4b9d-7b78-08df574b1e63
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|376014|7416014|10070799003|1800799024|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|261026140227099003|56012099006|261022105027099003|261028144727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: gc1yxG3cy6fn6mW40Q1oSEYCmo3bkjm/ovTUNSHdZFSomjhVa30NluKEKG6/jF7qDEdgCEvgJq44KUoNMoEPDCbSncd9uK7HG8uRVsYOzLaMNnemdxxyMDJR7AwT20H6MJW42YjA7dPKcPzZ7jvbpblgbDatqrPAgnJiXSdujG1UyVQZS/szkoxuO4hZ7KMJWyHTvEvtxtag5cteXQVlOxOwo/1kR/PabqlDkXFYE29lvCsemYe7xM1niYnJxZLsYgDPVNdhg+XZXC/TdhR5IICtWCeOOQVef2Z0BeSp7/5tyX8m8N4ZND9i42bT9sKLVsJzZO/E4to7kS3/eCrF/M17joChl4K0l3XM5qte9Y+TfsZxVdwMNkHENwKEksrlxFf2l0ML9harvatReDWn7AaEafyjYxjrtyv3x7pe9UYsb27jbeVLnI3btGSlhjn2r0IDhaCh6/x9HC4dMTsigG2utmVILVk9nnD8gjnMnyJP5oTTySBL8q4ftQZ9MBy7qNyORGyX20e3vRcYtq2iyCwfhzq/YeuBHK8JYWU19V9e0LTZTz4lce1IsgSQxTM+tveLCq768jmZkPZGfuUjdA8Y6nxN57Xh6dRNLfLBPTft/DzZEsudTbc++7mDB6P3qnW+bopMjRv0b4prMi7qebZ8MhTkdvd7S4SQ/A1x3Kc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SJ2PR12MB9161.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(7416014)(10070799003)(1800799024)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(261026140227099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dEtNTTRGcFRVY2hsaU8rMHpoRTRwT0RnU0N4N1Y0UjgzUHNHV2MrWWUvSisr?=
+ =?utf-8?B?MzgrQ1QxNG9idFM3NmdBMEZiVGV0RHVkV0FSazNDdlFRK1VOeGRCbjJTQUFu?=
+ =?utf-8?B?L0FGN1VObzFaZ2l1SE5ZRkFONE9Kajl4TUY2eVR5MHhnODlwYmFNT0ZwUHQr?=
+ =?utf-8?B?QndNWlFFcHpucERPZWFwNUJDSklUN1lEVEVoQlJyNjFUUmNlSmIrbytEUk10?=
+ =?utf-8?B?Yjc5OGMra09icUZwL3dEVUdGenVjQjA1am43M21vZHJBeUxwQzRDdURDQ0tR?=
+ =?utf-8?B?UVg5ZjZrQ0J5SlhDZmJlRUtOTzJScWVrS082bFpjWU15aUY0TitQZnlqOXlP?=
+ =?utf-8?B?RmxFQjZFWnd2bHJUVk8vTFplNnpHNFNrWVI5U1kyYVYzNFRmQWlhbEQ5bVpG?=
+ =?utf-8?B?TVovT1Z1STVONnhWZ0tGcmNITjBhbmd1ZEd6OUhNdCszSkJYL1MxT0l4Sjdu?=
+ =?utf-8?B?aGxmUThGZ1NtdjNjR1ZnaTRlSmhrdlJLNENTcVJ3ZlEvMGFuQnJOamw2dU5I?=
+ =?utf-8?B?QmpJU0pZdWJwTG9hNjczM282V3RWSWZNMlNEQ2xCbHBPSHJWWDhvVTZ3eHlj?=
+ =?utf-8?B?aWFqdTZ5YlB2YjczRDFJOFErbFBKQWpyZmRlMFR6djJZTlhkaURVTzUvdjRX?=
+ =?utf-8?B?RWFPS255M01wc3A1OGNObjByWEJ5THc5RUxZcWJYOG84VFVKejIrNTcvMm9j?=
+ =?utf-8?B?RC9BRGluNlNvSXRKaytVb1c3OStaamZGWk5GMTVQMjNIcEIrMXJvdkowVWN1?=
+ =?utf-8?B?T09hQzE3Vk1HQSs2VWtjL0V1U2NaMUQ1MDliSUFRMC9BSyticzEzVDMyMmxL?=
+ =?utf-8?B?aDF0NExMTVpuekEvbkhNZmI4SVluTHVZT2JQYVhQdE1pWlQ1VjZUZDZWamM2?=
+ =?utf-8?B?aCtCZ2oyRHE1N3FTQzRHZlh3TW96N0Z5VHVmTzFycFR0c25RYzlqQm5GL3la?=
+ =?utf-8?B?TVM3aDNnb0JKSDBkQ3hzSHRmK0hsczRwZEhvUWNVVjJSdkJvaGlaME1vN2dI?=
+ =?utf-8?B?dTljOHgxaExsOTdMUXJVa2tEaDAvREc3U2tnZmRVRVl3RTZkVHBBMjJmMTlB?=
+ =?utf-8?B?bTBNTFI5U2dVTXViMVVWc3hyZTk4VTVWc2dDeVpTejcybTEvMW54T1pnZUtN?=
+ =?utf-8?B?RHRoc3FyUnhtMmJmRWRCZnNCVngvazlJU1F6VkcrdXd2eU5FWHEwS3J1SkJM?=
+ =?utf-8?B?QUMwVnZ1NkFFQ1pmQWtyVGk3eDZObkd2VVpPSWo4L2VJVlZlSW4ybnB0eHh3?=
+ =?utf-8?B?MjR4T1B6UFZhWlhOZitibmNkRHZEY2ErQ21wTWs5TnRJUzNzcUdnSEpFNUU1?=
+ =?utf-8?B?MDVvQ3pxVmxoZHpXRUZWa2tIK0EybnFpdWZoTElxZ20wYnhQRmVIWFBiOHZZ?=
+ =?utf-8?B?aHdGdSt0RmF6SWM1VVNLck5mMnhwd3pPQmw4c1JzNkZKRW8xVi8wdFdRL09p?=
+ =?utf-8?B?MktjMU5BOE10UlpUakpUTGNMZFNtOEFHNkJHNE1xUUlOWERvRGQ1Vi9CaGRI?=
+ =?utf-8?B?cUhsY21ZRWYyVXJhQTlIanh5azl2cVpNR0ZHdlMxMEVGUG5iaUpTZnkvZ3RP?=
+ =?utf-8?B?eitQbEVBZUM2cDE3ei9kWGpFZ01qUVJZMmRDZEFTZERhMUtvWlJiV3ZZeDNq?=
+ =?utf-8?B?eFptRlRON283N2ZmVTlSMUhnQzA5N2JPYXJ3S3lTdE1ub1JoRkYzUWRaUTFs?=
+ =?utf-8?B?K1VCeU5XaDlkMExaVzE0MThGbitFQkErWTZUOHpCTk5mSHRGRHkyT2J5dkFD?=
+ =?utf-8?B?Y000OTNmWThaRDRWcFJtYk9hUUtCalR5ZzdjYTRsdXU2eXR4eDRqYVBCU3BE?=
+ =?utf-8?B?dlptem01TTZTdldWcVg3V0FBSTliTThMZmF6ZU90NXdKMjV2T3dRa3JhNkpQ?=
+ =?utf-8?B?UldlYys4K1U4QTdxcnhtTm9kM1M3NTJFVUtXTkthUzhKRXFIZVhvSDdxemtn?=
+ =?utf-8?B?eEhReG96N1h0bkZEd0NwSVpCc1VsaW9yNnFSOFhVUWR6MG0zV0RscXVobm9S?=
+ =?utf-8?B?WTJXR0R6Zk9QWGFNOEU2cjh5WnczZk5JemZiVk1iT3o1enRva2JQZGpkakNt?=
+ =?utf-8?B?R05Xck5KWDF5bXlvZnlPV05vWTBDRitJclgwWDg2ZlA2eGNuRFNmTFlmSy9k?=
+ =?utf-8?B?aitFbmdxbzBETklsSzdHWFJHV0pvVGVWK0RLUmV1Q3dBRGlCSE4wemxvQzZ6?=
+ =?utf-8?B?NG40czZCeVpNa1VhcjNNMTZEL0RrNVBQOWMxYWtUNXNhazVrRkRqNjFnZ0x1?=
+ =?utf-8?B?NTlwWWE5VnZjUUdWWU9kald4MTlPWTZSVkRyUjZRZURpa2FHNU03RDhuNkw3?=
+ =?utf-8?B?emdmRStVb242Q0RnN1ZKZnBUbWhreHdWcWR0MG1SVTRTdnprTGd5dmhDbzU5?=
+ =?utf-8?Q?1JjemkdlF0qKPSO3CasPCpbviq7yAfNZKqOV9A8oIT3/7?=
+X-MS-Exchange-AntiSpam-MessageData-1: cRebwI8Zw25FJg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8253fc3b-f26e-4b9d-7b78-08df574b1e63
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 05:53:45.7720 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fcDdzc5l9jGAO0nyREBg+pIIhhRNmi/FnQJuUyD0WAOmTtxv6zbck2721jTksW4l+GH47yehRpUxbV6NCO4woA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB249853
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,53 +145,79 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 7 Dec 2026 at 18:31, Mikko Perttunen <mperttunen@nvidia.com> wrote:
->
-> On Monday, December 7, 2026 2:25=E2=80=AFPM Dave Airlie wrote:
-> > On Wed, 2 Dec 2026 at 15:26, Mikko Perttunen <mperttunen@nvidia.com> wr=
-ote:
-> > > This series adds support for the GV11B GPU on the Tegra194 SoC.
+On Friday, December 11, 2026 1:45=E2=80=AFPM Dave Airlie wrote:
+> On Thu, 26 Nov 2026 at 17:09, Mikko Perttunen <mperttunen@nvidia.com> wro=
+te:
+> >
+> > On Saturday, October 17, 2026 1:06=E2=80=AFAM Sasha Levin wrote:
+> > > Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
+> > > ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails t=
+o
+> > > bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipse=
+t
+> > > (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
+> > > 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads i=
+n
+> > > nvkm_device_ctor() stall until an asynchronous SError. How often depe=
+nds
+> > > on the board; one board fails on every boot.
 > > >
-> > > - Patches 1-2 fix GV100 fault decoding.
-> > > - Patches 3-5 address programming of non-VRAM aperture IDs.
-> > > - Patches 6-10 update CPU coherency setup and allow use of coherent
-> > >   memory for USERD.
-> > > - Patches 11-13 are related to GV11B having no CPU-visible BAR2.
-> > > - Patch 14 adds the GV11B chipset and MMU configuration and lets the
-> > >   Tegra suspend and resume callbacks skip devfreq on GV11B.
-> > > - Patches 15-17 boot the ACR loader and PMU firmware, and have the
-> > >   FECS/GPCCS/GR setup.
-> > > - Patches 18-19 complete the Tegra platform configuration for GV11B.
-> >
-> > I started reviewing this, I've pushed 2, 3,4,5 and 9 to drm-misc-next.
-> > I already had 9 in a local tree for spark,
-> >
-> > I think 1 just needs some fixes from Sashiko for turing if needed?
->
-> I don't expect it to break anything for Turing -- looking at official
-> headers the engine IDs don't have the high bit set unlike what Sashiko
-> suggests.
->
-> OTOH, it's also not really for this series. I'm planning to send other
-> fixes later so I can add the missing Turing path changes to the patch
-> and respin later.
->
-> The same applies to the other Sashiko findings; they shouldn't break any
-> existing platform and I think they are better addressed with separate
-> fix patches rather than changing the patches in this series.
+> > > nouveau powers the GPU up with the fuse clock gated: since commit
+> > > 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra f=
+use
+> > > driver only enables that clock around its own fuse reads. NVIDIA's
+> > > downstream nvgpu driver enables the fuse clock along with the other G=
+PU
+> > > clocks whenever the GPU is powered. Do the same: take an optional "fu=
+se"
+> > > clock and keep it enabled from before the GPU rail is turned on until
+> > > after it is turned off. The clock is optional so that device trees th=
+at
+> > > lack it keep working as before.
+> > >
+> > > Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
+> > > this patch, the GPU failed to come up in 27 of 109 boots; with it, in=
+ 11
+> > > of 291, none of them with a garbage BOOT_0. On the board that failed =
+on
+> > > every boot, 38 of 40 boots now succeed. The remaining failures are
+> > > mostly a register read that stalls until an SError; wherever the cons=
+ole
+> > > shows when, nouveau had already finished probing. Such stalls also oc=
+cur
+> > > without this patch and are a separate problem. The Jetson Nano, which
+> > > shares the Tegra210 GPU node, still works (24 of 24 boots).
+> > >
+> > > Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
+> > > Assisted-by: LLM
+> > > Signed-off-by: Sasha Levin <sashal@kernel.org>
+>=20
+> Since the later tegra enablement seems to depend on this, is there a
+> plan to land it
+>=20
+> Acked-by: Dave Airlie <airlied@redhat.com> for the nouveau bit if needed.
+>=20
+> Dave.
 
-Okay I've pushed every patch in this series to the 7.6 -next queue
-except the last one and the precursor from Sascha,
+Sorry, I told Sasha I'd respin this series but got carried away checking=20
+what the exact HW requirement is for this clock.
 
-If we can work out the plan to land that, then we can push the enable
-one, if you feel we can push the enable one with the clock fix, I'm
-also okay to do it.
+In any case I think it would be fine to apply just this nouveau patch=20
+separately. It's a conservative approach and shown to work.
 
-Dave.
+In such case,
+
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Tested-by: Mikko Perttunen <mperttunen@nvidia.com> # GV11B
+
+Mikko
+
+
+
