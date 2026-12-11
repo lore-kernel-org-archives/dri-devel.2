@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B936606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640E5606A325
 	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3FVZKGU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrntukJL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2745110EDF4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5EA71113479;
 	Fri, 11 Dec 2026 15:36:55 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B3AA11348B
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:36:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA2091134BD
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:36:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E203D62044;
- Fri, 11 Dec 2026 15:36:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1025A1F01567;
- Fri, 11 Dec 2026 15:36:41 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1F6BB618AE;
+ Fri, 11 Dec 2026 15:36:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452081F01562;
+ Fri, 11 Dec 2026 15:36:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797003402;
- bh=ZLSjPle1krVNVTgdP2NkfUZ3M9w3y+3WJPJHN8BJ7Jc=;
+ s=k20260515; t=1797003405;
+ bh=pt3lRRmnGN/7XU6vQzcbF0xHcJ68aFVzurPMPle9rbU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=S3FVZKGUcpyV/8IHwmiAbcmBYYdmZsIWu7Qc7E4xY4n8+sz8VSmas8AFbl15rMgbz
- oiySWBx1nXXbHtniHXA0jX2jIx8f7WefijLxMAzbRfODDuYiyqOOr0Q+DtXqsR7E8m
- apte6ULqh7z1Mxmv8wIT6zsMNII7gL0RLL/RGwVoOMDc/tHdTAYg9pJYBFt7XHTO+7
- 6DBbmuZmz59zGva9UzMwbBu/Uy/f7FzNq1uiJOaD9SCiXuC5Jk3OWgHpwWuX5Jjs4x
- oiNs0TZCtUjvyUnHu/P7NkpHNbrps33WOEzl81fFFsngcd8xL885wycDig2FxEvgkX
- 4TjA+dLA9Xq8w==
+ b=HrntukJLo6zoCegFEv7Zgo0vKYOTYkkz9E76FWxZGMkY6FEcEiHLT87xIcCm5CXKU
+ LytyFCri6fMqgbYx8rNGx+MXZ9jH8J+EOCe3Pi1YX3+/ySSeo0g0M7Lg9z+WVLHVOR
+ 1qhywRIARVGqsG691r0FUyOb/0kSxnYTZC87LgE5sL9kIcUR2bTXs8D0EAmzTsegXk
+ 3uaq7iGRjLRXcnMS3EmQBEkDe+GLRys0OS4gBnJwXKZ5FeIaOEJFY/euAdnF/U6gLQ
+ qbZvSOu79rTIWt1/wJ51meUXL16thvwmqSdb0N9FYSBJZUKQtdkzxPlo0QO8jNeZg4
+ tWLIe32/zyNYw==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 11 Dec 2026 16:35:38 +0100
-Subject: [PATCH v11 17/30] drm/bridge_connector: Implement hw readout for
- connector
+Date: Fri, 11 Dec 2026 16:35:39 +0100
+Subject: [PATCH v11 18/30] drm/atomic_sro: Provide helpers to find the
+ refresh rate from a clock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-drm-state-readout-v11-17-7f0b26824fa4@kernel.org>
+Message-Id: <20261211-drm-state-readout-v11-18-7f0b26824fa4@kernel.org>
 References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 In-Reply-To: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -49,12 +49,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9509; i=mripard@kernel.org;
- h=from:subject:message-id; bh=KEatr8kc12fyFC6e1G+OB7QebxgyU12DdexcuPRqgQY=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEl4/Bd6prGj79V5oNt9JExsOmyfzD0iF7+LuT517R
- /Ya753mjqksDMKcDLJiiixPZMJOL29fXOVgv/IHzBxWJpAhDFycAjARj0jGWhHl9M7JGacXnuLo
- nxsbmtglv/Vm6Drrmfo9+yXPCKpyc/kxucmfWN5ZxXY0XemO0YH5jLWC2wWPmx7JXug/eebPryH
- rWM1tr2+/ZCkbGyQvu+Bav3BU7/6Z71YZhS7Ib1lx5OFsa2MA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=23044; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=E+2O7kAmhAbEkdL68oS1UOk/woEkUKziKk8jt49+Ko8=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEl5TU/8H28xW7azcbzIjWKpz8XeBfZPentf2WtK06
+ E9YX7xfx1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZjI1LeMDVu+N70/Pq+DRbQs
+ dldFVcZmVv3IvUe+Fxs71MZOk1n7qLb2mdvWFVoZQfeOnmL/w2LBxNiw+468mbTW5uv/X6ZKfKg
+ Kf8p0ailTxNFd/vwTC3OSuvknPnJL5Ft45O61cufQ2Ih8/0kA
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,257 +75,672 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_bridge_connector allows to create a generic connector from a list of
-bridges.
+The timings a driver reads out of the hardware don't hold the refresh
+rate, but a display mode needs one. It can be derived from the rate of
+the pixel clock instead.
 
-However, it's a somewhat virtual connector, and relies on the bridges to
-implement its various capabilities.
+Provide drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance() to
+match the pixel clock rate against the ones of the 30, 50 and 60 Hz
+standard refresh rates, with and without the 1000/1001 factor, for a
+given mode size. The tolerance is a parameter, since the accuracy of a
+clock depends on the hardware.
 
-What we actually want though is for the last bridge implementing
-hardware readout to fill the connector state from its own state.
+Add drm_atomic_helper_sro_find_refresh_from_clk(), using the 0.5%
+tolerance VESA DMT defines for the pixel clock.
 
-Thus, implement a new op for bridge_connector to allow just
-that.
+Add a KUnit suite for both, running on a mock clock. It needs the common
+clock framework, so it has its own configuration option depending on it,
+instead of making DRM_KUNIT_TEST depend on it, which would disable all
+the other DRM tests where it isn't available.
 
-Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 65 +++++++++++++++++++++++++-
- include/drm/drm_bridge.h                       | 32 +++++++++++++
- 2 files changed, 95 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/Kconfig.debug                      |  19 ++
+ drivers/gpu/drm/drm_atomic_state_readout_helper.c  | 181 ++++++++++++
+ drivers/gpu/drm/tests/.kunitconfig                 |   2 +
+ drivers/gpu/drm/tests/Makefile                     |   3 +
+ .../tests/drm_atomic_state_readout_refresh_test.c  | 323 +++++++++++++++++++++
+ include/drm/drm_atomic_state_readout_helper.h      |  15 +
+ 6 files changed, 543 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e6044444..c1c208abf75c 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -9,10 +9,11 @@
- #include <linux/of.h>
- #include <linux/property.h>
+diff --git a/drivers/gpu/drm/Kconfig.debug b/drivers/gpu/drm/Kconfig.debug
+index b909cd0a619f..7d9d40258fd1 100644
+--- a/drivers/gpu/drm/Kconfig.debug
++++ b/drivers/gpu/drm/Kconfig.debug
+@@ -82,10 +82,29 @@ config DRM_KUNIT_TEST
+ 	  please refer to the KUnit documentation in
+ 	  Documentation/dev-tools/kunit/.
+ 
+ 	  If in doubt, say "N".
+ 
++config DRM_ATOMIC_SRO_REFRESH_KUNIT_TEST
++	tristate "KUnit tests for the DRM state readout refresh rate helpers" if !KUNIT_ALL_TESTS
++	depends on DRM && KUNIT && COMMON_CLK
++	select DRM_KUNIT_TEST_HELPERS
++	default KUNIT_ALL_TESTS
++	help
++	  This builds unit tests for the DRM helpers deriving a refresh
++	  rate from a pixel clock when reading out the hardware state.
++	  They run on a mock clock, and thus need the common clock
++	  framework. This option is not useful for distributions or
++	  general kernels, but only for kernel developers working on DRM
++	  and associated drivers.
++
++	  For more information on KUnit and unit tests in general,
++	  please refer to the KUnit documentation in
++	  Documentation/dev-tools/kunit/.
++
++	  If in doubt, say "N".
++
+ config DRM_TTM_KUNIT_TEST
+ 	tristate "KUnit tests for TTM" if !KUNIT_ALL_TESTS
+ 	depends on DRM && KUNIT && MMU && (UML || COMPILE_TEST)
+ 	select DRM_TTM
+ 	select DRM_BUDDY
+diff --git a/drivers/gpu/drm/drm_atomic_state_readout_helper.c b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
+index b086061c9d17..8a9039aa50d2 100644
+--- a/drivers/gpu/drm/drm_atomic_state_readout_helper.c
++++ b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
+@@ -16,11 +16,15 @@
+ #include <drm/drm_plane.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_rect.h>
+ #include <drm/drm_vblank.h>
+ 
++#include <linux/clk.h>
+ #include <linux/gfp.h>
++#include <linux/limits.h>
++#include <linux/math.h>
++#include <linux/math64.h>
+ #include <linux/sched/mm.h>
  #include <linux/slab.h>
  
- #include <drm/drm_atomic_state_helper.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_connector.h>
- #include <drm/drm_device.h>
- #include <drm/drm_edid.h>
-@@ -65,10 +66,18 @@ struct drm_bridge_connector {
- 	 * @encoder:
- 	 *
- 	 * The encoder at the start of the bridges chain.
- 	 */
- 	struct drm_encoder *encoder;
-+	/**
-+	 * @bridge_connector_hw_readout:
-+	 *
-+	 * The last bridge in the chain (closest to the connector) that
-+	 * provides hardware state readout support, if any (see
-+	 * &DRM_BRIDGE_OP_CONNECTOR_HW_READOUT).
-+	 */
-+	struct drm_bridge *bridge_connector_hw_readout;
- 	/**
- 	 * @bridge_edid:
- 	 *
- 	 * The last bridge in the chain (closest to the connector) that provides
- 	 * EDID read support, if any (see &DRM_BRIDGE_OP_EDID).
-@@ -242,10 +251,30 @@ drm_bridge_connector_create_state(struct drm_connector *connector)
- 							      connector);
+ static void drm_atomic_helper_sro_gem_dma_free(struct drm_gem_object *gem_obj)
+ {
+@@ -133,10 +137,187 @@ drm_atomic_helper_sro_create_gem_dma_object(struct drm_device *dev,
  
- 	return conn_state;
+ 	return dma_obj;
  }
+ EXPORT_SYMBOL(drm_atomic_helper_sro_create_gem_dma_object);
  
-+static int
-+drm_bridge_connector_readout_state(struct drm_connector *connector,
-+				   struct drm_atomic_sro_state *state,
-+				   struct drm_connector_state *conn_state)
++static unsigned long calc_pixel_clock_hz(unsigned int htotal,
++					 unsigned int vtotal,
++					 unsigned int refresh,
++					 unsigned int freq_div)
 +{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *readout =
-+		bridge_connector->bridge_connector_hw_readout;
-+	int ret;
++	u64 rate = (u64)htotal * vtotal * refresh;
 +
-+	if (readout) {
-+		ret = readout->funcs->atomic_sro_connector_readout(readout, state, conn_state);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
++	return div_u64(rate * 1000, freq_div);
 +}
 +
- static enum drm_connector_color_format
- drm_bridge_connector_color_format(const struct drm_connector_state *conn_state)
++static bool pixel_clock_within_tolerance(unsigned long expected,
++					 unsigned long actual,
++					 unsigned int tolerance)
++{
++	unsigned long long lowest = (unsigned long long)expected * (1000 - tolerance);
++	unsigned long long highest = (unsigned long long)expected * (1000 + tolerance);
++
++	do_div(lowest, 1000);
++	do_div(highest, 1000);
++
++	return actual >= lowest && actual <= highest;
++}
++
++static const unsigned int refresh_tries[] = {30, 50, 60};
++static const unsigned int refresh_factors_tries[] = {1000, 1001};
++
++/**
++ * drm_atomic_helper_sro_find_refresh_rate_with_tolerance - match a clock to a refresh rate
++ * @dev: DRM device
++ * @clk: pixel clock driving the display
++ * @htotal: total horizontal size of the mode, blanking included
++ * @vtotal: total vertical size of the mode, blanking included
++ * @tolerance: maximum difference between the rate of @clk and the pixel
++ *             clock of a standard mode, in per mille. Must be lower
++ *             than 1000.
++ * @pixel_clock_hz: optional location to store the pixel clock rate of
++ *                  the matching standard mode, in Hz
++ *
++ * The timings a driver reads out of the hardware don't hold the refresh
++ * rate, which a &struct drm_display_mode needs. The driver can derive it
++ * from the rate of the pixel clock instead, assuming that the mode uses
++ * one of the 30, 50 and 60 Hz standard refresh rates, with or without
++ * the 1000/1001 factor of the NTSC compatible ones (29.97 and 59.94 Hz,
++ * for example).
++ *
++ * This function computes the pixel clock rate each of those refresh
++ * rates would require for @htotal and @vtotal, and picks the one
++ * closest to the rate of @clk.
++ *
++ * The refresh rate it returns is the nominal one, 60 for 59.94 Hz. The
++ * 1000/1001 factor is only visible in @pixel_clock_hz, which is set to
++ * the pixel clock rate of the standard mode, not to the actual rate of
++ * @clk. It is left untouched if no standard mode matches.
++ *
++ * Returns:
++ * The refresh rate in Hz, which is either 30, 50 or 60, or 0 if the
++ * rate of @clk is further than @tolerance from the pixel clock of every
++ * standard mode, or if @tolerance is invalid.
++ */
++unsigned int
++drm_atomic_helper_sro_find_refresh_rate_with_tolerance(struct drm_device *dev,
++						       struct clk *clk,
++						       unsigned int htotal,
++						       unsigned int vtotal,
++						       unsigned int tolerance,
++						       unsigned long *pixel_clock_hz)
++{
++	unsigned long actual_clk_rate = clk_get_rate(clk);
++	unsigned long best_clk_rate = 0;
++	unsigned long best_rate_diff = ULONG_MAX;
++	unsigned int best_refresh = 0;
++	unsigned int i, j;
++
++	if (tolerance >= 1000)
++		return 0;
++
++	drm_dbg(dev, "Actual clock rate is %lu\n", actual_clk_rate);
++
++	for (i = 0; i < ARRAY_SIZE(refresh_tries); i++) {
++		for (j = 0; j < ARRAY_SIZE(refresh_factors_tries); j++) {
++			unsigned int try_refresh = refresh_tries[i];
++			unsigned int try_factor = refresh_factors_tries[j];
++			unsigned long try_clk_rate = calc_pixel_clock_hz(htotal,
++									 vtotal,
++									 try_refresh,
++									 try_factor);
++			unsigned long diff;
++
++			drm_dbg(dev, "Evaluating refresh %u, factor %u, rate %lu\n",
++				try_refresh, try_factor, try_clk_rate);
++
++			if (try_clk_rate == actual_clk_rate) {
++				drm_dbg(dev, "Found exact match. Stopping.\n");
++				best_refresh = try_refresh;
++				best_clk_rate = try_clk_rate;
++				goto out;
++			}
++
++			diff = abs_diff(actual_clk_rate, try_clk_rate);
++			if (diff < best_rate_diff) {
++				drm_dbg(dev, "Found new candidate. Difference is %lu\n", diff);
++				best_refresh = try_refresh;
++				best_clk_rate = try_clk_rate;
++				best_rate_diff = diff;
++			}
++		}
++	}
++
++	/*
++	 * The clock rate doesn't exactly match any standard refresh
++	 * rate, but the clock driver might not be able to produce the
++	 * exact rate and round it instead. Accept the closest standard
++	 * rate if the clock is within the tolerance of its pixel clock.
++	 *
++	 * Otherwise, the mode we would report would be plain wrong.
++	 * Report the configuration as unsupported by returning 0, so
++	 * that the caller falls back on the regular initialization
++	 * path.
++	 */
++	if (!pixel_clock_within_tolerance(best_clk_rate, actual_clk_rate, tolerance)) {
++		drm_dbg_atomic(dev,
++			       "Clock rate %lu doesn't match any standard refresh rate\n",
++			       actual_clk_rate);
++		return 0;
++	}
++
++out:
++	drm_dbg_atomic(dev, "Best candidate is %u Hz, pixel clock rate %lu Hz",
++		       best_refresh, best_clk_rate);
++
++	if (pixel_clock_hz)
++		*pixel_clock_hz = best_clk_rate;
++
++	return best_refresh;
++}
++EXPORT_SYMBOL(drm_atomic_helper_sro_find_refresh_rate_with_tolerance);
++
++/**
++ * drm_atomic_helper_sro_find_refresh_rate - match a clock to a refresh rate
++ * @dev: DRM device
++ * @clk: pixel clock driving the display
++ * @htotal: total horizontal size of the mode, blanking included
++ * @vtotal: total vertical size of the mode, blanking included
++ * @pixel_clock_hz: optional location to store the pixel clock rate of
++ *                  the matching standard mode, in Hz
++ *
++ * Same as drm_atomic_helper_sro_find_refresh_rate_with_tolerance(),
++ * with a tolerance of 0.5%, which is the one VESA DMT defines for the
++ * pixel clock.
++ *
++ * Returns:
++ * The refresh rate in Hz, which is either 30, 50 or 60, or 0 if the
++ * rate of @clk is further than 0.5% from the pixel clock of every
++ * standard mode.
++ */
++unsigned int
++drm_atomic_helper_sro_find_refresh_rate(struct drm_device *dev,
++					struct clk *clk,
++					unsigned int htotal,
++					unsigned int vtotal,
++					unsigned long *pixel_clock_hz)
++{
++	/*
++	 * VESA DMT defines a tolerance of 0.5% on the pixel clock,
++	 * while the CVT spec reuses that tolerance in its examples, so
++	 * it looks to be a good default tolerance. Define it to 5 per
++	 * mille to avoid floating point operations.
++	 */
++	return drm_atomic_helper_sro_find_refresh_rate_with_tolerance(dev,
++									  clk,
++									  htotal,
++									  vtotal,
++									  5,
++									  pixel_clock_hz);
++}
++EXPORT_SYMBOL(drm_atomic_helper_sro_find_refresh_rate);
++
+ static int
+ drm_atomic_helper_sro_readout_plane_state(struct drm_device *dev,
+ 					  struct drm_atomic_sro_state *state,
+ 					  struct drm_plane *plane)
  {
- 	struct drm_bridge_connector *bridge_connector =
- 		to_drm_bridge_connector(conn_state->connector);
-@@ -275,10 +304,22 @@ static const struct drm_connector_funcs drm_bridge_connector_funcs = {
- 	.debugfs_init = drm_bridge_connector_debugfs_init,
- 	.oob_hotplug_event = drm_bridge_connector_oob_hotplug_event,
- 	.color_format = drm_bridge_connector_color_format,
- };
+diff --git a/drivers/gpu/drm/tests/.kunitconfig b/drivers/gpu/drm/tests/.kunitconfig
+index 5be8e71f45d5..0710a9f4c927 100644
+--- a/drivers/gpu/drm/tests/.kunitconfig
++++ b/drivers/gpu/drm/tests/.kunitconfig
+@@ -1,5 +1,7 @@
+ CONFIG_KUNIT=y
++CONFIG_COMMON_CLK=y
+ CONFIG_DRM=y
+ CONFIG_DRM_VKMS=y
+ CONFIG_DRM_FBDEV_EMULATION=y
+ CONFIG_DRM_KUNIT_TEST=y
++CONFIG_DRM_ATOMIC_SRO_REFRESH_KUNIT_TEST=y
+diff --git a/drivers/gpu/drm/tests/Makefile b/drivers/gpu/drm/tests/Makefile
+index b11a07094b32..79125515bd0e 100644
+--- a/drivers/gpu/drm/tests/Makefile
++++ b/drivers/gpu/drm/tests/Makefile
+@@ -27,6 +27,9 @@ obj-$(CONFIG_DRM_KUNIT_TEST) += \
+ 	drm_rect_test.o \
+ 	drm_sysfb_modeset_test.o \
+ 	drm_fixp_test.o \
+ 	drm_kunit_edid.o
  
-+static const struct drm_connector_funcs drm_bridge_connector_sro_funcs = {
-+	.fill_modes = drm_helper_probe_single_connector_modes,
-+	.atomic_create_state = drm_bridge_connector_create_state,
-+	.atomic_sro_readout_state = drm_bridge_connector_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_connector_compare_state,
-+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
-+	.debugfs_init = drm_bridge_connector_debugfs_init,
-+	.oob_hotplug_event = drm_bridge_connector_oob_hotplug_event,
-+	.color_format = drm_bridge_connector_color_format,
++obj-$(CONFIG_DRM_ATOMIC_SRO_REFRESH_KUNIT_TEST) += \
++	drm_atomic_state_readout_refresh_test.o
++
+ CFLAGS_drm_mm_test.o := $(DISABLE_STRUCTLEAK_PLUGIN)
+diff --git a/drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.c b/drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.c
+new file mode 100644
+index 000000000000..8b5187385132
+--- /dev/null
++++ b/drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.c
+@@ -0,0 +1,323 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Kunit test for the DRM atomic state readout refresh rate helpers
++ */
++
++#include <drm/drm_atomic_state_readout_helper.h>
++#include <drm/drm_device.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_kunit_helpers.h>
++
++#include <kunit/clk.h>
++#include <kunit/test.h>
++
++#include <linux/clk.h>
++#include <linux/clk-provider.h>
++
++/*
++ * The helpers only read the rate of the clock, so the tests drive them
++ * with a mock clock that reports whatever rate it was created with.
++ */
++
++struct sro_refresh_test_clk {
++	struct clk_hw hw;
++	unsigned long rate;
 +};
 +
- /* -----------------------------------------------------------------------------
-  * Bridge Connector Helper Functions
-  */
- 
- static int drm_bridge_connector_detect_ctx(struct drm_connector *connector,
-@@ -825,10 +866,11 @@ static const struct drm_connector_hdmi_cec_funcs drm_bridge_connector_hdmi_cec_f
- 
- static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
- {
- 	struct drm_bridge_connector *bridge_connector = (struct drm_bridge_connector *)data;
- 
-+	drm_bridge_put(bridge_connector->bridge_connector_hw_readout);
- 	drm_bridge_put(bridge_connector->bridge_edid);
- 	drm_bridge_put(bridge_connector->bridge_hpd);
- 	drm_bridge_put(bridge_connector->bridge_detect);
- 	drm_bridge_put(bridge_connector->bridge_modes);
- 	drm_bridge_put(bridge_connector->bridge_hdmi);
-@@ -855,10 +897,11 @@ static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
-  * pointer otherwise.
-  */
- struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 						struct drm_encoder *encoder)
- {
-+	const struct drm_connector_funcs *connector_funcs;
- 	struct drm_bridge_connector *bridge_connector;
- 	struct drm_connector *connector;
- 	struct i2c_adapter *ddc = NULL;
- 	struct drm_bridge *panel_bridge __free(drm_bridge_put) = NULL;
- 	bool support_hdcp = false;
-@@ -894,10 +937,17 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 		if (!bridge->interlace_allowed)
- 			connector->interlace_allowed = false;
- 		if (!bridge->ycbcr_420_allowed)
- 			connector->ycbcr_420_allowed = false;
- 
-+		if (bridge->ops & DRM_BRIDGE_OP_CONNECTOR_HW_READOUT) {
-+			if (!bridge->funcs->atomic_sro_connector_readout)
-+				return ERR_PTR(-EINVAL);
++static unsigned long
++sro_refresh_test_clk_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
++{
++	struct sro_refresh_test_clk *tclk =
++		container_of(hw, struct sro_refresh_test_clk, hw);
 +
-+			drm_bridge_put(bridge_connector->bridge_connector_hw_readout);
-+			bridge_connector->bridge_connector_hw_readout = drm_bridge_get(bridge);
-+		}
- 		/*
- 		 * Ensure the last bridge declares OP_EDID or OP_MODES or both.
- 		 */
- 		if (bridge->ops & DRM_BRIDGE_OP_EDID || bridge->ops & DRM_BRIDGE_OP_MODES) {
- 			drm_bridge_put(bridge_connector->bridge_edid);
-@@ -1026,10 +1076,21 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 	}
- 
- 	if (connector_type == DRM_MODE_CONNECTOR_Unknown)
- 		return ERR_PTR(-EINVAL);
- 
-+	/*
-+	 * Only expose the hardware state readout hooks when a bridge in
-+	 * the chain provides a connector readout implementation.
-+	 * Otherwise, the readout would silently succeed with a
-+	 * pristine, disconnected connector state.
-+	 */
-+	if (bridge_connector->bridge_connector_hw_readout)
-+		connector_funcs = &drm_bridge_connector_sro_funcs;
++	return tclk->rate;
++}
++
++static const struct clk_ops sro_refresh_test_clk_ops = {
++	.recalc_rate = sro_refresh_test_clk_recalc_rate,
++};
++
++static struct clk *sro_refresh_test_clk_create(struct kunit *test,
++					       unsigned long rate)
++{
++	struct clk_init_data init = {
++		.name = "sro-refresh-test-clk",
++		.ops = &sro_refresh_test_clk_ops,
++	};
++	struct sro_refresh_test_clk *tclk;
++	struct clk *clk;
++	int ret;
++
++	tclk = kunit_kzalloc(test, sizeof(*tclk), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, tclk);
++
++	tclk->rate = rate;
++	tclk->hw.init = &init;
++
++	ret = clk_hw_register_kunit(test, NULL, &tclk->hw);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	clk = clk_hw_get_clk_kunit(test, &tclk->hw, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
++
++	return clk;
++}
++
++struct sro_refresh_test_priv {
++	struct drm_device drm;
++};
++
++static struct drm_device *sro_refresh_test_drm_create(struct kunit *test)
++{
++	struct sro_refresh_test_priv *priv;
++	struct device *dev;
++
++	dev = drm_kunit_helper_alloc_device(test);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
++
++	priv = drm_kunit_helper_alloc_drm_device(test, dev,
++						 struct sro_refresh_test_priv,
++						 drm, DRIVER_MODESET);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	return &priv->drm;
++}
++
++/* Value of the pixel clock the helpers must leave untouched on failure */
++#define SRO_REFRESH_TEST_UNSET	-1UL
++
++/* Use drm_atomic_helper_sro_find_refresh_rate() and its tolerance */
++#define SRO_REFRESH_TEST_DEFAULT_TOLERANCE	-1
++
++struct sro_refresh_test_case {
++	const char *desc;
++	unsigned int htotal;
++	unsigned int vtotal;
++	unsigned long clk_rate;
++	int tolerance;
++	unsigned int refresh;
++	unsigned long pixel_clock;
++};
++
++/*
++ * The tolerance of the default helper is 5 per mille, so the bounds are
++ * 99.5% and 100.5% of the pixel clock of the standard mode. The
++ * 1920x1080 mode, 2200x1125 once blanking is included, runs at
++ * 148.5 MHz at 60 Hz, and 74.175824 MHz at 29.97 Hz.
++ */
++static const struct sro_refresh_test_case sro_refresh_test_cases[] = {
++	{
++		.desc = "1080p60",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 148500000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 60, .pixel_clock = 148500000,
++	},
++	{
++		.desc = "1080p59.94",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 148351648,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 60, .pixel_clock = 148351648,
++	},
++	{
++		.desc = "1080p50",
++		.htotal = 2640, .vtotal = 1125, .clk_rate = 148500000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 50, .pixel_clock = 148500000,
++	},
++	{
++		.desc = "1080p30",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 74250000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 30, .pixel_clock = 74250000,
++	},
++	{
++		.desc = "1080p29.97",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 74175824,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 30, .pixel_clock = 74175824,
++	},
++	{
++		.desc = "720p50",
++		.htotal = 1980, .vtotal = 750, .clk_rate = 74250000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 50, .pixel_clock = 74250000,
++	},
++	{
++		.desc = "VGA at 25.175 MHz reports the 59.94 Hz pixel clock",
++		.htotal = 800, .vtotal = 525, .clk_rate = 25175000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 60, .pixel_clock = 25174825,
++	},
++	{
++		.desc = "clock 0.4% above the standard rate",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 149094000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 60, .pixel_clock = 148500000,
++	},
++	{
++		.desc = "clock on the upper bound",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 149242500,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 60, .pixel_clock = 148500000,
++	},
++	{
++		.desc = "clock above the upper bound",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 149242501,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
++	},
++	{
++		.desc = "clock on the lower bound",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 73804944,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 30, .pixel_clock = 74175824,
++	},
++	{
++		.desc = "clock below the lower bound",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 73804943,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
++	},
++	{
++		.desc = "clock 0.6% above the standard rate",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 149391000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
++	},
++	{
++		.desc = "clock 0.6% above the standard rate, 1% tolerance",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 149391000,
++		.tolerance = 10,
++		.refresh = 60, .pixel_clock = 148500000,
++	},
++	{
++		.desc = "exact clock, no tolerance",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 148500000,
++		.tolerance = 0,
++		.refresh = 60, .pixel_clock = 148500000,
++	},
++	{
++		.desc = "clock 1 Hz off, no tolerance",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 148500001,
++		.tolerance = 0,
++		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
++	},
++	{
++		.desc = "clock matching no standard rate",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 100000000,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
++	},
++	{
++		.desc = "stopped clock",
++		.htotal = 2200, .vtotal = 1125, .clk_rate = 0,
++		.tolerance = SRO_REFRESH_TEST_DEFAULT_TOLERANCE,
++		.refresh = 0, .pixel_clock = SRO_REFRESH_TEST_UNSET,
++	},
++};
++
++static void sro_refresh_test_desc(const struct sro_refresh_test_case *c,
++				  char *desc)
++{
++	strscpy(desc, c->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(sro_refresh, sro_refresh_test_cases, sro_refresh_test_desc);
++
++/*
++ * Test that drm_atomic_helper_sro_find_refresh_rate() and its
++ * tolerance variant return the nominal refresh rate, 30, 50 or 60 Hz,
++ * and the pixel clock rate of the standard mode, whose pixel clock is
++ * the closest to the rate of the clock, as long as it is within the
++ * tolerance, boundaries included. Otherwise, they return 0 and leave
++ * the pixel clock rate untouched.
++ */
++static void drm_test_sro_refresh_from_clk(struct kunit *test)
++{
++	const struct sro_refresh_test_case *c = test->param_value;
++	unsigned long pixel_clock = SRO_REFRESH_TEST_UNSET;
++	struct drm_device *drm;
++	unsigned int refresh;
++	struct clk *clk;
++
++	drm = sro_refresh_test_drm_create(test);
++	clk = sro_refresh_test_clk_create(test, c->clk_rate);
++
++	if (c->tolerance == SRO_REFRESH_TEST_DEFAULT_TOLERANCE)
++		refresh = drm_atomic_helper_sro_find_refresh_rate(drm, clk,
++								  c->htotal,
++								  c->vtotal,
++								  &pixel_clock);
 +	else
-+		connector_funcs = &drm_bridge_connector_funcs;
++		refresh = drm_atomic_helper_sro_find_refresh_rate_with_tolerance(drm,
++										 clk,
++										 c->htotal,
++										 c->vtotal,
++										 c->tolerance,
++										 &pixel_clock);
 +
- 	if (bridge_connector->bridge_hdmi) {
- 		bridge_connector->hdmi_funcs = drm_bridge_connector_hdmi_funcs;
- 
- 		bridge_connector->hdmi_funcs.vendor = bridge_connector->bridge_hdmi->vendor;
- 		bridge_connector->hdmi_funcs.product = bridge_connector->bridge_hdmi->product;
-@@ -1072,18 +1133,18 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 			bridge_connector->hdmi_funcs.scrambler_disable =
- 				drm_bridge_connector_scrambler_disable;
- 		}
- 
- 		ret = drmm_connector_hdmi_init(drm, connector,
--					       &drm_bridge_connector_funcs,
-+					       connector_funcs,
- 					       &bridge_connector->hdmi_funcs,
- 					       connector_type, ddc);
- 		if (ret)
- 			return ERR_PTR(ret);
- 	} else {
- 		ret = drmm_connector_init(drm, connector,
--					  &drm_bridge_connector_funcs,
-+					  connector_funcs,
- 					  connector_type, ddc);
- 		if (ret)
- 			return ERR_PTR(ret);
- 	}
- 
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index a74407ee5a9c..a1c953da0975 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -978,10 +978,35 @@ struct drm_bridge_funcs {
- 	 */
- 	int (*dp_audio_mute_stream)(struct drm_bridge *bridge,
- 				    struct drm_connector *connector,
- 				    bool enable, int direction);
- 
-+	/**
-+	 * @atomic_sro_connector_readout:
-+	 *
-+	 * This optional hook initializes the &struct drm_connector_state
-+	 * based on hardware state.
-+	 *
-+	 * It is implemented by bridges that set the
-+	 * %DRM_BRIDGE_OP_CONNECTOR_HW_READOUT flag in their
-+	 * &drm_bridge.ops. When using drm_bridge_connector, the last
-+	 * bridge in the chain with this flag set will have its hook
-+	 * called to fill the connector state.
-+	 *
-+	 * Drivers are expected to return a negative error code if the
-+	 * hardware was programmed with a configuration they don't
-+	 * support. The framework will then abort the readout and fall
-+	 * back to the regular initialization path.
-+	 *
-+	 * RETURNS:
-+	 *
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*atomic_sro_connector_readout)(struct drm_bridge *bridge,
-+					    struct drm_atomic_sro_state *state,
-+					    struct drm_connector_state *conn_state);
++	KUNIT_EXPECT_EQ(test, refresh, c->refresh);
++	KUNIT_EXPECT_EQ(test, pixel_clock, c->pixel_clock);
++}
 +
- 	/**
- 	 * @debugfs_init:
- 	 *
- 	 * Allows bridges to create bridge-specific debugfs files.
- 	 */
-@@ -1118,10 +1143,17 @@ enum drm_bridge_ops {
- 	 * @DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME: The bridge supports
- 	 * &drm_bridge_funcs->hdmi_write_spd_infoframe and
- 	 * &drm_bridge_funcs->hdmi_clear_spd_infoframe callbacks.
- 	 */
- 	DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME = BIT(10),
-+	/**
-+	 * @DRM_BRIDGE_OP_CONNECTOR_HW_READOUT: The bridge supports the
-+	 * &drm_bridge_funcs.atomic_sro_connector_readout callback to
-+	 * fill the connector state from the bridge's own hardware state
-+	 * during state readout.
-+	 */
-+	DRM_BRIDGE_OP_CONNECTOR_HW_READOUT = BIT(11),
- };
++/*
++ * Test that drm_atomic_helper_sro_find_refresh_rate() accepts a
++ * NULL pixel clock pointer, for the callers that only need the refresh
++ * rate.
++ */
++static void drm_test_sro_refresh_from_clk_no_pixel_clock(struct kunit *test)
++{
++	struct drm_device *drm;
++	unsigned int refresh;
++	struct clk *clk;
++
++	drm = sro_refresh_test_drm_create(test);
++	clk = sro_refresh_test_clk_create(test, 148500000);
++
++	refresh = drm_atomic_helper_sro_find_refresh_rate(drm, clk, 2200,
++							  1125, NULL);
++	KUNIT_EXPECT_EQ(test, refresh, 60);
++}
++
++/*
++ * Test that drm_atomic_helper_sro_find_refresh_rate_with_tolerance()
++ * rejects a tolerance of 1000 per mille or more, since it would accept
++ * any rate, and returns 0 without touching the pixel clock rate.
++ */
++static void drm_test_sro_refresh_from_clk_invalid_tolerance(struct kunit *test)
++{
++	unsigned long pixel_clock = SRO_REFRESH_TEST_UNSET;
++	struct drm_device *drm;
++	unsigned int refresh;
++	struct clk *clk;
++
++	drm = sro_refresh_test_drm_create(test);
++	clk = sro_refresh_test_clk_create(test, 148500000);
++
++	refresh = drm_atomic_helper_sro_find_refresh_rate_with_tolerance(drm,
++									     clk,
++									     2200,
++									     1125,
++									     1000,
++									     &pixel_clock);
++	KUNIT_EXPECT_EQ(test, refresh, 0);
++	KUNIT_EXPECT_EQ(test, pixel_clock, SRO_REFRESH_TEST_UNSET);
++}
++
++static struct kunit_case drm_atomic_sro_refresh_tests[] = {
++	KUNIT_CASE_PARAM(drm_test_sro_refresh_from_clk, sro_refresh_gen_params),
++	KUNIT_CASE(drm_test_sro_refresh_from_clk_no_pixel_clock),
++	KUNIT_CASE(drm_test_sro_refresh_from_clk_invalid_tolerance),
++	{}
++};
++
++static struct kunit_suite drm_atomic_sro_refresh_test_suite = {
++	.name = "drm_atomic_sro_refresh",
++	.test_cases = drm_atomic_sro_refresh_tests,
++};
++
++kunit_test_suite(drm_atomic_sro_refresh_test_suite);
++
++MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
++MODULE_DESCRIPTION("Kunit test for the DRM atomic state readout refresh rate helpers");
++MODULE_LICENSE("GPL");
+diff --git a/include/drm/drm_atomic_state_readout_helper.h b/include/drm/drm_atomic_state_readout_helper.h
+index 76d9ae00515c..8077d7f9774c 100644
+--- a/include/drm/drm_atomic_state_readout_helper.h
++++ b/include/drm/drm_atomic_state_readout_helper.h
+@@ -4,10 +4,11 @@
+ #define DRM_ATOMIC_SRO_HELPER_H_
  
- /**
-  * struct drm_bridge - central DRM bridge control structure
-  */
+ #include <linux/string_choices.h>
+ #include <linux/types.h>
+ 
++struct clk;
+ struct drm_atomic_commit;
+ struct drm_atomic_sro_state;
+ struct drm_bridge;
+ struct drm_bridge_state;
+ struct drm_connector;
+@@ -22,10 +23,24 @@ struct drm_printer;
+ 
+ struct drm_gem_dma_object *
+ drm_atomic_helper_sro_create_gem_dma_object(struct drm_device *dev,
+ 					    dma_addr_t dma_addr, size_t size);
+ 
++unsigned int
++drm_atomic_helper_sro_find_refresh_rate_with_tolerance(struct drm_device *dev,
++						       struct clk *clk,
++						       unsigned int htotal,
++						       unsigned int vtotal,
++						       unsigned int tolerance,
++						       unsigned long *pixel_clock_hz);
++unsigned int
++drm_atomic_helper_sro_find_refresh_rate(struct drm_device *dev,
++					struct clk *clk,
++					unsigned int htotal,
++					unsigned int vtotal,
++					unsigned long *pixel_clock_hz);
++
+ int
+ drm_atomic_helper_sro_readout_planes_state(struct drm_device *dev,
+ 					   struct drm_atomic_sro_state *state,
+ 					   struct drm_atomic_commit *commit);
+ int
 
 -- 
 2.56.1
