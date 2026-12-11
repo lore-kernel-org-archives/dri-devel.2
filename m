@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EFA606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F416C606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=2RidGKe7
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=ih0Ynti2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D85E9112715;
-	Fri, 11 Dec 2026 06:58:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 627F2112B9E;
+	Fri, 11 Dec 2026 06:58:26 +0000 (UTC)
 Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DEB721126DE
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:58:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C4C4611280B
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
- s=protonmail; t=1796972215; x=1797231415;
- bh=5NBtCydEy2hSxBJ/sq9zA+ADoLG4GQcu/6+Ly5iUZFw=;
+ s=protonmail; t=1796972217; x=1797231417;
+ bh=dD5ndxPq50bRmllA0eZqUdA7rHDRIQfjEe2c2VdiHLM=;
  h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
  Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=2RidGKe7nCxqrpAHOGtvnK1kYh4/7xCI2Mn2jDtDZ07wC1r9PZSNKkULjobb0pmxY
- 7EV28da3dRjFwPNXjcGJRU+ZpsChwGYOquK8LvWnEhaYgTZgyh0aMzW3UKbUcy3iqF
- r2/91UBOROPcC4BoZ1dfYnUUdgl658OGpJ4urG1PzuqfLYFn4xGoY6aYy2H5Mmzjtp
- CR2c61pkttVUN4UeuD1M6YnEE38cfohqrFCd+vq+M3k3T/KyRX0aDzKmzr5jyFYsiv
- n2SMMTQbrOSPqkMalAfyuMJik6iNp9jUzo3pci4PVww/Hlay4GwudUtPkmuFh9+7Yh
- //nGdo1IffLrQ==
-X-Pm-Submission-Id: 4jm0jv4Jk7z1DDrM
+ b=ih0Ynti2LdMmpyNyK5fj03HXXoiHlEOHLFS2IVeC9MdXbaDgSAIIs2hSvXd3MiOjn
+ Y0+1zDjg6Ng5rkA1hCQk4huv2/K5esy+FB7TWYUJGd/tal64LS+hs+GFEHjEbQSRL4
+ q767ibnWmhbaBG00tjjWEOv3yPT6Ses8/tYFASlXOC8Uwdh/SR7knuQRod1K9CdbpE
+ zIdHjv7qzuuGObk4U43+KbYFzrTU4iMRaTQHKouudMTx4TgcviXlbd5jDvhWJI7hD1
+ mJKKANeoMiaHK0v70d/737lLyp0oF1cfHLu78tuwbTdQLucxnkjwIms+sJZdhwEAFN
+ ANexQ8n9OMebA==
+X-Pm-Submission-Id: 4jm0jy4L3nz1DDqv
 From: "Beat M. Liechti" <beat@softbase.tech>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>
@@ -35,11 +35,11 @@ Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
  Zhongyuan Zhang <zhongyuan026@gmail.com>, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, "Beat M. Liechti" <beat@softbase.tech>,
- stable@vger.kernel.org
-Subject: [PATCH v3 1/2] drm/msm/dpu: don't reassign resources on color
- management changes
-Date: Fri, 11 Dec 2026 07:56:31 +0100
-Message-ID: <20261211065643.14520-2-beat@softbase.tech>
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v3 2/2] drm/msm: drop the CTM modeset hack from
+ msm_atomic_check()
+Date: Fri, 11 Dec 2026 07:56:32 +0100
+Message-ID: <20261211065643.14520-3-beat@softbase.tech>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211065643.14520-1-beat@softbase.tech>
 References: <20261211065643.14520-1-beat@softbase.tech>
@@ -65,108 +65,57 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
-GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
-the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
-only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
-blob of an active CRTC can therefore move that CRTC to a different
-CTL/LM pair without disabling and re-enabling the pipeline, and the
-hardware keeps scanning out through blocks the driver no longer
-considers in use.
+msm_atomic_check() forces a modeset, and sets allow_modeset on behalf
+of userspace, whenever the CTM property of a CRTC is set or cleared.
+This was added so that DPU could reserve DSPP blocks for the CTM.
 
-This is easy to hit with GNOME/mutter on a laptop driving an external
-display: closing the lid disables the eDP CRTC, and in the same atomic
-commit mutter sets new color blobs on the still active HDMI CRTC. With
-drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
-the just released CTL_0 while its encoder is neither disabled nor
-re-enabled. A few seconds later the display SMMU reports context faults
-at the refresh rate and the external screen fills with garbage. Opening
-the lid again leads to a stream of "vblank timeout" and "frame done
-timeout" errors and the machine has to be power cycled.
+DPU is the only msm display driver that exposes color management, and
+dpu_crtc_check_mode_changed() now requires a modeset whenever DSPPs
+become necessary, for both CTM and GAMMA_LUT. The generic check is
+therefore redundant. It also forces needless modesets when the CTM is
+cleared, or toggled while a GAMMA_LUT keeps the DSPPs reserved, and it
+overrides the userspace decision about modesets.
 
-Color management affects the topology in only one way: DSPP blocks are
-requested when either CTM or GAMMA_LUT is set. Stop reallocating
-resources on a bare color_mgmt_changed, and instead require a full
-modeset in dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT gets set
-on a CRTC that had neither, as only then DSPPs have to be reserved.
-Clearing them needs no modeset: the CRTC keeps its DSPPs until the next
-modeset, which is harmless.
+Remove it, as the FIXME suggested. Commits that set the CTM on a CRTC
+without CTM or GAMMA_LUT and without DRM_MODE_ATOMIC_ALLOW_MODESET now
+fail with -EINVAL instead of silently becoming a modeset.
 
-Don't set allow_modeset here: if userspace did not allow a modeset, the
-atomic core rejects the commit instead of the CRTC being silently moved
-to other blocks.
-
-Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
-Cc: stable@vger.kernel.org
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Tested-by: Zhongyuan Zhang <zhongyuan026@gmail.com> # SM8550 (Xiaomi 13 Ultra), DSI cmd + DP
 Assisted-by: LLM
 Signed-off-by: Beat M. Liechti <beat@softbase.tech>
 ---
+ drivers/gpu/drm/msm/msm_atomic.c | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
-Notes:
-    Changes in v3:
-    - Require a modeset only when CTM or GAMMA_LUT gets enabled, not when
-      it gets disabled (Dmitry)
-    - Drop the verbose code comments (Dmitry)
-    - Link to v2: https://lore.kernel.org/r/20261101122943.8155-2-beat@softbase.tech
-    
-    Changes in v2:
-    - Don't set allow_modeset on behalf of userspace; only set mode_changed
-      and let drm_atomic_check_only() reject commits that did not allow a
-      modeset (Dmitry)
-    - New patch 2/2 removes the CTM-only allow_modeset hack from
-      msm_atomic_check(), which is redundant with this check (Sashiko review)
-    - Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
-    
-    Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
-    LG 4K60 monitor on the HDMI port (DP to HDMI bridge), logind set to not
-    suspend on lid close while on external power. Without this patch every
-    lid close reproduces the corruption and hang described above. With v2,
-    closing and opening the lid, toggling Night Light and changing the
-    color profile produced no SMMU faults, vblank timeouts or frame done
-    timeouts, and with drm.debug=0x16 no commit was rejected for requiring
-    a modeset.
-    
-    v3 was retested on the same machine (7.0.0-48 Ubuntu kernel with both
-    patches): lid close/open, Night Light toggled with the lid open and
-    closed, and switching the color profiles of both outputs. No SMMU
-    faults or timeouts, no visual problems, and with drm.debug=0x16 no
-    commit was rejected for requiring a modeset. On msm-next the series
-    has been compile tested (W=1, no new warnings).
-    
-    The root cause analysis of the drm.debug trace, the fix and the
-    changelog were developed with an AI coding assistant (Claude by
-    Anthropic). I reviewed the change and tested it on the hardware above.
-
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 42d0a529b..db82c65b4 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1516,6 +1516,12 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
- 	    (!clone_mode_requested && clone_mode_enabled))
- 		new_crtc_state->mode_changed = true;
+diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
+index a8babf1db..7b480981b 100644
+--- a/drivers/gpu/drm/msm/msm_atomic.c
++++ b/drivers/gpu/drm/msm/msm_atomic.c
+@@ -185,22 +185,7 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
+ {
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct msm_kms *kms = priv->kms;
+-	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+-	struct drm_crtc *crtc;
+-	int i, ret = 0;
+-
+-	/*
+-	 * FIXME: stop setting allow_modeset and move this check to the DPU
+-	 * driver.
+-	 */
+-	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
+-				      new_crtc_state, i) {
+-		if ((old_crtc_state->ctm && !new_crtc_state->ctm) ||
+-		    (!old_crtc_state->ctm && new_crtc_state->ctm)) {
+-			new_crtc_state->mode_changed = true;
+-			state->allow_modeset = true;
+-		}
+-	}
++	int ret = 0;
  
-+	/* CTM and GAMMA_LUT need DSPPs, which are only reserved on modeset */
-+	if (new_crtc_state->enable &&
-+	    !old_crtc_state->ctm && !old_crtc_state->gamma_lut &&
-+	    (new_crtc_state->ctm || new_crtc_state->gamma_lut))
-+		new_crtc_state->mode_changed = true;
-+
- 	return 0;
- }
- 
-@@ -1535,8 +1541,7 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
- 
- 	/* don't reallocate resources if only ACTIVE has beeen changed */
--	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
--	    crtc_state->color_mgmt_changed) {
-+	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
- 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
- 		if (rc < 0)
- 			return rc;
+ 	if (kms && kms->funcs && kms->funcs->check_mode_changed)
+ 		ret = kms->funcs->check_mode_changed(kms, state);
 -- 
 2.53.0
 
