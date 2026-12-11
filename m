@@ -2,105 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EA9606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00033606A686
 	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 14:51:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=GeaYLjqt
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=cwO2xLAr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 23EC710E306;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 456A610E979;
 	Fri, 11 Dec 2026 14:51:49 +0000 (UTC)
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com
- [209.85.128.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F20211346C
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 14:44:03 +0000 (UTC)
-Received: by mail-yw1-f176.google.com with SMTP id
- 00721157ae682-8b51389f58cso9854767b3.3
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:44:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797000242; cv=none;
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com
+ [74.125.224.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 418DB10E9A8
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 14:46:17 +0000 (UTC)
+Received: by mail-yx1-f44.google.com with SMTP id
+ 956f58d0204a3-67c246c0c60so691378d50.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:46:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000376; cv=none;
  d=google.com; s=arc-20260327;
- b=ZSliVfo+TeCa3NGHeVLh+k3SGz3QNWUioOaHb0nQQ4DSuwqcqI7ju3l9LL+J0S69np
- GPmF4qixTOH1JdrElDGth9+5hDzI32/Yr6JRLwEa14Z154iiiUjUiLgPpo+MG8OAAuwx
- twajojCEEEm2R8Myic8QGvMYB1zm1QGyo19n5qncs880hL86NXPA+bOTEb9wHJu1Vns7
- eF1LAbT4eeEn3kY4KCwvUyWkvJYOAw2zVPigCPNE3djUBmWP93pubUJVpkn503cS/9Pd
- WRYGymerp/nGH+myy7J6fweoMnZOheDk7yX5Ph3ll2V7mQU8e0+o7YYriiW3EvSSEkZi
- KTqw==
+ b=fdY0EIbZuV7yYhHHbk/gl3GpTLH1g4Vd9/b0JPhLaPM26REEqb6Y3P/IT0GqTCV1I9
+ f+R5NknHDPcX70LGzd0VFe/iia0jFDp95xK0/mm7coTskZ8dIDQMBi7bN0wTKIyjOKRO
+ JZs9GLM+G9OA0IQIgrsZ4+S524tXGRX5etPAsO3XP0g6etkGCZnxnhXab1+x4ZARdyX+
+ mXhDzYp/UFL9gD2irNFZUbNCqux8TcOZ3JfeilYgD++9okySqqxeUgOa2a3LJ5zsNkK/
+ sNfWJMA36HUP1HQFHoWVe7MN9/Vrt4bhkWH29SF8EP0CDEJ2xCw8OWeORB5lpxXgUAVi
+ MAPg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
- fh=bFKZufDNNITgNeAdehlWXYnhaoWtNmUS9mKcn1XoyhE=;
- b=aXTA12LGF2Twe4eyURIYR7zMbRruCthjiSq4JiBJ6v29DDTnN8x6S86qrZahXV8JJv
- 1/aT3/Zlh3gSpkFevsO1FpLzbfbk9eRnMFK0umm3vXciln/8Xy8yLpZx+u9KT3BlDwt3
- Sn4pILXI9K9z8GCFeDlzoFMxjW5e0DrCf9J/YB6uKl5g0haEn/VLuXsEweqeP2d/PFxW
- /ILXY/C3tO4+NoLap7QgJjQgadQkUir2io+P+B1cOiSKRBpPHrkvi8InxLkdaj8aoyHr
- ER9gc4YH1hdT5qt1Cy1qlaDHwbVz4/JIFb51S4Vi02ncq2sc6oN3gWYuPwVix/2AN0dr
- vmGw==; darn=lists.freedesktop.org
+ bh=AXfKd+GdPJZ5udNV/mBYviLcy9WXoTSNQFP9PGuhjBg=;
+ fh=WBgl9Ez0h36xGI5RYjuGKfnoIOud9+rzNy7M8mQH8DQ=;
+ b=On9drhNvddaEQUGhzK4dzgusBMt7E2oZeiaTeG2ReBj71PbYwH5OglI5qq7AjEzHyo
+ c8ON9pNDVjepremBL0OkWQcgpNQwPSvP6tKtf0hFoDHP7ktao4SeZ0bKo+XsGrephWvr
+ cZoRT0CDqR80i2R3B1QeUdpnQYT00nSS6rw8c97oGROjF9OpP0c4x0sRSWjfHwkMbtIW
+ xksyq9ceDARdZcgJT97mySe8ufZcNqiYzBB4q4+YoxgzPHZC0win5xiVLeNKdQKEbAaE
+ Sa84VDrMh2+OHretH1KmVB3Xcxzl/s9pNCE3dmQcyceJz1F2jAHMlAaj2XITvzH05xwe
+ Nvng==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1797000242; x=1797605042;
+ d=amarulasolutions.com; s=google; t=1797000376; x=1797605176;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
- b=GeaYLjqt2p+3VFbc6AoMtMBjyEVqHISVtfbx9y73pOF33cqcU/wpgoFHrYrYVBo1tt
- IVNQ4i9qvADJV6qMkNHv1UD4n7PavYsjLBofOBq5R4+pxFxYq/rg5wOrfkHHcw9Ek1sq
- YqCYRwLp7DH4pe6mH3EMO6QeXGVvsKcUVxdQg=
+ bh=AXfKd+GdPJZ5udNV/mBYviLcy9WXoTSNQFP9PGuhjBg=;
+ b=cwO2xLArPynQzzedbAjyNWCLOcbaBW74ACf5HAeuZLmmHS9MX/6AwpwnwnZyWMB8V6
+ WTnDuWQ3uu3M0acz8H29Wt/TPU2uvszsXYdB6XFZ7j1Xs0ZvPROkImoopgS4C6vy2yXT
+ 1vaQOfhoWcJ1ZsWYnS2WzjvVkX7+p6gKWeFLc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797000242; x=1797605042;
+ d=1e100.net; s=20260707; t=1797000376; x=1797605176;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
- b=Y+gjdoCpQrlCxAo8LIzQoEPhilQNAVwG2R8FLw/bWMLyFe6e4Qvm+WCkQmFaRgpimD
- wyswn80hYuWrbW7XO429GnXOt647qKW5UDvAYEkWazlsjbcb+CZYen+NYpfS+jsmfLCx
- 9+hoSxnrP5i6piBP26Mi8hNN66KEXu6+XPLnA6ER4v6TQrCiNeywbj9rK8JerSf99Q5W
- UcJSpxoMoLPp1dZVwen9uh3uyPt9Fy7STJTfQssKplPk1/yh95m/0qx3SaHBIYanP7fv
- JU0FOp2fk4BUr3zuikRz69ykhcDy5Zr0GoONHRd+tb0tXfbGz9pY3XPSorw5g310l08m
- sbng==
+ bh=AXfKd+GdPJZ5udNV/mBYviLcy9WXoTSNQFP9PGuhjBg=;
+ b=cURGBo1Mzgprp6suDY6vtvEne4HCPjg1XmoqEY6DYwR32Q9WhOLLeRCVojMv/SDiUb
+ e/FMwOeTrd7yTQyjsTGBw4MBFvY/wO20FeK+1DY1ESrGzQ+0iERrHLtJG8/QAJrEnuSP
+ /NG1kn6wEF99JD1iTpTJr70fIW8iK/Tt29ZFu+65Rdq6PGjnF4M1rDyoNDPA/xCxwSkb
+ 0yWMXVcH7lo5Cg+vmy7zwaoBGZbKTojiGQ5NIEaKvqq5HjMqXYnNvvFdR2fZ3oJcgMxg
+ WZh+6m+ZklwkfmR6KZofFeCruX88qNUDMjSdz8KcEkNvKmQxxRekVYNGrFrLQziu/Orx
+ E3oA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEYBGowOZ6C8dfA/HGhWOKlAx5wPqGybggXhN9gQEVD/QhYC+IAct/NlmIElD/rVxEsai21MihoCo0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEpcrAs/PAWs5w0SSNfHR+iA6PCA3tu71jRsxVK4AnyDxELnCQG
- +XAVUqNFMbmLqejXPo3da47bFsK8n9WMmv8JpfAhzQyihy9viQVDuWxcTA+JVJoGTmAz0M3BgdG
- rMa1vK0QdFW9FKNUlKoJ08nctz2c+FNOa+LHrPVYF+A==
-X-Gm-Gg: AZFdTZdZ7KIegG8k/lhH6WAlnVaO100fpQ9y8dioOAsuDfX9IwhSOJYCnsDU89VWrl7
- 3yzsll0w2KHG0vzbBGqJaRM1ZCfOJMUu4Jv4qkQQlVZDPpd2B+Dqn+/4GY6fWbNrSY+oYk/WSWw
- apiIobx78tVo3PA6uy6DwVrD/j7ZrQYNl/F0stzpX5XlMMeqOJQIM3H1YdYe7gV/xmLoYsZnJoI
- oXQFKrSUUq5RG/vBTt+LM7krdEMzkokDnWXS4ybO/Vnov8CPK9FaqPTYssNApRoVK5gDsdfNqAE
- vLZexMPZunvuCcA2WVfdKMr1zTyKwK4H9pm9ZA2mjcPQymtOZr9IToeFbaPfjw0XVx7xcIUrM0I
- zYM7izy7XJEoFgC/grt7YPJXVbBrkgW3fLA24JmtPQhwmU8G8cn9duJAu8DJQJMYXIO5dkRncFq
- l9XQKIR6ff+qrV
-X-Received: by 2002:a05:690c:4cae:b0:8b4:d2c9:6e31 with SMTP id
- 00721157ae682-8b75eb76669mr12523287b3.109.1797000242350; Fri, 11 Dec 2026
- 06:44:02 -0800 (PST)
+ AL+hErHXyEUH3VIBckRT+gJ6LISrvoFi5+fEuF7/VqXA1LntzNPVu00FoYvjQpl4RzwLKtl8fhRduxuzybg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF193XigQTzhcC62aT0OldoFYqQXzhNBCkZeYH7Q6Es/JCLYL2d
+ D/ZeJUs0bcmfi087rnCUpf+REq38WA01GsQOmkCe8VDgdf2a2WesrLL4mCinuig6Wi3Rj0LEEJX
+ rCGu0bVZoqrGMn9Ur0zroJ+D4NjyigMie6dRZeZQjMg==
+X-Gm-Gg: AZFdTZfwlu8yyRy3XZ9oIopylGA0+I8ssr31c0O79dSavbJ1u06PJXr4ybCWVf4dXOn
+ LZ1jUOqjONPKb0FuiwfRvPAH8aiRHx1TEdlYC5efijVWDXuU+VdyAH+AhCvrU9sfTHNc7Rw7PFX
+ cA2vYaRaylBtG3YfJeJT899NfRSFGjH4Ue0fjWIuOOptNqzJD3Uo4JSpdkrnzK9BAxNtbp+HuQe
+ o2fo4F3wGv4Qv5lekbqK8GGY/zAmMlMcb1H7LQbw6X0xfXjDKirH8AgVqSN4xqQ43zZXk2Yjv0A
+ qv7JnCG3pzSYBvfPgCzaYWO1f4+4H4+dVwPdfjyZBf+7oGLQKmj7gvFGLQojoAnYTBFI8NSo6V+
+ Eu0wGcPGfCefIuUOYtRW9Vq2IZZKUB+T0c1plvyv34Y+E0Hd2oeHeUMNCS+jfuf0+6Yw=
+X-Received: by 2002:a05:690e:4086:b0:67d:c045:d0bb with SMTP id
+ 956f58d0204a3-68054dd21d7mr993389d50.5.1797000376296; Fri, 11 Dec 2026
+ 06:46:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
- <20261202103901.577431-5-dario.binacchi@amarulasolutions.com>
- <axlyHTzqvNwrLoRA@houat>
-In-Reply-To: <axlyHTzqvNwrLoRA@houat>
+ <20261202103901.577431-7-dario.binacchi@amarulasolutions.com>
+ <axly1SB9AOMERduQ@houat>
+In-Reply-To: <axly1SB9AOMERduQ@houat>
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Fri, 11 Dec 2026 15:43:49 +0100
-X-Gm-Features: Aa3M54oSvkWA0qlDwpCtrX4xZTki97himKy7AMpWjSjAdFJ_KHx8NKmS-vY_TYU
-Message-ID: <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
+Date: Fri, 11 Dec 2026 15:46:05 +0100
+X-Gm-Features: Aa3M54o7nGm1dyHSvuO-7LG33W6YVm2aTBrRoPC-5xeUFlfPdG4H5rqyPonnhgo
+Message-ID: <CABGWkvpa3skAuJykMBOWEPh9-8Gp0u3UoA2vmS4uB79e41dtcg@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 6/6] drm/panel: synaptics-r63353: Support hw state
+ readout
 To: Maxime Ripard <mripard@kernel.org>
 Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
  michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
  Leonhard Hesse <leonhard.hesse@bshg.com>,
  =?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
- David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>,
- Frank Li <Frank.Li@nxp.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marek Vasut <marex@denx.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+ David Airlie <airlied@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Simona Vetter <simona@ffwll.ch>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -114,37 +109,48 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Maxime,
 
-On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
+On Wed, Dec 9, 2026 at 4:29=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
 rote:
 >
-> Hi,
+> On Wed, Dec 02, 2026 at 11:38:54AM +0100, Dario Binacchi wrote:
+> >  static int r63353_panel_probe(struct mipi_dsi_device *dsi)
+> > @@ -261,7 +291,8 @@ static int r63353_panel_probe(struct mipi_dsi_devic=
+e *dsi)
+> >       if (IS_ERR(panel->avdd))
+> >               return PTR_ERR(panel->avdd);
+> >
+> > -     panel->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW)=
+;
+> > +     /* The line is driven when the panel is powered on */
+> > +     panel->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_ASIS);
+> >       if (IS_ERR(panel->reset_gpio)) {
+> >               dev_err(dev, "failed to get RESET GPIO\n");
+> >               return PTR_ERR(panel->reset_gpio);
 >
-> On Wed, Dec 02, 2026 at 11:38:52AM +0100, Dario Binacchi wrote:
-> > +     /* The clock rate is rounded and may not match the one of the mod=
-e */
-> > +     if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mxsf=
-b->clk,
-> > +                                                      mode->htotal,
-> > +                                                      mode->vtotal,
-> > +                                                      &pixel_clock))
-> > +             return -EINVAL;
-> > +
-> > +     mode->clock =3D DIV_ROUND_CLOSEST(pixel_clock, 1000);
-> > +
+> I'm a bit confused here. It was starting as 0, asserting the reset GPIO
+> to 1 in power_on, and 0 in power_off.
 >
-> Why do you need to round things down here? the helper above should make
-> that unnecessary?
+> Given that it's a logical state, not the physical one, I'd expect it a
+> low reset GPIO to not interfere with SRO, but also I wonder how the
+> device can possibly work if it's reset all the time after being powered
+> on.
+>
+> I think someone forgot to set the GPIO polarity flags in the DT and the
+> reset GPIO should have been active low all this time.
 
-You are right, a plain division is enough. Dropped in v3.
+You are right, fixed in [1].
+
+[1] https://lore.kernel.org/r/20261211135659.1610084-1-dario.binacchi@amaru=
+lasolutions.com
 
 Thanks and regards,
 Dario
