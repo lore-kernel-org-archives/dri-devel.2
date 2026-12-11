@@ -2,41 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD26606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B0E606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISvYeQSH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxLfErL+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7091710E16D;
-	Fri, 11 Dec 2026 12:09:31 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC5B110E16D
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 12:09:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 838A410E947;
+	Fri, 11 Dec 2026 12:09:35 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AFC5C10E947
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 12:09:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6D71145B07;
+ by tor.source.kernel.org (Postfix) with ESMTP id CA9E961151;
+ Fri, 11 Dec 2026 12:09:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0431F0092B;
  Fri, 11 Dec 2026 12:09:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47011F0092B;
- Fri, 11 Dec 2026 12:09:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796990964;
- bh=9G/TAqQwbQ4Eoja9joL3DVgTGHNeSfz896XHMEzQ5mE=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=ISvYeQSHQH8lCAmH9Np1O1DOaYH0afOA8c9YQKe+Wj+5UITunq16B1CaV4Vd1TL3f
- 2AlS8tv63A6SKOW5vyHOoqNowUDqP8NtLZ7NAYYkFsqbFT0BZsXKKNDJV0Xa2qSu1Y
- 6EpmseFELiYnFP6PTVUMEVinl6voR86GXsme9t1tJbHlE0jg+dzkImY9O0DH2qySQ/
- RZ9GEP0er8/evvaTFWZcA71quGyNbzwro4lKhTfnOf0wqY2oSrqInsh3IbJA2H2Gx2
- qYYnJ7mjcLgu+xdChmDYYdYz8PZUFu9Z1LtfzHgOAwFflrEdpEdnA2SER0EnyUeqcD
- sFYMhkGqmZQwA==
+ s=k20260515; t=1796990968;
+ bh=z9oKQHT32FS0iekBzb0BbM1LI0aomOWoerYml8M2D74=;
+ h=From:Subject:Date:To:Cc;
+ b=JxLfErL+rMFevrwPazh9hId0QgIydAYC3JTvSHAQLOHhfosIhs/7if+0wLLPAtCIB
+ vAa+GuZenGFLiySgBPnLPrx3AcGKte1SF5HQ83W9OSgbVzS2awu1tOSnxpG44KDvWF
+ LgXN+BFznw1WeSuHUtPEVtsDSpQ61Qh9Fb7GXuyXYJ5ABvhAFr7FT96nbKHCs6xB/O
+ a5DiPPvFmUXV+/b6D2lW3nx3xgnfU0M82AkZXfAF9WKzxfpQqBnTLf7eg2TdZYJ7hj
+ lQwuSNPCuOiYLMsShdmuqKTwV/ZqIVfUSv/7ikABaPpCRnBjfVJe4Sbejh/8Y0f6Gd
+ hkMpLKTxdZbHA==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Fri, 11 Dec 2026 13:09:10 +0100
-Subject: [PATCH v5 1/2] rust: impl_flags: add conversion functions
+Subject: [PATCH v5 0/2] rust: impl_flags: add convenience functions
+Date: Fri, 11 Dec 2026 13:09:09 +0100
+Message-Id: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-impl-flags-additions-v5-1-a03683a98cd1@kernel.org>
-References: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-In-Reply-To: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAOXnG2sC/4XNQW7CMBAF0Ksgr+tqZmyHwIp7VF3E9jhYpAnYa
+ dQK5e41VGpUoYjl/5p5/yoyp8hZ7DdXkXiKOQ59CeZlI9yx6VuW0ZcsCKgCQiPjx7mToWvaLBv
+ v41juswSlIQRnG2N3oryeE4f4dWff3n9z4stn0celPMY8Dun7Pj3hrX2yMqEEWRlVuzrYWqM7n
+ Dj13L0OqRU3caJFqWBNoaKApy1pCroC+6CoPwVxVVFFMRa3DtCRRfOg6EUhqFcUXRTWZgek0Fm
+ v/ynzPP8A7yQQP6ABAAA=
+X-Change-ID: 20260215-impl-flags-additions-0340ffcba5b9
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
  Gary Guo <gary@garyguo.net>, 
  =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -50,21 +54,21 @@ To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
 Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, Andreas Hindborg <a.hindborg@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5867; i=a.hindborg@kernel.org; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3681; i=a.hindborg@kernel.org; 
  h=from:subject:message-id;
- bh=OehSE+jRTOWqFV8dejkj95VXaHpbaFqoD7OIHQfAlls=; 
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrG+fpwcZOi2ngGhghWZiD8iVf68vAHBFk9BAdf
- yHPpGcujAuJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxvn6QAKCRD6UCkIqsW9
- 0LqOD/9fA660BkS/K+ipgwYNsL8PwMC9SxihUSOyYknV9DvJHmsDO8wHN4VVBcA1VPsrH7BKVus
- Ac/rdwQsGYXGdRIPHW0Hh6jNRCVmeWuCNcDG4JwrY/VRhJHjNEYbNkiHy0Fui5odEdUAiyzILzG
- ZT2R1lMdDD35LbYhTEzjq9v10VjboH4DOv+xv8bM+I4OGTtlhseGxw3hKgjYcrxhZykHB+k5JKw
- 2mK8pMNGx9Rx1Z8hC6nkuuBeJEJ88sVujudslKnU3tG8lPfEKvyNhmPyRSRByc4LRS9bIhTm5CH
- Yp/MulxjpkbVlGYYwZ1+3z6JdAG0VtaaVS6RJm3VkphUfx8p2vUJxqbqIBwTLQKMF2HeOuTzHXn
- G/GbeFDSbJQojqPOucS0htzmheXg2fSXFepFQ39KETHesyxxaI5u7GRUD0C1+bPQcG1EBpnMrWd
- UbzDe63/w4P5t16GPe935QgKvdFiXbaCiawYeZKJeSUGBwUttK6QEfHth8m0sebpUM+r/FjxfXm
- EsSpRbh5RdFdkhG/bTamx7fzXJSmLbIE4zJeg5awADFmXpQbg2yXMBUHdxGnbK21HCRKDP+yf3F
- 9DBPwVebKcLl6i7JqZqWKnQx1NmLfEQkPjgkbXG89yN0y09+AW/3Q7ZxwR5gIet6CLL+HaupP8p
- /VouLQqzmKmvNtw==
+ bh=oE7UMUxEw/BRrCcd+B2kQyoYMD0e+XsieSluCjHY/BE=; 
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrG+fouyROZqfFt4q4ltygC3cMq0R+qA8833zWS
+ 98MBQ1C94CJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxvn6AAKCRD6UCkIqsW9
+ 0LcLEACQHWmvkjpD6q9ZTR3cMom0Cni7/MCLWimsAH6hxmMxcqzWpk3S5d2snBEWtH0WCzHD/pT
+ a4hrVR0aldKlsMD2F4gmIuMH8QH8q2SmLeKHOg3ZSt/W5pe9L/VESEJTSSgYtyv7rgQTy4RRz4Y
+ Q/RZRw8Dbnz+Mufb6NKcy1Qy5ikddKg4mf9CKkRAp5IZm7rLQmzvxnRYY8gZaCIv9hRQAZRsn2K
+ 7JpHMbx7BOR0PphRuuuRpempNTwIixsM2zalNHemc6OU+cOJTcP6gJESL3oQSFHclRkPNBMW0d8
+ xUaIPt+/8XS7zWvl9V/yY6MbXd5r3JbgbR8E8n+9+fwTFSrg/fSZbFz23E/UaOzeHBc9vtoSKz9
+ /hJy7xqWTg+oQmU5H/3EdIjfOTwanBqkGOmG8bwnSzKlxbJyz2f8GLmjJsu2l0kkWx4VdyoFHVh
+ AJMLlXUc224wNZpVM6w1/23h9rvpRzd4Y6A44gT62rXk0o5J1us3V/yQkwAzFJOGCcPmBP90D6H
+ VATmXwJVIH6POXuhNlyzQqDSWj9BEZHqHO/gtj20a8p9/WZW7jsQzbzPd+wW22aFYPSowaKXVTs
+ 9TWDpCCjQZQxxKr4aVtucTnz8EQBQ2fIpF3Kq4zIPFU1l22sZf1XrjcCQVWl5mys4iEcqjyTrRU
+ WLvka+GapRRQulQ==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -85,177 +89,94 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add two conversion functions to the `impl_flags!` macro:
+Add a few convenience functions that make it easier to work with the
+`impl_flags` module and C APIs.
 
- - A `From<_>` implementation to convert from the flag value enum to the
-   underlying type.
+These conversion functions are useful when assigning flags to C structs in
+Rust abstractions:
 
- - A `TryFrom<_>` implementation to convert from the underlying
-   representation to the flag container type. The conversion fails with the
-   new `UnknownFlags` error type when the value has bits set that are not
-   declared flags. `UnknownFlags` converts to `EINVAL`.
+  let mut lim: bindings::queue_limits = pin_init::zeroed();
 
-The `impl_flags` module is no longer `#[doc(hidden)]`, so that
-`UnknownFlags` is documented.
+  if self.rotational {
+      lim.features = Feature::Rotational.into();
+  }
 
-Drop the hand-written `TryFrom<u32> for VmMapFlags` in tyr, which now
-conflicts with the implementation generated by `impl_flags!`. The
-generated implementation accepts the same values. It fails with
-`UnknownFlags` where the hand-written one failed with `EINVAL`, which
-affects no code, because the hand-written implementation has no callers.
+  if self.write_cache {
+      lim.features |= Feature::WriteCache;
+  }
+
+Or when providing flags from C to Rust:
+
+  impl<T: Operations> RequestInner<T> {
+      pub fn flags(&self) -> Flags {
+          // SAFETY: By C API contract and type invariant, `cmd_flags` is valid for read.
+          let flags = unsafe { (*self.0.get()).cmd_flags & !((1 << bindings::REQ_OP_BITS) - 1) };
+          Flags::try_from(flags).expect("Request should have valid flags")
+      }
+  }
 
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- drivers/gpu/drm/tyr/vm.rs | 13 ---------
- rust/kernel/impl_flags.rs | 68 ++++++++++++++++++++++++++++++++++++++++++++++-
+Changes in v5:
+- Use fully qualified paths for `Result`, `Ok`, `Err` and `Into` in the
+  code generated by `impl_flags!` (Sashiko).
+- Let `BitOrAssign<$flag>` for the underlying type delegate to
+  `BitOr<$flag>` (Sashiko).
+- Document the generated conversions and the operators on the underlying
+  type in the `impl_flags!` documentation.
+- Rebase on `rust-next`, which carries the `bits()` prerequisite.
+- Link to v4: https://msgid.link/20261208-impl-flags-additions-v4-0-e4590231cbd4@kernel.org
+
+Changes in v4:
+- Return a dedicated error type, `UnknownFlags`, from the generated
+  `TryFrom` implementation instead of `EINVAL` (Gary).
+- Drop `#[doc(hidden)]` from the `impl_flags` module, so that
+  `UnknownFlags` is documented.
+- Link to v3: https://msgid.link/20261105-impl-flags-additions-v3-0-5b17c01c2b15@kernel.org
+
+Changes in v3:
+- Use `Self` instead of `$flags` in the `TryFrom` implementation (Miguel).
+- Drop the hand-written `TryFrom<u32> for VmMapFlags` in
+`drivers/gpu/drm/tyr`, which is equivalent to, and now conflicts with, the
+implementation generated by the macro. Without this, tyr fails to build
+with E0119.
+- Expand the commit message of patch 2 with a before-and-after
+  comparison of the `gen_disk` call site, the alternatives considered
+  (`as` cast, explicit `From`, container temporary), and the trade-off
+  of offering operators on the underlying type (Miguel, Gary).
+- Use `pin_init::zeroed()` instead of `core::mem::zeroed()` in the
+  patch 2 commit message example (Miguel).
+- Rebase on v7.4-rc1 and on v3 of the `bits()` prerequisite patch.
+- Link to v2: https://msgid.link/20260605-impl-flags-additions-v2-0-0d27242f460b@kernel.org
+
+Changes in v2:
+- Use an `as` cast instead of `core::mem::transmute` in
+  `From<$flag> for $ty` (Miguel).
+- Replace the `match` in `TryFrom::try_from` with an early-return
+  `if` (Miguel)
+- Construct the result directly instead of via `transmute` in `try_from`
+  (Miguel).
+- Use `Self` in the new conversion impls (Miguel).
+- Mark `TryFrom::try_from` `#[inline]`.
+- Extend the rustdoc example to demonstrate both new conversion
+  impls (Miguel).
+- Link to v1: https://msgid.link/20260215-impl-flags-additions-v1-0-6538c8fb841c@kernel.org
+
+---
+Andreas Hindborg (2):
+      rust: impl_flags: add conversion functions
+      rust: impl_flags: add bitwise operations with the underlying type
+
+ drivers/gpu/drm/tyr/vm.rs | 13 -------
+ rust/kernel/impl_flags.rs | 93 ++++++++++++++++++++++++++++++++++++++++++++++-
  rust/kernel/lib.rs        |  1 -
- 3 files changed, 67 insertions(+), 15 deletions(-)
+ 3 files changed, 92 insertions(+), 15 deletions(-)
+---
+base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
+change-id: 20260215-impl-flags-additions-0340ffcba5b9
 
-diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
-index 1dd11b2b1253..0d6e841a31ed 100644
---- a/drivers/gpu/drm/tyr/vm.rs
-+++ b/drivers/gpu/drm/tyr/vm.rs
-@@ -141,19 +141,6 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-     }
- }
- 
--impl TryFrom<u32> for VmMapFlags {
--    type Error = Error;
--
--    fn try_from(value: u32) -> Result<Self, Self::Error> {
--        let valid = VmFlag::Readonly as u32 | VmFlag::Noexec as u32 | VmFlag::Uncached as u32;
--
--        if value & !valid != 0 {
--            return Err(EINVAL);
--        }
--        Ok(Self(value))
--    }
--}
--
- /// Arguments for a virtual memory map operation.
- struct VmMapArgs<'drm> {
-     /// Access permissions and caching behavior for the mapping.
-diff --git a/rust/kernel/impl_flags.rs b/rust/kernel/impl_flags.rs
-index 6051487f6e28..e66abc21833f 100644
---- a/rust/kernel/impl_flags.rs
-+++ b/rust/kernel/impl_flags.rs
-@@ -2,6 +2,31 @@
- 
- //! Bitflag type generator.
- 
-+use crate::error::{
-+    code::EINVAL,
-+    Error, //
-+};
-+
-+/// Error returned when an integer has bits set that are not declared flags.
-+///
-+/// This is the error type of the [`TryFrom`] implementation that
-+/// [`impl_flags!`] generates for converting the underlying integer type to the
-+/// bitmask type.
-+///
-+/// It converts to [`EINVAL`], so it can be propagated with the `?` operator in
-+/// functions that return [`Result`](crate::error::Result).
-+///
-+/// [`impl_flags!`]: crate::impl_flags!
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub struct UnknownFlags;
-+
-+impl From<UnknownFlags> for Error {
-+    #[inline]
-+    fn from(_: UnknownFlags) -> Self {
-+        EINVAL
-+    }
-+}
-+
- /// Common helper for declaring bitflag and bitmask types.
- ///
- /// This macro takes as input:
-@@ -14,6 +39,8 @@
- /// - The struct and enum types with appropriate `#[repr]` attributes.
- /// - Implementations of common bitflag operators
- ///   ([`::core::ops::BitOr`], [`::core::ops::BitAnd`], etc.).
-+/// - Conversions between the types and the underlying integer type
-+///   ([`From`] for the enum, [`TryFrom`] for the struct).
- /// - Utility methods such as `.contains()` to check flags.
- ///
- /// # Examples
-@@ -21,7 +48,8 @@
- /// ```
- /// use kernel::{
- ///     bits::bit_u32,
--///     impl_flags, //
-+///     impl_flags,
-+///     impl_flags::UnknownFlags, //
- /// };
- ///
- /// impl_flags!(
-@@ -73,6 +101,24 @@
- /// // useful for passing the value to a C API.
- /// let raw: u32 = read_only.bits();
- /// assert_eq!(raw, Permission::Read as u32);
-+///
-+/// // Convert a single flag value to its underlying integer representation.
-+/// let raw_read: u32 = Permission::Read.into();
-+/// assert_eq!(raw_read, Permission::Read as u32);
-+///
-+/// // Construct a `Permissions` value from a raw integer. `TryFrom` rejects
-+/// // integers whose set bits do not all correspond to declared flags.
-+/// let parsed = Permissions::try_from(raw_read | Permission::Write as u32).unwrap();
-+/// assert!(parsed.contains(Permission::Read));
-+/// assert!(parsed.contains(Permission::Write));
-+/// assert_eq!(Permissions::try_from(1 << 7), Err(UnknownFlags));
-+///
-+/// // `UnknownFlags` converts to `EINVAL`, so the `?` operator works in
-+/// // functions that return `Result`.
-+/// fn parse(raw: u32) -> Result<Permissions> {
-+///     Ok(Permissions::try_from(raw)?)
-+/// }
-+/// assert_eq!(parse(1 << 7), Err(EINVAL));
- /// ```
- #[macro_export]
- macro_rules! impl_flags {
-@@ -115,6 +161,26 @@ fn from(value: $flags) -> Self {
-             }
-         }
- 
-+        impl ::core::convert::From<$flag> for $ty {
-+            #[inline]
-+            fn from(value: $flag) -> Self {
-+                value as Self
-+            }
-+        }
-+
-+        impl ::core::convert::TryFrom<$ty> for $flags {
-+            type Error = ::kernel::impl_flags::UnknownFlags;
-+
-+            #[inline]
-+            fn try_from(value: $ty) -> ::core::result::Result<Self, Self::Error> {
-+                if value & !Self::all_bits() != 0 {
-+                    return ::core::result::Result::Err(::kernel::impl_flags::UnknownFlags);
-+                }
-+
-+                ::core::result::Result::Ok(Self(value))
-+            }
-+        }
-+
-         impl ::core::ops::BitOr for $flags {
-             type Output = Self;
-             #[inline]
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index d0bc584948e8..608e6d21990b 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -86,7 +86,6 @@
- #[cfg(CONFIG_I2C = "y")]
- pub mod i2c;
- pub mod id_pool;
--#[doc(hidden)]
- pub mod impl_flags;
- pub mod init;
- pub mod interop;
-
--- 
-2.54.0
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
 
 
