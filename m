@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8785A606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D26E606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXtMrT4L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtTtF121
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEC0210E3B0;
-	Fri, 11 Dec 2026 02:27:35 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5755810E3B0;
- Fri, 11 Dec 2026 02:27:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D0F5310ED45;
+	Fri, 11 Dec 2026 02:29:41 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2804110E7FA;
+ Fri, 11 Dec 2026 02:29:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B99B260D5F;
- Fri, 11 Dec 2026 02:27:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54AE71F0093B;
- Fri, 11 Dec 2026 02:27:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E370940923;
+ Fri, 11 Dec 2026 02:29:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F201F0092B;
+ Fri, 11 Dec 2026 02:29:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796956044;
- bh=7aYQnO6YonxBQO3NvB4JB80oDEI3S0JjsWIgyqrLaFQ=;
+ s=k20260515; t=1796956175;
+ bh=pzf0iyzyRmxIZcEj6KuNFlPwNrBtrV0SUxC+V8Wu+WM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=FXtMrT4LcmIeJrUiIXF8KTDAswbtOj6XnVva5rz+XNv3B/QcsWQJ6J8qqtS5A5ipo
- 2okjTsbW9+OkC+WoOtwurXaaHSVnBpYKkH7fJj+MPaA/98YrBiZRTxwk1WjHQz3miz
- WkVbz+km6QEGef3MwSegH95QLqgr6QUm7ISY4zSqdahCBngERZLfUSTk77pMZggVMz
- 0buj7BgRFq94cDak/iDaIBE3ypZGlHfZRd63E0B0gqX6Bs/XafUycQt4siT5DaGwjD
- 3HbcDZo41+60grJ53J0u8iQ3dR/RSa1YJWYgWnEi+Qn+gX7p0hTFfCO29QjPvw1akJ
- yvFTKUBFSAXHg==
-Message-ID: <sashiko-outbox-262370@kernel.org>
+ b=mtTtF121xxFRgVLpSzs+rwPj4YjzdpaU54Shc04IeMjvwvIKaczwerwF6+NRhuzOP
+ zHK6z+RdsSbHqz9eF7FqZszkhUHo6pcZShQi6xQAt01WkFM2b9fid9I+J0uW/S/dXj
+ cSk+4zNLEFxqrqgYphv8WtrMYLGH7H0n0cE58rEe713ONogZucUI/r/cqJSbN/KAPm
+ KLr+x6tEJ6i8q/VeAFCgicZiTKBovGjuOrTM0rfl5zdKW33r+iCksMERroy5RBAyBn
+ guyZxi95wbqq8j1/GF2H1M0LdmpUiC+0c//CDgGs7v/XVRCV9lTwA3+xLrk8SYTR3X
+ X2z665rcdwJUA==
+Message-ID: <sashiko-outbox-262380@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 29/30] drm/xe: Add bo_defrag debugfs entry
+Subject: Re: [PATCH v7 21/30] drm/xe: Don't DMA map tt pages after device
+ unplug
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-30-matthew.brost@intel.com>
+In-Reply-To: <20261211015728.724000-22-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-30-matthew.brost@intel.com>
+ <20261211015728.724000-22-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:27:23 +0000
+Date: Fri, 11 Dec 2026 02:29:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,99 +60,74 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] drm/xe: stale suboptimal bytes in xe_bo_defrag_print() for
-  unpopulated BOs
-- [Low] drm/xe: lockless dwork->timer.expires read in
-  xe_bo_defrag_print()
-- [Low] drm/xe: work_busy() pending bit misreported as running in
-  xe_bo_defrag_print()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: unplug check in xe_bo_move() rejects multihop VRAM
+  eviction bounce
 --
 
-commit 7674acfadbeba207db463f6f95b865d7b72bab7f
+commit 7a3c44d0e1c1a195cd45a6f1b89df93c4e06df2d
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Add bo_defrag debugfs entry
+drm/xe: Don't DMA map tt pages after device unplug
 
-This commit adds xe_bo_defrag_print() and exposes it via a bo_defrag
-debugfs file to report BO defragmentation worker state and per-BO
-suboptimal backing statistics.
+This commit rejects non-eviction moves to XE_PL_TT in xe_bo_move() once
+the DRM device is unplugged, preventing new DMA mappings from being
+created after xe_bo_pci_dev_remove_all() drops them.
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 7deac9b3a6cb1..1d632e3e8f82c 100644
+> index 216d6c8fad1fe..5b7bb9f2c3fe1 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -2476,6 +2476,103 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
-
-[ ... ]
-
-> +int xe_bo_defrag_print(struct xe_device *xe, struct drm_printer *p)
-> +{
-
-[ ... ]
-
-> +	if (delayed_work_pending(dwork)) {
-> +		long delay =3D (long)(READ_ONCE(dwork->timer.expires) - jiffies);
+> @@ -1815,6 +1815,20 @@ static int xe_bo_move(struct ttm_buffer_object *tt=
+m_bo, bool evict,
+>  		return 0;
+>  	}
+> =20
+> +	/*
+> +	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
+> +	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
+> +	 * create new ones, e.g. when an exported dma-buf moved out to system
+> +	 * is migrated back to TT by begin_cpu_access(): such a mapping would
+> +	 * outlive the device's IOMMU group and crash on unmap. Evictions are
+> +	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
+> +	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
+> +	 * the final TT -> SYSTEM pass drops it again.
+> +	 */
+> +	if (ttm_bo->type !=3D ttm_bo_type_sg && new_mem->mem_type =3D=3D XE_PL_=
+TT &&
+> +	    !evict && drm_dev_is_unplugged(&xe->drm))
+> +		return -ENODEV;
 > +
-> +		drm_printf(p, "worker: pending, next run in %u ms\n",
-> +			   jiffies_to_msecs(max(delay, 0L)));
+>  	/* Bo creation path, moving to system or TT. */
+>  	if ((!old_mem && ttm) && !handle_system_ccs) {
+>  		if (new_mem->mem_type =3D=3D XE_PL_TT)
 
-[Severity: Low]
-Can this lockless read of dwork->timer.expires race with
-xe_bo_defrag_schedule_locked()?
+[Severity: Medium]
+Can this reject the temporary XE_PL_TT bounce move during multihop VRAM
+eviction in xe_bo_pci_dev_remove_all()?
 
-queue_delayed_work_on() sets WORK_STRUCT_PENDING_BIT before
-__queue_delayed_work() updates timer->expires with a plain store:
+xe_bo_pci_dev_remove_all() evicts VRAM before XE_PL_TT while the device
+is already unplugged.  If XE_PL_TT usage exceeds the manager limit in
+xe_ttm_sys_mgr_new(), evicting an exported dma-buf from VRAM falls back
+to XE_PL_SYSTEM and returns -EMULTIHOP for a TTM_PL_FLAG_TEMPORARY hop:
 
-CPU0                                CPU1
-xe_bo_defrag_schedule_locked()
-  queue_delayed_work_on()
-    test_and_set_bit(PENDING_BIT)
-                                    xe_bo_defrag_print()
-                                      delayed_work_pending(dwork) -> true
-                                      READ_ONCE(dwork->timer.expires)
-                                        <-- data race / stale expiry
-    __queue_delayed_work()
-      timer->expires =3D jiffies + delay
+drivers/gpu/drm/ttm/ttm_bo.c:ttm_bo_bounce_temp_buffer() {
+    ...
+	/* move to the bounce domain */
+	ret =3D ttm_bo_handle_move_mem(bo, hop_mem, false, ctx, NULL);
+    ...
+}
 
-That creates a KCSAN data race against __queue_delayed_work() and can
-print a stale or zero expiry as the next-run delay.  Sampling the worker
-state while still holding xe->mem.defrag.lock would avoid racing with
-xe_bo_defrag_schedule_locked().
+Because ttm_bo_bounce_temp_buffer() passes evict as false, xe_bo_move()
+returns -ENODEV.  This aborts ttm_resource_manager_evict_all() with a
+drm_WARN_ON() in xe_bo_pci_dev_remove_all(), leaving the exported
+dma-buf and any remaining BOs in that VRAM manager unevicted.
 
-> +	} else {
-> +		drm_printf(p, "worker: %s\n",
-> +			   work_busy(&dwork->work) ? "running" : "idle");
-> +	}
-
-[Severity: Low]
-Should this mask work_busy(&dwork->work) with WORK_BUSY_RUNNING?
-
-work_busy() returns a bitmask of WORK_BUSY_PENDING and WORK_BUSY_RUNNING.
-If another CPU queues dwork via xe_bo_defrag_add() between
-delayed_work_pending(dwork) returning false and work_busy() running,
-work_busy() returns WORK_BUSY_PENDING alone and this misreports a pending
-worker as running.
-
-[ ... ]
-
-> +			if (bo->ttm.ttm)
-> +				subopt =3D (u64)ttm_tt_suboptimal_pages(bo->ttm.ttm) <<
-> +					PAGE_SHIFT;
-> +			needs =3D xe_bo_needs_defrag(bo);
-
-[Severity: Low]
-Should this also check ttm_tt_is_populated(bo->ttm.ttm) before reading
-ttm_tt_suboptimal_pages()?
-
-If the shrinker calls ttm_tt_backup() between dropping xe->mem.defrag.lock
-and acquiring xe_bo_lock(), TTM_TT_FLAG_PRIV_POPULATED is cleared while
-bo->ttm.ttm remains non-NULL and nr_suboptimal_pages keeps the count from
-the last populate.  That prints stale suboptimal bytes for an unpopulated
-BO and inflates total_subopt even though xe_bo_needs_defrag() reports
-needs_defrag=3Dno.
+Exempting TTM_PL_FLAG_TEMPORARY bounce moves out of VRAM (or propagating
+evict through ttm_bo_bounce_temp_buffer()) would avoid rejecting this
+eviction path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D29
+00-1-matthew.brost@intel.com?part=3D21
