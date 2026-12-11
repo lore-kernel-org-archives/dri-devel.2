@@ -2,45 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F47606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 21:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD3C606A325
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 21:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuWKuzan
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lrQhE3V4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A26AB10E9AB;
-	Fri, 11 Dec 2026 21:21:57 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA27A10E9EF
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 21:21:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0A8A960A8D
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 21:21:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28DA1F01563;
- Fri, 11 Dec 2026 21:21:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797024110;
- bh=0FOlks56kPqzixdwbvxZVhqHi9r8JLFmh7QqWQ1/FNc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=OuWKuzansFpAaJPrHchMMhEiJVoaxCBSdAy8qLwQkdUjwAls5ilOw6IIk7j8OSV+k
- XO8qCeCC9Fbd3SPIupEqcjFDxmRKQ6IljMc1lApkSwmeWDxjWLiHvEC+Ngy7Z4QVMm
- 3udVYlHLOGEsRSHxuZWb+byKONPJ42NAcgjTD2BDwnGZPpraH7bXs2eTJe5FfUe5o6
- MnakpLcdxPEYbcxdWjxG23Bcq1zPand07q7O0QdCJluHZiHQnJGKYXrXotKQ2Jtgqw
- ouuy6t5rS+ZRbOHei3sA11G6pee/ZByVsLLu0BTCA/N2M59Yg7FTNMZCxS4qETvzpg
- RWG5YB7OadG/g==
-Message-ID: <sashiko-outbox-264616@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 25/30] drm/tidss: encoder: Implement
- atomic_sro_get_current_crtc
-To: "Maxime Ripard" <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211-drm-state-readout-v11-25-7f0b26824fa4@kernel.org>
-References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
- <20261211-drm-state-readout-v11-25-7f0b26824fa4@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 415A110E9EF;
+	Fri, 11 Dec 2026 21:23:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A2AA10E9EF
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 21:22:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797024177; x=1828560177;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=9gt7UVgdaiPOMGa3qMmFJKMb6vOsow2XKApX0cqkkDQ=;
+ b=lrQhE3V4f41cxyuKEk2n+O/94q0VYCt4Ma6cOKri0m3SM6z4eEKBTg5r
+ tNUCrKE1NVZp0iM4QqnXRGOOUXx+ucu34P/1sq0e3Y2RiWl3MrG+U3D19
+ Bn0UUlW1jpfvh4KS75DenniAs/dYX4Culm4a78lIYCuBIsg3KGzFq7862
+ BQrchfRQpsO+oIgIjEeDdpgy4sBMZMqy2wpX8CW+/4GqZtrhBHcl226iD
+ OVmf20ZRQGb2Mzs+7K22qUYvUUZiBNEwbSYgd3IK3z5CkzpgUghfPRziu
+ yFrZQdCVa35YNjqnfCt6nPgPll3EdE/9bpFEl7IQCPzH5SPLSN5EY5Bey g==;
+X-CSE-ConnectionGUID: 3xorjXdrQlKcNgmWP1UTZA==
+X-CSE-MsgGUID: NjKxMxFiS2WYTHopaout/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6066630"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6066630"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 13:22:57 -0800
+X-CSE-ConnectionGUID: N3lVlsowQ1OPK8qmwqycyA==
+X-CSE-MsgGUID: 8wlApeizSICBs3D6asAtyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16521321"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost)
+ ([10.245.245.24])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 13:22:54 -0800
+Date: Fri, 11 Dec 2026 23:22:49 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ lexander.deucher@amd.com, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/edid: Fix sync polarity of DMT 1920x1080@60Hz
+Message-ID: <axxpqaKgYO3qQECh@intel.com>
+References: <20261114180711.207722-1-jernej.skrabec@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:21:50 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261114180711.207722-1-jernej.skrabec@gmail.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,77 +70,54 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/tidss: tidss_encoder_get_current_crtc() ignores video
-  port enable state
---
+On Sat, Nov 14, 2026 at 07:07:11PM +0100, Jernej Skrabec wrote:
+> VESA DMT defines 1920x1080@60Hz (DMT ID 0x52) as the CTA-861 1080p
+> timing (VIC 16), with positive horizontal and vertical sync. The DMT
+> mode table has both polarities negative instead.
+> 
+> Since drm_match_cea_mode() also compares sync flags, a 1920x1080@60Hz
+> mode created from an EDID standard timing doesn't match VIC 16 and ends
+> up as a separate mode next to the one from the CTA Video Data Block. When
+> userspace picks it, the sink receives the wrong sync polarities, and
+> because the mode isn't recognized as a CTA format, the AVI InfoFrame
+> carries no VIC and RGB output uses full instead of limited quantization
+> range.
+> 
+> Use positive sync polarities, as defined by VESA DMT.
+> 
+> Fixes: bfcd74d2aeda ("drm/edid: Add DMT modes with ID > 0x50")
+> Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-commit 6a10efa0767ccb8d9b5bdae8aa7f18328a4159b0
-Author: Maxime Ripard <mripard@kernel.org>
+Thanks. Pushed to drm-misc-fixes.
 
-drm/tidss: encoder: Implement atomic_sro_get_current_crtc
+> ---
+>  drivers/gpu/drm/drm_edid.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b8f882a17c8f..7adaa428163f 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -607,7 +607,7 @@ static const struct drm_display_mode drm_dmt_modes[] = {
+>  	/* 0x52 - 1920x1080@60Hz */
+>  	{ DRM_MODE("1920x1080", DRM_MODE_TYPE_DRIVER, 148500, 1920, 2008,
+>  		   2052, 2200, 0, 1080, 1084, 1089, 1125, 0,
+> -		   DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC) },
+> +		   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC) },
+>  	/* 0x44 - 1920x1200@60Hz RB */
+>  	{ DRM_MODE("1920x1200", DRM_MODE_TYPE_DRIVER, 154000, 1920, 1968,
+>  		   2000, 2080, 0, 1200, 1203, 1209, 1235, 0,
+> -- 
+> 2.43.0
 
-This commit implements the atomic_sro_get_current_crtc callback for tidss
-encoders by returning the single CRTC matching encoder->possible_crtcs.
-
-> diff --git a/drivers/gpu/drm/tidss/tidss_encoder.c b/drivers/gpu/drm/tids=
-s/tidss_encoder.c
-> index 5034e601ac86b..1ca054a3cd878 100644
-> --- a/drivers/gpu/drm/tidss/tidss_encoder.c
-> +++ b/drivers/gpu/drm/tidss/tidss_encoder.c
-> @@ -123,7 +123,22 @@ static const struct drm_bridge_funcs tidss_bridge_fu=
-ncs =3D {
->  	.atomic_sro_compare_state	=3D drm_atomic_helper_bridge_compare_state,
->  };
-> =20
-> +static struct drm_crtc *tidss_encoder_get_current_crtc(struct drm_encode=
-r *encoder)
-> +{
-> +	struct drm_crtc *crtc;
-> +
-> +	WARN_ON(hweight32(encoder->possible_crtcs) > 1);
-> +
-> +	drm_for_each_crtc(crtc, encoder->dev) {
-> +		if (encoder->possible_crtcs =3D=3D (1 << drm_crtc_index(crtc)))
-> +			return crtc;
-> +	}
-> +
-> +	return NULL;
-> +}
-> +
->  static const struct drm_encoder_funcs tidss_encoder_funcs =3D {
-> +	.atomic_sro_get_current_crtc =3D tidss_encoder_get_current_crtc,
->  	.destroy =3D drm_encoder_cleanup,
->  };
-
-[Severity: Medium]
-Should tidss_encoder_get_current_crtc() check whether the CRTC's DISPC video
-port is enabled before returning it?
-
-drm_encoder_funcs.atomic_sro_get_current_crtc is documented to return the
-CRTC only when enabled, and NULL otherwise.  If firmware leaves a bridge
-enabled while the DISPC video port is disabled, tidss_crtc_readout_state()
-leaves crtc_state->enable false, yet this still returns the CRTC.
-
-Callers like tidss_oldi_bridge_connector_readout() (commit "drm/tidss: oldi:
-Implement hardware state readout") rely on NULL to abort with -ENODEV.  With
-a non-NULL CRTC, readout binds the connector to a disabled CRTC and later
-atomic commits fail with -EINVAL in drm_atomic_helper_check_modeset().
-
-Checking dispc_vp_is_enabled() under tidss_runtime_get() and
-tidss_runtime_put(), as tidss_crtc_readout_state() does, would satisfy the
-callback contract.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
-readout-v11-0-7f0b26824fa4@kernel.org?part=3D25
+-- 
+Ville Syrjälä
+Intel
