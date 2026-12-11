@@ -2,66 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA10606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD3E606A329
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VHE3CQrA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MJwox2Vr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E5796113160;
-	Fri, 11 Dec 2026 01:58:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D0E1113156;
+	Fri, 11 Dec 2026 01:58:25 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 12BA211312F;
- Fri, 11 Dec 2026 01:58:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 345F4113137;
+ Fri, 11 Dec 2026 01:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796954283; x=1828490283;
+ t=1796954288; x=1828490288;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
- b=VHE3CQrAQeqhUneW8j/O71iYcPcCqJy0lNWnCRTySo1OsC2XuHgv42Ua
- p+qxiIzkOn7oe21FJzbT9xrV3ejRBVq7f8G41O/NU7ufohf2GZ3CsdeTd
- vPQnDkbiu0V0uIWwkXQjDHF1wNMoYkZo1CX1i0KKENQvT+4BS5bPGUQIq
- ni5i9HhJi/hdUDEjgjOnv4j4ACgKeTwMDtXuooVYVKofTfU8q91YWQTDp
- Xp8cVKPjXmmypk/B6eVI2SNIOpUVW/4aphTN/cVVDy0EUCjw2bPUgisTN
- WwLwyOifUn8hC213wPUvovLcWiwZlNasc121ccQ8QtaEAxW1hlUZGDLpI A==;
-X-CSE-ConnectionGUID: ZqDzZZP3TVqLqASpa1q/Gw==
-X-CSE-MsgGUID: A5pyVTxsT46MspGu2FDbMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958288"
+ bh=tF0gSt2DYw/iWBeIAjKFTLw4623K+b4+vlVUO/J+rbM=;
+ b=MJwox2VrTQlpOAA5SkUItxX0XrNJCr0npc5F01IKffvQlJZpOE96Az6Y
+ vLGR/vsmoDs2uTF8kCqcRaJ1TbpXTPgd6TrtIOHtSmlhZ0pmoQmSA4pip
+ Wehw1xn9jonfyvDPZBQs0ymCvWKHU7/IfISVz1daLdNfUN1pNEBkmYpvX
+ sU/ySYJ2BXp7FZBVy5K2GOWgwi22mui3+Cg12ToaPRuhrCX8fuH3AFv0l
+ GOfrjs/3q9Edz1F22g0WSds16XTXQWikOPosQEKx5uGtGPk4vCoSnXUt5
+ xY63QEtsLSuWHwQyTE5K1MbTJVZXjRAtjAzRGMA/lJ+76bXWgDRroLgn8 g==;
+X-CSE-ConnectionGUID: WHUkPQICT3+Y+cSfuglUAA==
+X-CSE-MsgGUID: /rGcWPLQS8+8fm1YyNnPsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958318"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958288"
+   d="scan'208";a="5958318"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:38 -0800
-X-CSE-ConnectionGUID: fKJGKaT1Syu0UityiwIedQ==
-X-CSE-MsgGUID: f5W1YHyBTpiCQzcWyrsRKA==
+X-CSE-ConnectionGUID: TRu4pTKTSdqQFraep1rYAQ==
+X-CSE-MsgGUID: g9FfbCooTBC0vhKRBLGkZA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228852"
+   d="scan'208";a="7228876"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 17:57:35 -0800
+ 10 Dec 2026 17:57:36 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>,
+Cc: Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
  Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 20/30] drm/xe: Add IOVA-based xe_res_cursor variant
-Date: Thu, 10 Dec 2026 17:57:18 -0800
-Message-Id: <20261211015728.724000-21-matthew.brost@intel.com>
+Subject: [PATCH v7 28/30] drm/xe: Grow the USM batch pool to 2M and map it via
+ a single PDE
+Date: Thu, 10 Dec 2026 17:57:26 -0800
+Message-Id: <20261211015728.724000-29-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -82,153 +76,106 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
-the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
-is described by a struct dma_iova_state and is a single contiguous IOVA
-range, so the cursor walks it as one segment.
+The defrag copy path submits its migration batches from the USM batch
+pool. When the pool is small, xe_bb_new() backs up in the suballocator
+waiting for prior migrate batches to retire, and that stall happens while
+the BO reservation lock is held during the move. Traces of a 32MB defrag
+move showed the entire ~37ms lock hold sitting inside xe_migrate_copy_*()
+at xe_bb_new(), i.e. pool backpressure rather than actual copy time.
 
-Add an is_iova flag to struct xe_res_cursor to distinguish this case.
-When set, xe_res_dma() returns the IOVA backing the current position
-(state->addr + cursor offset), xe_res_next() advances within the single
-contiguous segment, and xe_res_is_vram() returns false since IOVA
-mappings never point to same-device VRAM.
+Grow the USM batch pool from 512K (integrated) / 1M (DGFX) to a uniform
+2M to give the migrate engine enough in-flight batch space to avoid this
+backpressure.
 
-The flag is explicitly cleared in the existing xe_res_first(),
-xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
-values cannot leak into the new path.
+On integrated (non-DGFX) the pool is mapped into the migrate VM through
+the shared level-0 pagetable alongside the 1M kernel batch pool. A full
+2M needs 512 PTEs and no longer fits in that shared table's 2M window.
+Instead, map the USM pool through a dedicated level-0 pagetable (reusing
+an otherwise unused pt_bo page, as the vram identity map pages are only
+consumed on DGFX) and point a single reserved 2M PDE at it, mirroring the
+large_page_copy reservation. DGFX is unaffected as it reaches the pool
+through the vram identity map.
 
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_res_cursor.h | 52 +++++++++++++++++++++++++++++-
- 1 file changed, 51 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_gt.c      |  4 +---
+ drivers/gpu/drm/xe/xe_migrate.c | 34 ++++++++++++++++++++++++++-------
+ 2 files changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
-index c3a037e5f34e..b3ff92b4d837 100644
---- a/drivers/gpu/drm/xe/xe_res_cursor.h
-+++ b/drivers/gpu/drm/xe/xe_res_cursor.h
-@@ -24,6 +24,7 @@
- #ifndef _XE_RES_CURSOR_H_
- #define _XE_RES_CURSOR_H_
- 
-+#include <linux/dma-mapping.h>
- #include <linux/scatterlist.h>
- 
- #include <drm/drm_pagemap.h>
-@@ -67,6 +68,12 @@ struct xe_res_cursor {
- 	u64 dma_start;
- 	/** @dma_seg_size: Size of the current DMA segment. */
- 	u64 dma_seg_size;
-+	/**
-+	 * @is_iova: Whether the cursor walks a single contiguous IOVA
-+	 * mapping described by a struct dma_iova_state. When true, the
-+	 * DMA address is @dma_start + @start and never points to VRAM.
-+	 */
-+	bool is_iova;
- };
- 
- static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
-@@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
- {
- 	cur->sgl = NULL;
- 	cur->dma_addr = NULL;
-+	cur->is_iova = false;
- 	if (!res)
- 		goto fallback;
- 
-@@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
- 	cur->dma_addr = NULL;
- 	cur->sgl = sg->sgl;
- 	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = false;
- 	__xe_res_sg_next(cur);
- }
- 
-@@ -256,6 +265,40 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
- 	__xe_res_dma_next(cur);
- 	cur->sgl = NULL;
- 	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = false;
-+}
+diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
+index d52a4a330661..e09de6ed2b4d 100644
+--- a/drivers/gpu/drm/xe/xe_gt.c
++++ b/drivers/gpu/drm/xe/xe_gt.c
+@@ -663,10 +663,8 @@ static int gt_init_with_all_forcewake(struct xe_gt *gt)
+ 		 * USM has its only SA pool to non-block behind user operations
+ 		 */
+ 		if (gt_to_xe(gt)->info.has_usm) {
+-			struct xe_device *xe = gt_to_xe(gt);
+-
+ 			gt->usm.bb_pool = xe_sa_bo_manager_init(gt_to_tile(gt),
+-								IS_DGFX(xe) ? SZ_1M : SZ_512K, 16);
++								SZ_2M, 16);
+ 			if (IS_ERR(gt->usm.bb_pool))
+ 				return PTR_ERR(gt->usm.bb_pool);
+ 		}
+diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
+index ac9abdb10078..aed9e5341812 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.c
++++ b/drivers/gpu/drm/xe/xe_migrate.c
+@@ -531,22 +531,42 @@ static void xe_migrate_prepare_vm(struct xe_tile *tile, struct xe_migrate *m,
+ 			level++;
+ 		}
+ 		if (xe->info.has_usm) {
++			u64 usm_pt_ofs;
++			u32 usm_pde_slot, usm_pte;
 +
-+/**
-+ * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
-+ *
-+ * @state: struct dma_iova_state describing a single contiguous IOVA mapping
-+ * @start: Start of the range
-+ * @size: Size of the range
-+ * @cur: cursor object to initialize
-+ *
-+ * Start walking over the range of an allocation that was DMA mapped using the
-+ * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
-+ * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
-+ * calls to xe_res_next() advance within that range and xe_res_dma() returns
-+ * the IOVA backing the current position. xe_res_is_vram() always returns false
-+ * for such a cursor.
-+ */
-+static inline void xe_res_first_iova(struct dma_iova_state *state,
-+				     u64 start, u64 size,
-+				     struct xe_res_cursor *cur)
-+{
-+	XE_WARN_ON(!state);
-+	XE_WARN_ON(start + size > dma_iova_size(state));
-+
-+	cur->node = NULL;
-+	cur->start = start;
-+	cur->remaining = size;
-+	cur->size = size;
-+	cur->dma_addr = NULL;
-+	cur->sgl = NULL;
-+	cur->dma_start = state->addr;
-+	cur->mem_type = XE_PL_TT;
-+	cur->is_iova = true;
- }
+ 			xe_tile_assert(tile, xe_bo_size(batch) == SZ_1M);
  
- /**
-@@ -284,6 +327,10 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
- 		return;
- 	}
+ 			batch = tile->primary_gt->usm.bb_pool->bo;
+-			m->usm_batch_base_ofs = m->batch_base_ofs + SZ_1M;
+-			xe_tile_assert(tile, xe_bo_size(batch) == SZ_512K);
++			xe_tile_assert(tile, xe_bo_size(batch) == SZ_2M);
  
-+	/* IOVA cursors are a single segment, fully consumed by the above. */
-+	if (XE_WARN_ON(cur->is_iova))
-+		return;
-+
- 	if (cur->dma_addr) {
- 		cur->start += size;
- 		__xe_res_dma_next(cur);
-@@ -335,7 +382,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
-  */
- static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
- {
--	if (cur->dma_addr)
-+	if (cur->is_iova || cur->dma_addr)
- 		return cur->dma_start + cur->start;
- 	else if (cur->sgl)
- 		return sg_dma_address(cur->sgl) + cur->start;
-@@ -352,6 +399,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
-  */
- static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
- {
-+	if (cur->is_iova)
-+		return false;
-+
- 	if (cur->dma_addr)
- 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
+-			for (i = 0; i < xe_bo_size(batch);
++			/*
++			 * The usm batch pool is a full 2M and no longer fits in
++			 * the shared level-0 pagetable alongside the kernel
++			 * batch pool. Map it through a dedicated level-0
++			 * pagetable (reusing an otherwise unused pt_bo page, as
++			 * the vram identity map pages are only consumed on
++			 * DGFX) and point a single reserved 2M PDE at it,
++			 * mirroring the large_page_copy reservation below.
++			 */
++			usm_pt_ofs = xe_bo_size(bo) - 2 * XE_PAGE_SIZE;
++			for (i = 0, usm_pte = 0; i < xe_bo_size(batch);
+ 			     i += vm->flags & XE_VM_FLAG_64K ? XE_64K_PAGE_SIZE :
+-			     XE_PAGE_SIZE) {
++			     XE_PAGE_SIZE, usm_pte++) {
+ 				entry = vm->pt_ops->pte_encode_bo(batch, i,
+ 								  pat_index, 0);
  
+-				xe_map_wr(xe, &bo->vmap, map_ofs + level * 8, u64,
+-					  entry);
+-				level++;
++				xe_map_wr(xe, &bo->vmap,
++					  usm_pt_ofs + usm_pte * 8, u64, entry);
+ 			}
++
++			usm_pde_slot = NUM_PT_SLOTS - 1;
++			xe_tile_assert(tile,
++				       usm_pde_slot > map_ofs / XE_PAGE_SIZE);
++			entry = vm->pt_ops->pde_encode_bo(bo, usm_pt_ofs);
++			xe_map_wr(xe, &bo->vmap, map_ofs + XE_PAGE_SIZE +
++				  usm_pde_slot * 8, u64, entry);
++			m->usm_batch_base_ofs = (u64)usm_pde_slot <<
++				xe_pt_shift(1);
+ 		}
+ 	} else {
+ 		u64 batch_addr = xe_bo_addr(batch, 0, XE_PAGE_SIZE);
 -- 
 2.34.1
 
