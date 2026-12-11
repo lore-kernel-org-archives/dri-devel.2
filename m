@@ -2,53 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF71606A339
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 14:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E70606A6B8
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 14:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zBMygM7U
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=r2Gfp2tK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A8B3113453;
-	Fri, 11 Dec 2026 14:35:26 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1064C1133C2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 14:35:01 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id BC6F74E4196D;
- Fri, 11 Dec 2026 14:34:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 775A960223;
- Fri, 11 Dec 2026 14:34:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id D3BB111ED0A02; Fri, 11 Dec 2026 15:34:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796999694; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=GGzEj2p3YQPdhRXMjEfIFczh2ZLzdt/oluhOe4rQ8sw=;
- b=zBMygM7U/lXkKf0fd/0eZuLH3emFjgcU2Mv5G/6vfArujo546YwGp+j59gY/20ewKZ4ebI
- QJloMiAxdRvU7u2WZ6rV9saMUZLEfv34YJ8iFrsaS2nVE+yDXPnwJixpNkUwdQCK7X1pxf
- 2xbakjL1Qwz72ERBzk0nYN9qhFjAq+AJzCMpux/rUheFGQJnOLWQaA00x0i4SlC8IjKMFE
- gnO2dEyDX78v8CxIgZFmq5xlcpG+esYsnZyPlnxSG153h0l5Cp36sm3yUhMSnyyHwTHYg2
- RJnQJ+j0Lb10E8huyTQofiDjdhkruqgOW5PKl2PZDMPJbSYEfaskBp1oAIWMsQ==
+	by gabe.freedesktop.org (Postfix) with ESMTP id D064111344C;
+	Fri, 11 Dec 2026 14:35:50 +0000 (UTC)
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
+ [209.85.221.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E09EA113435
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 14:35:44 +0000 (UTC)
+Received: by mail-wr1-f45.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so549267f8f.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:35:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1796999743; x=1797604543;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=n3k3gXe2MjZ7lBJioUW+TT8D90YEriCy/cag/z1oe9s=;
+ b=r2Gfp2tK1VBEcNx53rSocKaMA9fND5iLAmdXzhEMKbqPQeFxnNzVzLrSxaPtOhhtrD
+ dauVSUyyABkbbjqdrEIhCE7rf244/eJPZLpjQGQPHkO//KCVEoe85/UgQzFgtdozj+kG
+ 3Vej0sSj22X26ZwIk46qDU0t64L59J65lYq2I=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796999743; x=1797604543;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=n3k3gXe2MjZ7lBJioUW+TT8D90YEriCy/cag/z1oe9s=;
+ b=KX6gViaeXIKKc4SP6EUS7XgEYivybzb43JIzi3va88nfbQynNKUTHc96WF+xeASmAd
+ 5uz4Zq6GmgF2n0nNlC4CYt3njheJ/UNjurONJeBukn5BS4pzvXluQLwNTNvwckQiZHUa
+ uPTe2DlrqijH858Y+gVD5avTI3v1b/HzPmpOcckSp91znjjBTsP7PVoBW0YbSDQunO1/
+ icQxMTLQtjTFiKuyiqL3vUsWGvieNQLSv17lpQWT2N1UElwd2GAIt6NwxjGYn3ediTa/
+ cLuSpx+0ELewQ6n5Zh06BXO84oLZSPiT+e1F/57S4ndBpGISJwvSp9puNzYAPc9NNU+K
+ 3XNA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG1eAzB1WbAK/k3HfqAl/CIxjbznWkBH5yxZ69DCxsOWj7B1Ct0RbmsKSUQ+Ch4rhMm5mUH9rGwipQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEvFwhMFBBJoGJXmzDtcOPlqtwMfIn81UR8+oBmii4stAXPGZ09
+ mk7mCkYusevHIT3UVGutJSrfonj/xFoVPPCBOOHRZ56P8uWWQaVZtkuGVwxjV8z0QSU=
+X-Gm-Gg: AZFdTZdhHjWuT+0xsVpHe+I8JqWFdp9JrqlLngw6mhJHy1vgxGX8leVqwtJzMI5SiK4
+ 9Icb10f+915hiCLpMnjrmcQ7EYrOLbD+Kv+OQZ8MksCJFbqkvFLw54aEXug0bXASxTnnMlCMEuo
+ ZzwEST/K0LjzPb///v+rpUVN6GREPR7WELyNbBSz0vBsJvcHk+vJvPUX5J3eGmkpANE4l7FXxi1
+ 0nUMtsdm25nBi3w4PJFQ6cZsBxnG9pbp2b/2oIe55ES598IVQeTRvIDiUdjybwElauO/FHAu9d+
+ HEdkV0mVnHsEcFsyIIz7lDiKx4SDdtzasmQyGKZ4Ru6v6gCAlqi4Wrglq5vMWmddcccaEPzFyZg
+ SouFS3E9lFWm4MiMAdj6sWf+K07LWJdaIoWymkcJeHKeRUSl6oST4EKwWxZridnkJvUrQ3vc+3y
+ ALT1DidVpMMlCp9jXLGqol7O1WewVhuONP5M8PJo5e763O5Cc/SwrntPGxZVLPIGVRRVRxoqBQl
+ YIUBBOncW6mlL+XlIrG0WC1iHBHnPimIm9DJuz/ENh73tRIsyTK3nLBzeVumgjeH2A/tJbm3jse
+ BXAvmnwyhJFAoo1V4qVZ7h+cBO/Sqkx6YLvgvIeL30A1qmqX2e0xnl2bmZOIBdkLaejMjTwUt7r
+ PGSzQu0rhq9OodErBO35cOWl68MyG7trEsMYtnj7rOq+rCIbyjLxj7kvLoVxoP4Ci2BO2N+QT75
+ T/wE+I6XKWxaIYYzHBkf5IfquvAKiN
+X-Received: by 2002:a05:6000:61e:b0:4ad:2699:74ec with SMTP id
+ ffacd0b85a97d-4e340285476mr5338277f8f.39.1796999743252; 
+ Fri, 11 Dec 2026 06:35:43 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
+ (host-82-88-50-146.business.telecomitalia.it. [82.88.50.146])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e341e7ab52sm6229904f8f.28.2026.12.11.06.35.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 06:35:42 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: linux-amarula@amarulasolutions.com, michael@amarulasolutions.com,
+ =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
+ simon.holesch@bshg.com,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>,
+ Frank Li <Frank.Li@nxp.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Marek Vasut <marex@denx.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Simona Vetter <simona@ffwll.ch>,
+ Stefan Agner <stefan@agner.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 3/6] drm/mxsfb: Stop the controller in hw_reset
+Date: Fri, 11 Dec 2026 15:35:08 +0100
+Message-ID: <20261211143522.1625424-4-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
+References: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 15:34:52 +0100
-Message-Id: <DNHZ8619J1KJ.11T9RPMUJIS9V@bootlin.com>
-Subject: Re: [PATCH v4 06/32] drm/connector: add
- drm_connector_hdmi_dynamic_init()
-Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
- <Frank.Li@kernel.org>, "Maxime Ripard" <mripard@kernel.org>, "Javier
- Martinez Canillas" <javierm@redhat.com>
-To: <sashiko-reviews@lists.linux.dev>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-6-822722850492@bootlin.com>
- <sashiko-outbox-233916@kernel.org>
-In-Reply-To: <sashiko-outbox-233916@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,130 +97,119 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+When the hardware state can't be read out, a controller left running
+by the bootloader is reprogrammed while running on the first enable.
+Stop it in the hw_reset hook.
 
-On Wed Nov 25, 2026 at 7:10 PM CET, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/connector: dynamic HDMI init creates non-refcounted
->   drm_property post-reg
-> --
->
-> commit 3a8f2d8e52f1964bd9a6d73f9170a7532ea70354
-> Author: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
-> drm/connector: add drm_connector_hdmi_dynamic_init()
->
-> This commit adds drm_connector_hdmi_dynamic_init() to initialize dynamica=
-lly
-> created HDMI connectors for hotpluggable bridges.
->
->> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_conne=
-ctor.c
->> index 20120b6a05d52..021f2e120fdc7 100644
->> --- a/drivers/gpu/drm/drm_connector.c
->> +++ b/drivers/gpu/drm/drm_connector.c
->> @@ -704,6 +704,49 @@ int drmm_connector_hdmi_init(struct drm_device *dev=
-,
->>  }
->>  EXPORT_SYMBOL(drmm_connector_hdmi_init);
->>
->> +/**
->> + * drm_connector_hdmi_dynamic_init - Init a preallocated dynamic HDMI c=
-onnector
->> + * @dev: DRM device
->> + * @connector: A pointer to the HDMI connector to init
->> + * @funcs: callbacks for this connector
->> + * @hdmi_funcs: HDMI-related callbacks and capabilities for this connec=
-tor
->> + * @connector_type: user visible type of the connector
->> + * @ddc: optional pointer to the associated ddc adapter
->> + *
->> + * Initialises a preallocated dynamic HDMI connector. Connectors can be
->> + * subclassed as part of driver connector objects.
->> + *
->> + * See drm_connector_dynamic_init(), the same constraints apply here. T=
-his
->> + * is just the HDMI version.
->> + *
->> + * Returns:
->> + * Zero on success, error code on failure.
->> + */
->> +int drm_connector_hdmi_dynamic_init(struct drm_device *dev,
->> +				    struct drm_connector *connector,
->> +				    const struct drm_connector_funcs *funcs,
->> +				    const struct drm_connector_hdmi_funcs *hdmi_funcs,
->> +				    int connector_type,
->> +				    struct i2c_adapter *ddc)
->> +{
->> +	int ret;
->> +
->> +	ret =3D drm_connector_hdmi_sanity_checks(dev, connector, hdmi_funcs, c=
-onnector_type);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret =3D drm_connector_dynamic_init(dev, connector, funcs, connector_ty=
-pe, ddc);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret =3D drm_connector_hdmi_initialize(dev, connector, hdmi_funcs);
->> +	if (ret)
->> +		drm_connector_cleanup(connector);
->> +
->> +	return ret;
->> +}
->> +EXPORT_SYMBOL(drm_connector_hdmi_dynamic_init);
->
-> [Severity: High]
-> Can drm_connector_hdmi_initialize() be called safely after drm_dev_regist=
-er()
-> has registered the DRM device?
->
-> On a fresh connector, drm_connector_hdmi_initialize() calls
-> drm_connector_attach_max_bpc_property() and
-> drm_connector_attach_color_format_property(), which create new drm_proper=
-ty
-> objects via drm_property_create_range() and drm_property_create_enum().
-> Because DRM properties are non-refcounted mode objects (obj_free_cb is NU=
-LL),
-> calling drm_property_create() -> drm_mode_object_add() when dev->register=
-ed is
-> true triggers:
->
-> drivers/gpu/drm/drm_mode_object.c:__drm_mode_object_add() {
-> 	WARN_ON(!dev->driver->load && dev->registered && !obj_free_cb);
-> }
->
-> In addition, drm_property_create() adds the property to
-> dev->mode_config.property_list without locking and publishes it in
-> dev->mode_config.object_idr before initializing its fields and enum_list,
-> allowing a concurrent drm_mode_getproperty_ioctl() to observe an
-> uninitialized property.  Finally, drm_connector_cleanup() does not destro=
-y
-> connector->max_bpc_property or connector->color_format_property, so those
-> properties and their mode object IDs are leaked if
-> drm_connector_attach_color_format_property() fails or each time an HDMI
-> connector is hot-unplugged and re-plugged.
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+---
 
-This was a can of worms. In the end I adopted the same approach as DP MST:
-create per-drm_device properties for HDMI (max_bpc and color_format) in
-dev->mode_config before the drm_Device is registered, and use them later
-for all dynamic HDMI connectors.
+(no changes since v1)
 
-That will be in v5.
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c |  2 ++
+ drivers/gpu/drm/mxsfb/mxsfb_kms.c | 33 ++++++++++++++++++++++++++++++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
 
-Luca
+diff --git a/drivers/gpu/drm/mxsfb/mxsfb_drv.c b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
+index 43d5590b1829..f0d4739f860f 100644
+--- a/drivers/gpu/drm/mxsfb/mxsfb_drv.c
++++ b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
+@@ -31,6 +31,7 @@
+ #include <drm/drm_gem_dma_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_mode_config.h>
++#include <drm/drm_modeset_helper.h>
+ #include <drm/drm_module.h>
+ #include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+@@ -110,6 +111,7 @@ static const struct drm_mode_config_funcs mxsfb_mode_config_funcs = {
+ 	.fb_create		= mxsfb_fb_create,
+ 	.atomic_check		= drm_atomic_helper_check,
+ 	.atomic_commit		= drm_atomic_helper_commit,
++	.hw_reset		= drm_mode_config_helper_hw_reset,
+ };
+ 
+ static const struct drm_mode_config_helper_funcs mxsfb_mode_config_helpers = {
+diff --git a/drivers/gpu/drm/mxsfb/mxsfb_kms.c b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
+index bbc2a2df9f16..96cd80c6e76c 100644
+--- a/drivers/gpu/drm/mxsfb/mxsfb_kms.c
++++ b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
+@@ -35,6 +35,18 @@
+ /* 1 second delay should be plenty of time for block reset */
+ #define RESET_TIMEOUT		1000000
+ 
++static void mxsfb_hw_get(struct mxsfb_drm_private *mxsfb)
++{
++	pm_runtime_get_sync(mxsfb->drm->dev);
++	mxsfb_enable_axi_clk(mxsfb);
++}
++
++static void mxsfb_hw_put(struct mxsfb_drm_private *mxsfb)
++{
++	mxsfb_disable_axi_clk(mxsfb);
++	pm_runtime_put_sync(mxsfb->drm->dev);
++}
++
+ /* -----------------------------------------------------------------------------
+  * CRTC
+  */
+@@ -205,7 +217,7 @@ static void mxsfb_enable_controller(struct mxsfb_drm_private *mxsfb)
+ 	writel(CTRL_RUN, mxsfb->base + LCDC_CTRL + REG_SET);
+ }
+ 
+-static void mxsfb_disable_controller(struct mxsfb_drm_private *mxsfb)
++static void mxsfb_stop_controller(struct mxsfb_drm_private *mxsfb)
+ {
+ 	u32 reg;
+ 
+@@ -221,6 +233,11 @@ static void mxsfb_disable_controller(struct mxsfb_drm_private *mxsfb)
+ 	reg = readl(mxsfb->base + LCDC_VDCTRL4);
+ 	reg &= ~VDCTRL4_SYNC_SIGNALS_ON;
+ 	writel(reg, mxsfb->base + LCDC_VDCTRL4);
++}
++
++static void mxsfb_disable_controller(struct mxsfb_drm_private *mxsfb)
++{
++	mxsfb_stop_controller(mxsfb);
+ 
+ 	clk_disable_unprepare(mxsfb->clk);
+ 	if (mxsfb->clk_disp_axi)
+@@ -433,6 +450,19 @@ static void mxsfb_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	pm_runtime_put_sync(drm->dev);
+ }
+ 
++static void mxsfb_crtc_hw_reset(struct drm_crtc *crtc)
++{
++	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
++
++	mxsfb_hw_get(mxsfb);
++
++	/* The bootloader may have left the controller running */
++	if (readl(mxsfb->base + LCDC_CTRL) & CTRL_RUN)
++		mxsfb_stop_controller(mxsfb);
++
++	mxsfb_hw_put(mxsfb);
++}
++
+ static int mxsfb_crtc_enable_vblank(struct drm_crtc *crtc)
+ {
+ 	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
+@@ -493,6 +523,7 @@ static const struct drm_crtc_helper_funcs mxsfb_crtc_helper_funcs = {
+ 	.atomic_flush = mxsfb_crtc_atomic_flush,
+ 	.atomic_enable = mxsfb_crtc_atomic_enable,
+ 	.atomic_disable = mxsfb_crtc_atomic_disable,
++	.hw_reset = mxsfb_crtc_hw_reset,
+ };
+ 
+ static const struct drm_crtc_funcs mxsfb_crtc_funcs = {
+-- 
+2.43.0
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
