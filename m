@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2701A606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7AA606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIZFM9LE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePp+SDOj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A5541133CC;
-	Fri, 11 Dec 2026 13:24:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 197971133D5;
+	Fri, 11 Dec 2026 13:24:07 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C72F1133D3
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:23:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E40A1133CC
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:23:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3D1844013A;
- Fri, 11 Dec 2026 13:23:55 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2EBDE403A0;
+ Fri, 11 Dec 2026 13:23:54 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796995435;
- b=ENXDbyewjz0rKmGTGVT5/yHcTIqfnvsRejG9MOL+rckvWcNo5+VTM0ym2GqqanPQcNoc
- nDXopOHpGZ+Yfnu7gn3AEyiezx2ocFOEBg+/BfIro3jwFWJtDIs0cbzlWXc1x9aBj1mwc
- PP7zgf4zIsDG1O6fOajuNhQg67l0djnQL0HfSFSBtWR8I6nHxiHIRXYf/cgJLt/VQ7xxk
- qetG+0EbZCG1OziIWIVaGmAs46ynZ3nEoqCqSAhLCE9iN8jApqEqYtWc3EqAN4Tjr9aTM
- PmCdh0F5khUC3blCDsTxIv3QAUheVPmgKmiRapVZdUkkBNrII3fogR+OGea0wKr3+9w==
+ t=1796995434;
+ b=PZ+bGbQ75L/DaxP/t6mC8MwVoHnS8UrTfVcqavkbIZZS/Yel/vkJzmTAVsvZFq/x12OO
+ 3GOcXAUtSzWFZlNJPHq04/QCiNQI7uSnqTILY1NRpV//yC+aj7JEO1vMQXvuVf9LUqspy
+ Gk7M5I9ZPt8Wk8zzMfIuBPOnU3UbUz1ms2OFYKVWovcTQbUTHTYx5iYuFN/rFWKthsBWu
+ AOe0IL0E0Fi9drt6aQOCTtsIu8szdrIBOJPQe5eeYCiHGRIKUR/QFYrmhPDFpw3uSYovz
+ /APlA1zPu5c0C6b6XRpkPDqOBAnUOl7o3seHRSTlynbNwlCKxVHUOoBPHnuZ7R++7BQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796995435;
+ c=relaxed/relaxed; t=1796995434;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=ZHlZjx/XRyM8jcWwRK63QEjNFoxFNwQModhRc+Y9+yg=;
- b=j7qMI/yzTeiGai/PlrKP5ATxVgLV19tvBdzIpPl1SZj2VemlL+tnK4WMugu9e14U0/m8
- LzYaZmb3LOGFxMXjTEX/qtn0QGe6GncxqR6EVF3GIGCR5iHupDjFt1ypiurVh0CnWw0nQ
- LjlMg1mm6FYsOjbdMDOytnIa7Es6O/KwG7OK7SIbHgNaIcDYZsrbBN+jK+ZQHPKbaAmPe
- rDzDn9OiuNPtxmKd6AxF8HJdmwxJMAcdNvaLIgxhnijmWGcBjx8uRSUMh+drDHMUX0Eyr
- NkTLFqzAucaAM+E449UC1hVtBSlnswQ7isWk0LvfSe77iTQDZiN5zo6HM6M47kVX+5w==
+ bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
+ b=BcWo+WQbZfLxEXe3tS6ImuT8VMcwo+TqToJnqNyGvFiq2GxYkU0E4q/9ux53g3f5+V6A
+ 5qvksFbmikAw0Tr2/lTU7yze/gEwpfQzD10BQr2eTbxgsVpC538+Th5+OC/Q5MGhh9/95
+ 1Z+Z1LadBJ1nZjGd7nP7l1CD1rak8el3UB/REQmpeJM+6qEmoNE4S+9ff05HroyNNtHfx
+ CVA0GECL2tVlo2fzKuZKYUe4BhwVhMATfrI2WVTQo4NJS2HX9ojkj/ons6I1pUpphAQlV
+ R+amELEZk75XiZX0t21VkZVEhzjmn2gP1me0aMAbqTOzLcnHjxYDiHDTwV3x7phhYOw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id A0D331F0092B;
+ by smtp.kernel.org (Postfix) with ESMTPS id 4B5E11F00A11;
  Fri, 11 Dec 2026 13:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796995435;
- bh=ZHlZjx/XRyM8jcWwRK63QEjNFoxFNwQModhRc+Y9+yg=;
+ s=k20260515; t=1796995434;
+ bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=fIZFM9LEO6DnPQdQt8ZMrk9B57F5hgw1ybdiY1cBX+HfFCOInC9+G19eJ7XOGFjG5
- PH6BzMKCLr3AhRS8T9jd9nfNhzLE2kubg2cIaSMxB9h9XHpHqpu2XPwFYGHTFOR50i
- 8lH+GlS00EWrMCrjoQyI0NoLYnfRSsGwxhEA6mg+4RUMLMa4afchI7OoauXuIpDIne
- 31HMo90q+niK11uUzAzlyaYvZFkmdlcoLzkwqukWcwWWPyfWwZT2072tU47BotKTPX
- OOR/BdoSWgn71eM+qX3nmVCQPqxZYtjgA89Fj7CwXi0lOtFgyBtwjA5M7QPo43cYDA
- QscBn498tGN1g==
+ b=ePp+SDOjrhmi1t9T9H99CUhgm7PfyylqD8XrdKjcqaGQ7CEO6qa3NtxeTQKOwipbX
+ LZk9swXOMJedEDGVNqmx5JGAf5E9MjIjXzII4HTm7nHaO4ah34v+irIM2lpC8DnQCV
+ FRoH+GBHPtApebS3IqHOlcvbCrilS1lYRlPh9149RYRpqb3hVKXH5qB6LK5gcbcNu+
+ rxbkdLY95EyI5OUyBbNyEGkTY3X4U4aiTKxcqB6jtPYBfABsMkU2ynnd0p05KNm5zY
+ MnmYt1v2YRzeuB2VeaWAD+ZsBsaeus5XKT4PbeCCe5fodttMsYr/+H4hWCB8HYqkxB
+ RLyF90fGe3i+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 0A4AC52838;
- Fri, 11 Dec 2026 13:23:53 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id C805152834;
+ Fri, 11 Dec 2026 13:23:52 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 16:23:55 +0300
-Subject: [PATCH RFC v2 5/5] drm/tiny: Add a driver for the Securifi Almond+ LCD
+Date: Fri, 11 Dec 2026 16:23:54 +0300
+Subject: [PATCH RFC v2 4/5] dt-bindings: display: Describe the Securifi
+ Almond+ LCD
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-almondplus-drm-gpio-rfc-v2-5-b018f31ac0bf@gmail.com>
+Message-Id: <20261211-b4-almondplus-drm-gpio-rfc-v2-4-b018f31ac0bf@gmail.com>
 References: <20261211-b4-almondplus-drm-gpio-rfc-v2-0-b018f31ac0bf@gmail.com>
 In-Reply-To: <20261211-b4-almondplus-drm-gpio-rfc-v2-0-b018f31ac0bf@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -75,11 +76,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995430; l=16487;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995430; l=3312;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=hw8giVxAku7pek7mcNoPIvdA6ixewcsvOI571/QTnbk=;
- b=zuaYnzrpoOjL/6EujRixNZaJq5rfiDttmb0ga8D60medHXNUUkJvlz0knnvP5olkg/qqilWuG
- tJWOL/4pwAWAU89NOvV3n6BZvhDBpSGZTMIzwum9W+AqHY2tPW0q2zQ
+ bh=XJmV6RAEZHWhVZeA8RhgIV/ejLsUzCPuOgqq/qLnFBc=;
+ b=5eA9KI4paaaokGhXz2IbW5r/NzUsWDTM1XG967Tu9UuESQcXSNrFa/7u75Ifmrlxt2OcUE/FB
+ GrWCGRrKTfPCsYQKJAhDFxJulXiI2gprXm3dCFipWI07lFYMZCg4J3z
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -107,529 +108,110 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Drive the 480x320 panel using MIPI DBI helpers with a parallel GPIO
-transport. Transfer commands and parameters on D0 through D7 and send
-RGB565 pixels on all 16 data pins. Reuse the DBI damage and format
-conversion paths, the shmem DRM client and a separate backlight device.
-
-Use the initialization parameters and timing from the board's working
-framebuffer driver. Keep the read strobe inactive because the display
-path only issues write commands.
-
-Skip plane updates when the panel has not been successfully enabled.
-Guard the enable, update and disable callbacks against unplug. During
-remove, switch off the hardware after DRM has drained in-flight access
-and shut down the atomic state, while the managed resources still exist.
+Describe the 16-bit 8080-style GPIO bus, panel controls and backlight
+of the ILI9488-based 480x320 display on the Almond+ router.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- MAINTAINERS                             |   7 +
- drivers/gpu/drm/tiny/Kconfig            |  14 +
- drivers/gpu/drm/tiny/Makefile           |   1 +
- drivers/gpu/drm/tiny/almondplus-panel.c | 442 ++++++++++++++++++++++++++++++++
- 4 files changed, 464 insertions(+)
+ .../display/panel/securifi,almondplus-panel.yaml   | 90 ++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..a629f5e33f6b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8714,6 +8714,13 @@ M:	Marijn Suijten <marijn.suijten@somainline.org>
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/panel/samsung,sofef01-m.yaml
- 
-+DRM DRIVER FOR SECURIFI ALMOND+ LCD PANEL
-+M:	Fil Dunsky <filipp.dunsky@gmail.com>
-+L:	dri-devel@lists.freedesktop.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
-+F:	drivers/gpu/drm/tiny/almondplus-panel.c
-+
- DRM DRIVER FOR SHARP MEMORY LCD
- M:	Alex Lanzano <lanzano.alex@gmail.com>
- S:	Maintained
-diff --git a/drivers/gpu/drm/tiny/Kconfig b/drivers/gpu/drm/tiny/Kconfig
-index f0e72d4b6a47..e64ac596d5ca 100644
---- a/drivers/gpu/drm/tiny/Kconfig
-+++ b/drivers/gpu/drm/tiny/Kconfig
-@@ -1,5 +1,19 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
-+config DRM_ALMONDPLUS_PANEL
-+	tristate "Securifi Almond+ LCD panel"
-+	depends on DRM && MMU && OF && GPIOLIB
-+	select BACKLIGHT_CLASS_DEVICE
-+	select DRM_CLIENT_SELECTION
-+	select DRM_GEM_SHMEM_HELPER
-+	select DRM_MIPI_DBI
-+	help
-+	  DRM support for the 480x320 display on the Securifi Almond+
-+	  router, connected by a 16-bit parallel GPIO bus.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called almondplus-panel.
-+
- config DRM_APPLETBDRM
- 	tristate "DRM support for Apple Touch Bars"
- 	depends on DRM && USB && MMU
-diff --git a/drivers/gpu/drm/tiny/Makefile b/drivers/gpu/drm/tiny/Makefile
-index 48d30bf6152f..56e75b08b7b9 100644
---- a/drivers/gpu/drm/tiny/Makefile
-+++ b/drivers/gpu/drm/tiny/Makefile
-@@ -1,5 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
-+obj-$(CONFIG_DRM_ALMONDPLUS_PANEL)	+= almondplus-panel.o
- obj-$(CONFIG_DRM_APPLETBDRM)		+= appletbdrm.o
- obj-$(CONFIG_DRM_ARCPGU)		+= arcpgu.o
- obj-$(CONFIG_DRM_BOCHS)			+= bochs.o
-diff --git a/drivers/gpu/drm/tiny/almondplus-panel.c b/drivers/gpu/drm/tiny/almondplus-panel.c
+diff --git a/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml b/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
 new file mode 100644
-index 000000000000..de6b88bea060
+index 000000000000..383f36d7b84e
 --- /dev/null
-+++ b/drivers/gpu/drm/tiny/almondplus-panel.c
-@@ -0,0 +1,442 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Parallel LCD panel on the Securifi Almond+ router.
-+ *
-+ * The panel uses a 16-bit Intel 8080-style DBI bus for pixels and its low
-+ * eight data lines for commands and command parameters.
-+ */
-+
-+#include <linux/backlight.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/sched.h>
-+#include <linux/unaligned.h>
-+
-+#include <drm/clients/drm_client_setup.h>
-+#include <drm/drm_atomic_helper.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_fbdev_shmem.h>
-+#include <drm/drm_fourcc.h>
-+#include <drm/drm_gem.h>
-+#include <drm/drm_gem_shmem_helper.h>
-+#include <drm/drm_managed.h>
-+#include <drm/drm_mipi_dbi.h>
-+#include <drm/drm_modeset_helper.h>
-+#include <drm/drm_print.h>
-+#include <drm/drm_probe_helper.h>
-+#include <video/mipi_display.h>
-+
-+#define ALMONDPLUS_WIDTH	480
-+#define ALMONDPLUS_HEIGHT	320
-+#define ALMONDPLUS_DATA_LINES	16
-+
-+struct almondplus_panel {
-+	struct mipi_dbi_dev dbidev;
-+	struct drm_plane plane;
-+	struct drm_crtc crtc;
-+	struct drm_encoder encoder;
-+	struct drm_connector connector;
-+	struct gpio_descs *data;
-+	struct gpio_desc *wr;
-+	struct gpio_desc *cs;
-+	struct gpio_desc *dc;
-+	struct gpio_desc *rd;
-+	struct gpio_desc *reset;
-+	bool enabled;
-+};
-+
-+static struct almondplus_panel *to_almondplus_panel(struct drm_device *drm)
-+{
-+	return container_of(drm_to_mipi_dbi_dev(drm), struct almondplus_panel,
-+			    dbidev);
-+}
-+
-+static int almondplus_write(struct almondplus_panel *panel, u16 word)
-+{
-+	unsigned long bits = word;
-+	int ret;
-+
-+	ret = gpiod_multi_set_value_cansleep(panel->data, &bits);
-+	if (ret)
-+		return ret;
-+
-+	ret = gpiod_set_value_cansleep(panel->wr, 1);
-+	if (ret)
-+		return ret;
-+
-+	return gpiod_set_value_cansleep(panel->wr, 0);
-+}
-+
-+static int almondplus_command(struct mipi_dbi *dbi, u8 *cmd, u8 *data,
-+			      size_t len)
-+{
-+	struct mipi_dbi_dev *dbidev = container_of(dbi, struct mipi_dbi_dev, dbi);
-+	struct almondplus_panel *panel = to_almondplus_panel(&dbidev->drm);
-+	bool pixels = *cmd == MIPI_DCS_WRITE_MEMORY_START;
-+	size_t i;
-+	int ret, idle;
-+
-+	if (pixels && (!len || len % 2 ||
-+		       len > 2 * ALMONDPLUS_WIDTH * ALMONDPLUS_HEIGHT))
-+		return -EINVAL;
-+
-+	ret = gpiod_set_value_cansleep(panel->dc, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = gpiod_set_value_cansleep(panel->cs, 1);
-+	if (ret)
-+		return ret;
-+
-+	ret = almondplus_write(panel, *cmd);
-+	if (!ret && len)
-+		ret = gpiod_set_value_cansleep(panel->dc, 1);
-+	for (i = 0; !ret && i < len; i += pixels ? 2 : 1) {
-+		ret = almondplus_write(panel, pixels ? get_unaligned_le16(data + i) :
-+				       data[i]);
-+		if (pixels && !(i % (2 * ALMONDPLUS_WIDTH)))
-+			cond_resched();
-+	}
-+
-+	/* Deselect first so returning WR to idle can't latch partial data. */
-+	idle = gpiod_set_value_cansleep(panel->cs, 0);
-+	if (ret)
-+		gpiod_set_value_cansleep(panel->wr, 0);
-+
-+	return ret ?: idle;
-+}
-+
-+struct almondplus_init_cmd {
-+	u8 command;
-+	u8 len;
-+	u16 delay_ms;
-+	u8 data[15];
-+};
-+
-+/* Register values and delays used by the board's working display firmware. */
-+static const struct almondplus_init_cmd almondplus_init[] = {
-+	{ 0xe0, 15, 0, { 0x00, 0x07, 0x10, 0x09, 0x17, 0x0b, 0x40, 0x8a,
-+			 0x4b, 0x0a, 0x0d, 0x0f, 0x15, 0x16, 0x0f } },
-+	{ 0xe1, 15, 120, { 0x00, 0x1a, 0x1b, 0x02, 0x0d, 0x05, 0x30, 0x35,
-+			   0x43, 0x02, 0x0a, 0x09, 0x32, 0x36, 0x0f } },
-+	{ 0xb1, 1, 0, { 0xa0 } },
-+	{ 0xb4, 1, 0, { 0x02 } },
-+	{ 0xc0, 2, 0, { 0x17, 0x15 } },
-+	{ 0xc1, 1, 0, { 0x41 } },
-+	{ 0xc5, 3, 120, { 0x00, 0x0a, 0x80 } },
-+	{ 0xb6, 1, 0, { 0x02 } },
-+	{ MIPI_DCS_SET_ADDRESS_MODE, 1, 0, { 0xe8 } },
-+	{ MIPI_DCS_SET_PIXEL_FORMAT, 1, 0, { 0x55 } },
-+	{ 0xbe, 2, 0, { 0x00, 0x04 } },
-+	{ 0xe9, 1, 0, { 0x00 } },
-+	{ 0xf7, 4, 0, { 0xa9, 0x51, 0x2c, 0x82 } },
-+	{ MIPI_DCS_EXIT_SLEEP_MODE, 0, 120 },
-+	{ MIPI_DCS_SET_DISPLAY_ON, 0, 20 },
-+};
-+
-+static void almondplus_panel_disable(struct almondplus_panel *panel)
-+{
-+	panel->enabled = false;
-+	backlight_disable(panel->dbidev.backlight);
-+	gpiod_set_value_cansleep(panel->reset, 1);
-+}
-+
-+static void almondplus_crtc_enable(struct drm_crtc *crtc,
-+				   struct drm_atomic_commit *state)
-+{
-+	struct almondplus_panel *panel = to_almondplus_panel(crtc->dev);
-+	struct mipi_dbi_dev *dbidev = &panel->dbidev;
-+	unsigned int i;
-+	int ret, idx;
-+
-+	if (!drm_dev_enter(crtc->dev, &idx))
-+		return;
-+
-+	/* Reset is active low, so logical 0 releases it. */
-+	ret = gpiod_set_value_cansleep(panel->reset, 1);
-+	if (ret)
-+		goto out_error;
-+
-+	usleep_range(10000, 11000);
-+	ret = gpiod_set_value_cansleep(panel->reset, 0);
-+	if (ret)
-+		goto out_error;
-+
-+	msleep(120);
-+	for (i = 0; i < ARRAY_SIZE(almondplus_init); i++) {
-+		const struct almondplus_init_cmd *cmd = &almondplus_init[i];
-+
-+		ret = mipi_dbi_command_stackbuf(&dbidev->dbi, cmd->command,
-+						cmd->data, cmd->len);
-+		if (ret)
-+			goto out_error;
-+		if (cmd->delay_ms)
-+			msleep(cmd->delay_ms);
-+	}
-+
-+	ret = backlight_enable(dbidev->backlight);
-+	if (ret)
-+		goto out_error;
-+
-+	panel->enabled = true;
-+	drm_dev_exit(idx);
-+	return;
-+
-+out_error:
-+	almondplus_panel_disable(panel);
-+	drm_err(crtc->dev, "Failed to enable panel: %d\n", ret);
-+	drm_dev_exit(idx);
-+}
-+
-+static void almondplus_crtc_disable(struct drm_crtc *crtc,
-+				    struct drm_atomic_commit *state)
-+{
-+	struct almondplus_panel *panel = to_almondplus_panel(crtc->dev);
-+	int idx;
-+
-+	if (!drm_dev_enter(crtc->dev, &idx))
-+		return;
-+
-+	almondplus_panel_disable(panel);
-+	drm_dev_exit(idx);
-+}
-+
-+static const struct drm_crtc_helper_funcs almondplus_crtc_helper_funcs = {
-+	.mode_valid = drm_mipi_dbi_crtc_helper_mode_valid,
-+	.atomic_check = drm_mipi_dbi_crtc_helper_atomic_check,
-+	.atomic_enable = almondplus_crtc_enable,
-+	.atomic_disable = almondplus_crtc_disable,
-+};
-+
-+static const struct drm_crtc_funcs almondplus_crtc_funcs = {
-+	DRM_MIPI_DBI_CRTC_FUNCS,
-+	.destroy = drm_crtc_cleanup,
-+};
-+
-+static const u32 almondplus_formats[] = { DRM_MIPI_DBI_PLANE_FORMATS };
-+static const u64 almondplus_modifiers[] = { DRM_MIPI_DBI_PLANE_FORMAT_MODIFIERS };
-+
-+static const struct drm_plane_funcs almondplus_plane_funcs = {
-+	DRM_MIPI_DBI_PLANE_FUNCS,
-+	.destroy = drm_plane_cleanup,
-+};
-+
-+static void almondplus_plane_atomic_update(struct drm_plane *plane,
-+					   struct drm_atomic_commit *state)
-+{
-+	struct almondplus_panel *panel = to_almondplus_panel(plane->dev);
-+	int idx;
-+
-+	if (!drm_dev_enter(plane->dev, &idx))
-+		return;
-+
-+	if (panel->enabled)
-+		drm_mipi_dbi_plane_helper_atomic_update(plane, state);
-+	drm_dev_exit(idx);
-+}
-+
-+static const struct drm_plane_helper_funcs almondplus_plane_helper_funcs = {
-+	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
-+	.atomic_check = drm_mipi_dbi_plane_helper_atomic_check,
-+	.atomic_update = almondplus_plane_atomic_update,
-+};
-+
-+static const struct drm_encoder_funcs almondplus_encoder_funcs = {
-+	.destroy = drm_encoder_cleanup,
-+};
-+
-+static const struct drm_connector_funcs almondplus_connector_funcs = {
-+	DRM_MIPI_DBI_CONNECTOR_FUNCS,
-+	.destroy = drm_connector_cleanup,
-+};
-+
-+static const struct drm_connector_helper_funcs almondplus_connector_helper_funcs = {
-+	DRM_MIPI_DBI_CONNECTOR_HELPER_FUNCS,
-+};
-+
-+static const struct drm_mode_config_funcs almondplus_mode_config_funcs = {
-+	DRM_MIPI_DBI_MODE_CONFIG_FUNCS,
-+};
-+
-+static const struct drm_mode_config_helper_funcs almondplus_mode_config_helpers = {
-+	DRM_MIPI_DBI_MODE_CONFIG_HELPER_FUNCS,
-+};
-+
-+static const struct drm_display_mode almondplus_mode = {
-+	DRM_SIMPLE_MODE(ALMONDPLUS_WIDTH, ALMONDPLUS_HEIGHT, 0, 0),
-+};
-+
-+DEFINE_DRM_GEM_FOPS(almondplus_fops);
-+
-+static const struct drm_driver almondplus_drm_driver = {
-+	.driver_features = DRIVER_GEM | DRIVER_MODESET | DRIVER_ATOMIC,
-+	.fops = &almondplus_fops,
-+	DRM_GEM_SHMEM_DRIVER_OPS,
-+	DRM_FBDEV_SHMEM_DRIVER_OPS,
-+	.name = "almondplus-panel",
-+	.desc = "Securifi Almond+ LCD",
-+	.major = 1,
-+	.minor = 0,
-+};
-+
-+static int almondplus_modeset_init(struct almondplus_panel *panel)
-+{
-+	struct drm_device *drm = &panel->dbidev.drm;
-+	int ret;
-+
-+	ret = drm_mipi_dbi_dev_init(&panel->dbidev, &almondplus_mode,
-+				    DRM_FORMAT_RGB565, 0, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = drmm_mode_config_init(drm);
-+	if (ret)
-+		return ret;
-+
-+	drm->mode_config.min_width = ALMONDPLUS_WIDTH;
-+	drm->mode_config.max_width = ALMONDPLUS_WIDTH;
-+	drm->mode_config.min_height = ALMONDPLUS_HEIGHT;
-+	drm->mode_config.max_height = ALMONDPLUS_HEIGHT;
-+	drm->mode_config.preferred_depth = 16;
-+	drm->mode_config.funcs = &almondplus_mode_config_funcs;
-+	drm->mode_config.helper_private = &almondplus_mode_config_helpers;
-+
-+	ret = drm_universal_plane_init(drm, &panel->plane, 0, &almondplus_plane_funcs,
-+				       almondplus_formats, ARRAY_SIZE(almondplus_formats),
-+				       almondplus_modifiers, DRM_PLANE_TYPE_PRIMARY, NULL);
-+	if (ret)
-+		return ret;
-+
-+	drm_plane_helper_add(&panel->plane, &almondplus_plane_helper_funcs);
-+	drm_plane_enable_fb_damage_clips(&panel->plane);
-+
-+	ret = drm_crtc_init_with_planes(drm, &panel->crtc, &panel->plane, NULL,
-+					&almondplus_crtc_funcs, NULL);
-+	if (ret)
-+		return ret;
-+
-+	drm_crtc_helper_add(&panel->crtc, &almondplus_crtc_helper_funcs);
-+
-+	ret = drm_encoder_init(drm, &panel->encoder, &almondplus_encoder_funcs,
-+			       DRM_MODE_ENCODER_NONE, NULL);
-+	if (ret)
-+		return ret;
-+
-+	panel->encoder.possible_crtcs = drm_crtc_mask(&panel->crtc);
-+
-+	ret = drm_connector_init(drm, &panel->connector, &almondplus_connector_funcs,
-+				 DRM_MODE_CONNECTOR_Unknown);
-+	if (ret)
-+		return ret;
-+
-+	drm_connector_helper_add(&panel->connector, &almondplus_connector_helper_funcs);
-+
-+	ret = drm_connector_attach_encoder(&panel->connector, &panel->encoder);
-+	if (ret)
-+		return ret;
-+
-+	drm_mode_config_reset(drm);
-+	return 0;
-+}
-+
-+static int almondplus_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct almondplus_panel *panel;
-+	struct drm_device *drm;
-+	int ret;
-+
-+	panel = devm_drm_dev_alloc(dev, &almondplus_drm_driver,
-+				   struct almondplus_panel, dbidev.drm);
-+	if (IS_ERR(panel))
-+		return PTR_ERR(panel);
-+
-+	drm = &panel->dbidev.drm;
-+
-+	panel->dbidev.backlight = devm_of_find_backlight(dev);
-+	if (IS_ERR(panel->dbidev.backlight))
-+		return PTR_ERR(panel->dbidev.backlight);
-+	if (!panel->dbidev.backlight)
-+		return dev_err_probe(dev, -EINVAL, "Missing backlight\n");
-+
-+	panel->cs = devm_gpiod_get(dev, "cs", GPIOD_OUT_LOW);
-+	if (IS_ERR(panel->cs))
-+		return dev_err_probe(dev, PTR_ERR(panel->cs), "Failed to get CS\n");
-+
-+	panel->wr = devm_gpiod_get(dev, "wr", GPIOD_OUT_LOW);
-+	if (IS_ERR(panel->wr))
-+		return dev_err_probe(dev, PTR_ERR(panel->wr), "Failed to get WR\n");
-+
-+	panel->rd = devm_gpiod_get(dev, "rd", GPIOD_OUT_LOW);
-+	if (IS_ERR(panel->rd))
-+		return dev_err_probe(dev, PTR_ERR(panel->rd), "Failed to get RD\n");
-+
-+	panel->dc = devm_gpiod_get(dev, "dc", GPIOD_OUT_LOW);
-+	if (IS_ERR(panel->dc))
-+		return dev_err_probe(dev, PTR_ERR(panel->dc), "Failed to get D/C\n");
-+
-+	panel->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(panel->reset))
-+		return dev_err_probe(dev, PTR_ERR(panel->reset), "Failed to get reset\n");
-+
-+	panel->data = devm_gpiod_get_array(dev, "data", GPIOD_OUT_LOW);
-+	if (IS_ERR(panel->data))
-+		return dev_err_probe(dev, PTR_ERR(panel->data), "Failed to get data lines\n");
-+	if (panel->data->ndescs != ALMONDPLUS_DATA_LINES)
-+		return dev_err_probe(dev, -EINVAL, "A 16-bit data bus is required\n");
-+
-+	mutex_init(&panel->dbidev.dbi.cmdlock);
-+	panel->dbidev.dbi.dev = dev;
-+	panel->dbidev.dbi.command = almondplus_command;
-+
-+	ret = almondplus_modeset_init(panel);
-+	if (ret)
-+		return ret;
-+
-+	ret = drm_dev_register(drm, 0);
-+	if (ret)
-+		return ret;
-+
-+	platform_set_drvdata(pdev, drm);
-+	drm_client_setup(drm, NULL);
-+	return 0;
-+}
-+
-+static void almondplus_remove(struct platform_device *pdev)
-+{
-+	struct drm_device *drm = platform_get_drvdata(pdev);
-+
-+	drm_dev_unplug(drm);
-+	drm_atomic_helper_shutdown(drm);
-+
-+	/* Atomic disable skips the hardware after unplug. */
-+	almondplus_panel_disable(to_almondplus_panel(drm));
-+}
-+
-+static void almondplus_shutdown(struct platform_device *pdev)
-+{
-+	drm_atomic_helper_shutdown(platform_get_drvdata(pdev));
-+}
-+
-+static const struct of_device_id almondplus_of_match[] = {
-+	{ .compatible = "securifi,almondplus-panel" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, almondplus_of_match);
-+
-+static struct platform_driver almondplus_driver = {
-+	.driver = {
-+		.name = "almondplus-panel",
-+		.of_match_table = almondplus_of_match,
-+	},
-+	.probe = almondplus_probe,
-+	.remove = almondplus_remove,
-+	.shutdown = almondplus_shutdown,
-+};
-+module_platform_driver(almondplus_driver);
-+
-+MODULE_DESCRIPTION("DRM driver for the Securifi Almond+ LCD panel");
-+MODULE_LICENSE("GPL");
++++ b/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/securifi,almondplus-panel.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Securifi Almond+ LCD panel
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The Securifi Almond+ router has a 480 by 320 ILI9488-based LCD connected
++  to the Cortina GPIO controller by a 16-bit Intel 8080 style parallel bus.
++  Command and parameter transfers use D0 through D7. Pixel transfers
++  use all 16 lines.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: securifi,almondplus-panel
++
++  backlight: true
++
++  cs-gpios:
++    description: Active-low chip select.
++    maxItems: 1
++
++  data-gpios:
++    description: Parallel data lines ordered from D0 to D15.
++    minItems: 16
++    maxItems: 16
++
++  dc-gpios:
++    description: High for data and low for commands.
++    maxItems: 1
++
++  rd-gpios:
++    description: Active-low read strobe.
++    maxItems: 1
++
++  reset-gpios: true
++
++  wr-gpios:
++    description: Active-low write strobe.
++    maxItems: 1
++
++required:
++  - compatible
++  - backlight
++  - cs-gpios
++  - data-gpios
++  - dc-gpios
++  - rd-gpios
++  - reset-gpios
++  - wr-gpios
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    panel {
++        compatible = "securifi,almondplus-panel";
++        backlight = <&backlight>;
++        cs-gpios = <&gpio4 21 GPIO_ACTIVE_LOW>;
++        data-gpios = <&gpio4 0 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 1 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 2 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 3 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 4 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 5 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 6 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 7 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 8 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 9 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 10 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 11 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 12 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 13 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 14 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 15 GPIO_ACTIVE_HIGH>;
++        dc-gpios = <&gpio4 22 GPIO_ACTIVE_HIGH>;
++        rd-gpios = <&gpio4 23 GPIO_ACTIVE_LOW>;
++        reset-gpios = <&gpio4 20 GPIO_ACTIVE_LOW>;
++        wr-gpios = <&gpio4 18 GPIO_ACTIVE_LOW>;
++    };
 
 -- 
 2.53.0
