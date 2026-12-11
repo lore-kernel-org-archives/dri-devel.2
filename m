@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D313E606A339
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF08D606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXAJ71a/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2UvL4CW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E470A113487;
-	Fri, 11 Dec 2026 15:37:06 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 73BDE113485
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:36:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 150B0113488;
+	Fri, 11 Dec 2026 15:37:10 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9931A10E8C6
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 15:36:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 57762436B7;
- Fri, 11 Dec 2026 15:36:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5E81F01562;
- Fri, 11 Dec 2026 15:36:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AD6D460D50;
+ Fri, 11 Dec 2026 15:36:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D470E1F01563;
+ Fri, 11 Dec 2026 15:36:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797003415;
- bh=S0e7mgXuoEvDLgXm2gsjawSnNoBTMy7nwJtKyL2t3yA=;
+ s=k20260515; t=1797003418;
+ bh=rRPwfCddy4m/kWDBw2pfG0e/E3PpdAIO1MAvXL9/DsI=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=gXAJ71a/13tOjcN0rIubuCcy5eSLCvszNrfLbiUVSrbRcHIa/EFgnGk3YTiN+PFR/
- OEL+6EybONN9/J46wkFHZGHYUOgOOcNLfcW79/bfmroPag91Jj5PaDUPVNxsRbOFzA
- aO0eEidWU6e+3V3cqvrLFSMRPEb1a94o9v0C/0neyYA0po23xBv8OmaTQ+eZrQDqxB
- XUGtUQnCC8lfbiKvkLOr0Y8gXswsYSz15mqytHVlSl8Cvs6bYfaWhAjo1ttpLyKgsR
- pM0CCXomEINBxJGJiCHoioT4/48+8SB+jSMULShJW4TuAM4TapgOKfyvpXqXpLj5Tu
- v1kkfw7/Do9Tg==
+ b=B2UvL4CWEkUBPKNHlN9eWIf4t/zH8b8c0mSIBIOaWecojc5NKHGv+G4oIIjSM6zIn
+ 2kW6o+FWgkItDTXghe+Tni21KDi7pj3s3J1PfzkhIxu8J40CJ77yhlZB0OvnmsW+WH
+ J/hBIymEG/oV9wfbLsi70Tojw1c1PwS1QlfCirRH/ANWAMM+h4AcY8Lsfiwn03/Dei
+ B2C/Fe1DMLT9h2BtQj3MBljJhLHyZbdjS7wZPbNQaOgF91VXIHMZz8DULszDkve+J7
+ UwkgiMqeERn+VLydFxQRPycXHUuBxdgmGz/a8OywdSFX+cPuiWkkIFpYalyeZnacYT
+ T/FZW8QL2NAOA==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 11 Dec 2026 16:35:42 +0100
-Subject: [PATCH v11 21/30] drm/tidss: crtc: Implement hardware state
- readout
+Date: Fri, 11 Dec 2026 16:35:43 +0100
+Subject: [PATCH v11 22/30] drm/tidss: encoder: Implement hardware state readout
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-drm-state-readout-v11-21-7f0b26824fa4@kernel.org>
+Message-Id: <20261211-drm-state-readout-v11-22-7f0b26824fa4@kernel.org>
 References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 In-Reply-To: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -49,12 +48,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6905; i=mripard@kernel.org;
- h=from:subject:message-id; bh=BsIy4WjWP8Z0BM2iiL+x+S0AD32EIOIzLe84FVXdslE=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEj7f27M5U/NTOOKWf3SxaRLorxYUusXZf/jX7OXh1
- QuK/07omMrCIMzJICumyPJEJuz08vbFVQ72K3/AzGFlAhnCwMUpABOR1WSsYo7w0X6emrJ1/dlt
- lgF9q7OypLNWGJjYxH2/yLonM85cLH35a6/0YA1m3c3H7nF+WCPOWO+8o2epR9tse4FjrY2cVtI
- vZG2EZpW/a8/U9Z8s7fk7zH16bMhtw1vLS9PuLTI01PvPCAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4118; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=IemACu0sfXJSvoasyPZjcgKAXLs5KOYHTwE7GpTkueI=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkyEj6vla8ffPh0OeeJ+jmlz3bqR3HM7bY/FXH0Q+nJe
+ wLX9N9wdUxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJHH3F2LBz2/K4lCdvXY8a
+ s/J/rjFTOxh+Tb4i8dSEpfxfFaNDdFddKH1z2HiroFQSy/5PKtGz8hnrE2JXyTz/VLj6U/bcTdX
+ z/0zj/TRzq/R0F+02Ht+ALwylBr1bEvwczU6cmtWy2G9VffRGAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,205 +74,105 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware can leave a video port running when the driver probes, and
-the KMS state of its CRTC should then reflect it instead of being
-pristine, so that the first modeset can be skipped if it matches.
+The tidss encoder is backed by a bridge that sits first in the bridge
+chain, between the CRTC and the next bridge. Its state holds the bus
+configuration that the atomic helpers negotiate when checking a commit.
 
-Implement the state readout hooks for the CRTCs.
-tidss_crtc_readout_state() reports the CRTC as active when its video
-port is enabled, and reads out its mode, bus flags and bus format. The
-connectors and planes bound to the CRTC are filled by their own readout
-hooks.
+However, drm_atomic_bridge_chain_select_bus_fmts() and
+drm_atomic_bridge_propagate_bus_flags() don't run during a state
+readout, so each bridge has to reconstruct its own bus configuration.
 
-tidss_crtc_install_state() takes over the video port of an active CRTC
-when its state is installed: it takes the runtime PM reference and the
-video port clock that tidss_crtc_atomic_disable() later releases, flags
-the video port as a DPI output, and turns the vblank reporting on. The
-hook can't fail, so if one of those resources can't be acquired, the
-CRTC is installed as inactive instead, and the next modeset fully
-programs the video port.
+Implement the atomic_sro_readout_state hook for the tidss bridge,
+taking the CRTC state as its source since the CRTCs are read out before
+the bridges. The output bus format and the bus flags are taken from the
+CRTC state, which tidss_bridge_atomic_check() sets from the format the
+next bridge negotiated. The input bus format is MEDIA_BUS_FMT_FIXED
+since the bridge doesn't implement atomic_get_input_bus_fmts.
 
-Finally, implement tidss_crtc_compare_state(), that checks the bus
-format and bus flags on top of the generic CRTC comparison, unless both
-states are inactive since the bus configuration isn't read out from a
-disabled pipeline.
+Use drm_atomic_helper_bridge_compare_state() to compare the readout
+state with the committed one.
 
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tidss/tidss_crtc.c | 132 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 132 insertions(+)
+ drivers/gpu/drm/tidss/tidss_encoder.c | 42 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_crtc.c b/drivers/gpu/drm/tidss/tidss_crtc.c
-index d2664bda53a9..c72194e93bde 100644
---- a/drivers/gpu/drm/tidss/tidss_crtc.c
-+++ b/drivers/gpu/drm/tidss/tidss_crtc.c
-@@ -2,12 +2,16 @@
- /*
+diff --git a/drivers/gpu/drm/tidss/tidss_encoder.c b/drivers/gpu/drm/tidss/tidss_encoder.c
+index 10dbcc6cdf6a..5034e601ac86 100644
+--- a/drivers/gpu/drm/tidss/tidss_encoder.c
++++ b/drivers/gpu/drm/tidss/tidss_encoder.c
+@@ -3,12 +3,14 @@
   * Copyright (C) 2018 Texas Instruments Incorporated - https://www.ti.com/
   * Author: Tomi Valkeinen <tomi.valkeinen@ti.com>
   */
  
-+#include <linux/clk.h>
-+
- #include <drm/drm_atomic.h>
+ #include <linux/export.h>
++#include <linux/media-bus-format.h>
+ 
  #include <drm/drm_atomic_helper.h>
 +#include <drm/drm_atomic_state_readout_helper.h>
-+#include <drm/drm_atomic_uapi.h>
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_bridge_connector.h>
+ #include <drm/drm_encoder.h>
  #include <drm/drm_crtc.h>
- #include <drm/drm_gem_dma_helper.h>
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
+ #include <drm/drm_modeset_helper_vtables.h>
+@@ -71,16 +73,56 @@ static int tidss_bridge_atomic_check(struct drm_bridge *bridge,
+ 	}
  
-@@ -370,10 +374,135 @@ static struct drm_crtc_state *tidss_crtc_create_state(struct drm_crtc *crtc)
- 	__drm_atomic_helper_crtc_state_init(&tstate->base, crtc);
- 
- 	return &tstate->base;
+ 	return 0;
  }
  
-+static int tidss_crtc_readout_state(struct drm_crtc *crtc,
-+				    struct drm_atomic_sro_state *state,
-+				    struct drm_crtc_state *crtc_state)
++static int tidss_readout_state(struct drm_bridge *bridge,
++			       struct drm_atomic_sro_state *state,
++			       struct drm_bridge_state *bridge_state,
++			       struct drm_crtc_state *crtc_state,
++			       struct drm_connector_state *conn_state)
 +{
-+	struct drm_device *ddev = crtc->dev;
-+	struct tidss_device *tidss = to_tidss(ddev);
-+	struct dispc_device *dispc = tidss->dispc;
-+	struct tidss_crtc_state *tstate = to_tidss_crtc_state(crtc_state);
-+	struct tidss_crtc *tcrtc =
-+		to_tidss_crtc(crtc);
-+	struct drm_display_mode mode = {};
-+	int ret;
-+
-+	tidss_runtime_get(tidss);
-+
-+	if (!dispc_vp_is_enabled(dispc, tcrtc->hw_videoport))
-+		goto out;
-+
-+	tstate->base.active = 1;
-+	tstate->base.enable = 1;
-+
-+	ret = dispc_vp_readout_mode(dispc, tcrtc->hw_videoport, &mode);
-+	if (ret)
-+		goto err_runtime_put;
-+
-+	ret = drm_atomic_set_mode_for_crtc(&tstate->base, &mode);
-+	if (WARN_ON(ret))
-+		goto err_runtime_put;
-+
-+	drm_mode_copy(&tstate->base.adjusted_mode, &mode);
-+
-+	tstate->bus_flags = dispc_vp_get_bus_flags(dispc, tcrtc->hw_videoport);
-+	ret = dispc_vp_get_bus_format(dispc, tcrtc->hw_videoport,
-+				      &tstate->bus_format);
-+	if (ret)
-+		goto err_runtime_put;
++	struct tidss_crtc_state *tcrtc_state = to_tidss_crtc_state(crtc_state);
 +
 +	/*
-+	 * The active connectors and planes will be filled by their
-+	 * respective readout callbacks.
++	 * Reconstruct the bridge bus configuration from the CRTC readout state.
++	 *
++	 * During normal atomic check,
++	 * drm_atomic_bridge_chain_select_bus_fmts() and
++	 * drm_atomic_bridge_propagate_bus_flags() walk the bridge chain to
++	 * negotiate formats and propagate flags. During SRO readout, those
++	 * functions do not run, so each bridge must reconstruct its own
++	 * state.
++	 *
++	 * This bridge is the first in the chain, so the CRTC state (read out
++	 * before bridges) is used as the source. The output bus format is
++	 * taken from the CRTC's bus_format, which during normal atomic check
++	 * is set by tidss_bridge_atomic_check() to the next bridge's
++	 * negotiated input format. The input bus format is
++	 * MEDIA_BUS_FMT_FIXED since this bridge does not implement
++	 * atomic_get_input_bus_fmts. Bus flags are taken from the CRTC
++	 * state, which reads them from hardware registers during its own
++	 * readout.
 +	 */
 +
-+out:
-+	tidss_runtime_put(tidss);
++	bridge_state->input_bus_cfg.format = MEDIA_BUS_FMT_FIXED;
++	bridge_state->output_bus_cfg.format = tcrtc_state->bus_format;
++
++	bridge_state->output_bus_cfg.flags = tcrtc_state->bus_flags;
++	bridge_state->input_bus_cfg.flags = tcrtc_state->bus_flags;
++
 +	return 0;
-+
-+err_runtime_put:
-+	tidss_runtime_put(tidss);
-+	return ret;
 +}
 +
-+static void tidss_crtc_install_state(struct drm_crtc *crtc,
-+				     struct drm_crtc_state *crtc_state)
-+{
-+	struct tidss_crtc *tcrtc = to_tidss_crtc(crtc);
-+	struct drm_device *ddev = crtc->dev;
-+	struct tidss_device *tidss = to_tidss(ddev);
-+	int ret;
-+
-+	/*
-+	 * The video port wasn't enabled in hardware: nothing to take
-+	 * over for it, and enabling the clock and the vblank reporting
-+	 * would leak their reference for a CRTC that no disable will
-+	 * ever release.
-+	 */
-+	if (!crtc_state->active)
-+		return;
-+
-+	ret = tidss_runtime_get(tidss);
-+	if (ret < 0)
-+		goto err_inactive;
-+
-+	ret = dispc_vp_enable_clk(tidss->dispc, tcrtc->hw_videoport);
-+	if (ret != 0) {
-+		tidss_runtime_put(tidss);
-+		goto err_inactive;
-+	}
-+
-+	/*
-+	 * dispc_vp_unprepare() only clears DPIENABLE for video ports
-+	 * that dispc_vp_setup() flagged as DPI outputs, which hasn't
-+	 * run for a video port enabled before the driver probed.
-+	 */
-+	dispc_vp_set_dpi_output(tidss->dispc, tcrtc->hw_videoport,
-+				tcrtc->dpi_output);
-+
-+	/* Turn vertical blanking interrupt reporting on. */
-+	drm_crtc_vblank_on(crtc);
-+
-+	return;
-+
-+err_inactive:
-+	/*
-+	 * This hook can't fail. Without the references taken above, a
-+	 * later tidss_crtc_atomic_disable() would release references
-+	 * it doesn't hold, so install the CRTC as inactive instead:
-+	 * the next modeset will fully program the video port.
-+	 */
-+	drm_warn(ddev, "[CRTC:%d:%s] Couldn't take over the video port: %d\n",
-+		 crtc->base.id, crtc->name, ret);
-+	crtc_state->active = false;
-+}
-+
-+static bool tidss_crtc_compare_state(struct drm_crtc *crtc,
-+				     struct drm_printer *p,
-+				     struct drm_crtc_state *expected,
-+				     struct drm_crtc_state *actual)
-+{
-+	struct tidss_crtc_state *t_expected = to_tidss_crtc_state(expected);
-+	struct tidss_crtc_state *t_actual = to_tidss_crtc_state(actual);
-+	bool ret = drm_atomic_helper_crtc_compare_state(crtc, p, expected, actual);
-+
-+	/*
-+	 * Both inactive: the bus configuration wasn't read out from the
-+	 * disabled pipeline, and the committed one is stale anyway.
-+	 */
-+	if (!expected->active && !actual->active)
-+		return ret;
-+
-+	STATE_CHECK_U32_X(ret, p, crtc->name, t_expected, t_actual, bus_format);
-+	STATE_CHECK_U32_X(ret, p, crtc->name, t_expected, t_actual, bus_flags);
-+
-+	return ret;
-+}
-+
- static struct drm_crtc_state *tidss_crtc_duplicate_state(struct drm_crtc *crtc)
- {
- 	struct tidss_crtc_state *state, *current_state;
+ static const struct drm_bridge_funcs tidss_bridge_funcs = {
+ 	.attach				= tidss_bridge_attach,
+ 	.atomic_check			= tidss_bridge_atomic_check,
+ 	.atomic_create_state			= drm_atomic_helper_bridge_create_state,
+ 	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
+ 	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
++	.atomic_sro_readout_state	= tidss_readout_state,
++	.atomic_sro_compare_state	= drm_atomic_helper_bridge_compare_state,
+ };
  
- 	if (WARN_ON(!crtc->state))
-@@ -415,10 +544,13 @@ static void tidss_crtc_atomic_print_state(struct drm_printer *p,
- static const struct drm_crtc_funcs tidss_crtc_funcs = {
- 	.destroy = tidss_crtc_destroy,
- 	.set_config = drm_atomic_helper_set_config,
- 	.page_flip = drm_atomic_helper_page_flip,
- 	.atomic_create_state = tidss_crtc_create_state,
-+	.atomic_sro_readout_state = tidss_crtc_readout_state,
-+	.atomic_sro_install_state = tidss_crtc_install_state,
-+	.atomic_sro_compare_state = tidss_crtc_compare_state,
- 	.atomic_duplicate_state = tidss_crtc_duplicate_state,
- 	.atomic_destroy_state = tidss_crtc_destroy_state,
- 	.atomic_print_state = tidss_crtc_atomic_print_state,
- 	.enable_vblank = tidss_crtc_enable_vblank,
- 	.disable_vblank = tidss_crtc_disable_vblank,
+ static const struct drm_encoder_funcs tidss_encoder_funcs = {
+ 	.destroy = drm_encoder_cleanup,
+ };
 
 -- 
 2.56.1
