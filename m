@@ -2,56 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5F6606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F298D606A331
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlrW1NaK
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HCspstJc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6627210E908;
-	Fri, 11 Dec 2026 19:09:25 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B7E910EEA2
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 19:09:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5A27F61284;
- Fri, 11 Dec 2026 19:09:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060431F01562;
- Fri, 11 Dec 2026 19:09:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797016158;
- bh=73rsFeEvRi3jIKdTqt0ysRRb7LJ4bCvBhuy7BPu5K6M=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=RlrW1NaKxCnSNdPEdo8sN96584CaIXUmJw9tCyhHu1OJ5PUBI7NnT1XCFTXMHGMbD
- aEimS7AefUGw44OffveyMhHchSYEg4rT7h0GFPHDWKGIfRVqPrE0mmYneH3ja5VNsM
- fVknWGQDgl+V0bj9BXgrrGSPr07aEkcjmImiig2F8ibqVsxgdTl1o0StzcNMwRYtD5
- bqlfaZ+fLmW1PtAvEB3Kti73fOsiXT1+w4dy8AFNCcJzXotPzptPuBuPno6tn4Drnb
- IU7j1bYB3DAx0Rpzgv8OoDt8QBMAYq2aSoQro+X3NT3777E1wZHyI+auT5em3BGZIl
- I6DUeoFTTLa4Q==
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D31D10EE8F;
+	Fri, 11 Dec 2026 19:20:03 +0000 (UTC)
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com
+ [45.254.49.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D86310EE8F
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 19:19:55 +0000 (UTC)
+Received: from AAStation.lan (unknown [58.206.232.49])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70a2bc10c;
+ Sat, 12 Dec 2026 03:19:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>,
+ =?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
+ dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panfrost: request the GPU irq after perfcnt is set up
+Date: Sat, 12 Dec 2026 03:19:49 +0800
+Message-ID: <20261211191950.2235879-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 20:09:13 +0100
-Message-Id: <DNI5287FQ23Q.QF99GAFBHUAH@kernel.org>
-Subject: Re: linux-next: switch to the unified DRM branch
-Cc: "Dave Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Rodrigo Vivi" <rodrigo.vivi@intel.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "Jani Nikula"
- <jani.nikula@linux.intel.com>, "Joonas Lahtinen"
- <joonas.lahtinen@linux.intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
- "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- "Alice Ryhl" <aliceryhl@google.com>, "Alex Deucher"
- <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, <dri-devel@lists.freedesktop.org>,
- <linux-next@vger.kernel.org>
-To: "Mark Brown" <broonie@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
- <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
- <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
-In-Reply-To: <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2668c2e3603a1kunm4bd9663eec6f0
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGUtJVh1NGU0YTh5LH0pKS1YeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+ NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=HCspstJcMP36KfNJ25bjuQelRWUhRFcXNJgSXnLHscHQHP8mcagtvn4v6w/YfowaMQ0kyKzTzoSRfdb0posVwl/QOEo0OA+4L+lDI6qiB3qYsZpc4Ls2Dfv4UwxQ1Za8FFBaFyzrpyI6B1wtZ1c1G1Ob+kQqiJt+99VLeqOz7Sg=;
+ s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
+ bh=tbMpm4csUgK3M8rbFQDvYd2VUe5wkTLzsHfnfBsqoMY=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,50 +54,142 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 9, 2026 at 11:29 PM CET, Danilo Krummrich wrote:
->> While it doesn't typically generate problems with conflicts it seems as
->> well to have your fixes branch if you're building one anyway, we should
->> definitely keep the fixes expose to pending-fixes as Thorsten mentioned.
->
-> Ok, I will add drm-tip/drm-for-linux-next-fixes and let you know once it =
-is
-> ready.
+panfrost_device_init() calls panfrost_gpu_init() at
+drivers/gpu/drm/panfrost/panfrost_device.c:312 and
+panfrost_perfcnt_init() at :324.  panfrost_gpu_init() ends by
+registering panfrost_gpu_irq_handler() with
+devm_request_irq(..., IRQF_SHARED, ...) at panfrost_gpu.c:543, and it
+leaves the perfcnt and clean-cache interrupts unmasked
+(panfrost_gpu.c:91-94).  pfdev->perfcnt is only assigned in
+panfrost_perfcnt_init() at panfrost_perfcnt.c:412, so between :543 and
+:324 the handler can run with pfdev->perfcnt == NULL.
 
-drm-tip/drm-for-linux-next-fixes [1] is now available, it combines the foll=
-owing
-trees:
+The last gate before the perfcnt code is the if (!state) test at
+panfrost_gpu.c:34, and state is a read of GPU_INT_STAT, not a
+driver-owned flag, so a set GPU_IRQ_CLEAN_CACHES_COMPLETED bit reaches
+panfrost_perfcnt_clean_cache_done() (panfrost_perfcnt.c:62), which
+calls complete(&pfdev->perfcnt->dump_comp) through a NULL pointer.
+complete() takes the lock embedded in the completion, so the fault
+happens in interrupt context on a low address and takes the IRQ stack
+down with it; a log excerpt is below the --- line.
 
-  * drm/drm-fixes
-  * drm-misc/drm-misc-fixes
-  * drm-rust/drm-rust-fixes
-  * drm-intel/drm-intel-fixes
-  * drm-xe/drm-xe-fixes
-  * drm-amdgpu/drm-amdgpu-fixes
+Split the IRQ request out of panfrost_gpu_init() into
+panfrost_gpu_init_irq() and call it after panfrost_perfcnt_init().
+The soft reset, the feature probing and the power-on stay in
+panfrost_gpu_init(), so the features that panfrost_perfcnt_init()
+sizes its buffer from are still set up before it runs.  A failure in
+panfrost_gpu_init_irq() unwinds through the existing out_perfcnt
+label, and none of the earlier failure points has requested an IRQ,
+so no path calls free_irq() on a line that was never requested.
 
-In contrast to drm-tip/drm-for-linux-next there is no per-tree enablement n=
-eeded
-and drm-tip/drm-for-linux-next-fixes can replace those trees right away.
+Fixes: 7786fd108777 ("drm/panfrost: Expose performance counters through unstable ioctls")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Log excerpt (11-unpatched-final.log), with the register dump, the "?"
+frames, the <TASK> part after </IRQ> and the other lines between these
+frames omitted:
 
-Currently, from the targets listed above,
+ Oops: general protection fault, probably for non-canonical address 0xdffffc000000001a: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+ CPU: 1 UID: 0 PID: 86 Comm: insmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __kasan_check_byte+0x14/0x50
+  lock_acquire+0x106/0x2f0
+  _raw_spin_lock_irqsave+0x40/0x60
+  complete+0x22/0xe0
+  panfrost_gpu_irq_handler+0x16b/0x190 [panfrost]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  resend_irqs+0xac/0xe0
+  tasklet_action_common+0x187/0x200
+  handle_softirqs+0x133/0x5f0
+  </IRQ>
+ Kernel panic - not syncing: Fatal exception in interrupt
 
-  * drm-xe/drm-xe-fixes
-  * drm-amdgpu/drm-amdgpu-fixes
+Tested on 7.4-rc6 with KASAN, lockdep and DEBUG_SPINLOCK, using the
+unmodified panfrost driver built out of tree and bound to a stub platform
+device that provides a Mali DT node, a fixed clock, three named pseudo IRQs
+and a 64K RAM window as its register file.  The stub kept GPU_INT_STAT bit
+17 set and a kretprobe held the probe thread for 4 s right after the IRQ
+request, so a GPU interrupt arrived inside the window: 3/3 runs hit the
+same signature, and the excerpt above is one of them.  With this change
+the same harness gave no report in 2/2 runs and the device finished
+probing ([drm] Initialized panfrost 1.7.0).
+The RAM window and the set bit 17 are test scaffolding, so the runs show
+the consequence of the ordering, not a natural hardware event.  The change
+also builds as a module against 7.4-rc6 with W=1 and with default options
+without new warnings, and applies to master b3b75d4f18c4.
 
-don't feed into linux-next directly, but only appear once they are pulled i=
-nto
-drm-fixes, so it would be good to close this gap.
+The reproducer is available privately on request.
 
-Well, actually with drm-tip/drm-for-linux-next they have a direct feed into
-linux-next since two days, but pending-fixes lacks them.
+ drivers/gpu/drm/panfrost/panfrost_device.c |  4 ++++
+ drivers/gpu/drm/panfrost/panfrost_gpu.c    | 11 +++++++++--
+ drivers/gpu/drm/panfrost/panfrost_gpu.h    |  1 +
+ 3 files changed, 14 insertions(+), 2 deletions(-)
 
-Thanks,
-Danilo
-
-[1] https://gitlab.freedesktop.org/drm/tip/-/tree/drm-for-linux-next-fixes
+diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
+index 40eda3612f84..f727b6b3faf8 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -325,6 +325,10 @@ int panfrost_device_init(struct panfrost_device *pfdev)
+ 	if (err)
+ 		goto out_job;
+ 
++	err = panfrost_gpu_init_irq(pfdev);
++	if (err)
++		goto out_perfcnt;
++
+ 	err = panfrost_gem_init(pfdev);
+ 	if (err)
+ 		goto out_perfcnt;
+diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+index 5c3fee65c9e3..abfb8b96b7fb 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
++++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+@@ -536,6 +536,15 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
+ 
+ 	dma_set_max_seg_size(pfdev->base.dev, UINT_MAX);
+ 
++	panfrost_gpu_power_on(pfdev);
++
++	return 0;
++}
++
++int panfrost_gpu_init_irq(struct panfrost_device *pfdev)
++{
++	int err;
++
+ 	pfdev->gpu_irq = platform_get_irq_byname(to_platform_device(pfdev->base.dev), "gpu");
+ 	if (pfdev->gpu_irq < 0)
+ 		return pfdev->gpu_irq;
+@@ -547,8 +556,6 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
+ 		return err;
+ 	}
+ 
+-	panfrost_gpu_power_on(pfdev);
+-
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.h b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+index b4fef11211d5..86e2f7bc8270 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_gpu.h
++++ b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+@@ -8,6 +8,7 @@
+ struct panfrost_device;
+ 
+ int panfrost_gpu_init(struct panfrost_device *pfdev);
++int panfrost_gpu_init_irq(struct panfrost_device *pfdev);
+ void panfrost_gpu_fini(struct panfrost_device *pfdev);
+ 
+ u32 panfrost_gpu_get_latest_flush_id(struct panfrost_device *pfdev);
