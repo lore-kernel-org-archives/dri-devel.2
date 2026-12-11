@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFCD606A335
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DF8606A335
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UB44lwxP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MphajRar
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A3E6E10E1E8;
-	Fri, 11 Dec 2026 07:06:47 +0000 (UTC)
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com
- [209.85.218.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7FE2E10E1E8
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:06:40 +0000 (UTC)
-Received: by mail-ej1-f54.google.com with SMTP id
- a640c23a62f3a-c526cd606f0so91707466b.3
- for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 23:06:40 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC50F10E558;
+	Fri, 11 Dec 2026 07:06:52 +0000 (UTC)
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com
+ [209.85.208.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E6F1310E239
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 07:06:41 +0000 (UTC)
+Received: by mail-ed1-f53.google.com with SMTP id
+ 4fb4d7f45d1cf-6bb06dc1fd5so399199a12.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 10 Dec 2026 23:06:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796972799; x=1797577599; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796972800; x=1797577600; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:message-id
  :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=nripF9Tb0+pypnyqNcaw6xuG28eYVBkuLsbOp0WIJVw=;
- b=UB44lwxPKqPwc19YhJFXNbxn6bH1kBp/xpzMjOwsp5YIPM6bq7G5uPQ9m7gseAX7nj
- i6Rw2EWudnLIUYklOJPj4DKvFiQwUlX9f441agi4mLYErlCej9jHHRJIjGhOhJOrRBkW
- B5QPYTIYX4GoK9s6w8VX10ie5wffSNYwpEg/cO+IZJh4/C6LWKY4vIh4JffR5JK9M6h4
- gdNfCCHv8dDiw5vpbWxcZue0y3+EAiE61w1/1v8HIIR/mmB4ukvv3K41WYqbjtN9j6tQ
- PP5Nl1ee46ZvW79gqUbFlheX3TIb2fBOLCjDlKV0d69uNUG+g8eriazxryRulX2jZPrY
- 9qFA==
+ bh=pG03NlRETWCFqYT2EmynPtATte2M0QgqhWkJ2S0/6Gg=;
+ b=MphajRar9ChHM13pQqzMROQoXgujNBWKEPx/aviuhL0m1r0w+NyIvxKc4CTAhQDKTm
+ XUC1MbSsCEE6UrycSdyJxYfgSSihd8i6a2L8lFzGWdqMDd4xIsQCznQNNA78FnD4hEzr
+ 0tV7wFDDGeTp4YIEEa1uH8kmG+Wy+odxPCtRwiveFziBDN+XJlkFAD4iicXunj+m3NWD
+ TQ+AYbNCNX6p9kmX0/M1/6VeuAGVthOpc12dLRVerypcafztZj7Qabi9bIiGTsbP0YKs
+ D1t3HGvn9l/ZqmTtKCfVmyKw28YktrKg7/oFJQi8GawgUZDOKr9NfPJaKoLaaMGJBa3p
+ u6tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796972799; x=1797577599;
+ d=1e100.net; s=20260707; t=1796972800; x=1797577600;
  h=content-transfer-encoding:content-type:mime-version:message-id
  :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=nripF9Tb0+pypnyqNcaw6xuG28eYVBkuLsbOp0WIJVw=;
- b=RWnQyYnBaHFou0u49t1h8NTqedZQ+H2lQYApeTFOCHMPtKX0OtGVBQZ/HbuEypfbnX
- K8eIwwpOfnPrAeMJJbwETwG3403Ouatpr37Vn38KP5esAyh8zFDTfPfFoWH+uxwqSQTM
- T1UieJ/pREzcJnXqZIIHq2lE/oGCbsX8Tj0pIbg2cZZSn23Q62UClwIcYgfx8UebdNS7
- q0rhupoI6A2vffZk77bP+E7VmTpzHqtXamBu7AECVBfzRKPVMfKnfvCvkHbY5R+mbUg+
- V2WIlzi66ePExtFB4ciFAuLOlk5TddOqcttksUp9rzH6wOeVD0RZEc6pshLpscKap1Y3
- iLyg==
-X-Gm-Message-State: AB4q+uEspFfo1FpkGsDuM8MmQiEwxjKQuJj7au55KNkuImyYycWhOEUJ
- /zvOy58puniP2fms7OXf4wkORAL/q0sst51HaPgmJbwMj1XSeL8u0wz6
-X-Gm-Gg: AZFdTZes4iK4JNXLc5YVkh5uo55S2rdv1G/RINKTUUnWBmvQldrQ1yn73EWKaDHbiiw
- WMJo9z0Sfvk+XwGojGVQJv0bNeGK93Bwuh5gtE7ccznGZ+icoX8YYscBneBnZIfUhdyKYQ9o+Vi
- SYati0z5IJtEMj4V0wAEa9yfRx77B/d2qSnyZeXmv40gKEJ6fdwVhy23sNX8StsX2zKnzA337PZ
- oKscvdrc58RoToMOKHZxMaKfhq1QQlnXaCLE4YjscArwlYcOrNsAmcFJmVKtVLBkO8WJItrJkA/
- qWHRL/admBxWxUeRTSMNhIAukKiOwdnoqjLQt3/GhwW1Hv+qp0LcAXdEuyNeENFOGKwVeC8Aopi
- hgR+lUxPur+MKSi9kT9mbt3gtweo2edx/7Wh3iAjIO8KYqfIFK/fa3DhbhSyYoLfFLcGDsd5xuj
- tCdN7p45dmNWtnWQ8qlZrJW1HvnhpHX64sPUidz8cqHJxtK7+fgDBfwgHVRuI8ubew/p9eJ7Lce
- bF0Q+foEea7FCyVHtdbohqsp8xz/P9ILiNRBLN/kYV3Ek6JTDoiZ2Mh4s0EWnfdKfegxXY7A2Q9
- CRIDADv5ywV+uKr6FP6xqlYtJdkvT3YHdhiQl7PMCzp/y2KdEYqy9JTIuPxRMLobsRHIu2y4o7x
- GTMjnQeKsxukJSk8OU9myHWuQTnORYpKQcR8uLDie74jveymBwEg=
-X-Received: by 2002:a17:907:3d51:b0:c55:a853:5d98 with SMTP id
- a640c23a62f3a-c55d10ad382mr96901166b.10.1796972798081; 
- Thu, 10 Dec 2026 23:06:38 -0800 (PST)
+ bh=pG03NlRETWCFqYT2EmynPtATte2M0QgqhWkJ2S0/6Gg=;
+ b=XILCRquNF175eZYjVow9X2Ji5/KljK8FDSOh0wIhNg65gXLNiqOOks4pcSK/qzFfnu
+ l+d+Abd4UHIE7Qsedn8iwPc7T3ZOn6Mg1kWT9jRQtSlHEIiVNVu5RbpR7pQwT8ZqGWU6
+ CBrdcekv77OmbwXcZlOpnMvff9vZ+cOzNkg+GEdAD+XjCpswvPZntIqu+JlB9AR75VVW
+ yorMIrAwtFO63pNAPYL1zUrj9UpIg7oLTMNiszRffrmonNBq94QYUdYQGWmfWocWE+Ih
+ avXr55GbBij4H+OvzG2y5XcbbX0h9X1SwoWbNWTELrTPkaih1kkSjTXj7Jz5o2ICEnsF
+ ioKg==
+X-Gm-Message-State: AB4q+uG8ypavcg993fYUGS3rEvdQCvY2aLYT2bf3oNS7L6j/XBNDL+qB
+ yQFCFoOzD64k0YBpzOCoQJwj4+ragoVV/6Np4bx5eFi4QaWHPWcCZtpF
+X-Gm-Gg: AZFdTZelLHLeOnX0t7F5S/bWWG069aMSexiaVF2h+EiY7aM5foHxysg6QuVfTNPdH2x
+ nfhpk8VR/lM4F7ksx3hC/gFP3XPuSkDs0U3dbj3FURF0KOfUc/QkjTXY6Oo9Z431cJqzSC+GQtQ
+ 5aG3Ba0dBiHzWvIa5UPuKznnQLrKk6TsXQUWQn8dzlab+sbTH6pwijJ3SEQ0GWRwtvkhkQux3Em
+ RmyTXwI2WZ8r6A5uQPO7/bOF7Ip1D8MIn68erdvVDcCPCsm1OB6zLD8eHPW4xgqPsS835eEYPCr
+ cXCIn/olYvd/nyTJnqB1+bkzq2Q6adLvno72z3Yl6vQ6GXCQOfyB8Lvulu2fcCyX+Fz2+ugNMwE
+ bxkk0xELi/8Lx9nOHlxRnxAOlYYqfqpwVJ5yi7zsGfaRqxktwVfUMYPzXkt7EC1624EmxpPQleu
+ mmOcMmDdXwEm9UYmP0UnTSadhpB07GZuq24IzAhUTu0MVHC40CXNfRt9qlj+qDjbSgem/uATKsX
+ 2zCpMdXQdO0RE/BFPioN8enzQB8JJ1+dTyazQe6f4o7jX3WpK5Jj7SYAVIHXqipQ2NgiTDxGYMj
+ IZ3ZyRssJQvyTjv7PkPXjECD2tZrHnct6OOrw14QSZ7BhsY47fpKF/Mne/cwe8505Xt8jRu2AMK
+ 8MfRDdZByeqQ5Fe5gMxWrH5aYeJ1U6g==
+X-Received: by 2002:aa7:cf94:0:b0:6ba:eaf2:159e with SMTP id
+ 4fb4d7f45d1cf-6c16b73d318mr691443a12.18.1796972800041; 
+ Thu, 10 Dec 2026 23:06:40 -0800 (PST)
 Received: from ehlo.thunderbird.net ([178.137.180.187])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c55d0985390sm49591266b.42.2026.12.10.23.06.36
+ 4fb4d7f45d1cf-6c16046aec5sm467098a12.18.2026.12.10.23.06.38
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 23:06:37 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:06:34 +0200
+ Thu, 10 Dec 2026 23:06:39 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:05:01 +0200
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mikko Perttunen <mperttunen@nvidia.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -82,7 +82,7 @@ In-Reply-To: <JNEgvVSgTkqca7_ZOv4RrQ@nvidia.com>
 References: <20261208124141.181932-1-clamor95@gmail.com>
  <20261208124141.181932-10-clamor95@gmail.com>
  <JNEgvVSgTkqca7_ZOv4RrQ@nvidia.com>
-Message-ID: <C2A82BB0-B25A-4F81-B195-F981582C53DF@gmail.com>
+Message-ID: <B1EC40F0-39C3-45EA-A957-B9DF134F58FC@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
@@ -99,11 +99,11 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -204,9 +204,9 @@ si, unsigned int pipe,
 >
 
 Oh, you are right=2E Tbh this place was a bit obscure to me, thank you for=
- clarification=2E However, if case this is the only place which should be a=
-djusted and it does not cause functional regresions, may I submit it as a f=
-ollowup?=20
+ clarification=2E However, in case this is the only place which should be a=
+djusted and it does not cause functional regressions, may I submit it as a =
+follow up?
 
 >> =20
 >>  	mul =3D state->mul;
