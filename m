@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D276606A325
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93581606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:37:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVf7bTu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fxr53blL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 81C1C10E4C7;
-	Fri, 11 Dec 2026 02:34:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 034CE10E429;
- Fri, 11 Dec 2026 02:34:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0513710EDF6;
+	Fri, 11 Dec 2026 02:37:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 41C5810EDB6;
+ Fri, 11 Dec 2026 02:37:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B20D342482;
- Fri, 11 Dec 2026 02:34:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787EC1F0092B;
- Fri, 11 Dec 2026 02:34:46 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4112B61172;
+ Fri, 11 Dec 2026 02:37:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D15E81F0092B;
+ Fri, 11 Dec 2026 02:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796956486;
- bh=/JVO3Emg1WsiUqFYFLdRl8DS3Mnc/cMzptYCKKguUOU=;
+ s=k20260515; t=1796956631;
+ bh=D+rECf6IJjcZpKCGr94K+4CdYYWpAq0hKGj/gaSEvgs=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=YUVf7bTukDuaXOYjFtIFWhTFpwtgy5mv/f3faHHiX0bfnrWnjZKCpieHcimC97O9E
- vVN/sPsRxN4hJcyBO4XKCusJyMYNsdWLpw71i5s+H0q5X2jlm/mAlTzoAkMZNKdxsi
- ZHh+y0v0r6OxOqzK6L2jhu5Dib0R+suy8H3FkKbKbgIt5RVOni1DfRIdEN3+l68Jzv
- qpESsYu33yuFhBvKq/4TYUQsuQDO25wA6ZsiQqqVEQT+Dcw8CxyfHtFhhIYSj9SxXL
- cX4EDtbCBU2Xp25ectmcJWomROBkGtBFXuN4biVSshsIVQq0USJTRTyJKfVW87b5qT
- WZ2dg12ZkCZwA==
-Message-ID: <sashiko-outbox-262383@kernel.org>
+ b=Fxr53blLuYTcfYGN7PtNCq10286m6ahoiX1zIsVWYC2Eqa3pD3zOvk1gTKQpadiEt
+ lNnoGtEZI0PHmA1CfNySfYrgUQ0+341JUyUvWZcOjiPf9hVDAFl32za8JEWvh9mYcG
+ bpuVq85rpiD6943iW8MNAdd8yQrfsNAjOM6gGa+E9MphVuftxrtR3OhsmnBHk6EWGj
+ p1LpkQakvIhQKTUg4X3V7aiK79upHW3y/ghDoH4LfDyAWSzHTI8lbmkbwalY1FxHYG
+ IX4Ziv+tsgaSWTncwEUbRSKWqOb3KwBrfoL6giQicT2bG9qHsQoyerzr0hdqDjSsVG
+ nA0RyrQCGK7wA==
+Message-ID: <sashiko-outbox-262387@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 23/30] drm/xe: Use IOVA-based DMA mapping for
- eligible tt BOs
+Subject: Re: [PATCH v7 27/30] drm/xe: Finalize defrag-IOVA copies with
+ post-copy job
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-24-matthew.brost@intel.com>
+In-Reply-To: <20261211015728.724000-28-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-24-matthew.brost@intel.com>
+ <20261211015728.724000-28-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:34:46 +0000
+Date: Fri, 11 Dec 2026 02:37:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,249 +62,262 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/xe: display-pinned scanout BOs retain IOVA mappings past
-  hot-unplug
-- [High] drm/xe: IOVA mappings can escape xe_bo_pci_dev_remove_all() on
-  unplug
-- [Medium] drm/xe: 32-bit size_t shift overflow in xe_tt_iova_reserve()
-  with CCS
-- [Medium] drm/xe: xe_tt_unmap_iova() bypasses IOMMU lazy flush queue on
-  unmap
-- [Medium] drm/xe: unbatched per-folio global atomic in
-  xe_tt_account_iova_add()
+- [High] drm/xe: IOVA UAF in xe_iova_defrag_job_run() vs
+  xe_bo_dma_unmap_pinned()
+- [High] drm/xe: xe_iova_defrag_job_run() commits uncopied pages on
+  canceled copy
+- [Medium] drm/xe: leak of xe_iova_defrag_job in xe_bo_defrag_fini()
+  teardown race
+- [Medium] drm/xe: iova_sched defrag jobs lack RPM ref and
+  suspend/FLR/shutdown drain
+- [Medium] drm/xe: unbatched per-folio atomics in
+  xe_tt_account_iova_pages()
 --
 
-commit df64fc7fa1e57753315ac35401154d99e7e4fcac
+commit 591708a240ba3f1312b44f868ba0687241cd4fc4
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
+drm/xe: Finalize defrag-IOVA copies with post-copy job
 
-This commit adds an IOVA-based DMA mapping backend for eligible ttm_tt
-buffer objects as an alternative to scatter-gather lists, and updates
-resource cursor users to walk either mapping type via xe_res_first_tt().
+This commit wires up end-to-end defragmentation for IOVA-mapped BOs by
+copying changed pages into a packed temporary mapping, transferring the
+old IOVA reservation to the new backing, and queuing a post-copy job to
+relink the changed pages at their natural offsets.
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index eb6eaadb02a8f..4c1279432c858 100644
+> index 3d70c32feadac..7deac9b3a6cb1 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
 
 [ ... ]
 
-> @@ -489,6 +526,52 @@ static void xe_tt_account_dma_pages(struct xe_device=
- *xe,
->  }
->  #endif
-> =20
-> +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> +static void xe_tt_account_iova_add(struct xe_device *xe,
-> +				   struct xe_ttm_tt *xe_tt, unsigned int order)
-> +{
-> +	unsigned long chunk =3D 1UL << order;
-> +
-> +	xe_tt->iova_dma_pages[order] +=3D chunk;
-> +	atomic_long_add(chunk, &xe->mem.dma_mapped_pages[order]);
-> +}
-
-[Severity: Medium]
-Should the global atomic_long_add() be batched after dma_iova_sync()
-instead of running on every folio in xe_tt_map_iova()?
-
-xe_tt_account_iova_add() already accumulates per-order totals in
-xe_tt->iova_dma_pages[order], and xe_tt_unaccount_iova() already batches
-the subtraction to at most NR_PAGE_ORDERS atomics.  For a fragmented
-256 MiB BO of order-0 pages, mapping currently performs 65,536 atomic
-RMWs on the shared xe->mem.dma_mapped_pages[0] cacheline (and then undoes
-them on failure), causing cross-CPU cacheline bouncing under concurrent
-BO mapping or defrag.  Flushing xe_tt->iova_dma_pages[] once after
-dma_iova_sync() succeeds bounds this to at most NR_PAGE_ORDERS atomics
-per BO and zero on error.
-
-[ ... ]
-
-> @@ -535,28 +618,197 @@ static void xe_tt_unmap_sg(struct xe_device *xe, s=
-truct ttm_tt *tt)
->  	}
->  }
-> =20
-> +static bool xe_tt_iova_reserve(struct xe_device *xe, struct ttm_tt *tt)
+> @@ -572,7 +574,6 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
+>   * @xe_tt->iova_dma_pages[]. Used to (re)derive accounting that exactly =
+matches
+>   * the pages a tt is actually mapped with.
+>   */
+> -__maybe_unused
+>  static void xe_tt_account_iova_pages(struct xe_device *xe,
+>  				     struct xe_ttm_tt *xe_tt)
 >  {
-> -	struct ttm_tt *tt =3D bo->ttm.ttm;
->  	struct xe_ttm_tt *xe_tt =3D container_of(tt, struct xe_ttm_tt, ttm);
-> =20
-> -	return xe_tt->sg;
-> +	if (xe_tt->use_iova)
-> +		return true;
-> +
-> +	if (!xe_tt->iova_eligible)
-> +		return false;
-> +
-> +	if (!dma_iova_try_alloc(xe->drm.dev, &xe_tt->iova, 0,
-> +				(size_t)tt->num_pages << PAGE_SHIFT))
-> +		return false;
-> +
-> +	xe_tt->use_iova =3D true;
-> +	return true;
-> +}
 
 [Severity: Medium]
-Can (size_t)tt->num_pages << PAGE_SHIFT overflow on 32-bit kernels when
-FlatCCS extra pages are present?
+Can xe_tt_account_iova_pages() batch its updates to
+xe->mem.dma_mapped_pages[] per order instead of calling
+xe_tt_account_iova_add() for every folio?
 
-xe_gem_create_ioctl() allows BO sizes up to SIZE_MAX, and
-xe_ttm_tt_create() adds FlatCCS extra_pages on top when calling
-ttm_tt_init(), which can push tt->num_pages to or past
-1UL << (32 - PAGE_SHIFT).  Truncating the shift to 32-bit size_t either
-passes size 0 to dma_iova_try_alloc() (triggering WARN_ON_ONCE(!size))
-or reserves an undersized IOVA range modulo 4 GiB, causing
-xe_tt_map_iova() to link pages past the reservation and wrap mapped.
+Now that xe_bo_defrag_iova_copy() calls xe_tt_iova_transfer() under the
+BO dma-resv lock, xe_tt_account_iova_pages() walks every folio in the
+BO, including borrowed order-0 pages, and issues a device-global
+atomic_long_add() on each one.
 
-Falling back to the sg path when tt->num_pages > (SIZE_MAX >> PAGE_SHIFT)
-would avoid the overflow.
+Because defrag upgrades large BOs in 32 MiB slices, defragging a
+fragmented 1 GiB BO with CONFIG_DEBUG_FS=3Dy executes millions of locked
+atomics on a shared cacheline next to xe->mem.shrinker and
+xe->mem.stolen_mgr while holding the BO lock.
+
+Accumulating counts into xe_tt->iova_dma_pages[order] in the loop and
+issuing at most NR_PAGE_ORDERS atomic_long_add() calls afterward, like
+xe_tt_unaccount_iova(), removes the per-folio atomic traffic.
 
 [ ... ]
 
-> +static void xe_tt_unmap_iova(struct xe_device *xe, struct ttm_tt *tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt =3D container_of(tt, struct xe_ttm_tt, ttm);
-> +
-> +	if (!xe_tt->use_iova)
-> +		return;
-> +
-> +	if (xe_tt->iova_linked) {
-> +		/*
-> +		 * Unmap with attrs 0 (matching the sg unmap path) so that the
-> +		 * CPU copy-back sync is performed for non-coherent or bounced
-> +		 * (SWIOTLB) mappings, even though the link was done with
-> +		 * DMA_ATTR_SKIP_CPU_SYNC.
-> +		 */
-> +		dma_iova_destroy(xe->drm.dev, &xe_tt->iova,
-> +				 dma_iova_size(&xe_tt->iova),
-> +				 DMA_BIDIRECTIONAL, 0);
-> +		xe_tt_unaccount_iova(xe, xe_tt);
-> +		xe_tt->iova_linked =3D false;
-> +	} else {
-> +		dma_iova_free(xe->drm.dev, &xe_tt->iova);
-> +	}
-> +
-> +	xe_tt->use_iova =3D false;
-> +}
-
-[Severity: Medium]
-Does switching to dma_iova_destroy() bypass the IOMMU lazy flush queue
-and regress unmap performance on x86?
-
-Under the default CONFIG_IOMMU_DEFAULT_DMA_LAZY=3Dy on x86, the previous
-dma_unmap_sgtable() -> __iommu_dma_unmap() path sets
-iotlb_gather.queued and defers IOTLB invalidations to the per-CPU flush
-queue.  In contrast, dma_iova_destroy() -> dma_iova_unlink() never sets
-iotlb_gather.queued and always calls iommu_iotlb_sync() synchronously.
-
-On Intel VT-d, every eligible TT BO unmap (destruction, eviction, shrinker
-purge, or defrag) will now take domain->cache_lock and busy-spin in
-qi_submit_sync() with IRQs disabled, degrading throughput and tail
-latency under BO churn.
-
-[ ... ]
-
-> @@ -771,6 +1023,11 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_b=
-uffer_object *ttm_bo,
->  		}
->  	}
-> =20
-> +	xe_tt->iova_eligible =3D ttm_bo->type !=3D ttm_bo_type_sg &&
-> +		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-> +			       XE_BO_FLAG_PINNED)) &&
-> +		use_dma_iommu(xe->drm.dev);
-> +
->  	return tt;
+> @@ -1151,6 +1145,130 @@ static int xe_tt_map_iova_copy(struct xe_device *=
+xe, struct ttm_tt *new_tt,
+>  	return ret;
 >  }
-
-[Severity: High]
-Can display-pinned scanout BOs on integrated GPUs retain IOVA mappings
-past PCI hot-unplug and crash in iommu_get_dma_domain()?
-
-User scanout BOs carry none of XE_BO_FLAG_GGTT, XE_BO_FLAG_GGTT_ALL, or
-XE_BO_FLAG_PINNED, so they are marked iova_eligible.  On !IS_DGFX(xe),
-__xe_pin_fb_vma() validates the BO into XE_PL_TT and pins it via
-xe_bo_pin_account() without adding it to xe->pinned.late.external.
-
-During hot-unplug, intel_atomic_commit_tail() defers plane unpinning from
-drm_atomic_helper_shutdown() onto display->wq.cleanup, which is not
-flushed until devm xe_display_fini() runs after xe_bo_pci_dev_remove_all():
-
-CPU0 (hot-unplug)                 display->wq.cleanup
-xe_device_remove()
-  xe_display_unregister()
-    drm_atomic_helper_shutdown()
-      queue_work(cleanup_work)
-  drm_dev_unplug()
-  xe_bo_pci_dev_remove_all()
-    evict_all() (skips pinned BO)
-    remove_pinned() (not on list)
-                                  intel_atomic_cleanup_work()
-                                    __xe_unpin_fb_vma()
-                                      xe_bo_unpin_account()
-  ...
-  iommu_deinit_device()
-    dev->iommu_group =3D NULL
-  (user closes DRM fd)
-  xe_ttm_tt_unpopulate()
-    xe_tt_unmap_iova()
-      dma_iova_destroy()
-        iommu_get_dma_domain()  <-- NULL pointer dereference
-
-Unlike the previous dma_unmap_sg_attrs() path, which checks
-use_dma_iommu() and skips the IOMMU once dev->iommu_group is cleared,
-dma_iova_destroy() -> dma_iova_unlink() unconditionally dereferences
-dev->iommu_group->default_domain.
+> =20
+> +/**
+> + * struct xe_iova_defrag_job - Post-copy finalize job for an IOVA defrag=
+ move.
 
 [ ... ]
 
-> @@ -2672,6 +2942,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
->  					  DMA_BIDIRECTIONAL);
->  			ttm_bo->sg =3D NULL;
->  			xe_tt->sg =3D NULL;
-> +		} else if (xe_tt->use_iova) {
-> +			xe_tt_unmap_iova(ttm_to_xe_device(ttm_bo->bdev), tt);
->  		} else if (xe_tt->sg) {
->  			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
->  				       &xe_tt->ttm);
+> +	/*
+> +	 * For each changed run, unlink the old pages (still linked from the
+> +	 * adopted reservation).
+> +	 */
+> +	for (r =3D 0; r < job->copy.nr_runs; r++) {
+> +		size_t off =3D (size_t)job->copy.runs[r].start << PAGE_SHIFT;
+> +		size_t len =3D (size_t)job->copy.runs[r].count << PAGE_SHIFT;
+> +
+> +		dma_iova_unlink(dev, &xe_tt->iova, off, len,
+> +				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+> +	}
 
 [Severity: High]
-Can an IOVA-mapped external BO escape both ttm_resource_manager_evict_all()
-and xe_bo_pci_dev_remove_pinned() during hot-unplug?
+Could xe_iova_defrag_job_run() hit an IOVA use-after-free if the BO is
+pinned as a dma-buf and unmapped during PCI device removal?
 
-xe_bo_pci_dev_remove_all() drains XE_PL_TT before walking
-xe->pinned.late.external.  If a DMA-BUF importer unpins an external BO in
-the window between those two steps, xe_bo_account_unpin() removes it from
-xe->pinned.late.external without unmapping its IOVA:
+After xe_bo_defrag_iova_copy() transfers the IOVA reservation to
+new_xe_tt and queues xe_iova_defrag_job, xe_bo_defrag_one() drops the
+BO lock.
 
-CPU0 (hot-unplug)                 CPU1 (DMA-BUF importer)
-xe_bo_pci_dev_remove_all()
-  ttm_resource_manager_evict_all(XE_PL_TT)
-    (skips pinned external BO)
-                                  xe_dma_buf_unpin()
-                                    xe_bo_unpin_external()
-                                      xe_bo_account_unpin()
-                                        list_del_init(&bo->pinned_link)
-                                      ttm_bo_unpin()
-  xe_bo_pci_dev_remove_pinned()
-    (misses BO, now off list)
-...
-iommu_deinit_device()
-  dev->iommu_group =3D NULL
-(user closes GEM/DMA-BUF fd)
-xe_ttm_tt_unpopulate()
-  xe_tt_unmap_iova()
-    dma_iova_destroy()
-      iommu_get_dma_domain()  <-- NULL pointer dereference
+While the copy is pending, xe_dma_buf_pin() can pin the external BO onto
+xe->pinned.late.external without waiting on DMA_RESV_USAGE_KERNEL fences
+(xe_bo_migrate() returns 0 immediately since it is already in XE_PL_TT).
 
-Separately, if an exported BO is already pinned by __xe_pin_fb_vma() when
-xe_dma_buf_pin() calls xe_bo_pin_external(), first_pin is false so the BO
-is never added to xe->pinned.late.external and deterministically escapes
-xe_bo_pci_dev_remove_all() with the same NULL pointer dereference on
-teardown.
+CPU0                              CPU1
+xe_device_remove()
+  xe_bo_pci_dev_remove_all()
+    xe_bo_pci_dev_remove_pinned()
+      xe_bo_dma_unmap_pinned()
+        xe_bo_lock(bo)
+        xe_tt_unmap_iova()
+          dma_iova_destroy()
+          use_iova =3D false
+        xe_bo_unlock(bo)
+                                  xe_iova_defrag_job_run()
+                                    dma_iova_unlink(&xe_tt->iova, ...)
+                                    dma_iova_link(&xe_tt->iova, ...)
+                                      <-- IOVA use-after-free
+
+xe_bo_pci_dev_remove_pinned() runs before xe_tile_migrate_wait() and
+devm teardown, and xe_bo_dma_unmap_pinned() destroys the IOVA without
+waiting for kernel fences.  xe_iova_defrag_job_run() then unlinks and
+relinks a freed IOVA reservation without locking or checking use_iova.
+
+If the IOVA range was reused, this corrupts IOMMU page tables and leaks
+the new mappings since xe_tt->use_iova is already false.  Waiting on
+DMA_RESV_USAGE_KERNEL fences in xe_bo_dma_unmap_pinned() (or draining
+migrate and iova_sched beforehand) would close this race.
+
+> +	/*
+> +	 * Relink the freshly copied new pages from the snapshot captured at job
+> +	 * creation. The destination tt's page array may have been mutated (or
+> +	 * torn down) by TTM since then, so it is never dereferenced here.
+> +	 * Borrowed pages are shared with the old tt and stay correctly linked
+> +	 * for free, so the snapshot only covers the changed runs.
+> +	 */
+> +	for (l =3D 0; l < job->copy.nr_links; l++) {
+> +		int ret =3D dma_iova_link(dev, &xe_tt->iova,
+> +					job->copy.links[l].phys,
+> +					job->copy.links[l].offset,
+> +					job->copy.links[l].len,
+> +					DMA_BIDIRECTIONAL,
+> +					DMA_ATTR_SKIP_CPU_SYNC);
+> +		/*
+> +		 * Point of no failure: the data is already copied and the
+> +		 * reservation ownership has been transferred. A relink failure
+> +		 * leaves a hole in the mapping; there is no safe recovery, so
+> +		 * just warn.
+> +		 */
+> +		drm_WARN_ON(&xe->drm, ret);
+> +	}
+
+[ ... ]
+
+> +	/*
+> +	 * All work is synchronous CPU-side IOMMU fixup, so there is no hardware
+> +	 * fence to wait on; returning NULL makes the scheduler signal the job's
+> +	 * finished fence immediately.
+> +	 */
+> +	return NULL;
+> +}
+
+[Severity: High]
+What happens here if copy_fence completes with an error, such as during
+a recoverable PCIe FLR?
+
+During xe_pci_reset_prepare(), xe_bo_defrag_suspend() does not drain
+in-flight copies on migrate->q, and xe_guc_submit_pause_abort() kills
+migrate->q so copy_fence signals with -ETIME or -ECANCELED without
+permanently wedging the device.
+
+Because drm_sched still runs dependent jobs after an errored dependency
+fence, xe_iova_defrag_job_run() unlinks the valid old pages, relinks the
+uncopied replacement pages into xe_tt->iova, and returns NULL so the
+BO's kernel fence signals with status 0.
+
+Once xe_pci_reset_done() unwedges the device, userspace accesses the
+uncopied 2 MiB pages allocated without __GFP_ZERO by
+ttm_pool_prealloc_fill().  This silently corrupts BO data and can expose
+stale kernel or other-process physical memory when init_on_alloc=3D0.
+
+> +static void xe_iova_defrag_job_free(struct xe_dep_job *dep_job)
+> +{
+> +	struct xe_iova_defrag_job *job =3D
+> +		container_of(dep_job, typeof(*job), dep);
+> +
+> +	xe_tt_iova_copy_fini(&job->copy);
+> +	drm_sched_job_cleanup(&job->dep.drm);
+> +	kfree(job);
+> +}
+
+[Severity: Medium]
+Can xe_bo_defrag_fini() tear down xe->mem.defrag.iova_sched before
+xe_iova_defrag_job_free() runs, leaking the job and its copy arrays?
+
+When xe_iova_defrag_job_run() returns NULL, drm_sched_job_done() signals
+s_fence->finished before queuing sched->work_free_job onto the ordered
+submit_wq.  In xe_bo_defrag_fini(), flush_workqueue(xe->ttm.wq) only
+waits for ghost BOs gated by s_fence->finished.
+
+CPU0                              CPU1
+                                  drm_sched_run_job_work()
+                                    xe_iova_defrag_job_run() -> NULL
+                                    complete_all(&entity->entity_idle)
+                                    drm_sched_job_done()
+                                      drm_sched_fence_finished()
+                                      drm_sched_run_free_queue()
+xe_bo_defrag_fini()
+  flush_workqueue(xe->ttm.wq)
+  xe_dep_scheduler_fini()
+    drm_sched_entity_fini()
+    drm_sched_fini()
+      drm_sched_wqueue_stop()
+        cancel_work_sync(
+          &sched->work_free_job)  <-- cancels job free
+
+Because xe_dep_scheduler does not implement .cancel_job, drm_sched_fini()
+cannot clean up remaining jobs on pending_list.  It warns that jobs are
+still pending and leaks struct xe_iova_defrag_job, job->copy.runs,
+job->copy.links, and the s_fence reference.
+
+Flushing sched->submit_wq (or implementing .cancel_job) before
+drm_sched_fini() would ensure completed jobs are freed.
+
+[ ... ]
+
+> @@ -2785,7 +3097,12 @@ static int xe_bo_defrag(struct ttm_buffer_object *=
+ttm_bo,
+>  	else
+>  		xe_pm_runtime_get_noresume(xe);
+> =20
+> -	fence =3D xe_migrate_copy_defrag(migrate, bo, res, res, old_tt, need_cc=
+s);
+> +	if (defrag_iova)
+> +		fence =3D xe_bo_defrag_iova_copy(xe, migrate, bo, res, res, old_tt,
+> +					       need_ccs);
+> +	else
+> +		fence =3D xe_migrate_copy_defrag(migrate, bo, res, res, old_tt,
+> +					       need_ccs);
+>  	xe_pm_runtime_put(xe);
+>  	if (IS_ERR(fence))
+>  		return PTR_ERR(fence);
+
+[Severity: Medium]
+Does xe_iova_defrag_job need a runtime PM reference and a drain in
+xe_bo_defrag_suspend() so it cannot run while the device is suspended,
+resetting, or shutting down?
+
+xe_bo_defrag() drops its runtime PM reference immediately, and once
+copy_fence finishes the GPU job drops its reference too while
+xe_iova_defrag_job is still queued on iova_sched.  Runtime suspend can
+then put the GPU into D3hot or D3cold before the finalize job runs.
+
+Similarly, xe_bo_defrag_suspend() only cancels xe->mem.defrag.worker and
+does not drain iova_sched, which uses a non-freezable WQ_MEM_RECLAIM
+workqueue.  On s2idle, hibernation, shutdown, or FLR, the finalize job
+can execute dma_iova_destroy() and dma_iova_unlink() after the GPU is
+powered off or resetting.
+
+With PCIe ATS enabled, those IOMMU unmaps issue Device-TLB invalidations
+to an unresponsive endpoint, causing Invalidation Time-out Errors and
+CPU stalls under qi->q_lock.  Taking a runtime PM reference across the
+job lifetime and draining iova_sched in xe_bo_defrag_suspend() would
+keep IOMMU updates bounded to active device states.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D23
+00-1-matthew.brost@intel.com?part=3D27
