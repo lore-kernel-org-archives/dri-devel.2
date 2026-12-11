@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26535606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3462606A33C
 	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YOV+gkPh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KTsJO6EJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D9918112949;
-	Fri, 11 Dec 2026 06:51:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 220091129B7;
+	Fri, 11 Dec 2026 06:51:32 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 11B1110E0A5;
- Fri, 11 Dec 2026 06:51:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24DF51126DF;
+ Fri, 11 Dec 2026 06:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796971883; x=1828507883;
+ t=1796971884; x=1828507884;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=2GEzLJD+6mCltivW3VHnUYXWzApBFaEMQS13wLk5HxA=;
- b=YOV+gkPh4rMN2aescoHYcGS0oYS68qKMdz8Wrz8BjC+X1+WEIn04Yicp
- ExT/r417MH52aKXX9WC8ct1RWhvVSL2NSNnuTZU+f/0Grn25BB7xYvaeo
- vQYSRKiRkPmsqHd+yhdQ4381MeiwFdtBm+wxSxTp+6k+munHS8kE6NbCa
- oZtZnBJVvS8jeC93Bh1fX+pkN4hrsnPjgnD1Hy9WiDSvl6A9KcbI8si2/
- FGjoD4LJQr1Hb7YNNrgQTW/B8idm+NU2/F6+ya/xc3RPj2gk+YIQv4Yup
- smxQzBUOzEuX9DnTTJHKg3yYutGRmKvWU2kuhmaUCcgDrP+atXtKpmEIY w==;
-X-CSE-ConnectionGUID: EeQcqElKQZuSeFCxhN1zJA==
-X-CSE-MsgGUID: Mr8W0eBcQW681DHgeR81qA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912878"
+ bh=4EytsjsRlF6yZExva+bf+w/CXSm6hAtWLCOOjgLcosY=;
+ b=KTsJO6EJkgViHuCPEr6QzaquZxVd5crS78kaGjWC/zIp0DXu14mBGyh4
+ 6k9gfSrEMtpDgVWjIXkjUZdP0y9GGCa9MwTvKICLRishl98XXWPgvmhTO
+ REpp2a8Nfj0syjF8EAwREE/oyU8dmqDCk96u5brTXiz5bMK29G1dLaHAl
+ Phm/n76YP7VF/qSvj++w/QaNuOmA94QUxrqpr7aI9wP0dHaN+st0AO7D9
+ APkR9S4ffqCf3Sd/vv3JQUmsKMcfmQRmSyCJwKxzw8lXnsHzkvfY0tFeC
+ pmZmivoCCvfBOSDVPeaqzDYCBib9Xbs+4q0Nhr3oqlp41qjsGjm/A8Xrq A==;
+X-CSE-ConnectionGUID: 3cl+tQJrTgi3wlRfh3plXA==
+X-CSE-MsgGUID: tjJERimLT4qY3FW2gDw5Qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912884"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912878"
+   d="scan'208";a="5912884"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:54 -0800
-X-CSE-ConnectionGUID: v+XWI4MrSi6oDdOAeV969g==
-X-CSE-MsgGUID: jD7NbMV8QayaOE8nqhDyHw==
+X-CSE-ConnectionGUID: HQ7HmpEtQvO87IrKqAK1iw==
+X-CSE-MsgGUID: gTKflRP7QveMGwiW6MfpDg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347270"
+   d="scan'208";a="16347276"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:53 -0800
@@ -51,11 +51,11 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v8 22/29] drm/xe: Use IOVA-based DMA mapping for eligible tt
- BOs
-Date: Thu, 10 Dec 2026 22:50:35 -0800
-Message-Id: <20261211065042.961733-23-matthew.brost@intel.com>
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v8 24/29] drm/xe: Add packed copy-step IOVA mapping for defrag
+Date: Thu, 10 Dec 2026 22:50:37 -0800
+Message-Id: <20261211065042.961733-25-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
@@ -82,48 +82,24 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for mapping a ttm_tt's pages using the IOVA-based DMA API
-(dma_iova_try_alloc()/link()/sync()/unlink()/free()) as an alternative
-to the scatter-gather list. An IOVA mapping is a single contiguous DMA
-range, which is cheaper to walk and program than an sg list.
+Add machinery to map only changed pages during defrag when the
+destination TT is IOVA-mapped. Only the non-borrowed (freshly
+allocated) pages need copying; borrowed pages are aliases from
+the old TT.
 
-Whether the IOVA API can be used depends on the IOMMU mode, so
-eligibility is decided once per tt at xe_ttm_tt_create() time and
-recorded in struct xe_ttm_tt::iova_eligible. To keep the scope limited,
-only device BOs that are neither GGTT-mapped nor pinned
-(XE_BO_FLAG_PINNED) are eligible: dma-buf imports manage their own
-mapping, GGTT BOs are mostly pinned kernel BOs, and pinned BOs are not
-evicted by xe_bo_pci_dev_remove_all(), so their IOVA state could
-outlive the device's IOMMU group on hot-unplug.
+Add xe_tt_iova_copy_init() to diff new vs old TT folios and
+record changed-page runs. Add xe_tt_map_iova_copy() to link
+those changed pages packed contiguously at the front of the
+new TT's IOVA reservation, synced and ready for GPU blits.
 
-The IOVA reservation is taken when the tt is DMA mapped and released
-when it is unmapped, so it never outlives the device. xe_tt_map() calls
-xe_tt_iova_reserve(), which allocates the range with
-dma_iova_try_alloc() and sets xe_ttm_tt::use_iova, then
-xe_tt_map_iova() links the tt pages (one folio at a time) and syncs the
-IOTLB. xe_tt_unmap_iova() destroys both the mapping and the reservation.
-If dma_iova_try_alloc() fails, the tt transparently falls back to the sg
-list, which remains the default. xe_tt_map()/xe_tt_unmap() dispatch
-between the IOVA and sg backends, and xe_bo_dma_unmap_pinned() learns
-about the IOVA case.
+No users yet; wired up in later patches.
 
-Consumers that walked the sg list via xe_res_first_sg(xe_bo_sg()),
-including xe_ggtt_map_bo(), now go through the new xe_res_first_tt()
-helper, which initializes either an IOVA cursor (xe_res_first_iova()) or
-an sg cursor depending on the tt's mapping mode.
-
-v4:
- - Shuffle around dma_iova_try_iova/link/sync/unlink/free to be unplug
-   safe (Auld)
-v5:
- - Reword commit message (Sashiko)
- - Rebase on 3 unrelated fixes flagged by Sashiko
 v7:
- - Remove huge AI comment IOVA being eligible
+ - Take the old tt from ctx->defrag_old_tt (Natalie)
 v8:
- - Adjust for per-CPU dma_mapped_pages counters (Sashiko)
- - Fall back to sg if the IOVA length overflows a size_t (Sashiko)
- - Don't tear down an IOVA mapping that survived device removal
+ - Only reserve IOVA for the changed pages of the copy-step mapping
+   (Sashiko)
+ - Link the copy-step mapping from the per-folio link snapshots
    (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
@@ -140,604 +116,402 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/tests/xe_migrate.c |   6 +-
- drivers/gpu/drm/xe/xe_bo.c            | 327 ++++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_bo.h            |  18 +-
- drivers/gpu/drm/xe/xe_ggtt.c          |   2 +-
- drivers/gpu/drm/xe/xe_migrate.c       |  14 +-
- drivers/gpu/drm/xe/xe_pt.c            |   2 +-
- 6 files changed, 326 insertions(+), 43 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c | 366 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 366 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_migrate.c b/drivers/gpu/drm/xe/tests/xe_migrate.c
-index 7feb704b0984..098d48838027 100644
---- a/drivers/gpu/drm/xe/tests/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/tests/xe_migrate.c
-@@ -255,7 +255,7 @@ static void xe_migrate_sanity_test(struct xe_migrate *m, struct kunit *test,
- 	if (xe_bo_is_vram(pt))
- 		xe_res_first(pt->ttm.resource, 0, xe_bo_size(pt), &src_it);
- 	else
--		xe_res_first_sg(xe_bo_sg(pt), 0, xe_bo_size(pt), &src_it);
-+		xe_res_first_tt(pt->ttm.ttm, 0, xe_bo_size(pt), &src_it);
- 
- 	emit_pte(m, bb, NUM_KERNEL_PDE - 1, xe_bo_is_vram(pt), false,
- 		 &src_it, XE_PAGE_SIZE, pt->ttm.resource);
-@@ -387,12 +387,12 @@ static struct dma_fence *blt_copy(struct xe_tile *tile,
- 	bool dst_is_vram = mem_type_is_vram(dst->mem_type);
- 
- 	if (!src_is_vram)
--		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-+		xe_res_first_tt(src_bo->ttm.ttm, 0, size, &src_it);
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 
- 	if (!dst_is_vram)
--		xe_res_first_sg(xe_bo_sg(dst_bo), 0, size, &dst_it);
-+		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
- 	else
- 		xe_res_first(dst, 0, size, &dst_it);
- 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 29d24727e57b..08a3d242c919 100644
+index d3658f5ac4e7..0ed7bc97b25c 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -6,8 +6,11 @@
- #include "xe_bo.h"
- 
- #include <linux/dma-buf.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/iommu-dma.h>
- #include <linux/nodemask.h>
- #include <linux/nospec.h>
-+#include <linux/overflow.h>
- #include <linux/percpu.h>
- 
- #include <drm/drm_drv.h>
-@@ -18,6 +21,7 @@
- #include <drm/ttm/ttm_backup.h>
- #include <drm/ttm/ttm_device.h>
- #include <drm/ttm/ttm_placement.h>
-+#include <drm/ttm/ttm_pool.h>
- #include <drm/ttm/ttm_tt.h>
- #include <uapi/drm/xe_drm.h>
- 
-@@ -442,6 +446,40 @@ struct xe_ttm_tt {
- 	struct ttm_tt ttm;
- 	struct sg_table sgt;
- 	struct sg_table *sg;
-+	/**
-+	 * @iova: IOVA state describing the single contiguous IOVA mapping of
-+	 * the tt pages. Only valid when @use_iova is true.
-+	 */
-+	struct dma_iova_state iova;
-+	/**
-+	 * @iova_eligible: Whether this tt may use the IOVA-based DMA API
-+	 * instead of a scatter-gather list. A policy decision taken once at tt
-+	 * creation time and stable for the lifetime of the tt.
-+	 */
-+	bool iova_eligible;
-+	/**
-+	 * @use_iova: Whether this tt currently holds an IOVA reservation and
-+	 * is therefore DMA mapped using the IOVA-based DMA API instead of a
-+	 * scatter-gather list. The reservation is taken when the tt is DMA
-+	 * mapped and released when it is unmapped, so that it never outlives
-+	 * the device's IOMMU domain (see xe_bo_pci_dev_remove_all()).
-+	 */
-+	bool use_iova;
-+	/**
-+	 * @iova_linked: Whether the tt pages are currently linked into the
-+	 * IOVA mapping. Only meaningful when @use_iova is true.
-+	 */
-+	bool iova_linked;
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+	/**
-+	 * @iova_dma_pages: Per-order count of DMA-mapped pages this tt
-+	 * accounted into xe->mem.dma_mapped_pages[] for its IOVA mapping,
-+	 * recorded at link time so the unlink can apply an exactly matching
-+	 * decrement without re-walking tt->pages (which TTM may mutate, e.g.
-+	 * during defrag). Counter ownership stays isolated in xe_bo.c.
-+	 */
-+	unsigned long iova_dma_pages[NR_PAGE_ORDERS];
-+#endif
- 	/** @purgeable: Whether the content of the pages of @ttm is purgeable. */
- 	bool purgeable;
- };
-@@ -490,6 +528,52 @@ static void xe_tt_account_dma_pages(struct xe_device *xe,
- }
- #endif
- 
-+/*
-+ * xe_tt_account_iova_add - account one freshly linked IOVA folio
-+ * @xe: the xe device
-+ * @xe_tt: the xe_ttm_tt being mapped
-+ * @order: page order of the linked folio
-+ *
-+ * Add the folio's 2^order pages to xe->mem.dma_mapped_pages[order] and record
-+ * the same amount in @xe_tt so xe_tt_unaccount_iova() can later subtract an
-+ * exactly matching count without re-walking tt->pages.
-+ */
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+static void xe_tt_account_iova_add(struct xe_device *xe,
-+				   struct xe_ttm_tt *xe_tt, unsigned int order)
-+{
-+	unsigned long chunk = 1UL << order;
-+
-+	xe_tt->iova_dma_pages[order] += chunk;
-+	this_cpu_add(xe->mem.dma_mapped_pages[order], chunk);
-+}
-+
-+static void xe_tt_unaccount_iova(struct xe_device *xe,
-+				 struct xe_ttm_tt *xe_tt)
-+{
-+	unsigned int order;
-+
-+	for (order = 0; order < NR_PAGE_ORDERS; order++) {
-+		unsigned long pages = xe_tt->iova_dma_pages[order];
-+
-+		if (pages) {
-+			this_cpu_sub(xe->mem.dma_mapped_pages[order], pages);
-+			xe_tt->iova_dma_pages[order] = 0;
-+		}
-+	}
-+}
-+#else
-+static void xe_tt_account_iova_add(struct xe_device *xe,
-+				   struct xe_ttm_tt *xe_tt, unsigned int order)
-+{
-+}
-+
-+static void xe_tt_unaccount_iova(struct xe_device *xe,
-+				 struct xe_ttm_tt *xe_tt)
-+{
-+}
-+#endif
-+
- static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
- {
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-@@ -536,28 +620,217 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
+@@ -563,6 +563,31 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
+ 		}
  	}
  }
- 
--struct sg_table *xe_bo_sg(struct xe_bo *bo)
++
 +/*
-+ * xe_tt_iova_reserve - Reserve the IOVA range backing a tt's DMA mapping.
++ * xe_tt_account_iova_pages - account a tt's pages from a full folio walk
++ * @xe: the xe device
++ * @xe_tt: the xe_ttm_tt to account (its @iova_dma_pages must start zeroed)
 + *
-+ * The reservation is taken when the tt is DMA mapped rather than when it is
-+ * created, so that it is always released by xe_tt_unmap_iova() while the
-+ * device's IOMMU domain is still alive. A tt whose reservation outlived
-+ * pci device removal would hit a NULL iommu group in dma_iova_free().
-+ *
-+ * Return: true if @xe_tt holds a reservation on return, false if the caller
-+ * should fall back to the scatter-gather path.
++ * Walk @xe_tt's pages one folio at a time (the same head-page order walk used
++ * by xe_tt_map_iova()) and account each into xe->mem.dma_mapped_pages[] and
++ * @xe_tt->iova_dma_pages[]. Used to (re)derive accounting that exactly matches
++ * the pages a tt is actually mapped with.
 + */
-+static bool xe_tt_iova_reserve(struct xe_device *xe, struct ttm_tt *tt)
++__maybe_unused
++static void xe_tt_account_iova_pages(struct xe_device *xe,
++				     struct xe_ttm_tt *xe_tt)
 +{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+	size_t size;
++	struct ttm_tt *tt = &xe_tt->ttm;
++	unsigned long i = 0;
 +
-+	if (xe_tt->use_iova)
-+		return true;
++	while (i < tt->num_pages) {
++		unsigned int order = ttm_pool_page_order_nodma(tt->pages[i]);
 +
-+	if (!xe_tt->iova_eligible)
-+		return false;
++		xe_tt_account_iova_add(xe, xe_tt, order);
++		i += 1UL << order;
++	}
++}
+ #else
+ static void xe_tt_account_iova_add(struct xe_device *xe,
+ 				   struct xe_ttm_tt *xe_tt, unsigned int order)
+@@ -573,6 +598,12 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
+ 				 struct xe_ttm_tt *xe_tt)
+ {
+ }
 +
-+	/* The length is a size_t: fall back to sg if a large tt overflows it. */
-+	if (check_shl_overflow((size_t)tt->num_pages, PAGE_SHIFT, &size))
-+		return false;
++__maybe_unused
++static void xe_tt_account_iova_pages(struct xe_device *xe,
++				     struct xe_ttm_tt *xe_tt)
++{
++}
+ #endif
+ 
+ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
+@@ -834,6 +865,341 @@ bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
+ 	return drm_prime_get_contiguous_size(xe_tt->sg) >= len;
+ }
+ 
++/**
++ * struct xe_tt_iova_run - A contiguous run of changed pages in a defrag move
++ * @start: First page offset (natural ttm_tt index) of the run.
++ * @count: Number of pages in the run.
++ *
++ * Runs are folio aligned: defrag borrows whole beneficial-order chunks, so a
++ * folio is either entirely borrowed (unchanged) or entirely freshly allocated
++ * (changed), never split across the boundary.
++ */
++struct xe_tt_iova_run {
++	pgoff_t start;
++	pgoff_t count;
++};
 +
-+	if (!dma_iova_try_alloc(xe->drm.dev, &xe_tt->iova, 0, size))
-+		return false;
++/**
++ * struct xe_tt_iova_link - A snapshot folio link descriptor for defrag relink
++ * @phys: Physical address of the folio's head page.
++ * @offset: Natural byte offset into the reservation to link the folio at.
++ * @len: Byte length of the folio (PAGE_SIZE << order).
++ *
++ * Captured at copy-init time while the destination tt's page array is valid and
++ * stable under the BO lock. The post-copy finalize job runs asynchronously,
++ * after TTM may have mutated (or torn down) the destination tt page array, so
++ * it relinks purely from these snapshots and never dereferences that array.
++ */
++struct xe_tt_iova_link {
++	phys_addr_t phys;
++	size_t offset;
++	size_t len;
++};
 +
-+	xe_tt->use_iova = true;
-+	return true;
++/**
++ * struct xe_tt_iova_copy - Changed-page subset of an IOVA defrag move
++ * @runs: Array of changed-page runs, in ascending natural tt offset.
++ * @nr_runs: Number of entries in @runs.
++ * @links: Per-folio link snapshots covering the changed runs, in ascending
++ *         natural offset. Drives the asynchronous finalize relink so it never
++ *         touches the destination tt's (possibly mutated) page array.
++ * @nr_links: Number of entries in @links.
++ * @nr_changed: Total number of changed pages (sum of the run counts). This is
++ *              also the size, in pages, of the packed copy-step IOVA mapping
++ *              produced by xe_tt_map_iova_copy().
++ */
++struct xe_tt_iova_copy {
++	struct xe_tt_iova_run *runs;
++	unsigned int nr_runs;
++	struct xe_tt_iova_link *links;
++	unsigned int nr_links;
++	pgoff_t nr_changed;
++};
++
++/*
++ * xe_tt_iova_walk_changed - Walk a defrag move's changed-page runs.
++ *
++ * Iterate @new_tt one folio at a time (folio order read from TTM via
++ * ttm_pool_page_order_nodma()) and compare each folio's head page against
++ * @old_tt at the same natural offset. Pages the new backing borrowed from the
++ * old tt alias the same struct page and are unchanged; freshly allocated pages
++ * differ. Coalesce contiguous changed folios into runs and, for each run,
++ * invoke @fn. Returns the total number of changed pages.
++ */
++__maybe_unused
++static pgoff_t xe_tt_iova_walk_changed(struct ttm_tt *new_tt,
++				       struct ttm_tt *old_tt,
++				       void (*fn)(pgoff_t start, pgoff_t count,
++						  void *arg),
++				       void *arg)
++{
++	pgoff_t i = 0, n = new_tt->num_pages;
++	pgoff_t run_start = 0, nr_changed = 0;
++	bool in_run = false;
++
++	while (i < n) {
++		unsigned int order = ttm_pool_page_order_nodma(new_tt->pages[i]);
++		pgoff_t nr = 1UL << order;
++		bool changed = new_tt->pages[i] != old_tt->pages[i];
++
++		if (changed) {
++			if (!in_run) {
++				run_start = i;
++				in_run = true;
++			}
++			nr_changed += nr;
++		} else if (in_run) {
++			if (fn)
++				fn(run_start, i - run_start, arg);
++			in_run = false;
++		}
++
++		i += nr;
++	}
++
++	if (in_run && fn)
++		fn(run_start, n - run_start, arg);
++
++	return nr_changed;
 +}
 +
-+/*
-+ * xe_tt_map_iova - DMA map a tt using the IOVA-based DMA API.
-+ *
-+ * Link all of the tt's pages into the IOVA range reserved by
-+ * xe_tt_iova_reserve(), one folio at a time, and sync the IOTLB once at the
-+ * end.
-+ */
-+static int xe_tt_map_iova(struct xe_device *xe, struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+	struct device *dev = xe->drm.dev;
-+	unsigned long num_pages = tt->num_pages;
-+	unsigned long i = 0;
-+	size_t mapped = 0;
-+	int ret;
++struct xe_tt_iova_run_collect {
++	struct ttm_tt *new_tt;
++	struct xe_tt_iova_run *runs;
++	unsigned int nr_runs;
++	unsigned int runs_cap;
++	struct xe_tt_iova_link *links;
++	unsigned int nr_links;
++	unsigned int links_cap;
++	int err;
++};
 +
-+	if (xe_tt->iova_linked)
++/* Geometrically grow @arr (element size @elem) to hold at least @need slots. */
++__maybe_unused
++static int xe_tt_iova_grow(void **arr, unsigned int *cap, unsigned int need,
++			   size_t elem)
++{
++	unsigned int new_cap;
++	void *p;
++
++	if (need <= *cap)
 +		return 0;
 +
-+	while (i < num_pages) {
-+		struct page *page = tt->pages[i];
-+		unsigned int order = ttm_pool_page_order_nodma(page);
-+		size_t len = PAGE_SIZE << order;
++	new_cap = *cap ? *cap * 2 : 64;
++	if (new_cap < need)
++		new_cap = need;
 +
-+		ret = dma_iova_link(dev, &xe_tt->iova, page_to_phys(page),
++	p = krealloc_array(*arr, new_cap, elem, GFP_KERNEL);
++	if (!p)
++		return -ENOMEM;
++
++	*arr = p;
++	*cap = new_cap;
++	return 0;
++}
++
++__maybe_unused
++static void xe_tt_iova_store_run(pgoff_t start, pgoff_t count, void *arg)
++{
++	struct xe_tt_iova_run_collect *c = arg;
++	pgoff_t i = start, end = start + count;
++
++	if (c->err)
++		return;
++
++	if (xe_tt_iova_grow((void **)&c->runs, &c->runs_cap, c->nr_runs + 1,
++			    sizeof(*c->runs))) {
++		c->err = -ENOMEM;
++		return;
++	}
++	c->runs[c->nr_runs].start = start;
++	c->runs[c->nr_runs].count = count;
++	c->nr_runs++;
++
++	while (i < end) {
++		struct page *page = c->new_tt->pages[i];
++		unsigned int order = ttm_pool_page_order_nodma(page);
++
++		if (xe_tt_iova_grow((void **)&c->links, &c->links_cap,
++				    c->nr_links + 1, sizeof(*c->links))) {
++			c->err = -ENOMEM;
++			return;
++		}
++		c->links[c->nr_links].phys = page_to_phys(page);
++		c->links[c->nr_links].offset = (size_t)i << PAGE_SHIFT;
++		c->links[c->nr_links].len = PAGE_SIZE << order;
++		c->nr_links++;
++
++		i += 1UL << order;
++	}
++}
++
++/**
++ * xe_tt_iova_copy_init() - Compute the changed-page subset of a defrag move
++ * @new_tt: The freshly (re)allocated destination tt.
++ * @old_tt: The stashed source tt (ctx->defrag_old_tt).
++ * @copy: Output description of the changed pages.
++ *
++ * Diff @new_tt against @old_tt and record the runs of changed (non-borrowed)
++ * pages into @copy, along with a per-folio snapshot of their physical
++ * addresses, natural offsets and lengths. The result drives both the packed
++ * copy-step IOVA mapping (xe_tt_map_iova_copy()) and the post-copy finalize
++ * that relinks the new backing into the IOVA reservation. The finalize runs
++ * asynchronously, after TTM may have mutated @new_tt->pages, so it consumes the
++ * snapshot rather than re-reading the page array. @new_tt and @old_tt must
++ * describe the same BO (equal num_pages) and both be populated.
++ *
++ * The caller owns @copy and must release it with xe_tt_iova_copy_fini().
++ *
++ * Return: 0 on success, -ENOMEM on allocation failure.
++ */
++__maybe_unused
++static int xe_tt_iova_copy_init(struct ttm_tt *new_tt, struct ttm_tt *old_tt,
++				struct xe_tt_iova_copy *copy)
++{
++	struct xe_tt_iova_run_collect c = { .new_tt = new_tt };
++
++	memset(copy, 0, sizeof(*copy));
++
++	/*
++	 * Single pass: collect the changed runs and per-folio link snapshots
++	 * directly, growing the arrays on demand. Changed runs are few (the
++	 * borrowed majority is skipped), so the geometric reallocs are rare and
++	 * this avoids a second full O(num_pages) walk just to size the arrays.
++	 */
++	copy->nr_changed = xe_tt_iova_walk_changed(new_tt, old_tt,
++						   xe_tt_iova_store_run, &c);
++	if (c.err) {
++		kfree(c.runs);
++		kfree(c.links);
++		return c.err;
++	}
++	if (!c.nr_runs)
++		return 0;
++
++	copy->runs = c.runs;
++	copy->nr_runs = c.nr_runs;
++	copy->links = c.links;
++	copy->nr_links = c.nr_links;
++
++	return 0;
++}
++
++/**
++ * xe_tt_iova_copy_fini() - Release a struct xe_tt_iova_copy
++ * @copy: The copy description to release.
++ */
++__maybe_unused
++static void xe_tt_iova_copy_fini(struct xe_tt_iova_copy *copy)
++{
++	kfree(copy->runs);
++	kfree(copy->links);
++	copy->runs = NULL;
++	copy->links = NULL;
++	copy->nr_runs = 0;
++	copy->nr_links = 0;
++	copy->nr_changed = 0;
++}
++
++/**
++ * xe_tt_map_iova_copy() - DMA map the changed-page subset for a defrag copy
++ * @xe: The xe device.
++ * @new_tt: The destination tt (must be IOVA eligible and not yet reserved).
++ * @copy: The changed-page description from xe_tt_iova_copy_init().
++ *
++ * Reserve an IOVA range just large enough for the changed pages of @new_tt and
++ * link them into it, packed contiguously ([0, @copy->nr_changed) pages). This
++ * provides a compact, contiguous destination for the GPU defrag copy without
++ * mapping, or reserving IOVA for, the (majority) borrowed pages, and lets the
++ * whole temporary mapping later be torn down with a single dma_iova_destroy().
++ *
++ * This does not establish the tt's final mapping (@iova_linked stays false);
++ * the post-copy finalize is responsible for that.
++ *
++ * Return: 0 on success, negative error code on failure (any partial linkage is
++ * unwound).
++ */
++__maybe_unused
++static int xe_tt_map_iova_copy(struct xe_device *xe, struct ttm_tt *new_tt,
++			       const struct xe_tt_iova_copy *copy)
++{
++	struct xe_ttm_tt *xe_tt = container_of(new_tt, struct xe_ttm_tt, ttm);
++	struct device *dev = xe->drm.dev;
++	size_t size = (size_t)copy->nr_changed << PAGE_SHIFT;
++	size_t mapped = 0;
++	unsigned int l;
++	int ret;
++
++	xe_assert(xe, xe_tt->iova_eligible);
++	xe_assert(xe, !xe_tt->use_iova);
++	xe_assert(xe, !xe_tt->iova_linked);
++
++	if (!dma_iova_try_alloc(dev, &xe_tt->iova, 0, size))
++		return -ENOMEM;
++
++	xe_tt->use_iova = true;
++
++	for (l = 0; l < copy->nr_links; l++) {
++		size_t len = copy->links[l].len;
++
++		ret = dma_iova_link(dev, &xe_tt->iova, copy->links[l].phys,
 +				    mapped, len, DMA_BIDIRECTIONAL,
 +				    DMA_ATTR_SKIP_CPU_SYNC);
 +		if (ret)
 +			goto err_unlink;
 +
-+		xe_tt_account_iova_add(xe, xe_tt, order);
 +		mapped += len;
-+		i += 1UL << order;
 +	}
++
++	xe_assert(xe, mapped == size);
 +
 +	ret = dma_iova_sync(dev, &xe_tt->iova, 0, mapped);
 +	if (ret)
 +		goto err_unlink;
 +
-+	xe_tt->iova_linked = true;
 +	return 0;
 +
 +err_unlink:
-+	if (mapped) {
++	if (mapped)
 +		dma_iova_unlink(dev, &xe_tt->iova, 0, mapped,
 +				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-+		xe_tt_unaccount_iova(xe, xe_tt);
-+	}
-+	/*
-+	 * Drop the reservation as well: a failed map leaves no DMA mapping
-+	 * behind, and the reservation must not outlive the device's IOMMU
-+	 * domain on a teardown path that never calls xe_tt_unmap().
-+	 */
 +	dma_iova_free(dev, &xe_tt->iova);
 +	xe_tt->use_iova = false;
 +	return ret;
 +}
 +
 +/*
-+ * xe_tt_unmap_iova - Unlink a tt's pages and release its IOVA reservation.
++ * xe_tt_iova_transfer - Transfer a full IOVA reservation old_tt -> new_tt.
 + *
-+ * Both the mapping and the reservation are torn down here so that no IOMMU
-+ * state survives beyond the tt's DMA mapping. The eviction performed by
-+ * xe_bo_pci_dev_remove_all() therefore drains every reservation while the
-+ * device is still bound to its IOMMU domain.
++ * Move the (fully linked) IOVA reservation from the old tt to the new tt,
++ * leaving the old tt without a reservation so its destroy path does not double
++ * free. The new tt keeps its existing reservation snapshotted in the finalize
++ * job for teardown. Called at the defrag finalize job's point of no failure.
++ *
++ * Also rebalance the per-order DMA-page accounting: drop the old tt's
++ * accounting and account the pages the new tt actually ends up mapped with.
++ * The finalize relink leaves the new tt's mapping equal to new_tt->pages
++ * (borrowed pages alias the old tt; changed runs use the new pages, which may
++ * have a different order distribution), so deriving the accounting from a full
++ * folio walk of the new tt keeps xe->mem.dma_mapped_pages[] exact while the new
++ * mapping lives, rather than carrying the old tt's stale distribution.
 + */
-+static void xe_tt_unmap_iova(struct xe_device *xe, struct ttm_tt *tt)
++__maybe_unused
++static void xe_tt_iova_transfer(struct xe_device *xe,
++				struct xe_ttm_tt *new_tt,
++				struct xe_ttm_tt *old_tt)
 +{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
++	new_tt->iova = old_tt->iova;
++	new_tt->use_iova = true;
++	new_tt->iova_linked = true;
 +
-+	if (!xe_tt->use_iova)
-+		return;
++	xe_tt_unaccount_iova(xe, old_tt);
++	xe_tt_account_iova_pages(xe, new_tt);
 +
-+	/*
-+	 * A mapping can survive device removal, e.g. on a bo that was still
-+	 * pinned for scanout when the device was unplugged. By then the device
-+	 * has left its IOMMU group and the domain, with its IOVA space, is
-+	 * gone: there is nothing left to tear down and any dma_iova_*() call
-+	 * would dereference a NULL iommu group. Just drop the state, as the sg
-+	 * unmap path implicitly does.
-+	 */
-+	if (!use_dma_iommu(xe->drm.dev)) {
-+		if (xe_tt->iova_linked)
-+			xe_tt_unaccount_iova(xe, xe_tt);
-+		xe_tt->iova_linked = false;
-+		xe_tt->use_iova = false;
-+		return;
-+	}
-+
-+	if (xe_tt->iova_linked) {
-+		/*
-+		 * Unmap with attrs 0 (matching the sg unmap path) so that the
-+		 * CPU copy-back sync is performed for non-coherent or bounced
-+		 * (SWIOTLB) mappings, even though the link was done with
-+		 * DMA_ATTR_SKIP_CPU_SYNC.
-+		 */
-+		dma_iova_destroy(xe->drm.dev, &xe_tt->iova,
-+				 dma_iova_size(&xe_tt->iova),
-+				 DMA_BIDIRECTIONAL, 0);
-+		xe_tt_unaccount_iova(xe, xe_tt);
-+		xe_tt->iova_linked = false;
-+	} else {
-+		dma_iova_free(xe->drm.dev, &xe_tt->iova);
-+	}
-+
-+	xe_tt->use_iova = false;
++	old_tt->iova_linked = false;
++	old_tt->use_iova = false;
 +}
 +
-+/*
-+ * xe_tt_map - DMA map a tt, using IOVA when available and sg otherwise.
-+ */
-+static int xe_tt_map(struct xe_device *xe, struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+
-+	/*
-+	 * An already sg-mapped tt keeps its sg mapping: taking an IOVA
-+	 * reservation here would establish a second, redundant mapping.
-+	 */
-+	if (!xe_tt->sg && xe_tt_iova_reserve(xe, tt))
-+		return xe_tt_map_iova(xe, tt);
-+
-+	return xe_tt_map_sg(xe, tt);
-+}
-+
-+/*
-+ * xe_tt_unmap - Undo xe_tt_map().
-+ */
-+static void xe_tt_unmap(struct xe_device *xe, struct ttm_tt *tt)
- {
--	struct ttm_tt *tt = bo->ttm.ttm;
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 
--	return xe_tt->sg;
-+	if (xe_tt->use_iova)
-+		xe_tt_unmap_iova(xe, tt);
-+	else
-+		xe_tt_unmap_sg(xe, tt);
- }
- 
- /**
-- * xe_tt_sg() - Return the DMA scatter-gather table backing a ttm_tt.
-- * @tt: The ttm_tt to query.
-+ * xe_res_first_tt() - Initialize a resource cursor over a ttm_tt's DMA mapping.
-+ * @tt: The ttm_tt to walk.
-+ * @start: Start of the range, in bytes.
-+ * @size: Size of the range, in bytes.
-+ * @cur: The cursor to initialize.
-  *
-- * Like xe_bo_sg(), but takes the ttm_tt directly. Used by the defrag copy
-- * path which needs the old (source) tt's sg table without a backing xe_bo.
-+ * Initialize @cur to walk the DMA addresses backing @tt, transparently
-+ * handling both the IOVA-based mapping (single contiguous range) and the
-+ * scatter-gather list fallback.
-+ */
-+void xe_res_first_tt(struct ttm_tt *tt, u64 start, u64 size,
-+		     struct xe_res_cursor *cur)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+
-+	if (xe_tt->use_iova)
-+		xe_res_first_iova(&xe_tt->iova, start, size, cur);
-+	else
-+		xe_res_first_sg(xe_tt->sg, start, size, cur);
-+}
-+
-+/**
-+ * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-+ * @bo: the BO to check (must have a valid tt mapping, i.e. !xe_bo_is_vram())
-+ * @len: required contiguous length in bytes
-  *
-- * Return: The sg table, or NULL if the tt is not currently mapped.
-+ * Returns true if the first @len bytes of the BO are mapped to a contiguous
-+ * DMA address range. An IOVA-mapped tt is a single contiguous range by
-+ * construction, so only the sg fallback has to be walked.
-  */
--struct sg_table *xe_tt_sg(struct ttm_tt *tt)
-+bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
- {
-+	struct ttm_tt *tt = bo->ttm.ttm;
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 
--	return xe_tt->sg;
-+	if (xe_tt->use_iova)
-+		return xe_tt->iova_linked && xe_bo_size(bo) >= len;
-+
-+	return drm_prime_get_contiguous_size(xe_tt->sg) >= len;
- }
- 
  /*
-@@ -772,6 +1045,11 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
- 		}
- 	}
- 
-+	xe_tt->iova_eligible = ttm_bo->type != ttm_bo_type_sg &&
-+		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-+			       XE_BO_FLAG_PINNED)) &&
-+		use_dma_iommu(xe->drm.dev);
-+
- 	return tt;
- }
- 
-@@ -823,7 +1101,7 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
- 		return;
- 
--	xe_tt_unmap_sg(xe, tt);
-+	xe_tt_unmap(xe, tt);
- 
- 	ttm_pool_free(&ttm_dev->pool, tt);
- 	xe_ttm_tt_account_subtract(xe, tt);
-@@ -832,6 +1110,19 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- 
- static void xe_ttm_tt_destroy(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- {
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
-+
-+	/*
-+	 * No IOVA state may survive until here: a tt can be destroyed long
-+	 * after the pci device was removed (e.g. an open drm file outliving a
-+	 * hot-unplug), at which point the device has no IOMMU domain left and
-+	 * any dma_iova_*() call would dereference a NULL iommu group. The
-+	 * reservation is instead released by xe_tt_unmap_iova().
-+	 */
-+	xe_assert(xe, !xe_tt->use_iova);
-+	xe_assert(xe, !xe_tt->iova_linked);
-+
- 	ttm_tt_fini(tt);
- 	kfree(tt);
- }
-@@ -1862,7 +2153,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 	/* Bo creation path, moving to system or TT. */
- 	if ((!old_mem && ttm) && !handle_system_ccs) {
- 		if (new_mem->mem_type == XE_PL_TT)
--			ret = xe_tt_map_sg(xe, ttm);
-+			ret = xe_tt_map(xe, ttm);
- 		if (!ret)
- 			ttm_bo_move_null(ttm_bo, new_mem);
- 		goto out;
-@@ -1885,7 +2176,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		(!ttm && ttm_bo->type == ttm_bo_type_device);
- 
- 	if (new_mem->mem_type == XE_PL_TT) {
--		ret = xe_tt_map_sg(xe, ttm);
-+		ret = xe_tt_map(xe, ttm);
- 		if (ret)
- 			goto out;
- 	}
-@@ -2068,7 +2359,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		if (IS_VF_CCS_READY(xe))
- 			xe_sriov_vf_ccs_detach_bo(bo);
- 
--		xe_tt_unmap_sg(xe, ttm_bo->ttm);
-+		xe_tt_unmap(xe, ttm_bo->ttm);
- 	}
- 
- 	/*
-@@ -2142,7 +2433,7 @@ static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
- 		return ret;
- 
- 	/* TTM unmaps the new tt when it unpopulates it on failure. */
--	ret = xe_tt_map_sg(xe, ttm_bo->ttm);
-+	ret = xe_tt_map(xe, ttm_bo->ttm);
- 	if (ret)
- 		return ret;
- 
-@@ -2272,7 +2563,7 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 		if (lret)
- 			return lret;
- 
--		xe_tt_unmap_sg(xe, bo->ttm);
-+		xe_tt_unmap(xe, bo->ttm);
- 		ttm_bo_move_null(bo, new_resource);
- 	}
- 
-@@ -2707,6 +2998,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 					  DMA_BIDIRECTIONAL);
- 			ttm_bo->sg = NULL;
- 			xe_tt->sg = NULL;
-+		} else if (xe_tt->use_iova) {
-+			xe_tt_unmap_iova(ttm_to_xe_device(ttm_bo->bdev), tt);
- 		} else if (xe_tt->sg) {
- 			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
- 				       &xe_tt->ttm);
-@@ -4418,7 +4711,7 @@ dma_addr_t __xe_bo_addr(struct xe_bo *bo, u64 offset, size_t page_size)
- 	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
- 		xe_assert(xe, bo->ttm.ttm);
- 
--		xe_res_first_sg(xe_bo_sg(bo), page << PAGE_SHIFT,
-+		xe_res_first_tt(bo->ttm.ttm, page << PAGE_SHIFT,
- 				page_size, &cur);
- 		return xe_res_dma(&cur) + offset;
- 	} else {
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index ff99bed7089b..357bdd1c19b8 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -569,21 +569,11 @@ void xe_bo_dev_init(struct xe_bo_dev *bo_device);
- 
- void xe_bo_dev_fini(struct xe_bo_dev *bo_device);
- 
--struct sg_table *xe_bo_sg(struct xe_bo *bo);
--struct sg_table *xe_tt_sg(struct ttm_tt *tt);
-+struct xe_res_cursor;
-+void xe_res_first_tt(struct ttm_tt *tt, u64 start, u64 size,
-+		     struct xe_res_cursor *cur);
- 
--/**
-- * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-- * @bo: the BO to check (must have a valid sg table, i.e. !xe_bo_is_vram())
-- * @len: required contiguous length in bytes
-- *
-- * Returns true if the first @len bytes of the BO are mapped to a contiguous
-- * DMA address range.
-- */
--static inline bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
--{
--	return drm_prime_get_contiguous_size(xe_bo_sg(bo)) >= len;
--}
-+bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len);
- 
- /*
-  * xe_sg_segment_size() - Provides upper limit for sg segment size.
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-index 065247ed358b..1ce5eaab16b9 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.c
-+++ b/drivers/gpu/drm/xe/xe_ggtt.c
-@@ -1321,7 +1321,7 @@ static void xe_ggtt_map_bo(struct xe_ggtt *ggtt, struct xe_ggtt_node *node,
- 	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
- 		xe_assert(xe_bo_device(bo), bo->ttm.ttm);
- 
--		for (xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &cur);
-+		for (xe_res_first_tt(bo->ttm.ttm, 0, xe_bo_size(bo), &cur);
- 		     cur.remaining; xe_res_next(&cur, XE_PAGE_SIZE))
- 			ggtt->pt_ops->ggtt_set_pte(ggtt, end - cur.remaining,
- 						   pte | xe_res_dma(&cur));
-diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-index 36ce16ac56f7..4db293414e51 100644
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -1499,16 +1499,16 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		return ERR_PTR(-EINVAL);
- 
- 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo), 0, size, &src_it);
-+		xe_res_first_tt(src_tt ? src_tt : src_bo->ttm.ttm, 0, size, &src_it);
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(xe_bo_sg(dst_bo), 0, size, &dst_it);
-+		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
- 	else
- 		xe_res_first(dst, 0, size, &dst_it);
- 
- 	if (copy_system_ccs)
--		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo),
-+		xe_res_first_tt(src_tt ? src_tt : src_bo->ttm.ttm,
- 				xe_bo_ccs_pages_start(src_bo),
- 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
- 				&ccs_it);
-@@ -1892,9 +1892,9 @@ int xe_migrate_ccs_rw_copy(struct xe_tile *tile, struct xe_exec_queue *q,
- 
- 	ctx = &xe->sriov.vf.ccs.contexts[read_write];
- 
--	xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-+	xe_res_first_tt(src_bo->ttm.ttm, 0, size, &src_it);
- 
--	xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
-+	xe_res_first_tt(src_bo->ttm.ttm, xe_bo_ccs_pages_start(src_bo),
- 			PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
- 			&ccs_it);
- 
-@@ -2101,7 +2101,7 @@ struct dma_fence *xe_migrate_vram_copy_chunk(struct xe_bo *vram_bo, u64 vram_off
- 	xe_assert(xe, !range_overflows(sysmem_offset, size, (u64)sysmem_bo->ttm.base.size));
- 
- 	xe_res_first(vram, vram_offset, size, &vram_it);
--	xe_res_first_sg(xe_bo_sg(sysmem_bo), sysmem_offset, size, &sysmem_it);
-+	xe_res_first_tt(sysmem_bo->ttm.ttm, sysmem_offset, size, &sysmem_it);
- 
- 	while (size) {
- 		u32 pte_flags = PTE_UPDATE_FLAG_IS_VRAM;
-@@ -2312,7 +2312,7 @@ struct dma_fence *xe_migrate_clear(struct xe_migrate *m,
- 		clear_only_system_ccs = true;
- 
- 	if (!clear_vram && dst->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &src_it);
-+		xe_res_first_tt(bo->ttm.ttm, 0, xe_bo_size(bo), &src_it);
- 	else
- 		xe_res_first(src, 0, xe_bo_size(bo), &src_it);
- 
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index 0e0bf428df0f..42b3fb544861 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -887,7 +887,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
- 			xe_res_first(bo->ttm.resource, xe_vma_bo_offset(vma),
- 				     xe_vma_size(vma), &curs);
- 		else
--			xe_res_first_sg(xe_bo_sg(bo), xe_vma_bo_offset(vma),
-+			xe_res_first_tt(bo->ttm.ttm, xe_vma_bo_offset(vma),
- 					xe_vma_size(vma), &curs);
- 	} else if (!range) {
- 		curs.size = xe_vma_size(vma);
+  * Account ttm pages against the device shrinker's shrinkable and
+  * purgeable counts.
 -- 
 2.34.1
 
