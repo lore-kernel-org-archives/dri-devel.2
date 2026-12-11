@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82941606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 22:11:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742D5606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 22:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2K9oLME
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+2QY8Ui
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E349310E42B;
-	Fri, 11 Dec 2026 22:11:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AB2E310E042;
+	Fri, 11 Dec 2026 22:23:08 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0A1810E3B9
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:11:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E75010E042
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:23:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 321AC4054C
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:11:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 023D11F01563;
- Fri, 11 Dec 2026 22:11:27 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 16ABE4243F
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:23:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7901F01564;
+ Fri, 11 Dec 2026 22:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797027088;
- bh=q+VHUlBxhXg9vBe7vT3yUkZ0CxXBmkouTBt7PGMZBRA=;
+ s=k20260515; t=1797027782;
+ bh=AIemOQ3NvLCKXuy2hg7ao+M9gEvIKVd4kjNK/r8nrzg=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=k2K9oLMERUEAET6RYe/gt7udJQLnNEbABtVe51q/wjY+/wmDLMOhJowACHUo3rqkO
- xyBKUvaILiLqJSLYUGVmiMEh959es+c6D7hel0+uXXTSjVAoHyz9FDY/sa0CZDZPQy
- G81cBtdA+5diDqTfMrvjC53GLY6VKseCrAzTGhQVkHnpCW7m2+ytL/VSVwKF99mpJ9
- b5s32ZXhhy26XaYM0+0jCkf3Ak87lOxtUb9l6bshhOe628iaFmrEdiEnweZ08h+zQK
- BFGqLdw2L2b/hTgNvwtEAZdQF/maSMsOGn/niYNJULVfDCS3jYYXXJA/pGltrTCSqP
- 7NbSwNQHfWwhw==
-Message-ID: <sashiko-outbox-264659@kernel.org>
+ b=c+2QY8UigNHLKeuUX8nzV9aUQ9IRol00gO+1AgX8lPfbMRTLGvFCloetQqAfIsZE3
+ TjE03aU/TR/18FetuwPpacVdtcFZb4qUkgD0f+4CnZ3nPTXN7h2mMd5pZTiBpfarXG
+ VEi/tI1jvbByrtxv+FMVqlhjcxeUhYW4QlL4pqumfLmCUVFwIedNHyJN5zLs9Tpxl/
+ GIuSAY0zAMEIPd4Cjp+0cGO+vsjqzRK+Le6YUDh8q+g44sVC00zCPFEZ5VqNsEGsm6
+ Opx6jxebaVUGg6rOOAYSfYY6BRFDK/vD2trXCtR4WT2SNKl7xoh1u7TrSw5kpQsyAY
+ SAgZ3GW5OnBAg==
+Message-ID: <sashiko-outbox-264669@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH DO NOT MERGE v11 29/30] drm/tidss: oldi: Implement
- hardware state readout
+Subject: Re: [PATCH HACK v11 30/30] drm/panel: Prepare and enable panels
+ read out as active
 To: "Maxime Ripard" <mripard@kernel.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211-drm-state-readout-v11-29-7f0b26824fa4@kernel.org>
+In-Reply-To: <20261211-drm-state-readout-v11-30-7f0b26824fa4@kernel.org>
 References: <20261211-drm-state-readout-v11-0-7f0b26824fa4@kernel.org>
- <20261211-drm-state-readout-v11-29-7f0b26824fa4@kernel.org>
+ <20261211-drm-state-readout-v11-30-7f0b26824fa4@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 22:11:27 +0000
+Date: Fri, 11 Dec 2026 22:23:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,245 +60,79 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/tidss: unchecked tidss_runtime_get() in
-  tidss_oldi_read_config()
-- [Medium] drm/tidss: connector readout binds inactive CRTC when
-  OLDI_ENABLE set
-- [Medium] drm/tidss: OLDI readout omits link-mode validation against
-  link_type
-- [Medium] drm/tidss: OLDI readout ignores OLDI_PD_CTRL IO and bandgap
-  power state
-- [Medium] drm/tidss: tidss_oldi_atomic_check() misses mode_changed on
-  bus change
-- [Low] drm/tidss: commit message falsely claims AM65x uses tidss_oldi
-  bridge
-- [Low] drm/tidss: unused bitfield.h and drm_panel.h includes in
-  tidss_oldi.c
+- [Medium] drm/panel: panel_bridge_install_state() ignores
+  drm_panel_prepare() failure
+- [Medium] drm/panel: panel_bridge_install_state() leaks panel state on
+  probe failure
 --
 
-commit 6e9e4a87ce1ec7f7d7a4ffccaf99fb242aebfefe
+commit 628b828badda03c0f8bc53f2bf2667ecef09d47b
 Author: Maxime Ripard <mripard@kernel.org>
 
-drm/tidss: oldi: Implement hardware state readout
+drm/panel: Prepare and enable panels read out as active
 
-This commit implements the atomic state readout and connector readout hooks
-for the tidss OLDI bridge driver and wires up bridge state comparison.
+This commit implements the atomic_sro_install_state bridge hook for panel
+bridges to call drm_panel_prepare() and drm_panel_enable() when a pipeline
+is read out as active.
 
-> On the AM65x and the AM625, an OLDI transmitter sits between a video
-> port and the panel or the bridge it drives.
-
-[Severity: Low]
-Does AM65x actually use the tidss_oldi bridge?
-
-In tidss_kms.c:tidss_is_dpi_output(), AM65x models the OLDI TX as part of
-the DSS itself on VP0 with no oldi-transmitters DT node, so
-tidss_oldi_init() returns early there and AM65x OLDI readout is handled in
-tidss_dispc.c:dispc_vp_get_bus_format() instead.
-
-> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
-idss_oldi.c
-> index f767b0c115ac3..0ad4ef34ba640 100644
-> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
-> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-> @@ -5,6 +5,7 @@
->   * Aradhya Bhatia <a-bhatia1@ti.com>
->   */
-> =20
-> +#include <linux/bitfield.h>
->  #include <linux/clk.h>
->  #include <linux/of.h>
->  #include <linux/of_graph.h>
-> @@ -13,8 +14,12 @@
->  #include <linux/regmap.h>
-> =20
->  #include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_atomic_state_readout.h>
-> +#include <drm/drm_atomic_state_readout_helper.h>
->  #include <drm/drm_bridge.h>
-> +#include <drm/drm_connector.h>
->  #include <drm/drm_of.h>
-> +#include <drm/drm_panel.h>
-
-[Severity: Low]
-Neither linux/bitfield.h nor drm/drm_panel.h is used in tidss_oldi.c; both
-includes can be dropped.
-
-[ ... ]
-
-> @@ -350,6 +355,154 @@ tidss_oldi_mode_valid(struct drm_bridge *bridge,
->  	return MODE_OK;
+> diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
+> index ba5b0b0a8fad2..ad521b6894ca2 100644
+> --- a/drivers/gpu/drm/drm_panel.c
+> +++ b/drivers/gpu/drm/drm_panel.c
+> @@ -345,6 +345,28 @@ panel_bridge_connector_readout(struct drm_bridge *br=
+idge,
+>  	return 0;
 >  }
 > =20
-> +static u32 tidss_oldi_read_config(struct tidss_oldi *oldi)
+> +/*
+> + * The pipeline was read out as active, so the firmware left the panel
+> + * powered up and enabled. Prepare and enable it so that the panel
+> + * driver acquires its resources and its state matches the hardware,
+> + * since the next commit won't do it if it doesn't need a modeset, and
+> + * the next disable of the pipeline will release them.
+> + */
+> +static void
+> +panel_bridge_install_state(struct drm_bridge *bridge,
+> +			   struct drm_bridge_state *bridge_state,
+> +			   struct drm_crtc_state *crtc_state,
+> +			   struct drm_connector_state *conn_state)
 > +{
-> +	u32 cfg;
+> +	struct drm_panel *panel =3D drm_bridge_to_panel(bridge);
 > +
-> +	tidss_runtime_get(oldi->tidss);
-> +	cfg =3D tidss_get_oldi_config(oldi->tidss, oldi->parent_vp);
-> +	tidss_runtime_put(oldi->tidss);
+> +	if (!panel->prepared)
+> +		drm_panel_prepare(panel);
 > +
-> +	return cfg;
+> +	if (!panel->enabled)
+> +		drm_panel_enable(panel);
 > +}
 
 [Severity: Medium]
-Can tidss_runtime_get() fail here and leave the DSS suspended for the MMIO
-read?
+Can drm_panel_enable() be called here on a panel that failed to prepare?
 
-tidss_runtime_get() wraps pm_runtime_resume_and_get(), which drops its usage
-reference on error. Ignoring a negative return both reads
-DISPC_VP_DSS_OLDI_CFG while the DSS is powered down and underflows the
-runtime PM usage count in the unconditional tidss_runtime_put() call.
+drm_panel_prepare() leaves panel->prepared false when panel->funcs->prepare=
+()
+fails, such as a regulator_enable() failure in panel_lvds_prepare().
+drm_panel_enable() does not check panel->prepared, so it still enables the
+backlight and sets panel->enabled on an unprepared panel.
 
-Returning an error from tidss_oldi_read_config() and passing cfg out via a
-pointer (matching tidss_plane_atomic_readout_state()) would let callers
-abort readout on resume failure.
-
-> +static int
-> +tidss_oldi_bridge_readout_state(struct drm_bridge *bridge,
-> +				struct drm_atomic_sro_state *state,
-> +				struct drm_bridge_state *bridge_state,
-> +				struct drm_crtc_state *crtc_state,
-> +				struct drm_connector_state *conn_state)
-> +{
-> +	struct tidss_oldi *oldi =3D drm_bridge_to_tidss_oldi(bridge);
-> +	const struct oldi_bus_format *bus_fmt =3D NULL;
-> +	unsigned int i;
-> +	u32 cfg, map, flags;
-> +
-> +	cfg =3D tidss_oldi_read_config(oldi);
-> +
-> +	/* The transmitter is off, there is nothing to read out. */
-> +	if (!(cfg & OLDI_ENABLE))
-> +		return 0;
+Guarding the enable call with if (panel->prepared && !panel->enabled) would
+avoid enabling an unprepared panel.
 
 [Severity: Medium]
-Should readout also check OLDI_PD_CTRL through oldi->io_ctrl?
+Does this leak panel resources if display controller probe fails after
+drm_mode_config_create_initial_state() succeeds?
 
-tidss_oldi_atomic_pre_enable() enables the PHY by clearing the active-low
-lane and bandgap power-down bits in OLDI_PD_CTRL via tidss_oldi_tx_power().
-If firmware sets OLDI_ENABLE while leaving those power-down bits asserted,
-both tidss_oldi_bridge_readout_state() and
-tidss_oldi_bridge_connector_readout() treat the transmitter as active, so
-fastboot skips tidss_oldi_atomic_pre_enable() and leaves the display blank.
+In tidss_probe(), a failure in drm_dev_register() after initial state
+creation unwinds without calling drm_atomic_helper_shutdown().  The managed
+cleanup runs drm_mode_config_cleanup() -> panel_bridge_detach(), which does
+not disable or unprepare the panel.
 
-> +	/*
-> +	 * The most significant bit of the data mapping field carries
-> +	 * the dual-link flag rather than the LVDS mapping: mask it out
-> +	 * before looking for the bus format the mapping corresponds
-> +	 * to.
-> +	 */
-> +	map =3D cfg & (OLDI_MAP & ~BIT(3));
-
-[Severity: Medium]
-Should the link-mode bits in cfg be validated against oldi->link_type?
-
-tidss_oldi_config() programs BIT(3), OLDI_DUALMODESYNC, and OLDI_CLONE_MODE
-according to oldi->link_type (with OLDI_MASTERSLAVE and OLDI_SRC cleared).
-Masking BIT(3) out without checking those bits lets readout succeed when
-firmware configured a mismatched or unsupported link mode, causing fastboot
-to skip reprogramming. If firmware left dual-link enabled on a single-link
-DT setup, a later tidss_oldi_atomic_post_disable() will also leave the
-companion lane powered on. Returning -EINVAL on mismatch would fall back to
-a regular reset.
-
-[ ... ]
-
-> +	bridge_state->input_bus_cfg.format =3D bus_fmt->input_bus_fmt;
-> +	bridge_state->output_bus_cfg.format =3D bus_fmt->bus_fmt;
-
-[ ... ]
-
-> +	flags =3D conn_state->connector->display_info.bus_flags;
-> +
-> +	if (cfg & OLDI_DEPOL) {
-> +		flags &=3D ~DRM_BUS_FLAG_DE_HIGH;
-> +		flags |=3D DRM_BUS_FLAG_DE_LOW;
-> +	} else if (flags & DRM_BUS_FLAG_DE_LOW) {
-> +		flags &=3D ~DRM_BUS_FLAG_DE_LOW;
-> +		flags |=3D DRM_BUS_FLAG_DE_HIGH;
-> +	}
-> +
-> +	bridge_state->output_bus_cfg.flags =3D flags;
-> +
-> +	flags &=3D ~(DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE |
-> +		   DRM_BUS_FLAG_SYNC_SAMPLE_NEGEDGE);
-> +	flags |=3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-> +		 DRM_BUS_FLAG_SYNC_SAMPLE_POSEDGE;
-> +	bridge_state->input_bus_cfg.flags =3D flags;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Will a first commit that changes only the LVDS mapping or DE polarity
-trigger a modeset to reprogram the OLDI?
-
-If firmware leaves the pipeline active at the panel's native timings with a
-different mapping (for example JEIDA instead of SPWG) or inverted
-OLDI_DEPOL, drm_atomic_bridge_chain_check() updates bridge_state to the
-panel's negotiated format and flags, but tidss_oldi_atomic_check() never
-compares old and new bridge state to set crtc_state->mode_changed.
-tidss_oldi_atomic_pre_enable() is then skipped, leaving DISPC_VP_DSS_OLDI_C=
-FG
-misprogrammed and causing a readout comparison mismatch.
-
-> +static int
-> +tidss_oldi_bridge_connector_readout(struct drm_bridge *bridge,
-> +				    struct drm_atomic_sro_state *state,
-> +				    struct drm_connector_state *conn_state)
-> +{
-> +	struct tidss_oldi *oldi =3D drm_bridge_to_tidss_oldi(bridge);
-> +	struct drm_connector *connector =3D conn_state->connector;
-> +	struct drm_crtc_state *crtc_state;
-> +	struct drm_encoder *encoder;
-> +	struct drm_crtc *crtc;
-> +
-> +	/* The transmitter is off, there is nothing to read out. */
-> +	if (!(tidss_oldi_read_config(oldi) & OLDI_ENABLE))
-> +		return 0;
-> +
-> +	encoder =3D bridge->encoder;
-> +	if (!encoder->funcs || !encoder->funcs->atomic_sro_get_current_crtc)
-> +		return -ENODEV;
-> +
-> +	crtc =3D encoder->funcs->atomic_sro_get_current_crtc(encoder);
-> +	if (!crtc)
-> +		return -ENODEV;
-> +
-> +	crtc_state =3D drm_atomic_sro_get_crtc_state(state, crtc);
-> +	if (!crtc_state)
-> +		return -ENODEV;
-> +
-> +	crtc_state->encoder_mask |=3D drm_encoder_mask(encoder);
-> +	crtc_state->connector_mask |=3D drm_connector_mask(connector);
-> +
-> +	/*
-> +	 * drm_atomic_set_crtc_for_connector() takes a connector
-> +	 * reference when setting the crtc pointer, which is later
-> +	 * released by __drm_atomic_helper_connector_destroy_state().
-> +	 * The readout bypasses that path, so take the reference
-> +	 * explicitly.
-> +	 */
-> +	drm_connector_get(connector);
-> +	conn_state->crtc =3D crtc;
-> +	conn_state->best_encoder =3D encoder;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can this bind the connector to an inactive CRTC if firmware left
-OLDI_ENABLE set while the video port is disabled?
-
-Because tidss_encoder_get_current_crtc() returns the statically wired CRTC
-from possible_crtcs, skipping a check on crtc_state->active leaves
-crtc_state->enable false while crtc_state->connector_mask and
-conn_state->crtc are populated. Subsequent atomic commits on that CRTC will
-then fail with -EINVAL in drm_atomic_helper_check_modeset() on the
-enabled/connectors mismatch check.
+Because the drm_panel device outlives the failed display controller probe,
+it is left permanently prepared and enabled with leaked regulator, runtime
+PM, and backlight resources.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-drm-state-=
-readout-v11-0-7f0b26824fa4@kernel.org?part=3D29
+readout-v11-0-7f0b26824fa4@kernel.org?part=3D30
