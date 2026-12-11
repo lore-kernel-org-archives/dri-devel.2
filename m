@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E707D606A33A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 03:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE240606A338
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 03:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB9qCG+c
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eFl23tOy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A8FE10E02E;
-	Fri, 11 Dec 2026 03:24:41 +0000 (UTC)
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com
- [203.205.221.233])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7506710E02E
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 03:24:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 623D910E537;
+	Fri, 11 Dec 2026 03:24:46 +0000 (UTC)
+Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com
+ [203.205.221.153])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA0AF10E0C9
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 03:24:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796959469; bh=AVOBLBWOm8XgxcgpGBvblMVihz8JLIg9u1yvw93bglc=;
- h=From:To:Cc:Subject:Date;
- b=UB9qCG+cRHp+29zPmWjTO+UmJXQRCu6QwQzmOxiEKj36JjqGG6A8QlwgWJxhzOsSw
- gnmAwAfgJv9VcPwR1Tq/xTIEucfwk7fz2oAKg0pUgTPMjsqpDw53HXvTnYK/pAsrI9
- 93T/pR+0+tDYv/H3n+60PhbS8NjYnMmQwAcw0w/U=
+ t=1796959477; bh=MhIrOVuyUyQeQYzxBmN/yetf5IWCAPImPZCYC9iX1GM=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=eFl23tOyAtO1wLj0W61MMaNKIwNpLeWivd5H5cokWlbNnf+dX1bZWJTCOpYR4N1ii
+ yV57631nRkx721yNNnULnDP0zfccbEM4xF6hQweuosI0RpzZNVjj9oYg8k1OkBnAJ7
+ jbdJmURLo98LqE9oK6Ja1gYPigEVbkjZ3zv8kGQ8=
 Received: from HF ([183.15.201.1])
- by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
- id 61881808; Fri, 11 Dec 2026 11:24:24 +0800
-X-QQ-mid: xmsmtpt1796959464tzsykyc8k
-Message-ID: <tencent_79CEAC82BF4708EF9E927FC55007C6773E09@qq.com>
-X-QQ-XMAILINFO: OZMlMiGBv3y9S/SRlkh+bjghK/5AxBnpTwvVDe5k5X/Lmd9R8QAFE9xfhuvyNk
- jRaG3DhCNiat9V2e3ms6t8W7NEQHuQkm565RKSPIqKDBPgvb5KhLCAerMtDd+d5l+5Sv4nRg6uJ+
- 5QITFDKbwq+kmkXAJ964oOlbotIIupfk2XjmZoBRuvD67Hk8OqsPollg7/q3sIPX8HQQC9UDJSHK
- E1xTn+O2TGzoFF6aTl0b7FcUTSr54rARvICCku8vBOfGeRSoYX6Rke3HoA19sqnyG25+YQjdPstl
- lu1fOFocs9Ny9Tew75wTTDvSzU/jkk1tQh5gaobWvg2G9pHVkdPdXXqGj/KxRp6zFtemXQPlS3dR
- NXE4ii7oUE+tnEWz78NP8EFcyn6rEIVRVO6hl9Qstm4QDgkpw0jci0uo+muLQnG+pruYU+2+vUvF
- KEvTweErdUrK1RAUrgSLwQPbBD0mwNNNPwgib6Pms3ShrvNlVMH4J5obaIPSH9k43ptkxnIPrJhJ
- GUtN5wyJm5IMvxPTf3pk507RUGmeDlYLuMvwEmMaP9+3hFpXf3+skUA2FW2xwGzfDvHEVmRVgAdM
- 9n243N2gVXlU+A2vYzxJQB1t+lnrQiSGkg8vEbqxd4NuI6OEBZZ9i4sXRJX/9A6TLbIdlrQKjJSO
- OLsaLzbbj/7RUEIl7MzNN8d1Ry34d3rpdfe3Ax6FrYiKfYnomSWNbcSE3VQM7mE8VR0GXikHLGfg
- xw+UwcGr5PnIynUKjYbvJBGTWI/1zD6mmF27XQ3WyTgIbEH3jMusrlc0G3sB89ZLT2U02mtEWPBY
- Fn7PS6UNlpU541RZNK5cV2rQCSJRMaTFpt1/aGGQmJahsw4KxIQc8cR4KS3r5JEpfkhI6ia9DTVk
- EeolUd3M7xzp7aOyNlGrmd9uEcU2Ystgnmb7TaLsxMk4KWe5YI97UYSpx2+RuI1FHH4C+I+r49cK
- zZ0qb/CGIBAjpMluiGvbKrGQnMOKzxfEMy+x9y9Bmcvt9DljAA2lEd3cGFbiHCGw1M8uUd5YOoLg
- Snq/CfTttMZWkPF8hYToNXWCZNbiNfyend+0s5uA==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+ by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+ id 620234AE; Fri, 11 Dec 2026 11:24:32 +0800
+X-QQ-mid: xmsmtpt1796959472tnrfx8a9f
+Message-ID: <tencent_5EA1FB93D66F246AD178C1479FD5E6771F06@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GT3mUgeh7b9/pANRH1Y0ekb42pfIUwjk/Ga4HOjULUX5XJNhGdM
+ QDMjHq4Mxdc0i5qyED3Ajwwz9wrTGOKQ2ZdKYMHiY+LgEJ7anetqsjpk0TbjNWGsbRPDmujaq0hX
+ q3dmVlQMcOiLhR0r0nnqd9pG/qumMufx08/jqsK6TB7jOgEYSvqzP/SEMVf6Z8qJAIN5l+XqJLZ6
+ XroCdgUhaDM5Dg94bNr0UBs6/M+HoYMRLJzQr6CL3tySCh3wFrw10QgQO/7h6NsOANRE7OJLqjav
+ zmwuKzNUUohaxa5fsTQ81Kqjr+LVdJxfG+O5NgLzcWicxt/xF6OO3+L3KBSfumqnpvtSuCyjAbC2
+ 8KpugTWVSyoILWk8/jJsp5fMUcrD/dGpbr74PfLuBtIsLY3d06EK9PdLCJA3qToBx2zqYdkDdAzu
+ vxucujIax0ePX78qWoVnlwoW5ORHHyY9SOskb6Rwo/9GHEda8Vbk5sxcjEYxPSq0SKH1qCWKLdlR
+ DuylF/gn8jsghjbKViuvjYt9zm7wAzGdVaFZTbRdV+KMJcpbiacFOiWI+lYz6DzOOPeqkJDHbOF/
+ bD9kLiGYbr2xkBBsEmWfzgtgFiH2nlD+HVJ90i0mlIMy0o7vhmZes7zd6UwHxpGrWm8DXqhfAx9V
+ wA9MOT2OHM7V2BIgdmYZrxHs0U6uklTxEcSjeI75NhTE2RXfPqQ2vKMj0S2+IRHh9Lzy1rhYaCQm
+ 9qkDG7LKt0xUxwjXlxxCSChvcm6Wfp6s4REN2veTPcf+O3DMyBKJ+D35UdnlJ/YQxLwKrY/iMeJp
+ BUD0KFtRV/puDfNcFSbjVQkTLww2r9BhX3dUwIlvN/wSW6BiAVhgDCdBC/93AAI0IuYmItfXa+nq
+ 5hv96yh2jLQytWxsIJ4HEr0pi/QWmwB9KmrVfVowJhE8nxooFj3v8AxfoGkkfTzzl6UvuhViiXmm
+ i0mzhY483DXObd9ON+nsPJtfgdK6ZSmSe3Fm4fT8B3UE3ywLBzomA063lu42w26/X1zZ/Gzm7xUi
+ A7VN/+t8n0Fpccj3Wej/PMQKy9nWBysGS8ikP+eyVXn6VA7NTysyLERBrHg+z779z3nrUWeA==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Hefei <3066883572@qq.com>
 To: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
@@ -50,10 +50,12 @@ Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com, airlied@gmail.com,
  conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org,
  danielt@kernel.org, jingoohan1@gmail.com, pavel@kernel.org,
  griffin@kroah.com, rydberg@bitmath.org, deller@gmx.de, 3066883572@qq.com
-Subject: [PATCH v7 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
-Date: Fri, 11 Dec 2026 11:24:24 +0800
-X-OQ-MSGID: <20261211032424.1848-1-3066883572@qq.com>
+Subject: [PATCH v7 1/6] dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+Date: Fri, 11 Dec 2026 11:24:26 +0800
+X-OQ-MSGID: <20261211032431.586-1-3066883572@qq.com>
 X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
+References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -70,71 +72,126 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Add the device tree binding for the VIEWE 7KF82 720x1280 Jadard
+JD9365TX MIPI-DSI panel, and register the viewe vendor prefix.
 
-This series adds support for the VIEWE 7KF82 7" 720x1280 in-cell
-MIPI-DSI panel based on Jadard JD9365TX (2-lane video mode), plus the
-I2C touchscreen and I2C backlight MCU on the same FPC.
-
-The programming model is not the same as panel-jadard-jd9365da-h3.c:
-page select is 0xDE, unlock is 0xDF, and the lane setting is 0xCC.
-
-Tested on Raspberry Pi 4 and Raspberry Pi 5. The dtoverlay is not part
-of this series:
-  https://github.com/raspberrypi/linux/pull/7633
-
-Changes in v7:
-- Rebase onto v7.4-rc6
-- 20ms delays use usleep_range()
-- v3 did not build on drm-misc-next (of_drm_get_panel_orientation).
-  v6 and this version call drm_of_get_panel_orientation()
-  https://lore.kernel.org/oe-kbuild-all/20261125220244.8Pj15HWb-lkp@intel.com/
-  https://lore.kernel.org/oe-kbuild-all/20261125235231.H9Nhpv9l-lkp@intel.com/
-- Recipients taken from scripts/get_maintainer.pl --no-git-fallback
-
-v6: https://lore.kernel.org/all/20261125102130.256-1-3066883572@qq.com/
-
-Thanks,
-Hefei
-
-Hefei (6):
-  dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
-  dt-bindings: input: add Jadard JD9365TX touchscreen
-  dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
-  drm/panel: add VIEWE JD9365TX 7 inch DSI panel
-  Input: add Jadard JD9365TX in-cell touchscreen driver
-  backlight: add VIEWE 7KF82 I2C backlight driver
-
- .../bindings/display/panel/viewe,7kf82.yaml   |  67 ++++
- .../input/touchscreen/jadard,jd9365tx.yaml    |  63 +++
- .../leds/backlight/viewe,7kf82-backlight.yaml |  46 +++
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- MAINTAINERS                                   |  21 +
- drivers/gpu/drm/panel/Kconfig                 |  11 +
- drivers/gpu/drm/panel/Makefile                |   1 +
- drivers/gpu/drm/panel/panel-viewe-jd9365tx.c  | 359 ++++++++++++++++++
- drivers/input/touchscreen/Kconfig             |  12 +
- drivers/input/touchscreen/Makefile            |   1 +
- drivers/input/touchscreen/jadard_jd9365tx.c   | 352 +++++++++++++++++
- drivers/video/backlight/Kconfig               |  11 +
- drivers/video/backlight/Makefile              |   1 +
- drivers/video/backlight/viewe_bl_i2c.c        |  83 ++++
- 14 files changed, 1030 insertions(+)
+Signed-off-by: Hefei <3066883572@qq.com>
+---
+ .../bindings/display/panel/viewe,7kf82.yaml   | 67 +++++++++++++++++++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
+ MAINTAINERS                                   |  6 ++
+ 3 files changed, 75 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
- create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
- create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
- create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
- create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
- create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
 
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml b/Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+new file mode 100644
+index 0000000..1ece390
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/viewe,7kf82.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: VIEWE 7.0" 720x1280 Jadard JD9365TX MIPI-DSI in-cell panel
++
++maintainers:
++  - Hefei <3066883572@qq.com>
++
++description: |
++  The VIEWE 7KF82 module is a 720x1280 RGB888 video-mode MIPI-DSI panel
++  based on Jadard JD9365TX. It uses two DSI data lanes and exposes in-cell
++  touch over I2C on the same FPC.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: viewe,7kf82
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: Panel VDD supply, usually 3.3V
++
++  iovcc-supply:
++    description: Panel IO voltage supply, usually 3.3V
++
++  reset-gpios: true
++  backlight: true
++  rotation: true
++  port: true
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - iovcc-supply
++  - port
++
++additionalProperties: false
++
++examples:
++  - |
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "viewe,7kf82";
++            reg = <0>;
++            vdd-supply = <&reg_vdd>;
++            iovcc-supply = <&reg_iovcc>;
++            backlight = <&viewe_bl>;
++
++            port {
++                endpoint {
++                    remote-endpoint = <&dsi_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06..b3014a6 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1859,6 +1859,8 @@ patternProperties:
+     description: Vicor Corporation
+   "^videostrong,.*":
+     description: Videostrong Technology Co., Ltd.
++  "^viewe,.*":
++    description: VIEWE Technology Co., Ltd.
+   "^virtio,.*":
+     description: Virtual I/O Device Specification, developed by the OASIS consortium
+   "^virtual,.*":
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb..b1a5568 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8821,6 +8821,12 @@ S:	Supported
+ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+ F:	drivers/gpu/drm/udl/
+ 
++DRM DRIVER FOR VIEWE JD9365TX MIPI-DSI PANEL
++M:	Hefei <3066883572@qq.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
++
+ DRM DRIVER FOR VIRTUAL KERNEL MODESETTING (VKMS)
+ M:	Louis Chauvet <louis.chauvet@bootlin.com>
+ R:	Haneen Mohammed <hamohammed.sa@gmail.com>
 -- 
 2.55.0.windows.5
 
