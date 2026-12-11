@@ -2,46 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6F2606A327
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A90606A31A
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rOmNs1i8
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KgNOL4oQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3AC8010E06D;
-	Fri, 11 Dec 2026 13:10:07 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DFEE210E953
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:10:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5EAAE10E953;
+	Fri, 11 Dec 2026 13:10:24 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 670B910E953
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:10:17 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id DDFBD1A1A51;
- Fri, 11 Dec 2026 13:09:58 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id BECB14E4196B
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 13:10:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id B34E860223;
- Fri, 11 Dec 2026 13:09:58 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 8C01760223;
+ Fri, 11 Dec 2026 13:10:15 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 5451E11ED00A9; Fri, 11 Dec 2026 14:09:55 +0100 (CET)
+ with ESMTPSA id A3E5711ED00A9; Fri, 11 Dec 2026 14:10:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796994598; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796994615; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:content-language:in-reply-to:references;
- bh=NNV6Uh3/Z8ll3MlSXMLHTUEJuVlvuWDZ44avDYRu0jc=;
- b=rOmNs1i8PAiuSCqDVDSITfK4fb++jsx3mm9mwGVfmQGYp51yF0cPBoiK2/D+bDEyA68V7C
- c0of+Zu18ZrT6lIh4HGIFPntswTAbmKXgtdiBVaw0W/6Xuu1lTUb+gu69OzUwUTV5jSyHN
- 8zvVhUVYnLN6JTxz4yu+HEeooEVuYpHvCWRgwbQMUgPHdcvDfE0LzGpaDTc4HTYwI34dHT
- LpPTk4rbLpHmPBp9VN39i8H8a/GFbtGew4BDlpmHumpE9acHuapeGL23w9xeKXDTapmCh3
- DNDg85xQQg21PjC/5v6dCi9bsmtmN1UqXHurfcv/a654UlwnBpfGwvQcO+yytA==
-Message-ID: <8bc6225b-9ddf-48cc-bb2e-88a67f543e70@bootlin.com>
-Date: Fri, 11 Dec 2026 14:09:54 +0100
+ bh=yJ+J83sRHgrZ6RNxqg8y17Cpqt2fwANwZcbhp90ut60=;
+ b=KgNOL4oQDySAChATPNLCg4wx1GYJBXXsS7gFQcJSw5OeWdPFbDcWL4WI1qg04zkUBcb9u9
+ RVYsZhjG4YgbfNeUD1rf2KpC0uLWp26WQ6bvyzSBazOzDuQ8JSxDZmfEINtmXcKVcbrQ6G
+ IIOm29zVqDPC3ZZxBSk4i9GtuYlQRN8BCyohTx121uzrTuOjjSm0x792N8coW3XcaMHk16
+ 6LAiCzblHBAcu6XuCWKGB4G4J38yknOHOsaJ3N9qM6msvSx9u/EtJzbGoUA+23RZ/aoKJF
+ j8aHTBetndWzSZfNnujvjU4DnULBZMAP5koijTMVfSqRSqG+ci8DP3PVh86Tew==
+Message-ID: <a3ad36ab-2b1a-4d68-9a0d-a239d74ec29f@bootlin.com>
+Date: Fri, 11 Dec 2026 14:10:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/vkms: Add DRM_FORMAT_XBGR8888 support to writeback
+Subject: Re: [PATCH v2] drm/vkms: Set preferred_depth to 24 for XRGB8888
+ default
 To: Karthik Sarvan <karthiks1mail@gmail.com>, dri-devel@lists.freedesktop.org
-Cc: oaroraetimis@gmail.com, tzimmermann@suse.de, melissa.srw@gmail.com,
- simona@ffwll.ch
-References: <20261124054953.39432-1-karthiks1mail@gmail.com>
+Cc: tzimmermann@suse.de, melissa.srw@gmail.com, simona@ffwll.ch,
+ oaroraetimis@gmail.com
+References: <20261107090238.18181-1-karthiks1mail@gmail.com>
 From: Louis Chauvet <louis.chauvet@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <20261124054953.39432-1-karthiks1mail@gmail.com>
+In-Reply-To: <20261107090238.18181-1-karthiks1mail@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -66,62 +67,43 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-Le 24/11/2026 à 06:49, Karthik Sarvan a écrit :
-> VKMS planes already support reading DRM_FORMAT_XBGR8888, but writeback
-> cannot write it yet. In the 8888 format family, writeback only supports
-> ARGB8888, XRGB8888, and ABGR8888.
-> 
-> Add a pixel write function for XBGR8888 and include it in the supported
-> writeback formats list so compositors and tests can capture frames in
-> this format.
+Le 07/11/2026 à 10:02, Karthik Sarvan a écrit :
+> VKMS defaults to XRGB8888, which has a color depth of 24 bits stored
+> in a 32 bpp container. Setting preferred_depth to 24 reports the actual
+> depth to userspace (such as Xorg) via DRM_CAP_DUMB_PREFERRED_DEPTH
+> rather than returning 0, while keeping the fbdev default intact.
 > 
 > Signed-off-by: Karthik Sarvan <karthiks1mail@gmail.com>
+> Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 
 Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
 
 > ---
->   drivers/gpu/drm/vkms/vkms_formats.c   | 10 ++++++++++
->   drivers/gpu/drm/vkms/vkms_writeback.c |  1 +
->   2 files changed, 11 insertions(+)
+> v2:
+> - Add commit description (Thomas Zimmermann).
+> - Collect Reviewed-by from Oarora Etimis.
+> - Resend as standalone thread per reviewer request.
 > 
-> diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
-> index 7f1f29b589e8..a89aef97cede 100644
-> --- a/drivers/gpu/drm/vkms/vkms_formats.c
-> +++ b/drivers/gpu/drm/vkms/vkms_formats.c
-> @@ -611,6 +611,14 @@ static void argb_u16_to_XRGB8888(u8 *out_pixel, const struct pixel_argb_u16 *in_
->   	out_pixel[0] = DIV_ROUND_CLOSEST(in_pixel->b, 257);
->   }
+>   drivers/gpu/drm/vkms/vkms_drv.c | 8 ++------
+>   1 file changed, 2 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+> index 5a640b531d88..10337889b1b0 100644
+> --- a/drivers/gpu/drm/vkms/vkms_drv.c
+> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
+> @@ -146,12 +146,8 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
+>   	dev->mode_config.max_height = YRES_MAX;
+>   	dev->mode_config.cursor_width = 512;
+>   	dev->mode_config.cursor_height = 512;
+> -	/*
+> -	 * FIXME: There's a confusion between bpp and depth between this and
+> -	 * fbdev helpers. We have to go with 0, meaning "pick the default",
+> -	 * which is XRGB8888 in all cases.
+> -	 */
+> -	dev->mode_config.preferred_depth = 0;
+> +	/* XRGB8888 has 24 bits of color data stored in 32 bits per pixel. */
+> +	dev->mode_config.preferred_depth = 24;
+>   	dev->mode_config.helper_private = &vkms_mode_config_helpers;
 >   
-> +static void argb_u16_to_XBGR8888(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-> +{
-> +	out_pixel[3] = 0xff;
-> +	out_pixel[2] = DIV_ROUND_CLOSEST(in_pixel->b, 257);
-> +	out_pixel[1] = DIV_ROUND_CLOSEST(in_pixel->g, 257);
-> +	out_pixel[0] = DIV_ROUND_CLOSEST(in_pixel->r, 257);
-> +}
-> +
->   static void argb_u16_to_ABGR8888(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
->   {
->   	out_pixel[3] = DIV_ROUND_CLOSEST(in_pixel->a, 257);
-> @@ -977,6 +985,8 @@ pixel_write_t get_pixel_write_function(u32 format)
->   		return &argb_u16_to_ARGB8888;
->   	case DRM_FORMAT_XRGB8888:
->   		return &argb_u16_to_XRGB8888;
-> +	case DRM_FORMAT_XBGR8888:
-> +		return &argb_u16_to_XBGR8888;
->   	case DRM_FORMAT_ABGR8888:
->   		return &argb_u16_to_ABGR8888;
->   	case DRM_FORMAT_ARGB16161616:
-> diff --git a/drivers/gpu/drm/vkms/vkms_writeback.c b/drivers/gpu/drm/vkms/vkms_writeback.c
-> index 858df1f89f66..3407b5914694 100644
-> --- a/drivers/gpu/drm/vkms/vkms_writeback.c
-> +++ b/drivers/gpu/drm/vkms/vkms_writeback.c
-> @@ -18,6 +18,7 @@
->   static const u32 vkms_wb_formats[] = {
->   	DRM_FORMAT_ARGB8888,
->   	DRM_FORMAT_XRGB8888,
-> +	DRM_FORMAT_XBGR8888,
->   	DRM_FORMAT_ABGR8888,
->   	DRM_FORMAT_XRGB16161616,
->   	DRM_FORMAT_ARGB16161616,
+>   	return vkms_output_init(vkmsdev);
 
