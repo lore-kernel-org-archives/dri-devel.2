@@ -2,81 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C37EB606A31A
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181FD606A325
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/ckn9yz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSNDcyWY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2979A10E825;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7144510EDDA;
 	Fri, 11 Dec 2026 06:52:39 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB09E10E1CF
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3116F10E825
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 06:52:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A5A0A4428C;
- Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 19B62418A8;
+ Fri, 11 Dec 2026 06:52:33 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796971952;
- b=iQ2uuGtevBd5tPdIx0nsEpioB4X/43Dz2TN+YrUERZBbMc2/oG2WIMSsM/omLXgECNfA
- 6RZr8IXrQxMuVsONNDC1eQJziaTUCaCZP0dwTydglop0/vi/em63eIZ5C1R1BaQAXX4jW
- fR7Rn36OOk46gqWisKzuYuIx6R9v3/Sun7awZUo4M4WUvpG0vLM/neP7vIKAkXd4aJ0zV
- +EkvdE5+5Ineq/SH/IXuv1FRlIUiW8UWLd2iLiwEsSzZKOaiZOyLZiSXjVXvRMBw+deVw
- s990OEWn7Wf1JNY4le1NwAsy1iMjtoYKFAT+diNTTHBeyJH76GwrQjFetrK338IHkeA==
+ t=1796971953;
+ b=GjsbMa2VZPIryc3OXdUanaX1JpHE986KVcYmWW3uV5zfC+IaPl/sKi2kmIID4Zl27AAu
+ MkcGo2RIaelg1aukn7Ln9h0CjcU+uaU+UHr08Q4wxW9YG7u71m8ge/hzbmuovvMvS3Pex
+ U9VNS2Kt+sfF5VIv0UzHb40ZCZOsTMaR508Z4OqwHfPGTr4Q9hrnTEzZ59lVQAz855Dyj
+ x0T2Aw7ENzS97eEvpr2mLSHFscaKwXGeItSRwcWQdC50NNwzpJLoW57KKo5dkoeJOrKDo
+ q3t4p4EW4IOC0ahLPB74R1yVJ+902vkAn95JdEfQKg3ssukH1EQ1zdbnDsJ7hLG9ltA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796971952;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ c=relaxed/relaxed; t=1796971953;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To;
- bh=YrQeWZOzOw0jn+t5sh0QRC8ZEdTIQisfGlK0cH2A0Z8=;
- b=gDCr6iTn8pKHpJklSwas8I90TaPKvUhc+O8txH7QrxKCf1LeBYNbAsatZn8d5Naxurrx
- usVe5vRg7cik5fcO2ooi1UMpAyq1ffR12ecaB4wxVkP/6TuSqKUUMjXLLT0NonQ5z6kpw
- WPqRFvYxwoEoAEyh317eF0C86c2OdrReTcs1Yw17MWMzHtNs34NtqcuxBLgdsQsxafBgc
- B0BcYhKDci/HyyeeCjlVvhqmKJ5E1spXEQMM9Mcgov72dgiaQTXFjjdM7crNmn6t09l/n
- LoE35fmv88wuBAmzTNi50rViGom4wYz8ufidfxXaIBS5unkeZ0AvLfxCOVubyTPHlMw==
+ bh=CbtL8/g8roubCJ+quylrMGxADj6u4JGWuSJuLohMbRs=;
+ b=hemA4NizD5xi0gNH2+s1sgb3YDa6T+/YdeB6VDTWSG36hK98DZ6aHXO0TRGuM56Te0cL
+ 3huHplf/eTyX+oRP+KFAReALGDNGqxha4ymxKlHPK3d2/8yI+HZPbDe8h7ls1kwPHOxYY
+ LF6PXw3b5flsxriBet8xUtWgL9+u4Ph2SAxpaCvrqGe5+nFcmkYcD5Azu4qJprCpskTRT
+ syVGE8mLI2Prir9VlKfn0ZHyr5PW8++6PHsK1vSBIvHpME35+mpVJ9pHPsgl18qxdUUq+
+ IyqtVu5cjDrC+uJn3woz1rvxhvo8xXDIfpFpIWtCA3Ht4/SWqv7/N5GX9TZ4jZiYgTQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 164081F0092B;
+ by smtp.kernel.org (Postfix) with ESMTPS id 79F041F00A07;
  Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796971952;
- bh=YrQeWZOzOw0jn+t5sh0QRC8ZEdTIQisfGlK0cH2A0Z8=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=Z/ckn9yz5lFbVAtNHJKy7oIHx+6njg1n2TKvIIKEUifME+2Cpl32675yfGEELc2gZ
- KLEA26dLj5ih0qBtUj5Sbk9xdTWd7XSDEohmnAJWaXpDxKxDHxPoHB27qNsuo+S14n
- br0DNCH/66aW1HFYIWjq7dhSlHotA7ohwWylAU6JpWpM1aCNd1NvMtAAbsZYP5eDuJ
- D2lYoHM6axKkGBgTY9C5TfYuSzvJug6w0muMTNW5LOJKLyQBKb/+7qG+Q7xrYKlJd/
- 4JujkEdH6a0rwx88j8QR/fVuerQ9e3+pjo3h3KYo3Tsxds2Mg3i5XPPnD5vhab5vO/
- 1T2DA0dVWPIfQ==
+ bh=CbtL8/g8roubCJ+quylrMGxADj6u4JGWuSJuLohMbRs=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=jSNDcyWYsoEp5H9B0OIOQ1w+0xIeNc+p/pMsBNmcLenw+zdvbi59UoX/tUqPZIizJ
+ pGAhEg/Tamn6zhJkbWQZC7OnEkrZOg3wN2+aoS45oCPMkeUYo87zKUZnryZkH9TwI/
+ EBezvstkM7mwSLtGP/QkHoN0oVKrvqMq3bX44G6LXSEqktCwpRNBR3BMmP1oJkYMdx
+ OOdXF1COcyxStmUpStnsmw8s9ce3cYB/AMWXZcedjT2keiyk3xun680xw5lgSpoapf
+ k2pXeJPP88sb2/Nw7xH82GSrTlnQg1eR39+joRNicUeQeZMegGC+uogrA77QDC+GuG
+ peZij6/W4Ij9w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 9C168525A0;
- Fri, 11 Dec 2026 06:52:31 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 099A5525B1;
+ Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: [PATCH 6.12.y 0/3] fbdev mode sysfs fixes for 6.12.y
-Date: Fri, 11 Dec 2026 06:49:03 +0000
-Message-Id: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
+Date: Fri, 11 Dec 2026 06:49:05 +0000
+Subject: [PATCH 6.12.y 2/3] fbdev: clear fb_info->mode before deleting a
+ videomode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN+cG2sC/z2NwQrCMBBEf6Xs2a1N1BT8leIhyW5tRBLJ1qKU/
- ruJgreZx2NmBeEcWODcrJB5CRJSLEXtGvCTjVfGQKWD7rRRWikcHfGCJaPp9ZFP1B/Id1D8R+Y
- xvL5bA5hW6fYNlx+Xp7uxn+tQNZ0VRpdt9FNFwpHmlO5Y+f5/ANv2AbPAPhGfAAAA
-X-Change-ID: 20261211-fbdev-612-6724e5d73dc0
+Message-Id: <20261211-fbdev-612-v1-2-b2142570a17f@certik.com>
+References: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
+In-Reply-To: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
 To: stable@vger.kernel.org
 Cc: Helge Deller <deller@gmx.de>, Melbin K Mathew <mlbnkm1@gmail.com>, 
  linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971743; l=1254;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971743; l=1757;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=7FagwaAw3ADLBw4gNhOjN/4fAg1r2Fe0B6YMdXrEHSs=;
- b=8/9lNwYLleXaqfjoleT9RddTAKrE1mvvdDh+3cgUHJqPs4RlvzsgbsN49NhuYYWAMgOW+gKiX
- EUKFoBeg5b3ACsnRaEq8wrF5lhGkbIgcke7vB58hI33KCP75t6d6fHw
+ bh=08BrUQQFWKEt2riXZC7m5PthXp4dRIBC9vn+UZtEco8=;
+ b=wugMtM3YpUtbdqIFSb8sv4EOvF+3p4NQbWY7OWcYg3HKYyH4OAy8zcbK1kIvnOVFjyMrSsK0G
+ 0qYPUGe0o/pBErMH4WlhjVdOoD28ACZLntj0LiXemVXPNCbThFC0hnD
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -94,44 +93,64 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: dickson.wu@certik.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Three fbdev fixes for CVE-2026-80580 and CVE-2026-80579, in upstream
-order. Upstream tagged them for v7.1+, but 6.18.y already carries all
-three (0991aaea7fe5, 383c62676dde, 1e907f2cfa87) and the same mode
-sysfs code is in 6.12.y.
+From: Melbin K Mathew <mlbnkm1@gmail.com>
 
-1. fbdev: bound mode sysfs output to the sysfs buffer (clean pick)
-2. fbdev: clear fb_info->mode before deleting a videomode (clean pick)
-3. fbdev: serialize mode sysfs access with lock_fb_info(), context
-   adapted for 6.12.y's FB_SYSFS_FLAG_ATTR.
+commit 95e647d2a5304a8fd11f1ba3c8502de700650131 upstream.
 
-Tested on v6.12.121, details in each patch.
+fb_set_var() can delete a mode from info->modelist when userspace
+passes FB_ACTIVATE_INV_MODE through FBIOPUT_VSCREENINFO. The code
+checks that the mode being deleted is not the current info->var and
+that fbcon is not using it, but it does not check fb_info->mode.
+
+fb_info->mode may still point into the modelist entry being deleted.
+If the entry is freed, later mode sysfs reads through show_mode() can
+dereference a stale pointer.
+
+Clear fb_info->mode before calling fb_delete_videomode() when it
+matches the mode being removed.
+
+Cc: stable@vger.kernel.org # v7.1+
+Signed-off-by: Melbin K Mathew <mlbnkm1@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Clean cherry-pick.
+
+Tested on v6.12.121 together with patch 3, see there.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
----
-Melbin K Mathew (3):
-      fbdev: bound mode sysfs output to the sysfs buffer
-      fbdev: clear fb_info->mode before deleting a videomode
-      fbdev: serialize mode sysfs access with lock_fb_info()
+ drivers/video/fbdev/core/fbmem.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- drivers/video/fbdev/core/fbmem.c   |  5 +++-
- drivers/video/fbdev/core/fbsysfs.c | 59 ++++++++++++++++++++++++++++++--------
- 2 files changed, 51 insertions(+), 13 deletions(-)
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261211-fbdev-612-6724e5d73dc0
+diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
+index 044a8f327cc2..d7e197fc120e 100644
+--- a/drivers/video/fbdev/core/fbmem.c
++++ b/drivers/video/fbdev/core/fbmem.c
+@@ -239,8 +239,11 @@ fb_set_var(struct fb_info *info, struct fb_var_screeninfo *var)
+ 		ret = fb_mode_is_equal(&mode1, &mode2);
+ 		if (!ret) {
+ 			ret = fbcon_mode_deleted(info, &mode1);
+-			if (!ret)
++			if (!ret) {
++				if (info->mode && fb_mode_is_equal(info->mode, &mode1))
++					info->mode = NULL;
+ 				fb_delete_videomode(&mode1, &info->modelist);
++			}
+ 		}
+ 
+ 		return ret ? -EINVAL : 0;
 
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+-- 
+2.43.0
 
 
