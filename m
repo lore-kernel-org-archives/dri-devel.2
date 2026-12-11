@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1ED1606A325
-	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4303606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDS/ZXQo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwm2JKb/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 305B3113178;
-	Fri, 11 Dec 2026 02:19:50 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1849310E0E3;
- Fri, 11 Dec 2026 02:19:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 528CF10E0E3;
+	Fri, 11 Dec 2026 02:20:51 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B0CC10E0E3;
+ Fri, 11 Dec 2026 02:20:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CF6D944D1D;
- Fri, 11 Dec 2026 02:19:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96DB41F0092B;
- Fri, 11 Dec 2026 02:19:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A977D61103;
+ Fri, 11 Dec 2026 02:20:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443EA1F0092B;
+ Fri, 11 Dec 2026 02:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955583;
- bh=VP+j3U5KKaPKLbw4SXpXZWtL6dC38ZPlOBqbWReJLJQ=;
+ s=k20260515; t=1796955644;
+ bh=WAX/YMkYLyDs4crCMpvRocmr//G97XaPTTeMfjEx5Zs=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=kDS/ZXQo4mz/mxJ+UaVq5wVRAku/XL9AgSZkJR4a7vGxzDns6iDJAkKzNUwOzexLL
- B6UXyQyxffMQ6ou9ef0fj9aciJ74oTxv1n7/405WDqTRHI0LyqvoNeCruhV4nshUaX
- Alooet0bQlemDxc2Ldy2Pq/8DAHpK+qiVs75VkoLDRr/BDX3WDkuKXx28ZsLdKNEC/
- iFxUGAOFnmV07lmJMBqUzu1NjCF03AMAKojE4YiCJXw5RtDDinXhs2nstbczrUIzoy
- 5wKFLbwT44SjPx07CbjKu/VKgpPrnWqmKPjMk6t27xTH5U1WHRzV0wOsC6BcP4TQ6y
- sABcFif8nEjjg==
-Message-ID: <sashiko-outbox-262359@kernel.org>
+ b=dwm2JKb/Xs8QJK+gb9KYSKE5grGG8p+IVRZN4bKNcia326J4BDjgXHahFpl6uWiaY
+ gt1SBwEP9/xkLrHg9D66G7gRzariva8TlxW+Ts8ssLNsXX1NWS1QT4vRNP+ZI9ni5e
+ Lw2PLpgBJ8Pwn2Yl63pxHhPs/0v3SxFq+IP6j0+Rydp0CiwYpPQTteCxH9VLA2dNf0
+ WWIldUn75dtKbeCxPDzjUHEgX0R2t6TyUf3smidzE7cvJQFOx6pdoXTmfoaIy+hZ4z
+ hkv/+Dp7pv5TKtn8DFYRo+40esgA5ai/NQsneJoY3S8+llxl+Cd4x2LJ/D52Zn7WfB
+ T4TJrUZrGLs2Q==
+Message-ID: <sashiko-outbox-262360@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 14/30] drm/xe: Skip self-copies for borrowed pages on
- defrag copies
+Subject: Re: [PATCH v7 24/30] drm/xe: Add per-device dependency scheduler
+ for IOVA defrag finalize
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-15-matthew.brost@intel.com>
+In-Reply-To: <20261211015728.724000-25-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-15-matthew.brost@intel.com>
+ <20261211015728.724000-25-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:19:43 +0000
+Date: Fri, 11 Dec 2026 02:20:43 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,120 +55,117 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/ttm: ttm_bo_defrag_release_old_tt() adds container fence
-  to ghost resv
-- [Medium] drm/xe: __xe_migrate_copy() omits borrowed-page skipping on
-  non-packed CCS
+- [Medium] drm/xe: xe_bo_defrag_fini() races with iova_sched free_job
+  work on teardown
+- [Low] drm/xe: xe_bo_defrag_init() allocates iova_sched when defrag is
+  unsupported
 --
 
-commit 15147ff3e64e39ef762646592b8812a594152fb0
+commit a5df803d08dd3e60008fa665507c59805d4abd7c
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Skip self-copies for borrowed pages on defrag copies
+drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
 
-This commit passes the source ttm_tt into __xe_migrate_copy() so the defrag
-data pass can compare source and destination page arrays and skip blitting
-borrowed pages.  When all data pages in a chunk are borrowed, it skips batch
-submission and returns the BO's existing reservation fences if no job was
-emitted.
+This commit adds a per-device xe_dep_scheduler (mem.defrag.iova_sched) for
+post-copy IOVA defragmentation finalize jobs, initialized in
+xe_bo_defrag_init() when use_dma_iommu() is true and torn down in
+xe_bo_defrag_fini().
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 580d2a47c0b22..352060f0bc295 100644
+> index 4c1279432c858..eff723dad74ba 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
 
 [ ... ]
 
-> @@ -1613,8 +1628,7 @@ static int xe_bo_defrag(struct ttm_buffer_object *t=
-tm_bo,
->  	else
->  		xe_pm_runtime_get_noresume(xe);
-> =20
-> -	fence =3D xe_migrate_copy_defrag(migrate, bo, res, res, old_xe_tt->sg,
-> -				       need_ccs);
-> +	fence =3D xe_migrate_copy_defrag(migrate, bo, res, res, old_tt, need_cc=
-s);
->  	xe_pm_runtime_put(xe);
->  	if (IS_ERR(fence))
->  		return PTR_ERR(fence);
+> @@ -1528,9 +1529,15 @@ static void xe_bo_defrag_fini(void *arg)
+>  	 * ghost, which eviction at unbind can't find. With the worker disabled,
+>  	 * all such ghosts have already been queued for delayed destruction, so
+>  	 * flush it to tear down the old tt's DMA mappings before the device
+> -	 * goes away.
+> +	 * goes away, while the IOVA finalize scheduler can still signal the
+> +	 * fences it waits on.
+>  	 */
+>  	flush_workqueue(xe->ttm.wq);
+> +
+> +	if (xe->mem.defrag.iova_sched) {
+> +		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
+> +		xe->mem.defrag.iova_sched =3D NULL;
+> +	}
+>  }
 
 [Severity: Medium]
-Can ttm_bo_defrag_release_old_tt() trigger WARN_ON(dma_fence_is_container())
-in dma_resv_add_fence()?
+Can xe_dep_scheduler_fini() race with iova_sched's work_free_job and leak
+completed finalize jobs during teardown?
 
-After xe_bo_defrag() adds the migrate fence to ttm_bo->base.resv with
-DMA_RESV_USAGE_KERNEL, ttm_bo_defrag() calls ttm_bo_defrag_release_old_tt()
-(added in commit "drm/ttm: Add ttm_bo_defrag()"):
+flush_workqueue(xe->ttm.wq) only synchronizes with s_fence->finished
+signaling, which happens in drm_sched_job_done() before work_free_job is
+queued or executed on iova_sched's private ordered submit_wq:
 
-drivers/gpu/drm/ttm/ttm_bo_util.c:ttm_bo_defrag_release_old_tt() {
-	...
-	ret =3D dma_resv_get_singleton(bo->base.resv, DMA_RESV_USAGE_KERNEL,
-				     &fence);
-	if (!ret && fence) {
-		...
-			dma_resv_add_fence(&ghost->base._resv, fence,
-					   DMA_RESV_USAGE_KERNEL);
-	...
-}
+teardown                          iova_sched submit_wq
+xe_bo_defrag_fini()               drm_sched_run_job_work()
+                                    drm_sched_job_done()
+                                      drm_sched_fence_finished()
+  flush_workqueue(xe->ttm.wq)
+  xe_dep_scheduler_fini()
+    drm_sched_entity_fini()
+    drm_sched_fini()
+      drm_sched_wqueue_stop()
+        pause_submit =3D true
+        cancel_work_sync(
+          &sched->work_run_job)       drm_sched_run_free_queue()
+        cancel_work_sync(
+          &sched->work_free_job)
+      !list_empty(&pending_list)  <-- job leaked, dev_warn()
 
-If bo->base.resv also holds another unsignaled DMA_RESV_USAGE_KERNEL fence
-(for example from xe_pt_update_ops_run()), dma_resv_get_singleton() returns
-a dma_fence_array container, hitting WARN_ON(dma_fence_is_container(fence))
-in dma_resv_add_fence().
+drm_sched_entity_fini() only waits on entity->entity_idle (completed
+before drm_sched_fence_finished()), and drm_sched_wqueue_stop() sets
+pause_submit =3D true and cancels work_free_job without running it.
 
-Should ttm_bo_defrag_release_old_tt() use dma_resv_copy_fences() as
-ttm_bo_pipeline_gutting() does instead of adding a singleton fence?
+Because xe_dep_scheduler does not implement .cancel_job, any job left on
+sched->pending_list is leaked and triggers a dev_warn("Tearing down
+scheduler while jobs are pending!") warning.
 
-[ ... ]
+Draining iova_sched's pending_list or flushing its submit_wq before
+calling xe_dep_scheduler_fini() would avoid this.
 
-> diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migr=
-ate.c
-> index e1ca896c0f310..1516985c93879 100644
-> --- a/drivers/gpu/drm/xe/xe_migrate.c
-> +++ b/drivers/gpu/drm/xe/xe_migrate.c
+> @@ -1570,6 +1577,19 @@ int xe_bo_defrag_init_early(struct xe_device *xe)
+>   */
+>  int xe_bo_defrag_init(struct xe_device *xe)
+>  {
+> +	if (use_dma_iommu(xe->drm.dev)) {
+> +		struct xe_dep_scheduler *iova_sched;
+> +
+> +#define XE_BO_MAX_IOVA_DEFRAG_JOBS	16	/* Picking a reasonable value */
+> +		iova_sched =3D xe_dep_scheduler_create(xe, NULL, "xe_iova_defrag",
+> +						     XE_BO_MAX_IOVA_DEFRAG_JOBS);
+> +#undef XE_BO_MAX_IOVA_DEFRAG_JOBS
+> +		if (IS_ERR(iova_sched))
+> +			return PTR_ERR(iova_sched);
+> +
+> +		xe->mem.defrag.iova_sched =3D iova_sched;
+> +	}
+> +
+>  	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
+>  }
 
-[ ... ]
+[Severity: Low]
+Should this also be gated on xe_bo_defrag_supported(xe)?
 
-> @@ -1359,6 +1417,14 @@ static struct dma_fence *__xe_migrate_copy(struct =
-xe_migrate *m,
->  		!defrag_copy;
->  	bool copy_system_ccs =3D copy_ccs && (!src_is_vram || !dst_is_vram) &&
->  		!defrag_ccs && !defrag_copy;
-> +	/*
-> +	 * On the defrag data pass the new (destination) tt may have borrowed
-> +	 * already beneficial-order pages from the old (source) tt, so skip the
-> +	 * self-copy for any page they share. Compare the tt page arrays at the
-> +	 * matching offset.
-> +	 */
-> +	struct ttm_tt *dst_tt =3D dst_bo->ttm.ttm;
-> +	bool skip_borrowed =3D defrag_copy;
+Every other defragmentation path checks xe_bo_defrag_supported(xe), and
+its inputs are already initialized when xe_bo_defrag_init() runs.
 
-[Severity: Medium]
-Should XE_MIGRATE_COPY_DEFRAG_CCS also skip borrowed pages on the non-IOVA
-path?
-
-Because skip_borrowed is only set for defrag_copy, a partial defrag of a
-FlatCCS BO on an Xe2+ iGPU without DMA-IOMMU still walks the full BO in
-4 MB chunks during the CCS pass, submitting GPU CCS self-copies over all
-borrowed pages on every pass.
-
-This also defeats the trailing-CCS-only singleton fallback added below in
-__xe_migrate_copy().  Since xe_bo_defrag() only runs on XE_BO_FLAG_SYSTEM
-BOs, xe_bo_needs_ccs_pages() is only true when !IS_DGFX(xe), which makes
-need_ccs always true in xe_bo_defrag().
-
-As a result, xe_migrate_copy_defrag() always runs the full CCS pass instead
-of returning the data pass's singleton fence, discarding it on success or
-stalling on unrelated DMA_RESV_USAGE_BOOKKEEP fences in dma_fence_wait() if
-the CCS pass fails.
+Without that check, IOMMU-DMA devices with defragmentation disabled
+still allocate an unused scheduler, a private WQ_MEM_RECLAIM workqueue,
+and an idle rescuer kthread, and can fail probe if that allocation fails.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D14
+00-1-matthew.brost@intel.com?part=3D24
