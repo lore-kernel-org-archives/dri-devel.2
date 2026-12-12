@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD702606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 14:56:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E168606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 15:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0u78QQ8
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=e+VFcZZO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0FFA810E568;
-	Sat, 12 Dec 2026 14:56:10 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C4C510E568
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 14:56:04 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 67ED36181C;
- Sat, 12 Dec 2026 14:56:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1FE1F00936;
- Sat, 12 Dec 2026 14:56:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797087363;
- bh=r6ZOXyBb4ww0CfWeVx55PxKJmFPAYQZ3iFSTiixT/n0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=S0u78QQ8et/EdDYGkbKsREUeUrQaxbBSJULawLq32vDX/K2fpc/qLUdqm10fS2DbW
- pNWWKSeuTkyZWwHh1ye7rySFrkHvMG/lyw1/b8pPNiyzQ1u0iIXiuqg5ZdKe6Q8ElN
- eRWBtNXfUyA5hmbK0tEgIDb4ayWS0w3DDXLFpXYRB2i5sJYMZ8xce26kplRaIWi+E7
- NVb1qjE39jk9ePVLmqY2dKV6kPl0dzhIDlXmY4HpwuL/cfv7JK7Z6QKpvWYfiZLbPf
- zfk7sAE9gEF9V6BGQWuG1pNqQAnliKl0ckH5Rt7YckD39zR+WSof5+FwtlAyXeaNwX
- uoUyGEE0lVDqw==
-Message-ID: <sashiko-outbox-265681@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/mgag200: Stop connector polling before device
- teardown
-To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261212144128.218809-1-23159100078@stu.xidian.edu.cn>
-References: <20261212144128.218809-1-23159100078@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 712AB10E58B;
+	Sat, 12 Dec 2026 15:00:23 +0000 (UTC)
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com
+ [45.254.49.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E74A10E7AF;
+ Sat, 12 Dec 2026 15:00:15 +0000 (UTC)
+Received: from AAStation.lan (unknown [58.206.232.49])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70b06236c;
+ Sat, 12 Dec 2026 23:00:11 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] drm/radeon: initialize backlight data before registering
+ device
+Date: Sat, 12 Dec 2026 23:00:09 +0800
+Message-ID: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:56:02 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ac4cae403a1kunm52779f08120ce8
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHRgZVhoaHx5LGkkfS0NPS1YeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+ NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=e+VFcZZOMm9wITMpa06VVCp5SQnOGxQ9NS0Bn90iZVQzKBmNoHUVyzKbwiwVHE+JAM5i1cIPy8mqiajDJ/4R03RIN9rUTWj9BSMBWwJkQUurESJPIKK6CF0j++bhsRP+j+nhxWecYAwjHJ8/29fbOdIs+9bFdCff/LPVD6t3Gqk=;
+ s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
+ bh=UpjbDzpVYdHePjHZJ2+oddH9aqsHY0Q9wfDOX3SDKpg=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,108 +51,100 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/mgag200: open-fd connector probe race with
-  drm_kms_helper_poll_fini()
-- [Low] drm/mgag200: direct manipulation of internal output_poll_work
-  field
---
+radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
+which does not zero the memory, and registers the backlight device
+before assigning pdata->encoder.  backlight_device_register() creates
+the sysfs attributes, including actual_brightness and brightness, so
+userspace can call radeon_legacy_backlight_get_brightness() or
+radeon_legacy_backlight_update_status() while pdata->encoder still
+holds uninitialized heap data.  Both callbacks dereference that
+pointer.  KASAN reports the read, and the same callback then faults
+on the stale value and kills the accessing task:
 
-commit dbfd11381ceba153491f9a98f15f0e97d2d166d2
-Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
+ BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
+ Read of size 8 at addr ffff888009456000 by task cat/945
+ Call Trace:
+  <TASK>
+  radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
+  actual_brightness_show+0x5d/0xc0
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  do_sendfile+0x5a2/0x670
+  __x64_sys_sendfile64+0x142/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
 
-drm/mgag200: Stop connector polling before device teardown
+Move the assignment of pdata->encoder and the backlight level and
+polarity setup before backlight_device_register().  The setup reads
+RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
+path and does not affect error handling: when registration fails,
+pdata is still freed as before.
 
-This commit disables dev->mode_config.output_poll_work and calls
-drm_kms_helper_poll_fini() on both drm_dev_register() failure and PCI
-device removal so connector polling does not outlive the device.
+Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-> diff --git a/drivers/gpu/drm/mgag200/mgag200_drv.c b/drivers/gpu/drm/mgag=
-200/mgag200_drv.c
-> index dfae5812284dd..d294aff97074c 100644
-> --- a/drivers/gpu/drm/mgag200/mgag200_drv.c
-> +++ b/drivers/gpu/drm/mgag200/mgag200_drv.c
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
+QEMU's ati-vga device (model=rv100) and the radeon module built from
+the same tree.  The driver was loaded with backlight=1
+connector_table=2; a kretprobe on backlight_device_register() held the
+probe for 1 s after registration, and a reader on the second CPU read
+actual_brightness during that window:
 
-[ ... ]
+- unmodified driver: KASAN use-after-free in
+  radeon_legacy_backlight_get_brightness() and the subsequent NULL
+  dereference in the same callback, 3/3 runs
+- with this patch applied: no report and the probe completed, 1/1 run
 
-> @@ -275,8 +277,11 @@ mgag200_pci_probe(struct pci_dev *pdev, const struct=
- pci_device_id *ent)
->  	dev =3D &mdev->base;
-> =20
->  	ret =3D drm_dev_register(dev, 0);
-> -	if (ret)
-> +	if (ret) {
-> +		disable_delayed_work_sync(&dev->mode_config.output_poll_work);
-> +		drm_kms_helper_poll_fini(dev);
->  		return ret;
-> +	}
+The module builds with no warnings before and after the patch (W=1 V=1,
+x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
+order is unchanged and the patch applies.
 
-[Severity: Low]
-Should mgag200_drv.c reach directly into dev->mode_config.output_poll_work
-here and in mgag200_pci_remove()?
+A reproducer is available privately on request.
 
-output_poll_work is an internal field managed exclusively by
-drivers/gpu/drm/drm_probe_helper.c alongside poll_enabled and poll_running.
-Calling disable_delayed_work_sync() directly leaves the work item
-permanently disabled behind drm_probe_helper.c's back while poll_enabled
-and poll_running stay true across drm_dev_unregister().
-
-Because the underlying poll teardown race affects every DRM driver that
-uses connector polling, permanently disabling output_poll_work belongs in
-drm_kms_helper_poll_fini() rather than in mgag200_drv.c.
-
-[ ... ]
-
-> @@ -291,7 +296,10 @@ static void mgag200_pci_remove(struct pci_dev *pdev)
->  {
->  	struct drm_device *dev =3D pci_get_drvdata(pdev);
-> =20
-> +	/* An open DRM file can still probe a connector during teardown. */
-> +	disable_delayed_work_sync(&dev->mode_config.output_poll_work);
->  	drm_dev_unregister(dev);
-> +	drm_kms_helper_poll_fini(dev);
->  	drm_atomic_helper_shutdown(dev);
->  }
-
-[Severity: Medium]
-Can an open DRM file probing a connector race with
-drm_kms_helper_poll_fini() here and trigger a warning?
-
-mgag200_pci_remove() calls drm_dev_unregister() rather than
-drm_dev_unplug(), so an existing DRM master can still run
-DRM_IOCTL_MODE_GETCONNECTOR under dev->mode_config.mutex while
-drm_kms_helper_poll_fini() clears poll_running and poll_enabled without
-that lock:
-
-CPU0                              CPU1
-mgag200_pci_remove()              drm_mode_getconnector()
-  ...                               mutex_lock(&mode_config.mutex)
-  drm_kms_helper_poll_fini()        drm_helper_probe_single_connector_modes=
-()
-    drm_kms_helper_poll_disable()     if (mode_config.poll_enabled)
-    mode_config.poll_enabled =3D false
-                                      drm_kms_helper_poll_enable()
-                                        drm_WARN_ON_ONCE(!poll_enabled)
-                                          <-- triggers warning
-
-If CPU1 enters drm_kms_helper_poll_enable() between poll_disable() and
-clearing poll_enabled, it also leaves poll_running set to true after
-poll_enabled is cleared.  The same unlocked teardown race exists on the
-drm_dev_register() error path in mgag200_pci_probe().
-
-Unplugging the device with drm_dev_unplug() or synchronizing poll_enabled
-teardown inside drm_kms_helper_poll_fini() would close this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212144128.2188=
-09-1-23159100078@stu.xidian.edu.cn?part=3D1
+diff --git a/drivers/gpu/drm/radeon/radeon_legacy_encoders.c b/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
+index 1f82e2b57f5d..a7f45786b034 100644
+--- a/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
++++ b/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
+@@ -405,13 +405,6 @@ void radeon_legacy_backlight_init(struct radeon_encoder *radeon_encoder,
+ 	props.type = BACKLIGHT_RAW;
+ 	snprintf(bl_name, sizeof(bl_name),
+ 		 "radeon_bl%d", dev->primary->index);
+-	bd = backlight_device_register(bl_name, drm_connector->kdev,
+-				       pdata, &radeon_backlight_ops, &props);
+-	if (IS_ERR(bd)) {
+-		DRM_ERROR("Backlight registration failed\n");
+-		goto error;
+-	}
+-
+ 	pdata->encoder = radeon_encoder;
+ 
+ 	backlight_level = (RREG32(RADEON_LVDS_GEN_CNTL) >>
+@@ -441,6 +434,13 @@ void radeon_legacy_backlight_init(struct radeon_encoder *radeon_encoder,
+ #endif
+ 	}
+ 
++	bd = backlight_device_register(bl_name, drm_connector->kdev,
++				       pdata, &radeon_backlight_ops, &props);
++	if (IS_ERR(bd)) {
++		DRM_ERROR("Backlight registration failed\n");
++		goto error;
++	}
++
+ 	if (rdev->is_atom_bios) {
+ 		struct radeon_encoder_atom_dig *lvds = radeon_encoder->enc_priv;
+ 		lvds->bl_dev = bd;
