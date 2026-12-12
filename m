@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C47606A31A
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 00:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86573606A31A
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 00:22:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AjqyhNYI
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aqRcn5Ez
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44A2010E095;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 44A8610EAD5;
 	Sun, 13 Dec 2026 00:22:09 +0000 (UTC)
 Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com
  [165.173.182.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2429510EAD5
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 00:22:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 07B4B10E095
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 00:22:02 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; t=1797121311; cv=none; 
  d=zohomail.com; s=zohoarc; 
- b=g9vnI3O0AbGC8qdUKC+ExrVJeQ1NPb32fXk61wRv4wZyofPZCRL0Xr0xjgeZtLepuHTaWl53CuoY8WK5hyclZVfrtvg63ZZB45Jjcv8bFb4zV/18rWoE3SEApmA9hB3emjBWZkglpMNiI+KGRVbRYIsKwe+3l8tf48eYw1+sbaY=
+ b=PDsiaA/fEI5NDMiPNUa+zvRi+aN0oOkOHtID2YO1QI7TdbCG2Xz4/pJvVUKCOEKmllI2dMDTI7yLrqe2Nq5srOwqVJIHfuHzmOeeijbUzdtyGRHlPqKWR+42jZQxg8ZsFMIIoTEU3Bj5z0cNJa8UUW3bhR33HUa6keckdNgwDPE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
  s=zohoarc; t=1797121311;
  h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=gLlLKY0lctnNPe8JnN2ZcNv15lipRSJETZh6cjAeQoI=; 
- b=iWpZzld7YbBwfOf97S2LYATKGR+txR3qCRCVFQxL3mnXGi/lyzpd33y+HowbDkyiDbzRU49tLmZmABbjiIuKMopHNvk0P7T1iO6BUywV7vLE1EA2RYQmfOZMpGDnb0VSC8HOSks7inOfvy2nYAVknDvf1fCcQO5OoQYlM3/03Zc=
+ bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; 
+ b=gBnD2TIqsT4f1aELKvpTPlPYwjA7oPTgwQlNa4r4+La8x3tg+4QfX++WEHMA/5FZFXeVH3Jlk6uyA0WdQOl9z0YoJf064otTiwaC7M2dy0ZOOZXryt4utHxYLXVhq/DT0zX81Cv4BMEmgLVXo3+mb12N0mkFgPQAnvovk5WvhKE=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
  dkim=pass  header.i=collabora.com;
  spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
  dmarc=pass header.from=<sebastian.reichel@collabora.com>
 DKIM-Signature: a=rsa-sha256;
- b=AjqyhNYILQNi2jh9j61ZPgqpfOt6fntgGQtIcBlapxnlJu3wcRo4gxxstfTjiVIw9buytGc15Azb5yJ6I8jwwMTfcFXzbr24EOLl70F9ICNxvlN1TOs/qiT4HKwdxu5g6xF6vUBJdpjIxSffjHcwsqKc9SYktltM5aiuIiKNeWw=;
+ b=aqRcn5EzQIZ/vKBXzU1mIBOTFCioPiyVgNACWq5HrmGhvEeWu6cm6OfPgW5Xu6HbLrkglJDRZP5eR7yhqYGP0nl1jJHM7+H/KEVhU+uIJ7m/heR5c5S9HRK1d9lWKENBwuRAOE0dSOC7Ic/Ih7J4Bn4V1hwxB85I9T6ZoX/LGZ0=;
  c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=gLlLKY0lctnNPe8JnN2ZcNv15lipRSJETZh6cjAeQoI=;
+ bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797121309269457.8409863969191;
- Sat, 12 Dec 2026 16:21:49 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1797121308742292.430739688116;
+ Sat, 12 Dec 2026 16:21:48 -0800 (PST)
 Received: by venus (Postfix, from userid 1000)
- id 08C5DDBA308; Sat, 12 Dec 2026 19:17:45 +0100 (CET)
-Date: Sat, 12 Dec 2026 19:17:45 +0100
+ id D5AECDBA309; Sat, 12 Dec 2026 19:22:55 +0100 (CET)
+Date: Sat, 12 Dec 2026 19:22:55 +0100
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Sandy Huang <hjc@rock-chips.com>, 
@@ -56,22 +56,20 @@ Cc: Sandy Huang <hjc@rock-chips.com>,
  Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, 
- kernel@collabora.com, linux-arm-kernel@lists.infradead.org, 
- Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>
-Subject: Re: [PATCH v12 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
- timeout race condition
-Message-ID: <ax2PbRnvYodoIVPL@saturn>
+ kernel@collabora.com, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
+Message-ID: <ax2P0PS8Jhbr-vey@saturn>
 References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
- <20261114-synopsys-dw-dp-improvements-v12-6-d42d3dc5bdd4@collabora.com>
- <20261122150948.GA2881876@killaraus.ideasonboard.com>
+ <20261114-synopsys-dw-dp-improvements-v12-16-d42d3dc5bdd4@collabora.com>
+ <20261122151518.GB2881876@killaraus.ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="ubtekdfs443ub2au"
+ protocol="application/pgp-signature"; boundary="4e5nf6lxujkjyte6"
 Content-Disposition: inline
-In-Reply-To: <20261122150948.GA2881876@killaraus.ideasonboard.com>
+In-Reply-To: <20261122151518.GB2881876@killaraus.ideasonboard.com>
 X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/295.760.39
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
 X-ZohoMailClient: External
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,7 +82,7 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
 	DKIM_INVALID,DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
@@ -92,114 +90,81 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---ubtekdfs443ub2au
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+--4e5nf6lxujkjyte6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v12 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
- timeout race condition
+Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
 MIME-Version: 1.0
 
 Hi,
 
-On Sun, Nov 22, 2026 at 05:09:48PM +0200, Laurent Pinchart wrote:
-> On Sat, Nov 14, 2026 at 06:00:39AM +0100, Sebastian Reichel wrote:
-> > The DP AUX transfer method uses a completion triggered by an interrupt,
-> > which can timeout. If the function runs into the timeout and the
-> > interrupt fires afterwards, the following DP aux transfer completion
-> > would trigger immediately without waiting for the interrupt. This in
-> > turn means the next one would also be broken and so on.
-> >=20
-> > Fix this potential issue by re-initializing the completion directly
-> > before sending the AUX command.
-> >=20
-> > As this is racy (the interrupt might arrive between the completion
-> > re-init and the new command being programmed), also reset the AUX
-> > controller on timeouts and synchronize pending interrupts to guarantee
-> > that there are no pending AUX transfers when the dw_dp_aux_transfer()
-> > returns.
-> >=20
-> > Due to lack of a sink, which generates AUX timeouts, this change is
-> > effectively untested.
-> >=20
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller supp=
-ort library")
-> > Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> > ---
-> >  drivers/gpu/drm/bridge/synopsys/dw-dp.c | 8 ++++++++
-> >  1 file changed, 8 insertions(+)
-> >=20
-> > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/=
-bridge/synopsys/dw-dp.c
-> > index 7351b70bdac9..df0b98cbbaab 100644
-> > --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> > +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> > @@ -1465,6 +1465,8 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_a=
-ux *aux,
-> >  	if (WARN_ON(msg->size > 16))
-> >  		return -E2BIG;
-> > =20
-> > +	reinit_completion(&dp->complete);
-> > +
-> >  	switch (msg->request & ~DP_AUX_I2C_MOT) {
-> >  	case DP_AUX_NATIVE_WRITE:
-> >  	case DP_AUX_I2C_WRITE:
-> > @@ -1491,6 +1493,12 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_=
-aux *aux,
-> >  	status =3D wait_for_completion_timeout(&dp->complete, timeout);
-> >  	if (!status) {
-> >  		dev_err(dp->dev, "timeout waiting for AUX reply\n");
-> > +		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,
-> > +				   AUX_RESET, FIELD_PREP(AUX_RESET, 1));
+On Sun, Nov 22, 2026 at 05:15:18PM +0200, Laurent Pinchart wrote:
+> On Sat, Nov 14, 2026 at 06:00:49AM +0100, Sebastian Reichel wrote:
+> > Explicitly suspend the DP controller when the system goes to sleep and
+> > more importantly resume it properly after system sleep exit to recover
+> > USB-C HPD register state, which is lost when the system goes to sleep.
 >=20
-> As this is just one bit, I'd find
->=20
-> 		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,
-> 				   AUX_RESET, AUX_RESET);
->=20
-> more readable. Same below with s/AUX_RESET);/);0/. Up to you.
->=20
-> > +		usleep_range(10, 20);
->=20
-> fsleep() uses udelay() for delays up to 10=B5s included. Is there a
-> particular reason to sleep ?
->=20
-> Please also document somewhere (the commit message is fine) where the
-> value of the delay comes from.
->=20
-> > +		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,
-> > +				   AUX_RESET, FIELD_PREP(AUX_RESET, 0));
-> > +		synchronize_irq(dp->irq);
-> >  		return -ETIMEDOUT;
-> >  	}
+> When the system goes to sleep, the display controller should shut down
+> the whole pipeline in an orderly manner, and restart it when the system
+> wakes up. This should call dw_dp_link_disable() and
+> dw_dp_bridge_atomic_enable() respectively, which should in turn (with
+> patch 14/23 applied) runtime-suspend and resume the device. Why is there
+> a need for this patch ?
 
-Thanks, I will take these comments over in v13. FWIW the sleep time
-is taken over from the existing full-reset function.
+dw_dp_link_disable() does not runtime PM disable. It does runtime PM
+_autosuspend_. So if the system suspends within 500ms afterwards the
+DP controller is still RPM resumed.
 
 Greetings,
 
 -- Sebastian
 
---ubtekdfs443ub2au
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> >=20
+> > diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/dr=
+m/rockchip/dw_dp-rockchip.c
+> > index 99d948a7c51f..4cfb40494379 100644
+> > --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> > +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> > @@ -269,6 +269,7 @@ static int dw_dp_rockchip_runtime_resume(struct dev=
+ice *dev)
+> > =20
+> >  static const struct dev_pm_ops dw_dp_pm_ops =3D {
+> >  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime=
+_resume, NULL)
+> > +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_r=
+esume)
+> >  };
+> > =20
+> >  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data =3D {
+>=20
+> --=20
+> Regards,
+>=20
+> Laurent Pinchart
+
+--4e5nf6lxujkjyte6
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdj8gACgkQ2O7X88g7
-+ppW5g/9Hdo3Wty2FsSxSDtn3TFaFbIqvPQ/b6ZOC6qd/Q162j33yiRj4LhMkejK
-6LTfqJwtkLIBqhYK7gTeEi0UQIXNwTObGC+ESUxU+7lpkkxsGH0Yfbv83HbS/FGD
-+oFrWJEtARD07ph+gHzb/iXlYZSRS0o9vzE5gaNeNUuvdbqA6ju+rczg7gIvkmy1
-QfM+64PuBkqVVHIlL+i/C+HsMQgDyZLGNRpVElqDuQkfGr+JkFsG5kDsCsLuWOG4
-MaE4wPy96JnQA80uocYfZZn8USsho9fhrB9e9l240YGbY8zrfVBqwVd749Cpr4DY
-5XE+BWcAKX2WweSiF6O4HPIbuW36iLs9fjGd50axZZLdHIfCW/5VemCgH2xk/hiT
-dljScegjNjKTBfRWvHCJokHZsADE4rZw231nhoGrum3zQQ3aOGL9B8WoKoqr4WEv
-WAyFw6jnccEU9sSr+lCxbjarq2tMpwaITTDKChRHuHKafGfWwqYGiij0WUxLdQJZ
-hv2/ZBQsLjEB5cRP+eY2pT3HRejCelMWyKBgOUVKE8tmaqsLHLnpxTjfnQhLKyoe
-RqK8iYEK6WSCHdwz7CrychcSfgtOhHHCBOvtbuvo8Qtdk3OIQMG+y9bj6Y2tOjj6
-8QSCLDlfbfxBUR1STfo6fWqIdiF32DUoI8/zVYxcqWVp9dSQfpA=
-=CKBc
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdkP8ACgkQ2O7X88g7
++pqDmg/+KjAApjWjtxdQ/PlFG7RC8pspeWAQL2NqrA59pvfS/Ni4GGMI3N1llKwR
+d7/dcHf4y7zshLPtwowbFxIEu2HYxrERdp2wSpFfMT5hT//b30keJZF2sl8OWD3Y
+B/ntxEZuf3pjfO7nO0a+Tx2L7nPpoel9L8re5JPoUN6DWhsNEnnQgDC6xxC2OvNo
+BF7L9HJpQSjeKIoitcF+3dGmhlVrl2BKoEVMoLUDu5A1/DxIHVG9aZXNo2A97qdL
+0eCaaNoWJAxvkttyZHinlJWqv5CKFNhoapucBFvtXoZXHjccN1j0RGwYLfr1pNlu
+/pYC13KdHH7QPQ3/nRKjSw/B5FCTwlCGCgp1cCfxsIpNoHmBsq93b/B2cD3IMTXc
+uQ/hzAFwpQa86Mu8eiKOKrollF6HGR7TJTCXOtpkrxRxfTA2OPqUbfC4A1cNUYC2
+Fvmag0oZ9tEaDZwOOAgbySZK34HaBzqXA+STToP67pOjFFSoyTfQ/MBDF0N3cBnA
+M+DgGkfrOJw5py51FRn3MfhhkjD4gsW+GFxtMEwrcccwHeKoN4S/bzVpF7KySiqa
+XguC5XTjRCQQtpCY5KuADwAi7T39K+fzCy4ts2W2UhaJOBYND6Dx/KFVVqnkgrPh
+ZUrcvu+ts2m/Eot8ks2PzViqkso4u4Oc5PN/L2tWdeWbf3vUHXM=
+=LQQx
 -----END PGP SIGNATURE-----
 
---ubtekdfs443ub2au--
+--4e5nf6lxujkjyte6--
