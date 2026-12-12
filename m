@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFD960A2616
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CD360A3824
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OWrmAFgK
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ABF/Zxjk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26B0910E196;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D21E10E1D8;
 	Sat, 12 Dec 2026 18:26:17 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21D8F10E1D8
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 753DF10E3C3
  for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:26:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
  s=mail; t=1797099969;
- bh=vExs18SpAoBl8pfjZY48sNyR2NKDjbByJsTYt//7Zv4=;
+ bh=dLxXkGVRJdx/DiRFHMjn0aUZGlM1XxO8tNcb13Dy8Eo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=OWrmAFgKOEKOkcLabX3y9DoQL+z0x/E8LZrzkyaRZ9AuO6TvNIb/Li90XQafaSzJ5
- jw8arbkTINVpo6sCrd/gnbP7oVM0onEoN+4gY5ngk8W9uykszjFML5pqV6MAMJve+F
- vF1F9a35LLl1voO2VGOp6oyMHwgHqVOUVJAfnr9u/2TxCAGPlMhQ4FKsxKgrSwkBsk
- J9/b7ojA7avm5PH4XjAbrBiSKFcn8BHTIAOwUC51Ets548xbyyqZTcDODUEsHSotTL
- uU1D1zmwMbTU0IgLayZZoYxH6AOoZ3o2j0NOCwON7QeyV/ox8hpsFVJhvce1zl0cqq
- Kn8+nbFRwYLnw==
+ b=ABF/ZxjkKWkdk/ZCtYl1k9qOXiHinnm9eiY2McFHsGtZdTlUT4dYz84BiYHnuGOCs
+ MjTj6msFl0d/qPWLmdMQLbV0ZESBhF/S/70syjI07Mj9c0AJ1OX45zVx+gtja0ZrC8
+ Inqd4WGgZ9PEttH60V1jPPUnmC1A7CCMEB13mjQNdeC7RFwBczzDQ1ENe62XtV9m44
+ vLf0pv6GcNWgXoZbb9Vv8ps/qEiKeuYyNsuHoSaBN7GJ3Ycpm4zUs1X1ELQFKspqLB
+ lgJphGfpywpbbR+VgJWxVERjB/AdcKo/1hR6By/i1ZplLDccPV4VBWxng29Po6G/EC
+ q9DE5+DC2HVUw==
 Received: from jupiter.universe (unknown [100.64.1.62])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested) (Authenticated sender: sre)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 6A63917E03CC;
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 6E09217E0E71;
  Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
- id 1DE95480031; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+ id 1F968480038; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:49 +0100
-Subject: [PATCH v13 02/23] drm/bridge: synopsys: dw-dp: Fix incorrect
- resource lifetimes in bind callback
+Date: Sat, 12 Dec 2026 19:25:50 +0100
+Subject: [PATCH v13 03/23] drm/bridge: synopsys: dw-dp: Fix error handling
+ for DP link enablement
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-2-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-3-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -64,23 +64,24 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Sashiko <sashiko-bot@kernel.org>
+ Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>, 
+ Ricardo Pardini <ricardo@pardini.net>, Andy Yan <andyshrk@163.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10804;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2525;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=vExs18SpAoBl8pfjZY48sNyR2NKDjbByJsTYt//7Zv4=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcDPKMktQLyp38HDBzbA+VggGEE1NboNm
- 2TGoWIY03JpQYkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaNpcP/iDP4JuJgNG0eXJjhCM1Bon3j5yAmeuYGh45yJk2NfPR7SHnyoLotoVNIhUywWIlKNE
- Cpwi/dpeMqBd5KSaojTcwdpV4XxQPpPdVda3gh5AUPZlbL9BnviHg/zY/oZLZbR+QMCMsSfoKIw
- OvlyI5S2WmTf8JkMwpKIWShxbVIKq0D5dI2SKIn2vjx/Bih0M8Xim/JVNsuu4jsx4FlTUjj5XtE
- LSthJ4/6lIHcYSM3Lv5a1cVZRnqoopyFadrdjMBpfwrSzvmkoawe580RKABnlSSsPC0h77bGRlJ
- DsQIxuDrdtXkWcihoo5Leb+4wzlI2rBpcf3lVAOfaaByGBXPu6kLo4YLjxVbDMkJcdxMdfUvc19
- tzB74IrysuJaEfJjkbYSXn0dhGLzAOUFGsxt1s4iLO7M89s2n64CmZgqEVoHdKYV4VYaIF9ctzw
- Qw9oOuPUbqEDoi5fROLudufoBuemDQjtZHYfADUeJPZyHjZeD7dgD3axgQVbbsDTXNA5bE+l0DZ
- lOdKMTSRR5ZioM9tx2p2c4W+lB8+i6lFsDCIn64j/pT7ZQsYKHmMUI69Sw5gEMJYtg4WnTn/eqs
- pUGepMd7f/BokqkF5uRnC4oJY0MmEmu42cLa6IZ9jcobpf5yw2OiH4B3iTShbLk5dQIycoegWWY
- GTpiUV3JqmnsJFXcYDRgk1w==
+ bh=dLxXkGVRJdx/DiRFHMjn0aUZGlM1XxO8tNcb13Dy8Eo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBDGDUEKhjuU75sMooNZDLr3Q2u2y9Tl
+ Dedubz+KHXlN4kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qa3g0P/jyz3iJst+7AQX8W0+a59JL9r9XoqS5pJtMkhBddH2GQs2LpfK+Uo6huLtzxr+fdnmu
+ Pu1LQyS9RfqgSaxDRBKpxd5sVIA2lh1/BspXXVCxhaT54KLV1gVPLN2/04dMT2TAjk4H5MZv/8t
+ Kb7GU28HiBRw0KM5HtF99tIL627UZ+77DTuMWNH6mlD9IYE27zvScdirxnA0LdfJgMFXodokF+G
+ Hu6tafZo+1HK4ZUaxT2MfcNzSXt2aeuWITlg1W+WRuT01lIa3Mvmm0rUAS/ydMpy0nsP8xHP9H6
+ 3YEc5YqHcevJ8BS/HBf5Z9awoKcCcYXh8aznoh9t6VQjEAERXxzdQBeU7wKCA1g0DSIN5RQNNa2
+ 7sJGcCaKI4B4l0GkzLSPiN8fCeR3fZnC8k5jnR07JGwV4XGCsHIoP3zd4gW4M7jyo09t+PO74bq
+ x25juhyLuMQvGxFnnRp3yWCjI69O+RyBDyf0t+WouvlEJ7w8ihsyeuM2QytCO19D4EGF1h5Vg/1
+ gOROPe5PlC5kQhraYYl2J+ZNbItGKio5vVlRqQOgOxT9LdrUxmo78gfH4839bMh5sLI1/bLjjPU
+ nS6TOxthWIUQNmyPSREwr53YtCG9jaFvW5Cz590jF32j8fwJ1c94LIOuz+NH+/IOXyQOwKx/NsW
+ jE99M1SCfkgKQbsKiyHsvXQ==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -102,325 +103,83 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the Synopsys DesignWare DP controller driver's bind function
-requests lots of resources using device managed functions. These are
-free'd on driver removal instead of at unbind time. Fix this discrepancy
-by introducing a new probe helper function and moving over the whole
-bind function. This results in a fully functional DRM bridge once probe
-succeeded. The only thing still happening when the component is bound
-is the bridge attachment, which requires the encoder.
+dw_dp_link_disable() may be called in atomic mode disable even when
+dw_dp_link_enable() (or an earlier step) failed during atomic mode
+enable as there is no error tracking. This would result in broken PHY
+power state.
 
-The interrupt is kept disabled while the bridge is detached to ensure no
-spurious interrupts can arrive as the interrupt handler triggers a
-worker, which accesses the DRM device. The same is done for the HPD
-worker. On detach the worker is disabled and DP AUX is unregistered before
-the interrupt is disabled, as both rely on the AUX reply interrupt.
+This is fixed by introducing a new enabled state in the link structure
+to ensure the link disabling only happens if it has been properly
+enabled in the first place.
 
-The Rockchip glue code is switched from drmm_encoder_init() to
-drm_encoder_init() with an explicit drm_encoder_cleanup() in the unbind
-callback. Otherwise the bridge stays attached until the last reference
-to the DRM device is dropped, which might be after the platform device
-has been removed (e.g. when userspace keeps the DRM device open). That
-also means a re-bind fails, as the bridge is still attached.
+The patch also adds missing error handling in dw_dp_link_enable()
+itself to ensure the link enablement becomes an atomic operation.
 
 Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
+Acked-by: Andy Yan <andy.yan@rock-chips.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 59 ++++++++++++----------
- drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 83 +++++++++++++++++++++----------
- include/drm/bridge/dw_dp.h                |  6 ++-
- 3 files changed, 93 insertions(+), 55 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index b31131c86900..8248c6c0f603 100644
+index 8248c6c0f603..c4b78f5662e3 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1827,17 +1827,24 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
- 	dp->aux.transfer = dw_dp_aux_transfer;
+@@ -279,6 +279,7 @@ struct dw_dp_link {
+ 	unsigned char revision;
+ 	unsigned int rate;
+ 	unsigned int lanes;
++	bool enabled;
+ 	u8 sink_count;
+ 	u8 vsc_sdp_supported;
+ 	struct dw_dp_link_caps caps;
+@@ -1614,6 +1615,9 @@ static void dw_dp_link_disable(struct dw_dp *dp)
+ {
+ 	struct dw_dp_link *link = &dp->link;
  
- 	ret = drm_dp_aux_register(&dp->aux);
--	if (ret)
-+	if (ret) {
- 		dev_err(dev, "Aux register failed: %d\n", ret);
-+		return ret;
-+	}
++	if (!link->enabled)
++		return;
++
+ 	if (dw_dp_hpd_detect(dp))
+ 		drm_dp_link_power_down(&dp->aux, dp->link.revision);
  
--	return ret;
-+	enable_work(&dp->hpd_work);
-+	enable_irq(dp->irq);
+@@ -1623,6 +1627,7 @@ static void dw_dp_link_disable(struct dw_dp *dp)
+ 
+ 	link->train.clock_recovered = false;
+ 	link->train.channel_equalized = false;
++	link->enabled = false;
+ }
+ 
+ static int dw_dp_link_enable(struct dw_dp *dp)
+@@ -1635,10 +1640,23 @@ static int dw_dp_link_enable(struct dw_dp *dp)
+ 
+ 	ret = drm_dp_link_power_up(&dp->aux, dp->link.revision);
+ 	if (ret < 0)
+-		return ret;
++		goto err_phy_power_off;
+ 
+ 	ret = dw_dp_link_train(dp);
++	if (ret < 0)
++		goto err_link_power_down;
++
++	dp->link.enabled = true;
 +
 +	return 0;
++
++err_link_power_down:
++	if (dw_dp_hpd_detect(dp))
++		drm_dp_link_power_down(&dp->aux, dp->link.revision);
++	dw_dp_phy_xmit_enable(dp, 0);
+ 
++err_phy_power_off:
++	phy_power_off(dp->phy);
+ 	return ret;
  }
  
- static void dw_dp_bridge_detach(struct drm_bridge *bridge)
- {
- 	struct dw_dp *dp = bridge_to_dp(bridge);
- 
-+	disable_work_sync(&dp->hpd_work);
- 	drm_dp_aux_unregister(&dp->aux);
-+	disable_irq(dp->irq);
- }
- 
- static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
-@@ -1982,6 +1989,12 @@ static const struct regmap_config dw_dp_regmap_config = {
- 	.rd_table = &dw_dp_readable_table,
- };
- 
-+int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder)
-+{
-+	return drm_bridge_attach(encoder, &dp->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+}
-+EXPORT_SYMBOL_GPL(dw_dp_bind);
-+
- static void dw_dp_phy_exit(void *data)
- {
- 	struct dw_dp *dp = data;
-@@ -1989,13 +2002,12 @@ static void dw_dp_phy_exit(void *data)
- 	phy_exit(dp->phy);
- }
- 
--struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
--			 const struct dw_dp_plat_data *plat_data)
-+struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_data *plat_data)
- {
--	struct platform_device *pdev = to_platform_device(dev);
--	struct dw_dp *dp;
-+	struct device *dev = &pdev->dev;
- 	struct drm_bridge *bridge;
- 	void __iomem *res;
-+	struct dw_dp *dp;
- 	int ret;
- 
- 	dp = devm_drm_bridge_alloc(dev, struct dw_dp, bridge, &dw_dp_bridge_funcs);
-@@ -2004,11 +2016,11 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 
- 	dp->dev = dev;
- 	dp->pixel_mode = plat_data->pixel_mode;
--
- 	dp->plat_data.max_link_rate = plat_data->max_link_rate;
--	bridge = &dp->bridge;
-+
- 	mutex_init(&dp->irq_lock);
- 	INIT_WORK(&dp->hpd_work, dw_dp_hpd_work);
-+	disable_work(&dp->hpd_work);
- 	init_completion(&dp->complete);
- 
- 	res = devm_platform_ioremap_resource(pdev, 0);
-@@ -2063,21 +2075,15 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 		return ERR_CAST(dp->rstc);
- 	}
- 
--	bridge->of_node = dev->of_node;
--	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
--	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
--	bridge->ycbcr_420_allowed = true;
-+	dp->irq = platform_get_irq(pdev, 0);
-+	if (dp->irq < 0)
-+		return ERR_PTR(dp->irq);
- 
--	ret = devm_drm_bridge_add(dev, bridge);
-+	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
-+					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	ret = drm_bridge_attach(encoder, bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
--	if (ret) {
--		dev_err_probe(dev, ret, "Failed to attach bridge\n");
--		return ERR_PTR(ret);
--	}
--
- 	dw_dp_init_hw(dp);
- 
- 	ret = phy_init(dp->phy);
-@@ -2090,20 +2096,19 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	dp->irq = platform_get_irq(pdev, 0);
--	if (dp->irq < 0) {
--		ret = dp->irq;
--		return ERR_PTR(ret);
--	}
-+	bridge = &dp->bridge;
-+	bridge->of_node = dev->of_node;
-+	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
-+	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
-+	bridge->ycbcr_420_allowed = true;
- 
--	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
--					IRQF_ONESHOT, dev_name(dev), dp);
-+	ret = devm_drm_bridge_add(dev, bridge);
- 	if (ret)
- 		return ERR_PTR(ret);
- 
- 	return dp;
- }
--EXPORT_SYMBOL_GPL(dw_dp_bind);
-+EXPORT_SYMBOL_GPL(dw_dp_probe);
- 
- MODULE_AUTHOR("Andy Yan <andyshrk@163.com>");
- MODULE_DESCRIPTION("DW DP Core Library");
-diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-index 940acf224346..f31c36640d91 100644
---- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-@@ -26,7 +26,7 @@
- struct rockchip_dw_dp {
- 	struct dw_dp *base;
- 	struct device *dev;
--	struct rockchip_encoder encoder;
-+	struct rockchip_encoder *encoder;
- };
- 
- static int dw_dp_encoder_atomic_check(struct drm_encoder *encoder,
-@@ -71,58 +71,89 @@ static const struct drm_encoder_helper_funcs dw_dp_encoder_helper_funcs = {
- 	.atomic_check		= dw_dp_encoder_atomic_check,
- };
- 
-+static const struct drm_encoder_funcs dw_dp_encoder_funcs = {
-+	.destroy = drm_encoder_cleanup,
-+};
-+
- static int dw_dp_rockchip_bind(struct device *dev, struct device *master, void *data)
- {
--	struct platform_device *pdev = to_platform_device(dev);
--	const struct dw_dp_plat_data *plat_data;
-+	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
- 	struct drm_device *drm_dev = data;
--	struct rockchip_dw_dp *dp;
- 	struct drm_encoder *encoder;
- 	struct drm_connector *connector;
- 	int ret;
- 
--	dp = drmm_kzalloc(drm_dev, sizeof(*dp), GFP_KERNEL);
--	if (!dp)
-+	dp->encoder = drmm_kzalloc(drm_dev, sizeof(*dp->encoder), GFP_KERNEL);
-+	if (!dp->encoder)
- 		return -ENOMEM;
- 
--	dp->dev = dev;
--	platform_set_drvdata(pdev, dp);
--
--	plat_data = of_device_get_match_data(dev);
--	if (!plat_data)
--		return -ENODEV;
--
--	encoder = &dp->encoder.encoder;
-+	encoder = &dp->encoder->encoder;
- 	encoder->possible_crtcs = drm_of_find_possible_crtcs(drm_dev, dev->of_node);
--	rockchip_drm_encoder_set_crtc_endpoint_id(&dp->encoder, dev->of_node, 0, 0);
-+	rockchip_drm_encoder_set_crtc_endpoint_id(dp->encoder, dev->of_node, 0, 0);
- 
--	ret = drmm_encoder_init(drm_dev, encoder, NULL, DRM_MODE_ENCODER_TMDS, NULL);
-+	ret = drm_encoder_init(drm_dev, encoder, &dw_dp_encoder_funcs,
-+			       DRM_MODE_ENCODER_TMDS, NULL);
- 	if (ret)
- 		return ret;
- 	drm_encoder_helper_add(encoder, &dw_dp_encoder_helper_funcs);
- 
--	dp->base = dw_dp_bind(dev, encoder, plat_data);
--	if (IS_ERR(dp->base))
--		return PTR_ERR(dp->base);
-+	ret = dw_dp_bind(dp->base, encoder);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to bind DW-DP bridge\n");
-+		goto err_encoder_cleanup;
-+	}
- 
- 	connector = drm_bridge_connector_init(drm_dev, encoder);
--	if (IS_ERR(connector))
--		return dev_err_probe(dev, PTR_ERR(connector),
--				     "Failed to init bridge connector\n");
-+	if (IS_ERR(connector)) {
-+		ret = dev_err_probe(dev, PTR_ERR(connector),
-+				    "Failed to init bridge connector\n");
-+		goto err_encoder_cleanup;
-+	}
- 
- 	return 0;
-+
-+err_encoder_cleanup:
-+	drm_encoder_cleanup(encoder);
-+	return ret;
-+}
-+
-+static void dw_dp_rockchip_unbind(struct device *dev, struct device *master,
-+				  void *data)
-+{
-+	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
-+
-+	drm_encoder_cleanup(&dp->encoder->encoder);
- }
- 
- static const struct component_ops dw_dp_rockchip_component_ops = {
- 	.bind = dw_dp_rockchip_bind,
-+	.unbind = dw_dp_rockchip_unbind,
- };
- 
--static int dw_dp_probe(struct platform_device *pdev)
-+static int dw_dp_rockchip_probe(struct platform_device *pdev)
- {
-+	const struct dw_dp_plat_data *plat_data;
-+	struct device *dev = &pdev->dev;
-+	struct rockchip_dw_dp *dp;
-+
-+	plat_data = of_device_get_match_data(dev);
-+	if (!plat_data)
-+		return -ENODEV;
-+
-+	dp = devm_kzalloc(dev, sizeof(*dp), GFP_KERNEL);
-+	if (!dp)
-+		return -ENOMEM;
-+	platform_set_drvdata(pdev, dp);
-+	dp->dev = dev;
-+
-+	dp->base = dw_dp_probe(pdev, plat_data);
-+	if (IS_ERR(dp->base))
-+		return PTR_ERR(dp->base);
-+
- 	return component_add(&pdev->dev, &dw_dp_rockchip_component_ops);
- }
- 
--static void dw_dp_remove(struct platform_device *pdev)
-+static void dw_dp_rockchip_remove(struct platform_device *pdev)
- {
- 	component_del(&pdev->dev, &dw_dp_rockchip_component_ops);
- }
-@@ -150,8 +181,8 @@ static const struct of_device_id dw_dp_of_match[] = {
- MODULE_DEVICE_TABLE(of, dw_dp_of_match);
- 
- struct platform_driver dw_dp_driver = {
--	.probe	= dw_dp_probe,
--	.remove = dw_dp_remove,
-+	.probe	= dw_dp_rockchip_probe,
-+	.remove = dw_dp_rockchip_remove,
- 	.driver = {
- 		.name = "dw-dp",
- 		.of_match_table = dw_dp_of_match,
-diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
-index 25363541e69d..20391ce8561a 100644
---- a/include/drm/bridge/dw_dp.h
-+++ b/include/drm/bridge/dw_dp.h
-@@ -9,6 +9,7 @@
- #include <linux/device.h>
- 
- struct drm_encoder;
-+struct platform_device;
- struct dw_dp;
- 
- enum {
-@@ -22,6 +23,7 @@ struct dw_dp_plat_data {
- 	u8 pixel_mode;
- };
- 
--struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
--			 const struct dw_dp_plat_data *plat_data);
-+int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder);
-+
-+struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_data *plat_data);
- #endif /* __DW_DP__ */
 
 -- 
 2.53.0
