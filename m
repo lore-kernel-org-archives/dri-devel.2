@@ -2,45 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1727606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B96606A325
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRLqOnl3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LL3RGew/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A22E10EE6B;
-	Sat, 12 Dec 2026 10:13:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DBDF10E1DE;
+	Sat, 12 Dec 2026 10:36:14 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D659A10EE58;
- Sat, 12 Dec 2026 10:12:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E54210E1DE
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 10:36:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F0AB161B30;
- Sat, 12 Dec 2026 10:12:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1AB1F00936;
- Sat, 12 Dec 2026 10:12:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0E3F0600EC;
+ Sat, 12 Dec 2026 10:36:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23F01F00936;
+ Sat, 12 Dec 2026 10:36:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797070374;
- bh=7QDhNeCdlrJhvM8L7Y0suXk5LbyjL5syX7GaSFfmJhA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DRLqOnl3Ira5FcREtDFkUIRsfofCXKPHBPwfeh5ITv0G5wCBTpL1GtMRVJw9UDp49
- YeXCeY3N3BVBlfleErBFMuHSOzc7E98wY5HlYTIFderehxOobT20u9lcAG5q/y3MFX
- whTuibMRfM8PDdZioU0VmzAG3o9jFyHVxtyZgefaZPXmXERCEiAginVqZRiHKxt9Ys
- aNPdxNv+1sH11dQ4q32vMoKpSCnQJ+OC812Xnj16Frc8ch7bjRqoqk6kN4hzrL7e5X
- G2Z+MBrPNUlOPeE3Krca7U9nBTrlcN5VJPHPmYSao1hnUkNXsrXoXnnr6SPzoeH5TD
- 3yKMGsxg1ihew==
-Message-ID: <sashiko-outbox-265368@kernel.org>
+ s=k20260515; t=1797071766;
+ bh=J+DY5cU0UR2BPzH8FIU1qrXrg0UoR9UuMbnOVmvLWSw=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=LL3RGew/In78mc1altCSrfE3VXqalnW8W/rWdy0nQC1xjo5jl8GkHw4NtaPtc3mL0
+ SRQdPaGDBb2Urgxy7cECoikkPyKgBiSR1gyaTRVG+iZqb32friE/coBwsvIAru/1s5
+ RO0rl3IFaOmGHxfv9BO+XptyBW6GVJCiJJwGZHxUQjvEJMB/MI26onv9YkHBWaMXX1
+ 9nQaKehnAITeZNliaLhg/vpU0F/jVkHivQokcmtCaexuX2b82HxpfOXoAyaEodZA5J
+ ZEcU927j7SoiOan/wKrcewVtI10XI7imrlo/OLxVUYPS2Q2xDodBr7EqniLmd8diKE
+ pS44lWRiHIuhw==
+Message-ID: <sashiko-outbox-265397@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/i915/pps: Use the eDP power-up limit for cold
- AUX probing
-To: "Graham Mainwaring" <graham@mhn.org>, intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261212092046.11598-3-graham@mhn.org>
-References: <20261212092046.11598-1-graham@mhn.org>
- <20261212092046.11598-3-graham@mhn.org>
+Subject: Re: [PATCH] Documentation: accel/amdxdna: document tracepoints
+To: "K Frank" <og_kbot@proton.me>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261212095841.719085-1-og_kbot@proton.me>
+References: <20261212095841.719085-1-og_kbot@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:12:54 +0000
+Date: Sat, 12 Dec 2026 10:36:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,112 +52,177 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] drm/i915/pps: pps_init_late() unvalidated pps_idx overwrite
-  leaks VDD
-- [Medium] drm/i915/pps: removing -ENODEV skips BIOS VDD cleanup on
-  unusable PPS
+- [Low] Documentation: accel/amdxdna: inverted job run and sent to
+  device order
+- [Low] Documentation: accel/amdxdna: inverted job free/release order
+  and op field
+- [Low] Documentation: accel/amdxdna: false even/odd parity claim for
+  fence contexts
+- [Low] Documentation: accel/amdxdna: wrong seqno wraparound and context
+  disambiguation
+- [Low] Documentation: accel/amdxdna: wrong debug_point keys, cmd_wait,
+  and example
+- [Low] Documentation: accel/amdxdna: signaling fence targets hw fence,
+  not finished
 --
 
-commit 4f96d8a2ae28d4667b0596f5e7bd708a9d4a39ae
-Author: Graham Mainwaring <graham@mhn.org>
+commit f24133b9ea06757ca47ace861eddd2beab41cdeb
+Author: K Frank <og_kbot@proton.me>
 
-drm/i915/pps: Skip unusable sequencers during initial selection
+Documentation: accel/amdxdna: document tracepoints
 
-This commit validates the VBT-selected power sequencer in
-pps_initial_setup() and skips invalid sequencers in bxt_initial_pps_idx()
-instead of returning -ENODEV at the end of pps_initial_setup().
+This commit adds Documentation/accel/amdxdna/tracepoints.rst and links it
+from Documentation/accel/amdxdna/index.rst to document the amdxdna
+driver's ftrace events, hardware-context naming, job lifecycle, fence
+pairing contract, and mailbox tracepoints.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
-915/display/intel_pps.c
-> index cb240b7d4acf3..eb6b7ca961293 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pps.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pps.c
+> diff --git a/Documentation/accel/amdxdna/tracepoints.rst b/Documentation/=
+accel/amdxdna/tracepoints.rst
+> new file mode 100644
+> index 0000000000000..5c0b82ee2544a
+> --- /dev/null
+> +++ b/Documentation/accel/amdxdna/tracepoints.rst
+> @@ -0,0 +1,133 @@
 
 [ ... ]
 
-> @@ -442,6 +441,10 @@ pps_initial_setup(struct intel_dp *intel_dp)
->  	if (drm_WARN_ON(display->drm, intel_dp->pps.pps_idx >=3D intel_num_pps(=
-display)))
->  		intel_dp->pps.pps_idx =3D -1;
-> =20
-> +	if (intel_dp->pps.pps_idx >=3D 0 &&
-> +	    !intel_pps_is_valid(display, intel_dp->pps.pps_idx))
-> +		intel_dp->pps.pps_idx =3D -1;
+> +A single job passes through the following phases, emitted in order:
 > +
->  	/* VBT wasn't parsed yet? pick one where the panel is on */
->  	if (intel_dp->pps.pps_idx < 0)
->  		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_pp_on);
+> +- ``job received`` - ioctl entry (``amdxdna_debug_point``;
+> +  ``amdxdna_ctx.c``). The event *name* is the submitting task's
+> +  ``comm``.
+> +- ``job pushed`` - sequence number assigned, job submitted to the
+> +  DRM scheduler (``amdxdna_debug_point``; ``amdxdna_ctx.c``).
+> +- ``sent to device`` - scheduler run callback, command submitted to
+> +  firmware (``xdna_job``; ``aie2_ctx.c``).
+> +- ``job run`` - start of the driver's ``run_job`` callback
+> +  (``xdna_job``; ``aie2_ctx.c``).
 
-[Severity: High]
-Doesn't pps_init_late() overwrite intel_dp->pps.pps_idx back to the
-invalid VBT controller and leak the VDD wakeref?
+[Severity: Low]
+Are the "sent to device" and "job run" phases inverted here?
 
-When pps_initial_setup() rejects an invalid
-connector->panel.vbt.backlight.controller and falls back to PPS 0,
-connector->panel.vbt.backlight.controller itself is left unchanged.
-During eDP probe, AUX transfers enable EDP_FORCE_VDD on PPS 0 and acquire
-intel_dp->pps.vdd_wakeref, which stays active while
-intel_dp->pps.initializing is true.
+In aie2_sched_job_run(), "job run" is emitted at function entry, before
+submitting the command to firmware, and "sent to device" is emitted near
+function exit.  Early error returns in aie2_sched_job_run() also emit
+"job run" without emitting "sent to device".
 
-At the end of probe, intel_pps_init_late() calls pps_init_late(), which
-unconditionally restores the unvalidated VBT controller:
+The same reversed order appears in the "Job pairing contract" section
+("sent to device" through "job free") and in the synthetic example.  In
+addition, amdxdna_cmd_submit() invokes ops->cmd_submit() (which pushes
+the job to the DRM scheduler) before emitting "job pushed", so "job run"
+on the scheduler worker thread can be traced ahead of "job pushed".
 
-drivers/gpu/drm/i915/display/intel_pps.c:pps_init_late() {
-    ...
-	if (connector->panel.vbt.backlight.controller >=3D 0)
-		intel_dp->pps.pps_idx =3D connector->panel.vbt.backlight.controller;
-}
+> +- ``signaling fence`` - job completion, immediately before the
+> +  scheduler finished fence is signaled (``xdna_job``; ``aie2_ctx.c``).
 
-That switches the encoder back to the unusable sequencer (breaking the
-eDP display), leaves EDP_FORCE_VDD stuck on PPS 0, and causes
-intel_pps_init_late()'s edp_have_panel_vdd() check to read the new PPS
-and skip edp_panel_vdd_schedule_off().  The next
-intel_pps_vdd_on_unlocked() then hits
-drm_WARN_ON(display->drm, intel_dp->pps.vdd_wakeref) and leaks the AUX
-power domain wakeref.
+[Severity: Low]
+Does "signaling fence" directly precede signaling the DRM scheduler's
+finished fence, or the driver's own hardware fence?
 
-Should pps_init_late() validate the VBT controller against
-intel_num_pps(), intel_pps_is_valid(), and pps_in_use(), and disable VDD
-on the previous sequencer before switching?
+aie2_sched_notify() emits "signaling fence" right before
+dma_fence_signal(job->fence), which is the driver's hardware fence
+rather than &job->base.s_fence->finished.
+
+The scheduler's finished fence is signaled indirectly via
+drm_sched_job_done_cb() (or in drm_sched_run_job_work() if
+dma_fence_add_callback() returns -ENOENT).  The "Job pairing contract"
+section repeats this same claim.
+
+> +- ``job returned to user`` - ioctl completion path
+> +  (``amdxdna_debug_point``; ``amdxdna_ctx.c``).
+
+[Severity: Low]
+Can a single job pass through both the xdna_job phases and "job returned
+to user"?
+
+"job returned to user" is emitted only in amdxdna_drm_wait_cmd_ioctl()
+when ops->cmd_wait is set.  aie2_ops implements .cmd_submit but leaves
+.cmd_wait NULL, whereas aie4_vf_ops implements .cmd_wait without
+.cmd_submit, so no single job hits both paths.
+
+The "Job pairing contract" section also claims amdxdna_debug_point
+events join on hwctx name and job seqno.  Only "job pushed" and "job
+release" log (hwctx->name, seq); "job received" logs (current->comm,
+args->type) and "job returned to user" logs (current->comm, args->seq).
+
+Finally, the synthetic example shows "lemond:6 job received", but
+amdxdna_drm_submit_cmd_ioctl() only accepts AMDXDNA_CMD_SUBMIT_EXEC_BUF
+(0) and rejects args->type 6 with -EINVAL.
+
+> +- ``job release`` - job object release (``amdxdna_debug_point``;
+> +  ``amdxdna_ctx.c``).
+> +- ``job free`` - final free of the job (``xdna_job``; ``aie2_ctx.c``).
+> +
+> +In ``xdna_job`` events, ``op`` is the driver command opcode for the
+> +job (``job->drv_cmd->opcode``, or ``DEFAULT_IO`` when the job carries
+> +no command; ``aie2_ctx.c``); specific values are
+> +driver-private and not documented here.
+
+[Severity: Low]
+Are "job release" and "job free" listed in reverse order here?
+
+aie2_sched_job_free() emits "job free" before calling aie2_job_put(job)
+to drop the scheduler's kref.  aie2_job_release() runs only when the
+final reference drops to zero, calls amdxdna_sched_job_cleanup() to emit
+"job release", and then calls kfree(job).
+
+The description of "op" is also inaccurate: aie2_sched_job_free()
+always emits DEFAULT_IO for "job free" regardless of job->drv_cmd, and
+job->drv_cmd is NULL for normal userspace execbuf jobs (which carry a
+user command BO rather than no command).
 
 [ ... ]
 
-> @@ -468,9 +471,6 @@ pps_initial_setup(struct intel_dp *intel_dp)
->  	if (pps_in_use(intel_dp, intel_dp->pps.pps_idx))
->  		return -EBUSY;
-> =20
-> -	if (!intel_pps_is_valid(intel_dp))
-> -		return -ENODEV;
-> -
->  	return 0;
->  }
+> +for a hardware context is initialized, it allocates a globally unique
+> +pair of fence contexts via ``dma_fence_context_alloc(2)``
+> +(``drivers/gpu/drm/scheduler/sched_entity.c``); the allocator
+> +advances a global atomic counter, so contexts are never reused and
+> +the ``scheduled`` fence of a job always carries the even context
+> +while the ``finished`` fence carries the odd one. When a job is
+> +armed, one sequence number is assigned per entity
+> +(``drivers/gpu/drm/scheduler/sched_fence.c``) and written to both
+> +fences; the ``scheduled`` fence uses the entity's even context and
+> +the ``finished`` fence - the one amdxdna traces - uses the odd
+> +context with the same seqno.
 
-[Severity: Medium]
-Does removing the -ENODEV return regress commit ba21bb24810f
-("drm/i915: Reject unusable power sequencers") by leaving BIOS-enabled
-EDP_FORCE_VDD asserted on an unusable PPS?
+[Severity: Low]
+Does dma_fence_context_alloc(2) guarantee that scheduled contexts are
+even and finished contexts are odd?
 
-Previously, when BIOS enabled EDP_FORCE_VDD on an unmuxed PPS 1 for a
-bogus second eDP in VBT, pps_initial_setup() returned -ENODEV.
-intel_pps_init() still ran pps_vdd_init() for any error other than
--EBUSY, and intel_edp_init_connector() took the non-EBUSY error path to
-out_vdd_off to turn VDD back off.
+dma_fence_context_counter starts at 1 in drivers/dma-buf/dma-fence.c and
+other callers routinely allocate single contexts via
+dma_fence_context_alloc(1).  drm_sched_fence_init() only guarantees that
+finished.context =3D=3D scheduled.context + 1, with no fixed parity.
 
-Now pps_initial_setup() only returns 0 or -EBUSY.  On a dual-eDP VBT
-system where PPS 0 is already used by the real panel and PPS 1 is invalid
-with BIOS-enabled VDD, pps_initial_setup() returns -EBUSY, so
-intel_pps_init() skips pps_vdd_init() and intel_edp_init_connector()
-jumps to out_fini_panel instead of out_vdd_off.  EDP_FORCE_VDD remains
-permanently asserted on PPS 1 in hardware, and the unusable-PPS cleanup
-path in intel_edp_init_connector() becomes unreachable dead code.
+Tools relying on finished contexts being odd could drop or misclassify
+valid xdna_job events.  The example section and commit message repeat
+this same even/odd claim.
+
+[ ... ]
+
+> +- The seqno is a 32-bit counter scoped to one scheduler entity.
+> +  With roughly two billion jobs on a single entity, seqno reuse
+> +  becomes a practical concern; the fence context disambiguates.
+
+[Severity: Low]
+Can the fence context disambiguate wrapped seqnos on the same entity?
+
+entity->fence_context is allocated once in drm_sched_entity_init(), so
+every job on that entity shares the same finished fence context; the
+context only disambiguates jobs across different entities.
+
+Also, drm_sched_fence_init() uses an unsigned 32-bit seqno, so exact
+seqno reuse on a single entity happens after 2^32 (~4.29 billion) jobs
+rather than ~2 billion (2^31 is only the signed half-space for comparing
+live fences).  The commit message repeats both points.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212092046.1159=
-8-1-graham@mhn.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212095841.7190=
+85-1-og_kbot@proton.me?part=3D1
