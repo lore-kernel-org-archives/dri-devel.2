@@ -2,77 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA5E606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42290606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yuP2juae
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=etvqa5X4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 444BF10E053;
-	Sat, 12 Dec 2026 05:15:23 +0000 (UTC)
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com
- [209.85.210.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D15010E29C
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 05:15:17 +0000 (UTC)
-Received: by mail-pf1-f179.google.com with SMTP id
- d2e1a72fcca58-8e42d1a7eccso235336b3a.3
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 21:15:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797052517; x=1797657317; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=yvflPmTcLMJ7VdLMWEO0kI8sKFSUHOMSPbFwlIm1ddg=;
- b=yuP2juaejKToLocU191VeClKwZvWYscvu8o2tf8RCiyapoejOybZt89WYNyFF+h7NE
- hFmlz+7ghWRkR4cLCvP8M3boR8C6zD1N2L1oxxFhJojVnuJmxfu/iIbS14gvhi3unrx1
- wAxftXhPClkCdP1asfw/+zDmQ/LeF8xOlehokvPVX4bobwDVQWR5BW6TH6QcGa619uc2
- 5+1cGayDasb5+tYxFoV/p6LqRMqgh1S2JwMmX8W4dw0XUEJWi3kFdJp+ovh+va87oxQD
- xTIgjIWn3nXNGZ23RPlG4JKsTvm3cObEH/cgfSSMH9UBoe85hgAD+tXF+vPPNI8rUDBS
- SHow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797052517; x=1797657317;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=yvflPmTcLMJ7VdLMWEO0kI8sKFSUHOMSPbFwlIm1ddg=;
- b=RxgX13/vrvEPmT2Dp3lejdWKAsLvFE/omZNxHtANia8jg2/Ceyqcr/R10k0NIX8mFS
- gGOvKtwxeUprRo/DJIHzGbOE9PRrpWb81K/v6mvjhB5p7Xh5CyZ1vc2yTDYR3tjeIe34
- AgE188zrx5xt77H9YA5fU39Sjy4mhLXfJxNqr/FT0d1thLJRdJ1T9eDwfTlH/9dRWILs
- 5KybOvTgQEROZtHkUVGcs5YGmT3r/fU1CP2ZOTNduou3P31LhjTJNP7coPN5nOGC19ru
- WIjLSzssTaWUhMo4tobiMYcXrtwVoL4FTOrrnjMPWe2xSQ6A0SCpZVh9XCk5NQigLmfR
- h8yg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEdtNRlN3GojvcOmz4wWcg5XoTGaNkp3PKWxkp1pMuhHmubCdheFvRmet4AC1nwXGXI2kvStQydJHs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGN3j3YHRGN3TW4d38dEsuJHgl1ljh6Zaj5GYty+4RT4/RGRx24
- qr+LtV7nfwrXYtF1CgMpCSVbhBmQoO2CtHo3ZMyPPUCWtkkrY5H01S/D
-X-Gm-Gg: AZFdTZeAMnzrIs7clIvCF/P23WX/a2l3P/lV0Sk1o7Lsf+V0BHyt5hvHbqojtxmgyeO
- nM2n/18QA1jwoz9DeuGpuY8OteEljmwqbFVDse9ILfwxpYNuHFq9IY0uT/p909ngI5y3KeTg2Vi
- S/Tl43W5n3BOyFsO9uoP9DP5tiBqVJlCLwr0QVzGIZFZaYjGxv3WcWVBcIeJ3TMtRaZD4rYUKh8
- CwsoSDkJwA8jqNo4GccmVohOXF1aJduG3jc+MqVT+3jbgKqf5vLcWJNbd5D4I2lU0A6L+x5Ohpg
- UAVGiDLSEpZbq3+h8Pcymu8pKsqcMvDM37yUJ1ExVxQvmshVooc65RcBCer/znpRIACwcUn7wNw
- Ld+RFPkaTNxjvrmzp8smvyoUGvd2mSgUYhT59fPRbKLHU07XbOPxa35iVhtgAwc9nzWPyZtIhOP
- 9Dv0xjvPwxmQVi6ezcOYcSIrUWVBKupF2IP9IOF5klM8Akn26BzlMOSoWL253GRCQejKCt6HU1q
- XcO4s0qPXUKNkv0bgU9pAbDcZwYvV5Yy64/Wo1443XIxHayUPUnW3yapaNZJZkUH/50L7pDt1WH
- gZmaf/AXSg/PVki5j3us/uynRw==
-X-Received: by 2002:a17:90b:2e52:b0:3b8:adae:e1d2 with SMTP id
- 98e67ed59e1d1-3b8dd48a59emr1394849a91.4.1797052516954; 
- Fri, 11 Dec 2026 21:15:16 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f28459efsm3047778b3a.52.2026.12.11.21.15.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 21:15:16 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Li Sheng <wirsbf@gmail.com>
-Subject: [PATCH] drm/amdkfd: protect SVM range walk in
- kfd_criu_checkpoint_svm()
-Date: Sat, 12 Dec 2026 13:15:11 +0800
-Message-ID: <20261212051511.208514-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7D05A10E2EA;
+	Sat, 12 Dec 2026 05:20:52 +0000 (UTC)
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61AFC10E29C;
+ Sat, 12 Dec 2026 05:20:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1797052843; bh=VvD2K0WZUhBN6koh0LAbvxtOSlHIkaq2HStlCYMCZb8=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=etvqa5X4TIYy+2uVWMjQ//tz9nliiFdL4I6iO9it1GXvGuMRnNiptFj0n+s7Znw70
+ 8B8cVjeb3hCUIbaAoi+nB5FJzR/7+ROZHIdGUizTGU3WR7YU/R9lN2vMlHoM103kIP
+ VRcQWDVdxYerIuvuI2uTM4I2RKjPA6ZR0GJE0wAY=
+Received: from ThinkPad-T14.mshome.net ([36.106.249.122])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id 5279E085; Sat, 12 Dec 2026 13:20:39 +0800
+X-QQ-mid: xmsmtpt1797052840tha09np35
+Message-ID: <tencent_10E2BC032D2F921CD3B34C4022309F09EE09@qq.com>
+X-QQ-XMAILINFO: MyzM/wvJS/65CfhLmsMxJ0W4LdRjY4ey5J2ELS6mBGUg4MusYizn3s1W4zDBxn
+ losIQxh9L8K7LtYEDr7Qf3h6NR2GH8pdVmE8t6L17fAZTUWeKNpNho6+QvfS6eNgjy9H4pXXF9wp
+ rL9aHNX4dTWuIwnBk5vjUkpcCSvr6+YVm8vWhtfy4VC6HUQAQVO+NoJkOlDD1iaKnfDzxuuZBgjj
+ l09yd7iOYX8LztHPxTZkZ3jYMGuDqjBi198vgBhRpirubrs2y6yL9Sfrc/24x5qyzZWYTkxpHBVo
+ tNQCUQn/J3mKkvELPvgK7/68YI8wgcbf8Pu1F6OSwURKTPtb2x32yVdBx1Rz2GxeqJABpnliqSef
+ eUP8+bxxhpLC16mgoCl2K5zi3aqFLktI96wym26AIXZ6cveGsr9kmMFeskEDh5TFR3BREsuYV94n
+ mnK62y0xATSbGFVAYKU75oKizCOhU5Yz8DRUqbEXyeBA70cWJRj0f7Udb/tD8seh7YFeDI3bVI6+
+ r0X0W0jQxnCA/yoGK78pVpSkovCB/8iciHBk0B+NDbAuF9KQxc+v2TSwOavDe9P/f59mO8tYzaXa
+ WMSvtN/jEwCB3FNlghcJk7rJ7z/My3/vXikKcHGcM1f/pBXPn+Uq2WxdIze/5/EYOWvwCxChLFeb
+ fx/JQJ6h56ePD69jtSHQc9K8d8rlP/CgulYfwXtjihnlZj1Obr0nYyPbndBEvcMR/AEstt3FA8ff
+ HzFbI/06wVousuYcg3o8GKlvTVJtQf582nD0eUDl1HGO3cVrIHA1N5LELFY8yu1y4eqzabeN/IML
+ cuq6LdFijr0PQD/O0iO9EB1wGnN9MuDuWhy8ce/pufEFJRgbdtMyLT1W8iUlaTjTSw8sBdvLcjU8
+ 5q/J/QRSkwJlyJxTSJjdrRxD61Yx71/95PeLkNxaJc7ehv8sB8MLWSxYB9+BruiCpT4X9k5akLYe
+ OZ78P9Trn+AqRTj9sSv73dTt9ZdKNfi0tCbeDFFp1D79D1wzGQPJaa5RXCFFH/
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Yitian Shao <fighters390@qq.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Subject: [PATCH v6 1/5] drm/i915/dp: Drop LSPCON check from
+ intel_dp_has_gamut_metadata_dip()
+Date: Sat, 12 Dec 2026 13:20:35 +0800
+X-OQ-MSGID: <20261212052039.217059-2-fighters390@qq.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212052039.217059-1-fighters390@qq.com>
+References: <20261212052039.217059-1-fighters390@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,129 +71,47 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kfd_criu_checkpoint_svm() walks svms->list without holding svms->lock,
-while criu_checkpoint() only holds p->mutex. Inside the loop it calls
-svm_range_get_attr(), which calls flush_work(&p->svms.deferred_list_work)
-and can synchronously unlink and free the current or next prange, leading
-to a use-after-free on prange->list.
+intel_dp_has_gamut_metadata_dip() returns false for LSPCON encoders, which
+is not what the function is asking. The gamut metadata DIP exists regardless
+of whether LSPCON is in use; LSPCON just writes it through
+lspcon_write_infoframe().
 
-Flush deferred_list_work and snapshot each range's (start, npages) into
-a temporary kvcalloc() buffer under svms->lock and svm_range_lock(prange)
-(matching kfd_criu_checkpoint_events()), then drop the locks before
-calling svm_range_get_attr() and copy_to_user().
+The check only existed to keep intel_dp_add_properties() from attaching
+HDR_OUTPUT_METADATA before intel_lspcon_detect_hdr_capability() has probed
+the hardware. Move that check to intel_dp_add_properties() where the
+attach decision is made.
 
-Taking p->mutex -> svms->lock -> prange->lock matches
-svm_range_get_info() and svm_range_switch_xnack_reserve_mem();
-svm_range_get_attr() already flushes deferred_list_work under p->mutex,
-and svm_range_deferred_list_work() does not acquire p->mutex.
-
-Fixes: 9d5dabfeff3c ("drm/amdkfd: CRIU Save Shared Virtual Memory ranges")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Yitian Shao <fighters390@qq.com>
 ---
-Compile-tested only with W=1 (CONFIG_HSA_AMD_SVM=y).
+ drivers/gpu/drm/i915/display/intel_dp.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-A few related issues I noticed along the same path, left out here to keep
-this fix minimal and focused on the UAF (happy to follow up if you'd like):
-
-- Unbounded user_priv_data copy: like kfd_criu_checkpoint_events() and
-  kfd_criu_checkpoint_queues(), kfd_criu_checkpoint_svm() does not
-  receive args->priv_data_size, so if svms->list grows or shrinks on an
-  unfrozen process after svm_range_get_info(), copy_to_user() can write
-  past the caller's SVM slice or leave trailing bytes uninitialized
-  (returning -EAGAIN on mismatch would avoid that).
-- Synchronous mmput(mm) under p->mutex: kfd_criu_checkpoint_svm()
-  releases mm via mmput(mm) while criu_checkpoint() holds p->mutex;
-  mmput_async(mm) would avoid running exit_mmap() ->
-  kfd_process_notifier_release_internal() synchronously under p->mutex
-  if the target exits concurrently.
-- Stale count in svm_range_get_info(): svms->list is counted under
-  svms->lock without first flushing svms->deferred_list_work.
-- Post-unlock attribute lookup: calling svm_range_get_attr() after
-  dropping svms->lock assumes a frozen process (per its existing comment);
-  if preferred, I can serialize the attributes directly under svms->lock
-  instead of taking the (start, npages) snapshot.
-
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 42 +++++++++++++++++++++-------
- 1 file changed, 32 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-index ed5e33188..ad055e7ad 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -4337,10 +4337,12 @@ int kfd_criu_checkpoint_svm(struct kfd_process *p,
- 	struct kfd_ioctl_svm_attribute *query_attr = NULL;
- 	uint64_t svm_priv_data_size, query_attr_size = 0;
- 	int index, nattr_common = 4, ret = 0;
-+	size_t i = 0, num_ranges = 0;
- 	struct svm_range_list *svms;
- 	int num_devices = p->n_pdds;
- 	struct svm_range *prange;
- 	struct mm_struct *mm;
-+	u64 *ranges = NULL;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index bc7d86d..c58523a 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -7205,9 +7205,6 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
+ 	struct intel_display *display = to_intel_display(encoder);
+ 	enum port port = encoder->port;
  
- 	svms = &p->svms;
+-	if (intel_bios_encoder_is_lspcon(encoder->devdata))
+-		return false;
+-
+ 	if (DISPLAY_VER(display) >= 11)
+ 		return true;
  
-@@ -4380,17 +4382,38 @@ int kfd_criu_checkpoint_svm(struct kfd_process *p,
- 		goto exit_query;
+@@ -7248,7 +7245,9 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
+ 		intel_attach_dp_colorspace_property(&connector->base);
  	}
  
--	index = 0;
--	list_for_each_entry(prange, &svms->list, list) {
-+	flush_work(&svms->deferred_list_work);
-+	mutex_lock(&svms->lock);
-+	list_for_each_entry(prange, &svms->list, list)
-+		num_ranges++;
-+
-+	if (num_ranges) {
-+		ranges = kvcalloc(num_ranges, 2 * sizeof(*ranges), GFP_KERNEL);
-+		if (!ranges) {
-+			mutex_unlock(&svms->lock);
-+			ret = -ENOMEM;
-+			goto exit_priv;
-+		}
+-	if (intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
++	/* LSPCON attaches the property itself in intel_dp_connector_register() */
++	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
++	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
+ 		drm_connector_attach_hdr_output_metadata_property(&connector->base);
  
-+		list_for_each_entry(prange, &svms->list, list) {
-+			svm_range_lock(prange);
-+			ranges[2 * i] = prange->start;
-+			ranges[2 * i + 1] = prange->npages;
-+			svm_range_unlock(prange);
-+			i++;
-+		}
-+	}
-+	mutex_unlock(&svms->lock);
-+
-+	for (i = 0; i < num_ranges; i++) {
- 		svm_priv->object_type = KFD_CRIU_OBJECT_TYPE_SVM_RANGE;
--		svm_priv->start_addr = prange->start;
--		svm_priv->size = prange->npages;
-+		svm_priv->start_addr = ranges[2 * i];
-+		svm_priv->size = ranges[2 * i + 1];
- 		memcpy(&svm_priv->attrs, query_attr, query_attr_size);
--		pr_debug("CRIU: prange: 0x%p start: 0x%lx\t npages: 0x%llx end: 0x%llx\t size: 0x%llx\n",
--			 prange, prange->start, prange->npages,
--			 prange->start + prange->npages - 1,
--			 prange->npages * PAGE_SIZE);
-+		pr_debug("CRIU: start: 0x%llx\t npages: 0x%llx end: 0x%llx\t size: 0x%llx\n",
-+			 svm_priv->start_addr, svm_priv->size,
-+			 svm_priv->start_addr + svm_priv->size - 1,
-+			 svm_priv->size * PAGE_SIZE);
- 
- 		ret = svm_range_get_attr(p, mm, svm_priv->start_addr,
- 					 svm_priv->size,
-@@ -4409,11 +4432,10 @@ int kfd_criu_checkpoint_svm(struct kfd_process *p,
- 		}
- 
- 		*priv_data_offset += svm_priv_data_size;
--
- 	}
- 
--
- exit_priv:
-+	kvfree(ranges);
- 	kfree(svm_priv);
- exit_query:
- 	kfree(query_attr);
+ 	if (HAS_VRR(display))
 -- 
-2.56.1
+2.53.0
 
