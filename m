@@ -2,62 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81656606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428FE606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=FoAl1AN7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMPtbYxD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5468A10F86E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5421310F869;
 	Mon, 14 Dec 2026 17:23:41 +0000 (UTC)
-X-Greylist: delayed 426 seconds by postgrey-1.36 at gabe;
- Sun, 13 Dec 2026 19:39:44 UTC
-Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B5D1C10E6ED;
- Sun, 13 Dec 2026 19:39:44 +0000 (UTC)
-Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
- by smtpauth.rollernet.us (Postfix) with ESMTP id 9EB992801E03;
- Sun, 13 Dec 2026 11:32:31 -0800 (PST)
-Received: from irrational.integralblue.com
- (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by smtpauth.rollernet.us (Postfix) with ESMTPSA;
- Sun, 13 Dec 2026 11:32:31 -0800 (PST)
-Received: by irrational.integralblue.com (Postfix, from userid 1000)
- id AB557479910; Sun, 13 Dec 2026 14:32:27 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
- s=s202612; t=1797190347;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=AxulV3/leUjo0ju8QldNzSJYtAdpe9X2svUyEuEsVQ0=;
- b=FoAl1AN7UlkxeTOk1pCoZxZhiU1GQ5YdpfWu/bDJPB+38DdDe4Q3xmInd7jX9TDtUF1K9Z
- Un9Kp3bOrMDvNO/LlwrN9MsD46VCSDHDKa9sH4UM57i1WHjSNTnnYR6zpjJ2grztukDQN5
- exzOg1fLieJGo/TKzGoC//MnomlD6QkFMFmBL4BVVwrtH9jwGmhjeX4LhbokPILns69th2
- YawJMT0/74m5UzA1DPUxeunmlYus7T7a0SDHBghImhookAjidlFmvsXnoEE9PL79hS2Ofz
- ayy/xy0eP6SrYefU8lc1iXWuEJhEodm3LeUAUJ/Zfy0aE68OMgstBNTqlMGldGcUigPVL5
- JCMpWqW5/4BEJPgtNNuQ+U9whq00Z3+goDy9pePcqUptnp05xQwm20C4Od6241NwkLq0WX
- /0kPa7P9YJ1udZaIDXUYv4fnbeBOpmPCIsQaap+MNRnHBfJg4xpX/S17p/JgMtcGr5+BE6
- /PnkNEvt9P7kvhv0UKg6dEAKGwQZ2ImOGR3lj3SPSjtpF+fZ7cQkJqKsz+xWezMf3JmwIo
- FEfWzhFpxhoJDzqbARs9uUrqRfpTEVTEQQdKQWyZh9ChVtvxgUU28yqXD7Qxb2GjDEp4B1
- /ioOVZEIccXUeKQBwqX3z69bu9HXECImfozTx3oaH4mwiKbcLjQ/8=
-From: Craig Andrews <candrews@integralblue.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- ZhenGuo Yin <zhenguo.yin@amd.com>,
- Craig Andrews <candrews@integralblue.com>
-Subject: [PATCH] drm/amdgpu: don't miss job errors hidden behind later queued
- jobs
-Date: Sun, 13 Dec 2026 14:32:23 -0500
-Message-ID: <20261213193223.66958-1-candrews@integralblue.com>
-X-Mailer: git-send-email 2.56.1
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46E4410EAEA
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 22:50:20 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bc2532ec42so17276365e9.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 14:50:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797115819; x=1797720619; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Jy/xv68Aou7wPOPqgFF+Vn78RFNbXXNAmRyyUkn/ZdY=;
+ b=bMPtbYxD3i/f7fwdEafI4pDnlYE6kmC0rF6TOQbWMPvGPSaPi+llObkrRgSA+Ov11k
+ a3N4PMhsLVK3LdL5Koo5jKG3tz3tFcaoCza4ZGtxNM/2aKaSc7HP/JE8P5ASW0ER8oTt
+ Qh9Ih/JGv+1TfWO9IAD1uoPb5udcr32YbKEQM/BZCp37zDPgLQJLX2zuULfd+AxQFvjw
+ DgO94d8t0HgZbZ6GcolmnwBPYLLfVhEx8Fkn3j+itY5VYRKEqn54Afrxg8Mk6pP++pwW
+ BeGaIjs42HFNhIL9bFwjTm1u4sCrofwQkFnCkJWkrgBppZ/J6OVwcVEOdK3l0+ayOlHb
+ Z+yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797115819; x=1797720619;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Jy/xv68Aou7wPOPqgFF+Vn78RFNbXXNAmRyyUkn/ZdY=;
+ b=BAmnJU2to3Wetp7/PQSt5Ezsp0ZAXb2hzUJQqM9JRdaT9sjx5FRfKC8RJ5yc+fxNYF
+ yRydtLC2rXdMf1SXaH9n2el4OKN9HFlhAvEpoeLdgmLtuQp685lyUh6k8INLvbRI6jY5
+ vCCCp3URz1iOAQdw/nEbjy59MCfy2R/Ti+FfRJvNUi6pYxgqTVqXui6N11iYWTp09F1p
+ TpbsGkwOta2kQFtPI4dpIo7bvyNXy/zRPMtAo/775lqNDjyugNZvVlWdLPEHqaK/xnfO
+ 2dlcLfhKkelP9JqykqkDzeRnZ71b/SW5jMdpErSZjDeLUnI9ZmoKpAuiMmfPRRO5Jjab
+ UwSg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGxA4fdGAbPirFG23N0B8SSLtpqO2nxxulouxLMZF455yr6BpYuBJU9DgHIXCSP7SW8lk/EioZKA4M=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+IdOvfallYaINJ7i58DMgD8Ez/BNOjCT8kEY+TpQhQU8w3UyfT
+ KAoezDnAZ7hbq44FDpFqBCHY5wM7mTYIAgiw1e2nLUifhEjUhD1BxW71
+X-Gm-Gg: AZFdTZe8LLz1pR67MWZKLH7zgr2vZd80JUT4VCy5t1mlHD/+iZIRnw+2SoF+CqrATZe
+ 07Ba4yVpzvsAd7xJkKz6g4hEKL8+YcdX2FaIaepfw4VQoSZT8SUHKD0wNTlqqMQLuInxu8Cfvsz
+ 3O0bAU2XADzuisimIurQQZxXAZ9ZgTHMM4zDmjm6cVqEQADHtNcIKsxj4Y6WzQy5++g73wp96lL
+ G18iC9jrrj6NqmUHgXFqgbgF9Nls9NC3g9+hX8lUEMb59gIl59HU+n9xZHt9BChZ9KaaP6ramOZ
+ ZYCCA+2xPKGxvZvq28BsGjNthI187N7ZC3xqR4osDmfh3Or2GrPxASpI16ZkeaQxVR4Xzufn2As
+ rfWTJZv1j/nm3pDEikXCqBkMyILMCMKBJs9T+MfOZX7j07ByrME4f+PMCIlZhvs/rCpXZ6o9Tkt
+ TqtiNiBRrMVxjun7FGW3GM1/zlccw04yQIVa1AO5WnA0SKjPXbHNo48PIc8V9Lh8tnI4SuzTitb
+ c0nLPQOxqYDjVoVPmOZ6yhnYVW8kGp5pu19ekh1548QeROqOhHKPWMw/HxbOZNAesqi0bwIhrQN
+ Zy6NRkF1VO96PfvMQ4WIuOaR5PouUTxs1BvpqpslMyNWHrLoGtGSlcM=
+X-Received: by 2002:a05:600c:b8d:b0:4bc:2bf9:ed2c with SMTP id
+ 5b1f17b1804b1-4bc36816e5emr39632925e9.4.1797115818686; 
+ Sat, 12 Dec 2026 14:50:18 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 14:50:18 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: javierm@redhat.com, devarsht@ti.com, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 2/3] dt-bindings: display: Add Solomon SSD2677
+Date: Sat, 12 Dec 2026 22:48:14 +0000
+Message-ID: <20261212224815.548589-3-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212224815.548589-1-pmazzini@gmail.com>
+References: <20261212224815.548589-1-pmazzini@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
-X-Rollernet-Submit: Submit ID 194079.6b1ef2cf.5c537.0
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,131 +88,103 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_ctx_get_entity() fails with the error of the entity's last
-scheduled job, so that userspace learns that its context is lost after
-a soft recovery (-ENODATA) or a ring reset (-ETIME). Mesa RADV, for
-example, turns -ENODATA on a CS into VK_ERROR_DEVICE_LOST.
+The SSD2677 is an e-paper display controller with an SPI interface. Add
+it with the Good Display GDEH0576T81, a 5.76" 920x680 panel as found on
+the Veidoo E7 e-book reader.
 
-But entity->last_scheduled is the newest job handed to the hardware,
-not the one that failed. When userspace has already queued more jobs
-behind the failed one, last_scheduled points to a later job without an
-error, and the error is never reported. The application keeps using the
-incomplete results of the killed job. Applications that keep the queue
-full, like compute workloads, hit this every time.
-
-Reproduced on Polaris10 with a Vulkan compute dispatch that runs longer
-than lockup_timeout, with one more submission queued behind it:
-
-  amdgpu 0000:08:00.0: ring comp_1.1.0 timeout, but soft recovered
-
-About two thirds of the dispatch results are never written, but every
-later vkQueueSubmit() returns VK_SUCCESS. Without the extra queued
-submission, the next vkQueueSubmit() returns VK_ERROR_DEVICE_LOST as
-expected.
-
-Also check the fences of the entity's recent jobs, which the context
-already keeps in amdgpu_ctx_entity::fences[]. A submission that fails
-this check adds no fence, so once an error is seen it is returned for
-every later submission on that entity. The other users of
-amdgpu_ctx_get_entity() (CS dependencies, AMDGPU_WAIT_CS and
-AMDGPU_FENCE_TO_HANDLE) already returned the error of the last
-scheduled job and now return it in the same cases as the CS ioctl.
-
-Fixes: 71eaac368dcc ("drm/amdgpu: add entity error check in amdgpu_ctx_get_entity")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6294
-Signed-off-by: Craig Andrews <candrews@integralblue.com>
+Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
 ---
-Notes, not for the changelog:
+ .../bindings/display/solomon,ssd2677.yaml     | 73 +++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
 
-Tested on an RX 580 (Polaris10) with kernel 7.3.8 (gentoo-sources;
-amdgpu_ctx.c has the same code as amd-staging-drm-next here), Mesa
-26.3.1 RADV and the default lockup_timeout, using the reproducer
-attached to the issue above:
-
-- "repro 5 queued" (one job queued behind the long dispatch): the next
-  vkQueueSubmit() returned VK_SUCCESS before, VK_ERROR_DEVICE_LOST after.
-- "repro 5 probe" (nothing queued behind it): VK_ERROR_DEVICE_LOST
-  before and after.
-- "repro 1" (no timeout): all results correct and no error, before and
-  after.
-- The llama.cpp Vulkan workload where I first saw this: before, wrong
-  output with no error; after, the request fails with ErrorDeviceLost.
-
-Built with W=1, no new warnings.
-
-Not tested: other GPU generations, the ring reset (-ETIME) path (this
-GPU only uses soft recovery), gang submits, and lockdep, KASAN or
-sparse. In a gang submit only the leader's fence goes into fences[], so
-an error on another gang member is still only seen while that job is
-the last one scheduled on its entity.
-
-The scan adds up to amdgpu_sched_jobs (32 by default) pointer reads
-under ring_lock to each amdgpu_ctx_get_entity() call.
-
-Tool use: the investigation, the reproducer, this patch and the
-changelog were made with an AI coding assistant (Claude Code with
-Claude Opus 5.5) in a session I directed. The tests ran on my machine.
-I reviewed the change and can answer questions about it.
-
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c | 27 ++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-index 2f03492..ba87a78 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-@@ -439,6 +439,31 @@ void amdgpu_ctx_fini(struct kref *ref)
- 	kfree(ctx);
- }
- 
-+/*
-+ * Return the error of a recent job on this entity. Checking only the last
-+ * scheduled job is not enough: when more jobs were queued behind the failed
-+ * one, last_scheduled no longer has the error. A submission rejected here
-+ * adds no fence, so the error stays in the ring.
-+ */
-+static int amdgpu_ctx_entity_error(struct amdgpu_ctx *ctx,
-+				   struct amdgpu_ctx_entity *centity)
-+{
-+	int i, r;
+diff --git a/Documentation/devicetree/bindings/display/solomon,ssd2677.yaml b/Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
+new file mode 100644
+index 000000000000..3c550a96f73a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
+@@ -0,0 +1,73 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/solomon,ssd2677.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	r = drm_sched_entity_error(&centity->entity);
-+	if (r)
-+		return r;
++title: Solomon SSD2677 based e-paper display panels
 +
-+	spin_lock(&ctx->ring_lock);
-+	for (i = 0; i < amdgpu_sched_jobs && !r; ++i) {
-+		if (centity->fences[i])
-+			r = READ_ONCE(centity->fences[i]->error);
-+	}
-+	spin_unlock(&ctx->ring_lock);
++maintainers:
++  - Pablo Mazzini <pmazzini@gmail.com>
 +
-+	return r;
-+}
++description:
++  The SSD2677 drives e-paper panels of up to 960 sources and 680 gates, with
++  2 bits per pixel. It sits on the panel glass and is connected through its
++  4-wire serial interface (SPI with a data/command line), plus reset and busy
++  lines. The waveforms are stored in the controller, so the panel model
++  defines how it is driven.
 +
- int amdgpu_ctx_get_entity(struct amdgpu_ctx *ctx, u32 hw_ip, u32 instance,
- 			  u32 ring, struct drm_sched_entity **entity)
- {
-@@ -471,7 +496,7 @@ int amdgpu_ctx_get_entity(struct amdgpu_ctx *ctx, u32 hw_ip, u32 instance,
- 	}
- 
- 	ctx_entity = &ctx->entities[hw_ip][ring]->entity;
--	r = drm_sched_entity_error(ctx_entity);
-+	r = amdgpu_ctx_entity_error(ctx, ctx->entities[hw_ip][ring]);
- 	if (r) {
- 		DRM_DEBUG("error entity %p\n", ctx_entity);
- 		return r;
-
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
++allOf:
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++  - $ref: panel/panel-common.yaml#
++
++properties:
++  compatible:
++    items:
++      - enum:
++          # Good Display 5.76" 920x680 panel
++          - gooddisplay,gdeh0576t81
++      - const: solomon,ssd2677
++
++  reg:
++    maxItems: 1
++
++  busy-gpios:
++    maxItems: 1
++    description: BUSY_N, low while the controller is busy
++
++  dc-gpios:
++    maxItems: 1
++    description: D/C#, high for data and low for commands
++
++  reset-gpios:
++    maxItems: 1
++
++  rotation: true
++
++required:
++  - compatible
++  - reg
++  - busy-gpios
++  - dc-gpios
++  - reset-gpios
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        display@0 {
++            compatible = "gooddisplay,gdeh0576t81", "solomon,ssd2677";
++            reg = <0>;
++            spi-max-frequency = <12000000>;
++            busy-gpios = <&gpio2 15 GPIO_ACTIVE_LOW>;
++            dc-gpios = <&gpio1 10 GPIO_ACTIVE_HIGH>;
++            reset-gpios = <&gpio2 16 GPIO_ACTIVE_LOW>;
++            rotation = <270>;
++        };
++    };
 -- 
-2.56.1
+2.53.1
 
