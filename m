@@ -2,55 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6006E606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF5F606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:21:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v7vY/HZs
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JhKO6uTs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C968310E475;
-	Sat, 12 Dec 2026 05:20:58 +0000 (UTC)
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com
- [162.62.57.210])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A87B10E3B9;
- Sat, 12 Dec 2026 05:20:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC70A10E47F;
+	Sat, 12 Dec 2026 05:20:59 +0000 (UTC)
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6421510E39A;
+ Sat, 12 Dec 2026 05:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797052844; bh=W/v8CdSHXIPpk0OvlMwVSPe2wzyiPNg32Q73Pwo7Vzo=;
+ t=1797052844; bh=fHQFqWp6yFSnPzO++z3Pm25gUQ1SPXblnf4NyAC4uek=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=v7vY/HZsC4WjKSFnOw5WFRMmKkXC63AJB24u1tPcQp9bpc53bJETTAfH/h3rySM11
- 1GVuLoevAi9Dlww84yDuduLdXdhWNQyNTOKnpxXCP+ojcdQ6iNsol4dps45k0AM2aw
- dmiic/fnSQseFQ4/G+uHahZJ98TOIULcia3tvkRc=
+ b=JhKO6uTszWVB4kLKkJCl9eSzyZjO+nmIVrNr39aA1GukUXPXB7d0rStftLg23LIRT
+ wknxMdr7fuRqqeHFvaoPnsxDAehJPtN4jzqMvg2QYwk7DCq4BHNCws6kYzt6Y0w18y
+ XTW+bVRXOvWuQC9aAf+yjGxEwsBmZt9ER0igD8ms=
 Received: from ThinkPad-T14.mshome.net ([36.106.249.122])
  by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
  id 5279E085; Sat, 12 Dec 2026 13:20:39 +0800
-X-QQ-mid: xmsmtpt1797052843ta0m8b6ss
-Message-ID: <tencent_E4D6522889281DC8E42E22E1D9F98EDF1B05@qq.com>
-X-QQ-XMAILINFO: NU8eBzUWfc8FWuYwrzuiJo7Ox2DXWLCKJ6t26FLNc5lms63hmLH/Q6zNc7ucui
- 68Z2doVE2zr99/2d954QtBI6zdTjBMLaClCbYUYqtIS2xYF/XyyES/imAHN5Ua+2bNNgGhsfuaEt
- bIEmhLwVjKjoHqwatkvYWkCbbSscxz7X4HxCQzx2d9PnuL63eiUHT7r4EIWLSqxJkd6yYEI6pDUG
- xM3Y1UBQ09ZclzgyOW6JgdnJDyJfIBkssudRDmT8MDsZgjCP3rMTEtyG8WJ1gy4XN89CeUs++z2D
- 1wLeubbHAn/VivstFGxvoUOyD7Of7na0N8oDzk+k4VliLzee/VekxNFq+P1pxvMRWqeeER4e+do8
- 7pLyzp1geL8A4Qa6IciAkpCX7jDR53ATFKmAUVf+1Om4WgqNBZTAFHxXbJVwn1wgLtW2pGDy1fDn
- 63sXu+v8va8PcNqimisdQfv8DJ0dYdDrncjWGkMwGt3Zcjbi9lWkoZVrMsSSWhwvRuw2hJjzjqYZ
- swKPcRzRXPCdMiNo96aS6iXjTdSP3cZNhCm2xEq9zpBg0OCANQn6iIc93pX1eu0nlJR7erRY1ohB
- KEVRYDOHSfLnQl1L05FpBnCs8RKZpJJ1Eb59SVqwE8aDzQieI1rLvjvrO11b240K2NqViIKAeBAV
- I3fdZVAGifXm9AzZswZHzcb666SP4SQ4DKUDabw1cSXlWenXtsjq8UlpvFithCd7PhJNV/6hCxrW
- n5LPZktQXk4Jf6e1rogEn2n/5NgFfweoFXHc3g5ygfMpcdWTpyyYf7cp0FxC+z1GMn2WR1Ts7vDH
- IxnvbVhETlyOW5s/lWDj6q0fT6U8KTOBllIH1EX9gt6VYrrwmKWeeNwDKsKlsAfebkYy/hm5ezMe
- m/3bGFf7wHkIdoG2M7nYDhM3wgG+2Mtd7y/HJ7GosmK06uhggiHdZdvR7aFS8FmpouT37r6WuOBM
- nJ0MnokQDuXM8Dq7enGFeseFVMF+37jYfG+nYAT5hTU+0zL0h5o3HJ8nEF/MCk5sz/jjtVH/7r7N
- VDOvvcT9t6YiasoDSerGpdNBNSd90=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-mid: xmsmtpt1797052842t0dshx4ek
+Message-ID: <tencent_5FBFDE1D7AAF5B762415A75F999845B83D0A@qq.com>
+X-QQ-XMAILINFO: MqswyhUqVe0CiSQYXYPIKd9MyOUCo593f6dgozwHKY42022AsKakHmOhRBoJhl
+ wEwkvaZopDKGgiDNmW6ZzUN0I6KsoZxo3rR+yALCfLmhTqrBJBXzvP0Gi87zkmNW5bA6EeLcVV3L
+ 2XhbthV8m4fJqmufPsR6b7hBs6zXiNkjneg3XIn7lqBudqoBwAc1IdE3/H264Ao+48p7ETXx4tdT
+ 84A2qwE16gh+uV6CiXbpHUhxtInyFUwnM3yAmZeNC/SFNvlaGDT9LatnAhwUclVT/z29NE/hZnjd
+ eIxc/VdIbOzVqZB5AE6uqGBq19wC5mi2vN+OxQXwyFeGE31S5Ql8q4XRBd5H1aTD+okBA1dozja4
+ Iv3L1lCKye4tFi39p94QbjDNnPR+I4gqwYa+PKSsVQ42NW2e84EZqVfCNgDheJLsR3wWXtDDWGq4
+ qQhr0WI0bBrIhRbsaMAzWjpZRLOgu5UICqYXmMj+TQw4E2sOnrbyIEMnuQKGBHcqdG/Fu3by9+9e
+ Bncd0SI+YK8doj+I4A2CpK/tPti3yMume8aHc4ehzl8dQ3TSzFpdDxsOgGUsCNzaRkuQ5vHQSeN/
+ B7ZUilWNxe24UQDg77vEcx9T9op4+ka1xrqOmbghjc+esX0ejFEaCLnb81Z7hfWhqL717g4aJZGy
+ leM5Svjhv6Tcdorggj1nWBkGaBmhSyxQG8zk3lTsOeUVvrSihgotrqqPu5KmOd8/UV1lIhEXIuQE
+ 2int65fANuLnF6Zkin9NFqvexosH9KBB9IYzw11BebabvnRwxhkx9CD3eBDz+lSJQIA0VwMv+vgm
+ OamSbRkAm/ws/hMjh0zxBPuqh0K39PGWeBGMxq79rEPT6r3xWCqB1wNfdQHv3dlSax1ed6vEsz2M
+ 7A3rI7MO1aej3EVs03Rt/IaknqMbJzYVGQNyxz1W4YtRRHdiEuNLn8jdE/sH0zabMwmP51DVPMoj
+ eK0jzP0szYnxpFVyGz7NucUW7hKUVrvVrx7UguNALUQQSZVsiWRdHfT8Jbl8jBWjJIfGYpKlI=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Yitian Shao <fighters390@qq.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v6 4/5] drm/i915/dp: Always write the HDR content luminance
-Date: Sat, 12 Dec 2026 13:20:38 +0800
-X-OQ-MSGID: <20261212052039.217059-5-fighters390@qq.com>
+Subject: [PATCH v6 3/5] drm/i915/display: Check gamut metadata DIP support in
+ LSPCON HDR detection
+Date: Sat, 12 Dec 2026 13:20:37 +0800
+X-OQ-MSGID: <20261212052039.217059-4-fighters390@qq.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212052039.217059-1-fighters390@qq.com>
 References: <20261212052039.217059-1-fighters390@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,34 +71,35 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dp_aux_write_content_luminance() skips the DPCD write when the
-encoder cannot send a gamut metadata SDP. That is backwards: the DPCD
-register is what the AUX HDR interface uses on those platforms.
+intel_lspcon_detect_hdr_capability() asks the LSPCON whether it can do HDR,
+but not whether the port can actually transmit the gamut metadata DIP. If
+an LSPCON is hooked up to a port without that capability we would advertise
+HDR support that cannot be delivered.
 
-Drop the check instead of inverting it. INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX
-already tells the TCON whether to use the SDP or the DPCD value, so the
-write is harmless where the SDP takes precedence.
+Refuse to claim HDR support in that case.
 
-Tested-by: Daniel Green <danielgreenhome@gmail.com>
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Yitian Shao <fighters390@qq.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/gpu/drm/i915/display/intel_lspcon.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-index 1d113e7..b0d71bd 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -256,9 +256,6 @@ intel_dp_aux_write_content_luminance(struct intel_connector *connector,
+diff --git a/drivers/gpu/drm/i915/display/intel_lspcon.c b/drivers/gpu/drm/i915/display/intel_lspcon.c
+index a612245..47c0ded 100644
+--- a/drivers/gpu/drm/i915/display/intel_lspcon.c
++++ b/drivers/gpu/drm/i915/display/intel_lspcon.c
+@@ -137,6 +137,11 @@ bool intel_lspcon_detect_hdr_capability(struct intel_digital_port *dig_port)
+ 	u8 hdr_caps;
  	int ret;
- 	u8 buf[4];
  
--	if (!intel_dp_has_gamut_metadata_dip(connector->encoder))
--		return;
--
- 	buf[0] = hdr_metadata->hdmi_metadata_type1.max_cll & 0xFF;
- 	buf[1] = (hdr_metadata->hdmi_metadata_type1.max_cll & 0xFF00) >> 8;
- 	buf[2] = hdr_metadata->hdmi_metadata_type1.max_fall & 0xFF;
++	if (!intel_dp_has_gamut_metadata_dip(&dig_port->base)) {
++		lspcon->hdr_supported = false;
++		return false;
++	}
++
+ 	ret = drm_dp_dpcd_read_byte(&intel_dp->aux, get_hdr_status_reg(lspcon), &hdr_caps);
+ 	if (ret < 0) {
+ 		drm_dbg_kms(display->drm, "HDR capability detection failed (%pe)\n",
 -- 
 2.53.0
 
