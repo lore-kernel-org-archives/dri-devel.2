@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD399606A327
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC9B606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZWtHv2Fi
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jxMRdfWp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1FF1E10F02F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D6A010F031;
 	Sat, 12 Dec 2026 18:27:06 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9CC4710E28E
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7F1B10EFFB
  for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:26:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797099969;
- bh=5SF9PaslDyxiucEPjuiVSDoci+f53ipPYYA6lGZMcSs=;
+ s=mail; t=1797099970;
+ bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=ZWtHv2FiY/g6MIql517B9LozqTnH74LHFmkH7xE/sP0UUZEwws+mvkxATwLZC520I
- WiWljTioIBFhkELJeCQSi02npl0GlbVSagoMuQxvJFWkBH1h4nKT4KKJ1juoSrwgky
- DuTPNiM6PKIJyd4lEpUIY5HPg8liF5cdD6kfnfIbhUAv5OpHUn1+wWbrarLQNCv6V2
- N91OeMpMjjFKmRDhdbx2W8AP+cDM89b7L1o3x3Nxgb0si4+7wi935YFZflL0BgUyeO
- kl5uqQbmmvQEi88NDnfTYk/uB+DhTL2TjqZcHD7uXtEp5k43mdIf/hZsemeuUC/9kP
- tUPZ2sT/Q8Wsg==
+ b=jxMRdfWp/40+NVuuoyso8Ymrmrz5HabI5Dkmaq9OFSZ53y/acc4cJ/338NEENL3KL
+ aTyEnsl+PzbUUHooHn9bsvBYZDAaws2ZZgSBK1e0dKDX9LTZsKWPWFTgJ/dPjSKhEX
+ 44mMbt4+WHGTlMv5K/uWG/GPipNHt9z151bCPH8ePI+XC+RAMk0RSAmh5ytlNDqdpO
+ jxjssNzhGQhLF7H/vpo1EBUs9hxHhMHIzq5rO4+PJ5KXKpO/rSe+ptFTIosoDG5bCR
+ gA5vtQMrVle7n+kR19L+2hisln+jnBuRYjdL0wAAbsC8XKKZBmUyb5gheKPmMgYZkE
+ PEZC9C2ZJ0pYA==
 Received: from jupiter.universe (unknown [100.64.1.62])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519) (No client certificate requested)
  (Authenticated sender: sre)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id C6F7217E3C98;
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id D9FC217E3C9F;
  Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
- id 280EC480048; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+ id 2D09B480052; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:55 +0100
-Subject: [PATCH v13 08/23] drm/bridge: synopsys: dw-dp: Free output_fmts
- when none are valid
+Date: Sat, 12 Dec 2026 19:25:58 +0100
+Subject: [PATCH v13 11/23] drm/bridge: Add out-of-band HPD notify handler
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-8-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -64,24 +63,24 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>, Andy Yan <andyshrk@163.com>
+ Igor Paunovic <royalnet026@gmail.com>, 
+ Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1253;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2524;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=5SF9PaslDyxiucEPjuiVSDoci+f53ipPYYA6lGZMcSs=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcArVhbRwms0v768MfPeDlwRGg9t3tStS
- yiIjBqznXCDEIkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaf5gP/jUNL3QXR9y9wYEggFgzrq6GaBcp6lJCZ2anWqpTmLjyE6ItK5Hld2cj+Gj9+6LL03G
- JITMG3q7hHfyyTdGvVzYok5N2Hym/IkxAUCeZvYhHe/75WpLveP5+F522F0hqFUPZPl97e2vSur
- DVKxj0MLxKJWdKK2jOuiibFpqIYLLd0Y8xmM0MwpTWP6glzwtaWFcn7YJ1I+AcXlfMGgPn9A1X0
- wLdP4rlZdJLgTbo77KtbNwEBSXQCa4BGA0ensOMpnlCf1OnlkA3HNUvnwRFsiXbSjj3ImlE94kC
- AkQObNCOTPM8HFBsWQ4kyutkry8kQCwsBEfNNxPcyhM8pER4NelhPSdkTkCAixenZrI6pE4DmlN
- YyBJ1gPvC99bhGJxXbLq71gqaih8htuGj9In9EWnmBLMaTGHpqxxKSEP3bulHCTQCokg5s/GH5l
- cZrgwyXjlL0yGEFASSPXEITJnTJnKKglACrUKQ0TOWp4RkVqVR/izbSC+DZSAJ35nUQWYcbsUl5
- 5DFxBM8f9p9N92yTbKOB/Q5HUCRurXWRR9VA2eWFD2ryZaEgTcBiWaS4sWlO2KdFeSfJIROYDZf
- 4YBYKX8bXaBPBLSy8x+KhV+L0fyXLW9LwHCDpNzNkmeNyDqG86/iK/0Gbw3aWmcg7zHdXAlAeEb
- O1wmuOKuO6DpVyzZZMY0aPw==
+ bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBRD/dY2Eax0o0yUHrvbiwbltpSr6e2w
+ ka9wiln/jTc9okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qamiQP/04m2sFKg/x4IrxcQ/vTeiz9pJEmxtmrXm9c4wq0v8O8RnbZQAroRFdIIXPOL1u9KsA
+ vpiyXGJqiF3shGmKTzrzr0cJxX+/LawbcEfRAxbY7C1zFsCjRca4iBCp2Pt74UmwMv42rZzl11S
+ UJfByaylkQWVpggECELfNWg+HzDlsDH50yOXccBFJPMVocFR3yL79DFHpUlBQ6uWt6R+dW0hJm8
+ BR5uizyo4tvqOYWU0W2xOiWklEH24H8ZdM8SFxolOdJJcf7QwtdtCeAf+oLgTC3qABpom5Dz+Qz
+ 9r3CwH0klU7fHu+f9sZ14VLXwX092D/ghlCD7/+qFPQq9F0PI+QwiC0mKP0oWONcOND7NYU84Pt
+ xEGm6AK0JdWOSf/1KcpCj44qv2Ehdev8G260157TVwYvXmnabV/5ojH4uw6E6GVGhLTzYHV1Awx
+ kNauD29MeBSYqD4WRk2DQUIp+JZtlgHMG9dMf9RB5vlAgv1y8mdnouYCzE0EVIB2dqUFxT8CUR2
+ 8g+4+6bmoW2SMs2gGBUvNoe0KTMWJZHI+r2sRbybr63KFaCfw0c4e8rKU0ygMHSUlpJxvN1G3A8
+ 76+cOIO3DIGFeC35Cd83zMewnO9oUmy+/gELjg+ejj2EbmGQyXS4VN8lDdv5lK6/PHtPht1O3XM
+ gl7vrv+CXmhmCHseCQ9Mtng==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -103,37 +102,68 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If dw_dp_bandwidth_ok() returns false for all formats, *num_output_fmts
-might end up becoming 0. In this case functions calling it assume that
-nothing needs to be free'd, so free output_fmts within the function to
-avoid leaking memory.
+For DP bridges, that can be used for DP AltMode, it might be necessary
+to enforce HPD status. There is an existing ->oob_hotplug_event() on
+the DRM connector, but it currently just calls into hpd_notify().
 
-Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Reviewed-by: Andy Yan <andy.yan@rock-chips.com>
+As DP bridge drivers usually also implement .detect and that also
+generates calls into hpd_notify, this is a bad place to force the
+HPD status as the follow-up detect call might force it off again
+resulting in all follow-up calls to the detection routine also
+failing.
+
+Avoid this by having a dedicated function for OOB events.
+
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/display/drm_bridge_connector.c |  6 ++++++
+ include/drm/drm_bridge.h                       | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 00eb9ad4f468..59c472407d24 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1819,6 +1819,11 @@ static u32 *dw_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
- 		output_fmts[j++] = fmt->bus_format;
- 	}
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 2202e6044444..2d49d7f27def 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -181,6 +181,12 @@ static void drm_bridge_connector_oob_hotplug_event(struct drm_connector *connect
+ 	struct drm_bridge_connector *bridge_connector =
+ 		to_drm_bridge_connector(connector);
  
-+	if (j == 0) {
-+		kfree(output_fmts);
-+		output_fmts = NULL;
++	/* Notify all bridges in the pipeline of hotplug events. */
++	drm_for_each_bridge_in_chain(bridge_connector->encoder, bridge) {
++		if (bridge->funcs->oob_notify)
++			bridge->funcs->oob_notify(bridge, connector, status);
 +	}
 +
- 	*num_output_fmts = j;
+ 	drm_bridge_connector_handle_hpd(bridge_connector, status);
+ }
  
- 	return output_fmts;
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index a22a0bdf3251..4d54f4388f77 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -540,6 +540,20 @@ struct drm_bridge_funcs {
+ 	 */
+ 	void (*hpd_disable)(struct drm_bridge *bridge);
+ 
++	/**
++	 * @oob_notify:
++	 *
++	 * Notify the bridge of out of band hot plug detection.
++	 *
++	 * This callback is optional, it may be implemented by bridges that
++	 * need to be notified of display connection or disconnection for
++	 * internal reasons. One use case is to force the DP controllers HPD
++	 * signal for USB-C DP AltMode.
++	 */
++	void (*oob_notify)(struct drm_bridge *bridge,
++			   struct drm_connector *connector,
++			   enum drm_connector_status status);
++
+ 	/**
+ 	 * @hdmi_tmds_char_rate_valid:
+ 	 *
 
 -- 
 2.53.0
