@@ -2,57 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABB1606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA363606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TsKN/Ag3
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iAlNjyp7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QrmH5pdA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6A9710E4D2;
-	Sat, 12 Dec 2026 05:25:23 +0000 (UTC)
-Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com
- [203.205.221.210])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 11FE810E49B;
- Sat, 12 Dec 2026 05:25:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797053115; bh=ixA9hRJGdQEc9MqM5t8REbrkdbK0RiZc+GBJjbJy6K4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=TsKN/Ag3uygs334eiFkJ3HvzOWxhzcKmHs4xtikPTQ/NdyAhivK5OKo5n2iJHACWw
- xpcBQFMsOireQX5VnPTgDkAz3ewQ6Ko1wbh9AiXCV9RnpgkGXWD1kQ251NjczJ/Gsy
- j+X3rpclSWy5GLTqdiUygHhie+GBdrTee/Yg3cdM=
-Received: from ThinkPad-T14.mshome.net ([36.106.249.122])
- by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
- id 5279E085; Sat, 12 Dec 2026 13:20:39 +0800
-X-QQ-mid: xmsmtpt1797052841tsy24y50y
-Message-ID: <tencent_D8BA978941C4DF73FBDDB2F7B1A544126606@qq.com>
-X-QQ-XMAILINFO: ObQrVgrIW6qRGupJ0uYNOEo78xao83IAdQnrYubTz70Xp75H+gM6jNvh5zUbol
- 35OgVgkfBav5FDbpbkf/K7q1b3eej6TsTrxUxqyUxmwf2YLDWhI0/EPnbfte4So8QlTjnso8EslG
- fxGA3yxiue3CxgT2bFDhtTMGPOGBku4KGmyz4c0nZE+NvxTibzwhXNJNmQrJ8meRKGcGNYE4hDej
- 92M0BA66iBHDwvKtFZUtoTZUGdl6KJ90F7+Vo4fk1nXWF1cQTEvPsrDYOnCz8EftE1/q4BW4CLGM
- 6AirO4ohiEANOyADd4mzHf/QiOXX2Ho/yczxVePfAq/4dXxDeyW0c3U6bC/cguO4caprnoppPnyk
- Q5skJhQwHQzo+1hjvCXu2d0C1bq11Y6DA5aYTtkO6y1Q6/ihHCKIlAF6RTmTuIDksP4sYx1wJ6ht
- CVBzcOB+8dHWYNQ4KiPZLQey//Fg6d67CxT5i951sUyPfv975ru2psnZYZBo6NG0iBIWLocdqSBp
- uVHhW/geqBxUzXYLc2wP5+WNSxSROaF9kJpsMQ3hEaxcemk+DL3KJfZgzYjVFW3qU2vp1W/YG7gc
- maGaLN5hU0bxN+YMxUgggmMmEv1rP5w9pDh/wZIw5noTJTa2iZdMvKJ5+hEUneVrjNEPLtPvY0Sr
- yZ4f6JHEqMJMivAw8hDEdKiZuChU3Fj41hkjsQCrsUGpFZWePzrYP9ESbwHFd9lkxlwIVfs4tnij
- wpJMurDAqJvkOkB/E39PgSxMSb8ytMivyY/k47DGgf9nwyV6GMcI65MPMIleU7vAcOj6JP3nKqII
- EWSvzruIYXA6L7R5n0pTowkqy+nlRk7hUNFgEUMd3PxrfYHrSx1lYbUCPvCvwXswDeI1EddUSYBj
- EM7joS2Ld8werpWnd4BZ/lfQDsr4B6TfWe+N2U4z85sC2Fps1uz+ABOqfFGrcNiwHkxvI7zJ/W4z
- QzmLImTbfiLtxFf2vjCcz9HKD5U/vOAAk1j0sJl7av737e5pImG0nksrTwlH17
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Yitian Shao <fighters390@qq.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v6 2/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with
- TCON HDR support
-Date: Sat, 12 Dec 2026 13:20:36 +0800
-X-OQ-MSGID: <20261212052039.217059-3-fighters390@qq.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212052039.217059-1-fighters390@qq.com>
-References: <20261212052039.217059-1-fighters390@qq.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 28B1310E4A6;
+	Sat, 12 Dec 2026 05:25:29 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1262010E493
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 05:25:14 +0000 (UTC)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BC58WJt2602749
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 05:25:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=cgpXy2I0mWfoeDil/DjFZ3
+ V5GGUnlUYBOrbxyYxsfjE=; b=iAlNjyp7N5LrjqDPqdb27n3z6eE+NclqLs7jcn
+ qXh3WGzeRyZZO1hMEwzLbndYUQPuTxgHvJ+qpQcNVzgGXNitSwjCfxnXs/aPSLgx
+ URVKPXWzbEcKZYaKjZB7QTrG1P+bCEE0iqiPPupqf6450dD83rRkhHHV02gotK7Q
+ Ck8lD8KzjYxLGusjyZFubM+8pAC634Vdp4O5AAPCfkVObQEPduSZhk+2vjyX3daS
+ rOR6EqEb2VLI+hZqNjp1mMtK6ZTn8T/juO0K+/TBsT2t0lVFHVmMooX8Iiao5HxB
+ YJ8XCWfA1KiapoQU4a2CI+qHG3bntis/JgrRgtU3qxgAOYhA==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
+ [209.85.210.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt01mq-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 05:25:13 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id
+ d2e1a72fcca58-8e2baaf7599so2181190b3a.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 21:25:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797053113; x=1797657913;
+ darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=cgpXy2I0mWfoeDil/DjFZ3V5GGUnlUYBOrbxyYxsfjE=;
+ b=QrmH5pdA47EJcCby9oc/BWOoIOk0jLV3tiaRyfpN7xHJqeX/hKLOTu11SVZ73rBWvm
+ ehoUhjoQBI02fX3Enl34EGKa6Ea2VSljGUB0BPxegmbFXPhWAwPQWhDhfvndpY8Vw5OB
+ k/Qx4Sh8Ixkw1H2aL1AnJSa+VlHgOwr7tAl1BjGGEPKK7u7HNg9sHwSOZLyXBrciie4g
+ ehsljgJpI2Jq5t7cUYZXTuPfqOaj7f1BQzxl7Rf1zxUulXrx8Hy0i0Q7FpLV/y38VqsQ
+ K2OXWesciMg7DArpFZ3JukcNbA1z1rQSrDAsQDTZ1S7fHRoC+cFRg89oe+g3eGi6/PBE
+ UzQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797053113; x=1797657913;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=cgpXy2I0mWfoeDil/DjFZ3V5GGUnlUYBOrbxyYxsfjE=;
+ b=PJscUxMygZ1twzqI3cucl56P0WawbBwjltaqVfaY/zUcDeKlfEQNAEX7O51OfO0hrh
+ DwTzEhuGk6GCKIRbJZ1PhCyt1aCkqEznMmfbcQZ+i95MhAA0hQdKADMG93n0OxpyzXlO
+ EYQuKaF7XXddAAru5RPHpgTQpyAJp+5EoAwQhZrcwefzcyuBq7m1m/fD/OsVgn6fyXtS
+ zxzgakdCHLJfQ/0iA/5f/hZnNBOeQW5fgq1hGM7h3/Bun1Ol0cBqZ8y18Z4xgt9mk1EU
+ 1wj+V4nYJKP9zXxk8x8I7JG+ux4hV+w260qBdJovnriH92NCKWLOjGHmk2YTteyukpg4
+ h8tQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEfDkppV14+C30uEIkj+gAkn+kxdW6LDNI5kSCxyE0YNPuvgIED7Rf6DfxdvMJcUR/DruP7gXrkPR0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHF+a/G9+N5pKNodeQ6B+V4eox7nJwuYej/IduGHgOksN2MQCeb
+ irckcQPp4OfvYMzOUh8md79LDrIC+2MdVRZKRgmRMzQKi4til/Ck/GCJ4YgyZ4dthcPME+rxu91
+ 7PEZOCd4M3cHxMXd0CfDhNcOzxDZeiQy19K7GGBfuDJHo7rxOopDSCpIBg8b9KseJIHuCYwk=
+X-Gm-Gg: AZFdTZdn9GHZdgwzyGtOCDKECvPsWh585zqfmQBO/Co6VHm23ezZ+bh+xbkuE/pgcFr
+ 1Zg/tgeTnB55j69SOblmxcCsfXYTbMVxBz3ziMHO0n7DUvVXut7om5MHSdtikQrg52GiJEkc7SR
+ NwtEHBuZfbeRvhj8/QrLuVtWoAIT/on4kuXx3xTPSqwdNBd2GUY1xgqSOdQSuvNk4ugYxR8ngVG
+ cPH3YQU3MvEAaFm+snXcri8hB1ZKWkT6t4af/f/BEumhthE8eRQPU3GXN7JCpx+xfrlnl5gQgKg
+ 6PCwXqsI2MfAgApGzMfgIoq+XQ1QhvSos+xHM2pIM8UKerUIZZWVA1qi8d0hxETdmgrsBGPTnWl
+ I4aTmP9fFv1RleNvQvlBwoQRhtPBYPHkB5/96B+MSTwCfEUWyjv60wgCB0nA=
+X-Received: by 2002:a17:90b:2e83:b0:3b5:c67f:1ab3 with SMTP id
+ 98e67ed59e1d1-3b8e05bfbe3mr696363a91.12.1797053112799; 
+ Fri, 11 Dec 2026 21:25:12 -0800 (PST)
+X-Received: by 2002:a17:90b:2e83:b0:3b5:c67f:1ab3 with SMTP id
+ 98e67ed59e1d1-3b8e05bfbe3mr696328a91.12.1797053112352; 
+ Fri, 11 Dec 2026 21:25:12 -0800 (PST)
+Received: from [10.213.99.236] ([202.46.23.25])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b8bf4d7b7dsm6839613a91.11.2026.12.11.21.25.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 21:25:12 -0800 (PST)
+From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+Subject: [PATCH v2 0/2] misc: fastrpc: probe-time DSP capability query and
+ unsigned ADSP node
+Date: Sat, 12 Dec 2026 10:55:07 +0530
+Message-Id: <20261212-master-v2-0-b839181438ec@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALPaHGsC/2WNQQ6CMBREr0L+2hJaKhRX3sOwKPVXaoRqfyEaw
+ t0tuHQzyUvezCxAGBwSnLIFAs6OnB8TiEMGptfjDZm7JgZRiIpzUbNBU8TASivlUZZKVdxCkp8
+ BrXvvQ5f2xzR1dzRxa29G7yj68NmfZr55f6MzZwWzTaPQCCGbujt7ovw16Yfxw5CngHZd1y+MO
+ cg6tQAAAA==
+X-Change-ID: 20261127-master-3f445438861f
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, quic_bkumar@quicinc.com,
+ quic_chennak@quicinc.com, dmitry.baryshkov@oss.qualcomm.com,
+ dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1cdab9 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=ag1SF4gXAAAA:8
+ a=COk6AnOGAAAA:8 a=e5mUnYsNAAAA:8 a=8S8_0dhFeDM2a_gVXakA:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22 a=FO4_E8m0qiDe52t0p3_H:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+ a=TjNXssC_j7lpFel5tvFf:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAyMSBTYWx0ZWRfX1cYzDhOYy2Kr
+ /1lQe5k+K9wxISKI/hC/+GZitZe1falhw77lUBPiJar0PL4U+NYdRGCZ6C5N16iIVycBY4lck3n
+ izAhlzQAYS6JSWIQ5OzgWTMpZKFD4ffHeviYU10KNhSOT3ohnjr6b39d00hwC98kG4VyG/bkxQi
+ Hw5mxOIEZzU/svtwHsgedRKo40UIcmmBsU6VrXZ7ba/tAGw/WKQooYabFvPv4eLv/056T7kgJ0D
+ 6X/GPCfLzSvDlixyYj/Lj9VvIpMIlSW2OjmUgwymmOyDYHmTu0k5bbzSoRwd069UgX9p2bK0BgJ
+ 7fLB3vjLteAc8ZMgw9Od3Rl7VLGK7KeSCZ3fvhxivU9TSjb9pIVrlGmNWwLlYP2N4OOH/hRWi2y
+ HQ4to4mhQ089EytAq2mIcISMBpIWagBaY1lD5U88lXJ6jKbbfHYtjb9QynsZy7SnTZtnNaP+QHM
+ Ul31SjR007vs/mgL5Dw==
+X-Proofpoint-GUID: m3nZ-wC6e3F3jTxtlvF_nZvw7-MZCpNI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAyMSBTYWx0ZWRfXwLea+gVPO3oz
+ EDcV3llQZnb61uQdTyCr3QZbwGQrc0KyfZQj39R8jjak1YmETkdWaXJx2aakjwMhqBeS/KD8Hbz
+ Y7p2AuL/UORMTUuBODJDFM5+DrgxQew=
+X-Proofpoint-ORIG-GUID: m3nZ-wC6e3F3jTxtlvF_nZvw7-MZCpNI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120021
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,136 +145,63 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dp_add_properties() attaches HDR_OUTPUT_METADATA only when the
-encoder can send a gamut metadata DIP, so pre-ICL eDP panels on port A
-never expose it even when their EDID advertises HDR.
+This series moves FastRPC device node registration out of
+fastrpc_rpmsg_probe() and into an asynchronous per-channel workqueue
+that first queries the DSP for its capabilities, then registers the
+device nodes based on what it finds. Probe no longer blocks on the
+DSP responding.
 
-Those panels do not use a DIP at all: the metadata is programmed through
-the Intel AUX HDR interface, and the TCON capability is already known
-because intel_edp_backlight_setup() runs before intel_dp_add_properties().
+With the DSP capabilities known before nodes are registered, the
+series also starts creating an additional unsigned PD device node
+for an ADSP domain whose firmware image reports itself as
+compute-capable, matching the existing CDSP/GDSP behaviour, instead
+of only ever exposing the signed node for ADSP.
 
-Factor the whole decision into intel_dp_hdr_metadata_supported() and let
-it accept eDP panels whose TCON advertises PQ (ST2084) decoding through
-the Intel AUX HDR backlight interface.
+Patch 1 does the probe-time refactor (capability query, async device
+registration, and the locking changes in fastrpc_device_open()/
+fastrpc_rpmsg_remove() needed to keep that safe against SSR/remove()
+races). Patch 2 adds the unsigned node for compute-capable ADSP on
+top of it.
 
-Since no DIP is transmitted in that case, skip computing the infoframe
-when the encoder has no gamut metadata DIP, so that the computed state
-matches what is actually programmed.
-
-Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Yitian Shao <fighters390@qq.com>
+Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c       | 31 +++++++++++++++++--
- .../drm/i915/display/intel_dp_aux_backlight.c |  5 +++
- .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
- 3 files changed, 36 insertions(+), 3 deletions(-)
+Changes in v2:
+- Move kref_init() ahead of list_add_tail() in fastrpc_device_open()
+- Fix checkpatch --strict alignment on the alloc_ordered_workqueue()
+  call
+- Rebase onto linux-next
+- Link to v1: https://patch.msgid.link/20261127-master-v1-0-f998ec22497b@oss.qualcomm.com
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index c58523a..123c69e 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -73,6 +73,7 @@
- #include "intel_display_wa.h"
- #include "intel_dp.h"
- #include "intel_dp_aux.h"
-+#include "intel_dp_aux_backlight.h"
- #include "intel_dp_hdcp.h"
- #include "intel_dp_link_caps.h"
- #include "intel_dp_link_training.h"
-@@ -3450,9 +3451,17 @@ intel_dp_compute_hdr_metadata_infoframe_sdp(struct intel_dp *intel_dp,
- 					    const struct drm_connector_state *conn_state)
- {
- 	struct intel_display *display = to_intel_display(intel_dp);
-+	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
- 	int ret;
- 	struct hdmi_drm_infoframe *drm_infoframe = &crtc_state->infoframes.drm.drm;
- 
-+	/*
-+	 * Without a gamut metadata DIP there is nothing to program here; on
-+	 * pre-ICL eDP the metadata goes through the AUX HDR interface instead.
-+	 */
-+	if (!intel_dp_has_gamut_metadata_dip(encoder))
-+		return;
-+
- 	if (!conn_state->hdr_output_metadata)
- 		return;
- 
-@@ -7218,6 +7227,24 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
- 	return false;
- }
- 
-+static bool intel_dp_hdr_metadata_supported(struct intel_dp *intel_dp,
-+					     struct intel_connector *connector)
-+{
-+	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
-+
-+	/* LSPCON attaches the property itself in intel_dp_connector_register() */
-+	if (intel_bios_encoder_is_lspcon(encoder->devdata))
-+		return false;
-+
-+	if (intel_dp_has_gamut_metadata_dip(encoder))
-+		return true;
-+
-+	/* Pre-ICL eDP programs the metadata via the AUX HDR interface */
-+	return intel_dp_is_edp(intel_dp) &&
-+	       intel_dp_aux_is_hdr_backlight(connector) &&
-+	       connector->panel.backlight.edp.intel_cap.supports_2084_decode;
-+}
-+
- static void
- intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connector)
- {
-@@ -7245,9 +7272,7 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
- 		intel_attach_dp_colorspace_property(&connector->base);
- 	}
- 
--	/* LSPCON attaches the property itself in intel_dp_connector_register() */
--	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
--	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
-+	if (intel_dp_hdr_metadata_supported(intel_dp, connector))
- 		drm_connector_attach_hdr_output_metadata_property(&connector->base);
- 
- 	if (HAS_VRR(display))
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-index 2dc30cc..1d113e7 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -698,6 +698,11 @@ static const struct intel_panel_bl_funcs intel_dp_hdr_bl_funcs = {
- 	.get = intel_dp_aux_hdr_get_backlight,
- };
- 
-+bool intel_dp_aux_is_hdr_backlight(const struct intel_connector *connector)
-+{
-+	return connector->panel.backlight.funcs == &intel_dp_hdr_bl_funcs;
-+}
-+
- static const struct intel_panel_bl_funcs intel_dp_vesa_bl_funcs = {
- 	.setup = intel_dp_aux_vesa_setup_backlight,
- 	.enable = intel_dp_aux_vesa_enable_backlight,
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h
-index ed60c28..1fa1b93 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h
-@@ -6,8 +6,11 @@
- #ifndef __INTEL_DP_AUX_BACKLIGHT_H__
- #define __INTEL_DP_AUX_BACKLIGHT_H__
- 
-+#include <linux/types.h>
-+
- struct intel_connector;
- 
- int intel_dp_aux_init_backlight_funcs(struct intel_connector *intel_connector);
-+bool intel_dp_aux_is_hdr_backlight(const struct intel_connector *connector);
- 
- #endif /* __INTEL_DP_AUX_BACKLIGHT_H__ */
--- 
-2.53.0
+To: Srinivas Kandagatla <srini@kernel.org>
+To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+To: Arnd Bergmann <arnd@arndb.de>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: quic_bkumar@quicinc.com
+Cc: quic_chennak@quicinc.com
+Cc: dmitry.baryshkov@oss.qualcomm.com
+Cc: dri-devel@lists.freedesktop.org
+
+---
+Anandu Krishnan E (2):
+      misc: fastrpc: query the dsp capabilities during probe time
+      misc: fastrpc: expose unsigned PD node for compute-capable ADSP
+
+ drivers/misc/fastrpc.c | 337 +++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 284 insertions(+), 53 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261127-master-3f445438861f
+
+Best regards,
+--  
+Anandu Krishnan E <anandu.e@oss.qualcomm.com>
 
