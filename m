@@ -2,71 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7583606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 12:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C184606A339
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 12:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=He4JeLmH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K1uwhcHJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 31D4110E861;
-	Sat, 12 Dec 2026 12:31:39 +0000 (UTC)
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com
- [209.85.215.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B499A10E417
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 12:31:32 +0000 (UTC)
-Received: by mail-pg1-f179.google.com with SMTP id
- 41be03b00d2f7-ce1991bec28so722596a12.1
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 04:31:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7106010E045;
+	Sat, 12 Dec 2026 12:33:39 +0000 (UTC)
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
+ [209.85.216.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E140110E045
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 12:33:32 +0000 (UTC)
+Received: by mail-pj1-f42.google.com with SMTP id
+ 98e67ed59e1d1-3b58cdb9088so801474a91.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 04:33:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797078692; x=1797683492; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797078812; x=1797683612; darn=lists.freedesktop.org;
  h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5pZcs+NHUF4kyRhFhGB6LkP1oYJ1tYDfY7C/0VfnTFo=;
- b=He4JeLmHv8nzccl/Mmrt/rsiHXXeRtw9eUyB4/ry0kUy4GGPnEZhwgdR8P5ooRbJz3
- khjCGW7DHsDhEUBQtpsUalvRMT2hWGMYZaX+7f/u62BWK1tJT/hs/V6dC2hpeMEZ+vMC
- 9Xd5Elc0+ZD/904vgs1ZforeMzPVg2d5XIYNnDYCEFBHGIIeQ//v9pfRcgA3x4MouW4n
- KsZsmtL38pbtbss3oCZ+lqCank4+Au6ywbs2vWz/mX1Cj86YqiabXHOWRViUWeq4bqox
- klbwV3wufH93kScAfsIeCVFnbpJwoASBFdWqPeybRHKaf7OAU1AjK+A4cGxwpYnCoD4v
- TKyQ==
+ bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
+ b=K1uwhcHJHW3zxEXN7G1keZNtgOf+ALm6ddLyjo3Vy8VuBMmeE5FWFejaCAO9/FY0db
+ YOGZyCH891wY6Tm+ggKOaeXYPOr21f21g0PBiZWVZAB5TTV8P43JGGF5b2mEJM4Mpmg3
+ eBpqvgC+r69TFu9hHB1qpSXi98pCFh3KTDnhv1/5q48X818sbmaHS+t3fM427XMM1Ca/
+ c5kEa/qZWf8dscxFD/pL3UUm1QplWzYotUCA9ciyu4yfGtBMuSfI27eogluss/4jklxv
+ FvFFUwWxo+rDPE9kD91Es8EDF+Ql2z/Za36UE7HHD5zMxa1jSXDPYVGd0OvfJyQa29Ie
+ LBXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797078692; x=1797683492;
+ d=1e100.net; s=20260707; t=1797078812; x=1797683612;
  h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5pZcs+NHUF4kyRhFhGB6LkP1oYJ1tYDfY7C/0VfnTFo=;
- b=rDTaeq6bSr8OV1W8rRedZN42ZWLP6+062/EqVtbAz9jw8INHyrJEFEgg6Grc1Vz8kE
- HpFT2ebIfJ8kKA0mJ/C3Glvo6E4k6iQp4sHx3XeRfp0DfZHQ1vVBCyGM4AIS6PPuzSmS
- uneAh8XRlMhegTTbEU1MbcTKrTo/VHFZHNK83IsFTC1Bw17M4eLiDF1EYwnXdLCLKwJR
- boP8ci+g4G6ujdSoXAwjJMpRX3APD1+MI2nI5IuEsuPVYK+htacbzE6PneHbl6FiHoAV
- BCcSX1HssiQtdx9D+r1xSr5P1gRIEV0YNQytNfC1glhBsdUVPb+MUnBr26OX0v+bDTXa
- DYWQ==
-X-Gm-Message-State: APuU4Z9FsZUppZdZ0na4bsjViu2qryJdY8QBHlJfzHFmfxI4E0WqyfpB
- GtWZJACnkTMR5NchZrBT7yg+KBwoRVBMEMQNj8r6srkeCOEQ11Qc/mvg
-X-Gm-Gg: AZFdTZfVmGkQdOfsK1YG5dF9jIDwTWdyi+WOMbliC5hBpcMAnfvgbeCXe6ZStgbW0kc
- 6vEoOFs5seLytCYntKe9iN6yS1+KiTXZfQoyr+dyenwckRRtRvihH4JTaHeXPe0nD0k0iAwB0ez
- Aat/5mhGo8KB3FDwQJOt4T3wE68MQ+xeee+zxvjFYBD/mV9kWd59Fpc8bnmoivs3t8HFl5OY7di
- 8Or1cK4CNYfMOenRTrdMNmwep33fsjnPm+8VSUEkFxouNwv8V6tPEz5td+0Juw5rqGHTQCAf06f
- lsECBZ8+pcSkac2Nob74SpogJ+nYyJZJR0gUy6qHxzmppRtnAf+S0MWjFb34mkxSSwuFWHLkE7q
- wDOc9PMg3m+g+PBFAg+2CNdCEhNX4KFxMo6Ml0gyKx/tDNhC3h7GVlrGMeMCpjvSlNE/cNAoDol
- Yky8J7bltlMH4MMbgQLeJhY0X6M2BfSORxiVoBErOLm4ZGJOM4cGct8wljDDsbTAy70GJ6OyPYX
- EVDgex18w7qV+FkECpHytONbTllAMkr6gj3NlbLXk1xQbCciynyK//geNMdutc+lq4apDB21tPj
- QkwJrIhmvfYMC3OHEnrEcK5DzaCXEiYmv9Bcunwu
-X-Received: by 2002:a05:6a20:7f95:b0:41d:8af1:cf0 with SMTP id
- adf61e73a8af0-42341e1b65fmr693297637.55.1797078692057; 
- Sat, 12 Dec 2026 04:31:32 -0800 (PST)
+ bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
+ b=OWDSJMOU7eKUrmjx3bF4ELATFPIQUgQ8csDs/dHZr/7pJte/eB2WCU+8Uk48PWtzRu
+ 9fBnETyoWUFo2NIRcSwhzsdvQT8ECzp27zIwOjP67dAzefEefGXTMcw3Ay4G0p/05Onz
+ bdIzSBW2FEvmNWYikLevVEKxC1YA2x4k+NN/pCiw+311B6s54+fZrzLnwS7u3sHrHVlv
+ k2YLsvaC2JepGZYPQZ7bF8kx1dep9/PbF6ClsibP2UOPz2whuiWV0HLsg1LUOrECe/JE
+ 8PV3HqOYKXv816NO3grp2sYR5llLLavzylFe8xxQzLDc+OmIs7F1PIO4QsNilmiYx2qc
+ nzRg==
+X-Gm-Message-State: AB4q+uHJWJ7a3K59sFnOA9vofrDi1EF6Cb5Bw054kNNe/HD4hzdNiGHx
+ JP7L+y45467inE9kkbhoo/Y9312ivhLNNWJ80ZN2+nNiN5UjgLLB0GMa
+X-Gm-Gg: AZFdTZeHuXPcOtcrkISXhwhzm+TQHPxcDL7UGiYQq5dW4VbTgPlRW7zAgyl2iFITV3E
+ ETrAHI7m32V/tbVM4pWUn6wfq3aQBS+naPFgvtbEs6xCIeU733b+X0GUT9f6oY6srHq1Qll/3sn
+ xS7ucAIVJcyrroB8TFWOXYwog3jtm1h2zN50kh+3qDPeztFaUrCKXF07kBvs1Y2q5zygsHoNfyQ
+ V04pjXDyg7RDMkurdwTHXcUemuJypZlrzdggwoLUdMISwO8BvJtBnbb/nnG1YlUTg11tbLh9wyX
+ EdDeIRG4ZFAxT73PD1YoavcnMtGWfZC8CpNh+UrYHPMZYw7EeSl5MZr+o71G98ywQHd6jpOOw+j
+ GBJRB37m568DDBsVTFu7RKB6iH+g2T8fD/csl9NncAyoywRFgKqcRj5qIEKBYKZmFaTkT9sOMeM
+ 8ra9wuIFp7BRj/7ZCLi9RgdHqnmvF0IGMyA76ZZ8JLWYbq3mAdpHaF8qAEPla4F32+3OV4GuH58
+ hKr6XfIGDUxFgebSu+C9/8ww3ER/xH3CR48cmuvI23CL426dncwOMitcBPCn1SfE8mfkNibocY6
+ y+UVxIiXbllnQkU23h5xybbRea8nGJxs8ocXtOuCuQ==
+X-Received: by 2002:a17:90b:3b85:b0:3b1:4018:bfdd with SMTP id
+ 98e67ed59e1d1-3b8e0402566mr1072096a91.7.1797078812303; 
+ Sat, 12 Dec 2026 04:33:32 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce195c772bfsm3482169a12.16.2026.12.12.04.31.29
+ 98e67ed59e1d1-3b8bedf0949sm8309032a91.2.2026.12.12.04.33.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 04:31:31 -0800 (PST)
-Subject: [PATCH] drm/malidp: Reject AFBC SPLIT modifiers on hardware without
- SPLIT support
+ Sat, 12 Dec 2026 04:33:31 -0800 (PST)
+Subject: [PATCH] drm/tegra: Reject non-linear modifiers on the cursor plane
 From: Alex Guo <alexguo1023@gmail.com>
-To: Liviu Dudau <liviu.dudau@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 12:31:26 +0000
-Message-ID: <179707868623.2589857.9992492716752404063@gmail.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Jonathan Hunter <jonathanh@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sat, 12 Dec 2026 12:33:27 +0000
+Message-ID: <179707880738.2590764.1361936389918171249@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,57 +86,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-malidp_format_mod_supported() checks a modifier against the global
-malidp_format_modifiers list, which includes the SPLIT variants, and never
-looks at the device's MALIDP_DEVICE_AFBC_SUPPORT_SPLIT feature. The
-driver already removes the SPLIT modifiers from the list it advertises for
-devices without that feature (malidp_de_planes_init()), but
-drm_plane_has_format() relies only on this callback.
+tegra_plane_format_mod_supported() is shared by all Tegra planes. For a
+single-plane format it returns true for any non-linear NVIDIA modifier
+(subject to the sector layout check). The cursor plane, however, is
+registered with only linear modifiers and has no code to handle tiling:
+tegra_cursor_atomic_check() does not look at the layout and
+__tegra_cursor_atomic_update() has no surface-kind programming.
 
-On a DP500, which has no SPLIT support, userspace can therefore create an
-AFBC framebuffer with the SPLIT bit and attach it to a plane. The display
-engine is then programmed with block-split AFBC it cannot decode, and the
-plane scans out corrupted data.
+drm_plane_has_format() uses only this callback, so a framebuffer with a
+block-linear modifier can be attached to the cursor plane. The cursor
+unit then fetches it as linear and the cursor image is garbled.
 
-Return false for SPLIT modifiers when the device does not have the
-feature.
+Return false for any non-linear modifier on a cursor plane.
 
-Fixes: 25570b5e333f ("drm/arm/malidp: Added support for AFBC modifiers for all layers except DE_SMART")
+Fixes: e90124cb46bd ("drm/tegra: plane: Support format modifiers")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
     Evidence that the bug can trigger:
-      DRM_IOCTL_MODE_ADDFB2 / atomic commit -> drm_atomic_plane_check() ->
-      drm_plane_has_format() (drm_plane.c:926) ->
-      malidp_format_mod_supported_per_plane() -> malidp_format_mod_supported()
-      (drivers/gpu/drm/arm/malidp_planes.c:141) accepts SPLIT modifiers on DP500
-      (features only LV_HAS_3_STRIDES, malidp_hw.c:984) ->
-      malidp_de_set_plane_afbc() sets MALIDP_AD_BS (:774).
+      DRM_IOCTL_MODE_ATOMIC / SETPLANE / cursor ioctl -> drm_atomic_plane_check() ->
+      drm_plane_has_format() (drm_plane.c:926) -> tegra_plane_format_mod_supported()
+      (drivers/gpu/drm/tegra/plane.c:103) returns true for tiled modifiers on the
+      cursor plane (cursor advertises only linear_modifiers, dc.c:1205-1208/1250) ->
+      __tegra_cursor_atomic_update() (dc.c:1005-1052) programs it without tiling.
     
-    Similar fixes: same driver, malidp_de_planes_init() (:942-955) already drops
-    SPLIT modifiers for devices without MALIDP_DEVICE_AFBC_SUPPORT_SPLIT; the
-    callback was the part left out. The YUV420 10-bit SPLIT test just below uses the
-    same map->features style.
+    Similar fixes: window planes handle tiling via tegra_fb_get_tiling() in
+    tegra_plane_atomic_check() (dc.c:759-767, hub.c:447-461); only the cursor path
+    has no layout handling. Commit 28c2490458ca (rockchip vop2) shows the same
+    pattern of enforcing per-plane limits in format_mod_supported.
 
- drivers/gpu/drm/arm/malidp_planes.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/tegra/plane.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/arm/malidp_planes.c b/drivers/gpu/drm/arm/malidp_planes.c
-index 38db3d192773..974f7b4bbe8c 100644
---- a/drivers/gpu/drm/arm/malidp_planes.c
-+++ b/drivers/gpu/drm/arm/malidp_planes.c
-@@ -217,6 +217,11 @@ bool malidp_format_mod_supported(struct drm_device *drm,
- 	}
+diff --git a/drivers/gpu/drm/tegra/plane.c b/drivers/gpu/drm/tegra/plane.c
+index 2148b0c59815..454d6a4d484b 100644
+--- a/drivers/gpu/drm/tegra/plane.c
++++ b/drivers/gpu/drm/tegra/plane.c
+@@ -109,6 +109,10 @@ static bool tegra_plane_format_mod_supported(struct drm_plane *plane,
+ 	if (modifier == DRM_FORMAT_MOD_LINEAR)
+ 		return true;
  
- 	if (modifier & AFBC_SPLIT) {
-+		if (!(map->features & MALIDP_DEVICE_AFBC_SUPPORT_SPLIT)) {
-+			DRM_DEBUG_KMS("SPLIT is not supported by this device\n");
-+			return false;
-+		}
++	/* the cursor plane can only fetch linear buffers */
++	if (plane->type == DRM_PLANE_TYPE_CURSOR)
++		return false;
 +
- 		if (!info->is_yuv) {
- 			if (info->cpp[0] <= 2) {
- 				DRM_DEBUG_KMS("RGB formats <= 16bpp are not supported with SPLIT\n");
+ 	/* check for the sector layout bit */
+ 	if (fourcc_mod_is_vendor(modifier, NVIDIA)) {
+ 		if (modifier & DRM_FORMAT_MOD_NVIDIA_SECTOR_LAYOUT) {
 -- 
 2.43.0
 
