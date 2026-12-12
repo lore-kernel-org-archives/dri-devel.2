@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D58606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 07:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB201606A32E
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 07:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BVRENs9L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSC0mrh5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37EEE10E348;
-	Sat, 12 Dec 2026 07:42:03 +0000 (UTC)
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com
- [101.71.155.101])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D2AC10E348
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 07:41:57 +0000 (UTC)
-Received: from AAStation.lan (unknown [58.206.232.49])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70ac4e5a5;
- Sat, 12 Dec 2026 15:41:53 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Liviu Dudau <liviu.dudau@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
-Subject: [PATCH] drm/arm/komeda: Guard sysfs show handlers against unbound
- device
-Date: Sat, 12 Dec 2026 15:41:51 +0800
-Message-ID: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3C8AE10E87D;
+	Sat, 12 Dec 2026 07:53:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 362A510E353
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 07:53:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id EA67E4523A;
+ Sat, 12 Dec 2026 07:53:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7DC1F01565;
+ Sat, 12 Dec 2026 07:53:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797061981;
+ bh=68fwttetNKbEqoKeZFYVXJg9q6O7w0OKdlBQlOPXFmQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=WSC0mrh5oqCTfaYeXA5DcIx30kEEA3SV126v4/gC+Nl96T7mtU5DMZM1OoItoLq9c
+ 1T9DGWUSl7IrHERoMD1zuPQ2qVR0do1AYponTwliJH+ruUtV426CiNhmdKBrF1gMnk
+ IL3nFZuutaxWC2gBGtZouBbc8yQYD4v80OTtDN/xJcA1OWZuDo70aIk4IGvVi8tR7A
+ IIHV3Lw/DusrWRYMfMAon6AqayNQRA6sEmqjO4KARjmRR3mNT/rl0xYG4ARWRkHQ4k
+ ZMgSzbCTjogbs7YKlz26lQRmZj7X/NMelGc9+LEmqDZ6cHVFhy/rMNrtKveCgdO2rE
+ VGg6EglqUS3Iw==
+Message-ID: <sashiko-outbox-265181@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread
+ handler during bind
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ neil.armstrong@linaro.org
+In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2693381bb03a1kunm6671621410be93
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS04dVksdH05OHR1OSRgaHlYeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
- NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
- b=BVRENs9LIK6onfwb+zIoF9e+YSrcBL4+ynZboCJ44qGveCd/Lnz0Wyi8J+19wI4GTMZIfJgoiYt432uRp/4gFg71evWbR5Rbf6A3HH8KmCdVJpZacqm1CpE+UFEMkN+GNIEAusAQyE11HpKdjeh/8RZWipqLG/TiSaLc4TyrLjc=;
- s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
- bh=aOt+JAN5b6SWheuIXCCH5qLG5SwvdMH1N03opXcWWsU=;
- h=date:mime-version:subject:message-id:from;
+Date: Sat, 12 Dec 2026 07:53:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,135 +51,146 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-komeda_platform_probe() publishes the core_id, config_id and aclk_hz
-sysfs attributes from inside komeda_dev_create(), but only assigns the
-device driver data after komeda_kms_attach() succeeds.  The show
-handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
-while dev->driver_data is unset or while mdrv->mdev is still NULL
-(the attributes become visible inside komeda_dev_create(), before the
-assignment that follows its return).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/meson: TOCTOU re-read of bridge->dev in
+  dw_hdmi_top_thread_irq()
+- [Medium] drm/meson: unmarked concurrent pointer checks in
+  dw_hdmi_top_thread_irq()
+- [Low] drm/meson: missing Fixes trailer for commit e67f6037ae1b
+--
 
-A user reading one of these attributes during probe therefore makes
-the show handler dereference NULL: core_id_show() reads
-mdev->chip.core_id at NULL+offsetof(struct komeda_dev, chip)+4 and the
-kernel oopses.  config_id_show() and aclk_hz_show() have the same
-problem.  Observed on a fabricated Mali-D71 platform device during
-module probe:
+commit 1923328762679cc907ccde70bfc9000c8c5891af
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-  BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
-  Read of size 4 at addr 0000000000000014 by task cat/96
+> drm/meson: dw-hdmi: fix NULL deref in HPD thread handler during bind
+>
+> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+> meson_dw_hdmi->bridge without checking them, but the handler is
+> runnable long before either is assigned: devm_request_threaded_irq()
+> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+> when the encoder attaches, so it is NULL even after ->bridge itself
+> is valid.
+>
+> An HPD event latched inside that window wakes the thread and it
+> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+> and the line is requested IRQF_SHARED, so any other device on the line
+> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
+>
+> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+> after an interrupt raised inside the window:
+>
+>   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+>   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+>
+>   Call Trace:
+>    <TASK>
+>    __mutex_lock+0x104/0x1510
+>    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+>    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+>    irq_thread_fn+0x45/0xb0
+>    irq_thread+0x28f/0x4b0
+>    kthread+0x1dc/0x220
+>    ret_from_fork+0x3ca/0x530
+>    </TASK>
+>
+> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+> ->bridge->dev are all in place. HPD edges arriving before bind
+> completes are dropped, the same way the Synopsys driver keeps its own
+> HPD handler out until hdmi->bridge.dev is set. A separately posted
+> guard on ->bridge alone does not cover the bridge->dev =3D=3D NULL crash.
+>
+> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_=
+sense")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-  Call Trace:
-   <TASK>
-   core_id_show+0x1f/0x40 [komeda]
-   dev_attr_show+0x3b/0x90
-   sysfs_kf_seq_show+0x129/0x1b0
-   seq_read_iter+0x2a3/0x7d0
-   do_syscall_64+0x11a/0x610
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+[Severity: Low]
+Commit c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix
+dw_hdmi_setup_rx_sense") introduced the dw_hdmi->hdmi dereference, while
+the dw_hdmi->bridge and dw_hdmi->bridge->dev dereferences were introduced
+when the encoder was split out.  Should this also include:
 
-  RIP: 0010:core_id_show+0x1f/0x40 [komeda]
-  CR2: ...
+  Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
 
-Return -ENODATA from the three handlers when the device is not yet
-bound, and set the driver data before komeda_dev_create() so that the
-wide window between attribute creation and dev_set_drvdata() is closed
-as well; clear it again on the probe failure path.
+> diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meso=
+n/meson_dw_hdmi.c
+> index eb33c70f29c31..bd82cba611cff 100644
+> --- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
+> +++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+> @@ -524,6 +524,10 @@ static irqreturn_t dw_hdmi_top_thread_irq(int irq, v=
+oid *dev_id)
+>  		if (stat & HDMITX_TOP_INTR_HPD_RISE)
+>  			hpd_connected =3D true;
+> =20
+> +		if (!dw_hdmi->hdmi || !dw_hdmi->bridge ||
+> +		    !dw_hdmi->bridge->dev)
+> +			return IRQ_HANDLED;
+> +
+>  		dw_hdmi_setup_rx_sense(dw_hdmi->hdmi, hpd_connected,
+>  				       hpd_connected);
+> =20
 
-Fixes: 26bd43a759963981ad685b3ed917abd9c41c65f8 ("drm/komeda: Build komeda to be a platform module")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+[Severity: Medium]
+Can dw_hdmi->bridge->dev become NULL between this check and the call to
+drm_helper_hpd_irq_event()?
 
-Tested on Linux 7.4-rc6 (KASAN + LOCKDEP debug kernel, komeda built
-out-of-tree, driver unmodified, QEMU): probe is triggered by a stub
-module that fabricates an "arm,mali-d71" device tree node (fixed
-clocks, pre-written pseudo-MMIO registers) and creates the platform
-device; the race window is widened with a kretprobe module that
-busy-waits 1500 ms at the return of komeda_dev_create(), where the
-attributes are already published but the driver data is not set.  With
-the unmodified driver, reading core_id in that window hits KASAN
-null-ptr-deref in core_id_show with CR2=0x14, 3/3 runs; without the
-widening module the same read also faulted during probe in several
-runs (the natural window is short and other runs missed it).  With
-this patch the same read in the same harness returns -ENODATA and
-probe completes without any warning.  The patch was also git-am'd onto
-torvalds/master b83b037f934ea2bca81cc159e11e6814bb435ac7; a
-reproducer is available privately on request.
+dw_hdmi_setup_rx_sense() is an external call that acquires hdmi->mutex
+and can sleep, so the compiler reloads dw_hdmi->bridge->dev afterward.
+During drm_bridge_attach(), bridge->dev is set before calling
+dw_hdmi_bridge_attach(), and reset to NULL if that returns -EPROBE_DEFER:
 
- drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 13 ++++++++++++-
- drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  3 +++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+CPU0                              CPU1 (irq thread)
+drm_bridge_attach()
+  bridge->dev =3D encoder->dev
+  dw_hdmi_bridge_attach()
+                                  dw_hdmi_top_thread_irq()
+                                    if (!dw_hdmi->bridge->dev) // false
+                                    dw_hdmi_setup_rx_sense(...)
+    return -EPROBE_DEFER
+  bridge->dev =3D NULL
+                                    drm_helper_hpd_irq_event(
+                                        dw_hdmi->bridge->dev)
+                                      <-- NULL pointer dereference
 
-diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-index 1732f4574638..f5e33be46d69 100644
---- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-+++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-@@ -58,6 +58,9 @@ core_id_show(struct device *dev, struct device_attribute *attr, char *buf)
- {
- 	struct komeda_dev *mdev = dev_to_mdev(dev);
- 
-+	if (!mdev)
-+		return -ENODATA;
-+
- 	return sysfs_emit(buf, "0x%08x\n", mdev->chip.core_id);
- }
- static DEVICE_ATTR_RO(core_id);
-@@ -66,10 +69,15 @@ static ssize_t
- config_id_show(struct device *dev, struct device_attribute *attr, char *buf)
- {
- 	struct komeda_dev *mdev = dev_to_mdev(dev);
--	struct komeda_pipeline *pipe = mdev->pipelines[0];
-+	struct komeda_pipeline *pipe;
- 	union komeda_config_id config_id;
- 	int i;
- 
-+	if (!mdev)
-+		return -ENODATA;
-+
-+	pipe = mdev->pipelines[0];
-+
- 	memset(&config_id, 0, sizeof(config_id));
- 
- 	config_id.max_line_sz = pipe->layers[0]->hsize_in.end;
-@@ -90,6 +98,9 @@ aclk_hz_show(struct device *dev, struct device_attribute *attr, char *buf)
- {
- 	struct komeda_dev *mdev = dev_to_mdev(dev);
- 
-+	if (!mdev)
-+		return -ENODATA;
-+
- 	return sysfs_emit(buf, "%lu\n", clk_get_rate(mdev->aclk));
- }
- static DEVICE_ATTR_RO(aclk_hz);
-diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-index 703ff7827835..e6231aefe412 100644
---- a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-+++ b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-@@ -67,6 +67,8 @@ static int komeda_platform_probe(struct platform_device *pdev)
- 	if (!mdrv)
- 		return -ENOMEM;
- 
-+	dev_set_drvdata(dev, mdrv);
-+
- 	mdrv->mdev = komeda_dev_create(dev);
- 	if (IS_ERR(mdrv->mdev)) {
- 		err = PTR_ERR(mdrv->mdev);
-@@ -100,6 +102,7 @@ err_destroy_mdev:
- 	komeda_dev_destroy(mdrv->mdev);
- 
- free_mdrv:
-+	dev_set_drvdata(dev, NULL);
- 	devm_kfree(dev, mdrv);
- 	return err;
- }
+If that reload sees NULL, drm_helper_hpd_irq_event() immediately
+dereferences dev->mode_config.poll_enabled and oopses.
+
+Caching bridge->dev in a local avoids the NULL dereference on attach
+rollback.  On unbind, drm_dev_put() also runs drm_bridge_detach() before
+meson_dw_hdmi_unbind() frees the IRQ, so freeing the IRQ before
+drm_dev_put() is still needed to avoid a drm_device use-after-free.
+
+[Severity: Medium]
+Do these plain reads of dw_hdmi->hdmi, dw_hdmi->bridge, and
+dw_hdmi->bridge->dev create data races with their writers?
+
+meson_dw_hdmi_bind() requests the shared IRQ before assigning
+meson_dw_hdmi->hdmi and meson_dw_hdmi->bridge with plain stores, and
+drm_bridge_attach() and drm_bridge_detach() update bridge->dev with plain
+stores as well.  Neither the IRQ thread nor those writers share a lock or
+use READ_ONCE()/WRITE_ONCE() or acquire/release semantics.
+
+This triggers KCSAN data races on all three pointers and leaves the
+compiler free to reorder, tear, or reload them across
+dw_hdmi_setup_rx_sense() on weakly ordered ARM/ARM64 Meson platforms.
+Using READ_ONCE()/WRITE_ONCE() (or smp_load_acquire()/smp_store_release()
+for publication) and holding local snapshots of the pointers would
+address this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212073814.3134=
+592-1-yuanfuxie@stu.pku.edu.cn?part=3D1
