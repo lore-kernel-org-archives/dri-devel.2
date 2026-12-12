@@ -2,91 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B7D606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 06:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2665606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 06:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WsodyGpb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQlp5KSI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78C9810E407;
-	Sat, 12 Dec 2026 06:39:39 +0000 (UTC)
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com
- [209.85.218.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 373B210E407
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 06:39:32 +0000 (UTC)
-Received: by mail-ej1-f53.google.com with SMTP id
- a640c23a62f3a-c55ca0025c1so315850666b.0
- for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:39:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797057571; cv=none;
- d=google.com; s=arc-20260327;
- b=oD8nrHhRMFZQssx1daW4FN/g7SofZwDEHMPPR16MfmfniQCTyr0XnDM+bkhQfX7QMS
- Q8yhizWHSPEWEq1lZTsNhA40NKLm4Vu1SnAQaadgAQWtDxDh7zOR22QV9dQVA8V7RUom
- lY+E81I4e/JWFvrHzjGAJik4oMjWeRUXiECwbiLYbeIa9D4dRGqNlbn/19Mzho7eQnRb
- qQHv2Y2OHCvtzIpwYf/XJmmUsSt2GmO/JysyodXe0CmH7fNZDgiSoDhCUv6Dg6C2Dn1a
- EDFO5GAoMhp/zmNgr+dQqgAmag4DwCenVhaOZWA9im6ngaLitcnHL2BzHUe3Y+W3L5Pk
- Mw3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=1rC5tIthecBYk7UVJSO+fVYSlx6BVt+E8hYnbiiRi/Q=;
- fh=tjQl8RISSgQbVQTuqjbr3sR7vyBNL4xoC8UHL14qazg=;
- b=UbebaRWudkgeGtUOQiCAqHruvmrB5bwlu6vwdzuhTKa4NRw5n7lLH+uAo8jeFMAZqb
- BnliWHtE/N4IJXN5b/ToGVM2xAKBYhw3ZZfk/n13WGFr+NFFHc41X7GWTQKo+E0XShw4
- bVa7+UelNXLCe0U6NczE72yPzG9lZnyBzoheiGfRVIP7xJwSYs7TOiCFhf3MF5zKVsEh
- GWy0JeHeZN8p1fXo3AlmPTVOfa1N2D5ER+679OfcTjMjLu32Ea49PLUyg7GrfXXGPAOm
- ki6QuyJsGqdBAVCDwpErBepOiH9X78dJR1H2xBXWozBwkV5jHxJnEBdSXtZqpeE6Va/P
- Mzbw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id F35D910E269;
+	Sat, 12 Dec 2026 06:50:59 +0000 (UTC)
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com
+ [209.85.216.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ABF3310E269
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 06:50:53 +0000 (UTC)
+Received: by mail-pj1-f45.google.com with SMTP id
+ 98e67ed59e1d1-3b8dbae55dcso30356a91.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 22:50:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797057571; x=1797662371; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=1rC5tIthecBYk7UVJSO+fVYSlx6BVt+E8hYnbiiRi/Q=;
- b=WsodyGpbU3fgVeU+lLSIcJ6gXfTt+PXUavnH+6aNjvkfHdAkidu7yGPz4d3t3fKpKx
- /Nir1YJPqtpMn9YF5zuLQU/TTAZDtBQe5vzVMNnfUChicHLhRyPQ1hmXk7HgXZMauF9J
- VUEXiAnqHxAyEbXoXUDMiXeO5mk7mfSubMbhh4hjq5Z/0meQxS1YVkMC2UcttgU1y6Yn
- 6C4QpszviEx5BUfgM/bJjC8RkEIr3jvTL0feGpzUqpBZfPO+adBKb/978L25jfB+N2jl
- WKm1eitX9MIlmvuQ1d2DXoXMgv3cYSQ1busdCp0ShF3yDxyrJUFTCE/UjLoUqE46JrHs
- hV1A==
+ d=gmail.com; s=20260707; t=1797058253; x=1797663053; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=dylFjc8vrd+FDZmGgukifMfSMyPxTCS03N3zJ9AmtP4=;
+ b=jQlp5KSIU93cGYwqO8cyVoMykg+p0+xcqJm1zlo2J9f+k6CYrfGBvmpOIqY+xjiTyg
+ HCuq+tkUdUDNnZQCCKKRIp3Z+LPUqQSZE50zI6+HkKpcXhFvI+DmmUzPBlAU6wWfx+7B
+ 7rgfbhb6tGnFdKYVfQV22hTzEzAMa13N4G4k78WoPfIHxDOw2hPGwUsugd74ApDFdssc
+ dF1+eekgvHZEcVSCzQ3/u21FYiecX/xd+LiW/OEX/tAriwmO0RCawb9UMZb3k4dhhfIj
+ 17rqsxULA7PymRYrcYEiwbunHGftQYZ3in+Tr6ammZD6uf9YMyXYc+36QGZO7Y0ZNSd3
+ Xjpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797057571; x=1797662371;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1rC5tIthecBYk7UVJSO+fVYSlx6BVt+E8hYnbiiRi/Q=;
- b=hm3yaTLKOnhR+fKLP6+YIBKbqSWF90wBiUKNTDn0cOG8pag1d1pXeTUaucSa7717TI
- 2LkNUU51xb8D5aRoVeLGW5DlaZ951glVKzz5XOGLDMH1IWxLnx3+UW66WsMuq7bWIRbo
- Rcz4qzhaRYkjgmoZy8dbmMzdX3AIdApyXQ0qH5nrZmGoseBz+HiZ021bL4976cj6WXcs
- U4IxKyGvt75F4zZUwvQzMc1/TB8qm1F4rYdJJdZuSMqAJiG0jwsQOeIVVPeXb7ihUO9z
- Q86Hb89xJLr1ZLA6qW/F9QJEw8UFPYrZ0jxDmsYCpn7695FclQEFCktrmFTyhftMbPZ8
- MGBw==
-X-Gm-Message-State: APuU4Z8X/wnrgPg7tt8FnZf8L+30HdDUQiwatIhO7NylBCpV03UJjl2j
- XXQisDPBcIRWEZ/G6b/7gJQBaOrJ4FxCzoyPdYaA7cQnJApvXVbkriOklFMdUDo8SzxlITMYQqz
- Qm7GUs6EeyojOsOyrsQepxqfyxmeZzmg=
-X-Gm-Gg: AZFdTZczJKgdj+AWfgjP83wEiwtII5SYvl5vWn4s1oJgOrEqe5XGBUPHZnrcCmB0vru
- kxvdL7XBwKYVrNJYCG6JYFpWnFboJchwY/h3LglomBRJJIkIYOML/fwzyGTR0NwNH2Z0Qj1P3DX
- Eo6Deg4mLFTaschZE/bmQEJDvPukLEcbKaP9W4Mvxpcm6ER0giE7Th8gC/TQB5OKqXfr5pz5Zn8
- Z1fIPiKUncI6nMScO72EhP0CWnaWcjJL5yaEj5NOd3GaCWhXRuWXIE6dDsFsT2QOeHrwyE6/69Z
- X5ueaawDW1PhcrfcER++Lse0ouFNTa8XXj+W8j5C2pex/I6lkHWB7kNAFW0UB3mZuOT7wdYGwEG
- UOgPV2NowPcc/X3oUBPiIlnl8ZlLwmXjr82uPsj2tu9jrqFypK0hSQYAvZmyzg/sLlvBs
-X-Received: by 2002:a17:906:4795:b0:c55:699d:1b19 with SMTP id
- a640c23a62f3a-c55f397dfd3mr11208666b.21.1797057570990; Fri, 11 Dec 2026
- 22:39:30 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797058253; x=1797663053;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=dylFjc8vrd+FDZmGgukifMfSMyPxTCS03N3zJ9AmtP4=;
+ b=1fI3TaIIMqSeUSwu1VRdnxiLyaisHMOhKlGYcIlwbRDSzvYBT6QSD1P1ggVpH0HT3c
+ WFr7SkWSklgZmJ9lrQ4dUHU4Thlh4ptG4IH4JkVACq1Q+7VQEa9bDCFWnmu0czXbjZsb
+ JRcsTW9T7No09ClZzMm7xeUuWUWR60isayAkecDgrycdrvT2f7s4Szps4i1c4Oa4TqhK
+ OH6LMh36+wRJVDUQfuR3oaUIlUBpA55iaWqszu4ayG8CCMDV7bUk+q+VcpHUpW/taVEu
+ +qyPXSxhhuXXcaN/4oCF+XxgeW31Wksu4S5IwlQt1hd0BNRZDpg6as1nw+YwR2CVDdPt
+ j6cQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEus4+pjySIol7OSBGBVomQqT8YG2NCxVmerZJ8HKvnnGJTY1XgERZygVvBav5WD5OEkDQrHOvbfqU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEoH3uXmCKCUg7a3c6TJd9d5bdBvM5QNVQlEQWaY57es+q7s5gZ
+ b0trj35MiFMZTg4SICAwHF1ZCnKzsVRFwXApSPBsM4kffx5wDMJP/Iq8
+X-Gm-Gg: AZFdTZfYHdKAG9uuUAziMghK5lcwWHpSqLQopNm8fL6FxeHvQ5BL1dmtDMrLQsxxiTV
+ Mf8IpiqcElbFAsOFmzRvE3+AJNIqolP1Pu7anuOeLkkn7GMc/qbRFwwnZZcEaegVqEmgOElYqJ7
+ Pm2WKMhtNzx3stfFthZtg03omzkvWAYKPWMBATy8Jyx/eNXejBaRFna58srUuFQH79VTDiGoZCt
+ oS0lLoFbipyuvUR7pk1XjylPTwMD5boBKAEN/C6HaC+qCJsXyyKog0U9kFnDqvt9y+lLGOjNvfX
+ N94qOs8p5GcVXLNeYoTKhZQKv3c6RqRn8s9tCKR+f/ug/9NFhFj9nJhLkMobV5hbJ8GnUg38PNr
+ vyI3lpgAbmiLO3+WnOz+8mWx8kG8DjMt7QMfDka/al7tEtyBCkONraKJwWCxWZrQL4MLZb7ZIQj
+ aIsBoAmkx+wCL4WHDR0d5VSXBtttfW06A4XrYFywcSVtmNYymxi1uQYE52g8Y95BPJV2XyRBMD0
+ uGXo96bCMK9v9Ho18iB7GGfgNaPhUbJDDmcqs8RArcXkrAllgrfCnnu0ovDiwYi78pCEOluufsq
+ yA21T2+HeK16AqrtIZZjXIrQLQ==
+X-Received: by 2002:a17:90b:1fcf:b0:3ac:73c7:9c07 with SMTP id
+ 98e67ed59e1d1-3b8dccc7cc6mr1795603a91.0.1797058253078; 
+ Fri, 11 Dec 2026 22:50:53 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b8bf500fccsm6918363a91.12.2026.12.11.22.50.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 22:50:52 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Min Ma <mamin506@gmail.com>,
+	Lizhi Hou <lizhi.hou@amd.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH] accel/amdxdna: validate element_size in
+ amdxdna_drm_get_bo_usage()
+Date: Sat, 12 Dec 2026 14:50:48 +0800
+Message-ID: <20261212065048.366739-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261109103312.7235-1-inki.dae@samsung.com>
-In-Reply-To: <20261109103312.7235-1-inki.dae@samsung.com>
-From: Inki Dae <daeinki@gmail.com>
-Date: Sat, 12 Dec 2026 15:38:54 +0900
-X-Gm-Features: Aa3M54qvSECVrLbj6Y5qkjaaJOplzm1tEcuESVR-FQiIBzR6E2GxVpvyGWCvhyk
-Message-ID: <CAAQKjZMYkjfTQRQKrjvK1yrBawv+DaBACTYh0jjjf1FvgFfW8g@mail.gmail.com>
-Subject: Re: [GIT PULL] exynos-drm-fixes
-To: airlied@linux.ie, daniel@ffwll.ch
-Cc: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,79 +83,52 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dave,
+amdxdna_drm_get_bo_usage() copies min(args->element_size, sizeof(tmp))
+bytes from userspace into an uninitialized stack variable tmp and then
+reads tmp.pid. Because amdxdna_drm_get_array_ioctl() only rejects
+args->element_size == 0, passing an element_size smaller than
+sizeof(tmp.pid) (1 to 7 bytes) leaves the remaining bytes of tmp.pid
+uninitialized, causing an uninitialized stack read (and allowing
+if (!tmp.pid) to leak whether those bytes are non-zero).
 
-I'm currently preparing a pull request and noticed that my previous
-request doesn't seem to have been picked up yet.
+Zero-initialize tmp and reject args->element_size < sizeof(tmp.pid) with
+-EINVAL.
 
-Would you prefer that I resend it along with the patches that were
-recently submitted for review?
+Fixes: 1f513a3ec3a9 ("accel/amdxdna: Add per-process BO memory usage query support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+Compile-tested only with W=1 (CONFIG_DRM_ACCEL_AMDXDNA=m).
 
-Thanks,
-Inki Dae
+ drivers/accel/amdxdna/amdxdna_gem.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-2026=EB=85=84 11=EC=9B=94 9=EC=9D=BC (=EC=9B=94) =EC=98=A4=ED=9B=84 7:33, I=
-nki Dae <inki.dae@samsung.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> Hi Dave and Daniel,
->
->    This pull request handles FIMD DP clock runtime resume failures and fi=
-xes
->    a scaler runtime PM reference leak. It also fixes HDMI EDID and DPI pa=
-nel
->    node reference leaks.
->
->    Please kindly let me know if there is any problem.
->
-> Thanks,
-> Inki Dae
->
-> The following changes since commit 19e67d977d3d4d0c54f03906ef578578190db9=
-e1:
->
->   Merge tag 'amd-drm-fixes-7.4-2026-11-05' of https://gitlab.freedesktop.=
-org/drm/amdgpu/kernel into drm-fixes (2026-11-06 10:43:59 +1000)
->
-> are available in the Git repository at:
->
->   git://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos tags/e=
-xynos-drm-fixes-for-v7.4-rc3
->
-> for you to fetch changes up to 869fdc8ba846ee6fec452cc34cf104f9f7142113:
->
->   drm/exynos: dpi: fix panel node reference leak (2026-11-09 15:09:05 +09=
-00)
->
-> ----------------------------------------------------------------
-> Fixups
-> - Handle runtime resume failures before enabling the FIMD DP clock.
-> - Free the EDID when the HDMI connector update fails.
-> - Release the scaler runtime PM reference when reset fails.
-> - Release panel node references after lookup and on DPI parse errors.
->
-> ----------------------------------------------------------------
-> Avi Weiss (1):
->       drm/exynos: hdmi: free EDID on connector update failure
->
-> Jiale Yao (1):
->       drm/exynos: fimd: handle runtime resume failure for DP clock
->
-> Wentao Liang (1):
->       drm/exynos: dpi: fix panel node reference leak
->
-> Xiangwu Lai (1):
->       drm/exynos: scaler: Fix runtime PM reference leak in scaler_commit
->
->  drivers/gpu/drm/exynos/exynos_drm_dpi.c    |  7 ++++++-
->  drivers/gpu/drm/exynos/exynos_drm_fimd.c   | 10 ++++++++--
->  drivers/gpu/drm/exynos/exynos_drm_scaler.c |  4 +++-
->  drivers/gpu/drm/exynos/exynos_hdmi.c       |  4 +++-
->  4 files changed, 20 insertions(+), 5 deletions(-)
+diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
+index f14484bc3..954c8a8b7 100644
+--- a/drivers/accel/amdxdna/amdxdna_gem.c
++++ b/drivers/accel/amdxdna/amdxdna_gem.c
+@@ -1531,11 +1531,11 @@ int amdxdna_drm_get_bo_usage(struct drm_device *dev, struct amdxdna_drm_get_arra
+ 	char __user *buf = u64_to_user_ptr(args->buffer);
+ 	struct amdxdna_dev *xdna = to_xdna_dev(dev);
+ 	struct amdxdna_client *tmp_client;
+-	struct amdxdna_drm_bo_usage tmp;
++	struct amdxdna_drm_bo_usage tmp = {};
+ 
+ 	drm_WARN_ON(dev, !mutex_is_locked(&xdna->dev_lock));
+ 
+-	if (args->num_element != 1)
++	if (args->num_element != 1 || args->element_size < sizeof(tmp.pid))
+ 		return -EINVAL;
+ 
+ 	if (copy_from_user(&tmp, buf, min_sz))
+-- 
+2.56.1
+
