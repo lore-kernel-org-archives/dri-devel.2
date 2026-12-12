@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853D2606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD12606A325
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:45:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTisBF/R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpKLgye4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBE0510E5D3;
-	Sat, 12 Dec 2026 18:44:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 838AE10E5FE;
+	Sat, 12 Dec 2026 18:45:49 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB9B110E5D3
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:44:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0861710E5FE
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:45:44 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 86B9A437E7;
- Sat, 12 Dec 2026 18:44:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AF881F01562;
- Sat, 12 Dec 2026 18:44:41 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C6A3E409D5;
+ Sat, 12 Dec 2026 18:45:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4871F00936;
+ Sat, 12 Dec 2026 18:45:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797101081;
- bh=m/Ljt9coblzGkDPY0l1wP2a7P1f5KtzoIUtFSA7YA6U=;
+ s=k20260515; t=1797101143;
+ bh=lRpRlBnJNuur01YiIUQ+oVj24FHhsnP52NKPOitRckM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=PTisBF/RU30tR9o/H7hYm+q0ZnmCh/GjkMImZ8xUiOA6RPtEW74wKEJlR1kCDNwK+
- av/Yzmtrw25DsDghmTwDIEe1aZhlGb+jBYUhdKioqHFfbELQvVYrbhY8fCjgdZTbUl
- 2FuxJhn1HUuFtsoaQHZTMgQeccnHCHY88UMENc4Psav+kbKzADIQ/2WVqjVAKl9nho
- pCEvyaB/vuhOnpiDaNR2VlRLe9u5+kOYTLPl6kgw1Cz10r1L018ekTndFaE8lmWVZs
- lQrmFApFC0fW6TX9KsBKPs+yFTxp0Yhi+GpwZf4ULZFpF8AIQ3pGfmvhh6PGIDwEgJ
- 1vOahDhbIFNyQ==
-Message-ID: <sashiko-outbox-265912@kernel.org>
+ b=IpKLgye4J+5D4Ce4AiGcr6S8qqD90pjORIE1gyCCm33K9e1q8wXi5ofjD/SY2A5Rh
+ RZhd8YOJumzn4LzrcXvx0JsIypExzpYJ8+DVSuonezBaM7LkIXNwM0WUTA1+WkodMN
+ jvrcTvhzKcOyJ4qQeYFPVKnCsbeAfQm2kmQLdUWARAosQhxM6XvUFVQTO0VFOjusy8
+ 9pDJm61A/jDF/sWLgeZuwdrT64WVseEPrc2If9/JKaqsWB79xMjBMxGLGWh/Uazsa4
+ n6ka0Iea2sRJTHQMSOy8cggjcSEFf4OQ2FBssuWAeF3vlDMx8YI1DhaPrtUiFl9LL1
+ 4Mfqtgx0mnX5g==
+Message-ID: <sashiko-outbox-265913@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 11/23] drm/bridge: Add out-of-band HPD notify handler
+Subject: Re: [PATCH v13 13/23] drm/rockchip: dw_dp: Implement out-of-band
+ HPD handling
 To: "Sebastian Reichel" <sebastian.reichel@collabora.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-13-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
- <20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-13-0570a9844237@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:44:40 +0000
+Date: Sat, 12 Dec 2026 18:45:43 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,56 +61,99 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/bridge: undocumented bridge_chain_mutex lock contract for
-  oob_notify()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/rockchip: race between OOB hotplug event and
+  dw_dp_rockchip_unbind()
+- [Low] drm/rockchip: unnecessary devm_kzalloc() for temporary
+  dw_dp_plat_data
 --
 
-commit 4af567feb911d1a6c71e9a90b24ae2d035d5d97d
+commit 9ad99b10051bd5b0c61dc246c1ada64458932c8e
 Author: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-drm/bridge: Add out-of-band HPD notify handler
+drm/rockchip: dw_dp: Implement out-of-band HPD handling
 
-This commit adds an optional oob_notify callback to struct drm_bridge_funcs
-and invokes it for every bridge in the chain from
-drm_bridge_connector_oob_hotplug_event().
+This commit wires up Rockchip VO GRF software HPD selection and
+configuration callbacks in the dw_dp glue driver so the Synopsys DP bridge
+can handle out-of-band USB-C hotplug events.
 
-> diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-> index a22a0bdf32515..4d54f4388f772 100644
-> --- a/include/drm/drm_bridge.h
-> +++ b/include/drm/drm_bridge.h
-> @@ -540,6 +540,20 @@ struct drm_bridge_funcs {
->  	 */
->  	void (*hpd_disable)(struct drm_bridge *bridge);
+> diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/=
+rockchip/dw_dp-rockchip.c
+> index f31c36640d91b..ee63674089f9d 100644
+> --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+
+[ ... ]
+
+> @@ -132,19 +198,53 @@ static const struct component_ops dw_dp_rockchip_co=
+mponent_ops =3D {
 > =20
-> +	/**
-> +	 * @oob_notify:
-> +	 *
-> +	 * Notify the bridge of out of band hot plug detection.
-> +	 *
-> +	 * This callback is optional, it may be implemented by bridges that
-> +	 * need to be notified of display connection or disconnection for
-> +	 * internal reasons. One use case is to force the DP controllers HPD
-> +	 * signal for USB-C DP AltMode.
-> +	 */
-> +	void (*oob_notify)(struct drm_bridge *bridge,
-> +			   struct drm_connector *connector,
-> +			   enum drm_connector_status status);
+>  static int dw_dp_rockchip_probe(struct platform_device *pdev)
+>  {
+> -	const struct dw_dp_plat_data *plat_data;
+> +	const struct rockchip_dw_dp_plat_data *plat_data_const;
+> +	struct dw_dp_plat_data *plat_data;
+>  	struct device *dev =3D &pdev->dev;
+>  	struct rockchip_dw_dp *dp;
+> +	struct resource *res;
+> +	int id;
+> =20
+> -	plat_data =3D of_device_get_match_data(dev);
+> -	if (!plat_data)
+> +	plat_data_const =3D device_get_match_data(dev);
+> +	if (!plat_data_const)
+>  		return -ENODEV;
+> =20
+> +	plat_data =3D devm_kzalloc(dev, sizeof(*plat_data), GFP_KERNEL);
+> +	if (!plat_data)
+> +		return -ENOMEM;
 
 [Severity: Low]
-Should the @oob_notify kernel-doc document its locking and calling-context
-contract?
+Does plat_data need to be allocated with devm_kzalloc()?
 
-drm_bridge_connector_oob_hotplug_event() calls oob_notify() inside
-drm_for_each_bridge_in_chain(), so it runs in sleepable context with
-encoder->bridge_chain_mutex held.
+dw_dp_probe() copies every field of plat_data by value into struct dw_dp
+without retaining the pointer, so the devm allocation stays pinned for
+the device lifetime unused.  Using a stack-allocated struct dw_dp_plat_data
+avoids the unused allocation and the extra -ENOMEM path.
 
-Because encoder->bridge_chain_mutex nests inside dev->mode_config.mutex (for
-example in drm_bridge_connector_detect_ctx()), modeset locks, and
-bridge->hpd_mutex, an implementation that calls bridge-chain helpers or
-acquires those locks (such as via drm_bridge_hpd_notify()) would deadlock.
+[ ... ]
+
+> +	plat_data->max_link_rate =3D plat_data_const->max_link_rate;
+> +	plat_data->pixel_mode =3D plat_data_const->pixel_mode;
+> +	plat_data->hpd_sw_sel =3D dw_dp_rockchip_hpd_sw_sel;
+> +	plat_data->hpd_sw_cfg =3D dw_dp_rockchip_hpd_sw_cfg;
+> +	plat_data->data =3D dp;
+> =20
+>  	dp->base =3D dw_dp_probe(pdev, plat_data);
+
+[Severity: Medium]
+Can an out-of-band USB-C hotplug event race with dw_dp_rockchip_unbind()
+and use a destroyed or freed drm_encoder?
+
+drm_connector_find_by_fwnode() only takes a connector reference and drops
+connector_list_lock without synchronizing against drm_dev_unregister() or
+component unbind.  If the device is unbound while an OOB hotplug event is
+in flight:
+
+CPU0                             CPU1
+                                 drm_connector_oob_hotplug_event()
+                                   drm_connector_find_by_fwnode()
+dw_dp_rockchip_remove()
+  ...
+  dw_dp_rockchip_unbind()
+    drm_encoder_cleanup()
+      mutex_destroy(...)
+      memset(encoder, 0, ...)
+                                   drm_bridge_connector_oob_hotplug_event()
+                                     drm_for_each_bridge_in_chain(...)
+                                       <-- destroyed mutex / NULL bridge
+
+drm_for_each_bridge_in_chain() then locks the destroyed
+encoder->bridge_chain_mutex and sees a NULL bridge_chain.next, crashing in
+drm_bridge_get().  If no DRM fd is open, rockchip_drm_unbind() also drops
+the last drm_device reference and frees dp->encoder (use-after-free).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-synopsys-d=
-w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D11
+w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D13
