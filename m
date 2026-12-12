@@ -2,49 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7BD606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 03:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E00606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 04:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HoZ4rr1Z
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C15ED10E07D;
-	Sat, 12 Dec 2026 03:00:42 +0000 (UTC)
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
- [45.254.49.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4561C10E07D
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 03:00:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7D36210E2DF;
+	Sat, 12 Dec 2026 04:17:16 +0000 (UTC)
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com
+ [101.71.155.101])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2EB910E004
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 04:17:09 +0000 (UTC)
 Received: from AAStation.lan (unknown [58.206.232.49])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70a8ca15d;
- Sat, 12 Dec 2026 11:00:32 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70a9d6dda;
+ Sat, 12 Dec 2026 12:17:05 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- stable@vger.kernel.org
-Subject: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs exist
-Date: Sat, 12 Dec 2026 11:00:29 +0800
-Message-ID: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
+To: benh@kernel.crashing.org,
+	deller@gmx.de,
+	linux-fbdev@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org
+Subject: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering backlight
+Date: Sat, 12 Dec 2026 12:17:02 +0800
+Message-ID: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26831ec6a03a1kunm36efcd5efe35d
+X-HM-Tid: 0aa26878028a03a1kunm755f1f651021c7
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT09MVkJNHR8YSk4dSh1CGFYeHw
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUgfVkMZHkxMSEpOT0lMTlYeHw
  5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
  NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
- b=HoZ4rr1ZJV/FXAGvv6L0UqmbI+TWxPYmXjHclSSjURRXD3aERNGHv+0bLyymI1x18NjHMN3H037WuyHpMT5WeGeQxswwb1Zq8COk+rJOZSxgbl7E3fXh1LplLGU3xM8zxKRkVcVjV6lJH5yZOF77f3KhqT9sGguO1jJbJuAfJ3Y=;
+ b=X7iHFWqYCmefqoXL3IdoetCCEJM1TfabE8BolsHxMDpHmNSRMReq8nfIdtslu/HvlsRd3VwtjqBWrHsHkwgE8Vefn618aF1uyTydv+IGHbjouTh6trHgsuvDGWwzB6GvEMFf2o6VOpZqnSYv9+vHGmlfi2Dvmcybc1fWuZWZOBA=;
  s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
- bh=q0XnrYnz+sbcvpx5ajuxGjaK8JpZ8WlrePiCSL9lK7k=;
+ bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -65,116 +59,103 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
-vop2_isr() consumes valid. devm_request_irq() at
-drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
-the handler is on the interrupt line as soon as the call returns, and
-that line is also used by the IOMMU. The fields the handler reads are
-still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
-and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
-written by vop2_create_crtcs() at :2904.
+radeonfb_bl_init() publishes the backlight device with
+backlight_device_register() before it fills in pdata->rinfo.  The
+private data is allocated with kmalloc_obj(), which does not zero
+memory, and the /sys/class/backlight/radeonblN/ node only accepts
+brightness writes once backlight_device_register() returns (bd->ops
+is set just before that).  Any write that lands between the
+registration call returning and pdata->rinfo = rinfo executing runs
+radeon_bl_update_status(), which dereferences the still-uninitialized
+pdata->rinfo pointer and reads rinfo->mon1_type.
 
-The handler's only guard is
-if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
-runs at :2947, so inside this window disable_depth is 1 and
-pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
-guard does not return, and the handler runs on with the uninitialised
-data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
-complete() on the zeroed vp->dsp_hold_completion, which follows
-wait.task_list.next == NULL and reads NULL - 8; when it has
-VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
-interrupt context. With neither bit set the handler still drops a
-runtime-PM reference it never took (pm_runtime_put() at :2441), which
-underflows the usage count. From a KASAN test kernel, with the driver
-built from the unmodified source as a module:
+On a KASAN kernel this surfaces as a slab-use-after-free read; on a
+non-KASAN kernel the same read mostly returns silently with garbage
+(the pointer almost always still points at mapped memory), and faults
+only if the leftover value is NULL or unmapped.  Observed on 7.3.0
+(x86_64, RV100 under QEMU, reprobe while a writer was polling the new
+sysfs node), KASAN build:
 
- BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
- Read of size 8 at addr fffffffffffffff8 by task repro/84
- Call Trace:
-  <IRQ>
-  complete+0x5f/0xe0
-  vop2_isr+0x4c7/0x520 [b155_vop2]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  </IRQ>
+  BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
+  Read of size 4 at addr ffff88800a30b7b0 by task sh/81
+  CPU: 1 UID: 0 PID: 81 Comm: sh
+  Call Trace:
+   <TASK>
+   radeon_bl_update_status+0x45/0x4a0
+   backlight_device_set_brightness+0xf9/0x1b0
+   brightness_store+0xb6/0xd0
+   kernfs_fop_write_iter+0x1d7/0x280
+   vfs_write+0x602/0x7d0
+   ksys_write+0xc9/0x160
+   do_syscall_64+0x116/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-Register the handler after vop2_create_crtcs() has run, and make both
-pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
-treat a negative return like the disabled state they test for, so a
-handler that does run in the window returns IRQ_NONE. A failed
-devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
-already provides, so the CRTCs are torn down before the component
-devres group is released.
+Move the pdata->rinfo assignment, together with the pdata->negative
+computation (which depends only on the function argument and fields
+that probe already initialized), ahead of the registration.  The
+registration-failure path is unchanged; it only frees pdata.
 
-Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
+Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
-from the unmodified source as an out-of-tree module, bound to a stub
-platform device whose register window is reserved RAM.  A kretprobe on
-devm_request_threaded_irq() held the probe thread for 2.5 s while the
-stub's timer raised the shared interrupt every 100 ms and the fake
-VP_INT_STATUS word was 0x60; the unmodified module reported
-"BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
-the stack in 4 of 4 runs, each ending in a panic in interrupt context.
-Without the kretprobe the window runs from devm_request_irq() returning
-at :2900 to the per-port init_completion() at :2645 near the end of
-vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
-:2529, the OF graph is walked at :2534 and :2541, the planes are
-initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
-:2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
-an IOMMU interrupt arrives anywhere in that interval on real hardware
-has not been measured.
-With this patch applied the same test bound the driver with no report in
-1 of 1 run. checkpatch --strict is clean, and the patch applies to
-master b3b75d4f18c4.
+Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
+from the upstream sources with include paths adjusted (out-of-tree, with
+the backlight gate compiled on).  The natural window is only a few
+instructions, so each run widened it by delaying the return of
+backlight_device_register() with a kretprobe (2000 ms).  Without the
+patch, writing brightness during the widened window hit the
+use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
+completed with no report.  The patch applies cleanly to
+torvalds/master b83b037f934e; on master it was verified with git am
+and checkpatch --strict (no build).
 
-A reproducer is available privately on request.
+A reproducer package is available privately on request.
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index bfb384142568..38fe14490922 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2333,7 +2333,7 @@ static irqreturn_t rk3576_vp_isr(int irq, void *data)
- 	uint32_t irqs;
- 	int ret = IRQ_NONE;
+diff --git a/drivers/video/fbdev/aty/radeon_backlight.c b/drivers/video/fbdev/aty/radeon_backlight.c
+index 32d7f32db46a..c0b34f6a1f70 100644
+--- a/drivers/video/fbdev/aty/radeon_backlight.c
++++ b/drivers/video/fbdev/aty/radeon_backlight.c
+@@ -142,6 +142,17 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
+ 		goto error;
+ 	}
  
--	if (!pm_runtime_get_if_in_use(vop2->dev))
-+	if (pm_runtime_get_if_in_use(vop2->dev) <= 0)
- 		return IRQ_NONE;
++	pdata->rinfo = rinfo;
++
++	/* Pardon me for that hack... maybe some day we can figure out in what
++	 * direction backlight should work on a given panel?
++	 */
++	pdata->negative =
++		(rinfo->family != CHIP_FAMILY_RV200 &&
++		 rinfo->family != CHIP_FAMILY_RV250 &&
++		 rinfo->family != CHIP_FAMILY_RV280 &&
++		 rinfo->family != CHIP_FAMILY_RV350);
++
+ 	snprintf(name, sizeof(name), "radeonbl%d", rinfo->info->node);
  
- 	irqs = vop2_readl(vop2, RK3568_VP_INT_STATUS(vp->id));
-@@ -2383,7 +2383,7 @@ static irqreturn_t vop2_isr(int irq, void *data)
- 	 * The irq is shared with the iommu. If the runtime-pm state of the
- 	 * vop2-device is disabled the irq has to be targeted at the iommu.
- 	 */
--	if (!pm_runtime_get_if_in_use(vop2->dev))
-+	if (pm_runtime_get_if_in_use(vop2->dev) <= 0)
- 		return IRQ_NONE;
+ 	memset(&props, 0, sizeof(struct backlight_properties));
+@@ -155,17 +166,6 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
+ 		goto error;
+ 	}
  
- 	if (vop2->version < VOP_VERSION_RK3576) {
-@@ -2897,13 +2897,13 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
- 	mutex_init(&vop2->vop2_lock);
- 	mutex_init(&vop2->ovl_lock);
- 
--	ret = devm_request_irq(dev, vop2->irq, vop2_isr, IRQF_SHARED, dev_name(dev), vop2);
-+	ret = vop2_create_crtcs(vop2);
- 	if (ret)
- 		return ret;
- 
--	ret = vop2_create_crtcs(vop2);
-+	ret = devm_request_irq(dev, vop2->irq, vop2_isr, IRQF_SHARED, dev_name(dev), vop2);
- 	if (ret)
--		return ret;
-+		goto err_crtcs;
- 
- 	if (vop2->version >= VOP_VERSION_RK3576) {
- 		struct drm_crtc *crtc;
+-	pdata->rinfo = rinfo;
+-
+-	/* Pardon me for that hack... maybe some day we can figure out in what
+-	 * direction backlight should work on a given panel?
+-	 */
+-	pdata->negative =
+-		(rinfo->family != CHIP_FAMILY_RV200 &&
+-		 rinfo->family != CHIP_FAMILY_RV250 &&
+-		 rinfo->family != CHIP_FAMILY_RV280 &&
+-		 rinfo->family != CHIP_FAMILY_RV350);
+-
+ #ifdef CONFIG_PMAC_BACKLIGHT
+ 	pdata->negative = pdata->negative ||
+ 		of_machine_is_compatible("PowerBook4,3") ||
 -- 
 2.43.0
 
