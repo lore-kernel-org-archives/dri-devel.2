@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E19606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 14:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD702606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 14:56:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcHb0ROa
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0u78QQ8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0746A10E073;
-	Sat, 12 Dec 2026 14:54:31 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 062C710E073
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 14:54:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FFA810E568;
+	Sat, 12 Dec 2026 14:56:10 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6C4C510E568
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 14:56:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A8CD04347C;
- Sat, 12 Dec 2026 14:54:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E691F00936;
- Sat, 12 Dec 2026 14:54:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 67ED36181C;
+ Sat, 12 Dec 2026 14:56:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1FE1F00936;
+ Sat, 12 Dec 2026 14:56:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797087264;
- bh=62R+FkddjgjUWqNUMZen+YkS9iqx9/q7Cz0fFdvNHkE=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=jcHb0ROa1fczKfbz9Z0YOatoaXsVTvx3HBHtdSaZPfTpcJI4U03EkbdmERU9D630Z
- aH3XiQoZ0K1slVH/X6CSiiaCqh71pjRkmkXZSCQ5akYHbS+mCqUY7dGpjkV2OKdcnl
- SFLHwrcOFptSVzSUPh60MWwBHWHx6bSZ9Un9kjr88R4/QiMt0pSgnMNl0iNivAwXBX
- CVwEH6JD/bPj7A89mCmTl3DFDKIDDvA76ilaY8r1BfJtIrRge3ayq6Vj9NLs5CsDl+
- 3YvGc4YazZJqZ4mehOpZmLTxQcAVEp2lsif92z7WdJPkAMoL7K9i6pF5SvZbyqCZmY
- NoBRxf36W6aqg==
-Message-ID: <sashiko-outbox-265679@kernel.org>
+ s=k20260515; t=1797087363;
+ bh=r6ZOXyBb4ww0CfWeVx55PxKJmFPAYQZ3iFSTiixT/n0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=S0u78QQ8et/EdDYGkbKsREUeUrQaxbBSJULawLq32vDX/K2fpc/qLUdqm10fS2DbW
+ pNWWKSeuTkyZWwHh1ye7rySFrkHvMG/lyw1/b8pPNiyzQ1u0iIXiuqg5ZdKe6Q8ElN
+ eRWBtNXfUyA5hmbK0tEgIDb4ayWS0w3DDXLFpXYRB2i5sJYMZ8xce26kplRaIWi+E7
+ NVb1qjE39jk9ePVLmqY2dKV6kPl0dzhIDlXmY4HpwuL/cfv7JK7Z6QKpvWYfiZLbPf
+ zfk7sAE9gEF9V6BGQWuG1pNqQAnliKl0ckH5Rt7YckD39zR+WSof5+FwtlAyXeaNwX
+ uoUyGEE0lVDqw==
+Message-ID: <sashiko-outbox-265681@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/gud: initialize backlight pointer before it can be
- used
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH v2] drm/mgag200: Stop connector polling before device
+ teardown
+To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261212144128.218809-1-23159100078@stu.xidian.edu.cn>
+References: <20261212144128.218809-1-23159100078@stu.xidian.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:54:24 +0000
+Date: Sat, 12 Dec 2026 14:56:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,72 +59,99 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/gud: unsynchronized concurrent writes and reads of
-  gconn->backlight
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/mgag200: open-fd connector probe race with
+  drm_kms_helper_poll_fini()
+- [Low] drm/mgag200: direct manipulation of internal output_poll_work
+  field
 --
 
-commit f233a94559aeff794c0fa5f3cf24409e768a0f06
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+commit dbfd11381ceba153491f9a98f15f0e97d2d166d2
+Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
 
-drm/gud: initialize backlight pointer before it can be used
+drm/mgag200: Stop connector polling before device teardown
 
-This commit assigns gconn->backlight in
-gud_connector_backlight_update_status() before queueing backlight_work so t=
-he
-worker does not dereference a NULL gconn->backlight during registration.
+This commit disables dev->mode_config.output_poll_work and calls
+drm_kms_helper_poll_fini() on both drm_dev_register() failure and PCI
+device removal so connector polling does not outlive the device.
 
-> diff --git a/drivers/gpu/drm/gud/gud_connector.c b/drivers/gpu/drm/gud/gu=
-d_connector.c
-> index ba607b66d2370..11e40f78f6afc 100644
-> --- a/drivers/gpu/drm/gud/gud_connector.c
-> +++ b/drivers/gpu/drm/gud/gud_connector.c
-> @@ -110,6 +110,8 @@ static int gud_connector_backlight_update_status(stru=
-ct backlight_device *bd)
->  	struct drm_connector *connector =3D bl_get_data(bd);
->  	struct gud_connector *gconn =3D to_gud_connector(connector);
+> diff --git a/drivers/gpu/drm/mgag200/mgag200_drv.c b/drivers/gpu/drm/mgag=
+200/mgag200_drv.c
+> index dfae5812284dd..d294aff97074c 100644
+> --- a/drivers/gpu/drm/mgag200/mgag200_drv.c
+> +++ b/drivers/gpu/drm/mgag200/mgag200_drv.c
+
+[ ... ]
+
+> @@ -275,8 +277,11 @@ mgag200_pci_probe(struct pci_dev *pdev, const struct=
+ pci_device_id *ent)
+>  	dev =3D &mdev->base;
 > =20
-> +	gconn->backlight =3D bd;
-> +
->  	/* The USB timeout is 5 seconds so use system_long_wq for worst case sc=
-enario */
->  	queue_work(system_long_wq, &gconn->backlight_work);
+>  	ret =3D drm_dev_register(dev, 0);
+> -	if (ret)
+> +	if (ret) {
+> +		disable_delayed_work_sync(&dev->mode_config.output_poll_work);
+> +		drm_kms_helper_poll_fini(dev);
+>  		return ret;
+> +	}
+
+[Severity: Low]
+Should mgag200_drv.c reach directly into dev->mode_config.output_poll_work
+here and in mgag200_pci_remove()?
+
+output_poll_work is an internal field managed exclusively by
+drivers/gpu/drm/drm_probe_helper.c alongside poll_enabled and poll_running.
+Calling disable_delayed_work_sync() directly leaves the work item
+permanently disabled behind drm_probe_helper.c's back while poll_enabled
+and poll_running stay true across drm_dev_unregister().
+
+Because the underlying poll teardown race affects every DRM driver that
+uses connector polling, permanently disabling output_poll_work belongs in
+drm_kms_helper_poll_fini() rather than in mgag200_drv.c.
+
+[ ... ]
+
+> @@ -291,7 +296,10 @@ static void mgag200_pci_remove(struct pci_dev *pdev)
+>  {
+>  	struct drm_device *dev =3D pci_get_drvdata(pdev);
 > =20
+> +	/* An open DRM file can still probe a connector during teardown. */
+> +	disable_delayed_work_sync(&dev->mode_config.output_poll_work);
+>  	drm_dev_unregister(dev);
+> +	drm_kms_helper_poll_fini(dev);
+>  	drm_atomic_helper_shutdown(dev);
+>  }
 
 [Severity: Medium]
-Does this unmarked store to gconn->backlight introduce data races with
-registration, the backlight worker, and unregister?
+Can an open DRM file probing a connector race with
+drm_kms_helper_poll_fini() here and trigger a warning?
 
-CPU0                                CPU1
-gud_connector_backlight_register()
-  backlight_device_register()
-    ...
-                                    gud_connector_backlight_update_status()
-  gconn->backlight =3D bd;              gconn->backlight =3D bd;  <-- data =
-race
+mgag200_pci_remove() calls drm_dev_unregister() rather than
+drm_dev_unplug(), so an existing DRM master can still run
+DRM_IOCTL_MODE_GETCONNECTOR under dev->mode_config.mutex while
+drm_kms_helper_poll_fini() clears poll_running and poll_enabled without
+that lock:
 
-gud_connector_backlight_register() and gud_connector_early_unregister() hold
-connector->mutex, while gud_connector_backlight_update_status() holds
-bd->ops_lock and bd->update_lock, and
-gud_connector_backlight_update_status_work() holds none of those locks.
+CPU0                              CPU1
+mgag200_pci_remove()              drm_mode_getconnector()
+  ...                               mutex_lock(&mode_config.mutex)
+  drm_kms_helper_poll_fini()        drm_helper_probe_single_connector_modes=
+()
+    drm_kms_helper_poll_disable()     if (mode_config.poll_enabled)
+    mode_config.poll_enabled =3D false
+                                      drm_kms_helper_poll_enable()
+                                        drm_WARN_ON_ONCE(!poll_enabled)
+                                          <-- triggers warning
 
-During registration, a sysfs brightness write races on the NULL-to-bd
-transition.  In steady state, any overlapping brightness write also runs th=
-is
-store while the worker reads gconn->backlight->props.brightness or while
-gud_connector_early_unregister() reads gconn->backlight.
+If CPU1 enters drm_kms_helper_poll_enable() between poll_disable() and
+clearing poll_enabled, it also leaves poll_running set to true after
+poll_enabled is cleared.  The same unlocked teardown race exists on the
+drm_dev_register() error path in mgag200_pci_probe().
 
-Even though both writers store the same pointer, unmarked concurrent access=
-es
-trigger KCSAN reports and violate LKMM and queue_work() handoff ordering,
-allowing compiler load or store tearing.
-
-Storing the requested brightness directly in struct gud_connector inside
-gud_connector_backlight_update_status() so the worker does not dereference
-gconn->backlight at all, or using WRITE_ONCE()/READ_ONCE() on
-gconn->backlight, would avoid the race.
+Unplugging the device with drm_dev_unplug() or synchronizing poll_enabled
+teardown inside drm_kms_helper_poll_fini() would close this race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212144413.3789=
-915-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212144128.2188=
+09-1-23159100078@stu.xidian.edu.cn?part=3D1
