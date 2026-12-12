@@ -2,85 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D686606A325
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3778B606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaICGSwo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoK1QySe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 85C6610EB86;
-	Sat, 12 Dec 2026 16:36:34 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 011AB10EB86
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 16:36:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3D0A36128B;
- Sat, 12 Dec 2026 16:36:20 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797093379;
- b=vf3GHe/BO0J3RJ5rXbsWXMKskoWN2dkBeUlC7ADRZ1FgxqjkoEwOxCJVi4+mFo56JgAu
- 9205LC+ifTheWAomwcnH8qH2UroJQt1UPlsEo2AQ/rlT6luk7QDdfcvMBr+jCB2eIe6bu
- AzcfMlitdUubEDxA3X5gODVtK5Oo2+zj+7JUXUZ1PUBqVzfrwOfXzOw0onV87VDXR3p0L
- pYwLtYrAhnUYgqTgLyYoPxPtzSzJC8ka5T2LZUrmGO28rUhAIPXnxIWzZr0c6IpgKJLZC
- OGKRoZfFzjm2TJHCUw1DMzAuIiSr9UkK0tKGuvadB361gsO1Tg2ifjERgX5fH1gsjaQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797093379;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=Je0PROKHcv5NSXN8XBBrAbpVgunRRJdlTFSOtZvrK8c=;
- b=FLS7fG0RIpM2g9JtFuLRt5kdm087IJtleZxwi8FrVqm3qOJab0QXCqz2E+rJ90VCzgZ9
- NbiSgt/oZ/W313SueNcTUyzXhHWUXA1KI4jPD6JKCsB3fI9+4vczMDLlUmAzpSY9zLNlr
- sg/13m/DXpIssnR/BhB/Iu/MraEp2e3CVrGmzG4FIkLpdmotM/CT2hMGnvbsA4MzPD1GG
- HTRj/HlKWPxhdzIev3C6FSc6GcdiTm9qkmH9UankaMKkLeGAz/S3IJcnoKrHDg4isk0pn
- RoUqSa8RBcembpwHlcfkwbBXOTAnWKMMbQZgaAiho/EnOwk9SCTQnrwgZGr5S/5DuZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 6293F1F01562;
- Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797093379;
- bh=Je0PROKHcv5NSXN8XBBrAbpVgunRRJdlTFSOtZvrK8c=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=TaICGSwoBsKgiZSjmB/JKTiJ3lvp39z6stauKZiO5OVMD04s78AGEEQrdXMwBh7YH
- kw70IQDnqL+VaPzxb9bMF2aRtVnhPFEfvTtLy2pNwuxsoYtowt4MkwpamiJW6IpLVi
- UpNrcw/h3M7L089N5Rz1jQPTgct19taASo7+Kvy5ISEg6WRFHydvHhjawAOW+PB5tT
- cH77On+KaYc5q2Or3WvogRifbHXR9WfpUiaim03t5FlfDKeg+OqPF++JSKOXoiCBnI
- iMr3CW0hWIdxvsgo7IToNG4NBbn70A4cA26ADHWm4sXr9WmAeTVqM2FiEfBSkB67/1
- buG8aZSMC65dg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id E36D752F93;
- Sat, 12 Dec 2026 16:36:18 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 16:27:45 +0000
-Subject: [PATCH 6.12.y 1/2] drm/v3d: Fix return if scheduler initialization
- fails
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7D36E10EB27;
+	Sat, 12 Dec 2026 16:37:07 +0000 (UTC)
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C379810EE81
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 10:13:22 +0000 (UTC)
+Received: by mail-dl1-f43.google.com with SMTP id
+ a92af1059eb24-1b5ade5e0c1so3381853c88.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 02:13:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797070402; x=1797675202; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=7+TiowqYDktpSTdnSVdnO9JaoXc1iHrjUMfUMwS2oJE=;
+ b=BoK1QySevog2Jd9jwdifTo1NO6zKSYYM7AoHBm/xXfZ65TuCWf3PugVxCPvg8wMO2e
+ HI7sQJULe9yIEdh4u4XQV13QLWxvks631GOV/IKYRehTPN65Zuwwl9AVNUWyBTKg7H7V
+ qu+hU8dAd2NxAbPKWfAPzYSdiOL6ochZpRkvdNEGFNBrVNBTK8xnLqt1M1h04oYX75Xd
+ osssBFyOLIqY7p7SHga9wIg1kBpObVidjWUwtQi40ZD0xMMrrbtRgzy0M6wjbFzyjNiz
+ hP8y+fl9HhO4j1cXl7SSRrQTCTY/k5n/wryLhdzT+Zv5rgCsaJnQAX+nNTb99sR3GQsD
+ 1GCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797070402; x=1797675202;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=7+TiowqYDktpSTdnSVdnO9JaoXc1iHrjUMfUMwS2oJE=;
+ b=qeJ7FAzR5/WyV7Mxk9xpgFJ9LVHrh3yztxKTMt7sUebHKWPZyugCr+hLI8FV92xPAM
+ iKR9WI10vdokZ8whZABVkJstn4hCE5McFeJRr/0Eo5rFb8L/uHNlxr3pu2J3glquBess
+ GDXootzLbcWFz2EVpK3KMxh+7pQbG5JCx0A3CwZqk+GFQaBCTGUca8Y674mbabeO1oio
+ NXN+yLHitp1Ue+xi9gVzlBtbsHAK/15SwBR47ushqRLLeSo9VNd+3dY5YtGQhyv87E4W
+ okl4HKOfvGI4oU3EKY0wpmNMPyX24IBN/I4UODFh6PKD9VJJyzYAU1A/xjB1IYc9apKz
+ DveQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEsgvmYRs3BuJz6RnRDrIfCdaC065/rl4wWUggWsyx+mWuC/ob4hicpixfiHbBfbTeVLm5GJGkMuPk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/EbWXw8zXWZ7KrIT8rYmXwNJ+FhigerKle/JLyIx1BdfrUOZSy
+ 9UEMgP1KCQYLTtGXEso2KhCltJWgGNOdUGbHd5jPgL3QTCskroWkwzGp
+X-Gm-Gg: AZFdTZdibIbvC8ZMlIWAuh95NDZ0vODDJWtkF9XZt6s8jg7c0WWmPhllK5i4LRttNDS
+ p7Jfp6mzSZ8EStnmK6VT+hUEv6dflEV+kd7wSm7ug6Tp4Vm4TjdBiUr0jlAC8DfdyNaBxzATR+F
+ JAPEIdTEYCrtnF2DR+Si9ZTjqFn+RmlqfJ6ZPdgBDgMeaLqv/cKJ8JtDS2cevBREepeLnLf6/s6
+ I/dduuakoIAqf1m8KE0crjSQ7IVV/U324W7PXMWwCzMyscZxVfTLU+G3aYG/3d4OkIyUx/yzxNR
+ q7Cf+fO7l3ldoyIby7L65bl0n+/czJ+TO2VU4RCJ3ILuWiOOL96dyo2rzOxPCDJfDAH8y9Dl+J7
+ e8LXeDt6xsEEYLtN3oXD6n889wAxbb3Sr7lNsk5nb13qE5o/6gVAhQvCnPldQXnHSOylhlIg5nu
+ mYqn1eOpzyzdVJLro/hofFjeF1tmzuVvY/t5KaMuxEESWMNjhHDgzLbCpnMXMhGrjy+JHK8l/cS
+ s4PQ5XDDPhAOH3IbB8bE+rE8CkDd3+1pr1IpcLdthaBIUKwKIibbYaSwhsUexcfJMnnEvhGxdYw
+ MstGEoLoWj1A6uT160GyZBnEiHTm1uKUXM9wguP6ElrR
+X-Received: by 2002:a05:701a:cc53:20b0:1b6:2426:d846 with SMTP id
+ a92af1059eb24-1b62529ec1cmr289900c88.17.1797070401934; 
+ Sat, 12 Dec 2026 02:13:21 -0800 (PST)
+Received: from evo.www.tendawifi.com ([103.98.7.208])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b622146e01sm4803795c88.9.2026.12.12.02.13.19
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 02:13:21 -0800 (PST)
+From: Archit More <architmore303@gmail.com>
+To: Anitha Chrisanthus <anitha.chrisanthus@intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Archit More <architmore303@gmail.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/kmb: Use simple modeset suspend/resume
+Date: Sat, 12 Dec 2026 15:41:43 +0530
+Message-Id: <20261212101144.23499-1-architmore303@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261212-v3d-612-v1-1-7c9ae84142aa@certik.com>
-References: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
-In-Reply-To: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
-To: stable@vger.kernel.org
-Cc: mcanal@igalia.com, mwen@igalia.com, itoral@igalia.com, 
- dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797092864; l=1688;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=Oy+Q8+jLRfFbUbgGMfN7/h/NKcz5ld0aanDsKaBMAnE=;
- b=2sa3CLz+R/3uWYfmZLu/3bcKQ4BRM72ys6RZQSvTdmDEFEA5DbDhepslucp1wyLyiS9OaPGnW
- B11m+PQAlrjD4bCLBqwRt5H7fEC+yz+iLkJFN82rl7x/FkQsF03RR4k
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
+X-Mailman-Approved-At: Sat, 12 Dec 2026 16:37:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,61 +82,89 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: dickson.wu@certik.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Maíra Canal <mcanal@igalia.com>
+Replace open-coded output polling and drm_atomic_helper_suspend()/
+drm_atomic_helper_resume() handling in kmb_pm_suspend() and
+kmb_pm_resume() with drm_mode_config_helper_suspend() and
+drm_mode_config_helper_resume().
 
-commit 56cf76ed784fe5347c9305f7f0f3d0f9cb8d8a3b upstream.
+Drop the state field from struct kmb_drm_private as unused.
 
-If the scheduler initialization fails, GEM initialization must fail as
-well. Therefore, if `v3d_sched_init()` fails, free the DMA memory
-allocated and return the error value in `v3d_gem_init()`.
-
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20240923141348.2422499-4-mcanal@igalia.com
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Archit More <architmore303@gmail.com>
 ---
-Prerequisite for the next patch: without it, 6.12.y's v3d_sched_init()
-would drop the error if allocating the ordered timeout workqueue fails.
-Applies cleanly.
+Compile-tested only on x86_64 (W=1, CONFIG_DRM_KMB_DISPLAY=m,
+CONFIG_PM_SLEEP=y); no hardware available.
 
-Tested on v6.12.121: allmodconfig W=1 build (COMPILE_TEST, DRM_V3D=m)
-of drivers/gpu/drm/v3d, base vs patched, no new warnings. Boots under
-QEMU/KVM; the guest has no V3D device, so the timeout path itself is
-build-only.
+ drivers/gpu/drm/kmb/kmb_drv.c | 21 +++------------------
+ drivers/gpu/drm/kmb/kmb_drv.h |  1 -
+ 2 files changed, 3 insertions(+), 19 deletions(-)
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- drivers/gpu/drm/v3d/v3d_gem.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/v3d/v3d_gem.c b/drivers/gpu/drm/v3d/v3d_gem.c
-index 175304977daf3..a94faf42d9b3b 100644
---- a/drivers/gpu/drm/v3d/v3d_gem.c
-+++ b/drivers/gpu/drm/v3d/v3d_gem.c
-@@ -294,8 +294,9 @@ v3d_gem_init(struct drm_device *dev)
- 	ret = v3d_sched_init(v3d);
- 	if (ret) {
- 		drm_mm_takedown(&v3d->mm);
--		dma_free_coherent(v3d->drm.dev, 4096 * 1024, (void *)v3d->pt,
-+		dma_free_coherent(v3d->drm.dev, pt_size, (void *)v3d->pt,
- 				  v3d->pt_paddr);
-+		return ret;
- 	}
+diff --git a/drivers/gpu/drm/kmb/kmb_drv.c b/drivers/gpu/drm/kmb/kmb_drv.c
+index fc8ab5124bd6..05707511197d 100644
+--- a/drivers/gpu/drm/kmb/kmb_drv.c
++++ b/drivers/gpu/drm/kmb/kmb_drv.c
+@@ -19,6 +19,7 @@
+ #include <drm/drm_fbdev_dma.h>
+ #include <drm/drm_gem_dma_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_modeset_helper.h>
+ #include <drm/drm_module.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+@@ -590,31 +591,15 @@ MODULE_DEVICE_TABLE(of, kmb_of_match);
+ static int __maybe_unused kmb_pm_suspend(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
+-	struct kmb_drm_private *kmb = to_kmb(drm);
+-
+-	drm_kms_helper_poll_disable(drm);
+-
+-	kmb->state = drm_atomic_helper_suspend(drm);
+-	if (IS_ERR(kmb->state)) {
+-		drm_kms_helper_poll_enable(drm);
+-		return PTR_ERR(kmb->state);
+-	}
  
- 	return 0;
-
+-	return 0;
++	return drm_mode_config_helper_suspend(drm);
+ }
+ 
+ static int __maybe_unused kmb_pm_resume(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
+-	struct kmb_drm_private *kmb = drm ? to_kmb(drm) : NULL;
+-
+-	if (!kmb)
+-		return 0;
+ 
+-	drm_atomic_helper_resume(drm, kmb->state);
+-	drm_kms_helper_poll_enable(drm);
+-
+-	return 0;
++	return drm_mode_config_helper_resume(drm);
+ }
+ 
+ static SIMPLE_DEV_PM_OPS(kmb_pm_ops, kmb_pm_suspend, kmb_pm_resume);
+diff --git a/drivers/gpu/drm/kmb/kmb_drv.h b/drivers/gpu/drm/kmb/kmb_drv.h
+index 52ec4c236982..1ef38e3734bc 100644
+--- a/drivers/gpu/drm/kmb/kmb_drv.h
++++ b/drivers/gpu/drm/kmb/kmb_drv.h
+@@ -52,7 +52,6 @@ struct kmb_drm_private {
+ 	struct kmb_clock		kmb_clk;
+ 	struct drm_crtc			crtc;
+ 	struct kmb_plane		*plane;
+-	struct drm_atomic_commit		*state;
+ 	spinlock_t			irq_lock;
+ 	int				irq_lcd;
+ 	int				sys_clk_mhz;
 -- 
-2.43.0
-
+2.34.1
 
