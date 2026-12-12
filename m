@@ -2,44 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920FC606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 13:32:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C567F606A32E
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 13:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbfNp489
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=R+wXJyzS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 05ECE10E4F6;
-	Sat, 12 Dec 2026 13:32:54 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC3BA10E4F6
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 13:32:47 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 94B44401B1;
- Sat, 12 Dec 2026 13:32:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659DA1F00936;
- Sat, 12 Dec 2026 13:32:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797082367;
- bh=n21lheuMA8qf4QRtb4JiBs96NwFkUHP9M6feTZ4imAc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QbfNp489etX1bRWMkUX9lYk/zSelctJzb83YysirWQKsugSgxIGmdxxOYr8OIdhRk
- ovSDqyQlqKEHkTjaaQFUhl6Iw2Xq74vY/np8iTm83PD0FqqMQ0rMbyd/Gq/r3ienSZ
- 8qAYIly2Uz/2fNEvExuPaJ/asMtmftyMW8a7Ey7SRx9tQgCQh/wVwGS0u1s/MIxAED
- DHnadMznhh4k7yffsx3hgTR4cy1PirEDYQ3k0wyMGu6uTTjzBVj331S5U+g31WP+xz
- jZKz0SjcO4OoKFRfL1NPIiYggdII8rhXNrzmpszPlbKZ32T8Erwl3vVxZIm81wPMxr
- i4wSlIeq883IA==
-Message-ID: <sashiko-outbox-265590@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in
- pvr_vm_unmap_all()
-To: "Gyeyoung Baek" <gye976@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
-References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33FD910E052;
+	Sat, 12 Dec 2026 13:53:54 +0000 (UTC)
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com
+ [45.254.49.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 633D110E052
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 13:53:46 +0000 (UTC)
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70afe7bc6;
+ Sat, 12 Dec 2026 21:53:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:42 +0800
+Subject: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
+ probe succeeds
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:32:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAOVRHWsC/z3MQQqDMBCF4avIrJvgJLHSrrxHcaFmrEMhSmKCI
+ t69qYsu/8fjOyCQZwrwLA7wlDjw7HKoWwHD1Lk3Cba5QZXqjgqV6FGjSEpYjX1XGdPbsob8Xjy
+ NvF3Sq809cVhnv19wwt/6N8raYIVSo36YGgWKPXZujBtTE9Yol0+UZKMcHLTneX4Bfe9A8KMAA
+ AA=
+In-Reply-To: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+To: liviu.dudau@arm.com
+Cc: dri-devel@lists.freedesktop.org, simona@ffwll.ch, tzimmermann@suse.de, 
+ mripard@kernel.org, maarten.lankhorst@linux.intel.com, airlied@gmail.com, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a87ea7803a1kunm0b2ecedf11e121
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTB4fVkgYShhOHkxJTB4YGFYeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+ NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=R+wXJyzS9vaAFrSFKf4mUfA7VEl8zmTuKvoM+HD+wG0c2ZrxbkiY+Prk8jyYh8gcaU+T3IoiLjJo7ZiQyx0SGTPLmwa59LZltH4ofEJeZsNf5MOa4iLFkJDvOkeOH8/lyhTSnThp0IPoxSW0irOVeBgoXMQGwv8s31GcLGLEPGM=;
+ s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
+ bh=R7fVQew3/xHv5P3qM8j2kyjM9C0xNgg/mGOLRr2OZd4=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,102 +57,183 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] drm/imagination: GPU DMA UAF on failed unmap in
-  pvr_vm_unmap_all()
-- [High] drm/imagination: L1/L0 page table leak on failed unmap in
-  pvr_vm_unmap_all()
---
+komeda_platform_probe() publishes the core_id, config_id and aclk_hz
+sysfs attributes from inside komeda_dev_create(), but only assigns the
+device driver data after komeda_kms_attach() succeeds.  The show
+handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
+while dev->driver_data is unset, so a user reading one of these
+attributes during probe makes the show handler dereference NULL:
+core_id_show() reads mdev->chip.core_id at
+NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
+config_id_show() and aclk_hz_show() have the same problem.  Observed on
+a fabricated Mali-D71 platform device during module probe:
 
-commit 946e3d9216acdcf7843437c32729406b4423b4cf
-Author: Gyeyoung Baek <gye976@gmail.com>
+  BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
+  Read of size 4 at addr 0000000000000014 by task cat/96
 
-drm/imagination: Don't retry a failed unmap in pvr_vm_unmap_all()
+  Call Trace:
+   <TASK>
+   core_id_show+0x1f/0x40 [komeda]
+   dev_attr_show+0x3b/0x90
+   sysfs_kf_seq_show+0x129/0x1b0
+   seq_read_iter+0x2a3/0x7d0
+   do_syscall_64+0x11a/0x610
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-This commit changes pvr_vm_unmap_all() to advance past each VA instead of
-retrying from the start of the address space. When pvr_vm_unmap_obj_locked()
-fails, it warns and removes the VA in software while leaving the hardware
-page tables in place.
+  RIP: 0010:core_id_show+0x1f/0x40 [komeda]
+  CR2: ...
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagi=
-nation/pvr_vm.c
-> index cbdd15ed74fdb..b90926bfcb63d 100644
-> --- a/drivers/gpu/drm/imagination/pvr_vm.c
-> +++ b/drivers/gpu/drm/imagination/pvr_vm.c
-> @@ -887,22 +887,49 @@ pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 dev=
-ice_addr, u64 size)
->  void
->  pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx)
->  {
+Register the group through the driver's dev_groups, the way
+malidp_drv.c does, so that the driver core adds the attributes only
+after ->probe() has succeeded, when mdrv->mdev is fully set up, and
+removes them again before ->remove() runs.  No sysfs read can observe a
+half-initialized komeda_drv any more, and the attributes are no longer
+created and removed on every -EPROBE_DEFER retry.
 
-[ ... ]
+Set the driver data right after allocating mdrv, before
+komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
+callbacks find it, and drop the now duplicate store at the end of
+probe.
 
-> +		if (WARN_ON(pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj, va_addr,
-> +						    va_range))) {
-> +			struct drm_gem_object *obj =3D va->gem.obj;
-> +
-> +			/*
-> +			 * Unmap failed, so only do the SW cleanup for now.
-> +			 * TODO: PTE/page table cleanup needs an unmap path
-> +			 * that cannot fail (e.g. allocation failure or an
-> +			 * interrupted lock wait).
-> +			 */
-> +			drm_gpuva_remove(va);
+Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
+Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Changes in v2:
+- Register the sysfs group through .dev_groups, so the attributes appear
+  only after ->probe() succeeds and are removed before ->remove(); the v1
+  NULL guards are dropped as dead code.
+- Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
+- Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
+  sysfs group and the aclk_hz attribute.
 
-[Severity: High]
-Does removing the VA here permanently leak the L1 and L0 page tables?
+Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
 
-Because pvr_mmu_unmap() did not run and the VA is gone from gpuvm_mgr, the
-later pvr_vm_unmap_all() in pvr_vm_context_release() sees an empty tree.
-pvr_mmu_context_destroy() only calls pvr_page_table_l2_fini() for the root
-L2 table, leaking all child L1/L0 tables, backing pages, and DMA mappings.
+Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
+out-of-tree from unmodified sources and the window widened by a 1500 ms
+kretprobe at the return of komeda_dev_create(): reading core_id in that
+window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
+widening also faulted in several runs; with the v1 patch the read returned
+-ENODATA and probe completed without warnings. v2 compile-tested with
+default and W=1; v2 runtime negative control was not rerun.
 
-Since pvr_vm_unmap_obj_locked() uses DRM_EXEC_INTERRUPTIBLE_WAIT, an
-unprivileged user can hit this path with -EINTR on a contended dma_resv
-without memory pressure.
+A reproducer is available privately on request.
+---
+ drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
+ drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
+ drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
+ 3 files changed, 12 insertions(+), 10 deletions(-)
 
-> +
-> +			/*
-> +			 * drm_gpuva_unlink() may drop the last reference to obj
-> +			 * through the vm_bo. Since obj->resv lives inside obj,
-> +			 * keep obj alive until obj->resv is unlocked.
-> +			 */
-> +			drm_gem_object_get(obj);
-> +			dma_resv_lock(obj->resv, NULL);
-> +			drm_gpuva_unlink(va);
-> +			dma_resv_unlock(obj->resv);
-> +			drm_gem_object_put(obj);
-> +
-> +			kfree(to_pvr_vm_gpuva(va));
-> +		}
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+index 1732f4574638..9c54f9fc2d09 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+@@ -101,10 +101,15 @@ static struct attribute *komeda_sysfs_entries[] = {
+ 	NULL,
+ };
+ 
+-static struct attribute_group komeda_sysfs_attr_group = {
++static const struct attribute_group komeda_sysfs_attr_group = {
+ 	.attrs = komeda_sysfs_entries,
+ };
+ 
++const struct attribute_group *komeda_dev_groups[] = {
++	&komeda_sysfs_attr_group,
++	NULL,
++};
++
+ static int komeda_parse_pipe_dt(struct komeda_pipeline *pipe)
+ {
+ 	struct device_node *np = pipe->of_node;
+@@ -253,12 +258,6 @@ struct komeda_dev *komeda_dev_create(struct device *dev)
+ 
+ 	clk_disable_unprepare(mdev->aclk);
+ 
+-	err = sysfs_create_group(&dev->kobj, &komeda_sysfs_attr_group);
+-	if (err) {
+-		DRM_ERROR("create sysfs group failed.\n");
+-		goto err_cleanup;
+-	}
+-
+ 	mdev->err_verbosity = KOMEDA_DEV_PRINT_ERR_EVENTS;
+ 
+ 	komeda_debugfs_init(mdev);
+@@ -278,8 +277,6 @@ void komeda_dev_destroy(struct komeda_dev *mdev)
+ 	const struct komeda_dev_funcs *funcs = mdev->funcs;
+ 	int i;
+ 
+-	sysfs_remove_group(&dev->kobj, &komeda_sysfs_attr_group);
+-
+ 	debugfs_remove_recursive(mdev->debugfs_root);
+ 
+ 	if (mdev->aclk)
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
+index 5b536f0cb548..41fb415880e5 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
+@@ -235,6 +235,8 @@ void komeda_dev_destroy(struct komeda_dev *mdev);
+ 
+ struct komeda_dev *dev_to_mdev(struct device *dev);
+ 
++extern const struct attribute_group *komeda_dev_groups[];
++
+ void komeda_print_events(struct komeda_events *evts, struct drm_device *dev);
+ 
+ int komeda_dev_resume(struct komeda_dev *mdev);
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+index 703ff7827835..4a0a0d72856f 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+@@ -67,6 +67,8 @@ static int komeda_platform_probe(struct platform_device *pdev)
+ 	if (!mdrv)
+ 		return -ENOMEM;
+ 
++	dev_set_drvdata(dev, mdrv);
++
+ 	mdrv->mdev = komeda_dev_create(dev);
+ 	if (IS_ERR(mdrv->mdev)) {
+ 		err = PTR_ERR(mdrv->mdev);
+@@ -86,7 +88,6 @@ static int komeda_platform_probe(struct platform_device *pdev)
+ 		goto destroy_mdev;
+ 	}
+ 
+-	dev_set_drvdata(dev, mdrv);
+ 	drm_client_setup(&mdrv->kms->base, NULL);
+ 
+ 	return 0;
+@@ -100,6 +101,7 @@ static int komeda_platform_probe(struct platform_device *pdev)
+ 	komeda_dev_destroy(mdrv->mdev);
+ 
+ free_mdrv:
++	dev_set_drvdata(dev, NULL);
+ 	devm_kfree(dev, mdrv);
+ 	return err;
+ }
+@@ -164,6 +166,7 @@ static struct platform_driver komeda_platform_driver = {
+ 		.name = "komeda",
+ 		.of_match_table	= komeda_of_match,
+ 		.pm = &komeda_pm_ops,
++		.dev_groups = komeda_dev_groups,
+ 	},
+ };
+ 
 
-[Severity: Critical]
-Can dropping the GEM reference here cause a GPU DMA use-after-free?
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b131-v2-d31ba544bd07
 
-On file close, drm_file_free() runs drm_gem_release() before postclose, so
-the gpuvm mapping can hold the last reference to obj.
-pvr_destroy_contexts_for_file() then calls pvr_vm_unmap_all() on contexts
-still referenced by in-flight GPU jobs.
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-If pvr_vm_unmap_obj_locked() fails with -EINTR on a contended dma_resv,
-drm_gpuva_unlink() and drm_gem_object_put() release the final reference.
-drm_gem_shmem_release() then DMA-unmaps and frees the backing pages while
-the hardware PTEs remain valid and MMU TLBs are unflushed for active jobs.
-
-Since pvr_vm_unmap_all() always unmaps whole VAs and pvr_mmu_unmap()
-allocates no page tables, could hardware PTE teardown and the MMU flush be
-done with a stack pvr_mmu_op_context before dropping the GEM reference?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-pvr-unmap-=
-all-loop-v2-1-e1a86e3d491e@gmail.com?part=3D1
