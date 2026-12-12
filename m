@@ -2,135 +2,141 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790A1606A329
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 23:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07917606A33A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 23:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R5irYASb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=As6Qgc2b
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M68Tu8aD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ByYJVkxM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C568710F142;
-	Sat, 12 Dec 2026 23:18:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 65F0410F146;
+	Sat, 12 Dec 2026 23:18:29 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88E6B10F134
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:57 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 511AC10F135
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:18:16 +0000 (UTC)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BCLamLJ1318842
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:57 GMT
+ 6BCKVwAH734213
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:18:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- VWtswO3hh+UKFbFGIAdIFS6A5z2noPENpek1rbN0u68=; b=R5irYASbM3l1pw3h
- R+FSFJNq9MSL/dyU7LM57Bbmi84ESOD99MEFO+jSkum9sdcd/FBcraCcsjqwkJS6
- 4ZZv2re3fTTQNOmncKs4uO4wbVm7QrFEwYf6axECb0q6YQCKETDMxFd9ay5T0AG6
- poQbYq4S7tmT8quQNQBKiykuZa4zlde67aCuAyaL+g9ChaUZqHrAEz+Q7sJqY3dK
- +htYBr21KssO4tvTynEpwgi527YxmlB14kIu1r+DJHVY8jwL/5SHepjjTDIS9kI3
- WuhjEk4XHIySQMtEC+C2SBisSDCQr+1lzwdDi/8sX/T/G9e3+G7qaCAeQTWFrjdq
- 08DjJw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykv9mb1-1
+ snc5f/B2kRRsg6ejHCHkW5eEyaIqfmkYC7VioFoIdQI=; b=M68Tu8aDTZuFrOXj
+ ffE6t6ushEJjhm+S9rJePe2xdkDovOqW2GGZWBjWjApc4mZDU7TbYb25LFmmdGk8
+ Gpd+4nEi1wMEPR6HzuGtidkIgEeh//BlmLvNaaZfsTiGJRx8gRvgXLVuhbKsvbHw
+ WCjYvCdb3ppPnG63qTTGdnSiRSDCl1mW6NqGkrJiPtutejZE3e7CIpRp+LULn7SX
+ TdG+IgKRCSxTApZJhQdsOrn8+DvrDp9xUBZc1LpsvZR6cy4X+jf3GrdYipMpQjBb
+ JEPHrq4PqHsZIb7hEmr9/NpszkWoHEyeRyH2plUGBsru5lGrDWkFgc2zoZRQrT+8
+ kKYGYA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt1mam-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:56 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-55c5cbc838aso58116781cf.3
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 15:17:56 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:18:15 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-55d3e7ba879so39750961cf.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 15:18:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797117476; x=1797722276;
+ d=oss.qualcomm.com; s=google; t=1797117495; x=1797722295;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=VWtswO3hh+UKFbFGIAdIFS6A5z2noPENpek1rbN0u68=;
- b=As6Qgc2bNNzamMuXP4YCwAwQ3G1fRbZLItMwX9ewMBNcGSdaDaapu1JmOlsh3C+mnt
- x5auJceqreWJ2SR2VH6b1fGSJ786xRg8ftobe2J9uduDaOodxLtJ/35Jy45RUE6n1S3n
- Bxf85/OH3qPP7Q6FN9XE/Q1Jsq9IQInMPWbazfynZZd0m9HBNVMevFK2Ytl+TIoTqAQF
- v5ifi1fZ7ljlM1Ys9AWNK4q82OXEuuCVXvBh2LESWYvaPxJARHQ1aRFETOE6x4fIU50y
- 9TVwt3knpn3ay7NbquGKRiAAQJ8NKG3KTquuzaxGO1A2/b76g+ZACQKApUN6znAezSfJ
- lhdw==
+ bh=snc5f/B2kRRsg6ejHCHkW5eEyaIqfmkYC7VioFoIdQI=;
+ b=ByYJVkxM8qCDABc6v1j48Y5D/bfZ/yTV40dZwUsg+qrs+yvpsq3j7GjqOyaIAuq97m
+ BHcVQV6IrUMlpD0cFzaSsHgIOIA5fq2RNIdYgkVWFCPe7nybSPsVkBpfzYf1LYJDpVKv
+ OgO+9WRA3QWGZW2Q7nsjXMU2nq74D0tndsBRRzpoVQOY97IeU48OZuR7D3WCEfH60B1U
+ Ll6BZgUe7TTtGNN6dUcyvONFUstVorP9t7rsxYJBPT3beftQlj2XUOE+rG8WFXYkquPa
+ Ti0g1dMET2uiQWV7iB0zSCF8O5vY/lvsqAE3bpsfNjeW5bT4//dc5RNFTQelM59vRz94
+ Td5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797117476; x=1797722276;
+ d=1e100.net; s=20260707; t=1797117495; x=1797722295;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=VWtswO3hh+UKFbFGIAdIFS6A5z2noPENpek1rbN0u68=;
- b=Nl2Q8ZMWJDuY3DBsqHB3XtmeR6QK2j+DUYV+jr4CCdrPVMjSmCdC6DkvOLwwog/7hK
- 80K7jzGd4mB3NQ2Ah6mHRJIYBYu9rfKrSTa8Tt0byDofi49FjwRkFALS7NydX0CDehZa
- Q7sHzlCggTxvf3L/k5A6AYupQ8b6ilxtPuptiCd/CB1FCKy13+CsSui1QNplHsIPQyAb
- s9mRYqUnOTTB9ZHJwee0tbaJ3e5k+5GPBfIUFfeFE0GnlPh39RFzmUFwln4Cg0kOxVwL
- R/WJpXgxHIJmxTe1nH/gXE3wZktdNzM/0Rp4DR3/hltQvxsCjrzSy3GiqcrjggtkR3v8
- Tylg==
+ bh=snc5f/B2kRRsg6ejHCHkW5eEyaIqfmkYC7VioFoIdQI=;
+ b=XIEeYcCvHn8JKtKkXbfNYJYQupakS0MZOyhwEVjqRq62XBVuUHKjR8cv6lIE45BHy7
+ 05P0cqILnA3gHVJIEHFF3Ozy9vHXKD8iViSTM8XIwT7I3rc7Upg0z1f7I70+4FrIYU+G
+ 1lR56Ifz0qC05gdewC2Zo6V9LgKAwlNBzABFENsZUj/i2UtpbNeYi5hVSuvqVKRVzZNl
+ O7NZI/SReVYo6cy70d1hgBv3NGvC+LdttJjac84eA8FDwToa19hm/cTza62GqXzdogit
+ EjJ10UHHzTHqGE87iSFlpV8ch7pnwFQlRpqzV2uuIaooIOSmfeKk9BYwcfJNLc89Uaz1
+ MGfQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGyHoGSU/GqymCnJ2XwaJ9hpN9guF+OUD0cJo8CHSzWr7tP+otphuefFcIHnXkLdXZLX0Z1V0FpTeY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9WCk/yIguRy6RlahhcvM+tWlT7OS5TJQtQ8ttpkC3IymBfDT+q
- nu63HnE91lrJT11pOMRnu5ArWUgpQlUbqslTMT5oKIf7/sbDSjrEusSV3oc3nR9aOTOPHLThAV8
- itCPucSxogHrp1mPpBA9YIhgTV059zcGnvV2GNUqSDCJ6pYNTu3IDs9i3Upw9vg/XN+tgHUk=
-X-Gm-Gg: AZFdTZf/1uhIM+gCqmoTm27mupMSH6AxrklAzIw3noTJ1YgTb3T2ZOZgNv1Y2n1zHEt
- vpa6i6A3qBdGVwijbN6q4MRC5doy2jq3kZITeEuR43t+gz2qQCOsQMTUq+P7hwJmPAZWOh+JBoQ
- dt43nit6we0mNwaIITwJDGAY2hY4+8J9rx8CgT6/N0PPNHm8ErUhc3PnAP2mIHKfwyKfgRronUR
- ssPld05XAmTb6rgpHdjzB5cEjXn84a5sMRVks3m8z2wYUOn3CYXPf7Ewa1onlEbcd01/MV+HrzW
- uGjquyqpCsuHRyEmD5NGUXWf8Ee5Uw0PGKCQzEwKoa84xVB6+ZujZC5Benqk7PFH3TMNklwXLq5
- B98Yh5xMLesTSUG75HG5Cbafph4NI5ysS2DdzRd0FdQsY+hY5ZEjK/MNzFraQqRrUdaAGWVQ6mq
- azlxGvLa5v+zqsWELYEDy0HtN9Dby+YByxbtq3+XVVeLT+AfSthoBP/n+1SyOSTg==
-X-Received: by 2002:ac8:59c3:0:b0:55c:c7ab:4445 with SMTP id
- d75a77b69052e-55eab59ae2amr41712641cf.29.1797117475932; 
- Sat, 12 Dec 2026 15:17:55 -0800 (PST)
-X-Received: by 2002:ac8:59c3:0:b0:55c:c7ab:4445 with SMTP id
- d75a77b69052e-55eab59ae2amr41712161cf.29.1797117475498; 
- Sat, 12 Dec 2026 15:17:55 -0800 (PST)
+ AL+hErFZplbbPgnmnnVpXgcnWZQ2LZKDzxV1H2poA77gyvLGLyLmnJ5HyNyCGbJWo5Y66csJV+UYVO+VOjY=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8UM1gDYf290n5tEm1MFPHRweHE77qA/nrd4XYKAuvGmGrR0ygN
+ 8a846uXMBpk2YvDa6St9BwhEGjQ+aihRRMy6l/Tw0HAPntloY07S/cq+UQYV+oVsbMSxr0XWFx4
+ lG64Q+fbtf6m8QcXcf9YwnXpdodNaOp4GdqtWfwqcO3C8LJoMHE6owr2nS7L3JGqS4eu1Lhg=
+X-Gm-Gg: AZFdTZcVgCZTV5MO/2g/vGhqEplWU8XJ3xGEwi2wwu5eu0zruwK4F/D3zmMJu3jzAXU
+ D7apaXMNfLgdjZvhORMhyQ0JfX2y1PsttH7djtojmdZpVTqUewaDX69XiaF2CwF7DE5zNm9kU4K
+ 7RxdwEz9YcAmZ+HI+iQsgOYIiLnecxKkONnO0ltptZhv9ehOW0BpATqdb9+F6HHYpqCqezMX48b
+ fHC3oam6y+VnOSj8n2VIeNIA4y9tRKFddWTdHJwcoB9WAZvDCdY6HZTcnzFknbmAu21CJ7FIQFB
+ kbg3mI7tLySJJXbe3pffzettT9fwAEFexyE3xvNxgb0BqmODqu/XcSUqpLg9Q5ipdPBALSFn7RY
+ hAK10p5grkRBPPF9b8XrA1IHV2ke60nCn0murSnmGk7InV38Jbj2vPxYl68GyjMH3/JU1T7A3gY
+ Ot5MRSwuSU24hkm9UaLELR2osEfcfiAvKqWOuejqjtYhRGCHR87Ylli97Zh4kEaA==
+X-Received: by 2002:a05:622a:1654:b0:55e:af3a:ff55 with SMTP id
+ d75a77b69052e-55eaf3b0393mr37183631cf.48.1797117494918; 
+ Sat, 12 Dec 2026 15:18:14 -0800 (PST)
+X-Received: by 2002:a05:622a:1654:b0:55e:af3a:ff55 with SMTP id
+ d75a77b69052e-55eaf3b0393mr37183061cf.48.1797117494373; 
+ Sat, 12 Dec 2026 15:18:14 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.17.51
+ 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.18.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 15:17:53 -0800 (PST)
+ Sat, 12 Dec 2026 15:18:11 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Jesse Casco <jesse.casco@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+To: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Michael McAllister <me@michaelmcallister.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
  Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
  Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jim Martin <jimmartin@gmail.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
-Subject: Re: [PATCH 0/2] drm/msm/dp: make the eDP 1.4 LINK_RATE_SET path work
-Date: Sun, 13 Dec 2026 01:17:32 +0200
-Message-ID: <179711279320.3092400.6333952744805607528.b4-ty@b4>
+ Adam Skladowski <a39.skl@gmail.com>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] Fix SM6115 MDSS register access during runtime
+ resume
+Date: Sun, 13 Dec 2026 01:17:39 +0200
+Message-ID: <179711279330.3092400.11797639017104903812.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261120192050.73315-1-jesse.casco@gmail.com>
-References: <20261120192050.73315-1-jesse.casco@gmail.com>
+In-Reply-To: <179305118390.93309.15055947565850813746.sm6115-mdss-ahb-v2-0@michaelmcallister.org>
+References: <179305118390.93309.15055947565850813746.sm6115-mdss-ahb-v2-0@michaelmcallister.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX4ureGMdzlUeN
- 0GhsZGL85vd6FMIITSDNNTT+XEDKLiPLxZn/oQ2uj8B56KfeElVrHLtupA+kPtbehTjtkbSd9SN
- vVnDnESpwZTW3DfrYhiH8nu8bdgT/SE=
-X-Authority-Analysis: v=2.4 cv=c/8+0h9l c=1 sm=1 tr=0 ts=6b1dd624 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1dd637 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=e5mUnYsNAAAA:8
- a=uIppsyHjneb0VMsMqn8A:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=e5mUnYsNAAAA:8
+ a=JL3phV6UH6-srSLrAPYA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
  a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: CbodT_VwecRuhXIOju-gKQz9TtCUXn9c
-X-Proofpoint-GUID: CbodT_VwecRuhXIOju-gKQz9TtCUXn9c
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX4k53e8j+TLgp
- fX6Hk/QX5++S8EIftj09qLaplQIQThKV3dlAKUdTZiTRa0QhGkLZMONNPvpteOzM6jg+Lsbx8qe
- Gx/MF08BLvnmH0B1W3GRCVBnLuvJGBoyvPJ4isvOJkNWsH3/ih+hUTf/Vo2/Et0mmfrnrMVsjpU
- TcR2bw2VruJbcvcaxpPdY0IvkIYkkX5NmSvqnmfIXgI4aGRzTZi8j63FgVLLQ4KH/AtLAwFuHqE
- GzMv8AI3KWbo7DfYwcupJp5bSzSfRLEMTp5eTuaPAfPf7ZyV5E1AOnXI4ceiUjbvGLt4GEZbioY
- e9OSilo85OkMrRq/7UZ/urIgoGwyUCl2/twSYJ1KzGQsWwVaJb7QSmDQDRHjabwc4aRrHwWyH5i
- ZpCxSUSl4AHGNVPaY4j+3IE3Xdo+3EO7VUMekQMVrqnb/piDQ6mmZa/upQh/FU3yWstlgjJXa86
- y54gv4ZU0ldEIXLo+CA==
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX4KWjw0o9NCWQ
+ WygVWhBEM7+Eodvu0FklDTkDjPC7QGuXtB/1TN8QEpibfb1y1FcoO+ioU+uEwJsmL5eGckXlFFg
+ Sqs4XPVoGRvd27zOtEm1TW66tMujNn5ySMk3KZXZ0d1brm2U6eBVTX6KlSX9n5XHJyu8XBkV8yG
+ Ch6ivdwfF8rCfWNgOGcU1YihObT5D0sQML+XF89sVrdwdmtTWBMdhsHu0utieknlMGFioCNEdkJ
+ oOsUTO7Yg29+al8Y/7XD4xOryAw2kTtUFMfBFNdy04LpSE+zfOCZF1+wTIvk4CaacAz1NFxtvUo
+ 7fO8V7j+EDRkV1uIhDqvsibF5jb/RmHl+rnu06CpJ+jxhXao940q51SLBB95dqDn9wGjAI8XugO
+ meD7DCJI5dxC08cs1MjRhgYtqMMYQOYmZ57fV0ebSZp++iAO0SZRiEgZxt258/6Htl4lXuygPSi
+ HrlYlRm20SYYzOaJJbA==
+X-Proofpoint-GUID: bRxpby0kBdEBIUmqCBpmwdI1JJ_SPtnW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX8kHpSCACMDoS
+ WlRhMX0oMjocUY4GblWX9oa1dpdyAb+Ec03BFX+V7loBOc/Lc3C3lPv0YF96VQszyBhXfEhiRJ7
+ tctGJ7YFrOkwmvf5W97w/sJ/twtWXus=
+X-Proofpoint-ORIG-GUID: bRxpby0kBdEBIUmqCBpmwdI1JJ_SPtnW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120092
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -151,23 +157,22 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 20 Nov 2026 14:20:48 -0500, Jesse Casco wrote:
-> The eDP 1.4 link-rate table support picks a LINK_RATE_SET index in
-> dp_panel, but the selection never reaches link training: only rate and
-> num_lanes are copied into link_params, so LINK_RATE_SET is never
-> written and the rate-set fallback branch can't run. Patch 1 carries
-> the fields through. Patch 2 fixes the fallback once it is reachable,
-> so it stops at the lowest table entry instead of dropping to a standard
-> rate the sink was not told about.
+On Mon, 26 Oct 2026 21:46:23 +0000, Michael McAllister wrote:
+> This fixes garbled compressed scanout on my device (Moto G10, SM4250)
+> after display power cycling. MDSS needs the DISPCC AHB clock before the
+> DPU child resumes, so this adds it to the binding and shared SM6115 clock
+> list. I tested this on 7.2.9 and power-cycled the display 20 times.
+> 
+> Changes in v2:
+> - Remove blank lines between commit trailers.
+> - Add the received review tags.
 > 
 > [...]
 
 Applied to msm-next, thanks!
 
-[1/2] drm/msm/dp: carry the eDP rate-set selection into the link parameters
-      https://gitlab.freedesktop.org/lumag/msm/-/commit/b8d3101f5849
-[2/2] drm/msm/dp: stop the rate-set fallback at the lowest table entry
-      https://gitlab.freedesktop.org/lumag/msm/-/commit/57194293016a
+[1/2] dt-bindings: display: msm: sm6115-mdss: Add missing AHB clock
+      https://gitlab.freedesktop.org/lumag/msm/-/commit/10b1f0f5d121
 
 Best regards,
 -- 
