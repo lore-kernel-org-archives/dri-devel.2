@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DDB606A32C
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6090606A327
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=RJT6jllE
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mcKHse4m
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 62EC110F02D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB7D210F02E;
 	Sat, 12 Dec 2026 18:26:42 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 09D5310E5D0
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:26:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F187310E1F8
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
  s=mail; t=1797099970;
- bh=SwF3VHoRiI4Zsf33YHjX0UHR9rjLn/pkIELQ2nyar2c=;
+ bh=ciGGxrRLZ4cnk5fXvcOkcJU4bRTFXls2hcVfjnXlcVM=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=RJT6jllEk5NRueCMikOp7wqWoshutUdwEwgrhiCQzbvKEh2Iy81wJkCtzSKqqQHJG
- btiFED6XWDiir4bKLTUp2tAuWP8+r6pYKkvRjduolB8dFdsDioTFqVBjmj7+iWPyiX
- e+uCoUxZvVhF6EziYKbaSt9w8b0YFDFSg+XpEj2F3VqCJCFCrrRf+nP1OgIDdMQN5R
- kGYRH/7DrxEYQj2xdo5QPkQHibnIH08nmPVBT1bCIq9kWAYLS5L6Lf5lqFfsfnLyvB
- yz82eP4m78u8wk9RVdjcrYd0qelxjsRE57VTJF/C5wCcoqOZ8SUQ9YHeJjxql8G5R2
- nQU5+LjX+8eYA==
+ b=mcKHse4muAPdVW8a7G2twE2o1D48CdIiBO4jM4RvoOQ2bjJAoJ90pyLtKsKBcTDZt
+ 8cOH4hk9nar4zY8cewIHio7/jr/8wAgp5gYBiuf/nMeCHCjqvOrOH5aBzppVG/AR/K
+ hZrId+/IeuIw4DbbdJXmTQ6BeXMU4Xb9FGaUlnzvPvGZ2LKwO9PiK3UDPduA867Rep
+ lMUQdcipn/g3iWRi0XcqCokTcqYZEwTofcNNjdelxwPfhDYOA2eGFbaRLFNxQJHeoI
+ YHQra+7qZzMmBiB/D21XHmZU2cmwn9jz47HwBUIqGJYYTLYSWFh8R/ecAFWNtybdEx
+ iZI2P/YsPg4rg==
 Received: from jupiter.universe (unknown [100.64.1.62])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519) (No client certificate requested)
  (Authenticated sender: sre)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 3C80D17E3CA7;
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 5232D17E3CA9;
  Sat, 12 Dec 2026 19:26:10 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
- id 3D82548006A; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+ id 40E4148006D; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:08 +0100
-Subject: [PATCH v13 21/23] dt-bindings: display: rockchip: dw-dp: Fix sound
- DAI cells
+Date: Sat, 12 Dec 2026 19:26:10 +0100
+Subject: [PATCH v13 23/23] drm/bridge: synopsys: dw-dp: Retrain on hotplug
+ with pre-enabled link
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-21-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-23-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -64,23 +64,23 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Yury Smirnov <yurymonzon@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3153;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1441;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=SwF3VHoRiI4Zsf33YHjX0UHR9rjLn/pkIELQ2nyar2c=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD6TFu19U+FeiYS9Nv4cUbauXcnXZmvq
- ojEdbnsGzXZxIkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaEH8QAJZP6UdoOrBDr7y6ePlR9fwhBaftwF4Wv1gL0QntmdOk2IWvkSmvoB2T9sChXjJMLlq
- vaulf8EjD/1fkQF2c6UkYnG6M15kcK8/QyyGsT2q8MVpqU1nKORwmLqZqn49VuJ8XaB+MLEtek2
- rrHUlHtmrbB5+TcZugCOfD6m+8XfITIlNEt3IQIWSTho36zYSn19olTaVJOAklLmRn+tX5HZds8
- D78tixiy+IiGvXQK5rchmqzclu216BZ6nmrbOGKk67OU5UPWHnFjAuVILmtW2jbYL9nBnRFYrZU
- mpEQ87oxsv+O/0RY/5kLmsw7cQf5/W6vf4osraLmtrvEBgOWVp0Lr7ALpbj/CCBmd8hXGX2oQQo
- bOQ6106T8rvGI7r/jcz8z9DKJ1nBCXOcetuqDKptSRm3qXvZlUp9fU15M1adoPi7sYpiFBcAxXv
- M51+0eCrKLCmabF4aLz9U9f5m1gY2eAwCpAiytY+CfnGvdn8j793ou3lp4JWk27pMwPu+U6knPr
- 5uBETLRh4EWClJdNQLcp0NWVtCDheMf5nKq9JDHu3Xr925KR447qtO30SggtFAve8gZvKDaBwSr
- xkgv9U27TEshro4Vog379lH8tMFVuFaz66Zj/1eIueI+K82DEgOTOb06zdWpWKVTG5xFT4Xteq8
- 3aGHUECO4t4ML+ThUSlUzyw==
+ bh=4eTqPyFdr6iOsucES5CeGeW8rJl9XYNn1WA4/5tsS4Q=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcFs0gMbpewzfr0EMpR8YWMWmnuaF9UGC
+ 9UcLAl7irUR24kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHBAAoJENju1/PI
+ O/qaxOYQAImaI67t2DE8Gj8A570M7OXPuWokKJpsWxWv53AF5blvomWV2P/GjCwi4Kc4rE/hx0A
+ JXF/0fAzy9UCqcjleIIYzb+jtukF2os8t57Y8bjlt7hiWC43BzdIvyNrmGh0jceherS4SCKqCFB
+ 7WeehpKg/gsmGaJlxmCwKLgmoJnS8VUX04xjX+wFShvy30xEotygKDvcz54+/yfs1FDwF20aqWA
+ 4546bQPSp8wYbaBZ4tcy2Nmm3oxodkvocNCLLsJIKv3XsKwja1egiaMKv8pLhw66WAEK3udsyqc
+ DMm0wYAVVr8xlHcZMn6TmjeqkVuvOnMpIrWMJJo6TmyjDLOvdAxECuxlQ3yv7xqiZ5RVwEIE5zM
+ d6l1fOTt11j5Jl8UohKxc9YrodBI0kmvDjJbFGGggli18TYzLzoHTSF5zpyKA0kw3daqnwnCEr9
+ IsybZdtuKr8KausN2hyM4EeOyQUCZDywZqHUHidHcsIBUghXX8ZwDOzvgShW22bVdj0mUFNxV02
+ RZa82JW4bxcXu+MSJsBHgqIvHIgEufolTJU9wmVoCxRSwJENH6Q9YXB7V6Fcc5jx6rlB8e7qxx7
+ mR2Qps5aOfX939PJX+aHkxI94uSoxvW8V0BILvzDDPvNIryuW+Roy9GgA0aw1DdymVE6f2K5zod
+ 42yqJU02WlVwAOwXNMgImbA==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -102,86 +102,43 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3588 and RK3576 DesignWare DisplayPort controllers both have two
-possible DAI interfaces: I2S and S/PDIF. Thus an argument is needed to
-to select the right interface.
+From: Yury Smirnov <yurymonzon@gmail.com>
 
-In addition to that the RK3576 DisplayPort controller is configured
-with Multi Stream Transport (MST) enabled for up to 3 displays and
-thus has a total of 6 DAI interfaces (I2S and S/PDIF for each possible
-stream). Meanwhile the RK3588 does not support MST and thus has only 2
-DAI interfaces.
+A long HPD pulse only sends a hotplug event. When the sink is replugged
+while the output stays enabled with an unchanged mode, the compositor
+might not do any modeset and the link is never trained again, so the
+sink shows no signal.
 
-The binding update from this patch has only been tested with the simple
-single stream transport (SST) setup as the Linux driver does not yet
-support MST. Once MST support is added, the plan is to simply add more
-numbers to the argument, so that it looks like this for RK3576:
+On a long pulse with the link enabled and the sink present, retrain
+the link if its status shows it lost. The retrain uses the link
+parameters from the previous detection. If they were reset by a failed
+detection (e.g. a branch device reporting no sink), the retrain is
+skipped and left to the modeset following the hotplug event.
 
-0 = I2S on stream 0,
-1 = S/PDIF on stream 0
-2 = I2S on stream 1,
-3 = S/PDIF on stream 1
-4 = I2S on stream 2,
-5 = S/PDIF on stream 2
-
-As the arguments are not part of the binding itself the audio side
-is also ready for MST after this change.
-
-Switching '#sound-dai-cells' from 0 to 1 without keeping compatibility
-is an ABI break. The rationale for going that way is, that there is not
-a single known driver implementation for the current binding. It's also
-unclear how the current binding would be used (only support I2S or
-S/PDIF for stream 0?). The mainline rk3588 DTS include sets it to 0, but
-does not have any soundcard using the DAI. This will be fixed up
-separately. The RK3576 does not set it at all.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Yury Smirnov <yurymonzon@gmail.com>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- .../devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml     | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
-index 2b0d9e23e943..c4f8959dd65d 100644
---- a/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
-+++ b/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
-@@ -25,7 +25,7 @@ description: |
-   * Supports up to 8/10 bits per color component
-   * Supports RBG, YCbCr4:4:4, YCbCr4:2:2, YCbCr4:2:0
-   * Pixel clock up to 594MHz
--  * I2S, SPDIF audio interface
-+  * I2S, S/PDIF audio interface
- 
- properties:
-   compatible:
-@@ -46,7 +46,7 @@ properties:
-       - description: DisplayPort AUX clock
-       - description: HDCP clock
-       - description: I2S interface clock
--      - description: SPDIF interfce clock
-+      - description: S/PDIF interfce clock
- 
-   clock-names:
-     minItems: 3
-@@ -83,7 +83,8 @@ properties:
-     maxItems: 1
- 
-   "#sound-dai-cells":
--    const: 0
-+    const: 1
-+    description: 0 for I2S, 1 for S/PDIF
- 
- required:
-   - compatible
-@@ -144,7 +145,7 @@ examples:
-         resets = <&cru SRST_DP0>;
-         phys = <&usbdp_phy0 PHY_TYPE_DP>;
-         power-domains = <&power RK3588_PD_VO0>;
--        #sound-dai-cells = <0>;
-+        #sound-dai-cells = <1>;
- 
-         ports {
-           #address-cells = <1>;
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index af54f74781e3..18d65c33ef22 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -2437,6 +2437,13 @@ static void dw_dp_hpd_work(struct work_struct *work)
+ 				dev_warn(dp->dev, "Retrain link failed\n");
+ 		}
+ 	} else {
++		if (dp->link.enabled && dp->link.rate && dp->link.lanes &&
++		    dw_dp_hpd_detect(dp)) {
++			ret = dw_dp_link_retrain(dp);
++			if (ret)
++				dev_warn(dp->dev, "Retrain link failed\n");
++		}
++
+ 		drm_helper_hpd_irq_event(dp->bridge.dev);
+ 	}
+ }
 
 -- 
 2.53.0
