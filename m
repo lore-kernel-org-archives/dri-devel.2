@@ -2,91 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69073606A336
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB3C606A325
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDZujOT1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1iC4VDN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2660910EA5E;
-	Sat, 12 Dec 2026 16:32:05 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3046B10E5BD;
- Sat, 12 Dec 2026 16:31:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7018410EA90;
+	Sat, 12 Dec 2026 16:36:26 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A18FE10EABC
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 16:36:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A616A6128B;
- Sat, 12 Dec 2026 16:31:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 61045442A7;
+ Sat, 12 Dec 2026 16:36:20 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797093117;
- b=HSh9+KynAeWJMx4twoYdZzlLNZBug27Ldh26To9udLHjnsiCGXmJngvUfpaUkkZ2z2Ll
- UMQk5w/aD5S+V6yQrhAcOyJ48viwSOWIGw0CR/MqFXH0opl+NOKCXp8zYJDl6L1tJ1MrQ
- Oe5CvorOgX8FToiQvk80+XI1OP3b/3HbdfG2C5shZ75CUSn6v5FRU20BSESwexNsRnfj6
- UiGrbxZ6vwyi12O0SaOd48T5/jSfXlVU5Y+kq9T0ajwQ15v2ORESl6x3RuxGEsDt8l2UU
- cFH0RHqHLUUpdNiHLx1lBjkj53RyFxOQBtSVFFIogYIpzgLKb3BVkS+htkn1ETggsJw==
+ t=1797093380;
+ b=qzERFE+r6GYxsox3+yOkN86rMWLvaBBOhIC8zrM2f/bOQXG2u2eyNHfzkFqKBIA8bmJI
+ sGsmlri7q2KSWSbKuUrakqqLUP1d0Qjqv/Nm0WXO8JgyoeqZXdVBpvT1uySfD64riQEo9
+ 0SvBHT3Tok+DtHSiUnjZ4M4nF9g8ThywqgUjy+o+kGYNv0gbRFSCeR7XnPMUQ3G3blxZL
+ cqs+9n+Culb/QfIib/u72v42Tte/MJH4D5Oy/2+Gvm87yH4ADxs0lXXNZSJgetAaa8c29
+ hqhp061S2XxLVLhTTS26nt11weti5y6FpMbJLM5XunNzGy/gFAQirnjjwwMP7+rNI1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797093117;
+ c=relaxed/relaxed; t=1797093380;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=1/ddM/oSTPC9JmEX6urUKNSGhb11nimJbNWbhl1VXho=;
- b=J3md/KFVg5EO1p2nNzuDrUYRI+z8O+KGAjF9nlkoJN66vKoLjIlWKLBr87ylGMo/5pNI
- WGIWo/p3xDRG8vNDs1XUmmBRx5w7O44nYvDvnjJDpZ322c3sBZmaEYWB6CImTA0WPHrpk
- 3q40bbl2HSVqZV5gosHKEJTD2/xvZAa52nJhRifdZjc+SgMV2CDjulLrS3okn3Q+bBv+T
- /78GfUzDHK9kr6G3i1uZql5sa9/PYxSP5cvIjVmcDOBnHXBp1j+QgHYtbr99gG4Ig1K4O
- GrpoFt65CZq0GwmI0ZpSNQSYFpzO0aIFlIEKRoLxHlcVyWrj+PzmVqNL++43plxY+eg==
+ Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
+ b=qtSMZDj3hknSPgsUTeDISQHA7pEHxBaNVVscTk58ZfI+q6IGWa5+hNSDDPFacJHgy+2k
+ auvHppbLbeoaCj7BbwOgMMQvtLLC6xEo1hgu40T3CWVAPROecEyUqwotN6YxsQLk9io6B
+ p5q9bKOcIu2m8E/hZ+wKEoc6U5FmemsP0tgz2aC3Vuz0siEFEJLLMply9oMzqDq4GFrBl
+ FIsKV3dE1Ie8qxkBEZo8ctj3VwZ/X9YbdPhZpYz1WRo/YRMTWyQ24bdt9kN3FIqhTyr8D
+ ZFP27NYfx6HcuSXbrC8pybBB6jNJVnYJ4ewoy9M+JYYJu17GY0RyQNe51C4+5FCpcDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id BCBDD1F01564;
- Sat, 12 Dec 2026 16:31:56 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 988251F01564;
+ Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797093117;
- bh=1/ddM/oSTPC9JmEX6urUKNSGhb11nimJbNWbhl1VXho=;
+ s=k20260515; t=1797093380;
+ bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=FDZujOT1eLNPe6gsIhvcwLS7Oq3hTI3O8l2fv9Ou7mIPcw1GcD1VyD/zUuY6Fl/fp
- eLxk3nQrw6pwKFp5Fn3DwuKh8ahq5dSG8yWwYgKlLIrNfbOkCEeZ0ulc6yL4lcgh7b
- a2CPd9qCGAlDa3dc6B21sF+HcIsWO7WAF4RhZ8M7S/iaeUiGfNg1tScuFgLjwgTuL9
- +k5q/tkDhdk/CIK8m3rRmM210ghZLVIj7iaQYBUZ4DUH9hh7lVI1Xd1ujeV+O2XcQB
- aF3mp/tpTdUe7jvfWyRzEP9LNHgtVY+qwL8fTK5MZGRFL7veucKbCmkjjooCtuXyO5
- qKlG01TAsz+1A==
+ b=P1iC4VDNhGrSBz9dpBARmdKfRVjIwBvvelNb0QMwF3lKWSVZUTWuVX85Qdbgj0n7N
+ uDXVZpe2+RbiZ56jXVRNJnbRTOUcYh2FiK6Icbvr5Gi/e7SEB7ZZmfJ9TXiElhb2E9
+ rw0ptL0uZOMtjbMXRJYXeka0ZWwiHczryMUXBB/vuvaZVmiA47dBp/qcRoqlOyjkZX
+ KupKEHMYk5/wXo0EQI3ssskJWThbbgU5QN7AsJU/ypKhVVR8tmygHPXM5iPaDwom1l
+ Ka9Mq2QTzUHX2MY/RL21Um/nontXfLE8U5lX5Ds1inw0dXwHFIJlft6JVW4VCgxwvj
+ 60E44S8WDw11w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 494AB52F8A;
- Sat, 12 Dec 2026 16:31:56 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Sat, 12 Dec 2026 11:29:33 -0500
-Subject: [PATCH 2/2] drm/amd/display: do not advertise 16 bpc unorm formats
- on DCE 11.0
+ by lkml.kernel.org (Postfix) with ESMTP id 2557E52F98;
+ Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 12 Dec 2026 16:27:46 +0000
+Subject: [PATCH 6.12.y 2/2] drm/v3d: Serialize the scheduler timeout handlers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dce11-64bpp-v1-2-ffb9ccb42dd4@etsu.edu>
-References: <20261212-dce11-64bpp-v1-0-ffb9ccb42dd4@etsu.edu>
-In-Reply-To: <20261212-dce11-64bpp-v1-0-ffb9ccb42dd4@etsu.edu>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, 
- Mario Kleiner <mario.kleiner.de@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261212-v3d-612-v1-2-7c9ae84142aa@certik.com>
+References: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
+In-Reply-To: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
+To: stable@vger.kernel.org
+Cc: mcanal@igalia.com, mwen@igalia.com, itoral@igalia.com, 
+ dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797093115; l=6970;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=pWICVVrKT1iwvaiBUHq1w/wxhLNFdCuTmPO8Eo6UVY0=;
- b=MBpGxazlWqu89iedrqGIH9Jx8AjmKhehKJ+krf3ZObe6mr5Z7gdRi9eT/Q8NppVzJNfz1u8ix
- JuAqv26IWnUBwxFyaemoacaIFYJd6EmZDrzG7aTUjmqLY/AWozszGVm
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797092864; l=5388;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=hDcdFN21DLT2kWaAqlRq90Ig+PDMGJAkWPh54exZVZE=;
+ b=wR6HNfXcpPREM+JZ9lx2lkUQLFbbGC74kZWap8H0CNRmNaUx8/etyW4A9wTFN3fvVC/PvYc1s
+ FkaTCldjwR6AiUoJ48kVYtwZz4R5/95qQj4bqpl6mHcRV7Zmj+qjdfe
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,7 +90,7 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hornejd@etsu.edu
+Reply-To: dickson.wu@certik.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -106,147 +99,133 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joshua Horne <hornejd@etsu.edu>
+From: Maíra Canal <mcanal@igalia.com>
 
-The 16 bpc unorm formats (DRM_FORMAT_[XA]{RGB,BGR}16161616) are in
-rgb_formats and so are advertised on every primary plane. Carrizo
-(DCE 11.0) scans them out with wrong colors. On an eDP panel, a
-color-bar pattern in XBGR16161616 or ABGR16161616 shows the red, red and
-green values of each bar as red, green and blue, and in XRGB16161616 or
-ARGB16161616 it shows the green, blue and blue values as red, green and
-blue. The same pattern in XRGB8888 is correct.
+commit 4da94744707b27a3ae1197bdd7127da4505dc5b1 upstream.
 
-Skip the 64 bpp entries of rgb_formats on DCE 11.0, which covers Carrizo
-and Stoney (Stoney not tested). The patch "drm/amd/display: stop
-advertising fp16 on DCE 11.0" turns fp16 off in the DCE 11.0 plane cap,
-but dc_plane_cap has no field for the 16 bpc unorm formats, so check the
-DCE version instead. Other DCE and DCN versions keep them. Pass the dc
-to amdgpu_dm_plane_get_plane_formats() for the version check, and add a
-DCE 11.0 case to its KUnit test.
+V3D exposes several independent hardware queues (BIN, RENDER, TFU and
+CSD) but has only a single, global reset. A timeout on any one queue
+therefore has to stop, reset and restart the schedulers of every other
+queue as well. That makes concurrent timeout handlers unsafe.
 
-Fixes: 580204038f5b ("drm/amd/display: Enable support for 16 bpc fixed-point framebuffers.")
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
+`reset_lock` was never able to make them safe, as a driver-side lock can
+only cover the driver's &drm_sched_backend_ops.timedout_job callback.
+The scheduler handles the timed out job and its pending list around that
+callback, outside of the driver's control, so a global reset triggered
+by one queue can still interfere with another queue that is in the
+middle of handling a timeout of its own.
+
+Consequently, if a reset happens in the CSD queue while a CL-intensive
+application is running, the global reset stops and restarts the CL
+queue's scheduler while that queue is handling a timeout of its own. As
+drm_sched_stop() and drm_sched_start() subtract and add the credits of
+every job sitting on the pending list of the scheduler they are called
+on, and as the CL queue's handler concurrently takes its job off that
+same list and puts it back, the stop and the start no longer see the
+same set of jobs. The CL queue is left with more credits in flight than
+its limit:
+
+[  327.302739] ------------[ cut here ]------------
+[  327.302744] WARNING: CPU: 2 PID: 43 at drivers/gpu/drm/scheduler/sched_main.c:102 drm_sched_run_job_work+0x238/0x4d0 [gpu_sched]
+[  327.302884] CPU: 2 UID: 0 PID: 43 Comm: kworker/u16:1 Not tainted 6.18.39-v8-16k+ #3 PREEMPT
+[  327.302889] Hardware name: Raspberry Pi 5 Model B Rev 1.0 (DT)
+[  327.302893] Workqueue: v3d_bin drm_sched_run_job_work [gpu_sched]
+[  327.302984] Call trace:
+[  327.302987]  drm_sched_run_job_work+0x238/0x4d0 [gpu_sched] (P)
+[  327.302997]  process_scheduled_works+0x180/0x3d0
+[  327.303010]  worker_thread+0x268/0x3e8
+[  327.303016]  kthread+0x140/0x250
+[  327.303022]  ret_from_fork+0x10/0x20
+[  327.303031] ---[ end trace 0000000000000000 ]---
+
+From that point on, the credit count of the CL queue is broken, causing
+a complete GPU hang and UI freeze.
+
+The DRM scheduler already provides a mechanism to serialize the timeout
+handlers of different schedulers: an ordered workqueue passed as
+drm_sched_init()'s @timeout_wq parameter. By default, each scheduler
+queues its timeout work on the system workqueue, which runs the handlers
+concurrently. Give all of the queues a shared ordered workqueue instead,
+as recommended by the DRM scheduler documentation for hardware that has
+distinct queues but resets globally.
+
+Cc: stable@vger.kernel.org # 6.15
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20260728-v3d-order-global-reset-v1-1-e47be838158d@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c    | 12 ++++++++---
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h    |  3 ++-
- .../display/amdgpu_dm/tests/amdgpu_dm_plane_test.c | 24 +++++++++++++++-------
- 3 files changed, 28 insertions(+), 11 deletions(-)
+Upstream tagged this for 6.15, where 35e4079bf1a2 ("drm/v3d: Add job
+to pending list if the reset was skipped") brought in the race. 6.12.y
+has had that change since 6.12.29 as a5f162727b91, so it is affected
+too. Applies cleanly.
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-index db07b6d9110c..00900107c88b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-@@ -1057,7 +1057,8 @@ STATIC_IFN_KUNIT int amdgpu_dm_plane_get_plane_modifiers(struct amdgpu_device *a
- }
- EXPORT_IF_KUNIT(amdgpu_dm_plane_get_plane_modifiers);
+Tested on v6.12.121: allmodconfig W=1 build (COMPILE_TEST, DRM_V3D=m)
+of drivers/gpu/drm/v3d, base vs patched, no new warnings. Boots under
+QEMU/KVM; the guest has no V3D device, so the timeout path itself is
+build-only.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+
+ drivers/gpu/drm/v3d/v3d_drv.h   | 6 ++++++
+ drivers/gpu/drm/v3d/v3d_sched.c | 9 ++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
+index a15a17a4dbc6e..cf2b8f24b96cc 100644
+--- a/drivers/gpu/drm/v3d/v3d_drv.h
++++ b/drivers/gpu/drm/v3d/v3d_drv.h
+@@ -167,6 +167,12 @@ struct v3d_dev {
+ 	 */
+ 	struct mutex reset_lock;
  
--STATIC_IFN_KUNIT int amdgpu_dm_plane_get_plane_formats(const struct drm_plane *plane,
-+STATIC_IFN_KUNIT int amdgpu_dm_plane_get_plane_formats(const struct dc *dc,
-+						       const struct drm_plane *plane,
- 						       const struct dc_plane_cap *plane_cap,
- 						       uint32_t *formats, int max_formats)
- {
-@@ -1075,6 +1076,11 @@ STATIC_IFN_KUNIT int amdgpu_dm_plane_get_plane_formats(const struct drm_plane *p
- 			if (num_formats >= max_formats)
- 				break;
- 
-+			/* DCE 11.0 scans out 64 bpp formats with wrong colors */
-+			if (dc->ctx->dce_version == DCE_VERSION_11_0 &&
-+			    drm_format_info(rgb_formats[i])->cpp[0] == 8)
-+				continue;
++	/* Ordered workqueue shared by every queue's scheduler timeout work.
++	 * V3D reset is global to all queues, so the timeout handlers must not
++	 * run concurrently.
++	 */
++	struct workqueue_struct *reset_wq;
 +
- 			formats[num_formats++] = rgb_formats[i];
- 		}
+ 	/* Lock taken when creating and pushing the GPU scheduler
+ 	 * jobs, to keep the sched-fence seqnos in order.
+ 	 */
+diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
+index 2dd678fd86071..d5e48ad63f159 100644
+--- a/drivers/gpu/drm/v3d/v3d_sched.c
++++ b/drivers/gpu/drm/v3d/v3d_sched.c
+@@ -875,6 +875,7 @@ v3d_queue_sched_init(struct v3d_dev *v3d, const struct drm_sched_backend_ops *op
+ 		.num_rqs = DRM_SCHED_PRIORITY_COUNT,
+ 		.credit_limit = 1,
+ 		.timeout = msecs_to_jiffies(500),
++		.timeout_wq = v3d->reset_wq,
+ 		.dev = v3d->drm.dev,
+ 	};
  
-@@ -2216,8 +2222,8 @@ int amdgpu_dm_plane_init(struct amdgpu_display_manager *dm,
- 	uint64_t *modifiers = NULL;
- 	unsigned int primary_zpos = dm->dc->caps.max_slave_planes;
- 
--	num_formats = amdgpu_dm_plane_get_plane_formats(plane, plane_cap, formats,
--							ARRAY_SIZE(formats));
-+	num_formats = amdgpu_dm_plane_get_plane_formats(dm->dc, plane, plane_cap,
-+							formats, ARRAY_SIZE(formats));
- 
- 	res = amdgpu_dm_plane_get_plane_modifiers(dm->adev, plane->type, &modifiers);
- 	if (res)
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h
-index 4d86a3871603..bc7aa352ff1d 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h
-@@ -86,7 +86,8 @@ bool amdgpu_dm_plane_modifier_has_dcc(uint64_t modifier);
- unsigned int amdgpu_dm_plane_modifier_gfx9_swizzle_mode(uint64_t modifier);
- int amdgpu_dm_plane_get_plane_modifiers(struct amdgpu_device *adev,
- 					unsigned int plane_type, uint64_t **mods);
--int amdgpu_dm_plane_get_plane_formats(const struct drm_plane *plane,
-+int amdgpu_dm_plane_get_plane_formats(const struct dc *dc,
-+				      const struct drm_plane *plane,
- 				      const struct dc_plane_cap *plane_cap,
- 				      uint32_t *formats, int max_formats);
- int amdgpu_dm_plane_fill_gfx9_attrs_from_modifiers(struct amdgpu_device *adev,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
-index 0a8bebed0c66..8a3b1008ad13 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
-@@ -259,16 +259,19 @@ static void dm_test_modifier_gfx9_swizzle_mode(struct kunit *test)
-  * @test: KUnit test context.
-  *
-  * Verify if returned format counts match primary, overlay, and cursor planes,
-- * and if an overlay with a DCN universal plane cap reports the RGB list
-- * instead of the overlay-only list.
-+ * if an overlay with a DCN universal plane cap reports the RGB list instead of
-+ * the overlay-only list, and if DCE 11.0 reports no 64 bpp formats.
-  */
- static void dm_test_get_plane_formats(struct kunit *test)
+@@ -889,9 +890,13 @@ v3d_sched_init(struct v3d_dev *v3d)
  {
-+	struct dc *dc;
- 	struct drm_plane *plane;
- 	struct dc_plane_cap *cap;
- 	struct dc_plane_cap *universal_cap;
- 	uint32_t formats[32] = {0};
-+	int i, num_formats;
+ 	int ret;
  
-+	dc = dm_kunit_alloc_dc_with_ctx(test);
- 	plane = kunit_kzalloc(test, sizeof(*plane), GFP_KERNEL);
- 	cap = kunit_kzalloc(test, sizeof(*cap), GFP_KERNEL);
- 	universal_cap = kunit_kzalloc(test, sizeof(*universal_cap), GFP_KERNEL);
-@@ -277,23 +280,30 @@ static void dm_test_get_plane_formats(struct kunit *test)
- 	KUNIT_ASSERT_NOT_NULL(test, universal_cap);
- 
- 	plane->type = DRM_PLANE_TYPE_PRIMARY;
--	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(plane, NULL, formats, 32), 14);
-+	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(dc, plane, NULL, formats, 32), 14);
- 
- 	cap->pixel_format_support.nv12 = true;
- 	cap->pixel_format_support.p010 = true;
- 	cap->pixel_format_support.fp16 = true;
--	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(plane, cap, formats, 32), 20);
-+	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(dc, plane, cap, formats, 32), 20);
- 
- 	plane->type = DRM_PLANE_TYPE_OVERLAY;
--	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(plane, NULL, formats, 32), 9);
-+	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(dc, plane, NULL, formats, 32), 9);
- 
- 	universal_cap->type = DC_PLANE_TYPE_DCN_UNIVERSAL;
- 	KUNIT_EXPECT_EQ(test,
--			amdgpu_dm_plane_get_plane_formats(plane, universal_cap, formats, 32),
-+			amdgpu_dm_plane_get_plane_formats(dc, plane, universal_cap, formats, 32),
- 			14);
- 
- 	plane->type = DRM_PLANE_TYPE_CURSOR;
--	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(plane, NULL, formats, 32), 1);
-+	KUNIT_EXPECT_EQ(test, amdgpu_dm_plane_get_plane_formats(dc, plane, NULL, formats, 32), 1);
++	v3d->reset_wq = alloc_ordered_workqueue("v3d_reset", 0);
++	if (!v3d->reset_wq)
++		return -ENOMEM;
 +
-+	plane->type = DRM_PLANE_TYPE_PRIMARY;
-+	dc->ctx->dce_version = DCE_VERSION_11_0;
-+	num_formats = amdgpu_dm_plane_get_plane_formats(dc, plane, NULL, formats, 32);
-+	KUNIT_EXPECT_EQ(test, num_formats, 10);
-+	for (i = 0; i < num_formats; i++)
-+		KUNIT_EXPECT_NE(test, drm_format_info(formats[i])->cpp[0], 8);
- }
+ 	ret = v3d_queue_sched_init(v3d, &v3d_bin_sched_ops, V3D_BIN, "v3d_bin");
+ 	if (ret)
+-		return ret;
++		goto fail;
  
- /**
+ 	ret = v3d_queue_sched_init(v3d, &v3d_render_sched_ops, V3D_RENDER,
+ 				   "v3d_render");
+@@ -934,4 +939,6 @@ v3d_sched_fini(struct v3d_dev *v3d)
+ 		if (v3d->queue[q].sched.ready)
+ 			drm_sched_fini(&v3d->queue[q].sched);
+ 	}
++
++	destroy_workqueue(v3d->reset_wq);
+ }
 
 -- 
-2.56.1
+2.43.0
 
 
