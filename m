@@ -2,70 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C184606A339
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 12:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93312606A329
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 13:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K1uwhcHJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgshXmvm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7106010E045;
-	Sat, 12 Dec 2026 12:33:39 +0000 (UTC)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E140110E045
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 12:33:32 +0000 (UTC)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b58cdb9088so801474a91.0
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 04:33:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0617610E274;
+	Sat, 12 Dec 2026 13:19:18 +0000 (UTC)
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
+ [74.125.82.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8913C10E3A0
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 13:19:11 +0000 (UTC)
+Received: by mail-dy1-f173.google.com with SMTP id
+ 5a478bee46e88-386ab9ab619so2892928eec.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 05:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797078812; x=1797683612; darn=lists.freedesktop.org;
- h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
- b=K1uwhcHJHW3zxEXN7G1keZNtgOf+ALm6ddLyjo3Vy8VuBMmeE5FWFejaCAO9/FY0db
- YOGZyCH891wY6Tm+ggKOaeXYPOr21f21g0PBiZWVZAB5TTV8P43JGGF5b2mEJM4Mpmg3
- eBpqvgC+r69TFu9hHB1qpSXi98pCFh3KTDnhv1/5q48X818sbmaHS+t3fM427XMM1Ca/
- c5kEa/qZWf8dscxFD/pL3UUm1QplWzYotUCA9ciyu4yfGtBMuSfI27eogluss/4jklxv
- FvFFUwWxo+rDPE9kD91Es8EDF+Ql2z/Za36UE7HHD5zMxa1jSXDPYVGd0OvfJyQa29Ie
- LBXQ==
+ d=gmail.com; s=20260707; t=1797081551; x=1797686351; darn=lists.freedesktop.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=ZjPvYXXhxeDbVsf5Du5on57QGGkyiBy7gTbaWR5kXzo=;
+ b=mgshXmvmrlYoChtti1a68RX54gZUFNDvwYp6Av2UTB3UVE47ZZB06ZTMPMGUFPx2Ty
+ gGUpTZE9eVCrGuHpOcpjs1pWU5xATy4UyfRR21g82/AgXooJblyUNrIrrpl9G4FSKarm
+ 0yjd8rkjFiRexlz8/o7u0yjlT8SjfwAmbYuJ/Z7KyftmuZC9kv52Su+yxpRUS29mftE8
+ J61z+fl/eD/H/dy4Z3X+CaoK4yHrCJC3rS2sC+qhpadN1RUuYreq5y7oU1EaDNejigzE
+ QghtDdWHaYfDkiSGGCk+S2g4wPPTadXIwUTiROnBrB65gr4a/6vtK4EmGfTIORH23089
+ y77g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797078812; x=1797683612;
- h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
- b=OWDSJMOU7eKUrmjx3bF4ELATFPIQUgQ8csDs/dHZr/7pJte/eB2WCU+8Uk48PWtzRu
- 9fBnETyoWUFo2NIRcSwhzsdvQT8ECzp27zIwOjP67dAzefEefGXTMcw3Ay4G0p/05Onz
- bdIzSBW2FEvmNWYikLevVEKxC1YA2x4k+NN/pCiw+311B6s54+fZrzLnwS7u3sHrHVlv
- k2YLsvaC2JepGZYPQZ7bF8kx1dep9/PbF6ClsibP2UOPz2whuiWV0HLsg1LUOrECe/JE
- 8PV3HqOYKXv816NO3grp2sYR5llLLavzylFe8xxQzLDc+OmIs7F1PIO4QsNilmiYx2qc
- nzRg==
-X-Gm-Message-State: AB4q+uHJWJ7a3K59sFnOA9vofrDi1EF6Cb5Bw054kNNe/HD4hzdNiGHx
- JP7L+y45467inE9kkbhoo/Y9312ivhLNNWJ80ZN2+nNiN5UjgLLB0GMa
-X-Gm-Gg: AZFdTZeHuXPcOtcrkISXhwhzm+TQHPxcDL7UGiYQq5dW4VbTgPlRW7zAgyl2iFITV3E
- ETrAHI7m32V/tbVM4pWUn6wfq3aQBS+naPFgvtbEs6xCIeU733b+X0GUT9f6oY6srHq1Qll/3sn
- xS7ucAIVJcyrroB8TFWOXYwog3jtm1h2zN50kh+3qDPeztFaUrCKXF07kBvs1Y2q5zygsHoNfyQ
- V04pjXDyg7RDMkurdwTHXcUemuJypZlrzdggwoLUdMISwO8BvJtBnbb/nnG1YlUTg11tbLh9wyX
- EdDeIRG4ZFAxT73PD1YoavcnMtGWfZC8CpNh+UrYHPMZYw7EeSl5MZr+o71G98ywQHd6jpOOw+j
- GBJRB37m568DDBsVTFu7RKB6iH+g2T8fD/csl9NncAyoywRFgKqcRj5qIEKBYKZmFaTkT9sOMeM
- 8ra9wuIFp7BRj/7ZCLi9RgdHqnmvF0IGMyA76ZZ8JLWYbq3mAdpHaF8qAEPla4F32+3OV4GuH58
- hKr6XfIGDUxFgebSu+C9/8ww3ER/xH3CR48cmuvI23CL426dncwOMitcBPCn1SfE8mfkNibocY6
- y+UVxIiXbllnQkU23h5xybbRea8nGJxs8ocXtOuCuQ==
-X-Received: by 2002:a17:90b:3b85:b0:3b1:4018:bfdd with SMTP id
- 98e67ed59e1d1-3b8e0402566mr1072096a91.7.1797078812303; 
- Sat, 12 Dec 2026 04:33:32 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+ d=1e100.net; s=20260707; t=1797081551; x=1797686351;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=ZjPvYXXhxeDbVsf5Du5on57QGGkyiBy7gTbaWR5kXzo=;
+ b=dCfpi/xkd42tQVi8VBphKJWEKY4HkkxQ7GxBLTLVICi/gJDHwRoVv0bcss83eon5zE
+ /WWlLlw4xc9cEzedrur/pFywCWbrOS4txntvpe7bB4gVEQdd0SNBLIT/uUW1Sn5ZBXQ1
+ xEngNrDcB9KozcS0JisgVZsil1HIoFBZN/QVcz76ofOfOlHfw/dr3n0B0PsvH0NcXHJ1
+ 5vIKfgtlZxb7RRF/na9iC3Sh2lb/135+tgKbhkv7NOqG+u9SlP9cwMxWG/Iz83VlwP+8
+ PWDH8qzJsQtijm+HYYWr7FAL6QgYdcqcuNa8Vj1uUjzIE/Iot4AvRzdwcMkzq/U9iSPu
+ pogw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFQSmC6vRNPd4+B7MB+vqwJuuvTFHyYYQ4RzhesrXp1R+itBMfKT7yI2pifb8CdaVN6Q6Uf8CaHhbc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEyGXEgMOxfiRJC58JpKpOcpAjpeI0VtWktUAILEK4llczeSbvl
+ iaBwKgdz1eag5jl5Yu/wSJ+PF+I4PfoUakeQEkPGu5ckD2OuaWpsU5t/
+X-Gm-Gg: AZFdTZdKqK+55AHHYCYMp1VBW4KXL+CvCVz17PBZMMm2D/sRQ5j2Nmxz7qk9X//nUdh
+ Q9wL9dbqwTSa1+ka9za3xsCSSGbPp5t5xOOI8wyMNZPAxv06Y9DKjkryIqt6AM9fZbn/17h5byU
+ iKYUq8Yto1XLwmdfSsP/hPiLpSzDb/f5MPa5f59Y0vOCM+LJXPFQSt8fhBUrgJVuSH0x65hAHe6
+ VE5nN78tClWROOfOZSXXObd4MBFkGi+6SH7CCggrR/seBW0Y2pT3doe/PkqGDg4couFk9UiEcuR
+ 1rbD8bQTMsQe6KVF6D1QIQFu8rs8CYlWLxmSFY9HhzpRdpMRzYEx6l/HCGSe9B1A+KRltdFB0YN
+ YEjfClp5fW2xL2x2FNB1Z6dW9noQEkT2cZxlqHEymRjt/NNAk+eWqxrNfxhfSHzIsaD2B/ZCTri
+ n36lpGaBpdtpJFy3MUwEjkaPBQeG7Kmme73fjWtpSrQPyvTwmizb3GL0P+BjdPbGjSUgDnntX6w
+ rft1aiKcAD3fYe7R4jUc/lVTVCWUTYdxbmoMlhzsrlZVizp86W3aMuOs1Hh/UcAhte4EksTXM2u
+ l3vA8pnbYSiF+E/0Xs7ibgW+IA==
+X-Received: by 2002:a05:7300:fb8a:b0:387:4e5c:397d with SMTP id
+ 5a478bee46e88-389f6315e6bmr2167857eec.11.1797081550562; 
+ Sat, 12 Dec 2026 05:19:10 -0800 (PST)
+Received: from [127.0.1.1] ([121.125.115.175])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bedf0949sm8309032a91.2.2026.12.12.04.33.30
+ 5a478bee46e88-389f758f7aesm12177929eec.6.2026.12.12.05.19.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 04:33:31 -0800 (PST)
-Subject: [PATCH] drm/tegra: Reject non-linear modifiers on the cursor plane
-From: Alex Guo <alexguo1023@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
- Mikko Perttunen <mperttunen@nvidia.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Jonathan Hunter <jonathanh@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 12:33:27 +0000
-Message-ID: <179707880738.2590764.1361936389918171249@gmail.com>
+ Sat, 12 Dec 2026 05:19:10 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 12 Dec 2026 22:18:34 +0900
+Subject: [PATCH v2] drm/imagination: Don't retry a failed unmap in
+ pvr_vm_unmap_all()
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKlJHWsC/23OSw6CMBCA4auYrh2lFUpw5T2MizK0UNNXWiAmh
+ LtLJcaNu/mTmS+zkCSjlolcDwuJctZJe7cFOx4IDsL1EnS3NWEF45RRCmGOMDkrAghjwHgfoOB
+ 4qVTdYI2KbIchSqVfH/T+2DtN7VPimKW8oaK3MA5Rih9e0OofPlOgUJXIa96VlPHm1luhzQm9z
+ VIrkoQ2CodDlrpoweqE5+8A+yfr+gbEAtZ16gAAAA==
+X-Change-ID: 20261211-pvr-unmap-all-loop-06c35f79c7cf
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, 
+ Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>, 
+ Gyeyoung Baek <gye976@gmail.com>
+X-Mailer: b4 0.15.1
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,62 +98,112 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-tegra_plane_format_mod_supported() is shared by all Tegra planes. For a
-single-plane format it returns true for any non-linear NVIDIA modifier
-(subject to the sector layout check). The cursor plane, however, is
-registered with only linear modifiers and has no code to handle tiling:
-tegra_cursor_atomic_check() does not look at the layout and
-__tegra_cursor_atomic_update() has no surface-kind programming.
+pvr_vm_unmap_all() repeatedly looks up the first VA and unmaps it. If
+the unmap fails before drm_gpuva_unmap() removes the VA from the tree,
+the same VA is found again. If the failure persists (e.g. memory
+allocation failure under memory pressure), the loop never terminates
+and the task hangs.
 
-drm_plane_has_format() uses only this callback, so a framebuffer with a
-block-linear modifier can be attached to the cursor plane. The cursor
-unit then fetches it as linear and the cursor image is garbled.
+Advance to the next VA whether or not the unmap succeeded. On failure,
+warn and drop the VA in software so that the VA and its GEM reference
+are not leaked.
 
-Return false for any non-linear modifier on a cursor plane.
+The device mapping (PTEs and page tables) is left in place in that
+case. Cleaning it up needs an unmap path that cannot fail, which is out
+of scope here and left for a follow-up.
 
-Fixes: e90124cb46bd ("drm/tegra: plane: Support format modifiers")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+Fixes: a5c4c3ba95a5 ("drm/imagination: Hold drm_gem_gpuva lock for unmap")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-167146@kernel.org/
+Cc: stable@vger.kernel.org
+Reviewed-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
 ---
+Changes in v2:
+- Drop the VA in software when the unmap fails, as suggested by Alessio,
+  so that it and its GEM reference are not leaked. The device mapping is
+  left in place; fixing that is left for a follow-up.
+- Kept Alexandru's R-b as the change is limited to the error path.
+- Link to v1: https://lore.kernel.org/r/20261015-pvr-unmap-all-loop-v1-1-54c676d41269@gmail.com
+---
+ drivers/gpu/drm/imagination/pvr_vm.c | 41 ++++++++++++++++++++++++++++++------
+ 1 file changed, 34 insertions(+), 7 deletions(-)
 
-    Evidence that the bug can trigger:
-      DRM_IOCTL_MODE_ATOMIC / SETPLANE / cursor ioctl -> drm_atomic_plane_check() ->
-      drm_plane_has_format() (drm_plane.c:926) -> tegra_plane_format_mod_supported()
-      (drivers/gpu/drm/tegra/plane.c:103) returns true for tiled modifiers on the
-      cursor plane (cursor advertises only linear_modifiers, dc.c:1205-1208/1250) ->
-      __tegra_cursor_atomic_update() (dc.c:1005-1052) programs it without tiling.
-    
-    Similar fixes: window planes handle tiling via tegra_fb_get_tiling() in
-    tegra_plane_atomic_check() (dc.c:759-767, hub.c:447-461); only the cursor path
-    has no layout handling. Commit 28c2490458ca (rockchip vop2) shows the same
-    pattern of enforcing per-plane limits in format_mod_supported.
-
- drivers/gpu/drm/tegra/plane.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/gpu/drm/tegra/plane.c b/drivers/gpu/drm/tegra/plane.c
-index 2148b0c59815..454d6a4d484b 100644
---- a/drivers/gpu/drm/tegra/plane.c
-+++ b/drivers/gpu/drm/tegra/plane.c
-@@ -109,6 +109,10 @@ static bool tegra_plane_format_mod_supported(struct drm_plane *plane,
- 	if (modifier == DRM_FORMAT_MOD_LINEAR)
- 		return true;
- 
-+	/* the cursor plane can only fetch linear buffers */
-+	if (plane->type == DRM_PLANE_TYPE_CURSOR)
-+		return false;
+diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
+index cbdd15ed74f..b90926bfcb6 100644
+--- a/drivers/gpu/drm/imagination/pvr_vm.c
++++ b/drivers/gpu/drm/imagination/pvr_vm.c
+@@ -887,22 +887,49 @@ pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 device_addr, u64 size)
+ void
+ pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx)
+ {
++	u64 addr = vm_ctx->gpuvm_mgr.mm_start;
++	u64 end = vm_ctx->gpuvm_mgr.mm_start + vm_ctx->gpuvm_mgr.mm_range;
++	u64 va_addr, va_range;
 +
- 	/* check for the sector layout bit */
- 	if (fourcc_mod_is_vendor(modifier, NVIDIA)) {
- 		if (modifier & DRM_FORMAT_MOD_NVIDIA_SECTOR_LAYOUT) {
--- 
-2.43.0
+ 	mutex_lock(&vm_ctx->lock);
+ 
+-	for (;;) {
++	for (; addr < end; addr = va_addr + va_range) {
+ 		struct pvr_gem_object *pvr_obj;
+ 		struct drm_gpuva *va;
+ 
+-		va = drm_gpuva_find_first(&vm_ctx->gpuvm_mgr,
+-					  vm_ctx->gpuvm_mgr.mm_start,
+-					  vm_ctx->gpuvm_mgr.mm_range);
++		va = drm_gpuva_find_first(&vm_ctx->gpuvm_mgr, addr, end - addr);
+ 		if (!va)
+ 			break;
+ 
+ 		pvr_obj = gem_to_pvr_gem(va->gem.obj);
+-
+-		WARN_ON(pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj,
+-						va->va.addr, va->va.range));
++		va_addr = va->va.addr;
++		va_range = va->va.range;
++
++		if (WARN_ON(pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj, va_addr,
++						    va_range))) {
++			struct drm_gem_object *obj = va->gem.obj;
++
++			/*
++			 * Unmap failed, so only do the SW cleanup for now.
++			 * TODO: PTE/page table cleanup needs an unmap path
++			 * that cannot fail (e.g. allocation failure or an
++			 * interrupted lock wait).
++			 */
++			drm_gpuva_remove(va);
++
++			/*
++			 * drm_gpuva_unlink() may drop the last reference to obj
++			 * through the vm_bo. Since obj->resv lives inside obj,
++			 * keep obj alive until obj->resv is unlocked.
++			 */
++			drm_gem_object_get(obj);
++			dma_resv_lock(obj->resv, NULL);
++			drm_gpuva_unlink(va);
++			dma_resv_unlock(obj->resv);
++			drm_gem_object_put(obj);
++
++			kfree(to_pvr_vm_gpuva(va));
++		}
+ 	}
+ 
+ 	mutex_unlock(&vm_ctx->lock);
+
+---
+base-commit: 255ee011cba95e035e7184d4d1c212913f490788
+change-id: 20261211-pvr-unmap-all-loop-06c35f79c7cf
+
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
 
