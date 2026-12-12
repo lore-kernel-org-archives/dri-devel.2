@@ -2,52 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42290606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098EB606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 05:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=etvqa5X4
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=A4HVbd1v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D05A10E2EA;
-	Sat, 12 Dec 2026 05:20:52 +0000 (UTC)
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 61AFC10E29C;
- Sat, 12 Dec 2026 05:20:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD51910E42A;
+	Sat, 12 Dec 2026 05:20:57 +0000 (UTC)
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com
+ [203.205.221.191])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 41EAD10E2EA;
+ Sat, 12 Dec 2026 05:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797052843; bh=VvD2K0WZUhBN6koh0LAbvxtOSlHIkaq2HStlCYMCZb8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=etvqa5X4TIYy+2uVWMjQ//tz9nliiFdL4I6iO9it1GXvGuMRnNiptFj0n+s7Znw70
- 8B8cVjeb3hCUIbaAoi+nB5FJzR/7+ROZHIdGUizTGU3WR7YU/R9lN2vMlHoM103kIP
- VRcQWDVdxYerIuvuI2uTM4I2RKjPA6ZR0GJE0wAY=
+ t=1797052841; bh=j58fK88QcKVu5Or5AFR/AIqM2vjbywuzv6qW5Er3RVo=;
+ h=From:To:Cc:Subject:Date;
+ b=A4HVbd1v3fscIBvZJx+L9MjL7LeOFOTdiS82JaodTjqD1+nlgqWACswi+f0dBd5/h
+ dDeGkq0C0IkYYLquQGxciUyw9FQoXUrJGmcZ4b7OQzTLrVTT7h8v5Fq+1UqrlMi/0d
+ 6UmeJj3U3rXfqZdFukT+mzdcpDdj5UQxYqqPK3vk=
 Received: from ThinkPad-T14.mshome.net ([36.106.249.122])
  by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
  id 5279E085; Sat, 12 Dec 2026 13:20:39 +0800
-X-QQ-mid: xmsmtpt1797052840tha09np35
-Message-ID: <tencent_10E2BC032D2F921CD3B34C4022309F09EE09@qq.com>
-X-QQ-XMAILINFO: MyzM/wvJS/65CfhLmsMxJ0W4LdRjY4ey5J2ELS6mBGUg4MusYizn3s1W4zDBxn
- losIQxh9L8K7LtYEDr7Qf3h6NR2GH8pdVmE8t6L17fAZTUWeKNpNho6+QvfS6eNgjy9H4pXXF9wp
- rL9aHNX4dTWuIwnBk5vjUkpcCSvr6+YVm8vWhtfy4VC6HUQAQVO+NoJkOlDD1iaKnfDzxuuZBgjj
- l09yd7iOYX8LztHPxTZkZ3jYMGuDqjBi198vgBhRpirubrs2y6yL9Sfrc/24x5qyzZWYTkxpHBVo
- tNQCUQn/J3mKkvELPvgK7/68YI8wgcbf8Pu1F6OSwURKTPtb2x32yVdBx1Rz2GxeqJABpnliqSef
- eUP8+bxxhpLC16mgoCl2K5zi3aqFLktI96wym26AIXZ6cveGsr9kmMFeskEDh5TFR3BREsuYV94n
- mnK62y0xATSbGFVAYKU75oKizCOhU5Yz8DRUqbEXyeBA70cWJRj0f7Udb/tD8seh7YFeDI3bVI6+
- r0X0W0jQxnCA/yoGK78pVpSkovCB/8iciHBk0B+NDbAuF9KQxc+v2TSwOavDe9P/f59mO8tYzaXa
- WMSvtN/jEwCB3FNlghcJk7rJ7z/My3/vXikKcHGcM1f/pBXPn+Uq2WxdIze/5/EYOWvwCxChLFeb
- fx/JQJ6h56ePD69jtSHQc9K8d8rlP/CgulYfwXtjihnlZj1Obr0nYyPbndBEvcMR/AEstt3FA8ff
- HzFbI/06wVousuYcg3o8GKlvTVJtQf582nD0eUDl1HGO3cVrIHA1N5LELFY8yu1y4eqzabeN/IML
- cuq6LdFijr0PQD/O0iO9EB1wGnN9MuDuWhy8ce/pufEFJRgbdtMyLT1W8iUlaTjTSw8sBdvLcjU8
- 5q/J/QRSkwJlyJxTSJjdrRxD61Yx71/95PeLkNxaJc7ehv8sB8MLWSxYB9+BruiCpT4X9k5akLYe
- OZ78P9Trn+AqRTj9sSv73dTt9ZdKNfi0tCbeDFFp1D79D1wzGQPJaa5RXCFFH/
+X-QQ-mid: xmsmtpt1797052839teq8rq6xl
+Message-ID: <tencent_9DB7E7ACBB33EF26CBDAA4FAF40293F48807@qq.com>
+X-QQ-XMAILINFO: MVrhzCz4YLrfg8UDjgNty5LsrmSzqkcZ/1ncWI0iYNGUys435/aVHixfca35RL
+ Aa0hGHp0bRKvAiR5CazyQlX7DDA/oLbroBzwUiCkrOylAjVTsFA47nFtRWnf1/+KQa8YBwJJJfx9
+ iw6V+lgFxG53U5r1z/zCzpHtNwSIvDvNGmyrv+ruQv+D5rPMFwAsAi9FgXuHZGx0DcmZHlgnGt5k
+ LNXpvX1GGCk9j1cXD3l1key+yIasvVmUtyKWTIWKqDqfPYVKOiFAeoEPuqdD/+anI8ui1jFkGwfV
+ S/WujqrCA5oNons1ezf/k2JLzIWxUpCdwDbIemW7QOm5tN0sXmriIBVCXL2NhJGgrikK7xp6ivR1
+ sd79pKkQWUkmbMU7A1IA+ao+dEFZo5ZIzgEukmkIXd0vJJ9dzQYm+/EbaNPi7+Uk2JS6t6j75v7s
+ AXjCyZd0f9P+GVuIgmF8DkdgMesz+UFruTsGE79hrTUOZzcU2AHrryLyLZjYtD9hwpUqiMHu54NJ
+ kzOhOcCO1IY7ygxSiM+2s7v/rmi+mVUSSOjGJyVZT7X/IRhZ8sK54CbwIQ+r7H6kPi9gePvB8fz+
+ UlXkxKECJeQ0Kzv7yeeChVQJ5KqnTfqw17jqABOXKK3nti0SoDTLWkeSGd88oCJQ2ToDqV1Q4hGR
+ u0WJsyXG8cinfi9lEHb7bip7QGDtKfwork/qNVyd7FRX12sH47b1UdknRPJJjQQpA3iftiRIEQta
+ ecQQlBlMJc8my9tlMhgmUHM7ktpg4FNWoK6m1RTLUL8SVkvk4Xb6Vx0snSDUkUVn62gFjyXw59fw
+ xZL5JR4L2RbAgZTEf7gYflX7vxppohlIxwSJpun7x709+AXKNxOr6fzwt0GLv7vVEN98cCXrw9SX
+ GsS9q4o3LL78hs6pHy3DxAtwJmpNWMtedv77eQ3wjZ69Lq0J4O3UhEXOZR8R7s/oTF8SIVdqh72Q
+ Xmueardx6ursW/nRcodZWzfWBoNTmObF6wW91kSqaLRjso+vjVj7znnY6a+HdirLAGoYcFAYKrLc
+ IUARwiA+gnT9iLRiZU
 X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Yitian Shao <fighters390@qq.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v6 1/5] drm/i915/dp: Drop LSPCON check from
- intel_dp_has_gamut_metadata_dip()
-Date: Sat, 12 Dec 2026 13:20:35 +0800
-X-OQ-MSGID: <20261212052039.217059-2-fighters390@qq.com>
+Subject: [PATCH v6 0/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP
+Date: Sat, 12 Dec 2026 13:20:34 +0800
+X-OQ-MSGID: <20261212052039.217059-1-fighters390@qq.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212052039.217059-1-fighters390@qq.com>
-References: <20261212052039.217059-1-fighters390@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -63,55 +62,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dp_has_gamut_metadata_dip() returns false for LSPCON encoders, which
-is not what the function is asking. The gamut metadata DIP exists regardless
-of whether LSPCON is in use; LSPCON just writes it through
-lspcon_write_infoframe().
+This series makes HDR work on pre-ICL eDP panels that decode the metadata
+through the Intel AUX HDR interface instead of a gamut metadata DIP.
 
-The check only existed to keep intel_dp_add_properties() from attaching
-HDR_OUTPUT_METADATA before intel_lspcon_detect_hdr_capability() has probed
-the hardware. Move that check to intel_dp_add_properties() where the
-attach decision is made.
+Patch 1 removes the LSPCON check from intel_dp_has_gamut_metadata_dip(),
+which made the helper answer the wrong question.
 
-Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Yitian Shao <fighters390@qq.com>
----
- drivers/gpu/drm/i915/display/intel_dp.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Patch 2 attaches HDR_OUTPUT_METADATA on eDP when the panel's TCON advertises
+PQ decoding, and skips the infoframe when no DIP is available.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index bc7d86d..c58523a 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -7205,9 +7205,6 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
- 	struct intel_display *display = to_intel_display(encoder);
- 	enum port port = encoder->port;
- 
--	if (intel_bios_encoder_is_lspcon(encoder->devdata))
--		return false;
--
- 	if (DISPLAY_VER(display) >= 11)
- 		return true;
- 
-@@ -7248,7 +7245,9 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
- 		intel_attach_dp_colorspace_property(&connector->base);
- 	}
- 
--	if (intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
-+	/* LSPCON attaches the property itself in intel_dp_connector_register() */
-+	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
-+	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
- 		drm_connector_attach_hdr_output_metadata_property(&connector->base);
- 
- 	if (HAS_VRR(display))
+Patch 3 refuses HDR support on an LSPCON whose port cannot transmit the
+gamut metadata DIP.
+
+Patch 4 writes the content luminance unconditionally.
+
+Patch 5 makes a metadata change force a full modeset on connectors that use
+the AUX HDR interface, instead of relying on mode_changed, which
+intel_crtc_check_fastset() clears again for a metadata-only change. This is
+the fastset issue Ville described: the AUX HDR interface also sets up the PQ
+decode and the segmented backlight, so the TCON has to be reprogrammed even
+when nothing else in the mode changes.
+
+v6:
+ - Rebased onto current drm-intel-next. Fi.CI could not apply v5: patch 2
+   still expected the old include block in intel_dp.c, and patch 3 the
+   drm_dp_dpcd_read() based intel_lspcon_detect_hdr_capability(). Only the
+   context changed, the patches themselves are identical to v5.
+
+v5:
+ - Add patch 5, following Ville's suggestion to flag connectors_changed
+   instead of mode_changed for connectors using the AUX HDR interface.
+ - Patch 4 carries the Tested-by from Daniel Green.
+
+v4:
+ - Reword the patch 1 commit message: the gamut metadata DIP exists
+   regardless of LSPCON; lspcon_write_infoframe() uses the same DIP.
+ - Patch 4 drops the luminance check instead of inverting it, since
+   INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX already selects which value the
+   TCON uses.
+ - Added the Reviewed-by tags.
+
+v3:
+ - Drop the LSPCON check from intel_dp_has_gamut_metadata_dip() and move it
+   to intel_dp_add_properties().
+ - Fold the checks into intel_dp_hdr_metadata_supported().
+ - Add the LSPCON DIP check as a separate patch.
+
+v2:
+ - Do not skip the infoframe on LSPCON.
+ - Only attach the property when the Intel AUX HDR backlight interface is in
+   use, to avoid reading the untagged union.
+
+Testing: CometLake-U (Gen9.5) laptop with a 3840x2160 10bpc eDP panel that
+advertises BT2020 + ST2084. With patches 1-4 applied the connector exposes
+HDR_OUTPUT_METADATA, GNOME 50 offers the HDR switch, the DP Colorspace
+property switches to BT2020_RGB with eotf PQ, and a 4K HDR10 HEVC file plays
+with VA-API while the output stays in BT2020/PQ. The TCON HDR backlight
+interface was already in use before the change. Patch 5 is compile-tested
+only; I have not re-run the runtime test for v5.
+
+Yitian Shao (5):
+  drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
+  drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
+  drm/i915/display: Check gamut metadata DIP support in LSPCON HDR
+    detection
+  drm/i915/dp: Always write the HDR content luminance
+  drm/i915/display: Force a full modeset on HDR metadata change
+
+ drivers/gpu/drm/i915/display/intel_atomic.c   | 18 +++++++++--
+ drivers/gpu/drm/i915/display/intel_dp.c       | 32 ++++++++++++++++---
+ .../drm/i915/display/intel_dp_aux_backlight.c |  8 +++--
+ .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
+ drivers/gpu/drm/i915/display/intel_lspcon.c   |  5 +++
+ 5 files changed, 57 insertions(+), 9 deletions(-)
+
 -- 
 2.53.0
 
