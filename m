@@ -2,54 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD468606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD5C606A329
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nlobdxxb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF28E10EB07;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6088A10E483;
 	Sat, 12 Dec 2026 09:32:09 +0000 (UTC)
-Received: from smtp3.hiworks.co.kr (smtp3.hiworks.co.kr [121.254.168.205])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 027E910E075
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 04:27:26 +0000 (UTC)
-Received: from hi-smtp-node1 (unknown [172.18.0.2])
- by smtp3.hiworks.co.kr (Postfix) with ESMTPS id 4jmYLz0TvtzYmf8c
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 13:27:23 +0900 (KST)
-Received: from hi-smtp-node1 (unknown [192.168.71.54])
- by hi-smtp-node1 (Postfix) with ESMTP id 4jmYLz0MrszQLYVv
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 13:27:23 +0900 (KST)
-Received: from hi-total-node5
- (amphora-3294b420-308a-4b9e-8a1d-bf25580dae1f.openstack.gabia.io)
- by hi-smtp-node1 with ESMTP id dkmw6idkolieawua;
- Sat, 12 Dec 2026 13:27:23 +0900 (KST)
-X-Authinfo: HIWORKS SMTP authenticated
- <nirvanah@nirvanahyj.com|114.203.237.180|nirvanah@nirvanahyj.com|261212132722_7945135581>
-X-Hiworks-Remote-IP: 114.203.237.180
-X-Hiworks-User: (SASL_USER) nirvanah@nirvanahyj.com
-X-MailFrom-INFO: <country_code:KR|rbl_level:0>
-Received: from [127.0.1.1] (unknown [114.203.237.180])
- (Authenticated sender: nirvanah@nirvanahyj.com)
- by hi-total-node5 (Postfix) with ESMTPSA id 4jmYLx4TlvzSq5kC;
- Sat, 12 Dec 2026 13:27:21 +0900 (KST)
-From: Young-Jun Hong <nirvanah@nirvanahyj.com>
-To: Steven Price <steven.price@arm.com>
-Cc: Boris Brezillon <boris.brezillon@collabora.com>,
- Rob Herring <robh@kernel.org>,
- =?utf-8?q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alexey Sheplyakov <asheplyakov@basealt.ru>,
- Vadim V. Vlasov <vadim.vlasov@elpitech.ru>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/4] drm/panfrost: let jobs opt in to all core groups
-In-Reply-To: <20261106054210.2893230-5-nirvanah@nirvanahyj.com>
-References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com>
- <20261106054210.2893230-5-nirvanah@nirvanahyj.com>
-Date: Sat, 12 Dec 2026 13:27:21 +0900
-Message-ID: <179704964131.4108664.16562513180674067083@nirvanahyj.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE1C810E353
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 07:48:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=r5
+ x8rSrGPjqEYEw3Mnhjw3DUCu7gnQ9Luw4RrKbOEF0=; b=nlobdxxb7be79RX9uM
+ LzZG0KRGVWLefsUO0DFGqlvOkL8CU9iXtoARp11wPjQvgxOk4gAoiyBfZEylDJfI
+ VHG25BaRLmMdwIjDNt7Hjeq3ir9+KjR0IPgT8W0d6bgw+c2hypxLy5gFUnZ0QagB
+ wN1XIhA78efN29/QEgf1jgdxQ=
+Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
+ _____wDnj9Gw+xxr0i0KPQ--.12254S2; 
+ Sat, 12 Dec 2026 15:46:01 +0800 (CST)
+From: ZiYue Luo <yyymoon3@163.com>
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Ziyue Luo <yyymoon3@163.com>
+Subject: [PATCH 0/2] accel/amdxdna: Fix locking issues in amdxdna_cbuf
+Date: Sat, 12 Dec 2026 15:45:46 +0800
+Message-ID: <20261212074548.176094-1-yyymoon3@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wDnj9Gw+xxr0i0KPQ--.12254S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKr15AF1UJr1xur4ktr1DJrb_yoWDZwc_u3
+ 4rW34xG34Utr4fWF43ZrnYg3sIkFW2gr1kWa4q9Fy7Z34fAF4Yqas3uFWkXw10vF4xJFW7
+ XFyDtr4fJasrCjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+ 9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRtlksUUUUUU==
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9hkPMWsc+7ksywAA3D
 X-Mailman-Approved-At: Sat, 12 Dec 2026 09:31:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,39 +53,38 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Steve,
+From: Ziyue Luo <yyymoon3@163.com>
 
-After reviewing the test results and the remaining userspace
-requirements, I've decided to withdraw patch 4/4.
-On the Mali-T628 MP6, enabling both core groups improved throughput from
-25.68 to 37.56 GFLOPS (1.46x) with userspace filtering.
-However, enabling both groups without the additional filtering rules
-produced incorrect results in three tests:
+This series fixes two locking issues in the carveout buffer allocator in
+drivers/accel/amdxdna/amdxdna_cbuf.c:
 
-* Read-modify-write (D8): lost updates in 10/10 runs
-* TLS spill test: incorrect results in 2/5 runs
-* CLBlast FP64 replay (P16): mismatches in 56/56 executions
+1. Use dma_buf_vmap_unlocked() and dma_buf_vunmap_unlocked() in
+   amdxdna_cbuf_clear() so dbuf->resv is properly locked before calling
+   dma_buf_vmap()/dma_buf_vunmap().
+2. Hold carveout->lock around drm_mm_remove_node() in the remove_node
+   error path of amdxdna_get_cbuf().
 
-One GPU fault was also observed.
-With userspace filtering enabled, performance remained essentially
-unchanged while all observed correctness failures and GPU faults were
-reduced to zero.
-These results suggest that the kernel opt-in alone is not sufficient.
-Safe use of both non-coherent core groups also requires userspace rules
-to keep certain workloads on core group 0.
-I don't think it makes sense to merge the kernel opt-in before the
-corresponding userspace support is ready.
-I'll withdraw 4/4 for now and revisit dual-core-group support if the
-necessary userspace changes can be developed and reviewed.
+Note: These issues were identified during an AI-assisted static code
+audit. The full call chains and preconditions were manually traced and
+verified against drm-misc-fixes and torvalds/linux. Both patches were
+compile-tested on x86_64 with W=1 and checked with Sparse (C=2); no
+hardware runtime testing was performed.
 
-Thanks for your feedback.
+Ziyue Luo (2):
+  accel/amdxdna: Use unlocked dma-buf vmap in amdxdna_cbuf_clear()
+  accel/amdxdna: Hold carveout->lock in amdxdna_get_cbuf() error path
 
-Best Regards,
-YJ
+ drivers/accel/amdxdna/amdxdna_cbuf.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+-- 
+2.53.0
+
