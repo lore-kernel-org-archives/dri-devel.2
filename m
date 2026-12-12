@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81578606A32F
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD3F606A32C
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X/EwyyQK
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SsDtLqZd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 038DE10E605;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6058310F013;
 	Sat, 12 Dec 2026 18:26:42 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A422D10E3C3
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:26:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F2DB810E28E
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797099969;
- bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
+ s=mail; t=1797099970;
+ bh=qRaSNtlMAKRB5iByqjyCm1rQISmc5ICrbn+Rjx9G/Zo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=X/EwyyQK1+Ma6QgtRM4Gzlt+VxCk1Xh7KWMyIQEmuMYUtLF28v2+TKoXdQDjPILFu
- d8nJt97AdCh1A6eAYyjgvWscV3nEjZy69ZjmpGBTW+zNd2CcPrC3XOhs2RWGsLwR9t
- garANwLQIo3+dmb9gLK5PaQYuQKxiV1zjvdzcwm02qfafGAutGF8jNylnvNpy57ZIQ
- fZqw8hwCMpZEnR91DH0eGfL6UCjax7C0SE9TpK3RKidE9Aexq45sHgaMPHQoV8XPF5
- G/429XiBr42nNYnYhnE3Jlr6so0wz3KBvfvDUdFvGSgNA5bHLYOBX3allTzkT26if5
- RLhZEXzfOpTlg==
+ b=SsDtLqZdYMrzVHNs6krWLrs3acqBRmEt5Xp9zk13sPqluR7vE9SmQr1cerTErsx+6
+ aJRZvdlf+l28E1K9bHzA7Yk6//40uORz4eqEFVKYiuCugGHgmg/RBPUNdhtAtvDj4N
+ /m7ojn2VCYklOxjbm+41xUqGxgYZ8pVSrcH4ZJQXlS1ghrAUzp9m3sm404vbr6uQJV
+ NMPI3hMvM50IgRFUZgV5DP+3WPgfBGhdFg4GfVyQfQfmqfv5d9UPdD3D092nrueUSN
+ sTtcPcKlNbRtZeaK5rB40w34JMs197T0SbaYAIgkKFFgA/yN+FOwS98Ojr7eRGOPl+
+ Vlv/MPFrA9WZw==
 Received: from jupiter.universe (unknown [100.64.1.62])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519) (No client certificate requested)
  (Authenticated sender: sre)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id C082717E3C8B;
- Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 1923917E3CA4;
+ Sat, 12 Dec 2026 19:26:10 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
- id 248EA480041; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+ id 337DF480064; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:53 +0100
-Subject: [PATCH v13 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
- timeout race condition
+Date: Sat, 12 Dec 2026 19:26:02 +0100
+Subject: [PATCH v13 15/23] drm/rockchip: dw_dp: Add runtime PM support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-6-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-15-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -64,24 +63,24 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>, 
+ Igor Paunovic <royalnet026@gmail.com>, 
  Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2362;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2205;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD5sRm1Y07utF/Trp5INAU4TtXeCkUdq
- FXtfhJmal2DX4kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qa1acP/icSzRkBKO9aRUul6/PJJF6ncU6JNCieDdkuE/C6wMDl8f/Ebg76roc28GgVvAIquoU
- IVIeVt9c6ZgGqGG0CNvJzs1x6BZAz2RIQoB/WRLGXY1d1OQPMCeZTjFU0hlpFMsgzNsWgSnTNKR
- ZMbgdZc71YqvJhpAnbjTEIVi3pstW8+8DdYky35iu0pjw2vPIgeowSZezgNjHZl5QmWD2/hPPuF
- hKRvYqVrZSFZAdNrkanoddOXcVpUPLY/XZ0kqDJOl5wTvEo1Rk/wXG78z77RgFahJxpmGR+10i2
- oGxLaPhj+qKY5pCPMQyARJIYLc5pOZ3CoUBfMe3RK1lJ6cD4DQY/H/ONQXLFoDoIjKXLX4MthQN
- PKXjyZZdFGK3T/7BUiB33yNvPh+Uqf5EDst4UjZY1ob3uktR//r9IDLSJRWBnRwGiJXQZ2zOnab
- JPt9p0dNfxIQBubCLz8tKxS68TKVj3fqCdIKTac/CT3SXdtrNJwVlET8N4/YloRMzUUJhT1kgcO
- 9wtiNVUtXOxhBNiavyryWBt612COzS3TRnFg7usDyQOAM6anRe+NM1hiVWqqVlzJTvvzhV1SXbM
- jOdoPgyb7kZKaCwV3D2H6uOAIcxH4mzv9xm5MStgNuYATvuDA8UEStSOvjmm5Tjgq8iP8Tt2p/I
- KJtZ+LSlODmUciDEP2MkpvA==
+ bh=qRaSNtlMAKRB5iByqjyCm1rQISmc5ICrbn+Rjx9G/Zo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBLvteoY+dphd4t+c8L+fNl7KthDMH0k
+ p3sVhRVLJ3k+IkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qaJWkP/2lw+RtceRq+HF/JaS/FTZQjUGcEP8bocj1j4FE4C9WQXMeLojniNiQlMLunWe5m6dF
+ cvhpMPSY32cjrDV+L0yb2R0mz6zQ044nkH5LdhZJndKdpjB9zxikm4ujzXXzBk0hB3vOtt3zMkK
+ GBwzetRUFdJzSlWz6LCseA0bHVOL26P6kh6Udxek7E/TjMPobL+IWu882xIYwAjCzwAAQpvS41x
+ 4SYSOR8FhuI3kdEXBTxAVhL9YOnovJ5eUuwAkBzWsiMl4vMUjCWwwz+zQUQUOZc4e8Q3HxBQXLD
+ juLLJw7Du3YJ1+vWS85lJsZLIhQ54DZqJ+fD5D1jNbrHSfEXKBy7r9yFRJ+SlTfjFbKJ1fM1Xn1
+ uaP6NUqEHXwpDfNDxKoGsK3KIFDY4alqxF7o+06ApqAl1AK30vOZKgEUNOb4zN+kruJ3D4qvxUs
+ WC14gqEBTORcZQhh4Rp1U2Z2XloAzUdoKfkP5bOcZGu8s1M0uJ3k7P/TEeh1k+KIMIONy3R2H7k
+ bmzlNM4P2jCGv6T2B3V6gyyZvY+eNuyUSqx7lKWuzwWewucl7vRf1U3H5BQHSd7tURI8nHbjCJh
+ yQPISQgo6yXrowUQs8j1VbcYYgdkJ+6aYk0BlNOv2FZBpTzBLhJB1hTSGQg7J0r7o29mJs0wnL7
+ 3CPJeC3YSu83bLeJ55qQqvQ==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -103,59 +102,68 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DP AUX transfer method uses a completion triggered by an interrupt,
-which can timeout. If the function runs into the timeout and the
-interrupt fires afterwards, the following DP aux transfer completion
-would trigger immediately without waiting for the interrupt. This in
-turn means the next one would also be broken and so on.
+Add support for runtime PM to the Rockchip RK3576/3588 Synopsys
+DesignWare DisplayPort driver.
 
-Fix this potential issue by re-initializing the completion directly
-before sending the AUX command.
-
-As this is racy (the interrupt might arrive between the completion
-re-init and the new command being programmed), also reset the AUX
-controller on timeouts and synchronize pending interrupts to guarantee
-that there are no pending AUX transfers when the dw_dp_aux_transfer()
-returns. The AUX reset is held for 10us, which is the same value used
-for the controller reset in dw_dp_reset() since the driver was
-introduced.
-
-Due to lack of a sink, which generates AUX timeouts, this change is
-effectively untested.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 10777ac5d000..5a1138d7fc52 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1465,6 +1465,8 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
- 	if (WARN_ON(msg->size > 16))
- 		return -E2BIG;
+diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+index a1e95108b598..070d2a92e6c5 100644
+--- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+@@ -12,6 +12,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/of_device.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
+ #include <linux/regmap.h>
+ #include <linux/videodev2.h>
  
-+	reinit_completion(&dp->complete);
+@@ -240,6 +241,7 @@ static int dw_dp_rockchip_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dp->vo_grf))
+ 		return PTR_ERR(dp->vo_grf);
+ 
++	plat_data->autosuspend_delay = 500;
+ 	plat_data->max_link_rate = plat_data_const->max_link_rate;
+ 	plat_data->pixel_mode = plat_data_const->pixel_mode;
+ 	plat_data->hpd_sw_sel = dw_dp_rockchip_hpd_sw_sel;
+@@ -262,6 +264,24 @@ static void dw_dp_rockchip_remove(struct platform_device *pdev)
+ 	component_del(&pdev->dev, &dw_dp_rockchip_component_ops);
+ }
+ 
++static int dw_dp_rockchip_runtime_suspend(struct device *dev)
++{
++	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
 +
- 	switch (msg->request & ~DP_AUX_I2C_MOT) {
- 	case DP_AUX_NATIVE_WRITE:
- 	case DP_AUX_I2C_WRITE:
-@@ -1491,6 +1493,10 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
- 	status = wait_for_completion_timeout(&dp->complete, timeout);
- 	if (!status) {
- 		dev_err(dp->dev, "timeout waiting for AUX reply\n");
-+		regmap_set_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
-+		fsleep(10);
-+		regmap_clear_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
-+		synchronize_irq(dp->irq);
- 		return -ETIMEDOUT;
- 	}
- 
++	return dw_dp_runtime_suspend(dp->base);
++}
++
++static int dw_dp_rockchip_runtime_resume(struct device *dev)
++{
++	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
++
++	return dw_dp_runtime_resume(dp->base);
++}
++
++static const struct dev_pm_ops dw_dp_pm_ops = {
++	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime_resume, NULL)
++};
++
+ static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data = {
+ 	.num_ctrls = 2,
+ 	.ctrl_ids = {0xfde50000, 0xfde60000},
+@@ -296,5 +316,6 @@ struct platform_driver dw_dp_driver = {
+ 	.driver = {
+ 		.name = "dw-dp",
+ 		.of_match_table = dw_dp_of_match,
++		.pm = pm_ptr(&dw_dp_pm_ops),
+ 	},
+ };
 
 -- 
 2.53.0
