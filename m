@@ -2,43 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD790606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B580606A31D
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqdmdhkh
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=WVbNYw0l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0576110E17E;
-	Sat, 12 Dec 2026 10:09:13 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8658C10E17E
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 10:09:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 11D474021B;
- Sat, 12 Dec 2026 10:09:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A44E1F00936;
- Sat, 12 Dec 2026 10:09:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797070146;
- bh=tyRKcIkcpbBy1uKpbMs/FrFxtTEqmPKOh5n/O4hHzWM=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=cqdmdhkhFG1FRaDSoKZgGQxr+iyYxbx2PmBbOVZhuz8waFvPMkEvywMkEZfFyUgHH
- VmUUs9X+PRkrgGfPaPgHIFxHlKdYtIPnrIoe0yWo61wX4o5FM5RDQPz2IzVR311h0J
- rJVADr3X4RnrFw5vy0zXg47/8YZac93ptkhYxB/HT9GwcYhHT0JVxvjmLFSbaYbj0f
- 92BmJ6sDyo2cSTe/+zExfV1FNtUlndwAEdIOsJPLiAFEE+lH5AMf6FU5zUJrKfYrsR
- qq/QDb33FkTsfEok7qkYV0S4POQohRsbbT49KZdQOFIKWq7nfNrErQ1UvxemdiDvO3
- yYqSAy7PpHwVw==
-Message-ID: <sashiko-outbox-265360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/mgag200: Stop connector polling before device teardown
-To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261212095220.205207-1-23159100078@stu.xidian.edu.cn>
-References: <20261212095220.205207-1-23159100078@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 940F010E4AD;
+	Sat, 12 Dec 2026 10:10:12 +0000 (UTC)
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 255D810E197
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 10:03:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+ s=protonmail2; t=1797069552; x=1797328752;
+ bh=OlFZiEKrWnG5dOxL4yWNcnkD7J/11ZQq9WGKMRM8P0Q=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=WVbNYw0lYMhr27WmNlwPmjIAnhOYTcc9LDomdMD1w58tq86BllMBETHzhq9LdCEUT
+ 1K5AovlTBLOTTTgBpVxP21u96Lcr+IzjCLfrCjjaM7SAHpdmWg30x2KBVDL5rcxuTf
+ p10cYLzg0U5rxH/8KGP87W+Wndn8vsP0vdBP3ZE2041aUKB2a5nhDHex3ahJJdJbFq
+ ifYvPoQHZ0R7yIJafCm8y+8V4Z2yQKk7fnG5Jq8oYqtilp2HIvTIbhyWFbKypPDiBh
+ jakmsb5ibizsuWQsH0E5t/QiiO+iIgE1PQVIY/kUqxEOz5Te1l1BTa4jr3OLPrPlmV
+ 3CMLC7Ma/KhKQ==
+Date: Sat, 12 Dec 2026 09:59:05 +0000
+To: dri-devel@lists.freedesktop.org
+From: K Frank <og_kbot@proton.me>
+Cc: Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>
+Subject: [PATCH] Documentation: accel/amdxdna: document tracepoints
+Message-ID: <20261212095841.719085-1-og_kbot@proton.me>
+Feedback-ID: 163388990:user:proton
+X-Pm-Message-ID: c9c3026ce481d8e80d8b40521e46164e1be18721
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:09:04 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Mailman-Approved-At: Sat, 12 Dec 2026 10:10:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,81 +46,220 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/mgag200: drm_kms_helper_poll_fini() called before
-  drm_dev_unregister()
---
+I wrote a tracing tool for the amdxdna driver (ftrace/tracefs
+capture of the amdxdna event set, rendered into Perfetto UI) and
+found that the six tracepoints it exports are documented nowhere:
+include/trace/events/amdxdna.h carries no comments and
+Documentation/accel/amdxdna/ does not mention tracing. Using them
+required reading the semantics out of the driver and the DRM GPU
+scheduler: the hardware-context naming scheme, the job lifecycle
+phase order, and =E2=80=94 least obvious =E2=80=94 the fact that the
+fence=3D(context, seqno) pair in xdna_job events is the DRM
+scheduler's finished-fence identity and the intended key for
+pairing a job's events.
 
-commit 9c40ed3de8326f38f9082855f6fe90471c8fad73
-Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
+This patch documents all three in Documentation/accel/amdxdna/:
 
-drm/mgag200: Stop connector polling before device teardown
+- the hardware-context naming scheme (hwctx.<pid>.<fw_ctx_id>),
+  which provides process attribution in shared-NPU use;
+- the job lifecycle phases in emission order, with the emitting
+  source location for each;
+- the pairing contract: xdna_job events carry the DRM scheduler's
+  finished-fence identity (fence_context, fence_seqno). Entities
+  allocate a globally unique context pair via
+  dma_fence_context_alloc(2) =E2=80=94 scheduled is even, finished is
+  odd; both share the job's seqno. Grouping xdna_job events on
+  the pair reconstructs the device-side lifecycle; the
+  amdxdna_debug_point phases carry no fence identity and are
+  joined via the hwctx name and job sequence number. The 32-bit
+  per-entity seqno becomes a practical concern only around ~2^31
+  jobs on a single entity, with the context disambiguating.
+- the mailbox tracepoints (IRQ, rx worker, ring-buffer head/tail).
 
-This commit adds drm_kms_helper_poll_fini() calls to mgag200_pci_probe() on
-registration failure and to mgag200_pci_remove() before drm_dev_unregister(=
-).
+Every statement is derived from the source at the base commit;
+nothing is based on observed behavior that the source does not
+show. Tooling I built against these tracepoints was used to
+validate the documented pairing behavior on real hardware, but no
+claim in the document rests on it.
 
-> diff --git a/drivers/gpu/drm/mgag200/mgag200_drv.c b/drivers/gpu/drm/mgag=
-200/mgag200_drv.c
-> index dfae5812284dd..769d15b6ca27d 100644
-> --- a/drivers/gpu/drm/mgag200/mgag200_drv.c
-> +++ b/drivers/gpu/drm/mgag200/mgag200_drv.c
+No functional changes: no TP_printk format changes, no new
+tracepoints, no driver code changes. Documentation only.
 
-[ ... ]
+Based on v7.4-rc6.
 
-> @@ -291,6 +294,7 @@ static void mgag200_pci_remove(struct pci_dev *pdev)
->  {
->  	struct drm_device *dev =3D pci_get_drvdata(pdev);
-> =20
-> +	drm_kms_helper_poll_fini(dev);
->  	drm_dev_unregister(dev);
->  	drm_atomic_helper_shutdown(dev);
->  }
+Signed-off-by: K Frank <og_kbot@proton.me>
+---
+ Documentation/accel/amdxdna/index.rst       |   1 +
+ Documentation/accel/amdxdna/tracepoints.rst | 133 ++++++++++++++++++++
+ 2 files changed, 134 insertions(+)
+ create mode 100644 Documentation/accel/amdxdna/tracepoints.rst
 
-[Severity: Medium]
-Can calling drm_kms_helper_poll_fini() before drm_dev_unregister() allow a
-concurrent connector probe to re-arm output_poll_work?
-
-Until drm_dev_unregister() runs, connector sysfs attributes remain active a=
-nd
-status_store() can invoke drm_helper_probe_single_connector_modes().  Neith=
-er
-drm_kms_helper_poll_fini() nor drm_kms_helper_poll_disable() takes
-dev->mode_config.mutex, and poll_running is cleared before poll_enabled:
-
-CPU0                             CPU1
-mgag200_pci_remove()
-  drm_kms_helper_poll_fini()
-    drm_kms_helper_poll_disable()
-      cancel_delayed_work_sync(...)
-      poll_running =3D false
-                                 status_store()
-                                   drm_helper_probe_single_connector_modes()
-                                     if (poll_enabled)
-                                       drm_kms_helper_poll_enable()
-                                         schedule_delayed_work(...)
-    poll_enabled =3D false
-  drm_dev_unregister()
-  ...
-  drm_dev_release() -> kfree(dev)
-                                 output_poll_execute()  <-- use-after-free
-
-Once re-armed, output_poll_work is never cancelled again before devres frees
-the drm_device, leading to a use-after-free in output_poll_execute().
-Calling drm_kms_helper_poll_fini() after drm_dev_unregister() and before
-drm_atomic_helper_shutdown() follows the DRM teardown order and closes this
-window.
-
+diff --git a/Documentation/accel/amdxdna/index.rst b/Documentation/accel/am=
+dxdna/index.rst
+index 38c16939f..b1922b71e 100644
+--- a/Documentation/accel/amdxdna/index.rst
++++ b/Documentation/accel/amdxdna/index.rst
+@@ -9,3 +9,4 @@ The accel/amdxdna driver supports the AMD NPU (Neural Proce=
+ssing Unit).
+ .. toctree::
+=20
+    amdnpu
++   tracepoints
+diff --git a/Documentation/accel/amdxdna/tracepoints.rst b/Documentation/ac=
+cel/amdxdna/tracepoints.rst
+new file mode 100644
+index 000000000..5c0b82ee2
+--- /dev/null
++++ b/Documentation/accel/amdxdna/tracepoints.rst
+@@ -0,0 +1,133 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
++ amdxdna Tracepoints
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
++
++The amdxdna driver exports tracepoints via the common ftrace
++infrastructure. They are the driver's instrumentation for the NPU
++command path: hardware-context (hwctx) job lifecycle and firmware
++mailbox traffic. The events appear under
++``/sys/kernel/tracing/events/amdxdna/`` and can be consumed with the
++standard ftrace tooling (tracing_on, perf, trace-cmd).
++
++Three families of events exist:
++
++- ``amdxdna_debug_point`` - a generic string-valued marker
++  (name, number, message).
++- ``xdna_job`` - a structured per-job event carrying the DRM
++  scheduler fence identity of the job.
++- ``mbox_irq_handle``, ``mbox_rx_worker``, ``mbox_set_head``,
++  ``mbox_set_tail`` - firmware mailbox activity.
++
++Hardware context naming
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++The driver names each hardware context ``hwctx.<pid>.<fw_ctx_id>``,
++where ``<pid>`` is the client process's PID and ``<fw_ctx_id>`` is
++the firmware-assigned context id
++(``amdxdna_ctx.c``, hwctx->name allocation). Job events therefore
++carry process attribution in the event name itself, which allows
++per-process analysis when several clients share the NPU.
++
++Job lifecycle
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++A single job passes through the following phases, emitted in order:
++
++- ``job received`` - ioctl entry (``amdxdna_debug_point``;
++  ``amdxdna_ctx.c``). The event *name* is the submitting task's
++  ``comm``.
++- ``job pushed`` - sequence number assigned, job submitted to the
++  DRM scheduler (``amdxdna_debug_point``; ``amdxdna_ctx.c``).
++- ``sent to device`` - scheduler run callback, command submitted to
++  firmware (``xdna_job``; ``aie2_ctx.c``).
++- ``job run`` - start of the driver's ``run_job`` callback
++  (``xdna_job``; ``aie2_ctx.c``).
++- ``signaling fence`` - job completion, immediately before the
++  scheduler finished fence is signaled (``xdna_job``; ``aie2_ctx.c``).
++- ``job returned to user`` - ioctl completion path
++  (``amdxdna_debug_point``; ``amdxdna_ctx.c``).
++- ``job release`` - job object release (``amdxdna_debug_point``;
++  ``amdxdna_ctx.c``).
++- ``job free`` - final free of the job (``xdna_job``; ``aie2_ctx.c``).
++
++In ``xdna_job`` events, ``op`` is the driver command opcode for the
++job (``job->drv_cmd->opcode``, or ``DEFAULT_IO`` when the job carries
++no command; ``aie2_ctx.c``); specific values are
++driver-private and not documented here.
++
++Job pairing contract
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++``xdna_job`` events carry ``fence=3D(context:%llu, seqno:%llu)``. This
++pair is the identity of the job and is the intended key for
++reconstructing a job's lifecycle from a trace.
++
++The pair comes from the DRM GPU scheduler. When the scheduler entity
++for a hardware context is initialized, it allocates a globally unique
++pair of fence contexts via ``dma_fence_context_alloc(2)``
++(``drivers/gpu/drm/scheduler/sched_entity.c``); the allocator
++advances a global atomic counter, so contexts are never reused and
++the ``scheduled`` fence of a job always carries the even context
++while the ``finished`` fence carries the odd one. When a job is
++armed, one sequence number is assigned per entity
++(``drivers/gpu/drm/scheduler/sched_fence.c``) and written to both
++fences; the ``scheduled`` fence uses the entity's even context and
++the ``finished`` fence - the one amdxdna traces - uses the odd
++context with the same seqno.
++
++Consequently:
++
++- ``(fence_context, fence_seqno)`` uniquely identifies a job for the
++  lifetime of its scheduler entity; contexts are globally unique and
++  never reused, subject to the seqno caveat below.
++- Grouping ``xdna_job`` events on the pair and ordering by timestamp
++  reconstructs the device-side lifecycle (``sent to device`` through
++  ``job free``). The ``amdxdna_debug_point`` phases carry no fence
++  identity; they are joined to the job via the hardware-context
++  name and job sequence number. The ``signaling fence`` event marks
++  completion: it is emitted immediately before the scheduler's
++  finished fence is signaled, and its trace timestamp is the job's
++  completion time.
++- The seqno is a 32-bit counter scoped to one scheduler entity.
++  With roughly two billion jobs on a single entity, seqno reuse
++  becomes a practical concern; the fence context disambiguates.
++  This is theoretical - it requires an extraordinary job volume on
++  one hardware context.
++
++Mailbox tracepoints
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++Firmware commands travel a mailbox channel managed by the driver:
++
++- ``mbox_irq_handle`` - mailbox IRQ received.
++- ``mbox_rx_worker`` - receive worker processing messages.
++- ``mbox_set_head`` / ``mbox_set_tail`` - ring-buffer head/tail
++  updates on a channel.
++
++The ``mbox_set_head``/``mbox_set_tail`` events carry the channel
++name/id, message id, and firmware opcode. These events are useful
++for correlating command submission with firmware activity, e.g.
++when a job stays in the ``sent to device`` phase unusually long.
++
++Example
++=3D=3D=3D=3D=3D=3D=3D
++
++The following is a synthetic, abbreviated example - a job of a
++client with PID 1234 (first hwctx of that client); the
++``job returned to user`` and ``job release`` debug_point events are
++omitted::
++
++        amdxdna_debug_point:    lemond:6 job received
++        amdxdna_debug_point:    hwctx.1234.0:42 job pushed
++        xdna_job: fence=3D(context:101, seqno:1), hwctx.1234.0 seq#:42 sen=
+t to device, op=3D0
++        xdna_job: fence=3D(context:101, seqno:1), hwctx.1234.0 seq#:42 job=
+ run, op=3D0
++        xdna_job: fence=3D(context:101, seqno:1), hwctx.1234.0 seq#:42 sig=
+naling fence, op=3D0
++        xdna_job: fence=3D(context:101, seqno:1), hwctx.1234.0 seq#:42 job=
+ free, op=3D0
++
++Note the ``job received`` marker is attributed to the submitting
++task's ``comm`` (here ``lemond``), while all later events carry the
++hardware-context name. The traced context is the finished fence's
++(odd); the corresponding scheduled fence of the same job lives on
++even context 100 and is not traced.
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212095220.2052=
-07-1-23159100078@stu.xidian.edu.cn?part=3D1
+2.56.1
+
+
