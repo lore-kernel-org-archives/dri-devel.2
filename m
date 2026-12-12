@@ -2,40 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2115606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A9F606A31D
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=deGnO30l
+	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=G6DvunWi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DED1D10EE14;
-	Sat, 12 Dec 2026 16:37:07 +0000 (UTC)
-Received: from outbound.mr.icloud.com (mr-2002g-snip4-3.eps.apple.com
- [57.103.68.246])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F97410EEC3
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE03010EE38;
+	Sat, 12 Dec 2026 16:37:16 +0000 (UTC)
+Received: from outbound.mr.icloud.com (mr-2002l-snip4-5.eps.apple.com
+ [57.103.68.218])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F04C10EA00
  for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 11:10:40 +0000 (UTC)
 Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
  by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id
- 0E5F21800220; Sat, 12 Dec 2026 10:34:35 +0000 (UTC)
-X-ICL-RepId: 01a269d1-a24e-7bad-bb28-afcd72268d6c
+ 219B31800151; Sat, 12 Dec 2026 10:34:33 +0000 (UTC)
+X-ICL-RepId: 01a269d1-9ac2-7597-a73e-a6c0a3842f38
 Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org;
- s=sig1; t=1797071677; x=1828607677;
- bh=sseBtLzEejtPijj8Yky9dxMyjcSgDsLAZSCd/atBWbk=;
- h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme;
- b=deGnO30l+0uNzj9n9px2GVggwVFeyGyIxbqFsIYbSglNWofjm6IZN/KB4y4NmZa1+Ye77xYTrv3YzLRN5z9ufFlRsJW/DSDKqmUk8xdxK+a/2tiacciChMF/gsov9CNw8oSgzK7Oay+jSK0pdi0ScwbIUQdoqkvdCTLqs0ZbFuexVQ+oW6QXloi58a3lrf63IfkSHejHXUi0aXzBgX2Bag13GdPFOCNVsHeJ1m1IFflHQPQZMhN9GQDoOFkicqPQC7/VxMze/LC6Dcx9SumJC99gdVguJm7by5jdLbNsoLWoLcwSy7yKrWhf4l/GdSgwrSZhYav6J+3zcf4JIL+e1Q==
+ s=sig1; t=1797071675; x=1828607675;
+ bh=AmJ5XMzFstpVNtsbz6ScR4d4vVohDZS/WHSQnU2HyhQ=;
+ h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:x-icloud-hme;
+ b=G6DvunWih1viqH0Q3LDtpBRE6OigtPZ7yqq620znlrTBP4wGNJ72W//dyb579F5S8jj+sQvIc2eI6g1gXt+QvaXpZS5y617Otj2TuEGnhbWC5Hh6UeaeF6xiZWNQIBtVNL2+D7fVbQDz/Lq+aRcWoVxvY+i8N7zNA/D8xjnVix/G/+sLnl1a7B3fNXSooRx4DS4hNzRB7yGgH8riRW0R4wZkO1CMwCWcs9t6/dj70w3gKVze6z6sOLWVQ5QgtKb156zpZFFmFV//aJV//7v+yKqraRZYlw0y6sF+girP5kP/Bo7hiPVP7ssSdMT+oigp8zhpxFjBQ8z29mRPKssq3Q==
 mail-alias-created-date: 1786334582283
 Received: from [100.86.161.70] (unknown [17.156.200.36])
  by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id
- F3B62180009A; Sat, 12 Dec 2026 10:34:33 +0000 (UTC)
+ 17CC91800205; Sat, 12 Dec 2026 10:34:31 +0000 (UTC)
 From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 21:34:28 +1100
-Subject: [PATCH 1/4] drm/radeon: use I/O accessors for the VCE firmware upload
+Subject: [PATCH 0/4] drm/radeon and amdgpu: fix CPU accesses to VRAM on arm64
+Date: Sat, 12 Dec 2026 21:34:27 +1100
+Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-1-141d39615d7d@aurorasilicon.org>
-References: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
-In-Reply-To: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WNQQrCMBBFr1KydrAJtohXERfTZNpENCkzbamU3
+ t1Ewb3L9/m8tykhDiTqUm2KaQkSUsygD5WyHuNAEFxmZWrTaqMNjDhZ7ziN4PgJjI5ShFnyDxK
+ gtSSSWKBPDJMnWCzB8GhOLzgTamx1WzfYqKwfmfqwftLX25dl7u5kp9Irjw6ztmOM1pfpVz7+W
+ S4ete9v10JaduwAAAA=
+X-Change-ID: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
@@ -44,37 +47,44 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
  Ryan Murray <ryan@aurorasilicon.org>
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX9xjjhIiz1v33
- HUQQlNVnH/g7Wo3hNch7qevzyPNA3EdcyoTutqE6x6SBtPMXxFq912M4gUmhz8y6Hct+K+f8y7J
- 7EJXLHxMCgeACTphIuPpMpfth16VG/rfU9cqfGNOYk9JnTbXy+dNY2BvB8gMLCzTPEUI0hG8ui+
- ylsVkh50Dl8C2XAdKbYH/lj6GTOwsjeWMdUAWkvYjKhhvMpbITK0YCgw2miJUTwhIeicFeFeAKE
- 5YWj5W0x6kGSKa1s6SBbNltFjTkpVu4RlJpr3kLh/w620/nHSMdXCdvlEVJKZNdz4RtyQaSu0aN
- w9BadMWpBgsQZlcbLCNhEMoUwGY3Qi5qrerMOQ1hNqsGjDwu6VQnApYVEFvPU4=
-X-Authority-Info-Out: v=2.4 cv=c+0+0h9l c=1 sm=1 tr=0 ts=6b1d233c
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX0rzPL8vWt3cY
+ N8xsllCISwb0OJGAU/CFysjVI9akihuwAmoEy0rfO+z21Iv1I0xrZ5Y9fz5oyseeTpVMDE5fpMH
+ J6pjBmcNzJ1EbVr8+F1KZPKen4Z/9WYCmAZG8VdwpLrYq8DGHoyizlMjZLfDRl+9V+WC/mBy8V5
+ rzKRfnaDytDtuk7QXwxoBNeVKBHNXv0kC3veOdkQtUPwnuTTmDjq41LL2x5FgLtM2KbnxNpSTeT
+ zxXlMMCJYDu70wTcnX/5Art4iGLbFDtdKr/0yduhTth46uj+ZOIPVRTUJBAbHALHt3o0HeZc712
+ WNF8QeSzSKuCzblxjsYwLAgn/3yan4Xm14jKAVjA86pvYndxuB4QbSeAI7kwwk=
+X-Proofpoint-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
+X-Authority-Info-Out: v=2.4 cv=NddzRGD4 c=1 sm=1 tr=0 ts=6b1d233a
  cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
  a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=AAKO-It69yxVJjVG_j8g:22
- a=CKCxWeCRAAAA:8 a=5t1yb-0OdP1-Edu-w30A:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22 a=sDovXfaXSf7fhjjRrxC9:22
+ a=CKCxWeCRAAAA:8 a=Odd-irbtAFhHJkxYSJwA:9 a=QEXdDO2ut3YA:10
  a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-GUID: xyn7WRZu-dZfbsTNFKYziRm3vKxe_AZS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX+stkZaa6CImv
- wUQ8Pmeq301aX7GMxZU66hibnJfT+a52Z/ICMWjFQiUlZEBhnyAn1QaVmJlvuCE5LY1E3BOsdEC
- DWhxJDDzuh7n2kNhN7bTBNDYfXN3ER4=
-X-Proofpoint-ORIG-GUID: xyn7WRZu-dZfbsTNFKYziRm3vKxe_AZS
-X-JNJ: AAAAAAABPlGt5HyPpZHjp3lyYcbY18BaeaU5CNGDvhcCy1iRmXi17A2clvJiMTxmKsGsq+
- 0IxxD/3w3/FCFyPIneIEC2Nai4802vvhlmnbmPQANAR+1cShJ/HP6ZrLT7Xil7UaYHmcpv
- sIb4F8FUFa617di+hTs/c37VvR2UUgRU/o4/e/XfDeh9ZUNaM4ZB/Ofm2zRLxGUvKQ1pF+
- 6t7LAmV66iJ+FQv0Y1VdMuEQzTvJy5WJG8eJDryG5VzAR5V/ovwXIhi0otBh/XoKBIkBeH
- SmOvs/wLQwyIkEcCts8fuhGyDEvpeOPH2Gd2Nh/7qVmZdEu6TRSmZ4qk+PzGTGwYBWGcwD
- fA8Vnll5/200TwM5peeGzJmsSxD40F8E/n2ElTLK5VsNk6VkrX0kvy3Lwl+k8Dd6qcOwln
- ZM5O+uShAwsX8YQd4krCnbg+M+55biSJONrjJgCMTH30JCbgOfzDQXnl1XQxTXuLnn8IK4
- wP+1bJcJH7yGQ6e6vAfJZ9jInqGTDadqKj/V0Q23PKCeZJfbHyi+9Wtj+S8+Qfc1F7TgbT
- N+bpaRa8fBI/AuaPo59qGcAzS7aoc58oo5iICsJN8pwfdkzevCrKX9jSFIqSY/YwWuNK4E
- SmduFLex5NnN1LsAZ6EoxPMeLgWdoEUAlcL7nn8QDhJ9L+bnGoPxiuse+W/T7xzSxRdguJ
- zi4WTYMP/TGxFWfL6WHHSu1kp1bI2gMIxrrqIrXCEoCzUcl6VpB/SOcsfYkcBt2TlCV7vb
- jS43RA0ZX1rAicaIA6Jlfq5FHuUr+06fcDFQMf8oSuHvVXwiI2LfgtjQFMrqFq8fcSYfqB
- S/oGc7xsbtS0Rfu5mZsEPtLJLqynI1I5LWuWsPTqAmsqSvSLhAsFPDHnCwHmmPHQ3h4j6E
- HVxewULjgGNdtU4g6kjNs=
+X-Proofpoint-ORIG-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX1NXY25VHHPcs
+ 4ZW5ATesyGNfjjfPlqV/LY0xsa8c08AhygE13VmJ08G1CwXrXvmHWDoAIiljQhqIV24fpBkmYEf
+ c1o5qdWgbzNnEHZ6rIiQHqi4Hksk+Ws=
+X-JNJ: AAAAAAABFVwV4IQAOvIyRk4ZfGX2o0NC/dZYdvGPextRbXwcO87wWlS0DukGG+VBN6VvDs
+ II4Xivxj3KSshaPQsKFhfkSvZXOwMmL/qTSj5jPhc4p9DHqk9o2fMyTD+13dLm/gtKmKQi
+ f91CLLyE6T5R6nZ9vdOF0qOwnXX19l95VP3mqPNTnZl/YU/0cqGWJhZaRUrxDfxw0gMnwx
+ DSp3ToULa2q6pOOWYNaJPjxPWWrN/bxA8fx1JV76sMZ+05MdZYJ3Yd4zj1Qm88qCRqAo5I
+ xCSD7Cgu0cJGVh1ffrH5ev/AtCmeZXC2HQbqXvZAsqbLlWLuijAzRSD2djam+gcw2YtP4O
+ 5lu64GOJ2mj60CnREoLtc2Jzl19FOYYfz2p/4CipWpy4yFa76/stwrOVprnG2P68Kpg5Jh
+ m2L8iZYouG7IgiiSYrnOhSwPqzHc9UmZnu3Yr63hdcDDzPYLrQbvdH9YhrGvUpeDXIPXzr
+ LzsqzsrJYe6xyUzgtQUVVSvsI9I4wnccAFXhx6XfiOEFcokY8YYG1Txp0TJV4H9OYSQemB
+ nijcFyWXGDZVpD12vkCSNXOXd/OV1nITkRohdwM62scEtpKQz3yOXQ26aLZQCIihJ+xRXj
+ DLdD7j9lvU769xvLhxhegWDKZ48H0S24Wg2XkoQc0tRducwGgkAls9cW5Jj83r38jqq3dQ
+ 5TUhCsJRG6crTiZrd75Fc1cLiX+vRC1V2KBMo5/DqotjhhUg80E3iWb/Vm92I4dNkbLiJN
+ gY5dnCqRs7Zu+4meUn3Oeo834lNT3w5ocvTIYF03p7qumVcEgviTNwdTrKB2Zl9uy0ZyvP
+ UsOpn/Fw8G7calyvzbwhzLg+fj9xLF2Y3PIKZ8/pTQtt6QVcz86cNyeyqVb5map7BfoONP
+ 7moSsIpa72kyLPALYcdZhWoBxZ938ZLx1gn/6uMCXjEtXPRO62rm4o4LKVmfGEyy2HjtLT
+ eidT4xYFwTlN2oT/SA7SoqobdoQHrsBAdGJ2RhQSzE8qkVioIqkEdQNACmmPdcug+3HXqr
+ UiywIDaT2fIQ/hRh2fYoyyTJfH1R9cJ96pZ+ETVOdCuqDvH7Zx2GvE9k0IY5zV6Dl1KMer
+ tn3Y4jrbXs2F2irQnHN/QAYpSuSsQg1ZeR2GpMJfQr3aVzDAdqJ/x/KcJ9IhzxpO8MwQRy
+ gWZjiDYUg5sj4gdb4rYz/C12ADfMeTHMbkj2USVkmT5RgAvnReVYhPFmBkrzYtWiXgpBGz
+ yjSGypoOjiIK3F6E4DRNXllY09FSq2LEgNd0i5xwAhbx44dEcAND9IHkUBxgrxNOJ3XnCY
+ 2SHqr9Q480YwlFIrTtFSgc0SB+XHk4Jw8b431N+whF04Rf4PgseY0Uz+PHS/9mIrjid9c3
+ 7dMbe5Mk43hmRnMeckzsexvQScuGxLexpzF6XD2R6/IacTs=
 X-Mailman-Approved-At: Sat, 12 Dec 2026 16:37:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -87,155 +97,113 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VCE VCPU buffer is pinned in VRAM and mapped through the PCI BAR.
-Clearing it with memset() can issue DC ZVA on arm64. On a K114s
-MacBook Pro (M5 Pro) with a Hawaii R9 390X in a Thunderbolt 5
-enclosure, loading radeon on the downstream kernel panicked during
-this clear:
+The problem
 
-  pc : __pi_memset_generic+0x170/0x188
-  lr : radeon_vce_resume+0x70/0x1b4 [radeon]
-  Kernel panic - not syncing: Asynchronous SError Interrupt
+radeon and amdgpu write to a few buffers in VRAM with plain memset(),
+memcpy() and pointer stores. Those buffers are reached through the
+PCI BAR, so they are I/O memory. x86 generally tolerates this. arm64
+does not: memset() may zero memory with DC ZVA, and the compiler may
+merge stores into wide or unaligned accesses. Neither is allowed on
+a Device mapping, and DC ZVA also failed on a write-combined BAR
+mapping.
 
-The SError was asynchronous. A separate BAR test reproduced the
-failure with DC ZVA and a zero fill on the write-combined mapping.
-A nonzero fill and ordinary stores completed.
+We hit this with a Hawaii R9 390X (1002:67b0) in a Thunderbolt 5
+enclosure attached to an arm64 host (14-inch MacBook Pro, M5 Pro,
+K114s) running a downstream 7.3.0 kernel:
 
-Use memset_io() and memcpy_toio() for the upload and writel() for
-the little-endian VCE 1.0 words. Preserve the dword rounding of the
-signature offset. After the downstream fix, the card passed all
-eight ring and eight IB tests and rendered with radeonsi. Hawaii
-does not exercise the SI VCE 1.0 loader.
+ - radeon panicked with an asynchronous SError while clearing the
+   VCE firmware buffer.
+ - amdgpu took an alignment fault (DC ZVA) clearing the GFX7 HPD
+   EOP buffer, and, once that was fixed, another alignment fault
+   on an eight-byte store at offset 12 while building a UVD message.
 
-Fixes: d93f79376f21 ("drm/radeon: initial VCE support v4")
-Fixes: a918efab631a ("drm/radeon: add VCE 1.0 support v4")
-Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
+The approach
+
+Switch these accesses to the I/O helpers (memset_io(), memcpy_toio(),
+memcpy_fromio(), writel()). Patches 2 to 4 do this only when the
+buffer's live mapping is I/O memory, and keep memset()/memcpy() for
+buffers in system RAM. The bytes written, their offsets and the
+buffer sizes are unchanged.
+
+ 1. radeon: upload the VCE firmware (including the VCE 1.0
+    signature block used by SI) with I/O helpers. This BO is always
+    pinned in VRAM, so no check is needed. Stands alone.
+ 2. amdgpu: clear the GFX7 HPD EOP buffer with memset_io() when its
+    kmap is I/O memory. Adds a small helper,
+    amdgpu_bo_kmap_is_iomem(), that asks TTM whether the live
+    mapping is I/O.
+ 3. amdgpu: build the UVD create/destroy message headers in RAM and
+    copy them into the BO with the right helper.
+ 4. amdgpu: read the GART reset marker with memcpy_fromio() when
+    the GART table is in VRAM. This one was found by reading the
+    code, not from a crash.
+
+Patches 3 and 4 use the helper from patch 2.
+
+On x86 the generated instructions for these accesses can change,
+but the data written, the allocations and the reset decisions are
+the same. No map, unmap or free operation is added.
+
+Tool use
+
+LLM coding assistants helped port the fixes to amd-staging-drm-next,
+assist commit messages, and review the series. I have reviewed the changes.
+
+Testing:
+Hardware (downstream 7.3.0 kernel, M5 Pro host, R9 390X over
+Thunderbolt 5): with the downstream versions of these fixes, radeon
+passed all eight ring and eight IB tests and rendered with radeonsi.
+With amdgpu, UVD and VCE initialized, no further IB test error was
+logged, the card rendered with radeonsi and enumerated in RADV.
+
+Not tested on hardware:
+ - This port to amd-staging-drm-next itself. Upstream does not yet
+   support the M5 Pro host, so it could not be booted.
+ - The SI VCE 1.0 upload path in patch 1 (Hawaii uses the other
+   loader).
+ - The GART reset path in patch 4. No reset was reproduced.
+ - Any x86 GCN system.
+
+Build checks: the affected objects were built with GCC and W=1 for
+arm64 and x86_64 after each patch. Sparse and Smatch reported no
+new diagnostics.
+
+To reproduce on a similar setup, build both drivers as modules with
+CONFIG_DRM_AMDGPU_CIK=y, keep them from loading at boot, capture
+output over netconsole, then on separate boots load one driver:
+
+    modprobe radeon cik_support=1
+    modprobe amdgpu cik_support=1
+
+and compare probe and ring/IB results before and after the series.
+
 ---
- drivers/gpu/drm/radeon/radeon_asic.h |  2 +-
- drivers/gpu/drm/radeon/radeon_vce.c  |  8 +++---
- drivers/gpu/drm/radeon/vce_v1_0.c    | 50 +++++++++++++++++++-----------------
- 3 files changed, 32 insertions(+), 28 deletions(-)
+Ryan Murray (4):
+      drm/radeon: use I/O accessors for the VCE firmware upload
+      drm/amdgpu: clear the GFX7 HPD EOP buffer with I/O accessors
+      drm/amdgpu: use I/O accessors for UVD messages in VRAM
+      drm/amdgpu: use I/O reads for the GART reset marker in VRAM
 
-diff --git a/drivers/gpu/drm/radeon/radeon_asic.h b/drivers/gpu/drm/radeon/radeon_asic.h
-index 9e697f10f..31cc2fb11 100644
---- a/drivers/gpu/drm/radeon/radeon_asic.h
-+++ b/drivers/gpu/drm/radeon/radeon_asic.h
-@@ -972,7 +972,7 @@ uint32_t vce_v1_0_get_wptr(struct radeon_device *rdev,
- 			   struct radeon_ring *ring);
- void vce_v1_0_set_wptr(struct radeon_device *rdev,
- 		       struct radeon_ring *ring);
--int vce_v1_0_load_fw(struct radeon_device *rdev, uint32_t *data);
-+int vce_v1_0_load_fw(struct radeon_device *rdev, void __iomem *data);
- unsigned vce_v1_0_bo_size(struct radeon_device *rdev);
- int vce_v1_0_resume(struct radeon_device *rdev);
- int vce_v1_0_init(struct radeon_device *rdev);
-diff --git a/drivers/gpu/drm/radeon/radeon_vce.c b/drivers/gpu/drm/radeon/radeon_vce.c
-index ed631c0e5..7fc0a7e21 100644
---- a/drivers/gpu/drm/radeon/radeon_vce.c
-+++ b/drivers/gpu/drm/radeon/radeon_vce.c
-@@ -239,11 +239,13 @@ int radeon_vce_resume(struct radeon_device *rdev)
- 		return r;
- 	}
- 
--	memset(cpu_addr, 0, radeon_bo_size(rdev->vce.vcpu_bo));
-+	/* The VCPU BO lives in VRAM: only access it through the I/O helpers. */
-+	memset_io((void __iomem *)cpu_addr, 0, radeon_bo_size(rdev->vce.vcpu_bo));
- 	if (rdev->family < CHIP_BONAIRE)
--		r = vce_v1_0_load_fw(rdev, cpu_addr);
-+		r = vce_v1_0_load_fw(rdev, (void __iomem *)cpu_addr);
- 	else
--		memcpy(cpu_addr, rdev->vce_fw->data, rdev->vce_fw->size);
-+		memcpy_toio((void __iomem *)cpu_addr, rdev->vce_fw->data,
-+			    rdev->vce_fw->size);
- 
- 	radeon_bo_kunmap(rdev->vce.vcpu_bo);
- 
-diff --git a/drivers/gpu/drm/radeon/vce_v1_0.c b/drivers/gpu/drm/radeon/vce_v1_0.c
-index 09fc1572a..58b72cfdb 100644
---- a/drivers/gpu/drm/radeon/vce_v1_0.c
-+++ b/drivers/gpu/drm/radeon/vce_v1_0.c
-@@ -38,14 +38,14 @@
- 
- struct vce_v1_0_fw_signature
- {
--	int32_t off;
--	uint32_t len;
--	int32_t num;
-+	__le32 off;
-+	__le32 len;
-+	__le32 num;
- 	struct {
--		uint32_t chip_id;
--		uint32_t keyselect;
--		uint32_t nonce[4];
--		uint32_t sigval[4];
-+		__le32 chip_id;
-+		__le32 keyselect;
-+		__le32 nonce[4];
-+		__le32 sigval[4];
- 	} val[8];
- };
- 
-@@ -155,9 +155,9 @@ static void vce_v1_0_init_cg(struct radeon_device *rdev)
- 	WREG32(VCE_UENC_REG_CLOCK_GATING, tmp);
- }
- 
--int vce_v1_0_load_fw(struct radeon_device *rdev, uint32_t *data)
-+int vce_v1_0_load_fw(struct radeon_device *rdev, void __iomem *data)
- {
--	struct vce_v1_0_fw_signature *sign = (void*)rdev->vce_fw->data;
-+	const struct vce_v1_0_fw_signature *sign = (const void *)rdev->vce_fw->data;
- 	uint32_t chip_id;
- 	int i;
- 
-@@ -186,21 +186,23 @@ int vce_v1_0_load_fw(struct radeon_device *rdev, uint32_t *data)
- 	if (i == le32_to_cpu(sign->num))
- 		return -EINVAL;
- 
--	data += (256 - 64) / 4;
--	data[0] = sign->val[i].nonce[0];
--	data[1] = sign->val[i].nonce[1];
--	data[2] = sign->val[i].nonce[2];
--	data[3] = sign->val[i].nonce[3];
--	data[4] = cpu_to_le32(le32_to_cpu(sign->len) + 64);
--
--	memset(&data[5], 0, 44);
--	memcpy(&data[16], &sign[1], rdev->vce_fw->size - sizeof(*sign));
--
--	data += (le32_to_cpu(sign->len) + 64) / 4;
--	data[0] = sign->val[i].sigval[0];
--	data[1] = sign->val[i].sigval[1];
--	data[2] = sign->val[i].sigval[2];
--	data[3] = sign->val[i].sigval[3];
-+	/* data points into the VRAM BO: only access it through the I/O helpers. */
-+	data += 256 - 64;
-+	writel(le32_to_cpu(sign->val[i].nonce[0]), data);
-+	writel(le32_to_cpu(sign->val[i].nonce[1]), data + 4);
-+	writel(le32_to_cpu(sign->val[i].nonce[2]), data + 8);
-+	writel(le32_to_cpu(sign->val[i].nonce[3]), data + 12);
-+	writel(le32_to_cpu(sign->len) + 64, data + 16);
-+
-+	memset_io(data + 20, 0, 44);
-+	memcpy_toio(data + 64, &sign[1], rdev->vce_fw->size - sizeof(*sign));
-+
-+	/* Keep the original word offset: (len + 64) / 4 dwords. */
-+	data += round_down(le32_to_cpu(sign->len) + 64, 4);
-+	writel(le32_to_cpu(sign->val[i].sigval[0]), data);
-+	writel(le32_to_cpu(sign->val[i].sigval[1]), data + 4);
-+	writel(le32_to_cpu(sign->val[i].sigval[2]), data + 8);
-+	writel(le32_to_cpu(sign->val[i].sigval[3]), data + 12);
- 
- 	rdev->vce.keyselect = le32_to_cpu(sign->val[i].keyselect);
- 
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 32 ++++++++-------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_object.h |  8 ++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c    | 62 +++++++++++++++---------------
+ drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c      |  6 ++-
+ drivers/gpu/drm/radeon/radeon_asic.h       |  2 +-
+ drivers/gpu/drm/radeon/radeon_vce.c        |  8 ++--
+ drivers/gpu/drm/radeon/vce_v1_0.c          | 50 ++++++++++++------------
+ 7 files changed, 94 insertions(+), 74 deletions(-)
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
 
--- 
-2.56.1
+Best regards,
+--  
+Ryan Murray <ryan@aurorasilicon.org>
 
