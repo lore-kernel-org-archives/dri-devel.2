@@ -2,91 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246B6606A336
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 23:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917A9606A31D
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 23:18:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=euZtRjAT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hc0HwnZc
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QnHVjK3P;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d3Zykg8F
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78ECA10F12C;
-	Sat, 12 Dec 2026 23:17:59 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4748110F119
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:38 +0000 (UTC)
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id EFA6410F115;
+	Sat, 12 Dec 2026 23:18:01 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 48AC110F11C
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:50 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BCIag102774306
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:37 GMT
+ 6BCIaUrZ3860086
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- content-transfer-encoding:content-type:date:from:in-reply-to
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- zfZkxkjdUugOfv5X/UKndA1oiuEJlsJochYo3vGRvl4=; b=euZtRjATIsTgjWRd
- d935qvQ+z4/H3gVornkscTnNnQXcZaMq0fICOLl75EFUmbbBqQXt+zZJJE++69Vz
- Xb9myzDdjkdNYRrjOnqwmWe8QOoRiQsWbu/fmHj8lM6UrkOA6Rpt/dA3KVPsElpc
- JO6W7nPAh8RX3pfKxR0mlpgI4wP9QE4cW0ZwNs5Sfonb28mQeUW71JQUCH+gQbl/
- G0v+9CNr8RLUd8IEufltxtg/nVDZcy75+oVhEarK0fzJhVyVPL5wWoY3dG+igDH1
- rQ83dzaeSNBJNyBLESKR+7WsAVMcxoNAZtt0orXE422ExAgwHZbat1bwqKiRNxZh
- oteqbA==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfqsm1x-1
+ 1XO76aZ8H1FHB0k0t5nx63UzZNcbTaz4dW5uifHvnFU=; b=QnHVjK3PpoANy80g
+ /JQoPIz2NYBY00AYe52t/kvoz1NTSgYGhm+py7tayS+ncFzfp+qJmZzpHjn/OA4B
+ kjrnKuK90rRoxlKOsQt9IEBsYLzCxkMIkX65E3o9hPRtLFUEIDizLbvkyAdFYghV
+ u3LkDij3lddHhX2joCDgl82SiviPZZOLFqIEN/Mn4/BEb+6RNCuhjFh12I/6/HnC
+ KqOm/H4q1+3F44M2NuK5WxQ6mfXBGbagnPkssAhclbfLpTwfF1Fp9B3iS4YWI4hJ
+ t1/7tEyYphj5WuRWwr4H73W3pB+9OhJYxH7YoQI0sJkfGz1wY2+2zB3lnWAwtU9s
+ C7WibA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygd9keg-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:37 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-55d2c49c3d9so32063791cf.3
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 15:17:37 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 23:17:49 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-55daa76673aso60783321cf.3
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 15:17:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797117457; x=1797722257;
+ d=oss.qualcomm.com; s=google; t=1797117469; x=1797722269;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=zfZkxkjdUugOfv5X/UKndA1oiuEJlsJochYo3vGRvl4=;
- b=hc0HwnZcmOkMwuZ7tCt6jb6wEraDmeW5jXEe+KQs6qzGpAeEuGdOQbB5r/XZoLxAYj
- 0brsoLtWUGDGTLvZ0wzmXz8mgeUhi300p8MfpPnKAHTIpcPl0gzknXsVwbeZz+G9V5gd
- RsS6T35f38fKNjeIxsxP0RCrvZDWSHfQJp335cme/a8ynpXClISHblFQ4NKdn5CwP6NE
- rceww9+KRirwBziH8dtBXyufRiIxgD1/g/tPq4bGQp+aKAR5Gfj7bVJ4m6SmcdcYvNVa
- TXNlHqQx8P3ZznbZ/Z+LRct8OscrTjRZq7DqkqvoglhEFM5RJvol8A8RHsTRcJc9KJfI
- eV3Q==
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=1XO76aZ8H1FHB0k0t5nx63UzZNcbTaz4dW5uifHvnFU=;
+ b=d3Zykg8FzitGqhukmcl0lkQj9msbpoct6jKCMxhtY7hxW9loMciHzrgLlkUjHKcTde
+ aNMscAoEXtvWskPT9Srj4W3JCMxqy0WgfY8n2uWXhLhMKPmmXl3ZGJDhmX+3osaBj2Ze
+ Nolih0unVBbMuDHexhyqtqzlEIP0JABYs+pV3en3jt4drYn77VWL6g7ZbTUo/tqUyGVz
+ zs/jHMf8HrVvU/12pt2HhRFr66F2MXmYCRL/mwwvK0vCvQi/iAK8FW3/fVLFvDZ1qAnc
+ Pw+CvY238qUTVmdBOanCRkoAIstzdtDfWcu1jTgtu4oPHib1bvGt/RFxHR59QXNTFNGs
+ PC8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797117457; x=1797722257;
+ d=1e100.net; s=20260707; t=1797117469; x=1797722269;
  h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=zfZkxkjdUugOfv5X/UKndA1oiuEJlsJochYo3vGRvl4=;
- b=UNR3Bh1VGgQT5T+rt+xhTs8Zka5C2Q2TvWT+Gb40hHChQzJTbpa4/DgZpvFHwYfvz0
- Q/E9WGVJV6I7MiFzISUoWRKh9YnMFOOU6UkC+aOzIjSmhqeZqWXUI9vQbQQ1qGcspMqF
- 0vAvg6QzJ/VDYHLteObCBIJEmRDBRcROniWP7MEEKPAe6tgw++3ZNaS0bWp827asmOBQ
- bcC6JTpQ+dsxKkbHNOHQKpO0AD7E0Q204y9iLCK4cWWiG+7XJsob6Ys/Xmc4GHZRrLns
- +b208B8v2bd+8ufC1aTnu2nBhT71n25JWP2jDibL497dnvuacTmucXjnQibTZ1szQzfS
- yopw==
+ bh=1XO76aZ8H1FHB0k0t5nx63UzZNcbTaz4dW5uifHvnFU=;
+ b=SwPlfuvfFZF0vsHubHGFVvA8/mcYrZgK7R++R0150gvnairRV69CvZAL68PkKAmc8n
+ 4lqT2BLV3nfB+sOZBqD/2vqaJORTUHAoIzyz852K2W9+L8KHp8BUwBYnRPkYltyCjmpn
+ Ytg1PYyH3ofMZuB2LhdC1QmBi+zxAyny/2l3bgyUfXZBdrVWzC+Dkc2hqTsR3vnrxEu9
+ uJvpvcqr6QxvRNt3f1XOKcScBHAN3Suf/V7XagGMrjt3f3bEWho2YzsvnHqHz0EJtVPL
+ +520Jnzxxeot2346jO8RnY8QYOgt3tRCM34G2fHRgiA7pWa0zw5FcTiJ6A2SHe4NDvlg
+ RF2w==
 X-Forwarded-Encrypted: i=1;
- AL+hErFPJ662eYHHSEYHjkNL3dh6oQbruD6z1XDGYpEG1WrY2urMSz0QUQfoF9NVT8W4z2DcG4WVRCXTIy8=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8zN0RhIf/HySkIUOdYTuoEdX+AUoqAniJOJJ08MKk66BtzlPHr
- xfrS53/1ERsQLT7U/t7T2reEWO/IKB16EBAbB4OqRRLyZefL813j97H90XOHoMRVtr8Bc/Ovhmd
- mHFsYToOFe93o6MLkHf6lqy4Vyze/BBKME7uPfZcXFqtwwaAEx6RVCn/yalS/yiI+J17bnCg=
-X-Gm-Gg: AZFdTZdbr0Kfx3Jtv5ckH7DAwGurDdG7BHKwsFoNAH7BUfb71E8T23Xtc7UKL7cvNAo
- lMhq7bfmmNzYxY9jdJKja6HWbTLwlLH8/gXdoeHYfq98X9kB9UjAUoUH7kgqMv4f6BzFhiggq6Q
- 9a68KTYLuu6esLYWKlcDVlSOVLHDrQYg69O3zTg4/svW6/XIfU5oT12ipHMQOddn7Edf/HiBULV
- RDllawRDOcBEbGcH9rWEvNSidpjZ0KGXHFsdk+gHLKE1zdVgNYf4dIuDGJZuG+ntrmuGmWVUill
- bOh6NJ+JXHMUJcIv0WTe1n+D9XA/GNe3OlAaMffaNvO1AsLvZXGuEHD2VDyRVYudDrOM1Xnrt9J
- 1trLUS0oTOd/4LM8nH8K+YanPsnpBlEDrq/VBYSQOfRT1qhcKo+Tne+EQZ/YM/zWAxjJlSqt/sn
- TMGfdT+mr94fhoh6+BOMcLh1ZV/SV0P5hM4e91x//J47s9z60RQZDEdC6fkJcHgA==
-X-Received: by 2002:a05:622a:451:b0:55e:af25:34fa with SMTP id
- d75a77b69052e-55eaf253ea8mr23427801cf.10.1797117456550; 
- Sat, 12 Dec 2026 15:17:36 -0800 (PST)
-X-Received: by 2002:a05:622a:451:b0:55e:af25:34fa with SMTP id
- d75a77b69052e-55eaf253ea8mr23427641cf.10.1797117456093; 
- Sat, 12 Dec 2026 15:17:36 -0800 (PST)
+ AL+hErHkPSq2SBSK9oRoBL/VHRNmf4HajHP/oiG0FnrPTquzCKvIb3jwXPVVjeBJkMGs5bGTmE9fg8QbcJU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+nVz90g3umMymWL36/vSC4GXOiC4NeGRPrSHu85BoN9u6K9TGF
+ qdUZo46708DFY3C5LEeA7mdxduZHRnif8YsNy4Mso4U95/sFk1oGBeznBImO5+g0kLrRDMbPoPK
+ kZMiGf5vuVrV80ot500QGbvDvOgnFb/LkZVfQV2BH+do+2L5j3c8J68GLaF54znPlaREbTvo=
+X-Gm-Gg: AZFdTZfnIIq4nJMB6QB8MSs93BqxUFuKfP7+KBtSJkfoGHdxalrWrc2vMleyoZxpt5O
+ lMdcVMEKLj32ceZt8lsi8wVlLbvofs9+61Hzzld78rO7ySQHQvGkMlsdSeLi7nX0/zPlUpD7rGt
+ YG0PLUOm1F27Vfbmgi89kfdM3xNMm8XLjRPdZnbEktnb8+jiwnZaqiOahmRsUhdc721Yk68AbGo
+ bNRwq9aIW4lxJmhcKcEVa09sgoQowpw87cftzKjtpDYo3v+r03tI/xTG2pO7UGLzLKIySKwttSQ
+ Fm997XNZQPTwQvyLmqnnJ1p+XGKLrr+73snxNKkCuqFDHriuuLjcBRZpVhjsSj67fFvmU87Xf/l
+ W0gZWH7+GeEy7HDkg4X4i7IUhSm4rb3zvgp0a+vmI4mdubKxz9Z2EnOxAgbuDcdA/8IliTa3KqV
+ J+DZmgsGvluvVYfClxRiU6zwVm3hwOhTkeczYdjCB7H/3qD7wm9BZZyEz+3/SIcg==
+X-Received: by 2002:ac8:5fc3:0:b0:536:d47:82 with SMTP id
+ d75a77b69052e-55ea9c99741mr45139131cf.10.1797117468661; 
+ Sat, 12 Dec 2026 15:17:48 -0800 (PST)
+X-Received: by 2002:ac8:5fc3:0:b0:536:d47:82 with SMTP id
+ d75a77b69052e-55ea9c99741mr45138721cf.10.1797117468224; 
+ Sat, 12 Dec 2026 15:17:48 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.17.33
+ 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.17.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 15:17:34 -0800 (PST)
+ Sat, 12 Dec 2026 15:17:45 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -94,45 +94,48 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
  Marijn Suijten <marijn.suijten@somainline.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org,
- Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: Re: [PATCH] drm/msm/snapshot: Do not keep an error pointer as the
- atomic state
-Date: Sun, 13 Dec 2026 01:17:25 +0200
-Message-ID: <179711279306.3092400.295923990357520857.b4-ty@b4>
+ Archit Taneja <architt@codeaurora.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Kalyan Thota <quic_kalyant@quicinc.com>,
+ Vinod Polimera <quic_vpolimer@quicinc.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 00/14] drm/msm: fix the error handling of the KMS init
+Date: Sun, 13 Dec 2026 01:17:29 +0200
+Message-ID: <179711279325.3092400.13635867136347554963.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127093052.1338722-1-a.s.protopopov@gmail.com>
-References: <20261127093052.1338722-1-a.s.protopopov@gmail.com>
+In-Reply-To: <20261127-msm-kms-destroy-fixes-v4-0-242b0a3f8e47@oss.qualcomm.com>
+References: <20261127-msm-kms-destroy-fixes-v4-0-242b0a3f8e47@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: k7Vw6DraPKfKwTv5RAfED_lxhl-yoOyu
-X-Proofpoint-ORIG-GUID: k7Vw6DraPKfKwTv5RAfED_lxhl-yoOyu
-X-Authority-Analysis: v=2.4 cv=Yuya1IYX c=1 sm=1 tr=0 ts=6b1dd611 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=bSuD58uzutuf4MaA:21 a=xqWC_Br6kY4A:10
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=e5mUnYsNAAAA:8 a=ae0cUQZ2LrffOYrzYW8A:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfXwYgwMiDDbAM2
- qatfwrRqz2923QnSMpldRsdHgK+uM54FLp4vUtBLxcrbR2ngkna7BNardoT2si4e0b6jBd1wnX6
- d7NQt0WSr6IcvA2HrC52dcvSZbidbAo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfXxvKbb+m0Glcw
- ygFEnOCSSesiigwW2DmazGIoKNW4TstZowDWJJZcupLgyBIiiIewCw3wNI8BiDoMcGzfHh5jY9X
- keP64PZqK4OEF7gdqcMphUJxt2woP6qnxWCe4kbn38ukr4PTe7giL8OkFf8InkXZ9SLBU3OTdg9
- 2Hm87R44CkJcIk1D8Fb2RCEwk05IZ+TtQQVhQgUGq9JuJMB8Cf/Qfy1sovjNOQxYejQuxGtzU2v
- VmpVNapiyn+4laKMn/zn4jv0+Rptm/iOScIsF74C7GZMalNunlaXRyK6CpMg/DKch17nqgH3N8g
- X4Da7yrraNqqpz6ErUoa3NxEMfr/uinFHPJj/xwo9J5V0Q4/vy5/uTZKOcMb+h7OjRG95RTLQXs
- FkSvi1IuT7TSgD9BZd4Kd3hFxj98sbkGbX5xcthu4I13YxuRg4VjmGyu5YbfgcWE+FfqH9tC1DL
- UVIFOlnOFfoKBq20R/w==
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX108DtoqUO3AX
+ 9AUy9NTUODgG4iLbPHti043Jd5dIq3am0WY5/lEVZgiYs6GTSiz+hs3r26EfxNCuT1cpClQMCCB
+ uc+Q+b5dfax7gcNM+aGX+9M6zvQnZ3/I4qdGR/eTp0iOb2ZPI64zY4gL514T7zYFcorJ/a5gx+0
+ e7JXnc7WFF7hOor0wQONu7VnYI2ei/l0MI+SAQ/1nk+wLJQsoqMlNNl3rhyTnvn+SHKsBeseM7y
+ Vtbipxx5oe38wxEQJBrYGq2X+cCFfFK7tHL9LkeSWBAaHNLpd2hTuBKxbFBA+5mY8bpcX9LBvbk
+ mEWh1KIon4oGK2kFBNRCEpYBD43kYvz4sogCWItXjAl9V6iXH0G9aWXxP3th5X5D/drec+a//vN
+ jNyVk4fWA1XHSC6I/2+G8aL+DKttAD1TJ15sW2xFeWNdEy3TkyvywiI5BkCADsTx693MG9JfUhj
+ hZuhnMta6b18MI0B8zw==
+X-Proofpoint-ORIG-GUID: MZsAW6UzHqJdnkNYYfWXexCu1kGzbqaI
+X-Proofpoint-GUID: MZsAW6UzHqJdnkNYYfWXexCu1kGzbqaI
+X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1dd61d cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=e5mUnYsNAAAA:8
+ a=37jTGJZ72J9X18cSg4sA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX9Z+WvRCYFvfo
+ O/yODmbVxDf5BBmnoVbgviHQPBReX6vSvW+P6AOnx8uv0+6p8+rXzoK3DphIB4uIFmE7KlOMsX8
+ buklcoz69huZEfFlwOV9orCpQwviXoo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 bulkscore=0 malwarescore=0 adultscore=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 spamscore=0 priorityscore=1501
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120092
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -153,20 +156,49 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 09:30:50 +0000, Anton Protopopov wrote:
-> The drm_atomic_helper_duplicate_state() function returns ERR_PTR(-ENOMEM)
-> when it fails to allocate.  msm_disp_capture_atomic_state() stores the
-> result in the disp_state->atomic_state variable without a check.
-> Later msm_disp_state_print() passes it to drm_atomic_print_new_state()
-> and msm_disp_state_free() to drm_atomic_commit_put(). Both dereference
-> the error pointer.
+On Fri, 27 Nov 2026 21:44:13 +0200, Dmitry Baryshkov wrote:
+> When setting up the KMS fails, msm_drm_kms_init() cleans up by calling
+> the ->destroy() callback of the kms driver. That makes ->destroy()
+> responsible for tearing down a KMS in any state, from "not initialised at
+> all" to "fully initialised", and the drivers get it wrong in several
+> ways:
+> 
+>  - dpu_kms_hw_init() and mdp5_init() already clean up after their own
+>    failures, and ->destroy() then finalises the global state object a
+>    second time;
 > 
 > [...]
 
 Applied to msm-next, thanks!
 
-[1/1] drm/msm/snapshot: Do not keep an error pointer as the atomic state
-      https://gitlab.freedesktop.org/lumag/msm/-/commit/e59005083425
+[01/14] drm/msm: fail the snapshot init when its worker cannot be created
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/25d34a64782b
+[02/14] drm/msm/mdp5: forget the hardware blocks of a previous bind
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/965f689d1d5a
+[03/14] drm/msm: unwind msm_drm_kms_init() on failure
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/cb59a53567c8
+[04/14] drm/msm: order the display snapshot sources around its worker
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/25018d976cc8
+[05/14] drm/msm: clean up after a failed msm_kms_init()
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/95d4b0dd0d19
+[06/14] drm/msm: let the kms drivers clean up a failed kms_init()
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/6ed71d88730b
+[07/14] drm/msm/mdp5: unwind a failed mdp5_kms_init()
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/525d702a3576
+[08/14] drm/msm/mdp4: unwind a failed mdp4_kms_init()
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/78f50aaf3d28
+[09/14] drm/msm/dpu: don't tear down a failed hw_init twice
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/1d856f1b8a4f
+[10/14] drm/msm: tear down only a successfully initialised KMS
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/1dabe23f94ae
+[11/14] drm/msm/dpu: clean up the self-refresh helpers on teardown
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/5d873089cc96
+[12/14] drm/msm/dpu: unwind a failed dpu_kms_hw_init() step by step
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/ab9c6c7c9267
+[13/14] drm/msm/mdp4: disable the vdd regulator on teardown
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/ee9bc9eca416
+[14/14] drm/msm: drop the runtime PM flags from the KMS teardown
+        https://gitlab.freedesktop.org/lumag/msm/-/commit/79ece3559874
 
 Best regards,
 -- 
