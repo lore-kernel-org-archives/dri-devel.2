@@ -2,38 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68B9606A31A
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931C4606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=f0betNHB
+	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=Auhzal3e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6268110EEC5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6261410EEBE;
 	Sat, 12 Dec 2026 16:37:17 +0000 (UTC)
-Received: from outbound.mr.icloud.com (mr-2002d-snip4-8.eps.apple.com
- [57.103.68.161])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41CE810EED3
+X-Greylist: delayed 2165 seconds by postgrey-1.36 at gabe;
+ Sat, 12 Dec 2026 11:10:40 UTC
+Received: from outbound.mr.icloud.com (mr-2002f-snip4-3.eps.apple.com
+ [57.103.68.236])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3DF7410E8DD
  for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 11:10:40 +0000 (UTC)
 Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
  by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id
- B3CB5180023A; Sat, 12 Dec 2026 10:34:39 +0000 (UTC)
-X-ICL-RepId: 01a269d1-b0af-7959-abbf-72324f57befc
+ 2C6B61800201; Sat, 12 Dec 2026 10:34:37 +0000 (UTC)
+X-ICL-RepId: 01a269d1-aa77-7016-9c7f-be6ad7978dd8
 Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org;
  s=sig1; t=1797071681; x=1828607681;
- bh=jeKBkv8JyP5bdr8XObixiO28ibDz8BTAa9zKa4BNIXg=;
+ bh=iyUFLUj+YV50c1Es3Vsl+GD6Rm7gtGnZuw3bS9kWmvE=;
  h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme;
- b=f0betNHBAYxonzRoTXosKvQJIhjR5US9RuSiMdKbOlzhgIb5epi52Lpyralk9YnNKr8vorEGoGEw1Lv49OqWFBFdVSJT2S8GoqvuCXVb9l/ZIpJvwNZSevK4Gb023ry6ujlP8/TQBfUZ7qlSJoR7H6iNeJgHbwM/L4RMzBvVmYpgvNDJFI6DUdbv/gcr8SmRCiOLYr211QoK03dXCFSoLrPn1hB4j9c/x9STZh/gFMdWNMNK05mWPGuXka4zASoBz4PnIxib4gCcC/8OVOGbaDm8DYg1OeqMFt9CetqlsQ4GsLvLkDagVad3++7W++qxFxQMowhIqSRXarbIaRmjrg==
+ b=Auhzal3eagKFEB8BS+UsWClylvIz3r9uLJv3JW8wAn0A5D72kCC5hpaX4ecxPVIRJrY2mQTwFDf9kKmleBvrxEjLMZ2eTzUq+jTP0rBuIDgP75yw10zdUS7JsC0DQts4enxh8j5W9e0i7jkpFQ0y8UDiT1jAGUK2Zq4b4AY/jsN+ha1nuKk4Mx/Be68HmyWuUbIx+u+AY0TcIhlRSHTQCrLPeZLV5ypf1CjTMQHtmP6vK6njXluulkMxOrIkeInatNnK94//WSalOvgeBEysQK+tgHl9kNnD7akGNqvCkvSRSX6bvJKGEQrlitHznLE8Xkr1cumAjrYmW6EHT8NzMw==
 mail-alias-created-date: 1786334582283
 Received: from [100.86.161.70] (unknown [17.156.200.36])
  by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id
- A922218000A8; Sat, 12 Dec 2026 10:34:37 +0000 (UTC)
+ D0716180021D; Sat, 12 Dec 2026 10:34:35 +0000 (UTC)
 From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 21:34:30 +1100
-Subject: [PATCH 3/4] drm/amdgpu: use I/O accessors for UVD messages in VRAM
+Date: Sat, 12 Dec 2026 21:34:29 +1100
+Subject: [PATCH 2/4] drm/amdgpu: clear the GFX7 HPD EOP buffer with I/O
+ accessors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-3-141d39615d7d@aurorasilicon.org>
+Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-2-141d39615d7d@aurorasilicon.org>
 References: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
 In-Reply-To: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -44,37 +47,37 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
  Ryan Murray <ryan@aurorasilicon.org>
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX13oIQuQZAYaI
- Wf8zp73vnsuvEKvQTh8Kggf0HffWDSNld7Ng9fQFJImzZwlQxNysnyhfg20VuDlUB+DXG/K5Oys
- LgY7TKhMNdN4KzQyHRdJJPrZDpoUvimUArF7/4hQBQ8HPQqnZfaGYvE0UCPnM5TvGCfVQJhI0Rd
- mj3y6MFNUPPEJ8GUaeP+6C/QMz+e41nq27lTXy0ccIwWi4idb/bJMrGEXNDq65Ur9gNqNL77QA1
- 3GciuDw/mSo4mFJZlDfHaSBR5vD03cyc3ZILN0SmRuHND9fk7Dl64otQcRKIM/aEe5yav1CCWHS
- 7Q0AxJzn7CPxmTIkJALfOOpFb6qrMYB8YagFuYw3jRt4bkrJLig/y/8y/LZtuE=
-X-Authority-Info-Out: v=2.4 cv=c+0+0h9l c=1 sm=1 tr=0 ts=6b1d2340
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX4YlbA1xdq7X/
+ 7mksrnbgDa0yjvKwXIYyFaVDLqr6VjDrUrZ/S3qIphJiczTCRNB2g6HU0ltOdbAphjnZPiXNqZa
+ q+TviAxrhyn/RHK7rEjjYSC+OgWXqLg=
+X-Authority-Info-Out: v=2.4 cv=KcJHIgYD c=1 sm=1 tr=0 ts=6b1d233f
  cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
  a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=AAKO-It69yxVJjVG_j8g:22
- a=CKCxWeCRAAAA:8 a=VguhUmhD1Lg5kz5KbHsA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=RwuFXZ2R_MmAvR3-S1nW:22
+ a=CKCxWeCRAAAA:8 a=RvRDEkaRw0QlbEexO7MA:9 a=QEXdDO2ut3YA:10
  a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-GUID: 0tjkHVorvaaSWt24HougAfJqRCevkLp9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX78S28WxtUtL9
- /klG6t91ljfZq6GQfnb3PN28uEqBDOr7Rsi/HApERKu/cBouAu94VVIWpNO9Yu2W9bXy/gZhDLX
- F1S+3Q/b8MwggaF8tX6zRz+HuGOzYHg=
-X-Proofpoint-ORIG-GUID: 0tjkHVorvaaSWt24HougAfJqRCevkLp9
-X-JNJ: AAAAAAABGbwNDuMWFu+pgdpLhLGBdN4B4EJrRVgBS/eNbIbViI8qDDdcOgOnUltATscOVp
- t2z8eRdVuQjw5ZUI7m7Zc3jayTOdwOAof5teJ6R/yvniaLDdNot/hgXu8I4I66hV0W1G+S
- TW/REwtOjxtNVXtH+BSiHaDcUN0o2/BxPgmnFd5ci9J7WHqZ9wJEXoEBaraTxmBqJmBfbi
- qXhTIYUpkm8HIC751b9Lw5ZIJ4GHF9b8La/ELBCR/aRuu7vkQrotmhUbenqZjEoEESDZxU
- qOXSvPj3Tm77StIOSBF3aFLgwyjZ5XvNrUO6KLaCMO7+nQMb1/Oru1YherRYK92yfmc4r9
- J4do8oWPS6ebvM6IDMqkC/X79/ZbBU64WXXqFZa1pTqZalXv/XgY3OtVXMpY1ttZcN5dOC
- moF6zdgfhPsGEGJll2kXwEAylPHI6mqXRxFg1IHyJwV3iivGI5Vd5CGqySikwCx1QAyvhf
- SBq6GUvYM9PrT08KrHIjmkRjr76jTu576tAhzAPqjvRfyGDWfTG3T6cJTfbo88/NzVq0Jq
- gXW+VEkMtS8ms8J+IVsTW2OjyGjdyxT1vD07jIorrBc1g/pOHd524tVJNJa2wVTWe1VZWq
- i47r1n6MS5AjAjp03OH63OriTSpXRVSx/j/6854weS9FGQUOqZwrZ5dp9FOd3S3zbCpEBz
- ChUiLGqrG6zFjlKqy0RnpKoLcwNngjEHtWq72/KPiBDp2Y5dLX30WXpIF9jWm9lnMC4l0a
- rHp3abgQFMZ6RbDjDgidTqurq1gIcaCOq6H7lG9pl863ySY/GqYJUUQBj75JxBSFKc6Kj1
- Gp47o6tdXTKF+hOr7ZJ8fZoxVwu4NoXcBdzm5gwHtq6QTCD6cap/tx2+a7ZiVkRrh/pBKN
- /8
+X-Proofpoint-GUID: JGUNDAL2sBulMV5gc_4KNzdnqvnaDd1V
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX9877EpfSaThL
+ 8yePVKS6ogdzTYS0XdRPRm4e3Mhj5ADwVgzSPRbV0hrv5Diz+GcR50m6XuzDMn4CDVcEwa41Q85
+ xE5EoQA3OcWKWzk+KOy41MUonfD+m6HBpgIMuclzKJs8dBmZuKcsmBEdij3c60uqLOpyiy0Z1FV
+ nQfVKcc0U3OBJruRQhOniQ9vekBpY2gIjSaS9aHTzxUgF06l9IOpC6iJdMjTP2xJzH7aN6AvwmN
+ giZWqQRygvKQUTOSyX2RrJXQJ+YBWDvodydQiCxuL7f6C+F1aZWIKxN9WOxIbivKClSuuEpQH+i
+ yofVhxZPd4hYdWtMzl7Sv6y/dMp1C3X8Lu5/GvTckDUGJhLjFB3WwzUdCwtFDM=
+X-Proofpoint-ORIG-GUID: JGUNDAL2sBulMV5gc_4KNzdnqvnaDd1V
+X-JNJ: AAAAAAABBKPZf5iz+PNzgi6PfUuKObX7EAJ9yrgb4oJVeq+mFDnvrINGQy35deSpd0senX
+ Sv+VA84OGOrnDyZNZh/bnxHWjKRD5BsupUcNM9fOzDnYYyjUdTWV68thrOAtNDzQTjSavz
+ gL/HfWqJ3uRocZeuA0xlDOtO5RAZ2u0K6iVdYubwOz0BbkWasTqdxfDvvkosK9VeRsNfdO
+ rvwypMGDV5hpfun/+cNj6OrPepemM9WdjhF/gWDbtHX5DdC8LbWXWqGMLdm+R8Aelq/9DJ
+ c7UfRXtJZfF6gfbKHKiVUC18tur3QL/n9BERAzLmJnX1eTmhMxLdvPupRMpYbA6nCs5A50
+ aylGlJhdMXKsO/heol7oallOclRzJ+cPFvQwcEj3UnKLnMuz/kfKxaiepFO0PJ5iYqZqES
+ dPLTV/Ul12aWTXeOSqN6HUtugaxTSfi0jWky9/dLyKGWXEa7qdDWT3RqH0HKEStk8cyvj3
+ /Ety1EwBJaBt9ha0jQr7JmYtPyrohzZfsShfy4UYH+AETdVNzNr3LYdXYxNzPXNR58eNoC
+ 7V1RZA+NE43IHGCXQT469WxHfMR+JY+h1JHdUpiThIq/iFnWidKQ+1Ik0ubIaXoi2SyxZG
+ F8eNGLNDOSkf135iJiiqIokU2CnhkOF/vXs+LzTxXe7wbZSw3JwGfQC+ZdvvvGAYI+CtBk
+ iTvboyFYFrpqKPIkbAD3OZ8Lo+t7JpnNebdXfm3T7noOT3joxZaNBJ+DHhiVkytXz/k3rP
+ gnw08CoyWA3iN1xNsRfgy5nx1OW9HRs5u/t9PW13gZeT894BQs/PWHll1apePDWRAJUzTG
+ UUa9ZPSHUKmzh2ze6t3zGYVEbkq9r4RasfaKzL1ylWwk1LQNUBSqyTOPUcKVWO4jiKn2su
+ ChQL/uEF/jHWR985uN
 X-Mailman-Approved-At: Sat, 12 Dec 2026 16:37:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -95,130 +98,66 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ordinary stores to the UVD message buffer can be combined into
-unaligned accesses to a PCI BAR. On a K114s MacBook Pro (M5 Pro)
-with a Hawaii R9 390X over Thunderbolt 5, the UVD IB test failed
-during amdgpu initialization after fixing the GFX7 HPD EOP clear:
+Moving the MEC HPD EOP buffer from GTT to VRAM exposed its memset()
+to PCI BAR mappings. A later change allowed GTT as a fallback.
+
+Loading amdgpu with CIK enabled on a K114s MacBook Pro (M5 Pro)
+with a Hawaii R9 390X over Thunderbolt 5 triggered an arm64
+alignment fault on the downstream kernel. The clear issued DC ZVA
+on a non-posted Device mapping:
 
   ESR = 0x96000061 (write, alignment fault)
-  pc : amdgpu_uvd_ring_test_ib+0x48/0x244 [amdgpu]
-  Code: aa1503e0 97fa2e82 5281bc88 52800029 (f800c01f)
+  pc : __pi_memset_generic+0x16c/0x188
+  lr : gfx_v7_0_mec_init+0x90/0x120 [amdgpu]
+  Code: 91010108 54ffff4a 8b040108 cb050042 (d50b7428)
 
-The faulting arm64 instruction, stur xzr, [x0, #12], stores eight
-bytes at offset 12. The downstream kernel mapped the buffer as
-Device memory, which requires naturally aligned accesses.
+Check the live TTM kmap and use memset_io() on I/O memory. Keep
+memset() for system memory. With the downstream fix, initialization
+advanced past this clear to the UVD IB test.
 
-Build each header in RAM and use amdgpu_bo_kmap_is_iomem() to
-select the clear and copy operations. Keep the 4 KiB message size,
-zero padding and little-endian words. With the downstream fixes, no
-further IB test error was logged. The card rendered with radeonsi
-and enumerated in RADV.
-
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Fixes: b44da694a74a ("drm/amdgpu: put HQD EOP buffers into VRAM")
 Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c | 62 ++++++++++++++++-----------------
- 1 file changed, 31 insertions(+), 31 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_object.h | 8 ++++++++
+ drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c      | 6 ++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-index 1d9a18203..9db6d9396 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-@@ -1192,6 +1192,20 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
- 	return r;
- }
- 
-+static void amdgpu_uvd_write_msg(struct amdgpu_bo *bo, const __le32 *hdr,
-+				 size_t hdr_size)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+index 33a1bfce7..594233c78 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+@@ -286,6 +286,14 @@ void amdgpu_bo_free_kernel(struct amdgpu_bo **bo, u64 *gpu_addr,
+ void amdgpu_bo_free_isp_user(struct amdgpu_bo *bo);
+ int amdgpu_bo_kmap(struct amdgpu_bo *bo, void **ptr);
+ void *amdgpu_bo_kptr(struct amdgpu_bo *bo);
++
++static inline bool amdgpu_bo_kmap_is_iomem(struct amdgpu_bo *bo)
 +{
-+	void *msg = amdgpu_bo_kptr(bo);
++	bool is_iomem;
 +
-+	if (amdgpu_bo_kmap_is_iomem(bo)) {
-+		memset_io((void __iomem *)msg, 0, 4096);
-+		memcpy_toio((void __iomem *)msg, hdr, hdr_size);
-+	} else {
-+		memset(msg, 0, 4096);
-+		memcpy(msg, hdr, hdr_size);
-+	}
++	ttm_kmap_obj_virtual(&bo->kmap, &is_iomem);
++	return is_iomem;
 +}
-+
- /* multiple fence commands without any stream commands in between can
-  * crash the vcpu so just try to emmit a dummy create/destroy msg to
-  * avoid this
-@@ -1201,27 +1215,15 @@ int amdgpu_uvd_get_create_msg(struct amdgpu_ring *ring, uint32_t handle,
- {
- 	struct amdgpu_device *adev = ring->adev;
- 	struct amdgpu_bo *bo = adev->uvd.ib_bo;
--	uint32_t *msg;
--	int i;
-+	const __le32 hdr[] = {
-+		cpu_to_le32(0x00000de4), 0, cpu_to_le32(handle), 0,
-+		0, 0, 0, cpu_to_le32(0x00000780),
-+		cpu_to_le32(0x00000440), 0, cpu_to_le32(0x01b37000),
-+	};
- 
--	msg = amdgpu_bo_kptr(bo);
--	/* stitch together an UVD create msg */
--	msg[0] = cpu_to_le32(0x00000de4);
--	msg[1] = cpu_to_le32(0x00000000);
--	msg[2] = cpu_to_le32(handle);
--	msg[3] = cpu_to_le32(0x00000000);
--	msg[4] = cpu_to_le32(0x00000000);
--	msg[5] = cpu_to_le32(0x00000000);
--	msg[6] = cpu_to_le32(0x00000000);
--	msg[7] = cpu_to_le32(0x00000780);
--	msg[8] = cpu_to_le32(0x00000440);
--	msg[9] = cpu_to_le32(0x00000000);
--	msg[10] = cpu_to_le32(0x01b37000);
--	for (i = 11; i < 1024; ++i)
--		msg[i] = cpu_to_le32(0x0);
-+	amdgpu_uvd_write_msg(bo, hdr, sizeof(hdr));
- 
- 	return amdgpu_uvd_send_msg(ring, bo, true, fence);
--
- }
- 
- int amdgpu_uvd_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
-@@ -1229,8 +1231,11 @@ int amdgpu_uvd_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
- {
- 	struct amdgpu_device *adev = ring->adev;
- 	struct amdgpu_bo *bo = NULL;
--	uint32_t *msg;
--	int r, i;
-+	const __le32 hdr[] = {
-+		cpu_to_le32(0x00000de4), cpu_to_le32(0x00000002),
-+		cpu_to_le32(handle), 0,
-+	};
-+	int r;
- 
- 	if (direct) {
- 		bo = adev->uvd.ib_bo;
-@@ -1240,19 +1245,14 @@ int amdgpu_uvd_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
- 			return r;
+ void amdgpu_bo_kunmap(struct amdgpu_bo *bo);
+ struct amdgpu_bo *amdgpu_bo_ref(struct amdgpu_bo *bo);
+ void amdgpu_bo_unref(struct amdgpu_bo **bo);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
+index 3c9e478d5..0df135326 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
+@@ -2749,8 +2749,10 @@ static int gfx_v7_0_mec_init(struct amdgpu_device *adev)
+ 		return r;
  	}
  
--	msg = amdgpu_bo_kptr(bo);
--	/* stitch together an UVD destroy msg */
--	msg[0] = cpu_to_le32(0x00000de4);
--	msg[1] = cpu_to_le32(0x00000002);
--	msg[2] = cpu_to_le32(handle);
--	msg[3] = cpu_to_le32(0x00000000);
--	for (i = 4; i < 1024; ++i)
--		msg[i] = cpu_to_le32(0x0);
--
-+	amdgpu_uvd_write_msg(bo, hdr, sizeof(hdr));
- 	r = amdgpu_uvd_send_msg(ring, bo, direct, fence);
+-	/* clear memory.  Not sure if this is required or not */
+-	memset(hpd, 0, mec_hpd_size);
++	if (amdgpu_bo_kmap_is_iomem(adev->gfx.mec.hpd_eop_obj))
++		memset_io((void __iomem *)hpd, 0, mec_hpd_size);
++	else
++		memset(hpd, 0, mec_hpd_size);
  
--	if (!direct)
--		amdgpu_bo_free_kernel(&bo, NULL, (void **)&msg);
-+	if (!direct) {
-+		void *addr = amdgpu_bo_kptr(bo);
-+
-+		amdgpu_bo_free_kernel(&bo, NULL, &addr);
-+	}
- 
- 	return r;
- }
+ 	amdgpu_bo_kunmap(adev->gfx.mec.hpd_eop_obj);
+ 	amdgpu_bo_unreserve(adev->gfx.mec.hpd_eop_obj);
 
 -- 
 2.56.1
