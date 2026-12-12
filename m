@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D8B606A31D
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2674B606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCM6gwsB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9fZnwAC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CDCC010F03D;
-	Sat, 12 Dec 2026 18:50:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8707A10F046;
+	Sat, 12 Dec 2026 18:50:43 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D940A10F03D
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:50:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6296410F046
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 18:50:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B620843820;
- Sat, 12 Dec 2026 18:50:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F01562;
- Sat, 12 Dec 2026 18:50:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 45C52434A7;
+ Sat, 12 Dec 2026 18:50:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7771F00936;
+ Sat, 12 Dec 2026 18:50:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797101404;
- bh=6wo9pGJ1AwvceyVuLtuI6psM4NBwsQAYFDbhKfCXJZc=;
+ s=k20260515; t=1797101437;
+ bh=Rt3JEo4btr0XUorHdrmII5OedJBau5n+EUWVNjnlBWI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=OCM6gwsBR/oKwEYnOibwE89KMGPlcqqKdXB8KqrS+PS1MddfS6FgWW/34JEtpxkhv
- ixNFm72b6vUIQ5vthGZgZ/mCP+kN4NANgKU8+NPKbv352iDy3dmrPlzHk+3mAZ5pIh
- H2diHBLTQXwN7WTeuGbYaU0v9Ikgw0155ksaSrmUdjOYvDqWJXZYrOlYYDyl9gi2Fm
- 75R6VDfJppqI4Lj4Z8Zy1XEio6vKW8cf0uIerCAW92kUuPHq77MomgSKbm5/tCubdR
- Cps8+i4/1MoCft+2Xk2N7A3/4E4dWHVhD9Wg76h0rz/k1NPV1NWRv7f9/1EcoUmhrq
- CgqiF3tMVvQGA==
-Message-ID: <sashiko-outbox-265922@kernel.org>
+ b=I9fZnwACkT9ShNQWUuudbmaAomJWJveH098pH1vqyT0+C/ZqzPqrUZF8Y1Co4XuIM
+ eMWfD+Ku+5b7Am07K3DWs0T8zjgdLyBgFKyIKJvGAL1AguyZF0TBYYwnepcH6CnsfE
+ zk2r6rq20qRLwEt7bQW08YG2xp+3yKUqWIqTd43eC5RvmaT8/GV9iRxaXJJyg/nCWI
+ rrWq+b8yPt1vJJfEDlAON0qMRZih1eXE5UsSgLbpHsBVOjzYVNTMOIPmDDTKOAQFfY
+ AxRQevWB80EFZ202HYMa0ncQXTl87qRhKAO5DvvKEgJJ5CWR4hjFSFGni67sRohqZM
+ 6X/27ub1JbpTw==
+Message-ID: <sashiko-outbox-265924@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 16/23] drm/rockchip: dw_dp: Add system PM support
+Subject: Re: [PATCH v13 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
 To: "Sebastian Reichel" <sebastian.reichel@collabora.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-14-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
- <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-14-0570a9844237@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:50:04 +0000
+Date: Sat, 12 Dec 2026 18:50:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,163 +63,221 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/rockchip: dw_dp: race between dw_dp_hpd_work() and
-  pm_runtime_force_suspend()
-- [Medium] drm/rockchip: dw_dp: race between dw_dp_bridge_oob_notify()
-  and system PM
-- [Medium] drm/rockchip: dw_dp: 200 ms synchronous resume_early stall
-  per unplugged DP port
-- [Medium] drm/rockchip: dw_dp loses native DP HPD events across system
-  sleep
-- [Medium] drm/bridge: dw-dp: double pm_runtime_disable() leaks
-  disable_depth
+- [High] drm/bridge: dw-dp: double pm_runtime_disable() in dw_dp_probe()
+- [Medium] drm/bridge: dw-dp: RPM_TRANSPARENT allows unclocked MMIO when
+  suspended
+- [Medium] drm/bridge: dw-dp: unconditional 200ms HPD_HOT_PLUG poll on
+  resume
+- [Low] drm/bridge: dw-dp: data race on dp->usbc_hpd during runtime
+  resume
+- [Low] drm/bridge: dw-dp: unaddressed v12 review on runtime PM and IRQ
+  handling
 --
 
-commit fac207f72875ef95303fe4c2d2eb011b6cf174d1
+commit 2703ce98db9d7a036323831e922f32ec6f2daac1
 Author: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-drm/rockchip: dw_dp: Add system PM support
+drm/bridge: synopsys: dw-dp: Add Runtime PM support
 
-This commit adds late system sleep PM callbacks to dw_dp_pm_ops using
-pm_runtime_force_suspend() and pm_runtime_force_resume() so the DP
-controller suspends and restores its state across system sleep.
+This commit splits dw_dp_probe() into dw_dp_alloc() and dw_dp_probe() and
+adds runtime PM suspend/resume helpers and runtime PM acquisitions to the
+Synopsys DesignWare DisplayPort bridge driver.
 
-> diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/=
-rockchip/dw_dp-rockchip.c
-> index 070d2a92e6c51..85f24128a614a 100644
-> --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-> +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-> @@ -280,6 +280,7 @@ static int dw_dp_rockchip_runtime_resume(struct devic=
-e *dev)
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/br=
+idge/synopsys/dw-dp.c
+> index a8373782e338e..9b3fc19e1f0ee 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+
+[ ... ]
+
+> @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_au=
+x *aux,
+>  	if (WARN_ON(msg->size > 16))
+>  		return -E2BIG;
 > =20
->  static const struct dev_pm_ops dw_dp_pm_ops =3D {
->  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime_r=
-esume, NULL)
-> +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_res=
-ume)
->  };
+> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> +	if (ret)
+> +		return ret;
+> +
+>  	reinit_completion(&dp->complete);
+
+[Severity: Medium]
+Can PM_RUNTIME_ACQUIRE_AUTOSUSPEND() (and pm_runtime_get_active() with
+RPM_TRANSPARENT in the other callbacks) allow unclocked register accesses
+when the controller is suspended?
+
+In rpm_resume(), RPM_TRANSPARENT returns 0 without resuming whenever
+dev->power.disable_depth > 0, even if runtime_status is RPM_SUSPENDED.
+During system suspend, device_suspend() (direct-complete) or
+device_suspend_late() disables runtime PM while the device remains
+suspended, so a concurrent dw_dp_bridge_oob_notify() or dw_dp_hpd_work()
+proceeds to access dp->regmap with apb_clk, aux_clk, and the power domain
+off, risking an SError or bus hang.
+
+Calling pm_runtime_set_active(dev) in the !pm_runtime_enabled(dev) fallback
+of dw_dp_probe() and using pm_runtime_resume_and_get() or
+PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND() instead would return -EACCES
+when the device is genuinely suspended and disabled.
+
+[ ... ]
+
+> @@ -1679,6 +1687,13 @@ static void dw_dp_bridge_atomic_enable(struct drm_=
+bridge *bridge,
+>  	struct drm_connector_state *conn_state;
+>  	int ret;
 > =20
->  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data =3D {
+> +	ret =3D pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
+> +	if (ret) {
+> +		dev_err(dp->dev, "runtime PM failure\n");
+> +		return;
+> +	}
+> +	dp->pm_active =3D true;
+> +
+>  	connector =3D drm_atomic_get_new_connector_for_encoder(state, bridge->e=
+ncoder);
+>  	if (!connector) {
+>  		dev_err(dp->dev, "failed to get connector\n");
+> @@ -1729,10 +1744,15 @@ static void dw_dp_bridge_atomic_disable(struct dr=
+m_bridge *bridge,
+>  {
+>  	struct dw_dp *dp =3D bridge_to_dp(bridge);
+> =20
+> +	if (!dp->pm_active)
+> +		return;
+> +	dp->pm_active =3D false;
+> +
+>  	dw_dp_video_disable(dp);
+>  	dw_dp_link_disable(dp);
+>  	bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
+>  	dw_dp_reset(dp);
+> +	pm_runtime_put_autosuspend(dp->dev);
+>  }
+
+[Severity: Low]
+As reported by Laurent Pinchart on v12 [1], why is
+pm_runtime_get_active(dp->dev, RPM_TRANSPARENT) used here and in
+dw_dp_bridge_attach() instead of the standard pm_runtime_resume_and_get(),
+and why is the manual dp->pm_active flag needed on top of reference-counted
+runtime PM?
+
+Also, dw_dp_runtime_suspend() and dw_dp_runtime_resume() still manually
+toggle dp->irq with disable_irq() / enable_irq() (requiring a second
+disable_irq() and dw_dp_enable_irq() devm action in dw_dp_probe()) without
+explaining why this is required.  If these are needed, documenting the
+rationale in comments or the commit message would help.
+
+[ ... ]
+
+> @@ -1950,11 +1992,18 @@ static void dw_dp_bridge_oob_notify(struct drm_br=
+idge *bridge,
+>  	u32 value;
+>  	int ret;
+> =20
+> +	dp->usbc_hpd =3D hpd_high;
+> +
+>  	if (!dp->plat_data.hpd_sw_cfg) {
+>  		dev_err_once(dp->dev, "Missing platform handler for OOB HPD handling\n=
+");
+>  		return;
+>  	}
+> =20
+> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> +	if (ret)
+> +		return;
+> +
+>  	dev_dbg(dp->dev, "Force HPD connected=3D%s\n", str_yes_no(hpd_high));
+>  	dp->plat_data.hpd_sw_cfg(dp->plat_data.data, hpd_high);
+
+[Severity: Low]
+Is there a data race on dp->usbc_hpd between dw_dp_bridge_oob_notify() and
+dw_dp_runtime_resume()?
+
+CPU0                                CPU1
+dw_dp_bridge_oob_notify()           dw_dp_bridge_detect()
+  dp->usbc_hpd =3D hpd_high;            ...
+  PM_RUNTIME_ACQUIRE_AUTOSUSPEND()    dw_dp_runtime_resume()
+                                        hpd_sw_cfg(..., dp->usbc_hpd);
+                                          <-- data race
+
+dw_dp_bridge_oob_notify() writes dp->usbc_hpd under
+encoder->bridge_chain_mutex before waiting for any in-progress resume, while
+dw_dp_runtime_resume() reads it without holding that lock.  The hardware
+state converges once dw_dp_bridge_oob_notify() re-applies hpd_sw_cfg() after
+resume completes, but the unsynchronized access still triggers KCSAN.
+
+[ ... ]
+
+> +static void dw_dp_force_suspend(void *data)
+> +{
+> +	struct dw_dp *dp =3D data;
+> +
+> +	pm_runtime_force_suspend(dp->dev);
+> +}
+
+[ ... ]
+
+> +	if (dp->plat_data.autosuspend_delay > 0) {
+> +		pm_runtime_use_autosuspend(dev);
+> +		pm_runtime_set_autosuspend_delay(dev, dp->plat_data.autosuspend_delay);
+> +		ret =3D devm_pm_runtime_enable(dev);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D devm_add_action_or_reset(dev, dw_dp_force_suspend, dp);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	if (!pm_runtime_enabled(dev)) {
 
 [Severity: High]
-Can dw_dp_hpd_work() access unclocked DP registers while
-pm_runtime_force_suspend() is turning the controller off?
+Does registering dw_dp_force_suspend() alongside devm_pm_runtime_enable()
+call pm_runtime_disable() twice for a single pm_runtime_enable()?
 
-dw_dp_irq() schedules dp->hpd_work on the non-freezable system_percpu_wq,
-and dp->irq stays enabled until dpm_suspend_late().  Inside
-dw_dp_runtime_suspend(), dp->irq is disabled and aux_clk and apb_clk are
-gated without flushing or canceling dp->hpd_work.
+pm_runtime_force_suspend() unconditionally calls pm_runtime_disable(dev) and
+leaves runtime PM disabled on return, and pm_runtime_disable_action() from
+devm_pm_runtime_enable() then calls pm_runtime_disable() a second time
+during devres teardown.
 
-CPU0 (suspend_late)               CPU1 (kworker)
-device_suspend_late()
-  pm_runtime_disable()
-  pm_runtime_force_suspend()
-    dw_dp_runtime_suspend()
-      disable_irq(dp->irq)
-      clk_disable_unprepare(...)
-                                  dw_dp_hpd_work()
-                                    PM_RUNTIME_ACQUIRE_AUTOSUSPEND(...)
-                                    // RPM_TRANSPARENT returns 0
-                                    dw_dp_aux_transfer() <-- unclocked MMIO
+Because pm_runtime_reinit() does not reset dev->power.disable_depth, any
+probe failure after this point or driver unbind/rebind leaks disable_depth
+by one.  On reprobe, devm_pm_runtime_enable() leaves pm_runtime_enabled(dev)
+false, so dw_dp_probe() falls through into the manual resume branch and
+runtime PM stays permanently broken for the device until reboot.
 
-Because PM_RUNTIME_ACQUIRE_AUTOSUSPEND() passes RPM_TRANSPARENT,
-rpm_resume() returns 0 without resuming the controller whenever
-dev->power.disable_depth > 0.  If dw_dp_hpd_work() is already running when
-pm_runtime_force_suspend() executes, clocks are gated underneath it as
-well.
+[ ... ]
 
-Accessing DP registers after clocks and the VO0 power domain are disabled
-can cause a bus hang or SError on RK3588/RK3576, or hang
-dw_dp_aux_transfer() waiting on a disabled IRQ.
+> +	dw_dp_init_hw(dp);
+> +
+> +	/* Wait for controller HPD debounce */
+> +	regmap_read_poll_timeout(dp->regmap, DW_DP_HPD_STATUS, value,
+> +				 FIELD_GET(HPD_HOT_PLUG, value), 1000, 200000);
+> +	regmap_write(dp->regmap, DW_DP_HPD_STATUS, HPD_HOT_PLUG);
+> +
+> +	enable_irq(dp->irq);
 
 [Severity: Medium]
-Can an asynchronous USB-C OOB HPD notification in dw_dp_bridge_oob_notify()
-race with pm_runtime_force_suspend() and pm_runtime_force_resume()?
+Does this unconditional poll on HPD_HOT_PLUG cause a 200ms blocking stall
+whenever no rising HPD edge occurs?
 
-The Type-C DP altmode driver runs dp_altmode_work() on the non-freezable
-system_percpu_wq with no system PM synchronization.  Like dw_dp_hpd_work(),
-dw_dp_bridge_oob_notify() relies on PM_RUNTIME_ACQUIRE_AUTOSUSPEND(), which
-does not resume the device or wait for an in-progress force-resume while
-runtime PM is disabled across suspend_late through resume_early.
+HPD_HOT_PLUG is a write-1-to-clear edge bit, so it never asserts when no
+sink is connected or when the controller shares a power domain that stays
+powered across suspend (such as RK3588_PD_VO0 shared by dp0 and dp1).  This
+adds a 200ms stall during boot probe when !pm_runtime_enabled(dev), and
+holds global dev->mode_config.mutex and connection_mutex for 200ms on every
+dw_dp_bridge_detect() call for an unplugged suspended USB-C port.
 
-CPU0 (suspend_late)               CPU1 (kworker)
-device_suspend_late()
-  pm_runtime_disable()
-  pm_runtime_force_suspend()
-    dw_dp_runtime_suspend()
-      clk_disable_unprepare(...)
-                                  dp_altmode_work()
-                                    dw_dp_bridge_oob_notify()
-                                      PM_RUNTIME_ACQUIRE_AUTOSUSPEND(...)
-                                      // RPM_TRANSPARENT returns 0
-                                      regmap_read_poll_timeout(...)
-                                        <-- unclocked DW_DP_HPD_STATUS read
+On USB-C OOB disconnect while suspended, dw_dp_bridge_oob_notify() sets
+dp->usbc_hpd =3D false before resuming, so dw_dp_runtime_resume() drives HPD
+low, stalls 200ms polling HPD_HOT_PLUG, and leaves HPD_HOT_UNPLUG uncleared
+to fire a spurious interrupt once enable_irq(dp->irq) runs.
 
-Polling DW_DP_HPD_STATUS with apb_clk and the power domain off risks a bus
-hang or SError.
-
-During pm_runtime_force_resume(), dw_dp_runtime_resume() also reads
-dp->usbc_hpd without locking and calls hpd_sw_cfg(), which can race with a
-concurrent dw_dp_bridge_oob_notify() and overwrite a newer HPD state with a
-stale value.
-
-[Severity: Medium]
-Will this add a synchronous 200 ms stall to dpm_resume_early() for every
-unplugged native DisplayPort controller?
-
-On non-USB-C boards, dw_dp_bridge_attach() holds a runtime PM reference
-permanently, so usage_count is 2 during suspend_late.
-pm_runtime_force_suspend() therefore sets needs_force_resume =3D true and
-forces dw_dp_runtime_resume() to run during dpm_resume_early().
-
-Because async suspend is not enabled on this device, dpm_resume_early()
-runs synchronously on the main resume thread and hits the unconditional
-200 ms HPD_HOT_PLUG poll in dw_dp_runtime_resume().  With no monitor
-attached, HPD_HOT_PLUG never asserts, delaying every system resume by
-200 ms per unplugged port (up to 400 ms on RK3588 with two controllers).
-
-[Severity: Medium]
-Are native DisplayPort plug and unplug events during system sleep lost on
-resume?
-
-When pm_runtime_force_resume() runs dw_dp_runtime_resume() on a non-USB-C
-port, dw_dp_runtime_resume() polls DW_DP_HPD_STATUS and unconditionally
-clears HPD_HOT_PLUG before calling enable_irq(dp->irq).  A monitor plugged
-in during sleep has its hotplug interrupt swallowed, and a monitor
-unplugged during sleep generates no unplug transition when the controller
-powers back up.
-
-Because dw-dp advertises DRM_BRIDGE_OP_HPD and does not implement
-hpd_enable, drm_mode_config_helper_resume() -> drm_kms_helper_poll_enable()
-skips polling the connector.  A newly attached display stays blank and a
-disconnected one remains stuck as connected until re-plugged.
-
-Notifying HPD on system resume, as dw_hdmi_qp_rockchip_resume() does with
-dw_hdmi_qp_hpd_notify(), would recover plug state changes across sleep.
-
-[Severity: Medium]
-Do the new system sleep callbacks silently become no-ops after a driver
-re-probe or unbind/rebind due to a leaked pm_runtime disable_depth?
-
-dw_dp_probe() registers both devm_pm_runtime_enable(dev) and
-devm_add_action_or_reset(dev, dw_dp_force_suspend, dp).  On teardown (such
-as a late probe failure, sysfs unbind/rebind, or
-CONFIG_DEBUG_TEST_DRIVER_REMOVE), dw_dp_force_suspend() calls
-pm_runtime_force_suspend() -> pm_runtime_disable(), and then
-devm_pm_runtime_enable()'s cleanup calls pm_runtime_disable() a second
-time, leaving dev->power.disable_depth at 2.
-
-pm_runtime_reinit() does not reset disable_depth, so on re-probe
-devm_pm_runtime_enable() only decrements it from 2 to 1 and runtime PM
-stays disabled.  dw_dp_probe() then falls back to calling
-dw_dp_runtime_resume() manually while runtime_status stays RPM_SUSPENDED,
-causing both pm_runtime_force_suspend() and pm_runtime_force_resume() to
-return early without suspending clocks/IRQ or restoring USB-C HPD state.
-
-Using raw pm_runtime_enable() alongside dw_dp_force_suspend() (or avoiding
-pm_runtime_force_suspend() in the devm cleanup when using
-devm_pm_runtime_enable()) would keep disable_depth balanced.
+[1] https://lore.kernel.org/r/20261122152148.GC2881876@killaraus.ideasonboa=
+rd.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-synopsys-d=
-w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D16
+w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D14
