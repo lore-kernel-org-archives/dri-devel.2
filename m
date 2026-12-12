@@ -2,89 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A9F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A207C606A31A
 	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=G6DvunWi
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=NS9LslLo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE03010EE38;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E869F10EE24;
 	Sat, 12 Dec 2026 16:37:16 +0000 (UTC)
-Received: from outbound.mr.icloud.com (mr-2002l-snip4-5.eps.apple.com
- [57.103.68.218])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F04C10EA00
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 11:10:40 +0000 (UTC)
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id
- 219B31800151; Sat, 12 Dec 2026 10:34:33 +0000 (UTC)
-X-ICL-RepId: 01a269d1-9ac2-7597-a73e-a6c0a3842f38
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org;
- s=sig1; t=1797071675; x=1828607675;
- bh=AmJ5XMzFstpVNtsbz6ScR4d4vVohDZS/WHSQnU2HyhQ=;
- h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:x-icloud-hme;
- b=G6DvunWih1viqH0Q3LDtpBRE6OigtPZ7yqq620znlrTBP4wGNJ72W//dyb579F5S8jj+sQvIc2eI6g1gXt+QvaXpZS5y617Otj2TuEGnhbWC5Hh6UeaeF6xiZWNQIBtVNL2+D7fVbQDz/Lq+aRcWoVxvY+i8N7zNA/D8xjnVix/G/+sLnl1a7B3fNXSooRx4DS4hNzRB7yGgH8riRW0R4wZkO1CMwCWcs9t6/dj70w3gKVze6z6sOLWVQ5QgtKb156zpZFFmFV//aJV//7v+yKqraRZYlw0y6sF+girP5kP/Bo7hiPVP7ssSdMT+oigp8zhpxFjBQ8z29mRPKssq3Q==
-mail-alias-created-date: 1786334582283
-Received: from [100.86.161.70] (unknown [17.156.200.36])
- by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id
- 17CC91800205; Sat, 12 Dec 2026 10:34:31 +0000 (UTC)
-From: Ryan Murray <ryan@aurorasilicon.org>
-Subject: [PATCH 0/4] drm/radeon and amdgpu: fix CPU accesses to VRAM on arm64
-Date: Sat, 12 Dec 2026 21:34:27 +1100
-Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
+X-Greylist: delayed 1878 seconds by postgrey-1.36 at gabe;
+ Sat, 12 Dec 2026 11:46:53 UTC
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA84210E3EA
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 11:46:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+ s=s201512; t=1797076011;
+ bh=T6zO3GnwX0RB0usDwPYbkYQMdpYq9eW7BgjsBdk/+hg=;
+ h=From:To:Cc:Subject:Date;
+ b=NS9LslLoP4Zrx+qr9kZePsjXoUHXb3vh3B/QgT9qov3qk5Lk11zw0LkR1nuB0+LrX
+ 7i1yUTrmYHxLTy/uqugLEnt3Wvq65qsf7fnE0j11VN5QUNYmO6YKNSKccTdEI6xC5x
+ VvYwUbYXVSXIpaIv02eVjiTgq3Kv+a3A75h4fy6Y=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+ by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+ id 3DD01ECD; Sat, 12 Dec 2026 19:15:29 +0800
+X-QQ-mid: xmsmtpt1797074129t51ny0h08
+Message-ID: <tencent_2CE61F0AC870302E1D215140EC579EBC3807@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+AtsQttOscndToMFUj+kpzwA1uqh+OCuugc/5X80HrFEQryUSl/
+ hMCxBsufNOSPdINBQQ9Ks/Wwm4jLpWCuTGRvw5/MwC6D6/CSby2kauNhXgkeQTRPTEvQjngwE/ph
+ A3wm+/r3+7YG8nFCpdGdXO4C5MLiw2WyTDPs6+B0RO9cUx1NeQZLgBF3TPsfID2QwwDn4G/44vLi
+ yldJQLa2EcnbF1pJ511Yx+IUYt0C0e/NbKfYJVhhu5Ulo+WRpBPLpd4VpDhvD1gTNKqFRyM5qS1L
+ DNW+ctweUnRsj9wfXuhh+hZp3TuR9zgClliKsgOMKrLsTtitiVHjI2aPoSYhwFjytrjrY5aV3glS
+ 2E6oCFihuVCHQf4MOYVPQrnKalSwNOW75kvy8eslP2mWn4/wIa2Ydpnx1JhxO0uHhAOZEFrdb79N
+ //bPZbN9LkL8yNUyj6se0NejEoN6k7AoViZeVevgpjap8BbQvfgFrJo3mUo1N25dKjCQI0cunM7N
+ fqoEUz1KSsduZ6o/bT/A+5lvDmONpDe6n+SK4EpkRzNt83tL+nlP/mVboGrn3/aMA6WW1SfOE2CL
+ q7Ff7H+6JkagogZFJkTQVehHldvP2YsvLuVSRX159f5waf2u6SsfU5M0E3yBIfaI4fgR7W52yMBW
+ xCmYCOYX+rfRDj/iwrmHU7COcWyepxxCk+wrdq/syVI9PWSCpseLh7K8crNxpW4YIR/ngaizC9Su
+ I1V2s/scFnUyJEf8/ZNT7XuQQLcsfc3hAIrcoSdUqk5C8fdNKw33e1Ua6e+HDzLm09RWNA1GPUNx
+ 6yAU/6a99+N0X3T7tQGLoPmVDiy/cHPADygaa4bv2Zr9RvMN4q1wQTQlbsaaIrRTZCdM+dmwk5Xb
+ JkVNzRAo+x6jk8IgbzKcvRk0ssQOSsZvt64u6oY4m5F6gAVkIM57Nh0jLVJLfW2Wh/l6wwMF4Ry/
+ NMhzzOjN9Z7wAtqbfIBbs+G7QRvc4TYRc84uT03+wFTR3WKMU4sp4BE2CRdg3NBORJRbIi9+vv4D
+ VI5EW+xvzWUDB8k9NsgZQMkb6DL6ihjDmrKqWjJAXqxwmzaN0Fx4trpYVrVU5XobVLqL9MpgrmJc
+ nUxPoyK/ooNO/5JPW09+240Jik8w==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Vladimir Zapolskiy <vz@kernel.org>, dri-devel@lists.freedesktop.org,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH] drm/bridge: dw-hdmi: Fix use-after-free during device removal
+Date: Sat, 12 Dec 2026 11:15:27 +0000
+X-OQ-MSGID: <20261212111527.1827833-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WNQQrCMBBFr1KydrAJtohXERfTZNpENCkzbamU3
- t1Ewb3L9/m8tykhDiTqUm2KaQkSUsygD5WyHuNAEFxmZWrTaqMNjDhZ7ziN4PgJjI5ShFnyDxK
- gtSSSWKBPDJMnWCzB8GhOLzgTamx1WzfYqKwfmfqwftLX25dl7u5kp9Irjw6ztmOM1pfpVz7+W
- S4ete9v10JaduwAAAA=
-X-Change-ID: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
- Ryan Murray <ryan@aurorasilicon.org>
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX0rzPL8vWt3cY
- N8xsllCISwb0OJGAU/CFysjVI9akihuwAmoEy0rfO+z21Iv1I0xrZ5Y9fz5oyseeTpVMDE5fpMH
- J6pjBmcNzJ1EbVr8+F1KZPKen4Z/9WYCmAZG8VdwpLrYq8DGHoyizlMjZLfDRl+9V+WC/mBy8V5
- rzKRfnaDytDtuk7QXwxoBNeVKBHNXv0kC3veOdkQtUPwnuTTmDjq41LL2x5FgLtM2KbnxNpSTeT
- zxXlMMCJYDu70wTcnX/5Art4iGLbFDtdKr/0yduhTth46uj+ZOIPVRTUJBAbHALHt3o0HeZc712
- WNF8QeSzSKuCzblxjsYwLAgn/3yan4Xm14jKAVjA86pvYndxuB4QbSeAI7kwwk=
-X-Proofpoint-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
-X-Authority-Info-Out: v=2.4 cv=NddzRGD4 c=1 sm=1 tr=0 ts=6b1d233a
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22 a=sDovXfaXSf7fhjjRrxC9:22
- a=CKCxWeCRAAAA:8 a=Odd-irbtAFhHJkxYSJwA:9 a=QEXdDO2ut3YA:10
- a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-ORIG-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX1NXY25VHHPcs
- 4ZW5ATesyGNfjjfPlqV/LY0xsa8c08AhygE13VmJ08G1CwXrXvmHWDoAIiljQhqIV24fpBkmYEf
- c1o5qdWgbzNnEHZ6rIiQHqi4Hksk+Ws=
-X-JNJ: AAAAAAABFVwV4IQAOvIyRk4ZfGX2o0NC/dZYdvGPextRbXwcO87wWlS0DukGG+VBN6VvDs
- II4Xivxj3KSshaPQsKFhfkSvZXOwMmL/qTSj5jPhc4p9DHqk9o2fMyTD+13dLm/gtKmKQi
- f91CLLyE6T5R6nZ9vdOF0qOwnXX19l95VP3mqPNTnZl/YU/0cqGWJhZaRUrxDfxw0gMnwx
- DSp3ToULa2q6pOOWYNaJPjxPWWrN/bxA8fx1JV76sMZ+05MdZYJ3Yd4zj1Qm88qCRqAo5I
- xCSD7Cgu0cJGVh1ffrH5ev/AtCmeZXC2HQbqXvZAsqbLlWLuijAzRSD2djam+gcw2YtP4O
- 5lu64GOJ2mj60CnREoLtc2Jzl19FOYYfz2p/4CipWpy4yFa76/stwrOVprnG2P68Kpg5Jh
- m2L8iZYouG7IgiiSYrnOhSwPqzHc9UmZnu3Yr63hdcDDzPYLrQbvdH9YhrGvUpeDXIPXzr
- LzsqzsrJYe6xyUzgtQUVVSvsI9I4wnccAFXhx6XfiOEFcokY8YYG1Txp0TJV4H9OYSQemB
- nijcFyWXGDZVpD12vkCSNXOXd/OV1nITkRohdwM62scEtpKQz3yOXQ26aLZQCIihJ+xRXj
- DLdD7j9lvU769xvLhxhegWDKZ48H0S24Wg2XkoQc0tRducwGgkAls9cW5Jj83r38jqq3dQ
- 5TUhCsJRG6crTiZrd75Fc1cLiX+vRC1V2KBMo5/DqotjhhUg80E3iWb/Vm92I4dNkbLiJN
- gY5dnCqRs7Zu+4meUn3Oeo834lNT3w5ocvTIYF03p7qumVcEgviTNwdTrKB2Zl9uy0ZyvP
- UsOpn/Fw8G7calyvzbwhzLg+fj9xLF2Y3PIKZ8/pTQtt6QVcz86cNyeyqVb5map7BfoONP
- 7moSsIpa72kyLPALYcdZhWoBxZ938ZLx1gn/6uMCXjEtXPRO62rm4o4LKVmfGEyy2HjtLT
- eidT4xYFwTlN2oT/SA7SoqobdoQHrsBAdGJ2RhQSzE8qkVioIqkEdQNACmmPdcug+3HXqr
- UiywIDaT2fIQ/hRh2fYoyyTJfH1R9cJ96pZ+ETVOdCuqDvH7Zx2GvE9k0IY5zV6Dl1KMer
- tn3Y4jrbXs2F2irQnHN/QAYpSuSsQg1ZeR2GpMJfQr3aVzDAdqJ/x/KcJ9IhzxpO8MwQRy
- gWZjiDYUg5sj4gdb4rYz/C12ADfMeTHMbkj2USVkmT5RgAvnReVYhPFmBkrzYtWiXgpBGz
- yjSGypoOjiIK3F6E4DRNXllY09FSq2LEgNd0i5xwAhbx44dEcAND9IHkUBxgrxNOJ3XnCY
- 2SHqr9Q480YwlFIrTtFSgc0SB+XHk4Jw8b431N+whF04Rf4PgseY0Uz+PHS/9mIrjid9c3
- 7dMbe5Mk43hmRnMeckzsexvQScuGxLexpzF6XD2R6/IacTs=
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sat, 12 Dec 2026 16:37:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -97,113 +74,79 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The problem
+dw_hdmi_probe() requests a managed IRQ before allocating the internal
+I2C adapter state. dw_hdmi_remove() leaves the IRQ registered, so devres
+frees the I2C state before freeing the IRQ. With CONFIG_DEBUG_SHIRQ
+enabled, __free_irq() invokes the shared IRQ handler, which can access
+the freed I2C state.
 
-radeon and amdgpu write to a few buffers in VRAM with plain memset(),
-memcpy() and pointer stores. Those buffers are reached through the
-PCI BAR, so they are I/O memory. x86 generally tolerates this. arm64
-does not: memset() may zero memory with DC ZVA, and the compiler may
-merge stores into wide or unaligned accesses. Neither is allowed on
-a Device mapping, and DC ZVA also failed on a write-combined BAR
-mapping.
+  BUG: KASAN: slab-use-after-free in dw_hdmi_hardirq+0x280/0x340 [dw_hdmi]
+  Write of size 1 at addr ffff8880118b8a40 by task insmod/99
+  Call Trace:
+   dw_hdmi_hardirq+0x280/0x340 [dw_hdmi]
+   __free_irq+0x3d1/0x580
+   free_irq+0x85/0x140
+   devm_irq_release+0x37/0x80
+   devres_release_all+0x10a/0x180
 
-We hit this with a Hawaii R9 390X (1002:67b0) in a Thunderbolt 5
-enclosure attached to an arm64 host (14-inch MacBook Pro, M5 Pro,
-K114s) running a downstream 7.3.0 kernel:
+Keep the IRQ available until the audio and CEC devices are unregistered
+and I2C teardown completes, so pending DDC transfers can still complete.
+Save the IRQ number during probe and explicitly free the managed IRQ at
+the end of dw_hdmi_remove(), before devres releases the I2C state.
 
- - radeon panicked with an asynchronous SError while clearing the
-   VCE firmware buffer.
- - amdgpu took an alignment fault (DC ZVA) clearing the GFX7 HPD
-   EOP buffer, and, once that was fixed, another alignment fault
-   on an eight-byte store at offset 12 while building a UVD message.
-
-The approach
-
-Switch these accesses to the I/O helpers (memset_io(), memcpy_toio(),
-memcpy_fromio(), writel()). Patches 2 to 4 do this only when the
-buffer's live mapping is I/O memory, and keep memset()/memcpy() for
-buffers in system RAM. The bytes written, their offsets and the
-buffer sizes are unchanged.
-
- 1. radeon: upload the VCE firmware (including the VCE 1.0
-    signature block used by SI) with I/O helpers. This BO is always
-    pinned in VRAM, so no check is needed. Stands alone.
- 2. amdgpu: clear the GFX7 HPD EOP buffer with memset_io() when its
-    kmap is I/O memory. Adds a small helper,
-    amdgpu_bo_kmap_is_iomem(), that asks TTM whether the live
-    mapping is I/O.
- 3. amdgpu: build the UVD create/destroy message headers in RAM and
-    copy them into the BO with the right helper.
- 4. amdgpu: read the GART reset marker with memcpy_fromio() when
-    the GART table is in VRAM. This one was found by reading the
-    code, not from a crash.
-
-Patches 3 and 4 use the helper from patch 2.
-
-On x86 the generated instructions for these accesses can change,
-but the data written, the allocations and the reset decisions are
-the same. No map, unmap or free operation is added.
-
-Tool use
-
-LLM coding assistants helped port the fixes to amd-staging-drm-next,
-assist commit messages, and review the series. I have reviewed the changes.
-
-Testing:
-Hardware (downstream 7.3.0 kernel, M5 Pro host, R9 390X over
-Thunderbolt 5): with the downstream versions of these fixes, radeon
-passed all eight ring and eight IB tests and rendered with radeonsi.
-With amdgpu, UVD and VCE initialized, no further IB test error was
-logged, the card rendered with radeonsi and enumerated in RADV.
-
-Not tested on hardware:
- - This port to amd-staging-drm-next itself. Upstream does not yet
-   support the M5 Pro host, so it could not be booted.
- - The SI VCE 1.0 upload path in patch 1 (Hawaii uses the other
-   loader).
- - The GART reset path in patch 4. No reset was reproduced.
- - Any x86 GCN system.
-
-Build checks: the affected objects were built with GCC and W=1 for
-arm64 and x86_64 after each patch. Sparse and Smatch reported no
-new diagnostics.
-
-To reproduce on a similar setup, build both drivers as modules with
-CONFIG_DRM_AMDGPU_CIK=y, keep them from loading at boot, capture
-output over netconsole, then on separate boots load one driver:
-
-    modprobe radeon cik_support=1
-    modprobe amdgpu cik_support=1
-
-and compare probe and ring/IB results before and after the series.
-
+Fixes: 3efc2fa3b777e ("drm: bridge/dw_hdmi: add dw hdmi i2c bus adapter support")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-Ryan Murray (4):
-      drm/radeon: use I/O accessors for the VCE firmware upload
-      drm/amdgpu: clear the GFX7 HPD EOP buffer with I/O accessors
-      drm/amdgpu: use I/O accessors for UVD messages in VRAM
-      drm/amdgpu: use I/O reads for the GART reset marker in VRAM
+Tested on Linux 7.4-rc6 (292ac9b693fa0ccb541abb54c60a8507507ce364)
+with KASAN and CONFIG_DEBUG_SHIRQ in a synthetic setup run as root.
+The unmodified driver reproduced the UAF. Three runs with the rebuilt
+patched module each completed with a successful IRQ injection and no
+target UAF or kernel WARN during teardown. A concurrent DDC transfer
+completed before I2C adapter deletion finished, without a wait timeout.
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 32 ++++++++-------
- drivers/gpu/drm/amd/amdgpu/amdgpu_object.h |  8 ++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c    | 62 +++++++++++++++---------------
- drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c      |  6 ++-
- drivers/gpu/drm/radeon/radeon_asic.h       |  2 +-
- drivers/gpu/drm/radeon/radeon_vce.c        |  8 ++--
- drivers/gpu/drm/radeon/vce_v1_0.c          | 50 ++++++++++++------------
- 7 files changed, 94 insertions(+), 74 deletions(-)
----
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
-change-id: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
+Physical HDMI hardware and unprivileged operation have not been tested.
+A reproducer is available privately on request.
 
-Best regards,
---  
-Ryan Murray <ryan@aurorasilicon.org>
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
+index e75b128fad2c..d1d8c0f3c36e 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
+@@ -138,6 +138,7 @@ struct dw_hdmi {
+ 	struct platform_device *audio;
+ 	struct platform_device *cec;
+ 	struct device *dev;
++	int irq;
+ 	struct dw_hdmi_i2c *i2c;
+ 
+ 	struct hdmi_data_info hdmi_data;
+@@ -3467,6 +3468,7 @@ struct dw_hdmi *dw_hdmi_probe(struct platform_device *pdev,
+ 					dev_name(dev), hdmi);
+ 	if (ret)
+ 		goto err_res;
++	hdmi->irq = irq;
+
+ 	/*
+ 	 * To prevent overflows in HDMI_IH_FC_STAT2, set the clk regenerator
+@@ -3608,6 +3610,8 @@ void dw_hdmi_remove(struct dw_hdmi *hdmi)
+ 		i2c_del_adapter(&hdmi->i2c->adap);
+ 	else
+ 		i2c_put_adapter(hdmi->ddc);
++
++	devm_free_irq(hdmi->dev, hdmi->irq, hdmi);
+ }
+ EXPORT_SYMBOL_GPL(dw_hdmi_remove);
+ 
 
