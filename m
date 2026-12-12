@@ -2,50 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F74C606A31D
-	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 07:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148DB606A31A
+	for <dri-devel@archiver.kernel.org>; Sat, 12 Dec 2026 07:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S5G6PVBa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RDx04/7l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB66810E212;
-	Sat, 12 Dec 2026 07:38:27 +0000 (UTC)
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com
- [45.254.49.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B85C910E212
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 07:38:20 +0000 (UTC)
-Received: from AAStation.lan (unknown [58.206.232.49])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70ac43e67;
- Sat, 12 Dec 2026 15:38:15 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Jonas Karlman <jonas@kwiboo.se>,
- stable@vger.kernel.org
-Subject: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler
- during bind
-Date: Sat, 12 Dec 2026 15:38:12 +0800
-Message-ID: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 67F4C10E327;
+	Sat, 12 Dec 2026 07:41:03 +0000 (UTC)
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com
+ [209.85.208.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C82D010E24D
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 07:40:56 +0000 (UTC)
+Received: by mail-ed1-f48.google.com with SMTP id
+ 4fb4d7f45d1cf-6bb06dc1fffso1866357a12.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 11 Dec 2026 23:40:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797061255; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Ln6tVLpWijI8zDhvo84oaAk5jocOGO6tSx1mWoh0/0n+G8Q+8dSGwZDLCSlTc7Jct8
+ LxY/XENazs+uMstNgpDoP6l++ZH60DhRmpoDoM+hkemc0sLMOfJp3nCHVH5BJVr/o1Dy
+ WY4q6/GjXpS82oSqaVBJfkgqw34mTne2vsGC1yzgz6ScHXWtcw/p2U4uaD2Jb5pESioo
+ ayVHv/CiWYWaXsm4ARekGEU44sf7VJc0odSiB1QsRhoHNMvx8juB/MPeDI0N3qTZHKKQ
+ dvWSSpboRfXOQLBdXnMV4r3vMPeuDeR0pdrXVuT+YXrdc+CWp+/arNXP09UY9Ww+mQ7p
+ AtJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+ fh=CDmullmFRQGnBa60vKHlO3a5t21qrKQ/TD6FPoCncoE=;
+ b=fCkLbu/WbdbDs+wW44I2Ooi7AKuCu2LjYfTo4tiTwEeCTsIxFuKGJSuV2pimT82a7D
+ D+KsF+QXC/k2VUquYIjOlrkpQfR5XwORfnRegy8/iWxELvYiWZzdSshiR4wyrH3rXwj6
+ ZcysTivDjup71a212r9zwUVZahnt46FOvP0pDA2rxFIyjWOwo2SZOu6hkgNcUf0Ne3mb
+ 6h7GVFRMuqGVm36AdCLAfA2SVFNTJx4YYrioF30ZF8ZkLfAMaDt5Jue/n/DgvSfhbcVm
+ Vpn/DkznQ3jUGx8Q1al1CVqwDZKTx82w0XT+MLwPfSf1vmsFclLYzRd31+THQLXpuHXi
+ 3Prw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797061255; x=1797666055; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+ b=RDx04/7lXPXFqmwCi+wTssrvaQbZ473Z3mcSrKGGYKmAF/mVwzy/D3N/fDrcv7VN5w
+ IedBG4bOd6qWbrFQn2jQ5mmtYHgVv2jbRyuNjY7jBVB+8K8KK+GCPToyMlybe0JJA2uT
+ Kr599SrlJhNgU3syBNXguXUcXFiZ15FzYQxz+ZwjhdB0N3PJFB2HVmlpO1mUUBoCcTu4
+ cIOzblaCLBaK0JYTPY7bGGkXNPslqp0p9Bh28WJu3ObNY2Os2F0PU1FcB9N5s7zZfUIu
+ 6b6jUTZAOCuTUdoXxl6iOmqt7v/fr1ob0Yli6kT2VSqMGRoDdaO8W9p0tD6synKSGV1Y
+ PD+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797061255; x=1797666055;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+ b=AbORIaiEWPqfD6QpCGMbuuyEkHvwTbR4H1CEPTwj+X6gZR3gCsUh8CGV4ldZ6EqcvX
+ hoO5FcPTYQIy7KxHqS2FDFDK/YIitQz9Cu7rdJv9Q/CW0QZI37Dz9vRZej82wXxQI2fS
+ RrScV+UY9yM1T1l4xi6l5Yhwo4lxzbzQGYpty3QeDAxqgezX3qLGLRrLt6f3l2JndG/V
+ sUBeT7sjPMobrd29hSfMPzi//vilkftAIdam48cD2AKYIdFaFHsr30phDxI6y+8p5kE8
+ 74fnrwwVAe4WqV73RcmFcSuwHXep/e8oOIiwvMqH1iHIQZzZL+WNvbDqRjiYQiYrDIyH
+ Hp4Q==
+X-Gm-Message-State: AB4q+uFTDg6SHb8QRL2iIuNIfnI2RYs64YsmTMqpRtKG4hRqTss6WfY3
+ c/dEF65KbqVCG/H73HJEzyVs02F937+yGseYifnFzQ4S0HgxQ8sbrp9tdmh8CIYTmypnnFO9MSo
+ JyZyMZdulX5ezalgL+uohfoA28wgIbQg=
+X-Gm-Gg: AZFdTZfpGz6aG40+UuDzAbGVOx1aX/B4VHc2fz1o4YvMld91HpmB9uww6p/eBo9iBFU
+ hAUcYvCBeST5Iq0Qj5kC60n5ts08oydj4RmnIKTg6PTkqAI/S1ALe02rk314dtmSWVoLmBhup3X
+ cO23LcMP+ZPlAJCroDeloyyfDHjo/6XScyseJzPulwcTM6O9Z5y+4nmnIhgTXhmcVRZXlh+trpO
+ UNwou+FuD3S19qyguiKKo52I2fmwD07ZBCIjDvzFfFGK74ZXiNhp9UHyFt+RHPi2gBCdXDNTokh
+ lZDOO4iO0BeiAbxw+Rcj058lFkhcu94HES+CPWChVAooYfKawDzk07k5wof4J3bHTcMhicFPvP+
+ HwmARsZSnjvfvN0PaPewy0vuYxokRnDwkT1VZcG4x4MSRhI8Hu7UwLedJhTca2wEnSyZgwKQsu4
+ q7CdRIUYvqxTle
+X-Received: by 2002:a05:6402:3550:b0:6b8:7775:515b with SMTP id
+ 4fb4d7f45d1cf-6c36bcbd092mr397511a12.8.1797061255037; Fri, 11 Dec 2026
+ 23:40:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269302f0403a1kunm2b809d0610bbdc
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSUJOVh4aT0IaTRgeQhhCH1YeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
- NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
- b=S5G6PVBaNYKMoCSTOdFqI0WCtPBCLLpwrdm9OPxAj5CKKBhjXL2C8aISXN10Va5HXUjXqSBeaOIyuBD9peayaqtcnvefCIC+7M3vBsMetGCs+GOYjwBi66fdxrMGEdVO4ZLRzxxxdTAA60QY5NspyBl8lkPGSAB07Rv/D56J+z0=;
- s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
- bh=QQd1wWeGEnUrDWrI79GqUjKbgVigygh9aEFocofVQ/Y=;
- h=date:mime-version:subject:message-id:from;
+References: <CGME20261119223849eucas1p1ead1f9ecc9bab76245a4cb6cb91d8e00@eucas1p1.samsung.com>
+ <20261119223843.3694307-1-m.szyprowski@samsung.com>
+In-Reply-To: <20261119223843.3694307-1-m.szyprowski@samsung.com>
+From: Inki Dae <daeinki@gmail.com>
+Date: Sat, 12 Dec 2026 16:40:18 +0900
+X-Gm-Features: Aa3M54psQuhXi1qnwZhw5pq2V-Xwo6DLmyISV6baOZfi-_UOW3rSNMZxGVuI4Fc
+Message-ID: <CAAQKjZPTf9CZB-z3E=7rg4fRGijGARNbBA4LWHEY25jwab63zA@mail.gmail.com>
+Subject: Re: [PATCH] drm/exynos: dp: Enable pipe clock from encoder
+ enable/disable callbacks
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
+ Jingoo Han <jingoohan1@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,93 +103,173 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
-meson_dw_hdmi->bridge without checking them, but the handler is
-runnable long before either is assigned: devm_request_threaded_irq()
-in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
-dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
-end of bind(). bridge->dev is set later still, by drm_bridge_attach()
-when the encoder attaches, so it is NULL even after ->bridge itself
-is valid.
+Hi Marek,
 
-An HPD event latched inside that window wakes the thread and it
-dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
-and the line is requested IRQF_SHARED, so any other device on the line
-can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
-NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
-reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
+I've merged this patch into a temporary branch[1]. Since my previous
+pull request is still pending, this patch will be included in next
+Wednesday's pull request.
 
-Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
-after an interrupt raised inside the window:
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos.git/=
+log/?h=3Dexynos-drm-fixes-next
 
-  BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
-  Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+Thanks,
+Inki Dae
 
-  Call Trace:
-   <TASK>
-   __mutex_lock+0x104/0x1510
-   dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
-   dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
-   irq_thread_fn+0x45/0xb0
-   irq_thread+0x28f/0x4b0
-   kthread+0x1dc/0x220
-   ret_from_fork+0x3ca/0x530
-   </TASK>
-
-Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
-->bridge->dev are all in place. HPD edges arriving before bind
-completes are dropped, the same way the Synopsys driver keeps its own
-HPD handler out until hdmi->bridge.dev is set. A separately posted
-guard on ->bridge alone does not cover the bridge->dev == NULL crash.
-
-Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
-from unmodified sources. In a QEMU stub environment the window is held open
-by a kretprobe that busy-waits 3000 ms right after the
-devm_request_threaded_irq() call in the bind path returns, and a stub
-module registers a fake platform device for the driver (fake registers on
-reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
-and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
-inside the window. With the unmodified driver and the widened window this
-crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
-a page-fault oops). Two further runs crashed at the second consumption
-point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
-of them without widening, i.e. the natural window was tried and hit.
-With only this change applied, the same procedure completes bind() with
-no report. The patched module build is warning-free with W=1 on the v7.3
-baseline tree the patch targets. Applied on torvalds/master
-b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
-runtime-tested there. A reproducer is available privately on request.
-
- drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-index eb33c70f29c3..bd82cba611cf 100644
---- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
-+++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-@@ -524,6 +524,10 @@ static irqreturn_t dw_hdmi_top_thread_irq(int irq, void *dev_id)
- 		if (stat & HDMITX_TOP_INTR_HPD_RISE)
- 			hpd_connected = true;
- 
-+		if (!dw_hdmi->hdmi || !dw_hdmi->bridge ||
-+		    !dw_hdmi->bridge->dev)
-+			return IRQ_HANDLED;
-+
- 		dw_hdmi_setup_rx_sense(dw_hdmi->hdmi, hpd_connected,
- 				       hpd_connected);
- 
--- 
-2.43.0
-
+2026=EB=85=84 11=EC=9B=94 20=EC=9D=BC (=EA=B8=88) =EC=98=A4=EC=A0=84 7:39, =
+Marek Szyprowski <m.szyprowski@samsung.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=
+=84=B1:
+>
+> The FIMD -> DP video (pipe) clock is switched from the analogix_dp
+> runtime PM callbacks through plat_data->power_on()/power_off(). This
+> only works if the DP device runtime suspends while the encoder is still
+> attached to the CRTC, i.e. synchronously from the bridge disable path,
+> and runtime resumes from the bridge enable path. Otherwise power_off()
+> bails out with -EPERM because encoder->crtc is already NULL, the FIMD
+> driver keeps its cached dp_clk_enabled state set, and after FIMD loses
+> power during system suspend the clock is never enabled again. Enabling
+> the bridge on resume then fails on Exynos5250 Snow:
+>
+>   exynos-dp 145b0000.dp-controller: Timeout of slave video streamclk ok
+>   exynos-dp 145b0000.dp-controller: unable to config video
+>   [drm:analogix_dp_bridge_atomic_enable [analogix_dp]] *ERROR* dp commit =
+error, ret =3D -110
+>   exynos-dp 145b0000.dp-controller: failed to set bridge, retry: 0
+>   ...
+>   exynos-dp 145b0000.dp-controller: too many times retry set bridge, give=
+ it up
+>
+> This happens whenever the DP device stays runtime active across the
+> display disable, for example when runtime PM is blocked by writing "on"
+> to its power/control sysfs attribute. Since commit f2b556e3dad6 ("PM:
+> runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
+> it also happens by default, because pm_runtime_put_sync() in the bridge
+> disable path now only schedules an autosuspend after the 100ms delay and
+> the device is runtime suspended only later by
+> pm_runtime_force_suspend().
+>
+> Tie the pipe clock to the display state instead of the DP device power
+> state: enable it from the encoder .enable callback and disable it from
+> the encoder .disable callback. The atomic helpers call them after the
+> CRTC is enabled and before the bridge enable, and after the bridge
+> disable and before the CRTC disable, so the FIMD is active, the clock
+> is running when the analogix DP configures the video input, and
+> encoder->crtc is valid in both cases. This also matches the other Exynos
+> DRM drivers, which switch the pipe clock from their enable/disable
+> callbacks.
+>
+> Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to=
+ bridge directory")
+> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY powe=
+r handling into runtime PM")
+> Closes: https://lore.kernel.org/all/av9AkwQDhB7O4wgl@google.com/
+> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> ---
+> This patch has been developed with LLM assistance and have been tested
+> on the real Exynos5250-based Snow Chromebook device.
+>
+> Best regards
+> Marek Szyprowski, PhD
+> Samsung R&D Institute Poland
+> ---
+>  drivers/gpu/drm/exynos/exynos_dp.c | 41 +++++++-----------------------
+>  1 file changed, 9 insertions(+), 32 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/=
+exynos_dp.c
+> index 4db7400c8a23..8beae1132dfa 100644
+> --- a/drivers/gpu/drm/exynos/exynos_dp.c
+> +++ b/drivers/gpu/drm/exynos/exynos_dp.c
+> @@ -32,8 +32,6 @@
+>
+>  #include "exynos_drm_crtc.h"
+>
+> -#define to_dp(nm)      container_of(nm, struct exynos_dp_device, nm)
+> -
+>  struct exynos_dp_device {
+>         struct drm_encoder         encoder;
+>         struct drm_device          *drm_dev;
+> @@ -43,39 +41,20 @@ struct exynos_dp_device {
+>         struct analogix_dp_plat_data plat_data;
+>  };
+>
+> -static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *pla=
+t_data,
+> -                               bool enable)
+> -{
+> -       struct exynos_dp_device *dp =3D to_dp(plat_data);
+> -       struct drm_encoder *encoder =3D &dp->encoder;
+> -
+> -       if (!encoder->crtc)
+> -               return -EPERM;
+> -
+> -       exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable)=
+;
+> -
+> -       return 0;
+> -}
+> -
+> -static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
+> -{
+> -       return exynos_dp_crtc_clock_enable(plat_data, true);
+> -}
+> -
+> -static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
+> -{
+> -       return exynos_dp_crtc_clock_enable(plat_data, false);
+> -}
+> -
+>  static void exynos_dp_mode_set(struct drm_encoder *encoder,
+>                                struct drm_display_mode *mode,
+>                                struct drm_display_mode *adjusted_mode)
+>  {
+>  }
+>
+> -static void exynos_dp_nop(struct drm_encoder *encoder)
+> +static void exynos_dp_enable(struct drm_encoder *encoder)
+> +{
+> +       exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), true);
+> +}
+> +
+> +static void exynos_dp_disable(struct drm_encoder *encoder)
+>  {
+> -       /* do nothing */
+> +       exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), false);
+>  }
+>
+>  static const struct drm_encoder_funcs exynos_dp_encoder_funcs =3D {
+> @@ -84,8 +63,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder=
+_funcs =3D {
+>
+>  static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_fu=
+ncs =3D {
+>         .mode_set =3D exynos_dp_mode_set,
+> -       .enable =3D exynos_dp_nop,
+> -       .disable =3D exynos_dp_nop,
+> +       .enable =3D exynos_dp_enable,
+> +       .disable =3D exynos_dp_disable,
+>  };
+>
+>  static int exynos_dp_bind(struct device *dev, struct device *master, voi=
+d *data)
+> @@ -170,8 +149,6 @@ static int exynos_dp_probe(struct platform_device *pd=
+ev)
+>
+>         /* The remote port can be either a panel or a bridge */
+>         dp->plat_data.dev_type =3D EXYNOS_DP;
+> -       dp->plat_data.power_on =3D exynos_dp_poweron;
+> -       dp->plat_data.power_off =3D exynos_dp_poweroff;
+>         dp->plat_data.ops =3D &exynos_dp_ops;
+>
+>         dp->adp =3D analogix_dp_probe(dev, &dp->plat_data);
+> --
+> 2.43.0
+>
+>
