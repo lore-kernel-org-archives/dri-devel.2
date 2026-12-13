@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C277C606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 22:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97F8606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 22:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwgqb352
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoqVIxx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3051D10E72C;
-	Sun, 13 Dec 2026 22:47:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0940D10E72C
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 22:47:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1BF1010EB64;
+	Sun, 13 Dec 2026 22:49:19 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C254A10EB64
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 22:49:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 01ADC609E8;
- Sun, 13 Dec 2026 22:47:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343741F00936;
- Sun, 13 Dec 2026 22:47:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9362144174;
+ Sun, 13 Dec 2026 22:49:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953EF1F00936;
+ Sun, 13 Dec 2026 22:49:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797202055;
- bh=gjwx199eX1dPUh8WPYEJdMbSMxrUNwybLMbXE+VhnUE=;
+ s=k20260515; t=1797202152;
+ bh=gRk2TnxKVLnQO1mZd5opIJY6G5T74xVR/xxV5DkCMKE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=kwgqb352vQ9+aTBnQKxV7xuQ8K1oh4vVHcQCRe0YkmdtIS1i6sGg6jncDPFCs27qe
- LXf1XKNgUnqgORKce8W4ZQDzT2NkLTSQuUA/qRA7icSMvG1U7Qu+/UVIeFya7bkk2o
- pxhFrcbul14VL65Qwxyr4qJ0oQX60NwIfy/zGcxffZtp4ukxMtxFdAMs+8NOgD8qm0
- IpBJRU3i8HqfxKAa9RIPMTv1VVpoAKuulQOWhG8yhujyfM8h8i3V9DDJ1iODo9nT/J
- kJ98vPOD6B4yGYB6LG/TGE8gf5qoKPUE1bFvTpsSQkENLYbEh8rEmnlLZV2feB5RrO
- XFVqe3j+Ef+Dg==
-Message-ID: <sashiko-outbox-267374@kernel.org>
+ b=HtoqVIxxj1Pfn/tBcwsf28x4Wx99dhpOJu/z5i30jz4T8fh+f0ZhZerScflmP1VbH
+ UiWurvdfDvhAgQlo1HrA5n4R5LdNOcFhBuaQGyZd8E/vInRx9wUMlOwutNvCS5FKx/
+ g2GAoIzwBD47fBHaf/tSJ+JfztBGM092Rzk8pS9xUzkBI5vpUyhk3pUMO/WWxSNQjw
+ ZcYLY/8i3yeO3IH/vRto+Xdj4F2+TQ7Iaa/LQqsSLEn3kb6qKIft+psPU2neCavwwv
+ NYpcpJj/HOLWS74iJtsu6eaKWzZ/a861iPQduQZ555PiyKBoFLM3NDCoENwL6MMBTD
+ iE0dP4MowvjjA==
+Message-ID: <sashiko-outbox-267377@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/3] clk: qcom: dispcc-sm8550: enable byte/pixel RCG
- parents
+Subject: Re: [PATCH v4 2/3] arm64: dts: qcom: reparent the DSI link clocks
+ at runtime
 To: "Yong Zhang" <zy349931@163.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213223643.15250-4-zy349931@163.com>
+In-Reply-To: <20261213223643.15250-3-zy349931@163.com>
 References: <20261213223643.15250-1-zy349931@163.com>
- <20261213223643.15250-4-zy349931@163.com>
+ <20261213223643.15250-3-zy349931@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:47:32 +0000
+Date: Sun, 13 Dec 2026 22:49:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,97 +61,144 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] clk: qcom: CLK_IGNORE_UNUSED on SM8550 byte/pixel RCGs fails
-  to protect PLLs
-- [Medium] clk: qcom: CLK_OPS_PARENT_ENABLE triggers refcount underflow
-  when PHY is off
+- [Medium] arm64: dts: qcom: runtime DSI reparenting ordered before
+  dispcc-sm8550 clk fix
+- [Medium] arm64: dts: qcom: DSI clock updates violate
+  dsi-controller-main.yaml schema
+- [Medium] arm64: dts: qcom: dropping assigned-clock-parents breaks DT
+  ABI compatibility
 --
 
-commit 56c872ecd5649a1874ce00a5840b5a1c479daf71
+commit d466eb7313c834629dd6a427705e5947ba939088
 Author: Yong Zhang <zy349931@163.com>
 
-clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+arm64: dts: qcom: reparent the DSI link clocks at runtime
 
-This commit adds CLK_OPS_PARENT_ENABLE and CLK_IGNORE_UNUSED to the four
-SM8550 DISPCC byte and pixel RCGs (disp_cc_mdss_byte0_clk_src,
-disp_cc_mdss_byte1_clk_src, disp_cc_mdss_pclk0_clk_src, and
-disp_cc_mdss_pclk1_clk_src).
+This commit drops assigned-clocks and assigned-clock-parents from the DSI
+nodes of sar2130p, sm8550, sm8650, and sm8650-ayaneo-pocket-s2, and passes
+the DSI PHY PLL and DISPCC RCG source clocks to the DSI host for runtime
+reparenting.
 
-> diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-s=
-m8550.c
-> index 030fc7ef1fbff..cc668097aa3a3 100644
-> --- a/drivers/clk/qcom/dispcc-sm8550.c
-> +++ b/drivers/clk/qcom/dispcc-sm8550.c
-> @@ -308,7 +308,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src =3D=
- {
->  		.name =3D "disp_cc_mdss_byte0_clk_src",
->  		.parent_data =3D disp_cc_parent_data_2,
->  		.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_2),
-> -		.flags =3D CLK_SET_RATE_PARENT,
-> +		.flags =3D CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-> +			 CLK_IGNORE_UNUSED,
->  		.ops =3D &clk_byte2_ops,
->  	},
->  };
-
-[Severity: Medium]
-Does CLK_IGNORE_UNUSED on these four byte and pixel RCGs actually protect
-their parent DSI PHY PLLs during clk_disable_unused()?
-
-Neither clk_byte2_ops nor clk_pixel_ops implements disable or unprepare
-callbacks, so CLK_IGNORE_UNUSED has nothing to suppress on the RCGs
-themselves.  More importantly, clk_disable_unused_subtree() still enables
-and disables the parent when CLK_OPS_PARENT_ENABLE is set:
-
-drivers/clk/clk.c:clk_disable_unused_subtree() {
-    ...
-	if (core->flags & CLK_OPS_PARENT_ENABLE)
-		clk_core_prepare_enable(core->parent);
-
-	flags =3D clk_enable_lock();
-
-	if (core->enable_count)
-		goto unlock_out;
-
-	if (core->flags & CLK_IGNORE_UNUSED)
-		goto unlock_out;
-    ...
-unlock_out:
-	clk_enable_unlock(flags);
-	if (core->flags & CLK_OPS_PARENT_ENABLE)
-		clk_core_disable_unprepare(core->parent);
-}
-
-When the bootloader leaves a DSI PHY PLL active before DRM probes, this
-bumps the parent's prepare_count to 1 (pulsing PHY digital reset in
-dsi_pll_7nm_vco_prepare()) and drops it back to 0, running
-dsi_pll_7nm_vco_unprepare() and powering down the active PLL.
-
-If the parent DSI PHY is unpowered instead, dsi_pll_7nm_lock_status()
-busy-waits atomically for 5 ms per RCG under prepare_lock.  Avoiding
-parent toggling in clk_disable_unused() would need a fix in
-clk_disable_unused_subtree() rather than adding CLK_IGNORE_UNUSED here.
+> diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts=
+/qcom/sar2130p.dtsi
+> index cc4077005e666..60f99ae21b82c 100644
+> --- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+> @@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
+>  					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+>  					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+>  					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+> -					 <&gcc GCC_DISP_HF_AXI_CLK>;
+> +					 <&gcc GCC_DISP_HF_AXI_CLK>,
+> +					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
+> +					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+> +					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+> +					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+>  				clock-names =3D "byte",
+>  					      "byte_intf",
+>  					      "pixel",
+>  					      "core",
+>  					      "iface",
+> -					      "bus";
+> +					      "bus",
+> +					      "dsi_pll_pixel",
+> +					      "dsi_pll_byte",
+> +					      "byte_src",
+> +					      "pixel_src";
+> =20
+>  				power-domains =3D <&rpmhpd RPMHPD_MMCX>;
+> =20
+> -				assigned-clocks =3D <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+> -						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+> -				assigned-clock-parents =3D <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+> -							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
 
 [Severity: Medium]
-Can setting CLK_OPS_PARENT_ENABLE on these four RCGs trigger clock
-refcount underflow warnings when the DSI PHY is unpowered?
+Does this violate the dsi-controller-main.yaml binding?
 
-With an older DTB that still sets assigned-clock-parents on the DSI nodes
-(prior to commit "arm64: dts: qcom: reparent the DSI link clocks at
-runtime"), of_clk_set_defaults() calls clk_set_parent() during probe
-before msm_dsi_phy_enable() powers the PHY.
+Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml limi=
+ts
+qcom,sar2130p-dsi-ctrl, qcom,sm8550-dsi-ctrl, and qcom,sm8650-dsi-ctrl to s=
+ix
+clocks and requires assigned-clocks and assigned-clock-parents.
 
-In __clk_set_parent_before(), clk_core_prepare_enable(parent) ignores its
-return value, so when dsi_pll_7nm_vco_prepare() fails with -ETIMEDOUT,
-prepare_count and enable_count stay 0.  __clk_set_parent_after() then
-calls clk_core_disable_unprepare(parent) unconditionally.
+Because neither this patch nor the rest of the series updates the binding or
+the SoC MDSS examples, make dtbs_check will fail for every board built from
+sar2130p.dtsi, sm8550.dtsi, or sm8650.dtsi.
 
-That hits the zero-refcount WARN()s in clk_core_disable() and
-clk_core_unprepare().  The same unchecked prepare_enable/disable pair also
-runs in clk_change_rate() and clk_disable_unused_subtree().
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/q=
+com/sm8550.dtsi
+> index 03f6d40edea71..0b4d3abd67b59 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+> @@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
+>  					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+>  					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+>  					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+> -					 <&gcc GCC_DISP_HF_AXI_CLK>;
+> +					 <&gcc GCC_DISP_HF_AXI_CLK>,
+> +					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
+> +					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+> +					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+> +					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+>  				clock-names =3D "byte",
+>  					      "byte_intf",
+>  					      "pixel",
+>  					      "core",
+>  					      "iface",
+> -					      "bus";
+> +					      "bus",
+> +					      "dsi_pll_pixel",
+> +					      "dsi_pll_byte",
+> +					      "byte_src",
+> +					      "pixel_src";
+
+[Severity: Medium]
+Can switching to runtime reparenting here break display bring-up before the
+dispcc-sm8550 clock driver change is applied?
+
+During bring-up, dsi_7nm_phy_enable() leaves the PLL in reset and
+msm_dsi_host_power_on() runs dsi_link_clk_set_rate_6g() while prepare_count
+is zero.  At this commit, the byte and pixel RCGs in dispcc-sm8550.c lack
+CLK_OPS_PARENT_ENABLE, so __clk_set_parent_before() never enables the PLL.
+
+As a result, clk_rcg2_set_parent() -> update_config() times out with a
+warning and returns -EBUSY, aborting msm_dsi_host_power_on() on sar2130p,
+sm8550, and sm8650.  The commit message also states that reparenting happens
+after the PLLs are enabled, which is not yet true at this commit.
+
+The missing flags are added later in this series by commit "clk: qcom:
+dispcc-sm8550: enable byte/pixel RCG parents".  Ordering that clock patch
+before this DTS change would preserve bisectability and avoid breakage if t=
+he
+clk and DTS trees are merged separately.
+
+> =20
+>  				power-domains =3D <&rpmhpd RPMHPD_MMCX>;
+> =20
+> -				assigned-clocks =3D <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+> -						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+> -				assigned-clock-parents =3D <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+> -							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+
+[Severity: Medium]
+Won't dropping assigned-clocks and assigned-clock-parents break DT ABI
+compatibility with older kernels?
+
+Kernels before commit "drm/msm/dsi: reparent the DISPCC link clocks at
+runtime" do not parse the four new clocks or call clk_set_parent() for these
+hosts.  With these updated DTBs, the DISPCC RCGs stay stuck on BI_TCXO and
+display bring-up fails whenever the bootloader has not already parented the=
+m.
+
+This also affects the bonded dual-DSI slave setup in
+sm8650-ayaneo-pocket-s2.dts, and the ABI break is not mentioned or justified
+in the commit message.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223643.1525=
-0-1-zy349931@163.com?part=3D3
+0-1-zy349931@163.com?part=3D2
