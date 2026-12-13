@@ -2,82 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333A6606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D604606A334
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:25:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=KRWCKATX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD8C110F8C1;
-	Mon, 14 Dec 2026 17:24:56 +0000 (UTC)
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
- [209.85.128.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6511A10E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:41 +0000 (UTC)
-Received: by mail-wm1-f45.google.com with SMTP id
- 5b1f17b1804b1-4bd813865a0so782835e9.2
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156280; x=1797761080;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qMDpnnqRF+ht50YxV22f3zS0QiOXejjSt22GQIJcDZA=;
- b=YX5jKA4GMadhzJ3Jt3vVVBSzvbY1jElNM+840kY73M/9KeAliKB7M3FvM3VgFBBlvf
- IHePCPdXsDVdIFMPR3tQ5VWaS2Zb/sqCyb5MjAWoGwXaomh5tk5lVxAHTJzZ0nHsZTgk
- GrsprWyxt/D6vg1X2LgM27As/lgoFQYfNyFZGj9s/SNVaErbGDEHuWX0JXu0CsikeRsU
- jFeCI3NcTArwOO06xvOFPl/9bjzfKuEsLS3bjvAeI6de4KY0d/uRDbQfrKVLoG3a6ev0
- TZiw1+rkewDeIcDczwafYccjPDha/KEoXX0mg8llas8ntIcB/wkNzZq8gijLbsWkkeug
- rTPQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFCcq/KheDyT5rycqlGOKmZi45p1Sgu78hHdbVkOiOKlmwySYxiVcTxxc4Ry05OVwkOdkuXUHivIE8=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8weSIxal75gFekFEfBofUIjsMbzF0w63LDIexS/CD+HMobYg+7
- 46OhZiPzpwQU1Dsf7f6ECA+i1pul+D4Xbkn+it2XfpidYI3UqOtlQOVs
-X-Gm-Gg: AZFdTZdjL1hmrBqi3eKlP8/1tnanNE5xPRXLBcsoXqeLz/LqDryyStNj2sQfmFnsCcA
- zud/xmsc9Yw3N8Mpk0gqASplnXIrgoyawrKHIvplvI66EjkfpCJzVmBZkTLZgcavq1HdiDKemH2
- RhtcpohUsZcBcm8HE+qI8Cs0MnIXJLEVlsNkL6RUImLcZOgjz+JGktewViqV383MbMdkN4kaRZ9
- D8T9xJ76mbH1BT2mKHwMwnESQy+3gIcUSp8fBd6F4JpUk/ejAFI7H2L4bdBoAQnvwOeizsK9rp0
- Z2wo4EzS5QHRwotZWxzb3Oafl3iSbWECeR118GiNylBSyhYOqbhbXZuZATW8nc8LDfUrNHi9xVa
- X3wYnSgl6h6GTKFfnqwqiK3SgRtro/wyv6dfYo+qkhAKvDqvRKTtq0R+szIV4T5Dsjv0Sgmt6q1
- 5jSBjLOtOIEnp+VSopPakeTMLOWnfGt9QirdRWNef1FTAgiVebhSU2q9Ut3024Jh61hnsJQHbbf
- +kY2GA8nVGZtfPROFejy5Icm216U1aQ7hXSuHUYERk12aRgh6+lSPJxHrMxsL2jTZo0fJx7VPQj
- qoMYM+CEnn6g/NFqefpxAynqpYwd2rEFR/8RR5PKNFTvCBmiPZ2ttFb/fhmg1fY7GNRFABE7pnJ
- xJaKp7UGuM+ij2+eO1qutO4H7cPVUVav4tFDFD70VasShFQ==
-X-Received: by 2002:a05:600c:8b21:b0:4bb:6f41:39be with SMTP id
- 5b1f17b1804b1-4bc3688acf9mr63675855e9.15.1797156279743; 
- Sun, 13 Dec 2026 02:04:39 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:39 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 13/22] dt-bindings: display: amlogic: add the T7 VPU and
- HDMI TX
-Date: Sun, 13 Dec 2026 10:04:12 +0000
-Message-ID: <20261213100421.907799-14-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79F7410F8B3;
+	Mon, 14 Dec 2026 17:24:51 +0000 (UTC)
+Received: from mail-106110.protonmail.ch (mail-106110.protonmail.ch
+ [79.135.106.110])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5EB1310E7CB
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 21:35:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+ s=protonmail2; t=1797197695; x=1797456895;
+ bh=CiVEdTT4P/KSKuraWLlYIW2eNyk7HdXk4icLs0y+diE=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=KRWCKATX0znDI+SmIz5Xw3JkjDMf2FKgvV7D/Z0LsUhq5ma0SNtGFvo8nSQI0I9bc
+ m4NcWAp8iqj1rn2pWr/KIaZQNRpmkM1UeaP0MN4WkFeSdpWDF1hBToHrVyh3OLuz68
+ BGqGXC2bvnYO3VF6NEomcek61WpVWNSwqiBjWJ4OUEcriGZz/vXqzP5RmCiShH7x19
+ KIIr6RMglWLal2KsYBwk9Nu2ba51PT6Rtt+pFgAXuqoQkKYu+1T0rUPU5s+azA5lXa
+ HffwCFZJNSiC2WY06CfK64yPvS/T0PrMplImrqh05Cl/H3mNroXS2lZst3oQTb4aGG
+ pwrcuem7y5LfQ==
+Date: Sun, 13 Dec 2026 21:34:51 +0000
+To: Lizhi Hou <lizhi.hou@amd.com>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Min Ma <mamin506@gmail.com>, Scott Boudreaux <scott@elyanlabs.ai>,
+ Oded Gabbay <ogabbay@kernel.org>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] accel/amdxdna: Phoenix NPU unusable after a TDR,
+ and unbinding it then deadlocks on dev_lock
+Message-ID: <20261213-amdxdna-drm-misc-next-retest-7f4c91a2@empyreal.works>
+In-Reply-To: <de5658ab-a8e4-5ef3-26a0-b7e56058f785@amd.com>
+References: <20261125-amdxdna-tdr-dev-lock-report-3b8e51c2@empyreal.works>
+ <de5658ab-a8e4-5ef3-26a0-b7e56058f785@amd.com>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: 4731ed68cde94b1104b9a45c2adb2eb8221018c5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,230 +56,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The display of the Amlogic T7 has no binding. The existing
-amlogic,meson-vpu binding does not fit: the T7 HDMI transmitter is not
-the Synopsys one of the G12A, and the clocks, power domains and encoder
-routing differ.
+On Mon, Nov 30, 2026 at 11:37:35AM -0800, Lizhi Hou wrote:
+> We tried to resolve the similar issue on Phoenix recently. The fixes
+> were merged to drm-misc-next (Not in upstream linux yet).
+>
+> Could you get the latest drm-misc-next and see if it works?
 
-Document the VPU and the HDMI transmitter in one node. The transmitter
-has its own register blocks, so it could instead be a separate node
-linked by a graph port; this is still open.
+Hi Lizhi,
 
-The secure firmware selects the video encoder that feeds the
-transmitter, so the node has a phandle to the secure monitor. The VPU
-secure bit is in the system controller.
+I tested unmodified drivers/accel/amdxdna from drm-misc-next at
+a7adef83e9f8 (driver 1.0.0, including a8aa0954a2f7, 42d1787a575d,
+fac7a5f16230, 8e2afcd2b579 and 41b5458595c6) on the same Ryzen 7 PRO
+7840U (1022:1502 at 0000:65:00.1, Linux 7.4.0-rc3, firmware
+amdnpu/1502_00/npu_7.sbin version 1.5.5.391, XRT 2.27.0,
+tdr_timeout_ms=3D2000).
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- .../bindings/display/amlogic,t7-vpu-hdmi.yaml | 179 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 180 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+Whether the NPU recovers depends on where in the transaction the shim
+DMA stalls:
 
-diff --git a/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
-new file mode 100644
-index 000000000000..748614e7fa2a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
-@@ -0,0 +1,179 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/amlogic,t7-vpu-hdmi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Amlogic T7 Video Processing Unit and HDMI transmitter
-+
-+maintainers:
-+  - Lucas Tanure <tanure@linux.com>
-+
-+description:
-+  The display path of the Amlogic T7 (A311D2) SoC. The Video Processing
-+  Unit (VPU) reads the OSD planes from memory, blends them and sends the
-+  picture through the ENCP video encoder to the HDMI transmitter. The
-+  secure firmware selects the video encoder that feeds the HDMI
-+  transmitter.
-+
-+properties:
-+  compatible:
-+    const: amlogic,t7-vpu-hdmi
-+
-+  reg:
-+    items:
-+      - description: VPU registers
-+      - description: HDMI transmitter top registers
-+      - description: HDMI transmitter core registers
-+
-+  reg-names:
-+    items:
-+      - const: vpu
-+      - const: hdmitx_top
-+      - const: hdmitx_cor
-+
-+  interrupts:
-+    items:
-+      - description: ENCP vsync
-+      - description: HDMI transmitter hot plug
-+
-+  interrupt-names:
-+    items:
-+      - const: vsync
-+      - const: hpd
-+
-+  clocks:
-+    items:
-+      - description: VPU interrupt bus clock
-+      - description: HDMI transmitter APB clock
-+      - description: HDMI PLL, five times the pixel clock
-+      - description: VPU clock
-+      - description: VPU APB bus clock
-+      - description: HDMI transmitter system clock
-+      - description: HDMI transmitter PRIF clock
-+      - description: HDMI transmitter 200 MHz clock
-+      - description: HDMI transmitter audio clock
-+      - description: video clock, the pixel clock
-+      - description: ENCP video encoder clock
-+      - description: ENCL video encoder clock, which drives the encoder timing
-+      - description: HDMI transmitter pixel clock
-+      - description: HDMI transmitter front end clock
-+      - description: HDMI transmitter PNX clock
-+
-+  clock-names:
-+    items:
-+      - const: vpu_intr
-+      - const: hdmitx_apb
-+      - const: hdmi_pll
-+      - const: vpu
-+      - const: vapb
-+      - const: hdmitx_sys
-+      - const: hdmitx_prif
-+      - const: hdmitx_200m
-+      - const: hdmitx_aud
-+      - const: vclk
-+      - const: cts_encp
-+      - const: cts_encl
-+      - const: hdmi_tx
-+      - const: hdmi_tx_fe
-+      - const: hdmi_tx_pnx
-+
-+  power-domains:
-+    items:
-+      - description: VPU and HDMI power domain
-+      - description: video input clock domain 1
-+      - description: video input clock domain 2
-+
-+  power-domain-names:
-+    items:
-+      - const: vpu
-+      - const: vi_clk1
-+      - const: vi_clk2
-+
-+  phys:
-+    maxItems: 1
-+
-+  amlogic,secure-monitor:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Secure monitor that selects the video encoder of the HDMI
-+      transmitter.
-+
-+  amlogic,sysctrl:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      System controller, which holds the secure enable of the VPU video
-+      encoders.
-+
-+  "#sound-dai-cells":
-+    const: 0
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - interrupt-names
-+  - clocks
-+  - clock-names
-+  - power-domains
-+  - power-domain-names
-+  - phys
-+  - amlogic,secure-monitor
-+  - amlogic,sysctrl
-+
-+allOf:
-+  - $ref: /schemas/sound/dai-common.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/amlogic,t7-peripherals-clkc.h>
-+    #include <dt-bindings/clock/amlogic,t7-pll-clkc.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/power/amlogic,t7-pwrc.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        display@ff000000 {
-+            compatible = "amlogic,t7-vpu-hdmi";
-+            reg = <0x0 0xff000000 0x0 0x40000>,
-+                  <0x0 0xfe300000 0x0 0x100>,
-+                  <0x0 0xfe380000 0x0 0x1000>;
-+            reg-names = "vpu", "hdmitx_top", "hdmitx_cor";
-+            interrupts = <GIC_SPI 197 IRQ_TYPE_EDGE_RISING>,
-+                         <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
-+            interrupt-names = "vsync", "hpd";
-+            clocks = <&clkc_periphs CLKID_SYS_VPU_INTR>,
-+                     <&clkc_periphs CLKID_SYS_HDMITX_APB>,
-+                     <&hdmi CLKID_HDMI_PLL>,
-+                     <&clkc_periphs CLKID_VPU>,
-+                     <&clkc_periphs CLKID_VAPB>,
-+                     <&clkc_periphs CLKID_HDMITX_SYS>,
-+                     <&clkc_periphs CLKID_HDMITX_PRIF>,
-+                     <&clkc_periphs CLKID_HDMITX_200M>,
-+                     <&clkc_periphs CLKID_HDMITX_AUD>,
-+                     <&clkc_periphs CLKID_VCLK>,
-+                     <&clkc_periphs CLKID_CTS_ENCP>,
-+                     <&clkc_periphs CLKID_CTS_ENCL>,
-+                     <&clkc_periphs CLKID_HDMITX_PIXEL>,
-+                     <&clkc_periphs CLKID_HDMITX_FE>,
-+                     <&clkc_periphs CLKID_HDMITX_PNX>;
-+            clock-names = "vpu_intr", "hdmitx_apb", "hdmi_pll", "vpu",
-+                          "vapb", "hdmitx_sys", "hdmitx_prif",
-+                          "hdmitx_200m", "hdmitx_aud", "vclk",
-+                          "cts_encp", "cts_encl", "hdmi_tx",
-+                          "hdmi_tx_fe", "hdmi_tx_pnx";
-+            power-domains = <&pwrc PWRC_T7_VPU_HDMI_ID>,
-+                            <&pwrc PWRC_T7_VI_CLK1_ID>,
-+                            <&pwrc PWRC_T7_VI_CLK2_ID>;
-+            power-domain-names = "vpu", "vi_clk1", "vi_clk2";
-+            phys = <&hdmi_tx_phy>;
-+            amlogic,secure-monitor = <&sm>;
-+            amlogic,sysctrl = <&sysctrl>;
-+            #sound-dai-cells = <0>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..2e1279dc9eaf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9086,6 +9086,7 @@ W:	http://linux-meson.com/
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
- F:	Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-+F:	Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
- F:	Documentation/gpu/meson.rst
- F:	drivers/gpu/drm/ci/xfails/meson*
- F:	drivers/gpu/drm/meson/
--- 
-2.56.1
+- If shim S2MM_0 is armed on an empty stream FIFO (1 to 5 BDs pushed to
+  S2MM_0_START_QUEUE 0x1d204: 1 active plus up to 4 in the 4-deep start
+  queue) and the transaction reaches XAIE_IO_CUSTOM_OP_TCT (0x80), 4 out
+  of 4 forced TDRs recovered cleanly. Each returned ERT_CMD_STATE_TIMEOUT
+  after ~2.05 s, logged only "aie2_tdr_detect: TDR timeout detected",
+  runtime-suspended and resumed without SMU errors, and subsequent jobs
+  passed.
+
+- If the transaction pushes more than 5 BDs onto S2MM_0_START_QUEUE
+  (0x1d204) while S2MM_0 is waiting on an empty stream FIFO (with
+  XAIE_IO_MASKPOLL 0x04 polling S2MM_0_STATUS 0x1d220 mask 0x400000
+  before each push past 4, which was the bug in my test stream from the
+  original report), pushes 0..4 fill the active channel and the 4-deep
+  queue without setting Task_Queue_Overflow (0x400000), and the 6th push
+  stalls mid-transaction before reaching TCT.
+
+  In that case fac7a5f16230 now aborts queued jobs on that hwctx with
+  ERT_CMD_STATE_ABORT, while MSG_OP_DESTROY_CONTEXT still times out
+  after 5 s and leaves the NPU wedged on SMU power-off until reboot:
+
+  [214455.979367] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_tdr_detect: TDR =
+timeout detected
+  [214461.291307] amdxdna 0000:65:00.1: [drm] *ERROR* xdna_send_msg_wait: W=
+ait for completion timeout
+  [214461.291515] amdxdna 0000:65:00.1: [drm] aie2_destroy_context_req: Des=
+troy context failed, ret -62
+  [214461.291586] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hwctx_restart: C=
+reate hwctx failed, ret -19
+  [214467.541822] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_set_runtime_cfg:=
+ Failed to set runtime config, ret -19
+  [214467.541833] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_runtime_cfg: Set=
+ type 1 value 1 failed
+  [214467.541836] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_suspend_fw: Fail=
+ed to suspend fw, ret -19
+  [214467.541838] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_mgmt_fw_fini: Su=
+spend_fw failed
+  [214467.611442] amdxdna 0000:65:00.1: [drm] *ERROR* smu cmd 4 failed, 0xf=
+f
+  [214467.611456] amdxdna 0000:65:00.1: [drm] *ERROR* Power off failed, ret=
+ -22
+  [214468.028519] amdxdna 0000:65:00.1: [drm] *ERROR* smu cmd 4 failed, 0xf=
+f
+  [214468.028528] amdxdna 0000:65:00.1: [drm] *ERROR* Access power failed, =
+ret -22
+  [214468.028530] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hw_start: failed=
+ to init smu, ret -22
+  [214468.028611] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hw_resume: Start=
+ hardware failed, -22
+  [214468.028622] amdxdna 0000:65:00.1: [drm] *ERROR* amdxdna_pm_resume_get=
+: Resume failed: -22
+
+I avoided modprobe -r in that wedged state since amdxdna_remove() still
+holds dev_lock across pm_runtime_forbid(), and a normal reboot recovered
+the NPU cleanly.
+
+Thanks,
+Andrei
 
