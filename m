@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14A3606A33B
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDA4606A32F
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:09 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E8B910F898;
-	Mon, 14 Dec 2026 17:24:07 +0000 (UTC)
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
- [209.85.128.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4CC510E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:46 +0000 (UTC)
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bc2a925194so18006395e9.3
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:46 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C0A910F89C;
+	Mon, 14 Dec 2026 17:24:08 +0000 (UTC)
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
+ [209.85.128.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C52CF10E2E6
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:50 +0000 (UTC)
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bce42696e3so3507035e9.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156285; x=1797761085;
+ d=1e100.net; s=20260707; t=1797156289; x=1797761089;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=v+kR2qnNxLT1aoW0eongongq3PsthQbYu/MNujujT48=;
- b=UmuTbAekEvy1HyxLCoeVKllAwVUu6lDnVbYn0LvkspP/D5LDjofuUi3QGRwMhKc8mF
- Z2BiNK2B5uiEu7mBAOWTB9Ol/Ijqq9SyNsHFMK5OWO/HQmAVRk/wLhxIkUbOe8S6KEfR
- EIpzudqyKOOPE/jnmaHSBzhv44BqtHohE8Uo5YNqw5Xr6WzOWWNdJvro22l+P4Eg4Eoy
- EDtQ4NMfknNVHriOG0I6UDpdt62D7pk4WyXy7/9E+AwUepOsxyPosBZhzBdN5R/rG03z
- BkGEQbAY5vEtcnB0xZVlKXxVl+tamsSljcRGoEQpwAZEKtjFxc1EB0gqn8/WPom57MhR
- Wv+g==
+ bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
+ b=qTLyEfAo4J8rdXwIjP50+pmGi5phcmsHxLZTXjarY3kb6hz/UrxH5CDNLS+G28NcL7
+ uSJnHrqgpDX3KrdlZ5m4k0DosjycjtpeKsrGGCHMZB3zAUP5Mdp8hKQBprVND8gogtOZ
+ wsrRTx4DFkUSKyNMOcuhJpEZ5nlkPe8GCfLg1A2QfYU710PwswsJu+oC2y8mIjz/ngRR
+ CZBbq0LQGbVf6ly7k3udm3J/ybibQ1qaIjUCpIhrbLtj0tc9Iji79PVI45dGf9qzGf5g
+ QocMtJfdSAilJrGJ4PQoap9t37yID7hnwD42JWmW31Y2xJV1d3ZxxUoSPba3j8RCn2ef
+ ZJAQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFQyJCR8VYG0HEWQZ6PIUtoLM9dTRLfoyeCGWlpwl7NiqiaDU3LMiCM4xo7VH5ikZEbDsqkspdgRxM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+F0SQMUHUXFbGIv7z3s5L+sxmLKNgjSnG0g6ZBYlUV/oOYVrVj
- cfEtvmT7ndk8G7092/ewBuQO/02JuUPVJ0aXVORm9hYTg54uyE9MnewP
-X-Gm-Gg: AZFdTZd3U6Pxx4OSkq7mc8F1jS6J2aHLwjC+GyET/R70b3C1zBkNvJV1ahT9gIJ2kdI
- pksyOPpYCTJetq7RIHuI0+l0b8uBDD0sPYOT94Zgpt7Hg/6TA47jzKJf+B4pebWdOQZv2Re4+Ad
- pdZ0gXJheLJWwfN+nPbT1o3+cxIz2l9we92iz9/7Xda7378PYcqlL7BKwUyAT76VoyhCKtB9WY4
- noACcLwMHTZbv36k08Jma34zIguxh5dGxcsyJoIETCMhTCTnJA7Wjo3OENp4a/tdMg2eDrC7pkK
- 967XHwc+vm0lqL4BHSS312Cww9uQyAapUO3APBTcOjUw/aHUQq5onubt4b54ohiA4gdeJP1JBaM
- Adb96dRvf6tqd09CBTlJGY7Ghyy97KLdCNDbj9wOH228zB/r6mBDaUGka3n+saLq7t/JaDVi8yt
- fyiuHp4k9scgnz/Mra3CX5sR44YJ89DCAGdwqKVGP58q6dwUlimkKJtPmkkjHiah6FvHrHfF0lb
- 4grxLPim3MlbGmZLJTjWj0nH+X2r+t2ULQBfl3dU/1hysbpSA4WDD++yVuA2BrV2VvqV4iFvflZ
- aaIifaZ/OfWT4x0FUZVe6z13kV2qCQBEXwUS5neLJiZRiS7OSceR6/9Zx0Xeoo0HLY23tQTMgCF
- 6V4RonCK3bCouWs6ErdDI8eMu
-X-Received: by 2002:a05:600c:3b09:b0:4a6:eca1:7d5c with SMTP id
- 5b1f17b1804b1-4bc368d1299mr57301385e9.32.1797156284932; 
- Sun, 13 Dec 2026 02:04:44 -0800 (PST)
+ AL+hErFLedFmm7tQWVXjqax7Pe7NBUwD6hUucCvRna130E6svSbqrAq7NNXpD27e5rZ/PE34/cHEiXcw8qY=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+I8y27oveeRErZJUe4G/LjvPQUea6+/Qh5CKwGRYpWDwtz2K92
+ 6f/xXG8vbQ5j+GXQIj0YcwWys0nO1OSTY96Xsq88SS+kRqJBVAvfGH4x
+X-Gm-Gg: AZFdTZd0Z2zimHCy3G1FsS2wAI7XDWg5K8T9trWlkiUNtEObSbfYky6rrl+tj3C0sLb
+ LYvxYWJHlZ3XjpkdtHZ6AZ/ose1AD3CYBjWZOGWBk/q3mi/oH5NwaY3m0+5qvhabgm6kdDL4rQ0
+ AGooBUk7YzR5otz+MJ/UtzDPkQnf82iNgOThgv5shm5Zr1/CxfqD+z8STK3T+NHyOCwriMaJwVx
+ vPKjiAn4FNRixJbGoZVyTdU1N+0zowW6pJPVf7pg8ozzCc9hXE/4Lze+/Nk3tcZ78XxwMVSySXY
+ zdRG50NXoTQbigzpCU8rgfnF4KBtOsImt/wcAVm2iKyaFKVCCXbOusebFmtNVSHDt1k7wdFrMlE
+ zHbjHAxR31j8vWQ0UvAW7EaJEZk6OOT7QxcTKMQ0ZEKX0QC0BXgmbSn5IAOwCacEMANP7NGPoad
+ OSF4xjl5jY0awpxQQmntIJcfdMWKcJomKc1QHir0iY220LnUcZrVlFRWjWSz80ydQQcHqcyuoc7
+ 8OR+PgUEbNZnKpgDaaj/16EHACzMjEKj0rv/B8RcgFNEl+QtkkD6zKwYxVZuXTdrn3XIqmlSYAF
+ VRbEMwzDqnovtTrHzM3BsNtJEz5MLuPPq2HVJa2gNW2UeqFdFuoKdyUyTXJLXog7K1q4NhWSMph
+ BOVsuQKlDk+pc33E1RvoE/J4GPAoxge3SxFnDHZdAWTzZdw==
+X-Received: by 2002:a05:600c:470d:b0:4bc:2b82:cf2c with SMTP id
+ 5b1f17b1804b1-4bc368c8ddcmr55293805e9.28.1797156289052; 
+ Sun, 13 Dec 2026 02:04:49 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.44
+ 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:44 -0800 (PST)
+ Sun, 13 Dec 2026 02:04:48 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
  dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 18/22] arm64: dts: amlogic: t7: khadas-vim4: enable HDMI
-Date: Sun, 13 Dec 2026 10:04:17 +0000
-Message-ID: <20261213100421.907799-19-tanure@linux.com>
+Subject: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+Date: Sun, 13 Dec 2026 10:04:21 +0000
+Message-ID: <20261213100421.907799-23-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -96,47 +96,29 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the HDMI output. The display allocates its buffers from CMA,
-and the default 32 MB is not enough for a desktop, so reserve 256 MB.
-Keep the pool below 4 GB, where the default CMA area also is, so that
-devices with 32-bit DMA masks can still use it.
+Enable the Mali GPU and give it its supply.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts   | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 91f81f7949bf..7409f3b51d89 100644
+index 7409f3b51d89..f69a3158c4d6 100644
 --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
 +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -43,6 +43,15 @@ secmon_reserved_bl32: secmon@5300000 {
- 			reg = <0x0 0x05300000 0x0 0x2000000>;
- 			no-map;
- 		};
-+
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			size = <0x0 0x10000000>;
-+			alignment = <0x0 0x400000>;
-+			alloc-ranges = <0x0 0x0 0x0 0xe0000000>;
-+			linux,cma-default;
-+		};
+@@ -299,6 +299,11 @@ map {
  	};
- 
- 	dc_in: regulator-dc-in {
-@@ -475,6 +484,10 @@ &uart_a {
- 	clock-names = "xtal", "pclk", "baud";
  };
  
-+&vpu_hdmi {
++&mali {
++	mali-supply = <&vdd_gpu>;
 +	status = "okay";
 +};
 +
- &vpu_thermal {
+ &gpu_thermal {
  	trips {
- 		vpu_active: vpu-active {
+ 		gpu_active: gpu-active {
 -- 
 2.56.1
 
