@@ -2,43 +2,135 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DFB0606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE8D606A327
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXteMyWm
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=URF8iqrY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cqm+fVUY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5560510E646;
-	Sun, 13 Dec 2026 14:20:46 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A645D10E70D
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 14:20:39 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 50EAA413B8;
- Sun, 13 Dec 2026 14:20:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CDDA1F00936;
- Sun, 13 Dec 2026 14:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797171639;
- bh=KFdhLer6LFSqgaRksr5SHSzMm9CWTmaCwa+Flp/GgcA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=hXteMyWmbCBY6IHkmp7ZO1ZMXKyJyi7Bti83O/leWtdxgqEeE+/qCY9pWDJd6sW9E
- 5RQalSSf11Rg/X+xlnXfkS2CClEb+Os1mrd3pUX4Y0R6vKWntMZH6DYXQkN4lV3co/
- 8jVhGc3pOTAgHR9OwwvmCEMdcQDHWCSOAiDhB0BlvxT1feV1zuOudLNUah9LgHGc0H
- oxZmuuqzATgVUJLYXpBXNc3MntSGZcN8UN/7fafiRW5B2HqUuSjxsjgpLQ44cP8NfR
- M/gOX/hL9b9VwqNSBYCkDKMJtNvX3IelCQFq1GQjHK5cZXrX/Tt1X8VxDMc3zyx7hM
- XgmI/njkiFGzw==
-Message-ID: <sashiko-outbox-266860@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm/dsi: keep the pixel clock on while the RCG changes
-To: "Yong Zhang" <zy349931@163.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261213140614.10280-1-zy349931@163.com>
-References: <20261213140614.10280-1-zy349931@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id D563810E210;
+	Sun, 13 Dec 2026 14:41:59 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB8A310E210
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 14:41:48 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BDETLu74138289
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 14:41:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=7P2LOoaPqCRsHTcnBChvdK
+ 7hDrMx1I9PKX2xdei4LT8=; b=URF8iqrYARUQ4jg6Lf9TwLF0diyoJO1yadWwvl
+ gO9nxKd5rKIHZLxRQDRydNYNfqe7NJQuYp+J97Gb4fwzhd+d1Yg4Jt56zjfheVAE
+ rv0LvgOU3PnfB/BLm5r50Pa9fRFMqj8cJZX3uCnHWV0XMJLHSe07mSiUxQrF4a6n
+ xSeGzIAzj5WNRQnUAsorpqj69Vtf4v8iaLEBLfvRs/v9/9rLRg0w6+WJOdi4k1Ur
+ jAKPuFRMmwNU/N7nvXhqJchqUM0Muer+bTkWdpMHcLhfiMJrdmiqb4bumruKGVLw
+ ujbCitou3jWeKTqidNhBb2cO7eo2NkcR4MxTV8Dn/Adxri6A==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj32twa-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 14:41:48 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-386a65fca25so3573664eec.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:41:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797172907; x=1797777707;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=7P2LOoaPqCRsHTcnBChvdK7hDrMx1I9PKX2xdei4LT8=;
+ b=Cqm+fVUYDLu0Wh7udwDPa9WEoLmuAtLzway9yoVjT4dmdfHfzZX6Do3wfnYgIsFtpP
+ w3MRr6o2iTjD3DqJy5n5kXGPkrhkcomPmvzcxnvwXBY8DtbUU73ptwO73MdAwEK8S4vr
+ zLSoybRK5rf9HdkhhuzGiWYOAOE6ed9+FQZf/hFWOFfF0/X+9+9Z6SAEnr3/nWB13VW4
+ FvT6s6WkwWAhjQwxzHchkRFIxnIR5xcLFJkQXqFqwNfceoxw6h8EKGZHL21zXBHeEvKF
+ qoy5gpE8QC/C6pVAiKdaK2PzUttV8OBra0gNyIU3nMj8OR/Mb3BoT4M6uCcOftN8OdmB
+ nyKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797172907; x=1797777707;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=7P2LOoaPqCRsHTcnBChvdK7hDrMx1I9PKX2xdei4LT8=;
+ b=0Y2rv7iwAMYMxsmcps1NHqdkjrO8BU+oYDAXdMTghwATXdaNugW5XvpJqF05cUTZ4a
+ 4fuhry4F/Nt4YoFsX/GAwsAM9ugK0UYqZ7uBPeLDnoBjPs4ksH7lP29gQGmg/ziROpqY
+ Wqfe6budKf3yiE2vvdefglpToXIY4JBAQnFsTN0VuY5V7xh9dwnBJlvErzUCl56qUw4l
+ pjxgQMVJ76veMv1h6hbbcEUStDD/QlGGM6jgfH+I64yTgl47OnvC1gfIuOpZS0oNLizG
+ Tb2eLCLWm7jyuGqitKKLP7VcjaaYoxzs4Of3ZbheNkqDOKJxP0sVtRZpx+Ws8XDDd/As
+ Xx5A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGvz6yhbfkNAsKLgZDG7rei9DpmAsElcxlyW0kg4QcvuFoke6RgB6jxWNukfEn15uO3Uhh4J1pJtds=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGhOl01j6J6e39MkCLzsaBMme2Xc5Jkt6LcPpPtX3KHBJIZIPd4
+ X2vFLanAiuIVie9t6QkUjsvGYQwEdkPTtH9AzhnootQERBIvDKA/E/5JIWDLdo/NQIkHOZ085Q2
+ Nt9Yzhv97zR8SFQ+JmkyTQ1YYTa9Eqy0bCCW9iCOz1jlrZdMrDOflHs2I3hJj9fV3fz21A3E=
+X-Gm-Gg: AZFdTZd7a1jj02A0ZkcOzsIpULqJqNDu/lRCEbPmdwEnCjN0l6qcJQt9rwme29KOr8J
+ r1N+ErQ3Z0q/jV8WHNvdsfCKvBZ8L2vNH3ctN8V1kgLQKC1i4rwde7XK/Iuo1oPBDJvFnA6wOVU
+ OLt9D9KZWmxjo3ICClIPN9r7qGdJm6C0arcqVS7NYzoIe8cAJW7CWJgXPojSWTxmNZQOrxGaNLk
+ 8P37oE01W44rSdJ26+X3GFI7aIJsfYKK+yxqjkatsEqXVrQGt68nbLIsnMTjY1lsCVDJZ1mC/4E
+ E7QcRAx3WtQGc3YGFZCFBbSdsyadXx/ZjULiUHb51TiXpRrzx50iWDN7doVrV5q2ChNXYYWKtE0
+ OGL+Fne7ahIfUEzMBv60lXv5+BxiSHLp1VsKLT73v8766xHVKPbjd1Z5rG11nM3pjnaYKwXf8J3
+ IvvoOLZPpO/eMIJCctHevgJxzB3s6SQSKtZE0URQLrzu4=
+X-Received: by 2002:a05:7300:238e:b0:384:3123:a0cb with SMTP id
+ 5a478bee46e88-389fc952f90mr4140723eec.27.1797172907234; 
+ Sun, 13 Dec 2026 06:41:47 -0800 (PST)
+X-Received: by 2002:a05:7300:238e:b0:384:3123:a0cb with SMTP id
+ 5a478bee46e88-389fc952f90mr4140690eec.27.1797172906687; 
+ Sun, 13 Dec 2026 06:41:46 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com.
+ [199.106.103.52]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389f7289021sm18961778eec.2.2026.12.13.06.41.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 06:41:46 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ =?UTF-8?q?Lo=C3=AFc=20Minier?= <loic.minier@oss.qualcomm.com>,
+ Andrey Derkach <gabin278@gmail.com>, Gray David <3059305632@qq.com>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2 0/2] misc: fastrpc: Fix dma-buf use-after-free across
+ channel removal
+Date: Sun, 13 Dec 2026 22:41:36 +0800
+Message-ID: <20261213144138.99522-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 14:20:38 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: h8QcrvEDyChAf9_-DLs0UdR_g9hoMxU5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1NyBTYWx0ZWRfX6KLb7wX2Cn/S
+ /GTQSO4ltAqhcBVCdsa0+438zeZD+sguBVmfmHqCWdVtO8R8E5IDh8timTKiQ8svS2hOV+Mymth
+ a/SATcAJh+7wbKVW6NozDKKkf2/Wsu70xkMC9PSRSxoo6cRxrXHHeGNTDecUohJhAT4CblQYesY
+ BPqY3uEknBm5RwuSokiD9ThdQxrv7gY3bInR9WP14dcTZkcgBY/oqnyeD4KuBykNvwbt8RM/g7v
+ RMt3SuzN0agsjWOHWx8m+KnksiAmwnpJLi2dZIaqkKjMMjd+cki4QdvpjG8s0osCFSmmxle0W9n
+ 8SL2ypmrcT7JPN2gKnFksVY8UKq0C3Z/AVvNXkyRWqv4Ck0BZdH3oGc9yOXvIODFgovPE98bm/+
+ T7sl3ddjEJHfiiJJ3zoSqfJ0auY2/KZw+HWuninFHbfUbRuh8xVHUR6pEJw8BTeLL6OZWzayEUi
+ FX0D1OcQ//Hm1iMHlFw==
+X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1eaeac cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=dZbOZ2KzAAAA:8 a=cuKj73CCySDA2O7j-kgA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1NyBTYWx0ZWRfX3ZekC18vVeic
+ t6WEn/izb7GNkOW5kDkJJ6SiO/wG1ozfXeVn4yZWsnEFh0TmRcRrV1q22jYc27PaLeEZ35KYgCU
+ UZhFvkNKkgiZx1wOMGp0uiJU3Nirs4w=
+X-Proofpoint-ORIG-GUID: h8QcrvEDyChAf9_-DLs0UdR_g9hoMxU5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
+ adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612130057
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,178 +141,71 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/msm/dsi: direct pixel_pll rate set glitches live non-1:1
-  pixel clocks
-- [High] drm/msm/dsi: enabling pixel_clk before VCO setup breaks 6G PHY
-  PLL ordering
-- [Medium] drm/msm/dsi: dsi_link_clk_set_rate_6g() hacks around
-  dispcc-sm8550 clock flag
-- [Medium] drm/msm/dsi: clk_set_rate(pixel_pll) runs before pixel_clk is
-  enabled
-- [Medium] drm/msm/dsi: ignored pixel clock errors leave PHY PLL state
-  imbalanced
-- [Medium] drm/msm/dsi: redundant PHY PLL power-cycle in
-  dsi_link_clk_set_rate_6g()
---
+An exported fastrpc dma-buf can be released after the fastrpc file it
+was allocated from has been closed and its channel removed, e.g. when a
+fastrpc daemon closes its dma-bufs in response to the remote processor
+crashing. Two things the buffer depends on are gone by then:
 
-commit 287f773d486149c16f7b99e84b6bc2ca96fcc006
-Author: Yong Zhang <zy349931@163.com>
+- Patch 1 is for the fastrpc_user. The dma-buf ops dereference
+  buf->fl->cctx only to strip the SID bits from the DSP address. It
+  now saves the dma_alloc_coherent() handle in the buffer, so it
+  doesn't need a reference on fastrpc_user, which would create a cycle
+  through fl->maps.
 
-drm/msm/dsi: keep the pixel clock on while the RCG changes
+- Patch 2 is for the compute-cb device the buffer was allocated
+  against. fastrpc_rpmsg_remove() destroys it, and its IOMMU domain
+  with it. The compute-cb devices are now kept for as long as the
+  module is loaded.
 
-This commit sets the pixel PLL output divider rate and enables the pixel
-clock for the duration of dsi_link_clk_set_rate_6g() so that pixel RCG
-updates during dev_pm_opp_set_rate() do not time out.
+The patches are independent. Patch 1 applies on its own and can go in
+as a fix for the current cycle. Patch 2 depends on "misc: fastrpc:
+iterate CB nodes manually instead of of_platform_populate" and "misc:
+fastrpc: move ADSP duplicate session creation to the driver".
 
-> diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi=
-/dsi_host.c
-> index 486cbc53223e4..5a9362c950e89 100644
-> --- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-> +++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-> @@ -385,14 +385,38 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *m=
-sm_host)
->  {
->  	unsigned long byte_intf_clk_rate;
->  	long rounded_byte_clk_rate;
-> +	struct clk *pclk_src, *pixel_pll =3D NULL;
-> +	bool pixel_enabled =3D false;
->  	int ret;
-> =20
-> +	/*
-> +	 * The pixel RCG uses clk_pixel_ops, which always writes the hardware
-> +	 * update bit.  That update only completes while the RCG is running, but
-> +	 * the pixel clock is normally only enabled later, in
-> +	 * dsi_link_clk_enable().  dev_pm_opp_set_rate() below changes the shar=
-ed
-> +	 * DSI PHY VCO and therefore re-rates the pixel RCG as a side effect, so
-> +	 * set the pixel output divider to the requested rate and keep the pixel
-> +	 * clock enabled for the whole function.
-> +	 */
-> +	pclk_src =3D clk_get_parent(msm_host->pixel_clk);
-> +	if (pclk_src)
-> +		pixel_pll =3D clk_get_parent(pclk_src);
-> +	if (pixel_pll)
-> +		clk_set_rate(pixel_pll, msm_host->pixel_clk_rate);
+Patch 1 supersedes Loïc Poulain's "misc: fastrpc: fix use-after-free
+of fastrpc_user in dma_buf release" [1] and Gray David's "misc:
+fastrpc: hold fastrpc_user reference for exported dma_buf" [2]. Both
+take a reference on fastrpc_user from the dma-buf, which leaks every
+user PD that loads its shell from such a buffer, as Andrey measured [1].
+Both authors agreed to go with this version.
 
-[Severity: High]
-Can this direct clk_set_rate(pixel_pll, ...) glitch a live pixel clock on
-panels using a non-1:1 M/N ratio?
+Patch 2 fixes the compute-cb half of the crash that 5cb8f2410bee
+("misc: fastrpc: drop the DSP-response reference on channel removal")
+exposes, but not the ADSP restart failure Loïc Minier reported against
+that commit [3], which is a separate ordering problem.
 
-clk_pixel_determine_rate() tries {3, 8}, {2, 9}, and {4, 9} before {1, 1},
-so pixel_pll often runs at (den / num) times pixel_clk_rate.  On runtime
-DSI command transfers such as DCS backlight updates,
-msm_dsi_host_xfer_prepare() calls link_clk_set_rate() while the link is
-actively transmitting.
+Changes in v2:
+- Patch 1: add a comment for dma_addr (Ekansh), collect tags.
+- Patch 2: rebase onto linux-next, where the compute-cb devices are
+  created before the misc devices are registered. Invalidate the
+  sessions on the probe error path instead of depopulating, and
+  rename its label to err_notify. Mention the Glymur SoC resets and
+  the dependencies in the commit message. Add Fixes and Cc stable,
+  collect tags.
 
-Forcing pixel_pll to pixel_clk_rate bypasses CCF's no-op check and glitches
-the active PHY pixel divider until clk_set_rate(msm_host->pixel_clk, ...)
-restores it below.  Because pixel_pll lacks CLK_SET_RATE_PARENT, this also
-computes the divider against the stale VCO rate before dev_pm_opp_set_rate(=
-).
+v1:
+- Patch 1: https://lore.kernel.org/all/20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com/
+- Patch 2: https://lore.kernel.org/all/20261201084430.398721-1-shengchao.guo@oss.qualcomm.com/
 
-[Severity: Medium]
-Does calling clk_set_rate(pixel_pll, ...) before clk_prepare_enable()
-trigger the exact RCG update timeout this patch tries to prevent?
+[1] https://lore.kernel.org/all/20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/tencent_4FBD978AB910B102E8FBA9CEAA49EFE25E09@qq.com/
+[3] https://lore.kernel.org/all/20261127104354.8452-5-srini@kernel.org/
 
-Whenever pixel_pll's target rate differs from its cached rate (such as on a
-mode switch or cold boot), clk_core_set_rate_nolock() recurses into
-pclk_src and runs clk_pixel_set_rate() -> clk_rcg2_configure() ->
-update_config() while pixel_clk and the PHY PLL are still off.
+Shawn Guo (2):
+  misc: fastrpc: fix use-after-free of fastrpc_user in dma-buf ops
+  misc: fastrpc: Keep compute-cb devices across channel removal
 
-> +
-> +	if (!clk_prepare_enable(msm_host->pixel_clk))
-> +		pixel_enabled =3D true;
-> +	else
-> +		dev_warn(&msm_host->pdev->dev,
-> +			 "failed to enable pixel clk for the rate change\n");
+ drivers/misc/fastrpc.c | 99 +++++++++++++++++++++++++-----------------
+ 1 file changed, 60 insertions(+), 39 deletions(-)
 
-[Severity: Medium]
-Should this RCG timeout be fixed in drivers/clk/qcom/dispcc-sm8550.c by
-adding CLK_OPS_PARENT_ENABLE instead of working around it here?
+-- 
+2.43.0
 
-disp_cc_mdss_pclk0_clk_src, pclk1, byte0, and byte1 omit
-CLK_OPS_PARENT_ENABLE, which clk_change_rate() uses to enable the parent
-PLL around set_rate(), as in 0acf9e65a47d ("clk: qcom: dispcc-sm8750: Fix
-setting rate byte and pixel clocks").
-
-Walking two levels up with clk_get_parent() and enabling pixel_clk in the
-shared 6G host driver breaks the link_clk_set_rate/link_clk_enable split
-across all 6G PHY generations and leaves byte0/byte1 RCG updates and
-clk_set_parent() in dsi_link_clk_set_rate_6g_v2_9() unfixed.
-
-[Severity: Medium]
-Does ignoring clk_prepare_enable(msm_host->pixel_clk) failures leave the
-PHY PLL state out of sync with CCF?
-
-If dsi_pll_7nm_vco_prepare() or dsi_pll_10nm_vco_prepare() fails to lock,
-it returns an error after enabling PLL bias (and incrementing
-pll_enable_cnt on 7nm) and asserting CMN_PLL_CNTRL, while CCF leaves
-prepare_count at 0 and never calls vco_unprepare().
-
-Swallowing the error without even logging the error code lets
-dsi_link_clk_set_rate_6g() proceed with leaked PLL bias and CMN_PLL_CNTRL
-asserted.  The return value of clk_set_rate(pixel_pll, ...) above is also
-ignored.
-
-[ ... ]
-
-> @@ -404,13 +428,13 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *m=
-sm_host)
->  				  msm_host->byte_clk_rate);
->  	if (ret) {
->  		pr_err("%s: dev_pm_opp_set_rate failed %d\n", __func__, ret);
-> -		return ret;
-> +		goto out_disable;
->  	}
-
-[Severity: High]
-Does enabling pixel_clk before dev_pm_opp_set_rate() break the DSI PHY PLL
-programming sequence across all 6G PHY generations?
-
-dsi_link_clk_set_rate_6g() is shared by 28nm, 14nm, 10nm, and 7nm PHYs.  On
-28nm, dsi_pll_28nm_init() does not save initial PLL state, so after a PHY
-reset on cold boot clk_prepare_enable(msm_host->pixel_clk) runs
-vco_prepare() against unprogrammed registers and fails to lock.
-
-When prepare succeeds, the VCO PLL is already running before
-dev_pm_opp_set_rate() invokes dsi_pll_*_vco_set_rate().  None of the 6G
-vco_set_rate() callbacks stop the PLL or poll lock status afterward, and
-7nm does not re-run dsi_pll_phy_dig_reset().
-
-[ ... ]
-
-> +out_disable:
-> +	if (pixel_enabled)
-> +		clk_disable_unprepare(msm_host->pixel_clk);
-> +
-> +	return ret;
->  }
-
-[Severity: Medium]
-Won't disabling pixel_clk here cause a redundant PHY PLL power-cycle and
-multi-millisecond busy-wait under the global CCF prepare_lock on every
-msm_dsi_host_power_on()?
-
-Neither byte_clk nor pixel_clk is prepared yet during
-msm_dsi_host_power_on(), so clk_prepare_enable(msm_host->pixel_clk) powers
-up and lock-polls the VCO PLL (up to 5 ms on 7nm/10nm, over 1.4 ms on 28nm,
-and up to 30 ms on 14nm).
-
-Disabling pixel_clk here drops the VCO prepare_count back to 0 and powers
-the PLL down right before dsi_link_clk_enable_6g() enables byte_clk and
-repeats the entire PLL power-up and lock sequence.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140614.1028=
-0-1-zy349931@163.com?part=3D1
