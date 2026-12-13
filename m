@@ -2,108 +2,104 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FE5606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 08:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339F0606B2AE
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=TnarM8Lf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUHkSGvv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C09E510E0AA;
-	Sun, 13 Dec 2026 08:13:40 +0000 (UTC)
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com
- [209.85.219.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 23BEA10E0AA
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 08:13:33 +0000 (UTC)
-Received: by mail-qv1-f52.google.com with SMTP id
- 6a1803df08f44-9213f004a14so31630246d6.3
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 00:13:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797149612; cv=none;
- d=google.com; s=arc-20260327;
- b=stmehLoUOzIYUR9ItSRda/u18h0vzRo1d+RrWW2Pe0S1A+IjTU6OnKZPOrMPU7qxD6
- N1bEbpnPtejCVG/pUM6EI4yH2AJpqGtULEkyZff3jyg7MiaF5MAKbIUNP66RQhzNP1ij
- 4biRuPMJ09ZLsFiKW9heBCcC4S4Zl2NTtw7GCvUEpkcAdIa64MmBXML9KrpNXtZwrNVm
- sboD+OeOwhkQK5wZAC6ji00OJJELN8uEz13auI27r4Rjj7Pedv052j7ecY2ZUO3CMfNo
- Zo9o61wyUmiVpx8ZyGuozM0BUSJ81dncuyGx5IGmIhixDn3EszY2AgWjoV8Ku4OjoGbr
- qwzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=s4hzlRtpFumMi28BPnkRt4rxIB5TW40dDVHDiESUteg=;
- fh=SwZPgj9JQiib/G9VFqfpJjp0e7kY7mVJ7E4xnCB8pN8=;
- b=SKdaHIX24wtloTJWtPn8Ack9tpXcJU6NQBll/JJlw6BM4tmF+TSHhYjxgtJemZ05EV
- 05qFbsWSnKSzniFcOgtv0XTt3QxhBz/9yI4zmQdouhwoltPW/IojXmXNWHQc8N/lngU1
- fxH4YTXf6wX/vxqlVwKBkOj1LMy+7EYNLk7yGX0wi/39RwS7+VgCuWAOsh0liMOhs5HU
- 4R6njw7ZFXLQXkNJ1ZUtJ0kx0SF7DlPw07HxsXWGyczusblZFqzvuTQhPqnzlUO1ZgaC
- ZBnoSa+VIXXRkMYmhGO8t6Z6ZOvAN5NVT/KnUIP/JGWRp+/1a8KVCMJx5VZlMufyviJR
- Lfhg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tomeuvizoso.net; s=google; t=1797149612; x=1797754412;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=s4hzlRtpFumMi28BPnkRt4rxIB5TW40dDVHDiESUteg=;
- b=TnarM8LfnwaWyM25O/IGb3RjKPC4aJZOMOWQzOZUmRIQUNIFySTyRtajF6W9fTwm4F
- OO2w3JWhw8r67PEdEAYlsmOFgpo55KZKlX9M/SzKlasq9qrsxNvldPZANjBGwwYYJhpq
- XDHpaRjhvMo1cRuk/fKsQaiw+6Eex2SCWecFWGkYq+OqJzHH5c7CXwff/pS+z4/jUz/B
- i9mA3GeiEvzRVz/FKIBMLedfCYdwaSBpWX1aSI0seCulbJeKrZ+z632gHUweTMBULUJl
- FN2qJIA2OXnA4Qpz69YIybawIR4nze6ugY4z3F6YsII+g++6qfm/OrpbWeraK7hTVn3t
- Nr+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797149612; x=1797754412;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=s4hzlRtpFumMi28BPnkRt4rxIB5TW40dDVHDiESUteg=;
- b=Wvs6ImZG54dzOouJKT9MfsLS/u4at1Y687e0yuX/zQBtk89ckqDbBtCo2J3e5E6EPb
- gydas74NuROf+RWq6owPKhjOpTyOxZjNOV0nBbSDmAhfbHun81IrjfuPYJbAF8r+4gjs
- QwIbShil7og5pOsn22v6ECNVf3TdIvJSNtvE0TXdLBAo6qtJn+WzkSOhQOGVXHQsDcrj
- JvEjTD+IYJ+dWKupBM1VUOfQafXiE71haLUdf+cu2FxeYbldMq+7KAFyeZbOV0cUgPpB
- DBYV+VwSBoiNME7lz5K8q6uE3uT4HzWNrnYbedTgtQj4nRH5CxL3/tPG5aigLcgU0ZUj
- /UoA==
-X-Forwarded-Encrypted: i=1;
- AL+hErH5plVLCWvHM/Oi7ICfXKTmPELk2UcjOnNamz7aTGDvbp6SW36/kgXUId5hksga0HIq9Uu9L91yv/k=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH4Lyqas86EMTNdfuam+lnVFzofVl0KBnVY8uerMLGMTp6HbsGc
- qLd0mOfuViz4Xg7pHxw9weNoPYa6ThiNzoTLS8tLDU1ea08TLBL8ht1DyRT9CH5uCgIIoAcLDMj
- abXf9i9b2B2PFbyOwVz9jQhvlFEKh35ZUxmzdgIhoZg==
-X-Gm-Gg: AZFdTZdR8SMmti02QjWdNyigmz8cXB78YzMpk+5lKLvENkEDe16NIWz8UWQxHveceh5
- ZxpEsYWZr5A2k75u9NDmJxbPKWmod76FVbMt+dg9uCVIr18FCjN+aT1+YgOLijNFKetTdeMDYcu
- jLYfAU2SaxFXzbz6pRuyO00WMRR3/zYqtBWcE01tD4Sz6sf7IS8+r/atXX2Z42J2wDFPVOqAWX+
- RyrUIHb7ccQ2Qu/DaDeZ50VdJpENJMyD0VlmDTgwrAraxgNnzFQYpIF2OP1/OfctGtYPI0c9jo3
- 0yzoJlhXrZIzWGUW6AJ2ROGCATn9TEMb/EAz5nb+GEFnLwmLTs4Rb4Y9Jze1Cd/CvEDIrSQDvfC
- IqaOHuTY/4J4m3tByiN5jz00FlJJCENODRa/sMXkSH5vdKufPq3/qQu93ka1HjiFjsbd+f/4MRZ
- hPF0PLS/fytZTFyr3hayM=
-X-Received: by 2002:ad4:5d63:0:b0:923:c228:f9b5 with SMTP id
- 6a1803df08f44-923fc000da0mr56041106d6.10.1797149612158; Sun, 13 Dec 2026
- 00:13:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A166710E09F;
+	Sun, 13 Dec 2026 08:34:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC18910E13B
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 08:34:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 69F5245068;
+ Sun, 13 Dec 2026 08:34:45 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797150885;
+ b=o9YbStVvU7cKGsHtQINTW1+7grXojJFNLeusr3wYki/OU7hM+XZD/NhkNmf8okSWtpOA
+ u2eIRBHpknE2p9dq8j+0azYVh7HzfRh3fO28xD9ohWs2YYR1m6wqy6QTJ/VLnIJvku15i
+ j76roL+10iap7eqxFiUsE8y/FcOwoqKU9z/MbjS5HFGVnvKDu+4cpb1Z6l7LwccVhb5ZT
+ tdKELWtZqO+BDKLtl/xo3haJFJceVFxmsY+8VEuCp3WNgcre4x9DetZsj8rpG6FbkJi04
+ xNFAmT2bU8FRsECHmFGJUmmINhMGa8CR89KgAiHiKzbsF/QlBrdCpuY2ifEeoh9SqDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797150885;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
+ b=LtCpRXKEbMt5/vNXKBO6mXqyF3xrPa2LxEZKh0RNP6Nyl5kbCns25fPCyTZDuBT7/xXN
+ 244qZx1ohe5ffiB7M6nCB8zvUx2FZj7HL1uVsoSADrWGEE30fgrUF7EDL/kCO106X3i/V
+ uqbGLNJYgNVy41hkPr+s6ZYykog393xSdf0f1v7D1+Ut9AqaN2BHy6TvMl2Fj2krkCojT
+ xny5Lp/zfR7l82KmlmftVhbGgdtUN8OJbxsxKzeZwZFm2C1/vlGrJBmpc6C92mzUxX9z1
+ 9eINoSea8XkK2xS9oidYEHQ+blTJ+oV3FA3WCq83dDF97qFVfDc5Qq3s1fUrT1gYguA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id E986D1F0156B;
+ Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797150885;
+ bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=HUHkSGvvBnCYPzXTZQut8YLDuXiyDuHMt53MH7gHYkA3NfEZNgxhhLQvCCukv7Jt8
+ 7txr5n3JVcC4Eaj+ttNNR1VM4IH34EYyWXDdMmKPDxplVmh3k+72rveJmepaFbLyYa
+ mqZZWnkwflFdw3X4hWWKuqzmP28lRGot33SLXurgcJJhQzenMW1R+FiICfcc9ZRnZ1
+ cUb5TKCPI77YbUchTGuRYHdjL68VQq7r7+ImhSqOsD/fqw72enoIhLUNezl9BPwkPN
+ +MdvYZ0zWBAJRPHBb6oWXM9Y7SXy56q7Wrt5nodcpHAoPpSTDRtNs3iJv6YUDY+PnL
+ b5WNiBJUUm5uQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 6523053392;
+ Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay
+ <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:04:41 +0530
+Subject: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1795478392.git.gahing@gahingwoo.com>
- <c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com>
- <13dfc467-1f95-4f86-9d01-8a5830007d51@baylibre.com>
-In-Reply-To: <13dfc467-1f95-4f86-9d01-8a5830007d51@baylibre.com>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 13 Dec 2026 09:13:21 +0100
-X-Gm-Features: Aa3M54pjCKILWuW5uYOlampb9iamH3UwZmnBMevQ4pmPm4oj3f5ukwgkPzMwuZI
-Message-ID: <CAPsqS2T7WE-DJqot-FoL6z4CfP_w-3jj8kFG=FJh+BJWmuoCxQ@mail.gmail.com>
-Subject: Re: [PATCH v18 6/8] accel/rocket: add RK3576 NPU (RKNN) support
-To: Daniel Drake <ddrake@baylibre.com>
-Cc: Jiaxing Hu <gahing@gahingwoo.com>, heiko@sntech.de, robh@kernel.org, 
- krzk+dt@kernel.org, conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, 
- robin.murphy@arm.com, p.zabel@pengutronix.de, ogabbay@kernel.org, 
- zhangqing@rock-chips.com, royalnet026@gmail.com, sidong.yang@furiosa.ai, 
- ulf.hansson@oss.qualcomm.com, abel.vesa@oss.qualcomm.com, 
- sebastian.reichel@collabora.com, chaoyi.chen@rock-chips.com, 
- shawn.lin@rock-chips.com, finley.xiao@rock-chips.com, diederik@cknow-tech.com, 
- alchark@flipper.net, leonard@lausen.nl, vlwwwwww@gmail.com, 
- jeff.hugo@oss.qualcomm.com, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, iommu@lists.linux.dev, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=3168;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=iDmisQeiXWLifq/jrq6m39QoUlzNlyvPAJjbTthlDho=;
+ b=MJcxmqJXduKTk0nYkMEr5MSZDTtSBBHLuVOdUjln3q23WVG3Il1ZT8jH9UmaHVqtuUHXjNmc+
+ L8O/K1UXtVbB/eI3muzRzWA3aynB8gIxL16/SrCOYKDl0UM7unuI7qD
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,48 +110,99 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FORGED_MSGID_YAHOO,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 11:26=E2=80=AFAM Daniel Drake <ddrake@baylibre.com>=
- wrote:
->
-> On 24/11/2026 00:01, Jiaxing Hu wrote:
-> > Add the RK3576 NPU. Its PC_TASK_CON has a 16-bit task number, with
-> > pp_en, count_clear and last_layer_clear at BIT16, BIT17 and BIT18, as
-> > Chaoyi Chen confirmed:
-> >
-> >   https://lore.kernel.org/all/4f300b78-d96d-4d98-8819-dc292b0c9b97@rock=
--chips.com/
-> >
-> > Add it to rocket_registers.h as TASK_CON_RK3576, generated from Mesa's
-> > registers.xml, and use it on the RK3576. Count the cores in rocket_drv.=
-c
-> > against the match table, not only the RK3588 compatible.
->
-> In the corresponding mesa change:
-> https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43804/diffs
->
-> You had to tweak the header generator to allow two register definitions
-> to exist at the same offset.
->
-> From what I can see, Mesa has another way of allowing hw-specific
-> variants of a given register: variants/varset used in freedreno register
-> definitions. Have you explored using that?
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-I have given a look to using variants as you suggested, and it ended
-up a bigger change than I was expecting.
+Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
+layout of its firmware. Its clock isn't controlled by the kernel, so make
+the clock optional.
 
-I propose to merge this series with this single register addition to
-the header, and once Mesa has a more evolved way of dealing with
-variants, sync the kernel with the generated header on the next
-opportunity.
+The GPU power domain waits for GPUEB replies in the noirq suspend and
+resume phases: keep the interrupt enabled during suspend on MT6983.
 
-Regards,
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+ drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-Tomeu
+diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
+index cb5d830f760a..34d229ef5746 100644
+--- a/drivers/mailbox/mtk-gpueb-mailbox.c
++++ b/drivers/mailbox/mtk-gpueb-mailbox.c
+@@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
+ };
+ 
+ struct mtk_gpueb_mbox_variant {
++	bool irq_no_suspend;
+ 	const u8 num_channels;
+ 	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
+ };
+@@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
+ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+ {
+ 	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
++	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
+ 	int ret;
+ 
+ 	atomic_set(&ch->rx_status, 0);
+@@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+ 
+ 	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
+ 
++	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
++	if (ch->ebm->v->irq_no_suspend)
++		irq_flags |= IRQF_NO_SUSPEND;
++
+ 	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
+-					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
++					mtk_gpueb_mbox_thread, irq_flags,
+ 					ch->full_name, ch);
+ 	if (ret) {
+ 		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
+@@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
+ 	if (ebm->irq < 0)
+ 		return ebm->irq;
+ 
+-	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
++	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
+ 	if (IS_ERR(ebm->clk))
+ 		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
+ 				     "Failed to get 'eb' clock\n");
+@@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
+ 	},
+ };
+ 
++static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
++	.irq_no_suspend = true,
++	.num_channels = 8,
++	.channels = {
++		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
++		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
++		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
++		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
++		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
++		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
++		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
++		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
++	},
++};
++
+ static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
++	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
+ 	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
+ 	{ /* Sentinel */ }
+ };
+
+-- 
+2.56.1
+
+
