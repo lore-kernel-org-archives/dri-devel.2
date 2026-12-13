@@ -2,88 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E71606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8283606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=R/7oKF8c
+	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=AXYwcW7d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5E77510E3D7;
-	Sun, 13 Dec 2026 06:41:58 +0000 (UTC)
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D7CCC10E0A4
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:41:51 +0000 (UTC)
-Received: from localhost (localhost.localdomain [127.0.0.1])
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8801640E00DC; 
- Sun, 13 Dec 2026 06:41:48 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
- by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id EXJFmNiEDy-u; Sun, 13 Dec 2026 06:41:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
- t=1797144105; bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=R/7oKF8cS1RtfsSucgLu4JvzuxPEkP1OrVly/N+d0UteagGWsaoe8mW6zSLJFZO0F
- pIV6R152QxAoDod3Ao6Zf3knZJOZW2oeGRBjJ8KQP6u6gkTwWJk5risIM7OlgLaq+8
- nsla4Vi35aIRMgAMZYiquyvp3Z5N13qh6NR/QKtVw45tEgPBEqsPIA32NIKLOMSoc8
- 92KIMX/IMszYOYD9nAyJcqZUDWSxn+Dxg+h0cHhquUmLO50Lq7gE3hEobOkxFFnJVV
- lDtagrV1OfHF9w6pz1VulJAdF43MFxc3b1nKqVokqdkIM/j4ZvQKdZczkxuwTAD1m0
- qqfENw+50dvZ/bPTR2nnqebnv5mWz5sN78kFx9eheVSGKx/I8KpvKxmwu0RGRa/qUC
- /bFeIaglP4n/RpB/ASV4am0SJo3rHEHQD8z1qI/MxBoDgEOKWhL06LKMTphXxXjX1h
- VXljA/uw3PZ44kF1AZBMmFZyqIfx9dMxeS5l1lciWtD4rFuxRJCMV8bFuvj30d4au2
- B1gXGQwoxR1CcqBRBwbsz03wsQFImLAVJKhajE6vNeXH73srYaZs74hlUI71iFcSc2
- OJzqmGvEGw6Dv5IcweQ7SFLHOLuqXHYJrx7Pqkl6lAlNjHNqqUCv3Aix5J6b+zLIDS
- abdQehNnL2VtfX8qrXXpjpIc=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest
- SHA256) (No client certificate requested)
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 618AB40E00B8;
- Sun, 13 Dec 2026 06:41:02 +0000 (UTC)
-Date: Sat, 12 Dec 2026 22:40:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 15F2B10E9DB;
+	Sun, 13 Dec 2026 06:54:46 +0000 (UTC)
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch
+ [79.135.106.112])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7916110E104
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:54:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
+ s=protonmail2; t=1797144874; x=1797404074;
+ bh=nncBOF6p9H7kwsBSp2Dwjb5YkxRSNlaWb7GHQRa75tk=;
+ h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+ Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=AXYwcW7dMsORBm6AypwSvcpcUCuzxGJkGe59Q7+AIGERT5VNY0msTKO9mRDohY90z
+ qyJ/60BtqVeCdUrOA/5k7EE5jTQKnrrUl80ofrYr8dUiQHXVisnuw7LQaWE0NHVMyt
+ fR3W3Skx2vohc0BNgx9duqsN1baMe19VGcWA0PXWD+JMRSzQF3OPP8VYdZaEdadlYq
+ J5ffu8FMu/JpwpaBEkeIuVx6M/4OMM6juTDJ+N1HP2/EE7N22Z1r3JqPLQ7T4zRN8W
+ gqjHkEHWgdBcBT02LPQvPXSYo73u4M6cjFeFVmZFs1CF8ac171tLu6tLMWKeEA5/Te
+ CS7rXUMjAB0lg==
+X-Pm-Submission-Id: 4jnDZC0wfSz2SchF
+From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+To: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ dri-devel@lists.freedesktop.org
+Cc: dakr@kernel.org, aliceryhl@google.com, daniel.almeida@collabora.com,
+ airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, boqun@kernel.org,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, tmgross@umich.edu, boris.brezillon@collabora.com,
+ Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>
+Subject: [PATCH v11 0/2] drm/tyr: GPU reset infrastructure
+Date: Sun, 13 Dec 2026 09:54:00 +0300
+Message-ID: <20260813-tyr-reset-impl-v11-0-5531806bcb64@onurozkan.dev>
+X-Mailer: git-send-email 2.51.2
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5acxr5ra33.fsf@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,32 +52,55 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
-> The followup discussion suggsted always zeroing in the backend as the
-> simpler approach, with a separate API for content-preserving sharing if
-> needed.
+Add support for scheduling GPU resets on a dedicated workqueue. Track
+the reset state to avoid queueing another reset while one is already
+pending or in progress.
 
-What about those who do not have to or do not need to or want to pay the perf
-cost of zeroing memory?
+Use an SRCU based gate with mutex-protected reader admission to block
+hardware accesses while reset work runs and wait for current users
+before resetting.
 
-We don't shove mandatory and unnecessary perf overhead down the throat of
-callers no matter how much you talk procedurals here.
+Stop new reset requests during teardown and drain any queued or running
+reset work before releasing the device resources.
 
-Yes, it should be a very simple explanation why you absolutely must clear
-decrypted memory unconditionally. However, all I have received are some
-handwavy pointers to some threads...
+This is the initial reset infrastructure only. It is not wired to a reset
+source yet as those will follow in separate work.
 
-So NAK.
+Based on drm-rust-next commit dafa9218c3bf ("drm/tyr: reject firmware
+sections with oversized data"), with workqueue v5 [1] and clock
+typestate v7 [2] applied.
 
+Changes since v10:
+- Borrow IoMem and HwGate instead of using Arc.
+
+v10: https://lore.kernel.org/r/cover.1797054767.git.work@onurozkan.dev/
+[1] https://lore.kernel.org/r/20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com/
+[2] https://lore.kernel.org/r/20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com/
+
+Onur Özkan (2):
+  drm/tyr: add GPU reset infrastructure
+  drm/tyr: put iomem behind the hardware gate
+
+ drivers/gpu/drm/tyr/driver.rs            |  65 ++++-----
+ drivers/gpu/drm/tyr/fw.rs                |  20 +--
+ drivers/gpu/drm/tyr/mmu.rs               |   6 +-
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  93 +++++++-----
+ drivers/gpu/drm/tyr/reset.rs             | 241 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/tyr/reset/hw_gate.rs     | 106 ++++++++++++++
+ drivers/gpu/drm/tyr/tyr.rs               |   1 +
+ 7 files changed, 445 insertions(+), 87 deletions(-)
+ create mode 100644 drivers/gpu/drm/tyr/reset.rs
+ create mode 100644 drivers/gpu/drm/tyr/reset/hw_gate.rs
+
+base-commit: 3eaaee951e45f1d0c3027c59393a9e44748bba6b
+base-tree: https://github.com/onur-ozkan/linux.git tyr/reset-impl
+change-id: 20260813-tyr-reset-impl-93e951f996b4
 -- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+2.51.2
