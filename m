@@ -2,50 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B06606A688
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0CD606A329
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:26:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=nP594SdP
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IJxJxtn8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CF2910F8DB;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D93F10F8DD;
 	Mon, 14 Dec 2026 17:26:06 +0000 (UTC)
-X-Greylist: delayed 1551 seconds by postgrey-1.36 at gabe;
- Sun, 13 Dec 2026 23:33:10 UTC
-Received: from io.pong.be (io.pong.be [5.161.177.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9EA3A10E617;
- Sun, 13 Dec 2026 23:33:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
- s=key1; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
- To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=tS29LQoWb/xm4DQ3HXqx8Ir9eqayg4tQZOKt3Jis0HY=; b=nP594SdPsrWHJZuj2mKS90AP2F
- /deAg0txLxLgJzqG7tI90+VlCBRrZtm81WYvRt3vxCJxBkTdm7s0vRp1IWRbCNS1Q8hfi1W86juUe
- AghVFroSfJe0M+6xiilM//1U8ln5Ov6XALjHhbi9uY+xDZNGlAMaz4sBLo0NYkAqv48pMyaGZwS2z
- iDFTmAEWG86Yxzeuy9RaCzUafrOD7Vf+clv9TPitemqEITUHHniXjoqoHazBLNAjB3CK3yrrCVnwV
- ybSRUdrXMcUs4LESv2b0WeIH2NfRH5UKMzD2jqeF+xAqaz4IQK9Ukd4fmBJkEIOH0ocaw++PUrGRE
- BkW0tSyg==;
-Received: (helo=countzero) by io.pong.be with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
- id 1xcseg-00000004fgz-0auA; Sun, 13 Dec 2026 23:06:58 +0000
-From: Ward Vandewege <ward@jhvc.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, badal.nilawar@intel.com,
- vinay.belgaumkar@intel.com, daniele.ceraolospurio@intel.com,
- rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, uma.shankar@intel.com, Ward Vandewege <ward@jhvc.com>
-Subject: [PATCH] drm/i915/gsc: re-enable GSCCS idle messaging on reset and S3
- resume
-Date: Sun, 13 Dec 2026 18:06:50 -0500
-Message-ID: <20261213230650.8363-1-ward@jhvc.com>
-X-Mailer: git-send-email 2.47.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0721410F2A3;
+ Sun, 13 Dec 2026 22:08:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=LM
+ aQykYBczmgC2AfIOOLbSfIFYb53zYy5E7G1VHlIiY=; b=IJxJxtn81h1evoqGqU
+ cWfnjyjEIUOUCX8CuUypHawAScpA5G0VrHMzVNpOom/oOkhagD75wbkpJ0Ap3dBy
+ GTsWjwopEWVfHF4uW7Mku4yhDXz63TXtDWf1J8pwaL7iF2FoeNp5qzXhM1Ki5o+r
+ EferWjXlwrY5TEAGITMzoWfGA=
+Received: from localhost (unknown [])
+ by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id
+ _____wAnnqFUFx9rywDeOA--.22694S2; 
+ Mon, 14 Dec 2026 06:08:21 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
+ jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+ airlied@gmail.com, simona@ffwll.ch, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ Yong Zhang <zy349931@163.com>
+Subject: [PATCH v3] drm/msm/dsi: reparent the DISPCC link clocks at runtime
+Date: Mon, 14 Dec 2026 06:08:19 +0800
+Message-ID: <20261213220819.13993-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-detected-kernel: by mail.pong.be: No match
-X-Clacks-Overhead: GNU Terry Pratchett
+X-CM-TRANSID: _____wAnnqFUFx9rywDeOA--.22694S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Wr4UGw1kXF4xJF18ZFy8AFb_yoW3ZrWkpr
+ W3tFs8tF47Awsruw43JFsrZw1ftF4ftay8G34UGwn7AwnxJw4kXwsxua4agFy5KFykWw45
+ uan8Cry8XFy8trJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi_b1UUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hV9gmsfF1UvegAA3j
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -58,108 +55,212 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On platforms with MEDIA_VER >= 13 (e.g., Meteor Lake), GSCCS idle
-messaging must be enabled (clearing IDLE_MSG_DISABLE in
-RC_PSMI_CTRL_GSCCS) and the hysteresis programmed (PWRCTX_MAXCNT_GSCCS =
-0xA, 5 us per spec) so the GSC command streamer can signal idle and allow
-the media GT to enter RC6/MC6.
+The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
+PLLs while the PLLs are running, and the PLLs are held in reset until
+they are prepared.  The device tree assigns the parents at probe time,
+when the PHY is still off, so the mux update cannot complete and the RCG
+keeps its previous parent.  Rate changes then fail with:
 
-Previously intel_gsc_idle_msg_enable() wrote these two registers only
-once from intel_engine_init__pm() during driver probe. Across any GSCCS
-engine reset or ACPI S3 resume, the registers revert to their hardware
-reset defaults (IDLE_MSG_DISABLE=1), leaving the media GT stuck at 0%
-RC6 and blocking deep CPU package C-states (regardless of whether Intel
-ME is enabled or disabled).
+  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
 
-Move this programming into engine_fake_wa_init() using wa_masked_dis()
-and wa_write_clr_set(..., IDLE_TIME_MASK, 0xA) so
-intel_engine_apply_workarounds() restores both registers on probe,
-engine reset, and S3 resume, matching xe's "MTL GSCCS IDLE MSG enable"
-RTP entry in engine_sr (which preserves reserved upper bits via
-IDLE_TIME_MASK).
+Move the reparenting to dsi_link_clk_set_rate_6g().  The RCGs are marked
+with CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
+the mux update and around the later rate changes, after programming the
+PLL itself.  The clocks are fetched optionally, so platforms that still
+use assigned-clock-parents are not affected; the v2.9 and v2.10 hosts
+check that all four clocks are present.
 
-Fixes: 67b5655b2e71 ("drm/i915/mtl: Enable Idle Messaging for GSC CS")
-Cc: stable@vger.kernel.org
-Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18084
-Signed-off-by: Ward Vandewege <ward@jhvc.com>
+A bonded DSI slave is clocked by the PLLs of the clock master.  Its
+device tree points the PLL clocks at the master PHY, so no cross-host
+pointer is needed.
+
+Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
+display comes up, the RCG update messages are gone and no PLL lock
+failure is logged.
+
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Tested on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
-NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles, restoring
-GT1 RC6 (~100%) and PC8 (~75-79%).
+ drivers/gpu/drm/msm/dsi/dsi.h      |   1 -
+ drivers/gpu/drm/msm/dsi/dsi_cfg.c  |   2 +-
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 101 ++++++++++++++++++-----------
+ 3 files changed, 63 insertions(+), 41 deletions(-)
 
-Note: An AI coding assistant was used to assist with source analysis and
-drafting; all drm-tip builds, S3 cycles, and hardware measurements were
-run and verified on physical hardware by the author.
-
- drivers/gpu/drm/i915/gt/intel_engine_pm.c   | 18 ------------------
- drivers/gpu/drm/i915/gt/intel_workarounds.c | 11 +++++++++++
- 2 files changed, 11 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/gpu/drm/i915/gt/intel_engine_pm.c b/drivers/gpu/drm/i915/gt/intel_engine_pm.c
-index 26196a57041e..6fc66224241b 100644
---- a/drivers/gpu/drm/i915/gt/intel_engine_pm.c
-+++ b/drivers/gpu/drm/i915/gt/intel_engine_pm.c
-@@ -15,22 +15,6 @@
- #include "intel_rc6.h"
- #include "intel_ring.h"
- #include "shmem_utils.h"
--#include "intel_gt_regs.h"
--
--static void intel_gsc_idle_msg_enable(struct intel_engine_cs *engine)
--{
--	struct drm_i915_private *i915 = engine->i915;
--
--	if (MEDIA_VER(i915) >= 13 && engine->id == GSC0) {
--		intel_uncore_write(engine->gt->uncore,
--				   RC_PSMI_CTRL_GSCCS,
--				   REG_MASKED_FIELD_DISABLE(IDLE_MSG_DISABLE));
--		/* hysteresis 0xA=5us as recommended in spec*/
--		intel_uncore_write(engine->gt->uncore,
--				   PWRCTX_MAXCNT_GSCCS,
--				   0xA);
--	}
--}
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..abf917453 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -98,7 +98,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
+ int msm_dsi_runtime_suspend(struct device *dev);
+ int msm_dsi_runtime_resume(struct device *dev);
+ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
+-int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
+index da3fe6824..ef4250713 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
+@@ -285,7 +285,7 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
+ };
  
- static void dbg_poison_ce(struct intel_context *ce)
+ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
+-	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
++	.link_clk_set_rate = dsi_link_clk_set_rate_6g,
+ 	.link_clk_enable = dsi_link_clk_enable_6g,
+ 	.link_clk_disable = dsi_link_clk_disable_6g,
+ 	.clk_init_ver = dsi_clk_init_6g_v2_9,
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index 78f0fd259..402969f4f 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -267,6 +267,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
+ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
  {
-@@ -296,8 +280,6 @@ void intel_engine_init__pm(struct intel_engine_cs *engine)
- {
- 	intel_wakeref_init(&engine->wakeref, engine->i915, &wf_ops, engine->name);
- 	intel_engine_init_heartbeat(engine);
--
--	intel_gsc_idle_msg_enable(engine);
- }
+ 	struct platform_device *pdev = msm_host->pdev;
++	struct device *dev = &pdev->dev;
+ 	int ret = 0;
  
- /**
-diff --git a/drivers/gpu/drm/i915/gt/intel_workarounds.c b/drivers/gpu/drm/i915/gt/intel_workarounds.c
-index a2f00fc8589d..86b4df3ec725 100644
---- a/drivers/gpu/drm/i915/gt/intel_workarounds.c
-+++ b/drivers/gpu/drm/i915/gt/intel_workarounds.c
-@@ -2227,6 +2227,17 @@ engine_fake_wa_init(struct intel_engine_cs *engine, struct i915_wa_list *wal)
- 				    CMD_CCTL_MOCS_MASK,
- 				    CMD_CCTL_MOCS_OVERRIDE(mocs_w, mocs_r));
+ 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
+@@ -274,8 +275,35 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
+ 		ret = PTR_ERR(msm_host->byte_intf_clk);
+ 		pr_err("%s: can't find byte_intf clock. ret=%d\n",
+ 			__func__, ret);
++		return ret;
  	}
-+
+ 
 +	/*
-+	 * To allow the GSC engine to go idle on MTL we need to enable
-+	 * idle messaging and set the hysteresis value (0xA = 5us as
-+	 * recommended in spec). Program these via the engine WA list so
-+	 * they are re-applied across engine resets and S3 resume.
++	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
++	 * PLLs while the PLLs run, so platforms that reparent them at runtime
++	 * provide these clocks explicitly.  Older platforms rely on
++	 * assigned-clock-parents and do not have them.
 +	 */
-+	if (MEDIA_VER(engine->i915) >= 13 && engine->id == GSC0) {
-+		wa_masked_dis(wal, RC_PSMI_CTRL_GSCCS, IDLE_MSG_DISABLE);
-+		wa_write_clr_set(wal, PWRCTX_MAXCNT_GSCCS, IDLE_TIME_MASK, 0xA);
-+	}
++	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
++	if (IS_ERR(msm_host->byte_src_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
++				     "failed to get byte_src clock\n");
++
++	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
++	if (IS_ERR(msm_host->pixel_src_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
++				     "failed to get pixel_src clock\n");
++
++	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
++	if (IS_ERR(msm_host->dsi_pll_byte_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
++				     "failed to get dsi_pll_byte clock\n");
++
++	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
++	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
++				     "failed to get dsi_pll_pixel clock\n");
++
+ 	return ret;
  }
  
- static void
+@@ -288,25 +316,11 @@ int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
+ 	if (ret)
+ 		return ret;
+ 
+-	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
+-	if (IS_ERR(msm_host->byte_src_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
+-				     "can't get byte_src clock\n");
+-
+-	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
+-	if (IS_ERR(msm_host->dsi_pll_byte_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
+-				     "can't get dsi_pll_byte clock\n");
+-
+-	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
+-	if (IS_ERR(msm_host->pixel_src_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
+-				     "can't get pixel_src clock\n");
+-
+-	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
+-	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
+-				     "can't get dsi_pll_pixel clock\n");
++	if (!msm_host->byte_src_clk || !msm_host->pixel_src_clk ||
++	    !msm_host->dsi_pll_byte_clk || !msm_host->dsi_pll_pixel_clk) {
++		dev_err(dev, "missing DISPCC or DSI PHY PLL clocks\n");
++		return -ENODEV;
++	}
+ 
+ 	return 0;
+ }
+@@ -386,6 +400,35 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 	long rounded_byte_clk_rate;
+ 	int ret;
+ 
++	/*
++	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
++	 * PLLs while the PLLs are running.  The RCGs are marked with
++	 * CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
++	 * the mux update and, later, around the rate changes, after it has
++	 * programmed the PLL itself.
++	 */
++	if (msm_host->byte_src_clk && msm_host->dsi_pll_byte_clk) {
++		ret = clk_set_parent(msm_host->byte_src_clk,
++				     msm_host->dsi_pll_byte_clk);
++		if (ret) {
++			dev_err(&msm_host->pdev->dev,
++				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
++	if (msm_host->pixel_src_clk && msm_host->dsi_pll_pixel_clk) {
++		ret = clk_set_parent(msm_host->pixel_src_clk,
++				     msm_host->dsi_pll_pixel_clk);
++		if (ret) {
++			dev_err(&msm_host->pdev->dev,
++				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
+ 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
+ 					       msm_host->byte_clk_rate);
+ 	if (rounded_byte_clk_rate < 0) {
+@@ -428,26 +471,6 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 	return 0;
+ }
+ 
+-int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
+-{
+-	struct device *dev = &msm_host->pdev->dev;
+-	int ret;
+-
+-	/*
+-	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
+-	 * cannot use assigned-clock-parents.
+-	 */
+-	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
+-	if (ret)
+-		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
+-
+-	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
+-	if (ret)
+-		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
+-
+-	return dsi_link_clk_set_rate_6g(msm_host);
+-}
+-
+ int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
+ {
+ 	int ret;
 -- 
-2.47.3
+2.56.1
 
