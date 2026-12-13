@@ -2,48 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB94606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 10:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE89606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 11:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFuYH+1Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWp2OKfe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E715510E57A;
-	Sun, 13 Dec 2026 10:28:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E82F610E57A
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:28:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C93F510E3AC;
+	Sun, 13 Dec 2026 11:05:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 95C9710E31A;
+ Sun, 13 Dec 2026 11:05:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E81A76010C;
- Sun, 13 Dec 2026 10:28:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1BC1F00936;
- Sun, 13 Dec 2026 10:28:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3C32240065;
+ Sun, 13 Dec 2026 11:05:51 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797159951;
+ b=pl7f1lvGp9CcZha/60AXm+4ItOFv/l0k49WePDv//x3iTNpVcFbv+S4LS9dhMLhU6PH6
+ HKRxOoMPnM1OG3N3jv+XfLbnXrZSYOBLabCKtJWti3m3FzjrIG/S2wqRRzjz1a78rg8R+
+ ZP6ubJhvxhEUZiM1AvKFJ7IctKOPbkrjSyYi5YQawf3zvyYhnmSSkQS6fXtfvrb00mWym
+ yE5FAfuSea/vaCDRABI4Ux8PcS3S9XDw4ndeQBUAk19BNhEIwGBdzaaYztBCPu5tBFSQ/
+ LtbVFNtFYnx7i+N/hbHjFDPDzz60sP42o4mv7ffnrRN39kCwgyZ1AMbvnGvAhvjX8mw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797159951;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
+ b=UWrbUqeLfSTeviAWDr/v8VaeXYA5YFPh/BlUfcmlyAR3LO/VEAI3e4KX3txt7aTTRxhP
+ kn6gYjEv1nEoQGBSoNM/7Hj3k0XC6N56o+DlEzzs1bFwDYmlZZOA0AanNnBVVyssdONsG
+ azQGE5O8UhmAOdB9js9mJnC59l0JnWa32W+ILxnNEPD2fL5euQ1NPPa9+1GzFZsBdH+cL
+ OwvIsqYakNm6AKuYcHEf04mXAFMDSdsGSpoZL+PLyPsTbqIJfQW8KFy0cz8NAEVez4KGr
+ tg6aPtbDpbQ+6rW8dxyqHfvNzvuo7+RQD2TLwQjdGePU1c0T12b8PmMpg7X8kl1pb8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 967011F00936;
+ Sun, 13 Dec 2026 11:05:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797157710;
- bh=z/F6azz6qCANiBB61rqGTWoHlahF7iy6mvMFMtZmhiQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QFuYH+1Qp2cugx3owx4Vft8TA6hjpswtjAGVvaAOpX/aYr5DR0o3IqHkQuAD45fAp
- arFTYpYi+CT8TVZIypcjutIRnnRCD6dIrpNWtPWBOv8u13y9Mi4HaSoXpbenL1djbq
- hCKgjPHGuS9jqv86UDVM5ExoP0YCWsstPjj2isOkRQI56DmaHHTHY4nGcWe2K0r01U
- BA5hIFLqGPHvtRbDBsstlHlTzLqaoDjRj28Eld9CEpg7qQ55/64X21HjU+D47RMhSA
- iFkizQwlXiEUSF+B7VG9x3+yYBI/nhd/BVoJYmNBhmPw/7yreQrVwax0WcS6VN7Dfz
- sz6e70fcXrSkw==
-Message-ID: <sashiko-outbox-266634@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 15/22] drm/meson: t7: add a cursor plane
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- mfd@lists.linux.dev, linux-phy@lists.infradead.org, robh@kernel.org,
- conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org,
- olteanv@gmail.com, lee@kernel.org
-In-Reply-To: <20261213100421.907799-16-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-16-tanure@linux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797159951;
+ bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=UWp2OKfeLdbDNKFrBpYXE9W07lFXc8tvmMrDRo/gzdy/37pAXMLRQb1Hn4GvYXgfm
+ mYiV9xfI7dLRnMQ2PkawyCtRC0dFXmXlaGczMP3U8gRZjqS4EFMMqRQD5D+2O/+/id
+ ePDQaXkWianA2VJGEG+3UazelaDHP9yoJDK4j8iijy3pOB3Jr9q9u+9GcVvRN4Tqk6
+ 94PSDjCHxarOW5pA6nYyqbRyXN8bo2C+1eH14aRreI5vuWtlnyFqx/6pECx03+/4JH
+ fs21FV3Oji4pNTBFD7K0rJ1P4+U8GY/isLp+aUG9xxmiCsPResM/qYpXnWrzyaceMu
+ 2mGA8pR1rOotQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id E415152CBD;
+ Sun, 13 Dec 2026 11:05:49 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 11:05:49 +0000
+Subject: [PATCH] drm/msm/a6xx: Disable GMU runtime PM when the bind fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:28:29 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-a6xx-gmu-rpm-v1-1-d855d445ac70@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAx8HmsC/yXMTQ5AMBBA4avIrE2iJYqriAU1GImftEiTxt0Vy
+ 2/xngdLhslCFXkwdLHlbQ0QcQR6ateRkPtgkInMhRQptrlzOC4nmn1B1VOZKdUVOikgJLuhgd2
+ 3q5vf9uxm0sf7gPt+AChgsxlwAAAA
+X-Change-ID: 20261213-a6xx-gmu-rpm-7de9477b8c08
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: marijn.suijten@somainline.org, linux-arm-msm@vger.kernel.org, 
+ konradybcio@kernel.org, dri-devel@lists.freedesktop.org, airlied@gmail.com, 
+ simona@ffwll.ch, akhilpo@oss.qualcomm.com, freedreno@lists.freedesktop.org, 
+ jesszhan0024@gmail.com, elkin@google.com, abhinav.kumar@linux.dev, 
+ sean@poorly.run, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797159948; l=2149;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=d92U0azmGur8nLd0P9JvOwq7UfZotelwJdtxOIgtRBY=;
+ b=XN33M9FtJBsY0FJnR7P7QgcjrZPEkKIDqY/TKP23dbm0R8UkqcWN1MIT0n7nWBJw1yfynXNZZ
+ KonkgRspWIUDa9SU+Tu2BUw4aYLLFwpslP+IFhstNPuDNG3CoecQUSb
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,200 +95,76 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: shyckless@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/meson: t7: DMA use-after-free of old cursor fb on legacy
-  cursor updates
-- [High] drm/meson: t7: DMA base address underflow on left/top-clipped
-  cursor
-- [Medium] drm/meson: t7: missing 12-bit stride upper bound in
-  t7_plane_atomic_check()
-- [Medium] drm/meson: t7: missing async plane hooks stalls legacy cursor
-  updates
-- [Low] drm/meson: t7: cursor size checked on clipped rect in
-  t7_plane_atomic_check()
-- [Low] drm/meson: wrong legacy cursor rationale in
-  t7_crtc_atomic_flush()
---
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit c76d496788318f6576bb543dee233f2cdf1d4eef
-Author: Lucas Tanure <tanure@linux.com>
+a6xx_gmu_pdev_bind() calls pm_runtime_enable() first and then does work
+that can fail, but none of its error paths call pm_runtime_disable().
 
-drm/meson: t7: add a cursor plane
+Some of these failures are normal. For example, qmp_get() returns
+-EPROBE_DEFER when the AOSS driver has not probed yet. Runtime PM is
+then still enabled when the bind is tried again, and the second
+pm_runtime_enable() prints "Unbalanced pm_runtime_enable!".
 
-This commit adds a 256x256 cursor plane backed by OSD2 on blend input 1 and
-updates t7_crtc_atomic_flush() to complete any still-pending vblank event
-when a new event arrives.
+The component framework does not call the unbind callback for a
+component whose bind failed, so nothing else undoes the enable. Disable
+runtime PM on all error paths.
 
-> diff --git a/drivers/gpu/drm/meson/meson_t7_drv.c b/drivers/gpu/drm/meson=
-/meson_t7_drv.c
-> index c55f32c646d46..6d418046b0c1c 100644
-> --- a/drivers/gpu/drm/meson/meson_t7_drv.c
-> +++ b/drivers/gpu/drm/meson/meson_t7_drv.c
+Found with a static analysis tool and checked by hand.
 
-[ ... ]
+Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Compile tested only (arm64, W=1). I don't have the hardware.
 
-> @@ -334,8 +360,7 @@ static int t7_plane_atomic_check(struct drm_plane *pl=
-ane,
->  		cs =3D drm_atomic_get_new_crtc_state(state, ps->crtc);
-> =20
->  	ret =3D drm_atomic_helper_check_plane_state(ps, cs, DRM_PLANE_NO_SCALIN=
-G,
-> -						  DRM_PLANE_NO_SCALING, false,
-> -						  true);
-> +						  DRM_PLANE_NO_SCALING, cursor, true);
->  	if (ret || !ps->visible)
->  		return ret;
+a6xx_gmu_wrapper_pdev_bind() has the same problem. It is not changed
+here because Elkin Cruz already sent a fix for it, under its old name
+a6xx_gmu_wrapper_init():
+https://lore.kernel.org/linux-arm-msm/20261120192446.2874087-1-elkin@google.com/
+---
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-[Severity: High]
-Can allowing negative cursor coordinates underflow the DMA base address in
-t7_plane_atomic_update()?
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+index 48f61b62b58a..a846de4e61bb 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -2348,11 +2348,11 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
+ 	/* Get the list of clocks */
+ 	ret = a6xx_gmu_clocks_probe(gmu);
+ 	if (ret)
+-		return ret;
++		goto err_rpm;
+ 
+ 	ret = a6xx_gmu_memory_probe(adreno_gpu->base.dev, gmu);
+ 	if (ret)
+-		return ret;
++		goto err_rpm;
+ 
+ 
+ 	/* A660 now requires handling "prealloc requests" in GMU firmware
+@@ -2557,6 +2557,9 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
+ err_memory:
+ 	a6xx_gmu_memory_free(gmu);
+ 
++err_rpm:
++	pm_runtime_disable(gmu->dev);
++
+ 	return ret;
+ }
+ 
 
-When the cursor is clipped at the left or top edge (crtc_x < 0 or crtc_y < =
-0),
-drm_atomic_helper_check_plane_state() advances ps->src.x1/y1 while leaving
-ps->src_x/src_y at 0.  drm_fb_dma_get_gem_addr() uses the unclipped
-ps->src_x/src_y, so the subtraction below underflows addr below the start of
-the framebuffer:
 
-drivers/gpu/drm/meson/meson_t7_drv.c:t7_plane_atomic_update() {
-    ...
-	u32 src_x =3D ps->src.x1 >> 16, src_y =3D ps->src.y1 >> 16;
-    ...
-	addr =3D drm_fb_dma_get_gem_addr(fb, ps, 0);
-	addr -=3D src_y * fb->pitches[0] + src_x * fb->format->cpp[0];
-    ...
-}
 
-When (src_x * cpp) & 0xf is non-zero, s->addr =3D addr >> 4 rounds down to =
-the
-previous 16-byte boundary and OSD2 performs out-of-bounds DMA reads before
-the framebuffer; even when aligned, the subtraction cancels the clipped
-src_x/src_y programmed into BLK0_CFG_W1/W2 and breaks left/top clipping.
-Computing the base address directly as
-drm_fb_dma_get_gem_obj(fb, 0)->dma_addr + fb->offsets[0] avoids this.
 
-> @@ -343,6 +368,10 @@ static int t7_plane_atomic_check(struct drm_plane *p=
-lane,
->  	if (ps->fb->offsets[0] & 0xf || ps->fb->pitches[0] & 0xf)
->  		return -EINVAL;
-
-[Severity: Medium]
-Should this also reject ps->fb->pitches[0] >=3D SZ_64K?
-
-t7_plane_atomic_update() sets s->stride =3D fb->pitches[0] >> 4, and
-t7_osd_write() writes s->stride into a 12-bit field of osd->blk2_cfg_w4.
-DRM core allows pitches >=3D 65536 bytes, so without an upper-bound check h=
-ere
-such framebuffers silently truncate modulo 65536, corrupting DMA line
-stepping (and amplifying the negative-offset address underflow above).
-
-> +	if (cursor && (drm_rect_width(&ps->src) >> 16 > T7_CURSOR_SIZE ||
-> +		       drm_rect_height(&ps->src) >> 16 > T7_CURSOR_SIZE))
-> +		return -EINVAL;
-
-[Severity: Low]
-Is checking the clipped ps->src rectangle after the !ps->visible early retu=
-rn
-intended here?
-
-drm_atomic_helper_check_plane_state() clips ps->src in place against the CR=
-TC
-bounds, so an oversized (> 256x256) cursor passes atomic_check while
-off-screen or clipped at an edge to <=3D 256x256 and then fails with -EINVAL
-once moved onto the screen.  Checking the unclipped ps->src_w >> 16 and
-ps->src_h >> 16 before the !ps->visible return would make validation
-consistent regardless of cursor position.
-
-[ ... ]
-
-> @@ -588,8 +618,16 @@ static void t7_crtc_atomic_flush(struct drm_crtc *cr=
-tc,
->  		drm_crtc_vblank_put(crtc);
->  	t7->vbl_held =3D true;
-> =20
-> -	if (event)
-> +	/*
-> +	 * A legacy cursor update does not wait for the previous flip, so an
-> +	 * older event can still be pending here. Its frame is replaced by
-> +	 * this one, so complete it now.
-> +	 */
-> +	if (event) {
-> +		if (t7->event)
-> +			drm_crtc_send_vblank_event(crtc, t7->event);
->  		t7->event =3D event;
-> +	}
-
-[Severity: Low]
-Is this comment (and the matching paragraph in the commit message) accurate?
-
-Because t7_plane_helper_funcs does not implement atomic_async_update, legacy
-cursor updates take the normal commit_tail() ->
-drm_atomic_helper_wait_for_dependencies() path and do wait for the previous
-commit's flip_done.  In addition, drm_atomic_helper_setup_commit() leaves
-new_crtc_state->event NULL when state->legacy_cursor_update is set, so lega=
-cy
-cursor updates never enter the if (event) branch here; in normal operation
-t7->event is already NULL unless drm_crtc_commit_wait() hit its 10-second
-timeout.
-
-[ ... ]
-
-> @@ -913,7 +953,14 @@ static int t7_kms_init(struct meson_t7_drm *t7)
->  	if (IS_ERR(primary))
->  		return PTR_ERR(primary);
-> =20
-> -	ret =3D drmm_crtc_init_with_planes(drm, &t7->crtc, primary, NULL,
-> +	cursor =3D t7_plane_create(t7, &t7_osd2, DRM_PLANE_TYPE_CURSOR,
-> +				 BIT(DRM_MODE_BLEND_PIXEL_NONE) |
-> +				 BIT(DRM_MODE_BLEND_PREMULTI) |
-> +				 BIT(DRM_MODE_BLEND_COVERAGE));
-> +	if (IS_ERR(cursor))
-> +		return PTR_ERR(cursor);
-
-[Severity: Medium]
-Should t7_plane_helper_funcs implement atomic_async_check and
-atomic_async_update for this cursor plane?
-
-Without atomic_async_update, drm_atomic_helper_async_check() returns -EINVAL
-and every legacy cursor ioctl falls back to synchronous commit_tail() ->
-drm_atomic_helper_wait_for_dependencies().  Whenever a primary-plane flip is
-in flight, pointer moves stall the caller for up to 1-2 vblanks while holdi=
-ng
-crtc->mutex and plane->mutex.
-
-> +	ret =3D drmm_crtc_init_with_planes(drm, &t7->crtc, primary, cursor,
->  					 &t7_crtc_funcs, "venc0");
-
-[Severity: High]
-Can attaching the cursor plane here cause a DMA use-after-free of the old
-cursor framebuffer on legacy cursor updates?
-
-With crtc->cursor set, DRM_IOCTL_MODE_CURSOR and DRM_IOCTL_MODE_CURSOR2 go
-through drm_atomic_helper_update_plane() or disable_plane(), which set
-state->legacy_cursor_update =3D true.  In drm_atomic_helper_setup_commit(),
-that flag completes flip_done immediately and leaves state->crtcs[i].commit
-NULL, so drm_atomic_helper_wait_for_flip_done() in t7_atomic_commit_tail()
-returns without waiting for vsync.
-
-drm_atomic_helper_cleanup_planes() and atomic state teardown then drop the
-last reference to the old cursor framebuffer (drm_mode_cursor_universal()
-already dropped its temporary reference) while t7_crtc_atomic_flush() only
-staged the new OSD2 state in t7->osd_pend[1] for a later t7_vsync_irq().  If
-userspace destroys the old cursor BO before that vsync latches OSD2,
-dma_free_wc() frees the backing DMA pages while OSD2 is still scanning out
-from them, risking display corruption, IOMMU faults, or transient disclosure
-of reallocated CMA pages.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100421.9077=
-99-1-tanure@linux.com?part=3D15
