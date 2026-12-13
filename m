@@ -2,82 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F959606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579D0606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mKI6QLXo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 686A910F886;
-	Mon, 14 Dec 2026 17:23:47 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9257D10E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:31 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bc368896a1so7771885e9.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156270; x=1797761070;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=cCUwxkC02Ed4kN0cm/sNMB6B6wdTpWLWk8/XjorOvDQ=;
- b=m19TEKctRbC8jG/kek2tTqT6cRYXXC8Tv/L3/78VO7Wp1O+xv1nKwnq+qPznnIGxYx
- yzM4K0VQbcfxKUaAkAXQ4ueJH7nnTbBqaUmEqLao2IEfpYrxCZzVqYEFoV+XXbCQOX76
- aQ3FhugjCyZfnZAkmY6X1XW97JPeWfJQnti/SsZpWLwXz6jV2gzI/PNazkMXrKjtglSR
- ug9gouQANbNyMaQTdsE2UWKjub4E3voHp4ik+F2I652IoLGwDWjOEouBZrMvIFu6M551
- jOZFag/bN6xnBtwGDmMl9Mnt6xOnJvxr7qcipPsmJ8fXplwsd6wxArQpfJaqh6jYiZiR
- ExTQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEuFabuBHuQXt+FpyuX+ImbsiJApOFsYlKcsVIPcPqW5cuv7sSIYkWebz8Ebep6GSHpfaJ+hBlykGg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z93gekNXxCL7HX0U0DzIBFu+A/BtWbmgoTO3Q3dv3aie2UNdZR9
- stntt5yzZOakgpR3Q2l6cs9WK+bwLpZvmRI3ogPi0N73zXZWnv16md1R
-X-Gm-Gg: AZFdTZfdiKcAbVdnhuCfhT01ymTT4vjM9hC9nxRqxvRtY2XXt8wqrh+1zrWZN/ngXIx
- o+01WxBq7+RHTX+mJXhRDwWTI3JbQ44OfRU7QWK4PjepISu9NOzIdF4YuAA91vdXTbfTvvgMP01
- +SKn7Li0XH9EGuXze5nIf2dzNVl5Q23vSQjW/T4eKB53FpmeiXEHDTx2lEVB4rN9mymNx97p4K/
- hKIbQEldPnZRz+bIL/T9w7NOHts7AIQjM8VT7bDutaW1v30hgDJILb+zoAKoCP46s25ershOfgx
- tq4131BrODJ4Oe18SgjyAW8uJfgzfPcrdnNLUvzaeaGkOor0beZDXqQuYiHuJL/0kBRqhh8+lxL
- VWHXiBbilpzBfJVu2hURlLiwQZtvouIdbVLHDkayCLKR15IcXoPKML7ODBfLMdvzo1/JF4MZ7Ep
- y40rAMvHgST2m8lpBWpI2xcXUtXjWBMEIlfU8qZjea90q/9hmv0+29AdJfwXeNZmoeHx28TlWXp
- QZ/Hbg7SKKbQRm5Y8ZBPdCCfBg5+oUddKabg2IRYMelaEeynrWpDSKkVPKB9zzi4XptjKasajv7
- XP/H6kPdeQ8uxImHuBSh26dPoWeX9CuH8nf1nnkfTXUm3/BGvXc9okXkmrPwIrRoW/Oi93sTf3u
- 8HcABTflJY5hELteYJVPPRvVm
-X-Received: by 2002:a05:600c:3508:b0:4bc:7c4:2348 with SMTP id
- 5b1f17b1804b1-4bc34d23d5cmr68279695e9.15.1797156269768; 
- Sun, 13 Dec 2026 02:04:29 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:29 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 04/22] pmdomain: amlogic: t7: power the HDMI transmitter
- memories with their domain
-Date: Sun, 13 Dec 2026 10:04:03 +0000
-Message-ID: <20261213100421.907799-5-tanure@linux.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79F7210F87E;
+	Mon, 14 Dec 2026 17:23:42 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E5F810E72C;
+ Sun, 13 Dec 2026 22:37:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sr
+ C0SHKPvEZNZzQ7w0BOdsc+ZOEwb3G4FupJSDQeb/c=; b=mKI6QLXoELpd1KGmFm
+ Vydoe6rX0Pucum7G5m9iW99JG9+lqJSAuykNMze7K488q+KgBv9HobSqg6lSxdy8
+ kDFbYkQnNmXl51vAcF4C1NMd21Xv6780Nf7bOV6WCE49NMG/8j6P+6q92es3oj8g
+ 49vyi2hS6XFLvPacvAfTqlNQY=
+Received: from localhost (unknown [])
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
+ _____wD3v9X8HR9rE49_Pg--.65338S2; 
+ Mon, 14 Dec 2026 06:36:45 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org, andersson@kernel.org,
+ konradybcio@kernel.org, sboyd@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
+ jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+ airlied@gmail.com, simona@ffwll.ch, abelvesa@kernel.org,
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
+Subject: [PATCH v4 0/3] drm/msm/dsi: reparent the DISPCC link clocks at runtime
+Date: Mon, 14 Dec 2026 06:36:40 +0800
+Message-ID: <20261213223643.15250-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3v9X8HR9rE49_Pg--.65338S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWxCFWDuFWxur1DWrW7Jwb_yoW8Wr48pa
+ y3ua43trs2kFyagr17uF4qyw1rC3WrJFW3KFnrJa48J3Z8Ja48JryfGas7KFyDJFyfXayj
+ vF4Iq3s7GFs2vFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEiiS9UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6R0pLmsfHf3t5wAA3t
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,222 +58,47 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The secure firmware switches the T7 VPU and HDMI power domain, but it
-leaves the memory power-down bits of the HDMI transmitter set. With the
-bits set, the transmitter memories stay off, and the HDMI output cannot
-work even with the domain on.
+This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
+PLLs at runtime instead of through assigned-clock-parents, which cannot
+work because the mux update needs the PLLs running.
 
-Clear the bits after the domain is on, and set them again before it goes
-off, when the device tree gives the power controller.
+Patch 1 moves the reparenting into the DSI driver, after the PHY has been
+enabled.  Patch 2 drops assigned-clock-parents from the DTS and passes the
+clocks to the DSI hosts; a bonded slave takes the master PHY PLL clocks.
+Patch 3 marks the RCGs with CLK_OPS_PARENT_ENABLE and CLK_IGNORE_UNUSED so
+the clock framework enables the parents around the mux update and the rate
+changes, and leaves them alone at late_init.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- drivers/pmdomain/amlogic/Kconfig             |  1 +
- drivers/pmdomain/amlogic/meson-secure-pwrc.c | 72 ++++++++++++++++++--
- 2 files changed, 68 insertions(+), 5 deletions(-)
+The three patches have to go together: the driver cannot reparent without
+the platform flags, and the flags would reparent at probe time without the
+DTS change.
 
-diff --git a/drivers/pmdomain/amlogic/Kconfig b/drivers/pmdomain/amlogic/Kconfig
-index e72b664174af..a5a13d2721cf 100644
---- a/drivers/pmdomain/amlogic/Kconfig
-+++ b/drivers/pmdomain/amlogic/Kconfig
-@@ -19,6 +19,7 @@ config MESON_SECURE_PM_DOMAINS
- 	depends on HAVE_ARM_SMCCC
- 	default ARCH_MESON
- 	select PM_GENERIC_DOMAINS
-+	select MFD_SYSCON
- 	select PM_GENERIC_DOMAINS_OF
- 	help
- 	  Support for the power controller on Amlogic A1/C1 series.
-diff --git a/drivers/pmdomain/amlogic/meson-secure-pwrc.c b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-index 53e3fa10328e..e26c6e64235b 100644
---- a/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-+++ b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-@@ -6,10 +6,13 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bits.h>
- #include <linux/io.h>
-+#include <linux/mfd/syscon.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
-+#include <linux/regmap.h>
- #include <dt-bindings/power/meson-a1-power.h>
- #include <dt-bindings/power/amlogic,c3-pwrc.h>
- #include <dt-bindings/power/meson-s4-power.h>
-@@ -28,10 +31,16 @@
- #define PWRC_OFF	0
- #define PWRC_NO_PARENT	UINT_MAX
- 
-+struct meson_secure_pwrc_mem_pd {
-+	unsigned int reg;
-+	unsigned int mask;
-+};
-+
- struct meson_secure_pwrc_domain {
- 	struct generic_pm_domain base;
- 	unsigned int index;
- 	unsigned int parent;
-+	const struct meson_secure_pwrc_mem_pd *mem_pd;
- 	struct meson_secure_pwrc *pwrc;
- };
- 
-@@ -39,6 +48,7 @@ struct meson_secure_pwrc {
- 	struct meson_secure_pwrc_domain *domains;
- 	struct genpd_onecell_data xlate;
- 	struct meson_sm_firmware *fw;
-+	struct regmap *pwrctrl;
- };
- 
- struct meson_secure_pwrc_domain_desc {
-@@ -47,6 +57,7 @@ struct meson_secure_pwrc_domain_desc {
- 	unsigned int flags;
- 	char *name;
- 	bool (*is_off)(struct meson_secure_pwrc_domain *pwrc_domain);
-+	const struct meson_secure_pwrc_mem_pd *mem_pd;
- };
- 
- struct meson_secure_pwrc_domain_data {
-@@ -65,15 +76,32 @@ static bool pwrc_secure_is_off(struct meson_secure_pwrc_domain *pwrc_domain)
- 	return is_off;
- }
- 
-+/* Power the memories of a domain up or down, if it has any. */
-+static int meson_secure_pwrc_mem_power(struct meson_secure_pwrc_domain *pwrc_domain,
-+				       bool on)
-+{
-+	const struct meson_secure_pwrc_mem_pd *mem_pd = pwrc_domain->mem_pd;
-+	struct regmap *pwrctrl = pwrc_domain->pwrc->pwrctrl;
-+
-+	if (!mem_pd || !pwrctrl)
-+		return 0;
-+
-+	return regmap_update_bits(pwrctrl, mem_pd->reg, mem_pd->mask, on ? 0 : mem_pd->mask);
-+}
-+
- static int meson_secure_pwrc_off(struct generic_pm_domain *domain)
- {
- 	int ret = 0;
- 	struct meson_secure_pwrc_domain *pwrc_domain =
- 		container_of(domain, struct meson_secure_pwrc_domain, base);
- 
-+	meson_secure_pwrc_mem_power(pwrc_domain, false);
-+
- 	if (meson_sm_call(pwrc_domain->pwrc->fw, SM_A1_PWRC_SET, NULL,
- 			  pwrc_domain->index, PWRC_OFF, 0, 0, 0) < 0) {
- 		pr_err("failed to set power domain off\n");
-+		/* The domain stays on, so must its memories. */
-+		meson_secure_pwrc_mem_power(pwrc_domain, true);
- 		ret = -EINVAL;
- 	}
- 
-@@ -82,17 +110,16 @@ static int meson_secure_pwrc_off(struct generic_pm_domain *domain)
- 
- static int meson_secure_pwrc_on(struct generic_pm_domain *domain)
- {
--	int ret = 0;
- 	struct meson_secure_pwrc_domain *pwrc_domain =
- 		container_of(domain, struct meson_secure_pwrc_domain, base);
- 
- 	if (meson_sm_call(pwrc_domain->pwrc->fw, SM_A1_PWRC_SET, NULL,
- 			  pwrc_domain->index, PWRC_ON, 0, 0, 0) < 0) {
- 		pr_err("failed to set power domain on\n");
--		ret = -EINVAL;
-+		return -EINVAL;
- 	}
- 
--	return ret;
-+	return meson_secure_pwrc_mem_power(pwrc_domain, true);
- }
- 
- #define SEC_PD(__name, __flag)			\
-@@ -329,6 +356,24 @@ static const struct meson_secure_pwrc_domain_desc s7d_pwrc_domains[] = {
- 	SEC_PD(S7D_DDR,		GENPD_FLAG_ALWAYS_ON),
- };
- 
-+#define SEC_PD_MEM(__name, __flag, __mem_pd)	\
-+[PWRC_##__name##_ID] =				\
-+{						\
-+	.name = #__name,			\
-+	.index = PWRC_##__name##_ID,		\
-+	.is_off = pwrc_secure_is_off,		\
-+	.flags = __flag,			\
-+	.parent = PWRC_NO_PARENT,		\
-+	.mem_pd = __mem_pd,			\
-+}
-+
-+#define T7_PWRCTRL_MEM_PD11		0x6c
-+
-+static const struct meson_secure_pwrc_mem_pd t7_vpu_hdmi_mem_pd = {
-+	.reg = T7_PWRCTRL_MEM_PD11,
-+	.mask = GENMASK(15, 8),
-+};
-+
- static const struct meson_secure_pwrc_domain_desc t7_pwrc_domains[] = {
- 	SEC_PD(T7_DSPA,		0),
- 	SEC_PD(T7_DSPB,		0),
-@@ -336,7 +381,7 @@ static const struct meson_secure_pwrc_domain_desc t7_pwrc_domains[] = {
- 	TOP_PD(T7_DOS_HEVC,	0, PWRC_T7_NIC3_ID),
- 	TOP_PD(T7_DOS_VDEC,	0, PWRC_T7_NIC3_ID),
- 	TOP_PD(T7_DOS_WAVE,	0, PWRC_T7_NIC3_ID),
--	SEC_PD(T7_VPU_HDMI,	0),
-+	SEC_PD_MEM(T7_VPU_HDMI,	0, &t7_vpu_hdmi_mem_pd),
- 	SEC_PD(T7_USB_COMB,	0),
- 	SEC_PD(T7_PCIE,		0),
- 	TOP_PD(T7_GE2D,		0, PWRC_T7_NIC3_ID),
-@@ -450,11 +495,18 @@ static int meson_secure_pwrc_probe(struct platform_device *pdev)
- 	if (!pwrc->domains)
- 		return -ENOMEM;
- 
-+	pwrc->pwrctrl = syscon_regmap_lookup_by_phandle_optional(pdev->dev.of_node,
-+								 "amlogic,pwrctrl");
-+	if (IS_ERR(pwrc->pwrctrl))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(pwrc->pwrctrl),
-+				     "failed to get the power controller\n");
-+
- 	pwrc->xlate.num_domains = match->count;
- 	platform_set_drvdata(pdev, pwrc);
- 
- 	for (i = 0 ; i < match->count ; ++i) {
- 		struct meson_secure_pwrc_domain *dom = &pwrc->domains[i];
-+		bool is_off;
- 
- 		if (!match->domains[i].name)
- 			continue;
-@@ -462,6 +514,7 @@ static int meson_secure_pwrc_probe(struct platform_device *pdev)
- 		dom->pwrc = pwrc;
- 		dom->index = match->domains[i].index;
- 		dom->parent = match->domains[i].parent;
-+		dom->mem_pd = match->domains[i].mem_pd;
- 		dom->base.name = match->domains[i].name;
- 		dom->base.flags = match->domains[i].flags;
- 		dom->base.power_on = meson_secure_pwrc_on;
-@@ -470,7 +523,16 @@ static int meson_secure_pwrc_probe(struct platform_device *pdev)
- 		if (match->domains[i].is_off(dom) && (dom->base.flags & GENPD_FLAG_ALWAYS_ON))
- 			meson_secure_pwrc_on(&dom->base);
- 
--		ret = pm_genpd_init(&dom->base, NULL, match->domains[i].is_off(dom));
-+		is_off = match->domains[i].is_off(dom);
-+		/*
-+		 * The bootloader can leave a domain on with its memories
-+		 * powered down, and genpd does not power on a domain that is
-+		 * already on.
-+		 */
-+		if (!is_off)
-+			meson_secure_pwrc_mem_power(dom, true);
-+
-+		ret = pm_genpd_init(&dom->base, NULL, is_off);
- 		if (ret)
- 			return ret;
- 		ret = devm_add_action_or_reset(&pdev->dev, meson_secure_pwrc_remove_domain,
+Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
+work, and no RCG update or PLL lock failure is logged.
+
+Yong Zhang (3):
+  drm/msm/dsi: reparent the DISPCC link clocks at runtime
+  arm64: dts: qcom: reparent the DSI link clocks at runtime
+  clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi        |  32 +++---
+ arch/arm64/boot/dts/qcom/sm8550.dtsi          |  32 +++---
+ .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts |  15 ++-
+ arch/arm64/boot/dts/qcom/sm8650.dtsi          |  32 +++---
+ drivers/clk/qcom/dispcc-sm8550.c              |  12 ++-
+ drivers/gpu/drm/msm/dsi/dsi.h                 |   1 -
+ drivers/gpu/drm/msm/dsi/dsi_cfg.c             |   2 +-
+ drivers/gpu/drm/msm/dsi/dsi_host.c            | 101 +++++++++++-------
+ 8 files changed, 144 insertions(+), 83 deletions(-)
+
 -- 
 2.56.1
 
