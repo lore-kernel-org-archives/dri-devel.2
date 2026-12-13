@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDA4606A32F
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28FD606A339
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:10 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C0A910F89C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 805FD10F899;
 	Mon, 14 Dec 2026 17:24:08 +0000 (UTC)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
- [209.85.128.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C52CF10E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:50 +0000 (UTC)
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bce42696e3so3507035e9.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:50 -0800 (PST)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9796410E2E6
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:48 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-49d05d51553so16276045e9.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156289; x=1797761089;
+ d=1e100.net; s=20260707; t=1797156287; x=1797761087;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
- b=qTLyEfAo4J8rdXwIjP50+pmGi5phcmsHxLZTXjarY3kb6hz/UrxH5CDNLS+G28NcL7
- uSJnHrqgpDX3KrdlZ5m4k0DosjycjtpeKsrGGCHMZB3zAUP5Mdp8hKQBprVND8gogtOZ
- wsrRTx4DFkUSKyNMOcuhJpEZ5nlkPe8GCfLg1A2QfYU710PwswsJu+oC2y8mIjz/ngRR
- CZBbq0LQGbVf6ly7k3udm3J/ybibQ1qaIjUCpIhrbLtj0tc9Iji79PVI45dGf9qzGf5g
- QocMtJfdSAilJrGJ4PQoap9t37yID7hnwD42JWmW31Y2xJV1d3ZxxUoSPba3j8RCn2ef
- ZJAQ==
+ bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
+ b=XY7AfuvhbMRbK6OeByUk4LOXNlz5GZzC0AnS3QX7R4/aLLqglmXtRQZvcVZ/RBdS46
+ va0FN5OaHWKf1fsMJhI+ch2BHwBU+8IutJW+FObQMxS3/4oZzwDES+2lKyb+CXMvhSPO
+ /R66z69Q7cvDTsIyRCZB7Mh+IgvDkj/HlTW+j768A9iQAQzWhxlSF5gQnbFZ2c0FAyGb
+ bySfq/GPtL7dxGLaUMRp36y235I9F1ba3TPUOgviXugCmAJKvfcWo1OqfvuUtakX70xS
+ YH+1sPToI1D+Zf+qbfBTF0j2uEcB7X1VksROOtxCXaodmtsdYIcssF7MHY5fJ9+r0DI/
+ BLDA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFLedFmm7tQWVXjqax7Pe7NBUwD6hUucCvRna130E6svSbqrAq7NNXpD27e5rZ/PE34/cHEiXcw8qY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+I8y27oveeRErZJUe4G/LjvPQUea6+/Qh5CKwGRYpWDwtz2K92
- 6f/xXG8vbQ5j+GXQIj0YcwWys0nO1OSTY96Xsq88SS+kRqJBVAvfGH4x
-X-Gm-Gg: AZFdTZd0Z2zimHCy3G1FsS2wAI7XDWg5K8T9trWlkiUNtEObSbfYky6rrl+tj3C0sLb
- LYvxYWJHlZ3XjpkdtHZ6AZ/ose1AD3CYBjWZOGWBk/q3mi/oH5NwaY3m0+5qvhabgm6kdDL4rQ0
- AGooBUk7YzR5otz+MJ/UtzDPkQnf82iNgOThgv5shm5Zr1/CxfqD+z8STK3T+NHyOCwriMaJwVx
- vPKjiAn4FNRixJbGoZVyTdU1N+0zowW6pJPVf7pg8ozzCc9hXE/4Lze+/Nk3tcZ78XxwMVSySXY
- zdRG50NXoTQbigzpCU8rgfnF4KBtOsImt/wcAVm2iKyaFKVCCXbOusebFmtNVSHDt1k7wdFrMlE
- zHbjHAxR31j8vWQ0UvAW7EaJEZk6OOT7QxcTKMQ0ZEKX0QC0BXgmbSn5IAOwCacEMANP7NGPoad
- OSF4xjl5jY0awpxQQmntIJcfdMWKcJomKc1QHir0iY220LnUcZrVlFRWjWSz80ydQQcHqcyuoc7
- 8OR+PgUEbNZnKpgDaaj/16EHACzMjEKj0rv/B8RcgFNEl+QtkkD6zKwYxVZuXTdrn3XIqmlSYAF
- VRbEMwzDqnovtTrHzM3BsNtJEz5MLuPPq2HVJa2gNW2UeqFdFuoKdyUyTXJLXog7K1q4NhWSMph
- BOVsuQKlDk+pc33E1RvoE/J4GPAoxge3SxFnDHZdAWTzZdw==
-X-Received: by 2002:a05:600c:470d:b0:4bc:2b82:cf2c with SMTP id
- 5b1f17b1804b1-4bc368c8ddcmr55293805e9.28.1797156289052; 
- Sun, 13 Dec 2026 02:04:49 -0800 (PST)
+ AL+hErF1ZQs7zxCuxgk8AunRIrpaUzyahco2DLIFrn5tLF8QQpBkQRT9jxwurGJUUvuVCJfKBQId4I5Y7VU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+qptLXZz4+F4QM674Wk9SbWMizzMyEsZ6ul2Ygve03/x2VYUe+
+ oZS0XBdn7CX4qzIEPn4LnlID8gx6LW+UoxUzS6KMHQB2qFP3Yj+vhV5m
+X-Gm-Gg: AZFdTZeV8Fc5rWHMJFq1ioEkLQDiy2ILf6jnzJcr+PTFt+0yh2wWgivsIEzbijREDLa
+ 4XCShvlOhk2xcYrW/U/GcLyzc2EqFpa4M9QQVXGSFjSCWxLP3xw2+tzBjdy5F16S0LG3AFm6Qkw
+ +QaOE+/+e9GjgUj1lBs88A/j/97KuFts8TFgOCKCE/oN+xMoXXsZzsWKdjZk1wJsBcJcYN7ih9U
+ ZVu6AnC9uo4WEEKQh9is/WEQMysB3EiH0tcIkPl3yKFYIsxuiGbZO46OaAy+ekul5EY/XrCWeRs
+ 5AVr150+fHZmCEklXe2/mAJSFDRBHtIYdiFsgLYby4iIjhBwcTL9+FzpCsvsKCcYtcM5dx9rJCW
+ gq1SPF5PSxXQIHl/+mg4wkX9PZChmtTExr5BTuAnpboh94rUzScvL/QjhjTCLLMqIGh3RFLF4Kx
+ Hf8eBhFMp9oOjOQ+dmvVCg3KzxUFGadBb7ZbCnP0jwSgkCcAPX0giCNA1Z63ffsBwLCymnUaWmq
+ qJa6tAuRnzgGjDPAPGlFVpiRzike4vyaTrZ/2TSTDGFiuoAUh7sWVyJ+BG7xVQNsk+P1En0Memn
+ r89CEbOmoxO4H17hjI3y4h5ZIPeksWDQ4MDahmQwf2VPR89H+OGzAa+NVrVxcfTD/tXgHf656ib
+ TCpj0bnta4KzaZXBEIuHZrN1j
+X-Received: by 2002:a05:600c:4513:b0:4bb:e992:1ddc with SMTP id
+ 5b1f17b1804b1-4bc368de066mr57707975e9.31.1797156286957; 
+ Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.48
+ 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:48 -0800 (PST)
+ Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
@@ -68,9 +68,10 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
  dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
-Date: Sun, 13 Dec 2026 10:04:21 +0000
-Message-ID: <20261213100421.907799-23-tanure@linux.com>
+Subject: [RFC PATCH 20/22] dt-bindings: gpu: mali-bifrost: add the Amlogic T7
+ compatible
+Date: Sun, 13 Dec 2026 10:04:19 +0000
+Message-ID: <20261213100421.907799-21-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -96,29 +97,31 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the Mali GPU and give it its supply.
+The T7 has a Mali-G52 GPU, like the G12A, and needs the same Amlogic
+power-up sequence in the driver, so it falls back to the G12A
+compatible. A T7 compatible first in the list lets the driver handle
+a T7 difference later without a device tree change.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
- 1 file changed, 5 insertions(+)
+ Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 7409f3b51d89..f69a3158c4d6 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -299,6 +299,11 @@ map {
- 	};
- };
- 
-+&mali {
-+	mali-supply = <&vdd_gpu>;
-+	status = "okay";
-+};
-+
- &gpu_thermal {
- 	trips {
- 		gpu_active: gpu-active {
+diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+index ece2b637cd41..dc26e2a9871f 100644
+--- a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
++++ b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+@@ -36,6 +36,10 @@ properties:
+               - rockchip,rk3576-mali
+               - samsung,exynos850-mali
+           - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
++      - items:
++          - const: amlogic,t7-mali
++          - const: amlogic,meson-g12a-mali
++          - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
+       - items:
+           - enum:
+               - mediatek,mt8195-mali
 -- 
 2.56.1
 
