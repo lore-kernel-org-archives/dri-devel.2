@@ -2,96 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58766606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 058DE606A32C
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1t6nyeD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oav22Qtm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C387A10E6DE;
-	Sun, 13 Dec 2026 14:46:37 +0000 (UTC)
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com
- [74.125.224.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4C6F010E6DE
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 14:46:32 +0000 (UTC)
-Received: by mail-yx1-f46.google.com with SMTP id
- 956f58d0204a3-67be1e468a8so1471534d50.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:46:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797173191; cv=none;
- d=google.com; s=arc-20260327;
- b=h2EV+huog0ATv+Sx/IkPtF/DhJxz2VL1cN8j+jZGRIfUfbzzVPaZgQzYSMT9mNaOO7
- mKK0eMUHdawtUqOJQE5SJy1U9sa0/NtFtSsJikslvjrS0rUY965RlZF04cA9rukqL+TZ
- bx9Akoj633zOgC93NnFnis1mPYQgeZtpANClWPqfPethSRP9tWqWvapgRGTo0nKDIKzu
- R344m6aTkf2QCkDru1oA9EqE07M5x+Om4kpcGT1lY35vgoEXgwjXl9kxljHGOh3RDbMo
- Uk8sFgZDce1x9mlRG6yu9UEQFCDwY/BEPaCu7lcURN4f6sOFAyAsF/CbPEd72wJYkpMV
- avTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=U4birkmte7vv7QxrzBjPpeUYg4BZTFG6ZegS3WIAbbo=;
- fh=IX2ng/q0XN1yD5GQUAXPBrneq0CqLfJhk/5fOpARiZg=;
- b=DsT5RxnRb0oAYzBvNp6s/SMHq9IVMjWY2yF7R2bkrG6ECsltTVsRqrEVxuy2MCfROR
- Ba3ej4FPjsAozJF+/+t9GAWrLUSd7ELKR5P2dbNajQ0s46RPvAoeuonJrx7Kbz348rPJ
- 26hgT1ru4M5eb9j51+R9F27s0YKI+NL4ieiEtXeWF5wRMEHGbaoJ3rh+5ae+M7mnI3DE
- 4mtgKf62uQCUFo7Hqy8VBIZiHmrQ8mWKTJ4vKxHaCr7BaZohUEpUyPcQ2nfBRnO++yc0
- IP5+3Ezj2IdLbfNJ2NJWGmaVjGmh8ubRHwiEyqTMbISP55VecPez4UMfa1WIzYLpfGZ9
- gM/Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797173191; x=1797777991; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=U4birkmte7vv7QxrzBjPpeUYg4BZTFG6ZegS3WIAbbo=;
- b=g1t6nyeDyqtKSjGRB5Ltd+N8r+uctGS36q6grVjEcHUMkcXLOCHC4WHcevHHwH3WL0
- lvu7ugRCg3rwKbPKm38s7HZUJpx0kRFfTA1Jm3izAMbmnUdGTUbHTG9e3ujCjuwqosCO
- pWPBTwsB+aAGMA2/1n1YqFqqzzvy5lYUpw5e4ELIo88RB8ihiNJueRChNuFN6nIHQ3Yi
- 9JdhICcE/bl5OlC05TtrB3T2Xp562LB9qMC7Q9ktIqq8c1ydNpZ+BwKt8VisBb+6jeR2
- j2uL77hgyy2aoTgqoe7160shXrZWA+gPoOrMNpTL1pKq28SAcCxCP8k46uZlXM99kha1
- OOOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797173191; x=1797777991;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=U4birkmte7vv7QxrzBjPpeUYg4BZTFG6ZegS3WIAbbo=;
- b=uBx1h5ioaGCTNTjHyaeA2TWW8no5q8bcFHrki3Xhl/HZ/kXTQO5DMZH4/UBk+GCMOE
- e2I0KC4jtEb5z7g1papR1tIPzQS7IflpeTbSwBFyfkB0ur0mweK1op/R9yhREmjKL583
- jxXR2frU0W7IuUuc77eOVY0r55Ulq0DyQiX7lKkbD27dE/gBUbDH/1rEP9qXWSMAiPXW
- +OrW5uikdMlydOu5AXX+sn2BOXhL3frhwtiGX/SW6BQ6RzOtFk5m4u4tp9dHwdWldeDM
- Gg/d6bSyzMLKlmEhst1mek5RZuXgBFeX1oKh9Xw9nRb2Gk5nODaPApDfX4txyXvxPbS7
- B1sg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGMRyOW3hZQ0o+45Z8i9ofpfkKWbjiDAoCIFdjNbL09sP9xh5neR/oOasoqbWYmiR/FwzgX5kDHsVg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGu/C6uAqaTcAluM3+qmERmf2wRJdcf3vn6jLMQycxhmHBJahgc
- 48p7QRxQyr5nolo+paq7lYPxHmawNJ5MO89/yZzFj9eCEeX92TGAhLjae22iCquiQGOAV34HPEp
- C6tjczk+WwY47GDN6Ohvplwf6I2oVPAQ=
-X-Gm-Gg: AZFdTZcnJMror7eSXxNJ2V4ripqZTOvT4NVdrcmCZUz1lRxnmnpruLOCMgo2vw599MC
- ZCq4NyV3dsSyrKud1rjNe2S/w389z8mVM45mtPZyYNCDBpa6qH7mQCP4P/aTJ/FJAwj0jAPfDQH
- bvi9lyPi90P4Ui32YtchKOjcydIiobA+bOlW0faPlw8nNgszl2Heep7HKvYW22mjemA2Pva+x8X
- tmTYeoJTW9s65enCzS8bqVMc01QTbwx4rI9M7ipPQ9Q1d9kerdEtVLSfEUYRPt9L08g0zrgiIWp
- 1qVpCbsqA2yRyFBos322SHOmtv44kv6M9Nnj5aUWVhLdC7Xt2DnLdYCj2OvCDSSVquGWaJMlc52
- Q63XcWWJx4PH/9s6rw7iGS9MIbWc925liyVEdYY3W
-X-Received: by 2002:a05:690e:b81:b0:67c:1dca:808 with SMTP id
- 956f58d0204a3-680644c8836mr1633830d50.40.1797173191184; Sun, 13 Dec 2026
- 06:46:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D0A110E51B;
+	Sun, 13 Dec 2026 14:54:13 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D466210E690
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 14:54:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 81A53437FF;
+ Sun, 13 Dec 2026 14:54:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50F161F00936;
+ Sun, 13 Dec 2026 14:54:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797173647;
+ bh=IKbAZUki3c8v1eX22gmJU8/nH5EiNQf9OYXmO+BzojI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Oav22QtmEKyyTkPh+98vEPQ60hl5eefKtQJbbtZZ+mKM7fy/bkNNfpcwL2VUAnHJb
+ gJ4Bly6g2zEAbE6SxTIGjvU4BAcB0CF/9R3NcMJuPGYJFaMut0TTqGqyEc1NWM0XsI
+ 3EZU+vBeQGzXnqFGfeAKkmUr6MqGewE54nb99RZIsEcCFQk5Ed/9Wb6/7wwrv1ySQX
+ alAoFraCB1s2U1xsulIT99azkW50nVZyBS36y7PBSJpcryszRbfsXDgKn7BXDTY6V1
+ QrFwWHOEScCy0h5VVq1WgsOoxDZifDs4jhfSLz+rQ7Kmd/jxLTazat1pIUp9RhkY2K
+ 6dxEqSwoOREdg==
+Message-ID: <sashiko-outbox-266872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] misc: fastrpc: Keep compute-cb devices across
+ channel removal
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
+References: <20261213144138.99522-1-shengchao.guo@oss.qualcomm.com>
+ <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202100555.3122236-1-gye976@gmail.com>
-In-Reply-To: <20261202100555.3122236-1-gye976@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 13 Dec 2026 23:46:20 +0900
-X-Gm-Features: Aa3M54rD5eZdthg_2fQ0fAiEL2Ibh9h68roJ3hZwOQD5zpfAWkmAm2wThrhMoj8
-Message-ID: <CAKbEznvVxLQ5Hh5RDaDPhnhc7ax=v_i-16wr8yoUbWK-kp71=g@mail.gmail.com>
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Tvrtko Ursulin <tursulin@ursulin.net>, Philipp Stanner <phasta@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 13 Dec 2026 14:54:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,18 +51,165 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Please ignore this patch series. It causes a performance regression
-when multiple clients run concurrently.
-Sorry for the noise.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] misc: fastrpc: fastrpc_fops omits THIS_MODULE owner, breaking
+  fastrpc_exit()
+- [High] misc: fastrpc: reused CB IOMMU domain exposes prior user DMA
+  mappings
+- [Medium] misc: fastrpc: fastrpc_exit() destroys CB devices without
+  flushing put_work
+- [Medium] misc: fastrpc: fastrpc_cb_init() re-calls dma_set_mask() on
+  live CB devices
+--
 
--- 
-Thanks,
-Gyeyoung
+commit ebeb0d5016be857ab9b80db900c111db836b1bc8
+Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+
+misc: fastrpc: Keep compute-cb devices across channel removal
+
+This commit keeps compute-cb platform devices registered across rpmsg
+channel removal by creating them without a parent, reusing them on
+subsequent probes, and destroying them only at module exit.
+
+> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+> index 0833dec767993..d7f069d7d42ff 100644
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
+
+[ ... ]
+
+> @@ -2524,10 +2527,16 @@ static int fastrpc_cb_devices_create(struct rpmsg=
+_device *rpdev)
+>  		if (!of_device_is_compatible(np, "qcom,fastrpc-compute-cb"))
+>  			continue;
+> =20
+> -		pdev =3D of_platform_device_create(np, NULL, rdev);
+> +		pdev =3D of_find_device_by_node(np);
+> +		if (pdev) {
+> +			/* Still registered, so the reference isn't needed */
+> +			put_device(&pdev->dev);
+> +			goto init;
+> +		}
+
+[Severity: High]
+Can reusing an existing compute-cb device expose a previous user's DMA
+mappings to a new session across a remoteproc restart?
+
+When a remoteproc restarts while a prior user still holds an open fd or an
+exported dma-buf, its buffers remain mapped in that CB device's IOMMU
+domain.  On re-probe, fastrpc_cb_init() immediately marks the reused CB
+device as unused and valid in the new channel context without tracking
+whether prior mappings are still active.
+
+A new user on /dev/fastrpc-cdsp (such as an unsigned PD) can then be
+assigned the same session and Stream ID, letting its DSP code DMA-read or
+overwrite the earlier user's host memory.  In addition,
+fastrpc_dmabuf_alloc() does not check fl->sctx->valid or fl->cctx->rpdev,
+so a stale fd from the removed channel can keep mapping new buffers into
+the reassigned CB domain.
+
+[ ... ]
+
+> -		err =3D fastrpc_cb_init(pdev);
+> +init:
+> +		err =3D fastrpc_cb_init(cctx, pdev);
+
+[Severity: Medium]
+Is it safe for fastrpc_cb_init() to call dma_set_mask() again on a live
+reused CB device?
+
+Lingering users or exported dma-bufs can still be doing DMA on the device
+during re-probe.  dma_set_mask() does an unlocked write to *dev->dma_mask
+(which aliases dev->coherent_dma_mask), racing with concurrent reads in
+iommu_dma_alloc_remap() and DMA map paths.
+
+dma_set_mask() also calls dma_setup_need_sync(), resetting
+DEV_FLAG_DMA_SKIP_SYNC back to dev_is_dma_coherent(dev).  If a coherent CB
+device has active SWIOTLB bounce mappings, re-enabling that flag causes
+required bounce-buffer synchronization to be skipped.
+
+Since dma_bits depends only on the DT domain and soc_data, calling
+dma_set_mask() once after of_dma_configure() on initial creation would
+avoid this.
+
+[ ... ]
+
+> @@ -2984,7 +2999,19 @@ static struct rpmsg_driver fastrpc_driver =3D {
+>  	},
+>  };
+> =20
+> -module_rpmsg_driver(fastrpc_driver);
+> +static int __init fastrpc_init(void)
+> +{
+> +	return register_rpmsg_driver(&fastrpc_driver);
+> +}
+> +module_init(fastrpc_init);
+> +
+> +static void __exit fastrpc_exit(void)
+> +{
+> +	unregister_rpmsg_driver(&fastrpc_driver);
+> +	/* Exported dma-bufs and open fastrpc files pin the module, none is lef=
+t */
+
+[Severity: High]
+Do open fastrpc files actually pin the module?
+
+fastrpc_fops omits .owner =3D THIS_MODULE, leaving it NULL.  When
+/dev/fastrpc-* is opened, misc_open() calls fops_get(), where
+try_module_get(NULL) succeeds without incrementing the module refcount.
+
+As a result, rmmod fastrpc can run while a process still holds an open
+/dev/fastrpc-* fd (with no exported dma-buf), destroying the compute-cb
+devices and unloading the module.  Any later ioctl or close then executes
+freed module text and invokes DMA teardown against destroyed CB devices,
+causing a use-after-free.
+
+> +	device_for_each_child_reverse(&platform_bus, NULL, fastrpc_cb_device_de=
+stroy);
+> +}
+
+[Severity: Medium]
+Can pending ctx->put_work items still be queued on system_wq when
+fastrpc_exit() destroys the compute-cb devices?
+
+CPU0 (rmmod)                      kworker (system_wq)
+fastrpc_exit()
+  unregister_rpmsg_driver()
+    fastrpc_rpmsg_remove()
+      fastrpc_notify_users()
+        schedule_work(&ctx->put_work)
+  device_for_each_child_reverse()
+    of_platform_device_destroy()
+                                  fastrpc_context_put_wq()
+                                    fastrpc_context_free()
+                                      fastrpc_buf_free()
+                                        dma_free_coherent()
+                                          <-- use-after-free
+
+Even if open files pin the module, a closed fd can leave an interrupted or
+timed-out context parked on fl->interrupted or fl->pending (for example
+after fastrpc_release_current_dsp_process() fails), or schedule
+ctx->put_work right before returning from fastrpc_device_release().
+fastrpc_rpmsg_remove() then queues ctx->put_work immediately before
+fastrpc_exit() destroys the CB devices and unloads the module.
+
+fastrpc_context_put_wq() runs without a module reference and frees
+ctx->buf and fastrpc_user DMA allocations against the CB device, causing a
+use-after-free and execution of unloaded module text.  Using a driver-owned
+workqueue and destroying it between unregister_rpmsg_driver() and
+fastrpc_cb_device_destroy() would drain all pending work before tearing
+down the CB devices.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213144138.9952=
+2-1-shengchao.guo@oss.qualcomm.com?part=3D2
