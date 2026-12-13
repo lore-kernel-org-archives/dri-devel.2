@@ -2,88 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B98606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81656606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lm11pVM3
+	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=FoAl1AN7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 52F5D10F867;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5468A10F86E;
 	Mon, 14 Dec 2026 17:23:41 +0000 (UTC)
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
- [74.125.82.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5D4BB10E356
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:31:58 +0000 (UTC)
-Received: by mail-dy1-f169.google.com with SMTP id
- 5a478bee46e88-38699cf08dfso4977731eec.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:31:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797251517; x=1797856317; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ZYLDCZ/AEzSzHNfuXD6WcGTpsci6O0yCQNzkmT+dIJ0=;
- b=Lm11pVM3S3//d4eId9VFHl9v/+wpvZc4AQwKKEIhkBtK9132BZyMzHX9zP1IBzU22j
- p7Wet3/rcMNnneusB9LJ+rbbMjgQGT+m9Bh0Xu/S/skk3KEj3fQ9zyxA8e2inxFG+UEQ
- Eg0+TcE8nBdmFwJeaP+AnhEUazjskLMu4Xt1bL2jOpov8z0jGJu1GC0YwfD/0HRHGNKP
- wO7VbcMO/g+MLON+lfCoKG7zlH5NCsbpRKmP+i14ghl47ecWOSOL2IAnCqFkfewMmZVe
- KsK1rAzlid/m0kbe1BFjbBJasONJTvxR/863r0KvuOkEl00OaHBlNM0zY2zjmPstM5Ks
- p7PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797251517; x=1797856317;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZYLDCZ/AEzSzHNfuXD6WcGTpsci6O0yCQNzkmT+dIJ0=;
- b=okrTq6OE3FKOZZBP/7zgL4pcyxNBXWgtxRZWBMsV9A6AM6OWhAeL22fXSfSzKeNsf/
- vDLbvP/3sFfGZ5MZenZcqjnRI/G4+V6UQATJ+IltxHAgq384NKYH7arO2zj5C3NAQyWQ
- eL6+SKtyOzn0zS0mBGd8abJPEXR/grZkeawasWCFh5CXto5iZGdV/+DzutWRZbWMXObY
- DErFYyLsH4BX5qr1+fvGUq583hPf6rjGNnNNaccZm2z+sjfQPrZ2WvXVdp1kwHqJJKXp
- pD53pzW9/jIgGHRwxqsXJkCf93uliPAy6pk3k4uO8POeVR6+iTH8v1ZH51E8jIuwuCOr
- oO5w==
-X-Forwarded-Encrypted: i=1;
- AL+hErFELtclc/5OwQkTSdVvfoAAIF5tMKqHGRTQLjI3M1PJuo1rdKX/FSwHO2MvUG5TPdbMoPYXfMw2jBM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+bXrbUoziNvyPANz/C2RTrXBD9IX3JFPt9MePLB82102LciPrn
- BQAyOv0fP4449p5l+KAyp/kUbxfaTGhEcO+akrOX8exX2NouRRbBraIf
-X-Gm-Gg: AZFdTZcv0zYFBde8h6LqIPxBu3edSgY9+KIh5miZlnoLPRMi1x8D4ikVy0ZoNfsckat
- Xo4ZbMt5/vjUlSemuSFXa8aGwjrSmGmGtgDGpOctAWcd73FFvOR5RINEG9nvn4Lm/L6R8aJtuNu
- mAmGEzM6/RtEviSdGJsxRgbYErv1gcQ6GI/VltJBe0ETzOJTd4f2kfvNWubSXhsDHRxnQZI/o8y
- yLW2yDLvQycj8XM6HYujN6PvWoV8FjraqkpfdKJHUCJHYiFX9eGCGO2AWZJt5n2o5LNZn7fo5qy
- YaZDIL94BJnigjzwrXcvcveef6bzseguBSTgcLiS/EsNwIpaNHfVWLSTt+7jcmSamBiNxthHAPt
- 1F5LQcyY+trRGQ7+WZMUN2jbOGaouWb20skgJOXZ7BM1IqXA0e9QzqSdSgcKJjVmFe+L89uTYMH
- OzuNKiHkLQlS9XQBhLbeA/7Knh29wXRyS26KiXyKRoGvg6MqkUf2LoMT4ar/RskkL73koUF6iB4
- BDBYsx1se90K26AhNVrNFoHHRQ+XoQNPNWDLQEYETSZhmo/bTa078AY+ZvM5EeywqY3v3Ir5L04
- PFXmgYHEblN+YpQjReYRYkF6zRclc0nr6FsbAmZbSZcVmL3iFLIbyv90SZKIclFExWTxUAUcDXY
- NghmNwHt6LKjocs7xE+M7
-X-Received: by 2002:a05:7300:5b83:b0:386:fbc1:95ca with SMTP id
- 5a478bee46e88-389fc97a7c4mr7794722eec.33.1797251517345; 
- Mon, 14 Dec 2026 04:31:57 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b622170382sm21393173c88.15.2026.12.14.04.31.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 04:31:56 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>,
- Jiaxing Hu <gahing@gahingwoo.com>, Sidong Yang <sidong.yang@furiosa.ai>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 0/7] accel/rocket: Fix teardown with a job on the NPU
-Date: Mon, 14 Dec 2026 12:31:21 +0000
-Message-ID: <20261214123125.1896111-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
-References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
+X-Greylist: delayed 426 seconds by postgrey-1.36 at gabe;
+ Sun, 13 Dec 2026 19:39:44 UTC
+Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B5D1C10E6ED;
+ Sun, 13 Dec 2026 19:39:44 +0000 (UTC)
+Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
+ by smtpauth.rollernet.us (Postfix) with ESMTP id 9EB992801E03;
+ Sun, 13 Dec 2026 11:32:31 -0800 (PST)
+Received: from irrational.integralblue.com
+ (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by smtpauth.rollernet.us (Postfix) with ESMTPSA;
+ Sun, 13 Dec 2026 11:32:31 -0800 (PST)
+Received: by irrational.integralblue.com (Postfix, from userid 1000)
+ id AB557479910; Sun, 13 Dec 2026 14:32:27 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
+ s=s202612; t=1797190347;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=AxulV3/leUjo0ju8QldNzSJYtAdpe9X2svUyEuEsVQ0=;
+ b=FoAl1AN7UlkxeTOk1pCoZxZhiU1GQ5YdpfWu/bDJPB+38DdDe4Q3xmInd7jX9TDtUF1K9Z
+ Un9Kp3bOrMDvNO/LlwrN9MsD46VCSDHDKa9sH4UM57i1WHjSNTnnYR6zpjJ2grztukDQN5
+ exzOg1fLieJGo/TKzGoC//MnomlD6QkFMFmBL4BVVwrtH9jwGmhjeX4LhbokPILns69th2
+ YawJMT0/74m5UzA1DPUxeunmlYus7T7a0SDHBghImhookAjidlFmvsXnoEE9PL79hS2Ofz
+ ayy/xy0eP6SrYefU8lc1iXWuEJhEodm3LeUAUJ/Zfy0aE68OMgstBNTqlMGldGcUigPVL5
+ JCMpWqW5/4BEJPgtNNuQ+U9whq00Z3+goDy9pePcqUptnp05xQwm20C4Od6241NwkLq0WX
+ /0kPa7P9YJ1udZaIDXUYv4fnbeBOpmPCIsQaap+MNRnHBfJg4xpX/S17p/JgMtcGr5+BE6
+ /PnkNEvt9P7kvhv0UKg6dEAKGwQZ2ImOGR3lj3SPSjtpF+fZ7cQkJqKsz+xWezMf3JmwIo
+ FEfWzhFpxhoJDzqbARs9uUrqRfpTEVTEQQdKQWyZh9ChVtvxgUU28yqXD7Qxb2GjDEp4B1
+ /ioOVZEIccXUeKQBwqX3z69bu9HXECImfozTx3oaH4mwiKbcLjQ/8=
+From: Craig Andrews <candrews@integralblue.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ ZhenGuo Yin <zhenguo.yin@amd.com>,
+ Craig Andrews <candrews@integralblue.com>
+Subject: [PATCH] drm/amdgpu: don't miss job errors hidden behind later queued
+ jobs
+Date: Sun, 13 Dec 2026 14:32:23 -0500
+Message-ID: <20261213193223.66958-1-candrews@integralblue.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
+X-Rollernet-Submit: Submit ID 194079.6b1ef2cf.5c537.0
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,68 +70,131 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Arun,
+amdgpu_ctx_get_entity() fails with the error of the entity's last
+scheduled job, so that userspace learns that its context is lost after
+a soft recovery (-ENODATA) or a ring reset (-ETIME). Mesa RADV, for
+example, turns -ENODATA on a CS into VK_ERROR_DEVICE_LOST.
 
-I ran v4 on an RK3588 laptop (YourLand CodeBook), v7.4-rc6 with all
-seven patches, rocket as a module, NPU at 200 MHz, MobileNetV1 through
-Teflon. Patch 7 needed one line by hand: 7.4-rc6 allocates rdev->cores
-with devm_kzalloc_objs(), which I replaced with your drmm_kcalloc().
-No KASAN. Each client alternates two pictures and checks every output,
-so a job that never ran shows up.
+But entity->last_scheduled is the newest job handed to the hardware,
+not the one that failed. When userspace has already queued more jobs
+behind the failed one, last_scheduled points to a later job without an
+error, and the error is never reported. The application keeps using the
+incomplete results of the killed job. Applications that keep the queue
+full, like compute workloads, hit this every time.
 
-SIGKILL during inference, counts from dmesg:
+Reproduced on Polaris10 with a Vulkan compute dispatch that runs longer
+than lockup_timeout, with one more submission queued behind it:
 
-                 kills  job timeouts  IOMMU stall/paging  iommu.c:157
-  v7.4-rc6        10        8             25 / 16              7
-  with v4         40        0              0 / 0               0
+  amdgpu 0000:08:00.0: ring comp_1.1.0 timeout, but soft recovered
 
-Clean too: unbinding core 1 mid-inference with one client, and clients
-opening while core 1 binds.
+About two thirds of the dispatch results are never written, but every
+later vkQueueSubmit() returns VK_SUCCESS. Without the extra queued
+submission, the next vkQueueSubmit() returns VK_ERROR_DEVICE_LOST as
+expected.
 
-Unbinding core 1 while three clients have jobs queued is not safe yet:
+Also check the fences of the entity's recent jobs, which the context
+already keeps in amdgpu_ctx_entity::fences[]. A submission that fails
+this check adds no fence, so once an error is seen it is returned for
+every later submission on that entity. The other users of
+amdgpu_ctx_get_entity() (CS dependencies, AMDGPU_WAIT_CS and
+AMDGPU_FENCE_TO_HANDLE) already returned the error of the last
+scheduled job and now return it in the same cases as the CS ioctl.
 
-- Wrong results with nothing in dmesg: one inference returned the other
-  picture's output after 3.2 ms (a job that never ran; 11.7 ms is the
-  floor at 200 MHz), another returned class 802 instead of 653.
-- After that round's rebind, brcmfmac started reporting SDIO errors
-  (-110). At the next unbind the SoC wedged:
+Fixes: 71eaac368dcc ("drm/amdgpu: add entity error check in amdgpu_ctx_get_entity")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6294
+Signed-off-by: Craig Andrews <candrews@integralblue.com>
+---
+Notes, not for the changelog:
 
-    rockchip-pm-domain fd8d8000.power-management:power-controller: failed to set idle on domain 'npu1', val=0
-    mmc0: cqhci: timeout for tag 0, qcnt 27
-    mmc0: Reset 0x4 never completed.
-    mmc0: cache flush error -110
+Tested on an RX 580 (Polaris10) with kernel 7.3.8 (gentoo-sources;
+amdgpu_ctx.c has the same code as amd-staging-drm-next here), Mesa
+26.3.1 RADV and the default lockup_timeout, using the reproducer
+attached to the issue above:
 
-  and the eMMC never came back.
-- On an earlier boot (NPU rail at 700 mV, left there by another
-  driver), the same case panicked:
+- "repro 5 queued" (one job queued behind the long dispatch): the next
+  vkQueueSubmit() returned VK_SUCCESS before, VK_ERROR_DEVICE_LOST after.
+- "repro 5 probe" (nothing queued behind it): VK_ERROR_DEVICE_LOST
+  before and after.
+- "repro 1" (no timeout): all results correct and no error, before and
+  after.
+- The llama.cpp Vulkan workload where I first saw this: before, wrong
+  output with no error; after, the request fails with ErrorDeviceLost.
 
-    rk_iommu fdaca000.iommu: FORCE_RESET command timed out
-    WARNING: drivers/iommu/iommu.c:157 at __iommu_group_set_core_domain+0x34/0x44
-    Workqueue: rocket-reset-1 rocket_reset_work [rocket]
-     iommu_detach_group+0x24/0x40
-     rocket_reset.part.0+0xb0/0xf0 [rocket]
-    rockchip-pm-domain fd8d8000.power-management:power-controller: failed to set idle on domain 'npu1', val=0
-    SError Interrupt on CPU4, code 0x00000000be000011 -- SError
-    pc : readl+0xc/0x20 [rocket]
-    lr : rocket_core_init+0x1e0/0x360 [rocket]
-     rocket_probe+0xf8/0x1e8 [rocket]
-     bind_store+0x7c/0xd0
-    Kernel panic - not syncing: Asynchronous SError Interrupt
+Built with W=1, no new warnings.
 
-Both times npu1 failed to idle as it powered off, and the rebind (or
-another bus) paid for it; in the panic, the reset at unbind had first
-failed to reset core 1's IOMMU.
-I stopped there, as it takes the board's root disk with it; I didn't
-run the same case without the series, or narrow it to 5 or 7.
+Not tested: other GPU generations, the ring reset (-ETIME) path (this
+GPU only uses soft recovery), gang submits, and lockdep, KASAN or
+sparse. In a gang submit only the leader's fence goes into fences[], so
+an error on another gang member is still only seen while that job is
+the last one scheduled on its entity.
 
-Tested-by tags for 1 and 2 in replies to them.
+The scan adds up to amdgpu_sched_jobs (32 by default) pointer reads
+under ring_lock to each amdgpu_ctx_get_entity() call.
 
-Thanks,
-Weihong
+Tool use: the investigation, the reproducer, this patch and the
+changelog were made with an AI coding assistant (Claude Code with
+Claude Opus 5.5) in a session I directed. The tests ran on my machine.
+I reviewed the change and can answer questions about it.
+
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c | 27 ++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+index 2f03492..ba87a78 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+@@ -439,6 +439,31 @@ void amdgpu_ctx_fini(struct kref *ref)
+ 	kfree(ctx);
+ }
+ 
++/*
++ * Return the error of a recent job on this entity. Checking only the last
++ * scheduled job is not enough: when more jobs were queued behind the failed
++ * one, last_scheduled no longer has the error. A submission rejected here
++ * adds no fence, so the error stays in the ring.
++ */
++static int amdgpu_ctx_entity_error(struct amdgpu_ctx *ctx,
++				   struct amdgpu_ctx_entity *centity)
++{
++	int i, r;
++
++	r = drm_sched_entity_error(&centity->entity);
++	if (r)
++		return r;
++
++	spin_lock(&ctx->ring_lock);
++	for (i = 0; i < amdgpu_sched_jobs && !r; ++i) {
++		if (centity->fences[i])
++			r = READ_ONCE(centity->fences[i]->error);
++	}
++	spin_unlock(&ctx->ring_lock);
++
++	return r;
++}
++
+ int amdgpu_ctx_get_entity(struct amdgpu_ctx *ctx, u32 hw_ip, u32 instance,
+ 			  u32 ring, struct drm_sched_entity **entity)
+ {
+@@ -471,7 +496,7 @@ int amdgpu_ctx_get_entity(struct amdgpu_ctx *ctx, u32 hw_ip, u32 instance,
+ 	}
+ 
+ 	ctx_entity = &ctx->entities[hw_ip][ring]->entity;
+-	r = drm_sched_entity_error(ctx_entity);
++	r = amdgpu_ctx_entity_error(ctx, ctx->entities[hw_ip][ring]);
+ 	if (r) {
+ 		DRM_DEBUG("error entity %p\n", ctx_entity);
+ 		return r;
+
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+-- 
+2.56.1
+
