@@ -2,49 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B7F606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 05:48:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AB6606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=AzvjcB/L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 043EE10E06A;
-	Sun, 13 Dec 2026 05:48:03 +0000 (UTC)
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch
- [185.70.43.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92C8910E06A
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 05:47:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
- s=protonmail2; t=1797140874; x=1797400074;
- bh=pt7QfiG8RgPAlaVka4ct2NYkbryaSlVKlIdw05wtLAE=;
- h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
- Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=AzvjcB/L8xBLeMSSsEhaCGKZTezWxcs7IG/7GBAEHMtQkfjCz8QsRTlT6b0fmQ/LT
- K9sFErRbyA5hNje0/LCzbQowJTUMJyKoi49pyiRNR5/iX+QiK+8GDGZAoRTk342KCC
- bDGk49GQil282AlbR2vWIhg9GVUdtXrUuK98fXbeSg0Qac5qUDBgOIReDdO6279YD3
- mOSvXwWsCxAwTxpMKHMLZZ+f71eVIUco2mTPCcwSVd2hEpTGrM/SSr5KXFoT3kI1Qk
- CYq9Wwb2EhfgkA3CvmhllsJN928itDKJfAU9QxX69g3Kqn1O+ICW0irh+oDrRDO+YO
- 2oDohj003Pf4A==
-X-Pm-Submission-Id: 4jnC5J5WRZz2ScNr
-From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- dri-devel@lists.freedesktop.org, aliceryhl@google.com,
- daniel.almeida@collabora.com, airlied@gmail.com, simona@ffwll.ch,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- tmgross@umich.edu, boris.brezillon@collabora.com
-Subject: Re: [PATCH v10 1/2] drm/tyr: add GPU reset infrastructure
-Date: Sun, 13 Dec 2026 08:47:45 +0300
-Message-ID: <20261213054747.54690-1-work@onurozkan.dev>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <7b006d3b-29eb-4bf3-8bd5-f86fae07a79f@kernel.org>
-References: <cover.1797054767.git.work@onurozkan.dev>
- <10208302f3dc352f4132bcf040d1c0d7c637412d.1797054767.git.work@onurozkan.dev>
- <7b006d3b-29eb-4bf3-8bd5-f86fae07a79f@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5588310E195;
+	Sun, 13 Dec 2026 06:03:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D11910E323
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:03:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id D92E040E26;
+ Sun, 13 Dec 2026 06:03:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB341F00936;
+ Sun, 13 Dec 2026 06:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797141824;
+ bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=JYKxaAGBWn9q5hVesmAtG+P9mydKdfpkE1HU0XPmp6tWwi1m+HQHhSlB5FGShMdXj
+ mMEimcnmsURFHnYKYkmSWPRaEnHA8e1AHxR8IOvKYxszvuVNsNPq6GaYdIkS4pT1+F
+ ybw9NuyE1YBvSi0hWMG8nozZpb2aBrSRuOinCREFv5MiBHF09W+4QcUBpFMPkTS1nG
+ 9rV5jd9uEiCbKfEvaVFtR9mJyhCnxAtTVOA+AML5La3HiWqR1clqKmhF/AViW6+TY7
+ wuqFYXLA9/43T7qkT+QiTdpqneuX830qym4tKzFG8D6NxvcQKFJVKWYMfGoFg7KjEn
+ VbPhI8BkYdATQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+Date: Sun, 13 Dec 2026 11:33:28 +0530
+Message-ID: <yq5acxr5ra33.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,41 +81,61 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Dec 2026 16:03:26 +0100=0D
-Danilo Krummrich <dakr@kernel.org> wrote:=0D
-=0D
-> On 12/12/26 7:33 AM, Onur =C3=96zkan wrote:=0D
-> >  pub(crate) type IoMem<'a> =3D kernel::io::mem::IoMem<'a, SZ_2M>;=0D
-> > @@ -70,6 +65,12 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {=0D
-> >      /// Parent platform device.=0D
-> >      pub(crate) pdev: &'drm platform::Device<Bound>,=0D
-> >  =0D
-> > +    // `ResetHandle::drop()` drains queued/running works and this must=
- happen=0D
-> > +    // before clocks/regulators are dropped. So keep this field before=
- them to=0D
-> > +    // ensure the correct drop order.=0D
-> > +    #[pin]=0D
-> > +    pub(crate) reset: reset::ResetHandle<'drm>,=0D
-> > +=0D
-> >      /// Firmware sections.=0D
-> >      #[pin]=0D
-> >      #[uses('mmu: invariant)]=0D
-> > @@ -87,29 +88,12 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {=0D
-> >      regulators: Mutex<Regulators>,=0D
-> >  =0D
-> >      /// GPU MMIO register mapping.=0D
-> > -    pub(crate) iomem: IoMem<'drm>,=0D
-> > +    pub(crate) iomem: Arc<IoMem<'drm>>,=0D
-> =0D
-> Why? ResetHandle is pinned in the same struct, please use a borrow instea=
-d.=0D
-=0D
-I carried that from the old layout while rebasing. Good catch, thanks.=0D
+Borislav Petkov <bp@alien8.de> writes:
+
+> On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+>> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+>> final shared mapping contains zeros.
+>
+> Sounds to me like something you decided. And you're changing the behavior of
+> an interface which might not need to zero the memory. Instead of adding the
+> *choice* for callers of that interface to make and not touch existing users.
+>
+> Or better yet do explicit clearing calls where it is absolutely needed.
+>
+> So no, not what you're doing now.
+>
+
+We discussed this previously. The zeroing is an intentional API contract
+change based on that discussion.
+
+I initially tried making zeroing caller-selectable with CC_SHARED_ZERO,
+passing the flag through cc_make_shared() to set_memory_decrypted() [1]:
+
+set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT, flags);
+
+The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+
+You would also notice that, by the end of the series, we have very few
+code paths calling set_memory_decrypted() directly, as we move
+allocation callers to the higher-level alloc_cc_shared() API, which
+zeroes memory by default.
+
+Having an agreed contract at the API level lets us remove redundant
+clears. Otherwise, callers needing zeroed shared memory can end up
+doing:
+
+alloc_pages(... | __GFP_ZERO, ...);
+set_memory_decrypted(...);
+memset(...);
+
+[1] https://lore.kernel.org/all/yq5aa4p82sqt.fsf@kernel.org/
+[2] https://lore.kernel.org/all/arOspFxWZ1DjgcAr@arm.com/
+[3] https://lore.kernel.org/all/20261116140259.GL2532299@ziepe.ca/
+[4] https://lore.kernel.org/all/CA+EHjTywWTaKLtM6OPF_0ETv29-m8JsHdvF3BeW9Xa=h713eEg@mail.gmail.com/
+
+
+-aneesh
+
+
