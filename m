@@ -2,73 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318EC606A329
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 20:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C058606A331
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 20:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD27v2aB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0bBtwU5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3E23F10F256;
-	Sun, 13 Dec 2026 20:45:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1741610F268;
+	Sun, 13 Dec 2026 20:45:54 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7059C10F263;
- Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2E6FE10F25B;
+ Sun, 13 Dec 2026 20:45:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AE720600EE;
- Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 704FA609F7;
+ Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797194738;
- b=GWcrqkpI4MuUSiaRcQ4Tgd4wHbXLW1ckvBwc7dUHGbntMxMwdoHK1lxsQKk4P/k8GeH5
- ls/iptABBTBCe8WLdsBYmaZDhawmeyjSDGRHfw8YaeCrSZpClc8GDASdVNRgcGSQSBluT
- VPwfNgOJpeFsO7OLTACRvaKJ1EWdUHe4YK5Rs41Fp+/7jWPcI0HZLtFFBpgYHPefki/up
- TkgTkmGSROCWsi/ouE5blmLgDW2N3tX0ZDFO3J7TnfDHfjRpdc1JXbGOIwWm9/LkAbj+p
- Sngf9NZ2qGRhEyFLgiK1Tp9fxKfQwhh32ssp3VfXFm5CgU73CI/8R830iu+MIncqxIA==
+ t=1797194739;
+ b=pMwNx6LmBOwR/hqxrEMusqn8w0qqVO6tHA0E0rcwZhHnPwvzRz0QQNccOK5Qs2pXV7M2
+ BfQjJuKErADyglg22g/OAbgxBDgL1vbcPQw8Sy+zfAnZXWA2l3sdzpl+KYRTksV/9Jndb
+ aCKMI5oLcXTmjbSdrKgNdGZkIlS0H6yntF9QCbLhtQn9BHq6qu0B717GM7lTimkcDL4Rk
+ irlv1p0zS/NC1FVzoB8+bqxa4wEIizQ7D/MIQbc9AcjNFzHhtbpYeLfh3kRHNx08ONuFt
+ 4VQWneZbxsURBHI1ysFCsfCQbLdbGzy1CJInrdNAdmiQjBC8vOumOUBlTZjTBf7IHLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797194738;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=VtyU3a43nYtvy51c8h5JxJ75ouc4ZqA0MRY5cTofzhs=;
- b=VAciGw0cJKS1XuDeCKFnni7iLSXwvsIt6LbEjZmws+Te1SUQdOuiKcirue8o/ES2e3lB
- UbJeZH7b6FwJ3RPMXo0bwYxNZfYlQCfg1JoR78QMmgRSjBsXxfI8FBHOvt9fqzrKWxQpP
- DpL/QNs+fkWbQp7OUzvaBcx8lZO/xTGgWUuir3hVUDeT06z7mZYLq5iU8WtmpGwXp0zZY
- ncHec+c5ciuQduUrYQl0yiY5x7oDLO4NtdTs4b/9fraGZ2smHyA0ZB4fnzwFAszDl4Q6T
- iBF62NYdqKOc611uLEeVD/4j/cTJvMIB7J1eqC54JpxdHqqt666nE3gL66afW2ukkPw==
+ c=relaxed/relaxed; t=1797194739;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=rqvbgBVuElyvJUOLNEdjKCn5j+dTuU2zaFGsFrzrLQE=;
+ b=GBIwQ5LdxFgOUixkbdIow+K+fVdqDTgc9HpqcO/0mUchVGI8UEjXS00iyqhCEHd3jGdj
+ TTQwnjHrv3n1M/baQc0L1DUu1AzfG2dw3+n5IuaRAzxaD2mb65rqdgUU5GGD6R8n4Um6L
+ u1PXA+CFHdnZbsIb6ISD9JFbXYnEsaNNsuxKZILe8aMt3c6gQM4/L8382WrLfrK1cUoIW
+ Y+gOSXbMHHG1aBLLTgj9HpVFr/+Gd0r7q4V+zwj9AkqtjT8aqSjAB4xhFNn27Th08/XKT
+ Uu/w03enDomKrkOhOIC8KTy33bIvNrQn6fUGIm5SBqM0QtG8iC1/rYwIo59cmeWFvmg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B32BC1F00936;
- Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 35EBD1F01565;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797194738;
- bh=VtyU3a43nYtvy51c8h5JxJ75ouc4ZqA0MRY5cTofzhs=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=KD27v2aB1QEH6Md/XZ8P9h0Rwu+FnI70VJfk6+9xL9t9uq+4tacY8rMPjN79q4jln
- U++clGCE0mFodm6kZkoVFBD7QjYosmTIeUu8DOoTW7OiEZjusX1yLjajVPzLnJfjzL
- EyGlCmQcv9GpdDUIOsOX2TWmZOTtGFXNYT1YF9qs9QjErUvrJgElOOGHdJTO5Bfamh
- ue5PHlhiaOSmBtkpej+LIrfApXt4MPTAYJYXQwWwb3YmjASkjKtlRhF+J3lHWwCEJs
- TDDaxRYHvyCwNXeLJhYokd53XJMpBzGKDgSD8JxH7z8yLE2bqr+ISlEE0f0UjnCEZd
- Rug54YWF88k9Q==
+ s=k20260515; t=1797194739;
+ bh=rqvbgBVuElyvJUOLNEdjKCn5j+dTuU2zaFGsFrzrLQE=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=j0bBtwU5Y6pm07C5QazExYqlnVryPSAsIfyqPgpTDrJlT7kIpB7MYh0+PwkRu9bfU
+ GqafgLGUVTSL5fELw8d1fMTZ74kpAYBBV6zXAjlmVWqyXCSkz7w95wO455J8r4OQpC
+ XqGEI/rkib4aAj0tAaBxJ/CFciM8f3BzWSpuaLyy54+FZTVxPQabwcR2QQbtJ2nBQt
+ iMz/Qbz66fus9eh3Wb3UtzdW3muYoX2Atod42odQ6NpF0dcRiNNyAnl6I4GQy2xUa5
+ hoVW7POYVSrXaJGXPzSubiYPusahtGs3Bi0iLDuBSwNtEQD2rJMPWdr6/7AcoWxOz+
+ zGkyWsd+4YfMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 11B40536BA;
+ by lkml.kernel.org (Postfix) with ESMTP id B7708536C2;
  Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
 From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Subject: [PATCH 0/9] drm: Assert mode_config.mutex when walking
- connector->modes
-Date: Sun, 13 Dec 2026 20:45:34 +0000
-Message-Id: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+Date: Sun, 13 Dec 2026 20:45:37 +0000
+Subject: [PATCH 3/9] drm/sysfs: Use drm_connector_for_each_mode() in
+ modes_show()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm3CEB3QqxgX2KlalSlp1ZgQ7
- s6gy7f4fwJnE3Y4VBMYf8RFc0HYVEC3Pl8ZJRVDUzcxhHqLyQYkzZnppYaDJnZ8Kj0Sj0gd7WP
- f7qjtIpTDaHyR7+9+PP3t7/O9pOsS5nkBdoxVmX8AAAA=
-X-Change-ID: 20261104-drm-connector-modes-lockdep-c8c96a75c786
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-3-3d30b2915dfa@hsal.es>
+References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -90,17 +87,18 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
  Hugo Sales <hugo@hsal.es>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3100; i=hugo@hsal.es;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=801; i=hugo@hsal.es;
  h=from:subject:message-id;
- bh=I6kpu/iKW7AhUHeD4gdeZuk2JRA1lpjU5k9dtx9wUwc=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ3/+IzHgiPqs7/M+KYzIB9k8LV5XOeHq97u/qf
- 8m1K8/Wiq3rKGVhEONikBVTZNG94cnAMnHyzJyi50tg5rAygQxh4OIUgImssWFk2G3wVCa9+3B8
- WmL/2RP/uTKLk78K/vC+cW+2f2Jkg5DZV0aGSccm3E7coP9uS8bj+rIzvvqy5V9LE9i4Y1KO5H2
- 47/iIFQCRYE13
+ bh=pGmosldRbM8qHJx4Qn2njbKm5tVO0WKvYmy/q5p66Wc=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ319YU752y54H0zedmTUh7Uvq88Q/L9Uuxd4Ke
+ rM3st6jrFu8o5SFQYyLQVZMkUX3hicDy8TJM3OKni+BmcPKBDKEgYtTACZyOobhn5Hrpf3zu66H
+ T+gN59k6Y+KcNaaHPrf/mtUV+OXbh0XmSqcZGXY3PxBw3lUrU7/DxfdNbsn5Re+V38f17VpwbdH
+ Dw4tEPvMDALF5Urk=
 X-Developer-Key: i=hugo@hsal.es; a=openpgp;
  fpr=193D095149CF7E8737B39064D912B0DB205A91C1
 X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
 X-Original-From: Hugo Sales <hugo@hsal.es>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,73 +111,38 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: hugo@hsal.es
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mode_config.mutex protects connector->modes, but nothing checks that
-readers hold it. amdgpu_dm walked the list from atomic_check without the
-lock, and nothing warned. Ville suggested lockdep asserts where
-connector->modes is read, through list iterators that include the assert:
-https://lore.kernel.org/r/auh8pUx_kXUYSdZ8@intel.com
+From: Hugo Sales <hugo@hsal.es>
 
-Patch 1 adds drm_connector_for_each_mode(), which asserts the lock the
-way drm_client_for_each_modeset() does, and
-drm_connector_assert_modes_held() for list_empty() and list_first_entry()
-users. Patches 2 to 5 and 7 convert the core and helper readers, which
-already hold the lock. Patch 6 makes the drm_client_modeset tests take
-the lock, so the assert patch 7 adds doesn't fire in them. Patch 8
-converts i915's debugfs, and patch 9 the HDMI state helper tests, which
-already take the lock
+modes_show() holds mode_config.mutex. Walk connector->modes with
+drm_connector_for_each_mode() so the loop asserts it
 
-Readers that run under the modeset locks without mode_config.mutex, and
-can't take it there, are left alone. Each one needs its own fix:
-
-- exynos: hdmi_mode_fixup()
-- shmobile: shmob_drm_encoder_mode_fixup()
-- stm/lvds: lvds_connector_atomic_check(), lvds_config_mode() from
-  atomic_enable, and lvds_pixel_clk_determine_rate()
-- amdgpu_dm: create_stream_for_sink() and
-  amdgpu_dm_get_highest_refresh_rate_mode() from atomic_check. My amdgpu
-  series [1] copies the two modes they need at probe time
-
-None of them use the new iterator, so they don't warn yet, and this
-series doesn't depend on [1]. I'll convert the amdgpu_dm readers that
-do hold the lock once [1] lands
-
-[1] https://lore.kernel.org/r/20261114-amdgpu-modes-four-v1-0-f11e2a6cd407@hsal.es
-
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
-Hugo Sales (9):
-      drm/connector: Add drm_connector_for_each_mode()
-      drm/connector: Use drm_connector_for_each_mode() in GETCONNECTOR
-      drm/sysfs: Use drm_connector_for_each_mode() in modes_show()
-      drm/probe-helper: Use drm_connector_for_each_mode()
-      drm/modes: Use drm_connector_for_each_mode() in drm_connector_list_update()
-      drm/tests: Hold mode_config.mutex for drm_connector_pick_cmdline_mode()
-      drm/client: Assert mode_config.mutex when reading connector->modes
-      drm/i915/display: Use drm_connector_for_each_mode() in debugfs
-      drm/tests: Use drm_connector_for_each_mode() in the HDMI state helper tests
+ drivers/gpu/drm/drm_sysfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/gpu/drm/drm_client_modeset.c               | 14 ++++++-----
- drivers/gpu/drm/drm_connector.c                    |  6 ++---
- drivers/gpu/drm/drm_modes.c                        |  2 +-
- drivers/gpu/drm/drm_probe_helper.c                 |  6 ++---
- drivers/gpu/drm/drm_sysfs.c                        |  2 +-
- .../gpu/drm/i915/display/intel_display_debugfs.c   |  2 +-
- drivers/gpu/drm/tests/drm_client_modeset_test.c    |  6 ++---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c |  6 ++---
- include/drm/drm_connector.h                        | 28 +++++++++++++++++++++-
- 9 files changed, 49 insertions(+), 23 deletions(-)
----
-base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
-change-id: 20261104-drm-connector-modes-lockdep-c8c96a75c786
+diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
+index 7b16d32b6ff6..8b962b32fd82 100644
+--- a/drivers/gpu/drm/drm_sysfs.c
++++ b/drivers/gpu/drm/drm_sysfs.c
+@@ -285,7 +285,7 @@ static ssize_t modes_show(struct device *device,
+ 	int written = 0;
+ 
+ 	mutex_lock(&connector->dev->mode_config.mutex);
+-	list_for_each_entry(mode, &connector->modes, head) {
++	drm_connector_for_each_mode(mode, connector) {
+ 		written += scnprintf(buf + written, PAGE_SIZE - written, "%s\n",
+ 				    mode->name);
+ 	}
 
-Best regards,
---  
-Hugo Sales <hugo@hsal.es>
+-- 
+2.56.0
 
 
