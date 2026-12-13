@@ -2,82 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A23606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 20:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E1B606A32C
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 20:45:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nc4OXY1J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbTPCi66
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C2E310F230;
-	Sun, 13 Dec 2026 20:05:49 +0000 (UTC)
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
- [209.85.221.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46DAF10F230
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 20:05:42 +0000 (UTC)
-Received: by mail-wr1-f45.google.com with SMTP id
- ffacd0b85a97d-491971ac844so2047313f8f.2
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 12:05:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797192340; x=1797797140; darn=lists.freedesktop.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=iXnTE+ysVLyJEoTQ/G70uihmvHTv2uLAsMk+vjyU7k8=;
- b=Nc4OXY1J3sQEOqdMC022POm1HqssW2/xbCbvcqMIQuTHX61+nGUxhM/1tbnQTrWBgn
- 3DYy0O4ff3q75XAjRbC/xDAI9/xzZ7IZG1kugTEz2x07YyQzEI/qTquz7CWoP2rwVBVk
- MvpRY314hHxUpYKNuoslJ98BI2Bkbv7NHKyWXkhz4tY6b6L9wBOYog+bIieD09kZM7yT
- xLSLThWWz8CoeqESSKxfKkZy/PPmpauKbBC2y7PuMfLA0pRy7AvLde8gpFDSXoFTvQet
- CyX7hkPh1xYjoqX3DSygZRfqzPBS0CklPdP73nu0rphG7vw1OBEdSdPC9CPFYdproYcN
- /T+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797192340; x=1797797140;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=iXnTE+ysVLyJEoTQ/G70uihmvHTv2uLAsMk+vjyU7k8=;
- b=g0FboEVM2XuHdFMrO3hL9+NtEYE60UmXsumHAkBX8eaixJ63wFP8OYLqpGD0nG6uDR
- BPA4KOkCPTn36siEusKEjlXaWvk6D86hfqmVzvJDs2gcOYOxsvfA2P5TPKq9kb/6IaZO
- i8hObBB3cDPI5ThhKc/1fQBUm89GWPVItWlBZyuMeLwaALb5gUXMZHTRlF9Aqo3p6jOm
- gJwQIq7UJpKdbmFYYy14Qw8UesBo1XXHqD2lA2qQrH+euyHtxJ/H64By/HB7zAkyhN/v
- +9ER0Um5iXEwuYg1JTzDHnti9BtCVIZGAjqJm6Db9HNwCM08Jn3rp5Fpvn57okPRTBHL
- bucg==
-X-Forwarded-Encrypted: i=1;
- AL+hErH4ukTgRBegBNpwxgUqldL3k8lzKoRU9af2SSNZBInoIyDU/ADP53pNmrfe5fWmtbP05glgJh56HRE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFvX5+RroPsQO26633zCIqK0v1VxI88NYnUHu1AnGpG6zjI0Fx2
- 7rz7xuzr74ZXcDyQnLQIRbVbkOWiWvPGbvL98A5Fqn6hpevvPT/RIbOK
-X-Gm-Gg: AZFdTZfqEm4PIkgvkdFArcuTS1BBUldg1uOlRFcZ40tpTG9MYPoBHkswA6+QLhgtHGE
- B4yQ0Xo+HaLZV0lZus1R03ILqVTK5jlsgDpae5f0bT7glcdZLJkc8XzpRZTXdGivxfhg7ZdumAH
- aOBYaOOqi07mCIa5LUBVfHhgzNR0IsQ0VcY6nPlvnpbixHlGeSNfX6/ZxZUeS/GWgUWbwIXguX0
- tRCHeomF5+nzyjP99rlV187UiB2j+voxfolMFstxnJxpC7UdSgqoQ2Z+CR8QRSE4jUFQ5wb2hsx
- JFRglt1RTjqxiRxqVViGRlalFWdQImZNrsq2eDMx1NMpoNwpJCz40qxuBFXefjIYsbo8bigmAcO
- kZmzHhZAtSmg8wPTsgXACMYQQFPrpJyk2U77W9BDZy61hK/Sgt2UAX3/8rYUK1ExdFUANLVdusN
- yyeSBSo6Bs95W5CLHpKYCsGQixicXms57YbU5kAeCIAroiU3IYL3nXZOBtRJxeGyw6H/HJTbELH
- B7k1u8TlInXU6yhd+As8zz9/RmImz4sdzPAvQj01MtPSRA7EFq2UguN1vNcjajpSL5s4pw3epFR
- aXSARL2y3pp9jFB8xNDlSbxfkYcYsknYaiWJoQ6jQeB+S5qUVgWiIbWfkLENrAmgWhJAuBkPnXP
- oJfQmNnolkfAY8YPDkC1yGtfD4iOG2g0UEVA1JR8b2PXYkXoS8f1GLJkxVXmqaU9GUCROQEWDIq
- w79h+/5z6oj+DFhg==
-X-Received: by 2002:a05:6000:2210:b0:4a4:7328:21f1 with SMTP id
- ffacd0b85a97d-4e55a2125a8mr6438382f8f.24.1797192340467; 
- Sun, 13 Dec 2026 12:05:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64a1518d3sm5884065f8f.8.2026.12.13.12.05.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 12:05:39 -0800 (PST)
-Date: Sun, 13 Dec 2026 23:05:35 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: himanshu bakshi <himanshu.bakshi478@gmail.com>
-Cc: andy@kernel.org, gregkh@linuxfoundation.org, dennylin0707@gmail.com,
- cenzhang@linux.microsoft.com, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: fbtft: remove macro trailing semicolon
-Message-ID: <ax76jzT9b4hV8Dc9@stanley.mountain>
-References: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 127B210F25D;
+	Sun, 13 Dec 2026 20:45:46 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D9ED10F264;
+ Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3747244263;
+ Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797194739;
+ b=FTfmZV3fv8aUs9Z6WE4usa3YnUEsGKF+zpHoK5XjxZQ3k6lIOs/Mh8tDb8s9VQB0PCp3
+ ROloRuu2fayb32eIia5K3KZ6/4axXuny++/Bqe42ya2DfnOhOzrhvTPooGijoczEmtns5
+ +Nlvix/nx9QG8e2j68/y80kpMlyhrg6wpAcfL6rscVLNHgIN3Iu24dE3ad6gBzBmVA6ZX
+ 5Wdb34ENYNbazr9ltA4oiMQcwDw4/+CR7EdpVTtGwqthLLPnlFENBJKw3LVvduKdFvxin
+ 14pxm/KOsQ8/ik31eCakoO79URA3eBmdgMEpg0BHIBKAE8t437jgAeKriVgxPvpzvFg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797194739;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
+ b=VANUynhuRiALUdJmZDuX0J7CQqOEpfTsSmDhdHs/DC+2U5Twb7uH2L+jRPzZe1WweTma
+ M8LcNUlV/qaMHc8tUaaJYTpZwZxKwWUNSXNsO8TbFIyP57dx6R3wzPxtjPePhkmKeRwPs
+ 6kUvabC9+Ip803Vw7msl4wLZGlzsROtREzAxJxC6bu3urDUIHNK19iyDWoveubw1FYmKo
+ ufOBm4jb3xtYb6a/XBD2IF56lax210ftTbfTQJxrEB9kAsRRp8Wixg8LJIqL/1ieLwYez
+ 1p1lEGd5iSg6QYa6yZc6jStuuC2xkv67SFKZoGoHrA1c3WyyuKwGheUWfFilm9vSsWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 042491F01563;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797194739;
+ bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=GbTPCi66jMdwpKNogeKSAj3tiiBzn7bHgHdJzCT3ZEMCngl6siHLc9p9bJ50ZZk74
+ HPG/n3ijpH7drfCJKJWR+NJt5oXJsdPa6TZ04aWKs3ExtCo6dJunY2gWgQEpjt2Xax
+ q9ATBWLmuB6Wd6RBDIvHcnvMYTVbvA1BhY/PiV98CyQwXgIJq5AioFy8WtdJIbEXqM
+ 3ze7hY0lR7QUwAdWxG3rW+OdwvyMiLKNhf25WhdAx6K9TzkLcevwPwz3ok2KhtnARm
+ WDf3D9qzasmvg1HGXw/2RGm7UlZ8QY1oVqoDVWyfzPgoezsgb1bwf1kTW94P0v1hga
+ OD7e+isgYWiCg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 84BBD536BE;
+ Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Date: Sun, 13 Dec 2026 20:45:36 +0000
+Subject: [PATCH 2/9] drm/connector: Use drm_connector_for_each_mode() in
+ GETCONNECTOR
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-2-3d30b2915dfa@hsal.es>
+References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
+ Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1620; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=1jjIZKzoQlaFVVVNpUnYeTn4YcfWxXntx5XAifwQArw=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ38fxtez4mhL5d8/sQt2i6BmnJEuq9ATiy0Ved
+ O95ZLb3bH1HKQuDGBeDrJgii+4NTwaWiZNn5hQ9XwIzh5UJZAgDF6cATGT9eUaGFf2LPupW+Cwr
+ 9HByOP0mYxvLY76KzVGLNp5KvN5j+/gHFyPDu5TWeE4HgUL5Myv7lq78eqdh08S4bgeZZU/2ZcX
+ n3JDhBgArxUrZ
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,27 +109,59 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hugo@hsal.es
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 06, 2026 at 09:18:59PM +0530, himanshu bakshi wrote:
-> @@ -363,9 +363,9 @@ static const struct spi_device_id spi_ids[] = {					\
->  };										\
->  MODULE_DEVICE_TABLE(spi, spi_ids);						\
->  										\
-> -FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids)		\
-> +FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids);		\
+From: Hugo Sales <hugo@hsal.es>
 
-On this one, why did you add a ;?
+drm_mode_getconnector() holds mode_config.mutex. Walk connector->modes
+with drm_connector_for_each_mode() so the loops assert it
 
-Be a little bit patient with us.  Normally, wait two weeks before asking
-for feedback.
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+---
+ drivers/gpu/drm/drm_connector.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-regards,
-dan carpenter
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index da0b16f25ac4..75e64d5fbbd7 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -3701,7 +3701,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
+ 	out_resp->connection = connector->status;
+ 
+ 	/* delayed so we get modes regardless of pre-fill_modes state */
+-	list_for_each_entry(mode, &connector->modes, head) {
++	drm_connector_for_each_mode(mode, connector) {
+ 		WARN_ON(mode->expose_to_userspace);
+ 
+ 		if (drm_mode_expose_to_userspace(mode, &connector->modes,
+@@ -3718,7 +3718,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
+ 	if ((out_resp->count_modes >= mode_count) && mode_count) {
+ 		copied = 0;
+ 		mode_ptr = (struct drm_mode_modeinfo __user *)(unsigned long)out_resp->modes_ptr;
+-		list_for_each_entry(mode, &connector->modes, head) {
++		drm_connector_for_each_mode(mode, connector) {
+ 			if (!mode->expose_to_userspace)
+ 				continue;
+ 
+@@ -3751,7 +3751,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
+ 		}
+ 	} else {
+ 		/* Clear the tag for the next time around */
+-		list_for_each_entry(mode, &connector->modes, head)
++		drm_connector_for_each_mode(mode, connector)
+ 			mode->expose_to_userspace = false;
+ 	}
+ 
+
+-- 
+2.56.0
+
 
