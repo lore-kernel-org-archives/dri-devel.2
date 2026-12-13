@@ -2,71 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B20606B314
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F065607EE2D
 	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 08:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKOiYha8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4aTUxZC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3290110E13B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 32C9F10E2B1;
 	Sun, 13 Dec 2026 08:34:58 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 76AD310E1D9
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A7DA10E13B
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 08:34:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5EB074509D;
- Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E6CF9450BE;
+ Sun, 13 Dec 2026 08:34:51 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797150886;
- b=YNNo+7zeL10ftsy8MVW2cGXHYtE4rPQisqRaB+F2Vy9/ct4FDMacbjq/3gJz45ZupSu2
- dusEpq6IciI1uW9Rz7SjuoGUGiT+WINoLOaTm9ES/jy+WfcuMEc8AWkNY6JvcaTG/1Nsm
- iQ5IEd64d4vbHsSUGBHGJH85o6PvGlwtro1dRosltb1ROHllkiWFW42R15x6HTzviBQf5
- dc9hGOhqpmcJLf+XoG427G+Ttn9n4WrlE69IKEW5thIQgaSm5pi2V16lTZDmiIaR7QXv2
- 1S5G6++cxL3Yq9welIGbkOQHWKt9xQgg8PaWN538KruXG+I1OWhFBA72OhGRlFLTtGA==
+ t=1797150891;
+ b=3nxawJhBvreFJ/6ppgPUy35e1cEB4e1KBYtaujemwNGOvF/3RFeYrQGIbz/KScRCJVnB
+ xRFJTa0kJT9DqAzVGno9lTwdQAlVZ+TIfOj2O02trshGQmAMdUJGwPA7gaTLNyHlMQOP+
+ t6ISTRAkPIhLmVQDtjAuaHEGoTCM1Zxh1V4hw/kOcLxTyq18JxnNVJ25iO6U/aZ1CxmMo
+ ockzZPzbKOU7j7+AVz2q01HmSeQiED+7+QNsPqG5HQu2L8yIKzr3v/WGRR6NYOwfKJ2e3
+ yfuE0+lIWGW9TxCBm2EMOJFdPkFZ7WOo50X2E9AWXt2NNJCt3P49XRN4lZDE0GH3vaQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797150886;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
- b=nMHPBcbs8+4DZ3NzooXqrCavfBTrR3b3Qcs0tJovUlDJxeEPTRsz+FXYgkhk8BVeBt0G
- NUy/yhw++QaWGXAA2Ry9La/b215om3+BY9lWxTrmbnvmo9YNkmWsdxSfhnfcWNr9/QR9Y
- M0rnj6QZjkRSNXOgKGvJsc5SAors0LrwviVzKlwahLKWabZRhSroNTR+Poi8inQlqqiZm
- qZej7QYj7wA7YKmBSwC3pn+Nx314GFQVSk+9uAeLrcn04ozXVp6BoLzUp8/X/ztmZpdTp
- KXfv7yk5G6bmhbfNrdCOIOTU1OEriAv7fWhwcZQdjqiamAZwTDPWiUN9Emgs7+dKAVg==
+ c=relaxed/relaxed; t=1797150891;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=fheySRET3ctYKQFVOYZVepGTfxLoh/AVPd8NZOdd2aY=;
+ b=tfDYGhDD0KTUrQlFS9r9PIBAF4DIeYHSad5JE1PtsUKHMc6Ivff+F8hNbsKWT7+FqsyW
+ LntBDHgf0r4kCAhXpARqxuqV6PjUMyRDDvKerz20CfOyXqFa4ilXRIEkHKqnc/GamxZS2
+ WJg4HznimiOek+KTD+NvphO7XmdtCV0eUKs6YaydYYteg1zo8gQ2KfB0X42Rs9fMbmtC9
+ Y6I6QL4RlHmr2teusvlU0+3EJsgKh4CTqceGyThGplgPNNWSOLA/+hasffWsH1PUZC1u7
+ HH7o+FerUcul0+p1MMDeklXwqUJb+muXKfSd9yAcig4iiHAuxaEkk/un5JTLL7SwCww==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id E5D131F01566;
+ by smtp.kernel.org (Postfix) with ESMTPS id 6FE241F01D76;
  Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797150886;
- bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=UKOiYha8ecS1YjpZIZbYWU5+CQVfidZ5DqtQZcuQeshuKlE1StWenl60eeJpUER0D
- SaSNj1wAdP1I/t4ohweS6tiT+Ry9/zkyQglvdCmk4FWf1ZVSgpd6Z9+nTGDNF2pU/f
- +tFyi3pFAyvKTIo63bl82okSMxZkG3SvmCToHo6IxvFMp/Mlf5bHhubMmo+PMMZOIx
- uUq/6AnKm0Gb/D4cHzlqpEs9PpTJNjtA7NWmZkHE119+Q6Jzg4txEfi++fp0AZsN59
- 3QMJL8+nAFZihE48PJvDNPtK4NvSYr2lhHC2/zY1VhV26Z7E7rNDFi45XG1vq+picj
- D9R+bJYXDyeOA==
+ s=k20260515; t=1797150891;
+ bh=fheySRET3ctYKQFVOYZVepGTfxLoh/AVPd8NZOdd2aY=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=R4aTUxZCJgYZ+ov6nDiy1mECXn6OLbZ18691malUYT4GxtuAiqWwjmQ9IDEFw4CAl
+ MPH4ydGQlYin8qefVqFRmNBrIMAfWtoyGmqbc45GkwgADaKksLmtznpmIfHkjXT6hK
+ AMXT+USALmWjn1LPWhRrIJD5286NzmRR/AIKvUQ0ZtPPTLLihBDeChWtKqxqOByN8u
+ zzYy5EjXxlX4/0+ucU0PAogJs5WCDqkdwwG4IAIodpbom52D3RdGfZbI26thQVO2zB
+ Eu4TUY6ZENt/QI6IyGpfVxFARy7+Y38OoDSvvJw/OoocnjX7ae5w8uGMHHwwJ0bkF/
+ Iqaps8DtOgp4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 396A35338E;
- Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id AABB353317;
+ Sun, 13 Dec 2026 08:34:39 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay
  <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:40 +0530
-Subject: [PATCH 3/6] dt-bindings: power: mediatek,mt8196-gpufreq: Add
- MT6983
+Subject: [PATCH 0/6] Add the MediaTek MT6983 GPU
+Date: Sun, 13 Dec 2026 14:04:37 +0530
+Message-Id: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-gpu-v1-3-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqAIBBA4avErBPUqLCrRIt+RpsWJpoRRHdPa
+ /nB490Q0BMG6IobPJ4UaLcJoixgXkdrkNGSDJLLRkhRsTHnzLjIlKok11zXbcsh9c6jput79cP
+ vEKcN5yMP4HleOFBriG0AAAA=
+X-Change-ID: 20261213-aries-gpu-99320f0f5770
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
  Alice Ryhl <aliceryhl@google.com>, 
  Boris Brezillon <boris.brezillon@collabora.com>, 
@@ -90,17 +92,16 @@ Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
  linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=3853;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=1454;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=FeJQ53tQV68NmWX92P0YrArZASba1JVeUb7lj4rtCpI=;
- b=+DaDwcrRKObgyszlvSB6APqkufQRUp/itHOCcqPfBgpEFlISmnaVBW9s0OURualxWHRZDdgZB
- KuqBNiwD4ZiAg0m2T8yiwSqKwvZVP1AfNBa8yeKEWlm/unz8U4EK+DX
+ bh=PUHcVSQcxX9YxNJ4PBmfIcXFTbGNpx353TjKhoKZRgQ=;
+ b=LxHtJE2nUwGGZFhSMasmqrlYolzMnxko0VIC/7ABYPNNXmlIY2eiYxA+7GxjAgOtwiJ8+EFae
+ I+DIrS1oZ65AkVH2w6twzjM65mQI9Okq8/bCGrhiKeCIWdXnMAWUtRs
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -121,148 +122,38 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Add the Mali-G710 of the MediaTek MT6983 (Dimensity 9000) to the
+mtk-mfg power domain and GPUEB mailbox drivers. The MT6983 runs an older
+GPUEB firmware with another IPI ABI and shared memory layout, which is
+moved into the variant data first.
 
-The MT6983 (Dimensity 9000) runs an older GPUEB firmware: the GPUEB is
-always on and manages its own clocks, there is no SoC variant register,
-and only the frequency and sleep control mailbox channels are used.
+Tested with panthor on the OnePlus Pad (Mesa needs the G710 id).
 
-Add its compatible, and move the MT8196 specific constraints under a
-condition.
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/power/mediatek,mt8196-gpufreq.yaml    | 84 +++++++++++++++++-----
- 1 file changed, 66 insertions(+), 18 deletions(-)
+Venkat Yadlapati (6):
+      dt-bindings: gpu: mali-valhall-csf: Add MT6983
+      dt-bindings: mailbox: mediatek,mt8196-gpueb-mbox: Add MT6983
+      dt-bindings: power: mediatek,mt8196-gpufreq: Add MT6983
+      mailbox: mtk-gpueb: Add MT6983
+      pmdomain: mediatek: mtk-mfg: Move the firmware ABI to the variant
+      pmdomain: mediatek: mtk-mfg: Add MT6983
 
-diff --git a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
-index 66fc59b3c8b4..0d53e8e41061 100644
---- a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
-+++ b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
-@@ -19,15 +19,18 @@ properties:
- 
-   compatible:
-     enum:
-+      - mediatek,mt6983-gpufreq
-       - mediatek,mt8196-gpufreq
- 
-   reg:
-+    minItems: 2
-     items:
-       - description: GPR memory area
-       - description: RPC memory area
-       - description: SoC variant ID register
- 
-   reg-names:
-+    minItems: 2
-     items:
-       - const: gpr
-       - const: rpc
-@@ -48,24 +51,12 @@ properties:
-       - const: stack1
- 
-   mboxes:
--    items:
--      - description: FastDVFS events
--      - description: frequency control
--      - description: sleep control
--      - description: timer control
--      - description: frequency hopping control
--      - description: hardware voter control
--      - description: FastDVFS control
-+    minItems: 2
-+    maxItems: 7
- 
-   mbox-names:
--    items:
--      - const: fast-dvfs-event
--      - const: gpufreq
--      - const: sleep
--      - const: timer
--      - const: fhctl
--      - const: ccf
--      - const: fast-dvfs
-+    minItems: 2
-+    maxItems: 7
- 
-   memory-region:
-     items:
-@@ -90,14 +81,71 @@ required:
-   - compatible
-   - reg
-   - reg-names
--  - clocks
--  - clock-names
-   - mboxes
-   - mbox-names
-   - memory-region
-   - "#clock-cells"
-   - "#power-domain-cells"
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: mediatek,mt6983-gpufreq
-+    then:
-+      description:
-+        The MT6983 GPUEB is always on and manages its own clocks; it runs an
-+        older gpufreq firmware that only uses the frequency and sleep control
-+        mailbox channels.
-+      properties:
-+        reg:
-+          maxItems: 2
-+        reg-names:
-+          maxItems: 2
-+        clocks: false
-+        clock-names: false
-+        mboxes:
-+          items:
-+            - description: frequency control
-+            - description: sleep control
-+        mbox-names:
-+          items:
-+            - const: gpufreq
-+            - const: sleep
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: mediatek,mt8196-gpufreq
-+    then:
-+      properties:
-+        reg:
-+          minItems: 3
-+        reg-names:
-+          minItems: 3
-+        mboxes:
-+          items:
-+            - description: FastDVFS events
-+            - description: frequency control
-+            - description: sleep control
-+            - description: timer control
-+            - description: frequency hopping control
-+            - description: hardware voter control
-+            - description: FastDVFS control
-+        mbox-names:
-+          items:
-+            - const: fast-dvfs-event
-+            - const: gpufreq
-+            - const: sleep
-+            - const: timer
-+            - const: fhctl
-+            - const: ccf
-+            - const: fast-dvfs
-+      required:
-+        - clocks
-+        - clock-names
-+
- additionalProperties: false
- 
- examples:
+ .../bindings/gpu/arm,mali-valhall-csf.yaml         |   5 +-
+ .../mailbox/mediatek,mt8196-gpueb-mbox.yaml        |  15 +-
+ .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  84 ++++--
+ drivers/mailbox/mtk-gpueb-mailbox.c                |  26 +-
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 322 +++++++++++++++++++--
+ 5 files changed, 409 insertions(+), 43 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-gpu-99320f0f5770
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
