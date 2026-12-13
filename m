@@ -2,92 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9526E606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FB2606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gv+YIC8+
+	dkim=pass (2048-bit key, unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=jILhcTMe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 287CF10F8C4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 85A5B10F8C5;
 	Mon, 14 Dec 2026 17:24:57 +0000 (UTC)
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
- [74.125.82.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95E5A10E6EA
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:32:45 +0000 (UTC)
-Received: by mail-dy1-f178.google.com with SMTP id
- 5a478bee46e88-33fb4680717so8162789eec.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:32:45 -0800 (PST)
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com
+ [209.85.218.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D19EF10E57D
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 12:05:12 +0000 (UTC)
+Received: by mail-ej1-f52.google.com with SMTP id
+ a640c23a62f3a-c521de65d01so394190166b.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 04:05:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797251565; x=1797856365; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=G5YvqSRnggb8IxjZRC5Ey3a7qh0KAXVexNW38TRKHJY=;
- b=gv+YIC8+UPtLdcoYbmDbAimz6Ohzbv6xF97j50RTFsMkIefS0gksk/7icJrFyxneGB
- AG2SYYpnDpP93rEGvECtKoS/BO7C92xoN1wx550ECrmBMmlLdQu0yd1ZQZRhW/ArJAWi
- QJgRm/v6H56lczkDnoIKG75K9IqA/S9pkQfAWaVxAhqwp5oVX+rjhWMxm9vivg8n0gQg
- JsfW70DI5UOeDQnbDJKelq3f8JnkPxqKe0vp3iHzkIV2yA851zE4fANrokvtiW3vQAKz
- pvDr+jN8+roNSoTK1NQ1VJmpI14vFHvoxaylH2JXNi6IEbUXajWREqjtqfK2Re5wHNOy
- +KbQ==
+ d=pardini.net; s=google; t=1797163511; x=1797768311; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=5+JBphGql5UARZ0tHF4itDLcIy4SK7cUZWv8pP9+yQ8=;
+ b=jILhcTMeRsiQs4y0XRdkbQh2/tMDN4eRmmq6+RreFYJT/Oj9GbO19jVmjGLN1Y1sZV
+ Q+mrrG5qjtfwNw6Lr2CgU+ZSO0n7hC6J9HFeqHRN2EKOvY+A+cLIELtz0tyiD8y433dM
+ tRomzcfwLvULqDVSl3NSH09TCN+5I8qJcU5KK4XYFz4eJ6M0PUIUAaBvHS1AvtZF+z8A
+ cfPCnJ/y+bqr5jyIH4N+UxRzUs17w+toMmxwRjSw7E3RYys2InYTKD2R46bvODTMBjTG
+ xeWWCZMTfMc8nQVvY4mIow451bNRj/HKpoYhdBY48VtBLEoOM4jdmgfXITcYgiogslqN
+ XeMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797251565; x=1797856365;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=G5YvqSRnggb8IxjZRC5Ey3a7qh0KAXVexNW38TRKHJY=;
- b=sT5tTyORw2//XIY83oWYfGO/ApeOcDDE0Jwz/tecQ01aqjIgfRW4af4r7hySlWMuwz
- qWAlbJaTYFw/FiGNIoh4TzzoQXe8DLoWhJUhPUFHdgZo8G5EEOLpEmpHBEYYG1IbzHf+
- hcPWI0TAb1bqnkv1WL39vKyiBt6T8yXJ6f8tE5wK/qrmbCOc1+3HItyEYAkU6bjBYdes
- sQWfbJ4Sa9uyJ1I0yOVIZQNdqclJvEFx+KIG8TMWic6MiCJByhlF363DiR8sjbwH+RDu
- TTCTTtCDgI/xtDo+tOdjhBLWKzQS2aqo+Q/56xkTyngbXQYWBXlyWVJIQRaySSWD/gOP
- eWHA==
+ d=1e100.net; s=20260707; t=1797163511; x=1797768311;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5+JBphGql5UARZ0tHF4itDLcIy4SK7cUZWv8pP9+yQ8=;
+ b=Jv1nhFlJbMORwSo1dzNradl0lQavabJNjUnaMtDcNoY62rFP6cylJ1hIm7SKw+kNeD
+ HnduXGZSGkiiQTyHggoyHQYiShUdzFYure/+gK2rkq3c8essQTNc0lFFsllucGIvZIKE
+ MYicA5pahkeOeogjudrwoAsy43uQtf3U83MiXLaDq2iafDfkrBnmMTS4JDzvbUgXWlL0
+ nDUcO2WOE2YZ1XigIsq7nQpb/jUutJOA89RyOWQw3ZYpdOetb/wQsCUObDgJQ16oalQg
+ q+fjw0K/q+OMEa0JxHqeax9FOkub5r7+7FIHs8Km5d9shleA7Jmhti98aPdi/moite6L
+ gl/A==
 X-Forwarded-Encrypted: i=1;
- AL+hErFxcG8+6H4LaAGE4+Zjqsf7Rrib8Vwxp77VoCzOZ5X684AANEs0VSfZHri6fvcOeKW1kaoHaJGfz30=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/kHg6eewIzW9TiTZh/yY8vSQfSV0E+f/WlVBJ/Cd7/knv+EZtJ
- d0Iabp6/GBWD7xf5OH20v5FXRu5hkJ1fketjQrTMuEYq6W2mZfAhH2p8
-X-Gm-Gg: AZFdTZfHLA4sNcKlAnLy2yjzvlW4R/qmFUVE1JojV+IIISjGl1D/f+UyhETnhadpftp
- pPJBYZdeO1B2sWHEhzJk/bBBEtHKal/hiSTqeQYugYYHRi6khMZ9SxLk6EIu5qAFB+U8RCLmi+4
- yGAjFxth/cgWEaej5+dhlNl5vMwewNhANmF276pGgmFWxF6yAv5bmyNTayN0z5NVjFpdz3e+C3K
- ykJVHC45+UEl1Y28DWC20dzvRkLZlHVGMCgwktNjvF8sxR4P/J9STm6b5vsCtgPSrTNx9QDcVOJ
- rSNEZFrtKrXYpNv9xCS9IySlyIPqqanJXJMXfXCRe8EEv9QZXXyXwsaQA04hZZwQWTmdH9sqmbZ
- +49UeoHdKP49oeSfHt37JND2DaRLzILy2eFEtQnSVEnOrwvrzALcptmqaxBCfi679piJrHcgxln
- p+DCiO3AkvIRWP1p8Rn6C49hXbgQzFe+50lOafuDWwourZKQDX/+zhVPw51gXGJxZ6xruasym/H
- ZXXV2IFB/qQQoEJnbWefQh2SO7rEWlN6sf53U9NMD3rR6n5H69HEtyF/jD4jwopBNjWrMafjFYd
- ypfz8VDDe8YBrhFg06aJXs7HaL/TJZh0qpIK19kLqVuv+rjE2c/d4C5UbanhLAD1yohe/aioE62
- 0tkp+9+k8dsEkZ6tT7R6d
-X-Received: by 2002:a05:7300:3b06:b0:387:3032:8cfe with SMTP id
- 5a478bee46e88-389fc956fccmr7280914eec.25.1797251564757; 
- Mon, 14 Dec 2026 04:32:44 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
+ AL+hErHYG+rsKmFrdspV+o91t15ZAC4lmThLHMCRHCzov+L+SV4i4MUCf1GNNPCJshdaDWK7iTkVrBAELno=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF4NpJkdsMHRsv1vxGGCR+vwtonRZ+lwn0/PZeWn/MKZ8eJaEXT
+ of1cbpxSb4HS5qeSqLs3ECJbJQXExhIjf+aYF0ao1+sPYrAr0k0Lj/mJCpHMzXlvNA==
+X-Gm-Gg: AZFdTZfOaQXayyk7NrzSA60f92XBzHATTYUEIWc3wgVcbABJZO9gHArcbeGcUCguFAf
+ F54mDvASxeDCM2vDLxzdGsLYjxMiIZ3PvqNM3kbJoKcudD4R+A7JDEZpVIqA7qLWkufCNMBI+Yr
+ sQMaL/y4jEwtt53Mi/E03nAJmMeUxI28fIuwSIGIwu8GDxVD1b+dASL5HTIUdrY1uH0vahe63kg
+ /ylC4JMJqpgyzsLC4eyiFdfgfKj4s0yQlFwyAvK+iW6MSYCXnEkoV96nlZm8H7uaYySHuPv1LNB
+ V/UftU56Hrh2LzyPEtAfGEZoZPv3XV4Pp2VLjAwfm8dXGlPx2uxHde8dVJ8UEiq82b5jL2nhEzQ
+ ZEXB1KRtzCu9/kxnnV1KdXlpdAOuh7UPMOyT+c/+OKi/kxnDpMwMx6IryZ7HXnPWTIkkpTt5GkL
+ ZGc7J8G5zBeusYHPk4SDMQPLFRZMs5q25IdFCZV51jeINDSdAMhrgpRQyUnRbluWapRrpPXjiPT
+ 0mZ4ms+scCEblTqWuVo/9HWDtlBlH5QlQN8EvZyzkic1IMVpX+hbxSo6hWfdJhlfAa9v1pi+Zjd
+ WT04wM2epFX80Pi2BtO/2mAcw5p9updFVfx12rVF5CMS188AAecwKIDeOFf607yR+x+QamXwRH+
+ GbPktv5bkEWifvsYNT+ZFqBmS6bPlsa2SGO6gILUwqsRYcnJYyt5CHel2RBHQpidMKef/tbyO35
+ 08fQ==
+X-Received: by 2002:a17:907:d0a:b0:c42:2f4e:522a with SMTP id
+ a640c23a62f3a-c55edd8a1b8mr228248466b.25.1797163511169; 
+ Sun, 13 Dec 2026 04:05:11 -0800 (PST)
+Received: from ?IPV6:2a02:a466:4d7a:0:30a4:f750:3818:f3c5?
+ (2a02-a466-4d7a-0-30a4-f750-3818-f3c5.fixed6.kpn.net.
+ [2a02:a466:4d7a:0:30a4:f750:3818:f3c5])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f76daffdsm31531636eec.19.2026.12.14.04.32.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 04:32:44 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Igor Paunovic <royalnet026@gmail.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
- Robert Foss <rfoss@kernel.org>, Sidong Yang <sidong.yang@furiosa.ai>,
- Diederik de Haas <diederik@cknow-tech.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Jiaxing Hu <gahing@gahingwoo.com>, Nicolas Dufresne <nicolas@ndufresne.ca>,
- Jonas Karlman <jonas@kwiboo.se>, Guangshuo Li <lgs201920130244@gmail.com>,
- =?utf-8?q?H=C3=BCseyin_BIYIK?= <boogiepop@gmx.com>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 08/11] accel/rocket: restore the NPU clock boot rate
- before powering the cores down
-Date: Mon, 14 Dec 2026 12:32:27 +0000
-Message-ID: <20261214123230.1896182-2-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260922080114.44662-9-royalnet026@gmail.com>
-References: <20260922080114.44662-1-royalnet026@gmail.com>
- <20260922080114.44662-9-royalnet026@gmail.com>
+ a640c23a62f3a-c560168150asm58700866b.11.2026.12.13.04.05.10
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sun, 13 Dec 2026 04:05:10 -0800 (PST)
+Message-ID: <9905e3f5-0600-4b08-90c3-cb01ea43bb9c@pardini.net>
+Date: Sun, 13 Dec 2026 13:05:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amd/pm: use the VBIOS trained UCLK levels on the
+ MacBookPro16,1
+To: Andre Eikmeyer <dev@deq.rocks>, amd-gfx@lists.freedesktop.org,
+ Alex Deucher <alexander.deucher@amd.com>, Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jesse Zhang <Jesse.Zhang@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261024162109.307247-1-dev@deq.rocks>
+Content-Language: en-US
+From: Ricardo Pardini <ricardo@pardini.net>
+In-Reply-To: <20261024162109.307247-1-dev@deq.rocks>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -100,27 +97,33 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Igor,
+On 24/10/2026 18:21, Andre Eikmeyer wrote:
+> The Radeon Pro 5300M and 5500M of the MacBookPro16,1 (Navi 14 boards
+> 1002:7340/106b:0210 and 1002:7340/106b:020f) stop answering SMU messages
+> as soon as UCLK switches into its third level.
 
-On an RK3588 laptop with mainline TF-A v2.16.0, on v7.4-rc6 with the
-series (report in reply to the cover): five governor cycles of raise,
-drop and power-off with three processes, and rmmod at 800 MHz, all
-ended on GPLL at 200 MHz with no reset. In those paths devfreq had
-already brought the clock down before the last core suspended, so the
-restore here found it at the boot rate; I couldn't make it do the
-lowering itself. With another driver that didn't restore the rate, a
-power-off at 400 MHz reset this board (in the cover reply). The
-shutdown hook wasn't tested.
+Tested on a MacBookPro16,1 with the Radeon Pro 5500M (1002:7340 rev
+0x40, 106b:020f, VBIOS 113-D32206U1-020). That's the other board ID;
+the tests so far were on the 5300M. Fedora 45, kernel 7.3.8-300.fc45,
+with this patch applied to amdgpu.
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, up to 800 MHz
+The patch corrects the levels at boot and again after S3 resume:
 
-Thanks,
-Weihong
+  amdgpu 0000:03:00.0: UCLK level 2: 736 MHz -> 598 MHz, as trained by the VBIOS
+  amdgpu 0000:03:00.0: UCLK level 3: 750 MHz -> 736 MHz, as trained by the VBIOS
+
+With it, the desktop is stable. After years of trying, this is the
+first time Linux has run properly on this machine. Thanks!
+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # MacBookPro16,1, Pro 5500M (106b:020f)
+
+Thanks again,
+Ricardo
