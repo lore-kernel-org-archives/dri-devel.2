@@ -2,46 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE27606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CF2606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P+Ml+l0r
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=J5YBSXYS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 130D310F8A5;
-	Mon, 14 Dec 2026 17:24:15 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 941E310F297
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 21:44:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vi
- T4h6nrPVSSEZKVuPjFsMYyVC2KEqmD3c8QtLUMj0M=; b=P+Ml+l0rIV5ikj2K2k
- EshJZUHTHlfpMu0MqJLwf0/5XGlGxGfRrBxfmh6RjvFS028pTUb7ggZn2dFS54wQ
- ShBtUe+iZOOHG+Io1wet/npQn3jE5dzTD6+KwhZJO4GfXUgRwHG/CNsPV1rCsO8e
- ZMY0PloXGYnQJqdIDNEGtV4vk=
-Received: from localhost (unknown [])
- by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id
- _____wD3X3SkER9rhDwQOw--.17850S2; 
- Mon, 14 Dec 2026 05:44:05 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
-Subject: [PATCH v3] dt-bindings: display/msm: dsi-controller: allow runtime
- reparenting
-Date: Mon, 14 Dec 2026 05:44:03 +0800
-Message-ID: <20261213214403.18376-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2AA210F892;
+	Mon, 14 Dec 2026 17:24:20 +0000 (UTC)
+Received: from io.pong.be (io.pong.be [5.161.177.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4652710E123;
+ Sun, 13 Dec 2026 23:41:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
+ s=key1; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
+ To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=5FYKcmZqOk4dfI9SBZH0fcAXcb2ZkT1QW2oDfXWBNwY=; b=J5YBSXYS5v4LgMcTYrBN+QCbWQ
+ rFlndlPsIM+NaebXfvBClMzODAF7Lh7pV3GzyTOtRKeINkSM5DMQNg09SmnkSUPSkVhJM+bhbSpyx
+ mNalyVi1uSQXvapriyoivvRoGD0wWU/vJHXBYXr63eG31Qw4vihz4FoK24D370GmXtrdYEsFRbI6/
+ 7UWV5sqb/vPyfIGpTGg8t4ueXsGyAS2PYRVxvkGu8tGqLEgTC9autAYMoX5lbX1wLcDKjbxEiQUmb
+ HN+fJe5xao/eUuWWmjTonYI3tb4biQNxx2ssuquGyx8F8gPk7xBX3NVFuPUWVpCTjy8NruJMT2Jhz
+ /sVjY5IQ==;
+Received: (helo=countzero) by io.pong.be with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+ (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
+ id 1xctCQ-00000004gx2-4AK4; Sun, 13 Dec 2026 23:41:51 +0000
+From: Ward Vandewege <ward@jhvc.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, suraj.kandpal@intel.com,
+ alan.previn.teres.alexis@intel.com, daniele.ceraolospurio@intel.com,
+ rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, uma.shankar@intel.com, Ward Vandewege <ward@jhvc.com>
+Subject: [PATCH] drm/i915/gsc: zero MTL HECI header before emitting command
+Date: Sun, 13 Dec 2026 18:41:42 -0500
+Message-ID: <20261213234142.9060-1-ward@jhvc.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3X3SkER9rhDwQOw--.17850S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw18tw1xZr4UKFW7uF4rXwb_yoW8trWfpa
- 13AF1rJw4Utr13Z34kt3WkAw4fCrn5tF17Ar17X347Xan0y3W8Xa4ak34kWay3JFWIvayf
- WF13Wr9FgF97ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1wZwUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QUQFWsfEaWLCAAA3q
+X-detected-kernel: by mail.pong.be: No match
+X-Clacks-Overhead: GNU Terry Pratchett
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,97 +55,64 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
-pixel source clocks plus the PHY PLL clocks, and reparent the source
-clocks once the PHY has been enabled.  Add those clocks as optional
-clocks for these compatibles.
+Unlike xe_gsc_emit_header(), intel_gsc_uc_heci_cmd_emit_mtl_header()
+does not zero struct intel_gsc_mtl_header before populating fields,
+leaving gsc_message_handle, flags, and status untouched.
 
-Both forms stay valid: the legacy six-clock form with
-assigned-clock-parents, and the new ten-clock form which does not need
-them.  The clocks property accepts exactly one of the two counts, so a
-partial list is rejected.
+intel_huc_fw_auth_via_gsccs() reuses huc->heci_pkt without memsetting
+the header beforehand (since commit 08872cb13a71 ("drm/i915/mtl/huc:
+auth HuC via GSC")). When HuC auth receives GSC_OUTFLAG_MSG_PENDING on
+initial boot, msg_in->header.gsc_message_handle retains the handle from
+that session. If GSC firmware is reloaded across S3 resume, submitting
+the new HuC auth request with that stale handle causes GSC to reject the
+packet with a 36-byte error reply ("invalid GSC reply length 36
+[expected 52]", -EPROTO).
 
-The assigned-clocks description still applies to the legacy form, so it
-is left unchanged.
+Zero *header in intel_gsc_uc_heci_cmd_emit_mtl_header(), matching
+xe_gsc_emit_header(). All five callers in i915 were audited
+(i915_hdcp_gsc.c, intel_pxp_gsccs.c, intel_gsc_fw.c, intel_gsc_proxy.c,
+and intel_huc_fw.c): none pre-populate fields in *header before calling
+intel_gsc_uc_heci_cmd_emit_mtl_header() (intel_pxp_gsccs.c sets
+flags/gsc_message_handle afterward, and intel_huc_fw.c sets
+gsc_message_handle inside its retry loop).
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
+Fixes: 18fd7f8aaedf ("drm/i915/mtl: Add function to send command to GSC CS")
+Cc: stable@vger.kernel.org
+Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18084
+Signed-off-by: Ward Vandewege <ward@jhvc.com>
 ---
- .../display/msm/dsi-controller-main.yaml      | 40 +++++++++++++++++--
- 1 file changed, 37 insertions(+), 3 deletions(-)
+Tested on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
+NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles, restoring
+post-S3 HuC authentication via GSC ("HuC: authenticated for all workloads")
+without -EPROTO.
 
-diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-index e4fd1cbbd..83e2e77a5 100644
---- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-@@ -347,7 +347,6 @@ allOf:
-               - qcom,milos-dsi-ctrl
-               - qcom,msm8998-dsi-ctrl
-               - qcom,sa8775p-dsi-ctrl
--              - qcom,sar2130p-dsi-ctrl
-               - qcom,sc7180-dsi-ctrl
-               - qcom,sc7280-dsi-ctrl
-               - qcom,sc8180x-dsi-ctrl
-@@ -362,8 +361,6 @@ allOf:
-               - qcom,sm8250-dsi-ctrl
-               - qcom,sm8350-dsi-ctrl
-               - qcom,sm8450-dsi-ctrl
--              - qcom,sm8550-dsi-ctrl
--              - qcom,sm8650-dsi-ctrl
-     then:
-       properties:
-         clocks:
-@@ -381,6 +378,43 @@ allOf:
-         - assigned-clocks
-         - assigned-clock-parents
+Note: An AI coding assistant was used to assist with source analysis and
+drafting; all drm-tip builds, S3 cycles, and hardware measurements were
+run and verified on physical hardware by the author.
+
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_heci_cmd_submit.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_heci_cmd_submit.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_heci_cmd_submit.c
+index dabb870dcdb1..c9232dee1f82 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_heci_cmd_submit.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_heci_cmd_submit.c
+@@ -115,6 +115,8 @@ void intel_gsc_uc_heci_cmd_emit_mtl_header(struct intel_gsc_mtl_header *header,
+ 	if (host_session_id && heci_client_id == HECI_MEADDRESS_PXP)
+ 		host_session_id |= HOST_SESSION_PXP_SINGLE;
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sar2130p-dsi-ctrl
-+              - qcom,sm8550-dsi-ctrl
-+              - qcom,sm8650-dsi-ctrl
-+    then:
-+      oneOf:
-+        - properties:
-+            clocks:
-+              minItems: 6
-+              maxItems: 6
-+          required:
-+            - assigned-clocks
-+            - assigned-clock-parents
-+        - properties:
-+            clocks:
-+              minItems: 10
-+              maxItems: 10
-+      properties:
-+        clock-names:
-+          minItems: 6
-+          maxItems: 10
-+          items:
-+            - const: byte
-+            - const: byte_intf
-+            - const: pixel
-+            - const: core
-+            - const: iface
-+            - const: bus
-+            - const: dsi_pll_pixel
-+            - const: dsi_pll_byte
-+            - const: byte_src
-+            - const: pixel_src
++	memset(header, 0, sizeof(*header));
 +
-   - if:
-       properties:
-         compatible:
+ 	header->validity_marker = GSC_HECI_VALIDITY_MARKER;
+ 	header->heci_client_id = heci_client_id;
+ 	header->host_session_handle = host_session_id;
 -- 
-2.56.1
+2.47.3
 
