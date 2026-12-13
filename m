@@ -2,46 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE94606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A703F606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:54 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0639010F8B1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B038410F8B4;
 	Mon, 14 Dec 2026 17:24:51 +0000 (UTC)
-Received: from r502br.hmservers.net (r502br.hmservers.net [189.113.11.136])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90A6610E085;
- Mon, 14 Dec 2026 06:01:03 +0000 (UTC)
-Received: from [177.10.225.7] (port=9530 helo=DellNote)
- by r502br.hmservers.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
- (Exim 4.100.3) (envelope-from <gustavo.c.assis@deverity.com.br>)
- id 1xcxxO-00000005mYR-3C7v; Mon, 14 Dec 2026 01:46:39 -0300
-From: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Gustavo Camillo <gustavo.c.assis@deverity.com.br>,
- Gustavo Camillo <guto00741@yahoo.com.br>
-Subject: [RFC PATCH 1/2] drm/nouveau/volt/gk104: add opt-in GPIO VID quirk for
- PWM-flagged tables
-Date: Mon, 14 Dec 2026 01:45:09 -0300
-Message-ID: <20261214044510.30328-2-gustavo.c.assis@deverity.com.br>
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
+ [209.85.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 90ED110E2E6
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:49 +0000 (UTC)
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4a1fbd52ab6so18237015e9.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797156288; x=1797761088;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=beXxR+TeVVpqhj0mFjzs1hzEovZ+wbnD4xpD7KIAeoE=;
+ b=TbFH5v4IcmpJIcqb7e5c36xf23BPWaef5m+FnIzG6CcWLYmb4bBIPoZ6U6+9+jD0mO
+ VmJh8C+YG8OVJGJ5Y9pPt9InBcUqr3s7YFBFSTjWOv1w4ZPHfgcJaxkD0RVm/cIGMx1X
+ OvMYcXsVo1FJesxH7JNZtNiQlaiPXMYItjuXnagtlQj8C601JBrd1Qqu+djYRIXvIdEC
+ nZMFU2PuxMYECbhdwN0rlab/NrEpjTseKWvzIHaSb5scsgyKVjV7Zu+KSvpMdjJ1t5QB
+ gwC91Isb9JbH6eFizANQmqJO7rW2OZVjOfOmX1LY2yMj1APOQ/uTEmbCln/Pzdhucnqr
+ OSDQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFcIsDeMl21/lNR5t6C0D/l754JS6OJ/26MpBtlcr3pgGQKZPWKbQsBc+GiGqvlIemDy4+FYK9qfis=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9oyg3z0Bdflz/MdsCR2Nn2WtYSE9C5HlI8zdmAkb7eXKbGIhGC
+ AbDuWXo1JSBUsltzFI7bcOM075bQakbxTtEe0dFwKoLqPlmHqCx3gp1K
+X-Gm-Gg: AZFdTZeI/ueX6hKMlzT0u5IAd4pCWTRZnj2/QdXJsdVLlscK2dDXjZRqyRi/8tver+M
+ hhHRTPMEWY75Nz8WBjpPQ4993DuD4gD8QDShtz9vB3DfklktHP/L/UmWfxdjB0C3W/V8qAAbETv
+ aLJZzwcA1LqjeVoGcIrhUCG+FJMHW0s62sx8aUOCS5r1bsPliBZjTxyGcYRZcHSz1CQaDEKvcgU
+ 7QX9p+9KEh1TILMeMKjJ+BKZ6gn04m85t/n2GT5rpJKmnyJ0A4xNFkAG5/W9BB8Ql06GOQ0PslS
+ M4k3rjEv/AJUZFI3WWmM5C9oqfBSO/1BuO6+vrHRN1yzTCEFemB1tF7SCKjJ9QOiEiJBd0Y1U6q
+ QKogal81TVhXNIGeP+9CAwpIRbyGYSLCpy7DP2G62dKzqp0O8JqBxixe2rKjIkevZZH0W7Oyqz4
+ udHgzyvcq7z7m85KPm0LwRz9vMmMQWxMfsGySlcpPTRl88rsqR6o1LhoAls3Xw+SH7hosjd0+4b
+ ZbJvVpvqZz14eUsNIPYRAV5+uC2Kp1/E3SfaqSR8UIKJAvZ5CHwu+NK3JMbzfX1e3hxgnB/bhOL
+ psWxgYqC+A++9pNi7+45dTbrQdSXezdhc13yxJCIxsTae3LDwVBilNzjv2nWjFB1H8Lop8TSkHU
+ ejJFPHDkh2Ycwrh5QF/JOGvukFtELnqNX0SwZQgal8k5euw==
+X-Received: by 2002:a05:600c:a07:b0:4b6:267a:dd6e with SMTP id
+ 5b1f17b1804b1-4bc368bb958mr58561895e9.28.1797156287958; 
+ Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
+ Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
+ Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+Subject: [RFC PATCH 21/22] arm64: dts: amlogic: t7: add the Mali GPU
+Date: Sun, 13 Dec 2026 10:04:20 +0000
+Message-ID: <20261213100421.907799-22-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
-References: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
+In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
+References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - r502br.hmservers.net
-X-AntiAbuse: Original Domain - lists.freedesktop.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - deverity.com.br
-X-Get-Message-Sender-Via: r502br.hmservers.net: authenticated_id:
- gustavo.c.assis@deverity.com.br
-X-Authenticated-Sender: r502br.hmservers.net: gustavo.c.assis@deverity.com.br
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -56,160 +91,114 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a Dell Precision M4700 with a Quadro K1000M (GK107, 10de:0ffc,
-subsystem 1028:153e, VBIOS 80.07.52.00.19), the voltage table (v0x50)
-has the PWM flag set (header byte 4 = 0x01), but the GPIO table has no
-VID_PWM (0x81) entry. It has three VID GPIOs instead (lines 11, 5 and
-6), and the voltage table header carries a vidmask of 0x07.
+Add the Mali-G52 GPU, its OPP table and a GPU cooling map.
 
-gk104_volt_new() therefore falls back to gk104_volt_gpio. But
-nvkm_volt_parse_bios() has already taken the PWM branch, so vid_nr is 0
-and max_uv is 312500. nvkm_cstate_new() then rejects every cstate, and
-nvkm_volt_set() returns -EINVAL. Every pstate change fails with
-"volt: couldn't set 887500uv ... -22", and the core stays at 405 MHz.
+As on the G12B, the GPU is cache coherent. Without dma-coherent, it
+reads stale data and its jobs fault.
 
-The 8 voltage table entries encode the VID in bits 30:23. Bits 15:8 hold
-a byte that, read in 12.5 mV units, gives 837.5..925 mV. That range
-lines up with the pstate voltages derived from the vmap table (837.5,
-887.5 and 918.75 mV). I could not confirm this scale from any
-documentation, so the patch only adds an opt-in quirk:
+All OPPs keep the 860 mV set by the bootloader, as the vendor kernel
+never changes this supply. 285 MHz is left out, because switching to
+its fclk_div7 parent caused an SError.
 
-  nouveau.config=NvVoltGpioQuirk=<max VID>
-
-builds the VID list from the voltage table and skips VIDs outside the
-vidmask or above <max VID>. Without the option, behaviour is unchanged.
-
-Tested on the machine above with kernel 7.4.0-rc5:
- - NvVoltGpioQuirk=0: hwmon in0 reads 837 mV and pstate 07 can be set.
- - NvVoltGpioQuirk=7: pstate 0f is set without errors and in0 reads
-   925 mV. The core runs at 645 MHz (585 MHz below 60 C with the next
-   patch) and memory at 1800 MHz. glxgears is 2.45x faster than at the
-   boot clocks. A combined 90 s GL + Vulkan load peaked at 56 C with no
-   errors.
- - Offscreen FP32 ALU throughput scales 1.445x between pstates 07 and
-   0f, which matches the core clock ratio of 585/405 = 1.444.
-
-The BAR0 GPIO registers for the three VID lines read 0x00002000 at boot
-(output enabled, value 0), and 0x20340/0x20344 show that the PWM block
-is not driving anything. Both are consistent with GPIO VID control.
-
-This patch was developed with an AI coding assistant (Claude Opus 5.5
-by Anthropic). In an interactive debugging session it decoded the VBIOS
-tables, wrote the code and drafted this description. I reviewed the
-result and ran all of the tests above on my hardware.
-
-Signed-off-by: Gustavo Camillo <guto00741@yahoo.com.br>
-Signed-off-by: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../gpu/drm/nouveau/nvkm/subdev/volt/gk104.c  | 76 ++++++++++++++++++-
- 1 file changed, 73 insertions(+), 3 deletions(-)
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 64 +++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c b/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
-index 7bc264f..2dfb656 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
-@@ -28,6 +28,7 @@
- #include <subdev/bios.h>
- #include <subdev/bios/volt.h>
- #include <subdev/fuse.h>
-+#include <core/option.h>
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+index 43c4a2f5ab94..89561a07616f 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+@@ -242,6 +242,35 @@ scmi_clk: protocol@14 {
+ 		};
+ 	};
  
- #define gk104_volt(p) container_of((p), struct gk104_volt, base)
- struct gk104_volt {
-@@ -94,6 +95,67 @@ gk104_volt_pwm = {
- 	.speedo_read = gk104_volt_speedo_read,
- };
++	gpu_opp_table: opp-table-gpu {
++		compatible = "operating-points-v2";
++
++		opp-249999996 {
++			opp-hz = /bits/ 64 <249999996>;
++			opp-microvolt = <860000>;
++		};
++
++		opp-399999994 {
++			opp-hz = /bits/ 64 <399999994>;
++			opp-microvolt = <860000>;
++		};
++
++		opp-499999992 {
++			opp-hz = /bits/ 64 <499999992>;
++			opp-microvolt = <860000>;
++		};
++
++		opp-666666656 {
++			opp-hz = /bits/ 64 <666666656>;
++			opp-microvolt = <860000>;
++		};
++
++		opp-799999987 {
++			opp-hz = /bits/ 64 <799999987>;
++			opp-microvolt = <860000>;
++		};
++	};
++
+ 	soc {
+ 		compatible = "simple-bus";
+ 		#address-cells = <2>;
+@@ -921,6 +950,33 @@ hevc_tsensor: temperature-sensor@9a000 {
+ 				#thermal-sensor-cells = <0>;
+ 				amlogic,secure-monitor = <&sm 5>;
+ 			};
++
++			mali: gpu@400000 {
++				compatible = "amlogic,t7-mali",
++					     "amlogic,meson-g12a-mali",
++					     "arm,mali-bifrost";
++				reg = <0x0 0x400000 0x0 0x40000>;
++				interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>,
++					     <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
++					     <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH>;
++				interrupt-names = "job", "mmu", "gpu";
++				clocks = <&clkc_periphs CLKID_MALI>,
++					 <&clkc_periphs CLKID_SYS_MALI>;
++				clock-names = "gpu", "bus";
++				assigned-clocks = <&clkc_periphs CLKID_MALI_0_SEL>,
++						  <&clkc_periphs CLKID_MALI_0>,
++						  <&clkc_periphs CLKID_MALI>;
++				assigned-clock-parents = <&scmi_clk CLKID_FCLK_DIV2P5>,
++							 <0>,
++							 <&clkc_periphs CLKID_MALI_0>;
++				assigned-clock-rates = <0>, <800000000>, <0>;
++				resets = <&reset RESET_MALI_CAPB3>, <&reset RESET_MALI>;
++				power-domains = <&pwrc PWRC_T7_MALI_TOP_ID>;
++				operating-points-v2 = <&gpu_opp_table>;
++				#cooling-cells = <2>;
++				dma-coherent;
++				status = "disabled";
++			};
+ 		};
  
-+/*
-+ * EXPERIMENTAL, opt-in with nouveau.config=NvVoltGpioQuirk=<max VID>.
-+ *
-+ * Some boards (seen on a Quadro K1000M in a Dell Precision M4700, VBIOS
-+ * 80.07.52.00.19) flag the v0x50 voltage table as PWM (byte 0x04 bit 0) but
-+ * have no VID_PWM GPIO.  Their regulator is driven by plain VID GPIOs
-+ * (vidmask in byte 0x06).  The entries carry the VID code in bits 30:23 like
-+ * the regular v0x50 GPIO layout, but the voltage does not decode as uV in
-+ * bits 20:0.  Hypothesis: voltage in 12.5mV units in bits 15:8.
-+ *
-+ * VIDs above <max VID> are not added, so they are never driven.
-+ */
-+static int
-+gk104_volt_gpio_quirk(struct nvkm_volt *volt, long max_vid)
-+{
-+	struct nvkm_subdev *subdev = &volt->subdev;
-+	struct nvkm_bios *bios = subdev->device->bios;
-+	u8 ver, hdr, cnt, len, vidmask;
-+	u32 data, entry, uv;
-+	int i, vid;
+ 		vpu_hdmi: display@ff000000 {
+@@ -1135,6 +1191,14 @@ gpu_critical: gpu-critical {
+ 					type = "critical";
+ 				};
+ 			};
 +
-+	data = nvbios_volt_table(bios, &ver, &hdr, &cnt, &len);
-+	if (!data || ver != 0x50 || len < 4)
-+		return -ENODEV;
-+
-+	vidmask = nvbios_rd08(bios, data + 0x06);
-+	if (!vidmask)
-+		return -ENODEV;
-+
-+	volt->vid_nr = 0;
-+	volt->min_uv = U32_MAX;
-+	volt->max_uv = 0;
-+
-+	for (i = 0; i < cnt && volt->vid_nr < ARRAY_SIZE(volt->vid); i++) {
-+		entry = nvbios_rd32(bios, data + hdr + i * len);
-+		vid = (entry >> 23) & 0xff;
-+		uv = ((entry >> 8) & 0xff) * 12500;
-+
-+		if (vid & ~vidmask)
-+			continue;
-+		if (vid > max_vid) {
-+			nvkm_info(subdev, "gpio quirk: VID %d (%duv) above limit, skipped\n",
-+				  vid, uv);
-+			continue;
-+		}
-+
-+		volt->vid[volt->vid_nr].vid = vid;
-+		volt->vid[volt->vid_nr].uv = uv;
-+		volt->vid_nr++;
-+		volt->min_uv = min(volt->min_uv, uv);
-+		volt->max_uv = max(volt->max_uv, uv);
-+		nvkm_info(subdev, "gpio quirk: VID %d = %duv\n", vid, uv);
-+	}
-+
-+	if (!volt->vid_nr)
-+		return -ENODEV;
-+
-+	volt->vid_mask = vidmask;
-+	return 0;
-+}
-+
- int
- gk104_volt_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
- 	       struct nvkm_volt **pvolt)
-@@ -124,9 +186,17 @@ gk104_volt_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
- 	 * did not find the right GPIO for it.
- 	 */
- 	if (bios.type == NVBIOS_VOLT_PWM && volt_func != &gk104_volt_pwm) {
--		nvkm_error(&volt->base.subdev,
--			   "Type mismatch between the voltage table type and "
--			   "the GPIO table. Fallback to GPIO mode.\n");
-+		long max_vid = nvkm_longopt(device->cfgopt, "NvVoltGpioQuirk", -1);
-+
-+		if (max_vid >= 0 && !gk104_volt_gpio_quirk(&volt->base, max_vid)) {
-+			nvkm_warn(&volt->base.subdev,
-+				  "PWM voltage table without VID_PWM GPIO: using EXPERIMENTAL GPIO VID quirk (max VID %ld, %duv..%duv)\n",
-+				  max_vid,
-+				  volt->base.min_uv, volt->base.max_uv);
-+		} else {
-+			nvkm_error(&volt->base.subdev,
-+				   "Type mismatch between the voltage table type and the GPIO table. Fallback to GPIO mode.\n");
-+		}
- 	}
++			cooling-maps {
++				map-gpu {
++					trip = <&gpu_passive>;
++					cooling-device =
++						<&mali THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
  
- 	if (volt_func == &gk104_volt_gpio) {
+ 		hevc_thermal: hevc-thermal {
 -- 
 2.56.1
 
