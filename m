@@ -2,85 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71FF606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D93606A327
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xL45tSuZ
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=OucyUz1I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A90310E319;
-	Sun, 13 Dec 2026 06:10:03 +0000 (UTC)
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com
- [74.125.82.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A7E510E323
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:09:50 +0000 (UTC)
-Received: by mail-dy1-f170.google.com with SMTP id
- 5a478bee46e88-38747f42472so3517894eec.0
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 22:09:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797142189; x=1797746989; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1FW9BVbbYqrPjpfZu7lkOqRtv8RyCLmkj8sE+ie5iko=;
- b=xL45tSuZOp8KeBhYgxhTEF7FMXzqlw0f4l7JkekLAR+vqCZjiFvKyU7BgLSeMOUSwg
- 99sEMGw2LqCebFLjDHC+y1+rK/C+g4vrInVWKajWGrjACJ4JEd6mGhzXNkhSW8lzHvol
- sY+qboxsqboVcIbxLqdVNG4p5IyCLfIpBt2vrCeOQZzImibW3Lrzf7EEyLTNfEQ67TsM
- eUwXXwomiSVGILKifFIE/brDUm30FmNEjF1fLBlxJzU5NNoSStLGhzn8jnuUNMOaG2s1
- QMyOVuqLH7Ka/9VhlwotQQQ0lzALEYW9VUXU02txbeTUs/lVHHmzre2VvY3mYCeBfsHt
- gpyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797142189; x=1797746989;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=1FW9BVbbYqrPjpfZu7lkOqRtv8RyCLmkj8sE+ie5iko=;
- b=Y+0gmrcxFFl70WJ1IPL2jUJIu5DiYnWzW5ZROvqSjEsefYVP48FiTLjdR/PJwg/sBz
- eJJ+RJfyGwm9VmWVhoxCkmmuLOXWs3UEhVNOqmO4hrQOgJP0GYnvqkuJtVhtXS30IcUm
- LfBZCVw8tYdmzgj+x3ySO2qSyqN2GgJ6AY0X9Sccw8GInAGOT1M8Px2RxsW1F5VbleTj
- A2gWgGaPTXqIKg8RnglhIVI5OIUk2Q4t/2cmeQ+5ZjlgWMT5Qb2BryA39W9Fz5RH6oR/
- XL9IIBp61Fv330ItpyZvLb5ep25utknmiYQ+mfauTbWbHdIfre4obgFtdefKbMJSBHci
- oslQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFDa+v24j0nqi2ps1ViKPL0WGxfhdV3lQrD+RA6nRgrN9QBTlATiPBgcmfV0Nrp0wVLXxHSyBarl14=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH0hfPeZbSWJlPkWUfDMuD3N83xW/9vQtt7Y2ssQAE3E7nBLMus
- 77q6w4H0oo7Uej/4moBDqqRk/W4Nc64BEpi1f8WAf2Vb6X47rdOk+6VF
-X-Gm-Gg: AZFdTZcVSy5mvYtip74NSegcYpxQxrjhAYobJIbmhvO5gF0wtc/wAOpVjDNnHmIrIXj
- YoI15kTudbrUfSHMa5JS7UGMxr++9I9ztE1hscr4JhmKHuBF91v2qZF+jIJ5nDF3QYCufloIseh
- 0ljOhJ50+T0KPiMgMR2bjQPTrt3SZMAI4/TEPxRRvrEdM3X+EFyx/BRHwHMGbMnWxlJpkZnca+N
- Q2MOSqMtxO8LBjToMmgkeu5VHqe7yXwZN9Pv/z5xXs1Xkedbev8bgrac3bOyE8XGMjJ5rkdlzys
- ldGRex59KNxpr3Jsc2KYFkC6mkJTUXrj0TAHptmrjgrE3DzyufySxjFAlb/I5457sZ2RqN8YXC4
- vvSWEL3LXeXv37yjZVnyJiHgSYaR0jaZb9qlWB0kE2OtfLQNz+KCa/rZIfukkO7uhkVYi0GH2YM
- 7uhyGbjzcLGYClFh2QCLkSBgiY5AxuvtKucYiCSjzCx1tI6YFpIkcHco357xNG9NiWctVElXDxt
- iO5x4rhkVp4W/FOBDYsaPbmERK4RIWFdvjKe4RLTA87XMIBD/S943K6/aaO9TfOH9LuutlNWKfO
- UTG7YQLiDBqh9JmUFp71OOaqXmffqVVH4B3VAD3Ii2STpQ21ZfwlvPN87rYFitzfkPFczfQ0cOY
- s3V6loNaBIkR0qZSZdYwK3fPD0LDM80688r/OSslWOL5jagj7ro+KCEoC/TNoZHLvk4yE1AH4H3
- QWNC4fi5jjS+R00JWGflZz7Xpon0Q9uyS6ynImCidIg/BW2cvq1oKn/WDHpBY=
-X-Received: by 2002:a05:7300:3b0c:b0:36c:a44c:1763 with SMTP id
- 5a478bee46e88-389fc98c33dmr2712365eec.32.1797142189265; 
- Sat, 12 Dec 2026 22:09:49 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f758f6fesm17088374eec.7.2026.12.12.22.09.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 22:09:48 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1B58510E06E;
+	Sun, 13 Dec 2026 06:21:18 +0000 (UTC)
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
+ [213.167.242.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 93C1010E06E
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:21:11 +0000 (UTC)
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp
+ [123.225.39.221])
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id 66D2D229;
+ Sun, 13 Dec 2026 07:18:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+ s=mail; t=1797142703;
+ bh=m8hKTHEYk0J85kIvVc2qx6nFb5Otqq+46aw0yDI5opc=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=OucyUz1IlGzYUGmBjL+DWn68IAGbSq1YnHhx8iJk94BNA2FEEvsk/pgbJ68eNzKQh
+ Vyj3phne5lfeKUXxO+3wu5AhkMFgrZCyz5Y3NF7IcXTsLSTcl/3OVr4HKUnxfhOzNn
+ MyINFAy8ijEvSby8LSyTZXQpNA7utpB+bRxMPuvA=
+Date: Sun, 13 Dec 2026 15:21:05 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Sandy Huang <hjc@rock-chips.com>,
+ Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Jiang Liu <gerry@linux.alibaba.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
-Subject: [PATCH v3 1/2] drm/amdgpu: post the card after the S3 suspend abort
- reset on soc15
-Date: Sat, 12 Dec 2026 22:09:43 -0800
-Message-ID: <20261213060944.3251741-2-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213060944.3251741-1-rosenp@gmail.com>
-References: <20261213060944.3251741-1-rosenp@gmail.com>
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
+ Igor Paunovic <royalnet026@gmail.com>
+Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
+Message-ID: <20261213062105.GE2111496@killaraus.ideasonboard.com>
+References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
+ <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
+ <20261122152148.GC2881876@killaraus.ideasonboard.com>
+ <ax2LoOcb78ToHyfo@saturn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ax2LoOcb78ToHyfo@saturn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,117 +74,151 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an S3 suspend is aborted, or run as a pm_test, the GPU keeps its
-power. amdgpu_device_resume() then finds the card posted and skips
-amdgpu_device_asic_init(), and soc15_common_resume() resets the ASIC
-afterwards. Nothing posts the card again after the reset, so the IP
-blocks come up on an unposted card. Since the reset was enabled for
-dGPUs, a Radeon VII (Vega 20, MODE1 reset) shows a white screen with
-flickering lines on every output after
+Hi Sebastian,
 
-  echo devices > /sys/power/pm_test; echo mem > /sys/power/state
+On Sat, Dec 12, 2026 at 07:14:50PM +0100, Sebastian Reichel wrote:
+> On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
+> > On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
+> > > Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
+> > > driver. Support is not enabled automatically and must be hooked up
+> > > in the platform specific glue code.
+> > > 
+> > > The early bits of the dw_dp_probe function are split into a new
+> > > function called dw_dp_alloc, so that the platform driver can assign
+> > > it before running dw_dp_probe. This is necessary because the runtime
+> > > PM resume/suspend events land at the platform driver and must be
+> > > forwarded to the helper once runtime PM is enabled in the middle
+> > > of the probe function.
+> > > 
+> > > Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
+> > > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > > ---
+> > >  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 +++++++++++++++++++++++++-----
+> > >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
+> > >  include/drm/bridge/dw_dp.h                |   7 +-
+> > >  3 files changed, 187 insertions(+), 35 deletions(-)
+> > > 
+> > > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> > > index b4eed4d0a520..4d61ca8f0174 100644
+> > > --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> > > +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> > > @@ -329,6 +329,9 @@ struct dw_dp {
+> > >  	struct dw_dp_plat_data plat_data;
+> > >  	struct drm_bridge *next_bridge;
+> > >  	u8 pixel_mode;
+> > > +	bool usbc_mode;
+> > > +	bool usbc_hpd;
+> > > +	bool pm_active;
+> > >  
+> > >  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
+> > >  };
+> > > @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+> > >  	if (WARN_ON(msg->size > 16))
+> > >  		return -E2BIG;
+> > >  
+> > > +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+> > > +	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
+> > > +	if (ret)
+> > > +		return ret;
+> > > +
+> > >  	reinit_completion(&dp->complete);
+> > >  
+> > >  	switch (msg->request & ~DP_AUX_I2C_MOT) {
+> > > @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+> > >  	struct drm_connector_state *conn_state;
+> > >  	int ret;
+> > >  
+> > > +	ret = pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
+> > 
+> > What's wrong with the usual pm_runtime_resume_and_get() (which
+> > does not set RPM_TRANSPARENT)?
+> 
+> I wrote the bridge layer in a way that it works with or without
+> runtime PM support.
 
-Post the card after a MODE1, BACO or PCI reset, as the GPU reset path
-does after a full reset. A MODE2 reset keeps the post, original Raven
-skips the reset and an SR-IOV VF never posts, so leave those alone.
+Is it worth the complexity ? Do you expect a need to run this driver on
+!CONFIG_PM platforms ?
 
-The UVD rings still report "Fence fallback timer expired" on this path.
+> It is only enabled when the platform sets
+> plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
+> call succeeds when RPM is not enabled instead of failing with
+> -EACCESS.
+> 
+> Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
+> the same. So RPM_TRANSPARENT is used throughout the driver and
+> not just here.
+> 
+> > The pm_active logic seems overly complicated. Runtime PM is
+> > reference-counted, if you need more than get/put, please explain
+> > why.
+> 
+> The complexity is due to atomic_enable being void and me not simply
+> ignoring the failed state and running into SErrors as a follow-up.
 
-Fixes: 38e8ca3e4b6d ("amdgpu/soc15: enable asic reset for dGPU in case of suspend abort")
-Cc: stable@vger.kernel.org # 6.15+
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  2 +-
- drivers/gpu/drm/amd/amdgpu/soc15.c         | 37 +++++++++++++++++++++-
- 3 files changed, 38 insertions(+), 2 deletions(-)
+Have you encountered that ?
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 1ef0d1ef8c18..9cf56877d924 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -1210,6 +1210,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- void amdgpu_device_pci_config_reset(struct amdgpu_device *adev);
- int amdgpu_device_pci_reset(struct amdgpu_device *adev);
- bool amdgpu_device_need_post(struct amdgpu_device *adev);
-+int amdgpu_device_asic_init(struct amdgpu_device *adev);
- bool amdgpu_device_seamless_boot_supported(struct amdgpu_device *adev);
- bool amdgpu_device_should_use_aspm(struct amdgpu_device *adev);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index b12da3d50be9..e208346efada 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -966,7 +966,7 @@ static uint32_t amdgpu_device_get_vbios_flags(struct amdgpu_device *adev)
-  *
-  * Does any asic specific work and then calls atom asic init.
-  */
--static int amdgpu_device_asic_init(struct amdgpu_device *adev)
-+int amdgpu_device_asic_init(struct amdgpu_device *adev)
- {
- 	uint32_t flags;
- 	bool optional;
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amdgpu/soc15.c
-index b2024d05aa5f..ddd0e9b424f1 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc15.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
-@@ -1313,13 +1313,48 @@ static int soc15_common_suspend(struct amdgpu_ip_block *ip_block)
- 	return soc15_common_hw_fini(ip_block);
- }
- 
-+/*
-+ * Whether the reset on an aborted suspend undoes the vbios post. A MODE2
-+ * reset keeps it, original Raven skips the reset and a VF never posts.
-+ */
-+static bool soc15_reset_needs_post(struct amdgpu_device *adev)
-+{
-+	if (amdgpu_sriov_vf(adev) || (adev->apu_flags & AMD_APU_IS_RAVEN))
-+		return false;
-+
-+	switch (soc15_asic_reset_method(adev)) {
-+	case AMD_RESET_METHOD_MODE1:
-+	case AMD_RESET_METHOD_BACO:
-+	case AMD_RESET_METHOD_PCI:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
- {
- 	struct amdgpu_device *adev = ip_block->adev;
-+	bool need_post;
-+	int r;
- 
- 	if (soc15_need_reset_on_resume(adev)) {
- 		dev_info(adev->dev, "S3 suspend abort case, let's reset ASIC.\n");
--		soc15_asic_reset(adev);
-+		need_post = soc15_reset_needs_post(adev);
-+		r = soc15_asic_reset(adev);
-+		if (r) {
-+			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
-+		} else if (need_post) {
-+			/*
-+			 * amdgpu_device_resume() decided whether to post the
-+			 * card before this reset, and the card had kept power,
-+			 * so it did not. A full reset undoes the vbios init:
-+			 * post again, as the GPU reset path does after one.
-+			 */
-+			r = amdgpu_device_asic_init(adev);
-+			if (r)
-+				dev_err(adev->dev, "asic init failed (%d)\n", r);
-+		}
- 	}
- 	return soc15_common_hw_init(ip_block);
- }
+If .atomic_enable() being void causes complexity across drivers, then a
+core change would be a better solution.
+
+> See also Dmitry Baryshkov's talk at LPC:
+> 
+> https://www.youtube.com/watch?v=5Ell3CpdCr4
+> 
+> > > +	if (ret) {
+> > > +		dev_err(dp->dev, "runtime PM failure\n");
+> > > +		return;
+> > > +	}
+> > > +	dp->pm_active = true;
+> > > +
+> 
+> [...]
+> 
+> > > @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+> > >  	dp->rstc = devm_reset_control_get(dev, NULL);
+> > >  	if (IS_ERR(dp->rstc)) {
+> > >  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
+> > > -		return ERR_CAST(dp->rstc);
+> > > +		return PTR_ERR(dp->rstc);
+> > >  	}
+> > >  
+> > >  	dp->irq = platform_get_irq(pdev, 0);
+> > >  	if (dp->irq < 0)
+> > > -		return ERR_PTR(dp->irq);
+> > > +		return dp->irq;
+> > >  
+> > >  	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
+> > >  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
+> > >  	if (ret)
+> > > -		return ERR_PTR(ret);
+> > > +		return ret;
+> > > +
+> > > +	/*
+> > > +	 * Disable IRQ a second time; this ensures the interrupt is only
+> > > +	 * enabled when the bridge is attached AND runtime PM is enabled.
+> > 
+> > I's quite unusual to disable interrupts manually when runtime-suspending
+> > a device. Please explain why this is needed.
+> 
+> It ensures there are no issues with spurious interrupts. Running the
+> interrupt handler while the device is runtime suspended is a safe
+> way into an SError. FWIW I don't expect any spurious interrupts to
+> arrive, but it's also not very expensive to handle it in an
+> always-safe manner.
+
+Please document that somewhere then.
+
+> > > +	 * Also register a devm action to restore the correct balance during
+> > > +	 * device removal.
+> > > +	 */
+> > > +	disable_irq(dp->irq);
+
 -- 
-2.56.1
+Regards,
 
+Laurent Pinchart
