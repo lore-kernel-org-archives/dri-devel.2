@@ -2,52 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115E1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3ABD606A31D
 	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dOhOgz14
+	dkim=pass (2048-bit key, unprotected) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cjlvM+yA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A9FF10F87F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C68D810F880;
 	Mon, 14 Dec 2026 17:23:42 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D04E410EB64;
- Sun, 13 Dec 2026 22:37:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/B
- IFKuk0qf74wOKAhpxIIigpWLmmCmtvRpc9BRNoa/I=; b=dOhOgz14EzOlYShz/T
- k56eLzGyRE9a97USKiC/9RF5MSmjteQcwG/Qgof6ejKiYuuWDjC94tAV4HO7ZaEk
- 3at6VpQDXBUUfvK1tgm1i62yvAOgNhT5SZiFyi1/IAcO8P2bHzJSCLfHUmMWaHMD
- St4+lXrntSQV64a00lH0I9dQY=
-Received: from localhost (unknown [])
- by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
- _____wD3v9X8HR9rE49_Pg--.65338S5; 
- Mon, 14 Dec 2026 06:36:49 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org, andersson@kernel.org,
- konradybcio@kernel.org, sboyd@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
- airlied@gmail.com, simona@ffwll.ch, abelvesa@kernel.org,
- bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
-Subject: [PATCH v4 3/3] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
-Date: Mon, 14 Dec 2026 06:36:43 +0800
-Message-ID: <20261213223643.15250-4-zy349931@163.com>
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
+ [209.85.218.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 094F810E599
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:26:00 +0000 (UTC)
+Received: by mail-ej1-f46.google.com with SMTP id
+ a640c23a62f3a-c55e81a5ecbso219639766b.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:25:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797157558; x=1797762358;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
+ b=cjlvM+yADILkYWtqRQ3tJa2aaMqEbPxEGKEz/3NF36iOf9TchbuH93I1TyL0F99Dqg
+ lOornpfTZSLYdySEOTJAjGG3gIoG0qiylmC8ZNL2Bt3q9lT8bXpq1DYaUCAEiSLLrgFO
+ 2qfwmpq/4pUyetch2Ve64i83oX2e0dcljSb23OKNcYWvRX3Bmr4cP+F+66o0NftybYFK
+ JOy4nG93tH3/+xaObIgff5r5BeCUrIcjAAJ/kcZ3Gxhe6FOZEH+zsS4eLh6s/XrrlAAc
+ Ms4f2w35wF7jrqGett2H3ZNv23UaFmz9ry9cYUFzNCqt44K7/b2EH/SZzq7ybSsAfNHf
+ 2s9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797157558; x=1797762358;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
+ b=tU8kM3qXSVKkrcE+oIVXIcghuM3sAZq0SEnQzsc3y9F/18QWJQVHKXoxfaNXqAMfqW
+ y2DvMD+nP3DorSOTrW8n7vqCgZzUJB8c2+UENYBrjnFiogx3/chR9mYhjCeXMEQb3JBh
+ P0ZPYSO8qkNYqhdc0RJNo7ALz9boE+ZhqAjChhX8Vo17IaM6lGrqFsvFAVbqVnErZsWc
+ kCo/tmkSlKUVjBlHMkV7UjvcfreMstpGTwH91G/sWwF0isxzuBnGdHhDlZ0V04lIVr5G
+ Nq+oXCnaCA3xaoFJj2f/uKedKZdPvIIVJ1VhaitgGqWx0NVaL4xBIhSg9KvbTnzSjZtu
+ JHqg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEEOtX8rwtRNvKDtF9ks0+29U7aspTUsOHg6kQt1xwqIyYxguPeMtP4X6hPkHW6OwUso7wWCy/HiMo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG9U1WoHx1pGmYgoEqutfBDtQC0pdtCmhX3RJ1XFvQk0+Ccnc8u
+ rWyxeWmkucnXdFVsz7HYqUMLJaUKYu7hzborBHi5PdIMiMpTcpaIBpknMBBsWbOL8EY=
+X-Gm-Gg: AZFdTZeOxFr3marVtPHCha061k+oGFCTch40rYUh0vo3u0uOjv8bFCzs96yv+5ljng5
+ NIesTEZVL166rJhw3bF8/X23O5p74BdqOSh5/ruNp6cyqqqdIWKSFarYXDTbrrHYXhNTuPTB8oG
+ 545M5JFsWUDn6OSheLGq+DuMCRo0s1QsObINGtPBdNYa6NuzE8rOqmhZiKFuQee0KsSgd6Yw0xu
+ oKZADKX723Vy9GkwxezfUdrm+LrwHf/N5jjMEOT/9LXTIJZQgLgFoCniFaDp72m+xDwTaTH+bI4
+ TZnPNMKP3ESxpzwJ4ZfhFnrvRxNY6QoBVnhZpBUoW8jSoGR9wLSouhSCEAi6h8sKhPYIfbOG8ED
+ MrjuBReUBKSXqbq9rIdu948rjDji4W/v0PCRINW4V0GeZ/ztIBZVorB5TQOV+q3URmYjVdr8mzu
+ OYZU0bmPjT0+vyLiI4PHJM+9PpHMVV0QhCvnu5WSzrgIAO2LEKfLQTIILkTUg9K/41+L+3u42X/
+ Fh/LI2Rpl4UXNLLZ4UKb+OYRIcmxtMaqrR4LyD8nvRx7K714f2RSklYEewG3i+Ynn/UAtC15ngJ
+ LHKYnMQ7OLB7Q5vgSY9wM4Vy
+X-Received: by 2002:a17:906:730f:b0:c55:78a0:cf5 with SMTP id
+ a640c23a62f3a-c55f39aef10mr195321666b.36.1797157557909; 
+ Sun, 13 Dec 2026 02:25:57 -0800 (PST)
+Received: from zephyr.int.serkovo.ru ([169.40.129.30])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c56017b6811sm53230166b.49.2026.12.13.02.25.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 02:25:57 -0800 (PST)
+From: Roman Linev <admin@mswin.me>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
+ jonathan@marek.ca, freedreno@lists.freedesktop.org,
+ robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch
+Subject: [PATCH 0/2] arm64: dts: qcom: sc8180x: Correct the DSI PHY revision
+Date: Sun, 13 Dec 2026 13:25:47 +0300
+Message-ID: <20261213102549.870390-1-admin@mswin.me>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213223643.15250-1-zy349931@163.com>
-References: <20261213223643.15250-1-zy349931@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3v9X8HR9rE49_Pg--.65338S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCryrGrykWr4fXw1UCFyUZFb_yoW5Xr18pr
- WxGFn8JFW0q3Wa9FnrJF1DGFWrGrZ8JFWUKFnrGw4fAasrWFy2grn2ka18CFWUKF4kJrWI
- grZFgFZ3Jw1DuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi-B_bUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gEqL2sfHgH1bwAA3f
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -60,79 +91,36 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The byte and pixel RCGs use clk_byte2_ops and clk_pixel_ops, whose
-set_rate always waits for the hardware update bit.  That update cannot
-complete while the DSI PHY clock, the RCG parent, is off:
+On the Huawei MateBook E Go 2022 LTE, both DSI hosts bound but the
+panel displayed noise. Selecting the v4.0 PHY configuration restored
+readable 1600x2560 scanout at 60 Hz. A probe-time PLL warning remained.
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+The generic PHY binding already covers this configuration, but the
+SC8180X MDSS binding restricts both PHYs to the v4.1 compatible.
+Patch 1 updates that binding and its example while keeping the old
+value as deprecated. Patch 2 switches both PHY nodes to v4.0 without
+enabling them. Can both patches go through the Qualcomm tree after
+DT and display review?
 
-Mark the four RCGs with CLK_OPS_PARENT_ENABLE so the parent is enabled
-around rate changes, following the sm8750 fix (commit 0acf9e65a47d),
-and with CLK_IGNORE_UNUSED so that clk_disable_unused() leaves them and
-their PLLs alone when the display driver has not taken over yet.
+The visual comparison used local overlays on Ubuntu mainline v7.4-rc3.
+A separate RAM boot on linux-qclaptops b46f2b89ca3d used patch 2
+unchanged, with both board PHY overrides removed. The live DT showed
+the v4.0 compatible on both PHYs. DRM reported DSI-1 connected and
+enabled with an active 1600x2560 mode at 60 Hz. This second run had
+no independent visual check.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the messages are gone, no PLL
-lock failure occurs, and the display keeps working.
+Host checks covered the binding and the Primus and Flex 5G DTBs.
+Neither board enables these DSI paths.
 
-Fixes: 90114ca11476 ("clk: qcom: add SM8550 DISPCC driver")
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/clk/qcom/dispcc-sm8550.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+An OpenAI coding assistant compared the sources and hardware records,
+prepared these changes and messages, and ran the host checks and
+the automated RAM boot.
 
-diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-index 030fc7ef1..cc668097a 100644
---- a/drivers/clk/qcom/dispcc-sm8550.c
-+++ b/drivers/clk/qcom/dispcc-sm8550.c
-@@ -308,7 +308,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
- 		.name = "disp_cc_mdss_byte0_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_byte2_ops,
- 	},
- };
-@@ -323,7 +324,8 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
- 		.name = "disp_cc_mdss_byte1_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_byte2_ops,
- 	},
- };
-@@ -636,7 +638,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
- 		.name = "disp_cc_mdss_pclk0_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_pixel_ops,
- 	},
- };
-@@ -651,7 +654,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
- 		.name = "disp_cc_mdss_pclk1_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_pixel_ops,
- 	},
- };
--- 
-2.56.1
-
+base-commit: 90a44fb36062b767370792952417b1bf5ba729dd
