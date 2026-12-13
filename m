@@ -2,131 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7651606A32D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 19:26:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82B2606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 19:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=RGK/zpo3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn4vjkFE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA41810E154;
-	Sun, 13 Dec 2026 19:26:25 +0000 (UTC)
-Received: from CWXP265CU010.outbound.protection.outlook.com
- (mail-ukwestazon11022105.outbound.protection.outlook.com [52.101.101.105])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95AB010E6ED
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 19:26:19 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=F8hkFfIYT/1mWkeTeQ92aRByFq2AkAu04ml3KZZ97hRLJ3v9ed9bDJ8QbCo2RTEqmPdIKRlbIF53SUxrluWMW2B6U3/oRMPJuJ0KvniuwslM6r7cSCxi7i7lF1uSq/27W/GDfxwDHx8mrcjMt1NweVyDns4uEwBXSOiGmEK+oGg83pjFTV1RFpH2YErSDcuJJdh46u9kLOFY534ixJRSqFIjbMN0d5YdTFPg0GOVfVX6MX/ACKcXAhjSLvJm5BPV60D7EUCCAm79SKzPtWKmZc7iPMi1w6Cqbca1EEonxp3n3Wlm03zlTnPu5/rny4/4WwDBxqkb0r03ns5J0OkHEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sSpBh8DfX7r1w1ejv8pRfDC2/2eI5OgHMn97SEQCYbk=;
- b=vYR0fi7vaqsmrzqyHLv6re36GYARG0HXYHCcHf9UYETyFNkOLdhJRtaNmi3qj17IYMNIWZDE5Dceswld+yggv9EbNMsj/K3e0RO07BNCES1GmEzWAyKRn8vAOO9UsRV7XUaYWVIyAcpwZPxsMcg7UKVyODNdDY7x3VY02OYg+FyDGTCCPffES3LZNA+6uTPkZXWjGn9adMcl5Btj25c/R0bPAJKfaFTW1TFx2t+MCJrPJ+6bi43ts/o7C3GicFesu6gktEiSleuUl/qI94HWzUno+raTnn/oZuuooWfTyrfrh87wY4YOd+xWefZjbIo1yFRiIfO2Zv5mxmE3bHfCNw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sSpBh8DfX7r1w1ejv8pRfDC2/2eI5OgHMn97SEQCYbk=;
- b=RGK/zpo3zIBXrzpc15tBNlfYHuT1hlW6rW7m6/+a0CGPPJJhlLfz3VeHKEYPzTksXUwArrlMqgbpNVkCWq/79rIRaIjqA6qX1bipJ9eDyCFD6WI3ZdHnJhZow9ia3frZsQJZ0wB9wnrEbH9ZPZJ2W+dMgKN4XMEWubEnxrGVexY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CW1P265MB8668.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:27e::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
- 2026 19:26:17 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.014; Sun, 13 Dec 2026
- 19:26:16 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 149D810E0DB;
+	Sun, 13 Dec 2026 19:31:53 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E51F910E038
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 19:31:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id EFADD6061B;
+ Sun, 13 Dec 2026 19:31:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9305E1F01562;
+ Sun, 13 Dec 2026 19:31:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797190304;
+ bh=uX3yrg25wy+1EjsCbfwJgbcQ5kwAYLlIac2AMQ6rHdM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Yn4vjkFEU2jLL7d7eZPerJ6jpmRZyBb6X4XTSvLexsEm0nPjzhY5RoXOZuMxEr0YE
+ 75t/hMpd2WFhDDcdA5Pz91VfN531G4+aCbfVjtO2BJBlViaAaS58jy4JvtJvx6Cnp4
+ t6zAA1PTS8MXzUobl5gsGJl7Z3MY6iS4w6ln+FAzITfoGoQs1H0F9xop+6BDbdYSbh
+ E7D53hFDPKYqyoT+6yg/6DC9kzMZG4k1OgmutclpI96LRrf+ZuV9tfS0tmftFv2m82
+ eipljRdOUlsrWuEmjJR579e9v72CAHaGAO5pX9tZSrHMpXxm8PdBPvmZfb6msY3cjt
+ GN4YP3037EcjA==
+Message-ID: <sashiko-outbox-267193@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/msm/dsi: reparent the DISPCC link clocks at runtime
+To: "Yong Zhang" <zy349931@163.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261213191502.29168-1-zy349931@163.com>
+References: <20261213191502.29168-1-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 19:26:15 +0000
-Message-Id: <DNJUOD6L1ZUC.39KDHCY2LZ7PE@garyguo.net>
-Subject: Re: [PATCH v5 0/2] rust: impl_flags: add convenience functions
-From: "Gary Guo" <gary@garyguo.net>
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>
-Cc: <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>
-X-Mailer: aerc 0.22.0
-References: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-In-Reply-To: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-X-ClientProxiedBy: LO4P265CA0079.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2bd::12) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB8668:EE_
-X-MS-Office365-Filtering-Correlation-Id: c01dea6e-b841-4b7d-5a63-08df594ef54a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261009223027099003|261022105027099003|261022115727099003|261022113327099003|261022075727099003|261021121427099003|261021123027099003|261021135927099003|261021130227099003|261026121527099003|261026140227099003|261026130827099003|6133799003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: qUgrpMnLX3gt7SchywKIX6WJXmpUd/l4sxmIbLH0xZPz9AqyLHGecH6FclYj9JsBf9jIRXz/s1Dk0JTdrA7GgqQ0FqxwhLqJzXTuMKgm2N3/TNWKl4oKpP//cFsxzkfxeSKyObrZRmfd8nZ8oPCI627B5zoq/WM2s2NTcIgxY7E8bBT7QAHTY2Gp1GvS2th6jMzbXWu5Jafi1emLbvSK0+Dl9ozDJt0TtRWI5XW3zJinwFKPC2u/K/JQ/gX2EGmOapJkZJxeJ1g+5vU7XkCqAe3n6CHCE/lFh/e35UW8eGFAOtMAG8r/p6hQSbkS/EEtFzbxMlSvzkxs2nbFDDUliRUgdaLn8vB0F8Q40o3vocFm0nDUq3Ow6I0KcSF3OGqI1Q8z2WqqoU+/A2RvmFq/239+i63cDihME2aen4JAR49FWWl+BluEcPPOb/Or707HgAaSkFr1eu2Gu9mfV8mQrPMttswWkir1qOQGBru+M+LnFCC0e4P3HpET+MhsX5/MLZxIDXQLPawtfjAMGokumQII9WVNrKwf6/QTWyg8uYHUtISjCiZdhxpcGH0JHq8roeT8MoT/Gsb+C5BcXIdE3JAp6xHO5N4QhHhUtAicq3jlieGhqnkXQiNvi53yvK7Poie4RJfPw6r3p8vGSr4tAapclOaNRWXYkYBfYTk/ib36FCC8H+cwxCHz3Z0r7CWZ
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261009223027099003)(261022105027099003)(261022115727099003)(261022113327099003)(261022075727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261021130227099003)(261026121527099003)(261026140227099003)(261026130827099003)(6133799003)(22082099003)(18002099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QWN0bVFEYjJCVU5zaTRaenhGWEloanMwY2RiTUJDbDgwcFNqbHVDNVptS01B?=
- =?utf-8?B?WUIzMUhkOU5VZzJuczVTWmpBZXRWdGliTDlrejJTaDBmNnVZdWNuVDV5WStr?=
- =?utf-8?B?SnhSZUhaa2RJd2JpV0dwZ1JYcTlRRUNnUlNBeXExKzhqS1RmQ0ZoVHR6TVhE?=
- =?utf-8?B?ejhoalc0Sm5aYXlTVk84SjlDV1pIbHppWkVBbDk3Z2VtWXN6cXdrS1NUa1Y5?=
- =?utf-8?B?L0hEd2hTTjNuazB1SUZtYVZkZDVFNDRudmdHMnlkY3V0aWtBRjBBQ3dwK0Jn?=
- =?utf-8?B?WmxXMkxSaWMyS3prSUxQcDFxb0FBM0dZZzI4Q0dBQlNoRTU4dTJHS3JPMnFH?=
- =?utf-8?B?cXlwdDkyc1RNQWh2dTFMZjdMTmp1cWVBV01hdlRvRXJyR1hxajNHN3ZqWmly?=
- =?utf-8?B?UlAxTDdwUForb0pWcU1ONi9OVHNkVGFWOXhCZTZPdmoxc1FQUWE2QURIYUxi?=
- =?utf-8?B?b2ZLcXIyZU5YT09iVFNNRGxWNkZnSTByYkRCT2ZtYzNROE02OTFFN1MwY1Z5?=
- =?utf-8?B?VFZZMDlvekpqalRIK21sYXprZ1g2Wi9JRWM0eG9ORFRqaWQ4RG95ZkdNUExW?=
- =?utf-8?B?dUhtOXNhM1F1OUd4Y2ppT09xRk9yQ1YvbXhOZ21sU0RpWVMzRnN5V0QvcmlP?=
- =?utf-8?B?azR0NEFBeFY5ejFhUmNzWVJncUZSV2c2UTdTTnFRbmhtNURTUG4ydy9mWG5K?=
- =?utf-8?B?M2owcjd5WXJwbHRTSVhvSFFpYXJ4Nm0wMURlTy9oNFNkNzFPSEsycjVhbXk1?=
- =?utf-8?B?bGZaOHhmTU00MUwzdDlUTjhoSGllWU1JUnFNdjB2TlovMzk3d21ROG41RHVs?=
- =?utf-8?B?SEVGNFJ5N3NmR2ZVR0ZXeTFxakN0V3BuZlBwTjRPcytRZ29vQnFKeHZ5RWFo?=
- =?utf-8?B?TVorTGxQSjBha09EOVpFbjUxeEszcm5SWSttdmlyYkw2VmFyV3VnOTJkSlRG?=
- =?utf-8?B?QjB1S3BXeEJTd1JFdnEzdnlPVGRYOW00a0s0Wmg0QkFDRjNxWEZCR0NIaEJj?=
- =?utf-8?B?WXNPSGhCVmpPYU12akl4d1VsVHdHQVFGV0VjL3J5YXEvZ2lRd1doVkJrYllv?=
- =?utf-8?B?dTM3bXVCek1zMkZ0NGhrSllIaUlwc3lPYlZ5amsvSytxLzlraWF0WTRnVHN6?=
- =?utf-8?B?V291clh6SExtSkZOc3ZESjhidVlYWi90ZHFEbEpOYUZmelcrZFArcjErTG4x?=
- =?utf-8?B?d0lOdEYrUGk4NWlGTFVvMnRSNWp0aGlkUTBXMXR3NVErTGlwS2ZjQlFLZFk0?=
- =?utf-8?B?UzAzZkM5RVpueGVqYlZMRXBubzRSejQwS2FpR2RzOGxGeDF6bUMyRmpWOVdF?=
- =?utf-8?B?Q2l6S2xkVXBqY1JpbjVMSUR2alphdnJDaGVtUDM0djRMSjVsOGI1UzhuS1Jt?=
- =?utf-8?B?MmZiNkE3eEp6UmNyaHRDYkhVQ1hXZEIveVVOcy8rS2hxdlQzSWtZY25NNGlv?=
- =?utf-8?B?WDkxZWdFV3hMUjRBWVFhcWFpWStaUzNqTUh4TUoyczRyeFBwUnNaSVZQSENp?=
- =?utf-8?B?UHlDeGhwUVZpVzdUb1RSOFloSjRPc1NSSjk0Zmh4SDZjVHdJbEJVZHB6dEVW?=
- =?utf-8?B?OXpOSlhicDdoVmkvNy94YUZGVEszNlRNSGJoaGxxMnVwWlpXS0lBL203TXBJ?=
- =?utf-8?B?REdyZEpsekkzbjg4UDJleHg1T0F1UzJpV2NSeUFpKzdlQUpvbENCV1ZDUTNs?=
- =?utf-8?B?THh6TVo0N2lyTTExQUhjMjZqSVFZbVN5UjhOMTRKNmZRaE9IYy9QZFNSVzJD?=
- =?utf-8?B?SmpNRTlWRk8rM2N0eU9HSktuR0toRTVROVM4K2hmbmI3YkZydFlHN0cyUmFt?=
- =?utf-8?B?eThCWStqZmpkam14dkFqd3F2cjR0bG9JbUhWOE05OVFWVXkzZGl3V0ZtdVBC?=
- =?utf-8?B?U2llWmRwRXNQallySVJDZ2hOWmFqRTdNbmxOU0Npa0l4TFN5Q1Nram5IU3pn?=
- =?utf-8?B?TmE4TngyVEVvKzN4MGwrc3hkZGFLL0RrSFdWbXg2ZTBVbzlkSmMrM0tTd1pE?=
- =?utf-8?B?SjdGdWhaeFR6bzYrekVkL3czL1VzOHlYcVV0YzdndDd5bmg2RkhIQTMzdklY?=
- =?utf-8?B?NGRnUGxPbUtmMXEyVDJ1T1g3dkpRUjMyUWNCTTkvdzBrK3lWTzg4U3dtNUdB?=
- =?utf-8?B?TVZvOGM3NHJXQXZ2ZzN0UCtFZmsvZWo1dzJyTjROVW1sNkJEOVZZSWtYaUVD?=
- =?utf-8?B?Y1NpUDBxUGFuZWdqYTd1czJ4b3U3WWNGUFZ5dnVXS3FmYzlaREZIYzlkam91?=
- =?utf-8?B?Yzd5cUEwQy8xcXV2dU0wWmlhbjBsSVpXRTQ4UkIvbUkremxMNUpUL255SE5J?=
- =?utf-8?B?YXYzVlZ4bDVDdDNTSjFiN2wySjNnSWdBNUxLbkZwRGMzcHRRTTUxZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: c01dea6e-b841-4b7d-5a63-08df594ef54a
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 19:26:16.8978 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hoSZmGqGGzj+0YhShu8M4Sfe6vk9bKblPrEnZp68vdOSvBFq4R3V0vna9RjWjhQjZenoD/mq2e7/rvPAlxokAg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB8668
+Date: Sun, 13 Dec 2026 19:31:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,63 +49,211 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 11, 2026 at 12:09 PM GMT, Andreas Hindborg wrote:
-> Add a few convenience functions that make it easier to work with the
-> `impl_flags` module and C APIs.
->
-> These conversion functions are useful when assigning flags to C structs i=
-n
-> Rust abstractions:
->
->   let mut lim: bindings::queue_limits =3D pin_init::zeroed();
->
->   if self.rotational {
->       lim.features =3D Feature::Rotational.into();
->   }
->
->   if self.write_cache {
->       lim.features |=3D Feature::WriteCache;
->   }
->
-> Or when providing flags from C to Rust:
->
->   impl<T: Operations> RequestInner<T> {
->       pub fn flags(&self) -> Flags {
->           // SAFETY: By C API contract and type invariant, `cmd_flags` is=
- valid for read.
->           let flags =3D unsafe { (*self.0.get()).cmd_flags & !((1 << bind=
-ings::REQ_OP_BITS) - 1) };
->           Flags::try_from(flags).expect("Request should have valid flags"=
-)
->       }
->   }
->
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-> ---
-> Andreas Hindborg (2):
->       rust: impl_flags: add conversion functions
->       rust: impl_flags: add bitwise operations with the underlying type
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/msm/dsi: dsi_link_clk_set_rate_6g() reparents RCGs with PHY
+  PLL in reset
+- [Medium] drm/msm/dsi: dangling clock_master pointer causes UAF on
+  clock master removal
+- [Low] drm/msm/dsi: missing early return on byte_intf error in
+  dsi_clk_init_6g_v2()
+--
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+commit d07bd6aafb68818441deb8f24f8d3cbede87e22f
+Author: Yong Zhang <zy349931@163.com>
 
->
->  drivers/gpu/drm/tyr/vm.rs | 13 -------
->  rust/kernel/impl_flags.rs | 93 +++++++++++++++++++++++++++++++++++++++++=
-+++++-
->  rust/kernel/lib.rs        |  1 -
->  3 files changed, 92 insertions(+), 15 deletions(-)
-> ---
-> base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
-> change-id: 20260215-impl-flags-additions-0340ffcba5b9
->
-> Best regards,
+drm/msm/dsi: reparent the DISPCC link clocks at runtime
 
+This commit folds the v2.9 runtime DISPCC RCG reparenting into the
+generic 6G v2 clock initialization and rate-setting paths using optional
+clocks, and records the clock master host so bonded DSI slaves reparent
+to the master's PHY PLLs.
 
+> diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi=
+/dsi_host.c
+> index 486cbc53223e4..eaed5c7473a1c 100644
+> --- a/drivers/gpu/drm/msm/dsi/dsi_host.c
+> +++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+
+[ ... ]
+
+> @@ -268,6 +271,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
+>  int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
+>  {
+>  	struct platform_device *pdev =3D msm_host->pdev;
+> +	struct device *dev =3D &pdev->dev;
+>  	int ret =3D 0;
+> =20
+>  	msm_host->byte_intf_clk =3D msm_clk_get(pdev, "byte_intf");
+> @@ -277,39 +281,33 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_hos=
+t)
+>  			__func__, ret);
+>  	}
+> =20
+> -	return ret;
+> -}
+> -
+> -int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
+> -{
+> -	struct device *dev =3D &msm_host->pdev->dev;
+> -	int ret;
+> -
+> -	ret =3D dsi_clk_init_6g_v2(msm_host);
+> -	if (ret)
+> -		return ret;
+> -
+> -	msm_host->byte_src_clk =3D devm_clk_get(dev, "byte_src");
+> +	/*
+> +	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
+> +	 * PLLs while the PLLs run, so platforms that reparent them at runtime
+> +	 * provide these clocks explicitly.  Older platforms rely on
+> +	 * assigned-clock-parents and do not have them.
+> +	 */
+> +	msm_host->byte_src_clk =3D devm_clk_get_optional(dev, "byte_src");
+>  	if (IS_ERR(msm_host->byte_src_clk))
+>  		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
+> -				     "can't get byte_src clock\n");
+> -
+> -	msm_host->dsi_pll_byte_clk =3D devm_clk_get(dev, "dsi_pll_byte");
+> -	if (IS_ERR(msm_host->dsi_pll_byte_clk))
+> -		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
+> -				     "can't get dsi_pll_byte clock\n");
+> +				     "failed to get byte_src clock\n");
+
+[Severity: Low]
+Should this return ret immediately when msm_clk_get() fails for
+byte_intf?
+
+Without an early return, execution falls through to the four
+devm_clk_get_optional() calls, and an error from any of them (such as
+-EPROBE_DEFER if the DSI PHY has not probed yet) masks the original
+byte_intf error.
+
+[ ... ]
+
+> @@ -383,10 +381,39 @@ int msm_dsi_runtime_resume(struct device *dev)
+> =20
+>  int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+>  {
+> +	struct msm_dsi_host *clk_master =3D msm_host->clock_master;
+>  	unsigned long byte_intf_clk_rate;
+>  	long rounded_byte_clk_rate;
+>  	int ret;
+> =20
+> +	if (!clk_master)
+> +		clk_master =3D msm_host;
+> +
+> +	/*
+> +	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
+> +	 * PLLs while the PLLs run, so this cannot be done through
+> +	 * assigned-clock-parents at probe time.  Do it here, where the PHY has
+> +	 * already been enabled.  A bonded DSI slave is clocked by the PLLs of
+> +	 * the clock master.
+> +	 */
+> +	if (msm_host->byte_src_clk && clk_master->dsi_pll_byte_clk) {
+> +		ret =3D clk_set_parent(msm_host->byte_src_clk,
+> +				     clk_master->dsi_pll_byte_clk);
+> +		if (ret)
+> +			dev_err(&msm_host->pdev->dev,
+> +				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
+> +				ret);
+> +	}
+> +
+> +	if (msm_host->pixel_src_clk && clk_master->dsi_pll_pixel_clk) {
+> +		ret =3D clk_set_parent(msm_host->pixel_src_clk,
+> +				     clk_master->dsi_pll_pixel_clk);
+> +		if (ret)
+> +			dev_err(&msm_host->pdev->dev,
+> +				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
+> +				ret);
+> +	}
+
+[Severity: High]
+Is the DSI PHY PLL actually running when clk_set_parent() executes on
+pre-SM8750 platforms such as SM8550?
+
+dsi_7nm_phy_enable() holds the PLL in reset by writing 0x00 to
+REG_DSI_7nm_PHY_CMN_PLL_CNTRL, and dsi_7nm_pll_restore_state() does not
+start it; the PLL is only started in dsi_pll_7nm_vco_prepare().  Because
+msm_dsi_host_power_on() calls link_clk_set_rate() before
+link_clk_enable(), the RCGs have prepare_count =3D=3D 0 here.
+
+In __clk_set_parent_before(), CCF only prepares and enables the new
+parent when CLK_OPS_PARENT_ENABLE is set or prepare_count is non-zero.
+Unlike dispcc-sm8750.c and dispcc-kaanapali.c, dispcc-sm8550.c omits
+CLK_OPS_PARENT_ENABLE on disp_cc_mdss_byte{0,1}_clk_src and
+disp_cc_mdss_pclk{0,1}_clk_src, so clk_rcg2_set_parent() times out with
+-EBUSY and a WARN, leaving the RCGs on their old parent and breaking
+display bringup or resume.
+
+Either the affected DISPCC RCGs need CLK_OPS_PARENT_ENABLE or this path
+needs to prepare/enable the PLL clock around clk_set_parent().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/=
+dsi/dsi_manager.c
+> index 531d4ff78f56a..289ea8c56689c 100644
+> --- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
+> +++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+
+[ ... ]
+
+> @@ -103,6 +104,15 @@ static int dsi_mgr_setup_components(int id)
+>  		msm_dsi_host_set_phy_mode(msm_dsi->host, msm_dsi->phy);
+>  		msm_dsi_host_set_phy_mode(other_dsi->host, other_dsi->phy);
+> =20
+> +		/*
+> +		 * A bonded DSI slave is clocked by the PHY PLLs of the clock
+> +		 * master, so both hosts have to reparent to it.
+> +		 */
+> +		msm_dsi_host_set_clock_master(master_link_dsi->host,
+> +					      clk_master_dsi->host);
+> +		msm_dsi_host_set_clock_master(slave_link_dsi->host,
+> +					      clk_master_dsi->host);
+
+[Severity: Medium]
+Can slave_link_dsi->host->clock_master become a dangling pointer if the
+clock master host (DSI_0) is unbound while a command transfer is in
+flight on DSI_1?
+
+Each struct msm_dsi_host and its dsi_pll_byte_clk / dsi_pll_pixel_clk
+handles are devm-managed under that host's platform device, and
+msm_dsi_manager_unregister() never clears the slave's clock_master
+pointer or waits for in-flight transfers.  Because dsi_host_transfer()
+holds only cmd_mutex while msm_dsi_host_power_off() takes dev_mutex,
+DSI_0 can finish unbinding and free its host and clock handles while
+DSI_1 is still entering dsi_link_clk_set_rate_6g():
+
+CPU0 (DSI_1 transfer)               CPU1 (DSI_0 unbind)
+dsi_host_transfer(dsi1)
+  if (!dsi1->power_on) ...
+  mutex_lock(&dsi1->cmd_mutex)
+  msm_dsi_manager_cmd_xfer()
+    ...
+                                    dsi_dev_remove(dsi0)
+                                      msm_dsi_manager_unregister(dsi0)
+                                        component_del()
+                                          msm_dsi_host_power_off(dsi1)
+                                            mutex_lock(&dsi1->dev_mutex)
+                                      devres_release_all(dsi0)
+                                        kfree(dsi0_host)
+    dsi_link_clk_set_rate_6g(dsi1)
+      clk_master =3D dsi1->clock_master
+      clk_master->dsi_pll_byte_clk  <-- use-after-free
+
+Even without a concurrent transfer, DSI_1 retains a stale clock_master
+pointer after DSI_0 is removed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191502.2916=
+8-1-zy349931@163.com?part=3D1
