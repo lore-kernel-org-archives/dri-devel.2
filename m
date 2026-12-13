@@ -2,81 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2456A606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115E1606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGrTGQpv
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dOhOgz14
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6205610F87C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A9FF10F87F;
 	Mon, 14 Dec 2026 17:23:42 +0000 (UTC)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
- [209.85.128.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90B6910EA19
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 22:50:14 +0000 (UTC)
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bcb9d0f8c0so1320835e9.0
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 14:50:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797115813; x=1797720613; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=48VZ04a08PWfLnMTPT/BI7JAgnKJ0+B4WJ+fBQPDefw=;
- b=hGrTGQpvoEC0i+Db5riNV5Kfx91Yd3p99cC0tODzPCo3hxvDF0X1/LsPxJEWGUVYtW
- S9PkTiqI9zSCwSmyFli04/Hr0BT8MdJgdpr6+Y9V/G8zXnlCfGrojN7UfxteQsA8zXki
- IIIYFbymgI3dpwzrTaLaY34s/7j56t8E/nBdeDuN4irh3fYZNlh20f4FiNh9NexvNi0z
- Kj+pBXwj1oyvMliXk/P3KsTyCowj9NuU5MqJJXsh4MdrQWcTNjRbQ4rMAXiOEw0NxO7t
- 1dGVvN46H7mrKgGjyY5chDu8nrgY4YWxx59oSJx+A2GOCYEYoSEsMZGZ3ZF7bljBNSaE
- CMuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797115813; x=1797720613;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=48VZ04a08PWfLnMTPT/BI7JAgnKJ0+B4WJ+fBQPDefw=;
- b=wrCyHNNkIZh519mwk5aQNbO3CILGU92/9rtE6+FT0KRjMZqq/0BGxtROj/QVCBT/tq
- E0b7O7o4rbfhcz5tw6+DNq6jAMepYUcGhWxKa4zBMESq4EdSzqKrr271Uol7+y3taEWm
- OGwJ94m228aH22lFRBfepzJxuXSU6BlH7NylvwKvwjU38N37vZ27ewcd06/uNlAeqdIP
- pjJeZjdh3IQs7CEtgUax8Kg8acGycVy/rySHqyfpwZVWvMb9kB2zdSaLsW8CtvJRlUA6
- v4fb7SN0xaP20aPhy2wnaL3QYrF6MsDKXrcVUv6eVCLiTnMnaQ5QWRtMfUMSERNbrYd4
- muCw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGWC0HcpvmqSMP53nt4pGNogqKefrR3yyfd0VmYAFr2g52FWZBtAL3lGAZVfdChxkCsMJMfcDBJbPg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8Ito4/OhTWZyauOqW8dVDG8kOEPgPHKwP45W3cfijK/24H/Cxj
- A7u8VVCcEOJwNIufqonEHTzhT5Zjti1+RpymwtbTF+KuDLCvxeSsq+FkTJN0DWH1C3OstcPP
-X-Gm-Gg: AZFdTZeY7b4Ntmr+/6Qhr/5H8S+BVdMQfjezNmuHRDRsJg4w2SvD16J7ivpTHC8KYGF
- rbWCzN/CaxcezPtq4nTXjsvP7QSYIb5wwvrbQSQpa7lPZ/4LPeFrHfRLghDW0Q8BIX2kuZBZVcs
- ADyBrp0Gmv6H2/cz+Ae7oQFxkOm0/nFp3Grj4fWUfPuJ0c2yY2++rK3omHiGn2Dx68VSVHR1syI
- ijRlTbE0JejJ7izie2cCa8NXTDcNDEsm1AzyqIauJmDzJTPRo/OiV1EU4V0+ek76goCBC+V7Mej
- NqnEMLH9TdA7Qck3o5Sxu0BaYJPp27/bBj9/oSAFJPDUfU+0T/hAuvrnmLNZ4HGIjje3Bbt30Cs
- 68VbreGDWH9Mgt5ZUtFFfyaS6+KNgsFojdFKYYo07chj1exTIlcC5uLPLiraNRfLzIhByRislq2
- REuIhe/q1kBxBkIxmiqVwOshFhhSdLodpjZoHjA8W67uKBMd/UOGI4Q/BaIFtsEar9qUBSirp+J
- +aZ7gVfvw8wkPBlMsR8sOgiwIQxu8xOAQoFHoyPz8dS2wWhJ92/4+czEQYjXd+QsrxOw0q45UJW
- SqzuLacNQ2dAJ1WAKn+fZP5mkSsYXI10Xsky/i05OvEbJK/94RdW2adNLeKni/3a/qn0hYP2+J3
- s
-X-Received: by 2002:a05:600c:4594:b0:4bc:1aec:987d with SMTP id
- 5b1f17b1804b1-4bc31c39515mr72635485e9.14.1797115812823; 
- Sat, 12 Dec 2026 14:50:12 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.07
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 14:50:12 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org
-Cc: javierm@redhat.com, devarsht@ti.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Dalian Good Display Co., Ltd.
-Date: Sat, 12 Dec 2026 22:48:13 +0000
-Message-ID: <20261212224815.548589-2-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212224815.548589-1-pmazzini@gmail.com>
-References: <20261212224815.548589-1-pmazzini@gmail.com>
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D04E410EB64;
+ Sun, 13 Dec 2026 22:37:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/B
+ IFKuk0qf74wOKAhpxIIigpWLmmCmtvRpc9BRNoa/I=; b=dOhOgz14EzOlYShz/T
+ k56eLzGyRE9a97USKiC/9RF5MSmjteQcwG/Qgof6ejKiYuuWDjC94tAV4HO7ZaEk
+ 3at6VpQDXBUUfvK1tgm1i62yvAOgNhT5SZiFyi1/IAcO8P2bHzJSCLfHUmMWaHMD
+ St4+lXrntSQV64a00lH0I9dQY=
+Received: from localhost (unknown [])
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
+ _____wD3v9X8HR9rE49_Pg--.65338S5; 
+ Mon, 14 Dec 2026 06:36:49 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org, andersson@kernel.org,
+ konradybcio@kernel.org, sboyd@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
+ jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+ airlied@gmail.com, simona@ffwll.ch, abelvesa@kernel.org,
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
+Subject: [PATCH v4 3/3] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+Date: Mon, 14 Dec 2026 06:36:43 +0800
+Message-ID: <20261213223643.15250-4-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213223643.15250-1-zy349931@163.com>
+References: <20261213223643.15250-1-zy349931@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3v9X8HR9rE49_Pg--.65338S5
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCryrGrykWr4fXw1UCFyUZFb_yoW5Xr18pr
+ WxGFn8JFW0q3Wa9FnrJF1DGFWrGrZ8JFWUKFnrGw4fAasrWFy2grn2ka18CFWUKF4kJrWI
+ grZFgFZ3Jw1DuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi-B_bUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gEqL2sfHgH1bwAA3f
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -92,31 +63,76 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Good Display makes e-paper display modules.
+The byte and pixel RCGs use clk_byte2_ops and clk_pixel_ops, whose
+set_rate always waits for the hardware update bit.  That update cannot
+complete while the DSI PHY clock, the RCG parent, is off:
 
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+
+Mark the four RCGs with CLK_OPS_PARENT_ENABLE so the parent is enabled
+around rate changes, following the sm8750 fix (commit 0acf9e65a47d),
+and with CLK_IGNORE_UNUSED so that clk_disable_unused() leaves them and
+their PLLs alone when the display driver has not taken over yet.
+
+Tested on the Xiaomi Pad 6S Pro (sm8550): the messages are gone, no PLL
+lock failure occurs, and the display keeps working.
+
+Fixes: 90114ca11476 ("clk: qcom: add SM8550 DISPCC driver")
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/clk/qcom/dispcc-sm8550.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 71c4fecc30a3..c0f19ab85915 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -698,6 +698,8 @@ patternProperties:
-     description: GOcontroll Modular Embedded Electronics B.V.
-   "^goldelico,.*":
-     description: Golden Delicious Computers GmbH & Co. KG
-+  "^gooddisplay,.*":
-+    description: Dalian Good Display Co., Ltd.
-   "^goodix,.*":
-     description: Shenzhen Huiding Technology Co., Ltd.
-   "^google,.*":
+diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
+index 030fc7ef1..cc668097a 100644
+--- a/drivers/clk/qcom/dispcc-sm8550.c
++++ b/drivers/clk/qcom/dispcc-sm8550.c
+@@ -308,7 +308,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
+ 		.name = "disp_cc_mdss_byte0_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
++			 CLK_IGNORE_UNUSED,
+ 		.ops = &clk_byte2_ops,
+ 	},
+ };
+@@ -323,7 +324,8 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
+ 		.name = "disp_cc_mdss_byte1_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
++			 CLK_IGNORE_UNUSED,
+ 		.ops = &clk_byte2_ops,
+ 	},
+ };
+@@ -636,7 +638,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
+ 		.name = "disp_cc_mdss_pclk0_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
++			 CLK_IGNORE_UNUSED,
+ 		.ops = &clk_pixel_ops,
+ 	},
+ };
+@@ -651,7 +654,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
+ 		.name = "disp_cc_mdss_pclk1_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
++			 CLK_IGNORE_UNUSED,
+ 		.ops = &clk_pixel_ops,
+ 	},
+ };
 -- 
-2.53.1
+2.56.1
 
