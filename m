@@ -2,48 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F03606A682
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 10:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B65E606A682
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 10:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bScDZDpR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL9fkzvL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 999AF10E0D4;
-	Sun, 13 Dec 2026 10:18:31 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A36AE10E514
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8E3CB10E514;
+	Sun, 13 Dec 2026 10:18:52 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3C61310E0D4
  for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:18:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 49EA3446C5;
- Sun, 13 Dec 2026 10:18:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F89F1F01563;
+ by tor.source.kernel.org (Postfix) with ESMTP id 5E05960AA6;
  Sun, 13 Dec 2026 10:18:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7762D1F00936;
+ Sun, 13 Dec 2026 10:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797157105;
- bh=+oHqDhkBWECxWs1fsFOkaqWRa3Yq4GNwx7GF7rUs+FQ=;
+ s=k20260515; t=1797157104;
+ bh=NGLy8OEjf5eSwOnrOhA+XUDPb+w91sEw163D0+KFhNM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bScDZDpRPvjh+WH/tXda4ZyxkVyuIk/RfcAjXSbvfNGH1DqZW343SWo8V/b0+FNiV
- PqPUy/7p/gNMf/+QGMda0JjWNfUhxMGwARrDqMZaRDLszRWAJy+8jNIov0rWu4HphH
- EvjO10brX946CR2JADuck6nDNRnszVHSLc8AlnXGc48NFSFFNz53jHtFJmrAGygtRj
- F9k1jouCfp7ygWW2GpJk0FATK70QCm8dIuFWuoRFFGlpgVI0JSUgYZrrCUA8DFP7Bx
- MVe2MbD4dqR+5iHoy0TiX8deuRJT9juQDxzJBvAd4Z8Xlr51pumtrO6xSCycQQDCpb
- fQtZgVlgdnkXQ==
-Message-ID: <sashiko-outbox-266624@kernel.org>
+ b=kL9fkzvLTF/pHKFvUiurWBk75H4jCV5ZXqrNIfF2p9Rbj0stGOEmR7ptrIIEsxe4b
+ Q3ZXDNd37UIek011TSDq1JXdN3o6VdxaCM8xhONaLCXLMkyeuVGgZO6F5jHLLk67xX
+ qt/bvafRpR7EG/vmCd3iHA7o7TfGqRK+YS3jUm8VMylv32iEWGUt66oqxJayiOKezT
+ rqgJXuP+ojaMSgrfKtxGUDjpY7M6hCE9To3FqsQ+iXCGSH5+582cc+vKCL0tRwNouS
+ XFaGxVV8DC0voZbuMVZRHKkqZxZz7Dvy7VDl2coWdNcNCetRlLlmxRNaJ4yAeDFlHQ
+ vdeVjqV81L/AA==
+Message-ID: <sashiko-outbox-266623@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 11/22] clk: meson: vid-pll-div: add rate setting
+Subject: Re: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable
+ the GPU
 To: "Lucas Tanure" <tanure@linux.com>
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  mfd@lists.linux.dev, linux-phy@lists.infradead.org, robh@kernel.org,
  conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org,
  olteanv@gmail.com, lee@kernel.org
-In-Reply-To: <20261213100421.907799-12-tanure@linux.com>
+In-Reply-To: <20261213100421.907799-23-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-12-tanure@linux.com>
+ <20261213100421.907799-23-tanure@linux.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:18:24 +0000
+Date: Sun, 13 Dec 2026 10:18:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,128 +64,47 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: meson: vid-pll-div: inverted val/sel order in
-  meson_vid_pll_div_set_rate()
-- [Low] clk: meson: vid-pll-div: meson_vid_pll_div_best() returns NULL
-  on ULONG_MAX
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: amlogic: t7: khadas-vim4: &mali node out of
+  alphabetical order
 --
 
-commit 21ba5ff0f550dc5b4b0832926dbd0506207a29d9
+commit 552fede48bb15bc880ec73051545700274eb0c79
 Author: Lucas Tanure <tanure@linux.com>
 
-clk: meson: vid-pll-div: add rate setting
+arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
 
-This commit adds determine_rate and set_rate clock operations for the
-Amlogic video PLL divider so the clock framework can select and program
-the closest divider from vid_pll_div_table.
+This commit enables the Mali GPU node on the Khadas VIM4 board and assigns
+its vdd_gpu power supply.
 
-> diff --git a/drivers/clk/meson/vid-pll-div.c b/drivers/clk/meson/vid-pll-=
-div.c
-> index 2a3cdbe6d86a8..be36d04d6cf2f 100644
-> --- a/drivers/clk/meson/vid-pll-div.c
-> +++ b/drivers/clk/meson/vid-pll-div.c
-
-[ ... ]
-
-> @@ -95,6 +96,71 @@ const struct clk_ops meson_vid_pll_div_ro_ops =3D {
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dt=
+s b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> index 7409f3b51d892..f69a3158c4d6f 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> @@ -299,6 +299,11 @@ map {
+>  	};
 >  };
->  EXPORT_SYMBOL_NS_GPL(meson_vid_pll_div_ro_ops, "CLK_MESON");
 > =20
-> +static const struct vid_pll_div *
-> +meson_vid_pll_div_best(unsigned long rate, unsigned long parent_rate)
-> +{
-> +	const struct vid_pll_div *best =3D NULL;
-> +	unsigned long best_diff =3D ULONG_MAX;
-> +	int i;
+> +&mali {
+> +	mali-supply =3D <&vdd_gpu>;
+> +	status =3D "okay";
+> +};
 > +
-> +	for (i =3D 0; i < ARRAY_SIZE(vid_pll_div_table); i++) {
-> +		const struct vid_pll_div *div =3D &vid_pll_div_table[i];
-> +		unsigned long r =3D DIV_ROUND_UP_ULL((u64)parent_rate * div->multiplie=
-r,
-> +						   div->divider);
-> +		unsigned long diff =3D abs_diff(r, rate);
-> +
-> +		if (diff < best_diff) {
-> +			best_diff =3D diff;
-> +			best =3D div;
-> +		}
-> +	}
-> +
-> +	return best;
-> +}
+>  &gpu_thermal {
+>  	trips {
+>  		gpu_active: gpu-active {
 
 [Severity: Low]
-Can meson_vid_pll_div_best() return NULL when parent_rate is 0 and rate
-is ULONG_MAX?
+Should &mali be placed between &i2c_m_ao_a and &nna_thermal to preserve
+alphabetical order?
 
-An unprogrammed parent PLL reports 0 Hz from meson_clk_pll_recalc_rate(),
-so every table entry computes r =3D 0 and diff =3D ULONG_MAX.  With the
-strict diff < best_diff check, best stays NULL and
-clk_round_rate(clk, ULONG_MAX) fails with -EINVAL instead of returning 0.
-
-Checking if (!best || diff < best_diff) avoids this boundary failure.
-
-[ ... ]
-
-> +static int meson_vid_pll_div_set_rate(struct clk_hw *hw, unsigned long r=
-ate,
-> +				      unsigned long parent_rate)
-> +{
-> +	struct clk_regmap *clk =3D to_clk_regmap(hw);
-> +	struct meson_vid_pll_div_data *pll_div =3D meson_vid_pll_div_data(clk);
-> +	const struct vid_pll_div *div;
-> +
-> +	div =3D meson_vid_pll_div_best(rate, parent_rate);
-> +	if (!div)
-> +		return -EINVAL;
-> +
-> +	meson_parm_write(clk->map, &pll_div->preset, 0);
-> +	meson_parm_write(clk->map, &pll_div->val, div->shift_val);
-> +	meson_parm_write(clk->map, &pll_div->preset, 1);
-> +	meson_parm_write(clk->map, &pll_div->sel, div->shift_sel);
-> +	meson_parm_write(clk->map, &pll_div->preset, 0);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Are val and sel written in the inverted order relative to preset here?
-
-The existing Amlogic driver programs the same VID_PLL_CLK_DIV register
-layout in the opposite order: it disables VID_PLL_EN, clears sel, preset,
-and val, writes sel before asserting VID_PLL_PRESET, and writes val while
-VID_PLL_PRESET is asserted:
-
-drivers/gpu/drm/meson/meson_vclk.c:meson_vid_pll_set() {
-    ...
-		/* Clear sel */
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   3 << 16, 0);
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   VID_PLL_PRESET, 0);
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   0x7fff, 0);
-
-		/* Setup sel and val */
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   3 << 16, shift_sel << 16);
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   VID_PLL_PRESET, VID_PLL_PRESET);
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   0x7fff, shift_val);
-
-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
-				   VID_PLL_PRESET, 0);
-    ...
-}
-
-Writing val while preset is 0, asserting preset while sel still holds the
-old mode, and updating sel afterwards without clearing prior fields or
-gating VID_PLL_EN off can latch the wrong shift-register pattern or
-glitch the video clock, causing a wrong pixel clock or blank display.
+All existing &label overrides in this board DTS are sorted alphabetically
+(per Documentation/devicetree/bindings/dts-coding-style.rst), and placing
+&mali between &a73_thermal and &gpu_thermal also does not match the SoC
+DTSI order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100421.9077=
-99-1-tanure@linux.com?part=3D11
+99-1-tanure@linux.com?part=3D22
