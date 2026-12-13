@@ -2,79 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22B7606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EC3606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 06:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HP5ECFPd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2qjV+iY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B30710E297;
-	Sun, 13 Dec 2026 06:09:55 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EABA410E297
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:09:48 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-387609bc451so1953903eec.1
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 22:09:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E094110E312;
+	Sun, 13 Dec 2026 06:09:58 +0000 (UTC)
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
+ [74.125.82.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3740110E396
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 06:09:51 +0000 (UTC)
+Received: by mail-dy1-f181.google.com with SMTP id
+ 5a478bee46e88-38692f62b22so3603222eec.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 22:09:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797142188; x=1797746988; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=i0okFtXlJ3uskVq6+Q4nx5FoVhPJMjOo0OASBRPU8VQ=;
- b=HP5ECFPdVBnFJaVTWPRHjkk9XhHF+FQku9SMJwp8IMuS1Ju7jL89PILwOW6p/F04le
- b+8n94KcbHdIwMR4K82ysvzSNyMxY8/AixF1UQ1g58e1iJz4W2IEnD2JwTwmRXrKS8ES
- F8kmmqIBuKCu5+VLmuxqs4OgoI9BhqqXRDCsjDh+mg9J2rzdiJUETOOGdiBS9bNrTGJy
- OLPyeOf9V0TfM0r9Hcr/FtZ0vJxz0UG1/4lwaPGO1wxE/BI1aVIXEaOLBDefPsom2HUT
- SE53TvYlhoSPEI417Ybg/CFzs1l9mrSY7/o/JVHmsENlISv9VEmnmUttMg7tvFzmun1L
- ZzJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797142188; x=1797746988;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797142190; x=1797746990; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=i0okFtXlJ3uskVq6+Q4nx5FoVhPJMjOo0OASBRPU8VQ=;
- b=goyNJKucbCTUkdqymCdaUlmRB9Ztnn6Ggvf86PGrexls66Dm7hTet4p8qjCkwIuZ1g
- K+9bGmeKI/IaLNzs2Ynffg+W+5QDbIP6fuZXOuGtG9e4KmgG2L6swhV9Lm4A+x+r4StS
- BtekcnWu6hmsYxQbm0Ni19q+POdjPui+AmoquuSEyT1GlvHXXEmJd6QlcV912Xk8JZHj
- mmMBHdFyCWOZaPnHhJx5lqg2Qk6/OcEwoAkfk4FMXiJyJ7LaSRwyIc7eq1oLIQ+XRORA
- HYBEJ4FXi6+HUXYD8cGHKk/iHDsE/gMMFcQazmHYguh5DJTaHsL0riHfoxg3qdn1znxd
- 8Ouw==
+ bh=X2K3iVacX9Iu3U/SHv3HcfGCxqZk3W2b/91gQgCNVtM=;
+ b=C2qjV+iYfrVMNl+Ja/aAWsNWsLDO2/A1DjZc0Gfqjc08mrBXxNxqHzvneFeGwe9eWC
+ 2z2dyHkcuYkHlYHgHOz1t7YKnmyddoXlaMvprJaOwOh0LoUVkbtfAQ2lhAt0WCIFVcUh
+ hG7H0NoQaT9b8Fbk6UXH9iGINh9xA0A7wXPB63UvYnHoRghupv4aqjmXWMWyTfgmBd57
+ AQxV0hKDqoktfx4YiQf24bS1nCA96LAGIJdQUEVPSRZ8TZGWE30OQmyJX+UaJy6Z/4Pr
+ IUCgUbK5IMwg1ycsenBqnvDG7868+hMuDNPX4LbF2TcHdOIO5/eP6izFZDIkng1+T67n
+ Q8vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797142190; x=1797746990;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=X2K3iVacX9Iu3U/SHv3HcfGCxqZk3W2b/91gQgCNVtM=;
+ b=EmOFshhnDxjTpBEoPJ/mW/DdN0XwXgGgp+9j17bn7Gp0tfWy1lvl5VsNssVVu/sgOo
+ B70POooFCIIldRzrXbVcZNsQB9IrS0PhivI+k9wRR/0QyaxZZdEhRT64Wq1WcS1ljr6D
+ SYsK5ALq1gkBLxMMV4udSDu6l54Bm/CNJCasJLSjcW8zrUoM26+TklWFUHXoe9Cy9/sI
+ 8rZtaMqQJLmOR/Zl2wTyjlPR1eaWQxAB2Swt382kGygyoTu+r/Z72smWjjvwe3NTxzIw
+ FEmC0MjwTNUsdSylbhJMSS2+jMFGXjOXRUygunRIpM1adDjkFqkG47Jh1f2TAOtyC1Mw
+ 1Sgw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHXiMC7mX7mQTKRKpjbcM8cwfn9toYmK91eWlDbKPFYPb4CiIm5ohdQ9bwGKzoIq6O/mgthCM10GL0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE9eWLrUnyvrNGbsGQbv7S225oXwVgtm6ED44qF40hutiPs1+fR
- drr075MigMjfv5QXykTthQy2Y5EO3/6IYWm522vKVsTf1uWTgYFfq9Mj
-X-Gm-Gg: AZFdTZdzcy/5dKnlF5D/nlh6V9aZpdQP3nZKkeQ+FoiRHill9kawOs1zoAx197N81SN
- 3ZHg0/LEn1f/5uQrqrkrpdOlZ+yfjnH+UjQMlp2OkXm3Zi/A+jDjUgwvNrg1v8wzZTJbWgUN45O
- GnBOpmtaq9pHN78c7aiHvWG4k477dJXMyOc1QNw8Ln51LmotKgD5c9Wt3pFGJ/zs/5BOlfSaTw/
- 7Lxeq5fnF4p+/mpQDftf3Dd7RUPnfnfSt0FcrlJaACjbdFfnongyAv/q/A6Fgv1fFgbl4AGCYYv
- wt7VBblMT+6vMZTvV9WHLZe7NJW17BGJW7I+pNNaBbO1I93EG18nFJbSCLc1am8VABgCm9sAN/2
- VdTFVZR3CcV2NRkse1qDVtfTC7fZ2My1Y985LQO97jXyIAeK3OajhbgCIB0GORJF79t9eeXAXSa
- rXm4qOfb+3mRuAjRxEV+wx08+hXfnXbHEIX19THK73FW6C97syMRapXNC935FWfmAmA+odNLrQd
- y+tU+ig09Epj1hqYflaGaEziEf5ycsHzR/lL9Z2ZyMtrhv7F0v1sl8cP4ZevbvEv67NDULLk5tZ
- wAYJ4AL3JiKWUrdwbKJJVcIfzkTCcPib31qFlfjsYY9Esz0qGyd6XjYdLXl/71xdJdkkYyfhhVJ
- y9i+Z+4eioLyBGLwxXnGpNJRXISHQtdGQca7cDviIKS7Oioqh3y4KizHyslROs7HfnG/GiiXI2T
- SQTcQS9GiVgCJpa1EDZWILbGJMNDOv+HxqQFvrpPEPwZKZ2r1nGJaYLD0N8oU=
-X-Received: by 2002:a05:7300:8182:b0:386:9e9c:867 with SMTP id
- 5a478bee46e88-389f4c73cf8mr5044758eec.10.1797142187997; 
- Sat, 12 Dec 2026 22:09:47 -0800 (PST)
+ AL+hErHDLSE6oRoQIFR7uzlSe44gnniA8/QxxXu1I8pW9b13Oo+Nyt+NnlCpoxnpJyMIRUHlp9WN7jJZF1Q=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHrVceByYTbW+fwHm4kRZeHBNC5kIXgZxJVrYy3k5Db7ND4t9rw
+ abinZWmBSlFL1fHVf4zvZPBdSBZ2n9aXkVcDNNArSU526IiQeqb5jVeG
+X-Gm-Gg: AZFdTZdrYGPklRH9fUtF1viEFnDXhbmayeaaB+b/oFzMuePLB1/QtoAHB0GElCYcirL
+ V7Pma/Uwi7vkTa/ofVFuSySyPiIBPtRDl/TD9qitRAls3OLa+KOize/192qAlU3FFrZzsT3BZ4p
+ adfdkuPbNwgoXTq+79nDPWNeSEGNH7hlQKQWwEb8IN8M/KZr5PSwly02icTRBr+iFYJRq6G71dA
+ DvaH8OmRlLi1U+ocubMC2sKS6EHE6w9R0N3gQ3x7lfyKBlruRAt+AFR6FtNBfbR0R42q8gEYJCo
+ n1VAJDO9nVutxbcUt3vB5IIDvKkmWOs8z3PjhM1PvIGeRAoInlNjd7WLUKbHuuLFilfj2x173TJ
+ +0M6deYq4zMzB+DCy58rpbF4rlM3SQ15muQhwSFVpwywti3yMDzMBxhByHtLg1loFeKWDM40+aA
+ WHRdbxDlN1AxGp4kIadhmqLMkWBZk2H+8OFPY1FROzwUkgzygd/bcIAkNGg8mGPQiLlqr1Qt0ki
+ TsbXJfCcBcgwPX/Ft8FWfuii9LS98ZB+tHlwIQaoYgXc6oFWKcwx+nj5Aoc8R7RZInbyVPJjCgX
+ omba5ey+zs8yDALvXAlEtgwP/GwGvj5FJ+4SdcQg7edBr5pCUcCbj2W2AaF4Ihx5UgHnNOQGKdS
+ mmx+Ors5eikKP1/G9Gv0rV8Q0dgGfIYBuoR7a0dFTcI6jNNrX3tBDwdROncc9AYqfaRx+H35E+v
+ i+uDlEB62xUi1Ky4auh7DI/mgICVLpL+4zPjDoDNVTU8zmc76r+Z2EKZ5XnuM=
+X-Received: by 2002:a05:7300:6d08:b0:386:688:7f25 with SMTP id
+ 5a478bee46e88-389f634421cmr4377784eec.18.1797142190409; 
+ Sat, 12 Dec 2026 22:09:50 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f758f6fesm17088374eec.7.2026.12.12.22.09.46
+ 5a478bee46e88-389f758f6fesm17088374eec.7.2026.12.12.22.09.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 22:09:47 -0800 (PST)
+ Sat, 12 Dec 2026 22:09:49 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Mario Limonciello <mario.limonciello@amd.com>,
  Jiang Liu <gerry@linux.alibaba.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH v3 0/2] drm/amdgpu: fix the S3 suspend abort reset on soc15
- dGPUs
-Date: Sat, 12 Dec 2026 22:09:42 -0800
-Message-ID: <20261213060944.3251741-1-rosenp@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org
+Subject: [PATCH v3 2/2] drm/amdgpu: restore the HD audio function after the S3
+ suspend abort reset
+Date: Sat, 12 Dec 2026 22:09:44 -0800
+Message-ID: <20261213060944.3251741-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213060944.3251741-1-rosenp@gmail.com>
+References: <20261213060944.3251741-1-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -89,86 +92,137 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since the S3 suspend abort reset was enabled for dGPUs, an aborted
-suspend or a pm_test suspend leaves a Radeon VII (Vega 20) with a white
-screen on every output and dead HDMI/DP audio. The reset undoes the
-vbios init, which nothing redoes, and it clears the config space of the
-HD audio function after the PCI core restored it.
+On an aborted S3 suspend, soc15_common_resume() resets the ASIC after
+the PCI core has restored the config space of the GPU's HD audio
+function. The reset clears it again: on a Radeon VII the function comes
+back with its command register and BAR0 at zero, every register read
+returns all ones and HDMI/DP audio stays dead until a reboot:
 
-Tested on a Radeon VII with 7.3.8 and
+  snd_hda_intel 0000:0b:00.1: CORB reset timeout#2, CORBRP = 65535
 
-  echo devices > /sys/power/pm_test; echo mem > /sys/power/state
+Save the live config space of the audio function before a full reset
+and restore it afterwards. The saved state of the PCI core cannot be
+used: when the suspend is aborted before the noirq phase it was never
+saved, and may still be the one from enumeration, before the driver
+enabled the device. The device link from quirk_gpu_hda() makes the
+audio driver resume after ours. Only touch function 1 when it is the
+HD audio function of a display function 0.
 
-Without the series the display is garbage and the audio controller
-reads all ones; with v1 both work and the compositor keeps running.
-v2 and v3 narrow both fixes to full resets and are build-tested
-only, on next-20261208.
+A runtime-suspended audio function may skip its system resume
+(direct-complete), and its runtime PM is enabled again while ours runs.
+Keep runtime PM off it across the reset, so that it cannot be resumed
+under the reset. If it was runtime suspended, the reset left it in D0
+while the PCI core still records D3hot: save its state again after the
+restore and request a runtime resume, as pci_pm_complete() does for a
+suspended device that the firmware reset, so that its driver sets it
+up again and it can suspend for real.
 
-Two problems on this path remain open; I could not find their cause:
+Fixes: 38e8ca3e4b6d ("amdgpu/soc15: enable asic reset for dGPU in case of suspend abort")
+Cc: stable@vger.kernel.org # 6.15+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/soc15.c | 63 ++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
-- After an abort before the noirq phase (pm_test=devices), UVD
-  interrupts no longer reach the IH. Every UVD fence completes only
-  through the fallback timer: the resume takes 4 s longer and VA-API
-  H.264 decode of 30 frames takes 9.8 s instead of 0.13 s, until a
-  reboot. UVD0 shows INT_OVERRUN in UVD_MASTINT_EN, and an amdgpu_iv
-  trace has no entries from client 16. An abort after the noirq
-  phase (pm_test=platform), whose noirq ASIC reset comes first,
-  leaves UVD working. This happens with or without this series.
-
-- After a pm_test=platform cycle, whose resume-time reset fails with
-  "psp is not working correctly before mode1 reset!", the next
-  pm_test=devices abort fails its MODE1 reset with -ETIME and the GPU
-  does not resume.
-
-soc21_common_resume() and soc24_common_resume() also reset the ASIC on
-an aborted suspend without posting the card again, so they may have the
-same problem. I have no hardware to check them.
-
-The analysis, patches and messages were written with Claude Code
-(Claude Opus 5.5); I reproduced and tested the fixes on hardware.
-
-Changes in v3:
-- patch 1: also skip the post on original Raven, whose
-  soc15_asic_reset() skips the reset; the v2 comment said so but the
-  code did not check it (review).
-- patch 2: no longer skip a runtime-suspended audio function. Keep its
-  runtime PM off across the reset, so that it cannot be resumed under
-  the reset after a direct-complete resume, always save and restore
-  its config space, and request a runtime resume afterwards when it
-  was suspended, since the reset left it in D0 while the PCI core
-  still records D3hot (review).
-- Link to v2: https://lore.kernel.org/dri-devel/20261210042709.270006-1-rosenp@gmail.com/
-
-Changes in v2:
-- patch 1: post only after a MODE1, BACO or PCI reset, and never on an
-  SR-IOV VF. A MODE2 reset keeps the post and original Raven skips the
-  reset, so posting there is wrong (review).
-- patch 2: save the live state of the audio function before the reset
-  instead of restoring the PCI core's saved state, which may be the
-  one from enumeration after an abort before the noirq phase. Only
-  touch function 1 when it is the HD audio function of a display
-  function 0, only on a full reset, and skip it when runtime
-  suspended (review).
-- Link to v1: https://lore.kernel.org/dri-devel/20261209040158.12894-1-rosenp@gmail.com/
-
-Rosen Penev (2):
-  drm/amdgpu: post the card after the S3 suspend abort reset on soc15
-  drm/amdgpu: restore the HD audio function after the S3 suspend abort
-    reset
-
- drivers/gpu/drm/amd/amdgpu/amdgpu.h        |   1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   2 +-
- drivers/gpu/drm/amd/amdgpu/soc15.c         | 100 ++++++++++++++++++++-
- 3 files changed, 101 insertions(+), 2 deletions(-)
-
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amdgpu/soc15.c
+index ddd0e9b424f1..d5688121cdc0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc15.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
+@@ -24,6 +24,7 @@
+ #include <linux/slab.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
++#include <linux/pm_runtime.h>
+ 
+ #include <drm/amdgpu_drm.h>
+ 
+@@ -1332,16 +1333,78 @@ static bool soc15_reset_needs_post(struct amdgpu_device *adev)
+ 	}
+ }
+ 
++/*
++ * A full reset also resets the HD audio function of the GPU, after the PCI
++ * core restored its config space for this resume. Save the live state of
++ * the function before the reset, so that it can be put back afterwards.
++ * The device link from quirk_gpu_hda() makes its driver resume after ours,
++ * but a runtime-suspended function may skip its system resume and be
++ * runtime resumed at any time. Keep runtime PM off it across the reset. A
++ * pending resume request is dropped rather than run before the reset, and
++ * soc15_restore_audio_state() requests it again.
++ */
++static struct pci_dev *soc15_save_audio_state(struct amdgpu_device *adev,
++					      bool *suspended)
++{
++	struct pci_dev *pdev = adev->pdev;
++	struct pci_dev *audio;
++
++	if (PCI_FUNC(pdev->devfn) != 0 ||
++	    (pdev->class >> 16) != PCI_BASE_CLASS_DISPLAY)
++		return NULL;
++
++	audio = pci_get_slot(pdev->bus, PCI_DEVFN(PCI_SLOT(pdev->devfn), 1));
++	if (!audio)
++		return NULL;
++
++	if ((audio->class >> 8) != PCI_CLASS_MULTIMEDIA_HD_AUDIO) {
++		pci_dev_put(audio);
++		return NULL;
++	}
++
++	__pm_runtime_disable(&audio->dev, false);
++	*suspended = pm_runtime_status_suspended(&audio->dev);
++	pci_save_state(audio);
++	return audio;
++}
++
++static void soc15_restore_audio_state(struct pci_dev *audio, bool suspended)
++{
++	if (!audio)
++		return;
++
++	pci_restore_state(audio);
++	if (suspended) {
++		/*
++		 * The reset left the function in D0, while the PCI core still
++		 * has the power state it was runtime suspended in. Keep a
++		 * saved state for its runtime resume, and resume it so that
++		 * its driver sets it up again, as pci_pm_complete() does for
++		 * a suspended device that the firmware reset.
++		 */
++		pci_save_state(audio);
++	}
++	pm_runtime_enable(&audio->dev);
++	if (suspended)
++		pm_request_resume(&audio->dev);
++	pci_dev_put(audio);
++}
++
+ static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
+ {
+ 	struct amdgpu_device *adev = ip_block->adev;
++	struct pci_dev *audio = NULL;
++	bool audio_suspended = false;
+ 	bool need_post;
+ 	int r;
+ 
+ 	if (soc15_need_reset_on_resume(adev)) {
+ 		dev_info(adev->dev, "S3 suspend abort case, let's reset ASIC.\n");
+ 		need_post = soc15_reset_needs_post(adev);
++		if (need_post)
++			audio = soc15_save_audio_state(adev, &audio_suspended);
+ 		r = soc15_asic_reset(adev);
++		soc15_restore_audio_state(audio, audio_suspended);
+ 		if (r) {
+ 			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
+ 		} else if (need_post) {
 -- 
 2.56.1
 
