@@ -2,43 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9608606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D94606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:52 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B05A410F8AA;
-	Mon, 14 Dec 2026 17:24:50 +0000 (UTC)
-Received: from r502br.hmservers.net (r502br.hmservers.net [189.113.11.136])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5958310E6B1;
- Mon, 14 Dec 2026 05:18:27 +0000 (UTC)
-Received: from [177.10.225.7] (port=9530 helo=DellNote)
- by r502br.hmservers.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
- (Exim 4.100.3) (envelope-from <gustavo.c.assis@deverity.com.br>)
- id 1xcxwe-00000005mYR-3Fns; Mon, 14 Dec 2026 01:45:54 -0300
-From: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Gustavo Camillo <gustavo.c.assis@deverity.com.br>
-Subject: [RFC PATCH 0/2] drm/nouveau: reclocking a GK107 with a PWM-flagged
- GPIO-VID volt table
-Date: Mon, 14 Dec 2026 01:45:08 -0300
-Message-ID: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 029D910F8AD;
+	Mon, 14 Dec 2026 17:24:51 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 76A2F10E2E6
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:30 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bc39f8eb98so3828475e9.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797156269; x=1797761069;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ld2EVjszuDjAL0CXULv2izihqkE2nbLNmLBM9QPIIgM=;
+ b=Gczeui3wPgJUCNnG8c4cnDys5HG8oF8tq/n9s84/Jhd34LKS1IcDpBUSwwp+KWlRbA
+ 7yjG4NIW3BAVUy0FOqjsl5eJxqrWFW/kGQebKGLnHrW6VyoVbBC+/4YguVh+LYBhWu8d
+ sktzPVaPcXRr4gSDxeYxQaN/7IHHQ7+Bzg3Ez9glznoldJkGqZM/xqjDwCdhm/DgJQb2
+ P7gOQxDP/ZaVkhlOPVPAf9Nx/SL9rBJ7Kho29qh3GypEiiCXhjHJW+2j8R+Of1ir3OjJ
+ 6fHBgrOh9/RjVolqOKQjv50l8ujXpJM0wPRgwyz5E0s57w0x6QjrwYFllOvy8gJ6e7ab
+ MNcw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGqQ/iLGKocH7yzwaqMHg+0XEv5i18Tv0ivN9xCdazCj2JRvEvs5ryq9QFWm8JSRm+GO9Z1vhjFk9Y=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/WXq8UK2EwCNA1zAl1gJDrZ5/fMFdC3luRdBLhQqKnelVw834R
+ RcOHhC2YhbpWM9m9M/CcgpgeUNia5YxO2nIah+Pofo5bIXZdwYQ/bliW
+X-Gm-Gg: AZFdTZePuG0tX02y6qdMIdtMnHuAHlSQeycsCllincxF1BHi0NhDqCzgwBBwkhujPZG
+ pH/QGy3liN6DobUIhJGNxSxu9PrWseiD06WJoooBGtYlZFQTJ+GAeY1YOOynNcfSWFA29gsp2nX
+ oqvfxW8OKWwbf22+L83BVGpefmKXluRydWwBsGI/s2AbU9d7vyhkLszKTN+BfbGnGcEamIWDQAb
+ 4MbE0hUx6HOPSTT2+8HX73Pghgga81wbYAdKhHBrVYhnmnkY5t6huq/Kv2ezCcpIeQVjfiY/rau
+ I+WSr2mrTak2YyUR7GeZetNyr6hTAaWfCKv4MjmYhkj+UtL71H94pUjtt3FxV0TzRuJ8aPS37t2
+ 47bxx6IV1AxbmipQbsKoK0Ou03sZDF0oRScPZzJTBuczKM5MZf04rjYWXCIdxQiROTfdJBxdbcG
+ tmSlGbGalxi2Sp1FEOVCWg52Q49s6nd4k5Tju2288su02wqbojXlQNPQhEtzRenZIUkGra6XCgo
+ wXtzSkMPlPYkFr9ydDUxycDaULELrw/D85WXHofEpoHTnKJJxZUvyAg7fpBAYPTrGw1l+1c9uRh
+ VLTfOAZQfTPCQwZLlEOkZCU9dri222dWO76Yn22SOGciirrEB156uIosLgNqrU4oJyO/Kg7sXxe
+ B0brmVDUNe5WqAO1OHObyqNXq
+X-Received: by 2002:a05:600c:8887:b0:4bc:39e5:cdd1 with SMTP id
+ 5b1f17b1804b1-4bc39e5d217mr28081225e9.5.1797156268790; 
+ Sun, 13 Dec 2026 02:04:28 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 02:04:28 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
+ Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
+ Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+Subject: [RFC PATCH 03/22] dt-bindings: power: amlogic,
+ meson-sec-pwrc: add the T7 power controller phandle
+Date: Sun, 13 Dec 2026 10:04:02 +0000
+Message-ID: <20261213100421.907799-4-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
+References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - r502br.hmservers.net
-X-AntiAbuse: Original Domain - lists.freedesktop.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - deverity.com.br
-X-Get-Message-Sender-Via: r502br.hmservers.net: authenticated_id:
- gustavo.c.assis@deverity.com.br
-X-Authenticated-Sender: r502br.hmservers.net: gustavo.c.assis@deverity.com.br
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -51,90 +90,60 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On the T7, the secure firmware switches the power domains on and off,
+but it does not touch the memory power-down bits of the domains. These
+bits are in the power controller registers. While they stay set, the
+memories of the HDMI transmitter are off, and the transmitter does not
+work even with its power domain on.
 
-On a Dell Precision M4700 with a Quadro K1000M (GK107, 10de:0ffc,
-subsystem 1028:153e, VBIOS 80.07.52.00.19), reclocking does not work.
-Every pstate change fails with:
+Add an optional phandle to the power controller, so that the power
+domain driver can switch these bits. Only the T7 accepts it.
 
-  volt: couldn't set 887500uv
-  clk: failed to raise voltage: -22
-  clk: error setting pstate 1: -22
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ .../bindings/power/amlogic,meson-sec-pwrc.yaml | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-and the core stays at 405 MHz. The cause is that the voltage table
-(v0x50) is flagged as PWM, while the board actually uses three GPIO VID
-pins and has no VID_PWM GPIO. nouveau falls back to GPIO mode with an
-empty VID list (max_uv 312500), so every cstate is rejected. Patch 1
-has the details, the evidence from the VBIOS and BAR0, and an opt-in
-quirk that builds the VID list from the table.
-
-While validating that, I found a second, generic problem: nothing calls
-nvkm_clk_tstate(), so clk->temp stays at 90 C forever. VBIOS voltage
-curves with a temperature term are therefore always evaluated for a hot
-chip. On this GK107 that means 31 mV less than the VBIOS asks for below
-60 C. Patch 2 is a minimal fix.
-
-Both are sent as RFC:
- - Patch 1 depends on a 12.5 mV/unit reading of the voltage table
-   entries that I could only infer. It lines up with the vmap-derived
-   pstate voltages and the hwmon readback, but not with the vpstate
-   base clock: 850 MHz would need about 1.025 V according to the cstep
-   and vmap tables, above the 925 mV table maximum. If anyone knows how
-   this table variant is meant to be read, I'd appreciate a pointer. I
-   can also test a different approach, for example treating the voltage
-   as fixed when vid_nr == 0.
- - Patch 2 does not re-evaluate when the temperature changes later.
-
-Results on this machine (kernel 7.4.0-rc5, Mesa 26.3.1), with both
-patches and nouveau.config=NvVoltGpioQuirk=7:
-
-  07: core 270-405 MHz memory 810 MHz
-  0f: core 270-645 MHz memory 1800 MHz AC DC *
-  AC: core 585 MHz memory 1800 MHz      (chip below 60 C)
-
-  - hwmon in0: 837 mV at 07, 925 mV at 0f
-  - offscreen FP32 ALU throughput: 07 -> 0f ratio 1.445 (core clock
-    ratio 1.444); fill rate 3.85 px/clk at both pstates
-  - 90 s combined GL + Vulkan load: peak 56 C, no errors
-
-Relevant VBIOS bytes, so the tables can be checked without the dump:
-
-  BIT 'P' -> voltage table @ 0x8656 (v0x50, hdr 0x1d, 8 x 4 bytes):
-    50 1d 04 08 01 03 07 10 00 01 34 df 0a 00 30 8c
-    11 00 4a ac 04 01 6a 18 00 00 00 c0 00
-    00 43 00 80  01 44 80 80  02 45 00 81  03 46 80 81
-    04 47 00 82  05 48 80 82  06 49 00 83  07 4a 80 83
-
-  GPIO table @ 0x5b53 (v0x41), the VID entries; there is no 0x81:
-    0b 04 00 00 4f   line 11, func 0x04 (VID0)
-    05 05 00 00 4f   line 5,  func 0x05 (VID1)
-    06 06 00 00 4f   line 6,  func 0x06 (VID2)
-
-I can send the full VBIOS dump off-list (93696 bytes, sha256
-a609e37f8eda4b5fc4e74c7de1a7dd87fce7431426cbd2422d2818a0ca796df0),
-my decoder scripts or an mmiotrace, and I'm happy to test patches.
-
-Disclosure: I used an AI coding assistant (Claude Opus 5.5 by
-Anthropic) for this work. It decoded the VBIOS tables, found both
-problems, and wrote the patches and drafts of these messages. I
-reviewed everything and ran all of the tests on my hardware.
-
-Gustavo Camillo (2):
-  drm/nouveau/volt/gk104: add opt-in GPIO VID quirk for PWM-flagged
-    tables
-  drm/nouveau/clk: use the current temperature when programming a cstate
-
- .../gpu/drm/nouveau/nvkm/subdev/clk/base.c    | 17 +++++
- .../gpu/drm/nouveau/nvkm/subdev/volt/gk104.c  | 76 ++++++++++++++++++-
- 2 files changed, 90 insertions(+), 3 deletions(-)
-
+diff --git a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+index e608a0c75961..a28455910532 100644
+--- a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
++++ b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+@@ -32,10 +32,28 @@ properties:
+   "#power-domain-cells":
+     const: 1
+ 
++  amlogic,pwrctrl:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Power controller registers that hold the memory power-down bits of
++      the domains. The secure firmware switches the domains, but leaves
++      these bits to the kernel.
++
+ required:
+   - compatible
+   - "#power-domain-cells"
+ 
++allOf:
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              const: amlogic,t7-pwrc
++    then:
++      properties:
++        amlogic,pwrctrl: false
++
+ additionalProperties: false
+ 
+ examples:
 -- 
 2.56.1
 
