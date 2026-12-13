@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2934C606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 12:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486E5606A31D
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 12:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl8PDInT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GoxilaDY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 72C7710E1C0;
-	Sun, 13 Dec 2026 12:46:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F5D210E5F4;
+	Sun, 13 Dec 2026 12:46:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10C3010E1C0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 12:46:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E1F8510E5F4
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 12:46:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BB8E941B61;
- Sun, 13 Dec 2026 12:46:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D4A1F00936;
- Sun, 13 Dec 2026 12:46:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CAF4544F79;
+ Sun, 13 Dec 2026 12:46:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D74B1F00936;
+ Sun, 13 Dec 2026 12:46:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797165964;
- bh=uWfMgeH+TrDYkVzLhtNGw/Fzn1V4KaF/Vve9zmX04eQ=;
+ s=k20260515; t=1797165978;
+ bh=ZOJlnBidWjEMcfuDKdSxgxkSDgb7IV6JsGDwiT50ebs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gl8PDInTN0vFdlijy6HPoahmlvmSmSvnEzHj3XODY5R9C36DBzU8e2/I8d9vPickB
- o/fadhxUKMKuTQaY3MywG8YnE4XF8V0TMt9kKvkaOKlEPuaaOHJ4nkqWILgP0BgQWj
- tvri+nGFj5wHU4b76343oFXOKm2agJN3GQ7ykyjCP8wxYE6QcaE37kvPt0vRRsmljy
- 2GSURxcb5pusRMftM6m0b/dY9WpZfzcdYicOvTxhKnAaKxaNHN9T9MsRGcFkYnRliW
- V7781AWOPObZ8usnV1WYGI4BNFuPy+1TYnJu0SkBvVXzqpFeGMeufPms4t+rkVKXZ9
- sLj8XXDZ0Qbvg==
-Message-ID: <sashiko-outbox-266781@kernel.org>
+ b=GoxilaDYQ+5oZvmLxoBtETRD2IhAmsJhjHFdQYcI+ZRaVLKnqbk01UcQ8hM7BQoTp
+ kW/gaRRkNIol5D5XtcOjfqUemCyQvz4mEkTxRnqjdYjGpNMFawBHdz6RslMiVLrGhk
+ giK+rOBLBUpyn6eCO/9/p+dUkPV0Y4+2vH5EB2hy4Yi+ClJc4GI5SsibPVpju+iGNR
+ vHQojBIQV8112Qfe60WkGq8IPLLyCkgPXUomfdOGoMpYhQ0yGLwxmbRQNvTen5nZmz
+ Zh+Ou+Gw5eeuNJ1PRK2OjODOsMQ0SIy75cAO1xpJCtzDed1ChRuqEUBwO/+En8FEtR
+ A4lZ5KELeKM6Q==
+Message-ID: <sashiko-outbox-266783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 4/7] drm/msm: Create the VM_BIND fence fd after
- pushing the job
+Subject: Re: [PATCH v9 5/7] drm/msm: Keep the objects of queued VM_BIND
+ unmaps pinned
 To: "Jiwoo Kim" <arpe1618@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261213123131.1149-5-arpe1618@gmail.com>
+In-Reply-To: <20261213123131.1149-6-arpe1618@gmail.com>
 References: <20261213123131.1149-1-arpe1618@gmail.com>
- <20261213123131.1149-5-arpe1618@gmail.com>
+ <20261213123131.1149-6-arpe1618@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 12:46:04 +0000
+Date: Sun, 13 Dec 2026 12:46:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,63 +60,117 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm: sync_file_create() failure in msm_ioctl_vm_bind()
-  leaves VM usable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/msm: double dev->gem_lru_mutex lock in msm_ioctl_vm_bind()
+- [Low] drm/msm: per-op dev->gem_lru_mutex lock bounce in
+  msm_vma_job_free()
 --
 
-commit 19c44ef3f20eff1b2f4f4b2652a623b774530231
+commit 6f5e02dac706d28655a606b4ac2f90b26972dbdd
 Author: Jiwoo Kim <arpe1618@gmail.com>
 
-drm/msm: Create the VM_BIND fence fd after pushing the job
+drm/msm: Keep the objects of queued VM_BIND unmaps pinned
 
-This patch moves sync_file_create() in msm_ioctl_vm_bind() after
-drm_sched_entity_push_job() and skips unpinning or freeing the job on
-error once it has been pushed.
+This commit pins GEM objects referenced by queued VM_BIND unmap operations
+after vm_bind_job_prepare() and unpins them once the unmaps are applied in
+msm_vma_job_run() or msm_vma_job_free().
 
 > diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_=
 gem_vma.c
-> index c1f8a112d4790..fbf35a30313a0 100644
+> index fbf35a30313a0..1538aae3bf78b 100644
 > --- a/drivers/gpu/drm/msm/msm_gem_vma.c
 > +++ b/drivers/gpu/drm/msm/msm_gem_vma.c
 
 [ ... ]
 
-> @@ -1725,10 +1718,21 @@ msm_ioctl_vm_bind(struct drm_device *dev, void *d=
-ata, struct drm_file *file)
->  		to_msm_vm(vm)->last_fence =3D last_fence;
->  	}
-> =20
-> +	/*
-> +	 * Only once the job is pushed, as an armed job must be pushed, and
-> +	 * vm_bind_job_prepare() has changed the VM already.  So if this fails,
-> +	 * the job runs nevertheless.
-> +	 */
-> +	if (args->flags & MSM_VM_BIND_FENCE_FD_OUT) {
-> +		sync_file =3D sync_file_create(fence);
-> +		if (!sync_file)
-> +			ret =3D -ENOMEM;
+> @@ -880,17 +915,31 @@ msm_vma_job_free(struct drm_sched_job *_job)
+
+[ ... ]
+
+> -	if (!list_empty(&job->vm_ops))
+> -		vm_bind_job_apply_ops(job, -ECANCELED);
+> +	if (!list_empty(&job->vm_ops)) {
+> +		struct msm_vm_op *op;
+> +		LIST_HEAD(unmapped);
+> +
+> +		vm_bind_job_apply_ops(job, -ECANCELED, &unmapped);
+> +
+> +		/* As for the BOs in vm_bind_job_free(): */
+> +		list_for_each_entry(op, &unmapped, node) {
+> +			msm_gem_lock(op->obj);
+> +			msm_gem_unpin_locked(op->obj);
+> +			msm_gem_unlock(op->obj);
+> +		}
+> +
+> +		vm_bind_ops_free(&unmapped);
 > +	}
 
-[Severity: Medium]
-Should a sync_file_create() failure here mark the VM unusable with
-msm_gem_vm_unusable(vm)?
+[Severity: Low]
+Can this loop bounce the device-global dev->gem_lru_mutex once per unmapped
+VMA when a killed job is freed?
 
-If sync_file_create() fails at the system file limit, msm_ioctl_vm_bind()
-returns -ENOMEM without setting args->fence_fd, even though
-vm_bind_job_prepare() has already modified the VMAs and the job has been
-pushed.
+Each msm_gem_unpin_locked() call takes dev->gem_lru_mutex and relinks the
+object on the LRU.  Because one range unmap can unmap thousands of sparse
+drm_gpuva entries backed by the same BO, freeing a killed job can contend on
+dev->gem_lru_mutex with concurrent submissions in other processes.
 
-Leaving the VM usable lets userspace continue with a diverged view of its
-address space and without the requested out-fence fd, unlike
-vm_bind_job_prepare(), which calls msm_gem_vm_unusable() when failing
-after modifying it.
+Batching the object locks with drm_exec (or coalescing repeated op->obj
+unpins) under one dev->gem_lru_mutex acquisition would avoid the per-op lock
+bounces.
 
-Calling msm_gem_vm_unusable(vm) here, or allocating the sync_file before
-vm_bind_job_prepare(), would avoid leaving the VM in a desynchronized
-state.
+[ ... ]
+
+> @@ -1444,6 +1493,32 @@ vm_bind_job_pin_objects(struct msm_vm_bind_job *jo=
+b)
+>  	return 0;
+>  }
+> =20
+> +static void
+> +vm_bind_job_pin_unmapped(struct msm_vm_bind_job *job)
+> +{
+> +	struct drm_device *dev =3D job->vm->drm;
+> +	struct msm_vm_op *op;
+> +
+> +	if (!job->has_obj_unmaps)
+> +		return;
+> +
+> +	mutex_lock(&dev->gem_lru_mutex);
+> +	list_for_each_entry(op, &job->vm_ops, node) {
+> +		if (op->op =3D=3D MSM_VM_OP_UNMAP && op->obj)
+> +			msm_gem_pin_obj_locked(op->obj);
+> +	}
+> +	mutex_unlock(&dev->gem_lru_mutex);
+> +}
+
+[ ... ]
+
+> @@ -1686,6 +1761,10 @@ msm_ioctl_vm_bind(struct drm_device *dev, void *da=
+ta, struct drm_file *file)
+>  		goto out;
+> =20
+>  	ret =3D vm_bind_job_prepare(job);
+> +
+> +	/* Also on error, as some unmaps may have been queued already: */
+> +	vm_bind_job_pin_unmapped(job);
+> +
+>  	if (ret)
+>  		goto out;
+
+[Severity: Low]
+Does msm_ioctl_vm_bind() now acquire dev->gem_lru_mutex twice on every ioctl
+that unmaps or overwrites a mapped object?
+
+vm_bind_job_pin_objects() takes dev->gem_lru_mutex unconditionally before
+vm_bind_job_prepare() (even on pure unmap ioctls), and
+vm_bind_job_pin_unmapped() takes it again while walking all MAP and UNMAP
+entries in job->vm_ops, adding contention on this device-global mutex.
+
+Since vm_bind_job_prepare() does not inspect pin_count or obj->lru and
+drm_exec keeps all object locks held until drm_exec_fini(), pinning both
+bound and unmapped objects in one dev->gem_lru_mutex section after
+vm_bind_job_prepare() would avoid the extra lock round-trip.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213123131.1149=
--1-arpe1618@gmail.com?part=3D4
+-1-arpe1618@gmail.com?part=3D5
