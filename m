@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A703F606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16B8606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:55 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B038410F8B4;
-	Mon, 14 Dec 2026 17:24:51 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90ED110E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:49 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4a1fbd52ab6so18237015e9.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:49 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 750B410F8C2;
+	Mon, 14 Dec 2026 17:24:53 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9BF710E2E6
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:33 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bc287e4799so23792615e9.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156288; x=1797761088;
+ d=1e100.net; s=20260707; t=1797156272; x=1797761072;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=beXxR+TeVVpqhj0mFjzs1hzEovZ+wbnD4xpD7KIAeoE=;
- b=TbFH5v4IcmpJIcqb7e5c36xf23BPWaef5m+FnIzG6CcWLYmb4bBIPoZ6U6+9+jD0mO
- VmJh8C+YG8OVJGJ5Y9pPt9InBcUqr3s7YFBFSTjWOv1w4ZPHfgcJaxkD0RVm/cIGMx1X
- OvMYcXsVo1FJesxH7JNZtNiQlaiPXMYItjuXnagtlQj8C601JBrd1Qqu+djYRIXvIdEC
- nZMFU2PuxMYECbhdwN0rlab/NrEpjTseKWvzIHaSb5scsgyKVjV7Zu+KSvpMdjJ1t5QB
- gwC91Isb9JbH6eFizANQmqJO7rW2OZVjOfOmX1LY2yMj1APOQ/uTEmbCln/Pzdhucnqr
- OSDQ==
+ bh=ySr+XkMUw9Rc4RC1DrO+6nXQAtEXJ3HjeUgD0tsjOfE=;
+ b=Lil1IsiTCOLSk0TsmOi6885pxT7VOoTs1Y8LEpiUO80nybwWl5MSpq5r5airHgiHXM
+ aiLIDFK5syzgc239nJh6E+EbolAzccUpGPQpkdfKUnMQeS01LWVrMwpVmSWW87L0J8nJ
+ tfksBzIkyUdhaVHcU+NgPG9Czjoy3lC+kT42dlJlj2Ye3yPc3Du20ZAkejw+CcCDqdYz
+ ItmgDgghn9okNEgv0kfmbfAhCSwz115Eqc4l4xpy9s54fEqTjUjN8csgBeq1FDQdfjld
+ orZZYhfrS/5ompVbD2ZnNyrDREpy6mzZ66Zi/dCo7a/Tg9gg4joY1W+7o+psE55zxsjF
+ 6MdQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFcIsDeMl21/lNR5t6C0D/l754JS6OJ/26MpBtlcr3pgGQKZPWKbQsBc+GiGqvlIemDy4+FYK9qfis=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9oyg3z0Bdflz/MdsCR2Nn2WtYSE9C5HlI8zdmAkb7eXKbGIhGC
- AbDuWXo1JSBUsltzFI7bcOM075bQakbxTtEe0dFwKoLqPlmHqCx3gp1K
-X-Gm-Gg: AZFdTZeI/ueX6hKMlzT0u5IAd4pCWTRZnj2/QdXJsdVLlscK2dDXjZRqyRi/8tver+M
- hhHRTPMEWY75Nz8WBjpPQ4993DuD4gD8QDShtz9vB3DfklktHP/L/UmWfxdjB0C3W/V8qAAbETv
- aLJZzwcA1LqjeVoGcIrhUCG+FJMHW0s62sx8aUOCS5r1bsPliBZjTxyGcYRZcHSz1CQaDEKvcgU
- 7QX9p+9KEh1TILMeMKjJ+BKZ6gn04m85t/n2GT5rpJKmnyJ0A4xNFkAG5/W9BB8Ql06GOQ0PslS
- M4k3rjEv/AJUZFI3WWmM5C9oqfBSO/1BuO6+vrHRN1yzTCEFemB1tF7SCKjJ9QOiEiJBd0Y1U6q
- QKogal81TVhXNIGeP+9CAwpIRbyGYSLCpy7DP2G62dKzqp0O8JqBxixe2rKjIkevZZH0W7Oyqz4
- udHgzyvcq7z7m85KPm0LwRz9vMmMQWxMfsGySlcpPTRl88rsqR6o1LhoAls3Xw+SH7hosjd0+4b
- ZbJvVpvqZz14eUsNIPYRAV5+uC2Kp1/E3SfaqSR8UIKJAvZ5CHwu+NK3JMbzfX1e3hxgnB/bhOL
- psWxgYqC+A++9pNi7+45dTbrQdSXezdhc13yxJCIxsTae3LDwVBilNzjv2nWjFB1H8Lop8TSkHU
- ejJFPHDkh2Ycwrh5QF/JOGvukFtELnqNX0SwZQgal8k5euw==
-X-Received: by 2002:a05:600c:a07:b0:4b6:267a:dd6e with SMTP id
- 5b1f17b1804b1-4bc368bb958mr58561895e9.28.1797156287958; 
- Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+ AL+hErENtmkMYFQt6pksJvld5ZfbnikClZYivddbjPyAeLMKgB2sh4dj+izAA4WtSmTa1p6RP8yyxNoIOI8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8YqUerQtSAKMhN8Uge4CqNo5EJyxv4/6tAFH1WMkJNqajH0icc
+ fEZfLi2XGvr6ijeAYKLeUt2vQWGpb3mN8tQZ37zW1e5c0ws5ECTz2usy
+X-Gm-Gg: AZFdTZcla7kotY4SzbnhnKrog4Dwo2vRJlqdlbbu2wxluOub6U5gVWGJfCn0aw0wMaW
+ r37AtLCegoQnBzSKKqR4MxIGwiAtnyqKK7WYaZQCM/M9GbzTo+RSHM0xeJMsO8uUvMEyVbMfhG9
+ 20neOypaEuJE4AaKPZrRPch6sylYQDV662OWiFQDwxyRd/854ixdfUTvH4DDf40SACyEUZdUmKS
+ cQCfBenmViMStGo2U8Vz6u/FREpIcf813EFfRrrPDF0yssp+K0YYkIk8ZLBqoTIv9XEuyPQXWZA
+ 2Tmo7gbDFncUbQE4MzLryDIorSdUOd6zamSYXFkExruCmbYYu9bf9sG1Vwj/6iPvtm0YUWoDxdB
+ ozRHkzwrUdWRBHHl+Xs3mzrmg1vph0Rz7Ee/0Nelpu4i/pfWbT8NWLhAol31H28bKnYiWIrMnAR
+ LxL0/pMUy530QXckTOSVnNQ6xWYFlDCQUxr3gefAcQHC/qNxLaER2MpOxaN41gRPZrjdnQz0yNd
+ mg8OUDOEeUxkIrE7Qt2Isnz9kQAH1tum/nGP/8+AdPCf6btWQCCYnF3geMaiqaAr+ohxX/XTzON
+ oxDb1eBkYwok3vGwz/n/6s3rhVMey1jhh2fFtW53AbhOXitLASRUCeWpYE1kR28YyS8+w8sfn8b
+ gtgvuMhyE21DMy7hUeQ16bhZmfq/WXGk21HPpZd40BuwmHw==
+X-Received: by 2002:a05:600c:1f8c:b0:4bc:155d:bf55 with SMTP id
+ 5b1f17b1804b1-4bc368b7d77mr58768865e9.26.1797156271821; 
+ Sun, 13 Dec 2026 02:04:31 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.47
+ 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+ Sun, 13 Dec 2026 02:04:31 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
  dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 21/22] arm64: dts: amlogic: t7: add the Mali GPU
-Date: Sun, 13 Dec 2026 10:04:20 +0000
-Message-ID: <20261213100421.907799-22-tanure@linux.com>
+Subject: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+Date: Sun, 13 Dec 2026 10:04:05 +0000
+Message-ID: <20261213100421.907799-7-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -96,109 +96,196 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Mali-G52 GPU, its OPP table and a GPU cooling map.
+The T7 HDMI transmitter needs its PHY switched on before it sends TMDS
+data, and there is no driver for it. The PHY registers sit in the
+analog control block, next to the HDMI PLL registers.
 
-As on the G12B, the GPU is cache coherent. Without dma-coherent, it
-reads stale data and its jobs fault.
-
-All OPPs keep the 860 mV set by the bootloader, as the vendor kernel
-never changes this supply. 285 MHz is left out, because switching to
-its fclk_div7 parent caused an SError.
+Add a PHY driver that switches the transmitter on and off. The register
+values are the ones the Amlogic vendor U-Boot uses for TMDS output up
+to 165 MHz.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 64 +++++++++++++++++++++
- 1 file changed, 64 insertions(+)
+ drivers/phy/amlogic/Kconfig                |  14 +++
+ drivers/phy/amlogic/Makefile               |   1 +
+ drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c | 132 +++++++++++++++++++++
+ 3 files changed, 147 insertions(+)
+ create mode 100644 drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index 43c4a2f5ab94..89561a07616f 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -242,6 +242,35 @@ scmi_clk: protocol@14 {
- 		};
- 	};
+diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
+index ce7ba3eb2a8e..a5bb4485d69c 100644
+--- a/drivers/phy/amlogic/Kconfig
++++ b/drivers/phy/amlogic/Kconfig
+@@ -12,6 +12,20 @@ config PHY_MESON8_HDMI_TX
+ 	  Meson8b and Meson8m2 SoCs.
+ 	  If unsure, say N.
  
-+	gpu_opp_table: opp-table-gpu {
-+		compatible = "operating-points-v2";
++config PHY_MESON_T7_HDMI_TX
++	tristate "Amlogic T7 HDMI TX PHY driver"
++	depends on ARCH_MESON || COMPILE_TEST
++	depends on OF
++	select GENERIC_PHY
++	select REGMAP_MMIO
++	help
++	  Enable this to support the HDMI TX PHY found in the Amlogic T7
++	  SoC. The PHY drives the TMDS lines of the HDMI output, and the
++	  T7 display driver needs it to send a picture.
++	  To compile this driver as a module, choose M here: the module
++	  will be called phy-meson-t7-hdmi-tx.
++	  If unsure, say N.
 +
-+		opp-249999996 {
-+			opp-hz = /bits/ 64 <249999996>;
-+			opp-microvolt = <860000>;
-+		};
+ config PHY_MESON8B_USB2
+ 	tristate "Meson8, Meson8b, Meson8m2 and GXBB USB2 PHY driver"
+ 	default ARCH_MESON
+diff --git a/drivers/phy/amlogic/Makefile b/drivers/phy/amlogic/Makefile
+index 91e3b9790c03..cade5cb44005 100644
+--- a/drivers/phy/amlogic/Makefile
++++ b/drivers/phy/amlogic/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_PHY_MESON8_HDMI_TX)		+= phy-meson8-hdmi-tx.o
++obj-$(CONFIG_PHY_MESON_T7_HDMI_TX)		+= phy-meson-t7-hdmi-tx.o
+ obj-$(CONFIG_PHY_MESON8B_USB2)			+= phy-meson8b-usb2.o
+ obj-$(CONFIG_PHY_MESON_GXL_USB2)		+= phy-meson-gxl-usb2.o
+ obj-$(CONFIG_PHY_MESON_G12A_USB2)		+= phy-meson-g12a-usb2.o
+diff --git a/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+new file mode 100644
+index 000000000000..687823adb97e
+--- /dev/null
++++ b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
 +
-+		opp-399999994 {
-+			opp-hz = /bits/ 64 <399999994>;
-+			opp-microvolt = <860000>;
-+		};
++#include <linux/bits.h>
++#include <linux/delay.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
 +
-+		opp-499999992 {
-+			opp-hz = /bits/ 64 <499999992>;
-+			opp-microvolt = <860000>;
-+		};
++#define T7_HDMI_PHY_CTRL0		0x00
++#define T7_HDMI_PHY_CTRL0_ON		0x33eb4252
 +
-+		opp-666666656 {
-+			opp-hz = /bits/ 64 <666666656>;
-+			opp-microvolt = <860000>;
-+		};
++#define T7_HDMI_PHY_CTRL1		0x04
++#define T7_HDMI_PHY_CTRL1_CFG		GENMASK(31, 16)
++#define T7_HDMI_PHY_CTRL1_CFG_ON	(0x0390 << 16)
++#define T7_HDMI_PHY_CTRL1_ENABLE	GENMASK(3, 1)
++#define T7_HDMI_PHY_CTRL1_SOFT_RESET	BIT(0)
 +
-+		opp-799999987 {
-+			opp-hz = /bits/ 64 <799999987>;
-+			opp-microvolt = <860000>;
-+		};
-+	};
++#define T7_HDMI_PHY_CTRL3		0x0c
++#define T7_HDMI_PHY_CTRL3_ON		0x2ab0ff3b
 +
- 	soc {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
-@@ -921,6 +950,33 @@ hevc_tsensor: temperature-sensor@9a000 {
- 				#thermal-sensor-cells = <0>;
- 				amlogic,secure-monitor = <&sm 5>;
- 			};
++#define T7_HDMI_PHY_CTRL5		0x14
++#define T7_HDMI_PHY_CTRL5_ON		0x3
 +
-+			mali: gpu@400000 {
-+				compatible = "amlogic,t7-mali",
-+					     "amlogic,meson-g12a-mali",
-+					     "arm,mali-bifrost";
-+				reg = <0x0 0x400000 0x0 0x40000>;
-+				interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH>;
-+				interrupt-names = "job", "mmu", "gpu";
-+				clocks = <&clkc_periphs CLKID_MALI>,
-+					 <&clkc_periphs CLKID_SYS_MALI>;
-+				clock-names = "gpu", "bus";
-+				assigned-clocks = <&clkc_periphs CLKID_MALI_0_SEL>,
-+						  <&clkc_periphs CLKID_MALI_0>,
-+						  <&clkc_periphs CLKID_MALI>;
-+				assigned-clock-parents = <&scmi_clk CLKID_FCLK_DIV2P5>,
-+							 <0>,
-+							 <&clkc_periphs CLKID_MALI_0>;
-+				assigned-clock-rates = <0>, <800000000>, <0>;
-+				resets = <&reset RESET_MALI_CAPB3>, <&reset RESET_MALI>;
-+				power-domains = <&pwrc PWRC_T7_MALI_TOP_ID>;
-+				operating-points-v2 = <&gpu_opp_table>;
-+				#cooling-cells = <2>;
-+				dma-coherent;
-+				status = "disabled";
-+			};
- 		};
- 
- 		vpu_hdmi: display@ff000000 {
-@@ -1135,6 +1191,14 @@ gpu_critical: gpu-critical {
- 					type = "critical";
- 				};
- 			};
++#define T7_HDMI_PHY_RESET_CYCLES	2
 +
-+			cooling-maps {
-+				map-gpu {
-+					trip = <&gpu_passive>;
-+					cooling-device =
-+						<&mali THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
- 		};
- 
- 		hevc_thermal: hevc-thermal {
++struct phy_meson_t7_hdmi_tx {
++	struct regmap *regmap;
++};
++
++static int phy_meson_t7_hdmi_tx_power_on(struct phy *phy)
++{
++	struct phy_meson_t7_hdmi_tx *priv = phy_get_drvdata(phy);
++	unsigned int i;
++
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1, T7_HDMI_PHY_CTRL1_CFG_ON);
++
++	for (i = 0; i < T7_HDMI_PHY_RESET_CYCLES; i++) {
++		regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1,
++			     T7_HDMI_PHY_CTRL1_CFG_ON |
++			     T7_HDMI_PHY_CTRL1_ENABLE |
++			     T7_HDMI_PHY_CTRL1_SOFT_RESET);
++		usleep_range(2000, 2500);
++		regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1,
++			     T7_HDMI_PHY_CTRL1_CFG_ON |
++			     T7_HDMI_PHY_CTRL1_ENABLE);
++		usleep_range(2000, 2500);
++	}
++
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL5, T7_HDMI_PHY_CTRL5_ON);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, T7_HDMI_PHY_CTRL0_ON);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL3, T7_HDMI_PHY_CTRL3_ON);
++
++	return 0;
++}
++
++static int phy_meson_t7_hdmi_tx_power_off(struct phy *phy)
++{
++	struct phy_meson_t7_hdmi_tx *priv = phy_get_drvdata(phy);
++
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL3, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL5, 0);
++
++	return 0;
++}
++
++static const struct phy_ops phy_meson_t7_hdmi_tx_ops = {
++	.power_on	= phy_meson_t7_hdmi_tx_power_on,
++	.power_off	= phy_meson_t7_hdmi_tx_power_off,
++	.owner		= THIS_MODULE,
++};
++
++static const struct regmap_config phy_meson_t7_hdmi_tx_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = T7_HDMI_PHY_CTRL5,
++};
++
++static int phy_meson_t7_hdmi_tx_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct phy_meson_t7_hdmi_tx *priv;
++	struct phy_provider *provider;
++	void __iomem *base;
++	struct phy *phy;
++
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	priv->regmap = devm_regmap_init_mmio(dev, base,
++					     &phy_meson_t7_hdmi_tx_regmap_config);
++	if (IS_ERR(priv->regmap))
++		return PTR_ERR(priv->regmap);
++
++	phy = devm_phy_create(dev, dev->of_node, &phy_meson_t7_hdmi_tx_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "failed to create PHY\n");
++
++	phy_set_drvdata(phy, priv);
++
++	provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++
++	return PTR_ERR_OR_ZERO(provider);
++}
++
++static const struct of_device_id phy_meson_t7_hdmi_tx_of_match[] = {
++	{ .compatible = "amlogic,t7-hdmi-tx-phy" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, phy_meson_t7_hdmi_tx_of_match);
++
++static struct platform_driver phy_meson_t7_hdmi_tx_driver = {
++	.probe	= phy_meson_t7_hdmi_tx_probe,
++	.driver	= {
++		.name		= "phy-meson-t7-hdmi-tx",
++		.of_match_table	= phy_meson_t7_hdmi_tx_of_match,
++	},
++};
++module_platform_driver(phy_meson_t7_hdmi_tx_driver);
++
++MODULE_AUTHOR("Lucas Tanure <tanure@linux.com>");
++MODULE_DESCRIPTION("Amlogic T7 HDMI TX PHY driver");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
