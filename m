@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCBB606A31D
-	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 09:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9706606A327
+	for <dri-devel@archiver.kernel.org>; Sun, 13 Dec 2026 10:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7nFR0bV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTdgEA24
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E90010E1A1;
-	Sun, 13 Dec 2026 09:42:25 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 60BE910E103
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 09:42:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4570C10E0FE;
+	Sun, 13 Dec 2026 10:01:11 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 12FF610E0FE
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:01:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4A33E6018A;
- Sun, 13 Dec 2026 09:42:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF42A1F00936;
- Sun, 13 Dec 2026 09:42:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C498C43670;
+ Sun, 13 Dec 2026 10:01:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5759A1F00936;
+ Sun, 13 Dec 2026 10:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797154938;
- bh=upAuOi1ThHtZN7EzToMHRlp09ODBFGUdWaOJweSiiak=;
+ s=k20260515; t=1797156064;
+ bh=9JMUGq1LedHuS3/jmiUIGXv6P9H9VZ/ujS2ZFOnL9Io=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=N7nFR0bVhuzTgcC9TBQOEHYawj73uSW4gFyK/CHCWt143bS80z5XCFbk0jJBQQNK2
- XE0Mzzrc5vjqHUQSOCxN8S51Whc+7mq3G3ZQG0OYC8wqMRhf9ad7VfyLaSdhF8Udhd
- a6KyQDpbsyy1NuRUilbqIF2yRRw2NK9W1kLpn1JUdmMxkHgADmIi/2PYeo8XiQJhm9
- z7g8FOh53pOQGUjlH1plHodCLy2Qjj0Y7iDpK/asS2AWgmAEaVU82NJ9+Z7/H2pVJh
- eTv0BsCBUwqAGeEL7YcNHM+d8mimdTfRgsjFgUEOVT7oDqZ6W3ermSAdOefJ6vQ/yD
- opM3DrL+JWEIA==
-Message-ID: <sashiko-outbox-266579@kernel.org>
+ b=QTdgEA24qq7RDO6vYc4D76OKxjyu7YgIrOkpeja4dq01mgnn5d0FTOZxPxjYvN4T5
+ TG6NeH3uNk4gE2kA4ZcrOlIzDJ4JJJA2UzV8we+bbzWuWmZusReTeESXCpyDL1hc8Z
+ GaW+N8EVHFb5jqn9ZryRWUi7zDbe1TpgyqtbaN83gJnx8IwRFGr0GSbRy8frlfnstV
+ xhrLLMCbyph5NshzT+OPeMUdlvV3plPvgbKmhQJYNmeiXOwUzyvoEZ1LoD89HqsjzJ
+ uigEPDpl7hKFVhMwf7JjEDSZ8GLAORWS4hZtYSVrrGC07sGNWARSCGuiyd/WAt5f9K
+ VRUOmc6wIPrfw==
+Message-ID: <sashiko-outbox-266598@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/7] soc: mediatek: Add the MT6983 VCP driver
+Subject: Re: [PATCH 6/7] media: mediatek: Add the MT6983 VCP video decoder
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-v1-6-29d691be3039@yahoo.com>
 References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
+ <20261213-aries-vcp-v1-6-29d691be3039@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:42:17 +0000
+Date: Sun, 13 Dec 2026 10:01:03 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,676 +60,668 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 24 potential
+Thank you for your contribution! Sashiko AI review found 18 potential
 issues to consider:
-- [High] soc: mediatek: mtk-vcp: missing VENC engine device links causes
-  unbind UAF
-- [High] soc: mediatek: mtk-vcp: VDEC engine IRQ permanently disabled
-  after first interrupt
-- [High] soc: mediatek: mtk-vcp: stack UAF passing local mailbox
-  messages to mbox_send_message()
-- [High] soc: mediatek: mtk-vcp: missing mailbox IRQ sync causes UAF and
-  NULL deref on close
-- [Medium] soc: mediatek: mtk-vcp: Kconfig gating leaves core_larb
-  unlinked
-- [Medium] soc: mediatek: mtk-vcp: mtk_vcp_venc_open() requires two
-  encoder engines
-- [Medium] soc: mediatek: mtk-vcp: stale engine->done completion in
-  VCP_VENC_WAIT_IRQ
-- [Medium] soc: mediatek: mtk-vcp: mtk_vcp_venc_receive() checks command
-  instead of header.command
-- [Medium] soc: mediatek: mtk_vcp_venc_close() overwrites single
-  quarantined_venc pointer
-- [Medium] soc: mediatek: mtk_vcp_vdec_pin_buffer() leaks stale pins on
-  buffer reuse
-- [Medium] soc: mediatek: lockless TOCTOU race between
-  mtk_vcp_ready_rx() and boot/reset
-- [Medium] soc: mediatek: 256 KiB devm_kmalloc() in mtk_vcp_start()
-  rounds up to 512 KiB
-- [Medium] soc: mediatek: mtk_vcp_unmap_boot_memory() unmaps IOVAs when
-  dma_unsafe
-- [Medium] soc: mediatek: raw iommu_map() on default domain in
-  mtk_vcp_map_boot_memory()
-- [Medium] soc: mediatek: VENC ACKs PUT_BUFFER before reading vsi->free
-  ring
-- [Medium] soc: mediatek: engines and LARB powered off after failed VCP
-  halt/reset
-- [Medium] soc: mediatek: mtk_vcp_vdec_engine_on() enables IRQ without
-  clearing latch
-- [Medium] soc: mediatek: mtk_vcp_vdec_close() frees DMA buffers after
-  failed reset
-- [Low] soc: mediatek: mtk-vcp: undocumented DT fallbacks in
-  mtk_vcp_map_boot_memory()
-- [Low] soc: mediatek: mtk-vcp: missing dma_set_max_seg_size() in VDEC
-  engine probe
-- [Low] soc: mediatek: double-fetch TOCTOU on shared VSI in
-  mtk_vcp_vdec_picture()
-- [Low] soc: mediatek: unverified engine phandle drvdata and clocks[0]
-  dereference
-- [Low] soc: mediatek: 4-byte alignment check for 8-byte aligned VENC
-  VSI
-- [Low] soc: mediatek: undocumented put_device() ownership on VCP device
-  getters
+- [High] media: mediatek: last_buffer_dequeued not cleared in
+  mtk_vcp_video_stop()
+- [High] media: mediatek: UAF of ctx and m2m structs via unsynced decode
+  work
+- [High] media: mediatek: TOCTOU unbounded OOB read in
+  mtk_vcp_h264_bits()
+- [High] media: mediatek: TOCTOU 1-byte OOB read in
+  mtk_vcp_video_keyframe()
+- [High] soc: mediatek: VDEC engine IRQ never re-enabled after first
+  interrupt
+- [Medium] media: mediatek: CROP can exceed CROP_BOUNDS in
+  mtk_vcp_video_selection()
+- [Medium] media: mediatek: spurious drain on V4L2_DEC_CMD_STOP while
+  OUTPUT stopped
+- [Medium] media: mediatek: unclamped ctx->available can exceed
+  ctx->offered
+- [Medium] media: mediatek: stale firmware_eos/draining across
+  resolution change
+- [Medium] media: mediatek: H.264 EOS NAL mishandled in
+  mtk_vcp_video_parse()
+- [Medium] media: mediatek: stale OUTPUT dma_buf pins after
+  REQBUFS(count > 0)
+- [Medium] media: mediatek: unlocked vb2_dc_get_dmabuf() races with
+  VIDIOC_EXPBUF
+- [Medium] media: mediatek: data race on ctx state fields in
+  mtk_vcp_video_job_ready()
+- [Medium] media: mediatek: full-buffer uncached H.264 scan in
+  mtk_vcp_video_header()
+- [Medium] media: mediatek: ctx->lock held across firmware IPC stalls
+  QBUF and DQBUF
+- [Medium] media: mediatek: suspend during OUTPUT-stopped seek wedges
+  decoder context
+- [Medium] media: mediatek: vb2_queue_error() on idle CAPTURE queue
+  causes QBUF -EIO
+- [Low] media: mediatek: unlocked CAPTURE queue reads race with
+  CREATE_BUFS
 --
 
-commit 938ce00ee598287be2df9ee239fb03c2af82f5f3
+commit 3de312e36a08bba840d4a6d73e9e7fcf34300e3f
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-soc: mediatek: Add the MT6983 VCP driver
+media: mediatek: Add the MT6983 VCP video decoder
 
-This commit adds the MediaTek MT6983 Video Companion Processor driver,
-exposing video decoder and encoder IPI services over the VCP mailboxes and
-shared memory along with engine power and interrupt handling.
+Add a stateful V4L2 memory-to-memory H.264 and VP9 video decoder driver
+for the MediaTek MT6983 on top of the VCP firmware interface, outputting
+V4L2_PIX_FMT_MT21S frames.
 
-> diff --git a/drivers/soc/mediatek/mtk-vcp.c b/drivers/soc/mediatek/mtk-vc=
-p.c
+> diff --git a/drivers/media/platform/mediatek/mtk-vcp-vdec-h264.h b/driver=
+s/media/platform/mediatek/mtk-vcp-vdec-h264.h
 > new file mode 100644
-> index 0000000000000..ab5a50e573a90
+> index 0000000000000..329e40c01b5c9
 > --- /dev/null
-> +++ b/drivers/soc/mediatek/mtk-vcp.c
+> +++ b/drivers/media/platform/mediatek/mtk-vcp-vdec-h264.h
 
 [ ... ]
 
-> +	ret =3D dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-Should mtk_vcp_vdec_engine_probe() also call dma_set_max_seg_size(dev,
-UINT_MAX) like mtk_vcp_venc_engine_probe() does?
-
-Without it, max_seg_size stays at the 64 KiB default.  When userspace
-requests non-coherent VDEC capture buffers via dma_alloc_noncontiguous()
-with CONFIG_DMA_API_DEBUG enabled, segments larger than 64 KiB trigger
-check_sg_segment() DMA-API error messages.
-
-[ ... ]
-
-> +	reinit_completion(&engine->finished);
-> +	WRITE_ONCE(engine->irq_status, 0);
-> +	atomic_set(&engine->irq_armed, 1);
-> +	enable_irq(engine->irq);
-
-[Severity: Medium]
-Should mtk_vcp_vdec_engine_on() call mtk_vcp_vdec_clear_irq(engine) before
-enabling the interrupt?
-
-mtk_vcp_vdec_irq() leaves the level-triggered VCP_VDEC_IRQ_SUCCESS bit
-latched until VCP_VDEC_WAIT_IRQ clears it.  If a previous session aborted
-before clearing the latch and register state survived across off/on,
-enable_irq() will immediately fire a stale interrupt and complete
-engine->finished before any new decode job runs, causing the first
-VCP_VDEC_WAIT_IRQ to succeed prematurely.
-
-[ ... ]
-
-> +	if (!platform_get_drvdata(pdev)) {
-> +		platform_device_put(pdev);
-> +		return ERR_PTR(-EPROBE_DEFER);
-> +	}
-> +	return pdev;
-> +}
-
-[ ... ]
-
-> +	/* The first job starts with an empty latency-to-core queue. */
-> +	for (i =3D 0; i < VCP_VDEC_RACING_WORDS; i++)
-> +		writel(0, lat->racing + VCP_VDEC_RACING_INFO + i * sizeof(u32));
-> +
-> +	dev_dbg(vcp->dev, "VDEC core and latency engine share a DMA domain, clo=
-cks %lu/%lu Hz\n",
-> +		clk_get_rate(core->clocks[0].clk), clk_get_rate(lat->clocks[0].clk));
-
-[Severity: Low]
-Can a misconfigured Devicetree cause a NULL pointer dereference or drvdata
-type confusion here?
-
-mtk_vcp_vdec_find_engine() accepts any bound platform device with non-NULL
-drvdata without checking pdev->dev.driver or verifying that index 0 is
-vdec-core and index 1 is vdec-lat.  If the phandles are swapped, lat->racing
-is NULL and the writel() dereferences a NULL MMIO base; referencing another
-platform device causes drvdata type confusion here and in
-mtk_vcp_venc_engine_dev().
-
-In addition, mtk_vcp_vdec_engine_probe() allows devm_clk_bulk_get_all() to
-return 0 (leaving engine->clocks NULL), which would dereference NULL at
-clocks[0].clk when debug logging is enabled.
-
-[ ... ]
-
-> +static int mtk_vcp_vdec_send(struct mtk_vcp_vdec_session *probe, u32 cha=
-nnel,
-> +			     const void *data, size_t length)
+> +static u32 mtk_vcp_h264_bits(struct mtk_vcp_h264_rbsp *rbsp, unsigned in=
+t count)
 > +{
-> +	struct mtk_vcp_vdec_packet packet =3D { .channel =3D channel, .length =
-=3D length };
-> +	struct mtk_ipi_info info =3D {
-> +		.msg =3D &packet,
-> +		.len =3D DIV_ROUND_UP(offsetof(struct mtk_vcp_vdec_packet, payload) +
-> +				   length, sizeof(u32)),
-> +	};
-> +	int ret;
+> +	u32 value =3D 0;
 > +
-> +	if (length > sizeof(packet.payload))
-> +		return -EMSGSIZE;
-> +
-> +	memcpy(packet.payload, data, length);
-> +	ret =3D mbox_send_message(probe->channel, &info);
-> +	return min(ret, 0);
-> +}
+> +	while (count-- && !rbsp->invalid) {
+> +		if (!rbsp->remaining) {
+> +			if (rbsp->next !=3D rbsp->end && rbsp->zeros =3D=3D 2 && *rbsp->next =
+=3D=3D 3) {
+> +				rbsp->next++;
+> +				rbsp->zeros =3D 0;
+> +			}
+> +			if (rbsp->next =3D=3D rbsp->end) {
+> +				rbsp->invalid =3D true;
+> +				break;
+> +			}
+> +			rbsp->byte =3D *rbsp->next++;
 
 [Severity: High]
-Can passing stack-local info and packet to mbox_send_message() cause a
-kernel stack use-after-free?
+Can mtk_vcp_h264_bits() read unboundedly past the end of an output buffer
+if rbsp->next starts past rbsp->end?
 
-When mtk_vcp_mbox_send_data() returns -EBUSY (for example after an earlier
-timeout left the doorbell bit set), msg_submit() leaves &info queued in
-chan->msg_data[].  After the 300 ms tx_tout expires, mbox_send_message()
-calls tx_tick(chan, -ETIME) -> msg_submit() right before returning and
-unwinding the stack frame, leaving chan->active_req (or chan->msg_data[])
-pointing at freed stack memory when txdone_hrtimer() calls
-mtk_vcp_mbox_last_tx_done() or on the next send.
+In mtk_vcp_video_header(), matching a start code sets nal =3D data + i + pr=
+efix
+and executes i +=3D prefix - 1, so the next loop iteration inspects data + =
+i =3D=3D
+nal rather than nal + 1.  Because output buffers are VB2_MMAP and remain
+writable by userspace while parsed, a concurrent userspace write can turn
+data[nal..nal+2] into a new start code:
 
-Even without -EBUSY, txdone_hrtimer() invokes mtk_vcp_mbox_last_tx_done()
-without chan->lock and can read ipi_info->index while the timeout path
-returns and unwinds the stack on another CPU.  mtk_vcp_venc_send() has the
-same problem; storing the transmit info and packet in the session struct
-would keep them valid across timeouts.
+kworker                           userspace
+mtk_vcp_video_header()
+  matches {0, 0, 1} at i
+  nal =3D slice =3D data + i + 3
+  reads *nal (slice NAL type 1)
+                                  writes {0, 0, 1} at nal
+  i +=3D 2; loop increments i
+  matches {0, 0, 1} at i =3D=3D nal
+  mtk_vcp_h264_slice_sps(
+      h264, slice + 1, data + i)
+    rbsp->next =3D slice + 1
+    rbsp->end  =3D slice
+    mtk_vcp_h264_bits()
+      rbsp->next =3D=3D rbsp->end is false
+      *rbsp->next++               <-- unbounded out-of-bounds read
+
+Because the end-of-buffer checks use !=3D and =3D=3D instead of < and >=3D,=
+ the loop
+walks past the end of the DMA allocation into adjacent memory or an unmapped
+guard page.  Advancing i past the NAL header byte in mtk_vcp_video_header()
+and checking rbsp->next >=3D rbsp->end here would prevent this.
+
+> diff --git a/drivers/media/platform/mediatek/mtk-vcp-vdec.c b/drivers/med=
+ia/platform/mediatek/mtk-vcp-vdec.c
+> new file mode 100644
+> index 0000000000000..5bd5b33cac9da
+> --- /dev/null
+> +++ b/drivers/media/platform/mediatek/mtk-vcp-vdec.c
 
 [ ... ]
 
-> +static int mtk_vcp_vdec_pin_buffer(struct mtk_vcp_vdec_session *session,=
- bool capture, u32 index)
+> +static void mtk_vcp_video_fail(struct mtk_vcp_video_ctx *ctx, int ret)
 > +{
-> +	struct dma_buf **buffers =3D capture ? session->frames : session->strea=
-ms;
-> +	struct dma_buf *buffer;
-> +
-> +	if (index >=3D MTK_VCP_VDEC_MAX_BUFFERS)
-> +		return -EINVAL;
-> +	if (buffers[index])
-> +		return 0;
-> +
-> +	buffer =3D session->ops->pin_buffer(session->ops_data, capture, index);
+> +	if (ctx->failed)
+> +		return;
+> +	ctx->failed =3D true;
+> +	dev_err(ctx->dev->vcp, "VDEC stream failed: %d\n", ret);
+> +	vb2_queue_error(v4l2_m2m_get_src_vq(ctx->m2m));
+> +	vb2_queue_error(v4l2_m2m_get_dst_vq(ctx->m2m));
+> +}
 
 [Severity: Medium]
-Can mtk_vcp_vdec_pin_buffer() leak a stale dma_buf pin and fail to pin a
-replacement buffer when OUTPUT buffers are reallocated?
+Does calling vb2_queue_error() unconditionally on the capture queue break
+recovery when a failure happens before capture buffers are allocated?
 
-buffers[index] is only unpinned on a non-drain mtk_vcp_vdec_flush() or on
-session close.  If userspace stops OUTPUT streaming before capture is
-configured, reallocates OUTPUT buffers with VIDIOC_REQBUFS(count > 0), and
-queues index 0 again, buffers[0] still holds the old dma_buf, so this early
-return keeps the old buffer pinned and skips pinning the new one.
-
-[ ... ]
-
-> +	case VCP_VDEC_WAIT_IRQ:
-> +		engine =3D (unsigned int)ack.status < VCP_VDEC_HW_COUNT ?
-> +			 probe->engines[ack.status] : NULL;
-> +		ack.command +=3D 0x1000;
-> +		ack.status =3D -1;
-> +		if (engine && wait_for_completion_timeout(&engine->finished,
-> +							  msecs_to_jiffies(500)) &&
-> +		    (READ_ONCE(engine->irq_status) & VCP_VDEC_IRQ_SUCCESS)) {
-> +			mtk_vcp_vdec_clear_irq(engine);
-> +			ack.status =3D 0;
-> +		}
-
-[Severity: High]
-Does the VDEC engine interrupt stay permanently disabled after the first
-interrupt of a session?
-
-mtk_vcp_vdec_engine_on() arms engine->irq_armed and calls enable_irq() only
-once when the session opens.  On the first interrupt, mtk_vcp_vdec_irq()
-clears irq_armed and calls disable_irq_nosync(irq), and VCP_VDEC_WAIT_IRQ
-clears the hardware latch without re-arming irq_armed or calling
-enable_irq(), so every subsequent VCP_VDEC_WAIT_IRQ times out after 500 ms.
+If mtk_vcp_video_parse() fails (for example on an unsupported VP9 profile),
+the capture queue still has zero buffers and VB2_MEMORY_UNKNOWN.  When
+userspace recovers by restarting output and then calling
+VIDIOC_REQBUFS(CAPTURE, count > 0), vb2_core_reqbufs() skips
+__vb2_queue_cancel() because no buffers were allocated yet, leaving
+dst_vq->error set so every subsequent VIDIOC_QBUF(CAPTURE) fails with -EIO.
 
 [ ... ]
 
-> +	case VCP_VENC_WAIT_IRQ:
-> +		if (engine->powered) {
-> +			/* VCP owns the IRQ unless it asks Linux to wait for it. */
-> +			enable_irq(engine->irq);
-> +			wait_for_completion_timeout(&engine->done, msecs_to_jiffies(500));
-> +			disable_irq(engine->irq);
-> +		}
-> +		packet->payload[4] =3D atomic_xchg(&engine->status, 0);
-> +		packet->payload[5] =3D !packet->payload[4];
+> +static struct dma_buf *mtk_vcp_video_pin_buffer(void *data, bool capture=
+, u32 index)
+> +{
+> +	struct mtk_vcp_video_ctx *ctx =3D data;
+> +	struct vb2_queue *queue =3D capture ? v4l2_m2m_get_dst_vq(ctx->m2m) :
+> +					    v4l2_m2m_get_src_vq(ctx->m2m);
+> +	struct vb2_buffer *buf =3D vb2_get_buffer(queue, index);
+> +
+> +	if (!buf)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	return queue->mem_ops->get_dmabuf(buf, buf->planes[0].mem_priv, O_RDWR);
+> +}
 
 [Severity: Medium]
-Can a stale completion count in engine->done cause the next
-VCP_VENC_WAIT_IRQ to return a false timeout?
+Can this call to vb2_dc_get_dmabuf() race with VIDIOC_EXPBUF and leak a
+struct sg_table?
 
-mtk_vcp_venc_irq() calls complete(&engine->done) on every interrupt without
-masking the line, and reinit_completion(&engine->done) is only called in
-mtk_vcp_venc_engine_on().  If a second or late interrupt arrives before
-disable_irq() finishes, engine->done remains non-zero while engine->status
-is cleared to 0, so the next VCP_VENC_WAIT_IRQ returns immediately with
-status 0 and aborts the encode session.
+The driver exposes .vidioc_expbuf =3D v4l2_m2m_ioctl_expbuf, which runs und=
+er
+dev->lock while streaming, whereas mtk_vcp_video_decode() invokes
+mtk_vcp_video_pin_buffer() holding only ctx->lock:
+
+CPU0 (VIDIOC_EXPBUF)              CPU1 (mtk_vcp_video_decode)
+mutex_lock(&dev->lock)            mutex_lock(&ctx->lock)
+vb2_dc_get_dmabuf()               mtk_vcp_video_pin_buffer()
+  if (!buf->sgt_base)               vb2_dc_get_dmabuf()
+    sgt1 =3D vb2_dc_get_base_sgt()      if (!buf->sgt_base)
+    buf->sgt_base =3D sgt1                sgt2 =3D vb2_dc_get_base_sgt()
+                                        buf->sgt_base =3D sgt2  <-- leaks s=
+gt1
+
+vb2_dc_get_dmabuf() relies on q->lock to serialize lazy initialization of
+buf->sgt_base, so concurrent calls overwrite and permanently leak the first
+sg_table allocation.
 
 [ ... ]
 
-> +		if (header.context =3D=3D 1 && (header.command =3D=3D VCP_VENC_POWER_O=
-N ||
-> +					    header.command =3D=3D VCP_VENC_POWER_OFF ||
-> +					    header.command =3D=3D VCP_VENC_WAIT_IRQ ||
-> +					    header.command =3D=3D VCP_VENC_PUT_BUFFER)) {
-> +			ret =3D mtk_vcp_venc_hw_reply(probe, packet);
-> +			if (ret)
-> +				return ret;
-> +			if (command =3D=3D VCP_VENC_PUT_BUFFER && probe->vsi &&
-> +			    READ_ONCE(probe->vsi->free.count))
-> +				return 0;
+> +static size_t mtk_vcp_video_header(struct mtk_vcp_h264 *h264, const u8 *=
+data,
+> +				   size_t size, u32 *flags, const struct mtk_vcp_h264_sps **sps)
+> +{
+> +	const u8 *nal =3D NULL, *slice =3D NULL;
+> +	size_t header =3D size;
+> +	size_t i;
+> +
+> +	/* Give the firmware the Annex B headers without submitting a slice. */
+> +	*flags =3D 0;
+> +	*sps =3D NULL;
+> +	for (i =3D 0; i + 3 < size; i++) {
+> +		unsigned int prefix, type;
+> +
+> +		if (data[i] || data[i + 1])
 > +			continue;
-> +		}
 
 [Severity: Medium]
-Should the return check test header.command =3D=3D VCP_VENC_PUT_BUFFER inst=
-ead
-of the expected parameter command?
+Is scanning the entire output buffer byte-by-byte in mtk_vcp_video_header()
+avoidable on the H.264 hot path?
 
-In asynchronous mode, if firmware updates vsi->free.count before sending
-VCP_VENC_POWER_OFF or VCP_VENC_WAIT_IRQ ahead of VCP_VENC_PUT_BUFFER, this
-returns 0 on the earlier message and leaves VCP_VENC_PUT_BUFFER
-unacknowledged.
+mtk_vcp_video_queue_init() does not set out->allow_cache_hints, so on ARM64
+with a non-coherent IOMMU VCP device, output buffers are mapped non-cacheab=
+le.
+Every H.264 frame (up to 4 MiB) is scanned to the end through uncached memo=
+ry
+while holding ctx->lock even after finding the first slice header, and
+packets are re-scanned on parse-to-submit handoff and on ctx->retry.
 
 [ ... ]
 
-> +static void *mtk_vcp_venc_map(struct mtk_vcp *vcp, u32 address, size_t s=
-ize)
+> +static bool mtk_vcp_video_keyframe(u32 fourcc, const u8 *data)
 > +{
-> +	u32 base =3D (vcp->dma + VCP_VENC_SHM_OFFSET) & GENMASK(27, 0);
-> +	u32 offset =3D (address & GENMASK(27, 0)) - base;
+> +	if (fourcc =3D=3D V4L2_PIX_FMT_VP9)
+> +		return !(data[0] & (VP9_SHOW_EXISTING | VP9_INTER_FRAME));
 > +
-> +	if (!IS_ALIGNED(offset, sizeof(u32)) || size > VCP_VENC_SHM_SIZE ||
-> +	    offset > VCP_VENC_SHM_SIZE - size)
-> +		return NULL;
-
-[Severity: Low]
-Should mtk_vcp_venc_map() validate 8-byte alignment
-(__alignof__(struct mtk_vcp_venc_vsi)) like mtk_vcp_vdec_map_shared() does?
-
-struct mtk_vcp_venc_vsi contains u64 fields accessed with 64-bit READ_ONCE(=
-),
-so a 4-byte-aligned firmware offset would produce a misaligned pointer and
-lose single-copy atomicity on arm64.
-
-[ ... ]
-
-> +	count =3D READ_ONCE(ring->count);
-> +	read =3D READ_ONCE(ring->read);
-> +	dev_dbg(vcp->dev, "VENC result %u bytes, ring %u/%u (%u), sync %u\n",
-> +		reply.payload[6], read, READ_ONCE(ring->write), count,
-> +		READ_ONCE(vsi->sync_mode));
-> +	if (count) {
-> +		if (count > VCP_VENC_RING_ENTRIES || read >=3D VCP_VENC_RING_ENTRIES ||
-> +		    READ_ONCE(ring->bitstream[read]) !=3D 2 ||
-> +		    READ_ONCE(ring->frame[read]) !=3D (planes ? 3 : 0))
-> +			return -EPROTO;
-> +		*bytes =3D READ_ONCE(ring->size[read]);
-> +		*keyframe =3D READ_ONCE(ring->keyframe[read]);
-> +		WRITE_ONCE(ring->read, (read + 1) % VCP_VENC_RING_ENTRIES);
-> +		WRITE_ONCE(ring->count, count - 1);
-
-[Severity: Medium]
-Can sending VCP_VENC_PUT_BUFFER_ACK before consuming vsi->free race with
-firmware reusing the completion ring?
-
-mtk_vcp_venc_receive() acknowledges VCP_VENC_PUT_BUFFER immediately via
-mtk_vcp_venc_hw_reply() before returning here, whereas VDEC drains its rings
-before replying.  In addition, there is no dma_rmb() between loading
-ring->count and reading the ring entry arrays, and no dma_wmb() after
-updating ring->read and ring->count, which can lead to reordered reads or
-corrupted frame metadata on arm64.
-
-[ ... ]
-
-> +	for (i =3D 0; i < ARRAY_SIZE(session->engines); i++) {
-> +		struct device *engine_dev =3D mtk_vcp_venc_engine_dev(dev, i);
-> +
-> +		if (IS_ERR(engine_dev)) {
-> +			ret =3D PTR_ERR(engine_dev);
-> +			goto err_close;
-> +		}
-> +		session->engines[i] =3D dev_get_drvdata(engine_dev);
-> +	}
-> +	session->hw_dev =3D session->engines[0]->dev;
-> +	if (iommu_get_domain_for_dev(session->hw_dev) !=3D
-> +	    iommu_get_domain_for_dev(session->engines[1]->dev)) {
-
-[Severity: Medium]
-Does mtk_vcp_venc_open() fail unconditionally on a Devicetree that provides
-only one mediatek,venc-hw engine?
-
-The binding allows minItems: 1 for mediatek,venc-hw and
-mtk_vcp_register_venc() registers the child device when only index 0 is
-available, yet this loop requires both engines and dereferences
-session->engines[1]->dev, causing every open to fail with -ENODEV.
-
-[ ... ]
-
-> +	if (session->larb_powered && vcp->dma_unsafe)
-> +		ret =3D mtk_vcp_halt_and_reset(vcp);
-> +	if (session->channel)
-> +		mbox_free_channel(session->channel);
-> +	for (i =3D 0; i < ARRAY_SIZE(session->engines); i++)
-> +		mtk_vcp_venc_engine_off(session->engines[i]);
-> +	if (session->larb_powered)
-> +		mtk_vcp_larb_put(vcp);
-> +	if (ret)
-> +		vcp->quarantined_venc =3D session;
-> +	else
-> +		mtk_vcp_venc_free_session(session);
-> +	atomic_set_release(&vcp->codec_active, 0);
-
-[Severity: Medium]
-Can mtk_vcp_venc_close() leak a previously quarantined session by
-overwriting vcp->quarantined_venc?
-
-If a prior close failed mtk_vcp_halt_and_reset() and stored session1 in
-vcp->quarantined_venc, a subsequent mtk_vcp_venc_open() sets
-session2->larb_powered =3D true before failing in mtk_vcp_restart().  The
-err_close path then calls mtk_vcp_venc_close(session2), fails
-mtk_vcp_halt_and_reset() again, and overwrites vcp->quarantined_venc with
-session2, permanently leaking session1, its DMA buffers, and its engine
-device references.  Keeping quarantined sessions on a list (and not
-quarantining sessions that never initialized firmware) would avoid this.
-
-[ ... ]
-
-> +	ret =3D mtk_vcp_venc_run(vcp, session, input, sizes, planes, output, ca=
-pacity,
-> +			       bytes, keyframe);
-> +	if (!ret)
-> +		return 0;
-> +
-> +	mtk_vcp_halt_and_reset(vcp);
-> +	for (i =3D 0; i < ARRAY_SIZE(session->engines); i++)
-> +		mtk_vcp_venc_engine_off(session->engines[i]);
-
-[Severity: Medium]
-Should engine power-off be skipped when mtk_vcp_halt_and_reset() fails?
-
-Here, and in mtk_vcp_venc_close() and mtk_vcp_vdec_close(), the codec
-engines (and core_larb on close) are powered off even if VCP reset fails and
-vcp->dma_unsafe remains true, which gates clocks and SMI routes out from
-under an unhalted VCP master and risks bus hangs.  In addition,
-mtk_vcp_venc_submit() resets VCP on early host-side validation errors
-(-EINVAL/-ERANGE) from mtk_vcp_venc_run() before hardware is touched.
-
-[ ... ]
-
-> +	if (session->instance_active && session->address &&
-> +	    !mtk_vcp_vdec_exchange(vcp, session, session->dma, VCP_VDEC_CHANNEL,
-> +				   &deinit, sizeof(deinit), VCP_VDEC_DEINIT_ACK, &ack)) {
-> +		session->instance_active =3D false;
-> +		dev_dbg(vcp->dev, "VDEC closed firmware context %llu\n", session->cont=
-ext_token);
-> +	}
-> +	/* The core SMI route must stay powered from firmware boot to halt. */
-> +	if (session->instance_active || (session->larb_powered && vcp->dma_unsa=
-fe)) {
-> +		if (!mtk_vcp_halt_and_reset(vcp))
-> +			session->instance_active =3D false;
-> +		else
-> +			dev_err(vcp->dev, "VDEC DMA buffers retained after VCP reset failed\n=
-");
-> +	}
-> +	mbox_free_channel(session->channel);
+> +	return (data[data[2] =3D=3D 1 ? 3 : 4] & 0x1f) =3D=3D 5;
+> +}
 
 [Severity: High]
-Can mbox_free_channel() race with mtk_vcp_mbox_irq_thread() and cause a
-use-after-free or NULL pointer dereference?
+Can mtk_vcp_video_keyframe() read 1 byte past the end of the output buffer
+on H.264 streams?
 
-mtk_vcp_mbox_chan_ops defines neither .startup nor .shutdown, so
-mbox_free_channel() clears chan->cl =3D NULL without disabling or
-synchronizing the mailbox threaded IRQ, and mbox_chan_received_data()
-dereferences chan->cl->rx_callback without locking or a NULL check:
-
-CPU0                              CPU1
-mtk_vcp_vdec_close()
-  mbox_free_channel(chan)
-    chan->cl =3D NULL
-                                  mtk_vcp_mbox_irq_thread()
-                                    mbox_chan_received_data()
-                                      chan->cl->rx_callback(...)  <-- NULL =
-deref
-  mtk_vcp_vdec_free_session()
-    kfree(session)
-
-If CPU1 reads chan->cl just before CPU0 clears it, mtk_vcp_vdec_rx() runs
-concurrently with kfree(session) (heap use-after-free) and can invoke
-session->ops->wake() on freed ops_data.  mtk_vcp_venc_close() and
-mtk_vcp_release_ready() have the same race.
-
-> +	mtk_vcp_vdec_engines_off(session);
-> +	if (session->instance_active) {
-> +		/* Failed reset leaves the addresses owned by firmware. */
-> +		session->ops =3D NULL;
-> +		session->ops_data =3D NULL;
-> +		vcp->quarantined =3D session;
-> +	} else {
-> +		mtk_vcp_vdec_free_session(session);
-> +	}
-
-[Severity: Medium]
-Does mtk_vcp_vdec_close() free DMA buffers despite a failed VCP reset when
-VCP_VDEC_DEINIT succeeded?
-
-When VCP_VDEC_DEINIT succeeds, session->instance_active is cleared to false
-before mtk_vcp_halt_and_reset(vcp) runs.  If that reset fails, the driver
-logs that VDEC DMA buffers were retained, but if (session->instance_active)
-is already false so it calls mtk_vcp_vdec_free_session() and frees work
-buffers and unpins dma_bufs while vcp->dma_unsafe is still true.
+When ctx->wait_keyframe is set after an output seek, mtk_vcp_video_submit()
+calls this with data + header where only 4 bytes may remain (a 3-byte start
+code {0, 0, 1} plus the NAL byte at the end of a page-aligned buffer).  If a
+concurrent userspace thread overwrites data[2] from 1 to 0 in the mmap'd
+buffer between mtk_vcp_video_header() and mtk_vcp_video_keyframe(), the
+ternary indexes data[4] past the end of the DMA allocation and can fault on
+an unmapped guard page.
 
 [ ... ]
 
-> +	if (!vsi->pic.width || !vsi->pic.height)
-> +		return -EAGAIN;
-> +	if (vsi->input_driven !=3D VCP_VDEC_INPUT_PUT_FRAME ||
-> +	    vsi->pic.fourcc !=3D V4L2_PIX_FMT_MT21S || vsi->pic.bitdepth !=3D 8=
- ||
-> +	    !vsi->pic.plane_size[0] || vsi->pic.plane_size[1]) {
-> +		dev_err(session->vcp->dev, "unsupported VDEC capture format %p4cc, dep=
-th %u, input mode %u, planes %#x/%#x\n",
-> +			&vsi->pic.fourcc, vsi->pic.bitdepth, vsi->input_driven,
-> +			vsi->pic.plane_size[0], vsi->pic.plane_size[1]);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	*picture =3D (struct mtk_vcp_vdec_picture) {
-> +		.width =3D vsi->pic.width,
-> +		.height =3D vsi->pic.height,
-> +		.stride =3D vsi->pic.stride,
-> +		.buffer_height =3D vsi->pic.buffer_height,
-> +		.size =3D vsi->pic.plane_size[0],
-> +		.min_buffers =3D vsi->dec.dpb_size,
-> +		.crop =3D vsi->crop,
-> +	};
-
-[Severity: Low]
-Should mtk_vcp_vdec_picture() snapshot the DMA-coherent vsi->pic fields into
-locals with READ_ONCE() before validating them?
-
-Currently the fields are tested via plain loads and then re-fetched into
-*picture (and &vsi->pic.fourcc is passed directly to dev_err()), allowing a
-concurrent firmware write to bypass the !width || !height check.
-
-[ ... ]
-
-> +static void mtk_vcp_ready_rx(struct mbox_client *client, void *msg)
+> +static bool mtk_vcp_video_capture_fits(struct mtk_vcp_video_ctx *ctx,
+> +				       const struct mtk_vcp_vdec_picture *picture)
 > +{
-> +	struct mtk_vcp *vcp =3D container_of(client, struct mtk_vcp, ready_clie=
-nt);
-> +	const struct mtk_ipi_info *info =3D msg;
-> +
-> +	if ((info->irq_status & VCP_READY_BIT) && READ_ONCE(vcp->awaiting_ready=
-)) {
-> +		WRITE_ONCE(vcp->tcm_size, get_unaligned_le32(info->msg + VCP_READY_OFF=
-SET));
-> +		complete(&vcp->ready);
-> +	}
-> +}
-
-[Severity: Medium]
-Can a late READY interrupt race with a boot timeout and corrupt vcp->tcm_si=
-ze
-while VCP is held in reset?
-
-mtk_vcp_ready_rx() runs in a preemptible threaded IRQ with no lock
-synchronizing it against mtk_vcp_boot() and mtk_vcp_halt_and_reset():
-
-CPU0                              CPU1
-mtk_vcp_ready_rx()
-  READ_ONCE(vcp->awaiting_ready)
-  /* preempted */
-                                  mtk_vcp_restart()
-                                    mtk_vcp_boot()
-                                      wait_for_completion_timeout() -> 0
-                                      WRITE_ONCE(vcp->awaiting_ready, false)
-                                    mtk_vcp_halt_and_reset()
-                                      /* asserts VCP reset */
-                                      WRITE_ONCE(vcp->tcm_size, 0)
-  WRITE_ONCE(vcp->tcm_size, SZ_256K)  <-- stale READY overwrites reset state
-  complete(&vcp->ready)
-
-After this, the next mtk_vcp_vdec_open() or mtk_vcp_venc_open() sees
-vcp->tcm_size =3D=3D SZ_256K and skips mtk_vcp_restart(), sending IPIs to a
-halted VCP.
-
-[ ... ]
-
-> +static void mtk_vcp_unmap_boot_memory(void *data)
-> +{
-> +	struct mtk_vcp *vcp =3D data;
-> +
-> +	iommu_unmap(vcp->boot_domain, vcp->boot_iova, vcp->boot_size);
-> +}
-
-[Severity: Medium]
-Should mtk_vcp_unmap_boot_memory() guard iommu_unmap() with
-if (!vcp->dma_unsafe), matching mtk_vcp_free_dma()?
-
-If mtk_vcp_stop() fails to halt and reset VCP during probe unwind or driver
-unbind, unmapping the firmware loader, code, and DRAM IOVAs while the remote
-core is still running causes live IOMMU translation faults or bus hangs.
-
-[ ... ]
-
-> +	node =3D of_parse_phandle(dev->of_node, "memory-region", 0);
-> +	if (!node)
-> +		node =3D of_find_compatible_node(NULL, NULL, "mediatek,me_vcp_reserved=
-");
-> +	if (!node)
-> +		node =3D of_find_node_by_path("/reserved-memory/mblock-33-me_vcp_reser=
-ved");
-
-[Severity: Low]
-Should these undocumented Devicetree fallbacks be removed in favor of
-requiring memory-region?
-
-Neither "mediatek,me_vcp_reserved" nor
-"/reserved-memory/mblock-33-me_vcp_reserved" is documented in the bindings,
-and drivers should not treat undocumented node names or paths as ABI.
-
-[ ... ]
-
-> +	ret =3D iommu_map(domain, loader, memory->base, memory->size,
-> +			IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
-
-[Severity: Medium]
-Is it safe to call raw iommu_map() directly on the DMA-API-owned default
-IOMMU domain?
-
-mtk_vcp_driver does not set driver_managed_dma, so vcp->dev uses the default
-domain.  Inserting unmanaged PTEs bypasses the DMA IOVA allocator, allowing
-DMA allocations on vcp->dev (or other devices sharing the mtk_iommu
-io_pgtable) to collide with or unmap live VCP boot memory.  In addition, if
-the default domain is IOMMU_DOMAIN_IDENTITY (such as with
-iommu.passthrough=3D1), iommu_map_nosync() hits WARN_ON_ONCE and fails probe
-with -EINVAL.
-
-[ ... ]
-
-> +	vcp->boot_tcm =3D devm_kmalloc(dev, SZ_256K, GFP_KERNEL);
-> +	if (!vcp->boot_tcm)
-> +		return -ENOMEM;
-> +	memcpy_fromio(vcp->boot_tcm, vcp->tcm, SZ_256K);
-
-[Severity: Medium]
-Can boot_tcm be allocated with kvmalloc() and freed via a devm action
-instead of devm_kmalloc()?
-
-devm_kmalloc() adds sizeof(struct devres) to SZ_256K, which pushes the
-request past 256 KiB and rounds up to a 512 KiB physically contiguous
-allocation (order 7 on 4 KiB pages), permanently wasting nearly 256 KiB of
-RAM and risking allocation failures on fragmented systems even though
-boot_tcm is only accessed by the CPU.
-
-[ ... ]
-
-> +static int mtk_vcp_link_vdec_engines(struct mtk_vcp *vcp)
-> +{
-> +	struct device *dev =3D vcp->dev;
+> +	struct vb2_queue *queue =3D v4l2_m2m_get_dst_vq(ctx->m2m);
 > +	unsigned int i;
 > +
-> +	if (!IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCP) || !mtk_vcp_has_vdec(dev))
-> +		return 0;
-
-[Severity: Medium]
-Does gating mtk_vcp_link_vdec_engines() on CONFIG_VIDEO_MEDIATEK_VCP break
-core_larb power management in encoder-only or standalone VCP builds?
-
-vcp->core_larb is only populated via mtk_vcp_link_larb() inside this
-function.  When CONFIG_VIDEO_MEDIATEK_VCP is disabled (for example with
-CONFIG_MTK_VCP and CONFIG_VIDEO_MEDIATEK_VCODEC enabled), vcp->core_larb
-stays NULL, so mtk_vcp_probe() boots VCP without powering the SMI route and
-skips the post-boot halt/reset, and mtk_vcp_venc_open() restarts VCP without
-powering the core SMI route.
-
-[ ... ]
-
-> +	ret =3D mtk_vcp_link_vdec_engines(vcp);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "linking VDEC engines\n");
-
-[Severity: High]
-Should mtk_vcp_probe() also create device links to the mediatek,venc-hw
-engines before registering the VENC child device?
-
-mtk_vcp_venc_open() resolves each VENC engine via mtk_vcp_venc_engine_dev()
-(which does an unlocked device_is_bound() check) and caches
-dev_get_drvdata(engine_dev) without a NULL check.  Without device links,
-unbinding mtk-vcp-venc-engine during an active session frees struct
-mtk_vcp_venc_engine via devres while session->engines[i] remains dangling,
-causing use-after-free on subsequent engine operations and close.  If unbind
-races between device_is_bound() and dev_get_drvdata(), session->engines[i]
-becomes NULL, causing a NULL pointer dereference and leaking the engine_dev
-reference.
-
-> diff --git a/include/linux/soc/mediatek/mtk-vcp.h b/include/linux/soc/med=
-iatek/mtk-vcp.h
-> new file mode 100644
-> index 0000000000000..5ec58be968f53
-> --- /dev/null
-> +++ b/include/linux/soc/mediatek/mtk-vcp.h
-
-[ ... ]
-
-> +struct device *mtk_vcp_vdec_get_core(struct device *dev);
-
-[ ... ]
-
-> +struct device *mtk_vcp_venc_get_dma_dev(struct device *dev);
+> +	if (vb2_get_num_buffers(queue) < picture->min_buffers)
+> +		return false;
+> +
+> +	for (i =3D 0; i < queue->max_num_buffers; i++) {
+> +		struct vb2_buffer *buf =3D vb2_get_buffer(queue, i);
+> +
+> +		if (buf && vb2_plane_size(buf, 0) < picture->size)
+> +			return false;
+> +	}
+> +	return true;
+> +}
 
 [Severity: Low]
-Neither this header nor mtk-vcp.c documents that mtk_vcp_vdec_get_core() and
-mtk_vcp_venc_get_dma_dev() return a reference-counted struct device pointer
-that callers must release with put_device(), or an ERR_PTR() on error.
-Adding kernel-doc comments would make the ownership contract explicit for
-future callers.
+Can mtk_vcp_video_capture_fits() and mtk_vcp_video_offer_frames() race with
+VIDIOC_CREATE_BUFS on the capture queue?
+
+Both run from mtk_vcp_video_decode() holding only ctx->lock, whereas
+vb2_core_create_bufs() publishes new buffers via vb2_queue_publish_buffers()
+under dev->lock and q->mmap_lock using unordered set_bit() on q->bufs_bitma=
+p.
+On ARM64 this causes a data race on q->bufs_bitmap and can expose a partial=
+ly
+updated buffer count to mtk_vcp_vdec_frame_count() or cause a spurious
+format-fit failure.
+
+[ ... ]
+
+> +	if (ctx->coded.pixelformat =3D=3D V4L2_PIX_FMT_H264) {
+> +		header =3D mtk_vcp_video_header(&ctx->h264, data, packet.length, &h264=
+_flags, &sps);
+> +		if (!(h264_flags & VDEC_H264_PARAMETER_SET)) {
+> +			if (h264_flags & VDEC_H264_END_STREAM) {
+> +				ctx->draining =3D true;
+> +				ctx->drain_after =3D NULL;
+> +			}
+> +			mtk_vcp_video_parse_done(ctx, buf, false);
+> +			return 0;
+> +		}
+> +		header_only =3D header =3D=3D packet.length;
+
+[Severity: Medium]
+Is H.264 NAL type 11 (VDEC_H264_END_STREAM) handled properly in
+mtk_vcp_video_parse()?
+
+If NAL type 11 arrives before initial SPS/PPS while capture is not yet
+streaming, ctx->draining is latched with ctx->drain_after =3D NULL; once
+headers arrive and userspace calls STREAMON on capture,
+mtk_vcp_video_decode() immediately runs mtk_vcp_video_drain() and emits EOS
+without decoding the stream.
+
+Conversely, if a slice-less buffer carries both SPS/PPS and NAL type 11,
+VDEC_H264_END_STREAM is never checked and the end-of-stream marker is dropp=
+ed
+when mtk_vcp_video_parse_done() consumes the buffer.
+
+[ ... ]
+
+> +	if (changes & (MTK_VCP_VDEC_NEED_BUFFER | MTK_VCP_VDEC_RES_CHANGE)) {
+> +		ctx->pending_pictures -=3D min_t(unsigned int, ctx->pending_pictures, =
+pictures);
+> +		ctx->available +=3D !!pictures;
+> +		ctx->source[index] =3D NULL;
+> +		ctx->inflight--;
+> +		ctx->retry =3D buf;
+> +		if (changes & MTK_VCP_VDEC_RES_CHANGE)
+> +			return mtk_vcp_video_picture(ctx, sps, true);
+> +		ctx->need_capture =3D true;
+> +		return 0;
+> +	}
+> +	if (ctx->drain_after =3D=3D buf)
+> +		ctx->drain_after =3D NULL;
+> +	if (eos) {
+> +		ctx->draining =3D true;
+> +		ctx->drain_after =3D NULL;
+> +	}
+> +	if (result.error_map)
+> +		ctx->source_errors |=3D BIT(index);
+> +	if (pictures && ((changes & MTK_VCP_VDEC_NEED_HEADER) ||
+> +			 ((changes & MTK_VCP_VDEC_NO_OUTPUT) && !result.latency_started))) {
+> +		ctx->pending_pictures -=3D min_t(unsigned int, ctx->pending_pictures, =
+pictures);
+> +		ctx->available++;
+> +	}
+
+[Severity: Medium]
+Can restoring ctx->available here leave ctx->available greater than
+ctx->offered?
+
+mtk_vcp_vdec_push_stream() synchronously dispatches MTK_VCP_VDEC_FRAME_FREE
+callbacks to mtk_vcp_video_buffers(), which decrements ctx->offered while
+ctx->available was already decremented before the call.  Incrementing
+ctx->available afterwards without clamping to ctx->offered breaks the
+ctx->available <=3D ctx->offered invariant, allowing the next submission wi=
+th
+zero offered capture frames or bypassing the available > 1 pipelining check.
+
+[ ... ]
+
+> +	if (ctx->change =3D=3D VDEC_CHANGE_DRAIN) {
+> +		ctx->change =3D VDEC_CHANGE_WAIT;
+> +	} else {
+> +		ctx->firmware_eos =3D false;
+> +		ctx->draining =3D false;
+> +		ctx->end_of_stream =3D true;
+> +	}
+
+[Severity: Medium]
+Can ctx->firmware_eos and ctx->draining stay set across a dynamic resolution
+change and trigger a spurious EOS?
+
+If firmware delivers a flagged MTK_VCP_VDEC_FRAME_FREE during
+mtk_vcp_vdec_push_stream() while ctx->change is still VDEC_CHANGE_NONE,
+mtk_vcp_video_buffers() sets ctx->firmware_eos =3D true, ctx->draining =3D =
+true,
+and ctx->drain_after =3D NULL.  When START_ACK then reports
+MTK_VCP_VDEC_RES_CHANGE, mtk_vcp_video_drain() takes the VDEC_CHANGE_DRAIN
+branch and leaves both flags set.  Neither V4L2_DEC_CMD_START in
+mtk_vcp_video_decoder_cmd() nor STREAMOFF on capture in mtk_vcp_video_stop()
+(where format_change is true) clears ctx->draining, so the next decode job
+immediately drains and emits an empty LAST buffer and V4L2_EVENT_EOS before
+decoding the new resolution.
+
+[ ... ]
+
+> +static int mtk_vcp_video_job_ready(void *priv)
+> +{
+> +	struct mtk_vcp_video_ctx *ctx =3D priv;
+> +
+> +	if (!READ_ONCE(ctx->session) || READ_ONCE(ctx->failed) ||
+> +	    READ_ONCE(ctx->closing) || READ_ONCE(ctx->end_of_stream) ||
+> +	    READ_ONCE(ctx->change) =3D=3D VDEC_CHANGE_WAIT)
+> +		return 0;
+> +	if (READ_ONCE(ctx->capture_streaming) && mtk_vcp_video_can_drain(ctx))
+> +		return 1;
+> +	if (!READ_ONCE(ctx->picture.size))
+> +		return v4l2_m2m_num_src_bufs_ready(ctx->m2m);
+
+[Severity: Medium]
+Are the plain writes to the ctx state fields read here (and in
+mtk_vcp_video_can_submit() and mtk_vcp_video_can_drain()) a data race?
+
+__v4l2_m2m_try_queue() calls mtk_vcp_video_job_ready() under
+m2m_dev->job_spinlock without ctx->lock, concurrently with
+mtk_vcp_video_messages() updating those fields under ctx->lock.  Of the 16
+fields read with READ_ONCE(), only ctx->display_blocked is written with
+WRITE_ONCE(); the other 15 use plain assignments or struct copies, causing
+KCSAN data races and potentially torn or reordered loads.
+
+[ ... ]
+
+> +static int mtk_vcp_video_buf_prepare(struct vb2_buffer *vb)
+> +{
+> +	struct mtk_vcp_video_ctx *ctx =3D vb2_get_drv_priv(vb->vb2_queue);
+> +	bool output =3D V4L2_TYPE_IS_OUTPUT(vb->type);
+> +	unsigned int size;
+> +
+> +	mutex_lock(&ctx->lock);
+> +	size =3D mtk_vcp_video_size(ctx, output, ctx->capture_streaming ?
+> +				  &ctx->picture : mtk_vcp_video_reported_picture(ctx));
+> +	mutex_unlock(&ctx->lock);
+> +	if (vb2_plane_size(vb, 0) < size)
+> +		return -EINVAL;
+> +	if (output && vb2_get_plane_payload(vb, 0) <=3D vb->planes[0].data_offs=
+et)
+> +		return -EINVAL;
+> +	return 0;
+> +}
+> +
+> +static void mtk_vcp_video_buf_queue(struct vb2_buffer *vb)
+> +{
+> +	struct mtk_vcp_video_ctx *ctx =3D vb2_get_drv_priv(vb->vb2_queue);
+> +	struct vb2_v4l2_buffer *buf =3D to_vb2_v4l2_buffer(vb);
+> +	struct mtk_vcp_capture *slot =3D &ctx->capture[vb->index];
+> +
+> +	mutex_lock(&ctx->lock);
+> +	if (V4L2_TYPE_IS_OUTPUT(vb->type)) {
+> +		v4l2_m2m_buf_queue(ctx->m2m, buf);
+> +	} else {
+
+[Severity: Medium]
+Does taking ctx->lock here stall concurrent VIDIOC_QBUF and VIDIOC_DQBUF
+threads behind VCP firmware IPC?
+
+video_ioctl2() holds dev->lock across VIDIOC_QBUF while
+mtk_vcp_video_buf_prepare() and mtk_vcp_video_buf_queue() acquire ctx->lock
+(even for output buffers that only push onto the spinlock-protected m2m
+queue).  Because mtk_vcp_video_decode() holds ctx->lock across blocking
+firmware exchanges and 500 ms hardware decode IRQ waits, a woken
+VIDIOC_DQBUF thread trying to reacquire dev->lock in __vb2_wait_for_done_vb=
+()
+stalls behind any QBUF thread waiting on ctx->lock.
+
+[ ... ]
+
+> +		ctx->session =3D mtk_vcp_vdec_open(ctx->dev->vcp, ctx->coded.pixelform=
+at,
+> +						 &mtk_vcp_video_fw_ops, ctx);
+
+[Severity: High]
+Does opening a VCP VDEC session here expose a missing enable_irq() in
+drivers/soc/mediatek/mtk-vcp.c (from commit "soc: mediatek: Add the MT6983
+VCP driver") that breaks decoding after the first frame?
+
+mtk_vcp_vdec_engine_on() enables engine->irq once when the session opens,
+and mtk_vcp_vdec_irq() clears engine->irq_armed and calls
+disable_irq_nosync(irq) on the first interrupt.  When firmware later waits
+for the interrupt, VCP_VDEC_WAIT_IRQ clears the hardware latch without
+re-arming or re-enabling the IRQ:
+
+drivers/soc/mediatek/mtk-vcp.c:mtk_vcp_vdec_callback() {
+	...
+	case VCP_VDEC_WAIT_IRQ:
+		...
+		if (engine && wait_for_completion_timeout(&engine->finished,
+							  msecs_to_jiffies(500)) &&
+		    (READ_ONCE(engine->irq_status) & VCP_VDEC_IRQ_SUCCESS)) {
+			mtk_vcp_vdec_clear_irq(engine);
+			ack.status =3D 0;
+		}
+		...
+}
+
+Because nothing re-enables engine->irq for the rest of the session, every
+subsequent VCP_VDEC_WAIT_IRQ times out after 500 ms and returns -1.
+
+[ ... ]
+
+> +	ctx->end_of_stream =3D false;
+> +	ctx->end_needs_buffer =3D false;
+> +	ctx->firmware_eos =3D false;
+> +	if (!format_change) {
+> +		ctx->draining =3D false;
+> +		ctx->drain_after =3D NULL;
+> +	}
+> +	ctx->discard =3D false;
+> +	v4l2_m2m_clear_state(ctx->m2m);
+
+[Severity: High]
+Does mtk_vcp_video_stop() leave last_buffer_dequeued set on the capture
+queue after an output-only seek?
+
+After a drain or EOS, dequeuing the LAST buffer sets
+capture->last_buffer_dequeued.  When userspace resumes via
+VIDIOC_STREAMOFF(OUTPUT) and VIDIOC_STREAMON(OUTPUT) while keeping capture
+streaming, neither v4l2_m2m_clear_state() nor vb2_core_streamoff() on the
+output queue clears capture->last_buffer_dequeued.  As a result, every
+subsequent VIDIOC_DQBUF(CAPTURE) immediately returns -EPIPE in
+__vb2_wait_for_done_vb() while poll continues reporting EPOLLIN.  Calling
+vb2_clear_last_buffer_dequeued() on the capture queue here would avoid
+wedging dequeue.
+
+[ ... ]
+
+> +static int mtk_vcp_video_reqbufs(struct file *file, void *priv,
+> +				 struct v4l2_requestbuffers *req)
+> +{
+> +	struct mtk_vcp_video_ctx *ctx =3D mtk_vcp_video_ctx(file);
+> +	int ret;
+> +
+> +	ret =3D v4l2_m2m_ioctl_reqbufs(file, priv, req);
+> +	if (ret || req->count || !V4L2_TYPE_IS_OUTPUT(req->type))
+> +		return ret;
+> +	mutex_lock(&ctx->lock);
+> +	mtk_vcp_video_close_session(ctx);
+> +	ctx->picture =3D (struct mtk_vcp_vdec_picture) {};
+> +	mutex_unlock(&ctx->lock);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can VIDIOC_REQBUFS(OUTPUT, count > 0) leave stale dma_buf pins in
+session->streams[] and submit newly allocated output buffers unpinned?
+
+If userspace stops output after header parsing while capture is not yet
+configured, mtk_vcp_video_stop_capture() returns early without flushing or
+unpinning session->streams[], and mtk_vcp_video_stop() keeps ctx->session
+open.  A subsequent VIDIOC_REQBUFS(OUTPUT, count > 0) frees and reallocates
+the output buffers, but mtk_vcp_video_reqbufs() returns early when
+req->count is non-zero.  The old DMA allocations stay pinned in
+session->streams[] until close/flush, and mtk_vcp_vdec_pin_buffer() skips
+pinning the new buffers at the same indices because buffers[index] is
+already non-NULL.
+
+[ ... ]
+
+> +	bounds =3D (struct v4l2_rect) {
+> +		.width =3D picture->width ?: ctx->coded.width,
+> +		.height =3D picture->height ?: ctx->coded.height,
+> +	};
+> +	switch (sel->target) {
+> +	case V4L2_SEL_TGT_CROP_BOUNDS:
+> +		sel->r =3D bounds;
+> +		break;
+> +	case V4L2_SEL_TGT_CROP:
+> +	case V4L2_SEL_TGT_CROP_DEFAULT:
+> +	case V4L2_SEL_TGT_COMPOSE:
+> +	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+> +	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+> +		sel->r =3D picture->size ? picture->crop : bounds;
+
+[Severity: Medium]
+Can V4L2_SEL_TGT_CROP and V4L2_SEL_TGT_CROP_DEFAULT extend outside
+V4L2_SEL_TGT_CROP_BOUNDS here?
+
+mtk_vcp_video_apply_h264() matches macroblock-aligned sps->width/height
+against ALIGN(picture->width/height, 16) and copies sps->crop into
+picture->crop, which mtk_vcp_video_notify_picture() validates only against
+picture->stride and picture->buffer_height.  On a 1920x1088 H.264 stream
+with top crop 8 and visible picture->height 1080, CROP_BOUNDS reports
+1920x1080 while CROP reports {0, 8, 1920, 1080}, violating the V4L2 stateful
+decoder selection contract.
+
+[ ... ]
+
+> +	} else if (ctx->session && ctx->capture_streaming && !ctx->end_of_strea=
+m &&
+> +		   ctx->change =3D=3D VDEC_CHANGE_NONE) {
+> +		ctx->drain_after =3D v4l2_m2m_last_src_buf(ctx->m2m) ?: ctx->retry;
+> +		ctx->draining =3D true;
+> +	}
+
+[Severity: Medium]
+Can V4L2_DEC_CMD_STOP arm a spurious drain while the output queue is
+stopped?
+
+During a seek via STREAMOFF on output, mtk_vcp_video_stop() keeps
+ctx->session open while output is no longer streaming.  Because this check
+tests ctx->session instead of vb2_is_streaming() on the output queue,
+issuing V4L2_DEC_CMD_STOP while output is stopped sets ctx->draining =3D tr=
+ue
+with ctx->drain_after =3D NULL; once userspace queues new buffers and calls
+STREAMON on output, the first decode job immediately drains and emits EOS
+without decoding them.
+
+[ ... ]
+
+> +static void mtk_vcp_video_shutdown(struct mtk_vcp_video_ctx *ctx)
+> +{
+> +	mutex_lock(&ctx->lock);
+> +	ctx->closing =3D true;
+> +	ctx->discard =3D true;
+> +	mtk_vcp_video_close_session(ctx);
+> +	mutex_unlock(&ctx->lock);
+> +	cancel_work_sync(&ctx->messages);
+> +}
+> +
+> +static int mtk_vcp_video_release(struct file *file)
+> +{
+> +	struct mtk_vcp_video_ctx *ctx =3D mtk_vcp_video_ctx(file);
+> +	struct mtk_vcp_video *dev =3D ctx->dev;
+> +
+> +	mutex_lock(&dev->lock);
+> +	mtk_vcp_video_shutdown(ctx);
+> +	v4l2_m2m_ctx_release(ctx->m2m);
+> +	v4l2_fh_del(&ctx->fh, file);
+> +	v4l2_fh_exit(&ctx->fh);
+> +	v4l2_ctrl_handler_free(&ctx->ctrls);
+> +	list_del(&ctx->node);
+> +	kfree(ctx);
+> +	mutex_unlock(&dev->lock);
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +static void mtk_vcp_video_device_release(struct video_device *video)
+> +{
+> +	struct mtk_vcp_video *dev =3D video_get_drvdata(video);
+> +
+> +	v4l2_m2m_release(dev->m2m);
+> +	destroy_workqueue(dev->workqueue);
+
+[Severity: High]
+Can closing an active decoder file descriptor cause a use-after-free of
+ctx, ctx->m2m, and dev->m2m because ctx->decode is never synchronized?
+
+mtk_vcp_video_shutdown() cancels ctx->messages but not ctx->decode, and
+v4l2_m2m_ctx_release() only waits for TRANS_RUNNING to clear in
+_v4l2_m2m_job_finish(), before v4l2_m2m_job_finish() finishes running
+v4l2_m2m_schedule_next_job():
+
+CPU0 (mtk_vcp_video_release)      CPU1 (mtk_vcp_video_decode)
+                                  v4l2_m2m_job_finish()
+                                    _v4l2_m2m_job_finish()
+                                      clears TRANS_RUNNING
+                                      wake_up(&m2m_ctx->finished)
+v4l2_m2m_ctx_release(ctx->m2m)
+  v4l2_m2m_cancel_job() wakes
+  kfree(ctx->m2m)
+kfree(ctx)
+                                    v4l2_m2m_schedule_next_job(
+                                        dev->m2m, m2m_ctx) <-- UAF
+
+On device unbind when this is the last open fd,
+mtk_vcp_video_device_release() also calls v4l2_m2m_release(dev->m2m) before
+destroy_workqueue(dev->workqueue), freeing dev->m2m while ctx->decode may
+still be inside v4l2_m2m_job_finish().  Canceling ctx->decode after
+v4l2_m2m_ctx_release() and destroying dev->workqueue before
+v4l2_m2m_release() would close both windows.
+
+[ ... ]
+
+> +	ctx =3D dev->active;
+> +	if (ctx) {
+> +		mutex_lock(&ctx->lock);
+> +		ctx->discard =3D true;
+> +		mtk_vcp_video_close_session(ctx);
+> +		mtk_vcp_video_fail(ctx, -EHOSTDOWN);
+> +		mutex_unlock(&ctx->lock);
+> +	}
+
+[Severity: Medium]
+Can system suspend during an output-stopped seek permanently wedge the
+decoder context?
+
+When output is stopped for a seek, mtk_vcp_video_stop() keeps dev->active
+set while videobuf2 clears out_vq->start_streaming_called.  If
+mtk_vcp_video_suspend() runs in that state, it sets ctx->failed =3D true and
+ctx->discard =3D true without clearing them; after resume,
+VIDIOC_STREAMOFF(OUTPUT) skips mtk_vcp_video_stop() (the only place
+ctx->failed is cleared) because start_streaming_called is already 0, so
+mtk_vcp_video_job_ready() keeps returning 0 even after STREAMON(OUTPUT).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-vcp-=
-v1-0-29d691be3039@yahoo.com?part=3D5
+v1-0-29d691be3039@yahoo.com?part=3D6
