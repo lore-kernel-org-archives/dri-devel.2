@@ -2,91 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF52606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C93606A329
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kmL7FjGT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7jWlLfw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEFA010F352;
-	Mon, 14 Dec 2026 08:35:39 +0000 (UTC)
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com
- [209.85.128.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 26A2010F365
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:35:33 +0000 (UTC)
-Received: by mail-yw1-f173.google.com with SMTP id
- 00721157ae682-8b5c0d8a835so24523647b3.2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 00:35:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797237332; cv=none;
- d=google.com; s=arc-20260327;
- b=PNMlw2CXBDluCQHEAkn0onU+lfKFvBjTJirzqQQcFQMf5HmU8VvKHk/VF5kmbFj4CD
- R6skzKdFFLLcnpepyuv/rhR1wvFIEkCm+Bo3CS/VMx52aLfG9B1dV8880ITFUIluC7eB
- R2Z00bINZeNiRnxr7+CRkEK3R0E+O0LTOHIZ23/8nxwI/yhjx3UaxkowyLmquiUMFaxA
- WJY7l4st9hHAlEm0BQJjPZzVUlHt881S+5ival4bE8WUxGZCx8RrP86TDoeuCCLl/vrB
- McfnDr/3D0ORlRdda/uCDg/UgX8aXrDQF6PMJFgW/MT6qbKLP3IoY0CFlOZewX2m3GsG
- Dnog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=b9aCcJ7zx2erFeZQrCvVKv+kQ4DYPKWo+vjLSfI3CBM=;
- fh=gXgh3HxGVY3G4i2xUG5P+HFQdRMgmCvE5zL1uhGWxs8=;
- b=aSe+t5sqpjYHU8Snfp0a0iOMZZhdvFfdCy3evhtd7hNQeP0Y/gX7iiQZlowm+MrrTX
- gvE4Lo86BDK0bz0V/LoyOrfS7i486ZIwggpaqP2MmyAPtv2LYrcH+o6Vc3xicZQRUeUp
- Qln+1RpRYzlkaM9LJWh+GMYBIhlWHVKI+uu3wGcHA161L4Xz9FRAMGZAwhhyt3z5Qm9i
- Fy0LsHUJuUKzN+RzSeiYKIIxlYHQJ2tj7UEhmZc1sQWhCE+GgIwNt1NxWkvxOi28/uje
- 1K5B+XFYXwAF9TnXA2x4KlNFzFKrkpwg2s0KgCzghGmbLVsJ+2B/bMRIn8aCZ5zgHPfA
- joJQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797237332; x=1797842132;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=b9aCcJ7zx2erFeZQrCvVKv+kQ4DYPKWo+vjLSfI3CBM=;
- b=kmL7FjGTtnQsX6i9Q0pJvV5E4+uydO7qfykce6tAIR1xWtxQmY6HOL9/idMK/klVDs
- LoNYRkEO6BzPT0ebi6huB/OX9MpAjrRdxemKKai4npNc0QkOOFSl3BJ4Q4oc0tKHYCPW
- XqOoy8ePSktOPG7aM4DJZ3jxR1D810F9XNS08qsvhrkSNl37bePIFJKstnaAKK+VPRiV
- MraxTd82pwPSrOwJ+TbvIAwo7V3Ff4lUousPpR/KnZHMXTE26xgxTeXI8XsHsm6laadf
- QBTmpCjM+JKSvrZRWvU8lmU9ofyyXZQu1SzP3mcVI7LhNAEu+sdtzMUj5n1l4xl0j/5x
- otXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797237332; x=1797842132;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=b9aCcJ7zx2erFeZQrCvVKv+kQ4DYPKWo+vjLSfI3CBM=;
- b=C0iVTY3ni9IvDHM1C6ldlxJ4qR1yu3NTxdq48xLkCSsz2G3401zEsYUWggea8IwWJ2
- I1/2jBNi3h7XYiGHjyl9rAUqxGqNY+vieMU3tW03ZZ7JLjjCtTB+SaQ27f8uaX1TtM28
- ERnNC5/mKrJbNzbFr5l+ERTBSnT0kHK7BjYXnPX9ZrS/vjoAoJ61Gal8HZ0JAVrKKMZz
- 1gnB67o55LDoBVAtkVtQF+fGdoFaZcYZTyWgP1mEZhdOc0ilZxz0zq+oIOplOyLgYoQr
- Dsis1bZoWvLAQrCJF2PB8y6VFUYjX0RSQ7vzMbj/ED82ISZRv1Lsn0+Eu4ej0QY06vRB
- 1emw==
-X-Gm-Message-State: AB4q+uFqUHxEazKfGwDFCqE8TUOVid5yEToWUhzDS99SL7syYk3sUWsA
- lMWMUeHyuFWnhLz7Z6fexh8BN2sdqtLIDydHlX538opw3hpqQLG44O7H7o5+3HpB6oIOyD+ksMC
- sbMSQDcLEsILrlOERtr747XEhK1+ONg946EwF28XaLg==
-X-Gm-Gg: AZFdTZc4I6hkbZndU2yOBN7Rl9K2h8f5g0rXyUD+4h8MAZtN7v53a7wzCiVo0odJUFE
- gDubxiaWdmvKH5l0jJhM6N8IoCg2dlKHkaEt4VwI3cyMsewfe1falP/e7p1oKxeHR4sNC1N8m2M
- CdqPealQCR4w4WqRvPoNqPBeI9odjFkQ0wVqDWpAaPDfIf/zr/vfozOC6L31Y/3455rGFwViErJ
- 5GyqRRpR21LtOY7xKnbs/a4Jci+HEtwn6kkzbFBltx0q5F8AWXEJcXVJ1TK+Pqq83SL00acQckE
- DdfkElNy8+ceb0q5GM/+9/cSZe0VSpdGFuVQVrEwND359FQ2FqCdvsh5HmgqmA00qgXc7RGa6yI
- FdoaxGwn1pppgH8riRqfrT+VW1WSYk6N2G5Mxpg==
-X-Received: by 2002:a05:690e:11cd:b0:67d:b299:df5c with SMTP id
- 956f58d0204a3-68064486996mr2637397d50.22.1797237331863; Mon, 14 Dec 2026
- 00:35:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7259D10F361;
+	Mon, 14 Dec 2026 08:38:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C11D710F359;
+ Mon, 14 Dec 2026 08:38:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 64F5142224;
+ Mon, 14 Dec 2026 08:38:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D541F01563;
+ Mon, 14 Dec 2026 08:38:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797237483;
+ bh=HpGOaGFND+BuMniGB7Lk6CIBxqctMeRzT4QJFW72Yno=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=l7jWlLfwVRfXsaO9ZBzAW4dm2HbXCxCU3W++JKqBsRNUkNF9ZE6tKBq95fE6U6zNE
+ x0sqAnVYbS8mWYJEvM7iMjjqwOj3VoUJl3gg87APpt5FOmSPLkNENz6wgTtIGr5KrP
+ zYqzvntLm+oYPEIyhQmG3F2GOA/ZbHq/TNmuKDSpGdbboeOc3jTs+wrazBZjLMCipp
+ XzCiySr0+WZ/WVUbO4af0bS+Fk7mX0gVNhwAITzNI+XE1bCvBEd4i1k0pCv9VXbDav
+ M6BCtrjsKRnIPxJ5HzbeKjtcwfO0YgftLiKVbmHTskh/IaDhbwKEfm1UZfVL8yQvkL
+ jyd+xgxvqzQvA==
+Message-ID: <sashiko-outbox-268130@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] drm/i915/panel: anchor VRR on the highest
+ vrefresh mode of the panel
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261214081631.1543137-3-cengjianeng@huaqin.corp-partner.google.com>
+References: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+ <20261214081631.1543137-3-cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
- <20261209093611.1839943-1-cengjianeng@huaqin.corp-partner.google.com>
-In-Reply-To: <20261209093611.1839943-1-cengjianeng@huaqin.corp-partner.google.com>
-From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
-Date: Mon, 14 Dec 2026 16:35:20 +0800
-X-Gm-Features: Aa3M54q7cZ0K_gKOPRkw2P21-yZbX7pkbu5yYqpwnz3KNCUJKgs64fa_tNKMnoU
-Message-ID: <CACNLgL2vO-Yv3JKWVdP5Qg0vsyw=GUuOy4Wr-CMfhBPpE34ikA@mail.gmail.com>
-Subject: Re: [PATCH v3 0/2] drm/edid, drm/i915: anchor VRR on the highest
- vrefresh mode of an adaptive sync panel
-To: ville.syrjala@linux.intel.com
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="000000000000be3f36066293ecee"
+Date: Mon, 14 Dec 2026 08:38:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,202 +52,318 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000be3f36066293ecee
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] drm/i915: intel_panel_fixed_mode_vrr_highest() drops vrefresh
+  and VRR checks
+- [High] drm/i915/panel: intel_panel_compute_config_vrr() skips vrefresh
+  range checks
+- [Medium] drm/i915: intel_panel_fixed_mode_vrr() breaks scaled-mode VRR
+  fastsets
+- [Medium] drm/i915: panel_anchor_fixed_mode() bypasses allow_modeset
+  VRR fastset check
+- [Medium] drm/i915/panel: panel_anchor_fixed_mode() bypasses DP link
+  and clock checks
+- [Medium] drm/i915/panel: intel_panel_fixed_mode_vrr_highest() alters
+  fractional timings
+- [Low] drm/i915/panel: tautological validation in
+  panel_anchor_fixed_mode()
+- [Low] drm/i915/panel: panel_has_mrr_fixed_modes() ignores refresh rate
+  equality
+- [Low] drm/i915/panel: duplicate intel_panel_fixed_mode() prototype in
+  intel_panel.c
+--
 
-v4 posted here:
-https://lore.kernel.org/intel-gfx/20261214081631.1543137-1-cengjianeng@huaq=
-in.corp-partner.google.com/
+commit 9ddd2535f9d899cc999a0631e3f13a3f5097f641
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 
-Changes in v4:
-- Update the quirk panel IDs to the production panels (CSOT
-  MNE007DX1-3, CSOT MNE007QB5-2, TMA TM140ADXY03), and adjust the
-  MNE007QB5-2 entry comment: its EDID preferred timing is already the
-  highest refresh rate one, the entry only drives the i915 anchor.
-- Fix an unused variable warning in intel_panel_fixed_mode_vrr_highest().
+drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-On Wed, Dec 9, 2026 at 5:36=E2=80=AFPM cengjianeng <
-cengjianeng@huaqin.corp-partner.google.com> wrote:
+This commit adds helpers in intel_panel.c to select the highest refresh rate
+VRR fixed mode as the anchor on quirked MRR panels and when no vrr_ref_mode
+is available, and adds a resolution check when matching against vrr_ref_mod=
+e.
 
-> From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
->
-> Some eDP panels advertise the same native resolution at several refresh
-> rates and mark the lowest one as the preferred timing. The pipe then has
-> to be anchored on the low refresh rate clock family, and because VRR can
-> only stretch the vblank down, every seamless switch to the high refresh
-> rate becomes a full modeset with a link retrain, visible as a blink.
->
-> v3 splits the fix in two patches:
->
-> - drm/edid adds a quirk that promotes the highest refresh rate mode of
->   the preferred mode's resolution to be the preferred mode, so the
->   driver already gets a usable anchor from mode probing.
->
-> - drm/i915 anchors the pipe on the highest refresh rate fixed mode when
->   the pipe is enabled, gated on the same quirk.
->
-> This replaces the single i915-only patch sent earlier. Compared to it:
->
-> - The anchor no longer changes intel_panel_fixed_mode_vrr() selection
->   unconditionally when vrr_ref_mode is NULL. Closest-vrefresh selection,
->   and with it the lower clock fixed modes for power saving, is kept on
->   every other path. The anchor is applied at a single point, only when
->   crtc_state->hw.enable is set, and only for quirked connectors that
->   report at least two fixed modes of the same resolution inside the VRR
->   range.
->
-> - The resolution comparison that made every panel fitter scaled mode
->   fall through is gone. The anchor candidate is validated with
->   intel_panel_mode_valid() and must still map to itself.
->
-> - DisplayID handling is added, since DisplayID can provide the preferred
->   mode both before and after the base EDID block.
->
-> On the preferred mode being "removed": the fixup is scoped to the quirk
-> and only moves DRM_MODE_TYPE_PREFERRED between modes of the same
-> resolution, so the preferred mode concept is unchanged for every other
-> panel.
->
-> Fastboot: the refresh rate programmed by firmware could not be read back
-> on these panels. Entering from fastboot to the desktop does not produce a
-> blink, which is what the mismatched case looks like on these panels,
-> since every switch to the high refresh rate clock family becomes a full
-> modeset with a link retrain.
->
-> Tested on BOE NE140QD0-ML1, BOE NS140WU1-M62, CSOT MNE007DX1-1,
-> CSOT MNE007QB5-1 and TMA TM140ADXY02: the 60Hz <-> 120Hz switch stays
-> seamless in both directions, including after resume.
->
-> Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
->
-> cengjianeng (2):
->   drm/edid: prefer the highest vrefresh native mode for adaptive sync
->     panels
->   drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
->
->  drivers/gpu/drm/drm_edid.c                 | 166 +++++++++++++++++++++
->  drivers/gpu/drm/i915/display/intel_panel.c | 152 ++++++++++++++++++-
->  include/drm/drm_edid.h                     |   8 +
->  3 files changed, 323 insertions(+), 3 deletions(-)
->
-> --
-> 2.34.1
->
->
+> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
+/i915/display/intel_panel.c
+> index 81e638d0c7b33..a6f83dac9bc81 100644
+> --- a/drivers/gpu/drm/i915/display/intel_panel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
+> @@ -72,6 +72,10 @@ static bool is_best_fixed_mode(struct intel_connector =
+*connector,
+>  		abs(drm_mode_vrefresh(best_mode) - vrefresh);
+>  }
+> =20
+> +const struct drm_display_mode *
+> +intel_panel_fixed_mode(struct intel_connector *connector,
+> +		       const struct drm_display_mode *mode);
+> +
 
---000000000000be3f36066293ecee
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+[Severity: Low]
+intel_panel_fixed_mode() is already declared in intel_panel.h, which is
+included by this file, so this forward declaration is redundant and can be
+dropped.
 
-<div dir=3D"ltr">v4 posted here:<br><a href=3D"https://lore.kernel.org/inte=
-l-gfx/20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com/"=
->https://lore.kernel.org/intel-gfx/20261214081631.1543137-1-cengjianeng@hua=
-qin.corp-partner.google.com/</a><br><br>Changes in v4:<br>- Update the quir=
-k panel IDs to the production panels (CSOT<br>=C2=A0 MNE007DX1-3, CSOT MNE0=
-07QB5-2, TMA TM140ADXY03), and adjust the<br>=C2=A0 MNE007QB5-2 entry comme=
-nt: its EDID preferred timing is already the<br>=C2=A0 highest refresh rate=
- one, the entry only drives the i915 anchor.<br>- Fix an unused variable wa=
-rning in intel_panel_fixed_mode_vrr_highest().</div><br><div class=3D"gmail=
-_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Wed,=
- Dec 9, 2026 at 5:36=E2=80=AFPM cengjianeng &lt;<a href=3D"mailto:cengjiane=
-ng@huaqin.corp-partner.google.com">cengjianeng@huaqin.corp-partner.google.c=
-om</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex=
-">From: Jianeng Ceng &lt;<a href=3D"mailto:cengjianeng@huaqin.corp-partner.=
-google.com" target=3D"_blank">cengjianeng@huaqin.corp-partner.google.com</a=
->&gt;<br>
-<br>
-Some eDP panels advertise the same native resolution at several refresh<br>
-rates and mark the lowest one as the preferred timing. The pipe then has<br=
->
-to be anchored on the low refresh rate clock family, and because VRR can<br=
->
-only stretch the vblank down, every seamless switch to the high refresh<br>
-rate becomes a full modeset with a link retrain, visible as a blink.<br>
-<br>
-v3 splits the fix in two patches:<br>
-<br>
-- drm/edid adds a quirk that promotes the highest refresh rate mode of<br>
-=C2=A0 the preferred mode&#39;s resolution to be the preferred mode, so the=
-<br>
-=C2=A0 driver already gets a usable anchor from mode probing.<br>
-<br>
-- drm/i915 anchors the pipe on the highest refresh rate fixed mode when<br>
-=C2=A0 the pipe is enabled, gated on the same quirk.<br>
-<br>
-This replaces the single i915-only patch sent earlier. Compared to it:<br>
-<br>
-- The anchor no longer changes intel_panel_fixed_mode_vrr() selection<br>
-=C2=A0 unconditionally when vrr_ref_mode is NULL. Closest-vrefresh selectio=
-n,<br>
-=C2=A0 and with it the lower clock fixed modes for power saving, is kept on=
-<br>
-=C2=A0 every other path. The anchor is applied at a single point, only when=
-<br>
-=C2=A0 crtc_state-&gt;hw.enable is set, and only for quirked connectors tha=
-t<br>
-=C2=A0 report at least two fixed modes of the same resolution inside the VR=
-R<br>
-=C2=A0 range.<br>
-<br>
-- The resolution comparison that made every panel fitter scaled mode<br>
-=C2=A0 fall through is gone. The anchor candidate is validated with<br>
-=C2=A0 intel_panel_mode_valid() and must still map to itself.<br>
-<br>
-- DisplayID handling is added, since DisplayID can provide the preferred<br=
->
-=C2=A0 mode both before and after the base EDID block.<br>
-<br>
-On the preferred mode being &quot;removed&quot;: the fixup is scoped to the=
- quirk<br>
-and only moves DRM_MODE_TYPE_PREFERRED between modes of the same<br>
-resolution, so the preferred mode concept is unchanged for every other<br>
-panel.<br>
-<br>
-Fastboot: the refresh rate programmed by firmware could not be read back<br=
->
-on these panels. Entering from fastboot to the desktop does not produce a<b=
-r>
-blink, which is what the mismatched case looks like on these panels,<br>
-since every switch to the high refresh rate clock family becomes a full<br>
-modeset with a link retrain.<br>
-<br>
-Tested on BOE NE140QD0-ML1, BOE NS140WU1-M62, CSOT MNE007DX1-1,<br>
-CSOT MNE007QB5-1 and TMA TM140ADXY02: the 60Hz &lt;-&gt; 120Hz switch stays=
-<br>
-seamless in both directions, including after resume.<br>
-<br>
-Signed-off-by: Jianeng Ceng &lt;<a href=3D"mailto:cengjianeng@huaqin.corp-p=
-artner.google.com" target=3D"_blank">cengjianeng@huaqin.corp-partner.google=
-.com</a>&gt;<br>
-<br>
-cengjianeng (2):<br>
-=C2=A0 drm/edid: prefer the highest vrefresh native mode for adaptive sync<=
-br>
-=C2=A0 =C2=A0 panels<br>
-=C2=A0 drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel=
-<br>
-<br>
-=C2=A0drivers/gpu/drm/drm_edid.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0| 166 +++++++++++++++++++++<br>
-=C2=A0drivers/gpu/drm/i915/display/intel_panel.c | 152 ++++++++++++++++++-<=
-br>
-=C2=A0include/drm/drm_edid.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A08 +<br>
-=C2=A03 files changed, 323 insertions(+), 3 deletions(-)<br>
-<br>
--- <br>
-2.34.1<br>
-<br>
-</blockquote></div>
+[ ... ]
 
---000000000000be3f36066293ecee--
+> +static bool panel_has_mrr_fixed_modes(struct intel_connector *connector)
+> +{
+> +	const struct drm_display_mode *mode1;
+> +
+> +	list_for_each_entry(mode1, &connector->panel.fixed_modes, head) {
+> +		const struct drm_display_mode *mode2 =3D mode1;
+> +
+> +		list_for_each_entry_continue(mode2, &connector->panel.fixed_modes, hea=
+d) {
+> +			if (mode1->hdisplay !=3D mode2->hdisplay ||
+> +			    mode1->vdisplay !=3D mode2->vdisplay)
+> +				continue;
+> +
+> +			if (intel_vrr_is_in_range(connector, drm_mode_vrefresh(mode1)) &&
+> +			    intel_vrr_is_in_range(connector, drm_mode_vrefresh(mode2)))
+> +				return true;
+> +		}
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Should this check drm_mode_vrefresh(mode1) !=3D drm_mode_vrefresh(mode2)?
+
+is_alt_fixed_mode() allows multiple fixed modes with the same resolution and
+refresh rate (differing in blanking or sync polarity), so a panel with two
+same-rate modes in the VRR range will trigger anchoring even though it does
+not expose different refresh rates.
+
+[ ... ]
+
+> +static const struct drm_display_mode *
+> +panel_anchor_fixed_mode(struct intel_connector *connector)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +	int target_clock =3D 0;
+> +	enum drm_mode_status status;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		if (!intel_vrr_is_in_range(connector, drm_mode_vrefresh(fixed_mode)))
+> +			continue;
+> +
+> +		if (!best_mode ||
+> +		    drm_mode_vrefresh(fixed_mode) > drm_mode_vrefresh(best_mode))
+> +			best_mode =3D fixed_mode;
+> +	}
+> +
+> +	if (!best_mode)
+> +		return NULL;
+> +
+> +	status =3D intel_panel_mode_valid(connector, best_mode, &target_clock);
+> +	if (status !=3D MODE_OK || target_clock !=3D best_mode->clock) {
+> +		drm_dbg_kms(connector->base.dev,
+> +			    "[CONNECTOR:%d:%s] VRR anchor mode " DRM_MODE_FMT
+> +			    " rejected (%d, clock %d)\n",
+> +			    connector->base.base.id, connector->base.name,
+> +			    DRM_MODE_ARG(best_mode), status, target_clock);
+> +		return NULL;
+> +	}
+
+[Severity: Low]
+Can this rejection branch ever be reached?
+
+The loop above selects best_mode from connector->panel.fixed_modes using
+strict >, so no earlier entry in the list has the same vrefresh.
+intel_panel_mode_valid() calls intel_panel_fixed_mode(), which scans the
+same list with strict < on vrefresh distance, so it always maps best_mode
+back to itself and returns MODE_OK with target_clock =3D=3D best_mode->cloc=
+k.
+
+> +
+> +	return best_mode;
+> +}
+
+[Severity: Medium]
+Can panel_anchor_fixed_mode() force a pixel clock that exceeds DP link, DSC,
+or dotclock limits?
+
+connector->panel.fixed_modes is populated directly from the EDID without
+filtering by link or clock constraints; intel_dp_mode_valid() enforces
+intel_dp_mode_valid_m_n() and intel_dp_mode_valid_format() only after
+intel_panel_mode_valid(). On a quirked panel where 120Hz exceeds current
+link limits (for example after a link training fallback) while 60Hz is
+valid, anchoring on 120Hz causes intel_dp_compute_formats() to reject a
+valid 60Hz modeset with -EINVAL with no fallback.
+
+[ ... ]
+
+> +static const struct drm_display_mode *
+> +intel_panel_fixed_mode_vrr_highest(struct intel_connector *connector,
+> +				   const struct drm_display_mode *mode)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		int fixed_mode_vrefresh =3D drm_mode_vrefresh(fixed_mode);
+> +
+> +		if (!intel_vrr_is_in_range(connector, fixed_mode_vrefresh))
+> +			continue;
+> +
+> +		if (!is_vrr_compatible(fixed_mode, mode))
+> +			continue;
+> +
+> +		if (fixed_mode->hdisplay !=3D mode->hdisplay ||
+> +		    fixed_mode->vdisplay !=3D mode->vdisplay)
+> +			continue;
+> +
+> +		if (!best_mode ||
+> +		    fixed_mode_vrefresh > drm_mode_vrefresh(best_mode))
+> +			best_mode =3D fixed_mode;
+> +	}
+
+[Severity: Medium]
+Does replacing a lower-refresh VRR-compatible fixed mode with the highest
+refresh mode in the same clock family alter exact fractional timings on
+non-quirked panels?
+
+If a panel exposes 120.00Hz and 59.94Hz in the same pixel clock family,
+requesting 59.94Hz now picks the 120Hz fixed mode. Because
+fixed_mode_vrefresh (120) differs from vrefresh (60),
+intel_panel_compute_config_vrr() recomputes vtotal and vsync from
+integer-rounded drm_mode_vrefresh(), overwriting the exact 59.94Hz EDID
+timings with a rounded 60.00Hz timing. This path runs on all VRR panels,
+contradicting the commit message claim that unquirked panels are unaffected.
+
+> +
+> +	return best_mode ?: intel_panel_fixed_mode(connector, mode);
+> +}
+
+[Severity: High]
+Can intel_panel_fixed_mode_vrr_highest() return a fixed mode slower than
+requested or outside the panel VRR range?
+
+The loop omits a fixed_mode_vrefresh < drm_mode_vrefresh(mode) check, and
+the fallback to intel_panel_fixed_mode() drops both intel_vrr_is_in_range()
+and fixed_mode_vrefresh >=3D vrefresh. On a 48-120Hz VRR panel with 60Hz and
+120Hz fixed modes, requesting a panel-fitted 1280x720@75Hz mode falls back
+to the 60Hz mode, causing intel_panel_compute_config_vrr() to shrink
+adjusted_mode->vtotal below vdisplay and program illegal VTOTAL < VACTIVE
+timings and a wrapped negative guardband into TRANS_VRR_CTL.
+
+Because intel_panel_fixed_mode_vrr() delegates here unconditionally when
+vrr_ref_mode is NULL, this regression affects all VRR panels, not just
+quirked ones.
+
+[ ... ]
+
+> @@ -97,6 +213,23 @@ intel_panel_fixed_mode_vrr(struct intel_connector *co=
+nnector,
+>  	    !intel_vrr_is_in_range(connector, drm_mode_vrefresh(vrr_ref_mode)))
+>  		return NULL;
+> =20
+> +	/*
+> +	 * Without a vrr_ref_mode anchor the pipe at the highest vrefresh mode
+> +	 * of the family of the requested mode, so that a later seamless switch
+> +	 * to a higher vrefresh does not need a full modeset.
+> +	 */
+> +	if (!vrr_ref_mode)
+> +		return intel_panel_fixed_mode_vrr_highest(connector, mode);
+> +
+> +	/*
+> +	 * A seamless update cannot change the resolution, that would need a
+> +	 * full modeset. Modes of another resolution are still compatible when
+> +	 * the sync polarity flags differ only, so filter them out explicitly.
+> +	 */
+> +	if (mode->hdisplay !=3D vrr_ref_mode->hdisplay ||
+> +	    mode->vdisplay !=3D vrr_ref_mode->vdisplay)
+> +		return NULL;
+
+[Severity: Medium]
+Does this resolution check break seamless VRR refresh-rate switches whenever
+panel-fitter scaling is active?
+
+When intel_panel_compute_config_vrr() runs, adjusted_mode still holds the
+userspace-requested scaled resolution (for example 1280x720), while
+old_crtc_state->hw.adjusted_mode holds the native panel fixed mode (for
+example 1920x1080). This check rejects every scaled mode, dropping the
+vrr_ref_mode clock-family constraint and causing !allow_modeset fastsets to
+fail with -EINVAL on panels whose refresh rates use different pixel clocks.
+
+The comment above is also inaccurate: is_vrr_compatible() uses
+DRM_MODE_MATCH_TIMINGS_VRR, and drm_mode_match_timings_vrr() already
+requires hdisplay and vdisplay to match.
+
+[ ... ]
+
+> @@ -246,11 +378,24 @@ static int intel_panel_compute_config_vrr(struct in=
+tel_atomic_state *state,
+>  	const struct drm_display_mode *fixed_mode =3D NULL;
+>  	int vrefresh, fixed_mode_vrefresh;
+> =20
+> +	/*
+> +	 * On panels whose EDID preferred timing is not the highest refresh
+> +	 * rate one, anchor the pipe on the highest refresh rate fixed mode
+> +	 * whenever it is (re)enabled. This keeps the pipe on the same clock
+> +	 * family as the seamless switches that follow, including after a
+> +	 * suspend/resume cycle which re-enables the pipe with a full modeset.
+> +	 */
+> +	if (crtc_state->hw.enable &&
+> +	    drm_edid_has_quirk(&connector->base,
+> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+> +	    panel_has_mrr_fixed_modes(connector))
+> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
+
+[Severity: High]
+Can bypassing intel_panel_fixed_mode_vrr() here let an unvalidated userspace
+refresh rate reach the vtotal division in intel_panel_compute_config_vrr()?
+
+Because panel_anchor_fixed_mode() does not check
+intel_vrr_is_in_range(connector, vrefresh) or fixed_mode_vrefresh >=3D vref=
+resh
+on adjusted_mode, out-of-range modes no longer fall back to
+intel_panel_compute_config_fixed_rr(). A crafted mode submitted via
+DRM_IOCTL_MODE_ATOMIC (even with TEST_ONLY, using e.g. htotal =3D 37,
+vtotal =3D 1, DRM_MODE_FLAG_INTERLACE, which intel_dp_compute_config() reje=
+cts
+only after intel_panel_compute_config()) can overflow 32-bit
+adjusted_mode->htotal * vrefresh to 0 when the anchor htotal is a multiple
+of 128, triggering a divide-by-zero oops in DIV_ROUND_CLOSEST().
+
+For ordinary out-of-range modes, requesting a rate above the anchor (such as
+240Hz on a 120Hz panel) shrinks vtotal below vdisplay and programs illegal
+VTOTAL < VACTIVE timings and a wrapped negative guardband into TRANS_VRR_CT=
+L,
+while a very low rate (such as 2Hz) silently truncates u16
+adjusted_mode->vtotal.
+
+> +
+>  	/*
+>  	 * Attempt a VRR based refresh rate change if possible
+>  	 * when userspace has forbidden a full modeset.
+>  	 */
+> -	if (!state->base.allow_modeset) {
+> +	if (!state->base.allow_modeset && !fixed_mode) {
+
+[Severity: Medium]
+Does anchoring before the !state->base.allow_modeset path break fastboot
+takeover and seamless commits on quirked panels?
+
+intel_atomic_check_config() only calls intel_modeset_pipe_config() when
+new_crtc_state->hw.enable is true, so crtc_state->hw.enable is always true
+here and does not gate anchoring on pipe enable or resume transitions. When
+firmware boots on the lower-clock EDID preferred timing,
+panel_anchor_fixed_mode() overrides fixed_mode before the vrr_ref_mode
+lookup runs, changing crtc_clock/port_clock and causing
+intel_pipe_config_compare() to reject !allow_modeset fastsets with -EINVAL
+or force a full modeset blink.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214081631.1543=
+137-1-cengjianeng@huaqin.corp-partner.google.com?part=3D2
