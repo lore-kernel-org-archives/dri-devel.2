@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A008A606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 05:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAC4606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 05:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=microsoft-noreply@microsoft.com header.a=rsa-sha256 header.s=s1024-meo header.b=n/nDLj8e
+	dkim=pass (1024-bit key) header.d=microsoft.com header.i=microsoft-noreply@microsoft.com header.a=rsa-sha256 header.s=s1024-meo header.b=o2HSTNH/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A9F810E127;
-	Mon, 14 Dec 2026 05:04:59 +0000 (UTC)
-Received: from DUZPR83CU001.outbound.protection.outlook.com
- (mail-northeuropeazon11022076.outbound.protection.outlook.com [52.101.66.76])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEFAF10E127
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 05:04:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED19010E04F;
+	Mon, 14 Dec 2026 05:14:41 +0000 (UTC)
+Received: from DU2PR03CU002.outbound.protection.outlook.com
+ (mail-northeuropeazon11021089.outbound.protection.outlook.com [52.101.65.89])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8432310E04F
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 05:14:35 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cNaO9iZD12hvwVR88wxNZ7odutPnLhd9EJbfn4Bi30vP8n/OuV3FaiYlal77RdrSZJAh0VEDzZihrf+b2m3SPZd0MBu19/rmyWA6l+P4oHhN7KPjijI28TNYMyOWeFohX+qNNishsHB2tdm8Pt0fYAirqulOL0mPDymj2eS3lQ/bLMV5x4ciEFIG9qJPO28gpOmUPK3307FDZ1E3JQs4Yqe/EyUjoBd71F8Jm163ooI8kBDRl+IaKu9uaybJlMfpJTVZ0hrGP/egv/GizQsKkaNd9p+OpVQTl44xfxW1MvDkp8qC2V9tNABqZBRMQszhO6UYaU6nSheLT1P0g1iHLw==
+ b=alk2ar1USGNBgKB3nbmRgbi1xuumneFgpcfDCsOkOoqfS543GdQK3P12dfB3yt2M5jRwoeRHAHBGGiVROqjF2P9lwA3aJOA8kYDSA3nMCCaUar9GooeKfJKUAB+eF3dPEn+D7s9ilO4uLcWiphw78oeH3B9zPQ4k6tNLVVqbhydp5DpYVjOEf4uq0Mg5zOn8AJ6SCR9oAZSVQbpXBIZS9yAcdLmH1YTi7jPTQVN8qhd1RwIZYVUHgqUhVeqw7mx1fm2eZZbFtXtZscGSmTwtKYryvkSVvBEMenilwNwJ5PPPc82ZoTlp0kV7n/yrE9okxXoImiFMp8QxSFbvkJFsHg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nYPBvuTPZsy9lg+YflhucIZ5HeLXfsyiMad6IXeM8n0=;
- b=KrLofdmuEW8bo9eSIrqs9kXFznhZ7NfJ7h0efsVE9JjjHlG/82gsuMEPdtPn9eh+BIM74e1G0IUhe7uUF16G1tbcT6p3QWJLAwUgS537SPsNK+zWaxK/NHFCZoYddhba+gNrfzYyUZTAL7DjOTL8NZdG44PsKRfTJDs5GDPIoPj0h7TSMGdD6IRyZxDTTNYN1Ka1BIeaXw6Rn/mxJ722ls+zPi9w/qrms8lXk/HDtSefHBhh9FX70f3ghcliYfXySSd2uecaIamNOmx9UAdFYaToWxDr8tuNm75kw/OBgWjtzDxgzrXA4JDkF9u9hvUi7TvVF3y+pUtRefTxotPAxA==
+ bh=+1d+yIaJoxWOf3X8p2dir37NYAXsAC4o6bG5amm05MI=;
+ b=W4spnlxdCzl7ieLfmzUfZm5OWIb+fifwq3OF4hXUkjb2FeyavK5UI73y2t8WPcxcdd0IvbQLWbGKcAN/OkjNQOhHpdhif+bKoKK+acleOlTHIa/6yeIhj0/ouV1lbULxsC56kSd4B893OQnUY/6BtgfKOv7jl1qEHEAah069Jmzw7qMiktqfHFAXsP+AXJagdD5N9tHNrc174PcNQtJcHms0x+3Z5Mv+sRQgEljdAo0jzeOBumoppi3qk0jEbsvUaD9SzcKf446AvNlAnVGSWpvNDfwSIKFsk/9GjHPKqSqyEbARBz2WvYWcnFx/bXhqpbKAA9yRkghtpFdT2pQpKg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
-Received: from outlook.office365.com (2603:10a6:d10:9c::20) by
- AM7PPF6DBABEF0E.EURP189.PROD.OUTLOOK.COM with HTTP via
- FR2P281CA0110.DEUP281.PROD.OUTLOOK.COM; Mon, 14 Dec 2026 05:04:49 +0000
+Received: from outlook.office365.com (2603:10a6:102:37d::22) by
+ AS8P189MB2418.EURP189.PROD.OUTLOOK.COM with HTTP via
+ PA7P264CA0421.FRAP264.PROD.OUTLOOK.COM; Mon, 14 Dec 2026 05:14:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; d=microsoft.com; s=s1024-meo;
- c=relaxed/relaxed; i=microsoft-noreply@microsoft.com; t=1797224689;
+ c=relaxed/relaxed; i=microsoft-noreply@microsoft.com; t=1797225273;
  h=from:subject:date:message-id:to:mime-version:content-type;
- bh=nYPBvuTPZsy9lg+YflhucIZ5HeLXfsyiMad6IXeM8n0=;
- b=n/nDLj8eiUR098DMKRzu/GIsjzlsnSSgjiyrmGauQAyfL/mxt7BHr+X1VTVWznuqu6+TXx+a+Tw
- ioQenqDwE9CT+BnuZ8X4bO5NtkPL8PvYAxu8Xdvstrx69FO8KqY8T0UYiyaZAVqiWiir/KGZFyaBb
- xEJWyxobal3AeWpjEMw=
+ bh=+1d+yIaJoxWOf3X8p2dir37NYAXsAC4o6bG5amm05MI=;
+ b=o2HSTNH/HXu7+8F2vM7wFYHAiQc/h6nCvJJ+Z/A8OpwvgD3qcxQTdAjz7ASQ7sYEW/LBWR8tqVz
+ 4ivuHIQoxE75I0I76N+GRnnvtgmesCh7qW6BuhCSmF76MOzVDX0F+S27cXyJO29HBesGhbVf7HVbn
+ XcECHLepJTLPRAZueuc=
 From: Microsoft <microsoft-noreply@microsoft.com>
-Date: Mon, 14 Dec 2026 05:04:49 +0000
+Date: Mon, 14 Dec 2026 05:14:33 +0000
 Subject: Finish creating your account
-Message-Id: <eur-cu03_69b0430e-acc3-4491-b512-7fe78c64f6a1@meo-prod.az.northeurope.microsoft.com>
+Message-Id: <eur-cu01_ef9df00e-34a5-463e-bf85-9a6b2a563016@meo-prod.az.westeurope.microsoft.com>
 To: dri-devel@lists.freedesktop.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="=-3vRLMJAClIbZHQX6pZtIGQ=="
+Content-Type: multipart/alternative; boundary="=-ngiBPg3/w32slqh4Uo2zBg=="
 X-MS-PublicTrafficType: Email
-client-request-id: e1d7dc87-49fa-42c2-9bb9-d2157c072ab1
-request-id: 4bd17f45-f3ec-846b-b613-c7fc9765b087
-X-MS-TrafficTypeDiagnostic: AM7PPF6DBABEF0E:EE_MeoEmail
+client-request-id: d6f91ff9-0feb-4c15-bb0d-e5f123d8303b
+request-id: 3d799b6f-0228-00c4-6a76-317e0900a3c3
+X-MS-TrafficTypeDiagnostic: AS8P189MB2418:EE_MeoEmail
 X-MS-Exchange-SenderADCheck: 0
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|61400799027|69100299015|7149299003|7049299003|3109299003|34036016|376014|586017|16102099003|18002099003|10067099003|7146999003|261026140227099003|261019143827099003|261019141927099003|261019132127099003|261019150727099003|261026121527099003|261022113327099003|261028144727099003|261022105027099003|261009223027099003|19003699004|56012099006|5143699018|13003099007|8096899003|4076899003|6143699003;
-X-Microsoft-Antispam-Message-Info: d62YPcGXBx9c8CsSFon4fEItzBjCRbhqpC9SxzBOxBZjK4rrHgVGAf6heR6+uSxL2VdYcfZl7ofA70yq4t6zTURKCBHWeiaYxZcfmLAM70Hpj+kwienoSkEuLupdVWA5CJAfuzl0wxPHOEghmwWBK5H31RVMpEdZ3PPoF80H1QrYgKCguLlUVYbUdLp28ELv3VUe2UkhOiRn7s58zllOcH/QqK0R2c8Do5GmJt36Z3xCqXSeaRT2upuoysbHyVlDNixdQi2deb/WCXsioLeNwcdv4yFapn4Y4Q2u9zQwpZKbT/i3AdA63zfGHIdJaPmu/xg4Ffff1I5kEGt45BRv+JEX0iLgVdE5+1AT+/7YPlwThtiVbT4qcS0OVlRLqA1fteqY3yH0cKcMgf2uuGCoBuStk0UaO64owRN4Nx5o+jXTnYtPjrjnyqDb+gPPXnQKijjxPnmpmX7yIVm4LsYpWxJne3jFBmS2xboAGcQRmc/9QkLdLh+igVA6c58vNzUAJbSDzgvdOC1T/Nw4/6s2LthhEsgHxuQD1MxICA2TcRkeY9+dHDw9txZCksEN+6v5xc57yrf4clEyeVjs5vmHgzrPmoE4TaXV2Gm5PSiH2M3Z7EP4NNgA8Z95ECb1fn9B9fAJO0rkFXTemdqdCkk0H8BV5ACAeRIbzxaTb3g3vp6r25Wy/oOXpTsjXbN3OHWRBv5QpkHTkH1BmZ8tLOHdzdh+YXv4q6ZUhhxBq+s+VP8=
+ ARA:13230040|3109299003|7049299003|69100299015|586017|34036016|376014|7149299003|61400799027|56012099006|5143699018|261009223027099003|19003699004|8096899003|4076899003|6143699003|13003099007|16102099003|18002099003|7146999003|261028144727099003|261022113327099003|261019132127099003|261019141927099003|261022105027099003|261026140227099003|261026121527099003|261019150727099003|261019143827099003|10067099003;
+X-Microsoft-Antispam-Message-Info: gQ4MayhlB6GTKTZZqEKFARwM7HRb6UKdr+s9CX4HGi10iequHyohwmmPgauaVmk7DV+7U8+4Hr0Rw/OhmUz8wN+ma7aJHK2IA8EKrj5yNzFQWj6d9Oqk7Cf2OioQEn60lUfuaQuppgF0lfVjo0eJus/yFgkpOF6bTqQJDuWiYtGD+RALtCHTg/A5uzKV4MgtKz0grGT3oPQflxP9Jq9M8vzO8ufMY9eNN1YMJ3ToI0STWHjv3FTL20Yf1jBDLvmRPNeESKpEUpDQY392zP53gTkZAHQscYHnPaSYCE8lKUZTFvsmlmKYfepd1VUs9SSAcnovIZvOArg8EKvOyGcCGmFcAY/Y+V1Gtn/JWi87ON5vNwkXjIIoDizkqw95fd4hC4X2j0WXDocSaNME6q4b4nvOsy53nVYGms3xK/skJh9BIZOJSi+iECWmUU4fZUdUC7TuyyT2LCLmfdqenvUwHGAPzdXDyxHhp6ntt3b5yECJU0Lf4SVNKDRRjEWDvOS3vHW7tGazm+dvuOkGiXiqmYjgS5cIkYnPCeVV9/XlAcHhOzzyHrmpM7OUSoXDjZv15n7ZYmJQpX0WSEQ4f8DznMm4vsGjopnNrbQeWOvLPzuFHkfd9fj4DuqKRgFKxBDow4KmzdjL8VaGETZ4t1IxI9/hqLWU8mEkF+X7SoCiT7tz1h4HPF3CGa3AVW3N/mgYreX22Ekh/67VsGpLIyuc/d7HOMXcrCOeBkeuruL7dBc=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(61400799027)(69100299015)(7149299003)(7049299003)(3109299003)(34036016)(376014)(586017)(16102099003)(18002099003)(10067099003)(7146999003)(261026140227099003)(261019143827099003)(261019141927099003)(261019132127099003)(261019150727099003)(261026121527099003)(261022113327099003)(261028144727099003)(261022105027099003)(261009223027099003)(19003699004)(56012099006)(5143699018)(13003099007)(8096899003)(4076899003)(6143699003);
+ SFS:(13230040)(3109299003)(7049299003)(69100299015)(586017)(34036016)(376014)(7149299003)(61400799027)(56012099006)(5143699018)(261009223027099003)(19003699004)(8096899003)(4076899003)(6143699003)(13003099007)(16102099003)(18002099003)(7146999003)(261028144727099003)(261022113327099003)(261019132127099003)(261019141927099003)(261022105027099003)(261026140227099003)(261026121527099003)(261019150727099003)(261019143827099003)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: de7WK8B9Nko2TO9N5g6x441DpVwtrXnsmK0RKQzrNtO8s4mye5u3Cewv3UI5NGir4csnHHj7wr/tNntRbK6eJaRTbXv0ew3vXFZEJFI9NTftwN9lnaA4QepbKxBl9GIg31u69JcA0ho+Smw/8oEywcGpkuJ4sB4ltFqqqc30gne6kMcLYdscvVwXg7R5Y6GYtb0J7bOYnVyWR32UH5KITRQ+HFKtCkV3ckblzyhIgexMCOtO+S/KEGTbF+L0Mgt98monQnSS3Rl3Glm98tluLxe89ScKjSOxfIQdyZ3Edn+Nsp2hnkVoxAecpzaBO+rkyXGk1DFCntJeDqr8eMWMYz0HLI78hzQiXdV0SYuM6t/ivzxYMXaCWhwgdrDobzwGl9OhLFaOZ0ZQHa8e/ya4b4gOJULS9YYulS0F15pHBmhbR8cyfQKjs+60IGsEuSbaV+hSWsE8Y2OIitA42l8Yi03GjKn8c9yGD27xWC0dcGwrpZDV8hVonboB+NdAm6f4QXQNnIqkMBqVsYl7hYOwEdlJmB25qAAzJ0Ddmvp1ZFvt1ZX2DzLHb0mFu82TcWzBdX/G1lPsFL8nrn4D575clCqBImSRtTDfOrz2mrUjkPLvUKPQNeJOujThefpyTLtRD/woiejKns8fZ0rwf8c1cg==
+X-MS-Exchange-AntiSpam-MessageData-0: vwXN57O+Gw7lI0fYY0n/Cz1DAuue26WFVYtfoz62D8EppEnrNHEculNDk3WPhKVDPFxdaQdykAYBNyuWW9Ait/73c9NZmRf/MvOl7RMjBCS2lj3YlZjBK7DN9lfL6oiA12YuDIHChDnlcsm6HbGu0O9hArIEmkwazlRZIPAU9ZN5NPBgSFBaS4BRu7S8VCVdsIIzGqo9xg2dItyxzXUw+WPigBXkHi0w9a7dbb2sxbwd18zCB6tzrdrh+gRatnB233B5DWq23jKmLLlU8hFaLoJa92jyrWZb5wJiSyR7zIt0waQsI6jo+NJ2XfTEpWlptfpzhWgz9wime2FaFL6VpJldhCfMdJ9pUB2Ys7/S2e4LJVoqGgph8DERAS/k9+eMtbq4OP3XgBSgqrohqo269eendbjs7nfHdO3WCsM0IJqD7mTDGzMjxneNW8PDZB1FPuEAM0THQqa56VUthT8xOeZHaKKp8e32KHXhaS0LXLXmA661tK5iTC9ZwPguSGTZhvhn8n3+m7qe95Csi5mMf7MyfDsN98jSutED2LGM33TPZpUC1Q2XF13zBDUao7M+l00bM7Q3SA/6CJzplDdkXEOlvgAfSyY2ECaDmk9HeQjEwBbaFFSh4eFZagyddpeRnL2AYPfgVNABANVQ0kZa6A==
 X-OriginatorOrg: meoeur01exo.onmicrosoft.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: HttpSubmission-AM7PPF6DBABEF0E
+X-MS-Exchange-CrossTenant-AuthSource: HttpSubmission-AS8P189MB2418
 X-MS-Exchange-CrossTenant-Id: 94aaa55f-12e2-4dd3-99c0-5b8a3210047b
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 05:04:49.8469 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 22e3bafe-7ccc-45d3-c995-08df599fc7f5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PPF6DBABEF0E
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 05:14:33.4793 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9ca224bd-ce62-4384-8505-08df59a123d0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8P189MB2418
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,7 +81,7 @@ X-Spam-Status: No, score=0.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-3vRLMJAClIbZHQX6pZtIGQ==
+--=-ngiBPg3/w32slqh4Uo2zBg==
 Content-Type: text/plain; charset=utf-8
 
 
@@ -92,7 +92,7 @@ Finish creating your account with your verification code
 Here is your verification code for Microsoft:
 
 
-873865
+812567
 ------
 
 To finish creating your account, enter this code on the sign-up page.
@@ -103,7 +103,7 @@ https://go.microsoft.com/fwlink/?LinkId=521839
 Microsoft Corporation, One Microsoft Way, Redmond, WA 98052
 
 Microsoft footer logo
---=-3vRLMJAClIbZHQX6pZtIGQ==
+--=-ngiBPg3/w32slqh4Uo2zBg==
 Content-Type: text/html; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -116,8 +116,8 @@ Content-Transfer-Encoding: quoted-printable
     <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
     <meta name=3D"eventId" content=3D"commerce-commercial-stores-signup-ux-=
 verification-code">
-    <meta name=3D"messageId" content=3D"69b0430e-acc3-4491-b512-7fe78c64f6a=
-1">
+    <meta name=3D"messageId" content=3D"ef9df00e-34a5-463e-bf85-9a6b2a56301=
+6">
     <meta name=3D"cloud" content=3D"AZ">
    =20
    =20
@@ -397,7 +397,7 @@ rd-break: keep-all;-ms-word-break: keep-all;font-weight: 400;line-height: 2=
                                     <h2 style=3D"font-weight: 600;margin-to=
 p: 0px;font-family: Segoe UI Semibold, SegoeUISemibold, Segoe UI, SegoeUI, =
 Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;word-break: keep-all;=
-hyphens: none;line-height: 32px;font-size: 24px;margin-bottom: 16px">873865=
+hyphens: none;line-height: 32px;font-size: 24px;margin-bottom: 16px">812567=
 </h2>
                                     <p style=3D"font-family: Segoe UI, Sego=
 eUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;margin-top: 0;wo=
@@ -425,8 +425,8 @@ eight: 10px">
 argin-top: 0px">
             <a class=3D"privacyStatement link" href=3D"https://eur.safelink=
 .emails.azure.net/redirect/?destination=3Dhttps%3A%2F%2Fgo.microsoft.com%2F=
-fwlink%2F%3FLinkId%3D521839&amp;p=3DbT02OWIwNDMwZS1hY2MzLTQ0OTEtYjUxMi03ZmU=
-3OGM2NGY2YTEmdT1hZW8mbD1md2xpbms%3D" target=3D"_blank" title=3D"Privacy Sta=
+fwlink%2F%3FLinkId%3D521839&amp;p=3DbT1lZjlkZjAwZS0zNGE1LTQ2M2UtYmY4NS05YTZ=
+iMmE1NjMwMTYmdT1hZW8mbD1md2xpbms%3D" target=3D"_blank" title=3D"Privacy Sta=
 tement" style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Ne=
 ue&quot;, Arial, sans-serif;color: #484644;text-decoration: underline;margi=
 n-top: 0px;margin-bottom: 12px;display: inline">Privacy Statement</a>
@@ -444,8 +444,8 @@ ction/shared/images/templates/shared/images/logos/microsoft-logo-2x.png" al=
 t=3D"Microsoft footer logo" style=3D"direction: ltr;height: 21px;display: b=
 lock;border-width: 0" border=3D"0">
         <img height=3D"" width=3D"" src=3D"https://eur.safelink.emails.azur=
-e.net/trackingpixel/?p=3DbT02OWIwNDMwZS1hY2MzLTQ0OTEtYjUxMi03ZmU3OGM2NGY2YT=
-EmdT1hZW8%3D" alt=3D"" role=3D"presentation" style=3D"direction: ltr;positi=
+e.net/trackingpixel/?p=3DbT1lZjlkZjAwZS0zNGE1LTQ2M2UtYmY4NS05YTZiMmE1NjMwMT=
+YmdT1hZW8%3D" alt=3D"" role=3D"presentation" style=3D"direction: ltr;positi=
 on: absolute">
     </td>
 </tr>
@@ -462,4 +462,4 @@ on: absolute">
 
 </body></html>=
 
---=-3vRLMJAClIbZHQX6pZtIGQ==--
+--=-ngiBPg3/w32slqh4Uo2zBg==--
