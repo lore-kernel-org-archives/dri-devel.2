@@ -2,74 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB847606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B98606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HW1gtdPM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lm11pVM3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4E7DF10F85B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 52F5D10F867;
 	Mon, 14 Dec 2026 17:23:41 +0000 (UTC)
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
- [209.85.128.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E4ED810EAEA
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 22:50:08 +0000 (UTC)
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bc36c77d2cso3804995e9.2
- for <dri-devel@lists.freedesktop.org>; Sat, 12 Dec 2026 14:50:08 -0800 (PST)
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
+ [74.125.82.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D4BB10E356
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:31:58 +0000 (UTC)
+Received: by mail-dy1-f169.google.com with SMTP id
+ 5a478bee46e88-38699cf08dfso4977731eec.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:31:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797115807; x=1797720607; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
- b=HW1gtdPMVwuhBoteW3JGYfX2dtSQyEAd/zY2WC12tgK4TeMz0Vu+xWrK+V8fB4JiXt
- CdBNfzjnzVN4nnYTIGvKG6s88gEnRDxNi67hSHPpCoRu/TsSP3qJW+Fl8aoSuZQB+XC8
- c7+fxwQ8X9nXCcAVJ+uRUdBlmsEfQ0mRLYpSW+XpjFASzMKC59gbYVSwKhwiEVYN6ATo
- UH4JvQ8WiPSWjmO3iJrzWcyZewgIS8hOVYkZcq/GZ2c1aOjEqiJ8c0Kw5fksUU1sKyr/
- /WKbMVHxB34Fn7BDbtpldeyHwR9vIv5ZaKDgPoxX6eZxLb6tIYg5Uz/zKdjxp5vYeNvs
- 5qVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797115807; x=1797720607;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797251517; x=1797856317; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
- b=KdgUUiVEL9CSrE81/6FXNnpdoT5suhaxAKOjh/xwzJTYuJr3EwBbTA7KX3aQECNQFf
- 6ExOslZLC2FlBpRou5XZQrzmxlPtG6C2D01LT0D7PzMRu0oL9JnzP8JEx9Ww5P2cWTC7
- Ldy5rKB/vT7EgCNjWW0z7Jb/ebug10W5hL7txqCHnbbh5nkROUZ16XZzumXzp+l7ESQi
- cIv7/6mnVpYCP4+hvU4XfGNyn2P1UuPlrG41tbjLed67hQD1pdhXR1lBZW7e4srLPOsU
- ACilKTpm4/G8V2vi8/ERcW/uhkN4Oa0bmPqOjuQXPOW2L2GNTEXJmsI59EYBn9dJ7t5H
- ctpQ==
+ bh=ZYLDCZ/AEzSzHNfuXD6WcGTpsci6O0yCQNzkmT+dIJ0=;
+ b=Lm11pVM3S3//d4eId9VFHl9v/+wpvZc4AQwKKEIhkBtK9132BZyMzHX9zP1IBzU22j
+ p7Wet3/rcMNnneusB9LJ+rbbMjgQGT+m9Bh0Xu/S/skk3KEj3fQ9zyxA8e2inxFG+UEQ
+ Eg0+TcE8nBdmFwJeaP+AnhEUazjskLMu4Xt1bL2jOpov8z0jGJu1GC0YwfD/0HRHGNKP
+ wO7VbcMO/g+MLON+lfCoKG7zlH5NCsbpRKmP+i14ghl47ecWOSOL2IAnCqFkfewMmZVe
+ KsK1rAzlid/m0kbe1BFjbBJasONJTvxR/863r0KvuOkEl00OaHBlNM0zY2zjmPstM5Ks
+ p7PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797251517; x=1797856317;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ZYLDCZ/AEzSzHNfuXD6WcGTpsci6O0yCQNzkmT+dIJ0=;
+ b=okrTq6OE3FKOZZBP/7zgL4pcyxNBXWgtxRZWBMsV9A6AM6OWhAeL22fXSfSzKeNsf/
+ vDLbvP/3sFfGZ5MZenZcqjnRI/G4+V6UQATJ+IltxHAgq384NKYH7arO2zj5C3NAQyWQ
+ eL6+SKtyOzn0zS0mBGd8abJPEXR/grZkeawasWCFh5CXto5iZGdV/+DzutWRZbWMXObY
+ DErFYyLsH4BX5qr1+fvGUq583hPf6rjGNnNNaccZm2z+sjfQPrZ2WvXVdp1kwHqJJKXp
+ pD53pzW9/jIgGHRwxqsXJkCf93uliPAy6pk3k4uO8POeVR6+iTH8v1ZH51E8jIuwuCOr
+ oO5w==
 X-Forwarded-Encrypted: i=1;
- AL+hErE2bOTqHQt6Gh45bj39ysX8c7qSpiOMaFlMbgZXyvbviRpSwZtiFFPO6F8A5qT472jVtWEnXkBhEOU=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/tLcjS1vTsshn8pGH+oU4jkpehdTkRgxXmEoUYEKcYjLd7mu5W
- f09B3I8s28IfKgi05lkLyhN0Ch1P/NWgBEeIpNs7AQ46A0th+5Vxk4WS
-X-Gm-Gg: AZFdTZf49aLYqUy1eQUfMsKnPhF64aOMuVAObcUpcmhvA30gwUYvmKI/QTASYBoeLG9
- weU/HlO/PUq1seBMfTxa3A+29vSctwivhvhaDFq9cN0ymbcdXwFiLN09ftWUaGdvj+b+i36xOc+
- ONiQenqqALIdqXSETkFD2jZRGunJ6nurkaE6qnfLHFCtxqzax7RReHkTM5abBjAVm1SLDB33tCZ
- Y9LjhHpGgxiXcMSmzktWLq7jcTb5+8up+VXZStlK6eV27kYQa/ZhAS9g7eUdfrV8ED/5hJ87afN
- Yoi9URdfQDR/4zaxpJC38XvDNMYqjWlFny42KTYMDEcTq+Z8H0aciSeAJyTVmDZmhIhKkF9qdon
- L5unAd8xDhQRZQ8rqQacs25Iw6tX8l+2RJybFB/uoOKWve9v6YjikHDXhrtGP5p5Be3Hv7XT45A
- dhvyJQ1Ac8lEF8FR6UCfVnHqmzaDVZaUYel98KZhzMA1R4+A6zy7+lQVeRSUKg56bi83fKHo2Kz
- s2AzHrLFMES8xlgXDHRWFZJohPfHQuGasTFH+oIOP+H8nCqdQdzBQGjlT+T2kzyv01ebqqA+2R1
- uOG9aBrGF6y0Hd5DIa8v+n3ZRRdQuH1CtOY4dsdzhfK58OUdvo8ECHM=
-X-Received: by 2002:a05:600c:1988:b0:4bb:f74e:eafc with SMTP id
- 5b1f17b1804b1-4bc34d74314mr51475085e9.31.1797115807076; 
- Sat, 12 Dec 2026 14:50:07 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
+ AL+hErFELtclc/5OwQkTSdVvfoAAIF5tMKqHGRTQLjI3M1PJuo1rdKX/FSwHO2MvUG5TPdbMoPYXfMw2jBM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+bXrbUoziNvyPANz/C2RTrXBD9IX3JFPt9MePLB82102LciPrn
+ BQAyOv0fP4449p5l+KAyp/kUbxfaTGhEcO+akrOX8exX2NouRRbBraIf
+X-Gm-Gg: AZFdTZcv0zYFBde8h6LqIPxBu3edSgY9+KIh5miZlnoLPRMi1x8D4ikVy0ZoNfsckat
+ Xo4ZbMt5/vjUlSemuSFXa8aGwjrSmGmGtgDGpOctAWcd73FFvOR5RINEG9nvn4Lm/L6R8aJtuNu
+ mAmGEzM6/RtEviSdGJsxRgbYErv1gcQ6GI/VltJBe0ETzOJTd4f2kfvNWubSXhsDHRxnQZI/o8y
+ yLW2yDLvQycj8XM6HYujN6PvWoV8FjraqkpfdKJHUCJHYiFX9eGCGO2AWZJt5n2o5LNZn7fo5qy
+ YaZDIL94BJnigjzwrXcvcveef6bzseguBSTgcLiS/EsNwIpaNHfVWLSTt+7jcmSamBiNxthHAPt
+ 1F5LQcyY+trRGQ7+WZMUN2jbOGaouWb20skgJOXZ7BM1IqXA0e9QzqSdSgcKJjVmFe+L89uTYMH
+ OzuNKiHkLQlS9XQBhLbeA/7Knh29wXRyS26KiXyKRoGvg6MqkUf2LoMT4ar/RskkL73koUF6iB4
+ BDBYsx1se90K26AhNVrNFoHHRQ+XoQNPNWDLQEYETSZhmo/bTa078AY+ZvM5EeywqY3v3Ir5L04
+ PFXmgYHEblN+YpQjReYRYkF6zRclc0nr6FsbAmZbSZcVmL3iFLIbyv90SZKIclFExWTxUAUcDXY
+ NghmNwHt6LKjocs7xE+M7
+X-Received: by 2002:a05:7300:5b83:b0:386:fbc1:95ca with SMTP id
+ 5a478bee46e88-389fc97a7c4mr7794722eec.33.1797251517345; 
+ Mon, 14 Dec 2026 04:31:57 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.00
+ a92af1059eb24-1b622170382sm21393173c88.15.2026.12.14.04.31.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 14:50:06 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org
-Cc: javierm@redhat.com, devarsht@ti.com, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] drm/solomon: Add SSD2677 e-paper driver
-Date: Sat, 12 Dec 2026 22:48:12 +0000
-Message-ID: <20261212224815.548589-1-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ Mon, 14 Dec 2026 04:31:56 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Sidong Yang <sidong.yang@furiosa.ai>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 0/7] accel/rocket: Fix teardown with a job on the NPU
+Date: Mon, 14 Dec 2026 12:31:21 +0000
+Message-ID: <20261214123125.1896111-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
+References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -85,46 +96,68 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a DRM driver for the Solomon SSD2677 e-paper controller,
-with the Good Display GDEH0576T81 panel (920x680) of the Veidoo E7
-e-book reader.
+Hi Arun,
 
-The panel is driven in black and white. Updates only send the damaged
-area and use the fast differential waveform, and enabling the CRTC does
-a full 4-grey update. The waveforms are stored in the controller.
+I ran v4 on an RK3588 laptop (YourLand CodeBook), v7.4-rc6 with all
+seven patches, rocket as a module, NPU at 200 MHz, MobileNetV1 through
+Teflon. Patch 7 needed one line by hand: 7.4-rc6 allocates rdev->cores
+with devm_kzalloc_objs(), which I replaced with your drmm_kcalloc().
+No KASAN. Each client alternates two pictures and checks every output,
+so a job that never ran shows up.
 
-Patch 1 is the same as patch 1 of the SSD16xx e-paper series from TI
-(v3), which also adds the Good Display vendor prefix and is not merged
-yet. Whichever lands first, the other can drop it.
+SIGKILL during inference, counts from dmesg:
 
-Tested on the Veidoo E7 (RK3126). Its device tree will be sent
-separately.
+                 kills  job timeouts  IOMMU stall/paging  iommu.c:157
+  v7.4-rc6        10        8             25 / 16              7
+  with v4         40        0              0 / 0               0
 
-Pablo Mazzini (3):
-  dt-bindings: vendor-prefixes: Add Dalian Good Display Co., Ltd.
-  dt-bindings: display: Add Solomon SSD2677
-  drm/solomon: Add SSD2677 e-paper driver
+Clean too: unbinding core 1 mid-inference with one client, and clients
+opening while core 1 binds.
 
- .../bindings/display/solomon,ssd2677.yaml     |  73 +++
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- MAINTAINERS                                   |   7 +
- drivers/gpu/drm/solomon/Kconfig               |  14 +
- drivers/gpu/drm/solomon/Makefile              |   1 +
- drivers/gpu/drm/solomon/ssd2677.c             | 593 ++++++++++++++++++
- 6 files changed, 690 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
- create mode 100644 drivers/gpu/drm/solomon/ssd2677.c
+Unbinding core 1 while three clients have jobs queued is not safe yet:
 
+- Wrong results with nothing in dmesg: one inference returned the other
+  picture's output after 3.2 ms (a job that never ran; 11.7 ms is the
+  floor at 200 MHz), another returned class 802 instead of 653.
+- After that round's rebind, brcmfmac started reporting SDIO errors
+  (-110). At the next unbind the SoC wedged:
 
-base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
--- 
-2.53.1
+    rockchip-pm-domain fd8d8000.power-management:power-controller: failed to set idle on domain 'npu1', val=0
+    mmc0: cqhci: timeout for tag 0, qcnt 27
+    mmc0: Reset 0x4 never completed.
+    mmc0: cache flush error -110
 
+  and the eMMC never came back.
+- On an earlier boot (NPU rail at 700 mV, left there by another
+  driver), the same case panicked:
+
+    rk_iommu fdaca000.iommu: FORCE_RESET command timed out
+    WARNING: drivers/iommu/iommu.c:157 at __iommu_group_set_core_domain+0x34/0x44
+    Workqueue: rocket-reset-1 rocket_reset_work [rocket]
+     iommu_detach_group+0x24/0x40
+     rocket_reset.part.0+0xb0/0xf0 [rocket]
+    rockchip-pm-domain fd8d8000.power-management:power-controller: failed to set idle on domain 'npu1', val=0
+    SError Interrupt on CPU4, code 0x00000000be000011 -- SError
+    pc : readl+0xc/0x20 [rocket]
+    lr : rocket_core_init+0x1e0/0x360 [rocket]
+     rocket_probe+0xf8/0x1e8 [rocket]
+     bind_store+0x7c/0xd0
+    Kernel panic - not syncing: Asynchronous SError Interrupt
+
+Both times npu1 failed to idle as it powered off, and the rebind (or
+another bus) paid for it; in the panic, the reset at unbind had first
+failed to reset core 1's IOMMU.
+I stopped there, as it takes the board's root disk with it; I didn't
+run the same case without the series, or narrow it to 5 or 7.
+
+Tested-by tags for 1 and 2 in replies to them.
+
+Thanks,
+Weihong
