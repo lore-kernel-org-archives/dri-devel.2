@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE58606A32D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA5C606A321
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZXQpvOGA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bVHdcArk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A543210EC69;
-	Mon, 14 Dec 2026 19:33:48 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E23CF10EC39;
- Mon, 14 Dec 2026 19:33:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ADBC310F9AA;
+	Mon, 14 Dec 2026 19:34:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DC82810EC43;
+ Mon, 14 Dec 2026 19:33:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276822; x=1828812822;
+ t=1797276836; x=1828812836;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=emEJQmKunBloYU8y39Mx2MgmMnQLUDACwF9wvp7n/bg=;
- b=ZXQpvOGAfjWw8iHUliEDioGaUxCQkkp5Y5w+HIkz58VEYdILT9L7QPxL
- yYsOeTk06yMHjQ5iH0Jdcy4ExMMabEY6/XZhBJOVsnoBL1FFZsAiRH6nG
- 4OwU+vbU3nFHkhv179IIItVAfKk/1aGLgbWU5m1btmqXyw2AnumhX2vRa
- j0yiijsqi8EOr5LPespPfGrxAYhl/5mIKenH6Ak3kPz0FNhGsSul59fZZ
- yxeYXpDBz5L64LtXj0xzb1EIsrsqGiEQbM56nU0lDlq8ZxLw96TJnOZh5
- tLWlgvLRyI0pLhVqhluYmJZ6z5es0g59/RSXQSaBM+7YL5HmST4Y54WU9 A==;
-X-CSE-ConnectionGUID: IPjdxqoWQ96rHDgS4th/sg==
-X-CSE-MsgGUID: CAkrvpyjSuCyMxP1p85PFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6329748"
+ bh=ItJBGf+MbrMIyAriaiWMLxJkxj9CpH9Q55qi6fOkyJk=;
+ b=bVHdcArkZfpkAd2ZbCmKfev0gJsvCj8hQsN9vGLL+S851hRh8dNDDQqY
+ nMdDZHBxsVz0x8NuFI7CGX2qZ2LUPXYvX9aSBaoq1qW1Hv3QXXusEOH+L
+ xeAaywhmtIqRIBW/JeBnhEXMszSh0P4evQp0xpIMxwc2XRM0kOGg7TLHB
+ AwbZAqrumy2b9GUCgIeT22hD7c6zGNJM769+GQ/VAI+5YE3pj0uUtP3sN
+ UAVV6OegbW6WMZ+dOC7ADK73rw9vB6I7jp+WvjpGWxBHH01+Vq5Sn1Z5s
+ j+3Qo2aCsQJgSN436JOJZ+8VxXR4M0y2gVjqsP3MeKrSlU4nnzFtlIMFP A==;
+X-CSE-ConnectionGUID: u9+i8VxMRBK7iF4xwa/ZTg==
+X-CSE-MsgGUID: +Iy057DdTFuBI7YMbhmUaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6285489"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6329748"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:33:41 -0800
-X-CSE-ConnectionGUID: W0cVcsilTJuGgxfo/IxqNA==
-X-CSE-MsgGUID: nKN5DkwEQ22A5Pon3/V/gg==
+   d="scan'208";a="6285489"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:33:55 -0800
+X-CSE-ConnectionGUID: tOeZ57U9Teint0NJ/HQIiw==
+X-CSE-MsgGUID: 84LJ5aMoQJyOfKxh4nsx8A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="18741125"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16945110"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.177])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:33:33 -0800
+ 14 Dec 2026 11:33:47 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -62,10 +62,10 @@ To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v3 01/16] PCI: Disable bridge window that cannot be reclaimed
- on BAR resize rollback
-Date: Mon, 14 Dec 2026 21:32:44 +0200
-Message-ID: <20261214193310.1954-2-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 02/16] PCI: Release all resources before restoring them in
+ BAR resize rollback
+Date: Mon, 14 Dec 2026 21:32:45 +0200
+Message-ID: <20261214193310.1954-3-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
@@ -92,40 +92,58 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pbus_reassign_bridge_resources() may assign and program a bridge window
-that was unassigned before the BAR resize. If the resize then fails, the
-rollback path restores the window as unassigned and pci_claim_resource()
-fails for it. pci_do_resource_release_and_resize() then skips programming
-the window, so the bridge keeps forwarding the address range that was
-released back to the resource tree.
+When BAR resize fails, pci_do_resource_release_and_resize() rolls back by
+releasing, restoring and claiming the resources one at a time. A resource
+that has not been released yet can block restoring another resource into
+its original place, which leaves some resources unassigned.
 
-Call pci_setup_one_bridge_window() when reclaiming a resource fails to
-disable the window.
+Release all saved resources first and only then restore and claim them.
 
 Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Cc: stable@vger.kernel.org
 ---
- drivers/pci/setup-bus.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/pci/setup-bus.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index 1a2050fe0403..b4891deb359b 100644
+index b4891deb359b..ed307b7a2021 100644
 --- a/drivers/pci/setup-bus.c
 +++ b/drivers/pci/setup-bus.c
-@@ -2508,8 +2508,11 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
+@@ -2495,16 +2495,29 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
+ 	 */
+ 	pci_rebar_set_size(pdev, resno, old);
+ 
++	/*
++	 * Release all resources first, otherwise a resource not yet released
++	 * could block restoring another resource into its original place.
++	 */
+ 	list_for_each_entry(dev_res, &saved, list) {
+ 		struct resource *res = dev_res->res;
+ 		struct pci_dev *dev = dev_res->dev;
+ 
+ 		i = pci_resource_num(dev, res);
+ 
+-		if (resource_assigned(res)) {
+-			release_child_resources(res);
+-			pci_release_resource(dev, i);
+-		}
++		if (!resource_assigned(res))
++			continue;
++
++		release_child_resources(res);
++		pci_release_resource(dev, i);
++	}
++
++	/* Restore parents before their children */
++	list_for_each_entry(dev_res, &saved, list) {
++		struct resource *res = dev_res->res;
++		struct pci_dev *dev = dev_res->dev;
++
++		i = pci_resource_num(dev, res);
  
  		pci_dev_res_restore(dev_res);
  
--		if (pci_claim_resource(dev, i))
-+		if (pci_claim_resource(dev, i)) {
-+			/* Disable the window left decoding the released range */
-+			pci_setup_one_bridge_window(dev, i);
- 			continue;
-+		}
- 
- 		if (i < PCI_BRIDGE_RESOURCES) {
- 			const char *res_name = pci_resource_name(dev, i);
 -- 
 2.47.3
 
