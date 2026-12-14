@@ -2,59 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DB1606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EBA606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:02:20 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D788610E0BC;
-	Mon, 14 Dec 2026 07:02:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFD6810E548;
+	Mon, 14 Dec 2026 07:02:14 +0000 (UTC)
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
  (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id 8C7E910E0BC
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:02:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTP id 9A65510E548
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:MIME-Version:Content-Transfer-Encoding; bh=x+H4QM0Pg1
- Ymy3F4f41l8oZYnQY+BJint6pcHrcwOL8=; b=zF8i3alTOdP2u/dMMQzLRxXW1L
- sDyhsKxTFarBm6r3xf13IUS3/UOSpVw/jFIn0ZoIW+fQk1hgMe+0g+OHPhH+tV/k
- biXKeBtFNLZBw5DmKz6/Q84pCr0wmZlmimK0/WBX9sgyG7s/wBK+6S1zoms05wgM
- /sczgP3KdOjOqKTyA=
+ Message-Id:MIME-Version:Content-Transfer-Encoding; bh=w5TtZFQOcl
+ jkb7GeXBPvKNhpbphuMHQpv7D+LS/wIRs=; b=tzUf6hYZu6qq84mw0oV5dxvyTw
+ 1WvYb1HHQ1geLQtlk1wItH6BpA1ZUDSrZc+KaAKlDdBQ5zWuEG6Hsrv515h+2BkU
+ 55Dc4TSfaRRgt+CHuepOH1QkLqm+z/0xbniAIgvP3QOXpwsTpKc0h82cEm6M/h8S
+ 9/UKfS0M/9WJDcj80=
 Received: from q.localdomain (unknown [113.200.174.117])
  by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id
- BbQMCkDmCZBDlB9rrUA+AA--.47837S4; 
- Mon, 14 Dec 2026 15:01:53 +0800 (CST)
+ BbQMCkDmCZBDlB9rrUA+AA--.47837S6; 
+ Mon, 14 Dec 2026 15:02:04 +0800 (CST)
 From: Shuo Qin <23159100078@stu.xidian.edu.cn>
 To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+Cc: Shixiong Ou <oushixiong@kylinos.cn>, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
  linux-kernel@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
  Cheng Wen <wencheng@xidian.edu.cn>,
  XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] fbdev: cirrusfb: Release resources on the last framebuffer
- reference
-Date: Mon, 14 Dec 2026 15:01:20 +0800
-Message-Id: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
+Subject: [PATCH] fbdev: matrox: Keep mappings alive until deferred removal
+ completes
+Date: Mon, 14 Dec 2026 15:01:22 +0800
+Message-Id: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BbQMCkDmCZBDlB9rrUA+AA--.47837S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxXFyDuF15Jw47ZrWkKrWrAFb_yoW7Jry5pF
- 45Cay5trZ8tF12gr4DC3W5ZFnYkFs7tryrCr47Ja9ayr13JrWFgFy8GFy0vFWrA393AF17
- XrW5tw1UC3WqkaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
- x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
- Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
- ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
- M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
- kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
- 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
- C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2Iq
- xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
- 106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
- xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
- xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
- Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU8EfOUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAAEss
+X-CM-TRANSID: BbQMCkDmCZBDlB9rrUA+AA--.47837S6
+X-Coremail-Antispam: 1UD129KBjvJXoWxZw1DCw17Ww1UJr43WF4xtFb_yoWrKFykpF
+ Z5JFyYkF98JF17WrsrAFWDX3WFk3WxJ345Kry2vFZa9rn8X3y8ZrWrXFWjqayfJ397Kr1x
+ Arnay3WUWr97uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUQj14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
+ kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
+ z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
+ 1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_
+ Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4
+ xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8
+ JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20V
+ AGYxC7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCF
+ x2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14
+ v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY
+ 67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2
+ IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_
+ Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUySoXUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAAGsu
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,152 +75,131 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An open file can keep fb_info alive past unregister_framebuffer().
-Releasing it in cirrusfb_cleanup() triggers the reference count warning
-and drops resources that the remaining users can still access.
+matroxfb_remove() marks the device dead and returns while the
+framebuffer is in use. The last close finishes removal. With managed
+resources, the driver core unmaps the registers and video memory as
+soon as the PCI remove callback returns. The console can still access
+the framebuffer in the meantime.
 
-Move the colormap, mappings and framebuffer cleanup to fb_destroy and
-keep the parent device alive until then. Track the VGA port reservation
-per device so a delayed cleanup only releases its own ports. Unmap the
-Laguna register window when present and balance PCI enablement on both
-failure and final cleanup.
+Restore explicit mapping and region management so that the existing
+deferred cleanup releases them. Hold a PCI device reference across
+deferred removal and balance pci_enable_device() on probe failure
+and final cleanup.
 
+Fixes: b2c3a91e2ba88 ("fbdev: matrox: Convert to managed PCI and ioremap API")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20260813130207.C1F8E1F000E9@smtp.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
 Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- drivers/video/fbdev/cirrusfb.c | 35 +++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ drivers/video/fbdev/matrox/matroxfb_base.c | 40 +++++++++++++++-------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusfb.c
-index 2693b5cc053f3e5bb65bc462cdee276e823de5a2..d9fcd04f69f5c2551ff11fd06cf7610efadc57ce 100644
---- a/drivers/video/fbdev/cirrusfb.c
-+++ b/drivers/video/fbdev/cirrusfb.c
-@@ -355,6 +355,7 @@ enum cirrusfb_dbg_reg_class {
- struct cirrusfb_info {
- 	u8 __iomem *regbase;
- 	u8 __iomem *laguna_mmio;
-+	bool ports_reserved;
- 	enum cirrus_board btype;
- 	unsigned char SFR;	/* Shadow of special function register */
- 
-@@ -1855,8 +1856,6 @@ static void cirrusfb_imageblit(struct fb_info *info,
+diff --git a/drivers/video/fbdev/matrox/matroxfb_base.c b/drivers/video/fbdev/matrox/matroxfb_base.c
+index 24d312c29fb64a8a98615f94e93dae7a6f31e5b0..c1890aca5054d352d7674ae9381b68fe437d47ea 100644
+--- a/drivers/video/fbdev/matrox/matroxfb_base.c
++++ b/drivers/video/fbdev/matrox/matroxfb_base.c
+@@ -374,6 +374,12 @@ static void matroxfb_remove(struct matrox_fb_info *minfo, int dummy)
+ 	unregister_framebuffer(&minfo->fbcon);
+ 	matroxfb_g450_shutdown(minfo);
+ 	arch_phys_wc_del(minfo->wc_cookie);
++	iounmap(minfo->video.vbase.vaddr);
++	iounmap(minfo->mmio.vbase.vaddr);
++	release_mem_region(minfo->video.base, minfo->video.len_maximum);
++	release_mem_region(minfo->mmio.base, minfo->mmio.len);
++	pci_disable_device(minfo->pcidev);
++	pci_dev_put(minfo->pcidev);
+ 	kfree(minfo);
  }
  
- #ifdef CONFIG_PCI
--static int release_io_ports;
--
- /* Pulled the logic from XFree86 Cirrus driver to get the memory size,
-  * based on the DRAM bandwidth bit and DRAM bank switching bit.  This
-  * works with 1MB, 2MB and 4MB configurations (which the Motorola boards
-@@ -1929,15 +1928,16 @@ static void cirrusfb_pci_unmap(struct fb_info *info)
- 	struct pci_dev *pdev = to_pci_dev(info->device);
- 	struct cirrusfb_info *cinfo = info->par;
+@@ -1708,14 +1714,10 @@ static int initMatrox2(struct matrox_fb_info *minfo, struct board *b)
+ 		goto fail;
+ 	}
+ 	memsize = b->base->maxvram;
+-	if (!devm_request_mem_region(&minfo->pcidev->dev, ctrlptr_phys, 16384,
+-				     "matroxfb MMIO")) {
++	if (!request_mem_region(ctrlptr_phys, 16384, "matroxfb MMIO"))
+ 		goto fail;
+-	}
+-	if (!devm_request_mem_region(&minfo->pcidev->dev, video_base_phys,
+-				     memsize, "matroxfb FB")) {
+-		goto fail;
+-	}
++	if (!request_mem_region(video_base_phys, memsize, "matroxfb FB"))
++		goto failCtrlMR;
+ 	minfo->video.len_maximum = memsize;
+ 	/* convert mem (autodetect k, M) */
+ 	if (mem < 1024) mem *= 1024;
+@@ -1725,19 +1727,19 @@ static int initMatrox2(struct matrox_fb_info *minfo, struct board *b)
+ 		memsize = mem;
+ 	err = -ENOMEM;
  
--	if (cinfo->laguna_mmio == NULL)
-+	if (cinfo->laguna_mmio)
- 		iounmap(cinfo->laguna_mmio);
- 	iounmap(info->screen_base);
- #if 0 /* if system didn't claim this region, we would... */
- 	release_mem_region(0xA0000, 65535);
- #endif
--	if (release_io_ports)
-+	if (cinfo->ports_reserved)
- 		release_region(0x3C0, 32);
- 	pci_release_regions(pdev);
-+	pci_disable_device(pdev);
- }
- #endif /* CONFIG_PCI */
- 
-@@ -1956,11 +1956,23 @@ static void cirrusfb_zorro_unmap(struct fb_info *info)
- }
- #endif /* CONFIG_ZORRO */
- 
-+static void cirrusfb_destroy(struct fb_info *info)
-+{
-+	struct cirrusfb_info *cinfo = info->par;
-+	struct device *dev = info->device;
-+
-+	fb_dealloc_cmap(&info->cmap);
-+	cinfo->unmap(info);
-+	framebuffer_release(info);
-+	put_device(dev);
-+}
-+
- /* function table of the above functions */
- static const struct fb_ops cirrusfb_ops = {
- 	.owner		= THIS_MODULE,
- 	.fb_open	= cirrusfb_open,
- 	.fb_release	= cirrusfb_release,
-+	.fb_destroy	= cirrusfb_destroy,
- 	__FB_DEFAULT_IOMEM_OPS_RDWR,
- 	.fb_setcolreg	= cirrusfb_setcolreg,
- 	.fb_check_var	= cirrusfb_check_var,
-@@ -2030,6 +2042,8 @@ static int cirrusfb_register(struct fb_info *info)
- 	/* sanity checks */
- 	assert(cinfo->btype != BT_NONE);
- 
-+	get_device(info->device);
-+
- 	/* set all the vital stuff */
- 	cirrusfb_set_fbinfo(info);
- 
-@@ -2063,6 +2077,7 @@ static int cirrusfb_register(struct fb_info *info)
- 
- err_dealloc_cmap:
- 	fb_dealloc_cmap(&info->cmap);
-+	put_device(info->device);
+-	minfo->mmio.vbase.vaddr = devm_ioremap(&minfo->pcidev->dev, ctrlptr_phys, 16384);
++	minfo->mmio.vbase.vaddr = ioremap(ctrlptr_phys, 16384);
+ 	if (!minfo->mmio.vbase.vaddr) {
+ 		printk(KERN_ERR "matroxfb: cannot ioremap(%lX, 16384), matroxfb disabled\n", ctrlptr_phys);
+-		goto fail;
++		goto failVideoMR;
+ 	}
+ 	minfo->mmio.base = ctrlptr_phys;
+ 	minfo->mmio.len = 16384;
+ 	minfo->video.base = video_base_phys;
+-	minfo->video.vbase.vaddr = devm_ioremap_wc(&minfo->pcidev->dev, video_base_phys, memsize);
++	minfo->video.vbase.vaddr = ioremap_wc(video_base_phys, memsize);
+ 	if (!minfo->video.vbase.vaddr) {
+ 		printk(KERN_ERR "matroxfb: cannot ioremap(%lX, %d), matroxfb disabled\n",
+ 			video_base_phys, memsize);
+-		goto fail;
++		goto failCtrlIO;
+ 	}
+ 	{
+ 		u_int32_t cmd;
+@@ -1952,6 +1954,13 @@ static int initMatrox2(struct matrox_fb_info *minfo, struct board *b)
+ 	return 0;
+ failVideoIO:;
+ 	matroxfb_g450_shutdown(minfo);
++	iounmap(minfo->video.vbase.vaddr);
++failCtrlIO:
++	iounmap(minfo->mmio.vbase.vaddr);
++failVideoMR:
++	release_mem_region(video_base_phys, minfo->video.len_maximum);
++failCtrlMR:
++	release_mem_region(ctrlptr_phys, 16384);
+ fail:;
  	return err;
  }
- 
-@@ -2072,10 +2087,6 @@ static void cirrusfb_cleanup(struct fb_info *info)
- 
- 	switch_monitor(cinfo, 0);
- 	unregister_framebuffer(info);
--	fb_dealloc_cmap(&info->cmap);
--	dev_dbg(info->device, "Framebuffer unregistered\n");
--	cinfo->unmap(info);
--	framebuffer_release(info);
- }
- 
- #ifdef CONFIG_PCI
-@@ -2100,7 +2111,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
- 	info = framebuffer_alloc(sizeof(struct cirrusfb_info), &pdev->dev);
- 	if (!info) {
- 		ret = -ENOMEM;
--		goto err_out;
-+		goto err_disable;
+@@ -2060,12 +2069,14 @@ static int matroxfb_probe(struct pci_dev* pdev, const struct pci_device_id* dumm
+ 		return -ENODEV;
  	}
+ 	pci_read_config_dword(pdev, PCI_COMMAND, &cmd);
+-	if (pcim_enable_device(pdev))
++	if (pci_enable_device(pdev))
+ 		return -1;
  
- 	cinfo = info->par;
-@@ -2140,7 +2151,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	minfo = kzalloc_obj(*minfo);
+-	if (!minfo)
++	if (!minfo) {
++		pci_disable_device(pdev);
+ 		return -ENOMEM;
++	}
+ 
+ 	minfo->pcidev = pdev;
+ 	minfo->dead = 0;
+@@ -2109,9 +2120,12 @@ static int matroxfb_probe(struct pci_dev* pdev, const struct pci_device_id* dumm
+ 
+ 	err = initMatrox2(minfo, b);
+ 	if (!err) {
++		/* The last close can run after PCI removal. */
++		pci_dev_get(pdev);
+ 		matroxfb_register_device(minfo);
+ 		return 0;
  	}
- #endif
- 	if (request_region(0x3C0, 32, "cirrusfb"))
--		release_io_ports = 1;
-+		cinfo->ports_reserved = true;
- 
- 	info->screen_base = ioremap(board_addr, board_size);
- 	if (!info->screen_base) {
-@@ -2163,7 +2174,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
- 
- 	iounmap(info->screen_base);
- err_release_legacy:
--	if (release_io_ports)
-+	if (cinfo->ports_reserved)
- 		release_region(0x3C0, 32);
- #if 0
- 	release_mem_region(0xA0000, 65535);
-@@ -2174,6 +2185,8 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
- 	if (cinfo->laguna_mmio != NULL)
- 		iounmap(cinfo->laguna_mmio);
- 	framebuffer_release(info);
-+err_disable:
 +	pci_disable_device(pdev);
- err_out:
- 	return ret;
+ 	kfree(minfo);
+ 	return -1;
  }
 -- 
 2.34.1
