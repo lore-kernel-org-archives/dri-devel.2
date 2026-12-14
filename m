@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEF4606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:12:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF0F606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=injuhkhL
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=vK7bfMqy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C60A610E81B;
-	Mon, 14 Dec 2026 14:12:41 +0000 (UTC)
-Received: from TYPPR03CU001.outbound.protection.outlook.com
- (mail-japaneastazon11022100.outbound.protection.outlook.com [52.101.126.100])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B2CB410E81B
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:12:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F0CF410F62D;
+	Mon, 14 Dec 2026 14:17:07 +0000 (UTC)
+Received: from OS8PR02CU002.outbound.protection.outlook.com
+ (mail-japanwestazon11022119.outbound.protection.outlook.com [40.107.75.119])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFE4D10F62D
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:17:00 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TwSETSLR6deYv2GfqPaoTZ3zoV64dsIq5+U8KzrXkPr2pxazZEhujn9M4xjK7DAl8r3r8pH2oNy5gH2GcHfvc2ghfUcaiVv7J5f1IzSeDQBbGfO3dV0jgYzO1RwzRDTesizz8XHsUnRfYz0ZuhNhJP57j/Y7CdBRBJMVfQaaP0GeF4NQodSTQAMWQ+jMlnMN8XgMJvUQoC4ekx/JPHsL+ub6PfAv73AQNp2DZnN/0UAFIXBkoup6gv1ya0FnlrnDuSeCGarmBZ94280gMLkl01xbtRh+rfvYjP5PDbkmJ0S8MDyORDekGy0CQpP+GwbKessBjGJKQHeXcCnAeMYEeQ==
+ b=D0Q277L1qGsdlOCjjlttby4RHCN9M6nMmfYQW7i0xe3oY3Zb4OjrgOCVIqpRIe+lNombDsU82faMm4j4FLuE+jfscqneZWCtXE2595kZF95aAJE+eiVDO0+M/qmRjit2VfI9GHNl08iR73xOtxWSm1Cj59C1ubHNJab7UXs9UwtuNTLWRhLk++rxhuB/vjVFYu7Y/gEHLkVlY7L6qd9LiihBvmNq8oGXz1qnw/EzxyX3H2bZm0NucX7YLJMTX8+H9lt3cdAyKpD/+Q1z/1BYTAFYTgTlPwBv8JQ4IbNT3g56WDFjDtIi+K6h7zf66msNv6NUNxUx2MV1HTviA6DRZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QGnji02gl7vmTQJevBHSCNLJeTrktC506RvcMYRrlbY=;
- b=w80f3iwjgTGyHCXNQcl46tn/arg2wgfviG8cJ41yLj5ZzqeV5BXkVPX1W4THI0ALgZUna1F8dhbeISQpU+Rofy7eCSLmh249Zdch0GYMqvEECmjBNMgf46KqmH2qszV4s0XKVWz0zIjYJ921Omr8x6CKvRzfVu/wsdPgujH4GFS2ih+LAk1CkLfWfSSGAtR5FrOSeBE+p4CHKqp+UoBnnvFxt+4hLdgBprnO+igwzQNuCOGOZ3UZtjiWWBT185UFB6JBWPzkGgRyNLTYegXGdxawgs/cdHTfsvnfbqAGoL5cI6RU2L1f31SvNB0l4fAKzSlT+dgRsz5qZcVpYpU4rQ==
+ bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
+ b=PCFUmIGsAazCyHqwlYL86OjK1KMkS7VjCHUXMXbDPFrwi5O3LGFhIQabHqJQshLtyB77OF4QfzARSlNQMQ4DKX31v4eAYIXfevahB69QcKXpubzApTPZT/ANbV18FgsGpVLjCrkDmajMqG2YWpAaxSDCF58usU0mAw0jIQYctc4nzpMgqx1vrL2uVlbcAO1rYR4mi9Oqe+LTSHxO8t9xNBoKi62j/B8wae/yD+feej1uA6SF3zuLrEWuFzFWpJj1n+RtTuS2ji5xOUqYM8QraCPn4IVF7G5D9E6MBnK7iymXW2ry2YEGriVNbbPp1JtbLJFU1hk/6BGc6D/Aqwn4qw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
  dkim=pass header.d=amlogic.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QGnji02gl7vmTQJevBHSCNLJeTrktC506RvcMYRrlbY=;
- b=injuhkhLBRT1aKkyn3ZnLRdZLgeVZEpMkEwfhJzNqtE3/xPVtBuvUQgooRVFtuW2mZWDtBy7nrhAs9+zSjyJ7B1jbgOq2VCErRc/8t73voqOmlnPpEypozhbljftNXbqDEM/9GM0lLWVOGEzjFQvUUqtgZ92/0V8YhO/ggnOxx1KkckakFQFlvqJyJjpamEL8KiMlKnKXcGJFFngqStH+2oHzpZRLCvYR1WYUhETEwoH5HB00k7wKUmpAB8rL8a2oHsWtgtf6FZoeaR/czvh4e2V0l9Tfs5S9jqAFWvQJDJ3DlYYlF47RcfbKSze1FM5ZesFHg6e7bGFn5ScaAYFMg==
+ bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
+ b=vK7bfMqy85hKsIadzftuq0mycPWoArw6sn5yNZTH6NOsB1IGYSs6h86ne+IbZnhIykdvHT+ZaOVTfEDgEihIPCzSPQ3w6Q+5TvlAF0yeoU8aW9wNxYEy51IWE12xKdd65oP0O/W8EWFu43PfMa6FTfDNMj+tjola3dq3ysu5DAZtVPjWwI5OfknRC1e0EjLsaCCi/qy+MHslRE6rj600j6X4V+Tzh8zMAHJ4cpLoa1pAncIB5vun15SJmCK97zI+aAzG916suGb651q4S+wb89EcxQeu8oC38RQYhXHUxEkmRy5MXlpPbOcEImTtaVxgA87Smks/MGu0WJSpVuu8CQ==
 Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
- by SI2PR03MB6662.apcprd03.prod.outlook.com with HTTP via P2P;
- Mon, 14 Dec 2026 14:12:31 +0000
+ by KUZPR03MB9783.apcprd03.prod.outlook.com with HTTP via P2P;
+ Mon, 14 Dec 2026 14:16:55 +0000
 Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
  ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
  ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 14:12:30 +0000
-Message-ID: <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
-Date: Mon, 14 Dec 2026 22:12:26 +0800
+ 14:16:55 +0000
+Message-ID: <bb4e217b-4c82-4eec-807b-696f7c1a88bb@amlogic.com>
+Date: Mon, 14 Dec 2026 22:16:50 +0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC/RFT v2 04/18] clk: meson: gxbb: enable rate setting
- for HDMI PLL
+Subject: Re: [PATCH RFC/RFT v2 06/18] clk: meson: gxbb: enable rate setting
+ for vid_pll_div
 To: Ronald Claveau <linux-kernel-dev@aliel.fr>,
  Neil Armstrong <neil.armstrong@linaro.org>,
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
@@ -55,79 +55,79 @@ Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
 References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-6-e23b60e8a3d8@aliel.fr>
 From: Chuan Liu <chuan.liu@amlogic.com>
-In-Reply-To: <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
+In-Reply-To: <20261212-aml_pll_clock-v2-6-e23b60e8a3d8@aliel.fr>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
- (2603:1096:4:194::9) To KL1PR03MB5778.apcprd03.prod.outlook.com
+X-ClientProxiedBy: SI3PR01CA0006.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::19) To KL1PR03MB5778.apcprd03.prod.outlook.com
  (2603:1096:820:6d::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|SI2PR03MB6662:EE_
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUZPR03MB9783:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ca533a3b-00d7-4df3-8392-01d644018bb5
-request-id: 4f42cfa6-2143-4bad-d886-08df59ec4a80
+client-request-id: a48c6ea8-d3cf-4464-8c61-ad6ed1065fa3
+request-id: a759f189-eaef-4f9e-2a1a-08df59ece837
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|7416014|376014|18002099003|921020|22082099003|10067099003|261021121427099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: xoA+ZET32zYLsMp5AewQ8ZY4C8LPXzErqb0LuDOy6VpXmjUW1fsZ884oRNJc5X2ePMO5gwP+zOFaP7l9KalOlaumuIDezFgp/mk9u34dLTbEHDmbexXwX4jidLY3L7l6PLNFaeKxeuyTJJmT7IiA6UIv9giUFXtKSSM4buKlancBFj+IbI7ZRE8wA8YipzCWLS69D3moc2STjiPzV2Uab4GayooeEzj1zPyh/ipVSfjHeyUbVWP6u+LDKjxWcFCUAluRugmiCvy2j8eijhjBv9SAKtQFuypceFJ8bbyUOUWxpbF1iKbsrn70rWNc26QaqHNlN7+1k13ZPk7vs/soXU771jdU5Go0strRMD3JcRCRZYMMV/90iupAL84C52YiRAIu+ge9B66+lxiRk/gQFwN8j9R6Af2Lyw5My4wGdgcRN6GQ1L+zesW8VQf3ZTS+U6H4UohmIUldyIUYh0Oe/2ozP251jjGqwQUMCJrJrBCu1R4xeJ0SbNrX8NkNuCY9fBzt9imCmq0xMmXppx7GIDY9GTemFTGH+1TKVobQZG+gRYBBtKPTz784jK0I3Z3Nv8koid7eZUyrFSqT/GqmIbkzdYBtX0fb7jvqa5hA+8KaQIwnprkaS91WZnDDv7OEKGoeRW3frXzV/aA0TAJTJkL+C6zuT/9/Io15eNLZZqKdI/EWmVIsCoSQWdeYPBri11L9QtepflgYdt0Gs+8dlQ==
+ ARA:13230040|366016|1800799024|7416014|376014|18002099003|22082099003|921020|261022075727099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info: Df+LpcT7jFeuhrtFQlzjJAaf179kHa4FuMCOgsVrg7405ditwjQg8KXbqQX4PaGuTHLEVXnZL43LREkQdgNKxu1rIEi3GCuoiNj1/wzS0W8nx9qqbJqxP04e1lXYK3PPk2n9ytuYbGJFQ0Q2RG950t/RBZiLiU1NbKzPu7TsL49alX9gnShTmNSPSDI/KciN4xUzc88OkpbIvlMMaTGRfvo8cPjQ1uwCanQgcpwqN1K20Jt1dCpcoA5J9MVCyRBL8ZDSM420S6PHyqal5Txh9d9nLfns05oB6wRBOFMCSP8iDyfnqzQqluEIWOyr9B6uAYBjXwsd/YwsKoU+z8QI6NsGuxPiQeCLzBoUck5c9jMFUIOq0LP0nyFYIJW4+1/DCkt4Z0/5av8wfEpnZLk7aqAjlHYBc0tNJ4fczJTqbslp7z1eTG9zUNINHvuNZQRqT2SUf3SBiJJRRAGJNCP0kj77pNBBcZXMVDdJyDe0+VS6oGVgQouKMrLjz/TfMmh56zPzmQF9O/efjz/vpXaf7oggPvyuhkyoTcmS1U3vwtZ9T1hqxcusqSYvGihYXYauMvrHA1shtB6guu9SnaiBtvo0mOknTeovpf1axz0hvZN9SkjzFee7e0Lgv+PfNjpSvX097ldN27oAXxDEUhlPd4sFMcYdHBmgN5iomSymq07iLpyyImVXDr+oWKOQR7Pxl44oCUZvkk5TzKDW5FCCjQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(7416014)(376014)(18002099003)(921020)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003)(11063799006)(3023799007);
+ SFS:(13230040)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(921020)(261022075727099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZUtnWnhvWmYwTE4vQXkrRDlLV3l3TGd0dTFDb3BKNE1Telh4a3lpNmRwblE2?=
- =?utf-8?B?eXVGTS80eWl1SjNwbFNFNkpPN1BzdTcweTh5SUExQkExM2hqWS9RVUV1RWFn?=
- =?utf-8?B?RGQ0dzdkUWo1OElpS0U2SjFxZlJCOFRwbnRhTWljdmhVQ29nZWxhYy8yQURY?=
- =?utf-8?B?Q05VYktibjAzNWRnNXpuZkFmdFVCVHRjVlJYNXBnNmdMc2xteldtdWxWOVMy?=
- =?utf-8?B?Q0ZQT0V5OG90WEZJejhEUS9CSnBIcDBJbmllcTA5ODJCQm9xSlZrOEVoR21L?=
- =?utf-8?B?Wk1yYm9iK2loQkE1ZC9YMmtweHNKaGRkMXBJMm5ONUJocHBTdzM0QTV5L1RW?=
- =?utf-8?B?dTNQQ3JLNVpxQVZMMXlFVkV2NURhbkxYYXpCUnVEWHlvQnpOMTNCaEcvYm4x?=
- =?utf-8?B?cHhBcS9SUm8xR0VNREZGTTFKQlVNa2QvNnNxWks1K1kvZUlMaXJndG0yY2Vv?=
- =?utf-8?B?WGc0SFY2dzJNd3JQNWJkaXpicUdDQys0by9raXFSaFJKN1FiL3RNSThqTE40?=
- =?utf-8?B?c29OcG5oZ1JzZmxjamlqblFveUM3dnErY0lqL3JEcjU4SHEzZkNwQU1GUzg5?=
- =?utf-8?B?dEhhRHcwUEFMQ29GRGg0dmtyVXBpWTNzRmprbHplZElNM2h3T2Z1SkFZUlRD?=
- =?utf-8?B?cy85dm44SEhDTXphbFdvWWhxZlBxcXlaWWZFNVJhMTlNa0RyR2wyWUtqSk44?=
- =?utf-8?B?N3FhOEJlODFzK2xvYUxtUVpRUk5SZENUQ1pmdnhoaUZ5MFloRGNUZ3B1Q3Vk?=
- =?utf-8?B?RjMxci9rL3BlRkE2MmdKbEduYWRmZk15d1dRTXRydU53b2R3UkszamlWVERk?=
- =?utf-8?B?SHVLZWttUVh1aDRMWm56V0xCbHl1bUlBVFdqMGFyd0NWN2tOY2lqNDNsTjgz?=
- =?utf-8?B?QjVFcWNxeU5hcUdRZlU5Nlhlbm50d1BTRmdBckpibXk3c1JWaWh5YWo1MExv?=
- =?utf-8?B?cU1vMjE5MnFSVnBCTXYrTEtaZGkrR3hoejdSZEdmVDdmUkZoOW9pY3BaY3hs?=
- =?utf-8?B?NDM2akMvS0EvSXAwR292WWlQU3NsanphT1hLSzJ5aHVDOTM4ZGZFckpHY2o3?=
- =?utf-8?B?cklZTURGK3diQWV3Y0hJM0llRkd4cHlkS0cxc2wrbmJBbFJUeDcxSWZ3WGkz?=
- =?utf-8?B?K0dWUzlBc0NwcktoZHZwQTRTTmxBdUl2ZFZ6dG51R29QV3NKYXIzcjl3ajNC?=
- =?utf-8?B?RlZFZ2V6a1VGandBdnNUcXJaSHUybkJadTZUZWIzRVpSdDYxUHZWM0c3UHJZ?=
- =?utf-8?B?ZXFFMlhQWFlUYitVK29lODRQMnNLQlJtY2ZTQkhiQjZnVXo2OU9SZWt5VVpa?=
- =?utf-8?B?UnZqUERnd1l2b0tvbWl0L29ZekFCeGU3VGlIYmI0OXhNOWMyOTJjYm82NVVh?=
- =?utf-8?B?bGRRTEtIdEl4VnRHTzFVK2p1TEtlWHdZNnQ4VFhNbzZySXFYVFBGQis3Wmdo?=
- =?utf-8?B?QTJldkVMaVJNL0pWZStHQ3VkTUZZenNmTHZRSWh3dTdZV3laYkp2dzgzd1Nn?=
- =?utf-8?B?UGtsNk5iNE9KV2NSWDFxNUVaYXR1MHpWQVJVY29CbkZycGVuSWJ0dWZqZzJs?=
- =?utf-8?B?WDM4emFiV3pZc3F6VHlPRmdOM3ovZ0xDMFNNd2tnTXVTOHFMYll4Y0VIWDV1?=
- =?utf-8?B?RWVUSUUyR1Q0V0FjN2thRHBMaUVUOFlMMU45ODZob3kvamhqeWlhaE9MT21P?=
- =?utf-8?B?WE1Xb2cwVEUyK0sxdURXNHd3K1B6VGNDY0s3K3d4bzJhWk5UMng1aUdPZm9B?=
- =?utf-8?B?ZHUvZnlwbndteFBNVjBMdFNXTlRFVWVlZUFLcEVQeDdJNHpmNjlidVRzdk9I?=
- =?utf-8?B?aDd4Z1lUWmswdFVFcVlGbnBJcWJXRHJ2cEJ2TjEyV3l3S3VMbDhUY3BIRGNB?=
- =?utf-8?B?TTg2bG1jTHpkQkpEbEt3ZWUvMGJzZmRFMTBJd256cGJtb05GNHRXK3pNRFZU?=
- =?utf-8?B?eldlUk1Na2gyYU90ak1jSzlSTG1zZG0vNXZRbzRtRWYyMEVabVlNQTIwOFZJ?=
- =?utf-8?B?U1Uybml1S2tiL0xJOHk1YU9pWG81TXo3OXIxeE1xNWh1T3BJWFFsWXRmN3VJ?=
- =?utf-8?B?ODI4eFNpdUJKbXFqWjBVRHlvODlLWGZ0Y25Pam1ZaENndThkVEltZGhKQkdj?=
- =?utf-8?B?WjRxR3Y5aFFSY2Q3QjU1RWx1aCtMbXhOcnJ4Q2lYcitkcS8va04zQWRjWDRE?=
- =?utf-8?B?Q0hmSGdPWllvVXB6UkhTRVZ0eEF0MklFcVR6a1ZQeW4rZ3ZmczYzUFR2TTRM?=
- =?utf-8?B?My9oeW1YQTJhd21wQTYzbm1GR3IyU01QMVVvWjVManlBVlJoMTYzTmFxV3Ay?=
- =?utf-8?B?RmFoeWZRcTFIeU9SK0xFcjVvRXh2UFBiOTNiSGREWEVtOU1xWlc2dz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WE03YkxTRjROblZyVW04WVpoZGpxUS9LWWc4d2sxeThhZnYwK0dEcWVpVmhz?=
+ =?utf-8?B?ZlQrMjhWYTNZS01tNTFWRUlYVWt6UlZMdGM4ZktITTl5bkV2SjNlSmFla2JQ?=
+ =?utf-8?B?RDd3d3VVYUMyMkJqdkZOUndCTisvN1pGUUdzampIejA2dE1lSHZUbkJrZThH?=
+ =?utf-8?B?UkoxSVlpVzRoYnZWQjl5eEFQVUZXWGI0aTUvUkIzSHd6amV3ZVQ1dWYwNHQy?=
+ =?utf-8?B?V2JycUdiSDFScmFIZW92TStES2pCc1l6OUxiRXJ3KzVtYzZsUS9zc0FsdFc5?=
+ =?utf-8?B?Mmk5aFpLM2puUm1PMEJUNkcyQ2hqNFBqd1JYRktIZUo1UjVrZmoyQXpyLzh1?=
+ =?utf-8?B?dHhzUG5QNEtyTVFSZWdjczlrdU5TVXBuUzM0WmQ0OWhRd2VCMjhKZ2N0dFJs?=
+ =?utf-8?B?bnZDUmtVSjJXbUpEM2V2VXNEbDhuaXNEbzJUYm5QZVd3YzlwZ2ZucGRDV1Rv?=
+ =?utf-8?B?OVJiV1g2RXlyQ0lFWVBOa3FWU3hiSGJuNEJFTVUrQWIvTEVmRklhRnZSQk41?=
+ =?utf-8?B?elhoRWlhZ0lLemplUytJT2hPQWp5YXUrQUlKankyOE1PTHo2Z2tnR1U4M3JX?=
+ =?utf-8?B?cDJuNDRKK0lmY1lZWXN4MkU3aDJmU2RTR0tya09LdnlRYll1Yk1hbTJpK21T?=
+ =?utf-8?B?cXdMT0U2QW5TRnA4SS8zMFdCeTdVVElSd2ZuQysvTG1YWE03bWNTTENHVGJM?=
+ =?utf-8?B?ZVpwWENXaXBnS0h6ZVRJT0Q4ZEkxa3dhRk5OWHh3Uy9ScklkcUFpaW5wMjFD?=
+ =?utf-8?B?Ui8rS1NrUDZNblQrUERWMlVhV1o2QWhueGxsbHdYTnFGNjg5Y3BGM2U0SFdL?=
+ =?utf-8?B?TnNZZ1Vob1dzdDd1S2JNN0NxVzRSVElocmtKdzJMaFQ1L05Ia0ZXRTAxbExL?=
+ =?utf-8?B?RDBUTjdudncvUm5qOHBBOENaaGFvVmV2am9HSlpUSkhCVzlBYUx4c1lpbm0x?=
+ =?utf-8?B?Q1JQdFYrTFZremYrMGVHMGdzM3dSVitDOHBDandtdTRPaW8rL2t1bHAzTGxk?=
+ =?utf-8?B?TUVWVkV0NXJQaE1DajREQ0JWekw2dE9ZOGs3MlJKbEh5aGR6bjZPbnNsQnpH?=
+ =?utf-8?B?N3pycUJ1VWpFWi94bU0vQ0VreU8xaHAxYVU3L2ZuVXF6VlVoWVFGNnFjWmdu?=
+ =?utf-8?B?Rkt0VS9DSldqZ05WZXJyUUhKZFRFMWRNK08wdW1iMXFQb215QlZiaG5mNFgv?=
+ =?utf-8?B?RGFJY0RSQ1FlZlJ3SGhxL1pTSkhuV1FobUdkcXRTMTdCbE14Y2F2d0JzU01D?=
+ =?utf-8?B?K09Ga0NrNENIV3UwQW1pQ0pRSmN3K083WXdsNVhySW9ZdTBhY3hrNEx3ZkNT?=
+ =?utf-8?B?bzNaZXRqWVJhSlVacFM1ZGtrZGdEOGNMSkRhOTFOUThUNVRxanRUR2pkYnY5?=
+ =?utf-8?B?TTk5T2ZkdzAyQWN6a2hoVFJCV0RWZDVrSzZ6QlhGaHN2Z3NEb2xyd09DbGVu?=
+ =?utf-8?B?UjBwV3V6M0JaR1JyTkJ1RnR2VXdFd3NrN1lFTE4vdmV1dURwSjl6MlFQSU5W?=
+ =?utf-8?B?M0YyampOU1lMUmltYk5lWThpNXFwM2l3NHZOZ3dxcFQ1VlZCeU1ZcyttZjN6?=
+ =?utf-8?B?d0M0TUE3clV5cnVyU0hCLzFqWnRzcXlQVUFGeXdteWh2UXc1RzllMGVoVGEz?=
+ =?utf-8?B?QXRSYml4cEJ4VjIzK09WUTVHS3lDdklObm5WVjg2WFZET01WcWo5aWd3aXBy?=
+ =?utf-8?B?WHE4YStDa05wSXhXNG1JZWwyR25XcEMwQWpBb1NVVU95R3JaR2wwdWRhRWtM?=
+ =?utf-8?B?U2FnN1RHT3BWcC93NUIySCsvTGFrT3U3VDh3ZEhvUmd6V2hiZXdZSTI5Y1Ix?=
+ =?utf-8?B?TU01Q2hFRGlFNndzcXNjaUhxOFlSY2k4YzVsWkFGSTBvK0lQWisvVlpvdHly?=
+ =?utf-8?B?UjdsajNsZDVDaUpyMXRBRDJWV2JaekJxQU5QSHJOUFltNVkrWG9CTFU2YXgy?=
+ =?utf-8?B?MURNbHl0cnZWUTlIaUQ3ZXp4dU5xcXJGME9QemFGRUZHMWhuT2xaZjA2OVJP?=
+ =?utf-8?B?ODJldi90LzB3cWFLR21YUldWMWxTV1RVYVVFSFRzcXRDczg1eXdYTXFGeFB5?=
+ =?utf-8?B?Y3pzM0hNMVoxdmRveU5COEg0YVFiNldlUUVhRFBwSVdoOVRYcHJTNHhIbVpQ?=
+ =?utf-8?B?anlaSjQzVDhEdTZnRi9QcnpEdTFpUFRIck1pUUNDemswSVBNY1lvN3NQRm9W?=
+ =?utf-8?B?eDhkRFRHUWdWZzR5ekxwTlg1ckdpS1A1aEFxYjZ3WGpSR0l2VzdDYk5LKzk5?=
+ =?utf-8?B?TEVwUUJmcThWemJSUDY3RnVDMVgrTUduUkxhNStxekFyTk1rdkxXYTcxOE1k?=
+ =?utf-8?B?KzRMNXN0Uy9OL1lSWjRsRWdmZm5WMzQ0TUlLV0VKVlF6VUZtNzV1dz09?=
 X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f42cfa6-2143-4bad-d886-08df59ec4a80
+X-MS-Exchange-CrossTenant-Network-Message-Id: a759f189-eaef-4f9e-2a1a-08df59ece837
 X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:12:30.8318 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:16:55.4193 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 348E5d7gATPBKs7Rczd6OvI8rjRIjT311BrFeHnxIBdpesqJ0TN0JaHN8tO4IYmBwM9UE1M83qMGO4tKcyZDiA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR03MB6662
+X-MS-Exchange-CrossTenant-UserPrincipalName: rtXAxlT94MNV4WPALZ57W5idRY+lGnDvwcEoqnJvjeJ3rFF7/euLjnIMNVvwfA55QgFJlmVnLEVK/nZ7IVKKeQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB9783
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -150,54 +150,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hi Ronald,
 
 On 12/13/2026 4:45 AM, Ronald Claveau wrote:
-> Currently, the GXBB HDMI PLL and its output dividers are registered
-> with read-only operations, leaving HDMI clock configuration to the
-> display driver via direct register writes.
+> Now that `meson_vid_pll_div_ops` supports rate configuration, switch
+> `gxbb_vid_pll_div` from read-only to read-write clock operations.
 > 
-> Configure the multiplier range, initialization register sequence, and
-> `frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
-> the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-only
-> to read-write clock ops.
-> 
-> Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
-> scale independently without always propagating rate changes up to the
-> DCO.
+> Add the `preset` bitfield definition in `HHI_VID_PLL_CLK_DIV` and drop
+> `CLK_SET_RATE_PARENT` so the video PLL divider can adjust its ratio
+> independently of its parent clock.
 > 
 > Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 > ---
->   drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++--------
->   1 file changed, 29 insertions(+), 8 deletions(-)
+>   drivers/clk/meson/gxbb.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
 > 
 > diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index 69ba06c367f2..e33d35505692 100644
+> index c2175da6c8d8..d30c38a31f85 100644
 > --- a/drivers/clk/meson/gxbb.c
 > +++ b/drivers/clk/meson/gxbb.c
-> @@ -233,6 +233,18 @@ static struct clk_regmap gxbb_hdmi_prediv = {
+> @@ -1967,6 +1967,11 @@ static struct clk_regmap gxbb_vid_pll_div = {
+>   			.shift   = 0,
+>   			.width   = 15,
+>   		},
+> +		.preset = {
+> +			.reg_off = HHI_VID_PLL_CLK_DIV,
+> +			.shift   = 15,
+> +			.width   = 1,
+> +		},
+>   		.sel = {
+>   			.reg_off = HHI_VID_PLL_CLK_DIV,
+>   			.shift   = 16,
+> @@ -1975,7 +1980,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
+>   	},
+>   	.hw.init = &(struct clk_init_data) {
+>   		.name = "vid_pll_div",
+> -		.ops = &meson_vid_pll_div_ro_ops,
+> +		.ops = &meson_vid_pll_div_ops,
+>   		.parent_data = &(const struct clk_parent_data) {
+>   			/*
+>   			 * Note:
+> @@ -1988,7 +1993,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
+>   			.index = -1,
+>   		},
+>   		.num_parents = 1,
+> -		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
+> +		.flags = CLK_GET_RATE_NOCACHE,
+
+vid_pll_div needs its input clock driver to work (here "hdmi_pll"), so 
+you may need to add "CLK_OPS_PARENT_ENABLE" here?
+
 >   	},
 >   };
 >   
-> +static const struct pll_mult_range gxbb_hdmi_pll_mult_range = {
-> +	.min = 53,
-> +	.max = 123,
-
-Could you share where you got this parameter from? I may not be very 
-familiar with the background of these older SoCs, but the information I 
-have shows that the HDMI_PLL_DCO frequency range constraint for GXBB and 
-GXL is 3 GHz to 6 GHz. Converted here, it should be:
-   .min = 125,
-   .max = 250, /* HDMI PLL supports fractional, so 249 might be more 
-appropriate here */
-
-> +};
-> +
-> +static const struct reg_sequence gxbb_hdmi_pll_init_regs[] = {
-> +	{ .reg = HHI_HDMI_PLL_CNTL3, .def = 0x0d5c5091 },
-> +	{ .reg = HHI_HDMI_PLL_CNTL4, .def = 0x801da72c },
-> +	{ .reg = HHI_HDMI_PLL_CNTL5, .def = 0x71486980 },
-> +	{ .reg = HHI_HDMI_PLL_CNTL6, .def = 0x00000e55 },
-
-Also the default timing of PLL configuration here is different from the 
-documentation I got.
+> 
 
 -- 
 Best regards,
