@@ -2,71 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43E5606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931C1606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUSrbhmQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAryDv4G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 20D3F10F6C9;
-	Mon, 14 Dec 2026 14:40:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0056510EBC0;
+	Mon, 14 Dec 2026 14:42:10 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A3DD10F6C9
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:40:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B8CE410F6B4
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:42:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2BB744034D;
- Mon, 14 Dec 2026 14:40:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40891F01565;
- Mon, 14 Dec 2026 14:40:29 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 74F94400FB;
+ Mon, 14 Dec 2026 14:42:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE391F00936;
+ Mon, 14 Dec 2026 14:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797259230;
- bh=eQ/93UpNjt+LJRpqK3Ju1kop/M07+GiySTAVKPcJTyE=;
- h=Date:From:To:Cc:Subject;
- b=gUSrbhmQqLilIAENKFRH8V8kUBvXb/hCHLGPBdV1ImW6mzNSVt8FMyDIDsCXed7Ez
- bwctZbhCJ+N7EnX5MV442zJKMAkD8fW9MYZRrwpVZRBn2WnpcJa/FK7mTJ88P+ny68
- 5/EfFtRiHUbjZuOVI3BOwvDMQQ0uyCTA0Iknf/zDysmqNnqf0LgPdcgJylbPqz0mxw
- 0BpAoEYH4eERbkMqywy04KlHcF4p9kaoxngNetgWw1lDdl4ZLEpq+xrY1+yg7lzcgh
- KOiX3fR0TXFzixjEePXwkqlTqQ7c1PN/9AUGFocBzCKC+atkhvh3EIRfWwtReSjgCQ
- 5MeaoM3dN0m9Q==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 6CC5E780043;
- Mon, 14 Dec 2026 09:40:29 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 09:40:29 -0500
-X-ME-Sender: <xms:3f8fa9RnCSTbGNobIVi-Au7a-kcyww4miVXT98FB8tL5279dwYcYiA>
- <xme:3f8faxmBSDYi3nLRS3rXeZX4taxZaDfj1WUxtV-oVq8z0MeHLCD9GWtl7jeENrPH2
- uSDGPbJucQP8B2G86MR3so4UMvtjGapiXUxcAysFocft_MlDc6PcS_E>
-X-ME-Proxy-Cause: dmFkZTGvpjXsXHizpaFu6RW4GuKNcz/Ghj4swQhRkeQqSD8HbbVsRn2rzfKNY4ywEuK2KN
- m0zwzxX4zdDgjFLAaWlTVmaY3Art0o+Ec3/CrX/AI5/GKFkBkE9cupLYHZ0GCqRtcsxoso
- QAUgkZVFHrwxU0OqZyGdYB82PCAN1RC+4qh4TsoBe8gl3gwb26N35hEma0+YKKRxieFXOh
- Uclu8UePlLTu7T7x5gxYW69NrY4m1U5wZObJIYNGe84YKnlC5s0J6pncyxb8ZK2LrnRL70
- MZKdUVtAQfZthFAGgtLVpFb5ifTHNgctDN342H2I6c0ygyhtn0cIpwwDZ3RR08hrEV0zOB
- tXkSXdtQkkb+QtSwgzblYIBky2k7IuG3hJ0CauA+34BjDndKBRluX/EDCODxOIqtqyXx+i
- mjLiYlWrQ+74wJ78UpNym/ftdsFXM2KbNaRKgOzK81/T4vK11f3l2WuQKVjC1aFMsTy36B
- zd6NCewHdyI/6vukDohZj1vjsxEmQ+yUO80xECIHfbiJAZ4ou9EnZEe2jB+NO0vkgEFBsU
- S97hL8X6HR/OUjUbvGLzcEyfPKVt43hwyyGkANvzExnUVH346ikeYWLKPOVtlGfCTZdZcB
- B4VuH/gddtdNQ7rfeBy231iQcF6y2Y4JX+TeviEyssxs1Z8Rrr0qRezWVYsA
-X-ME-Proxy: <xmx:3f8fawCe7-1a3n2Y3E7nCVZDsdcUEZy-CjzJJzUvn-5JQSo8r92UeA>
- <xmx:3f8fa1EmrnGCIh98m0EjM60ai2Mwb9Z6yKkfof0LrBDSVBAYEJjd8A>
- <xmx:3f8fa3PrXPWeoHhJNbKxHVem5LpkgS-SrHgNiExR-5mVihGkNcvQpg>
- <xmx:3f8fa25Hqsmr9WeRjlyLlYcpLQZDlyNM9AvdbmntkpSKJ-eO1IfPSA>
- <xmx:3f8fa6htlZinGONI-PE2YDTaDZ3Wh496ZEX50QRkrMSSWFFZTvHbFsj6>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
- id 3DCD0F6008B; Mon, 14 Dec 2026 09:40:29 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+ s=k20260515; t=1797259323;
+ bh=WnvCu+O4A/YZoEn8nXDodGsuK6aVtXHBG0icVKi1LvY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=dAryDv4GOE+Oro95uxWP2Ta+QPvexh+ahUdjuy77VS3KMxcNEFViY+XTCeJ4yLWOZ
+ uBrCdyD1mTwLhjZeG7AJO2q8DspM31OiVTYczyjZf9kCWRdZCoZNJYi4dzUS0vCGoW
+ 7HxiNVZGMG24Guhk6g75B0gr0vHpCpEfvyeZxfdBKSK2mDwm+30HilP++eMIHmIZuV
+ voOf6ram2kHZZRcm9Slyq6l06osQFDz9NjR6TS0oYPvil+RiKkafNRVMgA9xiKIbsn
+ 23/7CXEd91rTTDOM6rpaKZ8NJLK1HCP7dpDS0aht6W8GPj6JPxlRvAkEARXOSeD2aK
+ Z6F/CNXOpW6Uw==
+Message-ID: <sashiko-outbox-268735@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
+ Lenovo S5 Pro
+To: "Andrey Derkach" <gabin278@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214143351.94173-3-gabin278@gmail.com>
+References: <20261214143351.94173-1-gabin278@gmail.com>
+ <20261214143351.94173-3-gabin278@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AG4bwTf-g7fF
-Date: Mon, 14 Dec 2026 09:40:09 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: Felix.Kuehling@amd.com, alexander.deucher@amd.com,
- christian.koenig@amd.com, amd-gfx@lists.freedesktop.org
-Cc: airlied@gmail.com, simona@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261210034638.14864-1-mason@kernel.org>
-Subject: [PATCH] drm/amdkfd: fix exit races in kfd_create_process()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 14:42:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,163 +52,69 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
-debugged process exits at the same time.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/panel: reversed display-on/exit-sleep order in
+  tianma_sprout_init_cmds()
+--
 
-create_process() takes a reference on the debugged thread's group
-leader. But nothing keeps the leader once that thread has been reaped,
-so it may already have been freed. kfd_create_process() also reads the
-thread's mm several times, although an exiting thread sets it to NULL.
+commit 9eeac46ad2d6c139a7c776e2cf13d436cec75b3f
+Author: Andrey Derkach <gabin278@gmail.com>
 
-The fix used here is to read the leader and the mm only once, and to
-take a reference before they can go away.
+drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
 
-Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of v7.4-rc6.  It isn't
-tested on hardware.
+This commit adds the panel descriptor, mode timings, and initialization
+and deinitialization command sequences for the Tianma TL062FVMC32-01
+panel used in the Lenovo S5 Pro.
 
-It's from this series, and Alexei only took the bpf patches:
-https://lore.kernel.org/all/20261208195337.14861-1-mason@kernel.org/
+> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c b/drivers/gpu=
+/drm/panel/panel-novatek-nt36672a.c
+> index a5c1b1b8113b9..7550810be019e 100644
+> --- a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+> @@ -710,6 +710,124 @@ static void txd_x00td_deinit_cmds(struct mipi_dsi_m=
+ulti_context *dsi_ctx)
+>  	mipi_dsi_msleep(dsi_ctx, 120);
+>  }
+> =20
+> +static void tianma_sprout_init_cmds(struct mipi_dsi_multi_context *dsi_c=
+tx)
+> +{
 
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
- 3 files changed, 24 insertions(+), 14 deletions(-)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-index 3984b2c3bf45d..a46a4e498ac51 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
- 		return -EINVAL;
- 	}
- 
--	process = create_process(current, false);
-+	process = create_process(current, current->mm, false);
- 	if (IS_ERR(process)) {
- 		mutex_unlock(&kfd_processes_mutex);
- 		return PTR_ERR(process);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 70d67f9d8cd75..e70d47ec8617d 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
- };
- bool kfd_dev_is_large_bar(struct kfd_node *dev);
- 
--struct kfd_process *create_process(const struct task_struct *thread, bool primary);
-+struct kfd_process *create_process(const struct task_struct *thread,
-+				   struct mm_struct *mm, bool primary);
- int kfd_process_create_wq(void);
- void kfd_process_destroy_wq(void);
- void kfd_cleanup_processes(void);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 336c66d9c5a73..6d35dd7db4c6f 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
-  */
- static struct workqueue_struct *kfd_restore_wq;
- 
--static struct kfd_process *find_process(const struct task_struct *thread,
--					bool ref);
- static void kfd_process_ref_release(struct kref *ref);
- 
- static void evict_process_worker(struct work_struct *work);
-@@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
- struct kfd_process *kfd_create_process(struct task_struct *thread)
- {
- 	struct kfd_process *process;
-+	struct mm_struct *mm;
- 	int ret;
- 
--	if (!(thread->mm && mmget_not_zero(thread->mm)))
-+	mm = get_task_mm(thread);
-+	if (!mm)
- 		return ERR_PTR(-EINVAL);
- 
- 	/* If the process just called exec(3), it is possible that the
-@@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
- 	}
- 
- 	/* A prior open of /dev/kfd could have already created the process.
--	 * find_process will increase process kref in this case
-+	 * kfd_lookup_process_by_mm will increase process kref in this case
- 	 */
--	process = find_process(thread, true);
-+	process = kfd_lookup_process_by_mm(mm);
- 	if (process) {
- 		pr_debug("Process already found\n");
- 	} else {
--		process = create_process(thread, true);
-+		process = create_process(thread, mm, true);
- 		if (IS_ERR(process))
- 			goto out;
- 
-@@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
- 	}
- out:
- 	mutex_unlock(&kfd_processes_mutex);
--	mmput(thread->mm);
-+	mmput(mm);
- 
- 	return process;
- }
-@@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
-  * On return the kfd_process is fully operational and will be freed when the
-  * mm is released
-  */
--struct kfd_process *create_process(const struct task_struct *thread, bool primary)
-+struct kfd_process *create_process(const struct task_struct *thread,
-+				   struct mm_struct *mm, bool primary)
- {
- 	struct kfd_process *process;
- 	struct mmu_notifier *mn;
-@@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- 
- 	kref_init(&process->ref);
- 	mutex_init(&process->mutex);
--	process->mm = thread->mm;
--	process->lead_thread = thread->group_leader;
-+	process->mm = mm;
- 	/*
- 	 * Take the reference on the lead thread before the process can be
- 	 * released through kfd_process_wq_release(), which drops it again.
-+	 * A process that's being debugged can exit meanwhile.
- 	 */
--	get_task_struct(process->lead_thread);
-+	rcu_read_lock();
-+	if (pid_alive(thread))
-+		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
-+	rcu_read_unlock();
-+	if (!process->lead_thread) {
-+		err = -ESRCH;
-+		goto err_lead_thread;
-+	}
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
- 
-@@ -1816,8 +1824,9 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- err_process_pqm_init:
- 	kfd_event_free_process(process);
- err_event_init:
--	mutex_destroy(&process->mutex);
- 	put_task_struct(process->lead_thread);
-+err_lead_thread:
-+	mutex_destroy(&process->mutex);
- 	kfree(process);
- err_alloc_process:
- 	return ERR_PTR(err);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_SET_DISPLAY_BRIGHTNESS, =
+0xff);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY, 0=
+x24);
+> +	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
+> +	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
+> +	mipi_dsi_msleep(dsi_ctx, 70);
+> +}
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+[Severity: Medium]
+Should mipi_dsi_dcs_exit_sleep_mode_multi() and the 70 ms delay come
+before mipi_dsi_dcs_set_display_on_multi()?
+
+After nt36672a_panel_power_on() pulses reset_gpio, the controller is in
+sleep mode.  Every other init sequence in this driver, such as
+tianma_fhd_video_send_init_cmds() and txd_x00td_init_cmds(), exits sleep
+mode, sleeps for stabilization, and only then turns the display on.
+
+Sending display-on while still in sleep mode risks a blank screen after
+reset or resume if the controller ignores it, or visual glitches before
+internal rails stabilize.  If this panel actually requires the reversed
+order, a comment documenting that quirk would help.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214143351.9417=
+3-1-gabin278@gmail.com?part=3D2
