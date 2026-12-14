@@ -2,93 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B81606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:51:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E037606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz3brWL7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OORdNwZ6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1544310EACF;
-	Mon, 14 Dec 2026 13:51:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D078310E859;
- Mon, 14 Dec 2026 13:51:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EAF2F10E6EB;
+	Mon, 14 Dec 2026 13:54:06 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 595A410E6EB
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 13:54:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9F6DD43A7F;
- Mon, 14 Dec 2026 13:51:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797256285;
- b=AbWFUEDyBuSUg4978bEYJ7LDZeGoBA2zwbONXvHs/Zy+KuXisja0xIK9F09jncSUinF/
- 9SIOjdKXAXyZJtRSSyJCEP+lV/ng5/tvEf4RY3n9yXQuhWJ1IlkdU5GffG41dqnDXnAca
- fP4p0atSaWTZ/v+n2sweCZ3Z7bpQrNvMp7U3iAAZ6VKpydT5DQaZizvHOnsA4Emsbmgon
- bg8w50ZtJvd72DVHKmYTTGkT6hGEluTaxR3ljIGEStsvW8VURRIeOpHc6oLmFmWJWLVB+
- r3Is3qnyy7vUllfwl89O8JA6B2Bbpge9YBFjqX6itxKo/J5kcnUi6EJ9MTqGI17iznw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797256285;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=6oBQW9iUhOmVcl0PHiFD1WKsoxLT5bra0M1PGi5OY9k=;
- b=cscrLTDJzAw3pdJ4abVVJ20y2KJnHT9GeA8w7u5/wCjzwZ2oj7KYQBYfttoa0dpn94mx
- tgi0mlHnVKAnKEnY1peO/c5g3SumGTto5n2AUUdMY0bzMPX6m/pTqFEcD9/JNnU1Kc88C
- /MYvX8SyFgt8bPFKJX8R6sOHwqZ+1akIu04o6dapQNg1B2TTicNwwoGEYDnU4qNkAk7Si
- di17Fly43QN6FTbydLco6CnNd1CVLqYTroUw6kSWVwHtAUIrBqB6t0UqFlpEZxJqXYqop
- H2SY3kRCU3f1+tbyrWa+EpGkzjFIUuz7wHcKxjWa8FAA8QVwKl3jZO4j6Fs4H3cKvtg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id EED391F0156B;
- Mon, 14 Dec 2026 13:51:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 83E916216A;
+ Mon, 14 Dec 2026 13:54:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A36001F01565;
+ Mon, 14 Dec 2026 13:53:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797256285;
- bh=6oBQW9iUhOmVcl0PHiFD1WKsoxLT5bra0M1PGi5OY9k=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=Fz3brWL7+5UPWsYMhaKK+/xNX5wMuBth0S2VE1cSp0tfdsKuaGyq22lJTmfNq8zDv
- ccS89AXiGayP9+s13595ZVnuSioBdUse7xWjkuspF0IURMz33X+LbLdtWNyyfkm2tC
- nHpPwjYow8hwqnaMA5lFuJ5qpppsq0t0nWGPuUgwDW7jOKQS0VgyrDNueufuEyCnEq
- j4D7tjfeVYZ1ZslBXd6pOymxN/fLXBr/6XbnxmfChTqrnKXDSyF8gkR4Y+E6ZIWCi4
- JAHMUgPvX6jLBe80T1sQB8zdn4i5fTvDdiotM6+dQyw9TZVWKvRgM4J2t1+98BDa6f
- woWF50/Yf/lHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 4E56D53B99;
- Mon, 14 Dec 2026 13:51:24 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 14:51:24 +0100
-Subject: [PATCH v2] drm/msm/mdp5: clear stale CTL staging on disable and
- flush before enable
+ s=k20260515; t=1797256440;
+ bh=wBCYEUFJAMrqlhlXyH0KDGgbIai5Wp908Ev9LnnTi+E=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=OORdNwZ6EkTFwzGwODul+5c0/VP+UuNUO93sMBVBNxuYWfr1ZL2TM/QKddmx4jvDR
+ duoiSe2u8gSrJGUcczgk31srWuStlZJ5yAo4UA26JMlNnynFMmJv53Kzb0b0PSuxhG
+ kwaMN8MmH4OJdEhhTCsAC+Zzj5VOGOpxufmCLQI5csbbmxnJMMLx+z5uF4tSfNKQnz
+ 61GSN+Kv1zbZNpGLEXwoOl0cbCOZoXcZlryNDBqEDIsjvbSBm9+QTWGVEEqUYN3Ml1
+ g9u/poee1DL0yOXpVpj/DdtQpaELrZWi/88J8nf8TJCKChoqVm8tKCUAEdTA4IHLX7
+ IrfGRA3MzDwEQ==
+Date: Mon, 14 Dec 2026 14:53:56 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: dri-devel@lists.freedesktop.org, 
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Subject: Re: [PATCH] drm/panel: Create connector state in
+ panel_bridge_attach() when missing
+Message-ID: <ax_zOgxXKQbFDkx4@houat>
+References: <CGME20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4@eucas1p1.samsung.com>
+ <20261210142645.374219-1-m.szyprowski@samsung.com>
+ <axq-LARQE7pal48N@houat>
+ <e3260ebe-e469-4aab-b003-c4a858762d26@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-mdp5-ctl-clear-v2-1-315aafa80a13@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Oyw6CMBBFf4V07RBailVX/odh0ccoNdCStjYaw
- r9Lce/y3LlzZhYSMViM5FItJGC20Xq3ATtURA/SPRCs2Ziwhh0poxwUh8nMHeg0gh5RBpBN2xl
- DNWVMkW1vDni37915638cX+qJOhVRaSgZEVSQTg8lyqLmELSAkpf5YGPy4bM/lWnx/LufKVAwV
- LRMnJtTx9V1Dj55V09I+nVdv2NAIxjkAAAA
-X-Change-ID: 20261214-b4-mdp5-ctl-clear-a035dd1c122b
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797256283; l=4202;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=23NnND6O4y4jxf5e3bceZJdE7cVdX4acaJ3qzleStVM=;
- b=Jch4PIw5hLxmiq7ip7RgtLd4eiD4AUSc3hx4hpUMQEyln5a43ZmWAQUuRbD05EZnyJyIRgDN8
- jwXR2QwfXejCj5fobLdAXhZK0MA1J6hz4DVOV4PlWYZ0M/qdC2xrIP+
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha384;
+ protocol="application/pgp-signature"; boundary="janld2ulb35se4iv"
+Content-Disposition: inline
+In-Reply-To: <e3260ebe-e469-4aab-b003-c4a858762d26@samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,110 +59,89 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: devopenm@proton.me
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Devon Openheim <devopenm@proton.me>
 
-When waking a video-mode CRTC from DPMS off, mdp5_vid_encoder_enable()
-starts the interface timing engine before drm_atomic_helper_commit_planes()
-updates the SSPP source address and flushes the new framebuffer. If the
-CTL layer staging registers still reference the previous SSPP whose
-framebuffer IOVA was unpinned while blanked, Frame 0 triggers a burst of
-SMMU context faults followed by an interface underrun (0x04000000).
+--janld2ulb35se4iv
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] drm/panel: Create connector state in
+ panel_bridge_attach() when missing
+MIME-Version: 1.0
 
-Clear CTL layer staging to border-out in mdp5_crtc_atomic_disable()
-before pm_runtime_put_sync() so stale SSPP references are cleared when
-disabling the CRTC rather than overwriting freshly staged planes in
-mdp5_crtc_atomic_enable(). Also call mdp5_ctl_commit(..., true) before
-enabling REG_MDP5_INTF_TIMING_ENGINE_EN in mdp5_vid_encoder_enable() so
-the flushed pipeline state takes effect before Frame 0 scanout begins.
+On Thu, Dec 10, 2026 at 04:55:32PM +0100, Marek Szyprowski wrote:
+> On 10.12.2026 16:00, Maxime Ripard wrote:
+> > On Thu, Dec 10, 2026 at 03:26:44PM +0100, Marek Szyprowski wrote:
+> >> panel_bridge_attach() only initialized the connector state when the DRM
+> >> device was already registered, relying on the driver's initial state
+> >> setup (drm_mode_config_reset() or drm_mode_config_create_initial_state=
+())
+> >> to do it otherwise. That is not enough if the attach, which is called =
+=66rom
+> >> the panel driver's probe, runs after the initial state was created but
+> >> before drm_dev_register() has set the registered flag. The connector t=
+hen
+> >> has no state at all.
+> >>
+> >> This race happens rarely on Exynos4412 based Trats2 board. The connect=
+or
+> >> state stays NULL, which triggers a WARN in
+> >> drm_atomic_helper_connector_duplicate_state() from fbcon, and later
+> >> makes userspace (i.e. modetest) crash the kernel with a NULL pointer
+> >> dereference in drm_atomic_connector_get_property(). Adding a delay
+> >> between the initial state creation and drm_dev_register() makes it
+> >> reproducible on every boot.
+> > That sounds like we should address the source of this instability then.
+> > If the state was never created then we would have a 100% crash case but
+> > the race you're describing suggests that there's another issue going
+> > on.
+> >
+> > I also think, and this might or might not be related to your issue, that
+> > we should call private_obj_init before running the attach so that
+> > bridges are always attached with a state.
+>
+> The state isn't never created, only in one of three orderings. The attach
+> comes from the panel driver's probe, which runs concurrently with
+> exynos_drm_bind().
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
-Changes in v2:
-- Move CTL border-out staging clear and flush from mdp5_crtc_atomic_enable()
-  to mdp5_crtc_atomic_disable() before pm_runtime_put_sync() so modeset+plane
-  commits do not have freshly staged planes overwritten.
-- Flush mdp5_ctl_commit(..., true) in mdp5_vid_encoder_enable() before
-  enabling REG_MDP5_INTF_TIMING_ENGINE_EN so Frame 0 sees the flushed
-  pipeline state.
-- Link to v1: https://patch.msgid.link/20261214-b4-mdp5-ctl-clear-v1-1-d1732790854b@proton.me
+I assume both are compiled as drivers then? Which panel are we talking abou=
+t?
 
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Dmitry Baryshkov <lumag@kernel.org>
-To: Abhinav Kumar <abhinav.kumar@linux.dev>
-To: Jessica Zhang <jesszhan0024@gmail.com>
-To: Sean Paul <sean@poorly.run>
-To: Marijn Suijten <marijn.suijten@somainline.org>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org
----
- drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c    | 18 ++++++++++++++++++
- drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c |  2 +-
- 2 files changed, 19 insertions(+), 1 deletion(-)
+> If it runs before=A0drm_mode_config_create_initial_state(), that call
+> creates the state. If it runs after drm_dev_register(),
+> panel_bridge_attach() creates it (registered is 1).
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-index 1e1fff373..a5c6b7547 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-@@ -505,6 +505,24 @@ static void mdp5_crtc_atomic_disable(struct drm_crtc *crtc,
- 		mdp_irq_unregister(&mdp5_kms->base, &mdp5_crtc->pp_done);
- 
- 	mdp_irq_unregister(&mdp5_kms->base, &mdp5_crtc->err);
-+
-+	/*
-+	 * Clear CTL layer staging to border-out while the CRTC is disabled
-+	 * so a subsequent DPMS wake cannot fetch from a previously unpinned
-+	 * framebuffer IOVA before new planes are staged.
-+	 */
-+	if (mdp5_cstate->ctl && mdp5_cstate->pipeline.mixer) {
-+		u32 flush_mask = mdp_ctl_flush_mask_lm(mdp5_cstate->pipeline.mixer->lm);
-+
-+		if (mdp5_cstate->pipeline.r_mixer)
-+			flush_mask |= mdp_ctl_flush_mask_lm(mdp5_cstate->pipeline.r_mixer->lm);
-+
-+		mdp5_ctl_blend(mdp5_cstate->ctl, &mdp5_cstate->pipeline,
-+			       NULL, NULL, 0, MDP5_CTL_BLEND_OP_FLAG_BORDER_OUT);
-+		mdp5_ctl_commit(mdp5_cstate->ctl, &mdp5_cstate->pipeline,
-+				flush_mask, true);
-+	}
-+
- 	pm_runtime_put_sync(dev);
- 
- 	if (crtc->state->event && !crtc->state->active) {
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c
-index eaba3b2d7..1a93c5400 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c
-@@ -164,10 +164,10 @@ static void mdp5_vid_encoder_enable(struct drm_encoder *encoder)
- 	if (WARN_ON(mdp5_encoder->enabled))
- 		return;
- 
-+	mdp5_ctl_commit(ctl, pipeline, mdp_ctl_flush_mask_encoder(intf), true);
- 	spin_lock_irqsave(&mdp5_encoder->intf_lock, flags);
- 	mdp5_write(mdp5_kms, REG_MDP5_INTF_TIMING_ENGINE_EN(intfn), 1);
- 	spin_unlock_irqrestore(&mdp5_encoder->intf_lock, flags);
--	mdp5_ctl_commit(ctl, pipeline, mdp_ctl_flush_mask_encoder(intf), true);
- 
- 	mdp5_ctl_set_encoder_state(ctl, pipeline, true);
- 
+Why would a panel driver registration run after drm_dev_register() ?
+Every LVDS/DSI controller I can think of waits for their panel to be
+available before moving forward and component_bind_all() would wait for
+each component to be there, panel included.
 
----
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261214-b4-mdp5-ctl-clear-a035dd1c122b
+And the bridge should be attached in your bind hook, not when a DSI
+device is attached.
 
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+See vc4_dsi for example, or
+https://www.kernel.org/doc/html/latest/gpu/drm-kms-helpers.html#special-car=
+e-with-mipi-dsi-bridges
 
+Maxime
 
+--janld2ulb35se4iv
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCax/08AAKCRAnX84Zoj2+
+dsioAX4xMGyIfEQwPuvGW/TPRPLf4nDpamX+PMHgkxLyCHdZUCwHzYxg57cT/Bs0
+q0PTBuABf18b3mLNy0YrlnWKhlvbfNMfa4QjRrOxCZCWcKZafJy2knbpdgzHgEUS
+9ktEmvirdQ==
+=2NgX
+-----END PGP SIGNATURE-----
+
+--janld2ulb35se4iv--
