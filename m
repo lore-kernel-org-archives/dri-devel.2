@@ -2,93 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D88606A321
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E86A606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HYtaTjyj
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uTMRXJgK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 422CE10E140;
-	Mon, 14 Dec 2026 22:18:18 +0000 (UTC)
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com
- [209.85.210.227])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F2DE910EC0F
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:18:11 +0000 (UTC)
-Received: by mail-pf1-f227.google.com with SMTP id
- d2e1a72fcca58-8e8253e8cc1so61077b3a.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:18:11 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797286691; x=1797891491;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=pPjoZ6srjKwslqjwCUnf+MOjabXXX12yqLN6a1mUSLA=;
- b=KrUZOC5oaWTrUTaeUnlECmxVXaaTfYx59ODAxmCS3/tnTQwdW9oFrQUtlmLjtGtZM5
- q1Aez81Y5IER9XxxLR2r6G2b8z7QQkkPWTpk/LJJRuYBGYZZTIPHBjXOaf0six2tlf/L
- BuPyxELA0HScyXQ6954Q7Ec75cX9IAB7ZVD9LStaDfJbXvLQfKBsbMNNjPrJXF8N0I83
- Qlvt4FcFe62tVfgJBal05u4H0cLbl1E9UVcbJT53QZBp/oL0w7KHxEpTVnAb/x0Yqdfw
- W53FlNnvgOP4wrBDberVLziyVVNv3+no4slSQX0luGzj7/T396BQrO663nV5S2YA0tCO
- x8Sw==
-X-Gm-Message-State: AB4q+uEF061hMEdZ458XqWCNcJ35e+W2taFbGpc76VxP2ig9MSDADfn1
- 36J4HYqs3xwUcKoxL5tYDN2u5Lv53SXipVnkbx6CrnzbpU0KjTDsXCLjNWwwZVEXXnVqQNJ29K8
- wEwt7fZzn1+LSxZ1puqwalaUI8+uKBpcVsR22QlLhFYBo/vHRtp4DWS/+i/YxOBv7L7aE/cxC7l
- ZMHqJcSBd2ypn67UAYPPe1L9b1lVguz+dtVOt1+gL0x6cBSRRnE+v17EgQStM+HWwqnPLuWSL1g
- DGX/5uLFZRR3UEiaQhV
-X-Gm-Gg: AZFdTZeoUwUXmjlhAUARnvCpuvYr1cQMHeQPCzIEXNge0dxVrC/Je8PwxAHIXXaTfhX
- wp2xGjmcfdPghpSOidEBaHlaHFsKDDu9Y+INQSSSdPSSidpO7VOMvaccSz75Xcw0HfO4tPSNysg
- HiAkuLsK7SLxjmpahFwKG/GvN3axnI7LyXeu2uAL8znYFfHGSw0Hg0xqnPdrMoklwJV+O4AhDnJ
- M64NncOXoaKHfFl8cNMU6AYtiIss0JbzGIxwEVrE4S2MaGD93id9eD8N1hFy0YrkAwqU+Qra8ua
- u4SzR7cEirUIPx0ozbBwEsyEfW5YUTlJZ/wr5AWOKDv9Zr2n5/q/ROSp+sQ+30EQ6cdXT7KkbZ8
- v6io+ViSfA/W89MUUqZN51BkAEZwnuobHeaCK5+6zJiSri0r/3HI9gFMZU0sf99Ao9oVEK85q/H
- ylQAkcuBszeqbPqZm4h9QRKCe92FGXDQ==
-X-Received: by 2002:a17:90b:5547:b0:3b5:c654:bd84 with SMTP id
- 98e67ed59e1d1-3b8ea02603bmr5903860a91.60.1797286691242; 
- Mon, 14 Dec 2026 14:18:11 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
- by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3b92b4de545sm472420a91.0.2026.12.14.14.18.10
- for <dri-devel@lists.freedesktop.org>
- (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
- Mon, 14 Dec 2026 14:18:11 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-53639e47be2so431001cf.3
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:18:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1797286690; x=1797891490;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pPjoZ6srjKwslqjwCUnf+MOjabXXX12yqLN6a1mUSLA=;
- b=HYtaTjyjkwO6L+zSY+9Z/0a/N6r/juQAtVVs5uCtRLemj428MV5XESgOu70IsKJSKn
- YMuBxiDtB01yxjtccNZ3sd761HoiLaLRmb1qOinQgmRagoqRtGk1HMrbGvzdV4kMumAr
- GXM0qge5XZJ36a+RFfg/h11BhT/+8dEcKnACE=
-X-Received: by 2002:a05:622a:34e:b0:55c:7769:9a0a with SMTP id
- d75a77b69052e-55eab4cd40cmr142944521cf.5.1797286689841; 
- Mon, 14 Dec 2026 14:18:09 -0800 (PST)
-X-Received: by 2002:a05:622a:34e:b0:55c:7769:9a0a with SMTP id
- d75a77b69052e-55eab4cd40cmr142944151cf.5.1797286689248; 
- Mon, 14 Dec 2026 14:18:09 -0800 (PST)
-Received: from vertex.localdomain
- (pool-173-49-113-140.phlapa.fios.verizon.net. [173.49.113.140])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92423476b89sm2281406d6.3.2026.12.14.14.18.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 14:18:08 -0800 (PST)
-From: Zack Rusin <zack.rusin@broadcom.com>
-To: dri-devel@lists.freedesktop.org
-Cc: ian.forbes@broadcom.com, maaz.mombasawala@broadcom.com,
- Zack Rusin <zack.rusin@broadcom.com>,
- Zero Day Initiative <zdi-disclosures@trendmicro.com>, stable@kernel.org
-Subject: [PATCH] drm/vmwgfx: Fix use-after-free of the DX query context
-Date: Mon, 14 Dec 2026 17:18:01 -0500
-Message-ID: <20261214221801.2890169-1-zack.rusin@broadcom.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 097B210EC8B;
+	Mon, 14 Dec 2026 22:19:38 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012046.outbound.protection.outlook.com
+ [40.93.195.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FEB910EC8B
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:19:31 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q8zyu7onVA4iEB7gfbXgAnQm2w8u8J69vzAs+/cQzgMBTo5DPDV3naDTV1NX0n7ZWjGMcXO747yn9bzm85j2dDvsOUDA9g1F29RZ3FTdH/S0DIL53pF/SjzCM1ITkJcI25WWoCMT2CiE44oa+v0mN6fN+bv2LS8sgoz71nSsaJ9cSo9sAN0yoFGrWPopp6mgAjvHr0BjD8KdANBWaXdd1OZSqvkIt7q3wce4U8G3YeJ89z4+YVNMZdzCYsxOY/r1fUQw5w2G4LUVE4TLzn1hmTkukx7Zr6a4p3Ce0B7/zA4hvOSdJM7ensNK+PuKFKiIgGwRlILsyLo7TsY9nHv21w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JsnCSHX36Q3PEchyIARaNiJhYleKtJouPFLxii71EKA=;
+ b=tE56RgfFV+wPKKjNukxiCV3DApXwSaavgwRrSygPhwLAvLEZcHnMDa4vMnECsbal8/x5YYCrtcToKa5viP9xGbhFIxqHCu+CzSB+19clO85FsaboPTha1AqBcHWN5IsQ3m4/P84IGYjKkG7sG16C9z8e2aHx06HS50Gs5j4SF1LPti2alEfkCUQx2IBwB55KH84+ziqYN5RBGTV88oaSqZdyd1RQDd8YAZq1Bu/8BuZoV7i0tab6JYY6RLF1XG5uAE0x9Nm996TEDLdWjbRM8M6uhlqwAejYmwCV0YecIEGqzNRFs6P10U/aipKh9HPSQPiTKpDCdXVatONCwSFEiA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JsnCSHX36Q3PEchyIARaNiJhYleKtJouPFLxii71EKA=;
+ b=uTMRXJgKknYNDJQzmMLwep4Donjcs+jGd+7KlkMEMyFIGM9KIvi6I4HM1ZeBYQep1O3NsouUbz25rsYS9ISW09CfLq/uQHE3wDgS6EAcgSlJ9p3pl1Yv4iE0sxC1nP3+S73WE1mB1/nxhjvJtuGWtz2u05Lk0WHSNeAEConNs74=
+Received: from DM6PR02CA0127.namprd02.prod.outlook.com (2603:10b6:5:1b4::29)
+ by MN0PR12MB5762.namprd12.prod.outlook.com (2603:10b6:208:375::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 22:19:26 +0000
+Received: from DSM2EPF0000000C.namprd02.prod.outlook.com
+ (2603:10b6:5:1b4:cafe::11) by DM6PR02CA0127.outlook.office365.com
+ (2603:10b6:5:1b4::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 14 Dec 2026 22:19:26 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ DSM2EPF0000000C.mail.protection.outlook.com (10.167.23.6) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 22:19:26 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
+ 2026 16:19:25 -0600
+Received: from xsjlizhih51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 14 Dec 2026 16:19:25 -0600
+From: Lizhi Hou <lizhi.hou@amd.com>
+To: <ogabbay@kernel.org>, <quic_jhugo@quicinc.com>,
+ <dri-devel@lists.freedesktop.org>, <mario.limonciello@amd.com>,
+ <karol.wachowski@linux.intel.com>, <max.zhen@amd.com>
+CC: Lizhi Hou <lizhi.hou@amd.com>, <linux-kernel@vger.kernel.org>,
+ <sonal.santan@amd.com>
+Subject: [PATCH V1] accel/amdxdna: Abort in-flight jobs after the firmware
+ context is gone
+Date: Mon, 14 Dec 2026 14:19:22 -0800
+Message-ID: <20261214221922.1317222-1-lizhi.hou@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000C:EE_|MN0PR12MB5762:EE_
+X-MS-Office365-Filtering-Correlation-Id: ccc5004d-6fe5-438a-a0ca-08df5a305065
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|82310400026|376014|1800799024|23010399003|11063799006|56012099006|18002099003|3023799007|10067099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: DRK/xuXai7o2xXrM0eUn9wwp592GTUI6xvqmjNGhQZxvYMeLv9EHAPpESinbVNpeetkoFlDVzdZk5Gm+FwtOjUD21pi8DHEMKH/hEqnSBfXepaDKOazkONz/+8QsntQNGEY5INR66xRA4GEgJV+vFd/Edra7Ov9vs7kseZI6Qy6UMlLEKMHenbb6eNYNJwNZ3GQl8O/WJ8o0M9KVh7pICMODl3KUk6ikplzIdO1TvJO7y0YQN2ZQstZTKTB8TyJ0x2+9+22pg9xiFr3RIwhuypOE4/d5OXPTcB8MXH0WOLCPck6zapB5KPIBbmApWJKtyRB6sAvQ23typU7cJ5X88lCBM4msQvISXlhuRGAv5XW7giHTTQwM8ZPz7WnCK+ShRCXe7cKsnrlQ5vl9p7LvhMgMu3QlYV6reu7XG4w8R98SqCf0J2Arv1NXiexMUJYmwn1G8p2NN8AmEKo6pV9RlQbYuKm5/QfZHp13Qey69MMNI7qNWTy3am2U/0UINx7l9JZf1DjLKtCJhIJtP+fjqxoS9VEwAMmzulHUxmxH1cL2XiF107IU0hIpc3bBG1qK9g6aXUEluLxINjpm8Z86pjnbWl/ELZvjHwFVn0zg0uSMuK2fwtFUzbZ8jnuFHuZ7OqUWLlIuDM3NdpL0s0AbOY0EGw/KfEf0bu9lvOhBnwTHl4dYX0Kemiwzms3O9nkxKERBG/VZFVb00/Cpvj3FFQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(82310400026)(376014)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(3023799007)(10067099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 13x9gk8h+nZn+ygkYjSKXxC5IY+2vwA4ejbOrXjEFuKitCrbGjk4oN8DT4hQOYIjZQ8x4RqS7pOPV30rRqYH6TFc0bxzeVhmOA21oEN2Yw4QbaoE5sqKXrX3RFM5AWpsxjCeLEZpZGx+irdjtKcVVBNlbBU0JCX9mqAND9bs2W9JtRKkMEIVJXYpbVA07VEe4RAhrD56qpkyMElmX+MJnxlJRvBuYv2dPKEuyzCIlULhh1eJgWmVTOqdQM9MN1iguf8kbPvhWLKcQ7t0+3pvW6KLUy9sJDaDkXtwd/Z/HpQg6p1q08Ht/vtUJ1cQ2ptpZ6pYvnHKZP1Awe7cMzv/IDijaW4YUG4opU/iCg857wW2AT6lSvsnzw8sUbVicyu/DgTtmrqq/zLJPXAh/rlIS90OOMskV86Bf6u82rg1x27HObz5lMTQCfEb/wd4ozR9
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 22:19:26.2867 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ccc5004d-6fe5-438a-a0ca-08df5a305065
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DSM2EPF0000000C.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5762
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,129 +108,145 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a DX query MOB is moved to system memory, the driver uses its
-context to read back the queries. Since context destruction doesn't
-take the binding_mutex, the context can be freed while the driver
-is still using it.
+aie2_destroy_context() stops the context mailbox channel before it sends
+the DESTROY_CONTEXT message. Stopping the channel completes every message
+still in flight with no data, which makes the scheduler mark the commands
+aborted, signal their fences and drop the last reference to the jobs. The
+buffers those jobs own are released at that point, while the firmware
+context is still alive and may still be executing the very same commands.
 
-Take the binding_mutex when setting and clearing the query MOB's
-context pointer, just as we already do when reading it. Make sure
-we don't clear the pointer if another context has since bound the
-same MOB.
+Split the channel stop into a quiesce step, which releases the irq and
+drains the RX worker, and an abort step, which completes the messages that
+are left pending. xdna_mailbox_stop_channel() keeps its behaviour by
+calling both, so the management channel users are unchanged.
 
-Fixes: fd11a3c0bd39 ("drm/vmwgfx: Add DX query support. Various fixes.")
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-33336
-Cc: stable@kernel.org
+Destroy the context between the two steps. The responses the firmware had
+already posted are consumed before DESTROY_CONTEXT is sent, so jobs that
+did complete still report their real status, and the jobs that did not are
+only aborted once the firmware can no longer touch their buffers. The
+abort runs even when DESTROY_CONTEXT fails, since the channel is going
+away either way and the jobs must not be left pending.
+
+Fixes: d5b8b0347fa8 ("accel/amdxdna: Split mailbox channel create function")
+Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_context.c | 45 +++++++++++++++----------
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c |  3 +-
- 2 files changed, 29 insertions(+), 19 deletions(-)
+ drivers/accel/amdxdna/aie2_message.c    |  3 ++-
+ drivers/accel/amdxdna/amdxdna_mailbox.c | 25 +++++++++++++++++++++----
+ drivers/accel/amdxdna/amdxdna_mailbox.h | 23 +++++++++++++++++++++++
+ 3 files changed, 46 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_context.c b/drivers/gpu/drm/vmwgfx/vmwgfx_context.c
-index bd96f4d5e090..ed894c5c72b9 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_context.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_context.c
-@@ -688,11 +688,27 @@ static void vmw_user_context_free(struct vmw_resource *res)
+diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
+index 078a53586e84..0feee7578354 100644
+--- a/drivers/accel/amdxdna/aie2_message.c
++++ b/drivers/accel/amdxdna/aie2_message.c
+@@ -292,8 +292,9 @@ int aie2_destroy_context(struct amdxdna_dev_hdl *ndev, struct amdxdna_hwctx *hwc
+ 	if (!hwctx->priv->mbox_chann)
+ 		return 0;
+ 
+-	xdna_mailbox_stop_channel(hwctx->priv->mbox_chann);
++	xdna_mailbox_quiesce_channel(hwctx->priv->mbox_chann);
+ 	ret = aie2_destroy_context_req(ndev, hwctx->fw_ctx_id);
++	xdna_mailbox_abort_msgs(hwctx->priv->mbox_chann);
+ 	xdna_mailbox_free_channel(hwctx->priv->mbox_chann);
+ 	XDNA_DBG(xdna, "Destroyed fw ctx %d", hwctx->fw_ctx_id);
+ 	hwctx->priv->mbox_chann = NULL;
+diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.c b/drivers/accel/amdxdna/amdxdna_mailbox.c
+index cd65ca74077b..35773478f790 100644
+--- a/drivers/accel/amdxdna/amdxdna_mailbox.c
++++ b/drivers/accel/amdxdna/amdxdna_mailbox.c
+@@ -628,11 +628,8 @@ xdna_mailbox_start_channel(struct mailbox_channel *mb_chann,
+ 	return 0;
+ }
+ 
+-void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
++void xdna_mailbox_quiesce_channel(struct mailbox_channel *mb_chann)
  {
- 	struct vmw_user_context *ctx =
- 	    container_of(res, struct vmw_user_context, res);
-+	struct vmw_private *dev_priv = res->dev_priv;
-+	struct vmw_bo *dx_query_mob;
- 
- 	if (ctx->cbs)
- 		vmw_binding_state_free(ctx->cbs);
- 
--	(void) vmw_context_bind_dx_query(res, NULL);
-+	/*
-+	 * vmw_query_move_notify() dereferences the query MOB's context
-+	 * pointer under the binding_mutex, so clear it under that lock
-+	 * before the context is freed. Another context may have bound the
-+	 * same MOB since, so only clear it if it still points at this one.
-+	 * Drop the MOB reference only after unlocking, because the final
-+	 * put may take the cmdbuf_mutex.
-+	 */
-+	mutex_lock(&dev_priv->binding_mutex);
-+	dx_query_mob = ctx->dx_query_mob;
-+	ctx->dx_query_mob = NULL;
-+	if (dx_query_mob && dx_query_mob->dx_query_ctx == res)
-+		dx_query_mob->dx_query_ctx = NULL;
-+	mutex_unlock(&dev_priv->binding_mutex);
-+	vmw_bo_unreference(&dx_query_mob);
- 
- 	ttm_base_object_kfree(ctx, base);
- }
-@@ -845,16 +861,19 @@ vmw_context_binding_state(struct vmw_resource *ctx)
- }
- 
- /**
-- * vmw_context_bind_dx_query -
-- * Sets query MOB for the context.  If @mob is NULL, then this function will
-- * remove the association between the MOB and the context.  This function
-- * assumes the binding_mutex is held.
-+ * vmw_context_bind_dx_query - Set the query MOB of a DX context
-  *
-  * @ctx_res: The context resource
-- * @mob: a reference to the query MOB
-+ * @mob: The query MOB
-  *
-- * Returns -EINVAL if a MOB has already been set and does not match the one
-- * specified in the parameter.  0 otherwise.
-+ * Makes @mob the query MOB of the context and points the MOB's dx_query_ctx
-+ * at the context. The context holds a reference to its query MOB until the
-+ * context is freed. The MOB's dx_query_ctx is not reference counted; it is
-+ * cleared when the queries are read back or the context is freed. The caller
-+ * must hold the binding_mutex.
-+ *
-+ * Return: -EINVAL if the context already has a different query MOB,
-+ * 0 otherwise.
-  */
- int vmw_context_bind_dx_query(struct vmw_resource *ctx_res,
- 			      struct vmw_bo *mob)
-@@ -862,16 +881,6 @@ int vmw_context_bind_dx_query(struct vmw_resource *ctx_res,
- 	struct vmw_user_context *uctx =
- 		container_of(ctx_res, struct vmw_user_context, res);
- 
--	if (mob == NULL) {
--		if (uctx->dx_query_mob) {
--			uctx->dx_query_mob->dx_query_ctx = NULL;
--			vmw_bo_unreference(&uctx->dx_query_mob);
--			uctx->dx_query_mob = NULL;
--		}
+-	struct mailbox_msg *mb_msg;
+-	u32 i;
 -
--		return 0;
--	}
--
- 	/* Can only have one MOB per context for queries */
- 	if (uctx->dx_query_mob && uctx->dx_query_mob != mob)
- 		return -EINVAL;
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index 435425f1adfa..40ce2d6d1a71 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -4430,6 +4430,8 @@ int vmw_execbuf_process(struct drm_file *file_priv,
- 						sw_context);
- 		header = NULL;
+ 	if (!mb_chann)
+ 		return;
+ 
+@@ -642,6 +639,17 @@ void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
+ 	/* Cancel RX work and wait for it to finish */
+ 	drain_workqueue(mb_chann->work_q);
+ 
++	MB_DBG(mb_chann, "Mailbox channel quiesced, irq: %d", mb_chann->msix_irq);
++}
++
++void xdna_mailbox_abort_msgs(struct mailbox_channel *mb_chann)
++{
++	struct mailbox_msg *mb_msg;
++	u32 i;
++
++	if (!mb_chann)
++		return;
++
+ 	/* Release any in-flight messages in the pool
+ 	 *
+ 	 * Drain in submission order: next_slot points to the slot after
+@@ -658,6 +666,15 @@ void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
+ 		       mb_msg->pkg.header.id, mb_msg->pkg.header.opcode);
+ 		mailbox_msg_done(mb_msg, NULL, 0);
  	}
-+	if (!ret)
-+		vmw_bind_dx_query_mob(sw_context);
- 	mutex_unlock(&dev_priv->binding_mutex);
- 	if (ret)
- 		goto out_err;
-@@ -4446,7 +4448,6 @@ int vmw_execbuf_process(struct drm_file *file_priv,
- 		VMW_DEBUG_USER("Fence submission error. Syncing.\n");
++}
++
++void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
++{
++	if (!mb_chann)
++		return;
++
++	xdna_mailbox_quiesce_channel(mb_chann);
++	xdna_mailbox_abort_msgs(mb_chann);
  
- 	vmw_execbuf_bindings_commit(sw_context, false);
--	vmw_bind_dx_query_mob(sw_context);
- 	vmw_validation_res_unreserve(&val_ctx, false);
+ 	MB_DBG(mb_chann, "Mailbox channel stopped, irq: %d", mb_chann->msix_irq);
+ }
+diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.h b/drivers/accel/amdxdna/amdxdna_mailbox.h
+index cf06bc8c6c09..8aad934bddff 100644
+--- a/drivers/accel/amdxdna/amdxdna_mailbox.h
++++ b/drivers/accel/amdxdna/amdxdna_mailbox.h
+@@ -126,10 +126,33 @@ void xdna_mailbox_set_async_cb(struct mailbox_channel *mb_chann, void *async_han
+  */
+ void xdna_mailbox_free_channel(struct mailbox_channel *mailbox_chann);
  
- 	vmw_validation_bo_fence(sw_context->ctx, fence);
++/*
++ * xdna_mailbox_quiesce_channel() -- shut down the receive path of a channel
++ *
++ * @mailbox_chann: the handle return from xdna_mailbox_create_channel()
++ *
++ * Release the irq and drain the RX worker, so that no more responses are
++ * consumed from the channel. Messages that are still in flight are left
++ * pending; use xdna_mailbox_abort_msgs() to complete them.
++ */
++void xdna_mailbox_quiesce_channel(struct mailbox_channel *mailbox_chann);
++
++/*
++ * xdna_mailbox_abort_msgs() -- complete the messages still in flight
++ *
++ * @mailbox_chann: the handle return from xdna_mailbox_create_channel()
++ *
++ * Call each pending message's notify_cb with no data, which tells the caller
++ * that the message was aborted. The channel must be quiesced first.
++ */
++void xdna_mailbox_abort_msgs(struct mailbox_channel *mailbox_chann);
++
+ /*
+  * xdna_mailbox_stop_channel() -- stop mailbox channel
+  *
+  * @mailbox_chann: the handle return from xdna_mailbox_create_channel()
++ *
++ * Quiesce the channel and abort the messages still in flight.
+  */
+ void xdna_mailbox_stop_channel(struct mailbox_channel *mailbox_chann);
+ 
 -- 
-2.53.0
+2.34.1
 
