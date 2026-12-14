@@ -2,46 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EB8606A33E
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C69560A260B
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UTzqDk8a
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vy4Wb9xx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 33A7910E51D;
-	Mon, 14 Dec 2026 08:29:13 +0000 (UTC)
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
- [45.254.49.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CC80610E51D
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:29:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F254310F341;
+	Mon, 14 Dec 2026 08:29:32 +0000 (UTC)
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com
+ [101.71.155.101])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F346510F35E
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:29:25 +0000 (UTC)
 Received: from AAStation.lan (unknown [58.206.232.49])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70d382e6c;
- Mon, 14 Dec 2026 16:29:03 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70d386178;
+ Mon, 14 Dec 2026 16:29:22 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>,
-	dri-devel@lists.freedesktop.org
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ dri-devel@lists.freedesktop.org
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ Simona Vetter <simona@ffwll.ch>, Michal Simek <michal.simek@amd.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject: [PATCH] drm/verisilicon: request the DC IRQ after vblank
- initialization
-Date: Mon, 14 Dec 2026 16:29:02 +0800
-Message-ID: <20261214082902.2496948-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
+Date: Mon, 14 Dec 2026 16:29:22 +0800
+Message-ID: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab69e703a1kunmb19195f519021b
+X-HM-Tid: 0aa273abb67803a1kunmdc9d73a9190278
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0lNVkxLTUsaH00fTUhJGlYeHw
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRoZVhpCSUsZSxlJTUhLGlYeHw
  5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
  NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
- b=UTzqDk8am4aM7fnNmBf4ejf5+zbY+0PIZpprUI8rvoQCHcTX/5ninbgK8kieNTndcNDCjbx+kotXC2AWBo+Lyzjt4Cs3ytQiaQaIp6vM0x6dzk3AL6Gx0RDgO6Y0JkrZptLT1MdjqoKTzJ+6iwQIYpMOVs3eoPgMWoNPlbij+Uo=;
+ b=Vy4Wb9xxnWTNBgQSb3cVUxgXfb7ITW417YV2dGsxPqx8cMk3nzxSOfKIl0X1ti2RBg12iHCfV9gy0v2gkxIy+LOZ2zrUZRfX+h5V78s7wD0kqQOG2/O3kexxToUlyF+NpDWKEnOSJUqRf2V8ALO+de5exfZfFrg/PVHhhfFcwmQ=;
  s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
- bh=Chwpy5I7aY6pzIfVAvBWqriSHaic/5UcK51pxgZYbQM=;
+ bh=/zL9J0S5pgfamUtU6TVFMHEkpEJ36+qahXPT6Y7+Z70=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,129 +63,104 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vs_dc_probe() requests the display interrupt before vs_drm_initialize()
-assigns dc->drm_dev and creates the CRTCs.  A VSYNC interrupt left active
-by the bootloader runs vs_dc_irq_handler() in that window, and
-vs_drm_handle_irq() dereferences the still-NULL dc->drm_dev.
+snd_soc_register_card() overwrites the DP device's driver data with the
+snd_soc_card while it exposes the ALSA control and PCM devices, so the
+volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
+fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
+wrong object while the card is being registered.
 
-Pass the IRQ into vs_drm_initialize() and request it after
-drm_vblank_init() and drm_mode_config_reset(), but before
-drm_dev_register() and drm_client_setup(), so dc->drm_dev and the CRTCs
-are ready before the handler can run while vblank interrupts remain
-available for initial client modesets.
+Store the dpsub backpointer in the card's private data and read it back
+from component->card and rtd->card in the callbacks instead.
 
-Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Compile-tested on v7.4-rc6 (292ac9b693fa) with the default flags and
-with W=1: no new warnings.  checkpatch.pl --strict is clean.  No runtime
-test was possible.
+Compile-tested (default and W=1) with the patch on v7.3
+(c03c1a14507d), with the required ASoC and clock options enabled; no
+new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
+master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
+shared test kernel cannot link the module, and reaching
+zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
+DMA.  checkpatch --strict is clean.
 
- drivers/gpu/drm/verisilicon/vs_dc.c  | 11 ++---------
- drivers/gpu/drm/verisilicon/vs_dc.h  |  3 +++
- drivers/gpu/drm/verisilicon/vs_drm.c | 10 +++++++++-
- drivers/gpu/drm/verisilicon/vs_drm.h |  2 +-
- 4 files changed, 15 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/verisilicon/vs_dc.c b/drivers/gpu/drm/verisilicon/vs_dc.c
-index f912da6..2043693 100644
---- a/drivers/gpu/drm/verisilicon/vs_dc.c
-+++ b/drivers/gpu/drm/verisilicon/vs_dc.c
-@@ -28,7 +28,7 @@ static const struct of_device_id vs_dc_driver_dt_match[] = {
- };
- MODULE_DEVICE_TABLE(of, vs_dc_driver_dt_match);
+diff --git a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c b/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+index 1a46a046103f..afc5c6801bf1 100644
+--- a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
++++ b/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+@@ -31,6 +31,7 @@
  
--static irqreturn_t vs_dc_irq_handler(int irq, void *private)
-+irqreturn_t vs_dc_irq_handler(int irq, void *private)
+ struct zynqmp_dpsub_audio {
+ 	void __iomem *base;
++	struct zynqmp_dpsub *dpsub;
+ 
+ 	struct snd_soc_card card;
+ 
+@@ -102,9 +103,8 @@ static int dp_dai_hw_params(struct snd_pcm_substream *substream,
+ 			    struct snd_soc_dai *socdai)
  {
- 	struct vs_dc *dc = private;
- 	u32 irqs;
-@@ -152,16 +152,9 @@ static int vs_dc_probe(struct platform_device *pdev)
- 		}
- 	}
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+-	struct zynqmp_dpsub *dpsub =
+-		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+-	struct zynqmp_dpsub_audio *audio = dpsub->audio;
++	struct zynqmp_dpsub_audio *audio = snd_soc_card_get_drvdata(rtd->card);
++	struct zynqmp_dpsub *dpsub = audio->dpsub;
+ 	int ret;
+ 	u32 sample_rate;
+ 	struct snd_aes_iec958 iec = { 0 };
+@@ -194,9 +194,8 @@ static int dp_dai_hw_free(struct snd_pcm_substream *substream,
+ 			  struct snd_soc_dai *socdai)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+-	struct zynqmp_dpsub *dpsub =
+-		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+-	struct zynqmp_dpsub_audio *audio = dpsub->audio;
++	struct zynqmp_dpsub_audio *audio = snd_soc_card_get_drvdata(rtd->card);
++	struct zynqmp_dpsub *dpsub = audio->dpsub;
  
--	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
--			       dev_name(dev), dc);
--	if (ret) {
--		dev_err(dev, "can't request irq\n");
--		goto err_rst_assert;
--	}
--
- 	dev_set_drvdata(dev, dc);
+ 	guard(mutex)(&audio->enable_lock);
  
--	ret = vs_drm_initialize(dc, pdev);
-+	ret = vs_drm_initialize(dc, pdev, irq);
- 	if (ret)
- 		goto err_rst_assert;
+@@ -262,8 +261,8 @@ static const struct snd_kcontrol_new zynqmp_dp_snd_controls[] = {
+ static unsigned int zynqmp_dp_dai_read(struct snd_soc_component *component,
+ 				       unsigned int reg)
+ {
+-	struct zynqmp_dpsub *dpsub = dev_get_drvdata(component->dev);
+-	struct zynqmp_dpsub_audio *audio = dpsub->audio;
++	struct zynqmp_dpsub_audio *audio =
++		snd_soc_card_get_drvdata(component->card);
  
-diff --git a/drivers/gpu/drm/verisilicon/vs_dc.h b/drivers/gpu/drm/verisilicon/vs_dc.h
-index ed1016f..5159ec7 100644
---- a/drivers/gpu/drm/verisilicon/vs_dc.h
-+++ b/drivers/gpu/drm/verisilicon/vs_dc.h
-@@ -10,6 +10,7 @@
- #define _VS_DC_H_
- 
- #include <linux/clk.h>
-+#include <linux/irqreturn.h>
- #include <linux/regmap.h>
- #include <linux/reset.h>
- 
-@@ -35,4 +36,6 @@ struct vs_dc {
- 	struct vs_chip_identity identity;
- };
- 
-+irqreturn_t vs_dc_irq_handler(int irq, void *private);
-+
- #endif /* _VS_DC_H_ */
-diff --git a/drivers/gpu/drm/verisilicon/vs_drm.c b/drivers/gpu/drm/verisilicon/vs_drm.c
-index fd259d5..083bc8c 100644
---- a/drivers/gpu/drm/verisilicon/vs_drm.c
-+++ b/drivers/gpu/drm/verisilicon/vs_drm.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/aperture.h>
- #include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
- #include <linux/platform_device.h>
- #include <linux/module.h>
- #include <linux/regmap.h>
-@@ -82,7 +83,7 @@ static void vs_mode_config_init(struct drm_device *drm)
- 	drm->mode_config.helper_private = &vs_mode_config_helper_funcs;
+ 	return audio->volumes[reg];
  }
- 
--int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
-+int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq)
+@@ -271,8 +270,8 @@ static unsigned int zynqmp_dp_dai_read(struct snd_soc_component *component,
+ static int zynqmp_dp_dai_write(struct snd_soc_component *component,
+ 			       unsigned int reg, unsigned int val)
  {
- 	struct device *dev = &pdev->dev;
- 	struct vs_drm_dev *vdrm;
-@@ -132,6 +133,13 @@ int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
+-	struct zynqmp_dpsub *dpsub = dev_get_drvdata(component->dev);
+-	struct zynqmp_dpsub_audio *audio = dpsub->audio;
++	struct zynqmp_dpsub_audio *audio =
++		snd_soc_card_get_drvdata(component->card);
  
- 	drm_mode_config_reset(drm);
+ 	guard(mutex)(&audio->enable_lock);
  
-+	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
-+			       dev_name(dev), dc);
-+	if (ret) {
-+		dev_err(dev, "can't request irq\n");
-+		goto err_fini_poll;
-+	}
-+
- 	ret = drm_dev_register(drm, 0);
- 	if (ret)
- 		goto err_fini_poll;
-diff --git a/drivers/gpu/drm/verisilicon/vs_drm.h b/drivers/gpu/drm/verisilicon/vs_drm.h
-index 6063382..bbbf6d2 100644
---- a/drivers/gpu/drm/verisilicon/vs_drm.h
-+++ b/drivers/gpu/drm/verisilicon/vs_drm.h
-@@ -20,7 +20,7 @@ struct vs_drm_dev {
- 	struct vs_crtc *crtcs[VSDC_MAX_OUTPUTS];
- };
+@@ -313,6 +312,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+ 		return -ENOMEM;
  
--int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev);
-+int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq);
- void vs_drm_finalize(struct vs_dc *dc);
- void vs_drm_shutdown_handler(struct vs_dc *dc);
- void vs_drm_handle_irq(struct vs_dc *dc, u32 irqs);
+ 	dpsub->audio = audio;
++	audio->dpsub = dpsub;
+ 
+ 	mutex_init(&audio->enable_lock);
+ 
+@@ -414,6 +414,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+ 	 * HACK: devm_snd_soc_register_card() overwrites current drvdata
+ 	 * so we need to hack it back.
+ 	 */
++	snd_soc_card_set_drvdata(card, audio);
+ 	dev_data = dev_get_drvdata(dev);
+ 	ret = devm_snd_soc_register_card(dev, card);
+ 	dev_set_drvdata(dev, dev_data);
 -- 
 2.43.0
