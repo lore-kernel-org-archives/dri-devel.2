@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80CE606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E34606A687
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxNCOYH2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYc8HmA7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 59BDA10EBE8;
-	Mon, 14 Dec 2026 17:38:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6B05D10F8F5;
+	Mon, 14 Dec 2026 17:38:10 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 50B6910F8F2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:38:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0445510F90E
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:38:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5FC7760D6E;
- Mon, 14 Dec 2026 17:38:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0274E1F01564;
- Mon, 14 Dec 2026 17:38:01 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7D2A361B5E;
+ Mon, 14 Dec 2026 17:38:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20CB91F00936;
+ Mon, 14 Dec 2026 17:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797269882;
- bh=O2xQBGpOJMOVaYmxt0o7Ks+qXJNm73m+lOncJEmAGAs=;
+ s=k20260515; t=1797269883;
+ bh=3IgcxPLb2I+O1rfu/9M7/Pgt89QeIQmpqVXQoo+v3nY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=IxNCOYH2D4G5TPuNEBEr+xfZf7lbrN8rFt3G3yyPmVFl26PB3v6CqJ+NWqXKhhkjY
- 7GxUVBRHlqbtRorxtUcKkjUY+ogSMuxOIkHt8KIdEl0eDPN4o41HpcWjUgWBv2tfjD
- 7lM0/EMgWBtZEFDfJY0Vk1WNu1bf9kG+lMqWBKq5g+8dyJwqV313YCW4EFb9zG5Exi
- 8wiiwqqKF/Ls9yXTV92Wi7w0Iaz2NChvIi+LKx3MGLcZ/lPTrw3LSP0WbKoWJwAjIE
- Y5ltFkP2V1YXHlcVOfmqJpmg6/BoXKY66LmnvfmSogqIhGq3uNTf88u1Cvu0I/HpOg
- IYR7WPBFxO5DQ==
-Message-ID: <sashiko-outbox-269174@kernel.org>
+ b=ZYc8HmA7FbuT5+VKYJ9ZXoWhqW3/1nwfI9exJykLkjkr8uDhCkWNu4KDcqUl+s7Qu
+ q2r4x9Jvu6gR/+HFhvMIobLlutYP/MM/0Yi8CWF03CbIXYy0OP3MTp+5Qjke90hH4D
+ +pW4cmS9LvcClVSOcA7m66z7BCIczFZ7uNcGf4Z0zTVlrgiQtgDntQ0KMDvmTHfmeb
+ ukInX2SmvM6DNFxv/mSqiVkRu5P+nGTfBgyUuI1OqYUjJVox2jrExzTFO49R1H5IxQ
+ elmamo7m6Yvv3L7qGF4LVF6efsvnKJtTtYum/0d8r6yLeDr/lvefhs3/KXEJONsBZW
+ aHqfO+sS9XzgQ==
+Message-ID: <sashiko-outbox-269176@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/2] drm/nouveau/volt/gk104: add opt-in GPIO VID
- quirk for PWM-flagged tables
-To: "Gustavo Camillo" <gustavo.c.assis@deverity.com.br>
+Subject: Re: [RFC PATCH 2/2] drm/nouveau/gr: Prefer R580 graphics firmware
+ on GV100
+To: jedace07 <jedacev07@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214044510.30328-2-gustavo.c.assis@deverity.com.br>
-References: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
- <20261214044510.30328-2-gustavo.c.assis@deverity.com.br>
+In-Reply-To: <179726111636.85809.17524752164287983521@gmail.com>
+References: <179726111635.85809.18138761194638772466@gmail.com>
+ <179726111636.85809.17524752164287983521@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:38:01 +0000
+Date: Mon, 14 Dec 2026 17:38:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,192 +60,139 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/nouveau: unverified unscoped NvVoltGpioQuirk and flawed
-  max_vid cap
-- [Medium] drm/nouveau: gk104_volt_gpio_quirk() accepts 0 uV, duplicate
-  VID, short hdr
-- [Medium] drm/nouveau: gk104_volt_gpio_quirk() leaves min_uv/max_uv
-  corrupt on -ENODEV
-- [Medium] drm/nouveau: gk104_volt_gpio_quirk() runs before
-  nvkm_voltgpio_init() pruning
-- [Medium] drm/nouveau: non-atomic VID GPIO writes violate gk104 max_vid
-  safety cap
-- [Medium] drm/nouveau: gk104_volt_gpio_quirk() unscoped pwm_freq and
-  voltage misdecode
-- [Low] drm/nouveau: duplicated v0x50 VBIOS parsing in
-  gk104_volt_gpio_quirk()
+- [Medium] drm/nouveau: provisional unpublished -580.bin MODULE_FIRMWARE
+  ABI in gv100.c
+- [Medium] drm/nouveau: prioritizes untested R580 GR firmware without
+  post-load fallback
+- [Medium] drm/nouveau/gr: 60s sysfs fallback probe stall per GV100 GPU
+  on missing -580
+- [Low] drm/nouveau/acr: failed ver=3D580 probe deletes NvAcrWpr
+  placeholders
 --
 
-commit 678e44525ac5709e0926da79099d6632bdb90f55
-Author: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+commit 330bb4c4bc6b94b02a47ca213b02606fc5b05205
+Author: jedace07 <jedacev07@gmail.com>
 
-drm/nouveau/volt/gk104: add opt-in GPIO VID quirk for PWM-flagged tables
+drm/nouveau/gr: Prefer R580 graphics firmware on GV100
 
-This commit adds an opt-in nouveau.config=3DNvVoltGpioQuirk=3D<max VID>
-option in gk104_volt_new() to parse PWM-flagged v0x50 voltage tables as
-GPIO VID entries when no VID_PWM GPIO is present.
+This commit declares twelve provisional -580.bin graphics firmware files
+for GV100 and prepends a version 580 entry ahead of version 0 in
+gv100_gr_fwif[].
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c b/drivers/g=
-pu/drm/nouveau/nvkm/subdev/volt/gk104.c
-> index 7bc264fb753b8..2dfb6568655d7 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
-
-[ ... ]
-
-> @@ -94,6 +95,67 @@ gk104_volt_pwm =3D {
-
-[ ... ]
-
-> + * VIDs above <max VID> are not added, so they are never driven.
-> + */
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gv100.c b/drivers/gpu=
+/drm/nouveau/nvkm/engine/gr/gv100.c
+> index 883adc7f0b453..0d084fa526595 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gv100.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gv100.c
+> @@ -315,6 +315,19 @@ gv100_gr =3D {
+>  	}
+>  };
+> =20
+> +MODULE_FIRMWARE("nvidia/gv100/gr/fecs_bl-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/fecs_inst-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/fecs_data-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/fecs_sig-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/gpccs_bl-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/gpccs_inst-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/gpccs_data-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/gpccs_sig-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/sw_ctx-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/sw_nonctx-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/sw_bundle_init-580.bin");
+> +MODULE_FIRMWARE("nvidia/gv100/gr/sw_method_init-580.bin");
+> +
+>  MODULE_FIRMWARE("nvidia/gv100/gr/fecs_bl.bin");
+>  MODULE_FIRMWARE("nvidia/gv100/gr/fecs_inst.bin");
+>  MODULE_FIRMWARE("nvidia/gv100/gr/fecs_data.bin");
 
 [Severity: Medium]
-Can non-atomic GPIO writes still latch VIDs above max_vid onto the
-regulator pins?
+Should provisional -580.bin paths that are absent from linux-firmware be
+exported via MODULE_FIRMWARE()?
 
-nvkm_voltgpio_set() drives VID GPIOs one bit at a time from LSB to MSB,
-and gf119_gpio_drive() triggers the global GPIO update strobe (0x00d604
-bit 0) after every pin write.  Transitioning from VID 4 (0b100) to VID 3
-(0b011) with NvVoltGpioQuirk=3D4 therefore latches 0b101 (VID 5) and 0b111
-(VID 7) onto the hardware before bit 2 is cleared.
+Embedding non-existent paths in nouveau.ko .modinfo triggers missing-firmwa=
+re
+warnings or packaging failures in initramfs builders such as dracut and
+mkinitcpio on any system packaging nouveau, even without GV100 hardware.
 
-[ ... ]
+Baking the NVIDIA major branch number 580 into gv100_gr_fwif[] also locks in
+a provisional -580.bin and NvGrFw=3D580 ABI that conflicts with sequential
+fwif versioning (as in gp102_sec2_fwif) and cannot distinguish later R580
+point releases.
 
-> +	data =3D nvbios_volt_table(bios, &ver, &hdr, &cnt, &len);
-> +	if (!data || ver !=3D 0x50 || len < 4)
-> +		return -ENODEV;
-> +
-> +	vidmask =3D nvbios_rd08(bios, data + 0x06);
-> +	if (!vidmask)
-> +		return -ENODEV;
-> +
-> +	volt->vid_nr =3D 0;
-> +	volt->min_uv =3D U32_MAX;
-> +	volt->max_uv =3D 0;
-> +
-> +	for (i =3D 0; i < cnt && volt->vid_nr < ARRAY_SIZE(volt->vid); i++) {
-> +		entry =3D nvbios_rd32(bios, data + hdr + i * len);
-> +		vid =3D (entry >> 23) & 0xff;
-> +		uv =3D ((entry >> 8) & 0xff) * 12500;
+For local testing, nvkm_firmware_load() already supports NvGrFwVer=3D580
+against the existing version 0 entry without adding MODULE_FIRMWARE()
+declarations.
 
-[Severity: Medium]
-On a standard PWM-flagged v0x50 voltage table without a VID_PWM GPIO,
-does this misread pwm_freq and entry voltages?
-
-In nvbios_volt_parse(), header offsets 0x05..0x08 hold pwm_freq when the
-PWM flag is set, so reading offset 0x06 as vidmask collides with byte 1
-of pwm_freq.  Standard v0x50 entries also encode microvolts in bits 20:0
-in nvbios_volt_entry_parse(), so ((entry >> 8) & 0xff) * 12500 decodes
-850000 uV (0x0cf850) as 3100000 uV.
-
-Without PCI device/subsystem scoping or checks against unused bits and
-bios.min/bios.max, enabling the quirk on another GK104..GM206 board can
-inflate volt->max_uv and select a wrong VID.
-
-[ ... ]
-
-> +		volt->vid[volt->vid_nr].vid =3D vid;
-> +		volt->vid[volt->vid_nr].uv =3D uv;
-> +		volt->vid_nr++;
-> +		volt->min_uv =3D min(volt->min_uv, uv);
-> +		volt->max_uv =3D max(volt->max_uv, uv);
-> +		nvkm_info(subdev, "gpio quirk: VID %d =3D %duv\n", vid, uv);
-> +	}
+> @@ -330,6 +343,7 @@ MODULE_FIRMWARE("nvidia/gv100/gr/sw_method_init.bin");
+> =20
+>  static const struct gf100_gr_fwif
+>  gv100_gr_fwif[] =3D {
+> +	{ 580, gm200_gr_load, &gv100_gr, &gp108_gr_fecs_acr, &gp108_gr_gpccs_ac=
+r },
+>  	{  0, gm200_gr_load, &gv100_gr, &gp108_gr_fecs_acr, &gp108_gr_gpccs_acr=
+ },
+>  	{ -1, gm200_gr_nofw },
+>  	{}
 
 [Severity: Medium]
-Should gk104_volt_gpio_quirk() reject short headers, zero-voltage
-entries, and duplicate VIDs?
+Can putting untested R580 firmware ahead of version 0 break GV100
+initialization with no automatic fallback?
 
-nvbios_rd32() returns 0x00000000 on out-of-bounds reads, which decodes
-to {vid =3D 0, uv =3D 0} and passes both filters for any max_vid >=3D 0.  T=
-hat
-defeats the empty-table check, sets volt->min_uv to 0 (causing
-hwmon_in_min to return -ENODEV), and makes nvkm_volt_get() return 0 for
-VID 0 so nvkm_volt_set_id() refuses to lower voltage.
+During construction, gm200_gr_load() -> nvkm_acr_lsfw_load_bl_inst_data_sig=
+()
+stores lsfw->sig raw without checking its size or format against
+struct lsf_signature_v1.  Once those files load, nvkm_firmware_load() commi=
+ts
+to version 580 and exits its retry loop.
 
-The header size hdr is also not checked against 7 before reading
-data + 0x06, and duplicate VID entries let nvkm_volt_get() (first match)
-disagree with nvkm_volt_set() (best-fit match).
+Later, gp102_acr_wpr_build() populates WPR headers with the version 3
+signature while ACR HS ucode_load.bin, SEC2 RTOS, and the hardcoded
+gv100_grctx_pack_sw_veid_bundle_init table remain on legacy versions.
 
-> +
-> +	if (!volt->vid_nr)
-> +		return -ENODEV;
+If authentication, SEC2 bootstrap in gf100_gr_init_ctxctl_ext(), or GR init
+fails when -580.bin files are present, GV100 graphics initialization fails
+permanently unless the user manually passes NvGrFw=3D0.
 
-[Severity: Medium]
-Does this error return leave volt->min_uv set to U32_MAX and
-volt->max_uv set to 0?
-
-If no entry matches (for example NvVoltGpioQuirk=3D0 on a table without
-VID 0), gk104_volt_new() falls back and succeeds with the overwritten
-sentinel values instead of the bounds populated by
-nvkm_volt_parse_bios().  nouveau_in_read() then reports in0_min as
-4294967 mV and in0_max as -ENODEV.  Computing min_uv and max_uv in local
-variables and committing them only when volt->vid_nr > 0 would avoid
-this.
-
-[ ... ]
-
-> @@ -124,9 +186,17 @@ gk104_volt_new(struct nvkm_device *device, enum nvkm=
-_subdev_type type, int inst,
->  	 * did not find the right GPIO for it.
->  	 */
->  	if (bios.type =3D=3D NVBIOS_VOLT_PWM && volt_func !=3D &gk104_volt_pwm)=
- {
-> -		nvkm_error(&volt->base.subdev,
-> -			   "Type mismatch between the voltage table type and "
-> -			   "the GPIO table. Fallback to GPIO mode.\n");
-> +		long max_vid =3D nvkm_longopt(device->cfgopt, "NvVoltGpioQuirk", -1);
+Also, both entries pass identical driver, ACR, and SEC2 descriptors, which
+conflicts with the commit message's rationale for splitting filenames to
+avoid breaking older kernels.
 
 [Severity: Medium]
-Should an unconfirmed voltage-decoding hypothesis be exposed as an
-unscoped nouveau.config option across all GK104..GM206 chipsets instead
-of a verified VBIOS fix or PCI subsystem quirk?
+Will probing the missing -580.bin files ahead of version 0 introduce a
+60-second probe stall per GV100 GPU?
 
-If the guessed 12.5 mV scaling is wrong, driving regulator GPIOs risks
-overvolting or undervolting the GPU, and the hwmon in0 readings cited in
-the commit message only echo volt->vid[].uv via nvkm_volt_get() rather
-than measuring physical rail voltage.
+gm200_gr_load() -> nvkm_acr_lsfw_load_bl_inst_data_sig() ->
+nvkm_firmware_load_name() -> nvkm_firmware_get() calls
+firmware_request_nowarn(), which omits FW_OPT_NOFALLBACK_SYSFS unlike
+request_firmware_direct().
 
-Filtering entries by vid > max_vid also assumes VIDs increase
-monotonically with voltage and causes nvkm_volt_get() to return -EINVAL
-whenever the GPU is at a VID above max_vid, breaking hwmon in0_input and
-the previous-voltage check in nvkm_volt_set_id().
+On kernels with CONFIG_FW_LOADER_USER_HELPER_FALLBACK or
+force_sysfs_fallback=3D1 and no userspace firmware uevent handler, a missing
+fecs_bl-580.bin enters firmware_fallback_sysfs() and blocks for the
+60-second loading_timeout before falling back to version 0.
 
-> +
-> +		if (max_vid >=3D 0 && !gk104_volt_gpio_quirk(&volt->base, max_vid)) {
-> +			nvkm_warn(&volt->base.subdev,
-> +				  "PWM voltage table without VID_PWM GPIO: using EXPERIMENTAL GPIO V=
-ID quirk (max VID %ld, %duv..%duv)\n",
-> +				  max_vid,
-> +				  volt->base.min_uv, volt->base.max_uv);
+Because nouveau_drm_pci_driver probes sequentially, this stalls boot by
+60 seconds per GV100 GPU on multi-GPU hosts.
 
 [Severity: Low]
-Why does gk104_volt_gpio_quirk() read raw v0x50 VBIOS offsets inside
-subdev/volt/gk104.c after nvkm_volt_ctor() has already run?
+Does a failed version 580 probe break NvAcrWprCompare=3D1 by deleting
+pre-added WPR placeholders?
 
-VBIOS voltage table parsing otherwise lives in subdev/bios/volt.c.
-Running the quirk after nvkm_volt_ctor() means nvkm_volt_parse_bios()
-still parses the table as PWM, logs bogus PWM min/max microvolts, and
-skips the standard VID debug listing before the quirk overwrites those
-fields.
+When NvAcrWpr is configured, nvkm_acr_ctor_wpr() calls gp102_acr_wpr_parse()
+to pre-add placeholder nvkm_acr_lsfw entries (func =3D=3D NULL) in referenc=
+e WPR
+order, and nvkm_acr_lsfw_add() reuses them in place to preserve that order.
 
-[ ... ]
+On the failing version 580 attempt, nvkm_acr_lsfw_load_bl_inst_data_sig()
+claims the FECS placeholder and then calls nvkm_acr_lsfw_del() on -ENOENT,
+unlinking and freeing it instead of restoring func and falcon to NULL.
 
->  	if (volt_func =3D=3D &gk104_volt_gpio) {
-
-[Severity: Medium]
-Does running gk104_volt_gpio_quirk() before nvkm_voltgpio_init() leave
-un-drivable entries in volt->vid[]?
-
-nvkm_voltgpio_init() clears bits without a DCB_GPIO_VID* pin from
-volt->vid_mask, but does not prune volt->vid[] or fail if volt->vid_mask
-becomes 0.  nvkm_voltgpio_set() then silently writes a truncated VID (or
-no GPIOs at all) and returns 0, letting nvkm_cstate_prog() raise clocks
-on an undervolted GPU core.
+When version 0 is retried, nvkm_acr_lsfw_add() appends FECS to the tail of
+acr->lsfw after GPCCS and SEC2, breaking the layout comparison for
+NvAcrWprCompare=3D1 unless NvGrFw=3D0 is also passed.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214044510.3032=
-8-1-gustavo.c.assis@deverity.com.br?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179726111635.85809.=
+18138761194638772466@gmail.com?part=3D2
