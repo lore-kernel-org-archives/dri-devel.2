@@ -2,64 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14C8606A321
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EAF606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=QveLEn4B
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=jPe3xSYo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1842810ECF4;
-	Tue, 15 Dec 2026 00:00:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D54A10FB2A;
+	Tue, 15 Dec 2026 00:00:14 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5245E10ECF4
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 21B7310E840
  for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 137BF4518F;
- Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B698D42B44;
+ Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1797292806;
- b=AEVv8B+fkDlut5fyjB6CHpMrAkloaV5CkBBnp7CVPVi+Ff90EC2Lb0W/roJUkc553v7a
- AUqznHJD+PXUelkawDz1KmPtZPbp2nm7kR2xaB9dx1ZFnCUXdyr/KLjj6A0GwQySNZ8fm
- iFt/mr/H1cUaxZhco3Ya8UkRsSM76PysxIOmInnYHTb63X3oo6Dy+jFtUV7fLqw4S0KJT
- iqayytLdgV2VdclZc4WJadJtoI1FJufLcUSjHyXAhbwQ6scnoy/KfRMeNGVIElS1ZgdDs
- hGICEFtySSVhOtFegiN5xmqYSPvi1kF5bYvhYI7vypXEmrt2731N9jOFrY9otaIw24g==
+ b=Ib0uRIax1bfw7qWYtrOlLy1d3MyY5zohu7Tr9ygvj05CNqKCGTcum9XoHZDouZodx/7C
+ +dl5hTHFWf8AH634DKsVIe7LVRPTUsFMbnqAU5847c1yyi318q1TAUSTWQSO/ALe5rezP
+ tpjzrUsCBTD/dacqa4e1ePb9S4Cph+xWKQrf4W9YBkg2GFOIe4UAwr1ZfAFAtcVMV6Ykd
+ MMrHLC478HKUopczpX4AiqWhTR+Y/UMQ9JYMLw1rO5cWByJknjueKsHJC6km3Mm9nxAlk
+ 5S2Wdb70zkVmSnlX4LTaHCOFRlqoB9ElAnvqajegjPMgbMGkCM/5X7wzbipc6h80zjg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1797292806;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
  X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
- bh=A0G4nQxOtEkJJTatEFR/Y62zYOWi++yfTh/emLcUVrU=;
- b=u2Ki7EIRJXIY6ePS/OqnzLyc04EhuqNEps/WQw5uyU/LlBfXZoiEH71n5jCoFCSqzFFo
- +P7lxMhvWcaTtaNDDMmKl++7qgDf8WW13AsN0nflq13jaVHQoEbY/zRu+C5GBzgxjuozo
- DiBsy1fOJ1TWVSG417QkzgtK9GTCIwvNPH33kffbo2/sbQPMgmV1sdV/Z7FMcXyXErY5P
- Rz9cW5gZQ98s2iuQIbMHzFE/fDgwP7BMWYkbCntO/TJn1riLA0VrS8xOMiAyIITEb9wy6
- AKBlVzPDn4NBRGSWWlCLrjIhjAhOGJJHQvjq9RXMl/l1Y+dg0m4ohKhH4nITjwumoNg==
+ bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
+ b=wmG3zRmfwHbif8TqODjO35jYaKx0kOkBqvPI6Oim3oF7vrWnHfnjK09VY1HMCaLdrPk5
+ xpwkNBDaesA7ReY7zKfpoefXv0j+ezWop1SlEH5e5Ebypa14fGDuQgdEiNX7aNK0yC7i1
+ bt0B1eWL447cssYHheOCUNfN04mOnS/+M5mz2Vg1ay3loMbOYBCXp7qBG7nuarDcw0jKd
+ ufeZN04U5Shy4QWKbttoRrGOhCFolcMKtDc0+NkK4M2lxNlKast77SeRMsuvplPkEz511
+ d/XXTfhsN3nuprdHFOR+KBNw0kPk7g2i+ye8vylgLAOPzHwQNnVuCq3NrsxTyGJsNXA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id BD7581F01567;
+ by smtp.kernel.org (Postfix) with ESMTPS id 58D4D1F01565;
  Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
- t=1797292806; bh=A0G4nQxOtEkJJTatEFR/Y62zYOWi++yfTh/emLcUVrU=;
+ t=1797292806; bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=QveLEn4BER0bcMLtE1RS5HIC+t1ykZyMZe/SX3nbJDN89937il6yTnnbGweHXBQKW
- RComfbSy8ChNK4QXrUD2C7c3PRq9PJVR7zpwGTyEMpptsbwiBRnrvGtrW8JtjdTrHs
- 8yEgazOoZnRWX8pOiymC642KjgQFd8O2r4gQdVQ0=
+ b=jPe3xSYoQWxIJBzYq26mxn/WwzXTqmCf60279SJB8d5h1aHNIakWrYUcNqlxt0zTb
+ zrZbdl1L8VMvB1kgaQKYodWRDzNYw0hYq2E8hte1GBMRdNsaiTosSgjQbpCiW4iPJA
+ P1zh3qQwl7sfNkFAgB1mlhcQ3yaX4Zj+FtAVo8Ig=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 4536853E12;
- Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id D7FEF53DF0;
+ Tue, 15 Dec 2026 00:00:04 +0000 (UTC)
 From: Alvin Sun <alvin.sun@linux.dev>
-Date: Tue, 15 Dec 2026 07:47:46 +0800
-Subject: [PATCH v8 3/9] rust: sync: arc: relax `ForeignOwnable` for
- `Arc<T>`
+Date: Tue, 15 Dec 2026 07:47:44 +0800
+Subject: [PATCH v8 1/9] rust: sizes: add SZ_4G constant
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-tyr-ioctls-v8-3-d37cfdea70e6@linux.dev>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261215-tyr-ioctls-v8-1-d37cfdea70e6@linux.dev>
 References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -78,11 +77,11 @@ Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=1389;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=1808;
  i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=E65clxOu/qjNbqNDrRBBfaWHB/W/gvw7JStoVkgnAT4=;
- b=w2DKhRsja63IjAifuSACh6XDDd37c1jaaudC8ifsFT1fe1ZTohYuwIvspdgy8rs5YwAvAySPa
- Yb0ulueu5S3AUl2o6go22Bu2vF9IjO26K+sDnNYVzVwN92FN1kXLhCR
+ bh=RC5TQEMWPe7CGSe6NzYoBKUAxyypO/SjxFkEThrMEs0=;
+ b=ZtmO1fzhR32Q0IiuuYZ0gci0D+i+MxwvATYOIa5nM//etamK1JGGxJYoxbGSvV/WL8tY37+Ys
+ +qzDIVYS3K8Bu95ZlHLPjohKXA6jcXk6+7k7mUFETy7WrKBF1A0NwCr
 X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
  pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
 X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
@@ -105,42 +104,51 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drop the `'static` bound so that refcounted values borrowing from a
-driver registration scope can be foreign-owned by the XArray
-abstraction.
+SZ_4G is used by Tyr when splitting the GPU VA range into
+user and kernel regions. Add a LargeSizeConstants trait, implemented
+for u64 since SizeConstants only covers sizes that fit in a u32.
 
 Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
 Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
 Reviewed-by: Gary Guo <gary@garyguo.net>
+Acked-by: Miguel Ojeda <ojeda@kernel.org>
 ---
- rust/kernel/sync/arc.rs | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/sizes.rs            | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/rust/kernel/sync/arc.rs b/rust/kernel/sync/arc.rs
-index 8ae0fe6f19ec0..9b582a815f888 100644
---- a/rust/kernel/sync/arc.rs
-+++ b/rust/kernel/sync/arc.rs
-@@ -363,11 +363,17 @@ pub fn into_unique_or_drop(this: Self) -> Option<Pin<UniqueArc<T>>> {
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc73..fd39cc954eaba 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -116,6 +116,7 @@ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN = ARCH_SLAB_MINALIGN;
+ const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN = ARCH_KMALLOC_MINALIGN;
+ const size_t RUST_CONST_HELPER_PAGE_SIZE = PAGE_SIZE;
+ const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE = GENLMSG_DEFAULT_SIZE;
++const unsigned long long RUST_CONST_HELPER_SZ_4G = SZ_4G;
+ const gfp_t RUST_CONST_HELPER_GFP_ATOMIC = GFP_ATOMIC;
+ const gfp_t RUST_CONST_HELPER_GFP_KERNEL = GFP_KERNEL;
+ const gfp_t RUST_CONST_HELPER_GFP_KERNEL_ACCOUNT = GFP_KERNEL_ACCOUNT;
+diff --git a/rust/kernel/sizes.rs b/rust/kernel/sizes.rs
+index 188e00c2b8b46..760d26ebe6ff6 100644
+--- a/rust/kernel/sizes.rs
++++ b/rust/kernel/sizes.rs
+@@ -177,3 +177,15 @@ impl SizeConstants for $first {
+ }
  
- // SAFETY: The pointer returned by `into_foreign` was originally allocated as an
- // `KBox<ArcInner<T>>`, so that type is what determines the alignment.
--unsafe impl<T: 'static> ForeignOwnable for Arc<T> {
-+unsafe impl<T> ForeignOwnable for Arc<T> {
-     const FOREIGN_ALIGN: usize = <KBox<ArcInner<T>> as ForeignOwnable>::FOREIGN_ALIGN;
- 
--    type Borrowed<'a> = ArcBorrow<'a, T>;
--    type BorrowedMut<'a> = Self::Borrowed<'a>;
-+    type Borrowed<'a>
-+        = ArcBorrow<'a, T>
-+    where
-+        T: 'a;
-+    type BorrowedMut<'a>
-+        = Self::Borrowed<'a>
-+    where
-+        T: 'a;
- 
-     fn into_foreign(self) -> *mut c_void {
-         ManuallyDrop::new(self).ptr.as_ptr().cast()
+ define_sizes!(u32, u64, usize);
++
++/// Large size constants (≥ 4 GiB).
++///
++/// Only implemented for [`u64`].
++pub trait LargeSizeConstants {
++    /// `0x1_0000_0000`.
++    const SZ_4G: Self;
++}
++
++impl LargeSizeConstants for u64 {
++    const SZ_4G: Self = bindings::SZ_4G;
++}
 
 -- 
 2.43.0
