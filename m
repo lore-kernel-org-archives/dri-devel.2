@@ -2,52 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A92607E9C4
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90679606D19C
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnDeh1Lv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcFoSXST
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CD3A10F3D4;
-	Mon, 14 Dec 2026 09:08:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF98510F3A0;
+	Mon, 14 Dec 2026 09:08:36 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CB6A10F3C7
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AEE1C10F3CA
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D6DDC439DC;
- Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BF61F01D7E;
- Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CBEC44537E;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DD71F01823;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239278;
- bh=cs1zFd01PKM2857d4QAz1eHHW6W5Jtys9xgjllLJpAE=;
+ s=k20260515; t=1797239279;
+ bh=cqPgkCcivdi21+RELwpdrqnxDtm6ZZ4XWlMv0DrCUzU=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=EnDeh1LvFyG9Ya9DaDNpaZwnexIKTDNst9uD5Bo53AA1kAVqgDa37MzolFm8QH4MO
- 0QV/SO2s/U4kymRUcBCawOhc5qkfEbo/hLFLGyvgz04crOo1uTKtsTSUs1M8dQRN90
- +Fv10gE2FhdKbf4kiNDZEbMj2QJ/h+c1e1UBiJFKJn2aAV/zVbSZWRSgVQNJnKmu6K
- BCFwsIbF+ybrf3LUOPNZNszt0iJkMzWEm+Mn8iaRVeB4+t+6PxsY9t6Z5Pqrd7GZ+z
- QE52kMP9yi9eJ7+7ZsHvtsqpsURNVJor3KNVzKixzm8CxyyesLJ7MKfy9h+DXFgUuV
- GlJ00/EmWUpOg==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+ b=UcFoSXST0ERN1gDCVjF8deyY8G+XGejpiAhXtCj2OTsFvIlxSZQVuwvNXmTlFtzV5
+ D7EZIXXYGaaG3Dsae4SzEdYkLXgIKcvG1bSK7yyVA1Xjfx9VN4urX1sTSJt1u58+lw
+ tMLRNRWgNTdOm391d36Lt4LxSU6g9uMuq/fL53k4YFECFH7UXfwij5+lu6eibUMJkF
+ sH5QkjTn6Xa7EDV7lPaalZIJ+9qEwlyBOYf5LAG1khaaWXC6a0hG6rlX/bGrXwtajV
+ w2OeR+UXpJRFbh5qAckwVbRsQRM1TyMC3a5RA1Oi+/i1REjLltEMOUnQgk/J8dmIpK
+ 3MqAkHPESLo4A==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- David Airlie <airlied@gmail.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, 
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
- drm_bridge_add()
-Message-ID: <20261214-chivalrous-cherubic-parakeet-cc23b0@quoll>
-References: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+Cc: liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, 
+ airlied@gmail.com, tzimmermann@suse.de, stable@vger.kernel.org, simona@ffwll.ch,
+ dri-devel@lists.freedesktop.org, mripard@kernel.org
+Subject: Re: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
+ probe succeeds
+Message-ID: <20261214-daft-rustling-rat-9e4b54@quoll>
+References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,72 +62,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:02:10 +0800, Yuanfu Xie wrote:
-> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
-> driver private data: drm_bridge_add() runs at
-> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
-> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
-> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
-> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
-> ->priv is NULL until the assignment.
+On Sat, 12 Dec 2026 21:53:42 +0800, Yuanfu Xie wrote:
+> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
+> sysfs attributes from inside komeda_dev_create(), but only assigns the
+> device driver data after komeda_kms_attach() succeeds.  The show
+> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
+> while dev->driver_data is unset, so a user reading one of these
+> attributes during probe makes the show handler dereference NULL:
+> core_id_show() reads mdev->chip.core_id at
+> NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
+> config_id_show() and aclk_hz_show() have the same problem.  Observed on
+> a fabricated Mali-D71 platform device during module probe:
 > 
-> drm_bridge_add() links the bridge into the global bridge_list and
-> releases bridge_lock before it returns, so from that point a concurrent
-> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
-> priv->drm with no check in between; an atomic_disable() would likewise
-> read priv->compat.  A callback that runs while ->priv is still NULL
-> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
-> dies in the oops.
+>   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
+>   Read of size 4 at addr 0000000000000014 by task cat/96
 > 
-> A v7.3 KASAN kernel with the unmodified driver, with a test module
-> looking the bridge up from another CPU and calling get_modes() inside
-> the window held open by a kretprobe for 1000 ms:
+>   Call Trace:
+>    <TASK>
+>    core_id_show+0x1f/0x40 [komeda]
+>    dev_attr_show+0x3b/0x90
+>    sysfs_kf_seq_show+0x129/0x1b0
+>    seq_read_iter+0x2a3/0x7d0
+>    do_syscall_64+0x11a/0x610
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
 > 
->  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->  Read of size 8 at addr 0000000000000038 by task repro/81
->  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000038
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
+>   CR2: ...
 > 
-> No in-tree caller reaches this bridge inside the window: the CVBS
-> bridge's consumers are created later in the same probe
-> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
-> becomes reachable through atomic commit paths only after
-> drm_dev_register().  The window itself is two statements of probe
-> time; the report above was produced by an out-of-tree, root-loadable
-> test module that looks the bridge up and calls get_modes(), with a
-> kretprobe widening the window for testing.
+> Register the group through the driver's dev_groups, the way
+> malidp_drv.c does, so that the driver core adds the attributes only
+> after ->probe() has succeeded, when mdrv->mdev is fully set up, and
+> removes them again before ->remove() runs.  No sysfs read can observe a
+> half-initialized komeda_drv any more, and the attributes are no longer
+> created and removed on every -EPROBE_DEFER retry.
 > 
-> Assign ->priv before drm_bridge_add() so that the bridge is only
-> published once its private pointer is set.
+> Set the driver data right after allocating mdrv, before
+> komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
+> callbacks find it, and drop the now duplicate store at the end of
+> probe.
 > 
-> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
+> Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
+> Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the meson modules built from the unmodified v7.3 sources and bound to
-> stub platform devices (no Meson hardware in the guest): a test module
-> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-> and called .get_modes inside the window held open by a kretprobe for
-> 1000 ms after drm_bridge_add(), producing the report above in 3/3
-> runs.  With this patch applied, the same flow gave no report in 1/1
-> run and the callback returned normally.  The probe order is the same
-> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
-> is clean once the submitter's Signed-off-by line is added.
+> Changes in v2:
+> - Register the sysfs group through .dev_groups, so the attributes appear
+>   only after ->probe() succeeds and are removed before ->remove(); the v1
+>   NULL guards are dropped as dead code.
+> - Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
+> - Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
+>   sysfs group and the aclk_hz attribute.
+> 
+> Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
+> out-of-tree from unmodified sources and the window widened by a 1500 ms
+> kretprobe at the return of komeda_dev_create(): reading core_id in that
+> window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
+> widening also faulted in several runs; with the v1 patch the read returned
+> -ENODATA and probe completed without warnings. v2 compile-tested with
+> default and W=1; v2 runtime negative control was not rerun.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> ---
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
+>  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
+>  3 files changed, 12 insertions(+), 10 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
