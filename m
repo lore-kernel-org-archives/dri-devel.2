@@ -2,47 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505EB607BD56
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3929D60A6F7C
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A649010F3C8;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E1DF310F3C9;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4EBF910F3A0
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9DD5310F3C9
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E3CDC4528B;
- Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B431F01566;
- Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 177B845355;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA9C1F01565;
+ Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239272;
- bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
+ s=k20260515; t=1797239278;
+ bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=dhHqTZ0GXIvpcUJvrhSIQrxr9lsAoZD9IwsA+/9d2d3fNw3CAFsT758Px92Y+hcLL
- sEEBO2TKXlAUYDb/vU7Wv6ltRxsPIwrMjwKKlhZ17dsmvK9eig//0lCkjZkd1+sr/Z
- 73414ON4DexaH9CVhUW0EGe236Xc+h7YEm0TTtMXS95jf24kXftdoZT1ks75BLc8xs
- tM1OTkL4qB9kUZMrBNHSjWc75QnBKqFpI03xjGcPSJ0c+wpbm1mOciLTzaDDIOOHfT
- fO06rkDZTWFUwxOq396Lre4cGVyD09mwmIkN2Vm9lzO4Uod+gDINeI9kZE6pvHYi93
- 4moqnqpp6hCpQ==
-Date: Mon, 14 Dec 2026 10:07:50 +0100
+ b=OscgLwSAHxNljtZzqreE310pUiyF/ayAQbldHNgaIxFdnkQftpHW0EDTYVKVs1zNB
+ cAIP4zzwRM9RZNNv9xDTDJvPmqJRNLFBmunLk1UB3gy2GG07RgEOsIxAMZM3dDlVYP
+ nvVo6eGf1P4auKthGnzY/upcf81zN5qEX1rrZ+vc/vSMpa9P9pW5GtLD9mdTvJqkgk
+ JBifJwN8nRxiOCK5pDAbkrfwp13MVO7RYdbMgQVggVcd2Tdj7rSD3iiOFPwjWyek8W
+ z2cfE7gTKJt71zbiiNY9xjE59vBH6U3j9zDKmy/WSNBpuKad0KSkhsEm3vK9y3zMRS
+ h1Z8G+GRaSJiQ==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Alexey Charkov <alchark@gmail.com>, Thomas Fourier <fourier.thomas@gmail.com>, 
- stable@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, Helge Deller <deller@gmx.de>
-Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
- IRQ
-Message-ID: <20261214-bold-flawless-ibis-29dbcb@quoll>
-References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ linux-kernel@vger.kernel.org, 
+ Ruben Wauters <ruben.wauters@linux.dev>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH] drm/gud: initialize backlight pointer before it can be
+ used
+Message-ID: <20261214-pretty-solid-rhino-ab5ca3@quoll>
+References: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,31 +64,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 14 Dec 2026 16:28:56 +0800, Yuanfu Xie wrote:
-> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-> init_waitqueue_head() initializes fbi->wait, and probe never masks or
-> clears the LCDC interrupt status, so an interrupt left pending by the
-> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-> still zeroed.  wake_up_interruptible() then treats head.next == NULL
-> as a list entry and crashes in hard IRQ context even when no task is
-> waiting.
+On Sat, 12 Dec 2026 22:44:12 +0800, Yuanfu Xie wrote:
+> gud_connector_backlight_register() registers the backlight device with
+> backlight_device_register(). That call creates the
+> /sys/class/backlight/cardN-<connector>-backlight device and sets
+> bd->ops before it returns, so the brightness attribute is writable
+> before gconn->backlight is assigned.
 > 
-> Initialize the wait queue before the IRQ is requested; it is embedded
-> and has nothing to release, so the later error paths need no changes.
+> A write in that window reaches gud_connector_backlight_update_status(),
+> which queues gud_connector_backlight_update_status_work(). The worker
+> reads gconn->backlight->props.brightness while gconn->backlight is
+> still NULL and dereferences address 0.
 > 
-> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
+> Store the backlight pointer from the update_status() callback argument
+> before queueing the work. It is the same pointer that is assigned after
+> registration, so the callback and the work always agree.
+> 
+>  BUG: KASAN: null-ptr-deref in gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+> Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
+> Workqueue: events_long gud_connector_backlight_update_status_work
+> Call Trace:
+>  gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+>  process_one_work+0x59e/0xd00
+>  worker_thread+0x2d0/0x6c0
+>  kthread+0x1a8/0x1f0
+>  ret_from_fork+0x3f/0x70
+> 
+> Fixes: 40e1a70b4aedf2859a1829991b48ef0ebe650bf2 ("drm: Add GUD USB Display driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/gpu/drm/gud/gud_connector.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Compile-tested with the ARM cross toolchain (gcc 13,
-> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
-> configurations; the patched object builds without warnings, and the
-> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-> VT8500 hardware was not possible.  checkpatch --strict is clean.
-> 
->  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
+> the unmodified gud module: writing the backlight brightness attribute
+> while backlight_device_register() was returning produced the KASAN
+> report above 3/3 times; with this patch applied the same trigger
+> produced no report 1/1. Builds with W=1 and the default options add no
+> new warnings. On master this patch was only applied and checked with
+> checkpatch --strict.
 > 
 
 You sent multiple independent patches, to multiple independent
