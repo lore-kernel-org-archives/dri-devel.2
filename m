@@ -2,78 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA0A606A32E
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D41606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H42au3I6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dm+FqhLT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7378010EB36;
-	Mon, 14 Dec 2026 14:24:10 +0000 (UTC)
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com
- [209.85.128.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 42BED10F64C
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:24:03 +0000 (UTC)
-Received: by mail-yw1-f178.google.com with SMTP id
- 00721157ae682-8b4dd5cb4f6so22977557b3.2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 06:24:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63CD110F646;
+	Mon, 14 Dec 2026 14:24:11 +0000 (UTC)
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com
+ [209.85.128.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E571410EA96
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:23:59 +0000 (UTC)
+Received: by mail-yw1-f180.google.com with SMTP id
+ 00721157ae682-8b0dba37a7fso27717307b3.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 06:23:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797258242; x=1797863042; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WOufqQOCYcCztxT+lVxdizividyOVJe9iJL0rvWHNRY=;
- b=H42au3I67h10DB/O8WneB6Fx4nvwpg0qxHwqS5b8m9eiAI6fsJurch3SHTm09xOYNw
- aQwgbt/iV0yJbsbrbbBt8xCmv2e84U/ees8nEGLsYohyKp53aNtVLdElHjaoh+DDZ0L1
- Onjb23MxK+mjo9AqufYAufx1ib3fxAqCY20F5xrZ//u/P855+U6Q6Y427J6ZWzEs8Ltd
- EUUDYcT4DIzx4R2eGD9NCN/el3GV/a3mnmGgTk4MjJbPnmmjf9KXuoQcNN/Mo96TjFNY
- h9BvOLIpXWCWHz+oP0V3PZSgFhXT43IC0YwYCR4JeW4QJkO1/smocnkAh0A2OR/x1ieM
- shuA==
+ d=gmail.com; s=20260707; t=1797258239; x=1797863039; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Oyk6XDoBzQ826x9phxDtEb+/tlT2UOzHtOvi9K6P1Po=;
+ b=Dm+FqhLTLT+pIMfwpsRWK/tQ7i9npmE7uhNz1E3rIppQ6DZO/VHjV4nbYWvOBoNH7Z
+ r5DlPzJQ5mWLuPm+15H/fPPq0RLoXAMQq6EDmBmn2YFVMZeb7ug9CJ0OUxgjSn1PrzqB
+ nKyvSXyAzo3pEtlMxcyxNoj8hpHokdHpFHoFq3TAP1jU6JV4ZxGw0z1VN+3zL83fCmwA
+ MGC1WHcrGWJVT6J/9B406S7js7XLyOI/+t7QkIf7BhiVt3iyHVrTHizqfIMv7d8/vn2V
+ rvxDzsIOq0Q95Z8VJz2YgmZ41/NTEXPutRQhsl7OwmiEx9H5gYYvQw3KIyMXqEW5IUCk
+ Hg7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797258242; x=1797863042;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=WOufqQOCYcCztxT+lVxdizividyOVJe9iJL0rvWHNRY=;
- b=D6gBWMksYQZQyDn8r0+uS689fAJcWNtYq9Foda034WLikrkcrhSYtb8Zn89AxY/cwr
- 7LC8gDO3x31yO2+EvjtEyJoGzhOmNJD/Yxb/cxdZr450qQ1wThOiFLvL0cdFE2DhCW6H
- pCFYT3stWS1X+wPM0c920wmCWZSUd9S52GHDvsTHPadHsusIBXytoYvQaQdg+DPmdZsN
- jcAPxNqRD5fHu/XGXyiBzoDwr5j7DW5D8TarlALHkdnvg9uTxNZ5cZxUL9WOUBAwpUZW
- 0QxGnG6rj2C9SEc8Z55pJGRWqCESd3C1nN9Heesw4LE61OHn+ohf5N6VbWtu/D1C2xKl
- sjiQ==
+ d=1e100.net; s=20260707; t=1797258239; x=1797863039;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Oyk6XDoBzQ826x9phxDtEb+/tlT2UOzHtOvi9K6P1Po=;
+ b=lBp9qkG9pxIpvHeLPuvoTztBuWRwgvQWp+f29juPv/tf85YW5nHmeKLSe5SX/7dr9U
+ brSta6j1Kn75NMRsqMEz2bbxSmNvNMWUNzd2T6U5jetdG+pBuChe+eqayERV176jJpeo
+ 4uYO/QFm+qr+ePwghINQKi/u4fclsmOeTH4f/L0IOUZA0gEFDh7/atl/B5439U1yralI
+ ZREVu2P31WPZzeTXYJ8MmHkf6ehSdnxHJQr1qfjpakNtap5Jjt9mLldXboGwg66dSash
+ aAk35xINGAA3/kwdr4MpNvN5DYT78c6ulIXF2Tj5ZHqGBMWjBZ/lBZ6Zwrh7+9LJPMtk
+ DGmg==
 X-Forwarded-Encrypted: i=1;
- AL+hErH1v500oWq7x3KkVceoGCLqJuSeJPAUu07rrE2976GIcesSC64XFOQ4wdrQJnM3RVAsC4tSNgrNW18=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE2t7nFRfV/rWziWK2lzaEa5wwrGBcdmszEePemA0+dKYwRIv4O
- Y5ekCjn8uG8EeG1QpjxnF8cu/fMzI8eVIw7MM20/KDBZbNLQ6AqWSg+F
-X-Gm-Gg: AZFdTZfd9uXlawEZIW3zJaUrCfBF2kGfcmccijkSqVb0eEiP5mn++H3eP3t9GZZOZsJ
- xPiapLGeXUJxX8WtSkEXrxlvmfmzwq+7Hz9qeDrX+058CQLcp4VdkX3mE3urTXTf8vbgFBJJMyb
- Vot7v4BcAQMEGh4L7cFtf6YqBt5lAkkO4J4F0/wXEaAT8zPYQ4BWKYGTF5MgOFa1JN+WaEB+IbZ
- an8Y05Ges0/i/WjZrZbJzTSJoBxJNKgs6qrYz9ApRTMOqECO/uc+cBxmtu7+FHaMth96rxHkO0l
- Wpwj6SojtwU65jW8AAE7M9ewgFWz/qYRWnlqBucBSOBjjyWkgmfKqcMi/diEqXMgpkL1CbX/M4q
- 8yhvM4WZ2Q2LExun0mNo9mfvjZEpGHhdOxidSeUjnMN36pk1kQTPoU1b7k5rXfDC7YV/DaWNsrg
- yKfi6avnkd4L8O17/XXPUrOd7y512dNX1gVysJ4ikVA0kAWggNbOXEQg+kmEQA+hFJMJdRQmut4
- i9UZoNWf9k5WdpZrPLaPtVbFwOareMB9pziswFGzBQMmlkO+DfTH7hqBA6NTDsRlinGvidyfCWg
- OXcfABkjrU9BF9zWOucOsP22Q/hycPb/z3pXWxknuIvySYJc7ia4UpZtTOPG+BjW3iNC2u0U16n
- pJvHHCmVr319kx+m2XPlF+I6tN/TEeJPmb6aVp5WJUQ==
-X-Received: by 2002:a05:690e:169d:b0:67e:ce4b:3385 with SMTP id
- 956f58d0204a3-68064549e8emr2949817d50.47.1797258242065; 
- Mon, 14 Dec 2026 06:24:02 -0800 (PST)
+ AL+hErGFUl0Q4d64M60+nt48s8+6hiip0Hu4iI+wPDU1D50KETKpTUUB0E/eVHMlDvvRS/+xjlP172ZZecs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGmILdL4xmPB3/DbpsD4RhJbHYWr3ewAxtC1cZ5oM/DGWzo7Dec
+ ej4EjSjXaNlTXKwzQL8tCUzc2ZzY2xpHHW12slg5coNl/V22iHhF9Npd
+X-Gm-Gg: AZFdTZdVlvraLiJOX+Kj9/lQX4disdlfeO61iw+qr11JuOW40JfLobFSy3YuDSfOHZs
+ 63t9WrekVFndkXzNPdohDnykZB7dDyfZ5eWIAEkMCWS+NU/VCOoCq+XKJr5wtTGaJaZ7jHF+DxA
+ sX2PRN/1S3YpFCa5+o79/97t3keyA1NUM2yPBS6wQcdJV3hHFy/PBP1s625TW1oKFc59zL4hjk0
+ +5lk2o/9ASgSQowKUdi48+Xm8HKZHyIUU/w3pC6ghEFTqmhpJYYiqbL8435MnzCYhId79C3r1AW
+ 8gZBESegeqhL2DawfeFe4xN/yj5GBx7l9Xuejy66YwL/XwGY+oihd6w9+xZ/n896dopxH1jDzxR
+ 0q00E+2jag5EuN16MwFHveT6/6qXibhwQzgYyX+eSUdpD6wrvEhLoyV9Ji2+V9spnhAISdJlR3u
+ ogiIG/dxvX+ajyOqT1HUL5cRYmEkYxJQlSeU6S6V05b5N3Y/Giej559hBtc3DtWGWpCj+SuVL08
+ 3oyUM2mPbjT1EFwdIO3nSNv3HxUh42ts1N4GVfaH9o5hKsY1QTpxIZtAInJSASTt/H5wkEcjJiO
+ 8shM9iSDoXFfE3opAJYUvslJ3dZf8xW/CnQPVDChzDF3TObj2Az11Tc+5JcElInkg0X8Cp6dRna
+ 9wGumhYKNIL9tc20gW35GWp2knpHup2EoiyIRYpjawg==
+X-Received: by 2002:a05:690c:389:b0:8b4:c71b:e4fe with SMTP id
+ 00721157ae682-8b7726fa6c2mr26494447b3.29.1797258238527; 
+ Mon, 14 Dec 2026 06:23:58 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-68069545443sm3035656d50.3.2026.12.14.06.24.01
+ 00721157ae682-8b77b83c4d3sm25457207b3.28.2026.12.14.06.23.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 06:24:01 -0800 (PST)
+ Mon, 14 Dec 2026 06:23:57 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 09:23:58 -0500
-Subject: [PATCH v3 2/2] drm/amdgpu: don't unmap legacy queues through MES
- during reset
+Subject: [PATCH v3 0/2] drm/amdgpu: devcoredump and reset fixes
+Date: Mon, 14 Dec 2026 09:23:56 -0500
+Message-Id: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-amdgpu-devcoredump-fixes-v3-2-27bdb51dc5af@gmail.com>
-References: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
-In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OQQ6CMBBFr0K6ttoOAuLKexgXpR2giS2khQZDu
+ LsFY8JGN5P8/Lz3ZyYenUZPrslMHAbtdWdjSA8Jka2wDVKtYibAIOecX6gwqulHqjDIzqEaTU9
+ rPaGnLK1ZegYlmQAS8d7hVkT6/oi5Eh5p5YSV7SqMnpNy5uuzOA0r1Wo/dO61/RP4yn6m4/k9H
+ ThlNCvrHEBAWeTlrTFCP4+yM2SdDrATcfZHBFHEUWUyRVRFXu1Fy7K8AdQdJ/4vAQAA
+X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -82,16 +83,16 @@ To: Alex Deucher <alexander.deucher@amd.com>,
  Jack Xiao <Jack.Xiao@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- Jatin Kataria <jkataria@netflix.com>
+ Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3524; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=tOXdGCU6pIALZgvu8WvArKoQX+l+p9O/mHwZpq6W1gE=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLlf//5Krcypn3q9WIG+Tc7nGTMvlzKT3p/ODIiVNUgY
- 7eOPE9Zx0cWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
- 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFzD8obhn82J6Xd2m+
- 7Ru7bj4NFqpmPZE+YV3br5kHOHa3Pn/6jInmeMDJ/m7Gp9qaQ5y5ih7lO42dH/6YIuKxavTxS4Z
- DtXYInCEkYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3264; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=YmQo8E30hFwktFBj2Jj/jeo68r/WKBr7wnaMc8nwjnY=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLlf/95w1zcU77pwGwZi6MhpxYfXOvTsDVw+Z/5LHtuX
+ +i9cWtZcsdHFgYxLoaZYooscesVWWa17Vjqc1r6F8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
+ Zwhk6BjFQ+T0GDQyi4tLU4t00wqKHPLySxJLMvPzivXyC1LzCtIL9NIy00oyMvKLilOBRujlpZa
+ Yujq6GRkamFg6Wpg5WTiamjg7Oxk6uTk6Ors6GVmamxg4WzqauFqaM3BxCsBcUxfIyDDn8ZHHXx
+ nYPjhdOacoc87ARLVHzeJTkNlxI31zTt05+qIM/3O3LJh578E/A96On1PcdeZUv//L9Vi88/GdC
+ UEzIp7MX84IAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -113,88 +114,75 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue") added a
-MES branch to amdgpu_gfx_disable_kcq() and amdgpu_gfx_disable_kgq()
-that unmaps the legacy queues through MES and returns before the KIQ
-path, bypassing its check that skips the unmap after a job hang. That
-check later became amdgpu_in_reset(), in commit 7b1ebbe856fc
-("drm/amdgpu: Avoid kcq disable during reset") for
-amdgpu_gfx_disable_kcq() and in commit 11815bb0e309 ("drm/amdgpu:
-partially revert "reduce reset time"") for amdgpu_gfx_disable_kgq(),
-since the reset tears down and rebuilds the queues anyway. The MES
-branch never got a check at all.
+Two small fixes found while working on the amdgpu devcoredump.
 
-When MES is hung, each of those unmap requests waits out the MES
-submission timeout of about 2.1 seconds before failing, and the
-failure is ignored, so recovery stalls for that long per queue for
-nothing.
+Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+dereference for PRT mappings and purged BOs, a wrong offset for
+mappings that don't start at the beginning of their BO, no bounds
+check of the IB against its mapping, clobbering abo->kmap, dumping
+uninitialized memory for an IB address that isn't dword aligned,
+reading VRAM of another device in an XGMI hive through the wrong
+device, and mapping placements with no CPU view or that are registers.
 
-Skip the MES unmap during reset as well, matching the KIQ path.
+Patch 2 skips the MES legacy queue unmap during a GPU reset, as the
+KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+queue to recovery.
 
-With amdgpu_user_queue=2, gfx_v11_0_cp_resume() maps a gfx ring for a
-moment to set up the clear state, then unmaps it again so that its HQD
-is free for user queues. That runs after a reset too, when MES is back
-up, and has to happen then as well, so do it through MES directly.
-
-Fixes: f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue")
-Suggested-by: Jatin Kataria <jkataria@netflix.com>
-Acked-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c |  8 ++++++++
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c  | 12 +++++++++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
+Changes in v3:
+- Patch 1: read VRAM through the device the BO belongs to, which can be
+  another device in the XGMI hive (Sashiko).
+- Patch 1: only kmap GTT and preemptible BOs, and system memory BOs
+  whose pages are already allocated. Skip GDS, GWS, OA, doorbell and
+  MMIO remap BOs, which v2 kmapped once the NO_CPU_ACCESS check was gone
+  (Sashiko).
+- Patch 1: drop the memcpy_fromio() path, which none of the remaining
+  placements needs, and with it the __iomem cast without __force
+  (Sashiko).
+- Patch 2: point Fixes at f7fb9d677faf, which added the MES branch, and
+  credit 11815bb0e309 for the amdgpu_gfx_disable_kgq() reset check
+  (Sashiko).
+- Link to v2: https://lore.kernel.org/r/20261210-amdgpu-devcoredump-fixes-v2-0-1ed5c3eed76b@gmail.com
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-index c5a2dcff5058..0e9456b57577 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-@@ -586,6 +586,10 @@ int amdgpu_gfx_disable_kcq(struct amdgpu_device *adev, int xcc_id)
- 	int j;
- 
- 	if (adev->enable_mes) {
-+		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-+		if (amdgpu_in_reset(adev))
-+			return 0;
-+
- 		for (i = 0; i < adev->gfx.num_compute_rings; i++) {
- 			j = i + xcc_id * adev->gfx.num_compute_rings;
- 			amdgpu_mes_unmap_legacy_queue(adev,
-@@ -636,6 +640,10 @@ int amdgpu_gfx_disable_kgq(struct amdgpu_device *adev, int xcc_id)
- 	int j;
- 
- 	if (adev->enable_mes) {
-+		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-+		if (amdgpu_in_reset(adev))
-+			return 0;
-+
- 		if (amdgpu_gfx_is_master_xcc(adev, xcc_id)) {
- 			for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
- 				j = i + xcc_id * adev->gfx.num_gfx_rings;
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 570f0f3a2ea5..09a0cd8f7254 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -4661,7 +4661,17 @@ static int gfx_v11_0_cp_resume(struct amdgpu_device *adev)
- 			if (r)
- 				return r;
- 		}
--		amdgpu_gfx_disable_kgq(adev, 0);
-+		/*
-+		 * amdgpu_gfx_disable_kgq() skips the MES unmap during a reset,
-+		 * but this also runs after the reset, when MES is back up, and
-+		 * the HQD belongs to the user queues.
-+		 */
-+		if (adev->enable_mes)
-+			amdgpu_mes_unmap_legacy_queue(adev,
-+						      &adev->gfx.gfx_ring[0],
-+						      PREEMPT_QUEUES, 0, 0, 0);
-+		else
-+			amdgpu_gfx_disable_kgq(adev, 0);
- 	} else {
- 		for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
- 			ring = &adev->gfx.gfx_ring[i];
+Changes in v2:
+- Drop "drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers", which
+  Alex applied.
+- Patch 1: skip IBs that aren't dword aligned and zero the IB buffer,
+  since amdgpu_device_vram_access() can fail without reporting it and
+  the uninitialized buffer was dumped (Sashiko).
+- Patch 2: gfx_v11_0_cp_resume() also runs after a reset, so unmap its
+  temporary gfx ring through MES directly instead of through
+  amdgpu_gfx_disable_kgq(), which now skips the unmap during a reset
+  and left the ring on an HQD meant for user queues (Sashiko).
+- Add Pierre-Eric's Acked-by, which was given for v1.
+- Link to v1: https://lore.kernel.org/r/20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com
 
--- 
-2.56.1
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+To: Jack Xiao <Jack.Xiao@amd.com>
+To: Hawking Zhang <Hawking.Zhang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Matt Turner (2):
+      drm/amdgpu: fix IB content read in the devcoredump
+      drm/amdgpu: don't unmap legacy queues through MES during reset
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 102 +++++++++++++++++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |   8 ++
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c           |  12 ++-
+ 3 files changed, 96 insertions(+), 26 deletions(-)
+---
+base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
