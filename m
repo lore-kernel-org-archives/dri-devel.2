@@ -2,66 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30FF606A336
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3ED606A698
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=eEC4azuA
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=ZmPXJmUo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E0DF10F8CF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 700E010F8D3;
 	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
-Received: from out02.mxguardian.net (out02.mxguardian.net [67.202.9.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 055B010F09D;
- Sun, 13 Dec 2026 01:41:20 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by out02.mxguardian.net (Postfix) with ESMTP id 2E6F864B48;
- Sun, 13 Dec 2026 01:41:20 +0000 (UTC)
-X-MXG-Results: DI:6449; PI:0; C:C; S:0
-Received: from smtp01.mxguardian.net ([172.16.1.26])
- by localhost (out02.mxguardian.net [172.16.2.140]) (MXG, port 10024)
- with ESMTP id 7tG7agIqrJS6; Sun, 13 Dec 2026 01:41:19 +0000 (UTC)
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-Received: from mhn.org (mhn.org [52.14.61.233])
- by smtp01.mxguardian.net (Postfix) with ESMTPS id DE89E60324;
- Sun, 13 Dec 2026 01:41:18 +0000 (UTC)
-Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
- [136.56.27.198] (may be forged)) (authenticated bits=0)
- by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BD1f8dS3951297
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
- Sat, 12 Dec 2026 20:41:17 -0500
-DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BD1f8dS3951297
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
- t=1797126078; bh=loLMeS7tq7GezKRk8QI1axURV5FzBMbqd52I5GE4iqU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=eEC4azuAUv4o6iMJrC7dylsqc0xYYAEdX0snDJ8JAEfnw2bjsKSAERBd2gIlV4BJS
- ODs89ClWt9uYlRf8dkzs2eky2bOk1godF+1225tmTXteAabtVNn1IDmanqy/H60FPc
- 3dTiv9OPSVkWqQrtU8G200RQJZcE642wFB4OAU2s=
-From: Graham Mainwaring <graham@mhn.org>
+Received: from io.pong.be (io.pong.be [5.161.177.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEF510E0D6;
+ Mon, 14 Dec 2026 00:16:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
+ s=key1; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
+ To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=cPH2P+UJjJX2Z74pBaHj7ZuD1Vn2IXkl4Fsi7Innq0c=; b=ZmPXJmUoOo05XVW9HKO4ThbOLf
+ SRIMxexsjGADYPPMWuQPTuQ0utV1jA3PRD1CmVahsmeyfRP2OG+i/GxOT4/+APpdUuMCVBO0c7HjK
+ IqWMeE2hvJGrDgg/pkHHvfOydagVSpitjnYbfdVa4v0gCfaCQwrvRfgLaizawWp0FCR761aziSTlO
+ COPpu5HX+DpC38uyDcClOzn0Mi03iDF8aJ4MPRufY7LN2TGkAEUkAVycJf5WGgyrH+ZUpWTY8k8xs
+ tYV2TarcLVVXbE1EZSrGD0en9yfr+rX7/XavtN/Z1yAqpPVVO+ySOM1hlvRJkleJbdvinryXsqdK2
+ i80KRR4g==;
+Received: (helo=countzero) by io.pong.be with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+ (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
+ id 1xctji-00000004hij-0TDw; Mon, 14 Dec 2026 00:16:14 +0000
+From: Ward Vandewege <ward@jhvc.com>
 To: intel-gfx@lists.freedesktop.org
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tvrtko.ursulin@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Graham Mainwaring <graham@mhn.org>
-Subject: [PATCH v2 2/2] drm/i915/pps: Use the eDP power-up limit for cold AUX
- probing
-Date: Sat, 12 Dec 2026 20:41:01 -0500
-Message-ID: <20261213014101.9920-3-graham@mhn.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213014101.9920-1-graham@mhn.org>
-References: <20261213014101.9920-1-graham@mhn.org>
+Cc: dri-devel@lists.freedesktop.org, daniele.ceraolospurio@intel.com,
+ jonathan.cavitt@intel.com, alan.previn.teres.alexis@intel.com,
+ rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, uma.shankar@intel.com, Ward Vandewege <ward@jhvc.com>
+Subject: [PATCH] drm/i915/gsc: reload GSC FW after S3 when proxy init failed
+Date: Sun, 13 Dec 2026 19:16:03 -0500
+Message-ID: <20261214001603.9839-1-ward@jhvc.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailman-Approved-At: Mon, 14 Dec 2026 17:24:51 +0000
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by mail.pong.be: No match
+X-Clacks-Overhead: GNU Terry Pratchett
+X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -80,75 +62,200 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After correcting PPS selection on a Dell Precision 5680, the
-backlight can come on while the panel remains black. Waiting longer
-before the initial AUX access lets the driver read the panel
-capabilities and train the link at 2.7 Gb/s per lane over two lanes.
+On Meteor Lake, media GT1 requires GSC firmware to be loaded in hardware
+for MC6/RC6 entry. When GSC proxy initialization fails on boot (e.g.,
+missing mei_gsc_proxy, unbound MEI, passthrough, or firmware-disabled
+Intel ME), gsc_work() marks &gsc->fw as INTEL_UC_FIRMWARE_LOAD_FAIL.
 
-During initialization, if the panel is off and the VBT supplies no
-power-up delay, wait at least the existing eDP T1+T3 upper limit
-of 210 ms. Keep longer delays and leave the normal runtime path
-unchanged.
+Unlike lighter GT resets or D3hot, ACPI S3 (deep) powers down the media
+tile and resets GSC hardware (HECI1 FWSTS1 returns to 0). On resume,
+intel_gsc_uc_load_start() currently returns early on
+intel_uc_fw_is_in_error(&gsc->fw) and skips reloading GSC firmware,
+leaving media GT1 pinned at 0% RC6 and preventing CPU package C-states
+deeper than PC2.
 
-OpenAI Codex assisted with the code and commit message.
+Track proxy initialization failure separately in gsc->proxy.init_failed
+(checking gsc->proxy.component under gsc->proxy.mutex via
+intel_gsc_proxy_component_bound()). When gsc->fw is in error solely due
+to a prior proxy failure and HECI1 FWSTS1 reports that the GSC hardware
+is back in reset, allow intel_gsc_uc_load_start() to reload GSC firmware
+while skipping another 20s proxy bind timeout unless the MEI proxy
+component has bound.
 
-Signed-off-by: Graham Mainwaring <graham@mhn.org>
+Fixes: 59d3cfdd7f96 ("drm/i915: Do not attempt to load the GSC multiple times")
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18084
+Signed-off-by: Ward Vandewege <ward@jhvc.com>
 ---
- drivers/gpu/drm/i915/display/intel_pps.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+Tested on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
+NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles, restoring
+GT1 RC6 (~100%) and PC8 (~75-79%).
 
-diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
-915/display/intel_pps.c
-index 79d0df2409a0..3838c363eba8 100644
---- a/drivers/gpu/drm/i915/display/intel_pps.c
-+++ b/drivers/gpu/drm/i915/display/intel_pps.c
-@@ -31,6 +31,8 @@ static void vlv_steal_power_sequencer(struct intel_disp=
-lay *display,
- static void pps_init_delays(struct intel_dp *intel_dp);
- static void pps_init_registers(struct intel_dp *intel_dp, bool force_dis=
-able_vdd);
-=20
-+#define EDP_PANEL_POWER_UP_MAX_MS (10 + 200) /* T1+T3 */
+Note: An AI coding assistant was used to assist with source analysis and
+drafting; all drm-tip builds, S3 cycles, and hardware measurements were
+run and verified on physical hardware by the author.
+
+Dependency note: On MTL i915, full post-S3 HuC re-authentication and GT1
+RC6 recovery also depend on two companion i915 patches submitted
+separately ("drm/i915/gsc: re-enable GSCCS idle messaging on reset and
+S3 resume" and "drm/i915/gsc: zero MTL HECI header before emitting
+command").
+
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c    |  5 ++++
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h    |  1 +
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c | 11 ++++++++
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h |  1 +
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c    | 29 ++++++++++++++++----
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h    |  1 +
+ 6 files changed, 43 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+index d550eb6edfb8..8611b4bfabc4 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+@@ -65,6 +65,11 @@ bool intel_gsc_uc_fw_init_done(struct intel_gsc_uc *gsc)
+ 	       HECI1_FWSTS1_INIT_COMPLETE;
+ }
+ 
++bool intel_gsc_uc_fw_is_in_reset(struct intel_gsc_uc *gsc)
++{
++	return gsc_is_in_reset(gsc_uc_to_gt(gsc)->uncore);
++}
 +
- static const char *pps_name(struct intel_dp *intel_dp)
+ static inline u32 cpd_entry_offset(const struct intel_gsc_cpd_entry *entry)
  {
- 	struct intel_display *display =3D to_intel_display(intel_dp);
-@@ -820,11 +822,18 @@ bool intel_pps_vdd_on_unlocked(struct intel_dp *int=
-el_dp)
- 	 * If the panel wasn't on, delay before accessing aux channel
- 	 */
- 	if (!edp_have_panel_power(intel_dp)) {
-+		int delay =3D intel_dp->pps.panel_power_up_delay;
+ 	return entry->offset & INTEL_GSC_CPD_ENTRY_OFFSET_MASK;
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+index bc9dd0de8aaf..fd6125c47285 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+@@ -15,6 +15,7 @@ struct intel_uncore;
+ int intel_gsc_fw_get_binary_info(struct intel_uc_fw *gsc_fw, const void *data, size_t size);
+ int intel_gsc_uc_fw_upload(struct intel_gsc_uc *gsc);
+ bool intel_gsc_uc_fw_init_done(struct intel_gsc_uc *gsc);
++bool intel_gsc_uc_fw_is_in_reset(struct intel_gsc_uc *gsc);
+ bool intel_gsc_uc_fw_proxy_init_done(struct intel_gsc_uc *gsc, bool needs_wakeref);
+ int intel_gsc_uc_fw_proxy_get_status(struct intel_gsc_uc *gsc);
+ 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c
+index e7444ebc373e..275614e1769d 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c
+@@ -254,6 +254,17 @@ static int proxy_query(struct intel_gsc_uc *gsc)
+ 	return ret < 0 ? ret : 0;
+ }
+ 
++bool intel_gsc_proxy_component_bound(struct intel_gsc_uc *gsc)
++{
++	bool bound;
 +
-+		/* Panel-specific timings may be unavailable until EDID is read. */
-+		if (intel_dp->pps.initializing &&
-+		    !intel_dp->attached_connector->panel.vbt.edp.pps.power_up)
-+			delay =3D max(delay, EDP_PANEL_POWER_UP_MAX_MS);
++	mutex_lock(&gsc->proxy.mutex);
++	bound = !!gsc->proxy.component;
++	mutex_unlock(&gsc->proxy.mutex);
 +
- 		drm_dbg_kms(display->drm,
--			    "[ENCODER:%d:%s] %s panel power wasn't enabled\n",
-+			    "[ENCODER:%d:%s] %s panel power wasn't enabled, waiting %d ms for=
- AUX\n",
- 			    dig_port->base.base.base.id, dig_port->base.base.name,
--			    pps_name(intel_dp));
--		msleep(intel_dp->pps.panel_power_up_delay);
-+			    pps_name(intel_dp), delay);
-+		msleep(delay);
++	return bound;
++}
++
+ int intel_gsc_proxy_request_handler(struct intel_gsc_uc *gsc)
+ {
+ 	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h
+index fc5aef10bfb4..eb6f5555b7df 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h
+@@ -12,6 +12,7 @@ struct intel_gsc_uc;
+ 
+ int intel_gsc_proxy_init(struct intel_gsc_uc *gsc);
+ void intel_gsc_proxy_fini(struct intel_gsc_uc *gsc);
++bool intel_gsc_proxy_component_bound(struct intel_gsc_uc *gsc);
+ int intel_gsc_proxy_request_handler(struct intel_gsc_uc *gsc);
+ void intel_gsc_proxy_irq_handler(struct intel_gsc_uc *gsc, u32 iir);
+ 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+index 3d3191deb0ab..e1c9d4c72591 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+@@ -30,11 +30,14 @@ static void gsc_work(struct work_struct *work)
+ 
+ 	if (actions & GSC_ACTION_FW_LOAD) {
+ 		ret = intel_gsc_uc_fw_upload(gsc);
+-		if (!ret)
+-			/* setup proxy on a new load */
+-			actions |= GSC_ACTION_SW_PROXY;
+-		else if (ret != -EEXIST)
++		if (!ret) {
++			/* setup proxy on a new load unless proxy init previously failed */
++			if (!gsc->proxy.init_failed ||
++			    intel_gsc_proxy_component_bound(gsc))
++				actions |= GSC_ACTION_SW_PROXY;
++		} else if (ret != -EEXIST) {
+ 			goto out_put;
++		}
+ 
+ 		/*
+ 		 * The HuC auth can be done both before or after the proxy init;
+@@ -53,6 +56,12 @@ static void gsc_work(struct work_struct *work)
+ 		if (intel_uc_uses_huc(&gt->uc) &&
+ 		    intel_huc_is_authenticated(&gt->uc.huc, INTEL_HUC_AUTH_BY_GUC))
+ 			intel_huc_auth(&gt->uc.huc, INTEL_HUC_AUTH_BY_GSC);
++
++		if (!ret && !(actions & GSC_ACTION_SW_PROXY)) {
++			gt_info(gt,
++				"GSC FW reloaded without proxy (previous proxy init failed)\n");
++			intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
++		}
  	}
-=20
- 	return need_to_disable;
-@@ -1545,7 +1554,7 @@ static void pps_init_delays_spec(struct intel_dp *i=
-ntel_dp,
- 	lockdep_assert_held(&display->pps.mutex);
-=20
- 	/* Upper limits from eDP 1.3 spec */
--	spec->power_up =3D msecs_to_pps_units(10 + 200); /* T1+T3 */
-+	spec->power_up =3D msecs_to_pps_units(EDP_PANEL_POWER_UP_MAX_MS);
- 	spec->backlight_on =3D msecs_to_pps_units(50); /* no limit for T8, use =
-T7 instead */
- 	spec->backlight_off =3D msecs_to_pps_units(50); /* no limit for T9, mak=
-e it symmetric with T8 */
- 	spec->power_down =3D msecs_to_pps_units(500); /* T10 */
---=20
-2.56.1
+ 
+ 	if (actions & GSC_ACTION_SW_PROXY) {
+@@ -69,6 +78,7 @@ static void gsc_work(struct work_struct *work)
+ 				 * step has failed so mark GSC as not usable after this
+ 				 */
+ 				gt_err(gt, "GSC proxy handler failed to init\n");
++				gsc->proxy.init_failed = true;
+ 				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
+ 			}
+ 			goto out_put;
+@@ -83,9 +93,11 @@ static void gsc_work(struct work_struct *work)
+ 			 */
+ 			if (intel_gsc_uc_fw_proxy_init_done(gsc, false)) {
+ 				gt_dbg(gt, "GSC Proxy initialized\n");
++				gsc->proxy.init_failed = false;
+ 				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_RUNNING);
+ 			} else {
+ 				gt_err(gt, "GSC status reports proxy init not complete\n");
++				gsc->proxy.init_failed = true;
+ 				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
+ 			}
+ 		}
+@@ -302,9 +314,16 @@ void intel_gsc_uc_load_start(struct intel_gsc_uc *gsc)
+ {
+ 	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+ 
+-	if (!intel_uc_fw_is_loadable(&gsc->fw) || intel_uc_fw_is_in_error(&gsc->fw))
++	if (!intel_uc_fw_is_loadable(&gsc->fw))
+ 		return;
+ 
++	if (intel_uc_fw_is_in_error(&gsc->fw)) {
++		if (!gsc->proxy.init_failed || !intel_gsc_uc_fw_is_in_reset(gsc))
++			return;
++
++		intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOADABLE);
++	}
++
+ 	if (intel_gsc_uc_fw_init_done(gsc))
+ 		return;
+ 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+index c8082cf200fc..17bd48114fa2 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+@@ -50,6 +50,7 @@ struct intel_gsc_uc {
+ 	struct {
+ 		struct i915_gsc_proxy_component *component;
+ 		bool component_added;
++		bool init_failed;
+ 		struct i915_vma *vma;
+ 		void *to_gsc;
+ 		void *to_csme;
+-- 
+2.47.3
 
