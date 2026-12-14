@@ -2,45 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AD4606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40039606A31D
 	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsHwjpCu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfEMxkjs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 51F2D10F8E6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 91FA710F8EA;
 	Mon, 14 Dec 2026 17:28:54 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F35CC10F8FA;
- Mon, 14 Dec 2026 17:28:47 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 766336053D;
- Mon, 14 Dec 2026 17:28:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5021F00936;
- Mon, 14 Dec 2026 17:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797269327;
- bh=0ynDwYEWYvMD16YH/hF9OuUC0FvtGmCBy3hee1Y1wY4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FsHwjpCuGeMgizJYzS9w7fhstq1/yzgd0bB0Gh/SSmjcmyjOg8AU35Z4fgbDrPVij
- W5KdFcHJoFVM5pqmZjAzVYxILe4xTAgG3gakULuDdTfOjZfhGellRWoiyEnMk7AI1v
- NfjeFP02jX7GEn5szcnghvFZlNduNCuEeZgukipNnYYJoFubs07AM14bZa6g+dCXgD
- ixNVz8NkB4gw+cAmkqdKv6kU6xaQRL+oec75b89aoMV/fUXVNMPUTthnsnAhNLLdhs
- cxoSEvpTjYw5FxXmDhz8k4ol9+KnufEh3csO1jjam1kOFdjk6lN1orXG2Avkih4dIr
- Zf0hL4QIB4Lhw==
-Message-ID: <sashiko-outbox-269150@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/3] drm/amdgpu: don't read VRAM for the devcoredump
- during a reset
-To: "Matt Turner" <mattst88@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v4-2-e9f6e2f55a06@gmail.com>
-References: <20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v4-2-e9f6e2f55a06@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com
+ [209.85.167.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 99C5010F8DE
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:26:32 +0000 (UTC)
+Received: by mail-lf1-f43.google.com with SMTP id
+ 2adb3069b0e04-5c3ab888421so321637e87.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:26:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797269191; cv=none;
+ d=google.com; s=arc-20260327;
+ b=fuJgwxnb8kv9khbZjYOyhcgEAIffSdkWpRrhmrOO2qiL+KUdPdI6dgNn2Frl1IEGTU
+ W/PDToBMeHhnq9t2u38vfQge1XxRwMWngUOw8GGWwvXMn+jbj2A+0UiYbrqDQSc6yeM3
+ Heg9dM5k+QABgEfkgJA2pqtwQkvnKlYCEnhjPdA4ILBHt7wDNnn+HdTj1i9eQmDfgpQt
+ cmGtfjGSn/qTToEf/SiJlRjVK91fEcjZb6UL5ZY2zyKf4WaPko/fEx3SycOTZ+hUFSQa
+ qhQ5VCVwA9AgyuTSX9046uB1RG/ysuxT8sAAIqz3XUqchgQo4r2OCtTyraI8uahfc21U
+ zEow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=U0Rk53IdjxTZXuT++hQkcl6oddd7EcspOnsHYok64gI=;
+ fh=KYQqKZHf6CqOlMa4wcsckmV24PNyMdc6Amz1WGPUroU=;
+ b=NpzHyw8V0Fi0TxLBKAPn61yCwfXTqyfeOS8ddqOAxt8PwCvHSfEur3u0erzRET6l7H
+ rPC6jbwlEfZAyF2PWO992OoyzDG1uJT5e8PbFQQ5M9CCWVeRFohoQHeanHv5NQ0EztJY
+ OSI5wMRoEuzUOeh2U0Z0r5HyrgYvHCym6Ul65hfmY0LcHOk5eOPxvtOUwQPp7ROyQs9N
+ aUIAfu0ElEQiQx1jh0T3q3FPZyPySv5XmWUm/LmfThW5olt2Rktr3U8GHUgh5ERRvy8a
+ iau/aoWRnAuCSKvAvynURRtCCCvSLngg2Rtee3PmHaAmDIpLccnFURVrUqI05kQ/QqvJ
+ ovyw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797269191; x=1797873991; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=U0Rk53IdjxTZXuT++hQkcl6oddd7EcspOnsHYok64gI=;
+ b=yfEMxkjsIC7u74nmp8+5acCqralmeRp5w6lOpkPgB3Ogr/pjI4nrvnMqDN5jZQ2Web
+ AWKmp+wD9UGcOpyXetW5icjHePrj8adG6o39H5uWfh7KNRSG2q5fR6EujQIpD00LGvio
+ 3fcsvQjbJdPMDFY4JLpLY6tn3OMjSQVp0mHtbeK7YhsdeEGGM2HvzuEBfh5WaaK44wnN
+ Eli8hKomsGJAEN2wTn3S4JQLoTz56XDthdQ4v5PZU+szFob1jmOZ9azIb3e5m0L0YYcq
+ HsPZIDB1oHiqiK2TF5RhGeSJLhE6GZY1QrkTOsF8HQycMHkYRK0tP0ZRwHlMjPbr9DvN
+ bTLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797269191; x=1797873991;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=U0Rk53IdjxTZXuT++hQkcl6oddd7EcspOnsHYok64gI=;
+ b=t9L1NE9peuRtz5PiGoNrnQez/eakLJs12hbSOldjS+jyBxKhsZfWbaSaY8PO3RscYt
+ 33cLnMZJMKWUjllTJ1guWzCwuxfIv59i5hkA4tU3Zu/NkJHVbFu95BDIsCdVpMFJ/1L/
+ xMLHPa5zwbQNQJ4M/rz0wnTkZTU5UStyTXwfUMqQaPdTwvND+st471uHYpLgVRLAk8f+
+ ROYbp+z1Uhaqaa0wiaBPqXuJjjAr3fLLhvUvhOF3bJbw2H8n27fpZqoLcURl9cz/MyEU
+ afcLaA30+1tVG3Ra4ulHshceBR5bloKw+1rACLGNTgPkAKzDgQMEksS9KLo32rguiW8Z
+ ipCQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHzxmKutyATmVrAzQcbP/N0LoQ0r9+EMcZIVbN0rDdM/9whohlZifqgv061bCsd/MlGKtQR/z36YTg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHyS0tEbH/x1CZWL0xgNq+CVFW99P+DPe0pvKLV9J4iYAg6nR8d
+ rHqv5OKx9pCFYG6Qw6dhwPiWmWmbEljH7L8hVmeGQWa5JQcLDAXCCv7d5/Lcykxq2eNfGhPM/MC
+ nXNqDi5EAlS4PgxFHlExH+A55a3wGl50=
+X-Gm-Gg: AZFdTZfa+OX6BgmF4ZzB4cBmVxX4pjsdNEA+c8hJnWKtYbtdWexYEmu5+x34AXgAk+V
+ TQt5/NmADSERwXGRthBMiIIZglvRUBKanQYanT06TpxGZAfaPP/wRe92rWb5idfKHR9rr2jny7W
+ db6HaH8zMwYOMDlW7rP+NNVJQAHXeg45daXWnnrBMYhgFNCOMb5A+DAjb9KvCzrz+QxScgg36Qn
+ zuwkiDxBUnRz0Q3LvPBgqmLcMKCm7BhlzdqUIsTxTaGwEf4B/ouP1TUoEJ/8fxU3BWDZB5wIEBG
+ z+kB4oJ+2ef6ousTxSBJKx0BdwVqGH/KN3nYF0nMfAUBG7zGvcHbd/lhuYNkLl8JH1946S8yw8e
+ 6riTMbYDhfrpu2GS2pASZNR0wCIhROlVucT2c+l7jp6C1JeDnasevTCB/AYBBVjpnvnGO7Q9UaU
+ 8YwWqxktoMPFb4FGbe4XXXDYVLeP0TpaXcG2Gh3MVigPex3iX1s67zDER3A+Vflvut62hmkjc1U
+ +TCEHqf3DkQTRTPoYyjfgCX0DZFnJtLkfAcnaskDJXDuqAh65LTei4yM498YHLjjfpL+ng=
+X-Received: by 2002:a05:6512:3e14:b0:5c1:7a17:6f69 with SMTP id
+ 2adb3069b0e04-5c512836a2fmr2721936e87.6.1797269190768; Mon, 14 Dec 2026
+ 09:26:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:28:46 +0000
+References: <ayAYwfckVFsvoKCT@sirena.org.uk>
+In-Reply-To: <ayAYwfckVFsvoKCT@sirena.org.uk>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 14 Dec 2026 18:26:18 +0100
+X-Gm-Features: Aa3M54oFJNP7Xvz39f6IkTCz0mF7nG5GDq_crNvTcMDyOTO7MbwpbO2QNGXKadA
+Message-ID: <CANiq72mAH+42h3g04i-YKv3RNhPz0y85DN9rj_vw_YqHOdQ8xA@mail.gmail.com>
+Subject: Re: linux-next: manual merge of the drm-tip tree with the rust tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>, 
+ DRI <dri-devel@lists.freedesktop.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+ Linux Next Mailing List <linux-next@vger.kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,163 +106,20 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/amdgpu: missing Signed-off-by trailer in commit message
-- [Medium] drm/amdgpu: AB-BC-CA deadlock on PCI remove via coredump_work
-  and PCI reset
-- [Medium] drm/amdgpu: reset_domain->sem held across VRAM loop in
-  coredump IB dump
-- [Low] drm/amdgpu: wrong device vram_lost_counter check for XGMI peer
-  BOs
---
-
-commit eb34bc39c4a713c87e0b696388ea5f023e0ffa30
-Author: Matt Turner <mattst88@gmail.com>
-
-> drm/amdgpu: don't read VRAM for the devcoredump during a reset
+On Mon, Dec 14, 2026 at 5:26=E2=80=AFPM Mark Brown <broonie@kernel.org> wro=
+te:
 >
-> amdgpu_coredump() queues the coredump worker right before
-> amdgpu_device_gpu_recover() takes the reset domain lock, so the worker
-> reads the IBs from VRAM while the GPU is being reset. Through the CPU
-> visible aperture that reads the BAR, and writes the HDP invalidate
-> register, in the middle of the reset, and through MM_INDEX/MM_DATA it
-> programs registers of a GPU that is being reset. Both trip the lockdep
-> assertion in amdgpu_device_skip_hw_access(), and a reset that loses
-> VRAM leaves nothing worth dumping anyway.
->
-> Wait for the reset to finish before reading. This has to happen before
-> the reservations of the VM and the IB BOs are taken, since the reset
-> can need those, so take and drop the reset domain lock first, and then
-> only trylock it around the VRAM read, skipping the read if another
-> reset has started since. Skip it as well if a reset lost VRAM since the
-> hang, which the VRAM lost counter recorded in amdgpu_coredump() tells.
->
-> Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
+> I fixed it up (see below) and can carry the fix as necessary. This
 
-[Severity: High]
-This commit is missing a Signed-off-by trailer.
+Looks good, thanks!
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
-pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> index ae8cc076b635e..02e1b6e2ea6f6 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> @@ -254,6 +254,15 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
->  		return;
->  	}
-> =20
-> +	/*
-> +	 * amdgpu_coredump() queues this worker right before the recovery from
-> +	 * the hang starts, so wait for the reset to finish before reading the
-> +	 * GPU. Do it before locking anything, since the reset can need the
-> +	 * reservation locks taken below.
-> +	 */
-> +	down_read(&adev->reset_domain->sem);
-> +	up_read(&adev->reset_domain->sem);
-
-[Severity: Medium]
-Can this unconditional down_read() deadlock PCI device removal against a
-concurrent PCI GPU reset?
-
-amdgpu_pci_remove() runs under device_lock(&pdev->dev) and flushes
-adev->coredump_work in amdgpu_coredump_fini().  Its drm_dev_unplug() call
-does not wait for reset paths such as amdgpu_amdkfd_reset_work(), which do
-not hold drm_dev_enter().  If that reset runs with AMD_RESET_METHOD_PCI,
-amdgpu_device_pci_reset() calls pci_reset_function() -> pci_dev_lock()
-while holding adev->reset_domain->sem for write:
-
-CPU0                     CPU1                     CPU2
-----                     ----                     ----
-device_lock(&pdev->dev)
-                                                  down_write(&sem)
-                         down_read(&sem)
-flush_work(coredump_work)
-                                                  device_lock(&pdev->dev)
-
- *** DEADLOCK ***
-
-CPU0: amdgpu_pci_remove() -> amdgpu_coredump_fini()
-CPU1: coredump_work -> amdgpu_devcoredump_print_ibs()
-CPU2: amdgpu_amdkfd_reset_work() -> amdgpu_device_gpu_recover() ->
-      amdgpu_device_pci_reset() -> pci_reset_function()
-
-where sem is adev->reset_domain->sem.  This hangs device unbind, the
-coredump worker, and the GPU reset thread permanently.
-
-[ ... ]
-
-> @@ -323,9 +332,29 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
->  			struct amdgpu_res_cursor cursor;
->  			int idx;
-> =20
-> +			/*
-> +			 * Don't wait for a reset that started since, as it can
-> +			 * need the reservations held here.
-> +			 */
-> +			if (!down_read_trylock(&bo_adev->reset_domain->sem))
-> +				break;
-> +
-> +			/*
-> +			 * The IB is gone if a reset lost VRAM since the hang.
-> +			 * The devices of an XGMI hive are reset together, so
-> +			 * this covers the VRAM of a peer as well.
-> +			 */
-> +			if (atomic_read(&adev->vram_lost_counter) !=3D
-> +			    coredump->vram_lost_counter) {
-> +				up_read(&bo_adev->reset_domain->sem);
-> +				break;
-> +			}
-
-[Severity: Low]
-Does checking adev->vram_lost_counter catch VRAM loss on an XGMI peer BO
-where bo_adev !=3D adev?
-
-amdgpu_device_reinit_after_reset() checks amdgpu_device_check_vram_lost()
-and calls amdgpu_inc_vram_lost() per device in the hive.  Under a Mode2
-reset, VRAM loss depends on each device's own reset_magic buffer, so
-bo_adev can lose VRAM while adev does not, leaving adev->vram_lost_counter
-unchanged and dumping clobbered VRAM from bo_adev.
-
->  			/* The aperture path doesn't check for unplug itself. */
-> -			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
-> +			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx)) {
-> +				up_read(&bo_adev->reset_domain->sem);
->  				break;
-> +			}
-> =20
->  			off =3D 0;
->  			amdgpu_res_first(abo->tbo.resource, offset, size,
-> @@ -346,6 +375,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
->  				cond_resched();
->  			}
->  			drm_dev_exit(idx);
-> +			up_read(&bo_adev->reset_domain->sem);
-
-[Severity: Medium]
-Can holding bo_adev->reset_domain->sem across the entire while
-(cursor.remaining) loop and its cond_resched() calls stall a GPU reset?
-
-amdgpu_job_timedout() queues coredump_work before
-amdgpu_device_gpu_recover() takes the write lock, so the worker can enter
-this loop first.  For a large IB (up to 4 MiB on GFX/SDMA or 32 MiB on MM)
-in CPU-invisible VRAM, amdgpu_device_mm_access() reads each dword via
-uncached MMIO, which can hold reset_domain->sem and delay recovery for
-hundreds of milliseconds to seconds.
-
-Releasing and re-acquiring down_read_trylock(&bo_adev->reset_domain->sem)
-(with the vram_lost_counter and drm_dev_enter() checks) per SZ_4K chunk
-would let a waiting reset preempt the dump.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-amdgpu-dev=
-coredump-fixes-v4-0-e9f6e2f55a06@gmail.com?part=3D2
+Cheers,
+Miguel
