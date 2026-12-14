@@ -2,91 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D17606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622BD606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw0nH01e
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CQykl6Ka
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27A6310E54C;
-	Mon, 14 Dec 2026 08:52:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5FBFA10F365
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:52:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 53A5461ED0;
- Mon, 14 Dec 2026 08:52:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7CA1F00936;
- Mon, 14 Dec 2026 08:52:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797238351;
- bh=4Nkvbvrsp0Ii+nOiGXNjIQ7KNRVPVvdZ71G3uxUKt/I=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=dw0nH01eh6kEJe+Bisf0f6DEdL29kOv8v7viy/eEBgyY5VR0BzgwNybBat4yz4gdn
- zDc+nIp5OC7hIASA3rB3xutsXp/Rr9IaYhrDqS/UJEuVg90eIdY76reCuRaNNeizEM
- pMTmbuNp6Cg1DZ5MFJRyICaDjZrOcET7lOMN7mWQV8C2vt0kd+XWhmZymx4qtBfc42
- 06JZRkfOAOys4kW5qHVNTxfnqPymTfyQEEpkZ9HYxmHqWhT1C9sRvhwatpfaIb72An
- ars8vnCFzaUPvFVhDnfOcMjGWclQio0MBcuw5z2w68o+vxJRvTiUij24DgOdCYmq61
- V2Fzc2aW+MA0g==
-Message-ID: <af8c0959-bfda-4732-aacd-d6c7923f2e88@kernel.org>
-Date: Mon, 14 Dec 2026 09:52:25 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id C014510E22B;
+	Mon, 14 Dec 2026 09:01:39 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0DA1610E22B
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:01:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797238892;
+ bh=q8Uoa9CnamPPj5bb1GmRxbSwkrn6t6z4U66aFkxyovs=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=CQykl6KadgUPokzjIvH0fnDjOs6enZFPlmJIQ0nDwkxHMhFfXKrOhbBTF5JOJ5o5w
+ ZGpI2H3RO17zgNf4sgEx8p9V7YkREkGq7HZx7/BgpU9EA/aJSjtA+k82DLpqs6+HQZ
+ 5bywpo7RE5+dvCBOGW6VIL0OYoeLBcQySzWuTaruccq0YHvnQGNQoHvShnAtyxMESn
+ UDQZMtffCJCxclR9jeCfPKSS6hlVpdB+Qx9Z3b3J6Pti4Xc0npghp0+dAURnuGU4im
+ g0OMD+8oagZUBWDCkP0Va+L9cYT/pVucFFLAnS1aSN7vGQDoe3magnX0mFjVdEdEVo
+ 0b9lIDcli3D1g==
+Received: from fedora-25.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id C446117E013F;
+ Mon, 14 Dec 2026 10:01:31 +0100 (CET)
+Date: Mon, 14 Dec 2026 10:01:18 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Liviu Dudau <liviu.dudau@arm.com>
+Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
+ Karunika Choo <karunika.choo@arm.com>, Lukas Zapolskas
+ <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>, Daniel
+ Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
+ Laura Nao <laura.nao@collabora.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/panthor: Ignore FAULT_ADDRESS on SHAREABILITY and
+ CACHEABILITY faults.
+Message-ID: <20261214100118.5c33295d@fedora-25.home>
+In-Reply-To: <20261211174144.259762-1-liviu.dudau@arm.com>
+References: <20261211174144.259762-1-liviu.dudau@arm.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] dt-bindings: display/msm: dsi-controller: allow
- runtime reparenting
-To: Yong Zhang <zy349931@163.com>, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261213215730.31385-1-zy349931@163.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213215730.31385-1-zy349931@163.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -99,30 +61,94 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13/12/2026 22:57, Yong Zhang wrote:
-> The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
-> pixel source clocks plus the PHY PLL clocks, and reparent the source
-> clocks once the PHY has been enabled.  Add those clocks as optional
-> clocks for these compatibles.
+Hi Liviu,
+
+On Fri, 11 Dec 2026 17:41:44 +0000
+Liviu Dudau <liviu.dudau@arm.com> wrote:
+
+> On GPUs before v15 the FAULT_ADDRESS information reported when
+> a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
+> should not be trusted. Zero the value before printing it.
 > 
-> Both forms stay valid: the legacy six-clock form with
-> assigned-clock-parents, and the new ten-clock form which does not need
-> them.  The clocks property accepts exactly one of the two counts, so a
-> partial list is rejected.
+> Related to CVE-2025-14818.
+
+Here it says the physical address is disclosed, and the spec seems to
+confirm that, so it's not really a corruption, more something we don't
+want to expose through kernel logs.
+
 > 
-> The assigned-clocks description still applies to the legacy form, so it
-> is left unchanged.
+> Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
 
-NAK to all patches from you till you slow down and read the docs or
-tutorials how to submit patches upstream.
+We should probably have a Fixes tag here.
+
+> ---
+>  drivers/gpu/drm/panthor/panthor_gpu.c | 10 +++++++++-
+>  1 file changed, 9 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+> index d5666264c1fe6..7bc272c1b211e 100644
+> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
+> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+> @@ -104,9 +104,17 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
+>  	if (status & GPU_IRQ_FAULT) {
+>  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
+>  		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+> +		u32 exception_type = fault_status & 0xFF;
+>  
+> +		/*
+> +		 * For GPU_SHAREABILITY_FAULT and GPU_CACHEABILITY_FAULT
+> +		 * address data is corrupted and cannot be trusted
+
+It's not so much that they are corrupted, the problem is that this register
+reflects a physical address instead of a virtual address.
+
+> +		 */
+> +		if (exception_type == DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT ||
+> +		    exception_type == DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT)
+
+Hm, it seems that GPU_BUS_FAULT and SYSTEM_SHAREABILITY_FAULT are also
+exposing a physical addresses. I'd rather make this an opt-in so we don't
+have more of these "physical address exposed by mistake" situations:
+
+		u64 va = 0;
+
+		...
+
+		switch (exception_type) {
+		case TRANSLATION_FAULT_0..TRANSLATION_FAULT_4:
+		case PERMISSION_FAULT_0..PERMISSION_FAULT_3:
+		case ACCESS_FLAG_0..ACCESS_FLAG_3:
+		case ADDRESS_SIZE_FAULT_IN:
+		case ADDRESS_SIZE_FAULT_OUT0..ADDRESS_SIZE_FAULT_OUT3:
+		case MEMORY_ATTRIBUTE_FAULT_0..MEMORY_ATTRIBUTE_FAULT_3:
+			va = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+			break;
+		default:
+			break;
+		}
 
 
-Best regards,
-Krzysztof
+> +			address = 0;
+
+nit: can we add a blank line here.
+
+Regards,
+
+Boris
+
+>  		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
+> -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
+> +			 fault_status, panthor_exception_name(ptdev, exception_type),
+>  			 address);
+>  	}
+>  	if (status & GPU_IRQ_PROTM_FAULT)
+
+
