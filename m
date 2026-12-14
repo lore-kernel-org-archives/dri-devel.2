@@ -2,81 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11CB606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9608606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:51 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3CC3E10F8A0;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B05A410F8AA;
 	Mon, 14 Dec 2026 17:24:50 +0000 (UTC)
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
- [209.85.128.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E7CA10E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:45 +0000 (UTC)
-Received: by mail-wm1-f45.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so20174815e9.2
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156284; x=1797761084;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YsRtQP+gXT+3SXvEQN11gh8z5rDJX+E4ocFeG4wumrQ=;
- b=ccLnSZVm8/dN9+KSHEqh06DiwcFvmD0Zd1078NKPvGwdVET6hEAZEk4krjOly3xLw7
- RiRFqdSFGJ1+RTb31R+tTj4KpUY0jv9rnsC+UbCxzIbhbWKcu03af0y6TX+5N2Ut8Goh
- KtXPCpFjiy4g2PTFJ0Q6ZZqgNUoVo5R4hC6uJ/yo604AKLj+1xo7JGx7hJfqqgduEhyk
- PgQX5+Pl978rWPham38xhoEQPDSao4kiBcwSKizsIV2Df3eGhb0dE7Z2SVBVByamOAZo
- GTObRcGUzI9d1EpUWGnergaFD3heXb/kgQCX8HWIpW0LXoqse4YnbBpKS7W0GOC5qnog
- TW8w==
-X-Forwarded-Encrypted: i=1;
- AL+hErERVq2zn1I+PlUWp37tHM8ViNzLl8Enq6xLauaSXCRin6/5HIBwrzGsc0X/TIJQWr3XALncE3kSQe4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+x8iHwZwB56zErH56Jwky4KnqUdzUCRo+CayALpieJ9+DmH0FG
- HMqlJPeqTUKjm1UzLkzIjey4RjV21MUh8EwyA7jnZwn5kRWfP3bPaagb
-X-Gm-Gg: AZFdTZeIlN6iSB3QFY4BinEe29JhitypemVT/+0D4VZ24w7RT8mZcHGdy087RDV+jpu
- NdkkG+qpy4i7kXcSD0KjrBuyffEgrv3jtfJbx+LIp/ygsOCCPCiSTenTD3J8i1jZR/NCwz6XvJZ
- pVhmHXP4Kjn8kp8ZteQfxlGYYQ91Yzem0hxpvuL9VbKmAS6YRjLAGBraOd4p7WJ1cxb8LXwlUOU
- Z2FPJW8OThcCOnzpcVlI4j5X+FOjbEOFA504Zm6VqSEquiKzNadbgWB1rpJO/OO+9Uwa3fjAmKb
- IdAam7kxsoOUFoXM2t5l9uk134m3LIlOTxUeRczcVfLRYDxbW92+HhHDgAJAQAKukr+7Od8SkgF
- zcbx5WB5x+zk6cSNkhdf79niKO3VbzcUW4l2655L1uXeWnwujG8JlTLYPQoL+J4hi527cszpJZ8
- 8QhQ5SKaBw+2/a8cstEZ0Qb+DHTxT+rZCHqW90gIonULn/kyrWt5clqTS8R8w5dAS4XdA1G5jqY
- dfuc+VMR3FxkidkWaL2EB3ykg4XLp8Bf8Dyy4t9rykGG+wS1vzZXgxfACiHp9k3IoBkTewC8I5C
- NRykgUr2Q2nORB6p+PxfDKucgveKsof4dEllbsZaGhwqyVccDA/5PY4SibfO0CzM+zXVOvPBft9
- 8Czu7fM0zrD+KnRVXZU8vZ+E5LQ==
-X-Received: by 2002:a05:600c:3b83:b0:4a1:f377:5c68 with SMTP id
- 5b1f17b1804b1-4bc368bb60amr58684475e9.34.1797156283927; 
- Sun, 13 Dec 2026 02:04:43 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:43 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 17/22] arm64: dts: amlogic: t7: add the VPU and HDMI TX
-Date: Sun, 13 Dec 2026 10:04:16 +0000
-Message-ID: <20261213100421.907799-18-tanure@linux.com>
+Received: from r502br.hmservers.net (r502br.hmservers.net [189.113.11.136])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5958310E6B1;
+ Mon, 14 Dec 2026 05:18:27 +0000 (UTC)
+Received: from [177.10.225.7] (port=9530 helo=DellNote)
+ by r502br.hmservers.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.3) (envelope-from <gustavo.c.assis@deverity.com.br>)
+ id 1xcxwe-00000005mYR-3Fns; Mon, 14 Dec 2026 01:45:54 -0300
+From: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+Subject: [RFC PATCH 0/2] drm/nouveau: reclocking a GK107 with a PWM-flagged
+ GPIO-VID volt table
+Date: Mon, 14 Dec 2026 01:45:08 -0300
+Message-ID: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - r502br.hmservers.net
+X-AntiAbuse: Original Domain - lists.freedesktop.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - deverity.com.br
+X-Get-Message-Sender-Via: r502br.hmservers.net: authenticated_id:
+ gustavo.c.assis@deverity.com.br
+X-Authenticated-Sender: r502br.hmservers.net: gustavo.c.assis@deverity.com.br
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,205 +51,90 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the T7 display: the VPU and HDMI TX node with its registers,
-clocks, power domains, vsync and hot plug interrupts, and DDC and HPD
-pins; the HDMI TX PHY; and the system and power controllers. The
-display reaches the VPU secure bit through the system controller, and
-the power domain driver switches the HDMI TX memories through the
-power controller.
+Hi,
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 141 ++++++++++++++++++++
- 1 file changed, 141 insertions(+)
+On a Dell Precision M4700 with a Quadro K1000M (GK107, 10de:0ffc,
+subsystem 1028:153e, VBIOS 80.07.52.00.19), reclocking does not work.
+Every pstate change fails with:
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index bdc519a49aa2..43c4a2f5ab94 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -210,6 +210,7 @@ sm: secure-monitor {
- 		pwrc: power-controller {
- 			compatible = "amlogic,t7-pwrc";
- 			#power-domain-cells = <1>;
-+			amlogic,pwrctrl = <&pwrctrl>;
- 		};
- 	};
- 
-@@ -337,6 +338,17 @@ gpio: bank@4000 {
- 					gpio-ranges = <&periphs_pinctrl 0 0 157>;
- 				};
- 
-+				hdmitx_ddc_pins: hdmitx-ddc {
-+					mux {
-+						groups = "hdmitx_sda_w13",
-+							 "hdmitx_sck_w14",
-+							 "hdmitx_hpd_in";
-+						function = "hdmitx";
-+						bias-disable;
-+						drive-strength-microamp = <4000>;
-+					};
-+				};
-+
- 				emmc_ctrl_pins: emmc-ctrl {
- 					mux-0 {
- 						groups = "emmc_cmd";
-@@ -687,6 +699,12 @@ hdmi: clock-controller@81c0 {
- 				#clock-cells = <1>;
- 			};
- 
-+			hdmi_tx_phy: phy@8200 {
-+				compatible = "amlogic,t7-hdmi-tx-phy";
-+				reg = <0x0 0x8200 0x0 0x18>;
-+				#phy-cells = <0>;
-+			};
-+
- 			mclk: clock-controller@8300 {
- 				compatible = "amlogic,t7-mclk-pll";
- 				reg = <0x0 0x8300 0x0 0x18>;
-@@ -697,6 +715,16 @@ mclk: clock-controller@8300 {
- 				#clock-cells = <1>;
- 			};
- 
-+			pwrctrl: system-controller@c000 {
-+				compatible = "amlogic,t7-pwrctrl", "syscon";
-+				reg = <0x0 0xc000 0x0 0x100>;
-+			};
-+
-+			sysctrl: system-controller@10000 {
-+				compatible = "amlogic,t7-sysctrl", "syscon";
-+				reg = <0x0 0x10000 0x0 0x220>;
-+			};
-+
- 			sec_ao: ao-secure@10220 {
- 				compatible = "amlogic,t7-ao-secure",
- 					     "amlogic,meson-gx-ao-secure",
-@@ -894,6 +922,119 @@ hevc_tsensor: temperature-sensor@9a000 {
- 				amlogic,secure-monitor = <&sm 5>;
- 			};
- 		};
-+
-+		vpu_hdmi: display@ff000000 {
-+			compatible = "amlogic,t7-vpu-hdmi";
-+			reg = <0x0 0xff000000 0x0 0x40000>,
-+			      <0x0 0xfe300000 0x0 0x100>,
-+			      <0x0 0xfe380000 0x0 0x1000>;
-+			reg-names = "vpu", "hdmitx_top", "hdmitx_cor";
-+			interrupts = <GIC_SPI 197 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "vsync", "hpd";
-+			clocks = <&clkc_periphs CLKID_SYS_VPU_INTR>,
-+				 <&clkc_periphs CLKID_SYS_HDMITX_APB>,
-+				 <&hdmi CLKID_HDMI_PLL>,
-+				 <&clkc_periphs CLKID_VPU>,
-+				 <&clkc_periphs CLKID_VAPB>,
-+				 <&clkc_periphs CLKID_HDMITX_SYS>,
-+				 <&clkc_periphs CLKID_HDMITX_PRIF>,
-+				 <&clkc_periphs CLKID_HDMITX_200M>,
-+				 <&clkc_periphs CLKID_HDMITX_AUD>,
-+				 <&clkc_periphs CLKID_VCLK>,
-+				 <&clkc_periphs CLKID_CTS_ENCP>,
-+				 <&clkc_periphs CLKID_CTS_ENCL>,
-+				 <&clkc_periphs CLKID_HDMITX_PIXEL>,
-+				 <&clkc_periphs CLKID_HDMITX_FE>,
-+				 <&clkc_periphs CLKID_HDMITX_PNX>;
-+			clock-names = "vpu_intr", "hdmitx_apb", "hdmi_pll", "vpu",
-+				      "vapb", "hdmitx_sys", "hdmitx_prif",
-+				      "hdmitx_200m", "hdmitx_aud", "vclk",
-+				      "cts_encp", "cts_encl", "hdmi_tx",
-+				      "hdmi_tx_fe", "hdmi_tx_pnx";
-+			assigned-clocks = <&clkc_periphs CLKID_VPU_0_SEL>,
-+					  <&clkc_periphs CLKID_VPU_0>,
-+					  <&clkc_periphs CLKID_VPU>,
-+					  <&clkc_periphs CLKID_VAPB_0_SEL>,
-+					  <&clkc_periphs CLKID_VAPB_0>,
-+					  <&clkc_periphs CLKID_VAPB>,
-+					  <&clkc_periphs CLKID_HDMITX_SYS_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_SYS>,
-+					  <&clkc_periphs CLKID_HDMITX_PRIF_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_PRIF>,
-+					  <&clkc_periphs CLKID_HDMITX_200M_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_200M>,
-+					  <&clkc_periphs CLKID_HDMITX_AUD_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_VID_PLL_SEL>,
-+					  <&clkc_periphs CLKID_VID_PLL_SEL>,
-+					  <&clkc_periphs CLKID_VCLK_SEL>,
-+					  <&clkc_periphs CLKID_CTS_ENCP_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_TX_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_TX_FE_SEL>,
-+					  <&clkc_periphs CLKID_CTS_ENCL_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_TX_PNX_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_PIXEL_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_FE_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_PNX_SEL>;
-+			assigned-clock-parents = <&scmi_clk CLKID_FCLK_DIV3>,
-+						 <0>,
-+						 <&clkc_periphs CLKID_VPU_0>,
-+						 <&scmi_clk CLKID_FCLK_DIV4>,
-+						 <0>,
-+						 <&clkc_periphs CLKID_VAPB_0>,
-+						 <&scmi_clk CLKID_FCLK_DIV5>,
-+						 <0>,
-+						 <&scmi_clk CLKID_FCLK_DIV5>,
-+						 <0>,
-+						 <&scmi_clk CLKID_FCLK_DIV5>,
-+						 <0>,
-+						 <&scmi_clk CLKID_FCLK_DIV3>,
-+						 <&clkc_periphs CLKID_HDMI_VID_PLL_DIV>,
-+						 <&clkc_periphs CLKID_HDMI_VID_PLL>,
-+						 <&clkc_periphs CLKID_VID_PLL_SEL>,
-+						 <&clkc_periphs CLKID_VCLK_DIV2>,
-+						 <&clkc_periphs CLKID_VCLK_DIV1>,
-+						 <&clkc_periphs CLKID_VCLK_DIV2>,
-+						 <&clkc_periphs CLKID_VCLK_DIV1>,
-+						 <&clkc_periphs CLKID_VCLK_DIV1>,
-+						 <&clkc_periphs CLKID_HDMI_TX>,
-+						 <&clkc_periphs CLKID_HDMI_TX_FE>,
-+						 <&clkc_periphs CLKID_HDMI_TX_PNX>;
-+			assigned-clock-rates = <0>,
-+					       <666666667>,
-+					       <0>,
-+					       <0>,
-+					       <250000000>,
-+					       <0>,
-+					       <0>,
-+					       <200000000>,
-+					       <0>,
-+					       <200000000>,
-+					       <0>,
-+					       <200000000>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>;
-+			power-domains = <&pwrc PWRC_T7_VPU_HDMI_ID>,
-+					<&pwrc PWRC_T7_VI_CLK1_ID>,
-+					<&pwrc PWRC_T7_VI_CLK2_ID>;
-+			power-domain-names = "vpu", "vi_clk1", "vi_clk2";
-+			phys = <&hdmi_tx_phy>;
-+			amlogic,secure-monitor = <&sm>;
-+			amlogic,sysctrl = <&sysctrl>;
-+			pinctrl-0 = <&hdmitx_ddc_pins>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
- 	};
- 
- 	thermal-zones {
+  volt: couldn't set 887500uv
+  clk: failed to raise voltage: -22
+  clk: error setting pstate 1: -22
+
+and the core stays at 405 MHz. The cause is that the voltage table
+(v0x50) is flagged as PWM, while the board actually uses three GPIO VID
+pins and has no VID_PWM GPIO. nouveau falls back to GPIO mode with an
+empty VID list (max_uv 312500), so every cstate is rejected. Patch 1
+has the details, the evidence from the VBIOS and BAR0, and an opt-in
+quirk that builds the VID list from the table.
+
+While validating that, I found a second, generic problem: nothing calls
+nvkm_clk_tstate(), so clk->temp stays at 90 C forever. VBIOS voltage
+curves with a temperature term are therefore always evaluated for a hot
+chip. On this GK107 that means 31 mV less than the VBIOS asks for below
+60 C. Patch 2 is a minimal fix.
+
+Both are sent as RFC:
+ - Patch 1 depends on a 12.5 mV/unit reading of the voltage table
+   entries that I could only infer. It lines up with the vmap-derived
+   pstate voltages and the hwmon readback, but not with the vpstate
+   base clock: 850 MHz would need about 1.025 V according to the cstep
+   and vmap tables, above the 925 mV table maximum. If anyone knows how
+   this table variant is meant to be read, I'd appreciate a pointer. I
+   can also test a different approach, for example treating the voltage
+   as fixed when vid_nr == 0.
+ - Patch 2 does not re-evaluate when the temperature changes later.
+
+Results on this machine (kernel 7.4.0-rc5, Mesa 26.3.1), with both
+patches and nouveau.config=NvVoltGpioQuirk=7:
+
+  07: core 270-405 MHz memory 810 MHz
+  0f: core 270-645 MHz memory 1800 MHz AC DC *
+  AC: core 585 MHz memory 1800 MHz      (chip below 60 C)
+
+  - hwmon in0: 837 mV at 07, 925 mV at 0f
+  - offscreen FP32 ALU throughput: 07 -> 0f ratio 1.445 (core clock
+    ratio 1.444); fill rate 3.85 px/clk at both pstates
+  - 90 s combined GL + Vulkan load: peak 56 C, no errors
+
+Relevant VBIOS bytes, so the tables can be checked without the dump:
+
+  BIT 'P' -> voltage table @ 0x8656 (v0x50, hdr 0x1d, 8 x 4 bytes):
+    50 1d 04 08 01 03 07 10 00 01 34 df 0a 00 30 8c
+    11 00 4a ac 04 01 6a 18 00 00 00 c0 00
+    00 43 00 80  01 44 80 80  02 45 00 81  03 46 80 81
+    04 47 00 82  05 48 80 82  06 49 00 83  07 4a 80 83
+
+  GPIO table @ 0x5b53 (v0x41), the VID entries; there is no 0x81:
+    0b 04 00 00 4f   line 11, func 0x04 (VID0)
+    05 05 00 00 4f   line 5,  func 0x05 (VID1)
+    06 06 00 00 4f   line 6,  func 0x06 (VID2)
+
+I can send the full VBIOS dump off-list (93696 bytes, sha256
+a609e37f8eda4b5fc4e74c7de1a7dd87fce7431426cbd2422d2818a0ca796df0),
+my decoder scripts or an mmiotrace, and I'm happy to test patches.
+
+Disclosure: I used an AI coding assistant (Claude Opus 5.5 by
+Anthropic) for this work. It decoded the VBIOS tables, found both
+problems, and wrote the patches and drafts of these messages. I
+reviewed everything and ran all of the tests on my hardware.
+
+Gustavo Camillo (2):
+  drm/nouveau/volt/gk104: add opt-in GPIO VID quirk for PWM-flagged
+    tables
+  drm/nouveau/clk: use the current temperature when programming a cstate
+
+ .../gpu/drm/nouveau/nvkm/subdev/clk/base.c    | 17 +++++
+ .../gpu/drm/nouveau/nvkm/subdev/volt/gk104.c  | 76 ++++++++++++++++++-
+ 2 files changed, 90 insertions(+), 3 deletions(-)
+
 -- 
 2.56.1
 
