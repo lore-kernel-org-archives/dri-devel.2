@@ -2,44 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F10C606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 03:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E1D606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 03:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mICfg9O1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkZyAC7R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 08A0C10E037;
-	Mon, 14 Dec 2026 03:44:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7697610E192;
+	Mon, 14 Dec 2026 03:58:40 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75A5D10E037
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:44:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E19410E192
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:58:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A7AEE600C8;
- Mon, 14 Dec 2026 03:44:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438F01F00936;
- Mon, 14 Dec 2026 03:44:08 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4692F61331;
+ Mon, 14 Dec 2026 03:58:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78EB21F00936;
+ Mon, 14 Dec 2026 03:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797219848;
- bh=iG9jPh/zGcZwiUIL92VGyueVxdMw+XNsJcUal2b6lAk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mICfg9O18G3gtszTv4sJi6cXkdKF8DQ5ATdJM0dO9Uosu0V9rbQxQduUKGmF1Vv7H
- f5sffKhQpbRnVqweElr3JkxNIvDi+CJQgXed5DQlEKEntcpq+iJtHJZEIvTq8XnikB
- aRSrgd4ClqDD+itp8IWLE4oRX462osg4UHKKj+1A7aGarnBi3XUW6w5jpA6ldtHOXj
- WhmEiavYmbK9f0Cmd+PcexMwJpTuZWvYpf7eAxGWn+0XgdHHzvMX0g+gOb905korf8
- ILyZ9xgTef1tfdkrRhjPY4xp6me/xBDD/TTT6h3u2++USijaUd17U3Vo1waYyWOqFr
- d6Y0kIj+NHeOw==
-Message-ID: <sashiko-outbox-267744@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] [RFC] drm/plane-damage-worker: Add helper for
- deferred plane damage
-To: oushixiong1025@163.com
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214032712.270540-1-oushixiong1025@163.com>
-References: <20261214032712.270540-1-oushixiong1025@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797220713;
+ bh=FteMOIdsOM8rmZDw0is7yG6mmFUwEEpeiDVVi2zMLDQ=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=EkZyAC7RlngFP1L1QQ1IpSR6PemomjboEx6u1EGVbRNAr+GYS9yzJiDLs0GBaUtJk
+ M04hhGmHULLCXMOr1j+YNLT//KmGTHWV/XHp2HkVX8Vrra45p8C3gSXOM4BCsklS7o
+ M1x/uUuwn2Wp90jknr5r2t2vSD72/P7N0biDubsmJ8V29BsZBa9UwxAAYuxm2s5fI5
+ uUKe1rcUCivc2hXr5yvpSxUuHC3JhIXeinSKQ7+z2Bbc4TOHWxlBNEl3OAkKaYiR7i
+ VxEpoIFXgb+uFmXLYMmqZNcGnWMpDFYQeN2qaUF4NF5W7QG8JahP1UPJSQSGWtkn8g
+ 44BSjpfslI7GQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+ <yq5azeu9e7jt.fsf@kernel.org>
+ <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+Date: Mon, 14 Dec 2026 09:28:17 +0530
+Message-ID: <yq5ase00344m.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 03:44:07 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,7 +84,6 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -59,372 +92,255 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] drm: drm_plane_damage_worker_update() async cancel races with
-  disable
-- [High] drm: drm_plane_damage_worker_update() merges clips across src
-  viewport changes
-- [High] drm: UAF and fb leak from update()/cleanup() race in plane
-  damage worker
-- [High] drm: drm_plane_damage_worker_update() discards damage clips on
-  page flips
-- [Medium] drm: damage worker ignores CRTC active state and modeset
-  enable ordering
-- [Medium] drm: drm_plane_damage_worker_flush_work() lacks dma_resv sync
-  on fb switch
-- [Medium] drm: truncation and timing bugs in
-  drm_plane_damage_worker_update_period()
-- [Medium] drm: full-period delay halves frame rate in
-  drm_plane_damage_worker_update()
-- [Low] drm: drm_plane_damage_worker_flush_work() silently drops damage
-  on vmap error
-- [Low] drm: missing linux/export.h include in drm_plane_damage_worker.c
---
+Borislav Petkov <bp@alien8.de> writes:
 
-commit 3b2aaced5ddecfbbf009d5bc9cffd9e188930c8f
-Author: Shixiong Ou <oushixiong@kylinos.cn>
+> On Sun, Dec 13, 2026 at 05:06:38PM +0530, Aneesh Kumar K.V wrote:
+>> The VGA mapping use case on x86 is handled by adding
+>> set_memory_decrypted_nonzero(). All other callers expect zero-filled
+>> memory, which can result in the memory being cleared multiple times.
+>
+> Found one who doesn't: arch/x86/coco/sev/core.c: alloc_shared_pages().
+>
+> Oh, another one:
+>
+> kimage_alloc_pages
+> |-> arch_kexec_post_alloc_pages
+>     |-> set_memory_decrypted
+>
+> now here it does:
+>
+>                 if (gfp_mask & __GFP_ZERO)
+>                         for (i = 0; i < count; i++)
+>                                 clear_highpage(pages + i);
+>
+> *only* *if* __GFP_ZERO is set.
+>
+> So unconditional memory clearing is a non-starter.
+>
 
-drm/plane-damage-worker: Add helper for deferred plane damage
+Most of these callers are in arch/x86, and I missed them in the previous
+series.
 
-This commit adds a plane damage worker helper that accumulates plane
-damage rectangles and uploads them asynchronously from a workqueue,
-paced to at most once per display refresh cycle.
+I took another look at the arch/x86 callers and identified additional
+users that do not need zeroing. I am updating the series to preserve
+their existing behavior by switching them to the x86-only
+set_memory_decrypted_nozero() helper. This includes the SEV guest
+buffers, kexec pages you pointed out, the real-mode trampoline and KVM
+PAE root.
 
-> diff --git a/drivers/gpu/drm/drm_plane_damage_worker.c b/drivers/gpu/drm/=
-drm_plane_damage_worker.c
-> new file mode 100644
-> index 0000000000000..3079c64695fb6
-> --- /dev/null
-> +++ b/drivers/gpu/drm/drm_plane_damage_worker.c
-> @@ -0,0 +1,267 @@
+The SEV guest buffers could potentially switch to alloc_cc_shared() in a
+separate change. The SME host memory-encryption only users serve a
+different purpose and should retain control over allocation and
+initialization.
 
-[ ... ]
+For allocation paths that already explicitly clear the memory, such as
+the dynamic KVM clock buffers, I am switching to alloc_cc_shared() and
+removing the separate clear.
 
-> +#include <linux/container_of.h>
-> +#include <linux/dma-direction.h>
-> +#include <linux/iosys-map.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/math64.h>
-> +#include <linux/minmax.h>
-> +#include <linux/spinlock.h>
-> +#include <linux/workqueue.h>
+Are you OK if we do something like the below?
 
-[Severity: Low]
-This file uses EXPORT_SYMBOL() but omits #include <linux/export.h>, which
-triggers a W=3D2 warning from scripts/misc-check.
 
-[ ... ]
+diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
+index eb2e853e950a..30f86eb3c44d 100644
+--- a/arch/x86/coco/sev/core.c
++++ b/arch/x86/coco/sev/core.c
+@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
+ 	if (!page)
+ 		return NULL;
+ 
+-	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
++	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
++					  npages);
+ 	if (ret) {
+ 		pr_err("failed to mark page shared, ret=%d\n", ret);
+ 		__free_pages(page, get_order(sz));
+diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
+index b90e6f487533..d8ec65f76b92 100644
+--- a/arch/x86/hyperv/hv_init.c
++++ b/arch/x86/hyperv/hv_init.c
+@@ -156,8 +156,7 @@ static int hv_cpu_init(unsigned int cpu)
+ 			 * page in non-root partition here.
+ 			 */
+ 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
+-				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
+-				memset(*hvp, 0, PAGE_SIZE);
++				WARN_ON_ONCE(set_memory_decrypted_nozero((unsigned long)(*hvp), 1));
+ 			}
+ 		}
+ 
+diff --git a/arch/x86/include/asm/set_memory.h b/arch/x86/include/asm/set_memory.h
+index 39271a5ea925..dfac1dde3714 100644
+--- a/arch/x86/include/asm/set_memory.h
++++ b/arch/x86/include/asm/set_memory.h
+@@ -52,6 +52,7 @@ int set_memory_4k(unsigned long addr, int numpages);
+ bool set_memory_enc_stop_conversion(void);
+ int set_memory_encrypted(unsigned long addr, int numpages);
+ int set_memory_decrypted(unsigned long addr, int numpages);
++int set_memory_decrypted_nozero(unsigned long addr, int numpages);
+ 
+ int set_memory_np_noalias(unsigned long addr, int numpages);
+ int set_memory_nonglobal(unsigned long addr, int numpages);
+diff --git a/arch/x86/include/asm/vga.h b/arch/x86/include/asm/vga.h
+index 46f9b2deab4d..e1e91dfa399d 100644
+--- a/arch/x86/include/asm/vga.h
++++ b/arch/x86/include/asm/vga.h
+@@ -14,7 +14,7 @@
+  *	On the PC, we can just recalculate addresses and then
+  *	access the videoram directly without any black magic.
+  *	To support memory encryption however, we need to access
+- *	the videoram as decrypted memory.
++ *	the videoram as decrypted memory without clearing its contents.
+  */
+ 
+ #define VGA_MAP_MEM(x, s)					\
+@@ -22,7 +22,7 @@
+ 	unsigned long start = (unsigned long)phys_to_virt(x);	\
+ 								\
+ 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
+-		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
++		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
+ 								\
+ 	start;							\
+ })
+diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
+index cb3d0ca1fa22..bb429a7141f3 100644
+--- a/arch/x86/kernel/kvmclock.c
++++ b/arch/x86/kernel/kvmclock.c
+@@ -3,6 +3,7 @@
+     Copyright (C) 2008 Glauber de Oliveira Costa, Red Hat Inc.
+ */
+ 
++#include <linux/cc_shared.h>
+ #include <linux/clocksource.h>
+ #include <linux/kvm_para.h>
+ #include <asm/pvclock.h>
+@@ -15,8 +16,6 @@
+ #include <linux/sched/clock.h>
+ #include <linux/mm.h>
+ #include <linux/slab.h>
+-#include <linux/set_memory.h>
+-#include <linux/cc_platform.h>
+ 
+ #include <asm/hypervisor.h>
+ #include <asm/timer.h>
+@@ -225,40 +224,21 @@ void kvmclock_disable(void)
+ static void __init kvmclock_init_mem(void)
+ {
+ 	unsigned long ncpus;
+-	unsigned int order;
+-	struct page *p;
+-	int r;
++	size_t size;
+ 
+ 	if (HVC_BOOT_ARRAY_SIZE >= num_possible_cpus())
+ 		return;
+ 
+ 	ncpus = num_possible_cpus() - HVC_BOOT_ARRAY_SIZE;
+-	order = get_order(ncpus * sizeof(*hvclock_mem));
+-
+-	p = alloc_pages(GFP_KERNEL, order);
+-	if (!p) {
+-		pr_warn("%s: failed to alloc %d pages", __func__, (1U << order));
+-		return;
+-	}
+-
+-	hvclock_mem = page_address(p);
++	size = ncpus * sizeof(*hvclock_mem);
+ 
+ 	/*
+ 	 * hvclock is shared between the guest and the hypervisor, must
+ 	 * be mapped decrypted.
+ 	 */
+-	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		r = set_memory_decrypted((unsigned long) hvclock_mem,
+-					 1UL << order);
+-		if (r) {
+-			__free_pages(p, order);
+-			hvclock_mem = NULL;
+-			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
+-			return;
+-		}
+-	}
+-
+-	memset(hvclock_mem, 0, PAGE_SIZE << order);
++	hvclock_mem = alloc_cc_shared(GFP_KERNEL, size);
++	if (!hvclock_mem)
++		pr_warn("%s: failed to allocate %zu bytes\n", __func__, size);
+ }
+ 
+ static int __init kvm_setup_vsyscall_timeinfo(void)
+diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
+index c3f4a389992d..6516bb4684fd 100644
+--- a/arch/x86/kernel/machine_kexec_64.c
++++ b/arch/x86/kernel/machine_kexec_64.c
+@@ -693,7 +693,7 @@ int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, gfp_t gfp)
+ 	 * pages are not encrypted because when we boot to the new kernel the
+ 	 * pages won't be accessed encrypted (initially).
+ 	 */
+-	return set_memory_decrypted((unsigned long)vaddr, pages);
++	return set_memory_decrypted_nozero((unsigned long)vaddr, pages);
+ }
+ 
+ void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..4498645224b6 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -6952,7 +6952,7 @@ static int __kvm_mmu_create(struct kvm_vcpu *vcpu, struct kvm_mmu *mmu, struct k
+ 	 * by 32-bit kernels (when KVM itself uses 32-bit NPT).
+ 	 */
+ 	if (!tdp_enabled)
+-		set_memory_decrypted((unsigned long)mmu->pae_root, 1);
++		set_memory_decrypted_nozero((unsigned long)mmu->pae_root, 1);
+ 	else
+ 		WARN_ON_ONCE(shadow_me_value);
+ 
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index b1d5c5a0ffb4..bf4466ef1220 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2545,10 +2545,27 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+ 
+ int set_memory_decrypted(unsigned long addr, int numpages)
+ {
+-	return __set_memory_enc_dec(addr, numpages, false);
++	int ret = __set_memory_enc_dec(addr, numpages, false);
++
++	/*
++	 * Firmware may scrub pages with nonzero values during private-to-shared
++	 * conversion. Clear the final shared mapping after the transition so
++	 * that callers receive zeroed memory.
++	 */
++	if (!ret)
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
++/* Device memory needs a decrypted mapping without writes to its contents. */
++int set_memory_decrypted_nozero(unsigned long addr, int numpages)
++{
++	return __set_memory_enc_dec(addr, numpages, false);
++}
++EXPORT_SYMBOL_GPL(set_memory_decrypted_nozero);
++
+ int set_pages_uc(struct page *page, int numpages)
+ {
+ 	unsigned long addr = (unsigned long)page_address(page);
+diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
+index 65110b2ee1a1..51086186ba56 100644
+--- a/arch/x86/realmode/init.c
++++ b/arch/x86/realmode/init.c
+@@ -111,7 +111,8 @@ static void __init setup_real_mode(void)
+ 	 * successfully. This is not needed for SEV.
+ 	 */
+ 	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
+-		set_memory_decrypted((unsigned long)base, size >> PAGE_SHIFT);
++		set_memory_decrypted_nozero((unsigned long)base,
++					    size >> PAGE_SHIFT);
+ 
+ 	memcpy(base, real_mode_blob, size);
+ 
 
-> +static void drm_plane_damage_worker_update_period(struct drm_plane_damag=
-e_worker *worker,
-> +						  const struct drm_plane_state *plane_state)
-> +{
-> +	const struct drm_display_mode *mode;
-> +	u64 period_us;
-> +
-> +	if (!plane_state->crtc || !plane_state->crtc->state)
-> +		return;
-> +
-> +	mode =3D &plane_state->crtc->state->adjusted_mode;
-> +	if (!mode->clock || !mode->htotal || !mode->vtotal)
-> +		return;
-> +
-> +	/* period =3D htotal * vtotal / pixel-clock, in microseconds */
-> +	period_us =3D (u64)mode->htotal * mode->vtotal * 1000;
-> +	do_div(period_us, mode->clock);
-> +
-> +	WRITE_ONCE(worker->period,
-> +		   max_t(unsigned long, usecs_to_jiffies(period_us), 1));
-> +}
 
-[Severity: Medium]
-Can passing an unclamped u64 period_us to usecs_to_jiffies() silently
-truncate or stall flushes for over an hour?
-
-usecs_to_jiffies() takes an unsigned int, and drivers using
-drm_crtc_helper_mode_valid_fixed() or a pixel-limit check do not constrain
-mode->clock, htotal, or vtotal.  A userspace mode with a very low clock
-and large totals can exceed UINT_MAX microseconds (wrapping modulo 2^32)
-or arm the delayed work for up to ~71 minutes, freezing subsequent flushes
-and pinning a framebuffer reference for that duration.
-
-A few smaller issues in this calculation:
-- The open-coded formula omits DRM_MODE_FLAG_INTERLACE,
-  DRM_MODE_FLAG_DBLSCAN, and mode->vscan > 1, which drm_mode_vrefresh()
-  accounts for.
-- mode->clock is a signed int passed as a u32 divisor to do_div(), so the
-  guard should check mode->clock <=3D 0.
-- Returning early on a clockless mode leaves worker->period set to the
-  previous mode's value instead of resetting it to
-  DRM_PLANE_DAMAGE_WORKER_DEFAULT_PERIOD.
-
-[ ... ]
-
-> +	fb =3D worker->fb;
-> +	clip =3D worker->clip;
-> +	worker->pending =3D false;
-> +	worker->fb =3D NULL;
-> +	spin_unlock_irqrestore(&worker->lock, flags);
-> +
-> +	if (!drm_dev_enter(worker->dev, &idx))
-> +		goto out_put_fb;
-> +
-> +	ret =3D drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
-> +	if (ret)
-> +		goto out_dev_exit;
-> +
-> +	ret =3D drm_gem_fb_vmap(fb, map, data);
-> +	if (ret)
-> +		goto out_end_cpu_access;
-
-[Severity: Low]
-Will a transient error from drm_gem_fb_begin_cpu_access() or
-drm_gem_fb_vmap() silently drop the damage update?
-
-Because worker->pending and worker->fb are cleared before mapping, and the
-atomic commit has already returned 0 to userspace, an error here leaves
-stale pixels on screen with no log message or retry.
-
-Separately, the doc comment in include/drm/drm_plane_damage_worker.h says
-the worker operates on GEM framebuffers via drm_gem_fb_vmap(), without
-noting that the backend's vmap must pin the backing object (unlike
-drm_gem_ttm_vmap(), which expects pinning to happen in prepare_fb).
-
-> +	worker->flush(worker, fb, data, &clip);
-> +
-> +	drm_gem_fb_vunmap(fb, map);
-> +out_end_cpu_access:
-> +	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-> +out_dev_exit:
-> +	drm_dev_exit(idx);
-> +out_put_fb:
-> +	drm_framebuffer_put(fb);
-> +}
-
-[Severity: Medium]
-Can userspace recycle a replaced framebuffer for GPU DMA writes while
-worker->flush() is still reading it?
-
-When a second atomic commit flips the plane from fb1 to fb2,
-drm_plane_damage_worker_update() switches worker->fb to fb2 without
-waiting for an in-flight flush of fb1, and commit 2 immediately signals
-flip_done.  Under the KMS page-flip ABI, userspace may then submit GPU
-DMA writes to fb1, overlapping the worker's CPU reads inside
-drm_gem_fb_begin_cpu_access(DMA_FROM_DEVICE) ..
-drm_gem_fb_end_cpu_access().  Because no read dma_fence is attached to
-fb1's dma_resv and the switch does not wait on the running flush, this
-violates dma-buf coherency rules and can tear or corrupt the upload.
-
-[ ... ]
-
-> +void drm_plane_damage_worker_cleanup(struct drm_plane_damage_worker *wor=
-ker)
-> +{
-> +	struct drm_framebuffer *fb =3D NULL;
-> +	unsigned long flags;
-> +
-> +	cancel_delayed_work_sync(&worker->work);
-> +
-> +	spin_lock_irqsave(&worker->lock, flags);
-> +	if (worker->pending) {
-> +		fb =3D worker->fb;
-> +		worker->pending =3D false;
-> +		worker->fb =3D NULL;
-> +	}
-> +	worker->scheduled =3D false;
-> +	spin_unlock_irqrestore(&worker->lock, flags);
-> +
-> +	if (fb)
-> +		drm_framebuffer_put(fb);
-> +}
-
-[Severity: High]
-Can a race between drm_plane_damage_worker_update() and
-drm_plane_damage_worker_cleanup() cause a use-after-free on device unplug
-and leak a framebuffer reference?
-
-drm_plane_damage_worker_update() has no drm_dev_enter() or stopped-state
-guard, and calls queue_delayed_work() after dropping worker->lock.
-drm_plane_damage_worker_init() also registers no drmm cleanup action.  On
-hot-unplug, drm_ioctl() checks drm_dev_is_unplugged() without holding SRCU
-across the commit, so an in-flight atomic commit can still call
-drm_plane_damage_worker_update() concurrently with or after cleanup():
-
-CPU0                                    CPU1
-drm_dev_unplug()
-drm_plane_damage_worker_cleanup()
-  cancel_delayed_work_sync(&work)
-  lock(&worker->lock)
-  pending =3D false; fb =3D NULL
-  scheduled =3D false
-  unlock(&worker->lock)
-                                        drm_plane_damage_worker_update()
-                                          lock(&worker->lock)
-                                          drm_framebuffer_get(fb)
-                                          pending =3D true; scheduled =3D t=
-rue
-                                          unlock(&worker->lock)
-                                          queue_delayed_work(...)
-drm_dev_release()
-  drm_mode_config_cleanup()             <-- WARN_ON(!list_empty(fb_list))
-  kfree(dev->managed.final_kfree)
-                                        delayed_work_timer_fn()
-                                          ...  <-- use-after-free
-
-The same race can also re-arm worker->work after cleanup() during suspend
-if update() drops worker->lock just before cleanup() runs and calls
-queue_delayed_work() after cleanup() returns.  Guarding update() with a
-stopped flag under worker->lock (or drm_dev_enter() plus a drmm cleanup
-action) and queuing work while holding worker->lock would close both
-windows.
-
-[ ... ]
-
-> +	if (!fb || !plane_state->visible) {
-> +		spin_lock_irqsave(&worker->lock, flags);
-> +		if (worker->pending) {
-> +			old_fb =3D worker->fb;
-> +			worker->pending =3D false;
-> +			worker->fb =3D NULL;
-> +		}
-> +		worker->scheduled =3D false;
-> +		spin_unlock_irqrestore(&worker->lock, flags);
-> +		cancel_delayed_work(&worker->work);
-> +		if (old_fb)
-> +			drm_framebuffer_put(old_fb);
-> +		return;
-> +	}
-
-[Severity: High]
-Should this use cancel_delayed_work_sync() instead of
-cancel_delayed_work()?
-
-If drm_plane_damage_worker_flush_work() is already running when the plane
-is disabled, cancel_delayed_work() returns immediately while
-worker->flush() is still performing bus I/O, allowing CRTC disable or
-mode-buffer teardown to run concurrently with active transfers.  It also
-lets a stale worker desynchronize worker->scheduled across a disable and
-re-enable:
-
-CPU0                                    CPU1 (system_long_wq)
-                                        drm_plane_damage_worker_flush_work()
-                                          (paused before worker->lock)
-drm_plane_damage_worker_update(disable)
-  lock(&worker->lock)
-  pending =3D false; scheduled =3D false
-  unlock(&worker->lock)
-  cancel_delayed_work(&worker->work)
-drm_plane_damage_worker_update(fb2)
-  lock(&worker->lock)
-  fb =3D fb2; pending =3D true
-  scheduled =3D true
-  unlock(&worker->lock)
-  queue_delayed_work(..., period)
-                                          lock(&worker->lock)
-                                          scheduled =3D false  <-- desynced
-                                          steals and flushes fb2 early
-
-In addition, the header documentation only tells drivers to call
-drm_plane_damage_worker_cleanup() on suspend and teardown, but drivers
-that define .atomic_disable or use DRM_PLANE_COMMIT_ACTIVE_ONLY skip
-atomic_update() on plane or CRTC disable, leaving worker->work armed and
-worker->fb referenced on a disabled pipeline.
-
-[Severity: Medium]
-Does this path miss DPMS off and modeset enable ordering under default
-drm_atomic_helper_commit_tail()?
-
-drm_atomic_helper_check_plane_state() sets plane_state->visible from
-crtc_state->enable rather than crtc_state->active, so during DPMS off
-(enable=3Dtrue, active=3Dfalse) plane_state->visible remains true and
-plane_state->fb stays non-NULL.  Because this check ignores
-plane_state->crtc->state->active, commits while DPMS is off continue
-scheduling flushes to powered-off hardware.
-
-Also, default drm_atomic_helper_commit_tail() runs
-drm_atomic_helper_commit_planes() before
-drm_atomic_helper_commit_modeset_enables(), so arming worker->work from
-atomic_update() can let worker->flush() fire before crtc->atomic_enable()
-finishes powering on and configuring the display.
-
-[ ... ]
-
-> +	if (!old_plane_state || old_plane_state->fb !=3D fb) {
-> +		full_update =3D true;
-> +		drm_plane_damage_worker_full_clip(plane_state, &clip);
-> +	} else if (!drm_atomic_helper_damage_merged(old_plane_state,
-> +						    plane_state, &clip)) {
-> +		return;
-> +	}
-
-[Severity: High]
-Does forcing full_update whenever old_plane_state->fb !=3D fb discard
-FB_DAMAGE_CLIPS on every double- or triple-buffered page flip?
-
-Standard Wayland and X11 compositors alternate framebuffers on every
-commit.  As documented in drm_plane_enable_fb_damage_clips(),
-FB_DAMAGE_CLIPS carries frame damage for per-plane upload targets like
-USB/SPI displays, so swapping worker->fb while accumulating the reported
-damage clips (as gud_fb_queue_damage() does) preserves partial updates.
-Short-circuiting to a full-screen upload on every fb change saturates the
-slow serial bus on small UI updates.
-
-> +	spin_lock_irqsave(&worker->lock, flags);
-> +	if (worker->pending && worker->fb =3D=3D fb && !full_update) {
-> +		drm_plane_damage_worker_accumulate(worker, &clip);
-> +	} else {
-> +		if (worker->pending) {
-> +			old_fb =3D worker->fb;
-> +			worker->pending =3D false;
-> +			worker->fb =3D NULL;
-> +		}
-> +		drm_framebuffer_get(fb);
-> +		worker->fb =3D fb;
-> +		worker->clip =3D clip;
-> +		worker->pending =3D true;
-> +	}
-
-[Severity: High]
-Can drm_plane_damage_worker_accumulate() produce a clip outside the active
-plane_state->src viewport when panning or shrinking the mode on the same
-framebuffer?
-
-When old_plane_state->fb =3D=3D fb and plane_state->src changes,
-drm_atomic_helper_damage_merged() treats the change as a full update
-bounded to the new plane_src, but full_update here remains false.  If a
-previous flush for fb is still pending, accumulating the stale
-worker->clip with the new clip yields coordinates outside the current
-viewport and potentially larger than the active display mode, which can
-overflow mode-sized staging buffers in serial display drivers (such as
-MIPI DBI).  Setting full_update when !drm_rect_equals(&plane_state->src,
-&old_plane_state->src) avoids merging stale coordinates.
-
-> +	if (!worker->scheduled) {
-> +		worker->scheduled =3D true;
-> +		schedule =3D true;
-> +		period =3D READ_ONCE(worker->period);
-> +	}
-> +	spin_unlock_irqrestore(&worker->lock, flags);
-> +
-> +	if (schedule)
-> +		queue_delayed_work(system_long_wq, &worker->work, period);
-
-[Severity: Medium]
-Does delaying every newly scheduled flush by a full worker->period halve
-the sustained frame rate for refresh-paced compositors?
-
-usecs_to_jiffies() rounds up, so a 60 Hz mode (16666 us) produces a 17 ms
-(HZ=3D1000) or 20 ms (HZ=3D250/100) period, strictly longer than the 16.67 =
-ms
-refresh interval.  Frame 1 then arrives before Frame 0's timer expires
-and overwrites it; after the flush runs, Frame 2 arms another full period
-delay and gets overwritten by Frame 3, dropping every other frame (30 fps
-instead of 60 fps) and adding a full-period stall to idle-to-active
-updates.  Tracking a next-flush jiffies deadline and scheduling with only
-the remaining delay keeps the same once-per-refresh cap without dropping
-alternate frames or stalling idle updates.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214032712.2705=
-40-1-oushixiong1025@163.com?part=3D1
