@@ -2,60 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17F4606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E450E606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UKQ2WSmf
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YjXEB+KR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3E3C510E6A6;
-	Mon, 14 Dec 2026 12:01:34 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D733D10E6A6
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:01:27 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 9081DC0A2B4;
- Mon, 14 Dec 2026 12:01:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 1B37560223;
- Mon, 14 Dec 2026 12:01:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 8FB3311ED037D; Mon, 14 Dec 2026 13:01:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797249679; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=mVFxd1AuthozrXj0PrhP65Sx6UUVAHbTfBS96yOBtm0=;
- b=UKQ2WSmfjy8B4DjbbbNESolfqVBOcQTfJz1Vp6WTEkyhNizAKwUVWWwXIZhwmh4P31pNsy
- nATzOh1dKzu2eN7wl8+eMqI1VBMT+NH2cusZyfGMNnBdnL5TyR1TCpeC/bBdO/CmkeGG5t
- csL9XDYkOkmvi+sEMuw9G+NGEEw4xkebwT3b/ICgO1+BtWIiyfj3YhK5Zuu7vBY1AnVWhk
- L9lg9XPmiZCsarOJALNAZwbpNhsCZb5ohVyfM5Wp+Olsm27rmQt0GZnYywt2VWmrH6E4cO
- 5+qXUEv8hKpANbjwQsWXNVUop2O9M+WEc7mA0Or2UALxa47wHFFxMIRifYJCBA==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Phong LE <ple@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Julien Chauveau <chauveau.julien@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com>
-References: <20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com>
-Subject: Re: [PATCH v2] drm/bridge: ite-it66121: fix silent probe
- regression due to reset timing
-Message-Id: <179724967233.103646.17187286516430141972.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:01:12 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4CD2E10E3C2;
+	Mon, 14 Dec 2026 12:03:20 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 35D2C10E3C2
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:03:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797249793;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=hNRlCMIWJl1Ttx99TySQvD5sLDFwLYnjGfT1PuQ59hA=;
+ b=YjXEB+KRLBcSmUik4EwTDfjF3ZWYLMga6xedNCFLPV1gaBSh37ttONNu1G2buzajGG/rCD
+ vS5C9pKmnajwyWqNiYOX/HWymYy+gkX4Ul54Uy1rN5aq24QHJp/jjTXOhKEM30dukReRGh
+ KyfZI9NtWcjCrjKZ40Z+RZ1+k8TRy94=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-635-VdzReg3XNQy9a8i2rtVnxA-1; Mon, 14 Dec 2026 12:03:11 +0000
+X-MC-Unique: VdzReg3XNQy9a8i2rtVnxA-1
+X-Mimecast-MFC-AGG-ID: VdzReg3XNQy9a8i2rtVnxA_1797249790
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-4a68703d177so1898604f8f.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:03:11 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797249790; x=1797854590;
+ h=content-type:mime-version:message-id:date:references:in-reply-to
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=hNRlCMIWJl1Ttx99TySQvD5sLDFwLYnjGfT1PuQ59hA=;
+ b=ol0LmQ9Yv3TNCnkAOENfyzN/0zmd+fFldWGGEkrFaFOoKqVaJ1QPcZd86rM4/nLKih
+ LbqKpCGzKfMiL5TZHCPWsHVzq4I+DkF4IgLB4Lxpznq22r65gumfY1vbnIW4J6VC+Fve
+ 5ShPVMyomMA0z3WbHixUQ5jrtg2MvU8Iad49p0f11qk6QZTi8ithA8AI1Zsb70xsQm20
+ lAtFDBQ78SHEUxZviCd/hKiNkCkMXrC45XklVdus51sZ3FfcHlL6Ct5xgUwRK5MBjPK1
+ jrv0xsYjUboWHpT194YFiEM2gmmAL4fWamOcxhiNWLsr8gm4S6NSX2IKn21yYt1g6+s4
+ XMdg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHDpvYJG4iZJ9GiYwVbYw4ynMVWiUsT60C3zmp7IDP/jlrZFPK3JFBvQ0JreE5mB7lDYPALlelKZFc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGHvD04DtnIr03pX5u2Wnx1HFX6VBsyEwxCOdoVSQUIsYp54r0C
+ 0sk1ZdNU7PYjqobA/oAFSJdZX68ISC+6TNszKoAn8OjmFb4mxFTXFzb/6MJbZ6/REcFCT6y6PTC
+ PAcq6F4Isn9pAtCloJkhWWWppKn2IoDVmjdUq5g2VbYILJle8wRqzPfH1qo+sLr/v7sHRKw==
+X-Gm-Gg: AZFdTZdptqNpiaAP1hsRRsp9E9ecV1visLRuSem90n+CRRi85rh4Clqpph5IjNC1vHC
+ J9aNrBiJaat9R4dna6+KWHxjYpjrT4zOo32nJkrdcmidfpLVyDjcQS5dvFsM/i8hXBsfmBAflio
+ 4uo7pmZ80E3ioRTNVJiFdtSFH+mehmilUB8kVEeHnaTAeEsV4ylkaAdH9fU6DF0JiEQkWZ/Cx5c
+ JshuS0bE12W9Njn59ObjtweS2jbj4l4+V1fAv4CfMVyxML92SRpm6W/TDpnEyHmyQoy+n4XbVcM
+ 6rcnyEBy/dxkLLPSGHbrSjT153iNE2QUCk/Zb3cyZgfuqLAGg2H/jH0MOLNYsCTbsinzSU0hWSG
+ 7kL16GL0lofKUz2T8U4q4jPYsi5DkwF8hnI3AsyIolqxZbfjIc+QyfAnXxoTDoK7LLAmRfo6vGi
+ ikaSQK8sHzet5iL24SUBxfbdmhBVCLPWB+O2zy3Mo=
+X-Received: by 2002:a5d:5c8a:0:b0:4b7:80c1:11bd with SMTP id
+ ffacd0b85a97d-4e4e78f338dmr10486358f8f.35.1797249789852; 
+ Mon, 14 Dec 2026 04:03:09 -0800 (PST)
+X-Received: by 2002:a5d:5c8a:0:b0:4b7:80c1:11bd with SMTP id
+ ffacd0b85a97d-4e4e78f338dmr10486304f8f.35.1797249789218; 
+ Mon, 14 Dec 2026 04:03:09 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e64c2091ecsm10020035f8f.9.2026.12.14.04.03.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 04:03:08 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Maxime Ripard <mripard@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
+ <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, Haneen
+ Mohammed <hamohammed.sa@gmail.com>, Melissa Wen <melissa.srw@gmail.com>
+Cc: Daniel Stone <daniels@collabora.com>, Harry Wentland
+ <harry.wentland@amd.com>, Jocelyn Falempe <jfalempe@redhat.com>, Jonas
+ =?utf-8?Q?=C3=85dahl?= <jadahl@redhat.com>, Michel =?utf-8?Q?D=C3=A4nzer?=
+ <mdaenzer@redhat.com>, Pekka
+ Paalanen <pekka.paalanen@collabora.com>, Sebastian Wick
+ <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, Victoria
+ Brekenfeld <victoria@system76.com>, Xaver Hugl <xaver.hugl@kde.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Maxime
+ Ripard <mripard@kernel.org>, Daniel Stone <daniel@fooishbar.org>
+Subject: Re: [PATCH v13 4/9] drm/tests: atomic: Add tests for
+ drm_atomic_commit_fill_with_defaults()
+In-Reply-To: <20261203-drm-reset-state-flag-v13-4-b09f19f64e64@kernel.org>
+References: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
+ <20261203-drm-reset-state-flag-v13-4-b09f19f64e64@kernel.org>
+Date: Mon, 14 Dec 2026 13:03:07 +0100
+Message-ID: <xlv1o6aonk78.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: bKw2zNQ0qz5eSRK8iN3nz57MqaNmVHGz-f5Lq8hCD3g_1797249790
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,34 +106,39 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Maxime Ripard <mripard@kernel.org> writes:
 
-On Thu, 05 Nov 2026 09:52:46 +0100, Luca Ceresoli wrote:
-> Commit e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
-> rightfully added code to make the reset pin really work instead of being a
-> no-op, but that change introduced a regression making probe fail most of
-> the times, at least on some hardware.
-> 
-> On a BeagleBone Black rev.D the IT66122 silently fails probing >90% of the
-> times. This is because:
-> 
-> [...]
+> drm_atomic_commit_fill_with_defaults() is used by the
+> DRM_MODE_ATOMIC_RESET flag to bring all objects back to their
+> pristine state. However, it has no dedicated test coverage.
+>
+> The first two tests check the reset cycle: that a reset returns an
+> enabled output to a fully disabled state, and that committing the
+> default-filled state succeeds.
+>
+> The four others check the derived state the reset has to take care
+> of, since the atomic helpers only recompute it when something
+> changed: the color management changes reported through
+> color_mgmt_changed on the CRTC and on the plane, the zpos
+> normalization being asked for, and re-applying the same
+> configuration on top of the reset not requiring a modeset.
+>
+> Suggested-by: Daniel Stone <daniel@fooishbar.org>
+> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+> ---
 
-Applied, thanks!
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
-[1/1] drm/bridge: ite-it66121: fix silent probe regression due to reset timing
-      commit: 91c6675cf1b62b61fcdf3f9c245857e1dbb7a135
-
-Best regards,
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Best regards,
 
-
+Javier Martinez Canillas
+Core Platforms
+Red Hat
