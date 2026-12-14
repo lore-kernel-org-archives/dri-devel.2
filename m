@@ -2,63 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6BB606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14C8606A321
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=URTbSu8v
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=QveLEn4B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0FA4310ECED;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1842810ECF4;
 	Tue, 15 Dec 2026 00:00:13 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2227910ECED
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5245E10ECF4
  for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E00E84477C;
- Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 137BF4518F;
+ Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1797292806;
- b=WcxtzpBj1NkzX1eXc31FkVJgRlo25QuZjjw1ZU+ba6b2m6VP69/vTFAcvCyMsLMspy8M
- Wr3JSDAi+YjxqtJLE3ygb9CFz4CxdgwQMtKWed5ozK5dzDjlOUi7GgikKlSMbMX31NuIu
- BMDcSrrNQf7+c+N0KjN2kW6RssDLxr/UqfzcJZzTQy9lzyE+E2SXmCFhi0sw6Mv2KSZ5N
- CGyn7He2DqTpdW281BwfyGLsT1jLsGXsP9cOllHowX/pSnwrEvD3Yi1ejXKARFKECjeih
- PjpSghs7NRPzKf27Lj0RJE9ggZnWR220/x+p7IozWY0+Izt1jBFf9YqJrh9XR9xIOeg==
+ b=AEVv8B+fkDlut5fyjB6CHpMrAkloaV5CkBBnp7CVPVi+Ff90EC2Lb0W/roJUkc553v7a
+ AUqznHJD+PXUelkawDz1KmPtZPbp2nm7kR2xaB9dx1ZFnCUXdyr/KLjj6A0GwQySNZ8fm
+ iFt/mr/H1cUaxZhco3Ya8UkRsSM76PysxIOmInnYHTb63X3oo6Dy+jFtUV7fLqw4S0KJT
+ iqayytLdgV2VdclZc4WJadJtoI1FJufLcUSjHyXAhbwQ6scnoy/KfRMeNGVIElS1ZgdDs
+ hGICEFtySSVhOtFegiN5xmqYSPvi1kF5bYvhYI7vypXEmrt2731N9jOFrY9otaIw24g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1797292806;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
  X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
- bh=AYxbtSVdmYmKH/bsioc34HBBGjL6gMpyDer9nlWrb1s=;
- b=ztLRwc6DuafsTrf3T94CL99EvZC2QLo9LFbo4i577FJGUClYRrfXcS2+u+cmbDIAwc+4
- VR1qDiXOWvZfTFfnR1B+0YE7T5fdrXjuHbrQi73uc5yxaC9E4XuT2upMafe70s6kyU8jz
- erUt3XIGa1xWIN3xEQMvykLS0HBABGDCk44a057ToB/PnhpKjeSWBkGIJPsKfIaa6jlzx
- btRYjh0occVRrNpuR+FEffgEGgiiZCK23PKGWZsWUS0W9N+8NU9JnF+SotoMxHhnwVWMq
- ejNSEN8onmGee7UFOdglhOrUaZH1UqpvtauQb41K91Dxqyhzozf16aLLcI9WuCK1EJA==
+ bh=A0G4nQxOtEkJJTatEFR/Y62zYOWi++yfTh/emLcUVrU=;
+ b=u2Ki7EIRJXIY6ePS/OqnzLyc04EhuqNEps/WQw5uyU/LlBfXZoiEH71n5jCoFCSqzFFo
+ +P7lxMhvWcaTtaNDDMmKl++7qgDf8WW13AsN0nflq13jaVHQoEbY/zRu+C5GBzgxjuozo
+ DiBsy1fOJ1TWVSG417QkzgtK9GTCIwvNPH33kffbo2/sbQPMgmV1sdV/Z7FMcXyXErY5P
+ Rz9cW5gZQ98s2iuQIbMHzFE/fDgwP7BMWYkbCntO/TJn1riLA0VrS8xOMiAyIITEb9wy6
+ AKBlVzPDn4NBRGSWWlCLrjIhjAhOGJJHQvjq9RXMl/l1Y+dg0m4ohKhH4nITjwumoNg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 8E1711F01566;
+ by smtp.kernel.org (Postfix) with ESMTPS id BD7581F01567;
  Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
- t=1797292806; bh=AYxbtSVdmYmKH/bsioc34HBBGjL6gMpyDer9nlWrb1s=;
+ t=1797292806; bh=A0G4nQxOtEkJJTatEFR/Y62zYOWi++yfTh/emLcUVrU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=URTbSu8vPk1JDifx4yoMzlR8O9b+b7x6+NTAhao3NLYiipBGCDgwjbycgxMDOG8A/
- SgYMd89hyHOliqehExoLYw2Ov6w8+1tA/NxEbwZ2R/9DmaL3eitorO/S3WIWeOwVX1
- 2z9uiJGvBORS2WcYTuLZ6OLUOwg8ce0xuj4FjoR0=
+ b=QveLEn4BER0bcMLtE1RS5HIC+t1ykZyMZe/SX3nbJDN89937il6yTnnbGweHXBQKW
+ RComfbSy8ChNK4QXrUD2C7c3PRq9PJVR7zpwGTyEMpptsbwiBRnrvGtrW8JtjdTrHs
+ 8yEgazOoZnRWX8pOiymC642KjgQFd8O2r4gQdVQ0=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 1607053E0C;
+ by lkml.kernel.org (Postfix) with ESMTP id 4536853E12;
  Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
 From: Alvin Sun <alvin.sun@linux.dev>
-Date: Tue, 15 Dec 2026 07:47:45 +0800
-Subject: [PATCH v8 2/9] rust: task: add task_size()
+Date: Tue, 15 Dec 2026 07:47:46 +0800
+Subject: [PATCH v8 3/9] rust: sync: arc: relax `ForeignOwnable` for
+ `Arc<T>`
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-tyr-ioctls-v8-2-d37cfdea70e6@linux.dev>
+Message-Id: <20261215-tyr-ioctls-v8-3-d37cfdea70e6@linux.dev>
 References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -77,11 +78,11 @@ Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=2487;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=1389;
  i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=b+Ftpp8QkMvEVBKgBbKurPld99+c1OicbdsEllmLNJU=;
- b=j2eNUDW5O2Ar/8pNN7zD9GDeFB7if1k6usPEH2FFsec1onEnseenHLW8Q44i2fdGsoIHt0aub
- JcaHKKbcLTqD59iGvoLR2OOw5QWYKODUy2wMn4pSu9W9R6EWkwQtBA6
+ bh=E65clxOu/qjNbqNDrRBBfaWHB/W/gvw7JStoVkgnAT4=;
+ b=w2DKhRsja63IjAifuSACh6XDDd37c1jaaudC8ifsFT1fe1ZTohYuwIvspdgy8rs5YwAvAySPa
+ Yb0ulueu5S3AUl2o6go22Bu2vF9IjO26K+sDnNYVzVwN92FN1kXLhCR
 X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
  pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
 X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
@@ -104,75 +105,42 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sami Tolvanen <samitolvanen@google.com>
+Drop the `'static` bound so that refcounted values borrowing from a
+driver registration scope can be foreign-owned by the XArray
+abstraction.
 
-Tyr lets userspace pick GPU virtual addresses, so it needs the address
-space size of the calling task to offer a GPU range that the CPU can
-map at the same addresses. TASK_SIZE_OF() is a macro, so reading it
-from Rust needs a helper.
-
-Add CurrentTask::task_size(). It is bound to the current task because
-TASK_SIZE_OF() falls back to TASK_SIZE on architectures that do not
-define it, and TASK_SIZE describes the current task.
-
-The C helper returns size_t so the value binds as usize, as
-rust_helper_dma_max_mapping_size() does.
-
-Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
-Co-developed-by: Alvin Sun <alvin.sun@linux.dev>
 Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
+Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
+Reviewed-by: Gary Guo <gary@garyguo.net>
 ---
- rust/helpers/task.c |  6 ++++++
- rust/kernel/task.rs | 12 ++++++++++++
- 2 files changed, 18 insertions(+)
+ rust/kernel/sync/arc.rs | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/rust/helpers/task.c b/rust/helpers/task.c
-index b46b1433a67e8..f4c2972cb1a9b 100644
---- a/rust/helpers/task.c
-+++ b/rust/helpers/task.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
+diff --git a/rust/kernel/sync/arc.rs b/rust/kernel/sync/arc.rs
+index 8ae0fe6f19ec0..9b582a815f888 100644
+--- a/rust/kernel/sync/arc.rs
++++ b/rust/kernel/sync/arc.rs
+@@ -363,11 +363,17 @@ pub fn into_unique_or_drop(this: Self) -> Option<Pin<UniqueArc<T>>> {
  
- #include <linux/kernel.h>
-+#include <linux/mm.h>
- #include <linux/sched/task.h>
+ // SAFETY: The pointer returned by `into_foreign` was originally allocated as an
+ // `KBox<ArcInner<T>>`, so that type is what determines the alignment.
+-unsafe impl<T: 'static> ForeignOwnable for Arc<T> {
++unsafe impl<T> ForeignOwnable for Arc<T> {
+     const FOREIGN_ALIGN: usize = <KBox<ArcInner<T>> as ForeignOwnable>::FOREIGN_ALIGN;
  
- __rust_helper void rust_helper_might_resched(void)
-@@ -13,6 +14,11 @@ __rust_helper struct task_struct *rust_helper_get_current(void)
- 	return current;
- }
+-    type Borrowed<'a> = ArcBorrow<'a, T>;
+-    type BorrowedMut<'a> = Self::Borrowed<'a>;
++    type Borrowed<'a>
++        = ArcBorrow<'a, T>
++    where
++        T: 'a;
++    type BorrowedMut<'a>
++        = Self::Borrowed<'a>
++    where
++        T: 'a;
  
-+__rust_helper size_t rust_helper_current_task_size(void)
-+{
-+	return TASK_SIZE_OF(current);
-+}
-+
- __rust_helper void rust_helper_get_task_struct(struct task_struct *t)
- {
- 	get_task_struct(t);
-diff --git a/rust/kernel/task.rs b/rust/kernel/task.rs
-index a989c3f67fda0..9cfc72892ca89 100644
---- a/rust/kernel/task.rs
-+++ b/rust/kernel/task.rs
-@@ -325,6 +325,18 @@ pub fn mm(&self) -> Option<&MmWithUser> {
-         Some(unsafe { MmWithUser::from_raw(mm) })
-     }
- 
-+    /// Returns the size of the userspace address space of the current task.
-+    ///
-+    /// This is the first address above the userspace range, so it is smaller
-+    /// for a task running in compat mode than for a native one. See
-+    /// `TASK_SIZE_OF()` in [`include/linux/sched.h`](srctree/include/linux/sched.h).
-+    #[doc(alias = "TASK_SIZE_OF")]
-+    #[inline]
-+    pub fn task_size(&self) -> usize {
-+        // SAFETY: FFI call without preconditions, valid in any context.
-+        unsafe { bindings::current_task_size() }
-+    }
-+
-     /// Access the pid namespace of the current task.
-     ///
-     /// This function does not touch the refcount of the namespace or use RCU protection.
+     fn into_foreign(self) -> *mut c_void {
+         ManuallyDrop::new(self).ptr.as_ptr().cast()
 
 -- 
 2.43.0
