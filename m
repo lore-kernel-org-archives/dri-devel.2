@@ -2,79 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD433606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F39606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS2Fl9Jy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBw4Qdwy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C5C6B10F89E;
-	Mon, 14 Dec 2026 17:24:08 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8478510E52B
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:19:24 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bce42696e3so3563275e9.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:19:24 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0C69D10F89F;
+	Mon, 14 Dec 2026 17:24:09 +0000 (UTC)
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com
+ [74.125.82.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6652E10E4F8
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:32:44 +0000 (UTC)
+Received: by mail-dy1-f177.google.com with SMTP id
+ 5a478bee46e88-33bf40b0c8bso8551818eec.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:32:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797157163; x=1797761963; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ETmYbnss3EwNlKKo0K6JWXSsnFJdP3lMY5wOKdllCGU=;
- b=CS2Fl9JyWerIZ1Uu08Qa3SBCgj5mEltp5S8M+GSJ7XqpkKobFFBgyoRgaUlenDodsl
- lZPnOIb9vyjwzYvxtZKKF/verBOXJLbEUEh6w5Gudb8ptwYOP2zxAzTwa5hsIi5DP3u8
- zMhIBOW2/jgvhSw8IXlt7AwskHHoTFq7kJIYG6d8xWLsgVievs+rC8dpwF5quhxl2ind
- cGH6m2kIuVRfljdbUNLNEsP88ek0oHw8BNn2BnOgkVNiwOHA9OVBxHzCRo6yUFGUcwzG
- nna+zeg+ETNkQtTm11CpX6s57wx0+9W7cb7Wgu/JmoNl1AeEGj7dqjFdI9cvo7S3UfWb
- QNSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797157163; x=1797761963;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797251564; x=1797856364; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ETmYbnss3EwNlKKo0K6JWXSsnFJdP3lMY5wOKdllCGU=;
- b=aGPMnGHJ7bmG/Y45W6lwFPSGwgfC23Yo/xk7eDrl/g55L53kxyQencfPnBDUcDfMcn
- 0moXUIpKtb/5F1cjR112Ax4+sLbL6mtLaNr+VEh/67PYoVvjOiP4NKlR8+Bzr095mfkJ
- WmSUk5rQfRdNSYq4ZUwpUOsysl5mQWp5og2kKl/0YIXitjn1nAWNWCvUZ6iY1gw8Z9ua
- rbmrR9k+6U69NQLyo0oyF9n0JoCmXx83a52ck/JLmWZHDVva3xLK7zFXYDI+E5FcY15D
- 33QQxTggdPM8P4KCWVT1zhJNIPu3sKElJcuSVc+B/i4RVKl5GTJukvRngFroGa9ovPJX
- 5PYw==
+ bh=V7I6w30zjsKSupxoqI90eQ4XPRjyZozndAWsrQ4lnek=;
+ b=nBw4Qdwy58vAZUb75NHUDUcUqFK1MDRTYyQI6cK1+wfKsfGu9guAMGvVhVgtjINN37
+ WaCGRzKUYzAQQ7u2QKyLHdFeuLoTeYaWVuwlDwztkFPBWqQYpJRK/ApCogjYoM1xWRed
+ 4KVGwHu1EGSRN6X8lp2EWMzdJ4QOTuyZMWGd5Ifc7EinP243nzBHGNWaiGn5i+RWsCQg
+ +hL3gghbgaiK04iK/FM4HRgVfB0xUqIaKU35FfduxaE01xTt/UsCvlQNu+1G1KCa70Zs
+ pS1SceYAIBhRs23qtqcozA0mfq6euhn6Moee6mV8hLfWOAq8BFMSyPC0YTVt3IoCTKcm
+ UMKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797251564; x=1797856364;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=V7I6w30zjsKSupxoqI90eQ4XPRjyZozndAWsrQ4lnek=;
+ b=CHnkAkX574h0Z2D3psfzdHFxgqV5m9qIkpl18/NgrN+1zH9mAE4ULPPhIZj5srndcV
+ R0OMCEl+HfA7xaLcmgpnBqdb+y7d1n02lKLNdW1QGseTnVQ7itvbEhDAzYEWlP1BL/pb
+ Um0aG6pMyoopvM/rANZjhO6i3splKAO+3HuYoXMLbabaVDpYlY9m+RqmaZgOyDb0wSt+
+ IlHaxYOtp+/RvM+iZQaPKj5UEwkABVpWcFc9qQ4DfsOjMgB4egLuBsixImGud923lXU4
+ 3YUlLxSmNLU8pi9EBmRu2WwQQ/Dsp3HN9yfQnvU/f7tWKiQ3HtZryF87GSVt0ZiHWMtE
+ Swhg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFM6S2SwKQPzNSLx7YKnzTXpfL6rnSfKHaKgsGRYsHoPoblX7UKju2Et6lVfv9tkPP82Tp23oUKYO4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+U0X7kq7yClrMH1agrcj8pmmOJjCrkc868EaXUoqlNYgKHZe4a
- 3YJphifUiptZCLY165vXwRZa+X7a3UFr7PIS4DF3+MSoOGUfygH/0xpQ
-X-Gm-Gg: AZFdTZf0R8sjCXzZd5EXtI5gD1nCUv/aV3S9AvXeNByz2hT0cskUhC4Sb0i+q2vspPp
- s6K9e4QywpeVbdPciyZQu7LImb8srpME+eQGHV9JnkybW9RqTTJmuTpz1CeieFMZaKTannwAXvP
- brZJXV1rdaIF2wz7krds9+sKWg4rPr0mdfcD25be/kBq0TeozbH1LK1Ibk1ATE/ym9Wh7GLfxxy
- nT1Qg13FIRzJ3NTLpPcjpRUdrqvabg9mUZVKgWyWLRXDtrgGZhBA6QOA7Y1SfpJ5ScmVLDvXaWG
- GUlX0hpKxi8HCcboSUOsfzwuSihcwONBS0fPmcvNlHhSTCj5qYg4FpJbjXxqlnysJhvkyYyWSVk
- j5vhSnsra/7icv3RHGgZZ2hLl0hHAMPHNO91mZuMGeZvxVnDf7ZmONBso16URLV5yxtSBWU8iYu
- ke+VtChSWs9qHcqpIGFlNRZRSCwQgRsc0TP0xeW1GEwE2oLHu8ta7HvC4GNE4+nwK9L78CtaCDL
- 9A33ayeIWAKucS1w5JcxPbpZSjRwNzYqhcDlyo8NIURStaAZRkfQhwjXEIGI8646JY17xP1xYTM
- Myj5edNQtVpxW8bDMyvUqufcDDvTnkcmkjmwEyCoR7KlDBjFsjko2qj/07ohlahqy/qPHkyJrg=
+ AL+hErEcdC9r9JRnwES4uqgL6tyA01vsn6RLFWEp81JK6X9WIv9SzUuUN2fLf46eA09DqgJLPvbxXyQfkbE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEO2py8WwUePTzCGfup4pbqXIsn9/MlGU0F42LSiX8vOKd5qWS2
+ i46/VQm/ZNU0ad/qP7XuhKdlTSVbta77lwIwByFdPi8JCJGicgi4Ie77
+X-Gm-Gg: AZFdTZeWFbgl37Q0/OJ838GWN7eaXIhBzXUP+Td+ma9nysiEGO+w6o2KvRpwDpIqbJH
+ Ss34/So17p4EDmCpIf+QjethztV7ajxBeP/ZmGRMhrvCvncMrfVyVoIj08BodYsmc+2eRG9Jmxu
+ d2ycO1+5Mx2c4YikkWBQAk8Dsp/TM4S1RQT3nYFMqYYXbg/2DvcDTZ6JUxsvOAvwjqKCZEhJ2jN
+ ki/1jFLRSuA6ZtqWcE8ofInWb/MM+k9Qwi+nCpWl7JNCdBRJXQ3T3GasQ9uSN65yTf1KUsXlB8A
+ ZGAVuO12g/Fwo5VDrwtPvw0kf04jsxGpkbIdfzBTHcXrUx2ZGQWvIg42uSn9PwQESK1FFCPHEsP
+ t2Yu8/TTDwEAruszKkKLkYV7iufZcn57Uwq6Brf+ubE94i8Xo0jaQO8uSjFGKceIFx8o1vsbre+
+ FGsdqKL6WwVHyYlMW5AqPSMXB9Znws30WmOJEHhwuVQf+ZGmJB2CcUANDsixwpv4x2tcZAUHMKh
+ 3hafxyBisiJFYfVfie3sDURyNs7HZzrIpSGDUq2fnzHU3t3/uNlprAdfI+nQ6hutxmr00ZCM+4K
+ S0C6EgSua4J5PzH6XuAr5c/tmmFEA2Hf21LKjo1KUtaOB0ZAwPPjohAZe1yEGF6cf9VToP4g6gA
  =
-X-Received: by 2002:a05:600c:5247:b0:4bc:e426:9550 with SMTP id
- 5b1f17b1804b1-4bce426981fmr25372275e9.26.1797157162668; 
- Sun, 13 Dec 2026 02:19:22 -0800 (PST)
-Received: from zzz-VirtualBox.. ([94.243.13.237])
+X-Received: by 2002:a05:7300:8cac:b0:386:b3e6:e741 with SMTP id
+ 5a478bee46e88-389fc95355emr7129485eec.26.1797251563295; 
+ Mon, 14 Dec 2026 04:32:43 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64c2093e1sm2698983f8f.20.2026.12.13.02.19.20
+ 5a478bee46e88-389f76daffdsm31531636eec.19.2026.12.14.04.32.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:19:22 -0800 (PST)
-From: zzz4android@gmail.com
-To: Zack Rusin <zack.rusin@broadcom.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Ian Forbes <ian.forbes@broadcom.com>,
- Thomas Hellstrom <thellstrom@vmware.com>, Sinclair Yeh <syeh@vmware.com>,
- Peter Zmanovsky <zzz4android@gmail.com>, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org, lvc-project@linuxtesting.org
-Subject: [PATCH] drm/vmwgfx: Propagate vmw_cmdbuf_cur_flush() error in
- vmw_cmdbuf_idle()
-Date: Sun, 13 Dec 2026 15:19:19 +0500
-Message-ID: <20261213101919.4488-1-zzz4android@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ Mon, 14 Dec 2026 04:32:42 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Igor Paunovic <royalnet026@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Sidong Yang <sidong.yang@furiosa.ai>,
+ Diederik de Haas <diederik@cknow-tech.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Nicolas Dufresne <nicolas@ndufresne.ca>,
+ Jonas Karlman <jonas@kwiboo.se>, Guangshuo Li <lgs201920130244@gmail.com>,
+ =?utf-8?q?H=C3=BCseyin_BIYIK?= <boogiepop@gmx.com>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/11] accel/rocket: DVFS for the RK3588 NPU
+Date: Mon, 14 Dec 2026 12:32:26 +0000
+Message-ID: <20261214123230.1896182-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20260922080114.44662-1-royalnet026@gmail.com>
+References: <20260922080114.44662-1-royalnet026@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -90,74 +98,102 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peter Zmanovsky <zzz4android@gmail.com>
+Hi Igor,
 
-vmw_cmdbuf_idle() flushes the current command buffer before waiting for
-the command buffer manager to become idle, but the return value of
-vmw_cmdbuf_cur_flush() is stored in ret and then unconditionally
-overwritten by the result of wait_event_*_timeout().
+I ran the series on an RK3588 laptop (YourLand CodeBook, all three NPU
+cores enabled, vdd_npu_s0 on an RK806) with mainline TF-A v2.16.0 as
+BL31. Tested-by tags go in replies to 7, 8 and 9, the patches whose
+behaviour the runs below cover; details here, with data for your Q2
+and Q3.
 
-With interruptible == true, vmw_cmdbuf_cur_flush() returns -ERESTARTSYS
-if mutex_lock_interruptible() on man->cur_mutex is interrupted by a
-signal. In that case the current command buffer is not moved to the
-submitted queue, yet vmw_cmdbuf_idle() still waits on
-vmw_cmdbuf_man_idle(), which does not take man->cur into account. If
-the context queues happen to be empty, the manager is reported idle and
-0 is returned while unsubmitted commands are still pending in man->cur,
-and the interruption is never reported to the caller.
+Base: v7.4-rc6 (292ac9b693fa), where 1, 2, 3 and 5 are already in, in
+some form. 4 and 9 needed hunks moved by hand, as rocket moved under
+them since drm-misc-next 8ef59ee79407:
 
-The only interruptible caller chain is the overlay ioctl:
-vmw_overlay_ioctl() -> vmw_overlay_stop() -> vmw_overlay_send_stop()
--> vmw_fallback_wait() -> vmw_cmdbuf_idle(). There a spurious 0 makes
-vmw_overlay_send_stop() retry the command reservation instead of
-returning -ERESTARTSYS to userspace.
+- 4: rocket_open() now calls rocket_vm_create() (was the IOMMU domain);
+  the probe error path keeps devres_release_group(); rocket_job_open()
+  already keeps its list in rocket_priv->scheds and frees it on close,
+  so the n < 2 kfree() was dropped. Not exercised beyond rmmod and
+  insmod, so no tag on it.
+- 9: rocket_devfreq_record_idle() in rocket_job_handle_irq() went under
+  job_lock, after the stop that now sits there, and in rocket_reset()
+  before iommu_detach_group().
 
-Return the error from vmw_cmdbuf_cur_flush() before registering the
-waiter, so the waiter add/remove calls stay balanced and callers see
-the interruption. Non-interruptible callers are unaffected, since
-mutex_lock() cannot fail. Document the additional return value in the
-kernel-doc comment.
+The rest applied as posted, rocket built as a module. On top, for this
+board only, I deleted the 900 MHz and 1 GHz OPPs: a laptop's cooling,
+and 750 mV is what the rail ran at before the series.
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
+User space: Mesa 26.3.1 Teflon, LiteRT 2.4.1, MobileNetV1 quant 224
+(Grace Hopper) and SSDLite MobileDet (COCO, QAT), one process; times
+are the median per inference. The CRU selector (CLKSEL_CON74 bit 0)
+read through /dev/mem in the middle of each run, as in your cover.
 
-Fixes: 3eab3d9eef65 ("drm/vmwgfx: Add command buffer support v3")
-Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
----
- drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Pinned OPPs (userspace governor):
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
-index f45d93e8c1c8..fbc2aa4efc89 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
-@@ -717,7 +717,8 @@ int vmw_cmdbuf_cur_flush(struct vmw_cmdbuf_man *man,
-  *
-  * Wait until the command buffer manager has processed all command buffers,
-  * or until a timeout occurs. If a timeout occurs, the function will return
-- * -EBUSY.
-+ * -EBUSY. If @interruptible is true, the function may also return
-+ * -ERESTARTSYS if interrupted while flushing the current command buffer.
-  */
- int vmw_cmdbuf_idle(struct vmw_cmdbuf_man *man, bool interruptible,
- 		    unsigned long timeout)
-@@ -725,6 +726,9 @@ int vmw_cmdbuf_idle(struct vmw_cmdbuf_man *man, bool interruptible,
- 	int ret;
- 
- 	ret = vmw_cmdbuf_cur_flush(man, interruptible);
-+	if (ret)
-+		return ret;
-+
- 	vmw_generic_waiter_add(man->dev_priv,
- 			       SVGA_IRQFLAG_COMMAND_BUFFER,
- 			       &man->dev_priv->cmdbuf_waiters);
--- 
-2.43.0
+  OPP       CLKSEL_CON74  vdd_npu_s0  MobileNetV1  MobileDet
+  200 MHz   GPLL          700 mV      13.46 ms     39.06 ms
+  400 MHz   PVTPLL        700 mV       8.47 ms     24.99 ms
+  600 MHz   PVTPLL        700 mV       7.20 ms     21.68 ms
+  800 MHz   PVTPLL        750 mV       6.79 ms     20.37 ms
 
+The same top class (military uniform, 230/255) and the same 12
+detections above 0.5 at every OPP.
+
+simple_ondemand:
+
+- Three processes, 5 bursts of 3 x 800 inferences: 600-800 MHz on the
+  PVTPLL within 3 s, all three cores active, about 7.5 ms per
+  inference each (some 395 a second together); idle, back to 200 MHz
+  on GPLL at 700 mV with all three cores runtime-suspended; then up
+  again. Five full cycles, same output, no SError, no reset.
+- One process, 10 bursts of 1000 MobileNet inferences: it stayed at
+  200 MHz throughout, while your cover had one client at 232 a second
+  under the governor. On Q2, maybe the reason: here one process's
+  jobs alternate between two cores (12943 and 12900 interrupts on
+  cores 0 and 1 over 600 inferences, none on core 2), so with the
+  maximum over the cores each one shows about half of what the NPU
+  does. That's inferred: this build has no dynamic debug, so I
+  couldn't read the busy ratio devfreq saw.
+- rmmod with the clock pinned at 800 MHz and the cores active: clean,
+  CON74 back on GPLL, scmi_clk_npu 200 MHz, 700 mV. insmod again binds
+  all three cores and runs at 200 MHz.
+
+Nothing from the kernel in any of it, and the board's serial console
+logged no reset. The cooling device registers (devfreq-fdab0000.npu);
+the NPU zone read 31.5 C after the pinned runs (trips not checked).
+
+Two observations from before the series, with Rockchip's NPU driver
+(an out-of-tree port) on the same board and firmware:
+
+- On Q3: with no driver bound, scmi_clk_npu reads 750 MHz at boot on
+  this firmware, not GPLL's 198 MHz, so here the firmware leaves the
+  NPU on the PVTPLL. That driver, asked for 800 MHz from the DT (read
+  back 750 MHz), reset the board at insmod, with nothing in the
+  journal (no console captured that day). Rocket powers the islands
+  after assigned-clock-rates has set 200 MHz, so on this firmware the
+  property looks needed. I haven't booted Rocket without it.
+- Powering the islands down on the PVTPLL also reset the SoC. The
+  driver set 400 MHz with the NPU powered and the NPU ran; after the
+  probe, when the driver powered it off, the console showed nothing
+  more from Linux, only the next boot's DDR training. Once that driver
+  put the clock back to 200 MHz before each power-off, 400 to 800 MHz
+  ran with no reset. 8's message and comments give the power-up
+  failure as the reason; here the power-down needs it as much, and it
+  is 9 holding every core while raised that keeps the other cores'
+  islands from going down on the PVTPLL before the last one restores
+  the rate. Maybe worth naming in 8 or 9. Not tested: whether one
+  island alone going down triggers it (that driver powered off all
+  three).
+
+Not tested: 900 MHz and 1 GHz, thermal throttling, system suspend, the
+shutdown hook and kexec, unbinding single cores, RK3576.
+
+Thanks,
+Weihong
