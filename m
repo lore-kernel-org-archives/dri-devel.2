@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D156D606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 02:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2AB606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 02:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=azure-noreply@microsoft.com header.a=rsa-sha256 header.s=s1024-meo header.b=Fmr+E2tC
+	dkim=pass (1024-bit key) header.d=microsoft.com header.i=microsoft-noreply@microsoft.com header.a=rsa-sha256 header.s=s1024-meo header.b=U5oBSDkM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 389E210EBB4;
-	Mon, 14 Dec 2026 02:06:38 +0000 (UTC)
-Received: from AM0PR83CU005.outbound.protection.outlook.com
- (mail-westeuropeazon11020137.outbound.protection.outlook.com [52.101.69.137])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 51DC410E6E2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 02:06:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 61E4B10EBB0;
+	Mon, 14 Dec 2026 02:06:59 +0000 (UTC)
+Received: from DU2PR03CU002.outbound.protection.outlook.com
+ (mail-northeuropeazon11021095.outbound.protection.outlook.com [52.101.65.95])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B8C4E10EBB0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 02:06:52 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RJt9EadWAEJUof3j9QcTinkOp+MUoMc+kd6nfdG447a+XsRqH0kEZKK330WUcLpNdue3MIR9do4AMnUNyJ3pWqHMdW28gr5wR+VtXrI5fnmwpy3tED6B4XQrdIAq7BjsS8eTqqRZO7kBgybOrGf+QTMu5fWtz+ycIEz2C9mpwi4aQi7aIvlrMDZzeT7k9PTwwhAgBVsSOIDdo6xBruy1Yh6xgzcfUp0KmXUg38yxpPxZS/3tlTzmrFB0PbqZGXf4y8tHT61lZn4BhS3JFtH3YxTlo4LZOFqwGYbvqoOQ0vMHhSUimsIgjDlFWAq8w4HEygQuZy1dZJs5bMB+NYXuiA==
+ b=gsq46nuqMgz7aUdz9fcBm6d9BY1bNUlRPwHBoUD6mEIoHqwyIeQ9kCWMWIPRWiq4vR0BReJjhYe7AEfWhD8HqJFtZW65PmdXBGswZe4OFlcQD8KRWOP30Ec+usHKtRdGyrGPDSziS+JAwYHrWNdcoxsSYiGO9NTF5aQjeScmGqbYmjKLs1OsoCQ0pnvYZYHDF6sYgi49uNnL8iDCFhQ56+2/SjeozyHjk2TgWJI741JaWhE8iqwKMLPYKYcz/xkXdl6yQbgFTy+adCrlFRYM7DuionvpNCX4tE8EtfbybneWPlVmAdqKHfqfOynZTgteUrDmFNGBwgQvRAl15pZ/gQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Om+LA1oXXnyASkPe9jAsYfRSa8MX124tAXbSfAntWU8=;
- b=TcLiD9Kjd4uMd7CW7oBmXBzw6/vcs/1ViNEGIsEI7+WPo+n8Gw1W5q6BzCCPajDHaSjiB19dWJDK7iCX4CUD5g4fciGupt67zPMx9ojW6mdqiUD/TxFjY+ew/N6fqQOLnFftrUXTjfai64kkdDQL4BJMyqYpsypLe8YDfqPzmBbj7wSEUfmQXvSzV0CkqyWFL3LoPXPFg/z7vAd0bHPwUwQnsDo8PYDYbbk0C+V1RCCpaWxHygGckknAB6/QSTM1+EO+LmOAvas4G+rAj2CR5iqKTrVD8ZluCZ5UneZJSWof6na8d7kzbipMCW+BS+VjrTIUcqOgGuW5cr1R9ESPPQ==
+ bh=oaxPCzdkjWXWX1BCDZTDJho4URyku5SiUp9PWiRHSMI=;
+ b=P24Z9Yw4oiabCIIXuHlwpcprIQwmIB7IPP2FIdvhmYmdVmYLdYZc8JzJhP7jRt12iejhLdvjfD5sEhwT4VLqbV1kW/Fx6Delm9cY3nCLYMecskHyRWWm8vTWRlhIz67flTJDXRdJq7A7G3VFHHs/2cerN0s1N7ftx1M509HunZMgODm5tVFieaoUjKhad12kGdjhDg1m+HFNjOUAUoubNc0PUQPGuvKDpQfN9m40LjaLYjVliuOO8VOMVY73x1jplih8Kg/JMxTcnQDvW+twAzMu32ogZXQa4QuPJDCasf83OvgCBkaUbxwqiLeTV7dODkbccFQ85GXRn3tTwYuM5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
-Received: from outlook.office365.com (2603:10a6:10:4ba::28) by
- VI1P189MB2513.EURP189.PROD.OUTLOOK.COM with HTTP via
- DUZPR01CA0329.EURPRD01.PROD.EXCHANGELABS.COM; Mon, 14 Dec 2026 02:06:28 +0000
+Received: from outlook.office365.com (2603:10a6:800:36e::11) by
+ VI0P189MB3189.EURP189.PROD.OUTLOOK.COM with HTTP via
+ VIXP296CA0038.AUTP296.PROD.OUTLOOK.COM; Mon, 14 Dec 2026 02:06:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; d=microsoft.com; s=s1024-meo;
- c=relaxed/relaxed; i=azure-noreply@microsoft.com; t=1797213988;
+ c=relaxed/relaxed; i=microsoft-noreply@microsoft.com; t=1797214010;
  h=from:subject:date:message-id:to:mime-version:content-type;
- bh=Om+LA1oXXnyASkPe9jAsYfRSa8MX124tAXbSfAntWU8=;
- b=Fmr+E2tCP7/MplVFAHtNJ/nl+o5TDnJI7kGB1Jel2aq6xhnOFXWA891ye0cSDdLYK5FmSZItqJ7
- 75dz2hPOqUy9RiqsQIpDhugvpqqwmp/Md22fStoWVE1Z/zn7j9XbWMlwDMV7qUGTIV7IvIMgnbMPt
- Ve3AOPSvSA3+Ewz0fuM=
-From: Microsoft Azure <azure-noreply@microsoft.com>
-Date: Mon, 14 Dec 2026 02:06:28 +0000
-Subject: 506611 is your Microsoft Power Apps verification code
-Message-Id: <eur-cu01_5d46296e-5a36-49d3-bb1a-bc7410e6d6ef@meo-prod.az.westeurope.microsoft.com>
+ bh=oaxPCzdkjWXWX1BCDZTDJho4URyku5SiUp9PWiRHSMI=;
+ b=U5oBSDkMZGJkauy4AXfAvc0vsYmf+wzVV3xz20bbo1HO9t3AcMijJgr/5m4a5PRyWVUjgxVLrUQ
+ JxlVEnJxb2mAX0Ho5lx3HhuK2cJmkpfe/AWYF2HKwC+fSWICQ4Gl5uyFtwDaRZyK1LbnEGVJJhnFd
+ 35sF5PqPKXGnnkm/Qh8=
+From: Microsoft <microsoft-noreply@microsoft.com>
+Date: Mon, 14 Dec 2026 02:06:50 +0000
+Subject: Finish creating your account
+Message-Id: <eur-cu02_9e240018-fde7-461e-b93d-ecdc1c7e843e@meo-prod.az.westeurope.microsoft.com>
 To: dri-devel@lists.freedesktop.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="=-n8CF4KQquyEoLwPTxC1qyQ=="
+Content-Type: multipart/alternative; boundary="=-vD6oqRZrPslJJDn7TzP7lA=="
 X-MS-PublicTrafficType: Email
-client-request-id: 103b6f59-f85b-46c7-b66f-b278df6544bc
-request-id: 81c5b7f1-aa8d-8799-31fb-cd872d9283a9
-X-MS-TrafficTypeDiagnostic: VI1P189MB2513:EE_MeoEmail
+client-request-id: ec378638-02d9-41aa-8e0a-300f0c74bb4f
+request-id: 91d73012-e8f0-c3a7-780f-e3be1ed6e4c5
+X-MS-TrafficTypeDiagnostic: VI0P189MB3189:EE_MeoEmail
 X-MS-Exchange-SenderADCheck: 0
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|586017|376014|34036016|7149299003|69100299015|7049299003|3109299003|61400799027|16102099003|18002099003|10067099003|7146999003|56012099006|261028144727099003|261009223027099003|261022113327099003|261021135927099003|261026140227099003|261026121527099003|261022105027099003|261019143827099003|261019132127099003|261019141927099003|261019150727099003|19003699004|5143699018|4076899003|8096899003|6143699003;
-X-Microsoft-Antispam-Message-Info: eYDvE0lwqoQUm4fr1Vya+Kzy2pohOwgfhLFval59RokkOMnLvvT93+/BSiRJKGMjqSk+HGPeiqsZCGtFIpA7mW7w7QkFvbqFWnTL1nQL0MxxBbX/5oeJNbtPG9RGK8g5O7RQaD46MXrGFxtEfpdlZtIDjBOh8WjwZLR+MQlEROgsY1s0MIdmHsVxCNPGlMBwDrDd2VCEUJh3UdyIMHMp+qyiKQoU08MOjx88zIhjgy34yQhBS+KsDKnL91vOox6kpY/CJseDg/2CCUyjmOJSSj6IjnXIMU+WMNUL9iiNoGPY/zIahDzSADiL5kGorv/xV0r9mF2JVuxja9ahnr1tuIBLasR1hexC4PrrmB3kVyOA3h6cn1Is+q/GdQIkin2tKeppF+CBy/EfSkI9i4rJFq0W4MAUta3KCcRegUaGIRDLcsnMatUaTk+MM1tfwcDPC5m2VlrTfmacJSsV2P47nD0EC41KZ1TribjRxLgAtJqHjKyMoKhstaOijEgTQH94uVIr3qp1+mK7B9KwfHBIIEIAavkXtsR2RMpRZiiVSWP6GyFfGQivmspc0amVG8bUC4Tp4CpXNTsRsNlxGlWU1lQvuGdgYpF0MZmtG/9LC39RwqhLkOx1za97EHd5VYgb4es0FlUhwiw/UkvQGmdGhz6mk+LbVAjCmhGNIr7NOYoOVkSDVnzSLIvTz/AuXOOEDWJz+TDkQQy4zmc8osEvFPkXzUcs0vO0JZEfHbfWL04=
+ ARA:13230040|61400799027|376014|586017|34036016|7049299003|3109299003|69100299015|7149299003|7146999003|10067099003|6143699003|13003099007|5143699018|19003699004|261028144727099003|261019132127099003|261026140227099003|261022105027099003|261022113327099003|261019143827099003|261019150727099003|261019141927099003|261026121527099003|261009223027099003|8096899003|4076899003|56012099006|16102099003|18002099003;
+X-Microsoft-Antispam-Message-Info: AlripKAVFfwtqSii5j6fQksl68iyN9HwyQAKLFubD/3jOTTv0Lk46nWsEqTTEaFxAJ4PZMvyO6CNDR4NDFe58bGRs2gVbDOSVNQZPtQPzUhwAA9YToOQ86K1jG47JtivlWi+w+oke+C3BEMERUFVFcHcOa4vzl1YnTOMEDxNODwmm4cImU9yDWIPFSFpEQ7YMxApPheuPUeoYr1oMsgVB7NQ6/03WIUlFqhaPofTocjStdWIaDTzzJ14pUj56Q/5/pcTuiRuP5PNFLjcKZQImUAIcbL8B3fDDR8Oj+0guZaG/F3JsZ5AUb5CIlakyMxDg6uF49gdwKhIyqpybD50oc3siGkdMpK0aFkanNrrX1/JO9OLLEBgShnW4020ju2oZ3alIuM5usu39rB7VrpEz/lyB2I7L0owav45pYoCoVuXFbfUP67N6HdWi85bnLFUvhEMkVX0COP6mYTXGl+K9qM1BLXK09zgeD9GUf2kgiGzj/5YpVA9KFDYXnrVxJ4n2sNiWiNiFouLroCt3AXAIR3c1Bzey63hwygHpC/jolikOjEPN4veia18aKMntQpggYBSmOx8rPwB5GQXcDq3hdqzQMBINFEQ9M8+C3JtxZiEmq7JyTgFTsEWmKzGGIcXGeF5eS/qcdlkghkI4mBRle+qwMdMRQvCDRUv4JQHfbDLKf76iAPqS+5lRemL6CGX3N2ZyBdqqcqp7vCqnHe7H2C4mk7nR8R5R69ZUWUfIis=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(586017)(376014)(34036016)(7149299003)(69100299015)(7049299003)(3109299003)(61400799027)(16102099003)(18002099003)(10067099003)(7146999003)(56012099006)(261028144727099003)(261009223027099003)(261022113327099003)(261021135927099003)(261026140227099003)(261026121527099003)(261022105027099003)(261019143827099003)(261019132127099003)(261019141927099003)(261019150727099003)(19003699004)(5143699018)(4076899003)(8096899003)(6143699003);
+ SFS:(13230040)(61400799027)(376014)(586017)(34036016)(7049299003)(3109299003)(69100299015)(7149299003)(7146999003)(10067099003)(6143699003)(13003099007)(5143699018)(19003699004)(261028144727099003)(261019132127099003)(261026140227099003)(261022105027099003)(261022113327099003)(261019143827099003)(261019150727099003)(261019141927099003)(261026121527099003)(261009223027099003)(8096899003)(4076899003)(56012099006)(16102099003)(18002099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: yiJJcoAAwsP9QHxmCb5hc25s/SQ0rBkKk+FWhiHFzN9m/AEZST8VK6SRcruQTU0EvhyfqQB4kqq7NYMHNQHq8Wfcn43bBxqDB197ba4hEJXCtdqlG53meq31i1omx1/N3xjUWgtwOvSmaW77rJymc9b2ccDxgglTSZ37gDLeKQvrQmgCXrLFX+2ZbIgz+GH4DMkw2TeWhx6Bch+kUxTFZoh3rZr8eFO0UH13GazbK3fohBQG3kZuzgDVfjuG3Vlvy7b5jY5fQdRJutvOkRv/ddJXPWmo4UHP8ywahuQhgSuIT6IDJ4MUWdE+IDV93LfVxufgqOvD6M0G97qq5q04dKRmBMKc36Xq31fSQZkGhtnEgeIUWeZq0KKRbIugdXRHUFlH5D9nFiNo8OzuaGa+mNxpftSZMiw8sK/c3mgO8w1yd89j/5zqBg760jNxqkRB0CCx2tTaITV3MJ3sueLffpbtmgdFOa7dcRWiITbhQXXg4dtKfb+/VQHq9gnb8frOjlEcaC26mHQoJu6A5uIh5lz7b8N419gOQNP6+yuF7pcD5Jm44DitpEOQfElNKE8CHJqAAMNNwxQ+s/5kzrZskODgO1Icc5nBDbtccj79Me8tH6YLlwa4wa81KfCYeq8rOp/36O378weW1NuWtABmH3rr6RSputzLonRisA12T+XPpzkrBSFJbtWLvY3/trebRRQ089aEx6vxt2a+dC9Wop4tiW3lITQiccI4l4ytO6koWbbItxR6pfiJFPHvx6o9qE62Tpwxd7eACNwEwxuHGW0CJAb2nPUnEwUTyVjJM5k4A/htxsH0fs3O/fFFn1QLnWp5MKwlKbgBMxRe/hhZ/g==
+X-MS-Exchange-AntiSpam-MessageData-0: e8oDfiDVttVienvxXrj3YTw+g720r4mNd458Qb33AbrDD1I2/GpHBvD6NV5QeXHg2/sNfQ2e3ZVWgHL0so5lDxiAAoYhicWE0cebwdVHJna/rbWQec6QMgAHUvMqYSExqhpZNsvmkRgUemWO8XOon8+fsznXlQmjwqy7ApWWeK/WK55zCfiinQs61EJfYvvoiiIMEiZk4bttQT9d/uWwRR6jKSG2agtuY9QA7W4mUudhUpaAJP9FtV01I+8BNAcA8lIgJbsiBfNpOVR8MRXKz8ncox3gTSvf3rED9+Z6v8R/VwROcbeziePPfR4jvbul7RIqaOnuLuhcrqTJ7xbP8aHmnO931Q/Gp6exQyxcG3InzOII/3JFbrzOPmut59+U/lUV+Dcoz6B1dZ5R7+JDzpW7oYGSpl3ttKm1PMidhNvezTKkfS9DctJ65YwtiEXKU9qRnSmHVw7dlG6QuZzYlCgty6ECuS0vt3XLFSLG0mRupYib5O5atpd2Bt8/pwP6UUW7Mft6bcNuliZ+PRksUw4TIO6E55z3Avhxi93Fw1zjqtIi3sTHV99rpTmSfS+vFUviAScWJdTF1t0k2Y5XnBn3zYugCS1BoQeX9HwjgNTxZRPNws5ep9Bm36VOPKWEMN4pG6LWoLLE2k3R4/mwTg==
 X-OriginatorOrg: meoeur01exo.onmicrosoft.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: HttpSubmission-VI1P189MB2513
+X-MS-Exchange-CrossTenant-AuthSource: HttpSubmission-VI0P189MB3189
 X-MS-Exchange-CrossTenant-Id: 94aaa55f-12e2-4dd3-99c0-5b8a3210047b
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 02:06:28.2844 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: aecdb4f3-4a7f-4475-f7e4-08df5986dd61
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1P189MB2513
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 02:06:50.0572 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 712fb6ea-160d-46fc-4cba-08df5986ea49
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0P189MB3189
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,1507 +75,391 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=0.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_FONT_LOW_CONTRAST,HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE autolearn=no autolearn_force=no
-	version=4.0.1
+	HTML_FONT_LOW_CONTRAST,HTML_IMAGE_RATIO_08,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-n8CF4KQquyEoLwPTxC1qyQ==
+--=-vD6oqRZrPslJJDn7TzP7lA==
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
 
-Microsoft
+Microsoft header logo
+Finish creating your account with your verification code
+========================================================
 
-Finish creating your account
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
-
-Here=E2=80=99s your verification code:
-
-506611
-
-To finish creating your account for Microsoft Power Apps, enter this code o=
-n the sign up page.
-
-Because you=E2=80=99re signing up with a work or school email address, your=
- employer may control your communications and data. Their policies apply to=
- your use of the service.
-
-If you no longer wish to sign up, ignore this email.
-
---------------------------------------------------
+Here is your verification code for Microsoft:
 
 
-Privacy Statement: https://go.microsoft.com/fwlink/?LinkId=3D521839
+835051
+------
+
+To finish creating your account, enter this code on the sign-up page.
+
+Privacy Statement
+https://go.microsoft.com/fwlink/?LinkId=521839
 
 Microsoft Corporation, One Microsoft Way, Redmond, WA 98052
 
-Microsoft
-
---=-n8CF4KQquyEoLwPTxC1qyQ==
+Microsoft footer logo
+--=-vD6oqRZrPslJJDn7TzP7lA==
 Content-Type: text/html; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-<html xmlns=3D"https://www.w3.org/1999/xhtml" lang=3D"en" xmlns:v=3D"urn:sc=
-hemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office=
-" style=3D"min-height: 100%;background: #ffffff"><head>
-    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
-">
-    <meta name=3D"viewport" content=3D"width=3Ddevice-width">
-    <meta name=3D"eventId" content=3D"commerce-signup-verification-code-def=
-ault">
-    <meta name=3D"messageId" content=3D"5d46296e-5a36-49d3-bb1a-bc7410e6d6e=
-f">
+<html lang=3D"en-us" xmlns=3D"https://www.w3.org/1999/xhtml" xmlns:o=3D"urn=
+:schemas-microsoft-com:office:office"><head>
+    <meta charset=3D"utf-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D=
+1, maximum-scale=3D1.0">
+    <meta name=3D"x-apple-disable-message-reformatting">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"eventId" content=3D"commerce-commercial-stores-signup-ux-=
+verification-code">
+    <meta name=3D"messageId" content=3D"9e240018-fde7-461e-b93d-ecdc1c7e843=
+e">
     <meta name=3D"cloud" content=3D"AZ">
-
-
-       =20
-
+   =20
+   =20
+   =20
     <title>
-       =20
-    506611 is your Microsoft Power Apps verification code
-
+        Finish creating your account=20
     </title>
-
-        <style id=3D"mediaqueries">@media only screen and (max-width: 640px=
-) {
-  .wrap-dangler {
-    padding-right: 10% !important;
-    mso-padding-right-alt: 10% !important;
-  }
-
-  .wrap-dangler.small-text-center .wrap-dangler.text-center {
-    padding-left: 10% !important;
-    mso-padding-left-alt: 10% !important;
-    padding-right: 10% !important;
-    mso-padding-right-alt: 10% !important;
-  }
+    <style id=3D"mediaqueries">.desktop {
+  display: table;
 }
 
-@media only screen and (max-width: 640px) {
-  p.comment-border-right {
-    margin-left: 0 !important;
-    Margin-left: 0 !important;
-    mso-margin-left-alt: 0 !important;
-  }
+.mobile {
+  display: none;
+}
+.mobile th, .mobile td {
+  display: block !important;
+  border-bottom: none !important;
 }
 
-@media only screen and (max-width: 640px) {
-  p.comment-border-left {
-    margin-left: 0 !important;
-    Margin-left: 0 !important;
-    mso-margin-left-alt: 0 !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .small-float-left {
-    margin-left: 0 !important;
-    float: none !important;
-    text-align: left !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .show-for-large {
-    display: none !important;
-    width: 0;
-    mso-hide: all;
-    overflow: hidden;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .wrap-dangler {
-    padding-right: 10% !important;
-    mso-padding-right-alt: 10% !important;
-  }
-
-  .wrap-dangler.small-text-center .wrap-dangler.text-center {
-    padding-left: 10% !important;
-    mso-padding-left-alt: 10% !important;
-    padding-right: 10% !important;
-    mso-padding-right-alt: 10% !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  p.comment-border-right {
-    margin-left: 0 !important;
-    Margin-left: 0 !important;
-    mso-margin-left-alt: 0 !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  p.comment-border-left {
-    margin-left: 0 !important;
-    Margin-left: 0 !important;
-    mso-margin-left-alt: 0 !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .small-float-left {
-    margin-left: 0 !important;
-    float: none !important;
-    text-align: left !important;
-  }
-}
-
-@media only screen {
-  html {
-    min-height: 100%;
-    background: #ffffff;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .small-float-center {
-    margin: 0 auto !important;
-    float: none !important;
-    text-align: center !important;
-  }
-
-  .small-text-center {
-    text-align: center !important;
-  }
-
-  .small-text-left {
-    text-align: left !important;
-  }
-
-  .small-text-right {
-    text-align: right !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .hide-for-large {
-    display: block !important;
-    width: auto !important;
-    overflow: visible !important;
-    max-height: none !important;
-    font-size: inherit !important;
-    line-height: inherit !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  table.body table.container .hide-for-large,
-  table.body table.container .row.hide-for-large {
+@media screen and (min-width: 640px) {
+  .desktop {
     display: table !important;
-    width: 100% !important;
   }
-}
-
-@media only screen and (max-width: 640px) {
-  table.body table.container .callout-inner.hide-for-large {
-    display: table-cell !important;
-    width: 100% !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  table.body table.container .show-for-large {
+  .mobile {
     display: none !important;
-    width: 0;
-    mso-hide: all;
-    overflow: hidden;
   }
 }
-
+@media screen and (max-width: 640px) {
+  .object-table {
+    width: 100%;
+  }
+  .desktop {
+    display: none !important;
+  }
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile {
+    display: block !important;
+  }
+  .mobile th {
+    display: block !important;
+    border-bottom: none !important;
+  }
+  .object-table th {
+    width: 100% !important;
+    padding-bottom: 0px !important;
+    padding-top: 6px !important;
+    border-top: 0px !important;
+  }
+  .object-table td {
+    width: 100%;
+    display: block;
+    border-bottom: none !important;
+    border-top: none !important;
+  }
+  .object-table td::before {
+    content: attr(data-label);
+  }
+  .object-table thead {
+    display: none !important;
+  }
+  .object-table span {
+    font-weight: 400 !important;
+    margin: 8px 0px 0px;
+    display: block !important;
+  }
+  .nameValueList th, .nameValueList td {
+    display: block;
+  }
+  .nameValueList {
+    width: 100% !important;
+  }
+  .nameValueList tr:first-child td {
+    border-top: 0px solid #c9c9c9 !important;
+  }
+  .nameValueList tr:last-child th {
+    border-bottom: 0px solid #c9c9c9 !important;
+  }
+  .nameValueList tr:not(:first-child) td {
+    border-top: 0px solid #c9c9c9 !important;
+  }
+  .nameValueList td {
+    border-top: 0px solid #c9c9c9 !important;
+    padding-top: 0px !important;
+    width: calc(100vw - 64px) !important;
+  }
+  .nameValueList th {
+    padding-bottom: 0px !important;
+    width: calc(100vw - 64px) !important;
+  }
+}
 @media only screen {
   a[x-apple-data-detectors] {
-    color: inherit !important;
+    color: #323130 !important;
     text-decoration: none !important;
     font-size: inherit !important;
     font-family: inherit !important;
     font-weight: inherit !important;
     line-height: inherit !important;
   }
-}
-
-@media only screen and (max-width: 640px) {
-  .menu.small-vertical .menu-item {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  table.body img {
-    width: auto;
-    height: auto;
-  }
-
-  table.body center {
-    min-width: 0 !important;
-  }
-
-  table.body .container {
-    width: 95% !important;
-  }
-
-  table.body .columns,
-  table.body .column {
-    height: auto !important;
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-  }
-
-  table.body .columns .column,
-  table.body .columns .columns,
-  table.body .column .column,
-  table.body .column .columns {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-
-  table.body .collapse .columns,
-  table.body .collapse .column {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-
-  td.small-1,
-  th.small-1 {
-    display: inline-block !important;
-    width: 8.33333% !important;
-  }
-
-  td.small-2,
-  th.small-2 {
-    display: inline-block !important;
-    width: 16.66667% !important;
-  }
-
-  td.small-3,
-  th.small-3 {
-    display: inline-block !important;
-    width: 25% !important;
-  }
-
-  td.small-4,
-  th.small-4 {
-    display: inline-block !important;
-    width: 33.33333% !important;
-  }
-
-  td.small-5,
-  th.small-5 {
-    display: inline-block !important;
-    width: 41.66667% !important;
-  }
-
-  td.small-6,
-  th.small-6 {
-    display: inline-block !important;
-    width: 50% !important;
-  }
-
-  td.small-7,
-  th.small-7 {
-    display: inline-block !important;
-    width: 58.33333% !important;
-  }
-
-  td.small-8,
-  th.small-8 {
-    display: inline-block !important;
-    width: 66.66667% !important;
-  }
-
-  td.small-9,
-  th.small-9 {
-    display: inline-block !important;
-    width: 75% !important;
-  }
-
-  td.small-10,
-  th.small-10 {
-    display: inline-block !important;
-    width: 83.33333% !important;
-  }
-
-  td.small-11,
-  th.small-11 {
-    display: inline-block !important;
-    width: 91.66667% !important;
-  }
-
-  td.small-12,
-  th.small-12 {
-    display: inline-block !important;
-    width: 100% !important;
-  }
-
-  .columns td.small-12,
-  .column td.small-12,
-  .columns th.small-12,
-  .column th.small-12 {
-    display: block !important;
-    width: 100% !important;
-  }
-
-  table.body td.small-offset-1,
-  table.body th.small-offset-1 {
-    margin-left: 8.33333% !important;
-    Margin-left: 8.33333% !important;
-  }
-
-  table.body td.small-offset-2,
-  table.body th.small-offset-2 {
-    margin-left: 16.66667% !important;
-    Margin-left: 16.66667% !important;
-  }
-
-  table.body td.small-offset-3,
-  table.body th.small-offset-3 {
-    margin-left: 25% !important;
-    Margin-left: 25% !important;
-  }
-
-  table.body td.small-offset-4,
-  table.body th.small-offset-4 {
-    margin-left: 33.33333% !important;
-    Margin-left: 33.33333% !important;
-  }
-
-  table.body td.small-offset-5,
-  table.body th.small-offset-5 {
-    margin-left: 41.66667% !important;
-    Margin-left: 41.66667% !important;
-  }
-
-  table.body td.small-offset-6,
-  table.body th.small-offset-6 {
-    margin-left: 50% !important;
-    Margin-left: 50% !important;
-  }
-
-  table.body td.small-offset-7,
-  table.body th.small-offset-7 {
-    margin-left: 58.33333% !important;
-    Margin-left: 58.33333% !important;
-  }
-
-  table.body td.small-offset-8,
-  table.body th.small-offset-8 {
-    margin-left: 66.66667% !important;
-    Margin-left: 66.66667% !important;
-  }
-
-  table.body td.small-offset-9,
-  table.body th.small-offset-9 {
-    margin-left: 75% !important;
-    Margin-left: 75% !important;
-  }
-
-  table.body td.small-offset-10,
-  table.body th.small-offset-10 {
-    margin-left: 83.33333% !important;
-    Margin-left: 83.33333% !important;
-  }
-
-  table.body td.small-offset-11,
-  table.body th.small-offset-11 {
-    margin-left: 91.66667% !important;
-    Margin-left: 91.66667% !important;
-  }
-
-  table.body table.columns td.expander,
-  table.body table.columns th.expander {
-    display: none !important;
-  }
-
-  table.body .right-text-pad,
-  table.body .text-pad-right {
-    padding-left: 12px !important;
-  }
-
-  table.body .left-text-pad,
-  table.body .text-pad-left {
-    padding-right: 12px !important;
-  }
-
-  table.menu {
-    width: 100% !important;
-  }
-
-  table.menu td,
-  table.menu th {
-    width: auto !important;
-    display: inline-block !important;
-  }
-
-  table.menu.vertical td,
-  table.menu.vertical th,
-  table.menu.small-vertical td,
-  table.menu.small-vertical th {
-    display: block !important;
-  }
-
-  table.menu[align=3D"center"] {
-    width: auto !important;
-  }
-
-  table.button.small-expand,
-  table.button.small-expanded {
-    width: 100% !important;
-  }
-
-  table.button.small-expand table,
-  table.button.small-expanded table {
-    width: 100%;
-  }
-
-  table.button.small-expand table a,
-  table.button.small-expanded table a {
-    text-align: center !important;
-    width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-
-  table.button.small-expand center,
-  table.button.small-expanded center {
-    min-width: 0;
-  }
-}
-
-@media (min-resolution: 1dpi) {
-  body[data-outlook-cycle] .main-container > table {
-    width: 640px;
-  }
-
-  body[data-outlook-cycle] .container-wide .main-container > table {
-    width: 888px;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .outer-wrapper > tbody > tr > .wrapper-inner,
-  table.body .columns,
-  table.body .column {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
-
-  .main-container > .float-center {
-    width: 100%;
-  }
-}
-
-@media only screen and (max-width: 888px) {
-  body.container-wide .main-container > table {
-    width: 100% !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  table.button.secondary a {
-    font-size: 16px !important;
-    line-height: 22px !important;
-  }
-
-  .header-right-column table.button table td a {
-    font-size: 13px !important;
-    line-height: 1 !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-table th:first-child {
-    padding-bottom: 0px !important;
-    mso-padding-bottom-alt: 0px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-table td,
-  .section .card-table th:last-child {
-    padding-top: 0px !important;
-    mso-padding-top-alt: 0px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-table.mobile-padding td {
-    padding-top: 8px !important;
-    mso-padding-top-alt: 8px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-table tr.border-top td,
-  .section .card-table tr.border-top th:last-child {
-    border: none !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-table.no-stack tr.border-top td,
-  .section .card-table.no-stack tr.border-top th {
-    border-top: 1px solid #dedede !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-table.no-stack th,
-  .section .card-table.no-stack td {
-    padding-top: 8px !important;
-    mso-padding-top-alt: 8px !important;
-    padding-bottom: 8px !important;
-    mso-padding-bottom-alt: 8px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-row .columns.first {
-    padding-bottom: 0px !important;
-    mso-padding-bottom-alt: 0px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .section .card-row .columns.last {
-    padding-top: 0px !important;
-    mso-padding-top-alt: 0px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .header-section .stack-for-small th {
-    display: block;
-    width: 100% !important;
-  }
-
-  .header-section .stack-for-small .header-right-column {
-    padding-bottom: 0 !important;
-    padding-top: 24px !important;
-  }
-
-  .header-section .stack-for-small .header-right-column,
-  .header-section .stack-for-small .header-right-column p {
-    text-align: left !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .logo-microsoft-azure {
-    max-height: 21px;
-    max-width: 100%;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .logo-microsoft-viva {
-    max-height: 21px;
-    max-width: 100%;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .logo-microsoft-dynamic365 {
-    max-height: 21px;
-    max-width: 100%;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .list-row .columns.first,
-  .list-row .list-items {
-    padding-bottom: 0 !important;
-    mso-padding-bottom-alt: 0 !important;
-  }
-
-  .list-row .columns.last,
-  .list-row .list-items {
-    padding-top: 0 !important;
-    mso-padding-top-alt: 0 !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .number-bar .interior-bar td {
-    padding-top: 0px !important;
-    mso-padding-top-alt: 0px !important;
-    padding-bottom: 0px !important;
-    mso-padding-bottom-alt: 0px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .small-display-block {
-    display: block !important;
-  }
-
-  .small-text-medium {
-    font-size: 18px !important;
-  }
-
-  .small-text-left {
-    text-align: left !important;
-  }
-
-  .small-bottom-padding-8 {
-    padding-bottom: 8px !important;
-    mso-padding-bottom-alt: 8px !important;
-  }
-
-  .small-top-padding-0 {
-    padding-top: 0 !important;
-    mso-padding-top-alt: 0 !important;
-  }
-
-  .video-container img {
-    margin-bottom: 10px;
-    Margin-bottom: 10px;
-    mso-margin-bottom-alt: 10px;
-  }
-
-  .video-container .video-thumbnail img {
-    max-width: 580px;
-    width: 300px;
-  }
-
-  .list-items p {
-    text-align: left !important;
-    font-size: 20px;
-  }
-
-  .list-items p,
-  .list-items img {
-    line-height: 13px !important;
-    mso-line-height-alt: 13px;
-    margin-bottom: 8px;
-    Margin-bottom: 8px;
-    mso-margin-bottom-alt: 8px;
-    text-align: left;
-  }
-
-  .list-items img {
-    vertical-align: middle !important;
-    margin-top: 5px !important;
-  }
-
-  .list-items.bullet-small th img {
-    padding-top: 0;
-    mso-padding-top-alt: 0;
-  }
-
-  table.body {
-    min-width: 320px !important;
-  }
-
-  table.body .main-container {
-    padding: 0 !important;
-  }
-
-  table.body .main-container > table.container {
-    min-width: 300px !important;
-  }
-
-  table.body table.container {
-    width: 100% !important;
-  }
-
-  .header-section img {
-    height: auto !important;
-  }
-
-  .header-section .small-6,
-  .header-section .large-3,
-  .header-section .large-6 {
-    margin-top: 0px;
-    Margin-top: 0px;
-    mso-margin-top-alt: 0px;
-    margin-bottom: 0px;
-    Margin-bottom: 0px;
-    mso-margin-bottom-alt: 0px;
-  }
-
-  .header-section .heading-container {
-    margin-bottom: 0px;
-    Margin-bottom: 0px;
-    mso-margin-bottom-alt: 0px;
-  }
-
-  .header-section .heading-container p {
-    font-family: Segoe UI, SegoeUI, Roboto, "Helvetica Neue", Arial, sans-s=
-erif;
-  }
-
-  .header-section p.amount-title {
-    line-height: 16px;
-    mso-line-height-alt: 16px;
-    font-size: 12px !important;
-    word-wrap: break-word !important;
-    margin: 0 15px 10px 15px;
-    mso-margin-alt: 0 15px 10px 15px;
-    padding-top: 0 !important;
-  }
-
-  .header-section p.amount-value {
-    font-size: 24px;
-    line-height: 18px;
-    mso-line-height-alt: 18px;
-    margin: 0 15px 10px 15px;
-    mso-margin-alt: 0 15px 10px 15px;
-    padding: 0;
-  }
-
-  .section .columns {
-    padding-top: 0px;
-    mso-padding-top-alt: 0px;
-    padding-bottom: 0px;
-    mso-padding-bottom-alt: 0px;
-  }
-
-  .section .show-for-small {
-    display: block !important;
-    visibility: visible !important;
-    height: auto !important;
-    mso-height-alt: auto !important;
-    max-height: none !important;
-    mso-max-height-alt: none !important;
-    mso-hide: none !important;
-    overflow: visible !important;
-  }
-
-  table.footer-template p {
-    font-size: 12px !important;
-    line-height: 16px !important;
-  }
-
-  .wrapper.wrapper-inner-540-large .wrapper-inner .container {
-    width: 100%;
-  }
-
-  .wrapper.wrapper-inner-20 .wrapper-inner {
-    padding-left: 0px !important;
-    mso-padding-left-alt: 0px !important;
-    padding-right: 20px !important;
-    mso-padding-right-alt: 20px !important;
-  }
-
-  .no-pad-for-small table th {
-    padding-left: 0px !important;
-    mso-padding-left-alt: 0px !important;
-    padding-right: 0px !important;
-    mso-padding-right-alt: 0px !important;
-  }
-
-  .large-pad-left table th {
-    padding-left: 0px !important;
-    mso-padding-left-alt: 0px !important;
-  }
-
-  .large-pad-right table th {
-    padding-right: 0px !important;
-    mso-padding-right-alt: 0px !important;
-  }
-
-  .max-width img {
-    height: auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-
-@media only screen and (max-width: 888px) {
-  .max-width img {
-    height: auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .button {
-    min-width: 132px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .standard-table td {
-    padding-bottom: 5px !important;
-    mso-padding-bottom-alt: 5px !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .table-default.table-heading-rows,
-  .table-default.table-heading-rows-loop {
-    display: table !important;
-  }
-
-  .table-default.table-heading-rows th,
-  .table-default.table-heading-rows td,
-  .table-default.table-heading-rows-loop th,
-  .table-default.table-heading-rows-loop td {
-    padding: 0 !important;
-    mso-padding-alt: 0 !important;
-    display: block;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    padding-top: 6px !important;
-  }
-
-  .table-default.table-heading-rows td,
-  .table-default.table-heading-rows-loop td {
-    border-top: none !important;
-    padding-bottom: 6px !important;
-    padding-top: none !important;
-  }
-
-  .table-default.table-heading-rows td.wrap-word,
-  .table-default.table-heading-rows .code-block td.wrapper-inner,
-  .code-block .table-default.table-heading-rows td.wrapper-inner,
-  .table-default.table-heading-rows .code-block-azns td.wrapper-inner,
-  .code-block-azns .table-default.table-heading-rows td.wrapper-inner,
-  .table-default.table-heading-rows-loop td.wrap-word,
-  .table-default.table-heading-rows-loop .code-block td.wrapper-inner,
-  .code-block .table-default.table-heading-rows-loop td.wrapper-inner,
-  .table-default.table-heading-rows-loop .code-block-azns td.wrapper-inner,
-  .code-block-azns .table-default.table-heading-rows-loop td.wrapper-inner =
-{
-    display: block !important;
-  }
-
-  .table-default.table-heading-rows th,
-  .table-default.table-heading-rows-loop th {
-    width: 100% !important;
-    padding-bottom: none !important;
-    padding-top: 6px !important;
-  }
-
-  .table-default.table-heading-rows.no-stack td,
-  .table-default.table-heading-rows-loop.no-stack td {
-    padding-left: 12px !important;
-  }
-
-  .table-default.table-heading-rows.no-stack td.wrap-word,
-  .table-default.table-heading-rows.no-stack .code-block td.wrapper-inner,
-  .code-block .table-default.table-heading-rows.no-stack td.wrapper-inner,
-  .table-default.table-heading-rows.no-stack .code-block-azns td.wrapper-in=
-ner,
-  .code-block-azns .table-default.table-heading-rows.no-stack td.wrapper-in=
-ner,
-  .table-default.table-heading-rows-loop.no-stack td.wrap-word,
-  .table-default.table-heading-rows-loop.no-stack .code-block td.wrapper-in=
-ner,
-  .code-block .table-default.table-heading-rows-loop.no-stack td.wrapper-in=
-ner,
-  .table-default.table-heading-rows-loop.no-stack .code-block-azns td.wrapp=
-er-inner,
-  .code-block-azns .table-default.table-heading-rows-loop.no-stack td.wrapp=
-er-inner {
-    display: table-cell;
-  }
-
-  .table-default.table-heading-rows.no-stack th,
-  .table-default.table-heading-rows-loop.no-stack th {
-    width: 1% !important;
-    padding-right: 12px !important;
-  }
-
-  .table-default.table-heading-rows.no-stack:first-child th,
-  .table-default.table-heading-rows.no-stack:first-child td,
-  .table-default.table-heading-rows.no-stack .table-heading-rows-loop:first=
--child th,
-  .table-default.table-heading-rows.no-stack .table-heading-rows-loop:first=
--child td,
-  .table-default.table-heading-rows-loop.no-stack:first-child th,
-  .table-default.table-heading-rows-loop.no-stack:first-child td,
-  .table-default.table-heading-rows-loop.no-stack .table-heading-rows-loop:=
-first-child th,
-  .table-default.table-heading-rows-loop.no-stack .table-heading-rows-loop:=
-first-child td {
-    border-top: none !important;
-  }
-
-  .table-default.table-heading-rows.no-stack th,
-  .table-default.table-heading-rows.no-stack td,
-  .table-default.table-heading-rows-loop.no-stack th,
-  .table-default.table-heading-rows-loop.no-stack td {
-    display: table-cell !important;
-    border-top: solid 1px #dedede !important;
-    padding-top: 8px !important;
-    mso-padding-top-alt: 8px !important;
-    padding-bottom: 8px !important;
-    mso-padding-bottom-alt: 8px !important;
-  }
-
-  .table-default.table-heading-rows.no-stack.table-heading-rows-loop th,
-  .table-default.table-heading-rows.no-stack.table-heading-rows-loop td,
-  .table-default.table-heading-rows-loop.no-stack.table-heading-rows-loop t=
-h,
-  .table-default.table-heading-rows-loop.no-stack.table-heading-rows-loop t=
-d {
-    border-top: none !important;
-  }
-
-  .table-default.table-heading-rows.no-stack.table-heading-rows-loop .table=
--row-loop-start:first-child th,
-  .table-default.table-heading-rows.no-stack.table-heading-rows-loop .table=
--row-loop-start:first-child td,
-  .table-default.table-heading-rows-loop.no-stack.table-heading-rows-loop .=
-table-row-loop-start:first-child th,
-  .table-default.table-heading-rows-loop.no-stack.table-heading-rows-loop .=
-table-row-loop-start:first-child td {
-    border-top: none !important;
-  }
-
-  .table-default.table-heading-rows.no-stack.table-heading-rows-loop .table=
--row-loop-start th,
-  .table-default.table-heading-rows.no-stack.table-heading-rows-loop .table=
--row-loop-start td,
-  .table-default.table-heading-rows-loop.no-stack.table-heading-rows-loop .=
-table-row-loop-start th,
-  .table-default.table-heading-rows-loop.no-stack.table-heading-rows-loop .=
-table-row-loop-start td {
-    border-top: solid 1px #dedede !important;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .power-bi.container-mooncake .header-section img {
-    height: auto !important;
-    max-height: 16px;
-    max-width: 100%;
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  .synapse-reflex.container-mooncake .header-section img {
-    height: auto !important;
-    max-height: 16px;
-    max-width: 100%;
-  }
 }</style>
+    <!--[if mso]>
+            <style class=3D"inject">
+                table {border-collapse:collapse;border-spacing:0;border:non=
+e;margin:0;}
+                div, td {padding:0;}
+                div {margin:0 !important;}
+                table.mobile {
+                    display: none !important
+                }
+                a {text-decoration: none;}
+                a {color: '#0078D4'}
+                .secondary a { padding: 12px 20px !important;}
+                li {
+                    text-align:-webkit-match-parent;
+                    display:list-item;
+                    text-indent: -1em;
+                    margin-left: 24px;
+                }
+                .desktop {
+                    display: block !important;
+                }
 
-    <!--[if gte (gte mso 9)|(IE)]>
-        <xml>
-            <o:OfficeDocumentSettings>
-            <o:AllowPNG/>
-            <o:PixelsPerInch>96</o:PixelsPerInch>
-            </o:OfficeDocumentSettings>
-        </xml>
-        <style>
-            li {
-                text-align:-webkit-match-parent;
-                display:list-item;
-                text-indent: -1em;
-            }
+                .footerRow {
+                   .link {
+                        text-decoration: underline !important;
+                    }
+                }
+                .nameValueList, .object-table, div.html table {
+                    color: #323130;
+                    border-collapse: collapse;
+                    width: 100%;
+                    margin: 16px 0px;
 
-            .alert span,
-            .arrow-link,
-            b,
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            .heading-group th,
-            strong,
-            .card-table th,
-            .header-right-column,
-            .styled-table th,
-            .styled-table td,
-            .text-heading1,
-            .text-heading2,
-            .text-heading3,
-            .text-heading4,
-            .text-heading5,
-            .text-bold,
-            table.button a,
-            .wrapper-inner a,
-            .wrapper-inner p {
-                font-weight: 400 !important;
-            }
-        </style>
-    <![endif]-->
+                    th {
+                        text-align: left;
+                    }
+
+                    th, td {
+                        border-collapse: collapse;
+                        padding: 4px 8px 4px 0px;
+                        vertical-align: top;
+                    }
+
+                    td {
+                        font-weight: 400;
+                    }
+
+                    .iconImage {
+                        height: 14px !important;
+                        width: 14px !important;
+                    }
+                }
+                p.breakWord, ul.breakWord li, ol.breakWord li, table.breakW=
+ord td, a {
+                     word-break: break-word !important;
+                     hyphens: auto;
+                    -ms-word-break: break-word !important;
+                }
+                .emailBody h1, .emailBody h2, .emailBody h3, .emailBody h4,=
+ .emailBody h5, .emailBody b, .emailBody .nameValueList th, .emailBody .obj=
+ect-table th, .emailBody div.html table th, .header-right-column, .ctaButto=
+n strong {
+                    font-family: Segoe UI Semibold, Segoe UI, Roboto, "Helv=
+etica Neue", Arial, sans-serif !important;
+                    font-weight: 400 !important;
+                }
+                .emailBody .iconImage{
+                    display: block;
+                    padding-right: 8px;
+                    vertical-align: middle;
+                }
+            </style>
+            <noscript>
+                <xml>
+                    <o:OfficeDocumentSettings>
+                    <o:PixelsPerInch>96</o:PixelsPerInch>
+                    </o:OfficeDocumentSettings>
+                </xml>
+            </noscript>
+            <![endif]-->
 </head>
-
-
-
-<body class=3D"power-apps ltr " dir=3D"ltr" style=3D"width: 100%;min-width:=
- 100%;-webkit-text-size-adjust: 100%;-ms-text-size-adjust: 100%;padding: 0;=
--moz-box-sizing: border-box;-webkit-box-sizing: border-box;box-sizing: bord=
-er-box;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helveti=
-ca Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-ri=
-ght: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-si=
-ze: 14px;line-height: 20px">
-        <div class=3D"preheader" style=3D"display: none;visibility: hidden;=
-opacity: 0;color: #f4f4f4;height: 0;width: 0;line-height: 1px;font-size: 1p=
-x;max-height: 0;max-width: 0;overflow: hidden;mso-hide: all">Finish creatin=
-g your account with this verification code.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;</div>
-    <table role=3D"presentation" class=3D"body " data-made-with-foundation=3D=
-"data-made-with-foundation" style=3D"border-spacing: 0;border-collapse: col=
-lapse;vertical-align: top;mso-table-lspace: -1pt;mso-table-rspace: -1pt;bac=
-kground: #ffffff;height: 100%;width: 100%;color: #11100f;font-family: Segoe=
- UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-we=
-ight: 400;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0=
-;Margin: 0;text-align: left;font-size: 14px;line-height: 20px">
-        <tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom:=
- 0;padding-left: 0;vertical-align: top;text-align: left">
-            <td class=3D"float-center" align=3D"center" valign=3D"top" styl=
-e=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens=
-: auto;border-collapse: collapse;vertical-align: top;color: #11100f;font-fa=
-mily: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-se=
-rif;font-weight: 400;padding-top: 0;padding-right: 0;padding-bottom: 0;padd=
-ing-left: 0;font-size: 14px;line-height: 20px;Margin: 0 auto;float: none;te=
-xt-align: center">
-                <center class=3D"main-container" style=3D"width: 100%;min-w=
-idth: 640px">
-                    <table role=3D"presentation" bgcolor=3D"#ffffff" align=3D=
-"center" class=3D"float-center" style=3D"border-spacing: 0;border-collapse:=
- collapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0=
-;vertical-align: top;mso-table-lspace: -1pt;mso-table-rspace: -1pt;Margin: =
-0 auto;float: none;text-align: center">
-                        <tbody><tr style=3D"padding-top: 0;padding-right: 0=
-;padding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left">
-                            <td style=3D"word-wrap: break-word;-webkit-hyph=
-ens: auto;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertic=
-al-align: top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;=
-Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;pad=
-ding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;=
-font-size: 14px;line-height: 20px">
-                               =20
-
-<table role=3D"presentation" dir=3D"ltr" align=3D"center" class=3D"containe=
-r header-container section" style=3D"border-spacing: 0;border-collapse: col=
-lapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;ver=
-tical-align: top;mso-table-lspace: -1pt;mso-table-rspace: -1pt;background: =
-#ffffff;width: 640px;Margin: 0 auto;text-align: inherit"><tbody><tr style=3D=
-"padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical=
--align: top;text-align: left"><td style=3D"word-wrap: break-word;-webkit-hy=
-phens: auto;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vert=
-ical-align: top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quo=
-t;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;p=
-adding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: lef=
-t;font-size: 14px;line-height: 20px">
-    <table role=3D"presentation" class=3D"wrapper outer-wrapper" align=3D"c=
-enter" style=3D"border-spacing: 0;border-collapse: collapse;padding-top: 0;=
-padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-align: top;text=
--align: left;mso-table-lspace: -1pt;mso-table-rspace: -1pt;width: 100%"><tb=
-ody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;padding-=
-left: 0;vertical-align: top;text-align: left"><td class=3D"wrapper-inner" s=
-tyle=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyph=
-ens: auto;border-collapse: collapse;vertical-align: top;color: #11100f;font=
--family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans=
--serif;font-weight: 400;padding-right: 0;padding-left: 0;Margin: 0;text-ali=
-gn: left;font-size: 14px;line-height: 20px;padding-top: 0;mso-padding-top-a=
-lt: 0;padding-bottom: 0;mso-padding-bottom-alt: 0">
-        <table role=3D"presentation" class=3D"row header-section" style=3D"=
-border-spacing: 0;border-collapse: collapse;padding-top: 0;padding-right: 0=
-;padding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left;mso=
--table-lspace: -1pt;mso-table-rspace: -1pt;padding: 0;width: 100%;position:=
- relative;display: table"><tbody><tr style=3D"padding-top: 0;padding-right:=
- 0;padding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left">
-            <th class=3D"small-12 large-12 columns first last" style=3D"wor=
-d-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;b=
-order-collapse: collapse;vertical-align: top;color: #11100f;font-family: Se=
-goe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font=
--weight: 400;text-align: left;font-size: 14px;line-height: 20px;Margin: 0 a=
-uto;width: 616px;padding-left: 24px;padding-right: 24px;padding-top: 24px;m=
-so-padding-top-alt: 24px;padding-bottom: 24px;mso-padding-bottom-alt: 24px"=
-><table role=3D"presentation" style=3D"border-spacing: 0;border-collapse: c=
-ollapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;v=
-ertical-align: top;text-align: left;mso-table-lspace: -1pt;mso-table-rspace=
-: -1pt;width: 100%"><tbody><tr style=3D"padding-top: 0;padding-right: 0;pad=
-ding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left"><th st=
-yle=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphe=
-ns: auto;border-collapse: collapse;vertical-align: top;color: #11100f;font-=
-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-=
-serif;font-weight: 400;padding-top: 0;padding-right: 0;padding-bottom: 0;pa=
-dding-left: 0;Margin: 0;text-align: left;font-size: 14px;line-height: 20px"=
->
-                <table role=3D"presentation" style=3D"border-spacing: 0;bor=
-der-collapse: collapse;padding-top: 0;padding-right: 0;padding-bottom: 0;pa=
-dding-left: 0;vertical-align: top;text-align: left;mso-table-lspace: -1pt;m=
-so-table-rspace: -1pt;width: 100%">
-                    <tbody><tr style=3D"padding-top: 0;padding-right: 0;pad=
-ding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left">
-                        <th align=3D"left" class=3D"header-left-column" val=
-ign=3D"middle" style=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hy=
-phens: auto;hyphens: auto;border-collapse: collapse;vertical-align: top;col=
-or: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&qu=
-ot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-right: 0;pad=
-ding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-size: 14px;l=
-ine-height: 20px">
-                           =20
-    <img height=3D"20" width=3D"auto" src=3D"https://images.ecomm.microsoft=
-.com/cdn/mediahandler/azure-emails-templates/production/shared/images/templ=
-ates/shared/microsoft-2x.png" alt=3D"Microsoft" title=3D"Microsoft" class=3D=
-"logo-microsoft" style=3D"outline: none;text-decoration: none;-ms-interpola=
-tion-mode: bicubic;max-width: 100%;clear: both;display: block;height: 20px;=
-max-height: 20px;width: auto">
-
-                        </th>
-                        <th align=3D"right" class=3D"header-right-column pa=
-dding-right-10 padding-left-10" valign=3D"middle" style=3D"word-wrap: break=
--word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;border-collaps=
-e: collapse;vertical-align: top;padding-top: 0;padding-bottom: 0;Margin: 0;=
-padding-right: 10px;mso-padding-right-alt: 10px;padding-left: 10px;mso-padd=
-ing-left-alt: 10px;text-align: right;line-height: 1;mso-line-height: 1;Marg=
-in-bottom: 0;mso-margin-bottom-alt: 0;font-size: 18px;font-family: Segoe UI=
- Semibold, SegoeUISemibold, Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue=
-&quot;, Arial, sans-serif;font-weight: 600;color: #742774">
-                           =20
-    Power Apps
-
-                        </th>
-                    </tr>
-                </tbody></table>
-            </th>
-<th class=3D"expander" style=3D"word-wrap: break-word;-webkit-hyphens: auto=
-;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertical-align:=
- top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
- Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-righ=
-t: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-size=
-: 14px;line-height: 20px;visibility: hidden;width: 0;padding: 0"></th></tr>=
-</tbody></table></th>
+<body style=3D"margin:0;padding:0;word-spacing:normal;background-color:#fff=
+fff;">
+    <div class=3D"preheader" style=3D"font-family: Segoe UI, SegoeUI, Robot=
+o, &quot;Helvetica Neue&quot;, Arial, sans-serif;display: none;visibility: =
+hidden;opacity: 0;color: #f4f4f4;height: 0;width: 0;line-height: 1px;font-s=
+ize: 1px;max-height: 0;max-width: 0;overflow: hidden;mso-hide: all">Get you=
+r verification code and enter it on the sign-up page.&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    <div class=3D"wrapper ltr" dir=3D"ltr" role=3D"article" aria-roledescri=
+ption=3D"email" lang=3D"en" style=3D"font-family: Segoe UI, SegoeUI, Roboto=
+, &quot;Helvetica Neue&quot;, Arial, sans-serif;text-size-adjust: 100%;-web=
+kit-text-size-adjust: 100%;-ms-text-size-adjust: 100%;background-color: #ff=
+ffff">
+        <table role=3D"presentation" style=3D"font-family: Segoe UI, SegoeU=
+I, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;width: 100%;border=
+: none;border-spacing: 0">
+            <tbody><tr>
+                <td align=3D"center" style=3D"padding:0;">
+                    <!--[if mso]>
+                <table role=3D"presentation" role=3D"presentation" align=3D=
+"center" style=3D"width:600px;">
+                    <tr>
+                        <td>
+                            <![endif]-->
+                    <table role=3D"presentation" class=3D"emailMessage defa=
+ult" style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&=
+quot;, Arial, sans-serif;max-width: 640px;margin: auto;width: 100%;border: =
+none;border-spacing: 0;text-align: left;font-size: 16px;line-height: 22px;c=
+olor: #363636">
+                       =20
+                        <tbody><tr class=3D"headerRow" style=3D"padding: 24=
+px;font-size: 18px;font-weight: 600;line-height: 61px">
+    <td style=3D"direction: ltr;padding: 20px 24px;border-spacing: 0">
+        <table role=3D"presentation" style=3D"font-family: Segoe UI, SegoeU=
+I, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif">
+            <tbody><tr style=3D"color: #6A6A6A">
+                <th align=3D"left" class=3D"headerLogo" valign=3D"middle" s=
+tyle=3D"text-decoration: none;padding: 20px 0px">
+                    <img height=3D"21" width=3D"auto" src=3D"https://images=
+.ecomm.microsoft.com/cdn/mediahandler/azure-emails-templates/production/sha=
+red/images/templates/shared/images/logos/microsoft-logo-2x.png" alt=3D"Micr=
+osoft header logo" class=3D"microsoft" style=3D"border: none;text-decoratio=
+n: none;color: #363636;height: 21px;width: auto;display: block;border-width=
+: 0" border=3D"0">
+                </th>
         </tr></tbody></table>
-    </td></tr></tbody></table>
-</td></tr></tbody></table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table role=3D"presentation" align=3D"center" class=3D"container template-c=
-ontainer section" style=3D"border-spacing: 0;border-collapse: collapse;padd=
-ing-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-alig=
-n: top;mso-table-lspace: -1pt;mso-table-rspace: -1pt;background: #ffffff;wi=
-dth: 640px;Margin: 0 auto;text-align: inherit"><tbody><tr style=3D"padding-=
-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-align: t=
-op;text-align: left"><td style=3D"word-wrap: break-word;-webkit-hyphens: au=
-to;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertical-alig=
-n: top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helveti=
-ca Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-ri=
-ght: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-si=
-ze: 14px;line-height: 20px">
-    <table role=3D"presentation" class=3D"wrapper outer-wrapper" align=3D"c=
-enter" style=3D"border-spacing: 0;border-collapse: collapse;padding-top: 0;=
-padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-align: top;text=
--align: left;mso-table-lspace: -1pt;mso-table-rspace: -1pt;width: 100%"><tb=
-ody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;padding-=
-left: 0;vertical-align: top;text-align: left"><td class=3D"wrapper-inner" s=
-tyle=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyph=
-ens: auto;border-collapse: collapse;vertical-align: top;color: #11100f;font=
--family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans=
--serif;font-weight: 400;padding-right: 0;padding-left: 0;Margin: 0;text-ali=
-gn: left;font-size: 14px;line-height: 20px;padding-bottom: 12px;mso-padding=
--bottom-alt: 12px;padding-top: 6px;mso-padding-top-alt: 6px">
-        <center style=3D"width: 100%;min-width: 640px">
-            <table role=3D"presentation" align=3D"center" class=3D"row floa=
-t-center" style=3D"border-spacing: 0;border-collapse: collapse;padding-top:=
- 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-align: top;m=
-so-table-lspace: -1pt;mso-table-rspace: -1pt;padding: 0;width: 100%;positio=
-n: relative;Margin: 0 auto;float: none;text-align: center;display: table"><=
-tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;paddin=
-g-left: 0;vertical-align: top;text-align: left">
-                <th class=3D"small-12 large-12 columns first last" style=3D=
-"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: au=
-to;border-collapse: collapse;vertical-align: top;color: #11100f;font-family=
-: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;=
-font-weight: 400;text-align: left;font-size: 14px;line-height: 20px;Margin:=
- 0 auto;width: 616px;padding-bottom: 12px;mso-padding-bottom-alt: 12px;padd=
-ing-left: 24px;padding-right: 24px;padding-top: 6px;mso-padding-top-alt: 6p=
-x"><table role=3D"presentation" style=3D"border-spacing: 0;border-collapse:=
- collapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0=
-;vertical-align: top;text-align: left;mso-table-lspace: -1pt;mso-table-rspa=
-ce: -1pt;width: 100%"><tbody><tr style=3D"padding-top: 0;padding-right: 0;p=
-adding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left"><th =
-style=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyp=
-hens: auto;border-collapse: collapse;vertical-align: top;color: #11100f;fon=
-t-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, san=
-s-serif;font-weight: 400;padding-top: 0;padding-right: 0;padding-bottom: 0;=
-padding-left: 0;Margin: 0;text-align: left;font-size: 14px;line-height: 20p=
-x">
-                    <h1 style=3D"padding-top: 0;padding-right: 0;padding-bo=
-ttom: 0;padding-left: 0;Margin: 0;text-align: left;color: inherit;Margin-bo=
-ttom: 16px;-webkit-hyphens: none;-moz-hyphens: none;-ms-hyphens: none;hyphe=
-ns: none;letter-spacing: -.01em;font-family: Segoe UI Semibold, SegoeUISemi=
-bold, Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-se=
-rif;font-weight: 600;font-size: 28px;line-height: 36px;mso-line-height-alt:=
- 36px;word-wrap: normal;-webkit-text-size-adjust: none">Finish creating you=
-r account</h1>
-                    <p style=3D"color: #11100f;font-family: Segoe UI, Segoe=
-UI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;=
-padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0=
-;text-align: left;font-size: 16px;line-height: 22px;mso-line-height-alt: 22=
-px;word-wrap: normal;-webkit-text-size-adjust: none;Margin-bottom: 0;mso-ma=
-rgin-bottom-alt: 0">Here=E2=80=99s your verification code:</p>
-                </th>
-<th class=3D"expander" style=3D"word-wrap: break-word;-webkit-hyphens: auto=
-;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertical-align:=
- top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
- Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-righ=
-t: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-size=
-: 14px;line-height: 20px;visibility: hidden;width: 0;padding: 0"></th></tr>=
-</tbody></table></th>
-            </tr></tbody></table>
-            <table role=3D"presentation" align=3D"center" class=3D"row floa=
-t-center" style=3D"border-spacing: 0;border-collapse: collapse;padding-top:=
- 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-align: top;m=
-so-table-lspace: -1pt;mso-table-rspace: -1pt;padding: 0;width: 100%;positio=
-n: relative;Margin: 0 auto;float: none;text-align: center;display: table"><=
-tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;paddin=
-g-left: 0;vertical-align: top;text-align: left">
-                <th class=3D"small-12 large-12 columns first last" style=3D=
-"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: au=
-to;border-collapse: collapse;vertical-align: top;color: #11100f;font-family=
-: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;=
-font-weight: 400;text-align: left;font-size: 14px;line-height: 20px;Margin:=
- 0 auto;width: 616px;padding-top: 12px;mso-padding-top-alt: 12px;padding-bo=
-ttom: 12px;mso-padding-bottom-alt: 12px;padding-left: 24px;padding-right: 2=
-4px"><table role=3D"presentation" style=3D"border-spacing: 0;border-collaps=
-e: collapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left:=
- 0;vertical-align: top;text-align: left;mso-table-lspace: -1pt;mso-table-rs=
-pace: -1pt;width: 100%"><tbody><tr style=3D"padding-top: 0;padding-right: 0=
-;padding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left"><t=
-h style=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;h=
-yphens: auto;border-collapse: collapse;vertical-align: top;color: #11100f;f=
-ont-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, s=
-ans-serif;font-weight: 400;padding-top: 0;padding-right: 0;padding-bottom: =
-0;padding-left: 0;Margin: 0;text-align: left;font-size: 14px;line-height: 2=
-0px">
-                    <p style=3D"color: #11100f;font-family: Segoe UI, Segoe=
-UI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;=
-padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0=
-;text-align: left;font-size: 16px;line-height: 22px;mso-line-height-alt: 22=
-px;word-wrap: normal;-webkit-text-size-adjust: none;Margin-bottom: 0;mso-ma=
-rgin-bottom-alt: 0"><code class=3D"text-super" style=3D"background: #f3f2f1=
-;background-color: #f3f2f1;border-radius: 2px;color: #11100f;display: inlin=
-e-block;font-family: &quot;Courier New&quot;, Courier, monospace;margin: 0;=
-mso-margin-alt: 0;padding: 4px;mso-padding-alt: 4px;-webkit-hyphens: none;-=
-moz-hyphens: none;-ms-hyphens: none;hyphens: none;letter-spacing: -.01em;fo=
-nt-size: 32px;line-height: 40px">506611</code></p>
-                </th>
-<th class=3D"expander" style=3D"word-wrap: break-word;-webkit-hyphens: auto=
-;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertical-align:=
- top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
- Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-righ=
-t: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-size=
-: 14px;line-height: 20px;visibility: hidden;width: 0;padding: 0"></th></tr>=
-</tbody></table></th>
-            </tr></tbody></table>
-            <table role=3D"presentation" align=3D"center" class=3D"row floa=
-t-center" style=3D"border-spacing: 0;border-collapse: collapse;padding-top:=
- 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-align: top;m=
-so-table-lspace: -1pt;mso-table-rspace: -1pt;padding: 0;width: 100%;positio=
-n: relative;Margin: 0 auto;float: none;text-align: center;display: table"><=
-tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;paddin=
-g-left: 0;vertical-align: top;text-align: left">
-                <th class=3D"small-12 large-12 columns first last" style=3D=
-"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: au=
-to;border-collapse: collapse;vertical-align: top;color: #11100f;font-family=
-: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;=
-font-weight: 400;text-align: left;font-size: 14px;line-height: 20px;Margin:=
- 0 auto;width: 616px;padding-top: 12px;mso-padding-top-alt: 12px;padding-bo=
-ttom: 12px;mso-padding-bottom-alt: 12px;padding-left: 24px;padding-right: 2=
-4px"><table role=3D"presentation" style=3D"border-spacing: 0;border-collaps=
-e: collapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left:=
- 0;vertical-align: top;text-align: left;mso-table-lspace: -1pt;mso-table-rs=
-pace: -1pt;width: 100%"><tbody><tr style=3D"padding-top: 0;padding-right: 0=
-;padding-bottom: 0;padding-left: 0;vertical-align: top;text-align: left"><t=
-h style=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;h=
-yphens: auto;border-collapse: collapse;vertical-align: top;color: #11100f;f=
-ont-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, s=
-ans-serif;font-weight: 400;padding-top: 0;padding-right: 0;padding-bottom: =
-0;padding-left: 0;Margin: 0;text-align: left;font-size: 14px;line-height: 2=
-0px">
-                    <p style=3D"color: #11100f;font-family: Segoe UI, Segoe=
-UI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;=
-padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0=
-;text-align: left;font-size: 16px;line-height: 22px;mso-line-height-alt: 22=
-px;word-wrap: normal;-webkit-text-size-adjust: none;Margin-bottom: 12px;mso=
--margin-bottom-alt: 12px">To finish creating your account for Microsoft Pow=
-er Apps, enter this code on the sign up page.</p>
-                    <p style=3D"color: #11100f;font-family: Segoe UI, Segoe=
-UI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;=
-padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0=
-;text-align: left;font-size: 16px;line-height: 22px;mso-line-height-alt: 22=
-px;word-wrap: normal;-webkit-text-size-adjust: none;Margin-bottom: 12px;mso=
--margin-bottom-alt: 12px">Because you=E2=80=99re signing up with a work or =
-school email address, your employer may control your communications and dat=
-a. Their policies apply to your use of the service.</p>
-                    <p style=3D"color: #11100f;font-family: Segoe UI, Segoe=
-UI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;=
-padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0=
-;text-align: left;font-size: 16px;line-height: 22px;mso-line-height-alt: 22=
-px;word-wrap: normal;-webkit-text-size-adjust: none;Margin-bottom: 0;mso-ma=
-rgin-bottom-alt: 0">If you no longer wish to sign up, ignore this email.</p=
->
-                </th>
-<th class=3D"expander" style=3D"word-wrap: break-word;-webkit-hyphens: auto=
-;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertical-align:=
- top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
- Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-righ=
-t: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-size=
-: 14px;line-height: 20px;visibility: hidden;width: 0;padding: 0"></th></tr>=
-</tbody></table></th>
-            </tr></tbody></table>
-        </center>
-    </td></tr></tbody></table>
-</td></tr></tbody></table>
-
-                                <table role=3D"presentation" dir=3D"ltr" al=
-ign=3D"center" class=3D"container footer-template" style=3D"border-spacing:=
- 0;border-collapse: collapse;padding-top: 0;padding-right: 0;padding-bottom=
-: 0;padding-left: 0;vertical-align: top;mso-table-lspace: -1pt;mso-table-rs=
-pace: -1pt;background: #ffffff;width: 640px;Margin: 0 auto;text-align: inhe=
-rit"><tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;=
-padding-left: 0;vertical-align: top;text-align: left"><td style=3D"word-wra=
-p: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;border=
--collapse: collapse;vertical-align: top;color: #11100f;font-family: Segoe U=
-I, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weig=
-ht: 400;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;M=
-argin: 0;text-align: left;font-size: 14px;line-height: 20px">
-                                    <table role=3D"presentation" class=3D"w=
-rapper outer-wrapper footer-wrapper" align=3D"center" style=3D"border-spaci=
-ng: 0;border-collapse: collapse;padding-top: 0;padding-right: 0;padding-bot=
-tom: 0;padding-left: 0;vertical-align: top;text-align: left;mso-table-lspac=
-e: -1pt;mso-table-rspace: -1pt;width: 100%;background-color: #F0F0F0"><tbod=
-y><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;padding-le=
-ft: 0;vertical-align: top;text-align: left"><td class=3D"wrapper-inner" sty=
-le=3D"word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphen=
-s: auto;border-collapse: collapse;vertical-align: top;color: #11100f;font-f=
-amily: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-s=
-erif;font-weight: 400;padding-right: 0;padding-left: 0;Margin: 0;text-align=
-: left;font-size: 14px;line-height: 20px;padding-top: 12px;mso-padding-top-=
-alt: 12px;padding-bottom: 12px;mso-padding-bottom-alt: 12px">
-                                        <center style=3D"width: 100%;min-wi=
-dth: 640px">
-                                                                           =
-            =20
-                                           =20
-
-   =20
-<table role=3D"presentation" class=3D"row" style=3D"border-spacing: 0;borde=
-r-collapse: collapse;padding-top: 0;padding-right: 0;padding-bottom: 0;padd=
-ing-left: 0;vertical-align: top;text-align: left;mso-table-lspace: -1pt;mso=
--table-rspace: -1pt;padding: 0;width: 100%;position: relative;display: tabl=
-e"><tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bottom: 0;pa=
-dding-left: 0;vertical-align: top;text-align: left">
-    <th class=3D"small-12 large-12 columns first last" style=3D"word-wrap: =
-break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;border-co=
-llapse: collapse;vertical-align: top;color: #11100f;font-family: Segoe UI, =
-SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight:=
- 400;text-align: left;font-size: 14px;line-height: 20px;Margin: 0 auto;padd=
-ing-left: 24px;padding-right: 24px;padding-top: 12px;mso-padding-top-alt: 1=
-2px;padding-bottom: 12px;mso-padding-bottom-alt: 12px;width: auto"><table r=
-ole=3D"presentation" style=3D"border-spacing: 0;border-collapse: collapse;p=
-adding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;vertical-a=
-lign: top;text-align: left;mso-table-lspace: -1pt;mso-table-rspace: -1pt;wi=
-dth: 100%"><tbody><tr style=3D"padding-top: 0;padding-right: 0;padding-bott=
-om: 0;padding-left: 0;vertical-align: top;text-align: left"><th style=3D"wo=
-rd-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;=
-border-collapse: collapse;vertical-align: top;color: #11100f;font-family: S=
-egoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;fon=
-t-weight: 400;padding-top: 0;padding-right: 0;padding-bottom: 0;padding-lef=
-t: 0;Margin: 0;text-align: left;font-size: 14px;line-height: 20px">       =20
-        <p class=3D"margin-bottom-0" style=3D"font-family: Segoe UI, SegoeU=
-I, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;p=
-adding-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0;=
-text-align: left;word-wrap: normal;-webkit-text-size-adjust: none;Margin-bo=
-ttom: 0px;mso-margin-bottom-alt: 0px;font-size: 12px;line-height: 16px;mso-=
-line-height-alt: 16px;color: #484644">
-
-            <a href=3D"https://eur.safelink.emails.azure.net/redirect/?dest=
-ination=3Dhttps%3A%2F%2Fgo.microsoft.com%2Ffwlink%2F%3FLinkId%3D521839&amp;=
-p=3DbT01ZDQ2Mjk2ZS01YTM2LTQ5ZDMtYmIxYS1iYzc0MTBlNmQ2ZWYmdT1hZW8mbD1wcml2YWN=
-5LXN0YXRlbWVudA%3D%3D" title=3D"Privacy Statement" style=3D"font-family: Se=
-goe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font=
--weight: 400;padding: 0;text-align: left;line-height: 20px;color: #484644;d=
-isplay: inline-block;text-decoration: underline;text-underline: single">Pri=
-vacy Statement</a>           =20
-        </p>
-        <p class=3D"margin-top-8" style=3D"font-family: Segoe UI, SegoeUI, =
-Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;font-weight: 400;padd=
-ing-top: 0;padding-right: 0;padding-bottom: 0;padding-left: 0;Margin: 0;tex=
-t-align: left;Margin-bottom: 12px;word-wrap: normal;-webkit-text-size-adjus=
-t: none;Margin-top: 8px;mso-margin-top-alt: 8px;font-size: 12px;line-height=
-: 16px;mso-line-height-alt: 16px;color: #484644">Microsoft Corporation, <sp=
-an class=3D"no-wrap" style=3D"display: inline-block;word-break: keep-all;hy=
-phens: none">One Microsoft Way, =E2=80=8BRedmond, WA 98052=E2=80=8B</span><=
-/p>
-        <img height=3D"20" width=3D"auto" class=3D"logo-microsoft" src=3D"h=
-ttps://images.ecomm.microsoft.com/cdn/mediahandler/azure-emails-templates/p=
-roduction/shared/images/templates/shared/images/logos/microsoft-logo-2x.png=
-" alt=3D"Microsoft" title=3D"Microsoft" style=3D"outline: none;text-decorat=
-ion: none;-ms-interpolation-mode: bicubic;max-width: 100%;clear: both;displ=
-ay: block;height: 20px;max-height: 20px;width: auto">
-    </th>
-<th class=3D"expander" style=3D"word-wrap: break-word;-webkit-hyphens: auto=
-;-moz-hyphens: auto;hyphens: auto;border-collapse: collapse;vertical-align:=
- top;color: #11100f;font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
- Neue&quot;, Arial, sans-serif;font-weight: 400;padding-top: 0;padding-righ=
-t: 0;padding-bottom: 0;padding-left: 0;Margin: 0;text-align: left;font-size=
-: 14px;line-height: 20px;visibility: hidden;width: 0;padding: 0"></th></tr>=
-</tbody></table></th>
-</tr></tbody></table>
-
-                                        </center>
-                                    </td></tr></tbody></table>
-                                </td></tr></tbody></table>
+    </td>
+</tr>
+                       =20
+                        <tr class=3D"bodyRow">
+                            <td style=3D"padding: 0px 24px; font-size: 0; b=
+ackground-color: #ffffff; border-bottom: 1px solid #f0f0f5; border-color: r=
+gba(201,201,207,.35);">
+                                <!--[if mso]>
+            <table role=3D"presentation" role=3D"presentation" width=3D"100=
+%">
+                <tr>
+                    <td style=3D"padding-bottom:20px;" valign=3D"top">
+                    <![endif]-->
+                                <div class=3D"emailBody" style=3D"font-fami=
+ly: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-seri=
+f;display: inline-block;width: 100%;vertical-align: top;margin-bottom: 12px=
+;font-size: 14px;line-height: 22px;min-height: 36px;color: #323130;overflow=
+-wrap: break-word;-ms-hyphens: none;hyphens: none">
+                                    <h1 style=3D"margin-top: 0px;word-break=
+: keep-all;hyphens: none;line-height: 36px;margin-bottom: 16px;color: #1110=
+0F;font-size: 28px;font-weight: 600;text-transform: none;font-family: Segoe=
+ UI Semibold, SegoeUISemibold, Segoe UI, SegoeUI, Roboto, &quot;Helvetica N=
+eue&quot;, Arial, sans-serif">Finish creating your account with your verifi=
+cation code </h1>
+                                    <p style=3D"font-family: Segoe UI, Sego=
+eUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;margin-top: 0;wo=
+rd-break: keep-all;-ms-word-break: keep-all;font-weight: 400;line-height: 2=
+0px;font-size: 14px;margin-bottom: 12px">Here is your verification code for=
+ Microsoft:<br></p>
+                                    <h2 style=3D"font-weight: 600;margin-to=
+p: 0px;font-family: Segoe UI Semibold, SegoeUISemibold, Segoe UI, SegoeUI, =
+Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;word-break: keep-all;=
+hyphens: none;line-height: 32px;font-size: 24px;margin-bottom: 16px">835051=
+</h2>
+                                    <p style=3D"font-family: Segoe UI, Sego=
+eUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;margin-top: 0;wo=
+rd-break: keep-all;-ms-word-break: keep-all;font-weight: 400;line-height: 2=
+0px;font-size: 14px;margin-bottom: 12px">To finish creating your account, e=
+nter this code on the sign-up page.</p>
+                                </div>
+                                <!--[if mso]>
+                    </td>
+                </tr>
+            </table>
+            <![endif]-->
                             </td>
                         </tr>
+                       =20
+                       =20
+                        <tr class=3D"footerRow">
+    <td class=3D"footerContainer" style=3D"direction: ltr;padding: 23px 24p=
+x 24px 24px;font-size: 12px;background-color: #F0F0F0;color: #484644;line-h=
+eight: 10px">
+       =20
+        <p style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
+ Neue&quot;, Arial, sans-serif;color: #484644;font-weight: 400;font-size: 1=
+2px;line-height: 16px;mso-margin-top-alt: 0px;mso-margin-bottom-alt: 12px;m=
+argin-top: 0px">
+            <a class=3D"privacyStatement link" href=3D"https://eur.safelink=
+.emails.azure.net/redirect/?destination=3Dhttps%3A%2F%2Fgo.microsoft.com%2F=
+fwlink%2F%3FLinkId%3D521839&amp;p=3DbT05ZTI0MDAxOC1mZGU3LTQ2MWUtYjkzZC1lY2R=
+jMWM3ZTg0M2UmdT1hZW8mbD1md2xpbms%3D" target=3D"_blank" title=3D"Privacy Sta=
+tement" style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Ne=
+ue&quot;, Arial, sans-serif;color: #484644;text-decoration: underline;margi=
+n-top: 0px;margin-bottom: 12px;display: inline">Privacy Statement</a>
+        </p>
+            <p class=3D"address" style=3D"font-family: Segoe UI, SegoeUI, R=
+oboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;color: #484644;font-we=
+ight: 400;margin-top: 8px;margin-bottom: 12px;font-size: 12px;line-height: =
+16px;mso-margin-top-alt: 8px;mso-margin-bottom-alt: 12px">
+                Microsoft Corporation, One Microsoft Way, <span class=3D"no=
+-wrap">Redmond, WA 98052</span>
+            </p>
+        <img height=3D"21" width=3D"" class=3D"logo-microsoft" src=3D"https=
+://images.ecomm.microsoft.com/cdn/mediahandler/azure-emails-templates/produ=
+ction/shared/images/templates/shared/images/logos/microsoft-logo-2x.png" al=
+t=3D"Microsoft footer logo" style=3D"direction: ltr;height: 21px;display: b=
+lock;border-width: 0" border=3D"0">
+        <img height=3D"" width=3D"" src=3D"https://eur.safelink.emails.azur=
+e.net/trackingpixel/?p=3DbT05ZTI0MDAxOC1mZGU3LTQ2MWUtYjkzZC1lY2RjMWM3ZTg0M2=
+UmdT1hZW8%3D" alt=3D"" role=3D"presentation" style=3D"direction: ltr;positi=
+on: absolute">
+    </td>
+</tr>
                     </tbody></table>
-                </center>
-            </td>
-        </tr>
-    </tbody></table>
-        <img height=3D"" width=3D"auto" src=3D"https://eur.safelink.emails.=
-azure.net/trackingpixel/?p=3DbT01ZDQ2Mjk2ZS01YTM2LTQ5ZDMtYmIxYS1iYzc0MTBlNm=
-Q2ZWYmdT1hZW8%3D" alt=3D"" role=3D"presentation" style=3D"outline: none;tex=
-t-decoration: none;-ms-interpolation-mode: bicubic;width: auto;max-width: 1=
-00%;clear: both;display: block">
-   =20
+                    <!--[if mso]>
+                        </td>
+                    </tr>
+                </table>
+                <![endif]-->
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
 
 </body></html>=
 
---=-n8CF4KQquyEoLwPTxC1qyQ==--
+--=-vD6oqRZrPslJJDn7TzP7lA==--
