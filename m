@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4CC606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20BF606A33A
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j342b9B+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kEqddTjX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3289E10F9DB;
-	Mon, 14 Dec 2026 19:36:42 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E1A8910F9D2;
- Mon, 14 Dec 2026 19:36:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 38D9610F9D8;
+	Mon, 14 Dec 2026 19:36:54 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 51DE010E404;
+ Mon, 14 Dec 2026 19:36:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276996; x=1828812996;
+ t=1797277008; x=1828813008;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=2Z2iqBr3yRQ+ur7vpjoYxYI7tck3k0CHda5ja4odr9I=;
- b=j342b9B+/6EZUcXGr/WWdlPN14jKnJIRIa5bYu8B4MIMXMNBYjx1ssK/
- 70+JdL+PeZptS3Kclc6gwp+s3DUmSAuFtmLiFt+P+ImTlUuRvCUpXO3d0
- 14N1cj+tohORakDaoTvbI5Mi5gx9f17bt6TL39sdMhnDAtfjk4Q/5g7Yl
- QuzbEKqacxWnE0QJMU4poWg22l0KWQ9OCpGUt/tWuKFJVTFvBeJ5ExNB2
- qR+SY1FxwwcakmUOYFGVA9q9SR+O9CEoGOVVxS4LxAb+fhAu2Irm7OjqA
- oV603OZ/qVsaJ8J0pnSgm6KhXk55zzclKL8u3xfMX9xEuR4R/isrumXc3 Q==;
-X-CSE-ConnectionGUID: KBqH0soBR+eutmWYA2Qlgw==
-X-CSE-MsgGUID: LHp5kDfjRX6/vRkN40OIqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6229536"
+ bh=KnZG6RCl8DrP4+DZsRGXP+YCl5S9sxIUgofUV4Dw+Mw=;
+ b=kEqddTjXbxBrjjxF89vDoH+buOtERzHpRF6VoQuHH7hlzoow7c8xBSmr
+ 2B58C+tx6YC/ym9rsFHEWstzSQ1PWjKnDmFDO9l7hgGjW2bToPb0aJhc6
+ Q90FYkjRpfOCniSnWvWQf9b6dVaKY8GPlL8C15xV61rmafKPxCaeUbPbh
+ QsH7XNlYjpk5rQCm46WtTteMprI5AVfIN5MNTXJsJUI/1BTLENNo1f4eg
+ QTZMriPPTvIPlfzTcYJdbAOFdeTxw/RWDatuJ1nkc+WpTWhZdgXFiTzBC
+ B0qCuqj550RJkURmYN+nWU95ml7xCFWqTXMY/kRRZjXg+PfCgUnhgF3dx w==;
+X-CSE-ConnectionGUID: EQGnLDkBSouBlFPCam7Njg==
+X-CSE-MsgGUID: huIG04s/RGSdoryokBh0gA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6219019"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6229536"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:36:34 -0800
-X-CSE-ConnectionGUID: XOb5lERlSreKQGly9/1Vfw==
-X-CSE-MsgGUID: fT3DIPZkRKmnzj2fw4ycnQ==
+   d="scan'208";a="6219019"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:36:48 -0800
+X-CSE-ConnectionGUID: 13gWZEXSS++38JG35VkzQw==
+X-CSE-MsgGUID: nT4vmIyCSZ+NJsqEJsZ3BA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="18390525"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16524376"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.177])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:36:27 -0800
+ 14 Dec 2026 11:36:40 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -60,10 +60,10 @@ To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 14/16] PCI: Add iterators for devices and resources in bus
- windows
-Date: Mon, 14 Dec 2026 21:32:57 +0200
-Message-ID: <20261214193310.1954-15-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 15/16] PCI: Keep the range of fixed resources when
+ releasing them
+Date: Mon, 14 Dec 2026 21:32:58 +0200
+Message-ID: <20261214193310.1954-16-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
@@ -90,122 +90,37 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A transparent (subtractive decode) bridge also forwards addresses that
-fall outside of its own windows, so the resources of the devices behind
-it may reside directly in the windows of the bus the bridge is on. Code
-that looks for the resources within the windows of a bus has to walk the
-devices behind transparent bridges too.
+pci_resource_post_release() resets the start of a released resource to 0
+and marks it IORESOURCE_UNSET. For an IORESOURCE_PCI_FIXED resource,
+this discards the fixed range, whereas the rest of the resource fitting
+and assignment code never changes the range of a fixed resource.
 
-Add pci_bus_for_each_window_dev() that walks the devices on a bus and on
-the buses below its transparent bridges, and
-pci_bus_for_each_window_resource() that walks the resources of those
-devices that reside directly in a given window of the bus.
+None of the callers of pci_release_resource() releases a fixed resource
+in practice, but for consistency, return early from
+pci_resource_post_release() for fixed resources to keep their range and
+flags. The resource is already detached from the resource tree, so
+pdev_assign_fixed_resources() can claim it again.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- drivers/pci/bus.c | 36 ++++++++++++++++++++++++++++++++++++
- drivers/pci/pci.h | 27 +++++++++++++++++++++++++++
- 2 files changed, 63 insertions(+)
+ drivers/pci/setup-res.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-index 655ed53436d3..c44a949ce06b 100644
---- a/drivers/pci/bus.c
-+++ b/drivers/pci/bus.c
-@@ -12,6 +12,7 @@
- #include <linux/pci.h>
- #include <linux/errno.h>
- #include <linux/ioport.h>
-+#include <linux/lockdep.h>
- #include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
-@@ -490,6 +491,41 @@ void pci_walk_bus_locked(struct pci_bus *top, int (*cb)(struct pci_dev *, void *
- 	__pci_walk_bus(top, cb, userdata);
- }
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 17b0ecf44826..effddf7ca252 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -492,6 +492,10 @@ static void pci_resource_post_release(struct pci_dev *dev, int resno)
  
-+/* Return the device after @dev for pci_bus_for_each_window_dev() */
-+struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
-+					struct pci_dev *dev)
-+{
-+	struct pci_dev *child;
-+	struct pci_bus *b;
-+
-+	lockdep_assert_held(&pci_bus_sem);
-+
-+	if (!dev)
-+		return list_first_entry_or_null(&bus->devices, struct pci_dev,
-+						bus_list);
-+
-+	if (dev->transparent && dev->subordinate) {
-+		child = list_first_entry_or_null(&dev->subordinate->devices,
-+						 struct pci_dev, bus_list);
-+		if (child)
-+			return child;
-+	}
-+
-+	/*
-+	 * Ascend back from transparent buses, but no higher than the original
-+	 * bus.
-+	 */
-+	b = dev->bus;
-+	while (list_is_last(&dev->bus_list, &b->devices)) {
-+		if (b == bus)
-+			return NULL;
-+		dev = b->self;
-+		b = dev->bus;
-+	}
-+
-+	return list_next_entry(dev, bus_list);
-+}
-+
- struct pci_bus *pci_bus_get(struct pci_bus *bus)
- {
- 	if (bus)
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index bfa5f88a6ae5..0ea55c069c11 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -6,6 +6,7 @@
- #include <linux/align.h>
- #include <linux/bitfield.h>
- #include <linux/pci.h>
-+#include <linux/util_macros.h>
- #include <trace/events/pci.h>
+ 	pci_info(dev, "%s %pR: released\n", res_name, res);
  
- struct pcie_tlp_log;
-@@ -544,6 +545,32 @@ bool pci_bus_clip_resource(struct pci_dev *dev, int idx);
- void pci_walk_bus_locked(struct pci_bus *top,
- 			 int (*cb)(struct pci_dev *, void *),
- 			 void *userdata);
-+struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
-+					struct pci_dev *dev);
++	/* Keep the range so that the fixed resource can be claimed again */
++	if (res->flags & IORESOURCE_PCI_FIXED)
++		return;
 +
-+/*
-+ * Iterate over the devices whose resources may reside directly in the
-+ * windows of @bus: the devices on @bus and, recursively, the devices
-+ * below its transparent bridges. A transparent bridge also forwards
-+ * accesses outside of its own windows.
-+ *
-+ * Context: Caller must hold pci_bus_sem.
-+ */
-+#define pci_bus_for_each_window_dev(bus, dev)				\
-+	for (dev = pci_bus_next_window_dev(bus, NULL); dev;		\
-+	     dev = pci_bus_next_window_dev(bus, dev))
-+
-+/*
-+ * Iterate over the resources of the devices of
-+ * pci_bus_for_each_window_dev() that reside directly in window @win. This
-+ * expands to nested loops, so break does not end the iteration.
-+ *
-+ * Context: Caller must hold pci_bus_sem and resource_lock.
-+ */
-+#define pci_bus_for_each_window_resource(bus, win, dev, res)		\
-+	pci_bus_for_each_window_dev(bus, dev)				\
-+		pci_dev_for_each_resource(dev, res)			\
-+			for_each_if((res)->parent == (win))
- 
- const char *pci_resource_name(struct pci_dev *dev, unsigned int i);
- bool pci_resource_is_optional(const struct pci_dev *dev, int resno);
+ 	res->end = resource_size(res) - 1;
+ 	res->start = 0;
+ 	res->flags |= IORESOURCE_UNSET;
 -- 
 2.47.3
 
