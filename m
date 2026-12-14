@@ -2,45 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A23B5606A337
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BED5606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/xQ2hNj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUVKQIu8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CFB410E5CC;
-	Mon, 14 Dec 2026 22:23:04 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2109510E5CC
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:22:58 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 25D1360A55;
- Mon, 14 Dec 2026 22:22:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1E81F01564;
- Mon, 14 Dec 2026 22:22:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797286976;
- bh=jFfAc8FnLyJWXmvy4DMYH9gANtATVYc3rLrujO94mLY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Q/xQ2hNj0c07L4VRsKHu5vcr1LqMEjkPRs4XxtVgTJlELf/1IxsZezIyFPcWG3mCI
- 0bgtZfvGFQVvp/zQkdpeBzb3qgvV/sBDBSgClgf3HWa1JYAqSMgj4VzgG3HtePw5Jm
- sx3PYw2d8zWcaum3ub4pCkpc0vMnV2CA1u9EZq9fgWVW5zBarMd+7lyaHjxy0hzZXo
- VHFKFSuJM2H7QL+Uoj5P3r9ICPpBPWEgMDfhZOQtFjZ7BqvmoYyaUjIO58NLJZ3X+0
- myZhj+YtLr2+XpwT+bfdROir5N7psvc11SEg+RJPFtdl2ZVQBkzWTwZLk6tnLVD3bu
- ThzrNOJFWgMiA==
-Message-ID: <sashiko-outbox-269540@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/4] drm/msm/dp: reset AUX controller on hardware
- DP_AUX_ERR_TOUT
-To: "Robert Ijtsma" <robertijtsma@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214-drm-msm-dp-aux-resume-v5-4-335e447a02e4@gmail.com>
-References: <20261214-drm-msm-dp-aux-resume-v5-0-335e447a02e4@gmail.com>
- <20261214-drm-msm-dp-aux-resume-v5-4-335e447a02e4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id E236010EC0F;
+	Mon, 14 Dec 2026 22:24:21 +0000 (UTC)
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
+ [209.85.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0D27010EC0F
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:24:15 +0000 (UTC)
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso1293485e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:24:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797287053; x=1797891853; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Y7eN572wZTpQ40frZBlOmjkwwhx/pEfMqdlS23zyI2A=;
+ b=vUVKQIu8MOsEneNk8EDoJXdRo2Tz3DbqKzbaYZoAIz2naEthD3LxwxgXXOVlgg3YTQ
+ QuVR0VXKSXceF8YwMDdaIAAgD4t/eTht3zVn1+vID6l3jUtT0aomdp1iGXpsSyMAEVva
+ PvQrgdEDp1XsJdes6osexZm/+8VbvgUNPPdA96+nCBo1gU4mdPQ/1TiNDN41SAvOm+cR
+ +stkclU8tPt/CP+qaH3b8xz+R2TkU2vqg0OnOACPAb305whonTr/ddBfTEMEz++2kUDt
+ 8TUL8UealrZohIqINtLw09mnev4EaBZYKGIcx98bPxrYERFQOgNUPpIY0Q7B0Ff8Tf8r
+ Beew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797287053; x=1797891853;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Y7eN572wZTpQ40frZBlOmjkwwhx/pEfMqdlS23zyI2A=;
+ b=yxz3Kg0BMSVtvenm4S54ITtHofe1SH5nRc9bP+MzWza94nhmqMjssCQDsZT4FdB1fw
+ giQYWAeWROtebdd2KsAlskc0d9NWf0o1UoQ36yUdsRh3zFNtRHBxd+bZs1/WyrXw+NK8
+ 8RPdCWuZpN25vI7zXF7XQPXsFDvBDOJjLTpWCnbxjcqDHK5DWgODzGjqx5P+lDariLNL
+ ptK9FwDqVhn6ucCDNxAx9rk2eSbDNxf0XaPU2Plcd9uuL19Z7dk5/Gbgq7774yrCJGvk
+ GrFzcGb/SIg60WI8f2U6P7eCMMGFcaVovEcG+b8F0CgQtQbXjeWaz0VeSEP6ULrdBFeE
+ ehwQ==
+X-Gm-Message-State: APuU4Z+OyYQmTEz5uiEksYYRW71LONGPHeCDj1+2bD71u8wU6V3r2Poz
+ nbx3v14PBP1Hv8QmDi7pxAarMD+QI90WAYvxNuZB+XwXTGFMV1x7PO2y
+X-Gm-Gg: AZFdTZeD3X6bTurotcEiivvrxuHijDEW2rjHxfReexRjnx1biocWfZ+uhc6uj0AHCrn
+ YbiyHlE7YY9SCIqD3nXpRwWqS6MN9FHTHQuCqvuV8xGmaVTArvafYBllfPuNmWc/52fT5wYcaU/
+ pHMtTKDmtYLGAUyCZ5R45mWYEefeX0AKbvYhN9oWn7ji8AivZkkkWv8OxEhBm9frw6FTG8fD5fe
+ TYKJJiRUKu7Wwufc1j9oLH7QnbUbUSe54vD+mzuNHTtrgpz5TJJh4P3Qix0a0Nc5OKK3X7O4LE+
+ eybhW41QgWHf/zAJh5u2yn+O6Obrah6+wxZJkgA8ZOGPzMrr/agwSxKF20SQvWI6DZGtW842B1S
+ yVTnHD0DL7XUNR3kIaSxbHYaw9NRfC0smhnTOq3Oq7hS8VuwL8BVfqS54Hy9coM2LrfUQ64K4v5
+ hhDCl9fkAhDZXCGKVBn3bukJEnbYeGV/ZkvNnMcQ12xrQcL5C3JHGcaYwext2hRrUt4Zppy38G5
+ 4q8JrM8ZP2c4ihVknUtYG5r3G/GO234MbQ+Spvsn9+eU5FF4gI1DJckW41YDvExxFHsYljaOS4/
+ YbDttMmRY4T6MthnPNpbgGXsmjByBfKRrQ/ZLbiTTTmEs4VTPMfgg4MRjaMJ
+X-Received: by 2002:a05:600c:4e93:b0:4bd:868a:337a with SMTP id
+ 5b1f17b1804b1-4bd8b91a00cmr7891125e9.10.1797287053259; 
+ Mon, 14 Dec 2026 14:24:13 -0800 (PST)
+Received: from alienfox ([2a00:f29:260:a91:a2ac:c1db:ffac:4])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897ce769sm38855475e9.15.2026.12.14.14.24.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 14:24:13 -0800 (PST)
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org, Lyude Paul <lyude@redhat.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Mary Guillemard <mary@mary.zone>,
+ nouveau@lists.freedesktop.org,
+ Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+Subject: [PATCH 0/2] drm/nouveau: BAR2 sparse VMM and Hopper+ UFLUSH fixes
+Date: Tue, 15 Dec 2026 02:23:16 +0400
+Message-ID: <20261214222318.17420-1-mohamedahmedegypt2001@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:22:56 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,82 +85,43 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm/dp: msm_dp_aux_reset() on DP_AUX_ERR_TOUT races with
-  HPD interrupts
---
+This series addresses two BAR2 issues exposed on GSP-RM GPUs, including
+follow up fallout from making the BAR2 io_mapping write-combining on
+x86_64:
 
-commit 91bc027c26c33d90e7e043520ac01772dc274230
-Author: Robert Ijtsma <robertijtsma@gmail.com>
+1. Sparsify BAR2 VMM PTEs on GM200+ MMUs and keep unmapped BAR2 PTEs
+   sparse rather than invalid. Now that BAR2 is WC instead of UC-, CPU
+   prefetching during FBSR suspend can cross page boundaries into
+   unmapped BAR2 pages and trigger GPU wide MMU faults.
 
-drm/msm/dp: reset AUX controller on hardware DP_AUX_ERR_TOUT
+2. Implement XAL_EP UFLUSH for Hopper+ as legacy NV_PFLUSH does not exist
+   anymore. This is important as r535_bar_flush() falls back to the
+   hardware flush path while BAR2 is disabled during resume.
 
-This patch resets the DP AUX controller on hardware timeout interrupts
-(DP_AUX_ERR_TOUT) in msm_dp_aux_transfer(), gated by
-msm_dp_aux_should_reset().
+Mohamed Ahmed (2):
+  drm/nouveau/mmu: sparsify bootstrapped BAR2 VMM
+  drm/nouveau/bar: implement XAL_EP UFLUSH for Hopper and Blackwell
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_=
-aux.c
-> index 41586c634b82e..caa2a3dc7da0b 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_aux.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-> @@ -454,6 +454,9 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux =
-*msm_dp_aux,
->  			break;
->  		case DP_AUX_ERR_TOUT:
->  			ret =3D -ETIMEDOUT;
-> +			/* A hardware timeout can leave the AUX controller stuck too */
-> +			if (msm_dp_aux_should_reset(aux))
-> +				msm_dp_aux_reset(aux);
->  			break;
->  		}
->  	}
+ .../include/nvhw/ref/gh100/pri_nv_xal_ep.h    |  9 ++++
+ .../gpu/drm/nouveau/include/nvkm/subdev/bar.h |  2 +
+ .../gpu/drm/nouveau/nvkm/engine/device/base.c | 16 +++----
+ .../gpu/drm/nouveau/nvkm/subdev/bar/Kbuild    |  1 +
+ .../gpu/drm/nouveau/nvkm/subdev/bar/gh100.c   | 45 +++++++++++++++++++
+ .../gpu/drm/nouveau/nvkm/subdev/bar/priv.h    |  1 +
+ .../drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c |  8 ++--
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c | 14 +++++-
+ 8 files changed, 84 insertions(+), 12 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
 
-[Severity: Medium]
-Can this msm_dp_aux_reset() call race with HPD interrupts and clear a pendi=
-ng
-DP_DP_HPD_UNPLUG_INT?
+-- 
+2.56.1
 
-Asserting DP_AUX_CTRL_RESET in msm_dp_aux_reset() holds reset for 1000-1100=
- us
-and clears pending HPD interrupts in hardware.
-
-On internal-HPD platforms, msm_dp_aux_should_reset() calls
-msm_dp_aux_is_link_connected(), which returns true for both connected and
-unplug-debounce states without checking pending HPD interrupt bits or
-synchronizing with msm_dp_display_irq_handler():
-
-msm_dp_aux_transfer()                 HPD hardware / <hardirq>
-  ... (cable unplugged, HPD debouncing)
-  DP_INTR_TIMEOUT completes aux->comp
-  msm_dp_aux_should_reset(aux)
-    msm_dp_aux_is_link_connected()
-      -> non-zero (debounce state)
-                                      unplug debounce finishes,
-                                      latches DP_DP_HPD_UNPLUG_INT
-  msm_dp_aux_reset(aux)
-    asserts DP_AUX_CTRL_RESET
-      for 1000-1100 us                <-- clears pending HPD interrupt
-                                      msm_dp_display_irq_handler()
-                                        misses DP_DP_HPD_UNPLUG_INT
-
-drm_dp_dpcd_access() retries up to 32 times on -ETIMEDOUT without a delay,
-repeating this window during a failing transfer.  Losing DP_DP_HPD_UNPLUG_I=
-NT
-leaves the DisplayPort connector stuck in the connected state with runtime =
-PM
-held, because DP bridges rely on DRM_BRIDGE_OP_HPD without polling.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-drm-msm-dp=
--aux-resume-v5-0-335e447a02e4@gmail.com?part=3D4
