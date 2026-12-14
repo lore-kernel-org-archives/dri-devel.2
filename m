@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7443E606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AD7606A321
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bA7bUAiF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aRq6LYo2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE23210EC5A;
-	Mon, 14 Dec 2026 19:34:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B0F8810F9C1;
+	Mon, 14 Dec 2026 19:34:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 19DEA10EC39;
- Mon, 14 Dec 2026 19:34:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2F5B10EC43;
+ Mon, 14 Dec 2026 19:34:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276890; x=1828812890;
+ t=1797276893; x=1828812893;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=7DBMONv5X9xzYb5Jk/0/0KMb3VzTKy5OHQ20vq7CRKE=;
- b=bA7bUAiFDVSfKwucjGKtKddYIvv8XV24UhZ7C0qD0vOlFneOCuMn31GR
- wkl/RRlQLJaywBuEjFZ1YmuFzR+Xn1kBhtosyArbWeMbRbaFyG52CNHl2
- zEAS25+FAoIUdEf2pFLQTfmapqGOa0MPZ0MqRAckvGV5f8XmXS6Mjz6G4
- JTQ+OOwBvHbThK+3AZhePHJOBOHJCneh631mbfeYgnaa8h21D/9gYAKmB
- /X4e9uvzQHIrVvE2AoWOIuCe1EHdqHo97xMiQuUKvTz3ODAz1RtgJzQ35
- QMhcio62DD3H/sKyPBozbtNF12eA7aFd28NE1Da1FsOf3fqn14C8N/0yK g==;
-X-CSE-ConnectionGUID: ihzda6GoSiKFTs5VeRv8MQ==
-X-CSE-MsgGUID: 1Tno3gwmRKKc4Q/loy28/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6264453"
+ bh=4JSctki+kMld+xFcEUKWHZpUohVXypwvrL2wQG6r2lU=;
+ b=aRq6LYo2dFhuCpANdzKLm4MIgRCERiUd36DJsiKYyIM+JQGjKPmQoYsr
+ 9Mq5od2B9jEkZ8jA29OsA/laU9vg/jy7Db+aXGChFEbim7gT9Fr3YjvDR
+ A+ULoSXhoCiR7mR+ZJK0uH8EIgXE6ih5Z2nBd97f3Uw9A8W7oiYP3zf28
+ J9P9VynrCxLr0g/ItJn2Jz8wuUQH4EjcX6HroLwwq1aLJ5WOUUK1V1bk/
+ x7K690RFOXTTBt5O212i7cCqjS+jLiiv2j3LOUbFlLq9ksCnyMHgIOrtz
+ +8amKh+USwgsRjEnfHs+mxl9Ux328mVJV7xx5WkKoth3So+I37kRzsv1B w==;
+X-CSE-ConnectionGUID: GnElnV1NQAS8e8qQJFyrOg==
+X-CSE-MsgGUID: xjWqsfnSRcyyd/+HbgZEkA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6264497"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6264453"
+   d="scan'208";a="6264497"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:34:37 -0800
-X-CSE-ConnectionGUID: xACIBSDrQsyPxetdmYMAEA==
-X-CSE-MsgGUID: mIzXEJdORuOjBNVxSR2HHA==
+ 14 Dec 2026 11:34:51 -0800
+X-CSE-ConnectionGUID: kfyF0mClRuCglT7I8OnpLA==
+X-CSE-MsgGUID: U0c554YvSCKI+JiYQ7shew==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16655923"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16656003"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.177])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:34:28 -0800
+ 14 Dec 2026 11:34:42 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -59,12 +59,11 @@ To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- stable@vger.kernel.org
-Subject: [PATCH v3 05/16] resource: Check that the resource is in the tree
- when releasing it
-Date: Mon, 14 Dec 2026 21:32:48 +0200
-Message-ID: <20261214193310.1954-6-ilpo.jarvinen@linux.intel.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 06/16] resource,
+ kunit: Add test for releasing a resource not in the tree
+Date: Mon, 14 Dec 2026 21:32:49 +0200
+Message-ID: <20261214193310.1954-7-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
@@ -91,62 +90,48 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__release_resource() dereferences the parent of the resource without
-checking whether the resource is in a resource tree at all. Releasing
-a resource that is not in the tree or has already been removed from it
-results in a NULL pointer dereference. Callers cannot check the parent
-beforehand without racing as release_resource() takes the resource lock
-only internally.
+release_resource() returns -EINVAL for a resource that has no parent
+instead of dereferencing the NULL parent pointer.
 
-Looping a BAR resize through sysfs against a rescan of the parent bus
-on a QEMU guest released a PCI bridge window that had already been
-released:
+Add a test that releases a resource before it is inserted into a tree,
+and releases it a second time after inserting and releasing it once.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000038
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 0 UID: 0 PID: 49 Comm: init Not tainted 7.4.0-rc1-00001-g4aa3acaaeb08 #1 PREEMPTLAZY
-  RIP: 0010:__release_resource+0x8/0x70
-  Call Trace:
-   release_resource+0x22/0x40
-   pci_release_resource+0x54/0x90
-   pci_do_resource_release_and_resize+0x1f3/0x3d0
-   __resource_resize_store+0xf0/0x180
-   kernfs_fop_write_iter+0xfe/0x150
-   vfs_write+0xf7/0x160
-   ksys_write+0x6c/0xa0
-   do_syscall_64+0x3b/0x1b0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-
-The double release was due to a race in the PCI bridge window sizing
-and resource assignment, which is fixed separately, but the resource
-tree code should have prevented the NULL pointer dereference too.
-
-Return -EINVAL if the resource has no parent.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
 ---
+ kernel/resource_kunit.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-The PCI race fixes series mentioned in the changelog is in pci/resource.
-
- kernel/resource.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/kernel/resource.c b/kernel/resource.c
-index eb38074ce5da..d0cd5b3d99a2 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -218,6 +218,9 @@ static int __release_resource(struct resource *old, bool release_child)
- {
- 	struct resource *tmp, **p, *chd;
+diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
+index 9eeb2b1a85c0..c8e49f757efa 100644
+--- a/kernel/resource_kunit.c
++++ b/kernel/resource_kunit.c
+@@ -292,10 +292,26 @@ static void resource_test_region_intersects(struct kunit *test)
+ 					  IORESOURCE_SYSTEM_RAM, IORES_DESC_NONE));
+ }
  
-+	if (!old->parent)
-+		return -EINVAL;
++static void resource_test_release_not_in_tree(struct kunit *test)
++{
++	struct resource root = DEFINE_RES_MEM_NAMED(0, SZ_64K, "test root");
++	struct resource res = DEFINE_RES_MEM_NAMED(0x1000, 0x100, "test res");
 +
- 	p = &old->parent->child;
- 	for (;;) {
- 		tmp = *p;
++	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
++
++	KUNIT_ASSERT_EQ(test, request_resource(&root, &res), 0);
++	KUNIT_EXPECT_EQ(test, release_resource(&res), 0);
++	KUNIT_EXPECT_NULL(test, res.parent);
++	KUNIT_EXPECT_NULL(test, root.child);
++
++	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
++}
++
+ static struct kunit_case resource_test_cases[] = {
+ 	KUNIT_CASE(resource_test_union),
+ 	KUNIT_CASE(resource_test_intersection),
+ 	KUNIT_CASE(resource_test_region_intersects),
++	KUNIT_CASE(resource_test_release_not_in_tree),
+ 	{}
+ };
+ 
 -- 
 2.47.3
 
