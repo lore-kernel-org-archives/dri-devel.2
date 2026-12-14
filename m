@@ -2,46 +2,162 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1564E606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 18:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1443A606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 18:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLJLjSvk
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oDhBZkXl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8329710E1CA;
-	Mon, 14 Dec 2026 18:54:55 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AB70A10E1CA
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 18:54:49 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4CBCA43DF9;
- Mon, 14 Dec 2026 18:54:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91351F01566;
- Mon, 14 Dec 2026 18:54:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797274489;
- bh=+jPlo0cJV/e+cY9HYHfnHSPmuMvbUrECF0r780aAytk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bLJLjSvkOaWgaUFAZvqP1RxVY0YMU6ECyOyMyOvlxwPBPv0Oo3dlcEd+Jm4hzV07+
- AhEYR6kT91/njwEGFFYgzY2Tcc7whp152iONfyNzErEUt5V1FINaytN12lysxrHMUK
- uECudmGlnYVVMOpbNYYquHg8n1uRbGPE4WWrt2TwqxTJPZtEEFm8f4Z1y9K726YBEe
- QBLHRa3WY2iNJZxa7GgdJDH5qqszbklKMTmPnnuE+9OtfpDGAps58nTAERtnOEGq1e
- mI5TKF/ygT8abp0XWcHjkB29y+qMg/zvoxBBYrgGJP5h80HO3bky30enSEYnuf4YQ5
- IRs/5sVHRXWzQ==
-Message-ID: <sashiko-outbox-269313@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS
- bridge driver
-To: "Gianfranco Mariotti" <gianfranco.mariotti94@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
-References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
- <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6A14010E8B7;
+	Mon, 14 Dec 2026 18:55:29 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B5AC710EC2B;
+ Mon, 14 Dec 2026 18:55:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797274523; x=1828810523;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=8LWk0w909Zd8ZYvvTSoFaIOlxuc5kpui5A3o936VyFk=;
+ b=oDhBZkXl9IpcHvxsWgfyX2Teo+CNCNpH6lr+eSQfda51+kLfY8fkUnRQ
+ jIEUwHM6Ar7is+iI74n7ddQyVfj0psMFXu+WtpC+gh3HzDHHm9MBYZE89
+ XLyYDYcfC5tgL8mrOjHlyTtR6E+wgntKmuqsOUGbJ7hq1l0JIOPWBSHqN
+ sjVbUozfLfJT6Yu1Wr2rNE1p+tyBptk+grZG5508uHQQNqDZWGMGKiroj
+ azXDjTJihsbYTLVB+/GxWxBRtKOHCow3neu39if/KKUqiUA5YOipFwa7i
+ 5kGLPdheCxL9vL4FtXDW0HCJ1/767zjM8T7yKVAcqH1GUfOHaUlVr0ESd Q==;
+X-CSE-ConnectionGUID: Dry0wi6ISe24HRGfNLXwNQ==
+X-CSE-MsgGUID: JqAA8CMDTEaGZo511BAAeg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6326127"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6326127"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 10:55:22 -0800
+X-CSE-ConnectionGUID: 0d0/5FO0Rg+JTgL+EkPPNw==
+X-CSE-MsgGUID: XVMFZZqlSjih5pUREsz5rw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16919639"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 10:55:22 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 10:55:21 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 10:55:21 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.10) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 10:55:21 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kGylO8DyDwR+NXcdoHmRiDIMlZh5bZVHL38OkbBxDcE3S7nFdhJ/ZENJMrW4hHchG6yfcaYV9e2EN1Lw9Yq2YFJcRQOMtHMoIp8PDNmi36uDvDYpGh92NGvQhsMKu+4soiRRsz7NJs7sCtz3G6/BEmNjpwteXLHPzFUIGuWmE2tX73m2KiDhA9PDQlYYZVbaQa7qvVZymaLxhGVdkx0Sz/fSxWJWzpWPa7c9v1Ii/dayB9ERXwfsYM7NFazUrUahYe3ip8SZjCrYGRT66JQuHVT8gGBB5SK1ibGd/iOZdSBToezEUblEkWZ6Fsgm/UMcVWIzUXvFdN2y11mTc6U3mg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8LWk0w909Zd8ZYvvTSoFaIOlxuc5kpui5A3o936VyFk=;
+ b=UiQsrsHLZoSxDUvEnYgEEOs3NdtTyjVznBecrIU1btgWW3I/PKzESzgh91hqeCpJBhBgIs/krE+WpiD72eCwxdfW0XW1V3Z5jRoypz2JHjMOyhEqOmcnvlr3ZIpVnCNx9GOGbczLEN62mqpm4hNbkTaIU9taP3mNv7t3S4EsjVEx4oOwRPwgQiXvpm1SACAO6+0VD6IEZQ8jnkkN+xnXSjGDlZiawL91Bc1w7BQRVvzpGDj7n0unhmiN6+s3ceqLxBZIkikdBIocI2PtaLsqmkXHN7qMEUmLF7YQiefs1N6/2y0D0V/mgfUa46fPpmQdIbbWCA+Z/4XZI23I1bgWIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS0PR11MB8208.namprd11.prod.outlook.com (2603:10b6:8:165::18)
+ by SJ2PR11MB7519.namprd11.prod.outlook.com (2603:10b6:a03:4c0::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 18:55:13 +0000
+Received: from DS0PR11MB8208.namprd11.prod.outlook.com
+ ([fe80::ecb0:7475:84de:ca9c]) by DS0PR11MB8208.namprd11.prod.outlook.com
+ ([fe80::ecb0:7475:84de:ca9c%3]) with mapi id 15.21.0709.015; Mon, 14 Dec 2026
+ 18:55:12 +0000
+Message-ID: <da4d3ade-85d7-43ea-a438-079933b4ad62@intel.com>
+Date: Tue, 15 Dec 2026 00:25:00 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] drm/gpuvm: Allow deferring the final free to a
+ driver workqueue
+To: Danilo Krummrich <dakr@kernel.org>
+CC: <dri-devel@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ Matthew Brost <matthew.brost@intel.com>, =?UTF-8?Q?Thomas_Hellstr=C3=B6m?=
+ <thomas.hellstrom@linux.intel.com>, Alice Ryhl <aliceryhl@google.com>
+References: <cover.1797012992.git.sanjay.kumar.yadav@intel.com>
+ <7979d6ed47577ae278e6ad965ed15d0e575dcca6.1797012992.git.sanjay.kumar.yadav@intel.com>
+ <DNIBQ7DQ8FPN.5NB0VFMM4NPQ@kernel.org>
+Content-Language: en-US
+From: "Yadav, Sanjay Kumar" <sanjay.kumar.yadav@intel.com>
+In-Reply-To: <DNIBQ7DQ8FPN.5NB0VFMM4NPQ@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA0PR01CA0122.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:11d::16) To DS0PR11MB8208.namprd11.prod.outlook.com
+ (2603:10b6:8:165::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:54:48 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR11MB8208:EE_|SJ2PR11MB7519:EE_
+X-MS-Office365-Filtering-Correlation-Id: d1ab7f6c-4f4c-422f-3bb5-08df5a13c88f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|366016|23010399003|1800799024|11063799006|4143699003|56012099006|18002099003|22082099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: P7caNigAmByIVlTKltyUkSj9IYfZnLBxGt9uojGzPeFOOWznr7bbmwGbssPO6qXojTvBgBdATKG9jJ9TxFJKNcgl/WMRyxb7vEFj3ZLhQd8DMnwwCiTvw6dW8S2hLNhrtW9Mr1aQI7478lgmrAXkSgxHreXw51XZg3U0spAaMbHiFXylmnQJ60mLCmpvUedGtvR11gnpIK2AD7RslfACh7KdUuLE4fV29wkDIpU7uMYrHMtM4y9mbHNcdLOt6txjV6rk3hTpzOResbkL5FuMtzGAfVVpwpybjV6FRUnni4+cwNEil7QEk0lRrSv/duqI/ijQEWN6I+KQqnt10oFA2yktzV4d4kiij8UT0DDhBd3dh9aDCDFY1xm2EPEsyVAV9RhS1321+R2NWD5KtNfG0DpdWSMhhiGbZJeFfnfnwfghenppESBSUMbPvOxcrM2l+kBSrDEGmHB+LbhLL/0DComO9DIzP0ZVtjApxJKwDwTZxJYZCIyfDL9UUwl5aA04Q+x7FstqF73YLtcXDD04fDaY8XRaDtI3U9VSBXGiH8xF93d8XueW6a5eF0GTIS7VTLKq5tfTPY13KcS0YGpVJ8ewQD23qxm7693h1QZMM5FUseL7IwUsD5kO9vAv6JXXxtBEzglf8m3xD2F4sHHYdNe/7Jm2vuWDN1IabPh/iu0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR11MB8208.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bHVwOG5udTYzWFNLbHF0Q0JadnNOUEFvQ3pyMFgvRURHS0U2UVZzejdONjNs?=
+ =?utf-8?B?Q1JoSmxFMW9RNzliMGdpVWpUbVdRNWZzNVJHdGlnQXl1aDR4eGtrYXFFcERX?=
+ =?utf-8?B?WUIxTTJYcGkrMm8zZXZyT0FKb2pYTFFFaDllMGVXUWR6VldMWDZGQjFCc1Ax?=
+ =?utf-8?B?ZlI3aWJEMkQyMGJLSWhnWlBWNjcxVzZiNTBVMXRSRHBKOFNtOXJ4Y1ZLZlhn?=
+ =?utf-8?B?TGtYSEV5Vm16N2lyZ2Nqdm9qSFFsNUF2QU1PUzlKODUxZm5aZk1pb085K0VG?=
+ =?utf-8?B?bTJ6dlZaQWRUVHNBOE5rbWlydEcvaGNzNUhtY1RiNVQ0aVR5K29hZi9vRHBH?=
+ =?utf-8?B?akJ5MW1SVHpTS1U5RlhGaitEcnJqbkZ0Kzlmb2NKdEZKMW40anR5dWJPTnQ3?=
+ =?utf-8?B?RHQ5aEF3KzdlY2FsZ3dNbFRGZTNwZUJxb1k4TXVWWFR6TVc1Y0NjZURuV3lu?=
+ =?utf-8?B?Wk5GY1BGT1UvYWUzZmhkR3lNb2tlU2ExSEhDbjhsaWpEK0dzRFhkZjVPbDRZ?=
+ =?utf-8?B?ZFF0c1VRLzllTHdheExYckxESDVpNGFGUVZnZXlUL0h3N1MvdEh2WVRZZitB?=
+ =?utf-8?B?cUdFVXFld21hM1huVVB6ajNNV1krVVc5VGtPV3JCNTdhNzVrWUd2T1RQeXpK?=
+ =?utf-8?B?UEduTmo4SzZYVFVkeTVnKzVJQy9ZTVlFb25hNXVBUGxOcjk5VTRtR3AzSVlW?=
+ =?utf-8?B?SEptVER6bDZLYzBvZVhRQllHUGxVb01ob2U3N1pDL2dYVzRuWDU3enNFZXBY?=
+ =?utf-8?B?ZUpyM3F0VEZZQUF3UytObk1mcTV2akJBQjMxcVQ5TFIrWnBEQ3JKK3lvSzA3?=
+ =?utf-8?B?N082aWhmbllUUnZkTXROZUJ2WDRJMGNwY3pTMDNiTTRDcEsyNHJqODZlSkZO?=
+ =?utf-8?B?RVdrZUhJalVCeklkbEYxNnhZZXpzdzdxbWFERnNMWHNjdXBoYyt6c1EyKzBV?=
+ =?utf-8?B?NGlSYktGT2U2QWREUnFrazZ0SGlsUkhraTJQa3pkdUJ3SlRwcC9vRDl3Mm9U?=
+ =?utf-8?B?Q01yVnd3MTBnaUgvUFlQcUtQZUhoZW5rL3ZxKy9HQzFVdXN6VFgzWWwyTHlp?=
+ =?utf-8?B?TGx0WVZXZ0pwRmFYdEx3RmhnaEZrR2dHeE5lRHBpaUcvWHhZSUFNRXZ4bXg3?=
+ =?utf-8?B?clpWWVRhdFlqRkQ3UDNiSkJTL3JucnlNRE1lMVpiVXhFUldpSjN3UEJxUmtl?=
+ =?utf-8?B?ckp6bEFRajZGT3prM0JQSVZrWGU1Q3R6b1c0SFZnL1BsNkNzdnljTVFzZWNT?=
+ =?utf-8?B?RktNVURyZVQyMTBWRUo1Vm8rajVzLzBxdkdmWnBrbXJQT3dzNUlBL3lvNFNC?=
+ =?utf-8?B?Z1kxN3ZSMkhYQVZZVm1veFhuNVJkeDN6UUNZYXE2Ly80SXhZK1JrZUFnMUxR?=
+ =?utf-8?B?eU5JY2VLZDRrbWNjaXRWekNhbnlidUZRbkw3MGFGa1NvS0pkbFc2T3hzM0Z5?=
+ =?utf-8?B?bW1MNFVVcmZQWk15d3ZHUUFpUWUvYWZwSUVuMWhSemxTRHJTQXRoNnJld2kr?=
+ =?utf-8?B?eXFzakQ4VFdUcVEzU3JhdnFIMDlkYXovc2JoYldDZTVkRjRsU2h3YkdxYlFr?=
+ =?utf-8?B?UFBrbHorSDZyNXRrUzdnNE0wQ3NVYUFSalBUcVp0aUJNUitST1hQbjBJSFJh?=
+ =?utf-8?B?alNsQWRYcXhsWGFzNUpVMGlhKzJZRFoyQ3JGTmllNmhCRDAyalFucDFmVllL?=
+ =?utf-8?B?Ym9lU2JOTFFkQWtxZHdmaGNLcG1oTXdVam9YWk0rN29QTTgrN3dzbEF0dTA1?=
+ =?utf-8?B?V0twSzNqOUxObFlORDVMdFlSc010dHZhN1A0cjNzVE1XUWZlSHVUSFNtVE4z?=
+ =?utf-8?B?QWM2c2o3Wkx3V1JjMGd1S2JJYzltazhVTFp5UEVkV0wwdWltQ0hCVmI3aEsz?=
+ =?utf-8?B?aHRGdjFQMUNOVUV1S0Rpc1ozdTJyYXRNRkp6VlhRdzhjbkdDanorQVp4cTM1?=
+ =?utf-8?B?R3dKbnVoYTc4ZnNGZFdWaURMOTNjcktpdXExaUNORUV1UjY3ZStRcTJLNkQr?=
+ =?utf-8?B?QytNQ2FlS2NVMkxxeTdUU3ltbmsrOTNWVnExUytjTUJvRzhKUGtzYmZ6b1dP?=
+ =?utf-8?B?YWpUb2NWeXBra0VqaDNJWUZsN013b1dPQ2JheWdKV0pJSzhsWVB3bDNjKzN1?=
+ =?utf-8?B?eTVUcGIwbHRrRzlzeVVjdXhFbkRLeHg5QVgxeFRTWG0rRmcvaEZIS2RnT3Jm?=
+ =?utf-8?B?bjU3U2Y4MUZ2b2xoblByUlFYSjRKcmJkb09NdFR0ek00WFNYcTcwOCtEMVov?=
+ =?utf-8?B?TjdGSWZaZG5LcHpHOVpIS3kzejRzNW9yNHVYd3lJT2Y1QmxsTUVRU0xSc1hE?=
+ =?utf-8?B?QXdnRjdxajBiM090M3pFdXpnS3JoWUt5WTRQUWFSUFZ2VjAwem5YODBvWmZn?=
+ =?utf-8?Q?5I1mWjplDetu9tJ8=3D?=
+X-Exchange-RoutingPolicyChecked: M6xBy3ljm5uc8n+k0OZcpQSvNTKmSUNfVrjIscja5IgpByHpaucboUiPlfeqHUanLvGf/JGRDjWx2WVG6oA7vsqbINiYhweW9nSt6rNWexjZXH0Ot+8J0fqwD/lvSB1R7WWc3cGpJyPBTyfgPIlmE0qWPuajPdJks12vtPKhX3rlssFrB/CWbSTh2fBa+hB7ep8zvrYYQjf438gnVNDsvpA1g1Mzx/7gCxgt6GIUWosQRxFbhR1l6sHBwIKOW8NbWJpfNBQpZ0QY5UjhoQGP4ELPx6gfwNTsdn84KokJSfz3RTdHRrEImo52N3UA82ZuhdSyQvL/VD8t4C/eRRn9UA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d1ab7f6c-4f4c-422f-3bb5-08df5a13c88f
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB8208.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:55:12.7952 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MQysZ4BCBNnfT5hXt85UBeT5eKbp2BfzLggXwNQVU4ppmKvyaSS3M+zHOqdqpN/aeby4sjCwGPMWktxrY+Ga9zLGroYp+ej9gnQlDyZfyFs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB7519
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,422 +168,82 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] drm/bridge: rk628: UAF and powered race on unbind without
-  drm_bridge_unplug()
-- [Medium] drm/bridge: rk628: missing RK628D CDR check in
-  rk628_bridge_mode_valid()
-- [Medium] drm/bridge: rk628: dual-link check tests port@2 node instead
-  of endpoint
-- [Medium] drm/bridge: rk628: missing timing upper-bound checks in
-  mode_valid()
-- [Medium] drm/bridge: rk628: missing drm_mode_set_crtcinfo() in
-  atomic_check()
-- [Medium] drm/bridge: rk628: uninitialized data[] read on regmap_read()
-  failure
-- [Medium] drm/bridge: rk628: unsafe CPLL reprogramming in
-  rk628_cru_set_cpll_rate()
-- [Medium] drm/bridge: rk628: missing SW_Y2R_EN on RK628F in
-  rk628_post_process_csc()
-- [Medium] drm/bridge: rk628: missing I2CM wait in
-  rk628f_hdmirx_phy_write()
-- [Low] drm/bridge: rk628: OOM misreported as -ENOTSUPP in bus format
-  selection
-- [Low] drm/bridge: rk628: signed int overflow in
-  rk628d_combrxphy_power_on()
-- [Low] drm/bridge: rk628: signed left-shift UB in
-  rk628_post_process_csc()
---
 
-commit b5a3900d461e00e55f80e8f9cea0235209493cb4
-Author: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-
-drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-
-This commit adds an atomic DRM bridge driver for the Rockchip RK628
-(RK628D and RK628F) HDMI to single- or dual-link LVDS bridge, along with
-its Kconfig, Makefile, and MAINTAINERS entries.
-
-> diff --git a/drivers/gpu/drm/bridge/rockchip-rk628.c b/drivers/gpu/drm/br=
-idge/rockchip-rk628.c
-> new file mode 100644
-> index 0000000000000..65d0cb340279c
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/rockchip-rk628.c
-
-[ ... ]
-
-> +static void rk628_cru_set_cpll_rate(struct rk628 *rk628, unsigned long r=
-ate)
-> +{
-
-[ ... ]
-
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON1, PLL_PD(1));
-
-[ ... ]
-
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON0,
-> +		     PLL_BYPASS(0) | PLL_POSTDIV1(postdiv1) | PLL_FBDIV(fbdiv));
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON1,
-> +		     PLL_DSMPD(dsmpd) | PLL_POSTDIV2(postdiv2) |
-> +		     PLL_REFDIV(refdiv));
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON2, frac);
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON1, PLL_PD(0));
-
-[Severity: Medium]
-Is it safe to power down and reprogram CPLL while CLK_CPLL_MODE in
-CRU_MODE_CON00 is still in normal PLL mode?
-
-On RK628F, CLK_CPLL_MODE resets to 1 and rk628_cru_init() leaves it in
-normal mode, so powering down CPLL here can glitch or halt CPLL-sourced
-clocks (and stall I2C/APB access if pclk_logic runs on CPLL).  For the
-same Rockchip PLL layout, rockchip_rk3036_pll_set_params() switches the
-PLL to slow mode before changing parameters and restores normal mode only
-after PLL_LOCK asserts.
-
-In addition, regmap_write() to the non-hiword-masked CRU_CPLL_CON2
-overwrites bits 31:24 instead of updating only PLL_FRAC_MASK with
-regmap_update_bits().  Also, PLL_PD(1) is written before the divider
-search loop, so if no divider matches, the function still programs
-fbdiv =3D 0 and clears PLL_PD instead of aborting before touching hardware.
-
-[ ... ]
-
-> +static void rk628_combrxphy_sample_edge(struct rk628 *rk628, u32 cdr_mod=
-e,
-> +					u32 frame_pixels)
-> +{
-> +	u32 round_max_zero[COMBRX_MAX_CHANNEL][COMBRX_MAX_ROUND] =3D { };
-> +	u32 round_max_val[COMBRX_MAX_CHANNEL][COMBRX_MAX_ROUND] =3D { };
-> +	u32 data[COMBRX_MAX_DATA_NUM], data_in[COMBRX_MAX_DATA_NUM];
-
-[ ... ]
-
-> +			for (i =3D 0; i < COMBRX_MAX_DATA_NUM; i++)
-> +				regmap_read(rk628->regmap,
-> +					    COMBRX_REG(0x6740 + i * 4),
-> +					    &data[i]);
-> +
-> +			rk628_combrxphy_reorder_round(data, data_in);
-
-[Severity: Medium]
-Can this read uninitialized stack memory from data[] if regmap_read()
-fails?
-
-regmap_read() leaves its output untouched on an I2C transfer error, and
-unlike other regmap_read() outputs in this driver, data[] is not
-zero-initialized.  An unchecked failure feeds uninitialized stack bytes
-into rk628_combrxphy_reorder_round() and equalizer gain selection.
-
-[ ... ]
-
-> +static int rk628d_combrxphy_power_on(struct rk628 *rk628)
-> +{
-> +	u32 cdr_mode, cdr_data, cdr_min, cdr_max, pll_man, tmds_kbps;
-> +	unsigned int val =3D 0, data_a =3D 0, data_b =3D 0;
-> +	u32 frame_pixels =3D rk628->src_mode.htotal * rk628->src_mode.vtotal;
-
-[Severity: Low]
-Can rk628->src_mode.htotal * rk628->src_mode.vtotal overflow a signed int?
-
-Both fields are u16, so C integer promotion widens them to signed 32-bit
-int before multiplication.  Because rk628_bridge_mode_valid() does not cap
-htotal or vtotal and rk628_bridge_atomic_check() returns early on an exact
-CDR clock match, a custom userspace mode with htotal * vtotal > INT_MAX
-causes signed integer overflow (which traps under
-CONFIG_UBSAN_INTEGER_WRAP).  Casting one operand to u32 avoids the signed
-overflow.
-
-[ ... ]
-
-> +static void rk628f_hdmirx_phy_write(struct rk628 *rk628, u32 offset, u32=
- val)
-> +{
-> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_ADDRESS, offset);
-> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_DATAO, val);
-> +	regmap_write(rk628->regmap, HDMI_RX_I2CM_PHYG3_OPERATION, 1);
-> +}
-
-[ ... ]
-
-> +	rk628f_hdmirx_phy_write(rk628, 0x0e, 0x0008);
-> +
-> +	regmap_write(rk628->regmap, GRF_SW_HDMIRXPHY_CRTL, 0x14);
-> +}
-
-[Severity: Medium]
-Does rk628f_hdmirx_phy_write() need to wait for the internal I2CM transfer
-to complete before returning?
-
-Writing 1 to HDMI_RX_I2CM_PHYG3_OPERATION starts an asynchronous I2C
-master transaction to the Gen3 PHY.  Without polling for completion (as
-dw_hdmi_phy_i2c_write() does), back-to-back calls or the immediate
-GRF_SW_HDMIRXPHY_CRTL write in rk628f_hdmirx_phy_power_on() can overtake
-an in-flight transfer on a fast host I2C bus and leave the HDMI RX PHY
-misconfigured.
-
-[ ... ]
-
-> +static void rk628_post_process_csc(struct rk628 *rk628)
-> +{
-
-[ ... ]
-
-> +	static const s16 y2r_bt709[3][3] =3D {
-> +		{ 1196,    0, 1841 },
-> +		{ 1196, -219, -547 },
-> +		{ 1196, 2169,    0 },
-> +	};
-
-[ ... ]
-
-> +	regmap_write(rk628->regmap, GRF_CSC_MATRIX_COE12_COE11,
-> +		     ((u16)y2r_bt709[1][2] << 16) | (u16)y2r_bt709[1][1]);
-
-[Severity: Low]
-Does ((u16)y2r_bt709[1][2] << 16) cause signed left-shift undefined
-behavior?
-
-y2r_bt709[1][2] is -547, so (u16)y2r_bt709[1][2] is 0xfddd with bit 15
-set.  It promotes to signed int before shifting left by 16, shifting a 1
-into bit 31 and triggering CONFIG_UBSAN_SHIFT on RK628F whenever YCbCr
-input is enabled.  Casting to (u32)(u16)... before shifting fixes this.
-
-[ ... ]
-
-> +	regmap_write(rk628->regmap, GRF_CSC_CTRL_CON,
-> +		     SW_Y2R_MODE(0) | SW_FROM_CSC_MATRIX_EN(1));
-> +}
-
-[Severity: Medium]
-Should the RK628F YCbCr path also set SW_Y2R_EN(1) and clear SW_R2Y_EN(0)
-in GRF_CSC_CTRL_CON?
-
-GRF_CSC_CTRL_CON is hiword-masked, and the RGB path in this function
-explicitly clears SW_R2Y_EN(0), SW_Y2R_EN(0), and SW_FROM_CSC_MATRIX_EN(0).
-Because this write omits bits 0 and 4, SW_Y2R_EN remains 0 after reset or
-after an RGB mode, which can leave YCbCr-to-RGB conversion bypassed and
-produce wrong colors on LVDS output.
-
-[ ... ]
-
-> +static enum drm_mode_status
-> +rk628_bridge_mode_valid(struct drm_bridge *bridge,
-> +			const struct drm_display_info *info,
-> +			const struct drm_display_mode *mode)
-> +{
-> +	struct rk628 *rk628 =3D bridge_to_rk628(bridge);
-> +	unsigned int max_lvds_clk =3D (rk628->lvds_link_type =3D=3D LVDS_SINGLE=
-_LINK) ?
-> +				    RK628_MAX_LVDS_LINK_CLK_KHZ :
-> +				    2 * RK628_MAX_LVDS_LINK_CLK_KHZ;
-> +
-> +	if (mode->flags & (DRM_MODE_FLAG_INTERLACE | DRM_MODE_FLAG_DBLCLK))
-> +		return MODE_BAD;
-> +
-> +	if (mode->hdisplay < 2 || mode->vdisplay < 2)
-> +		return MODE_BAD;
-
-[Severity: Medium]
-Should rk628_bridge_mode_valid() reject modes whose sync widths or totals
-exceed the scaler timing register field widths?
-
-In rk628_post_process_enable(), DSP_HS_END and DSP_VS_END are 8-bit fields
-(max 255) and DSP_HTOTAL, DSP_VTOTAL, active coordinates, and SW_HRES are
-13-bit fields (max 8191).  Without upper-bound checks here, a custom mode
-or panel timing with wider sync pulses or totals passes validation and
-FIELD_PREP() silently truncates the upper bits, programming broken
-timings.
-
-> +	if (mode->clock < RK628_MIN_HDMI_CLK_KHZ)
-> +		return MODE_CLOCK_LOW;
-> +
-> +	if (mode->clock > min(RK628_MAX_HDMI_CLK_KHZ, max_lvds_clk))
-> +		return MODE_CLOCK_HIGH;
-> +
-> +	return MODE_OK;
-> +}
-
-[Severity: Medium]
-Can rk628_bridge_mode_valid() advertise modes on RK628D that
-rk628_bridge_atomic_check() will always reject?
-
-On RK628D, rk628_bridge_atomic_check() rejects any mode whose clock is not
-within 0.5% of an entry in rk628d_cdr_rates_khz[] and cannot reach a
-higher CDR rate with new_htotal <=3D 4094.  For example, a dual-link mode at
-165000 kHz with htotal =3D 2300 passes mode_valid() as MODE_OK, then fails
-atomic_check() with -EINVAL because scaling to 297000 kHz requires
-htotal =3D 4140.  Checking the RK628D CDR constraint in mode_valid() keeps
-mode probing and atomic commit consistent.
-
-[ ... ]
-
-> +	*num_input_fmts =3D 0;
-> +
-> +	switch (output_fmt) {
-> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
-> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
-> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
-> +	case MEDIA_BUS_FMT_FIXED:
-> +		break;
-> +	default:
-> +		return NULL;
-> +	}
-> +
-> +	input_fmts =3D kmalloc_objs(*input_fmts, 2);
-> +	if (!input_fmts)
-> +		return NULL;
-> +
-> +	input_fmts[0] =3D MEDIA_BUS_FMT_RGB888_1X24;
-> +	input_fmts[1] =3D MEDIA_BUS_FMT_YUV8_1X24;
-> +	*num_input_fmts =3D 2;
-
-[Severity: Low]
-Will a kmalloc_objs() failure here be misreported as -ENOTSUPP instead of
--ENOMEM?
-
-In drivers/gpu/drm/drm_bridge.c:select_bus_fmt_recursive(), the core
-checks !num_in_bus_fmts before !in_bus_fmts:
-
-drivers/gpu/drm/drm_bridge.c:select_bus_fmt_recursive() {
-	...
-	if (!num_in_bus_fmts)
-		return -ENOTSUPP;
-	else if (!in_bus_fmts)
-		return -ENOMEM;
-	...
-}
-
-Returning NULL while *num_input_fmts is still 0 causes format negotiation
-to keep trying fallback formats instead of aborting with -ENOMEM.
-Setting *num_input_fmts =3D 2 before calling kmalloc_objs() avoids this.
-
-[ ... ]
-
-> +	for (i =3D 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
-> +		u32 r =3D rk628d_cdr_rates_khz[i];
-> +
-> +		if (abs((long)adj->clock - (long)r) <=3D adj->clock * 5 / 1000) {
-> +			adj->clock =3D r;
-> +			return 0;
-> +		}
-> +	}
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
-> +		u32 r =3D rk628d_cdr_rates_khz[i];
-> +		u32 new_htotal, extra_hblank;
-> +
-> +		if (r < (u32)adj->clock)
-> +			continue;
-> +
-> +		new_htotal =3D ALIGN(DIV_ROUND_CLOSEST_ULL((u64)r * adj->htotal,
-> +							 adj->clock), 2);
-> +		if (new_htotal > 4094 || new_htotal < adj->htotal)
-> +			continue;
-> +
-> +		extra_hblank =3D new_htotal - adj->htotal;
-> +		adj->clock =3D r;
-> +		adj->hsync_start +=3D extra_hblank / 2;
-> +		adj->hsync_end +=3D extra_hblank / 2;
-> +		adj->htotal =3D new_htotal;
-> +		adj->flags &=3D ~(DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC);
-> +		adj->flags |=3D DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC;
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Should rk628_bridge_atomic_check() call drm_mode_set_crtcinfo(adj, 0)
-after modifying adj->clock and the horizontal timings?
-
-drm_atomic_helper.c:mode_fixup() copies mode (including its pre-populated
-crtc_* fields) into adjusted_mode before calling the bridge chain and
-never recalculates crtc_* afterward.  Leaving adj->crtc_clock and
-adj->crtc_htotal stale corrupts vblank timestamping in
-drm_calc_timestamping_constants() and breaks upstream CRTC drivers that
-program hardware from adjusted_mode.crtc_* (for example
-dcss_crtc_atomic_enable(), which pairs the new htotal with the stale
-crtc_clock).
-
-[ ... ]
-
-> +	struct device_node *port2 __free(device_node) =3D
-> +		of_graph_get_port_by_id(dev->of_node, 2);
-> +	if (port2) {
-> +		dual_order =3D drm_of_lvds_get_dual_link_pixel_order(port1, port2);
-> +		if (dual_order < 0)
-> +			return dev_err_probe(dev, dual_order,
-> +					     "invalid dual-link LVDS port configuration\n");
-
-[Severity: Medium]
-Can this fail probe with -EPIPE on a single-link LVDS board whose DT
-contains an empty port@2 node (for example inherited from a shared .dtsi)?
-
-Ports 0, 3, and 4 are checked via of_graph_get_endpoint_by_regs(), and ep2
-is already looked up just above, but here if (port2) triggers even when
-port@2 has no child endpoint.  drm_of_lvds_get_remote_pixels_type() then
-returns -EPIPE instead of letting the driver select LVDS_SINGLE_LINK.
-
-[ ... ]
-
-> +	ret =3D rk628_power_on(rk628);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_add_action_or_reset(dev, rk628_power_off_action, rk628);
-> +	if (ret)
-> +		return ret;
-
-[ ... ]
-
-> +	return devm_drm_bridge_add(dev, &rk628->bridge);
-> +}
-
-[Severity: High]
-Can unbinding the I2C device while the bridge is attached cause a
-use-after-free of regmap and the other devm-managed resources?
-
-struct rk628 is allocated via devm_drm_bridge_alloc(), so it stays alive
-while attached to an encoder after I2C unbind.  However, regmap, supplies,
-ref_clk, reset_gpio, and rk628_power_off_action() are tied to the I2C
-device devres.  devm_drm_bridge_add() only calls drm_bridge_remove() on
-unbind rather than drm_bridge_unplug(), and the atomic bridge callbacks do
-not guard hardware access with drm_bridge_enter()/drm_bridge_exit():
-
-CPU0                                    CPU1
-rk628_bridge_atomic_enable()
-  rk628_hdmirx_enable()
-    msleep(30)
-                                        i2c unbind
-                                          devres_release_all()
-                                            drm_bridge_remove()
-                                            rk628_power_off_action()
-                                            devm_regmap_release()
-    regmap_read(rk628->regmap, ...)
-      <-- use-after-free
-
-Any subsequent atomic_pre_enable(), atomic_disable(), or
-atomic_post_disable() after unbind will also dereference freed devm
-pointers.  In addition, rk628->powered is read and updated across sleeping
-calls in rk628_power_on()/rk628_power_off() without synchronization
-against rk628_power_off_action(), which can double-disable or leave
-enabled regulators and ref_clk when devres frees them.
-
-Wrapping hardware-accessing bridge callbacks in
-drm_bridge_enter()/drm_bridge_exit(), registering with drm_bridge_add(),
-and calling drm_bridge_unplug() in an i2c_driver.remove() callback would
-drain active callbacks before devres releases the device resources.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214183334.1337=
-80-1-gianfranco.mariotti94@gmail.com?part=3D2
+On 12-12-2026 05:52, Danilo Krummrich wrote:
+> On Fri Dec 11, 2026 at 8:41 PM CET, Sanjay Yadav wrote:
+>> drm_gpuvm_free() calls &drm_gpuvm_ops.vm_free and then drops the
+>> &drm_device reference taken in drm_gpuvm_init(), both in the context of
+>> the last drm_gpuvm_put(). That put may come from atomic context, or from
+>> a driver worker that the &drm_device release path waits for, in which
+>> case dropping the last device reference there deadlocks.
+> GPUVM should not outlive driver unbind, there's no value in having a GPU virtual
+> address space manager after the hardware is gone.
+>
+> I don't see why the final drm_gpuvm_put() should come from atomic context, it
+> should come from IOCTL context (e.g. VM_DESTROY) once the VM is idle or when the
+> device is unbound (i.e. remove()).
+>
+> Now, a driver may defer the destruction through a worker, e.g. from VM_DESTROY
+> for some reason, but it should never come from a worker that DRM device release
+> waits for. It should be a worker that driver unbind (i.e. remove()) waits for.
+>
+> The lifetime model of GPUVM (despite being reference counted due to the lack of
+> alternatives) is *not* shared ownership as in N entities own a GPUVM and it
+> lives as long as there are entities.
+>
+> It is a bounded lifetime model; it lives from VM_CREATE until either an explicit
+> VM_DESTROY or driver unbind.
+>
+> This is true for almost every driver private data structure; drivers have a
+> bounded lifetime model that goes from probe() until remove().
+>
+> Now, I know about the lifetime model of Xe, and that it keeps everything alive
+> beyond driver unbind and therefore has to synchronize access of device resources
+> at the leaves of the call graph and that it certainly can't be changed over
+> night.
+>
+> We discussed this, both on the mailing list and at LPC (see also my talk [1]),
+> and the correct approach for subsystems and drivers in the kernel is to prevent
+> further calls into the driver after driver unbind and destroy driver private
+> data.
+>
+> That said, I am aware that we have to find a solution that works for Xe today,
+> but this patch goes in the opposite direction of how the lifetime model of
+> drivers in the kernel works and I don't want this in the core infrastructure.
+>
+> We should look for workable options to deal with this within Xe.
+>
+> IIUC, currently you have this:
+>
+> 	BO worker:
+> 	  drm_gpuvm_put()
+> 	    xe_vm_free() → queue destroy_work
+> 	    drm_dev_put() → device teardown → wait for BO worker
+>
+> But if you put your own reference count on struct xe_vm, you can do this
+> instead:
+>
+> 	BO worker:
+> 	  last xe_vm_put() → queue destroy_work
+> 	
+> 	destroy_work:
+> 	  drm_gpuvm_put()
+> 	    xe_vm_free() → perform cleanup synchronously
+> 	    drm_dev_put()
+>
+> In this case, Xe retains the initial GPUVM reference until destroy_work runs.
+>
+> [1] https://youtu.be/3A2vGbc_rxs?t=672
+Thanks Danilo, agreed, will drop the gpuvm patch. v5 adds an xe_vm 
+refcount, so xe holds its gpuvm reference until destroy_work,
+which does the final drm_gpuvm_put() from xe_destroy_wq, flushed on 
+remove(). xe_vm_close_and_put() removes all VAs and vm_bos before that,
+so xe's reference is the last gpuvm reference, and will assert that.
