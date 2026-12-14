@@ -2,48 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC823607A5B2
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A45607B1BE
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF9DA10F3BE;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 117B510F3C0;
- Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9FED810F3C0;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5A36710F3BC
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B161541FB1;
+ by tor.source.kernel.org (Postfix) with ESMTP id 9EAAE61F4A;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08FE1F01807;
  Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06D41F01D6D;
- Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239278;
- bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
+ s=k20260515; t=1797239279;
+ bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=GAhVRVSn44wzahr2kJ7gyflww1ug5a+Iq9HEBvs44Smv17Un6Y5DoiiIsD74Vmcon
- y5hsl+4ikyFDrDlP8S9PRTAUr7d/zYXRkN0XB8hlHCvwZtqS01KN/CeMSrp5koQ1mP
- QAXjFQEbhOMo6d3+wvRPCnC84dbWQ2Qukt0t7V/YmC5dpbZKMlnfggGZM4HKhOtS1M
- bLlCr2XXj/n2KyOz0ukORGPbNbQmc8GSPQLFwKLs6n/2EwWr4xOuBUsiAjSRTVUm90
- EfnWXbV3yQ9gweLlX/ObU6miIYxuRRFEGcprx0g+he6OPjqf7E+M1P6CCd5BA5Yg/R
- PCbyxdGTAs2/w==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+ b=ky912eHWuyfAx/jDJWywUQBi0ZQFT42q5lyh1HPftKKCMHWCC2ZLPc6hEnb+ysaLK
+ LvclAUucHXa/HoLeTxa6NSaO875ST/GY74drQMgNNIU0JvTzinGqtQrQ0fPRYRUMW+
+ zouiYsg989ADxLJ28nqH0I4lwQ2Mg/P55cWBKhvjx58F5IHwy7XfLGHexBnGDY78cU
+ YKLTI3CiOkDiMBKLNRdTWkiKnDBs4jsNQx5VjZU2O5+h1O2EUN6xelO4pIp/uzE4bY
+ 3ls65JUr1A9ReXhgd2phkybkZ//fKhwMw1126jdgN+/wdydp0L6VlFdgwlpTEqatOk
+ czlLxT/4ekJaw==
+Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Alex Deucher <alexander.deucher@amd.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
- device
-Message-ID: <20261214-nonchalant-subtle-ocelot-4eb8dd@quoll>
-References: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org, 
+ Jonas Karlman <jonas@kwiboo.se>, linux-arm-kernel@lists.infradead.org, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ linux-amlogic@lists.infradead.org, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
+ Simona Vetter <simona@ffwll.ch>, Jerome Brunet <jbrunet@baylibre.com>
+Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler
+ during bind
+Message-ID: <20261214-warping-tremendous-kelpie-6f4aea@quoll>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,62 +68,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:00:09 +0800, Yuanfu Xie wrote:
-> radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
-> which does not zero the memory, and registers the backlight device
-> before assigning pdata->encoder.  backlight_device_register() creates
-> the sysfs attributes, including actual_brightness and brightness, so
-> userspace can call radeon_legacy_backlight_get_brightness() or
-> radeon_legacy_backlight_update_status() while pdata->encoder still
-> holds uninitialized heap data.  Both callbacks dereference that
-> pointer.  KASAN reports the read, and the same callback then faults
-> on the stale value and kills the accessing task:
+On Sat, 12 Dec 2026 15:38:12 +0800, Yuanfu Xie wrote:
+> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+> meson_dw_hdmi->bridge without checking them, but the handler is
+> runnable long before either is assigned: devm_request_threaded_irq()
+> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+> when the encoder attaches, so it is NULL even after ->bridge itself
+> is valid.
 > 
->  BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->  Read of size 8 at addr ffff888009456000 by task cat/945
->  Call Trace:
->   <TASK>
->   radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->   actual_brightness_show+0x5d/0xc0
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   do_sendfile+0x5a2/0x670
->   __x64_sys_sendfile64+0x142/0x160
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   </TASK>
+> An HPD event latched inside that window wakes the thread and it
+> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+> and the line is requested IRQF_SHARED, so any other device on the line
+> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
 > 
-> Move the assignment of pdata->encoder and the backlight level and
-> polarity setup before backlight_device_register().  The setup reads
-> RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
-> path and does not affect error handling: when registration fails,
-> pdata is still freed as before.
+> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+> after an interrupt raised inside the window:
 > 
-> Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+>   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+>   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+> 
+>   Call Trace:
+>    <TASK>
+>    __mutex_lock+0x104/0x1510
+>    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+>    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+>    irq_thread_fn+0x45/0xb0
+>    irq_thread+0x28f/0x4b0
+>    kthread+0x1dc/0x220
+>    ret_from_fork+0x3ca/0x530
+>    </TASK>
+> 
+> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+> ->bridge->dev are all in place. HPD edges arriving before bind
+> completes are dropped, the same way the Synopsys driver keeps its own
+> HPD handler out until hdmi->bridge.dev is set. A separately posted
+> guard on ->bridge alone does not cover the bridge->dev == NULL crash.
+> 
+> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
+> from unmodified sources. In a QEMU stub environment the window is held open
+> by a kretprobe that busy-waits 3000 ms right after the
+> devm_request_threaded_irq() call in the bind path returns, and a stub
+> module registers a fake platform device for the driver (fake registers on
+> reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
+> and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
+> inside the window. With the unmodified driver and the widened window this
+> crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
+> a page-fault oops). Two further runs crashed at the second consumption
+> point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
+> of them without widening, i.e. the natural window was tried and hit.
+> With only this change applied, the same procedure completes bind() with
+> no report. The patched module build is warning-free with W=1 on the v7.3
+> baseline tree the patch targets. Applied on torvalds/master
+> b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
+> runtime-tested there. A reproducer is available privately on request.
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-> QEMU's ati-vga device (model=rv100) and the radeon module built from
-> the same tree.  The driver was loaded with backlight=1
-> connector_table=2; a kretprobe on backlight_device_register() held the
-> probe for 1 s after registration, and a reader on the second CPU read
-> actual_brightness during that window:
-> 
-> - unmodified driver: KASAN use-after-free in
->   radeon_legacy_backlight_get_brightness() and the subsequent NULL
->   dereference in the same callback, 3/3 runs
-> - with this patch applied: no report and the probe completed, 1/1 run
-> 
-> The module builds with no warnings before and after the patch (W=1 V=1,
-> x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
-> order is unchanged and the patch applies.
-> 
-> A reproducer is available privately on request.
+>  drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 
 You sent multiple independent patches, to multiple independent
