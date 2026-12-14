@@ -2,71 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7BD606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:55:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9CC606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LdV2glEn
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W/zKxHZk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0281310E55A;
-	Mon, 14 Dec 2026 10:55:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A30C710F4CF;
+	Mon, 14 Dec 2026 11:01:29 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EAAA510E52E
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 10:55:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF74010F4EF
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 11:01:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797245724;
+ s=mimecast20190719; t=1797246081;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=E7U6umjpvvTkig2nbLlc7WeSgf2yRdVxWkGuAnmhURw=;
- b=LdV2glEnKIaHfTkR+CKXpvka/+CQCKy7u/rIsvT1r4quRHXvyMYq6hlBZMfcRu87Ns2Lnz
- tPe/NgQpXeBF57URKIHGeDzDSjD9Af1/AHldnuwq7ptQvGIqeVm2VvPPZhte9jxsW+0puJ
- 9Ye8BmSbQQIu+YetJaDwCFi9Dr9CToI=
+ bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
+ b=W/zKxHZk+X4v3BRNTkATFCaZc8uJQ4Qu9H9aODTO0Lt+ptYJar0ncCwS02abomCJ2LghSB
+ RpjfXxCLic/MHWZdlxGFU/o+qfS/2GDT4oteQ1QSmbpCbyAWjoOv2JppwRhi6Ky9jLMc+z
+ +Knf90ukie39X7YV0TEWecOszknPu7k=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-612-I-mrzoXnNUGeBzPA6gH_Fg-1; Mon, 14 Dec 2026 10:55:22 +0000
-X-MC-Unique: I-mrzoXnNUGeBzPA6gH_Fg-1
-X-Mimecast-MFC-AGG-ID: I-mrzoXnNUGeBzPA6gH_Fg_1797245721
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4b764ffc014so24772835e9.0
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 02:55:21 -0800 (PST)
+ us-mta-282-bqEieBaAPhezYYFhRgBYwA-1; Mon, 14 Dec 2026 11:01:19 +0000
+X-MC-Unique: bqEieBaAPhezYYFhRgBYwA-1
+X-Mimecast-MFC-AGG-ID: bqEieBaAPhezYYFhRgBYwA_1797246078
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4bc3441999fso16196425e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:01:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797245721; x=1797850521;
+ d=1e100.net; s=20260707; t=1797246078; x=1797850878;
  h=content-type:mime-version:message-id:date:references:in-reply-to
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=E7U6umjpvvTkig2nbLlc7WeSgf2yRdVxWkGuAnmhURw=;
- b=dvNghWqBi4Omu2+nCq6U5e62/TNiiGHQAw3Cw4c7w+0AxdVFgvLajAky23Blk2X1UG
- g9GUPIBVg8TzdXWGPbbsNxqX8pV7D3HRUNWljBKjgoGteUfXvBSMvZWu9nl5uetimkx2
- p1gQVQZfeSXbtfX0E8wg514l+L2QmQ43crv+USrMQMS4nYUp/YNpKDQGZKtpjzetEAs0
- QF+sfMTH7V7Pc+p+Sf8GwqvnNhDzQHxNM8YV8W4+lkDot3B28iKfUNYKkt/oEFRE6gd1
- NtosVN3HvE5HkqcPPlMdjReZXroHsIFOa25vkO+JLpyYOTGlIwThN6RODGN/Wh8PYYPb
- aT6g==
+ bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
+ b=BQS/lXr3ghiMncOcZV7kQ/vThHwcmPmRKjriNP2HWZQXZ0IP7KgMTagHeoFRs0P9s4
+ KATtbuXO5mWwJrpV00Pql29+E2mit+bxFKKlmg901aKfUpDBbotjBHFnd+F8IT5GO+jT
+ 9ripHtXVmYoz5Yb9fnBmfCxoiCdjNSuS+g96GHP0jwkgx/HwdUzDdWZ7U443S5Z6jMfx
+ Ckr0zwGgn5DHJjd2TUbTdrqNovFsMSUEdv60OdtNS4hHw6aRA6ODjxO+jb4Wku7OxC6/
+ 5ilkloCaLPHCel64PAMdvXdmBRGA23uOnDeY0El9Aw6pxKHoiLRNS63t7qoCni89AD4H
+ SPtg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHIWY2k9r6/+tIE6DbXXavFlH7rIk9Ja3sahB01bnohq8oHWvxJhUya8U8RKIfg94XbT5uje1Eo9Uk=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8Qq679yw3P6KfcOTMlY1uljCoOW8VE96bUPHoBmpCTUGd3F4eo
- 03tu2TveNpJRRA7NO2HanlIT4NAsZ7o6L94UgQFoCcKC/fYdwXhB72Sb2vxbWFgKMCYbclFFvjQ
- k1AL27mM2neiEgMYaqLp8IjdF/Wb4DJsZqGho3K8yb3Kt64hwIqP464EGXTfbpkQ+u1Zxqg==
-X-Gm-Gg: AZFdTZc887spZN8Cd/OprV3HKURF3K4Rnt0c7QiDg3bp63iFqTBAiCCjcjQZ4Xr4mSY
- 7hDnELVvKw5ZHfBMcG3ZSLYJPeFcBJfjeKCqSdnrufdDpKIdDOrnVMuzld36HvAv+0+i6GYgtUA
- 8id1Lr53PbY4BaeP6HwX5IEmgbIPAAnYjQOm7i90Hc9feF7phwELNUNo2b6fMpAt2mL8+X8W3vL
- 66hmZHh7I8+/2L6tSRmZcfpJJ/xA+00iUS+T6ZHJnO2+zcy6NKIwOYdrLqS7voJVKauFMduqpp5
- oJHAqwGLhqgolXRgMHmtCHcPz3ATBa6R4oYS/gqV5UUZ9n9hwj28tpZdgcvzKWZrvFdGvyusuOO
- g+173MVE0XTB5bXDw6DRK3I/TnewpbSB2+Kp9fzEm5Zg8nTo5mMgQ6XTE05he9uv0umHl4gEvR3
- Ze+a8VxZWqiEIfX9pgmExG5MtzZuQ9N+PHPHKDEGg=
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id
- 5b1f17b1804b1-4bc368171bdmr114331705e9.1.1797245720711; 
- Mon, 14 Dec 2026 02:55:20 -0800 (PST)
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id
- 5b1f17b1804b1-4bc368171bdmr114331285e9.1.1797245720258; 
- Mon, 14 Dec 2026 02:55:20 -0800 (PST)
+ AL+hErEaVMLSHRNzpDYggHhH5hhRBzoRiWC/3VeHcMvp+221CCe7TQ4IJ3uCTY0/EmgPD+5oFPVeP6HA304=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/JHUTGTBjiCUSTo2bYniDMrkUJcK0OOwIOU4cg03IeC71Nlydp
+ 1I8JeRCPkNc/gq/J2ywhX8eKQFBn9wNLRsrpYGuZTkNAVCMq4s9sCSRQK7MuKXYikaamAffpebR
+ 799cL4CIdh7YWa0vWcMX9ZaILg9vx1q72JG9GwXMIWzCgYhBa8ir6xCKSl25DKE5MSQZLrQ==
+X-Gm-Gg: AZFdTZd5NRIbS6md6+X2e0czxN7rHvEtIQ7S56rC+j/BFMCmaNtDGC23UxbZLsrXnGu
+ Xtr8SRF9P+MJr0WA72ag8zqXibXTEfF0SMsNt7nBiiw/jeTEQ/c2HkHuXGjDNZxJyIVs8Aiw+Zs
+ E8vIlrYxMixelfEcwkVgyo69DhHnn+Pi3iiZG8BOdZ0FXccpaq3EEaIBQ3NsaD5G/64Kn4mXjza
+ 3D3/kQI1JakG9eCgAuQ10YhsDQSfqkF6JQtJR6xjqUZz62vPEdxmWCleJwd7onEfnmHnKFzDmma
+ 5p9getRniG6H9NhKtJNkKgiFBGrdiyl4VX3+5/jjyMxRnu2+Zpt/Ib175ksr0KqlYhmuEcXgxmO
+ CZ2z+6oDdW7VPHLIxlX/DWgb0a3Xh50GKYj3EV7Et0yGWrS4r2i/AL/Fa7vUXrournzPXXzZBZQ
+ VVyM/Lb/W8foF5eYkFudBqHBc+xRbZfub3E+PIcTQ=
+X-Received: by 2002:a05:600c:c4a7:b0:4bd:7fd6:e23d with SMTP id
+ 5b1f17b1804b1-4bd7fd6e387mr64761345e9.4.1797246077788; 
+ Mon, 14 Dec 2026 03:01:17 -0800 (PST)
+X-Received: by 2002:a05:600c:c4a7:b0:4bd:7fd6:e23d with SMTP id
+ 5b1f17b1804b1-4bd7fd6e387mr64760755e9.4.1797246077101; 
+ Mon, 14 Dec 2026 03:01:17 -0800 (PST)
 Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64cc9cab3sm9417193f8f.36.2026.12.14.02.55.19
+ 5b1f17b1804b1-4bc393c6576sm83056045e9.0.2026.12.14.03.01.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 02:55:19 -0800 (PST)
+ Mon, 14 Dec 2026 03:01:15 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: Mikhail Rudenko <xyzzy@yandex-team.ru>, Ard Biesheuvel
  <ardb@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas
@@ -79,17 +79,17 @@ To: Mikhail Rudenko <xyzzy@yandex-team.ru>, Ard Biesheuvel
 Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
  linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: Re: [PATCH v3 1/3] efi: earlycon: unmap framebuffer when the
- console is unregistered
-In-Reply-To: <20261210-efi-earlycon-v3-1-126a3425417c@yandex-team.ru>
+Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
+ before mapping
+In-Reply-To: <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
 References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-1-126a3425417c@yandex-team.ru>
-Date: Mon, 14 Dec 2026 11:55:18 +0100
-Message-ID: <xlv1zeu8nnc9.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
+Date: Mon, 14 Dec 2026 12:01:14 +0100
+Message-ID: <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 97ebe1zPM8foxdYGJx78__VW8g8U79hdQTz14y_e44k_1797245721
+X-Mimecast-MFC-PROC-ID: bYhC1sNBK3NWyAktDPGgaW0YToQI4QKWNaHot8QCzz0_1797246078
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -112,16 +112,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
 
-Hello Mikhail,
+> efifb and simplefb acquire their framebuffer apertures after mapping the
+> framebuffer. Move acquisition ahead of mapping, so each driver claims
+> the range before accessing it.
+>
+> Also check the framebuffer size against the memory resource before
+> simpledrm acquires the aperture.
+>
 
-> EFI earlycon currently unmaps its framebuffer at a late initcall only if
-> the boot console has already been unregistered. With keep_bootcon, the
-> console is still registered at that point, so the mapping is retained.
->
-> Move the unmap to the console exit callback. This ties the mapping's
-> lifetime to the console's lifetime and releases it after console writers
-> have stopped.
->
+I think is better if you split the simpledrm change as a separate patch.
+Usually Helge merge the fbdev patches and the simpledrm change will go
+through drm-misc.
+
 > Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 > ---
 
