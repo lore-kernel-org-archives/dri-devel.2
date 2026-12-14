@@ -2,139 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D087606A339
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D7E606A693
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMVXke2M;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VEqe2LYl
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=r8GIUMyI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8674910F46F;
-	Mon, 14 Dec 2026 11:23:35 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EFC0F10F467
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 11:23:23 +0000 (UTC)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEBHLW4039225
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 11:23:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=; b=SMVXke2Mw3ZQfWbR
- Q2DDkH0Exs8LYn6SfpyyKYwTECS3/xw3z1Syni6tolG3uIEJkrjrJL+rdl072iUU
- SHdOfJ2dTYWSluG5z3juc7x6ksJdVSnol6fx3evZwvEm4x9P/DnvygRjHBlRpOF3
- B62WFNSJOe01veqlDPl1lTtAMnisXAvP/+zugn3Jy6CTLGr7ok8aj/n/h83w3o3o
- QzDz1XMGwAK0GjLgUrpdZKcfB7OlL4KUbhEfoqt0c7WWaFXZ3+CgtfIqyr8qxFtq
- 7JU92PVn4XRh+7aHjqEL7ZbG6bCKlkw0HJHkHQUETIXEMGhqwYUeevGXPPnkXD5J
- nFBGRA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjda2gkdr-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 11:23:23 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-55eda8eedfeso16942941cf.0
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:23:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797247402; x=1797852202;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :references:cc:to:subject:from:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=;
- b=VEqe2LYlYXoLaRdQqlM65WovjsQcJ62kMAAU6elSQle7VWRAwwKw21nAqyx4X88wlR
- JNcYmxBhHL7HyzzHs2eZ6QMsu4q7RZX6yjG9kfR0zexOpjfb09hPqbPsCeX2O//BIC14
- 8N8sMY/anGQxPGjR2jJ/KtZokqlw8R6DIa4dBDXX3IfWz9OvcgjdLlyFaUu00+mkkR0q
- bN28Eh3VqeZSU/Lp8k0y2TTbnAO49bk5YOZvf6cgL73u1SIfv0egxKxEphfKOy8FMnZM
- 2ErzZue0XEXaeBoCzRqa3HftoVaEOUDkKS6sCE6ALIzVb3gNnVgV2HLDXoJFGhKUByFU
- KNlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797247402; x=1797852202;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :references:cc:to:subject:from:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=;
- b=ubVLBL7hJaxGgtx4qb68V7Chl+B13MHIyGDvrEPdcb5FtR1CBtDVKwkHCK6+/XtD07
- Ux5JvXgz0Jbb8dXi3IImetO5F9uMWqUrgwper7toueAorwuwKgp7imHt3UHJnSzGHFoQ
- v97tWHxj1rA+3juyxL49x5epAfSQXCz+3ZECrGJs77+FI1NE85benC0TvEU2MgKxucSi
- DDDeElhkggOcXTfORRU6btLwLQdh206Tupf+cp1HYEoXfkvTW56v2RnGKbD22wEZux5n
- xa3mcfzpzuQD5p47+GWEpuEdrk6QG7TCJFQYKgPufZPkmI33nyerbSo79lq/xnZQ6Il4
- 8WVA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEhqLPvBvtwuyBTY7UedgMm6VxFkhopWG0yTHMeBab/gkniN1WpFkkEkr7T1IyPusOC+1GnxKbyC+s=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9tHlK538uZvJuaVZTrbNGATH47EdWmiNwqMa6Qw+bFmIpED+FK
- tPxWp6JE2ierbrx60YnSVAA419OnRLTTlIf0TnTL306sKtl+K+x0J4CXRmQujFWPxGAmSrC351I
- g+RWKkpHzAu/zk120DpenW6nSb9zxa9cjQIcUE3bDxsZZ2TMmbzPQFzsRyKmMH0IZ796a608=
-X-Gm-Gg: AZFdTZc5IPd2141vZkx38Pe+r3PZ+673pJM3dXSLm0MOAy8FGhuahjUXkCpru2rhffJ
- GcRkmmbf05gMSWqjO9rMjx8Y0oz1xZ2NlLc5cdfl3GQ8/jWcgBGgj2Y6lp1YTgQGhqR6MSKj36m
- bv7HNzT8QUaJ8eZsH/2thoWP4HjJOzf6WnUL+cb/mFULDZbpv3h/e5w0MUwfeCZKLT5Z+Ns/vLz
- NStLuaSDyJ43Ad7YItfyx9k+sQrS/yZLegCNy+ZP4M1hBlIITlKnxWbCDJ8jG99aa2mKclcUnXe
- dXjeEuialG3l24YMOBlhC+1WeQC/MjyoAUxdMds/adBGxEBonrSYi/VE9uz+ZIEqY+thCv0mwKb
- A3jsYsL8cvJMovFqrUYaZFQQo9fdu4zZ8Ne2VqGLG3jCO2Q7KQY/2SHQHbZRcngIVzVAM3j2AJH
- KlhR06lw==
-X-Received: by 2002:ac8:5e0e:0:b0:55d:84c7:7d7e with SMTP id
- d75a77b69052e-55eab574374mr121754271cf.23.1797247401829; 
- Mon, 14 Dec 2026 03:23:21 -0800 (PST)
-X-Received: by 2002:ac8:5e0e:0:b0:55d:84c7:7d7e with SMTP id
- d75a77b69052e-55eab574374mr121753851cf.23.1797247401328; 
- Mon, 14 Dec 2026 03:23:21 -0800 (PST)
-Received: from [10.40.99.77] ([78.108.130.194])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c40e0faa0dsm2049985a12.32.2026.12.14.03.23.20
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 03:23:20 -0800 (PST)
-Message-ID: <b487a92d-3cc4-4086-a265-e823ac8e2bcc@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:23:19 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0B04810E611;
+	Mon, 14 Dec 2026 11:25:32 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010006.outbound.protection.outlook.com [52.101.46.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AF13910E611;
+ Mon, 14 Dec 2026 11:25:25 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=p/DMToNi1jMFvZHxbZVRdyQqCVU+9dE9VukQ0/H786G6isS7DiRE5ysHlRyXFU4G+yfDtuTD96+5SKpc1cKp3Wy42V9FUEeVjlL++4igyoToG62DWfyARNgHywCB4v/v3ALGq1qZnbh4Ssl/0/qBcBZ/MHp61f55iGDKX3/YTn8CvSas2dIpYBuF+gAB3ROd6dUVNmMwJ5Hfm+IYlLYWX01tkHbnBmaBsAHlGGMgtJhbcbOqfE5R4pTdwzzbdERbJjIx1rEJmbpOhW5dshw4HHLgwuehnnZhZNNk8FCwu3H5SHRgOdsthzHKpXmuJV5IqGQTdvAz6XDfCA5QyfZqrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dZKgsJZ1GIj9R0/mUe9TmCiRpwRt5UP15Gp833c7XXk=;
+ b=sTVVA3M8UBo4Hy2I8+FmHmcCaEQN00OOZmclM/hEGUZRZQysEh6e8HoOgPyLUda74l0zFrhFSg2i2vJJZ8ab/kXvOprCMupVm8FGJ96d0WmnXtnVaVMjCs3aTcsSA0NisU7+SrU5WzIZVbG6eYlh6vSEof6DiliJf2lZHvdFNu3wdEX+XETBZQQ0ZSt/p42TW/+Vl2zMD1tONuLZVan+fafYEfvnop3NRGCenMOWKVac3B035SzDN2dXpmVAyZut+et8K67aDt8vCJK1p9Irrx5JIMIlD98exXPh13ZihhpZRFxqfRybwMXDR8Hf+WccN4bHbt5xtC3c2lwFWBmNkg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dZKgsJZ1GIj9R0/mUe9TmCiRpwRt5UP15Gp833c7XXk=;
+ b=r8GIUMyIqCoFXXUY9sNW/O82pqsaxpJ+Wk20XpT+7LO1/Xfsa20KBSuJ4nBwjRgXYbxkIBCK7bZ9Jcb4GcPogW0yuhn754LwyLqGeCF8Y1QK3qsEtoiPLhWJ15vjLsVXFBZLHDhUUGBX8jok7aAGM9VEyS87n/+xWl2WxlNr/1bxSrSJd/q90rZ37xfI+iPW1sERU8oQaEMK58QUE3ywClS2yD4Lw8SoTJ6CXuP/JW8eylBH03M5lbkdR28eQ7HS4I8uJkyxlhynhTsMNlcWXMuAf+54bXKM+fy633OSUmicqhpt5t9eLAi50EioJiJL1bNSVP1lB2OIpqEgYBoKZw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
+ by PH7PR12MB6610.namprd12.prod.outlook.com (2603:10b6:510:212::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 11:25:21 +0000
+Received: from DS0PR12MB9322.namprd12.prod.outlook.com
+ ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
+ ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 11:25:21 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 20:25:18 +0900
+Message-Id: <DNKF2NMMQN5G.Y8YU6TIZ6R4F@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v2 03/17] gpu: nova-core: gsp: add the GSP_INIT command
+ and its reply
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
+ <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
+In-Reply-To: <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
+X-ClientProxiedBy: TYCP301CA0012.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:386::10) To DS0PR12MB9322.namprd12.prod.outlook.com
+ (2603:10b6:8:1bd::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: Re: Plan to fix nvidia_wmi_ec backlight issues, help wanted
-To: Armin Wolf <W_Armin@gmx.de>, Daniel Dadap <ddadap@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- linux-fbdev@vger.kernel.org, linux-acpi <linux-acpi@vger.kernel.org>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
-References: <f10c039b-e9ef-4aae-8291-8f1e71074586@oss.qualcomm.com>
- <afoR5jUHLPXpYJ8a@ddadap-lakeline.nvidia.com>
- <8542a7cd-2be7-4c51-b843-658d312ad1c8@gmx.de>
-Content-Language: en-US, nl
-In-Reply-To: <8542a7cd-2be7-4c51-b843-658d312ad1c8@gmx.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=L/mI0OT8 c=1 sm=1 tr=0 ts=6b1fd1ab cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=rrvG0T/C2D967D07Ol03YQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=GHR8O2WEAAAA:20 a=e5mUnYsNAAAA:8 a=iox4zFpeAAAA:8
- a=y0RUXVbT2wVl6FlTPagA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22 a=Vxmtnl_E_bksehYqCbjh:22 a=WzC6qhA0u3u7Ye7llzcV:22
-X-Proofpoint-ORIG-GUID: CZFrasVMKbyFa8ZTHwuQAWGprmvLSMpl
-X-Proofpoint-GUID: CZFrasVMKbyFa8ZTHwuQAWGprmvLSMpl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX3d2iQC7LixCD
- obmoq+y/MmZg86gESwFBB5O9O1E8zVZSq0MnJnJTvgmeR0ur0ECG0bh0acKK6E3nnqvpoNwDUmB
- Hn0FiVaUUqLVSzGGWKxRAt9+1oQQO7zl4HWwuD5e/FTxX9FlrgeiUXKWd/Why8LelZsPYAKfs8p
- YGEIJYAjYmNAUpKCWSSIXn4v5jog9zSQ7XWKUMhE/nTcy3f0bd7HFyfaJklmv/i+IrlUKvbAYz5
- kGPCwxlKTOiQzrT+xAPlOQrnpIwJSIDhWOr3y/hKRZUkxwJVpHnsxwpQElfKqZsEHyAawPZXsON
- QWsQr+LFM4u5pKPeSP8dTBiRJN2VPPJpG1YfCz4NyRC536lG9yRAV3+BD8hVMLwWqW6B2I0iaTx
- RkuEt6tI8Vg9kHeoIqW7EGw0lzRKOyVaIy53Eguc7QrMRqm1Y5eFKLa0Ox+fX8Z15Pt9Y47uQaj
- 8K8IjRjMYeh/CkOwH9w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX+R6O6HzVFkew
- OyKr/O3YUubKmadkWrSAmRFBgm/e3qXfsnxO8cTJGAJ9GxZCy5YRovIksrLZjXPRHH/HeR2iuLE
- C4BiPZO4JyisyuozsFSv2qdcRihludY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 phishscore=0
- clxscore=1015 malwarescore=0 priorityscore=1501 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140045
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|PH7PR12MB6610:EE_
+X-MS-Office365-Filtering-Correlation-Id: 51f96f81-a3ec-46b1-1380-08df59d4f07b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|18002099003|22082099003|921020|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261021123027099003|261021135927099003|261021121427099003|261022113327099003|261022075727099003|261022105027099003|261009223027099003|6133799003|4143699003|11063799006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: HhyzQOugQGXQJcvlpeqDf0VKygc0NYdL18jDxErImadqVgWLWOcPXrs/2ZoLWcOsSaskxLdUuP6mnCGSGAQVl4pjYfEv4SYxIpsUisylexONn42jFlKnYMEm3towmGqDVgjkpxQqn3Gw9rzZEBqM5mtrmLLxX4JOVTyC7iTfpXUPT6wtiFIXTACpSOpKhCVZbbioarsXBOGiEFJrgQj6hC1B89umvObcHHwMFNxtSyNpaq+G8ieUAtNWj4uxJp+CrIYNgIuMCBnyYc5aoyfCMbMGTIPozzzydmmN9QcwgHLlbXEaWhxCmBYRo9/CzgrL4nxV0Pt4RyFHGNs2rzKgOSdAj8bZIpclGqquPu4waCZ172st1jnUlDqCjr+CCP42N8k4E2grGwzDk4aPI3npRV2Dxetzabmb/jmj5K/MgfsxUWYiY+GQOSrb7819b7gylj9E/5AnRmQYZlRxi3YMMt5nKouaLELz8Oa1D6MWBdVeAlk+Zvu1yy9kE58bKt4n5f7IAMZHkLxhJjiz6H5Z86I0Tb3MXZBzwcKeFEhO4NjkfthIhbO+VhG8AtdiV/PMWZgyTsD2yGyCId0azt7eExBI+fgyAEdpavKqlxaCjjIDfwosKfV5NHfspT4VSjI/4sBvTDWZXZMnV0hRh3wx7ieSpt0rtyRhaXvIs0sZy8Yzzq8ZGpIX+VXOjzyF+qD8dCrNK1NeYoJR6mHGqwGUDA==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB9322.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021123027099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022075727099003)(261022105027099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(13003099007)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dEdzM1huZnh0MGlQWTc1Q0h5VVM0U0ZSZFRNb0FPaU1FM1V4NFZhUEsreURm?=
+ =?utf-8?B?YUwyZkdVbXYxY2xVb01ENXhxamQxY1FLWnZ3cUd3SkFORUpkdmFUdU1QenZp?=
+ =?utf-8?B?eWRiUnlGRk5BZStEMXRYUjEzSWlCdm1IZjAzQUhjcVpKVEdabWRxWjMrbENu?=
+ =?utf-8?B?NWgrSWZhMmFZR0lnVTF6aVNVN1l6SmhTYTJscDR1dHRXQ1kwam1zVzJpV3hG?=
+ =?utf-8?B?engwRmcvekhHa2NzQVpDVG4vT3pDVVpBa2lncVdncEdldkJoWGRaUmlVZEd5?=
+ =?utf-8?B?UGk4QitvUElGaGJhTEpPVHduY281WFJGdy8xUmQxRFQ5TUZWWi9CK01LalYr?=
+ =?utf-8?B?UmpFN3hOT0UyM3NzT1BDY1F2cFI3bEVSNWRKbmhtcEJaclUrRU9Yd3RNd3lJ?=
+ =?utf-8?B?R2tuSkVrYXZnSHlTOUI0WDh3MmRVU3Jhc1ZpclRCS2xiazBBcGE4YmVlallq?=
+ =?utf-8?B?YjFGYkEwSXpwdHdDZ212WGExMTJtRTFnSGdJc2Y4RGNzTmNDcmxXN2hheDJ1?=
+ =?utf-8?B?TDM5SENSNGVJNkxkQ0JtVEVGK05lRHNteEExODVIeENYVTdyUVl3Zk9Yd1N0?=
+ =?utf-8?B?emtCUGRMamdNZmN6TFlvVmNIYXdUb3krWHpLSE5IOXZKM1FzQnFMOGpBdm1l?=
+ =?utf-8?B?dkFpZitWYmpGTEVsSFJzUnVSeFhRNjBLcTdYS1ZzaVhKcTl2a3RuR3VGL0t1?=
+ =?utf-8?B?SjNUaENzZmRxTGtZdEZKTUZ6Rzg2bHZDaHBnRTZtQXRsdFZ1STlqYzdEWk9h?=
+ =?utf-8?B?b1hMaGdqVkFma1VqdFhRc2tZUlBSZytiakJ6SHY3cW50UERWMG51SU43WFFO?=
+ =?utf-8?B?Rm8rU2d0VHlENE5Vb2x1VlFvNTJJa2pBcEVOSDY0RWkyWkdZNEdaSUs5SGhJ?=
+ =?utf-8?B?UVhhTE1PRDZieEEyN0wxODYxenZoazgyc3o3QlkxNDBidFJ5RVg5endDZ1o1?=
+ =?utf-8?B?Y3ZWQjFnMWtxOHRJaTE0ZmFNQUJwRVBhd2RaaUg2am1CaTZWeEw4SWs5aW5x?=
+ =?utf-8?B?clZKYlU2SUN4S1pqQ3NYejYwbXFYM25MTDlXVi9zemZIcmFVRHA1Z3d4ZWZ6?=
+ =?utf-8?B?YW95c29yMDVZeDcyZ3ZXMzRyZ3NLcGlhMVV0NXVkei9zSENwRGNtdEZITUZz?=
+ =?utf-8?B?ZUd3aEZRTzZjRFdiS3lzTFVMNDRGR1A5bUtIV3ZTWVVrcFhrQVpmdnJwcWxh?=
+ =?utf-8?B?eFhxSXBWcTFtSjdiMjh3SzNHKzFIUFNOcHVCa3l4eG1nbi9DWjNxbWxPNG44?=
+ =?utf-8?B?MXBuNkF0KzZoNkZvazlFRWNEK0V1VkRnWjVkM3hicmo5NklRYjkxQTUwSCtx?=
+ =?utf-8?B?Q01QblZ1djFlRVdOaTJoZVFSdGVzVHYxZnYxTGxBTThGZmUzTkd4eEhmWmY0?=
+ =?utf-8?B?T3lxN0FnT3FtbGhBMjRHT1pFYTZNUkdyU1E5Q2hSeUlVMXAxekY0bTd5UkRx?=
+ =?utf-8?B?aTgzdDlEWG50MXFGOVA4K0pvakUvM05vZ2FzdmZCeTRZWll0dmRIWDhkQjNP?=
+ =?utf-8?B?VUlVdjdJL0NDczkzMEU2Q3pGc3N5QWdKZzZpVnBNUDg3WjZiK3hOUk1BSUhQ?=
+ =?utf-8?B?Sml4L0NTN0x1L0dtb1RKRjFuN2hieVhqd2RKMWZXS0xMaWdtbkh5RG9UVWJX?=
+ =?utf-8?B?dmNBSFRHYmZoQXhPZVoxcVNydGJrR0tzcHZjSGFxU25EY09nY3Z4VFJnOXd5?=
+ =?utf-8?B?dklyZGRuSTNzTVhlakVFbXZmSldlRFgxMEJmZ1RhdmhSNVZCc1NtN01PWXFH?=
+ =?utf-8?B?cVhoelFqLzMydVkvZm0rNTZOZ3pGeEs1aVBndDZqTXZUN2pIVDZQQmtnb2NM?=
+ =?utf-8?B?RERMR3ZHMWcwZUlGblRXSXhjQjlFQ1UwTnFnU0FEWWROZEJlNUNmSURhVElo?=
+ =?utf-8?B?UzZJRU9NQkpKMEZvQ0dMNkdVTUg5VElRbkJtdTd4K1NHVENQaUdBWGN6U3Vq?=
+ =?utf-8?B?ZWZHcERZd0pXclZmY1hhQmhpM1ZNWFZSaVgyVmlmeVZDaTFVMFp6ck9YS0FS?=
+ =?utf-8?B?KytqTnR5Y2ZJbnpEeEp1SFRBR0RENkxIODFEN3luem11NjIxRlZ1ckp3VXlj?=
+ =?utf-8?B?WFVyOUw3RDJ2RitHZTE3ZGpoUWxKcldaYklYMFNBc0NvY1d0cW9YejNnZ2hs?=
+ =?utf-8?B?Y3pRaXBoclZOSXJScDB2allvVU9tTGJEeGpHbTlQWkc1TEVoSjUrK3Fxc00y?=
+ =?utf-8?B?OU9jR2dSVUN4QXQ1aUpnSjJHU1FaNVpDaXJhcEdpekdUdnNxWXY1bGl6Q1Zs?=
+ =?utf-8?B?cFpYNVJWZ2RFSnBMaXgwTDFmaittRUo4cmYyc3EzVHhaUnU0TWRoTUR4QnB2?=
+ =?utf-8?B?Sm8wRWhsenp5d0pHSERJVjYrdmdGK2lPWDNTbUFtcUhUaDhrZjlUbG55dWMy?=
+ =?utf-8?Q?BWKJq6rOvZclfUsJMLlKLkgsfHG24j9NhIKPAPYSKlHsU?=
+X-MS-Exchange-AntiSpam-MessageData-1: TS2Bl96AtB/nbQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51f96f81-a3ec-46b1-1380-08df59d4f07b
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 11:25:21.4984 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1qfw44sTAB1OYIVssd5iwQL19pfrOoFbIOoAa4b7Nc7JtyA3Rulv57gWSVGk1hWtIuOyEytc20sHiUU4GnQeBg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6610
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,196 +146,324 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Fri Dec 11, 2026 at 3:09 PM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> The r000 boot protocol replaces the system-info, registry and
+> static-info RPC commands with one GMC command, GSP_INIT, whose payload
+> is an NVKV stream of key-value pairs. GSP-RM answers it once it has
+> finished starting, with the static GPU configuration.
+>
+> Nova-core has the NVKV codec and the GSP_INIT schemas. It has no code
+> that fills the request schema in from the PCI device, and no code that
+> decodes the reply into the static configuration type that the boot
+> sequence returns.
+>
+> Add the GSP_INIT command, whose variable payload is the encoded request,
+> and decode its reply into the static configuration type, so that the
+> rest of the driver reads the same configuration whichever firmware
+> reported it.
+>
+> The request carries the registry keys that the r570 registry command
+> sends, and it reports the architecture that the kernel is built for.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> [acourbot: declare `REGISTRY_ENTRIES` as const `Key`s.]
+> [acourbot: avoid double-copy in `read`.]
+> [acourbot: use `CStr` in `RegKey::new`.]
+> [acourbot: return fixed-size arrays from `GspInitResponse`.]
+> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp/cmdq/gmc.rs     |   7 +-
+>  drivers/gpu/nova-core/gsp/commands.rs     |   3 +
+>  drivers/gpu/nova-core/gsp/commands/gmc.rs | 132 +++++++++++++++++++
+>  drivers/gpu/nova-core/gsp/fw/commands.rs  | 209 ++++++++++++++++++++++++=
+++++--
+>  drivers/gpu/nova-core/sbuffer.rs          |   2 -
+>  5 files changed, 336 insertions(+), 17 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-cor=
+e/gsp/cmdq/gmc.rs
+> index 8de8e93ddd7f..fe02773b1cd6 100644
+> --- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+> +++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+> @@ -29,13 +29,18 @@
+>          fw::{
+>              GmcApiHeader,
+>              GmcCommandId,
+> -            GspMsgElement, //
+> +            GspMsgElement,
+> +            GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
+>          },
+>          GSP_PAGE_SIZE,
+>      },
+>      sbuffer::SBufferIter,
+>  };
+> =20
+> +/// Maximum size in bytes of a GMC message payload.
+> +pub(crate) const GMC_MAX_PAYLOAD_SIZE: usize =3D
+> +    GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<GspMsgElement>() - size_o=
+f::<GmcApiHeader>();
+> +
+>  /// Trait implemented by types representing a GMC command to send to the=
+ GSP.
+>  ///
+>  /// The main purpose of this trait is to provide [`Cmdq`] with the infor=
+mation it needs to send
+> diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-cor=
+e/gsp/commands.rs
+> index 91f63f704e55..b48cf30978cf 100644
+> --- a/drivers/gpu/nova-core/gsp/commands.rs
+> +++ b/drivers/gpu/nova-core/gsp/commands.rs
+> @@ -1,6 +1,9 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
+AFFILIATES. All rights reserved.
+> =20
+> +// The r570 firmware does not use GMC.
+> +#[expect(dead_code)]
+> +pub(crate) mod gmc;
+>  pub(crate) mod rpc;
+> =20
+>  use core::{
+> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
+-core/gsp/commands/gmc.rs
+> new file mode 100644
+> index 000000000000..b0058398b3d0
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> @@ -0,0 +1,132 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFIL=
+IATES. All rights reserved.
+> +
+> +//! GMC (GPU Management Controller) API commands.
+> +
+> +use core::convert::Infallible;
+> +
+> +use kernel::{
+> +    device,
+> +    pci,
+> +    prelude::*,
+> +    time::Delta, //
+> +};
+> +
+> +use crate::{
+> +    gpu::Chipset,
+> +    gsp::{
+> +        cmdq::gmc::{
+> +            CommandToGsp,
+> +            MessageFromGsp,
+> +            GMC_MAX_PAYLOAD_SIZE, //
+> +        },
+> +        commands::GspStaticInfo,
+> +        fw::{
+> +            commands::{
+> +                GspInitRequest,
+> +                GspInitResponseSchema, //
+> +            },
+> +            GmcCommandId, //
+> +        },
+> +        nvkv::{
+> +            Decoder,
+> +            Encodable,
+> +            Encoder,
+> +            Schema,
+> +            UnknownKeyPolicy, //
+> +        },
+> +    },
+> +    sbuffer::SBufferIter,
+> +};
+> +
+> +/// The `GSP_INIT` command, which carries the system information and reg=
+istry keys to GSP-RM.
+> +///
+> +/// GSP-RM answers it with the static GPU configuration once it has fini=
+shed starting.
+> +pub(crate) struct GspInit {
+> +    /// The NVKV-encoded request.
+> +    payload: KVVec<u64>,
+> +}
+> +
+> +impl GspInit {
+> +    /// Builds the request for `pdev`.
+> +    ///
+> +    /// # Errors
+> +    ///
+> +    /// - `ENOMEM` if the request or the encoder buffer cannot be alloca=
+ted.
+> +    pub(crate) fn new(
+> +        pdev: &pci::Device<device::Bound>,
+> +        chipset: Chipset,
+> +        sys_timer_offset_ns: u64,
+> +    ) -> Result<Self> {
+> +        let mut encoder =3D Encoder::new();
+> +        GspInitRequest::new(pdev, chipset, sys_timer_offset_ns)?.encode(=
+&mut encoder)?;
+> +
+> +        Ok(Self {
+> +            payload: encoder.finish(),
+> +        })
+> +    }
+> +
+> +    /// Returns the request as the bytes that the GSP reads.
+> +    fn payload_bytes(&self) -> &[u8] {
+> +        self.payload.as_bytes()
+> +    }
+> +}
+> +
+> +impl CommandToGsp for GspInit {
+> +    const COMMAND: GmcCommandId =3D GmcCommandId::GspInit;
+> +    /// Largest reply that the driver accepts, in bytes.
+> +    const MAX_REPLY_SIZE: u32 =3D cv!(GMC_MAX_PAYLOAD_SIZE);
+> +    /// `GspInit` can take longer than 5 seconds to complete on some SKU=
+s.
+> +    const COMPLETION_TIMEOUT: Delta =3D Delta::from_secs(15);
 
-On 6-May-26 09:46, Armin Wolf wrote:
-> Am 05.05.26 um 17:51 schrieb Daniel Dadap:
->> Thanks, Hans -
->>
->> On Tue, May 05, 2026 at 11:52:55AM +0200, Hans de Goede wrote:
->>> <resend adding pdx86 list, sorry>
->>>
->>> Hi All,
->>>
->>> A while ago Nvidia introduced a new Nvidia specific firmware method
->>> for controlling the backlight on laptops with runtime switchable
->>> Nvidia hybrid graphics.
->>>
->>> This is supported through the nvidia-wmi-ec-backlight driver, but has
->>> never worked 100%.
->>>
->>> The new WMI firmware interface has a method to ask the firmware if
->>> the backlight is controlled though the EC and this the new WMI interface
->>> should be used; or if it is directly controlled by the GPU and the GPU
->>> driver's native backlight support should be used.
->>>
->>> There are several bugs in the implementation of this on various laptops:
->>>
->>> 1. The method to get the backlight control source sometimes does not
->>> report the correct value.
->>>
->>> 2. On some laptop models which method (native-gpu vs nvidia-wmi) works
->>> changes at runtime, e.g. when plugging in a charger.
->>>
->>> Known affected laptop models/bug reports about this:
->>> - Acer Predator PH315-55: needs acpi_backlight=native
->>> - Dell G15 5515 with RTX 3050: *needs* acpi_backlight=native
->>> - Dell G15 5515 with RTX 3060: *breaks* with acpi_backlight=native
->>> - Lenovo Legion Slim 7 2021
->>> - https://bugzilla.kernel.org/show_bug.cgi?id=217026
->>> - https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/work_items/784
->>> - https://gitlab.freedesktop.org/drm/amd/-/issues/4512
->>> - https://bugzilla.suse.com/show_bug.cgi?id=1217750
->>
->> I believe there were also a couple of cases where different builds of the
->> same notebook (as far as DMI quirks tables could detect) would be driven
->> by different methods, exacerbating problem (1) because adding a quirtk to
->> fix one notebook would break other versions of the "same" notebook. (Oh,
->> maybe that's the two G15 5515 bugs linked above.)
->>
->>>
->>> It turns out that under Windows both a WMI backlight driver and a GPU
->>> native backlight driver get installed and Windows simply always calls
->>> both when the backlight changes working around these kind of firmware
->>> bugs.
->>>
->>
->> Yes, it's frustrating that so many notebooks have implementations of this
->> interface that have bugs that get masked by Windows always using both of
->> the interfaces. I wonder whether Windows behaves this way because bugs of
->> this type are so prevalent, or if the bugs are prevalent because Windows
->> always behaved that way so nobody noticed.
-> 
-> I suspect that both scenarios apply :(
-> 
-> That being said, i am asking myself if "both interfaces" also includes the backlight interface from the iGPU. If not then we could simply use a notifier to dynamically tie the WMI device to the Nvidia GPU backlight interface.
-> 
->>> When this first came up, about 2 years ago, I came up with the below
->>> plan to fix this. Nvidia was supposed to work in implementing this,
->>> but so far an implementation of this plan has not happened.
->>>
->>> Note I do not have time to work on this myself. I'm posting this here
->>> in the hope that either Nvidia will pick this up after all; or that
->>> someone else can make this happen.
->>>
->>> I'm more then happy to help answering any questions which may come up
->>> while implementing this; and to review the resulting patches.
->>>
->>
->> Sorry about that - I totally forgot about this proposal. I'm still happy
->> to help here, although if someone else is especially eager to implement
->> these changes, I'm also happy to answer questions, test, review, and help
->> in other ways as bandwidth allows. I have some clarifying questions about
->> the plan - it's been some time since we talked about this, so I apologize
->> if I've already asked these questions and you've already answered them.
->>  
->>>
->>> The plan
->>> ========
->>>
->>> 1. Modify the core backlight code to allow registering a backlight-device
->>> for in kernel use only, disabling the registering of a class device under
->>> /sys/class/backlight .
->>>
->>> 2. Add a new backlight-aggregate.c backlight driver, which exports a
->>> devm_backlight_aggregate_register_or_add() function. Drivers can call
->>> this passing in an existing backlight-device (with its sysfs interface
->>> disabled). This either creates a singleton /sys/class/backlight/aggregate
->>> device, or adds the passed in backlight to the existing singleton instance
->>> if it already exists.
->>>
->>> This new driver always exposes a range of 0-255 to userspace. This acts
->>> as a proxie for any backlight-devices registered to be part of
->>> the aggregate, forwarding any brightness set calls to all backlights,
->>> scaled to their actual range. For reads this will report the last set
->>> brightness value (starting with the value of the first registered
->>> backlight-device).
->>>
->>> 3. Add a new nvidia_wmi_ec_and_native type to drivers/acpi/video_detect.c
->>> for both DMI quirks and commandline handling.
->>>
->>
->> So by default both the native and GPU drivers would register a "normal"
->> backlight handler, and if the "both" quirk is set (or if requested via
->> kernel command line) they'll register with the aggregate device?
->>
->> Would it make sense to make this more generic, with a parameter which
->> can be set via command line or quirks for which backlight devices to
->> aggregate? And then maybe instead of a new "nvidia_wmi_ec_and_native"
->> backlight type in video_detect.c, it could be called "aggregate" or
->> something else along those lines, used in combination with the list of
->> backlight types to aggregate.
->>
->> Have we seen systems where both the iGPU and dGPU register their own
->> native handlers? I vaguely recall seeing such a system, but I do not
->> keep careful notes about this sort of thing, so I'm not certain. If
->> there are indeed such systems, then "native" might not be specific
->> enough, and it may be necessary to explicitly name backlight drivers
->> individually in order to aggregate them.
->>>
->>> 4. Modify acpi_video_backlight_use_native() to also return true if
->>> the __acpi_video_get_backlight_type() call there returns the new
->>> acpi_backlight_nvidia_wmi_ec_and_native.
->>
->>> 5. Add a new devm_backlight_device_register_native() helper which
->>> calls __acpi_video_get_backlight_type(true, NULL) and if that returns
->>> the new nvidia_wmi_ec_and_native type then registers the passed in
->>> backlight with the flag to not register a sysfs class interface and
->>> then on success calls the new devm_backlight_aggregate_register_or_add()
->>> with the just registered backlight device; and if the returned type
->>> instead is acpi_backlight_native register the passed in backlight
->>> normally through devm_backlight_device_register()
->>>
->>> 5. Modify the i915 and amdgpu drivers to use the new
->>> devm_backlight_device_register_native() helper. Since this new helper
->>> checks the backlight-type itself, drop acpi_video_backlight_use_native()
->>> checks *if* the registration is the only thing guarded by that check.
->>>
->>> 6. drivers/platform/x86/nvidia-wmi-ec-backlight.c to not return
->>> early from probe when acpi_video_get_backlight_type() returns
->>> the new nvidia_wmi_ec_and_native type and for that type make it
->>> registers its backlight with the flag to not register a sysfs class
->>> interface and then on success calls the new
->>> devm_backlight_aggregate_register_or_add().
->>>
->>
->> There still isn't anything tying a particular sysfs backlight interface
->> node to a specific display panel, right? Is there a plan to eventually
->> support this? How would this interact with that plan? I'm just a little
->> worried about designing ourselves into a corner that makes things harder
->> to untangle individual devices later if the need arises.
-> 
-> Good point. I think it would be better if the GPU drivers themself figure out if a given DRM connector belongs to the internal panel.
-> They could then register with a notifier that notifies the WMI driver whenever the "official" backlight interface was changed to update the EC state as needed.
-> 
-> If only the Nvidia GPU is supposed to interact with this WMI device, then we could implement this as a private interface inside nova/noveau. Otherwise we might need to come up with a more generic API.
+We poll every microsecond; it feels a bit excessive to do that for up to
+15 seconds. either we could include the polling rate, or derive it from
+the timeout. let me send as a follow-up since it's not a correctness
+issue.
 
-See my reply to Daniel, the problem is that when in dynamic mode, and the iGPU
-(which may be AMD) is driving the panel we may need to use the amdgpu driver's
-native backlight control even though the WMI interface claims it is in control.
+[...]
 
-Adding hooks to all native GPU drivers to call the WMI backlight method to have
-it mirror their setting is an interesting proposal.
+> +impl GspInitRequest {
+> +    /// Host OS type value identifying Unix/Linux systems.
+> +    const HOST_OS_TYPE_UNIX: u32 =3D 1;
+> +
+> +    /// Creates the request for `dev`.
+> +    ///
+> +    /// The registry keys are [`REGISTRY_ENTRIES`].
+> +    ///
+> +    /// # Errors
+> +    ///
+> +    /// - `ENOMEM` if the registry list cannot be allocated.
+> +    /// - `EINVAL` if a PCI BAR resource cannot be queried.
+> +    pub(crate) fn new(
+> +        dev: &pci::Device<device::Bound>,
+> +        chipset: Chipset,
+> +        sys_timer_offset_ns: u64,
+> +    ) -> Result<Self> {
+> +        let mut regkeys =3D KVVec::new();
+> +        for entry in REGISTRY_ENTRIES {
+> +            regkeys.push(entry, GFP_KERNEL)?;
+> +        }
+> +
+> +        let (pci_mirror_base, pci_mirror_size) =3D chipset
+> +            .pci_config_mirror_range()
+> +            .map_or((0, 0), |range| (range.start, range.end - range.star=
+t));
+> +
+> +        Ok(Self {
+> +            pci_device_id: PciId::device_id(dev).into(),
+> +            pci_sub_device_id: PciId::sub_device_id(dev).into(),
+> +            pci_revision_id: u32::from(dev.revision_id()).into(),
+> +            pci_config_mirror_base: pci_mirror_base.into(),
+> +            pci_config_mirror_size: pci_mirror_size.into(),
+> +            host_arch: HostArch::host().into(),
+> +            host_os_type: Self::HOST_OS_TYPE_UNIX.into(),
+> +            host_page_size: cv!(page::PAGE_SIZE =3D> u32).into(),
+> +            gpu_phys_addr: dev.resource_start(0)?.into(),
+> +            gpu_phys_fb_addr: dev.resource_start(1)?.into(),
+> +            gpu_phys_inst_addr: dev.resource_start(3)?.into(),
 
-But I'm not sure this is a good solution because it is not really generic and
-it will not work when dynamically switching the panel from one GPU to the other
-GPU, while userspace expects there to be only 1 backlight device. Desktop
-environments do deal with there being 2 native backlight devices on hybrid
-GPU setups but they only detect which one to use at startup and then open
-a single backlight device. At least this is what GNOME does.
+This is using fixed indices for the BARs, but sometimes they're 64 bit
+and take up two slots (see driver::bar1_resource_index). Let me send a
+patch extending that helper so we can use it for bar2 as well, so you
+can use it for both what's currently 1 and 3 here.
 
-Regards,
+> +            bus_device_func: u64::from(DomainBusDevice::new(dev)).into()=
+,
+> +            // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems w=
+rong because
+> +            // TASK_SIZE is per-task. That's probably a design issue in =
+GSP-RM though.
+> +            max_user_va: ((1u64 << 47) - 4096).into(),
 
-Hans
+Agree using TASK_SIZE sounds busted, otoh this value is x64 specific
+IIUC and even 4/5 level paging specific. What about using TASK_SIZE_MAX
+on x64 and TASK_SIZE_64 otherwise? There is no rust helper for this atm,
+let me send a patch.
 
+> +            sys_timer_offset_ns: sys_timer_offset_ns.into(),
+> +            regkeys,
+> +            vf_info: None,
+> +        })
+> +    }
+> +}
+> +
+>  // Decode:
+> =20
+>  // Should decode with UnknownKeyPolicy::Ignore.
+>  nvkv_decode! {
+>      /// Schema for the `GSP_INIT` response.
+> -    // TODO: expect() doesn't work here before rustc 1.97.0
+> -    // https://github.com/rust-lang/rust/pull/154377
+> -    #[allow(dead_code)]
+> -    struct GspInitResponseSchema =3D> GspInitResponse {
+> +    pub(crate) struct GspInitResponseSchema =3D> GspInitResponse {
+>          gpu_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAME_LEN =
+}, 0x2000>,
+>          gpu_short_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAM=
+E_LEN }, 0x2001>,
+>          gpu_gid: TruncatingArray<u8, { GspStaticInfo::GID_LEN }, 0x2002>=
+,
+> @@ -427,10 +545,7 @@ struct GspInitResponseSchema =3D> GspInitResponse {
+>  }
+> =20
+>  /// Payload of the `GSP_INIT` response.
+> -// TODO: expect() doesn't work here before rustc 1.97.0
+> -// https://github.com/rust-lang/rust/pull/154377
+> -#[allow(dead_code)]
+> -struct GspInitResponse {
+> +pub(crate) struct GspInitResponse {
+>      gpu_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
+>      gpu_short_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
+>      gpu_gid: ArrayVec<u8, { GspStaticInfo::GID_LEN }>,
+> @@ -439,6 +554,72 @@ struct GspInitResponse {
+>      vmmu_segment_size: u64,
+>  }
+> =20
+> +/// Copies `src` to the start of a zero-initialized array.
+> +fn zero_padded_array<const N: usize>(src: &ArrayVec<u8, N>) -> [u8; N] {
+> +    let mut dst =3D [0u8; N];
+> +    // PANIC: `src.len()` never exceeds `N` per the invariant of `ArrayV=
+ec`.
+> +    dst[..src.len()].copy_from_slice(src);
+> +    dst
+> +}
+> +
+> +impl GspInitResponse {
+> +    /// Tag of a general-purpose region. Any other tag marks a region th=
+at GSP-RM reserves for the
+> +    /// use that the tag names.
+> +    const FB_REGION_TAG_NONE: u32 =3D 0;
+> +
+> +    /// Returns the GPU name, zero-padded to [`GspStaticInfo::MAX_GPU_NA=
+ME_LEN`] bytes.
+> +    pub(crate) fn gpu_name(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LE=
+N] {
+> +        zero_padded_array(&self.gpu_name)
 
+nit: it's (theoretically) possible for this to be sent as longer than
+MAX_GPU_NAME_LEN (with the null byte). OpenRM's behaviour is to write
+the 63 indexed byte as 0 to ensure it's always null terminated.
 
+Ideally we can also return ArrayVec here instead of the static array.
+But that's a bit awkward to do with r570 code still around. Let me send
+a follow-up for this.
 
+I think the only thing that can't be addressed as a follow-up is the bar
+index stuff. Let me send a pre-req patch and if you use that,
+
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 
