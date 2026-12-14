@@ -2,99 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E450E606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91209606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YjXEB+KR
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=wjUTGC9c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CD2E10E3C2;
-	Mon, 14 Dec 2026 12:03:20 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 35D2C10E3C2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:03:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797249793;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=hNRlCMIWJl1Ttx99TySQvD5sLDFwLYnjGfT1PuQ59hA=;
- b=YjXEB+KRLBcSmUik4EwTDfjF3ZWYLMga6xedNCFLPV1gaBSh37ttONNu1G2buzajGG/rCD
- vS5C9pKmnajwyWqNiYOX/HWymYy+gkX4Ul54Uy1rN5aq24QHJp/jjTXOhKEM30dukReRGh
- KyfZI9NtWcjCrjKZ40Z+RZ1+k8TRy94=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-635-VdzReg3XNQy9a8i2rtVnxA-1; Mon, 14 Dec 2026 12:03:11 +0000
-X-MC-Unique: VdzReg3XNQy9a8i2rtVnxA-1
-X-Mimecast-MFC-AGG-ID: VdzReg3XNQy9a8i2rtVnxA_1797249790
-Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-4a68703d177so1898604f8f.2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:03:11 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797249790; x=1797854590;
- h=content-type:mime-version:message-id:date:references:in-reply-to
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=hNRlCMIWJl1Ttx99TySQvD5sLDFwLYnjGfT1PuQ59hA=;
- b=ol0LmQ9Yv3TNCnkAOENfyzN/0zmd+fFldWGGEkrFaFOoKqVaJ1QPcZd86rM4/nLKih
- LbqKpCGzKfMiL5TZHCPWsHVzq4I+DkF4IgLB4Lxpznq22r65gumfY1vbnIW4J6VC+Fve
- 5ShPVMyomMA0z3WbHixUQ5jrtg2MvU8Iad49p0f11qk6QZTi8ithA8AI1Zsb70xsQm20
- lAtFDBQ78SHEUxZviCd/hKiNkCkMXrC45XklVdus51sZ3FfcHlL6Ct5xgUwRK5MBjPK1
- jrv0xsYjUboWHpT194YFiEM2gmmAL4fWamOcxhiNWLsr8gm4S6NSX2IKn21yYt1g6+s4
- XMdg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHDpvYJG4iZJ9GiYwVbYw4ynMVWiUsT60C3zmp7IDP/jlrZFPK3JFBvQ0JreE5mB7lDYPALlelKZFc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGHvD04DtnIr03pX5u2Wnx1HFX6VBsyEwxCOdoVSQUIsYp54r0C
- 0sk1ZdNU7PYjqobA/oAFSJdZX68ISC+6TNszKoAn8OjmFb4mxFTXFzb/6MJbZ6/REcFCT6y6PTC
- PAcq6F4Isn9pAtCloJkhWWWppKn2IoDVmjdUq5g2VbYILJle8wRqzPfH1qo+sLr/v7sHRKw==
-X-Gm-Gg: AZFdTZdptqNpiaAP1hsRRsp9E9ecV1visLRuSem90n+CRRi85rh4Clqpph5IjNC1vHC
- J9aNrBiJaat9R4dna6+KWHxjYpjrT4zOo32nJkrdcmidfpLVyDjcQS5dvFsM/i8hXBsfmBAflio
- 4uo7pmZ80E3ioRTNVJiFdtSFH+mehmilUB8kVEeHnaTAeEsV4ylkaAdH9fU6DF0JiEQkWZ/Cx5c
- JshuS0bE12W9Njn59ObjtweS2jbj4l4+V1fAv4CfMVyxML92SRpm6W/TDpnEyHmyQoy+n4XbVcM
- 6rcnyEBy/dxkLLPSGHbrSjT153iNE2QUCk/Zb3cyZgfuqLAGg2H/jH0MOLNYsCTbsinzSU0hWSG
- 7kL16GL0lofKUz2T8U4q4jPYsi5DkwF8hnI3AsyIolqxZbfjIc+QyfAnXxoTDoK7LLAmRfo6vGi
- ikaSQK8sHzet5iL24SUBxfbdmhBVCLPWB+O2zy3Mo=
-X-Received: by 2002:a5d:5c8a:0:b0:4b7:80c1:11bd with SMTP id
- ffacd0b85a97d-4e4e78f338dmr10486358f8f.35.1797249789852; 
- Mon, 14 Dec 2026 04:03:09 -0800 (PST)
-X-Received: by 2002:a5d:5c8a:0:b0:4b7:80c1:11bd with SMTP id
- ffacd0b85a97d-4e4e78f338dmr10486304f8f.35.1797249789218; 
- Mon, 14 Dec 2026 04:03:09 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64c2091ecsm10020035f8f.9.2026.12.14.04.03.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 04:03:08 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Maxime Ripard <mripard@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
- <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, Haneen
- Mohammed <hamohammed.sa@gmail.com>, Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>, Harry Wentland
- <harry.wentland@amd.com>, Jocelyn Falempe <jfalempe@redhat.com>, Jonas
- =?utf-8?Q?=C3=85dahl?= <jadahl@redhat.com>, Michel =?utf-8?Q?D=C3=A4nzer?=
- <mdaenzer@redhat.com>, Pekka
- Paalanen <pekka.paalanen@collabora.com>, Sebastian Wick
- <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, Victoria
- Brekenfeld <victoria@system76.com>, Xaver Hugl <xaver.hugl@kde.org>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Maxime
- Ripard <mripard@kernel.org>, Daniel Stone <daniel@fooishbar.org>
-Subject: Re: [PATCH v13 4/9] drm/tests: atomic: Add tests for
- drm_atomic_commit_fill_with_defaults()
-In-Reply-To: <20261203-drm-reset-state-flag-v13-4-b09f19f64e64@kernel.org>
-References: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
- <20261203-drm-reset-state-flag-v13-4-b09f19f64e64@kernel.org>
-Date: Mon, 14 Dec 2026 13:03:07 +0100
-Message-ID: <xlv1o6aonk78.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 03EAA10F55C;
+	Mon, 14 Dec 2026 12:04:34 +0000 (UTC)
+Received: from smtpout1.mo539.mail-out.ovh.net
+ (smtpout1.mo539.mail-out.ovh.net [51.210.91.40])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B96C10F551
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:04:28 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net [79.137.60.226])
+ by mo539.mail-out.ovh.net (Postfix) with ESMTPS id 4jnzPP5tKyz43Jy;
+ Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net. [127.0.0.1])
+ by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
+Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.54.215])
+ by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jnzPP4r4lz45x0; Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.0])
+ (Authenticated sender: nat@pixelcluster.dev)
+ by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id DA16CB82238; 
+ Mon, 14 Dec 2026 12:04:24 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-95G001c73b1e3f-eeeb-4990-91e3-299c3c54a34a,
+ 6F401B2A3A5E10C823EF55039F5B36B10068E647) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp: 141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v8 06/29] drm/ttm/pool: Keep chunks self-aligned when
+ resuming an interrupted restore
+Date: Mon, 14 Dec 2026 13:04:24 +0100
+Message-ID: <8lVuIgB_R5Cuyiv-tp7AJA@pixelcluster.dev>
+In-Reply-To: <20261211065042.961733-7-matthew.brost@intel.com>
+References: <20261211065042.961733-1-matthew.brost@intel.com>
+ <20261211065042.961733-7-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: bKw2zNQ0qz5eSRK8iN3nz57MqaNmVHGz-f5Lq8hCD3g_1797249790
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 15801160768850846012
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTF5Ydvj0BzbZCneoCT8RQ5zamXonlQ1zVdgrTbgWAmm0j/eI4K4oFRzv7u+hUQ58Kz9gNhsRAiD6Ht7vj5N6ixmrTAJ6uiu+sj/JD3Nh/y9c/xJLXDlNadDH2Wm+SBWH67hGTOyK8t+tDdy2DIYpwL32SW4H1WNEKL9W4KmlVBfuaZMQis1vBlivrHLcOydrEXFUhvq3WjFUf+XfPQ0/7V71yoZ2qieHHaDq45gypaZ9MCSIgkd9KsSUankMF9w3QNasytpyf8+wxObA++VJf3900FtdHY18rB0sG1Ui42pAaQmTu41E5NQxqrKKR5tyQSwbBTTsbDrOO2iCbfmKmNTYa2VyefNpmC5cLPGfFLY2gIX+LvWVMxbdVH8broCZDS+kvy1oAaQZn11av0EdWbaIL90RXf3woKLw+C34pFApqVCrgWcRQK1pyU9rwKWQwS9AFg/hD5aJhu9NsR1Wy6jfLiWXUPdBGDZ/5uHBXpkc1wbIqTNpCh5nYFzpapsTRFSKUjhDpK7nznFVHrhDC6Jqt41P71XTQt2gc6/tVfOXHvmMCCrg/SfHnot/LjFrkn8H5ogR9qvXx57s99nGU5VRcobyGW1MCU+w5TblYTuN1kVCrlUjpLz2kc9ON2aVFDTMOm+lrR58OQwmVs4aVVhSEH9sCYSPuEKXFUDrT4MuA
+DKIM-Signature: a=rsa-sha256; bh=m0bp9Te7dnavRNccoc1DDAxjZe1e8Mk9NdJoA47hW8U=; 
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From;
+ s=ovhmo-selector-1; t=1797249866; v=1;
+ b=wjUTGC9cU2I3p6ijQ4i6+ZJ8lg+j8gGxtajgr9gv27TUW/YtLjgoz23ypP4LvBpLW8Jw9c+R
+ Uz0Vle14FIqWx/Jqho8qi+WlcceBnL2FB1ftOq4h0d1hnEaGKfGxv9gqKg90DZyAofk5HDqrttN
+ mbXPCm5pGGtGwWYFHLj0xvALUQhfLwHbN3QNiqelCUT/Z3z2HeUXrnctUab0PPQR0dkQm5FR7Do
+ W1qq7BG7IfIK2OhAcxUw03dJMaBsj1hGh4lJRGVS/hxNJ/KI82F7KnFPXeZKU+E4KULlvT4VhFp
+ zNMvfO3OfHiNrJ0DbBr+nRMScDRk2ENNU01qr3I1AiwuQ==
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,39 +78,100 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Maxime Ripard <mripard@kernel.org> writes:
-
-> drm_atomic_commit_fill_with_defaults() is used by the
-> DRM_MODE_ATOMIC_RESET flag to bring all objects back to their
-> pristine state. However, it has no dedicated test coverage.
->
-> The first two tests check the reset cycle: that a reset returns an
-> enabled output to a fully disabled state, and that committing the
-> default-filled state succeeds.
->
-> The four others check the derived state the reset has to take care
-> of, since the atomic helpers only recompute it when something
-> changed: the color management changes reported through
-> color_mgmt_changed on the CRTC and on the plane, the zpos
-> normalization being asked for, and re-applying the same
-> configuration on top of the reset not requiring a modeset.
->
-> Suggested-by: Daniel Stone <daniel@fooishbar.org>
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+On Friday, 11 December 2026 07:50 Matthew Brost wrote:
+> __ttm_pool_alloc() fills a tt with a non-increasing order walk starting
+> at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
+> in the tt. ttm_pool_restore_and_alloc() however may be interrupted
+> (e.g. -EINTR from ttm_pool_restore_commit()) and later resume
+> __ttm_pool_alloc() at a non-zero offset. The walk then restarts at
+> MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
+> place a large chunk at an unaligned offset (e.g. an order-9 chunk at
+> offset 256 after an order-8 fallback).
+>=20
+> That is harmless today, but upcoming defragmentation support relies on
+> chunks being self-aligned to borrow whole chunks from an old tt at the
+> same offset. Cap the starting order by the alignment of the offset being
+> resumed at, which keeps the invariant at negligible cost: at worst an
+> interrupted restore misses a single larger order.
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
 > ---
+>  drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 1b5bea248bc6..e12ec266c289 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -964,6 +964,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
+ruct ttm_tt *tt,
+>  		.page_caching =3D tt->caching,
+>  		.allow_pools =3D true,
+>  	};
+> +	pgoff_t off =3D tt->num_pages - alloc->remaining_pages;
+> +	unsigned int start_order =3D MAX_PAGE_ORDER;
+>  	gfp_t gfp_flags =3D GFP_USER;
+>  	pgoff_t caching_divide;
+>  	struct page *p;
+> @@ -985,7 +987,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
+truct ttm_tt *tt,
+> =20
+>  	it.gfp_flags =3D gfp_flags;
+> =20
+> -	for (it.order =3D ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
+> +	/*
+> +	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
+> +	 * the order walk below is non-increasing, so that holds as long as it
+> +	 * starts at an order @off is aligned to. @off is only non-zero when
+> +	 * resuming an interrupted restore, which would otherwise restart at
+> +	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
+> +	 */
 
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+This somewhat of a more general comment and applies to more of the
+series, but the comments in a lot of places are fairly wordy but end up
+mostly just re-explaining what the code does (I'm assuming you used
+LLMs for a lot of this series?).
 
--- 
-Best regards,
+=46or example, this comment here could simply be replaced with
+/* Defragmentation relies on page offsets being aligned to their size */
+and convey more useful information (the reason why placing chunks at an
+unaligned offset matters in the first place wasn't mentioned in the
+original comment at all!)
 
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+Natalie
+
+> +	if (off)
+> +		start_order =3D min_t(unsigned int, start_order, __ffs(off));
+> +
+> +	for (it.order =3D ttm_pool_alloc_find_order(start_order, alloc);
+>  	     alloc->remaining_pages;
+>  	     it.order =3D ttm_pool_alloc_find_order(it.order, alloc)) {
+>  		/* Acquire a page (pool / system) for this order. */
+>=20
+
+
+
+
