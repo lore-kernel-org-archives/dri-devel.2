@@ -2,46 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20764606A6BD
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE996606DDBB
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTwKav65
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 82D2A10F3B9;
-	Mon, 14 Dec 2026 09:08:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1149E10F3D6;
+	Mon, 14 Dec 2026 09:08:55 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 707FD10F3A0
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE9A510F3A0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 85ED7409C2;
- Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D671F02809;
- Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E738F4001C;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F451F01D7A;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239285;
- bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
+ s=k20260515; t=1797239279;
+ bh=09luYYenNq5J78j9DLFBgAFPR9HmRvDnahJcrrr6WCk=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=Zd7oQLbdH55+3cPfLjwDvLoZMsrJeejsDr48yKifyUhpK3pfSevnPpB0ScrSIXytd
- HEU55DG+f5SnCumiqeWFebE7eZrVlGQakbeK0GqXapzDcSwaLRYOCoprViWZH4LVg+
- XTKrTrkXdkPO5oUA1rzB/j15+wFF0oJgJrYefKT1j6KCQv7dDcCZCh6hVSegECR8+Z
- 0ivuw7jhpodXggbjb6bF0TiM3x+RAdWTZYjCI+9JeauYYw2Ym1Nqyw2cP/iLkF9bXa
- jw9OQc2aTgUwuH6wo03F+tqi/qyjyJkFnsoQZ4q9UNn6vdB1KSdYkihgRZQjKSrwZ3
- 4Hvc8MMje1+iQ==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+ b=bTwKav65Np6D8AxCaviKAvyLb9SJTr+3Tpy36Ss/FjUocMlC+rn4BX3o/BAVv/AOE
+ pR17hG8lgDoT580pYG4KmgAmXqtd5QmlDU2pBsqD2MSkl9Z8Yl3arV0VL8L3WLddAM
+ ZobyJmS3/NUsZIhtoJTEOvTWkwUzd8hTje6KhZekKKFBnRm+FqMtb0hjNVgn0WIr09
+ UDQVJNiUaCnhMzq3ohtyQbJ21Z6VkBFTLKn/7L4S4eUCjUWoe//75nAgpioOsSYHKB
+ 5trUl1E+L+NGWyBx9TC8Dn5yg3G1Y7WWVm1v8YxU8vA7tS8MzE3qowp0PuCyt+BCni
+ UqTQJ1HE9Jg6w==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Helge Deller <deller@gmx.de>, dri-devel@lists.freedesktop.org, 
- linux-fbdev@vger.kernel.org, Jingoo Han <jingoohan1@gmail.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] fbdev: s3c-fb: initialize the vsync waitqueue before
- requesting the IRQ
-Message-ID: <20261214-mottled-influential-gorilla-dec4ca@quoll>
-References: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
+ Liviu Dudau <liviu.dudau@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: [PATCH] drm/arm/komeda: Guard sysfs show handlers against
+ unbound device
+Message-ID: <20261214-analytic-ebony-bird-ae696a@quoll>
+References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,53 +63,67 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 11 Dec 2026 17:18:03 +0800, Yuanfu Xie wrote:
-> s3c_fb_probe() requests the frame interrupt and only later, from
-> s3c_fb_probe_win(), initializes sfb->vsync_info.wait.  sfb is
-> kzalloc'ed, so a VSYNC interrupt that arrives between
-> devm_request_irq() and the first s3c_fb_probe_win() reaches
-> s3c_fb_irq() with an all-zero waitqueue and wake_up_interruptible()
-> walks a zeroed list head in __wake_up_common.
+On Sat, 12 Dec 2026 15:41:51 +0800, Yuanfu Xie wrote:
+> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
+> sysfs attributes from inside komeda_dev_create(), but only assigns the
+> device driver data after komeda_kms_attach() succeeds.  The show
+> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
+> while dev->driver_data is unset or while mdrv->mdev is still NULL
+> (the attributes become visible inside komeda_dev_create(), before the
+> assignment that follows its return).
 > 
-> A display controller left running by the bootloader splash or a warm
-> reboot makes the interrupt pending when the IRQ is enabled.
+> A user reading one of these attributes during probe therefore makes
+> the show handler dereference NULL: core_id_show() reads
+> mdev->chip.core_id at NULL+offsetof(struct komeda_dev, chip)+4 and the
+> kernel oopses.  config_id_show() and aclk_hz_show() have the same
+> problem.  Observed on a fabricated Mali-D71 platform device during
+> module probe:
 > 
-> Move init_waitqueue_head() to s3c_fb_probe() before the request and
-> drop the copy in s3c_fb_probe_win(); the waitqueue is per device, not
-> per window.
+>   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
+>   Read of size 4 at addr 0000000000000014 by task cat/96
 > 
-> The crash seen when a pending interrupt is delivered during the window:
+>   Call Trace:
+>    <TASK>
+>    core_id_show+0x1f/0x40 [komeda]
+>    dev_attr_show+0x3b/0x90
+>    sysfs_kf_seq_show+0x129/0x1b0
+>    seq_read_iter+0x2a3/0x7d0
+>    do_syscall_64+0x11a/0x610
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
 > 
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->  Read of size 8 at addr 0000000000000000 by task swapper/1/0
->  Call Trace:
->   <IRQ>
->   __wake_up_common+0x62/0x110
->   __wake_up+0x36/0x60
->   s3c_fb_irq+0xbe/0xd0 [s3c_fb]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   </IRQ>
+>   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
+>   CR2: ...
 > 
-> Fixes: efdc846d2f71 ("s3c-fb: add wait for VSYNC ioctl")
+> Return -ENODATA from the three handlers when the device is not yet
+> bound, and set the driver data before komeda_dev_create() so that the
+> wide window between attribute creation and dev_set_drvdata() is closed
+> as well; clear it again on the probe failure path.
+> 
+> Fixes: 26bd43a759963981ad685b3ed917abd9c41c65f8 ("drm/komeda: Build komeda to be a platform module")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/video/fbdev/s3c-fb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
-> built with CONFIG_FB=n, so the run also loads a small module that
-> provides the fbdev core symbols used by the driver; the driver itself
-> is unmodified.  A platform stub with one window and a virtual VSYNC
-> IRQ plus kprobe_widen on devm_request_threaded_irq was used.  Before
-> the patch three runs reported "trying to register non-static key" and
-> then KASAN null-ptr-deref in __wake_up_common (stack s3c_fb_irq);
-> with the patch the same run delivered 143 interrupts in the window and
-> the probe registered window 0 with no splat.  Compile-tested before
-> and after with W=1 and default options, no new warnings; checkpatch
-> --strict clean.
+> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP debug kernel, komeda built
+> out-of-tree, driver unmodified, QEMU): probe is triggered by a stub
+> module that fabricates an "arm,mali-d71" device tree node (fixed
+> clocks, pre-written pseudo-MMIO registers) and creates the platform
+> device; the race window is widened with a kretprobe module that
+> busy-waits 1500 ms at the return of komeda_dev_create(), where the
+> attributes are already published but the driver data is not set.  With
+> the unmodified driver, reading core_id in that window hits KASAN
+> null-ptr-deref in core_id_show with CR2=0x14, 3/3 runs; without the
+> widening module the same read also faulted during probe in several
+> runs (the natural window is short and other runs missed it).  With
+> this patch the same read in the same harness returns -ENODATA and
+> probe completes without any warning.  The patch was also git-am'd onto
+> torvalds/master b83b037f934ea2bca81cc159e11e6814bb435ac7; a
+> reproducer is available privately on request.
+> 
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 13 ++++++++++++-
+>  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  3 +++
+>  2 files changed, 15 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
