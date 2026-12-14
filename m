@@ -2,83 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67313606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D092606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:28:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=elLTkXtm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56AB710F8E4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 05A2510F8E1;
 	Mon, 14 Dec 2026 17:28:34 +0000 (UTC)
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
- [209.85.128.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE17410E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:35 +0000 (UTC)
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bc35989ec3so8354715e9.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156274; x=1797761074;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=g2sQ2Wm8A2FYTNE4lFSgE7wT/WUZMC7czp4JwlBS9/k=;
- b=tfgTYeWFsP+pJbh1e6HCjm17nSKPyuzAMo3pdxD6GymDJzcg2czLlwH6KKzAlKhUe7
- pSQEVUO8knXzrZxDr1l5NPFejnMLF8glepE8iwVtHv7G1djMdOeDqId7jYTc66e0Coda
- SpxOhqbWTIxDvtEyTnbL3SqlGvcBIy5FvyWXC2l7eu/beUpClRVTqJVFuI86Uvkdqtrt
- x0oCMyQrFtxqQMMF2qdQCwwwq1vUr3uuq3KAgeJzGSB2Ix2COH82AB//EKXGyskvQBKh
- Exta48R+2I7iRP5VZ2RU5dTTD8rNiCwR+mkf6KpC+ew5b5JJwDw3mmJnSIiNnNHpOKz7
- UF9w==
-X-Forwarded-Encrypted: i=1;
- AL+hErGkh5iaaohO4qjYy3V/LkYAcA4s0NK6J9o1pWOs7V2FDL3Gy1S3+hcq3KrvKlaD/eUg4URsutlehe4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+maqwdd7Vt8RR3npqJPaHM3/6C4jslF+12I4OaAtC9urqU4cLf
- A7+sLFtNLJhmf4BQawnuQ8SdV9HDdYq9tCogdoe0purl14/hnda7eHbzl/sw5bpv
-X-Gm-Gg: AZFdTZeS3TY/hICqQx/24HvhzJ44Y1MY9HnPRAENIsAQ6uw2sI6EWNUHcIa2UQwTYIL
- sxnW5nNqId+b73pXU4PndK/hVkwXRaFDoztuEVDh9/9SHtglvh9YlhxmePu+8Zwjj0j0Nd300JN
- RV5WlOAabB3BWx8d++9YHEsd+fCHY5P3sSkEv6/rNgZf3idJsmtb4aTxnN+l+gIVvquG1OGzbjL
- TW0OYT4iPbKcxOVd2oVVIy36t+cUu0DkUMKwjy7jeaztUpb5ORmk+5IWlp0PIA2YQJ5oferlCeZ
- eOOI1KhczkT0R/mEsEiESVW7dOaexAtTapS1Q79ya7Qqk06qu0JjqVVjjA3pwSVYkO4mJbkU1Z+
- 8Zovj9DvU7S46o3Mqj2Jf8eoH7sNikHBqfQsbDUm75LBC/YPlu1nmLDFnE5I+AiHVjcp109SO3b
- DQ28Lhkzq/ToDvM2qBesumrSqQnN9q3uZYiJjmBfMwD+jCmvAyum2N1GLNn98Jk7twA/2gxbNOM
- snCWhHnz4ONqzduUfJJMhrjk8jPqVHrOOMumZqDefcsUZ+ylFul5WL8/bbZScl2QK+ZoiLKmlpm
- kMmA+4xrnNBf8DUXtU40+XEsfozc+WMzN9NtLdEuU/mmseXKZDuSGYtiqo5l/pTcC/AoZWlmpud
- IQ0UzVp35rgw1Ltn6KaeFvtGV
-X-Received: by 2002:a05:600c:4504:b0:4b7:6b96:e431 with SMTP id
- 5b1f17b1804b1-4bc34d6d8famr66628665e9.28.1797156274110; 
- Sun, 13 Dec 2026 02:04:34 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:33 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 08/22] clk: meson: pll: allow a delay between enable and
- reset release
-Date: Sun, 13 Dec 2026 10:04:07 +0000
-Message-ID: <20261213100421.907799-9-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 598BA10F8D3
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:25:49 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 19CFBC0A2BA;
+ Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 6D4F060223;
+ Mon, 14 Dec 2026 17:25:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 0C710103C1B4C; Mon, 14 Dec 2026 18:25:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797269146; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=nDYNaJ4WwEJVyOUY7ytS8w0/f52OpI6Yp2zvyt71DuU=;
+ b=elLTkXtmymL8MV1mYZHq+mjoPZOUrsiRrrccA5bau4kLQCwRZC+n2ip/FeFotp3dWksJNr
+ 3ezZGBLHUQBn9saZVCQxgoDdsSZaJ8UWCo+p/PDK7z1ZwE5tClD6qoVS06ttK95NUPiu53
+ BIfVE4X+P3YsWxb7+6B9xs0CSt8u0p1VQ7HOtG4NC8aMuL1zLtC+ni+QqpUD6wPJNxDHNl
+ f0KmevvlvXPy8gx29dRRxkzCvDElNtQZd/ba2NTBdLcGstR+Y+rvVH/6ZbpzMMhIDWV1Rs
+ hoGISWAuppqK7gRbkl4ItNUub/Rt2OktKxLpuI2VqMTJBwabtZZRyPvECcrGBw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, luca.ceresoli@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+Date: Mon, 14 Dec 2026 18:25:38 +0100
+Message-Id: <179726913802.265576.11502954984296058607.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,53 +65,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some PLLs only lock when their reset stays held for a short time after
-the enable bit is set. The common PLL code sets the enable bit and
-releases the reset at once, so such a PLL does not lock and enabling it
-fails.
+> Enable support for two-lane configuration which is done by setting the
+> LANSEL_SW_EN and LANSEL_SW bits in the Pad Control register.
+>
+> Configure the number of DSI data lanes from the data-lanes property of
+> the remote (DSI host side) endpoint.  This property takes priority over
+> the panel descriptor value, which is now only used as a fallback.
+>
+> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+>
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> index 0854c4cf7ebd..f0fa2f995bbd 100644
+> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> @@ -2612,6 +2612,16 @@ static void ili9881c_send_cmd_data(struct mipi_dsi_multi_context *mctx, u8 cmd,
+>  	mipi_dsi_dcs_write_buffer_multi(mctx, buf, sizeof(buf));
+>  }
+>
+> +static void ili9881c_set_lanes_cfg(struct mipi_dsi_multi_context *mctx)
+> +{
+> +	if (mctx->dsi->lanes != 2)
+> +		return;
+> +
+> +	ili9881c_switch_page(mctx, 1);
+> +
+> +	ili9881c_send_cmd_data(mctx, 0xB7, 0x3);
+> +}
 
-Let a PLL ask for a delay between the two steps. PLLs that do not ask
-for one work as before.
+I'd feel safer if you always write the register value, not only in the
+2-lane case:
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- drivers/clk/meson/clk-pll.c | 3 +++
- drivers/clk/meson/clk-pll.h | 1 +
- 2 files changed, 4 insertions(+)
+	ili9881c_send_cmd_data(mctx, 0xB7,
+	                       mctx->dsi->lanes == 2 ? 0x3 : 0x??);
 
-diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-index 29b5222983df..05b056f27a8f 100644
---- a/drivers/clk/meson/clk-pll.c
-+++ b/drivers/clk/meson/clk-pll.c
-@@ -391,6 +391,9 @@ static int meson_clk_pll_enable(struct clk_hw *hw)
- 	/* Enable the pll */
- 	meson_parm_write(clk->map, &pll->en, 1);
- 
-+	if (pll->rst_delay_us)
-+		udelay(pll->rst_delay_us);
-+
- 	/* Take the pll out reset */
- 	meson_clk_pll_reset(clk, pll, false);
- 
-diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
-index 8384b75ae38d..1c2954345b0e 100644
---- a/drivers/clk/meson/clk-pll.h
-+++ b/drivers/clk/meson/clk-pll.h
-@@ -45,6 +45,7 @@ struct meson_clk_pll_data {
- 	const struct pll_params_table *table;
- 	const struct pll_mult_range *range;
- 	unsigned int frac_max;
-+	unsigned int rst_delay_us;
- 	u8 flags;
- };
- 
+>  static int ili9881c_prepare(struct drm_panel *panel)
+>  {
+>  	struct ili9881c *ctx = panel_to_ili9881c(panel);
+> @@ -2652,6 +2662,8 @@ static int ili9881c_prepare(struct drm_panel *panel)
+>  					       instr->arg.cmd.data);
+>  	}
+>
+> +	ili9881c_set_lanes_cfg(&mctx);
+> +
+>  	ili9881c_switch_page(&mctx, 0);
+>
+>  	if (ctx->address_mode)
+> @@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+>  	if (ret)
+>  		return ret;
+>
+> +	dsi->mode_flags = ctx->desc->mode_flags;
+> +	dsi->format = MIPI_DSI_FMT_RGB888;
+> +	ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
+> +	if (ret < 0 || ret == 3) {
+
+Out of curiosity, is 1-lane a potentially valid configuration?
+
+> +		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
+> +		dsi->lanes = ctx->desc->lanes;
+
+Luca
+
 -- 
-2.56.1
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
