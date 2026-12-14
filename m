@@ -2,79 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D41606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF04E606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:24:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dm+FqhLT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N8BICtgJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 63CD110F646;
-	Mon, 14 Dec 2026 14:24:11 +0000 (UTC)
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com
- [209.85.128.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E571410EA96
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:23:59 +0000 (UTC)
-Received: by mail-yw1-f180.google.com with SMTP id
- 00721157ae682-8b0dba37a7fso27717307b3.0
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 06:23:59 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 39E8310EACA;
+	Mon, 14 Dec 2026 14:24:15 +0000 (UTC)
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com
+ [74.125.224.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCAB510F646
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:24:01 +0000 (UTC)
+Received: by mail-yx1-f54.google.com with SMTP id
+ 956f58d0204a3-67db5e13b0cso3076604d50.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 06:24:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797258239; x=1797863039; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Oyk6XDoBzQ826x9phxDtEb+/tlT2UOzHtOvi9K6P1Po=;
- b=Dm+FqhLTLT+pIMfwpsRWK/tQ7i9npmE7uhNz1E3rIppQ6DZO/VHjV4nbYWvOBoNH7Z
- r5DlPzJQ5mWLuPm+15H/fPPq0RLoXAMQq6EDmBmn2YFVMZeb7ug9CJ0OUxgjSn1PrzqB
- nKyvSXyAzo3pEtlMxcyxNoj8hpHokdHpFHoFq3TAP1jU6JV4ZxGw0z1VN+3zL83fCmwA
- MGC1WHcrGWJVT6J/9B406S7js7XLyOI/+t7QkIf7BhiVt3iyHVrTHizqfIMv7d8/vn2V
- rvxDzsIOq0Q95Z8VJz2YgmZ41/NTEXPutRQhsl7OwmiEx9H5gYYvQw3KIyMXqEW5IUCk
- Hg7g==
+ d=gmail.com; s=20260707; t=1797258241; x=1797863041; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=26Qpcz+/es57IiISM4n2jjnm2iW+w9lvcoZN9u5goQk=;
+ b=N8BICtgJ5p0oeQXaWHYV4bxs5c0/Y1oPQHJhR1yRLOw9ghb3eNXw0Kxhvabce68THY
+ SvREhIEl4ABiE8cRN0Z36qcukufXrdMWFHtW0Dc5OABHJxxfLU+XZW16xLO4zF7Fmrts
+ e88hAz+24JpzCDH9D3oONh+qMnD+nHBcIB3cJc0Ij6clsIpv6O2dHKLatjKMOtnZl2zl
+ j1nHKfuCqM9W2Jsq01xLXiCw78x3s2BtdcEb+E68Zkn7hz4IviwTt+wkK/PhqwRNoB/w
+ 17aFNJz4wgMFLgF6XDz4/VcNjAsrp3ZIRFhJl38GgNaEqvX7rtp9fhOgOGOXDV4Pfg49
+ RIag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797258239; x=1797863039;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Oyk6XDoBzQ826x9phxDtEb+/tlT2UOzHtOvi9K6P1Po=;
- b=lBp9qkG9pxIpvHeLPuvoTztBuWRwgvQWp+f29juPv/tf85YW5nHmeKLSe5SX/7dr9U
- brSta6j1Kn75NMRsqMEz2bbxSmNvNMWUNzd2T6U5jetdG+pBuChe+eqayERV176jJpeo
- 4uYO/QFm+qr+ePwghINQKi/u4fclsmOeTH4f/L0IOUZA0gEFDh7/atl/B5439U1yralI
- ZREVu2P31WPZzeTXYJ8MmHkf6ehSdnxHJQr1qfjpakNtap5Jjt9mLldXboGwg66dSash
- aAk35xINGAA3/kwdr4MpNvN5DYT78c6ulIXF2Tj5ZHqGBMWjBZ/lBZ6Zwrh7+9LJPMtk
- DGmg==
+ d=1e100.net; s=20260707; t=1797258241; x=1797863041;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=26Qpcz+/es57IiISM4n2jjnm2iW+w9lvcoZN9u5goQk=;
+ b=vbHZFPMb7WWfAweuR7ozX2AEZTs9By7E7/hCKPL8LmDJacL/98TlIwVqLhm4RJCOnr
+ dNaG5wu/QPs3X1fHaSMArvg9Tk7v0Jqr3qAuEIBbxwGeEM1t1CmPdkIhUY+Q4wDIulqj
+ IAfO6xn31HgdWANdUUmtTxteCAppjoh8Rh5shdibbOZsq2Y8wQ/SFBV0H1CoSpEkGyhN
+ TTwOPJow3jG4A51zhUR00YVf9NMP0yM/BheaY5sH+lPYCXSpp4a0rECsZNM3N7i3oecO
+ pJxgJBApGhWbItOF8CGTVSolHwrN/1Bk2f0hdlj5wk4bhYfSA4hEavJQt9bdMeo988L1
+ xsFg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGFUl0Q4d64M60+nt48s8+6hiip0Hu4iI+wPDU1D50KETKpTUUB0E/eVHMlDvvRS/+xjlP172ZZecs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGmILdL4xmPB3/DbpsD4RhJbHYWr3ewAxtC1cZ5oM/DGWzo7Dec
- ej4EjSjXaNlTXKwzQL8tCUzc2ZzY2xpHHW12slg5coNl/V22iHhF9Npd
-X-Gm-Gg: AZFdTZdVlvraLiJOX+Kj9/lQX4disdlfeO61iw+qr11JuOW40JfLobFSy3YuDSfOHZs
- 63t9WrekVFndkXzNPdohDnykZB7dDyfZ5eWIAEkMCWS+NU/VCOoCq+XKJr5wtTGaJaZ7jHF+DxA
- sX2PRN/1S3YpFCa5+o79/97t3keyA1NUM2yPBS6wQcdJV3hHFy/PBP1s625TW1oKFc59zL4hjk0
- +5lk2o/9ASgSQowKUdi48+Xm8HKZHyIUU/w3pC6ghEFTqmhpJYYiqbL8435MnzCYhId79C3r1AW
- 8gZBESegeqhL2DawfeFe4xN/yj5GBx7l9Xuejy66YwL/XwGY+oihd6w9+xZ/n896dopxH1jDzxR
- 0q00E+2jag5EuN16MwFHveT6/6qXibhwQzgYyX+eSUdpD6wrvEhLoyV9Ji2+V9spnhAISdJlR3u
- ogiIG/dxvX+ajyOqT1HUL5cRYmEkYxJQlSeU6S6V05b5N3Y/Giej559hBtc3DtWGWpCj+SuVL08
- 3oyUM2mPbjT1EFwdIO3nSNv3HxUh42ts1N4GVfaH9o5hKsY1QTpxIZtAInJSASTt/H5wkEcjJiO
- 8shM9iSDoXFfE3opAJYUvslJ3dZf8xW/CnQPVDChzDF3TObj2Az11Tc+5JcElInkg0X8Cp6dRna
- 9wGumhYKNIL9tc20gW35GWp2knpHup2EoiyIRYpjawg==
-X-Received: by 2002:a05:690c:389:b0:8b4:c71b:e4fe with SMTP id
- 00721157ae682-8b7726fa6c2mr26494447b3.29.1797258238527; 
- Mon, 14 Dec 2026 06:23:58 -0800 (PST)
+ AL+hErFApqqthSWg1LU7zyPF5qwSVY1Vvfo4OgAqNwmPfB3e7AetNVHyJgbL/ZNm5Lnz6LDAhOWj2A8TMDI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEA7UKCZK9Y6i15W44OmREXpWOHowgsZ8x2hwvfgMzXc0N9Ccaz
+ ZOZN//hElAMG2lrlZ4IWpU5Ek4nTGBL/c9+jTRtSBeT7GQEr34/MS5Ya
+X-Gm-Gg: AZFdTZf3k9ZdMMi56F7JRoD1jrMTRQgNjglJ7MEOfFnsEqKUPYNPazvFarc2uiPO8hU
+ jquYJuBRbJwruA+SXzRprn0og/Fb53UCjTCHltkxFvkEgwDcIRqpQELPBV0lSNWT6DmtGHm9l9W
+ q+od7GzQmHg1vTLK/aamLmtlubiWyRAKaM8WxyDCsgq+dECS1atBnRP9Qtt3YUVf3MVDAdOcgJt
+ xu3prNDp2DpHIKxH0soAGOQyJJvItEyosHBQAxTnrM6GhpC8atCS32NQY2TGXxNpJ2D4FBP2CDw
+ oVdogIoVDeYpO6tYkaCpIEjcYr7F0qYKpapbusN8R3EQ9cIdzoUv709kXESCYXjYAzjeqg7HMa8
+ KMO/HL8V+Xpge0ocyAkUwCZjKutuGXFVnHr/cluM35VbqMRbVuFt97B9kxgR/BY0SZ5Ynyi1oFj
+ JbAGMzl1a8Qu61H/fV4ieuPmiW7xbPfLnaGYfJrp5ZWlyXXX0Rgfk18mX3yBsWbGcmQvVACfKT1
+ 0zJknP8LTjf0gBh1n0SZr/0u0wziuGjT1dUrlSPl6Pj26mb7oMARiGJdsgx6pdHpBeeMmcSxbrZ
+ Lzn2XQk52+tz/JLWMmuYPojs/sFB+mYPGjY7glpD1xoDs8zURPVNmT3niwojbywGzY2xaWXtGSX
+ Y0aZu9zAFizShyhv5WC3FlnxNNM8w67YLxqX3fmW/KWj/h2BYSytFOzpu+wOewkU=
+X-Received: by 2002:a05:690e:134f:b0:67d:b3db:c88e with SMTP id
+ 956f58d0204a3-68067e07005mr2049599d50.61.1797258240453; 
+ Mon, 14 Dec 2026 06:24:00 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b77b83c4d3sm25457207b3.28.2026.12.14.06.23.57
+ 956f58d0204a3-68069643522sm3052136d50.6.2026.12.14.06.23.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 06:23:57 -0800 (PST)
+ Mon, 14 Dec 2026 06:23:59 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH v3 0/2] drm/amdgpu: devcoredump and reset fixes
-Date: Mon, 14 Dec 2026 09:23:56 -0500
-Message-Id: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
+Date: Mon, 14 Dec 2026 09:23:57 -0500
+Subject: [PATCH v3 1/2] drm/amdgpu: fix IB content read in the devcoredump
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OQQ6CMBBFr0K6ttoOAuLKexgXpR2giS2khQZDu
- LsFY8JGN5P8/Lz3ZyYenUZPrslMHAbtdWdjSA8Jka2wDVKtYibAIOecX6gwqulHqjDIzqEaTU9
- rPaGnLK1ZegYlmQAS8d7hVkT6/oi5Eh5p5YSV7SqMnpNy5uuzOA0r1Wo/dO61/RP4yn6m4/k9H
- ThlNCvrHEBAWeTlrTFCP4+yM2SdDrATcfZHBFHEUWUyRVRFXu1Fy7K8AdQdJ/4vAQAA
-X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-amdgpu-devcoredump-fixes-v3-1-27bdb51dc5af@gmail.com>
+References: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
+In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -83,16 +81,16 @@ To: Alex Deucher <alexander.deucher@amd.com>,
  Jack Xiao <Jack.Xiao@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+ Gregoire Pean <gpean@netflix.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3264; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=YmQo8E30hFwktFBj2Jj/jeo68r/WKBr7wnaMc8nwjnY=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLlf/95w1zcU77pwGwZi6MhpxYfXOvTsDVw+Z/5LHtuX
- +i9cWtZcsdHFgYxLoaZYooscesVWWa17Vjqc1r6F8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
- Zwhk6BjFQ+T0GDQyi4tLU4t00wqKHPLySxJLMvPzivXyC1LzCtIL9NIy00oyMvKLilOBRujlpZa
- Yujq6GRkamFg6Wpg5WTiamjg7Oxk6uTk6Ors6GVmamxg4WzqauFqaM3BxCsBcUxfIyDDn8ZHHXx
- nYPjhdOacoc87ARLVHzeJTkNlxI31zTt05+qIM/3O3LJh578E/A96On1PcdeZUv//L9Vi88/GdC
- UEzIp7MX84IAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7643; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=+pAXtguncMyFl2PdWyYFfmWDbboM1ANP9NqfM8YDyqI=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLlf//Z9DL39LppGvxFSr2P9e6ejm4UWeo9r1GALdqeS
+ /9gR8X5jo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
+ 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLnmznmG/7GO2k92vx
+ EUW/bbOumIP8eq/qIL2st9btbH2Gt1/SjhCwaqCE9UzA4Ozt5nO+ViW5VduQvf3mVTk6LZGu+sN
+ KyYXsAIAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -114,75 +112,215 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two small fixes found while working on the amdgpu devcoredump.
+amdgpu_devcoredump_print_ibs() has several problems when reading the
+contents of the IBs of the hung job:
 
-Patch 1 fixes reading the IB contents into the devcoredump: a NULL
-dereference for PRT mappings and purged BOs, a wrong offset for
-mappings that don't start at the beginning of their BO, no bounds
-check of the IB against its mapping, clobbering abo->kmap, dumping
-uninitialized memory for an IB address that isn't dword aligned,
-reading VRAM of another device in an XGMI hive through the wrong
-device, and mapping placements with no CPU view or that are registers.
+- PRT mappings have a bo_va with no BO behind it, so an IB address that
+  falls into a PRT range dereferences a NULL BO in both the lock loop
+  and the copy loop.
+- A BO without a resource (e.g. purged) is dereferenced via
+  tbo.resource->mem_type.
+- The offset into the BO ignores mapping->offset, so for a mapping that
+  does not start at the beginning of its BO the wrong data is dumped.
+- There is no check that the IB lies within the mapping, so a bogus IB
+  address or size from a misbehaving process reads outside the mapping,
+  possibly past the end of the BO.
+- ttm_bo_kmap() maps the entire BO, which needlessly vmaps large BOs,
+  and the mapping is stored in abo->kmap, clobbering any kernel mapping
+  the driver already holds there.
+- BOs with AMDGPU_GEM_CREATE_NO_CPU_ACCESS that have been moved to GTT
+  are skipped, while BOs in CPU invisible VRAM without that flag fail
+  in ttm_bo_kmap(), and doorbell and MMIO remap BOs without it are read
+  as registers through ttm_bo_kmap().
+- VRAM is read through the device of the hung job, but KFD maps BOs in
+  the VRAM of other devices in the XGMI hive into the VM directly, so
+  their contents are read from the wrong device.
+- The CS ioctl accepts an IB address that is not dword aligned, for which
+  amdgpu_device_mm_access() returns without reading anything, so the
+  uninitialized ib_content buffer is dumped.
 
-Patch 2 skips the MES legacy queue unmap during a GPU reset, as the
-KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
-queue to recovery.
+Skip mappings with no BO, BOs with no resource and IBs that are not
+dword aligned, honor mapping->offset, and check that the IB lies within
+its mapping, which amdgpu_vm_verify_parameters() already keeps within
+the BO. Zero ib_content, since amdgpu_device_vram_access() doesn't
+report failure.
 
+Read VRAM through amdgpu_device_vram_access() of the device the BO
+belongs to, which uses the CPU visible aperture where it can and
+MM_INDEX/MM_DATA for the rest. For GTT, and for system memory whose
+pages are already allocated, kmap only the pages covering the IB into a
+local map object. Skip every other placement: GDS, GWS and OA have no
+CPU view (and an unvalidated GDS BO in system memory would have its
+pages allocated by ttm_bo_kmap()), and doorbell and MMIO remap BOs are
+registers.
+
+Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
+Suggested-by: Gregoire Pean <gpean@netflix.com>
+Acked-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Changes in v3:
-- Patch 1: read VRAM through the device the BO belongs to, which can be
-  another device in the XGMI hive (Sashiko).
-- Patch 1: only kmap GTT and preemptible BOs, and system memory BOs
-  whose pages are already allocated. Skip GDS, GWS, OA, doorbell and
-  MMIO remap BOs, which v2 kmapped once the NO_CPU_ACCESS check was gone
-  (Sashiko).
-- Patch 1: drop the memcpy_fromio() path, which none of the remaining
-  placements needs, and with it the __iomem cast without __force
-  (Sashiko).
-- Patch 2: point Fixes at f7fb9d677faf, which added the MES branch, and
-  credit 11815bb0e309 for the amdgpu_gfx_disable_kgq() reset check
-  (Sashiko).
-- Link to v2: https://lore.kernel.org/r/20261210-amdgpu-devcoredump-fixes-v2-0-1ed5c3eed76b@gmail.com
-
-Changes in v2:
-- Drop "drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers", which
-  Alex applied.
-- Patch 1: skip IBs that aren't dword aligned and zero the IB buffer,
-  since amdgpu_device_vram_access() can fail without reporting it and
-  the uninitialized buffer was dumped (Sashiko).
-- Patch 2: gfx_v11_0_cp_resume() also runs after a reset, so unmap its
-  temporary gfx ring through MES directly instead of through
-  amdgpu_gfx_disable_kgq(), which now skips the unmap during a reset
-  and left the ring on an HQD meant for user queues (Sashiko).
-- Add Pierre-Eric's Acked-by, which was given for v1.
-- Link to v1: https://lore.kernel.org/r/20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com
-
-To: Alex Deucher <alexander.deucher@amd.com>
-To: Christian König <christian.koenig@amd.com>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
-To: Jack Xiao <Jack.Xiao@amd.com>
-To: Hawking Zhang <Hawking.Zhang@amd.com>
-Cc: amd-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Matt Turner (2):
-      drm/amdgpu: fix IB content read in the devcoredump
-      drm/amdgpu: don't unmap legacy queues through MES during reset
-
  drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 102 +++++++++++++++++------
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |   8 ++
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c           |  12 ++-
- 3 files changed, 96 insertions(+), 26 deletions(-)
----
-base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
-change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+ 1 file changed, 77 insertions(+), 25 deletions(-)
 
-Best regards,
---  
-Matt Turner <mattst88@gmail.com>
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index 30a8b4c5591d..a196e83bc1e4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -25,6 +25,7 @@
+ #include <linux/devcoredump.h>
+ #include <linux/utsname.h>
+ #include <drm/drm_exec.h>
++#include <drm/ttm/ttm_tt.h>
+ #include "amdgpu_dev_coredump.h"
+ #include "atom.h"
+ 
+@@ -209,6 +210,16 @@ static void amdgpu_devcoredump_fw_info(struct amdgpu_device *adev,
+ 	}
+ }
+ 
++static struct amdgpu_bo *
++amdgpu_devcoredump_mapping_bo(struct amdgpu_bo_va_mapping *mapping)
++{
++	/* PRT mappings have a bo_va with no BO behind it. */
++	if (!mapping || !mapping->bo_va)
++		return NULL;
++
++	return mapping->bo_va->base.bo;
++}
++
+ static void
+ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			     struct amdgpu_coredump_info *coredump,
+@@ -259,10 +270,10 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ 
+ 			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+-			if (!mapping)
++			abo = amdgpu_devcoredump_mapping_bo(mapping);
++			if (!abo)
+ 				continue;
+ 
+-			abo = mapping->bo_va->base.bo;
+ 			r = drm_exec_lock_obj(&exec, &abo->tbo.base);
+ 			drm_exec_retry_on_contention(&exec);
+ 			if (r)
+@@ -271,51 +282,92 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 	}
+ 
+ 	for (int i = 0; i < coredump->num_ibs; i++) {
++		u64 size = (u64)coredump->ibs[i].ib_size_dw * 4;
+ 		bool emit_content = false;
+ 
+-		ib_content = kvmalloc_array(coredump->ibs[i].ib_size_dw, 4,
+-					    GFP_KERNEL);
++		/* amdgpu_device_vram_access() can fail without telling us. */
++		ib_content = kvcalloc(coredump->ibs[i].ib_size_dw, 4,
++				      GFP_KERNEL);
+ 		if (!ib_content)
+ 			continue;
+ 
+ 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ 		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
+-		if (!mapping)
++		abo = amdgpu_devcoredump_mapping_bo(mapping);
++		if (!abo || !abo->tbo.resource)
+ 			goto output_ib_content;
+ 
+-		abo = mapping->bo_va->base.bo;
+-		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE;
++		if (va_start + size >
++		    (mapping->last + 1) * AMDGPU_GPU_PAGE_SIZE)
++			goto output_ib_content;
+ 
+-		if (abo->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS) {
++		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE +
++			 mapping->offset;
++
++		/*
++		 * Userspace can submit an IB at an address that isn't dword
++		 * aligned, which the VRAM access helpers refuse to read.
++		 */
++		if (!IS_ALIGNED(offset, 4))
++			goto output_ib_content;
++
++		switch (abo->tbo.resource->mem_type) {
++		case TTM_PL_VRAM: {
++			/*
++			 * The BO can be in the VRAM of another device in the
++			 * XGMI hive, which KFD maps into this VM directly.
++			 */
++			struct amdgpu_device *bo_adev =
++				amdgpu_ttm_adev(abo->tbo.bdev);
+ 			struct amdgpu_res_cursor cursor;
+ 
+ 			off = 0;
+-
+-			if (abo->tbo.resource->mem_type != TTM_PL_VRAM)
+-				goto output_ib_content;
+-
+-			amdgpu_res_first(abo->tbo.resource, offset,
+-					 coredump->ibs[i].ib_size_dw * 4, &cursor);
++			amdgpu_res_first(abo->tbo.resource, offset, size,
++					 &cursor);
+ 			while (cursor.remaining) {
+-				amdgpu_device_mm_access(adev, cursor.start,
+-							&ib_content[off], cursor.size,
+-							false);
++				amdgpu_device_vram_access(bo_adev, cursor.start,
++							  &ib_content[off],
++							  cursor.size, false);
+ 				off += cursor.size / 4;
+ 				amdgpu_res_next(&cursor, cursor.size);
+ 			}
+ 			emit_content = true;
+-		} else {
+-			r = ttm_bo_kmap(&abo->tbo, 0, PFN_UP(abo->tbo.base.size),
+-					&abo->kmap);
++			break;
++		}
++		case TTM_PL_SYSTEM:
++			/* Don't allocate the pages of a BO just to dump them. */
++			if (!abo->tbo.ttm || !ttm_tt_is_populated(abo->tbo.ttm))
++				break;
++			fallthrough;
++		case TTM_PL_TT:
++		case AMDGPU_PL_PREEMPT: {
++			struct ttm_bo_kmap_obj map;
++			unsigned long first = offset >> PAGE_SHIFT;
++			bool is_iomem;
++
++			/*
++			 * Map only the pages backing the IB, into a local map
++			 * object so a kernel mapping held in abo->kmap is left
++			 * untouched. None of these placements is iomem.
++			 */
++			r = ttm_bo_kmap(&abo->tbo, first,
++					PFN_UP(offset + size) - first, &map);
+ 			if (r)
+-				goto output_ib_content;
++				break;
+ 
+-			kptr = amdgpu_bo_kptr(abo);
+-			kptr += offset;
+-			memcpy(ib_content, kptr, coredump->ibs[i].ib_size_dw * 4);
++			kptr = ttm_kmap_obj_virtual(&map, &is_iomem);
++			memcpy(ib_content, kptr + offset_in_page(offset), size);
+ 
+-			amdgpu_bo_kunmap(abo);
++			ttm_bo_kunmap(&map);
+ 			emit_content = true;
++			break;
++		}
++		default:
++			/*
++			 * GDS, GWS and OA have no CPU view, and doorbell and
++			 * MMIO remap BOs are registers.
++			 */
++			break;
+ 		}
+ 
+ output_ib_content:
+
+-- 
+2.56.1
 
