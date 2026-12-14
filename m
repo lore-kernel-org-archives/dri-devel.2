@@ -2,57 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A4E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9BA606A321
 	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:04:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=OKUYuFX5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C221710FBB3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id ECCAC10FBF5;
 	Tue, 15 Dec 2026 08:04:40 +0000 (UTC)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
- (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id 5BB9410E206
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:26:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Lw7XbYuH9H
- O+5NZsx7Pd9lalq1A+1M4j6ptBht382Xc=; b=5MsMuOqN1jIYwuRK6OXDU66/xh
- hbnxDQmjQaKL7XkDcD46Pq9WM62xj/6PP6ryzpwzTjOUoOArYLl96IPJ/HCgmy4a
- 23G7eP58/CSSGyNPP6LgbL1Bc4RUr7waghNIrnVGFDOlzJPT/DzwZam5s7wAMsUx
- K9yq9oJh1scwSIppc=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
- by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id
- BrQMCkBmK8VyzyBr8Q5LAA--.6989S2; 
- Tue, 15 Dec 2026 13:26:11 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH] fbdev: arkfb: release the DAC after unregistering the
- framebuffer
-Date: Tue, 15 Dec 2026 13:26:10 +0800
-Message-Id: <20261215052610.37244-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+X-Greylist: delayed 11780 seconds by postgrey-1.36 at gabe;
+ Mon, 14 Dec 2026 23:20:26 UTC
+Received: from mail-106117.protonmail.ch (mail-106117.protonmail.ch
+ [79.135.106.117])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F2CA910ECBB
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 23:20:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+ s=protonmail2; t=1797290424; x=1797549624;
+ bh=hpt4eda4IKk21XLn9iJvpV5kAWGu7yD4aHDdJBooj54=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=OKUYuFX5i/oqLR4JqP6bbsZp+e/PtecMpryJAnvWQliAmhnQNBcWhvRlC0oimTqQb
+ pLb5NDnaZ11l9PkVag14JUDf4ntIUiroTCk7mvNdBqnLCrawsL/teD5yDCKWT9haO7
+ 8oDxK8+z2ZvEbXFjaY+suYPED2pRACz8CDRBH6BBAGBmuCZMXCern3zUUExjTyXrIJ
+ lUq3h7FLsBH4EugklzKd4WmArJVLhzREpHexOhWlx8X18SgZ37bAyJie9YJ0bYBNpV
+ hT/WeyR4ui6OuEEU0cCaXVB03iBAfSR3w6uzdpmd3tSx1nQ/HAoe8fg5kzOcSzoQpJ
+ SKmoVDzjgs+mw==
+Date: Mon, 14 Dec 2026 23:20:16 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
+ Mario Limonciello <mario.limonciello@amd.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] drm/amd/display: scope USB4 8 bpp DSC cap and fit SST
+ DP-to-HDMI FRL
+Message-ID: <20261215-amdgpu-usb4-dsc-v2-cover-7a41d9e2@empyreal.works>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: d5037c9e17df2b3cefd7fa9cd2b8580b9cb65077
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BrQMCkBmK8VyzyBr8Q5LAA--.6989S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZrW3GrWxKw18WFWxAw4UCFg_yoW8WF43pF
- s5JFWYkrZrtF48Ca1DCF1IgFyrA3WaqryFkFW7tw1SvFn8ArW0vrW8tFyjga98ArZ7Cr4I
- qF98K3yDWFZ8uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
- C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
- 07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
- 15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
- r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s
- 026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
- JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
- v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
- j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
- W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8mZX5UUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUIBWsgA2BfPQAAsA
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:04:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -65,58 +56,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unregistering the framebuffer can call arkfb_release() through
-fbcon. The release callback still needs the DAC to set the display
-mode. KASAN reported a use-after-free during PCI device removal:
+Commit 0d7ee3341609 ("drm/amd/display: Cap DSC bpp for USB4 DP tunnels")
+caps DSC at 8 bpp across all USB4 DPIA tunnels when USB4 DP bandwidth
+allocation is unavailable, degrading single-monitor USB4 setups and
+multi-monitor setups connected to separate USB4 host routers or root
+ports from 14 bpp to 8 bpp.
 
-  BUG: KASAN: slab-use-after-free in arkfb_release+0x1f6/0x200
-  Call Trace:
-   arkfb_release+0x1f6/0x200
-   fbcon_release+0x82/0x270
-   fbcon_fb_unbind+0x25b/0x3d0
-   unregister_framebuffer+0x2cf/0x350
-   ark_pci_remove+0x124/0x1d0
+Patch 1 scopes that 8 bpp cap to enabled DPIA links sharing the same
+USB4 host router (dc_get_host_router_index()) and root port
+(usb4_topology_id[0]), rebuilding surviving DPIA DSC streams in either
+direction when enabling or disabling a second tunnel on that port flips
+the shared cap.
 
-Keep the DAC alive through unregister_framebuffer(). Release it
-after unmapping the framebuffer, as in the probe error path.
+Patch 2 handles USB-C and DisplayPort-to-HDMI 2.1 protocol converters
+that clear DOWNSTREAMPORT_PRESENT and appear as DISPLAY_DONGLE_NONE SST
+sinks while exposing DPCD branch/converter identity and forwarding the
+HDMI sink's EDID HF-VSDB, bounding DSC to the sink's FRL DSC line budget
+and rejecting uncompressed timings that exceed Max_FRL_Rate.
 
-The fix was compile-tested on x86-64 with W=1 on Linux 7.3.1.
-No runtime test of the fix was performed.
+Changes in v2:
+- Patch 1: place DPIA helpers outside CONFIG_DRM_AMD_DC_FP; identify
+  separate host routers via dc_get_host_router_index() (usb4_driver_id is
+  0 when BW allocation is disabled); clear usb4_dp_tun_info on DPCD read
+  failure or disconnect, read it under dc_lock, and fail closed to the
+  8 bpp cap when DP tunneling topology is absent; skip CRTC locking when
+  usb4_dpia_count is 0, lock all CRTCs for DPIA MST pre-validation as
+  well as modesets, check crtc_state->enable rather than active, only
+  rebuild surviving streams that use DSC, and add affected connectors
+  plus re-run drm_atomic_helper_check_modeset() when adding surviving
+  CRTCs.
+- Patch 2: require DPCD branch/converter identity or DSC passthrough in
+  addition to the EDID HF-VSDB; keep uncompressed streams when they fit
+  both DP and uncompressed Max_FRL_Rate; compute FRL DSC target
+  bandwidth from the line budget after unreduced 24-bit HBlank tri-bytes
+  without dividing by h_total twice (and cap RGB/4:4:4 at 12 bpp when
+  DSC_All_bpp is clear); reject uncompressed timings exceeding
+  Max_FRL_Rate in link_validate_mode_timing().
 
-Fixes: 681e14730c73 ("arkfb: new framebuffer driver for ARK Logic cards")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/video/fbdev/arkfb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Andrei Rusu de Castro (2):
+  drm/amd/display: only cap USB4 DSC at 8 bpp when tunnels share a port
+  drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
 
-diff --git a/drivers/video/fbdev/arkfb.c b/drivers/video/fbdev/arkfb.c
-index 195dbf4a5..87cbd030f 100644
---- a/drivers/video/fbdev/arkfb.c
-+++ b/drivers/video/fbdev/arkfb.c
-@@ -1089,11 +1089,11 @@ static void ark_pci_remove(struct pci_dev *dev)
- 	if (info) {
- 		struct arkfb_info *par = info->par;
- 		arch_phys_wc_del(par->wc_cookie);
--		dac_release(par->dac);
- 		unregister_framebuffer(info);
- 		fb_dealloc_cmap(&info->cmap);
- 
- 		pci_iounmap(dev, info->screen_base);
-+		dac_release(par->dac);
- 		pci_release_regions(dev);
- /*		pci_disable_device(dev); */
- 
--- 
-2.34.1
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 108 +++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  11 +
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 264 +++++++++++++++++-
+ .../amd/display/amdgpu_dm/amdgpu_dm_crtc.c    |   1 +
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |  41 ++-
+ .../drm/amd/display/dc/core/dc_link_exports.c |  26 ++
+ drivers/gpu/drm/amd/display/dc/dc.h           |   3 +
+ .../drm/amd/display/dc/link/link_detection.c  |   2 +
+ .../drm/amd/display/dc/link/link_validation.c |  14 +
+ .../display/dc/link/protocols/link_dp_dpia.c  |   7 +
+ 10 files changed, 457 insertions(+), 20 deletions(-)
+
+--=20
+2.56.0
 
