@@ -2,46 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BD8606A32C
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AF9606A32D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UG+sX0QC
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=S+gxHePu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CD84510F8A9;
-	Mon, 14 Dec 2026 17:24:52 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABFC610E5B2;
- Sun, 13 Dec 2026 19:15:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=j+
- VJq5Ui/KptDlJAD7/Ee+96UpOdcVQ8UMVLUlBBvy4=; b=UG+sX0QCpDUEuFpgMu
- fbmdOSw7fuVKX5DlbT8l4hVOsf4+Ea+C+7rU8nCue31m9cL5KoNmnXAr/40jEzxS
- awwSvdx56UpNQJe9AW6x2VuOaIdqhmBZ42vCxb3KjgDnUC7WNdwKQiE8eb3oHrSU
- NJPtLclG3tjZWomZsFve+UWJU=
-Received: from localhost (unknown [])
- by gzsmtp4 (Coremail) with SMTP id PygvCgC3LoS37h5rqv2kLg--.40688S2;
- Mon, 14 Dec 2026 03:15:04 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
- marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, Yong Zhang <zy349931@163.com>
-Subject: [PATCH] drm/msm/dsi: reparent the DISPCC link clocks at runtime
-Date: Mon, 14 Dec 2026 03:15:02 +0800
-Message-ID: <20261213191502.29168-1-zy349931@163.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1166210F8BF;
+	Mon, 14 Dec 2026 17:24:53 +0000 (UTC)
+Received: from out03.mxguardian.net (out03.mxguardian.net [54.88.130.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B14210E4DE;
+ Mon, 14 Dec 2026 04:10:11 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by out03.mxguardian.net (Postfix) with ESMTP id 9729CAF5;
+ Mon, 14 Dec 2026 04:10:10 +0000 (UTC)
+X-MXG-Results: DI:6449; PI:0; C:C; S:0
+Received: from smtp02.mxguardian.net ([172.16.2.117])
+ by localhost (out03.mxguardian.net [172.16.3.238]) (MXG, port 10024)
+ with ESMTP id 622e0AIrPgso; Mon, 14 Dec 2026 04:10:09 +0000 (UTC)
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+Received: from mhn.org (mhn.org [52.14.61.233])
+ by smtp02.mxguardian.net (Postfix) with ESMTPS id 51321400AA;
+ Mon, 14 Dec 2026 04:10:08 +0000 (UTC)
+Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
+ [136.56.27.198] (may be forged)) (authenticated bits=0)
+ by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BE49uie013350
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+ Sun, 13 Dec 2026 23:10:08 -0500
+DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BE49uie013350
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
+ t=1797221408; bh=ZzyDr8Htvx+vcpbxAOV/ocphGfBIRqN2RoOZpYr+iXE=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=S+gxHePudjRiTynrREh1VbrLTf9HQ/XiSqsG6wcEoFEgfp98W9WEhG1Cgmp8TNdeZ
+ hPG5AlfL8TB/qsviMNKvtwNBd3uU0HW3ZDHt9AqDYwFVBzpWTjJ0YxXKE+FaIuJi5g
+ ZL7JWDh7Thw0Yz05JsfQv7QfE286JLgAC45jCsIQ=
+From: Graham Mainwaring <graham@mhn.org>
+To: intel-gfx@lists.freedesktop.org
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Graham Mainwaring <graham@mhn.org>
+Subject: [PATCH v3 1/2] drm/i915/pps: Prefer usable sequencers in the fallback
+ scan
+Date: Sun, 13 Dec 2026 23:09:52 -0500
+Message-ID: <20261214040953.12934-2-graham@mhn.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214040953.12934-1-graham@mhn.org>
+References: <20261214040953.12934-1-graham@mhn.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PygvCgC3LoS37h5rqv2kLg--.40688S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Kw1UAw48uryrtr1kZw45GFg_yoWkCFWkpr
- W5tF45tr48Aw429wsxJF4DA3WSqF1ftay8G348Gw1fCwnxtw1UXF4Dua42kFy5ta4kWw45
- ua1qk34UXFyrtrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piGXdbUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6RhMUWse7rjqewAA3e
-X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
+Content-Transfer-Encoding: quoted-printable
+X-Mailman-Approved-At: Mon, 14 Dec 2026 17:24:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,295 +71,111 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-PLLs while the PLLs are running.  The device tree assigns the parents at
-probe time, when the PHY is still off, so the mux update cannot
-complete and the RCG keeps its previous parent.  Rate changes then fail
-with:
+On a Dell Precision 5680 booted with the lid closed and a dock
+connected, i915 can select PPS 1 for DDI A and then reject it as
+unusable, disabling eDP. The internal panel stays black when the
+lid is opened or the dock is disconnected.
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+Prefer usable power sequencers during the fallback scan so the
+driver can select PPS 0 even when the BIOS has left VDD enabled
+on an unusable PPS 1.
 
-Move the reparenting to dsi_link_clk_set_rate_6g(), which runs after the
-PHY has been enabled.  The clocks are fetched optionally, so platforms
-that still use assigned-clock-parents are not affected.
+If no usable sequencer is available, fall back to an unowned
+unusable sequencer so the existing -ENODEV path can clean up
+any VDD left enabled by the BIOS. Continue to return -EBUSY when
+all sequencers are already in use.
 
-A bonded DSI slave is clocked by the PLLs of the clock master, so the
-link clock master is recorded while the components are set up and the
-slave reparents its clocks to the master's PLLs.
+OpenAI Codex assisted with the code and commit message.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
-display comes up and the RCG update messages are gone.
-
-Signed-off-by: Yong Zhang <zy349931@163.com>
+Fixes: ba21bb24810f ("drm/i915: Reject unusable power sequencers")
+Signed-off-by: Graham Mainwaring <graham@mhn.org>
 ---
- drivers/gpu/drm/msm/dsi/dsi.h         |   4 +-
- drivers/gpu/drm/msm/dsi/dsi_cfg.c     |  15 +---
- drivers/gpu/drm/msm/dsi/dsi_host.c    | 103 +++++++++++++++-----------
- drivers/gpu/drm/msm/dsi/dsi_manager.c |  10 +++
- 4 files changed, 73 insertions(+), 59 deletions(-)
+ drivers/gpu/drm/i915/display/intel_pps.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..be227e28b 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -85,6 +85,8 @@ int msm_dsi_host_register(struct mipi_dsi_host *host);
- void msm_dsi_host_unregister(struct mipi_dsi_host *host);
- void msm_dsi_host_set_phy_mode(struct mipi_dsi_host *host,
- 			struct msm_dsi_phy *src_phy);
-+void msm_dsi_host_set_clock_master(struct mipi_dsi_host *host,
-+				   struct mipi_dsi_host *master);
- int msm_dsi_host_set_src_pll(struct mipi_dsi_host *host,
- 			struct msm_dsi_phy *src_phy);
- void msm_dsi_host_reset_phy(struct mipi_dsi_host *host);
-@@ -98,7 +100,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
- int msm_dsi_runtime_suspend(struct device *dev);
- int msm_dsi_runtime_resume(struct device *dev);
- int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
- int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
-@@ -116,7 +117,6 @@ int dsi_dma_base_get_6g(struct msm_dsi_host *msm_host, uint64_t *iova);
- int dsi_dma_base_get_v2(struct msm_dsi_host *msm_host, uint64_t *iova);
- int dsi_clk_init_v2(struct msm_dsi_host *msm_host);
- int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host);
--int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host);
- int dsi_calc_clk_rate_v2(struct msm_dsi_host *msm_host, bool is_bonded_dsi);
- int dsi_calc_clk_rate_6g(struct msm_dsi_host *msm_host, bool is_bonded_dsi);
- void msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_host *host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-index da3fe6824..d46cca57a 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-@@ -284,17 +284,6 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
- 	.calc_clk_rate = dsi_calc_clk_rate_6g,
- };
- 
--static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
--	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
--	.link_clk_enable = dsi_link_clk_enable_6g,
--	.link_clk_disable = dsi_link_clk_disable_6g,
--	.clk_init_ver = dsi_clk_init_6g_v2_9,
--	.tx_buf_alloc = dsi_tx_buf_alloc_6g,
--	.tx_buf_get = dsi_tx_buf_get_6g,
--	.tx_buf_put = dsi_tx_buf_put_6g,
--	.dma_base_get = dsi_dma_base_get_6g,
--	.calc_clk_rate = dsi_calc_clk_rate_6g,
--};
- 
- static const struct msm_dsi_cfg_handler dsi_cfg_handlers[] = {
- 	{MSM_DSI_VER_MAJOR_V2, MSM_DSI_V2_VER_MINOR_8064,
-@@ -342,9 +331,9 @@ static const struct msm_dsi_cfg_handler dsi_cfg_handlers[] = {
- 	{MSM_DSI_VER_MAJOR_6G, MSM_DSI_6G_VER_MINOR_V2_8_0,
- 		&sm8650_dsi_cfg, &msm_dsi_6g_v2_host_ops},
- 	{MSM_DSI_VER_MAJOR_6G, MSM_DSI_6G_VER_MINOR_V2_9_0,
--		&sm8650_dsi_cfg, &msm_dsi_6g_v2_9_host_ops},
-+		&sm8650_dsi_cfg, &msm_dsi_6g_v2_host_ops},
- 	{MSM_DSI_VER_MAJOR_6G, MSM_DSI_6G_VER_MINOR_V2_10_0,
--		&kaanapali_dsi_cfg, &msm_dsi_6g_v2_9_host_ops},
-+		&kaanapali_dsi_cfg, &msm_dsi_6g_v2_host_ops},
- };
- 
- const struct msm_dsi_cfg_handler *msm_dsi_cfg_get(u32 major, u32 minor)
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 78f0fd259..41e8a05a5 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -128,6 +128,9 @@ struct msm_dsi_host {
- 	struct clk *dsi_pll_byte_clk;
- 	struct clk *dsi_pll_pixel_clk;
- 
-+	/* For bonded DSI, the host whose PHY PLLs clock this link */
-+	struct msm_dsi_host *clock_master;
-+
- 	unsigned long byte_clk_rate;
- 	bool byte_intf_clk_div_2;
- 	unsigned long pixel_clk_rate;
-@@ -267,6 +270,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
- int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- {
- 	struct platform_device *pdev = msm_host->pdev;
-+	struct device *dev = &pdev->dev;
- 	int ret = 0;
- 
- 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
-@@ -276,39 +280,33 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- 			__func__, ret);
- 	}
- 
--	return ret;
--}
--
--int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
--{
--	struct device *dev = &msm_host->pdev->dev;
--	int ret;
--
--	ret = dsi_clk_init_6g_v2(msm_host);
--	if (ret)
--		return ret;
--
--	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs run, so platforms that reparent them at runtime
-+	 * provide these clocks explicitly.  Older platforms rely on
-+	 * assigned-clock-parents and do not have them.
-+	 */
-+	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
- 	if (IS_ERR(msm_host->byte_src_clk))
- 		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
--				     "can't get byte_src clock\n");
--
--	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
--	if (IS_ERR(msm_host->dsi_pll_byte_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
--				     "can't get dsi_pll_byte clock\n");
-+				     "failed to get byte_src clock\n");
- 
--	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
-+	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
- 	if (IS_ERR(msm_host->pixel_src_clk))
- 		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
--				     "can't get pixel_src clock\n");
-+				     "failed to get pixel_src clock\n");
-+
-+	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
-+	if (IS_ERR(msm_host->dsi_pll_byte_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
-+				     "failed to get dsi_pll_byte clock\n");
- 
--	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
-+	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
- 	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
- 		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
--				     "can't get dsi_pll_pixel clock\n");
-+				     "failed to get dsi_pll_pixel clock\n");
- 
--	return 0;
-+	return ret;
+diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
+915/display/intel_pps.c
+index cb240b7d4acf..049dd2912e60 100644
+--- a/drivers/gpu/drm/i915/display/intel_pps.c
++++ b/drivers/gpu/drm/i915/display/intel_pps.c
+@@ -372,11 +372,9 @@ static int intel_num_pps(struct intel_display *displ=
+ay)
+ 	return 1;
  }
- 
- static int dsi_clk_init(struct msm_dsi_host *msm_host)
-@@ -382,10 +380,39 @@ int msm_dsi_runtime_resume(struct device *dev)
- 
- int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+=20
+-static bool intel_pps_is_valid(struct intel_dp *intel_dp)
++static bool intel_pps_is_valid(struct intel_display *display, int pps_id=
+x)
  {
-+	struct msm_dsi_host *clk_master = msm_host->clock_master;
- 	unsigned long byte_intf_clk_rate;
- 	long rounded_byte_clk_rate;
- 	int ret;
- 
-+	if (!clk_master)
-+		clk_master = msm_host;
-+
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs run, so this cannot be done through
-+	 * assigned-clock-parents at probe time.  Do it here, where the PHY has
-+	 * already been enabled.  A bonded DSI slave is clocked by the PLLs of
-+	 * the clock master.
-+	 */
-+	if (msm_host->byte_src_clk && clk_master->dsi_pll_byte_clk) {
-+		ret = clk_set_parent(msm_host->byte_src_clk,
-+				     clk_master->dsi_pll_byte_clk);
-+		if (ret)
-+			dev_err(&msm_host->pdev->dev,
-+				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
-+				ret);
-+	}
-+
-+	if (msm_host->pixel_src_clk && clk_master->dsi_pll_pixel_clk) {
-+		ret = clk_set_parent(msm_host->pixel_src_clk,
-+				     clk_master->dsi_pll_pixel_clk);
-+		if (ret)
-+			dev_err(&msm_host->pdev->dev,
-+				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
-+				ret);
-+	}
-+
- 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
- 					       msm_host->byte_clk_rate);
- 	if (rounded_byte_clk_rate < 0) {
-@@ -428,26 +455,6 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+-	struct intel_display *display =3D to_intel_display(intel_dp);
+-
+-	if (intel_dp->pps.pps_idx =3D=3D 1 &&
++	if (pps_idx =3D=3D 1 &&
+ 	    INTEL_PCH_TYPE(display) >=3D PCH_ICP &&
+ 	    INTEL_PCH_TYPE(display) <=3D PCH_ADP)
+ 		return intel_de_read(display, SOUTH_CHICKEN1) & ICP_SECOND_PPS_IO_SELE=
+CT;
+@@ -403,13 +401,14 @@ static bool pps_in_use(struct intel_dp *intel_dp, i=
+nt pps_idx)
+ }
+=20
+ static int
+-bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_check check)
++bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_check check, bool val=
+id)
+ {
+ 	struct intel_display *display =3D to_intel_display(intel_dp);
+ 	int pps_idx, pps_num =3D intel_num_pps(display);
+=20
+ 	for (pps_idx =3D 0; pps_idx < pps_num; pps_idx++) {
+-		if (pps_in_use(intel_dp, pps_idx))
++		if (pps_in_use(intel_dp, pps_idx) ||
++		    intel_pps_is_valid(display, pps_idx) !=3D valid)
+ 			continue;
+=20
+ 		if (check(display, pps_idx))
+@@ -444,13 +443,16 @@ pps_initial_setup(struct intel_dp *intel_dp)
+=20
+ 	/* VBT wasn't parsed yet? pick one where the panel is on */
+ 	if (intel_dp->pps.pps_idx < 0)
+-		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_pp_on)=
+;
++		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_pp_on,=
+ true);
+ 	/* didn't find one? pick one where vdd is on */
+ 	if (intel_dp->pps.pps_idx < 0)
+-		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_vdd_on=
+);
++		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_vdd_on=
+, true);
+ 	/* didn't find one? pick any */
+ 	if (intel_dp->pps.pps_idx < 0) {
+-		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_any);
++		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_any, true)=
+;
++		/* Let the error path clean up BIOS VDD on an unusable PPS. */
++		if (intel_dp->pps.pps_idx < 0)
++			intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_any, fals=
+e);
+ 		if (intel_dp->pps.pps_idx < 0)
+ 			return -EBUSY;
+=20
+@@ -468,7 +470,7 @@ pps_initial_setup(struct intel_dp *intel_dp)
+ 	if (pps_in_use(intel_dp, intel_dp->pps.pps_idx))
+ 		return -EBUSY;
+=20
+-	if (!intel_pps_is_valid(intel_dp))
++	if (!intel_pps_is_valid(display, intel_dp->pps.pps_idx))
+ 		return -ENODEV;
+=20
  	return 0;
- }
- 
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
--{
--	struct device *dev = &msm_host->pdev->dev;
--	int ret;
--
--	/*
--	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
--	 * cannot use assigned-clock-parents.
--	 */
--	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
--
--	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
--
--	return dsi_link_clk_set_rate_6g(msm_host);
--}
--
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
- {
- 	int ret;
-@@ -2384,6 +2391,14 @@ void msm_dsi_host_set_phy_mode(struct mipi_dsi_host *host,
- 	msm_host->cphy_mode = src_phy->cphy_mode;
- }
- 
-+void msm_dsi_host_set_clock_master(struct mipi_dsi_host *host,
-+				   struct mipi_dsi_host *master)
-+{
-+	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
-+
-+	msm_host->clock_master = master ? to_msm_dsi_host(master) : msm_host;
-+}
-+
- void msm_dsi_host_reset_phy(struct mipi_dsi_host *host)
- {
- 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 531d4ff78..289ea8c56 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -80,6 +80,7 @@ static int dsi_mgr_setup_components(int id)
- 		 */
- 		msm_dsi_phy_set_usecase(msm_dsi->phy, MSM_DSI_PHY_STANDALONE);
- 		msm_dsi_host_set_phy_mode(msm_dsi->host, msm_dsi->phy);
-+		msm_dsi_host_set_clock_master(msm_dsi->host, msm_dsi->host);
- 
- 		ret = msm_dsi_host_register(msm_dsi->host);
- 		if (ret)
-@@ -103,6 +104,15 @@ static int dsi_mgr_setup_components(int id)
- 		msm_dsi_host_set_phy_mode(msm_dsi->host, msm_dsi->phy);
- 		msm_dsi_host_set_phy_mode(other_dsi->host, other_dsi->phy);
- 
-+		/*
-+		 * A bonded DSI slave is clocked by the PHY PLLs of the clock
-+		 * master, so both hosts have to reparent to it.
-+		 */
-+		msm_dsi_host_set_clock_master(master_link_dsi->host,
-+					      clk_master_dsi->host);
-+		msm_dsi_host_set_clock_master(slave_link_dsi->host,
-+					      clk_master_dsi->host);
-+
- 		/* Register slave host first, so that slave DSI device
- 		 * has a chance to probe, and do not block the master
- 		 * DSI device's probe.
--- 
+--=20
 2.56.1
 
