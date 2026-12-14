@@ -2,43 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE555606A68A
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EB8606A33E
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VgEBqYWL
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UTzqDk8a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E3E310F313;
-	Mon, 14 Dec 2026 08:29:07 +0000 (UTC)
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com
- [101.71.155.101])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F2C9B10E51D
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:29:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33A7910E51D;
+	Mon, 14 Dec 2026 08:29:13 +0000 (UTC)
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
+ [45.254.49.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC80610E51D
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:29:06 +0000 (UTC)
 Received: from AAStation.lan (unknown [58.206.232.49])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70d3818ba;
- Mon, 14 Dec 2026 16:28:56 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70d382e6c;
+ Mon, 14 Dec 2026 16:29:03 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Alexey Charkov <alchark@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>,
- Helge Deller <deller@gmx.de>, linux-fbdev@vger.kernel.org
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
- linux-arm-kernel@lists.infradead.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:28:56 +0800
-Message-ID: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] drm/verisilicon: request the DC IRQ after vblank
+ initialization
+Date: Mon, 14 Dec 2026 16:29:02 +0800
+Message-ID: <20261214082902.2496948-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab50e303a1kunm8d6f18641901f4
+X-HM-Tid: 0aa273ab69e703a1kunmb19195f519021b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBoeVhhOTU5CGB5OQkMdTlYeHw
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0lNVkxLTUsaH00fTUhJGlYeHw
  5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
  NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
- b=VgEBqYWLpLTulG9jM2X7DaHWUGFHSmBczkvn1dnJIUW3oOjHPIIO5jLAbSPKMSGMONVVKacP6NYqWEa8o3OmyTEb3V+1E4xJMxpWWbN1jO9Hwxxk6rQ+XFxJ9wgnMr9Kp9ZtneowhkE2Lg8rhbcY55GSkAEZ6zEAueX5lUTZ1O0=;
+ b=UTzqDk8am4aM7fnNmBf4ejf5+zbY+0PIZpprUI8rvoQCHcTX/5ninbgK8kieNTndcNDCjbx+kotXC2AWBo+Lyzjt4Cs3ytQiaQaIp6vM0x6dzk3AL6Gx0RDgO6Y0JkrZptLT1MdjqoKTzJ+6iwQIYpMOVs3eoPgMWoNPlbij+Uo=;
  s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
- bh=u0dL3RBnxVayc0f5pj7Tvvuvg+4z/FiqMq5RtvaBhkA=;
+ bh=Chwpy5I7aY6pzIfVAvBWqriSHaic/5UcK51pxgZYbQM=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -59,53 +62,129 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-init_waitqueue_head() initializes fbi->wait, and probe never masks or
-clears the LCDC interrupt status, so an interrupt left pending by the
-bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-still zeroed.  wake_up_interruptible() then treats head.next == NULL
-as a list entry and crashes in hard IRQ context even when no task is
-waiting.
+vs_dc_probe() requests the display interrupt before vs_drm_initialize()
+assigns dc->drm_dev and creates the CRTCs.  A VSYNC interrupt left active
+by the bootloader runs vs_dc_irq_handler() in that window, and
+vs_drm_handle_irq() dereferences the still-NULL dc->drm_dev.
 
-Initialize the wait queue before the IRQ is requested; it is embedded
-and has nothing to release, so the later error paths need no changes.
+Pass the IRQ into vs_drm_initialize() and request it after
+drm_vblank_init() and drm_mode_config_reset(), but before
+drm_dev_register() and drm_client_setup(), so dc->drm_dev and the CRTCs
+are ready before the handler can run while vblank interrupts remain
+available for initial client modesets.
 
-Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
+Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Compile-tested with the ARM cross toolchain (gcc 13,
-vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
-configurations; the patched object builds without warnings, and the
-patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-VT8500 hardware was not possible.  checkpatch --strict is clean.
+Compile-tested on v7.4-rc6 (292ac9b693fa) with the default flags and
+with W=1: no new warnings.  checkpatch.pl --strict is clean.  No runtime
+test was possible.
 
- drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/verisilicon/vs_dc.c  | 11 ++---------
+ drivers/gpu/drm/verisilicon/vs_dc.h  |  3 +++
+ drivers/gpu/drm/verisilicon/vs_drm.c | 10 +++++++++-
+ drivers/gpu/drm/verisilicon/vs_drm.h |  2 +-
+ 4 files changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/video/fbdev/vt8500lcdfb.c b/drivers/video/fbdev/vt8500lcdfb.c
-index 85c7a99a7d64..d83f85504ef8 100644
---- a/drivers/video/fbdev/vt8500lcdfb.c
-+++ b/drivers/video/fbdev/vt8500lcdfb.c
-@@ -378,6 +378,8 @@ static int vt8500lcd_probe(struct platform_device *pdev)
- 		goto failed_free_palette;
+diff --git a/drivers/gpu/drm/verisilicon/vs_dc.c b/drivers/gpu/drm/verisilicon/vs_dc.c
+index f912da6..2043693 100644
+--- a/drivers/gpu/drm/verisilicon/vs_dc.c
++++ b/drivers/gpu/drm/verisilicon/vs_dc.c
+@@ -28,7 +28,7 @@ static const struct of_device_id vs_dc_driver_dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, vs_dc_driver_dt_match);
+ 
+-static irqreturn_t vs_dc_irq_handler(int irq, void *private)
++irqreturn_t vs_dc_irq_handler(int irq, void *private)
+ {
+ 	struct vs_dc *dc = private;
+ 	u32 irqs;
+@@ -152,16 +152,9 @@ static int vs_dc_probe(struct platform_device *pdev)
+ 		}
  	}
  
-+	init_waitqueue_head(&fbi->wait);
-+
- 	ret = request_irq(irq, vt8500lcd_handle_irq, 0, "LCD", fbi);
- 	if (ret) {
- 		dev_err(&pdev->dev, "request_irq failed: %d\n", ret);
-@@ -385,8 +387,6 @@ static int vt8500lcd_probe(struct platform_device *pdev)
- 		goto failed_free_palette;
- 	}
- 
--	init_waitqueue_head(&fbi->wait);
+-	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
+-			       dev_name(dev), dc);
+-	if (ret) {
+-		dev_err(dev, "can't request irq\n");
+-		goto err_rst_assert;
+-	}
 -
- 	if (fb_alloc_cmap(&fbi->fb.cmap, 256, 0) < 0) {
- 		dev_err(&pdev->dev, "Failed to allocate color map\n");
- 		ret = -ENOMEM;
+ 	dev_set_drvdata(dev, dc);
+ 
+-	ret = vs_drm_initialize(dc, pdev);
++	ret = vs_drm_initialize(dc, pdev, irq);
+ 	if (ret)
+ 		goto err_rst_assert;
+ 
+diff --git a/drivers/gpu/drm/verisilicon/vs_dc.h b/drivers/gpu/drm/verisilicon/vs_dc.h
+index ed1016f..5159ec7 100644
+--- a/drivers/gpu/drm/verisilicon/vs_dc.h
++++ b/drivers/gpu/drm/verisilicon/vs_dc.h
+@@ -10,6 +10,7 @@
+ #define _VS_DC_H_
+ 
+ #include <linux/clk.h>
++#include <linux/irqreturn.h>
+ #include <linux/regmap.h>
+ #include <linux/reset.h>
+ 
+@@ -35,4 +36,6 @@ struct vs_dc {
+ 	struct vs_chip_identity identity;
+ };
+ 
++irqreturn_t vs_dc_irq_handler(int irq, void *private);
++
+ #endif /* _VS_DC_H_ */
+diff --git a/drivers/gpu/drm/verisilicon/vs_drm.c b/drivers/gpu/drm/verisilicon/vs_drm.c
+index fd259d5..083bc8c 100644
+--- a/drivers/gpu/drm/verisilicon/vs_drm.c
++++ b/drivers/gpu/drm/verisilicon/vs_drm.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/aperture.h>
+ #include <linux/dma-mapping.h>
++#include <linux/interrupt.h>
+ #include <linux/platform_device.h>
+ #include <linux/module.h>
+ #include <linux/regmap.h>
+@@ -82,7 +83,7 @@ static void vs_mode_config_init(struct drm_device *drm)
+ 	drm->mode_config.helper_private = &vs_mode_config_helper_funcs;
+ }
+ 
+-int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
++int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct vs_drm_dev *vdrm;
+@@ -132,6 +133,13 @@ int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
+ 
+ 	drm_mode_config_reset(drm);
+ 
++	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
++			       dev_name(dev), dc);
++	if (ret) {
++		dev_err(dev, "can't request irq\n");
++		goto err_fini_poll;
++	}
++
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret)
+ 		goto err_fini_poll;
+diff --git a/drivers/gpu/drm/verisilicon/vs_drm.h b/drivers/gpu/drm/verisilicon/vs_drm.h
+index 6063382..bbbf6d2 100644
+--- a/drivers/gpu/drm/verisilicon/vs_drm.h
++++ b/drivers/gpu/drm/verisilicon/vs_drm.h
+@@ -20,7 +20,7 @@ struct vs_drm_dev {
+ 	struct vs_crtc *crtcs[VSDC_MAX_OUTPUTS];
+ };
+ 
+-int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev);
++int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq);
+ void vs_drm_finalize(struct vs_dc *dc);
+ void vs_drm_shutdown_handler(struct vs_dc *dc);
+ void vs_drm_handle_irq(struct vs_dc *dc, u32 irqs);
 -- 
 2.43.0
-
