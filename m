@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107A2606A326
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4CC606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AjdSrDw/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j342b9B+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5E97210F9D7;
-	Mon, 14 Dec 2026 19:36:27 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E76010F9D5;
- Mon, 14 Dec 2026 19:36:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3289E10F9DB;
+	Mon, 14 Dec 2026 19:36:42 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E1A8910F9D2;
+ Mon, 14 Dec 2026 19:36:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276981; x=1828812981;
+ t=1797276996; x=1828812996;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=KK4JBVykmqh8iRJ3ShizmkB5ySHmqCzFA26z8YHf+FY=;
- b=AjdSrDw/7jdLdFIwkjncoUm0ykMSf7p9tErgQzXvwZlJdfbSBYbgOpqw
- diJa++PUTlQbAL+ZoXYwh/SAGTR83Y/MZ8CPHxLH/TJC1iRnuYTLAKu9E
- qqQe2xySQBJWC7SVbY4NoxRN0VVO3ezFUpd+QoaPWQoIt1c+ZjrPjQUaK
- 469cXi3JWlFIFnE2wr1fNzKS63svsMJiOfY1+XgA32I0GHJC2DaBXgPw0
- +MwT4LzLQMbWiCcrA8YdoBzdphGTJesEdpDv9dp3cq8tUCkUmVzVWn6vn
- 3UXMYi9MztqOdkyThMtjxNw7iWxGbtEqO5V7oudIAS2eDz6vcGtyYbLdm g==;
-X-CSE-ConnectionGUID: S3AAbf85T9aCZJeQCvzIQg==
-X-CSE-MsgGUID: Y39tUaKpTgOlehnhGpk9xw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6218990"
+ bh=2Z2iqBr3yRQ+ur7vpjoYxYI7tck3k0CHda5ja4odr9I=;
+ b=j342b9B+/6EZUcXGr/WWdlPN14jKnJIRIa5bYu8B4MIMXMNBYjx1ssK/
+ 70+JdL+PeZptS3Kclc6gwp+s3DUmSAuFtmLiFt+P+ImTlUuRvCUpXO3d0
+ 14N1cj+tohORakDaoTvbI5Mi5gx9f17bt6TL39sdMhnDAtfjk4Q/5g7Yl
+ QuzbEKqacxWnE0QJMU4poWg22l0KWQ9OCpGUt/tWuKFJVTFvBeJ5ExNB2
+ qR+SY1FxwwcakmUOYFGVA9q9SR+O9CEoGOVVxS4LxAb+fhAu2Irm7OjqA
+ oV603OZ/qVsaJ8J0pnSgm6KhXk55zzclKL8u3xfMX9xEuR4R/isrumXc3 Q==;
+X-CSE-ConnectionGUID: KBqH0soBR+eutmWYA2Qlgw==
+X-CSE-MsgGUID: LHp5kDfjRX6/vRkN40OIqw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6229536"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6218990"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:36:20 -0800
-X-CSE-ConnectionGUID: dQVYTj0vSUiVxe6alEECWg==
-X-CSE-MsgGUID: 4UEv0SgiR6WcDw3R61Wf0g==
+   d="scan'208";a="6229536"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:36:34 -0800
+X-CSE-ConnectionGUID: XOb5lERlSreKQGly9/1Vfw==
+X-CSE-MsgGUID: fT3DIPZkRKmnzj2fw4ycnQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16524329"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="18390525"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.177])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:36:13 -0800
+ 14 Dec 2026 11:36:27 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -60,10 +60,10 @@ To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 13/16] PCI: Split pci_resource_post_release() out of
- pci_release_resource()
-Date: Mon, 14 Dec 2026 21:32:56 +0200
-Message-ID: <20261214193310.1954-14-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 14/16] PCI: Add iterators for devices and resources in bus
+ windows
+Date: Mon, 14 Dec 2026 21:32:57 +0200
+Message-ID: <20261214193310.1954-15-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
@@ -90,56 +90,122 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_release_resource() updates the resource after removing it from the
-resource tree. Releasing PCI resources in other ways needs the same
-update.
+A transparent (subtractive decode) bridge also forwards addresses that
+fall outside of its own windows, so the resources of the devices behind
+it may reside directly in the windows of the bus the bridge is on. Code
+that looks for the resources within the windows of a bus has to walk the
+devices behind transparent bridges too.
 
-Split the update into pci_resource_post_release().
-
-No functional changes.
+Add pci_bus_for_each_window_dev() that walks the devices on a bus and on
+the buses below its transparent bridges, and
+pci_bus_for_each_window_resource() that walks the resources of those
+devices that reside directly in a given window of the bus.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- drivers/pci/setup-res.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ drivers/pci/bus.c | 36 ++++++++++++++++++++++++++++++++++++
+ drivers/pci/pci.h | 27 +++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
 
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 79ae69e29d33..17b0ecf44826 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -484,6 +484,19 @@ int pci_reassign_resource(struct pci_dev *dev, int resno,
- 	return 0;
+diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+index 655ed53436d3..c44a949ce06b 100644
+--- a/drivers/pci/bus.c
++++ b/drivers/pci/bus.c
+@@ -12,6 +12,7 @@
+ #include <linux/pci.h>
+ #include <linux/errno.h>
+ #include <linux/ioport.h>
++#include <linux/lockdep.h>
+ #include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+@@ -490,6 +491,41 @@ void pci_walk_bus_locked(struct pci_bus *top, int (*cb)(struct pci_dev *, void *
+ 	__pci_walk_bus(top, cb, userdata);
  }
  
-+/* Update @resno of @dev after it has been removed from the resource tree */
-+static void pci_resource_post_release(struct pci_dev *dev, int resno)
++/* Return the device after @dev for pci_bus_for_each_window_dev() */
++struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
++					struct pci_dev *dev)
 +{
-+	struct resource *res = pci_resource_n(dev, resno);
-+	const char *res_name = pci_resource_name(dev, resno);
++	struct pci_dev *child;
++	struct pci_bus *b;
 +
-+	pci_info(dev, "%s %pR: released\n", res_name, res);
++	lockdep_assert_held(&pci_bus_sem);
 +
-+	res->end = resource_size(res) - 1;
-+	res->start = 0;
-+	res->flags |= IORESOURCE_UNSET;
++	if (!dev)
++		return list_first_entry_or_null(&bus->devices, struct pci_dev,
++						bus_list);
++
++	if (dev->transparent && dev->subordinate) {
++		child = list_first_entry_or_null(&dev->subordinate->devices,
++						 struct pci_dev, bus_list);
++		if (child)
++			return child;
++	}
++
++	/*
++	 * Ascend back from transparent buses, but no higher than the original
++	 * bus.
++	 */
++	b = dev->bus;
++	while (list_is_last(&dev->bus_list, &b->devices)) {
++		if (b == bus)
++			return NULL;
++		dev = b->self;
++		b = dev->bus;
++	}
++
++	return list_next_entry(dev, bus_list);
 +}
 +
- int pci_release_resource(struct pci_dev *dev, int resno)
+ struct pci_bus *pci_bus_get(struct pci_bus *bus)
  {
- 	struct resource *res = pci_resource_n(dev, resno);
-@@ -500,11 +513,7 @@ int pci_release_resource(struct pci_dev *dev, int resno)
- 		return ret;
- 	}
+ 	if (bus)
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index bfa5f88a6ae5..0ea55c069c11 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -6,6 +6,7 @@
+ #include <linux/align.h>
+ #include <linux/bitfield.h>
+ #include <linux/pci.h>
++#include <linux/util_macros.h>
+ #include <trace/events/pci.h>
  
--	pci_info(dev, "%s %pR: released\n", res_name, res);
--
--	res->end = resource_size(res) - 1;
--	res->start = 0;
--	res->flags |= IORESOURCE_UNSET;
-+	pci_resource_post_release(dev, resno);
+ struct pcie_tlp_log;
+@@ -544,6 +545,32 @@ bool pci_bus_clip_resource(struct pci_dev *dev, int idx);
+ void pci_walk_bus_locked(struct pci_bus *top,
+ 			 int (*cb)(struct pci_dev *, void *),
+ 			 void *userdata);
++struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
++					struct pci_dev *dev);
++
++/*
++ * Iterate over the devices whose resources may reside directly in the
++ * windows of @bus: the devices on @bus and, recursively, the devices
++ * below its transparent bridges. A transparent bridge also forwards
++ * accesses outside of its own windows.
++ *
++ * Context: Caller must hold pci_bus_sem.
++ */
++#define pci_bus_for_each_window_dev(bus, dev)				\
++	for (dev = pci_bus_next_window_dev(bus, NULL); dev;		\
++	     dev = pci_bus_next_window_dev(bus, dev))
++
++/*
++ * Iterate over the resources of the devices of
++ * pci_bus_for_each_window_dev() that reside directly in window @win. This
++ * expands to nested loops, so break does not end the iteration.
++ *
++ * Context: Caller must hold pci_bus_sem and resource_lock.
++ */
++#define pci_bus_for_each_window_resource(bus, win, dev, res)		\
++	pci_bus_for_each_window_dev(bus, dev)				\
++		pci_dev_for_each_resource(dev, res)			\
++			for_each_if((res)->parent == (win))
  
- 	return 0;
- }
+ const char *pci_resource_name(struct pci_dev *dev, unsigned int i);
+ bool pci_resource_is_optional(const struct pci_dev *dev, int resno);
 -- 
 2.47.3
 
