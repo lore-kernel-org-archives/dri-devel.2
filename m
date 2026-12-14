@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4803606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB38606A334
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:34:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAxBGwnc
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TtiGK1Ig
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B1FA10EAD9;
-	Mon, 14 Dec 2026 14:34:13 +0000 (UTC)
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com
- [209.85.208.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 172D110EAD9
+	by gabe.freedesktop.org (Postfix) with ESMTP id 34CEF10EBDD;
+	Mon, 14 Dec 2026 14:34:17 +0000 (UTC)
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com
+ [209.85.208.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E4B9B10EBDD
  for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:34:07 +0000 (UTC)
-Received: by mail-lj1-f182.google.com with SMTP id
- 38308e7fff4ca-3b4f6cc712fso15297521fa.0
+Received: by mail-lj1-f173.google.com with SMTP id
+ 38308e7fff4ca-3aff2ab0808so28052991fa.0
  for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 06:34:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797258845; x=1797863645; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ul/Xo2BmkRLiWZlmLv1RlC0QmQwnvmyq6gZosn5RGmA=;
- b=qAxBGwnceBaYrXrL1owCcIa9+k4F08mKh8CldA/P9e/tILzrmXVI6NPbSXW/+z2dDj
- iIW0sIeevOOCZYDrnC2UcW+vHVX8I2PQ/lvLf02UxtA9kQaknMFy+shKjfcLCihfXHh2
- wqIDbcGOpVOObhTpxI3irNqbMU6YRQOIu8cI4bL1oXKaBsFm6HGv1WSWR5rbsEUh8rto
- WRJHsRA9t6ep6kkQ/y0hEFtBdTprMYxO0a67G69NnGK+Ra7MQ3WXRbH2CzSVrxeG5ZyU
- R+tWZycqMaD2qv4A5ee2bIWZHBKr318OASBJb8I1dgZJEZYugqNpSYTHGT/HyposHDjs
- 7dCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797258845; x=1797863645;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797258846; x=1797863646; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ul/Xo2BmkRLiWZlmLv1RlC0QmQwnvmyq6gZosn5RGmA=;
- b=KSy0tA35Eiha3So14Mbe44uoTI1khmSZvcykCTqXfKPnpPX2NebX5KwQ6DErVqJO10
- ZiGzIjvU3MjvUK4Hb29R8aKkZ7JxPWzNqRcQod1Fu/x8ibSxXGp2JGCS9gqycWT/eYxn
- DlqWBVZqSGWdvInHrdTXIq5/aKkDgfUT1a36DOBmRYHrir0LFnzNOin9gQeiHOrLY03k
- sHnCejt43KwYJPoH/ap84Jr8Xrv7bqoVE4N+c9LuWtqUfB9hNwvCvQ+jLrNxY3EE39Ro
- zFb/K7MpxfhpM/Xt7MdNTrA/EECk5ko5CKAb2WTVJvGMOU/Z/MURGC9BzgE+KQBOKe+9
- L03Q==
+ bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
+ b=TtiGK1IgpCCIaqRiZ2bpIIHCTn3Mq0MgouSmGGsDjA7lE04pQVpLcwtHci8MwvN7J+
+ TKIwcRndlZFd5jjpmsqYvG4Z1UBkjrhaayQhJKEv/z5RdfkcW/C2csOv8Hw1OJCJsbpV
+ vi0zr0zOTceiMvREGhaGglNhW/Gum7Y5mCXjD6ycI5oVnpU0oLT7Q7OSNSWbLPgNsrDg
+ +j7UZQsGraCX3p/+TZ4Ae9oK188gRva7GiT9QPfXS/bHnpULcv5f9PIjimk8AM2mk4ld
+ DC787m8Icop7DtGw7fH4O+C7EHcX1qYdc4X9s4EVr468S1kdpFHq8Rx4bjV4daH7XXWm
+ uWrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797258846; x=1797863646;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
+ b=zVTXIWno0pHiribBWYvAFSc4eTkkWNkmiO7RxjTO9tzSxxKZei2r+zKE2enSCKc/cc
+ O2PFiyfdIv0wfXIL+4VWt/LbVQ62rP/Ry5yWx5ZPCZ/Y/5T1yHw/4buX+7oo7fJ+eGng
+ xjGNd/BwP57ohMrUwOf5Ux689q1LkKHDheo98UvW66fDFuydS81E+hAPUdjCx20WIsgi
+ 2J0Ldzcrj8Xl8378mD1olLxi3EmDW0W0i5Y7tpZ2dwaqD053UKJpj/CzCATJPGqfaYUd
+ SE8EJ6mvlAxmGKD6MryOAQ64SVSHVyi/CztIX+NyiVLyr39jzzHGvRZUrdLM2WJJzHmr
+ C9hQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErE2Eyee7sGcQ6vAWfq98FG3GT3VIxtRUCh2QDhUgdZjEYp3/HCpjqrQjXjHZRikuGgQ2nentoAcXPs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGPIp3ohzIeL35e/GUMBcN0MxljDY0NzCHPaOar/aoM5AH2T9hS
- cJPYGlHbT0aU3U7a+m1YUf3CtENb9VoEkwStGs+ZkHPR9e784ihk83Tv
-X-Gm-Gg: AZFdTZfk+mqppjv0aUo1Rx2F8y/SgNp8ERkZdh/S1na1DHitdhnr/d3MVRg++quQ59e
- vs2lLMkl0LRCIRRbUr4akWFU31IV+DHUlYrFyKHQB5/nhlScR5u4+wRBUrwc+KGrFRGUf3xYzhx
- FOIgp3htHqVVBvhvowRFZ2JoGvudty8vh6wQLNvPncL5WmtJ/EAea0y23cbzeZ9wAHFctCpse8a
- TmBHfYTSgj3QhUWoLR+4eso2daShg/nqSczMAkkRG3lCenxLloM3cQMURizI8bx4IT0jjDEgZRU
- Ml3T9n/0uRLrJsbOjauzPXV79cI3bRYXoa/Qg1kYkmBjYr/md2RlO9roLSyziRjQfZYmiyeVea8
- dbkV/dtmqJpyAO9IGGk6/kfT5l6gTqOdX3Msv8+ZmN6XFIXKcyBUNQREXUp1bI3jw8vUNdh66re
- UgqKT21ZBF8lwBCxyKPrpP0bGeNTAFFQlLliNF6eY6otWiLQ5zoQs6mMqWcf8FRPPmMr7GKt6dC
- i1Dxuiu4/GhP2it0FXcLI/HaWn0+ye52H34nLIKD6zfQZpNsRvjn/StdFpZYbX+h1aAn/naSD/n
- 2FBnfxRsxkdyW+16uzMqXqfp4PaE8qpY47m/cj0Bj5lbR4W9S77GWhUfCf2b0nUZE4z3mVsVmjp
- OV96/Koha+6n1HSIT/Bvmg0vTUwnFmXZxiLlX/upih4BJsxob6c7fRE+zDVBVWHoAtPdyc4ytua
- 4GuzfeCk/Lnv5Jw58vlrqxYW37nmaWK7lGWBTwErPpIfcQ6DS4uTOiLuYn9qPfoMKbXTjeBgtSJ
- Q==
-X-Received: by 2002:a05:6512:1391:b0:5c3:5fb0:8511 with SMTP id
- 2adb3069b0e04-5c51897d39emr1701366e87.60.1797258844801; 
- Mon, 14 Dec 2026 06:34:04 -0800 (PST)
+ AL+hErHfWRwByh0p+8tv/l9GMRAUs2wqcabIIv8JJbbzzsjUUBbVdoeDggW4wHziq+m4tt3inpqyTqSEuDQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF8oAnCCGyHIJqdrmBNqzhm5JGveBOpMyBza8HB+AQ9NRAr8pC3
+ M3dijd2y7UB4lc+TlW43doiDZ4wdmGZK8HxGWOc9xDCDjCtp721KkfNq
+X-Gm-Gg: AZFdTZe93w9RIK4ZSMNAqTTNlBe+CjybOpkyP4LYxD4f0iNTmIIkHKiPSuY46Gwd0Gx
+ GZDzB1llfHYQ9tNRzFPCYM5nTWGuCh7vAsSANOpKiy5bO1x3gU0Fdccg+zWV6P4jbsfi/uNSl8d
+ KHY9SkiIFcp693d5V39V00P0Q2IQi+PWLKzfepwIK5C9CJyaPl+aGhz6Hg86Rlb8u2KXUIsVe3+
+ b5YKeknOUwPzx/I+83C7AjHnxK7O7mBfV5/GlGsuR7uoDoqZk0H4hOGsWDtVvXXuiU9RTcfsIyw
+ 4wxQm5QvgVaQ6xTKjPzOg0jvf1kcDFae/Beq/piiOxOfJ7Lb/B2BtABtMvmw429B+MMU7vtov7e
+ Stqv+kFHr5r/4EFINPb2EzVk1rju0T9sIbbF9cAlCTI0aICC3A1WphFuim+JZ47Y6wqZtSQElGW
+ cyTs3VKqC8wqM/Nbe6dJeymRXI+eXiILbFy0squQEj3onGjx5pGzJv8jco8rJNVSvLfIOxeItpn
+ 7mrO/3tD6PNlWkoCkPJ/septhBntmFDIpzwKsat89Hw4FUUQmJbw6siz1YHyBLx4O18IW/7hGiR
+ midzRAylVyEjDDzL3DZcHyOKSlCKGcqeReBuuNafKBWxqkfhAj5E0AJaRpd/QMbDl+L8Y5YY27j
+ 7tMrzk7NVpVMFu/5eMqeiMuAc2067JslrUImrMaVECIdz0+E4YXMlzJYQRzPg2hHAlq5Z4aQobu
+ hMqr0LwvTyqSWOY6kYRj01OJ0aSR/ufGd8L8myfdd+qYuLKl+vs149
+X-Received: by 2002:a05:6512:250c:b0:5c3:a4ef:df16 with SMTP id
+ 2adb3069b0e04-5c51609565cmr1713707e87.11.1797258845775; 
+ Mon, 14 Dec 2026 06:34:05 -0800 (PST)
 Received: from kompukter-Systems ([193.25.177.41])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c51af89b67sm1464436e87.21.2026.12.14.06.34.03
+ 2adb3069b0e04-5c51af89b67sm1464436e87.21.2026.12.14.06.34.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 06:34:04 -0800 (PST)
+ Mon, 14 Dec 2026 06:34:05 -0800 (PST)
 From: Andrey Derkach <gabin278@gmail.com>
 To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
  Neil Armstrong <neil.armstrong@linaro.org>,
@@ -75,10 +75,13 @@ To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
  Conor Dooley <conor+dt@kernel.org>
 Cc: Sumit Semwal <sumits@kernel.org>, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: [PATCH 0/2] drm/panel: novatek-nt36672a: Add Tianma TL062FVMC32-01
-Date: Mon, 14 Dec 2026 16:33:49 +0200
-Message-ID: <20261214143351.94173-1-gabin278@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: display: novatek,
+ nt36672a: Add Tianma TL062FVMC32-01
+Date: Mon, 14 Dec 2026 16:33:50 +0200
+Message-ID: <20261214143351.94173-2-gabin278@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214143351.94173-1-gabin278@gmail.com>
+References: <20261214143351.94173-1-gabin278@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -93,37 +96,35 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Tianma TL062FVMC32-01, the panel of the Lenovo S5 Pro (SDM636),
-to the nt36672a driver. Init and power-off sequences and timings come
-from the vendor device tree.
+Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
+(lenovo-sprout).
 
-Tested on the phone with the driver from this base built as a module for
-a 7.3 kernel: the picture is right, and screen off/on cycles work with
-no DSI errors.
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+---
+ .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
+ 1 file changed, 1 insertion(+)
 
-On msm the panel needs Alexey's prepare_prev_first patch [1], like the
-other panels of this driver. The series builds without it.
-
-[1] https://lore.kernel.org/all/20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru/
-
-Andrey Derkach (2):
-  dt-bindings: display: novatek,nt36672a: Add Tianma TL062FVMC32-01
-  drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
-
- .../display/panel/novatek,nt36672a.yaml       |   1 +
- .../gpu/drm/panel/panel-novatek-nt36672a.c    | 152 ++++++++++++++++++
- 2 files changed, 153 insertions(+)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
+index a2222eb6add0..05fc1e350206 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
+@@ -23,6 +23,7 @@ properties:
+           - shenchao,fhdplus-video
+           - tianma,fhd-video
+           - tianma,tl060fvxs16-00
++          - tianma,tl062fvmc32-01
+           - tianma,tl063fvmc43-02
+           - tianma,tl063fvmca01-00
+           - txdkj,txdi600yanpa-43v3
 -- 
 2.53.0
 
