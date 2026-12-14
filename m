@@ -2,99 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C9A606AF28
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B8E606D18B
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:18:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D73R0s9+
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=e6X6/PKW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 452D610F3DA;
-	Mon, 14 Dec 2026 09:09:07 +0000 (UTC)
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com
- [209.85.160.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B82A10F3FB
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:09:01 +0000 (UTC)
-Received: by mail-qt1-f170.google.com with SMTP id
- d75a77b69052e-5364d86f7f0so34936671cf.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 01:09:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797239340; cv=none;
- d=google.com; s=arc-20260327;
- b=Z8YctMngxeD7WJSGcd12a6S+xLCXYPQWQvxV1IFIcm1eer6Sp331V7DfdBCPO6+ZRm
- R1u1DfgW4VPJP1gO0LBmEpv4aSPUNTthJ4hJwQfKeNWsz+fmEeMsJ/QeFWQWlaEs2x0+
- /8duqihFU1sQ3AthQrWw4q20lF5aH2lbBBfmJ2BOop9Xcl3j7hcswN09+af7QS37es1S
- li9Qo4uUbASHtMOvmFRYVd8ai77YjGtjXgh4qUJW9wOu5LeS33E+OU83Cxfkh9nRVCBe
- JQLaFgzTkvtJ28/FD6gJn5yaiOLY0YIA+LnwsG7dN/dHBItws5D+D54FYREVuMunsdID
- YLmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
- fh=SOHlr9nxh7u5QvNdI1ouGdW7mya3moFDbWMzRb+SJMk=;
- b=fUAlsvsRVHRg0s33GQbWqfI2uUvP2tfdzwbWwctMm4kt7uCsxSjtYJ3W1rxAsdBLNe
- wp+GJNXV1zy4YQzpwNm0aRcgb+joFJWisIjK6FrfuNMPUAbvjNy7DBpOrTSLB2JQxIm9
- cndUAP+QoUXEPXAJ8FVNvIFXgs9C1viGZRHTfz/LpYGHVrxQ8ETZp37H+vDtdwwlmrXk
- 6HtVsnl6ini6Rm7Yt+VZGPabgNoJ9IUmYakpXoaM6VrTOTV7pxyNWtC1EJ0j6XjOvNYe
- c6ucSnBUBfKvlmp8vOcoTde6/j9aHSFu+CCtwBjwq3U8rYtek9IVB/15pyxwhrp42dXk
- CJ6A==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797239340; x=1797844140; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
- b=D73R0s9+sPC3bYRJOws/JQn+w2W7+YBs99vhp4HY6Ev7hqKDYQWlHz9jbeTjnrRyhn
- kqWgAHYxzXgn5zwG0/jAU92G9KI0oR8mHc5KR6+H+SI+iLY2ZhzfTjApxxz4OMfdwjG1
- Y9WDkjfATFScZ6d+eeD2iFAGTO+HywdikyWs0Dts7ods2OoJhbAF6W/EWn9dY+z15L0B
- aE/bkz2zzhJkCYqR3f5yMm4Ka7MSlJb/LxkTZaW87IwRivdgP8zDLG8ToKuwzZMSAWbo
- Q48i+TG1lWMWW0KhQm3oSjVq5RGdA2n4YwtHkCtRt+UrlbDWfosfZdjsLQjvXeKMbSSV
- eOQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797239340; x=1797844140;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
- b=2hqDit4M6ynQZqb376i01YOyS+BaLrbKBjThD3hAXvSC1NNp2wRBX/ndpVSkvCjlWG
- /cSOGmCNW5gqD8zd+KuiXBZN4ZsTJEK+YNaCmg61wJ3Oh2eahjDHMFfx+krdtDKkJ9s1
- ifrzWDYuZUtx2s/XTnFJZeImtJMLQf3L/bCqaJl2ew4sxvYEVGBPGzrQJh7LlFDOlaDx
- 7wm+W8usDUPTTCB0OQ01xhnLfwRew4KHnKpbJtO7C67mrvu/5wTRjdTxk4ZGGAxVW9OJ
- cpsbKpJTrRhIxyrrWVVqzTixjC75FFtkh2Nu2ZOW8Tf/VPodX2OxqhCZGbH1x2xvzpFz
- FiKQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFkfWE4+ScHemE/t7hWGqVE7MVaCCl7XPwDODhDp/N5do7b9IhFnn2JIvmQC1p21t8Dp5+zn4OvggU=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+2RJma0O2wO6SP7fdDeQZN5xL1wPdVEczgeU14OR+1M9QF4ugv
- +USXz0OhpA8Adzt6XGd7Y6HtnRkWTL2+XIQ9UtZTjMaa4X5i++YR9pvDyuVJCrAx2w3vsR/j86p
- gZAsP46ZtIemVz3rULUne2VqOOHw71vo=
-X-Gm-Gg: AZFdTZf3zZv880xoKuKgzj/sPcO5kedMgILNd3cd1ymvLVLIbDsbEebGwGZhVZXNPLS
- T30q4tz1XDJlJ+AUdEEso89xOHtPpVrDBjPa5pf6mSxIi+wR6jfLoFn1eyR455GfedlI3HAeDSr
- 9/Va46YAF4CgOgu12pArZ6MuACr3rnWb+hBWY29cHtucyTY/njJawea+VjAns2/172L/wNxSYkN
- 0tJbAQett/f8Ja+5FaxipzV8XBKCE9VsB3XNRSdvR31eO/3NptYUxXPgezV0pPMrG3k891BAsnb
- hxIaTgc7ACVO+QioVI22T0qgJyznm5vXDhQrdSorc5Z7ETrDqsNoLRvMNIvVpNM8bTtP7c9+wfy
- AsrShDgnyCExswgBB/hT7idd3d1DmTKRC7j1VwQFSZhDHlMx4S08wls09mFRRpbeuN5F17jmPWP
- v29KrFmKqhCswqqso=
-X-Received: by 2002:ac8:5d09:0:b0:536:252a:dbf8 with SMTP id
- d75a77b69052e-55ea9d7232amr119410121cf.14.1797239340468; Mon, 14 Dec 2026
- 01:09:00 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E4EE010F3E0;
+	Mon, 14 Dec 2026 09:18:48 +0000 (UTC)
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
+ [213.167.242.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A56C10F3E0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:18:42 +0000 (UTC)
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp
+ [123.225.39.221])
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id 65ABFC59;
+ Mon, 14 Dec 2026 10:15:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+ s=mail; t=1797239753;
+ bh=fMn89/XusJfaa2lD4fISVD8lqF4Gb+/2uqbakvynauQ=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=e6X6/PKWoiuL3iWy5hrtEca5HW3zAC//x1zQ+NY7JczeQuKhTZ/O4ILFqVowEbp+R
+ 72/6KgglgzjgJM6mzVR6NDNz1saBpKCGl7vUf+KYdiIf7Ur96epYfSKMcikSOA2zhf
+ kWtrryv8dH8aZNQ+QkNypM0buctuPRGUkaPLH2+4=
+Message-ID: <d8fe4bc970be4d819fa6b7c06ed95049@killaraus.ideasonboard.com>
+From: laurent.pinchart@ideasonboard.com
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ dri-devel@lists.freedesktop.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
+Date: Mon, 14 Dec 2026 18:18:24 +0900
+In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
-From: Alexey Charkov <alchark@gmail.com>
-Date: Mon, 14 Dec 2026 13:08:51 +0400
-X-Gm-Features: Aa3M54p3bqtkp2wOmTSJ8ktTcpjOg_l2VN-CLE-ilt3ryQRlEE1VckqOGH5UYsY
-Message-ID: <CABjd4Ywq7D3vNeEw1P6x1hpff7KLNaUmzEfWtEn9z3o4FA3tTg@mail.gmail.com>
-Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
- IRQ
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Helge Deller <deller@gmx.de>,
- linux-fbdev@vger.kernel.org, 
- Thomas Fourier <fourier.thomas@gmail.com>, linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,79 +53,151 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 12:29=E2=80=AFPM Yuanfu Xie <yuanfuxie@stu.pku.edu.=
-cn> wrote:
->
-> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-> init_waitqueue_head() initializes fbi->wait, and probe never masks or
-> clears the LCDC interrupt status, so an interrupt left pending by the
-> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-> still zeroed.  wake_up_interruptible() then treats head.next =3D=3D NULL
-> as a list entry and crashes in hard IRQ context even when no task is
-> waiting.
->
-> Initialize the wait queue before the IRQ is requested; it is embedded
-> and has nothing to release, so the later error paths need no changes.
->
-> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8=
-500 and WM8505")
+Hello,
+
+This is an automated reply.
+
+You have sent a patch or bug report that appears to have been generated
+by an LLM. The commit message, code and/or problem description show
+little to no real understanding of the issue and changes being proposed,
+and lacks adequate testing on real hardware.
+
+Such patches or reports require a large amount of work to handle. They
+rely on maintainers to propose - and often even implement - a proper
+design. The probability that the author will learn from the experience
+to improve their future contributions is close to zero.
+
+As a result, to make good use of maintainer time and keep the kernel
+development process sustainable, your contribution has been rejected.
+
+If you believe the change you proposed is important, take time to study
+the problem, learn, and develop a solution without AI assistance.
+Answering this e-mail or generating a new version of a patch by feeding
+this reply to an LLM will only result in your e-mails being ignored.
+
+Please note that if your patch attempted to address an important
+problem, maintainers or other contributors can submit and merge a
+similar or entirely different fix without crediting you.
+
+Your contributions to the Linux kernel will be welcome if you genuinely
+desire to invest your time and learn. If you however persist wasting
+maintainer and reviewer time, your e-mail address will be added to my
+block list.
+
+Thank you,
+
+Laurent's mail bot
+
+On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wro=
+te:
+> snd_soc_register_card() overwrites the DP device's driver data with the
+> snd_soc_card while it exposes the ALSA control and PCM devices, so the
+> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
+> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
+> wrong object while the card is being registered.
+>=20
+> Store the dpsub backpointer in the card's private data and read it back
+> from component->card and rtd->card in the callbacks instead.
+>=20
+> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->
-> Compile-tested with the ARM cross toolchain (gcc 13,
-> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=3D1
-> configurations; the patched object builds without warnings, and the
-> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-> VT8500 hardware was not possible.  checkpatch --strict is clean.
->
->  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/video/fbdev/vt8500lcdfb.c b/drivers/video/fbdev/vt85=
-00lcdfb.c
-> index 85c7a99a7d64..d83f85504ef8 100644
-> --- a/drivers/video/fbdev/vt8500lcdfb.c
-> +++ b/drivers/video/fbdev/vt8500lcdfb.c
-> @@ -378,6 +378,8 @@ static int vt8500lcd_probe(struct platform_device *pd=
-ev)
->                 goto failed_free_palette;
->         }
->
-> +       init_waitqueue_head(&fbi->wait);
-> +
->         ret =3D request_irq(irq, vt8500lcd_handle_irq, 0, "LCD", fbi);
->         if (ret) {
->                 dev_err(&pdev->dev, "request_irq failed: %d\n", ret);
-> @@ -385,8 +387,6 @@ static int vt8500lcd_probe(struct platform_device *pd=
-ev)
->                 goto failed_free_palette;
->         }
->
-> -       init_waitqueue_head(&fbi->wait);
-> -
->         if (fb_alloc_cmap(&fbi->fb.cmap, 256, 0) < 0) {
->                 dev_err(&pdev->dev, "Failed to allocate color map\n");
->                 ret =3D -ENOMEM;
-
-The fix looks correct to me, but it can't be triggered as described in
-the commit message. At power-on reset only the bus error interrupt is
-unmasked (because it always is), and the vendor's bootloader (which is
-the only one this SoC ever had) never unmasks anything. So I'd rather
-drop the Fixes: and Cc: stable here to reduce churn, and adjust the
-commit message accordingly.
-
-With that,
-
-Reviewed-by: Alexey Charkov <alchark@gmail.com>
-
-Best regards,
-Alexey
+>=20
+> Compile-tested (default and W=3D1) with the patch on v7.3
+> (c03c1a14507d), with the required ASoC and clock options enabled; no
+> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
+> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
+> shared test kernel cannot link the module, and reaching
+> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
+> DMA.  checkpatch --strict is clean.
+>=20
+>  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c b/drivers/gpu/drm/xlnx/=
+zynqmp_dp_audio.c
+> index 1a46a046103f..afc5c6801bf1 100644
+> --- a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+> +++ b/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+> @@ -31,6 +31,7 @@
+> =20
+>  struct zynqmp_dpsub_audio {
+>  	void __iomem *base;
+> +	struct zynqmp_dpsub *dpsub;
+> =20
+>  	struct snd_soc_card card;
+> =20
+> @@ -102,9 +103,8 @@ static int dp_dai_hw_params(struct snd_pcm_substream *s=
+ubstream,
+>  			    struct snd_soc_dai *socdai)
+>  {
+>  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct zynqmp_dpsub *dpsub =3D
+> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
+>  	int ret;
+>  	u32 sample_rate;
+>  	struct snd_aes_iec958 iec =3D { 0 };
+> @@ -194,9 +194,8 @@ static int dp_dai_hw_free(struct snd_pcm_substream *sub=
+stream,
+>  			  struct snd_soc_dai *socdai)
+>  {
+>  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct zynqmp_dpsub *dpsub =3D
+> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
+> =20
+>  	guard(mutex)(&audio->enable_lock);
+> =20
+> @@ -262,8 +261,8 @@ static const struct snd_kcontrol_new zynqmp_dp_snd_cont=
+rols[] =3D {
+>  static unsigned int zynqmp_dp_dai_read(struct snd_soc_component *component,
+>  				       unsigned int reg)
+>  {
+> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D
+> +		snd_soc_card_get_drvdata(component->card);
+> =20
+>  	return audio->volumes[reg];
+>  }
+> @@ -271,8 +270,8 @@ static unsigned int zynqmp_dp_dai_read(struct snd_soc_c=
+omponent *component,
+>  static int zynqmp_dp_dai_write(struct snd_soc_component *component,
+>  			       unsigned int reg, unsigned int val)
+>  {
+> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D
+> +		snd_soc_card_get_drvdata(component->card);
+> =20
+>  	guard(mutex)(&audio->enable_lock);
+> =20
+> @@ -313,6 +312,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+>  		return -ENOMEM;
+> =20
+>  	dpsub->audio =3D audio;
+> +	audio->dpsub =3D dpsub;
+> =20
+>  	mutex_init(&audio->enable_lock);
+> =20
+> @@ -414,6 +414,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+>  	 * HACK: devm_snd_soc_register_card() overwrites current drvdata
+>  	 * so we need to hack it back.
+>  	 */
+> +	snd_soc_card_set_drvdata(card, audio);
+>  	dev_data =3D dev_get_drvdata(dev);
+>  	ret =3D devm_snd_soc_register_card(dev, card);
+>  	dev_set_drvdata(dev, dev_data);
