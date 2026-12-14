@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC79A606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107A2606A326
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GisaUwoe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AjdSrDw/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1497410F9CC;
-	Mon, 14 Dec 2026 19:36:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C87A410F9D8;
- Mon, 14 Dec 2026 19:36:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E97210F9D7;
+	Mon, 14 Dec 2026 19:36:27 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E76010F9D5;
+ Mon, 14 Dec 2026 19:36:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276968; x=1828812968;
+ t=1797276981; x=1828812981;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=ewdnPYoewtFB9OK8tLFcQFjtfuJEbzdZccxC1tTP5XI=;
- b=GisaUwoeMlRkvI6KCTWs+6Qvs+691/AQNw5lrFu68NXJ1oOBpK4MPnKM
- dkWlAcGBS/XJnao9nJDDyR7AHxGsid4URCGBUml+9L5WiFTBjuYjKf52U
- dbgSGsqs4EudMkftGMyULKmly0i3Qsi/k1f1WbC6lPnL+/rbX4DpHLKjE
- I3Eo0yXx/FzJLdeTEQywb3KxBg8nuCqiMqtxITFCY4jI4YmORR9RrS5h+
- 8acPFe052UU9Ic8c1wneauxN/ikrE0LvP5S+THe1yYNEEm4jVbXYz5qgC
- AJond7x6Q9v4k1iLFZ2ZZd3zuENMt0Ne5EVHHDWGevE81m3bc0EfEFFFG A==;
-X-CSE-ConnectionGUID: UucBneVPQsGr1Sf8e5Anwg==
-X-CSE-MsgGUID: dyRjWhcWRzq08vN5T0Bq0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334381"
+ bh=KK4JBVykmqh8iRJ3ShizmkB5ySHmqCzFA26z8YHf+FY=;
+ b=AjdSrDw/7jdLdFIwkjncoUm0ykMSf7p9tErgQzXvwZlJdfbSBYbgOpqw
+ diJa++PUTlQbAL+ZoXYwh/SAGTR83Y/MZ8CPHxLH/TJC1iRnuYTLAKu9E
+ qqQe2xySQBJWC7SVbY4NoxRN0VVO3ezFUpd+QoaPWQoIt1c+ZjrPjQUaK
+ 469cXi3JWlFIFnE2wr1fNzKS63svsMJiOfY1+XgA32I0GHJC2DaBXgPw0
+ +MwT4LzLQMbWiCcrA8YdoBzdphGTJesEdpDv9dp3cq8tUCkUmVzVWn6vn
+ 3UXMYi9MztqOdkyThMtjxNw7iWxGbtEqO5V7oudIAS2eDz6vcGtyYbLdm g==;
+X-CSE-ConnectionGUID: S3AAbf85T9aCZJeQCvzIQg==
+X-CSE-MsgGUID: Y39tUaKpTgOlehnhGpk9xw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6218990"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6334381"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:36:07 -0800
-X-CSE-ConnectionGUID: V0zpWVPHQEiX979bQ3Fitw==
-X-CSE-MsgGUID: imyobC3zRpS3cZC50bMIMw==
+   d="scan'208";a="6218990"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:36:20 -0800
+X-CSE-ConnectionGUID: dQVYTj0vSUiVxe6alEECWg==
+X-CSE-MsgGUID: 4UEv0SgiR6WcDw3R61Wf0g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16663429"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16524329"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.177])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:36:01 -0800
+ 14 Dec 2026 11:36:13 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -60,9 +60,10 @@ To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 12/16] resource: Add release_resource_locked()
-Date: Mon, 14 Dec 2026 21:32:55 +0200
-Message-ID: <20261214193310.1954-13-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 13/16] PCI: Split pci_resource_post_release() out of
+ pci_release_resource()
+Date: Mon, 14 Dec 2026 21:32:56 +0200
+Message-ID: <20261214193310.1954-14-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
@@ -89,57 +90,56 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_resource() takes resource_lock, so it cannot be used to release
-resources while traversing the resource tree under the lock.
+pci_release_resource() updates the resource after removing it from the
+resource tree. Releasing PCI resources in other ways needs the same
+update.
 
-Add release_resource_locked() for callers that already hold
-resource_lock for writing.
+Split the update into pci_resource_post_release().
+
+No functional changes.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- include/linux/ioport.h |  1 +
- kernel/resource.c      | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+)
+ drivers/pci/setup-res.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index 830d621907b7..60d15191bcc3 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -265,6 +265,7 @@ struct resource *resource_tree_next(struct resource *p, bool skip_children,
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
-+int release_resource_locked(struct resource *old);
- int release_leaf_resource(struct resource *old);
- void release_child_resources(struct resource *new);
- extern void reserve_region_with_split(struct resource *root,
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 2c88a20a0539..e1e418abe74c 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -321,6 +321,22 @@ int release_resource(struct resource *old)
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 79ae69e29d33..17b0ecf44826 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -484,6 +484,19 @@ int pci_reassign_resource(struct pci_dev *dev, int resno,
+ 	return 0;
+ }
  
- EXPORT_SYMBOL(release_resource);
- 
-+/**
-+ * release_resource_locked - release a previously reserved resource
-+ * @old: resource pointer
-+ *
-+ * Like release_resource() but the caller must hold resource_lock for
-+ * writing.
-+ *
-+ * Return: 0 on success, or -EINVAL if @old is not in a resource tree.
-+ */
-+int release_resource_locked(struct resource *old)
++/* Update @resno of @dev after it has been removed from the resource tree */
++static void pci_resource_post_release(struct pci_dev *dev, int resno)
 +{
-+	lockdep_assert_held_write(&resource_lock);
++	struct resource *res = pci_resource_n(dev, resno);
++	const char *res_name = pci_resource_name(dev, resno);
 +
-+	return __release_resource(old, true);
++	pci_info(dev, "%s %pR: released\n", res_name, res);
++
++	res->end = resource_size(res) - 1;
++	res->start = 0;
++	res->flags |= IORESOURCE_UNSET;
 +}
 +
- /**
-  * release_leaf_resource - release a resource that has no children
-  * @old: resource pointer
+ int pci_release_resource(struct pci_dev *dev, int resno)
+ {
+ 	struct resource *res = pci_resource_n(dev, resno);
+@@ -500,11 +513,7 @@ int pci_release_resource(struct pci_dev *dev, int resno)
+ 		return ret;
+ 	}
+ 
+-	pci_info(dev, "%s %pR: released\n", res_name, res);
+-
+-	res->end = resource_size(res) - 1;
+-	res->start = 0;
+-	res->flags |= IORESOURCE_UNSET;
++	pci_resource_post_release(dev, resno);
+ 
+ 	return 0;
+ }
 -- 
 2.47.3
 
