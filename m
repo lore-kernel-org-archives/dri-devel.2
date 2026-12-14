@@ -2,52 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F966079A39
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC823607A5B2
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A8AB710F3BD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF9DA10F3BE;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0824610F3B9
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 117B510F3C0;
+ Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0E0614531B;
+ by sea.source.kernel.org (Postfix) with ESMTP id B161541FB1;
  Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326C21F01823;
- Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06D41F01D6D;
+ Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239277;
- bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
+ s=k20260515; t=1797239278;
+ bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=SVYXwrN7Aj+ymkylpYz/TZMhtW00glgQH6Ix/VmUf+a0Gl4mESaYoQ1xhkIAzpbNs
- GIQb+nWBdE7Y56T+ZKnbm+8KPsxRIxodabiQ++Fp/BOgcb3Hhy0irpHAnZatpRtbjL
- S9SU6JJiBBfIVy8cQaiaVjbsC4bd+w843lxWgvSE250V7XXK7js13ThHLeC7x9oIdo
- XXdPKGbVSLgtQyPaIMCJ6OzA2BhE4oHKDxZ1ucslO27JWM+6du2Lc+hkUFllCFU+6Y
- 1y8ysmO1QV5S3Q9Rd05eTM2g/0YlufHLxcdqXPr3o6f6oVmPPEmVWgQaO6uzs4KUMs
- Aw05btaFXZa9A==
+ b=GAhVRVSn44wzahr2kJ7gyflww1ug5a+Iq9HEBvs44Smv17Un6Y5DoiiIsD74Vmcon
+ y5hsl+4ikyFDrDlP8S9PRTAUr7d/zYXRkN0XB8hlHCvwZtqS01KN/CeMSrp5koQ1mP
+ QAXjFQEbhOMo6d3+wvRPCnC84dbWQ2Qukt0t7V/YmC5dpbZKMlnfggGZM4HKhOtS1M
+ bLlCr2XXj/n2KyOz0ukORGPbNbQmc8GSPQLFwKLs6n/2EwWr4xOuBUsiAjSRTVUm90
+ EfnWXbV3yQ9gweLlX/ObU6miIYxuRRFEGcprx0g+he6OPjqf7E+M1P6CCd5BA5Yg/R
+ PCbyxdGTAs2/w==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maxime Ripard <mripard@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org, 
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
- drm_bridge_add()
-Message-ID: <20261214-powerful-axolotl-of-energy-2bab08@quoll>
-References: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
+ device
+Message-ID: <20261214-nonchalant-subtle-ocelot-4eb8dd@quoll>
+References: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,72 +63,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:05:41 +0800, Yuanfu Xie wrote:
-> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
-> driver private data: drm_bridge_add() runs at
-> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
-> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
-> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
-> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
-> ->priv is NULL until the assignment.
+On Sat, 12 Dec 2026 23:00:09 +0800, Yuanfu Xie wrote:
+> radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
+> which does not zero the memory, and registers the backlight device
+> before assigning pdata->encoder.  backlight_device_register() creates
+> the sysfs attributes, including actual_brightness and brightness, so
+> userspace can call radeon_legacy_backlight_get_brightness() or
+> radeon_legacy_backlight_update_status() while pdata->encoder still
+> holds uninitialized heap data.  Both callbacks dereference that
+> pointer.  KASAN reports the read, and the same callback then faults
+> on the stale value and kills the accessing task:
 > 
-> drm_bridge_add() links the bridge into the global bridge_list and
-> releases bridge_lock before it returns, so from that point a concurrent
-> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
-> priv->drm with no check in between; an atomic_disable() would likewise
-> read priv->compat.  A callback that runs while ->priv is still NULL
-> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
-> dies in the oops.
-> 
-> A v7.3 KASAN kernel with the unmodified driver, with a test module
-> looking the bridge up from another CPU and calling get_modes() inside
-> the window held open by a kretprobe for 1000 ms:
-> 
->  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->  Read of size 8 at addr 0000000000000038 by task repro/81
->  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
+>  Read of size 8 at addr ffff888009456000 by task cat/945
 >  Call Trace:
 >   <TASK>
->   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
+>   radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
+>   actual_brightness_show+0x5d/0xc0
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   do_sendfile+0x5a2/0x670
+>   __x64_sys_sendfile64+0x142/0x160
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 >   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000038
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> No in-tree caller reaches this bridge inside the window: the CVBS
-> bridge's consumers are created later in the same probe
-> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
-> becomes reachable through atomic commit paths only after
-> drm_dev_register().  The window itself is two statements of probe
-> time; the report above was produced by an out-of-tree, root-loadable
-> test module that looks the bridge up and calls get_modes(), with a
-> kretprobe widening the window for testing.
+> Move the assignment of pdata->encoder and the backlight level and
+> polarity setup before backlight_device_register().  The setup reads
+> RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
+> path and does not affect error handling: when registration fails,
+> pdata is still freed as before.
 > 
-> Assign ->priv before drm_bridge_add() so that the bridge is only
-> published once its private pointer is set.
-> 
-> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
+> Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the meson modules built from the unmodified v7.3 sources and bound to
-> stub platform devices (no Meson hardware in the guest): a test module
-> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-> and called .get_modes inside the window held open by a kretprobe for
-> 1000 ms after drm_bridge_add(), producing the report above in 3/3
-> runs.  With this patch applied, the same flow gave no report in 1/1
-> run and the callback returned normally.  The probe order is the same
-> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
-> is clean once the submitter's Signed-off-by line is added.
+>  drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
+> QEMU's ati-vga device (model=rv100) and the radeon module built from
+> the same tree.  The driver was loaded with backlight=1
+> connector_table=2; a kretprobe on backlight_device_register() held the
+> probe for 1 s after registration, and a reader on the second CPU read
+> actual_brightness during that window:
+> 
+> - unmodified driver: KASAN use-after-free in
+>   radeon_legacy_backlight_get_brightness() and the subsequent NULL
+>   dereference in the same callback, 3/3 runs
+> - with this patch applied: no report and the probe completed, 1/1 run
+> 
+> The module builds with no warnings before and after the patch (W=1 V=1,
+> x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
+> order is unchanged and the patch applies.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
