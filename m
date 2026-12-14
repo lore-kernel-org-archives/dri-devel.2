@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE9E606A689
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEDE606A696
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:36:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Z3Wtehcz
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=LO6PRLhZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 22BD110F6B6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84E6C10F6BC;
 	Mon, 14 Dec 2026 14:36:00 +0000 (UTC)
-Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net
- [178.154.239.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8221810F6B1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:35:50 +0000 (UTC)
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net
+ [178.154.239.207])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C39F10F6C6
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:35:51 +0000 (UTC)
 Received: from mail-nwsmtp-smtp-corp-main-68
  (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
- by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 23B33805EB;
- Mon, 14 Dec 2026 17:35:48 +0300 (MSK)
+ by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 32D0A80726;
+ Mon, 14 Dec 2026 17:35:50 +0300 (MSK)
 Received: from [127.0.1.1]
- by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-5NkWY6xy;
- Mon, 14 Dec 2026 17:35:47 +0300
+ by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-zfm99UZJ;
+ Mon, 14 Dec 2026 17:35:49 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
- s=default; t=1797258947;
- bh=X9k24CQRvn3BopdZS2o3rNTZqZW02QxJPjC6uxZqHto=;
+ s=default; t=1797258949;
+ bh=5wE7+BCla0A0dONhiMKQJudKykHrsfF+6n9GMnIOlsU=;
  h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
- b=Z3WtehczAMQP/d/qOYkVGy8bWAZgCKQu5DxIUabC6Qk9cXC90qv2jDDdDk+bPUCUL
- sk7KTBY/bVUZOx2tlcmfkOZ/O6jen2Q30YRtHCAs34u/jyElJ7e5UxqLoaXtUaUlNf
- QJyvtRKCavheGx2q5HqqeccfLS5NyotId3fuug/U=
+ b=LO6PRLhZRo5cc42QpqmBo/yLKXj9KPhfpTOlli4l6O3Y4JkmDM7ehHFFHft/t2oxj
+ dXFik5//JT1zRhFL39GTSVI0BuIisYo+UMOG0cogOg7VmaHfLOiI04ws/GFEJnzOW9
+ yyEu/CWKhFz8/56ZoBPxxHfQ/U8vm7y2p/Kj0DK0=
 Authentication-Results: mail-nwsmtp-smtp-corp-main-68;
  dkim=pass header.i=@yandex-team.ru
 From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Mon, 14 Dec 2026 17:34:12 +0300
-Subject: [PATCH v4 1/4] efi: earlycon: unmap framebuffer when the console
- is unregistered
+Date: Mon, 14 Dec 2026 17:34:14 +0300
+Subject: [PATCH v4 3/4] drm/simpledrm: validate framebuffer size before
+ acquiring aperture
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-efi-earlycon-v4-1-b4b2bb62a6e4@yandex-team.ru>
+Message-Id: <20261214-efi-earlycon-v4-3-b4b2bb62a6e4@yandex-team.ru>
 References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
 In-Reply-To: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
 To: Ard Biesheuvel <ardb@kernel.org>, 
@@ -74,51 +74,75 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-EFI earlycon currently unmaps its framebuffer at a late initcall only if
-the boot console has already been unregistered. With keep_bootcon, the
-console is still registered at that point, so the mapping is retained.
-
-Move the unmap to the console exit callback. This ties the mapping's
-lifetime to the console's lifetime and releases it after console writers
-have stopped.
+Check the framebuffer size against the memory resource before
+simpledrm acquires the aperture.
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 ---
- drivers/firmware/efi/earlycon.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/sysfb/simpledrm.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
-index 997f69ce46cbf..4ff21ee4a0526 100644
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@ -44,14 +44,14 @@ static int __init efi_earlycon_remap_fb(void)
- }
- early_initcall(efi_earlycon_remap_fb);
+diff --git a/drivers/gpu/drm/sysfb/simpledrm.c b/drivers/gpu/drm/sysfb/simpledrm.c
+index 21ddf4502ecc8..af4ce286fd6c8 100644
+--- a/drivers/gpu/drm/sysfb/simpledrm.c
++++ b/drivers/gpu/drm/sysfb/simpledrm.c
+@@ -747,6 +747,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 	if (mem) {
+ 		void *screen_base;
  
--static int __init efi_earlycon_unmap_fb(void)
-+static int efi_earlycon_exit(struct console *con)
- {
--	/* unmap the bootconsole fb unless keep_bootcon left it registered */
--	if (efi_fb && !console_is_registered(earlycon_console))
-+	if (efi_fb) {
- 		memunmap(efi_fb);
-+		efi_fb = NULL;
-+	}
- 	return 0;
- }
--late_initcall(efi_earlycon_unmap_fb);
++		if (size > resource_size(mem)) {
++			drm_err(dev,
++				"framebuffer size of %llu exceeds memory range %pr\n",
++				size, mem);
++			return ERR_PTR(-EINVAL);
++		}
++
+ 		ret = devm_aperture_acquire_for_platform_device(pdev, mem->start,
+ 								resource_size(mem));
+ 		if (ret) {
+@@ -756,13 +763,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
  
- static __ref void *efi_earlycon_map(unsigned long start, unsigned long len)
- {
-@@ -259,6 +259,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
- 		efi_earlycon_scroll_up(si);
+ 		drm_dbg(dev, "using system memory framebuffer at %pr\n", mem);
  
- 	device->con->write = efi_earlycon_write;
-+	device->con->exit = efi_earlycon_exit;
- 	earlycon_console = device->con;
- 	return 0;
- }
+-		if (size > resource_size(mem)) {
+-			drm_err(dev,
+-				"framebuffer size of %llu exceeds memory range %pr\n",
+-				size, mem);
+-			return ERR_PTR(-EINVAL);
+-		}
+-
+ 		screen_base = devm_memremap(dev->dev, mem->start, resource_size(mem), MEMREMAP_WC);
+ 		if (IS_ERR(screen_base))
+ 			return screen_base;
+@@ -775,6 +775,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 		if (!res)
+ 			return ERR_PTR(-EINVAL);
+ 
++		if (size > resource_size(res)) {
++			drm_err(dev,
++				"framebuffer size of %llu exceeds memory range %pr\n",
++				size, res);
++			return ERR_PTR(-EINVAL);
++		}
++
+ 		ret = devm_aperture_acquire_for_platform_device(pdev, res->start,
+ 								resource_size(res));
+ 		if (ret) {
+@@ -796,13 +803,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 			mem = res;
+ 		}
+ 
+-		if (size > resource_size(mem)) {
+-			drm_err(dev,
+-				"framebuffer size of %llu exceeds memory range %pr\n",
+-				size, mem);
+-			return ERR_PTR(-EINVAL);
+-		}
+-
+ 		screen_base = devm_ioremap_wc(&pdev->dev, mem->start, resource_size(mem));
+ 		if (!screen_base)
+ 			return ERR_PTR(-ENOMEM);
 
 -- 
 2.56.1
