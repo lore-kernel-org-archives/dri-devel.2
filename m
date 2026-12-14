@@ -2,45 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECB5606A692
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:26:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hERuwjgd
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C4B606A33E
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:26:13 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21F5210F8D9;
-	Mon, 14 Dec 2026 17:26:05 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B77F10E4D0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 21:09:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iR
- rAdhy7ItdoUJ1jlhOHAqC97l9WnhvC5YMoDHhXp+k=; b=hERuwjgd7Ry8MEBlLI
- gB6t75Wz+wkswlbo6h/bXuabKqmsF/Ur9Kx9gF/9ymVj+f2cyMMUiZr2eHQRaN1a
- 32sAyLgxno2kt5s6o14XIvUkIa03tXQkaY3yX/ycqbeAYhlEuJrQsQ1zX6JJLZMY
- ROBUQdVclScUqtOknwWfgbvoU=
-Received: from localhost (unknown [])
- by gzsmtp3 (Coremail) with SMTP id PigvCgAn6SiWCR9rjAAfLw--.49935S2;
- Mon, 14 Dec 2026 05:09:42 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] dt-bindings: display/msm: dsi-controller: allow runtime
- reparenting
-Date: Mon, 14 Dec 2026 05:09:41 +0800
-Message-ID: <20261213210941.3423-1-zy349931@163.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABEF310F8C0;
+	Mon, 14 Dec 2026 17:26:09 +0000 (UTC)
+X-Greylist: delayed 1750 seconds by postgrey-1.36 at gabe;
+ Mon, 14 Dec 2026 05:15:40 UTC
+Received: from r502br.hmservers.net (r502br.hmservers.net [189.113.11.136])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 64F2110E0B8;
+ Mon, 14 Dec 2026 05:15:40 +0000 (UTC)
+Received: from [177.10.225.7] (port=9530 helo=DellNote)
+ by r502br.hmservers.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.3) (envelope-from <gustavo.c.assis@deverity.com.br>)
+ id 1xcxy9-00000005mYR-08IP; Mon, 14 Dec 2026 01:47:26 -0300
+From: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Gustavo Camillo <gustavo.c.assis@deverity.com.br>,
+ Gustavo Camillo <guto00741@yahoo.com.br>
+Subject: [RFC PATCH 2/2] drm/nouveau/clk: use the current temperature when
+ programming a cstate
+Date: Mon, 14 Dec 2026 01:45:10 -0300
+Message-ID: <20261214044510.30328-3-gustavo.c.assis@deverity.com.br>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
+References: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PigvCgAn6SiWCR9rjAAfLw--.49935S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4UKFy3GrW3Jw1xXF1DJrb_yoW8Kw4Upa
- 13Jr18Jw4DtF13Z3sYqa1kAw4fGrn5tw12yF17X342qFs8t3W8X342kryvga9xJFWxua4f
- uF47Wr9FgF92vr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1pB-UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hcKD2sfCZfKWQAA3B
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - r502br.hmservers.net
+X-AntiAbuse: Original Domain - lists.freedesktop.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - deverity.com.br
+X-Get-Message-Sender-Via: r502br.hmservers.net: authenticated_id:
+ gustavo.c.assis@deverity.com.br
+X-Authenticated-Sender: r502br.hmservers.net: gustavo.c.assis@deverity.com.br
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -53,95 +56,81 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DSI driver reparents the DISPCC byte and pixel source clocks at
-runtime now, after the PHY PLLs have been enabled, in the accompanying
-"drm/msm/dsi: reparent the DISPCC link clocks at runtime" change.  Those
-DSI hosts take the PHY PLL clocks and the source clocks as additional,
-optional clocks.
+Since commit 61a8b84f1cff ("drm/nouveau/clk: Let nvkm_clk_tstate take a
+temperature value"), other subdevs are expected to report temperature
+changes through nvkm_clk_tstate(). Nothing calls it, so clk->temp stays
+at its init value of 90 C forever. The cstate validity check and
+nvkm_volt_set_id() both pass clk->temp to nvkm_volt_map(), so any VBIOS
+voltage curve with a temperature term is always evaluated for a hot
+chip.
 
-Update the binding for sm8550, sm8650 and sar2130p so that both forms are
-valid: the legacy six-clock form with assigned-clock-parents, and the new
-ten-clock form which does not need them.
+On GK107 (Quadro K1000M), the vmap entries add 31.25 mV below 60 C.
+With clk->temp stuck at 90, the 645 MHz cstate ran at 925 mV while the
+chip was at 40-56 C. The VBIOS asks for 956.25 mV in that range.
 
-Also drop SM8650 from the assigned-clocks description, those platforms do
-not use it anymore.
+Read the sensor in nvkm_cstate_prog() before choosing the cstate and
+setting the voltage, so that the selection follows the VBIOS curve for
+the actual temperature. Nothing changes when the sensor is unavailable.
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
+This is not a complete fix: nothing re-evaluates the cstate when only
+the temperature changes after programming. That would need periodic
+nvkm_clk_tstate() calls with some hysteresis, plus nvkm_pstate_work()
+re-running nvkm_cstate_prog() when only clk->temp changed. I am happy
+to work on that if the approach is acceptable.
+
+Tested on the Quadro K1000M with the GPIO VID quirk from the previous
+patch (max VID 7). Setting pstate 0f at about 40 C now selects 585 MHz
+at 925 mV, the highest cstate whose vmap voltage fits under the 925 mV
+limit at that temperature, with no errors. glxgears runs at about 985
+FPS, versus about 1058 at 645 MHz without this patch.
+
+This patch was developed with an AI coding assistant (Claude Opus 5.5
+by Anthropic). It found the missing caller, wrote the code and drafted
+this description. I reviewed the result and ran the tests on my
+hardware.
+
+Fixes: 61a8b84f1cff ("drm/nouveau/clk: Let nvkm_clk_tstate take a temperature value")
+Signed-off-by: Gustavo Camillo <guto00741@yahoo.com.br>
+Signed-off-by: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
 ---
- .../display/msm/dsi-controller-main.yaml      | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-index e4fd1cbbd..34d64ff9c 100644
---- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-@@ -127,7 +127,7 @@ properties:
-     minItems: 2
-     maxItems: 4
-     description: |
--      For DSI on SM8650 and older: parents of "byte" and "pixel" for the given
-+      For DSI on SM8450 and older: parents of "byte" and "pixel" for the given
-       platform.
-       For DSIv2 platforms this should contain "byte", "esc", "src" and
-       "pixel_src" clocks.
-@@ -347,7 +347,6 @@ allOf:
-               - qcom,milos-dsi-ctrl
-               - qcom,msm8998-dsi-ctrl
-               - qcom,sa8775p-dsi-ctrl
--              - qcom,sar2130p-dsi-ctrl
-               - qcom,sc7180-dsi-ctrl
-               - qcom,sc7280-dsi-ctrl
-               - qcom,sc8180x-dsi-ctrl
-@@ -362,8 +361,6 @@ allOf:
-               - qcom,sm8250-dsi-ctrl
-               - qcom,sm8350-dsi-ctrl
-               - qcom,sm8450-dsi-ctrl
--              - qcom,sm8550-dsi-ctrl
--              - qcom,sm8650-dsi-ctrl
-     then:
-       properties:
-         clocks:
-@@ -381,6 +378,32 @@ allOf:
-         - assigned-clocks
-         - assigned-clock-parents
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
+index 1cb83ed..21c832e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
+@@ -166,6 +166,23 @@ nvkm_cstate_prog(struct nvkm_clk *clk, struct nvkm_pstate *pstate, int cstatei)
+ 	struct nvkm_cstate *cstate;
+ 	int ret;
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sar2130p-dsi-ctrl
-+              - qcom,sm8550-dsi-ctrl
-+              - qcom,sm8650-dsi-ctrl
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 6
-+          maxItems: 10
-+        clock-names:
-+          items:
-+            - const: byte
-+            - const: byte_intf
-+            - const: pixel
-+            - const: core
-+            - const: iface
-+            - const: bus
-+            - const: dsi_pll_pixel
-+            - const: dsi_pll_byte
-+            - const: byte_src
-+            - const: pixel_src
++	/*
++	 * nvkm_clk_tstate() has no callers, so clk->temp otherwise stays at the
++	 * init default of 90C.  Vmap entries with temperature terms (e.g. extra
++	 * voltage below 60C on GK107) are then evaluated for a hot chip, and a
++	 * cold chip runs below the VBIOS voltage for the chosen cstate.  Use the
++	 * current sensor reading when programming a cstate.
++	 */
++	if (therm) {
++		int temp = nvkm_therm_temp_get(therm);
 +
-   - if:
-       properties:
-         compatible:
++		if (temp >= 0 && temp != clk->temp) {
++			nvkm_debug(subdev, "cstate prog: temperature %d -> %d C\n",
++				   clk->temp, temp);
++			clk->temp = temp;
++		}
++	}
++
+ 	if (!list_empty(&pstate->list)) {
+ 		cstate = nvkm_cstate_get(clk, pstate, cstatei);
+ 		cstate = nvkm_cstate_find_best(clk, pstate, cstate);
 -- 
 2.56.1
 
