@@ -2,52 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09016606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E12F606A329
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PWmhZ0/6
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Bk6QffZx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 57B1310F628;
-	Mon, 14 Dec 2026 13:34:41 +0000 (UTC)
-X-Greylist: delayed 311 seconds by postgrey-1.36 at gabe;
- Mon, 14 Dec 2026 13:34:34 UTC
-Received: from proxy25214.mail.163.com (proxy25214.mail.163.com
- [103.129.252.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E56B510F628
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 13:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W1
- mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=PWmhZ0/6Ppc2VoufDf
- 6CXalSLSLf+FnkB0TbaDsX3S0NlFhLa3jUmdzHHzIwcHEqz7GmRbBxSwKqFXeKdR
- LerZfhROQYRMH5DptI0JyWTXmO98sxmG3biMmZK8JFzMTH7UA9ITCUZOMUo8SDpo
- TS8HAd0bXSI14dcUpv93Robcg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
- by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id
- _____wDXv7+z7h9rAmSWOA--.30893S2; 
- Mon, 14 Dec 2026 21:27:15 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: mixer: do not free devm-allocated ctx in
- mixer_bind()
-Date: Mon, 14 Dec 2026 21:27:15 +0800
-Message-ID: <20261214132715.227905-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 914E310F64F;
+	Mon, 14 Dec 2026 13:35:43 +0000 (UTC)
+Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net
+ [178.154.239.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 137DA10F651
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 13:35:37 +0000 (UTC)
+Received: from mail-nwsmtp-smtp-corp-main-68
+ (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
+ by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 74FBF8065C;
+ Mon, 14 Dec 2026 16:35:34 +0300 (MSK)
+Received: from i115078296
+ by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id UZXNvC1aG0U0-4VrR5Vzq;
+ Mon, 14 Dec 2026 16:35:33 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+ s=default; t=1797255333;
+ bh=ENOLZRkvHNsitEHzp42GFKAi1+Ji2GFNHpbR0VUUsmY=;
+ h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
+ b=Bk6QffZxMF4rMKh+oLoVzMxflltNLo576Fd1Dd0fFn7z32uLREOWurBMs0S1RxVPP
+ KvE/kPVWWdHl/+fzow9dHA2DKc0nZuthLadzCniXaiiyPzyzSE5SRCDTPC4mNBRCtm
+ w37FvUCVCHwgSpU4sCjUCakaJsfbyOm31lVdgYqs=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-68;
+ dkim=pass header.i=@yandex-team.ru
+References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
+ <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
+ <xlv1tskgnkuf.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+User-agent: mu4e 1.10.9; emacs 31.1
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Thomas  Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Peter  Jones <pjones@redhat.com>, Helge Deller
+ <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on
+ aperture ackquisition
+Date: Mon, 14 Dec 2026 15:00:52 +0300
+In-reply-to: <xlv1tskgnkuf.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+Message-ID: <86ld5s7zod.fsf@yandex-team.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDXv7+z7h9rAmSWOA--.30893S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3tw1DCr45Cw18Jr15XFb_yoW8AF13pr
- WxCFW5C3y0q3y0qFyjy3WIyFy3J3WxCFZ2g3s3C3s3ur1Yvr1Yyw1FkFy2v3W5Cr97Xr17
- AF4kJry3Aw15CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG38nUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSL22sf7rQbQwAA3f
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,58 +66,95 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In mixer_bind(), ctx->planes[] are registered with the DRM device via
-exynos_plane_init() before exynos_drm_crtc_create() is called. When
-exynos_drm_crtc_create() fails, mixer_bind() jumps to free_ctx and calls
-devm_kfree(dev, ctx).
 
-However, ctx is allocated in mixer_probe() and stored as driver data,
-while ctx->planes[].base remain linked into drm_dev->mode_config.plane_list
-until drm_mode_config_cleanup() runs during bind unwind, causing
-use-after-free in drm_mode_config_cleanup().
+On 2026-12-14 at 12:49 +01, Javier Martinez Canillas <javierm@redhat.com> wrote:
 
-Match sibling Exynos drivers (such as exynos_drm_vidi.c) by dropping the
-devm_kfree(dev, ctx) error block and returning PTR_ERR(ctx->crtc) directly.
+> Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+>
+>> With keep_bootcon, EFI earlycon can keep writing to the firmware
+>> framebuffer while a graphics driver takes over. Add a handoff option
+>> that unregisters it after framebuffer/drm device successfully acquires
+>> its aperture or when a conflicting-device removal helper is
+>> called. The option opt-in, default behavior is preserved.
+>>
+>
+> I think you meant "The option is opt-in" here?
+>
+>> When handoff option is effective, unregister the EFI earlycon when a
+>> graphics device driver ackquires aperture (unless it was unregistered
+>
+> Is acquires. You have typos here and in the subject line.
+>
 
-Compile-tested only on x86_64.
+Oh, typos! So embarassing.. Will address this in v4.
 
-Fixes: 93bca243ec96 ("drm/exynos: remove struct exynos_drm_manager")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/gpu/drm/exynos/exynos_mixer.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+>> earlier).
+>>
+>> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+>> ---
+>
+> I think all this makes sense.
+>
+> [...]
+>
+>> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
+>>  					      resource_size_t base,
+>>  					      resource_size_t size)
+>>  {
+>> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
+>> +	int ret;
+>> +
+>> +	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
+>> +	if (!ret)
+>> +		efi_earlycon_unregister();
+>> +
+>
+> The only thing I don't like that much is to have calls to EFI earlycon
+> specific helpers here. I know that efifb is the only framebuffer-based
+> earlycon but what if in the future a DT based or something is added ?
+>
+> Maybe instead the aperture helpers could track an earlycon console and
+> provide a aperture_set_earlycon() or similar helper to allow earlycon
+> drivers to set a console that needs to be unregistered ?
+>
+> Then efi_earlycon_setup() can do something like:
+>
+>         if (fb_handoff)
+>                 aperture_set_earlycon(device->con);
+>
+>
+> and then the aperture helpers just call to aperture_retire_earlycon()
+> that will have the logic to unregister the earlycon set:
+>
+> static void aperture_retire_earlycon(void)
+> {
+>        if (aperture_earlycon && console_is_registered(aperture_earlycon))
+>                unregister_console(aperture_earlycon);
+> }
+>
+> Or maybe I'm making this more complicated that it should be and we could
+> refactor if we ever have another framebuffer earlycon besides efifb...
 
-diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 9b210ff7449f..7c59de2c887a 100644
---- a/drivers/gpu/drm/exynos/exynos_mixer.c
-+++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -1201,15 +1201,10 @@ static int mixer_bind(struct device *dev, struct device *manager, void *data)
- 			EXYNOS_DISPLAY_TYPE_HDMI, &mixer_crtc_ops, ctx);
- 	if (IS_ERR(ctx->crtc)) {
- 		mixer_ctx_remove(ctx);
--		ret = PTR_ERR(ctx->crtc);
--		goto free_ctx;
-+		return PTR_ERR(ctx->crtc);
- 	}
- 
- 	return 0;
--
--free_ctx:
--	devm_kfree(dev, ctx);
--	return ret;
- }
- 
- static void mixer_unbind(struct device *dev, struct device *master, void *data)
--- 
-2.43.0
+I'd postpone the refactoring until we have the second framebuffer-based
+early console.
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+Aperture helpers already know about special cases like sysfb and vgacon,
+so teaching them about EFI earlycon does not seem like a significant
+architectural fiasco to me...
 
+> Anyway, I agree is a good idea regardless of how is made.
+>
+> Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+
+Overall, thanks for reviewing this and the other patches!
+
+--
+Best regards,
+Mikhail Rudenko
