@@ -2,71 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91209606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCE5606A690
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=wjUTGC9c
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K10FVZ+L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 03EAA10F55C;
-	Mon, 14 Dec 2026 12:04:34 +0000 (UTC)
-Received: from smtpout1.mo539.mail-out.ovh.net
- (smtpout1.mo539.mail-out.ovh.net [51.210.91.40])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B96C10F551
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:04:28 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net [79.137.60.226])
- by mo539.mail-out.ovh.net (Postfix) with ESMTPS id 4jnzPP5tKyz43Jy;
- Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net. [127.0.0.1])
- by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
-Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.54.215])
- by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jnzPP4r4lz45x0; Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.0])
- (Authenticated sender: nat@pixelcluster.dev)
- by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id DA16CB82238; 
- Mon, 14 Dec 2026 12:04:24 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-95G001c73b1e3f-eeeb-4990-91e3-299c3c54a34a,
- 6F401B2A3A5E10C823EF55039F5B36B10068E647) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp: 141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v8 06/29] drm/ttm/pool: Keep chunks self-aligned when
- resuming an interrupted restore
-Date: Mon, 14 Dec 2026 13:04:24 +0100
-Message-ID: <8lVuIgB_R5Cuyiv-tp7AJA@pixelcluster.dev>
-In-Reply-To: <20261211065042.961733-7-matthew.brost@intel.com>
-References: <20261211065042.961733-1-matthew.brost@intel.com>
- <20261211065042.961733-7-matthew.brost@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C3AD10F469;
+	Mon, 14 Dec 2026 12:10:34 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012026.outbound.protection.outlook.com [52.101.48.26])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B7BC10F469
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:10:28 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=L3zLGVZYbPk6Fsajt4h2Ud7gs4zkUSg28Lnmn0YcS9m0igKqP1FPAiebZ54L8PvX8WIAsGDbtBLfFfVp4IBKqohTEdrUMRp3IaIiTZn7UVjvJ2IThR5SZrndNSGsuaMhlCVSkoI+W20wkoSFCo9T0MHmorhPpCRdJmiuNHyNznrzMFUyXjo5AosCbci1umxHXjEhFKiDuOlTt1Er5iBgxzWxqw8nL55bc7x8OWiugdchxquao+cJNDnu6610F8VIVN2xwxknTOaIiVMkJt8mNFNXHo1Ou4QMrirEml02b6uOjvJwSm0U+V2HcCdPEq2iTAQdXMHUZPI62UqrMU4kVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
+ b=CNk6KzX8//+Pomhp1sIjY6c5GYO/A+kBKVsor+bnvBrxktWZt9CR5DuG7i0cSchaRM3XAyNKYIxLsPq1Jkc0diFQ/gOUXUgyeyNZjGbZIMs9OCb3Vad31BZwUOpfDit9y7d9AwptFawvyqeQC+pIT9Yfgipg3gZf1sRxKJ+3MWROBE+t0y5epeS4O0SppKSPCOXi8UJW3jTeG8sCsSGE/IBn9D2abnUKrInAtbIFEeOf47neEbfRa/7jLAcAbUNrpoIXs9K98MYlSa4AKVUaGAbR+7EYVpWby/AxYK0dIYFp3NIjvLAEgBAxiluNJQEPZFPf2PRgpR1lq3mbTeSTCQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
+ b=K10FVZ+LlAV/vKP+fHCr1TUYL++uqrAhy41jD3kN2vGWbyoKKEVzdKNG+I4hjcZ3nGjC4jBrkIE0IY/fDOu0gKxm1Fs53JtJtTFJICU/8BRYOd2Xjo0cqGrHNBTmLjqH7ZEyzFFpORtzoPnlcNU2/s5Qj8Tlr5t5Oc0A/H77hwbTEaEpEILDGD6mqgHqCsq+Pjim04oON6NbYjz3bvYzn7H99wZEmZ8TSBONbvr0AZ+9AKa97WVketyGmMOgAtRw3WT/KdIGy3defiMFkQKTRtQZyqfEI1H+r2ku4hPfOpJWJdlpjbBVGkP628uC2zCgn26mjkhALUvmRWc/O4DUXA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
+ by CY8PPF3712FBF37.namprd12.prod.outlook.com (2603:10b6:93f:fff6::545) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 12:10:25 +0000
+Received: from DS0PR12MB9322.namprd12.prod.outlook.com
+ ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
+ ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 12:10:25 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Date: Mon, 14 Dec 2026 21:09:01 +0900
+Subject: [PATCH] gpu: nova-core: resolve PCI resource index for all GPU
+ BARs
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-b4-r000-preqs-v1-1-0083b9985784@nvidia.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2N2w6CMBBEf4Xss026LfdfMTxs263WBJAWjAnh3
+ 63i45nMmdkhcQycoC92iPwKKcxTBrwUYO803VgElxmUVDUqLIUpRZRSimfkJQnT1qirqqbGSMh
+ OTn14//auw8lpMw+263fk38jmlo/WswaGEgs7j2NY+8KRp05ha7Xxjj26fIDIpVNWda01uiEkJ
+ g3DcXwAIv+7Mb0AAAA=
+X-Change-ID: 20261214-b4-r000-preqs-b8613556a7b0
+To: Danilo Krummrich <dakr@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TY4P286CA0086.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:369::16) To DS0PR12MB9322.namprd12.prod.outlook.com
+ (2603:10b6:8:1bd::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 15801160768850846012
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTF5Ydvj0BzbZCneoCT8RQ5zamXonlQ1zVdgrTbgWAmm0j/eI4K4oFRzv7u+hUQ58Kz9gNhsRAiD6Ht7vj5N6ixmrTAJ6uiu+sj/JD3Nh/y9c/xJLXDlNadDH2Wm+SBWH67hGTOyK8t+tDdy2DIYpwL32SW4H1WNEKL9W4KmlVBfuaZMQis1vBlivrHLcOydrEXFUhvq3WjFUf+XfPQ0/7V71yoZ2qieHHaDq45gypaZ9MCSIgkd9KsSUankMF9w3QNasytpyf8+wxObA++VJf3900FtdHY18rB0sG1Ui42pAaQmTu41E5NQxqrKKR5tyQSwbBTTsbDrOO2iCbfmKmNTYa2VyefNpmC5cLPGfFLY2gIX+LvWVMxbdVH8broCZDS+kvy1oAaQZn11av0EdWbaIL90RXf3woKLw+C34pFApqVCrgWcRQK1pyU9rwKWQwS9AFg/hD5aJhu9NsR1Wy6jfLiWXUPdBGDZ/5uHBXpkc1wbIqTNpCh5nYFzpapsTRFSKUjhDpK7nznFVHrhDC6Jqt41P71XTQt2gc6/tVfOXHvmMCCrg/SfHnot/LjFrkn8H5ogR9qvXx57s99nGU5VRcobyGW1MCU+w5TblYTuN1kVCrlUjpLz2kc9ON2aVFDTMOm+lrR58OQwmVs4aVVhSEH9sCYSPuEKXFUDrT4MuA
-DKIM-Signature: a=rsa-sha256; bh=m0bp9Te7dnavRNccoc1DDAxjZe1e8Mk9NdJoA47hW8U=; 
- c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1797249866; v=1;
- b=wjUTGC9cU2I3p6ijQ4i6+ZJ8lg+j8gGxtajgr9gv27TUW/YtLjgoz23ypP4LvBpLW8Jw9c+R
- Uz0Vle14FIqWx/Jqho8qi+WlcceBnL2FB1ftOq4h0d1hnEaGKfGxv9gqKg90DZyAofk5HDqrttN
- mbXPCm5pGGtGwWYFHLj0xvALUQhfLwHbN3QNiqelCUT/Z3z2HeUXrnctUab0PPQR0dkQm5FR7Do
- W1qq7BG7IfIK2OhAcxUw03dJMaBsj1hGh4lJRGVS/hxNJ/KI82F7KnFPXeZKU+E4KULlvT4VhFp
- zNMvfO3OfHiNrJ0DbBr+nRMScDRk2ENNU01qr3I1AiwuQ==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|CY8PPF3712FBF37:EE_
+X-MS-Office365-Filtering-Correlation-Id: 66b6d3c1-dbaa-4a15-755b-08df59db3c68
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|10070799003|1800799024|376014|18002099003|10067099003|261009223027099003|261102123227099003|261026121527099003|261021123027099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: h21arNColWqJk3T+X2bDlbKM/azt6GCy8PgG5e3InTtpSbQb0gw2a2+3QB7xL9c23xdNr/LbEDhYayd/GEjuP9WfqL4PU3SyEV4yOmhrnAZQ4nGCAx1c1HZfV7i8D4xx+k4I0q+ovi48W7G76c8Fymfr5qiQX/SQ4mIXTf6Wzw5XH30FPWDmsdiRdayWforYTPMkoFfVhwZF4tblpAhn8JppQOjeyOKpUfHDgBatIGiWURlZH/LIsRAdre074TLGrK0EK07K+YD+LV5UY7lfIXaIcRoEBxJGcmjpvKDqVd711IFri8tw3HhZC2QEH+QESu7JJgnarV/QuDmH8r84w0vi9Fff8y9+LVM6CccKOCaH6OhbX1NNXrVof765TJN/W0s3+JwNGHsSedyZLgb31+jqTF949LZDGLgZIP20hFNUxovkGvykjEn2WSX9G3AELupEoSHUUyyeizWRM+Tw5tRFUexrx05ZlREhAu8zqATzbodaXB14q5L85gL+OPJN69rtCgxSow4EEsLuzRB9S9hP8PLDfICaxLli6j4iWJdFoevT8kzoeSfpJ89kZYD8QZFu3srcBlcJ6Tb0QSwjVAQgc+YW1aWerRHGBl2brWuNdxtXzhesJ0qzy8nsUWqywKUebgz50r9nVEvB2Z+EYizamqdt01xbxZprW73Pvtc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB9322.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(10070799003)(1800799024)(376014)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(56012099006)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZHdQbEt2TFpoc3FMM3JwVlQzRzZlalp4RVpXQUdvMUVJTXZ0MXMvVG16MmNT?=
+ =?utf-8?B?bWlPRjBBeVloaEltTFB3d280ZDZ6QndBT0phVDhpTUpxa0cwZXM2cml1MEhU?=
+ =?utf-8?B?dTMrTlJqelk1WEhheFo2QlQxU2F3aGNGK0ZIbXFYeVJDL29Sa09iK0hMaFQ4?=
+ =?utf-8?B?U3psUW5kSmRGdEZBSjlwcE5wUGhOaFNEUVVXWWl6NGpxV1ZCZ1lvLytxV2Ru?=
+ =?utf-8?B?WVYra0dZdFVOZTRQOWRNM3Zpd3JaOXl5YWhNS1lqMmI3Q09VL2hGcnE1R3R6?=
+ =?utf-8?B?QUdxSWVDaG9YbWFlYmNIaVpjTDk3Q0RpcC9leHUwZzZueEJXL2FrTVN3WVI2?=
+ =?utf-8?B?eTVrZEo4T2dodHFCWEZOQzREQzIvUktjWXVxWFJTTTM1UGpudDhOSXhVemJU?=
+ =?utf-8?B?UXRoMW8xOEpVRm1HR2FSNncvaFVBMk5Gdis5SFRURzJCN3VVUHIrRmJoUFJK?=
+ =?utf-8?B?UUZCWU5ldzZSbU44akdCYzNMYWFTMjRHbzlGOXBpOTBncGVFZkltVWV6QzBI?=
+ =?utf-8?B?Si9VYWc0RHpUSmlzaHFwSmk4NWM0T09EYXczQUNjV3h3NUdURGY4N0d5RzZD?=
+ =?utf-8?B?SUcrRDJ6Mm5QaXZ2RS9selhsbkVaT3FZMnovaGVFWTZDcDRXTi9yeDZYS1kr?=
+ =?utf-8?B?ZXhhL2psckhYQXlHVlRxMTV3KzVmaTZIQ212SjUvZlB4elk4d29OdGI4dU9N?=
+ =?utf-8?B?WG8yUUtlVmYxWWoxUTB5eEZDWEZYUndNQkxCOThMQlpRUHMxTFVjUEx4ZElt?=
+ =?utf-8?B?NDdNVlhUSDkvZmFGZjJQUGFYOTlQZVllYnJtREtsUlovSk9TTE4xbC9TU29R?=
+ =?utf-8?B?MW50YndUbHRmaWd0V2VMS0xPc1crZ2gwUFkxWTU3Q3pGRk5SbVdyMXN6ei9P?=
+ =?utf-8?B?djFGTDhkR0RSNlJ1UlpIMSt2NVJQYUU0a1RiQzlXU05UMi9SbDRIblFiREJP?=
+ =?utf-8?B?QlYyaWFDUHVUVFV3L1pwcmhXKzRYdGhPZXNFQXRTTng2ZnhWMDFHZEhTUmx4?=
+ =?utf-8?B?clNKcWQ4ejJXbVJkRkp2S1hNR0h6OGdrMlJIdXpoZjdCRlo5bGJzazdSMkha?=
+ =?utf-8?B?SXFxeEdoR0FQMXdxSk9jZGZHY0liYlBpVzR4NWxMZkJOc1BsMmtmZnpyMDRP?=
+ =?utf-8?B?d1dVYU54UEpKT0R1TTd6ZjRiV1hIY0tWakRLU1l6cEJYM3ZoYWk2dmJsVmlY?=
+ =?utf-8?B?N0hOK053VS80WDZMUWl1T21zSGdIWHptUE9EdXc5T0NTUWx1MFZWQkRoTVRF?=
+ =?utf-8?B?RWFWWFRhcU41ejgwWnhvU1JkY0d0c0lxT3pXbTRxYjA3OWxyLzZFZHR5YzB0?=
+ =?utf-8?B?VGhCQmdsa09sQm56bXJMeVBKckhyWXVEQUtyV2FubERydjZWajN0MGpjTkM0?=
+ =?utf-8?B?eG5BS3RBWm5zWTM3ZzZ4VzcyS3Rkb016UWdCS2lhbVlLaGN3Y1JjZ1lGY3RP?=
+ =?utf-8?B?S1YydnYzS0M4SFJ1S0dRelNWeklNR0JSNTZnbXlOdG5HbkxUOFN0U3RIZnhI?=
+ =?utf-8?B?NkNyZXFHTnJRbnpHVEhEZjNxZlN3NjA4QTVEaWFWd1VGTnZEQ3FtTTd2RzNy?=
+ =?utf-8?B?WHZtci8zdk5NcmFiRWFrQ3REM0trVHBacHA0aUxRUC82bEZ5YWdzN2VBYjdO?=
+ =?utf-8?B?N0hndlRnU3Z1TitPbkdYeUFPUG45MGEveWFUYWdPN1JnT3FmaEFPUjJKSGFa?=
+ =?utf-8?B?WmRkV1hqczBJTjdCYnZ1OEpBeG12MWl3RVN5SElWL2JIbEVyU2R2TmRmQm11?=
+ =?utf-8?B?LzhQMmVOKzBETUd5WlZ6Q1pqTEplVW1hbVJ6UjhUaENWMFAyVzBaUlpmUnVr?=
+ =?utf-8?B?NFJ4T1Rkb2RHc1NRbFMwOWJhMlBkdDNISHF4VGdWeGNxb1lYYVhVb3pFNkRw?=
+ =?utf-8?B?bGlNZVYzcDliUitUT3N3a1BGbnYvNE5zM1lGVEI3V0VtYk80R2dST3l0RUNP?=
+ =?utf-8?B?NzN1Ym1tc21UT1FQeFVwb25GSGRLSHNTL0RLaEl4RWRCZlp1dlVkVG1hWmlB?=
+ =?utf-8?B?dXpNNmszb2ZzTW0vOFJCTWZ5OWdWdktETmgySWhlTkNCajcrNjAvRGIwQlc4?=
+ =?utf-8?B?N0J0Q1hsc0xHUFBuTjhDV05saHByaWdnY1pSTW9ackJNZEpzNjRWY0xIY3NE?=
+ =?utf-8?B?MXNjOGV0VWY2eENqcUh1Z1IwR1Mwdkt3b3BxdVRzQUdTcE81c0xaMHJ6ZFNn?=
+ =?utf-8?B?N3VtdXRnbGlHL1VrWWpQcWRqSE14UjBUVW9UWWhKSG9ZNUlwVjBDNFVqQVlh?=
+ =?utf-8?B?WGY2RWovd1pzeTIycTNIakVoMHp6WEE2elJFdElJd2NqcDNNZ0ZRQ2NjVkIx?=
+ =?utf-8?B?NUg0T3Q3WTdtM3NXL2dHMmZjM2dmNlVYMGVhdHVRQ3dJVWFlQy9qVEU1c3FI?=
+ =?utf-8?Q?rGli5hzJhUeV/19d/c5YV05W9jNnn/Pc4ovfwQweAikuV?=
+X-MS-Exchange-AntiSpam-MessageData-1: 0YMcZDuGvp4XXg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 66b6d3c1-dbaa-4a15-755b-08df59db3c68
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:10:25.8047 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7gBoKpSNFM3DR/d6SUN8Cb+f0ol7PGHFbD+bH7XZP2bMP6zReSS/k805V6Sg48FNT1vlg8xYSOmqquEcCmTsXg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PPF3712FBF37
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,100 +139,190 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, 11 December 2026 07:50 Matthew Brost wrote:
-> __ttm_pool_alloc() fills a tt with a non-increasing order walk starting
-> at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
-> in the tt. ttm_pool_restore_and_alloc() however may be interrupted
-> (e.g. -EINTR from ttm_pool_restore_commit()) and later resume
-> __ttm_pool_alloc() at a non-zero offset. The walk then restarts at
-> MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
-> place a large chunk at an unaligned offset (e.g. an order-9 chunk at
-> offset 256 after an order-8 fallback).
->=20
-> That is harmless today, but upcoming defragmentation support relies on
-> chunks being self-aligned to borrow whole chunks from an old tt at the
-> same offset. Cap the starting order by the alignment of the offset being
-> resumed at, which keeps the invariant at negligible cost: at worst an
-> interrupted restore misses a single larger order.
->=20
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
-om>
-> ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 1b5bea248bc6..e12ec266c289 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -964,6 +964,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
-ruct ttm_tt *tt,
->  		.page_caching =3D tt->caching,
->  		.allow_pools =3D true,
->  	};
-> +	pgoff_t off =3D tt->num_pages - alloc->remaining_pages;
-> +	unsigned int start_order =3D MAX_PAGE_ORDER;
->  	gfp_t gfp_flags =3D GFP_USER;
->  	pgoff_t caching_divide;
->  	struct page *p;
-> @@ -985,7 +987,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
-truct ttm_tt *tt,
-> =20
->  	it.gfp_flags =3D gfp_flags;
-> =20
-> -	for (it.order =3D ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-> +	/*
-> +	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
-> +	 * the order walk below is non-increasing, so that holds as long as it
-> +	 * starts at an order @off is aligned to. @off is only non-zero when
-> +	 * resuming an interrupted restore, which would otherwise restart at
-> +	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
-> +	 */
+Add a `GpuBar` enum plus a function that maps each BAR to its PCI
+resource index. Currently, there's only `bar1_resource_index` which does
+this for BAR 1, while `GspSetSystemInfo::init` hardcodes indices 0, 1,
+and 3. On GPUs with a 64-bit BAR 0, indices 1 and 3 are the empty second
+slots of BAR 0 and BAR 1, so GSP receives 0 for `gpuPhysFbAddr` and
+`gpuPhysInstAddr`.
 
-This somewhat of a more general comment and applies to more of the
-series, but the comments in a lot of places are fairly wordy but end up
-mostly just re-explaining what the code does (I'm assuming you used
-LLMs for a lot of this series?).
+Resolve the resource index for BAR 0, 1, and 2 with `GpuBar` and use it
+for all BAR lookups in nova-core.
 
-=46or example, this comment here could simply be replaced with
-/* Defragmentation relies on page offsets being aligned to their size */
-and convey more useful information (the reason why placing chunks at an
-unaligned offset matters in the first place wasn't mentioned in the
-original comment at all!)
+Fixes: edcb134264f7 ("gpu: nova-core: gsp: Add SetSystemInfo command")
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+Note that we still need to support BARs being optional as a follow up
+(Dave had some work on this).
 
-Natalie
+This is based on drm-rust-next.
+---
+ drivers/gpu/nova-core/api.rs             |  2 +-
+ drivers/gpu/nova-core/driver.rs          | 68 +++++++++++++++++++++-----------
+ drivers/gpu/nova-core/gpu.rs             |  2 +-
+ drivers/gpu/nova-core/gsp/fw/commands.rs |  7 ++--
+ 4 files changed, 52 insertions(+), 27 deletions(-)
 
-> +	if (off)
-> +		start_order =3D min_t(unsigned int, start_order, __ffs(off));
-> +
-> +	for (it.order =3D ttm_pool_alloc_find_order(start_order, alloc);
->  	     alloc->remaining_pages;
->  	     it.order =3D ttm_pool_alloc_find_order(it.order, alloc)) {
->  		/* Acquire a page (pool / system) for this order. */
->=20
+diff --git a/drivers/gpu/nova-core/api.rs b/drivers/gpu/nova-core/api.rs
+index a665eabc44c2..7203e31d1c08 100644
+--- a/drivers/gpu/nova-core/api.rs
++++ b/drivers/gpu/nova-core/api.rs
+@@ -52,7 +52,7 @@ pub fn spec(&self) -> &Spec {
+     /// Returns the size of the PCIe BAR used for accessing VRAM, typically
+     /// BAR1.
+     pub fn bar1_size(&self) -> Result<u64> {
+-        let bar1 = driver::bar1_resource_index(self.pdev)?;
++        let bar1 = driver::GpuBar::Bar1.resource_index(self.pdev)?;
+ 
+         self.pdev.resource_len(bar1)
+     }
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index 89f53944597c..41d0c690a5ee 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -2,10 +2,7 @@
+ 
+ use kernel::{
+     auxiliary,
+-    device::{
+-        Bound,
+-        Core, //
+-    },
++    device::Core,
+     io::resource,
+     pci,
+     pci::{
+@@ -50,22 +47,46 @@ pub(crate) struct NovaCore<'bound> {
+ pub(crate) type NovaRegisters = kernel::io::Region<BAR0_SIZE>;
+ pub(crate) type Bar1<'a> = &'a pci::Bar<'a>;
+ 
+-/// Returns the Linux PCI resource index that holds BAR1 for an NVIDIA GPU.
+-///
+-/// On Maxwell through Ada, BAR0 is a 32-bit memory BAR occupying a single
+-/// Linux PCI resource slot, so BAR1 lives at index 1. Starting with Blackwell
+-/// (and on some Ampere GA100 / Hopper SKUs) BAR0 is a 64-bit memory BAR that
+-/// consumes two consecutive resource slots: index 0 holds the low 32 bits and
+-/// index 1 holds the high 32 bits (with no `flags` / or size of its own),
+-/// shifting BAR1 to index 2.
+-pub(crate) fn bar1_resource_index(pdev: &pci::Device<Bound>) -> Result<u32> {
+-    // Probe the `IORESOURCE_MEM_64` flag of BAR0 as a robust way of exposing
+-    // if BAR0 and hence BAR1 is 64-bit.
+-    let flags0 = pdev.resource_flags(0)?;
+-    if flags0.contains(resource::Flags::IORESOURCE_MEM_64) {
+-        Ok(2)
+-    } else {
+-        Ok(1)
++/// Logical PCI BAR of the GPU.
++#[derive(Clone, Copy)]
++pub(crate) enum GpuBar {
++    /// MMIO register aperture (BAR0).
++    Bar0,
++    /// Virtual memory aperture for CPU/user access to GPU memory (BAR1).
++    Bar1,
++    /// Virtual memory aperture for driver-internal related usage (BAR2).
++    Bar2,
++}
++
++impl GpuBar {
++    /// Returns the Linux PCI resource index that holds this BAR.
++    ///
++    /// A 32-bit memory BAR occupies a single Linux PCI resource slot, while a 64-bit
++    /// memory BAR consumes two consecutive slots (the first holds the full BAR and
++    /// the second is empty), shifting the indices of subsequent BARs.
++    ///
++    /// Preceding BARs must be implemented and assigned so the `IORESOURCE_MEM_64`
++    /// flags are valid and can be used to work out the width.
++    pub(crate) fn resource_index(self, pdev: &pci::Device) -> Result<u32> {
++        let steps = match self {
++            Self::Bar0 => 0,
++            Self::Bar1 => 1,
++            Self::Bar2 => 2,
++        };
++
++        let mut idx = 0u32;
++        for _ in 0..steps {
++            if pdev
++                .resource_flags(idx)?
++                .contains(resource::Flags::IORESOURCE_MEM_64)
++            {
++                idx += 2;
++            } else {
++                idx += 1;
++            }
++        }
++
++        Ok(idx)
+     }
+ }
+ 
+@@ -115,10 +136,13 @@ fn probe<'bound>(
+                 pdev.set_master();
+             },
+ 
+-            bar: pdev.iomap_region_sized::<BAR0_SIZE>(0, c"nova-core/bar0")?,
++            bar: {
++                let bar0_idx = GpuBar::Bar0.resource_index(pdev)?;
++                pdev.iomap_region_sized::<BAR0_SIZE>(bar0_idx, c"nova-core/bar0")?
++            },
+ 
+             bar1: {
+-                let bar1_idx = bar1_resource_index(pdev)?;
++                let bar1_idx = GpuBar::Bar1.resource_index(pdev)?;
+                 pdev.iomap_region(bar1_idx, c"nova-core/bar1")?
+             },
+ 
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index ee7ee97b0009..0184c43b67f5 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -580,7 +580,7 @@ pub(crate) fn new<'a>(
+             bar_user <- {
+                 let info = &gsp_resources.boot_result.static_info;
+                 let pdb_addr = VramAddress::from_raw(info.bar1_pde_base);
+-                let bar1_idx = crate::driver::bar1_resource_index(pdev)?;
++                let bar1_idx = crate::driver::GpuBar::Bar1.resource_index(pdev)?;
+                 let bar1_size = pdev.resource_len(bar1_idx)?;
+ 
+                 BarUser::new(
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 7938ad45e39f..af1a03a893ab 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -17,6 +17,7 @@
+ };
+ 
+ use crate::{
++    driver::GpuBar,
+     gpu::Chipset,
+     gsp::{
+         commands::GspStaticInfo,
+@@ -88,9 +89,9 @@ pub(crate) fn init<'a>(
+             .pci_config_mirror_range()
+             .map_or((0, 0), |range| (range.start, range.end - range.start));
+         let init_inner = try_init!(InnerGspSystemInfo {
+-            gpuPhysAddr: dev.resource_start(0)?,
+-            gpuPhysFbAddr: dev.resource_start(1)?,
+-            gpuPhysInstAddr: dev.resource_start(3)?,
++            gpuPhysAddr: dev.resource_start(GpuBar::Bar0.resource_index(dev)?)?,
++            gpuPhysFbAddr: dev.resource_start(GpuBar::Bar1.resource_index(dev)?)?,
++            gpuPhysInstAddr: dev.resource_start(GpuBar::Bar2.resource_index(dev)?)?,
+             nvDomainBusDeviceFunc: u64::from(DomainBusDevice::new(dev)),
+ 
+             // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
 
+---
+base-commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
+change-id: 20261214-b4-r000-preqs-b8613556a7b0
 
-
+Best regards,
+--  
+Eliot Courtney <ecourtney@nvidia.com>
 
