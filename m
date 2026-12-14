@@ -2,71 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C437606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E477606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KFb4EZ9Y
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iYV1R0kp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07E0010E57B;
-	Mon, 14 Dec 2026 13:07:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F60510F5CF;
+	Mon, 14 Dec 2026 13:08:14 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9C7210F458
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 13:07:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 47F3410F58C
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 13:08:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797253648;
+ s=mimecast20190719; t=1797253687;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=9mEsdsgHYZpIKNvlscYjYknRZ7WLhb/qwo/8IYDY5K8=;
- b=KFb4EZ9YGse8rTnFW09r//2kWezbBJHQoSpzf2VB6r1NQtVUY0gT1biAWMQeZ7ucuRnGro
- 5cLheaEnaPHAbqh3/etKmDOARNJQA4OtQQtZ7l/uBzPQKCSUQOz1riC4xf61LhY2RLl0EL
- vZ63MJv0/ulF8eel7xRPrr0Wsf6nKQk=
+ bh=DjFF/RUDAb1wix4sB0nEfp56ZILScPhDQNYsNt3w7Lw=;
+ b=iYV1R0kpRZ8siyQ1cfn4tJxPCJgmm/DSsn629NUZt3sQPx1WBczWxkpFHX4AvDmle/sgBd
+ WD4ZcBlkpQfEPDln96UNlnEc200yXjK3pgTq+9o7FFYIiKJt0od0kSUmJpCqzQZij4SJCn
+ rcdTm+xA0a7S/RYRoZPyWGvlp0EfIiY=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
+ [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-73-_uzGflMzPt-FeR418q5RUw-1; Mon, 14 Dec 2026 13:07:26 +0000
-X-MC-Unique: _uzGflMzPt-FeR418q5RUw-1
-X-Mimecast-MFC-AGG-ID: _uzGflMzPt-FeR418q5RUw_1797253645
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4bd857721e3so4552745e9.2
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 05:07:25 -0800 (PST)
+ us-mta-653-c6qbyAVuM7mf5yEo1wVyKg-1; Mon, 14 Dec 2026 13:08:05 +0000
+X-MC-Unique: c6qbyAVuM7mf5yEo1wVyKg-1
+X-Mimecast-MFC-AGG-ID: c6qbyAVuM7mf5yEo1wVyKg_1797253685
+Received: by mail-ed1-f69.google.com with SMTP id
+ 4fb4d7f45d1cf-6b879130a02so2807715a12.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 05:08:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797253645; x=1797858445;
+ d=1e100.net; s=20260707; t=1797253684; x=1797858484;
  h=content-type:mime-version:message-id:date:references:in-reply-to
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=9mEsdsgHYZpIKNvlscYjYknRZ7WLhb/qwo/8IYDY5K8=;
- b=aOXylqZL3d3UFr9vsozR/x5uiIJ4us12ZFylMnG9KWQ/G3UkZHRzQf1eQva0Skna/x
- 2H7bEzpOXcqoKKVKCoWQKdS/dGz63m2vNoHf7UFmNQyWa6e6HQY6U44zTN4isejULm9Q
- XoiKusB41KIJpOLLvVLQC47rqxDmjj0qOmfvpzs/4AEJW/VAEZ+11zUgXmzNfzsZn2H3
- sTmkHhauiWDchFwgaqMgjDoKpvwFULANrH4W10s8iNYOF52GvpGXTG4ExvJ5Z2s+jTSU
- yvAck4Kpq/cAKp/uYJ6Ks41E93KYvobdAmli2tuV7oAxIOBlC0D6GGVjapTJ+4t2gSw6
- Ay1Q==
+ bh=DjFF/RUDAb1wix4sB0nEfp56ZILScPhDQNYsNt3w7Lw=;
+ b=GvWvaq6EqbRniEQYC3i2JkE/ACdLclm9JNyp8qQYy1vsIQUPi5Z1zNN4vvZCB6YGsN
+ Oqasq8767QBpErKWUjosUwbmSuzmFdiqTfqnuHelLsVV8AhOyE0XMl735jqvD6yljdat
+ BvnMiNZW6sNXa1mUWVOj5MGfWWfoXjq31cwbEn3E+EHOf5eJSI2aM6PwAwDnhBvAcnz2
+ 4YyoSybleAWlqgKJMHH1VTwBFUCS7/xQH8Tplt9Q51Pl7y/fiCi0i++Gy+gzACWypMhH
+ /ajDU2D+t24oTA8QuWeMr5UpN9IVbYBwSZ/ZdB6+heTLYNIftAa0KC846HcSsIbC/ewH
+ Xj/g==
 X-Forwarded-Encrypted: i=1;
- AL+hErHxXH1hWTEvBtG4NtH/s8VETU/HyuG7bhMAqq8xJma5K/FWTjE9qmp5qHjKbFHDwvLKfuDxmK9wj7M=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8NenBxXJ8mKiZRrE15KULKybiVedcJpqIa277tVFzmGKFPRxpz
- H+qnLUVmsSb8Ca0hXxf42rM5xmyZRF9+HBwH4dEbxSQq59O1EAl6pCGXsjjEMF32H3G/T+Rr30M
- c1C5hTFh3RVQg6RLH+fg1GwGsEo6tFrRQv+E63pjdoR8A9SZt35tunoV+cGK+0H7sUv3fBg==
-X-Gm-Gg: AZFdTZfTUi4v5d7kxRKrgNJn8VnJ7MzKXer0DEAb9jXoNd3BoX4HATyk1rMgP9XJi7N
- xWx3dQnXQDoFIg794PGA+IWfE1nWhNw03CZWROChAZFlWTTN7cnGspUsIPkI2n/dHXR3a9DRB0R
- XB4fj93OGy+PfgGR7cWbcmT1W/vE/rhEpK73WMhT6rozQEB+KUO+y0OUO7AS9sRixqc3jFK+sik
- 5KWoHaVM+o6ZvNe296ru6OLsdGdYd995rMEo3KwK7ItXX5568/nHFI8YXuL9hG3Ys8vZH8wUv6/
- 6D+Z8kSIRzkehpdESxhrIXxkVtbB1poiQmF4M8gH9/arcZotlJ/tOzEplxjuRA/mnQnWgrGywvN
- vjOZrkJ26uPZtIH6F5LH0RjNTstCaWwuclhOXVsCAdHQ2ZEMeJ/uu8/rA6uzzYDe9V9XoS/LOz/
- ZkBbLVaZecFPPz1aN5FL2DaXf2hs7g04EUrcYSTF0=
-X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id
- 5b1f17b1804b1-4bc88d50b1dmr85819925e9.24.1797253644801; 
- Mon, 14 Dec 2026 05:07:24 -0800 (PST)
-X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id
- 5b1f17b1804b1-4bc88d50b1dmr85819135e9.24.1797253644196; 
- Mon, 14 Dec 2026 05:07:24 -0800 (PST)
+ AL+hErGhCbiHO0Rsru40SYmnlJuXH8dS048Br61RVae5LT/VpNPVkkQCXMJSFwSWBWHq++yTbwbRUQuo1fs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFzaHVBOHgoj2wIlsPzMIfPiO3hqFtGG/Ld0nxa1S07tg9EbuOM
+ CsaeuxUmi62iJKiRceOJ438tGvqXsu/Ln8t3G4s+0tMXtsuDUw8ju86OY2glRTzZdCuo2/e1xG2
+ WBQO+8O5v7EpJZZM69lJHnFRlQhj8Idm81x50vL5itnxqceyXsfaMvM7Q5iBDmAykj3iznA==
+X-Gm-Gg: AZFdTZeA5xSdB/0MjVTvKsVpdwnSKhdQuFYc1cam8S1OKEf1DCNrMkGY5l7+Vh3CvTI
+ H/v1DnWHHLAIQxRzo4g+p0fUx5jKgigRS2oGUy0nkGzVz7yPaut+r8eb2tnqHUW6XDQl04xw1Xn
+ 6IqutroZXE43GxNtfs+3LCPGErZiANXf6WWT/QPY/lxKmmgLWe6Cs9/djgi/4HhOyU8kqpE/rWf
+ uv7dBXB8LO+57Kg7k3gw9COyKFQVuoeV9OtGolB4bccd89b+4bHw0BMkPdQ/7HhR4aHqXtCpHvZ
+ vPYIeuPv3C1c2hFKW2Yq4MhM1NAauGpKfWsUwaRDraFNW6WjBEeHM/O/ByYpzq5QEoIT2xC615H
+ GBlTmnMCrNoIMpXTW0StohNWkK412PQp7PS0QV4e+zAtkGqzWP1hlllA/odJcHkjZ5KNkMZqCC4
+ opzhrvMQ33lPCJNI1HUN2aBMpiz0+ueYVoOwn4Mwk=
+X-Received: by 2002:a05:6402:5512:b0:6ba:c8f5:180d with SMTP id
+ 4fb4d7f45d1cf-6c3c649a372mr3237490a12.19.1797253684318; 
+ Mon, 14 Dec 2026 05:08:04 -0800 (PST)
+X-Received: by 2002:a05:6402:5512:b0:6ba:c8f5:180d with SMTP id
+ 4fb4d7f45d1cf-6c3c649a372mr3237454a12.19.1797253683604; 
+ Mon, 14 Dec 2026 05:08:03 -0800 (PST)
 Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a70e0a7sm277720305e9.1.2026.12.14.05.07.23
+ ffacd0b85a97d-4e64cc9cdf9sm10349741f8f.39.2026.12.14.05.08.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 05:07:23 -0800 (PST)
+ Mon, 14 Dec 2026 05:08:02 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: Luca Ceresoli <luca.ceresoli@bootlin.com>, Phong LE <ple@baylibre.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Hajda
@@ -81,17 +81,17 @@ Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Luca
  Ceresoli <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v3 1/4] drm/bridge: ite-it66121: check for read errors
- reading IDs
-In-Reply-To: <20261210-drm-ite-it66121-log-probe-errors-v3-1-aa52866e5416@bootlin.com>
+Subject: Re: [PATCH v3 2/4] drm/bridge: ite-it66121: simplify getting the
+ chip IDs
+In-Reply-To: <20261210-drm-ite-it66121-log-probe-errors-v3-2-aa52866e5416@bootlin.com>
 References: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
- <20261210-drm-ite-it66121-log-probe-errors-v3-1-aa52866e5416@bootlin.com>
-Date: Mon, 14 Dec 2026 14:07:22 +0100
-Message-ID: <xlv1ld5snh85.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <20261210-drm-ite-it66121-log-probe-errors-v3-2-aa52866e5416@bootlin.com>
+Date: Mon, 14 Dec 2026 14:08:02 +0100
+Message-ID: <xlv1ik0wnh71.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 4Uo-AGlXFESLb0NJMICNpwO_cv6UoN-XStadFuIicF8_1797253645
+X-Mimecast-MFC-PROC-ID: 0qrr_vXrc737N8dcvfBnnbQJQ1L7T5ok-WNRC0nxbH8_1797253685
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -114,22 +114,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Luca Ceresoli <luca.ceresoli@bootlin.com> writes:
 
-Hello Luca,
-
-> it66121_probe() calls regmap_read() four times to read the vendor and
-> device ID registers, without error checking. This leads to silently
-> continuing using invalid ID values when any of the reads fail (which has
-> happened and is being fixed [0]).
+> Simplify how the vendor and device ID are computed by using
+> get_unaligned_le16 instead of open-coded bit operations.
 >
-> Adding error checking on all 4 regmap_read()s would be annoying, so switch
-> to regmap_bulk_read().
->
-> [0] https://lore.kernel.org/lkml/20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com/
+> While there, also store the IDs into variables to keep code more readable,
+> and also to add (in a following commit) a logging line showing them.
 >
 > Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 >
-
-Looks good to me now.
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
