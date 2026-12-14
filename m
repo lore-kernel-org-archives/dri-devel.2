@@ -2,49 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01168607C865
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1626607D40A
 	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfpb282c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9DED710F3CD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A617510F3CE;
 	Mon, 14 Dec 2026 09:08:08 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 661F410F3BE;
- Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A015910F3A0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6762245334;
- Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6881F01D63;
+ by sea.source.kernel.org (Postfix) with ESMTP id 40F6942A49;
  Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6181F01565;
+ Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239278;
- bh=EhKefCIz2GJsJeTAV29ffAUp49ySSbja98550oORSTw=;
+ s=k20260515; t=1797239277;
+ bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=lfpb282cxP/ZwsmVqv7GyCJu7U9xYnSSzbtJN57WbpEsgZhijA1HZg4eju9CZFEMq
- +ACW0zmnKY+ctiYa9lF7KFPMwF47WN1swnHYoiqedsekmkoiTt1gsh1cY5EdhexHWq
- YVhLvciJr0VJBonIgavulbTGrr9IrZ8ARKuw2wuatAQsjQk0hUrfY3twXLzDw8kHSu
- CPMdGizL22k60HXJBZzVgUHUzRPzSRTiY3AUwRIEPno05lVIArDoknn7mQHnkRUR8n
- ecNztjBmY+yQIAXjRqDPEVml8U+35ccFaefn/cp1kQXs748qQEaaci1kjreUY08EiH
- 072SZKwtiqd0A==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+ b=kQrSNFNdmVPoUp+3EJnwHKXA1fg/35vpjaiPfocXcrwyLYPF5JG00BVClSt1uNZjW
+ EDULX2Kgd2b0i6/4fkhvRHNFnMW5FPQS5W8PEfH1qw5sIAvmnmkQm8L/pQ2lM8g6fA
+ La344RbqOqpXG1mjPLRg6foK2UYVn38792HTHGtTyOT5dXlzE5S7bqI80vrW7nTz6G
+ jBIVIkLxM6plv4fiXqKyRnJFTU/rtCb5RERle7GBXZ+xosRXJgzcpzwCxPPzFM2RFx
+ t/98u2Xb5giJX8SAlGrouxCwokvg8MLqEg+2+APy74qybmBQo39a+Zml8jfc9ewc3M
+ Kq7Pa6ZGbXr6A==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org, 
- David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org,
- amd-gfx@lists.freedesktop.org, 
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
- device
-Message-ID: <20261214-adamant-thoughtful-galago-34bd3d@quoll>
-References: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
+ benh@kernel.crashing.org, deller@gmx.de, linux-fbdev@vger.kernel.org
+Subject: Re: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering
+ backlight
+Message-ID: <20261214-handsome-bronze-toucanet-efbfc6@quoll>
+References: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,67 +55,68 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:05:38 +0800, Yuanfu Xie wrote:
-> radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
-> which does not zero the memory, and registers the backlight device
-> before assigning pdata->encoder.  backlight_device_register() creates
-> the sysfs attributes, including actual_brightness and brightness, so
-> userspace can call radeon_legacy_backlight_get_brightness() or
-> radeon_legacy_backlight_update_status() while pdata->encoder still
-> holds uninitialized heap data.  Both callbacks dereference that
-> pointer.  KASAN reports the read, and the same callback then faults
-> on the stale value and kills the accessing task:
+On Sat, 12 Dec 2026 12:17:02 +0800, Yuanfu Xie wrote:
+> radeonfb_bl_init() publishes the backlight device with
+> backlight_device_register() before it fills in pdata->rinfo.  The
+> private data is allocated with kmalloc_obj(), which does not zero
+> memory, and the /sys/class/backlight/radeonblN/ node only accepts
+> brightness writes once backlight_device_register() returns (bd->ops
+> is set just before that).  Any write that lands between the
+> registration call returning and pdata->rinfo = rinfo executing runs
+> radeon_bl_update_status(), which dereferences the still-uninitialized
+> pdata->rinfo pointer and reads rinfo->mon1_type.
 > 
->  BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->  Read of size 8 at addr ffff888009456000 by task cat/945
->  Call Trace:
->   <TASK>
->   radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->   actual_brightness_show+0x5d/0xc0
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   do_sendfile+0x5a2/0x670
->   __x64_sys_sendfile64+0x142/0x160
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   </TASK>
+> On a KASAN kernel this surfaces as a slab-use-after-free read; on a
+> non-KASAN kernel the same read mostly returns silently with garbage
+> (the pointer almost always still points at mapped memory), and faults
+> only if the leftover value is NULL or unmapped.  Observed on 7.3.0
+> (x86_64, RV100 under QEMU, reprobe while a writer was polling the new
+> sysfs node), KASAN build:
 > 
-> Move the assignment of pdata->encoder and the backlight level and
-> polarity setup before backlight_device_register().  The setup reads
-> RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
-> path and does not affect error handling: when registration fails,
-> pdata is still freed as before.
+>   BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
+>   Read of size 4 at addr ffff88800a30b7b0 by task sh/81
+>   CPU: 1 UID: 0 PID: 81 Comm: sh
+>   Call Trace:
+>    <TASK>
+>    radeon_bl_update_status+0x45/0x4a0
+>    backlight_device_set_brightness+0xf9/0x1b0
+>    brightness_store+0xb6/0xd0
+>    kernfs_fop_write_iter+0x1d7/0x280
+>    vfs_write+0x602/0x7d0
+>    ksys_write+0xc9/0x160
+>    do_syscall_64+0x116/0x5f0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
 > 
-> Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+> Move the pdata->rinfo assignment, together with the pdata->negative
+> computation (which depends only on the function argument and fields
+> that probe already initialized), ahead of the registration.  The
+> registration-failure path is unchanged; it only frees pdata.
+> 
+> Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
+>  1 file changed, 11 insertions(+), 11 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-> QEMU's ati-vga device (model=rv100) and the radeon module built from
-> the same tree.  The driver was loaded with backlight=1
-> connector_table=2; a kretprobe on backlight_device_register() held the
-> probe for 1 s after registration, and a reader on the second CPU read
-> actual_brightness during that window:
+> Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
+> from the upstream sources with include paths adjusted (out-of-tree, with
+> the backlight gate compiled on).  The natural window is only a few
+> instructions, so each run widened it by delaying the return of
+> backlight_device_register() with a kretprobe (2000 ms).  Without the
+> patch, writing brightness during the widened window hit the
+> use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
+> completed with no report.  The patch applies cleanly to
+> torvalds/master b83b037f934e; on master it was verified with git am
+> and checkpatch --strict (no build).
 > 
-> - unmodified driver: KASAN use-after-free in
->   radeon_legacy_backlight_get_brightness() and the subsequent NULL
->   dereference in the same callback, 3/3 runs
-> - with this patch applied: no report and the probe completed, 1/1 run
-> 
-> The module builds with no warnings before and after the patch (W=1 V=1,
-> x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
-> order is unchanged and the patch applies.
-> 
-> A reproducer is available privately on request.
+> A reproducer package is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
