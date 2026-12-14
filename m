@@ -2,87 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0840606A338
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB6A606A698
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 08:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPGJzpbX
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aA7sAIgj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 157AF10E5A8;
-	Mon, 14 Dec 2026 08:01:17 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E431810E5A8
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:01:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 184A1602D4;
- Mon, 14 Dec 2026 08:01:10 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797235269;
- b=jtqFZd4+meDj3rMrlOgq8lcH+1Nd89eN0nJICQSp+Lk6sWaAnflPkGRGyx0vi4YCpii/
- IMyZystsYxAl1MfglL+tW0JjwARqagc3+2+rHUSXtSIeOuUGk3TjPndp23zDQvnjzpn0U
- iKSpqOdGCNMxLcluwbuIx1/+U6ogT+qiA25jmY1KkzQgM8E2Zwhx0BDOf/RpREofwV3UM
- s5sYzBafMOz3AKoHhBI8QaMl3euty8y4BBgGxYWVDjBGefpPedUeJkVx699M885WnE+g6
- srvqfzmY/dhY3VlVQMUtXbRJ6Bc5ryF63wis4SEgXyIRN7Lr0Oly/F4235jX7F/oQdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797235269;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Jfuke7rPE87K4xwzJ+ctkVUYbEEXmwa2WkR+fgEyZzY=;
- b=ule4VTjAJ+dtx1FP/PTRHLknwbtBsnDc/Qe8aA41ADK5I9f7vScrA8ArGkeSzellMlmY
- 1lI6HXkrM2HawLzM3IDtu2adspOia1mX2JnZYMgqT9vDQtWaXWTmXcjFOVPJMhKS7UNjC
- M+P8e15sEVxggIJLXvqUY+3eTPjfyxydO0hcjR7cv9UBgb5djMIz3rjoMEsAKYy3oxaTD
- QFB22oT0xb5yblCItARQNucYpGRZiSsmGUqaf6pUdVDKcmlRGasw30mwD2c5fYX1B7kZ9
- eBfh9Qk8Guj8OWx94nGvXr33Pdrs56sf+RckEcJ5XW+RbcXhfCSpjr72WJ5CtXWkqXg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3993B1F00936;
- Mon, 14 Dec 2026 08:01:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797235269;
- bh=Jfuke7rPE87K4xwzJ+ctkVUYbEEXmwa2WkR+fgEyZzY=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=fPGJzpbX3t9MqdtnAOeTl3+QlTtCe80tio3lUszBdNjAlTAipwxjpt896JF3zQ1tC
- oJ1P5d3zuM6jRo9W4UzjfrgK5xX6u1cRqEs7stKE6mKHmywko7QgBX0RdRW2CjX01t
- 3LpclcHI3Cwuga0+/kTL0PKxBIVOxPlPIq7p/Kpq+Boe+kDMoPP8p+vm35hhoRyQwO
- eR2BLlr3nZ1NS8nPBxEDurdWWU7hjKgfRzEdJeDGqKqOODvHPsCL19j6duZnfW+XqB
- N5BaUV+/gx50tfs6PSRamG7mMwUb0Y6vVf2hLeOiU5olSQCjKtltQE2IK62LITPjkM
- aN3yrQvm37TMg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 8FFD153A31;
- Mon, 14 Dec 2026 08:01:08 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Mon, 14 Dec 2026 02:01:09 -0600
-Subject: [PATCH] fbdev: ssd1307fb: Free video memory with free_pages()
+	by gabe.freedesktop.org (Postfix) with ESMTP id 300E989907;
+	Mon, 14 Dec 2026 08:16:47 +0000 (UTC)
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com
+ [209.85.210.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8A2610E9C7
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 08:16:41 +0000 (UTC)
+Received: by mail-pf1-f178.google.com with SMTP id
+ d2e1a72fcca58-8e1602a5d15so1389017b3a.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 00:16:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1797236201; x=1797841001; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+ b=aA7sAIgj/Iw1KhJIQbSXusTJ3xKhTJa9NtG11nOZieAM3her1q/2sjOP65vUSscd2L
+ 0hZPan9l4wcW67Ikep/IL/DSPcOfjluQ3vYpwO05xxY1+LnuC4sIxxcF0Nxv3JbtBrd1
+ vgvJgNwtCXgrNPfUqWRfGBSMj2b9yIjqh2QF7N40+7WR7EfWXN/AhHkoqmbn0XikX1PE
+ GDyr6DRQeB71GXMNO4valsJZym3E1X6yq7r4KoDoSs76tUABw4H1/wHkxojMtrzHq6y2
+ Gn6b9kkxfp+4jIu+2UbPzl/OoDa7j8smB6KpCVagMGnefeGwyeLDkZvtFCjopw1ql8kn
+ vp4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797236201; x=1797841001;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+ b=jBCVOLggBVznYcHHD66W64e3CZOjI+yKOnHTJBEIS0x+imM1/ucx9cy5+d7nvitoqM
+ QhPxTUyMRFTSah5pVonj7Bomnt7iGxvkuLPkeBP49Fat6DLDHsP1eevHL/2rA5T169N6
+ 47F6JuIPNC85MWJnT2yKdgndloNU8UWaWNI5zh7PXf/rkF77Q3IHSSj+eWjem10MSjCF
+ 4cO95MynnXN8jvbwaCHRR9MkFKoEE/g/tMYmPfa/28nq6AL0WYUIp1b7l6SJ2r6tNbdm
+ rGx2nOmQxPdcb6OInA4uTE/bdhW1iY1JBzgOo4G892Zu4k6o2OCKdJlnAe0RdVoq1wm9
+ x2Ag==
+X-Gm-Message-State: AB4q+uGeagaw1WmxJFz+J4/xmoFnQd6LcpOHcovQIjmHJ3M3YXTiPUAo
+ Sdmu3PEapSjMAGoCexgkvn/ndTTG2uspwKeFfr4wLt4CLymCllD0gqamgAZeR8TyH70=
+X-Gm-Gg: AZFdTZdpkJvsd8+eY4tKGCeA1ReK17u1T4N98Ng3+FqB3WURgMyGzpSydzpGi0L/OI1
+ CPheODEQDBCNDBaasIV8slbxjR4f9CNyWotrQkbB9WZZab42mNOulZG2l1cj+lwG/lH+plE0NlG
+ 0V4mavg0besygivTgg0yAJgxvrSXWXQc2dA/jHZmEKHLUMdFVmkRsOCyokS5buNX0Go8Lz1GTWe
+ jrd97f+LGWTtqFwuWtvOJ3fGM6OD4aNv63VTAZgKI8Ot4QnjnpLQpUHS+c5NqrrkPfSBoV1mBgM
+ L5v9XOG+I8ycft9TtgSHo9dv8Arh72vuQsumh+EBPw52JcBHJE//3+Ueu+qdC1t3RCWphiPIg8X
+ 1HqYLVrQyOKO9BLB2XGHnA0XHPlyX+W+SZSiabMITTmWci64CSVh2AOycEngtpC3ZFOvK0o4TrB
+ DH5pVU5yQ8td27xs1LzfzBsMiMdpAwBkN2rX7tWWJp+UyRA6nclX+KifIEJiG7WQA9KFtPOwN/G
+ RD9C1MreQaqjIHohteAYM0V77VD+NJLyirjFJNmJY97NKF0jP8IxCh/2C+qMPHbdLCTPsBcceKH
+ jFGSfowxAKaoWMdOva/lCLvsaSkRBe3eOxJQsawNFQ0uI/Jat6hJXuDAykqEC6L6
+X-Received: by 2002:a05:6a00:ba02:b0:8e0:bb65:66fc with SMTP id
+ d2e1a72fcca58-8e981d21482mr4122933b3a.4.1797236201148; 
+ Mon, 14 Dec 2026 00:16:41 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ea4574d6dbsm2956478b3a.55.2026.12.14.00.16.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 00:16:40 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, jani.nikula@linux.intel.com,
+ joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Subject: [PATCH v4 0/2] drm: prefer the highest vrefresh native mode for
+ adaptive sync panels
+Date: Mon, 14 Dec 2026 16:16:29 +0800
+Message-Id: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-kbug-l945-v1-1-28afbc3bc707@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAESiH2sC/yXM0QpAMBSA4VfRubayNTSvIhc2BweNNpOSdzdcf
- vX3X+DREXqokgscHuRptRE8TcCMrR2QURcNIhMFF1yyWYeBLUrmrMi5RNV3WMoMYr857On8XnX
- z2wc9odnfAdz3AzxqovltAAAA
-X-Change-ID: 20261214-kbug-l945-6514e9fde740
-To: Helge Deller <deller@gmx.de>
-Cc: Abdun Nihaal <nihaal@cse.iitm.ac.in>, 
- Maxime Ripard <mripard@kernel.org>, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235268; l=2131;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=JPW+mvinzsFI4nQ7UTElvrmpf/g6rc5sa0WrwQDJSPo=;
- b=uzYK6MPAs21KVTWis4TTGjhqxFVQ/i9dwKf7vUXVZkwF8c2kZ1gWG0biL2y2VM+NkGHuBD3/r
- ewSBGqm/8VcA9ED27IPWAq4wTeMCOp8DBjL4556b90d2UYcXVf87QUR
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,72 +84,42 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: weidongw@illinois.edu
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Weidong Wang <weidongw@illinois.edu>
+Some eDP panels expose several fixed modes of the same resolution with
+different refresh rates while the EDID preferred timing is not the
+highest refresh rate one. Anchoring the pipe on the low refresh rate
+clock family turns every refresh rate switch into a full modeset with a
+visible flicker, also after resume.
 
-The video memory is allocated with __get_free_pages(), which returns a
-kernel virtual address, but the probe error path and ssd1307fb_remove()
-pass that address to __free_pages(), which expects a struct page. The
-page allocator then operates on framebuffer data as if it were a struct
-page, so the buffer is leaked or unrelated memory is corrupted.
+Patch 1 adds an EDID quirk that promotes the highest refresh rate mode
+of the preferred mode's resolution to be the preferred mode. Patch 2
+anchors the VRR pipe of quirked panels on the highest refresh rate
+fixed mode, so seamless switches stay on the same pixel clock family.
 
-Use free_pages() with the virtual address instead.
+Changes in v4:
+- Update the quirk panel IDs to the production panels (CSOT
+  MNE007DX1-3, CSOT MNE007QB5-2, TMA TM140ADXY03), and adjust the
+  MNE007QB5-2 entry comment: its EDID preferred timing is already the
+  highest refresh rate one, the entry only drives the i915 anchor.
+- Fix an unused variable warning in intel_panel_fixed_mode_vrr_highest().
 
-Found by a static analysis tool.
+cengjianeng (2):
+  drm/edid: prefer the highest vrefresh native mode for adaptive sync
+    panels
+  drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-Fixes: facd94bc458a ("fbdev: ssd1307fb: Allocate page aligned video memory.")
-Fixes: 164312662ae9 ("fbdev: ssd1307fb: fix potential page leak in ssd1307fb_probe()")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+ drivers/gpu/drm/drm_edid.c                 | 166 +++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_panel.c | 151 ++++++++++++++++++-
+ include/drm/drm_edid.h                     |   8 +
+ 3 files changed, 322 insertions(+), 3 deletions(-)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/video/fbdev/ssd1307fb.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/video/fbdev/ssd1307fb.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/video/fbdev/ssd1307fb.c b/drivers/video/fbdev/ssd1307fb.c
-index dbe5dc67e044..60068d9eb228 100644
---- a/drivers/video/fbdev/ssd1307fb.c
-+++ b/drivers/video/fbdev/ssd1307fb.c
-@@ -830,7 +830,7 @@ static int ssd1307fb_probe(struct i2c_client *client)
- reset_oled_error:
- 	fb_deferred_io_cleanup(info);
- fb_defio_error:
--	__free_pages(vmem, get_order(vmem_size));
-+	free_pages((unsigned long)vmem, get_order(vmem_size));
- fb_alloc_error:
- 	framebuffer_release(info);
- 	return ret;
-@@ -851,7 +851,8 @@ static void ssd1307fb_remove(struct i2c_client *client)
- 	if (par->vbat_reg)
- 		regulator_disable(par->vbat_reg);
- 	fb_deferred_io_cleanup(info);
--	__free_pages(__va(info->fix.smem_start), get_order(info->fix.smem_len));
-+	free_pages((unsigned long)info->screen_buffer,
-+		   get_order(info->fix.smem_len));
- 	framebuffer_release(info);
- }
- 
-
----
-base-commit: c9890c55ad375fc03b0ac54aa4b7b238fdc1c306
-change-id: 20261214-kbug-l945-6514e9fde740
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
+-- 
+2.34.1
 
