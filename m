@@ -2,46 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804F5607DD94
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A92607E9C4
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBdCDIRJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnDeh1Lv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21E5810F3D1;
-	Mon, 14 Dec 2026 09:08:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1CD3A10F3D4;
+	Mon, 14 Dec 2026 09:08:14 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A7B010F3C8
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3CB6A10F3C7
  for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DB0FA452DC;
+ by sea.source.kernel.org (Postfix) with ESMTP id D6DDC439DC;
  Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB931F0180B;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BF61F01D7E;
  Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797239278;
- bh=PMEtT1S6JyXlagXh1gSah1B9OdL8OyqiXIuiG4j+7hI=;
+ bh=cs1zFd01PKM2857d4QAz1eHHW6W5Jtys9xgjllLJpAE=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=KBdCDIRJzndJCawaIJEATKcTKuuguPzjevGHMk2X3wEQbqoJGWANn2XkxE46SRwcx
- RT+KEy3ySHdmCunpwEGT4f90/rELeFqwJdr/GxW27hM8w1N2/HiNFI4V+e0AWd1tFN
- ObuD9BnAL/oWf6gl4+Yz44QpS8z6O/6u89yHp2xYSnwPnGh97i0iM+sBgY+JQp2ON6
- CriRyKgDgDXG3dKJ1JUnc5gvOc2EYktHEFXcManNUaFxqFbITMrSeauUFB3BVSZiW5
- LGEFP9dugxFk6tkg4HwZ3MB5GRUFTrO5xXRGBatTPi/UPrzAKk7KlSrLs5UKGIPGsO
- oN/hW4GqvqH/A==
-Date: Mon, 14 Dec 2026 10:07:56 +0100
+ b=EnDeh1LvFyG9Ya9DaDNpaZwnexIKTDNst9uD5Bo53AA1kAVqgDa37MzolFm8QH4MO
+ 0QV/SO2s/U4kymRUcBCawOhc5qkfEbo/hLFLGyvgz04crOo1uTKtsTSUs1M8dQRN90
+ +Fv10gE2FhdKbf4kiNDZEbMj2QJ/h+c1e1UBiJFKJn2aAV/zVbSZWRSgVQNJnKmu6K
+ BCFwsIbF+ybrf3LUOPNZNszt0iJkMzWEm+Mn8iaRVeB4+t+6PxsY9t6Z5Pqrd7GZ+z
+ QE52kMP9yi9eJ7+7ZsHvtsqpsURNVJor3KNVzKixzm8CxyyesLJ7MKfy9h+DXFgUuV
+ GlJ00/EmWUpOg==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/gud: initialize backlight pointer before it can be
- used
-Message-ID: <20261214-fair-watchful-labrador-0a2cf5@quoll>
-References: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
- <sashiko-outbox-265679@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ David Airlie <airlied@gmail.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
+ drm_bridge_add()
+Message-ID: <20261214-chivalrous-cherubic-parakeet-cc23b0@quoll>
+References: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <sashiko-outbox-265679@kernel.org>
+In-Reply-To: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,88 +59,81 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 14:54:24 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/gud: unsynchronized concurrent writes and reads of
->   gconn->backlight
-> --
->=20
-> commit f233a94559aeff794c0fa5f3cf24409e768a0f06
-> Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
->=20
-> drm/gud: initialize backlight pointer before it can be used
->=20
-> This commit assigns gconn->backlight in
-> gud_connector_backlight_update_status() before queueing backlight_work so=
- the
-> worker does not dereference a NULL gconn->backlight during registration.
->=20
-> > diff --git a/drivers/gpu/drm/gud/gud_connector.c b/drivers/gpu/drm/gud/=
-gud_connector.c
-> > index ba607b66d2370..11e40f78f6afc 100644
-> > --- a/drivers/gpu/drm/gud/gud_connector.c
-> > +++ b/drivers/gpu/drm/gud/gud_connector.c
-> > @@ -110,6 +110,8 @@ static int gud_connector_backlight_update_status(st=
-ruct backlight_device *bd)
-> >  	struct drm_connector *connector =3D bl_get_data(bd);
-> >  	struct gud_connector *gconn =3D to_gud_connector(connector);
-> >
-> > +	gconn->backlight =3D bd;
-> > +
-> >  	/* The USB timeout is 5 seconds so use system_long_wq for worst case =
-scenario */
-> >  	queue_work(system_long_wq, &gconn->backlight_work);
-> >
->=20
-> [Severity: Medium]
-> Does this unmarked store to gconn->backlight introduce data races with
-> registration, the backlight worker, and unregister?
->=20
-> CPU0                                CPU1
-> gud_connector_backlight_register()
->   backlight_device_register()
->     ...
->                                     gud_connector_backlight_update_status=
-()
->   gconn->backlight =3D bd;              gconn->backlight =3D bd;  <-- dat=
-a race
->=20
-> gud_connector_backlight_register() and gud_connector_early_unregister() h=
-old
-> connector->mutex, while gud_connector_backlight_update_status() holds
-> bd->ops_lock and bd->update_lock, and
-> gud_connector_backlight_update_status_work() holds none of those locks.
->=20
-> During registration, a sysfs brightness write races on the NULL-to-bd
-> transition.  In steady state, any overlapping brightness write also runs =
-this
-> store while the worker reads gconn->backlight->props.brightness or while
-> gud_connector_early_unregister() reads gconn->backlight.
->=20
-> Even though both writers store the same pointer, unmarked concurrent acce=
-sses
-> trigger KCSAN reports and violate LKMM and queue_work() handoff ordering,
-> allowing compiler load or store tearing.
->=20
-> Storing the requested brightness directly in struct gud_connector inside
-> gud_connector_backlight_update_status() so the worker does not dereference
-> gconn->backlight at all, or using WRITE_ONCE()/READ_ONCE() on
-> gconn->backlight, would avoid the race.
->=20
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212144413.37=
-89915-1-yuanfuxie@stu.pku.edu.cn?part=3D1
->=20
->=20
+On Sat, 12 Dec 2026 23:02:10 +0800, Yuanfu Xie wrote:
+> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
+> driver private data: drm_bridge_add() runs at
+> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
+> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
+> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
+> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
+> ->priv is NULL until the assignment.
+> 
+> drm_bridge_add() links the bridge into the global bridge_list and
+> releases bridge_lock before it returns, so from that point a concurrent
+> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
+> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
+> priv->drm with no check in between; an atomic_disable() would likewise
+> read priv->compat.  A callback that runs while ->priv is still NULL
+> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
+> dies in the oops.
+> 
+> A v7.3 KASAN kernel with the unmodified driver, with a test module
+> looking the bridge up from another CPU and calling get_modes() inside
+> the window held open by a kretprobe for 1000 ms:
+> 
+>  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
+>  Read of size 8 at addr 0000000000000038 by task repro/81
+>  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
+>   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000038
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> No in-tree caller reaches this bridge inside the window: the CVBS
+> bridge's consumers are created later in the same probe
+> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
+> becomes reachable through atomic commit paths only after
+> drm_dev_register().  The window itself is two statements of probe
+> time; the report above was produced by an out-of-tree, root-loadable
+> test module that looks the bridge up and calls get_modes(), with a
+> kretprobe widening the window for testing.
+> 
+> Assign ->priv before drm_bridge_add() so that the bridge is only
+> published once its private pointer is set.
+> 
+> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> the meson modules built from the unmodified v7.3 sources and bound to
+> stub platform devices (no Meson hardware in the guest): a test module
+> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
+> and called .get_modes inside the window held open by a kretprobe for
+> 1000 ms after drm_bridge_add(), producing the report above in 3/3
+> runs.  With this patch applied, the same flow gave no report in 1/1
+> run and the callback returned normally.  The probe order is the same
+> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
+> is clean once the submitter's Signed-off-by line is added.
+> 
+> A reproducer is available privately on request.
+> 
+>  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
@@ -154,13 +153,10 @@ subsystem (so a patchset grouping multiple patches with a short cover
 letter), how to document the issue discovery method and what was
 or was not tested.
 
-It looks like you are doing the same approach as infamous last try from vul=
-ab.
+It looks like you are doing the same approach as infamous last try from vulab.
 To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvi=
-ous
-mistakes, but clearly doing any homework before posting thousands of emails=
- is
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
 too much to ask).
 
 Best regards,
