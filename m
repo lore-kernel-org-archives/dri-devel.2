@@ -2,78 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E1D606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 03:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76098606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 04:01:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkZyAC7R
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=microsoft-noreply@microsoft.com header.a=rsa-sha256 header.s=s1024-meo header.b=pzYUxzCp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7697610E192;
-	Mon, 14 Dec 2026 03:58:40 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4E19410E192
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:58:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4692F61331;
- Mon, 14 Dec 2026 03:58:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78EB21F00936;
- Mon, 14 Dec 2026 03:58:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797220713;
- bh=FteMOIdsOM8rmZDw0is7yG6mmFUwEEpeiDVVi2zMLDQ=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=EkZyAC7RlngFP1L1QQ1IpSR6PemomjboEx6u1EGVbRNAr+GYS9yzJiDLs0GBaUtJk
- M04hhGmHULLCXMOr1j+YNLT//KmGTHWV/XHp2HkVX8Vrra45p8C3gSXOM4BCsklS7o
- M1x/uUuwn2Wp90jknr5r2t2vSD72/P7N0biDubsmJ8V29BsZBa9UwxAAYuxm2s5fI5
- uUKe1rcUCivc2hXr5yvpSxUuHC3JhIXeinSKQ7+z2Bbc4TOHWxlBNEl3OAkKaYiR7i
- VxEpoIFXgb+uFmXLYMmqZNcGnWMpDFYQeN2qaUF4NF5W7QG8JahP1UPJSQSGWtkn8g
- 44BSjpfslI7GQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
- <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
- <yq5azeu9e7jt.fsf@kernel.org>
- <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
-Date: Mon, 14 Dec 2026 09:28:17 +0530
-Message-ID: <yq5ase00344m.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D5B4610E32F;
+	Mon, 14 Dec 2026 04:01:00 +0000 (UTC)
+Received: from DB3PR0202CU003.outbound.protection.outlook.com
+ (mail-northeuropeazon11020081.outbound.protection.outlook.com [52.101.84.81])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F11F10E32F
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:00:54 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hZzwPaXvhke+cr07d+itNjYEgHZzU/s24sgBGP9oipSJgjCrfj+GkXE1hAOENah7jwxM/zbMCnoTCIUrirpcf0SElXTL5MrgYZFNPrcAn8nD6r0IzT9aS0G4l/MpvWb6mT0DwO0y1Zu0oVwvqJpZfppoh/yvrwQO9exgGv2utVA3Rug11DtegvuPIQTzwP2jUZBpYSYIF+S4mRpwRx521CQ9beyu7w7ZD/4mipXdm9MueONclevvIOSqOi8NTKZEKDIwtKzMI3jtgQ76DpbkG8bdudHKUd5B7fprFtn5l9jQfL7K4XQMUqHrmVtAbRmSzeqc8h/rieHbcvFtXscg2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fwYOf8nZCzb5WKJfBAH3C2BGY3zOcluc1SmQmnO6bmg=;
+ b=yBsAvsHQdI+gUIgAU+1uTcNfHa+t/3jo7jGdDLgORiaQTJyt7Gb756AWibcygDVxDsLnBCFt2DVYrshCwjVZS508nNDMeBQ63j6c+sEs53JOdbQ3mYmL0aeJlwTIRoVFSYcBHsWdkqU9Rou6JrKfcEJRp+cMDq+wAUWSL/J5fcM72VsBxcKbYNFubCxea/PSUGM2i8TlbW9oO0hnweMhTGAs46yb1JD02oEic3QJdSpDQq10LVoaWxSNTlB2tx0XqkGXDreu+rk7BKeguBVguW0S2uSNWQYvwtdNBw9kQsk08j3gm+1iw5auQoK/dZBONSgR6n+HNuwgZVsGTnMC4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+Received: from outlook.office365.com (2603:10a6:158:400::196) by
+ PR3P189MB1033.EURP189.PROD.OUTLOOK.COM with HTTP via
+ GV2PEPF000467EB.SWEP280.PROD.OUTLOOK.COM; Mon, 14 Dec 2026 04:00:52 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=microsoft.com; s=s1024-meo;
+ c=relaxed/relaxed; i=microsoft-noreply@microsoft.com; t=1797220852;
+ h=from:subject:date:message-id:to:mime-version:content-type;
+ bh=fwYOf8nZCzb5WKJfBAH3C2BGY3zOcluc1SmQmnO6bmg=;
+ b=pzYUxzCpdQu2/1+bRH2aMXjRTXFpV9cAbazmUWsDvW4mTEx+ytDMcT79vIoK507JfbODiZXJ17H
+ BuRP5WqRjH/qq4FSVmMK8UI6iBqtWV2kAHi87kWnC+/HG02fPJYHIRvi4CvBGzhepo6h0Di/4qVWT
+ X2MRbEAnIqaj0Hi/S2U=
+From: Microsoft <microsoft-noreply@microsoft.com>
+Date: Mon, 14 Dec 2026 04:00:52 +0000
+Subject: Finish creating your account
+Message-Id: <eur-cu03_693477ee-89e7-493e-be0f-a5d1df8ce679@meo-prod.az.northeurope.microsoft.com>
+To: dri-devel@lists.freedesktop.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: multipart/alternative; boundary="=-z1bbowwWtFZZDtIO4YhUYQ=="
+X-MS-PublicTrafficType: Email
+client-request-id: 2a84af85-aea9-4fd7-852f-d72239794da4
+request-id: 04134f5f-03f9-e516-6015-cc6c4433169f
+X-MS-TrafficTypeDiagnostic: PR3P189MB1033:EE_MeoEmail
+X-MS-Exchange-SenderADCheck: 0
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|69100299015|3109299003|7049299003|61400799027|376014|586017|34036016|7149299003|18002099003|16102099003|10067099003|7146999003|261022113327099003|261026121527099003|261026140227099003|261019150727099003|261019143827099003|261019141927099003|261019132127099003|261022105027099003|261028144727099003|261009223027099003|19003699004|56012099006|5143699018|13003099007|8096899003|4076899003|6143699003;
+X-Microsoft-Antispam-Message-Info: d/8Nnias3c8qxM9pqfBZPFv6PhLniZ0MI5GSz/9i3m+pCkGThOxP6n3R9NNPNHIZPUnIs/TzdTbZ/gzDbjNBuwJDqHB6779k0M+PqNfXfMkIT3N12eKrjoZMMP1o5pE3ysDMoewSxWSmyuUuNa9Z7y+hdNDRNrWv/T9WGAsP6U719XFmAruxNve8QC94XMADMcsQCmT7h0rJd2Dd1lJ3/hJtX4q1rLpShqxiONXWsPnMmN/Cu7WYM0kwGJsR0STc2H9IDobpgbPg/zte/oBqK+36eIXg68wH83MJgWRc94kcAR4LGVrwIHlY4LVwrFHwHUuddniurqjCrNsoXJ+N5PZzXsMc5z+cz/EG6BBwKGkHEAkjdCXmwtW4lnWgX08apKMlusYcFxevFr/Byw3ym+hw4028ujpOPYX5yhwRogo5SX97XyXyj1Q+ZQ+FmccMXS7Oz2sH2XS4I+78hMv+D+Y+IXG1Eg8v0MsQvlh61MgYhlT5mu+xwG69dKXYO04BuWh27tGlzuNmKwrfI6pD06QfbcM6e72Ce9RFek2xfMLZIQV0svTDNmvHgmLzzRBK3qIT0t6B68gNsXQyd5TwilvZeC/ACBNgYXIbSlVvL0GCTsYxPyM7mdTzUf6LhSXDJ/3BSPja99IvWmM7tJP3CWeyK7L5rF/ftRt8MRHhJRXTtjrAKZfBKhEPosxLTuFLluOQ09k2e0PwBDDRjA7Z7rN0nVVmdKnYjG2HHCW9gYw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(69100299015)(3109299003)(7049299003)(61400799027)(376014)(586017)(34036016)(7149299003)(18002099003)(16102099003)(10067099003)(7146999003)(261022113327099003)(261026121527099003)(261026140227099003)(261019150727099003)(261019143827099003)(261019141927099003)(261019132127099003)(261022105027099003)(261028144727099003)(261009223027099003)(19003699004)(56012099006)(5143699018)(13003099007)(8096899003)(4076899003)(6143699003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: cFHCH6QH1UiPwU5D9uxQqtEWc+J6Y9L9XZ1Hqp0qbq9Dnhig/Ws2K0YYseuNanE+CVR/rbHkc40QpOeiMsdmN7RkM7KX5nq4zS2isBVx3peytCidnbBE1NxHEzNLu++1N94NgVECSQ+FyrGkpoqC8v2ZZ5WFiKe9nd5j2MkKW9Y22oFecdK7Itz5d96T0MBj/K/i08AtvAR3GhD7dJPLAmuMvFVU/iktuO5yVqmcJLN7Zb3iP9OigbG1MfdlPEUswf187w+TyGRpGb6/tKSpkFI7l2cgMFCtMjpBiPAwRBIh36VGraq1/m2v1NbTFEkknuma6HQ6jQQTUMtx89NNQA7FxY6vcUeoAiIFzcTB8rv8A5MAFL6z3m4/F4P+9mHhsskYD4iAU2LBFLRTMtMcuLQbGfQEWp2d0dTQTMa4J4tOay4Hcc40JwpR+E+qJiS2BYM4ckivVgqoBd4g6Krb11RSrmcfVRHnUZim0wK+6+E9zqM6Znd6JSmVH4Jwg/SRMjR+m50HoUani7W7D6dKW/0DkIXW4TDSTO9uiLHBvU7Q66kRmLckvTeMmrIls1tyjx88ZNXxD7vnok8SqHIdXRkUGL815INRXqmY6w4AXeAe1XCAfisZEg36enPR3t2T8XagG+NUY9EvOqh56RKe/A==
+X-OriginatorOrg: meoeur01exo.onmicrosoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: HttpSubmission-PR3P189MB1033
+X-MS-Exchange-CrossTenant-Id: 94aaa55f-12e2-4dd3-99c0-5b8a3210047b
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 04:00:52.0858 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9ce54b87-e9c3-411f-2a91-08df5996d885
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3P189MB1033
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,262 +73,393 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=0.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HTML_FONT_LOW_CONTRAST,HTML_IMAGE_RATIO_08,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Borislav Petkov <bp@alien8.de> writes:
-
-> On Sun, Dec 13, 2026 at 05:06:38PM +0530, Aneesh Kumar K.V wrote:
->> The VGA mapping use case on x86 is handled by adding
->> set_memory_decrypted_nonzero(). All other callers expect zero-filled
->> memory, which can result in the memory being cleared multiple times.
->
-> Found one who doesn't: arch/x86/coco/sev/core.c: alloc_shared_pages().
->
-> Oh, another one:
->
-> kimage_alloc_pages
-> |-> arch_kexec_post_alloc_pages
->     |-> set_memory_decrypted
->
-> now here it does:
->
->                 if (gfp_mask & __GFP_ZERO)
->                         for (i = 0; i < count; i++)
->                                 clear_highpage(pages + i);
->
-> *only* *if* __GFP_ZERO is set.
->
-> So unconditional memory clearing is a non-starter.
->
-
-Most of these callers are in arch/x86, and I missed them in the previous
-series.
-
-I took another look at the arch/x86 callers and identified additional
-users that do not need zeroing. I am updating the series to preserve
-their existing behavior by switching them to the x86-only
-set_memory_decrypted_nozero() helper. This includes the SEV guest
-buffers, kexec pages you pointed out, the real-mode trampoline and KVM
-PAE root.
-
-The SEV guest buffers could potentially switch to alloc_cc_shared() in a
-separate change. The SME host memory-encryption only users serve a
-different purpose and should retain control over allocation and
-initialization.
-
-For allocation paths that already explicitly clear the memory, such as
-the dynamic KVM clock buffers, I am switching to alloc_cc_shared() and
-removing the separate clear.
-
-Are you OK if we do something like the below?
+--=-z1bbowwWtFZZDtIO4YhUYQ==
+Content-Type: text/plain; charset=utf-8
 
 
-diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
-index eb2e853e950a..30f86eb3c44d 100644
---- a/arch/x86/coco/sev/core.c
-+++ b/arch/x86/coco/sev/core.c
-@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
- 	if (!page)
- 		return NULL;
- 
--	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
-+	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
-+					  npages);
- 	if (ret) {
- 		pr_err("failed to mark page shared, ret=%d\n", ret);
- 		__free_pages(page, get_order(sz));
-diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
-index b90e6f487533..d8ec65f76b92 100644
---- a/arch/x86/hyperv/hv_init.c
-+++ b/arch/x86/hyperv/hv_init.c
-@@ -156,8 +156,7 @@ static int hv_cpu_init(unsigned int cpu)
- 			 * page in non-root partition here.
- 			 */
- 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
--				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
--				memset(*hvp, 0, PAGE_SIZE);
-+				WARN_ON_ONCE(set_memory_decrypted_nozero((unsigned long)(*hvp), 1));
- 			}
- 		}
- 
-diff --git a/arch/x86/include/asm/set_memory.h b/arch/x86/include/asm/set_memory.h
-index 39271a5ea925..dfac1dde3714 100644
---- a/arch/x86/include/asm/set_memory.h
-+++ b/arch/x86/include/asm/set_memory.h
-@@ -52,6 +52,7 @@ int set_memory_4k(unsigned long addr, int numpages);
- bool set_memory_enc_stop_conversion(void);
- int set_memory_encrypted(unsigned long addr, int numpages);
- int set_memory_decrypted(unsigned long addr, int numpages);
-+int set_memory_decrypted_nozero(unsigned long addr, int numpages);
- 
- int set_memory_np_noalias(unsigned long addr, int numpages);
- int set_memory_nonglobal(unsigned long addr, int numpages);
-diff --git a/arch/x86/include/asm/vga.h b/arch/x86/include/asm/vga.h
-index 46f9b2deab4d..e1e91dfa399d 100644
---- a/arch/x86/include/asm/vga.h
-+++ b/arch/x86/include/asm/vga.h
-@@ -14,7 +14,7 @@
-  *	On the PC, we can just recalculate addresses and then
-  *	access the videoram directly without any black magic.
-  *	To support memory encryption however, we need to access
-- *	the videoram as decrypted memory.
-+ *	the videoram as decrypted memory without clearing its contents.
-  */
- 
- #define VGA_MAP_MEM(x, s)					\
-@@ -22,7 +22,7 @@
- 	unsigned long start = (unsigned long)phys_to_virt(x);	\
- 								\
- 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
--		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
-+		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
- 								\
- 	start;							\
- })
-diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
-index cb3d0ca1fa22..bb429a7141f3 100644
---- a/arch/x86/kernel/kvmclock.c
-+++ b/arch/x86/kernel/kvmclock.c
-@@ -3,6 +3,7 @@
-     Copyright (C) 2008 Glauber de Oliveira Costa, Red Hat Inc.
- */
- 
-+#include <linux/cc_shared.h>
- #include <linux/clocksource.h>
- #include <linux/kvm_para.h>
- #include <asm/pvclock.h>
-@@ -15,8 +16,6 @@
- #include <linux/sched/clock.h>
- #include <linux/mm.h>
- #include <linux/slab.h>
--#include <linux/set_memory.h>
--#include <linux/cc_platform.h>
- 
- #include <asm/hypervisor.h>
- #include <asm/timer.h>
-@@ -225,40 +224,21 @@ void kvmclock_disable(void)
- static void __init kvmclock_init_mem(void)
- {
- 	unsigned long ncpus;
--	unsigned int order;
--	struct page *p;
--	int r;
-+	size_t size;
- 
- 	if (HVC_BOOT_ARRAY_SIZE >= num_possible_cpus())
- 		return;
- 
- 	ncpus = num_possible_cpus() - HVC_BOOT_ARRAY_SIZE;
--	order = get_order(ncpus * sizeof(*hvclock_mem));
--
--	p = alloc_pages(GFP_KERNEL, order);
--	if (!p) {
--		pr_warn("%s: failed to alloc %d pages", __func__, (1U << order));
--		return;
--	}
--
--	hvclock_mem = page_address(p);
-+	size = ncpus * sizeof(*hvclock_mem);
- 
- 	/*
- 	 * hvclock is shared between the guest and the hypervisor, must
- 	 * be mapped decrypted.
- 	 */
--	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		r = set_memory_decrypted((unsigned long) hvclock_mem,
--					 1UL << order);
--		if (r) {
--			__free_pages(p, order);
--			hvclock_mem = NULL;
--			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
--			return;
--		}
--	}
--
--	memset(hvclock_mem, 0, PAGE_SIZE << order);
-+	hvclock_mem = alloc_cc_shared(GFP_KERNEL, size);
-+	if (!hvclock_mem)
-+		pr_warn("%s: failed to allocate %zu bytes\n", __func__, size);
- }
- 
- static int __init kvm_setup_vsyscall_timeinfo(void)
-diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
-index c3f4a389992d..6516bb4684fd 100644
---- a/arch/x86/kernel/machine_kexec_64.c
-+++ b/arch/x86/kernel/machine_kexec_64.c
-@@ -693,7 +693,7 @@ int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, gfp_t gfp)
- 	 * pages are not encrypted because when we boot to the new kernel the
- 	 * pages won't be accessed encrypted (initially).
- 	 */
--	return set_memory_decrypted((unsigned long)vaddr, pages);
-+	return set_memory_decrypted_nozero((unsigned long)vaddr, pages);
- }
- 
- void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages)
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index b122061b1fab..4498645224b6 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -6952,7 +6952,7 @@ static int __kvm_mmu_create(struct kvm_vcpu *vcpu, struct kvm_mmu *mmu, struct k
- 	 * by 32-bit kernels (when KVM itself uses 32-bit NPT).
- 	 */
- 	if (!tdp_enabled)
--		set_memory_decrypted((unsigned long)mmu->pae_root, 1);
-+		set_memory_decrypted_nozero((unsigned long)mmu->pae_root, 1);
- 	else
- 		WARN_ON_ONCE(shadow_me_value);
- 
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b1d5c5a0ffb4..bf4466ef1220 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -2545,10 +2545,27 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
- 
- int set_memory_decrypted(unsigned long addr, int numpages)
- {
--	return __set_memory_enc_dec(addr, numpages, false);
-+	int ret = __set_memory_enc_dec(addr, numpages, false);
-+
-+	/*
-+	 * Firmware may scrub pages with nonzero values during private-to-shared
-+	 * conversion. Clear the final shared mapping after the transition so
-+	 * that callers receive zeroed memory.
-+	 */
-+	if (!ret)
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(set_memory_decrypted);
- 
-+/* Device memory needs a decrypted mapping without writes to its contents. */
-+int set_memory_decrypted_nozero(unsigned long addr, int numpages)
-+{
-+	return __set_memory_enc_dec(addr, numpages, false);
-+}
-+EXPORT_SYMBOL_GPL(set_memory_decrypted_nozero);
-+
- int set_pages_uc(struct page *page, int numpages)
- {
- 	unsigned long addr = (unsigned long)page_address(page);
-diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
-index 65110b2ee1a1..51086186ba56 100644
---- a/arch/x86/realmode/init.c
-+++ b/arch/x86/realmode/init.c
-@@ -111,7 +111,8 @@ static void __init setup_real_mode(void)
- 	 * successfully. This is not needed for SEV.
- 	 */
- 	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
--		set_memory_decrypted((unsigned long)base, size >> PAGE_SHIFT);
-+		set_memory_decrypted_nozero((unsigned long)base,
-+					    size >> PAGE_SHIFT);
- 
- 	memcpy(base, real_mode_blob, size);
- 
+Microsoft header logo
+Finish creating your account with your verification code
+========================================================
+
+Here is your verification code for Microsoft:
 
 
+911814
+------
+
+To finish creating your account, enter this code on the sign-up page.
+
+Privacy Statement
+https://go.microsoft.com/fwlink/?LinkId=521839
+
+Microsoft Corporation, One Microsoft Way, Redmond, WA 98052
+
+Microsoft footer logo
+--=-z1bbowwWtFZZDtIO4YhUYQ==
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-us" xmlns=3D"https://www.w3.org/1999/xhtml" xmlns:o=3D"urn=
+:schemas-microsoft-com:office:office"><head>
+    <meta charset=3D"utf-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D=
+1, maximum-scale=3D1.0">
+    <meta name=3D"x-apple-disable-message-reformatting">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"eventId" content=3D"commerce-commercial-stores-signup-ux-=
+verification-code">
+    <meta name=3D"messageId" content=3D"693477ee-89e7-493e-be0f-a5d1df8ce67=
+9">
+    <meta name=3D"cloud" content=3D"AZ">
+   =20
+   =20
+   =20
+    <title>
+        Finish creating your account=20
+    </title>
+    <style id=3D"mediaqueries">.desktop {
+  display: table;
+}
+
+.mobile {
+  display: none;
+}
+.mobile th, .mobile td {
+  display: block !important;
+  border-bottom: none !important;
+}
+
+@media screen and (min-width: 640px) {
+  .desktop {
+    display: table !important;
+  }
+  .mobile {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 640px) {
+  .object-table {
+    width: 100%;
+  }
+  .desktop {
+    display: none !important;
+  }
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile {
+    display: block !important;
+  }
+  .mobile th {
+    display: block !important;
+    border-bottom: none !important;
+  }
+  .object-table th {
+    width: 100% !important;
+    padding-bottom: 0px !important;
+    padding-top: 6px !important;
+    border-top: 0px !important;
+  }
+  .object-table td {
+    width: 100%;
+    display: block;
+    border-bottom: none !important;
+    border-top: none !important;
+  }
+  .object-table td::before {
+    content: attr(data-label);
+  }
+  .object-table thead {
+    display: none !important;
+  }
+  .object-table span {
+    font-weight: 400 !important;
+    margin: 8px 0px 0px;
+    display: block !important;
+  }
+  .nameValueList th, .nameValueList td {
+    display: block;
+  }
+  .nameValueList {
+    width: 100% !important;
+  }
+  .nameValueList tr:first-child td {
+    border-top: 0px solid #c9c9c9 !important;
+  }
+  .nameValueList tr:last-child th {
+    border-bottom: 0px solid #c9c9c9 !important;
+  }
+  .nameValueList tr:not(:first-child) td {
+    border-top: 0px solid #c9c9c9 !important;
+  }
+  .nameValueList td {
+    border-top: 0px solid #c9c9c9 !important;
+    padding-top: 0px !important;
+    width: calc(100vw - 64px) !important;
+  }
+  .nameValueList th {
+    padding-bottom: 0px !important;
+    width: calc(100vw - 64px) !important;
+  }
+}
+@media only screen {
+  a[x-apple-data-detectors] {
+    color: #323130 !important;
+    text-decoration: none !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+}</style>
+    <!--[if mso]>
+            <style class=3D"inject">
+                table {border-collapse:collapse;border-spacing:0;border:non=
+e;margin:0;}
+                div, td {padding:0;}
+                div {margin:0 !important;}
+                table.mobile {
+                    display: none !important
+                }
+                a {text-decoration: none;}
+                a {color: '#0078D4'}
+                .secondary a { padding: 12px 20px !important;}
+                li {
+                    text-align:-webkit-match-parent;
+                    display:list-item;
+                    text-indent: -1em;
+                    margin-left: 24px;
+                }
+                .desktop {
+                    display: block !important;
+                }
+
+                .footerRow {
+                   .link {
+                        text-decoration: underline !important;
+                    }
+                }
+                .nameValueList, .object-table, div.html table {
+                    color: #323130;
+                    border-collapse: collapse;
+                    width: 100%;
+                    margin: 16px 0px;
+
+                    th {
+                        text-align: left;
+                    }
+
+                    th, td {
+                        border-collapse: collapse;
+                        padding: 4px 8px 4px 0px;
+                        vertical-align: top;
+                    }
+
+                    td {
+                        font-weight: 400;
+                    }
+
+                    .iconImage {
+                        height: 14px !important;
+                        width: 14px !important;
+                    }
+                }
+                p.breakWord, ul.breakWord li, ol.breakWord li, table.breakW=
+ord td, a {
+                     word-break: break-word !important;
+                     hyphens: auto;
+                    -ms-word-break: break-word !important;
+                }
+                .emailBody h1, .emailBody h2, .emailBody h3, .emailBody h4,=
+ .emailBody h5, .emailBody b, .emailBody .nameValueList th, .emailBody .obj=
+ect-table th, .emailBody div.html table th, .header-right-column, .ctaButto=
+n strong {
+                    font-family: Segoe UI Semibold, Segoe UI, Roboto, "Helv=
+etica Neue", Arial, sans-serif !important;
+                    font-weight: 400 !important;
+                }
+                .emailBody .iconImage{
+                    display: block;
+                    padding-right: 8px;
+                    vertical-align: middle;
+                }
+            </style>
+            <noscript>
+                <xml>
+                    <o:OfficeDocumentSettings>
+                    <o:PixelsPerInch>96</o:PixelsPerInch>
+                    </o:OfficeDocumentSettings>
+                </xml>
+            </noscript>
+            <![endif]-->
+</head>
+<body style=3D"margin:0;padding:0;word-spacing:normal;background-color:#fff=
+fff;">
+    <div class=3D"preheader" style=3D"font-family: Segoe UI, SegoeUI, Robot=
+o, &quot;Helvetica Neue&quot;, Arial, sans-serif;display: none;visibility: =
+hidden;opacity: 0;color: #f4f4f4;height: 0;width: 0;line-height: 1px;font-s=
+ize: 1px;max-height: 0;max-width: 0;overflow: hidden;mso-hide: all">Get you=
+r verification code and enter it on the sign-up page.&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    <div class=3D"wrapper ltr" dir=3D"ltr" role=3D"article" aria-roledescri=
+ption=3D"email" lang=3D"en" style=3D"font-family: Segoe UI, SegoeUI, Roboto=
+, &quot;Helvetica Neue&quot;, Arial, sans-serif;text-size-adjust: 100%;-web=
+kit-text-size-adjust: 100%;-ms-text-size-adjust: 100%;background-color: #ff=
+ffff">
+        <table role=3D"presentation" style=3D"font-family: Segoe UI, SegoeU=
+I, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;width: 100%;border=
+: none;border-spacing: 0">
+            <tbody><tr>
+                <td align=3D"center" style=3D"padding:0;">
+                    <!--[if mso]>
+                <table role=3D"presentation" role=3D"presentation" align=3D=
+"center" style=3D"width:600px;">
+                    <tr>
+                        <td>
+                            <![endif]-->
+                    <table role=3D"presentation" class=3D"emailMessage defa=
+ult" style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&=
+quot;, Arial, sans-serif;max-width: 640px;margin: auto;width: 100%;border: =
+none;border-spacing: 0;text-align: left;font-size: 16px;line-height: 22px;c=
+olor: #363636">
+                       =20
+                        <tbody><tr class=3D"headerRow" style=3D"padding: 24=
+px;font-size: 18px;font-weight: 600;line-height: 61px">
+    <td style=3D"direction: ltr;padding: 20px 24px;border-spacing: 0">
+        <table role=3D"presentation" style=3D"font-family: Segoe UI, SegoeU=
+I, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif">
+            <tbody><tr style=3D"color: #6A6A6A">
+                <th align=3D"left" class=3D"headerLogo" valign=3D"middle" s=
+tyle=3D"text-decoration: none;padding: 20px 0px">
+                    <img height=3D"21" width=3D"auto" src=3D"https://images=
+.ecomm.microsoft.com/cdn/mediahandler/azure-emails-templates/production/sha=
+red/images/templates/shared/images/logos/microsoft-logo-2x.png" alt=3D"Micr=
+osoft header logo" class=3D"microsoft" style=3D"border: none;text-decoratio=
+n: none;color: #363636;height: 21px;width: auto;display: block;border-width=
+: 0" border=3D"0">
+                </th>
+        </tr></tbody></table>
+    </td>
+</tr>
+                       =20
+                        <tr class=3D"bodyRow">
+                            <td style=3D"padding: 0px 24px; font-size: 0; b=
+ackground-color: #ffffff; border-bottom: 1px solid #f0f0f5; border-color: r=
+gba(201,201,207,.35);">
+                                <!--[if mso]>
+            <table role=3D"presentation" role=3D"presentation" width=3D"100=
+%">
+                <tr>
+                    <td style=3D"padding-bottom:20px;" valign=3D"top">
+                    <![endif]-->
+                                <div class=3D"emailBody" style=3D"font-fami=
+ly: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-seri=
+f;display: inline-block;width: 100%;vertical-align: top;margin-bottom: 12px=
+;font-size: 14px;line-height: 22px;min-height: 36px;color: #323130;overflow=
+-wrap: break-word;-ms-hyphens: none;hyphens: none">
+                                    <h1 style=3D"margin-top: 0px;word-break=
+: keep-all;hyphens: none;line-height: 36px;margin-bottom: 16px;color: #1110=
+0F;font-size: 28px;font-weight: 600;text-transform: none;font-family: Segoe=
+ UI Semibold, SegoeUISemibold, Segoe UI, SegoeUI, Roboto, &quot;Helvetica N=
+eue&quot;, Arial, sans-serif">Finish creating your account with your verifi=
+cation code </h1>
+                                    <p style=3D"font-family: Segoe UI, Sego=
+eUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;margin-top: 0;wo=
+rd-break: keep-all;-ms-word-break: keep-all;font-weight: 400;line-height: 2=
+0px;font-size: 14px;margin-bottom: 12px">Here is your verification code for=
+ Microsoft:<br></p>
+                                    <h2 style=3D"font-weight: 600;margin-to=
+p: 0px;font-family: Segoe UI Semibold, SegoeUISemibold, Segoe UI, SegoeUI, =
+Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;word-break: keep-all;=
+hyphens: none;line-height: 32px;font-size: 24px;margin-bottom: 16px">911814=
+</h2>
+                                    <p style=3D"font-family: Segoe UI, Sego=
+eUI, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;margin-top: 0;wo=
+rd-break: keep-all;-ms-word-break: keep-all;font-weight: 400;line-height: 2=
+0px;font-size: 14px;margin-bottom: 12px">To finish creating your account, e=
+nter this code on the sign-up page.</p>
+                                </div>
+                                <!--[if mso]>
+                    </td>
+                </tr>
+            </table>
+            <![endif]-->
+                            </td>
+                        </tr>
+                       =20
+                       =20
+                        <tr class=3D"footerRow">
+    <td class=3D"footerContainer" style=3D"direction: ltr;padding: 23px 24p=
+x 24px 24px;font-size: 12px;background-color: #F0F0F0;color: #484644;line-h=
+eight: 10px">
+       =20
+        <p style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica=
+ Neue&quot;, Arial, sans-serif;color: #484644;font-weight: 400;font-size: 1=
+2px;line-height: 16px;mso-margin-top-alt: 0px;mso-margin-bottom-alt: 12px;m=
+argin-top: 0px">
+            <a class=3D"privacyStatement link" href=3D"https://eur.safelink=
+.emails.azure.net/redirect/?destination=3Dhttps%3A%2F%2Fgo.microsoft.com%2F=
+fwlink%2F%3FLinkId%3D521839&amp;p=3DbT02OTM0NzdlZS04OWU3LTQ5M2UtYmUwZi1hNWQ=
+xZGY4Y2U2NzkmdT1hZW8mbD1md2xpbms%3D" target=3D"_blank" title=3D"Privacy Sta=
+tement" style=3D"font-family: Segoe UI, SegoeUI, Roboto, &quot;Helvetica Ne=
+ue&quot;, Arial, sans-serif;color: #484644;text-decoration: underline;margi=
+n-top: 0px;margin-bottom: 12px;display: inline">Privacy Statement</a>
+        </p>
+            <p class=3D"address" style=3D"font-family: Segoe UI, SegoeUI, R=
+oboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;color: #484644;font-we=
+ight: 400;margin-top: 8px;margin-bottom: 12px;font-size: 12px;line-height: =
+16px;mso-margin-top-alt: 8px;mso-margin-bottom-alt: 12px">
+                Microsoft Corporation, One Microsoft Way, <span class=3D"no=
+-wrap">Redmond, WA 98052</span>
+            </p>
+        <img height=3D"21" width=3D"" class=3D"logo-microsoft" src=3D"https=
+://images.ecomm.microsoft.com/cdn/mediahandler/azure-emails-templates/produ=
+ction/shared/images/templates/shared/images/logos/microsoft-logo-2x.png" al=
+t=3D"Microsoft footer logo" style=3D"direction: ltr;height: 21px;display: b=
+lock;border-width: 0" border=3D"0">
+        <img height=3D"" width=3D"" src=3D"https://eur.safelink.emails.azur=
+e.net/trackingpixel/?p=3DbT02OTM0NzdlZS04OWU3LTQ5M2UtYmUwZi1hNWQxZGY4Y2U2Nz=
+kmdT1hZW8%3D" alt=3D"" role=3D"presentation" style=3D"direction: ltr;positi=
+on: absolute">
+    </td>
+</tr>
+                    </tbody></table>
+                    <!--[if mso]>
+                        </td>
+                    </tr>
+                </table>
+                <![endif]-->
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+
+</body></html>=
+
+--=-z1bbowwWtFZZDtIO4YhUYQ==--
