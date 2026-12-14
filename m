@@ -2,44 +2,131 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5DB606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E6D606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxTw/w71
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pQ/5TTA8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hEBPrYfH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3282A10E54D;
-	Mon, 14 Dec 2026 07:14:37 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B224D10E54D
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:14:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 83306443B0;
- Mon, 14 Dec 2026 07:14:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540641F00936;
- Mon, 14 Dec 2026 07:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797232470;
- bh=rfBEICp1v7biwJ3KOQ7meNdzbUIYYwsu8WhYPt6pmIc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FxTw/w71ZWxu3h9eJngVRDi8TwpGP239PrHfPeTdRMsmefa9xwNdK7og3N8kw2oqD
- bw13Itfi0oyUXrTYyVvmFNPwztWagDHGVlljQCDVk12Abf/REQYfHDY0Uv7vvmOlnD
- scZ9sRtxVldp4xDuS2gCVtdjtw31CWSLXE+2d0nIrYWXbZ7xJBLW9zeAx8kjPYCgGS
- x0qU6cqx0cMl1osCG+/4Jbhht60sHKK8JrqTrYKeBUM30F3nKJEiYTozCQ2sxhcJ19
- hq+9+VJjUpJ4unfqF07E2/biW0pF+26nyFJdI2b4cEwpUUT55zZpRO2ycPk2D4OwDq
- ARInQA/h/UedQ==
-Message-ID: <sashiko-outbox-267963@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] fbdev: matrox: Keep mappings alive until deferred
- removal completes
-To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
-References: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 622DC10EA68;
+	Mon, 14 Dec 2026 07:18:32 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F28E910EA68
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:18:20 +0000 (UTC)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BE3f3NQ3800005
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:18:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=vVg45lveuLGuvpwfCVEnh0
+ 4bmYxDDIuSZeXgfkHTk40=; b=pQ/5TTA8GKQFM5cXmfKztXs0+2DwIWTSE3uh9P
+ 4nkTqj3s4PbzCKPLigxXe8OFfSBxpsuZzWH6+C1icqCe9OFS7b1cf7lmqcJtqwx6
+ jiiJwjPpcwoRBxTdWHvg2FA191Iwp6sHjmayr6dIE14wkL9+wqo/k+l20YOySQ+Z
+ ZewK+khrL/2BWq3vwSv9EhFQB0gpL5RoZLmftBU0Ackrp4TnFI+38aHq/HfPR7OQ
+ AtXdkXo7hFriYNcdnRXWgXQrYLDHV5nY6Wuk4sXr+WJNv5g0NdOsf+bV0ACU91R7
+ 9PwA+wHZ6blqXAArZIuCjHsNbLAIA4xO4O7D/c8NRfIjGSDw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsh1a7-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:18:19 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-375bac6bd21so3822152eec.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 23:18:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797232699; x=1797837499;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=vVg45lveuLGuvpwfCVEnh04bmYxDDIuSZeXgfkHTk40=;
+ b=hEBPrYfHcgB1JfAmKmDZ5OO+tuqWPVKCp1UADTQirN9tLHObWMEXg/pMig49thxs7g
+ 8zti/49/Ljx59FJk2OtjlX9Yor/gYvs5SI4T3ua2j1uELWPSsJT9w3J4tK7es1GnrldX
+ NaZdWk0hPwThLMlno2nj5RTGmGR+fwLBV4kH8JV9XteAXOhR95EYq9WMuRRWabHZ58lt
+ j4Jz0GjM34opURjAGBnm383+kPD3j7pnoIp6VE+W9qGYJ75LSjY0GuNvzWEYQeGgyObI
+ s5g1BSh10uNDbZSNA/C1Kz7/8fMxeoIuP4/fP1b9XGNFii8ikJ0KnATX82COJ+uJsZaI
+ uBjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797232699; x=1797837499;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=vVg45lveuLGuvpwfCVEnh04bmYxDDIuSZeXgfkHTk40=;
+ b=nUv7+/usg0uUzYAP7f1Fe+soOlSJWK85v1B2Oppt+w3/03aIdL8bMN26eCs8mBX9Cp
+ 6wQVRBGSjXrEN4sbZ/1t/ex9ESCo9O//O+QM50GcoikES23N+1bGB6uPj9IQtdkNV+x2
+ PIkSQUWXOsERCLcBQ8azkRVkIdRJt3B74lw8gEoUKCASC7BGzTdPbiYvSpBTjK3pWtY0
+ wWB9M90vvmDvx19eM0aOQmlmBmvLKJ6W6tG850Rr+9cocMEIQ3tW+YE6ufn2S6KrfrDY
+ JV+E01M61VzyJh0Ny7Uz71r0asg930gyv3tvLqZeQbqB8HzWd8pj/VzlayqF2ZA/J1+H
+ /nRg==
+X-Gm-Message-State: AB4q+uHVNkxpz4c922WiKp0NW/ufIFsMnULZ6LTFcgeC2bZubI2iBiOk
+ Vfiu0N+RrZHn2AEE2yceR3xN67bTYZ+dXONMRXo4gyr85P9ElPb+Mn3tFs204jS0fo1o6c6LuJK
+ eIC9S5nQt0kNtdHLqMpNCMrXebWEnl1x7fr8J4DljjAGDLboTU4vKclpeCpdBfmBGaad+1vI=
+X-Gm-Gg: AZFdTZeZErPplTjE8st9t1rvrznsqoruKjNTMtXJXXrK6IuIBxW0R+ci6yKzQrOmbvZ
+ eKXNxVfuk4jZ+HjMgvYsPS1++xS1R6kUg7AelmPgcnKy1OHDZe1foSw82ZxZt0tmsq/PwXNpUbN
+ fudsETVxmy0ZA90B+hvFJCYgX0HgDKhVVhe1j2ChI6FMJT88HXAV0HtfLML+HtZdgkZK7zL4wbc
+ nFG7osoe/31b+WjOIP+VbU9ZpnCixXl6YBYkedY9lPNjwIpN+zRZpdRPGlIeR2JFJVk8ke3mmsT
+ Fa6YD5EJTKClBkkfZvVYeu7xt+T3VT7fnGaL/OJk3EKQeT0ZWEcAiugxDbV+3A9Qbvu59c3cdJf
+ 7fWiA7CpKZEFWATrr3x4Wn7tqPOBNgbrSrioFPZYoAGx5G4bp3WnWF0FOVQmamxyqlcMXxGe6Fr
+ y8MhoNqAO9Mo4RMDVQT0i77Oa7xWgpKVboVtuY
+X-Received: by 2002:a05:7301:fc0c:b0:36a:2f6c:490e with SMTP id
+ 5a478bee46e88-389f4879bfdmr5673259eec.6.1797232698816; 
+ Sun, 13 Dec 2026 23:18:18 -0800 (PST)
+X-Received: by 2002:a05:7301:fc0c:b0:36a:2f6c:490e with SMTP id
+ 5a478bee46e88-389f4879bfdmr5673241eec.6.1797232698275; 
+ Sun, 13 Dec 2026 23:18:18 -0800 (PST)
+Received: from YUANJIEY2.qualcomm.com (i-global254.qualcomm.com.
+ [199.106.103.254]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389f758ec66sm23461674eec.8.2026.12.13.23.18.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 23:18:17 -0800 (PST)
+From: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+To: dianders@chromium.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com, 
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ yuanjie.yang@oss.qualcomm.com, tingwei.zhang@oss.qualcomm.com
+Subject: [PATCH 0/2] arm64: qcom: hamoa-advantech-som-db5830: Enable eDP
+ display
+Date: Mon, 14 Dec 2026 15:17:05 +0800
+Message-ID: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:14:29 +0000
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261130-hamoa_come_edp-75c538bf3b11
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyOCBTYWx0ZWRfXzTeSmKHncLx5
+ uDdRoDGK65/tkUog4W2zlKYOmhAA+x08fiCSxXo0pvprbQC7n4v6glvC23vaYcrqQrRodW/OO8O
+ aR2tyYIZzCxvMFVr1NC1bh8BzkhhTzA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyOCBTYWx0ZWRfX4YQJFkh2F1F+
+ nIWbKaqP0mVFfeJELdRXvQ+mGO7nmbZXekkO1pD5Lj2pFnOOmp/ek/FugUNnu+3ppAG7DD0y58O
+ m+oDIpGz8li0TF0VA1ls+lJIXCO+uqnQ3QRPLpj5ObYniCeWak7P+n79TDFbk3RQt0xUoUDNVQe
+ Xh1Vm9TTWoH9uEKW9yY0mgFJL1DQkObGmSJMmwHQvC+gukc7YJXO10KxMDNiciZhoPn+UanDh2K
+ wPJIgQmPD1veXPksV+7rllKzFYxrFlyWGQsBEP4F/7jN2NBZ/RSu9zH6aMrZMDNxj42XSYQxJLN
+ cgk+NzTkantLysdN22pHO2Kw3pbqB2sEEe2ZPfjOCK8E8vgZb6roWyr+qp4f20dKi/r+JSdeAZq
+ 3f9eHMwiZS6fR4S0iYa8Cxic6dyg0748Ldru4OnNagA29Q2wjTb08EJ9la70oRDdNL/oPkNXzN2
+ rSEB1YHEWBUMNf0OQ2Q==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1f983b cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=FArfFA5oTz9Mdx8rLAMA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: DbyRSOxutWdgqpDcnemu8VbHT3-4rk7t
+X-Proofpoint-GUID: DbyRSOxutWdgqpDcnemu8VbHT3-4rk7t
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140028
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,124 +137,37 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] fbdev: matrox: deferred iounmap() exposes reassigned PCI BARs
-  via /dev/fbN
-- [Medium] fbdev: matrox: deferred release_mem_region() runs after PCI
-  BAR detachment
-- [Medium] fbdev: matrox: deferred pci_disable_device() races with PCI
-  driver rebind
-- [Medium] fbdev: matrox: deferred pci_disable_device() touches stale
-  removed pci_dev
---
+The Advantech SOM-6820 routes the SoC eDP0 controller (EDP0_TX0/TX1
+only) to a Chrontel CH7513 eDP-to-LVDS bridge, which drives the LVDS
+port of the COMe connector on the SOM-DB5830 carrier board.
 
-commit eb38e70b5cd09d8a3077ab783976353686ee4563
-Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Patch 1 adds the CH7513 panel ID to the list of known eDP panels, so
+that it gets the generic delays instead of the conservative defaults.
 
-fbdev: matrox: Keep mappings alive until deferred removal completes
+Patch 2 enables the eDP0 controller and PHY, and adds the panel supply
+regulator and the PWM backlight. The backlight uses the PMK8550 PWM
+output, which the CH7513 passes through to the LVDS backlight control.
 
-This commit replaces devm_request_mem_region(), devm_ioremap(),
-devm_ioremap_wc(), and pcim_enable_device() with manual resource
-management in matroxfb so that mappings and the PCI device stay active
-until deferred removal completes on last close.
+---
+Yuanjie Yang (2):
+      drm/panel-edp: Add Chrontel CH7513
+      arm64: dts: qcom: hamoa-advantech-som-db5830: Enable eDP
 
-Link: https://lore.kernel.org/r/20260813130207.C1F8E1F000E9@smtp.kernel.org
+ .../boot/dts/qcom/hamoa-advantech-som-db5830.dts   | 89 ++++++++++++++++++++++
+ drivers/gpu/drm/panel/panel-edp.c                  |  1 +
+ 2 files changed, 90 insertions(+)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261130-hamoa_come_edp-75c538bf3b11
 
-> diff --git a/drivers/video/fbdev/matrox/matroxfb_base.c b/drivers/video/f=
-bdev/matrox/matroxfb_base.c
-> index 24d312c29fb64..c1890aca5054d 100644
-> --- a/drivers/video/fbdev/matrox/matroxfb_base.c
-> +++ b/drivers/video/fbdev/matrox/matroxfb_base.c
-> @@ -374,6 +374,12 @@ static void matroxfb_remove(struct matrox_fb_info *m=
-info, int dummy)
->  	unregister_framebuffer(&minfo->fbcon);
->  	matroxfb_g450_shutdown(minfo);
->  	arch_phys_wc_del(minfo->wc_cookie);
-> +	iounmap(minfo->video.vbase.vaddr);
-> +	iounmap(minfo->mmio.vbase.vaddr);
-
-[Severity: High]
-Can deferring iounmap() until final close expose reassigned PCI BARs to
-userspace through an open /dev/fbN file descriptor?
-
-When the PCI device is hot-removed while /dev/fbN is open,
-matroxfb_remove() returns early without unmapping video or MMIO memory,
-and pci_destroy_dev() -> pci_free_resources() releases the BARs from
-iomem_resource so those physical ranges can be assigned to another device.
-
-Because fb_io_read(), fb_io_write(), fb_io_mmap(), and
-matroxfb_setcolreg() do not check minfo->dead, a local user holding
-/dev/fbN open can keep reading and writing an unrelated PCI device's
-memory and MMIO registers without CAP_SYS_RAWIO.
-
-> +	release_mem_region(minfo->video.base, minfo->video.len_maximum);
-> +	release_mem_region(minfo->mmio.base, minfo->mmio.len);
-
-[Severity: Medium]
-Will these deferred release_mem_region() calls run after PCI core has
-already detached the parent BAR resources from iomem_resource?
-
-On PCI hot-removal while minfo->usecount is non-zero, matroxfb_remove()
-returns early, and pci_destroy_dev() -> pci_free_resources() calls
-release_resource() on each BAR.  Holding pci_dev_get() does not prevent
-that, so both matroxfb child regions are unlinked without being freed.
-
-When the last close later calls release_mem_region(), __release_region()
-cannot find the detached regions, logs "Trying to free nonexistent
-resource" warnings, and leaks both struct resource objects; if a newly
-probed device reused the same range, it frees that active device's region.
-
-> +	pci_disable_device(minfo->pcidev);
-
-[Severity: Medium]
-What prevents deferred pci_disable_device() from racing with a newly
-binding driver after sysfs unbind?
-
-When pci_remove_matrox() returns early during unbind while /dev/fbN is
-open, device_release_driver_internal() drops device_lock(&pdev->dev) with
-pdev->enable_cnt still at 1.  A rebinding driver can then probe pdev while
-the last close runs pci_disable_device() without device_lock:
-
-CPU0 (deferred close)             CPU1 (rebind under device_lock)
-matroxfb_release()
-  matroxfb_remove()
-    pci_disable_device(pdev)
-      enable_cnt 1 -> 0
-                                  pci_enable_device(pdev)
-                                  pci_set_master(pdev)
-      do_pci_disable_device()       <-- clears PCI_COMMAND_MASTER
-      pdev->is_busmaster =3D 0        <-- bitfield data race
-
-This unlocked read-modify-write on PCI_COMMAND can disable bus mastering
-for the rebound driver, and the non-atomic bitfield write to is_busmaster
-races with msi_enabled, msix_enabled, and is_managed in the same 32-bit
-word of struct pci_dev.
-
-> +	pci_dev_put(minfo->pcidev);
-
-[Severity: Medium]
-Does holding pci_dev_get() prevent deferred pci_disable_device() from
-touching a removed PCI device or bus?
-
-pci_dev_get() only defers kfree(pdev); pci_destroy_dev() still detaches
-the device without marking pci_dev_is_disconnected(), and pci_remove_bus()
-still tears down the parent bus on hot-remove.
-
-When the last close later runs pci_disable_device(),
-do_pci_disable_device() still reads and writes PCI_COMMAND at
-(pdev->bus, pdev->devfn) and invokes pcibios_disable_device().  If a new
-device was rescanned at that BDF, this clears its PCI_COMMAND_MASTER bit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070122.5149=
-2-5-23159100078@stu.xidian.edu.cn?part=3D1
+Best regards,
+--  
+Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
