@@ -2,63 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC20F606A31F
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759C1606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gw+TLmMm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lb+3NEea
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3D90B10EB7A;
-	Mon, 14 Dec 2026 17:52:38 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A3D8010EB7A
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:52:31 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 9A9BBC0A2BB;
- Mon, 14 Dec 2026 17:52:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 3855460223;
- Mon, 14 Dec 2026 17:52:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 3FCCA103C1ACA; Mon, 14 Dec 2026 18:52:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797270743; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=I1HfUAK7SfpZ3HNFJm5a/3Prr59AiKjOUapO4xox6QM=;
- b=gw+TLmMm9A6+CIl7tsZSBCOml2r7/L6U3PVQDQTnQLfF7O3h5yWYxbmX45kjFeI/lQ1+UC
- AhmYa0MBcOQJVEQbIiblT81cFFVgM95ETJWrcMX5a9ayMRUdwyhVW8qHsfpEfvDin2BO97
- xmsBGNJFCN2M6HS+1pCGFRHsg7IODPGjrQGxZ4EDMAMAfGQ5dM1UThHAlYh6F2ZL0cKF/e
- 7RwhW59EjwPkoP/K2boJjlw7hS5BIwACiBcpleo7ECgLygHiC3ZH58k4zFaXOBPqREFnGt
- iTumiFVtSd0X2mSqYZ0Px/VmWWrvQQ6EwAkeXiVpi3U1svLLkU6XZLC5knLiJA==
+	by gabe.freedesktop.org (Postfix) with ESMTP id B6E3C10F90B;
+	Mon, 14 Dec 2026 17:54:21 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7BB4310EC2E;
+ Mon, 14 Dec 2026 17:54:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797270856; x=1828806856;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=AJUn1UhOUsmN03dgfSSIQGUcoKuzxNEEjsiaPV0KYQA=;
+ b=Lb+3NEeaeEHuLdWXacGXIYMoUdAIKJMFvLsWqBXSkBC59l6BcbzxXMdl
+ vAXpd5EIhzidpKb5mH7sFfmiVSJQZdk3qSK3SFUXQQMYVoEKEwDc1D2Em
+ xF+Bq5N/haslnJEhSj1rr09iLWrtSUIifMDpM4bTr6OY67jHZejwW7yE+
+ p89TijfO+vmenbsu+TKwtKX1arg4AK3uqF3cHRDuQ0HA0hasqwDaoNy/c
+ IqRJAD0mG0QdLMagrV7hT+dUa7FboObX3DKagiRRNifeIkDMptJb2Ivp/
+ COQ0erWeHPH/yzLjN2sovMGoY4hymVEIn0TtHnoRwZiskN47KgqTcBLq8 w==;
+X-CSE-ConnectionGUID: yhJA6y5XQmiBmSI1uNd0OA==
+X-CSE-MsgGUID: bE4wi2+ISvSxXsKZUTG4uQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291293"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6291293"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 09:54:15 -0800
+X-CSE-ConnectionGUID: 5fK5IZ2aSR6D8cw0NQOlMQ==
+X-CSE-MsgGUID: 2DhBR5n3Ta22jU5BocFmnw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16521362"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.17])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 09:54:11 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org,
+	jani.nikula@intel.com
+Subject: [PATCH v3 0/6] drm/displayid: cleanups and refactors
+Date: Mon, 14 Dec 2026 19:53:56 +0200
+Message-ID: <cover.1797270804.git.jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI
- DSI to HDMI driver
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, venkata.valluru@oss.qualcomm.com, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sunyun Yang <syyang@lontium.com>
-In-Reply-To: <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
-References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
- <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
- <179312387051.631593.2688359681409940856.b4-review@b4>
- <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
-Date: Mon, 14 Dec 2026 18:52:12 +0100
-Message-Id: <179727073298.265576.18304638759878635869.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,76 +65,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
-> On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
-> > Hello,
-> >
-> > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
-> > > port MIPI DSI and outputs HDMI. Differences in hardware features:
-> > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
-> > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
-> > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
-> > >
-> > > The driver supports:
-> > > - EDID read and mode filtering via custom MCU command protocol
-> > > - HPD detection and interrupt handling
-> > > - HDMI audio output via I2S
-> > > - Firmware upgrade via sysfs
-> > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
-> > >
-> > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
-> > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-> > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-> > >
-> > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Documentation/ABI/testing/sysfs-lontium-firmware
-> > > new file mode 100644
-> > > index 000000000000..8700933ba0f0
-> > > --- /dev/null
-> > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
-> > > @@ -0,0 +1,10 @@
-> > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
-> > > +Date:		July 2026
-> > > +KernelVersion:	7.3
-> >
-> > This should be 7.5 now.
-> Will be fixed in v19
-> >
-> > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-> > > +Description:
-> > > +		Read: Returns the current firmware version loaded on the
-> > > +		Lontium bridge chip in hex format (e.g. "0x0105").
-> > > +
-> > > +		Write: Triggers a firmware upgrade of the chip using the
-> > > +		firmware file loaded via the firmware loader.
-> >
-> > Other then debugging, what is the use case for triggering a firmware
-> > upgrade? It seems to creates lots of complications in the code and exposes
-> > and race conditions (see sashiko-reported issues). Maybe starting with a
-> > simpler driver which loads only at probe time would help reviewing.
-> >
-> > In case that was discussed previously: sorry, I didn't find the discussion
-> > after a quick look at the (many!) previous iterations, can you point me to
-> > the exact thread?
-> The LT9611UXD ships with factory-flashed firmware that may contain bugs fixed in later Lontium releases. The sysfs trigger allows platform integrators to upgrade
-> firmware post-deployment (e.g. via a distro package shipping a new .bin file).
+Add helpers for checking data block ids, and more.
 
-Sorry about the delay, but I'm still not sure about the use case.
+Jani Nikula (6):
+  drm/displayid: add displayid_block_rev() helper for block revision
+  drm/displayid: convert data block ids to enum displayid_data_block_id
+  drm/displayid: add displayid_is_block() for checking data block ids
+  drm/displayid: add displayid_is_cta_block()
+  drm/edid: use displayid_is_block() and displayid_is_cta_block()
+  drm/edid: use container_of_const() to get at the enclosing displayid
+    struct
 
-Can't the probe function just get the firmware from /lib/firmware as usual
-and send it to the device, at probe time, before the device starts being
-used?
+ drivers/gpu/drm/drm_displayid.c          | 50 +++++++++++++
+ drivers/gpu/drm/drm_displayid_internal.h | 91 ++++++++++++++----------
+ drivers/gpu/drm/drm_edid.c               | 81 +++++++--------------
+ 3 files changed, 130 insertions(+), 92 deletions(-)
 
-The distros do take care of upgrading the linux-firmware packages.
 
-What am I missing here?
-
-Luca
+base-commit: eefbc0befadd75da090b0768b3ae8c2c9f08fc33
+-- 
+2.47.3
 
