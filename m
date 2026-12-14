@@ -2,56 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60C5606A32D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B752606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 16:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Nfn3uLdV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 215D610E8A9;
-	Mon, 14 Dec 2026 16:07:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D40E710E8A9
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 16:07:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 814E8406C4;
- Mon, 14 Dec 2026 16:07:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB781F01565;
- Mon, 14 Dec 2026 16:07:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797264427;
- bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=elxQF2TojaDQEPBgtGInE0GPq4zkLl0ZkoYWsNrvREO3vF287emtMeiqL8if1G+J7
- saSp46KYF/bcTSljY732wmR8rPke6aQ9L9QtK9ip1fI39pgTzRZw+olZRuAp8A95yp
- uMlEu7jEnCSVJCGQEom5XHnFtFInQmC3OIUmB59KMPVqheUi/1y52Z+AsLm3ybknYb
- AkNxl8Ek5gvkFj1zdDb/hLfVasUNG9EnQy44JuAsI5/lh+79z2PL7fAMgDZ9dNaHw8
- NfYmqfniBXAffdljGV8KChuLVW7JhcWwBHVRVHTSCtl33vnNAcZl2SxAbtmRNw2EYH
- M7JsnJApS3NxQ==
-Date: Mon, 14 Dec 2026 16:06:59 +0000
-From: Will Deacon <will@kernel.org>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com,
- liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- gary.yang@cixtech.com, fugang.duan@cixtech.com,
- daniel.almeida@collabora.com, aliceryhl@google.com,
- p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
- karunika.choo@arm.com, lukas.zapolskas@arm.com,
- chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
- iommu@lists.linux.dev, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
- robin.wang@cixtech.com
-Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
- AArch64 stage-1 PTEs
-Message-ID: <ayAUI5iDhXGD_vRi@willie-the-truck>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
- <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 75C6810F79C;
+	Mon, 14 Dec 2026 16:20:57 +0000 (UTC)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com
+ [210.118.77.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFC7010F79C
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 16:20:50 +0000 (UTC)
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261214162049euoutp01bf41c48b2c6e48905bdfe769f6b2a578~xKzjXG2T61842918429euoutp01n
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 16:20:49 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261214162049euoutp01bf41c48b2c6e48905bdfe769f6b2a578~xKzjXG2T61842918429euoutp01n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1797265249;
+ bh=xrD4zSD3zUO3q6Gr/v3hW/Uwww00Tl0VLt0Ww89b1X0=;
+ h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+ b=Nfn3uLdVXt845tshfiTXuLMotdfM+/dDLkvJJzpoJQ3jK4kqqEDnXzyKHbY4eycxP
+ 7QrM2VPoz62NWNlAYZdTDc3Ew4byf+lGc1myU2MCna/gO4NpMl+O6eHM6elVhY+z6O
+ MXkiIgJLlyzvMBa4+mMWhUvb7DFauPYrAv515wfg=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261214162049eucas1p2339e112981c6f4649a6c5de792bf86da~xKzjDlUit2111921119eucas1p29;
+ Mon, 14 Dec 2026 16:20:49 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+ eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261214162048eusmtip2e69609957406ca136b8da6f0fb928ad4~xKzih4mzB1522215222eusmtip2H;
+ Mon, 14 Dec 2026 16:20:48 +0000 (GMT)
+Message-ID: <fdeebd33-1388-4702-9ed6-0073115570d7@samsung.com>
+Date: Mon, 14 Dec 2026 17:20:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] drm/panel: Create connector state in
+ panel_bridge_attach() when missing
+To: Maxime Ripard <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, Neil Armstrong
+ <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
+ <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Jagan Teki <jagan@amarulasolutions.com>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <ax_zOgxXKQbFDkx4@houat>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261214162049eucas1p2339e112981c6f4649a6c5de792bf86da
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4
+References: <CGME20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4@eucas1p1.samsung.com>
+ <20261210142645.374219-1-m.szyprowski@samsung.com> <axq-LARQE7pal48N@houat>
+ <e3260ebe-e469-4aab-b003-c4a858762d26@samsung.com> <ax_zOgxXKQbFDkx4@houat>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,41 +71,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
-> ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
-> Hardware Attributes (PBHA) field in bits [62:59].
-> 
-> Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
-> PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
-> system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
-> display and other bus masters cannot access the SLC, so GPU mappings of
-> imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
-> enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
-> PBHA is needed to override only the SLC policy.
-> 
-> Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
-> ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
-> IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
-> bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
-> Keep these definitions in <linux/io-pgtable.h> instead of
-> <linux/iommu.h> because PBHA is an ARM-specific page table attribute
-> used directly by io-pgtable users.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-> ---
->  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
->  include/linux/io-pgtable.h     | 13 +++++++++++++
->  2 files changed, 33 insertions(+), 1 deletion(-)
+On 14.12.2026 14:53, Maxime Ripard wrote:
+> On Thu, Dec 10, 2026 at 04:55:32PM +0100, Marek Szyprowski wrote:
+>> On 10.12.2026 16:00, Maxime Ripard wrote:
+>>> On Thu, Dec 10, 2026 at 03:26:44PM +0100, Marek Szyprowski wrote:
+>>>> panel_bridge_attach() only initialized the connector state when the DRM
+>>>> device was already registered, relying on the driver's initial state
+>>>> setup (drm_mode_config_reset() or drm_mode_config_create_initial_state())
+>>>> to do it otherwise. That is not enough if the attach, which is called from
+>>>> the panel driver's probe, runs after the initial state was created but
+>>>> before drm_dev_register() has set the registered flag. The connector then
+>>>> has no state at all.
+>>>>
+>>>> This race happens rarely on Exynos4412 based Trats2 board. The connector
+>>>> state stays NULL, which triggers a WARN in
+>>>> drm_atomic_helper_connector_duplicate_state() from fbcon, and later
+>>>> makes userspace (i.e. modetest) crash the kernel with a NULL pointer
+>>>> dereference in drm_atomic_connector_get_property(). Adding a delay
+>>>> between the initial state creation and drm_dev_register() makes it
+>>>> reproducible on every boot.
+>>> That sounds like we should address the source of this instability then.
+>>> If the state was never created then we would have a 100% crash case but
+>>> the race you're describing suggests that there's another issue going
+>>> on.
+>>>
+>>> I also think, and this might or might not be related to your issue, that
+>>> we should call private_obj_init before running the attach so that
+>>> bridges are always attached with a state.
+>> The state isn't never created, only in one of three orderings. The attach
+>> comes from the panel driver's probe, which runs concurrently with
+>> exynos_drm_bind().
+> I assume both are compiled as drivers then? Which panel are we talking about?
+>
+>> If it runs before drm_mode_config_create_initial_state(), that call
+>> creates the state. If it runs after drm_dev_register(),
+>> panel_bridge_attach() creates it (registered is 1).
+> Why would a panel driver registration run after drm_dev_register() ?
+> Every LVDS/DSI controller I can think of waits for their panel to be
+> available before moving forward and component_bind_all() would wait for
+> each component to be there, panel included.
+>
+> And the bridge should be attached in your bind hook, not when a DSI
+> device is attached.
+The thing attached to the DSIM isn't necessarily a panel: on Exynos5250 
+Arndale it's a Toshiba TC358764 DSI-to-LVDS bridge with the panel behind
+it, on Trats2 it's an S6E8AA0 DSI panel and on TM2E it is S6E3HF2 DSI
+panel.
 
-We can't really support PBHA, as we don't have a clue what the bits end
-up doing and, even if we did, it would be an SoC-specific property that
-would need to be described somehow by firmware.
+In both cases samsung_dsim_host_attach() runs from the next device's DSI
+attach, not from the bind hook. That device is a mipi_dsi_device (not a
+component), so component_bind_all() doesn't wait for it, and it can probe
+at any time after exynos_dsi_bind() has registered the DSI host (for example
+when its module is loaded, as on my test setup). The attach also needs two
+things that exist only at that point: the drm_device (drm_bridge_attach()
+uses encoder->dev, set up in exynos_dsi_bind()) and the DSI parameters
+(lanes, format, mode_flags), which come from the next device's
+mipi_dsi_attach().
 
-Will
+That has been the case since beginning of the Exynos DSI driver and the
+conversion to the Samsung DSIM bridge (see 34263c1b1593 and 934aef885f9d)
+did not change that design, but it changed a timing a bit, so the bug
+the $subject patch fixes is a bit more exposed.
+
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
