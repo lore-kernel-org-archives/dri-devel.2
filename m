@@ -2,91 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AB9606A33E
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80CE606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMGcc8o8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxNCOYH2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD2BC10F902;
-	Mon, 14 Dec 2026 17:33:30 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B97510E19C;
- Mon, 14 Dec 2026 17:33:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 59BDA10EBE8;
+	Mon, 14 Dec 2026 17:38:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 50B6910F8F2
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:38:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EDDB74185E;
- Mon, 14 Dec 2026 17:33:23 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797269603;
- b=ojFSV5qJZo8wcHL28Ja1cHClEMLurZLPXzmDrlZq9rglpWQ/mHT2pyH0uJF7mHKwyx6P
- lBO6XjnX4sS6PcZHiliuo1y+4vO1lFfRTdFu3Rxy6Gi8ukBjFMkBcYb6EaChFtHs4/Q+Y
- RcUiqSJ3JZmEm/wzmq05EczpKANdK3yHY9VywKSWHHEdlmSRJt8widQ+cZzL/g5plvZa5
- kAL6cPgnn8AmQcJkKIVubaJsN73ZQBMDnWuXVyeA5QdAesFNGROYwbGSz3ezR66s7OHoR
- h2AsTD5T9nfXJoiCra4OcekDKLKRrNbmBzOq+O2hahM8GOtcuiHiv3V0WjKYVLVS4XA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797269603;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=tubXU5n3mSf0MsXILRt59ICrfqjnAykn9Acd/vQ8I/Q=;
- b=0Xpqwi0+51QojJQdwpuBNInaVmMtZK78jMHAdx96yz/Mw/at2iA50VrTv3gF/UafOz5l
- SHuBzWrxytfbhkso+TN+iuTjoc4I9B99qZChjE2P0lQkUrOZZzY7UDxxz+F+6m6o6h6mx
- IEz7Ehs/4C5NuE9Z8UW5P3/W+hJRwZPWNiv2eh4vehyIKTNDl8y7474cJ7+3iOKw0PtS5
- bBs+U59d5eg8OrpVM8K0RJxqpcD7X8b6Rd/zT21G200ojrK8/drjPBA+tpgmysvPpnKej
- D7idN/Pmy92f+i9oPI1NYCYG8o3pxVX1fJXClUXlMvfyhlgwHbY8dxOA+1PjQSnX3vw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3FE381F01564;
- Mon, 14 Dec 2026 17:33:23 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5FC7760D6E;
+ Mon, 14 Dec 2026 17:38:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0274E1F01564;
+ Mon, 14 Dec 2026 17:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797269603;
- bh=tubXU5n3mSf0MsXILRt59ICrfqjnAykn9Acd/vQ8I/Q=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=PMGcc8o8SyQ948DexyhGy3LqpmaAmwTgTfk6HnJV2fKA64yvQPFj7Omxquf16H/zr
- T0+BfMXZZYUkbmDG0LApxHrsiH+sADkpfxoOTy4kuDrQCHJlNOF/RPaFN7zZGNk8rh
- LCWufi9sYxfQiLAwYf/SmMe+FQYtrjMp+EIoR49UxkdfVvntoPG877AlVseXgiAVBd
- BCUrt0MOGNnsFNd4pq2DKp5CqOle3QrhymiHlSBjNXOIjp/4081Ocuudm/LdbaKti6
- vVXpYNNgYcdhcldigc2KuQ5+ToW/RxyM4g+MasnR9gEg7Srwz7OQZFI6LOA617Mtj2
- GDEe0h00Nd/+A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C6D0F53C8C;
- Mon, 14 Dec 2026 17:33:22 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 18:33:22 +0100
-Subject: [PATCH] drm/msm/mdp5: add GAMMA_LUT support for MDP5 v1.14
+ s=k20260515; t=1797269882;
+ bh=O2xQBGpOJMOVaYmxt0o7Ks+qXJNm73m+lOncJEmAGAs=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=IxNCOYH2D4G5TPuNEBEr+xfZf7lbrN8rFt3G3yyPmVFl26PB3v6CqJ+NWqXKhhkjY
+ 7GxUVBRHlqbtRorxtUcKkjUY+ogSMuxOIkHt8KIdEl0eDPN4o41HpcWjUgWBv2tfjD
+ 7lM0/EMgWBtZEFDfJY0Vk1WNu1bf9kG+lMqWBKq5g+8dyJwqV313YCW4EFb9zG5Exi
+ 8wiiwqqKF/Ls9yXTV92Wi7w0Iaz2NChvIi+LKx3MGLcZ/lPTrw3LSP0WbKoWJwAjIE
+ Y5ltFkP2V1YXHlcVOfmqJpmg6/BoXKY66LmnvfmSogqIhGq3uNTf88u1Cvu0I/HpOg
+ IYR7WPBFxO5DQ==
+Message-ID: <sashiko-outbox-269174@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/2] drm/nouveau/volt/gk104: add opt-in GPIO VID
+ quirk for PWM-flagged tables
+To: "Gustavo Camillo" <gustavo.c.assis@deverity.com.br>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261214044510.30328-2-gustavo.c.assis@deverity.com.br>
+References: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
+ <20261214044510.30328-2-gustavo.c.assis@deverity.com.br>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-mdp5-gamma-lut-v1-1-0ab6a13b0a39@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0Jm7RhbCyRexbiYtgPU2Eo6QEwId
- 7fV5Xv5/+0gnAML3JodMm9BwjsVUKcG3ERpZAy+MOiL7pRWBqOfWxwpRsLXuqAiba/O+Ja7Acp
- pzjyEzy94f/xZVvtkt9RKXVgSRpspuamqrT8bzK7H6uE4vqNA06KSAAAA
-X-Change-ID: 20261214-mdp5-gamma-lut-1a2b3c4d5e6f
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269602; l=6889;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=llvQn2M0mEgcHlqbfhtJ/jfyp57vJCY1whYw2R57/Jk=;
- b=s+0KR7RR1as1oxB/QezYCzviKps5nyu8OpUfw0mJeyDYZOLRWYRzAIiWHwXLi1Bd5M7R4mxqY
- 4nJJoGbHycvBCpsAFBxYsz7E6EXfrvq2vQPXjILIlfkZv/Wa/E8+vpf
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 17:38:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,218 +51,201 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: devopenm@proton.me
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Devon Openheim <devopenm@proton.me>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] drm/nouveau: unverified unscoped NvVoltGpioQuirk and flawed
+  max_vid cap
+- [Medium] drm/nouveau: gk104_volt_gpio_quirk() accepts 0 uV, duplicate
+  VID, short hdr
+- [Medium] drm/nouveau: gk104_volt_gpio_quirk() leaves min_uv/max_uv
+  corrupt on -ENODEV
+- [Medium] drm/nouveau: gk104_volt_gpio_quirk() runs before
+  nvkm_voltgpio_init() pruning
+- [Medium] drm/nouveau: non-atomic VID GPIO writes violate gk104 max_vid
+  safety cap
+- [Medium] drm/nouveau: gk104_volt_gpio_quirk() unscoped pwm_freq and
+  voltage misdecode
+- [Low] drm/nouveau: duplicated v0x50 VBIOS parsing in
+  gk104_volt_gpio_quirk()
+--
 
-Enable DRM GAMMA_LUT color management on MDP5 CRTCs backed by a DSPP
-on MDSS PP v3 hardware (MDP5 v1.7 and v1.11+, including MSM8937 MDP5
-v1.14) using the 1024-entry 10-bit DSPP PGC LUT at dspp.base + 0x17c0
-(0x557c0 for DSPP0). Pre-v1.7 mdp5.xml GC_BASE (0x2b0) does not apply
-to v1.7/v1.11+ DSPP hardware.
+commit 678e44525ac5709e0926da79099d6632bdb90f55
+Author: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
 
-Program the 512 packed 32-bit entries per channel using the Qualcomm
-DSPP PGC channel mapping (C0=Green, C1=Blue, C2=Red), trigger LUT swap
-and PGC enable, and flush DSPP via CTL_FLUSH. Set legacy gamma_size to
-1024 alongside drm_crtc_enable_color_mgmt (drm_crtc_legacy_gamma_set
-automatically dispatches through GAMMA_LUT when .gamma_set is NULL) so
-compositors reading either the legacy or atomic gamma API see the LUT.
-Re-apply gamma_lut and DSPP flush on modeset and DPMS wake when
-color_mgmt_changed is false so the LUT survives MDSS power collapse.
+drm/nouveau/volt/gk104: add opt-in GPIO VID quirk for PWM-flagged tables
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c | 122 ++++++++++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
+This commit adds an opt-in nouveau.config=3DNvVoltGpioQuirk=3D<max VID>
+option in gk104_volt_new() to parse PWM-flagged v0x50 voltage tables as
+GPIO VID entries when no VID_PWM GPIO is present.
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-index 1e1fff373..f9258e116 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-@@ -9,6 +9,7 @@
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_blend.h>
-+#include <drm/drm_color_mgmt.h>
- #include <drm/drm_mode.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_flip_work.h>
-@@ -23,6 +24,19 @@
- #define CURSOR_WIDTH	64
- #define CURSOR_HEIGHT	64
- 
-+#define MDP5_DSPP_V1_7_GC_OFF		0x17c0
-+#define MDP5_DSPP_PGC_ENTRIES		1024
-+#define MDP5_DSPP_PGC_TBL_LEN		(MDP5_DSPP_PGC_ENTRIES / 2)
-+#define MDP5_DSPP_PGC_EN		BIT(0)
-+#define MDP5_DSPP_PGC_C0_DATA_OFF	0x04
-+#define MDP5_DSPP_PGC_C0_INDEX_OFF	0x08
-+#define MDP5_DSPP_PGC_C1_DATA_OFF	0x0c
-+#define MDP5_DSPP_PGC_C1_INDEX_OFF	0x10
-+#define MDP5_DSPP_PGC_C2_DATA_OFF	0x14
-+#define MDP5_DSPP_PGC_C2_INDEX_OFF	0x18
-+#define MDP5_DSPP_PGC_SWAP_OFF		0x1c
-+#define MDP5_DSPP_PGC_SWAP_EN		BIT(0)
-+
- struct mdp5_crtc {
- 	struct drm_crtc base;
- 	int id;
-@@ -102,6 +116,33 @@ static u32 crtc_flush(struct drm_crtc *crtc, u32 flush_mask)
- 	return mdp5_ctl_commit(ctl, pipeline, flush_mask, start);
- }
- 
-+static bool mdp5_dspp_has_pgc_v1_7(int rev)
-+{
-+	/*
-+	 * MDSS PP v3 (PGC at dspp.base + 0x17c0) was introduced in MDP5 v1.7
-+	 * (msm8996) and used on v1.11+ (msm8976/8952/8937/8917/8953).
-+	 * Revisions v1.8 (msm8939) and v1.9 (msm8994) still use pre-v1.7 layout.
-+	 */
-+	return rev == 7 || rev >= 11;
-+}
-+
-+static bool mdp5_crtc_needs_gamma_update(const struct drm_crtc_state *cstate)
-+{
-+	return cstate->color_mgmt_changed ||
-+	       drm_atomic_crtc_needs_modeset(cstate);
-+}
-+
-+static u32 mdp_ctl_flush_mask_dspp(int dspp)
-+{
-+	switch (dspp) {
-+	case 0: return MDP5_CTL_FLUSH_DSPP0;
-+	case 1: return MDP5_CTL_FLUSH_DSPP1;
-+	case 2: return MDP5_CTL_FLUSH_DSPP2;
-+	case 3: return MDP5_CTL_FLUSH_DSPP3;
-+	default: return 0;
-+	}
-+}
-+
- /*
-  * flush updates, to make sure hw is updated to new scanout fb,
-  * so that we can safely queue unref to current fb (ie. next
-@@ -131,6 +172,10 @@ static u32 crtc_flush_all(struct drm_crtc *crtc)
- 	if (r_mixer)
- 		flush_mask |= mdp_ctl_flush_mask_lm(r_mixer->lm);
- 
-+	if (mdp5_crtc_needs_gamma_update(crtc->state) && mixer->dspp >= 0 &&
-+	    mdp5_dspp_has_pgc_v1_7(mdp5_cfg_get_hw_rev(get_kms(crtc)->cfg)))
-+		flush_mask |= mdp_ctl_flush_mask_dspp(mixer->dspp);
-+
- 	return crtc_flush(crtc, flush_mask);
- }
- 
-@@ -792,6 +837,67 @@ static void mdp5_crtc_atomic_begin(struct drm_crtc *crtc,
- 	DBG("%s: begin", crtc->name);
- }
- 
-+static void mdp5_crtc_setup_gamma(struct drm_crtc *crtc)
-+{
-+	struct mdp5_crtc_state *mdp5_cstate = to_mdp5_crtc_state(crtc->state);
-+	struct mdp5_hw_mixer *mixer = mdp5_cstate->pipeline.mixer;
-+	struct mdp5_kms *mdp5_kms = get_kms(crtc);
-+	const struct mdp5_cfg_hw *hw_cfg = mdp5_cfg_get_hw_config(mdp5_kms->cfg);
-+	struct drm_color_lut *lut;
-+	u32 gc_base;
-+	int i;
-+
-+	if (!crtc->state->active || !mdp5_crtc_needs_gamma_update(crtc->state))
-+		return;
-+
-+	if (!mixer || mixer->dspp < 0 || mixer->dspp >= hw_cfg->dspp.count)
-+		return;
-+
-+	if (!mdp5_dspp_has_pgc_v1_7(mdp5_cfg_get_hw_rev(mdp5_kms->cfg)))
-+		return;
-+
-+	gc_base = hw_cfg->dspp.base[mixer->dspp] + MDP5_DSPP_V1_7_GC_OFF;
-+
-+	if (!crtc->state->gamma_lut) {
-+		mdp5_write(mdp5_kms, gc_base, 0);
-+		return;
-+	}
-+
-+	if (crtc->state->gamma_lut->length <
-+	    MDP5_DSPP_PGC_ENTRIES * sizeof(*lut))
-+		return;
-+
-+	lut = (struct drm_color_lut *)crtc->state->gamma_lut->data;
-+
-+	/* Qualcomm DSPP PGC maps C0=Green, C1=Blue, C2=Red */
-+	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C0_INDEX_OFF, 0);
-+	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C1_INDEX_OFF, 0);
-+	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C2_INDEX_OFF, 0);
-+
-+	for (i = 0; i < MDP5_DSPP_PGC_TBL_LEN; i++) {
-+		u32 even, odd;
-+
-+		even = (lut[i * 2].green >> 6) & 0x3ff;
-+		odd = (lut[i * 2 + 1].green >> 6) & 0x3ff;
-+		mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C0_DATA_OFF,
-+			   even | (odd << 16));
-+
-+		even = (lut[i * 2].blue >> 6) & 0x3ff;
-+		odd = (lut[i * 2 + 1].blue >> 6) & 0x3ff;
-+		mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C1_DATA_OFF,
-+			   even | (odd << 16));
-+
-+		even = (lut[i * 2].red >> 6) & 0x3ff;
-+		odd = (lut[i * 2 + 1].red >> 6) & 0x3ff;
-+		mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C2_DATA_OFF,
-+			   even | (odd << 16));
-+	}
-+
-+	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_SWAP_OFF,
-+		   MDP5_DSPP_PGC_SWAP_EN);
-+	mdp5_write(mdp5_kms, gc_base, MDP5_DSPP_PGC_EN);
-+}
-+
- static void mdp5_crtc_atomic_flush(struct drm_crtc *crtc,
- 				   struct drm_atomic_commit *state)
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c b/drivers/g=
+pu/drm/nouveau/nvkm/subdev/volt/gk104.c
+> index 7bc264fb753b8..2dfb6568655d7 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c
+
+[ ... ]
+
+> @@ -94,6 +95,67 @@ gk104_volt_pwm =3D {
+
+[ ... ]
+
+> + * VIDs above <max VID> are not added, so they are never driven.
+> + */
+
+[Severity: Medium]
+Can non-atomic GPIO writes still latch VIDs above max_vid onto the
+regulator pins?
+
+nvkm_voltgpio_set() drives VID GPIOs one bit at a time from LSB to MSB,
+and gf119_gpio_drive() triggers the global GPIO update strobe (0x00d604
+bit 0) after every pin write.  Transitioning from VID 4 (0b100) to VID 3
+(0b011) with NvVoltGpioQuirk=3D4 therefore latches 0b101 (VID 5) and 0b111
+(VID 7) onto the hardware before bit 2 is cleared.
+
+[ ... ]
+
+> +	data =3D nvbios_volt_table(bios, &ver, &hdr, &cnt, &len);
+> +	if (!data || ver !=3D 0x50 || len < 4)
+> +		return -ENODEV;
+> +
+> +	vidmask =3D nvbios_rd08(bios, data + 0x06);
+> +	if (!vidmask)
+> +		return -ENODEV;
+> +
+> +	volt->vid_nr =3D 0;
+> +	volt->min_uv =3D U32_MAX;
+> +	volt->max_uv =3D 0;
+> +
+> +	for (i =3D 0; i < cnt && volt->vid_nr < ARRAY_SIZE(volt->vid); i++) {
+> +		entry =3D nvbios_rd32(bios, data + hdr + i * len);
+> +		vid =3D (entry >> 23) & 0xff;
+> +		uv =3D ((entry >> 8) & 0xff) * 12500;
+
+[Severity: Medium]
+On a standard PWM-flagged v0x50 voltage table without a VID_PWM GPIO,
+does this misread pwm_freq and entry voltages?
+
+In nvbios_volt_parse(), header offsets 0x05..0x08 hold pwm_freq when the
+PWM flag is set, so reading offset 0x06 as vidmask collides with byte 1
+of pwm_freq.  Standard v0x50 entries also encode microvolts in bits 20:0
+in nvbios_volt_entry_parse(), so ((entry >> 8) & 0xff) * 12500 decodes
+850000 uV (0x0cf850) as 3100000 uV.
+
+Without PCI device/subsystem scoping or checks against unused bits and
+bios.min/bios.max, enabling the quirk on another GK104..GM206 board can
+inflate volt->max_uv and select a wrong VID.
+
+[ ... ]
+
+> +		volt->vid[volt->vid_nr].vid =3D vid;
+> +		volt->vid[volt->vid_nr].uv =3D uv;
+> +		volt->vid_nr++;
+> +		volt->min_uv =3D min(volt->min_uv, uv);
+> +		volt->max_uv =3D max(volt->max_uv, uv);
+> +		nvkm_info(subdev, "gpio quirk: VID %d =3D %duv\n", vid, uv);
+> +	}
+
+[Severity: Medium]
+Should gk104_volt_gpio_quirk() reject short headers, zero-voltage
+entries, and duplicate VIDs?
+
+nvbios_rd32() returns 0x00000000 on out-of-bounds reads, which decodes
+to {vid =3D 0, uv =3D 0} and passes both filters for any max_vid >=3D 0.  T=
+hat
+defeats the empty-table check, sets volt->min_uv to 0 (causing
+hwmon_in_min to return -ENODEV), and makes nvkm_volt_get() return 0 for
+VID 0 so nvkm_volt_set_id() refuses to lower voltage.
+
+The header size hdr is also not checked against 7 before reading
+data + 0x06, and duplicate VID entries let nvkm_volt_get() (first match)
+disagree with nvkm_volt_set() (best-fit match).
+
+> +
+> +	if (!volt->vid_nr)
+> +		return -ENODEV;
+
+[Severity: Medium]
+Does this error return leave volt->min_uv set to U32_MAX and
+volt->max_uv set to 0?
+
+If no entry matches (for example NvVoltGpioQuirk=3D0 on a table without
+VID 0), gk104_volt_new() falls back and succeeds with the overwritten
+sentinel values instead of the bounds populated by
+nvkm_volt_parse_bios().  nouveau_in_read() then reports in0_min as
+4294967 mV and in0_max as -ENODEV.  Computing min_uv and max_uv in local
+variables and committing them only when volt->vid_nr > 0 would avoid
+this.
+
+[ ... ]
+
+> @@ -124,9 +186,17 @@ gk104_volt_new(struct nvkm_device *device, enum nvkm=
+_subdev_type type, int inst,
+>  	 * did not find the right GPIO for it.
+>  	 */
+>  	if (bios.type =3D=3D NVBIOS_VOLT_PWM && volt_func !=3D &gk104_volt_pwm)=
  {
-@@ -819,6 +925,7 @@ static void mdp5_crtc_atomic_flush(struct drm_crtc *crtc,
- 		return;
- 
- 	blend_setup(crtc);
-+	mdp5_crtc_setup_gamma(crtc);
- 
- 	/* PP_DONE irq is only used by command mode for now.
- 	 * It is better to request pending before FLUSH and START trigger
-@@ -1355,5 +1462,20 @@ struct drm_crtc *mdp5_crtc_init(struct drm_device *dev,
- 
- 	drm_crtc_helper_add(crtc, &mdp5_crtc_helper_funcs);
- 
-+	{
-+		struct mdp5_kms *mdp5_kms = get_kms(crtc);
-+		const struct mdp5_cfg_hw *hw_cfg =
-+			mdp5_cfg_get_hw_config(mdp5_kms->cfg);
-+
-+		if (mdp5_dspp_has_pgc_v1_7(mdp5_cfg_get_hw_rev(mdp5_kms->cfg)) &&
-+		    hw_cfg->dspp.count > 0 &&
-+		    id < hw_cfg->lm.count &&
-+		    hw_cfg->lm.instances[id].dspp >= 0) {
-+			drm_mode_crtc_set_gamma_size(crtc, MDP5_DSPP_PGC_ENTRIES);
-+			drm_crtc_enable_color_mgmt(crtc, 0, false,
-+						   MDP5_DSPP_PGC_ENTRIES);
-+		}
-+	}
-+
- 	return crtc;
- }
+> -		nvkm_error(&volt->base.subdev,
+> -			   "Type mismatch between the voltage table type and "
+> -			   "the GPIO table. Fallback to GPIO mode.\n");
+> +		long max_vid =3D nvkm_longopt(device->cfgopt, "NvVoltGpioQuirk", -1);
 
----
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261214-mdp5-gamma-lut-1a2b3c4d5e6f
+[Severity: Medium]
+Should an unconfirmed voltage-decoding hypothesis be exposed as an
+unscoped nouveau.config option across all GK104..GM206 chipsets instead
+of a verified VBIOS fix or PCI subsystem quirk?
 
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+If the guessed 12.5 mV scaling is wrong, driving regulator GPIOs risks
+overvolting or undervolting the GPU, and the hwmon in0 readings cited in
+the commit message only echo volt->vid[].uv via nvkm_volt_get() rather
+than measuring physical rail voltage.
 
+Filtering entries by vid > max_vid also assumes VIDs increase
+monotonically with voltage and causes nvkm_volt_get() to return -EINVAL
+whenever the GPU is at a VID above max_vid, breaking hwmon in0_input and
+the previous-voltage check in nvkm_volt_set_id().
 
+> +
+> +		if (max_vid >=3D 0 && !gk104_volt_gpio_quirk(&volt->base, max_vid)) {
+> +			nvkm_warn(&volt->base.subdev,
+> +				  "PWM voltage table without VID_PWM GPIO: using EXPERIMENTAL GPIO V=
+ID quirk (max VID %ld, %duv..%duv)\n",
+> +				  max_vid,
+> +				  volt->base.min_uv, volt->base.max_uv);
+
+[Severity: Low]
+Why does gk104_volt_gpio_quirk() read raw v0x50 VBIOS offsets inside
+subdev/volt/gk104.c after nvkm_volt_ctor() has already run?
+
+VBIOS voltage table parsing otherwise lives in subdev/bios/volt.c.
+Running the quirk after nvkm_volt_ctor() means nvkm_volt_parse_bios()
+still parses the table as PWM, logs bogus PWM min/max microvolts, and
+skips the standard VID debug listing before the quirk overwrites those
+fields.
+
+[ ... ]
+
+>  	if (volt_func =3D=3D &gk104_volt_gpio) {
+
+[Severity: Medium]
+Does running gk104_volt_gpio_quirk() before nvkm_voltgpio_init() leave
+un-drivable entries in volt->vid[]?
+
+nvkm_voltgpio_init() clears bits without a DCB_GPIO_VID* pin from
+volt->vid_mask, but does not prune volt->vid[] or fail if volt->vid_mask
+becomes 0.  nvkm_voltgpio_set() then silently writes a truncated VID (or
+no GPIOs at all) and returns 0, letting nvkm_cstate_prog() raise clocks
+on an undervolted GPU core.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214044510.3032=
+8-1-gustavo.c.assis@deverity.com.br?part=3D1
