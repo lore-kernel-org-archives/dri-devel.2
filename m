@@ -2,55 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B25606A330
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E16606A334
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMAl+dh0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5JqqsZe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6065810F499;
-	Mon, 14 Dec 2026 10:13:33 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EE34C10F49A
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 10:13:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7A26010F49E;
+	Mon, 14 Dec 2026 10:14:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D949610F49A;
+ Mon, 14 Dec 2026 10:14:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7127F60D90;
- Mon, 14 Dec 2026 10:13:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696D71F01565;
- Mon, 14 Dec 2026 10:13:25 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A9EA944E39;
+ Mon, 14 Dec 2026 10:14:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A87B1F01565;
+ Mon, 14 Dec 2026 10:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797243206;
- bh=xBbGy1qjvPRAVEDyn8CoPvZA276wzE6z1LenngJGB+Y=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=QMAl+dh0vBwKtXY1YGDL5ZoOFUEcktsnS62dUs8TPleW6PHQexleb2O4QeJqXnetj
- D4sYRT6rnxRWDxh47YX78jUpNqw1kjwsZsLilS55kanalXhWz+hlG/jkC0WHFeKn0P
- Q7I7BxRHlESGdAbJ9XreNNOlnhqOBhnW2ZHxq5B6+9o21AOTPBf9s8M7AOiyqh3aim
- USgcvgmfXZsmO60ImDiDqn4XS6bKz54SLNOaI6LZkvbiwfrLP4AUxXihj/0V21bD/u
- KhzhZn0ve/TPNSpKnKeIQEG7B3F8MeTONXle4Fim4WHOLiQbnxYdRzzeTzL9EEPyD0
- s1mBBxDSRzf7A==
-Date: Mon, 14 Dec 2026 11:13:23 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hefei <3066883572@qq.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
- linux-leds@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com,
- airlied@gmail.com, simona@ffwll.ch, maarten.lankhorst@linux.intel.com, 
- mripard@kernel.org, tzimmermann@suse.de, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org,
- danielt@kernel.org, 
- jingoohan1@gmail.com, pavel@kernel.org, griffin@kroah.com, rydberg@bitmath.org,
- deller@gmx.de
-Subject: Re: [PATCH v7 3/6] dt-bindings: backlight: add VIEWE 7KF82 I2C
- backlight
-Message-ID: <20261214-daffy-righteous-skunk-d5382a@quoll>
-References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
- <20261211032431.586-1-3066883572@qq.com>
- <tencent_387E145A897CE311E63CC9FF86A18E8C970A@qq.com>
+ s=k20260515; t=1797243241;
+ bh=GBrT/o2eKATlXFpu/Q+aXjeGRb4r9r2B7T86oH7Qm18=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=H5JqqsZebbPjrSr0kOQIxCF1VgV5glh28aWXEjSx0ng3mwiHAWMMFzDvD2ALsUOhm
+ 49ZJTtBngSKrtxn+DWCEkzRXP53kdYzNmIaZk+mFZV+72jU58xiqZ4XVZIaiiXvbJS
+ o+iWDS7ZwlpIAEc5pigsjy1H/yuFu+tFa0biffV3KyBiAe4OXjkveIqLcbOWMlI4pa
+ AWVQcEGMYlj7HYA9ReJ9//rAqgw61F5IaQdoVrdQA4EKK1C/6keVwac4a36zyW8UG/
+ sQEAuS9mVOvwlLSodnnmDD/RwC3ATGfDwHrMf6jYuHZBSpZnFD0nhHfmFBnXRDp9Lj
+ VUf0WHJi62IrQ==
+Message-ID: <sashiko-outbox-268278@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] drm/amdgpu: clear only the dirty ranges of
+ partially clear blocks
+To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
+ dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214095933.791794-2-Arunpravin.PaneerSelvam@amd.com>
+References: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
+ <20261214095933.791794-2-Arunpravin.PaneerSelvam@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <tencent_387E145A897CE311E63CC9FF86A18E8C970A@qq.com>
+Date: Mon, 14 Dec 2026 10:14:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,48 +52,117 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:24:28AM +0800, Hefei wrote:
-> Document the I2C backlight MCU on the VIEWE 7KF82 module
-> (address 0x45, register 0x86, brightness 0..255).
-> 
-> Signed-off-by: Hefei <3066883572@qq.com>
-> ---
->  .../leds/backlight/viewe,7kf82-backlight.yaml | 46 +++++++++++++++++++
->  MAINTAINERS                                   |  6 +++
->  2 files changed, 52 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml b/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-> new file mode 100644
-> index 0000000..e65aa4c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-> @@ -0,0 +1,46 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/leds/backlight/viewe,7kf82-backlight.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/amdgpu: leak job and IB on prepare failure in
+  amdgpu_ttm_fill_dirty()
+- [Medium] drm/amdgpu: amdgpu_ttm_fill_dirty() fallback exceeds
+  selective IB slots
+- [Medium] drm/amdgpu: O(W*E) dirty-extent rescan in
+  amdgpu_ttm_fill_dirty()
+--
+
+commit 0bc55df54b8b50ba3ff6f98b3ea1a174a7d58ae3
+Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+
+drm/amdgpu: clear only the dirty ranges of partially clear blocks
+
+This commit adds amdgpu_ttm_fill_dirty() and calls it from
+amdgpu_ttm_clear_buffer() so partially clear VRAM blocks only clear their
+dirty ranges per 256MiB window, falling back to clearing the whole window if
+the fill packets exceed one 256-byte IB pool slot.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ttm.c
+> index 30ec5cb9ddf5c..3f3c81600f9e1 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -2652,6 +2652,102 @@ static int amdgpu_ttm_fill_mem(struct amdgpu_devi=
+ce *adev,
+
+[ ... ]
+
+> +	base =3D amdgpu_ttm_domain_start(adev, TTM_PL_VRAM);
+> +	end =3D start + size;
+> +	max_bytes =3D ALIGN_DOWN(funcs->fill_max_bytes, SZ_256);
+> +	max_packets =3D SZ_256 / (funcs->fill_num_dw * 4);
 > +
-> +title: VIEWE 7KF82 I2C panel backlight
+> +	/* Count the fill packets, stop once they exceed one IB pool slot */
+> +	num_packets =3D 0;
+> +	gpu_buddy_for_each_dirty_range(mm, block, &range) {
+> +		range_start =3D max(range.start, start);
+> +		range_end =3D min(range.end, end);
+> +		if (range_start >=3D range_end)
+> +			continue;
 > +
-> +maintainers:
-> +  - Hefei <3066883572@qq.com>
+> +		num_packets +=3D DIV_ROUND_UP_ULL(range_end - range_start,
+> +						max_bytes);
+> +		if (num_packets > max_packets)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can this rescanning of block->dirty_extents turn clearing large blocks into
+O(W * E) work under entity->lock?
+
+amdgpu_ttm_clear_buffer() invokes amdgpu_ttm_fill_dirty() once per 256MiB
+window while holding entity->lock.  Both gpu_buddy_for_each_dirty_range()
+loops restart at the head of block->dirty_extents and keep iterating even
+after range.start >=3D end, despite extents being sorted in ascending order.
+
+On multi-gigabyte fragmented blocks this inflates allocation latency and
+stalls concurrent clears sharing the entity.  Breaking once range.start >=3D
+end and carrying a cursor across windows of the same block would keep the
+traversal linear.
+
+> +	if (!num_packets)
+> +		return 0;
 > +
-> +description: |
+> +	/* Too many packets for one IB pool slot, fill the whole window */
+> +	fill_window =3D false;
+> +	if (num_packets > max_packets) {
+> +		num_packets =3D DIV_ROUND_UP_ULL(size, max_bytes);
+> +		fill_window =3D true;
+> +	}
 
-Do not need '|' unless you need to preserve formatting.
+[Severity: Medium]
+Should max_packets be at least DIV_ROUND_UP_ULL(size, max_bytes) so the
+fallback does not use more IB slots and packets than selective clearing?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On engines with fill_max_bytes <=3D 4 MiB (for example sdma_v5_0, where
+max_packets is 12 but a 256MiB window takes 64 packets across 5 IB slots),
+dirty ranges needing 13 to 63 packets trigger fill_window =3D true.  That
+allocates more IB pool slots, emits more SDMA packets, and zeroes the whole
+256MiB window instead of only the dirty ranges.
 
-Best regards,
-Krzysztof
+> +	num_dw =3D ALIGN(num_packets * funcs->fill_num_dw, 8);
+> +	r =3D amdgpu_ttm_prepare_job(adev, entity, num_dw, resv,
+> +				   false, &job, k_job_id);
+> +	if (r)
+> +		return r;
 
+[Severity: Medium]
+Does this leak job and its delayed IB pool slot if amdgpu_ttm_prepare_job()
+fails after allocating the job?
+
+When resv is non-NULL (as passed by amdgpu_bo_create()),
+amdgpu_ttm_prepare_job() calls drm_sched_job_add_resv_dependencies() after
+amdgpu_job_alloc_with_ib() succeeds.  If that returns -ENOMEM, neither
+helper frees job, permanently leaking it and its AMDGPU_IB_POOL_DELAYED slo=
+t.
+
+Freeing *job with amdgpu_job_free() inside amdgpu_ttm_prepare_job() on that
+error path would cover amdgpu_ttm_fill_dirty() and existing callers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214095933.7917=
+94-1-Arunpravin.PaneerSelvam@amd.com?part=3D2
