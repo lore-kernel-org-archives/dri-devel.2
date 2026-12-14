@@ -2,45 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1626607D40A
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983EF607D433
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhJB6sdK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A617510F3CE;
-	Mon, 14 Dec 2026 09:08:08 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A015910F3A0
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2228F10F3D3;
+	Mon, 14 Dec 2026 09:08:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5AEB310F3BD
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 40F6942A49;
- Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6181F01565;
- Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 877C960F9E;
+ Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C581F01801;
+ Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239277;
- bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
+ s=k20260515; t=1797239279;
+ bh=bHGlifxtOl0kXyOZwozk75p+OBZDsSBN83yvcsk+rZI=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=kQrSNFNdmVPoUp+3EJnwHKXA1fg/35vpjaiPfocXcrwyLYPF5JG00BVClSt1uNZjW
- EDULX2Kgd2b0i6/4fkhvRHNFnMW5FPQS5W8PEfH1qw5sIAvmnmkQm8L/pQ2lM8g6fA
- La344RbqOqpXG1mjPLRg6foK2UYVn38792HTHGtTyOT5dXlzE5S7bqI80vrW7nTz6G
- jBIVIkLxM6plv4fiXqKyRnJFTU/rtCb5RERle7GBXZ+xosRXJgzcpzwCxPPzFM2RFx
- t/98u2Xb5giJX8SAlGrouxCwokvg8MLqEg+2+APy74qybmBQo39a+Zml8jfc9ewc3M
- Kq7Pa6ZGbXr6A==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+ b=FhJB6sdKLHVqszTe7I+prtL9powQ6fp2YlniDPC2eRl9SCFe+ZZpMriU76hoO8OAB
+ qnoDnUuiEVojij31X8AVEozO4RsQ66Fw6zUiJts72iN8pHWDB/znCWUmUNWgg0l5hn
+ 6oJmzh9siiDgc8ZFIcX4xD2IhT+RaPIY3FxgnvdKnoLM25B/j8vzLTamrYYloYnLLE
+ LBpxKNq/7u6q6u/2H3QDM8QBGgvI8qC8ztkIcTO/Dy8WtSqQV8KDhGSXrPV5tqf8TD
+ DTY22O6HQ2D++fB0oESssnX+Q05iipqmyPYrqyOmqyxoPTt7mJslkYXQVZC3UQa7Po
+ xih/QdRTN52CQ==
+Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
- benh@kernel.crashing.org, deller@gmx.de, linux-fbdev@vger.kernel.org
-Subject: Re: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering
- backlight
-Message-ID: <20261214-handsome-bronze-toucanet-efbfc6@quoll>
-References: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+Cc: mripard@kernel.org, jonas@kwiboo.se, jbrunet@baylibre.com, 
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org,
+ khilman@baylibre.com, 
+ neil.armstrong@linaro.org, tzimmermann@suse.de, simona@ffwll.ch, 
+ maarten.lankhorst@linux.intel.com, dri-devel@lists.freedesktop.org, 
+ martin.blumenstingl@googlemail.com, linux-amlogic@lists.infradead.org,
+ airlied@gmail.com
+Subject: Re: [PATCH v2] drm/meson: dw-hdmi: fix NULL deref in HPD thread
+ handler during bind
+Message-ID: <20261214-industrious-muskox-of-warranty-afb5c7@quoll>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,63 +66,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 12:17:02 +0800, Yuanfu Xie wrote:
-> radeonfb_bl_init() publishes the backlight device with
-> backlight_device_register() before it fills in pdata->rinfo.  The
-> private data is allocated with kmalloc_obj(), which does not zero
-> memory, and the /sys/class/backlight/radeonblN/ node only accepts
-> brightness writes once backlight_device_register() returns (bd->ops
-> is set just before that).  Any write that lands between the
-> registration call returning and pdata->rinfo = rinfo executing runs
-> radeon_bl_update_status(), which dereferences the still-uninitialized
-> pdata->rinfo pointer and reads rinfo->mon1_type.
+On Sat, 12 Dec 2026 21:53:44 +0800, Yuanfu Xie wrote:
+> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+> meson_dw_hdmi->bridge without checking them, but the handler is
+> runnable long before either is assigned: devm_request_threaded_irq()
+> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+> when the encoder attaches, so it is NULL even after ->bridge itself
+> is valid.
 > 
-> On a KASAN kernel this surfaces as a slab-use-after-free read; on a
-> non-KASAN kernel the same read mostly returns silently with garbage
-> (the pointer almost always still points at mapped memory), and faults
-> only if the leftover value is NULL or unmapped.  Observed on 7.3.0
-> (x86_64, RV100 under QEMU, reprobe while a writer was polling the new
-> sysfs node), KASAN build:
+> An HPD event latched inside that window wakes the thread and it
+> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+> and the line is requested IRQF_SHARED, so any other device on the line
+> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
 > 
->   BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
->   Read of size 4 at addr ffff88800a30b7b0 by task sh/81
->   CPU: 1 UID: 0 PID: 81 Comm: sh
+> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+> after an interrupt raised inside the window:
+> 
+>   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+>   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+> 
 >   Call Trace:
 >    <TASK>
->    radeon_bl_update_status+0x45/0x4a0
->    backlight_device_set_brightness+0xf9/0x1b0
->    brightness_store+0xb6/0xd0
->    kernfs_fop_write_iter+0x1d7/0x280
->    vfs_write+0x602/0x7d0
->    ksys_write+0xc9/0x160
->    do_syscall_64+0x116/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    __mutex_lock+0x104/0x1510
+>    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+>    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+>    irq_thread_fn+0x45/0xb0
+>    irq_thread+0x28f/0x4b0
+>    kthread+0x1dc/0x220
+>    ret_from_fork+0x3ca/0x530
 >    </TASK>
 > 
-> Move the pdata->rinfo assignment, together with the pdata->negative
-> computation (which depends only on the function argument and fields
-> that probe already initialized), ahead of the registration.  The
-> registration-failure path is unchanged; it only frees pdata.
+> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+> ->bridge->dev are all in place. HPD edges arriving before bind
+> completes are dropped, the same way the Synopsys driver keeps its own
+> HPD handler out until hdmi->bridge.dev is set. A separately posted
+> guard on ->bridge alone does not cover the bridge->dev == NULL crash.
 > 
-> Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
+> The three pointers are loaded once into locals with READ_ONCE() and
+> the handler works on those snapshots only. dw_hdmi_setup_rx_sense()
+> sleeps, so re-reading ->bridge->dev afterwards could observe the NULL
+> that drm_bridge_attach() stores when the attach callback returns
+> -EPROBE_DEFER, and drm_helper_hpd_irq_event() would oops on it. The
+> READ_ONCE() also marks the load side of the fields that
+> meson_dw_hdmi_bind(), drm_bridge_attach() and drm_bridge_detach()
+> update with plain stores.
+> 
+> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+> Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
->  1 file changed, 11 insertions(+), 11 deletions(-)
+> Changes in v2:
+> - Read dw_hdmi->hdmi and dw_hdmi->bridge once with READ_ONCE(), sample
+>   bridge->dev before dw_hdmi_setup_rx_sense() and use only those snapshots
+>   afterwards, so an attach rollback that clears bridge->dev cannot reach
+>   drm_helper_hpd_irq_event().
+> - Add the Fixes: tag for e67f6037ae1b, which introduced the bridge->dev
+>   dereference in the handler.
 > 
-> Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
-> from the upstream sources with include paths adjusted (out-of-tree, with
-> the backlight gate compiled on).  The natural window is only a few
-> instructions, so each run widened it by delaying the return of
-> backlight_device_register() with a kretprobe (2000 ms).  Without the
-> patch, writing brightness during the widened window hit the
-> use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
-> completed with no report.  The patch applies cleanly to
-> torvalds/master b83b037f934e; on master it was verified with git am
-> and checkpatch --strict (no build).
+> Link to v1: https://lore.kernel.org/r/20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn
 > 
-> A reproducer package is available privately on request.
+> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP) with the driver built
+> out-of-tree from unmodified sources and the window held open by a 3000 ms
+> kretprobe right after devm_request_threaded_irq() in the bind path: the
+> unmodified driver crashed in 3/3 widened runs, and two further runs crashed
+> at drm_helper_hpd_irq_event() when ->bridge->dev was still NULL, one of
+> them without widening; with only the v1 change applied the same procedure
+> completed bind() with no report. v2 compile-tested with default and W=1;
+> v2 runtime negative control was not rerun.
+> 
+> A reproducer is available privately on request.
+> ---
+>  drivers/gpu/drm/meson/meson_dw_hdmi.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
