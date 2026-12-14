@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1F0606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A800606A681
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=Huxz1PLM
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=TdICdib4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2746F10FB41;
-	Tue, 15 Dec 2026 00:00:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A763C10ECE9;
+	Tue, 15 Dec 2026 00:00:28 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5D16110FB26
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:00:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3B52110FB3E
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:00:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 372C4413F0;
- Tue, 15 Dec 2026 00:00:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 36505411D4;
+ Tue, 15 Dec 2026 00:00:10 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797292808;
- b=XTT1NcYOYiCHbp+e2BDN7oHuOO+FbKNWnk5h/AJo0sE0aKgZEopNa5OTC++f5CiWpRA4
- G5tWJWvbQUfA4BcIgJ8tSFT81gu9ztma26WN05GPtQtWAsZszGJ9h9huGJljAIvx5wsJw
- m9S/quvAdl9qR17OzomjJmSAjpJCZVGC4tPIrIdpQ6p5vSVGN1KkJnkE9CvO8AvEi5+3r
- 0Ils+bU6xBxtstYVleu/llSfPnvXERTTAvKdOxxvwvPH1lNW5hjAt1nEdqL9rqb5xARWI
- xBPVisngFbMz1DjEAnHRNIzGD2Oq2eSs9qbHMSB3NQNhObs5iiXNuPeFYpuhQ+WmNKg==
+ t=1797292810;
+ b=c/cc1SiPZZlcStDW4H5R41ZuLlqVeTtspyQTKy8H8vW3ADGD1EWdKT0x1eV5jMhKZsT+
+ Lik3jT9eaODrjWakoVaL0pR17v8BSvH6JqPsanN0QTj54k7CXeaesFUVsCR0eE4bhBCo6
+ JRFo/YRMseW/3YtOa6Uq1WoLUygDBe6m9xddXYbi7hXhMguyRtGq5/shHvZhGIDQPloXi
+ WYnfX23PC0z3JeyKx63PS0qhSozuslQQXgz2FVMGaolC+CNZFFGEt0QXkW6jqhZ+k8uSa
+ l5S0FRJykbAuNwE2900cpfE/k+MFNgvg9CAC4FquGNqceuTIW2RNNmvPIoT4Vte+Qjw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797292808;
+ c=relaxed/relaxed; t=1797292810;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
  X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
- bh=k5ndgi+lPEFpACnoI9H0uaeq5wVZsrQ7x2lfU8OHRIw=;
- b=Yt5HWqVvZpRRbWbAFKopEvMCxe6xh9+bOUQiCL8U4Qr1KeTP89U+dnxZmDdIhHb4arr2
- 60v/+LcBcYvU72AclCFmSYldYVaz1so12uroRzzev1A55JFaeMoA1R94aZnWpLneN8E2j
- e8rMj0dRyVdIKGTO4lDV7fo6EZSf8qjkoTIh4ANynj614UFa9MWC/htHRSzDLccLl3v1E
- cprLkIdXIlESnVz+Cg5Eqi45SPh9ioxWdnX9NMcPKoCWL4LGlGX9m6cLmCWHnsG6ia7vy
- 2+JWHsAh8hhmBWOMA4y1flHQE5e8z+82rwprI1Rl2ZniZSc0tXW5Yg+On1PyD6cungQ==
+ bh=nhxmwINEwTkxBuSE6XET0uCaXQcPFeMtxPdSFiGOPaw=;
+ b=k3DdVTwUAt51oItXLbMGMGMBe8c8YHFvtpVWr/WygMYNJWjw31HD0cCjDiyj3s+T6EZA
+ VCr7OWZYdAW1IHgZ09mzfEnVjjzSK+wF6e2RBuNRfIc28/2bVUBIaQlJc7lIbpj97eOb9
+ 6fWJx4tAwmg6sTjgRf8JVmxbf+HKdwV75RV/CNRVhpasrIQEOxNb2J0LnsdIo7KGYSz2F
+ wAoCEgSVH2sRsxaE+4JQaiGvFRBjeE0E2TxIDyn2b6gxICT0AUDeezah8Q/nrCctS6qrK
+ gSrh0OAPAIQC7bx8pSCdtn84TOXQ7mOVJk2ut3Ex9j3uYK0GaG25sJ1VQX86n/0+kpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id F069E1F00936;
- Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 6205D1F0156A;
+ Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
- t=1797292808; bh=k5ndgi+lPEFpACnoI9H0uaeq5wVZsrQ7x2lfU8OHRIw=;
+ t=1797292810; bh=nhxmwINEwTkxBuSE6XET0uCaXQcPFeMtxPdSFiGOPaw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=Huxz1PLM5ykjdPXfuCGEvl1WmxIe+H0Rule+dCnJcYUWvYW8WyaApQjVlobMZsj6j
- hGl91z7T2I+7meCqx+tOufyNo/iKBn0ndBzUVSUam+rz/t8bQ5SX/3mcEPbmJVv82A
- 1pkRtV3tkSREW0auTj/HpQi1OJZTH+VgvbgvpbgQ=
+ b=TdICdib4I1GQ+7rLGqp1DesNz5nLOe7HLburwX5s4JOZwWGqyCc+UKVkgPDK6QGiE
+ iAoSaVuDFyTWoV0wYHy42QzIbbe1GKGaww6iSkJ2n3olPT1ADdXUrd0xrSNA0zImxY
+ AHLfyPi5gXfsw019iabqQuHKFn8bm8JU3WP0Jx5A=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 76B1B53E16;
- Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 12EFB53E22;
+ Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
 From: Alvin Sun <alvin.sun@linux.dev>
-Date: Tue, 15 Dec 2026 07:47:47 +0800
-Subject: [PATCH v8 4/9] drm/tyr: add per-file VM pool
+Date: Tue, 15 Dec 2026 07:47:50 +0800
+Subject: [PATCH v8 7/9] drm/tyr: honor the WB_MMAP BO flag
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-tyr-ioctls-v8-4-d37cfdea70e6@linux.dev>
+Message-Id: <20261215-tyr-ioctls-v8-7-d37cfdea70e6@linux.dev>
 References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -77,11 +77,11 @@ Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=6321;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292803; l=1528;
  i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=dp4C90aaN3phBq4gS0e8dqRp9F8N8MG9ARd/kvk7/U4=;
- b=bV5X42D5dvbpYGRZ0iQVEnOX34l1zqtlVU7cih32VYt+1bm1NvnunmJSRJIIMozcgM207OFD/
- 5XCvW5I5jAwDFVNdaCpA9F5j+N6TjAtDofvLWj4R0KCPa2VOE4lvTEq
+ bh=KFWi6UFvFTvg8boV+bPQZMec85rbLI2ZO2Xd1E8L8oI=;
+ b=WSb0zUrGk8XzLSqhMRb3AcWbsJ0n9awA18QN0RS87UbCfYas6cvf4BWcSyTQiHKu63Ms1vsoa
+ pE3bCF3MpQfCMogwM0LiRIWXX80oMjjk1gFskdkjbsVSfKMd0KqfQK+
 X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
  pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
 X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
@@ -104,183 +104,51 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Userspace needs multiple independent GPU address spaces per file,
-addressed by ID through the VM ioctls as in Panthor. Store them in an
-XArray keyed by IDs from an IdPool, capped at 32 as in Panthor. On
-failure the returned error carries the VM to tear down: the clone that
-was not stored yet, or the original on an ID conflict. An aborted
-creation thus never leaks a VM. The pool kills every VM still stored
-when the file closes.
+Tyr maps every BO write-combine, which only helps sequential
+writes; reads and non-sequential writes are slow. Honor
+DRM_PANTHOR_BO_WB_MMAP so userspace can choose write-back caching
+for CPU-heavy buffers, as Panthor does.
+
+Userspace is responsible for cache maintenance of WB_MMAP mappings.
 
 Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
 ---
- drivers/gpu/drm/tyr/vm.rs | 135 +++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 134 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/tyr/gem.rs | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
-index 2177ccd2f631c..81fad916241e0 100644
---- a/drivers/gpu/drm/tyr/vm.rs
-+++ b/drivers/gpu/drm/tyr/vm.rs
-@@ -11,6 +11,7 @@
- use core::ops::Range;
- 
- use kernel::{
-+    alloc::AllocError,
-     device::{
-         Bound,
-         Device, //
-@@ -33,6 +34,7 @@
-         }, //
-     },
-     fmt,
-+    id_pool::IdPool,
-     impl_flags,
-     io::PhysAddr,
-     iommu::pgtable::{
-@@ -53,7 +55,11 @@
-         Arc,
-         Mutex, //
-     },
--    uapi, //
-+    uapi,
-+    xarray::{
-+        AllocKind,
-+        XArray, //
-+    }, //
+diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+index a4ee354cf3945..a89dd85fbc266 100644
+--- a/drivers/gpu/drm/tyr/gem.rs
++++ b/drivers/gpu/drm/tyr/gem.rs
+@@ -19,6 +19,7 @@
+     page::PAGE_SIZE,
+     prelude::*,
+     sync::aref::ARef, //
++    uapi,             //
  };
  
  use crate::{
-@@ -1182,3 +1188,130 @@ fn pt_unmap_mapped(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range
-         None => Ok(()),
-     }
- }
-+
-+/// Maximum number of VMs a single file may hold, matching panthor's
-+/// `PANTHOR_MAX_VMS_PER_FILE`.
-+const MAX_VMS_PER_FILE: usize = 32;
-+
-+/// Per-open-file pool of VMs.
-+#[pin_data(PinnedDrop)]
-+pub(crate) struct VmPool<'a> {
-+    #[pin]
-+    ids: Mutex<IdPool>,
-+    #[pin]
-+    vms: XArray<Arc<Vm<'a, 'a>>>,
+@@ -69,6 +70,11 @@ fn create_imported(_dev: &TyrDrmDevice, _size: usize) -> impl PinInit<Self, Erro
+ /// Type alias for Tyr GEM buffer objects.
+ pub(crate) type Bo = gem::shmem::Object<BoData>;
+ 
++/// Returns whether a BO should be mapped write-combine.
++pub(crate) fn should_map_wc(flags: u32) -> bool {
++    flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_WB_MMAP == 0
 +}
 +
-+/// Error returned when a VM cannot be added to the pool. The caller
-+/// owns the teardown of the VM in [`AddError::vm`].
-+pub(crate) struct AddError<'a> {
-+    #[expect(dead_code)]
-+    pub(crate) error: Error,
-+    #[expect(dead_code)]
-+    pub(crate) vm: Arc<Vm<'a, 'a>>,
-+}
-+
-+impl<'a> VmPool<'a> {
-+    /// Creates a new [`VmPool`].
-+    ///
-+    /// IDs start at 1, so [`MAX_VMS_PER_FILE`] + 1 slots are needed.
-+    #[expect(dead_code)]
-+    pub(crate) fn new() -> Result<impl PinInit<Self>, AllocError> {
-+        let ids = IdPool::with_capacity(MAX_VMS_PER_FILE + 1, GFP_KERNEL)?;
-+        Ok(pin_init!(Self {
-+            ids <- new_mutex!(ids),
-+            vms <- XArray::new(AllocKind::Alloc),
-+        }))
-+    }
-+
-+    /// Stores the VM and returns the allocated ID.
-+    ///
-+    /// On failure - ID space exhausted or a store failure - the VM is
-+    /// returned in an [`AddError`] so the caller owns the teardown.
-+    // TODO: allocate IDs with the XArray directly (once it grows range
-+    // allocation, the equivalent of C's `XA_LIMIT`) and drop the IdPool.
-+    #[expect(dead_code)]
-+    pub(crate) fn add(&self, vm: Arc<Vm<'a, 'a>>) -> Result<u32, AddError<'a>> {
-+        let id32 = {
-+            let mut ids = self.ids.lock();
-+            match ids.find_unused_id(1) {
-+                Some(unused) => {
-+                    let id32 = unused.as_u32();
-+                    unused.acquire();
-+                    id32
-+                }
-+                None => return Err(AddError { error: EBUSY, vm }),
-+            }
-+        };
-+
-+        let mut vms = self.vms.lock();
-+        match vms.store(usize::from_safe_cast(id32), vm.clone(), GFP_KERNEL) {
-+            Ok(prev_vm) => {
-+                if let Some(prev_vm) = prev_vm {
-+                    // An existing VM at the freshly allocated slot means the
-+                    // IdPool and the XArray are out of sync: the stored VM is
-+                    // a pool entry, so the pool kills it and the caller's VM
-+                    // is returned for teardown.
-+                    drop(vms.remove(usize::from_safe_cast(id32)));
-+                    drop(vms);
-+                    prev_vm.kill();
-+                    self.ids.lock().release_id(usize::from_safe_cast(id32));
-+                    dev_err!(vm.dev(), "VM id {id32} marked free but still in use\n");
-+                    return Err(AddError { error: EBUSY, vm });
-+                }
-+                Ok(id32)
-+            }
-+            Err(err) => {
-+                // Drop the XArray spinlock before acquiring the `ids` mutex.
-+                drop(vms);
-+                // Release the pooled id; the VM never entered the pool, so it
-+                // is returned to the caller for teardown.
-+                self.ids.lock().release_id(usize::from_safe_cast(id32));
-+                Err(AddError {
-+                    error: err.error,
-+                    vm: err.value,
-+                })
-+            }
-+        }
-+    }
-+
-+    /// Removes and kills the VM with the given ID.
-+    #[expect(dead_code)]
-+    pub(crate) fn remove(&self, id: u32) -> Result {
-+        let mut vms = self.vms.lock();
-+        let vm = match vms.remove(usize::from_safe_cast(id)) {
-+            Some(vm) => vm,
-+            None => return Err(EINVAL),
-+        };
-+        // Drop the XArray spinlock before killing, since `kill()` may sleep.
-+        drop(vms);
-+        // Kill the VM before handing the id back to the pool, so a VM is
-+        // never reusable while still alive.
-+        vm.kill();
-+        self.ids.lock().release_id(usize::from_safe_cast(id));
-+        Ok(())
-+    }
-+
-+    /// Gets a shared reference to the VM with the given ID.
-+    #[expect(dead_code)]
-+    pub(crate) fn get(&self, id: u32) -> Option<Arc<Vm<'a, 'a>>> {
-+        let vms = self.vms.lock();
-+        let borrow = vms.get(usize::from_safe_cast(id))?;
-+        Some(Arc::from(borrow))
-+    }
-+}
-+
-+#[pinned_drop]
-+impl PinnedDrop for VmPool<'_> {
-+    fn drop(self: Pin<&mut Self>) {
-+        // Kill every VM left in the pool. The ID range is bounded by
-+        // `MAX_VMS_PER_FILE`, so this loop is cheap and runs at file close.
-+        for id in 1..=MAX_VMS_PER_FILE {
-+            // Release the XArray lock guard before killing: `kill()` may sleep.
-+            let vm = self.vms.lock().remove(id);
-+            if let Some(vm) = vm {
-+                vm.kill();
-+            }
-+        }
-+    }
-+}
+ /// Create a new GEM buffer object.
+ #[expect(dead_code)]
+ pub(crate) fn new_object(
+@@ -87,7 +93,7 @@ pub(crate) fn new_object(
+         ddev,
+         aligned_size,
+         shmem::ObjectConfig {
+-            map_wc: true,
++            map_wc: should_map_wc(flags),
+             parent_resv_obj: None,
+         },
+         BoCreateArgs { flags },
 
 -- 
 2.43.0
