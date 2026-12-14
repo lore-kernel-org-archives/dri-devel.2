@@ -2,82 +2,106 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A169C606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD55606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:24:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G8uvER8l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E859910F889;
-	Mon, 14 Dec 2026 17:23:52 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9FF3E10E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:34 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bc36c77c23so4488085e9.1
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:34 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6767910EA1E;
+	Mon, 14 Dec 2026 17:23:48 +0000 (UTC)
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com
+ [209.85.222.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7FCD810E165
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:46:58 +0000 (UTC)
+Received: by mail-qk1-f175.google.com with SMTP id
+ af79cd13be357-94b0803169eso122187285a.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 19:46:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797220017; cv=none;
+ d=google.com; s=arc-20260327;
+ b=J1vKn2wTXoUwCveU/xEDcC6OMtp7dNUDcDwML/yttysiHRNMOecLyh5u4Ae0eAUaF8
+ HMhd5Jgi/tB1iRAU66SKj4007eGb+jSS8xjAE2Rt2IDOzQ47DEKkXFdDxAG26P19/Cvq
+ 7h/xPqcZhUcNNJ6oQP95BX7wrNeFJaMYpRrd2P7rs0xsz2GYRwKcY3AUQXLItGZvTaVP
+ CaX39NEDGCiVTm2ac2ckU00ZH8foOXgUBvniVsiwFaIxSnRFrkl/opZgctc9k+RAc7dD
+ PgAkNCB1G1lbmtVov5Seu53NY9LqEpPKsx6kpjyE13NW90O0AJJ+utNh0C5VPf+UpeOT
+ qvsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
+ fh=sHmNZUH/X/mRwGpCCxOfLF45b6HDmwoUTza1kHRXqeg=;
+ b=RANfvZJy2QBv96tWF8llNI6bz0MslGD+jZSA3SyNO0jyu2D/BRRF6ebSrtbhesqfei
+ 2S3sZRQWLYx9E1SjjQVx1OI/GEMvZb4MOsgPCRxt+DocG8q/EI4YSthak5AsUGYV+EBy
+ e7RWXFCquLak0iswQfxPGS8RIQ9RYm3JMd1J6bqnekCF76FjBxQtjrrQsT6TarT3VA4Y
+ 5g6UB75jMNFdgDhoi0W+eUd3yTl30nLDLcL9CBrqqCz7w3sh76e8XgThRTtk0rUkGSj9
+ P7mpE0oXHGJUm2MeY5PcF73OkH4QWXFzBynW6nEK2+bwnGHD6zev7SyiU20mI8/WkFNZ
+ rhYQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797220017; x=1797824817; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
+ b=G8uvER8l5qUobJ1VAwEy2+lBktfOqXNKfWPa8da16C0W4FLA2cfvF9rnH+w/DDQ7gQ
+ wPUNe0VOBclgA3BKVIH3bJxX5UrVNLXrhXIhk5HnhhpkXMTBrMz3Kqpg25LRPuNgID4z
+ cWMkdMvDkA0O/CycIeGI4CHV4OMWJdex5UdSeWsxUIi4lF+F6CzJTTJd11NRKyXJXHhi
+ w24ox+kbbJgCUs53aTHf0hNI5l1GjB1u2Vx2ZveTGy1QNTlSeL+piV0Z9CdyYyn6oplO
+ bJPF/SSL5dx4SersK/5xcB4jHr57AmLVlPnGPUYeJgxv0PH882xUoOkLK2qdoLAajFNV
+ bfJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156273; x=1797761073;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=rwKaC4A05Om1BI7AiAqT/2GEeC3o0ats6ZF/uIQ7ytw=;
- b=s3cKTE1QPFJThpLNxCE6HcwB/whtl3LZvZlxl/SY0lG4xpS4Mr1L/may+Rnr589uIz
- IgVoo+poisgK7DT/tvPaZOelBpyrB5mVrbmuiFljtz/c+wmj40FUZNEKbUV9NnBDAnE0
- Ozh3yE+1i4yPfmO+xu0A7MQFLpFhu40mq9komY7NIOyMHDEbJaelnAUhuVFQQ4yOUYC1
- DNb9zIQpvc5Z7+g2sQC7bo+/Nnq3KC4qJ6XY8TWFrYsAa9l79q2TFx7tT5Si+Cb1pqyC
- bYCgY6C9PQYy+H3ikKBCBxKojtphbyZDeyLcIGPKO+NpPeZkpH1R0VXTxN6V6qsTQ+dM
- 2+Kg==
+ d=1e100.net; s=20260707; t=1797220017; x=1797824817;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
+ b=2Xp5RVs4V5hoM4VPVTx1cMKbtjrgPqTgxZb2zsG8UTKn9ywzF4nSfEmq+W3Kxreb0U
+ 5UqaZ6tga3P+HQ25NJq+ja1KGkiEFhltCb6QiK9496CxdT7QJ6hSw7ORkkbynRGJl7tM
+ 43wG+O7RXNiD+s2e7lyNhLUshFU7wVJYeKp5Qw2WfpjFNggLMI1vW/QtBI1te5cxDYi4
+ V9lMbM2qQ19iFSe/eFDlVAI3sROLyUUXvSaIpBMNwdBZxylvNWp/5rryELeiH/j4gUmA
+ cAdmq8t12p/8u8EHfbwQywrvG7k4+F6uN4F2N3gUHKxDrMB+IGPgHNFTGMTmn4+FgC1Q
+ Z7Ag==
 X-Forwarded-Encrypted: i=1;
- AL+hErE4qSnQi0U2kr3LzZAC0uV5BHBn4DLMuzoUUNykNU+TcnY5gkZrQ8HTwDJo65AypDBPQosMjSwYl8o=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/kxMOjs+iNSItKRrL4qcb43YCxCG77yHBFmhoNSLZYnXtv9FCO
- g0KIt5Z8WZdwy9/oM4kxwFKI5/72m5WX2Gdelcx6MkFJekMKML1S5ETz
-X-Gm-Gg: AZFdTZcx3K4rRzjg6sINt+u0zquKprnnjY1KByJmK6IBWRYKmSS4zJ7ZOwwZ4uPj7uo
- lXxH1Qv8UNOKkcdX0tdYzB4KkeKxFRSgHNAZvhCpSlbx2RLN8p70IfIfqsmMKO7aeMlUXOJc7Dv
- rV1/QUU0JuhEj9WW3v+dqnphhwlWoABR3XOdnTmutOeeJDj/2UUJoq3erC9ZkYCP6X2FtbPi+RW
- kpCPvr5k9y8gD573J98Uk/2/83bO7zEOaYUJ6y1yDzZrPTY9LoJSnMA417YJsIh4fVCd/bQs2Xc
- fzqospzHBI0h4Pxcw8aAyN9/E/nUA3ltM324KvfStgimT4JCV9ghqg0pzWW0ZHBPYfRTIzXqgnN
- ypiBXty6oTtAobBh/Ly5ma+3NjOEpBNATiQ64Y+Xtf7cx7GKb5CpCNhdw/SXISA6YERwGLg0Eru
- mM/QlaWypqXip/Fz/ACqFq8TDnTyCRbeAhCAa1JdURYTzHgisCCTIUKwJQL7MMALBuNNYUS8IdN
- hBqXEdBKkBn0bkcDRZwDJFvwqujnbD0TGuURBtx6d70+lcF6gv0hNlo8L5KYPm5ZNiuHWjI8F2P
- JhpEg2Vj97RhvIYU1pYHXDmZcu4hEKl+I0tqbn5O4J7gu2Kv01eHl6J9sF+V+cVr/7o/rLfIfRA
- Xlv68+p0CFquiWszei78GQtK5u5ObzJoY57f8piPyPybNvA==
-X-Received: by 2002:a05:600c:4e91:b0:4bb:6b6b:fbaa with SMTP id
- 5b1f17b1804b1-4bc34d25218mr63311145e9.16.1797156272991; 
- Sun, 13 Dec 2026 02:04:32 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.31
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:32 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 07/22] dt-bindings: clock: amlogic,
- t7-pll-clkc: add the second HDMI PLL output divider
-Date: Sun, 13 Dec 2026 10:04:06 +0000
-Message-ID: <20261213100421.907799-8-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
+ AL+hErG+U6jy9nSp/YD3RGEb6M9g0pRkjYquTJILhgBh7xk4wG1dVShEA3isHxwpbjDrndCWWdTRfJdVsYM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/XrrM5Wo/OGQ5qg2Y3ACdq91h/iE+8gKQRrzxUkP0jxYKtSLdy
+ giiJUZiJ9fSJ3WWJXt+/2SffnR4gLhQd2zCEwZ2wj29LSjcUvT32ROq75B8YRNlY9EzB0qU79Qm
+ q8Z+9mPLKJsN7tYnA7jvNi5xdjJGOJao=
+X-Gm-Gg: AZFdTZf4d2ubS/XysGnCkSiOK97qIWAG5Gbrbo4/tvXh8LA3f/eNM6oa90DFzmICUsn
+ 8OwDilnYoa7SqyK+lMzW+LfGElZQvV7xR2FgSq9qumAH7bl3U47Z9ZKvk9cLf0q4xKs6O3bINCJ
+ kasqAVVdKAeA//pp35tPacNlLALAxm+NUrkZvKJOzzbW5aYyYwTHZi9frxfaBjnWE6888I0AE7f
+ s61cRaDNcZ1BsA9KuzkKsr64Ur08h9LsYNdNQ+pGaNo9iKZytqWVk24qr17j71zhCF1R+UDwJl0
+ tRjf6YazDy9dVUQ221vFQ8HaO26WVw3Y++F6oPzIXlJ0ONmGVkje0h8QTzrNOX0t6Hj8sb8Qlur
+ Uv+sODWAxKO+Zyn+/Zv5rn+SUrVu1IE0g1mRxhTZz2SV5m/DTzHvf0SdPwp4zhNk4vUzQOVheTv
+ Y=
+X-Received: by 2002:a05:620a:7081:b0:94c:985f:d64b with SMTP id
+ af79cd13be357-94c985fe92cmr185677385a.62.1797220017351; Sun, 13 Dec 2026
+ 19:46:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
+ <9C524CA4-FE97-46C7-B497-52C16317A028@gmail.com>
+In-Reply-To: <9C524CA4-FE97-46C7-B497-52C16317A028@gmail.com>
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Date: Mon, 14 Dec 2026 04:46:46 +0100
+X-Gm-Features: Aa3M54pfE8PpCQufWfq4_IPd0EhnPf3sKZjRZ0k4XstceRlGkGjtDHIYyhnu4i8
+Message-ID: <CALemegGHab37HuaOQbYy20j-7KQfYt4KYx54FpNCmo-fmJa37w@mail.gmail.com>
+Subject: Re: [PATCH] drm/msm/dsi/phy: Unprepare iface clock across system
+ suspend
+To: Adam Azuddin <azuddinadam@gmail.com>
+Cc: Lorenzo Golluscio via B4 Relay
+ <devnull+gollusciolorenzo.gmail.com@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,36 +114,14 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T7 HDMI PLL has three output dividers in series, but the clock IDs
-only cover two of them. The clock driver needs an ID for each clock it
-registers, so it cannot describe the second divider.
-
-Add an ID for it.
-
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-index e2481f2f1163..25107d720d6e 100644
---- a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-+++ b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-@@ -39,6 +39,7 @@
- #define CLKID_HDMI_PLL_DCO	0
- #define CLKID_HDMI_PLL_OD	1
- #define CLKID_HDMI_PLL		2
-+#define CLKID_HDMI_PLL_OD2	3
- 
- /* MCLK */
- #define CLKID_MCLK_PLL_DCO	0
--- 
-2.56.1
-
+Thanks, Adam. I tested 5d803e181196 on the OnePlus Pad 3 with my patch
+removed. The DSI AHB clock and bi_tcxo were both unprepared during all
+three s2idle cycles, and the display resumed normally after both
+longer cycles. I=E2=80=99m withdrawing my patch.
