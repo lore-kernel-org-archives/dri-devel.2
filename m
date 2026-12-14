@@ -2,47 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2682B606A689
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43DC606A32D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=ShAp9THh
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=eceY0s53
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 85A5910F6B1;
-	Mon, 14 Dec 2026 14:35:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 213C410F6B5;
+	Mon, 14 Dec 2026 14:36:00 +0000 (UTC)
 Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net
  [178.154.239.207])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB11710F6A8
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:35:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E383A10F6CB
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:35:52 +0000 (UTC)
 Received: from mail-nwsmtp-smtp-corp-main-68
  (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
- by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id CF586806DF;
- Mon, 14 Dec 2026 17:35:46 +0300 (MSK)
+ by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 7D54D8071D;
+ Mon, 14 Dec 2026 17:35:51 +0300 (MSK)
 Received: from [127.0.1.1]
- by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-ZfgXnhwi;
- Mon, 14 Dec 2026 17:35:46 +0300
+ by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-Rszscpaa;
+ Mon, 14 Dec 2026 17:35:50 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
- s=default; t=1797258946;
- bh=iT7iYaafyE7elR/mUrkv2bMdfa5Hc1QPBRFWflOhwpw=;
- h=Cc:To:Message-Id:Date:Subject:From;
- b=ShAp9THhwsugl/RLPZoe6ujWE8R3e3vB6tF3YQUz4SE/NLxwqo0bymQ5nAqitth7f
- Xd9PmHgs9tx0ZegvbtaS7O7Suui6OD4cQiWMIJZ+fIFZlk1fehkLhZe3FjZ/jvaWH8
- rv/Z5xrG6mNHRofbn6g8zFvs0JIIc98Amh1Po4lM=
+ s=default; t=1797258950;
+ bh=slo7j0aJT/9RULDDeEKnhLLV7PGImQo+qHhI+Ecxo/c=;
+ h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
+ b=eceY0s53xBTuo08v97+AGmlZ69gr1fwVBje6Yx+aC8r7mFEegyxY4SURYwG8A9pAs
+ mKo0wMp7+w3FNRPkEGSjtGDLxe3GRWc21mFP9ET2g9dB1D5cCyy859RbqmSB9e60Z/
+ 0s7zuYJM0ctTo3VjG4gac2t9b6rwAuYzyP6BV1UA=
 Authentication-Results: mail-nwsmtp-smtp-corp-main-68;
  dkim=pass header.i=@yandex-team.ru
 From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: [PATCH v4 0/4] Implement handoff for EFI earlycon
-Date: Mon, 14 Dec 2026 17:34:11 +0300
-Message-Id: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+Date: Mon, 14 Dec 2026 17:34:15 +0300
+Subject: [PATCH v4 4/4] video: aperture: hand off EFI earlycon on aperture
+ acquisition
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33OzQ7CIAwH8FdZOIuBAtN58j2MBwbVYXQzsC1bl
- r27MA8mfh16+Kftr51IQO8wkF02EY+9C66pY5CrjJhK12ekzsZMgEHOOSiKJ0dR++tompoqbqw
- sUeLWChJX7j62h4U7HJ85dOUFTZuMNFG50DZ+XO71PM39oHtOGZWFNmCYloKV+1HXFgfaor6tf
- UeS38NLAM7eBIhCYfM8/ogq1ldB/BNEFDjkWkhQkm/MhzDP8wNsqA8pQwEAAA==
-X-Change-ID: 20261125-efi-earlycon-51cd4be4e8d3
+Message-Id: <20261214-efi-earlycon-v4-4-b4b2bb62a6e4@yandex-team.ru>
+References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+In-Reply-To: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
 To: Ard Biesheuvel <ardb@kernel.org>, 
  Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
  Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -76,73 +74,187 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This small series aims at making EFI earlycon a better debugging
-tool. Currently, when earlycon=efifb us requested, there are two
-options. (1) By default, earlycon is unregistered as soon as real
-console comes up, before devices init. Sometimes, "real" device is VT
-with dummycon, resulting in no console output untile framebuffer/drm
-console takes over. (2) When keep_bootcon option is used, earlycon
-never unregisters. This solves the issue of (1), but results in
-display corruption when both EFI earlycon and framebuffer/drm drivers
-write to the same aperture.
+With keep_bootcon, EFI earlycon can keep writing to the firmware
+framebuffer while a graphics driver takes over. Add a handoff option
+that unregisters it after framebuffer/drm device successfully acquires
+its aperture or when a conflicting-device removal helper is
+called. The option is opt-in, default behavior is preserved.
 
-The approach here is to take the best from (1) and (2): EFI earlycon
-unregisters exactly when the frambuffer/drm driver claims
-aperture. This new behavior is gated with 'earlycon=efifb,handoff'
-option, so the default case does not change.
+When handoff option is effective, unregister the EFI earlycon when a
+graphics device driver acquires aperture (unless it was unregistered
+earlier).
 
-Patch 1 aligns EFI earlycon framebuffer unmapping time with actual
-console unregistration.
-
-Patch 2 moves aperture acquisition in efifb and simplefb before
-mapping the framebuffer.
-
-Patch 3 moves resource size checks before aperture acquisition in
-simpledrm.
-
-Finally, patch 4 implements "handoff" option for efifb, and wires
-conditional EFI earlycon unregistration to devm_aperture_acquire_for_platform_device(),
-aperture_remove_conflicting_devices() and aperture_remove_conflicting_pci_devices().
-
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 ---
-Changes in v4:
-- fix typos in Patch 3 commit message
-- split the simpledrm change out of patch 2 into a separate patch
-- Link to v3: https://patch.msgid.link/20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru
-
-Changes in v3:
-- make config EFI_EARLYCON select APERTURE_HELPERS
-- rebase onto EFI tree
-- Link to v2: https://patch.msgid.link/20261210-efi-earlycon-v2-0-9d66cd4e5d4e@yandex-team.ru
-
-Changes in v2:
-- do not set earlycon_console=NULL in efi_earlycon_exit()
-- remove now unneeded READ_ONCE/WRITE_ONCE
-- adjust Patch 1 description
-- Link to v1: https://patch.msgid.link/20261125-efi-earlycon-v1-0-49ac2c0a430b@yandex-team.ru
-
----
-Mikhail Rudenko (4):
-      efi: earlycon: unmap framebuffer when the console is unregistered
-      fbdev: acquire firmware framebuffer apertures before mapping
-      drm/simpledrm: validate framebuffer size before acquiring aperture
-      video: aperture: hand off EFI earlycon on aperture acquisition
-
- Documentation/admin-guide/kernel-parameters.txt |  5 ++-
+ Documentation/admin-guide/kernel-parameters.txt |  5 +++-
  drivers/firmware/efi/Kconfig                    |  1 +
- drivers/firmware/efi/earlycon.c                 | 45 +++++++++++++++++++++----
- drivers/gpu/drm/sysfb/simpledrm.c               | 28 +++++++--------
- drivers/video/aperture.c                        | 13 ++++++-
- drivers/video/fbdev/efifb.c                     | 12 ++++---
- drivers/video/fbdev/simplefb.c                  | 11 +++---
- include/linux/efi.h                             |  7 ++++
- 8 files changed, 90 insertions(+), 32 deletions(-)
----
-base-commit: 3761befb80e3ddb736357aee306e09410a97faef
-change-id: 20261125-efi-earlycon-51cd4be4e8d3
+ drivers/firmware/efi/earlycon.c                 | 36 +++++++++++++++++++++++--
+ drivers/video/aperture.c                        | 13 ++++++++-
+ include/linux/efi.h                             |  7 +++++
+ 5 files changed, 58 insertions(+), 4 deletions(-)
 
-Best regards,
---  
-Mikhail Rudenko <xyzzy@yandex-team.ru>
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 0b3c140babd94..829bb01cc10d0 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1532,7 +1532,10 @@ Kernel parameters
+ 			memory mapped framebuffer (if available). On cache
+ 			coherent non-x86 systems that use system memory for
+ 			the framebuffer, pass the 'ram' option so that it is
+-			mapped with the correct attributes.
++			mapped with the correct attributes. Pass 'handoff' with
++			keep_bootcon to retain EFI earlycon until a graphics
++			driver acquires a firmware framebuffer aperture. Options
++			may be combined, e.g. earlycon=efifb,ram,handoff.
+ 
+ 		linflex,<addr>
+ 			Use early console provided by Freescale LINFlexD UART
+diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
+index 29e0729299f5b..3dcfcd64b1f32 100644
+--- a/drivers/firmware/efi/Kconfig
++++ b/drivers/firmware/efi/Kconfig
+@@ -219,6 +219,7 @@ config EFI_DISABLE_PCI_DMA
+ config EFI_EARLYCON
+ 	def_bool y
+ 	depends on SERIAL_EARLYCON && !ARM
++	select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)
+ 	select FONT_SUPPORT
+ 	select ARCH_USE_MEMREMAP_PROT
+ 
+diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
+index 4ff21ee4a0526..1ec2bfd42bf05 100644
+--- a/drivers/firmware/efi/earlycon.c
++++ b/drivers/firmware/efi/earlycon.c
+@@ -14,15 +14,25 @@
+ 
+ #include <asm/early_ioremap.h>
+ 
+-static const struct console *earlycon_console __initdata;
++static struct console *earlycon_console;
+ static const struct font_desc *font;
+ static u16 cur_line_y, max_line_y;
+ static u32 efi_x_array[1024];
+ static u32 efi_x, efi_y;
+ static u64 fb_base;
+ static bool fb_wb;
++static bool fb_handoff;
+ static void *efi_fb;
+ 
++void efi_earlycon_unregister(void)
++{
++	if (!earlycon_console || !fb_handoff)
++		return;
++
++	if (console_is_registered(earlycon_console))
++		unregister_console(earlycon_console);
++}
++
+ /*
+  * EFI earlycon needs to use early_memremap() to map the framebuffer.
+  * But early_memremap() is not usable for 'earlycon=efifb keep_bootcon',
+@@ -216,6 +226,28 @@ efi_earlycon_write(struct console *con, const char *str, unsigned int num)
+ 	}
+ }
+ 
++static void __init efi_earlycon_parse_options(const char *opt)
++{
++	fb_wb = false;
++	fb_handoff = false;
++
++	if (!opt)
++		return;
++
++	while (*opt) {
++		size_t len = strcspn(opt, ",");
++
++		if (len == 3 && !strncmp(opt, "ram", len))
++			fb_wb = true;
++		else if (len == 7 && !strncmp(opt, "handoff", len))
++			fb_handoff = true;
++
++		opt += len;
++		if (*opt)
++			opt++;
++	}
++}
++
+ static int __init efi_earlycon_setup(struct earlycon_device *device,
+ 				     const char *opt)
+ {
+@@ -230,7 +262,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
+ 	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
+ 		fb_base |= (u64)si->ext_lfb_base << 32;
+ 
+-	fb_wb = opt && !strcmp(opt, "ram");
++	efi_earlycon_parse_options(opt);
+ 
+ 	xres = si->lfb_width;
+ 	yres = si->lfb_height;
+diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
+index 2b5a1e666e9b2..249b037562103 100644
+--- a/drivers/video/aperture.c
++++ b/drivers/video/aperture.c
+@@ -2,6 +2,7 @@
+ 
+ #include <linux/aperture.h>
+ #include <linux/device.h>
++#include <linux/efi.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/pci.h>
+@@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
+ 					      resource_size_t base,
+ 					      resource_size_t size)
+ {
+-	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
++	int ret;
++
++	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
++	if (!ret)
++		efi_earlycon_unregister();
++
++	return ret;
+ }
+ EXPORT_SYMBOL(devm_aperture_acquire_for_platform_device);
+ 
+@@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t base, resource_size_t size)
+ int aperture_remove_conflicting_devices(resource_size_t base, resource_size_t size,
+ 					const char *name)
+ {
++	efi_earlycon_unregister();
++
+ 	/*
+ 	 * If a driver asked to unregister a platform device registered by
+ 	 * sysfb, then can be assumed that this is a driver for a display
+@@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
+ 	resource_size_t base, size;
+ 	int bar, ret = 0;
+ 
++	efi_earlycon_unregister();
++
+ 	sysfb_disable(&pdev->dev);
+ 
+ 	for (bar = 0; bar < PCI_STD_NUM_BARS; ++bar) {
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 3ac5befcfbc05..615202866223f 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -719,6 +719,13 @@ efi_guid_to_str(const efi_guid_t *guid, char *out)
+ }
+ 
+ extern void efi_init (void);
++#ifdef CONFIG_EFI_EARLYCON
++void efi_earlycon_unregister(void);
++#else
++static inline void efi_earlycon_unregister(void)
++{
++}
++#endif
+ #ifdef CONFIG_EFI
+ extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode, if possible */
+ #else
+
+-- 
+2.56.1
 
