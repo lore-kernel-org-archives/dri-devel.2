@@ -2,88 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DC1606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9F760A380E
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHUn0PAQ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HhwfkNI6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 48A6710EC34;
-	Mon, 14 Dec 2026 17:18:17 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2CAEA10EC34
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:18:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5051D6053D;
- Mon, 14 Dec 2026 17:18:10 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797268690;
- b=MyW2WUAKZ4WsD4ILbZLsfG6NeCC+4xrKGBxh29+UqsW9XO1n7mTcMavoAcrF2IBPFFKy
- wOni3hgjlNeVk/RnT7GFyFRGkbohavinzjhCPXHj6/MvkBgXpyoOjygQdKtiUS27l+e3X
- /RcwLXG77t3zrRY0kfZNAwLaj30rL1S5ZFf9T/KRa0ATTJVQgs4dMt+oARb8MAiN1ks43
- sCeI32vTvzQKOk4xPtmqB+Mb7qJdd/RYXeT5XOkO7c1iu3hY73CFDZ5RehvuxPzvmViik
- +v+bk2iNaXV2DAzj4ohPlK56PvQd0HPL1iVjCFg536tTm+0HWlqidrb/EwkOqxC7n7g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797268690;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
- b=3epptexjikBta5EGx0rPPz/1zwUPVRI8VC5rFsSWmE7p2stPfUDeSC2qVl/FUy/a7l9j
- fqP1aEOR9bDbxY6EHcyOGmAiMLtHVxXa3aTjCXHyPe/we/3w3SXWAxgEEKqxcJHKNhTG9
- urTHC2i0MPoA1EhyZXcCLz1KDU16WAL8NIHdF5xr/nX5dPc37KQ0TzcvkkddSed33J01w
- vdFOiVhn7KkOFNDxxA+RThYDazs4PVMzsFHkXsmjHlDZc8vwvInGp197/tAO7rfKRUPTn
- D1IAfPXJGCs+JWKbBwif7GH2h+CaNDvSUX0GblzFp6Dqky/+onxV3reXNYl30n0IjFw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 6AD6C1F01565;
- Mon, 14 Dec 2026 17:18:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797268690;
- bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=AHUn0PAQon3XZNyIB0d+/07Qu9BFEikAvPs7U0Dl3ro8QEE9M02Zwm9Vp9Gm2fCsa
- 4coYjpw2nxzkCugNWqjGpjesS2vkJm6w30tJfQw9o1Z7pXuZTyOyrkhY8uWnVm1bCG
- Jn9UXw0og5MZ4awtSi6t/4kXwBAQaVY+kXk/vVMaEhuVINio3xFFJrB3gzkpDcgxJ+
- a+oYr1m6vC+Nt6emInKF0B2CzB5iVm9GjA4xFRl0xsA+wWcEvpNnDaEZiGS3Z8c787
- YVsKofJysPWTH8eUA6QztwT0uKFN6RZa+bzM5zw09HiwfpkBPX51/Qrowc6MZUJcZH
- 3Q/YbdLImzhHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C0E4453C7E;
- Mon, 14 Dec 2026 17:18:08 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 18:18:08 +0100
-Subject: [PATCH] backlight: qcom-wled: apply CABC config when strings match
- bootloader
+	by gabe.freedesktop.org (Postfix) with ESMTP id CED5C10F85E;
+	Mon, 14 Dec 2026 17:19:16 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6546610F888
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:19:10 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 7B39D4E419B3;
+ Mon, 14 Dec 2026 17:19:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3F36060223;
+ Mon, 14 Dec 2026 17:19:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 441DF103C1BE6; Mon, 14 Dec 2026 18:19:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797268747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=Rjk7wo87y6S0076R3Pv0yIvl2bCpr69jKRaRWFDQRTY=;
+ b=HhwfkNI63KqVDjs4HPHeDenYmWt+xvE+v8qhuW9uciuyven+FfPpXLbW38RW+3lHSBdyUx
+ HsSyEQzFWaC5usLgN1PXMgTppmmQHSImf/V25OMFPtM8Qb62YiZzDJSV6Zh/dlN9UgI7aB
+ VOamtRJgKF1HmozIyG8IKLg4yMDP7FOxFf0L/0GMVv0KsPhI2/XIQA5QzXm7wb/aGQ7J1y
+ 7BppY1aYCDZA3z/KlGNCNcXVFURYzWydTIFIILhcjXxqZpIVUgbJ4qLm6vy2pKc3KYDyt+
+ peiGgR9FCxFxdcvY27kWsFx+Am06pZEqAUS9GQSWDGMuc+NexGjccu9toErBqg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-wled4-cabc-fix-v1-1-5ba88a2fd006@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CMAwEv1L5jBEJIRF8peLguC4NQgHFUJCq/
- p0EjjPanQVUShKFU7dAkTlpuucKZtMBT5QvgmmoDHZnvbHGYXT4vsngkCkyjumDx0D70XsndDB
- Qf48iVf+a/fnP+opX4WcLtUUkFYyFMk9NzWHrsHDA5mFdv5hgn8WVAAAA
-X-Change-ID: 20261214-b4-wled4-cabc-fix-97a3f664ea51
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-fbdev@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+ <sashiko-outbox-256926@kernel.org>
+ <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
+Date: Mon, 14 Dec 2026 18:19:04 +0100
+Message-Id: <179726874485.265576.1906484425266749163.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797268687; l=1295;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=Bk2U9bL/vIOaYIBGFt/oRforyId2NMaM2RhOsYXju78=;
- b=XBoVoSNyxql5WVCSCXl8aRpoZQWmqDhYEwHmkrfe+7KKK9rEGFjB9ca9rjhhp5EmHSv+zmFHK
- MeBZPnzFzLpC+cY6RvEnqZKntw8CEEoank2OA9LgtTMXuOFPvmojawM
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,58 +58,112 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: devopenm@proton.me
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Devon Openheim <devopenm@proton.me>
+Hi Köry,
 
-In wled4_setup(), when sink_cfg == sink_en (because the bootloader
-already enabled the same LED strings), the function returns early after
-wled_auto_detection_at_init() without calling wled4_cabc_config() or
-toggling the sync bit.
+On 2026-12-09 10:29:38+01:00, Kory Maincent wrote:
+> On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
+>
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
+> >    2-lane panels to 4
+> > - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
+> >    in probe
+> > --
+> >
+> > commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
+> > Author: Kory Maincent <kory.maincent@bootlin.com>
+> >
+> > drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+> >
+> > This commit adds two-lane DSI support to the ILI9881C panel driver by
+> > programming page 1 register 0xB7 when configured for two lanes, and reads
+> > the lane count from the remote endpoint's data-lanes property with the
+> > panel descriptor as a fallback.
+> >
+> >
+> > [ ... ]
+> >
+> >
+> > [Severity: Medium]
+> > Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
+> >
+> > drm_of_get_data_lanes_count_remote() only returns 3 when the remote
+> > endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
+> > back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
+> > -EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
+> >
+> > Also, since port and data-lanes are optional in the binding, valid device
+> > trees that omit them will log "No or wrong devicetree lanes number" on
+> > every boot.
+>
+> Yes but either we report nothing if there is something wrong, or we
+> report it every times it's not described. There is no way to differ
+> between no data-lanes property or a wrong one.
 
-Call wled4_cabc_config(wled, wled->cfg.cabc) and
-wled->wled_sync_toggle(wled) before the early return so DT CABC
-configuration takes effect even when the bootloader pre-configured the
-same strings.
+We shouldn't all of a sudden start logging something when the property is
+missing, which was silent so far. And there are ways to differentiate
+missing-property from invalid-value, just not from the
+drm_of_get_data_lanes_count_remote() API. Unless another API does that,
+you'd have to check for property existence and correctness separately.
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- drivers/video/backlight/qcom-wled.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Also a probe should be silent in the "probe OK" cases, so dev_info() should
+be used rarely.
 
-diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
-index a95eb6736..e41102d56 100644
---- a/drivers/video/backlight/qcom-wled.c
-+++ b/drivers/video/backlight/qcom-wled.c
-@@ -1063,6 +1063,14 @@ static int wled4_setup(struct wled *wled)
- 	}
- 
- 	if (sink_cfg == sink_en) {
-+		rc = wled4_cabc_config(wled, wled->cfg.cabc);
-+		if (rc < 0)
-+			return rc;
-+
-+		rc = wled->wled_sync_toggle(wled);
-+		if (rc < 0)
-+			return rc;
-+
- 		rc = wled_auto_detection_at_init(wled);
- 		return rc;
- 	}
+I think the right thing to do here is:
 
----
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261214-b4-wled4-cabc-fix-97a3f664ea51
+  if (property not present)
+      use ctx->desc->lanes
+  else if (property value absent or illegal)
+      log an error, use ctx->desc->lanes (*)
+  else if (property value > ctx->desc->lanes)
+      log an error, use ctx->desc->lanes (*)
+  else
+      use property value
 
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+(*) in principle here we should dev_err() and return an error; but if there
+    are dts files around with such values, that would create a probe
+    regression; I think it would be OK if all in-tree dts are legal, though
 
+Unrelated to your patch, but out of a quick look I think the
+drm_of_get_data_lanes_count_remote() kdoc is wrong. It says [0]:
+
+  | * Return:
+  | * * min..max - positive integer count of "data-lanes" elements
+  | * * -EINVAL - the "data-lanes" property is unsupported
+  | * * -ENODEV - the "data-lanes" property is missing
+
+But it actually returns -EINVAL if the property is missing, via
+drm_of_get_data_lanes_count -> of_property_count_u32_elems [1].
+
+Can you double check whether I'm correct, and if I am send a patch fixing
+the kdoc?
+
+[0] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/drm_of.c#L548-L551
+[1] https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/of.h#L1240-L1241
+
+>
+> >> +	} else {
+> >
+> > [Severity: Medium]
+> > Can this overwrite dsi->lanes to 4 on panels that only support 2 lanes?
+>
+> Yes, but I think the devicetree should prevail on the driver config.
+> As data-lanes parameter devicetree was not parsed until now I don't
+> think will be a lots of it in the devicetree.
+
+If the dts declares more lanes than the driver claims as supported, it
+looks like either a bug in the dts or in the driver. So, as said above,
+either erroring out or at least logging an error would be the right thing
+to do.
+
+Luca
 
