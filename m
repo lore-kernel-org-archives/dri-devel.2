@@ -2,53 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A45607B1BE
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505EB607BD56
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9FED810F3C0;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A649010F3C8;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A36710F3BC
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4EBF910F3A0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9EAAE61F4A;
- Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08FE1F01807;
- Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E3CDC4528B;
+ Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B431F01566;
+ Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239279;
- bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
+ s=k20260515; t=1797239272;
+ bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=ky912eHWuyfAx/jDJWywUQBi0ZQFT42q5lyh1HPftKKCMHWCC2ZLPc6hEnb+ysaLK
- LvclAUucHXa/HoLeTxa6NSaO875ST/GY74drQMgNNIU0JvTzinGqtQrQ0fPRYRUMW+
- zouiYsg989ADxLJ28nqH0I4lwQ2Mg/P55cWBKhvjx58F5IHwy7XfLGHexBnGDY78cU
- YKLTI3CiOkDiMBKLNRdTWkiKnDBs4jsNQx5VjZU2O5+h1O2EUN6xelO4pIp/uzE4bY
- 3ls65JUr1A9ReXhgd2phkybkZ//fKhwMw1126jdgN+/wdydp0L6VlFdgwlpTEqatOk
- czlLxT/4ekJaw==
-Date: Mon, 14 Dec 2026 10:07:56 +0100
+ b=dhHqTZ0GXIvpcUJvrhSIQrxr9lsAoZD9IwsA+/9d2d3fNw3CAFsT758Px92Y+hcLL
+ sEEBO2TKXlAUYDb/vU7Wv6ltRxsPIwrMjwKKlhZ17dsmvK9eig//0lCkjZkd1+sr/Z
+ 73414ON4DexaH9CVhUW0EGe236Xc+h7YEm0TTtMXS95jf24kXftdoZT1ks75BLc8xs
+ tM1OTkL4qB9kUZMrBNHSjWc75QnBKqFpI03xjGcPSJ0c+wpbm1mOciLTzaDDIOOHfT
+ fO06rkDZTWFUwxOq396Lre4cGVyD09mwmIkN2Vm9lzO4Uod+gDINeI9kZE6pvHYi93
+ 4moqnqpp6hCpQ==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org, 
- Jonas Karlman <jonas@kwiboo.se>, linux-arm-kernel@lists.infradead.org, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- linux-amlogic@lists.infradead.org, 
- Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
- Simona Vetter <simona@ffwll.ch>, Jerome Brunet <jbrunet@baylibre.com>
-Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler
- during bind
-Message-ID: <20261214-warping-tremendous-kelpie-6f4aea@quoll>
-References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Alexey Charkov <alchark@gmail.com>, Thomas Fourier <fourier.thomas@gmail.com>, 
+ stable@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, Helge Deller <deller@gmx.de>
+Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
+ IRQ
+Message-ID: <20261214-bold-flawless-ibis-29dbcb@quoll>
+References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,70 +62,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 15:38:12 +0800, Yuanfu Xie wrote:
-> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
-> meson_dw_hdmi->bridge without checking them, but the handler is
-> runnable long before either is assigned: devm_request_threaded_irq()
-> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
-> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
-> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
-> when the encoder attaches, so it is NULL even after ->bridge itself
-> is valid.
+On Mon, 14 Dec 2026 16:28:56 +0800, Yuanfu Xie wrote:
+> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
+> init_waitqueue_head() initializes fbi->wait, and probe never masks or
+> clears the LCDC interrupt status, so an interrupt left pending by the
+> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
+> still zeroed.  wake_up_interruptible() then treats head.next == NULL
+> as a list entry and crashes in hard IRQ context even when no task is
+> waiting.
 > 
-> An HPD event latched inside that window wakes the thread and it
-> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
-> and the line is requested IRQF_SHARED, so any other device on the line
-> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
-> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
-> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
+> Initialize the wait queue before the IRQ is requested; it is embedded
+> and has nothing to release, so the later error paths need no changes.
 > 
-> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
-> after an interrupt raised inside the window:
-> 
->   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
->   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
-> 
->   Call Trace:
->    <TASK>
->    __mutex_lock+0x104/0x1510
->    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
->    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
->    irq_thread_fn+0x45/0xb0
->    irq_thread+0x28f/0x4b0
->    kthread+0x1dc/0x220
->    ret_from_fork+0x3ca/0x530
->    </TASK>
-> 
-> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
-> ->bridge->dev are all in place. HPD edges arriving before bind
-> completes are dropped, the same way the Synopsys driver keeps its own
-> HPD handler out until hdmi->bridge.dev is set. A separately posted
-> guard on ->bridge alone does not cover the bridge->dev == NULL crash.
-> 
-> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
-> from unmodified sources. In a QEMU stub environment the window is held open
-> by a kretprobe that busy-waits 3000 ms right after the
-> devm_request_threaded_irq() call in the bind path returns, and a stub
-> module registers a fake platform device for the driver (fake registers on
-> reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
-> and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
-> inside the window. With the unmodified driver and the widened window this
-> crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
-> a page-fault oops). Two further runs crashed at the second consumption
-> point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
-> of them without widening, i.e. the natural window was tried and hit.
-> With only this change applied, the same procedure completes bind() with
-> no report. The patched module build is warning-free with W=1 on the v7.3
-> baseline tree the patch targets. Applied on torvalds/master
-> b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
-> runtime-tested there. A reproducer is available privately on request.
 > 
->  drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
->  1 file changed, 4 insertions(+)
+> Compile-tested with the ARM cross toolchain (gcc 13,
+> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
+> configurations; the patched object builds without warnings, and the
+> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
+> VT8500 hardware was not possible.  checkpatch --strict is clean.
+> 
+>  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
