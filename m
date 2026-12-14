@@ -2,59 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79210606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:02:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE9D606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:13:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fANiSB8r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEF6210E565;
-	Mon, 14 Dec 2026 07:02:15 +0000 (UTC)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
- (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id 2AF6E10E2F8
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:02:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YAgFkrYFWJ
- WPS2KIlM+D38bhZMDBhre95rAOppIbSaQ=; b=gRgSUpt/RUQO3gNSiKgzFsa6cs
- FitKCmwvLOwB3tA363ZoNWW7XiE/N97p12V5LlbZzqrO7mR/phf1+10sW/6Qy7uc
- Z8qqJ2R+rpkW9yNrQg8mhksDYhKEy3yPpM7HAAG33ELR6u3fdmqqXPqerahoAQ/e
- RbSPYxpNIN51bKR7w=
-Received: from q.localdomain (unknown [113.200.174.117])
- by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id
- BbQMCkDmCZBDlB9rrUA+AA--.47837S5; 
- Mon, 14 Dec 2026 15:01:58 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Antonino Daplas <adaplas@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
- Cheng Wen <wencheng@xidian.edu.cn>,
- XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] fbdev: nvidia: Free the colormap on probe failure and removal
-Date: Mon, 14 Dec 2026 15:01:21 +0800
-Message-Id: <20261214070122.51492-4-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6656110E178;
+	Mon, 14 Dec 2026 07:13:20 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B521910E178
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:13:14 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 7D4404024B;
+ Mon, 14 Dec 2026 07:13:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D78E1F00936;
+ Mon, 14 Dec 2026 07:13:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797232394;
+ bh=xEbsgzmeUMm+tF+Ah9D89ZwryXNuJyuDAUV/iI8kkME=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fANiSB8rlZdiADGrS5apcQzDH1Su/D4L3+olbDmhThMG7qrn4IrxBHn1LsnB/SmMK
+ XmYfAxvqBwx3b5GfB0ELqd1e6T4BohGmn5Jo192ucTqMDkQCa98QLiWsZWW2H49el/
+ Zu3T5FyPThseHu1aYlbpcr6CF0sKv/Bb9mXKCjsugOD4ocacC3FTvLXhpJgTVikHP0
+ 1RE/Kj4zWKO9sSl2W4+p+pwGsRkzlcSZMFNyleGtmsQkV4ZWjpEF80CvS0GsW84pD9
+ 7QglHZ6oTHvsS4InlXmSm7yzzhA/5WwNmicK0hA4xzBld+jrr1hWJDj7Q07lZgcC3w
+ S8Ml1x6MZIYjA==
+Message-ID: <sashiko-outbox-267962@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] fbdev: cirrusfb: Release resources on the last
+ framebuffer reference
+To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
+References: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BbQMCkDmCZBDlB9rrUA+AA--.47837S5
-X-Coremail-Antispam: 1UD129KBjvJXoW7KryxCFWfGr1rJF18Wry3Jwb_yoW5JrWDpF
- s8Kay5XFZxtFnrGF4DCa1xZFnYya93A3y7CFZrK3WS9r45X34kuF1fGFyav398JrWxAF4j
- qF15tw1xCF48CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUmC14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JrWl82xGYIkIc2
- x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
- Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
- ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
- M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
- kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
- 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
- C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2Iq
- xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
- 106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
- xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
- xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
- Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU6RRiUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAAFst
+Date: Mon, 14 Dec 2026 07:13:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,81 +50,143 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvidia_set_fbinfo() allocates a colormap, but neither the probe error
-path nor nvidiafb_remove() releases it. Each probe and removal cycle
-leaks the color channel arrays.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] fbdev: cirrusfb: deferring bus teardown to cirrusfb_destroy()
+  breaks remove()
+- [Medium] fbdev: cirrusfb: module unload UAF in cirrusfb_destroy()
+  after module_put()
+- [Low] fbdev: cirrusfb: missing Fixes trailer for laguna_mmio unmap fix
+--
 
-Free the colormap on failure after mode setup. For a registered
-framebuffer, release it with the framebuffer in fb_destroy so open
-files retain the colormap until the last reference is dropped. Finish
-device cleanup before unregister_framebuffer(), which can invoke
-fb_destroy synchronously.
+commit 644b171c3d0b067c7b07a112e8d9d89e26c45ef9
+Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/video/fbdev/nvidia/nvidia.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+> fbdev: cirrusfb: Release resources on the last framebuffer reference
+>
+> An open file can keep fb_info alive past unregister_framebuffer().
+> Releasing it in cirrusfb_cleanup() triggers the reference count warning
+> and drops resources that the remaining users can still access.
+>
+> Move the colormap, mappings and framebuffer cleanup to fb_destroy and
+> keep the parent device alive until then. Track the VGA port reservation
+> per device so a delayed cleanup only releases its own ports. Unmap the
+> Laguna register window when present and balance PCI enablement on both
+> failure and final cleanup.
+>
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 
-diff --git a/drivers/video/fbdev/nvidia/nvidia.c b/drivers/video/fbdev/nvidia/nvidia.c
-index 395f5d0455fa4f74c37d4e9c6d73444fc8262f5b..20be444ecf7ef46f7eb113cd6c18fada0aa15096 100644
---- a/drivers/video/fbdev/nvidia/nvidia.c
-+++ b/drivers/video/fbdev/nvidia/nvidia.c
-@@ -1028,10 +1028,19 @@ static int nvidiafb_release(struct fb_info *info, int user)
- 	return err;
- }
- 
-+static void nvidiafb_destroy(struct fb_info *info)
-+{
-+	fb_dealloc_cmap(&info->cmap);
-+	fb_destroy_modedb(info->monspecs.modedb);
-+	kfree(info->pixmap.addr);
-+	framebuffer_release(info);
-+}
-+
- static struct fb_ops nvidia_fb_ops = {
- 	.owner          = THIS_MODULE,
- 	.fb_open        = nvidiafb_open,
- 	.fb_release     = nvidiafb_release,
-+	.fb_destroy     = nvidiafb_destroy,
- 	__FB_DEFAULT_IOMEM_OPS_RDWR,
- 	.fb_check_var   = nvidiafb_check_var,
- 	.fb_set_par     = nvidiafb_set_par,
-@@ -1423,6 +1432,7 @@ static int nvidiafb_probe(struct pci_dev *pd, const struct pci_device_id *ent)
- 	return 0;
- 
- err_out_iounmap_fb:
-+	fb_dealloc_cmap(&info->cmap);
- 	arch_phys_wc_del(par->wc_cookie);
- 	fb_destroy_modelist(&info->modelist);
- err_out_free_base1:
-@@ -1444,13 +1454,9 @@ static void nvidiafb_remove(struct pci_dev *pd)
- 	NVTRACE_ENTER();
- 
- 	nvidia_bl_exit(par);
--	unregister_framebuffer(info);
--
- 	arch_phys_wc_del(par->wc_cookie);
--	fb_destroy_modedb(info->monspecs.modedb);
- 	nvidia_delete_i2c_busses(par);
--	kfree(info->pixmap.addr);
--	framebuffer_release(info);
-+	unregister_framebuffer(info);
- 	NVTRACE_LEAVE();
- }
- 
--- 
-2.34.1
+[Severity: Low]
+This fixes the inverted NULL check for laguna_mmio in cirrusfb_pci_unmap().
+Should this include:
 
+  Fixes: 6e30fc086d00 ("cirrusfb: add mmio registers for Laguna chipsets")
+
+> diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusf=
+b.c
+> index 8e6fca3b2fed7..f89961a61da27 100644
+> --- a/drivers/video/fbdev/cirrusfb.c
+> +++ b/drivers/video/fbdev/cirrusfb.c
+
+[ ... ]
+
+> @@ -1963,11 +1963,23 @@ static void cirrusfb_zorro_unmap(struct fb_info *=
+info)
+>  }
+>  #endif /* CONFIG_ZORRO */
+> =20
+> +static void cirrusfb_destroy(struct fb_info *info)
+> +{
+> +	struct cirrusfb_info *cinfo =3D info->par;
+> +	struct device *dev =3D info->device;
+> +
+> +	fb_dealloc_cmap(&info->cmap);
+> +	cinfo->unmap(info);
+> +	framebuffer_release(info);
+> +	put_device(dev);
+> +}
+
+[Severity: High]
+Can deferring cinfo->unmap() to cirrusfb_destroy() leave bus resources
+claimed and the PCI device enabled after .remove() returns?
+
+When /dev/fbX stays open across unbind or hot-unplug,
+unregister_framebuffer() returns without invoking cirrusfb_destroy().
+PCI BARs, legacy VGA ports, PCI enablement, and Zorro reservations remain
+held after .remove(), so rebinding or handing over to another driver
+(such as cirrus-qemu via aperture_remove_conflicting_pci_devices()) fails
+with -EBUSY.
+
+On PCI hot-unplug, pci_destroy_dev() calls pci_free_resources() right
+after .remove(), unlinking the BARs together with cirrusfb's still-busy
+child resources.  When the fd later closes, pci_release_regions() either
+leaks those detached nodes or releases a newly hot-plugged device's live
+region at the same address, and pci_disable_device() runs on a removed
+device.
+
+Because cirrusfb_destroy() also runs from fb_release() without
+device_lock(&pdev->dev), pci_disable_device() can race with a newly
+probing driver:
+
+CPU0 (fb_release)                 CPU1 (new driver probe)
+cirrusfb_pci_unmap()
+  pci_release_regions(pdev)
+  pci_disable_device(pdev)
+    atomic_dec_return(enable_cnt)
+    /* drops 1 -> 0 */
+                                  pci_enable_device_flags()
+                                    /* enable_cnt 0 -> 1 */
+                                  pci_request_regions()
+                                  pci_set_master()
+    do_pci_disable_device(pdev)  <-- disables active device
+
+On Zorro boards, closing a stale fd after .remove() also calls
+cirrusfb_release() -> switch_monitor(cinfo, 0) -> WSFR(), writing to
+hardware registers after the driver has unbound.
+
+> +
+>  /* function table of the above functions */
+>  static const struct fb_ops cirrusfb_ops =3D {
+>  	.owner		=3D THIS_MODULE,
+>  	.fb_open	=3D cirrusfb_open,
+>  	.fb_release	=3D cirrusfb_release,
+> +	.fb_destroy	=3D cirrusfb_destroy,
+
+[Severity: Medium]
+Can wiring cirrusfb_destroy() into .fb_destroy cause a module unload
+use-after-free when cirrusfb is built as a module?
+
+In drivers/video/fbdev/core/fb_chrdev.c:fb_release(),
+module_put(info->fbops->owner) runs before put_fb_info(info).  If the
+device was unbound while /dev/fbX was open and the last fd closes, a
+concurrent rmmod can free cirrusfb.ko before or during cirrusfb_destroy():
+
+CPU0 (fb_release)                 CPU1 (rmmod cirrusfb)
+module_put(info->fbops->owner)
+  /* refcount drops to 0 */
+unlock_fb_info(info)
+                                  delete_module()
+                                    /* frees cirrusfb.ko */
+put_fb_info(info)
+  fb_info->fbops->fb_destroy()  <-- use-after-free
+
+The same race exists in fb_open() if rmmod runs between get_fb_info() and
+try_module_get(), causing put_fb_info() to call cirrusfb_destroy() in
+freed module text.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070122.5149=
+2-3-23159100078@stu.xidian.edu.cn?part=3D1
