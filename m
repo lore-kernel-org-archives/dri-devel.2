@@ -2,45 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6D0606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13677606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5jWPIzi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6LLRiyR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5AC8010FAB9;
-	Mon, 14 Dec 2026 21:26:41 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8024210E828;
- Mon, 14 Dec 2026 21:26:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3C4F743D8F;
- Mon, 14 Dec 2026 21:26:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3CBC1F00936;
- Mon, 14 Dec 2026 21:26:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797283595;
- bh=H+XeOH+KtDRYRvVVSZhJ87NWBQ4Yx0Zw2bMvCTVr7KY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=N5jWPIziPwBRbcaWiGcUEWUo+BZH0JPPSNozCQW2IU06T8gDu9MxXoUswExWq8YiW
- f9JsCCXxlsxEQ3N9slCmcAclVB2onEMoBxeEJ4/OC9PqhM6PCWvhDDlfwhig4hVpw9
- xAs2Dp/Ro+oGVQTQ/7hK+wYPhkVniZxBgih+b/zWAtXtmpM2jYfwzwz+JiCFxVDoPV
- kYhWdF5WmUI/wzSvZH7MNt6TX4u8gN+Aeih+1tHL7vBPlwUbWd3C0lmD7f9O2EqRK1
- 9Tgw3hhPDHnPazTCjZO1QSq4neSY1vdP5y0IrJyT9QUCziYcPhCSKnsJ7/VCazdAYn
- xBADx/Ve7fV+A==
-Message-ID: <sashiko-outbox-269488@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/4] drm/amdgpu: queue the devcoredump worker once
- the recovery is done
-To: "Matt Turner" <mattst88@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v5-2-20eb1499f00b@gmail.com>
-References: <20261214-amdgpu-devcoredump-fixes-v5-0-20eb1499f00b@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v5-2-20eb1499f00b@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7505010ECB1;
+	Mon, 14 Dec 2026 21:26:55 +0000 (UTC)
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
+ [209.85.128.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8486E10ECB1
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 21:26:49 +0000 (UTC)
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bc254f61cdso868085e9.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 13:26:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797283608; x=1797888408; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=T4HQHMgdeW8wVsDai/FkK4yb+fCxOWxgJXeam0rZzG8=;
+ b=G6LLRiyR71wMuNw71mmOSskoyZbbSa7sn8cB/MGwC8nLdj2Tu13mIIx7ZzOqqCje7l
+ gKnIeAkPG5mi5nDhwsvEngJVrSb0MCaUGL9R5qYiNai6vVwjjs3joa7tfGE0P7mMZfu6
+ pR1HivkLNnsNQXzieuA6X6eLwlObD0SQb4X47ceGkuNX5k00+5jURlYP72u/4tcNyw01
+ U+G/9KwgkjlKb2XVkjh3zlLCO2fmKHecfLkZHSa031//Xdjgrzu9KKEf3IJKZi++Au7/
+ tdULcZeEFO+ND8q+P+OlCB6Yrpo1sHR3kgHjY4VB8C0nMJy/JP+ddeLLLFAz5MJmaoJq
+ hh1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797283608; x=1797888408;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=T4HQHMgdeW8wVsDai/FkK4yb+fCxOWxgJXeam0rZzG8=;
+ b=oUxtKDfggNbLxBed4D/+WasQ4UWzmFU+MqclE2xpSgY4f3qfwlv0ca5CeMzrAr6W7B
+ Onf2opFunldn10o8rgH0bZdrNk9UDgGUCQsgh5nu0hGURxlSZ0LqINZVVW2NaQswgSKP
+ GzXhMc16feeNtNv1EaA2B37TZjx4ctw7jZyTZop94mthXnf+B5if90T/zUBVYrR9Xntc
+ 4OZKBJp3jg3hd4ecPXYKj8DNK45rN+2KpUluFk3l1k8FWEgrXILb7p3MiBFVwvZDGMsL
+ PxFba6lVnSIryryXYLblpfLble0QvfD5rtNbvZfPLDLEvUqGBD9PGIxkAJbjT17u4HtK
+ s3Ug==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHMEA4GMYUDm4IqLfq31yago8+nYRHzVOb8J+uLvxa5SI2827b1cLDWiBE7yUV/HaowXKeUpXewOwg=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/Pb7u0wAwRpFH3LKPEFtoPRlIZCgbr/zsWdr+GSrmfkOKlvULL
+ 5O/X6yfs6iDzG/kDudYDYzbtIjG21UpZYcRe/e+pSZqQgfbVqeDo4PA=
+X-Gm-Gg: AZFdTZdzaL9A56mnCAjdjirwWjEvqFILwbSfE2pVoNNssT8UZr2QzdfKHR9FI9ruJRj
+ 2I4jICZjctIba4SRfhS6VEF9e+/xKXSeGNqllEabkferzw+hCi/avg3YYlr1pvmQJsbEGVc6Wu2
+ TrnaBsQoj99LCyTUz1JrwS9YBrY/pM+maD2j6MsWgjqdWryrehuhxpXUOMpx0+OqPL0XtXOGRhw
+ w/8kayhVpq8gv78cSsc0W2+oeQ/nHm/8UUYX5EyHt/EYgRA0OGQDL9jVGQXB+ujpdi/8TdyN1DA
+ qzVeacFTCSBvgXE7/4/uUsSvqCTllMWrCUAHHzOIDn8koz05NQ39Euqikp+PN8jM3UeapHTuthD
+ INIegPiYzJGvd7o5gqbih6QuF6FUFDrtgow/5Ci0BLzDtoEWfhD9tvQgoV40Nce/MaX3JZHOiWB
+ rCm+z+Ixr65kXiLe1eIiLLWbYxqEM0jtjVcFpmtlsIkeHat2dYN0kUqBb9QRnPShxUahI92KHup
+ 9gvbYxJHxDFyQnbzIYVA3PwdC3N6x4jorYVc0CxnHIPEN8q8WpbddiWcrknlTkWhE8f85Y180uu
+ WOsfDYOUcMXh68U25gVWvhqupn3qby28vr0kkCSd89OXJPVAX12+ITeiPrKcC33YE04P2g==
+X-Received: by 2002:a05:600c:8b55:b0:4bd:81fa:b086 with SMTP id
+ 5b1f17b1804b1-4bd81fab14cmr79466555e9.20.1797283607825; 
+ Mon, 14 Dec 2026 13:26:47 -0800 (PST)
+Received: from gm-5411 ([94.32.51.130]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bfd31e9sm906045e9.14.2026.12.14.13.26.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 13:26:47 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: conor+dt@kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, gianfranco.mariotti94@gmail.com,
+ robh@kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge
+ driver
+Date: Mon, 14 Dec 2026 22:26:35 +0100
+Message-ID: <20261214212635.149556-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <sashiko-outbox-269313@kernel.org>
+References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
+ <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
+ <sashiko-outbox-269313@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:26:34 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,243 +89,84 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/amdgpu: teardown race in amdgpu_coredump_fini() against
-  reset_domain->wq
-- [Medium] drm/amdgpu: coredump worker reads VRAM after failed health
-  check or ASIC reset
-- [Medium] drm/amdgpu: amdgpu_job_timedout() queues coredump early on
-  RAS recovery yield
-- [Low] drm/amdgpu: race on adev->coredump and duplicate coredump_work
-  queueing
---
+On Mon, Dec 14, 2026 at 06:54:48PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Is it safe to power down and reprogram CPLL while CLK_CPLL_MODE in
+> CRU_MODE_CON00 is still in normal PLL mode?
+>
+> On RK628F, CLK_CPLL_MODE resets to 1 and rk628_cru_init() leaves it in
+> normal mode, so powering down CPLL here can glitch or halt CPLL-sourced
+> clocks (and stall I2C/APB access if pclk_logic runs on CPLL).  For the
+> same Rockchip PLL layout, rockchip_rk3036_pll_set_params() switches the
+> PLL to slow mode before changing parameters and restores normal mode only
+> after PLL_LOCK asserts.
+>
+> In addition, regmap_write() to the non-hiword-masked CRU_CPLL_CON2
+> overwrites bits 31:24 instead of updating only PLL_FRAC_MASK with
+> regmap_update_bits().  Also, PLL_PD(1) is written before the divider
+> search loop, so if no divider matches, the function still programs
+> fbdiv = 0 and clears PLL_PD instead of aborting before touching hardware.
 
-commit acb5e7bd403315b4fa9d0f26876ae41da052a6d1
-Author: Matt Turner <mattst88@gmail.com>
+pclk_logic is clocked from GPLL, not CPLL, and Rockchip's rk628_cru.c
+reprograms CPLL without touching CRU_MODE_CON00. Moving PLL_PD(1) after
+the divider loop and masking CRU_CPLL_CON2 with PLL_FRAC_MASK makes
+sense though.
 
-drm/amdgpu: queue the devcoredump worker once the recovery is done
+> [Severity: Medium]
+> Does rk628f_hdmirx_phy_write() need to wait for the internal I2CM transfer
+> to complete before returning?
+>
+> Writing 1 to HDMI_RX_I2CM_PHYG3_OPERATION starts an asynchronous I2C
+> master transaction to the Gen3 PHY.  Without polling for completion (as
+> dw_hdmi_phy_i2c_write() does), back-to-back calls or the immediate
+> GRF_SW_HDMIRXPHY_CRTL write in rk628f_hdmirx_phy_power_on() can overtake
+> an in-flight transfer on a fast host I2C bus and leave the HDMI RX PHY
+> misconfigured.
 
-This commit defers queueing adev->coredump_work until after GPU recovery
-completes in amdgpu_job_timedout() and amdgpu_device_gpu_recover(), and
-queues any pending coredump in amdgpu_coredump_fini() before flushing
-the worker.
+This is the same sequence as hdmirx_phy_write() in Rockchip's driver,
+which doesn't poll either. Each register write already goes over the
+external 400 kHz I2C bus (~300 us for the three writes), so the internal
+PHYG3 access finishes long before the next I2C transaction arrives.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
-pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> index f093f924986be..46f21db293cb8 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> [Severity: Medium]
+> Should the RK628F YCbCr path also set SW_Y2R_EN(1) and clear SW_R2Y_EN(0)
+> in GRF_CSC_CTRL_CON?
+>
+> GRF_CSC_CTRL_CON is hiword-masked, and the RGB path in this function
+> explicitly clears SW_R2Y_EN(0), SW_Y2R_EN(0), and SW_FROM_CSC_MATRIX_EN(0).
+> Because this write omits bits 0 and 4, SW_Y2R_EN remains 0 after reset or
+> after an RGB mode, which can leave YCbCr-to-RGB conversion bypassed and
+> produce wrong colors on LVDS output.
 
-[ ... ]
+SW_Y2R_EN and SW_R2Y_EN are only used for the fixed CSC on RK628D. On
+RK628F, SW_FROM_CSC_MATRIX_EN(1) enables the programmable 13-bit matrix
+instead (see rk628_post_process.c in Rockchip's 6.12 tree).
 
-> @@ -634,8 +637,12 @@ void amdgpu_coredump(struct amdgpu_device *adev, boo=
-l skip_vram_check,
->  	struct amdgpu_ring *ring;
->  	int i, idx;
-> =20
-> -	/* No need to generate a new coredump if there's one in progress alread=
-y. */
-> -	if (work_busy(&adev->coredump_work))
-> +	/*
-> +	 * No need to generate a new coredump if there's one in progress
-> +	 * already, either waiting for the recovery to finish or being
-> +	 * formatted.
-> +	 */
-> +	if (adev->coredump || work_busy(&adev->coredump_work))
->  		return;
-> =20
->  	if (job && job->pasid)
-> @@ -717,14 +724,26 @@ void amdgpu_coredump(struct amdgpu_device *adev, bo=
-ol skip_vram_check,
->  	 * from a single thread)
->  	 */
->  	adev->coredump =3D coredump;
-> -	/* Kick off coredump formatting to a worker thread. */
-> -	queue_work(system_dfl_wq, &adev->coredump_work);
-> =20
->  	drm_info(dev, "AMDGPU device coredump file has been created\n");
->  	drm_info(dev, "Check your /sys/class/drm/card%d/device/devcoredump/data=
-\n",
->  		 dev->primary->index);
->  }
-> =20
-> +/**
-> + * amdgpu_coredump_queue - format a captured coredump
-> + * @adev: amdgpu_device pointer
-> + *
-> + * The worker that formats the coredump reads the GPU, so it is only que=
-ued
-> + * once the recovery from the hang has finished. Called after that recov=
-ery,
-> + * whether or not a coredump was captured.
-> + */
-> +void amdgpu_coredump_queue(struct amdgpu_device *adev)
-> +{
-> +	if (adev->coredump)
-> +		queue_work(system_dfl_wq, &adev->coredump_work);
-> +}
-> +
+> [Severity: High]
+> Can unbinding the I2C device while the bridge is attached cause a
+> use-after-free of regmap and the other devm-managed resources?
+>
+> struct rk628 is allocated via devm_drm_bridge_alloc(), so it stays alive
+> while attached to an encoder after I2C unbind.  However, regmap, supplies,
+> ref_clk, reset_gpio, and rk628_power_off_action() are tied to the I2C
+> device devres.  devm_drm_bridge_add() only calls drm_bridge_remove() on
+> unbind rather than drm_bridge_unplug(), and the atomic bridge callbacks do
+> not guard hardware access with drm_bridge_enter()/drm_bridge_exit():
 
-[Severity: Low]
-Can the plain reads of adev->coredump in amdgpu_coredump() and
-amdgpu_coredump_queue() race with adev->coredump =3D NULL at the end of
-amdgpu_devcoredump_deferred_work(), and re-queue coredump_work while it
-is already running?
+Most I2C bridge drivers currently just use devm_drm_bridge_add(),
+though I can switch to drm_bridge_add() + drm_bridge_unplug() on remove
+and guard the hardware callbacks with drm_bridge_enter()/exit() if
+preferred by the maintainers.
 
-Because adev->coredump is only cleared after formatting completes while
-the workqueue clears WORK_STRUCT_PENDING_BIT as soon as the worker
-starts, a second amdgpu_coredump_queue() call sees adev->coredump still
-non-NULL and schedules a spurious no-op second run.  This happens on
-every job timeout that falls back to a full reset, where
-amdgpu_device_gpu_recover() queues the worker at end_reset: and
-amdgpu_job_timedout() then re-acquires hive->hive_lock and calls
-amdgpu_coredump_queue() again at exit:.
+I'll address the remaining findings in v3.
 
-Consuming adev->coredump via xchg(&adev->coredump, NULL) at the start of
-amdgpu_devcoredump_deferred_work() with READ_ONCE()/WRITE_ONCE() in the
-callers, and skipping the duplicate queue pass in amdgpu_job_timedout()
-when amdgpu_device_gpu_recover() already ran, would avoid both the data
-race and the extra workqueue round-trip.
-
->  void amdgpu_coredump_init(struct amdgpu_device *adev)
->  {
->  	INIT_WORK(&adev->coredump_work, amdgpu_devcoredump_deferred_work);
-> @@ -733,6 +752,7 @@ void amdgpu_coredump_init(struct amdgpu_device *adev)
->  void amdgpu_coredump_fini(struct amdgpu_device *adev)
->  {
->  	/* Finish deferred coredump formatting before HW/IP teardown. */
-> +	amdgpu_coredump_queue(adev);
->  	flush_work(&adev->coredump_work);
->  }
->  #endif
-
-[Severity: Medium]
-Is amdgpu_coredump_fini() safe against a concurrent reset on
-adev->reset_domain->wq during device removal?
-
-amdgpu_device_fini_hw() calls amdgpu_coredump_fini() while
-adev->reset_domain->wq is still active (it is only destroyed later in
-amdgpu_device_fini_sw()).  Reset workers such as
-amdgpu_amdkfd_reset_work() and amdgpu_userq_mgr_reset_work() do not
-check drm_dev_enter() or set AMDGPU_SKIP_COREDUMP, so they can race
-with teardown:
-
-CPU0 (pci_remove)                 CPU1 (reset_domain->wq)
-amdgpu_device_fini_hw()
-  amdgpu_coredump_fini()
-    amdgpu_coredump_queue()
-    flush_work(&coredump_work)
-                                  amdgpu_amdkfd_reset_work()
-                                    amdgpu_device_gpu_recover()
-                                      amdgpu_coredump()
-                                      amdgpu_coredump_queue()
-  amdgpu_device_ip_fini_early()
-  amdgpu_device_fini_sw()
-                                  amdgpu_devcoredump_deferred_work()
-                                    <-- runs during/after teardown
-
-In the reverse ordering, amdgpu_coredump_fini() reads adev->coredump
-without synchronization while amdgpu_coredump() is writing it mid-reset
-and queues coredump_work before recovery finishes.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_device.c
-> index d0ed92761ef94..babdc2aed9ad2 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-
-[ ... ]
-
-> @@ -5923,6 +5924,10 @@ int amdgpu_device_gpu_recover(struct amdgpu_device=
- *adev,
->  	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
->  	amdgpu_ras_post_reset(adev, &device_list);
->  end_reset:
-> +	/* Format the coredumps taken during the reset now that it is done. */
-> +	list_for_each_entry(tmp_adev, &device_list, reset_list)
-> +		amdgpu_coredump_queue(tmp_adev);
-> +
->  	if (hive) {
->  		mutex_unlock(&hive->hive_lock);
->  		amdgpu_put_xgmi_hive(hive);
-
-[Severity: Medium]
-Should amdgpu_coredump_queue() avoid reading GPU VRAM when
-amdgpu_device_health_check() or amdgpu_device_asic_reset() failed?
-
-If amdgpu_device_health_check() fails because the device is lost from
-the PCIe bus, amdgpu_device_gpu_recover() jumps directly to end_reset:
-without unplugging the DRM device or setting adev->no_hw_access.
-Similarly, a failed amdgpu_device_asic_reset() jumps to reset_unlock:
-leaving IP blocks suspended and skipping amdgpu_device_gpu_resume(), and
-amdgpu_job_timedout() also falls through to exit: when
-amdgpu_device_gpu_recover() returns an error.
-
-Unconditionally queueing coredump_work on those error paths makes the
-worker perform BAR0 memcpy_fromio(), HDP invalidation, and
-mmMM_INDEX/mmMM_DATA loops under mmio_idx_lock against a bus-lost or
-suspended GPU, risking PCIe completion timeout stalls, lockups, or
-0xffffffff garbage in the dumped IBs.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_job.c
-> index 8689a3c933b27..0efb3a4c57c89 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-
-[ ... ]
-
-> @@ -190,6 +197,13 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(s=
-truct drm_sched_job *s_job)
->  	}
-> =20
->  exit:
-> +	/*
-> +	 * The recovery is done, so the coredumps can be formatted, which reads
-> +	 * the GPU. Don't pass the job, which the recovery may have freed.
-> +	 */
-> +	if (!amdgpu_sriov_vf(adev))
-> +		amdgpu_job_core_dump(adev, NULL, true);
-> +
->  	amdgpu_vm_put_task_info(ti);
->  	drm_dev_exit(idx);
->  	/* This is needed to add the job back to the pending list */
-
-[Severity: Medium]
-Will this queue coredump_work before the GPU reset when
-amdgpu_device_gpu_recover() yields to RAS recovery?
-
-When a job timeout coincides with a RAS error state on bare metal,
-amdgpu_device_gpu_recover() returns 0 early to yield to
-ras->recovery_work without resetting the GPU or reaching end_reset:.
-amdgpu_job_timedout() then falls through to exit: and queues
-coredump_work right as RAS recovery runs:
-
-CPU0 (reset_domain->wq)           CPU1 (system_dfl_wq)
-amdgpu_job_timedout()
-  amdgpu_job_core_dump(..., false)
-  amdgpu_device_gpu_recover()
-    -> yields to RAS, returns 0
-  amdgpu_job_core_dump(..., true)
-    -> queues coredump_work
-amdgpu_ras_do_recovery()
-  amdgpu_device_gpu_recover()     amdgpu_devcoredump_deferred_work()
-                                    <-- reads VRAM during RAS reset
-
-Leaving the coredump queued for amdgpu_ras_do_recovery()'s end_reset:
-path instead of queueing it on a yielded recovery would keep the worker
-from racing with the RAS reset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-amdgpu-dev=
-coredump-fixes-v5-0-20eb1499f00b@gmail.com?part=3D2
+Best regards,
+Gianfranco
