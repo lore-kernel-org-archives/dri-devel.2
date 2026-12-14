@@ -2,57 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9034F606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 18:10:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91D5606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 18:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Hk6xxddh
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pZIn1uwv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E977D10E772;
-	Mon, 14 Dec 2026 18:10:28 +0000 (UTC)
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net
- [93.77.172.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DDEBA10E772
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 18:10:22 +0000 (UTC)
-Received: from mail-nwsmtp-smtp-corp-main-37
- (mail-nwsmtp-smtp-corp-main-37.yp-c.yandex.net)
- by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id B6A90C022A;
- Mon, 14 Dec 2026 21:10:18 +0300 (MSK)
-Received: from i115078296
- by mail-nwsmtp-smtp-corp-main-37 with ESMTPSA id FAcHSV0VTGk0-UOTQDYgW;
- Mon, 14 Dec 2026 21:10:18 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
- s=default; t=1797271818;
- bh=FO3MVIyg+QMiE0rkaG/CaA9wIbUQG5Na41SiP1Z8UEY=;
- h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
- b=Hk6xxddhndkmnodCNF3puCWFQQFIjKz72ExduU7TtWq7T5bvMPXjG4wyBNgn5T9WQ
- vR24SmRNT5fDe79j+WzZRmFlXODaBU7PCg/7PbgiLCMm1DoM+p9D+jDWQAiuGZQD44
- Qc986HQ10cfFbzo/mrv4NuHWYHfXJhXsK+HtSS4w=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-37;
- dkim=pass header.i=@yandex-team.ru
-References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
- <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
- <sashiko-outbox-268767@kernel.org>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
- before mapping
-Date: Mon, 14 Dec 2026 21:06:37 +0300
-In-reply-to: <sashiko-outbox-268767@kernel.org>
-Message-ID: <86h5gf91iw.fsf@yandex-team.ru>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 476C610E7B9;
+	Mon, 14 Dec 2026 18:12:39 +0000 (UTC)
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com
+ [209.85.210.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 703F210E7B9
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 18:12:32 +0000 (UTC)
+Received: by mail-ot1-f72.google.com with SMTP id
+ 46e09a7af769-8642a91b400so5872719a34.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 10:12:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797271951; x=1797876751;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+ b=pZIn1uwvqhlvcqpmCWS9WqkgybMOup9RBdw+kiXx/2THlgDy3XJ22eSZZmmw//gdsH
+ BDlKdO1oMdrb35j9GoZnyfnxrm+59DfVcTOgPReURmS/yxA2GobUZbXWFUIWOJBWvOB7
+ qHN7XXYuN2/W5hQoQKgDU7pTwsaF5XuvBMn0bdzuZHOksUKaq7pBwo+MaDAioJZLVmdW
+ ELFW/S3PqlpSwnNdR1/J3xuPTt7pCVuw6Ec2xPlrZT/3sAL9a5VqdlXUujEML5PToGd/
+ 2+oBcYDoB9gF3IQOf9YgEcV6e0nS1HqJfNg3UQYDZbr7WinjWesT6k5lNeWwOdLfkG7Q
+ pEeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797271951; x=1797876751;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+ b=rsMV5n3Fk8iBH1EL1/c8U7LL/6QQt4VLF2ELVuMiEkVkGh00VS2Dfjj/yWfuLl80mG
+ LOPMCOkmdXEZzdRXcVNdLa1WeBSoYK5se1jyWW9fPf/mMrmYeqXprWv2THfgVT+btcia
+ xpnuuJIq7qjwAu0eePe7lnh3PhzMtzKiehRTQOKCxSFMXO4flZhuElKGtjdyjuTQMM4o
+ VAZ4/zTHmePdhxBVQkuec46ADu22gVrObuSJRi1vmzmadXIsSEQaaXvXIHhhwWRRnfkz
+ QfPYM6/QpGh14mTiKlsEJL3u+BZ2estZmicjS/oPagTXe7p8BeUEzz74vpHLx50sMm9x
+ 4KQQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFuOD1LVOhbnSBpDrzt4riC5UUrwY3hMphEj40H3OcRwci2pJLQUbGMlefFQwzXFB2WhVvrDFYPUGs=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9RE94aFB2fxK1HaLKbrnNg4fVM+Gva+19C/iSQPJN0rLxgKuXL
+ nUmHyJaRBrlw+lvmu3LZ1e3udNMWesUxKb7935B+Q1RGfEj3E/6E+KUQA/sCcGD5hylCtoKaABf
+ RHyg254U6rg==
+X-Received: from oodz11.prod.google.com ([2002:a05:6820:c20b:b0:71b:7a0d:a879])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:3084:b0:71b:89ce:bb4b
+ with SMTP id 006d021491bc7-71c5fc76808mr6232866eaf.88.1797271951216; Mon, 14
+ Dec 2026 10:12:31 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:26 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181226.525799-1-irogers@google.com>
+Subject: [PATCH] drm/amd/display: Restore payload->reply on success in
+ dce_aux_transfer_with_retries()
+From: Ian Rogers <irogers@google.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,87 +77,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+When a caller passes `payload->reply == NULL` to
+dce_aux_transfer_with_retries(), the function temporarily redirects
+`payload->reply` to its local stack variable `reply` and sets
+`payload_reply = false`. While the `fail:` path restores
+`payload->reply = NULL`, the `return true` success path leaves
+`payload->reply` pointing to the dead stack variable `reply` in the
+caller-owned `struct aux_payload`.
 
-On 2026-12-14 at 14:48 GMT, sashiko-bot@kernel.org wrote:
+Restore `payload->reply = NULL` when `!payload_reply` on the success
+return path as well.
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] fbdev: simplefb: AB-BA deadlock on -EPROBE_DEFER after early
->   aperture acquire
-> --
->
-> commit ff5bac122dfe845475322e1f30a173cf4e789057
-> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
->
-> fbdev: acquire firmware framebuffer apertures before mapping
->
-> This commit moves devm_aperture_acquire_for_platform_device() ahead of
-> framebuffer mapping in efifb_probe() and simplefb_probe() so each driver
-> claims its aperture before mapping the range.
->
->> diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
->> index 60e5dcec201ff..f682ead384bf6 100644
->> --- a/drivers/video/fbdev/simplefb.c
->> +++ b/drivers/video/fbdev/simplefb.c
->> @@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
->>  	par->size = info->fix.smem_len;
->>
->>  	info->fbops = &simplefb_ops;
->> +	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
->> +	if (ret) {
->> +		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
->> +		goto error_fb_release;
->> +	}
->> +
->>  	info->screen_base = ioremap_wc(info->fix.smem_start,
->>  				       info->fix.smem_len);
->>  	if (!info->screen_base) {
->
-> [Severity: High]
-> Can acquiring the aperture here introduce an ABBA deadlock between
-> device_lock(&pdev->dev) and apertures_lock when probe defers?
->
-> simplefb_clocks_get(), simplefb_regulators_get(), and
-> simplefb_attach_genpds() run after this point and can return -EPROBE_DEFER
-> on Device Tree systems.  When probe defers, really_probe() runs
-> devm_aperture_acquire_release() while still holding device_lock(&pdev->dev).
->
-> If devm_aperture_acquire_release() reads ap->dev before a concurrent native
-> GPU driver enters aperture_detach_devices() and clears ap->dev, the two
-> paths lock in opposite orders:
->
-> CPU0                              CPU1
-> ----                              ----
-> lock(&pdev->dev.mutex)
->                                   lock(&apertures_lock)
-> lock(&apertures_lock)
->                                   lock(&pdev->dev.mutex)
->
->  *** DEADLOCK ***
->
-> CPU0: __device_attach() -> really_probe() -> device_unbind_cleanup()
->       -> devm_aperture_acquire_release()
-> CPU1: aperture_detach_devices() -> aperture_detach_platform_device()
->       -> platform_device_unregister() -> device_del()
+Fixes: 8ae5b1d78d4a ("drm/amd/display: Respect aux return values")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
+build; Gemini helped audit the warning and draft the patch.
 
-This is quite non-obvious, but looks real at the first sight. I'll think
-a little more about it and probably will do as Sashiko advices below..
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+with a mocked dce_aux_transfer_raw() returning AUX_ACK: before the
+patch, dce_aux_transfer_with_retries() returned true with payload->reply
+still pointing to its dead stack variable (object_is_on_stack() ==
+true); after the patch, payload->reply is restored to NULL.
 
-> Both simplefb and the native GPU driver hang during boot, and any later
-> driver acquiring apertures_lock blocks as well.
-> Moving clock, regulator, and genpd acquisition ahead of
-> devm_aperture_acquire_for_platform_device(), as simpledrm_device_create()
-> does, avoids publishing the aperture across -EPROBE_DEFER since none of
-> them use info->screen_base.
+ drivers/gpu/drm/amd/display/dc/dce/dce_aux.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+index 4abf51c8ab52..ae959247b295 100644
+--- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
++++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+@@ -993,8 +993,11 @@ bool dce_aux_transfer_with_retries(struct ddc_service *ddc,
+ 					payload->write_status_update = true;
+ 					payload->length = 0;
+ 					udelay(300);
+-				} else
++				} else {
++					if (!payload_reply)
++						payload->reply = NULL;
+ 					return true;
++				}
+ 			break;
+ 
+ 			case AUX_TRANSACTION_REPLY_AUX_DEFER:
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
---
-Best regards,
-Mikhail Rudenko
