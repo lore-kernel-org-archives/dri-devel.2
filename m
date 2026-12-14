@@ -2,44 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF68606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271A2606A329
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnJpRphO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2yAuBGs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 55C0410F690;
-	Mon, 14 Dec 2026 14:07:56 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A243710F68F;
- Mon, 14 Dec 2026 14:07:49 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 55BD140BC4;
- Mon, 14 Dec 2026 14:07:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8011F0156A;
- Mon, 14 Dec 2026 14:07:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797257269;
- bh=5HEZJGdu3YX/X7tLsJ0fIsFuHoIFuxENHI4s8pNyanc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JnJpRphOh5fMIIVo0fBXwKQjZQi/veD0Uadk14qAGXY9rFCRgxWtCb0YTajdNihXv
- nXR5WhpkwVJGZZftifx3HyxfKogGQggwDX4wd55XoP9VP6qSMIOGn8NS+FZoP32QO8
- KcwZxA6TEdWGGhAN9M9ziY/cC60g9C6jrQ3kSrDYkryo8m7TRF5O3uJxwJJy1g/E2A
- N24241pQAbmu/bJdWx1CdeBghK9ie8sKUctIgQH53L8fJnyjLF3VVQ+LXz4BwNVxip
- RPdF+ZwB4BoG3N49f51Wg4moUkXwMEMulR39nYJf8Q2byAtVfFCBzXSPi5SHx7FYzS
- i5Lf3azVqMWbQ==
-Message-ID: <sashiko-outbox-268669@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdgpu: don't miss job errors hidden behind later
- queued jobs
-To: "Craig Andrews" <candrews@integralblue.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261213193223.66958-1-candrews@integralblue.com>
-References: <20261213193223.66958-1-candrews@integralblue.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 931EA892A6;
+	Mon, 14 Dec 2026 14:12:10 +0000 (UTC)
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com
+ [209.85.167.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3408F892A6
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 14:12:04 +0000 (UTC)
+Received: by mail-lf1-f50.google.com with SMTP id
+ 2adb3069b0e04-5be3cff0f6cso3184901e87.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 06:12:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797257522; x=1797862322; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=OqUIaZZeBiaZS49bzb6L7zdkTzKldhrxgUxme708oDA=;
+ b=Z2yAuBGsiGWp9UT/PvR/lsG4bzzEg0ujteyF3+bWHvMHQAaOQrEqwUVgh0grop77yh
+ wZzDcfUy3JbjOTmw53datIQEoqgC/aN+S78OKjaaEjS91383i31awuZ3THKsktUvWxOZ
+ xdYNq0AJf7zY60opb34ezQR2HySzAXtUBmiFb0qkfqxz8WAHPC37JGB+NzIwuJv6yY38
+ CWJDlQCVImWTa8KZedqmh1i+q49llOkt41EtMmEZsrAv8hyRzKHhVkjP61KsoXWWiT9O
+ JA9nMXpH/N1C2IwDPgvprGi3jJWPd0TfRP5CBPmMMWdT1pp5r4n8ZOEwKajDNA6K5IrP
+ ZB5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797257522; x=1797862322;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=OqUIaZZeBiaZS49bzb6L7zdkTzKldhrxgUxme708oDA=;
+ b=0orNSFEecjLwApNd9hkIEnZxqIUp3nfVepl+hTjv8L8VovFqOBy7UR3sbZeHmK1bmd
+ GVX7eAbCrZhL8+Yf5eNVRmXhbSxFU3u79VC/3uy8XqBE31dbfvT8zBQQGeT7wJyRefLY
+ 7qCivhIr6qmih8IdmPHru0ctsFN9CTu7GDxp32btHY4sF/3Gy160TJBhhtFX0CxiX/Oz
+ LspziyeJmlWPHuK52KaimYbiDPEl++Yu+u+kg64f95QcAta0HVfI6cY90cZGCZPajTLI
+ dYKzaGXGPVh+kNyqS7fBuzB2mqmuDQk6xyC7TACNhUYIG1ZaagYEn5WZ1gF8KGw3qiaM
+ 9PXg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFu20wghEzPHCdW3i1BYlD21q0ZKxUaEhuOwYVvlSuyQhUQ66mK42b7pDz/YuA73RWIvPhunc30s9A=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFrpUKB+KBeru25hO7fd5fT2xwfKzXZY6EG2rQ+J8zd7vdzAQCv
+ 0CWiqYRhPMD0xyK0vZXp4PBpzYoKy+94I5ZIYihw50GCCNkd9Wdtctk+
+X-Gm-Gg: AZFdTZfK4Mn25yTNcDnuIJGheyGeUKFIdeT+HSxzg1vZNs9x98FUmJLCct9e65A8jRv
+ XvgQqt+xHi/ypT8OzA1XRFGSss3XuCiH5zgWwcN2ynK6oJzlVAAZqjuQQB0lmcaKUS7XlD4Y8Sk
+ YPfKXykGJRT2g7kkMl+xM4V/GNWOPXTPlyUpifJkDeh4RlmAs81E98NdNsIWOr4+CnT9Yhjp/7Y
+ sZA/A+AfYCxvK1F11ameWZ8235o1R0IfcGLxoPBJ0wJ/WEvfO5XgmkXe7FSYcr6JSJflv1McUqi
+ LGlfBKKPB+pSqSpSsNp9d3KHF/vwgHZhpyRt/cH3EYGuaQmOniQPbk/WjSl/cY6Yhmrg9n1X2+h
+ 3zPLYOgZWjQGdUn2NKD5v5qsqnSAU5xTSFSG+sgwTWvpJ9AkqoL3tvKPv1xk7Ijk0/hGdT1INbE
+ uZl8vGE2LF7ybFO3TTXDfieKMwrrOp1JOMhfaOoODVbsFKm9phjZk/LzE6IIYzKRLv4QVsPFDe0
+ sszBycboXXbFiO1WOhFGmGdVHFDCq2l98o6xwfEa/Tmd8REQAbyOlqoCOLxna3ePopZsYsYmjvx
+ nben9+MLuKzQxyPZsErf/1D2DsCZsHFOvCWIm8wBK2gVXH+Sbz9ouuMmjiAx/PUjlx+YjZTJRUl
+ gw7H1r6cqWq5+YoEL8uKJwNESGzWA8f09WvqIekJXEDgCvMULPZPeQS46RmMlMayc6YDa5CsvrK
+ g00lfV/dcpN7fSDA2FHAsRB3IKQUG7bQnL2y3VMyVQ5lgFm9Ex/Ozl
+X-Received: by 2002:a05:6512:230a:b0:5c3:9e8c:3f7d with SMTP id
+ 2adb3069b0e04-5c51897cf65mr1628405e87.55.1797257522154; 
+ Mon, 14 Dec 2026 06:12:02 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+ by smtp.gmail.com with ESMTPSA id
+ 38308e7fff4ca-3b5bebf9e04sm11300801fa.6.2026.12.14.06.12.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 06:12:01 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <quic_abhinavk@quicinc.com>,
+ Douglas Anderson <dianders@chromium.org>, dri-devel@lists.freedesktop.org,
+ phone-devel@vger.kernel.org
+Subject: Re: [PATCH] drm/panel: novatek-nt36672a: Make use of
+ prepare_prev_first
+Date: Mon, 14 Dec 2026 16:11:44 +0200
+Message-ID: <20261214141144.81485-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru>
+References: <20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:07:48 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,165 +94,28 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/amdgpu: amdgpu_ctx_add_fence() evicts errored fences in
-  full queues
-- [Medium] drm/amdgpu: wait and export ioctls abort early before running
-  jobs finish
-- [Medium] drm/amdgpu: hot-path ring_lock and O(N) scan in
-  amdgpu_ctx_get_entity()
-- [Low] drm/amdgpu: amdgpu_ctx_entity_error() selects arbitrary errno
-  from ring
-- [Low] drm/amdgpu: unsignaled fence->error read races with
-  dma_fence_set_error()
---
+On Mon, 14 Dec 2026 00:46:03 +0300, Alexey Minnekhanov wrote:
+> The DSI link must be powered up to let panel driver to talk to the panel
+> during prepare() callback execution. Set the prepare_prev_first flag to
+> guarantee this. Errors without this patch look like:
+>
+> sending dcs data ff 22 failed: -22
 
-commit c6044459c44fb6ee8561c2c5bf275f1017b84866
-Author: Craig Andrews <candrews@integralblue.com>
+Tested on the Lenovo S5 Pro (SDM636, Tianma NT36672A panel), with the
+driver from next-20261211 built as a module for a 7.3 kernel. The S5 Pro
+panel entry is not upstream yet; I will post it shortly.
 
-drm/amdgpu: don't miss job errors hidden behind later queued jobs
+Without this patch the first init command fails as above. With it the
+panel comes up, and three screen off/on cycles went through with no DSI
+errors.
 
-This commit adds amdgpu_ctx_entity_error() to scan centity->fences[]
-under ctx->ring_lock in addition to checking entity->last_scheduled, so
-amdgpu_ctx_get_entity() still reports an earlier job's error when later
-jobs have been scheduled behind it.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_ctx.c
-> index 2f03492336956..ba87a785c0415 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-> @@ -439,6 +439,31 @@ void amdgpu_ctx_fini(struct kref *ref)
->  	kfree(ctx);
->  }
-> =20
-> +/*
-> + * Return the error of a recent job on this entity. Checking only the la=
-st
-> + * scheduled job is not enough: when more jobs were queued behind the fa=
-iled
-> + * one, last_scheduled no longer has the error. A submission rejected he=
-re
-> + * adds no fence, so the error stays in the ring.
-> + */
-
-[Severity: Medium]
-Can an errored fence still be evicted and lost when the queue is full?
-
-amdgpu_cs_ioctl() calls amdgpu_ctx_get_entity() in pass1/pass2, before
-amdgpu_cs_sync_rings() blocks in amdgpu_ctx_wait_prev_fence().  With 32
-jobs in flight, Job 33 can pass amdgpu_ctx_entity_error() before Job 1
-times out, then wait on Job 1's fence.
-
-When Job 1 fails with -ENODATA, dma_fence_wait() returns 0 because it
-ignores fence->error.  Job 33 then calls amdgpu_ctx_add_fence(),
-overwriting Job 1's slot and dropping its fence, so the error is lost
-and userspace keeps consuming incomplete results.
-
-Latching a sticky error on the entity or checking other->error in
-amdgpu_ctx_wait_prev_fence() would keep the error from being evicted.
-
-> +static int amdgpu_ctx_entity_error(struct amdgpu_ctx *ctx,
-> +				   struct amdgpu_ctx_entity *centity)
-> +{
-> +	int i, r;
-> +
-> +	r =3D drm_sched_entity_error(&centity->entity);
-> +	if (r)
-> +		return r;
-> +
-> +	spin_lock(&ctx->ring_lock);
-> +	for (i =3D 0; i < amdgpu_sched_jobs && !r; ++i) {
-> +		if (centity->fences[i])
-> +			r =3D READ_ONCE(centity->fences[i]->error);
-
-[Severity: Low]
-Is reading fence->error here a data race on unsignaled fences?
-
-dma_fence_set_error() writes fence->error with a plain store outside
-ctx->ring_lock, and the dma_fence contract only guarantees fence->error
-is valid after the fence is signaled.  Checking dma_fence_is_signaled()
-first (or using dma_fence_get_status()) would avoid the KCSAN data race.
-
-> +	}
-> +	spin_unlock(&ctx->ring_lock);
-
-[Severity: Low]
-Can this return an arbitrary errno when an entity has multiple failed
-jobs?
-
-amdgpu_ring_set_fence_errors_and_reemit() sets -ETIME on the timed-out
-job and -ECANCELED on later in-flight jobs of the same context, so
-checking drm_sched_entity_error() first lets -ECANCELED mask -ETIME.
-
-In addition, centity->fences[] is a circular buffer indexed by sequence
-number, so scanning from index 0 stops at an arbitrary slot depending on
-wraparound rather than oldest-to-newest order.
-
-> +
-> +	return r;
-> +}
-> +
->  int amdgpu_ctx_get_entity(struct amdgpu_ctx *ctx, u32 hw_ip, u32 instanc=
-e,
->  			  u32 ring, struct drm_sched_entity **entity)
->  {
-> @@ -471,7 +496,7 @@ int amdgpu_ctx_get_entity(struct amdgpu_ctx *ctx, u32=
- hw_ip, u32 instance,
->  	}
-> =20
->  	ctx_entity =3D &ctx->entities[hw_ip][ring]->entity;
-> -	r =3D drm_sched_entity_error(ctx_entity);
-> +	r =3D amdgpu_ctx_entity_error(ctx, ctx->entities[hw_ip][ring]);
-
-[Severity: Medium]
-Does replacing drm_sched_entity_error() here regress hot-path latency
-and lock contention?
-
-Once a ring fills, centity->fences[] entries stay non-NULL, so every
-normal amdgpu_ctx_get_entity() call now takes the context-wide
-ctx->ring_lock and chases amdgpu_sched_jobs heap fence pointers whose
-error field shares a cacheline with flags and refcount.
-
-Callers invoke amdgpu_ctx_get_entity() inside loops, including once per
-IB chunk in amdgpu_cs_pass1() (up to 192 for GFX), per dependency in
-amdgpu_cs_p2_dependencies(), and per fence in AMDGPU_WAIT_FENCES, and
-amdgpu.sched_jobs has no upper bound.
-
-Latching a sticky error field on the entity when a job fails would keep
-amdgpu_ctx_get_entity() O(1) and lockless.
-
->  	if (r) {
->  		DRM_DEBUG("error entity %p\n", ctx_entity);
->  		return r;
-
-[Severity: Medium]
-Does returning an older job's error here cause wait and export ioctls to
-abort before a still-running job finishes?
-
-When Job 1 soft-recovers with -ENODATA while Job 2 is already executing
-on the ring, amdgpu_ctx_get_entity() now fails immediately before
-amdgpu_cs_wait_ioctl() (AMDGPU_WAIT_CS) or amdgpu_cs_get_fence()
-(AMDGPU_WAIT_FENCES) can reach dma_fence_wait_timeout().
-
-Those ioctls return early while Job 2 is still running on the GPU,
-breaking userspace synchronization before buffer reuse.
-AMDGPU_FENCE_TO_HANDLE also fails to export Job 2's fence, and
-amdgpu_cs_p2_dependencies() fails unrelated contexts depending on Job 2.
-
-Wait callers already check fence->error after waiting, so limiting this
-error check to CS submission would avoid the UAPI regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213193223.6695=
-8-1-candrews@integralblue.com?part=3D1
+Tested-by: Andrey Derkach <gabin278@gmail.com> # Lenovo S5 Pro
