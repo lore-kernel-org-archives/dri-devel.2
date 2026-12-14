@@ -2,47 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90679606D19C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC837606D1A7
 	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcFoSXST
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4Gsdf7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF98510F3A0;
-	Mon, 14 Dec 2026 09:08:36 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AEE1C10F3CA
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 34B2910F3CA;
+	Mon, 14 Dec 2026 09:08:37 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B5E6410F3B9
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CBEC44537E;
- Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DD71F01823;
- Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 399E261F59;
+ Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3322B1F031C7;
+ Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797239279;
- bh=cqPgkCcivdi21+RELwpdrqnxDtm6ZZ4XWlMv0DrCUzU=;
+ s=k20260515; t=1797239284;
+ bh=8eoP2rnnqB6p3TKhNyFfQhO4O1XHQlfq0yychlHqAxY=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=UcFoSXST0ERN1gDCVjF8deyY8G+XGejpiAhXtCj2OTsFvIlxSZQVuwvNXmTlFtzV5
- D7EZIXXYGaaG3Dsae4SzEdYkLXgIKcvG1bSK7yyVA1Xjfx9VN4urX1sTSJt1u58+lw
- tMLRNRWgNTdOm391d36Lt4LxSU6g9uMuq/fL53k4YFECFH7UXfwij5+lu6eibUMJkF
- sH5QkjTn6Xa7EDV7lPaalZIJ+9qEwlyBOYf5LAG1khaaWXC6a0hG6rlX/bGrXwtajV
- w2OeR+UXpJRFbh5qAckwVbRsQRM1TyMC3a5RA1Oi+/i1REjLltEMOUnQgk/J8dmIpK
- 3MqAkHPESLo4A==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+ b=IW4Gsdf7FvJzv6pJaaSshNkQC7+1WkkujEwBsYn1ij/3eO9kG3WEQ7XJCHgCL6Y43
+ WfIybQZDPDWgHAlR8kyNVAE8ZNMaFc6PuasA20bFJlei78hAq9iZGTbWqb+sNvGWrZ
+ quJUbHvCJALA7POw4ErcilKpxRs4kF+1YDPY0V25QP/xivvwWISSDdDkbR/ifeeQFY
+ p9lOauxVqErlj9iYSoprwKKMfZyuvaqhxm/zg+QCWq4vvKcaRBDkW28dF/4oWso6nl
+ z0HPYsvzHy+9qcQcVmhGTEu4ByxV8EYW0s6nmFle4iCiCa/QXs7A5wiANkTaKkBfX4
+ ZaeJGq7J8r9+g==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, 
- airlied@gmail.com, tzimmermann@suse.de, stable@vger.kernel.org, simona@ffwll.ch,
- dri-devel@lists.freedesktop.org, mripard@kernel.org
-Subject: Re: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
- probe succeeds
-Message-ID: <20261214-daft-rustling-rat-9e4b54@quoll>
-References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ linux-rockchip@lists.infradead.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Andy Yan <andyshrk@163.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, 
+ Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Damon Ding <damon.ding@rock-chips.com>, 
+ linux-arm-kernel@lists.infradead.org, Maxime Ripard <mripard@kernel.org>,
+ stable@vger.kernel.org, Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>
+Subject: Re: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs exist
+Message-ID: <20261214-burrowing-macho-gorilla-6fdb7c@quoll>
+References: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+In-Reply-To: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,75 +65,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 21:53:42 +0800, Yuanfu Xie wrote:
-> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
-> sysfs attributes from inside komeda_dev_create(), but only assigns the
-> device driver data after komeda_kms_attach() succeeds.  The show
-> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
-> while dev->driver_data is unset, so a user reading one of these
-> attributes during probe makes the show handler dereference NULL:
-> core_id_show() reads mdev->chip.core_id at
-> NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
-> config_id_show() and aclk_hz_show() have the same problem.  Observed on
-> a fabricated Mali-D71 platform device during module probe:
+On Sat, 12 Dec 2026 11:00:29 +0800, Yuanfu Xie wrote:
+> vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
+> vop2_isr() consumes valid. devm_request_irq() at
+> drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
+> the handler is on the interrupt line as soon as the call returns, and
+> that line is also used by the IOMMU. The fields the handler reads are
+> still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
+> and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
+> written by vop2_create_crtcs() at :2904.
 > 
->   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
->   Read of size 4 at addr 0000000000000014 by task cat/96
+> The handler's only guard is
+> if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
+> runs at :2947, so inside this window disable_depth is 1 and
+> pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
+> guard does not return, and the handler runs on with the uninitialised
+> data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
+> complete() on the zeroed vp->dsp_hold_completion, which follows
+> wait.task_list.next == NULL and reads NULL - 8; when it has
+> VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
+> interrupt context. With neither bit set the handler still drops a
+> runtime-PM reference it never took (pm_runtime_put() at :2441), which
+> underflows the usage count. From a KASAN test kernel, with the driver
+> built from the unmodified source as a module:
 > 
->   Call Trace:
->    <TASK>
->    core_id_show+0x1f/0x40 [komeda]
->    dev_attr_show+0x3b/0x90
->    sysfs_kf_seq_show+0x129/0x1b0
->    seq_read_iter+0x2a3/0x7d0
->    do_syscall_64+0x11a/0x610
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
+>  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>  Read of size 8 at addr fffffffffffffff8 by task repro/84
+>  Call Trace:
+>   <IRQ>
+>   complete+0x5f/0xe0
+>   vop2_isr+0x4c7/0x520 [b155_vop2]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   </IRQ>
 > 
->   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
->   CR2: ...
+> Register the handler after vop2_create_crtcs() has run, and make both
+> pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
+> treat a negative return like the disabled state they test for, so a
+> handler that does run in the window returns IRQ_NONE. A failed
+> devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
+> already provides, so the CRTCs are torn down before the component
+> devres group is released.
 > 
-> Register the group through the driver's dev_groups, the way
-> malidp_drv.c does, so that the driver core adds the attributes only
-> after ->probe() has succeeded, when mdrv->mdev is fully set up, and
-> removes them again before ->remove() runs.  No sysfs read can observe a
-> half-initialized komeda_drv any more, and the attributes are no longer
-> created and removed on every -EPROBE_DEFER retry.
-> 
-> Set the driver data right after allocating mdrv, before
-> komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
-> callbacks find it, and drop the now duplicate store at the end of
-> probe.
-> 
-> Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
-> Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
+> Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Register the sysfs group through .dev_groups, so the attributes appear
->   only after ->probe() succeeds and are removed before ->remove(); the v1
->   NULL guards are dropped as dead code.
-> - Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
-> - Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
->   sysfs group and the aclk_hz attribute.
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
-> Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
-> out-of-tree from unmodified sources and the window widened by a 1500 ms
-> kretprobe at the return of komeda_dev_create(): reading core_id in that
-> window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
-> widening also faulted in several runs; with the v1 patch the read returned
-> -ENODATA and probe completed without warnings. v2 compile-tested with
-> default and W=1; v2 runtime negative control was not rerun.
+> Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
+> from the unmodified source as an out-of-tree module, bound to a stub
+> platform device whose register window is reserved RAM.  A kretprobe on
+> devm_request_threaded_irq() held the probe thread for 2.5 s while the
+> stub's timer raised the shared interrupt every 100 ms and the fake
+> VP_INT_STATUS word was 0x60; the unmodified module reported
+> "BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
+> the stack in 4 of 4 runs, each ending in a panic in interrupt context.
+> Without the kretprobe the window runs from devm_request_irq() returning
+> at :2900 to the per-port init_completion() at :2645 near the end of
+> vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
+> :2529, the OF graph is walked at :2534 and :2541, the planes are
+> initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
+> :2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
+> an IOMMU interrupt arrives anywhere in that interval on real hardware
+> has not been measured.
+> With this patch applied the same test bound the driver with no report in
+> 1 of 1 run. checkpatch --strict is clean, and the patch applies to
+> master b3b75d4f18c4.
 > 
 > A reproducer is available privately on request.
-> ---
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
->  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
->  3 files changed, 12 insertions(+), 10 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
