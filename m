@@ -2,80 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3ABD606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2152606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cjlvM+yA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivrsQyEF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C68D810F880;
-	Mon, 14 Dec 2026 17:23:42 +0000 (UTC)
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
- [209.85.218.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 094F810E599
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:26:00 +0000 (UTC)
-Received: by mail-ej1-f46.google.com with SMTP id
- a640c23a62f3a-c55e81a5ecbso219639766b.3
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:25:59 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2785D10F883;
+	Mon, 14 Dec 2026 17:23:47 +0000 (UTC)
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C003A10E7A4
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 12:32:00 +0000 (UTC)
+Received: by mail-dl1-f44.google.com with SMTP id
+ a92af1059eb24-170135e43c7so5548620c88.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 04:32:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797157558; x=1797762358;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
- b=cjlvM+yADILkYWtqRQ3tJa2aaMqEbPxEGKEz/3NF36iOf9TchbuH93I1TyL0F99Dqg
- lOornpfTZSLYdySEOTJAjGG3gIoG0qiylmC8ZNL2Bt3q9lT8bXpq1DYaUCAEiSLLrgFO
- 2qfwmpq/4pUyetch2Ve64i83oX2e0dcljSb23OKNcYWvRX3Bmr4cP+F+66o0NftybYFK
- JOy4nG93tH3/+xaObIgff5r5BeCUrIcjAAJ/kcZ3Gxhe6FOZEH+zsS4eLh6s/XrrlAAc
- Ms4f2w35wF7jrqGett2H3ZNv23UaFmz9ry9cYUFzNCqt44K7/b2EH/SZzq7ybSsAfNHf
- 2s9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797157558; x=1797762358;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797251520; x=1797856320; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
- b=tU8kM3qXSVKkrcE+oIVXIcghuM3sAZq0SEnQzsc3y9F/18QWJQVHKXoxfaNXqAMfqW
- y2DvMD+nP3DorSOTrW8n7vqCgZzUJB8c2+UENYBrjnFiogx3/chR9mYhjCeXMEQb3JBh
- P0ZPYSO8qkNYqhdc0RJNo7ALz9boE+ZhqAjChhX8Vo17IaM6lGrqFsvFAVbqVnErZsWc
- kCo/tmkSlKUVjBlHMkV7UjvcfreMstpGTwH91G/sWwF0isxzuBnGdHhDlZ0V04lIVr5G
- Nq+oXCnaCA3xaoFJj2f/uKedKZdPvIIVJ1VhaitgGqWx0NVaL4xBIhSg9KvbTnzSjZtu
- JHqg==
+ bh=ZP/Q7ACUUWf7OOumK8PewUROPKDBXS9O7bqm4ervPlI=;
+ b=ivrsQyEF7S00t2dM0ve/Ndwu+WbE4HXaKZi9FNu6engFIB7DyKO+h30GatSyRCJOsQ
+ BCvAKNzF65dBtUBvqQ+44pJYucAzdsMKEZeZZNyrl2UecNDhTx9x87AXwNKAIKK5gIkz
+ tgOrSgGxtkvjDd9M2v+PZkW1F0wsQgb6aByQKcwtSM+846g74R9l2y9+nlkPxt8/acOn
+ WTN1inrkKwKbPKYRMO/om77YPykmWFxGBOnVxnq+Ilkh4tjsNsWGTc+GGQGLran7nI3p
+ eak2fVWnHlV/IAfpRSKiKWPwtv/pvRR1aGLm1vWaqQ8nflBwXs1fo0nQZSbky3KjD0gR
+ aV7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797251520; x=1797856320;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ZP/Q7ACUUWf7OOumK8PewUROPKDBXS9O7bqm4ervPlI=;
+ b=W9IW0mS0HWogfN/oRtwuLbM1IlwEyAoGnoGFY8S8U9usPG8KvAuzZDs+uIMkWG1Y/C
+ uRKtL1o4aUdRfALvkp+2SEVjUBrxTdORbf+Xeyclr47gt+IHkaUbZQTGD9fSbszOxzlG
+ ylRzyhurPa7bNKqebfLAiLs/3Y3JixgF5c22pMRHE4vKCZVbBYjt0U+Ma9HY47uD/DMA
+ kUtxM2vOP/XC7UGQ4hv5httX1d3kVtYrKDf1rYTglQKjLDNiPPhBrchGeoX1jvVywEPI
+ 5y1DY1Tf7Uztjj2+H8lKxB/Ut7gklkiJBSfygBalvOrkd2nDCOsKse5NsHq5FyQpBdtu
+ PkTw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEEOtX8rwtRNvKDtF9ks0+29U7aspTUsOHg6kQt1xwqIyYxguPeMtP4X6hPkHW6OwUso7wWCy/HiMo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG9U1WoHx1pGmYgoEqutfBDtQC0pdtCmhX3RJ1XFvQk0+Ccnc8u
- rWyxeWmkucnXdFVsz7HYqUMLJaUKYu7hzborBHi5PdIMiMpTcpaIBpknMBBsWbOL8EY=
-X-Gm-Gg: AZFdTZeOxFr3marVtPHCha061k+oGFCTch40rYUh0vo3u0uOjv8bFCzs96yv+5ljng5
- NIesTEZVL166rJhw3bF8/X23O5p74BdqOSh5/ruNp6cyqqqdIWKSFarYXDTbrrHYXhNTuPTB8oG
- 545M5JFsWUDn6OSheLGq+DuMCRo0s1QsObINGtPBdNYa6NuzE8rOqmhZiKFuQee0KsSgd6Yw0xu
- oKZADKX723Vy9GkwxezfUdrm+LrwHf/N5jjMEOT/9LXTIJZQgLgFoCniFaDp72m+xDwTaTH+bI4
- TZnPNMKP3ESxpzwJ4ZfhFnrvRxNY6QoBVnhZpBUoW8jSoGR9wLSouhSCEAi6h8sKhPYIfbOG8ED
- MrjuBReUBKSXqbq9rIdu948rjDji4W/v0PCRINW4V0GeZ/ztIBZVorB5TQOV+q3URmYjVdr8mzu
- OYZU0bmPjT0+vyLiI4PHJM+9PpHMVV0QhCvnu5WSzrgIAO2LEKfLQTIILkTUg9K/41+L+3u42X/
- Fh/LI2Rpl4UXNLLZ4UKb+OYRIcmxtMaqrR4LyD8nvRx7K714f2RSklYEewG3i+Ynn/UAtC15ngJ
- LHKYnMQ7OLB7Q5vgSY9wM4Vy
-X-Received: by 2002:a17:906:730f:b0:c55:78a0:cf5 with SMTP id
- a640c23a62f3a-c55f39aef10mr195321666b.36.1797157557909; 
- Sun, 13 Dec 2026 02:25:57 -0800 (PST)
-Received: from zephyr.int.serkovo.ru ([169.40.129.30])
+ AL+hErFrIv4xwwpmxczZuJNoikEpumHXxwtoKcW9Ib2ElsZalMcC09gDyL5W/GppybosWnDm94uPn4hqK+E=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+ZW6SQO6cxu/tKPlCLKQwz3XiycNrOqpB2CR+4FWxOzJ7V3kQ5
+ 8TErd0eP0m7goyUYFUDHpjFEtaI82NupjVFXtIZUJJ/FcF31Ywe/OkkH
+X-Gm-Gg: AZFdTZcBwE9DY7GfuohXkZjww+tkOS0G5AVy+5KPNj2iwikrWGPooYkQE2RNIwc+Fz4
+ 1DHah1dye1q9Pd/BY3YH1OpacCEKXvWx7P6oVMfbd3tpzKDp+pwtkaE6PCeGQ+nHvGlabPKRAni
+ zAsD8wshVKfGeVhQOzZrBGIwjUr14Xhedbqptt/yWmHVo0IqsfGXI/BtLQ9M8QoYSpry+f/TGnv
+ 0PWU77A+hAnxASQHj3LXjoFyCMFZao/uFO2o4wF7aftR/s+zfJ5OspCXUJulEzS4wHHo/w5R71O
+ jLRzhpLdJdDrAEH5XxWcHDMDwZLXhVhqWVitrbewnMPQVq25u1ccYI0b5WtlZTS2Knps04he0u+
+ Nidxx6ceNuLHfR+cknqKWa52RTcgIq6YAtP7Eg1n0fhK/TBiW9AbmmC1P/h3x+YVUbsVJaIHJ/R
+ Cg8FjfIl6yjO2dScReJhV34WTPU5zczCrskwY16HPpL2qe8cAi7vt3gEzmS8/K4I0GF/y7U753U
+ 0Arimbck/TkAhC0B6ojTI/5c8E2nHy+tpJhED0RCREuDXyZ2gznhrswt1UXIa9OcAaJBJkgmX/G
+ aeGDdjJylNHJ4H3j0pl9Kqm8hjnGlZFJ6LeYm6lGqv9/YUjkkboxKz/m21B0K5TsmCHGPBaNScT
+ S
+X-Received: by 2002:a05:7022:b055:10b0:1b6:195b:e772 with SMTP id
+ a92af1059eb24-1b6252bbab5mr5124691c88.22.1797251519923; 
+ Mon, 14 Dec 2026 04:31:59 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c56017b6811sm53230166b.49.2026.12.13.02.25.54
+ a92af1059eb24-1b622170382sm21393173c88.15.2026.12.14.04.31.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:25:57 -0800 (PST)
-From: Roman Linev <admin@mswin.me>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
- jonathan@marek.ca, freedreno@lists.freedesktop.org,
- robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org,
- abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
- marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch
-Subject: [PATCH 0/2] arm64: dts: qcom: sc8180x: Correct the DSI PHY revision
-Date: Sun, 13 Dec 2026 13:25:47 +0300
-Message-ID: <20261213102549.870390-1-admin@mswin.me>
-X-Mailer: git-send-email 2.56.1
+ Mon, 14 Dec 2026 04:31:59 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Sidong Yang <sidong.yang@furiosa.ai>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/7] accel/rocket: Reset the core before detaching its
+ IOMMU
+Date: Mon, 14 Dec 2026 12:31:23 +0000
+Message-ID: <20261214123125.1896111-3-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206-rocket-fixes-v4-2-75a6279bce98@gmail.com>
+References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
+ <20261206-rocket-fixes-v4-2-75a6279bce98@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -91,36 +97,22 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the Huawei MateBook E Go 2022 LTE, both DSI hosts bound but the
-panel displayed noise. Selecting the v4.0 PHY configuration restored
-readable 1600x2560 scanout at 60 Hz. A probe-time PLL warning remained.
+Hi Arun,
 
-The generic PHY binding already covers this configuration, but the
-SC8180X MDSS binding restricts both PHYs to the v4.1 compatible.
-Patch 1 updates that binding and its example while keeping the old
-value as deprecated. Patch 2 switches both PHY nodes to v4.0 without
-enabling them. Can both patches go through the Qualcomm tree after
-DT and display review?
+SIGKILL during MobileNetV1 inference on an RK3588 laptop, v7.4-rc6
+with the whole series: 40 kills with no job timeout, no IOMMU stall and
+no iommu.c:157 warning (without the series: 8 timeouts and 7 warnings
+in 10 kills). Details in my reply to the cover.
 
-The visual comparison used local overlays on Ubuntu mainline v7.4-rc3.
-A separate RAM boot on linux-qclaptops b46f2b89ca3d used patch 2
-unchanged, with both board PHY overrides removed. The live DT showed
-the v4.0 compatible on both PHYs. DRM reported DSI-1 connected and
-enabled with an active 1600x2560 mode at 60 Hz. This second run had
-no independent visual check.
+Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, SIGKILL during inference
 
-Host checks covered the binding and the Primus and Flex 5G DTBs.
-Neither board enables these DSI paths.
-
-An OpenAI coding assistant compared the sources and hardware records,
-prepared these changes and messages, and ran the host checks and
-the automated RAM boot.
-
-base-commit: 90a44fb36062b767370792952417b1bf5ba729dd
+Thanks,
+Weihong
