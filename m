@@ -2,71 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA500606A338
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 15:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7FC606A681
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 15:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h92FrpHY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkaio0b+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 204E310F73A;
-	Mon, 14 Dec 2026 15:18:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 77D6210F757;
+	Mon, 14 Dec 2026 15:18:39 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 550D810F70C;
- Mon, 14 Dec 2026 15:18:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6187110F738;
+ Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 27BE94367B;
- Mon, 14 Dec 2026 15:18:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D981F01568;
- Mon, 14 Dec 2026 15:18:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 496934367B;
+ Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB5A1F01570;
+ Mon, 14 Dec 2026 15:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797261499;
- bh=OjbrA4pPW0HuC3lVKEH9nWre+ULdu7fy2w8zwvwuJfU=;
+ s=k20260515; t=1797261513;
+ bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=h92FrpHYb5wozgenWyAau7oSqxa4nbXJbgD89bCaFRJek+53aoaCGMiZXX6Yaw7Hh
- 03e/3MNeL2yYKBKUc+F54d9lIHwfF5t4BRNDnRU4vvbILSeIPDcW5l28xRIY7kT0Wx
- /2WxduulXlraKakI6dv9oIuaW/FtkQYySH1bkplsRR3985z3yjvE/kVxqmkLNnk1fd
- g8OuCJNWj1U7wrgbCIb5RbfiLZGLrKbfbLzT7JSXP3Qb40qzy8Sz3H5pdFVqwEdBAd
- 1Bu6of58Y9mWYydLHbsTvalM86z1dhnxEdZnV4Q9mtu49bf6eTdh+EuWZkSAfy62PT
- OWNpGZg6v6cug==
+ b=mkaio0b+3Izxu5M6R92WE4PTO1WlYU2kJintiHviC0TPhbg/Qc56j1Yy4fUnGj7Xl
+ NW3HnH4ULXO2ZcFIIK7+LT5gRFyQ+a2LHAvTZecIM4p70+l1yrvJ42IBY1y9JaEXhY
+ z7LB1ShUO5NAISjNxH5avpqkIcbCH1DQhnlYt2/40AvMvcsD3oeZxfXD+qVnNk3271
+ Hw9fvKQ2Lg55/cA9OKo/gEKqshQoKYAyyT7wHJBaup1fgJlMqio0HcA0L17YNEcjAk
+ V9t/WJX9mlK8DQRBHE8N8O98Jqou6CFCIqOZs8i4NgKvP//3d0pHw0jCrDS/3qhzm6
+ tGxebUhxfNurg==
 From: Will Deacon <will@kernel.org>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Krishna Manikandan <quic_mkrishn@quicinc.com>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>,
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
- Muzaffer Kadir <muzafferkadir@mainlining.org>
+To: iommu@lists.linux.dev,
+	Rob Clark <robin.clark@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kernel-team@android.com,
- Will Deacon <will@kernel.org>, David Heidelberg <david@ixit.cz>,
- phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- iommu@lists.linux.dev, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-remoteproc@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v9 0/8] Add Initial Support For MSM8952,
- Add General Mobile Shamrock
-Date: Mon, 14 Dec 2026 15:17:01 +0000
-Message-ID: <179725631004.450057.15251488135242131470.b4-ty@kernel.org>
+ Will Deacon <will@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [PATCH 0/2] iommu/qcom+msm: Use identity domain for display/GPU
+Date: Mon, 14 Dec 2026 15:17:05 +0000
+Message-ID: <179725181517.344239.3629707910087543482.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
-References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+In-Reply-To: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
+References: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -89,21 +65,28 @@ X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 22:43:42 +0300, Muzaffer Kadir wrote:
-> MSM8952 is a SoC with 8 core cpu and Adreno 405 gpu.
+On Thu, 29 Oct 2026 14:23:41 -0700, Rob Clark wrote:
+> Similar to what is already done in arm-smmu-qcom, match display and GPU
+> compatible strings to pick identity domain type for them.
 > 
-> Ported without uart connection. ramoops and usb
-> mainly used to debug.
-> USB is not enabled in this series because it
-> depends on the not yet upstreamed (and not developed by me)
-> pmi8950_smbcharger.
+> So far, we have an "evil twin" domain kicking around after drm/msm
+> attaches it's own domain.  Until now, that has been relatively harmless.
+> But it becomes a problem with [1] when we start using sg_dma_len()/
+> sg_dma_address() for setting up mappings.  Which is required to avoid
+> problems with CONFIG_DMABUF_DEBUG (dma_buf_wrap_sg_table()).
 > 
 > [...]
 
-Applied SMMU bindings change to iommu (arm/smmu/bindings), thanks!
+Argh, this caused me quite some grief as it conflicts with ("iommu/qcom:
+Use identity default domains for the MSM GPU and display") by adding the
+same stuff in a different part of the file. You even reviewed that one :/
 
-[1/8] dt-bindings: iommu: qcom,iommu: Add MSM8952 IOMMU to SMMUv2 compatibles
-      https://git.kernel.org/iommu/c/d543f9a0e17d
+Anyway, I think I untangled it all after running into the build failure.
+
+Applied SMMU change to iommu (arm/smmu/updates), thanks!
+
+[1/2] iommu/qcom: Use identity domain for GPU and display
+      https://git.kernel.org/iommu/c/76c5490c99a7
 
 Cheers,
 -- 
