@@ -2,119 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A14606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 23:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6BB606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=FzKEQoJE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SXRrDV2v
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=URTbSu8v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5C09510ECE7;
-	Mon, 14 Dec 2026 23:52:13 +0000 (UTC)
-Received: from flow-b6-smtp.messagingengine.com
- (flow-b6-smtp.messagingengine.com [202.12.124.141])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1116C10ECE7
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 23:52:02 +0000 (UTC)
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
- by mailflow.stl.internal (Postfix) with ESMTP id 55F3D1304FEE
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 18:52:01 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 18:52:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
- cc:cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm3; t=1797292314;
- x=1797299514; bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=; b=
- FzKEQoJEynbjlG0bq9otD/MQraeDF4U0ttBJ/1ZEO5o/zrfCKeq4rxXdbCPfZD1V
- loFsTCia7m4XF+uWYh+JW8++M4iCBWlZzOwUAMZuqA8TUNB4yQ/GJ0sr4NObSfn7
- uzTwvNAo1DnNUk9zLHqolDN7wbP0o5gIZbAqeERCWbOBAvNbuXHsSH/s9FJaWYLu
- 1gbAFgUZ+033oELnoUlAiS615NRF18nJXO4SG7veQXUFoqqTNf2MPsubqcr2CNch
- gxNnjKw7bhfwL/AA/O2ZL7veiBlDifn4jToCqBcD/oPcXAu388ajyv0wYqKdWB+y
- uGrtbFrKucPsdqjiHfl8DA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797292314; x=
- 1797299514; bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=; b=S
- XRrDV2vz3BR/llFKeIfBnQ23UvaV1F74QBP9Pdxnl1Duqa3WHNHyKUtot01KrYti
- AlCqSRTcsD2kDD9XpDVJ+L7NRKPnUiaehzlAuBhwFd5GybCu8hAAfNApgnlSSPZj
- m6wys8Si/YXlg8u/WMk4BvlK+hMqzbH03K9utcGbnLS7RFxa4hXy8RLoeno2EuZM
- oLU5ZzBgm+3apJMGMtpNCyHsA9vkN7iVIVkTI0QuJegVD3PLHAMGFqGq7i5Rq3mh
- ccyk35+cUKXI+P94Ht+S7d08O2V6k6p8/oD3/wJ2t5uHtNzyG49iW+nI+tVdnffB
- Msjtn9sbUBWaRvMGon5dg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797292314; d=shazbot.org;
- mf=PGFsZXhAc2hhemJvdC5vcmc+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm3:rsa-sha256:g6rMqG1nnU5NcK7Tc9uGPvhG79G2zOtFeMUE7H6nOyXKxZA
- YsKUwWIZlDmUBx5VBCMT+o15+vtnFAFhLTdvQWYBsZoI23KzOgA96hN46anqOND+
- +AyIEvdhw4D6TtDNXmiMk11gmiavaPAulOlH9k/2DSqXf0lxA9+CTTtsrSP2BgbD
- bAnPONE68yRI65lb4WU32AJzF4BEPfOjyXq/gN+2e0mFHkoFgHrlzJPVMH16AxlL
- Nc/cB9Iob6CFIf/XMok6MTF1ltjSEXb98OrkjaLK7Ox0yfTDvL5aJBW0RnQoojHV
- DN/UgdJQLMF97xB4ouVHAHBPO/uHlWZAP71lSKA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:+zCTrKbbg2CUSy0tg6nAG7L6lSpzBomaPvnQHaqIdDE=:uf+mhBWxWjTCWozdEyKGIzjPTPkVbkGzjSiMorMhPjo=;
-X-ME-Sender: <xms:GoEga48EINBuRn2O4PPOCwfw7waFMlwgqINcPD7MUXIpPr9mIC8yQg>
- <xme:GoEga36waVoS4T9svywNv2pLrUx2tcAisRHVFcDfkQxobUZoIgZNKCFtL9HknpAEd
- aUYIo52hKQbTdXzkIdidmoVoWOc0vGr4xRn3HT_FnIRhST7c6kmcg>
-X-ME-Received: <xmr:GoEgayZQGBRzoVhv0RevaUIafBcn5jx_NoTBAQgf7QXaKYO7O3QcHzDepTo_WQ>
-X-ME-Proxy-Cause: dmFkZTFP4QrNLD89jV+XBh/i6KtufxS4rVABawrmzsp61bgiuTVqXlLwPHISR2X2u0wCbA
- F0v+SvEzHaT1wTYjLOGbijNIwSqlzdP0JDTTPsuvPXx91h/4dx1NNaLXtFIVX+Zo2AI5Ld
- VEpSLzBvnGdFyT5qF0zk7EMLpjdv4Ax55mmTHK2Q2UzTGJpXCKQN+sIrPtQVqmAGl0BXzO
- 1L/DMshqm805euBC8aJvA3dDDzoWZ9HupoNZxfpitClimBAlI23WJK5LDSgtgSXyN3dTzY
- ON3tagwoDiamBNkDd3PZBm0gNWmTi8+rmfqsRGRYPIdCNNkbM+bNNWkyVwAsB9yuwaTEoi
- +JGkJnxOCMUglO3tU7q0zsYFhSktImZyP9zSFayw/KXZ7wjj6RddppSoLjNYe8ot0RDIj4
- TLS+qSfPLq4cDp5W3gJjQ67/NAjUjsYr8+LGLS0xQjCY7KLmFgBW14wJo9pQIY+uzr6tSc
- B28RhFDsgIQLhsEILnu/twD20/UkE4lQRIvM/6cUEPPYIZZl5BBNAH54CMg8xKPFb/9y8j
- BMW9DJhv8MGKca4dE5FWQ1KnMbJO16LS6vqCgmpvPrUjyh4uPw/e/d5NLmhKxoFGRfPMZR
- 7d0JlXE/b1AhzrkijkLdM41I1l9Qw2lnUFf/iRPpHS5jFA14AlsTnCm5dNRQ
-X-ME-Proxy: <xmx:GoEgaxKu5lca48aGqAlt-K8ECRBeqlnA5bizKG5wos9POwVGbqnFNw>
- <xmx:GoEga1jJYsIPKKhTd1--hUbpxiHkeruH7FhXKCMrvgOFlt-864RE2A>
- <xmx:GoEga1wAo27vjrnaJfv3MontH9pGHEpcJ9uDgK9mHyKr1hlK8jmx7g>
- <xmx:GoEga32g90mNLuJLs1X6NBjQtUZkZv9Noaz2FoosAkIgrP4aQTtL2A>
- <xmx:GoEga9DGSFcTZHpKM2iaeT-ZZBCeV8To9tIEPEz2-vvWb-uZ2DGgqQhG>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 18:51:51 -0500 (EST)
-Date: Mon, 14 Dec 2026 16:51:38 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v6 6/7] rust: vfio: add PCI variant driver abstractions
-Message-ID: <20261214165138.1eea88e0@shazbot.org>
-In-Reply-To: <DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-7-xinmengs@nvidia.com>
- <DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FA4310ECED;
+	Tue, 15 Dec 2026 00:00:13 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2227910ECED
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E00E84477C;
+ Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797292806;
+ b=WcxtzpBj1NkzX1eXc31FkVJgRlo25QuZjjw1ZU+ba6b2m6VP69/vTFAcvCyMsLMspy8M
+ Wr3JSDAi+YjxqtJLE3ygb9CFz4CxdgwQMtKWed5ozK5dzDjlOUi7GgikKlSMbMX31NuIu
+ BMDcSrrNQf7+c+N0KjN2kW6RssDLxr/UqfzcJZzTQy9lzyE+E2SXmCFhi0sw6Mv2KSZ5N
+ CGyn7He2DqTpdW281BwfyGLsT1jLsGXsP9cOllHowX/pSnwrEvD3Yi1ejXKARFKECjeih
+ PjpSghs7NRPzKf27Lj0RJE9ggZnWR220/x+p7IozWY0+Izt1jBFf9YqJrh9XR9xIOeg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797292806;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+ bh=AYxbtSVdmYmKH/bsioc34HBBGjL6gMpyDer9nlWrb1s=;
+ b=ztLRwc6DuafsTrf3T94CL99EvZC2QLo9LFbo4i577FJGUClYRrfXcS2+u+cmbDIAwc+4
+ VR1qDiXOWvZfTFfnR1B+0YE7T5fdrXjuHbrQi73uc5yxaC9E4XuT2upMafe70s6kyU8jz
+ erUt3XIGa1xWIN3xEQMvykLS0HBABGDCk44a057ToB/PnhpKjeSWBkGIJPsKfIaa6jlzx
+ btRYjh0occVRrNpuR+FEffgEGgiiZCK23PKGWZsWUS0W9N+8NU9JnF+SotoMxHhnwVWMq
+ ejNSEN8onmGee7UFOdglhOrUaZH1UqpvtauQb41K91Dxqyhzozf16aLLcI9WuCK1EJA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 8E1711F01566;
+ Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+ t=1797292806; bh=AYxbtSVdmYmKH/bsioc34HBBGjL6gMpyDer9nlWrb1s=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=URTbSu8vPk1JDifx4yoMzlR8O9b+b7x6+NTAhao3NLYiipBGCDgwjbycgxMDOG8A/
+ SgYMd89hyHOliqehExoLYw2Ov6w8+1tA/NxEbwZ2R/9DmaL3eitorO/S3WIWeOwVX1
+ 2z9uiJGvBORS2WcYTuLZ6OLUOwg8ce0xuj4FjoR0=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 1607053E0C;
+ Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+From: Alvin Sun <alvin.sun@linux.dev>
+Date: Tue, 15 Dec 2026 07:47:45 +0800
+Subject: [PATCH v8 2/9] rust: task: add task_size()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-tyr-ioctls-v8-2-d37cfdea70e6@linux.dev>
+References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
+ Alvin Sun <alvin.sun@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=2487;
+ i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
+ bh=b+Ftpp8QkMvEVBKgBbKurPld99+c1OicbdsEllmLNJU=;
+ b=j2eNUDW5O2Ar/8pNN7zD9GDeFB7if1k6usPEH2FFsec1onEnseenHLW8Q44i2fdGsoIHt0aub
+ JcaHKKbcLTqD59iGvoLR2OOw5QWYKODUy2wMn4pSu9W9R6EWkwQtBA6
+X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
+ pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
+X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
+ auth_id=684
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,94 +97,84 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 00:01:22 +0100
-"Danilo Krummrich" <dakr@kernel.org> wrote:
+From: Sami Tolvanen <samitolvanen@google.com>
 
-> On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> > +impl<'a, T: Operations> Registration<'a, T> {
-> > +    /// Allocate a VFIO PCI device for `pdev` and register it with its callback data.
-> > +    ///
-> > +    /// Initialization fails with [`EINVAL`] if the PCI driver bound to `pdev` does not manage
-> > +    /// DMA ownership, or if it provides an SR-IOV configuration callback, which this abstraction
-> > +    /// does not support.
-> > +    ///
-> > +    /// # Safety
-> > +    ///
-> > +    /// The returned initializer must be run with `pdev`'s device lock held on the current  
-> 
-> We can avoid this safety requirement, see below.
-> 
-> > +    /// thread. If initialization succeeds, the `Registration` must remain in the bus device
-> > +    /// private data of the driver bound to `pdev` and be dropped with that lock held, during
-> > +    /// unbind or probe failure. It must not be leaked. Discarding the initializer without
-> > +    /// running it is permitted.  
-> 
-> Please drop " Discarding the initializer without running it is permitted.", it
-> is not a safety requirement.
-> 
-> > +    pub unsafe fn new<E>(
-> > +        pdev: &'a pci::Device<device::Core<'_>>,  
-> 
-> If we name this lifetime we can use it to constrain the initializer.
-> 
-> > +        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
-> > +    ) -> impl PinInit<Self, Error>
-> > +    where
-> > +        Error: From<E>,
-> > +    {
-> > +        // Capture the bound reference without retaining `Core`'s callback brand. Running the
-> > +        // initializer still requires the lock stated in the safety contract.
-> > +        let pdev: &'a pci::Device<device::Bound> = pdev;  
-> 
-> This is not needed, as we can capture the pci::Device<Core<'_>> in the
-> initializer.
-> 
-> With the diff below applied, this looks good to me!
-> 
-> diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
-> index 9da50b191a83..1915a482a3d2 100644
-> --- a/rust/kernel/vfio/pci.rs
-> +++ b/rust/kernel/vfio/pci.rs
-> @@ -853,22 +853,17 @@ impl<'a, T: Operations> Registration<'a, T> {
->      ///
->      /// # Safety
->      ///
-> -    /// The returned initializer must be run with `pdev`'s device lock held on the current
-> -    /// thread. If initialization succeeds, the `Registration` must remain in the bus device
-> -    /// private data of the driver bound to `pdev` and be dropped with that lock held, during
-> -    /// unbind or probe failure. It must not be leaked. Discarding the initializer without
-> -    /// running it is permitted.
-> -    pub unsafe fn new<E>(
-> -        pdev: &'a pci::Device<device::Core<'_>>,
-> -        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
-> -    ) -> impl PinInit<Self, Error>
-> +    /// If initialization succeeds, the `Registration` must remain in the bus device private data of
-> +    /// the driver bound to `pdev` and be dropped with that lock held, during unbind or probe
-> +    /// failure. It must not be leaked.
-> +    pub unsafe fn new<'core, E, I>(
-> +        pdev: &'a pci::Device<device::Core<'core>>,
-> +        reg_data: I,
-> +    ) -> impl PinInit<Self, Error> + use<'a, 'core, E, I, T>
->      where
-> +        I: PinInit<T::RegistrationData<'a>, E>,
->          Error: From<E>,
->      {
-> -        // Capture the bound reference without retaining `Core`'s callback brand. Running the
-> -        // initializer still requires the lock stated in the safety contract.
-> -        let pdev: &'a pci::Device<device::Bound> = pdev;
-> -
->          try_pin_init!(Self {
->              dev: {
->                  if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_configure() {
+Tyr lets userspace pick GPU virtual addresses, so it needs the address
+space size of the calling task to offer a GPU range that the CPU can
+map at the same addresses. TASK_SIZE_OF() is a macro, so reading it
+from Rust needs a helper.
 
-Preemptive for v7 with these changes:
+Add CurrentTask::task_size(). It is bound to the current task because
+TASK_SIZE_OF() falls back to TASK_SIZE on architectures that do not
+define it, and TASK_SIZE describes the current task.
 
-Acked-by: Alex Williamson <alex@shazbot.org>
+The C helper returns size_t so the value binds as usize, as
+rust_helper_dma_max_mapping_size() does.
+
+Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
+Co-developed-by: Alvin Sun <alvin.sun@linux.dev>
+Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
+---
+ rust/helpers/task.c |  6 ++++++
+ rust/kernel/task.rs | 12 ++++++++++++
+ 2 files changed, 18 insertions(+)
+
+diff --git a/rust/helpers/task.c b/rust/helpers/task.c
+index b46b1433a67e8..f4c2972cb1a9b 100644
+--- a/rust/helpers/task.c
++++ b/rust/helpers/task.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
+ #include <linux/kernel.h>
++#include <linux/mm.h>
+ #include <linux/sched/task.h>
+ 
+ __rust_helper void rust_helper_might_resched(void)
+@@ -13,6 +14,11 @@ __rust_helper struct task_struct *rust_helper_get_current(void)
+ 	return current;
+ }
+ 
++__rust_helper size_t rust_helper_current_task_size(void)
++{
++	return TASK_SIZE_OF(current);
++}
++
+ __rust_helper void rust_helper_get_task_struct(struct task_struct *t)
+ {
+ 	get_task_struct(t);
+diff --git a/rust/kernel/task.rs b/rust/kernel/task.rs
+index a989c3f67fda0..9cfc72892ca89 100644
+--- a/rust/kernel/task.rs
++++ b/rust/kernel/task.rs
+@@ -325,6 +325,18 @@ pub fn mm(&self) -> Option<&MmWithUser> {
+         Some(unsafe { MmWithUser::from_raw(mm) })
+     }
+ 
++    /// Returns the size of the userspace address space of the current task.
++    ///
++    /// This is the first address above the userspace range, so it is smaller
++    /// for a task running in compat mode than for a native one. See
++    /// `TASK_SIZE_OF()` in [`include/linux/sched.h`](srctree/include/linux/sched.h).
++    #[doc(alias = "TASK_SIZE_OF")]
++    #[inline]
++    pub fn task_size(&self) -> usize {
++        // SAFETY: FFI call without preconditions, valid in any context.
++        unsafe { bindings::current_task_size() }
++    }
++
+     /// Access the pid namespace of the current task.
+     ///
+     /// This function does not touch the refcount of the namespace or use RCU protection.
+
+-- 
+2.43.0
+
+
