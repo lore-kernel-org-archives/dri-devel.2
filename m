@@ -2,95 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF86606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:01:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yIf3vvs3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DB1606A327
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:02:16 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A9C710E086;
-	Mon, 14 Dec 2026 07:01:38 +0000 (UTC)
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com
- [209.85.208.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEE8810E086
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:01:32 +0000 (UTC)
-Received: by mail-ed1-f46.google.com with SMTP id
- 4fb4d7f45d1cf-6c2a323e1f1so2428276a12.1
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 23:01:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D788610E0BC;
+	Mon, 14 Dec 2026 07:02:10 +0000 (UTC)
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
+ (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 8C7E910E0BC
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:02:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797231690; x=1797836490; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=05Bvbcw+y79NtsslHci9XO5KRzEnAvAI0p3o/ahuVuY=;
- b=yIf3vvs3Bk/uHzYbHAtz9hZ5F+mBKKIASeCOJuxW8D0gV0P85whQm1X7gSFBUZOmAz
- 0WSydd9yIHCTKxn4TZZf5k7I3VG+JSRh95EgjidjBycGE953nHGlPhOcIad2H05iUPPv
- fm2vk6YsS6SYji3HZH4j/UxKLbga7QrTMoJdhKyICwvsC6sYavQHz6nQViLRJT+ET5qG
- cESPBsyOaRyO87jfo9/HgLYvvWzW1kEPtFMa44Oy05Or/F7IxfO/JwyF2GNLlrmUOLht
- +Ui9kOEqmN5XjZBS2Bhvx0Vvt71/BeFQ0bFRTdpdXWyTz1ziRFBni6YCND0ptoYl3Akg
- tuaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797231690; x=1797836490;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=05Bvbcw+y79NtsslHci9XO5KRzEnAvAI0p3o/ahuVuY=;
- b=0JM4YoGMHh42MUVu34n1+SNnkR5KE8l9SBcNTK/IjxZXgNNXgjut4nYEdyUDjinFhM
- 8rHaUXrMdaD5+kFTXe2yZmPTSl6K1xXkhua1XSpTU2xAyz371wW2ACmy8SJrStg4biA1
- s6xGhRtWD3XtZpXdhFlKDIMEuuX/0NQ9xDcQkKscVNeP5qF+3VU7jufpXuIXkZpYrnVC
- ZfKn8nLL1dE9AEAhIgWHmIcDZ3Z313fVj0kEZODQoRhm8j7WS8h2tBYZASBj86bEBy6y
- 5MPbZu8yUN1+F9dZnmhKGt4i0VbycCkwN8XCuRk33gvguXxXlmZkfBtid8ATIcUdfgQE
- OpdQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFfX+jQWc1ix0KToF/Fs8Icvl1pODDv/5tuVpoh/zouoIFyNJCN3nsc6/0T7SYs2+td0cigUMNZuxo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF+UUtBFU0OFp1qaWT5xPFbUP0pMai89QCHW377AhhpnJHpMy6P
- I3oYkT+YnFpUlj9LTr6pdloVnlmrGLNo5GZZtaWCRdGH2Lr7fEH+bqVP
-X-Gm-Gg: AZFdTZfok2NdHfB44gDXpAmooby2efa6NaJGf/dBtrjHq2YnrzDq4JDGyCl1XP1FHPm
- IglSfht48wiwgbhMGi5y5+WmVVghNX9CE0IeuUUne5osFuTGI61Zr9HpUZKrNqZsWTycmAuD2dp
- tillWEDRAcKMFtXfGXzgLW+bohA3wo7glXXev+t4j7c1MPQBGHXtmelxMbsq6BlXVKCFGeiVUUv
- jBBHmPS18Yc8Lgw2camHMkBF9JIPLULij9gDja8/1+Yy7wBpxaZ6VPN0s3DZtjdWctr92UbJZXu
- mHkOD9OfdLytoSt/oXJALIYj8aJDBueYMqhXnC/wS3rJD4ri6J9rP7PoUxcPMJfKsbCocxnBE2A
- gDj0jgtFD77XZrLp77LwmWyiBdTZeLXW3IoOHQuTLMkMnPMpmXKkSgXv577uEF5nRwZly9MKz5K
- AwWPR2uR6gRNia++A9MqrLjJxASB6SiRz5c86nLUBDmxz+JAXbh6jJfOmj3HOgjdR/tSUrc3dmh
- WbYcKsC6pR8Nq0hGAJX6Hng2kvpzuGVCTVAm3OskrbHOV4XT/IXu5NwaMmAuSl908Wh7pZyRRE8
- ab0cl5VRQgSiSci4hUqAEDz6X1QM+PIrbw1LZlJnWwLsQNyOcK+QoTJRnbl3SUtBpQ==
-X-Received: by 2002:a05:6402:cd91:b0:6c4:cc13:7f33 with SMTP id
- 4fb4d7f45d1cf-6c4cc13814amr1010402a12.24.1797231690543; 
- Sun, 13 Dec 2026 23:01:30 -0800 (PST)
-Received: from localhost.localdomain ([130.61.107.245])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64c6d97c4sm7467983f8f.29.2026.12.13.23.01.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 23:01:29 -0800 (PST)
-From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
-To: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
- =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Michael McAllister <me@michaelmcallister.org>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- phone-devel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 1/2] dt-bindings: display: panel: novatek,
- nt36672a: Add NT36525 CSOT panel
-Date: Mon, 14 Dec 2026 10:01:27 +0300
-Message-ID: <20261214070127.1263971-1-tadilhusrev@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <99a33718-1dab-400e-a920-17c0ddd59f26@minlexx.ru>
-References: <20261214-nt36525-v6-1-3f77e955d590@gmail.com>
- <99a33718-1dab-400e-a920-17c0ddd59f26@minlexx.ru>
+ d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+ Message-Id:MIME-Version:Content-Transfer-Encoding; bh=x+H4QM0Pg1
+ Ymy3F4f41l8oZYnQY+BJint6pcHrcwOL8=; b=zF8i3alTOdP2u/dMMQzLRxXW1L
+ sDyhsKxTFarBm6r3xf13IUS3/UOSpVw/jFIn0ZoIW+fQk1hgMe+0g+OHPhH+tV/k
+ biXKeBtFNLZBw5DmKz6/Q84pCr0wmZlmimK0/WBX9sgyG7s/wBK+6S1zoms05wgM
+ /sczgP3KdOjOqKTyA=
+Received: from q.localdomain (unknown [113.200.174.117])
+ by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id
+ BbQMCkDmCZBDlB9rrUA+AA--.47837S4; 
+ Mon, 14 Dec 2026 15:01:53 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ Cheng Wen <wencheng@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] fbdev: cirrusfb: Release resources on the last framebuffer
+ reference
+Date: Mon, 14 Dec 2026 15:01:20 +0800
+Message-Id: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: BbQMCkDmCZBDlB9rrUA+AA--.47837S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxXFyDuF15Jw47ZrWkKrWrAFb_yoW7Jry5pF
+ 45Cay5trZ8tF12gr4DC3W5ZFnYkFs7tryrCr47Ja9ayr13JrWFgFy8GFy0vFWrA393AF17
+ XrW5tw1UC3WqkaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+ x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+ Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+ ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
+ M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+ kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+ 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
+ C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2Iq
+ xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
+ 106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
+ xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
+ xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
+ Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU8EfOUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAAEss
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,32 +66,161 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 02:04, Alexey Minnekhanov wrote:
-> Isn't it a bit strange to drop "port" from common "required:" section,
-> and leave it required only for nt36672a fammily?
+An open file can keep fb_info alive past unregister_framebuffer().
+Releasing it in cirrusfb_cleanup() triggers the reference count warning
+and drops resources that the remaining users can still access.
 
-It is a little awkward, agreed. The reason is backward compatibility:
-the existing binding made "port" required for every panel it describes,
-and I didn't want to relax that for the NT36672A-family panels already
-here - that would change their schema for no reason.
+Move the colormap, mappings and framebuffer cleanup to fb_destroy and
+keep the parent device alive until then. Track the VGA port reservation
+per device so a delayed cleanup only releases its own ports. Unmap the
+Laguna register window when present and balance PCI enablement on both
+failure and final cleanup.
 
-The NT36525 on the XCover5 has no OF graph: it's only a child node of
-the DSI host, whose binding doesn't require an output port, so it can't
-carry a "port". Hence the conditional - keep "port" required for the
-existing novatek,nt36672a compatibles, don't require it for the new one.
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/video/fbdev/cirrusfb.c | 35 +++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-If the maintainers would rather it be uniform, the alternative is to
-drop "port" from the common required: list for the whole family and lean
-on panel-common / the DSI host binding, at the cost of loosening the
-requirement for the existing panels. Happy to go whichever way
-Krzysztof / Rob prefer.
+diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusfb.c
+index 2693b5cc053f3e5bb65bc462cdee276e823de5a2..d9fcd04f69f5c2551ff11fd06cf7610efadc57ce 100644
+--- a/drivers/video/fbdev/cirrusfb.c
++++ b/drivers/video/fbdev/cirrusfb.c
+@@ -355,6 +355,7 @@ enum cirrusfb_dbg_reg_class {
+ struct cirrusfb_info {
+ 	u8 __iomem *regbase;
+ 	u8 __iomem *laguna_mmio;
++	bool ports_reserved;
+ 	enum cirrus_board btype;
+ 	unsigned char SFR;	/* Shadow of special function register */
+ 
+@@ -1855,8 +1856,6 @@ static void cirrusfb_imageblit(struct fb_info *info,
+ }
+ 
+ #ifdef CONFIG_PCI
+-static int release_io_ports;
+-
+ /* Pulled the logic from XFree86 Cirrus driver to get the memory size,
+  * based on the DRAM bandwidth bit and DRAM bank switching bit.  This
+  * works with 1MB, 2MB and 4MB configurations (which the Motorola boards
+@@ -1929,15 +1928,16 @@ static void cirrusfb_pci_unmap(struct fb_info *info)
+ 	struct pci_dev *pdev = to_pci_dev(info->device);
+ 	struct cirrusfb_info *cinfo = info->par;
+ 
+-	if (cinfo->laguna_mmio == NULL)
++	if (cinfo->laguna_mmio)
+ 		iounmap(cinfo->laguna_mmio);
+ 	iounmap(info->screen_base);
+ #if 0 /* if system didn't claim this region, we would... */
+ 	release_mem_region(0xA0000, 65535);
+ #endif
+-	if (release_io_ports)
++	if (cinfo->ports_reserved)
+ 		release_region(0x3C0, 32);
+ 	pci_release_regions(pdev);
++	pci_disable_device(pdev);
+ }
+ #endif /* CONFIG_PCI */
+ 
+@@ -1956,11 +1956,23 @@ static void cirrusfb_zorro_unmap(struct fb_info *info)
+ }
+ #endif /* CONFIG_ZORRO */
+ 
++static void cirrusfb_destroy(struct fb_info *info)
++{
++	struct cirrusfb_info *cinfo = info->par;
++	struct device *dev = info->device;
++
++	fb_dealloc_cmap(&info->cmap);
++	cinfo->unmap(info);
++	framebuffer_release(info);
++	put_device(dev);
++}
++
+ /* function table of the above functions */
+ static const struct fb_ops cirrusfb_ops = {
+ 	.owner		= THIS_MODULE,
+ 	.fb_open	= cirrusfb_open,
+ 	.fb_release	= cirrusfb_release,
++	.fb_destroy	= cirrusfb_destroy,
+ 	__FB_DEFAULT_IOMEM_OPS_RDWR,
+ 	.fb_setcolreg	= cirrusfb_setcolreg,
+ 	.fb_check_var	= cirrusfb_check_var,
+@@ -2030,6 +2042,8 @@ static int cirrusfb_register(struct fb_info *info)
+ 	/* sanity checks */
+ 	assert(cinfo->btype != BT_NONE);
+ 
++	get_device(info->device);
++
+ 	/* set all the vital stuff */
+ 	cirrusfb_set_fbinfo(info);
+ 
+@@ -2063,6 +2077,7 @@ static int cirrusfb_register(struct fb_info *info)
+ 
+ err_dealloc_cmap:
+ 	fb_dealloc_cmap(&info->cmap);
++	put_device(info->device);
+ 	return err;
+ }
+ 
+@@ -2072,10 +2087,6 @@ static void cirrusfb_cleanup(struct fb_info *info)
+ 
+ 	switch_monitor(cinfo, 0);
+ 	unregister_framebuffer(info);
+-	fb_dealloc_cmap(&info->cmap);
+-	dev_dbg(info->device, "Framebuffer unregistered\n");
+-	cinfo->unmap(info);
+-	framebuffer_release(info);
+ }
+ 
+ #ifdef CONFIG_PCI
+@@ -2100,7 +2111,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	info = framebuffer_alloc(sizeof(struct cirrusfb_info), &pdev->dev);
+ 	if (!info) {
+ 		ret = -ENOMEM;
+-		goto err_out;
++		goto err_disable;
+ 	}
+ 
+ 	cinfo = info->par;
+@@ -2140,7 +2151,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	}
+ #endif
+ 	if (request_region(0x3C0, 32, "cirrusfb"))
+-		release_io_ports = 1;
++		cinfo->ports_reserved = true;
+ 
+ 	info->screen_base = ioremap(board_addr, board_size);
+ 	if (!info->screen_base) {
+@@ -2163,7 +2174,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 
+ 	iounmap(info->screen_base);
+ err_release_legacy:
+-	if (release_io_ports)
++	if (cinfo->ports_reserved)
+ 		release_region(0x3C0, 32);
+ #if 0
+ 	release_mem_region(0xA0000, 65535);
+@@ -2174,6 +2185,8 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	if (cinfo->laguna_mmio != NULL)
+ 		iounmap(cinfo->laguna_mmio);
+ 	framebuffer_release(info);
++err_disable:
++	pci_disable_device(pdev);
+ err_out:
+ 	return ret;
+ }
+-- 
+2.34.1
 
-Regards,
-Adil
