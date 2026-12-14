@@ -2,82 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C37B9606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B295E606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=Z2HZNi6W
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 235D310F881;
-	Mon, 14 Dec 2026 17:23:47 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 78A7C10E2E6
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 10:04:47 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bc368896a1so7773225e9.0
- for <dri-devel@lists.freedesktop.org>; Sun, 13 Dec 2026 02:04:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797156286; x=1797761086;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=;
- b=QKvVFE4YNSSb4kENyx8T1GmhY/NMuWwAevE3TQkAKbooFt2Vacv4LoGUfJy2ilO+vl
- +gDh7nqTgj9AG5WstmmXBRSzi4gYQGhFjp01csd+7oqDTdP+zIVuZeekqlbLY6sdHNJi
- cUPjHy6VSYwDmsQj6G/KwiY1ddibnDVw/hxwnE9/rUpfPovftkqm7PhHHqvR5k0w6pmG
- prjBJf4e8bIE6UXVuT8Jt78LTSdkhHSFZ7TBERaI94KjGfmBrLtcK3+GOhn9CukG6ltz
- a0ZwKrNRe3GBbv8JGYuqypPcGGpCqQEMDUj8+KwJopiYT3IeeMqHNIg5R10NKP9Gq9Rz
- kIrA==
-X-Forwarded-Encrypted: i=1;
- AL+hErErpRNgOUvNKaPqvteK/N22txxE+qXxIBBSGfvfx5GIfuMkRAClw2bsLvqJZEJ+dPJORZ8eqG9LU4U=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+k+3yvdpESX2TcXP83RTYgYRUR+N9h6qzsl2k9Fv7rsAe8YA00
- ZJnXXl8MOcT/GNePuqgjeL5y4mflJOUHxOT0hX4X/M+tYTTciND/NwLZ
-X-Gm-Gg: AZFdTZf8TQElLRVnfDTN2aCCv6ZMx1v+iRqp5FaAtEsKSJ9LBRWUZPhuX/KRR9wUQ/o
- DM2bgdFz/AYzGGK1aw/Y81ap9PDLUBA1wAnJmQP+dJZoen4oLrB6Py9p9x74h5xGss9dzuMzMTc
- QxldpkSJDfpkvKZMcW70jxMZO8j3V8ADwgiR+2ws8gdH7zwq9pW9nKDgkihSR4LMEh63XvHhErA
- xgAajoW0J52kHtk77kJwpLVex4Cj+8U2aAmH2qd4yrunLW4GERGxZFWn+U6U5P7NuMd2rHexk7T
- 3kv2kdaTiqyIUuq4G59H+Qn28oZQPfDBlTraT4dxhBLRjpLNdqv4sc8XT86oHCeYn7EGCfLWloN
- huSnkxtugVCmjyfNpDjiJahEt6JoPTYNRVAmlBbgYdNQlhuOD15hEK7Zs7pahQKuvyb59FwiGwj
- SUcnMWYdZrQnzFUWIFWBL4Y0EiSg20nYz8+HFC8kaiQY3VZ2IZsjRw56e7R/yF0xVag4NXYUqcI
- jKAq8M5deZI7hJnh1/wpbspoIT24Rc0C0I/6rukwM2ckuWKX96J5HedUwsedyuyljYyHiQKlGz9
- PuUB3ta1tNPkk0FcM/F2rSBom+XXyiDV/jBg/x4Dl+uZ3v5K8T87gDUKPGsUX2udkqrGffdbRL1
- uelp4YRdfEv9KWBYmUrPkJBGP
-X-Received: by 2002:a05:600c:5397:b0:4bc:9068:fc5a with SMTP id
- 5b1f17b1804b1-4bc9068fde4mr24910885e9.19.1797156285892; 
- Sun, 13 Dec 2026 02:04:45 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 02:04:45 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
- driver
-Date: Sun, 13 Dec 2026 10:04:18 +0000
-Message-ID: <20261213100421.907799-20-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3006610F879;
+	Mon, 14 Dec 2026 17:23:42 +0000 (UTC)
+Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 707FA10E845;
+ Mon, 14 Dec 2026 15:47:41 +0000 (UTC)
+Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
+ by smtpauth.rollernet.us (Postfix) with ESMTP id 51F262801E09;
+ Mon, 14 Dec 2026 07:47:34 -0800 (PST)
+Received: from irrational.integralblue.com
+ (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by smtpauth.rollernet.us (Postfix) with ESMTPSA;
+ Mon, 14 Dec 2026 07:47:31 -0800 (PST)
+Received: from www.integralblue.com (irrational [IPv6:::1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest
+ SHA384) (No client certificate requested)
+ by irrational.integralblue.com (Postfix) with ESMTPSA id AB221494874;
+ Mon, 14 Dec 2026 10:47:27 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
+ s=s202612; t=1797263248;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=t3FGB+lDIG1LrV2Vx3ZxcANelgbmNbdbAMxg6P5ZoyQ=;
+ b=Z2HZNi6WCwvMUt9og7zTum8WfT/kli+eK7qsiQFjZV5gpAZj5RtwTlKZt1lHr4F/Me4T+G
+ T0tvylbJ1APCvzVeBJYmBhT30v7M08f8lj6z2j5cVMZmsmD7mhP6OP7o7BCGu2B03quPFQ
+ 8N1SvKHzwTpuosxp2xqU2WS/UmDpiB3P/GEN1YrLqLnEKdCZiW+NMxKlv3kPcivkSx02xZ
+ c2UkW3BQz7NUYd1zGufKCp+jjq5YS/0OIlNyrJzSdF7y8WPD4hgwi4s2HrNzrR2UJa5I4I
+ vwKHEh8I/+8ua3Eo1QsCOaM5ntygLTs/ceQ5E4ZAmr4/M/1jBPWjdejzv/ezrHsjor7mmf
+ Hma1qtyCoa8LIsTA6uW5kV3yq1wdtDYLikax5J8oEUoPuV78imPb+jvoRnLUWQQ78KRpbU
+ g1maiYZzEH9bHLJHm+zLSMqyYpdsVlGcAMAszayBnecBYFdHZfa27X1g3Phql+1N1px3Lk
+ iKsIxuHDxnBqRvt3suroQYLnBVRrrTEC2qqEoYlFJ8e9V2aBsyVONa6rwXXwEPCaNTe61m
+ pCEiEaGjwDb6x1c1Rwtn2Y9l52CVC2Negpfpk+JK+g3bwSUV+UqaG+lEfgmuEheXor/MV/
+ d3DrwJ9CJWuHD2LU8sxomeChR3zSuGzH6S43KDzb3OosZ4JT4/MDg=
+ARC-Seal: i=1; a=rsa-sha256; d=integralblue.com; s=irrational; cv=none;
+ t=1797263248;
+ b=o42v/ytE6+r0D4QnjQsz73HKTmPZrgTmBYzi6Qavj4zlAu3WP31dt5/f/iOmXOdy1z5xyI
+ TnxjLFHj5PbwKfL1CTcULDgIyuIvRmNNkdyGfjXcXVaojAe1aLcqDfCXwIY6VEIa+IeZc7
+ x8uSzAJubNvvfN0Bc1tTo/dDtksByEc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
+ s=irrational; t=1797263248;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=t3FGB+lDIG1LrV2Vx3ZxcANelgbmNbdbAMxg6P5ZoyQ=;
+ b=bSr6TAuxek/cs49JFtGCqKHxqYjs8fhKt6ayolzBYJMNRPJXDHHrOt2qfT8q86RNsvGOri
+ vhNR9+4PJfLuPKcgHXm7HgoqAyykOVVJUnSjeSL2Hb4yG4A9GZ0h8f2A0u5EgR5UlABDbS
+ WDFlXLtG2CYeI7qjBJBEpxjAwQCvpmU=
+ARC-Authentication-Results: i=1; irrational.integralblue.com;
+ auth=pass smtp.auth=candrews smtp.mailfrom=candrews@integralblue.com
+Received: from craigworking.lan (2600:4040:550c:3b00::ca0) by localhost with
+ HTTP (HTTP/2.0 POST); Mon, 14 Dec 2026 15:47:27 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 10:47:27 -0500
+From: Craig Andrews <candrews@integralblue.com>
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, ZhenGuo Yin <zhenguo.yin@amd.com>
+Subject: Re: [PATCH] drm/amdgpu: don't miss job errors hidden behind later
+ queued jobs
+In-Reply-To: <171d6572-1b25-4f20-b46f-014580e56b83@amd.com>
+References: <20261213193223.66958-1-candrews@integralblue.com>
+ <171d6572-1b25-4f20-b46f-014580e56b83@amd.com>
+Message-ID: <a5fdb0a0623556db6529a08008e79d2e@integralblue.com>
+X-Sender: candrews@integralblue.com
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
+X-Rollernet-Submit: Submit ID 199501.6b200f93.9fcdc.0
 X-Mailman-Approved-At: Mon, 14 Dec 2026 17:23:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,41 +95,48 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
-modules, for the HDMI output of the Khadas VIM4.
+On 12/13/26, Christian König wrote:
+> Yeah and that is completely intentional.
+> 
+> And error on a previous submission bubbles up to all following
+> submissions and results in a clean tear down sequence.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for looking at this. I agree that this is the intent, but the
+bubbling only reaches jobs that are still in the entity queue when the
+error is set.
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 2b815cdf0b63..ab5d84911fd3 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1027,6 +1027,7 @@ CONFIG_DRM_MEDIATEK_DP=m
- CONFIG_DRM_MEDIATEK_HDMI=m
- CONFIG_DRM_MEDIATEK_HDMI_V2=m
- CONFIG_DRM_MESON=m
-+CONFIG_DRM_MESON_T7=m
- CONFIG_DRM_MSM=m
- CONFIG_DRM_MXSFB=m
- CONFIG_DRM_IMX_LCDIF=m
-@@ -1654,6 +1655,7 @@ CONFIG_PHY_NXP_PTN3222=m
- CONFIG_PHY_SNPS_EUSB2=m
- CONFIG_PHY_XGENE=y
- CONFIG_PHY_SUN4I_USB=y
-+CONFIG_PHY_MESON_T7_HDMI_TX=m
- CONFIG_PHY_CADENCE_TORRENT=m
- CONFIG_PHY_CADENCE_DPHY=m
- CONFIG_PHY_CADENCE_DPHY_RX=m
--- 
-2.56.1
+As far as I can tell, the propagation happens in
+amdgpu_job_prepare_job(), which checks drm_sched_entity_error() when
+the scheduler pops the next job. With sched_hw_submission = 2, the job
+after the hung one is usually popped and on the ring before the
+timeout, so its check sees no error. After soft recovery that job
+executes normally, signals without an error and becomes
+last_scheduled. From then on every check sees 0 and the error is gone.
 
+The repro attached to the bug shows this on an unpatched 7.3.8
+(RX 580, compute queue, default lockup_timeout):
+
+   probe:  long job, then one short submit -> VK_ERROR_DEVICE_LOST
+   queued: long job, short job queued right behind it, then a short
+           submit -> all VK_SUCCESS, the long job's results are missing
+
+In practice this is what llama.cpp hit: Vulkan keeps several submits in
+flight, the soft-recovered job was always followed by one already on
+the ring, and the app kept running with silently wrong results instead
+of getting DEVICE_LOST.
+
+https://gitlab.freedesktop.org/drm/amd/-/work_items/6294
+
+If scanning the entity's fences[] in amdgpu_ctx_get_entity() is the
+wrong place for this, I am happy to rework it. Just point me in the
+direction you want this to go.
+
+Thank you,
+Craig
