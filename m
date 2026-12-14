@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE9D606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5DB606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fANiSB8r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxTw/w71
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6656110E178;
-	Mon, 14 Dec 2026 07:13:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3282A10E54D;
+	Mon, 14 Dec 2026 07:14:37 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B521910E178
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:13:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B224D10E54D
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 07:14:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7D4404024B;
- Mon, 14 Dec 2026 07:13:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D78E1F00936;
- Mon, 14 Dec 2026 07:13:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 83306443B0;
+ Mon, 14 Dec 2026 07:14:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540641F00936;
+ Mon, 14 Dec 2026 07:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797232394;
- bh=xEbsgzmeUMm+tF+Ah9D89ZwryXNuJyuDAUV/iI8kkME=;
+ s=k20260515; t=1797232470;
+ bh=rfBEICp1v7biwJ3KOQ7meNdzbUIYYwsu8WhYPt6pmIc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fANiSB8rlZdiADGrS5apcQzDH1Su/D4L3+olbDmhThMG7qrn4IrxBHn1LsnB/SmMK
- XmYfAxvqBwx3b5GfB0ELqd1e6T4BohGmn5Jo192ucTqMDkQCa98QLiWsZWW2H49el/
- Zu3T5FyPThseHu1aYlbpcr6CF0sKv/Bb9mXKCjsugOD4ocacC3FTvLXhpJgTVikHP0
- 1RE/Kj4zWKO9sSl2W4+p+pwGsRkzlcSZMFNyleGtmsQkV4ZWjpEF80CvS0GsW84pD9
- 7QglHZ6oTHvsS4InlXmSm7yzzhA/5WwNmicK0hA4xzBld+jrr1hWJDj7Q07lZgcC3w
- S8Ml1x6MZIYjA==
-Message-ID: <sashiko-outbox-267962@kernel.org>
+ b=FxTw/w71ZWxu3h9eJngVRDi8TwpGP239PrHfPeTdRMsmefa9xwNdK7og3N8kw2oqD
+ bw13Itfi0oyUXrTYyVvmFNPwztWagDHGVlljQCDVk12Abf/REQYfHDY0Uv7vvmOlnD
+ scZ9sRtxVldp4xDuS2gCVtdjtw31CWSLXE+2d0nIrYWXbZ7xJBLW9zeAx8kjPYCgGS
+ x0qU6cqx0cMl1osCG+/4Jbhht60sHKK8JrqTrYKeBUM30F3nKJEiYTozCQ2sxhcJ19
+ hq+9+VJjUpJ4unfqF07E2/biW0pF+26nyFJdI2b4cEwpUUT55zZpRO2ycPk2D4OwDq
+ ARInQA/h/UedQ==
+Message-ID: <sashiko-outbox-267963@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] fbdev: cirrusfb: Release resources on the last
- framebuffer reference
+Subject: Re: [PATCH] fbdev: matrox: Keep mappings alive until deferred
+ removal completes
 To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
-References: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
+In-Reply-To: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
+References: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:13:13 +0000
+Date: Mon, 14 Dec 2026 07:14:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,141 +52,122 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] fbdev: cirrusfb: deferring bus teardown to cirrusfb_destroy()
-  breaks remove()
-- [Medium] fbdev: cirrusfb: module unload UAF in cirrusfb_destroy()
-  after module_put()
-- [Low] fbdev: cirrusfb: missing Fixes trailer for laguna_mmio unmap fix
+- [High] fbdev: matrox: deferred iounmap() exposes reassigned PCI BARs
+  via /dev/fbN
+- [Medium] fbdev: matrox: deferred release_mem_region() runs after PCI
+  BAR detachment
+- [Medium] fbdev: matrox: deferred pci_disable_device() races with PCI
+  driver rebind
+- [Medium] fbdev: matrox: deferred pci_disable_device() touches stale
+  removed pci_dev
 --
 
-commit 644b171c3d0b067c7b07a112e8d9d89e26c45ef9
+commit eb38e70b5cd09d8a3077ab783976353686ee4563
 Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
 
-> fbdev: cirrusfb: Release resources on the last framebuffer reference
->
-> An open file can keep fb_info alive past unregister_framebuffer().
-> Releasing it in cirrusfb_cleanup() triggers the reference count warning
-> and drops resources that the remaining users can still access.
->
-> Move the colormap, mappings and framebuffer cleanup to fb_destroy and
-> keep the parent device alive until then. Track the VGA port reservation
-> per device so a delayed cleanup only releases its own ports. Unmap the
-> Laguna register window when present and balance PCI enablement on both
-> failure and final cleanup.
->
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+fbdev: matrox: Keep mappings alive until deferred removal completes
 
-[Severity: Low]
-This fixes the inverted NULL check for laguna_mmio in cirrusfb_pci_unmap().
-Should this include:
+This commit replaces devm_request_mem_region(), devm_ioremap(),
+devm_ioremap_wc(), and pcim_enable_device() with manual resource
+management in matroxfb so that mappings and the PCI device stay active
+until deferred removal completes on last close.
 
-  Fixes: 6e30fc086d00 ("cirrusfb: add mmio registers for Laguna chipsets")
+Link: https://lore.kernel.org/r/20260813130207.C1F8E1F000E9@smtp.kernel.org
 
-> diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusf=
-b.c
-> index 8e6fca3b2fed7..f89961a61da27 100644
-> --- a/drivers/video/fbdev/cirrusfb.c
-> +++ b/drivers/video/fbdev/cirrusfb.c
-
-[ ... ]
-
-> @@ -1963,11 +1963,23 @@ static void cirrusfb_zorro_unmap(struct fb_info *=
-info)
->  }
->  #endif /* CONFIG_ZORRO */
-> =20
-> +static void cirrusfb_destroy(struct fb_info *info)
-> +{
-> +	struct cirrusfb_info *cinfo =3D info->par;
-> +	struct device *dev =3D info->device;
-> +
-> +	fb_dealloc_cmap(&info->cmap);
-> +	cinfo->unmap(info);
-> +	framebuffer_release(info);
-> +	put_device(dev);
-> +}
+> diff --git a/drivers/video/fbdev/matrox/matroxfb_base.c b/drivers/video/f=
+bdev/matrox/matroxfb_base.c
+> index 24d312c29fb64..c1890aca5054d 100644
+> --- a/drivers/video/fbdev/matrox/matroxfb_base.c
+> +++ b/drivers/video/fbdev/matrox/matroxfb_base.c
+> @@ -374,6 +374,12 @@ static void matroxfb_remove(struct matrox_fb_info *m=
+info, int dummy)
+>  	unregister_framebuffer(&minfo->fbcon);
+>  	matroxfb_g450_shutdown(minfo);
+>  	arch_phys_wc_del(minfo->wc_cookie);
+> +	iounmap(minfo->video.vbase.vaddr);
+> +	iounmap(minfo->mmio.vbase.vaddr);
 
 [Severity: High]
-Can deferring cinfo->unmap() to cirrusfb_destroy() leave bus resources
-claimed and the PCI device enabled after .remove() returns?
+Can deferring iounmap() until final close expose reassigned PCI BARs to
+userspace through an open /dev/fbN file descriptor?
 
-When /dev/fbX stays open across unbind or hot-unplug,
-unregister_framebuffer() returns without invoking cirrusfb_destroy().
-PCI BARs, legacy VGA ports, PCI enablement, and Zorro reservations remain
-held after .remove(), so rebinding or handing over to another driver
-(such as cirrus-qemu via aperture_remove_conflicting_pci_devices()) fails
-with -EBUSY.
+When the PCI device is hot-removed while /dev/fbN is open,
+matroxfb_remove() returns early without unmapping video or MMIO memory,
+and pci_destroy_dev() -> pci_free_resources() releases the BARs from
+iomem_resource so those physical ranges can be assigned to another device.
 
-On PCI hot-unplug, pci_destroy_dev() calls pci_free_resources() right
-after .remove(), unlinking the BARs together with cirrusfb's still-busy
-child resources.  When the fd later closes, pci_release_regions() either
-leaks those detached nodes or releases a newly hot-plugged device's live
-region at the same address, and pci_disable_device() runs on a removed
-device.
+Because fb_io_read(), fb_io_write(), fb_io_mmap(), and
+matroxfb_setcolreg() do not check minfo->dead, a local user holding
+/dev/fbN open can keep reading and writing an unrelated PCI device's
+memory and MMIO registers without CAP_SYS_RAWIO.
 
-Because cirrusfb_destroy() also runs from fb_release() without
-device_lock(&pdev->dev), pci_disable_device() can race with a newly
-probing driver:
-
-CPU0 (fb_release)                 CPU1 (new driver probe)
-cirrusfb_pci_unmap()
-  pci_release_regions(pdev)
-  pci_disable_device(pdev)
-    atomic_dec_return(enable_cnt)
-    /* drops 1 -> 0 */
-                                  pci_enable_device_flags()
-                                    /* enable_cnt 0 -> 1 */
-                                  pci_request_regions()
-                                  pci_set_master()
-    do_pci_disable_device(pdev)  <-- disables active device
-
-On Zorro boards, closing a stale fd after .remove() also calls
-cirrusfb_release() -> switch_monitor(cinfo, 0) -> WSFR(), writing to
-hardware registers after the driver has unbound.
-
-> +
->  /* function table of the above functions */
->  static const struct fb_ops cirrusfb_ops =3D {
->  	.owner		=3D THIS_MODULE,
->  	.fb_open	=3D cirrusfb_open,
->  	.fb_release	=3D cirrusfb_release,
-> +	.fb_destroy	=3D cirrusfb_destroy,
+> +	release_mem_region(minfo->video.base, minfo->video.len_maximum);
+> +	release_mem_region(minfo->mmio.base, minfo->mmio.len);
 
 [Severity: Medium]
-Can wiring cirrusfb_destroy() into .fb_destroy cause a module unload
-use-after-free when cirrusfb is built as a module?
+Will these deferred release_mem_region() calls run after PCI core has
+already detached the parent BAR resources from iomem_resource?
 
-In drivers/video/fbdev/core/fb_chrdev.c:fb_release(),
-module_put(info->fbops->owner) runs before put_fb_info(info).  If the
-device was unbound while /dev/fbX was open and the last fd closes, a
-concurrent rmmod can free cirrusfb.ko before or during cirrusfb_destroy():
+On PCI hot-removal while minfo->usecount is non-zero, matroxfb_remove()
+returns early, and pci_destroy_dev() -> pci_free_resources() calls
+release_resource() on each BAR.  Holding pci_dev_get() does not prevent
+that, so both matroxfb child regions are unlinked without being freed.
 
-CPU0 (fb_release)                 CPU1 (rmmod cirrusfb)
-module_put(info->fbops->owner)
-  /* refcount drops to 0 */
-unlock_fb_info(info)
-                                  delete_module()
-                                    /* frees cirrusfb.ko */
-put_fb_info(info)
-  fb_info->fbops->fb_destroy()  <-- use-after-free
+When the last close later calls release_mem_region(), __release_region()
+cannot find the detached regions, logs "Trying to free nonexistent
+resource" warnings, and leaks both struct resource objects; if a newly
+probed device reused the same range, it frees that active device's region.
 
-The same race exists in fb_open() if rmmod runs between get_fb_info() and
-try_module_get(), causing put_fb_info() to call cirrusfb_destroy() in
-freed module text.
+> +	pci_disable_device(minfo->pcidev);
+
+[Severity: Medium]
+What prevents deferred pci_disable_device() from racing with a newly
+binding driver after sysfs unbind?
+
+When pci_remove_matrox() returns early during unbind while /dev/fbN is
+open, device_release_driver_internal() drops device_lock(&pdev->dev) with
+pdev->enable_cnt still at 1.  A rebinding driver can then probe pdev while
+the last close runs pci_disable_device() without device_lock:
+
+CPU0 (deferred close)             CPU1 (rebind under device_lock)
+matroxfb_release()
+  matroxfb_remove()
+    pci_disable_device(pdev)
+      enable_cnt 1 -> 0
+                                  pci_enable_device(pdev)
+                                  pci_set_master(pdev)
+      do_pci_disable_device()       <-- clears PCI_COMMAND_MASTER
+      pdev->is_busmaster =3D 0        <-- bitfield data race
+
+This unlocked read-modify-write on PCI_COMMAND can disable bus mastering
+for the rebound driver, and the non-atomic bitfield write to is_busmaster
+races with msi_enabled, msix_enabled, and is_managed in the same 32-bit
+word of struct pci_dev.
+
+> +	pci_dev_put(minfo->pcidev);
+
+[Severity: Medium]
+Does holding pci_dev_get() prevent deferred pci_disable_device() from
+touching a removed PCI device or bus?
+
+pci_dev_get() only defers kfree(pdev); pci_destroy_dev() still detaches
+the device without marking pci_dev_is_disconnected(), and pci_remove_bus()
+still tears down the parent bus on hot-remove.
+
+When the last close later runs pci_disable_device(),
+do_pci_disable_device() still reads and writes PCI_COMMAND at
+(pdev->bus, pdev->devfn) and invokes pcibios_disable_device().  If a new
+device was rescanned at that BDF, this clears its PCI_COMMAND_MASTER bit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070122.5149=
-2-3-23159100078@stu.xidian.edu.cn?part=3D1
+2-5-23159100078@stu.xidian.edu.cn?part=3D1
