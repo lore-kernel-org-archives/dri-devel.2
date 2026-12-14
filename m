@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27FA606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 03:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F10C606A31D
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 03:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coiz6fCb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mICfg9O1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5383E10E109;
-	Mon, 14 Dec 2026 03:43:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 08A0C10E037;
+	Mon, 14 Dec 2026 03:44:16 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0F32210E037
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:42:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75A5D10E037
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 03:44:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 08CF3602C3;
- Mon, 14 Dec 2026 03:42:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970491F00936;
- Mon, 14 Dec 2026 03:42:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A7AEE600C8;
+ Mon, 14 Dec 2026 03:44:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438F01F00936;
+ Mon, 14 Dec 2026 03:44:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797219772;
- bh=Wd2zpb9TkDD+axsiwRB1gcrCdiaK2J4tT0VRtYtgrCY=;
+ s=k20260515; t=1797219848;
+ bh=iG9jPh/zGcZwiUIL92VGyueVxdMw+XNsJcUal2b6lAk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=coiz6fCb3BfTSiNBFGROylx/it1MFEc5AtBG35ZDsJY56ZxGczjzCDv9NhcGpJMRp
- 3S+CjwOasz89EwbQ0lINJsJLgTsJ1QeZAqUPPk/C9OjWV52lFlT/a5EzSDsNiesw0W
- Rk7E++xdMjUF7f4+xZmCgN0Mps8K/JiQJvpZe2DKAH8t/CJsTCYGKXi/1LOM0YO20p
- b93zX/ee7dHEi7FZYdfL4N7VzhzuWvKCEPSbT5tvqmomAq39pnTlxyPNNnJFL4Yz5Q
- X+/Z9OEhQp2SV4WfeIvvct7oA/mBRYn2GhCVUGui2xAEYKCvdbxqxLosuFAJxQtc0W
- W5SsyPZxLTh0g==
-Message-ID: <sashiko-outbox-267743@kernel.org>
+ b=mICfg9O18G3gtszTv4sJi6cXkdKF8DQ5ATdJM0dO9Uosu0V9rbQxQduUKGmF1Vv7H
+ f5sffKhQpbRnVqweElr3JkxNIvDi+CJQgXed5DQlEKEntcpq+iJtHJZEIvTq8XnikB
+ aRSrgd4ClqDD+itp8IWLE4oRX462osg4UHKKj+1A7aGarnBi3XUW6w5jpA6ldtHOXj
+ WhmEiavYmbK9f0Cmd+PcexMwJpTuZWvYpf7eAxGWn+0XgdHHzvMX0g+gOb905korf8
+ ILyZ9xgTef1tfdkrRhjPY4xp6me/xBDD/TTT6h3u2++USijaUd17U3Vo1waYyWOqFr
+ d6Y0kIj+NHeOw==
+Message-ID: <sashiko-outbox-267744@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] [RFC] drm/udl: Defer damage upload to a plane
- damage worker
+Subject: Re: [PATCH 1/2] [RFC] drm/plane-damage-worker: Add helper for
+ deferred plane damage
 To: oushixiong1025@163.com
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214032712.270540-2-oushixiong1025@163.com>
+In-Reply-To: <20261214032712.270540-1-oushixiong1025@163.com>
 References: <20261214032712.270540-1-oushixiong1025@163.com>
- <20261214032712.270540-2-oushixiong1025@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 03:42:52 +0000
+Date: Mon, 14 Dec 2026 03:44:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,307 +61,370 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] drm/udl: drm_plane_damage_worker_update() ignores
-  FB_DAMAGE_CLIPS on flips
-- [High] drm/udl: post-unplug commits re-arm damage_worker causing UAF
-  on device free
-- [High] drm/udl: deferred damage upload removes flip backpressure via
-  fake vblank
-- [Medium] drm/udl: unbounded mode timings truncate period_us and stall
-  damage flushes
-- [Medium] drm/udl: drm_plane_damage_worker_update() adds idle latency
-  and halves 60Hz
-- [Medium] drm/udl: damage_worker URBs race with CRTC enable, disable,
-  DPMS, and suspend
-- [Medium] drm/udl: deferred fb reads break atomic flip ownership and
-  DIRTYFB semantics
-- [Medium] drm/udl: dropping shadow-plane helper skips prepare-time fb
-  vmap validation
-- [Medium] drm/udl: damage worker merges disjoint clips into one
-  bounding box
-- [Medium] drm/udl: dropping shadow plane helpers causes per-flush
-  vmap/vunmap churn
+- [High] drm: drm_plane_damage_worker_update() async cancel races with
+  disable
+- [High] drm: drm_plane_damage_worker_update() merges clips across src
+  viewport changes
+- [High] drm: UAF and fb leak from update()/cleanup() race in plane
+  damage worker
+- [High] drm: drm_plane_damage_worker_update() discards damage clips on
+  page flips
+- [Medium] drm: damage worker ignores CRTC active state and modeset
+  enable ordering
+- [Medium] drm: drm_plane_damage_worker_flush_work() lacks dma_resv sync
+  on fb switch
+- [Medium] drm: truncation and timing bugs in
+  drm_plane_damage_worker_update_period()
+- [Medium] drm: full-period delay halves frame rate in
+  drm_plane_damage_worker_update()
+- [Low] drm: drm_plane_damage_worker_flush_work() silently drops damage
+  on vmap error
+- [Low] drm: missing linux/export.h include in drm_plane_damage_worker.c
 --
 
-commit 2c334e0ca0a107611b8106ba1b7760e01ed3f4eb
+commit 3b2aaced5ddecfbbf009d5bc9cffd9e188930c8f
 Author: Shixiong Ou <oushixiong@kylinos.cn>
 
-drm/udl: Defer damage upload to a plane damage worker
+drm/plane-damage-worker: Add helper for deferred plane damage
 
-This commit converts udl to use drm_plane_damage_worker so USB damage
-transfers run from a workqueue instead of atomic_update(), drops the
-shadow-plane helpers, and cancels pending damage work on suspend and USB
-teardown.
+This commit adds a plane damage worker helper that accumulates plane
+damage rectangles and uploads them asynchronously from a workqueue,
+paced to at most once per display refresh cycle.
 
-> diff --git a/drivers/gpu/drm/udl/udl_drv.c b/drivers/gpu/drm/udl/udl_drv.c
-> index 1922988625eb0..11f202a6c5bbd 100644
-> --- a/drivers/gpu/drm/udl/udl_drv.c
-> +++ b/drivers/gpu/drm/udl/udl_drv.c
-> @@ -29,6 +29,9 @@ static int udl_usb_suspend(struct usb_interface *interf=
-ace,
->  	if (ret)
->  		return ret;
-> =20
-> +	/* Stop damage flushing before the USB device goes to sleep */
-> +	drm_plane_damage_worker_cleanup(&udl->damage_worker);
-> +
->  	udl_sync_pending_urbs(udl);
->  	return 0;
->  }
-
-[Severity: Medium]
-Can udl_damage_flush() submit pixel URBs concurrently with or after
-UDL_BLANKMODE_POWERDOWN and mode register writes?
-
-udl_usb_suspend() cancels the worker only after
-drm_mode_config_helper_suspend() calls udl_crtc_helper_atomic_disable().
-CRTC disable and enable never drain the worker, and plane disable in
-drm_plane_damage_worker_update() uses non-sync cancel_delayed_work().
-
-Control registers and pixel data share the same USB bulk OUT endpoint,
-so an in-flight flush using the old stride can interleave with or arrive
-after new mode and UDL_REG_BASE8BPP programming, corrupting SDRAM.
-
-On DPMS-off (crtc_state->active false while crtc_state->enable stays
-true), plane_state->visible stays true, so damage updates keep sending
-pixel URBs to a powered-down display.  On CRTC enable, UDL_BLANKMODE_ON
-also turns scanout on before the deferred initial upload runs.
-
-Draining the worker synchronously in udl_crtc_helper_atomic_disable()
-would prevent pixel URBs from racing with powerdown and mode switches.
+> diff --git a/drivers/gpu/drm/drm_plane_damage_worker.c b/drivers/gpu/drm/=
+drm_plane_damage_worker.c
+> new file mode 100644
+> index 0000000000000..3079c64695fb6
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_plane_damage_worker.c
+> @@ -0,0 +1,267 @@
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/udl/udl_main.c b/drivers/gpu/drm/udl/udl_mai=
-n.c
-> index 17950fe3a0ec6..9e6aaf1a7b95c 100644
-> --- a/drivers/gpu/drm/udl/udl_main.c
-> +++ b/drivers/gpu/drm/udl/udl_main.c
-> @@ -380,6 +380,9 @@ int udl_init(struct udl_device *udl)
-> =20
->  int udl_drop_usb(struct udl_device *udl)
->  {
-> +	/* No more damage flushes once the URB list is gone */
-> +	drm_plane_damage_worker_cleanup(&udl->damage_worker);
+> +#include <linux/container_of.h>
+> +#include <linux/dma-direction.h>
+> +#include <linux/iosys-map.h>
+> +#include <linux/jiffies.h>
+> +#include <linux/math64.h>
+> +#include <linux/minmax.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/workqueue.h>
+
+[Severity: Low]
+This file uses EXPORT_SYMBOL() but omits #include <linux/export.h>, which
+triggers a W=3D2 warning from scripts/misc-check.
+
+[ ... ]
+
+> +static void drm_plane_damage_worker_update_period(struct drm_plane_damag=
+e_worker *worker,
+> +						  const struct drm_plane_state *plane_state)
+> +{
+> +	const struct drm_display_mode *mode;
+> +	u64 period_us;
 > +
->  	udl_free_urb_list(udl);
-> =20
->  	return 0;
+> +	if (!plane_state->crtc || !plane_state->crtc->state)
+> +		return;
+> +
+> +	mode =3D &plane_state->crtc->state->adjusted_mode;
+> +	if (!mode->clock || !mode->htotal || !mode->vtotal)
+> +		return;
+> +
+> +	/* period =3D htotal * vtotal / pixel-clock, in microseconds */
+> +	period_us =3D (u64)mode->htotal * mode->vtotal * 1000;
+> +	do_div(period_us, mode->clock);
+> +
+> +	WRITE_ONCE(worker->period,
+> +		   max_t(unsigned long, usecs_to_jiffies(period_us), 1));
+> +}
+
+[Severity: Medium]
+Can passing an unclamped u64 period_us to usecs_to_jiffies() silently
+truncate or stall flushes for over an hour?
+
+usecs_to_jiffies() takes an unsigned int, and drivers using
+drm_crtc_helper_mode_valid_fixed() or a pixel-limit check do not constrain
+mode->clock, htotal, or vtotal.  A userspace mode with a very low clock
+and large totals can exceed UINT_MAX microseconds (wrapping modulo 2^32)
+or arm the delayed work for up to ~71 minutes, freezing subsequent flushes
+and pinning a framebuffer reference for that duration.
+
+A few smaller issues in this calculation:
+- The open-coded formula omits DRM_MODE_FLAG_INTERLACE,
+  DRM_MODE_FLAG_DBLSCAN, and mode->vscan > 1, which drm_mode_vrefresh()
+  accounts for.
+- mode->clock is a signed int passed as a u32 divisor to do_div(), so the
+  guard should check mode->clock <=3D 0.
+- Returning early on a clockless mode leaves worker->period set to the
+  previous mode's value instead of resetting it to
+  DRM_PLANE_DAMAGE_WORKER_DEFAULT_PERIOD.
+
+[ ... ]
+
+> +	fb =3D worker->fb;
+> +	clip =3D worker->clip;
+> +	worker->pending =3D false;
+> +	worker->fb =3D NULL;
+> +	spin_unlock_irqrestore(&worker->lock, flags);
+> +
+> +	if (!drm_dev_enter(worker->dev, &idx))
+> +		goto out_put_fb;
+> +
+> +	ret =3D drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
+> +	if (ret)
+> +		goto out_dev_exit;
+> +
+> +	ret =3D drm_gem_fb_vmap(fb, map, data);
+> +	if (ret)
+> +		goto out_end_cpu_access;
+
+[Severity: Low]
+Will a transient error from drm_gem_fb_begin_cpu_access() or
+drm_gem_fb_vmap() silently drop the damage update?
+
+Because worker->pending and worker->fb are cleared before mapping, and the
+atomic commit has already returned 0 to userspace, an error here leaves
+stale pixels on screen with no log message or retry.
+
+Separately, the doc comment in include/drm/drm_plane_damage_worker.h says
+the worker operates on GEM framebuffers via drm_gem_fb_vmap(), without
+noting that the backend's vmap must pin the backing object (unlike
+drm_gem_ttm_vmap(), which expects pinning to happen in prepare_fb).
+
+> +	worker->flush(worker, fb, data, &clip);
+> +
+> +	drm_gem_fb_vunmap(fb, map);
+> +out_end_cpu_access:
+> +	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+> +out_dev_exit:
+> +	drm_dev_exit(idx);
+> +out_put_fb:
+> +	drm_framebuffer_put(fb);
+> +}
+
+[Severity: Medium]
+Can userspace recycle a replaced framebuffer for GPU DMA writes while
+worker->flush() is still reading it?
+
+When a second atomic commit flips the plane from fb1 to fb2,
+drm_plane_damage_worker_update() switches worker->fb to fb2 without
+waiting for an in-flight flush of fb1, and commit 2 immediately signals
+flip_done.  Under the KMS page-flip ABI, userspace may then submit GPU
+DMA writes to fb1, overlapping the worker's CPU reads inside
+drm_gem_fb_begin_cpu_access(DMA_FROM_DEVICE) ..
+drm_gem_fb_end_cpu_access().  Because no read dma_fence is attached to
+fb1's dma_resv and the switch does not wait on the running flush, this
+violates dma-buf coherency rules and can tear or corrupt the upload.
+
+[ ... ]
+
+> +void drm_plane_damage_worker_cleanup(struct drm_plane_damage_worker *wor=
+ker)
+> +{
+> +	struct drm_framebuffer *fb =3D NULL;
+> +	unsigned long flags;
+> +
+> +	cancel_delayed_work_sync(&worker->work);
+> +
+> +	spin_lock_irqsave(&worker->lock, flags);
+> +	if (worker->pending) {
+> +		fb =3D worker->fb;
+> +		worker->pending =3D false;
+> +		worker->fb =3D NULL;
+> +	}
+> +	worker->scheduled =3D false;
+> +	spin_unlock_irqrestore(&worker->lock, flags);
+> +
+> +	if (fb)
+> +		drm_framebuffer_put(fb);
+> +}
 
 [Severity: High]
-Can an in-flight atomic commit re-arm udl->damage_worker after
-udl_drop_usb() returns, causing a use-after-free of struct udl_device?
+Can a race between drm_plane_damage_worker_update() and
+drm_plane_damage_worker_cleanup() cause a use-after-free on device unplug
+and leak a framebuffer reference?
 
-udl_primary_plane_helper_atomic_update() dropped drm_dev_enter(), and
-drm_plane_damage_worker_update() does not check drm_dev_is_unplugged()
-or hold a drm_device reference.  A nonblocking commit already queued on
-system_dfl_wq holds its own drm_device reference and can run after
-udl_drop_usb() finishes, or race with cancel_delayed_work_sync() before
-worker->lock is taken:
+drm_plane_damage_worker_update() has no drm_dev_enter() or stopped-state
+guard, and calls queue_delayed_work() after dropping worker->lock.
+drm_plane_damage_worker_init() also registers no drmm cleanup action.  On
+hot-unplug, drm_ioctl() checks drm_dev_is_unplugged() without holding SRCU
+across the commit, so an in-flight atomic commit can still call
+drm_plane_damage_worker_update() concurrently with or after cleanup():
 
-CPU0 (USB disconnect)             CPU1 (commit_work)
-udl_usb_disconnect()
-  drm_dev_unplug(dev)
-  udl_drop_usb(udl)
-    ..._damage_worker_cleanup()
-      cancel_delayed_work_sync()
-                                  udl_primary_plane_helper_atomic_update()
-                                    drm_plane_damage_worker_update()
-                                      drm_framebuffer_get(fb)
-                                      queue_delayed_work(...)
-                                  drm_dev_put(dev)
+CPU0                                    CPU1
+drm_dev_unplug()
+drm_plane_damage_worker_cleanup()
+  cancel_delayed_work_sync(&work)
+  lock(&worker->lock)
+  pending =3D false; fb =3D NULL
+  scheduled =3D false
+  unlock(&worker->lock)
+                                        drm_plane_damage_worker_update()
+                                          lock(&worker->lock)
+                                          drm_framebuffer_get(fb)
+                                          pending =3D true; scheduled =3D t=
+rue
+                                          unlock(&worker->lock)
+                                          queue_delayed_work(...)
 drm_dev_release()
-  drm_mode_config_cleanup()       <-- leaked fb WARN, frees fb
-  kfree(udl)
-                                  drm_plane_damage_worker_flush_work()
-                                    worker->lock  <-- use-after-free
+  drm_mode_config_cleanup()             <-- WARN_ON(!list_empty(fb_list))
+  kfree(dev->managed.final_kfree)
+                                        delayed_work_timer_fn()
+                                          ...  <-- use-after-free
 
-Without a drmm cleanup action, drm_mode_config_cleanup() warns on the
-leaked worker->fb and frees it, and kfree(udl) frees the armed
-delayed_work.  Guarding updates with drm_dev_enter() and registering a
-drmm cleanup action would prevent this.
-
-> diff --git a/drivers/gpu/drm/udl/udl_modeset.c b/drivers/gpu/drm/udl/udl_=
-modeset.c
-> index 02138457a97b2..3196ab5a7a0d1 100644
-> --- a/drivers/gpu/drm/udl/udl_modeset.c
-> +++ b/drivers/gpu/drm/udl/udl_modeset.c
+The same race can also re-arm worker->work after cleanup() during suspend
+if update() drops worker->lock just before cleanup() runs and calls
+queue_delayed_work() after cleanup() returns.  Guarding update() with a
+stopped flag under worker->lock (or drm_dev_enter() plus a drmm cleanup
+action) and queuing work while holding worker->lock would close both
+windows.
 
 [ ... ]
 
-> @@ -282,38 +298,15 @@ static int udl_primary_plane_helper_atomic_check(st=
-ruct drm_plane *plane,
->  static void udl_primary_plane_helper_atomic_update(struct drm_plane *pla=
-ne,
->  						   struct drm_atomic_commit *state)
->  {
-> -	struct drm_device *dev =3D plane->dev;
-> -	struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_state(=
-state, plane);
-> -	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
-ne_state(plane_state);
-> -	struct drm_framebuffer *fb =3D plane_state->fb;
-> +	struct udl_device *udl =3D to_udl(plane->dev);
->  	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
-ate(state, plane);
-> -	struct drm_atomic_helper_damage_iter iter;
-> -	struct drm_rect damage;
-> -	int ret, idx;
-> -
-> -	if (!fb)
-> -		return; /* no framebuffer; plane is disabled */
-> -
-> -	ret =3D drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
-> -	if (ret)
-> -		return;
-> -
-> -	if (!drm_dev_enter(dev, &idx))
-> -		goto out_drm_gem_fb_end_cpu_access;
-> -
-> -	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-> -	drm_atomic_for_each_plane_damage(&iter, &damage) {
-> -		udl_handle_damage(fb, &shadow_plane_state->data[0], &damage);
-> -	}
-> -
-> -	drm_dev_exit(idx);
-> +	struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_state(=
-state, plane);
-> =20
-> -out_drm_gem_fb_end_cpu_access:
-> -	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-> +	drm_plane_damage_worker_update(&udl->damage_worker, old_plane_state,
-> +				       plane_state);
->  }
+> +	if (!fb || !plane_state->visible) {
+> +		spin_lock_irqsave(&worker->lock, flags);
+> +		if (worker->pending) {
+> +			old_fb =3D worker->fb;
+> +			worker->pending =3D false;
+> +			worker->fb =3D NULL;
+> +		}
+> +		worker->scheduled =3D false;
+> +		spin_unlock_irqrestore(&worker->lock, flags);
+> +		cancel_delayed_work(&worker->work);
+> +		if (old_fb)
+> +			drm_framebuffer_put(old_fb);
+> +		return;
+> +	}
 
 [Severity: High]
-Does drm_plane_damage_worker_update() discard FB_DAMAGE_CLIPS on every
-page flip?
+Should this use cancel_delayed_work_sync() instead of
+cancel_delayed_work()?
 
-Unlike drm_atomic_helper_damage_iter_init(), which honors damage clips
-across framebuffer flips, drm_plane_damage_worker_update() forces a
-full-screen clip whenever old_plane_state->fb !=3D fb.
+If drm_plane_damage_worker_flush_work() is already running when the plane
+is disabled, cancel_delayed_work() returns immediately while
+worker->flush() is still performing bus I/O, allowing CRTC disable or
+mode-buffer teardown to run concurrently with active transfers.  It also
+lets a stale worker desynchronize worker->scheduled across a disable and
+re-enable:
 
-On double- or triple-buffered Wayland compositors, this is a regression
-that turns small partial updates like a blinking cursor into full-screen
-USB 2.0 transfers on every frame.
+CPU0                                    CPU1 (system_long_wq)
+                                        drm_plane_damage_worker_flush_work()
+                                          (paused before worker->lock)
+drm_plane_damage_worker_update(disable)
+  lock(&worker->lock)
+  pending =3D false; scheduled =3D false
+  unlock(&worker->lock)
+  cancel_delayed_work(&worker->work)
+drm_plane_damage_worker_update(fb2)
+  lock(&worker->lock)
+  fb =3D fb2; pending =3D true
+  scheduled =3D true
+  unlock(&worker->lock)
+  queue_delayed_work(..., period)
+                                          lock(&worker->lock)
+                                          scheduled =3D false  <-- desynced
+                                          steals and flushes fb2 early
+
+In addition, the header documentation only tells drivers to call
+drm_plane_damage_worker_cleanup() on suspend and teardown, but drivers
+that define .atomic_disable or use DRM_PLANE_COMMIT_ACTIVE_ONLY skip
+atomic_update() on plane or CRTC disable, leaving worker->work armed and
+worker->fb referenced on a disabled pipeline.
+
+[Severity: Medium]
+Does this path miss DPMS off and modeset enable ordering under default
+drm_atomic_helper_commit_tail()?
+
+drm_atomic_helper_check_plane_state() sets plane_state->visible from
+crtc_state->enable rather than crtc_state->active, so during DPMS off
+(enable=3Dtrue, active=3Dfalse) plane_state->visible remains true and
+plane_state->fb stays non-NULL.  Because this check ignores
+plane_state->crtc->state->active, commits while DPMS is off continue
+scheduling flushes to powered-off hardware.
+
+Also, default drm_atomic_helper_commit_tail() runs
+drm_atomic_helper_commit_planes() before
+drm_atomic_helper_commit_modeset_enables(), so arming worker->work from
+atomic_update() can let worker->flush() fire before crtc->atomic_enable()
+finishes powering on and configuring the display.
+
+[ ... ]
+
+> +	if (!old_plane_state || old_plane_state->fb !=3D fb) {
+> +		full_update =3D true;
+> +		drm_plane_damage_worker_full_clip(plane_state, &clip);
+> +	} else if (!drm_atomic_helper_damage_merged(old_plane_state,
+> +						    plane_state, &clip)) {
+> +		return;
+> +	}
 
 [Severity: High]
-Does deferring damage upload remove flip backpressure and cause
-flip-paced clients to spin?
+Does forcing full_update whenever old_plane_state->fb !=3D fb discard
+FB_DAMAGE_CLIPS on every double- or triple-buffered page flip?
 
-udl has no vblank support, so drm_atomic_helper_fake_vblank() delivers
-DRM_EVENT_FLIP_COMPLETE right after atomic_update() returns.
-Previously, udl_get_urb() blocked once all 20 URBs were in flight,
-providing backpressure that paced commits.
+Standard Wayland and X11 compositors alternate framebuffers on every
+commit.  As documented in drm_plane_enable_fb_damage_clips(),
+FB_DAMAGE_CLIPS carries frame damage for per-plane upload targets like
+USB/SPI displays, so swapping worker->fb while accumulating the reported
+damage clips (as gud_fb_queue_damage() does) preserves partial updates.
+Short-circuiting to a full-screen upload on every fb change saturates the
+slow serial bus on small UI updates.
 
-With atomic_update() returning in microseconds, compositors and DRM
-clients that pace rendering on DRM_EVENT_FLIP_COMPLETE can submit
-commits in an unthrottled loop, saturating CPU/GPU while discarding most
-frames before the worker runs.
+> +	spin_lock_irqsave(&worker->lock, flags);
+> +	if (worker->pending && worker->fb =3D=3D fb && !full_update) {
+> +		drm_plane_damage_worker_accumulate(worker, &clip);
+> +	} else {
+> +		if (worker->pending) {
+> +			old_fb =3D worker->fb;
+> +			worker->pending =3D false;
+> +			worker->fb =3D NULL;
+> +		}
+> +		drm_framebuffer_get(fb);
+> +		worker->fb =3D fb;
+> +		worker->clip =3D clip;
+> +		worker->pending =3D true;
+> +	}
 
-[Severity: Medium]
-Can asynchronous framebuffer reads race with userspace or PRIME reuse
-after DRM_EVENT_FLIP_COMPLETE?
+[Severity: High]
+Can drm_plane_damage_worker_accumulate() produce a clip outside the active
+plane_state->src viewport when panning or shrinking the mode on the same
+framebuffer?
 
-Because udl_primary_plane_helper_atomic_update() returns immediately
-without copying the damaged pixels or attaching a dma_resv read fence,
-drm_atomic_helper_fake_vblank() signals flip completion for framebuffer
-B while the worker may still be reading framebuffer A over USB.
+When old_plane_state->fb =3D=3D fb and plane_state->src changes,
+drm_atomic_helper_damage_merged() treats the change as a full update
+bounded to the new plane_src, but full_update here remains false.  If a
+previous flush for fb is still pending, accumulating the stale
+worker->clip with the new clip yields coordinates outside the current
+viewport and potentially larger than the active display mode, which can
+overflow mode-sized staging buffers in serial display drivers (such as
+MIPI DBI).  Setting full_update when !drm_rect_equals(&plane_state->src,
+&old_plane_state->src) avoids merging stale coordinates.
 
-Userspace or a PRIME exporter can then legally render into framebuffer A
-during the flush, producing torn or corrupted frames.  Returning
-immediately also breaks the documented blocking rate-limiting semantics
-of drm_atomic_helper_dirtyfb() used by udl.
-
-[Severity: Medium]
-Does queuing delayed work for a full rounded-up refresh period add idle
-latency and halve 60 Hz output?
-
-In drm_plane_damage_worker_update_period(), usecs_to_jiffies() rounds a
-60 Hz interval (16666 us) up to 17 ms at HZ=3D1000 or 20 ms at HZ=3D250/100.
-Whenever !worker->scheduled, drm_plane_damage_worker_update() schedules
-the work for now + period without tracking the last flush time.
-
-Every idle interactive update is delayed by 17-20 ms before USB transfer
-starts, and on steady 60 Hz commits every second frame arrives while
-worker->scheduled is still true and overwrites the previous one,
-reducing output to 30 Hz.
-
-[Severity: Medium]
-Does switching to drm_plane_damage_worker_update() regress USB bandwidth
-for disjoint damage rectangles?
-
-Commit fcc21447c798 ("drm/udl: Use damage iterator") moved udl to
-per-clip iteration to avoid transferring unchanged areas over USB.
-drm_plane_damage_worker_update() collapses clips with
-drm_atomic_helper_damage_merged() and unions updates into one box.
-
-Two small updates in opposite corners of a 1920x1080 display now expand
-to a full-screen bounding box that udl_handle_damage() must read,
-compress, and transmit over USB 2.0.
+> +	if (!worker->scheduled) {
+> +		worker->scheduled =3D true;
+> +		schedule =3D true;
+> +		period =3D READ_ONCE(worker->period);
+> +	}
+> +	spin_unlock_irqrestore(&worker->lock, flags);
+> +
+> +	if (schedule)
+> +		queue_delayed_work(system_long_wq, &worker->work, period);
 
 [Severity: Medium]
-Can user-supplied mode timings truncate period_us in
-drm_plane_damage_worker_update_period() and stall damage flushes?
+Does delaying every newly scheduled flush by a full worker->period halve
+the sustained frame rate for refresh-paced compositors?
 
-udl_mode_config_mode_valid() checks only vdisplay * hdisplay against
-sku_pixel_limit and does not bound mode->clock, htotal, or vtotal:
-
-drivers/gpu/drm/drm_plane_damage_worker.c:drm_plane_damage_worker_update_pe=
-riod() {
-	...
-	period_us =3D (u64)mode->htotal * mode->vtotal * 1000;
-	do_div(period_us, mode->clock);
-
-	WRITE_ONCE(worker->period,
-		   max_t(unsigned long, usecs_to_jiffies(period_us), 1));
-}
-
-usecs_to_jiffies() takes a 32-bit unsigned int, silently truncating
-values above UINT_MAX, while a valid low clock with large blanking can
-arm the timer for up to 71.5 minutes (24.8 days on 32-bit HZ=3D1000).
-
-Because drm_plane_damage_worker_update() never shortens an armed timer
-while worker->scheduled is true, flushes stay stalled and worker->fb
-remains pinned even after switching back to a normal 60 Hz mode.
-
-Clamping period_us before usecs_to_jiffies() and calling
-mod_delayed_work() when the period shrinks would avoid this.
-
->  static const struct drm_plane_helper_funcs udl_primary_plane_helper_func=
-s =3D {
-> -	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
->  	.atomic_check =3D udl_primary_plane_helper_atomic_check,
->  	.atomic_update =3D udl_primary_plane_helper_atomic_update,
->  };
-
-[Severity: Medium]
-Does dropping DRM_GEM_SHADOW_PLANE_HELPER_FUNCS cause atomic commits
-with unmappable framebuffers to falsely succeed?
-
-Previously, .begin_fb_access validated drm_gem_fb_vmap() in
-drm_atomic_helper_prepare_planes() before swapping state, returning an
-error to userspace on failure.
-
-Now the atomic commit succeeds and swaps plane state, and if
-drm_gem_fb_vmap() fails later in drm_plane_damage_worker_flush_work()
-(such as on a PRIME dma-buf without vmap support), the update is
-silently dropped with no diagnostic, leaving the display stale or blank.
-
-[Severity: Medium]
-Does removing DRM_GEM_SHADOW_PLANE_HELPER_FUNCS cause a full-framebuffer
-vmap/vunmap cycle on every damage flush?
-
-With the shadow-plane helpers, plane->state held a vmap reference across
-repeated updates to the same framebuffer, so drm_gem_shmem_vmap_locked()
-hit its refcount fast path without remapping.
-
-Now drm_plane_damage_worker_flush_work() calls drm_gem_fb_vmap() and
-drm_gem_fb_vunmap() on each flush, driving vmap_use_count 0 -> 1 -> 0
-for userspace dumb buffers and PRIME imports.  Every partial refresh
-pins, maps, unmaps, and unpins the entire framebuffer, triggering lazy
-vmap purges and cross-CPU TLB shootdowns.
+usecs_to_jiffies() rounds up, so a 60 Hz mode (16666 us) produces a 17 ms
+(HZ=3D1000) or 20 ms (HZ=3D250/100) period, strictly longer than the 16.67 =
+ms
+refresh interval.  Frame 1 then arrives before Frame 0's timer expires
+and overwrites it; after the flush runs, Frame 2 arms another full period
+delay and gets overwritten by Frame 3, dropping every other frame (30 fps
+instead of 60 fps) and adding a full-period stall to idle-to-active
+updates.  Tracking a next-flush jiffies deadline and scheduling with only
+the remaining delay keeps the same once-per-refresh cap without dropping
+alternate frames or stalling idle updates.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214032712.2705=
-40-1-oushixiong1025@163.com?part=3D2
+40-1-oushixiong1025@163.com?part=3D1
