@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8353606A336
-	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9CB606A321
+	for <dri-devel@archiver.kernel.org>; Mon, 14 Dec 2026 19:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L+NOy5Kx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gCYL/Tyi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BA1410F9AC;
-	Mon, 14 Dec 2026 19:22:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A05E10F997;
+	Mon, 14 Dec 2026 19:22:50 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 037B210EBFB;
- Mon, 14 Dec 2026 19:22:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 71EDD10F997;
+ Mon, 14 Dec 2026 19:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276160; x=1828812160;
+ t=1797276165; x=1828812165;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=dhOrVBfcjktLx1X8YsJPbu2aAMOiGClexmvqOK5h+Dg=;
- b=L+NOy5KxNe/qLiklK8FxyippP9W6LV6qj8Sb94bRIZfBHC2WmIMxuy+R
- ilZKLp+k68X41B6Xxr0UFMY+uxOdEoT59idb94jaVNsf6i8Nuo39ChSpk
- c/Eb9fAnCvpS/7qT3DNvfd71S4Lwn9+jgKGIGkUHqpSmclpbVWcMhzccl
- vWvCqlJbjxWHQGqNYybIUFM07DG/kHukil3lQ4uZm8n+VFDHk43snJTmP
- RKTuyeV/KHTupNXh9G5lOIzBP6fs8diyANLMRyXA22thw9iGWGMcOzoGS
- dgcBy2/qeUj6uwj388FjMmLO8jb5VV6DC/zGWcyTMm+PK5R6jENabRH/W Q==;
-X-CSE-ConnectionGUID: s1AHi7q9QiKerZkPOdBQ1g==
-X-CSE-MsgGUID: by4Fpel5Qj6RWyjY5m/jaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388682"
+ bh=xW81MOjnhxj5tihTWpq36NK7y7Dq+UJaitau4GFSYYc=;
+ b=gCYL/Tyi4H35thHW/3b+BksMnonQHXl/5VdjwUa/3KnnovK9g0/VUjO5
+ aVECYF4DmK0Yi1zXqpM1rQZjp90W89ThQ6XKavZwYV6bo5J/oBaFoTqIR
+ vjtlvcwUNDQOerX8DG7DXLOXTUAYgV3LVPBmEH55gDuwr5INa/0mhjbEJ
+ IFsRCsirhicOUxC9RqD81ipgVqth1UQDySp4foecvdcT678CFpuck8SuA
+ BxreotHSFxqUhNmBumymBeZ0N1JfUSbXc+xCYae95a9NtIDtwfdGANkQl
+ pt9t4DZco1xxhqnPmpXCPehh4QFEcEHc6OSyvv8zeNknhKqNh+y7CDkdw Q==;
+X-CSE-ConnectionGUID: uVyo/HSQRwePPHBDSL4dEg==
+X-CSE-MsgGUID: 5ZqR57qHRZC+f6QZyN+/ow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388688"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6388682"
+   d="scan'208";a="6388688"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:22:40 -0800
-X-CSE-ConnectionGUID: hUW34ADlTnm7D2xyXcy0Pg==
-X-CSE-MsgGUID: oSRk7x+VSV+ljmG0tQNnDg==
+ 14 Dec 2026 11:22:45 -0800
+X-CSE-ConnectionGUID: DdB0+upCR7y7Z4kxb1sGwA==
+X-CSE-MsgGUID: 1rhafwL8RIe0XDkw3DsllQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="17189638"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="17189648"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.244.17])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:22:37 -0800
+ 14 Dec 2026 11:22:42 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jani.nikula@intel.com, ryszard.knop@intel.com,
  Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
  linux-kbuild@vger.kernel.org
-Subject: [PATCH 1/3] drm/i915: remove local Makefile header test
-Date: Mon, 14 Dec 2026 21:22:23 +0200
-Message-ID: <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
+Subject: [PATCH 2/3] drm/xe: remove local Makefile header test
+Date: Mon, 14 Dec 2026 21:22:24 +0200
+Message-ID: <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797275828.git.jani.nikula@intel.com>
 References: <cover.1797275828.git.jani.nikula@intel.com>
@@ -82,11 +82,11 @@ hacks to run header checks. Remove them.
 
 For the same effect, run:
 
-$ make HEADER_CHECK="$(find drivers/gpu/drm/i915/ -type f -name '*.h' -not -name 'intel_vbt_defs.h')" headercheck
+$ make HEADER_CHECK="$(find drivers/gpu/drm/xe/ -type f -name '*.h' -not -name 'xe_rtp_helpers.h')" headercheck
 
-With intel_vbt_defs.h fixed that could be just:
+With xe_rtp_helpers.h fixed that could be just:
 
-$ make HEADER_CHECK=drivers/gpu/drm/i915 headercheck
+$ make HEADER_CHECK=drivers/gpu/drm/xe headercheck
 
 The upside is that the above is generic and part of the kbuild
 Makefiles. The downside is that you have to run it separately, as it's
@@ -97,44 +97,47 @@ Cc: Nicolas Schier <nsc@kernel.org>
 Cc: linux-kbuild@vger.kernel.org
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/.gitignore |  2 --
- drivers/gpu/drm/i915/Makefile   | 17 -----------------
- 2 files changed, 19 deletions(-)
- delete mode 100644 drivers/gpu/drm/i915/.gitignore
+ drivers/gpu/drm/xe/.gitignore |  1 -
+ drivers/gpu/drm/xe/Makefile   | 19 -------------------
+ 2 files changed, 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/.gitignore b/drivers/gpu/drm/i915/.gitignore
-deleted file mode 100644
-index 81972dce1aff..000000000000
---- a/drivers/gpu/drm/i915/.gitignore
-+++ /dev/null
-@@ -1,2 +0,0 @@
--# SPDX-License-Identifier: GPL-2.0-only
+diff --git a/drivers/gpu/drm/xe/.gitignore b/drivers/gpu/drm/xe/.gitignore
+index 6dad8a5a2135..c9354cf0bf93 100644
+--- a/drivers/gpu/drm/xe/.gitignore
++++ b/drivers/gpu/drm/xe/.gitignore
+@@ -1,5 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
 -*.hdrtest
-diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
-index ba7eecfffdca..5e84c27c711b 100644
---- a/drivers/gpu/drm/i915/Makefile
-+++ b/drivers/gpu/drm/i915/Makefile
-@@ -444,20 +444,3 @@ obj-$(CONFIG_DRM_I915_GVT_KVMGT) += gvt/
- ifdef CONFIG_DRM_I915_WERROR
-     cmd_checkdoc = PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none -Werror $<
+ /generated
+ /xe_gen_wa_oob
+ !.kunitconfig-display
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index 3bfffdf5cbf6..59612b703e85 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -386,22 +386,3 @@ obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
+ ifeq ($(CONFIG_DRM_XE_DISPLAY),y)
+ 	obj-$(CONFIG_DRM_XE_KUNIT_TEST) += display/tests/
  endif
 -
 -# header test
+-hdrtest_find_args := -not -path xe_rtp_helpers.h
+-ifneq ($(CONFIG_DRM_XE_DISPLAY),y)
+-	hdrtest_find_args += -not -path display/\* -not -path xe_display.h
+-endif
 -
--# exclude some broken headers from the test coverage
--no-header-test := \
--	display/intel_vbt_defs.h
--
--always-$(CONFIG_DRM_I915_WERROR) += \
--	$(patsubst %.h,%.hdrtest, $(filter-out $(no-header-test), \
--		$(shell cd $(src) && find * -name '*.h')))
+-always-$(CONFIG_DRM_XE_WERROR) += \
+-	$(patsubst %.h,%.hdrtest, $(shell cd $(src) && find * -name '*.h' $(hdrtest_find_args)))
 -
 -quiet_cmd_hdrtest = HDRTEST $(patsubst %.hdrtest,%.h,$@)
--      cmd_hdrtest = $(CC) $(filter-out $(CFLAGS_GCOV), $(c_flags)) -S -o /dev/null -x c /dev/null -include $<; \
--		$(KERNELDOC) -none -Werror $<; touch $@
+-      cmd_hdrtest = $(CC) $(filter-out $(CFLAGS_GCOV), $(c_flags)) -S -o /dev/null -x c /dev/null -include $< -include $<; \
+-		$(srctree)/scripts/kernel-doc -none -Werror $<; touch $@
 -
 -$(obj)/%.hdrtest: $(src)/%.h FORCE
 -	$(call if_changed_dep,hdrtest)
+-
+-uses_generated_oob := $(addprefix $(obj)/, $(xe-y))
+-$(uses_generated_oob): $(obj)/generated/xe_wa_oob.h $(obj)/generated/xe_device_wa_oob.h
 -- 
 2.47.3
 
