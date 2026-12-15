@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A3A606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 23:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0C2606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 23:29:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ecEhYXL3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ADE0810E1DF;
-	Tue, 15 Dec 2026 23:29:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4E5E010E333;
+	Tue, 15 Dec 2026 23:29:45 +0000 (UTC)
 Received: from ixit.cz (ixit.cz [84.42.129.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB13610E1DF
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 23:29:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1AAE10E333
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 23:29:38 +0000 (UTC)
 Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown
  [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by ixit.cz (Postfix) with ESMTPSA id 602735340521;
- Wed, 16 Dec 2026 00:29:00 +0100 (CET)
+ key-exchange x25519) (No client certificate requested)
+ by ixit.cz (Postfix) with ESMTPSA id 5048F5340521;
+ Wed, 16 Dec 2026 00:29:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
- t=1797377340;
+ t=1797377377;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
- b=k14uKTFz+0LRBe9F5m/i+QDdsBY9nMMwT+S31kDpwIZe+Z/jsRT4k8Fgryl263TOyWz37N
- EAbTlmEE55kirjvyKsFCXTyZPotPfKj5AirRm9wh1VZMc5A8gYBmNGLchGTItDlfgO5D10
- urAkI1u/lkp0GorQJPpNAtlySEksQMs=
-Message-ID: <bba4e609-9d04-4df1-9970-b5d815fb10c5@ixit.cz>
-Date: Wed, 16 Dec 2026 00:29:00 +0100
+ bh=0/OWknSmbcISS+hAQZJ6+P2kNtgXmCTtEFSZ5NNKdZA=;
+ b=ecEhYXL3G2JE9K6ByVhVdqicgUfpFoWDxBk6y9iipB22BC6QJFvw032Dpi3Htbl8s92MEP
+ Tucpf8sthbuuyxvMaRZxZJqwVJpTt1ccosK+97V0H3aDTCurSiqYrlvKh2xy4fhvut18NZ
+ 1glgqPCGJe9Lk8RFzyYONxtgoxQupSQ=
+Message-ID: <f5082a89-e521-406e-823a-bf68c057694d@ixit.cz>
+Date: Wed, 16 Dec 2026 00:29:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
- Lenovo S5 Pro
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: novatek, nt36672a: Add Tianma
+ TL062FVMC32-01
 To: Andrey Derkach <gabin278@gmail.com>,
  Alexey Minnekhanov <alexeymin@minlexx.ru>,
  Neil Armstrong <neil.armstrong@linaro.org>,
@@ -48,7 +47,7 @@ To: Andrey Derkach <gabin278@gmail.com>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  phone-devel@vger.kernel.org
 References: <20261215231018.168707-1-gabin278@gmail.com>
- <20261215231018.168707-3-gabin278@gmail.com>
+ <20261215231018.168707-2-gabin278@gmail.com>
 Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
 Autocrypt: addr=david@ixit.cz; keydata=
@@ -94,7 +93,7 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261215231018.168707-3-gabin278@gmail.com>
+In-Reply-To: <20261215231018.168707-2-gabin278@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -108,48 +107,22 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 16/12/2026 00:10, Andrey Derkach wrote:
-> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
-> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
+> Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
 > (lenovo-sprout).
 > 
-> The init and power-off sequences and the timings come from the vendor
-> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
-> Poco F1 Tianma panel but uses different values, so it gets its own
-> sequence.
-> 
-> Add page switch helpers like the ones in panel-novatek-nt36672e.c and
-> use them in the new sequence. The sequences of the other panels are not
-> changed.
-> 
-> Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 > Signed-off-by: Andrey Derkach <gabin278@gmail.com>
 > ---
-> Changes in v2:
-> - Add page switch helpers and name the pages (David)
-> - Comment on the display on / exit sleep order
-> - Same commands as v1, kept Alexey's Reviewed-by
+>   .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
+>   1 file changed, 1 insertion(+)
 > 
->   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
->   1 file changed, 171 insertions(+)
-> 
-Good start to get things at least somehow readable.
-
 Reviewed-by: David Heidelberg <david@ixit.cz>
-
-if possible sync with Alexey or others and if you manage to demystify the driver 
-a bit, it would be amazing when we'll know what the driver set, and we could at 
-some point do adjustments as the userspace needs.
-
-Thank you
-David
 
 [...]
