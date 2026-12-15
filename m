@@ -2,46 +2,105 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E04606A6A1
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7C8606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vJljMS9l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVeEYXhR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B7C67112071;
-	Tue, 15 Dec 2026 16:01:25 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 2231F112071
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:01:19 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0D022143D
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:01:16 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id
- 7B1663F632
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:01:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797350478; bh=fLVtra1N7A/4aSQP0kYKYjDwAne3ou9grBH023Jmglo=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=vJljMS9l0FNU/ZhSfgDYm1pHNxXWqV8E51dyvMrE75vev8joDJWFQmkQ9rV5ulP1z
- GooYHzE6Dd7qxgWqZADKshxECdDQawto9UnrrqiW7exZJrGepXw91qjro/pFY7dmnx
- BJfxrqUR6+ymb2sAbGfl9v2Xzn8xRFfWpU0JcvBs=
-Date: Tue, 15 Dec 2026 16:01:16 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: dri-devel@lists.freedesktop.org, simona@ffwll.ch, tzimmermann@suse.de,
- mripard@kernel.org, maarten.lankhorst@linux.intel.com,
- airlied@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
- probe succeeds
-Message-ID: <ayFkTGBi705irMfJ@e142607>
-References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C325A11207E;
+	Tue, 15 Dec 2026 16:01:30 +0000 (UTC)
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
+ [209.85.214.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 070EB10ED47
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:52:15 +0000 (UTC)
+Received: by mail-pl1-f181.google.com with SMTP id
+ d9443c01a7336-2f45de3b78eso2071245ad.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:52:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797349934; cv=none;
+ d=google.com; s=arc-20260327;
+ b=h+Q2y5WV5MDenmafKi4jAq45wETwDiGu+zzA1+gT2S6BoGw63rbg2l7cGADWwRioiM
+ 18ZiaKSGeRAZU2VMl1EI43El9FN7CxVIb8NYqxQuyvCVL64pX6xaULcuMGbV1jIAxKtL
+ hu1ca0A6W6AHfQpuUMJlV5uQyKXQnElt/SHUvG9gj/zm3QOQa+d3VAHA34HOw5GGd7R3
+ maAVUPdePjqGJ0kwI7F9PlN9V2a0yNjdlixXfVABzjtc00WXFJlZODQ0nneNnUi4jrEg
+ /oerJYveBnpe4rCBU8RSNTVaQRpwoK8Tt14YPoBIzQzRYZyew2H1iOyQEeq397E2rAfQ
+ k7JQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=TjgJIU6sOcs+iyOpn+K/2UYB0B8SqpT8bJ2jDT2jKLQ=;
+ fh=8sAMg4v9K0YRFj4XiwPvoESnDqrPKxzI7cxo8fbQdxc=;
+ b=qFhnB5aEJWeSY65y2V29SGDEWmXWCRumQLbs+PYnPs/pGkClN0p5pM+ztNa8swpV8Q
+ phN8b+9+o5H/2UzW4+2auJVYCwd1ZmccQNsD5/O8jUpWw5KvFjQuw6//uohuFwSfr46D
+ QMIA+ulXRhaH9H8W9E7RuRlVUR9QHtKIw6qSLpv0Ev5qwoJ8ZhKbJpRdURqVwRtZIw+R
+ FA4MLDrWlBedEu/0p/3iGkfJ6ibAPSuKSvWU94cKF293q5tc2mw/glkM0wx26QxaOdoi
+ q+SyCgAXZNhmjB4fawezoHe+rYorXFpzOZJwUa+VYa/6jn0V8lyZbYcmfsWZcfMRcbOx
+ OdZg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797349934; x=1797954734; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=TjgJIU6sOcs+iyOpn+K/2UYB0B8SqpT8bJ2jDT2jKLQ=;
+ b=gVeEYXhRZDME4IO09ZHPBFwhufAHAkIUdbY6pbw3ak9okHVoQg5kQ8txfSyn81din9
+ 2icdvbE+KWpOJJPsfE1DDhfKxwhZm+vdDQurZHm5CAmTb9nGBbXFagjUiZTkUpxdzoAS
+ Mpt10RYCiJybKByQGw65jN2AH7mpS2WKkpjh41mUTgDsdhtPnSre9wK7youHcXWbwPtM
+ 9L2NFhjBPP6xq7M9bq16X1xcV1Ca82cJANYUjnUoOWHVQ6Qa1XXrjL/uAjWgT309eki4
+ VckP0Is+qTZdzKPBdGQRD6CwmkcZPs3BT6J1lujJDOtSI2aFT/At33aARHsg2OO0tmo+
+ 9S2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797349934; x=1797954734;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=TjgJIU6sOcs+iyOpn+K/2UYB0B8SqpT8bJ2jDT2jKLQ=;
+ b=YfUviG+XiZguqFKls9Cdo2aFDBxvw29lWwAD/zGvYQOMPiU0fwSKfay/+/t/a7JMnu
+ XVkCGEk8oakXUIUUVzNrOsIKb9OMF3UPay28Xi5HneCSaAv5kcfDIs+UEq409+LgBnMR
+ Cn2Iu9hTtpK++OkhCS2osuh5XublMKiwvsLsghn6N9oybIIQVwDeDI3PrRDk1a/jeoo5
+ cOMe7Er13Tt74leuS2THRSt1/F90Erdsv6oYAgezzgewQdXPN/VbAStPd0cedI5jzGDO
+ HbMZtBIAUqDoOMisqVe/zNm3hXztnG4S5ArTqVhAFpAPOYeJtsriXzew3Y99P573g9/s
+ UcYw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEv75deAr5sADDzf/MKODlJkEgaRDNeTSX4r7IZsZXUFkuzzZC01Rj/pDGto/9fs548MXy5sjjfM9I=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEmFf9nKRMaWEbyteU7v425twYXGO4lHo3JU53z+i7Md4moZznR
+ +NQ7VFrUbgI6Y3EAWMmqr8tC40+1+V7Bq0ezbloYT9eMdWRLsVLHovOYMhulotpvsqDPAl6aEH4
+ FBHTKgGbv85iMvaAaWo72yrY58Ro1HKk=
+X-Gm-Gg: AZFdTZeP0Ekzbpj1nC79qECUWLmh1H2hOl3qk2A6Ukfjjg89VZpneyp84HceCGE7/3d
+ f/ytepbAJD8A+zh3tIE/Lz7pzRngtqLL80C/6hnuC5ITJQYaWv1QD9bALko12GUUhEyueWuT9G7
+ hPuiZ5hGS/phIWcj3WTAkBzIUIIzsb8bPtpdIncETAMHd5IY67asrpH30J0UNQnxJwXzh5ea7JQ
+ JzVlTNaqZQXZAo/QoH67CyhFLyp0RxfZtjimHvk45IxDPwKi8ope1z3LjXoIRgxJs3tY33kpW9f
+ mBZhzKwQigKRH01fitotqKGtL+Ff2pSzw6xcUO9uqFLAq/adcIHQJ2WStQ/xj+EIwTch357Vg57
+ Sq+mN8xq8+rGh3UZSnQ5bw95v+FLCpFuBW5Ni+vk5wto5IpTW7Cl4C9IcIiKdtwf+mkrmaS5AAl
+ nbMVBqyC7usMlurn48wvBFLbSDIHafQs/gnvA=
+X-Received: by 2002:a17:903:1aad:b0:2ef:da10:beaa with SMTP id
+ d9443c01a7336-2f50441f19emr43321535ad.1.1797349934366; Tue, 15 Dec 2026
+ 07:52:14 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+References: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
+ <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com>
+In-Reply-To: <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com>
+From: Connor Abbott <cwabbott0@gmail.com>
+Date: Tue, 15 Dec 2026 10:52:02 -0500
+X-Gm-Features: Aa3M54q2nPzNvV88m26usrmHl6bTW7hSwAjBHX3tZXATXfC3UHx4rgFIOC96o5w
+Message-ID: <CACu1E7Gz5S1wF=S-75iqkwDToYjJq4q4hNknVOhC8Dmb3oSotQ@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/msm/a6xx: Create preemption counter record
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sharat Masetty <smasetty@codeaurora.org>,
+ Antonino Maniscalco <antomani103@gmail.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,212 +112,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 09:53:42PM +0800, Yuanfu Xie wrote:
-> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
-> sysfs attributes from inside komeda_dev_create(), but only assigns the
-> device driver data after komeda_kms_attach() succeeds.  The show
-> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
-> while dev->driver_data is unset, so a user reading one of these
-> attributes during probe makes the show handler dereference NULL:
-> core_id_show() reads mdev->chip.core_id at
-> NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
-> config_id_show() and aclk_hz_show() have the same problem.  Observed on
-> a fabricated Mali-D71 platform device during module probe:
-> 
->   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
->   Read of size 4 at addr 0000000000000014 by task cat/96
-> 
->   Call Trace:
->    <TASK>
->    core_id_show+0x1f/0x40 [komeda]
->    dev_attr_show+0x3b/0x90
->    sysfs_kf_seq_show+0x129/0x1b0
->    seq_read_iter+0x2a3/0x7d0
->    do_syscall_64+0x11a/0x610
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
-> 
->   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
->   CR2: ...
-> 
-> Register the group through the driver's dev_groups, the way
-> malidp_drv.c does, so that the driver core adds the attributes only
-> after ->probe() has succeeded, when mdrv->mdev is fully set up, and
-> removes them again before ->remove() runs.  No sysfs read can observe a
-> half-initialized komeda_drv any more, and the attributes are no longer
-> created and removed on every -EPROBE_DEFER retry.
-> 
-> Set the driver data right after allocating mdrv, before
-> komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
-> callbacks find it, and drop the now duplicate store at the end of
-> probe.
-> 
-> Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
-> Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Changes in v2:
-> - Register the sysfs group through .dev_groups, so the attributes appear
->   only after ->probe() succeeds and are removed before ->remove(); the v1
->   NULL guards are dropped as dead code.
-> - Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
-> - Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
->   sysfs group and the aclk_hz attribute.
-> 
-> Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
-> out-of-tree from unmodified sources and the window widened by a 1500 ms
-> kretprobe at the return of komeda_dev_create(): reading core_id in that
-> window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
-> widening also faulted in several runs; with the v1 patch the read returned
-> -ENODATA and probe completed without warnings. v2 compile-tested with
-> default and W=1; v2 runtime negative control was not rerun.
+On Tue, Dec 15, 2026 at 4:02=E2=80=AFAM Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+>
+> On 12/10/26 3:58 PM, Connor Abbott wrote:
+> > When we initially brought up preemption, we thought we could skip this
+> > because we disabled save/restore of performance counters. However it
+> > turns out that the counter record is also used to save/restore
+> > RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Creat=
+e
+> > the extra preemption record and set its address in CP_SET_PSEUDO_REG.
+> > This fixes save/restore of RBBM_PIPESTAT_* on preemption.
+> >
+> > Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targe=
+ts")
+> > Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
+> > ---
+>
+> [...]
+>
+> >       ptr =3D msm_gem_kernel_new(gpu->dev,
+> > -             PREEMPT_RECORD_SIZE(adreno_gpu),
+> > +             PREEMPT_RECORD_SIZE(adreno_gpu) + A6XX_PREEMPT_COUNTER_SI=
+ZE,
+>
+> can/should this be a separate buffer?
+>
+> Konrad
 
-So you've constructed a convoluted way of exposing the sysfs entries before
-komeda_dev_create() finishes. Can you tell me what you're *actually* fixing?
+It could, but I don't see why. We have to create and destroy it at the
+same time, and it needs the same flags, so it would be more code for
+no benefit.
 
-> 
-> A reproducer is available privately on request.
-
-And this is where you've lost my interest in reviewing or accepting the patches.
-
-
-> ---
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
->  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
->  3 files changed, 12 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-> index 1732f4574638..9c54f9fc2d09 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-> @@ -101,10 +101,15 @@ static struct attribute *komeda_sysfs_entries[] = {
->  	NULL,
->  };
->  
-> -static struct attribute_group komeda_sysfs_attr_group = {
-> +static const struct attribute_group komeda_sysfs_attr_group = {
->  	.attrs = komeda_sysfs_entries,
->  };
->  
-> +const struct attribute_group *komeda_dev_groups[] = {
-> +	&komeda_sysfs_attr_group,
-> +	NULL,
-> +};
-
-have a look at ATTRIBUTE_GROUPS() macro.
-
-> +
->  static int komeda_parse_pipe_dt(struct komeda_pipeline *pipe)
->  {
->  	struct device_node *np = pipe->of_node;
-> @@ -253,12 +258,6 @@ struct komeda_dev *komeda_dev_create(struct device *dev)
->  
->  	clk_disable_unprepare(mdev->aclk);
->  
-> -	err = sysfs_create_group(&dev->kobj, &komeda_sysfs_attr_group);
-> -	if (err) {
-> -		DRM_ERROR("create sysfs group failed.\n");
-> -		goto err_cleanup;
-> -	}
-> -
->  	mdev->err_verbosity = KOMEDA_DEV_PRINT_ERR_EVENTS;
->  
->  	komeda_debugfs_init(mdev);
-> @@ -278,8 +277,6 @@ void komeda_dev_destroy(struct komeda_dev *mdev)
->  	const struct komeda_dev_funcs *funcs = mdev->funcs;
->  	int i;
->  
-> -	sysfs_remove_group(&dev->kobj, &komeda_sysfs_attr_group);
-> -
->  	debugfs_remove_recursive(mdev->debugfs_root);
->  
->  	if (mdev->aclk)
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
-> index 5b536f0cb548..41fb415880e5 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
-> @@ -235,6 +235,8 @@ void komeda_dev_destroy(struct komeda_dev *mdev);
->  
->  struct komeda_dev *dev_to_mdev(struct device *dev);
->  
-> +extern const struct attribute_group *komeda_dev_groups[];
-> +
->  void komeda_print_events(struct komeda_events *evts, struct drm_device *dev);
->  
->  int komeda_dev_resume(struct komeda_dev *mdev);
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-> index 703ff7827835..4a0a0d72856f 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-> @@ -67,6 +67,8 @@ static int komeda_platform_probe(struct platform_device *pdev)
->  	if (!mdrv)
->  		return -ENOMEM;
->  
-> +	dev_set_drvdata(dev, mdrv);
-> +
->  	mdrv->mdev = komeda_dev_create(dev);
->  	if (IS_ERR(mdrv->mdev)) {
->  		err = PTR_ERR(mdrv->mdev);
-> @@ -86,7 +88,6 @@ static int komeda_platform_probe(struct platform_device *pdev)
->  		goto destroy_mdev;
->  	}
->  
-> -	dev_set_drvdata(dev, mdrv);
->  	drm_client_setup(&mdrv->kms->base, NULL);
->  
->  	return 0;
-> @@ -100,6 +101,7 @@ static int komeda_platform_probe(struct platform_device *pdev)
->  	komeda_dev_destroy(mdrv->mdev);
->  
->  free_mdrv:
-> +	dev_set_drvdata(dev, NULL);
->  	devm_kfree(dev, mdrv);
->  	return err;
->  }
-> @@ -164,6 +166,7 @@ static struct platform_driver komeda_platform_driver = {
->  		.name = "komeda",
->  		.of_match_table	= komeda_of_match,
->  		.pm = &komeda_pm_ops,
-> +		.dev_groups = komeda_dev_groups,
->  	},
->  };
-
-Overall I tend to see this as a NAK: there is a reason why we delay until
-komeda_dev_create() the creation of sysfs nodes so that we allow for the
-underlying code to add new nodes. I know that in the current shape upstream
-that's not obvious, but I want to keep the flexibility as it is.
-
-Best regards,
-Liviu
-
->  
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261212-b131-v2-d31ba544bd07
-> 
-> Best regards,
-> -- 
-> Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> 
-
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+Connor
