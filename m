@@ -2,92 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC73606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA0D606A321
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zah3t2aU
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PXJWsPuT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 372AE10E368;
-	Tue, 15 Dec 2026 14:32:00 +0000 (UTC)
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A226610E368
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:31:54 +0000 (UTC)
-Received: by mail-dl1-f45.google.com with SMTP id
- a92af1059eb24-1b5d5df1f13so693315c88.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:31:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797345114; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F3BA10FF5F;
+	Tue, 15 Dec 2026 14:35:28 +0000 (UTC)
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0AD4510EBCB
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:35:22 +0000 (UTC)
+Received: by mail-dl1-f53.google.com with SMTP id
+ a92af1059eb24-1b5cd9b3131so375575c88.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:35:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797345321; cv=none;
  d=google.com; s=arc-20260327;
- b=n0Erkm3xT+G1Mlh1MftvjliBUHlskUiRE+Oc1oqZpdprZ++J9cNXnQAmJHceEZmwbH
- 4UvTwNCcrhao2AmkzeJx80vErCnVZzON3FIvbSbzRJHRaCVwak1uJN/XfZtjeVlKa3Lk
- wbE/8/iFjt+DdU7946tGYGq1aNAFY/K/VdB19dKuZaoPAUTng3p28LckYWA8ELHjhkp0
- evgszONgwBm7INRHdPeghlYvisE2Z8i+ttMN3pEt9TKak5sq5GkLhTxKThKIi94sr6Vp
- HUb7d/9q16PymC82i3IPNPlG0Nqx+opKQNAXBydhVH4ifHTdd/lRPvFG4ZCcDorI6OaO
- htVQ==
+ b=KQ48l3SVYDJ1Hxuc1OHu2ZcKCZ+nagm2bAcyf/ECoqvHJ7OedzYVaTYYCvYBjUcv4Z
+ 1UXAv7XCBRrvErxrlsE1NMVc0XZl+KtBUyCd7TX/Y4Wab955zDyrdpgwtsm7DOM7nTuM
+ NzIGhaDS6g1o+TudEyqyseNbgcXdh4uLbloVM8EeotWpJCjpCHGIot/xsj9ByGz3gxWi
+ eSoGbjqY5b2rDbplt5ldQl1w/J9Z48xQ7s6xywxq5aJ+kFWG/msF0TYigoLA3C3Jv+zQ
+ O1VwxRUluWbWP6DHSAJQIN+vRaBYv4NU4d7I8TDSPkGxnXAhgJc+QSdBAHXxNzQwafda
+ ycmQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
- fh=/BQlsNcwIASe0MWyngCzJ1EgMGAa/bakFlbonc8zfiY=;
- b=OhRhiBMsh5YomUABRxrCXdught2pcz59AP6gGLt128JyKKEB/Swj41+TDxc5s8UdQi
- id+Z61l8ZABUQHBCTAs3GTcrH4WUsQxat9MAhnIRKV1lWi50FsiYw3BnnhwEuYvCCYp0
- cqpfPwLuaaQUqC+YFOQWZRi3yNg2bP3EmHPNH65RTXZwDpnF+NHly5xUwrZCe5CjaUae
- ZYR4okFhF7gvnOscH0Xxlkax0taegO1rdZu48M4Bbpt3+YY08BmdJPm7c0GdudNkUrMy
- RXrvh/J8SeDudokWX60c+Lwej8TX5tIwoghYZRYQJ5+JN2g9Ok/O+0IjU87ptligtgFv
- 7pEA==; darn=lists.freedesktop.org
+ bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
+ fh=tpsojJQhavtjakG/GK26FBwm7BeFXWLfOFfxT/rvSsg=;
+ b=rC+u+w+0YrHXVukz/kOt7I8mfdtrMqxonzdq2Iw1xswcry7CbLa9BCMbmkLjB6EOFh
+ 67NhdMLABzc06YUoVjPeYh9cS/CY5JdM4x3ttwr6eVGEhageSYjj3ZpHFox0ZnQjlc+V
+ Z1Vji9xyqZq1vyis/T9OGvbBMD4Cpv+5N8IQChAUnFTMlwXoGw/7HmbaIaobIfOtAcB6
+ +tRkVWeULJvB5KLWBAU+3E/7QOwkpvHadGTpfoF7O6/S6jASJzO0jMXcevN5Tk2LZith
+ BHYLQfN5FknqDydM8LNSZwE4s27uBGq5wzb8YFXHjZQU++Y9LLv/yXZmWN/syb78JpPF
+ hN/w==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797345114; x=1797949914;
+ d=google.com; s=20260707; t=1797345321; x=1797950121;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
- b=Zah3t2aUbeUgoVVkAQod0EIboGwOvfDVhpzWHcZ/nrWts1EqYLb/ADbKxjSg5kToil
- KLwQPUkwXdgiie0tt6toLLK02RYy8FIxCbZ/UnoDh9t5elmKTp4x6UdtVpuEtaJUgFNc
- nxnMfdhDM8/VVJLJgCT+GAx1FsXrqn3hrO6qEOotQKcXpTWD6SD8mMMId3DjMTLE6yUU
- dr0X/G4JDthu/FRYV2q56kNXSrRqtHQoh3urBnrjU4ro2qKZZ20CFznFaE/zwhV3zGQt
- hvp9LPqUoQHWRTD60fnIy8kS2RXhuYfg1Zpsj2yDUwn1nSuYb9xWkgYQyGE/n8bThBzN
- +mNg==
+ bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
+ b=PXJWsPuTnDdpZ8UCU4/nHYkL8F9c99ocZkiUVZgxD8hz+y2pe6BVFB90xc1eSoSWAQ
+ y06hj69tcxDib7puDZ+oHeUd1Zjtcv6X+U8iJKZcJQ8K15hV5iDvDvO56KlqAZqvSFUZ
+ X4NLkXUYlIblz3rbwbhLDcrLcYwhy/C/6VZbiG/wFv2AWoGPDn0eq2FNeXtLm5EAlKlc
+ hz3QUcPY3kzJoHGIPggPA3DqNWRln9tKOtB3l4hiag60+m2IEOMuDXNqw4Mdndfb9AWN
+ px5aIWDglqi3DfuQahQE/8CBZYkckrvvNUPFoT4ROneN+uK3+ERoPmp/xMEaY+dT9lmQ
+ juiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797345114; x=1797949914;
+ d=1e100.net; s=20260707; t=1797345321; x=1797950121;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
- b=0mgFW5knfmFseUzNZJ8/MZuxW44sJ0hoGxZ4zP1vl3UMW/XVsyBalyOoNmnZ2OhKtC
- DUobb1P0e6nVRYReMZE0khK6b/xG1aISM5oANxR/UFjkv5CQKcxOpdPZo3sjLltLYlDv
- uKhYbNwJje/ANvn0MuUaiH3ndfUFNrlQpAv77JlS4pTOXXPfHainu3/cHBnjZJQWSVCF
- V630VHw05fUQAjDLvD990JyFDeDWUxO7hAWS5YndlU9KqerUs//bQA3894if9jNh3sZt
- wGCUdMFbWtTcABYaG6VxxuOePCOWQq9pIPJXmAtiYZlKqLevV8BSKZFNzkNpGJmMnwlc
- cQ/g==
+ bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
+ b=Ahk2/mQ5p51adFB//cDZpQ9jJsmwNTNZBIXTfuB275fnRyPqAD6I6hBZrd4p8WQSh/
+ JwIYj+8y6fe2jCVioTLqqdtx6fsFrsfcbqGJ8S8hKQPPlcrb9LJBC0864AsPbgMRetgn
+ GvApImIwzDFSJ0Z9St6fBKvxzkv/cOEubM0D+Drn9vErH3lP3rgaCvI3s5iUqwi4J93J
+ xvwgXz3iaaZiIfdk/wqJ6nRLH/eLhwwf8cFwFNhZVlJ9R4TEsjvEZIY2lR0VRJ+Uk8A9
+ SJA3Ne5qmRT2WcnWLZjxp4rL+p/kO2qsagGl2GM8zyddSVZur+rzI1Fmb0PwZjWHZ4bI
+ vLtQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGcQIkl1e3X1iZZ/WjbxM4Baka3/9tAx7C29G68+6knKdfyr6NMMkLDMVFMeuaT+IoacDwm2dwvlcs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFGf9GcVLlePR+bZ+7atS+flyRztI74783MJhaRiwmiHOyYZBhj
- cc3tSVU8LVYITRkOz4iZr3Z6F0f8s6TrG4j6pQvr1OttudDeBfmgPuoIVoRGDVxolt9kT99GY40
- Jf5Px5c0M7t+9w0paZ6inOwTZaLK1x8W2Y9L2AEdT
-X-Gm-Gg: AZFdTZfZsKyaZCEERwhhve829A8hsGqXDQ5lvTeT8FA4Fgj1aKW7OD/WIVJir60k9O7
- eY9yayVkPBAUBj4vFVv64KwRGSxamuZhffteq+Pz3i8NewXdDdInWKin+G/RKqmOPsNAPOj6RX2
- ExjzGae0fsZqbLMXC4Q4PVAK9kZzWMGXEmfIzd9y6ACNdh+lyFgqVnMoOcJC3uQrpITx8cecAgM
- T1E7DZ2AtA9KVBwE7TFFt7yBC2gZLmPfJZu8uHdNItb3TOulhJleYdwPKCs69T/TJxpQ+BnhCAu
- GRHJg5QWxhP6e9tGih0G2hAlm2UFrpqfnnsrp3LRDhQKtc/57EQrW9lIc4qFsaxsgjjnJSV5Ows
- cKo2eNWqYk2fY5BMZ26T3eROO+KzyQHNITf7taUv4pemKMjfCb0D4+4xKbNWmxcuY0ctYOC1LF4
- mrJXHKr5QkWbSiVQ==
-X-Received: by 2002:a05:7023:c9d7:20b0:1b5:8265:33a7 with SMTP id
- a92af1059eb24-1b783bf4b70mr2128636c88.17.1797345113047; Tue, 15 Dec 2026
- 06:31:53 -0800 (PST)
+ AL+hErHIlfzn4aBzftkFOjl1UqTSVQAJnBixv5bC5cMAdOfIkKVQhRV8Bu2P8nfVBVzQaRylt8KSqiF/jZs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH/za0kV79BAxFEEa1MoI7yBOA/PTwNirK2M4ZJhJFcMBQDJCol
+ 8HrChDM6/0Jv8Ngqf/ro/QiJ0AZQ07SU6AZj9sIKfpvc+RgbEGo1IwWra5nPAVN/VtJI05uv0hK
+ QMhrj3g5aqp1xKB+Hkkrfo82SQ9bHEwK7a/NmDEdT
+X-Gm-Gg: AZFdTZe+yRaG3JMlfurpgzRVbnfzQhCs4uDufCVB/6TOrhJPF0IkHY+WlPPW2en7FgR
+ DB/NjB59nLvS6wEiMc4GwzPRURJb0A3dsSL1+gWlvKofvvH0cUCPBq+kute9XkKjTqHtT6fnnxU
+ VtbiaRRJIkbFeP7fNF/9EoNno41zA9KCpNrqLyOE0PmGCoN1A7TpHxT4NqyulXuz8BkobC3QO2D
+ HdOBRax1qx/Ouyg7mqVMJxBHVu0DXRWVAVDc+IjITgh0FQUnAmoo+o61lKwQ6seUIG/mdxBYgt3
+ ZAymDgfyS7bk9Z9fWsRgYQjkqVTI29Ai6dv794VVXFZa/pvjbR3BJsOW/kDMSJAKWMGIsCU9/UG
+ kbN+kdYfNX0YO5gF4wc4E6JZwT96nP1xMCGcPpe3A+HtmkkbILZAcQiMPu0gmvNGu42bwlUaDto
+ zcUFgms7Tmr3Qd
+X-Received: by 2002:a05:701b:430a:b0:1b6:1917:4c98 with SMTP id
+ a92af1059eb24-1b7860037f6mr1799693c88.11.1797345320265; Tue, 15 Dec 2026
+ 06:35:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261207133807.3175503-1-matt@readmodwrite.com>
- <20261207133807.3175503-2-matt@readmodwrite.com>
-In-Reply-To: <20261207133807.3175503-2-matt@readmodwrite.com>
+ <20261207133807.3175503-3-matt@readmodwrite.com>
+In-Reply-To: <20261207133807.3175503-3-matt@readmodwrite.com>
 From: Alexander Potapenko <glider@google.com>
-Date: Tue, 15 Dec 2026 15:31:15 +0100
-X-Gm-Features: Aa3M54oJC3S40WaqJsMUGGnxOORoUSXxZ4k5gSEXpJ5VMgnXnfxE3Qs7wat5z74
-Message-ID: <CAG_fn=VT5wko6u=RDK=e8e5DKPXzhEk6ZMcgwriYuVu0DN3hQw@mail.gmail.com>
-Subject: Re: [PATCH v5 01/10] drm/locking: Zero the contended lock backtrace
- buffer
+Date: Tue, 15 Dec 2026 15:34:43 +0100
+X-Gm-Features: Aa3M54phCh2u7D2sTbK8r9j_9ZT7UdCaf1jEEckiyYyyfOsp51MMxqszJKj2Shc
+Message-ID: <CAG_fn=U+4jFkDWbr5bcY3vUCR=VetGF+wdFSTd+yvoUNoPxARA@mail.gmail.com>
+Subject: Re: [PATCH v5 02/10] stackdepot: add caller-owned stack trace fetching
 To: Matt Fleming <matt@readmodwrite.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
  Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>,
@@ -131,17 +130,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Mon, Dec 7, 2026 at 2:38=E2=80=AFPM Matt Fleming <matt@readmodwrite.com>=
  wrote:
 >
-> From: Matt Fleming <mfleming@cloudflare.com>
+> From: Caleb Kan <ckan@cloudflare.com>
 >
-> __drm_stack_depot_print() prints its buffer with %s. If the GFP_NOWAIT
-> stack depot save failed, the handle is 0, nothing is written to the
-> buffer and drm_printf() prints uninitialized memory.
+> stack_depot_fetch() returns a pointer to contiguous storage owned by stac=
+k
+> depot. That cannot work once a later patch stores compressed frames, so
+> callers need an interface that copies the trace.
 >
-> Allocate the buffer with kzalloc() so a missing trace prints as an
-> empty string.
+> Add stack_depot_fetch_into() to copy a complete trace into caller-owned
+> storage. Leave the destination unchanged when it is too small, keep a zer=
+o
+> handle as a no-op, and document that callers must keep the handle valid
+> while copying it. Warn and return 0 if a caller passes a NULL buffer, zer=
+o
+> capacity or a buffer that is too small for a valid handle.
 >
-> Fixes: cd06ab2fd48f ("drm/locking: add backtrace for locking contended lo=
-cks without backoff")
-> Reported-by: Andrew Morton <akpm@linux-foundation.org>
+> Unpoison the copied entries before returning them because
+> lib/stackdepot.c is not instrumented by KMSAN. Add built-in KUnit tests f=
+or
+> exact and oversized destinations and zero handles.
+> Later patches add tests for stack depot internals.
+>
+> Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+> [mfleming: reworded for compressed frames, WARN on undersized buffers]
 > Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+
 Reviewed-by: Alexander Potapenko <glider@google.com>
+
+But Sashiko is right, the tests are worth skipping when stack_depot_disable=
+=3Don
