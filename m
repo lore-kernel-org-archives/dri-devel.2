@@ -2,97 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32E6606A327
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D303606A32D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ef0l1v4G;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FXjGVWKY
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lr8Y39MT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cbDDJVXB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF5CD10E8E1;
-	Tue, 15 Dec 2026 13:33:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF30310FF07;
+	Tue, 15 Dec 2026 13:33:32 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1EEB010FEF2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:11 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 39A7A10FEF3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:20 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD1roE469295
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:10 GMT
+ 6BFD1Ul7065268
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- WNGhJwF83wiKtiwz2DCk+P6LkhTto9wZlInELenpmfc=; b=ef0l1v4GDq1Ieta/
- CVmMl96kAV4gsjcN9wCT/gIdA8C10Cxr4FZ35IYzOM6W8osBnlNb7gffsQeupINI
- uDPg9ZfxGrVen2F5UnFKqgzMuN0Xw93rW00DYCgRTF0yFRB3EBPocdv5tqclGMWh
- SPIbPsLFew9rNdwCYt2xblbAjSOgg3q2Jb8XzeGNn7ULsbwe2Uj+s71DVXlq8NWj
- /ejSMhcyklRMG8rkf3IpDElxNJZ/3l0fsQcXlbIIC3Or/nl4j5AYO95P+++rml3E
- w7WCJ+DFnJNllxrl+IMXK1YeOzkyukvnsBkFhaBtE5VG3E59CLAXLZGIVG9yVJuv
- oyRlvw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
- [209.85.210.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bgskq4-1
+ Dx75q12K0H1sUtNvnkbkXIM4C1Lp59RzB23b6mkKKQs=; b=Lr8Y39MTLZ9Mdbzr
+ c2TFy9zrX8SCDNvnFEYcUqWH2y54o3+4CYyNx26s7/pWtmNHpxpLAer53/CLMKmt
+ 7JFtL5NwZv6Oblp+rDJRAlqzImwQZITuu7H9qh7ovN64qocb0dv3PCIwqm+ztEgy
+ VcRyR4XAtMPsbn0bitXjLkQHK8TIwQ6cCkx+zUQkZZQMFT+SXvLgmr5eLmGt8jq7
+ ZizGKZHJK05aCRPZ5im20qzrWgSxNmRJCa8XOAKpKvKXR4Vejraql4LlbhtPK0DV
+ tYfcz9o+JTGMSfPq9eYMscAcULiUmBcfLRG6Y6TLjwjmAwI4C7UU05G88BFQ1HZ1
+ ySCwSA==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd52h2m-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:10 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id
- d2e1a72fcca58-8e0f756c8d0so674774b3a.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:33:10 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:19 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id
+ d2e1a72fcca58-8e0d2faaaccso703660b3a.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:33:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797341589; x=1797946389;
+ d=oss.qualcomm.com; s=google; t=1797341598; x=1797946398;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=WNGhJwF83wiKtiwz2DCk+P6LkhTto9wZlInELenpmfc=;
- b=FXjGVWKYoZevYde7S4M188fU23eZ7bhUGs1uY62VBYmsV33zRIdP1uRuguYUuczRyv
- sgRs2nLCYOdKUilawEvzf/rlxVUO5c5Rk0zE6otz2mmldQLPlBKI0hAv2+wLww4NUDyF
- 3FfgXYqqYgyYoKAhXYH4urS0by5y3z/MN1KFk+qf5cROIygqQdEaXzdDL7N2Y0F7+5Oj
- /W7gRyzKoRN7ZjcQBcYdDCksgHPray47OZQDYcL5zujfhZWXo61shX6FC/u/+5UnDG3u
- Lvls03VK77KlSeG52d5BkSPyZJG18YpE7p0pc88Tt9A3RaalUg4seXnAFkAjL1LHpjCD
- 6XFA==
+ bh=Dx75q12K0H1sUtNvnkbkXIM4C1Lp59RzB23b6mkKKQs=;
+ b=cbDDJVXBnDVsV/pIRNrM/wQGI//3SOAiGJea4R8tsVSP/mmnG/LC0LMYsr8muDlo7J
+ xCFPUOcX5CvQUkASLPWeQBx6l3sg1wM/qHz1CS5w65pBt6nT0RQ/d3Wnha6kbhzQzBzq
+ UPLWveb5MklK9DqNEDZOS9MsToJUItDO2bKJNWaZOZ60f08VJZ1sg5F3uK0BHCe7J9yR
+ /3SZdhA8UQiqkRmCWwhxEZJDOr//LL/GT0P8tEvf0tcfqgiAwLADYNitGUgf91aDADd0
+ ARyEDSaqfOhgjI2l2hmPfLLQJyq/AujGnDpMeGrC/dIAP7+tsGASBujOwctus7gc6B33
+ JgVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797341589; x=1797946389;
+ d=1e100.net; s=20260707; t=1797341598; x=1797946398;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=WNGhJwF83wiKtiwz2DCk+P6LkhTto9wZlInELenpmfc=;
- b=k5JsmE2Vt7EGvqQpls4wmm3JIE30CcGPYUmI9d4V6ywrfstkH5iTmbM4rR+kQaEhDy
- EhcmRhx2FwiesOVkLJE4JDvDXleR9XBCJErOXbPArtricalhBryy1C2vznI18KHLvz5h
- hqtMgjKgn9SAEGKfyMS3NrbMHOiwWvx7JwWq1sW1o5p33OswILpfmUn7ZFBD//SJ2X6G
- B/hBxzfXl2ZiuiY4HUPdn+88DmLviO2db7klP6O6k7uTklvsa+mBi1SKZWcBlwk4X9oH
- QEGS4vfgkGMYwHqNw8jeRr6DGiAKQXcdBVbXPhIqGMyTIkLO5SspaOUyl7JYUS1v42v0
- UbOw==
+ bh=Dx75q12K0H1sUtNvnkbkXIM4C1Lp59RzB23b6mkKKQs=;
+ b=fwTLV/0aZQDn9e6eLDKFKzsaEK3xV5L7CdlLYgqFl7pMblQmU+ln67ihmkXsHHPcGP
+ dOPS+EJCmhfvv6/L1jnO/Cx13mqZOf4iRDdcm9aBBMf/aB7ZEUfWn6nF8DEFRqEglvJ3
+ +ZoMXqVOQKCGnu6EkMLQi68hXMpTGvCdObUZ6N5bnieCaDraqnyV3Dg8ESvQiQMt9n6y
+ GtNdhjMj6RV+d7zeFKzN0PWRMnlzpnzOsFRBTpWKDdAShHu/MgosguhYmPk1B1iYuIhh
+ E/PwzoYe5wGFg/DovIw9PIe59XfZi7FQeffVLIyg6xs1yyy2RUN0SOT2iA0CIRZxTSsC
+ AxmA==
 X-Forwarded-Encrypted: i=1;
- AL+hErESJY0kFGII0qWdNrX6ft3cGrTdhB1ILKeJ2hE8Th8gS1Wi/mUe4HrYyB7NMoprrGGoTkCKtYVkzKU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGuTFy8i26U+sNW9JrdXdobQFFV5lDbqTrWOoh449kHpM9tH/vo
- aqYjQKwBGjMJ6Rn2VjMtJoK/3T0FZsc5glW6dzTbPGxdkMem1TDxea3ibXa82TNJDbbw2+67aCy
- dV4pKnLt0UN+XPCCyezA4+7gK4lKuexuuV7aox0W0Xkfxf4hxEGT56F8aHja+xLrPu5wm12c=
-X-Gm-Gg: AZFdTZcHXQxXBoOpW/QvCQWGEXd6ScGvgHpinVSq6VZ7Yy/5ujBwRtesfilwSs+aMF1
- HeDrfkbgqtkNebkzcIrvODlCjBmy4X2AoxB0HkiUAW4RVHn2ONyjkJYJ36g6za9PZ0cAc7NtC3c
- qIS3QlGvOMcVDKd01ku4saT29R6uZxptSNyF7oYLfFXLjcV/7pkIfiIrLt7vMf+Uyea46Pv7+Pj
- hPFAnBAdes974II65WTOYL/Uwp3nDc1FByrHiHwZwYxCiWiezBB39y2afaWLnY5YWHUvIMt2t0t
- 7LvwtvUmviaZlu/SUFe8hEQKaux5hmPwrTOuY0ejzX9oOEUvqJ+soJtD+4MI4uq0pz/4l0rYF7Q
- mZYex8eMdzXiWtnCXpI7z7bi3Rdvt0uRq74wLpCprv8Z7UNbsY+C0EIcSs+vmt3hQ3/9ZGg7Fgg
+ AL+hErEi9VAb9vmdrq7VtTH9xlj4gRGygybcZu9p2OsuSAjiq/oGn4QFu9RXckVZXoWLkK8xkfmuXqff6lU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGShFOhcU+N7tAH2iPgc05oDSGZ0zn4/jK4EdjDvqom6+r+z4/G
+ McnWq1EpYa+MAIGwpmW2xX3m3MhO0oVXrqGY6N54LHHlEVU6YFfumCot9bUSEcZBjTPhti/aswq
+ 6sWwOVKwwuQQM4hOMZDP+ERCTabNzum2spQuQ40rTxySwxr+BdSyRT1oUOk3hlkOsZjhX1nA=
+X-Gm-Gg: AZFdTZfKoartZcDYBr8j4VHikVwxZbtJq6pkBD/QxzIVkrsnlft0kAnquG+Z/6+/TbE
+ yocrDr4JlAg8tBl/oXmSVFeKPIoDpZE6U3edsGnaTcpkBxvNXC8kal6CTOBuMBBOWH1UTkbftPy
+ RV576l5y52xkVNJhMUS6TWkN3Ng+s+R2RZUM6itN4w3xgBZDuJ0DI2TVrOIE8s1/L3PGubvI4Rm
+ iAffBfnaIEpTdZuOFvtjhQ7OEEyetsDwql+IcOes/sTsyT1LKVGO0Ho5CJPT6DWQkE7TzBpwxsf
+ VVM48PQWBfxB4rWit7SjLErTkr4xFJf/SIDfMPr0VLOqKN+PidXZS++tnJ+gfaYKh7vk46PiLjR
+ 6LfSi3o4TniQ7m7U+34jRt+fYtOVUq/zAsu5Exin0/aSOgjHBX/HHVeZ9Q7q5mxVxoXwvBl0law
  ==
-X-Received: by 2002:a05:6a00:414c:b0:8e0:e24c:85a9 with SMTP id
- d2e1a72fcca58-8ef3c885c04mr1431021b3a.14.1797341589140; 
- Tue, 15 Dec 2026 05:33:09 -0800 (PST)
-X-Received: by 2002:a05:6a00:414c:b0:8e0:e24c:85a9 with SMTP id
- d2e1a72fcca58-8ef3c885c04mr1430990b3a.14.1797341588577; 
- Tue, 15 Dec 2026 05:33:08 -0800 (PST)
+X-Received: by 2002:a05:6a00:1782:b0:8e2:aea0:116b with SMTP id
+ d2e1a72fcca58-8e9eb780a51mr7917844b3a.58.1797341598130; 
+ Tue, 15 Dec 2026 05:33:18 -0800 (PST)
+X-Received: by 2002:a05:6a00:1782:b0:8e2:aea0:116b with SMTP id
+ d2e1a72fcca58-8e9eb780a51mr7917777b3a.58.1797341597586; 
+ Tue, 15 Dec 2026 05:33:17 -0800 (PST)
 Received: from hu-akhilpo-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.32.59
+ d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.33.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 05:33:08 -0800 (PST)
+ Tue, 15 Dec 2026 05:33:17 -0800 (PST)
 From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 19:00:29 +0530
-Subject: [PATCH v2 04/17] drm/msm/a6xx: Reject malformed GBX RPMH tables
+Date: Tue, 15 Dec 2026 19:00:30 +0530
+Subject: [PATCH v2 05/17] drm/msm/a6xx: Clarify RPMH dependency vote
+ variable names
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-hawi-gpu-v2-4-25da554ab8bb@oss.qualcomm.com>
+Message-Id: <20261215-hawi-gpu-v2-5-25da554ab8bb@oss.qualcomm.com>
 References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
 In-Reply-To: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -121,39 +122,39 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
  Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=1132;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=2494;
  i=akhilpo@oss.qualcomm.com; s=20240726; h=from:subject:message-id;
- bh=JqXdjts41U3Uy+o8n1gMWUnuurat7xiBwqAmR+nhGNI=;
- b=AM1OJsKvkCPVnw5WPhXowl1arFDlDW8N3GdmQ8hWnpp/lej1OWUrg5sMa987SR4fSEXnNhACe
- SHSzzp/eESmCAnkOtRjIEIq1GQ0QWy7qAd5/Wh4SfIhluD5TAInHr2n
+ bh=LVXR6kiK3zKzVeRRo7F32Q6QRFe+rbeU04EUN3Smws4=;
+ b=Kf/iSoewHt4EKqywHBFkliWYxe8birXferlLgRVg53f5HKjnS/FZ0ug8wiGJsH+g6wrp/c3uh
+ 9fZh6PCLIq4D4JPh/hgOyEwIi9MN06CgW2d7ayq/N2/KZVmf8LDt3Wa
 X-Developer-Key: i=akhilpo@oss.qualcomm.com; a=ed25519;
  pk=lmVtttSHmAUYFnJsQHX80IIRmYmXA4+CzpGcWOOsfKA=
-X-Proofpoint-GUID: SAbHpLy64AnnsBS1EqOCGVseNW0Dhj20
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfXwx8fbbk99aXk
- Dx7CQ6Lcx/PJWdvWqufNXMWtOdAuAPw+B03MR1MCIjagzbDY3OVl1WKC7BljiK1Fjl/Jov2QoTk
- Q4cNVl+PxlQNFzESQV9nIiaTC/dpgyY=
-X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b214196 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b21419f cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=yqKxnA4B9vU82hv16OoA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfXzzezNjBQFzgA
- 17x5pHbPdzmm+JDGRt1HY8WARrMR4Ps5TEWFx9c9k+o8XNWEUSdEsmzfkcout8o+kWqEUErkezM
- SPdz6nZ8ujb0hGK+CUwW/Czg2yFTjk6vtnpXEusOGhQF7mZ0meW0oWNfm4SKbWaXRt/YDUt8hyg
- BN95bP9qNMTj4UCP2Dpsd7kDmg3MKN4kbfl4ro2Hik/b6t7/XbYri5TN10DthaR1vazrcQwt7UV
- r5RlcAZdf8bjL0fQobmiY922PoIFePlxgPsH1ozROfZIa/rDBMbKVqT7n6OwjRpFoYnTpmgPDX2
- zjdYuwSdHrJ/B5Se7Lk3KQ3UeSL/p7X0VmDN457xgUpBWmARNkR4gherG78v3hLo9ULjU4wjT3U
- loxw5l0ThJcAtki+1mwnU/n/rr+ogWpfrH3TCKTsUqVFK/Rse6GNFO7RcGBHbeAmc9HgEBlWfu1
- nj0dCMj087AZFmSHLiw==
-X-Proofpoint-ORIG-GUID: SAbHpLy64AnnsBS1EqOCGVseNW0Dhj20
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=a0VKUS6qsCGvuuptfEYA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX4MXmtxHqB04J
+ e3OplcCTpqoMR8RymKa4MmqR/VUw+xsTUzlWrit+LUsfjwTvqXVaDSDlt+exnCKHquEiVBL5XAo
+ Q5GUcp6dGZ0pNzltLj2xRfF4Jx9vnNyW0tcrC2i2/3Tdv0/Sr/c0OMfFVeMd1No+qeCy7UirVVu
+ kLolu3opJeyrnYX/eArlXAc2xrDv017cG09+OIlAuzqciIj5NzIJRvxFa4OSjwxMjqBIK532NPp
+ z+A9fN8uj3xklnCXOrzyGQuCDrC5JP/fIHNjW2K0VS3vdYtIsGzb67FTIeVxeW6cgQlJtrlkOhp
+ nvZDJKgy3TL2k2KZ9EsSn9cXU9562Fhj6rrb1SXpdai8fsheupy7rzS+OLaguRgsuEmlFKxUQvs
+ Y7tW0wuptiTay3mbkRyWzBvcg+q7PihVEygf0toug6zNLCJADghcrHEvRylnPrJpr7eclPOCuGf
+ LdZBgyOo2IrDw7H/QVA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX+pfbD5TCVKpZ
+ X3kaCHVqOnqUUo0okdjqG2HJH5X/z/owGnC6z1C8Rg4l5lV2L0GBlkZ868E/wCvkyorz44KxRAb
+ Itu/hEUTDUAjbfXCVlRVOwoDMpjkBHo=
+X-Proofpoint-ORIG-GUID: u-h2roLSTJDC5kVaN11oM66R-nypjRJb
+X-Proofpoint-GUID: u-h2roLSTJDC5kVaN11oM66R-nypjRJb
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612150053
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -175,33 +176,75 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An error reading gbx.lvl currently disables BX voting silently which can
-lead to hard to root cause issues. So, skip BX voting only in case of
--ENODEV. Log and propagate all other errors.
+Use mx_count, mx_index, gx_index and bx_index to make each rail's table
+entry count and corner index explicit when building dependency votes.
+This makes the complex dependency vote logic easier to follow.
 
-Fixes: 020b8eaa1db8 ("drm/msm/a6xx: Add BX rail support to GMU dependency votes")
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index 48f61b62b58a..868026558112 100644
+index 868026558112..f620b7d06578 100644
 --- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
 +++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -1846,8 +1846,11 @@ static int a6xx_gmu_rpmh_dep_votes_init(struct device *dev, u32 *votes,
- 	 * are needed as well.
- 	 */
- 	gbx = a6xx_gmu_rpmh_read_arc("gbx.lvl", &gbx_count);
--	if (IS_ERR(gbx)) {
-+	if (gbx == ERR_PTR(-ENODEV)) {
- 		gbx = NULL;
-+	} else if (IS_ERR(gbx)) {
-+		dev_err(dev, "Failed to read gbx.lvl: %pe\n", gbx);
-+		return PTR_ERR(gbx);
- 	} else {
- 		gx = a6xx_gmu_rpmh_read_arc("gfx.lvl", &gx_count);
- 		if (IS_ERR(gx))
+@@ -1832,9 +1832,9 @@ static int a6xx_gmu_rpmh_dep_votes_init(struct device *dev, u32 *votes,
+ 		unsigned long *freqs, int freqs_count)
+ {
+ 	const u16 *mx, *gx = NULL, *gbx;
+-	size_t count, gx_count = 0, gbx_count = 0;
++	size_t mx_count, gx_count = 0, gbx_count = 0;
+ 
+-	mx = a6xx_gmu_rpmh_read_arc("mx.lvl", &count);
++	mx = a6xx_gmu_rpmh_read_arc("mx.lvl", &mx_count);
+ 	if (IS_ERR(mx))
+ 		return PTR_ERR(mx);
+ 
+@@ -1863,31 +1863,31 @@ static int a6xx_gmu_rpmh_dep_votes_init(struct device *dev, u32 *votes,
+ 	/* Construct a vote for rest of the corners */
+ 	for (int i = 1; i < freqs_count; i++) {
+ 		unsigned int level = a6xx_gmu_get_arc_level(dev, freqs[i]);
+-		int index = a6xx_gmu_rpmh_arc_index(dev, mx, count, level, true);
+-		int bx;
++		int mx_index, gx_index, bx_index;
+ 
+-		if (index < 0)
+-			return index;
++		mx_index = a6xx_gmu_rpmh_arc_index(dev, mx, mx_count, level, true);
++		if (mx_index < 0)
++			return mx_index;
+ 
+ 		/* Construct the vote */
+-		votes[i] = (0x3fff << 14) | (index << 8) | (0xff);
++		votes[i] = (0x3fff << 14) | (mx_index << 8) | (0xff);
+ 
+ 		if (!gbx)
+ 			continue;
+ 
+-		index = a6xx_gmu_rpmh_arc_index(dev, gx, gx_count, level, false);
+-		if (index < 0)
+-			return index;
++		gx_index = a6xx_gmu_rpmh_arc_index(dev, gx, gx_count, level, false);
++		if (gx_index < 0)
++			return gx_index;
+ 
+ 		/*
+ 		 * Find the BX corner that satisfies that Gx level, falling
+ 		 * back to the highest BX corner if none is high enough.
+ 		 */
+-		bx = a6xx_gmu_rpmh_arc_index(dev, gbx, gbx_count, gx[index], true);
+-		if (bx < 0)
+-			return bx;
++		bx_index = a6xx_gmu_rpmh_arc_index(dev, gbx, gbx_count, gx[gx_index], true);
++		if (bx_index < 0)
++			return bx_index;
+ 
+-		FIELD_MODIFY(GMU_BX_MASK, &votes[i], bx);
++		FIELD_MODIFY(GMU_BX_MASK, &votes[i], bx_index);
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.55.0
