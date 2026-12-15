@@ -2,44 +2,152 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E19606A321
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7939F606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXl2cKJ1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FM67ic86;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XrzvXKot
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A919B11202D;
-	Tue, 15 Dec 2026 15:02:24 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 86520112015;
- Tue, 15 Dec 2026 15:02:18 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 542BE40538;
- Tue, 15 Dec 2026 15:02:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E7741F01568;
- Tue, 15 Dec 2026 15:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797346938;
- bh=2wFDWJsb/lqVoyfbuH4GPUiCg6fvkmBLmk+Ib7ZG52Y=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LXl2cKJ122i7efJddpPdcNzsYaDWmklkSSxCAuHcz2ZS72VgjfQlNRp3+9KAHryDh
- XRMfeKliIJdHIk9RzSV8aa9hR59uVfwYzmld8lGhPAS6gUeQzKl7eUJNALSymUpsdx
- CI2/X4HbuuLuodn9/Zfw5ajPk66rX+GaH7XwHylVYq4/tnVuIfRIT6LdH1Igja6scr
- NLlTH7bQkBE/wc1AhIcgzJaS8C+GgV5VbxzhfUlZwoy3JTF4amxqEp/MLrCNY9hzdA
- QYjbwhe3CT9HJxmQ/mdIKxrFAx4mMf2iFY+UWbhwemhR9B1dTGBfiCJ0TFt5PHz6Km
- CXX09jRYu4nqQ==
-Message-ID: <sashiko-outbox-270902@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/i915/gt: Report request watchdog cancellation as
- a context reset
-To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215144039.3486209-2-rodrigo.vivi@intel.com>
-References: <20261215144039.3486209-2-rodrigo.vivi@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id CEF1410E0B4;
+	Tue, 15 Dec 2026 15:03:33 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 213F310E0B4
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:03:23 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BFD1FFX2602921
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:03:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ fwuKgRp/UmUI+OievHRa3tGid3O9ZiTPGNh6kw5dB5U=; b=FM67ic86SOa5eZ+g
+ rVrTXAc0jXPB3jVMsweTxWSF98xK9vDwxze6s0e69eQtt7bTIJZO6+EgytjQLAwL
+ eyE9O8EeGPbA9tBt6P4b4dIRDxjL0erQp2LBZTIWeLCnxlGHuv6fG4s1h0t+U5Y7
+ CloehuwG9KHvAs74iTzOXnBSrxlvpOIGxgQyX9LDgLewUbs8zuqXSd7wkGXHbHLf
+ T1rLxePmpqD2GN74CCWQ4xX4nNDEEdg0tspcne4sYkbcwAaixzVxZkTVCHa7eDjv
+ YC/fVDe0hnfXMMEHyYWR04vAVw6KZQ5yDgUuDVRehwT0NzRiE2vXIIhLH8tCTLP/
+ i01NeQ==
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com
+ [209.85.161.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma25ms-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:03:21 +0000 (GMT)
+Received: by mail-oo1-f70.google.com with SMTP id
+ 006d021491bc7-71e0241d335so11054eaf.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:03:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797347001; x=1797951801;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=fwuKgRp/UmUI+OievHRa3tGid3O9ZiTPGNh6kw5dB5U=;
+ b=XrzvXKotHE7n7xgWk7S+FE2oWmmhuJktIJQApNTJVKSQhwUIwP1chaL/vCTu5gyT3x
+ lYrhl8tnm0PWItJUcQVLZGamy6ApZ+BY9qvwrU5CmQk6X7dpDgUHyc95Yt49qMhVXjSZ
+ IjLVKI/OWbBZUz5EwTmYPHFOjknE3gZMQ4+mcczWASEol0xEA1ieI3kJu/GVb+4OPgWq
+ EedVw2mdRuNfJwpXyNu3JBCgFuCMsmjOTwcPQh8IA/xCDGnHPZSM+XZ82j6c9r5HRi1r
+ 3YrqHHm2beUOb0eqwQjP58DT+MRRmspJ5A+o2ppSv9hj9AWNHpDhwqlm/dl1bBJMDyqv
+ 1/Mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797347001; x=1797951801;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=fwuKgRp/UmUI+OievHRa3tGid3O9ZiTPGNh6kw5dB5U=;
+ b=2rJ8QfeN5PXGAcqA38EwjV8HJ1crrel7CAKmzAomBEHtBMJnAZTal3PedkOwQt97Wk
+ QjB47pTYUQQKzAZooL4k5Gx91KgwPicZsL/Adi/+MdtlNrPKLwkqnKIQJBcW7Wep1Wtu
+ yZNjAS/UWkI6i8yZqI4GHlIN+RizvA5eSf8btosMdhzVg6V1NRKer6KKgAwpY0/og553
+ aspd2VwXJ1+klCHt+m1aVsTUp8w01POUgsTFMXqIUYvcvbo1Lv0wj9w2dVdl+03UthWq
+ J+tYYeOTNhLJyVsCkJBTWtyzX4oTL0bDolbAf6BL6/FKU4kp5+6LABuF+PXsgh3g7TaP
+ IfDw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGObpI0+ZvI5jJDxm3krx2djZkCdebPpK3soClqAE6Yro0MiLUvgjLhLuz4yyVEPaUaxGfOckhP4ro=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHCwlns1nVDDv5d5zET+j+pLYpGp7YXGURxRlBUWCqUg/zIUO5R
+ nJZOzYS961+4I9Ag93vRpgU5nBa1xYiGsUoWhRl9y9G93wUOhWq/qYF1Xz/8tF07oaW89YgHlIu
+ 8vK3xIZXINsYPinxASAl3SyKoYvoT3N9vC9DUP6ENs7iUAxn4TEasEkIqLDooNpJzL7OZre0=
+X-Gm-Gg: AZFdTZduj+TtrLYldSYfyFV6t8UgdDmLHL3wbYW1XSCFGRnPNCrS37bjnKAYywlWQ7e
+ vtosp07gAzVYPdfAkE3osWKvkUm9rpA925htJGxYAeDmsAjzFYAW+eXBZVuK0L6OWIhzWlKIu8H
+ GV9GrfqqVBjR5x9Bx6kHMnmpMvdDSbV/xAt37HDMS+K29VdstZv5lli5dBSe6WKRnoW1Mi+901H
+ 6tNGZsPR7Doh2UpgFPhmCucKuhGdn3vhqd6mreqljcEFnVrvJJuyzI90dVSC6NMcZEpvOTS6SMT
+ N2JDDrWJDomV1YNP6obsGB5YykNZx1nhsC0L04Qin9GkBGGBQxhfUhWnr6e8WUbcGRs0iTUmqY/
+ /v9DJJjD9GyG8KvVfZqCEhDfEx8fp2pID4JYNeiSeTPGVp1U4ib7w8bLGjTp4EuFhniwXQ4k=
+X-Received: by 2002:a05:6820:338a:20b0:71d:bb09:6578 with SMTP id
+ 006d021491bc7-71dfa16084amr1900213eaf.2.1797347001172; 
+ Tue, 15 Dec 2026 07:03:21 -0800 (PST)
+X-Received: by 2002:a05:6820:338a:20b0:71d:bb09:6578 with SMTP id
+ 006d021491bc7-71dfa16084amr1900154eaf.2.1797347000480; 
+ Tue, 15 Dec 2026 07:03:20 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c56577f9080sm70888466b.16.2026.12.15.07.03.16
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 07:03:19 -0800 (PST)
+Message-ID: <fdf02377-b229-45a9-aa1b-8ed2f06e57f7@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 16:03:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:02:17 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 06/17] drm/msm/a6xx: Rename "gmu_mx" power domain to
+ "mxg"
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Taniya Das <taniya.das@oss.qualcomm.com>,
+ Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+ Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-6-25da554ab8bb@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261215-hawi-gpu-v2-6-25da554ab8bb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX60El+AFV1Yl6
+ o4JhqjAYRIYMYrxd8S7s0x1JD74/cstjL97oiBzuyudUraCnm1TWU1lKh2FHpWZEYE3Hdj9sjhp
+ bSw4koSkzXbmF9e/O3pDOzSLAy1x3O4=
+X-Proofpoint-GUID: nJPbDe3NHNuojHzsuRumj2VgsImUioHE
+X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b2156b9 cx=c_pps
+ a=lkkFf9KBb43tY3aOjL++dA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=51HODuyaohO2EVbHQWcA:9 a=QEXdDO2ut3YA:10 a=k4UEASGLJojhI9HsvVT1:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfXyUnkMd6c4ByH
+ fPatORFFWzExmh61LuArTDjDjjNr/XdJ0Tngx10QWFHvNQvx4YMezSnAfZ5nxBxvoig6PQD+9kP
+ 8iFMDqe8kmxs1CZSFEK6q9PLN9BAgEjvPmfCLkinqbssGv++uv1tee7NjNe/Qe+I1whVlXK5ccC
+ 8/uLBbvUT44zdtMn7D9tRLu4mmCgSeIEo57jM2W4Giv1EN6+b7JNSt2ey1/0nhk9FnquspcCjzJ
+ WktEVs2CI/TN2c7u27ydnqqTcjC7oT6ymsH31CkqEqhayfXqfEhn2wnGKOt7sm24FN56/5p5voG
+ HcOR5iGP3FKizgpa+TLrN8fuYCU0vsbx3rAgbucSN7wiH/2RNq2KWdvswlo9WLx95hUJXIZCfun
+ MV/UPj4zwAOwtxsEOBH/FXk66DRDJAlyX6LnmU/yw1WJ6gLQMf9PaQwwcSWPKaXZ8mSDm0Iq5Kt
+ p7GyrP/N0bDgq1BqiQg==
+X-Proofpoint-ORIG-GUID: nJPbDe3NHNuojHzsuRumj2VgsImUioHE
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,297 +158,21 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Critical] drm/i915/gt: use-after-free of rq->context in
-  intel_gt_watchdog_work()
-- [High] drm/i915/guc: watchdog context ban hangs subsequent requests
-  without GuC fix
-- [High] drm/i915/gt: watchdog blames preempted innocent requests and
-  bans contexts
-- [Medium] drm/i915/gt: banning after cancel lets queued banned requests
-  execute
-- [Medium] drm/i915/gt: watchdog bans child context instead of parallel
-  parent context
-- [Medium] drm/i915/gt: setting -EINTR before completion check drops
-  reset accounting
-- [Medium] drm/i915/gt: watchdog checks started before cancel, losing
-  guilty ban
-- [Medium] drm/i915/gt: TOCTOU in __i915_request_reset() double-accounts
-  watchdog
-- [Low] drm/i915/gt: __i915_request_reset() overloads -EINTR for
-  watchdog accounting
---
+On 12/15/26 2:30 PM, Akhil P Oommen wrote:
+> DT bindings for Hawi/Maili is now updated to rename "gmu_mx" power domain
+> to "mxg". Follow the same on the driver side and also update related
+> variables to match it.
+> 
+> While we are at it, add DL_FLAG_STATELESS to mxg_link like cx_link.
 
-commit 3d21ad15188467ba9492bc122a8fb4fae2654017
-Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
+No, the commit title is "rename", so this must be separate.
 
-drm/i915/gt: Report request watchdog cancellation as a context reset
-
-This commit updates intel_gt_watchdog_work() to record watchdog-cancelled
-requests as guilty or innocent context resets and ban the context per the
-hang policy.  It also skips duplicate accounting in __i915_request_reset()
-when rq->fence.error is already -EINTR.
-
-> diff --git a/drivers/gpu/drm/i915/gt/intel_gt_requests.c b/drivers/gpu/dr=
-m/i915/gt/intel_gt_requests.c
-> index 93298820bee2c..760b88a7578ed 100644
-> --- a/drivers/gpu/drm/i915/gt/intel_gt_requests.c
-> +++ b/drivers/gpu/drm/i915/gt/intel_gt_requests.c
-
-[ ... ]
-
-> @@ -261,7 +263,19 @@ void intel_gt_watchdog_work(struct work_struct *work)
->  				  rcu_dereference(timeline),
->  				  f->seqno);
->  			rcu_read_unlock();
-> -			i915_request_cancel(rq, -EINTR);
-> +
-> +			if (i915_request_set_error_once(rq, -EINTR) &&
-> +			    !i915_request_completed(rq)) {
-
-[Severity: Medium]
-Can setting -EINTR before checking i915_request_completed(rq) drop reset
-accounting on a concurrent reset, or stamp -EINTR onto a request that
-completed normally?
-
-CPU0 (intel_gt_watchdog_work)         CPU1 (GPU reset)
-i915_request_set_error_once(rq,
-                            -EINTR)
-                                      __i915_request_reset(rq, true)
-                                        cancelled =3D (error =3D=3D -EINTR)
-                                        /* skips mark_guilty() & ban */
-                                        __i915_request_skip(rq)
-                                        /* rq completes on resume */
-!i915_request_completed(rq) -> false
-/* skips watchdog accounting & ban */
-
-i915_request_set_error_once() only checks DMA_FENCE_FLAG_SIGNALED_BIT, not
-the hardware seqno.  If a concurrent reset runs between the two checks, both
-paths skip mark_guilty() and intel_context_ban().  Even without a reset, if
-hardware finishes rq before DMA_FENCE_FLAG_SIGNALED_BIT is set,
-rq->fence.error is left as -EINTR while watchdog accounting is skipped.
-
-> +				bool banned =3D false;
-> +
-> +				if (!intel_context_is_banned(rq->context))
-> +					banned =3D __i915_request_watchdog_reset(rq);
-> +
-> +				__i915_request_cancel(rq);
-
-[Severity: Medium]
-Can calling __i915_request_watchdog_reset(rq) before __i915_request_cancel(=
-rq)
-miss a guilty hang and context ban?
-
-If rq has not written its initial breadcrumb yet when
-__i915_request_watchdog_reset() runs, it records mark_innocent(rq) and
-returns banned =3D false.  If hardware then starts executing rq and hangs
-before __i915_request_cancel(rq) preempts or blocks it, the escalated
-__i915_request_reset(rq, true) sees rq->fence.error =3D=3D -EINTR and skips
-mark_guilty() and intel_context_ban(), leaving even a non-recoverable
-context unbanned.
-
-> +
-> +				if (banned)
-> +					intel_context_ban(rq->context, NULL);
-> +			}
-
-[Severity: Critical]
-Can intel_context_ban(rq->context, NULL) use-after-free rq->context after
-__i915_request_cancel(rq) returns?
-
-CPU0 (intel_gt_watchdog_work)         CPU1 (retire / context close)
-                                      context_close() -> CONTEXT_CLOSED_BIT
-__i915_request_watchdog_reset(rq)
-  mark_guilty() -> banned =3D true
-__i915_request_cancel(rq)
-  guc_context_cancel_request()
-    intel_context_get(ce)
-    ... skips rq, unblocks ...
-                                      i915_request_retire(rq)
-                                        intel_context_unpin(ce)
-    intel_context_put(ce)
-      __guc_context_destroy()
-        kfree(ve)
-intel_context_ban(rq->context, NULL)  <-- use-after-free
-
-A request does not hold a direct kref on rq->context past
-i915_request_retire(), and intel_gt_watchdog_work() holds only a request
-reference.  When userspace closes a persistent GEM context, mark_guilty()
-unconditionally returns true, so intel_context_ban() runs right after
-__i915_request_cancel() sleeps and lets rq retire.
-
-Once ce->ref reaches zero, GuC virtual engines are freed directly via
-kfree(ve) in __guc_context_destroy() and other contexts can be freed via RCU
-during the sleep, leaving rq->context dangling.  The earlier accesses in
-intel_context_is_banned() and __i915_request_watchdog_reset() share the same
-missing context reference if rq retires right after the completion check.
-
-[Severity: High]
-Does banning the context here cause subsequent watchdog-expired requests on
-GuC platforms to hang permanently without the prerequisite GuC fix?
-
-Once intel_context_ban() sets CONTEXT_BANNED, guc_context_revoke() sets
-SCHED_STATE_BANNED (which is never cleared if the context was already
-disabled) and intel_context_is_schedulable(ce) becomes false.  On a second
-watchdog expiry for that context, guc_context_cancel_request() calls
-guc_reset_state(), which returns early when !intel_context_is_schedulable(c=
-e),
-and guc_context_unblock() refuses to re-enable scheduling while
-SCHED_STATE_BANNED is set.
-
-Because neither path calls i915_request_mark_eio(), the request's dma_fence
-never signals, blocking userspace waiters and GT retirement.  With Fixes:
-e8dbb566b338 ("drm/i915: Fail too long user submissions by default") and
-Cc: stable@vger.kernel.org, applying or backporting this patch without the
-GuC fix in the tree regresses GuC platforms and breaks git bisect.
-
-[Severity: Medium]
-Does calling intel_context_ban(rq->context, NULL) after
-__i915_request_cancel(rq) allow queued requests on the banned context to
-keep executing?
-
-While __i915_request_cancel(rq) runs, CONTEXT_BANNED is still clear, and if
-cancellation escalates to a reset, __i915_request_reset() skips
-intel_context_ban(rq->context, rq) because rq->fence.error is -EINTR.  On
-legacy ringbuffer submission, reset_rewind() restarts the ring with later
-queued requests unskipped, and the later intel_context_ban(rq->context, NUL=
-L)
-is a no-op because ring_context_revoke() returns early when rq is NULL.
-
-On execlists, which has no .revoke callback, __i915_request_submit()
-submits newer queued requests to hardware while CONTEXT_BANNED is unset.  On
-GuC, guc_context_unblock() re-enables scheduling on the scrubbed context
-before guc_context_revoke() runs.
-
-[Severity: Medium]
-Should intel_gt_watchdog_work() check and ban
-request_to_scheduling_context(rq) instead of rq->context for parallel
-submissions?
-
-user_engines() configures watchdog timeouts on every parallel child context,
-so child requests expire here as well.  On GuC, virtual_child_context_ops
-has no .revoke callback, and eb_pin_engine() only checks
-intel_context_is_banned() on the parent context, so banning a child neither
-revokes GuC scheduling nor rejects new execbuf submissions.
-
-Because parent and children have separate CONTEXT_BANNED flags while sharing
-one gem_context, a single stalled parallel submission of width N can also
-record up to N resets and prematurely ban a recoverable context.
-
-> diff --git a/drivers/gpu/drm/i915/gt/intel_reset.c b/drivers/gpu/drm/i915=
-/gt/intel_reset.c
-> index 6053f3e8aa27c..facc5542fb773 100644
-> --- a/drivers/gpu/drm/i915/gt/intel_reset.c
-> +++ b/drivers/gpu/drm/i915/gt/intel_reset.c
-> @@ -125,6 +125,8 @@ static void mark_innocent(struct i915_request *rq)
-> =20
->  void __i915_request_reset(struct i915_request *rq, bool guilty)
->  {
-> +	/* Already accounted by the request watchdog */
-> +	bool cancelled =3D READ_ONCE(rq->fence.error) =3D=3D -EINTR;
->  	bool banned =3D false;
-> =20
->  	RQ_TRACE(rq, "guilty? %s\n", str_yes_no(guilty));
-> @@ -135,10 +137,12 @@ void __i915_request_reset(struct i915_request *rq, =
-bool guilty)
->  		i915_request_set_error_once(rq, -EIO);
->  		if (!i915_request_signaled(rq))
->  			__i915_request_skip(rq);
-> -		banned =3D mark_guilty(rq);
-> +		if (!cancelled)
-> +			banned =3D mark_guilty(rq);
->  	} else {
->  		i915_request_set_error_once(rq, -EAGAIN);
-> -		mark_innocent(rq);
-> +		if (!cancelled)
-> +			mark_innocent(rq);
->  	}
-
-[Severity: Medium]
-Can reading rq->fence.error before i915_request_set_error_once() still
-account a watchdog-cancelled request twice?
-
-CPU0 (__i915_request_reset)           CPU1 (intel_gt_watchdog_work)
-cancelled =3D (error =3D=3D -EINTR) /* 0 */
-                                      i915_request_set_error_once(rq,
-                                                                  -EINTR)
-                                      __i915_request_watchdog_reset(rq)
-                                        mark_guilty(rq)
-i915_request_set_error_once(rq, -EIO) /* returns false, ignored */
-if (!cancelled)
-  mark_guilty(rq)                     <-- accounted twice
-
-intel_gt_watchdog_work() runs on unordered_wq without reset or scheduler
-locking, and __i915_request_reset() ignores the return value of
-i915_request_set_error_once().  Double guilty accounting fills both slots of
-ctx->hang_timestamp[] at the same jiffies and can prematurely ban a
-recoverable context.  On the innocent path, even if __i915_request_reset()
-writes -EAGAIN first, fatal_error(-EAGAIN) is false, so
-intel_gt_watchdog_work() still succeeds in setting -EINTR and accounts the
-request a second time.
-
-[Severity: Low]
-Is checking rq->fence.error =3D=3D -EINTR too broad when a request inherits
--EINTR from a dependency fence?
-
-When a dependent request in another context awaits a watchdog-cancelled
-request or an external fence that signals with -EINTR, submit_notify()
-propagates -EINTR into request->fence.error and skips __rq_arm_watchdog(),
-so __i915_request_watchdog_reset() never runs on it.  __i915_request_submit=
-()
-still submits the request's prolog and breadcrumbs to hardware; if a full GT
-reset hits after its initial breadcrumb runs, __guc_reset_context() scrubs
-the context LRC state via guc_reset_state(..., true) while
-__i915_request_reset() skips mark_guilty() and banning.  A dedicated bit in
-rq->fence.flags set only by intel_gt_watchdog_work() would avoid conflating
-propagated -EINTR errors with watchdog-accounted requests.
-
-> @@ -146,6 +150,20 @@ void __i915_request_reset(struct i915_request *rq, b=
-ool guilty)
->  		intel_context_ban(rq->context, rq);
->  }
-> =20
-> +bool __i915_request_watchdog_reset(struct i915_request *rq)
-> +{
-> +	bool banned =3D false;
-> +
-> +	rcu_read_lock(); /* protect the GEM context */
-> +	if (i915_request_started(rq))
-> +		banned =3D mark_guilty(rq);
-> +	else
-> +		mark_innocent(rq);
-> +	rcu_read_unlock();
-> +
-> +	return banned;
-> +}
-
-[Severity: High]
-Can classifying a request as guilty based solely on i915_request_started(rq)
-falsely blame and ban an innocent preempted context?
-
-The watchdog uses a wall-clock hrtimer that keeps running while a request is
-preempted off the GPU, and i915_request_started(rq) remains true after
-preemption.  An unprivileged co-tenant submitting batches below the
-preemption timeout (for example, compute batches under the 7.5 s default
-compute preemption timeout) can starve a started victim request past the
-20 s watchdog without triggering resets on itself.
-
-When the victim's watchdog fires, mark_guilty() immediately bans
-non-recoverable contexts such as Vulkan/Mesa ANV and adds to
-file_priv->ban_score until i915_gem_context_create_ioctl() permanently
-returns -EIO for the victim's DRM client.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215144039.3486=
-209-2-rodrigo.vivi@intel.com?part=3D1
+Konrad
