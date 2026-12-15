@@ -2,90 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88408606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 18:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C1C606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 18:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QktTJfuF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OO2066mb
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kMP6y8fO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JWF5a98r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E4D9510ED80;
-	Tue, 15 Dec 2026 18:36:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6037510E64F;
+	Tue, 15 Dec 2026 18:37:19 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 85CBA10ED83
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:36:00 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0676F10E64F
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:37:07 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFGwI4S434292
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:35:59 GMT
+ 6BFGwqZ23144671
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:37:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=; b=QktTJfuFkE0AHW9S
- xpwJk0bKVQriI+3SsX/wZNvZUn24RhdqtRWQ6Uwo3y78ukXkeXjkfeNGDXQP/s6P
- /nu5ZMMKRAEl6M6onvzvNiI+gYCYHywixf8RN/+n1PNZGTyvqf73XiDhRVupuW7p
- kXP6/1tHUUq7NGB+1nYIs1/2tZsg4rAM3i+rjYD9/vr5m9qnd4ESB3WWFT/1wkvI
- atgOTkFl/e/BRw92t/0XK1EqaLjvA/n38dPSRi8DVL8jSFHe+EbeeS5thBbDj38D
- wODcf41gRrkOiSJBs3n4+Snvn/ZVUMgoPVKMYqvpBIYrK2YHLc+vD5BkyznU0587
- omO4NA==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com
- [209.85.217.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk7w8rvts-1
+ cc:content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=qcppdkim1; bh=Iyu9ws48A5uO7gkaE3gKxY+C
+ EqzlucYW5kBXRxyRXdM=; b=kMP6y8fOYhZcPrCb/zz3uZR0naix9lO/kcVCH3P0
+ 61m124bnOJktxl5/BBFCIoPjDquNLO/GVPWbDwB8WaNP+sN6p7mdeuVSLLr2xrVQ
+ CyPPZNFbw1FMvN5lO4fliajYG7MCWDv+dt9BmR0OT2VwJok3SGA3hPHLXOvjI4Mr
+ uknGZhRgFP4N9XhZMXZksDIupOgKfyijKqh0KTd1nZeCCJPq12p8qoRvlW+YPGoK
+ Iq4NYLjf25ZHgMEF8a7QzAMSm23yUkcYVxU2LMPD9JxKV/fj9Pg1qBRDXELKeWDL
+ Yr3quC6/9+IMUwLrBfafc2n69cb1D0PgxO7P97aU4m7GvA==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
+ [209.85.217.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma33nr-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:35:59 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id
- ada2fe7eead31-7cc06b9ca9eso117614137.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:35:59 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:37:06 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id
+ ada2fe7eead31-7db11133c3aso827897137.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:37:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797359759; x=1797964559;
+ d=oss.qualcomm.com; s=google; t=1797359826; x=1797964626;
  darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=;
- b=OO2066mb5kw1GDwfkfMbGPYSgfmYdQXi/1AWERS30yv7oV/XJ8Nzde2p4jPtBkFkH7
- cNWaPUwIDN3vLAF6wEL0PZY41h29/SHNzsjdADYi0QmDH/Dk+Aztuym7aZptts+LyhN/
- WxoDPoUN6IAnaiidbReCHpCbek7+eVAILg2sP5azq2oH0s3ZgzlHvBugY1NaRHpDlp5R
- erGm+7BRrluURCgMfzcICNybu/vNrRVFcwy3/l7yCV6Lus3o2iJHpIWB6/UYxP2lVM6G
- /rTzlOUwxBC6tj2yEqvHOAxzzZ5z64SXhClTeb8ulKpvNUiGwKg2BqmU3TXYx6QS1alw
- SW1g==
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Iyu9ws48A5uO7gkaE3gKxY+CEqzlucYW5kBXRxyRXdM=;
+ b=JWF5a98rLN4NKMUc0rMWXEoE+21csCw2jPr+zawkSos0QVELMR57dAPsgmHjhG1c7T
+ hJYTMUsB+QrgWYwOddsAFE6sK2xpTR1DqXNG0z71GYAMcdB72MFUT6fIaccg2fUghKiW
+ BMqk7jZlGyWS8eL44jLhaUGgNIJV2dqVcANx0gXZ1HmBsIAbeylbhARpCEfCWeFTYgrf
+ 7mSVRjDup0HhOp8y6d0PX4stSm96VmBg5JcYDR296Yjsu5RPPt8Q/ysSFcODOTiGwoZG
+ N+FVTxx3ZH8v/VUZPnR5kFf7FX6NK+kX66L1qzLaJe0vf0Rj+TRAv4qmeeXTQNYpV/yn
+ 6tlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797359759; x=1797964559;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=;
- b=JPokXRU6eZ5Ojvsd5Rbn1MvK5G/UlLFRotx19YGtaje4z2VKw8tsV9tpVq1kaRPkbi
- mjmj8gUOnjJvklkC7KcBrs6Rev//KV4FgBxKid7nG6tY7WChpfZORkY7j93Uk6cf+lN5
- 67BSC2aQPaKFLR9zzMFaEuw049FxOa2FwkEucSdt5IaITL1rP07b84KepIerU58bjCdl
- YxAR174KLV6F47ObcO/anMghxMI9XNHH2x/ptuBM3OxrYQyqn+WKPsIM7L2K4zlNEmnH
- SHm3fLsIO+PDsYTRMnP/AJEp0jnJTdzssggdvEN8cg3lVHHYvVOp722MSGkiwo5J4hfI
- mRtA==
+ d=1e100.net; s=20260707; t=1797359826; x=1797964626;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Iyu9ws48A5uO7gkaE3gKxY+CEqzlucYW5kBXRxyRXdM=;
+ b=t0wHvhgKKtoMKm8ZaSUHyFj8vUWs0ZDT5feYVbDfCe1zIBC74flkPEP8+7IN4HdUnF
+ ntcSr1sVeIdiJ+kSF3FM1C+wtFs4YV704xAeNcY+gxPUFR2Yw0RKxMQ/mkzulyV8EljU
+ tEJpdoFKq62cB4DW2ELCO9jg7rBBF33lPE/n04x1BLxsMcTvoHrU5frFFjQpmw9dd1Iv
+ AAShNHSzbxobLllXrX/klPhibT7ZAhCRifsv9+GemGWZMCS8TdlkzS3vzBuPwdX4G3HU
+ yBkvrc86Ra7plMMJOyBL3FP8FFcocbGCNOXaDn8pyS/zL6TF3OdN7wL15LbuLgh/+RaL
+ qM6A==
 X-Forwarded-Encrypted: i=1;
- AL+hErGmW4Sx2WFvRWFOjQKX3F8H0bIT5WIyXhl0egyY0Mzdx2zk85Uom/LbafwuDKpa2HCNBU8Nrq7xjS8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG7myBEl4ag3MzVJ5xO8wAdZzeOmexAmT7/Y6ozXPvuxnNQIK1P
- 0T+LRAJ7lpT6A+z3ByYetj0Nl/Q8G5NwV3VBWw8NGEsFjeO/HoMydtbTaK5vQLjEhnnTJyzDOh5
- OB6nwgZXKgro6Q1g9zt/x3HpMBqc5uRKgjBV828ahsPbBT29mdFnc+xPBXjICvfxDj2wWulc=
-X-Gm-Gg: AZFdTZenL5ulnre9BDZ0WroYO7LHHfjjMQ2jm16gC7Plu3nTee8XzJmi/NV0mS37El3
- G1Ykv5RcYa0li9CkrXGTUkg6MRLAsPZVMIuETvv/Xus8LyfTQo7ZhuFIH6NK3SWL9/QvLvbHe9Q
- YLclXoXg6a7J/V98NmnvREEI0j91lMLJGjmjluFdkgDx+jF85Hb/FoKDqvwVbxZKZvB35LnO4eJ
- PAiU87zh+tiu8WfE0m64/9qHi+gIFPPtxBNh71Ab13xauiih2TAfB2zlJz3O8jpy3HlbGsQ/4mH
- A1Kn6xechgM2gii3yhrNNZiNCy3VWCfVqmN0lTdO777l40mv63Wbh+tY2qOqofG4Ky1vg2JRAnY
- Z6/5coJFVkJX3Ncoc7PSsHwheXm9kcL8U7K+mJphFFJCdguZ2hrVdRh/7c1fZM+uOxZE/W3lYTQ
- ==
-X-Received: by 2002:a05:6102:4bc8:b0:7cc:118e:7bfe with SMTP id
- ada2fe7eead31-7dbd021cd8emr307130137.19.1797359758697; 
- Tue, 15 Dec 2026 10:35:58 -0800 (PST)
-X-Received: by 2002:a05:6102:4bc8:b0:7cc:118e:7bfe with SMTP id
- ada2fe7eead31-7dbd021cd8emr307109137.19.1797359758005; 
- Tue, 15 Dec 2026 10:35:58 -0800 (PST)
+ AL+hErHdjln6Q13GxV9PBfh9q9EkazkCfzEsmkKiKgzqsJVl34KUznv6NiRex4778FefkQiO3sdbHhzepYg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGr66L6zG62euHfNWSU5pFqxG410+YvHfOHNPsiZljY6KONTzu3
+ KWQxkQq1Ba8BZTI3kmLSAK57swi2zT9PyBzgPrSK4Cv+yzKSZNfD3v0TuyCGmnXrBoH21bhin1w
+ slUaJ42hPE1K/T9KesBiZ9ATRbAXuBcEFBHgXlFXWhqgLzKmnAW7j6+/P6QTilEfvzJi24O4=
+X-Gm-Gg: AZFdTZclftMOWQNS2oYQnxZdk7XRGaPkrnK8inLpaed8/BfrJ16m9RLMSRx/HjVtxRt
+ eCsuv7blgDd908i5wR0lhT7F3ypmT0IFFWN6RBbAQiDd8i7/LRJh0sNngJmujv8oObV2c/YjYUm
+ z0l9/cZpiVykCmmUdfg3UgAGRtTL/TORwIFoTeuqYRld8lZpeByysWAdh2OIQ8BO7Ac084Nno+P
+ eQ5xeyfrqFiwvXUMZMglDzZVp80ncoUPbEnJnc+UT3zpwpNZ0uf6WOMOcSkoqzgsqMJkVkebapN
+ Ii82jlJpJ9oiAKoxQ+Xu8swiXcQ8TCR2O5uX1HUlNmDgnuRuImW/c99sUpQ90ZIHc28+S5AMVO/
+ YUjbXiCDE2dlIv1134fCiPEPLZ94P3nZRsndPUrjIcIfnI6OsHVROLRkZvcXLcV/8M+6fM8ko
+X-Received: by 2002:a05:6102:a202:10b0:7db:177e:825f with SMTP id
+ ada2fe7eead31-7dbcfe6501amr253358137.3.1797359826113; 
+ Tue, 15 Dec 2026 10:37:06 -0800 (PST)
+X-Received: by 2002:a05:6102:a202:10b0:7db:177e:825f with SMTP id
+ ada2fe7eead31-7dbcfe6501amr253320137.3.1797359825522; 
+ Tue, 15 Dec 2026 10:37:05 -0800 (PST)
 Received: from oss.qualcomm.com ([82.77.161.26])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5b994ad4sm173975f8f.12.2026.12.15.10.35.55
+ ffacd0b85a97d-4ea5b89e530sm163347f8f.10.2026.12.15.10.37.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 10:35:57 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:35:55 +0200
+ Tue, 15 Dec 2026 10:37:04 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:37:02 +0200
 From: Abel Vesa <abel.vesa@oss.qualcomm.com>
 To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -111,46 +109,44 @@ Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
- Haritha S K <haritha.k@oss.qualcomm.com>
-Subject: Re: [PATCH v2 16/17] arm64: dts: qcom: maili: Add GPU cooling
-Message-ID: <5e6dgs4tdhd5d2f6aaoletawdknwqadxpmvrwsrs23aw5osuuf@eol3j3kew6ky>
+ Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
+ fallback
+Message-ID: <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
 References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=DvfDa2/+ c=1 sm=1 tr=0 ts=6b21888f cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=3W1yRxDTcY_M_aWfLUwA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: Q7umRLAIrau7T_c-TtTZy6q1IscEKoJo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NCBTYWx0ZWRfX8asIjNCz0zOD
- ETTkIiZqV8ndBOj7HLi2I2pxNh0ou6QHY6p7wkAR+zsnFxs9gNiHYgABvpZkbK5yACo4L9J5n9m
- LlDotfecTkzJ7W2GBRxrkR1RfBQGo+Y=
-X-Proofpoint-ORIG-GUID: Q7umRLAIrau7T_c-TtTZy6q1IscEKoJo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NCBTYWx0ZWRfX8uRJVdfjzjOU
- F1ADOYKQqEynvEnMpvt6T8L2vnsW0htHobLUykW2R74AUxmOVS0G51wDhTHKpEbAcyRF8/VqWzm
- m4k6l9rRcu1VdU01ug2g+/zrmGyhBgoAkx0hz4nEOSxv2j9QtS3JmGrwrtjkNbzG+WlzRifrxBr
- sOaqXY34/c9t5QexoGThAY9xFlM8OMPBkOIoV9tlDMVSwmu0og5UYodO54k6lm1/QzqRGJyGcgS
- gx8uJd0kie0eFmMF9dNiYc/URDRKq2KhI2SKwWDQWvJ8Bg9X1YCwaPEvqj9Atbt/s5/DPXLJ0Iq
- /jV2r4CX1ET/aktiaM+SEuuuA7o18s4HPqPUOQdqT13PZPACJCdwoSGsETIvIQy6Pg75tsje5nK
- jyFjL5wV/n0SdIrqwzX9S5WzKXtQxNJmz3gRAg7bRkjMtuf1uYwMVI2N2ouHOqEsLslnxNrE3iO
- ayMyT0xb6X4Iqs3Tl+Q==
+In-Reply-To: <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NCBTYWx0ZWRfX0u05G3iClmGn
+ mzP05pfbrnKqPhpGtWXmWKPf8gfqT3TLQZXn6r8dvGpHB2s43bEy0XbSClj6Vdnxdg+QxzGnj2/
+ 7OPjIZCkqABRLEJJP5tZpytEDw1QjNQ=
+X-Proofpoint-GUID: NgJvKWAYhQbVWMl1ePcDcta4t6wv5eFd
+X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b2188d2 cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=tzBPL-TomHu0MZ3JZtIA:9 a=CjuIK1q_8ugA:10
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NCBTYWx0ZWRfX9QhW36513U9b
+ mT0fusioAWyY/V12OiqBDMUkGzVSfaIjTEn53bfBafRkXPIjU6wai84pZJS8fmcUGuUp7Ya2auJ
+ vXTjIItX5fbOwlAssuoZ4hq4x7X/9oxSzXoScPA20azqOA5k/TrIuuXYr2kqQyZ4XfzkDc/RDnG
+ 0YfLPaDGyUBAWKGyvlY3fTjt+OHmkhSOALlJ8jF3fsyAa/GfgLJFnmLR8kYzQVMwFnlLGeIDxnT
+ 24XlQgXV8rvSnJb+/pNSAwhQdKjyz19R9B0cLCjPc9qXlhUcWzrt17QULq1/OKBBjM7pguG+lFg
+ prhnLX0ndg1BVcj/rfI7J82yeY5/rzmf3skz4u8zhsiAcke6x2UBsExArA2TRELseYYiqMaIdFE
+ UbqU8Qew8K4jQTt0GSkfztD/NW+W4hjbeyoze6CQDuQBezl58ZPZ3z43AOwXihv6KWm4i0RJDYS
+ 1LU2mQazCblIEXNm9Cg==
+X-Proofpoint-ORIG-GUID: NgJvKWAYhQbVWMl1ePcDcta4t6wv5eFd
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- malwarescore=0 priorityscore=1501 adultscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150074
+ phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150074
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -169,19 +165,15 @@ X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26-12-15 19:00:41, Akhil P Oommen wrote:
-> From: Haritha S K <haritha.k@oss.qualcomm.com>
+On 26-12-15 19:00:36, Akhil P Oommen wrote:
+> From: Taniya Das <taniya.das@oss.qualcomm.com>
 > 
-> Unlike the CPU, the GPU does not throttle its speed
-> automatically when it reaches high temperatures.
+> Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
+> Kaanapali fallback compatible so the node is bound only by the
+> Hawi-specific driver descriptor.
 > 
-> Set up GPU cooling by throttling the GPU speed
-> when reaching 105°C.
-> 
-> Introduce a passive polling delay to ensure more than one "passive"
-> thermal point is considered when throttling the GPU thermal zones.
-> 
-> Signed-off-by: Haritha S K <haritha.k@oss.qualcomm.com>
+> Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
+> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
 > Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
 Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
