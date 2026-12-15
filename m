@@ -2,62 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FDC606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72396606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BpsVzo8c
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oHd5BcZL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 23FAB11233C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A118A11234B;
 	Tue, 15 Dec 2026 21:55:20 +0000 (UTC)
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
- [209.85.167.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A921610EDE0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:22 +0000 (UTC)
-Received: by mail-oi1-f197.google.com with SMTP id
- 5614622812f47-57e3f40cc16so796642b6e.3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:22 -0800 (PST)
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com
+ [209.85.161.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D569E112335
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
+Received: by mail-oo1-f72.google.com with SMTP id
+ 006d021491bc7-71dfd94c032so904147eaf.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371662; x=1797976462;
+ d=google.com; s=20260707; t=1797371665; x=1797976465;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
- b=BpsVzo8cXao9BbgpGDRUDKamenRxNMaL6LPO4hI8OMT5Arl+NNPWi+hRXeUl5PKIDf
- Igi9hIfjH6+fqW2UbsTXtMYM8iQQkkPaJNZJ9nZlW0ZvvI2PFstFCtSxNxHxYDYLwufE
- buIGrPSUAjXqhF6BmghkTEUgxyFTlMQw9Px/VlozoHCnEQO3mb4HyVDOS/earUmSCqfM
- 5JWRwO/CBzQp2PXyyG328Z+dDoM/vvVmzuB+kTuL6/BjktJaP/HDhec1bxSO/MvjHQso
- ivD6iA72cw+n2NY4DQ0JBTLLbnEQDbnaxctdFKSdLeBgM1X541DOiBNxsrCQuCh3oUiS
- 9C8g==
+ :content-type; bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+ b=oHd5BcZLkbaVD9w7mnl+eNXCeMYPfX+pX2d/hJWTECS0V8/1a24wnwElETzreOiqdJ
+ rtgM03N4skVwfd43Sb6w6Znr+oBgCdsRno69kyj+DkoMrDa60dUeYDx4YezTuAQrTtrt
+ awvd0b7fUP9LZQGtZdv3KcmKrLJ/yHb2D7TtWNLq29MRa4GuUWT9o1f8mbkVyVDZVQe0
+ k4xWhf+Z0Gcg5W4M8wh9W+VDCqOdXoF3Wniynq2KGzRkZsLRpXbrP4GrG1Ok8F3QuReO
+ FLhZRb2Rkh2NwGCQSezOo1TvblE6vetHB8MhkwYTW9oc5ex8PZpszXjPY/nfH04P51DQ
+ 4mkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371662; x=1797976462;
+ d=1e100.net; s=20260707; t=1797371665; x=1797976465;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
- b=cztK7JYc19qvk47epaZe1IFGLiac+BCx5YbAIWcR6LcjThWHmx8TnBT1YclG0T0x8v
- BC5OGZGqbomkZv4kiORSjFsKMRSw9hJFXgkykNAbrhPrq5YCK3jSPRDSjvBAkQdsP772
- +RYxdJZGh2Y1MoZ6GHpDqkAzyfWGFhgNWI5YDqlCpRmO/5jQAWHdGWTVGoIb35dm87e/
- 0rXSozjnAe/THebij6YRwj7buWrzJQTmZIqyb49B06f1T4hgSqGhjmxoT3Lt+RUWa5Tl
- r5hdHONUuJwtWT7UTNai/ZnH6tODfz6X02AJc5Qc7thtJaBs60p2ZvUoEgYyfrSlIG5Q
- 3+/w==
+ bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+ b=x+C5/TfGxOPPtV4iapXbEeEESzE1yCniJL7P/GfM1lUWH+BzgfwsiSU22EuZha0c7k
+ 1n24hfw8OwQxngNoOFRzSjR2wJJDpg/4vAc1fqmuZms2AZPyyP5mpETFi/VoKH2nE95C
+ C2VTGNlWWthT4iCg75XtHZPeZRlNvjwpcP3fUVi91Ef5OC5o2MgBuZd9FXgp5h8wOmAV
+ XmUSkDk7JdR8cvLaM3lFMrKe4btW0AXOMWW5jjGbdAoxtuFamFROOunG648mXx9fOMYH
+ eeumhk+W4lwFBoH+VdoVPpmG4twqiDilfLqlusavie75E8VLqjxXe9Ltj6da2iZzCh4b
+ 5QWA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFIlLiEMzHhLPuvwpTAp1AT+Yw/IjjYwM+ge9evPkHr70bIUNxQFrBNRaAX+lq17vHy+C45lw64MP0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFIWmpCz+HMm4EyieVyMYLWoWEbfdFq5dCpGGJbocmS/r6LvKPf
- XHQ6ApqEsmwGSstLHtPc8Ni5IVc/VPB80xRzoOHuii1OZ2+PGSB/UDju8mDS5Mzl756AFE91+31
- 4Uqvwd3O0o+7gxg==
-X-Received: from iow1.prod.google.com ([2002:a05:6602:6881:b0:9c4:b80b:7605])
+ AL+hErHB836eV/59LGcTca1ISB5bhjTnwwVr8olPWO0qwNZsXDpFsunlbIFgXKlW4WgObAOXbpCw6CehGA8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFVOY4UO7ksbjAwd5Z+9fwEWTZ4AdfDsBHR8JHgB0654D40i5jy
+ znwGaizM7yGEm75oPJzfNf7niIeq/POehbvlXpFPj2Elr94LQwzCcBBJb1Zlx7bSpP87PKoelME
+ qYcsV4POtzw5nww==
+X-Received: from jagi4-n1.prod.google.com
+ ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:3386:20b0:71d:a6cf:9da8 with SMTP id
- 006d021491bc7-71f6797d23amr398001eaf.36.1797371661710; 
- Tue, 15 Dec 2026 13:54:21 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:57 +0000
+ 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id
+ 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861; 
+ Tue, 15 Dec 2026 13:54:24 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:00 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-12-dmatlack@google.com>
-Subject: [PATCH v3 11/20] PCI/AER: Save AER state in the saved config store
+Message-ID: <20261215215406.985352-15-dmatlack@google.com>
+Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -98,137 +99,120 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the AER mask, severity, capability and root command
-registers through the per-device saved config store instead of a private
-pci_cap_saved_state buffer.
+Save and restore the DPC Control register through the per-device saved
+config store instead of a private pci_cap_saved_state buffer.
 
-Describe the registers in aer_saved_regs[] and drive the reservation, save,
-and restore loops from it. Previously the three had to be kept in the same
-order by hand, and pci_aer_init() encoded the register count as a bare 4 or
-5.
+DPC Control is now saved whenever the OS has DPC control, i.e. the host
+bridge has native_dpc set, rather than only after the DPC service binds
+to the port. Reserve the register in pci_reserve_dpc_state(), called
+from pci_dpc_init(), only if native_dpc is set, and save and restore it
+only if it was reserved.
 
-Reserve the registers in pci_reserve_aer_state(), called from
-pci_aer_init(). pci_aer_init() ignored allocation failure of the old
-buffer; a failure to allocate the store is now reported once during
-device setup.
+PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
+unless firmware granted it control of DPC. Until now, DPC Control was
+only saved once the DPC service bound to the port, since dpc_probe()
+allocated the save buffer. The store has to be complete before device
+setup finishes, so check the grant itself instead. native_dpc is final
+before any device below the host bridge is enumerated.
 
-No other functional change intended.
+Key the save and restore paths off dev->dpc_cap rather than
+pci_is_pcie(). The old code relied on the save buffer existing only when
+the capability did, and the store has no per-capability entry to check.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pcie/aer.c | 71 +++++++++++++++++++++---------------------
- 1 file changed, 36 insertions(+), 35 deletions(-)
+This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
+Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
+aer branch. Without that commit, the DPC service can also bind on ports
+where the OS owns AER but not DPC. DPC Control is not saved on those
+ports, so DPC is left disabled after the port is reset, e.g. during
+error recovery.
 
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 8708ca3257bb..3d088a3ca215 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -352,54 +352,62 @@ int pci_aer_clear_status(struct pci_dev *dev)
- 	return pci_aer_raw_clear_status(dev);
- }
+ drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index 2b779bd1d861..1cf683ef813d 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
  
-+/*
-+ * AER registers saved and restored by the PCI core. PCI_ERR_ROOT_COMMAND is
-+ * only implemented by Root Ports and Root Complex Event Collectors (PCIe
-+ * r6.0, sec 7.8.4.9) and so must come last.
-+ */
-+static const u16 aer_saved_regs[] = {
-+	PCI_ERR_UNCOR_MASK,
-+	PCI_ERR_UNCOR_SEVER,
-+	PCI_ERR_COR_MASK,
-+	PCI_ERR_CAP,
-+	PCI_ERR_ROOT_COMMAND,
-+};
-+
-+static unsigned int aer_nr_saved_regs(struct pci_dev *dev)
-+{
-+	if (pcie_cap_has_rtctl(dev))
-+		return ARRAY_SIZE(aer_saved_regs);
-+
-+	return ARRAY_SIZE(aer_saved_regs) - 1;
-+}
-+
- void pci_save_aer_state(struct pci_dev *dev)
+ void pci_save_dpc_state(struct pci_dev *dev)
  {
- 	int aer = dev->aer_cap;
 -	struct pci_cap_saved_state *save_state;
--	u32 *cap;
-+	unsigned int i;
- 
- 	if (!aer)
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
+-	if (!save_state)
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
  		return;
  
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
++	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+ }
+ 
+ void pci_restore_dpc_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
+ 		return;
+ 
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
 -	if (!save_state)
 -		return;
 -
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_CAP, cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, cap++);
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_save_dword(dev, aer + aer_saved_regs[i]);
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
++	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
  }
  
- void pci_restore_aer_state(struct pci_dev *dev)
- {
- 	int aer = dev->aer_cap;
--	struct pci_cap_saved_state *save_state;
--	u32 *cap;
-+	unsigned int i;
+ static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
+@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
+ }
  
- 	if (!aer)
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
--	if (!save_state)
--		return;
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_restore_dword(dev, aer + aer_saved_regs[i]);
-+}
- 
--	cap = &save_state->cap.data[0];
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_CAP, *cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, *cap++);
-+static void pci_reserve_aer_state(struct pci_dev *dev)
++static void pci_reserve_dpc_state(struct pci_dev *pdev)
 +{
-+	unsigned int i;
++	/*
++	 * The OS may only modify DPC Control if firmware granted it control of
++	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
++	 */
++	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
++		return;
 +
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_reserve(dev, dev->aer_cap + aer_saved_regs[i],
-+					 sizeof(u32));
++	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
++				 sizeof(u16));
++}
++
+ void pci_dpc_init(struct pci_dev *pdev)
+ {
+ 	u16 cap;
+@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
+ 	if (!pdev->dpc_cap)
+ 		return;
+ 
++	pci_reserve_dpc_state(pdev);
++
+ 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
+ 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
+ 		return;
+@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
+ 
+-	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
+ 	return status;
  }
  
- void pci_aer_init(struct pci_dev *dev)
- {
--	int n;
--
- 	dev->aer_cap = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ERR);
- 	if (!dev->aer_cap)
- 		return;
-@@ -415,14 +423,7 @@ void pci_aer_init(struct pci_dev *dev)
- 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
- 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
- 
--	/*
--	 * We save/restore PCI_ERR_UNCOR_MASK, PCI_ERR_UNCOR_SEVER,
--	 * PCI_ERR_COR_MASK, and PCI_ERR_CAP.  Root and Root Complex Event
--	 * Collectors also implement PCI_ERR_ROOT_COMMAND (PCIe r6.0, sec
--	 * 7.8.4.9).
--	 */
--	n = pcie_cap_has_rtctl(dev) ? 5 : 4;
--	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ERR, sizeof(u32) * n);
-+	pci_reserve_aer_state(dev);
- 
- 	/*
- 	 * Advisory Non-Fatal Errors are masked by default (PCIe r7.0, sec
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
