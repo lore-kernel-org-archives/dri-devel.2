@@ -2,100 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7278606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853EB606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=kl/UznEM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SuyqZihd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC04E112548;
-	Wed, 16 Dec 2026 08:34:37 +0000 (UTC)
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com
- [209.85.218.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 49EFA10ED1E
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:37:09 +0000 (UTC)
-Received: by mail-ej1-f42.google.com with SMTP id
- a640c23a62f3a-c55e81a4f7aso185619966b.2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:37:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797352627; cv=none;
- d=google.com; s=arc-20260327;
- b=TDkoE3ix/UdWBcKmKZ76UwWeb8lFRv1FyukXkPf9NObHnB9jpwkup/h22mCwJzLeki
- LOXiS3AzSnH8hQXb2bNbGMKTCWc7/5V752N5/9MU79JaoiyMlMYtSrtA8ZqHxw62+sAX
- 4QWtdDRoWtVbTIrjpxDsX8aO8+sE+AEq62ydPSBPXegkc/LMsBvdOhhIzWEcJxJx0yKH
- Yev3HQGnCZURMQu4WvZ6Ekkbph1tESZyc0ub0TqpFIIgfLIQMW1MGc7flfip585Qiwk2
- Wl6ffbuBaL8H/4c4yo8RUCzIIxk3GfBxvoz2mVFEIrE8jHeqvQLIUSmoeHczL9o/tywE
- Un2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
- fh=0DCgA/6MaZ2r5PLfZKnrBTd54HMZosTZSX2jAMPFcok=;
- b=rEGtH8SyupXF7O+jElVeAh7aBZWlRLo7oTvx6SZ5N6UZz4VR1szwgZuVoUmM2O0Iay
- DcsiZxTjKtzsn373hafckJlREOuNvZuxbd39w3WnZhHpxU2Vg4+Pi2sQugKDhOxhMkFr
- Jd3bFFBHuaDJi9yMIzQ+NPvvfSkSoiMMEs5aidxyK6ermshdywXZ9SeB1jSxSKeqChs8
- 0J/kRayQhvkIrc5/1Sydgz7g8AVvQumiNGTq6bpeBcgB9ccZwEzhqlt+nIGlu8d0h3Kr
- s9wo/IDTxbuMI3cXa/14z5M/uH9M4cEmCgU5z41hDXn1cJRgoiD1KbE/nwXp044zMWeg
- KLBg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24BA8112550;
+	Wed, 16 Dec 2026 08:34:38 +0000 (UTC)
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com
+ [209.85.222.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F31F211204D
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:25:44 +0000 (UTC)
+Received: by mail-qk1-f172.google.com with SMTP id
+ af79cd13be357-94b098d8ce5so47861085a.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:25:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=nadox.se; s=google; t=1797352627; x=1797957427; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
- b=kl/UznEMmSRuHSCA1wD5skEwPz0h/Ovj9FZ9tOYa82sfS1HZVH5fCL+U/h0xJHW6Qh
- UMv72Bb1My13LXbPr2PLDvAwKP4kATFnHd7oJeml4UUkwsX7V36nvbifY3WG44T0Hc/y
- RtJDB+eb7Vp1WYGNVmJhFNkYWGB6TfArTsFl7p92Dlo8MozXiEpQ/7Ndb3ZEYOJ2KZ0Y
- nZ0dYSLGQ4AP19CWxZOZBCZ+xAk/VFMf3oiPGjVqytXnMAKZLgsxFkVes0/Ewhmwe7am
- ade/SaW1r46/Cq/Ks6ZCB3CZvhw4MKp6uOLK7fbm+VmMCI4K8H1+g9dhYo0JZFKgImdd
- Rgdg==
+ d=gmail.com; s=20260707; t=1797348344; x=1797953144; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=gfC4LT9fsLp225wE60OMbVY8Qf3+OFIe4bjWdn3W51c=;
+ b=SuyqZihdPOucpM0UZzcW2bVvgovFkefS9wSmm3SGTv1CpY/DVnqCGRffoV4Ol4KgJ7
+ xzfpGtWb6lYxr9WcMFH2Ws1R2hkZlRCgjVwf+YVmCQ/XqruNWvDDQMQoAgiNcIqG3S6A
+ kxl+3wBU4ZRAIph48d2nsD5N6AwYsjRnNOFyUI8TpUFIKUtT/TvyqsYVoLXUIBHOqEdM
+ UWlrdPVvF4igwr+ggWPyrulgzl4GiGKVOOR1iIMPD0WU1cfJnfFoszHtXxrcgaF7d/PG
+ +0UuQhvK51DKbvRaX1fb6nVmM3KX09UTSrEG1oZp6O5DsKXQ1TfiFV6ZCzBaFPTI0gIl
+ 7EGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797352627; x=1797957427;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
- b=capfWgpiFNtQVu45+P4gDCCm1iTHvlvlpKPKxDdY5R4Meb9FBUlyuns5WoqDY9bIfi
- 2Hm+1tInsdYngh2Kp4liZ/EdMp0etczq09JSjfupASIg7WYF4uyoSHnuUXwi2EDloQj5
- +r/k9vd7gpYinSZcAtNebTl5OWKaCPc/2WL//XuBvnNBE5hf3CCb/zPYGPCmFc8hZRlh
- p+VY1NtuwDGaUDvROtgX99U444qZJqFI+1sxX+vc72UtX+cQWA/QvmTR49iHJSq7ZE1f
- 6WkTANmKBM4qZr5pWmTz8okXnGVSi1HTR8ueabp3FJg+MI7UrjJ8SVpe0//x1P3UV3WP
- q4rQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHP21K+cZQU1AxbI/KFbs4bLzicj8IXtBCQHYXTy2kkpWMNTBZ/xvXt9p4YFtWnXPMQR5nm5P5XOfc=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+V8sH9QpefZddgjzuHrxcO86dDTdxyYFwrQv3FPYMrd3WixK93
- GnwqS8ukA5SfjOiHCNPHRQUhb62SWLKov4moDO/jsDJXYV/qzdfYR355dTgv3LzKSluNv9b0cfC
- AJnFruXQELLBrL7nEhoHx7RlK5dL6dryf6bmBujLo
-X-Gm-Gg: AZFdTZfiIbKn+CFu38GdypBWe99JGvD+k00FDeVkKrBDRqAe++9tiHcnNIjQX+FL6a0
- GofEnwzlwLQjpSPmbsD4r0N5fA9zhSCXMv6NhCt1Kmvz2nLpjK8gOt6/cbybgjGBQgy/qYqpHLR
- xP9LCH6Snj+QLS/NcotLUGBfwMMHbjBX01wNynX3Uz6E9V8oLHcweYNGQpp6iVXWV245mWxLatx
- hre4YpacHqfihXsTR0Et184prEgGKVeeXdZ6zcSxScYtC9iOi6Q9aTNMW+IsymjL0VfleFExvPL
- q4ct4vjU16Nmde39UmzCBD2qsE6vgqgDTi7nyLkKvJXhLg6glVHGVTi8P3O6H6NHIFytGWQS86n
- UfaH2v4zHPsxCXzQ1CuHFstDqkkccoY993a4qM7pvklMk/mRPurq31d7z6JDqfnvvU5yIFM/9s+
- Qxop833V6fYqL1MmVG2SlBf/PEQgDcVdyIkBeShoN7D96odsHA8m5DDNw=
-X-Received: by 2002:a17:906:4fd2:b0:c55:90dd:4ab2 with SMTP id
- a640c23a62f3a-c566e261253mr15414266b.3.1797352626738; Tue, 15 Dec 2026
- 08:37:06 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797348344; x=1797953144;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=gfC4LT9fsLp225wE60OMbVY8Qf3+OFIe4bjWdn3W51c=;
+ b=epvSzd36Dim2gJcwjqpKAOvR62GdFT7Z42X+r22zwi4wmS24S7Lx5BOhvr9sIW9hQD
+ QuSEutTf3w7Q7qFiK+Uz3ZgKb60BFzX3RhsPUrvOilFpeXqFH4MvvwTEwDZWFH0L0BPc
+ bBcGhwEwN62tZqeDKRpwL6sFGPHWyjtWoOPmWD2hUPg9ReHf2I7meR8ZfXRbcQkgvEwI
+ kdxpu+gzheiEpSmrs/3QTqnHIkF011RKyiPG3MHDli9FD3yONGNKDNabmF7RwLV9yCaz
+ lUhHuPHJATycCyQeHO97IixTdS9VLV1wQzAFALBb32X/ltKqj2WPo//q570R/qUpQAZE
+ 8cfg==
+X-Gm-Message-State: AB4q+uEYm+Yc/iH70wQI8GR93ui+Z/4mtSNzzLOKKXr50yGLbejdncYM
+ KJ86aWu2rLp60bCYtaM5LO2QxsqZI39Ztt2M8btP0SJxu7AE/u1O+ODu82QYoz1zk5w=
+X-Gm-Gg: AZFdTZeHGk4fKJAet4FCkaF8JQnVfcutbRrlSkDLQLwpxUh6P3xf9YSpiff1hhMc78Q
+ E2LB4VnihFWfuyvtUXwa05+EeWqSt204Ux6r05jJhQ+GOBft8rk7FqONcDBR1DbyheYWlTCtLON
+ 9KCUhV75191Rtn8UyVE4lwVv6gqEj+7a/jHT9QdmU0C3s36gAuWYCLpNk9PLT8H9CPWxXmTj3YF
+ xsmFEZvjP6AwzQpaFRSkwWYleNe65vflI/3dBZy7yb/BjR1qBWGMeT2ZgFgSJc67tFSFgNNNW0C
+ WE73PJ20PGMI5KON9ZZ4zhaWEAbF5uk0GNTO1vcrV4SkyUPKlmyhMjIcx480ko41FT4dlRNv80L
+ 0nn6n0pqqd+H3XAffKaHefZUT4tMB0t+tA5KhS0WSpikZGYDKnLja01NkkrH1Gks+SP15wt+sMl
+ KYhNhXUQ+euWA/VDoudKrKl49o2LGJ+00yd6MhSyeNWRnj8mr7Wd3SoWpc3vqRIkhv+cZgGZqYf
+ +DQpopOm9N/A6znvENy0turGABZ90mh3mIu62wncdcdqlmrR4V9O0k5OeFmIZejVTuGIS/EG+jm
+ LGdsio6IwKjFrScY7GgrMCsoyaFLiXu7g2jc0yIUkzcBwoNAzZ69RJiLkAPbiDaUOeAaNHgE87P
+ WqXrrrmEG9ui1w/2ghtnTLZrPyNIbOJCr1DjRBGHKougAPvHjn45bI8D+LuJGfQ==
+X-Received: by 2002:a05:620a:4096:b0:94c:94f1:8448 with SMTP id
+ af79cd13be357-94c94f19757mr1284624385a.19.1797348343779; 
+ Tue, 15 Dec 2026 07:25:43 -0800 (PST)
+Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
+ [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94cb2efa402sm138746785a.19.2026.12.15.07.25.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 07:25:43 -0800 (PST)
+From: Alexandre Bury <alexandre.bury@gmail.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 3/3] drm/i915/hdmi: Allow fastset for GCP changes at 8 bpc
+Date: Tue, 15 Dec 2026 10:25:39 -0500
+Message-ID: <20261215152539.1736889-3-alexandre.bury@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-269990@kernel.org>
+References: <20261215012727.785000-1-alexandre.bury@gmail.com>
+ <20261215012727.785000-4-alexandre.bury@gmail.com>
+ <sashiko-outbox-269990@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
- <ayFkUqImPsDgcfkU@intel.com>
-In-Reply-To: <ayFkUqImPsDgcfkU@intel.com>
-From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
-Date: Tue, 15 Dec 2026 17:36:54 +0100
-X-Gm-Features: Aa3M54qAEJJMxjfPPkVaNhv0DlhhK70aJtldoGgPjzYwOuHSRG8neO82bB-BNvc
-Message-ID: <CAMN5Sjb38h-JtvOT_2j2mwqaXPDoGDNZSx=pUs75y4N0qoY+wQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of the
- eDP PLL differs
-To: ville.syrjala@linux.intel.com
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com, 
- joonas.lahtinen@linux.intel.com, tursulin@ursulin.net, airlied@gmail.com, 
- simona@ffwll.ch, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 16 Dec 2026 08:34:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -109,32 +89,39 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 06:01:22PM +0200, Ville Syrj=C3=A4l=C3=A4 wrote:
-> We're not going to add these kind of fastset hacks back. They are
-> basically unmaintainable. The correct solution would be to actually
-> implement proper SSC support.
+> Is toggling VIDEO_DIP_ENABLE_GCP_HSW on a live transcoder in
+> hsw_update_gcp() actually supported at 8 bpc across all HAS_DDI platforms?
 
-Hi Ville,
+I haven't found anything that says so. The VIDEO_DIP_CTL bit 16 text is
+the same in the SKL, KBL, ICL, DG1, TGL and ACM PRMs: "GCP is only
+supported with HDMI when the bits per color is not equal to 8. GCP must
+be enabled prior to enabling TRANS_DDI_FUNC_CTL for HDMI with bits per
+color not equal to 8 and disabled after disabling TRANS_DDI_FUNC_CTL".
+The BDW PRM limits it to "HDMI 12 BPC mode", and I couldn't find the HSW
+one. So the ordering rule doesn't cover 8 bpc, but neither does the
+support statement, even though i915 already enables GCP at 8 bpc, with
+empty data, on every DDI HDMI modeset. 8fc0aa6eaa56 also reads bit 16
+more broadly ("The only requirement by BSpec for setting the HDMI
+infoframes is on DDI platforms to do that before enabling the HDMI
+transcoder function"), and hsw_set_infoframes() checks that at any
+depth. The HDR infoframe and the DP SDPs are already rewritten on a live
+transcoder, though.
 
-Thanks for looking at it. Understood, no more fastset special cases.
+The ACM PRM (also display 13) marks bit 16 and the GCP data as double
+buffered, so if they latch at the delayed vblank like the other
+double-buffered registers, they change with the rest of the fastset.
+I've only tested the live change on Alder Lake-N.
 
-I'd like to add proper SSC support for eDP on the SKL DPLLs instead:
-set DPLL_CTRL1_SSC, account for the downspread in the M/N values, and
-set DP_SPREAD_AMP_0_5 in DP_DOWNSPREAD_CTRL. Then the state that i915
-computes is the same as what the GOP programs.
-
-Which signal should decide when to enable it? On this laptop the GOP
-enables SSC, but the VBT has lvds_use_ssc 0, so intel_panel_use_ssc()
-(what intel_cx0pll_update_ssc() checks) is false. The panel sets
-DP_MAX_DOWNSPREAD_0_5. The VBT general features block also has
-dp_ssc_enable, which i915 doesn't read today. Should it be that bit,
-the DPCD bit, or both?
-
-Thanks,
-Andr=C3=A9
+Not sending GCP at 8 bpc would also work on my machine, where the
+firmware leaves it off. It would change what every DDI HDMI output
+sends at 8 bpc, and with firmware that does send GCP at 8 bpc the first
+commit would stay a full modeset. I can do that instead, limit the live
+change to DISPLAY_VER >= 13, or drop patch 3. Patches 1 and 2 don't
+depend on it, but without it the boot commit on my machine stays a full
+modeset.
