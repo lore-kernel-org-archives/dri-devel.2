@@ -2,54 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A3A606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:04:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=garrettmesmer.com header.i=@garrettmesmer.com header.a=rsa-sha256 header.s=s755781 header.b=CZLgXJnE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A4E606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:04:52 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A3C310FBF4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C221710FBB3;
 	Tue, 15 Dec 2026 08:04:40 +0000 (UTC)
-X-Greylist: delayed 86441 seconds by postgrey-1.36 at gabe;
- Tue, 15 Dec 2026 00:14:27 UTC
-Received: from a3i379.smtp2go.com (a3i379.smtp2go.com [203.31.37.123])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41B7510E840
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:14:27 +0000 (UTC)
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
+ (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 5BB9410E206
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:26:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=garrettmesmer.com; i=@garrettmesmer.com; q=dns/txt; s=s755781;
- t=1797207256; h=from : subject : to : message-id : date :
- list-unsubscribe : list-unsubscribe-post;
- bh=9JVFidZ06X4h+EnUU5JMWWdX3UorwUE7WNYjlkUd+qY=;
- b=CZLgXJnEhoWeriTKrv/aoXCaMPG1YisaFeipCMoylovdqyWqvYX77ihqsBtV/cmi5Vu2F
- lsCXEUQFuhT/HNuxgiSOi4kHx5nAI5sX4pDMxmE8tF1hmvwKzMaHaYPNl+z9mDXHe4IOdLd
- eLevMe3fmYMocacauUG8X4dCP1PsUIY/c3BP1+55QBEqHxcgE9pNBqDBVrYRkfJbLH9anOd
- fJNm2Qyz+a23PSbR5EtzsSwCY7z7Ijt/Z0H38dU3LU3vnVdoBzYy8PT02tD8romBF2QuSda
- WbdII3ybtYKMRTUSi4a5NUEjw93zNuDp6AXbBNwxHLNs/anSSOjbtYX36eQw==
-Received: from [10.215.242.251] (helo=garrett-desktop..)
- by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
- (Exim 4.100.3) (envelope-from <dev@garrettmesmer.com>)
- id 1xcthF-4o5NDgrlwKu-tKAX; Mon, 14 Dec 2026 00:13:41 +0000
-From: Garrett Mesmer <dev@garrettmesmer.com>
-To: Richard Lane <richardlanedev@gmail.com>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Christian Koenig <christian.koenig@amd.com>
-Subject: Re: [PATCH v5 0/3] drm/amd: Enable 2x1 tiled display support on Apple
- Intel Retina iMacs (S3 resume leaves the secondary tile unlatched)
-Date: Sun, 13 Dec 2026 19:13:17 -0500
-Message-ID: <20261214001317.461407-1-dev@garrettmesmer.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ae2a2e6d-51f0-459c-8597-32fa8b4c96e2@gmail.com>
-References: <ae2a2e6d-51f0-459c-8597-32fa8b4c96e2@gmail.com>
+ d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+ Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Lw7XbYuH9H
+ O+5NZsx7Pd9lalq1A+1M4j6ptBht382Xc=; b=5MsMuOqN1jIYwuRK6OXDU66/xh
+ hbnxDQmjQaKL7XkDcD46Pq9WM62xj/6PP6ryzpwzTjOUoOArYLl96IPJ/HCgmy4a
+ 23G7eP58/CSSGyNPP6LgbL1Bc4RUr7waghNIrnVGFDOlzJPT/DzwZam5s7wAMsUx
+ K9yq9oJh1scwSIppc=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+ by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id
+ BrQMCkBmK8VyzyBr8Q5LAA--.6989S2; 
+ Tue, 15 Dec 2026 13:26:11 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] fbdev: arkfb: release the DAC after unregistering the
+ framebuffer
+Date: Tue, 15 Dec 2026 13:26:10 +0800
+Message-Id: <20261215052610.37244-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers,
- to <abuse-report@smtp2go.com>
-Feedback-ID: 755781m:755781aEzQDjJ:755781spEQWyBtaj
-X-smtpcorp-track: 8HBQ13NnAHV3.Broe_zJdcpmE.eFalcAHB9VE
+X-CM-TRANSID: BrQMCkBmK8VyzyBr8Q5LAA--.6989S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZrW3GrWxKw18WFWxAw4UCFg_yoW8WF43pF
+ s5JFWYkrZrtF48Ca1DCF1IgFyrA3WaqryFkFW7tw1SvFn8ArW0vrW8tFyjga98ArZ7Cr4I
+ qF98K3yDWFZ8uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+ A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+ jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+ C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+ 07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+ 15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+ r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s
+ 026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+ JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+ v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+ j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+ W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8mZX5UUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUIBWsgA2BfPQAAsA
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:04:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,129 +65,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Richard and Alex,
+Unregistering the framebuffer can call arkfb_release() through
+fbcon. The release callback still needs the DAC to set the display
+mode. KASAN reported a use-after-free during PCI device removal:
 
-First, I want to mention that I haven't tested this series directly. I
-tested it on Ubuntu's 26.04 kernel (7.0.0-48) with the v5 patches applied
-by hand. 2/3 needed fuzz in amdgpu_dm.c, amdgpu_dm_helpers.c and dc.h in
-order to apply. I can't say how it behaves on mainline, so I am not sending
-Tested-by tags. Patch 1/3 (gmc_v7/v8) is not exercised on this GPU at all.
-I tested on an Apple iMac17,1 (27" 5K, late 2015, panel APPAE06, AMD
-Pitcairn 1002:6819, DCE 6 / gmc_v6). I can rebuild and retest against a
-mainline tree if that would help.
+  BUG: KASAN: slab-use-after-free in arkfb_release+0x1f6/0x200
+  Call Trace:
+   arkfb_release+0x1f6/0x200
+   fbcon_release+0x82/0x270
+   fbcon_fb_unbind+0x25b/0x3d0
+   unregister_framebuffer+0x2cf/0x350
+   ark_pci_remove+0x124/0x1d0
 
-With that in mind, I found one problem on S3 resume and have a suggested
-fix, included inline below.
+Keep the DAC alive through unregister_framebuffer(). Release it
+after unmapping the framebuffer, as in the probe error path.
 
-What works:
-- Boot: both tiles come up at 2560x2880, the EDIDs of eDP-1 and DP-1
-  both carry the DisplayID Tiled Display Topology block, and DPCD 0x4F1
-  reads 1 on both links.
-- DPMS off/on (3 cycles): both tiles return, 0x4F1 stays 1.
+The fix was compile-tested on x86-64 with W=1 on Linux 7.3.1.
+No runtime test of the fix was performed.
 
-What broke:
-After S3 resume the panel comes back stretched: the TCON is back in
-single-pipe mode and scales one tile across the whole panel:
+Fixes: 681e14730c73 ("arkfb: new framebuffer driver for ARK Logic cards")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/video/fbdev/arkfb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  - DPCD 0x4F1 reads 0 on the root link and AUX on the secondary does
-    not answer at all (-EIO on every access).
-  - dmesg: 12x "dpcd_set_link_settings ... core_link_write_dpcd
-    (DP_DOWNSPREAD_CTRL/DP_LANE_COUNT_SET/DP_LINK_BW_SET) failed" and
-    "enabling link 1 failed: 15".
-  - Reproduced 4 times out of 4 on the series as applied.
+diff --git a/drivers/video/fbdev/arkfb.c b/drivers/video/fbdev/arkfb.c
+index 195dbf4a5..87cbd030f 100644
+--- a/drivers/video/fbdev/arkfb.c
++++ b/drivers/video/fbdev/arkfb.c
+@@ -1089,11 +1089,11 @@ static void ark_pci_remove(struct pci_dev *dev)
+ 	if (info) {
+ 		struct arkfb_info *par = info->par;
+ 		arch_phys_wc_del(par->wc_cookie);
+-		dac_release(par->dac);
+ 		unregister_framebuffer(info);
+ 		fb_dealloc_cmap(&info->cmap);
+ 
+ 		pci_iounmap(dev, info->screen_base);
++		dac_release(par->dac);
+ 		pci_release_regions(dev);
+ /*		pci_disable_device(dev); */
+ 
+-- 
+2.34.1
 
-I traced drm_dp_dpcd_write()/drm_dp_dpcd_read() with kprobes
-(offset, value, return code) across suspend and resume:
-
-  suspend: the root goes to D3 (0x600=2) and the secondary's HPD drops.
-          A detect (DETECT_REASON_HPD) re-latches via the
-          link_detect_connection_type() function and the secondary trains.
-          amdgpu_dm_apple_imac_unlatch() then writes 0x310, 0x10A and
-          0x4F1 on both links; all writes succeed.
-  resume:  dm_resume() detects both links and latches the root (0x4F1=1);
-          the secondary answers and even trains. The resume path then
-          powers both links down (0x600=2 on both), brings the root up
-          and trains it, and enables the secondary stream next. From
-          that point every access on the secondary returns -5 and there
-          is no further 0x4F1 write.
-
-So the TCON drops the secondary when the root goes to D3, which at
-runtime is recovered by the HPD handler, but not before the stream is
-re-enabled during resume. Writing 0x4F1=1 to the root by hand
-(/dev/drm_dp_aux0) brought the secondary's AUX back immediately, and a
-DPMS off/on afterwards restored both tiles.
-
-To fix this, what I did was re-assert the latch on the root right before
-enabling the secondary link. It only affects links that have
-apple_imac_peer set.
-
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
---- a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-@@ -2676,7 +2676,22 @@ static enum dc_status link_set_dpms_on_enable_link(
- 	DC_LOGGER_INIT(pipe_ctx->stream->ctx->logger);
- 	struct dc_stream_state *stream = pipe_ctx->stream;
- 	struct dc_link *link = stream->link;
--	const enum dc_status status = enable_link(state, pipe_ctx);
-+	enum dc_status status;
-+
-+	/*
-+	 * Apple 2x1 tiled panels: the TCON drops the secondary tile when the
-+	 * root link is powered down. At runtime the HPD handler re-latches it,
-+	 * but that does not run before the stream is re-enabled during S3
-+	 * resume, so re-assert the latch on the root before bringing the
-+	 * secondary link up.
-+	 */
-+	if (link->apple_imac_peer) {
-+		core_link_write_dpcd(link->apple_imac_peer, 0x4F1,
-+				     &(const uint8_t){1}, 1);
-+		usleep_range(5000, 10000);
-+	}
-+
-+	status = enable_link(state, pipe_ctx);
-
- 	if (status == DC_OK)
- 		return DC_DPMS_SUCCESS;
-
-5 consecutive S3 suspend/resume cycles and 3 DPMS off/on cycles, 0x4F1=1 on
-both links after every one, the secondary answers, both tiles enabled at
-2560x2880, and no link errors in the kernel log. The panel looked correct
-after resume. The 5 ms is my estimate (the secondary answered about 4 ms
-after a latch in the trace). I did not look for the minimum.
-
-Some additional notes:
-- The DCE 6 resource table uses dce100_validate_bandwidth(), so the
-  change in 3/3 ran here without any problem I could see. I did not
-  check its intended effect (MCLK downclocking at idle); amdgpu's SI
-  power management does not expose pp_dpm_mclk.
-- On this boot there are "workqueue: dm_irq_work_func [amdgpu] hogged
-  CPU for >10000us" warnings (5 per boot) that the stock kernel did not
-  show on three earlier boots. It may just be the extra DPCD traffic in
-  the detect path; I have not investigated.
-- At suspend, the link_detect_connection_type() function fires because the
-  secondary's HPD drops when the root goes to D3, and the secondary
-  then gets a full detect and link training while the system is
-  suspending. It was harmless in my testing, but you may want to look
-  at it.
-- The tiled monitors aren't supported KDE Plasma (so they show as two
-  independent monitors). Not a bug in the kernel but just noting it.
-  linking a couple of upstream kwin bug reports and MRs for reference
-  https://bugs.kde.org/show_bug.cgi?id=427545
-  https://invent.kde.org/plasma/kwin/-/merge_requests/1174
-  https://invent.kde.org/plasma/kwin/-/work_items/78
-
-Just to disclose, I've used AI tooling to assit with patch porting and
-speedup some of my processes. I've validated the display behaviour myself
-by eye.
-
-Happy to do any further testing.
-
-Thanks,
-Garrett
