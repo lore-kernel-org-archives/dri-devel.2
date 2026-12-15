@@ -2,64 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777C0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FEC606A31F
 	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dv1BlFBR
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JunOtOhK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEEB010EDA7;
-	Tue, 15 Dec 2026 21:54:57 +0000 (UTC)
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com
- [209.85.210.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8730A10E2EE
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:32 +0000 (UTC)
-Received: by mail-ot1-f70.google.com with SMTP id
- 46e09a7af769-8642772b78fso891500a34.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19F5B10EDE0;
+	Tue, 15 Dec 2026 21:54:58 +0000 (UTC)
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com
+ [209.85.210.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2750C112320
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:29 +0000 (UTC)
+Received: by mail-ot1-f72.google.com with SMTP id
+ 46e09a7af769-86452e0ce56so1427921a34.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371672; x=1797976472;
+ d=google.com; s=20260707; t=1797371668; x=1797976468;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=rGK4rsXgk72X0rCP/20R/fxL4OSQf1qNClHPqHmBvc8=;
- b=Dv1BlFBRHYdlHP/Ti/mYNdJ5cGN44LNpTzYa9X/ttDMn54hXiFkBrVK6o183do0g0h
- 1wfdK31OdzWf8Z8b8PZcLgJETvvQuHgOU3JNkYKhAoFGNPSl16s5obFhyRR8MHGabIHo
- DSYvINpeNOFhLhSEtQctT2JR6bNu67Zmoa1iyLnY3ixGoU/cTyfiXA48ZGhv/98tVSmn
- Pb/mLsT0ILRF21KacfC2ysoWVfCumqR4Uq7c1YL2J5nV+FRewm1T9GFqaF6zz9ZWosBt
- xOrebU/bOM6oqzqu8bUpD9D2Gvcg+/PddEm22LhIK2SNH6fffITwvzI62UVN2jlg56K7
- mKGg==
+ :content-type; bh=ZL/lRTsynM3TpjJUvqwDfk3Gsp4IhPxBqJweg6ROGRo=;
+ b=JunOtOhK70ruK1rBvhzX6/fKkrnlvhqu6Uh6s2TDyQ9oFCXgRLfqLsmTU0SGAb3ekE
+ kRjIl2saxd3LKCMtKZXvIKRkdpw942JAErCZWQy2dtkVkbUXJ+MeXRIhh4Dci5/5nQUj
+ pSqYfEt00EBhw0RhFbuq/FsWcpIzvNVK/TMtDGtbVn/pP7bh2yt9+NdcIBa2Ni5hsEGl
+ ZQTgbIskUgZ4XB4cLNIiqmPI8xc9wHs4+UqT4WYP0dzXajBbBZXouF57O3keKg69x+Na
+ 7pkllLft/PnusF8fCqinHBKSI90rSv58NOFuQEbPSifr5dzLVihNaqsQjHpWOVLb8SkJ
+ LwwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371672; x=1797976472;
+ d=1e100.net; s=20260707; t=1797371668; x=1797976468;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=rGK4rsXgk72X0rCP/20R/fxL4OSQf1qNClHPqHmBvc8=;
- b=drc4pfcZaqMX+0vELRpm6TGDiE73moGeC5PrH+7Fg8+WC9SWxMWuMrlP4nwaRlUdzZ
- QkjANbiJTqZlAfx4VwLO2K1wcbh4TLgpHX27ZZOHY7hIgYD9lRekgtrNOgNG4Ho+4wez
- DTf6SHAlAWunTr9gadpgRLt2jr70NmheqrZpRliW81hTIt6cr3gJogIq2o6qn/JmUaFo
- m1HczLiZB3jYjw/2lqMje231e87FeMf0V0u50iBym/Yg8pOwmUH2EJE80N2cNWIQqAOr
- t9/JN7HscLIAhvHGZnGdvxIPQ6M9sTxd388oil85p32gFz6GaMyt4urL5NNR0gLUiknq
- Z2vA==
+ bh=ZL/lRTsynM3TpjJUvqwDfk3Gsp4IhPxBqJweg6ROGRo=;
+ b=H5gkt4I9Md9Oco5I5qfZk0ftbvDTwGVZgBvYcuqDPEkF4YLDn4XzA3Wqpj9ycnzH5i
+ DMYJF5BPlvVtk4ceidxLlO76HiWVpOm4TUQ5QnPF0xJJgNhvCJUfvT9h/+fwvws7glun
+ MglsmjXDW5luniApxNhXqW0XxbHTWKd8tFUGidUF4ssMOQ06h7finD5MPGvzyhUPOVsA
+ wOvIqmxalKq07ZmNguGx3d8lz71+YqzsNCSdqzF90St3BJmktP0qfD5Retsbn4Ecuo3P
+ e/dLrp6dO3C0iQCASzr8Sgr81eCU0IHEslcklmfkvZYJuRdc/T4XqCJ8qrfw2NCG43ea
+ K7DQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGCwgIH8KEIJqe9XsjWBXLaDDaPcFrV5mW7lTgCtb5HITEsay37RZN3ev/TiRPwMLXbDafcUntPCDw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFBBSuxxc/33bbHcVX818EVOp5Ah8MB90c+8ZQVIj+HCWz+xHMT
- UHpwbpBA4LG31h+ful32+eNU5naPylRxsdAuEMtrPdw31JY/wMP8D7QGrf1T2liGqqYY4H94pFy
- Z+7lQBMr2q2sgaA==
-X-Received: from iocqp1-n1.prod.google.com
- ([2002:a05:6602:a941:10b0:9c7:70d7:1521])
+ AL+hErHfj0zW3abpFcwbfC3qy2kB0xbfyMp9P1fcPdGEKIFSppa0B7bxar7ibW5wgO9mn5Rg3zLEOX7Tnf4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHU0qrRZq/GTFM/USLXMyjW9kax3uvZI5R8nFyCL6C4leIlAl2C
+ bvM/5WCVagURXAG9/OksU8kLAWJSeKlngOnc4kWGzwIsTuTvLJ8XQAmVExq9pNquLccg7VIgGSQ
+ I6PEh/B5YbJ3Upw==
+X-Received: from jaqj18.prod.google.com ([2002:a02:cc72:0:b0:608:c2f0:a34d])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a4a:ee0a:0:b0:6f9:91c9:4e5e with SMTP id
- 006d021491bc7-71ff41f29b7mr74170eaf.47.1797371671598; 
- Tue, 15 Dec 2026 13:54:31 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:54:06 +0000
+ 2002:a05:6820:c5d3:20b0:71c:81f7:44ae with SMTP id
+ 006d021491bc7-71ff384ca91mr57901eaf.36.1797371668266; 
+ Tue, 15 Dec 2026 13:54:28 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:03 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-21-dmatlack@google.com>
-Subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
- pci_saved_state
+Message-ID: <20261215215406.985352-18-dmatlack@google.com>
+Subject: [PATCH v3 17/20] PCI/VC: Save VC state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -100,343 +98,486 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add pci_liveupdate_{preserve,unpreserve,retrieve,discard}_saved_state()
-to carry a struct pci_saved_state across a Live Update in memory
-preserved with Kexec HandOver (KHO).
+Save and restore the Virtual Channel registers, including the VC and Port
+Arbitration Tables, through the per-device saved config store instead
+of a private pci_cap_saved_state buffer.
 
-pci_liveupdate_preserve_saved_state() copies the state into preserved
-memory and returns its physical address, and
-pci_liveupdate_unpreserve_saved_state() frees that memory if the device
-ends up not being preserved. In the next kernel,
-pci_liveupdate_retrieve_saved_state() rebuilds the state and frees the
-memory; if it fails, it leaves the memory in place so that the caller
-can try again. pci_liveupdate_discard_saved_state() frees the memory
-without rebuilding the state.
+Walking VC configuration space is complicated, so sizing, saving and
+restoring it were all folded into pci_vc_do_save_buffer() to guarantee they
+agreed on the buffer layout. Keep the walk shared: because the store is
+addressed by configuration space offset, the three passes now only have
+to agree on which registers exist, not on where each one lands in a
+buffer. This removes the size-pass return value and the buffer cursor;
+rename the function to pci_vc_do_saved_config().
 
-Drivers that keep a device running across Live Update need to hand the
-state they captured with pci_store_saved_state() to the next kernel,
-since by the time the next kernel boots the device is no longer in that
-state. VFIO, for example, captures it at first open and uses it to
-restore the device when the last user closes it. Callers record only
-the physical address in their own preserved state, so the layout of the
-saved state stays private to the PCI core.
+Rename pci_allocate_vc_save_buffers() to pci_reserve_vc_state(), and
+pci_allocate_cap_save_buffers() to pci_reserve_cap_state(), and make
+pci_save_vc_state() void, since none of them allocates anything now.
 
-Define the layout as struct pci_saved_state_ser in
-include/linux/kho/abi/pci.h: a bitmap with one bit per DWORD of
-configuration space, followed by the saved DWORDs in ascending offset
-order, mirroring struct pci_saved_state, so the format does not depend
-on which registers a kernel saves. Move the definition of struct
-pci_saved_state to drivers/pci/pci.h so that liveupdate.c can use it.
+pci_save_state() therefore no longer fails with -ENOMEM when the VC state
+cannot be saved, and the messages for a missing or mis-sized save buffer
+go away. A failure to allocate the store is reported once during device
+setup instead. Drop the capability names from vc_caps[], which were only
+used in those messages.
 
-Drop saved values of capability registers that the next kernel does not
-reserve, since pci_load_saved_state() would reject the whole state
-because of them. This lets the PCI core stop saving a register without
-breaking Live Update from older kernels. A register that the next kernel
-reserves but the previous kernel did not save keeps its current saved
-value in the next kernel.
+The arbitration table offsets and sizes come from the device, so what it
+reports later need not match what was reserved during setup. Save or
+restore a table only if all of it was reserved, so that hardware is only
+asked to reload the VC Arbitration Table if it was actually restored, as
+before. Likewise, restore a VC Resource Control register only if it was
+reserved.
 
-Co-developed-by: Vipin Sharma <vipinsh@google.com>
-Signed-off-by: Vipin Sharma <vipinsh@google.com>
+No other functional change intended.
+
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- Documentation/PCI/liveupdate.rst |   3 +
- drivers/pci/liveupdate.c         | 130 +++++++++++++++++++++++++++++++
- drivers/pci/pci.c                |  11 ---
- drivers/pci/pci.h                |  11 +++
- include/linux/kho/abi/pci.h      |  32 ++++++++
- include/linux/pci_liveupdate.h   |  28 +++++++
- 6 files changed, 204 insertions(+), 11 deletions(-)
+ drivers/pci/pci.c   |  10 +-
+ drivers/pci/pci.h   |   6 +-
+ drivers/pci/probe.c |   4 +-
+ drivers/pci/vc.c    | 240 +++++++++++++++++++++++---------------------
+ 4 files changed, 135 insertions(+), 125 deletions(-)
 
-diff --git a/Documentation/PCI/liveupdate.rst b/Documentation/PCI/liveupdate.rst
-index 96b1d7f5df3a..b6cd9621b3b3 100644
---- a/Documentation/PCI/liveupdate.rst
-+++ b/Documentation/PCI/liveupdate.rst
-@@ -25,6 +25,9 @@ Live Update ABI
- .. kernel-doc:: include/linux/kho/abi/pci.h
-    :doc: PCI File-Lifecycle Bound (FLB) Live Update ABI
- 
-+.. kernel-doc:: include/linux/kho/abi/pci.h
-+   :doc: PCI Saved State Live Update ABI
-+
- .. kernel-doc:: include/linux/kho/abi/pci.h
-    :internal:
- 
-diff --git a/drivers/pci/liveupdate.c b/drivers/pci/liveupdate.c
-index 38b717d9da47..1387f780d479 100644
---- a/drivers/pci/liveupdate.c
-+++ b/drivers/pci/liveupdate.c
-@@ -1012,3 +1012,133 @@ void pci_liveupdate_unregister_flb(struct liveupdate_file_handler *fh)
- 	liveupdate_unregister_flb(fh, &pci_liveupdate_flb);
- }
- EXPORT_SYMBOL_GPL(pci_liveupdate_unregister_flb);
-+
-+static_assert(PCI_SAVED_STATE_SER_DWORDS == PCI_CFG_SPACE_EXP_DWORDS);
-+
-+/**
-+ * pci_liveupdate_preserve_saved_state() - Preserve a struct pci_saved_state
-+ * @state: Saved state returned by pci_store_saved_state().
-+ * @phys: Returns the physical address of the preserved state.
-+ *
-+ * Copy @state into memory preserved for the next kernel, laid out as struct
-+ * pci_saved_state_ser. The caller records @phys in its own preserved state and
-+ * passes it to pci_liveupdate_retrieve_saved_state() in the next kernel. If
-+ * the device ends up not being preserved, the caller must unpreserve the state
-+ * with pci_liveupdate_unpreserve_saved_state().
-+ *
-+ * Return: 0 on success, <0 on failure.
-+ */
-+int pci_liveupdate_preserve_saved_state(const struct pci_saved_state *state,
-+					u64 *phys)
-+{
-+	struct pci_saved_state_ser *ser;
-+	unsigned int nr_dwords;
-+
-+	if (!state)
-+		return -EINVAL;
-+
-+	nr_dwords = bitmap_weight(state->dword_map, PCI_CFG_SPACE_EXP_DWORDS);
-+
-+	ser = kho_alloc_preserve(struct_size(ser, dword_val, nr_dwords));
-+	if (IS_ERR(ser))
-+		return PTR_ERR(ser);
-+
-+	bitmap_to_arr64(ser->dword_map, state->dword_map,
-+			PCI_CFG_SPACE_EXP_DWORDS);
-+	memcpy(ser->dword_val, state->dword_val, nr_dwords * sizeof(u32));
-+
-+	*phys = virt_to_phys(ser);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(pci_liveupdate_preserve_saved_state);
-+
-+/**
-+ * pci_liveupdate_unpreserve_saved_state() - Unpreserve a struct pci_saved_state
-+ * @phys: Physical address returned by pci_liveupdate_preserve_saved_state().
-+ *
-+ * Unpreserve and free the state, e.g. because the device will not be
-+ * preserved after all.
-+ */
-+void pci_liveupdate_unpreserve_saved_state(u64 phys)
-+{
-+	kho_unpreserve_free(phys_to_virt(phys));
-+}
-+EXPORT_SYMBOL_GPL(pci_liveupdate_unpreserve_saved_state);
-+
-+static bool pci_saved_state_dword_reserved(struct pci_dev *dev,
-+					   unsigned int dword)
-+{
-+	return pci_saved_config_reserved(dev, dword * sizeof(u32));
-+}
-+
-+/**
-+ * pci_liveupdate_retrieve_saved_state() - Retrieve a struct pci_saved_state
-+ * @dev: The PCI device the state was saved from.
-+ * @phys: Physical address that the previous kernel's
-+ *        pci_liveupdate_preserve_saved_state() returned.
-+ *
-+ * Rebuild the struct pci_saved_state that the previous kernel preserved, for
-+ * use with pci_load_saved_state(), and free the preserved memory. If this
-+ * fails, the preserved memory is left in place so that the caller can try
-+ * again. A caller that gives up instead must free it with
-+ * pci_liveupdate_discard_saved_state().
-+ *
-+ * The saved configuration space header is always kept. Saved values of
-+ * capability registers that this kernel does not reserve for @dev are
-+ * dropped.
-+ *
-+ * Return: The saved state, to be freed with kfree(), or an ERR_PTR() on
-+ * failure.
-+ */
-+struct pci_saved_state *pci_liveupdate_retrieve_saved_state(struct pci_dev *dev,
-+							    u64 phys)
-+{
-+	struct pci_saved_state_ser *ser = phys_to_virt(phys);
-+	DECLARE_BITMAP(map, PCI_CFG_SPACE_EXP_DWORDS);
-+	unsigned int dword, nr_dwords = 0, i = 0, j = 0;
-+	struct pci_saved_state *state;
-+
-+	bitmap_from_arr64(map, ser->dword_map, PCI_CFG_SPACE_EXP_DWORDS);
-+
-+	for_each_set_bit(dword, map, PCI_CFG_SPACE_EXP_DWORDS) {
-+		if (pci_saved_state_dword_reserved(dev, dword))
-+			nr_dwords++;
-+	}
-+
-+	state = kzalloc(struct_size(state, dword_val, nr_dwords), GFP_KERNEL);
-+	if (!state)
-+		return ERR_PTR(-ENOMEM);
-+
-+	for_each_set_bit(dword, map, PCI_CFG_SPACE_EXP_DWORDS) {
-+		u32 val = ser->dword_val[i++];
-+
-+		if (!pci_saved_state_dword_reserved(dev, dword))
-+			continue;
-+
-+		__set_bit(dword, state->dword_map);
-+		state->dword_val[j++] = val;
-+	}
-+
-+	if (i != j)
-+		pci_info(dev, "Dropped %u saved DWORDs this kernel does not reserve\n",
-+			 i - j);
-+
-+	kho_restore_free(ser);
-+	return state;
-+}
-+EXPORT_SYMBOL_GPL(pci_liveupdate_retrieve_saved_state);
-+
-+/**
-+ * pci_liveupdate_discard_saved_state() - Discard a struct pci_saved_state
-+ * @phys: Physical address that the previous kernel's
-+ *        pci_liveupdate_preserve_saved_state() returned.
-+ *
-+ * Free the preserved memory in the next kernel without rebuilding the state.
-+ * For use when the state will not be retrieved, or retrieving it failed and
-+ * the caller gives up, e.g. from a liveupdate_file_ops .finish() callback.
-+ */
-+void pci_liveupdate_discard_saved_state(u64 phys)
-+{
-+	kho_restore_free(phys_to_virt(phys));
-+}
-+EXPORT_SYMBOL_GPL(pci_liveupdate_discard_saved_state);
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index d42c232e4ab1..f48fe2ff4a19 100644
+index f1f204e04aac..8ab5acf4f3ea 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -2047,17 +2047,6 @@ void pci_restore_state(struct pci_dev *dev)
+@@ -2014,7 +2014,9 @@ int pci_save_state(struct pci_dev *dev)
+ 	pci_save_ptm_state(dev);
+ 	pci_save_tph_state(dev);
+ 	pci_save_acs_state(dev);
+-	return pci_save_vc_state(dev);
++	pci_save_vc_state(dev);
++
++	return 0;
  }
- EXPORT_SYMBOL(pci_restore_state);
+ EXPORT_SYMBOL(pci_save_state);
  
--/**
-- * struct pci_saved_state - a device's saved configuration space
-- * @dword_map: one bit per DWORD of configuration space, set if that DWORD
-- *	       was saved
-- * @dword_val: saved values, in ascending configuration space offset order
-- */
--struct pci_saved_state {
--	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
--	u32		dword_val[];
--};
--
+@@ -3787,17 +3789,17 @@ int pci_add_ext_cap_save_buffer(struct pci_dev *dev, u16 cap, unsigned int size)
+ }
+ 
  /**
-  * pci_store_saved_state - Allocate and return an opaque struct containing
-  *			   the device saved state.
+- * pci_allocate_cap_save_buffers - allocate buffers for saving capabilities
++ * pci_reserve_cap_state - reserve room to save capability registers
+  * @dev: the PCI device
+  */
+-void pci_allocate_cap_save_buffers(struct pci_dev *dev)
++void pci_reserve_cap_state(struct pci_dev *dev)
+ {
+ 	pci_reserve_pcie_state(dev);
+ 	pci_reserve_pcix_state(dev);
+ 	pci_reserve_ltr_state(dev);
+ 	pci_reserve_aspm_l1ss_state(dev);
+ 	pci_reserve_acs_state(dev);
+-	pci_allocate_vc_save_buffers(dev);
++	pci_reserve_vc_state(dev);
+ }
+ 
+ void pci_free_cap_save_buffers(struct pci_dev *dev)
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 9d530f2c4645..f096507b9e8b 100644
+index 579f32a86e98..f41812d1bd48 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -255,6 +255,17 @@ void pci_reserve_cap_state(struct pci_dev *dev);
- /* DWORDs of the largest configuration space a device can have */
- #define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
- 
-+/**
-+ * struct pci_saved_state - a device's saved configuration space
-+ * @dword_map: one bit per DWORD of configuration space, set if that DWORD
-+ *	       was saved
-+ * @dword_val: saved values, in ascending configuration space offset order
-+ */
-+struct pci_saved_state {
-+	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
-+	u32		dword_val[];
-+};
-+
- void pci_saved_config_init(struct pci_dev *dev);
- void pci_saved_config_finalize(struct pci_dev *dev);
- void pci_saved_config_release(struct pci_dev *dev);
-diff --git a/include/linux/kho/abi/pci.h b/include/linux/kho/abi/pci.h
-index c2e3a5949f73..78053a6a6ac7 100644
---- a/include/linux/kho/abi/pci.h
-+++ b/include/linux/kho/abi/pci.h
-@@ -93,4 +93,36 @@ struct pci_ser {
- 	u64 devices;
- } __packed;
- 
-+/**
-+ * DOC: PCI Saved State Live Update ABI
-+ *
-+ * A driver that keeps a PCI device running across a Live Update can hand the
-+ * state it captured with pci_store_saved_state() to the next kernel. The PCI
-+ * core copies the state into memory preserved with KHO, laid out as struct
-+ * pci_saved_state_ser, and returns the physical address of that memory, which
-+ * the driver records in its own preserved state.
-+ *
-+ * Every saved value is identified only by the configuration space offset of
-+ * the register it was read from. The layout therefore does not depend on which
-+ * registers the kernel that saved them chose to save, and the next kernel can
-+ * drop values for registers it does not reserve.
-+ */
-+
-+/* Number of DWORDs in a PCI Express configuration space (4 KiB). */
-+#define PCI_SAVED_STATE_SER_DWORDS 1024
-+
-+/**
-+ * struct pci_saved_state_ser - Serialized struct pci_saved_state
-+ *
-+ * @dword_map: One bit per DWORD of configuration space. Bit N, i.e. bit
-+ *             (N % 64) of @dword_map[N / 64], is set if the DWORD at
-+ *             configuration space offset N * 4 was saved.
-+ * @dword_val: The saved DWORDs, one per bit set in @dword_map, in ascending
-+ *             configuration space offset order.
-+ */
-+struct pci_saved_state_ser {
-+	u64 dword_map[PCI_SAVED_STATE_SER_DWORDS / 64];
-+	u32 dword_val[];
-+} __packed;
-+
- #endif /* _LINUX_KHO_ABI_PCI_H */
-diff --git a/include/linux/pci_liveupdate.h b/include/linux/pci_liveupdate.h
-index bb79348769b7..76ff94a3050e 100644
---- a/include/linux/pci_liveupdate.h
-+++ b/include/linux/pci_liveupdate.h
-@@ -32,6 +32,7 @@ struct pci_liveupdate {
+@@ -259,7 +259,7 @@ struct pci_cap_saved_state {
+ 	struct pci_cap_saved_data	cap;
  };
  
- struct pci_dev;
-+struct pci_saved_state;
+-void pci_allocate_cap_save_buffers(struct pci_dev *dev);
++void pci_reserve_cap_state(struct pci_dev *dev);
+ void pci_free_cap_save_buffers(struct pci_dev *dev);
+ int pci_add_cap_save_buffer(struct pci_dev *dev, char cap, unsigned int size);
+ int pci_add_ext_cap_save_buffer(struct pci_dev *dev,
+@@ -374,9 +374,9 @@ void pci_vpd_init(struct pci_dev *dev);
+ extern const struct attribute_group pci_dev_vpd_attr_group;
  
- #ifdef CONFIG_PCI_LIVEUPDATE
- int pci_liveupdate_register_flb(struct liveupdate_file_handler *fh);
-@@ -40,6 +41,12 @@ int pci_liveupdate_preserve(struct pci_dev *dev);
- void pci_liveupdate_unpreserve(struct pci_dev *dev);
- void pci_liveupdate_finish(struct pci_dev *dev);
- bool pci_liveupdate_is_incoming(struct pci_dev *dev);
-+int pci_liveupdate_preserve_saved_state(const struct pci_saved_state *state,
-+					u64 *phys);
-+void pci_liveupdate_unpreserve_saved_state(u64 phys);
-+struct pci_saved_state *pci_liveupdate_retrieve_saved_state(struct pci_dev *dev,
-+							    u64 phys);
-+void pci_liveupdate_discard_saved_state(u64 phys);
- #else
- static inline int pci_liveupdate_register_flb(struct liveupdate_file_handler *fh)
+ /* PCI Virtual Channel */
+-int pci_save_vc_state(struct pci_dev *dev);
++void pci_save_vc_state(struct pci_dev *dev);
+ void pci_restore_vc_state(struct pci_dev *dev);
+-void pci_allocate_vc_save_buffers(struct pci_dev *dev);
++void pci_reserve_vc_state(struct pci_dev *dev);
+ 
+ /* PCI /proc functions */
+ #ifdef CONFIG_PROC_FS
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 39e2e0ef75cc..0ea5242fc6c6 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2673,8 +2673,8 @@ static void pci_init_capabilities(struct pci_dev *dev)
+ 	pci_msi_init(dev);		/* Disable MSI */
+ 	pci_msix_init(dev);		/* Disable MSI-X */
+ 
+-	/* Buffers for saving PCIe and PCI-X capabilities */
+-	pci_allocate_cap_save_buffers(dev);
++	/* Room to save PCIe, PCI-X, LTR, L1SS, ACS and VC state */
++	pci_reserve_cap_state(dev);
+ 
+ 	pci_imm_ready_init(dev);	/* Immediate Readiness */
+ 	pci_pm_init(dev);		/* Power Management */
+diff --git a/drivers/pci/vc.c b/drivers/pci/vc.c
+index 5b507207d56d..2f671ac285f9 100644
+--- a/drivers/pci/vc.c
++++ b/drivers/pci/vc.c
+@@ -16,25 +16,74 @@
+ 
+ #include "pci.h"
+ 
++/* What to do with the registers of a VC capability */
++enum pci_vc_op {
++	PCI_VC_RESERVE,		/* Reserve room to save them */
++	PCI_VC_SAVE,		/* Copy them into the saved config store */
++	PCI_VC_RESTORE,		/* Write the saved values back */
++};
++
+ /**
+- * pci_vc_save_restore_dwords - Save or restore a series of dwords
++ * pci_vc_do_word - Reserve, save, or restore a word
++ * @dev: device
++ * @pos: config space position
++ * @op: what to do with it
++ *
++ * Return: 0 on success, negative errno otherwise.
++ */
++static int pci_vc_do_word(struct pci_dev *dev, int pos, enum pci_vc_op op)
++{
++	switch (op) {
++	case PCI_VC_RESERVE:
++		return pci_saved_config_reserve(dev, pos, sizeof(u16));
++	case PCI_VC_SAVE:
++		pci_saved_config_save_word(dev, pos);
++		break;
++	case PCI_VC_RESTORE:
++		if (!pci_saved_config_reserved(dev, pos))
++			return -ENOENT;
++
++		pci_saved_config_restore_word(dev, pos);
++		break;
++	}
++
++	return 0;
++}
++
++/**
++ * pci_vc_do_dwords - Reserve, save, or restore a series of dwords
+  * @dev: device
+  * @pos: starting config space position
+- * @buf: buffer to save to or restore from
+- * @dwords: number of dwords to save/restore
+- * @save: whether to save or restore
++ * @dwords: number of dwords
++ * @op: what to do with them
++ *
++ * Return: 0 on success, negative errno otherwise.
+  */
+-static void pci_vc_save_restore_dwords(struct pci_dev *dev, int pos,
+-				       u32 *buf, int dwords, bool save)
++static int pci_vc_do_dwords(struct pci_dev *dev, int pos, int dwords,
++			    enum pci_vc_op op)
  {
-@@ -67,6 +74,27 @@ static inline bool pci_liveupdate_is_incoming(struct pci_dev *dev)
- {
- 	return false;
+ 	int i;
+ 
+-	for (i = 0; i < dwords; i++, buf++) {
+-		if (save)
+-			pci_read_config_dword(dev, pos + (i * 4), buf);
++	if (op == PCI_VC_RESERVE)
++		return pci_saved_config_reserve(dev, pos, dwords * sizeof(u32));
++
++	/*
++	 * The device supplies the table offsets and sizes, so what it reports
++	 * now may not match what was reserved during setup, e.g. if it is no
++	 * longer responding. Save or restore all of the table, or none of it.
++	 */
++	for (i = 0; i < dwords; i++)
++		if (!pci_saved_config_reserved(dev, pos + i * sizeof(u32)))
++			return -ENOENT;
++
++	for (i = 0; i < dwords; i++, pos += sizeof(u32)) {
++		if (op == PCI_VC_SAVE)
++			pci_saved_config_save_dword(dev, pos);
+ 		else
+-			pci_write_config_dword(dev, pos + (i * 4), *buf);
++			pci_saved_config_restore_dword(dev, pos);
+ 	}
++
++	return 0;
  }
-+
-+static inline int
-+pci_liveupdate_preserve_saved_state(const struct pci_saved_state *state,
-+				    u64 *phys)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline void pci_liveupdate_unpreserve_saved_state(u64 phys)
-+{
-+}
-+
-+static inline struct pci_saved_state *
-+pci_liveupdate_retrieve_saved_state(struct pci_dev *dev, u64 phys)
-+{
-+	return ERR_PTR(-EOPNOTSUPP);
-+}
-+
-+static inline void pci_liveupdate_discard_saved_state(u64 phys)
-+{
-+}
- #endif
  
- #endif /* LINUX_PCI_LIVEUPDATE_H */
+ /**
+@@ -173,13 +222,17 @@ static void pci_vc_enable(struct pci_dev *dev, int pos, int res)
+  * @dev: device
+  * @pos: starting position of VC capability (VC/VC9/MFVC)
+  * @res: VC resource number, ie. VCn (0-7)
+- * @ctrl: saved VC Resource Control Register
+  */
+-static void pci_vc_restore_res_ctrl(struct pci_dev *dev, int pos, int res,
+-				    u32 ctrl)
++static void pci_vc_restore_res_ctrl(struct pci_dev *dev, int pos, int res)
+ {
+ 	int ctrl_pos = pos + PCI_VC_RES_CTRL + (res * PCI_CAP_VC_PER_VC_SIZEOF);
+-	u32 tmp;
++	u32 ctrl, tmp;
++
++	/* Skip it if setup did not reserve it, e.g. the VC count changed */
++	if (!pci_saved_config_reserved(dev, ctrl_pos))
++		return;
++
++	ctrl = pci_saved_config_get_dword(dev, ctrl_pos);
+ 
+ 	/*
+ 	 * For an FLR case, the VC config may remain.  Preserve enable bit,
+@@ -200,34 +253,23 @@ static void pci_vc_restore_res_ctrl(struct pci_dev *dev, int pos, int res,
+ }
+ 
+ /**
+- * pci_vc_do_save_buffer - Size, save, or restore VC state
++ * pci_vc_do_saved_config - Reserve, save, or restore VC state
+  * @dev: device
+  * @pos: starting position of VC capability (VC/VC9/MFVC)
+- * @save_state: buffer for save/restore
+- * @save: if provided a buffer, this indicates what to do with it
++ * @op: what to do with the registers found along the way
++ *
++ * Walking Virtual Channel config space is complicated, so reserving, saving
++ * and restoring it are all driven from one function to reduce code and
++ * guarantee that they agree on which registers are involved.
+  *
+- * Walking Virtual Channel config space to size, save, or restore it
+- * is complicated, so we do it all from one function to reduce code and
+- * guarantee ordering matches in the buffer.  When called with NULL
+- * @save_state, return the size of the necessary save buffer.  When called
+- * with a non-NULL @save_state, @save determines whether we save to the
+- * buffer or restore from it.
++ * Return: 0 on success, negative errno otherwise.
+  */
+-static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
+-				 struct pci_cap_saved_state *save_state,
+-				 bool save)
++static int pci_vc_do_saved_config(struct pci_dev *dev, int pos,
++				  enum pci_vc_op op)
+ {
+ 	u32 cap1;
+ 	char evcc, lpevcc, parb_size;
+-	int i, len = 0;
+-	u8 *buf = save_state ? (u8 *)save_state->cap.data : NULL;
+-
+-	/* Sanity check buffer size for save/restore */
+-	if (buf && save_state->cap.size !=
+-	    pci_vc_do_save_buffer(dev, pos, NULL, save)) {
+-		pci_err(dev, "VC save buffer size does not match @0x%x\n", pos);
+-		return -ENOMEM;
+-	}
++	int i, ret;
+ 
+ 	pci_read_config_dword(dev, pos + PCI_VC_PORT_CAP1, &cap1);
+ 	/* Extended VC Count (not counting VC0) */
+@@ -243,16 +285,9 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
+ 	 * therefore save/restore it first, as only VC0 should be enabled
+ 	 * after device reset.
+ 	 */
+-	if (buf) {
+-		if (save)
+-			pci_read_config_word(dev, pos + PCI_VC_PORT_CTRL,
+-					     (u16 *)buf);
+-		else
+-			pci_write_config_word(dev, pos + PCI_VC_PORT_CTRL,
+-					      *(u16 *)buf);
+-		buf += 4;
+-	}
+-	len += 4;
++	ret = pci_vc_do_word(dev, pos + PCI_VC_PORT_CTRL, op);
++	if (ret)
++		return ret;
+ 
+ 	/*
+ 	 * If we have any Low Priority VCs and a VC Arbitration Table Offset
+@@ -278,21 +313,20 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
+ 			/* Fixed 4 bits per phase per lpevcc (plus VC0) */
+ 			size = ((lpevcc + 1) * vcarb_phases * 4) / 8;
+ 
+-			if (size && buf) {
+-				pci_vc_save_restore_dwords(dev,
+-							   pos + vcarb_offset,
+-							   (u32 *)buf,
+-							   size / 4, save);
++			if (size) {
++				int off = pos + vcarb_offset;
++
++				ret = pci_vc_do_dwords(dev, off, size / 4, op);
++				if (ret)
++					return ret;
++
+ 				/*
+ 				 * On restore, we need to signal hardware to
+ 				 * re-load the VC Arbitration Table.
+ 				 */
+-				if (!save)
++				if (op == PCI_VC_RESTORE)
+ 					pci_vc_load_arb_table(dev, pos);
+-
+-				buf += size;
+ 			}
+-			len += size;
+ 		}
+ 	}
+ 
+@@ -325,122 +359,96 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
+ 
+ 			size = (parb_size * parb_phases) / 8;
+ 
+-			if (size && buf) {
+-				pci_vc_save_restore_dwords(dev,
+-							   pos + parb_offset,
+-							   (u32 *)buf,
+-							   size / 4, save);
+-				buf += size;
++			if (size) {
++				int off = pos + parb_offset;
++
++				ret = pci_vc_do_dwords(dev, off, size / 4, op);
++				if (ret)
++					return ret;
+ 			}
+-			len += size;
+ 		}
+ 
+ 		/* VC Resource Control Register */
+-		if (buf) {
++		if (op == PCI_VC_RESTORE) {
++			pci_vc_restore_res_ctrl(dev, pos, i);
++		} else {
+ 			int ctrl_pos = pos + PCI_VC_RES_CTRL +
+-						(i * PCI_CAP_VC_PER_VC_SIZEOF);
+-			if (save)
+-				pci_read_config_dword(dev, ctrl_pos,
+-						      (u32 *)buf);
+-			else
+-				pci_vc_restore_res_ctrl(dev, pos, i,
+-							*(u32 *)buf);
+-			buf += 4;
++				       (i * PCI_CAP_VC_PER_VC_SIZEOF);
++
++			ret = pci_vc_do_dwords(dev, ctrl_pos, 1, op);
++			if (ret)
++				return ret;
+ 		}
+-		len += 4;
+ 	}
+ 
+-	return buf ? 0 : len;
++	return 0;
+ }
+ 
+-static struct {
+-	u16 id;
+-	const char *name;
+-} vc_caps[] = { { PCI_EXT_CAP_ID_MFVC, "MFVC" },
+-		{ PCI_EXT_CAP_ID_VC, "VC" },
+-		{ PCI_EXT_CAP_ID_VC9, "VC9" } };
++static const u16 vc_caps[] = {
++	PCI_EXT_CAP_ID_MFVC,
++	PCI_EXT_CAP_ID_VC,
++	PCI_EXT_CAP_ID_VC9,
++};
+ 
+ /**
+- * pci_save_vc_state - Save VC state to pre-allocate save buffer
++ * pci_save_vc_state - Save VC state to the saved config store
+  * @dev: device
+  *
+  * For each type of VC capability, VC/VC9/MFVC, find the capability and
+- * save it to the pre-allocated save buffer.
++ * save it to the saved config store.
+  */
+-int pci_save_vc_state(struct pci_dev *dev)
++void pci_save_vc_state(struct pci_dev *dev)
+ {
+ 	int i;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(vc_caps); i++) {
+-		int pos, ret;
+-		struct pci_cap_saved_state *save_state;
++		int pos = pci_find_ext_capability(dev, vc_caps[i]);
+ 
+-		pos = pci_find_ext_capability(dev, vc_caps[i].id);
+ 		if (!pos)
+ 			continue;
+ 
+-		save_state = pci_find_saved_ext_cap(dev, vc_caps[i].id);
+-		if (!save_state) {
+-			pci_err(dev, "%s buffer not found in %s\n",
+-				vc_caps[i].name, __func__);
+-			return -ENOMEM;
+-		}
+-
+-		ret = pci_vc_do_save_buffer(dev, pos, save_state, true);
+-		if (ret) {
+-			pci_err(dev, "%s save unsuccessful %s\n",
+-				vc_caps[i].name, __func__);
+-			return ret;
+-		}
++		pci_vc_do_saved_config(dev, pos, PCI_VC_SAVE);
+ 	}
+-
+-	return 0;
+ }
+ 
+ /**
+- * pci_restore_vc_state - Restore VC state from save buffer
++ * pci_restore_vc_state - Restore VC state from the saved config store
+  * @dev: device
+  *
+  * For each type of VC capability, VC/VC9/MFVC, find the capability and
+- * restore it from the previously saved buffer.
++ * restore it from the saved config store.
+  */
+ void pci_restore_vc_state(struct pci_dev *dev)
+ {
+ 	int i;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(vc_caps); i++) {
+-		int pos;
+-		struct pci_cap_saved_state *save_state;
++		int pos = pci_find_ext_capability(dev, vc_caps[i]);
+ 
+-		pos = pci_find_ext_capability(dev, vc_caps[i].id);
+-		save_state = pci_find_saved_ext_cap(dev, vc_caps[i].id);
+-		if (!save_state || !pos)
++		if (!pos)
+ 			continue;
+ 
+-		pci_vc_do_save_buffer(dev, pos, save_state, false);
++		pci_vc_do_saved_config(dev, pos, PCI_VC_RESTORE);
+ 	}
+ }
+ 
+ /**
+- * pci_allocate_vc_save_buffers - Allocate save buffers for VC caps
++ * pci_reserve_vc_state - Reserve room for VC capability registers
+  * @dev: device
+  *
+- * For each type of VC capability, VC/VC9/MFVC, find the capability, size
+- * it, and allocate a buffer for save/restore.
++ * For each type of VC capability, VC/VC9/MFVC, find the capability and
++ * reserve room to save every register it needs.
+  */
+-void pci_allocate_vc_save_buffers(struct pci_dev *dev)
++void pci_reserve_vc_state(struct pci_dev *dev)
+ {
+ 	int i;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(vc_caps); i++) {
+-		int len, pos = pci_find_ext_capability(dev, vc_caps[i].id);
++		int pos = pci_find_ext_capability(dev, vc_caps[i]);
+ 
+ 		if (!pos)
+ 			continue;
+ 
+-		len = pci_vc_do_save_buffer(dev, pos, NULL, false);
+-		if (pci_add_ext_cap_save_buffer(dev, vc_caps[i].id, len))
+-			pci_err(dev, "unable to preallocate %s save buffer\n",
+-				vc_caps[i].name);
++		pci_vc_do_saved_config(dev, pos, PCI_VC_RESERVE);
+ 	}
+ }
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
