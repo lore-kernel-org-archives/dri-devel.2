@@ -2,160 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F20C606A692
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A89D606A324
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cx4RlrOG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WXOdfkpf
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Ac2St5Rq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7497C10F596;
-	Tue, 15 Dec 2026 13:33:13 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 19C8110FD0A
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:02 +0000 (UTC)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD1UmO065263
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- dj03p6FRVwyt7qTBBM1axFcl2JWZCthirpRyok1kMTw=; b=cx4RlrOGZpRStIjB
- qmpSdx2M7d6hcgDvv8j2gX4zXsiKc3fntgO2keNb+dIFfUoEgiCbvvSI5D4BCBoq
- 7PZC4b8tMJYqrlw29xpx7fw2WPkXqrkVqWqya8mNKc2uJT2/C27lLN42J8ZQhN5r
- 9Qx/gaULZtv5PJhrLXd+wSMm8zGKK2vSSUzX+KCqIrhxu2AFUatjSc1/jP7rf3ih
- 2IN5F4udSqeV/sCjbhX4OyyN186z9X0sFkydTtDOLA7fdG7UAZZGwzDJayKLvjeo
- WpSoqCv4YKPO8vf4uYcvc0trYMLgikHXhKAXCOJFL7plfUcu6ca8cb+z5blqgvcT
- rH1hMg==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
- [209.85.210.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd52h0g-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:00 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id
- d2e1a72fcca58-8e3cce972adso1101930b3a.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:33:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797341580; x=1797946380;
- darn=lists.freedesktop.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dj03p6FRVwyt7qTBBM1axFcl2JWZCthirpRyok1kMTw=;
- b=WXOdfkpf9udRxCc5M0kzqdx4gX62uSSqDjSswN/M09F3heKFd6x75C0NcHRpQVlQNb
- 5akDRjVS24onX+eHx8lxrg6gXUOcnH/qkifdLd6LJ0tyy6oyd2m0mVdU21TNOdoR5SED
- cm2Je99KHAHG5qjFhBg7Pe94yhaPeVHbbXuiGWDZykgv5zDpfLnQ8rU49urj3naXVbk2
- UxYAwS+TqLFW6M5+rFc3FQkxLJyyhoWLy0zEYLBv2LGSxRwg5Dv+TIb6wezY9r64AgND
- XtAVjHsiTNhrSyp0H6fjrj8L8U0KadYFSVYk31YSvuPXhf0euqbGGR7WhJczPk4y2AsG
- ynbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797341580; x=1797946380;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=dj03p6FRVwyt7qTBBM1axFcl2JWZCthirpRyok1kMTw=;
- b=HCSDddndkQzJv7RlOBJAWLFnz8sRMxIgPSvHN/yDDCnuuPt2PH05i8ja4UplMu2sMt
- WT4C7WeVrJc84tWP+3IOKmOYJgU3GQ+pePsJQd7aGQ5K+Lv5FtH4opSXpVd47hlhqxX6
- CaYmvaedEdagN4z+VlJ9lWe+MtmZr3ktA5HidK4Z/cCM2yAAR44uGtMgdd8qJN/QMXWc
- Dt49/DNLkoOGzZEbPlaM4o9F2en+nwRs8grQ9B5qRwm5zzkLHsBITtYh9cY3nYS1BWIz
- WKi/wUNOZbx6/79lATWTArsj9G0zIw1GzLafMa3o1L/5Zf3zcqUqWUcpXsQnSo5zRJot
- gEUQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEbACajAyNfR5KNaE4AQFOzY2cK4RTc2kA5lYwhElqVrgSf3Qaey4NCHagUW3swhtG/XY6mDB5iyNs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEhhmm/5wMgmqspq/NnBcAw6igIRU2gs2HeEemSAduXFma0w+hJ
- SHPMKItcI+aoLKZ2cDmKrZKsfcDqiRPXbMiRg6t/gFDzNK11pCXS9/9Tffvj2RjBO4s7DsrAWiF
- FqU13grEM/H2RNMbPSVcDOmvsxU/gsllFsQLFR4nIQPf/iz13HMBp7W0LBU0wELGklU5gJPU=
-X-Gm-Gg: AZFdTZe3B7BxQFEDHBYOTe7IRAxBf94ZNN0IWRgt70tExzkyi74Xmc3dGmNbqBLUeDg
- Xn9+OOeX2B9UkCuCCJ9uQrxtZBkpgvYZNIoVwHGW5gKKPzIlIEo+pReGANbQiUuSrpKUcjad964
- 4bPuIzM+2TzoQj/zhtkv2nIHDaIqrI/VEM5wvcIHtQ/QeTDD5k6mZYcf41Z1C0F1UrBPFy9OXB5
- YG35t3TvW3JZGTc0hNOdpNvoOP1LiKPt4DuUOEV3VmmGSAM5Ws99jr1n78vcRR8HHfGDaSQIOHD
- RRXEIIgSbP8BllBG6y+KfLDgy1D7U741CUX5GplyJ90bQeSbHj7tz6B3SbC1mmOjRVEHDlFjSCY
- s6UEGyek+afmM8CQJ/lvotEdWbFkwvleJlJrJihhGYgby6pggR1UGwA4st6R2sO6qD9uXAj2kOw
- ==
-X-Received: by 2002:a05:6a00:194a:b0:8e9:301c:89d9 with SMTP id
- d2e1a72fcca58-8e9eb095525mr8560936b3a.39.1797341579989; 
- Tue, 15 Dec 2026 05:32:59 -0800 (PST)
-X-Received: by 2002:a05:6a00:194a:b0:8e9:301c:89d9 with SMTP id
- d2e1a72fcca58-8e9eb095525mr8560896b3a.39.1797341579524; 
- Tue, 15 Dec 2026 05:32:59 -0800 (PST)
-Received: from hu-akhilpo-hyd.qualcomm.com ([202.46.23.25])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.32.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 05:32:59 -0800 (PST)
-From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 19:00:28 +0530
-Subject: [PATCH v2 03/17] drm/msm/a8xx: Fix crash with devcoredump on Hawi
+	by gabe.freedesktop.org (Postfix) with ESMTP id B252210FEFA;
+	Tue, 15 Dec 2026 13:33:19 +0000 (UTC)
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
+ [185.132.180.163])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DD2E10E058;
+ Tue, 15 Dec 2026 13:33:00 +0000 (UTC)
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+ by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6BF7j9fp266977; Tue, 15 Dec 2026 13:32:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=dk201812; bh=8V1uxiqQTKYYUBjz15jTT2z
+ hVzb9YdXDrub1h2AZoM4=; b=Ac2St5RqV/FeMK4ka6IivHdZQ6YLhOyg3b5eMKw
+ vVyA6qyf8lwyCPF/vJwnuKnWmtepq/ihJQwJwpjXBRC7JC9/Ma4ghpTqtKqxgXkS
+ dlb55ha64SAPdYUA+zK3/DcfXV6G/voTsZ0AZ/+0OLW88qX5TgbXe51RXHxjKr2s
+ ou1QtpaALDrNlDi5rlkqWr8ECRQrBqmPzvXyFvNdjNHK7XUKAMOu53zjvF9lbVMa
+ whvzUidfBr/gl+43w8IivQPfVJNfL/fNOZWbFPa8fvcfugw4AshkgKo78snifFnJ
+ ppawd1n6rtpeY3II1dQEOKEpbaY8PO3KQZ47V8VCM1RGX9w==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80apr4-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Tue, 15 Dec 2026 13:32:50 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 13:32:46 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Subject: [PATCH v3 0/3] drm/imagination: Relax padding requirement for
+ output only DEV_QUERY IOCTL
+Date: Tue, 15 Dec 2026 19:02:32 +0530
+Message-ID: <20261215-output_only_ioctl-v3-0-c9d5bc973ce5@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-hawi-gpu-v2-3-25da554ab8bb@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
-In-Reply-To: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jordan Crouse <jordan@cosmicpenguin.net>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Taniya Das <taniya.das@oss.qualcomm.com>,
- Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=1661;
- i=akhilpo@oss.qualcomm.com; s=20240726; h=from:subject:message-id;
- bh=0KnOzxyV3hp7pW/VoaVlw6UxjL0LKM5ezS467rbqUnw=;
- b=WUgzOQCnyUGswv856k7+mOb8q2OsQxRwoNohEnxPmRHo8n0Bws6IFhwTy0vJh4ypBQ4nFoFEp
- lxB0iSHwclmDzDd+4aOJ9hVHgz+vyg2lZKvdDPR3EhMDuGcZqiU8+46
-X-Developer-Key: i=akhilpo@oss.qualcomm.com; a=ed25519;
- pk=lmVtttSHmAUYFnJsQHX80IIRmYmXA4+CzpGcWOOsfKA=
-X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b21418d cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=0GhTsVecXL8KZFilkXkA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX6l2Ta+/AN0k5
- fKfE5xm8Sa+LCElYYKwL2aqxlFeBsoU6LrJE5W+FDz88KRbZM7Q3YNr+x2K0BKYm5xvIGpzY1c6
- p8pYhYB2CiXMK6CoDEUthJR90dyqwkKJZGabsotxPSFtoqfEo4RNcr4bY/4mRwza0e5VZhbuCAd
- 9v+x5qvadbweU6qkallJigE2yG3a2uckx0DlYAqyJx2ztj0ujRkUGms/qbTrS5qS6HoKKfVp/uo
- F3XZsnV8YWbPFPsyFMpIp4FFcqH4ZwACvsnkMTbA6OOZWWdlVQN/+vDIjHM7M55Aax+oqjrTRzE
- x1ycXxi6QC3trnwdyXTwVifbSkQIYGqNholUEzoJWjI0neUreMN+6capyKAvdHuAPgbLO07YOxK
- 71s4UV6hoFHWbxjNVgvrKbx/7nJliBcDsxl8ONYAAX6/su0k0WO8PPLywr362zHyCkqOmJm+niS
- Ge+xZzQo9L2ZQu/zKJQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX31gXnECAE8FO
- ZZ+yrT2j18U1Jk94jUxHjUWOgVWzNawwUU/+kGa8QeM+v6bcSmAYMq2ritkBWTL7QF7MmqHP0LI
- VyaxEwdVj/Y4Fel66uHcBVWcx2fqi1U=
-X-Proofpoint-ORIG-GUID: AwYJsWoVb3Gs9LseJ79mb2vmaO147wD9
-X-Proofpoint-GUID: AwYJsWoVb3Gs9LseJ79mb2vmaO147wD9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150053
+X-B4-Tracking: v=1; b=H4sIAHBBIWsC/4XNQQ6DIBCF4asY1qUBWq101Xs0jZFhVBIVA0hqj
+ HcvuuumXf4vmW9W4tEZ9OSercRhNN7YMcXllBHo6rFFanRqIpgouOA5tXOY5lDZsV8qYyH0FJS
+ QNXBdlCon6W5y2Jj3YT5fqTvjg3XL8SLyff2lRU4Z1Q0oRKlVCfAwQxsQzmAHsnNR/CVEIiRTR
+ S0ZXtVNfRHbtn0AH4u5IvYAAAA=
+X-Change-ID: 20261215-output_only_ioctl-cb29ac1d68b5
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, David Airlie <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, Brajesh Gupta
+ <brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1767;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=rjY4Y+lwiTqcb/faS9Il/qQy7SOzAgAaDYDm4zeUbX0=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrIUF8kDJHSWgcdgL0fXd9uNbuRMAZcsTVoXhw2
+ B6u7Wx4DI2JAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayFBfAAKCRDQJndZfgLx
+ cJ1eEADUK6OXrGyA03abEDOzCzvtrS/xeg64OSt9elgfVif+lBEhc/A0ik8pC+nAfW2i7AfqrPN
+ FD4XTrGsFyIdp2OD9EU+6C+kNw6qcx/5+5oRwDUvf7B89RTNGnwydOHbM4j/gOHjfLpi8t/BFiV
+ aNCg63m6jGdn+T18Nikpkk1C2SJF7fwn3dPeZXDMVZ8Y6I+AiakjyMCE6aWXQccuylhS/NBWLNT
+ LSa6nZvZNws/6IH989GkRELiORp+4eOFy+L2To3EDm2+u35B3u07gdPPPLwY6T3iRDNeYnS3rPc
+ KhKqxFDd8zp+gwfAOqr/qfxWmxWa/C9Gme4KDI115STK1htH2kqeOAN42XOv/LK2Q5O0Xm+0qBy
+ ru1sYquLTewTCQOKRJjRNb39PBYSJMeG589lYWmggDEBbCIPjEHmrqGC6gpXYmebHq6UajV2iuc
+ c8b6d/rnhOGt/UfcIXO8rKDhm6Oq8WU+1QBGKPbol20vm4uW0p9Mgsp7T9FsquohLmFljnZv6ms
+ T/Riwlyncq6CnHNndbtl6udaqXQFqAGnE0GXF/UrlyKj2tERacF5gzMZUQa1bqSIjMd2iiP7uKe
+ K8ohz19eEmdaIGu9M7UgwJSQCMbi8S6SfUYTPOXueTjp9Hpx77Bq2bH1uqWFLlPQDPvlKthfwa6
+ Ct4acpfIYUChZaA==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b214182 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=VwQbUJbxAAAA:8 a=r_1tXGB3AAAA:8 a=bC-a23v3AAAA:8 a=CQj461ePjVDZif4WjUgA:9
+ a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: 5TAm-ZFffh3bCoOZ4k1wQ3JKB4mbXLIR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX8+PTwSM/1PRZ
+ 3INXMn7wImmE+Jsgsh0TY6IHHhDaRKPjrI/MWsPfj2SLEA414s5iDBQ6OqgBZGTKdtghGaE1iSY
+ bEmudyYb3PdHILgKur5ZlGJQn8P+EKYf5tRIHfZKmVcqtRLTwF7o/qUzt4lLOzbyQA7z2xUiNfE
+ weqUC/lAv+DO1JqK66AoanvGhxrYZiF6W2vlUhiOU0PzCpuJfr2pCC19u3iPTQX3vFRDwOLjApo
+ 5Cxj2/b/a98uqULztgfcuoyU8n2UQD1T0YeWEA8hjA+aZw6O70fjpIEXFQKOdBe+HR9FRC/2uO6
+ FaFqqXKrIGNvJtgWy9egjQigBG//XT7xa6vhJqASeW381tdPg+jDkB41SmwFUKoSBNLkCXvIDZS
+ NV0ASS4jHMlV0tU28DI05t4uJHcByuqYBKLDz9tJxigHQSYR9+9IpUzVcTP5ApJ2UddyU/7vQG+
+ IixXHXvHYieYw+4fN6g==
+X-Proofpoint-ORIG-GUID: 5TAm-ZFffh3bCoOZ4k1wQ3JKB4mbXLIR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX8nNnrenC5nyB
+ WxY+pugnzHRva1GLBtWn3Y5PaaobD2U6PkJ/Zet6NcknvHG4lUPydXPr0K80T739TZJifeBLdUG
+ Enfne8S45sNMnRDZznuLIkIpxWKahlg=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -175,43 +112,46 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Hawi, devcoredump capture reads GMU CX registers 0x20415 and
-0x20416 (byte addresses 0x3d81054 and 0x3d81058). These registers
-are inaccessible to the kernel, so the reads cause a synchronous
-external abort.
+Update zero-initialized padding field requirement on input parameters
+for output only DEV_QUERY IOCTLs.
 
-Remove this range from hawi_gmucx_registers and update its register
-count to avoid the faulting reads during capture.
+FW info DEV_QUERY IOCTL is not included in any released kernel yet.
 
-Fixes: f3816c62a065 ("drm/msm/a8xx: Import generated headers")
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Reference to an earlier attempt to enfore zero padding field
+requirement for all cases is in
+https://lore.kernel.org/dri-devel/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com/.
+
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes in v3:
+- Update fixes tag for GPU info DEV_QUERY as reported by Sashiko.
+- Fix return type for FW info DEV_QUERY as reported by Sashiko.
+- Link to v2: https://patch.msgid.link/20261215-output_only_ioctl-v2-0-90b6a90e4b7b@imgtec.com
 
-diff --git a/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h b/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
-index c701b74173ba..706b6a55ab24 100644
---- a/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
-+++ b/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
-@@ -498,7 +498,7 @@ static_assert(IS_ALIGNED(sizeof(hawi_gmuao_registers), 8));
-  * Block   : ['GMUCX', 'GMUCX_RAM']
-  * REGION  : UNSLICE
-  * Pipeline: PIPE_NONE
-- * pairs   : 146 (Regs:747)
-+ * pairs   : 145 (Regs:745)
-  */
- static const u32 hawi_gmucx_registers[] = {
- 	 0x1f400, 0x1f40b, 0x1f40f, 0x1f411, 0x1f500, 0x1f500, 0x1f507, 0x1f507,
-@@ -537,7 +537,7 @@ static const u32 hawi_gmucx_registers[] = {
- 	 0x20304, 0x20305, 0x20308, 0x2030c, 0x20310, 0x20314, 0x20318, 0x2031a,
- 	 0x20320, 0x20322, 0x20324, 0x20326, 0x20328, 0x2032a, 0x2032c, 0x2032e,
- 	 0x20330, 0x20333, 0x20338, 0x20338, 0x20340, 0x2034f, 0x20378, 0x2037d,
--	 0x20380, 0x20385, 0x20415, 0x20416,
-+	 0x20380, 0x20385,
- 	 UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(hawi_gmucx_registers), 8));
+Changes in v2:
+- Restrict dropping zero-padding field validation requirement to output
+  only DEV_QUERY IOCTL as reported by Sashiko.
+- Update return value for FW info DEV_QUERY IOCTL after dropping zero
+  padding field check as reported by Sashiko.
+- Update expectation on query info DEV_QUERY IiOCTL params as reported
+  by Sashiko.
+- Link to v1: https://patch.msgid.link/20261215-output_only_ioctl-v1-0-dfcbee9db8cc@imgtec.com
 
--- 
-2.55.0
+---
+Brajesh Gupta (3):
+      drm/imagination: Relax zero-padding requirements for DEV_QUERY IOCTL
+      drm/imagination: Relax padding field expectation for FW info query IOCTL
+      drm/imagination: Relax padding field expectation for GPU info query IOCTL
+
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ drivers/gpu/drm/imagination/pvr_fw.c  | 9 +--------
+ include/uapi/drm/pvr_drm.h            | 9 +++++----
+ 3 files changed, 7 insertions(+), 13 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261215-output_only_ioctl-cb29ac1d68b5
+
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
