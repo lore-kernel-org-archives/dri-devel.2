@@ -2,83 +2,104 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DB3606A321
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB95606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:46:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HEyYNRw5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y6tdJaq6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 827D310FD83;
-	Tue, 15 Dec 2026 10:44:39 +0000 (UTC)
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
- [209.85.221.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4DFD610F61D
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:43:43 +0000 (UTC)
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-48dee593f18so466468f8f.3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:43:43 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8E38B10FD81;
+	Tue, 15 Dec 2026 10:46:50 +0000 (UTC)
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com
+ [74.125.224.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 70A3410FD85
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:46:44 +0000 (UTC)
+Received: by mail-yx1-f45.google.com with SMTP id
+ 956f58d0204a3-67990a45e02so617293d50.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:46:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797331603; cv=none;
+ d=google.com; s=arc-20260327;
+ b=R4MfNYBflyVw5hqpC9ecw0mZzUK/2rj+NA6kamBHI9BlJQMJGe+3DMBWlClU88ioO2
+ 3N2g0shnEzLtKojVC8mkO7a0+cGjASUCoLYrlUCSrCA/P578++++2OHJ/KiChRPPz6hs
+ Ev38ARTqcr9qHx5z6D4kKlli6x/jh7ELJFaZPwvc99MOofxGs9jhAaM7ES8xQ9TvhPca
+ 8q6fNcfYvRgHaskFGFmJ2Vp2wXIXe26bmLqiPWILlflYL8S4ONEi3r41/ZqiXUVFBBpV
+ T+ncKktQKRhWxMLLCA42qB8Tq65r7YCqSvDNLEtPymimZrUUo2pEDYL/a8An6kJbTBLx
+ uILQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
+ fh=XXAKzJ+6O1AWBaKbQcaAwaWLUCSf7vSH+4NwuXksm7g=;
+ b=LtnjluNPFMYTr22rD3DXN9i5tEIAq+WCMcbgLOUuibdWo64CkYEDb++fOfX+TwjDdr
+ pXRD1mBI7JIgdzxFa7tEAI3Juc6yWZ8zlPre6WGVx5pl6TOcXjCAFw7vAMK/7dDN0arm
+ bn++wA8pVz5b+HQ8wsif4bBrUsQksLPVlY4zvgdDzJrwvJY43zCq0/mw3vsTFxjorBy6
+ BXBSCA2JsMEa4Un2I+Z8ysbzWzCjEElyIGgmYqIIVS/KiFJKoLjd1bjJhQBEJny9l/GC
+ sCR8v+s7lAGyxmKHnw/X3rfpY+dKsq/WNEHaiCRjS9fEJ/Qkdn5sSJRLL0s9DvlzWQEb
+ MWDg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797331422; x=1797936222; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=NGA6g7B7Z1PgpAi40CRBkgGrJuO5fBzhBFX4r8Xi9C4=;
- b=HEyYNRw5OJ13OgtlTr4wZoq1jst9MabLC0BGuQ6sSZ9vhSfnMVFNobW0inPmYBL7Tg
- s8XewMWT2DwVHviM494QAMLN3mGlV8D3bCN3Ey3UuTy6m1fvCTwvtJYymnxQzxOFjebV
- YIzR5yREV3yprZJFJc3qGkjm7M84IRsKl50ltR04WtFwzn5V1G26MEOz3rN4O2hnbJln
- WNOyOmENUwTeTXIQb/V4G2ZvbxQZv0fpBiHbydGykU0PGow2p+P/vwBMNC9J2eRpJPW4
- B/wcBa8d+B9RV/P5npYBUYGJMKPW54izwj9vFXKzPi3uapjds5cPu7ekVnqqtvHhwdaq
- j2Aw==
+ d=gmail.com; s=20260707; t=1797331603; x=1797936403; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
+ b=y6tdJaq6KoAew/lSEz0eCz+A077r0IekbpfhWwMg4WbY+ujaIoXtGvQZqVjhXf57qW
+ 5Lw6uqBg4bPaqiw4WhlMCz9blr08pJJdRCLHJ2BRjcqDi08+yEoYgUBY/m/8QcCYTO/8
+ +BPgeZYAwfHWgIPv/V7k0siudrJZ5Tp7VBgAex1meKDLP8BcPlDugDvrmDPm6cRxIrRD
+ M1xKW91uO2fEcV22bngaxsox3Ipyyz3qLl1/gGb+jAJqzsOmT7tGXjbry7yGuNlhFNdf
+ 6SPpyQDl9AF9dRBHoyq58EwTCy9VFOvnbkPT5eK5csXWIuR0GH/VoQlFII9o0F/17vPV
+ IV7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797331422; x=1797936222;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=NGA6g7B7Z1PgpAi40CRBkgGrJuO5fBzhBFX4r8Xi9C4=;
- b=v/ECEEyeCuNDCqQa1Z01+ngqqEucAQxtGSzvdUpjJ0XOubqzm/UQCqqdsLqIAJ0I52
- fxoetNz8SYetfFDrt9CRb7r2eJW7RUwkWNUiLaNoVdXbNu7EHx0uaQuBKW8KqJs+48i2
- EPAYHI7ZJ57osmgXBRO1S/w805G11oWwZactimjFH6RCRKhamzsWiaHDNActV/lxZIxw
- RupOzd0nGALC8Y5pn3QVyr8Sslk17k0Cl73RokS9uqHjjuE39u7nSSNS6P2SAsDv6DTB
- 9fgGQZ9wwkVV1QLn3iqsKnnsSWL/cE6P+8nyJJ0BmyZbLX4dH4oJFfEl8UIOhDBsqMms
- szSQ==
+ d=1e100.net; s=20260707; t=1797331603; x=1797936403;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
+ b=rPCsGB9X4cAPMuWynWaBTXJiiZgs/4WLTS3pMMriwLSNNZRyhcwHav3dseYL3jdQwI
+ SJtx40YJPBA3bvomfOsbusZGinuNqWi09YFX3ibGxkkSOA/x6qjaWko6U647SnPvwfPR
+ YYqjj+7Bmd0FFWruFmgHiT4HRc1Kic+30qi9Y35dRWke5oOKO9NE/4yqFC2qTREi6dJ7
+ BesBfYODGBWNAKtaXswdvLf8W8G9Vzlrrhfffl1DFMCTKJ5uP+cI7BFBJ9oZlMCaEpmi
+ jma5YQZpwepxR8uFw3SUvpDaToCbEcVmKZlYLgP4r9HICZrMEy2g6KozFWekvscfZGoz
+ 6cIg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGdymoG746QW9azR2zlOIr+0/I40NTm8tXFKHe4rS8A93za1TbLPuMX5EV9TAG/bTaWf/WpbtJqC/Q=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFEq9GV9E+iEXR4FE9GGksQoJaMGVnUDGOpoMCjGm4RxHCXOhQV
- xRF6ZFHTHaPoGJsweI3R6+rwGseDF9MbpLJQkHn3bBy/nPnmhrXTQRuR
-X-Gm-Gg: AZFdTZfIl0TvicHomRPr3cK4DCgBqbBndjeMZEYGAHjT5vkw4oRP3BRfE92LYPkNPGw
- lllaAwTDLAHk8z3BfnZEaIOZQhM2b1rw32hxjf38y3lQanzrmspiwBDYP/Y9jpYnxvVZT+M87I1
- Lzf6zpiO4y8L0QxgulKC4n8UC6FZuQdOozq8oAxZXr/D3jPhb9KKueqfjwPGD1dQHSkj85VQHDV
- sBVX8mtxPCg+iW/L9eEZe8d4+/zL67htANDgGBIheyL33lKVvBmLbBXM052oO56i/iaq2OzqqU8
- 6uesWzSJXT1dK508liFzqwDSmn1wQ9nQ8Zdeq8eKsrJiy++yQ6ATt29BPYZlKRu1Q1kv+X/dXYt
- SiuGcSbzUl8GrkfKrp0HVBCbaaiP8Rpk76nsF76lmsQ3B8ezF5hqgQF0KKBHKg6UzZDJz96FDBF
- DUxrfBIJLJ1HSkKB2uZtSbRKaTjExCP+bleC0ozfMI0cvzyxZXfsXJg3P7c2GsSF15weTp8CIbr
- 9WipXd6iK7KsRzVBTjJfr8Xe2nsxHllXjs5GctAFlOhrFr7ON2v2HTbSeAna7MUsVBYxIwBrRlw
- jhJCOJtWz67kfQESlPEgrm/3EJ/dJQ4hDMCaDL/2Dh/anh8KYRaJC0eQuaRuzyddTWTYiDfX4s8
- =
-X-Received: by 2002:a05:6000:1868:b0:4dd:46df:f17d with SMTP id
- ffacd0b85a97d-4e558ccac15mr15416673f8f.40.1797331421499; 
- Tue, 15 Dec 2026 02:43:41 -0800 (PST)
-Received: from debian.tailb81abf.ts.net ([213.152.28.84])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.40
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 02:43:40 -0800 (PST)
-From: MidG971 <midgy971@gmail.com>
-To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
- joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- Midgy BALON <midgy971@gmail.com>, Jiaxing Hu <gahing@gahingwoo.com>
-Subject: [PATCH 10/15] accel: rocket: Do not kick the RK3568 NPU clock to 1
- GHz at probe
-Date: Tue, 15 Dec 2026 11:43:27 +0100
-Message-Id: <20261215104332.1959585-11-midgy971@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
-References: <20261215104332.1959585-1-midgy971@gmail.com>
+ AL+hErFThf+zAYW7nV3nLODXOPHJN8JxWOxFd4z62irikmQxw7Gu1kdLkVVArXvxsJMKPsUNiGBMsIXK/1k=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFZrdzyBX5nbawCAR7sboKUt4rZV7iKRKMDjL+b36wjOEkOTXEJ
+ wr/yYquj9ndf5GVgeJMnqQufqTlqsN9CxAGBV53IKIAtSf+T5jtboKwnkTAw2j7/nuECMHeDhTu
+ rGvysyrU5B/TjXKXEt04Iz5zNi09Q9LU=
+X-Gm-Gg: AZFdTZcX2AuxQyMLn+gZYqQ8RL1Pz978zSPl/AuzroicNjvmD9/KnqmX0Pb99YAWFq7
+ qoB0QmItB5smVHRAPK7si0OHW4D5orZ68oKOJvOol89tEN6Ndr0KtX0hryrvE/Xigs3Q59s7HvI
+ +ct2cYWAG1NROg8CErfFd3a6frhL84n0i6150YtET03wK4gCT1E30Bzz+GH2QE2d0h0vYr96LL+
+ xGBockuc42Wi4TQfC7gpzT/pH7KXsmvqIMwC7Z25O/4LymikB6pTrfxG1Cv4vFtLUBb7PH9JyEx
+ /2sYTfWqB9BcMpZuc+4u6srFx2yoKpyP2AnJc0BVoNu9ryLKTeHDzdXmHsQk1Z1tkqvJPQZcmt8
+ 6dE7paSMiGEIBv8ZSQ0ofkvbQqFHK5r8fbRz8pN2+oLYpDC2lpIaX+Xrif8nCLUVKL6+q/XVVy/
+ h6l1p7q8VSoIH3apE=
+X-Received: by 2002:a53:da42:0:b0:67d:a3f0:7d98 with SMTP id
+ 956f58d0204a3-68093d711d9mr565019d50.81.1797331603304; Tue, 15 Dec 2026
+ 02:46:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
+ <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
+In-Reply-To: <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Tue, 15 Dec 2026 19:46:32 +0900
+X-Gm-Features: Aa3M54orxetobHLGsyvjZvCwpTKVZOnklcqOwd1Yq_n8zDtvqw5rTl-npc3YnqE
+Message-ID: <CAKbEznsd+Ha8Oa7hNRVz4=NPhr0OG=RNVz2Wkq3tFiyQg+V+9w@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in
+ pvr_vm_unmap_all()
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,119 +111,41 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Midgy BALON <midgy971@gmail.com>
+On Sat, Dec 12, 2026 at 11:02=E2=80=AFPM Gyeyoung Baek <gye976@gmail.com> w=
+rote:
+>
+> Sashiko's review raised two points.
+>
+> Point 1 (L1/L0 table leak) is the TODO we agreed on, so I'd leave it as i=
+s.
+>
+> Point 2 (GPU DMA UAF) is new with this patch: after a failed unmap, the S=
+W
+> cleanup drops the GEM reference while the PTEs are still live, so the pag=
+es
+> could be freed under the GPU.
+>
+> A proper fix (an unmap that cannot fail) looks hard, and I don't know how
+> long it would take. Until then, I think we have to accept one of these tw=
+o
+> on failure:
+>  - keep the VA and GEM ref as v1 did: no UAF, but a leak, or
+>  - free in SW as v2 does: less leak, but a possible UAF.
 
-The RK3568 support started the NPU by asking SCMI for 600 MHz and then
-1 GHz at probe. Drop that callback and leave the rate to the device
-tree (assigned-clocks), and later to devfreq with an OPP table, as on
-the other SoCs.
+Looking at it again, I think an unmap_all() that cannot fail is feasible.
+I'll send a new patch.
 
-- 1 GHz is above what the vendor runs this NPU at: its rk356x OPP
-  table has the 1 GHz entry disabled, and in TF-A every rate from
-  600 MHz up comes from the NPU PVTPLL ring, whose length is trimmed
-  per chip from OTP. Requesting it unconditionally, at whatever
-  voltage vdd_npu happens to be at, is not safe.
-- It is not needed to reach the NPU: with the PC_DATA_AMOUNT fix the
-  NPU runs jobs correctly at the 200 MHz assigned in the device tree,
-  with the power domain doing the power-up and NoC de-idle.
-- In this tree the rate set at probe does not last anyway: the core
-  goes back to its boot rate at every runtime suspend.
+> I believe either is better than the hang we have today. Which would you
+> prefer?
 
-This removes the noc_init hook from rocket_soc_data again, as RK3568
-was its only user.
 
-Originally-by: Jiaxing Hu <gahing@gahingwoo.com>
-Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
-Signed-off-by: Midgy BALON <midgy971@gmail.com>
----
- drivers/accel/rocket/rocket_core.c |  9 ---------
- drivers/accel/rocket/rocket_core.h |  2 --
- drivers/accel/rocket/rocket_drv.c  | 23 -----------------------
- 3 files changed, 34 deletions(-)
-
-diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-index c8cbb96e0..f542c43e0 100644
---- a/drivers/accel/rocket/rocket_core.c
-+++ b/drivers/accel/rocket/rocket_core.c
-@@ -93,15 +93,6 @@ int rocket_core_init(struct rocket_core *core)
- 		return err;
- 	}
- 
--	if (core->soc_data->noc_init) {
--		err = core->soc_data->noc_init(core);
--		if (err) {
--			pm_runtime_put_sync(dev);
--			rocket_core_fini(core);
--			return err;
--		}
--	}
--
- 	version = rocket_pc_readl(core, VERSION);
- 	version += rocket_pc_readl(core, VERSION_NUM) & 0xffff;
- 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index f3062ae0a..d154ac271 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -18,13 +18,11 @@ struct rocket_core;
-  * struct rocket_soc_data - per-SoC configuration data
-  * @num_cores: Number of NPU cores in this SoC.
-  * @dma_bits: Physical address width reachable by the NPU's AXI master.
-- * @noc_init: Optional callback to bring up the NPU before it is reachable.
-  *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
-  */
- struct rocket_soc_data {
- 	unsigned int num_cores;
- 	unsigned int dma_bits;
--	int (*noc_init)(struct rocket_core *core);
- 	/*
- 	 * PC_DATA_AMOUNT counts the command stream in units of this many
- 	 * 64-bit register commands: 2 on RK3588/RK3576, 1 on RK3568.
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index 9f567082c..250f4225e 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -253,32 +253,9 @@ static void rocket_remove(struct platform_device *pdev)
- 	}
- }
- 
--/*
-- * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
-- * with a real rate change (an intermediate rate defeats the clock
-- * framework's unchanged-rate shortcut).  Powering on and de-idling the NPU
-- * NoC are handled by the power domain (genpd) before the NPU is accessed.
-- */
--static int rk3568_noc_init(struct rocket_core *core)
--{
--	struct clk *npu_clk;
--
--	npu_clk = of_clk_get_by_name(core->dev->of_node, "npu");
--	if (IS_ERR(npu_clk))
--		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
--				     "failed to get the NPU SCMI clock\n");
--
--	clk_set_rate(npu_clk, 600000000UL);
--	clk_set_rate(npu_clk, 1000000000UL);
--	clk_put(npu_clk);
--
--	return 0;
--}
--
- static const struct rocket_soc_data rk3568_soc_data = {
- 	.num_cores = 1,
- 	.dma_bits = 32,
--	.noc_init = rk3568_noc_init,
- 	.pc_data_amount_scale = 1,
- };
- 
--- 
-2.39.5
-
+--=20
+Thanks,
+Gyeyoung
