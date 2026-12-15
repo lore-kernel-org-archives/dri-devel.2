@@ -2,78 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7B9606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A696606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Or/oF8VA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zSpW/Njv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 86B7511253E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DCD9A11253F;
 	Wed, 16 Dec 2026 08:34:37 +0000 (UTC)
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com
- [209.85.222.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 08858112045
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:25:44 +0000 (UTC)
-Received: by mail-qk1-f172.google.com with SMTP id
- af79cd13be357-94b0803169eso95068185a.3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:25:43 -0800 (PST)
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com
+ [74.125.82.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 86F8510FD74
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:36:35 +0000 (UTC)
+Received: by mail-dy1-f172.google.com with SMTP id
+ 5a478bee46e88-387486ad5abso1162560eec.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 03:36:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797348343; x=1797953143; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797334595; x=1797939395; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=V9Yg8Nyivsd3hylhW+r1O6DKe6TdswPhxL25P3cc528=;
- b=Or/oF8VAfkwn1t79g5yDOjgx3981yvVsj53AZQ1LfEQV5DtFEA7U7b3N10PDI47fPB
- A+6+MiGqDrH2/XucpyyxHX/+GZuWEckkF3GGCs2jBmfeZOrOKqExsILH/hpzCmYskVrE
- FghFanKHymQ6xwiFABTlI1XCr8DPZPgsIAT4OM/Vqj0pDAQ6NtRrmTPezFvbZ8W0jlez
- speyfAi9aAKi2rLe6PyO4nKOlGZge+2kptybpC3GmmEY+l7gFyqRyrgf37Bc09v3DCbd
- Z3mbV3cH16fb8W+ovCs50gD5+9HRzvJOzWt/timrv6DV1JOaQ/+fCMwkjC+Vp4Z1T9Bp
- 3lDA==
+ bh=G0CCixaPNUAW39f3tPaAhNpaapo9Cfe12mA+wl4Tf7o=;
+ b=zSpW/NjvcrG7S2Js5BU8d2tn7tgCWZHGUv3T+vGOXvfb8OuBa9P/Pymp6M+HpnoygI
+ SzWK3Z5Ytv/NQ9PPlRUuF8H3+TPoM2epSxWCPyLMYuO2E7RFmnR6szOOPEKaMRe1LlSN
+ FtTUpIlI/chRc370Njqd7kjI8SRWd21VqnYlgWawnHDo+4yd9I6ltBJJ5wmRO0Z01oXL
+ baD3JEREXSiiIwzVMzU0ZcdFbEyWt+MUM3E5+EfoIboQtmrFEoosz8/YYylLMiL799gi
+ +5/kpSrIWC5d4nXgda/tJsrhOAlraHYk8Oy0fI34xtYmdwKQdGnkmNLTqasAjMqrd8KW
+ ne+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797348343; x=1797953143;
+ d=1e100.net; s=20260707; t=1797334595; x=1797939395;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=V9Yg8Nyivsd3hylhW+r1O6DKe6TdswPhxL25P3cc528=;
- b=cUNKvbUWd61PfVlxkQWUd/ILoPXoTCDkyimgePXtvWzvcUofA/MINNp8qjCy6NgPrr
- UIq/VLJ/EPmd5waU5edU7YRELzSGb1CPX5hxeiaoC2XqrjGgMzf3JyU4F2FXJ47ZWs/4
- NVq6YNkC2VELtHaGF2XVGABwoavkUNUndZYQbQVHEmVfYNchBvEb4m5DcY6It6dJwsa+
- 2rMVychSFGPngjwRM0eqQZy4u8L3A9tvI3qOSrXiIc5cDe+c4Kpu1LTrxRMHq9fG5i3H
- fEd2wiBiPGCQjJJc+W2z6TpGBMif0O3xexFhesx8+Ut+D9Co+xRsw8VH3po8sLDMMn71
- 2CTA==
-X-Gm-Message-State: AB4q+uFVvyfUqP1JzbhkILWV5obcEF6xQrhEmCTYc6FxGtcDvM6pFSaI
- Ctv7W3Bsu9ibtoJVUTt3hQSyXBGOZ1bCgss5hAlmQaDsvnwkoX7l5Q3qp61aYoa48Js=
-X-Gm-Gg: AZFdTZevG13W4ck72yghrSCr1+AagCLD6CUYufBViRkC8wcmBMu9CAxfWIESJZ3GhyT
- SR7XpvZ0cGw5SCstCGx0jhBwJQcDv86NUXEMmNnnFZdijJmHEfgKr9/Js0/NSrwZx3+7arrPxeu
- SVhWU99J/GSdgHRaLoEg4mlxcrjdLnRNIKQDTi3SsmQ0YeMxEiYuYsFGdULvX6TjXGqSE1kDEJd
- a9/DkWcCe4gP3NpbvJiyyP3GHy9UmOStrIh7UhZxsq6U9EbHXDlOf7D0OLugGd9OeoWpm2W+R3V
- 1k0VrmcnMb/3PGcSUpQIBtb3WzVrh/FoIK16r63PqK5lZGPBHfSkIOrE1W2T7ywGAazt4Wa5IkQ
- JCD5G9Zks65o4s8Y9kz9QOKivYLByoOq6fqrJlkStzh7iwoOgcquktZfEPCqoRxDn1QCtc+0r7X
- KmIWOQSGwG9VGvpzvNUwwXs+Uu6q80n6ljZUH7sGhGNjaPvEHbfOoTLXP7OrlNwlilynix3rrMv
- DQn/3AsvQef9vAoe5fJuZ64elIHhmcdWWVarIabkO9mFdwuWdQlA2F+pVPp8yQl136qIzvirrvC
- qHWUnTOTUprQaT8mEc3tAx5ue2JQHi0YU8SvgKPAsw8lCBF5wQfM3nSHMcm91hOK7BcnRj5Vqtc
- PL0xEsQqJd7+UTgbChtX7oM03AIuvWFStTGNchQ580ufPUHjyTAV/BXOKM4uNqEY=
-X-Received: by 2002:a05:620a:40c1:b0:947:7f5e:2b63 with SMTP id
- af79cd13be357-94b003529c3mr1967977885a.34.1797348342677; 
- Tue, 15 Dec 2026 07:25:42 -0800 (PST)
-Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
- [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94cb2efa402sm138746785a.19.2026.12.15.07.25.41
+ bh=G0CCixaPNUAW39f3tPaAhNpaapo9Cfe12mA+wl4Tf7o=;
+ b=yqpb1izmm8dNJd/m0nhLDGaV5WXv4JGXYi6pS1226kfAc+7DnicCcPDdg27VI5E3o6
+ WXEetmT0ghbsf4XTux+CpUBHz6O6vy7ga8cK/70fHA1sy0CVp9GV1wQo1xqWksSojL9U
+ u4GGLq+utsnQmbSj0ppZsHtPBwDS8lUeZE6Xlqjuny7f7rfAJtv4/aIRRVIeTxe7pBKa
+ N1gnwKPjOaGmor/p72uWIn86azqen/IQJpVdE6RFGNAluZCm+Uw9y11yxOlpEAObPVNz
+ 2gJ9RnnD+hncd/YXD0NxS9iFOmgSnndkcnPY+I65TlfEJZoWCSCPS/iGnIUACB9yXIXL
+ farg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGkzkk31JMuFUv5cwMPcJxoinaf0+B7ZIPRw6X7r3vebpsCHeaZym9pK5E54mmCyFagFPu2lF03a0s=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGhKk6yVFhHJs60v+vtBZWt86A6jOngEdEcZq09WZ4qykOwRspI
+ W/jywDav751A5AIiBk0MdqoAX9RjQhMnE9UhmczEpPt/LV6ZfqhbV75V
+X-Gm-Gg: AZFdTZeEdb2yEaCT5OslWX6ERIPdGp4ypSEGbqiUJryTUETAl7BuvFsO31J2J9g2qfu
+ +3Uljx8CuPAqrH5H4nUwK7JI3KJjUFfiDKrjOG1k1y58Cj+gIg5DqCVW7KN8AYsngVj8aIa/LUe
+ xlccQs3NzKfnvLDa/RWtFF/Ed4Z1zatWJp8PmuxS1LVglmpCvnCXfZChuMRJR4QeWpQRmTlh6Ua
+ VKSMcyaARKtQANWfw6M7ogBp7/xEv+zDtKNzp0up3LV15WyZE/qV6D/AYPXO/flWH71mG3OuEle
+ 0cdC9YCb4kIONar/y64IfVi9YUL5saYkGtS/RHK9fwwY4k0ztjRKlh85OgIKaWIym2nVWaKHmJU
+ 2JDx5Lq7GQhBAz+L9bL29z+SSLI1GkbYCOCz8QHG76lN997pUjRScQXLxelNkmw+soZrUjErh1S
+ ymDltaCMAqBTURzsl9afJHL8UskEb89lgoW2BTly1XfRsuU7zhTuBKWRzKUzsCkKua6DTjjGuT+
+ hI/8/BzwW3CroZ4Aqt27Fiiga9BC1WRr3+/Af45xdGic3lTh5G0gMv1we3Xa0gS16qEUK03iIgM
+ w4qjnAnCDpLgjdD9vZj2qxQvMORIwe4B6vyHu5CDLcV5p+fDp63SJBhJOXWK8Ft9JQ1Pax3qYKc
+ =
+X-Received: by 2002:a05:7300:ec0c:b0:389:ad60:9c8e with SMTP id
+ 5a478bee46e88-38a40adea6emr2771551eec.9.1797334594585; 
+ Tue, 15 Dec 2026 03:36:34 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a4d8e370csm376429eec.24.2026.12.15.03.36.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 07:25:42 -0800 (PST)
-From: Alexandre Bury <alexandre.bury@gmail.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI,
- SPD and vendor infoframe changes
-Date: Tue, 15 Dec 2026 10:25:38 -0500
-Message-ID: <20261215152539.1736889-2-alexandre.bury@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-269989@kernel.org>
-References: <20261215012727.785000-1-alexandre.bury@gmail.com>
- <20261215012727.785000-3-alexandre.bury@gmail.com>
- <sashiko-outbox-269989@kernel.org>
+ Tue, 15 Dec 2026 03:36:34 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Sidong Yang <sidong.yang@furiosa.ai>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Gyeyoung Baek <gye976@gmail.com>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/rocket: Count a core only after it is initialized
+Date: Tue, 15 Dec 2026 11:36:13 +0000
+Message-ID: <20261215113615.2018174-2-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206025407.560876-1-sidong.yang@furiosa.ai>
+References: <20261206025407.560876-1-sidong.yang@furiosa.ai>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -96,34 +97,19 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Can updating up to four infoframes sequentially via intel_write_infoframe()
-> exceed the 100 us vblank evasion budget in commit_pipe_pre_planes()?
+Hi Sidong,
 
-Not on the machine that I tested, an Alder Lake-N mini PC (N100,
-display 13) with an HDMI panel at 1024x600.
+The rocket_drv.c hunk doesn't apply to v7.4-rc6 or linux-next. There,
+rocket_probe() already has these two, which drm-misc-next doesn't have
+yet, so this will conflict with mainline:
 
-In practice a fastset writes at most three infoframes: SPD data is
-constant, so it only changes on the first commit after boot, and a
-fastset can't turn the HDR infoframe on or off. Four would need firmware
-that already sends HDR metadata.
+  97e48904cbdb ("accel/rocket: number the cores by devicetree position, not bind order")
+  349a91af66d6 ("accel/rocket: release the shared device's devres on teardown")
 
-To time more than that, I added a test-only module parameter that
-rewrites GCP and every enabled infoframe on each fastset, with AVI, SPD,
-vendor and HDR all enabled, and measured with
-CONFIG_DRM_I915_DEBUG_VBLANK_EVADE. Average and longest update under
-vblank evasion, without and with the rewrites (1000 commits each):
-- i915, idle: 7.4 and 16.9 us without, 14.7 and 23.9 us with.
-- i915, all CPUs busy: 6.5 and 11.6 us without, 14.9 and 41.9 us with.
-- xe, idle: 8.3 and 32.6 us without, 15.4 and 25.8 us with.
-- xe, all CPUs busy: 6.7 and 31.4 us without, 14.8 and 40.4 us with.
-
-So GCP and the four infoframes take 7 to 8 us, and the longest updates
-depend more on the load than on the infoframes. None went over the
-budget.
-
-On this machine neither driver takes a lock per MMIO access (display
-12+), so this doesn't cover HSW to ICL under i915, which take the mmio
-lock on each access, or LNL and later, which take the DMC wakelock (and
-on LNL do four dummy writes before each read). I can't measure those.
-Batching would need a fastset version of hsw_write_infoframe(), so I'd
-rather keep the shared path unless a platform comes close to the budget.
+For a test I redid that hunk by hand on rc6 (the same change, keeping
+rc6's cores[core].index = index and devres_release_group() in the error
+path); the rocket_job.c half applied as is. On an RK3588 laptop, three
+rmmod/insmod cycles of rocket.ko: all three cores probed each time,
+three Teflon processes at once ran jobs on all three cores, and there
+were no errors or warnings in the kernel log. I didn't try to hit the
+race itself.
