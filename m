@@ -2,54 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389B8606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 09:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E239C606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 09:44:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dSAhRFqd
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jL8Vk1zX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B2EF10E7D2;
-	Tue, 15 Dec 2026 09:43:31 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 091E910E7D2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:43:24 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 3C1234E419C8;
- Tue, 15 Dec 2026 09:43:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 120F760080;
- Tue, 15 Dec 2026 09:43:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 07508103C1438; Tue, 15 Dec 2026 10:43:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797327802; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=6BOPBh7ZrdBFjsqLz+kKWflZW3cItTucePviyyxxq8s=;
- b=dSAhRFqdvtSKhDnKxAOyYbvnMTIchZ92Q23IWNPTDrhxt0a0FL1+zoih+dSbWr8Fjhbrnv
- k2g1M11g3SpD+ulZuxoP9kAfCOMUjyZG/qzoILbVVAKPdsXRreehYh5558j52qObwQLan6
- 3tNssg4rZsH16zULSRsmEbIWWJQCFjHmXcBStMBMUpFEB3bUzwKoYc+wtu20pu95648+z/
- 8YzD+9dLtaIxzIW9kt8t+LkxlzP8jCYnK0pL/Mfgl7aESTjzApNmtndkpnQ+7z81MBRKSP
- 5x6tPrcEksKUiG0L3mK+Y3ch+lXB8f6YNzh6LdxQzKvJ++mZt02RWM7KFsI6mA==
-Message-ID: <78e5978f-5200-4eb4-b611-71a03bba13d3@bootlin.com>
-Date: Tue, 15 Dec 2026 10:43:18 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6369E10FCF5;
+	Tue, 15 Dec 2026 09:44:46 +0000 (UTC)
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 129EC10FCF5
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:44:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797327874; x=1797587074;
+ bh=rgBswhUGHWFmdrEhHfIeLIA0bVZGsEYXevfts7mOJy4=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=jL8Vk1zXp4pLftMp6xjET8kO9wxbA3DHZPsOuEoiE3Ir2dtJGWacyWxYfGsACW8t2
+ wlvZRF8srbRr6eykpx5vLWRIh6oF3sKlOPsaM2Ufo0GycSq1e+tTJU7MKBvyfr95J/
+ wwO3kFnBedYblH2k9kTyLpt/JGFYQjrLVu6EFx1CUnBd1Sh430voHRBq4nhsPXp+dY
+ zUKbBhAcxDlkW5SZs+3Dw+EVoijEci1Oz+1S05GSvn7Dopc3CspZmJWSjWG3AfGwrU
+ OwTK3PzIbvn59217zVL63FCMPAs0UWxynbADQ/v3T92f5Je7Od9KLa3kA+XDD65ydj
+ ixshN8VEKsi4Q==
+Date: Tue, 15 Dec 2026 09:44:27 +0000
+To: karpacho8@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org,
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] drm/mediatek: ovl: Disable the interrupt at probe
+Message-ID: <MF4HNqFdVjUmNCCUQjaGHTBHYAKKc9uUCtsjG4mJYQi3Z3TOJPSYm-ldbOnYD6qXNe0RZdGWdN_ntVPfNhI89dPFzze_5rRKatm2GIlpzbA=@protonmail.com>
+In-Reply-To: <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
+References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
+ <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 49de3498788b783bd419242a0e130a8b6aa9288f
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
- two-lane configuration
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
- <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
- <sashiko-outbox-256926@kernel.org>
- <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
- <179726874485.265576.1906484425266749163.b4-reply@b4>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179726874485.265576.1906484425266749163.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,114 +56,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tuesday, December 15th, 2026 at 11:11 AM, Karp Arabachyan via B4 Relay <=
+devnull+karpacho8.gmail.com@kernel.org> wrote:
 
+> From: Karp Arabachyan <karpacho8@gmail.com>
+>=20
+> mtk_crtc_create() registers mtk_crtc_ddp_irq() as the vblank callback
+> of its components before it initializes the crtc, and the crtc gets
+> its state only later, at the mode config reset. From then on the OVL
+> interrupt handler calls the callback whenever the frame done interrupt
+> fires, but the OVL driver leaves the interrupt as it found it until
+> vblank is first enabled.
+>=20
+> A bootloader that keeps a splash screen up may leave the interrupt
+> enabled, as the one of the Samsung Galaxy A13 (MT6768) does. A frame
+> done interrupt during the bind then reaches mtk_crtc_ddp_irq() before
+> the crtc is initialized, which dereferences crtc->dev while it is
+> still NULL.
 
-On 12/14/26 18:19, Luca Ceresoli wrote:
-> Hi Köry,
-> 
-> On 2026-12-09 10:29:38+01:00, Kory Maincent wrote:
->> On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
->>
->>> Thank you for your contribution! Sashiko AI review found 2 potential
->>> issues to consider:
->>> - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
->>>     2-lane panels to 4
->>> - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
->>>     in probe
->>> --
->>>
->>> commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
->>> Author: Kory Maincent <kory.maincent@bootlin.com>
->>>
->>> drm/panel: ilitek-ili9881c: Add support for two-lane configuration
->>>
->>> This commit adds two-lane DSI support to the ILI9881C panel driver by
->>> programming page 1 register 0xB7 when configured for two lanes, and reads
->>> the lane count from the remote endpoint's data-lanes property with the
->>> panel descriptor as a fallback.
->>>
->>>
->>> [ ... ]
->>>
->>>
->>> [Severity: Medium]
->>> Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
->>>
->>> drm_of_get_data_lanes_count_remote() only returns 3 when the remote
->>> endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
->>> back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
->>> -EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
->>>
->>> Also, since port and data-lanes are optional in the binding, valid device
->>> trees that omit them will log "No or wrong devicetree lanes number" on
->>> every boot.
->>
->> Yes but either we report nothing if there is something wrong, or we
->> report it every times it's not described. There is no way to differ
->> between no data-lanes property or a wrong one.
-> 
-> We shouldn't all of a sudden start logging something when the property is
-> missing, which was silent so far. And there are ways to differentiate
-> missing-property from invalid-value, just not from the
-> drm_of_get_data_lanes_count_remote() API. Unless another API does that,
-> you'd have to check for property existence and correctness separately.
-> 
-> Also a probe should be silent in the "probe OK" cases, so dev_info() should
-> be used rarely.
-> 
-> I think the right thing to do here is:
-> 
->    if (property not present)
->        use ctx->desc->lanes
->    else if (property value absent or illegal)
->        log an error, use ctx->desc->lanes (*)
->    else if (property value > ctx->desc->lanes)
->        log an error, use ctx->desc->lanes (*)
->    else
->        use property value
-> 
-> (*) in principle here we should dev_err() and return an error; but if there
->      are dts files around with such values, that would create a probe
->      regression; I think it would be OK if all in-tree dts are legal, though
-Ok, but for that I will have to duplicate the code of the 
-drm_of_get_data_lanes_count_remote() function which looks not good:
+This happens *only* because you're using LK and your DT doesn't
+have resets property wired up. Consider either using proper
+bootloader [1] or at least adding resets to the DT.
 
-endpoint = of_graph_get_endpoint_by_regs(port, port_reg, reg);
-remote = of_graph_get_remote_endpoint(endpoint);
-of_node_put(endpoint);
-ret = of_property_present(remote, "data-lanes")
-of_node_put(remote);
+>=20
+> Disable and clear the interrupt at probe, as the RDMA driver does.
+> mtk_ovl_enable_vblank() enables it when DRM turns vblank on.
+>=20
+> Fixes: b74d921b900b ("drm/mediatek: Add vblank register/unregister callba=
+ck functions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+> ---
+>  drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/me=
+diatek/mtk_disp_ovl.c
+> index efa19d02c..eab5013b2 100644
+> --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
+> +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
+> @@ -637,6 +637,14 @@ static int mtk_disp_ovl_probe(struct platform_device=
+ *pdev)
+>  =09priv->data =3D of_device_get_match_data(dev);
+>  =09platform_set_drvdata(pdev, priv);
+>=20
+> +=09/*
+> +=09 * Disable and clear pending interrupts: the vblank callback is
+> +=09 * registered when the crtc is created, before it has a state, and a
+> +=09 * bootloader showing a splash screen may have left the interrupt on.
+> +=09 */
+> +=09writel(0x0, priv->regs + DISP_REG_OVL_INTEN);
+> +=09writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
+> +
 
-Maybe we could rather modify the drm_of_get_data_lanes_count() to check 
-if the property is present and return -ENODEV if that's not the case.
+This assumes the power domain is already on by the bootloader.
 
-> Unrelated to your patch, but out of a quick look I think the
-> drm_of_get_data_lanes_count_remote() kdoc is wrong. It says [0]:
-> 
->    | * Return:
->    | * * min..max - positive integer count of "data-lanes" elements
->    | * * -EINVAL - the "data-lanes" property is unsupported
->    | * * -ENODEV - the "data-lanes" property is missing
-> 
-> But it actually returns -EINVAL if the property is missing, via
-> drm_of_get_data_lanes_count -> of_property_count_u32_elems [1].
-> 
-> Can you double check whether I'm correct, and if I am send a patch fixing
-> the kdoc?
+[1] https://github.com/mt6768-mainline/u-boot
 
-I already have sent a fix for that:
-https://lore.kernel.org/lkml/20261208150657.357452-1-kory.maincent@bootlin.com/
-
-Regards,
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+Best regards,
+Roman
