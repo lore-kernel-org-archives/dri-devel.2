@@ -2,66 +2,136 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37888606A32C
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC1B606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh+FrUGo
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zr40i5Rj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A076F10E9A3;
-	Tue, 15 Dec 2026 19:07:40 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DE4E10E9A3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 19:07:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D46DD60A8D;
- Tue, 15 Dec 2026 19:07:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E063D1F00936;
- Tue, 15 Dec 2026 19:07:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797361653;
- bh=Ebzc7cmw1eGeDx5/6oEnd1YTVqGNSjkyAnhyjGFKECo=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=Qh+FrUGoKhUUazX1vNd1i2A0564WANNG/sAD0+aalj3XarFUecl/HIgst/D1rO/gP
- 5nyQe1tRBqVuCePW8EbaEZul8GoCoGVo9qv8iC7rPURhYSs9+xCU+zino5/Nev6x8O
- 7VzPg6A0lnOIm23INxgUkchqxJoJGyEat4TLoGE8oxUvOeSEfYyV0FXdcRI9l+HP1U
- Hv0U2ApSZBxvs2KHdYyXy82UEudzdMUd2VtA+POJhaOO3pMUxfl43YcY2QCi03aiYB
- nwZn4Xbav2/xXJuudVSnCBtaBaQUfWyC86GXV9QSo8+wpoeBKOc/C00IVfvOy0XS/6
- j2K6IFhc53w9Q==
-Date: Tue, 15 Dec 2026 19:07:25 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>,
- Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
- Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, linux-iio@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linaro-mm-sig@lists.linaro.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH v3 01/12] dt-bindings: iio: adc: add stm32mp2 mdf filter
-Message-ID: <20261215-rely-spout-8eac0cf81e3d@spud>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2DEA7112216;
+	Tue, 15 Dec 2026 19:14:23 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012034.outbound.protection.outlook.com
+ [40.93.195.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BFB9112216
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 19:14:16 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cpqVkFTUb/USqUWN1L7veJgl//Yh5vkR7LQdBTBzUa3/j6SMPG0jMoblKGToB8IcsQAKdwd5jsWEtwvWACjqwIYPZ92jTGLiE1Q/lC9OkaMYsqWR5Ho2BE3CV7UwiFLVHQsyJoxtbQE4MjuvghrQxZ53b30e4CQClRpq3yjOnfdsusCDEDiHZmVxWC8NpaO0ur2+sNd5I9fNzplvbuztSmrkK7VuBqsrycU4pkSbQ+D/RP7MKpBjIIt0dBXiKWrvDi0JTUHVQ9SoyP0L9VSgymv9nqQVI1kMPBizPhHig2l0GqiyIO5OCSc7rAlWERkFyjfl3hh+tGyFTHsXYiuzYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rtZKrG/DNCiGOCS6wcVaC4+6Tjnil34aA2a+WKBI/Ck=;
+ b=naU0LS4ErQ0ysdxADusZzZPLl2J2GL5nSb2NRI2oTpwh79S7R3fFwB40qTPYVRxc4UVI4mXyLvsKvj4VCc9zgkkv3s/7Ur575VmqunXkRrhFDpaHbDb442Zw0/r+FtvXdbjcuQmVgTVvlxegeT6igLk0CSS33ceN3lCXFs7pxHyroPn3Xo8jStcRsaQjOAXsAiXFIVe/mm1Fr9Z6ljuGiIra5vNL3NB4kuYraujFD/IGVkLpr9gAVp74bMO5IHwNLbywuZwLkyVA0RoQH3xOpRv6RIkUvDaaw3w8tXbJCFhLsegjj1dFRLfhEpE+3/qc1h2GV4zQT6yKyvMavaK55g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rtZKrG/DNCiGOCS6wcVaC4+6Tjnil34aA2a+WKBI/Ck=;
+ b=Zr40i5RjzVxmdXC2kUz/un8sO7sIwtsfaITtwuC4nqtQzb7cF1B2uE7PulfVUAJLfaqui9WK3LbuxxAXmNYibCKxPoXwtcV2fUn0MU1tg/QRk2LwA86NAGFsR0IqsvV/mLtwbU6oHEJRD98kek1vwrc//+E1E3bi6jW1R/xWxHntvh05KV1Ay8QnOv84oEFDBH/bQN+BYIsMWbvGc0WvSA02zIu4xtsL93vrpXffJqF4aFOFdVS1o01oWSUr4guMsn1xRm6meYi2d7u6V+U0Z6VWPIk9i74D1vcnf+CL4Bjr6+yKtChTKs+F4jD//YwIJO3/C2lTwuCLn7DYqgaKpQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by PH8PR12MB6746.namprd12.prod.outlook.com (2603:10b6:510:1c1::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 19:14:10 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 19:14:10 +0000
+Message-ID: <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
+Date: Tue, 15 Dec 2026 11:14:07 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
+ transmute::FromBytes
+To: Gary Guo <gary@garyguo.net>, adamelkerkouri@protonmail.com,
+ Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
+ <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
+ <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR13CA0240.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c1::35) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="3hKOU+PjM2fQ4QBY"
-Content-Disposition: inline
-In-Reply-To: <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|PH8PR12MB6746:EE_
+X-MS-Office365-Filtering-Correlation-Id: c687e73b-8f12-48ad-f808-08df5adf98c2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|7416014|376014|1800799024|22082099003|18002099003|921020|10067099003|261026140227099003|261026121527099003|261021135927099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|6133799003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info: QdZbIbjwVEX7YkMqI80wvZlrpWBXeEUxIl7KLT3vZ/o3SymSPU8oLdzl54IKVehksdowaox1vOvMC4uqgzAV9SBtd18BlDnVk9q78AzNmPF97cBYPpr0CzlI+tv4zNgkgnk46BCI8C5PvydQf8XBPfzmKnify4ZU2p94XjD3sD1IorJCiiKRJImUu14xJjG1t8NvemM8RpMsFIvKcYrclH4PHjwoKdfqlhohlCjrRGgohK9yf8lz9WHfCmoXFX9VRxBFexAlei3yWQkrR19B1Wr4dXnsUASsAfKQko+9/AYKxCkupY3ioZuiyASF10/PUGat7WdotlgLUuYNH5sByCW2Kle2ogq5WRg4TbWnRyCRW9ImtLrTLf6dng5RZwCnhmqaIGNqPWDgdKoH+yvEKdxjRUZiF9s64NcLqX0go9EmhcR2b79zXFfq3ykz9ZrKvDfs/+f3PWhGH0mnGjH12dwIW23AXc08V5QQ2I16XqtHZID4sCsiZksJK9dE5V41qyGtKpawAjRVdPt4zx2ybH57/FtWEZ3ge39seTFgTwE4jNwMCtAZyqUrK6yv4n2kYfH7MON/+Xv4QJAjbw+5Zoa0CriUvT0dBz8MKmDRtJEf0/NLYYht0kzgyaRXbhi93FelBHtRhoaUuR+cL6hwoJSEcakR/ebrtspdFgW0renOfN6uDL20vLG2QTdKB8JkF2owK9Pgq28xgGceroSHdg==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA1PR12MB5614.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(22082099003)(18002099003)(921020)(10067099003)(261026140227099003)(261026121527099003)(261021135927099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(6133799003)(11063799006)(4143699003)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L2xIZkViUDRCM2ZqOVd4THp5ZXBaekhUeUxmbmJXRSt1UmliZUFQeFd5bmxl?=
+ =?utf-8?B?bW1pNlpZVUxVeUR2MnFaeWJYVllTUU4yYXpOUEVKaW90cUN1b21LRFNLU2l4?=
+ =?utf-8?B?K1JWeTRMdzRPWFJ1dmRMOGpqU1dra082UTdpSmZpV1JEVWRIeTBXZ2dtNW9N?=
+ =?utf-8?B?M0tqZjQyQThrZlJMdkxBOVVXYXNkMmxUVXg1ZjJGWUVCSzliOWtrUDRMckdi?=
+ =?utf-8?B?S1pZQmlTWlRMUmxJaTByUlZmUE1tb0RtcmdIblgwVDd1UVdpa3I3VU5jN0Rj?=
+ =?utf-8?B?ckZyQ2hWVnVIUWdiNHlyOUFuQ3g2YW5xL0w0Y01lYVN3K0Z4dTZOcHFqczEv?=
+ =?utf-8?B?STZYRWNMK0NFWnh4M0l3ZU9pSmxZT3FOTUhlcmU3ajQydk9iZlcrRlY1ZEFl?=
+ =?utf-8?B?T2Z4YS9uSUhYeGg0V0hvOXh0ZGRKZ0FTUnIwRzgrd1MxWlBvRTVvZ285cXpq?=
+ =?utf-8?B?VkFIaTd2N1loVW1pU2w4MUhaa3crZG82STJMcURSc0IrMDBHN1ZZVHdTZVlG?=
+ =?utf-8?B?ZEpoc28yZy9laFAwV2dYOE50bmRINlIwYmxNd2dBY08xUWttaHhjU2lzT2VO?=
+ =?utf-8?B?TGh3T2luaE50cnJIYUtyWnFZWVRCUmhCMkFHbVR1RllpaGoxWVp4b2MvME0x?=
+ =?utf-8?B?cGFQUGxsbExpczh6bElJaVFVa2JhSGp6WURkUUwwRzhRY3krai9QWk1leXMx?=
+ =?utf-8?B?NVA0bjZCSGpKUFpvT1JHcktGN1dEeWdYdEZqRWpTQnNnamxvNkFMWEY1dHFD?=
+ =?utf-8?B?SzdWRVFzVGNETlhObHI5ZGdHTFNTSEFCY1NyVkRmdmtzaWxrU2FIeUlPbjBW?=
+ =?utf-8?B?bWEwNG1LY3pLVHZFcFI1Zlh0RmpkUUl2ZFVtaGMvc0hwd25JQ2Q0OHRqV3NY?=
+ =?utf-8?B?OFQrV0pvY0FQNjRZVHdiWExEY1BTTUdYSmdqU2xBTHdCd0h6MGNvMWtlOEpW?=
+ =?utf-8?B?b1lWWUE0eERoZUhkbENGbWMzam5TQ0NQQkpmblVlNy9OK25TZUY2ZVJibk43?=
+ =?utf-8?B?cjkxVEp1MnRncGZKOWQra3JJMkh5TVhUbFB6Q2krWnQ4bzlhTkpKUTZ6M0Zy?=
+ =?utf-8?B?dHoyMXBIN0Z6bnBRMmFrbWRkR3JqZnZlWGdGSlBJYTNTNnN1MmFTWXJwMHE1?=
+ =?utf-8?B?Tm0yNVh5aXJIQ2ZpZi9JN1lNMXlpWmZsRDhTZU9Jenh3bHpHQ3FTdTdUQ1dP?=
+ =?utf-8?B?Kysya1FYa2ZFeXdNbmJMU2dzR3RrTFpSU1l1LzVSWEhIckhkVWdIWE1Gd1hl?=
+ =?utf-8?B?a3dFUTRSZnVDVzRXcWhKUWlidjNxSTVFUjFqYjhTM2pOWFhZSHk2ZHFRZmlH?=
+ =?utf-8?B?clNxR1VtOTFLcXRFdVQxREUrOGh1THFBYU9ocHFneWdObjdyWnJXenl2WlE2?=
+ =?utf-8?B?YjRNNlF6RTRtVERvekhKS2wzMitCVWo3Rlhub1BnYVJqY2hWZEN2ZUhzYmNT?=
+ =?utf-8?B?MXlBVUdYSVV1R2x1U0RacFhjRDJDM3FTT1EvOEF3YmppS09qNWdhQlM4QS8v?=
+ =?utf-8?B?TUpoODFPM3EyRmRVWlM2dXVNcUY1MHNQczFIdDBHQ2cwWnNoMlRhdnVuRVRt?=
+ =?utf-8?B?bFprbkJneXROWnQzZitmNElaZG5ZVFc3RFhBMjRoNjhwcXNSbzZEZVZkbFZ5?=
+ =?utf-8?B?cHZaRlVoOXBIUzBVWHBlME9rbGd5QXdYMmREQjdER2JGSmFYak13SXY5SGZp?=
+ =?utf-8?B?VmJmaEh1djdlajZBZnlEWUMzTkdmTG5Tenc1MkNUOHY1dXJWQ3RwRVBLbWFt?=
+ =?utf-8?B?d1ArWnVjK1FXYUIwNmZnZEF1RWdNZTRrQmtRenZlNlpYeWFlUkNLM3JWU2lU?=
+ =?utf-8?B?VmsrUDR6TDdWNU81RDJveVFUQU0vUy9FRE5WbldpT3FRdThVSkZEcG02QnBZ?=
+ =?utf-8?B?VE9kdEFKZXZvVWl5R28xbnAyV1B4MDE1K0dLdVRqOS9nRjRFYWFTT0JuVVlP?=
+ =?utf-8?B?NThIem54S3FrQ005cncra1dSZW1aRFp3K05UTm8xanFyOVg4RTJ1NTl0VHFo?=
+ =?utf-8?B?dFJubzV3cTJlTlpCbnpINEF4NEdzcFBVSnNiRkNudGd3SlFuSHhoQjkvY2ZQ?=
+ =?utf-8?B?M2cxcHppbUFyVHVzL0RMdHh6MHZTY08wZUR2aFF2UEJGZUpReUk0b3FVSEhV?=
+ =?utf-8?B?VHZ3bFBsMzN0d2k1dTBMRk01N2I0VjBGa1VNWkNscmxMeXB4MmxSVU9ydklE?=
+ =?utf-8?B?OEJPTlAyNldtM0RIZmFMcTd1MFFqY29aMXE4K1FUTUpZaktaNHlKZjJNS3Fo?=
+ =?utf-8?B?NU1Jd0ZLRkd3bHFLaGdEMUJMVzhNUmduM3BLTG5hYUVJRWZ0UFlTNjExUWxU?=
+ =?utf-8?B?SjBKOE1OTVREV3JHNWZDS3IyUVFSMHFGam01ekVaOHZnMGV1MXdGQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c687e73b-8f12-48ad-f808-08df5adf98c2
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:14:10.0191 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Vd45sdoU0QPjWA6kidmzljm1fyU2a1vJI5TaXWJPN2zq6svu+JEbZN8gmbfrH0pbmBD3cySR/yFYw5cJoRyq1A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6746
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,444 +143,63 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---3hKOU+PjM2fQ4QBY
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/15/26 2:11 AM, Gary Guo wrote:
+> On Tue Dec 15, 2026 at 2:48 AM GMT, John Hubbard wrote:
+>> On 12/13/26 8:28 PM, Adam Elkerkouri via B4 Relay wrote:
+>>> From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+>>>
+>>> Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}`
+>>> with `zerocopy` derives, and switch callers to `ref_from_prefix()` and
+>>> `mut_from_prefix()`. This lets the compiler check the layout instead of
+>>> relying on `SAFETY` comments. No functional change intended.
+>>>
+>>> Converted using Claude. I have reviewed and compiled, I have not
+>>> runtime-tested.
+>>
+>> This is a device driver. Runtime testing, even if only on one particular
+>> GPU, is a big part of the value of a patch to a this device driver. If
+>> you are going to contribute to this project, I expect you to at least
+>> least take the time to test whatever it is that you've posted.
+> 
+> I wouldn't encourage doing that for many other changes, especially Nova-targeted
+> ones, but this one is part of RfL core cleanup (see the referenced GitHub issue)
+> and for tree-wide changes it's often reasonable to only do human review + build
+> testing. I often do that for tree-wide changes that affect Nova and Tyr and I
+> have no way of testing Tyr at all.
 
-On Tue, Dec 15, 2026 at 06:38:06PM +0100, Olivier Moysan wrote:
-> Add bindings that describes STM32 MDF settings to support
-> digital filtering for Pulse Density Modulation (PDM) microphones
-> and analog sigma delta modulators, on STM32MP2 SoCs.
->=20
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+Yes, agreed. My response here is aimed at a patch that is purely AI-generated,
+by a new contributor who has never communicated with the community at all,
+and who hasn't done any testing either. There is a steady trickle of this
+kind of "contribution" attempt, and I think a slightly higher bar might
+help. Maybe.
 
-=46rom a quick skim, everything from
-https://lore.kernel.org/all/20261203-acuteness-front-db9dccc3746e@spud/
-still applies here.
+thanks,
+-- 
+John Hubbard
 
-pw-bot: changes-requested
+> 
+> This change looks fair mechanical and it does look fine.
+> 
+> Best,
+> Gary
+> 
+>>
+>> If that's somehow too hard, then please consider looking at some other
+>> project to send patches to.
+>>
+>> Also, some prior communication with the community can also ease the
+>> way. It helps people figure out where a patch fits, in the spectrum
+>> from "drive-by AI-generated noise", to "a human actually thought about
+>> this and it is reasonable".
+>>
+>> thanks,
+> 
 
-Thanks,
-Conor.
 
-> ---
->  .../bindings/iio/adc/st,stm32mp25-mdf.yaml         | 343 +++++++++++++++=
-++++++
->  include/dt-bindings/clock/st,stm32mp25-mdf.h       |  16 +
->  2 files changed, 359 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.y=
-aml b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-> new file mode 100644
-> index 000000000000..3e1575ba5bc2
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-> @@ -0,0 +1,343 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/adc/st,stm32mp25-mdf.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: STMicroelectronics STM32 Multi-function Digital Filter (MDF) ADC
-> +
-> +maintainers:
-> +  - Olivier Moysan <olivier.moysan@foss.st.com>
-> +
-> +description: |
-> +  STM32 MDF ADC is a sigma delta analog-to-digital converter dedicated to
-> +  interface external sigma delta modulators to STM32 micro controllers.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - st,stm32mp23-mdf
-> +      - st,stm32mp25-mdf
-> +
-> +  reg:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  clocks:
-> +    maxItems: 1
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +    description: |
-> +      Clock ID from dt-bindings/clock/st,stm32mp25-mdf.h. CCK0 and CCK1 =
-can
-> +      operate as MDF clock inputs or outputs. CLK_SITFn identifies the i=
-nternal
-> +      serial clock mux for SITFn, which can select CCK0 or CCK1. The res=
-et
-> +      parent is CCK0.
-> +
-> +  clock-output-names:
-> +    description: |
-> +      CCK0 and CCK1 are optional output clocks, which share the same clo=
-ck frequency,
-> +      but can be gated independently to save power.
-> +    minItems: 1
-> +    uniqueItems: true
-> +    items:
-> +      - enum: [cck0, cck1]
-> +      - const: cck1
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-> +
-> +  ranges: true
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  access-controllers:
-> +    maxItems: 1
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  st,interleave:
-> +    description: |
-> +      Number of interleaved filters, starting from filter 0. For a value=
- N,
-> +      filters 0 through N - 1 participate in interleaving. Their samples=
- are
-> +      multiplexed into a single channel and retrieved through the device
-> +      associated with filter 0. Filters 1 through N - 1 must be enabled =
-and
-> +      inherit their configuration from filter 0. If absent, interleaving=
- is
-> +      disabled.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    minimum: 2
-> +    maximum: 8
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - ranges
-> +  - clocks
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +
-> +additionalProperties: false
-> +
-> +patternProperties:
-> +  "^sitf@[0-9]+$":
-> +    type: object
-> +    description: |
-> +      Serial interface configuration, managed by the MDF core. Pin contr=
-ol
-> +      states for the serial interface pins belong to the MDF parent node.
-> +
-> +    properties:
-> +      reg:
-> +        description: Specify the SITF serial interface instance
-> +        maxItems: 1
-> +
-> +      st,sitf-mode:
-> +        description: |
-> +          Select serial interface protocol
-> +          - spi: SPI mode
-> +          - lf_spi: low frequency SPI mode for low power applications
-> +        $ref: /schemas/types.yaml#/definitions/string
-> +        enum:
-> +          - spi
-> +          - lf_spi
-> +
-> +    required:
-> +      - reg
-> +      - st,sitf-mode
-> +
-> +    additionalProperties: false
-> +
-> +  "^filter@[0-9]+$":
-> +    type: object
-> +    description: Digital filter path child node
-> +
-> +    properties:
-> +      compatible:
-> +        enum:
-> +          - st,stm32mp25-mdf-dmic
-> +          - st,stm32mp25-mdf-adc
-> +
-> +      reg:
-> +        description: Specify the MDF filter instance
-> +        maxItems: 1
-> +
-> +      interrupts:
-> +        maxItems: 1
-> +
-> +      dmas:
-> +        maxItems: 1
-> +
-> +      dma-names:
-> +        items:
-> +          - const: rx
-> +
-> +      "#io-channel-cells":
-> +        const: 1
-> +
-> +      '#address-cells':
-> +        const: 1
-> +
-> +      '#size-cells':
-> +        const: 0
-> +
-> +      st,cic-mode:
-> +        description: |
-> +          Cascaded-integrator-comb (CIC) filter configuration
-> +          - 0: MCIC & ACIC filters in FastSinc mode
-> +          - [1-3]: MCIC & ACIC filters in Sinc mode order 1 to 3
-> +          - [4-5]: Single CIC filter in Sinc mode order 4 to 5
-> +          For audio purpose it is recommended to use CIC Sinc4 or Sinc5
-> +          This property is mandatory for filter 0 or filters not used in=
- interleave mode.
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        minimum: 0
-> +        maximum: 5
-> +
-> +      st,delay:
-> +        description: Filter delay in samples
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 127
-> +
-> +      st,rs-filter-bypass:
-> +        description: Bypass RSFLT reshaping filter.
-> +        $ref: /schemas/types.yaml#/definitions/flag
-> +
-> +      st,hpf-filter-cutoff-bp:
-> +        description: |
-> +          High Pass Filter (HPF) cut-off frequency expressed as a fracti=
-on of the PCM sampling rate.
-> +          Cut-off frequency =3D st,hpf-filter-cutoff-bp x Fpcm / 10000.
-> +          If this property is not defined the HPF is disabled.
-> +        enum: [625, 1250, 2500, 9500]
-> +
-> +      st,sync:
-> +        description:
-> +          Synchronize to another filter.
-> +          Must contain the phandle of the filter providing the synchroni=
-zation.
-> +        allOf:
-> +          - $ref: /schemas/types.yaml#/definitions/phandle-array
-> +          - maxItems: 1
-> +
-> +      st,sitf:
-> +        $ref: /schemas/types.yaml#/definitions/phandle-array
-> +        items:
-> +          - items:
-> +              - description: Phandle of the serial interface connected t=
-o the digital filter
-> +              - description: |
-> +                  The phandle's argument selects the bitstream on the fa=
-lling or rising edge
-> +                  of the serial interface clock:
-> +                  - 0: rising edge
-> +                  - 1: falling edge
-> +                enum: [0, 1]
-> +                default: 0
-> +        description:
-> +          Should be phandle/bitstream pair.
-> +
-> +      mdf-dai:
-> +        type: object
-> +        description: Audio interface for the MDF filter
-> +
-> +        properties:
-> +          compatible:
-> +            const: st,stm32mp25-mdf-dai
-> +
-> +          "#sound-dai-cells":
-> +            const: 0
-> +
-> +          io-channels:
-> +            description:
-> +              From common IIO binding. Used to pipe external sigma delta
-> +              modulator or internal ADC output to MDF channel.
-> +
-> +          power-domains:
-> +            maxItems: 1
-> +
-> +          port:
-> +            $ref: /schemas/sound/audio-graph-port.yaml#
-> +            unevaluatedProperties: false
-> +
-> +        required:
-> +          - compatible
-> +          - "#sound-dai-cells"
-> +          - io-channels
-> +
-> +        additionalProperties: false
-> +
-> +    required:
-> +      - compatible
-> +      - reg
-> +      - interrupts
-> +      - dmas
-> +      - dma-names
-> +      - "#io-channel-cells"
-> +      - "#address-cells"
-> +      - "#size-cells"
-> +      - st,sitf
-> +
-> +    patternProperties:
-> +      "^channel@([0-7])$":
-> +        type: object
-> +        $ref: adc.yaml
-> +        description: Represents the external channel which is connected =
-to the MDF.
-> +
-> +        properties:
-> +          reg:
-> +            maximum: 7
-> +
-> +          io-backends:
-> +            description:
-> +              Used to pipe external sigma delta modulator or internal AD=
-C backend to MDF
-> +              channel.
-> +            maxItems: 1
-> +
-> +        required:
-> +          - reg
-> +
-> +        unevaluatedProperties: false
-> +
-> +    allOf:
-> +      - if:
-> +          properties:
-> +            compatible:
-> +              contains:
-> +                const: st,stm32mp25-mdf-adc
-> +
-> +        then:
-> +          patternProperties:
-> +            "^channel@[0-7]$":
-> +              required:
-> +                - io-backends
-> +          properties:
-> +            mdf-dai: false
-> +
-> +    unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/st,stm32mp25-mdf.h>
-> +    #include <dt-bindings/clock/st,stm32mp25-rcc.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    mdf1: filter@504d0000 {
-> +      compatible =3D "st,stm32mp25-mdf";
-> +      ranges =3D <0 0x504d0000 0x1000>;
-> +      reg =3D <0x504d0000 0x8>, <0x504d0ff0 0x10>;
-> +      #address-cells =3D <1>;
-> +      #size-cells =3D <1>;
-> +      clocks =3D <&rcc CK_KER_MDF1>;
-> +      #clock-cells =3D <1>;
-> +      clock-output-names =3D "cck0", "cck1";
-> +      assigned-clocks =3D <&mdf1 STM32_MDF_CLK_SITF5>, <&mdf1 STM32_MDF_=
-CCK0>;
-> +      assigned-clock-parents =3D <&mdf1 STM32_MDF_CCK0>;
-> +      assigned-clock-rates =3D <0>, <2048000>;
-> +
-> +      sitf5: sitf@300 {
-> +        reg =3D <0x300 0x4>;
-> +        st,sitf-mode =3D "spi";
-> +      };
-> +
-> +      filter0: filter@84 {
-> +        compatible =3D "st,stm32mp25-mdf-dmic";
-> +        reg =3D <0x84 0x70>;
-> +        #io-channel-cells =3D <1>;
-> +        interrupts =3D <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
-> +        dmas =3D <&hpdma 63 0x63 0x12 0>;
-> +        dma-names =3D "rx";
-> +        st,cic-mode =3D <5>;
-> +        st,sitf =3D <&sitf5 0>;
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        channel@0 {
-> +          reg =3D <0>;
-> +        };
-> +
-> +        mdf-dai {
-> +          compatible =3D "st,stm32mp25-mdf-dai";
-> +          #sound-dai-cells =3D <0>;
-> +          io-channels =3D <&filter0 0>;
-> +        };
-> +      };
-> +
-> +      filter@104 {
-> +        compatible =3D "st,stm32mp25-mdf-adc";
-> +        reg =3D <0x104 0x70>;
-> +        #io-channel-cells =3D <1>;
-> +        interrupts =3D <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>;
-> +        dmas =3D <&hpdma 64 0x63 0x12 0>;
-> +        dma-names =3D "rx";
-> +        st,cic-mode =3D <2>;
-> +        st,sitf =3D <&sitf5 1>;
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        channel@1 {
-> +          reg =3D <1>;
-> +          settling-time-us =3D <1000>;
-> +          io-backends =3D <&sd_adc1>;
-> +        };
-> +      };
-> +    };
-> +
-> +...
-> diff --git a/include/dt-bindings/clock/st,stm32mp25-mdf.h b/include/dt-bi=
-ndings/clock/st,stm32mp25-mdf.h
-> new file mode 100644
-> index 000000000000..9892266477b0
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/st,stm32mp25-mdf.h
-> @@ -0,0 +1,16 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +#ifndef _DT_BINDINGS_CLOCK_STM32MP25_MDF_H_
-> +#define _DT_BINDINGS_CLOCK_STM32MP25_MDF_H_
-> +
-> +#define STM32_MDF_CCK0		0
-> +#define STM32_MDF_CCK1		1
-> +#define STM32_MDF_CLK_SITF0	2
-> +#define STM32_MDF_CLK_SITF1	3
-> +#define STM32_MDF_CLK_SITF2	4
-> +#define STM32_MDF_CLK_SITF3	5
-> +#define STM32_MDF_CLK_SITF4	6
-> +#define STM32_MDF_CLK_SITF5	7
-> +#define STM32_MDF_CLK_SITF6	8
-> +#define STM32_MDF_CLK_SITF7	9
-> +
-> +#endif /* _DT_BINDINGS_CLOCK_STM32MP25_MDF_H_ */
->=20
-> --=20
-> 2.43.0
->=20
-
---3hKOU+PjM2fQ4QBY
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGP7QAKCRB4tDGHoIJi
-0jBuAP47D57Ilzkl0yIFJZxihgUvxdWGVar8oPNSHElPHW5lcAD9HbQ5eENnjQ+c
-8FnfLTby8eUuhXebhsNL4tyTbTfTLgU=
-=bkGg
------END PGP SIGNATURE-----
-
---3hKOU+PjM2fQ4QBY--
