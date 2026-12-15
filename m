@@ -2,96 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B284606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E256A606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 06:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4CKveR2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ci2KxeC0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E3D510F693;
-	Tue, 15 Dec 2026 06:14:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C23910ED08;
- Tue, 15 Dec 2026 06:14:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F3D3B40421;
- Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797315247;
- b=gyXcWD1fvK9MW2+NHPnLZWnTxbXSdwdQxnYMDz+NiqUF7x5IfQ+orqOeO1exnGAIRXbs
- 7TeMzm77Zyff9+UL63n+V7MX1FRDlQzBHE3jap5sZj+ELZK/uzpcBfeV4F9I/fl8oQK52
- R9Bito64rnxq/+Jd5TPVkQguYWsLACiND11R1LCzfO/ev4SXf4Bz3QPZDowwjDpa9M6a2
- HtoY9BEhwpyU7wxm6BBJ4JnwNpGRx1feqH8/9H9MZ2DBEBcEvnirNwvgmEKdhvGhme8A0
- ydLTUBXDWBX5eLofyD6WUxV8CWCdU39S0lwjdG8lXLVomgShIuJUUwHUMF0IO3zKMBQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797315247;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=WEYZrna25LP8/IbryXzyysGIoFEQT2r/wxsg2xo/VUA=;
- b=sIKkH9Lqfam7NLiV9sjBTPg5QeRSSIMYwlrJTu7TYfjG7JBFBX0qlc9Rs1NuHRaxyjjC
- TtRfYXpENDh1skIC4UlwcUFVTzBeNbhR8kFsVZj0K+Rwh0xkzYUNR4163AZChUdLTlT7y
- wTZPTyI1wxdU9SRfhjgwbpZazQeW2DZ1p9tU/7AnYKTEGSvfTszCZcGvqexrT3j/W1EpD
- m9yRrxIxSNVZrS7iOormNpRCSqhi3hK6geISWDYANAak6jbRETXUwvwY/zlLKvv+F5Omx
- 2DN8+JgPIX8rJLsSNCnmlL7jo8OTualXYLA4doV91xytun2YCTHEd9mubuwCJ+u3/eA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 383981F0156C;
- Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797315247;
- bh=WEYZrna25LP8/IbryXzyysGIoFEQT2r/wxsg2xo/VUA=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=T4CKveR2IFE7/n24uiPUr28kcRqlsMJTe3NK+aetYhwZu+VK9C18TdRwjPkCsUgbB
- j0iVvrTC0nFvfBs5qqQbIPzYdX27fm/KkA+sx8SESDB3SXsfxFxYWd/I9WgXrKMEyZ
- m+th4p1lSBD1nmPFGtNrh7/Ur7CkCP+n0UQaVOn8mx0hyWBDKpd4hGIFSwtAUb2P5H
- rGSaZAoPkS3kxC7QhZbm4OZxRixuZM7DfT30Pf7H0pMdKgMu2jH+loqEK56mICUKV1
- DgqwlttLRSkxN5HBaAj62kpzTazetKavqU0p0+FxizQyfEpXBs3/Dw/l67GFvNDWe0
- j7w5JjIpC/MWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id BA4FB53FD7;
- Tue, 15 Dec 2026 06:14:06 +0000 (UTC)
-From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Date: Tue, 15 Dec 2026 16:13:58 +1000
-Subject: [PATCH 3/4] drm/nouveau: add a separate lock class for internal
- drm client.
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5388D10ED31;
+	Tue, 15 Dec 2026 06:21:56 +0000 (UTC)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 47BF610E681
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:21:50 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bbcb9bccf6so6185565e9.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:21:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797315708; x=1797920508; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=DKGbfDOBZEDFIyaVfcW9xE9EM+uN6mesrxoPqN2t98M=;
+ b=ci2KxeC0o7Xl9Z8N11Bma6snbZPiseV9SC5ybWxzCEClVco3/bOyGN1xkn/qe6hKAY
+ 8EKaYtyLxWNIkN6nRBMSXYRi3B34pq3Ww+FFT/83kOSKpOrvjk8Akh2W3QYPiCXB45MX
+ YB2451nZZzUuTDrsTFbwbfSgpODM1WnA5Cc+UhxtxaD8dj9bVv4dp0E0xaEwz7v5JV7V
+ CoSTEK8Rz+l9J89nGbkvuZiHEIJqVWVu+FLr8OA/MUwlsOjEen1bH4l3EmJBM1zNinbO
+ AvzLDjR8wWeZ78J3dnr2GcaqVLB+MIbN5Vt/4ylY91vA6NBfVujuOBYebHObLAgexQ2P
+ F9BQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797315708; x=1797920508;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=DKGbfDOBZEDFIyaVfcW9xE9EM+uN6mesrxoPqN2t98M=;
+ b=ojtRLZ3pDfD8ecAs5mpwotiChnWq/x+b3si5qa+tbtAH9qJbcI41X9nYSoBDmjWgKo
+ fjlAtdZC1pphfzMh+yoKiRgyeOO9sjSVRO5derVW2cLYgXBdQFcH5RicOj6+zirWQMZ3
+ 3sa3LeltJWdgvP0BKQo2jmlEKduMVq5h9PixzU6QT4jHenpHATbzucI4uOME2hUcmDTC
+ G1ChK1ULBdz+RQ7d4pEq9BJD0vw6FOkaswvAZ5N6+VdQxpRQ0fND439Rxc/9GGLKuvmT
+ ZFrr4BDvNRGiFKVH7PH9wWV/zDmNJ+7GARIeWzjJi3JY+08IZoAe9Sc+O2O0+kIbgvgE
+ 2xbQ==
+X-Gm-Message-State: APuU4Z84v1DivfG4YgiWW4XPBMyfq82XGKx+SMP7WR8SR0wMvUE0GNKU
+ llSvb480/DLXT5iWBXGyVGiBG/M7alAgTCTMMUX8dwxyDTTJlgNfsLNH
+X-Gm-Gg: AZFdTZf7dqnptxw8T6BzzBJkPICYCq/8Mz+PPorXyiRrYpnIlrElVIIzA9ZvojqlZfp
+ cYhvHaUqhnFzorWY9EB8TEMeIZcI7JeE+0kJhkxvKJE5ShU7qrrEQwwWfVdPClOoYmbya8g+XI9
+ 7sbUBDKOXlmMEH/kwmlevDoCZQRgEZZtdjVvMltdetY7u8oUu3AXelR6mmJzz+lBRwqJratXWE5
+ dHNFVvo8bx837qkVZXKVQzOeklZdl+uoJPmlVCfLQAV6Dm81OKrb26+7XPtTnv1nzJV1sdumoz+
+ s5BeyeiTlha7UpCX4B0b+21jFPV7KWpbA/zV8ZAvUeySYUmc7zoBWOez/DN6SpkDLZ/AzZ2fAaX
+ aLQ7A9b7x+kFleNCSZ6RP0H+4VRL/LQAoiZFtZ22cz4R+mPDKg3ceuUWUeHaHDN6g2YaefouUro
+ d9uIe8W+vCA7AD2htaYX+uhzY2/N/cV+zE4fbtnSNpx3Dnan7j58j/arNDK9C9aEtlg7tBV1JJo
+ lYJHaP9gnyTG0YtUjpELnFrvcZxuK1uSgEmKKJ0D3peB+UqgpCcCRiMegeS9beoQN4CF3YPGCN3
+ 9BH4WT/vtNSkiN+SEX7NxwMnxmr5p2ervsGarrmD8cvOQlmEDO/TFDlNpOMyyQ==
+X-Received: by 2002:a05:600c:a49:b0:4bb:ab2c:67f7 with SMTP id
+ 5b1f17b1804b1-4bd8b815ebdmr21289385e9.8.1797315708152; 
+ Mon, 14 Dec 2026 22:21:48 -0800 (PST)
+Received: from [172.28.226.198] ([95.179.249.152])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bfd2b3dsm27483785e9.13.2026.12.14.22.21.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 22:21:47 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Subject: [PATCH 0/3] drm/vkms: split the modeset setup and the reset stage
+Date: Tue, 15 Dec 2026 07:21:30 +0100
+Message-Id: <20261215-vkms-init-decouple-v1-0-bc7eec579815@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-nouveau-no-wake-v1-3-f498cc90a688@redhat.com>
-References: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
-In-Reply-To: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>, 
- Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- Dave Airlie <airlied@redhat.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1549; i=airlied@redhat.com;
- h=from:subject:message-id;
- bh=UjgdOfbFujiCvXtpqU5AH5YEJ8b3+1UvGtDvg7dLa20=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrINqsyh/AGfH+BRmreFXh0T6Rp3Ve/7Xaek9fX
- ik5IMdVVSOJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayDarAAKCRAMdPNZecSG
- vnAvEAChNBkb6MCXWZUYCVVl3UvtfkfCU3xoSO/C28B3KdtFVqjxjAMnAV81lEEnlbo6JWtMUuv
- Yrgd1OOgTcuCyIOlOi1GOdHQh+0uM2e47TyLmWzWM0SOpM086JSnlCk+AKqp5eP4L7xqzhf+f95
- Waxbmira8rmJwKJXrkJ6i32JqCoi4rWnWULx8WxvYavkNyQpainZWLaW3tdyAJRpS2ZLbSD2Ivp
- Jb5tklKfeEjZqE1VZnw9EZS/3uIVLHPAngV0JGCAC2FQUBq/bT2xGPs2SvhBqSRu5m6pcon8rDl
- 0wtrTBczhXcRtGV8yeBXqVYJMvzLIkLqXFx429CDPs3Quwh1TCLp41K6oQrJjjVrC/mS9UBD0GC
- mzmlMszZu0IsjqpZ480Ru51tVjnRwPO05EDLj+kzAGa+p1bk3v7nYW/PZSmIxii5uhTT+T+Tyno
- RZZX+xywBUPhzG6w5r/Q5lLgFPOxdXZWE9xvLcQjgvU6y7fE6dBFgkK4tC9mQ3c9dQpLlu3jvuP
- oeTbxLf3lZHgC1dk/kvAgsKxJha7qtmMBhCxbRSfteoOJqQwi4lMsvSNyEzPReyq9KgP1NhrrQh
- Q76YZ/tDMY6dTPqpq6/f5y/4Tq6P87uc28NtB9YZ9qnL24Vs6OpRYGkPbRwJiJDwG7KUF1RPsCl
- ixo54XFvd/vd4aA==
-X-Developer-Key: i=airlied@redhat.com; a=openpgp;
- fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
-X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
- auth_id=1321
-X-Original-From: Dave Airlie <airlied@redhat.com>
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTNJpxE1XoWwKO2gI1BIB4gJ4
+ e5UXb7F/zsoJ2GFR7FD4k1UpphBZQH+5eKTUUI2WGOvZMng1o+KEmXBwH5a54GxurtgiC7h5jr
+ I4Zy4k89vWjd/69q+2S/fExzHCZtvXNl2AAAA
+X-Change-ID: 20261210-vkms-init-decouple-58ad0114d7af
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,58 +90,54 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: airlied@redhat.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dave Airlie <airlied@redhat.com>
+vkms builds the pipeline objects, the output components (composer
+workqueue, writeback connectors, encoders, connectors) and the initial
+atomic state in one pass, and creates the vblank array only afterwards.
 
-The internal drm client needs to take locks in an order that
-normal userspace clients will never do, this is due to drm client
-being responsible for handling the copy engine channel used for
-eviction.
+Separate the two concerns: vkms_modeset_init() builds the mode objects
+in ordered stages (vkms_modeset_init_pipeline(), drm_vblank_init(),
+vkms_modeset_init_output()), and vkms_reset() creates the initial
+atomic state after it.
 
-Signed-off-by: Dave Airlie <airlied@redhat.com>
+The ordering inside the modeset stage matters for teardown: drmm
+releases in reverse registration order, so any resource whose release
+calls drm_crtc_vblank_put() must be registered after drm_vblank_init(),
+and the vblank release must run before the CRTCs are freed.
+
+The first patch is a refactor. The second moves drm_vblank_init()
+between the pipeline and output stages. The third moves the initial
+state creation out of the modeset setup.
+
+Tested with vng:
+- KUnit: vkms-config 20/20, vkms-format 6/6, vkms-color 7/7
+- IGT: kms_plane --run-subtest pixel-format: SUCCESS
+
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_drm.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Oarora Etimis (3):
+      drm/vkms: split the modeset init into pipeline and output stages
+      drm/vkms: create the output components after drm_vblank_init()
+      drm/vkms: move the reset out of the modeset setup
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 30311688618c..8580964c95cf 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -632,6 +632,8 @@ nouveau_drm_device_fini(struct nouveau_drm *drm)
- 	mutex_destroy(&drm->clients_lock);
- }
- 
-+static struct lock_class_key drm_client_mutex_class;
-+
- static int
- nouveau_drm_device_init(struct nouveau_drm *drm)
- {
-@@ -646,6 +648,15 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
- 	ret = nouveau_cli_init(drm, "DRM", &drm->client);
- 	if (ret)
- 		goto fail_wq;
-+	/*
-+	 * The mutex of the built-in "DRM" client serialises pushes on the
-+	 * shared accel channel and is acquired from arbitrary contexts,
-+	 * e.g. from TTM moves while holding a GEM object's reservation.
-+	 * Give it a lockdep class of its own so it isn't conflated with
-+	 * the per-file client mutexes initialised by the same call site,
-+	 * which are only ever held as the outermost lock of an ioctl.
-+	 */
-+	lockdep_set_class(&drm->client.mutex, &drm_client_mutex_class);
- 
- 	INIT_LIST_HEAD(&drm->clients);
- 	mutex_init(&drm->clients_lock);
+ drivers/gpu/drm/vkms/vkms_crtc.c   | 10 ++----
+ drivers/gpu/drm/vkms/vkms_drv.c    | 68 ++++++++++++++++++++++++++++++++++----
+ drivers/gpu/drm/vkms/vkms_drv.h    |  6 ++--
+ drivers/gpu/drm/vkms/vkms_output.c | 40 ++++------------------
+ 4 files changed, 76 insertions(+), 48 deletions(-)
+---
+base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
+change-id: 20261210-vkms-init-decouple-58ad0114d7af
 
--- 
-2.56.1
-
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
 
