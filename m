@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BC7606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C87606A326
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZv8U4Aa
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gMh+dVWC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 243F0112029;
-	Tue, 15 Dec 2026 15:21:29 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DA4FB112029
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:21:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 529B9112034;
+	Tue, 15 Dec 2026 15:23:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D61ED112034
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:23:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5E99A62562;
- Tue, 15 Dec 2026 15:21:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6FB1F00936;
- Tue, 15 Dec 2026 15:21:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A6DDC4162C;
+ Tue, 15 Dec 2026 15:23:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0754E1F00936;
+ Tue, 15 Dec 2026 15:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1797348082;
- bh=IMbmwBBN+JJCgR5M36m+wVAS+jQa3SH3wDk9xmpouf0=;
+ s=korg; t=1797348180;
+ bh=gA+zJvoCxBG5kbN9PTz5ggUTUxSrpXduf81QuKtEq0k=;
  h=Subject:To:Cc:From:Date;
- b=NZv8U4AaZxNH2hXltjlhNPgMHkcobqjR8qqlrFsjVoeRT7pA7LMddbLdkjFDrX/sh
- MGhnfWKqaVlkJUHQniQPVMpZbNfSQQUiUwefV2xfu7kmaK5z1WzacSmYt+WdGDJQ7x
- oIIH8OizYldl6v0GnB4/6PEgpFj3dEZIgYZspzYE=
+ b=gMh+dVWCx0XqZW4uyEE9/IQb1/O+bhHD177ENlwKMo+H7BTyC2Tgj0s2rEtFayYOc
+ 9i/XxnPfmzI3odAs3KWBG2JTQYO6FKR4HMlbn/l1EOtz7C5ggjjc34QzCCjayNK2k9
+ 0pAHcU+ROurczPMxS0kV9fIbut/Cop/diFAqUWNs=
 Subject: Patch "drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when it's no
- longer needed" has been added to the 6.12-stable tree
+ longer needed" has been added to the 7.3-stable tree
 To: arunpravin.paneerselvam@amd.com, dri-devel@lists.freedesktop.org,
  gregkh@linuxfoundation.org, matthew.auld@intel.com, matthew.brost@intel.com,
  nat@pixelcluster.dev, thomas.hellstrom@linux.intel.com
 Cc: <stable-commits@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:04:23 +0100
-Message-ID: <2026121523-idealism-tremor-9502@gregkh>
+Date: Tue, 15 Dec 2026 16:09:11 +0100
+Message-ID: <2026121511-unsliced-nebulizer-2285@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -62,12 +62,12 @@ This is a note to let you know that I've just added the patch titled
 
     drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when it's no longer needed
 
-to the 6.12-stable tree which can be found at:
+to the 7.3-stable tree which can be found at:
     http://www.kernel.org/git/?p=linux/kernel/git/stable/stable-queue.git;a=summary
 
 The filename of the patch is:
      drm-ttm-destroy-the-ttm_tt-in-ttm_bo_move_null-when-it-s-no-longer-needed.patch
-and it can be found in the queue-6.12 subdirectory.
+and it can be found in the queue-7.3 subdirectory.
 
 If you, or anyone else, feels it should not be added to the stable tree,
 please let <stable@vger.kernel.org> know about it.
@@ -118,7 +118,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
 +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-@@ -198,6 +198,26 @@ out_src_iter:
+@@ -202,6 +202,26 @@ out_src_iter:
  }
  EXPORT_SYMBOL(ttm_bo_move_memcpy);
  
@@ -147,7 +147,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  	struct ttm_transfer_obj *fbo;
 --- a/include/drm/ttm/ttm_bo.h
 +++ b/include/drm/ttm/ttm_bo.h
-@@ -342,19 +342,8 @@ static inline void ttm_bo_assign_mem(str
+@@ -356,19 +356,8 @@ static inline void ttm_bo_assign_mem(str
  	bo->resource = new_mem;
  }
  
@@ -173,4 +173,9 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 Patches currently in stable-queue which might be from thomas.hellstrom@linux.intel.com are
 
-queue-6.12/drm-ttm-destroy-the-ttm_tt-in-ttm_bo_move_null-when-it-s-no-longer-needed.patch
+queue-7.3/drm-xe-irq-always-free-requested-irqs-on-uninstall.patch
+queue-7.3/drm-xe-sa-allow-callers-to-specify-interruptible-suballocator-waits.patch
+queue-7.3/drm-ttm-destroy-the-ttm_tt-in-ttm_bo_move_null-when-it-s-no-longer-needed.patch
+queue-7.3/drm-xe-migrate-fix-pte_update_cmd_size-for-non-4k-page_size.patch
+queue-7.3/drm-xe-vf-free-preempt-fences-on-rebind-worker-retry.patch
+queue-7.3/drm-xe-vm-restore-userptr-invalidations-on-vma-op-unwind.patch
