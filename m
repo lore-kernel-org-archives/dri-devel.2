@@ -2,76 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F528606A339
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 18:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED53606A681
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 18:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwobYgJp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUi1ZeHw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A4D8112193;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DBC4611219D;
 	Tue, 15 Dec 2026 18:09:34 +0000 (UTC)
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com
- [209.85.128.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B052F112193
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:09:28 +0000 (UTC)
-Received: by mail-yw1-f177.google.com with SMTP id
- 00721157ae682-8b724a664ebso11982457b3.2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:09:28 -0800 (PST)
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com
+ [74.125.224.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 02B50112198
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 18:09:25 +0000 (UTC)
+Received: by mail-yx1-f45.google.com with SMTP id
+ 956f58d0204a3-67da62357acso1304747d50.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:09:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797358168; x=1797962968; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797358165; x=1797962965; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Op08AFaz2dZexn/qWP6pXt79QXTZBCTlCgpKcaf519Q=;
- b=RwobYgJpUDOOjkXViNfjCdjKUxTT/mvSNPXAfELlflQ8C5jWVf9eMX5CeTQBnCC6Ce
- nk8kfMWcdEMl+0YOBSahdgjBX2PMsMTKJjs1bdAoMFmz06ssRNimeAKGjNPMO8Mv5lbY
- 0ZKqwgD1n7Zs7K+F0dJxImhm4b4yIQtIDRMAuD33zqzTDBmsv4ctiHJ2jSJb0t/GtjKZ
- AWtVGF2Rv22JCI+O79jwRZ4QyVtDk5IQR3VOA1/I7iEW5sJePaWm1Rb/3/nagLbpUhnp
- b8gZ5WKKogznLWqGogwb380RpUx1ErInGlgF0qZ4W9X/ZST2J/6jfakLRCxttBEMZS4E
- vKQw==
+ bh=+lxU+gU0Fr/UbtL/e1ZIv1z0iMt6iwQn3sb82FxyGdw=;
+ b=eUi1ZeHw6w2yusONar8Y1lAoFkX50nBtMnMaRiQHI7OPSe5KI0OdF856LqpPn7F+eG
+ 5dWVXutDXQQn9LsN76tAxOLLY+cKIY6eKwFCZ815kMpKWLPilJWGtDll6uztNn9T+FA9
+ FnTS7EZwkWhXkREWDCoxi3b/wB4+iAfJALhdKD6QFyUk3aS1HdkpqHrOS0wCxVIhBrSo
+ /H+hQxLi9+qUejct5muQ5pnQS/cQCjLGpRGSQRi7TaMpnyWqUq3lvNIrp6c8bXkGP43k
+ ajaazSxwCv+kJklaSO2W0frS35HIjcYuqQlFy9Qm9TuVhWl+DXEqYIKdXZF/2dg1T4q2
+ J/JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797358168; x=1797962968;
+ d=1e100.net; s=20260707; t=1797358165; x=1797962965;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Op08AFaz2dZexn/qWP6pXt79QXTZBCTlCgpKcaf519Q=;
- b=HisvyLlqGYGDQsq8qrWbKjxycLkWtfHKYfaOq1Bbnm/hwXtvsCQXIWTdH9JL8uoKWi
- ESWzNHGoQm8vQ2RjB1J0Tw6YqbUgJOVevOuPknTxr2vZeuLrBzzZYWV8VfhNmTWNtXiD
- jSbcDM1K9GiaKDMceBRm8ffCyL+Qjk5d7xYEKy1ltrA6nnRIugc+KxoCwZ/HNQzzit+A
- gdnLEGBh8SJiKTZHUVSqjW0ZAMMTFy4bsxmVV12UWi1dBufzRAWaS7LFWLqx/xCB1avo
- 7bn8KmV9WbR/3aWkwR9dNN0oPFRk/HmOQp6liqKOAjAaTh++awR2HakUeOMCvUTSy7Dj
- aqqQ==
+ bh=+lxU+gU0Fr/UbtL/e1ZIv1z0iMt6iwQn3sb82FxyGdw=;
+ b=MBZGKqSnsN/Y25gumIiDpxeCC8S0Dp14VGO0gbUAnIXt4BiCw681fcnWgVDvTI5VDp
+ xqv3biXEx96l699z/iCRlIS8VGWSwKxFueOAJZSxQOakhgZ2Ews9Et0h3/02837XSmvJ
+ R6mJ4RC+tRo5DouCtytgX0cTg3R/YsLMP99lMpbqq3pDG26x4cdjKKzKsAo6htX9I4Lp
+ CjjmbrX+DA/c6zeC7YTsGEOFYKmXVwT67PPGbh5RWfPMYl90bcu8ml+L1E3CRHaGcKSH
+ W+RZrST8ks95i6iF+VxTK1Sl7E7KBfAGD9kcOsIOSB0GzUyxDPrvh9tfwUf0JJFRqaCf
+ iCAQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGia7OhrBenkWNNmJDZ0LMZ76bTpgl8ml9PNf/eHx3mXeig2goS0NKbSGB7/giq9ZshJBu/be1reCE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF+mCFvD1+3BZIf+wZekmzuV6VJymtppkduhv30eFSYlOk+quyw
- zr2RRccSMfKSe5+lJqsXWK0vdlsDe4r27sub5MLZgRsMEcXd4kjYIuXe
-X-Gm-Gg: AZFdTZcjRSL67dMVcxbeaJ1jfYiAMvNHbrP56qMQWcO77BI/6cZkRL1lbTfCINdpcaX
- X3dILfTQzqRi/Q08U2YOiitgQhdm282o4l0/jpolulnStdywKN2H4F/Q9v/4/PqmmC8V34f2gVq
- Q3YnL3/5miDZd/gHfhVZyErt5EYJtYungWFNZQxcRyLP/qHvQLZvEkG+OeXLc62bdxSNBS6Qt6Q
- KCh5rptITqBl+bxZmBHnqlZvJvoMMw1QUNECz8Ii3+1HEwR74NL/1+GKtY/zCxXOAOQMQ75BXvE
- P6ZQiKCG7B7NOHBZUB+wPFdTqdtZStXcm4H+CO8bHYivQn0ZrOlEN30Uq+HCBqIjmlLAdlbi8l8
- G3v7crzvuBl318jJKuRMINtTUoSkhDnddduF8sC9mSTnlK4e9FgJdUbTQ+OCU6em7dWhNEvA8IW
- ovE9HJV7+YUGbGfxcFY4dtVSbGYkqXjkhKBk6UMd7uysLEOpzoS8A/irTVRDbCoJUu5Y5hZW7T3
- T+lOhnmRZXZcZljD7dMjxFutz9KRg01e4dU8Tje/Ht8KcClane+OgSDCSDCSceSEhzHe9jPB9WU
- b+xMJcLUvudwzobe08z+ZiKPbVUGDZ9OVORSmMsEggzZxFasoHAezIqLJ6jT6SXzUUpIEceE4zc
- mvYYCT6lW9jmEPuZDfhRtIImxGnBjaZjDJo1BNw60ubcgqvmPBF93jq22VN/yBxA=
-X-Received: by 2002:a05:690c:c14b:b0:8b1:55ea:c6cf with SMTP id
- 00721157ae682-8b7a5530139mr9622907b3.52.1797358166052; 
- Tue, 15 Dec 2026 10:09:26 -0800 (PST)
+ AL+hErE3eAlw+GbqxWwXnTPUuwcZ9cJ4QqhhnQoZgYprNKiS6UV+dS7agDnN76SkXBA0zU0RV1DdYKCXcVI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGJSQuZy5VciQi9BLWBajEJBJ7ip0l9Zfk64nHOLJpvqs4e7i6j
+ fhrQpaL13sF1lY+EoXnb4p9vrSSMiblHTKcbj8fImKqMoIsEb7/FbWOR
+X-Gm-Gg: AZFdTZdgDPsNndVA+ljHJDBCuQOGbvz8N9jg+DqutJlFtvYBOsocqLeKW57Lh1CIDOf
+ sbES1uAD9ig4UPQJfry1FcpqNbynAlBuPOh6JuzYjGwbXQrPGLDjNN5+uXSmN7s0/khf3zNHQ6e
+ O7tHaIKqVFw7IIvh/ewOPqnqh0VCezjpOEP3peUlFvCCBFvN1l14fr+BqXK5ypcruNiLpkgUfgP
+ Ft7JwpXUrbeYiwP3ICoTEzkTCquFx/tAcDj3aq9cJkIETeNL/lSnwnzAt7bxAjXzkiYKuCNJct4
+ /9YGF6iYLU3K6AiJ89f4j3MTu/vauCP5GZPSy7GHns1cnkqLL8/nABJJrZQZLUBTuvdQqpLkJ7j
+ jq8Z3rcxHYHWduvaxdB43lLpUApO7X1ofoD2DM1IGb3PRCWrUd6xpXpFlubhumRamqWdEiW4ezG
+ /6/w+ehjt+x7QTCaoJZYdO3Y+1kgswtz0K05GC9P8ahSt4Bh8d7GB9UgUKz+enMmYi3hSM/GPzf
+ g0HGmjTK0CKMCTg5qKuiOQnioAE0b40XDSqSWkTyyMbRAIRETkiyBGUEViAMGHbvDBMRIcpN3kA
+ Ej7yA1TPh8dBM1CLEACMvlOsOUDtfL+y0nkkqtAi6O4nwSf0ztJtMZe9Cety2CMqyJxRAugY5Jy
+ +IBsVEUcl9Y4x1v4pEd89RWxdp+hviEifw4KmiHnjS8McAQAzCiWPRJfleojyrkw=
+X-Received: by 2002:a05:690e:d4a:b0:67d:bcde:a150 with SMTP id
+ 956f58d0204a3-68093cce353mr1050389d50.65.1797358164629; 
+ Tue, 15 Dec 2026 10:09:24 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7a8431065sm12292037b3.8.2026.12.15.10.09.25
+ 956f58d0204a3-68095361c8bsm1021182d50.5.2026.12.15.10.09.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 10:09:25 -0800 (PST)
+ Tue, 15 Dec 2026 10:09:23 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 15 Dec 2026 13:09:22 -0500
-Subject: [PATCH v6 3/5] drm/amdgpu: don't wait for reservations in the
- devcoredump worker
+Date: Tue, 15 Dec 2026 13:09:21 -0500
+Subject: [PATCH v6 2/5] drm/amdgpu: queue the devcoredump worker once the
+ recovery is done
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-amdgpu-devcoredump-fixes-v6-3-c26b64697cb3@gmail.com>
+Message-Id: <20261215-amdgpu-devcoredump-fixes-v6-2-c26b64697cb3@gmail.com>
 References: <20261215-amdgpu-devcoredump-fixes-v6-0-c26b64697cb3@gmail.com>
 In-Reply-To: <20261215-amdgpu-devcoredump-fixes-v6-0-c26b64697cb3@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -85,14 +85,14 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7775; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=OElcA56LH7zBXUg5DaT+iOgQk5uACLaH9mD9azRDwyQ=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVmwLcf7XtsrIq2lL9f5X5k+2BrYLrxayeWG55u1/1Z
- V943NO0jo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
- 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLlGp4/hf/D176+ePt
- szVWd2b76Qc6eo56of6w6YGWycf/hYtVS7tTAjw8x8N46IuEnnksx21aZcKw5/1Cl87PCdu2GfH
- v4Iv7kjjgcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12302; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=pnTm+0NZUsO6NtvBoxxA7SW2wmqBDhwVjuf310hbbms=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVmwLkj776KHoqOvOWycGmqTP7jqVPXb6MzfVzV+C+o
+ G5l1t+5HR9ZGMS4GGaKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChYxQPkdNj0MgsLi5NLdJNKyhyyMsvSSzJzM8r1ssvSM0rSC/QS8tMK8nIyC8qTgUaoZeXWmL
+ q6uhmZGhgYuloYeZk4Whq4uzsZOjk5ujo7OpkZGluYuBs6WjiamnOwMUpAHPNyX6G/+FhCjpG2s
+ tlU3ISqhtmSc7sjGbwleRV2h8Z8NPi+udPSxn+2eXx6Z3d2/NRTXSS34XrU0Jcvj1+Okfwlupj3
+ ubiiLMRDAA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -114,208 +114,325 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The coredump worker reserves the VM root PD and the BOs of the IBs of the
-hung job with drm_exec, which waits for the reservations to be released.
-amdgpu_pci_remove() runs with the device lock held, and flushes the
-worker in amdgpu_coredump_fini(). If the holder of one of those
-reservations waits for a reset, and the reset takes the device lock, as
-a PCI reset does in pci_reset_function(), none of them can make
-progress. amdgpu_userq_vm_validate_and_restore_queue() for one holds the
-root PD while it takes the reset domain lock for read in
-amdgpu_userq_map_helper().
+amdgpu_coredump() is called from the job timeout handler before soft
+recovery, queue reset and full reset are tried, and it queues the worker
+that formats the coredump right away. Since "drm/amdgpu: dump job ibs in
+the devcoredump" that worker reads the IBs of the hung job from the GPU,
+so it reads them while the GPU is being recovered.
 
-Only trylock the reservations, and leave out the contents of an IB whose
-BO is busy. Trylock the root PD for the whole dump, which keeps the
-mappings and the BOs behind them alive, through a new
-amdgpu_vm_trylock_by_pasid(), and then the BO of each IB while it is
-read, unless it shares the root PD's reservation. Locking the IB BOs
-one at a time also avoids taking the same reservation twice for IBs in
-the same BO.
+Only capture the state in amdgpu_coredump(), and queue the worker once
+the recovery is done: at the end of the timeout handler for the
+coredumps taken there, and at the end of amdgpu_device_gpu_recover() for
+those taken during the reset. A captured coredump now waits for that, so
+don't capture another one while adev->coredump is set. The worker takes
+the coredump with xchg() when it starts, so queueing it twice, as a job
+timeout that ends in a full reset does, is harmless.
+
+The recovery can also fail, leaving the GPU in an unknown state or off
+the bus, and amdgpu_device_gpu_recover() returns without a reset if a
+RAS error is pending, leaving the reset to RAS recovery. Record the
+result of the reset before queueing the worker, and don't read VRAM if
+the last reset failed or a RAS error is pending.
+
+At teardown, don't format a coredump that was never queued, since it
+was captured by a reset that may still be running. Free it after
+flushing the worker instead, and don't capture or queue a coredump once
+the device is unplugged, which drm_dev_unplug() does before
+amdgpu_coredump_fini() is called.
 
 Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
-Reported-by: Christian König <christian.koenig@amd.com>
-Closes: https://lore.kernel.org/r/a38323a3-dfcd-4e12-b482-a777bc325cd2@amd.com
+Suggested-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 56 +++++++++++-------------
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           | 36 +++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |  2 +
- 3 files changed, 64 insertions(+), 30 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 97 ++++++++++++++++++++----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c       | 12 ++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.c          | 24 ++++--
+ 4 files changed, 113 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index d768513f9bc9..619c76048e18 100644
+index 3ebda0ccbe98..d768513f9bc9 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -26,7 +26,6 @@
- #include <linux/pm_runtime.h>
- #include <linux/utsname.h>
- #include <drm/drm_drv.h>
--#include <drm/drm_exec.h>
- #include <drm/ttm/ttm_tt.h>
- #include "amdgpu_dev_coredump.h"
- #include "atom.h"
-@@ -261,8 +260,8 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+@@ -36,6 +36,9 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 		     bool vram_lost, struct amdgpu_job *job)
  {
- 	struct amdgpu_device *adev = coredump->adev;
- 	struct amdgpu_bo_va_mapping *mapping;
-+	struct dma_resv *root_resv;
- 	struct amdgpu_bo *abo;
--	struct drm_exec exec;
- 	struct amdgpu_vm *vm;
- 	u32 *ib_content;
- 	u64 va_start, offset;
-@@ -288,35 +287,20 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 	}
- 
- 	/*
--	 * Lock the VM root PD and every IB BO together in a single drm_exec
--	 * ticket. Reserving the IB BOs one by one while the root PD is held
--	 * would be a recursive reservation_ww_class_mutex acquire without a
--	 * ww_acquire_ctx, which trips lockdep and self-deadlocks for IB BOs
--	 * that share their dma_resv with the root PD (always-valid BOs).
-+	 * Only trylock the reservations. amdgpu_pci_remove() flushes this
-+	 * worker with the device lock held, so waiting here for a reservation
-+	 * whose holder waits for a reset, which can need the device lock,
-+	 * deadlocks. Holding the root PD keeps the mappings, and the BOs
-+	 * behind them, from going away.
- 	 */
--	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 1 + coredump->num_ibs);
--	drm_exec_until_all_locked(&exec) {
--		vm = amdgpu_vm_lock_by_pasid(adev, coredump->pasid, &exec);
--		if (!vm)
--			goto unlock;
--
--		for (int i = 0; i < coredump->num_ibs; i++) {
--			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
--
--			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
--			abo = amdgpu_devcoredump_mapping_bo(mapping);
--			if (!abo)
--				continue;
--
--			r = drm_exec_lock_obj(&exec, &abo->tbo.base);
--			drm_exec_retry_on_contention(&exec);
--			if (r)
--				goto unlock;
--		}
--	}
-+	vm = amdgpu_vm_trylock_by_pasid(adev, coredump->pasid);
-+	if (IS_ERR(vm))
-+		return;
-+	root_resv = vm->root.bo->tbo.base.resv;
- 
- 	for (int i = 0; i < coredump->num_ibs; i++) {
- 		u64 size = (u64)coredump->ibs[i].ib_size_dw * 4;
-+		struct dma_resv *resv = NULL;
- 		bool emit_content = false;
- 
- 		/* amdgpu_device_mm_access() can fail without telling us. */
-@@ -328,7 +312,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
- 		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
- 		abo = amdgpu_devcoredump_mapping_bo(mapping);
--		if (!abo || !abo->tbo.resource)
-+		if (!abo)
- 			goto output_ib_content;
- 
- 		if (va_start + size >
-@@ -345,6 +329,16 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 		if (!IS_ALIGNED(offset, 4))
- 			goto output_ib_content;
- 
-+		/* Always valid BOs share the root PD's reservation. */
-+		if (abo->tbo.base.resv != root_resv) {
-+			if (!dma_resv_trylock(abo->tbo.base.resv))
-+				goto output_ib_content;
-+			resv = abo->tbo.base.resv;
-+		}
-+
-+		if (!abo->tbo.resource)
-+			goto unlock_bo;
-+
- 		switch (abo->tbo.resource->mem_type) {
- 		case TTM_PL_VRAM: {
- 			/*
-@@ -433,6 +427,9 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			break;
- 		}
- 
-+unlock_bo:
-+		if (resv)
-+			dma_resv_unlock(resv);
- output_ib_content:
- 		drm_printf(p, "\nIB #%d 0x%llx %d dw\n", i,
- 			   coredump->ibs[i].gpu_addr, coredump->ibs[i].ib_size_dw);
-@@ -443,8 +440,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 		kvfree(ib_content);
- 	}
- 
--unlock:
--	drm_exec_fini(&exec);
-+	dma_resv_unlock(root_resv);
  }
- 
- static ssize_t
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index a627a3092990..41cdbaeb1943 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -3106,6 +3106,42 @@ struct amdgpu_vm *amdgpu_vm_lock_by_pasid(struct amdgpu_device *adev,
- 	return vm;
- }
- 
-+/**
-+ * amdgpu_vm_trylock_by_pasid - look up a VM by PASID and trylock its root PD
-+ * @adev: amdgpu device pointer
-+ * @pasid: PASID of the VM
-+ *
-+ * Like amdgpu_vm_lock_by_pasid(), but never sleeps, for callers that must not
-+ * wait for a reservation, such as the devcoredump worker, which is flushed
-+ * with the device lock held at teardown. The root PD is trylocked under the
-+ * PASID lock, and holding its reservation keeps the VM alive without a
-+ * reference: amdgpu_driver_postclose_kms() clears the PASID's owner before
-+ * amdgpu_vm_fini() reserves the root PD to free it. On success the caller
-+ * must unlock vm->root.bo with dma_resv_unlock().
-+ *
-+ * Return: the VM on success, ERR_PTR(-ESRCH) if the PASID has no VM, or
-+ * ERR_PTR(-EBUSY) if the root PD is contended.
-+ */
-+struct amdgpu_vm *amdgpu_vm_trylock_by_pasid(struct amdgpu_device *adev,
-+					     u32 pasid)
++void amdgpu_coredump_queue(struct amdgpu_device *adev)
 +{
-+	struct amdgpu_vm *vm = ERR_PTR(-ESRCH);
-+	struct amdgpu_fpriv *fpriv;
-+	unsigned long irqflags;
-+
-+	amdgpu_pasid_lock(&irqflags);
-+	fpriv = amdgpu_pasid_get_fpriv_locked(pasid);
-+	if (fpriv && fpriv->vm.root.bo) {
-+		if (dma_resv_trylock(fpriv->vm.root.bo->tbo.base.resv))
-+			vm = &fpriv->vm;
-+		else
-+			vm = ERR_PTR(-EBUSY);
-+	}
-+	amdgpu_pasid_unlock(irqflags);
-+
-+	return vm;
++}
+ void amdgpu_coredump_init(struct amdgpu_device *adev)
+ {
+ }
+@@ -239,6 +242,18 @@ static void amdgpu_devcoredump_read_vram(struct amdgpu_device *adev,
+ 		le32_to_cpus(&buf[i]);
+ }
+ 
++/*
++ * The worker is queued once the recovery from the hang is done, but that
++ * recovery may have failed, leaving the GPU in an unknown state or off the
++ * bus, or the job timeout handler may have left it to RAS recovery, which
++ * resets the GPU later.
++ */
++static bool amdgpu_devcoredump_can_read_vram(struct amdgpu_device *adev)
++{
++	return !atomic_read(&adev->reset_domain->reset_res) &&
++	       !amdgpu_ras_is_err_state(adev, AMDGPU_RAS_BLOCK__ANY);
 +}
 +
- /**
-  * amdgpu_vm_handle_fault - graceful handling of VM faults.
-  * @adev: amdgpu device pointer
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-index f6285a9d9e98..10fd477f7765 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-@@ -529,6 +529,8 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ static void
+ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			     struct amdgpu_coredump_info *coredump,
+@@ -341,6 +356,9 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			struct amdgpu_res_cursor cursor;
+ 			int idx, pm;
  
- struct amdgpu_vm *amdgpu_vm_lock_by_pasid(struct amdgpu_device *adev,
- 					  u32 pasid, struct drm_exec *exec);
-+struct amdgpu_vm *amdgpu_vm_trylock_by_pasid(struct amdgpu_device *adev,
-+					     u32 pasid);
++			if (!amdgpu_devcoredump_can_read_vram(bo_adev))
++				break;
++
+ 			/* The aperture path doesn't check for unplug itself. */
+ 			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
+ 				break;
+@@ -610,10 +628,16 @@ static void amdgpu_devcoredump_free(void *data)
+ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ {
+ 	struct amdgpu_device *adev = container_of(work, typeof(*adev), coredump_work);
+-	struct amdgpu_coredump_info *coredump = adev->coredump;
++	struct amdgpu_coredump_info *coredump;
  
- void amdgpu_vm_set_task_info(struct amdgpu_vm *vm);
++	/*
++	 * Take the coredump, so that queueing the worker again while it runs
++	 * finds nothing to do. Until the worker returns, work_busy() keeps
++	 * amdgpu_coredump() from capturing another one.
++	 */
++	coredump = xchg(&adev->coredump, NULL);
+ 	if (!coredump)
+-		goto end;
++		return;
  
+ 	/* Do a one-time preparation of the coredump output because
+ 	 * repeatingly calling drm_coredump_printer is very slow.
+@@ -623,7 +647,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ 	coredump->formatted = kvzalloc(coredump->formatted_size, GFP_KERNEL);
+ 	if (!coredump->formatted) {
+ 		amdgpu_devcoredump_free(coredump);
+-		goto end;
++		return;
+ 	}
+ 
+ 	amdgpu_devcoredump_format(coredump->formatted, coredump->formatted_size, coredump);
+@@ -633,9 +657,6 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ 	 */
+ 	dev_coredumpm(coredump->adev->dev, THIS_MODULE, coredump, 0, GFP_NOWAIT,
+ 		      amdgpu_devcoredump_read, amdgpu_devcoredump_free);
+-
+-end:
+-	adev->coredump = NULL;
+ }
+ 
+ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+@@ -647,18 +668,29 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 	struct drm_sched_job *s_job;
+ 	u64 ring_count;
+ 	struct amdgpu_ring *ring;
+-	int i, idx;
++	int i, idx, dev_idx;
+ 
+-	/* No need to generate a new coredump if there's one in progress already. */
+-	if (work_busy(&adev->coredump_work))
++	/*
++	 * amdgpu_coredump_fini() frees a coredump that is never queued once
++	 * the device is unplugged, so don't capture one after that.
++	 */
++	if (!drm_dev_enter(dev, &dev_idx))
+ 		return;
+ 
++	/*
++	 * No need to generate a new coredump if there's one in progress
++	 * already, either waiting for the recovery to finish or being
++	 * formatted.
++	 */
++	if (READ_ONCE(adev->coredump) || work_busy(&adev->coredump_work))
++		goto exit;
++
+ 	if (job && job->pasid)
+ 		size += sizeof(struct amdgpu_coredump_ib_info) * job->num_ibs;
+ 
+ 	coredump = kvzalloc(size, GFP_NOWAIT);
+ 	if (!coredump)
+-		return;
++		goto exit;
+ 
+ 	coredump->skip_vram_check = skip_vram_check;
+ 	coredump->reset_vram_lost = vram_lost;
+@@ -731,13 +763,35 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 	/* Update the current coredump pointer (no lock needed, this function can only be called
+ 	 * from a single thread)
+ 	 */
+-	adev->coredump = coredump;
+-	/* Kick off coredump formatting to a worker thread. */
+-	queue_work(system_dfl_wq, &adev->coredump_work);
++	WRITE_ONCE(adev->coredump, coredump);
+ 
+ 	drm_info(dev, "AMDGPU device coredump file has been created\n");
+ 	drm_info(dev, "Check your /sys/class/drm/card%d/device/devcoredump/data\n",
+ 		 dev->primary->index);
++exit:
++	drm_dev_exit(dev_idx);
++}
++
++/**
++ * amdgpu_coredump_queue - format a captured coredump
++ * @adev: amdgpu_device pointer
++ *
++ * The worker that formats the coredump reads the GPU, so it is only queued
++ * once the recovery from the hang has finished. Called after that recovery,
++ * whether or not a coredump was captured.
++ */
++void amdgpu_coredump_queue(struct amdgpu_device *adev)
++{
++	int idx;
++
++	/* Once unplugged, amdgpu_coredump_fini() frees it instead. */
++	if (!drm_dev_enter(adev_to_drm(adev), &idx))
++		return;
++
++	if (READ_ONCE(adev->coredump))
++		queue_work(system_dfl_wq, &adev->coredump_work);
++
++	drm_dev_exit(idx);
+ }
+ 
+ void amdgpu_coredump_init(struct amdgpu_device *adev)
+@@ -747,7 +801,22 @@ void amdgpu_coredump_init(struct amdgpu_device *adev)
+ 
+ void amdgpu_coredump_fini(struct amdgpu_device *adev)
+ {
+-	/* Finish deferred coredump formatting before HW/IP teardown. */
++	struct amdgpu_coredump_info *coredump;
++
++	/*
++	 * Finish deferred coredump formatting before HW/IP teardown. On
++	 * removal the device is unplugged by now, so the worker can't be
++	 * queued again.
++	 */
+ 	flush_work(&adev->coredump_work);
++
++	/*
++	 * A coredump captured during a reset that is still running is never
++	 * queued. Don't format it here, as the worker would read the GPU in
++	 * the middle of that reset.
++	 */
++	coredump = xchg(&adev->coredump, NULL);
++	if (coredump)
++		amdgpu_devcoredump_free(coredump);
+ }
+ #endif
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+index cb874d8c3394..500bc0782488 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+@@ -70,6 +70,7 @@ struct amdgpu_coredump_info {
+ 
+ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 		     bool vram_lost, struct amdgpu_job *job);
++void amdgpu_coredump_queue(struct amdgpu_device *adev);
+ void amdgpu_coredump_init(struct amdgpu_device *adev);
+ void amdgpu_coredump_fini(struct amdgpu_device *adev);
+ #endif
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index d0ed92761ef9..955ffc7cad0a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -5825,6 +5825,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ 	struct list_head device_list;
+ 	bool job_signaled = false;
+ 	struct amdgpu_hive_info *hive = NULL;
++	struct amdgpu_device *tmp_adev;
+ 	int r = 0;
+ 	bool need_emergency_restart = false;
+ 	/* save the pasid here as the job may be freed before the end of the reset */
+@@ -5923,6 +5924,15 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
+ 	amdgpu_ras_post_reset(adev, &device_list);
+ end_reset:
++	/*
++	 * Format the coredumps taken during the reset now that it is done.
++	 * The worker doesn't read the GPU if the reset failed, so record the
++	 * result first.
++	 */
++	atomic_set(&adev->reset_domain->reset_res, r);
++	list_for_each_entry(tmp_adev, &device_list, reset_list)
++		amdgpu_coredump_queue(tmp_adev);
++
+ 	if (hive) {
+ 		mutex_unlock(&hive->hive_lock);
+ 		amdgpu_put_xgmi_hive(hive);
+@@ -5931,8 +5941,6 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ 	if (r)
+ 		dev_info(adev->dev, "GPU reset end with ret = %d\n", r);
+ 
+-	atomic_set(&adev->reset_domain->reset_res, r);
+-
+ 	if (!r) {
+ 		struct amdgpu_task_info *ti = NULL;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+index 8689a3c933b2..38133a7285c0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+@@ -49,7 +49,7 @@ static void amdgpu_job_do_core_dump(struct amdgpu_device *adev,
+ }
+ 
+ static void amdgpu_job_core_dump(struct amdgpu_device *adev,
+-				 struct amdgpu_job *job)
++				 struct amdgpu_job *job, bool queue)
+ {
+ 	struct list_head device_list, *device_list_handle =  NULL;
+ 	struct amdgpu_device *tmp_adev = NULL;
+@@ -75,9 +75,16 @@ static void amdgpu_job_core_dump(struct amdgpu_device *adev,
+ 		device_list_handle = &device_list;
+ 	}
+ 
+-	/* Do the coredump for each device */
+-	list_for_each_entry(tmp_adev, device_list_handle, reset_list)
+-		amdgpu_job_do_core_dump(tmp_adev, job);
++	/*
++	 * Take the coredump of each device, or queue the worker for the
++	 * coredumps taken.
++	 */
++	list_for_each_entry(tmp_adev, device_list_handle, reset_list) {
++		if (queue)
++			amdgpu_coredump_queue(tmp_adev);
++		else
++			amdgpu_job_do_core_dump(tmp_adev, job);
++	}
+ 
+ 	if (hive) {
+ 		mutex_unlock(&hive->hive_lock);
+@@ -109,7 +116,7 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
+ 	 * before job timeout
+ 	 */
+ 	if (!amdgpu_sriov_vf(adev))
+-		amdgpu_job_core_dump(adev, job);
++		amdgpu_job_core_dump(adev, job, false);
+ 
+ 	if (amdgpu_gpu_recovery &&
+ 	    amdgpu_ring_is_reset_type_supported(ring, AMDGPU_RESET_TYPE_SOFT_RECOVERY) &&
+@@ -190,6 +197,13 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
+ 	}
+ 
+ exit:
++	/*
++	 * The recovery is done, or left to RAS recovery, so the coredumps can
++	 * be formatted. Don't pass the job, which the recovery may have freed.
++	 */
++	if (!amdgpu_sriov_vf(adev))
++		amdgpu_job_core_dump(adev, NULL, true);
++
+ 	amdgpu_vm_put_task_info(ti);
+ 	drm_dev_exit(idx);
+ 	/* This is needed to add the job back to the pending list */
 
 -- 
 2.56.1
