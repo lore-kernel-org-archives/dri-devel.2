@@ -2,53 +2,107 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C25606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E53606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qX+2Nvvd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDpb/7Ms
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7DEF810E8B4;
-	Tue, 15 Dec 2026 16:19:37 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 136EA112009
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:19:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797351569;
- bh=/1/bQ58sIKevMXfQ7dtqWifvs5htpk5EH7sqg4L/f5Y=;
- h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
- b=qX+2NvvdnSZVI9C2HlxoncM8G1RthpmNtLfaDjuMuhhoKuZljW8UK7YS7McyMPdpl
- UmSnCNPrDfsY5gx4oynuYnA9Pv1AQR1pSBeKFZF7ubFZ2DogbG1grm9Lb7UHU1+83J
- TZyPPJ8dEcH4eOVN2CyAN3pyu9AYCw/pH22aJR/nJxRkrPjRi++CpmbAhvRemTeRM5
- 7GqHRfab+AatdHnjCzkqZdVHgqc6J70lDYeA+1QCyKHiZW3tPBAzG15qjxhqOHoBwS
- ULFza6FgUenXJanfJ8FBpYo3KzXt+k0S7MLsh+KDnzZuNSUfZy1nWuuWTbPensbquM
- l+Lbqd1Fzgaag==
-Received: from fedora-25.home (unknown [100.64.0.11])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: bbrezillon)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id F10CB17E05BD;
- Tue, 15 Dec 2026 17:19:28 +0100 (CET)
-Date: Tue, 15 Dec 2026 17:19:20 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Liviu Dudau <liviu.dudau@arm.com>
-Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
- Karunika Choo <karunika.choo@arm.com>, Lukas Zapolskas
- <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>, Daniel
- Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
- Laura Nao <laura.nao@collabora.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] drm/panthor: Don't disclose the fault physical address.
-Message-ID: <20261215171920.746a0ccc@fedora-25.home>
-In-Reply-To: <20261215153339.509670-1-liviu.dudau@arm.com>
-References: <20261215153339.509670-1-liviu.dudau@arm.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0879510ECD7;
+	Tue, 15 Dec 2026 16:20:28 +0000 (UTC)
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com
+ [209.85.210.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2E5A710ECE3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:20:22 +0000 (UTC)
+Received: by mail-pf1-f177.google.com with SMTP id
+ d2e1a72fcca58-8ed2acd86b0so22839b3a.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:20:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797351622; cv=none;
+ d=google.com; s=arc-20260327;
+ b=jcDGHPMfEXCA0IlLJF/Kv19iF4EgPeBlMPEACqVIdOHTQfUO0LiU2fpBqm4qCsvJLx
+ ouJLobm2ZKGolVc/SUVjff2LMAkDmTNEsVFC3nixf9ZnfeXA4hdkmzKgjC8FfjDFBwkZ
+ nZ7HJxY8dcwJ+3NpqPKX0ViwLX13+MiLiqD5CeR89vbdW9pVo5oCvjv1+9DHfwxDm1aj
+ t1caTB9TVh2fAU6DMXd/STDs6uLS9QmZ6KEaFWS9Euz2BX1tA9pwjNNnh5lVVsdcgxkU
+ ij+0II/N78A2bkEpqlted5eQgZSQ4g+T9/R/OZEGQZ5S5f6ZAvALfP7rE7xEykdHc1Dd
+ 2YCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
+ fh=QUEYxrNbODh6zeRDKYgaqm29ErNcE+mvv3o14lIelWA=;
+ b=NK7RLoWpgrKBQHmcyEbI2Wi7GRzudGc25pQKKFTVXvHAc0nYM8gA2xPQoluEpCKkri
+ ZCnxrpmLX0j2iazCT5JmdIARpwDqyb/MBIsVnss60JmUyVOx1OvJeVYpyXvpX/auiR//
+ 18Qz889MrNBUUxYOL7bIWMkqV/T/l+2rGVOH6AbocflqXCCBukcCEU2oQx1e8B3KlLNb
+ vXPIvFskvD0+JTx9PEVNcGzWjnXnjXYHm4YU/f5nMvR7KGNewQq8Cv/O7RcZnHXELPH3
+ MUUawyFqDEIN5NCzuAPQSqC+LHhc9Dd2htVc0DdZGU1An0GoL/Uo4bZuCBfR19Qsxkko
+ PM3A==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797351622; x=1797956422; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
+ b=oDpb/7MszMwt/kXkNYhTTrRzoOCXSE+gm4zRda8LLwOD1jwBEot0a15ceYO5W4WLZB
+ 3npr+m+AX+5iyW/MeaxNQA0PFHPqhy1FRbbtPVYd/qBCyQ4woUeVPglA/vmgiZMZo4fZ
+ fqusGC0YwLzHV8i3+8tX1ivQpyo2Ycsd1M4c3LioZZjgb/vCBY1El0tPhP9mGc8EtBWP
+ OKKD2E8+voIvzlHFOw5P3h018Ta1cNB4DZFbFVpjYQD1yc1sCN9wo4i5MMrwRqBeUEMa
+ LBuJQd1TaT52xjL0zHvPMxb+wTGhLkIMKWmUD7guFjR0jMJevBbMP96EauwpaaemkZtE
+ 2BDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797351622; x=1797956422;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
+ b=Vr2+4FDJn1xxnOd/jm9bGD6UhVGkEbgdH34MgLuv33gZanIfJ9C/UXfMy/yuALsO1K
+ RQZW0LTyV/5w2oYVWyI3ZHzkoMtqmmSP2Ap9A2WfTlRH4bS0MdzpnOCGSSjH5nmqb5r0
+ gsq5bbsi4wHbC/8GF0yzeTWVhT7nNqH+8Qv9JOrfC9vJ9OBldDCSqpJqxb/A6XegGkyh
+ HdSN18KguEVgwBBT03z400lVVPZ25tRzrjORwRv8+3voXuJfEQIzadJvpmqWDAutngBg
+ HLCy0a6LtzUAEA7kCL2AmpntQF3HS2WvJFQOliiyjOUvqY9KCB3mvpnOZTJZJE5u6A5K
+ +I1Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGi7emBoXTEqpQJCtoiQZ0XBUNBk1mS1GOV2zFLQj3v2O78S5n9yYqCFzMWuMjKue6olt7I4hBWGAM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEGTZl2hLOeVdXZpm8RfPPha1qulosOlvrypDjMW1OXIujxIxnV
+ FmjKfzpwOoIuMDpa95hZ9oE0NActiWy3HiWDpyl4IjM+3wQt/XVx0W20Q/hrvr5JwjMgzi7UvSn
+ VzqyR6WGtwScFSNkKZuY3j9UklO6nkyg=
+X-Gm-Gg: AZFdTZfrkriL2P+hLd/ucY+8Cvy9ErD1nMfRbnIJlGdXNlpg7qaFPEgnD/ta87uzCtM
+ 6vsKwdBO2VieliywkrNXEXbLQHCRT6oRQFTSqLlAInQ39o72UUzOIpsKwS0nyN47Gegdk6d2hZg
+ m5hMi3QtBydFcz2HduYkE1UvqCoJSSx1wMMQAPfjWI/g6w9Eh4vvJH9VTMcA5iWxMUPTsyxdjKx
+ wG/P2xzeamD/COPtxc8cvhEH32gs+N8TiWprkALHGNtS2EOmbf4SOeFk50PX9z68NWYn0p7onRi
+ 5uxbRPvdMlOlh/bqFJCeKhw5HRT5/QUCFk0WzZh0Q0MjWYz3EyqIlY0JCDRxopBRObQJcPz344w
+ kcSZhPwnBvwHW56ygxnkLrTmJFD0PuJgLyzKJTO5Bl0L+u9vgBgwHWjDYJkkglghiJqVOiMZ012
+ Yc15ycHFK49E2uBA==
+X-Received: by 2002:a17:90b:4b85:b0:3ab:a188:b898 with SMTP id
+ 98e67ed59e1d1-3b945eead11mr15952a91.2.1797351621551; Tue, 15 Dec 2026
+ 08:20:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
+ <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com>
+ <CACu1E7Gz5S1wF=S-75iqkwDToYjJq4q4hNknVOhC8Dmb3oSotQ@mail.gmail.com>
+ <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
+In-Reply-To: <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
+From: Connor Abbott <cwabbott0@gmail.com>
+Date: Tue, 15 Dec 2026 11:20:10 -0500
+X-Gm-Features: Aa3M54oTDrBhTtbV07uKtxE2qAe26lMEDkeXRoCr_-uOFTXZXnakW7AR923SgN4
+Message-ID: <CACu1E7Esd8fXv9dXCwEwPPGOVc19bSt2sweOVkKM3eDb_pjdgg@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/msm/a6xx: Create preemption counter record
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sharat Masetty <smasetty@codeaurora.org>,
+ Antonino Maniscalco <antomani103@gmail.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,83 +114,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 15:33:39 +0000
-Liviu Dudau <liviu.dudau@arm.com> wrote:
+On Tue, Dec 15, 2026 at 11:01=E2=80=AFAM Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+>
+> On 12/15/26 4:52 PM, Connor Abbott wrote:
+> > On Tue, Dec 15, 2026 at 4:02=E2=80=AFAM Konrad Dybcio
+> > <konrad.dybcio@oss.qualcomm.com> wrote:
+> >>
+> >> On 12/10/26 3:58 PM, Connor Abbott wrote:
+> >>> When we initially brought up preemption, we thought we could skip thi=
+s
+> >>> because we disabled save/restore of performance counters. However it
+> >>> turns out that the counter record is also used to save/restore
+> >>> RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Cre=
+ate
+> >>> the extra preemption record and set its address in CP_SET_PSEUDO_REG.
+> >>> This fixes save/restore of RBBM_PIPESTAT_* on preemption.
+> >>>
+> >>> Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx tar=
+gets")
+> >>> Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
+> >>> ---
+> >>
+> >> [...]
+> >>
+> >>>       ptr =3D msm_gem_kernel_new(gpu->dev,
+> >>> -             PREEMPT_RECORD_SIZE(adreno_gpu),
+> >>> +             PREEMPT_RECORD_SIZE(adreno_gpu) + A6XX_PREEMPT_COUNTER_=
+SIZE,
+> >>
+> >> can/should this be a separate buffer?
+> >>
+> >> Konrad
+> >
+> > It could, but I don't see why. We have to create and destroy it at the
+> > same time, and it needs the same flags, so it would be more code for
+> > no benefit.
+>
+> Non-trivial sizes bring about non-trivial bugs.. Hopefully LLMs can
+> watch our hands there.
+>
+> I don't _really_ mind either way
+>
+> Konrad
 
-> GPU_FAULTADDRESS register contains the physical address of
-> the instruction that caused a global fault. Printing that
-> in the kernel log is a security issue.
-> 
-> In addition, on GPUs before v15 the information reported when
-> a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
-> should not be trusted.
-> 
-> Fix for CVE-2025-14818.
-> 
-> Fixes: 5cd894e258c4 ("drm/panthor: Add the GPU logical block")
-> Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
-> ---
-> Changes in v3:
-> - Use a switch instead of bit mask, as pointed out by sashiko.
-> - Link to v2: https://lore.kernel.org/dri-devel/20261215141602.489845-1-liviu.dudau@arm.com
-> 
-> Changes in v2:
-> - Don't read the address at all, printing it is a security issue anyway
+More buffers also bring more potential bugs, since there are new
+failure cases when only one allocation fails, more places we need to
+free it, etc. In this case it's simpler just creating one buffer.
 
-Ah, yeah, I was confusing the trace we have in panthor_mmu.c with this
-one. Indeed, there's no good reason for printing the address here.
-
-> - Add a mask with the expected types of faults, print a warning if
->   we see other types.
-> - Link to v1: https://lore.kernel.org/dri-devel/20261211174144.259762-1-liviu.dudau@arm.com
-> 
-> ---
->  drivers/gpu/drm/panthor/panthor_gpu.c | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> index 2e1b00e86cdea..ea9cb9b53e1e7 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> @@ -102,11 +102,20 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
->  
->  	if (status & GPU_IRQ_FAULT) {
->  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
-> -		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
-> -
-> -		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
-> -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
-> -			 address);
-> +		u32 exception_type = fault_status & 0xFF;
-> +
-> +		switch (exception_type) {
-> +		case DRM_PANTHOR_EXCEPTION_GPU_BUS_FAULT:
-> +		case DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT:
-> +		case DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT:
-> +		case DRM_PANTHOR_EXCEPTION_SYS_SHAREABILITY_FAULT:
-> +			drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s)\n",
-> +				 fault_status, panthor_exception_name(ptdev, exception_type));
-> +			break;
-> +		default:
-> +			drm_warn(&ptdev->base, "Unexpected GPU Fault 0x%08x (%s)\n",
-> +				 fault_status, panthor_exception_name(ptdev, exception_type));
-
-Let's add a break here, for consistency.
-
-Other than that, this is
-
-Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-
-> +		}
->  	}
->  	if (status & GPU_IRQ_PROTM_FAULT)
->  		drm_warn(&ptdev->base, "GPU Fault in protected mode\n");
-
+Connor
