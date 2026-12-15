@@ -2,81 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC93606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0227606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7noMMLG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U8lxl1cs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 178EC11255D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 39B8A11255F;
 	Wed, 16 Dec 2026 08:34:44 +0000 (UTC)
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com
- [209.85.219.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB33810E138
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:25:42 +0000 (UTC)
-Received: by mail-qv1-f51.google.com with SMTP id
- 6a1803df08f44-921e7e4b493so9550226d6.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:25:42 -0800 (PST)
+Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com
+ [209.85.222.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BFA2410E294
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:46:31 +0000 (UTC)
+Received: by mail-ua1-f51.google.com with SMTP id
+ a1e0cc1a2514c-9828fee1b4bso285058241.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:46:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797348342; x=1797953142; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=mcjXwgfW8OcseI8fNQDoAc/t09K0Tnzgrz3w2n7AZKw=;
- b=w7noMMLGz197ALrAVG1WiyjRXR4WYV7LuHR3393eSLFIACDqeFORoPaDft74oMd09l
- por65K3qkr2rsPFVaGGUSDJAkBfAZZmJZJeMuTD2ncpa8eGWH+iycXo+6U6qynNYg3Bt
- c0BVIVtylZfrXXnWe6DISwQY+XAPGPF7vkMQF7E4p905vjw+2AWCiuec58lIZmyx81Q5
- oGISRjdX/DupEP45PtrhUsXPX/idZUipmEP3BstNSbl5prLJW3hKhLfxNF/Yb8UIWtmB
- u6kGboCurIoIzN12gN06fPxOzxaCs7nF/vjYSlAl4WQobpGbF5V+1CUqo1OwWh0fNWgT
- eZnA==
+ d=gmail.com; s=20260707; t=1797356790; x=1797961590; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=QZHCJOwYFxIITe5S8oWYAWk7HDxfnHgNOlNEe3MHQNc=;
+ b=U8lxl1csHdFEKt81ImxRCyxaKh932SJPgita+E7lIjuVm2JKbxg4PLECQGHCVqcoVb
+ ssNDHZowcf5Krws/ZjjATH5VF1iD5JdYEYux3l+Vo7Fy3d6L+P32UvN9dmHHFN8C6fG/
+ uc6EWvA4pmH5MmkAkpIp1qIXGuNhArRV1sM+T3xpLvi5pkdMIugp4ltoG0E2l9EbcRhD
+ vvz/BFWeFK/BkpfDEtcFbQzW8YOLfk0/zAQcjtoVkFkzp0kRyp2TVpRBUgIqTdccdqEG
+ wddQyv9OK5QT2xQsKDQxXTCklJlE2w0NmaOpmVfe8hDqBoowYlxpAecczaWR3clX8Yd1
+ NPBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797348342; x=1797953142;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mcjXwgfW8OcseI8fNQDoAc/t09K0Tnzgrz3w2n7AZKw=;
- b=abprXfxX/vm48udkbZfyQ2gpsrxfNEd3e6q3cgO1Kj9d/gpG11eKKt9qOFeq2V3eGa
- +td/OJpLTivXfMVY/Xoevq0/zi0kZ+ok46awpYWRG4IJp7ody8sYMeo/awXZTNXOTrQL
- GOcHz1Zv6MwLmRBbEUYq8tDzKsjfWhy7UvkAZmx+W5rxQ0JDzZJ+MWPrblgrc0XnNpsn
- FBXd97yLQaU2Zd53Nm8+Cqez0e+8DYvQjWXA0ruAFgASSFG0aCG4WyOcxNHi60B51dYc
- F9yZHozYUmn/uMvhh5/114QiOBk3v+TBJwyxtO31wmuNlXHgfJCdVnelPSjTEpBmadew
- h0zw==
-X-Gm-Message-State: AB4q+uFSGT/oJWsCUW/oq35cKkznacwVldZr/zu3WhG6gJg1oqL10iH1
- HwPtCat2Gn77dkl02SPW6aUES6ap9wjrOBQ4Js5ONOHClFqAh4ATN1Bv
-X-Gm-Gg: AZFdTZdYNL+70uUX98iRCCj4O/44XecIHqEyXrcBuekvzbO7vUZYTmb+5afGNznGx7L
- nT7MH5EdztlF1O0oQViUCNyhhBHShoEpyryG0QWpY+IBK6DeAmJt25GxjR4SKIEmMHBoXmc185p
- 2uPaE+6fKuMZv+Ef7iCjPniV3b8MW2XzSvUyruCB6aeWXH9gTHJv7+XWNxIcFy4KYJpi8ujKNwS
- 9T3ca2SlUp7gfa8JluAEEwFKHjiXS1IYviqEK6TkZqKqyO9JeFYlIVA2RiTq0rxjY9mkPEmXMXO
- M0JmRKgPB8syLGM/RzQ5Evh3UEn9mas8IbbG8zrqML96t1QQ0ZrNzfK3p2TFH1NUenFKgGGvbGb
- /et0UNkSx3YGlRqPM3dZY2n3w7Y9DLKdBfR9bIOi6K7y2187sZMPNG1l6WkmuqTGbcM5kM3sU85
- USY0CM50h7nZq0U/ksz5dAaeobqWkBS0HyNSMY+GRtJIJj1ryTH+wpmL8QhMzohl1qtMLcQgodS
- CodoSf08ER7ryG8aBwlClVwSwGC9rz9j9xY5OaXpXRJCX23o0plr+LKXu0qm2n20MkS7ZYcYFIp
- rxOBwqnnPz39d6Cnh3Fvfqre6MRy9UbcyBglmw+Mf5cMZWHj1kP9E7iNubp2pF2MGMY1XvZ/goo
- gx85LqSpA/WuD/rc1LCsAoG3TkOu9kLnoA1sqJXiihEIlszQzzkO5mFp1GzCpKvwNGbZNpiOQdP
- GlrTHyvMM=
-X-Received: by 2002:a05:620a:4142:b0:949:7774:9824 with SMTP id
- af79cd13be357-94b0018f709mr1783589785a.9.1797348341578; 
- Tue, 15 Dec 2026 07:25:41 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797356790; x=1797961590;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=QZHCJOwYFxIITe5S8oWYAWk7HDxfnHgNOlNEe3MHQNc=;
+ b=XI9odgkWHPqz2e6i81C/OUFy6CkJtcYoauQ0l8CfE9De2lKKRNXGu767/RQ0ows4pP
+ bQv/5mNAUCWBtq4Jee+VCPvtUO27yjqGB/HPY2KHVnKJ/XKCvayE9VRJbEO6Mcjb8INY
+ aEdSAp+Crq99vb1sDj8QLoSHElRArUNohJXoa5gPYa49bqbrzmCm9duOqOV4Kb4YIU18
+ Wj2kbwwqxFNgjCMSC4Nqja2MprMYXvPpOego8WZT37+eEsSWOYd7SX7mK9Sk9oaH4sed
+ zsc78kx+7Bpwk502e2lp/eir2ti31Bk/ImcCJ0oGE5Y3mKG2cI0WDYONpxzb0YUxraEu
+ UXqg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEC2Ze4rLXu3h/zMT6kEJOC6JZWVwpWOGVS3yA+b9X7IU9YY5HvrVx0ewhamMOzdbfQDXWKFiaejEY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHLAFVzItwUl9N+ahthV65oBhBsJ2lHlgNRTHRr/WoAl4vgvI1x
+ 3y9ftv9AG4xL+aChybfjG68njTc4rp8ibLkxD80I/Inl6A5fcMXJbHQu
+X-Gm-Gg: AZFdTZeSBgQ0JharJxyK7n75e/ER9Qzq3BhsmnyD+6QPf3Wf/iRBEn1c5cq1QUkbhNn
+ TF2GtcXdmsl7+K7Q1DzvjNzvtugL3797FBuyFCkc+/d7WwIJLyMxEmQ0d5eL10Q1evrWdM30cMe
+ rLuagE1iBxp+nOe3kSAjRHXU+xoumJkyUxmhUDoSmNGYTTFne9exCn5pBJYEmyuEOUhBRLw8B9D
+ VYZM4wr51tA4VQuFeMsEFBdliaaUjCjerTFDl6v4ElN0toAME6nxbzkf65Vy2fP3kxmsAEM01GA
+ 0UEGi4QAUiXKrVK0gYyv90Z0d/YZ8aVk4PSsiBKgCUUu9/fHUJBm+0fV5wJQAHvgCsL5BFlNPlF
+ MR/EkHOc6QQfYnfRUfc8zV7Kg+whZAkD/QzwgapdGi9eueLWcRZLtXOM2jozdqU7na83LcmXaNw
+ 2QTen9d2HdXm1Znw70dqkzy7d556viWn+drkk/LpKD8BhcSde29GO539+T37v37MkWs/tsvKF4D
+ jReKwbIQ/dfIjGHY6gWbyQ1hxQMMNMpr0it+xuHS0VAb3wQtC1eTK6+ODmV9qxSnNcHw4a5xMga
+ W7O4tVa7ltgu4GYHaFuhvF3vd1SUb5Wk1EP16SK4IVydburUejvoorK9L9qUBxAaxF4Ua2cFXuq
+ 4ISBiy1J1LniO0KVF3svunt6EWFyR1uPNceS/gXQPTOllOdf+zj90NHJwh4D5/ArcZbLzfWRhh8
+ tXsOwQGQ==
+X-Received: by 2002:a05:6102:3e94:b0:7db:1778:fb53 with SMTP id
+ ada2fe7eead31-7dbd035ef8amr166996137.32.1797356790409; 
+ Tue, 15 Dec 2026 09:46:30 -0800 (PST)
 Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
  [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94cb2efa402sm138746785a.19.2026.12.15.07.25.40
+ 6a1803df08f44-92426a68c57sm15417706d6.44.2026.12.15.09.46.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 07:25:41 -0800 (PST)
+ Tue, 15 Dec 2026 09:46:29 -0800 (PST)
 From: Alexandre Bury <alexandre.bury@gmail.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH 1/3] drm/i915/hdmi: Write the fastset infoframes under
- vblank evasion
-Date: Tue, 15 Dec 2026 10:25:37 -0500
-Message-ID: <20261215152539.1736889-1-alexandre.bury@gmail.com>
+To: ville.syrjala@linux.intel.com
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, rodrigo.vivi@intel.com,
+ uma.shankar@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ jani.nikula@linux.intel.com, chaitanya.kumar.borah@intel.com,
+ ankit.k.nautiyal@intel.com
+Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI,
+ SPD and vendor infoframe changes
+Date: Tue, 15 Dec 2026 12:46:28 -0500
+Message-ID: <20261215174628.1854680-1-alexandre.bury@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-269991@kernel.org>
+In-Reply-To: <ayFrF5p8OV8gA8cB@intel.com>
 References: <20261215012727.785000-1-alexandre.bury@gmail.com>
- <20261215012727.785000-2-alexandre.bury@gmail.com>
- <sashiko-outbox-269991@kernel.org>
+ <20261215012727.785000-3-alexandre.bury@gmail.com>
+ <ayFrF5p8OV8gA8cB@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 16 Dec 2026 08:34:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -97,46 +104,61 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Does vblank evasion actually keep non-double-buffered HDMI DIP writes
-> synchronized with the double-buffered pipe registers?
+On Tue, Dec 15, 2026 at 06:30:15PM +0200, Ville Syrjälä wrote:
+> The video DIPs may not be double buffered, and the transmission
+> line (and/or double buffer update point if the DIP is double
+> buffered) may be different for each DIP. Live updates of the
+> DIPs might therefore result in corrupted infoframes being sent
+> out.
 
-Not entirely, where the DIP data isn't double buffered. The pipe
-registers latch at the start of vblank, and the DIPs go out a line or
-two after vsync. A commit whose critical section starts between the two
-misses the latch, but its infoframe writes still make this frame's
-DIPs, so the new infoframe goes out one frame before the rest of the
-commit. With the mode that I tested (1024x600 at 60 Hz: vblank at line
-600, vsync at 603, 26.7 us per line), that is a commit that reaches the
-evasion between lines ~596 and ~604: those that arrive in the evasion
-window (596-599) normally resume at line 600. Before this patch the HDR
-infoframe was written before the evasion, so it could go out early in
-more cases, and more than one frame early.
+True, the patch doesn't make the update atomic. Disabling the DIP before
+writing it doesn't tell us whether a transmission is still in progress,
+and if the enable bit is double buffered, the disable may never take
+effect. The HDR infoframe that is already rewritten on fastsets has the
+same problem, but this patch does make it wider.
 
-I don't know if this happens on the machine that I tested (Alder Lake-N,
-display 13). The ACM PRM, also display 13, marks the DIP data registers
-and the VIDEO_DIP_CTL enable bits as double buffered (Vol 2c), and says
-"HDR (GMP) metadata, VSC and AVI are double buffered. Most recent update
-at DB point will be used by HW" (Vol 12). Vol 12 gives the delayed
-vblank as the double-buffer update point, so if that applies to the
-DIPs, they latch with the rest of the commit. In the TGL and DG1 PRMs,
-the DIP data registers are plain R/W.
+> To make this sort of stuff actually safe we'd need to figure out
+> the double buffer behavior and transmission line of each DIP, and
+> then come up with a way to make sure the update is atomic.
+> Unfortunately that stuff isn't really documented for older hardware
+> so this would potentially require some amount of reverse
+> engineering.
 
-For the older platforms, the TGL PRM (Vol 12) gives a sequence for
-"MMIO programming of dynamic DIPs" that starts with "Wait to be outside
-the VBlank region". Should a fastset that writes DIPs on those platforms
-also avoid the vblank?
+Maybe we can start with something narrower. gamescope setting "content
+type" to Game only changes the ITC and CN fields of the AVI infoframe,
+which stays enabled. The ACM PRM (Vol 12, p. 304) says:
 
-On a torn infoframe: the same section says "Partial DIPs are never sent
-out while the port is enabled. Disabling the DIP at the same time it is
-being transferred will result in the DIP being completed before the
-function is disabled", and that a DIP enabled when it would have been
-sent goes out on the following frame. It doesn't say whether rewriting
-the data during the transfer is safe, so I can only say that the driver
-disables the DIP before writing it. Where the data is double buffered,
-the hardware takes the data at the update point, so it shouldn't tear.
+    HDR (GMP) metadata, VSC and AVI are double buffered.
+    Most recent update at DB point will be used by HW.
 
-> Should this include:
->   Fixes: 82ab75c4520c ("drm/i915/display: Allow fastset for change in HDR infoframe")
+On p. 287, the same volume gives the rising edge of the delayed vblank
+as the double-buffer update point. If the whole AVI infoframe latches at
+that point and is sent after it, then rewriting its data in the vblank
+evasion critical section (without clearing its enable bit) would latch
+it together with the pipe registers. But the PRM doesn't say which
+update point AVI uses, or on which line it is sent, and I have no HDMI
+analyzer to measure either. Do you know whether AVI latches at the
+delayed vblank on display 13 (DG2, and Alder Lake-N, which is what I
+tested), or at the undelayed one as M/N and TRANS_VTOTAL do, and whether
+it is sent after that point?
 
-I left it out, since the patch narrows the window but doesn't close it.
-I can add it if you prefer.
+My reply to Sashiko on patch 1 was too categorical about this: it said
+that the DIPs go out a line or two after vsync, but the comment in
+intel_vrr_use_optimized_guardband() only says that many HDMI infoframes
+do.
+
+On p. 307, the normal DIP write sequence waits one vsync and disables
+the DIP before writing it. The MMIO sequence for dynamic DIPs only
+writes the data, but says to "Wait to be outside the VBlank region".
+Which sequence applies to an enabled AVI infoframe? The vblank evasion
+doesn't keep the writes out of the vblank: a commit that the evasion
+delays can write at the start of the vblank.
+
+If the AVI timing can be confirmed on some platforms, would you be open
+to a v2 that only allows changes to an enabled AVI infoframe as fastsets
+on those platforms? It would program the whole AVI infoframe and keep
+the state check against the hardware. Changes to the enable bits, SPD,
+the vendor infoframe or GCP would still need a full modeset, including
+the first commit after boot on my machine. Would a separate patch that
+stops rewriting the HDR infoframe when its data doesn't change also be
+useful?
