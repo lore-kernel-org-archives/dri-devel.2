@@ -2,83 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44263606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940A1606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=fk0L9UP/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne2DcIns
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E4F610E2E4;
-	Tue, 15 Dec 2026 11:25:24 +0000 (UTC)
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
- [209.85.221.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 281D710E2E4
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:25:18 +0000 (UTC)
-Received: by mail-wr1-f46.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so525286f8f.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 03:25:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ursulin.net; s=google; t=1797333916; x=1797938716; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=K8U5K46OOxj0QjQNxvs6DkFGPy69gUVQhpWrbdH7gbk=;
- b=fk0L9UP/ZAq10JPHYGr39NpAvKVBeCmcvtZou+SECoSM+u+bHISnP/m3iTq/Lwao1L
- pPpKkbm+qx1xewKaOnSeTIw9pdwzC+XDaxUwyjhOh4cp2P6VtRl4sQckttNOPKcxiijz
- 9l6/oKp0G3oxYCGDrpLpzAdGFX3ijqIXiu1k4MMSOe8ZkJeo1bx2P9Oy3fhRL0YUQ49+
- rbqU5iAayWhUdnadcqRpbXT8dOOc/m++BrKgfsb1lDPVFivvczvY9Jyj6WRO5ViWxAQE
- hUZQQNRdQOnYQhAnbGa83Dl9bOtASibHtKndtuEUVyWBuFPt+TXhDiwuohTlXLAuaBvk
- HsBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797333916; x=1797938716;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=K8U5K46OOxj0QjQNxvs6DkFGPy69gUVQhpWrbdH7gbk=;
- b=SsMwqK4Fj1QXGGC01Gm2dxeVTVu6HEstC98RmkOSJp7xSVOHsLlPrIC7VB7IorMzDB
- 4s4eYHg6cr1MmSdBqBrMX2KFYyJvlxvvqNGiLXYOadUXo5Mgd9SaQAbIEZIFM5ZnzRI0
- n/DCiyNCOQMnM52gTu4NQ5iYQgnboEokVxpmx3vKDFdIki8ImaNOKTCJ7yw4gQ4iYYRS
- tulfG3XtahtqjKXVVNNwkViByq79yhhSmnm51kNmA5NTKdJLmhM7V/7v/4q1I6R/9U6r
- JfHCVkC7CAS3E1Q5pMe4bKJVHnKm+ji2PJseOgt/2wdz/359GkugL9JxyOULDeyIVkkP
- fjkQ==
-X-Gm-Message-State: AB4q+uGR+27k32M1hUEte99IKB0EfAq+ESxlPLCyZrd7OB/Da7stw+48
- ITCAd0pH+gDkAtXWiOmaJOJxfnYL6M8rfF5FvR9PJifSoja+19gFVzDpuWxNFKwcQ8c=
-X-Gm-Gg: AZFdTZfEiHPEJPX74oJ1rww43mGZZUHti5tNPSXbM8JvlNw/iPgpcndIe0XnwQeuXQU
- G6YbURrsEcJueSX1vaGPD4ReFZ1clfBe9JmR4toPTIMAnx5kZ8G6wHDtPsqrgr10qbzz4CecQae
- 8qSh38JBf1EWzLMrBUJvrTm2Q+MvD/4U8DhD2sGQr16Ej5GJu5cz+pR5OkGrdFK1hJ1dvZLP8kz
- BsUWSoratMkIFyk6d0XsSErOyL0aTSRPJP2AJCwmzd6u4F+woKZUS/EyOiOXkl0WpK8kgeH3cy4
- 6KAeKCY6OCoyRyYfbElesUuNtG9YCKMH/gEFgT933VsME7Npj84ChUwvnU9CEtt8TnkZ5uXBnrI
- M80f3VXB44cLeB3Ohr3Rg2JbANeXXHgMW6EIcr0px/qC83/9WG16YvFZ9e/f0S5c7Iuk34wPaHz
- ypAt2x99ueo52K6LqhAAuYK6nW0DoXKtAIwKeOmwJGTfNjspiQBUn/tOVT1yVnVcNm1k2ayVy3p
- jjKujQgKW6DYb+RP5XY0fZjz+EJweBfbUzaKzzGMBhQWSiiNAgyRIAWMvMw+qVFAS1ZclVsNfZa
- 3lFOWzpugC2w9hRvjhQK8Nh+z8pFkgUzkJINqijKH9jO0w==
-X-Received: by 2002:a05:6000:2586:b0:4ce:a6cc:18d2 with SMTP id
- ffacd0b85a97d-4e923eda121mr3217820f8f.10.1797333916246; 
- Tue, 15 Dec 2026 03:25:16 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e96d7b33bdsm3348052f8f.8.2026.12.15.03.25.15
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 03:25:15 -0800 (PST)
-Message-ID: <ca707851-b8d0-45cd-907e-848f88ab5431@ursulin.net>
-Date: Tue, 15 Dec 2026 11:25:15 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 00DC510FDB5;
+	Tue, 15 Dec 2026 11:28:00 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5607010E4A8;
+ Tue, 15 Dec 2026 11:27:53 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 7275260E2B;
+ Tue, 15 Dec 2026 11:27:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3DDF1F00936;
+ Tue, 15 Dec 2026 11:27:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797334072;
+ bh=W9R2uzMfi2bE5bdHwu/rOvtW24OZ57h5JYWGinPK57k=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ne2DcIns8Oz9bD4ue/6kRwIDMuQHDU9On4hl6FcuNiZx9DoRbPbZ90CVNJE9lRGIn
+ Vl4gLQQqy55rdThJ6u79WC5UgJPn3H8Rfgub889Fg+OLWu1XWjllqWe1AlEeELxSFb
+ IjpqdHuwEMGPkYn6S0Wg4lm00SnxyXHfBgKR2vg0mEu3sr2BScw24yayhst1AjYqf/
+ +UBADsaCG0S9ldNVHvEsYEsLAnHLzk5vhqhup2/pTkFN7ei4E7jUGIRIQwIfhSo+hA
+ OmYDR001jTIL69nThf+shZngKACMYedNunhjfAK1Uf+pyXuxzS21eXhOOidkKz2Y41
+ 2IukobnLKB7aw==
+Message-ID: <sashiko-outbox-270489@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of
+ the eDP PLL differs
+To: =?utf-8?b?QW5kcsOpIEplcmxla2U=?= <andre@nadox.se>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
+References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm: Release the previous file owner from an RCU callback
-To: Qiliang Yuan <qiliang.yuan@linux.dev>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Emil Velikov <emil.l.velikov@gmail.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org
-References: <20261215-feat-drm-file-pid-rcu-v1-1-16ab249a68ef@linux.dev>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <20261215-feat-drm-file-pid-rcu-v1-1-16ab249a68ef@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 11:27:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,126 +51,151 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/i915: skl_edp_ssc_copy_state() runs too late in
+  intel_atomic_check()
+- [Medium] drm/i915: skl_edp_ssc_copy_state() leaves update_m_n stuck
+  true on fastset
+- [Medium] drm/i915: skl_edp_ssc_copy_state() leaves DRRS dp_m2_n2
+  uncompensated
+- [Medium] drm/i915: skl_edp_ssc_matches() breaks seamless DRRS
+  refresh-rate fastset
+--
 
-On 15/12/2026 06:24, Qiliang Yuan wrote:
-> drm_file_update_pid() makes the process issuing an ioctl the owner of a
-> DRM file when another process used it last, which happens with fds
-> handed over by a display server or inherited across fork(). Lockless
-> readers dereference the owner under RCU, so the previous pid may only
-> be dropped after a grace period.
-> 
-> The update waits for that grace period with synchronize_rcu() inside
-> the ioctl. When processes take turns on a shared fd, every ioctl that
-> changes the owner blocks for milliseconds instead of taking about a
-> microsecond.
-> 
-> Drop the previous owner from an RCU callback instead, and keep it as
-> the owner if the callback cannot be allocated. Wait for the pending
-> callbacks when the drm module is unloaded.
-> 
-> A parent and a forked child taking turns issuing DRM_IOCTL_GET_CAP on a
-> shared virtio-gpu render node on a 32 vCPU VM, 100 round trips per run,
-> median of the per-boot medians of 10 runs over 3 boots of each module,
-> range of the per-boot medians in parentheses:
-> 
->    operation             before (us)             after (us)      change
->    parent + child ioctl  7906.5 (7905.4-7906.6)  3.7 (3.5-3.9)  -99.95%
+commit b9135bec564e760dacdeac41bee23ae618911767
+Author: Andr=C3=A9 Jerleke <andre@nadox.se>
 
-I *think* I thought about the ping-ping case when writing this, but 
-AFAIR did not think it was a realistic. Since now this proves otherwise, 
-but sashiko is quite unhappy with the first draft of the solution, I 
-wonder how (un)acceptable it would be to simply allow virtio-gpu to opt 
-out from owner updates?
+drm/i915: Avoid a modeset at boot if only the SSC of the eDP PLL differs
 
-Regards,
+This commit allows fastset on Gen9 non-Broxton eDP panels when the only
+difference from the GOP state is that the DPLL has SSC enabled with M/N
+values scaled up by 0.25%.  It preserves the GOP PLL and M/N state on
+fastset, releases the DPLL if a late full modeset is forced, and sets
+DP_SPREAD_AMP_0_5 in DPCD when retraining with that PLL.
 
-Tvrtko
-
-> Fixes: 1c7a387ffef8 ("drm: Update file owner during use")
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-> ---
->   drivers/gpu/drm/drm_drv.c  |  2 ++
->   drivers/gpu/drm/drm_file.c | 26 ++++++++++++++++++++++----
->   2 files changed, 24 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
-> index 0cdc606af8d18..2e2fc088c8261 100644
-> --- a/drivers/gpu/drm/drm_drv.c
-> +++ b/drivers/gpu/drm/drm_drv.c
-> @@ -1261,6 +1261,8 @@ static void drm_core_exit(void)
->   	drm_sysfs_destroy();
->   	WARN_ON(!xa_empty(&drm_minors_xa));
->   	drm_connector_ida_destroy();
-> +	/* Wait for the old file owners queued by drm_file_update_pid() */
-> +	rcu_barrier();
->   }
->   
->   static int __init drm_core_init(void)
-> diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
-> index ec820686b3021..9158ef0829e9f 100644
-> --- a/drivers/gpu/drm/drm_file.c
-> +++ b/drivers/gpu/drm/drm_file.c
-> @@ -449,10 +449,24 @@ int drm_release(struct inode *inode, struct file *filp)
->   }
->   EXPORT_SYMBOL(drm_release);
->   
-> +struct drm_file_old_pid {
-> +	struct rcu_head rcu;
-> +	struct pid *pid;
-> +};
-> +
-> +static void drm_file_put_old_pid(struct rcu_head *rcu)
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 19caae633d29f..e24df22a8298c 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5060,6 +5060,64 @@ intel_compare_link_m_n(const struct intel_link_m_n=
+ *m_n,
+>  		m_n->link_n =3D=3D m2_n2->link_n;
+>  }
+> =20
+> +/*
+> + * The GOP may enable the spread spectrum clock on eDP, and then scales =
+M/N up
+> + * to make up for the lower average link clock (0.5% downspread, so 0.25=
+% on
+> + * average). We never enable SSC with these PLLs. If that is the only
+> + * difference, the panel already gets the dotclock we want and there's n=
+o need
+> + * to turn it off and on again.
+> + */
+> +static bool skl_edp_ssc_matches(const struct intel_crtc_state *old_crtc_=
+state,
+> +				const struct intel_crtc_state *new_crtc_state)
 > +{
-> +	struct drm_file_old_pid *old = container_of(rcu, struct drm_file_old_pid, rcu);
-> +
-> +	put_pid(old->pid);
-> +	kfree(old);
-> +}
-> +
->   void drm_file_update_pid(struct drm_file *filp)
->   {
-> +	struct drm_file_old_pid *old;
->   	struct drm_device *dev;
-> -	struct pid *pid, *old;
-> +	struct pid *pid;
->   
->   	/*
->   	 * Master nodes need to keep the original ownership in order for
-> @@ -471,14 +485,18 @@ void drm_file_update_pid(struct drm_file *filp)
->   	if (pid == rcu_access_pointer(filp->pid))
->   		return;
->   
-> +	/* The owner only feeds accounting, so keep the old one on failure */
-> +	old = kmalloc_obj(*old);
-> +	if (!old)
-> +		return;
-> +
->   	dev = filp->minor->dev;
->   	mutex_lock(&dev->filelist_mutex);
->   	get_pid(pid);
-> -	old = rcu_replace_pointer(filp->pid, pid, 1);
-> +	old->pid = rcu_replace_pointer(filp->pid, pid, 1);
->   	mutex_unlock(&dev->filelist_mutex);
->   
-> -	synchronize_rcu();
-> -	put_pid(old);
-> +	call_rcu(&old->rcu, drm_file_put_old_pid);
->   }
->   
->   /**
-> 
-> ---
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-> change-id: 20261215-feat-drm-file-pid-rcu-5595faf0aee1
-> 
-> Best regards,
 
+[ ... ]
+
+> +	/* + 0.25% */
+> +	link_m =3D new_m_n->link_m + new_m_n->link_m / 400;
+> +	data_m =3D new_m_n->data_m + new_m_n->data_m / 400;
+> +
+> +	/* allow for rounding differences */
+> +	return abs_diff(old_m_n->link_m, link_m) <=3D 16 &&
+> +		abs_diff(old_m_n->data_m, data_m) <=3D 256;
+> +}
+
+[Severity: Medium]
+Can this break seamless M/N refresh-rate fastsets on Gen9 eDP panels with
+DRRS_TYPE_SEAMLESS?
+
+After boot keeps DPLL_CTRL1_SSC(0) set, a later refresh-rate switch computes
+different dp_m_n values with update_m_n set.  skl_edp_ssc_matches() then
+returns false because old_m_n and new_m_n are for different refresh rates,
+causing PIPE_CONF_CHECK_PLL(dpll_hw_state) to fail on DPLL_CTRL1_SSC(0) and
+forcing a full modeset (or -EINVAL when modesets are not allowed).
+
+> +
+> +/* Keep the parts of the state that were ignored because of skl_edp_ssc_=
+matches() */
+> +static void skl_edp_ssc_copy_state(const struct intel_crtc_state *old_cr=
+tc_state,
+> +				   struct intel_crtc_state *new_crtc_state)
+> +{
+> +	new_crtc_state->dpll_hw_state =3D old_crtc_state->dpll_hw_state;
+> +	new_crtc_state->dp_m_n =3D old_crtc_state->dp_m_n;
+
+[Severity: Medium]
+Does this leave new_crtc_state->update_m_n stuck true on fastsets for Gen9
+DRRS_TYPE_SEAMLESS eDP panels?
+
+intel_dp_drrs_compute_config() sets update_m_n =3D true, and
+intel_crtc_check_fastset() only clears it when old and new dp_m_n already
+match.  Because dp_m_n is copied here later, update_m_n remains true during
+commit and triggers unnecessary synchronous PSR disable/re-enable in
+intel_psr_pre_plane_update(), widened vblank evasion, and redundant M1/N1
+writes.
+
+> +	new_crtc_state->hw.pipe_mode.crtc_clock =3D
+> +		old_crtc_state->hw.pipe_mode.crtc_clock;
+> +	new_crtc_state->hw.adjusted_mode.crtc_clock =3D
+> +		old_crtc_state->hw.adjusted_mode.crtc_clock;
+> +
+> +	/* derived from crtc_clock, but the panel fitter may have changed */
+> +	intel_crtc_compute_pixel_rate(new_crtc_state);
+> +}
+
+[Severity: Medium]
+Does keeping the SSC-enabled DPLL leave new_crtc_state->dp_m2_n2
+uncompensated for automatic DRRS?
+
+intel_dp_drrs_compute_config() computes dp_m2_n2 from the nominal non-SSC
+port_clock, and intel_drrs_activate() loads both dp_m_n and dp_m2_n2.  When
+idle DRRS downclocking programs dp_m2_n2 into M1/N1 while 0.5% downspread
+SSC is still active, the panel is driven 0.25% below the downclock mode
+pixel clock.
+
+[ ... ]
+
+> @@ -6789,6 +6857,10 @@ int intel_atomic_check(struct drm_device *dev,
+>  		    !intel_crtc_needs_fastset(new_crtc_state))
+>  			continue;
+> =20
+> +		if (intel_crtc_needs_fastset(new_crtc_state) &&
+> +		    skl_edp_ssc_matches(old_crtc_state, new_crtc_state))
+> +			skl_edp_ssc_copy_state(old_crtc_state, new_crtc_state);
+> +
+>  		intel_crtc_state_dump(new_crtc_state, state,
+>  				      intel_crtc_needs_modeset(new_crtc_state) ?
+>  				      "modeset" : "fastset");
+
+[Severity: Medium]
+Is skl_edp_ssc_copy_state() called too late in intel_atomic_check()?
+
+It overwrites crtc_clock and recomputes pixel_rate and pixel_rate_cdclk
+after intel_crtc_min_cdclk(), intel_compute_global_watermarks(),
+intel_bw_atomic_check(), intel_cdclk_atomic_check(), and
+intel_atomic_check_crtcs() have already run on the lower non-SSC clock.
+
+As a result, intel_pipe_fastset() programs WM_LINETIME from the stale clock,
+and on panels whose pixel_rate_cdclk sits just below a SKL CDCLK step, CDCLK
+is under-provisioned so the next non-modeset plane flip fails with -EINVAL
+when intel_cdclk_atomic_check() tries to raise CDCLK.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-i915-edp-s=
+sc-v1-1-24763ef7a783@nadox.se?part=3D1
