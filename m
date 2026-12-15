@@ -2,96 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A620606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9397A606A327
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=HA4dNKbZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM/QQHi9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A823510FB46;
-	Tue, 15 Dec 2026 00:00:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02F7910E182;
+	Tue, 15 Dec 2026 00:47:29 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2ADD10FB2A
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:00:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B243C10E182
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:47:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C336061F6B;
- Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797292807;
- b=reJMW4haUg9TaZiJgeKYrgiQv5oo3LSWjgqKlnpqXJv3RAWwtgVlcFkv1Iz9vii0fZyd
- 3ZMuPUfS7nbd9uTc7s85MyrdxpRyIkKdhN3TTx3rJjZXtsc1PUrlw4q2e0IyfwW1eRwN6
- xLUSZwlQ07XuMOCSqsZFLv3ZwKAuvTxnYyTw2MZmzBwFgo6rYFHeFFf/HG9JXUr98m+ND
- yfEgUuLsvZwdVFX19tIwtQeh/PWRBEBb6m72nN4oVqAJJK6ECFaDZxB241n3yav/Hqs84
- VrOiSmG5LYjESUL/o2iyEnaJG5AkT/nxuk5HZf3wVVMNgXmhBLgg+IwOot+VdqKiuww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797292807;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
- X-Endpoint-Received;
- bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
- b=fsQGMpLqT/piEKbGjdl1gjDtthvGBZ2jcOsi3DshUvBH2InsMgx2Q1Nd2zDYgUhL6xPj
- DEY3EXpJ8jwIle8kzS0ZMI4TG3HDsG1EenjiDKYZKzw+4D830N36oR4pPq4JDQHhzszj/
- aQy9ndQjF6SrORiCYTvbjgcjGSJkAnIzOv7aX/2iKMbcbu9MzoF3+P6Vp9JCuvjrvyAaN
- 5rTe13jR1/fGH0rxdTpGZAEtx7173nuV/MJxqERbTgZfSt5CBccviEqMsWnHOTIyxk2tQ
- uyhuN8MgGG6ykNHcPR6XizVg5cgTiq7bXP+RJZe+jgp400um4FSKXyYGH1X6nyNhiEw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 1DAB11F01564;
- Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
- t=1797292807; bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
- h=From:Subject:Date:To:Cc;
- b=HA4dNKbZ0ritGpqEWcA285VfvjezO/oC8ww9GtIs/XsR1mDxHuNIWpbza6zMgHPbv
- Zx2iuYNyDXzdi5TPbGMA5vQ83iEFMcEvC1PmOpEjdzUpu6qukUHSzEScrVceD+EZnl
- Z3vXSp1ixsV9/qs5h1kVjL94DXL+Bw5YHS8VhVQk=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 6A4CF53DFF;
- Tue, 15 Dec 2026 00:00:04 +0000 (UTC)
-From: Alvin Sun <alvin.sun@linux.dev>
-Subject: [PATCH v8 0/9] drm/tyr: add VM and BO ioctl support
-Date: Tue, 15 Dec 2026 07:47:43 +0800
-Message-Id: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+ by tor.source.kernel.org (Postfix) with ESMTP id 8842E60CF6;
+ Tue, 15 Dec 2026 00:47:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B761F01564;
+ Tue, 15 Dec 2026 00:47:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797295641;
+ bh=pJ+67ZoRC3ryD/SijQRWIgbYCL0nINvFgkoHBDtN6Fs=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=TM/QQHi9KsWraU4XIFK2nnEN257DOrt2WkfYxeIY7LtHRz9Z57Hidi/q2nvY7To9Z
+ 2OOwh6FfbhjtYXkPsokBJdfmtDiPY179z+NFVzrBeSuEFmHxtgRWXciE/ZDcq0WRWS
+ SRkLg9ePLnKpzFbIqj2hUrbk54hv6Bf6wJ4TwVZOGP6Asnf5T5LWj+V6TAB9fE5RMD
+ 3orZwR3Ru41MRcNJTJkv3yCCNVZUUkPYYOtaoyz0Gx0f0P4mbUJTvyP3ecvoY+F4gJ
+ Wdb+hDt+eYp+XOpC7iX/gifbwUFHcabPFe9X0c667xpv62JXuut7gD3++SBLl6Oy9X
+ rSZGPeLj8ypbw==
+Message-ID: <sashiko-outbox-269724@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 6/9] drm/tyr: add BO creation and lookup helpers
+To: "Alvin Sun" <alvin.sun@linux.dev>
+Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261215-tyr-ioctls-v8-6-d37cfdea70e6@linux.dev>
+References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+ <20261215-tyr-ioctls-v8-6-d37cfdea70e6@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAB+AIGsC/2XR326DIBQG8FdpuB4NHAWlV32PpRf8nWRVN0Cja
- fruw7psGi8P5MdHvvNA0QZvI7qcHijY0Uffd3mo305IN7L7sNibPCMgwIkgFKc5YN/rdI/YUWI
- dMVo5yVEGSkaLVZCdbhZiQovDEBPu7JSW+69gnZ9eYe+3PDc+pj7Mr+yxWE5/Y0BsY8YCEwxcM
- OYUpdSw6+d8910fz7pDyztj+WcpAbKzZbYVKY2tKiMBioNlW1vtLMuWCeOsqLUi5Gj5v6Vk/2e
- erYJacOVAFVocbLWxADtbZVtIkI5DqYSAa5bDdDZ2RLfn2mOw30PeVVrLXJvXfdv6dDnJkuZFc
- eMUK2kWzx/L+zdE5QEAAA==
-X-Change-ID: 20260901-tyr-ioctls-f10ef0dcbfa6
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
- Alvin Sun <alvin.sun@linux.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=7181;
- i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=VSXhz21CPTHmdizj9KRy3sX4T23f9PHvrFO8DnGK8wo=;
- b=a88wJsos2mjNzbAV94brvwQcLeU7wa7RjkYmZTj6xL9Zpqqffmxfod4zEGMP5+ad1O1hcPx17
- 1zSuocXRaknALse4UJRpjzZRo9nd0AS0CKqgx0fY6HUYyOTTHTZGK0y
-X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
- pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
-X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
- auth_id=684
+Date: Tue, 15 Dec 2026 00:47:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,163 +50,158 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the VM and BO ioctls to the Tyr driver, aligning its userspace
-interface with Panthor.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/tyr: per-BO Devres in sg_table() causes O(N^2) IRQ-off
+  teardown
+- [Medium] drm/tyr: DRM_PANTHOR_BO_NO_MMAP bypassable via direct
+  drm_gem_mmap()
+- [Medium] drm/tyr: new_object() sets map_wc on DMA-coherent devices
+  without flush
+- [Medium] drm/tyr: eager bo.sg_table() in new_object() pins all BOs at
+  creation
+- [Low] drm/tyr: commit message omits 4096-to-PAGE_SIZE fix in
+  new_dummy_object()
+--
 
-The series is based on drm-rust-next, which carries the pinned
-registration data and the dma-buf import fixes it builds on.
+commit 2db13d7cc46b88cf932285cf9c76060b9b84732e
+Author: Alvin Sun <alvin.sun@linux.dev>
 
-The Panthor GEM and VM IGT tests pass on an RK3588S device. The group
-tests are not supported yet.
+drm/tyr: add BO creation and lookup helpers
 
-A branch with the full series is available at:
-https://gitlab.freedesktop.org/alvinsun039/linux/-/tree/tyr-ioctls
+This commit adds new_object(), lookup_handle(), and BoData::flags() in
+drivers/gpu/drm/tyr/gem.rs for the BO ioctls, and updates new_dummy_object()
+to use PAGE_SIZE instead of 4096.
 
-Signed-off-by: Ke Sun <sunke@kylinos.cn>
----
-Changes in v8:
-- Rebase onto drm-rust-next, which now has the va_bits clamp plus the
-  pinned registration data and dma-buf v4 merged, so the series has no
-  prerequisites (Deborah).
-- Drop the coherent flag and the DMA attribute patch, move the sg_table()
-  flush into the BO helpers, and make WB_MMAP a separate patch with a
-  creation-flags getter for BO_MMAP_OFFSET (Daniel, Deborah).
-- Return EBUSY when the VM pool is exhausted, as Panthor does (Deborah).
-- Simplify the VM pool: drop the stored device, call as_u32() before
-  acquire(), return Result from remove(), and report conflicts through
-  vm.dev() (Daniel).
-- task_size() returns size_t; widen with from_safe_cast()/from_u64() at
-  the call sites (Daniel).
-- Copy the VM_BIND ops into a pre-sized KVVec after validating the VM id
-  (sashiko, Deborah).
-- Keep the Arc<Vm> across the ops copy, so a concurrent VM_DESTROY plus
-  VM_CREATE cannot redirect the ops to a new VM.
-- Mark the VM unusable when a VM_BIND operation fails (sashiko).
-- Rewrite the VA layout and VM ioctl commit messages (Daniel).
-- Link to v7: https://patch.msgid.link/20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev
+> diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+> index a1840ae810946..a4ee354cf3945 100644
+> --- a/drivers/gpu/drm/tyr/gem.rs
+> +++ b/drivers/gpu/drm/tyr/gem.rs
 
-Changes in v7:
-- Rebase onto v3 of Danilo's lifetime-parameterized DRM File private
-  data series and v3 of his WaitQueue series.
-- Fix IdPool 32-bit off-by-one in VmPool::new(): size the pool with
-  IdPool::with_capacity(MAX_VMS_PER_FILE + 1) so all 32 VMs can be
-  allocated on 32-bit builds.
-- Fix a vm_bo leak in map_bo_range() when VM_BIND races with VM
-  teardown: run the deferred GPUVM BO cleanup even when the bind is
-  rejected, so the orphaned vm_bo is always flushed.
-- Link to v6: https://patch.msgid.link/20261109-tyr-ioctls-v6-0-b2896bf2b3c9@kylinos.cn
+[ ... ]
 
-Changes in v6:
-- Rebase onto v2 of Danilo's lifetime-parameterized DRM File private
-  data series and use the Driver::File<'a> associated type instead of
-  ForLt.
-- Drop the unrelated Firmware::new closure rework from the VM
-  specifications patch (Deborah).
-- Merge the write-combine and WB_MMAP patches into one, with the full
-  should_map_wc() helper in a single place (Deborah).
-- Accept DRM_PANTHOR_BO_WB_MMAP directly in the BO_CREATE patch,
-  reject NO_MMAP combined with WB_MMAP, and return EOPNOTSUPP for
-  unsupported requests such as an exclusive VM (Deborah).
-- Pass the bound device from file.inner_with() to new_object() and
-  drop the unsafe as_bound() access (Deborah).
-- Expose all three DmaAttr values as constants instead of providing
-  is_coherent() (Deborah).
-- Validate the VM id before the empty-ops early return in VM_BIND and
-  reject sync objects before the size check, as in Panthor (Deborah).
-- Require an exact ops stride for now, use from_safe_cast for the id
-  and size conversions, and add TODO notes for variable strides and
-  zerocopy FromBytes (Deborah).
-- Link to v5: https://patch.msgid.link/20261027-tyr-ioctls-v5-0-59dfe98cb003@kylinos.cn
+> @@ -54,11 +69,49 @@ fn create_imported(_dev: &TyrDrmDevice, _size: usize)=
+ -> impl PinInit<Self, Erro
+>  /// Type alias for Tyr GEM buffer objects.
+>  pub(crate) type Bo =3D gem::shmem::Object<BoData>;
+> =20
+> +/// Create a new GEM buffer object.
+> +#[expect(dead_code)]
+> +pub(crate) fn new_object(
+> +    ddev: &TyrDrmDevice,
+> +    pdev: &Device<Bound>,
+> +    size: usize,
+> +    flags: u32,
+> +) -> Result<ARef<Bo>> {
+> +    if size =3D=3D 0 {
+> +        return Err(EINVAL);
+> +    }
+> +
+> +    let aligned_size =3D size.checked_next_multiple_of(PAGE_SIZE).ok_or(=
+EINVAL)?;
+> +
+> +    let bo =3D Bo::new(
+> +        ddev,
+> +        aligned_size,
+> +        shmem::ObjectConfig {
+> +            map_wc: true,
+> +            parent_resv_obj: None,
+> +        },
+> +        BoCreateArgs { flags },
+> +    )?;
 
-Changes in v5:
-- Replace the mm-based task_size() (always returned 0) with Sami's
-  CurrentTask::task_size() implementation (Deborah, Alice).
-- Use from_safe_cast() for the id conversions and annotate the AddError
-  fields so the VM pool patch compiles on its own (Deborah).
-- Store a clone on pool conflicts and return the caller's VM instead of
-  expect()-ing (Deborah).
-- Drop the redundant project() in PinnedDrop (Deborah).
-- Fix the rustfmt issues found in the series (Deborah).
-- Link to v4: https://patch.msgid.link/20261020-tyr-ioctls-v4-0-704de77da223@kylinos.cn
+[Severity: Medium]
+Can userspace bypass DRM_PANTHOR_BO_NO_MMAP by calling mmap(2) directly on
+the DRM fd?
 
-Changes in v4:
-- Rework VmPool teardown: add() returns an AddError the caller owns,
-  a conflicting stored VM is killed with EBUSY, and remove() kills
-  before the ID is reused (Daniel, Deborah).
-- Wrap dev_dma_attr in a DmaAttr type with dma_attr()/is_coherent()
-  and rename the patch accordingly (Danilo).
-- Fetch the sg_table unconditionally in new_object() and drop the
-  conditional flush call (Daniel).
-- Use dev_dbg!() instead of dev_err!() for user-input validation and
-  EOPNOTSUPP for the async VM_BIND path (Daniel).
-- Drop the pr_err!() calls from the VM specification patch (Daniel).
-- Link to v3: https://patch.msgid.link/20260929-tyr-ioctls-v3-0-26955fb111d5@kylinos.cn
+Bo::new() calls drm_gem_shmem_init() -> drm_gem_create_mmap_offset(), which
+assigns a sequential fake VMA offset regardless of flags, and handle
+creation authorizes the file with drm_vma_node_allow().  Because
+gem::shmem::Object::VTABLE sets mmap to drm_gem_shmem_object_mmap without
+checking BoData::flags(), a process can bracket the offset and CPU-map a
+NO_MMAP buffer directly.  panthor rejects DRM_PANTHOR_BO_NO_MMAP in
+panthor_gem_mmap() as well as in BO_MMAP_OFFSET.
 
-Changes in v3:
-- Drop the VmOwner wrapper and kill VMs explicitly on destroy and
-  file close (Deborah).
-- Add Sami Tolvanen's buffer cache-management patches: coherent
-  devices map buffers cached, write-combine buffers flush at
-  creation, and BO_CREATE accepts WB_MMAP.
-- Drop the new_dummy_object refactor; the dummy object stays a direct
-  Bo::new since new_object now fetches the sgtable for write-combine
-  buffers.
-- Document the LargeSizeConstants trait in the sizes patch (Miguel).
-- Misc commit message and comment cleanups.
-- Link to v2: https://lore.kernel.org/r/20260908-tyr-ioctls-v2-0-88bea777df67@kylinos.cn
+> +
+> +    // The pages are zeroed through write-back mappings, leaving stale z=
+ero
+> +    // lines in the CPU caches; a later eviction would clobber write-com=
+bine
+> +    // data. sg_table() lets the DMA API clean them on non-coherent devi=
+ces.
+> +    bo.sg_table(pdev)?;
 
-Changes in v2:
-- Fold the VM pool into vm.rs and cap it at 32 VMs per file (Deborah).
-- Add VmOwner so a VM is killed exactly once on drop, regardless of
-  remaining references (Daniel).
-- Replace the VmSpec enum with new_for_fw()/new_for_user()
-  constructors (Daniel).
-- Parse VM_BIND op types via VmBindOpType and use the kernel
-  Atomic<bool> for the unusable flag (Daniel).
-- Use PAGE_SIZE for the dummy object size (Daniel).
-- Rename BoData::create_flags() to flags() (Daniel).
-- Report VA-split failures with dev_err! at the caller.
-- Link to v1: https://lore.kernel.org/r/20260902-tyr-ioctls-v1-0-e0fdbf8bd108@kylinos.cn
+[Severity: Medium]
+Can setting map_wc unconditionally corrupt buffers on DMA-coherent
+platforms?
 
----
-Alvin Sun (8):
-      rust: sizes: add SZ_4G constant
-      rust: sync: arc: relax `ForeignOwnable` for `Arc<T>`
-      drm/tyr: add per-file VM pool
-      drm/tyr: add VA layouts for the MCU VM and user VMs
-      drm/tyr: add BO creation and lookup helpers
-      drm/tyr: honor the WB_MMAP BO flag
-      drm/tyr: add VM-related ioctls
-      drm/tyr: add BO-related ioctls
+bo.sg_table(pdev) calls dma_map_sgtable(), which skips
+arch_sync_dma_for_device() when dev_is_dma_coherent(dev) is true.  The
+arm,mali-valhall-csf binding permits dma-coherent devices and probe() does
+not reject them, so dirty zero cache lines from shmem page allocation are
+left in the CPU caches and a later eviction can overwrite write-combine
+writes with zeros.  Checking dev_is_dma_coherent() and disabling map_wc on
+coherent devices (as panthor's should_map_wc() does) would avoid this.
 
-Sami Tolvanen (1):
-      rust: task: add task_size()
+[Severity: Medium]
+Should bo.sg_table(pdev) be deferred instead of pinning every BO at
+creation time?
 
- drivers/gpu/drm/tyr/driver.rs   |  10 +-
- drivers/gpu/drm/tyr/file.rs     | 390 +++++++++++++++++++++++++++++++++++++++-
- drivers/gpu/drm/tyr/fw.rs       |   3 +-
- drivers/gpu/drm/tyr/gem.rs      |  60 ++++++-
- drivers/gpu/drm/tyr/vm.rs       | 370 ++++++++++++++++++++++++++++++++++++--
- rust/bindings/bindings_helper.h |   1 +
- rust/helpers/task.c             |   6 +
- rust/kernel/sizes.rs            |  12 ++
- rust/kernel/sync/arc.rs         |  12 +-
- rust/kernel/task.rs             |  12 ++
- 10 files changed, 839 insertions(+), 37 deletions(-)
----
-base-commit: a419016dfb5419993790b900be28ab9ef88b601e
-change-id: 20260901-tyr-ioctls-f10ef0dcbfa6
+drm_gem_shmem_get_pages_sgt_locked() synchronously allocates, zeroes, pins,
+and DMA-maps all pages across aligned_size, which breaks lazy allocation
+and adds O(size) stalls to BO creation.  This runs even for
+DRM_PANTHOR_BO_NO_MMAP or unmapped BOs that will not be CPU-mapped, while
+GPU mapping in GpuVmData::sm_step_map() already fetches sg_table() lazily.
 
-Best regards,
---  
-Alvin Sun <alvin.sun@linux.dev>
+[Severity: High]
+Can calling bo.sg_table(pdev) per userspace BO cause O(N^2) IRQ-disabled
+stalls on teardown?
 
+Object::sg_table() registers a Devres node on pdev->devres_head for each
+BO.  When a BO is freed, Devres::drop() -> devres_node_remove() takes
+pdev->devres_lock with IRQs disabled and walks dev->devres_head in reverse:
 
+drivers/base/devres.c:devres_node_remove() {
+    ...
+	guard(spinlock_irqsave)(&dev->devres_lock);
+	list_for_each_entry_reverse(__node, &dev->devres_head, entry) {
+		if (__node =3D=3D node) {
+			list_del_init(&node->entry);
+    ...
+}
+
+On fd close, drm_gem_release() destroys handles in ascending ID order
+(oldest BO first, at the head of devres_head), hitting the O(N^2) worst
+case.  An unprivileged render-node client that allocates many small BOs and
+closes the fd can hold pdev->devres_lock with IRQs off long enough to cause
+severe interrupt latency or lockups.
+
+[ ... ]
+
+>  /// Creates a dummy GEM object to serve as the root of a GPUVM.
+>  pub(crate) fn new_dummy_object(ddev: &TyrDrmDevice) -> Result<ARef<Bo>> {
+>      let bo =3D Bo::new(
+>          ddev,
+> -        4096,
+> +        PAGE_SIZE,
+
+[Severity: Low]
+Should this change to new_dummy_object() be mentioned in the commit message
+or split into a separate patch?
+
+Because drm_gem_private_object_init() enforces PAGE_SIZE alignment with
+BUG_ON(), changing 4096 to PAGE_SIZE is a functional fix for 16 KiB and
+64 KiB page-size kernels rather than a cosmetic cleanup.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-tyr-ioctls=
+-v8-0-d37cfdea70e6@linux.dev?part=3D6
