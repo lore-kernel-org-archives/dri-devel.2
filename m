@@ -2,103 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95307606A32C
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C25606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLp0npcu
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qX+2Nvvd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0340310ED07;
-	Tue, 15 Dec 2026 16:14:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B024010ED07
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:14:50 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4E255423DE;
- Tue, 15 Dec 2026 16:14:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC4C1F00936;
- Tue, 15 Dec 2026 16:14:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797351290;
- bh=R77oWq6iTNi/qar5oPmukwLtuIE00JqIvg5tJUB6Bzw=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=VLp0npcu7LWq3f+2pOqyzBbngeXt3A2fR/mRWK1yrCNl0ZhewtiM5Eyi4MX8h8hz5
- kfGXczCkPrlse0t55JbWbL6Zjld+10g3ywX+pj/T2cZsmNUF2dp6vXlIadrMPULgJX
- TvVmUPwc5guEnErctYYpxRrWvIVw6eYaQEclDAfB+Uud1Ct9myE1F/M69eK/1k2aok
- XVRfsxnZL1wtB0gbVQv2YychhI8cX5uDe/195hPSzsCDFiKrtXgiiBKvRmp/tgkxeP
- j2j6NLugxKVFKzg6/mL9icRWNtzk/mlFFgKPoDP/uwIoJo+557Q8Xi2R2T2v1T5uq8
- IINjDVUxmNv6g==
-Message-ID: <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
-Date: Tue, 15 Dec 2026 17:14:39 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7DEF810E8B4;
+	Tue, 15 Dec 2026 16:19:37 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 136EA112009
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:19:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797351569;
+ bh=/1/bQ58sIKevMXfQ7dtqWifvs5htpk5EH7sqg4L/f5Y=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=qX+2NvvdnSZVI9C2HlxoncM8G1RthpmNtLfaDjuMuhhoKuZljW8UK7YS7McyMPdpl
+ UmSnCNPrDfsY5gx4oynuYnA9Pv1AQR1pSBeKFZF7ubFZ2DogbG1grm9Lb7UHU1+83J
+ TZyPPJ8dEcH4eOVN2CyAN3pyu9AYCw/pH22aJR/nJxRkrPjRi++CpmbAhvRemTeRM5
+ 7GqHRfab+AatdHnjCzkqZdVHgqc6J70lDYeA+1QCyKHiZW3tPBAzG15qjxhqOHoBwS
+ ULFza6FgUenXJanfJ8FBpYo3KzXt+k0S7MLsh+KDnzZuNSUfZy1nWuuWTbPensbquM
+ l+Lbqd1Fzgaag==
+Received: from fedora-25.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id F10CB17E05BD;
+ Tue, 15 Dec 2026 17:19:28 +0100 (CET)
+Date: Tue, 15 Dec 2026 17:19:20 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Liviu Dudau <liviu.dudau@arm.com>
+Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
+ Karunika Choo <karunika.choo@arm.com>, Lukas Zapolskas
+ <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>, Daniel
+ Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
+ Laura Nao <laura.nao@collabora.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] drm/panthor: Don't disclose the fault physical address.
+Message-ID: <20261215171920.746a0ccc@fedora-25.home>
+In-Reply-To: <20261215153339.509670-1-liviu.dudau@arm.com>
+References: <20261215153339.509670-1-liviu.dudau@arm.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Ding Feng <dingf3ng@gmail.com>, Andrew Morton <akpm@linux-foundation.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215142008.23424-1-dingf3ng@gmail.com>
- <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,31 +60,83 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 15:55, Christian König wrote:
-> On 12/15/26 15:20, Ding Feng wrote:
->> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
->> know whether its caller is going to write to them. udmabuf does, and so does
->> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
->> file is open for writing, and iommufd does not check the write seals.
->>
->> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
->> new shared writable mapping apply: the call fails with EACCES if the file is
->> not open for writing, and with EPERM if it is sealed against writing.
+On Tue, 15 Dec 2026 15:33:39 +0000
+Liviu Dudau <liviu.dudau@arm.com> wrote:
+
+> GPU_FAULTADDRESS register contains the physical address of
+> the instruction that caused a global fault. Printing that
+> in the kernel log is a security issue.
 > 
-> I think we should just always assume that the pinned memory will be written.
+> In addition, on GPUs before v15 the information reported when
+> a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
+> should not be trusted.
+> 
+> Fix for CVE-2025-14818.
+> 
+> Fixes: 5cd894e258c4 ("drm/panthor: Add the GPU logical block")
+> Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
+> ---
+> Changes in v3:
+> - Use a switch instead of bit mask, as pointed out by sashiko.
+> - Link to v2: https://lore.kernel.org/dri-devel/20261215141602.489845-1-liviu.dudau@arm.com
+> 
+> Changes in v2:
+> - Don't read the address at all, printing it is a security issue anyway
 
-Yeah, that's what I would want as well, if we can do that.
+Ah, yeah, I was confusing the trace we have in panthor_mmu.c with this
+one. Indeed, there's no good reason for printing the address here.
 
-Does iommufd have weird use cases?
+> - Add a mask with the expected types of faults, print a warning if
+>   we see other types.
+> - Link to v1: https://lore.kernel.org/dri-devel/20261211174144.259762-1-liviu.dudau@arm.com
+> 
+> ---
+>  drivers/gpu/drm/panthor/panthor_gpu.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+> index 2e1b00e86cdea..ea9cb9b53e1e7 100644
+> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
+> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+> @@ -102,11 +102,20 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
+>  
+>  	if (status & GPU_IRQ_FAULT) {
+>  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
+> -		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+> -
+> -		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
+> -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
+> -			 address);
+> +		u32 exception_type = fault_status & 0xFF;
+> +
+> +		switch (exception_type) {
+> +		case DRM_PANTHOR_EXCEPTION_GPU_BUS_FAULT:
+> +		case DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT:
+> +		case DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT:
+> +		case DRM_PANTHOR_EXCEPTION_SYS_SHAREABILITY_FAULT:
+> +			drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s)\n",
+> +				 fault_status, panthor_exception_name(ptdev, exception_type));
+> +			break;
+> +		default:
+> +			drm_warn(&ptdev->base, "Unexpected GPU Fault 0x%08x (%s)\n",
+> +				 fault_status, panthor_exception_name(ptdev, exception_type));
 
--- 
-Cheers,
+Let's add a break here, for consistency.
 
-David
+Other than that, this is
+
+Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+
+> +		}
+>  	}
+>  	if (status & GPU_IRQ_PROTM_FAULT)
+>  		drm_warn(&ptdev->base, "GPU Fault in protected mode\n");
+
