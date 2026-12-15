@@ -2,80 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA40606A327
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cBOkQ7fz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BA3606A324
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:41 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 545CA11252F;
-	Wed, 16 Dec 2026 08:34:32 +0000 (UTC)
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com
- [209.85.216.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ADA6711252F
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:34:25 +0000 (UTC)
-Received: by mail-pj1-f50.google.com with SMTP id
- 98e67ed59e1d1-3b413f6dda6so131097a91.2
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797410065; x=1798014865; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ztdnld67e1dcBh93BUvdXF68127hk0OntJ0VEN8LhIA=;
- b=cBOkQ7fz0iRCLLJOn1D206SNaR6mS0ZGLYh3MPUIpXPFXxNi/b1AKJAj/rhus6oQOa
- gfiUn/OfgT4D+xIuDrGB+0ATyBDCEyQU2nxcSZXUnajG8tpjbUNJ1mcRa9XG2Ol66F7M
- CoMt6AOX3xzb9J3zPh0xDdXtwRrCOIDBIlEaU/UOj+aXLlHfJS3v3xHauH2w2VfTsbk2
- 2m7Cdnfc0iNi6oOS3bPCNfam28GEjHAgltUDarYNTmF+goCT3yZFtO7YbKE/xnW97E25
- h5Pz86oY6/0006a4g7tM78fv2M7lfk27WLd7SNzGdNhA1UAJY/yaqvMSpwYBzOUkDHTk
- 6gyA==
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1014A11254F;
+	Wed, 16 Dec 2026 08:34:38 +0000 (UTC)
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
+ [209.85.221.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F72910FD5A
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:36:16 +0000 (UTC)
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-490d59c3edaso398334f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:36:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797410065; x=1798014865;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ztdnld67e1dcBh93BUvdXF68127hk0OntJ0VEN8LhIA=;
- b=fJliWRKUlDYmAG4BEAtyYaOScWOAZH4LzNvFomni/ArdAjnn7EDiAaOadPjJDV6WVo
- X+MMTif9x44+yGoTva/vmsVzlIpBDYF1DKc46wRYnF5ROyZOnFZBHK4ErigzcakGibF/
- v2ygoICt7Txe4y3waFAHMdu6f+lyKcETVqIDdCgm7cBbRGCMos62MZCsrzC3c5ffuo/A
- cr0q6UkUHTCMTZqH9lBhLde44gCI8Ra2DUC085m0j3pplyQGE1NTkw74NFxhLu16OJ7R
- PTn6JfW1C5XZGJFgnrDKYNZ1WnTnruTToRg8In6Q403uoxsH/AZjkrXPC0TrUtL5ZYYP
- cNsg==
+ d=1e100.net; s=20260707; t=1797330975; x=1797935775;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=gO1UMmwalhe0d5H8BFHnZnSCrJBS3E4B8UACK1iFO+I=;
+ b=mtE12d3jTC6BkuKyoCWpZTe5mT4fW2sWODpiJRynKa5K7KUWpAO9E06C348P7ViV+E
+ LU26MTVwCGhP0cMKDZD9hSDB86gN9NspayOfVPD3D9rhcwerxYYpjSR75usD/Ql9vok4
+ rBOOIpwPi6NCvonMVCrW7e26WT8LKXnKpTUBO075tevXsHRxi1hSOj39+x1OSVWmBoJO
+ 5FDgttW+3DXRt33frcXRWT1wl30mRHrB/5nwbCEeqy7bsK6Z0p0bvYo5nxz0ekPQJQlN
+ 6/rst479XmD66Jo7J9Iku1RCVs/DMN4mJ+JIH8j74fc7U4/phuc67NScWlQh9e6KR161
+ +JfQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEcsKqBWlM69/z8ZzijADwSVYf1hYJtGcUFhozt3yCNvNabX1Fg3arVIl6lyl1wz5CVeP4Opfv+N2o=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH1SCs+AtU4Ezopuz4uSPSQfFnwttYMd4A9Hqub1oRxFhMzqFFt
- dsN+6BkwpJmacCA49MgLN8cFlwod9WXFjtTDyKvPM2wGNHEZulOKQ6hk
-X-Gm-Gg: AZFdTZfZeDfb6mCSic44sxWIE8d/Dx89dZc4juVVrGS8K6EfnPlkWpJGnXiS0sBiKOD
- OLxqistkUPn2zpgusZVJhiUNq9bo5+0lQ/7L1Iyef6vQ2H/dAWOw3knzH5hO/4gTMK1Xt4Rw6XA
- srwYcfN3e6m/6u1VEc57tO3EMoErmNoK4tqX9QcxUOzLIS8mPBQeEzBPTsT57o7lneX1e7x86n2
- dgahikizEZJLiTKHFeC7G1gOV00F0xuRe1dAKms6SFHyzMtYPnsdTlk0C9rA934KZPrbuQfROhr
- 8DyZDuyFsxm40VbJGcYxro66E4yus3MgQ9CNmweXUE7PmywPA+PxjBKDRbdzQRabdQpYbYlkd7x
- y2karwfx2Q3+1iM0uVtiTYOufs0a00Y0bDG1SArFteqqMMssnAIUYE5ZXr1JetEu35RF0X9frNZ
- gCB0gbZUlQn+YyMj9zKgp9NjFSDE8vy4Zu4k7O5tQAQ+sOiPB9oN+T0r6mzWmuuJs6YfB6G4/7n
- vjaduX+2hHB6MKQN+aPOupbhN9ELaNlPvBMmYLo5oAoR5oRPUAVpvTrZ1RCTohoOksXi0K4sQXL
- RZciH3ShsXuy7ofgzj7ygMfaxiCkBVZUSVDpKLGy0Ofl2sw=
-X-Received: by 2002:a17:90b:394b:b0:3b8:b407:300 with SMTP id
- 98e67ed59e1d1-3b946057994mr3402845a91.4.1797410065078; 
- Wed, 16 Dec 2026 00:34:25 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9352ef9b5sm8922277a91.11.2026.12.16.00.34.22
+ AL+hErHDObPs35WmlW02JzzHwJdwuxNdVeXxMpC82pY94GMZiC5AUz4wPh6UOYu4BfGpIHOlMHcU2qFdnHs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGkmuZWvcxuYLPStpaKDrnufMwUf49LGVZGR865c4kQ3ys4zNER
+ xgauwXxMl6hjzfJgLMfov36hcQYq7Jo+jSQUyqzv6E138wDKabu7ZPcw
+X-Gm-Gg: AZFdTZfFWUTwk5NyE47XtqU5NOSIJXj8CIKByH0RtOJJCrzbZHzbEooMHuJOuhcowxa
+ eSO1Z3h8Pc+gfgRScaiZscea9gNWYJqr0UIvp/YJh9uZ4rBFjJeGfJp3G2H6e8O0B8Q9MpEsmvO
+ gst+wd9NP8NfGuDDAa2lAlVPoVCwrtVmHNzEs2SetGhZopy3UzeeRirGWVQOc3d7ZuurbNssO8w
+ rPMNxLkTEEWfSTlKrsHcveZPpbrBP1zIo6YJmpLB/LK5ufIupZRwzjr8KgTAjmSxFPUOytxY/la
+ DkaTTV8Jb04a6IjIlNpIMSDYraB54W8u2fhibHXmijaloNHg++1mBQpaEfzzXkHloHbWAlrL0+J
+ gmJvOF+KmMzZ0IOhkpJcW3BXpdXrP0k7Hdgy2fhXjmJo/L8ntn82e/geGn9LzlpoAn4EBSb2xiv
+ zs+1SmvgWwWJgLJjKq9+paGfxIAU+lduth7HcRHjbZkYSEofhziUrp56S+U33cjiRxRraA1Jejj
+ XinHBXrE/V9yxnIKopkc0vG3R3iBGkdq4c6CvHfFwThY/5sjaF0JfAQIzlDMcPLTKg8qy6v7uo0
+ gkotSUJ/rNsTRAqEXYKWIcmyKBKRUWVMvopHO5jQj2BumE0yzALYs4zTqRhff3mWJP7nbBvBS00
+ tnx8Eya6XYNrqmeA+h8efnR+k
+X-Received: by 2002:a5d:6f11:0:b0:4e4:634a:d33e with SMTP id
+ ffacd0b85a97d-4e90bad0f1fmr3476226f8f.19.1797330974612; 
+ Tue, 15 Dec 2026 02:36:14 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e977cf782asm2611452f8f.6.2026.12.15.02.36.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 00:34:24 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, Sidong Yang <sidong.yang@furiosa.ai>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Li Sheng <wirsbf@gmail.com>
-Subject: Re: [PATCH] accel/rocket: Fix iommu_map_sgtable() return value
- handling
-Date: Wed, 16 Dec 2026 16:34:20 +0800
-Message-ID: <20261216083420.2924920-1-wirsbf@gmail.com>
+ Tue, 15 Dec 2026 02:36:14 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>,
+ =?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org
+Subject: [PATCH 0/3] arm64: dts: amlogic: t7: add the Mali GPU
+Date: Tue, 15 Dec 2026 10:36:08 +0000
+Message-ID: <20261215103611.49320-1-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216081908.2909797-1-wirsbf@gmail.com>
-References: <20261216081908.2909797-1-wirsbf@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Wed, 16 Dec 2026 08:34:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,19 +83,41 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Please disregard/drop this patch -- I just noticed Sidong Yang already
-posted a fix for the same issue on Dec 4:
+The Amlogic T7 has a Mali-G52 GPU, like the G12A. Panfrost runs it
+with the G12A power-up sequence, so the T7 compatible falls back to
+the G12A one, and no driver change is needed.
 
-  https://lore.kernel.org/all/20261204174009.274509-2-sidong.yang@furiosa.ai/
+These patches were also part of the T7 display RFC [1]. They do not
+depend on the display patches, so they are sent alone. Since the RFC,
+the &mali node of the VIM4 is in alphabetical order.
 
-Sorry for the noise!
+Tested on a Khadas VIM4 on next-20261211, with the display RFC on top
+and the PWM clock fix [2], as the GPU supply is a PWM regulator. A
+Plasma desktop runs on Panfrost: no GPU fault over six display
+manager restarts, and devfreq switches between 250 and 800 MHz.
 
-Best regards,
-Li Sheng
+[1] https://lore.kernel.org/all/20261213100421.907799-1-tanure@linux.com/
+[2] https://lore.kernel.org/all/20261202115324.269132-1-tanure@linux.com/
+
+Lucas Tanure (3):
+  dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
+  arm64: dts: amlogic: t7: add the Mali GPU
+  arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+
+ .../bindings/gpu/arm,mali-bifrost.yaml        |  4 ++
+ .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts |  5 ++
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi   | 64 +++++++++++++++++++
+ 3 files changed, 73 insertions(+)
+
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.56.1
+
