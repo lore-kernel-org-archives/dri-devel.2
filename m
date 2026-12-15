@@ -2,90 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A108606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 09:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E8F606A32D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 09:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko4ZQW7X
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pYtR1Q8c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 063AA10FCED;
-	Tue, 15 Dec 2026 09:32:35 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BAF3110E5A6;
- Tue, 15 Dec 2026 09:32:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3EC3961C72;
- Tue, 15 Dec 2026 09:32:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797327128;
- b=d+b4Rss7i7gsN1YF1kH8lygyyfVmp4KhSUMNeaM5udV8/rzBAmW63Ckif7pUoQUBCRvl
- +0zXCEX+xnlXNkHFNm6X11CZIbKtSsKZBV9HAWeIYNcDXO9jpV1fiGcKrviD1VELn91yx
- dxEXA08NlYNiGgHuZq6YP58mnPrAbu8WQNHr4bmGFJ8YgNA47BGFnXt+DYul9+KFftM0L
- bi29QvIcrcR1tcH4pNWhb/nvkerBqfU8Pqy3WNwjOjLxDWnzpHTzYEWp1yF5NvIa6Mr2H
- hZHRuIVgZXEnMd2TxHodztO/aJuu4qBhrqZdiNPWGX+4BTuarcpFbeXutKsVN60nX+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797327128;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
- b=dMHX/5opFKcMR0oj8BOhrFU3vWpNvcgC/AG8yrQ5O52Lz4btzCrN9wpWQm1az38DjXRx
- n1SWrczw38nR2d7v3kBbQiNuycHLh/iniolQttXdw2ekektGYrs3eXrn+TkIn8OzbaF++
- QLnE9q9lTdHr9x2aP4rzMgW8yTW0cliHj/Z3XPEhbVBOAPR85joN1GxKwak4UgEteWwdg
- mkzinpxJh2TC60mkKuzkpGwxpOK6V/fWAZtdb1zMAJAH1cSbq+TVEjqGH97cpv+noWi5e
- 4KBx4T6OHMC8RHHTqXm16rPyNUA707AHmsvwjLnhJ9BwIwI6O+iX3iD3DQ9i8vbWu6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 40C371F01569;
- Tue, 15 Dec 2026 09:32:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797327127;
- bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ko4ZQW7XGhIW+yc+0LHJDcyev6vmWWIPuSV6R6AbeJUpAuu9rrnNQjpQfV1xnQKBE
- 7jDMyXCxBmSaJ2g20oUcdNnKXV3dFV/23js4oMKIt9yPwljv6CB16TQv9QTPLNfUGO
- EZItyIxO/4PrGK5rm0YXQLQ4hVXmXs/bh31R0dXKL57MSre+oQx+asq4JzmpAWqLHI
- +AbJMXWUvyAHkWO11K/WVHIgq9qPW9tslKcK17JpzD/0F7kD+w+8UQkyGA7cF5OPQi
- 2iwtEXK/FL9hJ3z153ljo/znxbhm9nrA3eOq3uUCf+MjiTXrtG7EvCrpQquwzTOI+1
- VKW0m2ynR+uMg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C12D55408F;
- Tue, 15 Dec 2026 09:32:06 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Tue, 15 Dec 2026 04:30:47 -0500
-Subject: [PATCH v5 5/5] drm/amd/pm: stop disabling overdrive on Carrizo and
- Stoney
+	by gabe.freedesktop.org (Postfix) with ESMTP id E194B10FCF0;
+	Tue, 15 Dec 2026 09:34:11 +0000 (UTC)
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com
+ [209.85.128.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A86D210FCE9
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:34:05 +0000 (UTC)
+Received: by mail-yw1-f171.google.com with SMTP id
+ 00721157ae682-8b5e346b658so5548377b3.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 01:34:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797327245; cv=none;
+ d=google.com; s=arc-20260327;
+ b=AqSBcgYt4pViVP/3mk/cyQf8rhJZtnAFisxLlftIlPtp22yyv55XWrBU7Zn8FYfK2I
+ 5MVJAvv7nT7s+9m2VpONMQ+vv7E+uY7eC4bOLiuv9L4W2LPv+rSkJTg9ssPQ2BbagHeO
+ y/vDl4bcY0+NgtueoCdS1KLI2+vESJm4TVRd2tfVj9PKCD3J6T/C5aYtqJewWSS2IXaG
+ Ny1XwSJxtBjAxmYPqzzV9FciWsziAYxv1R2rRfDHNsWDUOWzxvJYWb58v/gDiuBEZDmu
+ ngo87TbbgZcTrvi2vEcBBc/8qAoFISqz92psCD85TIKSMwegcctcAGFbb8mFSBSIHhhJ
+ Fipw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=SrfKmX1Df801EG4JM5RdGxEtq61hOakA8firG7T+AL8=;
+ fh=/nvkpswoo733od0799rOVwTl9mNXU/vhoVY8oMFkXMw=;
+ b=eyeBEMYEqldveLPXrVSN8EzQA7I9zHh/VcH+Qqovjft3S7BGWYtvlCx9GPrzJ1SXbB
+ LP1ta/d0Jy6o4Q9ipVw80TmYFZx3YVLskkqVCR3rKlwT6KzbSgbXEhkpS6c76QuCpkql
+ qdUqp8p/k+qesThUL/z+GIT6WwYDy3QcjJ9HJJhdsg3w6UDWPZpIdlLBHxzI07+tWyH5
+ rcWj+f37JjjCx/fiHFjpWnnnh2v1jXRY5OHMKVmVkIkfgkFygOOcWTth2bGHx1cAGYrq
+ h8irJ/olay+d00q6g+yU9vgkFkQr/eBRDBLrI71EdTK+p2aWn+yuNIU+wTE5kfg9qekm
+ Ngdg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797327245; x=1797932045; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=SrfKmX1Df801EG4JM5RdGxEtq61hOakA8firG7T+AL8=;
+ b=pYtR1Q8cNOrYrys4QPt6jlo3dWhzjPdYmyDKu4ZElWhZePOmS5gD2bfUSOf8UWuglJ
+ da2cbnowR0FQb9VcXecJT3smk5rnx0YsGcT+DRyhBum3riRf5mMb+XBhrvibOBOY7rVq
+ 8Ih5m7ZXED/Uz9JEf+P1etuoKmHgrokRXVLwQh79lPCsHQ3fQI2BPqtGsxE2DlVf5R2f
+ 625GTGwU8uPEUzVQCNMNV5rsV49W1OWfWLdmJXDTOthAJdQfuxXUuNhOQgq+WwZylCbq
+ +7RvWUPsUQs/zOHdXexlnVoXdanvVWcnwEr7CCMX6uM4WhVZ8XqZeZ9iyzcGVJK57vQ6
+ StHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797327245; x=1797932045;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=SrfKmX1Df801EG4JM5RdGxEtq61hOakA8firG7T+AL8=;
+ b=W5zSV7ELQW6ZQHrYIFQJHOQfygOZdeQnAMzHypSxuFUJGwhKTZyg2NuGVcR6RPmmN0
+ pnPyLkDJX0P9PyD7JHECIp8IYi6jTZsptDjpHrqmUqPawTJA+W/0SECx81IhPPPp251P
+ jiX4jNr+JKcpNq64irT5jTXxsNAKR0uWLG5uWmMz/g72eZW81Pq1To+JNSswvSFDlUBO
+ z48ZYFH0+0m2yXS1vcRXfM2B6DTBRW8lbjdHw6qjSlshod67zbn+EdHkseVUyX1no6O2
+ xejy5YjL8NcAvAQNfU3tUS4hYvsf34NUf8xKnWZFV1+QDwJBequB1vfqWMnJW/WIQsCw
+ oB2w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH9/fnoqaqSwYsm767u7KM+Tesmszl2Ud0s64NhkMYfJTiJZtVQJ81driCj9VJyj6vQ8WBR74vQFGI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFeVvdyeKXhOz21BS7+s1DZbYRmw7J2v0y0Pk1mbgfR2QH8M1cD
+ ba++j7Hqg6BiK9tyfr9G6FT/k1K+HdSxCZfntqeWMATGbkwe0VQ1HpMnS4QTwN17URgNrhOho62
+ U5LmuPhOdmRNCdnd4BZZhNIfBn57tqT9nTXhlA4YRgw==
+X-Gm-Gg: AZFdTZeUVWXb+gjGpOqSVuwUhH3TFU2yoFEKX3LjP4lXgubDut89YcVvC6jCDLA9PbJ
+ jF8HmbcFTtgA0eIrdLw+g3e1EgIteMxCLn8xLITUgnyjjhcR+D6QuPb80P1Z3dvig1Knr9fYP7z
+ QB4lgsM6sV4gPYtip2uAhIhb80Z9KFqV8bVI8+H/JM92LlWOpcJM/6zaNJg6xeq1XXAOBFJb1ya
+ dz09Ig3sYnhzWxrufuOHzpOBXyxX0Qv0L4KrTWQf2SAF5eQuLeogaPCaG11oZux0TwE3RVx+QC/
+ 0iV4ItC9d6LbOmfeAxJEZncqD1//3ZJXOq2viMASWFnq/NjbGns8HObHOMUu4mQfiD2Ba+HoFwr
+ U6ZPW6tc1DpyxQb4NEc3q6zC+DoUNSVFUVIXW27ITxw==
+X-Received: by 2002:a05:690c:c617:b0:8b5:635b:4ec7 with SMTP id
+ 00721157ae682-8b7a5cdd060mr5892257b3.44.1797327244671; Tue, 15 Dec 2026
+ 01:34:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-smu8-overdrive-v5-5-e67f37990220@etsu.edu>
-References: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
-In-Reply-To: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+References: <20261112-cwb-upstream-v1-0-a6a88d928aa4@linaro.org>
+ <CABymUCNmJa+9tvTtnJ1jP8=_sFYKJ33ZkowjMwmLUYOsG4GKdg@mail.gmail.com>
+In-Reply-To: <CABymUCNmJa+9tvTtnJ1jP8=_sFYKJ33ZkowjMwmLUYOsG4GKdg@mail.gmail.com>
+From: Jun Nie <jun.nie@linaro.org>
+Date: Tue, 15 Dec 2026 17:33:53 +0800
+X-Gm-Features: Aa3M54rMVvi9Lb0CzPT_R1mkXaybcJZvqxNIargfneROSlH9Wh2xV6pTkj0e27o
+Message-ID: <CABymUCNN+F46Mi7zX3bivvp7f_gu3N1=cgjPUXGJzTsoBRhjaA@mail.gmail.com>
+Subject: Re: [PATCH 0/8] drm/msm/dpu: Support dual writeback for quad-pipe case
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327124; l=1929;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=Zf0jn86JKDO6GCBscdwCMG/0Y1fKqx0BwqtPwHnywDo=;
- b=EwTvBdpfgjUpG1zuRxaNulaEEc7ZRDL4dxV3UXfwmcHOJ2EhOX2wCD0qemLsxgTaNcey1Eqi/
- W51kQFn46KwA/F1bkPWExNk+xIEoMh4a+CtaKSFRI3OWNYLfPgItoiD
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Content-Transfer-Encoding: 7bit
+ Neil Armstrong <neil.armstrong@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,63 +103,16 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hornejd@etsu.edu
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joshua Horne <hornejd@etsu.edu>
+Hi Dmitry,
 
-Commit b7e919b9403f ("drm/amd/pp: Disable OD feature on APU/Iceland")
-disabled overdrive on these APUs, which the smu8 backend did not
-implement then. Now that it does, let the PP_OVERDRIVE_MASK bit of
-amdgpu.ppfeaturemask decide.
+Any comments on this patch set? Thanks!
 
-Document the pp_od_clk_voltage format for Carrizo and Stoney.
-
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
----
- drivers/gpu/drm/amd/pm/amdgpu_pm.c             | 7 +++++++
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 48c52ac0fc77..12d178591c4b 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -705,6 +705,13 @@ static ssize_t amdgpu_set_pp_table(struct device *dev,
-  * "c" (commit) to the file to commit your changes.  If you want to reset to the
-  * default power levels, write "r" (reset) to the file to reset them.
-  *
-+ * < For Carrizo and Stoney APUs >
-+ *
-+ * As for Vega10 and previous ASICs, for the engine clock only: there is
-+ * no OD_MCLK, no mclk range in OD_RANGE and no "m" command. The voltages
-+ * are those of the graphics (VDDGFX) rail. A clock is rounded down to one
-+ * the hardware can generate; OD_SCLK shows the result.
-+ *
-  *
-  * < For Vega20 and newer ASICs >
-  *
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-index 4d553be56396..1567b8fa2a6b 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-@@ -120,7 +120,6 @@ int hwmgr_early_init(struct pp_hwmgr *hwmgr)
- 		break;
- 	case AMDGPU_FAMILY_CZ:
- 		adev->pm.pp_feature &= ~PP_GFXOFF_MASK;
--		hwmgr->od_enabled = false;
- 		hwmgr->smumgr_funcs = &smu8_smu_funcs;
- 		hwmgr->feature_mask &= ~PP_GFXOFF_MASK;
- 		smu8_init_function_pointers(hwmgr);
-
--- 
-2.56.1
-
-
+- Jun
