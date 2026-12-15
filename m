@@ -2,72 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E5960A2614
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0466606A32C
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ctk+ANqj
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FhE3HuS6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D4F9C112147;
-	Tue, 15 Dec 2026 17:38:52 +0000 (UTC)
-Received: from GVXPR05CU001.outbound.protection.outlook.com
- (mail-swedencentralazon11013033.outbound.protection.outlook.com
- [52.101.83.33])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0261E11214A
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:38:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 08560112154;
+	Tue, 15 Dec 2026 17:39:07 +0000 (UTC)
+Received: from DUZPR83CU001.outbound.protection.outlook.com
+ (mail-northeuropeazon11012056.outbound.protection.outlook.com [52.101.66.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D2C7610FFFE
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:38:36 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lxL4ed0OW21KkstT0ANOLIOUKafGJzGoJWGZ9iwMNWVWw4NgzIfxMerD5+ld6JyQwQ9pMUYXAzzAsD/0q41bhhsLAKxvmAbAHb45DU+wTyuJoZV6NXYv4P92h3zGO4qsLNdceH+EeIb5OhQhY6UjdCDKdS9RwlZ5JiQmxSaHX8tYNPhUh8HnNZzlZq2p1lb9rKa5r2xiWVe6W1WA0A3r/vj6cRz0Pd7tQPAJz7b/tMDRpxpqlZq3TvhVWtSnBlbUp9McnvMF1A9ne4eW4nUDutr6NoLWkg3saHtRMZsf+9U2c8jAg8XcJBL9B+7g3avXfarMw2nkUGOUpQVAEFLftA==
+ b=yFan+f+VAxEbTvpat7FjLdHg/QSX6b3emAHroMSH/xtVlbL2RO8ZuPrGbcxDTM05nooV8ttNSSN1jU2du4ZchFxqXIWoYpUxi54AtoPBZ3kiAmV6qrBNA4xAsCJNnvPiTw4x8ojIULYHcne1IUl1SgVTZv9qj2bXo4ZqX4vz3R7OnlbdcQY8xG17stMFt8ZCzp+lj5VgtbSL9dvm1HlNc1v60iebfyQ99Evvbd/V/LG9K81VPynGvDW96cDLuFqPulNIjgJTocLXU0R2aQJSrqdX19mZ+JMseStGqPjESbrJyaKvdFDc3o6R1wp5fdqEzUZJ5gSLKYY1wZB8svGo1A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pSmVeQOShPJLSsCN0QbXVqAuUhCk2tdeuC/tbz1iS7c=;
- b=sDm93spuBdTAPn/8+w1MjeJTf7W93YGprNIkQy4DP420H2dAC1JENdS2Qqub4Gesj66LkAlsiEWTwJ3xCK9qz77ilE8wXTDCBefYlt8yEPEmfeVMzbcvKQ0IGHPAn8jPvh3Ru+KOQbcLuAZyaQrRoabCXuyMOflmisucyBVoAK5e8JL6Nc2sxxomXPGLgu6rEviW96xczP5bi9/kXpqVfoUdh8DtIr3AsABrvZdtqx+VHJ1NxBncmFyYTXRrREICNu0HvxzQ5z2wgtkZNL4ZsfPQ+npMn/J+5ikLwgq4uPhx+Oy4/ecmNoWGHvetenNxi4dXTT44o9DZm7rjFZhKuA==
+ bh=vVs0pbBHsYBlmoQYhHyBHSq4pOkBIhHdWzIzRW0Fcr4=;
+ b=FvYK6I+OG1ikXnnIUh/PGxjESEesR2UVjLlE94QKb+kmPF7PUxCDqbQ3ZQa7Kv9gwPMZyvUjP2GRixHmUfenv6AQGPA2e88SvV0pL9MXqln+craeRRjowt5itOXyutik/LsEY+d1+FIh8oGBmtXwyUojy7TUMEgR3EK+7NYMpJRJMY16CbCDfR6PeFw3YFK6Rr0tjGfufjgqSr8eNviYg3URsU0X5leA+FMXWq3MhlVAod3uvO/bL0lrNbOkD5NRMfwJZDjBwzqxlBNhXZODqXlmXbHEdrnCrBcZK9MX9QqcvbtjLXyF5CX6zWMM7u4JaxnjyHBnrklf9OhhbMZgkw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pSmVeQOShPJLSsCN0QbXVqAuUhCk2tdeuC/tbz1iS7c=;
- b=ctk+ANqjf7PQkNout0TaaCph7BMFv/qD7q+Iq9LBoofFI7OQklExrfT1uiGSlQUBPnUi04sMvEuj4clCLq01LTwk1V/uw0uw0rs7lXRfOHBdPn6f3o+4RcyZYZa6I8R1Zo0pjDFDj3Rj/0nnnDnsJswBZunYjdd73Emkq6RI1kOhGPbQ/Ov2KpKG4TW5tPzK79ZaSH4dgGhV6ySN280Yzne2G2kDP1Wkx/cbkIeD0jpvfKlgpkuSRmxMqTNZvqSj51bVvbedSVJPPLLInmUUN4YeyGYrZ+pVMn00vk07VPt7IIBbY5/sROyHWykF1XzMdz3owC3HE+x3BbrCgDzy4A==
-Received: from AS9PR06CA0596.eurprd06.prod.outlook.com (2603:10a6:20b:486::31)
- by VI1PR10MB3504.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:134::20)
+ bh=vVs0pbBHsYBlmoQYhHyBHSq4pOkBIhHdWzIzRW0Fcr4=;
+ b=FhE3HuS6pWzb3TtZUJt/zt2gJ/CJrhvUem9AcUaJAT8/d35/PW5uVvZnXw154wZgpBVl4T4S7JN6r2D8gSdSJw05uIPUe0XjvFlv7ulaU4Bxes92Pq5+gcKiJHUqsjJW6i7/EU7gdH2vX2MPdxwBkTHzkOJMs65T/4S1kIf8SdY7C/z73zd702wr/0OnZIHU/GdcOv8RuhBghOsNZ53XieoXRUr/rD089QiMOsvqOgKJ/GhvQLWPUGsZTvOB3Mqsd+qewON5Td8pvIL8aFtOZSmGPjpR8vBoqVixy1d7QLBTijoRgwhI/mOVBtCChjQOKmFVPgKf3xjyVB6K0Rc/5g==
+Received: from DB8PR06CA0040.eurprd06.prod.outlook.com (2603:10a6:10:120::14)
+ by AM7PR10MB3621.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:13c::19)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.6; Tue, 15 Dec
- 2026 17:38:35 +0000
-Received: from AMS0EPF00000569.eurprd02.prod.outlook.com
- (2603:10a6:20b:486:cafe::ae) by AS9PR06CA0596.outlook.office365.com
- (2603:10a6:20b:486::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 17:38:35 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 17:38:30 +0000
+Received: from DU2PEPF00028CFD.eurprd03.prod.outlook.com
+ (2603:10a6:10:120:cafe::6e) by DB8PR06CA0040.outlook.office365.com
+ (2603:10a6:10:120::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 15
+ Dec 2026 17:38:30 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59)
+ is 164.130.1.60)
  smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- AMS0EPF00000569.mail.protection.outlook.com (10.167.242.119) with Microsoft
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DU2PEPF00028CFD.mail.protection.outlook.com (10.167.242.181) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:35 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:30 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:39:57 +0100
+ 2026 18:40:03 +0100
 Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:38:33 +0100
+ 2026 18:38:29 +0100
 From: Olivier Moysan <olivier.moysan@foss.st.com>
-Date: Tue, 15 Dec 2026 18:38:13 +0100
-Subject: [PATCH v3 08/12] iio: adc: stm32-mdf: add dma buffered acquisition
- support
+Date: Tue, 15 Dec 2026 18:38:08 +0100
+Subject: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
+Message-ID: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 In-Reply-To: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
@@ -93,29 +91,29 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS0EPF00000569:EE_|VI1PR10MB3504:EE_
-X-MS-Office365-Filtering-Correlation-Id: d20c901c-751b-4ca6-be4e-08df5ad23ef7
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFD:EE_|AM7PR10MB3621:EE_
+X-MS-Office365-Filtering-Correlation-Id: 40086724-be5c-4ad0-dc07-08df5ad23bbd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|36860700016|7416014|1800799024|376014|82310400026|18002099003|22082099003|921020|261021123027099003|10067099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: si/TnLcPBVfifSElOpKXK4Cmtd8AbQCFCj0QaYEm5qsAEwtLvSrSbF1TeF5uMAFHyQf8R5vopxywCjOr4f895uHbBuzpnjLHDqILpys01BuiknjQDiFpNls15lhWfbGajpfRSyOw1PhtjHSAFy+JV9/v4qFRvx96nL7lNi6dtHMt+P4PbXalXlN5N931DFBcOI6XJ1Ne8IjTyrL2VJvi8q1veerKL5KkUO6xjzRoWaLIxDlnz1fc0cFMmgYcwCaPG8nmOf9vAf2xhHrWSIe6EF9mYH4rOZ7iHRec874qDnLOp2maOxejPQzNDrLGdezU3v6cZU9/8cMP5g2Q30DTKRjgxXD5SL9mPfrgRiFPkaosp0eYI2K6XGxyojQ9IoyJWNtbUxNMslwLRnt3iIHxoGnM9EWCU5kIxq7/oRr5nKQrsukNvnOv5GwLRDz3EkPUbbdQaoH12TQLfjOy+Th5EHHngCaU4neD/vpJOFXLLZgFsaF9ERKY/vf4XkUE8Pk4Rsb0ujq8ULS5mOC/CXoVZ4xcIdiJoOefaCE6Zbw3Eh2ra+UMcUlK1mwZH8aYzv3FHWRDdPBn/Jx1xH++KOXs1ehuT4QUQu7xnkni8AlJskSt6QA/3EiGPSNftpYq2L4aO96q5A4o0AOPj7JlVQFN0275YYzHE3AVtzuMlKd3h9M6dXRQkxAPohaEtQ8Dw3oYPrvOf2fpzKR7uDAiAmK2HBs12c2YliFDyAtrxaN5is+hlrpKL1kNHaKVhvdU0+SE
-X-Forefront-Antispam-Report: CIP:164.130.1.59; CTRY:IT; LANG:en; SCL:1; SRV:;
+ ARA:13230040|7416014|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|921020|261026140227099003|10067099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261102130727099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261009223027099003|261009221227099003|6133799003|5023799004|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: 8MHFle6pNNra8S/zUn2b+0L823daC//SBKAdsf8JtuBMlmuMINHO78URwHfuWeXuO4gYiP8vEr3NZoYTHZ11GM7l+U+h+bSZbvSu4pEgnPbO/RLJS2oWCisdKIRRKnSOsDoUGLXD2sEMsUyf1Oc7yEjZea3MaUttv+bufqFdzID6ne23dQxrDsUpEKAMg2QR76YNVpvdaoTZtTK2GbLSDVZoG5CE+vYpTsYd9GWEg7eVcDorH3SUJIXK+UfJQzcVhnV7gKjwexX5YubJ47/LdcQeQpOb8DlCSF6Haj2KZ03zUyPb4utObOgwU1JM6Z/R5GGt7gO+UvGD6wCaTRV/2pfEJS83P2Y6qJbDmp9OVtUvWB8XVa4UcsGBfPxDpc4Jcx/3DuPmS1BRE5GcD/UAwTmGa5MSGaqKXn2ixJCIggGds15eLfxNC+qjMpx58tOpE+oPD2uBZZUiILjWGygF7ireNg6++ts0nNuBVbxEScvj3S4DJtms1S7JEN14eaMzU8QSJ1Hq6pErn+KiiTSWDp8F4KcDBs3mbUSBfqz9GvfYbcO8lWUJ5nFJz/W+5KDPzpFMVDl8YPXC7uEkyHGh9dVWoFNlzmP96RFB23mSsPi/h5lwgF2RsCjcEc5kRn6fjvs1qtiMCLra6ZyR0jMqICF7poOBoZhPisr+FNJotIFomm18JuvhP9nPbtlL99RSzm1nR1911BTpbm73ZOWxySmK2DCseDZdULv/zfLCCqN7QIo+ox8Ty2r/CwD9XZ72
+X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
  IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(36860700016)(7416014)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(921020)(261021123027099003)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);
+ SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(921020)(261026140227099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261102130727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261009223027099003)(261009221227099003)(6133799003)(5023799004)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: QnyNK9PrIPtO+g1GCYXq0dNVjGfGwlb0nllL2j8nbKc0RgtvX/964HUJW6s29/4lfGFbIF4YAEGHLXdAJjKDQfItN/KK4hfbEKs+zNHrTs7IB4myrNeTyL0KytThiZ/XleFKTY03ZdnaZaaZlhoPYgoo4tdWLJlOk+ogfI8Xbly3zM/dQKzvmSAMX8HwlkLmip7X4A0vH7C6HaGfpN5+rZlNBTjIzNbttb0CXePQ7E+VdekISqzi7w9AUDe6iB0P7KR6ik9Nd0dXRwb7BVs18ooSSCL2ah3HezypriOLxd18T4Fpg4lqakZ1VKrsDC+X+oiMEtlTKcUWQLqSXYDPHrvNMOLO1mKYcNfLcEWTHTcB8ZoDTZnOkQ0Tjc/p1hSpjDaG/Qv+37WWWE5Y4xAptgpiS2+Q2VJWPrecsixtNwES0jwP8YuqA+n59lxyCsXD
+X-MS-Exchange-AntiSpam-MessageData-0: 11qnpW0iPYo015JTo+gDXnb3gjzbH4M4W0Jy7rC2ed1bQ0aPyHyojent9W/DJkFQ5Jnzc4ruY/+6olrgSSdd5mWhcxtW7siJHcHcVb0xYBKT36FCPDRTWT3NHikTKzi2rX/f6FRc9duLSJmMdvcupd8cfi11aD+PiQ5md2Ep1V5H7CL2B42c3n2gbispvRuH5T7X+OSsJxm5a/DqtnuoO8vCAql4XgooNzSumq2NMJt4d29PUpAhTyJBzKDxv26hJz9RTr2ISfTKeg+oNPGmhaU2uvvPLwf0nL7jljMNVtMx/Itp9D+KvbPfCjSj2OXGla1LnP3e9xfhK/AqrtfSlFTwEpoADyzPuSK4K4/04eQHApVBc2Hk0aTozZVJcRf2S3+lhkkAxgTyktWIzwb4A+Rl6kH/YJDzYTX4HnEsnJaDS1vgUsvhey5ETKeDILJN
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:35.5399 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d20c901c-751b-4ca6-be4e-08df5ad23ef7
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:30.1044 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40086724-be5c-4ad0-dc07-08df5ad23bbd
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.59];
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
  Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS0EPF00000569.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028CFD.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB3504
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR10MB3621
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,504 +132,457 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add optional cyclic DMA acquisition with buffer enable and disable
-operations. Push completed DMA scans to the IIO buffer or deliver periods
-to a registered consumer callback.
+MDF clock outputs can supply the serial interfaces and their external
+converters. Register CCK0 and CCK1 with the common clock framework so that
+consumers can configure and gate these outputs through the clock API.
 
-Add the buffer watermark callback to size a cyclic DMA buffer with two
-periods. Limit the requested watermark to the available buffer capacity
-and reject invalid scan sizes.
+Implement rate selection using the processing and CCK dividers, checking
+the hardware limits and clock accuracy.
 
-Set up analog IIO buffers when DMA is available, retaining direct-only
-operation without DMA. Keep internal TRGO triggering for synchronized
-and interleaved acquisition.
-
-Stop active buffers during system suspend and restore their configuration
-and acquisition on resume. External timer trigger support follows in a
-separate commit.
+Expose helpers for child drivers to retrieve the CCK rate and restore its
+configuration.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
 ---
- drivers/iio/adc/Kconfig         |   2 +
- drivers/iio/adc/stm32-mdf-adc.c | 370 +++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 367 insertions(+), 5 deletions(-)
+ drivers/iio/adc/stm32-mdf-core.c | 334 ++++++++++++++++++++++++++++++++++++++-
+ drivers/iio/adc/stm32-mdf.h      |   5 +
+ 2 files changed, 336 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index a1a3d9abd097..d01fbf48c635 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -1759,6 +1759,8 @@ config STM32_MDF_ADC
- 	select STM32_MDF_CORE
- 	select IIO_BUFFER
- 	select IIO_BUFFER_HW_CONSUMER
-+	select IIO_KFIFO_BUF
-+	select IIO_TRIGGER
- 	select IIO_BACKEND
- 	help
- 	  Select this option to support sigma-delta ADCs connected to the
-diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-index 75da6742e705..ef672e0d797b 100644
---- a/drivers/iio/adc/stm32-mdf-adc.c
-+++ b/drivers/iio/adc/stm32-mdf-adc.c
-@@ -18,9 +18,8 @@
- #include <linux/iio/backend.h>
- #include <linux/iio/buffer.h>
- #include <linux/iio/iio.h>
-+#include <linux/iio/kfifo_buf.h>
- #include <linux/iio/sysfs.h>
--#include <linux/iio/trigger_consumer.h>
--#include <linux/iio/triggered_buffer.h>
- #include <linux/int_log.h>
- #include <linux/interrupt.h>
- #include <linux/jiffies.h>
-@@ -105,6 +104,7 @@ struct stm32_mdf_adc_chan {
-  * @rsflt_bypass: reshape filter bypass flag
-  * @synced: synchronous flag
-  * @trgo: TRGO trigger flag
-+ * @resume_trgo: issue TRGO after all filters have resumed
-  * @interleaved: interleave flag
+diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+index 3a66a86f0aef..766ed5780c40 100644
+--- a/drivers/iio/adc/stm32-mdf-core.c
++++ b/drivers/iio/adc/stm32-mdf-core.c
+@@ -9,18 +9,25 @@
+ #include <linux/bitfield.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
++#include <linux/clk-provider.h>
+ #include <linux/container_of.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
++#include <linux/device-id/of.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
+ #include <linux/export.h>
++#include <linux/gfp_types.h>
+ #include <linux/io.h>
+ #include <linux/list.h>
+-#include <linux/mod_devicetable.h>
++#include <linux/math.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/of_platform.h>
++#include <linux/overflow.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm.h>
+@@ -28,8 +35,8 @@
+ #include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/reset.h>
+-#include <linux/slab.h>
+ #include <linux/spinlock.h>
++#include <linux/string.h>
+ #include <linux/types.h>
+ 
+ #include "stm32-mdf.h"
+@@ -88,6 +95,7 @@ static const struct regmap_config stm32_mdf_regmap_cfg = {
+  * @n_active_ch: number of active channels
+  * @state_lock: serialize channel startup and shutdown
+  * @lock: lock to manage common resources
++ * @cck_freq_actual: actual output cck clocks frequency
   */
- struct stm32_mdf_adc {
-@@ -141,6 +141,7 @@ struct stm32_mdf_adc {
- 	bool rsflt_bypass;
- 	bool synced;
- 	bool trgo;
-+	bool resume_trgo;
- 	bool interleaved;
+ struct stm32_mdf_priv {
+ 	struct stm32_mdf mdf;
+@@ -98,12 +106,25 @@ struct stm32_mdf_priv {
+ 	int n_active_ch;
+ 	struct mutex state_lock; /* Protect channel startup and shutdown */
+ 	spinlock_t lock; /* Manage common resources race conditions */
++	unsigned long cck_freq_actual;
  };
  
-@@ -799,7 +800,7 @@ static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
- 	if (ret < 0)
- 		goto stop_filter;
+ #define STM32_MDF_MAX_CCK 2
+ #define STM32_MDF_MP23_FILTER_NB 4
++#define STM32_MDF_MAX_CCK_RATE 25000000
  
--	if (adc->trgo) {
-+	if (adc->trgo && !adc->resume_trgo) {
- 		ret = stm32_mdf_core_trigger(adc->mdf);
- 		if (ret < 0)
- 			goto stop_filter;
-@@ -823,6 +824,250 @@ static void stm32_mdf_adc_stop_conv(struct iio_dev *indio_dev)
- 	stm32_mdf_sitf_stop(adc->sitf);
+-static struct stm32_mdf_priv *to_stm32_mdf_priv(struct stm32_mdf *mdf)
++struct clk_mdf_cck {
++	struct clk_hw	hw;
++	struct stm32_mdf_priv *priv;
++};
++
++static const struct clk_parent_data clk_cck_parent_data[] = {
++	{ .index = 0 },
++};
++
++#define to_clk_mdf_cck(_hw) container_of(_hw, struct clk_mdf_cck, hw)
++
++static inline struct stm32_mdf_priv *to_stm32_mdf_priv(struct stm32_mdf *mdf)
+ {
+ 	return container_of(mdf, struct stm32_mdf_priv, mdf);
  }
+@@ -195,6 +216,20 @@ int stm32_mdf_core_trigger(struct stm32_mdf *mdf)
+ }
+ EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_trigger, "stm32-mdf-adc");
  
-+static unsigned int stm32_mdf_adc_dma_residue(struct stm32_mdf_adc *adc)
++/**
++ * stm32_mdf_core_get_cck() - Get the configured CCK frequency
++ * @mdf: MDF instance
++ *
++ * Return: The actual CCK frequency, in Hz.
++ */
++unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf)
 +{
-+	struct dma_tx_state state;
-+	enum dma_status status;
++	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
 +
-+	status = dmaengine_tx_status(adc->dma_chan, adc->dma_chan->cookie, &state);
-+	if (status == DMA_IN_PROGRESS) {
-+		/* Residue is size in bytes from end of buffer */
-+		unsigned int i = adc->buf_sz - state.residue;
-+		unsigned int size;
++	return priv->cck_freq_actual;
++}
++EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_get_cck, "stm32-mdf-adc");
 +
-+		/* Return available bytes */
-+		if (i >= adc->bufi)
-+			size = i - adc->bufi;
-+		else
-+			size = adc->buf_sz + i - adc->bufi;
+ /**
+  * stm32_mdf_core_lock_kclk_rate() - Prevent changes to the MDF kernel clock rate
+  * @mdf: MDF instance
+@@ -234,6 +269,33 @@ void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf)
+ }
+ EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_unlock_kclk_rate, "stm32-mdf-adc");
+ 
++/**
++ * stm32_mdf_core_restore_cck() - Restore the MDF kernel clock rate
++ * @mdf: MDF instance
++ *
++ * Set the kernel clock to the rate recorded when the MDF core was probed.
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf)
++{
++	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
++	struct device *dev = priv->dev;
++	int ret;
 +
-+		return size;
++	ret = clk_set_rate(priv->kclk, priv->kclk_rate_hz);
++	if (ret) {
++		dev_err(dev, "Failed to change kernel clock rate from [%lu]Hz to [%lu]Hz: [%d]\n",
++			clk_get_rate(priv->kclk), priv->kclk_rate_hz, ret);
++		return ret;
++	}
++
++	dev_dbg(dev, "MDF kernel clock rate changed to [%lu]Hz.\n", priv->kclk_rate_hz);
++
++	return 0;
++}
++EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_restore_cck, "stm32-mdf-adc");
++
+ /**
+  * stm32_mdf_core_stop_mdf() - Stop an MDF channel
+  * @mdf: MDF instance
+@@ -261,6 +323,265 @@ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf)
+ }
+ EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_stop_mdf, "stm32-mdf-adc");
+ 
++static int stm32_mdf_core_cck_dividers(struct device *dev, unsigned long rate,
++				       unsigned long parent_rate, unsigned long *procdiv,
++				       unsigned int *cckdiv)
++{
++	unsigned long ratio, delta, delta_ppm;
++
++	if (!rate || rate > STM32_MDF_MAX_CCK_RATE || !parent_rate)
++		return -EINVAL;
++
++	ratio = DIV_ROUND_CLOSEST(parent_rate, rate);
++	if (!ratio) {
++		dev_err(dev, "CCK frequency above kernel frequency\n");
++		return -EINVAL;
++	}
++
++	delta = abs(parent_rate - (ratio * rate));
++
++	delta_ppm = div64_ul(1000000ULL * delta, parent_rate);
++	if (delta_ppm > 1000) {
++		/* If frequency deviation is higher than 1000 ppm return error */
++		dev_dbg(dev, "CCK clock deviation [%lu] ppm too large: [%lu] vs [%lu] Hz\n",
++			delta_ppm, DIV_ROUND_CLOSEST(parent_rate, ratio), rate);
++		return -EINVAL;
++	} else if (delta_ppm) {
++		dev_dbg(dev, "CCK clock frequency not accurate: [%lu] ppm deviation\n", delta_ppm);
++	}
++
++	/*
++	 * The total divider ratio must be split between proc divider and cck divider. Try to
++	 * maximize cck divider first, to help fulfilling frequency ratio requirements between fproc
++	 * and fcck.
++	 */
++	*cckdiv = min_t(unsigned long, ratio, MDF_CKG_CCKDIV_MAX);
++	while (ratio % *cckdiv)
++		(*cckdiv)--;
++	*procdiv = ratio / *cckdiv;
++
++	if (*procdiv > MDF_PROCDIV_MAX) {
++		dev_err(dev, "Proc divider out of range: %lu > %lu\n", *procdiv, MDF_PROCDIV_MAX);
++		return -EINVAL;
 +	}
 +
 +	return 0;
 +}
 +
-+static void stm32_mdf_adc_dma_buffer_done(void *data)
++static int stm32_mdf_core_cck_divider_set_rate(struct stm32_mdf_priv *priv, unsigned long rate,
++					       unsigned long parent_rate)
 +{
-+	struct iio_dev *indio_dev = data;
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	int available = stm32_mdf_adc_dma_residue(adc);
-+	size_t old_pos;
-+
-+	dev_dbg(&indio_dev->dev, "pos = %d, available = %d\n", adc->bufi, available);
-+	old_pos = adc->bufi;
-+
-+	while (available >= indio_dev->scan_bytes) {
-+		s32 *buffer = (s32 *)&adc->rx_buf[adc->bufi];
-+
-+		adc->bufi += indio_dev->scan_bytes;
-+		if (adc->bufi >= adc->buf_sz) {
-+			if (adc->cb)
-+				adc->cb(&adc->rx_buf[old_pos], adc->buf_sz - old_pos, adc->cb_priv);
-+			adc->bufi = 0;
-+			old_pos = 0;
-+		}
-+		if (adc->dev_data->type == STM32_MDF_IIO)
-+			iio_push_to_buffers(indio_dev, buffer);
-+		available -= indio_dev->scan_bytes;
-+	}
-+	if (adc->cb && adc->bufi != old_pos)
-+		adc->cb(&adc->rx_buf[old_pos], adc->bufi - old_pos, adc->cb_priv);
-+}
-+
-+static int stm32_mdf_adc_dma_start(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	struct dma_slave_config config = {
-+		.src_addr = (dma_addr_t)adc->phys_addr + MDF_DFLTDR_REG,
-+		.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES,
-+	};
-+	struct dma_async_tx_descriptor *desc;
++	struct device *dev = priv->dev;
++	unsigned long procdiv;
++	unsigned int cckdiv;
 +	int ret;
 +
-+	if (!adc->dma_chan)
-+		return -EINVAL;
-+
-+	if (!indio_dev->scan_bytes || !adc->buf_sz || (adc->buf_sz / 2) % indio_dev->scan_bytes)
-+		return -EINVAL;
-+
-+	dev_dbg(&indio_dev->dev, "size=%d watermark=%d\n", adc->buf_sz, adc->buf_sz / 2);
-+
-+	ret = dmaengine_slave_config(adc->dma_chan, &config);
++	ret = stm32_mdf_core_cck_dividers(dev, rate, parent_rate, &procdiv, &cckdiv);
 +	if (ret)
 +		return ret;
 +
-+	/* Prepare a DMA cyclic transaction */
-+	desc = dmaengine_prep_dma_cyclic(adc->dma_chan, adc->dma_buf, adc->buf_sz, adc->buf_sz / 2,
-+					 DMA_DEV_TO_MEM, DMA_PREP_INTERRUPT);
-+	if (!desc)
-+		return -EBUSY;
-+
-+	desc->callback = stm32_mdf_adc_dma_buffer_done;
-+	desc->callback_param = indio_dev;
-+
-+	ret = dma_submit_error(dmaengine_submit(desc));
-+	if (ret)
-+		goto err_stop_dma;
-+
-+	/* Issue pending DMA requests */
-+	dma_async_issue_pending(adc->dma_chan);
-+
-+	/* Enable regular DMA transfer*/
-+	ret = regmap_set_bits(adc->regmap, MDF_DFLTCR_REG, MDF_DFLTCR_DMAEN);
-+	if (ret < 0)
-+		goto err_stop_dma;
-+
-+	return 0;
-+
-+err_stop_dma:
-+	dmaengine_terminate_sync(adc->dma_chan);
++	/* Configure CKGCR register */
++	dev_dbg(dev, "Set MDF dividers: CCKDIV [%u], PROCDIV [%lu]\n", cckdiv, procdiv);
++	ret = regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
++				 MDF_CKG_CCKDIV_MASK | MDF_CKG_PROCDIV_MASK,
++				 FIELD_PREP(MDF_CKG_CCKDIV_MASK, cckdiv - 1) |
++				 FIELD_PREP(MDF_CKG_PROCDIV_MASK, procdiv - 1));
++	if (!ret)
++		priv->cck_freq_actual = DIV_ROUND_CLOSEST(parent_rate, procdiv * cckdiv);
 +
 +	return ret;
 +}
 +
-+static void stm32_mdf_adc_dma_stop(struct iio_dev *indio_dev)
++static int stm32_mdf_core_cck_set_rate(struct clk_hw *hw, unsigned long rate,
++				       unsigned long parent_rate)
 +{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
++	struct clk_mdf_cck *clk = to_clk_mdf_cck(hw);
++	struct stm32_mdf_priv *priv = clk->priv;
 +
-+	if (!adc->dma_chan)
-+		return;
-+
-+	regmap_clear_bits(adc->regmap, MDF_DFLTCR_REG, MDF_DFLTCR_DMAEN);
-+
-+	dmaengine_terminate_sync(adc->dma_chan);
++	return stm32_mdf_core_cck_divider_set_rate(priv, rate, parent_rate);
 +}
 +
-+static int stm32_mdf_adc_postenable(struct iio_dev *indio_dev)
++static int stm32_mdf_core_cck_determine_rate(struct clk_hw *hw, struct clk_rate_request *req)
 +{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	int i = 0;
++	struct clk_mdf_cck *clk = to_clk_mdf_cck(hw);
++	struct stm32_mdf_priv *priv = clk->priv;
++	unsigned long procdiv;
++	unsigned int cckdiv;
 +	int ret;
 +
-+	/* Reset adc buffer index */
-+	adc->bufi = 0;
-+
-+	while (i < indio_dev->num_channels && adc->channels[i].backend) {
-+		ret = iio_backend_enable(adc->channels[i].backend);
-+		if (ret < 0) {
-+			while (i > 0)
-+				iio_backend_disable(adc->channels[--i].backend);
-+
-+			return ret;
-+		}
-+		i++;
-+	}
-+
-+	ret = stm32_mdf_adc_start_mdf(indio_dev);
-+	if (ret < 0)
-+		goto err_start;
-+
-+	ret = stm32_mdf_adc_filter_set_mode(adc, true);
++	/* CCF ignores set_rate() errors: validate the requested rate here. */
++	ret = stm32_mdf_core_cck_dividers(priv->dev, req->rate, req->best_parent_rate, &procdiv,
++					  &cckdiv);
 +	if (ret)
-+		goto err_dma;
++		return ret;
 +
-+	ret = regmap_write(adc->regmap, MDF_DFLTISR_REG,
-+			   MDF_DFLTISR_DOVRF_MASK | MDF_DFLTISR_SATF_MASK);
-+	if (ret)
-+		goto err_dma;
-+
-+	ret = regmap_set_bits(adc->regmap, MDF_DFLTIER_REG,
-+			      MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
-+	if (ret)
-+		goto err_irq;
-+
-+	ret = stm32_mdf_adc_dma_start(indio_dev);
-+	if (ret) {
-+		dev_err(&indio_dev->dev, "Can't start DMA\n");
-+		goto err_irq;
-+	}
-+
-+	ret = stm32_mdf_adc_start_conv(indio_dev);
-+	if (ret) {
-+		dev_err(&indio_dev->dev, "Can't start conversion\n");
-+		goto err_conv;
-+	}
-+
-+	return 0;
-+
-+err_conv:
-+	stm32_mdf_adc_dma_stop(indio_dev);
-+err_irq:
-+	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-+			  MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
-+err_dma:
-+	stm32_mdf_adc_stop_mdf(indio_dev);
-+err_start:
-+	i = 0;
-+	while (i < indio_dev->num_channels && adc->channels[i].backend) {
-+		iio_backend_disable(adc->channels[i].backend);
-+		i++;
-+	}
-+
-+	return ret;
-+}
-+
-+static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	int i = 0;
-+
-+	stm32_mdf_adc_stop_conv(indio_dev);
-+
-+	stm32_mdf_adc_dma_stop(indio_dev);
-+
-+	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-+			  MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
-+
-+	stm32_mdf_adc_stop_mdf(indio_dev);
-+
-+	while (i < indio_dev->num_channels && adc->channels[i].backend) {
-+		iio_backend_disable(adc->channels[i].backend);
-+		i++;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct iio_buffer_setup_ops stm32_mdf_buffer_setup_ops = {
-+	.postenable = &stm32_mdf_adc_postenable,
-+	.predisable = &stm32_mdf_adc_predisable,
-+};
-+
-+static void stm32_mdf_dma_release(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+
-+	if (adc && adc->dma_chan) {
-+		dma_free_coherent(adc->dma_chan->device->dev, MDF_DMA_BUFFER_SIZE, adc->rx_buf,
-+				  adc->dma_buf);
-+		dma_release_channel(adc->dma_chan);
-+	}
-+}
-+
-+static int stm32_mdf_dma_request(struct device *dev, struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	struct dma_chan *dma_chan;
-+
-+	dma_chan = dma_request_chan(dev, "rx");
-+	if (IS_ERR(dma_chan))
-+		return PTR_ERR(dma_chan) ? PTR_ERR(dma_chan) : -ENODEV;
-+	adc->dma_chan = dma_chan;
-+
-+	adc->rx_buf = dma_alloc_coherent(adc->dma_chan->device->dev, MDF_DMA_BUFFER_SIZE,
-+					 &adc->dma_buf, GFP_KERNEL);
-+	if (!adc->rx_buf) {
-+		dma_release_channel(adc->dma_chan);
-+		return -ENOMEM;
-+	}
-+
-+	indio_dev->modes |= INDIO_BUFFER_SOFTWARE;
-+	indio_dev->setup_ops = &stm32_mdf_buffer_setup_ops;
-+
-+	return 0;
-+}
-+
- static int stm32_mdf_channel_parse_properties(struct iio_dev *indio_dev, struct fwnode_handle *node,
- 					      struct iio_chan_spec *ch)
- {
-@@ -934,6 +1179,27 @@ static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_sp
- 	return chan_idx;
- }
- 
-+static int stm32_mdf_set_watermark(struct iio_dev *indio_dev, unsigned int val)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	unsigned int scan_bytes = indio_dev->scan_bytes;
-+	unsigned int watermark;
-+
-+	/*
-+	 * DMA cyclic transfers are used, buffer is split into two periods.
-+	 * There should be :
-+	 * - always one buffer (period) DMA is working on
-+	 * - one buffer (period) driver pushed to ASoC side.
-+	 */
-+	if (!val || !scan_bytes || scan_bytes > MDF_DMA_BUFFER_SIZE / 2)
++	req->rate = DIV_ROUND_CLOSEST(req->best_parent_rate, procdiv * cckdiv);
++	if (req->rate > STM32_MDF_MAX_CCK_RATE)
 +		return -EINVAL;
 +
-+	watermark = min(val, MDF_DMA_BUFFER_SIZE / (2 * scan_bytes));
-+	adc->buf_sz = 2 * watermark * scan_bytes;
-+
 +	return 0;
 +}
 +
- static int stm32_mdf_adc_single_conv(struct iio_dev *indio_dev,
- 				     const struct iio_chan_spec *chan, int *res)
- {
-@@ -1129,6 +1395,7 @@ static int stm32_mdf_adc_read_label(struct iio_dev *indio_dev, const struct iio_
- }
- 
- static const struct iio_info stm32_mdf_info_adc = {
-+	.hwfifo_set_watermark = stm32_mdf_set_watermark,
- 	.write_raw = stm32_mdf_adc_write_raw,
- 	.read_raw = stm32_mdf_adc_read_raw,
- 	.read_label = stm32_mdf_adc_read_label,
-@@ -1234,6 +1501,37 @@ static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
- 
- 	init_completion(&adc->completion);
- 
-+	if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
-+		return 0;
-+
-+	if (num_ch > 1) {
-+		unsigned long *scan_masks;
-+
-+		/* DMA always delivers the full interleaved scan. */
-+		scan_masks = devm_kcalloc(dev, 2, sizeof(*scan_masks), GFP_KERNEL);
-+		if (!scan_masks)
-+			return -ENOMEM;
-+
-+		scan_masks[0] = GENMASK(num_ch - 1, 0);
-+		indio_dev->available_scan_masks = scan_masks;
-+	}
-+
-+	/* Optionally request DMA */
-+	ret = stm32_mdf_dma_request(dev, indio_dev);
-+	if (ret) {
-+		if (ret != -ENODEV)
-+			return dev_err_probe(dev, ret, "DMA channel request failed with\n");
-+
-+		dev_dbg(dev, "No DMA support\n");
-+		return 0;
-+	}
-+
-+	ret = devm_iio_kfifo_buffer_setup(dev, indio_dev, &stm32_mdf_buffer_setup_ops);
-+	if (ret) {
-+		stm32_mdf_dma_release(indio_dev);
-+		return dev_err_probe(dev, ret, "Buffer setup failed\n");
-+	}
-+
- 	return 0;
- }
- 
-@@ -1473,8 +1771,10 @@ static int stm32_mdf_adc_probe(struct platform_device *pdev)
- 
- 	if (!MDF_IS_INTERLEAVED_FILT_NOT_0(adc)) {
- 		ret = iio_device_register(iio);
--		if (ret)
--			return dev_err_probe(dev, ret, "Failed to register IIO device: %d\n", ret);
-+		if (ret < 0) {
-+			dev_err_probe(dev, ret, "Failed to register IIO device: %d\n", ret);
-+			goto err_cleanup;
-+		}
- 	}
- 
- 	if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc)) {
-@@ -1483,6 +1783,11 @@ static int stm32_mdf_adc_probe(struct platform_device *pdev)
- 	}
- 
- 	return 0;
-+
-+err_cleanup:
-+	stm32_mdf_dma_release(iio);
-+
-+	return ret;
- }
- 
- static void stm32_mdf_adc_remove(struct platform_device *pdev)
-@@ -1492,6 +1797,7 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
- 
- 	if (!MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
- 		iio_device_unregister(indio_dev);
-+	stm32_mdf_dma_release(indio_dev);
- 
- 	if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc)) {
- 		guard(mutex)(&stm32_mdf_filter_lock);
-@@ -1499,10 +1805,64 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
- 	}
- }
- 
-+static int stm32_mdf_adc_suspend(struct device *dev)
++static unsigned long stm32_mdf_core_cck_divider_recalc_rate(struct clk_hw *hw,
++							    unsigned long parent_rate)
 +{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	int ret = 0;
-+
-+	if (iio_buffer_enabled(indio_dev))
-+		ret = stm32_mdf_adc_predisable(indio_dev);
-+
-+	regcache_cache_only(adc->regmap, true);
-+	regcache_mark_dirty(adc->regmap);
-+
-+	return ret;
-+}
-+
-+static int stm32_mdf_adc_resume(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
++	struct clk_mdf_cck *clk = to_clk_mdf_cck(hw);
++	struct stm32_mdf_priv *priv = clk->priv;
++	unsigned int val;
++	unsigned int ratio;
 +	int ret;
 +
-+	regcache_cache_only(adc->regmap, false);
-+	ret = regcache_sync(adc->regmap);
++	ret = regmap_read(priv->regmap, MDF_CKGCR_REG, &val);
++	if (ret)
++		/* Gives a hint that something is wrong */
++		return 0;
 +
-+	if (!ret && iio_buffer_enabled(indio_dev)) {
-+		/* Issue TRGO once all filters have resumed and are armed */
-+		adc->resume_trgo = true;
-+		ret = stm32_mdf_adc_postenable(indio_dev);
-+		if (ret)
-+			adc->resume_trgo = false;
-+	}
++	ratio = (FIELD_GET(MDF_CKG_PROCDIV_MASK, val) + 1) *
++		(FIELD_GET(MDF_CKG_CCKDIV_MASK, val) + 1);
 +
-+	return ret;
-+}
-+
-+static void stm32_mdf_adc_complete(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+
-+	if (!adc->resume_trgo)
-+		return;
-+
-+	adc->resume_trgo = false;
-+	if (adc->trgo && stm32_mdf_core_trigger(adc->mdf))
-+		dev_err(dev, "Failed to trigger resumed acquisition\n");
-+}
-+
-+static const struct dev_pm_ops stm32_mdf_adc_pm_ops = {
-+	SYSTEM_SLEEP_PM_OPS(stm32_mdf_adc_suspend, stm32_mdf_adc_resume)
-+	.complete = pm_sleep_ptr(stm32_mdf_adc_complete),
++	return DIV_ROUND_CLOSEST_ULL((u64)parent_rate, ratio);
 +};
 +
- static struct platform_driver stm32_mdf_adc_driver = {
- 	.driver = {
- 		.name = "stm32-mdf-adc",
- 		.of_match_table = stm32_mdf_adc_match,
-+		.pm = pm_sleep_ptr(&stm32_mdf_adc_pm_ops),
- 	},
- 	.probe = stm32_mdf_adc_probe,
- 	.remove = stm32_mdf_adc_remove,
++static const struct clk_ops clk_cck_ops = {
++	.recalc_rate = stm32_mdf_core_cck_divider_recalc_rate,
++	.set_rate = stm32_mdf_core_cck_set_rate,
++	.determine_rate = stm32_mdf_core_cck_determine_rate,
++};
++
++static struct clk_mdf_cck clk_cck;
++
++struct clk_cckx_gate {
++	struct clk_hw hw;
++	struct regmap	*map;
++	u32		map_offset;
++	u8		bit_idx;
++	u8		flags;
++};
++
++#define to_clk_cckx_gate(_hw) container_of(_hw, struct clk_cckx_gate, hw)
++
++/*
++ * Regmap accesses enable kclk under the regmap lock. Gate from prepare, as the enable callbacks run
++ * under the CCF enable lock and could deadlock.
++ */
++static int clk_cckx_gate_endisable(struct clk_hw *hw, int enable)
++{
++	struct clk_cckx_gate *gate = to_clk_cckx_gate(hw);
++
++	return regmap_assign_bits(gate->map, gate->map_offset, BIT(gate->bit_idx), enable);
++}
++
++static int clk_cckx_gate_prepare(struct clk_hw *hw)
++{
++	return clk_cckx_gate_endisable(hw, 1);
++}
++
++static void clk_cckx_gate_unprepare(struct clk_hw *hw)
++{
++	clk_cckx_gate_endisable(hw, 0);
++}
++
++static int clk_cckx_gate_is_prepared(struct clk_hw *hw)
++{
++	struct clk_cckx_gate *gate = to_clk_cckx_gate(hw);
++
++	return regmap_test_bits(gate->map, gate->map_offset, BIT(gate->bit_idx)) > 0;
++}
++
++static const struct clk_ops clk_cckx_gate_ops = {
++	.prepare = clk_cckx_gate_prepare,
++	.unprepare = clk_cckx_gate_unprepare,
++	.is_prepared = clk_cckx_gate_is_prepared,
++};
++
++static struct clk_cckx_gate clk_cck0 = {
++	.map_offset = MDF_CKGCR_REG,
++	.bit_idx = 1,
++};
++
++static struct clk_cckx_gate clk_cck1 = {
++	.map_offset = MDF_CKGCR_REG,
++	.bit_idx = 2,
++};
++
++static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
++						  struct stm32_mdf_priv *priv)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *node = dev_of_node(dev);
++	struct clk_hw_onecell_data *clk_data;
++	struct property *prop;
++	const char *clk_name;
++	u32 ckgcr = 0;
++	int index = 0, ret, clk_id;
++	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
++	struct clk_cckx_gate *gate;
++
++	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
++	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
++					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
++	clk_cck1.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_cckx_gate_ops,
++					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
++
++	clk_cck.priv = priv;
++
++	ret = devm_clk_hw_register(dev, &clk_cck.hw);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to register clk_cck");
++
++	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
++	if (!clk_data)
++		return -ENOMEM;
++
++	/*
++	 * Set num to max number of clock. This allows any clocks indice below maximum in
++	 * of_clk_hw_onecell_get, whatever the actual number of providers.
++	 */
++	clk_data->num = STM32_MDF_MAX_CCK;
++
++	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
++		if (index >= STM32_MDF_MAX_CCK) {
++			dev_err(dev, "Too many cck providers defined\n");
++			return -EINVAL;
++		}
++
++		if (!strncmp(clk_name, "cck0", 4)) {
++			clk_id = 0;
++		} else if (!strncmp(clk_name, "cck1", 4)) {
++			clk_id = 1;
++		} else {
++			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
++			return -EINVAL;
++		}
++
++		gate = to_clk_cckx_gate(mdf_hw[clk_id]);
++		gate->map = priv->regmap;
++
++		ret = devm_clk_hw_register(dev, mdf_hw[clk_id]);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to register %s clock provider",
++					     clk_name);
++
++		clk_data->hws[clk_id] = mdf_hw[clk_id];
++
++		/* Configure the CCKx clock as output */
++		ckgcr |= clk_id ? MDF_CKG_CCK1DIR : MDF_CKG_CCK0DIR;
++
++		index++;
++	}
++
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
++	if (ret) {
++		dev_err(dev, "Failed to add %s clock provider: %d\n",
++			clk_name ? clk_name : "", ret);
++		return ret;
++	}
++
++	/* Configure CKGCR register */
++	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
++				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
++}
++
+ static int stm32_mdf_core_reset(struct device *dev)
+ {
+ 	struct reset_control *rst;
+@@ -412,6 +733,13 @@ static int stm32_mdf_core_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	priv->kclk_rate_hz = clk_get_rate(priv->kclk);
++	ret = stm32_mdf_core_register_clock_provider(pdev, priv);
++	if (ret)
++		return ret;
++
++	ret = stm32_mdf_core_configure_interleave(priv);
++	if (ret)
++		return ret;
+ 
+ 	INIT_LIST_HEAD(&priv->mdf.filter_list);
+ 
+diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+index 7e1056ad2d07..f870d9c81169 100644
+--- a/drivers/iio/adc/stm32-mdf.h
++++ b/drivers/iio/adc/stm32-mdf.h
+@@ -177,6 +177,9 @@
+ 
+ #define STM32MP25_MDF_IPIDR_NUMBER 0x00110032
+ 
++#define STM32_MDF_CCK0 "clk_cck0"
++#define STM32_MDF_CCK1 "clk_cck1"
++
+ /*
+  * struct stm32_mdf - STM32 MDF driver common data (for all instances)
+  * @filter_list: pointer to filter interfaces list
+@@ -219,7 +222,9 @@ static inline struct regmap *stm32_mdf_regmap_init(struct device *dev, struct cl
+ int stm32_mdf_core_start_mdf(struct stm32_mdf *mdf);
+ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf);
+ int stm32_mdf_core_trigger(struct stm32_mdf *mdf);
++int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf);
+ int stm32_mdf_core_lock_kclk_rate(struct stm32_mdf *mdf);
+ void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf);
++unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf);
+ 
+ #endif /* _STM32_MDF_H_ */
 
 -- 
 2.43.0
