@@ -2,97 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490D4606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D82606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GmzK/W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YreLCWFP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E942710EBE7;
-	Tue, 15 Dec 2026 06:14:13 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8CF9D10E884;
- Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1ECA010F694;
+	Tue, 15 Dec 2026 06:14:25 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA1DF10ED31;
+ Tue, 15 Dec 2026 06:14:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 38BC144FF6;
- Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1F6F261FA2;
+ Tue, 15 Dec 2026 06:14:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797315247;
- b=RI9IVoVoHQpNnP8dX1+zvk2dM3BzacYWb2JPxRb4GPU57/iC0FNttxeAAff0y7+dx5R7
- sxwZs8TCFiQRfFemlVpIyN24Pix7l2G281xKMSpdyYPMGB3A/GEPD3sePay/Wp3FKTiDH
- c+IhekaJob30xQ2h0cJn8sJkHuOvIg8d78zjzJ8MaCro6TsitqguGB5q0FdJ8WNSrsz95
- hmauOxslG5+QTJPEHnRPf2QTJuxGLEDbS2JmDk/He80bvnhKgqC+RoPLTF9Xu3KdSiOiv
- GpkvZqzh/2+qllR/BqMtfHAq7w65wmNVGPWkzz74dwmpqiKiRbrUGyhis7kidm8lIPA==
+ t=1797315248;
+ b=dvHilcCqpB7vNA+KZBFYnGDrbj1bDV4wnrS5kfqZ0bJ2HKvClW5pZq07rzKYzpDqbv63
+ gHYRGRcPhAg38r4SGtYk/Zep4EFHnK6X96VOI6nKyqp4lE20hoP0ZzTrlfaxn9VbbrHHk
+ hMrOyfr99oUtWyNAutzayFCPFuvky5o2G65OkOmwex5SMTo9Bs70K2sM0Ty/EHtnZD2h/
+ wb1n79xMfWtCULsV3lj3rY2KujGsqRj1oUI4f9iQJFlsSUKmWumMLVBWOmUStDwQbaAYx
+ nRnrWsLTxvG+IkubvhafYHreKXmF6KHKwsLJfiw1X9yMlAXIhgWvqlTlCN07NWIVT0g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797315247;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
- b=Iz+6MbADCfXjI4/pA7I/7wCwdo4rEOZ81QO3W6+DA0JzGwjntQnqct4lhPxCc33xeoFt
- M+OIYyg+yee3B4a70BZEcP8AsUzI0J6UiZ08cDD4XhiCHA8No6/CY6MQgN+hDTbg97803
- meFiVa2lIqJuVVCvkAm0+OIIX7B3o1ufBLyySy3ZjxQXLtar64Zoz9wqmiRtc9GfVXwjR
- 89BhCq+PWGcykQ4MD5T6LEbH+/pnsswASEvnUgztRtQ1KN/66oKq0+BfDvVCZI74A5a7S
- t+G+jwj56JQD/O7i938DjT5SMZS6Vbl2oup1no5noBQb0ZijGiHfKFfFBTMrdwoVcsA==
+ c=relaxed/relaxed; t=1797315248;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=Ahr4pzoIjhISrOs1kiNBvcDsH1hxtvqjzAqkwU/zRGo=;
+ b=Pdld06Wt4jQsw2HnkUy/QJ5/BlbOkdAB8n4a7fljHZ9YonjqWcMcDaPe07Ye05biv8BU
+ DQys59ywniborTdTmiHIvsurEq2RGMtVp+tes0RD7bOCN07YGtajvKBmHSBAtb+9Gajna
+ ut3O+3E+jzM/p6VEsWf+jxD0ZWQp1+oLQMNjCtOSlJ5kRUMJuc8kc2X3iBROlkIkqmmPP
+ pw4Nx3TcUS/z9AxxMHanhYAjEy0N6vuUkwNoN1lfTW7/i/6jfRFg5ItBeH3mls/CxF0cV
+ blsyAwYn3LFWF8aLKqM8otdNwRcx8+V3Cg+Yt2oPYPNDaYkjaAwQuKZE8XUov6gOVoA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 7F8271F00936;
- Tue, 15 Dec 2026 06:14:06 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 68A311F00936;
+ Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797315247;
- bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=X1GmzK/W1ah3grkFOb/Zq/pRLQyeXm0qc680dbBROz+iYpUeWZdn+0qQq0Pjk9UwJ
- 3oo0eOCqqeLQ2onjK7pcKtkMJsf8ZP+e53NZ529KA1eqL6C4Mk48aEnwA6ylVi9ptT
- dZxcs5ihfumNmk/4JNPG0+8OPiRi7iQxqJupKUHokfcFDIJBB1sBlAce0KjXC6TInH
- paX/pHmbPFi12Laozs2V8wqH8ORXGdGkTbAsai0/zK3XKLd4/tPsm82BeZ76kA0ohr
- h3laZvinN0WbD18g8zd+AO3n4jtqS/5HXL83QDw3zDjPN3khnBAxZTScmpySXxvmDS
- Ukwi4tbjLt1cA==
+ s=k20260515; t=1797315248;
+ bh=Ahr4pzoIjhISrOs1kiNBvcDsH1hxtvqjzAqkwU/zRGo=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=YreLCWFPPBmvBeSzxVF4HD6JZOw8fdrJYYDJQmNVlwpoXpgLNQVYkjwn29BRtoEqy
+ AwXtJE9m3p2nYjl0T3rWcmK1cZ6bUu8x5xu8KefWYk+4lvv/ukn2o/NHu5UkHgmNWQ
+ IolEBKKUEPzybUQOiFEm08TgQPthRLxqkpJcwyzwBVzhs+3dNGEb6PZH2bsR8dNv8V
+ STvVOxA9BR6+vITzdd8RnAWwo7oxLWOf+Uvm2IS9Q337BRe1mdHMlqizqYxFGt/fZd
+ sCg1c97b06WquY1LcjRZ7AfY3DMx9UDvXJC+XA43gHjodyD0ygEDsE/FKSDpA5iYSQ
+ kvutl0Ha4isrw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id D41FD53FCF;
- Tue, 15 Dec 2026 06:14:05 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id E9BA653FDB;
+ Tue, 15 Dec 2026 06:14:06 +0000 (UTC)
 From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Subject: [PATCH 0/4] drm/nouveau: avoid waking up on vulkan userspace probes.
-Date: Tue, 15 Dec 2026 16:13:55 +1000
-Message-Id: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
+Date: Tue, 15 Dec 2026 16:13:59 +1000
+Subject: [PATCH 4/4] drm/nouveau: make open/ioctl not always wake card up.
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBQFrxJ/nZBmLbpKtNB81SfQUKwgunvSa
- pjFzEMJkZFoqB6KODlx8EVkXdG8Gb9CsCtOqlG9VLITPuQTJheKy+wQWloLq+G6pqVSHREL3/9
- xnN73A3armN1hAAAA
-X-Change-ID: 20261215-nouveau-no-wake-41bbeb4ed503
+Message-Id: <20261215-nouveau-no-wake-v1-4-f498cc90a688@redhat.com>
+References: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
+In-Reply-To: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>, 
  Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
  Dave Airlie <airlied@redhat.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1929; i=airlied@redhat.com;
- h=from:subject:message-id;
- bh=EUXhVfFm+RWB4C4TOkmEzKqsGATTF531FSvbhx1qS4Y=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrINqnBAfnE9aXjzuiLHp5RwaLduiXjRJ2HOVm2
- OU7ZcG0fumJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayDapwAKCRAMdPNZecSG
- vo81D/0fBZRsvsGnl7Zl6vG+dRD2AusXDQlCw6yaEOdwomW4+A9VXNzA95tMPzujq/ZnhsSDgTB
- m/tF60fblSGgbN/rq6S6raQGcpG+qUqTSAnNCZRQXz0KYrSEBjvMiZ3KjFKdnSKrWbot1eC+Aaj
- 6gZPZ3RIxxwxJjfRCvGGPCOrT/vdo4veqJ/9ZaVValn2pQ2xqtmNT23iHW+eIUFY/XcVdZQrpdK
- xEiPLkINR0jlX2P4aZV46HwE3mVDzueS1VmNEzb4iub9o0qajt2V/YuOScZxHkNQbUIj+sA9eSC
- 15GXbCPsKt3HGI21u7Pz9r3UAxAS7zB5ynq1K8Mv4UAIIs+RLnAyWcmBOxEfV3B5TqAjMCrJj9p
- LJEp2mvTq5nMWjofpZQCTq+DNhUHCuH7pTAfIDYcfnXwUnmrJrkhoNeRWsSHKe6d9Q7pjYDTfPh
- BWQ7k1Ekq6is79m4GZLLI4D+f+6BwE0Qbh0oiz4mjT1db0CrBLU2jcPe9OUWoiWT7NgIeOUiHXT
- x2n6SPE4o8u48xF/FlAY9zpKXS22v4+EyrFEBV+zv4Uga4DuNWmp2lqpkeoOILvFommzA+tMxoY
- InGQFy8K9Whynn2fYVGzkinnORv5XcmpRSdlfwMdO40qs8rB2ph2ResyRevJInSV7RBF3gSATHs
- lap6A8rrkP+/JZQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=26712;
+ i=airlied@redhat.com; h=from:subject:message-id;
+ bh=CpOmkJXTKQgaWwF85gAAUuT+3aYDAXjro1NsOQyeimo=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrINqsAHNOwwbAaVpCbObYYVEu3k5li8X2vBkm8
+ P1UXZxgX+2JAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayDarAAKCRAMdPNZecSG
+ vqtVEACiOmP3qAxUseUlXbJM6Y7LxVGwis39jjAMx0fqhBrDEBsRzzdRjGFJMAIjuxeYZoCvyoM
+ kf1b3DGIAFDZsFnOGnVV3Gu+zRXa63e0H3Ilk5p6zmr1OaZ2ytFFLoDY5u1WAxo8IZsTACvNKOV
+ kLZFeFoIDkdvOva1CMzf5khfQ50IMDj1MYfwpiHXg/UwXeazDfjch2aeUKLidxvKeiF+Src40Fv
+ bFjLJEF7wpSCIYoKI8jr+3FDMxQPEONgXq0mXDCJFM5Zau4utO4DsCDSDG6QrMbDBvwAMnz6b1M
+ 54zto5EVEIvaIrDFnr844Ddojbl05m3/2MNBOzyQVxntMn8nVPmbdvA7WF2uCv6X0Bdfo8u+3uo
+ eRg/eH1i1nuZOBLrr6QJFNAzqB+J+30GW73DShcbKZQl9m2pZMjaUnqRNB8QvA8fWlLwxzfuHKl
+ eaFl9T0Ito950U55+RFQ32sJVuwCFRrfNusJd/ZrNP8a5UTYM+2KXe0oY+LA4yTh1dAp9tHHxFL
+ 1xC/9IbugNPyu1otlcdMD0xIle1XsMCIn+v1h5r7/UJFIRTJcdewIrEH9RcX+XK9IBObcrRddii
+ bAbGXTyFEC29KdaCFUuwZGYk68xT+N3RiBKN3S1puUOYu76MAt456FicoB7KT4UM2AKCZHwOLRB
+ ULilqSEtToyhlHg==
 X-Developer-Key: i=airlied@redhat.com; a=openpgp;
  fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
 X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
  auth_id=1321
 X-Original-From: Dave Airlie <airlied@redhat.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,56 +103,816 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: airlied@redhat.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-At the moment when gtk starts an app even on the primary intel GPU
-with a secondary NVIDIA, it has to wake the GPU up which can take
-seconds.
+From: Dave Airlie <airlied@redhat.com>
 
-The purpose of this series is to put in place lazy instantation of
-some things and provide a new API to allow userspace vulkan probes
-to occur without waking up the GPU.
+This reworks the device open and ioctl sequences so nvk
+can (with some userspace patches) probe the device without
+having to wake it up at all.
 
-This removes the device wake up from open and a number of ioctls,
-and provides a new uAPI addition to probe for supported classes
-without waking up the GPU.
+This will allows gtk application startup on laptops with sleeping
+GPUs to not take seconds.
 
-The userspace to take advantage of this is:
-https://gitlab.freedesktop.org/airlied/mesa/-/commits/nvk-no-wake
+This makes instantiation of:
+1. nouveau_cli
+2. uvmm
+lazy.
 
-Dave.
+open just creates the nouveau_cli object, but doesn't initialise
+the internal nvif client. Later paths that touch the cli object
+will instantiate the client if needed after the GPU has been
+woken up.
 
+the vm_init ioctl, just stores the parameters now, but doesn't
+instantiate the underlying nvif vmm object. This is done on the
+first channel allocate or VM_BIND instead.
+
+With these lazy, and the close path checking, we can do the
+probing sequences without a channel and vm.
+
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
-Dave Airlie (4):
-      drm/nouveau/fifo: add nvkm_fifo_engine_sclass_get()
-      drm/nouveau/abi16: return engine classes from the device sclass query
-      drm/nouveau: add a separate lock class for internal drm client.
-      drm/nouveau: make open/ioctl not always wake card up.
+ drivers/gpu/drm/nouveau/nouveau_abi16.c |  69 +++++++++++++++------
+ drivers/gpu/drm/nouveau/nouveau_abi16.h |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_drm.c   | 106 ++++++++++++++++++++------------
+ drivers/gpu/drm/nouveau/nouveau_drv.h   |  72 +++++++++++++++++-----
+ drivers/gpu/drm/nouveau/nouveau_exec.c  |   4 +-
+ drivers/gpu/drm/nouveau/nouveau_gem.c   |   6 +-
+ drivers/gpu/drm/nouveau/nouveau_sched.c |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c  |  55 +++++++++++------
+ drivers/gpu/drm/nouveau/nouveau_uvmm.h  |  10 +++
+ 9 files changed, 226 insertions(+), 100 deletions(-)
 
- drivers/gpu/drm/nouveau/include/nvif/ioctl.h       |   3 +
- drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h |   4 +
- drivers/gpu/drm/nouveau/nouveau_abi16.c            | 124 +++++++++++++++------
- drivers/gpu/drm/nouveau/nouveau_abi16.h            |   2 +-
- drivers/gpu/drm/nouveau/nouveau_drm.c              | 117 ++++++++++++-------
- drivers/gpu/drm/nouveau/nouveau_drv.h              |  72 +++++++++---
- drivers/gpu/drm/nouveau/nouveau_exec.c             |   4 +-
- drivers/gpu/drm/nouveau/nouveau_gem.c              |   6 +-
- drivers/gpu/drm/nouveau/nouveau_sched.c            |   2 +-
- drivers/gpu/drm/nouveau/nouveau_uvmm.c             |  55 +++++----
- drivers/gpu/drm/nouveau/nouveau_uvmm.h             |  10 ++
- drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c    |  86 ++++++++++++++
- 12 files changed, 371 insertions(+), 114 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261215-nouveau-no-wake-41bbeb4ed503
+diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+index e56ffcf9878a..5a5fd0c8b5e1 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
++++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+@@ -41,9 +41,8 @@
+ #include "nouveau_sched.h"
+ 
+ static struct nouveau_abi16 *
+-nouveau_abi16(struct drm_file *file_priv)
++nouveau_abi16_locked(struct nouveau_cli *cli)
+ {
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
+ 	if (!cli->abi16) {
+ 		struct nouveau_abi16 *abi16;
+ 		cli->abi16 = abi16 = kzalloc_obj(*abi16);
+@@ -61,7 +60,18 @@ nouveau_abi16_get(struct drm_file *file_priv)
+ {
+ 	struct nouveau_cli *cli = nouveau_cli(file_priv);
+ 	mutex_lock(&cli->mutex);
+-	if (nouveau_abi16(file_priv))
++	if (nouveau_abi16_locked(cli))
++		return cli->abi16;
++	mutex_unlock(&cli->mutex);
++	return NULL;
++}
++
++static struct nouveau_abi16 *
++nouveau_abi16_get_lazy(struct drm_file *file_priv)
++{
++	struct nouveau_cli *cli = nouveau_cli_ptr(file_priv);
++	mutex_lock(&cli->mutex);
++	if (nouveau_abi16_locked(cli))
+ 		return cli->abi16;
+ 	mutex_unlock(&cli->mutex);
+ 	return NULL;
+@@ -248,7 +258,6 @@ getparam_dma_ib_max(struct nvif_device *device)
+ int
+ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+ {
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
+ 	struct nouveau_drm *drm = nouveau_drm(dev);
+ 	struct nvif_device *device = &drm->client.device;
+ 	struct nvkm_device *nvkm_device = nvxx_device(drm);
+@@ -256,6 +265,10 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+ 	struct drm_nouveau_getparam *getparam = data;
+ 	struct pci_dev *pdev = to_pci_dev(dev->dev);
+ 
++	if (getparam->param == NOUVEAU_GETPARAM_PTIMER_TIME &&
++	    pm_runtime_suspended(dev->dev))
++		return -EDEADLK;
++
+ 	switch (getparam->param) {
+ 	case NOUVEAU_GETPARAM_CHIPSET_ID:
+ 		getparam->value = device->info.chipset;
+@@ -328,7 +341,7 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+ 		getparam->value = 1;
+ 		break;
+ 	default:
+-		NV_PRINTK(dbg, cli, "unknown parameter %lld\n", getparam->param);
++		NV_PRINTK(dbg, nouveau_cli_ptr(file_priv), "unknown parameter %lld\n", getparam->param);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -368,9 +381,9 @@ int
+ nouveau_abi16_ioctl_channel_alloc(ABI16_IOCTL_ARGS)
+ {
+ 	struct drm_nouveau_channel_alloc *init = data;
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
+ 	struct nouveau_drm *drm = nouveau_drm(dev);
+ 	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv);
++	struct nouveau_cli *cli = abi16->cli;
+ 	struct nouveau_abi16_chan *chan;
+ 	struct nvif_device *device = &cli->device;
+ 	u64 engine, runm;
+@@ -430,6 +443,10 @@ nouveau_abi16_ioctl_channel_alloc(ABI16_IOCTL_ARGS)
+ 	if (!runm || init->fb_ctxdma_handle == ~0 || init->tt_ctxdma_handle == ~0)
+ 		return nouveau_abi16_put(abi16, -EINVAL);
+ 
++	ret = uvmm_check_and_init(cli);
++	if (ret)
++		return nouveau_abi16_put(abi16, ret);
++
+ 	/* allocate "abi16 channel" data and make up a handle for it */
+ 	chan = kzalloc_obj(*chan);
+ 	if (!chan)
+@@ -751,7 +768,7 @@ nouveau_abi16_ioctl_gpuobj_free(ABI16_IOCTL_ARGS)
+ }
+ 
+ static int
+-nouveau_abi16_ioctl_mthd(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc)
++nouveau_abi16_ioctl_mthd(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+ {
+ 	struct nouveau_cli *cli = abi16->cli;
+ 	struct nvif_ioctl_mthd_v0 *args;
+@@ -775,13 +792,16 @@ nouveau_abi16_ioctl_mthd(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioct
+ 	if (info->version != 0x00)
+ 		return -EINVAL;
+ 
+-	info = &cli->device.info;
++	if (!cli->cli_inited)
++		info = &cli->drm->client.device.info;
++	else
++		info = &cli->device.info;
+ 	memcpy(args->data, info, sizeof(*info));
+ 	return 0;
+ }
+ 
+ static int
+-nouveau_abi16_ioctl_del(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc)
++nouveau_abi16_ioctl_del(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+ {
+ 	struct nouveau_abi16_obj *obj;
+ 
+@@ -790,8 +810,11 @@ nouveau_abi16_ioctl_del(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl
+ 
+ 	obj = nouveau_abi16_obj_find(abi16, ioctl->object);
+ 	if (obj) {
+-		if (obj->type == ENGOBJ)
++		if (obj->type == ENGOBJ) {
++			if (!awake)
++				return -EDEADLK;
+ 			nvif_object_dtor(&obj->engobj);
++		}
+ 		nouveau_abi16_obj_del(obj);
+ 	}
+ 
+@@ -799,7 +822,7 @@ nouveau_abi16_ioctl_del(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl
+ }
+ 
+ static int
+-nouveau_abi16_ioctl_new(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc)
++nouveau_abi16_ioctl_new(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+ {
+ 	struct nvif_ioctl_new_v0 *args;
+ 	struct nouveau_abi16_chan *chan;
+@@ -825,6 +848,9 @@ nouveau_abi16_ioctl_new(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl
+ 		return 0;
+ 	}
+ 
++	if (!awake)
++		return -EDEADLK;
++
+ 	chan = nouveau_abi16_chan(abi16, ioctl->token);
+ 	if (!chan)
+ 		return -EINVAL;
+@@ -842,7 +868,7 @@ nouveau_abi16_ioctl_new(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl
+ }
+ 
+ static int
+-nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc)
++nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+ {
+ 	struct nvif_ioctl_sclass_v0 *args;
+ 	struct nouveau_abi16_chan *chan = NULL;
+@@ -859,6 +885,10 @@ nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *io
+ 		return -EINVAL;
+ 
+ 	if (ioctl->token != NVIF_IOCTL_V0_SCLASS_TOKEN_DEVICE) {
++
++		if (!awake)
++			return -EDEADLK;
++
+ 		chan = nouveau_abi16_chan(abi16, ioctl->token);
+ 		if (!chan)
+ 			return -EINVAL;
+@@ -902,7 +932,7 @@ nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct nvif_ioctl_v0 *io
+ }
+ 
+ int
+-nouveau_abi16_ioctl(struct drm_file *filp, void __user *user, u32 size)
++nouveau_abi16_ioctl(struct drm_file *filp, void __user *user, u32 size, bool awake)
+ {
+ 	struct nvif_ioctl_v0 *ioctl;
+ 	struct nouveau_abi16 *abi16;
+@@ -927,17 +957,20 @@ nouveau_abi16_ioctl(struct drm_file *filp, void __user *user, u32 size)
+ 		goto done_free;
+ 	}
+ 
+-	abi16 = nouveau_abi16_get(filp);
++	if (!awake)
++		abi16 = nouveau_abi16_get_lazy(filp);
++	else
++		abi16 = nouveau_abi16_get(filp);
+ 	if (unlikely(!abi16)) {
+ 		ret = -ENOMEM;
+ 		goto done_free;
+ 	}
+ 
+ 	switch (ioctl->type) {
+-	case NVIF_IOCTL_V0_SCLASS: ret = nouveau_abi16_ioctl_sclass(abi16, ioctl, argc); break;
+-	case NVIF_IOCTL_V0_NEW   : ret = nouveau_abi16_ioctl_new   (abi16, ioctl, argc); break;
+-	case NVIF_IOCTL_V0_DEL   : ret = nouveau_abi16_ioctl_del   (abi16, ioctl, argc); break;
+-	case NVIF_IOCTL_V0_MTHD  : ret = nouveau_abi16_ioctl_mthd  (abi16, ioctl, argc); break;
++	case NVIF_IOCTL_V0_SCLASS: ret = nouveau_abi16_ioctl_sclass(abi16, ioctl, argc, awake); break;
++	case NVIF_IOCTL_V0_NEW   : ret = nouveau_abi16_ioctl_new   (abi16, ioctl, argc, awake); break;
++	case NVIF_IOCTL_V0_DEL   : ret = nouveau_abi16_ioctl_del   (abi16, ioctl, argc, awake); break;
++	case NVIF_IOCTL_V0_MTHD  : ret = nouveau_abi16_ioctl_mthd  (abi16, ioctl, argc, awake); break;
+ 	default:
+ 		ret = -EINVAL;
+ 		break;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.h b/drivers/gpu/drm/nouveau/nouveau_abi16.h
+index 134b3ab58719..57c320dc96e9 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_abi16.h
++++ b/drivers/gpu/drm/nouveau/nouveau_abi16.h
+@@ -40,7 +40,7 @@ struct nouveau_abi16 *nouveau_abi16_get(struct drm_file *);
+ int  nouveau_abi16_put(struct nouveau_abi16 *, int);
+ void nouveau_abi16_fini(struct nouveau_abi16 *);
+ s32  nouveau_abi16_swclass(struct nouveau_drm *);
+-int nouveau_abi16_ioctl(struct drm_file *, void __user *user, u32 size);
++int nouveau_abi16_ioctl(struct drm_file *, void __user *user, u32 size, bool awake);
+ 
+ #define NOUVEAU_GEM_DOMAIN_VRAM      (1 << 1)
+ #define NOUVEAU_GEM_DOMAIN_GART      (1 << 2)
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 8580964c95cf..cb752b9db76e 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -207,7 +207,7 @@ nouveau_cli_work_queue(struct nouveau_cli *cli, struct dma_fence *fence,
+ static void
+ nouveau_cli_fini(struct nouveau_cli *cli)
+ {
+-	struct nouveau_uvmm *uvmm = nouveau_cli_uvmm_locked(cli);
++	struct nouveau_uvmm *uvmm = nouveau_cli_uvmm(cli);
+ 
+ 	/* All our channels are dead now, which means all the fences they
+ 	 * own are signalled, and all callback functions have been called.
+@@ -231,10 +231,24 @@ nouveau_cli_fini(struct nouveau_cli *cli)
+ 	mutex_unlock(&cli->drm->client_mutex);
+ }
+ 
+-static int
+-nouveau_cli_init(struct nouveau_drm *drm, const char *sname,
+-		 struct nouveau_cli *cli)
++static void
++nouveau_cli_lazy_only(struct nouveau_drm *drm,
++		      const char *sname,
++		      struct nouveau_cli *cli)
+ {
++	snprintf(cli->name, sizeof(cli->name), "%s", sname);
++	cli->drm = drm;
++	mutex_init(&cli->mutex);
++
++	INIT_WORK(&cli->work, nouveau_cli_work);
++	INIT_LIST_HEAD(&cli->worker);
++	mutex_init(&cli->lock);
++}
++
++int
++nouveau_cli_init_locked(struct nouveau_cli *cli)
++{
++	struct nouveau_drm *drm = cli->drm;
+ 	static const struct nvif_mclass
+ 	mems[] = {
+ 		{ NVIF_CLASS_MEM_GF100, -1 },
+@@ -252,15 +266,6 @@ nouveau_cli_init(struct nouveau_drm *drm, const char *sname,
+ 		{}
+ 	};
+ 	int ret;
+-
+-	snprintf(cli->name, sizeof(cli->name), "%s", sname);
+-	cli->drm = drm;
+-	mutex_init(&cli->mutex);
+-
+-	INIT_WORK(&cli->work, nouveau_cli_work);
+-	INIT_LIST_HEAD(&cli->worker);
+-	mutex_init(&cli->lock);
+-
+ 	mutex_lock(&drm->client_mutex);
+ 	ret = nvif_client_ctor(&drm->_client, cli->name, &cli->base);
+ 	mutex_unlock(&drm->client_mutex);
+@@ -318,6 +323,8 @@ nouveau_cli_init(struct nouveau_drm *drm, const char *sname,
+ 	if (ret)
+ 		goto done;
+ 
++	/* Pairs with the lockless fast path in nouveau_cli(). */
++	smp_store_release(&cli->cli_inited, true);
+ 	return 0;
+ done:
+ 	if (ret)
+@@ -645,7 +652,11 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
+ 	if (!drm->sched_wq)
+ 		return -ENOMEM;
+ 
+-	ret = nouveau_cli_init(drm, "DRM", &drm->client);
++	nouveau_cli_lazy_only(drm, "DRM", &drm->client);
++
++	mutex_lock(&drm->client.mutex);
++	ret = nouveau_cli_init_locked(&drm->client);
++	mutex_unlock(&drm->client.mutex);
+ 	if (ret)
+ 		goto fail_wq;
+ 	/*
+@@ -1259,13 +1270,9 @@ nouveau_drm_open(struct drm_device *dev, struct drm_file *fpriv)
+ 	struct nouveau_drm *drm = nouveau_drm(dev);
+ 	struct nouveau_cli *cli;
+ 	char name[32];
+-	int ret;
+ 
+-	/* need to bring up power immediately if opening device */
+-	ret = pm_runtime_get_sync(dev->dev);
+-	if (ret < 0 && ret != -EACCES) {
+-		pm_runtime_put_autosuspend(dev->dev);
+-		return ret;
++	if (!(cli = kzalloc_obj(*cli))) {
++		return -ENOMEM;
+ 	}
+ 
+ 	rcu_read_lock();
+@@ -1273,14 +1280,7 @@ nouveau_drm_open(struct drm_device *dev, struct drm_file *fpriv)
+ 		 current->comm, pid_nr(rcu_dereference(fpriv->pid)));
+ 	rcu_read_unlock();
+ 
+-	if (!(cli = kzalloc_obj(*cli))) {
+-		ret = -ENOMEM;
+-		goto done;
+-	}
+-
+-	ret = nouveau_cli_init(drm, name, cli);
+-	if (ret)
+-		goto done;
++	nouveau_cli_lazy_only(drm, name, cli);
+ 
+ 	fpriv->driver_priv = cli;
+ 
+@@ -1288,20 +1288,14 @@ nouveau_drm_open(struct drm_device *dev, struct drm_file *fpriv)
+ 	list_add(&cli->head, &drm->clients);
+ 	mutex_unlock(&drm->clients_lock);
+ 
+-done:
+-	if (ret && cli)
+-		kfree(cli);
+-
+-	pm_runtime_mark_last_busy(dev->dev);
+-	pm_runtime_put_autosuspend(dev->dev);
+-	return ret;
++	return 0;
+ }
+ 
+ static void
+ nouveau_drm_postclose(struct drm_device *dev, struct drm_file *fpriv)
+ {
+-	struct nouveau_cli *cli = nouveau_cli(fpriv);
+ 	struct nouveau_drm *drm = nouveau_drm(dev);
++	struct nouveau_cli *cli = nouveau_cli_ptr(fpriv);
+ 	int dev_index;
+ 
+ 	/*
+@@ -1313,7 +1307,10 @@ nouveau_drm_postclose(struct drm_device *dev, struct drm_file *fpriv)
+ 	if (!drm_dev_enter(dev, &dev_index))
+ 		return;
+ 
+-	pm_runtime_get_sync(dev->dev);
++	bool do_pm = cli->cli_inited;
++
++	if (do_pm)
++		pm_runtime_get_sync(dev->dev);
+ 
+ 	mutex_lock(&cli->mutex);
+ 	if (cli->abi16)
+@@ -1326,8 +1323,10 @@ nouveau_drm_postclose(struct drm_device *dev, struct drm_file *fpriv)
+ 
+ 	nouveau_cli_fini(cli);
+ 	kfree(cli);
+-	pm_runtime_mark_last_busy(dev->dev);
+-	pm_runtime_put_autosuspend(dev->dev);
++	if (do_pm) {
++		pm_runtime_mark_last_busy(dev->dev);
++		pm_runtime_put_autosuspend(dev->dev);
++	}
+ 	drm_dev_exit(dev_index);
+ }
+ 
+@@ -1359,6 +1358,31 @@ nouveau_drm_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	struct drm_file *filp = file->private_data;
+ 	struct drm_device *dev = filp->minor->dev;
+ 	long ret;
++	int nv_cmd = _IOC_NR(cmd) - DRM_COMMAND_BASE;
++
++	/*
++	 * Some ioctls can be called without powering up the GPU.
++	 *
++	 * NVIF figures this out internally, other ioctls,
++	 * just list the few that are made safe.
++	 */
++	switch (nv_cmd) {
++	case DRM_NOUVEAU_NVIF:
++		ret = nouveau_abi16_ioctl(filp, (void __user *)arg, _IOC_SIZE(cmd), false);
++		if (ret != -EDEADLK)
++			return ret;
++		break;
++	default:
++		if (nv_cmd == DRM_NOUVEAU_GETPARAM ||
++		    nv_cmd == DRM_NOUVEAU_VM_INIT ||
++		    nv_cmd == DRM_NOUVEAU_GET_ZCULL_INFO ||
++		    cmd == DRM_IOCTL_VERSION ||
++		    cmd == DRM_IOCTL_GET_CAP) {
++			ret = drm_ioctl(file, cmd, arg);
++			if (ret != -EDEADLK)
++				return ret;
++		}
++	}
+ 
+ 	ret = pm_runtime_get_sync(dev->dev);
+ 	if (ret < 0 && ret != -EACCES) {
+@@ -1366,9 +1390,9 @@ nouveau_drm_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		return ret;
+ 	}
+ 
+-	switch (_IOC_NR(cmd) - DRM_COMMAND_BASE) {
++	switch (nv_cmd) {
+ 	case DRM_NOUVEAU_NVIF:
+-		ret = nouveau_abi16_ioctl(filp, (void __user *)arg, _IOC_SIZE(cmd));
++		ret = nouveau_abi16_ioctl(filp, (void __user *)arg, _IOC_SIZE(cmd), true);
+ 		break;
+ 	default:
+ 		ret = drm_ioctl(file, cmd, arg);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drv.h b/drivers/gpu/drm/nouveau/nouveau_drv.h
+index 5fc75dc750ed..4ea52acfaa4c 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drv.h
++++ b/drivers/gpu/drm/nouveau/nouveau_drv.h
+@@ -104,6 +104,7 @@ struct nouveau_cli {
+ 		bool disabled;
+ 	} uvmm;
+ 
++	bool cli_inited;
+ 	struct nouveau_sched *sched;
+ 
+ 	const struct nvif_mclass *mem;
+@@ -130,19 +131,8 @@ struct nouveau_cli_work {
+ static inline struct nouveau_uvmm *
+ nouveau_cli_uvmm(struct nouveau_cli *cli)
+ {
+-	return cli ? cli->uvmm.ptr : NULL;
+-}
+-
+-static inline struct nouveau_uvmm *
+-nouveau_cli_uvmm_locked(struct nouveau_cli *cli)
+-{
+-	struct nouveau_uvmm *uvmm;
+-
+-	mutex_lock(&cli->mutex);
+-	uvmm = nouveau_cli_uvmm(cli);
+-	mutex_unlock(&cli->mutex);
+-
+-	return uvmm;
++	/* pairs with release in nouveau_uvmm_ioctl_vm_init */
++	return cli ? smp_load_acquire(&cli->uvmm.ptr) : NULL;
+ }
+ 
+ static inline struct nouveau_vmm *
+@@ -160,6 +150,33 @@ nouveau_cli_vmm(struct nouveau_cli *cli)
+ 	return &cli->vmm;
+ }
+ 
++int nouveau_uvmm_init_nvif_vmm(struct nouveau_cli *cli);
++
++static inline int uvmm_check_and_init(struct nouveau_cli *cli)
++{
++	struct nouveau_uvmm *uvmm = nouveau_cli_uvmm(cli);
++	int ret;
++
++	/* pairs with release in this function */
++	if (!uvmm || smp_load_acquire(&uvmm->vmm_init_done))
++		return 0;
++
++	/* Locking order is cli->mutex -> uvmm->mutex; CHANNEL_ALLOC
++	 * arrives holding cli->mutex from nouveau_abi16_get().
++	 */
++	mutex_lock(&uvmm->mutex);
++	ret = 0;
++	if (!READ_ONCE(uvmm->vmm_init_done)) {
++		ret = nouveau_uvmm_init_nvif_vmm(cli);
++		if (!ret)
++			smp_store_release(&uvmm->vmm_init_done, true); /* pairs with acquire in this function */
++
++	}
++	mutex_unlock(&uvmm->mutex);
++
++	return ret;
++}
++
+ static inline void
+ __nouveau_cli_disable_uvmm_noinit(struct nouveau_cli *cli)
+ {
+@@ -180,12 +197,39 @@ nouveau_cli_disable_uvmm_noinit(struct nouveau_cli *cli)
+ void nouveau_cli_work_queue(struct nouveau_cli *, struct dma_fence *,
+ 			    struct nouveau_cli_work *);
+ 
++int nouveau_cli_init_locked(struct nouveau_cli *cli);
++
+ static inline struct nouveau_cli *
+-nouveau_cli(struct drm_file *fpriv)
++nouveau_cli_ptr(struct drm_file *fpriv)
+ {
+ 	return fpriv ? fpriv->driver_priv : NULL;
+ }
+ 
++static inline struct nouveau_cli *
++nouveau_cli(struct drm_file *fpriv)
++{
++	struct nouveau_cli *cli = nouveau_cli_ptr(fpriv);
++
++	if (cli) {
++		WARN_ON(pm_runtime_suspended(fpriv->minor->dev->dev));
++
++		/* Pairs with the lockless fast path in nouveau_cli_init_locked(). */
++		if (smp_load_acquire(&cli->cli_inited))
++			return cli;
++
++		mutex_lock(&cli->mutex);
++		if (!READ_ONCE(cli->cli_inited)) {
++			int ret = nouveau_cli_init_locked(cli);
++			if (ret != 0) {
++				mutex_unlock(&cli->mutex);
++				return NULL;
++			}
++		}
++		mutex_unlock(&cli->mutex);
++	}
++	return cli;
++}
++
+ static inline void
+ u_free(void *addr)
+ {
+diff --git a/drivers/gpu/drm/nouveau/nouveau_exec.c b/drivers/gpu/drm/nouveau/nouveau_exec.c
+index eea6619cffaa..4c71122268c2 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_exec.c
++++ b/drivers/gpu/drm/nouveau/nouveau_exec.c
+@@ -212,7 +212,7 @@ nouveau_exec_job_init(struct nouveau_exec_job **pjob,
+ 		struct drm_nouveau_exec_push *p = &__args->push.s[i];
+ 
+ 		if (unlikely(p->va_len > NV50_DMA_PUSH_MAX_LENGTH)) {
+-			NV_PRINTK(err, nouveau_cli(__args->file_priv),
++			NV_PRINTK(err, __args->chan->cli,
+ 				  "pushbuf size exceeds limit: 0x%x max 0x%x\n",
+ 				  p->va_len, NV50_DMA_PUSH_MAX_LENGTH);
+ 			return -EINVAL;
+@@ -352,7 +352,7 @@ nouveau_exec_ioctl_exec(struct drm_device *dev,
+ 			struct drm_file *file_priv)
+ {
+ 	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv);
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
++	struct nouveau_cli *cli = abi16->cli;
+ 	struct nouveau_abi16_chan *chan16;
+ 	struct nouveau_channel *chan = NULL;
+ 	struct nouveau_exec_job_args args = {};
+diff --git a/drivers/gpu/drm/nouveau/nouveau_gem.c b/drivers/gpu/drm/nouveau/nouveau_gem.c
+index 51188be57221..b9c94a1faed5 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_gem.c
++++ b/drivers/gpu/drm/nouveau/nouveau_gem.c
+@@ -96,7 +96,7 @@ nouveau_gem_object_del(struct drm_gem_object *gem)
+ int
+ nouveau_gem_object_open(struct drm_gem_object *gem, struct drm_file *file_priv)
+ {
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
++	struct nouveau_cli *cli = nouveau_cli_ptr(file_priv);
+ 	struct nouveau_bo *nvbo = nouveau_gem_object(gem);
+ 	struct nouveau_drm *drm = nouveau_bdev(nvbo->bo.bdev);
+ 	struct device *dev = drm->dev->dev;
+@@ -466,7 +466,7 @@ validate_init(struct nouveau_channel *chan, struct drm_file *file_priv,
+ 	      struct drm_nouveau_gem_pushbuf_bo *pbbo,
+ 	      int nr_buffers, struct validate_op *op)
+ {
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
++	struct nouveau_cli *cli = nouveau_cli_ptr(file_priv);
+ 	int trycnt = 0;
+ 	int ret = -EINVAL, i;
+ 	struct nouveau_bo *res_bo = NULL;
+@@ -756,7 +756,7 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
+ 			  struct drm_file *file_priv)
+ {
+ 	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv);
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
++	struct nouveau_cli *cli = abi16->cli;
+ 	struct nouveau_abi16_chan *temp;
+ 	struct nouveau_drm *drm = nouveau_drm(dev);
+ 	struct drm_nouveau_gem_pushbuf *req = data;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_sched.c b/drivers/gpu/drm/nouveau/nouveau_sched.c
+index 680ddffefca1..1b94076c5834 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_sched.c
++++ b/drivers/gpu/drm/nouveau/nouveau_sched.c
+@@ -32,7 +32,7 @@ nouveau_job_init(struct nouveau_job *job,
+ 	INIT_LIST_HEAD(&job->entry);
+ 
+ 	job->file_priv = args->file_priv;
+-	job->cli = nouveau_cli(args->file_priv);
++	job->cli = nouveau_cli_ptr(args->file_priv);
+ 	job->sched = sched;
+ 
+ 	job->sync = args->sync;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6b48c6..3d486379ffe3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -91,7 +91,7 @@ static int
+ nouveau_uvmm_vmm_sparse_ref(struct nouveau_uvmm *uvmm,
+ 			    u64 addr, u64 range)
+ {
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 
+ 	return nvif_vmm_raw_sparse(vmm, addr, range, true);
+ }
+@@ -100,7 +100,7 @@ static int
+ nouveau_uvmm_vmm_sparse_unref(struct nouveau_uvmm *uvmm,
+ 			      u64 addr, u64 range)
+ {
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 
+ 	return nvif_vmm_raw_sparse(vmm, addr, range, false);
+ }
+@@ -109,7 +109,7 @@ static int
+ nouveau_uvmm_vmm_get(struct nouveau_uvmm *uvmm,
+ 		     u64 addr, u64 range, u8 page_shift)
+ {
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 
+ 	return nvif_vmm_raw_get(vmm, addr, range, page_shift);
+ }
+@@ -118,7 +118,7 @@ static int
+ nouveau_uvmm_vmm_put(struct nouveau_uvmm *uvmm,
+ 		     u64 addr, u64 range, u8 page_shift)
+ {
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 
+ 	return nvif_vmm_raw_put(vmm, addr, range, page_shift);
+ }
+@@ -127,7 +127,7 @@ static int
+ nouveau_uvmm_vmm_unmap(struct nouveau_uvmm *uvmm,
+ 		       u64 addr, u64 range, u8 page_shift, bool sparse)
+ {
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 
+ 	return nvif_vmm_raw_unmap(vmm, addr, range, page_shift, sparse);
+ }
+@@ -138,7 +138,7 @@ nouveau_uvmm_vmm_map(struct nouveau_uvmm *uvmm,
+ 		     u64 bo_offset, u8 kind,
+ 		     struct nouveau_mem *mem)
+ {
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 	union {
+ 		struct gf100_vmm_map_v0 gf100;
+ 	} args;
+@@ -481,7 +481,7 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
+ 		return nvbo->page;
+ 
+ 	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
+-	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
++	struct nvif_vmm *vmm = uvmm_nvif_vmm(uvmm);
+ 	int i;
+ 
+ 	/* If the given granularity doesn't fit, let's find one that will fit. */
+@@ -1807,6 +1807,23 @@ nouveau_uvmm_vm_bind_ufree(struct nouveau_uvmm_bind_job_args *args)
+ 	u_free(args->out_sync.s);
+ }
+ 
++int
++nouveau_uvmm_init_nvif_vmm(struct nouveau_cli *cli)
++{
++	int ret;
++	struct nouveau_uvmm *uvmm = nouveau_cli_uvmm(cli);
++
++	ret = nvif_vmm_ctor(&cli->mmu, "uvmm",
++			    cli->vmm.vmm.object.oclass, RAW,
++			    uvmm->kernel_managed_addr,
++			    uvmm->kernel_managed_size,
++			    NULL, 0, &uvmm->vmm.vmm);
++	if (ret)
++		return ret;
++	uvmm->vmm_init_done = true;
++	return 0;
++}
++
+ int
+ nouveau_uvmm_ioctl_vm_bind(struct drm_device *dev,
+ 			   void *data,
+@@ -1817,9 +1834,13 @@ nouveau_uvmm_ioctl_vm_bind(struct drm_device *dev,
+ 	struct drm_nouveau_vm_bind *req = data;
+ 	int ret = 0;
+ 
+-	if (unlikely(!nouveau_cli_uvmm_locked(cli)))
++	if (unlikely(!nouveau_cli_uvmm(cli)))
+ 		return -ENOSYS;
+ 
++	ret = uvmm_check_and_init(cli);
++	if (ret)
++		return ret;
++
+ 	ret = nouveau_uvmm_vm_bind_ucopy(&args, req);
+ 	if (ret)
+ 		return ret;
+@@ -1902,7 +1923,7 @@ nouveau_uvmm_ioctl_vm_init(struct drm_device *dev,
+ 			   struct drm_file *file_priv)
+ {
+ 	struct nouveau_uvmm *uvmm;
+-	struct nouveau_cli *cli = nouveau_cli(file_priv);
++	struct nouveau_cli *cli = nouveau_cli_ptr(file_priv);
+ 	struct drm_device *drm = cli->drm->dev;
+ 	struct drm_gem_object *r_obj;
+ 	struct drm_nouveau_vm_init *init = data;
+@@ -1950,22 +1971,16 @@ nouveau_uvmm_ioctl_vm_init(struct drm_device *dev,
+ 	/* GPUVM takes care from here on. */
+ 	drm_gem_object_put(r_obj);
+ 
+-	ret = nvif_vmm_ctor(&cli->mmu, "uvmm",
+-			    cli->vmm.vmm.object.oclass, RAW,
+-			    init->kernel_managed_addr,
+-			    init->kernel_managed_size,
+-			    NULL, 0, &uvmm->vmm.vmm);
+-	if (ret)
+-		goto out_gpuvm_fini;
+-
++	uvmm->kernel_managed_addr = init->kernel_managed_addr;
++	uvmm->kernel_managed_size = init->kernel_managed_size;
++	uvmm->vmm_init_done = false;
+ 	uvmm->vmm.cli = cli;
+-	cli->uvmm.ptr = uvmm;
++	/* pairs with acquire in nouveau_cli_uvmm */
++	smp_store_release(&cli->uvmm.ptr, uvmm);
+ 	mutex_unlock(&cli->mutex);
+ 
+ 	return 0;
+ 
+-out_gpuvm_fini:
+-	drm_gpuvm_put(&uvmm->base);
+ out_unlock:
+ 	mutex_unlock(&cli->mutex);
+ 	return ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.h b/drivers/gpu/drm/nouveau/nouveau_uvmm.h
+index 51925711ae90..9b183813f51d 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.h
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.h
+@@ -12,6 +12,9 @@ struct nouveau_uvmm {
+ 	struct nouveau_vmm vmm;
+ 	struct maple_tree region_mt;
+ 	struct mutex mutex;
++	bool vmm_init_done;
++	u64 kernel_managed_addr;
++	u64 kernel_managed_size;
+ };
+ 
+ struct nouveau_uvma_region {
+@@ -41,6 +44,13 @@ struct nouveau_uvma {
+ 
+ #define to_uvmm(x) uvmm_from_gpuvm((x)->va.vm)
+ 
++static inline struct nvif_vmm *
++uvmm_nvif_vmm(struct nouveau_uvmm *uvmm)
++{
++	WARN_ON(!uvmm->vmm_init_done);
++	return &uvmm->vmm.vmm;
++}
++
+ struct nouveau_uvmm_bind_job {
+ 	struct nouveau_job base;
+ 
 
-Best regards,
 -- 
-Dave Airlie <airlied@redhat.com>
+2.56.1
 
 
