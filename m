@@ -2,137 +2,110 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EE8606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3508606A687
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:17:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IckwuZon;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hULQ4AIJ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jtwq/X3k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3E0A910ED5A;
-	Tue, 15 Dec 2026 17:12:50 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D80C810E916
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:12:38 +0000 (UTC)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFGwUqA604331
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:12:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- of7a/Yo1HsLlift+QI0EyyJYoW5DGsvCz+pZq/ANisM=; b=IckwuZonT84EUMwS
- Noz7tzFaorb7R7ZRqEt0+QK9AJbnKeFPyPMwLGp3voSLHeyjJw2v8hRH5ijo5T5w
- x8L1II+q8vZzbOMwMst3RQ+uRuTEClASKD25v7UzY9dPDG4Mv0uoyorAIGaBrJHv
- 9urTsXLrayWSlcRTUfqmPuCmXcZEF7CC4txZzujeR0wJnZBq+vTb9t+ZRZWjK0dr
- oQOBoDWsj78OUCKi+QlP5WiER2VhKvkpBuvWIEIrSKh3uxJMHs2KWrUbDo7jnAaO
- NKDb2HJrO9wkB19av/bNvCeecyKbpcY4D0mYgeRYifp4+FCVK5TNVtSZfRw+Rspl
- xSTHQQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
- [209.85.210.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd53gau-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:12:37 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id
- d2e1a72fcca58-8e0a705db8dso869258b3a.3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:12:35 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57245112122;
+	Tue, 15 Dec 2026 17:17:04 +0000 (UTC)
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3BA3E10E92A
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:16:58 +0000 (UTC)
+Received: by mail-dl1-f52.google.com with SMTP id
+ a92af1059eb24-1b589050416so1323323c88.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:16:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797355017; cv=none;
+ d=google.com; s=arc-20260327;
+ b=mIKWAYoylDMdgWuRHz+7FUFenWftmHn3twOjfHOFwqNp1QLZ2APLAjwP0B1D3Fngho
+ A60Ho5gH6y1HnIJLDK/IOifP1rYwVctriHofZKQb81Fz5RQ1cYv8X6BDLIWNjA3CQwbO
+ 7MG3sm4oNU4UIx2J/n4k/17d285PNK4V8d8FOdf5vrYPTvuo/HtcVXdwdb0tYtZNtexV
+ r6qcUm78kxvZV7wWaMr93DK/rHYqJutsX6PZu3d/Oh/lYOQ5KJsgXYIgf9co1WYluiYe
+ QzK38V3GUnzSHXab+8jxVKnn9AENBN8Y6tlICQ7DmMpM7/1ZwK+ZPVySM18UqU6+/D/d
+ l7fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=Y2oBUcVz2nb39f2FHfcygXAm029JJTzY9C57OyxXwqc=;
+ fh=GOlludtFrZp8ufHY9jAkTT1qtodiWHVoQVyHCxdeMDY=;
+ b=PcmDF3Gy3WND+kgjBWHmObW0DQ1e3O89eQfgTOG+VSDGsJGLNs/h98YMb+OLaSzLH1
+ C/hnq6d8/BtMjYIMxbGhv1EH+bVzMGKVc5gT+apv0mV8z/zI8nZzwyyF7jcsnsFztQee
+ Dqo/wkxl0sLoSdNbJ6Lk/99jRS86ODX8q8fQzFjYnZfsvPxVNqTizXuVWYQ0kXgk+T+q
+ 7juIiOJNFg9efLWKwYlt0RCD736vRQW8FE+4gV6XqqSKxq7TyzJ+smmgotpWgwvyeItq
+ 4MRDtQ0zlVBmmcTmhCfJ/2C6u3zlqcV4iYNbA5Fsvb++lrn8uHGB6LEUfJADFg08dod1
+ xlAA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797354754; x=1797959554;
+ d=google.com; s=20260707; t=1797355017; x=1797959817;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=of7a/Yo1HsLlift+QI0EyyJYoW5DGsvCz+pZq/ANisM=;
- b=hULQ4AIJch5Tq1hPWhw54UC44S0MuppoEkF2EbWaUzSF8KlnE9iXi9dmyOu5Aqkbll
- kWCd8joL6BnNVp0LjrsWYPCbJu07xPj+eLgOyMbHoNjj8Nm+fy6PCiz2HrhxhHULXEqI
- Ttc5nQKPjsaRL18XMM+3GzdwpCvatTUjtQmaNnRjrpAUBKoqc5dJ9SrZ/1c8tLCNSeJ0
- mUqF6cFjxtcwHWIxgPOtBvUR5Kip5EvMwrali4KCaSR7gYjFkcT7RtVocGOhfBYsHR6w
- 53XZNNzMPowHyaEtNvG0rHInWrrBEDAiWxGdHCgbIhrWyPRSh2qRlaazozfZ6Jujg/cv
- BnKA==
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Y2oBUcVz2nb39f2FHfcygXAm029JJTzY9C57OyxXwqc=;
+ b=Jtwq/X3k0V/E5W3f/KVM0DW20an4UZnSv+YHBThJ48mBmbFlgEGP9/f3W/U8NvGC31
+ /U3cmG0sWyZgD4JU32YzmiuVsBJCrN+NFsisdV5JNbTw2q6IBwnRx9I/a7cpzmN/M2aE
+ LV5jf+Tci+4K0325xCAV+fCaZZwEudJciu+rOvquQmDCYkhwNK+amdCuR5Tod2U5X+Oz
+ VkjYhmDudA2b1soSMCsWd6NQ4c4DBjC+iwArN/oHjmO9SmG3DqmqnET2in1U0FA29D2e
+ zrnu6cEkPQwjwNoGdtHt9wR9I13bHJBhUd532hWOi+tZOqdq68dbomPJ0KgAG9MecbFG
+ 8eTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797354754; x=1797959554;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=of7a/Yo1HsLlift+QI0EyyJYoW5DGsvCz+pZq/ANisM=;
- b=1hE3Y7PP/Nyov9nW+/vXkDHSdSqqmIxDPZT2yOQtmG7pzjHWOOa6jeE5Pw1ch+p7ll
- vTGDT6YBHoK9AMFPRzXSkPTm4aMXivm2inHg5lsLO7OvSk5RqQD8/tzO5gR3Pxl2nMaD
- sLZBp0tD6/Lanss91Qu5LX7LFhtedD6H9N0b9UxpVQxwY/lhe3qvw9PYQezXDA7Q3YV6
- 3s/fFpC505oq+fspzo0coQ5npeV7Tj9kpJ3/gZg9yVwDZ9qcXwD+B6IFZlk796AQ2YMM
- QxNgbkBHtYgVdHNGPyboQDAO3r1L0KbW57QrWI9OJvrtYX/cQSXNLgMM/TDhNQQJT+Jp
- ST9g==
+ d=1e100.net; s=20260707; t=1797355017; x=1797959817;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Y2oBUcVz2nb39f2FHfcygXAm029JJTzY9C57OyxXwqc=;
+ b=B2ecgp/6W08NnsJ3WCbXyVYctbMZAYa3mp5ir+toAtwlL/VxqJBXl3bCO9Zuy/I5vH
+ Zv3JOFIZw1T7XWgkAHHoxnORUurQn+Vbd7IE9zMn1q7C0MiitB4wx9hLfDBve30Pi56E
+ N8kN9vW/IdOI/XKuR+Xi3Im1qdDWmvP+3USdj0uaYBYfMOxnzNK/vzTC57rwzuE8oKIW
+ WtNhoms1E0gyYzowGEGU19wujWJDP4Ib9c4aOlKNiFMsgpQ0VPp601aRjxgKou7gwU5q
+ R3Sdg7fXr1O8slSJZ+GrPpFFBB5wsvSarO0v3XwaxOUWUsIpDNmBeHb6jcDX6hq+CWHr
+ Y6DA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEQxD0NuIReFYCp6lRHbBLD6Cthn/+d+8XjCgSpKQg9OWiCaP4Vlgi+XtZbxsd3wvG6neLgQaNrFyw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF3k07nW1nlLQy5w9sfYducu22BwcZ9l0z0qisX6vKePzHeoJOS
- D214CuudbCox8PPAyd7ZPT46sFLm81Q3DFFDljKzGtnhZ2Tyf+b3jkBjHbfWTE4Cql+hPQqSKl0
- qDdXFI0kpxSiwa6SEw9CNBCtF+5OVSJYDki+sHfhBFFVp7DvjVyJt5sR/D+2cXe87UpRs3h0=
-X-Gm-Gg: AZFdTZdlqlaxniIgpx640kzusgN4cz9rYEX+ZXbkHXK0u3VK0xrMn2f4F2FkwFNwtt0
- K8bbnupVUzFlUYadutcahdCtXda+uYXbsHRrRDZy95qfxYJKDNXtPVDbjpjD1hZP2AicssFZnzx
- JG8Oib7WCYjhFLq2zcGRYCv/cJh2yWNeLRSNd/GdrxhYp9/ytkZG78eRE/SvvASSNiGMMHESFKI
- e3cIkVSypqnyd0K8HESUKHGls/wsKfcoyQ3JfQtWX3zRb7hbUTM4rY3xJf9Su0EcQzppwQwfPu7
- i2Pciz16SR49FKtjdRFsyDjp18b0z2ER1YM+6nU4E7fLm8zYK6oPV71cl2lH6Irv6COXfLeHeDa
- 4e8+YsBVgJvyCa+7Osc2Z2Zf/GxME8vzxTqZBkJIHapV/vvWJe35NXlPkGF0PyAgYxVT3j61i
-X-Received: by 2002:a05:6a00:3c95:b0:8e0:6a84:66f0 with SMTP id
- d2e1a72fcca58-8ef4f8e39fcmr2300678b3a.41.1797354754169; 
- Tue, 15 Dec 2026 09:12:34 -0800 (PST)
-X-Received: by 2002:a05:6a00:3c95:b0:8e0:6a84:66f0 with SMTP id
- d2e1a72fcca58-8ef4f8e39fcmr2300651b3a.41.1797354753633; 
- Tue, 15 Dec 2026 09:12:33 -0800 (PST)
-Received: from [192.168.1.8] ([106.222.230.249])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef79703cd4sm2662734b3a.14.2026.12.15.09.12.29
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 09:12:33 -0800 (PST)
-Message-ID: <59f06212-0c49-4278-b114-b87c434bf4fd@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 22:42:27 +0530
+ AL+hErGDA9PbSZfONu8Yue8kjrUu73EKE4HR9p3J6uTwNiGM4huR6BTb1ixwEsNC1y9gzCfTTL3wRObNNsg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uELbQ8KeZ/X7zKl/aZxy1m2UXHveQ28WE8nGB293VLs41IMfoni
+ dJ4jV8tdV5W2k0W4+/SYyyCXQq6KfPKofZT44dHnKC9tOjl4TcTX8MD0TMsLI1SeTBKvKmB3s3/
+ O8EPm7nszhdqhDOLMeN3f9aoRY+DHfQ8SBQRTsCUz
+X-Gm-Gg: AZFdTZchqkOiIQ+sbNZF7JEjXAnUajBw3t8guFk0UxIvwveq4fY9/Pf405jEW8IfpAm
+ l5UX+sQzndPMXpywfZ9DHGFOoRKm2Tq7zDHCbNgy8UvNCE3e/Gz++DXDK6OGti2NJsldP7GauX+
+ 6DdsB+UGFSelEQHOWjooF8co1uzAaeVU6X/TqG88szdbdRZKcYcUumMDodRaHcc2lf/ZOiX6FFh
+ K8+QmUOLAP5JZMpArexNl1G8+//Q/ffabFiGwQJpQv75MuFH5TGoJcXX2E6iuvEEgGhMHkEwgd5
+ I3k34SygrxYLtMrgQ25kcMFQNlw8OVzJuDB6pDfYMpX53Ib8BEjYme/bYXbWuqfUdN2ULjoDJWP
+ Mxj2DXnvpb5WCQYImRTq8FtKaP4qLAkiDqnz+hq+GGYiiwgAPDYviNazPOPZu4/7yPsRFRERTUp
+ EIH1V+pUS99N5b
+X-Received: by 2002:a05:7022:b19f:20b0:189:d6bf:7eaa with SMTP id
+ a92af1059eb24-1b85bfa2359mr100901c88.16.1797355016504; Tue, 15 Dec 2026
+ 09:16:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/a8xx: drop the Hawi GMU CX regs that abort on read
-To: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <20261215170528.133894-1-tyler.baker@oss.qualcomm.com>
-Content-Language: en-US
-From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-In-Reply-To: <20261215170528.133894-1-tyler.baker@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b217505 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=f++Us0xmM+pDq51OIwjOMw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=oBnpDz-cHthZ30pH3WsA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX0FAySXWGGQou
- imWm0zo8FsDEYLZ+3Yzrw3hn1P26fWiPc95NDLuCzqS+7oX2NyQuBfGKtLG7N51NpIR2oXLtfn3
- WibLD2UDsqt1E+2gNkQ2URkNMhrU26xlQ8bqmq2q6g4oYZaeSnLTibLTscnlNsM+jtnZkT02+ml
- T53g80gsPpcMsjBgMbWdYlBHomfwj+17QanHSsLtwMraC+JfxRuJWNIdxWKR4muNsJFZBWKIW6b
- G+EccrCOJIbZPXTVQU1GezozolJxvWxBfSe/gFQQuQCgkjOu7xgFhBhwb6YElHH/c9gseUONaB5
- 2SpSpybC+KNQ02juvrFEANzQtlegM/1Am1wdARDbYuUDgVeZLSRmPLj7WV+cnQLSkWhnQXmtm4F
- sjHUFl24V1EVOiGKPfAnrfJhzl2sysgivYAAaljzkebmQRJfrs2fPcfII0lpf8jv5dJzp7vNCzh
- tPqqTqvYN0+vd/FtPbg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfXy1g8fIuUhybj
- zhKhNnBUrJZIeFRW8vcqkyuVv4XLuXbL3T2LJf20G4MKUI7Yc6U1RchoCIIzcRh7uWeIFwEceB4
- Jt9RS8Trbu9ydMvCkD7beQ8BwPlEx6o=
-X-Proofpoint-ORIG-GUID: OALk3netXU-RB4U_Q4trtJzfPygslqlr
-X-Proofpoint-GUID: OALk3netXU-RB4U_Q4trtJzfPygslqlr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150068
+References: <20261207133807.3175503-1-matt@readmodwrite.com>
+ <20261207133807.3175503-5-matt@readmodwrite.com>
+In-Reply-To: <20261207133807.3175503-5-matt@readmodwrite.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Tue, 15 Dec 2026 18:16:19 +0100
+X-Gm-Features: Aa3M54r3dfo7-MvqmdLYREZjOG4QDMtpksyO75Lw2xdVD_7NYVG9AX8e4Q7dLuw
+Message-ID: <CAG_fn=X-3GqCjG0F56BxtjOyZ9iY4ZYc22SN7n5kMksD+WyGSg@mail.gmail.com>
+Subject: Re: [PATCH v5 04/10] kmsan: use stack_depot_fetch_into() for origin
+ reports
+To: Matt Fleming <matt@readmodwrite.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
+ Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>,
+ Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, 
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@intel.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
+ Kieran Bingham <kbingham@kernel.org>, Omar Sandoval <osandov@osandov.com>, 
+ Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, 
+ kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
+ kernel-team@cloudflare.com
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -144,49 +117,28 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+>
+> Update test_stackdepot_roundtrip() to use caller-owned storage while
+> retaining its frame-count and kmsan_check_memory() checks. This verifies
+> that the copy-out API returns initialized entries to instrumented callers.
+>
+> Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+> [mfleming: reworded for compressed frames]
+> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+
+Reviewed-by: Alexander Potapenko <glider@google.com>
 
 
-On 12/15/2026 10:35 PM, Tyler Baker wrote:
-> The Hawi GMU CX snapshot list ends with 0x20415-0x20416, which the
-> downstream firmware access-protects. Reading them during a GPU state
-> capture takes a synchronous external abort, so both the debugfs gpu
-> file and the crash capture in recover_worker oops and the GPU never
-> recovers from a hang.
-> 
-> Neither the KGSL gen8_11_0 list nor the Kaanapali list reads this
-> pair, so drop it to match them.
-> 
-> Fixes: f3816c62a065 ("drm/msm/a8xx: Import generated headers")
-> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> ---
->  drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h b/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
-> index c701b74173ba5..b17b3ba2f4ecb 100644
-> --- a/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
-> +++ b/drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
-> @@ -537,7 +537,7 @@ static const u32 hawi_gmucx_registers[] = {
->  	 0x20304, 0x20305, 0x20308, 0x2030c, 0x20310, 0x20314, 0x20318, 0x2031a,
->  	 0x20320, 0x20322, 0x20324, 0x20326, 0x20328, 0x2032a, 0x2032c, 0x2032e,
->  	 0x20330, 0x20333, 0x20338, 0x20338, 0x20340, 0x2034f, 0x20378, 0x2037d,
-> -	 0x20380, 0x20385, 0x20415, 0x20416,
-> +	 0x20380, 0x20385,
->  	 UINT_MAX, UINT_MAX,
->  };
->  static_assert(IS_ALIGNED(sizeof(hawi_gmucx_registers), 8));'
+> -void kmsan_print_origin(depot_stack_handle_t origin)
+> +static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
+> +                                       unsigned long *entries)
 
-https://lore.kernel.org/lkml/20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com/T/#m617da4131906dfcbe61dda5f1d9332a6999c4051
-
-This fix is already posted here.
-
--Akhil.
-
+Would it make sense to explicitly pass the number of entries here?
