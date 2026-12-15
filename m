@@ -2,93 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAD8606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44263606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:25:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfsKk4z1
+	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=fk0L9UP/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D43AB10E27F;
-	Tue, 15 Dec 2026 11:17:08 +0000 (UTC)
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com
- [209.85.160.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D189610E27F
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:17:02 +0000 (UTC)
-Received: by mail-oa1-f43.google.com with SMTP id
- 586e51a60fabf-4f5baa543baso391844fac.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 03:17:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797333422; cv=none;
- d=google.com; s=arc-20260327;
- b=jyf/XTVHgCeEsrMRaiiTJzJmASB//Paz6e0YtLX4/+JguDCvBeC6ahTYVKhkiSDcm5
- NRD6eLW9Zg44i63F9deahyYUah3AJhvt6m4SBAAz/OIFLaD6SJJBAPpPYhYb+l3YuUh3
- 7AlrSZoXdStH7RaeyKu1Z2oelJeMAfThArhhK0T2qFiz4gpf/PLRMXW3hdVU3DqJgGD+
- 4sJY/1ee4aeR8FFmq3U+hf7BA3SY2m39ZJ34Oqqqb/sYnTD7RVtgZMc5zX9FICijw/9/
- kc6139EPJKRZw/MPzAJ7sgulSr/uF2lkjoHwj4851xiKRvA7ZUMf3QYfPC8QUiLF7WLS
- MCJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=NrBu2WY2+gg91AjzvQo4sqPPbiqQSMlNwUl/iN18NMI=;
- fh=UOnkqk4e4HMEkS8IX9q8fKTh8bDihNy3aMTzgzXrY8c=;
- b=ctjr3+0B8vQFBAlvUP6NWBPRIdqwMiCg81XVuKdPZOMP5AP7LPmzOhxWUvfvfM3m4O
- JAYQb+RPhhLwdRoT0Gz6iB8EpI5A8UrXOZirjD4A5EE05tos9m+B8Emy0T3DhPhhaa0B
- n7Yuyuzz2aPkowEZgNGUGYG+/RMBXLBvxwJi/zDeTVyYzHN3vll5PZ7oNGsY0v44qLNb
- ufiJefr0v8hq5MiXsbr/vstI/lQ4OjsdUmstu5FWHnIfZ9UQhdtsZ12hmD6lkRMQBp/0
- N2ms3ndpEGF9R4VbhoJe4bk1CpL+5sqb6Jc4V6uOgs3C6Wna/gYFV94FLkYkpH/MbNf+
- SFzA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E4F610E2E4;
+	Tue, 15 Dec 2026 11:25:24 +0000 (UTC)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 281D710E2E4
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:25:18 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4c84abcb549so525286f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 03:25:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797333422; x=1797938222; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=NrBu2WY2+gg91AjzvQo4sqPPbiqQSMlNwUl/iN18NMI=;
- b=IfsKk4z1IPscY71hLSjh/lNR8zbCFveTD+amneLbhmnx2ZQMFCdLKAiAiwr0ErA5Ai
- Jx78Mo63gJU1iW9+SdzVnOFTNx3Cs54JJ/xO7jF7f6+v0GB+uHgNv841kACUI8xfJ9pL
- dRmlDVfNL8pUaTp+etBKoII99yGAu6Jqh6tH+DKdrD5nwSkM78DuWksr5bQSdVd4CFQF
- AoFdjpSx3WLMEuApZmDWA+5LF/36FcugoHfA57XrDFL56B9FL/pZS6nNksJVS5DrH8BR
- JmG8H0feK1EOHnOhHS/eeUZAHyanYfvYyYOp978vH5gJ538imR3neugcAD2v30dQ+0Hb
- Os3A==
+ d=ursulin.net; s=google; t=1797333916; x=1797938716; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=K8U5K46OOxj0QjQNxvs6DkFGPy69gUVQhpWrbdH7gbk=;
+ b=fk0L9UP/ZAq10JPHYGr39NpAvKVBeCmcvtZou+SECoSM+u+bHISnP/m3iTq/Lwao1L
+ pPpKkbm+qx1xewKaOnSeTIw9pdwzC+XDaxUwyjhOh4cp2P6VtRl4sQckttNOPKcxiijz
+ 9l6/oKp0G3oxYCGDrpLpzAdGFX3ijqIXiu1k4MMSOe8ZkJeo1bx2P9Oy3fhRL0YUQ49+
+ rbqU5iAayWhUdnadcqRpbXT8dOOc/m++BrKgfsb1lDPVFivvczvY9Jyj6WRO5ViWxAQE
+ hUZQQNRdQOnYQhAnbGa83Dl9bOtASibHtKndtuEUVyWBuFPt+TXhDiwuohTlXLAuaBvk
+ HsBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797333422; x=1797938222;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=NrBu2WY2+gg91AjzvQo4sqPPbiqQSMlNwUl/iN18NMI=;
- b=s4LMTpTJKMkf4oIZa1WNoo2mvU2EWD3oqNWUGJTabqSNoXtD2QDmha34eQEWVi3aqK
- SYEkREWQ5EUPuUuVL2DHu4J7bl0jENTbjujEX5Far9XjFxof6ZWD2YMtXDPXKr8llx4a
- v32tr+BxwOVGPW01MmlPLGB22OwonLgsI779fIWkwP4RGIykf0Kxft6+AjBcolnf+kds
- 9ZWzEbWg336z8/ydAghD/qqmHTyndTFJhKs5EzK0khB3ZC/qCjvLsxzTS+v9U0PxxwVs
- 3Bhf3iIOeRhwqRSKFBQjWFJ3aFJOzLHA2gbX2tlmOabPU36DSf/rncy72ECEvhP94psp
- HBew==
-X-Forwarded-Encrypted: i=1;
- AL+hErGdHfuW7/bj/CXZTMxy8LCEAUikPl884wFS1R0xvTLkX628agdsXgnhnSrolQGxopX5qs24g17m+wk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHXGMbi2rveE7xzPwZCVf65QdmrLd3D8yOkNZvQfl379aozPwhy
- FLp0PFMwDAGLRlv/vNglRT58sc2yF0KZLs42XX5a18A8nmCIJ8BN9EAlJLoQY4dSUCj/hwqTJfC
- /DhLUKQXgr93JP6I8MGhu4x3AZUxTf2s=
-X-Gm-Gg: AZFdTZfm7IXTmD2FbosE27CT4yS2sN69zEc5X5U4OecbQlZzqvRtGMZma+Rf2RXuTq1
- 5eZfIoHNni/AlyZPUh8d2aHAp0voW2Qvt0MyroS66OlbJVx+Vhf/aRCDhnHz4f8xQDLLTqhxtw9
- w8AZz+NFCcMcsy/tWnoo1Hx8+5npC5DIc4UckU6jxjtCJNz+Mhofoju+3EwcrAaF/Bs7XssgB6C
- /bdDQU4TMq+rnZTByDK3fQSlP6NykXWcAAyXxBR1/1H8ZzjICeQs4Gnzpk/0/pymwH/q5ZkiKIf
- nkLrW2WO+rDlD9YEMcxAmCptV31VgXBIANSq+f5Xew8fDBg3QxiMZxUpa9sRRtrKcFBgm8CTZxZ
- 1MZXnRDDLz3bD7M+m+McLx3EIbbi646rnkVJrQhOD+xcQVIbnB0ncYqsY3Aw=
-X-Received: by 2002:a05:6871:d213:b0:49e:472c:6b12 with SMTP id
- 586e51a60fabf-506642df512mr1627112fac.52.1797333420385; Tue, 15 Dec 2026
- 03:17:00 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797333916; x=1797938716;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=K8U5K46OOxj0QjQNxvs6DkFGPy69gUVQhpWrbdH7gbk=;
+ b=SsMwqK4Fj1QXGGC01Gm2dxeVTVu6HEstC98RmkOSJp7xSVOHsLlPrIC7VB7IorMzDB
+ 4s4eYHg6cr1MmSdBqBrMX2KFYyJvlxvvqNGiLXYOadUXo5Mgd9SaQAbIEZIFM5ZnzRI0
+ n/DCiyNCOQMnM52gTu4NQ5iYQgnboEokVxpmx3vKDFdIki8ImaNOKTCJ7yw4gQ4iYYRS
+ tulfG3XtahtqjKXVVNNwkViByq79yhhSmnm51kNmA5NTKdJLmhM7V/7v/4q1I6R/9U6r
+ JfHCVkC7CAS3E1Q5pMe4bKJVHnKm+ji2PJseOgt/2wdz/359GkugL9JxyOULDeyIVkkP
+ fjkQ==
+X-Gm-Message-State: AB4q+uGR+27k32M1hUEte99IKB0EfAq+ESxlPLCyZrd7OB/Da7stw+48
+ ITCAd0pH+gDkAtXWiOmaJOJxfnYL6M8rfF5FvR9PJifSoja+19gFVzDpuWxNFKwcQ8c=
+X-Gm-Gg: AZFdTZfEiHPEJPX74oJ1rww43mGZZUHti5tNPSXbM8JvlNw/iPgpcndIe0XnwQeuXQU
+ G6YbURrsEcJueSX1vaGPD4ReFZ1clfBe9JmR4toPTIMAnx5kZ8G6wHDtPsqrgr10qbzz4CecQae
+ 8qSh38JBf1EWzLMrBUJvrTm2Q+MvD/4U8DhD2sGQr16Ej5GJu5cz+pR5OkGrdFK1hJ1dvZLP8kz
+ BsUWSoratMkIFyk6d0XsSErOyL0aTSRPJP2AJCwmzd6u4F+woKZUS/EyOiOXkl0WpK8kgeH3cy4
+ 6KAeKCY6OCoyRyYfbElesUuNtG9YCKMH/gEFgT933VsME7Npj84ChUwvnU9CEtt8TnkZ5uXBnrI
+ M80f3VXB44cLeB3Ohr3Rg2JbANeXXHgMW6EIcr0px/qC83/9WG16YvFZ9e/f0S5c7Iuk34wPaHz
+ ypAt2x99ueo52K6LqhAAuYK6nW0DoXKtAIwKeOmwJGTfNjspiQBUn/tOVT1yVnVcNm1k2ayVy3p
+ jjKujQgKW6DYb+RP5XY0fZjz+EJweBfbUzaKzzGMBhQWSiiNAgyRIAWMvMw+qVFAS1ZclVsNfZa
+ 3lFOWzpugC2w9hRvjhQK8Nh+z8pFkgUzkJINqijKH9jO0w==
+X-Received: by 2002:a05:6000:2586:b0:4ce:a6cc:18d2 with SMTP id
+ ffacd0b85a97d-4e923eda121mr3217820f8f.10.1797333916246; 
+ Tue, 15 Dec 2026 03:25:16 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e96d7b33bdsm3348052f8f.8.2026.12.15.03.25.15
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 03:25:15 -0800 (PST)
+Message-ID: <ca707851-b8d0-45cd-907e-848f88ab5431@ursulin.net>
+Date: Tue, 15 Dec 2026 11:25:15 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261009235040.8059-1-isenasakujp@gmail.com>
-In-Reply-To: <20261009235040.8059-1-isenasakujp@gmail.com>
-From: =?UTF-8?B?5b6A6KaL54Cs5pyU?= <isenasakujp@gmail.com>
-Date: Tue, 15 Dec 2026 20:16:49 +0900
-X-Gm-Features: Aa3M54pDiysBD1I-cq75B9BvTBWq9ui6IEy0bKAje5Wy50IShKzNjZJzk2XCOS4
-Message-ID: <CAPOZdS1gWXdaf8Cd0pSJ2J19iTG9rCf=RULarQ=uA54gRcoRsA@mail.gmail.com>
-Subject: Re: [PATCH] drm: panel: quirks: Fix minimum backlight on MECHREVO
- GM5HG7A
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
- simona@ffwll.ch, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: multipart/alternative; boundary="00000000000010a96a0662aa4c40"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm: Release the previous file owner from an RCU callback
+To: Qiliang Yuan <qiliang.yuan@linux.dev>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Emil Velikov <emil.l.velikov@gmail.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+References: <20261215-feat-drm-file-pid-rcu-v1-1-16ab249a68ef@linux.dev>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261215-feat-drm-file-pid-rcu-v1-1-16ab249a68ef@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,162 +90,125 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000010a96a0662aa4c40
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+On 15/12/2026 06:24, Qiliang Yuan wrote:
+> drm_file_update_pid() makes the process issuing an ioctl the owner of a
+> DRM file when another process used it last, which happens with fds
+> handed over by a display server or inherited across fork(). Lockless
+> readers dereference the owner under RCU, so the previous pid may only
+> be dropped after a grace period.
+> 
+> The update waits for that grace period with synchronize_rcu() inside
+> the ioctl. When processes take turns on a shared fd, every ioctl that
+> changes the owner blocks for milliseconds instead of taking about a
+> microsecond.
+> 
+> Drop the previous owner from an RCU callback instead, and keep it as
+> the owner if the callback cannot be allocated. Wait for the pending
+> callbacks when the drm module is unloaded.
+> 
+> A parent and a forked child taking turns issuing DRM_IOCTL_GET_CAP on a
+> shared virtio-gpu render node on a 32 vCPU VM, 100 round trips per run,
+> median of the per-boot medians of 10 runs over 3 boots of each module,
+> range of the per-boot medians in parentheses:
+> 
+>    operation             before (us)             after (us)      change
+>    parent + child ioctl  7906.5 (7905.4-7906.6)  3.7 (3.5-3.9)  -99.95%
 
-I'm following up on the GM5HG7A backlight quirk I submitted in October. Is
-there anything I should clarify or test to help with review? I can retest
-on the laptop and share the relevant logs if useful.
+I *think* I thought about the ping-ping case when writing this, but 
+AFAIR did not think it was a realistic. Since now this proves otherwise, 
+but sashiko is quite unhappy with the first draft of the solution, I 
+wonder how (un)acceptable it would be to simply allow virtio-gpu to opt 
+out from owner updates?
 
-Thanks,
-takanashi-tetsuya
+Regards,
 
-2026=E5=B9=B410=E6=9C=8810=E6=97=A5(=E5=9C=9F) 8:50 takanashi-tetsuya <isen=
-asakujp@gmail.com>:
+Tvrtko
 
-> The MECHREVO Yilong15Pro Series GM5HG7A with a BOE NE153QDM-NZ1
-> panel has an excessively high minimum screen brightness under Linux.
-> The lowest brightness setting remains visibly brighter than it does
-> under Windows.
->
-> Add a panel backlight quirk to override the minimum brightness to zero,
-> scoped to the specific DMI product name and BOE EDID identity.
->
-> Tested on a GM5HG7A running Ubuntu kernel 7.3.0-9-generic. With the
-> quirk applied, the backlight can be dimmed further while the image
-> remains visible. The AMDGPU driver confirms the override with:
->
->     Applying panel backlight quirk, min_brightness: 0
->
-> The quirk and commit description were prepared with ChatGPT assistance.
-> The submitter reviewed the change and tested the module on hardware.
->
-> Assisted-by: LLM
-> Signed-off-by: takanashi-tetsuya <isenasakujp@gmail.com>
+> Fixes: 1c7a387ffef8 ("drm: Update file owner during use")
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 > ---
->  drivers/gpu/drm/drm_panel_backlight_quirks.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
->
-> diff --git a/drivers/gpu/drm/drm_panel_backlight_quirks.c
-> b/drivers/gpu/drm/drm_panel_backlight_quirks.c
-> index e417c75..96d85d7 100644
-> --- a/drivers/gpu/drm/drm_panel_backlight_quirks.c
-> +++ b/drivers/gpu/drm/drm_panel_backlight_quirks.c
-> @@ -29,6 +29,16 @@ static const struct drm_get_panel_backlight_quirk
-> drm_panel_min_backlight_quirks
->                 .ident.panel_id =3D drm_edid_encode_panel_id('B', 'O', 'E=
-',
-> 0x08df),
->                 .quirk =3D { .force_pwm =3D true, },
->         },
-> +       /* MECHREVO Yilong15Pro GM5HG7A with BOE NE153QDM-NZ1 panel */
-> +       {
-> +               .dmi_match.field =3D DMI_SYS_VENDOR,
-> +               .dmi_match.value =3D "MECHREVO",
-> +               .dmi_match_other.field =3D DMI_PRODUCT_NAME,
-> +               .dmi_match_other.value =3D "Yilong15Pro Series GM5HG7A",
-> +               .ident.panel_id =3D drm_edid_encode_panel_id('B', 'O', 'E=
-',
-> 0x0c8e),
-> +               .ident.name =3D "NE153QDM-NZ1",
-> +               .quirk =3D { .min_brightness =3D 1, },
-> +       },
->         /* 13 inch matte panel */
->         {
->                 .dmi_match.field =3D DMI_BOARD_VENDOR,
-> --
-> 2.55.0
->
->
+>   drivers/gpu/drm/drm_drv.c  |  2 ++
+>   drivers/gpu/drm/drm_file.c | 26 ++++++++++++++++++++++----
+>   2 files changed, 24 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+> index 0cdc606af8d18..2e2fc088c8261 100644
+> --- a/drivers/gpu/drm/drm_drv.c
+> +++ b/drivers/gpu/drm/drm_drv.c
+> @@ -1261,6 +1261,8 @@ static void drm_core_exit(void)
+>   	drm_sysfs_destroy();
+>   	WARN_ON(!xa_empty(&drm_minors_xa));
+>   	drm_connector_ida_destroy();
+> +	/* Wait for the old file owners queued by drm_file_update_pid() */
+> +	rcu_barrier();
+>   }
+>   
+>   static int __init drm_core_init(void)
+> diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
+> index ec820686b3021..9158ef0829e9f 100644
+> --- a/drivers/gpu/drm/drm_file.c
+> +++ b/drivers/gpu/drm/drm_file.c
+> @@ -449,10 +449,24 @@ int drm_release(struct inode *inode, struct file *filp)
+>   }
+>   EXPORT_SYMBOL(drm_release);
+>   
+> +struct drm_file_old_pid {
+> +	struct rcu_head rcu;
+> +	struct pid *pid;
+> +};
+> +
+> +static void drm_file_put_old_pid(struct rcu_head *rcu)
+> +{
+> +	struct drm_file_old_pid *old = container_of(rcu, struct drm_file_old_pid, rcu);
+> +
+> +	put_pid(old->pid);
+> +	kfree(old);
+> +}
+> +
+>   void drm_file_update_pid(struct drm_file *filp)
+>   {
+> +	struct drm_file_old_pid *old;
+>   	struct drm_device *dev;
+> -	struct pid *pid, *old;
+> +	struct pid *pid;
+>   
+>   	/*
+>   	 * Master nodes need to keep the original ownership in order for
+> @@ -471,14 +485,18 @@ void drm_file_update_pid(struct drm_file *filp)
+>   	if (pid == rcu_access_pointer(filp->pid))
+>   		return;
+>   
+> +	/* The owner only feeds accounting, so keep the old one on failure */
+> +	old = kmalloc_obj(*old);
+> +	if (!old)
+> +		return;
+> +
+>   	dev = filp->minor->dev;
+>   	mutex_lock(&dev->filelist_mutex);
+>   	get_pid(pid);
+> -	old = rcu_replace_pointer(filp->pid, pid, 1);
+> +	old->pid = rcu_replace_pointer(filp->pid, pid, 1);
+>   	mutex_unlock(&dev->filelist_mutex);
+>   
+> -	synchronize_rcu();
+> -	put_pid(old);
+> +	call_rcu(&old->rcu, drm_file_put_old_pid);
+>   }
+>   
+>   /**
+> 
+> ---
+> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+> change-id: 20261215-feat-drm-file-pid-rcu-5595faf0aee1
+> 
+> Best regards,
 
---00000000000010a96a0662aa4c40
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi all,<br><br>I&#39;m following up on the GM5HG7A backlig=
-ht quirk I submitted in October. Is there anything I should clarify or test=
- to help with review? I can retest on the laptop and share the relevant log=
-s if useful.<br><br>Thanks,<br>takanashi-tetsuya</div><br><div class=3D"gma=
-il_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">2026=
-=E5=B9=B410=E6=9C=8810=E6=97=A5(=E5=9C=9F) 8:50 takanashi-tetsuya &lt;<a hr=
-ef=3D"mailto:isenasakujp@gmail.com">isenasakujp@gmail.com</a>&gt;:<br></div=
-><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border=
--left:1px solid rgb(204,204,204);padding-left:1ex">The MECHREVO Yilong15Pro=
- Series GM5HG7A with a BOE NE153QDM-NZ1<br>
-panel has an excessively high minimum screen brightness under Linux.<br>
-The lowest brightness setting remains visibly brighter than it does<br>
-under Windows.<br>
-<br>
-Add a panel backlight quirk to override the minimum brightness to zero,<br>
-scoped to the specific DMI product name and BOE EDID identity.<br>
-<br>
-Tested on a GM5HG7A running Ubuntu kernel 7.3.0-9-generic. With the<br>
-quirk applied, the backlight can be dimmed further while the image<br>
-remains visible. The AMDGPU driver confirms the override with:<br>
-<br>
-=C2=A0 =C2=A0 Applying panel backlight quirk, min_brightness: 0<br>
-<br>
-The quirk and commit description were prepared with ChatGPT assistance.<br>
-The submitter reviewed the change and tested the module on hardware.<br>
-<br>
-Assisted-by: LLM<br>
-Signed-off-by: takanashi-tetsuya &lt;<a href=3D"mailto:isenasakujp@gmail.co=
-m" target=3D"_blank">isenasakujp@gmail.com</a>&gt;<br>
----<br>
-=C2=A0drivers/gpu/drm/drm_panel_backlight_quirks.c | 10 ++++++++++<br>
-=C2=A01 file changed, 10 insertions(+)<br>
-<br>
-diff --git a/drivers/gpu/drm/drm_panel_backlight_quirks.c b/drivers/gpu/drm=
-/drm_panel_backlight_quirks.c<br>
-index e417c75..96d85d7 100644<br>
---- a/drivers/gpu/drm/drm_panel_backlight_quirks.c<br>
-+++ b/drivers/gpu/drm/drm_panel_backlight_quirks.c<br>
-@@ -29,6 +29,16 @@ static const struct drm_get_panel_backlight_quirk drm_pa=
-nel_min_backlight_quirks<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 .ident.panel_id =3D=
- drm_edid_encode_panel_id(&#39;B&#39;, &#39;O&#39;, &#39;E&#39;, 0x08df),<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 .quirk =3D { .force=
-_pwm =3D true, },<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 },<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0/* MECHREVO Yilong15Pro GM5HG7A with BOE NE153Q=
-DM-NZ1 panel */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.dmi_match.field =
-=3D DMI_SYS_VENDOR,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.dmi_match.value =
-=3D &quot;MECHREVO&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.dmi_match_other.fi=
-eld =3D DMI_PRODUCT_NAME,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.dmi_match_other.va=
-lue =3D &quot;Yilong15Pro Series GM5HG7A&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.ident.panel_id =3D=
- drm_edid_encode_panel_id(&#39;B&#39;, &#39;O&#39;, &#39;E&#39;, 0x0c8e),<b=
-r>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.<a href=3D"http://=
-ident.name" rel=3D"noreferrer" target=3D"_blank">ident.name</a> =3D &quot;N=
-E153QDM-NZ1&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.quirk =3D { .min_b=
-rightness =3D 1, },<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0},<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* 13 inch matte panel */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 .dmi_match.field =
-=3D DMI_BOARD_VENDOR,<br>
--- <br>
-2.55.0<br>
-<br>
-</blockquote></div>
-
---00000000000010a96a0662aa4c40--
