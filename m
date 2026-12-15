@@ -2,49 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867BE606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD2F606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JbR1H5LK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fk5z6i8F
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF99110FFDF;
-	Tue, 15 Dec 2026 14:59:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7BCD010FFE2;
+	Tue, 15 Dec 2026 14:59:09 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CAE7210FFD4;
- Tue, 15 Dec 2026 14:59:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8D8410FFC8;
+ Tue, 15 Dec 2026 14:58:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797346743; x=1828882743;
+ t=1797346738; x=1828882738;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Z1e8vGF8uGpzIKfFq2d+xBh6r6KX+Ro5N+xCt1MQPW4=;
- b=JbR1H5LKumgMzUlObuuYiYeEvKVjpw5lq7s/oUdMvP/fzu2pU2t2bXCp
- rqqMTTEtT442Z+bc+30B3r5yXPlKgHpJ83w8uN5hydrCyE7JgmgKLUinM
- wJuYqq0vnO0RZ5i5TFqg46DaORNwJLQOMhtBfCdglhnGcQW2re+8gLVhY
- xLGGBRKmVqswNM5umcfe0vElny7X8ex9XKtILwv46K36LArrexGGEk2tQ
- H6gQ1qGxMK18JWOUnUPImmp6lkSD+Zzh+pds7tKmFA1Hp9prFya9CEMuI
- z0yr0P/8z9EDYM0a3rTM+OU7B/m3j3d5llDpFaKU87/HCu6zM558LppaU Q==;
-X-CSE-ConnectionGUID: uZqeLetrQki1wemzsxlQuQ==
-X-CSE-MsgGUID: vT4vATdwQE+w4tqxYMO83w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6283179"
+ bh=BzGc2n/i1HI29jkvnZ6E92kfcVwohy0Hm6T+82u9bls=;
+ b=Fk5z6i8FoSMNPwfpT27P3K92+KFlRqM1OmhIM88ARgXyxZ6vgb9MXCcZ
+ 53Cai2tClYxanlLz+mPl9hnyOyio1G+Y4r0gClUc3qhFtuVugjX21sakS
+ dqnCs8YcTYjSSrK0pRKfdHCMpKihuFn3axdf4WhUWelcxHL/ZI9RZy+VA
+ YXh6lKyhkuGyXSXRFs9FJYUDLgRiPwadl68YZxYaDE6+hDIuptGgm2QVM
+ mEzr7vZCvsZ/02yJEn2wPrK39BdKhYoiV0MCtP3dRvAfkHzX6zpyJNsma
+ NyVn+b4elsXYcbFfUpKREAhPjzoCTf89Hhiux1Jj1y+PFaV7k8dK1ONUF w==;
+X-CSE-ConnectionGUID: BHeS9PrcQS6afT5zF67eCg==
+X-CSE-MsgGUID: UBR3HPcjR8mdcFxcx+pdCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6283173"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6283179"
+   d="scan'208";a="6283173"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 06:59:02 -0800
-X-CSE-ConnectionGUID: Sl/MZzEPQ/qMPQNAhLBIWg==
-X-CSE-MsgGUID: lrsUTU98SoG3JYIPUCGmzw==
+ 15 Dec 2026 06:58:57 -0800
+X-CSE-ConnectionGUID: Z7gZ7k9ATY+sORmtTPzAQg==
+X-CSE-MsgGUID: 9j9Rupj3QRmrk23ob7FxTQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17282135"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17282098"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 06:59:01 -0800
+ by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 06:58:56 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v1 07/11] drm/colorop: Add a ranged MULTIPLIER init
-Date: Tue, 15 Dec 2026 20:05:54 +0530
-Message-ID: <20261215143558.3437547-8-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v1 04/11] drm/i915/cursor: Add cursor colour register
+ definitions
+Date: Tue, 15 Dec 2026 20:05:51 +0530
+Message-ID: <20261215143558.3437547-5-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
 References: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
@@ -65,146 +66,52 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MULTIPLIER property currently accepts the whole u64 range. Hardware
-that can only apply a limited multiplier has no way to advertise that.
+Add the definitions of the cursor registers needed to program the
+cursor colour pipeline: the CSC enable bit in CURCNTR, the CSC
+coefficients and the colour control register with the tone mapping
+controls.
 
-Add drm_plane_colorop_mult_range_init() which takes the minimum and
-maximum value of the property and rewrite drm_plane_colorop_mult_init()
-as a wrapper that keeps the existing full range. Also document in the
-uapi that drivers may restrict the range of the MULTIPLIER property.
+No functional change.
 
-The property default is the minimum of the range. Take the initial
-colorop state from the property default, so that a reset, for example
-from drm_mode_config_reset(), leaves the multiplier inside the
-advertised range.
-
+Bspec: 50371, 50369, 50370
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/drm_colorop.c | 44 ++++++++++++++++++++++++++++++-----
- include/drm/drm_colorop.h     |  4 ++++
- include/uapi/drm/drm_mode.h   |  3 ++-
- 3 files changed, 44 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/i915/display/intel_cursor_regs.h | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_colorop.c b/drivers/gpu/drm/drm_colorop.c
-index c0389465bc84..3b9be2852b06 100644
---- a/drivers/gpu/drm/drm_colorop.c
-+++ b/drivers/gpu/drm/drm_colorop.c
-@@ -406,37 +406,62 @@ int drm_plane_colorop_ctm_3x3_init(struct drm_device *dev, struct drm_colorop *c
- EXPORT_SYMBOL(drm_plane_colorop_ctm_3x3_init);
+diff --git a/drivers/gpu/drm/i915/display/intel_cursor_regs.h b/drivers/gpu/drm/i915/display/intel_cursor_regs.h
+index da2f9630ae2d..cb85ae273abe 100644
+--- a/drivers/gpu/drm/i915/display/intel_cursor_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_cursor_regs.h
+@@ -28,6 +28,7 @@
+ #define   MCURSOR_PIPE_SEL(pipe)	REG_FIELD_PREP(MCURSOR_PIPE_SEL_MASK, (pipe))
+ #define   MCURSOR_PIPE_GAMMA_ENABLE	REG_BIT(26)
+ #define   MCURSOR_PIPE_CSC_ENABLE	REG_BIT(24) /* ilk+ */
++#define   MCURSOR_CSC_ENABLE		REG_BIT(16)
+ #define   MCURSOR_ROTATE_180		REG_BIT(15)
+ #define   MCURSOR_TRICKLE_FEED_DISABLE	REG_BIT(14)
+ #define   MCURSOR_MODE_MASK		0x27
+@@ -74,6 +75,15 @@
+ #define _CURASURFLIVE		0x700ac /* g4x+ */
+ #define CURSURFLIVE(dev_priv, pipe)	_MMIO_CURSOR2((dev_priv), (pipe), _CURASURFLIVE)
  
- /**
-- * drm_plane_colorop_mult_init - Initialize a DRM_COLOROP_MULTIPLIER
-+ * drm_plane_colorop_mult_range_init - Initialize a DRM_COLOROP_MULTIPLIER
-+ * with a restricted range
-  *
-  * @dev: DRM device
-  * @colorop: The drm_colorop object to initialize
-  * @plane: The associated drm_plane
-  * @funcs: control functions for the new colorop
-+ * @min: minimum value of the MULTIPLIER property, in S31.32
-+ * @max: maximum value of the MULTIPLIER property, in S31.32
-  * @flags: bitmask of misc, see DRM_COLOROP_FLAG_* defines.
-  * @return zero on success, -E value on failure
-  */
--int drm_plane_colorop_mult_init(struct drm_device *dev, struct drm_colorop *colorop,
--				struct drm_plane *plane, const struct drm_colorop_funcs *funcs,
--				uint32_t flags)
-+int drm_plane_colorop_mult_range_init(struct drm_device *dev, struct drm_colorop *colorop,
-+				      struct drm_plane *plane,
-+				      const struct drm_colorop_funcs *funcs,
-+				      u64 min, u64 max, uint32_t flags)
- {
- 	struct drm_property *prop;
- 	int ret;
- 
-+	if (min > max)
-+		return -EINVAL;
++#define _CUR_COLOR_CTL_A	0x700c0
++#define CUR_COLOR_CTL(display, pipe)	_MMIO_CURSOR2((display), (pipe), _CUR_COLOR_CTL_A)
++#define   CUR_TONE_MAP_ENABLE		REG_BIT(15)
++#define   CUR_TONE_MAP_FACTOR_MASK	REG_GENMASK(9, 0)
++#define   CUR_TONE_MAP_FACTOR(x)	REG_FIELD_PREP(CUR_TONE_MAP_FACTOR_MASK, (x))
 +
- 	ret = drm_plane_colorop_init(dev, colorop, plane, funcs, DRM_COLOROP_MULTIPLIER, flags);
- 	if (ret)
- 		return ret;
- 
--	prop = drm_property_create_range(dev, DRM_MODE_PROP_ATOMIC, "MULTIPLIER", 0, U64_MAX);
-+	prop = drm_property_create_range(dev, DRM_MODE_PROP_ATOMIC, "MULTIPLIER", min, max);
- 	if (!prop)
- 		return -ENOMEM;
- 
- 	colorop->multiplier_property = prop;
--	drm_object_attach_property(&colorop->base, colorop->multiplier_property, 0);
-+	drm_object_attach_property(&colorop->base, colorop->multiplier_property, min);
- 
- 	drm_colorop_reset(colorop);
- 
- 	return 0;
- }
-+EXPORT_SYMBOL(drm_plane_colorop_mult_range_init);
++#define _CUR_CSC_COEFF_A	0x700d0
++#define CUR_CSC_COEFF(display, pipe, i)	_MMIO_CURSOR2((display), (pipe), _CUR_CSC_COEFF_A + (i) * 4)
 +
-+/**
-+ * drm_plane_colorop_mult_init - Initialize a DRM_COLOROP_MULTIPLIER
-+ *
-+ * @dev: DRM device
-+ * @colorop: The drm_colorop object to initialize
-+ * @plane: The associated drm_plane
-+ * @funcs: control functions for the new colorop
-+ * @flags: bitmask of misc, see DRM_COLOROP_FLAG_* defines.
-+ * @return zero on success, -E value on failure
-+ */
-+int drm_plane_colorop_mult_init(struct drm_device *dev, struct drm_colorop *colorop,
-+				struct drm_plane *plane, const struct drm_colorop_funcs *funcs,
-+				uint32_t flags)
-+{
-+	return drm_plane_colorop_mult_range_init(dev, colorop, plane, funcs, 0, U64_MAX, flags);
-+}
- EXPORT_SYMBOL(drm_plane_colorop_mult_init);
- 
- int drm_plane_colorop_3dlut_init(struct drm_device *dev, struct drm_colorop *colorop,
-@@ -645,6 +670,13 @@ static void __drm_colorop_state_init(struct drm_colorop_state *colorop_state,
- 							   &val))
- 			colorop_state->fixed_matrix_type = val;
- 	}
-+
-+	if (colorop->multiplier_property) {
-+		if (!drm_object_property_get_default_value(&colorop->base,
-+							   colorop->multiplier_property,
-+							   &val))
-+			colorop_state->multiplier = val;
-+	}
- }
- 
- /**
-diff --git a/include/drm/drm_colorop.h b/include/drm/drm_colorop.h
-index e0e9bfe29d84..a09096cfb97b 100644
---- a/include/drm/drm_colorop.h
-+++ b/include/drm/drm_colorop.h
-@@ -539,6 +539,10 @@ int drm_plane_colorop_ctm_3x4_init(struct drm_device *dev, struct drm_colorop *c
- int drm_plane_colorop_ctm_3x3_init(struct drm_device *dev, struct drm_colorop *colorop,
- 				   struct drm_plane *plane, const struct drm_colorop_funcs *funcs,
- 				   uint32_t flags);
-+int drm_plane_colorop_mult_range_init(struct drm_device *dev, struct drm_colorop *colorop,
-+				      struct drm_plane *plane,
-+				      const struct drm_colorop_funcs *funcs,
-+				      u64 min, u64 max, uint32_t flags);
- int drm_plane_colorop_mult_init(struct drm_device *dev, struct drm_colorop *colorop,
- 				struct drm_plane *plane, const struct drm_colorop_funcs *funcs,
- 				uint32_t flags);
-diff --git a/include/uapi/drm/drm_mode.h b/include/uapi/drm/drm_mode.h
-index bb99df650783..79a5673ffa2b 100644
---- a/include/uapi/drm/drm_mode.h
-+++ b/include/uapi/drm/drm_mode.h
-@@ -930,7 +930,8 @@ enum drm_colorop_type {
- 	 *
- 	 * A simple multiplier, applied to all color values. The
- 	 * multiplier is specified as a S31.32 via the MULTIPLIER
--	 * property.
-+	 * property. Drivers may restrict the range of accepted values,
-+	 * the valid range is advertised by the MULTIPLIER property.
- 	 */
- 	DRM_COLOROP_MULTIPLIER,
- 
+ /* skl+ */
+ #define _CUR_WM_A_0		0x70140
+ #define _CUR_WM_B_0		0x71140
 -- 
 2.50.1
 
