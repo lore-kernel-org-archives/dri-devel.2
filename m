@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E900C606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4314606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZelBLekb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUWzxckL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 58EA810E181;
-	Tue, 15 Dec 2026 13:14:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D2BE10E0BF;
+	Tue, 15 Dec 2026 13:18:41 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA28B10E181;
- Tue, 15 Dec 2026 13:14:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8920510E0BF
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:18:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CB82C62429;
- Tue, 15 Dec 2026 13:14:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D5A1F00936;
- Tue, 15 Dec 2026 13:14:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id F3D1960575
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:18:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980091F01565;
+ Tue, 15 Dec 2026 13:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797340443;
- bh=kKAzhiS0faJeMVtaNlaRbEmCfCUP3pXjQHu1Rq8LgBE=;
+ s=k20260515; t=1797340713;
+ bh=iT7N9SJKd8/NWNBUblcKGYULdkmCeEb5JZiPePzU7H8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZelBLekbmJ/SJgEclA5yQo10pNmH4sdlyzrGvXjqQQuRLJ1KdGoCapkbVc2BwfbSv
- 3OFS5HM6yCug5USP5UQFBMNiJj06A5GYawAm+Lq9f2W0Oj3hXM3rHz4ve1wLv7dkrJ
- 9CSr8U4Xmd9ZIqnEjlrvx+t4Jw2CjX2lwektXj3na7uOqVlpIRowd2trFeufJDNlBg
- gve9a7IPxvf7K38SVqhrykcGwSRohcnGCO+U8ArBuxCILS9c4DAh0rNOTshehp9tDt
- 9QYGQi6zUEPbsmc7Kc2uF3Gndxo91vC4JmGUo597mOLLI0+OOxol0TjWHgJ4pK5DCL
- Rp2WOiy0ZdtoQ==
-Message-ID: <sashiko-outbox-270650@kernel.org>
+ b=UUWzxckLGHmG3oq/Zyf9QfkjT9nawt3sz56jfCw/+CsqA4ei8w94H/m3go+8TOuwN
+ K0FZwjOedpayfy7+zgqw4LTeU6u6iHUSPfTJ78BZICJjX+E/LLvr9sSrhEAx6Cerqi
+ Jd5z9yXWvswVGBcSWA96EMZv1f/tzB2bM6BvAEgRd+76oFAAVDXKwLRfsIN+mnEYjr
+ clQvXAJeFvd6+1l39h6P0uX9QRgqbkxnxOh2h85gsKUdhh86wpu3gRxvRwBVAGhc26
+ QAeXiLSdtGc3AgzP2oKW3WVj3ijcLCAR2GVj/+b+5XmhMixzgjTx5xxSvXd/g3MDee
+ emJx0r+DXXZOg==
+Message-ID: <sashiko-outbox-270657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 06/10] drm/amd/display: Take over the current stream
- and dc_state
+Subject: Re: [PATCH v14 03/10] drm/atomic: Allow filling a commit with
+ pristine object states
 To: "Maxime Ripard" <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261215-drm-reset-state-flag-v14-6-40835a6ec943@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261215-drm-reset-state-flag-v14-3-40835a6ec943@kernel.org>
 References: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
- <20261215-drm-reset-state-flag-v14-6-40835a6ec943@kernel.org>
+ <20261215-drm-reset-state-flag-v14-3-40835a6ec943@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:14:03 +0000
+Date: Tue, 15 Dec 2026 13:18:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,211 +53,156 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/amd/display: amdgpu_dm_atomic_check() clobbers S3 resume
-  state
-- [Medium] drm/amd/display: amdgpu_dm_atomic_check() drops connector
-  update_hdcp
-- [Medium] drm/amd/display: amdgpu_dm_atomic_check() drops sysfs eDP
-  abm_level
-- [Medium] drm/amd/display: scaling property dropped on reset commits
-- [Low] drm/amd/display: regamma_tf reset leaves color_mgmt_changed
-  false
-- [Low] drm/amd/display: amdgpu_dm_atomic_check() drops CRTC
-  vrr_infopacket
-- [Low] drm/amd/display: commit message omits added runtime state copies
+- [High] drm/atomic: lost driver-private state on reset commits breaks
+  drivers
+- [Medium] drm/atomic: atomic_create_state() drops default
+  max_requested_bpc on reset
+- [Low] drm/atomic: color_mgmt_changed misses driver-private color
+  properties on reset
+- [Low] drm/atomic: incomplete kernel-doc contract for
+  drm_atomic_commit_fill_with_defaults()
 --
 
-commit 64493542e4ad2a19f7bdea23a4a7cd7b1fa42a04
+commit 7c270600d914e8a6cb1c82724bdf066feac268bf
 Author: Maxime Ripard <mripard@kernel.org>
 
-> drm/amd/display: Take over the current stream and dc_state
->
-> drm_atomic_commit_fill_with_defaults() builds its commits out of
-> states created through atomic_create_state() instead of duplicating
-> the current state. A created state comes with no stream nor dc_state,
-> while a duplicated state carries the ones in use, with their
-> reference.
->
-> The update passes of amdgpu_dm_atomic_check() release the stream and
-> dc_state in use and clear the pointer of the new state, on top of the
-> reference the current state drops when it gets destroyed. Those
-> releases are only balanced if the new state brought a reference of
-> its own, so a commit that disables or reconfigures a live CRTC or
-> plane through a created state over-releases and frees the stream
-> early, leading to a use-after-free when the current state gets
-> destroyed. The paths that keep a CRTC or a plane enabled without a
-> modeset also work on the stream and dc_state through the new state,
-> and hit BUG_ON(dm_new_crtc_state->stream =3D=3D NULL) since it never had
-> one.
->
-> Take the stream and dc_state of the current state over, with a
-> reference, at the beginning of amdgpu_dm_atomic_check(), like a
-> duplicated state would have carried them. This has to happen before
-> the update passes clear the stream of the new states: past that
-> point, a state whose stream was cleared can't be told apart from a
-> created one.
->
-> Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+drm/atomic: Allow filling a commit with pristine object states
 
-[Severity: Low]
-Should the commit message also mention the six CRTC and connector runtime
-fields copied in amdgpu_dm_atomic_check()?
+This commit adds drm_atomic_commit_fill_with_defaults(), which populates an
+atomic commit with fresh default states from the atomic_create_state() hooks
+while enforcing lease boundaries and preserving helper-maintained fields
+such as adjusted_mode and best_encoder.
 
-The subject and body only describe taking over stream and dc_state when
-NULL, whereas the patch also unconditionally copies mpo_requested,
-freesync_config, crc_skip_count, freesync_capable, vcpi_slots, and pbn on
-every atomic check.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index db626c08edf42..628f00015cf76 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -6282,6 +6282,86 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct=
- drm_device *dev,
+> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+> index b6f9f2536d63e..d2a3c41049602 100644
+> --- a/drivers/gpu/drm/drm_atomic.c
+> +++ b/drivers/gpu/drm/drm_atomic.c
+> @@ -1721,6 +1721,328 @@ bool drm_atomic_implements_create_state(struct dr=
+m_device *dev)
+>  }
+>  EXPORT_SYMBOL(drm_atomic_implements_create_state);
+> =20
+> +/**
+> + * drm_atomic_commit_fill_with_defaults - populate a commit with pristin=
+e states
 
 [ ... ]
 
-> +	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_sta=
-te, i) {
-> +		dm_old_crtc_state =3D to_dm_crtc_state(old_crtc_state);
-> +		dm_new_crtc_state =3D to_dm_crtc_state(new_crtc_state);
-> +
-> +		if (!dm_new_crtc_state->stream && dm_old_crtc_state->stream) {
-> +			dm_new_crtc_state->stream =3D dm_old_crtc_state->stream;
-> +			dc_stream_retain(dm_new_crtc_state->stream);
-> +		}
-> +
-> +		/*
-> +		 * Like the stream, the runtime state below is carried over
-> +		 * by amdgpu_dm_crtc_duplicate_state(), isn't a property
-> +		 * userspace can set, and isn't recomputed when a commit
-> +		 * keeps the CRTC as it is. A created state comes with it
-> +		 * zeroed, which would disable FreeSync Video Mode, make
-> +		 * the CRC capture drop frames, and skip the MPO dirty
-> +		 * rectangles and the PSR-SU handling.
-> +		 */
-> +		dm_new_crtc_state->mpo_requested =3D dm_old_crtc_state->mpo_requested;
-> +		dm_new_crtc_state->freesync_config =3D dm_old_crtc_state->freesync_con=
-fig;
-> +		dm_new_crtc_state->crc_skip_count =3D dm_old_crtc_state->crc_skip_coun=
-t;
-> +	}
+> + * Returns:
+> + * 0 on success, -EDEADLK if a modeset lock couldn't be acquired,
+> + * -EACCES if the reset would need to access an object @file_priv
+> + *  doesn't hold a lease on, or if its lease was revoked, or another
+> + *  negative error code if a driver hook failed.
+> + */
 
 [Severity: Low]
-When built with AMD_PRIVATE_COLOR, does resetting regamma_tf via
-drm_atomic_commit_fill_with_defaults() without a modeset leave the stale
-transfer function programmed in hardware?
+Should the kernel-doc for this exported helper also document its caller
+preconditions, locking contract, and non-hook error returns?
 
-drm_atomic_commit_fill_with_defaults() only compares degamma_lut, ctm, and
-gamma_lut when computing color_mgmt_changed.  If regamma_tf resets to
-default while those are NULL, amdgpu_dm_commit_planes() skips setting
-stream_update.out_transfer_func because color_mgmt_changed remains false.
-Propagating color_mgmt_changed when dm_old_crtc_state->regamma_tf differs
-from dm_new_crtc_state->regamma_tf would avoid that.
-
-[Severity: Low]
-Should this loop also carry over vrr_infopacket from dm_old_crtc_state?
-
-amdgpu_dm_crtc_duplicate_state() copies vrr_infopacket, whereas a created
-state leaves it zeroed.  On a VRR-active CRTC, leaving it zeroed causes
-amdgpu_dm_update_freesync_state_on_stream() to see a memcmp() mismatch and
-trigger a spurious stream infoframe update on the flip.
+Callers must initialize commit->acquire_ctx, pass an empty commit (the
+set_*_state() helpers overwrite array slots without freeing prior states
+or connector references), and verify drm_atomic_implements_create_state()
+first because the CRTC and plane loops dereference atomic_create_state()
+unconditionally.  The helper leaves the acquired modeset locks held on
+both success and failure, may leave commit partially populated on error
+(requiring drm_atomic_commit_clear() and drm_modeset_backoff() on
+-EDEADLK), and can return -EOPNOTSUPP or -ENOMEM itself rather than from
+a driver hook.
 
 [ ... ]
 
-> +	for_each_oldnew_connector_in_state(state, connector, old_con_state, new=
-_con_state, i) {
-> +		struct dm_connector_state *dm_old_con_state =3D to_dm_connector_state(=
-old_con_state);
-> +		struct dm_connector_state *dm_new_con_state =3D to_dm_connector_state(=
-new_con_state);
-> +
-> +		dm_new_con_state->freesync_capable =3D dm_old_con_state->freesync_capa=
-ble;
-> +		dm_new_con_state->vcpi_slots =3D dm_old_con_state->vcpi_slots;
-> +		dm_new_con_state->pbn =3D dm_old_con_state->pbn;
-> +	}
+> +		crtc_state->color_mgmt_changed =3D
+> +			crtc->state->degamma_lut !=3D crtc_state->degamma_lut ||
+> +			crtc->state->ctm !=3D crtc_state->ctm ||
+> +			crtc->state->gamma_lut !=3D crtc_state->gamma_lut;
+
+[Severity: Low]
+Can this miss driver-private color management properties on a non-modeset
+reset?
+
+Both this check and the plane color_pipeline comparison below only inspect
+core color pointers.  On amdgpu_dm built with AMD_PRIVATE_COLOR, private
+CRTC and plane color properties (such as plane degamma_lut, shaper_lut,
+and hdr_mult) rely on color_mgmt_changed to trigger hardware updates in
+amdgpu_dm_commit_planes(), so resetting them while core color properties
+are NULL leaves color_mgmt_changed false and keeps stale color settings
+programmed in hardware.
+
+[ ... ]
+
+> +		drm_mode_copy(&crtc_state->adjusted_mode,
+> +			      &crtc->state->adjusted_mode);
 
 [Severity: High]
-Do these unconditional CRTC and connector copies clobber saved state on S3
-resume?
+Does carrying over only adjusted_mode and best_encoder leave driver-private
+CRTC, plane, and connector state zeroed on non-modeset reset commits?
 
-During resume, drm_atomic_helper_resume() calls drm_mode_config_reset(),
-which replaces crtc->state and connector->state with zeroed states, and
-then calls drm_atomic_helper_commit_duplicated_state() with those zeroed
-states as old_state and the saved pre-suspend state as new_state
-(state->duplicated is true).
+Later commits in the series ("drm/amd/display: Take over the current
+stream and dc_state", "drm/vc4: Carry the HVS channel over to created
+CRTC states", and "drm/msm/dpu1: Carry the mixers over to created CRTC
+states") handle amdgpu_dm, vc4, and msm/dpu1, but enabling
+DRM_CAP_ATOMIC_RESET for every driver that passes
+drm_atomic_implements_create_state() leaves other in-tree drivers broken
+when a reset re-applies an active configuration without a full modeset:
 
-Overwriting new_state from old_state zeroes dm_new_con_state->pbn and
-vcpi_slots; dm_encoder_helper_atomic_check() skips recalculating pbn when
-state->duplicated is true and allocates 0 time slots, breaking resume on
-non-DSC DP MST outputs.  It also clears freesync_capable and
-freesync_config after detection has already run, disabling FreeSync/VRR,
-Panel Replay, and FreeSync Video Mode across suspend/resume.  Guarding
-these copies so they only run for created states (or when
-!state->duplicated) would avoid clobbering the resumed state.
+- msm/mdp5: mdp5_plane_atomic_check_with_state() releases old hardware
+  pipes from the new plane state's hwpipe/r_hwpipe rather than
+  old_plane_state, permanently leaking pipes when
+  mdp5_plane_create_state() leaves them NULL.  Also, keeping a CRTC
+  active with no visible planes lets mdp5_encoder_atomic_check() set ctl
+  while mdp5_crtc_atomic_check() returns early before setting
+  pipeline.mixer, causing a NULL pointer dereference of mixer->lm in
+  blend_setup().
+- nouveau (dispnv50): nv50_wndw_atomic_check_acquire() skips populating
+  asyw->image when the framebuffer is unchanged without a modeset,
+  failing cursor commits with -EINVAL in curs507a_acquire() and leaving
+  window state zeroed; nv50_head_atomic_check() similarly skips
+  nv50_head_atomic_check_mode() leaving head parameters zeroed, and
+  nouveau_conn_atomic_set_property() leaves asyc->set.mask clear when
+  resetting connector properties to defaults.
+- arm/komeda: komeda_crtc_create_state() leaves affected_pipes,
+  clock_ratio, and max_slave_zorder zeroed, so a non-modeset reset
+  commits clock_ratio as 0 and passes zeroed affected_pipes to
+  komeda_release_unclaimed_resources().
+- ast: ast_crtc_helper_atomic_check() only populates ast_state->vmode on
+  a modeset, leaving vmode NULL on non-modeset reset commits.
+
+[ ... ]
+
+> +		connector_state =3D connector->funcs->atomic_create_state(connector);
+> +		if (IS_ERR(connector_state)) {
+> +			drm_connector_list_iter_end(&conn_iter);
+> +			ret =3D PTR_ERR(connector_state);
+> +			return ret;
+> +		}
 
 [Severity: Medium]
-Does this connector loop drop pending HDCP re-authentication by omitting
-update_hdcp?
+Does calling atomic_create_state() here drop the probe-time default for
+max_requested_bpc?
 
-handle_hpd_irq_helper() sets connector->state->update_hdcp after
-hdcp_reset_display(), and amdgpu_dm_connector_atomic_duplicate_state()
-preserves it, whereas a created state zeroes it.  On a non-modeset commit
-that keeps Content Protection in DESIRED, is_content_protection_different()
-sees update_hdcp as false after the state swap and skips restarting HDCP,
-permanently losing the pending flag.
-
-[Severity: Medium]
-Does omitting abm_level here break eDP panels using the
-panel_power_savings sysfs attribute?
-
-When the abm level DRM property is at its default (abm_sysfs_forbidden is
-false), panel_power_savings_store() stores the active level only in
-connector->state->abm_level, while a created connector state resets it to
-ABM_LEVEL_IMMEDIATE_DISABLE.  Without carrying abm_level over when
-!dm_new_con_state->abm_sysfs_forbidden, the abm_level check below in
-amdgpu_dm_atomic_check() sets connectors_changed =3D true, rejecting
-non-modeset commits with -EINVAL or forcing a spurious modeset that
-disables ABM.
-
-[Severity: Medium]
-Can a DRM_MODE_ATOMIC_RESET commit silently drop a non-default scaling
-mode back to RMX_OFF?
-
-A connector state created by amdgpu_dm_connector_atomic_create_state()
-starts with scaling set to RMX_OFF.  If a connector currently uses
-RMX_ASPECT and userspace explicitly passes DRM_MODE_SCALE_ASPECT in a
-reset commit, amdgpu_dm_connector_atomic_set_property() returns early
-without updating dm_new_state->scaling:
-
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:amdgpu_dm_conne=
-ctor_atomic_set_property() {
-    ...
-		if (dm_old_state->scaling =3D=3D rmx_type)
-			return 0;
-
-		dm_new_state->scaling =3D rmx_type;
-    ...
-}
-
-amdgpu_dm_atomic_check() then sees dm_old_con_state->scaling !=3D
-dm_new_con_state->scaling and sets connectors_changed =3D true, rejecting
-non-modeset commits with -EINVAL or forcing a modeset that turns scaling
-off.  Assigning dm_new_state->scaling =3D rmx_type unconditionally (or
-comparing against dm_new_state->scaling) would avoid this.
+drm_connector_attach_max_bpc_property() writes the default max directly
+onto the probe-time connector->state, whereas
+__drm_atomic_helper_connector_state_init() leaves max_requested_bpc and
+max_bpc zeroed.  On drivers using
+drm_atomic_helper_connector_create_state() or
+drm_bridge_connector_create_state() with max_bpc (such as dw-hdmi or
+meson_encoder_hdmi), a reset produces max_requested_bpc =3D 0, which
+drm_atomic_connector_check() clamps into max_bpc =3D 0, breaking >8 bpc
+output and causing drm_atomic_helper_check_modeset() to set
+connectors_changed =3D true.  Similarly,
+amdgpu_dm_connector_atomic_create_state() hardcodes
+max_requested_bpc =3D 8 while probe sets 16, silently downgrading bpc and
+forcing a spurious modeset.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-drm-reset-=
-state-flag-v14-0-40835a6ec943@kernel.org?part=3D6
+state-flag-v14-0-40835a6ec943@kernel.org?part=3D3
