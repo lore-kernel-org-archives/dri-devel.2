@@ -2,100 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0C2606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 23:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9633F606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 23:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ecEhYXL3
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fdAOmSxh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4E5E010E333;
-	Tue, 15 Dec 2026 23:29:45 +0000 (UTC)
-Received: from ixit.cz (ixit.cz [84.42.129.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1AAE10E333
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 23:29:38 +0000 (UTC)
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown
- [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange x25519) (No client certificate requested)
- by ixit.cz (Postfix) with ESMTPSA id 5048F5340521;
- Wed, 16 Dec 2026 00:29:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
- t=1797377377;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=0/OWknSmbcISS+hAQZJ6+P2kNtgXmCTtEFSZ5NNKdZA=;
- b=ecEhYXL3G2JE9K6ByVhVdqicgUfpFoWDxBk6y9iipB22BC6QJFvw032Dpi3Htbl8s92MEP
- Tucpf8sthbuuyxvMaRZxZJqwVJpTt1ccosK+97V0H3aDTCurSiqYrlvKh2xy4fhvut18NZ
- 1glgqPCGJe9Lk8RFzyYONxtgoxQupSQ=
-Message-ID: <f5082a89-e521-406e-823a-bf68c057694d@ixit.cz>
-Date: Wed, 16 Dec 2026 00:29:37 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0539410E043;
+	Tue, 15 Dec 2026 23:39:44 +0000 (UTC)
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
+ [209.85.215.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D58010E043
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 23:39:38 +0000 (UTC)
+Received: by mail-pg1-f170.google.com with SMTP id
+ 41be03b00d2f7-ce12f7fb764so479684a12.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:39:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797377977; cv=none;
+ d=google.com; s=arc-20260327;
+ b=gwp8CJvX/KjHFiuG1wVkLbdC4PCFIZAk4E91masBxWH5f6Nbgfn0FIkqym/rJvlRyF
+ RCGVCHasRxJA9a6vz/8yznbb+Ycj3CVVlHVbbS5TIJKP3qL3oaOhaRLwbFwmmXn397sA
+ vLQgIyySOeXLIUba0sG7Y7ZDVfLXsU6ckZmeNjBa0sA8g/7uubCN7CuO/KJf6KkNsr8J
+ 6MIWVA3fLVluUjbfqVhN9s/4mwAbjE0mnRvCTC1GBYSysZuXUydPdWyTNw99mtkHXWcL
+ VRrH+9WIsGHzcYMxKuDucT7sAP0ek0VLl8FCEQiUFwKOFPt3mTqO9aE1uc+lm1QeGdoI
+ YEaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=U5S0uRdJ4bnsRsnLuSubWR1VD+FesDosa/NLlh9yGng=;
+ fh=xaJve1GwXsqlJeg6DDpa/QPZtOLHKU8OfJbLFezuBE0=;
+ b=F5ebYadNVWUgxoDsSIwrqn6nlCUncbPLrwTixJFweeolGcMRc9kFYc+xjpQfhbsgGR
+ eurR9bSjfNiDDdzCTsM1W+hw1GW3HV/hS0oP6MaZoaxpXWcjgX+zrM/MOsCasmkHK+8Q
+ TBdb1/YM3xXpv9mb19C2yYF43nEBxTmJLk0FhXFmTd9/TjQ1cwIyPOq6DcEVm2/61j8F
+ jchnWKSx3ZwrWcQrZksP79vElbu3lild0wBGpMDTZ5jZgdQki+LCjbDXh1NzeW4le5JG
+ fhG5x1sUvD3Y4EJR3nK7FAH+hYKE9LIelJk0NUDOyBfDEHPbDvICRdkVzvaqgJh4Zb+6
+ TrhA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tle.id.au; s=google; t=1797377977; x=1797982777; darn=lists.freedesktop.org; 
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=U5S0uRdJ4bnsRsnLuSubWR1VD+FesDosa/NLlh9yGng=;
+ b=fdAOmSxhHYAFKmbZ0Myz+vKXfLyocgXafW32l9d21P7tox6OMNOXz7J/gTglXttw0O
+ lS+w9jzF6LsQx3JZduQh1S8Xdyn1efxRiVOKmvRDn0ID/NetzZnYKdGzEUqyJd9EtZVK
+ mCE74LuVkFPLqIXK5cIi/CY6RFmE9Auq3IVHToBpgex7wF+pi96O36roV/NAhaAeM6tT
+ lURkKdhIOs6x0TGYDgnfwbSpugREvAWeKKug1sDUyxkOG3tE23uJ+IdP9iKCLW6KpCbU
+ vvTuChQLFxsem6FRKcJoN+5bjtTPL4bspwOI3q42aSprl7SEPqEfpdIZuixIGD3oozit
+ NOTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797377977; x=1797982777;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=U5S0uRdJ4bnsRsnLuSubWR1VD+FesDosa/NLlh9yGng=;
+ b=lm0EhTAr1abYOb6ALEDAtxaJfBB3nO/O+Hj33ZONKUZgZTn4EjKT9ETOwvOlNibOuA
+ FgUkgRdJl2oSIkJAv8p5LJdLNt48qkHnXCew9pUEd4bEBjPQITPOyTUL8Tb3aHN0+vuM
+ 1HirAOpd5OJ7duaiRq5oLjbKlICKSaqaK00gZLU5MoCJWf31sOIacsRz0vk4jhuVhDYC
+ +5we5FKmOer+1U2vvbcmMBlpy5ZeT9apOUQzDq2GxuLQ+Hs2vbcGlmgsBTnM6z9tA3xb
+ cLwyZL9ntW2N7AYKXicYDpRcWYmafGyogp42jeowOaV63uk3aaO0VRioJZukJebqhiue
+ wSnA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGrUMjh77fT6Jx3NQOVORztZsYRBF/Kei+5P02dOjrsOjxaQgiCAFWHPE9FdSgxhzqAZN2pTe0Okxg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH6QL2GB4vOdEYo7G7zz2Ymb3UHJdc9OJB6K14G/JAE8Hut4Evc
+ TyeYVgvTjfWssPeKSbw4UdFUq82aSg1HqmW6FA+Z6kr/ZolWryLK4a+pSHvugJcuV0olMftaEc2
+ ikD/U6oxgtK5F+9v89tkOqbY8cLlhPZ2oWZKVK3AX7w==
+X-Gm-Gg: AZFdTZctn5mSzLnbR0q2wJkNCwYAa5cLVXZQGiTpDNxUuCcBe3vC4x0XgH9xqDDPkO+
+ t5TXO5gwbkhk6LxGy0NeE1w9uqhXdi7Z5S7Hb/luMpGqAFUbwwcvCl0Dr81qJVTR8SPDgU5l+aB
+ EjEyrMMqfoEXDHb+gN3+1bl6znTQte49pcI0ts9hN5L+jaqhEltWDFqHefHua8uhlE8TaPmFZde
+ tDhg2vIZ09HsQf00qI4AvKdTBNSrRR0OORefwT/8wl5EhlhwiAfay19Yv1HwrzZjDxwUZMjK/Wz
+ /AHY7njC05bXT+CcfCwUJO8IA55jgV2dJVyE5lETQVdp5CFxT+jaYiXsFQPQ3PxyP8vYyoFoN3c
+ 066qgmLZok9sPAofKcVShKrUwm8TPvL+HK8cAR4T201Y9uxg/wi5BFYqv0tsBBhSJF6rDwg7u8w
+ d2gw4soIYVjc7TUhD1rHs2YeAux2BOMlkcrs2bUPQ7tljZXSATpFJP7NOEXPjw1oSJ1JNPNw==
+X-Received: by 2002:a05:6a21:a46:b0:41d:a2ac:2773 with SMTP id
+ adf61e73a8af0-428310d4efdmr785273637.66.1797377977335; Tue, 15 Dec 2026
+ 15:39:37 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: display: novatek, nt36672a: Add Tianma
- TL062FVMC32-01
-To: Andrey Derkach <gabin278@gmail.com>,
- Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261215231018.168707-1-gabin278@gmail.com>
- <20261215231018.168707-2-gabin278@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261215231018.168707-2-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261215221300.49296-1-8@tle.id.au>
+ <sashiko-outbox-271521@kernel.org>
+In-Reply-To: <sashiko-outbox-271521@kernel.org>
+From: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>
+Date: Wed, 16 Dec 2026 10:39:26 +1100
+X-Gm-Features: Aa3M54rPr1V8QlomVQ93fXXVO2e4wtl62P2cl5TMJb-tJPvfgWWM7r2ZWf5mfz0
+Message-ID: <CAKS5YXSwmzXQpgGu6ptCG-2WLFnSWxOQvRZsyANwgS5baUHx9w@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
+To: sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Content-Type: multipart/alternative; boundary="000000000000ddcec10662b4abd6"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,22 +99,351 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 00:10, Andrey Derkach wrote:
-> Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
-> (lenovo-sprout).
-> 
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-> ---
->   .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
->   1 file changed, 1 insertion(+)
-> 
-Reviewed-by: David Heidelberg <david@ixit.cz>
+--000000000000ddcec10662b4abd6
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-[...]
+Both points are right, thanks.
+
+I will limit the bypass to MP1 versions before 13.0.0 and add the Fixes
+tag in v2. I have only been able to test SMU 11 (Navi 23) on this
+platform, so leaving SMU 13 and 14 as they are is the safer scope.
+
+On Wed, Dec 16, 2026 at 9:30=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/amdgpu: amdgpu_pci_shutdown() skips MP1 unload for SMU
+>   13/14 on PowerNV
+> - [Low] drm/amdgpu: missing Fixes tag for commit a3a09142f43c
+> --
+>
+> commit b6cd9a5881c053695d88897b9aae43d10ff9e9d7
+> Author: Trung L=C3=AA <8@tle.id.au>
+>
+> > drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
+> >
+> > Background, for those who have not met these machines: OpenPOWER system=
+s
+> > (IBM POWER8 and POWER9 servers, and the Raptor Talos II and Blackbird
+> > desktop boards) run Linux on bare metal as the "powernv" platform. Thei=
+r
+> > firmware is OPAL, not a BIOS or UEFI. Two things about it matter here:
+> >
+> >  - It does not run a video option ROM. The GPU is posted by amdgpu.
+> >  - When the machine is restarted, a card in a PCIe slot is neither powe=
+r
+> >    cycled nor reset. It reaches the next kernel in the state the previo=
+us
+> >    one left it in.
+> >
+> > The result is that on these machines a Radeon card works after a cold
+> > boot, but gives no picture after any restart ("reboot"), until power ha=
+s
+> > been removed. The machine itself boots normally. amdgpu fails to probe:
+> > on a Navi 23 (RX 6600 XT), the MODE1 reset it does on init is refused b=
+y
+> > the SMU.
+> >
+> >   amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
+> >   amdgpu 0000:03:00.0: MODE1 reset
+> >   amdgpu 0000:03:00.0: GPU mode1 reset
+> >   amdgpu 0000:03:00.0: SMU: valid command, bad prerequisites msg_reg: 2
+> resp_reg: fd
+> >   amdgpu 0000:03:00.0: GPU psp mode1 reset
+> >   amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff=
+,
+> read: 70000 exp: 80000000
+> >   amdgpu 0000:03:00.0: PSP firmware loading failed
+> >   amdgpu 0000:03:00.0: hw_init of IP block <psp> failed -22
+> >   amdgpu 0000:03:00.0: Fatal error during GPU init
+> >
+> > The first line shows that the card was not reset: its PCI command
+> > register still has bus mastering enabled (0544). After a cold boot it
+> > reads 0140.
+> >
+> > The cause is in the shutdown path. amdgpu_pci_shutdown() sets mp1_state
+> > to PP_MP1_STATE_UNLOAD, so the SMU is sent PrepareMp1ForUnload on every
+> > shutdown and restart. That leaves the SMU waiting for the platform to
+> > reset the GPU. PC firmware does that on a restart, so the next kernel
+> > finds a fresh card. OPAL does not, so the next kernel finds the SMU sti=
+ll
+> > unloaded, and the SMU refuses the reset.
+> >
+> > If the driver is unbound before the restart instead, which does not sen=
+d
+> > PrepareMp1ForUnload, the same reset on the next boot succeeds:
+> >
+> >   amdgpu 0000:03:00.0: enabling device (0140 -> 0142)
+> >   amdgpu 0000:03:00.0: MODE1 reset
+> >   amdgpu 0000:03:00.0: GPU mode1 reset
+> >   amdgpu 0000:03:00.0: GPU smu mode1 reset
+> >   amdgpu 0000:03:00.0: GPU posting now...
+> >   amdgpu 0000:03:00.0: SMU is initialized successfully!
+> >
+> > The unload is already skipped for a GPU that is passed through to a
+> > virtual machine, where restarting the guest does not reset the GPU
+> > either. A restart under OPAL is the same situation on bare metal, so sk=
+ip
+> > the unload there as well.
+> >
+> > Resetting the slot afterwards is not an alternative. With the GPU in th=
+e
+> > failed state, an EEH recovery of its slot completes, but the reset on
+> > init then fails with the SMU not responding at all.
+> >
+> > Tested on a Raptor Blackbird (POWER9, OPAL) with a PowerColor RX 6600 X=
+T,
+> > on 7.3.8: with this change, the GPU probes after a plain reboot, with t=
+he
+> > command register still reading 0544.
+> >
+> > Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5056
+> > Signed-off-by: Trung L=C3=AA <8@tle.id.au>
+>
+> [Severity: Low]
+> This fixes a warm-reboot probe failure introduced when PP_MP1_STATE_UNLOA=
+D
+> was added to amdgpu_pci_shutdown().  Should this include:
+>
+>   Fixes: a3a09142f43c ("drm/amdgpu: put the SMC into the proper state on
+> reset/unload")
+>
+> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> > index 9c14008720063..154bca583ca61 100644
+> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+>
+> [ ... ]
+>
+> > @@ -2613,7 +2632,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
+> >        * unfortunately we can't detect certain
+> >        * hypervisors so just do this all the time.
+> >        */
+> > -     if (!amdgpu_passthrough(adev))
+> > +     if (!amdgpu_passthrough(adev) &&
+> !amdgpu_no_platform_reset_on_restart())
+> >               adev->mp1_state =3D PP_MP1_STATE_UNLOAD;
+> >       amdgpu_device_prepare(dev);
+> >       amdgpu_device_suspend(dev, true);
+>
+> [Severity: Medium]
+> Should this skip PP_MP1_STATE_UNLOAD on discrete SMU 13/14 GPUs?
+>
+> On MP1 13.0.0, 13.0.7, 13.0.10, 14.0.2, and 14.0.3, smu_disable_dpms()
+> returns early without disabling DPM features, relying on
+> PrepareMp1ForUnload.
+> Skipping it leaves those cards in a high-voltage, high-temperature state =
+on
+> warm reboot (for example, in Petitboot or a kernel without amdgpu).
+>
+> Unlike SMU 11, those ASICs can recover from PrepareMp1ForUnload without a
+> platform reset because their init-time MODE1 reset uses the debug mailbox
+> (DEBUGSMC_MSG_Mode1Reset), added in 29b1b0b06def ("drm/amd/pm: use debug
+> port for mode1 reset request on smu 13&14").
+>
+> For the same reason, smu_reset_mp1_state() already sends
+> PP_MP1_STATE_UNLOAD
+> on driver unload for discrete MP1 >=3D 13.0.0 since d76c66c6ad83
+> ("drm/amd/pm:
+> send unload command to smu during modprobe -r amdgpu").  Restricting this
+> bypass to MP1 < 13.0.0 would avoid regressing SMU 13/14 on warm reboot.
+>
+> --
+> Sashiko AI review =C2=B7
+> https://sashiko.dev/#/patchset/20261215221300.49296-1-8@tle.id.au?part=3D=
+1
+>
+
+--000000000000ddcec10662b4abd6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Both points are right, thanks.<br><br>I will limit the byp=
+ass to MP1 versions before 13.0.0 and add the Fixes<br>tag in v2. I have on=
+ly been able to test SMU 11 (Navi 23) on this<br>platform, so leaving SMU 1=
+3 and 14 as they are is the safer scope.<br></div><br><div class=3D"gmail_q=
+uote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, D=
+ec 16, 2026 at 9:30=E2=80=AFAM &lt;<a href=3D"mailto:sashiko-bot@kernel.org=
+">sashiko-bot@kernel.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail=
+_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left=
+-style:solid;border-left-color:rgb(204,204,204);padding-left:1ex">Thank you=
+ for your contribution! Sashiko AI review found 2 potential<br>
+issues to consider:<br>
+- [Medium] drm/amdgpu: amdgpu_pci_shutdown() skips MP1 unload for SMU<br>
+=C2=A0 13/14 on PowerNV<br>
+- [Low] drm/amdgpu: missing Fixes tag for commit a3a09142f43c<br>
+--<br>
+<br>
+commit b6cd9a5881c053695d88897b9aae43d10ff9e9d7<br>
+Author: Trung L=C3=AA &lt;<a href=3D"mailto:8@tle.id.au" target=3D"_blank">=
+8@tle.id.au</a>&gt;<br>
+<br>
+&gt; drm/amdgpu: don&#39;t unload MP1 at shutdown on PowerNV (OPAL)<br>
+&gt;<br>
+&gt; Background, for those who have not met these machines: OpenPOWER syste=
+ms<br>
+&gt; (IBM POWER8 and POWER9 servers, and the Raptor Talos II and Blackbird<=
+br>
+&gt; desktop boards) run Linux on bare metal as the &quot;powernv&quot; pla=
+tform. Their<br>
+&gt; firmware is OPAL, not a BIOS or UEFI. Two things about it matter here:=
+<br>
+&gt;<br>
+&gt;=C2=A0 - It does not run a video option ROM. The GPU is posted by amdgp=
+u.<br>
+&gt;=C2=A0 - When the machine is restarted, a card in a PCIe slot is neithe=
+r power<br>
+&gt;=C2=A0 =C2=A0 cycled nor reset. It reaches the next kernel in the state=
+ the previous<br>
+&gt;=C2=A0 =C2=A0 one left it in.<br>
+&gt;<br>
+&gt; The result is that on these machines a Radeon card works after a cold<=
+br>
+&gt; boot, but gives no picture after any restart (&quot;reboot&quot;), unt=
+il power has<br>
+&gt; been removed. The machine itself boots normally. amdgpu fails to probe=
+:<br>
+&gt; on a Navi 23 (RX 6600 XT), the MODE1 reset it does on init is refused =
+by<br>
+&gt; the SMU.<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: enabling device (0544 -&gt; 0546)<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: MODE1 reset<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: GPU mode1 reset<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: SMU: valid command, bad prerequisites=
+ msg_reg: 2 resp_reg: fd<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: GPU psp mode1 reset<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mas=
+k: 8000ffff, read: 70000 exp: 80000000<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: PSP firmware loading failed<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: hw_init of IP block &lt;psp&gt; faile=
+d -22<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: Fatal error during GPU init<br>
+&gt;<br>
+&gt; The first line shows that the card was not reset: its PCI command<br>
+&gt; register still has bus mastering enabled (0544). After a cold boot it<=
+br>
+&gt; reads 0140.<br>
+&gt;<br>
+&gt; The cause is in the shutdown path. amdgpu_pci_shutdown() sets mp1_stat=
+e<br>
+&gt; to PP_MP1_STATE_UNLOAD, so the SMU is sent PrepareMp1ForUnload on ever=
+y<br>
+&gt; shutdown and restart. That leaves the SMU waiting for the platform to<=
+br>
+&gt; reset the GPU. PC firmware does that on a restart, so the next kernel<=
+br>
+&gt; finds a fresh card. OPAL does not, so the next kernel finds the SMU st=
+ill<br>
+&gt; unloaded, and the SMU refuses the reset.<br>
+&gt;<br>
+&gt; If the driver is unbound before the restart instead, which does not se=
+nd<br>
+&gt; PrepareMp1ForUnload, the same reset on the next boot succeeds:<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: enabling device (0140 -&gt; 0142)<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: MODE1 reset<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: GPU mode1 reset<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: GPU smu mode1 reset<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: GPU posting now...<br>
+&gt;=C2=A0 =C2=A0amdgpu 0000:03:00.0: SMU is initialized successfully!<br>
+&gt;<br>
+&gt; The unload is already skipped for a GPU that is passed through to a<br=
+>
+&gt; virtual machine, where restarting the guest does not reset the GPU<br>
+&gt; either. A restart under OPAL is the same situation on bare metal, so s=
+kip<br>
+&gt; the unload there as well.<br>
+&gt;<br>
+&gt; Resetting the slot afterwards is not an alternative. With the GPU in t=
+he<br>
+&gt; failed state, an EEH recovery of its slot completes, but the reset on<=
+br>
+&gt; init then fails with the SMU not responding at all.<br>
+&gt;<br>
+&gt; Tested on a Raptor Blackbird (POWER9, OPAL) with a PowerColor RX 6600 =
+XT,<br>
+&gt; on 7.3.8: with this change, the GPU probes after a plain reboot, with =
+the<br>
+&gt; command register still reading 0544.<br>
+&gt;<br>
+&gt; Closes: <a href=3D"https://gitlab.freedesktop.org/drm/amd/-/issues/505=
+6" rel=3D"noreferrer" target=3D"_blank">https://gitlab.freedesktop.org/drm/=
+amd/-/issues/5056</a><br>
+&gt; Signed-off-by: Trung L=C3=AA &lt;<a href=3D"mailto:8@tle.id.au" target=
+=3D"_blank">8@tle.id.au</a>&gt;<br>
+<br>
+[Severity: Low]<br>
+This fixes a warm-reboot probe failure introduced when PP_MP1_STATE_UNLOAD<=
+br>
+was added to amdgpu_pci_shutdown().=C2=A0 Should this include:<br>
+<br>
+=C2=A0 Fixes: a3a09142f43c (&quot;drm/amdgpu: put the SMC into the proper s=
+tate on reset/unload&quot;)<br>
+<br>
+&gt; diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_drv.c<br>
+&gt; index 9c14008720063..154bca583ca61 100644<br>
+&gt; --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c<br>
+&gt; +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c<br>
+<br>
+[ ... ]<br>
+<br>
+&gt; @@ -2613,7 +2632,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 * unfortunately we can&#39;t detect certain=
+<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 * hypervisors so just do this all the time.=
+<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0if (!amdgpu_passthrough(adev))<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0if (!amdgpu_passthrough(adev) &amp;&amp; !amdgpu_=
+no_platform_reset_on_restart())<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0adev-&gt;mp1_sta=
+te =3D PP_MP1_STATE_UNLOAD;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_device_prepare(dev);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_device_suspend(dev, true);<br>
+<br>
+[Severity: Medium]<br>
+Should this skip PP_MP1_STATE_UNLOAD on discrete SMU 13/14 GPUs?<br>
+<br>
+On MP1 13.0.0, 13.0.7, 13.0.10, 14.0.2, and 14.0.3, smu_disable_dpms()<br>
+returns early without disabling DPM features, relying on PrepareMp1ForUnloa=
+d.<br>
+Skipping it leaves those cards in a high-voltage, high-temperature state on=
+<br>
+warm reboot (for example, in Petitboot or a kernel without amdgpu).<br>
+<br>
+Unlike SMU 11, those ASICs can recover from PrepareMp1ForUnload without a<b=
+r>
+platform reset because their init-time MODE1 reset uses the debug mailbox<b=
+r>
+(DEBUGSMC_MSG_Mode1Reset), added in 29b1b0b06def (&quot;drm/amd/pm: use deb=
+ug<br>
+port for mode1 reset request on smu 13&amp;14&quot;).<br>
+<br>
+For the same reason, smu_reset_mp1_state() already sends PP_MP1_STATE_UNLOA=
+D<br>
+on driver unload for discrete MP1 &gt;=3D 13.0.0 since d76c66c6ad83 (&quot;=
+drm/amd/pm:<br>
+send unload command to smu during modprobe -r amdgpu&quot;).=C2=A0 Restrict=
+ing this<br>
+bypass to MP1 &lt; 13.0.0 would avoid regressing SMU 13/14 on warm reboot.<=
+br>
+<br>
+-- <br>
+Sashiko AI review =C2=B7 <a href=3D"https://sashiko.dev/#/patchset/20261215=
+221300.49296-1-8@tle.id.au?part=3D1" rel=3D"noreferrer" target=3D"_blank">h=
+ttps://sashiko.dev/#/patchset/20261215221300.49296-1-8@tle.id.au?part=3D1</=
+a><br>
+</blockquote></div>
+
+--000000000000ddcec10662b4abd6--
