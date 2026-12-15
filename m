@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88E8606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F36606A326
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:03:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6aXZG1h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxZ3o0nO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3B8CE10E00F;
-	Tue, 15 Dec 2026 11:03:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A638010E00F
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:03:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3866A10E1FB;
+	Tue, 15 Dec 2026 11:03:42 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2623C10E136
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:03:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 626DE41B37;
- Tue, 15 Dec 2026 11:03:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111421F00936;
+ by tor.source.kernel.org (Postfix) with ESMTP id 422A5623B4;
+ Tue, 15 Dec 2026 11:03:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC7C1F01564;
  Tue, 15 Dec 2026 11:03:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797332613;
- bh=p4CGfts9pWHDAcC/8YEoPiudl/vE5Q0mQbyo++ERfXw=;
+ s=k20260515; t=1797332614;
+ bh=qy9RWIEv50kFpscaSL4eDe3QylbYCC7lvObi1awJdq4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=D6aXZG1hc9jS2z7G+zETe/aJGfj2USt+y20mmNBbf7gxre8UMsAHbtm0iAO/ht0tR
- 8RlCYPHkzukVAnJLHB6ASnYfVomL+Bix+/UMntpblTkAre6m/EW5X3+xyt6SdCHQ4i
- hcMv4effZ1RWXbMGh2b1e5uoMRUW+HLr3LrJkLd4jr25lQdSmp8HdiDqmpomzc0hJ1
- nhzOLEMXDFDZUXqm80L234oibgA6ABiGsnfG5pXnLPFXvHcPOwzw6rMUMMlvci6qOB
- m2PONvym1zqOyqifbyyRbb0727LZT9ZVpAtGA3tZG1wdxlmFVz8M/NgwDnYnFE6RBK
- f1QpJb8D77jgg==
-Message-ID: <sashiko-outbox-270448@kernel.org>
+ b=OxZ3o0nOc2e3Houd5V/dc9Fl80iMhsfc/eln7Nw9yL+BBH3PYIgQlPR03EVewDtNQ
+ vwaTtKuFrKhxHONm/G4Pvv/TtbgF9moNtW3bPB7FoooC6lKEtFXaQJvG+y7uOlt2lC
+ z1PUPUXbK0McZkgyIizFgQuN+WDBfdPsWC1Qopr/DkdxpvjDBx4LGEwIlY9UP/EA0U
+ t5Sz6scW9a67dJ8BQiOLZch0VywNP1PGEWDXxAiGEyckeJhs06MpGFgdn+inGCi9Oq
+ 0+UN7i1kguZHuPjCRooKbqx2aDAJK2+FEh63MmSzRB7fvxvozZmNlEKgDAq6LQtbLd
+ dRdpFixACY3GA==
+Message-ID: <sashiko-outbox-270449@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/15] arm64: dts: rockchip: rk3568-rock-3b: Enable the
+Subject: Re: [PATCH 15/15] accel: rocket: Return the error when a job of a
+ submit fails
 To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215104332.1959585-9-midgy971@gmail.com>
+In-Reply-To: <20261215104332.1959585-16-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-9-midgy971@gmail.com>
+ <20261215104332.1959585-16-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:03:32 +0000
+Date: Tue, 15 Dec 2026 11:03:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,100 +54,80 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] arm64: dts: rockchip: undisclosed vdd_npu boot-on and min-uV
-  changes
-- [Medium] arm64: dts: rockchip: missing vdd_npu enable ramp delay for
-  pd_npu
-- [Low] arm64: dts: rockchip: commit subject line split across a blank
-  line
+- [Medium] accel/rocket: mid-batch -EINTR in rocket_ioctl_submit()
+  breaks ioctl restart
+- [Low] accel/rocket: missing Fixes trailer for rocket_ioctl_submit()
+  bug fix
 --
 
-commit 5f2016e7c9dfc5ec833025334cb61a033c5dab8a
-Author: Midgy BALON <midgy971@gmail.com>
+commit 2d53881a113b251975fef8535c501bad2d8c396b
+Author: Jiaxing Hu <gahing@gahingwoo.com>
 
-arm64: dts: rockchip: rk3568-rock-3b: Enable the
-
-This patch enables the NPU and its IOMMU on the Radxa ROCK 3B, wires
-vdd_npu as the NPU power domain supply, and updates the vdd_npu
-regulator properties.
-
-> arm64: dts: rockchip: rk3568-rock-3b: Enable the
+> accel: rocket: Return the error when a job of a submit fails
 >
->  NPU
+> rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
+> so a job that could not be set up (a bad BO handle, a BO on both the in
+> and the out list, an allocation failure) was dropped while the ioctl
+> reported success, and userspace read back buffers the NPU never wrote.
+> Stop at the first job that fails and return its error. Jobs before it
+> have been queued already, as before.
+>
+> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
 [Severity: Low]
-An accidental blank line splits the commit subject in half, leaving
-"NPU" as an indented paragraph in the commit body.  It should be
-rejoined onto one line as "arm64: dts: rockchip: rk3568-rock-3b: Enable
-the NPU".
+This fixes a bug where rocket_ioctl_submit() silently dropped failed
+jobs.  Should this include:
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64=
-/boot/dts/rockchip/rk3568-rock-3b.dts
-> index b9f09087b1766..fe5350f2fc255 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
-> @@ -383,8 +383,9 @@ regulator-state-mem {
+  Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
+ket_job.c
+> index 8c4d048806b01..40121f29ec60d 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+> @@ -719,8 +719,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void=
+ *data, struct drm_file *fil
+>  	}
 > =20
->  			vdd_npu: DCDC_REG4 {
->  				regulator-name =3D "vdd_npu";
-> +				regulator-boot-on;
->  				regulator-initial-mode =3D <0x2>;
-> -				regulator-min-microvolt =3D <500000>;
-> +				regulator-min-microvolt =3D <825000>;
->  				regulator-max-microvolt =3D <1350000>;
->  				regulator-ramp-delay =3D <6001>;
+> =20
+> -	for (i =3D 0; i < args->job_count; i++)
+> -		rocket_ioctl_submit_job(dev, file, &jobs[i]);
+> +	for (i =3D 0; i < args->job_count; i++) {
+> +		ret =3D rocket_ioctl_submit_job(dev, file, &jobs[i]);
+> +		if (ret)
+> +			break;
+> +	}
+> =20
+>  exit:
+>  	kvfree(jobs);
 
 [Severity: Medium]
-Are the regulator-boot-on addition and the regulator-min-microvolt bump
-on vdd_npu intentional?  Neither change is mentioned in the commit
-message.
+Can breaking out of the loop mid-batch return -EINTR after earlier jobs
+have already been queued, breaking ioctl restart?
 
-Per Documentation/devicetree/bindings/regulator/regulator.yaml,
-regulator-boot-on is only for regulators whose enable state software
-cannot read back, whereas RK809 DCDC_REG4 supports readback via
-rk8xx_is_enabled_wmsk_regmap().
+On a multi-job submit, jobs 0..i-1 are already pushed to the scheduler
+when job i runs rocket_job_push() -> drm_gem_lock_reservations() ->
+dma_resv_lock_interruptible().  If a signal arrives during lock
+contention, -EINTR is now propagated to userspace.
 
-Setting it makes set_machine_constraints() enable vdd_npu at PMIC probe
-even when pd_npu is off or the NPU driver is not loaded, which works
-against genpd managing the rail via domain-supply.
+Per Documentation/gpu/drm-uapi.rst, userspace restarts any DRM ioctl
+returning -EINTR with unchanged arguments.  Because
+DRM_IOCTL_ROCKET_SUBMIT is DRM_IOW with no output cursor, restarting it
+queues jobs 0..i-1 again and can corrupt in-place output buffers.
 
-Raising regulator-min-microvolt to 825000 also causes
-machine_constraints_voltage() to actively raise DCDC_REG4 to 825 mV at
-probe if it started lower, and blocks future OPP tables from using
-voltages between 500 mV and 825 mV.
-
-> @@ -852,3 +853,17 @@ vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
->  		remote-endpoint =3D <&hdmi_in_vp0>;
->  	};
->  };
-> +
-> +&pd_npu {
-> +	domain-supply =3D <&vdd_npu>;
-> +};
-
-[Severity: Medium]
-Does vdd_npu need regulator-enable-ramp-delay now that pd_npu power
-cycles it dynamically?
-
-In drivers/regulator/rk808-regulator.c, rk809_reg for DCDC_REG4 has no
-.enable_time and rk817_buck_ops_range provides no .enable_time callback.
-Because vdd_npu only sets regulator-ramp-delay (used for voltage
-changes, not enabling from off), _regulator_get_enable_time() returns 0.
-
-As a result, _regulator_do_enable() calls fsleep(0) and
-rockchip_pd_power_on() runs rockchip_pd_power(pd, true) right after the
-I2C enable write, risking a power-domain timeout or unstable NPU
-bring-up if DCDC_REG4 has not finished ramping from 0 V.
+Preparing and locking reservations for the whole batch before arming and
+pushing any job would avoid partial submission on -EINTR.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
-585-1-midgy971@gmail.com?part=3D8
+585-1-midgy971@gmail.com?part=3D15
