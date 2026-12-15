@@ -2,73 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE0A606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 06:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270D3606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 06:22:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWsbQVFt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgRoU0Ea
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 766A610E7CE;
-	Tue, 15 Dec 2026 06:22:09 +0000 (UTC)
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
- [209.85.128.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 236BD10E681
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:22:04 +0000 (UTC)
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4bd8159a322so2786795e9.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:22:04 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82F6110E681;
+	Tue, 15 Dec 2026 06:22:16 +0000 (UTC)
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
+ [209.85.128.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 20D3F10E7D6
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:22:10 +0000 (UTC)
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bc36889656so2531335e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:22:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797315722; x=1797920522; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797315728; x=1797920528; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=z91fMXXb3+YpDPQfVfiaj1xy1x0bBaAan3OqN9+ii/s=;
- b=YWsbQVFtme/fIvBhKQpVXeG4fdLuFNRlSnA5tFxFK1XsNc7tsQT/Y2ECBa+Av7gQBG
- T/COgJckeo4QmnG1yGQC/x08dHMX6dfRTRi1Q2yNLolIgGaVi5uvxnGpKsVFyuoDMM5Z
- wkcoe0JyVZ4sXydG1x7KmavbpZAV9Am8MyAIDkCUnB/LxvnTdDJY16zsYUf7aeuJeYyu
- 3/3Udo/R14v5YH+XcO17stO/R9YEQzCUqvUrEIWkLrym+NCOj0Cwv8ZmQenQzXi4ovw5
- jw3jyuq6d2uLRAB7AVHZzXUpYX44DBiRQWiGciMZBNsfrIB/mnD2g3Rj43htJDBd+HjT
- zx1w==
+ bh=lOeBymbnIk/H73XcqQqQxDD3NCmODEOgdlOzh789Vl4=;
+ b=BgRoU0EaZRav4pw0vEp7G88cIth3Mwz4/pqi/XWj0m4yrToW/hLlE4HG2wGEtbdzq6
+ HdjU8Pl5A7tpObeyNfluFV7M7WczhFRQDUOBCmSVV/ozdXTou3pGtUd9/4XruybW3zYt
+ nI7I9foYt208yJCHv7onyC5Gt7sxgqggmimXBUopFDrSP1keS2rauu2JlboDk6kMRJvm
+ 6qNd02vUrUag+pU312/2VfxbLmkdY/p0hzobnySvSCJk19EO7WCvUvkRhl8xlqzoSQZ2
+ 0hByH0W4v539qPhzjLHdKxo/cZj4y09l2u3BZWlSetgAlo/CJJQWgZQlmh1jTXEqIygX
+ 9wlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797315722; x=1797920522;
+ d=1e100.net; s=20260707; t=1797315728; x=1797920528;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=z91fMXXb3+YpDPQfVfiaj1xy1x0bBaAan3OqN9+ii/s=;
- b=l85BE6OAPDwc3oVpcrxdqZ1yEv96JQygJR9+ckoV+FXD58PVtKVN0O/6PN1PHQsqQ1
- 5BRIz5XmfjzVe3LHd1nGV95RsgKdGAOHTquYHRKJzXuiunshXq4d5nErXm1te0we4AAO
- 7EBAu3H+Tne5Do7YPOn0sElTNx3cBHIbae45onZCEph8Ms1HqrTRtVGPKDQc7dFsFWez
- ftCVMxAFClp8eQmUSSGXjUFAId2dlMOrSDTiKrJzkIufpnwI0DyF3NJxJlzlrRCxwMX3
- AqHAbsSerIwphmaqvgc8r5EhaaTtY49686JsVKQwMyBiLY3uvHbKQz+Sksiy6hlSUVmZ
- ri7A==
-X-Gm-Message-State: APuU4Z+Qwuo8QEaEzojf+Yl6raG0Xm3DWw8goyNqtB3T7DYHbb5yyT+E
- QYges4MLpMOlnN8FBJsFjtu8n9CU+GvGyEICqcvW6RjOXPEO+k7mSJDK
-X-Gm-Gg: AZFdTZcKfDg3FC0EPTcTC8zIAnNzt6mi+MWY5gSv8VEAQePnpv7YQKkqU79iIRTmssy
- p2EmsM8RpTeJBHlqR4DW6g710jEfSTczRrjydX/NszrLkQBxvd1Hw+PHa7/WYpeu2Cjw3k0kZ+P
- /XYCYdyRJluMhl82LnLMmphekDNWtTqyuMvTFavTTRhWzAvoGUnE559FJp4DWTbJ1jocT+JCp2x
- 2IC4xaFuII+x8igDb9LCw5uAxZgEkRzJzUwwXLu4s2r0g7ueqBOXmT57kVrXCXRd9WDID2qwO/P
- 3q+gUqAuGdusFvN8A8bzyQ6zAx4CXlY/C9+URSwVQhebq7j/BbxgnKsI59kvME4qsejZ9/oMgsm
- vbq7+HbCnpG5UP+F3cBA6F2bYfRzDuqsDx1WuaNnvFgJNcZ2PkelkXM6CP7x1zcQLNPgDvQsuty
- pfdr9J699GXwIr7q6t261nap/vpCLDZgnCWseC9pm/PSkKAk/6Lbi/v0bsVR7hs3t6hJCMIJv5m
- Txq5brhOIKYIEQmUnUNbjtD3MWaZv5kcnHqnUXmbwwwxoyIJxNY9nXyGSkklUJ3BJnvpGt4iby1
- H3rLIilDNjd8YBcyhoQvZ0Um32/G9kOuv05k3chV2O4SZ+fGTHpFqOLE28lL
-X-Received: by 2002:a05:600c:1991:b0:4bc:2d6f:cea5 with SMTP id
- 5b1f17b1804b1-4bc36818c8fmr148592415e9.2.1797315722282; 
- Mon, 14 Dec 2026 22:22:02 -0800 (PST)
+ bh=lOeBymbnIk/H73XcqQqQxDD3NCmODEOgdlOzh789Vl4=;
+ b=hll/o9MF+VJT/G4Uq+dmGiEPjuYetrPOsECdz3zb2GeHEOfbweCYaZYZLy9LHSUZk6
+ xIWHm0SI1o49RndCetW7objwpX6fqVxTr8wbPughcwLiUE7mfH+D3QnRGrXn90lgcHFJ
+ DOiTinC1e/IOVF+OzMX2LAltqWqDu34vvaThQDN255t59QXkifz76TPdoSew/+y92JjP
+ VWSPESwoCoIbpqnwnWBeCSxSf1KgUdJnk3r4c7t3HKiMRqmn80BRjK8qBrQTMuc+an1L
+ h2mrcUmeAPoLg+OzZEMhoSkVWqmxlKKKL7LwRyogivIE1Ol4iOUknS8cadzptbLngVd4
+ cVNg==
+X-Gm-Message-State: APuU4Z+DC01mf4NG4f1R29VcEx2asF+c+o+ZfR6/m4eX0J/btisbCv5T
+ c+ZvCQsI7Q3CPOSHa63Kn7ZB2MqWKZtnK/6+K5NUPNkN3QGvL8DuWY/U
+X-Gm-Gg: AZFdTZeRpRhduHQ73fSnIt5Yr76AT+me3Ox3snplZoQdNbcay7OdB9O3MfAnfS89nY2
+ 5ZhIFLWI9BVZyTAMp0305Gm1clm4oqgzznVxZ3s1eowktRgLgGzQ1sUs0d35j+Ni6PdWzvvpkWd
+ n22AXDAT95symluTSZsDCIa1i4WnNG6jHfhPTCbEVxFWKMSS2F7I5ZAJEcKwHRJXdaR5BfLzkUI
+ ZwG8UPbEUQlfXbHiP8iwJr6LtM4FyNOeMpWWQJut0tfJZzrONFv5DgosnvvHa/J18pAnT2jTWkA
+ ZmKMHeAiMxqmpaNKdOmbCjmkacWMRcknMQpVwjdKGcPd7ZgY6BjBsxz87EmnGytfEidd9aAeh8y
+ BENWSomnC6mMVbrnPRbOML9XKPCLyx5NY9+4HFfmnCnEoHw9dVLoOnJrGzz2fwyXNMhYtV41yTQ
+ yT1U79qmD2ftMDE0qHZrfePYar/AXVhpoUcUd0fwiaHkmz5MWzBvFTQ854bzPXm2UzBw6tyEjMp
+ NX0otztgZ8J8n2pHHSDSaESDyg8Z9/AFR+f6H4/nwpxQdTbyNk8fnw887sRHsO4uLNliR2PjiTt
+ BUBQ1ftMIqJeSoqNldQtPiKp3IR8LhLrgaqSWnc8EFZAzOKv6huIEqeHfKae
+X-Received: by 2002:a05:600d:82e1:b0:4bb:ac7a:23f7 with SMTP id
+ 5b1f17b1804b1-4bc368c580cmr153016775e9.26.1797315728433; 
+ Mon, 14 Dec 2026 22:22:08 -0800 (PST)
 Received: from [172.28.226.198] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfd2b3dsm27483785e9.13.2026.12.14.22.21.56
+ 5b1f17b1804b1-4bd8bfd2b3dsm27483785e9.13.2026.12.14.22.22.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 22:22:01 -0800 (PST)
+ Mon, 14 Dec 2026 22:22:07 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Tue, 15 Dec 2026 07:21:32 +0100
-Subject: [PATCH 2/3] drm/vkms: create the output components after
- drm_vblank_init()
+Date: Tue, 15 Dec 2026 07:21:33 +0100
+Subject: [PATCH 3/3] drm/vkms: move the reset out of the modeset setup
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-vkms-init-decouple-v1-2-bc7eec579815@gmail.com>
+Message-Id: <20261215-vkms-init-decouple-v1-3-bc7eec579815@gmail.com>
 References: <20261215-vkms-init-decouple-v1-0-bc7eec579815@gmail.com>
 In-Reply-To: <20261215-vkms-init-decouple-v1-0-bc7eec579815@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
@@ -99,52 +98,55 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The writeback cleanup calls drm_crtc_vblank_put(), so the output
-components must be registered after drm_vblank_init(); otherwise drmm
-frees the vblank array before their cleanup runs and the put touches
-freed memory. The initial atomic state must also be created after
-drm_vblank_init(), so drm_crtc_vblank_reset() is not skipped.
-
-Move drm_vblank_init() between vkms_modeset_init_pipeline() and
-vkms_modeset_init_output(), so the output components and the initial
-atomic state are created after the vblank array.
+The initial atomic state creation is the reset stage; it is not part of
+building the modeset objects. Move it out of vkms_modeset_init_output()
+into a vkms_reset() step next to vkms_modeset_init() in vkms_drv.c,
+called by vkms_create() after the modeset init.
 
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/vkms/vkms_drv.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/vkms/vkms_drv.c    | 9 +++++++++
+ drivers/gpu/drm/vkms/vkms_output.c | 2 +-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index 1362f0bed92a..c5c26ff143a2 100644
+index c5c26ff143a2..9fc93879cb39 100644
 --- a/drivers/gpu/drm/vkms/vkms_drv.c
 +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -198,6 +198,12 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
- 	if (ret)
- 		return ret;
- 
-+	ret = drm_vblank_init(dev, dev->mode_config.num_crtc);
-+	if (ret) {
-+		DRM_ERROR("Failed to init vblank\n");
-+		return ret;
-+	}
-+
+@@ -207,6 +207,11 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
  	return vkms_modeset_init_output(vkmsdev);
  }
  
-@@ -240,13 +246,6 @@ int vkms_create(struct vkms_config *config)
++static int vkms_reset(struct vkms_device *vkmsdev)
++{
++	return drm_mode_config_create_initial_state(&vkmsdev->drm);
++}
++
+ int vkms_create(struct vkms_config *config)
+ {
+ 	int ret;
+@@ -246,6 +251,10 @@ int vkms_create(struct vkms_config *config)
  	if (ret)
  		goto out_devres;
  
--	ret = drm_vblank_init(&vkms_device->drm,
--			      vkms_config_get_num_crtcs(config));
--	if (ret) {
--		DRM_ERROR("Failed to vblank\n");
--		goto out_devres;
--	}
--
++	ret = vkms_reset(vkms_device);
++	if (ret)
++		goto out_devres;
++
  	vkms_config_register_debugfs(vkms_device);
  
  	ret = drm_dev_register(&vkms_device->drm, 0);
+diff --git a/drivers/gpu/drm/vkms/vkms_output.c b/drivers/gpu/drm/vkms/vkms_output.c
+index e28c287b1b34..31631cd1160c 100644
+--- a/drivers/gpu/drm/vkms/vkms_output.c
++++ b/drivers/gpu/drm/vkms/vkms_output.c
+@@ -89,5 +89,5 @@ int vkms_modeset_init_output(struct vkms_device *vkmsdev)
+ 		}
+ 	}
+ 
+-	return drm_mode_config_create_initial_state(dev);
++	return 0;
+ }
 
 -- 
 2.56.1
