@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3A7606A6AC
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857A6606A693
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kME9fijk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rszbbDS4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 075E910FD76;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4096010FD7D;
 	Tue, 15 Dec 2026 10:43:50 +0000 (UTC)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
- [209.85.221.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7A2710F9FA
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:43:35 +0000 (UTC)
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4acb44dcd7bso458684f8f.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:43:35 -0800 (PST)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B059C10FD6A
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:43:39 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-48e47347279so429806f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:43:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797331414; x=1797936214; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797331418; x=1797936218; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yuMrkVlZAd5rSzyrorVDxwag36lOENfbyCHtzLL/qVc=;
- b=kME9fijkDsBKX7KSuOJy4Zz/6owWp5OSrc50lQDDlZLFML5g0MeoHaGOsDIX+yK2C4
- XGsSuu7hUS00svUmIWggdIwgEe/UZsnFBR0/ctldVHk4W5RrwqyNJRfLqzK8+0udu/KQ
- O+mHoochjky3I1ccsRkjWN78VAa5YDJ83sDx/Ur2CBqwyc8iTnYNQpBvvt0DzQErIq2o
- aiyLLw0DnpK79mc3ftN+4DXKBZMs4PMKnw8XrnHgc6FKlIYTf3ZfCIYU4Wg4nDQm6yI8
- C9ErvU5UE1dVrQWhZRIwTu9NLPCaK4m788BWxSP8+p0lZsTRnwcmVxZpJgxDcj978jK0
- uOsQ==
+ bh=iE5xcsoVVsytthIWQaHujzKHqs17WbV1mfxRGdBGHlo=;
+ b=rszbbDS4y7MCxsL2AYKvrzDNLjTfpTVNCJlRCjJyDUeeB7oqCNUaQdXVSgTGiAFEtx
+ Is/5E77MfJp9TrFLqPk3InR5PKbR/ZU9BFoPY/H5AsgeQobEGxiujD8obWd3EqtOMuji
+ jo/tWt8Kzqq9Gpn3Kzy6ijmcwX+JkxM6bg+gYXWhAir08vvPEdSvFdtGN33ffall51sB
+ c3dqGmx4F07O7Z3SMKSGDYeYjy6NvobRxf08pJQCSVZrmalEW1DWoWeztM5sOQIlqNCn
+ iz+ZGGc/8wVXmlsr+ZnQqpLM5u6g6h/XlcizivmQOhqPyRRjWcLtr09Ey3DEy5OIUPyY
+ 9uKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797331414; x=1797936214;
+ d=1e100.net; s=20260707; t=1797331418; x=1797936218;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yuMrkVlZAd5rSzyrorVDxwag36lOENfbyCHtzLL/qVc=;
- b=rQGQiVW45wfWkdIxl4T2bz/1biCzEUQHltCQbrZbtFz8O2VEAUg211Nu4C979J76Lc
- gs5Qp0mknVlNJELdKeCbbYPZDZt5X6nyy8rs85cwzMMbmotMGvF8arHnqTiTaC1clYAz
- G8DEvevqU8kCMVOgOibEHTtREeHuYhRzOcso55b7yUWbD8FvI/5RncsJ/ObKCCr4GR75
- MwD3pIleHv2avfPRKtD7q/w3/ZHSorvJHvZ/VAhGuPZDksYzddxwMHbwYnTxaiboe9rC
- bV+pmiIIEPM9kM8rPHi8X3n/sy7HZ7oIC140AYrXHfxH/dfeJTL9r480lR4rQ5FKjHUB
- qYPg==
+ bh=iE5xcsoVVsytthIWQaHujzKHqs17WbV1mfxRGdBGHlo=;
+ b=BWeNmROgqAKicT9a9TYovzoE0Z/yPHxg2S8RDbgxzar9kO9Tgqs2jQ5ixQT2IP1mAg
+ Tv2+e27ZL0Cn3sis99nhVfSppzKkZ0DtFYNW+aghu0lBe0uNqfiIvcssaV6c/fm4aLEP
+ EZYUwUs9k35eW2gDvDMcZ1qvK8PrzKhIVs2ncsOZZbi8fQoY24qXYxRV/iMoBEQPjqmF
+ WrDjBustv+cLXHKDzm+UimNhFEncGRbPk+RpjI9Zmf78IPxeQ59YlvgeFN6FNkPvqJX7
+ cezyXhMx1+z783xWCRmyMi+blTbepveliUuWTxWfdXmKk/Mm4b1TXHDV+qbNtQFm2R2F
+ ph1g==
 X-Forwarded-Encrypted: i=1;
- AL+hErHN9C2TvxBxQMxQyLsXOFl1TYg12rXlnUmvjIEY/3Ys9uIp+pyDWw1FtCmLEifNMCpDjfngjav/qI4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8dd5NF+xZQrYjfvaiCiU9IbQVlR5apd7GxWppBE/xMxyDwBEiG
- YoGJxbagGUdacKCiIYK1vGsRjnVkwUufkBAnTGu1z/M5ADhUv6gQsz5u
-X-Gm-Gg: AZFdTZeLshziJFim5nXyZgmYyX3+F0+szc/2mddA3hZ+vvCCd6Y03ASdtAWQXLFCbDN
- SKYE142SuYJeAMRRdNrsMF2uloOyb2P8yUGbKok4fOQVe+2kPgBoydPzDzWZ222d0d1x59cigVZ
- Wlmtjcq2lz7PhlZlztMh4zxFWYPlUlUtWgyGGuOruOfWAT+E/r7RvFobTdtADEqYEE7tjVYtRfx
- /Wei8ttBM6JZ3/fknjdMfEpRxlGIj2cKFL2qj2+thILhxrOpNucTfvGQ5it6SbJVUlwYV2a0adK
- olu71ZUO4/l+W3FnRbl1iEEKcyt5o48NAxIbpbE2LcMNhc/5Y8X8yEj1+BCLYb2o4AriP26dfcn
- muaiGYPVhyZByqO+EbbRMwgBNTYjoVpWdFbp7Y2wpA/GsJWFKcuacr6EMvEHZFGQGW57XyHwRE3
- vIgeASwiWyIaBhtgD0UG4byZNKwguC+llLHhyVhguG6W0CcxDGc5wf8ThBoYwVyoZRC/I7P0kUX
- cLzloKufIYch00y/8/pjqmYkkqpkVgbevCVmR4rvAmAGV4kTpsQDzNeKhkifg/Hm9m9T7ZIKoEt
- zRwz0nvzB3sY2bEnDpW9JEz9UWsuYqXjXojnFqs+z18v9nIDKps3v8/ghhOMHCr4RTST7yCJLiI
+ AL+hErFk78Fr4rvZR+IO+ft/uZ5R58GXukJyDxmFPdKTOm4MtMOOrdiOmL0aMsaG47OxVMaoSynKp3D89Fc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHAI/lD3iCdE42/i1HMoumq2Rrt2qTmyHBY700W5llwCZlafXgd
+ 9dORPsM8TJtpzpd+m/tANzc/JD+DrMteEwGFxkZ5pEbFmT59ds2ddMK9
+X-Gm-Gg: AZFdTZeIBHvQKCTQ+vv0waLSXpO3juC9Qp+vfQ07Eo+qe3CmHHmN89LbIFIKRQpo63V
+ OrD8kQKW0A2hqjbxVUwqj6t5sIPnut8GJc/5rTgLBvA6uBoAMCtfxZ7vpizJZcuuiuw6iI5reqa
+ j3I4cg/i7IhwHZ1UFB3GrWhZE+OpTdIrEGA9tlu27CXz99f5gtWDE5uaWn4q7iLoCivrfV+K8DI
+ XOzpR6l62iadytZA8xyg4fc9Ao1y6Yyk0Vbp6rPBLlFhh3CK/tFo2DTL0qezuzeicBbQ+gBV2c9
+ fnm5F94qct9c7veexIyQVPS6pF9YPXdn/lgnOHCs0BuUaiEkKSpp8oBh9aKBjHU8mWnHcre0Q6g
+ 20usAu5JylMAD7ACBnKH/3EowM/kL/I+6aFAPEnGVMsMlAQN1L/mx2xYp98B+h2OBSGdIf3S+bg
+ gNfl+UqYRR05IoHRgVWMNguNIbbns2QbdbqOn0bMoBTR0zioEXGSzGbLbgVn6MQ9/LtwQ/amPsZ
+ uQMC6084o+mxdNtx0o+xJ1rUApUypY/zyFuR8sNpn9VBsFgM0IPJeRZoSEAmAhJ4tcqBo7llV+/
+ YybtCiQOvsS5keHoDhjEzDbuP8njLYss7d3VRrhYx9etfaQfohRJB0i/Ze7HIM0sA6OacLv8NOw
  =
-X-Received: by 2002:a05:600c:c167:b0:4bd:88e5:58aa with SMTP id
- 5b1f17b1804b1-4bd88e558cdmr64088445e9.15.1797331414240; 
- Tue, 15 Dec 2026 02:43:34 -0800 (PST)
+X-Received: by 2002:a05:6000:420e:b0:4e8:9fe2:c825 with SMTP id
+ ffacd0b85a97d-4e89fe2d036mr6357286f8f.37.1797331417872; 
+ Tue, 15 Dec 2026 02:43:37 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.33
+ ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 02:43:33 -0800 (PST)
+ Tue, 15 Dec 2026 02:43:37 -0800 (PST)
 From: MidG971 <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
@@ -69,9 +69,9 @@ To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
 Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
  joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
  Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 01/15] accel: rocket: Introduce per-SoC rocket_soc_data
-Date: Tue, 15 Dec 2026 11:43:18 +0100
-Message-Id: <20261215104332.1959585-2-midgy971@gmail.com>
+Subject: [PATCH 06/15] dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+Date: Tue, 15 Dec 2026 11:43:23 +0100
+Message-Id: <20261215104332.1959585-7-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
@@ -99,98 +99,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Midgy BALON <midgy971@gmail.com>
 
-Add a per-SoC data structure carried in the OF match table, currently
-holding only the NPU AXI address width, and use it for the per-core DMA
-mask instead of a hardcoded 40-bit value.  No functional change: the
-RK3588 AXI master is 40-bit.  This prepares for SoCs with a narrower
-address width.
+ RK3568
+
+The RK3568 carries a single core of the same NVDLA-derived NPU IP as the
+RK3588.  Add its compatible.
+
+On RK3568 the NPU NOC bus-idle and power gating are controlled through the
+system PMU rather than a dedicated register block, so add a rockchip,pmu
+phandle to that syscon.  The RK3568 NPU has no dedicated SRAM rail, so
+sram-supply is required only on RK3588.
 
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_core.c |  7 ++++++-
- drivers/accel/rocket/rocket_core.h | 11 +++++++++++
- drivers/accel/rocket/rocket_drv.c  |  6 +++++-
- 3 files changed, 22 insertions(+), 2 deletions(-)
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 27 ++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-index d4c06ad4b..bacd4456d 100644
---- a/drivers/accel/rocket/rocket_core.c
-+++ b/drivers/accel/rocket/rocket_core.c
-@@ -7,6 +7,7 @@
- #include <linux/dma-mapping.h>
- #include <linux/err.h>
- #include <linux/iommu.h>
-+#include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
- #include <linux/reset.h>
-@@ -21,6 +22,10 @@ int rocket_core_init(struct rocket_core *core)
- 	u32 version;
- 	int err = 0;
+diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+index caca2a490..fac807db6 100644
+--- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
++++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+@@ -21,6 +21,7 @@ properties:
  
-+	core->soc_data = of_device_get_match_data(dev);
-+	if (!core->soc_data)
-+		return dev_err_probe(dev, -EINVAL, "missing SoC match data\n");
+   compatible:
+     enum:
++      - rockchip,rk3568-rknn-core
+       - rockchip,rk3588-rknn-core
+ 
+   reg:
+@@ -50,6 +51,13 @@ properties:
+ 
+   npu-supply: true
+ 
++  rockchip,pmu:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the PMU syscon.  On RK3568 the NPU's NOC bus-idle and
++      power gating are controlled through the PMU; this points to that
++      syscon so those registers can be reached.
 +
- 	core->resets[0].id = "srst_a";
- 	core->resets[1].id = "srst_h";
- 	err = devm_reset_control_bulk_get_exclusive(&pdev->dev, ARRAY_SIZE(core->resets),
-@@ -56,7 +61,7 @@ int rocket_core_init(struct rocket_core *core)
+   power-domains:
+     maxItems: 1
  
- 	dma_set_max_seg_size(dev, UINT_MAX);
- 
--	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40));
-+	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(core->soc_data->dma_bits));
- 	if (err)
- 		return err;
- 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 0b7e82ae7..f9939cf24 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -12,6 +12,16 @@
- 
- #include "rocket_registers.h"
- 
-+struct rocket_core;
+@@ -75,7 +83,24 @@ required:
+   - resets
+   - reset-names
+   - npu-supply
+-  - sram-supply
 +
-+/**
-+ * struct rocket_soc_data - per-SoC configuration data
-+ * @dma_bits: Physical address width reachable by the NPU's AXI master.
-+ */
-+struct rocket_soc_data {
-+	unsigned int dma_bits;
-+};
-+
- #define rocket_pc_readl(core, reg) \
- 	readl((core)->pc_iomem + (REG_PC_##reg))
- #define rocket_pc_writel(core, reg, value) \
-@@ -43,6 +53,7 @@ struct rocket_core {
- 	 * the devicetree.
- 	 */
- 	unsigned int index;
-+	const struct rocket_soc_data *soc_data;
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: rockchip,rk3588-rknn-core
++    then:
++      required:
++        - sram-supply
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: rockchip,rk3568-rknn-core
++    then:
++      required:
++        - rockchip,pmu
  
- 	int irq;
- 	void __iomem *pc_iomem;
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index e62a20ede..306962f0c 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -242,8 +242,12 @@ static void rocket_remove(struct platform_device *pdev)
- 	}
- }
+ additionalProperties: false
  
-+static const struct rocket_soc_data rk3588_soc_data = {
-+	.dma_bits = 40,
-+};
-+
- static const struct of_device_id dt_match[] = {
--	{ .compatible = "rockchip,rk3588-rknn-core" },
-+	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, dt_match);
 -- 
 2.39.5
 
