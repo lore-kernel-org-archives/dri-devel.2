@@ -2,44 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBA8606A327
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D56D606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKf0RXV6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vWnF4W3B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D398110E818;
-	Tue, 15 Dec 2026 07:29:09 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 68FD610E818
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:29:03 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2367244DC3;
- Tue, 15 Dec 2026 07:29:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1C5C1F00936;
- Tue, 15 Dec 2026 07:29:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797319743;
- bh=y6hXC6/1EaEpSuGR2oCIgl5tdROtofftZjpVsfv3Xkk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gKf0RXV6I66MHraP/HbbGEMJitzzE/jprI7Zqn4FlBHKDXwaFx9aqrTTI2f/ijWCd
- ikMDmlMzQwoWjFaXklfOzE2sdJ6MKtEM+mIPkgtI955Hd5N5TPjOUvrGj/APVw/QFX
- fvv8UqDgf+Vy0ArtvBZnrqDZEXKQ4FKJQ5X+rPtdqU8PUjU7WK4FkY931JJlZ9dTWt
- scNjItIb5JnLcB6KDErQdJ/nazAV2nBseyMnF1Bij5hx9jHeJg5INUfHd8CnJmNzxs
- bnS6XBkdk3v2kktMQEGm+H9uxhmWmUMJPBa4v4GEYteK9QCVAkrWyCKBT2SuVMR2JB
- fQMFxrFf6nySA==
-Message-ID: <sashiko-outbox-270127@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/msm/dp: Skip external DP detection when PHY is off
-To: "naidu nama" <naidu.nama@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261215071759.2700657-1-naidu.nama@oss.qualcomm.com>
-References: <20261215071759.2700657-1-naidu.nama@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id E146410FB45;
+	Tue, 15 Dec 2026 07:30:35 +0000 (UTC)
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com
+ [209.85.215.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 984DF10FB8B
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:30:29 +0000 (UTC)
+Received: by mail-pg1-f177.google.com with SMTP id
+ 41be03b00d2f7-ce23d98e37cso207880a12.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 23:30:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797319829; x=1797924629; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+ b=vWnF4W3BNIJ9xrT6m3Fw7ejM9uHhvHfEjHSi2CRfQWfNGHEr+EoF7TTbYo3tK/LwfJ
+ m+XejtpTpCbFZe7mZ13SA7fhez/cA/jgP9HFvi5VhVFEYIFL85u1zYjUpOvGJL6KlWDg
+ odX2Z3OBr+jPrIlXdt86IFrgkTtG2EHoAjqXFDAW5eLxL5LUBfeYjsjSTkgrw1T/4f7N
+ CuDwnQLz57obh/D06ocAcLu2EL/MtNi9I/jj5WiHM+1cUpKBLJX58uDX+jiPrXKLpZoV
+ u7YnwDqKoAJ9g5hWmsPXocAkYT066JXONzvU16dvkatLlDk3CU4zuCX6q/+EEXeNQevM
+ Sgvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797319829; x=1797924629;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+ b=ptEbq5ez76G6YGk4dpWXNjyVmYy5Y9AQRTPc73Ic3iR11Jjrr43mgeIFEPHQiLshzt
+ RT2I6LttA3alc8CGDY7Ona6d9/Fca4cS7ktxHsuXNnIgZg4ODkbAwO63B/tUrx/EjYXk
+ cq9LgvgcmmQqTCGvH8y7f0CyH22Ch5sUc8mYWC42y4aC4BU4w8wp9FmOdl009YuvlRyS
+ 4gKMrC/CllnI8I5DPh6zbBF6cOgbYKzyscGQbUlO4BK2U+2Xfm9+YGwt9zzIJBFMkxZu
+ +NgWNR7DRsRVGmm9XnPi/Y/z4L6yaTDigAFTiRCrLBHiU2pgqui6zXUJlGbRZ4qV2/CM
+ Zjvg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGJscLQpWWnWPMs3g7dmngIpx5DOOdCcaOQwssyb7qWCO8/Da4eUDY3CnEiuo4bXKIOBqGTyxWoBFg=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+zSW4XC99MzueIU0JteuaLW2Eg00N/qfrg5U8vKTphdjOdpTST
+ /2vJ72rlTqvqijlqyPKnqiVkPb+NBZOGXjYfpVKOV6bpg50q6W4oCaLs
+X-Gm-Gg: AZFdTZdUWOI4Z2wXVe4ZAGTlxRSOutKusDj1xpyGfyDKrW248qfkDVckV6Dl2EGwthk
+ XZZnUwd41etsBY7C6xSG8EmUh4IbtmAb5zP+f+2rAvHJ7zu6I211Y8WijhOt2PLMgqZIfN4RUyT
+ Ct+BtoXFWaYxvuF4dDoEdYB21dTRsQvfHumgSfqJZxkfFRcR+jJSX6U9EA6BZtcd8baUNoTXeCa
+ 4RZ8DFZwbEMZdYaKTYAdZ6c2GOPx/HR+h+ZUBYPQwZ92hxA9BGcrmJSOKa+ba4u6Yh7BaUCgxjE
+ PH21rkvJSSXDyfSlFKyMNRPM+T5PWf8fJgead7oiRqn0v0souuZkkNkQwm818ZWe+pkiMxHZEbF
+ hOqovWNbxVf1PFT4HvsVEvnQIjN+2eaIV1v7OOcSYGPcv4S5+zMcQbnCdLyNLbGsiTDl+6rt8++
+ YcrISUsYYTw7MPPSgopB4aiKOSE/pNQBLAlSOdX299jbpR43ApTDINkgiSw7T/KiwJxl3/NAlEH
+ YzOSpa1timwssbclFQKBKECpJbxjR+ldVtssa6Qi//sCLhluFxEHk4eTXi0Kx9wBAQXnckjDl0c
+ BkWJmMzb3CpBmL9cuuLXRJZOyhayNq5eLo/fm+dF53RMQzG87a439bbJfpLpGXivzqEzgrHhAzn
+ hAAjsAgVoeUuMQ4nzhNTPJiq9KXgQwEQ9+nNDcwLMyPnMaII7u41OvnHDunMfkwpq8FC134GAA2
+ Vm3AkpMaQ1WsZe7Qlz3xfIpSyy2jph8+qDiHTvmboedq6JTziuCGDe9dOu2rtvdLbq8A==
+X-Received: by 2002:a05:6372:458d:b0:3eb:b9e1:4341 with SMTP id
+ adf61e73a8af0-42707bff512mr1427093637.67.1797319828965; 
+ Mon, 14 Dec 2026 23:30:28 -0800 (PST)
+Received: from lcwang-Precision-3630-Tower..
+ (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce3c83c89d2sm840244a12.1.2026.12.14.23.30.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 23:30:28 -0800 (PST)
+From: LiangCheng Wang <zaq14760@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: "Thakkar, Devarsh" <devarsht@ti.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Menon, Nishanth" <nm@ti.com>,
+ "Raghavendra, Vignesh" <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "SAHU, JEEVAN KUMAR" <j-sahu@ti.com>, "Hegde, Yogesh" <y-hegde@ti.com>,
+ "Sadik, Shaik Mahammed" <s-sadik@ti.com>,
+ "Bajjuri, Praneeth" <praneeth@ti.com>
+Subject: Re: [PATCH v3 00/14] Add DRM driver for Solomon SSD16xx e-paper
+ display controllers
+Date: Tue, 15 Dec 2026 15:30:03 +0800
+Message-Id: <20261215073003.3145228-1-zaq14760@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <ax-zZGuTCiZkyrHR@houat>
+References: <20261019213726.4145532-1-devarsht@ti.com>
+ <xlv1o6bweu88.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <avMWcdpHuf8CX41p@houat> <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com>
+ <ax-zZGuTCiZkyrHR@houat>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:29:02 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,189 +104,53 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/msm/dp: skipping msm_dp_bridge_detect() breaks external DP
-  detection
-- [High] drm/msm/dp: msm_dp_irq_hpd_handle() drops valid sink and dongle
-  IRQ_HPD
-- [Medium] drm/msm/dp: commit message omits IRQ_HPD skip and contradicts
-  detect()
-- [Medium] drm/msm/dp: TOCTOU race on phy_initialized in IRQ_HPD and
-  bridge detect
-- [Low] drm/msm/dp: missing Fixes trailers for HPD and detect
-  regressions
---
+On Mon, Dec 14, 2026 at 01:26:39PM +0100, Maxime Ripard wrote:
+> I guess part of that issue is that you don't have a compositor that
+> always run, and maybe that's your issue right there. Having one always
+> running would solve both of these issues.
 
-commit c9c225b7cc4f64a1abd5fd7bb3f514c2cdcf7e6c
-Author: naidu nama <naidu.nama@oss.qualcomm.com>
+Hi Maxime, Devarsh,
 
-> drm/msm/dp: Skip external DP detection when PHY is off
->
-> A connected external DP sink can assert IRQ_HPD while the host DP PHY is
-> powered down, including during a resolution switch, suspend/resume, or
-> Type-C alt-mode transition. DRM may invoke the bridge detect callback
-> while the link is being reconfigured.
->
-> The normal detect path runtime-resumes the DP controller and probes the
-> sink over AUX. If the DP PHY and its AUX path are not initialized, the
-> controller may wait for an AUX completion that never arrives. Each
-> transaction is retried, potentially taking around 16 seconds to time
-> out. Because HPD processing performs this AUX work synchronously, the
-> timeout holds up display recovery and can delay the eDP panel from
-> lighting up.
->
-> For external DP, check the PHY state before entering the runtime-PM and
-> AUX probe path. When the PHY is off, return the cached plugged status
-> instead. This avoids AUX access before the PHY is ready; normal link
-> preparation can initialize the PHY before communicating with the sink.
->
-> Signed-off-by: naidu nama <naidu.nama@oss.qualcomm.com>
+I'd like to share some experience that supports this.
 
-[Severity: Medium]
-Does the commit message match what this patch actually does?
+I previously wrote a standalone DRM driver for the Mayqueen
+PIXPAPER-426M (SSD1677) [1]. As discussed in that thread, the plan is
+to fold support for this panel into Devarsh's SSD16xx driver.
 
-It omits the new early return in msm_dp_irq_hpd_handle(), which drops
-IRQ_HPD whenever phy_initialized is false (including for eDP).  It also
-says msm_dp_bridge_detect() probes AUX while the PHY is uninitialized,
-but msm_dp_bridge_detect() already calls msm_dp_display_host_phy_init()
-before enabling AUX transfers; msm_dp_irq_hpd_handle() is the path that
-uses AUX without initializing the PHY.
+Using a downstream version of that driver, I brought the panel up as
+the primary display of an RK3588 board running Android 14, with
+drm_hwcomposer and without any custom KMS properties. Since the driver
+uses GEM SHMEM, drm_hwcomposer imports the ClientTarget through its
+regular PRIME path. (The slides also mention a CPU-copy workaround in
+drm_hwcomposer; it was only needed with GEM DMA and is no longer
+used.)
 
-Finally, drm_bridge_connector_detect_ctx() immediately calls
-msm_dp_bridge_hpd_notify(), which unconditionally calls
-pm_runtime_resume_and_get(), so returning early in detect does not avoid
-runtime-resuming the controller.
+SurfaceFlinger acts as an always-running compositor, so the DRM master
+never changes; apps starting and exiting are handled entirely in
+SurfaceFlinger. Screen off/on simply disables and re-enables the CRTC.
 
-[Severity: Low]
-This looks like a bug fix for AUX timeouts in IRQ_HPD and bridge
-detection.  Should it include the applicable Fixes trailers?
+The main kernel-side gap was not a property but the vblank and commit
+completion events. The panel has no scanout or vblank, and a refresh
+takes several seconds, so the demo driver fakes a vblank (downstream
+only) and sends the commit event only once the refresh has finished.
+drm_hwcomposer waits for the previous present fence before the next
+commit, so the pipeline throttles itself to the panel's speed.
 
-  Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
-  Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
+The driver currently always does a full refresh with 1-bit monochrome
+output.
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
-/dp_display.c
-> index 3493cffb989a3..dfcab26d06f28 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -531,6 +531,14 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_displ=
-ay_private *dp)
->  			dp->msm_dp_display.connector_type,
->  			dp->link->sink_count);
-> =20
-> +	/* IRQ_HPD handling accesses the sink over AUX; require an active PHY. =
-*/
-> +	if (!dp->phy_initialized) {
-> +		drm_dbg_dp(dp->drm_dev,
-> +			"skip IRQ_HPD: plugged=3D%d phy_initialized=3D%d\n",
-> +			dp->plugged, dp->phy_initialized);
-> +		return 0;
-> +	}
-> +
->  	/* check for any test request issued by sink */
->  	rc =3D msm_dp_link_process_request(dp->link);
->  	if (!rc) {
+I presented this at OSS Japan 2026; the slides are at [2].
 
-[Severity: High]
-Does returning early here permanently drop valid IRQ_HPD events from
-sinks and DP dongles?
+[1] https://lore.kernel.org/all/20260529-bar-v3-0-5c2ac1c751ee@gmail.com/
+[2] https://ossjapan2026.sched.com/event/2YNRL/
 
-msm_dp_aux_get_hpd_intr_status() already acknowledges the interrupt in
-REG_DP_DP_HPD_INT_ACK in hardirq context before msm_dp_irq_hpd_handle()
-runs, so returning 0 discards the event with no retry.
-
-After a display is disabled while plugged, msm_dp_display_unprepare()
-calls msm_dp_display_host_phy_exit(), leaving dp->phy_initialized false
-while HPD IRQs stay enabled; any downstream DS_PORT_STATUS_CHANGED from
-a branch device or hub is then dropped, leaving sink_count and EDID
-stale until a full upstream replug.
-
-Worse, when a downstream monitor is unplugged from a DP dongle
-(sink_count =3D=3D 0), msm_dp_hpd_unplug_handle() clears dp->phy_initialized
-and msm_dp_display_unprepare() later calls msm_dp_ctrl_reinit_phy(),
-which runs phy_exit() and phy_init() without setting dp->phy_initialized
-back to true.  Reconnecting a monitor to the dongle then drops its
-IRQ_HPD until the dongle itself is physically removed.
-
-> @@ -980,6 +988,16 @@ enum drm_connector_status msm_dp_bridge_detect(struc=
-t drm_bridge *bridge,
->  	priv =3D container_of(dp, struct msm_dp_display_private, msm_dp_display=
-);
-> =20
->  	guard(mutex)(&priv->plugged_lock);
-> +
-> +	if (!dp->is_edp && !priv->phy_initialized) {
-> +		status =3D priv->plugged ? connector_status_connected :
-> +					connector_status_disconnected;
-> +		drm_dbg_dp(dp->drm_dev,
-> +			"detect skipped: external DP PHY is off, plugged=3D%d\n",
-> +			priv->plugged);
-> +		return status;
-> +	}
-> +
->  	ret =3D pm_runtime_resume_and_get(&dp->pdev->dev);
->  	if (ret) {
->  		DRM_ERROR("failed to pm_runtime_resume\n");
-
-[Severity: High]
-Does skipping AUX probing when phy_initialized is false break external
-DP detection across boot, suspend/resume, DPMS-off, and branch devices?
-
-msm_dp_bridge_detect() is only installed on external DP bridges
-(msm_dp_bridge_ops), so !dp->is_edp is always true here.  When a sink is
-already attached at boot or plugged in while suspended (with dp->irq
-disabled), both priv->plugged and priv->phy_initialized are false; this
-returns connector_status_disconnected to drm_bridge_connector_detect_ctx()
-and drm_bridge_connector_hpd_notify(), so msm_dp_hpd_plug_handle() never
-runs and the display stays undetected.
-
-Conversely, disabling an active output calls msm_dp_display_host_phy_exit()
-and clears phy_initialized while leaving priv->plugged true.  Subsequent
-detect() calls then blindly return connector_status_connected without
-probing AUX or DP_SINK_COUNT, missing cables unplugged while off and
-reporting connected for dongles with sink_count =3D=3D 0.
-
-Because !priv->phy_initialized now returns early, the
-msm_dp_display_host_phy_init() call below always returns false and its
-phy_deinit teardown path becomes unreachable dead code.
-
-[Severity: Medium]
-Can the new phy_initialized checks in msm_dp_irq_hpd_handle() and
-msm_dp_bridge_detect() race with PHY teardown in atomic modesets?
-
-Both checks hold plugged_lock, but msm_dp_display_unprepare() and
-msm_dp_display_prepare_link() run from msm_atomic_commit_tail() without
-taking plugged_lock.  In addition, msm_dp_display_host_phy_exit() runs
-msm_dp_ctrl_phy_exit() (including the 1 ms reset sleep and phy_exit())
-before clearing dp->phy_initialized:
-
-CPU0                                CPU1
-msm_dp_bridge_detect()              msm_atomic_commit_tail()
-  lock(&priv->plugged_lock)           ...
-  if (!priv->phy_initialized)         msm_dp_display_unprepare()
-    /* true, passes guard */            msm_dp_display_host_phy_exit()
-                                          msm_dp_ctrl_phy_exit()
-                                            /* 1 ms reset + phy_exit() */
-  drm_dp_read_dpcd_caps()  <-- AUX on powered-off PHY
-    /* fails, priv->plugged =3D false */
-                                          dp->phy_initialized =3D false
-
-This allows AUX transfers to run against a resetting or powered-off PHY
-and hit AUX timeouts anyway.  In msm_dp_bridge_detect(), the failed DPCD
-read also clears priv->plugged, which makes a later
-msm_dp_hpd_unplug_handle() return early and leak the runtime PM
-reference from msm_dp_hpd_plug_handle().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215071759.2700=
-657-1-naidu.nama@oss.qualcomm.com?part=3D1
+Best regards,
+Liang-Cheng Wang
