@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A803606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6C3606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbLRD0jO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeVRw8IY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF7C510FD92;
-	Tue, 15 Dec 2026 10:55:55 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7F41010FD92
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:55:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2313810FD8E;
+	Tue, 15 Dec 2026 10:56:22 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C3BF610FD8E
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:56:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3AFAF436D8;
- Tue, 15 Dec 2026 10:55:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38B61F00936;
- Tue, 15 Dec 2026 10:55:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3816E61F12;
+ Tue, 15 Dec 2026 10:56:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50CC1F01564;
+ Tue, 15 Dec 2026 10:56:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797332149;
- bh=DXrpCn6EdDznxbxhlXeKFba8qxIwLyvwO4jv1sjISkY=;
+ s=k20260515; t=1797332174;
+ bh=WzvhO6KvXznf/5Dpkq5ceSiSUtDQkzXzIJCuQZPeSAk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LbLRD0jOTZbBf5J/WXlM7GMQuEBqZdhjAnjsHC76cl6SI0Fvh0l8vFua9Ewbo1aYt
- /tDY2Peg4HocWdIxo82urgspMt6+L9izcX/kq/ZWp/pnPIL5UlKVxZ0S8PZuFnfYXH
- TlCFO6QmEM5EfVe1HRw8WEWcBnCcZCBjqU/Q9iI53gg16W69M/0lknC/qLhCYHPerx
- +r6PDf+ztGCu2c8Y+jy9P0bif6AlORzJv4dpoP7La7P8+tcGSqTBV6YsSPrSNmYTlF
- ehc0SEwD5cZejqEaCaUjmofVlXZZ21JebeyLOmbD00WN/TG0linCaNT5AMbXjD2v8r
- 5Y2MPAHRZLIJg==
-Message-ID: <sashiko-outbox-270434@kernel.org>
+ b=PeVRw8IYoOlutwu1seTDHELmfuJHRR2Q2nmOydAGKnluog4hZwrucarIApj/Sqmhr
+ IY6pZy0ZOWgRZRDoMFMawtIHo7vKKrLxN+lsB3Kprd3p1b+1DnAian4cvGe+MwrnMq
+ SbvuE2Re0LjEv+EqoC+xQE+lYaoFnCTpa34O+g6gD37gkzhBvHgZtx07sHFs//Yoxm
+ djlAWmQ88vTWkCrq/bx9gmxNyQAycr+nVk4Gpge39QL0jqXs8/xSm8VYmF3sEr/vT6
+ 70IhSn9TrgRIf98JiYkW7Z4DkWUWFg4Tq1rUoHzB6OIRvp134kIYtCCJSbVtOiF7uy
+ vQWkXjzAoYsyA==
+Message-ID: <sashiko-outbox-270435@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/15] accel: rocket: Do not kick the RK3568 NPU clock
- to 1 GHz at probe
+Subject: Re: [PATCH 02/15] accel: rocket: Derive DMA width and core count
 To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215104332.1959585-11-midgy971@gmail.com>
+In-Reply-To: <20261215104332.1959585-3-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-11-midgy971@gmail.com>
+ <20261215104332.1959585-3-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:55:48 +0000
+Date: Tue, 15 Dec 2026 10:56:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,173 +60,93 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] accel/rocket: missing Signed-off-by trailer for Co-developed-by
-  co-author
-- [Medium] arm64: dts: rockchip: rk356x assigned-clocks sets CLK_NPU to
-  600 MHz
-- [Low] accel/rocket: unsafe rk3568_noc_init() left in earlier commits
-  of series
-- [Low] accel/rocket: orphaned noc_init kernel-doc line corrupts
-  dma_bits doc
-- [Low] accel/rocket: missing kernel-doc entry for pc_data_amount_scale
-- [Low] accel/rocket: unused of_clk.h include and rocket_core forward
-  decl
+- [Low] accel/rocket: broken commit subject wrap and inaccurate probe
+  description
+- [Low] accel/rocket: rocket_probe() bounds check uses soc_data instead
+  of max_cores
+- [Low] accel/rocket: duplicate match-data lookup and dead check in
+  rocket_core_init()
 --
 
-commit 9adffb78701f63dd8c0f1fb3a207b0e7abe29036
+commit 6df1c1c5222f608b96a1b1be48ecb61f49184039
 Author: Midgy BALON <midgy971@gmail.com>
 
-> accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+> accel: rocket: Derive DMA width and core count
 >
-> The RK3568 support started the NPU by asking SCMI for 600 MHz and then
-> 1 GHz at probe. Drop that callback and leave the rate to the device
-> tree (assigned-clocks), and later to devfreq with an OPP table, as on
-> the other SoCs.
+>  from match data
 >
-> - 1 GHz is above what the vendor runs this NPU at: its rk356x OPP
->   table has the 1 GHz entry disabled, and in TF-A every rate from
->   600 MHz up comes from the NPU PVTPLL ring, whose length is trimmed
->   per chip from OTP. Requesting it unconditionally, at whatever
->   voltage vdd_npu happens to be at, is not safe.
-> - It is not needed to reach the NPU: with the PC_DATA_AMOUNT fix the
->   NPU runs jobs correctly at the 200 MHz assigned in the device tree,
->   with the power domain doing the power-up and NoC de-idle.
-
-[Severity: Medium]
-Does the RK3568 NPU actually run at 200 MHz with the current device tree?
-Earlier in this series, commit "arm64: dts: rockchip: rk356x: Add the NPU
-and" assigns a second clock rate right after the 200 MHz SCMI entry:
-
-arch/arm64/boot/dts/rockchip/rk356x-base.dtsi:rknn_core_0 {
-	assigned-clocks =3D <&scmi_clk SCMI_CLK_NPU>, <&cru CLK_NPU>;
-	assigned-clock-rates =3D <200000000>, <600000000>;
-}
-
-During platform_probe(), of_clk_set_defaults() applies both entries in
-order before dev_pm_domain_attach() and rocket_probe().  In
-drivers/clk/rockchip/clk-rk3568.c, CLK_NPU and CLK_NPU_PRE_NDFT carry
-CLK_SET_RATE_PARENT and propagate to writable CLK_NPU_SRC (which feeds
-ACLK_NPU_PRE and ACLK_NPU), so the second entry rewrites RK3568_CLKSEL_CON(=
-7)
-to 600 MHz without vdd_npu voltage scaling while TF-A SCMI still tracks
-200 MHz.  This risks instability on boards whose boot voltage cannot support
-600 MHz; dropping the CRU CLK_NPU assignment (matching rk3588-base.dtsi)
-would leave the rate at 200 MHz.
-
-> - In this tree the rate set at probe does not last anyway: the core
->   goes back to its boot rate at every runtime suspend.
+> The probe already has the per-SoC match data, which now records the core
+> count and DMA width.  Use it for the cores array allocation and the
+> device DMA mask instead of re-scanning the device tree for available core
+> nodes.
 >
-> This removes the noc_init hook from rocket_soc_data again, as RK3568
-> was its only user.
-
-[Severity: Low]
-Can noc_init and rk3568_noc_init() be dropped directly from commit "accel:
-rocket: Add RK3568 SoC support" instead of removing them in a later patch?
-Because commit "arm64: dts: rockchip: rk3568-rock-3b: Enable the" enables
-rknn_core_0 before this commit, intermediate points in the series still kick
-the NPU clock to 1 GHz without voltage scaling at probe, making git bisect
-unsafe on RK3568 hardware.  Ordering commit "accel: rocket: Count the RK3568
-command stream in single entries" before enabling the DT node would also ke=
-ep
-each commit self-contained.
-
-> Originally-by: Jiaxing Hu <gahing@gahingwoo.com>
-> Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
+> While at it, reject a device tree that declares more NPU core nodes than
+> the SoC has, so the fixed-size cores array can never be overrun.
+>
 > Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
-[Severity: High]
-Every Co-developed-by: trailer must be immediately followed by a matching
-Signed-off-by: from that co-author per
-Documentation/process/submitting-patches.rst.  Missing Jiaxing Hu's
-Signed-off-by: violates the DCO rules and triggers checkpatch BAD_SIGN_OFF
-errors.  In addition, Originally-by: is not a standard kernel trailer tag.
+[Severity: Low]
+The commit subject is split across a blank line, leaving " from match
+data" at the top of the body.
+
+Also, is "The probe already has the per-SoC match data" accurate?
+Previously only rocket_core_init() called of_device_get_match_data(),
+and this patch adds the lookup to rocket_probe().
 
 [ ... ]
 
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/ro=
-cket_core.h
-> index f3062ae0af080..d154ac2713505 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -18,13 +18,11 @@ struct rocket_core;
->   * struct rocket_soc_data - per-SoC configuration data
->   * @num_cores: Number of NPU cores in this SoC.
->   * @dma_bits: Physical address width reachable by the NPU's AXI master.
-> - * @noc_init: Optional callback to bring up the NPU before it is reachab=
-le.
->   *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
->   */
-
-[Severity: Low]
-Does removing only the first line of @noc_init leave its continuation line
-attached to @dma_bits?  Generated kernel-doc now describes dma_bits as
-starting the RK3568 PVTPLL compute clock via SCMI.
-
->  struct rocket_soc_data {
->  	unsigned int num_cores;
->  	unsigned int dma_bits;
-> -	int (*noc_init)(struct rocket_core *core);
->  	/*
->  	 * PC_DATA_AMOUNT counts the command stream in units of this many
->  	 * 64-bit register commands: 2 on RK3588/RK3576, 1 on RK3568.
-
-[Severity: Low]
-Is pc_data_amount_scale missing a @pc_data_amount_scale: entry in the
-struct rocket_soc_data kernel-doc block?  Because the struct has a /**
-comment, scripts/kernel-doc under W=3D1 warns that pc_data_amount_scale is =
-not
-described.
-
 > diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/roc=
 ket_drv.c
-> index 9f567082c6dc2..250f4225e8578 100644
+> index 306962f0ca2c4..62ca2b2092193 100644
 > --- a/drivers/accel/rocket/rocket_drv.c
 > +++ b/drivers/accel/rocket/rocket_drv.c
-> @@ -253,32 +253,9 @@ static void rocket_remove(struct platform_device *pd=
-ev)
->  	}
->  }
+> @@ -174,9 +174,13 @@ static int rocket_core_hw_index(struct device *dev)
 > =20
-> -/*
-> - * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
-> - * with a real rate change (an intermediate rate defeats the clock
-> - * framework's unchanged-rate shortcut).  Powering on and de-idling the =
-NPU
-> - * NoC are handled by the power domain (genpd) before the NPU is accesse=
-d.
-> - */
-> -static int rk3568_noc_init(struct rocket_core *core)
-> -{
-> -	struct clk *npu_clk;
-> -
-> -	npu_clk =3D of_clk_get_by_name(core->dev->of_node, "npu");
-> -	if (IS_ERR(npu_clk))
-> -		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
-> -				     "failed to get the NPU SCMI clock\n");
-> -
-> -	clk_set_rate(npu_clk, 600000000UL);
-> -	clk_set_rate(npu_clk, 1000000000UL);
-> -	clk_put(npu_clk);
-> -
-> -	return 0;
-> -}
-> -
->  static const struct rocket_soc_data rk3568_soc_data =3D {
->  	.num_cores =3D 1,
->  	.dma_bits =3D 32,
-> -	.noc_init =3D rk3568_noc_init,
->  	.pc_data_amount_scale =3D 1,
->  };
+>  static int rocket_probe(struct platform_device *pdev)
+>  {
+> +	const struct rocket_soc_data *soc_data =3D of_device_get_match_data(&pd=
+ev->dev);
+>  	int index =3D rocket_core_hw_index(&pdev->dev);
+>  	int ret;
+> =20
+> +	if (!soc_data)
+> +		return -EINVAL;
 
 [Severity: Low]
-Are #include <linux/of_clk.h> in drivers/accel/rocket/rocket_drv.c and the
-forward declaration struct rocket_core; in drivers/accel/rocket/rocket_core=
-.h
-still needed?  With rk3568_noc_init() and noc_init removed, neither has any
-remaining users.
+Should rocket_probe() assign rdev->cores[core].soc_data =3D soc_data and
+drop the duplicate lookup in rocket_core_init()?
+
+rocket_probe() is the only caller of rocket_core_init(), which still
+calls of_device_get_match_data(dev) and checks for NULL, making its
+dev_err_probe() branch unreachable.
+
+[ ... ]
+
+> @@ -199,6 +203,12 @@ static int rocket_probe(struct platform_device *pdev)
+> =20
+>  	unsigned int core =3D rdev->num_cores;
+> =20
+> +	if (core >=3D soc_data->num_cores) {
+> +		dev_err(&pdev->dev, "too many NPU core nodes (max %u)\n",
+> +			soc_data->num_cores);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Low]
+Should this check core >=3D rdev->max_cores instead of soc_data->num_cores?
+
+rocket_device_init() allocates rdev->cores once from the first core's
+soc_data->num_cores and stores that capacity in rdev->max_cores.  On a
+malformed device tree mixing a 1-core and a 3-core compatible, the second
+probe can pass core >=3D soc_data->num_cores and write past rdev->cores[].
+
+Also, if a future rocket_soc_data had num_cores =3D=3D 0, returning here
+after rocket_device_init() leaves rdev initialized and rdev_group
+unreleased; checking num_cores =3D=3D 0 before rocket_device_init() avoids
+that.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
-585-1-midgy971@gmail.com?part=3D10
+585-1-midgy971@gmail.com?part=3D2
