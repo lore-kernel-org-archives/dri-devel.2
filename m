@@ -2,102 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01335606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F970606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PhhHcL28
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B6AF10E094;
-	Tue, 15 Dec 2026 02:33:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5DA210E094
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:32:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9C57560A00;
- Tue, 15 Dec 2026 02:32:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FB71F01564;
- Tue, 15 Dec 2026 02:32:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797301978;
- bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=QsZoJ84wED0xUUdu12biXX0Tz/VMtfJlsJvh18UviQF+m1iWhyJ+lSToda8+OVGGQ
- +urcRdvhc1h31kQCplNgDSjy1+6GpPOPIZjaGIoetAnKlvrhwbq3zAOGKGtnUHavmd
- 60nnIEZ7Qozu0myb7fDY+H9GxdOARmVn7ZPh643Or+abf9xVixeYZz+MFlIJNqVjPa
- ajmil7m2Gd1s6FoCCvx3HuNscPf7gFBb54kHemOnLG1mTLYyaueOuiunNlCd/Of6s1
- oC95cPZo6kSBBuRqtmq41h1wvn9GL2vEzUHWW6kmvrLVJxfixueuhzYLv3UOBXQHV/
- P8JkYN0+2AGuA==
-Message-ID: <4b8b7544-7dc1-4b4e-95c4-f42574293ab1@kernel.org>
-Date: Tue, 15 Dec 2026 03:32:48 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id F0A0010E008;
+	Tue, 15 Dec 2026 02:39:03 +0000 (UTC)
+Received: from mail-m9359.xmail.ntesmail.com (mail-m9359.xmail.ntesmail.com
+ [103.126.93.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A6D910E1CB
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:38:57 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70ede4f7e;
+ Tue, 15 Dec 2026 10:38:52 +0800 (GMT+08:00)
+Message-ID: <2516cbcc-704f-4a18-9787-ae5a38082a8a@rock-chips.com>
+Date: Tue, 15 Dec 2026 10:38:50 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
- decoder engines
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Sumit Semwal <sumits@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
- Tiffany Lin <tiffany.lin@mediatek.com>,
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
- Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org,
- linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Andrzej Hajda <andrzej.hajda@intel.com>, kernel@collabora.com,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Igor Paunovic <royalnet026@gmail.com>, Andy Yan <andyshrk@163.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ linux-rockchip@lists.infradead.org, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Jonas Karlman <jonas@kwiboo.se>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ linux-arm-kernel@lists.infradead.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
+ <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
+ <20261122152148.GC2881876@killaraus.ideasonboard.com>
+ <ax2LoOcb78ToHyfo@saturn>
+ <20261213062105.GE2111496@killaraus.ideasonboard.com>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261213062105.GE2111496@killaraus.ideasonboard.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa277912dd803a7kunmbfd290b67983cf
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUgaVhhKQkNLHxgeH0gZGFYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=PhhHcL28LjZxsjrlOEEzaVG78UTcK5dshig1olUAnrj3OYBtv+Ip2yc+4xHKiX2qz6jtDqpuNi+yfkpwZ0RqA2QWh5KPMXw5oxaqZEkPD5Fqi/ezMFN73TEeVrv86kWdePzvBgCM4k+wNa9U6dt+yEQlB7TDuVkGPQKFJX4N9tA=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=0M5yR+BR/zioHAWLG74jDkuUoYMIyWVlmMsf99KJPak=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,32 +77,165 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13/12/2026 09:35, Venkat Yadlapati wrote:
-> +    else:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        reg-names:
-> +          minItems: 2
-> +        clocks:
-> +          items:
-> +            - description: Decoder clock
-> +            - description: Latency subsystem clock
-> +            - description: Latency engine clock
-> +        iommus:
-> +          maxItems: 9
-> +
-> +additionalProperties: false
+Hi,
+
+On 12/13/2026 2:21 PM, Laurent Pinchart wrote:
+> Hi Sebastian,
+> 
+> On Sat, Dec 12, 2026 at 07:14:50PM +0100, Sebastian Reichel wrote:
+>> On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
+>>> On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
+>>>> Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
+>>>> driver. Support is not enabled automatically and must be hooked up
+>>>> in the platform specific glue code.
+>>>>
+>>>> The early bits of the dw_dp_probe function are split into a new
+>>>> function called dw_dp_alloc, so that the platform driver can assign
+>>>> it before running dw_dp_probe. This is necessary because the runtime
+>>>> PM resume/suspend events land at the platform driver and must be
+>>>> forwarded to the helper once runtime PM is enabled in the middle
+>>>> of the probe function.
+>>>>
+>>>> Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
+>>>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+>>>> ---
+>>>>  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 +++++++++++++++++++++++++-----
+>>>>  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
+>>>>  include/drm/bridge/dw_dp.h                |   7 +-
+>>>>  3 files changed, 187 insertions(+), 35 deletions(-)
+>>>>
+>>>> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+>>>> index b4eed4d0a520..4d61ca8f0174 100644
+>>>> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+>>>> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+>>>> @@ -329,6 +329,9 @@ struct dw_dp {
+>>>>  	struct dw_dp_plat_data plat_data;
+>>>>  	struct drm_bridge *next_bridge;
+>>>>  	u8 pixel_mode;
+>>>> +	bool usbc_mode;
+>>>> +	bool usbc_hpd;
+>>>> +	bool pm_active;
+>>>>  
+>>>>  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
+>>>>  };
+>>>> @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+>>>>  	if (WARN_ON(msg->size > 16))
+>>>>  		return -E2BIG;
+>>>>  
+>>>> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+>>>> +	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
+>>>> +	if (ret)
+>>>> +		return ret;
+>>>> +
+>>>>  	reinit_completion(&dp->complete);
+>>>>  
+>>>>  	switch (msg->request & ~DP_AUX_I2C_MOT) {
+>>>> @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+>>>>  	struct drm_connector_state *conn_state;
+>>>>  	int ret;
+>>>>  
+>>>> +	ret = pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
+>>>
+>>> What's wrong with the usual pm_runtime_resume_and_get() (which
+>>> does not set RPM_TRANSPARENT)?
+>>
+>> I wrote the bridge layer in a way that it works with or without
+>> runtime PM support.
+> 
+> Is it worth the complexity ? Do you expect a need to run this driver on
+> !CONFIG_PM platforms ?
+> 
+>> It is only enabled when the platform sets
+>> plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
+>> call succeeds when RPM is not enabled instead of failing with
+>> -EACCESS.
+>>
+>> Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
+>> the same. So RPM_TRANSPARENT is used throughout the driver and
+>> not just here.
+>>
+>>> The pm_active logic seems overly complicated. Runtime PM is
+>>> reference-counted, if you need more than get/put, please explain
+>>> why.
+>>
+>> The complexity is due to atomic_enable being void and me not simply
+>> ignoring the failed state and running into SErrors as a follow-up.
+> 
+> Have you encountered that ?
+> 
+> If .atomic_enable() being void causes complexity across drivers, then a
+> core change would be a better solution.
+> 
+>> See also Dmitry Baryshkov's talk at LPC:
+>>
+>> https://www.youtube.com/watch?v=5Ell3CpdCr4
+>>
+
+I just watched this talk, and it seems people want to add some
+new hooks, like atomic_pre_enable/atomic_pre_commit to achieve
+state rollback. I guess Dmitry will try to add them in msm first?
+
+But this obviously needs more discussion. I think it's too big if
+this series includes this. Maybe we can use these methods first
+and migrate once the state rollback mechanism is ready?
+
+>>>> +	if (ret) {
+>>>> +		dev_err(dp->dev, "runtime PM failure\n");
+>>>> +		return;
+>>>> +	}
+>>>> +	dp->pm_active = true;
+>>>> +
+>>
+>> [...]
+>>
+>>>> @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+>>>>  	dp->rstc = devm_reset_control_get(dev, NULL);
+>>>>  	if (IS_ERR(dp->rstc)) {
+>>>>  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
+>>>> -		return ERR_CAST(dp->rstc);
+>>>> +		return PTR_ERR(dp->rstc);
+>>>>  	}
+>>>>  
+>>>>  	dp->irq = platform_get_irq(pdev, 0);
+>>>>  	if (dp->irq < 0)
+>>>> -		return ERR_PTR(dp->irq);
+>>>> +		return dp->irq;
+>>>>  
+>>>>  	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
+>>>>  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
+>>>>  	if (ret)
+>>>> -		return ERR_PTR(ret);
+>>>> +		return ret;
+>>>> +
+>>>> +	/*
+>>>> +	 * Disable IRQ a second time; this ensures the interrupt is only
+>>>> +	 * enabled when the bridge is attached AND runtime PM is enabled.
+>>>
+>>> I's quite unusual to disable interrupts manually when runtime-suspending
+>>> a device. Please explain why this is needed.
+>>
+>> It ensures there are no issues with spurious interrupts. Running the
+>> interrupt handler while the device is runtime suspended is a safe
+>> way into an SError. FWIW I don't expect any spurious interrupts to
+>> arrive, but it's also not very expensive to handle it in an
+>> always-safe manner.
+> 
+> Please document that somewhere then.
+> 
+>>>> +	 * Also register a devm action to restore the correct balance during
+>>>> +	 * device removal.
+>>>> +	 */
+>>>> +	disable_irq(dp->irq);
 > 
 
-How did you validate this binding without an example?
-
-Best regards,
-Krzysztof
+-- 
+Best, 
+Chaoyi
