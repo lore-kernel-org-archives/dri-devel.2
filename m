@@ -2,60 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24D7606A337
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A651606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:02:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoNSju/6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3903F10E761;
-	Tue, 15 Dec 2026 11:01:56 +0000 (UTC)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
- (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id 91CFD10FDA4
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:01:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=BSqYx92okwn1TAX6jE8htguO8xnpbAv35h
- ts8F/twpg=; b=dsjiz3ycL/+PVjBMgx3iV2qTRh0ri2IVYjmRoSL5m+UneQfQKs
- XwZnqqW/NA1kDDKSjpoxD0TK2WVZNLxE3euX9+jZxC5ONJKhKYNcGTUTbYP5low0
- 8NRH5yvu2PiDtsKBkInHppZgnZo9tBymweripkXyweHrwYdmPtQcgMlz4=
-Received: from q.localdomain (unknown [113.200.174.117])
- by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id
- BLQMCkBGDpUFHiFrlr1NAA--.59963S3; 
- Tue, 15 Dec 2026 19:01:42 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>, XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Cc: Shixiong Ou <oushixiong@kylinos.cn>, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH v2 2/2] fbdev: matrox: Balance PCI device enablement with
- pcim_enable_device()
-Date: Tue, 15 Dec 2026 19:01:24 +0800
-Message-Id: <20261215110125.86926-2-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215110125.86926-1-23159100078@stu.xidian.edu.cn>
-References: <20261215110125.86926-1-23159100078@stu.xidian.edu.cn>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6552910FDA7;
+	Tue, 15 Dec 2026 11:02:14 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F0F910E1FB
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:02:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 4937143C8C;
+ Tue, 15 Dec 2026 11:02:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7A01F00936;
+ Tue, 15 Dec 2026 11:02:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797332527;
+ bh=HO8W/aj7BCR75RSJTaSsfTe33S08f8Hv0kuRQnsXNS0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=JoNSju/69GLIWhltZe1c49CPdNOqvldSigArW6G0yP6aFBmenN692RUOH7IqM3Ej7
+ wXRTrZctFju0skg0MxuNYPxsoYbzE+n0QReaP/wk5r5U2dIA5Kv5GtTsoiAFgErRXl
+ ERYDGHBNanmxL9BsPYQ8JT9y2vJv+IkI/ZfkxHvBUS0Xc6XsUB1hQi2dNAVLx9/z/I
+ 7IenejQ6ZXzY+vf8N0qZNOfA4Ul1otaI3m1R1QKBEJRhhCsqOsqUPLVbt/O0pQmDwC
+ BsW+2ksikM/7CSsS4Ly99XnCRMWY64kB+EsB9Yub1jG8EC0+lK4EO/aMBpbyJVO2r/
+ x6txWS6/ZnqVA==
+Message-ID: <sashiko-outbox-270446@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 14/15] iommu: rockchip: Use a 32-bit DMA mask for RK3568
+ v2 IOMMUs
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215104332.1959585-15-midgy971@gmail.com>
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-15-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BLQMCkBGDpUFHiFrlr1NAA--.59963S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cw1rXw43AF17CFyUury7Awb_yoW8WF48pF
- ZxGFyrKFy5GFyYga1UW397ZF15ta17J34fKrn7Cws8uwnxArWSvryfZFW5W3Z8XrWkCF9F
- yFy3tr18Gay7CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
- x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
- Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
- ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
- M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
- kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
- 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
- C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8KwCF04k20xvY0x0EwIxGrwCFx2Iq
- xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
- 106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
- xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
- xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
- Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU2_M-UUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUICWsgA2CX9gAAsP
+Date: Tue, 15 Dec 2026 11:02:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,54 +52,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The preceding revert restores pci_enable_device() in matroxfb_probe()
-without a matching pci_disable_device() on subsequent probe failure
-or driver detach.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iommu/rockchip: rk_iommu_probe() misses RK3566 and bypasses
+  DT match table
+- [Low] iommu/rockchip: missing Fixes trailer for commit 2a7e6400f72b
+--
 
-Use pcim_enable_device() to drop the enable reference on both paths.
-This keeps PCI disablement in the driver core's cleanup path, even
-when matroxfb defers framebuffer teardown until the last close.
+commit 5ac96659f89aeed46b321b67a35cadda3cd71aad
+Author: Midgy BALON <midgy971@gmail.com>
 
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261214070122.51492-5-23159100078@stu.xidian.edu.cn
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
-Changes in v2:
-- Restore only managed PCI enablement after the revert.
-- Remove v1's extra PCI device reference and deferred
-  pci_disable_device() call.
+> iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
+>
+> The RK3568 MMU page walkers are 32-bit AXI masters. With the generic
+> v2 ops (40-bit DMA mask, no GFP_DMA32) the page table is allocated
+> above 4 GiB on boards with more than 4 GiB of RAM and the walker cannot
+> fetch the DTE, so the first translation faults (BUS_ERROR). Select
+> 32-bit ops on RK3568 machines; RK3576/RK3588 keep the 40-bit v2 ops.
+>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
-For stable, please apply this patch after 1/2.
+[Severity: Low]
+This fixes a regression on >4 GiB boards introduced when GFP_DMA32 was
+removed from iommu_data_ops_v2.  Should this include:
 
- drivers/video/fbdev/matrox/matroxfb_base.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+  Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available=
+ memory for IOMMU v2")
 
-diff --git a/drivers/video/fbdev/matrox/matroxfb_base.c b/drivers/video/fbdev/matrox/matroxfb_base.c
-index ac04a19b684923bf3f1d369a22fa6798d930d82b..8772f62fb2166b517ba71becd4799447079d0650 100644
---- a/drivers/video/fbdev/matrox/matroxfb_base.c
-+++ b/drivers/video/fbdev/matrox/matroxfb_base.c
-@@ -2069,9 +2069,8 @@ static int matroxfb_probe(struct pci_dev* pdev, const struct pci_device_id* dumm
- 		return -ENODEV;
- 	}
- 	pci_read_config_dword(pdev, PCI_COMMAND, &cmd);
--	if (pci_enable_device(pdev)) {
-+	if (pcim_enable_device(pdev))
- 		return -1;
--	}
- 
- 	minfo = kzalloc_obj(*minfo);
- 	if (!minfo)
--- 
-2.34.1
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iomm=
+u.c
+> index 45d78fca6758a..ea9c2aba5901b 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
 
+[ ... ]
+
+> @@ -1253,6 +1256,13 @@ static int rk_iommu_probe(struct platform_device *=
+pdev)
+>  	iommu->num_mmu =3D 0;
+> =20
+>  	iommu->rk_ops =3D of_device_get_match_data(dev);
+> +
+> +	/* The RK3568's MMU page walkers are 32-bit; keep their page tables
+> +	 * below 4 GiB so the walker can fetch the DTE on >4 GiB boards. */
+> +	if (iommu->rk_ops =3D=3D &iommu_data_ops_v2 &&
+> +	    of_machine_is_compatible("rockchip,rk3568"))
+> +		iommu->rk_ops =3D &iommu_data_ops_v2_rk3568;
+> +
+>  	if (!iommu->rk_ops)
+>  		return -ENOENT;
+
+[Severity: Medium]
+Does checking of_machine_is_compatible("rockchip,rk3568") miss RK3566
+boards?
+
+rk3566-base.dtsi includes the "rockchip,rk3568-iommu" nodes from
+rk356x-base.dtsi but sets the root compatible to "rockchip,rk3566".  On
+>4 GiB RK3566 boards, rk_iommu_probe() keeps iommu_data_ops_v2 and page
+tables allocated above 4 GiB still fault with BUS_ERROR.
+
+The DT binding and RK3576/RK3588 dtsi files already list
+"rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" before the
+"rockchip,rk3568-iommu" fallback.  Could rk_iommu_dt_ids match those to
+iommu_data_ops_v2 and "rockchip,rk3568-iommu" to iommu_data_ops_v2_rk3568?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
+585-1-midgy971@gmail.com?part=3D14
