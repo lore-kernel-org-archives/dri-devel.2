@@ -2,60 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8B3606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DB6606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BA7lcMoG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTxBL8u/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6737D10EC91;
-	Tue, 15 Dec 2026 15:36:06 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C1C410EC91
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:36:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797348960; x=1828884960;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=2S7v3bXLf26TqOLrc4ufD9BnoApVm25hVsfbTTQQ2hE=;
- b=BA7lcMoGA2doAlj1Uo69RC5DI/zc2IKjP0k9Z26eLELd6+yx8chhRyEi
- 900rnerLezZArBjtQW74CxYyk4s2r01DMWtxbKvm+FwE3g/KspIgMqj7A
- 6k+ziEob5oXC1pntRM88DEcv0PHGiCuTFkvS/VY00hZtdEqA4eDCbuU6t
- t0dg4IcNUaC5P9KJcFEO6hvH0QKThEpZ6ua09mSGRmBnKfkicd/J20OM6
- 1fxzj4Fq5a6EMN2d0oWDhOFZL8qYKYHspCfFHveTBNJSxS/jKqYRF7lxC
- LCrPl3Njap0gX1pOciq71sEu1uL8C4RK8Is60PA3rLFxDmDDKRxErGBme Q==;
-X-CSE-ConnectionGUID: 2Th8V3A+TZSlQWoEeN3BSQ==
-X-CSE-MsgGUID: CXVIGS67TBiuG0+oXeLiPA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6429977"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6429977"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:36:00 -0800
-X-CSE-ConnectionGUID: FCUhnzSzQl2hVqIHQAvSyQ==
-X-CSE-MsgGUID: QlfoW76EREuF3i5H3m60NA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="18684370"
-Received: from nopopovi-mobl.ger.corp.intel.com (HELO [10.94.249.100])
- ([10.94.249.100])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:35:59 -0800
-Message-ID: <4556a314-fa7b-43fe-acfd-16c68c523c79@linux.intel.com>
-Date: Tue, 15 Dec 2026 16:35:55 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2798112022;
+	Tue, 15 Dec 2026 15:38:07 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D0C7112026;
+ Tue, 15 Dec 2026 15:38:00 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id A9DE660CEA;
+ Tue, 15 Dec 2026 15:37:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E0E1F01567;
+ Tue, 15 Dec 2026 15:37:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797349079;
+ bh=oTximzKBQOKsuqEuN41/0Laud98xWe2X9fqRVR/une8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=PTxBL8u/nM3uj/oY5LPxLfX5/PMooO3Rv5fApc/Wf9KAwOfGYkg+Ds1KCqudYFLSA
+ rbT2K8/7ToYrvq3JIW56lumfv2WzAeSOQ8+7nQDsHpWv9+JD3suxU+QXH4nV/xSuRr
+ h5ke9HepXkYZzTCNKlS7maYKsF7bef0WYf175RJncwkgY4wB05WZq0yr9E7YZ9fzzp
+ iLZ14Wy+2XdtwK9XGMOSs1t9aD9PZuz9No/rGT66SRRrx1OxeEWZ21gr+xdyBljGBs
+ 4nEubC08hq6HgNIjnlpyP70kAii9WdTtQPpLiRxdyTYksAkfu9c60IsY/N/E/bGX74
+ wooV+1Jy2zEEA==
+Message-ID: <sashiko-outbox-270982@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] drm/amdgpu: unmap GART dma pages before free
+To: "Suyuan Wang" <shyckless@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261215-amdgpu-gart-unmap-v3-1-91da7fd2c7a0@gmail.com>
+References: <20261215-amdgpu-gart-unmap-v3-1-91da7fd2c7a0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] accel/ivpu: Unmap partially mapped pages on error
-To: Haoxiang Li <haoxiang_li2024@163.com>, karol.wachowski@linux.intel.com,
- andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org,
- jeff.hugo@oss.qualcomm.com, simona.vetter@ffwll.ch
-Cc: dri-devel@lists.freedesktop.org
-References: <20261207041142.4000905-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Karol Wachowski <karol.wachowski@linux.intel.com>
-In-Reply-To: <20261207041142.4000905-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 15:37:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,80 +49,102 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07-Dec-26 5:11, Haoxiang Li wrote:
-> If ivpu_mmu_context_map_pages() fails partway through a scatterlist
-> entry, ivpu_mmu_context_map_sgt() only unmaps previously completed
-> entries, leaving the partially mapped PTEs. Unmap the already mapped
-> pages within the failed segment before returning the error.
-> 
-> Fixes: 263b2ba5fc93 ("accel/ivpu: Add Intel VPU MMU support")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
->   drivers/accel/ivpu/ivpu_mmu_context.c | 24 ++++++++++++++----------
->   1 file changed, 14 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/accel/ivpu/ivpu_mmu_context.c b/drivers/accel/ivpu/ivpu_mmu_context.c
-> index bb3ca81838e3..ae0aacc0ac17 100644
-> --- a/drivers/accel/ivpu/ivpu_mmu_context.c
-> +++ b/drivers/accel/ivpu/ivpu_mmu_context.c
-> @@ -306,10 +306,20 @@ static void ivpu_mmu_context_unmap_page(struct ivpu_mmu_context *ctx, u64 vpu_ad
->   	ctx->pgtable.pte_ptrs[pgd_idx][pud_idx][pmd_idx][pte_idx] = IVPU_MMU_ENTRY_INVALID;
->   }
->   
-> +static void ivpu_mmu_context_unmap_pages(struct ivpu_mmu_context *ctx, u64 vpu_addr, size_t size)
-> +{
-> +	while (size) {
-> +		ivpu_mmu_context_unmap_page(ctx, vpu_addr);
-> +		vpu_addr += IVPU_MMU_PAGE_SIZE;
-> +		size -= IVPU_MMU_PAGE_SIZE;
-> +	}
-> +}
-> +
->   static int
->   ivpu_mmu_context_map_pages(struct ivpu_device *vdev, struct ivpu_mmu_context *ctx,
->   			   u64 vpu_addr, dma_addr_t dma_addr, size_t size, u64 prot)
->   {
-> +	u64 start_vpu_addr = vpu_addr;
->   	int map_size;
->   	int ret;
->   
-> @@ -323,8 +333,11 @@ ivpu_mmu_context_map_pages(struct ivpu_device *vdev, struct ivpu_mmu_context *ct
->   			map_size = IVPU_MMU_PAGE_SIZE;
->   		}
->   
-> -		if (ret)
-> +		if (ret) {
-> +			ivpu_mmu_context_unmap_pages(ctx, start_vpu_addr,
-> +						     vpu_addr - start_vpu_addr);
->   			return ret;
-> +		}
->   
->   		vpu_addr += map_size;
->   		dma_addr += map_size;
-> @@ -419,15 +432,6 @@ ivpu_mmu_context_set_pages_ro(struct ivpu_device *vdev, struct ivpu_mmu_context
->   	return 0;
->   }
->   
-> -static void ivpu_mmu_context_unmap_pages(struct ivpu_mmu_context *ctx, u64 vpu_addr, size_t size)
-> -{
-> -	while (size) {
-> -		ivpu_mmu_context_unmap_page(ctx, vpu_addr);
-> -		vpu_addr += IVPU_MMU_PAGE_SIZE;
-> -		size -= IVPU_MMU_PAGE_SIZE;
-> -	}
-> -}
-> -
->   int
->   ivpu_mmu_context_map_sgt(struct ivpu_device *vdev, struct ivpu_mmu_context *ctx, u64 vpu_addr,
->   			 struct sg_table *sgt, size_t bo_size, bool llc_coherent, bool read_only)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amdgpu: dma_unmap_page() races with async TTM SG BO
+  unbind
+- [Medium] drm/amdgpu: dma_unmap_page() runs in sw_fini after PCI/IOMMU
+  teardown
+--
 
-Reviewed-by: Karol Wachowski <karol.wachowski@linux.intel.com>
+commit c11d94b70db20242149f269a837e1e9c55bff8cc
+Author: Michail Tatas <michail.tatas@gmail.com>
+
+drm/amdgpu: unmap GART dma pages before free
+
+This commit adds dma_unmap_page() calls to the error path of
+amdgpu_gart_table_ram_alloc() and to amdgpu_gart_table_ram_free() so the
+system-RAM GART pages are unmapped before they are freed.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_gart.c
+> index c4c21dbbbdbf8..116c646b86a88 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+
+[ ... ]
+
+> @@ -240,6 +242,8 @@ void amdgpu_gart_table_ram_free(struct amdgpu_device =
+*adev)
+>  		amdgpu_bo_unreserve(adev->gart.bo);
+>  	}
+>  	amdgpu_bo_unref(&adev->gart.bo);
+> +	dma_unmap_page(&adev->pdev->dev, sg_dma_address(sg->sgl), adev->gart.ta=
+ble_size,
+> +		       DMA_BIDIRECTIONAL);
+>  	sg_free_table(sg);
+>  	kfree(sg);
+>  	p =3D virt_to_page(adev->gart.ptr);
+
+[Severity: Medium]
+Can dma_unmap_page() race here with asynchronous GART unbind on
+adev->mman.bdev.wq?
+
+adev->gart.bo is created with ttm_bo_type_sg, so ttm_bo_release() always
+defers its teardown to ttm_bo_delayed_delete() on bdev->wq rather than
+unbinding it synchronously.  On the gmc_v9_0_sw_init() error-unwind path,
+ttm_device_clear_dma_mappings() has not run yet, so the unbind happens
+after or concurrently with dma_unmap_page():
+
+CPU0                                kworker (bdev->wq)
+gmc_v9_0_sw_init() (err_bo_fini)
+  amdgpu_gart_table_ram_free()
+    amdgpu_bo_unref(&adev->gart.bo)
+      ttm_bo_release()
+        queue_work(..., &bo->delayed_delete)
+    dma_unmap_page(...)  <-- unmapped while still bound
+                                    ttm_bo_delayed_delete()
+                                      ...
+                                      amdgpu_gart_unbind()
+                                      amdgpu_gart_invalidate_tlb()
+
+This tears down the DMA mapping while the GART BO is still bound in the
+GART table and before GPU TLB invalidation completes.  Synchronously
+moving the BO back to AMDGPU_GEM_DOMAIN_CPU via ttm_bo_validate() before
+unmapping, as kfd_mem_dmaunmap_sg_bo() does, or flushing bdev->wq would
+order the unbind ahead of dma_unmap_page().
+
+As a minor note, the error path in amdgpu_gart_table_ram_alloc() calls
+dma_unmap_page() before amdgpu_bo_unref(&bo), which is the reverse of
+the order here.
+
+[Severity: Medium]
+Does this dma_unmap_page() run too late during driver unbind or device
+removal, after PCI and IOMMU teardown?
+
+amdgpu_gart_table_ram_free() is called from gmc_v9_0_sw_fini() via
+amdgpu_driver_release_kms(), unlike ttm_device_clear_dma_mappings() and
+amdgpu_gart_dummy_page_fini() which run synchronously in
+amdgpu_device_fini_hw().  In __device_release_driver(), pci_dma_cleanup()
+releases the default IOMMU domain before device_unbind_cleanup() drops the
+last drm_device reference.
+
+If a DRM file descriptor stays open across PCI device removal,
+iommu_deinit_device() clears dev->dma_iommu before the final close runs
+amdgpu_gart_table_ram_free(), causing dma_unmap_page() to fall through to
+dma_direct_unmap_phys() with a stale IOMMU IOVA.  Unmapping the GART
+pages during amdgpu_device_fini_hw() before amdgpu_pci_remove() returns
+would avoid running DMA unmap after IOMMU teardown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-amdgpu-gar=
+t-unmap-v3-1-91da7fd2c7a0@gmail.com?part=3D1
