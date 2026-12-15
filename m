@@ -2,44 +2,116 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2458360A381B
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 01:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60865606A69D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 01:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4FMdzDc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kL7fZCy2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89ABC10ECD1;
-	Tue, 15 Dec 2026 01:13:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7019210ECD1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 01:13:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 12E8B4571A;
- Tue, 15 Dec 2026 01:13:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5CC1F02818;
- Tue, 15 Dec 2026 01:13:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797297206;
- bh=92kdba09DMBZk7rQPrdDWCaAp3BixRB6qEDZS09eVxc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=l4FMdzDcdgq6Jq9f48oc7D+UsbXI5AYWe77PT2oPo6js+qoERKyNylDkvLnnF7WLL
- KlAB4dT7mLmkDqnlNRklC31bL4lXj/UxRLxkxI2jVwaDCV13+XUqFju45lhGRQ+jx4
- rYzzWdTeYVXVye9f0hPVdxcn/cLB91F8jTY03S0Lq4woCbfYvyQfAnq6rwW4najrvP
- g+rwJrkYPErakV1Elb/kLr/jyX2rquIIYZIdB32wcLuvojxX5+/+Dx0FTwgSJRAfoA
- QaUIuJAcWvPzmYdvAbphGfCiPNvo+Is8rjKS2gkqg/ne8YGalj/ETIXGZYACwp8Fd6
- el/LpLf/bznSw==
-Message-ID: <sashiko-outbox-269743@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 8/9] drm/tyr: add VM-related ioctls
-To: "Alvin Sun" <alvin.sun@linux.dev>
-Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261215-tyr-ioctls-v8-8-d37cfdea70e6@linux.dev>
-References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
- <20261215-tyr-ioctls-v8-8-d37cfdea70e6@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 884E410E131;
+	Tue, 15 Dec 2026 01:25:33 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012070.outbound.protection.outlook.com [52.101.43.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2497810E131
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 01:25:27 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=amKoIhThwBWIVyWWm+a5gOp6vAaEz3sRry7phVF7QLNhWsBHaKp5UQHSAWrwT9bFsbmx5ICBJ1HJC9m2OMqW+IAl2paA9Rdur8SLZOVRSSDw8KJi/VaxSZzm5u8icLjgxdT5g6o/TaFUt8eygD29u9TDQus9aGjZuVIvc1AU+9Kc8Qq4gYgB7RLHb1rSprgZ4pILxx5/tx+AR50JpCbFoADZMVbA5acDMQQPA9y4daXa7QBNuNKk07EBYdndP3YK+WgIT7SZQnNVHJIDWu8VJ8XhjvEIllwzGAvfmnGLEoFKD1y217Ja4WTjyRtyHodOLiB0pideVUQkl6fDKgQh3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W/pr/8WVS3EaSCfZscVsixRqOAnILTcvvIgprYct2zE=;
+ b=aE6rng2uqnsPMpZ1BwqYdBuyCOYOXBfxNlvjlrcYpVB4rr6k5+a4NtvayQQJn1AI3KmVb4ywt6QXKPEeiws+IeWGxKh+e56KNEakRBmriEHWJQleU26rKFxecm7ZUYa5KdfSoS/AD4Lnv5VZtllV101JEr+t/qhg13u2CkqqAa3nJZvq9wcv2TqDuziWI2UYcBLD8Ki5E7O9+F6Tdu7vmeVpzhlBlPwmoMLMG0E9AC5gWgljlduHtx15zksAZZ2mGf63bNUI7qdC0nfcsljw/Za2cGkjHkY8zF+aV8XWOU1weT2QiaQMkin3YVHcSapCGbOtqqXDfM6ULU7/g+g9gQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W/pr/8WVS3EaSCfZscVsixRqOAnILTcvvIgprYct2zE=;
+ b=kL7fZCy2a1nPp2xBIf4L80IukFvAXotdZgUU5+3c5VVfSrfDpWM9IEo2LgILSZPwLn+1njYxkaqGU/Bs//mZdgEeVx3wAgOS6FVZSFdVgNwR16GNxdpRP84UmPHlNm/hEomfoCcKM2HO71PC79mXaQZ+LzpzjpPy8t5vVdde2hR4VrcmIngacrt4rA0GRe/CQ1j4xTppXc8T8J0l8kzB/x5G2q26BYkRcj9do4kMJB96v9D7p/1b5ZCpjXMDQwffZDfhRhSeHKHcOwuKBCOiwjAZ1e851LIlI0lvvvmb0p0OFi8NSzj/yqm3X3Tx5O416jQ1SxuViG2rX8hPL184kg==
+Received: from SJ0PR03CA0041.namprd03.prod.outlook.com (2603:10b6:a03:33e::16)
+ by DS7PR12MB9474.namprd12.prod.outlook.com (2603:10b6:8:252::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Tue, 15 Dec
+ 2026 01:25:20 +0000
+Received: from PH7PEPF00000008.namprd04.prod.outlook.com
+ (2603:10b6:a03:33e:cafe::9) by SJ0PR03CA0041.outlook.office365.com
+ (2603:10b6:a03:33e::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.11 via Frontend Transport; Tue,
+ 15 Dec 2026 01:25:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161)
+ smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ PH7PEPF00000008.mail.protection.outlook.com (10.167.243.39) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 01:25:20 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
+ 2026 17:25:01 -0800
+Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 17:24:59 -0800
+From: Simon Song <xinmengs@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>
+CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
+Subject: [PATCH v7 0/8] Rust VFIO PCI support
+Date: Mon, 14 Dec 2026 17:24:35 -0800
+Message-ID: <20261215012447.2730289-1-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.43.7
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:13:25 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF00000008:EE_|DS7PR12MB9474:EE_
+X-MS-Office365-Filtering-Correlation-Id: e014fc78-706b-4ebb-16a9-08df5a4a489d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|11063799006|261009223027099003|261021123027099003|261021121427099003|13003099007|18002099003|56012099006|261102123227099003|260925021911599003|260925021311599003|260925022911599003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +emOs5ptBVxXb6zpPSTMBM+WiQjPErs6ybI7VIMba+Miieq2s9NoJ6Mr6xfaxkXSleKZi0mP6OZoAMyh3l8BLP81hTzFH73AV0tFHH4s17kX6kUCKWMnCs0v8ALN+qDJDqp/vcdZ1uJiFAUdnBF7gzQu+7uUrdgG+TI12ZZmQpS0o07vJ2dH6VAPURbrVwUjpIiZQkN/hjhmpgwpEI4CmJYd6vcnebRo9bHzl+NaTYGJXs6ogmmSgZ+pz6DpGmEfH8aS6tVJWfMVb9dU2LF8rJV8qGRDerASFlPIFnYYn5pXWVXU/MC1t6rdMOZzUSHvi13hLEX/qTTXRGebhITkDJHDAS0LpxpeHfJwiagl2mMadi1FQJx7e0iv5NSKqw/tF9J02TZv/qVCSpiAcbeMYlqQCK5cJ6kX+KOTVAptMezafXxfLj2AP9vNtdkaTL7JmuTtIZUVYC5lPZ0ABILHNXfX/ZzRVTt6PcjcBNU3UhCvgiUNSuYupR//ULvCCOEYN9QH9KlARnqsIGgoJe/J0ZsuE0nM6CdbfHCT6ESHc0lNdnqmnTo3BPCkOV4+X5HvxmM6aWjPGSW1o2Ho4UksA5zfICBwDEHbka0IQvxp08A383IQSLgH5IvudGLs27Adi84Qr3xYyAYa5LT4FtwzzD01TcULZN5T7IR3yrdjb6QsRY9gC3ZaOaYwgxW5i7UR1DUOjhk2dSkVrf5Xsy9cFw==
+X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(13003099007)(18002099003)(56012099006)(261102123227099003)(260925021911599003)(260925021311599003)(260925022911599003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: x/pqzpf9atbOWlKLjNnDJpO41Jk9WONTsusvb+mR9azK4LRxW2h2GF7geL+ZNfh2bZXlven5teISSfDAC94Sis4g1jFH+ESW8NPWyEelDGeOgn9ztUHlGYEYDlgBO+ZtmvhmwEUMeUUQCLBU05PcIiet3vRVFtz9Igo/CzWa0Uag/R9Y7wyF7j3/Vq2GcbNVPWYuOvhDyxyJy/CkSE+djRCMxSCUqPLhiQr5isxvq/3wWdeIrgySCimNvzk0o8C2n8kM++NV7TGu5v10BcKziyhaZH3vh+uhuU/TVyeCp90ODIyL2t179Zqg740/iV2SjdWHBeLB5TRb03LLC6+GZxFbEqyfGdsWvxjSJZFJEssPjfUX6UF59Myz1fRNCCsW91XzRxN1jIlyef+1egb3/xJ/UMG287m2MlXwxKgwMAjhPXCDaWrpY0WJ6w8WXbDu
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 01:25:20.1660 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e014fc78-706b-4ebb-16a9-08df5a4a489d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
+ Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH7PEPF00000008.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9474
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,247 +122,80 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/tyr: unbounded VM_BIND count triggers kvmalloc WARN_ON_ONCE
-  and OOM
-- [Medium] drm/tyr: mark_unusable() in vm_bind_exec_op() races and
-  poisons intact VMs
-- [Medium] drm/tyr: per-element copy_from_user and non-yielding loops in
-  vm_bind()
-- [Medium] drm/tyr: skipped deferred_cleanup() on alloc error in
-  Vm::map_bo_range()
-- [Low] drm/tyr: missing clippy::as_conversions expect in
-  VmBindOpType::MASK
---
+This is v7 of the Rust VFIO PCI abstractions (v6 at [1]). The NVIDIA
+vGPU variant driver that uses them is posted separately [2].
 
-commit 043c3fe5037ad944a6ac272b2844dfd070949abe
-Author: Alvin Sun <alvin.sun@linux.dev>
+Based on drm-rust-next [3], with one dependency needed only by the last
+patch: "vfio/pci: let a variant driver report the size of a BAR" v2 [4].
+Also applies on vfio next with driver-core tag pci-sriov-7.5-rc1 [5]
+merged.
 
-drm/tyr: add VM-related ioctls
+Runtime PM is still deferred until generic Rust runtime PM [6] and PCI
+bus support are available. Until then, Registration keeps the device
+active, and the two !CONFIG_PM helpers in pm_runtime.c overlap with [6].
 
-This commit adds the PANTHOR_VM_CREATE, PANTHOR_VM_DESTROY,
-PANTHOR_VM_BIND, and PANTHOR_VM_GET_STATE ioctls to Tyr, along with
-per-file VM pool wiring and an unusable-state flag on Vm.
+Changes since v6 [1]:
 
-> diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
-> index 54a3fc836ee3d..e5a12c9a7ee72 100644
-> --- a/drivers/gpu/drm/tyr/file.rs
-> +++ b/drivers/gpu/drm/tyr/file.rs
+* Drop device-lock requirement on Registration::new() init (Danilo).
+* Add pci::StandardBarIndex and pci::Device::from_raw() (Danilo).
+* Use StandardBarIndex and safe presented_bar_len() method (Danilo).
+* Update Operations::bar_len() docs for BAR helper v2 [4].
 
-[ ... ]
+[1] https://lore.kernel.org/r/20261210154611.2648364-1-xinmengs@nvidia.com
+[2] https://lore.kernel.org/r/20261204144900.286240-1-xinmengs@nvidia.com
+[3] https://gitlab.freedesktop.org/drm/rust/kernel/-/tree/drm-rust-next
+[4] https://lore.kernel.org/r/20261211165300.3649359-1-xinmengs@nvidia.com
+[5] https://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git/tag/?h=pci-sriov-7.5-rc1
+[6] https://lore.kernel.org/r/20261124113555.2480381-1-beata.michalska@arm.com
 
-> +        let count =3D usize::from_safe_cast(vmbind.ops.count);
+Danilo Krummrich (1):
+  rust: vfio: add PCI variant driver abstractions
 
-[ ... ]
+Simon Song (6):
+  rust: uaccess: support bounded forward buffer traversal
+  rust: mm: add VmaRef::size() and VmaRef::pgoff()
+  rust: pci: add a conversion from pci_ers_result_t to ErsResult
+  rust: pci: add checks on the driver bound to a device
+  rust: pci: add StandardBarIndex and Device::from_raw()
+  rust: vfio: pci: add Operations::bar_len()
 
-> +            let mut ops =3D KVVec::with_capacity(count, GFP_KERNEL)?;
+Zhi Wang (1):
+  rust: vfio: add common VFIO device handling
 
-[Severity: High]
-Can an unprivileged user trigger a kvmalloc WARN_ON_ONCE or exhaust
-unaccounted kernel memory by passing a large vmbind.ops.count?
+ MAINTAINERS                     |   5 +
+ drivers/vfio/Kconfig            |   8 +
+ drivers/vfio/pci/Kconfig        |  10 +
+ rust/bindings/bindings_helper.h |   3 +
+ rust/bindings/lib.rs            |  78 +++
+ rust/helpers/helpers.c          |   2 +
+ rust/helpers/pm_runtime.c       |  17 +
+ rust/helpers/vfio.c             |  12 +
+ rust/kernel/lib.rs              |   2 +
+ rust/kernel/mm/virt.rs          |  14 +
+ rust/kernel/pci.rs              |  59 +-
+ rust/kernel/pci/io.rs           |  29 +
+ rust/kernel/uaccess.rs          |  42 +-
+ rust/kernel/vfio.rs             | 378 +++++++++++++
+ rust/kernel/vfio/pci.rs         | 972 ++++++++++++++++++++++++++++++++
+ 15 files changed, 1629 insertions(+), 2 deletions(-)
+ create mode 100644 rust/helpers/pm_runtime.c
+ create mode 100644 rust/helpers/vfio.c
+ create mode 100644 rust/kernel/vfio.rs
+ create mode 100644 rust/kernel/vfio/pci.rs
 
-PANTHOR_VM_BIND is registered with ioctl::RENDER_ALLOW, and count is
-taken straight from userspace without an upper bound.  KVVec::with_capacity=
-()
-runs before any user memory is read and calls __kvmalloc_node_noprof()
-with GFP_KERNEL (no __GFP_NOWARN and no __GFP_ACCOUNT).
 
-With size_of::<VmBindOp>() at 48 bytes, passing count >=3D 44739243 makes
-the allocation exceed INT_MAX and hits WARN_ON_ONCE(!(flags & __GFP_NOWARN))
-in __kvmalloc_node_noprof(), panicking systems with panic_on_warn=3D1.
-Counts just below INT_MAX / 48 allocate nearly 2 GiB of unaccounted
-vmalloc memory per ioctl before touching userspace, bypassing memcg
-limits.
+base-commit: a419016dfb5419993790b900be28ab9ef88b601e
+prerequisite-patch-id: 08b4a541bc2a9cd0dc0e759eed9605516c309ef7
+prerequisite-patch-id: 8b4abe7a2b4259a2f501bb35f3f8806478d4d493
+-- 
+2.43.7
 
-Processing the operations in bounded chunks, or capping the allocation
-and using GFP_KERNEL_ACCOUNT | __GFP_NOWARN, would avoid both.
-
-> +            for _ in 0..count {
-> +                ops.push(reader.read::<VmBindOp>()?, GFP_KERNEL)?;
-> +            }
-> +
-> +            for (i, op) in (0u32..).zip(ops.iter()) {
-> +                if let Err(e) =3D vm_bind_exec_op(&vm, file, op) {
-> +                    dev_dbg!(ddev.as_ref(), "VM_BIND op {} failed: {:?}\=
-n", i, e);
-> +                    vmbind.ops.count =3D i;
-> +                    return Err(e);
-> +                }
-> +            }
-
-[Severity: Medium]
-Does this loop do count separate _copy_from_user() calls and run without
-preemption points on large batches?
-
-vm_bind() already enforces vmbind.ops.stride =3D=3D size_of::<VmBindOp>(), =
-so
-the user array is contiguous, yet reader.read::<VmBindOp>() calls
-_copy_from_user() for 48 bytes on every iteration instead of doing a bulk
-copy as C Panthor does in panthor_get_uobj_array().
-
-In the execution loop below, a batch of op.size =3D=3D 0 entries returns
-immediately from vm_bind_exec_op() without locking, sleeping, or calling
-cond_resched().  On PREEMPT_NONE or PREEMPT_VOLUNTARY kernels, a large
-batch can monopolize the CPU without yielding.
-
-[ ... ]
-
-> +            vm.map_bo_range(&bo, op.bo_offset, op.size, op.va, map_flags)
-> +                .inspect_err(|_| vm.mark_unusable())
-> +        }
-> +        Ok(VmBindOpType::Unmap) =3D> {
-> +            // Unmap must not carry map-specific flags or BO references.
-> +            if op.flags & !VmBindOpType::MASK !=3D 0 || op.bo_handle !=
-=3D 0 || op.bo_offset !=3D 0 {
-> +                dev_dbg!(
-> +                    vm.dev(),
-> +                    "VM_BIND UNMAP carries flags/BO refs: flags=3D{:#x} =
-bo_handle=3D{} bo_offset=3D{}\n",
-> +                    op.flags,
-> +                    op.bo_handle,
-> +                    op.bo_offset
-> +                );
-> +                return Err(EINVAL);
-> +            }
-> +            vm.unmap_range(op.va, op.size)
-> +                .inspect_err(|_| vm.mark_unusable())
-
-[Severity: Medium]
-Can calling vm.mark_unusable() here race with a concurrent VM_BIND MAP
-and also poison an intact VM on pre-lock allocation failures?
-
-Vm::map_bo_range() and Vm::unmap_range() release gpuvm_unique and run
-gpuvm.deferred_cleanup() before returning an exec_op() error.  During
-that unlocked window, another thread on the same vm_id can pass both
-is_unusable() checks and map into an out-of-sync page table:
-
-CPU0                              CPU1
-vm_bind_exec_op()
-  map_bo_range()
-    lock(gpuvm_unique)
-    exec_op() -> Err
-      (pt_out_of_sync set)
-    unlock(gpuvm_unique)
-    deferred_cleanup()
-                                  vm_bind_exec_op()
-                                    is_unusable() -> false
-                                    map_bo_range()
-                                      lock(gpuvm_unique)
-                                      is_unusable() -> false
-                                      exec_op()  <-- maps over stale PTE
-  mark_unusable()
-
-Because VmAsData::new() configures IoPageTable with quirks: 0, mapping
-over a stale leaf PTE hits WARN_ON in arm_lpae_init_pte() or leaves
-inconsistent mappings.
-
-In addition, if pre-lock allocations in map_bo_range() or unmap_range()
-(gpuvm.obtain() or GpuVaAlloc::new()) fail with ENOMEM before touching
-the VM, chaining inspect_err() here permanently marks an untouched VM
-unusable.
-
-Calling self.mark_unusable() under gpuvm_unique when exec_op() fails
-would serialize the transition against concurrent maps and avoid
-poisoning intact VMs on pre-lock ENOMEM.
-
-> diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
-> index b28868627646e..b2f5c0ab5bf69 100644
-> --- a/drivers/gpu/drm/tyr/vm.rs
-> +++ b/drivers/gpu/drm/tyr/vm.rs
-
-[ ... ]
-
-> +impl VmBindOpType {
-> +    /// Bits occupied by the op type in `drm_panthor_vm_bind_op::flags`.
-> +    pub(crate) const MASK: u32 =3D {
-> +        // CAST: The binding is `i32`; same width and a bitmask, so `as =
-u32` keeps the bits.
-> +        uapi::drm_panthor_vm_bind_op_flags_DRM_PANTHOR_VM_BIND_OP_TYPE_M=
-ASK as u32
-> +    };
-> +}
-
-[Severity: Low]
-Does this cast need #[expect(clippy::as_conversions)]?
-
-drivers/gpu/drm/tyr/tyr.rs sets #![deny(clippy::as_conversions)], so
-omitting the expect attribute breaks CLIPPY=3D1 builds of the driver.
-
-[ ... ]
-
-> @@ -777,7 +830,22 @@ pub(crate) fn map_bo_range(
->          };
->          let result =3D {
->              let mut gpuvm_unique =3D self.gpuvm_unique.lock();
-> -            self.exec_op(gpuvm_unique.as_mut().get_mut(), req, &mut reso=
-urces)
-> +            // Check under the GPUVM lock, which the kill path also take=
-s to
-> +            // unmap, so this serializes against a concurrent teardown.
-> +            if self.is_unusable() {
-> +                dev_err!(
-> +                    self.dev,
-> +                    "Failed to map VA {:#x}..{:#x}: VM is unusable\n",
-> +                    req.region.start,
-> +                    req.region.end
-> +                );
-> +                // Drop the vm_bo reference before the deferred cleanup
-> +                // below runs; otherwise the vm_bo would leak.
-> +                drop(req);
-> +                Err(EINVAL)
-> +            } else {
-> +                self.exec_op(gpuvm_unique.as_mut().get_mut(), req, &mut =
-resources)
-> +            }
->          };
->          // We flush the defer cleanup list now. Things will be different=
- in
->          // the asynchronous VM_BIND path, where we want the cleanup to
-
-[Severity: Medium]
-Can Vm::map_bo_range() still leak a zombie GpuVmBo on gpuvm->bo_defer if
-one of the GpuVaAlloc::new() allocations right above this hunk fails?
-
-Just before locking gpuvm_unique, map_bo_range() obtains the vm_bo and
-then allocates three GpuVaAlloc slots:
-
-drivers/gpu/drm/tyr/vm.rs:Vm::map_bo_range() {
-    ...
-        let req =3D VmOpRequest {
-            op_type: VmOpType::Map(VmMapArgs {
-                vm_bo: self.gpuvm.obtain(bo, ())?,
-                flags,
-                bo_offset,
-            }),
-            region: va..va_end,
-        };
-        let mut resources =3D VmOpResources {
-            preallocated_gpuvas: [
-                Some(GpuVaAlloc::<GpuVmData<'res>>::new(GFP_KERNEL)?),
-    ...
-}
-
-If GpuVaAlloc::new() returns ENOMEM, map_bo_range() returns early without
-calling self.gpuvm.deferred_cleanup(), leaving the dropped vm_bo queued on
-gpuvm->bo_defer.  With PANTHOR_VM_BIND and PANTHOR_VM_DESTROY now running
-concurrently, if Vm::kill() finishes its deferred_cleanup() before that
-early return drops req, the zombie vm_bo still holds a drm_gpuvm reference
-and forms an unbreakable reference cycle, leaking the drm_gpuvm, the BO,
-and a drm_device reference.
-
-Allocating resources before calling self.gpuvm.obtain() would avoid
-needing deferred cleanup on allocation failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-tyr-ioctls=
--v8-0-d37cfdea70e6@linux.dev?part=3D8
