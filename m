@@ -2,99 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB16F606A32D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF4D606A337
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WdYugrvv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OXaEjURg
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DmTMUePF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dSGj6AFP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2123710F7A1;
-	Tue, 15 Dec 2026 07:13:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A10D610F84A;
+	Tue, 15 Dec 2026 07:13:26 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A2A410F7A1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:13:07 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A090410F84A
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:13:14 +0000 (UTC)
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF3GePh726350
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:13:06 GMT
+ 6BF3GePF726360
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:13:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=4DDMVSpuo3EzasqX0h/wm1
- V3CLdpC6JdJbDTJ5zPZIA=; b=WdYugrvvj1x60aGCviPwJRyxQRXxqNaYql0ME/
- Fuppf7rQxkgONAJUc7VolsUT5lIpK8T2cjeZdJCfBbfl216f7cJZ+ISNOzOxFoKi
- yuuSc+jeQkgOohapeFLPGvdgHX7raBHd0bPeuU6FJwPsuoPyG3YkLACThUpGHoCn
- I6Hl9ggiZeNeUrzk8QjN37b1LMQhN0vcWpHWZ4Lk05F4GXFlu7ccPmDfpcvFhYq6
- Lrx+tn2JFBxO2BJxvHkZyeivpLbVidbshl4rqO/Vi0yFSDTc51p0We72vw6BThq8
- PQRphWCfzDsKko647CpdtPggiRxVZj2rYUIo+GzwH6/OycXQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
- [209.85.216.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhs900-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ gYnwFKogrT46SvVhSCDl9Ipk1nEYm80fioowDbNR7ZE=; b=DmTMUePFDTZMxs94
+ +mzEfoc0dA3Je8iBrpeoLfTxKrmUeOPTDjKoN1qDnkt3CNV4heFGAB+APUXn7mrZ
+ JCCy85lxGmUrmK0lU+pkFHqLCKxRmbqEiLwZCVfpUSrLKv8YiqBtrQuyLIr9dBsp
+ hcLEthO1ZGVYECwwAKzLoIMyxpMV+UwKMh0QFMzaMR2B6oL83DjZACayWKAGqrxZ
+ C9VV13jdtinOtJnAZ+BywI3OXfRgWEbJWzXBiziww3V4phlche22RRaeykP+5+MU
+ PHmhoBXhyU4xDVoNegDX3dZKQyL/l1Y2nVLXJQjIyKcxHS0JNgOyAJ8RBA2zovhx
+ y/jzLw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
+ [209.85.216.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhs90u-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:13:06 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id
- 98e67ed59e1d1-3b85db0745eso472096a91.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 23:13:05 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:13:13 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id
+ 98e67ed59e1d1-3b8b92e8480so585574a91.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 23:13:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797318785; x=1797923585;
+ d=oss.qualcomm.com; s=google; t=1797318792; x=1797923592;
  darn=lists.freedesktop.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=4DDMVSpuo3EzasqX0h/wm1V3CLdpC6JdJbDTJ5zPZIA=;
- b=OXaEjURghA5dWGoWoZeHWbMAc4ySl4Uiuuil7yaAs8KLhjZDclDPjw4FG7wM+cJAZu
- oOSO0xOt+MHI+ozRd1L9vsoubXbEHKVnxEUbELB3r3LNXICsUoPfej+maHnV0NK0BDsC
- Gs/6Mh9zRbpYbYvqcg2rAsicw+vFvBzfZJOggESPwJCaaGrRkt+4HIsItp5zOR8aeUu9
- sGlt2n7+ND9nyJ1vl27nXXtwRIV07MgjdPcW62dD7qVnob4e10sEI05trRqGej153/l1
- mJn4cILb8Tu2tLr6rtUGH4aYTxUw6RaSZzlA5COJpkzAhWMQrfakvQNiyXH6mht6Lczh
- cTxw==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=gYnwFKogrT46SvVhSCDl9Ipk1nEYm80fioowDbNR7ZE=;
+ b=dSGj6AFPQNB2VJT0IsRH2MoceIkoKokLcBJv4alKjimbNSniR7evreWuNBVOmszX2V
+ /S54+OcB8ZdFbMwFflm3BTPesAxub9tpcUS1lsUDzVT+GgMEFW3TPcLkIEKNZGGQY8yJ
+ zM2m4lYXEHfNFF3KfeNP+FAGxz1YVBx3pXvgz7GqvGtzEbMXD/8cQHL60gK0xQI1+jKb
+ MZPYOKmXrvNin1IHeH3VdZbL3q74cX7GKf9HR6jplfp8FGQi7szdza9nxS26CqPWAPYM
+ /yyAuqLYyiYhi4ZyrXsVLrNbDbnVrqaOGgyVqy4B2vD+bOhpkxhcVyOJFDxyU6DWShI0
+ B2lA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797318785; x=1797923585;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=4DDMVSpuo3EzasqX0h/wm1V3CLdpC6JdJbDTJ5zPZIA=;
- b=2tlui8yYh/+g0V+8mlnHNkGt0/CzttcxPpsFAGoqtc7CHzsOMFgFY5cN0qorjlpnau
- 4fDwQnLYywNX3VgdP88TfguahbSlY+IT46MPvC9HYavfJ+N1qduAaK6mGDfnAk4BqGMP
- bIkdoiVeh6BT01k+pxTwPHO4KiGoClG7Bei85SDKHAZM9D7pRNdwYAphqdErNnYc5FHd
- w3JlIN1HfVexTKUrx4vUiEaWdqwBA2XzqPW3+HRTHAw+6jB0eugAHWgtpj3tleRMF9K6
- vGZoc0XLxjofzZdyVQJCNHWvCDouCuEQsq31Aek6m1frSzx/K3RAsEde3BNScLoehjUc
- I/6A==
-X-Gm-Message-State: AB4q+uHp2YyVx+n15tNXzRx3Dfwqk49fQ3xtjSIbrhTJeIFwy3Z/kkST
- FoA2/IiGR2D+/lRdq7FGycEWMzpNaV7UUP07yuMHkrob4B4xsEJ+VLVTCjpOh5+rt6isXJrvft9
- f1FZma7RaHCDSHYh/tAO09N1IplSUVZQ1VI5JDMSuZhmpOdqC+/99jWqn7v1EEzi9octGG+8=
-X-Gm-Gg: AZFdTZfKWdIBJ28MdGgZqawhN35jKRYv+majTzy4a7WmCt2mIobMmQs3bsAfgUVd+Vj
- rzDidPXlfr6Y++Te3qi0zTYW0+PzV+mZsnI8W6A9NuVZI+AkzQ1Hz+KOoFs16t1nRYkVxunCzrJ
- ssZLJlxWkBQQO9uHa4hBOPVBzStAHIYze4Xvg3ns+d56RyAu0l1z1V5SmAWdgM9pSvDh4udOVNd
- 9KyMCgCcmEqtAfM6+++3lBV2GS1mvaWSczoxOozpy06/j/V0yH9pX9YR9EFmfsD2+ENaJVmF3Z5
- R4hPM3zofpQNOOUPJOT5b38Y+GaQQeSBRnZrYSdTKf3cRjTsjq1/nORFgZuEZmVa01Zi9pnXr24
- 6LM1HQJsI4IOCyujoE+h5x99EC8NtoipwYm+fev9Od89f0gwzukHPxTR/ZGHrNe5iUb1A3uPvlp
- 9t
-X-Received: by 2002:a17:90b:588c:b0:3b3:b414:9aaf with SMTP id
- 98e67ed59e1d1-3b931d0032amr837056a91.27.1797318784999; 
- Mon, 14 Dec 2026 23:13:04 -0800 (PST)
-X-Received: by 2002:a17:90b:588c:b0:3b3:b414:9aaf with SMTP id
- 98e67ed59e1d1-3b931d0032amr837043a91.27.1797318784460; 
- Mon, 14 Dec 2026 23:13:04 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797318792; x=1797923592;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=gYnwFKogrT46SvVhSCDl9Ipk1nEYm80fioowDbNR7ZE=;
+ b=YW3Rm6Yo3Dhz4tUVKDRSMqKz1CrEJ51MS1qR11VNjK+llC9sqhDsklaNaa4H6xlqoG
+ BMH3foTqdjP3I/vt0Q0JMPfyOd2xZRpbpseH70PgT/klhFz4Pi9u5qFJ3xOI/mtbir+7
+ rqIZnOCAIghYJZJiWUul4H0tf0Rs7EDMWNmgWWhdy6yIzc4VYl0VYaTsVMWwexHdtPbf
+ OTkqL5/fwP1ETaEni2Ng+imssDim9z/PvVnBFv79crCE/VV1TABLzDXnMHx/M+NMhHa1
+ mg3jWPYNtIHyTzxN6EQTayKSZv+6qEp5E0n5bsa7y5Tr44AR+Hr24kSDPAoWbPo9/cx7
+ 9BRA==
+X-Gm-Message-State: AB4q+uGQ4fjxPbFNTjUeWCF+GlfdfH4l3uS/EnlO+189gmXoBq/Uu1/P
+ YHAvq95VrzdZGnEROoiUKYj2012bj5wOPMKnK2VApQPW5CObIiG03jDF86W5uSOhPgIKBmJnVjy
+ rkaBZJtEtZhHa2gPFpqXFCe2FKtIeyFgxFVL+O4Jolha92j4EB+ruyJNeHiAFiY5hnRiRx+Q=
+X-Gm-Gg: AZFdTZeg+Q2bPAjhNPf/yIkHTgYoO/6wVkVnzOxNpyEu72G2oxxLIKOsXe02Ya9n56D
+ mM6uR2llimBE/p5byPJthgBycVnpOKZq/r7f3EwEofj5M4P6NtIzLhVqlSqSWx3rFFT9Kt1EkQy
+ Xczoo+GK2fbBo9F+GqjUmR4o7fPnYrH1Vk6konUYWqUTKU4aW3T01G1sy2uNKXybXMFqRUdfGo+
+ SzBnWuwp7whEZYs4bpMQ1n93ZhFRWkpl0O33gw2Wy91xo9NlAu0HXcgDyHAfALxpvCPiQSxudmD
+ NPa/gabUHJUVOnS2J60HbNIA8dRnVVqlr8IY/CLHesc1sfVaHBV37Awt7r9kRiUWNclrMaHRKzn
+ O9g6csLXWCKMVHLA6t7ewxyj29tEDnKV8504JfZie9wQu1bHUHFDnfdbJFKczdypjo1HLRNibT6
+ SZ
+X-Received: by 2002:a17:90b:3845:b0:3aa:fdad:7d6e with SMTP id
+ 98e67ed59e1d1-3b9312e7a60mr1523514a91.10.1797318792393; 
+ Mon, 14 Dec 2026 23:13:12 -0800 (PST)
+X-Received: by 2002:a17:90b:3845:b0:3aa:fdad:7d6e with SMTP id
+ 98e67ed59e1d1-3b9312e7a60mr1523485a91.10.1797318791843; 
+ Mon, 14 Dec 2026 23:13:11 -0800 (PST)
 Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b934dbbe5esm1995588a91.16.2026.12.14.23.12.57
+ 98e67ed59e1d1-3b934dbbe5esm1995588a91.16.2026.12.14.23.13.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 23:13:03 -0800 (PST)
+ Mon, 14 Dec 2026 23:13:11 -0800 (PST)
 From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Subject: [PATCH v3 0/4] Add Parade PS195 bridge support to enable HDMI on
- Glymur/Mahua/Kalambo CRDs
-Date: Tue, 15 Dec 2026 12:42:42 +0530
-Message-Id: <20261215-mahua-hdmi-v3-0-be6111fdcc8e@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 12:42:43 +0530
+Subject: [PATCH v3 1/4] dt-bindings: display: bridge: Add Parade PS195
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAGroIGsC/23NQQ7CIBAF0Ks0rKUptAV15T2MCyiDxUhRaImm6
- d2FutGkm0l+8v+bGQXwBgI6FjPyEE0wbkih3hWo68VwBWxUyohWlBFCKLainwTulTV4D8Bb2Wh
- FDwKlwcODNq8VO1++OUzyBt2YhdzoTRidf6/fIsm9TTgSXGHZsFpxSZTicHIhlM9J3DtnbZkOy
- n6kvwL7E2gSKtkKzaQ+AK82hGVZPu3lfN7/AAAA
-X-Change-ID: 20261112-mahua-hdmi-8ee75b4fd29a
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-mahua-hdmi-v3-1-be6111fdcc8e@oss.qualcomm.com>
+References: <20261215-mahua-hdmi-v3-0-be6111fdcc8e@oss.qualcomm.com>
+In-Reply-To: <20261215-mahua-hdmi-v3-0-be6111fdcc8e@oss.qualcomm.com>
 To: Mahadevan P <mahadevan.p@oss.qualcomm.com>,
  Andrzej Hajda <andrzej.hajda@intel.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
@@ -113,35 +111,33 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  Nabige Aala <nabige.aala@oss.qualcomm.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797318777; l=3467;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797318777; l=4356;
  i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=iuHJ1y8I88lmXvlQqM8TJhWeC2oIWrbdqqyLr8doz3Y=;
- b=XHNcmQpNCKBgiy4QELA6/OA/vfdmggLjDIOu0FzW1LqHTlmbYLzr1deEJfO4BGwXYZzzevi5t
- XRhPheC3CJHC2KAnrw5crbAF6olnF3lmgLcrOP4HfP7BDjE2Tu07I2y
+ bh=eI0KnUMrg/Mk9bROtDsdoAxmbOl8ExLlhlZ9sOHMXmM=;
+ b=3NdCOvWHj1Vtp6oS/TKTn3/pbw83FXJ77COHgnYfIq9PaN+9i+48SKvcyc6JYGxNjH4v+d+WL
+ dO5YfK0z+ExBLizKV9QCU7khlp1OaukKGEXYIvkpAdad/u+oXZb9aFI
 X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
  pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfXxPVNdouEumBh
- LBxwHIl9EcD/BSJR4wHOmP0oa9ylmHcJkKL/APHXg1dFtScyCfokNX6IAl+pxzaJZQ0N3O5MT0c
- rMq2Kbjb41BPC03Txiyko+9ViwtFhrG9CU39GpUCKBsHz60K2W5DtzUMup86smsmh+ODamvJbkK
- YIb+9LXY8HY+ZKeYVQ/xDl6KkCm43IO3uLQQiyeycx7LquU2V50C15JX7wufIDWfBVdUkw51DLp
- hJFNPVmIK/gUvegtLRDtSiGiSySw2bTQh6bod9soBv6Kz+EIogHZWTAP92zlbkgr0Ui7nGi06Nh
- JQu5o3Zkm85RCuGfhOCk4VXu2hEEpDO7XyZE4PZwzvlg5Kx/NP1MoUaT7AuZFdQVyG6wyAsNc23
- wmcBqN1wwjlXq7228geZUgZmjmOEeJDo7DdQt7sv2xv2xdoByJcPwp7Prir5yKpCBwykcQT5cHL
- 2Tdzgy9Gg/gYPalC62Q==
-X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b20e882 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX09bHOW9qqR2k
+ c2hT/LRoXtxSeQGcIjhLx+x88s0fqhw3QM9BHYJnnwrKBD+a3AknXlOzP4ohYeq0L8XTHvs0aej
+ 7evLSSIip99UCfD+JwW0ruX1RDH94AW8Mc3DQ9UNPYqpoUctm39zoULBkEDdPEqnUqXOjYW2W2E
+ pwyQZa+jkCRgQupk33gJYxV8IHEWb7RCrBDhqCPnmB63l8lC7PY+wD0GaqJWfWWMDrcabIKqP4V
+ 9zoC+mQfdJsZpERU2BEiO5mGemmoOaS4tjoO5lGiI2hiXrCada5tXXHgEtn7DS3HC9SZlSeOM3x
+ WT8hHSaX83OZqshruFEsIgZzRC5vR8SZ/kF56VaXz4OXONbNcPVuJqfo4qNglJltS099Pu8DubB
+ pnQ9pQPfaBLcSoKrrzT3xhu1AzKFZQXkIkFDKREN+MtbcNDi6DeZHlFARLW4Onk6CPWf90z7QpI
+ WKYd4C3ibzvZcTiKOsg==
+X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b20e889 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8 a=KKAkSRfTAAAA:8
- a=VwQbUJbxAAAA:8 a=P1BnusSwAAAA:8 a=pGLkceISAAAA:8 a=P-IC7800AAAA:8
- a=e5mUnYsNAAAA:8 a=Vl28STUz-e5Og-itK1sA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
- a=D0XLA9XvdZm18NrgonBM:22 a=d3PnA9EDa4IxuAV0gXij:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: HWgiRIg4BsuUofPCYeZtHLXTYllqunYY
-X-Proofpoint-GUID: HWgiRIg4BsuUofPCYeZtHLXTYllqunYY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX5Zn0t7AHXnPN
- 7gC+fF8KYOBP+pOyo3Gvz1ZJ7Vz+bbH/zTadcaJarRJr3LpNkzZQDC8r/KD1NUvZK5neKcZ5fjB
- R6MD8W+u/rvAa2zvWaViYLkakiCsnX4=
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=e5mUnYsNAAAA:8 a=cm27Pg_UAAAA:8
+ a=9e7qC0O8hlTshWeg44oA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
+ a=sptkURWiP4Gy88Gu7hUp:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: n7-3rwFsvUetFzumr_IvlbAF-F9fJZOD
+X-Proofpoint-GUID: n7-3rwFsvUetFzumr_IvlbAF-F9fJZOD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX0+NxiNT8DGCR
+ P9Rh9ImRQ5f73KAPwgsSv5k4iVJFfc4wL8/j1r88LUetMjtRYQZBvFlv10MlHjd2IQYiTbR/wtV
+ up5OlrNkAuCtx2nmXTIZzBNA+3pMK7s=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
@@ -170,81 +166,154 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds initial Linux support for the Parade PS195 DP-to-HDMI
-bridge and uses it to enable HDMI on the Qualcomm Glymur CRD family
-(Glymur CoB/SiP, Mahua, and Kalambo).
+From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-The PS195 operates autonomously using firmware loaded from external
-SPI flash — it handles link training, EDID access, and hotplug detection
-without host register intervention at runtime, so no existing bridge
-driver fits its power-sequencing and reset model.
+Add bindings for the Parade PS195 DisplayPort to HDMI bridge, describing
+its power supplies, optional reset GPIO and display ports.
 
-It introduces:
-
-- a DT binding for PS195 (supplies, optional reset GPIO, and port graph),
-- a DRM bridge driver that implements PS195 power sequencing and PM handling, and
-- arm64 integration (defconfig + shared glymur-crd.dtsi wiring) so all three
-  variants can route DP over USB2 QMP combo PHY to HDMI through PS195.
-
----
-Changes in v3:
-- Drop the DT deps as required changes have been applied.
-- Drop the driver deps change as DT change can not depend on driver changes. (Krzysztof)
-- Rebase onto the latest linux-next tag, next-20261214.
-- Link to v2: https://patch.msgid.link/20261116-mahua-hdmi-v2-0-0b5af6bf9e70@oss.qualcomm.com
-
-Changes in v2:
-- Converted the driver from a platform driver to an I2C driver
-- Replaced the platform hdmi-bridge root node with a proper I2C child node under &i2c13
-- Chane the order of power on and reset action in the driver (Krzysztof)
-- Link to v1: https://patch.msgid.link/20261112-mahua-hdmi-v1-0-b463d7b1dd7e@oss.qualcomm.com
-
-To: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Robert Foss <rfoss@kernel.org>
-To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
-To: Jonas Karlman <jonas@kwiboo.se>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
-
 ---
-Mahadevan P (4):
-      dt-bindings: display: bridge: Add Parade PS195
-      drm/bridge: Add a driver for the Parade PS195
-      arm64: defconfig: Enable the Parade PS195 bridge
-      arm64: dts: qcom: glymur-crd: Enable HDMI output via PS195
+ .../bindings/display/bridge/parade,ps195.yaml      | 111 +++++++++++++++++++++
+ MAINTAINERS                                        |   6 ++
+ 2 files changed, 117 insertions(+)
 
- .../bindings/display/bridge/parade,ps195.yaml      | 111 +++++++++++
- MAINTAINERS                                        |   7 +
- arch/arm64/boot/dts/qcom/glymur-crd.dtsi           | 147 +++++++++++++++
- arch/arm64/boot/dts/qcom/glymur.dtsi               |   6 +
- arch/arm64/configs/defconfig                       |   1 +
- drivers/gpu/drm/bridge/Kconfig                     |  10 +
- drivers/gpu/drm/bridge/Makefile                    |   1 +
- drivers/gpu/drm/bridge/parade-ps195.c              | 204 +++++++++++++++++++++
- 8 files changed, 487 insertions(+)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261112-mahua-hdmi-8ee75b4fd29a
+diff --git a/Documentation/devicetree/bindings/display/bridge/parade,ps195.yaml b/Documentation/devicetree/bindings/display/bridge/parade,ps195.yaml
+new file mode 100644
+index 000000000000..b7484caf93b6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/bridge/parade,ps195.yaml
+@@ -0,0 +1,111 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/bridge/parade,ps195.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Parade PS195 DisplayPort to HDMI protocol converter
++
++maintainers:
++  - Mahadevan P <mahadevan.p@oss.qualcomm.com>
++
++description:
++  The PS195 converts DisplayPort input to HDMI output. Firmware loaded from
++  an external SPI flash handles link training, EDID access and hotplug
++  detection. An I2C control interface provides access to the device registers.
++  Reset may be controlled by a GPIO or released by a board resistor-capacitor
++  network.
++
++properties:
++  compatible:
++    const: parade,ps195
++
++  reg:
++    description:
++      I2C address, selected by GPIO11. The address is 0x08 when GPIO11 is low
++      and 0x48 when it is high.
++    items:
++      - enum: [0x08, 0x48]
++
++  vdd09-supply:
++    description: 0.95 V core and analog supply.
++
++  vdd12-supply:
++    description: 1.2 V I/O supply.
++
++  vdd33-supply:
++    description: 3.3 V supply.
++
++  reset-gpios:
++    maxItems: 1
++    description: GPIO connected to the active-low RESETB input.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    unevaluatedProperties: false
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        unevaluatedProperties: false
++        description: DisplayPort input.
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        unevaluatedProperties: false
++        description: HDMI output.
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - reg
++  - vdd09-supply
++  - vdd12-supply
++  - vdd33-supply
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        hdmi-bridge@8 {
++            compatible = "parade,ps195";
++            reg = <0x08>;
++
++            vdd09-supply = <&vreg_hdmi_0p95>;
++            vdd12-supply = <&vreg_hdmi_1p2>;
++            vdd33-supply = <&vreg_hdmi_3p3>;
++
++            reset-gpios = <&gpio 0 GPIO_ACTIVE_LOW>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++
++                    bridge_in: endpoint {
++                        remote-endpoint = <&dp_out>;
++                    };
++                };
++
++                port@1 {
++                    reg = <1>;
++
++                    bridge_out: endpoint {
++                        remote-endpoint = <&hdmi_connector_in>;
++                    };
++                };
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 20f89db25d5d..150ba2a70fe6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8764,6 +8764,12 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/olimex,lcd-olinuxino.yaml
+ F:	drivers/gpu/drm/panel/panel-olimex-lcd-olinuxino.c
+ 
++DRM DRIVER FOR PARADE PS195 BRIDGE CHIP
++M:	Mahadevan P <mahadevan.p@oss.qualcomm.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/bridge/parade,ps195.yaml
++
+ DRM DRIVER FOR PARADE PS8640 BRIDGE CHIP
+ R:	Douglas Anderson <dianders@chromium.org>
+ F:	Documentation/devicetree/bindings/display/bridge/ps8640.yaml
 
-Best regards,
---  
-Nabige Aala <nabige.aala@oss.qualcomm.com>
+-- 
+2.34.1
 
