@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DB6606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD017606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTxBL8u/
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sesHIxmW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2798112022;
-	Tue, 15 Dec 2026 15:38:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 34C25112023;
+	Tue, 15 Dec 2026 15:38:45 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D0C7112026;
- Tue, 15 Dec 2026 15:38:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 160A810ECD7
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:38:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A9DE660CEA;
- Tue, 15 Dec 2026 15:37:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E0E1F01567;
- Tue, 15 Dec 2026 15:37:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797349079;
- bh=oTximzKBQOKsuqEuN41/0Laud98xWe2X9fqRVR/une8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=PTxBL8u/nM3uj/oY5LPxLfX5/PMooO3Rv5fApc/Wf9KAwOfGYkg+Ds1KCqudYFLSA
- rbT2K8/7ToYrvq3JIW56lumfv2WzAeSOQ8+7nQDsHpWv9+JD3suxU+QXH4nV/xSuRr
- h5ke9HepXkYZzTCNKlS7maYKsF7bef0WYf175RJncwkgY4wB05WZq0yr9E7YZ9fzzp
- iLZ14Wy+2XdtwK9XGMOSs1t9aD9PZuz9No/rGT66SRRrx1OxeEWZ21gr+xdyBljGBs
- 4nEubC08hq6HgNIjnlpyP70kAii9WdTtQPpLiRxdyTYksAkfu9c60IsY/N/E/bGX74
- wooV+1Jy2zEEA==
-Message-ID: <sashiko-outbox-270982@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/amdgpu: unmap GART dma pages before free
-To: "Suyuan Wang" <shyckless@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261215-amdgpu-gart-unmap-v3-1-91da7fd2c7a0@gmail.com>
-References: <20261215-amdgpu-gart-unmap-v3-1-91da7fd2c7a0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ by tor.source.kernel.org (Postfix) with ESMTP id 8E3E860E86;
+ Tue, 15 Dec 2026 15:38:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09861F00936;
+ Tue, 15 Dec 2026 15:38:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+ s=korg; t=1797349118;
+ bh=pt69SElbM80+c800dHXF5B6MC1RGSdQCkYSr6SHymfY=;
+ h=Subject:To:Cc:From:Date;
+ b=sesHIxmW+wb9doFZoFHr6UHOe3dgYjLRF2Q4X742N/szwZEmnOKW8WyZMEaGD77G1
+ xIKokF2+BqW1KCkXEXEHozwzupppnf4EssxI0HKH4v4sWzYtvz9eWeD4IUB5wzzTpf
+ UwonT4A0Xmev0KbZHcxAmbxBn5X22rnCE3qx1B6U=
+Subject: Patch "drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when it's no
+ longer needed" has been added to the 6.18-stable tree
+To: arunpravin.paneerselvam@amd.com, dri-devel@lists.freedesktop.org,
+ gregkh@linuxfoundation.org, matthew.auld@intel.com, matthew.brost@intel.com,
+ nat@pixelcluster.dev, thomas.hellstrom@linux.intel.com
+Cc: <stable-commits@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 16:26:15 +0100
+Message-ID: <2026121515-chooser-bash-737c@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:37:58 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-stable: commit
+X-Patchwork-Hint: ignore
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,102 +49,129 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: dma_unmap_page() races with async TTM SG BO
-  unbind
-- [Medium] drm/amdgpu: dma_unmap_page() runs in sw_fini after PCI/IOMMU
-  teardown
---
 
-commit c11d94b70db20242149f269a837e1e9c55bff8cc
-Author: Michail Tatas <michail.tatas@gmail.com>
+This is a note to let you know that I've just added the patch titled
 
-drm/amdgpu: unmap GART dma pages before free
+    drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when it's no longer needed
 
-This commit adds dma_unmap_page() calls to the error path of
-amdgpu_gart_table_ram_alloc() and to amdgpu_gart_table_ram_free() so the
-system-RAM GART pages are unmapped before they are freed.
+to the 6.18-stable tree which can be found at:
+    http://www.kernel.org/git/?p=linux/kernel/git/stable/stable-queue.git;a=summary
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/a=
-md/amdgpu/amdgpu_gart.c
-> index c4c21dbbbdbf8..116c646b86a88 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+The filename of the patch is:
+     drm-ttm-destroy-the-ttm_tt-in-ttm_bo_move_null-when-it-s-no-longer-needed.patch
+and it can be found in the queue-6.18 subdirectory.
 
-[ ... ]
+If you, or anyone else, feels it should not be added to the stable tree,
+please let <stable@vger.kernel.org> know about it.
 
-> @@ -240,6 +242,8 @@ void amdgpu_gart_table_ram_free(struct amdgpu_device =
-*adev)
->  		amdgpu_bo_unreserve(adev->gart.bo);
->  	}
->  	amdgpu_bo_unref(&adev->gart.bo);
-> +	dma_unmap_page(&adev->pdev->dev, sg_dma_address(sg->sgl), adev->gart.ta=
-ble_size,
-> +		       DMA_BIDIRECTIONAL);
->  	sg_free_table(sg);
->  	kfree(sg);
->  	p =3D virt_to_page(adev->gart.ptr);
 
-[Severity: Medium]
-Can dma_unmap_page() race here with asynchronous GART unbind on
-adev->mman.bdev.wq?
+From e950f467b8adbfb2f460d9b9454280cdbf597885 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Date: Tue, 24 Nov 2026 20:09:54 +0100
+Subject: drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when it's no longer needed
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-adev->gart.bo is created with ttm_bo_type_sg, so ttm_bo_release() always
-defers its teardown to ttm_bo_delayed_delete() on bdev->wq rather than
-unbinding it synchronously.  On the gmc_v9_0_sw_init() error-unwind path,
-ttm_device_clear_dma_mappings() has not run yet, so the unbind happens
-after or concurrently with dma_unmap_page():
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-CPU0                                kworker (bdev->wq)
-gmc_v9_0_sw_init() (err_bo_fini)
-  amdgpu_gart_table_ram_free()
-    amdgpu_bo_unref(&adev->gart.bo)
-      ttm_bo_release()
-        queue_work(..., &bo->delayed_delete)
-    dma_unmap_page(...)  <-- unmapped while still bound
-                                    ttm_bo_delayed_delete()
-                                      ...
-                                      amdgpu_gart_unbind()
-                                      amdgpu_gart_invalidate_tlb()
+commit e950f467b8adbfb2f460d9b9454280cdbf597885 upstream.
 
-This tears down the DMA mapping while the GART BO is still bound in the
-GART table and before GPU TLB invalidation completes.  Synchronously
-moving the BO back to AMDGPU_GEM_DOMAIN_CPU via ttm_bo_validate() before
-unmapping, as kfd_mem_dmaunmap_sg_bo() does, or flushing bdev->wq would
-order the unbind ahead of dma_unmap_page().
+The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
+VRAM. In that case the bo may still carry a ttm_tt that was created
+for its deferred placement, and it is left dangling on a bo whose new
+resource doesn't use a ttm_tt.
 
-As a minor note, the error path in amdgpu_gart_table_ram_alloc() calls
-dma_unmap_page() before amdgpu_bo_unref(&bo), which is the reverse of
-the order here.
+Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
+or its memory type manager doesn't use a ttm_tt.
 
-[Severity: Medium]
-Does this dma_unmap_page() run too late during driver unbind or device
-removal, after PCI and IOMMU teardown?
+ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
+exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
+export that instead.
 
-amdgpu_gart_table_ram_free() is called from gmc_v9_0_sw_fini() via
-amdgpu_driver_release_kms(), unlike ttm_device_clear_dma_mappings() and
-amdgpu_gart_dummy_page_fini() which run synchronously in
-amdgpu_device_fini_hw().  In __device_release_driver(), pci_dma_cleanup()
-releases the default IOMMU domain before device_unbind_cleanup() drops the
-last drm_device reference.
+Patch and commit message was drafted using an LLM.
 
-If a DRM file descriptor stays open across PCI device removal,
-iommu_deinit_device() clears dev->dma_iommu before the final close runs
-amdgpu_gart_table_ram_free(), causing dma_unmap_page() to fall through to
-dma_direct_unmap_phys() with a stale IOMMU IOVA.  Unmapping the GART
-pages during amdgpu_device_fini_hw() before amdgpu_pci_remove() returns
-would avoid running DMA unmap after IOMMU teardown.
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.8+
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261124190954.47690-1-thomas.hellstrom@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/gpu/drm/ttm/ttm_bo_util.c |   20 ++++++++++++++++++++
+ include/drm/ttm/ttm_bo.h          |   15 ++-------------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-amdgpu-gar=
-t-unmap-v3-1-91da7fd2c7a0@gmail.com?part=3D1
+--- a/drivers/gpu/drm/ttm/ttm_bo_util.c
++++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+@@ -202,6 +202,26 @@ out_src_iter:
+ }
+ EXPORT_SYMBOL(ttm_bo_move_memcpy);
+ 
++/**
++ * ttm_bo_move_null() - assign memory for a buffer object.
++ * @bo: The bo to assign the memory to.
++ * @new_mem: The memory to be assigned, or NULL.
++ *
++ * Free the current resource of @bo and assign @new_mem to it. If @new_mem is
++ * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
++ * &struct ttm_tt, if any, is unpopulated and destroyed.
++ */
++void ttm_bo_move_null(struct ttm_buffer_object *bo,
++		      struct ttm_resource *new_mem)
++{
++	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
++		ttm_bo_tt_destroy(bo);
++
++	ttm_resource_free(bo, &bo->resource);
++	ttm_bo_assign_mem(bo, new_mem);
++}
++EXPORT_SYMBOL(ttm_bo_move_null);
++
+ static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
+ {
+ 	struct ttm_transfer_obj *fbo;
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -341,19 +341,8 @@ static inline void ttm_bo_assign_mem(str
+ 	bo->resource = new_mem;
+ }
+ 
+-/**
+- * ttm_bo_move_null - assign memory for a buffer object.
+- * @bo: The bo to assign the memory to
+- * @new_mem: The memory to be assigned.
+- *
+- * Assign the memory from new_mem to the memory of the buffer object bo.
+- */
+-static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
+-				    struct ttm_resource *new_mem)
+-{
+-	ttm_resource_free(bo, &bo->resource);
+-	ttm_bo_assign_mem(bo, new_mem);
+-}
++void ttm_bo_move_null(struct ttm_buffer_object *bo,
++		      struct ttm_resource *new_mem);
+ 
+ /**
+  * ttm_bo_unreserve
+
+
+Patches currently in stable-queue which might be from thomas.hellstrom@linux.intel.com are
+
+queue-6.18/drm-xe-irq-always-free-requested-irqs-on-uninstall.patch
+queue-6.18/drm-ttm-destroy-the-ttm_tt-in-ttm_bo_move_null-when-it-s-no-longer-needed.patch
