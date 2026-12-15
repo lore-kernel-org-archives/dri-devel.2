@@ -2,62 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C22606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C49A606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=hWRkYIz0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PsA+lTE0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5873111256A;
-	Wed, 16 Dec 2026 08:34:56 +0000 (UTC)
-Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BDBD11244C;
- Wed, 16 Dec 2026 02:23:03 +0000 (UTC)
-Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
- by smtpauth.rollernet.us (Postfix) with ESMTP id A73272801E2A;
- Tue, 15 Dec 2026 18:22:56 -0800 (PST)
-Received: from irrational.integralblue.com
- (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by smtpauth.rollernet.us (Postfix) with ESMTPSA;
- Tue, 15 Dec 2026 18:22:56 -0800 (PST)
-Received: by irrational.integralblue.com (Postfix, from userid 1000)
- id 472C24AEEB0; Tue, 15 Dec 2026 21:22:44 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
- s=s202612; t=1797387764;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YNiDahCt2AgtTCdYg964yhvtGXu7ivEQclCU1NHI8Ac=;
- b=hWRkYIz0o82Ic12I+sjkEBOmuisOwxqHHnZ2E+Ud4RDHF0StIy8qBHKChGPT9Ge57priOe
- KOkcJXFNG/PKbZF1ObfVWYTmOw21gf+siO42sNQhchczCqav4YEYdrlEATDLzXSYGqn26H
- rbiwsafaRIuAqXS6f5ZaTUkiNWUUXvWUG7vb0DECLuXmTBsVciMlPL8VaeKTVrgS4hWO7k
- kEOUrHrpxwTawmGCPEMKvut02Or559d9UCJq/fmJpvsp6H3ujed+5WdH+WMRTjPjJyqOTX
- CHcP5mbmybdHfrvr6DVW/CY2iDdexmeX50jmz3Je4niAG1Vs5VZX5JjbEf1CFQfAKBfuOq
- 1boqLPmuIPTDvxkyfnoV+khjPQj4olpnIojZZohHFEfPErfwdaWHIprdcMKeMLNcyObreH
- WZjYmYN6RtUhQwGoVdSxuSfV5yxfR6cG3KUJWVuP8ct6g+HauLrTKUQUn7GIAUKpe/494s
- xJsjgeksng5jwfGutYJoiALbHSAOFpRp9mwhudD59acgCOXqclt5aL/iZNxZe+hXCZakWC
- Q3OIA9ZSLc1jVgJIIYkDGjkeyho594gTkMgxD4BhmjZcuMeWLthbPr5924s7Zjia5HpqNV
- WcYsUWcGM0KbbUm8IVTzE9WqSOjDNl9OkJ2+asrGEUmz7VsFi1+Dc=
-From: Craig Andrews <candrews@integralblue.com>
-To: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- ZhenGuo Yin <zhenguo.yin@amd.com>
-Subject: Re: [PATCH v2] drm/amdgpu: fail the guilty context's queued jobs on
- soft recovery
-Date: Tue, 15 Dec 2026 21:22:44 -0500
-Message-ID: <20261216022244.1472243-1-candrews@integralblue.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3796511256C;
+	Wed, 16 Dec 2026 08:35:02 +0000 (UTC)
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com
+ [74.125.82.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7CA81112039
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:24:08 +0000 (UTC)
+Received: by mail-dy1-f171.google.com with SMTP id
+ 5a478bee46e88-38a2dca7d39so1333476eec.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:24:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797348248; x=1797953048; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=9TGktQrgyg9XKYgmYxgTbeysaDLKKjtEMG3zJ76WKz4=;
+ b=PsA+lTE0P+3meudEtS6I8LtqwntgKw5EsQIeAj5OlEbAPMU7Q4YGy7X1H1HjTfoNki
+ JNuqEzGzJvkPhoDa8STU4eLZo2ccR5IV6RzL343LO/59uUlVKTrtjukhrAyH1ORWCn7x
+ GmNxS5iyAWYWlNxtX+Zj+ljDXcEvmQHl8pp2vHsHitF6abzL6FYac2kH31FjcOtWNAZl
+ 1rBCXHakIbl8vdoFc+H6CqBshxYKNlu2tUqA1xZ0OzW6T09tEtqlEDW0hAme04ilkAV3
+ +ow66GJYiDkLi1MR5CPyWg7IyjqZ//YLL5aJXYiJU6aYtna5WM1+BZ5kZxi5qgEBzNKx
+ pB7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797348248; x=1797953048;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=9TGktQrgyg9XKYgmYxgTbeysaDLKKjtEMG3zJ76WKz4=;
+ b=pFgykDImnLKSK8hasyIB7gtV2jlTLZ/n6Cto45g8E2SB56ObIRdBiRqk3h7sgGLVaH
+ ci4H+a/2uxItBcWsva71vZWp+YuT8yWHCLpb5azl2INCGRnwjskX5nDPyR4ptEbjF+Zv
+ OIHsiPu+FN3IzP2uC9Zok52bchn43qW5yfVXi6ccxnz/RzMCdrhmXXWuR8KrGHJ7Dlbt
+ +EGiKW0dmviHvaizvT7zQKOPXcC+zo7rh2dRxLtCEp5uemFQTiUtL2Pl1cpxN4Jezr7f
+ VAL4M81O/TK0BFTrYRuco54ZvASq1u4Vlna/CFUaY0YuSsWd7IG/b+ayQP0EPvMDnRjY
+ GHWg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHeY+WzuZp6nMjXQWFnfJ/L4JQv2feg5YKMs4ih1tHDUsldo4Udwyq7l0YX/CSCfNWYvCtOQ4OG9BQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEQSHOXJvBb2DXOwZAFssv1vGH7NPyLHwepd0Mr2YVI8dkwIITI
+ FU2el7w6Z+lokyEaSJDkAbwDMHD8IoCOzLyn2ROT87mHp0Wn9lXAC9Ui
+X-Gm-Gg: AZFdTZelLPGIUoL777kazeKdUIxoTzVk7SDufKHn0iRPE1Id4iUufp4ffQixm5Xbrx4
+ 8JnMPgNuXevU9zttNFGFT4SAHjXtMmLgPA03LU5lrFLjIufHImspckUUwajglOwvTBMo9LHZQsu
+ L2qn0scWRV1RX+sF2ZDn93pfbofQTD5svge69OITOJKM5NBEu3LKtd6/NvUEAcrzbki78Bufir8
+ 4+qvEcyCIjZAEt1K2cu/CQmOt1efBogFKwfAS8eYjWFwn0CxW5ugMcFwL5TFxXxnnBGiela0/Xc
+ ON7bjhbqdah6A68Oxs2ZkstWMs//dGfSIWRTUHjmJ5rfZoxP8qU/gKDkpSI0l8kqqsngiOpT0gc
+ V9cmPTqK+DdoFOHpOFMyMaXKAHPO1RJ2t4YQbK/dFKJbgRyc/cJlY2Xq5upnLIn9e29ZJIgYASw
+ tK5nkUPaUWZrzl+iCj4V2dkGQCo25ZK0n2ocf7MUv575XpVUfOge/vN+3OAQAojZWVDUxkkeDlf
+ IQK+kHgF3TOYxtZmFY5tKvMBXH2v5btiQnK+iDydJvB8oZGVaRtziyOJxdp9SurXLUGRon0oFmF
+ vmfOYa/kUl4H+MbsaX7s0mj66UY8CDbLAexuLL57Ya/6jGcL
+X-Received: by 2002:a05:7301:380b:b0:386:b0ea:327d with SMTP id
+ 5a478bee46e88-389fc8044bbmr11302068eec.5.1797348247633; 
+ Tue, 15 Dec 2026 07:24:07 -0800 (PST)
+Received: from fedora.taila337d.ts.net ([191.253.4.28])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a4bf343b5sm1811580eec.15.2026.12.15.07.24.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 07:24:07 -0800 (PST)
+From: Mateus Seiboth <mateusseiboth@gmail.com>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org
+Subject: [PATCH] drm/nouveau/kms/nv50-: Reject linear framebuffers with a
+ pitch not aligned to 256 bytes
+Date: Tue, 15 Dec 2026 11:24:02 -0400
+Message-ID: <20261215152402.1115225-1-mateusseiboth@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <bc507ca7-c9ac-437e-a568-ae9ca7215026@amd.com>
-References: <bc507ca7-c9ac-437e-a568-ae9ca7215026@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
-X-Rollernet-Submit: Submit ID 1a262f.6b21f600.8c190.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 16 Dec 2026 08:34:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,45 +87,73 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26, Christian K=C3=B6nig wrote:=0D
-> No, with soft recovery VK_ERROR_DEVICE_LOST is not expected behavior.=0D
->=0D
-> Vulkan doesn't have a concept for killing only parts of a submission=0D
-> chain, so the current behavior of only setting -ENODATA on the fence=0D
-> which has killed waves is already correct.=0D
-=0D
-Thanks, that's helpful; however, two things still confuse me:=0D
-=0D
-First, the kernel already returns an error after a soft recovery in=0D
-some cases. When nothing is queued behind the killed job, the next CS=0D
-ioctl fails with -ENODATA from the drm_sched_entity_error() check in=0D
-amdgpu_ctx_get_entity(), and RADV reports VK_ERROR_DEVICE_LOST. When=0D
-one or more jobs are queued behind it, the error is not seen and every=0D
-later submit succeeds. So today the result depends on queue depth. Is=0D
-the check in amdgpu_ctx_get_entity() meant to fire after a soft=0D
-recovery, or should it ignore -ENODATA?=0D
-=0D
-Second, if the application is meant to continue, how should it find=0D
-out that one submission did not complete? As far as I can tell, RADV=0D
-waits on syncobjs, which don't report the fence error, so the=0D
-application gets VK_SUCCESS and uses incomplete results. In my case=0D
-that was llama.cpp silently producing wrong output. Is there an=0D
-interface userspace should use for this, or is silent loss of one=0D
-submission the accepted cost of soft recovery?=0D
-=0D
-> We also wanted to drop soft recovery and use queue recovery instead=0D
-> exactly because of such issues.=0D
-=0D
-For Polaris, gfx_v8_0 has no per-queue reset, so I assume that means=0D
-a full GPU reset there. That would at least give the application=0D
-VK_ERROR_DEVICE_LOST.=0D
-=0D
-Thanks,=0D
-Craig=0D
+On a GeForce GTX 660 (GK106) driving a 1680x1050 monitor the display
+froze for good a few seconds after the compositor started. The kernel
+log shows the base channel stopping on an exception:
+
+  nouveau 0000:01:00.0: disp: chid 1 stat 00005080 reason 5 [INVALID_STATE] mthd 0080 data 00000000 code 00000012
+
+after which the channel never completes another update and every
+following atomic commit fails with -EBUSY.
+
+The compositor scanned out a linear XRGB8888 framebuffer whose pitch is
+6784 bytes, aligned to 128 bytes. nouveau_framebuffer_new() only asks
+for 64 byte alignment, and nv50_wndw_atomic_check_acquire() accepts any
+pitch for a linear surface. The base and overlay channels before GV100
+however take the pitch of a pitch-linear surface in units of 256 bytes
+(base507c, base827c, base907c, ovly507e, ovly827e and ovly907e all
+program SURFACE_SET_STORAGE_PITCH with pitch >> 8). The 6784 byte pitch
+is therefore programmed as 6656 bytes, less than the 6720 bytes of a
+line, and the channel raises INVALID_STATE.
+
+Reject such framebuffers in the atomic check of the base and overlay
+planes on display classes before GV100, so that userspace gets -EINVAL
+from a test-only commit and can fall back to another configuration
+instead of wedging the display. The cursor already has its own pitch
+check in curs507a_acquire(), and the window channels of GV100 and later
+take the pitch in units of 64 bytes, so neither is affected.
+
+Cc: stable@vger.kernel.org
+Reported-by: DarkForceFREEFIRE <77143384+DarkForceFREEFIRE@users.noreply.github.com>
+Link: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/340
+Tested-by: DarkForceFREEFIRE <77143384+DarkForceFREEFIRE@users.noreply.github.com>
+Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
+---
+ drivers/gpu/drm/nouveau/dispnv50/wndw.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/wndw.c b/drivers/gpu/drm/nouveau/dispnv50/wndw.c
+index 74eb1dfcc..f0e4bb2d2 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/wndw.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/wndw.c
+@@ -309,6 +309,19 @@ nv50_wndw_atomic_check_acquire(struct nv50_wndw *wndw, bool modeset,
+ 			asyw->image.blocks[0] = fb->pitches[0] / 64;
+ 			asyw->image.pitch[0] = 0;
+ 		} else {
++			/* Base and overlay channels before GV100 take the pitch
++			 * of a linear surface in units of 256 bytes, any other
++			 * pitch is cut short and the channel stops with an
++			 * INVALID_STATE error. The cursor has its own pitch
++			 * rule, see curs507a_acquire().
++			 */
++			if (wndw->plane.type != DRM_PLANE_TYPE_CURSOR &&
++			    nv50_disp(wndw->plane.dev)->disp->object.oclass < GV100_DISP &&
++			    fb->pitches[0] % 256) {
++				NV_ATOMIC(drm, "%s: linear pitch %u is not a multiple of 256\n",
++					  wndw->plane.name, fb->pitches[0]);
++				return -EINVAL;
++			}
+ 			asyw->image.layout = NV507C_SURFACE_SET_STORAGE_MEMORY_LAYOUT_PITCH;
+ 			asyw->image.blockh = NV507C_SURFACE_SET_STORAGE_BLOCK_HEIGHT_ONE_GOB;
+ 			asyw->image.blocks[0] = 0;
+-- 
+2.56.1
+
