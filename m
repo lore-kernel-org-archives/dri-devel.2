@@ -2,131 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5FCD606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FA7606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWyC3cAU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d93oVigG
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iBWehR3g;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BVwHN9ut
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C589112378;
-	Tue, 15 Dec 2026 22:38:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 487711122E8;
+	Tue, 15 Dec 2026 22:38:07 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA25810EDDD
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:51 +0000 (UTC)
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 09FBD112389
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:54 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFLGhem1982919
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:51 GMT
+ 6BFLGs8O1462205
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=qcppdkim1; bh=UwaIIvV8gpWFktElJ8JYbJuD4SnEchkTEym
- xUA1N1Os=; b=nWyC3cAUqB7Fi4/7xYz/SL871jSckt8MOIgkN3WkOfZ4DtPV8CT
- EEpvEebo78TCOCcYv6eyawteXLGJ9uiFYvYZM5ZJ7kxnN/o/cfdXTZSyLpNJuhW3
- EuPe1/sYiwQ0GAWpILnAqQm/5vD+ZhAQBH1VwNAKHn4cLtuh6M2Jt3DRTJm3gUHz
- FF5LTt1eyFcAUhxsM2YqetUEpGsDo0irn/Jd5wJaNQnaeNaXEqIewpxG74alzi/E
- y79TSUAVbm34HMb1Ti6ru5+h4FaMfcGMsc3fZwTSWh0XXjNBnyFC/D3YavLc78GK
- con1YiVqFLiHKJMJmsR6UeJMmDT+O2GITgQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh0c63e-1
+ cc:content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=qcppdkim1; bh=uERK016HrBY
+ 4lwCaM6ePxDkSKWq9Nte+kb4J5LjRfwc=; b=iBWehR3g2yIgkJM1czvG2G/UA8g
+ g4LLNHTkM/OT5ymnA4lXFrVnE6Bi2OvLcq7Sv0LzWHbMrjw0EG/PDNkGu+D4ozS9
+ tHKsk4BVDp+PkW7bcNS3sP/VjW3OyTcD0037g9y7iqdG1f15TMAaMYHN+X4LlwKT
+ utGDoQbyKJIVWVX5k2Q+R1yWcFnALYSyxnYrkrywGRRzKkDrqT7idMAS7VaSKd7R
+ 54fj/bKA6pAxDLcHij18ABCcBNTlNwZBgDBkSdjEqmtRyYHIHmUkW8k/a5lfVbRR
+ uES8U7QHZK5jA9vYD0s7A1RpaVgOF/ysP/w4nQBABWyDrMW7XVCHK/BRKsA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
+ [209.85.214.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk8m49e48-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:51 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f0651873abso16178625ad.2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:37:51 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:53 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id
+ d9443c01a7336-2f05b674e3eso14889935ad.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:37:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797374270; x=1797979070;
+ d=oss.qualcomm.com; s=google; t=1797374273; x=1797979073;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=UwaIIvV8gpWFktElJ8JYbJuD4SnEchkTEymxUA1N1Os=;
- b=d93oVigGWRs6VAX6xUMDoJmt9MiEFiQfmTjYTCFY4OUD3l+vxpdOqQgRnAPKSmPFW3
- hAbpkHXoYz7/iuZj0oFRfcFcQvtCbFLwXceZqrpX7wXmVxQ0tdxBbTr/ZGSWjyPFfk9/
- Xz67ACe2Nz91H5Jx4Ogtoiepekfj8I6LNApEmb79SFUiNUBOagO6VmXo8C/BgjUNpVDq
- fg0VI+qIR0/szcdmyS5hTfPX0Vv65598Vpx0M2edUvzsqxaPYiD1D7RmWMiMdXo+w8om
- VyMf3ZqfUrwSdDuyoAt8ZqbKeoGkAmw1y1HFyEcZP5UrdXE80XyKyhPeg/AVVdbNJgGq
- YIQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797374270; x=1797979070;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=UwaIIvV8gpWFktElJ8JYbJuD4SnEchkTEymxUA1N1Os=;
- b=U3wsSedSxIpILsQuCi2JYktfFMj9aTyuRRZEpTxbQ2Nqpt75zp+Ko0Lr3YUPNxOvVz
- 7g/un7VF9LKMh34QJrs/RLkfXrzgl9eYKf4VqYUqAH5V/Nh3Dn9qC9DD1tUztBzDvLqs
- EAqL9Hj1OnRr5GfaKEgwsxIqjghfLIp26KaAnvHFAxS32h0489RuLF5w9Lxn3b930++6
- hSZYj3X0ZYpw2vn86CiLdAyE5E94G+Mz+7PwgrmRzJcCO70ucX3/qCavGhwu0gdIM7vO
- EB4RcYHnlFiMyr2BmRDAmeGqMIIO5iLCYix/El+GHVPBO0384tRN1l8ndVLO/e6PkmCC
- JxAg==
-X-Gm-Message-State: AB4q+uHWu72eIS2mdleabvDSTZlO9ZxWf1ZLM9AxZB8L6EG+WeLZD/9y
- xC5KD7eaFamgpby1SyYSVJc6mdDjQpLouSDKywTpwP3zG1f+Ym/o/EIicjATTp3yzuLPDgnP+51
- ddY1B8r1sFrU4lDayPvN22uJJa7acCq+KjmXmXhIRbDUI3/K7ZRIaEfO6URhNgPud4NLilrFco+
- KQVsA=
-X-Gm-Gg: AZFdTZeGlcPuDxmrdfl3sv3FMPt9S+QMgMP+chNMA67iGUNJqQbiG/sU2fcsF6Fow8h
- nXwqx67sfoUS2Vf++arzZisRjZ2olVCYjE/MhWr3Cm6Hws3QX4e0fvPfCNu/VxwTd5pvJx3pMVU
- k21q4WxEL1k/OAoqBznuBpAOZTeWxh7D1PtTCpv9E6UrcxSAv5Xj/Igr5uQ41GfO0lsymUrOr97
- HhmC5amGYxZdkfqUNmkKFkgOeeKWPJVramFh5e1AM3X6PGBsq3o2jR7m5Ml1J4QX0PbGeLmtOA7
- yngd/xADZWOpPdyx7Ct8DRKjK0JDHxCxvbsmHv90yFHisCKpFxZLVQ8iB1xpufzu7Cs+swjWVUP
- 9mYs5O/eCqzXexCcJUufsZHzMuAtv/Lr56k5ZBOw7g1NupYxVTberQeD667k8hsbBgpwo4L3lSO
- 79NukD4Xmbkc6JrYvSQP0/TkJQn6yQ7iFLGIXU9MJ7VGVLJ4UlvPqFSruSIYy3
-X-Received: by 2002:a17:903:3204:b0:2df:a4d8:57ad with SMTP id
- d9443c01a7336-2f51f2f85dbmr5615655ad.72.1797374270529; 
- Tue, 15 Dec 2026 14:37:50 -0800 (PST)
-X-Received: by 2002:a17:903:3204:b0:2df:a4d8:57ad with SMTP id
- d9443c01a7336-2f51f2f85dbmr5615465ad.72.1797374269984; 
- Tue, 15 Dec 2026 14:37:49 -0800 (PST)
+ bh=uERK016HrBY4lwCaM6ePxDkSKWq9Nte+kb4J5LjRfwc=;
+ b=BVwHN9utINvVHHjCiI2CXY+Onvr6CxtINPdlHokVz3iDZhso8vjHxMwwusQqVPx1Mm
+ +4ITordfLdNtocIMqWzc0mQzaXB7Ti0KMYQL/tdZmsFRfZZEMAhRuNE9i3Fnw66QbTni
+ Cy6jJEriXhttYAlYE4tX+xwcO0ip1kIj34HFALW0MhMZ6hiHk7qeLFlFDr33eymPhaoO
+ PvNNXoxVsYUdSclA2UYLk/3w4fH7yt1Walv59RXRtThNKo5Nt6nAsMyZ4tdiYW873UB7
+ /serSxBjF7uVnCeLWpeUlEq4YkKp7RX2e/x0Pa+L0DFCzGlZuRTE19AMwOTWvAgohBpD
+ ViBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797374273; x=1797979073;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=uERK016HrBY4lwCaM6ePxDkSKWq9Nte+kb4J5LjRfwc=;
+ b=Xgxc4W1GQgAeU4WkeBqs5AejNECdvlre49o+MPDJKY2aro8AuXTXm24kYMBuS7fRi1
+ 0bd+4kHcJSAzG0ERm3NpCIW4evIwi825xuUlTl2725YuDUdffdCH1aJ48Zum5OUN6Tud
+ sKUsHFZG7D60B45zPjx0XPefitaCw2yQSN+f/YGsI0FjxKImxjOpv2X8yOs09Nx2n108
+ 59jUsy2LkSXJctfuVuB8uTrV5S40Wp3Fzf9OfHRwaGtrp9b4WHyJdOmk/YZPKVq0R2VH
+ eINAiLl236QvRoSm0tqyttnHmxKe4LX8QaZJNrLxXi1I7N4AM2R2a/UcwW8T2vF2g/Bn
+ 4qJQ==
+X-Gm-Message-State: AB4q+uHW+LAmqK2RbtbNYFvs+rRe5VrD99m/2WWhFRPTTpokrkqcDD9X
+ xz8UzV3cZM2su+Rvo19zJVa8Hraz8MvSm0J4EF6GkIhP/nntLyrbx7GRxPfOYSzbdIFrZryjAid
+ piSTW+aoFjZgPAsHmNzPLZ6aE2jmyBs39qoHrpwqxlEgIQccjO6Qo12Hn5i/rhNd5p2mkVcBsI+
+ GUn9M=
+X-Gm-Gg: AZFdTZeXLNodgfj1BK3IXnhEWjPP5XslKrH1zvjjz02BFp+CkaMkvmfGgPHqFTwVkve
+ UlWLM4/Vk4Aq1sjn+VUrEwsqc3d1LH78sKMriTr+iUlJSrTIuwfgjg6NMLJb4TrIm/mthncVM74
+ QYOnDYzZxbn/JQMM689aXW4V95YJpe6MELYmkcnbfIHeG2VXyPAenMX7QQ1EzD10WS5IvOyDg/t
+ segv+jc9DxH6TandOHY+js2jyIAjNnV82TTYGG5HXSb5bQIAM9EYbYi+GA1m/eYxWYD+aFZSrNd
+ S2ErIUUlzyR1aWwXXV6N2TVShgB8o4okNOjBuMujrSanURSjJBkOVfC9wcn1U/fuZoGnsYwCJJW
+ tzAFAodz0b6+069tgrrmjYb+EuMStqbMDrbllXklgKJFIEyKEDL3J5roWlolwBB00fnNJiOBgdr
+ o7v/tktpWpnZ6HIWlICSvytxpK4XxM98SPuyboy5sOd9uiCTQyxmJuYCq4xA0O
+X-Received: by 2002:a17:902:da85:b0:2df:35f1:8771 with SMTP id
+ d9443c01a7336-2f51ff03619mr6426555ad.54.1797374272858; 
+ Tue, 15 Dec 2026 14:37:52 -0800 (PST)
+X-Received: by 2002:a17:902:da85:b0:2df:35f1:8771 with SMTP id
+ d9443c01a7336-2f51ff03619mr6426425ad.54.1797374272381; 
+ Tue, 15 Dec 2026 14:37:52 -0800 (PST)
 Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net.
  [67.168.198.145]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f5095e4b3asm28605295ad.8.2026.12.15.14.37.48
+ d9443c01a7336-2f509a28b30sm29602775ad.13.2026.12.15.14.37.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 14:37:49 -0800 (PST)
+ Tue, 15 Dec 2026 14:37:51 -0800 (PST)
 From: Rob Clark <robin.clark@oss.qualcomm.com>
 To: dri-devel@lists.freedesktop.org
 Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
  Jiwoo Kim <arpe1618@gmail.com>, Connor Abbott <cwabbott0@gmail.com>,
  Rob Clark <robin.clark@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK), 
- linux-kernel@vger.kernel.org (open list),
+ Philipp Stanner <phasta@kernel.org>,
  linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK),
- Marijn Suijten <marijn.suijten@somainline.org>,
- Philipp Stanner <phasta@kernel.org>, Sean Paul <sean@poorly.run>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>
-Subject: [PATCH 0/7] drm/msm/gem: Various VM_BIND fixes
-Date: Tue, 15 Dec 2026 14:37:31 -0800
-Message-ID: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
+ linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK), 
+ linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH 1/7] dma-buf/dma-fence: Add cleanup helper
+Date: Tue, 15 Dec 2026 14:37:32 -0800
+Message-ID: <20261215223743.233144-2-robin.clark@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
+References: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfX+RaVOgxFTQGR
- F7NJG/pZ6T/WLSujQjjvqgYHYCDA7Pu26RztMbTpIm5ySvXp2SBXTJ7Om98oe63a2E9x/eZgUTL
- PlZn3v/ziJQP5A6l4qLgKDgWEDWYyZRIp9b8N0OjhC88Lo45bWaM6fUx4XcN+t1RpSkkv3RfopR
- dsMSVRt0XJeapuBbttLkdAUUyVLlQY0EiGqimdy34AlYvZ7ZAse5ME7oCUV7KSwR5RgznQQNw3Q
- JpjQ8SAdCfPINcIeYAxCcyT2CwmM+qQOy1jJ6ldPHpuqooMHBKZuTlgm/WOLB2IWDr1nJN3ar7N
- TJ8ze707xa3x33laXPLPVDFGxfRr8RSc0+71pzZ1pw2Hn+2NGavlNSUn1nz9spFQGTjI/SGSBDt
- kHsIVIf5q8qog0cP7bRlVPjVRn15dOWe4Bod5jWmfNG8Y5KUIol/7wf/TN0ZxD3uKIUOi3ObMHr
- TGPPgeiV0UtjhoabJrg==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b21c13f cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfXyHXRN+OltVYc
+ rNlMJfWkBF8sp+MAH/W0kBbU1n5hXKFdVBjX7lN5NvHGCz/sciA7peHnHqn3/YiI3iVF8W9Izfj
+ JbEQ548Pe8jU5giQycE9S3Nuigbxirs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfX79YszGMdpVUW
+ Ibub5SGjnrp5Spwg2Tj60E6y1fV+F99vJQtI8PW6ptljD8jmXzgyyOEno1UbVIaJJKutNcct9zv
+ pCJRbFh62I0HTmLUY39wYiM2hTMJU5nbjUPTSvfv2eoziICJuA72PmrPAtVNpeI0JOfgv0UFGYQ
+ Q4PPU8KJSbc8Iom2/smCt0SrPMg+KUrKojy4nzEt4OwTmVcC1BxcBVE1zbFOs8xh9dc1Wkbm9R5
+ MAJ+hSZupwLoU/x5PgS11wIbNMpJ7m7MhZurAYF3ohivrD+OJh/XOXlOKWDugaclj/4Lu2M5SC6
+ 0iGQ5q0yuQWMg8Y5VanKZP4HuSaBT6wRRxiFB2kqwCh1ZoYZ0lghF4rXiFi2zq+Xm8gJ2ZUOwcU
+ lMQpAHic4A3sanHLOyMeUBIZkZrxAWsqYpsg1RDN6BazxbZ35EqVosQAYPKXXAOEQE5aPMMcYOa
+ elL9ojUZZjmtFe0veIQ==
+X-Proofpoint-ORIG-GUID: qqsSV5QmUFxrHblvlZQix9irhh_U-Hfg
+X-Authority-Analysis: v=2.4 cv=Cukq4X4D c=1 sm=1 tr=0 ts=6b21c141 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=I43Fi3qS6dOzkz3fjb4A:9
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfX0D18M/rI8IHu
- gH1IBp//3xINVt349Mw0wvKOhrYd6F0xYRToFndEB2o9sRRSYjahOraa0ytb/D4kZyMeWqvRYH9
- fIFNHatxEvK2tsxOXG9xPesF7WmtYkE=
-X-Proofpoint-ORIG-GUID: 6joHiZr_qSQDEkGWCbcZ7c9Yp7Q8tjYA
-X-Proofpoint-GUID: 6joHiZr_qSQDEkGWCbcZ7c9Yp7Q8tjYA
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=nmAfNrW_VNmcky8pOgQA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-GUID: qqsSV5QmUFxrHblvlZQix9irhh_U-Hfg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150090
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -140,34 +139,35 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The first two patches are small additions to dma_fence/sync_file used
-later in the series.
+Make error handling vs refcnting paths easier by allowing a dma_fence to
+be annotated with __free(dma_fence).
 
-Jiwoo Kim (1):
-  drm/msm/gem: Reject VM_BIND of _NO_SHARE objects of other VMs
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+---
+ include/linux/dma-fence.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Rob Clark (6):
-  dma-buf/dma-fence: Add cleanup helper
-  dma-buf/sync-file: Allow split allocation/initialization
-  drm/msm/gem: Split sync_file alloc/init
-  drm/msm/gem: Fix leaked obj in error path cleanup
-  drm/msm/gem: Move unusable status under the VM's lock
-  drm/msm/gem: Add VMA map_fence
-
- drivers/dma-buf/sync_file.c       |  30 +++++-
- drivers/gpu/drm/msm/msm_gem.h     |  46 +++++++--
- drivers/gpu/drm/msm/msm_gem_vma.c | 154 ++++++++++++++++++++++++------
- include/linux/dma-fence.h         |   2 +
- include/linux/sync_file.h         |   2 +
- 5 files changed, 195 insertions(+), 39 deletions(-)
-
+diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+index dd07d128adc3..93c04555495c 100644
+--- a/include/linux/dma-fence.h
++++ b/include/linux/dma-fence.h
+@@ -311,6 +311,8 @@ static inline void dma_fence_put(struct dma_fence *fence)
+ 		kref_put(&fence->refcount, dma_fence_release);
+ }
+ 
++DEFINE_FREE(dma_fence, struct dma_fence *, if (!IS_ERR_OR_NULL(_T)) dma_fence_put(_T))
++
+ /**
+  * dma_fence_get - increases refcount of the fence
+  * @fence: fence to increase refcount of
 -- 
 2.56.1
 
