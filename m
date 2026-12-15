@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C44606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941C0606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDI/jETg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyqCYLR7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB3FF10E2E1;
-	Tue, 15 Dec 2026 17:53:01 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E37CD10E1E1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:52:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F10CE10E1E1;
+	Tue, 15 Dec 2026 17:53:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3C0FF10E1E1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:53:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 046B2600CF;
- Tue, 15 Dec 2026 17:52:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D5D1F00936;
- Tue, 15 Dec 2026 17:52:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id EF5C345833;
+ Tue, 15 Dec 2026 17:53:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7694E1F00936;
+ Tue, 15 Dec 2026 17:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797357174;
- bh=BtWAsZzvCi+R0P7w4Zjed2pYwGH1BC6yubsExzfwVOg=;
+ s=k20260515; t=1797357225;
+ bh=XGAHI11ew5PZkqGoP8bAPOoaLM4EKGFkVT8Uok4tedc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=dDI/jETgualbBUJQypGdrThLwwABSv51laUoQ9RRTRfQfq/B9vDfxnJu9qqz3fxBr
- Dhl9MbfZe2jl7wwMP4PFdrH/iXrQ69k0RlTLZhQnb77xfMORiIgLNwAEyDgQHmfens
- xbs+mFFD0oy7zhXja/v6PQ/cGztfhU8c5Ev8knaFp6vK1iulEJWRWxVY/dk06UmeGg
- HEAz/fqaS5AVezNzLXDRLLD8Cxv/gYueraRDN5V/b2uH2hUdCKLXI+6JSNpTJeOrrZ
- Vtz1RHl0QC2OD8trFHUlBJa4Kh7O54zHrXhwwVC7S3dis52AcHh6HMmZDlB8suGl8R
- +ebyUtsTBgv7g==
-Message-ID: <sashiko-outbox-271186@kernel.org>
+ b=DyqCYLR7WUKh8vloQTvajGpB9OANLFw3LoXXaDcw09cV/Mt5O/WZi8R/Y2T5wSe8f
+ S1XCZgbgCo+tOekeLQmZc8A6cY/iWuomgC+gc+6E/pebN3Q4SyLtWA+mYwK1tssv88
+ dRQwKrA0h+qXMP3duhK2bjXSGqmGZbWWVUEA9nNtQ0Y33mkA1S7JoFdAu3RVHhVjgs
+ 1wuJL17WKqKF/XeEW1cSa2RvWnMxZZ8xdM1Fppo6YlISHs4C0mqTqjw7Lc4hEQCRDu
+ xVsQj2JEyiTEPT0DH0vOhp1+tO53q2cmw9kC0gJ9BOYr7X/M3XnKl3PhaKwcJ3krbF
+ J/SEGp7Ek2KJQ==
+Message-ID: <sashiko-outbox-271187@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 01/12] dt-bindings: iio: adc: add stm32mp2 mdf filter
+Subject: Re: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
 To: "Olivier Moysan" <olivier.moysan@foss.st.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:52:52 +0000
+Date: Tue, 15 Dec 2026 17:53:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,297 +61,426 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 13 potential
 issues to consider:
-- [Medium] dt-bindings: iio: adc: clock-output-names breaks positional
-  CCK clock IDs
-- [Medium] dt-bindings: st,hpf-filter-cutoff-bp has 100x unit and
-  formula scaling error
-- [Medium] dt-bindings: iio: stm32mp25-mdf: inverted io-backends and
-  required st,sitf
-- [Medium] dt-bindings: stm32mp25-mdf uses role-based compatibles and
-  synthetic DAI node
-- [Low] dt-bindings: iio: adc: top-level reg omits items descriptions
-- [Low] dt-bindings: iio: adc: non-canonical property order in required
-  and examples
-- [Low] dt-bindings: iio: adc: sitf/filter use decimal regex and
-  instance reg text
-- [Low] dt-bindings: iio: adc: st,sync uses unconstrained phandle-array
-  in allOf
-- [Low] dt-bindings: iio: adc: st,sitf sets unreachable default on
-  required cell
-- [Low] dt-bindings: mdf-dai io-channels lacks maxItems and has inverted
-  description
-- [Low] dt-bindings: stm32mp25-mdf example uses 4-cell hpdma specifiers
-  instead of 3
+- [High] iio: adc: stm32-mdf: static global clk_hw structs corrupt
+  multi-instance state
+- [High] iio: stm32-mdf: CCK clocks registered before
+  pm_runtime_enable() in probe
+- [Medium] iio: adc: stm32-mdf: NULL deref on duplicate
+  clock-output-names entries
+- [Medium] iio: adc: stm32-mdf: unpopulated clk_data->hws left NULL
+  instead of -ENOENT
+- [Medium] iio: adc: stm32-mdf: stm32_mdf_core_get_cck() returns zero or
+  stale rate
+- [Medium] iio: adc: stm32-mdf: stm32_mdf_core_restore_cck() skips
+  divider restoration
+- [Medium] iio: stm32-mdf: clock provider published before setting
+  CCK0DIR and CCK1DIR
+- [Medium] iio: stm32-mdf: unprotected PROCDIV/CCKDIV writes while clock
+  gen is active
+- [Medium] iio: adc: stm32-mdf: race between kclk rate lock and
+  MDF_CKG_CKGDEN
+- [Low] iio: stm32-mdf: unlocked read of cck_freq_actual in
+  stm32_mdf_core_get_cck()
+- [Low] iio: stm32-mdf: strncmp prefix match and NULL clk_name log in
+  clock setup
+- [Low] iio: stm32-mdf: undisclosed st,interleave activation in core
+  probe
+- [Low] iio: adc: stm32-mdf: STM32_MDF_CCK0/1 macros collide with DT
+  binding
 --
 
-commit 88642ef5a463146d1363a3a0e0264f6c1988ad71
+commit b2604ba9fc4cd88931fb27b7ecb4d8d862b94c74
 Author: Olivier Moysan <olivier.moysan@foss.st.com>
 
-dt-bindings: iio: adc: add stm32mp2 mdf filter
+iio: adc: stm32-mdf: provide cck clocks
 
-This commit adds the Device Tree binding schema and clock ID header for
-the STM32MP2 Multi-function Digital Filter (MDF) ADC.
+This commit registers the MDF CCK divider and CCK0/CCK1 gate clocks with
+the common clock framework and exposes helpers for child drivers to query
+and restore the CCK clock configuration.
 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.y=
-aml b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-> new file mode 100644
-> index 0000000000000..3e1575ba5bc2f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-> @@ -0,0 +1,343 @@
+> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf=
+-core.c
+> index 3a66a86f0aef3..766ed5780c409 100644
+> --- a/drivers/iio/adc/stm32-mdf-core.c
+> +++ b/drivers/iio/adc/stm32-mdf-core.c
 
 [ ... ]
 
-> +  reg:
-> +    minItems: 1
-> +    maxItems: 2
-
-[Severity: Low]
-Should reg list items with a description for each of the two register
-regions?  The example provides two distinct ranges, so without an items
-list their roles and required order are undocumented (keeping minItems: 1
-if the second region is optional).
-
+> @@ -195,6 +216,20 @@ int stm32_mdf_core_trigger(struct stm32_mdf *mdf)
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_trigger, "stm32-mdf-adc");
+> =20
+> +/**
+> + * stm32_mdf_core_get_cck() - Get the configured CCK frequency
+> + * @mdf: MDF instance
+> + *
+> + * Return: The actual CCK frequency, in Hz.
+> + */
+> +unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_priv *priv =3D to_stm32_mdf_priv(mdf);
 > +
-> +  clocks:
-> +    maxItems: 1
+> +	return priv->cck_freq_actual;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_get_cck, "stm32-mdf-adc");
 > +
-> +  "#clock-cells":
-> +    const: 1
-> +    description: |
-> +      Clock ID from dt-bindings/clock/st,stm32mp25-mdf.h. CCK0 and CCK1 =
-can
-> +      operate as MDF clock inputs or outputs. CLK_SITFn identifies the i=
-nternal
-> +      serial clock mux for SITFn, which can select CCK0 or CCK1. The res=
-et
-> +      parent is CCK0.
-> +
-> +  clock-output-names:
-> +    description: |
-> +      CCK0 and CCK1 are optional output clocks, which share the same clo=
-ck frequency,
-> +      but can be gated independently to save power.
-> +    minItems: 1
-> +    uniqueItems: true
-> +    items:
-> +      - enum: [cck0, cck1]
-> +      - const: cck1
 
 [Severity: Medium]
-Does repurposing clock-output-names as an output-enable selector break
-positional clock ID lookup?
+Can stm32_mdf_core_get_cck() return zero or a stale rate?
 
-STM32_MDF_CCK0 is 0 and STM32_MDF_CCK1 is 1, and of_clk_get_parent_name()
-in drivers/clk/clk.c indexes clock-output-names by clkspec.args[0] when
-clock-indices is absent.  Enabling only CCK1 with clock-output-names =3D
-"cck1" places "cck1" at index 0 (STM32_MDF_CCK0) and leaves STM32_MDF_CCK1
-unresolved.
+priv->cck_freq_actual is zero-initialized and only written inside
+stm32_mdf_core_cck_divider_set_rate().  Before any divider change, or when
+clk_set_rate() bails out early because the requested rate already matches
+the current recalculated rate, .set_rate() is skipped and this returns 0.
 
-Fixed names "cck0" and "cck1" also collide across multiple MDF instances,
-and clocks has maxItems: 1 with no way to describe external CCK0/CCK1
-input clocks mentioned under #clock-cells.  A dedicated vendor property
-should be used to configure CCK output direction instead.
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - ranges
-> +  - clocks
-> +  - "#address-cells"
-> +  - "#size-cells"
+When parent priv->kclk changes rate, clk_change_rate() ignores errors from
+.set_rate() and updates core->rate via clk_recalc(), leaving
+priv->cck_freq_actual stale if .set_rate() fails, or overwriting it with
+the drifted rate if .set_rate() succeeds.  Querying the live rate via
+clk_hw_get_rate() (and storing any expected target rate separately if drift
+detection is needed) avoids this divergence.
 
 [Severity: Low]
-Should required: and the examples follow the canonical property order
-(compatible, reg, clocks, interrupts)?  Here ranges appears between reg
-and clocks; in the example, mdf1 places ranges before reg and
-#address-cells/#size-cells before clocks, and both filter0 and filter@104
-place #io-channel-cells between reg and interrupts.
+Is this read of priv->cck_freq_actual a data race with
+stm32_mdf_core_cck_divider_set_rate()?
+
+stm32_mdf_core_cck_divider_set_rate() writes priv->cck_freq_actual under
+the CCF prepare_lock, while stm32_mdf_core_get_cck() reads it without any
+lock or READ_ONCE()/WRITE_ONCE().  Querying CCF directly or synchronizing
+the accesses would avoid the KCSAN data race.
 
 [ ... ]
 
-> +patternProperties:
-> +  "^sitf@[0-9]+$":
-> +    type: object
-> +    description: |
-> +      Serial interface configuration, managed by the MDF core. Pin contr=
-ol
-> +      states for the serial interface pins belong to the MDF parent node.
+> @@ -234,6 +269,33 @@ void stm32_mdf_core_unlock_kclk_rate(struct stm32_md=
+f *mdf)
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_unlock_kclk_rate, "stm32-mdf-ad=
+c");
+> =20
+> +/**
+> + * stm32_mdf_core_restore_cck() - Restore the MDF kernel clock rate
+> + * @mdf: MDF instance
+> + *
+> + * Set the kernel clock to the rate recorded when the MDF core was probe=
+d.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_priv *priv =3D to_stm32_mdf_priv(mdf);
+> +	struct device *dev =3D priv->dev;
+> +	int ret;
 > +
-> +    properties:
-> +      reg:
-> +        description: Specify the SITF serial interface instance
-> +        maxItems: 1
-
-[Severity: Low]
-Should ^sitf@[0-9]+$ and ^filter@[0-9]+$ use [0-9a-f]+ for hexadecimal
-MMIO unit addresses, and describe reg as a register offset and size rather
-than an instance index?  With #size-cells =3D 1 and ranges, reg encodes an
-MMIO range (such as <0x300 0x4> and <0x84 0x70>), and decimal-only regexes
-would reject hex offsets containing a-f.
-
-[ ... ]
-
-> +  "^filter@[0-9]+$":
-> +    type: object
-> +    description: Digital filter path child node
+> +	ret =3D clk_set_rate(priv->kclk, priv->kclk_rate_hz);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to change kernel clock rate from [%lu]Hz to [%lu]=
+Hz: [%d]\n",
+> +			clk_get_rate(priv->kclk), priv->kclk_rate_hz, ret);
+> +		return ret;
+> +	}
 > +
-> +    properties:
-> +      compatible:
-> +        enum:
-> +          - st,stm32mp25-mdf-dmic
-> +          - st,stm32mp25-mdf-adc
+> +	dev_dbg(dev, "MDF kernel clock rate changed to [%lu]Hz.\n", priv->kclk_=
+rate_hz);
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_restore_cck, "stm32-mdf-adc");
+> +
 
 [Severity: Medium]
-As reported by Conor Dooley on v2 [1], do st,stm32mp25-mdf-dmic and
-st,stm32mp25-mdf-adc describe different Linux use cases for the exact same
-filter hardware rather than different hardware?  The binding also retains
-the synthetic mdf-dai child node (with compatible st,stm32mp25-mdf-dai and
-io-channels pointing back to its own parent filter0 node) purely to probe
-a Linux platform driver.
+Can stm32_mdf_core_restore_cck() silently overclock CCK above
+STM32_MDF_MAX_CCK_RATE or leave it at the wrong frequency?
 
-In addition, #size-cells =3D 1 and ranges still require raw MMIO offsets and
-sizes instead of logical instance numbers with #size-cells =3D 0, and the
-mixed audio/analog example sharing sitf5 remains unsplit.
-
-[ ... ]
-
-> +      st,hpf-filter-cutoff-bp:
-> +        description: |
-> +          High Pass Filter (HPF) cut-off frequency expressed as a fracti=
-on of the PCM sampling rate.
-> +          Cut-off frequency =3D st,hpf-filter-cutoff-bp x Fpcm / 10000.
-> +          If this property is not defined the HPF is disabled.
-> +        enum: [625, 1250, 2500, 9500]
+This only restores priv->kclk without adjusting PROCDIV or CCKDIV.  When
+kclk is raised while MDF_CKGCR_REG holds smaller dividers, clk_calc_subtree=
+()
+recalculates the child rate without calling .determine_rate(), and
+clk_change_rate() ignores the -EINVAL returned by
+stm32_mdf_core_cck_set_rate() if the resulting rate exceeds 25 MHz.  The
+call still returns 0 with MDF_CKGCR_REG unchanged and priv->cck_freq_actual
+stale.
 
 [Severity: Medium]
-Is st,hpf-filter-cutoff-bp off by a factor of 100?
+Can stm32_mdf_core_restore_cck() race with MDF_CKG_CKGDEN enable/disable in
+stm32_mdf_core_start_mdf() and stm32_mdf_core_stop_mdf()?
 
-Dividing 9500 by 10000 gives a cut-off frequency of 0.95 * Fpcm, which
-exceeds the 0.5 * Fpcm Nyquist limit.  The hardware HPF cut-off ratios are
-0.000625 to 0.0095 * Fpcm (parts per million, not basis points), so using
-the -bp suffix and / 10000 bakes a 100x scaling error into the DT ABI.
+stm32_mdf_core_start_mdf() sets MDF_CKG_CKGDEN before calling
+clk_rate_exclusive_get(priv->kclk), and stm32_mdf_core_stop_mdf() calls
+clk_rate_exclusive_put(priv->kclk) before clearing MDF_CKG_CKGDEN.  Because
+stm32_mdf_core_restore_cck() does not hold priv->state_lock, a concurrent
+call can change priv->kclk while the clock generator is active:
 
-> +
-> +      st,sync:
-> +        description:
-> +          Synchronize to another filter.
-> +          Must contain the phandle of the filter providing the synchroni=
-zation.
-> +        allOf:
-> +          - $ref: /schemas/types.yaml#/definitions/phandle-array
-> +          - maxItems: 1
+CPU0                                    CPU1
+stm32_mdf_core_start_mdf()
+  regmap_set_bits(..., MDF_CKG_CKGDEN)
+                                        stm32_mdf_core_restore_cck()
+                                          clk_set_rate(priv->kclk, ...)
+                                            <-- kclk changes while active
+  clk_rate_exclusive_get(priv->kclk)
 
-[Severity: Low]
-Can st,sync use $ref: /schemas/types.yaml#/definitions/phandle directly?
-Wrapping phandle-array in allOf without an inner items constraint allows
-arbitrary trailing specifier cells (such as <&filter0 1 2 3>) to pass
-validation.
-
-> +
-> +      st,sitf:
-> +        $ref: /schemas/types.yaml#/definitions/phandle-array
-> +        items:
-> +          - items:
-> +              - description: Phandle of the serial interface connected t=
-o the digital filter
-> +              - description: |
-> +                  The phandle's argument selects the bitstream on the fa=
-lling or rising edge
-> +                  of the serial interface clock:
-> +                  - 0: rising edge
-> +                  - 1: falling edge
-> +                enum: [0, 1]
-> +                default: 0
-> +        description:
-> +          Should be phandle/bitstream pair.
-
-[Severity: Low]
-Can the default: 0 on the second cell of st,sitf ever take effect?
-List-form items without minItems: 1 requires both cells to be present, so
-omitting the clock-edge cell is rejected by schema validation and default:
-0 is unreachable.
+Calling clk_rate_exclusive_get() before setting MDF_CKG_CKGDEN (releasing
+it on error) and clk_rate_exclusive_put() after clearing MDF_CKG_CKGDEN
+closes both windows.
 
 [ ... ]
 
-> +          io-channels:
-> +            description:
-> +              From common IIO binding. Used to pipe external sigma delta
-> +              modulator or internal ADC output to MDF channel.
-
-[Severity: Low]
-Is this io-channels description inverted for mdf-dai, and should it have
-maxItems: 1?  External modulators and internal ADC backends connect via
-io-backends on channel@, whereas mdf-dai consumes a single parent MDF
-filter IIO channel (as shown by io-channels =3D <&filter0 0> in the
-example).
-
-[ ... ]
-
-> +    required:
-> +      - compatible
-> +      - reg
-> +      - interrupts
-> +      - dmas
-> +      - dma-names
-> +      - "#io-channel-cells"
-> +      - "#address-cells"
-> +      - "#size-cells"
-> +      - st,sitf
+> +static int stm32_mdf_core_cck_divider_set_rate(struct stm32_mdf_priv *pr=
+iv, unsigned long rate,
+> +					       unsigned long parent_rate)
+> +{
+> +	struct device *dev =3D priv->dev;
+> +	unsigned long procdiv;
+> +	unsigned int cckdiv;
+> +	int ret;
 > +
-> +    patternProperties:
-> +      "^channel@([0-7])$":
-> +        type: object
-> +        $ref: adc.yaml
-> +        description: Represents the external channel which is connected =
-to the MDF.
+> +	ret =3D stm32_mdf_core_cck_dividers(dev, rate, parent_rate, &procdiv, &=
+cckdiv);
+> +	if (ret)
+> +		return ret;
 > +
-> +        properties:
-> +          reg:
-> +            maximum: 7
+> +	/* Configure CKGCR register */
+> +	dev_dbg(dev, "Set MDF dividers: CCKDIV [%u], PROCDIV [%lu]\n", cckdiv, =
+procdiv);
+> +	ret =3D regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+> +				 MDF_CKG_CCKDIV_MASK | MDF_CKG_PROCDIV_MASK,
+> +				 FIELD_PREP(MDF_CKG_CCKDIV_MASK, cckdiv - 1) |
+> +				 FIELD_PREP(MDF_CKG_PROCDIV_MASK, procdiv - 1));
+> +	if (!ret)
+> +		priv->cck_freq_actual =3D DIV_ROUND_CLOSEST(parent_rate, procdiv * cck=
+div);
 > +
-> +          io-backends:
-> +            description:
-> +              Used to pipe external sigma delta modulator or internal AD=
-C backend to MDF
-> +              channel.
-> +            maxItems: 1
+> +	return ret;
+> +}
 
 [Severity: Medium]
-As reported by Conor Dooley on v2 [2], does requiring st,sitf on every
-filter node and modeling external modulators or the internal STM32 ADC as
-io-backends of the MDF channel conflict with the internal ADC data path?
+Can an external consumer reprogram PROCDIV and CCKDIV while the MDF clock
+generator is active?
 
-In the IIO backend model, the analog converter/modulator is the frontend
-referencing the digital capture/filter engine as its io-backends provider,
-and st,stm32-adc.yaml does not provide #io-backend-cells.  In addition,
-internal ADC inputs (ADCITF1/ADCITF2) bypass SITFx, so unconditionally
-requiring st,sitf contradicts the internal ADC use case described here.
+stm32_mdf_core_start_mdf() calls clk_rate_exclusive_get(priv->kclk), but
+CCF's clk_core_rate_protect() only propagates upward to parents, not
+downward to child clk_cck.  A clk_set_rate() call on cck0 or cck1 therefore
+reaches stm32_mdf_core_cck_divider_set_rate() while MDF_CKG_CKGDEN and
+MDF_CKG_ACTIVE are set, glitching live fproc/cck clocks or desynchronizing
+the REGCACHE_FLAT cache from hardware if divider writes are ignored while
+active.
+
+Because stm32_mdf_core_start_mdf() holds priv->state_lock across
+clk_rate_exclusive_get() (which acquires CCF prepare_lock), clk_cck_ops
+must not take priv->state_lock; rate-protecting clk_cck itself (which also
+propagates up to kclk) or rejecting updates while MDF_CKG_CKGDEN/ACTIVE is
+set avoids an ABBA deadlock.
 
 [ ... ]
 
-> +      filter0: filter@84 {
-> +        compatible =3D "st,stm32mp25-mdf-dmic";
-> +        reg =3D <0x84 0x70>;
-> +        #io-channel-cells =3D <1>;
-> +        interrupts =3D <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
-> +        dmas =3D <&hpdma 63 0x63 0x12 0>;
-> +        dma-names =3D "rx";
+> +static struct clk_mdf_cck clk_cck;
+
+[ ... ]
+
+> +static struct clk_cckx_gate clk_cck0 =3D {
+> +	.map_offset =3D MDF_CKGCR_REG,
+> +	.bit_idx =3D 1,
+> +};
+> +
+> +static struct clk_cckx_gate clk_cck1 =3D {
+> +	.map_offset =3D MDF_CKGCR_REG,
+> +	.bit_idx =3D 2,
+> +};
+> +
+> +static int stm32_mdf_core_register_clock_provider(struct platform_device=
+ *pdev,
+> +						  struct stm32_mdf_priv *priv)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct device_node *node =3D dev_of_node(dev);
+> +	struct clk_hw_onecell_data *clk_data;
+> +	struct property *prop;
+> +	const char *clk_name;
+> +	u32 ckgcr =3D 0;
+> +	int index =3D 0, ret, clk_id;
+> +	struct clk_hw *mdf_hw[] =3D { &clk_cck0.hw, &clk_cck1.hw };
+> +	struct clk_cckx_gate *gate;
+> +
+> +	clk_cck.hw.init =3D CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_=
+data, &clk_cck_ops, 0);
+> +	clk_cck0.hw.init =3D CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_c=
+ckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+> +	clk_cck1.hw.init =3D CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_c=
+ckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+> +
+> +	clk_cck.priv =3D priv;
+> +
+> +	ret =3D devm_clk_hw_register(dev, &clk_cck.hw);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register clk_cck");
+
+[Severity: High]
+Can probing a second MDF instance corrupt the first instance's clocks and
+cause a use-after-free?
+
+clk_cck, clk_cck0, and clk_cck1 are file-scope globals with hardcoded CCF
+names.  When a second instance probes, it overwrites clk_cck.priv and
+hw.init on the live first instance before devm_clk_hw_register() fails with
+-EEXIST on the duplicate name.  On that error path, __clk_register() clears
+hw->clk and hw->core to NULL on the shared struct, and devres frees the
+second instance's priv.  Subsequent CCF callbacks on the first instance
+then dereference the freed priv (use-after-free), and unbinding the first
+instance silently skips clk_unregister(NULL), leaking its clk_core.
+
+Concurrent probes also race unsynchronized on these globals.  Even with a
+single instance, assigning CLK_HW_INIT_HW() before the loop leaves a
+dangling stack compound-literal pointer in global hw.init if cck0 or cck1
+is omitted from clock-output-names.  Allocating clk_mdf_cck and
+clk_cckx_gate per device with device-scoped names and initializing hw.init
+just before registration avoids all three issues.
+
+> +	clk_data =3D devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX=
+_CCK), GFP_KERNEL);
+> +	if (!clk_data)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Set num to max number of clock. This allows any clocks indice below =
+maximum in
+> +	 * of_clk_hw_onecell_get, whatever the actual number of providers.
+> +	 */
+> +	clk_data->num =3D STM32_MDF_MAX_CCK;
+
+[Severity: Medium]
+Should unpopulated slots in clk_data->hws[] be initialized to
+ERR_PTR(-ENOENT)?
+
+Because devm_kzalloc() leaves unused entries NULL while clk_data->num is
+STM32_MDF_MAX_CCK, a consumer looking up an omitted cck0 or cck1 gets NULL
+from of_clk_hw_onecell_get() -> clk_hw_create_clk().  Consumers checking
+IS_ERR() then treat it as a valid dummy clock instead of reporting a
+missing clock.
+
+> +	of_property_for_each_string(node, "clock-output-names", prop, clk_name)=
+ {
+> +		if (index >=3D STM32_MDF_MAX_CCK) {
+> +			dev_err(dev, "Too many cck providers defined\n");
+> +			return -EINVAL;
+> +		}
+> +
+> +		if (!strncmp(clk_name, "cck0", 4)) {
+> +			clk_id =3D 0;
+> +		} else if (!strncmp(clk_name, "cck1", 4)) {
+> +			clk_id =3D 1;
+> +		} else {
+> +			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
+> +			return -EINVAL;
+> +		}
+> +
+> +		gate =3D to_clk_cckx_gate(mdf_hw[clk_id]);
+> +		gate->map =3D priv->regmap;
+> +
+> +		ret =3D devm_clk_hw_register(dev, mdf_hw[clk_id]);
+
+[Severity: Medium]
+Can duplicate entries in clock-output-names trigger a NULL pointer
+dereference in __clk_register()?
+
+If clock-output-names lists two entries mapping to the same clk_id (such as
+"cck0", "cck0"), the first devm_clk_hw_register() clears hw->init to NULL,
+and the second call dereferences init->name unconditionally in
+__clk_register().  Checking whether clk_data->hws[clk_id] is already
+populated and returning -EINVAL prevents this.
+
+[ ... ]
+
+> +	ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_dat=
+a);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to add %s clock provider: %d\n",
+> +			clk_name ? clk_name : "", ret);
+> +		return ret;
+> +	}
 
 [Severity: Low]
-Should both example filter nodes pass 3 DMA specifier cells to &hpdma
-instead of 4?  Documentation/devicetree/bindings/dma/stm32/st,stm32-dma3.ya=
-ml
-and arch/arm64/boot/dts/st/stm32mp251.dtsi define #dma-cells =3D <3> for
-hpdma.
+Will clk_name always be NULL here?
 
-[1] https://lore.kernel.org/r/20261123-barbecue-trickily-4ae8d9f01b3d@spud
-[2] https://lore.kernel.org/r/20261119-stick-armored-64cd8e1cea62@spud
+The of_property_for_each_string() loop has no break, so it exits only when
+clk_name is NULL and this error message always prints an empty name.  Also,
+using strcmp() instead of strncmp(..., 4) in the loop above would reject
+invalid suffixed names like "cck0_bad".
+
+> +	/* Configure CKGCR register */
+> +	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+> +				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
+> +}
+
+[Severity: Medium]
+Should MDF_CKG_CCK0DIR and MDF_CKG_CCK1DIR be configured before calling
+devm_of_clk_add_hw_provider()?
+
+of_clk_add_hw_provider() immediately publishes the provider and calls
+of_clk_set_defaults() to apply DT assigned-clocks, so consumers can
+configure and enable CCK0/CCK1 while the pins are still in their reset
+input direction.  Programming MDF_CKGCR_REG first also avoids leaving a
+published provider if the register update fails.
+
+[ ... ]
+
+> @@ -412,6 +733,13 @@ static int stm32_mdf_core_probe(struct platform_devi=
+ce *pdev)
+>  		return ret;
+> =20
+>  	priv->kclk_rate_hz =3D clk_get_rate(priv->kclk);
+> +	ret =3D stm32_mdf_core_register_clock_provider(pdev, priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D stm32_mdf_core_configure_interleave(priv);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Does registering the CCK clocks before pm_runtime_enable(dev) disable CCF
+runtime PM management for them?
+
+__clk_register() -> clk_pm_runtime_init() checks pm_runtime_enabled(dev)
+once at registration time.  Because pm_runtime_enable(dev) runs later in
+stm32_mdf_core_probe(), core->rpm_enabled stays false and
+clk_pm_runtime_get() becomes a no-op.  Once probe calls pm_runtime_put(dev),
+subsequent clock operations access MDF_CKGCR_REG via priv->regmap while the
+MDF device and its power domain may be runtime-suspended.  Enabling runtime
+PM before registering the clocks lets CCF manage it properly.
+
+[Severity: Low]
+Does the call to stm32_mdf_core_configure_interleave() belong in commit
+"iio: adc: stm32-mdf: add core registration" instead?
+
+The commit message only describes CCK clock registration and helpers, yet
+this also activates st,interleave DT parsing and MDF_GCR_ILVNB_MASK
+programming for a static function that was left unused in the preceding
+commit.
+
+> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+> index 7e1056ad2d079..f870d9c811699 100644
+> --- a/drivers/iio/adc/stm32-mdf.h
+> +++ b/drivers/iio/adc/stm32-mdf.h
+> @@ -177,6 +177,9 @@
+> =20
+>  #define STM32MP25_MDF_IPIDR_NUMBER 0x00110032
+> =20
+> +#define STM32_MDF_CCK0 "clk_cck0"
+> +#define STM32_MDF_CCK1 "clk_cck1"
+> +
+
+[Severity: Low]
+Do STM32_MDF_CCK0 and STM32_MDF_CCK1 collide with the integer clock ID
+macros in include/dt-bindings/clock/st,stm32mp25-mdf.h?
+
+Commit "dt-bindings: iio: adc: add stm32mp2 mdf filter" defines those exact
+macro names as 0 and 1, so any source file including both headers would hit
+redefinition errors and mismatched expansions.  Using distinct names such
+as STM32_MDF_CCK0_NAME and STM32_MDF_CCK1_NAME avoids the collision.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
-df_v2-v3-0-62589170d6fd@foss.st.com?part=3D1
+df_v2-v3-0-62589170d6fd@foss.st.com?part=3D3
