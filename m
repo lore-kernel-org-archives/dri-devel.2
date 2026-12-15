@@ -2,45 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA799606A329
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FF8606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkUc3j5P
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MHfboUH2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26E3511200D;
-	Tue, 15 Dec 2026 15:11:24 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8728710FFE8;
- Tue, 15 Dec 2026 15:11:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7E2E062543;
- Tue, 15 Dec 2026 15:11:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673F41F01564;
- Tue, 15 Dec 2026 15:11:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797347476;
- bh=Z9butDY6LZQH2taXRTkKv3W2Yp3KtGzqXh0Ref+6uk4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=bkUc3j5PPG1yzbY4xCKQsnIiVHIr5m+BKlrYY+M0X4L+aVTXBzI3/2iXyHacw/mbr
- qaqrePtY0o8lJUn4ifOLRJl6JJVeCpgelVqpkx1NOSC5sMX1NuLl77ZRSCDI+h2ssb
- pBUQOT/ZO1Lsbq/meMXm0R7sBGxuOdE78ma7w/INr449JfOYh/APtCf9cYiQ+LDtoH
- fTp05u5Qapbg20AZMwWCb/ds0hTr3ErHDQdecmN+ubAzoTczwU7UdXT4mGbNhvTcug
- WNHdZWkUPgy1m/CVanSND1fnWFgmNrfNlDf3ziH+y7Ck8Y3Xd0qfRPzMuWvuKPJtdr
- rzdpuD7Lin3yA==
-Message-ID: <sashiko-outbox-270913@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 06/11] drm/i915/cursor: Program the cursor 3x3 CSC
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215143558.3437547-7-chaitanya.kumar.borah@intel.com>
-References: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
- <20261215143558.3437547-7-chaitanya.kumar.borah@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1D0010E902;
+	Tue, 15 Dec 2026 15:12:36 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D808F10E2D0;
+ Tue, 15 Dec 2026 15:12:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797347550; x=1828883550;
+ h=mime-version:content-transfer-encoding:in-reply-to:
+ references:subject:from:cc:to:date:message-id;
+ bh=zKhl6FiiZpHw8WK2C/92kFIH2tdobMUBs2xjasyko/s=;
+ b=MHfboUH22WwLi7a5j7Y+y2G5yYU55xHh4ED2OR+IW4NxA+oJZeVbBxWS
+ 4UOCqVKakSeLvIsQ1m7X88iS4xi7xzdocUwzcFMg5D22AWk1gHXu4Kvqk
+ nxKDqMM18mmdl4AbgeAUL+jJGqbVAOl0CXwB0cWrBKUDjFrqHYrS0Gc30
+ dwSh0rcVacB9Y1WxeJYumLk3gLffX/rJeXbwWmJLeYDsO+4VUvQIDWpzQ
+ vbqcpFaSLT/I4FsqLNXal5oJR3KkaKKjED90yp/FKSXba5g4tVqQuiCc7
+ sLPk9VEPx6EoSR1OypvQVfvUXuq1MW+8+/3BGKxY/eSnnmNUXeOrZnmkm A==;
+X-CSE-ConnectionGUID: bDjD3WiDSyujeiDlipqgUw==
+X-CSE-MsgGUID: KMoYlI1tS9ybSYVqlVMRow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6296790"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6296790"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 07:12:22 -0800
+X-CSE-ConnectionGUID: WoCw9wchR7mg5XKSRwDaHA==
+X-CSE-MsgGUID: l10VVKZNR1ONkjG0AA47Lw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17135522"
+Received: from slindbla-desk.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.69])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 07:12:16 -0800
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:11:14 +0000
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
+References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
+ <e97d0efc-a6de-4060-be48-c2ca128461b1@amd.com>
+ <179490363459.14567.17741084775869143840@jlahtine-mobl>
+ <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
+ <axgqFgwcrnPY1wmI@phenom.ffwll.local>
+ <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
+ <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
+ <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
+ <179681627134.87011.16250073802184723229@jlahtine-mobl>
+ <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
+Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
+From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Cc: David Airlie <airlied@gmail.com>,
+ Mika Kuoppala <mika.kuoppala@linux.intel.com>, intel-xe@lists.freedesktop.org,
+ matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
+ gustavo.sousa@intel.com, jan.maslak@intel.com,
+ dominik.karol.piatkowski@intel.com, rodrigo.vivi@intel.com,
+ andrzej.hajda@intel.com, matthew.auld@intel.com, maciej.patelczyk@intel.com,
+ gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
+ dri-devel@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>,
+ Dominik Grzegorzek <dominik.grzegorzek@intel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>
+Date: Tue, 15 Dec 2026 17:12:12 +0200
+Message-ID: <179734753286.142857.15969812248733817544@jlahtine-mobl>
+User-Agent: alot/0.13.dev2+g40c57d620
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,83 +82,54 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915: signed int shift overflow in
-  intel_color_load_cursor_csc_matrix()
---
+Quoting David Hildenbrand (Arm) (2026-12-15 12:34:41)
+> On 12/9/26 12:37, Joonas Lahtinen wrote:
+> > Quoting Christian K=C3=B6nig (2026-12-09 11:05:17)
+> >> On 12/8/26 17:37, David Hildenbrand (Arm) wrote:
+> >>>
+> >>> Yeah, but that's usually a setup error.
+> >>
+> >> Unfortunately not, for an acceleration/GPU debugger some of those are =
+actually a perfectly valid use case.
+> >>
+> >> For example shaders and IBs are often made read-only by the applicatio=
+n after compiling is done to catch accidentally modifying them. But debugge=
+rs still want to poke break points into them.
+>=20
+> Really, if the user (through the mmao'ed file) doesn't have write permiss=
+ion
+> then no write should be performed on behalf of the user.
+>=20
+> What you are describing is what MAP_PRIVATE is for: just like debuggers n=
+ot
+> modifying your read-only bash executable when you intend to debug bash.
+>=20
+> There is simply no scenario where writing to a read-only file is valid. I=
+t just
+> doesn't make any sense, and that's not how it works anywhere else in MM.
+>=20
+> "catch accidentally modifying them" and "debuggers still want to poke bre=
+ak
+> points into them" just isn't possible unless you support some form of
+> MAP_PRIVATE where we do exactly that: not modify the actual file but some
+> private temporary copy.
 
-commit 73e35c8d682dfafecf76314a5304bf18c4620dda
-Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+It seems like I may have misunderstood the ptrace() capabilities to be
+more than they really actually are.
 
-drm/i915/cursor: Program the cursor 3x3 CSC
+If ptrace() will not write to read-only MAP_SHARED, we absolutely don't
+need to or want to do that either.
 
-This commit adds programming for the cursor 3x3 CSC matrix coefficients
-from the plane color pipeline state and enables the cursor CSC in CURCNTR
-when a CTM is configured.
+If we're only using MAP_PRIVATE mappings then, would access_process_vm()
+and/or access_remote_vm() with FOLL_FORCE | FOLL_WRITE then be an OK
+way to facilitate those GPU breakpoint modifications?
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm=
-/i915/display/intel_color.c
-> index e4e0d550495d5..97ec07ae6d89d 100644
-> --- a/drivers/gpu/drm/i915/display/intel_color.c
-> +++ b/drivers/gpu/drm/i915/display/intel_color.c
-
-[ ... ]
-
-> @@ -3970,6 +3971,35 @@ xelpd_load_plane_csc_matrix(struct intel_dsb *dsb,
->  			   ctm_to_twos_complement(input[11], 0, 12));
->  }
-> =20
-> +static void
-> +intel_color_load_cursor_csc_matrix(struct intel_dsb *dsb,
-> +				   const struct intel_plane_state *plane_state)
-> +{
-> +	struct intel_display *display =3D to_intel_display(plane_state);
-> +	enum pipe pipe =3D to_intel_plane(plane_state->uapi.plane)->pipe;
-> +	const struct drm_color_ctm *ctm =3D plane_state->hw.ctm->data;
-> +	u16 coeffs[9];
-> +	int i;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(coeffs); i++)
-> +		coeffs[i] =3D ctm_to_csc_coeff(ctm->matrix[i]);
-> +
-> +	intel_de_write_dsb(display, dsb, CUR_CSC_COEFF(display, pipe, 0),
-> +			   coeffs[0] << 16 | coeffs[1]);
-> +	intel_de_write_dsb(display, dsb, CUR_CSC_COEFF(display, pipe, 1),
-> +			   coeffs[2] << 16);
-> +
-> +	intel_de_write_dsb(display, dsb, CUR_CSC_COEFF(display, pipe, 2),
-> +			   coeffs[3] << 16 | coeffs[4]);
-> +	intel_de_write_dsb(display, dsb, CUR_CSC_COEFF(display, pipe, 3),
-> +			   coeffs[5] << 16);
-> +
-> +	intel_de_write_dsb(display, dsb, CUR_CSC_COEFF(display, pipe, 4),
-> +			   coeffs[6] << 16 | coeffs[7]);
-> +	intel_de_write_dsb(display, dsb, CUR_CSC_COEFF(display, pipe, 5),
-> +			   coeffs[8] << 16);
-> +}
-
-[Severity: Low]
-Can shifting coeffs[] left by 16 cause a signed int shift overflow?
-
-coeffs[] is declared as u16, so integer promotion widens the left operand
-to signed int before << 16.  Whenever userspace supplies a negative CTM
-entry (standard in 3x3 gamut conversion matrices), ctm_to_csc_coeff()
-sets bit 15, shifting into the sign bit of int.
-
-Under CONFIG_UBSAN_SHIFT, this triggers a shift-out-of-bounds splat (or a
-trap under CONFIG_UBSAN_TRAP / panic_on_warn).  Declaring coeffs as u32
-or casting the shifted operand to u32 avoids the undefined shift.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215143558.3437=
-547-1-chaitanya.kumar.borah@intel.com?part=3D6
+Regards, Joonas
