@@ -2,49 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEC5606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 09:45:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB37606A321
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 09:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=u3lwlCsL
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dqUYiqpF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA82C10FCF3;
-	Tue, 15 Dec 2026 09:45:25 +0000 (UTC)
-Received: from mail-244105.protonmail.ch (mail-244105.protonmail.ch
- [109.224.244.105])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B91D510FCF3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:45:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1797327913; x=1797587113;
- bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=u3lwlCsLTWGmomjafvmQ0oxnMxw77Rfq9uh7OeCVxowfrpe9gi3BruVdaFIhZS/dy
- DhdN43spwnW6OPBWEp5Uob5wqmgAQJhuiggiDkZsUVbUjJlNSQM1k0DcNHQfwiRBVo
- Fi2LRGSOsF/72jks61/vhkrHZ2VNtUSz3QDjoyI5J4q0KGjK7CxfMAdnsLPQcfxKA+
- A+Qn3gXNjj7e54iqZ6yDtw7l5WABhiIqzGm15cA/kaSm9JnHjnGVBR9nJ6ckKPR6hK
- ztTB8a5wa1jD3kYEtkSSmYRr5HUlokmgPuNzF6bgIdM0RKBV0zqS1MYwTjX+2vesNW
- XvAbCh369476Q==
-Date: Tue, 15 Dec 2026 09:45:07 +0000
-To: karpacho8@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org,
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] drm/mediatek: Two fixes for the bind order
-Message-ID: <003Ve9X5HMqE_QwlbdSQu7CJg4BiNHisQpFIImsuC56JnYdPYm5_dbv3aKjXc6-GFAl1NQwmqyEiUCLSEdjR41R2NWI9CryyEaACcOEqcY8=@protonmail.com>
-In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5d5b966728222a6dd2c426eda99eeb9639723d7b
+	by gabe.freedesktop.org (Postfix) with ESMTP id 00D8610FCF8;
+	Tue, 15 Dec 2026 09:45:47 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6402610FCF8
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 09:45:40 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 5C18FC08CA6;
+ Tue, 15 Dec 2026 09:45:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id B40BF60080;
+ Tue, 15 Dec 2026 09:45:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 039E2103C1C44; Tue, 15 Dec 2026 10:45:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797327937; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=PT1MpdwsZBfXlihjpqxjDajn+bfRx2+xWv+IgnOCFyU=;
+ b=dqUYiqpFRiCmC9G2jJE/XDILH6YORfHPEeOvZMRXkWvLq/R6x9IwtKCqECBcsAAV7Xx/Vq
+ 8ORlw4JqyyrHJFRMY/lSN+lNPHAHwk4JB/XmiVUiQ66MTaxpkURp2L36yBWREwQzx4HXQU
+ uSx3SI7WMJ9luCgcZnfB6qgwGg1vVV/V4wMtfMhpIUtEM7+d2hMyxEcLX9p546TGlgy4HA
+ 88SdEnmamUp+3qVz8Q+PY6O7rn3dk//i1VC1+Ntjix09yoWMem0j1lS3TQr4oc2THfmjj7
+ zI1R7LZm1ppRJrIGxHRYNSPexx4q/XKu5UOCjSrk162J2yQxs/jNtd+Yzut9YA==
+Message-ID: <771866e5-c5a3-4709-a191-de9410710d8d@bootlin.com>
+Date: Tue, 15 Dec 2026 10:45:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+ <179726913802.265576.11502954984296058607.b4-review@b4>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179726913802.265576.11502954984296058607.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,44 +67,81 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tuesday, December 15th, 2026 at 11:11 AM, Karp Arabachyan via B4 Relay <=
-devnull+karpacho8.gmail.com@kernel.org> wrote:
 
-> Two crashes in mtk_drm_bind() and the crtc it creates, found while
-> bringing up the display of the Samsung Galaxy A13 (SM-A137F, MT6768),
-> whose bootloader keeps its splash screen up when it starts Linux:
->=20
-> 1. The OVL interrupt is left as the bootloader set it until vblank is
->    first enabled, while the vblank callback is already registered
->    before the crtc is initialized.
->=20
-> 2. The bind goes on when the mutex device exists, whether or not its
->    driver has bound.
->=20
-> Both were in our tree for the phone on v7.3, where the display binds
-> from the bootloader's state. The OVL patch is the same code there. The
-> mutex check ran there together with a second check in mtk_mutex_get(),
-> which is not part of this series. The series is rebased onto
-> next-20261214, where it builds without new warnings with W=3D1 (arm64)
-> and passes checkpatch --strict.
->=20
-> The MT6768 display support itself will come as a separate series.
 
-There's an active mt6768 effort [1] for more than a year, with initial
-support already on the list [2], and display support in the fork.
-Before sending any mt6768 patches, please coordinate with us instead
-of duplicating work.
+On 12/14/26 18:25, Luca Ceresoli wrote:
+>> Enable support for two-lane configuration which is done by setting the
+>> LANSEL_SW_EN and LANSEL_SW bits in the Pad Control register.
+>>
+>> Configure the number of DSI data lanes from the data-lanes property of
+>> the remote (DSI host side) endpoint.  This property takes priority over
+>> the panel descriptor value, which is now only used as a fallback.
+>>
+>> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+>>
+>> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> index 0854c4cf7ebd..f0fa2f995bbd 100644
+>> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> @@ -2612,6 +2612,16 @@ static void ili9881c_send_cmd_data(struct mipi_dsi_multi_context *mctx, u8 cmd,
+>>   	mipi_dsi_dcs_write_buffer_multi(mctx, buf, sizeof(buf));
+>>   }
+>>
+>> +static void ili9881c_set_lanes_cfg(struct mipi_dsi_multi_context *mctx)
+>> +{
+>> +	if (mctx->dsi->lanes != 2)
+>> +		return;
+>> +
+>> +	ili9881c_switch_page(mctx, 1);
+>> +
+>> +	ili9881c_send_cmd_data(mctx, 0xB7, 0x3);
+>> +}
+> 
+> I'd feel safer if you always write the register value, not only in the
+> 2-lane case:
+> 
+> 	ili9881c_send_cmd_data(mctx, 0xB7,
+> 	                       mctx->dsi->lanes == 2 ? 0x3 : 0x??);
 
-[1] https://github.com/mt6768-mainline
-[2] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2=
-447e@protonmail.com/
+Ok.
 
-Best regards,
-Roman
+>>   static int ili9881c_prepare(struct drm_panel *panel)
+>>   {
+>>   	struct ili9881c *ctx = panel_to_ili9881c(panel);
+>> @@ -2652,6 +2662,8 @@ static int ili9881c_prepare(struct drm_panel *panel)
+>>   					       instr->arg.cmd.data);
+>>   	}
+>>
+>> +	ili9881c_set_lanes_cfg(&mctx);
+>> +
+>>   	ili9881c_switch_page(&mctx, 0);
+>>
+>>   	if (ctx->address_mode)
+>> @@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+>>   	if (ret)
+>>   		return ret;
+>>
+>> +	dsi->mode_flags = ctx->desc->mode_flags;
+>> +	dsi->format = MIPI_DSI_FMT_RGB888;
+>> +	ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
+>> +	if (ret < 0 || ret == 3) {
+> 
+> Out of curiosity, is 1-lane a potentially valid configuration?
+
+I don't think so. In the datasheet I have, its only 2 or 4.
+
+>> +		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
+>> +		dsi->lanes = ctx->desc->lanes;
+Regards,
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
