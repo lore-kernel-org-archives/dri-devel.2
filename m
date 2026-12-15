@@ -2,89 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACB2606A329
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A52606A331
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUv9e4+f
+	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=A5TZdH5P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBEA7112562;
-	Wed, 16 Dec 2026 08:34:44 +0000 (UTC)
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com
- [209.85.216.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AEAF210E5D5
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
-Received: by mail-pj1-f53.google.com with SMTP id
- 98e67ed59e1d1-3b501791bb5so352343a91.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:19:46 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 21E38112561;
+	Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com
+ [209.85.208.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C38B110FE29
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:58:37 +0000 (UTC)
+Received: by mail-ed1-f51.google.com with SMTP id
+ 4fb4d7f45d1cf-6b86bbce3d1so653277a12.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 03:58:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797344386; x=1797949186; darn=lists.freedesktop.org;
+ d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797335916; x=1797940716;
+ darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
- b=tUv9e4+fjAi+F5bUPaUUNByi/nL7kSDHgwEE442Ox4+8NfcaPe0EGI/V7VHB4HeL79
- geNOyvgzsh4Izy8TN33KQ4V7k8iCEWMBa6whVCyPw1thq+mW5vChnq7Wqyec5SC7QvfW
- B+lPHKbYjvpXbSG6K+R9tmT+toS+L5A3HsRQIhq5rRWib9NF7ueXNwGPYnYUlDYYnodx
- b/1SHwjunu1l5Bmgch+EjCJJbWfZb3V4VxExs1i+D0w792gsYjeQXljeOsmczIgmoq3w
- 1cdEC02XdhkZm2s2f+pxuCMheK4B1gw+f3oUnBjYKOSRlOePQqIqhJk8172S8aqzQqlt
- 6bUw==
+ bh=rP05S8ekExJy6JWthGUR0O2HB+XFkT4ApZm6bPpOUFg=;
+ b=A5TZdH5PobCjhPVjV0wofb+nYM3Vs33zu/gG4k1VL7T7QexlBLzEY3LGub2GBuH0Z+
+ fiyBqxzH/eRNdb9+/cYMuwTS+QdctP0TUr1SOJ8gW+xqooxQzK+P8yTrJ7jXkNYq6nNK
+ iekiIRt16pzIFq6lJyR2R9X05D4w6+G5CTpWytCt75jBnTu9ZgrbR0UI3YecG41yhIll
+ xliXkKEjoT2VLV+MA9fYXA8Xzb0GU2W+WpV7v1TmAJQEoahEiaaO5JRl2fnudY080hyo
+ A2ORkSIOj7YS0Myt/qO0l09HUOqR3snCCJp0yXfI8wIYVsemF00CLyhn3Mx4oRX76XXz
+ 2xyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797344386; x=1797949186;
+ d=1e100.net; s=20260707; t=1797335916; x=1797940716;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
- b=Xp0/WKmOs5S8MOJOdhKE4rsegB4RQG7QiS3J2RsmdNdHt291zJH2ACQNekLXRdhisN
- WCAaOwEPJBoxV8WTCgGwbxCnDEqL6E5y+/vqqbW6QqhLACNqDseoansDuzgGU3dtDOqL
- XgW+hcqQ3uSQdbxrRqtfVtBa4q9VQ/INif2g1pbwbesbVJZahPLVrHUd+ZEutrYlHJc5
- sgfVIsUCE4QxxA9Yu8n07WfbcskSrPfrvFsoYVkVNLIDO17TTXQxsZGjZH8RxPpBTlDV
- RYO9cO5FGjRWMu4jpndUWSpjTcQ9+iDrGfVTSdsrGhKuPHZcCPmmQ7ekd7HnPYJsIfJh
- pzwg==
+ bh=rP05S8ekExJy6JWthGUR0O2HB+XFkT4ApZm6bPpOUFg=;
+ b=xTVS9fBtH4rmao+VNH8LezLux3FTqFGmC3Vbf6D5BU3QaRrhUXqlAPqg9b/fdLeHFz
+ jSPsJsnK5N5sZrop9BAx8E55gmrPGv5DAlrPpyt3w2veJS1tkIlbyvnJn32Ckz3tvaC6
+ 2jc5yKtBhDAdHyKBE5qaXJ5QLqetY/WA4W9CsLH2/GEZqwDB6gvDcoSVbEpFWJdAh7o6
+ lvBEcdXbplUKsE4jC+IkOK8yEFUA9UpVC9JBQ2FQ3PswSbm6QOntxqxS8ieEdGCdXN3t
+ J+NjV3xq9HXwEtAVwcjKv9vDf9fPq7XurcuhDy9+z+3JjYFpyi9p22uczF9H5cKNG0BO
+ n+vw==
 X-Forwarded-Encrypted: i=1;
- AL+hErE5iYwTwZlnh9juNnxPkIZLTf2FdqI+GymmxY4NDbBN6uqAWplHPI3RoWqyu1iCk4SPkd8j4yAFpnA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGJRc+LybFii83czccaxou+yKmXsrDQhMJLh+zJYROcEH0cbTjA
- e1fn3TfnPhUW8omHntvtM8OJkvWZmBCzX8LXRvZI3ALckafAMauNjkaw
-X-Gm-Gg: AZFdTZd3qwt3xyVRly0A4slWKCWKVmWyZI/xPfYdzxc+g+LeJJS0u1HIf/q5IRo83Ui
- /V1BHMkC+ZkBZPritR0CMJ+ENKPN06GplDjko8ljrShQ7EPedWmSDq6xWAyBHhu8YgRmA7BZiKM
- y0juwd4tYaYUWgbLY0xpmzVZW5X8/U5OFxjWWgon5cIH4krAjblpk24OPtxdSx9h/l/vm5QxdLT
- UVsBLnwwrdyNz+QEhNGzEkNJQLyqLEYcHwKClREndNSFfgh510wwEQbYdfnAkJDysMn6LN/JkyR
- utiBr8ZkLHBtb6uFdBzxFVoK9y6W6Udu2PGtaxI5yAo9PO00UhtiNfbdKKkzEjc1JT3k5lYAPNp
- aX5mDK1tdOJnj394cjjipbvZGvJHNeLenn0QnyalTPgZKXzaAklSLno6staU3sCd3HjexO37j5X
- l14ban2JoEYBbUopLew2Vj0a0M+SYhudiYRABRY7ikqzQcBD5aGCifKQi3ssZnGsZlBoCeICAmn
- tF1wtMB8XvMvz/NZ+pkloUIbtFanaRehKw6sLS5jqqwFiEXsD6rPr31ZZyPywC5lXGlOF0R8RnT
- 0w7dQLx0L5zRuwOIeSD8/Bv+9mJF5jOQJaZJdyMJWy8IsSHtJQ==
-X-Received: by 2002:a17:90b:3c11:b0:3b5:a01a:2bde with SMTP id
- 98e67ed59e1d1-3b93147a250mr1972311a91.20.1797344386119; 
- Tue, 15 Dec 2026 06:19:46 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:137d::1f1:1d1])
+ AL+hErE1KUmk/m05nZJPrerX2wDXZUOGdLOTjy6ZVK/H0/lVlfg7l5412oaRHbt7AJTejhRvuDL9DJx3wJk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+s5n7kjPxuCOaoBMOgVOpaOw5XMGsRpgMWvi1n4lnFqqgJWLKr
+ f5OakYawJ4sZS7YP6aJ9wmnTpsqm6XPG+OhToqagYDvWMKx/xZTcdQSe3VVsUUoLV/w=
+X-Gm-Gg: AZFdTZcHyZUa5inkprmhDUUPZj4k6h2Fi9UFxDnF1t2S8fMKWGABkRfNAZ49POpZlf7
+ DV3J2JmGheUBJKUP24OYPYirms0pGIf7ZexAzaYQgWZsAkMSHBXu52n6HBVw+BtkTjhY3dr3t2h
+ 5O6lCR7O0Jl9ZmdfzLnmaMSZBsS/LhoQtZ/xsN8sRIaxM2Gc4p7/LEk1tFkY8UjdNZFLGomm7xn
+ gR9W56VIbBEUbKHZUxUJxs28PAOw69Y5+Rg/TYHorL61eFxgwMpF+ikAuCU5tC+dfUOoHLT+EKx
+ 7TaYmpr3RCoewnKTNIJRYRFOg4k4yXDRQWGTYERraxVf/oAmmQX7GuB82NPYrNBogCjkFzPa0L4
+ 04J0XX2LTf+S1pvxHRs/ztXgmyW861EMIfjcPZ5f4nOq/JjFbqRR7xkVpQDtFl2YZCvxsmHUbvx
+ 04HilSR837FsqzrZiXzGbKwsDkt+dXuJDYk23MnYNv9V8pS+U6V5SiM2CfS+YElewuyyiLJjem3
+ F4xjEu+EFnFMK/6iRQriu1KoXCara53Smna9WtiJWx64xGj9i4ukRB/U+T7VaOehoTMvv+kWJVU
+ msnrZrt5KadzBe/S8eGqB5obaLq74lBce0i0fw==
+X-Received: by 2002:a17:906:7310:b0:c52:750d:881c with SMTP id
+ a640c23a62f3a-c55f3bf1f61mr657035366b.42.1797335915628; 
+ Tue, 15 Dec 2026 03:58:35 -0800 (PST)
+Received: from zephyr.guest.lc ([169.40.129.30])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bc43a4b3sm14301244a91.4.2026.12.15.06.19.34
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 06:19:45 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
-Date: Tue, 15 Dec 2026 22:19:24 +0800
-Message-ID: <20261215141926.23005-1-dingf3ng@gmail.com>
+ a640c23a62f3a-c56578932e8sm50511666b.64.2026.12.15.03.58.33
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 03:58:35 -0800 (PST)
+From: Roman Linev <admin@mswin.me>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
+ jonathan@marek.ca, freedreno@lists.freedesktop.org,
+ robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch
+Subject: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: Select the v4.0 DSI PHYs
+Date: Tue, 15 Dec 2026 14:58:27 +0300
+Message-ID: <20261215115827.1302369-3-admin@mswin.me>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
-References: <20261213005548.9685-1-dingf3ng@gmail.com>
- <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
+In-Reply-To: <20261215115827.1302369-1-admin@mswin.me>
+References: <20261213102549.870390-1-admin@mswin.me>
+ <20261215115827.1302369-1-admin@mswin.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -100,65 +95,64 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 21:54, David Hildenbrand (Arm) wrote:
-> Do both of these interfaces allow for passing in a read-only file?
+Describe both SC8180X DSI PHYs as v4.0, as identified by the
+downstream SDMshrike device tree.
 
-Yes. udmabuf checks the seals of the memfd but not its access mode, and
-exports the dma-buf O_RDWR. With an fd opened O_RDONLY, for example
-through /proc/self/fd, UDMABUF_CREATE succeeds, and a shared writable
-mmap() of the dma-buf stores into the file. iommufd accepts an O_RDONLY
-fd for IOMMU_IOAS_MAP_FILE with IOMMU_IOAS_MAP_WRITEABLE, and the device
-can then write to the file.
+The generic qcom,dsi-phy-7nm compatible selects the v4.1
+configuration in the MSM DSI PHY driver. On the Huawei MateBook E
+Go LTE (gaokun2), this results in a noisy image despite both DSI
+hosts binding and the CRTC being active.
 
-> I don't quite like the WRITE indication, because it gives users the
-> opportunity to mess up :)
+Use qcom,dsi-phy-7nm-8150 for both PHYs to select the existing
+v4.0 configuration. This restores readable display output at
+1600x2560 at 60 Hz.
 
-> Ideally we'd just not support read-only pinning ...
+Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
+Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
+Signed-off-by: Roman Linev <admin@mswin.me>
+---
+An OpenAI coding assistant compared the sources, prepared this patch
+and message, and ran the automated follow-up test.
 
-The one user is iommufd: IOMMU_IOAS_MAP_FILE with only
-IOMMU_IOAS_MAP_READABLE accepts a file that is open read-only today. If
-Jason is fine with requiring a writable file for every
-IOMMU_IOAS_MAP_FILE, the flag can go away.
+The visual comparison used an out-of-tree board DT on v7.4-rc3.
+A follow-up RAM boot used this patch unchanged on linux-qclaptops
+b46f2b89ca3d with both board PHY overrides removed. Both PHY nodes
+matched the patched Qualcomm tree byte for byte. The live DT showed
+qcom,dsi-phy-7nm-8150 on both PHYs and DRM reported DSI-1 connected
+and enabled at 1600x2560, 60 Hz. The second run did not independently
+verify the image on the panel.
 
-> I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
-> spelling that out.
+A probe-time PLL lock warning remained during the visual comparison.
 
-It does not call memfd_pin_folios(). It takes its own references to hand
-the contents to the next kernel, and nothing writes to the file through
-them. v2 says so in the commit message.
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> s/will/may/ ?
-
-Done.
-
-> But also, why do we have to specify that only this flag is for
-> memfd_pin_folios?
-
-The comment meant that the flag goes to memfd_pin_folios() and not into
-gup_flags. The type says that now, so in v2 the comment only says what
-the flag means.
-
-> We should probably have a dedicated __bitwise type for that. See
-> fop_flags_t as an example.
-
-Done: memfd_pin_flags_t.
-
-> This function is getting ever longer and uglier :(
->
-> Any chance we can move that into a helper?
-
-v2 leaves the pinning code as it was, renamed to __memfd_pin_folios().
-memfd_pin_folios() is now a short wrapper: memfd_pin_writable() does the
-two checks and raises i_mmap_writable, and the wrapper lowers it after
-the pins are taken. The kernel-doc moves down to the wrapper.
-
-Thanks for the review. v2 follows.
-
-Ding Feng
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+--- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+@@ -3183,7 +3183,7 @@
+ 			};
+ 
+ 			mdss_dsi0_phy: phy@ae94400 {
+-				compatible = "qcom,dsi-phy-7nm";
++				compatible = "qcom,dsi-phy-7nm-8150";
+ 				reg = <0 0x0ae94400 0 0x200>,
+ 				      <0 0x0ae94600 0 0x280>,
+ 				      <0 0x0ae94900 0 0x260>;
+@@ -3253,7 +3253,7 @@
+ 			};
+ 
+ 			mdss_dsi1_phy: phy@ae96400 {
+-				compatible = "qcom,dsi-phy-7nm";
++				compatible = "qcom,dsi-phy-7nm-8150";
+ 				reg = <0 0x0ae96400 0 0x200>,
+ 				      <0 0x0ae96600 0 0x280>,
+ 				      <0 0x0ae96900 0 0x260>;
