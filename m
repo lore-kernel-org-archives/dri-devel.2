@@ -2,81 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED5B606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:04:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA4B606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYQwWhUv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO//5hrS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67CFF10E08A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6921610FBAD;
 	Tue, 15 Dec 2026 08:04:34 +0000 (UTC)
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com
- [74.125.82.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C074210E335
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:55:22 +0000 (UTC)
-Received: by mail-dy1-f180.google.com with SMTP id
- 5a478bee46e88-386bd881d39so825748eec.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 22:55:22 -0800 (PST)
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com
+ [209.85.160.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 25C3210FB64
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 01:27:31 +0000 (UTC)
+Received: by mail-qt1-f177.google.com with SMTP id
+ d75a77b69052e-53634b8328eso1168381cf.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 17:27:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797317722; x=1797922522; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797298050; x=1797902850; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ytHPZGPORksCcK3hlnIIEeED1r4Nd2K0AsOxexOaLBA=;
- b=TYQwWhUv+wnv15ou/+aSdZu4HfuMGmXdiqmu/9AiTRxzt8+HRU2X4ryjkKZV5TX9XS
- zCj82Z0NZmk0i7av4C3qaSDAhEBQm38K5XvQ30L19JdrXc5W+wywFRsvLPonmMV+ySRZ
- L2anDz/Oe6SeGYMHa21Bflb9Mi3bk0tb+wOYvOwsrxgtQuDBXhMUUlBPEyCbQMrswHSs
- LSYif9/JuHDQUK7wHynSYmu/iVpP0/C6JXh0XpwQlXHq8NlxPq0LGQ6zUJCKHM0pgm16
- 1xzS9Mjtw0h/sPhhJlR70+YsfwZt7H1CkfUPmM0sUfu0wY5BYP2BA9UXp9fftkTdM0Of
- hu6Q==
+ bh=qMOCX+TuBvfV9brd+MPJ6urbX3B/4bVJP9qJkV5/x2s=;
+ b=OO//5hrSJB+dYraDbygMIU575KXiiwdBIJl9gjPPThvqNT1rWJQqLMJAs/6c2TaRAl
+ chRzxTceQB/HNiwda0mmB0ouRDT60tsb7Iwmv8+62yiRVIh/j6yIsyClMnzMvd8+cO5r
+ CXtjHvjMeZbL05PBabWoRkdjXUKWEOQi19JmXTtEHbbkU7y1ssADlX4+lsIrs/nh+IFj
+ FpSZ4VcG1Ok3oXHMvZeAnBL5Wold8q+gyYecQQgmzUXUXpDgszKwHNQjJDqTIDfJ3bON
+ P5J6ysFsxfWopMh0T+QoxIR4E1V134Ew1r96HRekvPPJ/y1/IfI5iFELkgtK4NYJJVhd
+ 4umw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797317722; x=1797922522;
+ d=1e100.net; s=20260707; t=1797298050; x=1797902850;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ytHPZGPORksCcK3hlnIIEeED1r4Nd2K0AsOxexOaLBA=;
- b=py+fQ5lIWhLMrjSWgpJM4eVpZqqs2HEgMGIQqnOivXws+8Kb6nzxxmJaT5YrDVThVE
- H/pJDEYJXL3/tQyjLROLuCPWIl4ZkP0V9kBMU9ktaHiP+7s8Rfw5/TlP1/rwK3GTmD6m
- XiSgqnL149wY8BKDKTpNdmuhI30Qkn54MtB9yPDW75uhUUQaNqmC+nKc6Bxg/wllrxBO
- RqOvE7EUJ71QmNqKza09i9acQPkEa/V2ujQykFqzpdfDHCUiAT25ASAzpCCVi7OHY0In
- zKgU/nptiCt5bwFdegxaG1ImeMWruAMtgDu3BbaWnbuYOA5SjxGuzv3yPvrwErvfg2HV
- HNSA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFxZAeg1uKTjljUDRlyr7IujMvK4SIfmltX8AxcYwM0ROeelEN1G55MbnLD7ug9ODqAvmqHn+9ZGqg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEzURnyUgbz+CyYnmMkpVAaOxhC4jFWH79D4kEcgD2qt+/eluvq
- CkLmgxv+xDdDfBnLmvk0h05AXFV+Ywb80Ce1H8+VfSiuxrmqLl9ltHAr
-X-Gm-Gg: AZFdTZcGCJTbTDOeNUiCL2pCOnrXEW+iiPlltaK4QEvji5/WDu7679seuG2h+OSfuR2
- iUfelt4tAq5o77Bk5/94z0EYasmEVmXnIvASF4lP7Wo/LrkklQ6xmX/MXIHmAJy2ProM4C9ACtr
- HURdX/2eZpPCDgL94VSWdMNnYnEGr6vfvHN3eQeiGJPngakyrVha1fYQQ5JJLUorDl5V3noCpC0
- Ok1CqjE2NjWIonJ9Dbl9rO/ueZOiRHBRcBTIzeGqbgaIGCmjzhr65gvsejZ2ZTs5HdfVlnND6CY
- GFH0GgrEdy9SAli1z0NfeVVxHfMcDMMZpgca21Deb33VpuKFNAHKJ+70EsLz518PfkucVwKuNDx
- Cr4QYb2EW5x2cUD9b3vWtLspCqTDdCcDzlMvQeyGoUlG6l9ZxhgXzCwM0LAqNAvLrx0dpfZpm9K
- 4dsLJfzEr5AM3QqcNsiI4MtuzUePssqDIq7MTou9b4teHrqR80gDpJjVZ5LZyAm/T7lH2HMukce
- LLJvF/briqpR98EL90wGns6VJjf96CvQIpX+RZTOVXuVW5//7ikBiWT0nRODsFI1FDcCLsioOXe
- 9HyVuLdyLLe5Lme9b2pnIC1lVsIGVkJEJAz9SgBEhdY1pi/LPRlPlGB7AtV2/dPHoAY1gFVHw3Y
- M
-X-Received: by 2002:a05:7300:8cac:b0:386:b3e6:e741 with SMTP id
- 5a478bee46e88-389fc95355emr10441249eec.26.1797317721785; 
- Mon, 14 Dec 2026 22:55:21 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a419c9fa2sm2875888eec.9.2026.12.14.22.55.20
+ bh=qMOCX+TuBvfV9brd+MPJ6urbX3B/4bVJP9qJkV5/x2s=;
+ b=A4bOp6A2IEUROZHVs7PSSGm3qXUQ1qb/7BQxwexrFFpT9zXonqG0Zc/NjIgwmQCfYc
+ 4vjXud8gQCKgKU2R+YFxpv0QoVpJ8lBx6Soqia/wzKCm9ZdJjCq8CHxlkQnTNKBy8ZpQ
+ hmEgr40ZYmFa8bf1g7aK/Mhn/nNySpNiCdLuaEvckauU2g7sEJQKUUtujVBoBiv8Z4rh
+ ux/pvERNSgEkZc54ZxIHB04DuwIQd4R/OfxmNk4ZUJIzgIWXWT/NkjbPmKByI0oHyeZF
+ HSFtHdl7r1uVBlgjEoOyiVEJ8xGOumQIo8RlFNilmkAl8nnYifTobWEZhonymB/Ai4Y5
+ ti0A==
+X-Gm-Message-State: APuU4Z8niSXg2Mz17SRo4RDOnWMx4gS4gjJm+a50+fKlsfuj396NCG5K
+ UrwXQr/p4KQT2G2OWmqjZXYWxAs8vvxO+CYYXJajHUPfpuHzUcEy5Dl3
+X-Gm-Gg: AZFdTZdIQzHOcLe+CyDAmbshvOOdkiWNpj7ldM1RVloslDglSCdo2mM4xhdXUCuqpk4
+ rJVO8nDhBYNsH8VfevcXFnpR37zx6C90Gjks23SVT79Q8PubRWvExZFpTnM9lgCtI2eNHEQ1w+R
+ kub1JkDFax5LV9H0XP7a2K73iDiKEOAv/k4DO/ZdbRzzRmdSw9qY4pELXS4Qc80Vsj8xqMM4md6
+ 4gZJHYlygZkIburMXclPAbFv3aKD2VckCA6URjpyP3oLsuXYMQxGf2KS1XcgKbRZNPG3trs5fg7
+ b317QjctWTRVbihfnPW3h+tg1Ylr71XphrQsqttumF/kTl3j/J33qjH/HCOgLLYHXF+8cc+RA5F
+ NO0X1UPqe3UFnEfmd53jq1aUcQ802RHGtcIqCWdIZC9bCgDRJ8kJvAof6GdqBJxgh5DQb2w2y6S
+ BPOCHWwt+R35uPLtnytgfllwBSpcv92CpbgJrh4miG6Pq6+D0+SFYznsDd4QhXGe2jCPW72+xH6
+ 9WGND7hLvF3314IhVwo/KK452KG7kgMeQ2zLnhE2+EBwD42km4puQO1tP00jixZ+M0BUg5Xsp78
+ wpvPzA8KUk6s0Mgm0AStK1lMWPCItdlFf7c2rXuSfq898JbVozlRkABE5hCDCMnpNA/UrBJe53X
+ Dbbq8UFudGXT6iJrNWCj6Kc+wqctmEJmPnB6ApOYsdIbVWVt9aRwCmImmJPOdfA==
+X-Received: by 2002:a05:620a:4411:b0:94c:9729:98e8 with SMTP id
+ af79cd13be357-94c972998fdmr879872085a.77.1797298049807; 
+ Mon, 14 Dec 2026 17:27:29 -0800 (PST)
+Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
+ [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94cad73065fsm55183485a.21.2026.12.14.17.27.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 22:55:21 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Karunika Choo <karunika.choo@arm.com>, Akash Goel <akash.goel@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH] drm/panthor: Report the OPP frequency to devfreq
-Date: Tue, 15 Dec 2026 06:55:05 +0000
-Message-ID: <20261215065505.2002257-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+ Mon, 14 Dec 2026 17:27:29 -0800 (PST)
+From: Alexandre Bury <alexandre.bury@gmail.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, rodrigo.vivi@intel.com,
+ uma.shankar@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ ville.syrjala@linux.intel.com, jani.nikula@linux.intel.com,
+ chaitanya.kumar.borah@intel.com, ankit.k.nautiyal@intel.com
+Subject: [PATCH 0/3] drm/i915/hdmi: Allow fastset for infoframe changes
+Date: Mon, 14 Dec 2026 20:27:24 -0500
+Message-ID: <20261215012727.785000-1-alexandre.bury@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -92,139 +86,102 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 3dd4844ba04b ("drm/panthor: call into devfreq for current
-frequency"), panthor_devfreq_get_cur_freq() reports clk_get_rate() to
-devfreq. Before it, panthor had no get_cur_freq() and devfreq kept the
-OPP frequency it had set. The clock does not always run at the OPP's
-exact rate: on RK3588 six of the eight GPU OPPs miss it (400, 600, 700,
-800, 900 and 1000 MHz run at 396, 594, 594, 786.43, 850 and 850 MHz).
+On HDMI, any change in the GCP packet or the AVI, SPD or vendor
+infoframe forces a full modeset. On some sinks, such as the HDMI LCD
+controller board of the Alder Lake-N (N100) mini PC that I hit this
+on, every full modeset blanks the picture for up to 2.6 s. Two cases
+caused one:
 
-Each time the GPU is runtime-resumed, devfreq_monitor_resume() takes
-that rate as previous_freq. The next devfreq_update_status() can't find
-it in the frequency table, so the transition and the time spent since
-are lost from trans_stat, and the log fills with
+- The first commit after boot. The firmware sends only the AVI
+  infoframe (infoframes.enable 0x10), while i915 also sends GCP and SPD
+  (0x31), and the AVI infoframes differ in scan mode, active aspect and
+  RGB quantization range:
 
-  devfreq fb000000.gpu: Couldn't update frequency transition information.
+    firmware                              i915
+    scan mode: No Data                    scan mode: Underscan
+    active aspect: 14:9 Top               active aspect: Same as Picture
+    quantization range: Default           quantization range: Full
 
-(237 times in one boot of a desktop).
+- gamescope setting the "content type" connector property to "Game",
+  which changes only the content type and IT content fields of AVI.
 
-Report the OPP frequency last set to devfreq again, as rk3399_dmc and
-exynos5422-dmc do. fdinfo's drm-curfreq, which the commit above moved to
-the clock, keeps reading it through panthor_devfreq_get_freq(), so it
-still shows the real rate, also where something other than panthor sets
-it.
+The full boot log (drm.debug=0xe, unpatched 7.3.8), EDID and VBT are in
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18095
 
-Fixes: 3dd4844ba04b ("drm/panthor: call into devfreq for current frequency")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
+The transcoder can send new infoframes without a modeset, so this
+series programs the change instead. Nothing is left unprogrammed, and
+the post-commit state checker still compares all the infoframes with
+the hardware.
 
-Notes:
-    Based on drm-misc-next. The bug is in mainline since v6.19; on 7.4-rc6
-    only the last hunk differs (no "drm/panthor: Skip devfreq when
-    explicitly disabled" there), and that form is what ran on hardware.
-    
-    Tested on an RK3588 laptop (YourLand CodeBook), 7.4-rc6,
-    simple_ondemand: panthor.ko with and without this patch, swapped in one
-    boot, six vkmark runs with idle gaps so the GPU runtime-suspends
-    between them:
-    
-      "Couldn't update frequency transition information"   4 -> 0
-      sysfs cur_freq at the top OPP          850000000 -> 1000000000
-      fdinfo drm-curfreq                     850 MHz in both
-    
-    On a desktop with it, 0 warnings in 713 transitions (237 in one boot
-    without). Not run: the devfreq_disabled path; there is no devfreq
-    device then, and drm-curfreq reads the clock as before.
-    
-    Left alone on purpose: get_dev_status() still gives the governor the
-    clock rate. The 900 MHz and 1 GHz OPPs running at 850 MHz is a separate
-    clock question; drm-curfreq keeps showing it.
-    
-    Build-tested: drm-misc-next on x86_64 (COMPILE_TEST, panthor =m, W=1);
-    arm64 on 7.4-rc6.
+On DDI platforms at 8 bpc, this also makes the first HDMI commit after
+boot a fastset whenever the rest of the state matches, as it can already
+be on DP. It used to be a full modeset almost always, since firmware
+rarely sends the GCP and SPD that i915 does.
 
- drivers/gpu/drm/panthor/panthor_devfreq.c | 33 +++++++++++++----------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+1: write the fastset infoframes in the vblank evasion critical section,
+   next to intel_pipe_fastset(), rather than from update_pipe(), which
+   runs outside it [1]. On its own, this moves the existing rewrite of
+   the HDR infoframe.
+2: AVI, SPD and vendor infoframes. This also makes fastsets of "content
+   type", "aspect ratio", "Colorspace" and "Broadcast RGB" changes. The
+   HDR infoframe is now only rewritten when its data changes, so a
+   fastset that changes no infoframe doesn't touch the DIPs.
+3: GCP, only at 8 bpc: VIDEO_DIP_CTL restricts turning the GCP DIP on
+   and off with TRANS_DDI_FUNC_CTL enabled at other depths.
 
-diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/panthor/panthor_devfreq.c
-index 8b215e24b0..6c4e493de9 100644
---- a/drivers/gpu/drm/panthor/panthor_devfreq.c
-+++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
-@@ -36,6 +36,16 @@ struct panthor_devfreq {
- 	/** @last_busy_state: True if the GPU was busy last time we updated the state. */
- 	bool last_busy_state;
- 
-+	/**
-+	 * @current_frequency: The OPP frequency last set.
-+	 *
-+	 * The clock may not run at the OPP's exact rate (396 MHz for 400 MHz
-+	 * on RK3588), and devfreq expects get_cur_freq() to return a frequency
-+	 * from its table. Written under devfreq's lock, read from sysfs
-+	 * without it.
-+	 */
-+	unsigned long current_frequency;
-+
- 	/**
- 	 * @lock: Lock used to protect busy_time, idle_time, time_last_update and
- 	 * last_busy_state.
-@@ -73,6 +83,11 @@ static int panthor_devfreq_target(struct device *dev, unsigned long *freq,
- 	dev_pm_opp_put(opp);
- 
- 	err = dev_pm_opp_set_rate(dev, *freq);
-+	if (!err) {
-+		struct panthor_device *ptdev = dev_get_drvdata(dev);
-+
-+		WRITE_ONCE(ptdev->devfreq->current_frequency, *freq);
-+	}
- 
- 	return err;
- }
-@@ -118,7 +133,7 @@ static int panthor_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
- {
- 	struct panthor_device *ptdev = dev_get_drvdata(dev);
- 
--	*freq = clk_get_rate(ptdev->clks.core);
-+	*freq = READ_ONCE(ptdev->devfreq->current_frequency);
- 
- 	return 0;
- }
-@@ -223,6 +238,7 @@ int panthor_devfreq_init(struct panthor_device *ptdev)
- 		return PTR_ERR(opp);
- 
- 	panthor_devfreq_profile.initial_freq = cur_freq;
-+	pdevfreq->current_frequency = cur_freq;
- 
- 	/*
- 	 * Set the recommend OPP this will enable and configure the regulator
-@@ -323,17 +339,6 @@ void panthor_devfreq_record_idle(struct panthor_device *ptdev)
- 
- unsigned long panthor_devfreq_get_freq(struct panthor_device *ptdev)
- {
--	struct panthor_devfreq *pdevfreq = ptdev->devfreq;
--	unsigned long freq = 0;
--	int ret;
--
--	if (!pdevfreq->devfreq)
--		ret = panthor_devfreq_get_cur_freq(ptdev->base.dev, &freq);
--	else
--		ret = pdevfreq->devfreq->profile->get_cur_freq(ptdev->base.dev, &freq);
--
--	if (ret)
--		return 0;
--
--	return freq;
-+	/* fdinfo's drm-curfreq: the clock's real rate, unlike get_cur_freq() */
-+	return clk_get_rate(ptdev->clks.core);
- }
+Tested on the Alder Lake-N (display 13, HDMI, 8 bpc) with this series
+on drm-tip, with i915 and with xe (xe.force_probe=46d1):
+
+- Boot: the first commit after boot, from the firmware's infoframes
+  (0x10) to i915's (0x31), is a fastset.
+- gamescope's first commit, which sets "content type" to "Game", is a
+  fastset.
+- Atomic commits without DRM_MODE_ATOMIC_ALLOW_MODESET that change only
+  "content type" (Graphics, Game, Cinema), "aspect ratio" (16:9,
+  Automatic), "Broadcast RGB" (Limited 16:235, Full, Automatic) or
+  "Colorspace" (opRGB, BT2020_RGB, Default) succeed.
+- The vendor infoframe turned on and off by such commits, after
+  overriding the EDID with one that sets HDMI_Video_present and
+  reprobing, then removing the override (infoframes.enable 0x31 -> 0x71
+  -> 0x31).
+
+No state checker mismatch or warning in any of them (drm.debug=0x04).
+With CONFIG_DRM_I915_DEBUG_VBLANK_EVADE, the longest update under
+vblank evasion was 16.8 us for the boot commit (GCP, AVI and SPD
+written) and 9.3 us for the property commits, with either driver.
+Without the series, the first two cases are full modesets.
+
+Not tested: other bpc, other display versions (HSW-TGL, or Xe2+ where
+some DIPs are double buffered in the transcoder clock domain), and a
+CONFIG_PROVE_LOCKING kernel, where each MMIO access is slower.
+
+This series was written with an AI coding assistant (Claude Code,
+Claude Opus 5.5): the code, the commit messages and the test tools. I
+reviewed it and tested it on my hardware as described above.
+
+[1] https://lore.kernel.org/intel-gfx/awBw3DlWwFrl16Vw@intel.com/
+
+Alexandre Bury (3):
+  drm/i915/hdmi: Write the fastset infoframes under vblank evasion
+  drm/i915/hdmi: Allow fastset for AVI, SPD and vendor infoframe changes
+  drm/i915/hdmi: Allow fastset for GCP changes at 8 bpc
+
+ drivers/gpu/drm/i915/display/intel_ddi.c     |  11 --
+ drivers/gpu/drm/i915/display/intel_display.c |  28 +++-
+ drivers/gpu/drm/i915/display/intel_hdmi.c    | 166 +++++++++++++++++--
+ drivers/gpu/drm/i915/display/intel_hdmi.h    |   7 +-
+ 4 files changed, 177 insertions(+), 35 deletions(-)
+
+
+base-commit: 2adb902e67553993bad547b974bdb8c868554055
 -- 
-2.47.3
+2.56.1
 
