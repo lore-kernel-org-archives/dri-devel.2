@@ -2,85 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A15606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBA8606A327
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JbyNwTOV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKf0RXV6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C80110FB73;
-	Tue, 15 Dec 2026 07:24:45 +0000 (UTC)
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com
- [209.85.216.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8F14810FB73
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:24:36 +0000 (UTC)
-Received: by mail-pj1-f52.google.com with SMTP id
- 98e67ed59e1d1-3b4cd193b50so211786a91.1
- for <dri-devel@lists.freedesktop.org>; Mon, 14 Dec 2026 23:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=chromium.org; s=google; t=1797319476; x=1797924276;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=jToaG1UTebNkaUPbmGqX94EYWB2Wo2xGgU6T5YfijmQ=;
- b=JbyNwTOVpXSlb8GUc/zs6yd6q2qoPlNUGwR+DK5kY8ylNw+pb7bQwW0HUfhFLftjMY
- hoMwpKLkrPBQh4J6u1KzUm6K+m0VH5YLcPpPEPK+9tZQ/kSb+E/2S4leFtO0aih0lyVM
- 2oRx7McV9d43luxBbIuC2TQOxMnos+N9tI4MY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797319476; x=1797924276;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jToaG1UTebNkaUPbmGqX94EYWB2Wo2xGgU6T5YfijmQ=;
- b=dlUm6k/j3xvuiAvuajnxW/s08AIT6W+o4C0ZDqrte19a0AS1jZ1qn6pTdvocsCMENs
- zFCVLNeluLb9PtACfnLYU6Emtcr4ucsQ05wWj2XsJ40WcP8u7p5Ka7dbcwXuBAIk3oPe
- szbN9+Gk405FeffymTirmuX1j+KMx3CVczHSRSXm6SwNhSnayQ1dAs34a7GCXGliZ213
- I1DKAxo8GemHb9mKZKh1BhhZgzfdEFK3VGuwmaPr1EMPJxxTDiOWuBqHzso57S2sZc2b
- cp6iz+rFYcK/2MFwqUXbAGl8vkh8E8M17ZfWhW+pCBTJZzA5rtFO29PpdJwg6ySdJkLV
- Ijng==
-X-Forwarded-Encrypted: i=1;
- AL+hErGVuGnakjpRz4oL9DH/OlkBwrTKbXbVMUvTZxBEFidiJv3Kl2oyNfiSLovDUe55xWOUtqtJaF7fcts=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEvZLRjSCVhnn10nYdKvPW44786oHnkSV5pPPy3DHDBXXdJ0J0v
- G0k4UF6b2UGEYiip3xjagU8UkBOyxP1hPW3WWSzqHq2fvQXPhFUnPpuLZjmLnPvK1A==
-X-Gm-Gg: AZFdTZeQN5hbIDw0NXKzQR/F+KKSiT1/NQWDEPe3xVCmnkVvFUqYq9XPYxWJ972ZGGa
- kf6EnKw/CZ3hF9vsGp8WphIjXt2lF5POPH1tqNRfUoWHSYTwTI2zA1qLjN4WABS5fhLTrkLOdE2
- gqrCOjaFIynQCCOfBw1nq09cdhZL9JntwQCjUn2Jda9h8Ln96CEKsNT/Y49xVLSR0+//cbBkeW8
- 2yTGmThpwPo/nzXmYARApCChqoU8iKyKoBQVU9IZLSrg5MZF533g6i9Wfoly7lkMgg2KsBSJ7vc
- cVBBhYzsJaCOkbbSWEdb6oVY250P3Dj/KNspBTNeMGamyR/+fNHKoejUC55pVrD1Eno5laXYzTX
- nouYHXkr9lxcDE6EtPixhmgWIFhfLuCeR8GdZTAz6Lbyo6N+4+agqtwMVuV7NGWGUOtz7hOGTPM
- tXy1dwBxPgaD4i0upvw9ENlB68ScFDlkUWqe8Xd+cb7+rLiR9Vj0dTxgUb4zMfSHGkpZbyUOYmB
- TrwpFNapKPacblZFSQpf5ss7xb9h5PcIxNt+CugPOVsHEhbncJQZrVpsPyH/9twLrexanSyR8xV
- /cTgV4Pc5zfneyhf7x59e5AyXawogLkU7hm6NJNlYJVBKMNxv/kSW3KMAZPQo9xMKHZvmHAjtUy
- X4abzvg==
-X-Received: by 2002:a17:90b:314c:b0:3b7:dc53:d76c with SMTP id
- 98e67ed59e1d1-3b8e9fee66dmr7058522a91.30.1797319476029; 
- Mon, 14 Dec 2026 23:24:36 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:29a6:a57d:f4d4:52ff])
- by smtp.gmail.com with UTF8SMTPSA id
- 98e67ed59e1d1-3b934b95e13sm2057261a91.5.2026.12.14.23.24.33
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 23:24:35 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>, Andrzej Hajda <andrzej.hajda@intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: [PATCH 3/3] drm/exynos: mixer: Validate VP framebuffer height in
- interlaced mode
-Date: Tue, 15 Dec 2026 15:24:14 +0800
-Message-ID: <20261215072415.2975393-4-wenst@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261215072415.2975393-1-wenst@chromium.org>
-References: <20261215072415.2975393-1-wenst@chromium.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D398110E818;
+	Tue, 15 Dec 2026 07:29:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 68FD610E818
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:29:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 2367244DC3;
+ Tue, 15 Dec 2026 07:29:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1C5C1F00936;
+ Tue, 15 Dec 2026 07:29:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797319743;
+ bh=y6hXC6/1EaEpSuGR2oCIgl5tdROtofftZjpVsfv3Xkk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=gKf0RXV6I66MHraP/HbbGEMJitzzE/jprI7Zqn4FlBHKDXwaFx9aqrTTI2f/ijWCd
+ ikMDmlMzQwoWjFaXklfOzE2sdJ6MKtEM+mIPkgtI955Hd5N5TPjOUvrGj/APVw/QFX
+ fvv8UqDgf+Vy0ArtvBZnrqDZEXKQ4FKJQ5X+rPtdqU8PUjU7WK4FkY931JJlZ9dTWt
+ scNjItIb5JnLcB6KDErQdJ/nazAV2nBseyMnF1Bij5hx9jHeJg5INUfHd8CnJmNzxs
+ bnS6XBkdk3v2kktMQEGm+H9uxhmWmUMJPBa4v4GEYteK9QCVAkrWyCKBT2SuVMR2JB
+ fQMFxrFf6nySA==
+Message-ID: <sashiko-outbox-270127@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/msm/dp: Skip external DP detection when PHY is off
+To: "naidu nama" <naidu.nama@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261215071759.2700657-1-naidu.nama@oss.qualcomm.com>
+References: <20261215071759.2700657-1-naidu.nama@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 07:29:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,115 +50,189 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In interlaced mode, vp_video_buffer() programs VP_BOT_Y_PTR and
-VP_BOT_C_PTR one pitch past the top-field addresses (luma_addr[0] +
-fb->pitches[0] and chroma_addr[0] + fb->pitches[1]) for linear NV12/NV21
-framebuffers.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/msm/dp: skipping msm_dp_bridge_detect() breaks external DP
+  detection
+- [High] drm/msm/dp: msm_dp_irq_hpd_handle() drops valid sink and dongle
+  IRQ_HPD
+- [Medium] drm/msm/dp: commit message omits IRQ_HPD skip and contradicts
+  detect()
+- [Medium] drm/msm/dp: TOCTOU race on phy_initialized in IRQ_HPD and
+  bridge detect
+- [Low] drm/msm/dp: missing Fixes trailers for HPD and detect
+  regressions
+--
 
-However, nothing checks that the framebuffer contains at least two
-complete scanlines in both the luma and chroma planes (fb->height >=
-2 * vsub, i.e. 4 lines for 4:2:0 formats). A linear NV12/NV21
-framebuffer with height <= 2 has only one chroma scanline, so
-VP_BOT_C_PTR points past the chroma buffer and causes out-of-bounds DMA
-reads or SysMMU page faults (and height < 4 leaves VP_IMG_SIZE_C with
-fb->height / 2 < 2). When using drm_gem_fb_create(), a 1-line plane also
-drops pitches[i] from the (height - 1) * pitches[i] + min_pitch +
-offsets[i] GEM size check, leaving fb->pitches[i] bounded only by
-UINT_MAX - offsets[i] and widening the out-of-bounds read to an
-arbitrary 32-bit offset.
+commit c9c225b7cc4f64a1abd5fd7bb3f514c2cdcf7e6c
+Author: naidu nama <naidu.nama@oss.qualcomm.com>
 
-Add mixer_atomic_check() to reject interlaced modes when the VP plane is
-enabled with a framebuffer whose height is smaller than
-2 * fb->format->vsub. Requiring at least two scanlines per plane keeps
-both top- and bottom-field pointers within the validated GEM buffer
-bounds.
+> drm/msm/dp: Skip external DP detection when PHY is off
+>
+> A connected external DP sink can assert IRQ_HPD while the host DP PHY is
+> powered down, including during a resolution switch, suspend/resume, or
+> Type-C alt-mode transition. DRM may invoke the bridge detect callback
+> while the link is being reconfigured.
+>
+> The normal detect path runtime-resumes the DP controller and probes the
+> sink over AUX. If the DP PHY and its AUX path are not initialized, the
+> controller may wait for an AUX completion that never arrives. Each
+> transaction is retried, potentially taking around 16 seconds to time
+> out. Because HPD processing performs this AUX work synchronously, the
+> timeout holds up display recovery and can delay the eDP panel from
+> lighting up.
+>
+> For external DP, check the PHY state before entering the runtime-PM and
+> AUX probe path. When the PHY is off, return the cached plugged status
+> instead. This avoids AUX access before the PHY is ready; normal link
+> preparation can initialize the PHY before communicating with the sink.
+>
+> Signed-off-by: naidu nama <naidu.nama@oss.qualcomm.com>
 
-This fix and commit message were drafted with an AI coding assistant
-(Antigravity / Gemini 4 Neon) in response to the Sashiko AI review
-report. Compile-tested for arm64 with LLVM=1 W=1; not runtime-tested on
-Exynos hardware.
+[Severity: Medium]
+Does the commit message match what this patch actually does?
 
-Fixes: d84083268bd7 ("drm/exynos: added hdmi display support")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-258431@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
----
- drivers/gpu/drm/exynos/exynos_mixer.c | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+It omits the new early return in msm_dp_irq_hpd_handle(), which drops
+IRQ_HPD whenever phy_initialized is false (including for eDP).  It also
+says msm_dp_bridge_detect() probes AUX while the PHY is uninitialized,
+but msm_dp_bridge_detect() already calls msm_dp_display_host_phy_init()
+before enabling AUX transfers; msm_dp_irq_hpd_handle() is the path that
+uses AUX without initializing the PHY.
 
-diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 840d6911043c..c10463389d90 100644
---- a/drivers/gpu/drm/exynos/exynos_mixer.c
-+++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -24,6 +24,7 @@
- #include <linux/spinlock.h>
- #include <linux/wait.h>
- 
-+#include <drm/drm_atomic.h>
- #include <drm/drm_blend.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_fourcc.h>
-@@ -946,6 +947,42 @@ static void mixer_disable_vblank(struct exynos_drm_crtc *crtc)
- 	mixer_reg_writemask(mixer_ctx, MXR_INT_EN, 0, MXR_INT_EN_VSYNC);
- }
- 
-+static int mixer_atomic_check(struct exynos_drm_crtc *crtc,
-+			      struct drm_crtc_state *state)
-+{
-+	struct mixer_context *ctx = crtc->ctx;
-+	struct drm_plane *vp_plane;
-+	struct drm_plane_state *plane_state;
-+	struct drm_framebuffer *fb;
-+
-+	if (!test_bit(MXR_BIT_VP_ENABLED, &ctx->flags))
-+		return 0;
-+
-+	if (!(state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE))
-+		return 0;
-+
-+	vp_plane = &ctx->planes[VP_DEFAULT_WIN].base;
-+	plane_state = drm_atomic_get_new_plane_state(state->state, vp_plane);
-+	if (!plane_state || !plane_state->fb)
-+		return 0;
-+
-+	fb = plane_state->fb;
-+
-+	/*
-+	 * Interlaced VP scanout programs VP_BOT_Y_PTR and VP_BOT_C_PTR one
-+	 * pitch past the top field. Ensure both luma and chroma planes have
-+	 * at least two scanlines so the bottom-field pointers stay in bounds.
-+	 */
-+	if (fb->height < 2 * fb->format->vsub) {
-+		DRM_DEV_DEBUG_KMS(ctx->dev,
-+				  "fb height %u too small for interlaced VP\n",
-+				  fb->height);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static void mixer_atomic_begin(struct exynos_drm_crtc *crtc)
- {
- 	struct mixer_context *ctx = crtc->ctx;
-@@ -1128,6 +1165,7 @@ static const struct exynos_drm_crtc_ops mixer_crtc_ops = {
- 	.atomic_disable		= mixer_atomic_disable,
- 	.enable_vblank		= mixer_enable_vblank,
- 	.disable_vblank		= mixer_disable_vblank,
-+	.atomic_check		= mixer_atomic_check,
- 	.atomic_begin		= mixer_atomic_begin,
- 	.update_plane		= mixer_update_plane,
- 	.disable_plane		= mixer_disable_plane,
--- 
-2.56.1.987.g2ec0ab4260-goog
+Finally, drm_bridge_connector_detect_ctx() immediately calls
+msm_dp_bridge_hpd_notify(), which unconditionally calls
+pm_runtime_resume_and_get(), so returning early in detect does not avoid
+runtime-resuming the controller.
 
+[Severity: Low]
+This looks like a bug fix for AUX timeouts in IRQ_HPD and bridge
+detection.  Should it include the applicable Fixes trailers?
+
+  Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
+  Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
+
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index 3493cffb989a3..dfcab26d06f28 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+> @@ -531,6 +531,14 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_displ=
+ay_private *dp)
+>  			dp->msm_dp_display.connector_type,
+>  			dp->link->sink_count);
+> =20
+> +	/* IRQ_HPD handling accesses the sink over AUX; require an active PHY. =
+*/
+> +	if (!dp->phy_initialized) {
+> +		drm_dbg_dp(dp->drm_dev,
+> +			"skip IRQ_HPD: plugged=3D%d phy_initialized=3D%d\n",
+> +			dp->plugged, dp->phy_initialized);
+> +		return 0;
+> +	}
+> +
+>  	/* check for any test request issued by sink */
+>  	rc =3D msm_dp_link_process_request(dp->link);
+>  	if (!rc) {
+
+[Severity: High]
+Does returning early here permanently drop valid IRQ_HPD events from
+sinks and DP dongles?
+
+msm_dp_aux_get_hpd_intr_status() already acknowledges the interrupt in
+REG_DP_DP_HPD_INT_ACK in hardirq context before msm_dp_irq_hpd_handle()
+runs, so returning 0 discards the event with no retry.
+
+After a display is disabled while plugged, msm_dp_display_unprepare()
+calls msm_dp_display_host_phy_exit(), leaving dp->phy_initialized false
+while HPD IRQs stay enabled; any downstream DS_PORT_STATUS_CHANGED from
+a branch device or hub is then dropped, leaving sink_count and EDID
+stale until a full upstream replug.
+
+Worse, when a downstream monitor is unplugged from a DP dongle
+(sink_count =3D=3D 0), msm_dp_hpd_unplug_handle() clears dp->phy_initialized
+and msm_dp_display_unprepare() later calls msm_dp_ctrl_reinit_phy(),
+which runs phy_exit() and phy_init() without setting dp->phy_initialized
+back to true.  Reconnecting a monitor to the dongle then drops its
+IRQ_HPD until the dongle itself is physically removed.
+
+> @@ -980,6 +988,16 @@ enum drm_connector_status msm_dp_bridge_detect(struc=
+t drm_bridge *bridge,
+>  	priv =3D container_of(dp, struct msm_dp_display_private, msm_dp_display=
+);
+> =20
+>  	guard(mutex)(&priv->plugged_lock);
+> +
+> +	if (!dp->is_edp && !priv->phy_initialized) {
+> +		status =3D priv->plugged ? connector_status_connected :
+> +					connector_status_disconnected;
+> +		drm_dbg_dp(dp->drm_dev,
+> +			"detect skipped: external DP PHY is off, plugged=3D%d\n",
+> +			priv->plugged);
+> +		return status;
+> +	}
+> +
+>  	ret =3D pm_runtime_resume_and_get(&dp->pdev->dev);
+>  	if (ret) {
+>  		DRM_ERROR("failed to pm_runtime_resume\n");
+
+[Severity: High]
+Does skipping AUX probing when phy_initialized is false break external
+DP detection across boot, suspend/resume, DPMS-off, and branch devices?
+
+msm_dp_bridge_detect() is only installed on external DP bridges
+(msm_dp_bridge_ops), so !dp->is_edp is always true here.  When a sink is
+already attached at boot or plugged in while suspended (with dp->irq
+disabled), both priv->plugged and priv->phy_initialized are false; this
+returns connector_status_disconnected to drm_bridge_connector_detect_ctx()
+and drm_bridge_connector_hpd_notify(), so msm_dp_hpd_plug_handle() never
+runs and the display stays undetected.
+
+Conversely, disabling an active output calls msm_dp_display_host_phy_exit()
+and clears phy_initialized while leaving priv->plugged true.  Subsequent
+detect() calls then blindly return connector_status_connected without
+probing AUX or DP_SINK_COUNT, missing cables unplugged while off and
+reporting connected for dongles with sink_count =3D=3D 0.
+
+Because !priv->phy_initialized now returns early, the
+msm_dp_display_host_phy_init() call below always returns false and its
+phy_deinit teardown path becomes unreachable dead code.
+
+[Severity: Medium]
+Can the new phy_initialized checks in msm_dp_irq_hpd_handle() and
+msm_dp_bridge_detect() race with PHY teardown in atomic modesets?
+
+Both checks hold plugged_lock, but msm_dp_display_unprepare() and
+msm_dp_display_prepare_link() run from msm_atomic_commit_tail() without
+taking plugged_lock.  In addition, msm_dp_display_host_phy_exit() runs
+msm_dp_ctrl_phy_exit() (including the 1 ms reset sleep and phy_exit())
+before clearing dp->phy_initialized:
+
+CPU0                                CPU1
+msm_dp_bridge_detect()              msm_atomic_commit_tail()
+  lock(&priv->plugged_lock)           ...
+  if (!priv->phy_initialized)         msm_dp_display_unprepare()
+    /* true, passes guard */            msm_dp_display_host_phy_exit()
+                                          msm_dp_ctrl_phy_exit()
+                                            /* 1 ms reset + phy_exit() */
+  drm_dp_read_dpcd_caps()  <-- AUX on powered-off PHY
+    /* fails, priv->plugged =3D false */
+                                          dp->phy_initialized =3D false
+
+This allows AUX transfers to run against a resetting or powered-off PHY
+and hit AUX timeouts anyway.  In msm_dp_bridge_detect(), the failed DPCD
+read also clears priv->plugged, which makes a later
+msm_dp_hpd_unplug_handle() return early and leak the runtime PM
+reference from msm_dp_hpd_plug_handle().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215071759.2700=
+657-1-naidu.nama@oss.qualcomm.com?part=3D1
