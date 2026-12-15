@@ -2,57 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16360606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AE4606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=lechnology.com header.i=@lechnology.com header.a=rsa-sha256 header.s=default header.b=1O/+fxbt
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=lechnology.com header.i=@lechnology.com header.a=rsa-sha256 header.s=default header.b=emN61GhS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7728E10FF5E;
-	Tue, 15 Dec 2026 14:07:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D772810E8DC;
+	Tue, 15 Dec 2026 14:08:28 +0000 (UTC)
 Received: from galaxy.gendns.com (galaxy.gendns.com [66.235.175.158])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E02D810FF6B
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:07:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BD95810E8DC
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:08:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=lechnology.com; s=default; h=Content-Transfer-Encoding:Content-Type:
  In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
  :Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
  List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
- List-Archive; bh=8zLmUbAHHm5yazrgQiRsxfBucFBgS26R+wOcNYXGx3k=; b=1O/+fxbtxaz0
- UEkHFjvE8CfaENiMMJcK1ZPWaMKC+Nh8qC2DP/KgqifuedhMeOLWerTwAUnX9I6ysNVfSnoT2nHIR
- gbgzT/oLv2NlZXEyu7yPgrMP1xVO93r1eywWRmBECMaX8ZeZ/4/ncPpGKi7eW/f54ylUgugBgFKBU
- GoS60qI3o4BXIF6qBiOn+8ogPcYP+6tRW2WWZgQwOelYLQkEw4XRaYkN6BKUwGGhnpfEmd34U3l6A
- 0bunKEGrQy6ROxpDFUbl/ZOqLws0gi3vcm0QAdJ5TAZWz1dJZvbaoRcWJ1u0Q9EJRbQx+BUOVENGy
- lDbNTWT5IoesgoM6FqiIig==;
-Received: from ip98-183-112-25.ok.ok.cox.net ([98.183.112.25]:48720
+ List-Archive; bh=q+K8LQbq8w55q4cxLZqnYXVevEpJ5cl0V9h8DY25BFk=; b=emN61GhSr8iQ
+ w5wEznW9jQa0PrYsJPxTZfA9bYipnQSbKMGHdQyxZ2CyAv56m8oYhm/ukf9yXANTihvmLlK+EUivs
+ r43/GdVQAvkPmigJRQzF6qKAVoT8ZZNy4vr08LoYBFLHZRLDzwypF6Gsv8az60NNnjlAYtOiEHb9m
+ WOrUfYs4AM4lf+qrJW0qdliUNllzEUhEkxWsWVcHdLj8A2ZHhCbq1IVOHceNCKvJGcJk9cDL2kl2E
+ UT+Lk746y8nu18hcO/Ika4kpdS6r9mPIrnPoYsIQgJijAijVbJEk2zuYboFTwcj6bcrBZbw0AWS5O
+ 8kHgnV9rkNSKzlGd8q2vIg==;
+Received: from ip98-183-112-25.ok.ok.cox.net ([98.183.112.25]:33484
  helo=[192.168.1.143])
  by galaxy.gendns.com with essmtpa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
  (Exim 4.100.3) (envelope-from <david@lechnology.com>)
- id 1xdTC1-0000000FHjF-1wLD; Tue, 15 Dec 2026 09:07:48 -0500
-Message-ID: <1a314aa2-e77b-4fe3-ae11-2ca96842990e@lechnology.com>
-Date: Tue, 15 Dec 2026 08:07:46 -0600
+ id 1xdTCY-0000000FHyw-2Ta5; Tue, 15 Dec 2026 09:08:21 -0500
+Message-ID: <c5609811-b139-4199-bc3d-6cc149302610@lechnology.com>
+Date: Tue, 15 Dec 2026 08:08:20 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 3/9] drm: Drop unused assignment of spi_device_id
- driver_data
+Subject: Re: [PATCH v1 4/9] drm: Use designated initializers for spi_device_id
+ arrays
 To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  Jessica Zhang <jesszhan0024@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Marcus Folkesson <marcus.folkesson@gmail.com>,
- Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>,
- Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Dave Airlie <airlied@redhat.com>, Jani Nikula <jani.nikula@intel.com>,
- Kees Cook <kees+treewide@kernel.org>, dri-devel@lists.freedesktop.org,
+ Michael Walle <mwalle@kernel.org>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>,
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Alex Lanzano
+ <lanzano.alex@gmail.com>, dri-devel@lists.freedesktop.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 References: <cover.1795002467.git.ukleinek@kernel.org>
- <7165f1383f5f195696fc99a0153241c2b7cb5ab0.1795002467.git.ukleinek@kernel.org>
-Content-Language: en-US
+ <5486432120db4d9081d1586ac528c41ce16f3cc5.1795002467.git.ukleinek@kernel.org>
 From: David Lechner <david@lechnology.com>
+Content-Language: en-US
 Autocrypt: addr=david@lechnology.com; keydata=
  xsFNBFFxkZ8BEADXzbnj9t8XSZYxKJGHdHqYgEBVzRElb3+f11qhDZKzVCMsn1+AN+PlHqC7
  VrCWLsWTSY7WsHB2fW3aXaoidtac5FYoX2IXAun1Sbv15NcBdapImkMv6zxhAyWz6LqPfdCp
@@ -97,7 +96,7 @@ Autocrypt: addr=david@lechnology.com; keydata=
  4VJ96sVvnQFzls3motvG+pq/c37Ms1gYayeCzA2iCDuKx6ZkybHg7IzNEduqZQ4bkaBpnEt+
  vwE3Gg5l4dAUFWAs9qY13nyBANQ282FNctziEHCUJZ/Map6TdzHWO6hU1HuvmlwcJSFCOey8
  yhkt386E6KfVYzrIhwTtabg+DLyMZK40Rop1VcU7Nx0M
-In-Reply-To: <7165f1383f5f195696fc99a0153241c2b7cb5ab0.1795002467.git.ukleinek@kernel.org>
+In-Reply-To: <5486432120db4d9081d1586ac528c41ce16f3cc5.1795002467.git.ukleinek@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse,
@@ -131,9 +130,9 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/18/26 6:08 AM, Uwe Kleine-König wrote:
-> The driver explicitly sets the .driver_data member of struct
-> spi_device_id to zero without relying on that value. Drop this unused
-> assignment.
+> Named initializers are better readable and more robust to changes of the
+> struct definition. This robustness is relevant for a planned change to
+> struct spi_device_id replacing .driver_data by an anonymous union.
 > 
-Reviewed-by: David Lechner <david@lechnology.com>
 
+Reviewed-by: David Lechner <david@lechnology.com>
