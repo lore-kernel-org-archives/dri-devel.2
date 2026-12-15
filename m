@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFED606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D89606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibinyxFQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLiXPmUe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7245D10E411;
-	Tue, 15 Dec 2026 13:43:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A83DF10FF30;
+	Tue, 15 Dec 2026 13:44:33 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81A6710E411
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:43:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C494910FF30
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:44:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 703CB6246C;
- Tue, 15 Dec 2026 13:43:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A441F01568;
- Tue, 15 Dec 2026 13:43:42 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 49E6A61883;
+ Tue, 15 Dec 2026 13:44:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8221F01565;
+ Tue, 15 Dec 2026 13:44:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797342223;
- bh=cG5Ew0MKgCZQOA6bcq0NqrTovgDvTtIWO20ej6qqCy4=;
+ s=k20260515; t=1797342266;
+ bh=2yww/2oLmgHLHKHVjcxy0dzA5iGUZycb/mofCRtdh9s=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ibinyxFQQrY0MCDVkcuadw3Ofdv11HdAxm4zEp/nkIe+AL7jdKFUfxFsxYfv0v8J3
- HqbmN2OmOPzkUJp+os5GlDrjs1PBPzfce9987NzjxGI5ZabRX1NUa++N9VboMDg+cW
- 8k0UAZ9MMlOB+WBt/9rX6xHm1mf5wLdpB79Eu2Hev1FXqSKBl1d6J067/a5isWEXD4
- 9Eul483PKpbhuWH1Mj0uQ7yod6ZHny6zq3vjBhO0CusZ1V2IiV8lgRARjzSu1ujBYu
- v1RPAU5nIyrZ0SggO8Ti+ZK7DsGt/SUdFiXGMUFTeng20xVxMIfqSxaMxpWHABtgjg
- D5eukmbVpNGgQ==
-Message-ID: <sashiko-outbox-270704@kernel.org>
+ b=MLiXPmUe9bR2bz9weQg3Nkkbx1Rt9gTyNJPfPH/oAcviKlwWV1Em2eU4HFmlrlBdg
+ M4OMvBxsTC+EQqe6TJrHpNEZjaozB1TBDKCyKUfSAJIGtAf7JYqAeCsTOoRYdt+KhV
+ 2rDgmTGvu7eqA7QodeiYqx2TM/1LHhXnE8zO3BgUZ3+F8U7Wi1H13fF3fSFu5B0niz
+ HTbq//cnw3lV0vSasvGFhVPmiB0+E4s0Oi9W/1zlpPH37/xy1ucpF/03X0o8tbdrbp
+ +/gP/r+gXBXD+4kaNZ1UPqU2ooP/r5mNnpHa9dsMXYAUdJFNchx3gwJHA6H07Or9FN
+ 4YgVkroFrWYeQ==
+Message-ID: <sashiko-outbox-270710@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/17] drm/msm/a6xx: Rename "gmu_mx" power domain to
- "mxg"
+Subject: Re: [PATCH v2 02/17] clk: qcom: Add Hawi GXCLKCTL support
 To: "Akhil P Oommen" <akhilpo@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-hawi-gpu-v2-6-25da554ab8bb@oss.qualcomm.com>
+In-Reply-To: <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
 References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-6-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:43:42 +0000
+Date: Tue, 15 Dec 2026 13:44:24 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,39 +55,51 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/msm/a6xx: missing Fixes trailer for DL_FLAG_STATELESS bug
-  fix
+- [Medium] clk: qcom: missing NULL check on match data in
+  gx_clkctl_kaanapali_probe()
 --
 
-commit 248dcc4ac46ed1568cf8c9be57d2c16e7acb8b5d
-Author: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+commit b37e1f7f07432b84b69e5f880c59dbe7bf3af4a9
+Author: Taniya Das <taniya.das@oss.qualcomm.com>
 
-> drm/msm/a6xx: Rename "gmu_mx" power domain to "mxg"
->
-> DT bindings for Hawi/Maili is now updated to rename "gmu_mx" power domain
-> to "mxg". Follow the same on the driver side and also update related
-> variables to match it.
->
-> While we are at it, add DL_FLAG_STATELESS to mxg_link like cx_link.
-> Otherwise, device_link_add() creates a managed link and the
-> device_link_del() in the clean up path of a6xx_gmu_pdev_bind() triggers
-> an "Unable to drop a managed device link reference" warning.
->
-> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+clk: qcom: Add Hawi GXCLKCTL support
 
-[Severity: Low]
-Since this fixes the missing DL_FLAG_STATELESS warning in
-a6xx_gmu_pdev_bind(), should it include:
+This commit adds a Hawi-specific clock controller descriptor with the
+additional GX Malu GDSC power domain and selects the descriptor via OF
+match data in gx_clkctl_kaanapali_probe().
 
-  Fixes: b0e029f7cf87 ("drm/msm/a8xx: Add Adreno 850 support")
+> diff --git a/drivers/clk/qcom/gxclkctl-kaanapali.c b/drivers/clk/qcom/gxc=
+lkctl-kaanapali.c
+> index 8b71dc66ebbd6..5a66d2161ea65 100644
+> --- a/drivers/clk/qcom/gxclkctl-kaanapali.c
+> +++ b/drivers/clk/qcom/gxclkctl-kaanapali.c
+
+[ ... ]
+
+>  static int gx_clkctl_kaanapali_probe(struct platform_device *pdev)
+>  {
+> +	const struct qcom_cc_desc *desc;
+>  	int ret;
+> =20
+> -	ret =3D qcom_cc_probe(pdev, &gx_clkctl_kaanapali_desc);
+> +	desc =3D of_device_get_match_data(&pdev->dev);
+> +	ret =3D qcom_cc_probe(pdev, desc);
+>  	if (ret)
+>  		return ret;
+
+[Severity: Medium]
+Can desc be NULL here?  If a platform device is bound without an OF match
+(for example via driver_override), of_device_get_match_data() returns
+NULL and qcom_cc_probe() -> qcom_cc_map() dereferences desc->config,
+causing a NULL pointer dereference.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-hawi-gpu-v=
-2-0-25da554ab8bb@oss.qualcomm.com?part=3D6
+2-0-25da554ab8bb@oss.qualcomm.com?part=3D2
