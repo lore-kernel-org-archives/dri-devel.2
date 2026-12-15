@@ -2,54 +2,110 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B124F606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473EC606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+Ap5wCK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgzZ+JZ+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0CBB210FFBB;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A74EB10FFCB;
 	Tue, 15 Dec 2026 14:58:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8478710FFBB;
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C59510FFC8;
  Tue, 15 Dec 2026 14:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797346733; x=1828882733;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=t7o3gBJwMGYzIIQLyYMJheYgZgbPv7K15xSrgpHjJCQ=;
- b=D+Ap5wCKBKlZCHViXgJ9p2DPeqZEXJlioRXkd2nvvgfmSgKXHuH7pdRg
- iIG4OP+OgAWzpUUxUwrm+4tK9hODqTfad2QTTtnYOrcgejPZ8R+xLflFS
- Og93G9wfGmY4BhEkZPLBDknuTejPSZFcfqdlGSz2mP9NtSB2+IT2J6yIF
- eVOVGMXlFdqpMlaQk+le/yT4JlvrSeMHgnJKX65aejD8CzaXJWyRYNhj3
- WBdvfVLIhuW1DTJil/sQyVEZQObKKINk4WxSDa/U1Bi9KZSUDpOkPWue9
- Q3ANyN5y6ngnDGYztPf8/2N8Oac7Fin97Uo80QSr/jBW42NjHKUYba+V2 A==;
-X-CSE-ConnectionGUID: B2qrw4pkRgaTOgJT6mB16A==
-X-CSE-MsgGUID: t+y0/eZEQ/yf6zyF7QBDQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6283166"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6283166"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 06:58:52 -0800
-X-CSE-ConnectionGUID: 3NIuIWJ0R3m71lHBKzWzaw==
-X-CSE-MsgGUID: 8TXkMV/rQbiZstPH1dMZeg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17282034"
-Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 06:58:51 -0800
-From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v1 01/11] [DO-NOT-REVIEW] drm/i915/color: Plane color pre-work
-Date: Tue, 15 Dec 2026 20:05:48 +0530
-Message-ID: <20261215143558.3437547-2-chaitanya.kumar.borah@intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
-References: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0119E4027E;
+ Tue, 15 Dec 2026 14:58:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89E461F00936;
+ Tue, 15 Dec 2026 14:58:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797346731;
+ bh=V2niR0M2G+JsIGUuAddEPgqYk6D12imgkbhTYyLHe4U=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=jgzZ+JZ+PgkXpAoRRQN3deZqkUpYgkvq4DGLd/L+Y0Spj8RJajXCk6ZEkWOmWdxgz
+ X7fJICPCllRdmWA2d/2w2pKK70NfgBsl4A1MjL/WRx35CIHk4GqT7z4WEa1vSQqFTg
+ GXUYhifJ+Zr0B+cwWwxB3+1dM1jqpkUsIFCdF2wWI6Ehyffpbuj18BUODp9UREZczT
+ HH+HuCaBnYHoKvTwsIeBlxUHkAui3aImoAdbY8LknsPLlAiKHGGcC3oMSH443G5epQ
+ P3mCnF4z8M90vzNzEZNkBXTOIN6fITWwXlczPsJa1cTr35rYcL/ZV8N5dej4Ok6kzG
+ yA3p2ZXtyZZVw==
+Message-ID: <593e6f7d-e4a7-41c5-bec5-1f01b451c06b@kernel.org>
+Date: Tue, 15 Dec 2026 15:58:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>
+Cc: David Airlie <airlied@gmail.com>,
+ Mika Kuoppala <mika.kuoppala@linux.intel.com>,
+ intel-xe@lists.freedesktop.org, matthew.brost@intel.com,
+ thomas.hellstrom@linux.intel.com, gustavo.sousa@intel.com,
+ jan.maslak@intel.com, dominik.karol.piatkowski@intel.com,
+ rodrigo.vivi@intel.com, andrzej.hajda@intel.com, matthew.auld@intel.com,
+ maciej.patelczyk@intel.com, gwan-gyeong.mun@intel.com,
+ michal.wajdeczko@intel.com, dri-devel@lists.freedesktop.org,
+ Simona Vetter <simona@ffwll.ch>,
+ Dominik Grzegorzek <dominik.grzegorzek@intel.com>
+References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
+ <20261109135549.4128280-15-mika.kuoppala@linux.intel.com>
+ <e97d0efc-a6de-4060-be48-c2ca128461b1@amd.com>
+ <179490363459.14567.17741084775869143840@jlahtine-mobl>
+ <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
+ <axgqFgwcrnPY1wmI@phenom.ffwll.local>
+ <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
+ <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
+ <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
+ <179681627134.87011.16250073802184723229@jlahtine-mobl>
+ <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
+ <d59a150d-05f7-4d6b-ba3b-b13cb791b125@amd.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <d59a150d-05f7-4d6b-ba3b-b13cb791b125@amd.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,487 +118,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is pre-work for the cursor color pipeline and is being reviewed
-separately in:
+On 12/15/26 15:13, Christian König wrote:
+> On 12/15/26 11:34, David Hildenbrand (Arm) wrote:
+>> On 12/9/26 12:37, Joonas Lahtinen wrote:
+>>> Quoting Christian König (2026-12-09 11:05:17)
+>>
+>> Really, if the user (through the mmao'ed file) doesn't have write permission
+>> then no write should be performed on behalf of the user.
+>>
+>> What you are describing is what MAP_PRIVATE is for: just like debuggers not
+>> modifying your read-only bash executable when you intend to debug bash.
+>>
+>> There is simply no scenario where writing to a read-only file is valid. It just
+>> doesn't make any sense, and that's not how it works anywhere else in MM.
+> 
+> Which I completely agree with.
+> 
+>> "catch accidentally modifying them" and "debuggers still want to poke break
+>> points into them" just isn't possible unless you support some form of
+>> MAP_PRIVATE where we do exactly that: not modify the actual file but some
+>> private temporary copy.
+> MAP_PRIVATE just doesn't make any sense at all with MMIO mappings provided by drivers and neither do ignoring that an user process doesn't have write permission to a VMA.
 
-[1] https://patchwork.freedesktop.org/series/181103/
-[2] https://patchwork.freedesktop.org/series/179091/
+Exactly. It only works for memory without side-effects.
 
-Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
----
- drivers/gpu/drm/i915/display/intel_atomic.c   |  1 +
- drivers/gpu/drm/i915/display/intel_color.c    | 59 +++++++++---
- drivers/gpu/drm/i915/display/intel_color.h    |  9 ++
- .../drm/i915/display/intel_color_pipeline.c   | 12 +--
- drivers/gpu/drm/i915/display/intel_display.c  |  9 +-
- .../drm/i915/display/intel_display_types.h    |  7 +-
- drivers/gpu/drm/i915/display/intel_plane.c    | 96 +++++++++++--------
- .../drm/i915/display/skl_universal_plane.c    | 12 ++-
- 8 files changed, 134 insertions(+), 71 deletions(-)
+> 
+> If I'm not completely mistaken debugger/profiler people just need to give up the idea to not interact with the debugged application. That concept simply doesn't work for all use cases.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
-index 8badcd4c04ae..396d8a0c49e8 100644
---- a/drivers/gpu/drm/i915/display/intel_atomic.c
-+++ b/drivers/gpu/drm/i915/display/intel_atomic.c
-@@ -269,6 +269,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
- 	crtc_state->update_wm_post = false;
- 	crtc_state->fifo_changed = false;
- 	crtc_state->preload_luts = false;
-+	crtc_state->need_plane_color_dsb_space = false;
- 	crtc_state->wm.need_postvbl_update = false;
- 	crtc_state->do_async_flip = false;
- 	crtc_state->fb_bits = 0;
-diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
-index 4070dc8d97d9..cd611593277d 100644
---- a/drivers/gpu/drm/i915/display/intel_color.c
-+++ b/drivers/gpu/drm/i915/display/intel_color.c
-@@ -27,6 +27,7 @@
- #include "i9xx_plane_regs.h"
- #include "intel_color.h"
- #include "intel_color_regs.h"
-+#include "intel_crtc.h"
- #include "intel_de.h"
- #include "intel_display_types.h"
- #include "intel_display_utils.h"
-@@ -4112,18 +4113,28 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
- {
- 	struct intel_display *display = to_intel_display(crtc->base.dev);
- 	const struct drm_color_lut32 *lut = blob->data;
--	int i, lut_size = drm_color_lut32_size(blob);
- 	enum pipe pipe = crtc->pipe;
-+	int r, g, b;
- 
--	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
--		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not loading LUTs\n",
-+	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY)
-+		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, loading LUTs anyway\n",
- 			crtc->base.base.id, crtc->base.name);
--		return;
--	}
- 
-+	/*
-+	 * The hardware walks the table with blue as the fastest axis, the
-+	 * colorop blob with red.
-+	 */
- 	intel_de_write_dsb(display, dsb, LUT_3D_INDEX(pipe), LUT_3D_AUTO_INCREMENT);
--	for (i = 0; i < lut_size; i++)
--		intel_de_write_dsb(display, dsb, LUT_3D_DATA(pipe), glk_3dlut_10(&lut[i]));
-+	for (r = 0; r < LUT_3D_SIZE; r++) {
-+		for (g = 0; g < LUT_3D_SIZE; g++) {
-+			for (b = 0; b < LUT_3D_SIZE; b++) {
-+				int i = r + LUT_3D_SIZE * (g + LUT_3D_SIZE * b);
-+
-+				intel_de_write_dsb(display, dsb, LUT_3D_DATA(pipe),
-+						   glk_3dlut_10(&lut[i]));
-+			}
-+		}
-+	}
- 	intel_de_write_dsb(display, dsb, LUT_3D_INDEX(pipe), 0);
- }
- 
-@@ -4133,11 +4144,9 @@ static void glk_lut_3d_commit(struct intel_dsb *dsb, struct intel_crtc *crtc, bo
- 	enum pipe pipe = crtc->pipe;
- 	u32 val = 0;
- 
--	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
--		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not committing change\n",
-+	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY)
-+		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, committing change anyway\n",
- 			crtc->base.base.id, crtc->base.name);
--		return;
--	}
- 
- 	if (enable)
- 		val = LUT_3D_ENABLE | LUT_3D_READY | LUT_3D_BIND_PLANE_1;
-@@ -4278,12 +4287,24 @@ void intel_color_plane_commit_arm(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state)
- {
- 	struct intel_display *display = to_intel_display(plane_state);
--	struct intel_crtc *crtc = to_intel_crtc(plane_state->uapi.crtc);
-+	struct intel_plane *plane = to_intel_plane(plane_state->uapi.plane);
-+	struct intel_crtc *crtc = to_intel_crtc(plane_state->hw.crtc);
- 
--	if (crtc && intel_color_crtc_has_3dlut(display, crtc->pipe))
-+	if (intel_color_plane_has_3dlut(display, plane->pipe, plane->id))
- 		glk_lut_3d_commit(dsb, crtc, !!plane_state->hw.lut_3d);
- }
- 
-+void intel_color_plane_disable_arm(struct intel_dsb *dsb,
-+				   struct intel_plane *plane,
-+				   const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(plane);
-+	struct intel_crtc *crtc = intel_crtc_for_pipe(display, plane->pipe);
-+
-+	if (intel_color_plane_has_3dlut(display, plane->pipe, plane->id))
-+		glk_lut_3d_commit(dsb, crtc, false);
-+}
-+
- static void
- intel_color_load_plane_csc_matrix(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state)
-@@ -4313,14 +4334,22 @@ intel_color_crtc_has_3dlut(struct intel_display *display, enum pipe pipe)
- 		return false;
- }
- 
-+bool intel_color_plane_has_3dlut(struct intel_display *display,
-+				 enum pipe pipe, enum plane_id plane_id)
-+{
-+	return DISPLAY_VER(display) >= 35 && plane_id == PLANE_PRIMARY &&
-+		intel_color_crtc_has_3dlut(display, pipe);
-+}
-+
- static void
- intel_color_load_3dlut(struct intel_dsb *dsb,
- 		       const struct intel_plane_state *plane_state)
- {
- 	struct intel_display *display = to_intel_display(plane_state);
--	struct intel_crtc *crtc = to_intel_crtc(plane_state->uapi.crtc);
-+	struct intel_plane *plane = to_intel_plane(plane_state->uapi.plane);
-+	struct intel_crtc *crtc = to_intel_crtc(plane_state->hw.crtc);
- 
--	if (crtc && intel_color_crtc_has_3dlut(display, crtc->pipe))
-+	if (intel_color_plane_has_3dlut(display, plane->pipe, plane->id))
- 		glk_load_lut_3d(dsb, crtc, plane_state->hw.lut_3d);
- }
- 
-diff --git a/drivers/gpu/drm/i915/display/intel_color.h b/drivers/gpu/drm/i915/display/intel_color.h
-index f3963a8d1239..9c7da2d2d77b 100644
---- a/drivers/gpu/drm/i915/display/intel_color.h
-+++ b/drivers/gpu/drm/i915/display/intel_color.h
-@@ -13,9 +13,13 @@ struct intel_crtc_state;
- struct intel_crtc;
- struct intel_display;
- struct intel_dsb;
-+struct intel_plane;
- struct intel_plane_state;
- struct drm_property_blob;
- enum pipe;
-+enum plane_id;
-+
-+#define LUT_3D_SIZE 17
- 
- void intel_color_init_hooks(struct intel_display *display);
- int intel_color_init(struct intel_display *display);
-@@ -46,7 +50,12 @@ void intel_color_plane_program_pipeline(struct intel_dsb *dsb,
- 					const struct intel_plane_state *plane_state);
- void intel_color_plane_commit_arm(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state);
-+void intel_color_plane_disable_arm(struct intel_dsb *dsb,
-+				   struct intel_plane *plane,
-+				   const struct intel_crtc_state *crtc_state);
- bool intel_color_crtc_has_3dlut(struct intel_display *display, enum pipe pipe);
-+bool intel_color_plane_has_3dlut(struct intel_display *display,
-+				 enum pipe pipe, enum plane_id plane_id);
- u32 intel_color_background_color_drm_to_hw(u64 drm_background_color);
- u64 intel_color_background_color_hw_to_drm(u32 hw_background_color);
- 
-diff --git a/drivers/gpu/drm/i915/display/intel_color_pipeline.c b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
-index 7fc31fe891a8..0c73072819fb 100644
---- a/drivers/gpu/drm/i915/display/intel_color_pipeline.c
-+++ b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
-@@ -58,14 +58,6 @@ static const u64 intel_plane_supported_csc_ff =
- 		BIT(DRM_COLOROP_FM_YCBCR2020_NC_FULL_RGB) |
- 		BIT(DRM_COLOROP_FM_YCBCR2020_NC_LIMITED_RGB);
- 
--static bool plane_has_3dlut(struct intel_display *display, enum pipe pipe,
--			    struct drm_plane *plane)
--{
--	return (DISPLAY_VER(display) >= 35 &&
--		intel_color_crtc_has_3dlut(display, pipe) &&
--		plane->type == DRM_PLANE_TYPE_PRIMARY);
--}
--
- static
- struct intel_colorop *intel_color_pipeline_plane_add_colorop(struct drm_plane *plane,
- 							     struct intel_colorop *prev,
-@@ -96,7 +88,7 @@ struct intel_colorop *intel_color_pipeline_plane_add_colorop(struct drm_plane *p
- 		break;
- 	case INTEL_PLANE_CB_3DLUT:
- 		ret = drm_plane_colorop_3dlut_init(dev, &colorop->base, plane,
--						   &intel_colorop_funcs, 17,
-+						   &intel_colorop_funcs, LUT_3D_SIZE,
- 						   DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL,
- 						   true);
- 		break;
-@@ -144,7 +136,7 @@ int _intel_color_pipeline_plane_init(struct drm_plane *plane, struct drm_prop_en
- 	int ret = 0;
- 	int i;
- 
--	if (plane_has_3dlut(display, pipe, plane)) {
-+	if (intel_color_plane_has_3dlut(display, pipe, to_intel_plane(plane)->id)) {
- 		pipeline = xe3plpd_primary_plane_pipeline;
- 		pipeline_len = ARRAY_SIZE(xe3plpd_primary_plane_pipeline);
- 	} else if (icl_is_hdr_plane(display, to_intel_plane(plane)->id)) {
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 19caae633d29..3380338476d1 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -6432,6 +6432,13 @@ static int intel_async_flip_check_hw(struct intel_atomic_state *state, struct in
- 				    plane->base.base.id, plane->base.name);
- 			return -EINVAL;
- 		}
-+
-+		if (old_plane_state->force_black != new_plane_state->force_black) {
-+			drm_dbg_kms(display->drm,
-+				    "[PLANE:%d:%s] Force black cannot be changed in async flip\n",
-+				    plane->base.base.id, plane->base.name);
-+			return -EINVAL;
-+		}
- 	}
- 
- 	return 0;
-@@ -7559,7 +7566,7 @@ commit_dsb_max_cmds(const struct intel_crtc_state *crtc_state)
- 	 * ~4913 registers for 3DLUT
- 	 * ~200 color registers * 3 HDR planes
- 	 */
--	if (crtc_state->plane_color_changed)
-+	if (crtc_state->need_plane_color_dsb_space)
- 		return 8192;
- 	else
- 		return 1024;
-diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-index 514ca067e139..debda32cb156 100644
---- a/drivers/gpu/drm/i915/display/intel_display_types.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-@@ -696,6 +696,9 @@ struct intel_plane_state {
- 	/* Plane state to display black pixels when pxp is borked */
- 	bool force_black;
- 
-+	/* Plane color needs to be programmed in this commit */
-+	bool need_color_update;
-+
- 	/* Acting as Y plane for another UV plane? */
- 	bool is_y_plane;
- 
-@@ -1461,8 +1464,8 @@ struct intel_crtc_state {
- 		u8 lfps_half_cycle_num_of_syms;
- 	} alpm_state;
- 
--	/* to track changes in plane color blocks */
--	bool plane_color_changed;
-+	/* commit DSB needs room for plane LUT/CSC writes */
-+	bool need_plane_color_dsb_space;
- };
- 
- enum intel_pipe_crc_source {
-diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
-index 4a430d6a0ba9..b4cedd428d74 100644
---- a/drivers/gpu/drm/i915/display/intel_plane.c
-+++ b/drivers/gpu/drm/i915/display/intel_plane.c
-@@ -141,6 +141,7 @@ intel_plane_duplicate_state(struct drm_plane *plane)
- 	intel_state->fence_id = -1;
- 	intel_state->damage = DRM_RECT_INIT(0, 0, 0, 0);
- 	intel_state->psr2_sel_fetch_area = DRM_RECT_INIT(0, 0, 0, 0);
-+	intel_state->need_color_update = false;
- 
- 	/* add reference to fb */
- 	if (intel_state->hw.fb)
-@@ -458,21 +459,19 @@ intel_plane_copy_uapi_plane_damage(struct intel_plane_state *new_plane_state,
- 		*damage = drm_plane_state_src(&new_uapi_plane_state->uapi);
- }
- 
--static bool
-+static void
- intel_plane_colorop_replace_blob(struct intel_plane_state *plane_state,
- 				 struct intel_colorop *intel_colorop,
- 				 struct drm_property_blob *blob)
- {
- 	if (intel_colorop->id == INTEL_PLANE_CB_CSC)
--		return drm_property_replace_blob(&plane_state->hw.ctm, blob);
-+		drm_property_replace_blob(&plane_state->hw.ctm, blob);
- 	else if (intel_colorop->id == INTEL_PLANE_CB_PRE_CSC_LUT)
--		return	drm_property_replace_blob(&plane_state->hw.degamma_lut, blob);
-+		drm_property_replace_blob(&plane_state->hw.degamma_lut, blob);
- 	else if (intel_colorop->id == INTEL_PLANE_CB_POST_CSC_LUT)
--		return drm_property_replace_blob(&plane_state->hw.gamma_lut, blob);
-+		drm_property_replace_blob(&plane_state->hw.gamma_lut, blob);
- 	else if (intel_colorop->id == INTEL_PLANE_CB_3DLUT)
--		return	drm_property_replace_blob(&plane_state->hw.lut_3d, blob);
--
--	return false;
-+		drm_property_replace_blob(&plane_state->hw.lut_3d, blob);
- }
- 
- static u32
-@@ -514,51 +513,42 @@ fixedmatrix_colorop_to_range(enum drm_colorop_fixed_matrix_type fm_type)
- static void
- intel_plane_color_copy_uapi_to_hw_state(struct intel_atomic_state *state,
- 					struct intel_plane_state *plane_state,
--					const struct intel_plane_state *from_plane_state,
--					struct intel_crtc *crtc)
-+					const struct intel_plane_state *from_plane_state)
- {
--	struct drm_colorop *iter_colorop, *colorop;
-+	struct drm_colorop *iter_colorop;
- 	struct drm_colorop_state *new_colorop_state;
- 	struct intel_colorop *intel_colorop;
- 	struct drm_property_blob *blob;
--	struct intel_crtc_state *new_crtc_state = state ?
--		intel_atomic_get_new_crtc_state(state, crtc) : NULL;
- 	enum drm_colorop_fixed_matrix_type fm_type;
--	bool changed = false;
--	int i = 0;
- 
- 	if (!state)
- 		return;
- 
--	iter_colorop = from_plane_state->uapi.color_pipeline;
--
--	while (iter_colorop) {
--		for_each_new_colorop_in_state(&state->base, colorop, new_colorop_state, i) {
--			if (new_colorop_state->colorop == iter_colorop) {
--				intel_colorop = to_intel_colorop(colorop);
--				if (intel_colorop->id == INTEL_PLANE_CB_CSC_FF) {
--					fm_type = new_colorop_state->fixed_matrix_type;
--
--					plane_state->hw.csc_ff_enable =
--						!new_colorop_state->bypass;
--					plane_state->hw.color_encoding =
--						fixedmatrix_colorop_to_encoding(fm_type);
--					plane_state->hw.color_range =
--						fixedmatrix_colorop_to_range(fm_type);
--				} else {
--					blob = new_colorop_state->bypass ?
--						NULL : new_colorop_state->data;
--					changed |= intel_plane_colorop_replace_blob(plane_state,
--									    intel_colorop,
--									    blob);
--				}
--			}
-+	for (iter_colorop = from_plane_state->uapi.color_pipeline; iter_colorop;
-+	     iter_colorop = iter_colorop->next) {
-+		new_colorop_state = drm_atomic_get_new_colorop_state(&state->base,
-+								     iter_colorop);
-+		if (drm_WARN_ON(state->base.dev, !new_colorop_state))
-+			continue;
-+
-+		intel_colorop = to_intel_colorop(iter_colorop);
-+		if (intel_colorop->id == INTEL_PLANE_CB_CSC_FF) {
-+			fm_type = new_colorop_state->fixed_matrix_type;
-+
-+			plane_state->hw.csc_ff_enable =
-+				!new_colorop_state->bypass;
-+			plane_state->hw.color_encoding =
-+				fixedmatrix_colorop_to_encoding(fm_type);
-+			plane_state->hw.color_range =
-+				fixedmatrix_colorop_to_range(fm_type);
-+		} else {
-+			blob = new_colorop_state->bypass ?
-+				NULL : new_colorop_state->data;
-+			intel_plane_colorop_replace_blob(plane_state,
-+							 intel_colorop,
-+							 blob);
- 		}
--		iter_colorop = iter_colorop->next;
- 	}
--
--	if (new_crtc_state && changed)
--		new_crtc_state->plane_color_changed = true;
- }
- 
- void intel_plane_copy_uapi_to_hw_state(struct intel_atomic_state *state,
-@@ -591,7 +581,7 @@ void intel_plane_copy_uapi_to_hw_state(struct intel_atomic_state *state,
- 	plane_state->uapi.src = drm_plane_state_src(&from_plane_state->uapi);
- 	plane_state->uapi.dst = drm_plane_state_dest(&from_plane_state->uapi);
- 
--	intel_plane_color_copy_uapi_to_hw_state(state, plane_state, from_plane_state, crtc);
-+	intel_plane_color_copy_uapi_to_hw_state(state, plane_state, from_plane_state);
- }
- 
- static void intel_plane_y_copy_hw_state(struct intel_plane_state *y_plane_state,
-@@ -839,6 +829,17 @@ static int intel_plane_atomic_calc_changes(const struct intel_crtc_state *old_cr
- 	turn_off = was_visible && (!visible || mode_changed);
- 	turn_on = visible && (!was_visible || mode_changed);
- 
-+	if (visible && (!was_visible || old_crtc_state->inherited))
-+		new_plane_state->need_color_update = true;
-+
-+	if (old_plane_state->force_black && !new_plane_state->force_black)
-+		new_plane_state->need_color_update = true;
-+
-+	if (new_plane_state->need_color_update &&
-+	    (new_plane_state->hw.degamma_lut || new_plane_state->hw.gamma_lut ||
-+	     new_plane_state->hw.ctm || new_plane_state->hw.lut_3d))
-+		new_crtc_state->need_plane_color_dsb_space = true;
-+
- 	drm_dbg_atomic(display->drm,
- 		       "[CRTC:%d:%s] with [PLANE:%d:%s] visible %i -> %i, off %i, on %i, ms %i\n",
- 		       crtc->base.base.id, crtc->base.name,
-@@ -974,6 +975,7 @@ static int plane_atomic_check(struct intel_atomic_state *state,
- 		intel_atomic_get_old_crtc_state(state, crtc);
- 	struct intel_crtc_state *new_crtc_state =
- 		intel_atomic_get_new_crtc_state(state, crtc);
-+	int ret;
- 
- 	if (new_crtc_state && intel_crtc_is_joiner_secondary(new_crtc_state)) {
- 		struct intel_crtc *primary_crtc =
-@@ -994,11 +996,21 @@ static int plane_atomic_check(struct intel_atomic_state *state,
- 					   old_primary_crtc_plane_state,
- 					   new_primary_crtc_plane_state);
- 
-+	if (new_primary_crtc_plane_state->uapi.color_pipeline) {
-+		ret = drm_atomic_add_affected_colorops(&state->base,
-+						       new_primary_crtc_plane_state->uapi.plane);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	intel_plane_copy_uapi_to_hw_state(state,
- 					  new_plane_state,
- 					  new_primary_crtc_plane_state,
- 					  crtc);
- 
-+	new_plane_state->need_color_update =
-+		new_primary_crtc_plane_state->uapi.color_mgmt_changed;
-+
- 	new_plane_state->uapi.visible = false;
- 	if (!new_crtc_state)
- 		return 0;
-diff --git a/drivers/gpu/drm/i915/display/skl_universal_plane.c b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-index def4798f8502..110afc6e4f52 100644
---- a/drivers/gpu/drm/i915/display/skl_universal_plane.c
-+++ b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-@@ -925,6 +925,8 @@ icl_plane_disable_arm(struct intel_dsb *dsb,
- 
- 	icl_plane_disable_sel_fetch_arm(dsb, plane, crtc_state);
- 
-+	intel_color_plane_disable_arm(dsb, plane, crtc_state);
-+
- 	if (plane_has_normalizer(plane))
- 		intel_de_write_dsb(display, dsb,
- 				   PLANE_PIXEL_NORMALIZE(plane->pipe, plane->id), 0);
-@@ -1580,7 +1582,9 @@ icl_plane_update_noarm(struct intel_dsb *dsb,
- 	plane_color_ctl = plane_state->color_ctl |
- 		glk_plane_color_ctl_crtc(crtc_state);
- 
--	intel_color_plane_program_pipeline(dsb, plane_state);
-+	if (plane_state->need_color_update ||
-+	    intel_crtc_needs_modeset(crtc_state))
-+		intel_color_plane_program_pipeline(dsb, plane_state);
- 
- 	/* The scaler will handle the output position */
- 	if (plane_state->scaler_id >= 0) {
-@@ -2459,6 +2463,12 @@ void icl_link_nv12_planes(struct intel_plane_state *uv_plane_state,
- 
- 	y_plane_state->ctl |= PLANE_CTL_YUV420_Y_PLANE;
- 
-+	y_plane_state->color_ctl &= ~(PLANE_COLOR_PRE_CSC_GAMMA_ENABLE |
-+				      PLANE_COLOR_PLANE_CSC_ENABLE |
-+				      PLANE_COLOR_INPUT_CSC_ENABLE |
-+				      PLANE_COLOR_POST_CSC_GAMMA_MULTSEG_ENABLE);
-+	y_plane_state->color_ctl |= PLANE_COLOR_PLANE_GAMMA_DISABLE;
-+
- 	if (icl_is_hdr_plane(display, uv_plane->id)) {
- 		switch (y_plane->id) {
- 		case PLANE_7:
+100%
+
 -- 
-2.50.1
+Cheers,
 
+David
