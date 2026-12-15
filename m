@@ -2,74 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF53606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACB2606A329
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OD+L+u7R
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUv9e4+f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6CE3C112560;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EBEA7112562;
 	Wed, 16 Dec 2026 08:34:44 +0000 (UTC)
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
- [209.85.214.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B1B5E10FE34
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 12:19:39 +0000 (UTC)
-Received: by mail-pl1-f178.google.com with SMTP id
- d9443c01a7336-2f0621eec70so6383275ad.2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 04:19:39 -0800 (PST)
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com
+ [209.85.216.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AEAF210E5D5
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
+Received: by mail-pj1-f53.google.com with SMTP id
+ 98e67ed59e1d1-3b501791bb5so352343a91.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:19:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797337179; x=1797941979; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=vicLN13Nshut711JWaBppdcZ5oR8VGYRNuBpGhUU+5w=;
- b=OD+L+u7RSjQoNjdVc2zJ2q546dMiidAoDJRRK3CqAOFxb3oWqWqqRsDwGYGH8Alfdk
- 5pinsqaJRiRf6g7KE75dSTr2SUWP4wBMh7i/nFwqq1uZTtVwzreXVX+bhJ1yNEENFUNO
- ZH9bVG3ei0NWoXG3LfvhhJYdXKumakN3+Yj/KUud+hWJRffRkZzJfA/l0ik5U6x5vQAh
- GJOMJMmOlNMJhIungYhezrmXRtMwtJ5+9dHlch/vEj9FE1CtzoKnSUqxi1u/NAo5QKWF
- h4cQkXZb1wEwO1B+ENrMhXuT6C0AAjGmRHFtRsPuLBAEoiaI7B8kYqB5LgM8lY2B3eB6
- FOKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797337179; x=1797941979;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797344386; x=1797949186; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=vicLN13Nshut711JWaBppdcZ5oR8VGYRNuBpGhUU+5w=;
- b=LdoyUhE74fDT/qgzWbLTUKKuOU/YB7NjW11VxV82PkX+2znWaObeSFgwKl3ofBf96u
- QpKpzZRNTkg0q7pEQOuBgGYS/p+MOZucvKeMdbE1XjNp36IJyHcE+08LeGOv+VI+wmsg
- NT3ZbDxBoG6FJfvCsGbde4gJF4yfY7pehkb7ML4G8SfRmuYLHTpqwR7F80LosirvPgCb
- ZAlADbb95GXAdSleXNO/+XZIdbKVbn7PP8yEsSG0YtIxLAtY/Rv3x2QkoqUT3PuOU1K/
- 25L4TWcP07LJkEdm2FawgIpXhrWyzv38yYPDbyZqsjEWjbFdsMGf/ZiD/ZkkSnPF0pGr
- +TrA==
+ bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
+ b=tUv9e4+fjAi+F5bUPaUUNByi/nL7kSDHgwEE442Ox4+8NfcaPe0EGI/V7VHB4HeL79
+ geNOyvgzsh4Izy8TN33KQ4V7k8iCEWMBa6whVCyPw1thq+mW5vChnq7Wqyec5SC7QvfW
+ B+lPHKbYjvpXbSG6K+R9tmT+toS+L5A3HsRQIhq5rRWib9NF7ueXNwGPYnYUlDYYnodx
+ b/1SHwjunu1l5Bmgch+EjCJJbWfZb3V4VxExs1i+D0w792gsYjeQXljeOsmczIgmoq3w
+ 1cdEC02XdhkZm2s2f+pxuCMheK4B1gw+f3oUnBjYKOSRlOePQqIqhJk8172S8aqzQqlt
+ 6bUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797344386; x=1797949186;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
+ b=Xp0/WKmOs5S8MOJOdhKE4rsegB4RQG7QiS3J2RsmdNdHt291zJH2ACQNekLXRdhisN
+ WCAaOwEPJBoxV8WTCgGwbxCnDEqL6E5y+/vqqbW6QqhLACNqDseoansDuzgGU3dtDOqL
+ XgW+hcqQ3uSQdbxrRqtfVtBa4q9VQ/INif2g1pbwbesbVJZahPLVrHUd+ZEutrYlHJc5
+ sgfVIsUCE4QxxA9Yu8n07WfbcskSrPfrvFsoYVkVNLIDO17TTXQxsZGjZH8RxPpBTlDV
+ RYO9cO5FGjRWMu4jpndUWSpjTcQ9+iDrGfVTSdsrGhKuPHZcCPmmQ7ekd7HnPYJsIfJh
+ pzwg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFzjE8UmcdozA2LIfPj3k7oQ5DSUIU9UhY+Z/oDz/ZMTzAg5Jrg7ppeM79KqcxLhsEgPHTvBhkxpr8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGgfG0RITL13KG47uB3wQS0IVv5+NjcQKurO0Wtqr84JweeHAig
- SnU0UlSaX4IT+LhIKbSolR9ABRrZAgkIzK8VBcXX2SPivJ7xWDEvZfYY
-X-Gm-Gg: AZFdTZewPCpnODjK7Zi5+bU5hpjyHSKefWbj4IxkseX5e9bUEie8BUOiGn2Fu1EsAp8
- pUb2XbMXUJoazaYDv0ZfKXw/qtZgHtF3PeoRcOk+KT7LDetALd5NiYUBhuWYHT1qYcRl8AeLsY7
- d201G7fiXIfzA/j821/r08hqh8EwB0MmoXCDmXEoLgDmUPTDU96tkhYYym8mVCFXXo4h3mUdC7F
- DZd3Q+fXYrbk8pU9XJX3Eo8PIW7f2KbzQ9Helth5aDzCHXsEVJfSl9sAxN8KNWZ66E/OiqCEFtb
- YdXtf/51dPkaHN2FfxGwo8o2WMQn98/jRLn3XQT9nPx6na3eCMmRNmo3lMPtgVyrV6N4zGAn92U
- UfbTtib4SKVB1mvfoeb3IY6aSf+ryfvFVq8S08mnlJwbg1VsJxL3RSn9I6WzacporDrhZwWkHKF
- Dq00WOp1mNXcJTde0+bGP4/mh3CNjJU1uGIErBhWG0QgjecIUGBFVANdGtm+lyVqW2NblId39M7
- VTO+quqUZorbzvL0kNuE1/UzcinYSxMQuCCs1VNlsedDFLpz/w0HdP3BSHIxlVcZl8uFPd2HBxh
- 9+DQc7+vB0hpoVD50FlNGVam4FQqCKUVoD3gkPGIxbFNCA==
-X-Received: by 2002:a17:902:cf09:b0:2ef:e13d:8f33 with SMTP id
- d9443c01a7336-2f504802e2cmr18746245ad.30.1797337179119; 
- Tue, 15 Dec 2026 04:19:39 -0800 (PST)
-Received: from nixos ([103.176.18.218]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509a66903sm17884935ad.39.2026.12.15.04.19.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 04:19:38 -0800 (PST)
-From: Samir Alam <imlunex2011@gmail.com>
-To: hjc@rock-chips.com, heiko@sntech.de, andyshrk@163.com,
- dri-devel@lists.freedesktop.org
-Cc: chaoyi.chen@rock-chips.com, damon.ding@rock-chips.com,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- luca.ceresoli@bootlin.com, mripard@kernel.org,
- Samir Alam <imlunex2011@gmail.com>
-Subject: [PATCH] drm/rockchip: rgb: switch to devm_drm_panel_bridge_add_typed()
-Date: Tue, 15 Dec 2026 18:19:17 +0600
-Message-ID: <20261215121917.1097704-1-imlunex2011@gmail.com>
-X-Mailer: git-send-email 2.54.0
+ AL+hErE5iYwTwZlnh9juNnxPkIZLTf2FdqI+GymmxY4NDbBN6uqAWplHPI3RoWqyu1iCk4SPkd8j4yAFpnA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGJRc+LybFii83czccaxou+yKmXsrDQhMJLh+zJYROcEH0cbTjA
+ e1fn3TfnPhUW8omHntvtM8OJkvWZmBCzX8LXRvZI3ALckafAMauNjkaw
+X-Gm-Gg: AZFdTZd3qwt3xyVRly0A4slWKCWKVmWyZI/xPfYdzxc+g+LeJJS0u1HIf/q5IRo83Ui
+ /V1BHMkC+ZkBZPritR0CMJ+ENKPN06GplDjko8ljrShQ7EPedWmSDq6xWAyBHhu8YgRmA7BZiKM
+ y0juwd4tYaYUWgbLY0xpmzVZW5X8/U5OFxjWWgon5cIH4krAjblpk24OPtxdSx9h/l/vm5QxdLT
+ UVsBLnwwrdyNz+QEhNGzEkNJQLyqLEYcHwKClREndNSFfgh510wwEQbYdfnAkJDysMn6LN/JkyR
+ utiBr8ZkLHBtb6uFdBzxFVoK9y6W6Udu2PGtaxI5yAo9PO00UhtiNfbdKKkzEjc1JT3k5lYAPNp
+ aX5mDK1tdOJnj394cjjipbvZGvJHNeLenn0QnyalTPgZKXzaAklSLno6staU3sCd3HjexO37j5X
+ l14ban2JoEYBbUopLew2Vj0a0M+SYhudiYRABRY7ikqzQcBD5aGCifKQi3ssZnGsZlBoCeICAmn
+ tF1wtMB8XvMvz/NZ+pkloUIbtFanaRehKw6sLS5jqqwFiEXsD6rPr31ZZyPywC5lXGlOF0R8RnT
+ 0w7dQLx0L5zRuwOIeSD8/Bv+9mJF5jOQJaZJdyMJWy8IsSHtJQ==
+X-Received: by 2002:a17:90b:3c11:b0:3b5:a01a:2bde with SMTP id
+ 98e67ed59e1d1-3b93147a250mr1972311a91.20.1797344386119; 
+ Tue, 15 Dec 2026 06:19:46 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:137d::1f1:1d1])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b8bc43a4b3sm14301244a91.4.2026.12.15.06.19.34
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 15 Dec 2026 06:19:45 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
+Date: Tue, 15 Dec 2026 22:19:24 +0800
+Message-ID: <20261215141926.23005-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
+References: <20261213005548.9685-1-dingf3ng@gmail.com>
+ <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -85,50 +100,65 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_panel_bridge_add_typed() and drm_panel_bridge_remove() are
-being phased out in favor of the bridge embedded in drm_panel
-(according to Documentation/gpu/todo.rst). Use the devm-managed variant,
-which also lets us drop the manual removal in
-rockchip_rgb_fini().
+On 12/14/26 21:54, David Hildenbrand (Arm) wrote:
+> Do both of these interfaces allow for passing in a read-only file?
 
-Compile-tested only.
+Yes. udmabuf checks the seals of the memfd but not its access mode, and
+exports the dma-buf O_RDWR. With an fd opened O_RDONLY, for example
+through /proc/self/fd, UDMABUF_CREATE succeeds, and a shared writable
+mmap() of the dma-buf stores into the file. iommufd accepts an O_RDONLY
+fd for IOMMU_IOAS_MAP_FILE with IOMMU_IOAS_MAP_WRITEABLE, and the device
+can then write to the file.
 
-Signed-off-by: Samir Alam <imlunex2011@gmail.com>
----
- drivers/gpu/drm/rockchip/rockchip_rgb.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> I don't quite like the WRITE indication, because it gives users the
+> opportunity to mess up :)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_rgb.c b/drivers/gpu/drm/rockchip/rockchip_rgb.c
-index 319a24f46a..2c6ae70253 100644
---- a/drivers/gpu/drm/rockchip/rockchip_rgb.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_rgb.c
-@@ -143,8 +143,8 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 	drm_encoder_helper_add(encoder, &rockchip_rgb_encoder_helper_funcs);
- 
- 	if (panel) {
--		bridge = drm_panel_bridge_add_typed(panel,
--						    DRM_MODE_CONNECTOR_LVDS);
-+		bridge = devm_drm_panel_bridge_add_typed(dev, panel,
-+							 DRM_MODE_CONNECTOR_LVDS);
- 		drm_panel_put(panel);
- 		if (IS_ERR(bridge))
- 			return ERR_CAST(bridge);
-@@ -179,7 +179,6 @@ EXPORT_SYMBOL_GPL(rockchip_rgb_init);
- 
- void rockchip_rgb_fini(struct rockchip_rgb *rgb)
- {
--	drm_panel_bridge_remove(rgb->bridge);
- 	drm_connector_cleanup(&rgb->connector);
- 	drm_encoder_cleanup(&rgb->encoder.encoder);
- }
--- 
-2.54.0
+> Ideally we'd just not support read-only pinning ...
 
+The one user is iommufd: IOMMU_IOAS_MAP_FILE with only
+IOMMU_IOAS_MAP_READABLE accepts a file that is open read-only today. If
+Jason is fine with requiring a writable file for every
+IOMMU_IOAS_MAP_FILE, the flag can go away.
+
+> I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
+> spelling that out.
+
+It does not call memfd_pin_folios(). It takes its own references to hand
+the contents to the next kernel, and nothing writes to the file through
+them. v2 says so in the commit message.
+
+> s/will/may/ ?
+
+Done.
+
+> But also, why do we have to specify that only this flag is for
+> memfd_pin_folios?
+
+The comment meant that the flag goes to memfd_pin_folios() and not into
+gup_flags. The type says that now, so in v2 the comment only says what
+the flag means.
+
+> We should probably have a dedicated __bitwise type for that. See
+> fop_flags_t as an example.
+
+Done: memfd_pin_flags_t.
+
+> This function is getting ever longer and uglier :(
+>
+> Any chance we can move that into a helper?
+
+v2 leaves the pinning code as it was, renamed to __memfd_pin_folios().
+memfd_pin_folios() is now a short wrapper: memfd_pin_writable() does the
+two checks and raises i_mmap_writable, and the wrapper lowers it after
+the pins are taken. The kernel-doc moves down to the wrapper.
+
+Thanks for the review. v2 follows.
+
+Ding Feng
