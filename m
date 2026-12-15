@@ -2,97 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE331606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:33:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD3F606A327
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LS0vvR3u;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SiO8Quws
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S7fLHc+S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Pork+EUI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26B0F10FEF5;
-	Tue, 15 Dec 2026 13:33:40 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DCDE710FEF5
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:28 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id DDC2010FEF4;
+	Tue, 15 Dec 2026 13:33:49 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4796310FEF3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:38 +0000 (UTC)
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD1ZO41263484
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:28 GMT
+ 6BFD19OP1238311
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 21alzW23+ecoHLo6bzkUh/chivjQlrXp4tiAH37mJZY=; b=LS0vvR3uC/PBGm5Q
- tGLSylJnWuCzeIXXFGNWz1EycDNoUyzOEPLqvoV8IUHb/DkAzQPUV3fwxxS5j4Pq
- P5CX8avLnoysdwigUzXrpfINiqyxwvWlqJ7d33cUUkBB7JODcYIvxQYolnXaRq3p
- vKtjfDs1wtXWtJfu9mOvDMhnU5QVMpPIAlbWJzjXtI1mVmxgVBIlXzkjLz/X4L6v
- hQ5PSXuqDix9I4ec8yHpNpZ5ruGWxKwl0dKotBrlMBL5cyqCvdVfyG6rYQ2U1gz9
- Gan4oKP2abocSwlz2fYME37Lym6K7bIZ0LgQPzGRozA4E7fyFf5+/LyBRh3kxdzY
- 94C1FA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
- [209.85.210.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf31hc-1
+ /2hiFt4ikHMwc0X7K84EkX++fn1vS+tFgcnzUDMXhMM=; b=S7fLHc+SJdm2w8d4
+ Hy/Q1BoA9d//XU90vOop/AnYg50HqA7GOT9fG3sQs8QGNIcO0uWGF60dV8NysaVq
+ tYX+kBHgCxVC3NtGzOZg3djZNaIKAaFwaNpHrPDvwYLMXkdUmNtR6mpfb4r2r1Sb
+ EQKWjZQb21mIwf350SWusiahsZtk5MY5NDK15exP4hX5EJQd0gA3w7yWQ7bMXhpY
+ 6/hTNUAQ3O8dZyjTgtaBB6EKvnuJ7X01rRenjkkNJAlxlBxOLxum+m4hRcKOeO25
+ F27Cl6WDnukhZulKKiyXN3hFXQLrlYmAjiouU0ojFSR2S8UzTcb795yN8efRbTCq
+ DVX4KA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
+ [209.85.216.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mj51b-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:28 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id
- d2e1a72fcca58-8e273be9b1aso1005934b3a.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:33:28 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:33:37 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id
+ 98e67ed59e1d1-3b42c3dba96so1043928a91.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 05:33:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797341608; x=1797946408;
+ d=oss.qualcomm.com; s=google; t=1797341616; x=1797946416;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=21alzW23+ecoHLo6bzkUh/chivjQlrXp4tiAH37mJZY=;
- b=SiO8Quwscz8w4uy4fS1dpwlQDJRMp3CQ9RBj3xFE5E6w/xd3ULKnVlEcmtahe/senJ
- D73D26gYcU/UuMEeUtlGeNR6OAyE/PqlJNDamfLGiWZOSUdgEcvgMDcNqwZeJmjdcjPn
- 7ORrWUa5T0UEdPt67wEN7GPvLXmyDVoB1dUkp1bFY8aCyx656oDFLRQBhFvqOInY9QZ0
- 92UO1UxxGZTvnn16mMSjoMQ9oS60MRV8hsGEoXsQM1EAD/huUIV7HlSSINkgPPOfoO3m
- V0xpqgGgwwCMFFUQEl6+m5VC69sFBLWJE3IKMhP4vMIVgDETpbzlXxW3+kvemik8/hZt
- 2cUg==
+ bh=/2hiFt4ikHMwc0X7K84EkX++fn1vS+tFgcnzUDMXhMM=;
+ b=Pork+EUIwKxWFi55q9hordBONl75KGFzTYOh8tiISKGIoCgeGDsaDacJSgKGcGKF4W
+ Zxxrak9SaRUr97stn1uWlH6I137xrPQFrHDZPvMK1B9w0QBoEAM1FAzHVTKkUY/uQcLD
+ CLZaCwozONzPWBqhcszrs7nb0IQ792yzXKozAXsP2Cy/atvVe7cqJ2cgJIN81l6ipPEa
+ CVQwvGoi+8YTPbivDpV89gNrE27xdCddCZKf1yaD9SUXOJRRoJHZXt4liB8WlogQ2/Ba
+ RLQvhc3qVd7G2Jj4i0i1Wp1705/Qx6QZHA8HQNmfAzyuQVr7ZRYW+i0PL+4BXCxfa9Nm
+ ECbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797341608; x=1797946408;
+ d=1e100.net; s=20260707; t=1797341616; x=1797946416;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=21alzW23+ecoHLo6bzkUh/chivjQlrXp4tiAH37mJZY=;
- b=XjHgWt0nXmL4H5wTv7YbhWh1bYGS+rJyDygQVjQ9uxmphXjVjD1E5rUryMP/xLUc+E
- PogsqT3BhKjoo6fSJqd/JMRERPSYhOLgQ6LlIlOMB+imGqEtHC6UUd+edrRNnQ+IR72c
- kvzVRx49X7m4SSzvNK0yjj+HLh89dA3S8j4um53zA31NZhgCo6nT9yIJs8T2ak/JuA93
- fDc7ujWmb+l62HhyZiSI35hbUdNHft+PbKUtzBgMlP3PFzMe5B2/oF1HpT57bK18YWkE
- Ml5Rzp11WIcvtw6HEkIq29vxPenaCynN9GkX23pWUow2d0Ap53BzFTL0HppvrBgaYync
- Pc3Q==
+ bh=/2hiFt4ikHMwc0X7K84EkX++fn1vS+tFgcnzUDMXhMM=;
+ b=FmvDZb+dSjdaSyiIp/GEdGOPE938k1g8v7OIhql6QxzDV0TETXfkA6exxIiFBG0WzN
+ 7KLqQtvJwS4jBtUcZpiMFuCxlB4RfuRIAJYAKCtoeESCKT1EoCxLZ88dTFJRjTkHiK0m
+ Uazknr3xTcLmK6QPqS3rX3xWogleFYU2e1u5o9ixc8uzQqj9CiwsdlVQTLCB0b5b9vAD
+ C+9bTa08PP0qGTT0djJdHRKox39PAgatRwB6MY6+w0VuXGwIR7DFLJrkMtLVhEuOfDhs
+ CAVEWl6bM1/yZWt5f2ykUSGmB99c+5U16zrldNWNSIueut62iP8eLHm6GcRo+tlwFA6m
+ PFHw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF/bspJFZzmWW/BqnQ0jma+T4IofL3m0RHJjvN31zp95BCspIJ17Z4Za6RKKcCJKptpFXku0SJdQ3Y=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHk9Nf+LdllxB6k07+1M/XSO/fBfDYZ6+fX4tTS5t1bWiu1ha1T
- YOZIlHeV6dJBKV3iuJ7ALnLvDfVjme6JYC/auB77laUjMbcDMH3MDH4Ul4iHmJ6uYDhkQUYT+98
- PmzzORB7jXJQzu/FdSeAv+18zRvCz63LBsoy5eLazqFJ8EIssuIvFMDtWWTpHh+UUrJi0qXs=
-X-Gm-Gg: AZFdTZcOFiqkGU0WwFwCOhdf/XOJgb1Myf7/LZ2u0zF1sshV1NpH0IL0x8/Oog+M25h
- WTbb20GWr+hZ4MpBiaIUg2PdbEa1CV9Rx8IpyEamanW2QqIOt1oKkRajSJVNQaiNOJ+/fE1Pdtm
- nOv02XZoUbq0Uwict2geQFCx4oRJyQmf3zDPhy/CM/FO77FSq+NYDTg4zJzpldU3f6AdfCAPfhs
- 6KWH5f5qa/gn5cWP/tuMuG3Jj59xkUE2NQreEgVZv4x5yy3NN/xisx3dpAiCP43HY64gyrCLCR9
- IX29ssHVVYWRB8ybh5LhU/Rp2r/5OjtAPhgOWlKJYIOw0YAaqZw8sQRrkmVT6DpZAurxC04weGk
- qaZFOgbihHabXl6D8oB+0nvkwN0hRs5UUV2gjO5RU35076SaxzpBdeq/lBeZhfBYKVovJSsTfsQ
+ AL+hErGkCVUzX08tRPuexSoL71xWLYgF/AovjjTGKVky0VMnjoDmlTTpXE10zT8p4/HpntjKZc6vdRIMTS8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFQHAHdHRBGcJfpmcnZuFQg/Aa5Qnt9Sma4PJ5/w5SLr61MuU50
+ b/GCaNIgnvrsvcJkdRhLWGHx13c85D9SmFGaubJSzKt7Sia8qkzk3gj5EvQR8dvt/Y3GS7Qs1E/
+ duSKmB0ePdvdUckG2kXZxl828ioiL/l0eu87EoWuTTbz5EJerRX6xrzbgQvzdfgGaO/3m/T4=
+X-Gm-Gg: AZFdTZdBZ64Jl9nwqbl/g+JxXuFcDNJiZiwYbVAGfnA1WG7keXRKzU+LTEp6cbkLLAr
+ gtHEYhR8cmfi7tdzeLNzyWEfeeLOfG4CBSBkQBeXR+YYr4x0vcoHYwsXw/9hAKew79FPkhGdklw
+ meeNffjwZGcxvie0z+nplVChdQHVkQVto+wgXPyoxBJAl7cQR+W7WcAWFvbESBMEmMH3eJN18B5
+ x/ZKr1dWO4g+nqG9JRNupzeYAQ7sj/NcTEkT4QHw9acljkgjzPfsjNXPC+bPR4iXmn6SbaS6A/Q
+ GskvEfu8VPLWDB6A4gXParr/1Le6n+lNDI+nm46kaQRf8497QQ/KzXSKAxVeTadX8BGlX0T2oRJ
+ zOItOydcBQ6fcyP2Rb6A/p9u4AhBcBuyTDPgYc1WSVTfF8xigm83NpWtqEjWA47wa8zR5wqayXQ
  ==
-X-Received: by 2002:a17:90b:164c:b0:3b1:2d77:daf with SMTP id
- 98e67ed59e1d1-3b9319ae953mr1719899a91.30.1797341607435; 
- Tue, 15 Dec 2026 05:33:27 -0800 (PST)
-X-Received: by 2002:a17:90b:164c:b0:3b1:2d77:daf with SMTP id
- 98e67ed59e1d1-3b9319ae953mr1719865a91.30.1797341606711; 
- Tue, 15 Dec 2026 05:33:26 -0800 (PST)
+X-Received: by 2002:a17:90b:5583:b0:3b8:d7ee:8fbf with SMTP id
+ 98e67ed59e1d1-3b8e9ff53c9mr7989350a91.32.1797341616166; 
+ Tue, 15 Dec 2026 05:33:36 -0800 (PST)
+X-Received: by 2002:a17:90b:5583:b0:3b8:d7ee:8fbf with SMTP id
+ 98e67ed59e1d1-3b8e9ff53c9mr7989318a91.32.1797341615732; 
+ Tue, 15 Dec 2026 05:33:35 -0800 (PST)
 Received: from hu-akhilpo-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.33.17
+ d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.33.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 05:33:26 -0800 (PST)
+ Tue, 15 Dec 2026 05:33:35 -0800 (PST)
 From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 19:00:31 +0530
-Subject: [PATCH v2 06/17] drm/msm/a6xx: Rename "gmu_mx" power domain to "mxg"
+Date: Tue, 15 Dec 2026 19:00:32 +0530
+Subject: [PATCH v2 07/17] drm/msm/a8xx: Enable CLX feature on A850
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-hawi-gpu-v2-6-25da554ab8bb@oss.qualcomm.com>
+Message-Id: <20261215-hawi-gpu-v2-7-25da554ab8bb@oss.qualcomm.com>
 References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
 In-Reply-To: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -121,41 +121,39 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
  Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=3418;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=2844;
  i=akhilpo@oss.qualcomm.com; s=20240726; h=from:subject:message-id;
- bh=owM0hUb+/1OcLLIV306IFnbCF0Wv1kn75Co6spLl4Bc=;
- b=W3d+jATvFdeWaZDRGyv17J6dzTgcY6H11s5yskUYw9kk5goqRky4pkb8CLOv/RvE2Is+JB8+9
- qbovMHqNIY/D4znMrKVVfW8x7iHiAtDP5eyvjbrurDYUD10DfxQTYNY
+ bh=GYUoBSNWMtxc4Yzaz4HS0TLJJ07zvTth2s55ke5lT70=;
+ b=G77IJqFLrrShWFyVQe83z6H7rDO38CQFW9IQLnMwRlNhdT47TaNdNID75xIL5U4NFO7WVwVJI
+ G5MmkU3y7YXBtKtY/8TbC7vf8rY5+BvbSz1Fs9vUqRjh2EoD3DmMRWM
 X-Developer-Key: i=akhilpo@oss.qualcomm.com; a=ed25519;
  pk=lmVtttSHmAUYFnJsQHX80IIRmYmXA4+CzpGcWOOsfKA=
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b2141a8 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: afAxNvC6kTNESGgVTr3yzZ_hDV0FWhSj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX/qeKwS5z34jc
+ IXSFrYRBregWxKDD+taz+YZPbGHEFEH3ejkF6aMxTb1MVHHnM/sqH19ME8I7Fa4txN8GDBdj6e+
+ obPsUvGVoR7Yvb5mTPSVcWh7GzAbUnpXoKcP5OP2U7zbgdGvdO+se9uK0C5VPp4PiJs1SxVEBzH
+ tI3iTBLEB8EmgQ3URYt+sOuUpzZaHz29y38ByRjhMuFf0U9QKcXqleOX6GvcpsUztEXNyYmmR4B
+ SFxmh8tiTaFy+a2vEFGHzoMb4Srd3rb4VpRU1HChMhF80DjSTSGrK8+zAF98XO1iKl8TEOqYd3i
+ t/HsDWvFJ3f/CRsS8kiIRIArxXZjxNEaDz6NWCj16SXjr5n3rlfaNkRxuG7F1iGXWgbizRoD7+1
+ 990H4jT76+5oD18llexHHT/a27eFHQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX28lh8yC6wdDb
+ VBzvTsScKYcg30twa/DTBA63wyuiC/tY2/60zYNFLsgLxBvCvhiW7HTU2hNQR6v0yy80pAvDQa4
+ Emh8Ihak/5FRntB7isGlvS/vbW6pLJ8=
+X-Proofpoint-ORIG-GUID: afAxNvC6kTNESGgVTr3yzZ_hDV0FWhSj
+X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b2141b1 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=76fbDDBo68xkG8AuBfwA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-GUID: Zrg_FW-DspdxFtMwRGZ-y1sQE0jj26t_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfXzY8Vq4nOXEdu
- RIerVeO+Euet/Vp3zt5NTN61zc4iVh4nWjyh5Cu6uHYsQcQWczUNz1mM4VR4dFjONNBq+O7JhVI
- RUmDJ3F2XV28vRQqU0mCYHb7GAtKnu9sJ/SaKRHdWkqgDc9Pqer7uooEsirV+GBtwdS9dwzl3Bu
- UUhlrt+94DFH2jZpcGaCPQv4aRNDbZbDpKhsssj2NNxRM2ORbxZ6PWfEnxnk7R+8NtvD9xhiMoa
- RiVBcCgbDLuAQ2KcyDkSTxicFLodKmVmYLG2vgl+nq82xHaR0S+fztIVUYdIGAQQAAPoKB5ephc
- zRy0J8jLcVpZdtKAUDSGXdNGtUEmuZxMigXpc+Gr1L+omqogPOasqtKazvUc6DMlk4Dyr+vPXYa
- 4TSIa7xPSspBucMOE6UZ9Ka2HbiJ4csMWEeCm2RGDj5UfaJOCk3TShR1bUmHR/Lv4mawSAz6dMS
- NpOgH7kKtkRgslp/IpQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX9D/oNDJLr7Dy
- 7Sn0/SLaEcSHolJaPpMYY7Z8u+KNT0K8GMeosPIe82L6W5a6N/ovFvjyrPeiX8BSpEkn1TpgkOY
- 99i7ZinFGEGnsnczoZMz1+EpnQ68cCw=
-X-Proofpoint-ORIG-GUID: Zrg_FW-DspdxFtMwRGZ-y1sQE0jj26t_
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=f3gVV5N0Pm5UnAVODiYA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150053
+ malwarescore=0 bulkscore=0 adultscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 phishscore=0 classifier=typeunknown authscore=0 authtc=
+ authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612150053
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -175,102 +173,120 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DT bindings for Hawi/Maili is now updated to rename "gmu_mx" power domain
-to "mxg". Follow the same on the driver side and also update related
-variables to match it.
-
-While we are at it, add DL_FLAG_STATELESS to mxg_link like cx_link.
-Otherwise, device_link_add() creates a managed link and the
-device_link_del() in the clean up path of a6xx_gmu_pdev_bind() triggers
-an "Unable to drop a managed device link reference" warning.
+Add the A850 CLX domain table and the IFF/PCLX limits table to the
+catalog. With the HFI plumbing in place, this enables the Current Limit
+Extension (CLX) feature on Adreno 850.
 
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 31 ++++++++++++++++---------------
- drivers/gpu/drm/msm/adreno/a6xx_gmu.h |  2 +-
- 2 files changed, 17 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/msm/adreno/a8xx_catalog.c | 87 +++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index f620b7d06578..dd73d0d0f42c 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -2198,8 +2198,8 @@ static void a6xx_gmu_destroy(struct a6xx_gpu *a6xx_gpu)
- 		dev_pm_domain_detach(gmu->gxpd, false);
- 	}
+diff --git a/drivers/gpu/drm/msm/adreno/a8xx_catalog.c b/drivers/gpu/drm/msm/adreno/a8xx_catalog.c
+index a0cef9294c8d..12013311ef88 100644
+--- a/drivers/gpu/drm/msm/adreno/a8xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a8xx_catalog.c
+@@ -1401,6 +1401,91 @@ static const struct adreno_reglist_pipe a850_dyn_pwrup_reglist_regs[] = {
+ };
+ DECLARE_ADRENO_REGLIST_PIPE_LIST(a850_dyn_pwrup_reglist);
  
--	if (!IS_ERR_OR_NULL(gmu->gmu_mxpd))
--		dev_pm_domain_detach(gmu->gmu_mxpd, false);
-+	if (!IS_ERR_OR_NULL(gmu->mxg_pd))
-+		dev_pm_domain_detach(gmu->mxg_pd, false);
- 
- 	if (!IS_ERR_OR_NULL(gmu->qmp))
- 		qmp_put(gmu->qmp);
-@@ -2334,7 +2334,7 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
- 	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
- 	struct msm_gpu *gpu = &adreno_gpu->base;
- 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
--	struct device_link *gmu_mx_link = NULL;
-+	struct device_link *mxg_link = NULL;
- 	struct device_link *cx_link;
- 	resource_size_t start;
- 	struct resource *res;
-@@ -2483,17 +2483,18 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
- 	}
- 
- 	/* Optionally attach the GMU MX power domain */
--	gmu->gmu_mxpd = dev_pm_domain_attach_by_name(gmu->dev, "gmu_mx");
--	if (IS_ERR(gmu->gmu_mxpd)) {
--		ret = PTR_ERR(gmu->gmu_mxpd);
-+	gmu->mxg_pd = dev_pm_domain_attach_by_name(gmu->dev, "mxg");
-+	if (IS_ERR(gmu->mxg_pd)) {
-+		ret = PTR_ERR(gmu->mxg_pd);
- 		goto detach_cxpd_link;
- 	}
- 
--	if (gmu->gmu_mxpd) {
--		gmu_mx_link = device_link_add(gmu->dev, gmu->gmu_mxpd, DL_FLAG_PM_RUNTIME);
--		if (!gmu_mx_link) {
-+	if (gmu->mxg_pd) {
-+		mxg_link = device_link_add(gmu->dev, gmu->mxg_pd,
-+					   DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
-+		if (!mxg_link) {
- 			ret = -ENODEV;
--			goto detach_gmu_mxpd;
-+			goto detach_mxg_pd;
- 		}
- 	}
- 
-@@ -2539,12 +2540,12 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
- 	if (!IS_ERR_OR_NULL(gmu->qmp))
- 		qmp_put(gmu->qmp);
- 
--	if (!IS_ERR_OR_NULL(gmu_mx_link))
--		device_link_del(gmu_mx_link);
-+	if (!IS_ERR_OR_NULL(mxg_link))
-+		device_link_del(mxg_link);
- 
--detach_gmu_mxpd:
--	if (gmu->gmu_mxpd)
--		dev_pm_domain_detach(gmu->gmu_mxpd, false);
-+detach_mxg_pd:
-+	if (gmu->mxg_pd)
-+		dev_pm_domain_detach(gmu->mxg_pd, false);
- 
- detach_cxpd_link:
- 	device_link_del(cx_link);
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-index b9e966e602e2..fc66d8fe37bd 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-@@ -77,7 +77,7 @@ struct a6xx_gmu {
- 
- 	struct device *gxpd;
- 	struct device *cxpd;
--	struct device *gmu_mxpd;
-+	struct device *mxg_pd;
- 
- 	int idle_level;
- 
++/* Gen8_11_1 (A850) CLX/PLX/IFF configuration, ported from KGSL */
++static const struct a6xx_hfi_clx_table_v2_cmd a850_clx_tbl = {
++	.version = (2 << 16) | 1,
++	.domain = {
++		/* GX DOMAIN */
++		{
++			.data = CLX_DATA(60, 5, 0, 1),
++			.clxt = 0,
++			.clxh = 0,
++			.urg_mode = 1,
++			.lkg_en = 0,
++			.curr_budget = 100,
++		},
++		/* MXG DOMAIN */
++		{
++			.data = CLX_DATA(30, 1, 1, 1),
++			.clxt = 0,
++			.clxh = 0,
++			.urg_mode = 1,
++			.lkg_en = 0,
++			.curr_budget = 100,
++		},
++	},
++};
++
++static struct a6xx_hfi_limits_tbl a850_limits_tbl[] = {
++	{
++		.feature_id = GMU_MIT_IFF,
++		.domain = GMU_GX_DOMAIN,
++		.feature_rev = 0,
++		.cfg = {
++			.enable = 1,
++			.msg_path = 0,
++			.lkg_en = 0,
++			.mode = 0,
++			.sid = 0xC,
++			.mit_time = 5,
++			.curr_limit = 30000,
++		},
++	},
++	{
++		.feature_id = GMU_MIT_IFF,
++		.domain = GMU_MX_DOMAIN,
++		.feature_rev = 0,
++		.cfg = {
++			.enable = 1,
++			.msg_path = 0,
++			.lkg_en = 0,
++			.mode = BIT(1),
++			.sid = 0x12,
++			.mit_time = 2000,
++			.curr_limit = 5000,
++		},
++	},
++	{
++		.feature_id = GMU_MIT_PCLX,
++		.domain = GMU_GX_DOMAIN,
++		.feature_rev = 0,
++		.cfg = {
++			.enable = 1,
++			.msg_path = 0,
++			.lkg_en = 0,
++			.mode = 0,
++			.sid = 0x8,
++			.mit_time = 3,
++			.curr_limit = 30000,
++		},
++	},
++	{
++		.feature_id = GMU_MIT_PCLX,
++		.domain = GMU_MX_DOMAIN,
++		.feature_rev = 0,
++		.cfg = {
++			.enable = 0,
++			.msg_path = 0,
++			.lkg_en = 0,
++			.mode = BIT(1),
++			.sid = 0x8,
++			.mit_time = 3,
++			.curr_limit = 5000,
++		},
++	},
++};
++DECLARE_ADRENO_LIMITS_TABLE(a850_limits);
++
+ static const struct adreno_info a8xx_gpus[] = {
+ 	{
+ 		.chip_ids = ADRENO_CHIP_IDS(0x44050001),
+@@ -1732,6 +1817,8 @@ static const struct adreno_info a8xx_gpus[] = {
+ 			.gbif_cx = a850_gbif,
+ 			.max_slices = 3,
+ 			.gmu_chipid = 0x80b0100,
++			.clx_tbl = &a850_clx_tbl,
++			.limits_tbl = &a850_limits,
+ 			.thinmem_config = 14,
+ 			.bcms = (const struct a6xx_bcm[]) {
+ 				{ .name = "SH0", .buswidth = 32 },
 
 -- 
 2.55.0
