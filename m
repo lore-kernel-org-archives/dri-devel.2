@@ -2,72 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776CF606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7B9606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KlxhOIs7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Or/oF8VA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07E6811253C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 86B7511253E;
 	Wed, 16 Dec 2026 08:34:37 +0000 (UTC)
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com
- [209.85.215.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CC03310FC2F
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:35:26 +0000 (UTC)
-Received: by mail-pg1-f177.google.com with SMTP id
- 41be03b00d2f7-ccca948203aso269524a12.3
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 02:35:26 -0800 (PST)
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com
+ [209.85.222.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 08858112045
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:25:44 +0000 (UTC)
+Received: by mail-qk1-f172.google.com with SMTP id
+ af79cd13be357-94b0803169eso95068185a.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:25:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797330926; x=1797935726; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5NKmlR/3ynMg394UzmgG0s5I1TgUUbcZphoeaTAWnTk=;
- b=KlxhOIs7Q+HJ/pl+4wQ/oB5117N2+/5banPO4EScOLpzWpVlYcFFdvWR/Y4cBCLFwS
- BFA915CKj/1kXI5zwjFUYCcIfsBfK1p7jLEFOx8BX3c2pLbYx7HV/s+BdlYsHPDZ4DxC
- /THuWBZ5KGI6/fv5f2vs6qJu4U9TzDeCE5NXjYXcpIN2IfewfxI2EbkbhYHZfgpEPF0C
- LNG/n/HxYL53ILHB3vgJxjzg5bJ3qIU4fHHm+ul11F+BDagUrCLoHCcuU7JxfJ1NA8Ip
- wTw+zofwfj40Oxya7Qyahuey9q2lIo0pVLA5jGHqi3M4TebCxFfxw8HG78OjwmRTeFJZ
- i+JQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797330926; x=1797935726;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797348343; x=1797953143; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5NKmlR/3ynMg394UzmgG0s5I1TgUUbcZphoeaTAWnTk=;
- b=ZIMNqO0TjAjVbm1ad7IvLmNFEOG3csa3TpH2aDaEZ9/LbKJLwHk4yWYH6jJ1eFTnML
- YG5LnMBjsk9UFgJCnjgQKhLRQygJQjUnpIHsE8gPD3A4I1elQFC6lZYhEqDnDisOxRiO
- LVEns6mFrrp+QTqlY9SqwHu2bHkI7hIcRvsjYIL/qsxKO6HwNKsGfbptuT7Vi3Iu+vz5
- Ct52h6fSe02FGRJ3GM5NA78/XROHMOcwj/HHhn8fP7o8UR8XRDjOmK90Bpnz3Mt5ihRm
- TQJvYbknxU3SzCzGSTbH+uWcW0LJv9/0yew9DhywWboBvZ3lyo7DY75s0JF+kJmJkVAf
- sBwQ==
-X-Gm-Message-State: AB4q+uEzmTGFMbVnJ/JzedIPURCPBFFfkULRrXf2aujFB5qKxQJnNqZu
- 9sw8/FqSr+vGZg7FNUHWUNJKuwYzsmwZcJUpMvuUoJvIK+SOvQ/o1kpl
-X-Gm-Gg: AZFdTZeAFEu7A9p46a5pmNy6OjPC0LgyCR2Q5yofZKmRAtcbCmzQCCu2pVmU2eUilma
- dL9ceB+41p3WYQeorCxQ8TXq67KHtWUslf4V8toWhm6D/wA/HT5VtqdQsDz/QwlnIkvY1QvDnvC
- FHNLKid6ZSjhNDp8y+c/YxKRGT2nkeQh1s8tjUeN6n9UIPOai785Otz46P8INVvLVLyyJGawjoI
- duiGRFexTuuZnOWBERinAbV6WZNVT3T+nELAS2omy4bLEz+dekFD1bwgriuecRVew3XW0qXxErD
- JWdJsD5VGnsVkPQ05868G23pSKuknOmUCWNa5eZb6WhpUI0ID4Ru8hAaCTsgGwS/H93qcTxEU/O
- cMa/GaJfyZOdFn7PFZhcl0mIx2TTTwjxH4oyufo0d5AcVxWVr9Wdk453qrbL/rwX0LgQOA2kJ7h
- 0Y4d4Vl1o1Vlv0MCy3nB1iODKe863TshOPenJYbmeAXlWHIlfbUdMtQsCb67qscPqyyQ2pCjIh/
- kFaM6CpQBRfzMnBhXUs2sv57MOH7caoVEXL9dBmMI8xC+/f8IlJ8kydElOw9+VSvOrJ6TS14h7d
- 3K4v6w5e+fr0jTvO6FLMunEFI8Icczo5GxwgHJRNvpQxRo2CjaVyLwY1PBrwzwGA7UYZRi1KWQz
- Z7Jg=
-X-Received: by 2002:a05:6a20:10d6:b0:3fb:a69:848c with SMTP id
- adf61e73a8af0-427080e50b4mr1695452637.63.1797330926143; 
- Tue, 15 Dec 2026 02:35:26 -0800 (PST)
-Received: from localhost.localdomain ([103.150.184.35])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a59e2adsm1583286b3a.48.2026.12.15.02.35.23
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 02:35:25 -0800 (PST)
-From: Liu Zhenlong <dragonliu2018@gmail.com>
-To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
+ bh=V9Yg8Nyivsd3hylhW+r1O6DKe6TdswPhxL25P3cc528=;
+ b=Or/oF8VAfkwn1t79g5yDOjgx3981yvVsj53AZQ1LfEQV5DtFEA7U7b3N10PDI47fPB
+ A+6+MiGqDrH2/XucpyyxHX/+GZuWEckkF3GGCs2jBmfeZOrOKqExsILH/hpzCmYskVrE
+ FghFanKHymQ6xwiFABTlI1XCr8DPZPgsIAT4OM/Vqj0pDAQ6NtRrmTPezFvbZ8W0jlez
+ speyfAi9aAKi2rLe6PyO4nKOlGZge+2kptybpC3GmmEY+l7gFyqRyrgf37Bc09v3DCbd
+ Z3mbV3cH16fb8W+ovCs50gD5+9HRzvJOzWt/timrv6DV1JOaQ/+fCMwkjC+Vp4Z1T9Bp
+ 3lDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797348343; x=1797953143;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=V9Yg8Nyivsd3hylhW+r1O6DKe6TdswPhxL25P3cc528=;
+ b=cUNKvbUWd61PfVlxkQWUd/ILoPXoTCDkyimgePXtvWzvcUofA/MINNp8qjCy6NgPrr
+ UIq/VLJ/EPmd5waU5edU7YRELzSGb1CPX5hxeiaoC2XqrjGgMzf3JyU4F2FXJ47ZWs/4
+ NVq6YNkC2VELtHaGF2XVGABwoavkUNUndZYQbQVHEmVfYNchBvEb4m5DcY6It6dJwsa+
+ 2rMVychSFGPngjwRM0eqQZy4u8L3A9tvI3qOSrXiIc5cDe+c4Kpu1LTrxRMHq9fG5i3H
+ fEd2wiBiPGCQjJJc+W2z6TpGBMif0O3xexFhesx8+Ut+D9Co+xRsw8VH3po8sLDMMn71
+ 2CTA==
+X-Gm-Message-State: AB4q+uFVvyfUqP1JzbhkILWV5obcEF6xQrhEmCTYc6FxGtcDvM6pFSaI
+ Ctv7W3Bsu9ibtoJVUTt3hQSyXBGOZ1bCgss5hAlmQaDsvnwkoX7l5Q3qp61aYoa48Js=
+X-Gm-Gg: AZFdTZevG13W4ck72yghrSCr1+AagCLD6CUYufBViRkC8wcmBMu9CAxfWIESJZ3GhyT
+ SR7XpvZ0cGw5SCstCGx0jhBwJQcDv86NUXEMmNnnFZdijJmHEfgKr9/Js0/NSrwZx3+7arrPxeu
+ SVhWU99J/GSdgHRaLoEg4mlxcrjdLnRNIKQDTi3SsmQ0YeMxEiYuYsFGdULvX6TjXGqSE1kDEJd
+ a9/DkWcCe4gP3NpbvJiyyP3GHy9UmOStrIh7UhZxsq6U9EbHXDlOf7D0OLugGd9OeoWpm2W+R3V
+ 1k0VrmcnMb/3PGcSUpQIBtb3WzVrh/FoIK16r63PqK5lZGPBHfSkIOrE1W2T7ywGAazt4Wa5IkQ
+ JCD5G9Zks65o4s8Y9kz9QOKivYLByoOq6fqrJlkStzh7iwoOgcquktZfEPCqoRxDn1QCtc+0r7X
+ KmIWOQSGwG9VGvpzvNUwwXs+Uu6q80n6ljZUH7sGhGNjaPvEHbfOoTLXP7OrlNwlilynix3rrMv
+ DQn/3AsvQef9vAoe5fJuZ64elIHhmcdWWVarIabkO9mFdwuWdQlA2F+pVPp8yQl136qIzvirrvC
+ qHWUnTOTUprQaT8mEc3tAx5ue2JQHi0YU8SvgKPAsw8lCBF5wQfM3nSHMcm91hOK7BcnRj5Vqtc
+ PL0xEsQqJd7+UTgbChtX7oM03AIuvWFStTGNchQ580ufPUHjyTAV/BXOKM4uNqEY=
+X-Received: by 2002:a05:620a:40c1:b0:947:7f5e:2b63 with SMTP id
+ af79cd13be357-94b003529c3mr1967977885a.34.1797348342677; 
+ Tue, 15 Dec 2026 07:25:42 -0800 (PST)
+Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
+ [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94cb2efa402sm138746785a.19.2026.12.15.07.25.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 07:25:42 -0800 (PST)
+From: Alexandre Bury <alexandre.bury@gmail.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org,
-	Liu Zhenlong <dragonliu2018@gmail.com>
-Subject: [PATCH] drm/syncobj: skip the points array allocation for binary waits
-Date: Tue, 15 Dec 2026 18:34:43 +0800
-Message-ID: <20261215103500.7408-1-dragonliu2018@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI,
+ SPD and vendor infoframe changes
+Date: Tue, 15 Dec 2026 10:25:38 -0500
+Message-ID: <20261215152539.1736889-2-alexandre.bury@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-269989@kernel.org>
+References: <20261215012727.785000-1-alexandre.bury@gmail.com>
+ <20261215012727.785000-3-alexandre.bury@gmail.com>
+ <sashiko-outbox-269989@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -83,90 +89,41 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_syncobj_array_wait_timeout() is shared by DRM_IOCTL_SYNCOBJ_WAIT
-and DRM_IOCTL_SYNCOBJ_TIMELINE_WAIT.  It allocates a points array on
-every call, copied from userspace for timeline waits and zero-filled
-for binary waits.  Each element is used to set a wait entry's point and
-to look up its fence.
+> Can updating up to four infoframes sequentially via intel_write_infoframe()
+> exceed the 100 us vblank evasion budget in commit_pipe_pre_planes()?
 
-For binary waits the array holds nothing but zeros, so allocate it only
-when userspace passes a points array and use point 0 directly otherwise.
-dma_fence_chain_find_seqno() returns immediately for point 0, so the
-fence lookup is unchanged.  DRM_IOCTL_SYNCOBJ_TIMELINE_WAIT with a NULL
-points pointer takes the same path and keeps waiting on point 0.
+Not on the machine that I tested, an Alder Lake-N mini PC (N100,
+display 13) with an HDMI panel at 1024x600.
 
-Binary waits now skip one kvmalloc()/kvfree() pair and a memset of
-count * 8 bytes per ioctl, at the cost of a NULL check for each wait
-entry.
+In practice a fastset writes at most three infoframes: SPD data is
+constant, so it only changes on the first commit after boot, and a
+fastset can't turn the HDR infoframe on or off. Four would need firmware
+that already sends HDR metadata.
 
-Compile-tested: gcc (Ubuntu 14.2.0-19ubuntu2) 14.2.0, x86_64 defconfig
-with CONFIG_DRM=y.
-Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
----
- drivers/gpu/drm/drm_syncobj.c | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+To time more than that, I added a test-only module parameter that
+rewrites GCP and every enabled infoframe on each fastset, with AVI, SPD,
+vendor and HDR all enabled, and measured with
+CONFIG_DRM_I915_DEBUG_VBLANK_EVADE. Average and longest update under
+vblank evasion, without and with the rewrites (1000 commits each):
+- i915, idle: 7.4 and 16.9 us without, 14.7 and 23.9 us with.
+- i915, all CPUs busy: 6.5 and 11.6 us without, 14.9 and 41.9 us with.
+- xe, idle: 8.3 and 32.6 us without, 15.4 and 25.8 us with.
+- xe, all CPUs busy: 6.7 and 31.4 us without, 14.8 and 40.4 us with.
 
-diff --git a/drivers/gpu/drm/drm_syncobj.c b/drivers/gpu/drm/drm_syncobj.c
-index 6cc654641183..bac304a38e73 100644
---- a/drivers/gpu/drm/drm_syncobj.c
-+++ b/drivers/gpu/drm/drm_syncobj.c
-@@ -1053,7 +1053,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
- {
- 	struct syncobj_wait_entry *entries;
- 	struct dma_fence *fence;
--	uint64_t *points;
-+	u64 *points = NULL;
- 	uint32_t signaled_count, i;
- 
- 	if (flags & (DRM_SYNCOBJ_WAIT_FLAGS_WAIT_FOR_SUBMIT |
-@@ -1062,17 +1062,16 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
- 		lockdep_assert_none_held_once();
- 	}
- 
--	points = kvmalloc_objs(*points, count);
--	if (points == NULL)
--		return -ENOMEM;
--
--	if (!user_points) {
--		memset(points, 0, count * sizeof(uint64_t));
-+	if (user_points) {
-+		points = kvmalloc_objs(*points, count);
-+		if (!points)
-+			return -ENOMEM;
- 
--	} else if (copy_from_user(points, user_points,
--				  sizeof(uint64_t) * count)) {
--		timeout = -EFAULT;
--		goto err_free_points;
-+		if (copy_from_user(points, user_points,
-+				   sizeof(uint64_t) * count)) {
-+			timeout = -EFAULT;
-+			goto err_free_points;
-+		}
- 	}
- 
- 	entries = kvzalloc_objs(*entries, count);
-@@ -1090,9 +1089,10 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
- 		struct dma_fence *fence;
- 
- 		entries[i].task = current;
--		entries[i].point = points[i];
-+		entries[i].point = points ? points[i] : 0;
- 		fence = drm_syncobj_fence_get(syncobjs[i]);
--		if (!fence || dma_fence_chain_find_seqno(&fence, points[i])) {
-+		if (!fence || dma_fence_chain_find_seqno(&fence,
-+							 entries[i].point)) {
- 			dma_fence_put(fence);
- 			if (flags & (DRM_SYNCOBJ_WAIT_FLAGS_WAIT_FOR_SUBMIT |
- 				     DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE)) {
--- 
-2.55.0
+So GCP and the four infoframes take 7 to 8 us, and the longest updates
+depend more on the load than on the infoframes. None went over the
+budget.
 
+On this machine neither driver takes a lock per MMIO access (display
+12+), so this doesn't cover HSW to ICL under i915, which take the mmio
+lock on each access, or LNL and later, which take the DMC wakelock (and
+on LNL do four dummy writes before each read). I can't measure those.
+Batching would need a fastset version of hsw_write_infoframe(), so I'd
+rather keep the shared path unless a platform comes close to the budget.
