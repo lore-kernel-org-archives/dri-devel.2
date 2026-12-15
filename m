@@ -2,148 +2,210 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CCE606A336
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A05B606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F829ocWN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TZVKxZfK
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=GEvuI/0C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF33F10ED47;
-	Tue, 15 Dec 2026 15:54:50 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F48F112092
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:54:35 +0000 (UTC)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD1txj3493832
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:54:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=; b=F829ocWNVTEe1jqS
- 9HJPAKQXPqzNER4/fODVwsaEwXEjbqSmEvEYX/+dKV4CcI93rpn8FqJ5MqhSfX9b
- 1fi5hdyXyROdNc0DEfoaCnNaaK3CFBA4zcAuBbWPgadcv0QznfUn6yF1DnidXzMv
- kfYA1nw0o/ebB95q+kkPqtkQ1B4UQ/vy5e/9ckp/3sTfihmI5bIjnXv5wanvpovZ
- buKEZJqMVfuGG73JCXBX2hrMAqaIc6gjFNU/srEE93moL79jawLrR2jTiw0oc2I5
- mlThwzi9Mvhr/6htl4JaQKvfGYvY95aY02HwBcnNFDJl/VUafzl/ydg96izadfTh
- 0qV1pQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvjab8w5-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:54:34 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55eda8eedfeso11757651cf.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 07:54:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797350074; x=1797954874;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=;
- b=TZVKxZfKvdy7EWlTI7OP2xxcX3HfXJ91+bbZUz4Ir0naowHhBcx8NSegQ7e0kAhTAM
- 3LsxY6eGJ8h6mvbw97zdeRSJ+YvCACDU2k8wclFsS7OAC2+Z3TkOceG64ZDd3Mwu6FP0
- mXiqeBVP0f/za7aQHJkjJzQxUfGjwGZCA8ag0ahMbdvBcrYtoBr+yzsbmE9bc+Zcfqvp
- BB8JCshfd4laQR2CrgABSHUvlCGSppQrw+kmVsMomg+ktY/h/t3nictScrLqn5mDJNcB
- m+fIE9xoGqQTW6NLvvq7G8fkwr4jnV5+5bhEtGn2VXh/aqJU3kGMZpewPhehovIAybKC
- TNmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797350074; x=1797954874;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=;
- b=VIOch9CursnzUElF0d9er1NLZqxB2vF0Ym2yaXzr6X8Jaa87TD7GtxMLIp2bO6JTE+
- vvvph2SZOLBw3o3FMYXXFiCXVuZuO6JQX02HeOTzAsqnx/4rbZJULCBG7Dt0dPGmt7Jq
- 9TyoX91XrAL3MwM9DMuWxn4/RY77XuqYEe0Z34rGH4t22yPZbHpWqRFXwpCCa7QUshtG
- u13mQ26YL7Jd2HzW9j1SATYfkfSoWQV16C4fc3ahUWXHJEdt6k5eOnknNn8mGrCmr2Vs
- hl2ZFVmIcUNeuxzYd4450I5l7R86pMnWqMzoMM4Fkibqph1aBrFXQi4VfLKVg1wPVAkF
- ZbyA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFnZzuQxKJeJx4atnUXOQEGIVIDxPiZauCkBIzaBnP7wtRf48fj2Oknjs8AiXNTmfjhOaWvd83vlrw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHpxAyUdAO1o18MNeQWnjHcpx0ynLPKV1qm2zJm7koIiquVQ/p2
- 99DYP+ZJx3n3j1s4U7ByImi0KJ9nFPtUjaF9uvT5Og1zzd75d4OmxD+Ivyjs7ec7NZS1Tl43Xb4
- sYEGF51rOksvhq6nx6WA0nYka3FpP/ABSEeJm4ROLNYsvhsSeTuzNbvDixZ6bCXzab+xWR1E=
-X-Gm-Gg: AZFdTZcTXcPNMEo9YOxhU07Ob5SrP5oIoy8RYGwDOkyy24Siw0mu3ICDNFkiLw5nmue
- f+p/VMwudPDRVRWexx3/RGxgISM6LUyvdd+SoNcmPtfunXdE6Kkl4MreGDWDp1PfvzD9fSlulJJ
- M47+Nb51EbV1NFFmPiTlrJ85RWc9SWxQ9eugRjWKXhRbk4xRBdDg1XbGJ5Ixy8H1ZTiZ/Gf3mpq
- ZdovlrGeqpAsk8nvvUsjCqzeQGAcZK97ODtx/MMb//mAH47KNACHvy3bHXGLtUhDljkMaj53GRh
- FUMQoJldXKMQqhuhgxJQZBdA5CfXHaKV8XueuWWfT7v073WggqxBz5oEYBcSH014qxQ9sCdZe2V
- 2WSANTEvwWk7122xGVfxlzsZCVxp33GhImmWhii5bMC58YGdj62wJXYi8NQx+t52t7eSX8BBaU0
- suT8ovYLM9WO4pqDvUkvGMJzyu2ZQp5tc0q7MKkwgLKHs7aXUxZ7b+rB/YHh4Mf4M1p7A8BmzO
-X-Received: by 2002:a05:622a:7b8a:b0:560:2e2e:fd9a with SMTP id
- d75a77b69052e-5602e2efe48mr42336481cf.49.1797350073786; 
- Tue, 15 Dec 2026 07:54:33 -0800 (PST)
-X-Received: by 2002:a05:622a:7b8a:b0:560:2e2e:fd9a with SMTP id
- d75a77b69052e-5602e2efe48mr42335851cf.49.1797350073107; 
- Tue, 15 Dec 2026 07:54:33 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54043d4e3sm556400e87.75.2026.12.15.07.54.31
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 07:54:32 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Bryan O'Donoghue <bod@kernel.org>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Jordan Crouse <jordan@cosmicpenguin.net>, linux-media@vger.kernel.org,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Robert Mader <robert.mader@collabora.com>,
- Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: (subset) [PATCH v2 0/8] drm/msm,
- media: define the UBWC buffer layout
-Date: Tue, 15 Dec 2026 17:54:29 +0200
-Message-ID: <179735004975.27374.15240727808991324667.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
-References: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 996B0112096;
+	Tue, 15 Dec 2026 15:55:29 +0000 (UTC)
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3C18C112092
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:55:17 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1797350115; mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+; d=gmx.de;
+ s=s31663417:rsa-sha256:Yp4V4BQuWtnT9uk4NUZ4+OUrH+AR
+ +bPx8uS/gJ2tHNffDFAJHSizINtp79WZQXeGAU6byySH0bHLTsGkwIuhW/eKt7WBiOhBysxfRwE
+ kP2Gac+R/MVqD0Ioj+0QaYd5AFP5q1s4hIZngM2fCFZ6q4zk+7Bp/SPv+njwDUMNMRc8trxuwQn
+ TDd7TgNCXqXXdQNwZndh3ucxxE3Y7XzacUuDA+4hxW0J7/+WmEV0qL1xiXxfrsEjYtkyQwzYcWp
+ HJ9k2ytGRmL7jaaSFPa6bI6Hs++kcGAUbpvd3yt1PaI2wl8RhPxPag9b0bR40s3IfpFunJJtqA6
+ VNOYDI1RSkzKsA==;
+Message-Instance: m=1; h=sha256: pY6asSXt5yVa3k9+OaeAwT+oIm7P3zLUpgjgi4dGsgU=:
+ 6fLCd1njaKPOOvAuUwE2hFf940nE7s81ypLBkm/S0y8=, sha512:
+ OrIPf4r6gW1u+cCRGcsTh848DqWRHroECzSsUXgJ4Jo+6n/0wfLgM0gtsyQFx1dCBX9tfhpg2WFYQnlg57QDYQ==:
+ iVfJiXpzCxLpP/mQW9T05f2B8ZX9GP/ElJgu7vST6KH8Ldrdj7zUcUeYVkgfB7x/+G8o5myMb9QQpUnegzEisQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+ s=s31663417; t=1797350115; x=1797954915; i=deller@gmx.de;
+ bh=H22uVYa4IH0DT4nWi/y3lYjd2YqPI4RvTSwIfW5UIUI=;
+ h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+ References:From:In-Reply-To:Content-Type:
+ Content-Transfer-Encoding:cc:content-transfer-encoding:
+ content-type:date:from:message-id:mime-version:reply-to:subject:
+ to;
+ b=GEvuI/0CkGAD5GAoR1paZGf4NVrp+ytODcjl/imZQ2Bk82yezpKe6ou4DxSbpg2L
+ zQvY12qZbcezhuXjub5gFELcG3Ycnas8eobrgvA43p4B5QF8aZc7ODtjfqPElqvu4
+ Wd2z79qqs0cyd0gUa9duUoc2RoKx5hr9TK2D0pQZzbTR9MLrUxp3rg8BnDM5+g8W4
+ vbY1U5Qc8FnsqLSPnjfSOwzxJ7pKCe1cvSsfWkxmGwTd0glsJQo3U3MIuAxJ2mqiU
+ mbZn61UL/CdYdz0Ov2IYG9qqTuH08B7t7H36bsZG0HPRMLB8fd/gxzT2hE+Z7Kws5
+ AooGm45hPnEM5ZhtCg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1M1ps8-1xfhnP1nke-002Jbd; Tue, 15
+ Dec 2026 16:55:15 +0100
+Message-ID: <7972fd5c-ea77-4364-b6a0-4caad922fcfe@gmx.de>
+Date: Tue, 15 Dec 2026 16:55:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX3BaL0FPagvJb
- 6vKA6S430FOXE8v8DR/1ewHQWEXAGXrKCTJgU97lpfAI9T6LYEe6ToqUKtl5KsYSqpy0hximQzN
- zZA+iz2E7IY3oTINgeh/wjH1QAz0rRA=
-X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b2162ba cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=0ZTk9OPTGWwGhhKpy7gA:9
- a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: UjcoKhU0R3kPXdqjBaDxRv6a00cI5QPp
-X-Proofpoint-GUID: UjcoKhU0R3kPXdqjBaDxRv6a00cI5QPp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX2QvTvQcYUKdz
- ELChvWXlA8lTMj3V+R6MrdfDyzTegtpsF0zFhtxUQ7K1U2pNYjzUsP4foNAZnPn0C92Jr9C6xfB
- usd2FTVxwHrp5t84TPien5OuSTIHTQ11z0buOf9lHWXlrpPeCqTJLt4om8Mns9AER6ZIxulCmY2
- T+eZlJrjIBBvNNWVWbWGLRQdKDLtN1gCHH3wtxILRSZr4UGpaoUPiTm/uVj5CBj3szvXI8voo+O
- ymnlAB6mlSFCPEoyY2BkHxP+/6a1CBhCQlklpigi3pN0V4MivNtjfzTGJYE3L/FZePCwMZgsWxc
- svsnuU8NT/e55Zt2VkhHobU7I19hDgoBpj61yFIuULfwgLVUh1ik3R/wDUntU5QLLpJtsCkbv7b
- zaj6XOfOPFo5UTjsmG762AQxE/dkYTYo+SkTsxu35tlD9FCO7qzp2NU5re0YsxL6a1AVNeysFdE
- Nd8LsLv3fRJd/Z2v/bQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150063
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fbdev: xen-fbfront: Fix off-by-one in xenfb_setcolreg()
+To: weidongw@illinois.edu
+Cc: Markus Armbruster <armbru@redhat.com>, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org
+References: <20261214-kbug-l2905-v1-1-5166383f0037@illinois.edu>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ xsFNBF3Ia3MBEAD3nmWzMgQByYAWnb9cNqspnkb2GLVKzhoH2QD4eRpyDLA/3smlClbeKkWT
+ HLnjgkbPFDmcmCz5V0Wv1mKYRClAHPCIBIJgyICqqUZo2qGmKstUx3pFAiztlXBANpRECgwJ
+ r+8w6mkccOM9GhoPU0vMaD/UVJcJQzvrxVHO8EHS36aUkjKd6cOpdVbCt3qx8cEhCmaFEO6u
+ CL+k5AZQoABbFQEBocZE1/lSYzaHkcHrjn4cQjc3CffXnUVYwlo8EYOtAHgMDC39s9a7S90L
+ 69l6G73lYBD/Br5lnDPlG6dKfGFZZpQ1h8/x+Qz366Ojfq9MuuRJg7ZQpe6foiOtqwKym/zV
+ dVvSdOOc5sHSpfwu5+BVAAyBd6hw4NddlAQUjHSRs3zJ9OfrEx2d3mIfXZ7+pMhZ7qX0Axlq
+ Lq+B5cfLpzkPAgKn11tfXFxP+hcPHIts0bnDz4EEp+HraW+oRCH2m57Y9zhcJTOJaLw4YpTY
+ GRUlF076vZ2Hz/xMEvIJddRGId7UXZgH9a32NDf+BUjWEZvFt1wFSW1r7zb7oGCwZMy2LI/G
+ aHQv/N0NeFMd28z+deyxd0k1CGefHJuJcOJDVtcE1rGQ43aDhWSpXvXKDj42vFD2We6uIo9D
+ 1VNre2+uAxFzqqf026H6cH8hin9Vnx7p3uq3Dka/Y/qmRFnKVQARAQABzRxIZWxnZSBEZWxs
+ ZXIgPGRlbGxlckBnbXguZGU+wsGRBBMBCAA7AhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheA
+ FiEERUSCKCzZENvvPSX4Pl89BKeiRgMFAl3J1zsCGQEACgkQPl89BKeiRgNK7xAAg6kJTPje
+ uBm9PJTUxXaoaLJFXbYdSPfXhqX/BI9Xi2VzhwC2nSmizdFbeobQBTtRIz5LPhjk95t11q0s
+ uP5htzNISPpwxiYZGKrNnXfcPlziI2bUtlz4ke34cLK6MIl1kbS0/kJBxhiXyvyTWk2JmkMi
+ REjR84lCMAoJd1OM9XGFOg94BT5aLlEKFcld9qj7B4UFpma8RbRUpUWdo0omAEgrnhaKJwV8
+ qt0ULaF/kyP5qbI8iA2PAvIjq73dA4LNKdMFPG7Rw8yITQ1Vi0DlDgDT2RLvKxEQC0o3C6O4
+ iQq7qamsThLK0JSDRdLDnq6Phv+Yahd7sDMYuk3gIdoyczRkXzncWAYq7XTWl7nZYBVXG1D8
+ gkdclsnHzEKpTQIzn/rGyZshsjL4pxVUIpw/vdfx8oNRLKj7iduf11g2kFP71e9v2PP94ik3
+ Xi9oszP+fP770J0B8QM8w745BrcQm41SsILjArK+5mMHrYhM4ZFN7aipK3UXDNs3vjN+t0zi
+ qErzlrxXtsX4J6nqjs/mF9frVkpv7OTAzj7pjFHv0Bu8pRm4AyW6Y5/H6jOup6nkJdP/AFDu
+ 5ImdlA0jhr3iLk9s9WnjBUHyMYu+HD7qR3yhX6uWxg2oB2FWVMRLXbPEt2hRGq09rVQS7DBy
+ dbZgPwou7pD8MTfQhGmDJFKm2jvOwU0EXchrcwEQAOsDQjdtPeaRt8EP2pc8tG+g9eiiX9Sh
+ rX87SLSeKF6uHpEJ3VbhafIU6A7hy7RcIJnQz0hEUdXjH774B8YD3JKnAtfAyuIU2/rOGa/v
+ UN4BY6U6TVIOv9piVQByBthGQh4YHhePSKtPzK9Pv/6rd8H3IWnJK/dXiUDQllkedrENXrZp
+ eLUjhyp94ooo9XqRl44YqlsrSUh+BzW7wqwfmu26UjmAzIZYVCPCq5IjD96QrhLf6naY6En3
+ ++tqCAWPkqKvWfRdXPOz4GK08uhcBp3jZHTVkcbo5qahVpv8Y8mzOvSIAxnIjb+cklVxjyY9
+ dVlrhfKiK5L+zA2fWUreVBqLs1SjfHm5OGuQ2qqzVcMYJGH/uisJn22VXB1c48yYyGv2HUN5
+ lC1JHQUV9734I5cczA2Gfo27nTHy3zANj4hy+s/q1adzvn7hMokU7OehwKrNXafFfwWVK3OG
+ 1dSjWtgIv5KJi1XZk5TV6JlPZSqj4D8pUwIx3KSp0cD7xTEZATRfc47Yc+cyKcXG034tNEAc
+ xZNTR1kMi9njdxc1wzM9T6pspTtA0vuD3ee94Dg+nDrH1As24uwfFLguiILPzpl0kLaPYYgB
+ wumlL2nGcB6RVRRFMiAS5uOTEk+sJ/tRiQwO3K8vmaECaNJRfJC7weH+jww1Dzo0f1TP6rUa
+ fTBRABEBAAHCwXYEGAEIACAWIQRFRIIoLNkQ2+89Jfg+Xz0Ep6JGAwUCXchrcwIbDAAKCRA+
+ Xz0Ep6JGAxtdEAC54NQMBwjUNqBNCMsh6WrwQwbg9tkJw718QHPw43gKFSxFIYzdBzD/YMPH
+ l+2fFiefvmI4uNDjlyCITGSM+T6b8cA7YAKvZhzJyJSS7pRzsIKGjhk7zADL1+PJei9p9idy
+ RbmFKo0dAL+ac0t/EZULHGPuIiavWLgwYLVoUEBwz86ZtEtVmDmEsj8ryWw75ZIarNDhV74s
+ BdM2ffUJk3+vWe25BPcJiaZkTuFt+xt2CdbvpZv3IPrEkp9GAKof2hHdFCRKMtgxBo8Kao6p
+ Ws/Vv68FusAi94ySuZT3fp1xGWWf5+1jX4ylC//w0Rj85QihTpA2MylORUNFvH0MRJx4mlFk
+ XN6G+5jIIJhG46LUucQ28+VyEDNcGL3tarnkw8ngEhAbnvMJ2RTx8vGh7PssKaGzAUmNNZiG
+ MB4mPKqvDZ02j1wp7vthQcOEg08z1+XHXb8ZZKST7yTVa5P89JymGE8CBGdQaAXnqYK3/yWf
+ FwRDcGV6nxanxZGKEkSHHOm8jHwvQWvPP73pvuPBEPtKGLzbgd7OOcGZWtq2hNC6cRtsRdDx
+ 4TAGMCz4j238m+2mdbdhRh3iBnWT5yPFfnv/2IjFAk+sdix1Mrr+LIDF++kiekeq0yUpDdc4
+ ExBy2xf6dd+tuFFBp3/VDN4U0UfG4QJ2fg19zE5Z8dS4jGIbLg==
+In-Reply-To: <20261214-kbug-l2905-v1-1-5166383f0037@illinois.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:/bwMLdL/1qTk763e1lu1GxsKxxlCkSiujVxU8KlrQ4MQH/GNwKc
+ 85zmU99jT7slXzjtOQRPge7CxeRxOSwkjOkk0Mq0mhC1awFCKzyoRzOM4Rk+A8jhuBZtLJg
+ gBZnjmEdUQTLj0zKZbusNNoH5Chf2Zbn+8Z4wiFOkPdweoXVnn0h3vJUFUc2/j2bjN1YjQA
+ OszMiXYuuo91wWV1+Fjtw==
+UI-OutboundReport: notjunk:1;M01:P0:9Y0eknHK9QQ=;eDfGgt2N51LmUp2l42XU2hcenuH
+ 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
+ HDfsvav8LBKFyQbvwxETWujdse8eIvGsE
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -155,32 +217,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 06 Nov 2026 15:44:06 +0200, Dmitry Baryshkov wrote:
-> The layout of UBWC buffers (DRM_FORMAT_MOD_QCOM_COMPRESSED, V4L2 QC08C
-> and QC10C) has never been written down. The V4L2 formats are documented
-> as opaque with four or eight planes, the DRM modifier as "macrotiles".
-> In practice the video decoders, the GPU and the display controller
-> exchange these buffers, so each side has to reverse-engineer the layout
-> from the other drivers. Nicolas Dufresne asked for a contract to know
-> what the V4L2 plugins have to compute when passing decoded frames to
-> DRM.
-> 
-> [...]
+On 12/15/26 00:35, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+>=20
+> xenfb_setcolreg() rejects regno only when it is greater than
+> info->cmap.len (256), so regno 256 is accepted and written to
+> pseudo_palette[256], one entry past the 256-entry array at the end of
+> the fb_info allocation. FBIOPUTCMAP with start 256 reaches this
+> out-of-bounds write. Reject regno >=3D info->cmap.len.
+>=20
+> Found by a static analysis tool.
+>=20
+> Fixes: 4ee36dc08e5c ("xen pvfb: Para-virtual framebuffer, keyboard and p=
+ointer driver")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> ---
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+>=20
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=3D1):
+>    drivers/video/fbdev/xen-fbfront.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>   drivers/video/fbdev/xen-fbfront.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+applied.
 
-Applied to drm-misc-next, thanks!
-
-[5/8] drm/fourcc: describe the Qualcomm UBWC layout
-      commit: 6362d9ef102b9333a5089f4ce2df928318817ad3
-
-Best regards,
--- 
-With best wishes
-Dmitry
-
+Thanks!
+Helge
