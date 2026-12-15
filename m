@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72396606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB93C606A31D
 	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oHd5BcZL
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pRgyqYPr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A118A11234B;
-	Tue, 15 Dec 2026 21:55:20 +0000 (UTC)
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com
- [209.85.161.72])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D569E112335
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
-Received: by mail-oo1-f72.google.com with SMTP id
- 006d021491bc7-71dfd94c032so904147eaf.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:25 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 194F911234E;
+	Tue, 15 Dec 2026 21:55:21 +0000 (UTC)
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com
+ [209.85.210.69])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E20E10EDE0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:28 +0000 (UTC)
+Received: by mail-ot1-f69.google.com with SMTP id
+ 46e09a7af769-85d630e451aso1442174a34.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371665; x=1797976465;
+ d=google.com; s=20260707; t=1797371667; x=1797976467;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
- b=oHd5BcZLkbaVD9w7mnl+eNXCeMYPfX+pX2d/hJWTECS0V8/1a24wnwElETzreOiqdJ
- rtgM03N4skVwfd43Sb6w6Znr+oBgCdsRno69kyj+DkoMrDa60dUeYDx4YezTuAQrTtrt
- awvd0b7fUP9LZQGtZdv3KcmKrLJ/yHb2D7TtWNLq29MRa4GuUWT9o1f8mbkVyVDZVQe0
- k4xWhf+Z0Gcg5W4M8wh9W+VDCqOdXoF3Wniynq2KGzRkZsLRpXbrP4GrG1Ok8F3QuReO
- FLhZRb2Rkh2NwGCQSezOo1TvblE6vetHB8MhkwYTW9oc5ex8PZpszXjPY/nfH04P51DQ
- 4mkg==
+ :content-type; bh=KFnduYhjFK72EHmWwde6SEkmbepZqd9D+wBHrbBaKHE=;
+ b=pRgyqYPrlRhSr4nIA5umD7DSxzS+bQvH3ZVpPW45ptT7Quv3TZsH7IggyHY76xDdme
+ +7fUyjT2RvAZGopJOk5wbktyMijWr/GpRi6PtFLwQPFikX9aGZxhCIobIXL+LpnF8k3p
+ oTMo/we5+h5nofojioJftzj5hRv8ZhWl10T69iOtW2d7sDt2lHRNIyfNKZh6tGCQtGlk
+ EzM7caTNOhXN8/s8DTWYFLeEpUPf5hFJ1YsqAO3osKeBZSPqmWN1frrV+o5MuJNhs/5f
+ LWkpnd/Gbgj1gYxW7yn3+R7JKdWDqkXMvJ4WqFwVu+vHdLNZsAxK6fnghtkPcmE56Fuo
+ xRBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371665; x=1797976465;
+ d=1e100.net; s=20260707; t=1797371667; x=1797976467;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
- b=x+C5/TfGxOPPtV4iapXbEeEESzE1yCniJL7P/GfM1lUWH+BzgfwsiSU22EuZha0c7k
- 1n24hfw8OwQxngNoOFRzSjR2wJJDpg/4vAc1fqmuZms2AZPyyP5mpETFi/VoKH2nE95C
- C2VTGNlWWthT4iCg75XtHZPeZRlNvjwpcP3fUVi91Ef5OC5o2MgBuZd9FXgp5h8wOmAV
- XmUSkDk7JdR8cvLaM3lFMrKe4btW0AXOMWW5jjGbdAoxtuFamFROOunG648mXx9fOMYH
- eeumhk+W4lwFBoH+VdoVPpmG4twqiDilfLqlusavie75E8VLqjxXe9Ltj6da2iZzCh4b
- 5QWA==
+ bh=KFnduYhjFK72EHmWwde6SEkmbepZqd9D+wBHrbBaKHE=;
+ b=qUtnp78jexq97/XMj/S0aEKKfwg3ATEupkk9ro7cKaGFdzfvIrqRnwTD0qkmk6gIwU
+ Jcurf23Bj5/hhrTx2EvQuzSQYCbCC4QLGlFGqAyTWm4J6ab8Uqe8alm6nDR4H6ly2D0p
+ Q6PoJmpRwoRd5ShhYeA76DkFsExcqmOK/cI0HcSqx92qgl1DeyeZx151NM5EVMrnInM+
+ m16CO93SMGVYWsMIuktxFVACWAscSHSYFnlw28LVMBvOTIwn5pj6QArwGEvYfrYmFaN5
+ sxjmGnEjo8UYwldN3XFUP8vkVCHYDKAVe2D3abKQTaDhQsqKCHF4XEGqY+xGeDcrCl0N
+ +ZxQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHB836eV/59LGcTca1ISB5bhjTnwwVr8olPWO0qwNZsXDpFsunlbIFgXKlW4WgObAOXbpCw6CehGA8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFVOY4UO7ksbjAwd5Z+9fwEWTZ4AdfDsBHR8JHgB0654D40i5jy
- znwGaizM7yGEm75oPJzfNf7niIeq/POehbvlXpFPj2Elr94LQwzCcBBJb1Zlx7bSpP87PKoelME
- qYcsV4POtzw5nww==
-X-Received: from jagi4-n1.prod.google.com
- ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
+ AL+hErHNCI7kxIc0hCAaLxD0v720+dTlKt8YR6nuAC6NrFeUfW9OUx8rAwy+btDiHouM2p3nCoHSCKyLv0c=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE2lnEZ7yZ3A6Z/X27IhJWD6B73tmMlCXR6GsunDg4GtPCnb/VY
+ F4NUOvkQS+wO1itlj6pzDxSpDxtxWACC5fSu+dnZRsJ+o+hfLZV7/dnCsBlgO10S+KTM8tjNvch
+ l/gMAQsXlf11cMg==
+X-Received: from iobgr5.prod.google.com ([2002:a05:6602:4f85:b0:9c7:85f4:7637])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id
- 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861; 
- Tue, 15 Dec 2026 13:54:24 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:54:00 +0000
+ 2002:a05:6820:83d4:20b0:71a:e0e8:bbeb with SMTP id
+ 006d021491bc7-71ff7ec53d8mr47730eaf.88.1797371667171; 
+ Tue, 15 Dec 2026 13:54:27 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:02 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-15-dmatlack@google.com>
-Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
+Message-ID: <20261215215406.985352-17-dmatlack@google.com>
+Subject: [PATCH v3 16/20] PCI/VC: Split the VC Resource Control restore into a
+ helper
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -99,120 +99,92 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the DPC Control register through the per-device saved
-config store instead of a private pci_cap_saved_state buffer.
+Move the restore of the VC Resource Control register out of
+pci_vc_do_save_buffer() and into pci_vc_restore_res_ctrl().
 
-DPC Control is now saved whenever the OS has DPC control, i.e. the host
-bridge has native_dpc set, rather than only after the DPC service binds
-to the port. Reserve the register in pci_reserve_dpc_state(), called
-from pci_dpc_init(), only if native_dpc is set, and save and restore it
-only if it was reserved.
+Restoring this register is more involved than the rest of the walk: the
+enable bit has to be preserved across the write, the port arbitration
+table may have to be reloaded, and the VC may have to be re-enabled
+afterwards. Inlined in the middle of a loop that is already sizing,
+saving and restoring three kinds of register, it is hard to see where
+that sequence begins and ends.
 
-PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
-unless firmware granted it control of DPC. Until now, DPC Control was
-only saved once the DPC service bound to the port, since dpc_probe()
-allocated the save buffer. The store has to be complete before device
-setup finishes, so check the grant itself instead. native_dpc is final
-before any device below the host bridge is enumerated.
-
-Key the save and restore paths off dev->dpc_cap rather than
-pci_is_pcie(). The old code relied on the save buffer existing only when
-the capability did, and the store has no per-capability entry to check.
+No functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
-This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
-Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
-aer branch. Without that commit, the DPC service can also bind on ports
-where the OS owns AER but not DPC. DPC Control is not saved on those
-ports, so DPC is left disabled after the port is reset, e.g. during
-error recovery.
+ drivers/pci/vc.c | 51 ++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 34 insertions(+), 17 deletions(-)
 
- drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index 2b779bd1d861..1cf683ef813d 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
- 
- void pci_save_dpc_state(struct pci_dev *dev)
- {
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
--
--	if (!pci_is_pcie(dev))
--		return;
--
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
--	if (!save_state)
-+	if (!dev->dpc_cap ||
-+	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
- 		return;
- 
--	cap = (u16 *)&save_state->cap.data[0];
--	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
-+	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+diff --git a/drivers/pci/vc.c b/drivers/pci/vc.c
+index a4ff7f5f66dd..5b507207d56d 100644
+--- a/drivers/pci/vc.c
++++ b/drivers/pci/vc.c
+@@ -168,6 +168,37 @@ static void pci_vc_enable(struct pci_dev *dev, int pos, int res)
+ 		pci_err(link, "VC%d negotiation stuck pending\n", id);
  }
  
- void pci_restore_dpc_state(struct pci_dev *dev)
- {
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
--
--	if (!pci_is_pcie(dev))
-+	if (!dev->dpc_cap ||
-+	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
--	if (!save_state)
--		return;
--
--	cap = (u16 *)&save_state->cap.data[0];
--	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
-+	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
- }
- 
- static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
-@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
- 	return IRQ_HANDLED;
- }
- 
-+static void pci_reserve_dpc_state(struct pci_dev *pdev)
++/**
++ * pci_vc_restore_res_ctrl - Restore a VC Resource Control Register
++ * @dev: device
++ * @pos: starting position of VC capability (VC/VC9/MFVC)
++ * @res: VC resource number, ie. VCn (0-7)
++ * @ctrl: saved VC Resource Control Register
++ */
++static void pci_vc_restore_res_ctrl(struct pci_dev *dev, int pos, int res,
++				    u32 ctrl)
 +{
-+	/*
-+	 * The OS may only modify DPC Control if firmware granted it control of
-+	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
-+	 */
-+	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
-+		return;
++	int ctrl_pos = pos + PCI_VC_RES_CTRL + (res * PCI_CAP_VC_PER_VC_SIZEOF);
++	u32 tmp;
 +
-+	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
-+				 sizeof(u16));
++	/*
++	 * For an FLR case, the VC config may remain.  Preserve enable bit,
++	 * restore the rest.
++	 */
++	pci_read_config_dword(dev, ctrl_pos, &tmp);
++	tmp &= PCI_VC_RES_CTRL_ENABLE;
++	tmp |= ctrl & ~PCI_VC_RES_CTRL_ENABLE;
++	pci_write_config_dword(dev, ctrl_pos, tmp);
++
++	/* Load port arbitration table if used */
++	if (ctrl & PCI_VC_RES_CTRL_ARB_SELECT)
++		pci_vc_load_port_arb_table(dev, pos, res);
++
++	/* Re-enable if needed */
++	if ((ctrl ^ tmp) & PCI_VC_RES_CTRL_ENABLE)
++		pci_vc_enable(dev, pos, res);
 +}
 +
- void pci_dpc_init(struct pci_dev *pdev)
- {
- 	u16 cap;
-@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
- 	if (!pdev->dpc_cap)
- 		return;
- 
-+	pci_reserve_dpc_state(pdev);
-+
- 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
- 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
- 		return;
-@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
- 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
- 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
- 
--	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
- 	return status;
- }
- 
+ /**
+  * pci_vc_do_save_buffer - Size, save, or restore VC state
+  * @dev: device
+@@ -311,23 +342,9 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
+ 			if (save)
+ 				pci_read_config_dword(dev, ctrl_pos,
+ 						      (u32 *)buf);
+-			else {
+-				u32 tmp, ctrl = *(u32 *)buf;
+-				/*
+-				 * For an FLR case, the VC config may remain.
+-				 * Preserve enable bit, restore the rest.
+-				 */
+-				pci_read_config_dword(dev, ctrl_pos, &tmp);
+-				tmp &= PCI_VC_RES_CTRL_ENABLE;
+-				tmp |= ctrl & ~PCI_VC_RES_CTRL_ENABLE;
+-				pci_write_config_dword(dev, ctrl_pos, tmp);
+-				/* Load port arbitration table if used */
+-				if (ctrl & PCI_VC_RES_CTRL_ARB_SELECT)
+-					pci_vc_load_port_arb_table(dev, pos, i);
+-				/* Re-enable if needed */
+-				if ((ctrl ^ tmp) & PCI_VC_RES_CTRL_ENABLE)
+-					pci_vc_enable(dev, pos, i);
+-			}
++			else
++				pci_vc_restore_res_ctrl(dev, pos, i,
++							*(u32 *)buf);
+ 			buf += 4;
+ 		}
+ 		len += 4;
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
