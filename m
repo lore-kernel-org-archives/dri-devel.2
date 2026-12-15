@@ -2,77 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD16F606A31F
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A81F606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kjUtZz0D
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=Vfp6kXQP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A9BA10ED0B;
-	Tue, 15 Dec 2026 15:47:46 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 40FBA10ED0F;
- Tue, 15 Dec 2026 15:47:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797349652; x=1828885652;
- h=mime-version:content-transfer-encoding:in-reply-to:
- references:subject:from:cc:to:date:message-id;
- bh=kfaOAqzB6OKlwsxqWEOIW8y8MdMM/jw5ro42MoowXJ0=;
- b=kjUtZz0Dtzknk/g5Op/VD9EDkNCDDw2sH7chVMve5shXmvRdMMqHt+gn
- DTHy8K+2q6KSgwQv3uk+6mj/0DyyPinLx0tSD0KHoG3Us4s/VLNOp5Z/W
- qnq5p27C4Kud5v3wbUo2pgxG+j6d2BnN2p93esc5bbzfHo3TNgpFXXeVl
- lJJpkLcPt3VSM4ALVXgjQ1glpSqWznvZmIVgNzpnmI+F4jGMuvyX2LU2d
- 4Ex+XoPQ5RAwnrqX+qvvgRA3vgbqbZ/e9/lPhViaQ4tvyo2/KZeSQH/y5
- KGOBPDHWOo9lKFmwaX4t6JBTM/ZtT6HoQM/6LgPyci4mq0/x0Bl65i1IH w==;
-X-CSE-ConnectionGUID: xR/Bj1AnTpaGt77YKSCu8A==
-X-CSE-MsgGUID: VOz+iBaPRUe5NIKk+MTC6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6316621"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6316621"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:47:32 -0800
-X-CSE-ConnectionGUID: rKSqINHJQcaGcRfUchpLVA==
-X-CSE-MsgGUID: GYUzyFnJTiqje1wLGGHCOw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="8586486"
-Received: from slindbla-desk.ger.corp.intel.com (HELO localhost)
- ([10.245.244.69])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:47:27 -0800
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 11B9F10ED19;
+	Tue, 15 Dec 2026 15:49:06 +0000 (UTC)
+X-Greylist: delayed 603 seconds by postgrey-1.36 at gabe;
+ Tue, 15 Dec 2026 15:49:00 UTC
+Received: from mta-65-225.siemens.flowmailer.net
+ (mta-65-225.siemens.flowmailer.net [185.136.65.225])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4403F10ED19
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 15:49:00 +0000 (UTC)
+Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id
+ 2026121515385495a86a4259000207e4
+ for <dri-devel@lists.freedesktop.org>;
+ Tue, 15 Dec 2026 16:38:55 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=alessandro.zini@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=n9SbmRiFrqK4awSCG96WR/h9Wk1i1YCInzHfz5RGD5w=;
+ b=Vfp6kXQPlfU2Omoqx4rR/LzYI6X6kXZ3JMWZsQ1jO8zYUiDmfiDZShanZgcQNxgk31R4/s
+ Nee5smgUN7hrvW091rdWrMIixwZX8Y1KUZBV+qUbFxi01/n5LZvHrrRJh660/qGlJKi91PXF
+ QXEMgeZZfBfkxWmsfyQDizETb3kqLeeS0lDnHUFTy9amlpQpw+aHtN0OzMmpPWYUA3D0aQgM
+ 53Os+59buI9xK934CSV5G+bDf61n1IOR0BoqT60NduRCxhqPiVU+E6aNskHwdQpw0IaB3Ted
+ t9G6pb9zFXcsxPaaGuc9DZ7iyjAFdRERohpjCBn6Ibis1qnnRs8hPhuA==;
+From: Alessandro Zini <alessandro.zini@siemens.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, thierry.reding@gmail.com, sam@ravnborg.org,
+ victor.liu@nxp.com, miquel.raynal@bootlin.com,
+ maudspierings@gocontroll.com, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Alessandro Zini <alessandro.zini@siemens.com>
+Subject: [PATCH 0/2] drm/panel: simple: Add optional reset GPIO
+Date: Tue, 15 Dec 2026 16:38:38 +0100
+Message-ID: <20261215153840.352578-1-alessandro.zini@siemens.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <593e6f7d-e4a7-41c5-bec5-1f01b451c06b@kernel.org>
-References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
- <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
- <axgqFgwcrnPY1wmI@phenom.ffwll.local>
- <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
- <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
- <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
- <179681627134.87011.16250073802184723229@jlahtine-mobl>
- <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
- <d59a150d-05f7-4d6b-ba3b-b13cb791b125@amd.com>
- <593e6f7d-e4a7-41c5-bec5-1f01b451c06b@kernel.org>
-Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: David Airlie <airlied@gmail.com>,
- Mika Kuoppala <mika.kuoppala@linux.intel.com>, intel-xe@lists.freedesktop.org,
- matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
- gustavo.sousa@intel.com, jan.maslak@intel.com,
- dominik.karol.piatkowski@intel.com, rodrigo.vivi@intel.com,
- andrzej.hajda@intel.com, matthew.auld@intel.com, maciej.patelczyk@intel.com,
- gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
- dri-devel@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>,
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Date: Tue, 15 Dec 2026 17:47:24 +0200
-Message-ID: <179734964407.149706.7973637350011341264@jlahtine-mobl>
-User-Agent: alot/0.13.dev2+g40c57d620
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-1327013:519-21489:flowmailer
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,80 +57,48 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Quoting David Hildenbrand (Arm) (2026-12-15 16:58:43)
-> On 12/15/26 15:13, Christian K=C3=B6nig wrote:
-> > On 12/15/26 11:34, David Hildenbrand (Arm) wrote:
-> >> On 12/9/26 12:37, Joonas Lahtinen wrote:
-> >>> Quoting Christian K=C3=B6nig (2026-12-09 11:05:17)
-> >>
-> >> Really, if the user (through the mmao'ed file) doesn't have write perm=
-ission
-> >> then no write should be performed on behalf of the user.
-> >>
-> >> What you are describing is what MAP_PRIVATE is for: just like debugger=
-s not
-> >> modifying your read-only bash executable when you intend to debug bash.
-> >>
-> >> There is simply no scenario where writing to a read-only file is valid=
-. It just
-> >> doesn't make any sense, and that's not how it works anywhere else in M=
-M.
-> >=20
-> > Which I completely agree with.
-> >=20
-> >> "catch accidentally modifying them" and "debuggers still want to poke =
-break
-> >> points into them" just isn't possible unless you support some form of
-> >> MAP_PRIVATE where we do exactly that: not modify the actual file but s=
-ome
-> >> private temporary copy.
-> > MAP_PRIVATE just doesn't make any sense at all with MMIO mappings provi=
-ded by drivers and neither do ignoring that an user process doesn't have wr=
-ite permission to a VMA.
->=20
-> Exactly. It only works for memory without side-effects.
+panel-simple ignores reset-gpios although its bindings accept it. One
+in-tree board already describes it (GOcontroll Moduline Display, BOE
+AV101HDT-A10); with this series its reset gets driven for the first
+time. Two panels we are adding need it as well: the Goworld TFM19048B
+[1] and the Techshine TS-P0700031A [2] have a global reset input on the
+panel connector (active low), and our boards wire it to a GPIO.
 
-Just to clarify, we only need to touch memory without side-effects here
-to enable setting breakpoints in CPU memory that is bound
-in GPU page-tables.
+Reset in panel-simple was tried in 2019 [3]. Sam asked which simple
+panel needs a reset pin (that one turned out to be on a bridge); Maxime
+suggested holding the panel in reset at probe and releasing it on
+prepare, like enable-gpios. Patch 2 does that. v2 [4] got no reply.
 
-No MMIO or any other special mappings needed.
+None of these datasheets gives reset timing, so reset is held a fixed
+10 ms after power-up, then released before delay.prepare. I can turn
+that into a panel_desc field if preferred. With hardware state readout
+[5], the reset GPIO would need the same treatment as the enable GPIO.
 
-> > If I'm not completely mistaken debugger/profiler people just need to gi=
-ve up the idea to not interact with the debugged application. That concept =
-simply doesn't work for all use cases.
->=20
-> 100%
+[1] https://lore.kernel.org/dri-devel/20261207150206.561354-1-alessandro.zini@siemens.com/
+[2] https://lore.kernel.org/dri-devel/20261204151201.515408-1-alessandro.zini@siemens.com/
+[3] https://lore.kernel.org/dri-devel/20191213181325.26228-1-miquel.raynal@bootlin.com/
+[4] https://lore.kernel.org/dri-devel/20191224142134.22902-1-miquel.raynal@bootlin.com/
+[5] https://lore.kernel.org/dri-devel/20261201092651.240295-3-maximpedraza@gmail.com/
 
-Again, as explained in my much longer earlier e-mail, that's not
-the case at all for the Intel GPUs at least.=20
+Alessandro Zini (2):
+  dt-bindings: display: simple: Mention the reset GPIO
+  drm/panel: simple: Add optional reset GPIO
 
-Being able to write into CPU process memory *that is bound into the GPU
-page-tables* based on the GPU virtual address is all we are lacking.
-And we'd like to protect that memory from writes by CPU - that's all.
-Again, no MMIO or weird mappings. Everything else already works.
+ .../bindings/display/panel/panel-simple-dsi.yaml |  2 +-
+ .../panel/panel-simple-lvds-dual-ports.yaml      |  2 +-
+ .../bindings/display/panel/panel-simple.yaml     |  2 +-
+ drivers/gpu/drm/panel/panel-simple.c             | 16 ++++++++++++++++
+ 4 files changed, 19 insertions(+), 3 deletions(-)
 
-As my longer e-mail explains, all other options seem to be riddled
-with races, CPU address space being too small or more ASLR concerns
-in the interface. Not to mention not being compatible with core dumps.
 
-If we really can't agree on this, I guess the next best option for us
-is to just drop the write protection for ISA in CPU memory when
-debugging and then we'll do[1] kthread_use_mm + copy_from_user/
-copy_to_user here.
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.56.1
 
-Just feels silly because we seem have all the right functions in place
-to actually keep that CPU protection and still modify that MAP_PRIVATE
-memory.
-
-Regards, Joonas
-
-[1] kthread_use_mm + copy_from_user is what the xe vm snapshotting feature
-is already doing.
