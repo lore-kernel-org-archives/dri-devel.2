@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68292606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D61606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrIg5o4r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCYcu7Km
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B901310E380;
-	Tue, 15 Dec 2026 08:34:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A81A210E0F0;
+	Tue, 15 Dec 2026 08:37:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C186210E380
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:34:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DB36510E0F0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:37:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9F61C418D7;
- Tue, 15 Dec 2026 08:34:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF591F00936;
- Tue, 15 Dec 2026 08:34:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 67A8741900;
+ Tue, 15 Dec 2026 08:37:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386571F01564;
+ Tue, 15 Dec 2026 08:37:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797323692;
- bh=dTE1lhhMxVEnYDA40QD5kSdGJZRRozPH29kXXpkKN7c=;
+ s=k20260515; t=1797323870;
+ bh=bzhm08XyG2OGeGtDf6fn1HZ4GNJz0naIn+TW1HvX08s=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XrIg5o4rTSP2tBrfV6hHZP6swCQxeumpfPdLiy3Wm6ZvMR455D9twHiH7LnEBmaQp
- hYxO5nEqP97skf6/c1lgAwIWL7WVb7wkgIlAUbi+LAyNW/e9VYzla/1Uen5IIbXJq0
- Zv5KHJ0Z2QSmqZLFK7txmLLcQMFHmRZCm9zn0upq3GMZw7mOMjNV54EBCpT4fDTUsS
- 8MpTP12V7IC6eLxeWXdiVM+r7Rer+Gi+YRn883pIl64B+BxnCxyLMT1z8H0J1E8JVX
- sH5Fhcsh2OJiMqB2iuekobmLXCznTzHcqzzEjFQQDpm5cu1UxVcnJblvDLqBabYbTz
- 7IboHkdrtZG8A==
-Message-ID: <sashiko-outbox-270218@kernel.org>
+ b=QCYcu7KmOSifaB78NdYRH2ZdwpaJY91xMItAuhGWz2B3ClLLFqUUxSDQAEdEft0IA
+ oZpEPX46Z8vtGKS6gE77/J/H++8WcJ+WWM05i6IhOPBOujdKHYtSH+1B/Qtm6RpIGe
+ O0Ps0Js1sJ675IQ/NZXw7qPgEjLNoDpJElLi5Kfyzp1d4vgtbYj1vfI5iIZibSTnzl
+ IlfV+za23EhRlT4hFkBvXNB9M0hd1r/WecYy6h0DRKh5T+HQ7d8mOcdYqpx6yAjk0Z
+ k+RIdMyILLvOXoUSJQz4S6QGI6rj5s5C+Z7COGTndMzuFyhSWcxQzjr/Pa9osgPiM7
+ ylhU910+BoaBg==
+Message-ID: <sashiko-outbox-270225@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] drm/msm/dp: don't depopulate the eDP AUX bus on
- component unbind
+Subject: Re: [PATCH v2 5/6] drm/msm/a6xx: clear the GMU TCM retention on
+ destroy
 To: "Yuanjie Yang" <yuanjie.yang@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215-dpu_unbind_rebind_display-v2-1-c54133fdf882@oss.qualcomm.com>
+In-Reply-To: <20261215-dpu_unbind_rebind_display-v2-5-c54133fdf882@oss.qualcomm.com>
 References: <20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com>
- <20261215-dpu_unbind_rebind_display-v2-1-c54133fdf882@oss.qualcomm.com>
+ <20261215-dpu_unbind_rebind_display-v2-5-c54133fdf882@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:34:52 +0000
+Date: Tue, 15 Dec 2026 08:37:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,91 +62,80 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/msm/dp: use-after-free of dp->aux after
-  msm_dp_display_remove()
-- [Medium] drm/msm/dp: drm_dev UAF race between unbind and eDP AUX
-  backlight
+- [Medium] drm/msm/a6xx: teardown-only TCM retention clear misses kexec
+  and boot errors
+- [Medium] drm/msm/a6xx: missing MMIO readback before clock disable in
+  a6xx_gmu_destroy()
 --
 
-commit 43eacfc680d1edb8f410ba85b5a2d9bb526d8070
+commit fca35f073d906038d84d6a0a5fbb21bf6d701406
 Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
 
-drm/msm/dp: don't depopulate the eDP AUX bus on component unbind
+drm/msm/a6xx: clear the GMU TCM retention on destroy
 
-This commit removes the of_dp_aux_depopulate_bus() call from
-msm_dp_display_unbind() so that the eDP AUX bus is only torn down by the
-devm action registered at probe time.
+This commit resumes the GMU device, enables its clocks, and clears
+REG_A7XX_CX_MISC_TCM_RET_CNTL during a6xx_gmu_destroy() on a7xx and a8xx
+GPUs so that a subsequent bind performs a cold boot.
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
-/dp_display.c
-> index 3493cffb989a3..bcbcb1aa013fc 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -239,8 +239,6 @@ static void msm_dp_display_unbind(struct device *dev,=
- struct device *master,
->  	struct msm_dp_display_private *dp =3D dev_get_dp_display_private(dev);
->  	struct msm_drm_private *priv =3D msm_drm_get_priv(master);
+> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/=
+adreno/a6xx_gmu.c
+> index 48f61b62b58a1..90d4bd72f9ad3 100644
+> --- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+> @@ -2182,6 +2182,22 @@ static void a6xx_gmu_destroy(struct a6xx_gpu *a6xx=
+_gpu)
 > =20
-> -	of_dp_aux_depopulate_bus(dp->aux);
-> -
-
-[Severity: High]
-Can removing of_dp_aux_depopulate_bus() here cause a use-after-free of
-dp->aux when the eDP driver is removed or the msm module is unloaded?
-
-The driver core runs msm_dp_display_remove() before devres_release_all()
-invokes the devm action of_dp_aux_depopulate_bus_void(dp->aux):
-
-drivers/gpu/drm/msm/dp/dp_display.c:msm_dp_display_remove() {
-	component_del(&pdev->dev, &msm_dp_display_comp_ops);
-	msm_dp_display_deinit_sub_modules(dp);
-	platform_set_drvdata(pdev, NULL);
-}
-
-msm_dp_display_deinit_sub_modules() calls msm_dp_aux_put(dp->aux),
-destroying aux->mutex and freeing dp->aux while panel-edp is still bound.
-devres_release_all() then runs of_dp_aux_depopulate_bus(dp->aux), reading
-aux->dev from freed memory and calling panel_edp_remove().
-
-panel_edp_remove() then issues DP AUX transfers (via panel_edp_shutdown()
-or pm_runtime_dont_use_autosuspend()), invoking aux->transfer() on freed
-memory.  msm_dp_aux_transfer() also resumes runtime PM after drvdata was
-cleared, causing msm_dp_pm_runtime_resume() to dereference a NULL offset.
-
-Depopulating the AUX bus in msm_dp_display_remove() before
-msm_dp_display_deinit_sub_modules() would keep dp->aux and drvdata valid
-while the child device is torn down.
-
->  	msm_dp_aux_unregister(dp->aux);
->  	dp->drm_dev =3D NULL;
->  	dp->aux->drm_dev =3D NULL;
+>  	mutex_unlock(&gmu->lock);
+> =20
+> +	if (adreno_is_a7xx(adreno_gpu) || adreno_is_a8xx(adreno_gpu)) {
+> +		int ret =3D pm_runtime_resume_and_get(gmu->dev);
+> +
+> +		if (!ret) {
+> +			ret =3D clk_bulk_prepare_enable(gmu->nr_clocks, gmu->clocks);
+> +			if (!ret) {
+> +				a6xx_cx_misc_write(a6xx_gpu, REG_A7XX_CX_MISC_TCM_RET_CNTL, 0);
+> +				clk_bulk_disable_unprepare(gmu->nr_clocks, gmu->clocks);
+> +			}
+> +			pm_runtime_put_sync(gmu->dev);
 
 [Severity: Medium]
-Does leaving the eDP AUX bus populated across unbind introduce a
-use-after-free race on struct drm_device with DP AUX backlight writes?
+Does this need a readback of REG_A7XX_CX_MISC_TCM_RET_CNTL before disabling
+the GMU clocks?
 
-Because panel-edp and its dp_aux_backlight sysfs device now remain live
-across component unbind, a concurrent write to the backlight can race with
-msm_dp_display_unbind() and drm_dev_put():
+a6xx_cx_misc_write() issues a posted writel() to cx_misc_mmio (mapped via
+devm_ioremap(), Device-nGnRE on ARM64).  Gating the clocks in a separate
+clock controller MMIO space immediately afterward can drop the write or
+trigger an unclocked bus transaction.
 
-CPU0                                CPU1
-dp_aux_backlight_update_status()
-  drm_dp_dpcd_access()
-    ...
-      msm_dp_display_host_init()
-        drm =3D dp->drm_dev;
-                                    msm_drm_uninit()
-                                      msm_dp_display_unbind()
-                                        dp->drm_dev =3D NULL;
-                                        dp->aux->drm_dev =3D NULL;
-                                      drm_dev_put(ddev);  /* frees ddev */
-        __drm_to_dev(drm)  <-- use-after-free
+Adding an a6xx_cx_misc_read(a6xx_gpu, REG_A7XX_CX_MISC_TCM_RET_CNTL) before
+clk_bulk_disable_unprepare(), matching a6xx_gpu_sw_reset(), would ensure the
+write reaches the hardware first.
 
-msm_dp_display_unbind() clears dp->drm_dev and dp->aux->drm_dev without
-synchronizing with active AUX transfers or runtime PM.  Under
-!CONFIG_DRM_USE_DYNAMIC_DEBUG, drm_dbg_dp() unconditionally evaluates
-__drm_to_dev(drm), dereferencing freed ddev->dev even when debug is off.
+> +		}
+> +
+> +		if (ret)
+> +			dev_warn(gmu->dev, "failed to clear the TCM retention: %d\n", ret);
+> +	}
+
+[Severity: Medium]
+Is clearing REG_A7XX_CX_MISC_TCM_RET_CNTL in a6xx_gmu_destroy() enough to
+prevent a warm boot with empty firmware buffers?
+
+a6xx_gmu_resume() selects GMU_WARM_BOOT solely from this register, so any
+path that skips destroy while CX stays powered still fails with -ETIMEDOUT.
+During kexec, adreno_shutdown() only suspends the GPU and adreno_gmu_driver
+has no .shutdown callback, so a6xx_gmu_destroy() never runs.
+
+On A7xx, a6xx_gmu_fw_start() also sets REG_A7XX_CX_MISC_TCM_RET_CNTL before
+a6xx_gmu_fw_load() succeeds, leaving retention set on a failed first boot,
+and a PM or clock failure above likewise leaves it set.  Waking gmu->dev on
+teardown also powers up hardware even if the GPU was never resumed.
+
+Tracking per-instance firmware load completion (such as a bit in
+gmu->status set after a6xx_gmu_fw_load()) and forcing GMU_COLD_BOOT in
+a6xx_gmu_resume() while CX and clocks are already active would cover all of
+these cases without touching hardware during destroy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-dpu_unbind=
-_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com?part=3D1
+_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com?part=3D5
