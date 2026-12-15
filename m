@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D52606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032C8606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpDBwJ91
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcNZFigA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 751A910FD8B;
-	Tue, 15 Dec 2026 10:53:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48DA110FD8A;
+	Tue, 15 Dec 2026 10:54:46 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 15D1210FD8B
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:53:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E4C9410FD8D
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:54:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F21F343B08;
- Tue, 15 Dec 2026 10:53:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EFA1F01566;
- Tue, 15 Dec 2026 10:53:09 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B6065415F8;
+ Tue, 15 Dec 2026 10:54:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69E261F00936;
+ Tue, 15 Dec 2026 10:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797331989;
- bh=GYAz1N1Very1bi9FvD1SXamao122Bihm67miY/RCFgk=;
+ s=k20260515; t=1797332080;
+ bh=osgNsc4z8y1BnqK+K36i/+giCFCBXEfXU6N/qSbUe18=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FpDBwJ91REmZtF/nSLDVsccLHsxb1cWiE57ybipzAMFXl2Q6tDlkb1J98HTu0m4OI
- vP5YCA74urr1lNoyA5IpBfLc5LUdUlysZKfJNK4ZLuxfBklQaqZwIEQKfGReez3Klp
- 20uz93rb09JJThludZKoghoUGwYHEGW6mpq7NPlhXdmUIkNn5VpcpRGH3jdHEyGzND
- gKM9NK9TbRZwMDecQ2pjLii9lgN7wjT8RA38lckjiijdvdsokx+B2VTBLwHCFoEbZA
- YnBlB/sFXbxshgI+uAz8cGKTmiqWI4VaNblAdedGFdBcizlDyJsL2aZK5/vvqeuAbs
- 6DL0woz5TabHA==
-Message-ID: <sashiko-outbox-270429@kernel.org>
+ b=QcNZFigADXHJEcn788I5qxL/MIymwcnFewbkc/IvKBo3Ua2MHM1S6pGSI1Q3zqJfK
+ pruEzgLhCTU5L73whxglAGKP+xG5jsMGqlNfl/Y5mJuq+EJ9qlIMQRjWWpOs2Y6zu7
+ d0fMot/kaVVQeazMiOsX6f7xoZ4X6KLVhJcTzwre+UP8n5jwr7oFzyIQ7jvtjGgeyR
+ UIGX4UHQVtpC9Z0e16ciFD2Xm/DTKjUXiQ+tjhMAIzHykOPcGcmf6Tw28SdppcFzts
+ wFTQy/C0wTiERufH2Krw2L5lhLe8X2i0Z+EU2k/wwU2RMUvuEBuqoTOP66fjrPKaWZ
+ JNzND8to04zbA==
+Message-ID: <sashiko-outbox-270431@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/15] accel: rocket: Introduce per-SoC rocket_soc_data
+Subject: Re: [PATCH 04/15] accel: rocket: Reset the NPU before detaching
 To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215104332.1959585-2-midgy971@gmail.com>
+In-Reply-To: <20261215104332.1959585-5-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-2-midgy971@gmail.com>
+ <20261215104332.1959585-5-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:53:09 +0000
+Date: Tue, 15 Dec 2026 10:54:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,49 +55,55 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] accel/rocket: unused struct rocket_core forward declaration
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] accel/rocket: missing Fixes tag for 0810d5ad88a1 in commit
+  message
+- [Low] accel/rocket: commit subject line split across blank line
 --
 
-commit fe02779c3d3426c8a8b088656ca429ea380ccd8b
+commit baed1575ca8c8f25013942682dcdf8ceefa6c410
 Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Introduce per-SoC rocket_soc_data
-
-This commit introduces a per-SoC data structure carried in the OF match
-table to hold the NPU AXI address width and uses it for the per-core DMA
-mask instead of a hardcoded 40-bit value.
-
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/ro=
-cket_core.h
-> index 0b7e82ae7ef28..f9939cf24af26 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -12,6 +12,16 @@
-> =20
->  #include "rocket_registers.h"
-> =20
-> +struct rocket_core;
-> +
-> +/**
-> + * struct rocket_soc_data - per-SoC configuration data
-> + * @dma_bits: Physical address width reachable by the NPU's AXI master.
-> + */
-> +struct rocket_soc_data {
-> +	unsigned int dma_bits;
-> +};
+> accel: rocket: Reset the NPU before detaching
+>
+>  the IOMMU on timeout
 
 [Severity: Low]
-Is the forward declaration of struct rocket_core needed?  Nothing before
-the full definition of struct rocket_core references it, including
-struct rocket_soc_data (even by the end of the series).
+The subject line is split across a blank line, which truncates the title
+in git log and leaves " the IOMMU on timeout" at the start of the commit
+body.  Should these be joined onto a single subject line?
+
+> On a job timeout the NPU AXI master can be left wedged with
+> outstanding transactions. rocket_reset() detached the IOMMU group
+> before resetting the hardware, so iommu_detach_group() ->
+> __iommu_group_set_core_domain() asked the rk_iommu to stall and wait
+> for the in-flight transactions to drain. They never did, the stall
+> request timed out (-ETIMEDOUT) and the IOMMU core WARNed:
+>
+>   WARNING: drivers/iommu/iommu.c:157 __iommu_group_set_core_domain
+>     iommu_detach_group
+>     rocket_reset
+>     rocket_job_timedout
+>
+> Assert the core reset first: it quiesces the AXI master so the
+> following IOMMU detach completes cleanly. Move the detach after
+> rocket_core_reset() and out of the job_lock (it does not touch
+> in_flight_job).
+>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+
+[Severity: Low]
+This fixes a timeout-reset bug introduced when rocket_reset() was added.
+Should this include:
+
+  Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
-585-1-midgy971@gmail.com?part=3D1
+585-1-midgy971@gmail.com?part=3D4
