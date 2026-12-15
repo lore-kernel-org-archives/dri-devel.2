@@ -2,55 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781B4606A324
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9005F606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:24:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaTLVRgJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWQmgy/9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DBBB610E303;
-	Tue, 15 Dec 2026 13:21:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB95110FEC0;
+	Tue, 15 Dec 2026 13:24:03 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9F8B210FEC2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:20:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 162C210E369
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:23:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 56FF14036C;
- Tue, 15 Dec 2026 13:20:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC5E1F01567;
- Tue, 15 Dec 2026 13:20:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D96D64101D
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:23:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4561F00936;
+ Tue, 15 Dec 2026 13:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797340857;
- bh=SKoBsNXM0Xiqq0w70j8DXNMyD2xD/+MRqHnKV1tW7+I=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=aaTLVRgJ/LmRYSbBb7lhMBhtGutQ9Ig+sStbqxQC6aVEDjAEdh+uZaQ3OWrrHK+Gs
- YS1uBj2/RtP/fZPmOTh6QsyzLMMqNrK+Zs9x5ZCDjqSRPDny7aT9DaNdam19PN3eJk
- iJ9INtBaAwd/28y+eddIj7rNeQ/WDcQr1Iky+thPumkV/A+irfe73wrb5IHxYcPEQC
- paF8nsj2VIrXCqJ8+m7/0HrqE2OGtwWWTaeW7xvx8IUfhH2QfJB53Gdy/Mb5iiyojf
- 7sJ9+dV+Pr55nFWeBLKZL8T1DkBgjiExIJ/9dQE/KGTixyIwoh/SQq5PjBKasTIGth
- r9RHohTziWpNw==
-Date: Tue, 15 Dec 2026 13:20:50 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>,
- dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <179681574315.43862.5332645907446183833@kernel.org>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
- <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+ s=k20260515; t=1797340998;
+ bh=I+1fiiXRanjbJsxMoyG+YoWin6mjfwKkpbY7hUdQmKQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=bWQmgy/96mQoiqAvYJC59wNXIJD0nfja5q0jaFNz+k+r9XAcZjRbt539MxOHoziOJ
+ 8PzguBVFj0ICxPRtWiKd1UW2yYzigqKzqAGFSfZBglYz/LQO1tsRdU9h4cYFwAFXKd
+ vLlqmkeTD2adGg/YdFg1Rv3zvghkgvlDQeqXfDfen+gW2EIytmf8SIiFFfrfmgCIaz
+ cuYeoA2NWZZZBZ9YZxHigaF7VG4XwNxViVOHGOPy39rtYnKOhje9sIZ7A0AqTFwwsM
+ aeWUskGxBV3yG6scTKuLPXr9+Tav+EtfM7NjNuigWm+Vlx1rVvf7b5UkLIbFc78hZb
+ g6D72KEQWZR1g==
+Message-ID: <sashiko-outbox-270659@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 08/10] drm/msm/dpu1: Carry the mixers over to
+ created CRTC states
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261215-drm-reset-state-flag-v14-8-40835a6ec943@kernel.org>
+References: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
+ <20261215-drm-reset-state-flag-v14-8-40835a6ec943@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-X-AI-Review-Draft: <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+Date: Tue, 15 Dec 2026 13:23:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,6 +51,7 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -69,608 +60,205 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---- checkpatch.pl (1 issue) ---
-Line 497: WARNING: DT compatible string "awinic,aw99703" appears un-documented -- check ./Documentation/devicetree/bindings/
-----------------------------------
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] drm/msm/dpu1: NULL deref in dpu_crtc_atomic_check() for planes
+  outside commit
+- [High] drm/msm/dpu1: DSPP PCC/GC left enabled when created state
+  clears color mgmt
+- [Medium] drm/msm/dpu1: data race reading plane_fetch_bw/plane_clk in
+  atomic check
+- [Medium] drm/msm/dpu1: data race reading crc_frame_skip_count in
+  atomic check
+- [Medium] drm/msm/dpu1: _dpu_plane_atomic_disable() skips teardown on
+  created states
+- [Low] drm/msm/dpu1: commit message omits CRC and plane perf carry-over
+  changes
+--
 
-> Add a driver for the Awinic AW99703. It currently only implements
-> controlling the brightness via I2C. Controlling it
-> via PWM input is not supported at the moment.
+commit 01647b5ef718f400e73e118614273fecc4231bca
+Author: Maxime Ripard <mripard@kernel.org>
+
+> drm/msm/dpu1: Carry the mixers over to created CRTC states
 >
-> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> ---
->  drivers/video/backlight/Kconfig   |  10 +
->  drivers/video/backlight/Makefile  |   1 +
->  drivers/video/backlight/aw99703.c | 462 ++++++++++++++++++++++++++++++++++++++
->  3 files changed, 473 insertions(+)
+> drm_atomic_commit_fill_with_defaults() builds its commits out of
+> states created through atomic_create_state() instead of duplicating
+> the current state. A created CRTC state comes with no mixers, while a
+> duplicated state carries the ones currently assigned, since the
+> duplication copies the whole state.
 >
-> diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
-> index dbf4ca23a9b6d..2df54994d057e 100644
-> --- a/drivers/video/backlight/Kconfig
-> +++ b/drivers/video/backlight/Kconfig
-> @@ -156,6 +156,16 @@ config BACKLIGHT_ATMEL_LCDC
->  	  If in doubt, it's safe to enable this option; it doesn't kick
->  	  in unless the board's description says it's wired that way.
+> dpu_crtc_atomic_check() only goes through dpu_crtc_assign_resources()
+> when the mode, the connectors or the color management properties
+> changed, so a CRTC that keeps its configuration with a created state
+> runs with no mixers at all.
 >
-> +config BACKLIGHT_AW99703
-> +	tristate "Backlight Driver for Awinic AW99703"
-> +	depends on I2C
-> +	select REGMAP_I2C
-> +	help
-> +	  If you have a backlight connected to the Awininc AW99703
-> +	  and want to set the brightness through I2C, say y here.
-> +	  Controlling the brightness through PWM input is not supported
-> +	  by this driver yet.
-> +
->  config BACKLIGHT_AW99706
->  	tristate "Backlight Driver for Awinic AW99706"
->  	depends on I2C
-> diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
-> index 34469711c6cd9..09ec9bd71c92a 100644
-> --- a/drivers/video/backlight/Makefile
-> +++ b/drivers/video/backlight/Makefile
-> @@ -25,6 +25,7 @@ obj-$(CONFIG_BACKLIGHT_ADP8870)		+= adp8870_bl.o
->  obj-$(CONFIG_BACKLIGHT_APPLE)		+= apple_bl.o
->  obj-$(CONFIG_BACKLIGHT_APPLE_DWI)	+= apple_dwi_bl.o
->  obj-$(CONFIG_BACKLIGHT_AS3711)		+= as3711_bl.o
-> +obj-$(CONFIG_BACKLIGHT_AW99703)		+= aw99703.o
->  obj-$(CONFIG_BACKLIGHT_AW99706)		+= aw99706.o
->  obj-$(CONFIG_BACKLIGHT_BD6107)		+= bd6107.o
->  obj-$(CONFIG_BACKLIGHT_CGBC)		+= cgbc_bl.o
-> diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
-> new file mode 100644
-> index 0000000000000..ef310bda74513
-> --- /dev/null
-> +++ b/drivers/video/backlight/aw99703.c
-> @@ -0,0 +1,462 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * aw99703.c   aw99703 backlight module
+> Copy the mixers of the current state over when the new state has
+> none, like a duplicated state would have carried them. This is a
+> no-op for duplicated states, which already have them.
+>
+> Only do so for a CRTC that stays enabled. dpu_crtc_assign_resources()
+> returns right after dpu_rm_release() for a disabled one, leaving the
+> mixers it just released behind in the state it was given, and those
+> must not be handed over to a new state where the consumers that don't
+> check the CRTC enablement could reach hardware reassigned since.
+>
+> Signed-off-by: Maxime Ripard <mripard@kernel.org>
 
-No filenames in the header please.
+[Severity: Low]
+The commit message only describes carrying the mixers over, while the diff
+also carries over CRTC CRC state (crc_source and crc_frame_skip_count) and
+plane bandwidth/clock values (plane_fetch_bw and plane_clk).  Should the
+commit message mention all three changes, or should the CRC and plane
+performance changes be split into separate patches?
 
-Is there any more info to provide, besides "backlight module"?
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/m=
+sm/disp/dpu1/dpu_crtc.c
+> index 77a2d1f6700d0..121581a19458a 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> @@ -1526,20 +1526,60 @@ static int dpu_crtc_atomic_check(struct drm_crtc =
+*crtc,
+>  									  crtc);
+>  	struct dpu_crtc *dpu_crtc =3D to_dpu_crtc(crtc);
+>  	struct dpu_crtc_state *cstate =3D to_dpu_crtc_state(crtc_state);
+> +	struct dpu_crtc_state *old_cstate =3D
+> +		to_dpu_crtc_state(drm_atomic_get_old_crtc_state(state, crtc));
 
-> + *
-> + * Copyright (c) 2026 Andreas Kemnade <andreas@kemnade.info>
-> + *
+[ ... ]
 
-Remove this line please.
+> +	cstate->crc_source =3D old_cstate->crc_source;
+> +	cstate->crc_frame_skip_count =3D old_cstate->crc_frame_skip_count;
 
-> + */
-> +
-> +#include <linux/bits.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/i2c.h>
-> +#include <linux/slab.h>
-> +#include <linux/types.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/device.h>
-> +#include <linux/module.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/delay.h>
-> +#include <linux/backlight.h>
-> +#include <linux/regmap.h>
+[Severity: Medium]
+Can copying old_cstate->crc_frame_skip_count here race with
+dpu_crtc_get_crc() in hardirq context and lose skip-count increments?
 
-Alphabetical.
+dpu_crtc_atomic_check() runs with IRQs enabled holding only crtc->mutex,
+while dpu_encoder_vblank_callback() -> dpu_crtc_vblank_callback() ->
+dpu_crtc_get_crc() increments crc_frame_skip_count on live crtc->state
+holding only dpu_enc->enc_spinlock:
 
-> +#define AW99703_REG_MAX				0x10
-> +#define AW99703_REG_MODE			0x02
-> +#define AW99703_REG_LEDCUR			0x03
-> +#define AW99703_REG_BSTCTR1			0x04
-> +#define AW99703_REG_LEDLSB			0x06
-> +#define AW99703_REG_LEDMSB			0x07
-> +#define AW99703_REG_TURNCFG			0x09
-> +
-> +/* MODE:0x02 */
-> +#define AW99703_MODE_PDIS_MASK			BIT(4)
-> +#define AW99703_MODE_MAP_MASK			BIT(2)
-> +#define AW99703_MODE_WORKMODE_MASK		GENMASK(1, 0)
-> +#define AW99703_MODE_WORKMODE_STANDBY		0
-> +#define AW99703_MODE_WORKMODE_BACKLIGHT		BIT(0)
-> +
-> +/* LEDCUR:0x03 */
-> +#define AW99703_LEDCUR_BLFS_MASK		GENMASK(7, 3)
-> +#define AW99703_LEDCUR_CHANNEL_MASK		GENMASK(2, 0)
-> +
-> +/* BSTCTR1:0x04 */
-> +#define AW99703_BSTCTR1_OVPSEL_MASK		GENMASK(4, 2)
-> +#define AW99703_BSTCTR1_OCPSEL_MASK		GENMASK(1, 0)
-> +
-> +/* BSTCTR2:0x05 */
-> +#define AW99703_BSTCTR2_IDCTSEL_MASK		BIT(6)
-> +#define AW99703_REG_BSTCTR2			0x05
-> +
-> +/* TURNCFG:0x09 */
-> +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
-> +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
-> +
-> +#define MAX_BRIGHTNESS		(2047)
+CPU0 (atomic commit)              <hardirq>
+dpu_crtc_atomic_check()
+  cstate->crc_frame_skip_count =3D
+    old_cstate->crc_frame_skip_count  <-- data race
+                                  dpu_encoder_vblank_callback()
+                                    dpu_crtc_vblank_callback()
+                                      dpu_crtc_get_crc()
+                                        crtc_state->crc_frame_skip_count++
+drm_atomic_helper_swap_state()
+  crtc->state =3D cstate                <-- overwrites increment
 
-No need for the parentheses here, and please prefix this with AW99703_.
+Any vblank interrupt incrementing crc_frame_skip_count while it is below 2
+in the window between atomic_check() and swap_state() gets rolled back,
+which can drop CRC frames or stall capture during back-to-back commits.
 
-> +struct aw99703_data {
-> +	struct device *dev;
-> +	struct regmap *regmap;
-> +	struct regulator *vin;
-> +	unsigned int brightness;
-> +	bool enable;
-> +	u8 pwm_cfg;
+>  	/* don't reallocate resources if only ACTIVE has beeen changed */
+>  	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
+>  	    crtc_state->color_mgmt_changed) {
+>  		rc =3D dpu_crtc_assign_resources(crtc, crtc_state);
+>  		if (rc < 0)
+>  			return rc;
+> +	} else if (crtc_state->enable && !cstate->num_mixers) {
 
-This appears to be unused.
+[Severity: High]
+Does taking dpu_crtc_assign_resources() on color_mgmt_changed leave DSPP
+PCC and GC enabled in hardware when a created state clears color
+management?
 
-> +	u8 full_scale_current;
-> +	struct gpio_desc *hwen_gpio;
-> +	const char *label;
-> +	u8 ovp_level;
-> +	u8 ocp_level;
-> +	u8 channel_mask;
-> +	u8 map_type;
-> +	u8 inductor;
-> +
-> +	struct backlight_device *bl_dev;
+When drm_atomic_commit_fill_with_defaults() resets a CRTC that had ctm or
+gamma_lut enabled, the zero-allocated state has both set to NULL and
+color_mgmt_changed set to true.  dpu_crtc_assign_resources() then requests
+num_dspp =3D 0, leaving cstate->mixers[i].hw_dspp as NULL.
 
-This is never populated or used.
+During commit, _dpu_crtc_setup_cp_blocks() skips any mixer where hw_dspp is
+NULL, so setup_pcc(dspp, NULL), setup_gc(dspp, NULL), and the DSPP flush
+never run.  Because LMs are hardwired in-line to their paired DSPPs, the
+old color matrix or gamma LUT stays active and corrupts displayed colors.
 
-> +};
-> +
-> +static int aw99703_set_channel_mask(struct aw99703_data *drvdata)
-> +{
-> +	int ret = 0;
-> +	unsigned int val = FIELD_PREP(AW99703_LEDCUR_CHANNEL_MASK, drvdata->channel_mask);
+[ ... ]
 
-Nit: Reverse these please.
-
+> @@ -1582,6 +1622,23 @@ static int dpu_crtc_atomic_check(struct drm_crtc *=
+crtc,
+>  			continue;
+> =20
+>  		dpu_pstate->needs_dirtyfb =3D needs_dirtyfb;
 > +
-> +	ret = regmap_update_bits(drvdata->regmap,
-> +				 AW99703_REG_LEDCUR,
-> +				 AW99703_LEDCUR_CHANNEL_MASK,
-> +				 val);
-
-You're already using 100-chars above, why not here?
-
-> +	return ret;
-> +}
-
-No need for 'ret' here - just return regmap_update_bits() directly.
-
+> +		/*
+> +		 * The bandwidth and clock of a plane are only computed
+> +		 * when it is committed, so the performance check below
+> +		 * relies on a duplicated state carrying the ones of the
+> +		 * current state. A created plane state comes with none,
+> +		 * which would make the check see a CRTC that needs no
+> +		 * bandwidth and lower the interconnect vote at the end of
+> +		 * the commit while the planes keep being scanned out.
+> +		 */
+> +		if (!dpu_pstate->plane_fetch_bw && !dpu_pstate->plane_clk) {
+> +			struct dpu_plane_state *dpu_old_pstate =3D
+> +				to_dpu_plane_state(drm_atomic_get_old_plane_state(state, plane));
 > +
-> +static int aw99703_i2c_mode_enable(struct aw99703_data *drvdata)
-> +{
-> +	unsigned int v = FIELD_PREP(AW99703_MODE_PDIS_MASK, 1);
-> +
-> +	return regmap_update_bits(drvdata->regmap, AW99703_REG_MODE,
-> +				  AW99703_MODE_PDIS_MASK,
-> +				  v);
-> +}
-> +
-> +static int aw99703_set_ovp_level(struct aw99703_data *drvdata)
-> +{
-> +	unsigned int v;
-> +
-> +	v = FIELD_PREP(AW99703_BSTCTR1_OVPSEL_MASK, drvdata->ovp_level);
-> +
-> +	return regmap_update_bits(drvdata->regmap,
-> +				  AW99703_REG_BSTCTR1,
-> +				  AW99703_BSTCTR1_OVPSEL_MASK, v);
-> +}
-> +
-> +static int aw99703_set_ocp_level(struct aw99703_data *drvdata)
-> +{
-> +	unsigned int v = FIELD_PREP(AW99703_BSTCTR1_OCPSEL_MASK,
-> +				    drvdata->ocp_level);
-> +
-> +	return regmap_update_bits(drvdata->regmap,
-> +				  AW99703_REG_BSTCTR1,
-> +				  AW99703_BSTCTR1_OCPSEL_MASK,
-> +				  v);
-> +}
-> +
-> +static int aw99703_set_full_scale_cur(struct aw99703_data *drvdata)
-> +{
-> +	unsigned int v = FIELD_PREP(AW99703_LEDCUR_BLFS_MASK,
-> +				    drvdata->full_scale_current);
-> +
-> +	return regmap_update_bits(drvdata->regmap,
-> +				  AW99703_REG_LEDCUR,
-> +				  AW99703_LEDCUR_BLFS_MASK,
-> +				  v);
-> +}
-> +
-> +static int aw99703_set_work_mode(struct aw99703_data *drvdata, int work_mode)
-> +{
-> +	int v = FIELD_PREP(AW99703_MODE_WORKMODE_MASK,
-> +			   work_mode);
-> +
-> +	return regmap_update_bits(drvdata->regmap,
-> +				  AW99703_REG_MODE,
-> +				  AW99703_MODE_WORKMODE_MASK,
-> +				  v);
-> +}
-> +
-> +static int aw99703_set_inductor(struct aw99703_data *drvdata)
-> +{
-> +	int v = FIELD_PREP(AW99703_BSTCTR2_IDCTSEL_MASK, drvdata->inductor);
-
-'v' is a terrible variable name.
-
-> +	return regmap_update_bits(drvdata->regmap,
-> +				  AW99703_REG_BSTCTR2,
-> +				  AW99703_BSTCTR2_IDCTSEL_MASK,
-> +				  v);
-> +}
-> +
-> +static int aw99703_set_map_type(struct aw99703_data *drvdata)
-> +{
-> +	unsigned int v = FIELD_PREP(AW99703_MODE_MAP_MASK, drvdata->map_type);
-> +
-> +	return regmap_update_bits(drvdata->regmap,
-> +				  AW99703_REG_MODE,
-> +				  AW99703_MODE_MAP_MASK,
-> +				  v);
-> +}
-
-Most of these single-line wrapper helpers only have a single call site in
-aw99703_backlight_init().  Would it be simpler to inline the
-regmap_update_bits() calls there directly with a comment to replace
-using the function name as documentation?
-
-> +
-> +static int aw99703_backlight_init(struct aw99703_data *drvdata)
-> +{
-> +	int r;
-
-Please use 'ret' consistently across the driver rather than mixing 'r',
-'rc', and 'ret'.
-
-> +
-> +	r = aw99703_set_ovp_level(drvdata);
-> +	if (r)
-> +		return r;
-> +
-> +	r = aw99703_set_ocp_level(drvdata);
-> +	if (r)
-> +		return r;
-> +
-> +	r = aw99703_set_full_scale_cur(drvdata);
-> +	if (r)
-> +		return r;
-> +
-> +	r = aw99703_set_channel_mask(drvdata);
-> +	if (r)
-> +		return r;
-> +
-> +	r = aw99703_set_inductor(drvdata);
-> +	if (r)
-> +		return r;
-> +
-> +	r = aw99703_i2c_mode_enable(drvdata);
-> +	if (r)
-> +		return r;
-> +
-> +	return aw99703_set_map_type(drvdata);
-> +
-
-Unnecessary blank line.
-
-> +}
-> +
-> +static int aw99703_powerup(struct aw99703_data *drvdata)
-> +{
-> +	int ret;
-> +
-> +	ret = regulator_enable(drvdata->vin);
-> +	if (ret < 0)
-
-Prefer 'if (ret)' throughout when positive return values aren't expected.
-
-> +		return ret;
-> +
-> +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-> +	if (ret < 0) {
-> +		regulator_disable(drvdata->vin);
-> +		return ret;
-> +	}
-> +
-> +	usleep_range(250, 1000);
-> +	return 0;
-> +}
-> +
-> +static int aw99703_powerdown(struct aw99703_data *drvdata)
-> +{
-> +	int ret;
-> +
-> +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ret = regulator_disable(drvdata->vin);
-> +	if (ret < 0) {
-> +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-> +		return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +
-
-One blank line is sufficient.
-
-> +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
-> +{
-> +	int ret;
-> +
-> +	if (!drvdata->enable && brt_val > 0) {
-> +		ret = aw99703_powerup(drvdata);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret = aw99703_backlight_init(drvdata);
-> +		if (ret < 0) {
-> +			aw99703_powerdown(drvdata);
-> +			return ret;
+> +			dpu_pstate->plane_fetch_bw =3D dpu_old_pstate->plane_fetch_bw;
+> +			dpu_pstate->plane_clk =3D dpu_old_pstate->plane_clk;
 > +		}
-> +
-> +		drvdata->enable = true;
-> +	}
-> +
-> +	if (brt_val > 0) {
-> +		ret = regmap_write(drvdata->regmap,
-> +				   AW99703_REG_LEDLSB,
-> +				   brt_val & 0x07);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret = regmap_write(drvdata->regmap,
-> +				   AW99703_REG_LEDMSB,
-> +				   (brt_val >> 3) & 0xff);
+>  	}
 
-No magic numbers please.  Define all of them, inc. shifts and masks.
+[Severity: High]
+Will drm_atomic_get_old_plane_state(state, plane) return NULL here and
+trigger a NULL pointer dereference when a plane attached to the CRTC is not
+part of the atomic commit?
 
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT);
-> +		if (ret < 0)
-> +			return ret;
-> +	} else if (drvdata->enable) {
-> +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
-> +		if (ret < 0)
-> +			return ret;
-> +	}
-> +
-> +	drvdata->brightness = brt_val;
-> +
-> +	if (drvdata->brightness == 0) {
-> +		if (drvdata->enable) {
-> +			/*
-> +			 * do not report error, the backlight is off with a bit
+drm_atomic_crtc_state_for_each_plane_state() falls back to the live const
+plane->state for planes absent from state.  After a nonblocking commit
+enables a visible plane, plane->state is swapped in with plane_fetch_bw and
+plane_clk still zero until commit_work runs dpu_plane_sspp_atomic_update().
+A subsequent CRTC-only commit (such as updating GAMMA_LUT or OUT_FENCE_PTR)
+hits this branch with a NULL dpu_old_pstate and oopses.
 
-Sentences start with upper-case chars.
+Even if dpu_old_pstate were non-NULL, writing to dpu_pstate here mutates
+live plane->state without holding plane->mutex.  Carrying plane_fetch_bw
+and plane_clk over in dpu_plane_atomic_check() instead would only touch
+planes actually present in the commit.
 
-> +			 * more power consumption, turning it back on together
-> +			 * with an error is probably even worse.
-> +			 */
-> +			ret = aw99703_powerdown(drvdata);
-> +			if (ret < 0)
-> +				return 0;
-> +		}
-> +		drvdata->enable = false;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int aw99703_bl_update_status(struct backlight_device *bl_dev)
-> +{
-> +	struct aw99703_data *drvdata = bl_get_data(bl_dev);
-> +	int brt;
-> +
-> +	brt = backlight_get_brightness(bl_dev);
-> +
-> +	return aw99703_set_brightness(drvdata, brt);
-> +}
-> +
-> +static const struct backlight_ops aw99703_bl_ops = {
-> +	.update_status = aw99703_bl_update_status,
-> +	.options = BL_CORE_SUSPENDRESUME,
-> +};
-> +
-> +static const struct regmap_config aw99703_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = AW99703_REG_MAX,
-> +};
-> +
-> +static void parse_dt_prop_list(struct device *dev, const char *name, u32 def,
-> +			       const u32 *values, u8 num_values,
-> +			       u8 *dest, int *err)
-> +{
-> +	int ret;
-> +	u32 dt_val;
-> +	u8 i;
+[Severity: Medium]
+Even for planes that are part of the commit, can reading
+dpu_old_pstate->plane_fetch_bw and plane_clk here race with
+dpu_plane_sspp_atomic_update() in the previous nonblocking commit's
+commit_work?
 
-You can declare 'i' inside the for() loop scope.
+dpu_crtc_atomic_check() runs before drm_atomic_helper_swap_state() waits on
+the previous commit's hw_done, while commit_work zeroes and accumulates
+both u64 fields without holding modeset locks:
 
-> +
-> +	if (*err)
-> +		return;
-> +
-> +	ret = device_property_read_u32(dev, name, &dt_val);
-> +	if (ret < 0)
-> +		dt_val = def;
-> +
-> +	for (i = 0; i < num_values; i++)
-> +		if (values[i] == dt_val) {
-> +			*dest = i;
-> +			return;
-> +		}
-> +
-> +	*err = -EINVAL;
-> +	dev_err_probe(dev, *err, "invalid value for prop %s\n", name);
-> +}
-> +
-> +#define PARSE_DT_LIST(name, def, values, dest, err) \
-> +	parse_dt_prop_list(dev, name, def, values, ARRAY_SIZE(values), dest, err)
+CPU0 (commit_work)                CPU1 (next atomic commit)
+dpu_plane_sspp_atomic_update()
+  pstate->plane_fetch_bw =3D 0
+  pstate->plane_clk =3D 0
+                                  dpu_crtc_atomic_check()
+                                    dpu_old_pstate->plane_fetch_bw
+                                      <-- data race (0 or torn u64)
+  pstate->plane_fetch_bw +=3D ...
 
-Passing 'dev' implicitly through a macro hides what's going on.  If
-parse_dt_prop_list() returned an int, you wouldn't need the 'err'
-accumulator pointer either.
+Reading zero or a partial single-pipe sum lowers the interconnect vote and
+can cause display underruns, and on 32-bit ARM platforms a torn 64-bit read
+can cause spurious -E2BIG failures in dpu_core_perf_crtc_check().
 
-> +
-> +static const u32 ovp_level_vals[] = {17500000, 24000000, 31000000, 38000000, 41500000};
-> +static const u32 ocp_level_vals[] = {900000, 1800000, 2700000, 3400000};
-> +/* auto freq high/low */
-> +static const u32 channel_mask_vals[] = {0, 1, 2, 3, 4, 5, 6, 7};
-> +static const u32 map_type_vals[] = {0, 1};
-> +static const u32 henry_vals[] = {4700, 10000};
-> +
-> +static int aw99703_get_dt_data(struct aw99703_data *drvdata)
-> +{
-> +	int rc = 0;
-> +	u32 dtval;
-> +	struct device *dev = drvdata->dev;
-> +
-> +	PARSE_DT_LIST("awinic,ovp-microvolt", 38000000, ovp_level_vals, &drvdata->ovp_level, &rc);
-> +	PARSE_DT_LIST("awinic,ocp-microamp", 2700000, ocp_level_vals, &drvdata->ocp_level, &rc);
-> +	PARSE_DT_LIST("awinic,inductor-nanohenry", 4700, henry_vals, &drvdata->inductor, &rc);
-> +
-> +	if (rc < 0)
-> +		return rc;
-> +
-> +	if (device_property_read_u32(dev, "awinic,iled-max-microamp", &dtval) < 0)
-> +		dtval = 20000;
-> +
-> +	if ((dtval % 800) || dtval < 4800 || dtval > 29600)
-> +		return dev_err_probe(dev, -EINVAL, "invalid value for max current\n");
-> +
-> +	drvdata->full_scale_current = dtval / 800 - 6;
-> +
-> +	PARSE_DT_LIST("awinic,channel-mask", 7, channel_mask_vals, &drvdata->channel_mask, &rc);
-> +	PARSE_DT_LIST("awinic,map-type", 0, map_type_vals, &drvdata->map_type, &rc);
-> +	if (device_property_read_string(dev, "label", &drvdata->label) < 0)
-> +		drvdata->label = dev_name(dev);
-> +
-> +	return rc;
-> +}
-> +
-> +static void aw99703_disable(void *d)
-> +{
-> +	struct aw99703_data *drvdata = d;
-> +
-> +	aw99703_set_brightness(drvdata, 0);
-> +}
-> +
-> +static int aw99703_probe(struct i2c_client *client)
-> +{
-> +	struct aw99703_data *drvdata;
-> +	struct backlight_device *bl_dev;
-> +	struct backlight_properties props = {};
-> +	int ret = 0;
-> +
-> +	drvdata = devm_kzalloc(&client->dev, sizeof(struct aw99703_data),
-> +			       GFP_KERNEL);
+[Severity: Medium]
+Does _dpu_plane_atomic_disable() in drivers/gpu/drm/msm/disp/dpu1/dpu_plane=
+.c
+also need to handle created plane states when disabling an active plane?
 
-sizeof(*drvdata)
+When drm_atomic_commit_fill_with_defaults() disables a wide multirect plane
+using dpu_plane_create_state(), the zero-allocated new state has NULL
+pipe[i].sspp pointers.  After swap_state(), _dpu_plane_atomic_disable()
+inspects plane->state instead of old_plane_state, skips every pipe, and
+never calls pipe->sspp->ops.setup_multirect(pipe) to reset the right pipe
+back to solo mode (or trace_dpu_plane_disable()).
 
-> +	if (!drvdata)
-> +		return -ENOMEM;
-> +
-> +	drvdata->dev = &client->dev;
-> +	drvdata->brightness = 0;
-> +	drvdata->enable = false;
+Hardware multirect state then stays stale while disabled and if the SSPP is
+reused on the color-fill path, which returns before setup_multirect().
+Reading the old plane state in _dpu_plane_atomic_disable() would preserve
+the teardown.
 
-devm_kzalloc() already zeroes 'brightness' and 'enable'.
-
-> +	ret = aw99703_get_dt_data(drvdata);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	i2c_set_clientdata(client, drvdata);
-
-Where is the matching i2c_get_clientdata() call?  If it's unused, please
-drop it.
-
-> +
-> +	drvdata->regmap = devm_regmap_init_i2c(client, &aw99703_regmap_config);
-> +	if (IS_ERR(drvdata->regmap))
-> +		return dev_err_probe(&client->dev, PTR_ERR(drvdata->regmap),
-> +				    "Failed to init regmap\n");
-> +
-> +	drvdata->hwen_gpio = devm_gpiod_get_optional(&client->dev, "enable",
-> +						     GPIOD_OUT_LOW);
-> +	if (IS_ERR(drvdata->hwen_gpio))
-> +		return dev_err_probe(&client->dev,
-> +				     PTR_ERR(drvdata->hwen_gpio),
-> +				     "Failed to get gpio\n");
-> +
-> +	drvdata->vin = devm_regulator_get(&client->dev, "vin");
-> +	if (IS_ERR(drvdata->vin))
-> +		return dev_err_probe(&client->dev,
-> +				     PTR_ERR(drvdata->vin),
-> +				     "Failed to get regulator\n");
-> +
-> +	props.type = BACKLIGHT_RAW;
-> +	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
-> +					  BACKLIGHT_SCALE_NON_LINEAR;
-> +	props.max_brightness = MAX_BRIGHTNESS;
-> +
-> +	ret = devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata);
-> +	if (ret)
-> +		return ret;
-> +
-> +	bl_dev = devm_backlight_device_register(&client->dev,
-> +						drvdata->label,
-> +						&client->dev, drvdata,
-> +						&aw99703_bl_ops, &props);
-> +	if (IS_ERR(bl_dev))
-> +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
-> +				     "Failed to register backlight!\n");
-> +
-> +	return 0;
-
-Isn't an initial backlight_update_status() (or reading
-'default-brightness') needed here so the hardware state matches the
-registered backlight device?
-
-> +}
-> +
-> +static const struct i2c_device_id aw99703_id[] = {
-> +	{ .name = "aw99703" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, aw99703_id);
-> +
-> +static const struct of_device_id match_table[] = {
-> +	{.compatible = "awinic,aw99703"},
-
-Missing spaces.
-
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, match_table);
-> +
-> +static struct i2c_driver aw99703_i2c_driver = {
-> +	.probe = aw99703_probe,
-> +	.id_table = aw99703_id,
-> +	.driver = {
-> +		.name = "aw99703",
-> +		.of_match_table = match_table,
-> +	},
-> +};
-> +
-> +module_i2c_driver(aw99703_i2c_driver);
-> +MODULE_DESCRIPTION("Backlight driver for aw99703");
-
-Isn't it AW?
-
-> +MODULE_LICENSE("GPL");
-> +
->
-> -- 
-> 2.47.3
->
-
--- 
-Lee Jones
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-drm-reset-=
+state-flag-v14-0-40835a6ec943@kernel.org?part=3D8
