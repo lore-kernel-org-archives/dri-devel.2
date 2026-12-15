@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712AF606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83454606A31F
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ztj5kQHv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCs/Q4Bc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 96E8E10E215;
-	Tue, 15 Dec 2026 02:11:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B3F710E116;
- Tue, 15 Dec 2026 02:11:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE9BB10E2B8;
+	Tue, 15 Dec 2026 02:13:35 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 66CD110E13C;
+ Tue, 15 Dec 2026 02:13:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4AB7C611CF;
- Tue, 15 Dec 2026 02:11:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716A11F00936;
- Tue, 15 Dec 2026 02:11:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 240E540A98;
+ Tue, 15 Dec 2026 02:13:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A354E1F00936;
+ Tue, 15 Dec 2026 02:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797300676;
- bh=kMxHenG15q/z16rL6uCPym3u18TcxoUVBOvJHQ7FGOM=;
+ s=k20260515; t=1797300809;
+ bh=P8aAEb+UiRC9xT5MlniuMKUnVQuRII5v1yT7wiO0pVQ=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=Ztj5kQHv4PyCaAbryv5ikaCRHGMcWJ6VV9Kbv/6G6nd9NzsjLEeYbrs6NkJnqnP3L
- PoYS15DVph+w/u9p2MmlIzc2zO7eRv2qvtjtMv7mEoUl7EIjcr1DHjmpGvDm53Ay3c
- hWsfA/bvRO+Jz4zT2EvUqoJVWvzUyZJBsE40/uc2E78vDOV3c+fllPAf18YDBKXd2d
- BfzF14yvDGfNd+R7jhDDDkXDfT2oQnuzc8i3PPCtOO7KRYyapn15+Ygw5GUG5JFJCO
- tMHjcCN6eLu7Z+nnJOojaVyqZvwEmzZN2rXKPOYIVjVD5KGoJY//1pgTbP5ItYUaeI
- QNq6I2O3dP5Jw==
-Message-ID: <7326297a-f301-4b35-8ec5-cdd690a5a95d@kernel.org>
-Date: Tue, 15 Dec 2026 03:11:05 +0100
+ b=nCs/Q4Bci6lQWaXCcjDz+AGOmtqfjjR0OaxgwUecaYHfwakPNY15cH0oYuuRRnuxS
+ uSE96UKDk6fUJ/9jbwzWmyuFbxcM4blbYlYTtEJ4VDsGl2CXC+Jyx6gGyxOyoFD4vI
+ McPUM3W4DVkvS5tOLSqYE+PtiAfM7v0RGVZ7XJDv7RsjbtStB4gHXWr72G6Rl8mXuj
+ UEsN+oEoxErw7sAVk7GvTFXyC+uRr6iZMj34PuPUz2oh+V9GiC/6HGwGHGcdtTeFMP
+ +lLPir3cWu7FUdv/IrzdL9Yb2kqBWtZ7v8xCMEXfdQgrFdNhRVHbBf2vC6Ymiu3Tuk
+ Gop80cdZdtwIA==
+Message-ID: <c2877d3d-0f1a-4c89-b2a6-4dedcfc7dfcb@kernel.org>
+Date: Tue, 15 Dec 2026 03:13:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/8] drm/msm/hdmi: Split PHY init from power up
+Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
 To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
  Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
@@ -52,8 +52,8 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
 References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-3-844fad3d958d@oss.qualcomm.com>
- <f3aed7aa-57bb-4f54-a795-3e877782fd3c@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
+ <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -99,7 +99,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <f3aed7aa-57bb-4f54-a795-3e877782fd3c@oss.qualcomm.com>
+In-Reply-To: <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -113,43 +113,51 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/2026 14:37, Konrad Dybcio wrote:
+On 14/12/2026 14:40, Konrad Dybcio wrote:
 > On 12/7/26 6:00 AM, Krzysztof Kozlowski wrote:
->> Future Eliza SoC HDMI PHY and HDMI block require certain clock
->> operations, like reparenting pixclok to HDMI PHY PLL, once PHY is
->> initialized.  Similarly to what is happening on Qualcomm MSM DSI blocks
->> since SM8750.
->>
->> Rework and split the HDMI msm_hdmi_power_on() into smaller steps:
->>
->> 1. Leave untouched logic related to runtime PM (power on the domain).
->>    This is done only once, guarded by "if (hdmi->power_on) {" condition,
->>
->> 2. During every msm_hdmi_bridge_atomic_pre_enable(), initialize the HDMI
->>    PHY with new msm_hdmi_phy_init() as it was previously powered down.
->>    Currently no-op for all the PHYs,
->>
->> 3. Similarly, for every enable prepare and set rate of HDMI pixclock
->>    (extp_clk).  This will also reparent the pixclock to HDMI PHY PLL
->>    later and should happen after the HDMI PHY is initialized (point 2
->>    above).
->>
->> Commit should have no practical impact on existing devices.
+>> Qualcomm Eliza SoC with DPU v12.4 comes with HDMI on INTF_11 with
+>> additional INTR registers.  The device clocks look different comparing
+>> to last variant of HDMI from MSM8998.
 >>
 >> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 >> ---
 > 
-> My LLM suggests the following diff to fix the unbalanced clk
-> disable after a failed enable:
+> [...]
+> 
+> 
+>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+>> @@ -206,6 +206,21 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
+>>  		MDP_INTF_REV_7xxx_INTR_EN(8),
+>>  		MDP_INTF_REV_7xxx_INTR_STATUS(8)
+>>  	},
+>> +	[MDP_INTF9_INTR] = {
+>> +		MDP_INTF_REV_7xxx_INTR_CLEAR(9),
+>> +		MDP_INTF_REV_7xxx_INTR_EN(9),
+>> +		MDP_INTF_REV_7xxx_INTR_STATUS(9)
+>> +	},
+>> +	[MDP_INTF10_INTR] = {
+>> +		MDP_INTF_REV_7xxx_INTR_CLEAR(10),
+>> +		MDP_INTF_REV_7xxx_INTR_EN(10),
+>> +		MDP_INTF_REV_7xxx_INTR_STATUS(10)
+>> +	},
+>> +	[MDP_INTF11_INTR] = {
+>> +		MDP_INTF_REV_7xxx_INTR_CLEAR(11),
+>> +		MDP_INTF_REV_7xxx_INTR_EN(11),
+>> +		MDP_INTF_REV_7xxx_INTR_STATUS(11)
+>> +	},
+> 
+> cf. https://lore.kernel.org/linux-arm-msm/112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com/
 
-Yes, I think I implemented that way in coming v3.
+IOW, this here is better as it covers all of them?
 
 Best regards,
 Krzysztof
