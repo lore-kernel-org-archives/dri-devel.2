@@ -2,57 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433F1606A329
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE8D606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:57:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=ULkggLlr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RszItvxr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9982B10FD96;
-	Tue, 15 Dec 2026 10:57:02 +0000 (UTC)
-Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net
- [178.154.239.207])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D87AB10FD96
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:56:56 +0000 (UTC)
-Received: from mail-nwsmtp-smtp-corp-main-57
- (mail-nwsmtp-smtp-corp-main-57.yp-c.yandex.net)
- by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 4E89680236;
- Tue, 15 Dec 2026 13:56:54 +0300 (MSK)
-Received: from i115078296
- by mail-nwsmtp-smtp-corp-main-57 with ESMTPSA id ouVCMD1ecW20-YLPeSIRu;
- Tue, 15 Dec 2026 13:56:53 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
- s=default; t=1797332213;
- bh=4PJDwTeZeu1UXM0Rn/fiVqQEWxaeGEqTM3M5UIgH26M=;
- h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
- b=ULkggLlrEYtOtXYZ6n+oYteA1VNP4J/4Nfafgh5Lv3UhRHOj5COdUHkHyG/aOnknx
- 7mgGL0kTR1/lCOMXaz0xpk5L+OqOEYsFUxcgRQmxJGmkpoKfX0+ho9GwMxCE+3ggbF
- 15OsRdvBJASnPplo2mbCmtwO2WCnnFPHNWu15M+A=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-57;
- dkim=pass header.i=@yandex-team.ru
-References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
- <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
- <sashiko-outbox-268767@kernel.org>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
- before mapping
-Date: Tue, 15 Dec 2026 13:41:34 +0300
-In-reply-to: <sashiko-outbox-268767@kernel.org>
-Message-ID: <86cxr295hq.fsf@yandex-team.ru>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EEF6A10FD98;
+	Tue, 15 Dec 2026 10:57:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F6A110FD98
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 10:57:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3AC114238A;
+ Tue, 15 Dec 2026 10:57:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BF51F00936;
+ Tue, 15 Dec 2026 10:57:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797332253;
+ bh=8X7Jlj9mS0kQM4YGtX3R2QQ2EikLuCnHK7UXjjwsxqk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=RszItvxriVDCMPEWEXZgVxEPKMRprl8xLOm8x2Q2QL8taW36bnV4vBGMASgHrKaCv
+ 3w7q22ErSVfW/iQfTS+72ysAXQTG14C8PtlwypYrOxcUoIYX07ANrRPXkLidL57Mfw
+ wWDzTLS0E46504+mnOw4AGBKkYu9wFBnxgl8malgal5WI/Sa46OaO+qPWo/Q3dTIvZ
+ MJsTPfCDmV6/I70YwsTAGZtN/wxJplQ1Ifr7Iyki8e6HsrBMrk5L3Zxz4Q1nYbq4LO
+ /FJ2dOzVbMwfmFXLuGd2bsb2+f7lunPAi9+exlK88t8ZHCSYHGARF9UVpFsZ2c2Km5
+ MW74WYqpXqvVw==
+Message-ID: <sashiko-outbox-270437@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 12/15] arm64: dts: rockchip: rk3568-rock-3b: power the
+ NPU power domain
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215104332.1959585-13-midgy971@gmail.com>
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-13-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Tue, 15 Dec 2026 10:57:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,94 +52,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On 2026-12-14 at 14:48 GMT, sashiko-bot@kernel.org wrote:
-
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] fbdev: simplefb: AB-BA deadlock on -EPROBE_DEFER after early
->   aperture acquire
-> --
->
-> commit ff5bac122dfe845475322e1f30a173cf4e789057
-> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
->
-> fbdev: acquire firmware framebuffer apertures before mapping
->
-> This commit moves devm_aperture_acquire_for_platform_device() ahead of
-> framebuffer mapping in efifb_probe() and simplefb_probe() so each driver
-> claims its aperture before mapping the range.
->
->> diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
->> index 60e5dcec201ff..f682ead384bf6 100644
->> --- a/drivers/video/fbdev/simplefb.c
->> +++ b/drivers/video/fbdev/simplefb.c
->> @@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
->>  	par->size = info->fix.smem_len;
->>
->>  	info->fbops = &simplefb_ops;
->> +	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
->> +	if (ret) {
->> +		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
->> +		goto error_fb_release;
->> +	}
->> +
->>  	info->screen_base = ioremap_wc(info->fix.smem_start,
->>  				       info->fix.smem_len);
->>  	if (!info->screen_base) {
->
-> [Severity: High]
-> Can acquiring the aperture here introduce an ABBA deadlock between
-> device_lock(&pdev->dev) and apertures_lock when probe defers?
->
-> simplefb_clocks_get(), simplefb_regulators_get(), and
-> simplefb_attach_genpds() run after this point and can return -EPROBE_DEFER
-> on Device Tree systems.  When probe defers, really_probe() runs
-> devm_aperture_acquire_release() while still holding device_lock(&pdev->dev).
->
-> If devm_aperture_acquire_release() reads ap->dev before a concurrent native
-> GPU driver enters aperture_detach_devices() and clears ap->dev, the two
-> paths lock in opposite orders:
-
-Thinking more of it: this deadlock scenario is preexisting, requires
-very specific configuration (-EDEFER when probing simplefb leading to
-devm_aperture_acquire_release() with concurrent GPU driver probing at
-the same moment), and the time window is tiny. I'll reduce possible ways
-to trigger it by moving devm_aperture_acquire_for_platform_device()
-after call which can return -EDEFER, but fixing the root cause belongs
-to a seperate patch.
-
-> CPU0                              CPU1
-> ----                              ----
-> lock(&pdev->dev.mutex)
->                                   lock(&apertures_lock)
-> lock(&apertures_lock)
->                                   lock(&pdev->dev.mutex)
->
->  *** DEADLOCK ***
->
-> CPU0: __device_attach() -> really_probe() -> device_unbind_cleanup()
->       -> devm_aperture_acquire_release()
-> CPU1: aperture_detach_devices() -> aperture_detach_platform_device()
->       -> platform_device_unregister() -> device_del()
->
-> Both simplefb and the native GPU driver hang during boot, and any later
-> driver acquiring apertures_lock blocks as well.
->
-> Moving clock, regulator, and genpd acquisition ahead of
-> devm_aperture_acquire_for_platform_device(), as simpledrm_device_create()
-> does, avoids publishing the aperture across -EPROBE_DEFER since none of
-> them use info->screen_base.
-
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] arm64: dts: rockchip: duplicate pd_npu domain-supply contradicts
+  commit msg
+- [Low] arm64: dts: rockchip: nonexistent sram-supply added to RK3568
+  rknn_core_0
 --
-Best regards,
-Mikhail Rudenko
+
+commit c40e987d3ee2f855688cdd8c6451d52fb131bcd4
+Author: Midgy BALON <midgy971@gmail.com>
+
+arm64: dts: rockchip: rk3568-rock-3b: power the NPU power domain
+
+This commit adds sram-supply to rknn_core_0 and sets domain-supply on
+power-domain@RK3568_PD_NPU in the RK3568 Rock 3B device tree.
+
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64=
+/boot/dts/rockchip/rk3568-rock-3b.dts
+> index fe5350f2fc255..95715a4506237 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+> @@ -860,9 +860,16 @@ &pd_npu {
+> =20
+>  &rknn_core_0 {
+>  	npu-supply =3D <&vdd_npu>;
+> +	sram-supply =3D <&vdd_npu>;
+>  	status =3D "okay";
+>  };
+
+[Severity: Low]
+Does RK3568 have a separate NPU SRAM supply rail?
+
+Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+scopes sram-supply to rockchip,rk3588-rknn-core, and drivers/accel/rocket/
+does not request sram-supply.  Adding it here describes a supply rail that
+does not exist on RK3568 and has no consumer in the driver.
+
+> =20
+> +&power {
+> +	power-domain@RK3568_PD_NPU {
+> +		domain-supply =3D <&vdd_npu>;
+> +	};
+> +};
+
+[Severity: Low]
+Is this &power block a duplicate of the &pd_npu override just above it?
+
+In arch/arm64/boot/dts/rockchip/rk356x-base.dtsi, pd_npu is the label on
+power-domain@RK3568_PD_NPU under power: power-controller, and &pd_npu in
+this file already sets domain-supply =3D <&vdd_npu>.  As a result, this
+block produces no change in the compiled DTB and contradicts the commit
+message's claim that domain-supply was missing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
+585-1-midgy971@gmail.com?part=3D12
