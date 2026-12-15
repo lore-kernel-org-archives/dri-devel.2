@@ -2,134 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FC3606A6AB
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E73606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2bMa8BfC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cxV75/QL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C10C010E030;
-	Tue, 15 Dec 2026 14:55:34 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012022.outbound.protection.outlook.com [52.101.48.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B017110E030
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:55:28 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H0ZijAfLr7nRyu90s5s7ZpOEqA6kZ6Lnu2Nb/++/d6Y34oKABA5a5RS2h1mYh6t+7QBw0Q67gJrLMlOrP6q5ZY75s3bNbu5rOBdxH0RouHrENxf0dMERDuLpuGOlDuani0Fs1i3I4OlHLvKX6vBj4KCMTimnWzlGa2I+vDH3zH9V0hF5umFJqi7cJs/3/OWnO89i2Vbsxc5zEpNXpeDKtDC3Gg7Z9Tv9tKmLykPyPsSHD14bB96csnPGXneNRjqTofmNw2mMezDq/TGz4s0j9PIN2diVYKUVA3w6x6INJgoSAYXIHd7kvJe/sF+U/9Ad9EBxy3Slcsrucs7FnR9zUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
- b=CfEIfEUxRilOxEavVIrA0gRPvwDEHU7KTmM+nt0wxyCbUCwuKL6/Hy3DTUFGDTmh/ICam1Kx878v6gYU+508xZ8wL5JLuU5iCgmKhKOVC/oi2UPALMZgvhGGP7FdfJt7fpTiYPopGF1Waqq9w9Aggct4DmWmWoqMR0CFsmfgUfeYIhl3px/+vchS6N8DlSXFb/kdJdgzMDzJc0xBCaLk2qv9wruZNn7MPBn8f1cvZOQ3bTpMvV+1byvTA0yeZwSEhPFO0mdgr8qCUJl6a+1CG21Ppiuju7hOe9gqBinzddJ8+JXYOQk+DEoLH/xejgL3WJTDQmkiQPJzaI5cB/VOFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
- b=2bMa8BfC3R7Qxu1rEqTamaDzqBWnkYAyHJxw0aTHAVy9eRApPhDkUmVQF76xHfkdobf4fH/zHtPr0fwTKYjQFRANGV7BQjY81RfSvDWZstQPd7c4drGeATqpr/OsNJC/sWUh/Lp+uM/mSc+/tvqCNwKS+kTMXydmAxsuM1RRw8o=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH0PR12MB999087.namprd12.prod.outlook.com (2603:10b6:510:38f::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 14:55:24 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 14:55:24 +0000
-Message-ID: <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
-Date: Tue, 15 Dec 2026 15:55:16 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215142008.23424-1-dingf3ng@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261215142008.23424-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0263.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::10) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B21110FFB8;
+	Tue, 15 Dec 2026 14:56:47 +0000 (UTC)
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
+ [209.85.221.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 716C110FFB8
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:56:40 +0000 (UTC)
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-4a358881793so555455f8f.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 06:56:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797346599; x=1797951399; darn=lists.freedesktop.org;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=VBFvLtCs8m965taztFh5yvPoJKBsDlnUO/rqxzjHI9w=;
+ b=cxV75/QL2WdcJrwZ6prDXqlckfFa5DNv6CFruss7nP6vRhPJ4N2JYLSQH1pNzt3NGv
+ VgavrXocbaLNvjo+K1K/qJwEm2KDy0yL6BOiylJs6bfPwaf728b63GB2LeQ2PT+kXNMu
+ l+PAyqIBbaOBlWL4XQuuhtwucYJ5x21u/6jcJCYhAxJjpOfltbo0zJtn7zaScpyECeeS
+ pKbAf7b55unVuXspoyiehZcwpoNY+j4fa7FDoTVJthkAgA7Wi/1EbQKCZljh3nkLLEgG
+ AftWv4TMjhgLl/KbuSChi59txfMqoYfzK2p7xcPUNOhzWUtWM2MeT7XD0Jv/tGL5l93I
+ oThQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797346599; x=1797951399;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=VBFvLtCs8m965taztFh5yvPoJKBsDlnUO/rqxzjHI9w=;
+ b=bxOkUjvzzoBb+GjAlI51AuYoXCccXAkn5sttDbZj41KQIyvRIH0XwCDNQhw++1QPpz
+ Z195RjitVTn/yAfxhCjdZiOoaGIdl1Sv+1nTKDnO6sDiqI4vl9+JgnJgnU/gWjIGzem7
+ FbOYef03fTAtpmsBS557PRO+zLTaztnR548tZtDGByf/6CSHE8pvoDUOKdHrJspCwBy8
+ Xp/BkdVroe+zqzYvL0urOLb+DG3VFLtjfSRAXF+QliIpqAgW75bcDATJ2BqNGn73Ukn8
+ Var2jbdR0H8s9OvpmvHty47Qx4KQOcxSrLSsHvZ4w9qV7+wctg1aYd2rR92yDfjMGT4t
+ McVw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEC02+963D6L6cmvGRLPCAag8WIa7BLD3oO7i2De5vYQ8YeTYI/Ry/lNQEJworSsyziigJsNLGTUeU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGaxNiqBFB0wk4xhSdywBuxq74DvJQ7Ltoo6p5E7jIb8bFHy74p
+ m/CqcofiEupUamrrHXXx4EHkyp5cLqiWuRfTuCp9hTw0yqE09sZWw0WE
+X-Gm-Gg: AZFdTZfIVhlYG8yAyoSu/uoX3SalBf1eAAiRlgjFsMj9NZSpZtckSo0MbyYtTztvmES
+ v/TZS7GSJ67vNN7yAUlDbTupnAaS41yCskR4+UTCtnioD+URQ2qRP1dY5AwbEJbnLK06JhWnKVz
+ ud88ztw1sXGCoQYT/2HmFj1QR3jJ8DUz4Rl4TRaAiT4drze5oQ9uhdNFu10yrkQKBEDbzmAGpLJ
+ JXZJEUNMAY9+ATm1/b0yt0/c55/T1+pEBkKy5GOvLp7/Z7klB218Ba2/wwEX+SEBkd+DH4JNVXm
+ 71huMhOa+KSg1xZ1VQcISkI/+UB08cBT+JSY9GsoKMU0leJCvpLJMt7HqzN1VwLIg8wBXKAF3zg
+ x8puWnubovsAsVOWpXCVVhGaZTX29SuPkQAMmQJdRxYM0eenqj4E07S/IsvjXc77bzZM4vkpuIb
+ goDA+RcPAMrTbLSUt8p3aXTSfjJ2ielHmzBd71u2dy49oyApsw5vARYW9PlbPx5KIMW760z9NIE
+ PYprzma0FO2xZz5EWvBkgLyP5ZbDZ7U346WoyGHNcYx/a/QQXjYQUz3D/my9iPKv8iW2GV9scKj
+ 5sakxkA2gfS87M2hIl8gcf1mcZnzYZZOQf8D14oVg1tZbBgsD5DyzsoToC0w5kv8dL88L428ofK
+ XBmBXKljbrO2wJ9+44uMzzgR4/Uv+nzVQittt
+X-Received: by 2002:a05:6000:184e:b0:4e9:c152:4235 with SMTP id
+ ffacd0b85a97d-4e9c152452cmr2260770f8f.54.1797346598426; 
+ Tue, 15 Dec 2026 06:56:38 -0800 (PST)
+Received: from smtpclient.apple ([87.201.31.233])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e95e429b51sm4054529f8f.15.2026.12.15.06.56.36
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Tue, 15 Dec 2026 06:56:38 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH0PR12MB999087:EE_
-X-MS-Office365-Filtering-Correlation-Id: 01a1c9be-3876-4bda-8538-08df5abb7282
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|7416014|366016|1800799024|11063799006|5023799004|6133799003|261009223027099003|13003099007|18002099003|22082099003|261102130727099003|56012099006|261022075727099003|261026140227099003|261028144727099003|261102123227099003|261026121527099003|261022115727099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|261022113327099003|261026130827099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 3FSAQiKugBgbF4gup/tfRw14oGXLRPeQIm4LyS1vmGHKZTf+AtS3iPY010NmO+TnQlZe7xEFEypZ3q3aQj7V9wSIRQmjcBJoGlIXhXo0MBdeKoF68kxBNeNpx2uwf/tYPQcIwGtt/JDPdBMJ8O/1p3PRdngBq3OLfE0MV6twubYD/7VluNPKfqrXs+EinKAvhi4YW/j1wwl34Bl0JZCENF/mCZ6Tje/947bhtb8dBaIpOdkfXUz3whkzujFw92AmDLcNn11gcUDcIyaquAuA7ZdCsPpSd5Xyo3q7uwcFjOVQN8sGGjlSc04/4d/7ICN5eenfclv4UJjAT/TgdM0V7OSbBU2tRw3Lj/o2dv4pZ4dDukoVtRUk+CgHhuv6oUvLjosH2AlLbmRwYeaomU5OrBHWFqjqkNTx+F2eBTj4/bIiFHtWO6U5N5bLQigMVhrArqwSkmz1sKYhEefoKdkV9SWbigXGiNpQjH4vd8XcqQFZQYc1F7nbL9vQXFtW4ChWDeGFzStrdKW6ia4kUYxJ05OfqjfzMqyFmDCHGQvnBGzqsSk2/HbLFRgB9BIOY0Dnakl767k33JUNp6mY25b3sggvksrC8ARFeKwSf5flGSM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(13003099007)(18002099003)(22082099003)(261102130727099003)(56012099006)(261022075727099003)(261026140227099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(261022113327099003)(261026130827099003)(261022105027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TCtnUEdpZldFM0ZHS2g1bFpzcHgrUDFEakRJaWkrQ0hYZEhuVFBOUXdNVnBI?=
- =?utf-8?B?c0tGRU8xTFM1MzkwN2d3V0NFanZqNVNYK0s2ay83S1JveGtSTkgvc0o3QTdJ?=
- =?utf-8?B?RFpCc2piUG9hWFNtUFQxQnBzaWNuLzhtdVFLM3dlaTlTUlQyc1RVUE5pTlNk?=
- =?utf-8?B?d1JVZEpodlBOa29oWEtXL1FCUHZlU2QzWkh5L0hGSWJ6Z3R6NG0xTHFwQ1hV?=
- =?utf-8?B?RG8wMThtYitxM1JLQXZ2UG1wOHg4bGVGOEZvd0FFM2Z1VkZuTi8xTk9BdzRn?=
- =?utf-8?B?eENVeUs0MzlMeXc4ZVQ2MzRUWEJ0TjlVSlZ1TUNEZEV0WTJJdjAyQkRxL0NT?=
- =?utf-8?B?ZEFKUENMc0hrTzJmd2xTOW5hMGg1M1J5Y1p4dUxmVkVpNFBVTXpRYk5ITkVq?=
- =?utf-8?B?dWFrSUFQZzNBbW1Ma2IzRHVHSjZVZFJqblFQZXNwb0syZzdibnlzcUc3Y1cy?=
- =?utf-8?B?Tms5ZituUlNUTWpZeGNVSld1eTlHZXFoczhueS9md2FMUG1BclNjU0JWN0Jm?=
- =?utf-8?B?M0c0czlqeTFGY0dNUUpVclRacDFKczhjSjhweHJCZERpeEVtcjV0TmIwZTRo?=
- =?utf-8?B?ZjYraVNWcDhZRXgzbTQxNGJIb1FtVmNnamtURnNOZm5mTERHbzZxUTB2TWRn?=
- =?utf-8?B?b0w4SHdnbHlucS9QT3lSZFBnRE5wVzNEV1paOURqc0pHbFZvRHRCUzJyRHpP?=
- =?utf-8?B?YUJSTFhwRFhIendpc08rTXNxdnpXSk1vTmdMWllpN2xPVjlFdFJjbkw5YnE4?=
- =?utf-8?B?U2hDcEo1eGUzVVowRWpSc2FPSXJLOTlKM2ZYSUs3enpWeVBBVmlJN2NOZ3By?=
- =?utf-8?B?ajNmN3pWUlZNVmd5SjdTM0VMTi9jb3ZUY3Z2UmczK25Vb1Z6MVJ4bW9UelFh?=
- =?utf-8?B?Mk9UUm1PbjM1WDB1TzM0cndScDNZcndDb3dwQ2hpRXhDcmt0UWEzdjhOeGRw?=
- =?utf-8?B?ZElaUEtLYVBETEZHOFZOY1lWd2JmbkV3ektkRVc5cm80WlArMWdsSS9BNDRW?=
- =?utf-8?B?bnh4amRkSUJWb09FVC82dVVEb29aVjJXSkNCb0RQelUwS2NXcG5ZS1JrWnc4?=
- =?utf-8?B?Mi9EbUp2eGpUdE9uNHJyUlRNeU9lalVHeURCdDN2bGZhWVczQjhEUW5qZGF6?=
- =?utf-8?B?UUc4R2ViSmZrOFdmMWJjMlErRTVyMXZpRC9Od2w1Z0h6OHNaUEExOXZQR2Ny?=
- =?utf-8?B?TDlDSE5vMzB3SEFSUXF2STlaOG9LNXhxYWFGNHFtUE9zR2ljL1J4eWNzaVR3?=
- =?utf-8?B?SUxPQS9ibjFFQXllRDZQdG0wRU9YOVdZZ1BteEozcTFpMlVYSVVwQzMvU2VG?=
- =?utf-8?B?TUVUSmhFZWJlTUNpSnFEU0IyK1BjYklrQkhrR0dWenRWQWtQSURzb0tNNk5v?=
- =?utf-8?B?ejFmWURKZ2lwbkNrL203OVprcnVYcndvODRDTVRRMnlzNUp5YytQNkZ0Uis4?=
- =?utf-8?B?ZTVQOE83clRRSU1QMXBHVEVZMUgvQWpvb1JSbkxMWUN1eS83aGUzd0RjUHRr?=
- =?utf-8?B?NEU5WUlCZDBlQnJrTFcxdXNtVFB5NjlCc1NIN2dpWGZzeU01dmlleEo5NGI4?=
- =?utf-8?B?b2t5QnU1OTZIUXF2eXBZWitCcnlPOFdwa0lHUEt5SFc4UnRraUt6SWF6WUly?=
- =?utf-8?B?S0FUSnIwdEdzL082YkdxVkxZNFVKZWp6V3FDMFJZcHlYd0Vhbko5cFJqMjVv?=
- =?utf-8?B?azJFQ0RCcnJUbjBMVmhsVW5MMlpYd3JaRXUzbTFjZjlTc1ZSQ0ttUFpFdnlM?=
- =?utf-8?B?RDBWK3B2cDYwYlNZN1QrQjJXSGVLUjJac1FBVGJyazAyT29KUzF2VWw2UTZv?=
- =?utf-8?B?TzU3Vkdhb2pMU0tGb0x4UmdENWhrQUxuV05qU2RXWk04YlV6ZCtxNnh4U2Nw?=
- =?utf-8?B?U3lVSzhVU3NKTGczV1IwWHU0OGJ3UEN6THhrNHUvU1c3RVhBV1hoSU1hNm1u?=
- =?utf-8?B?SVRVS3p5N0NmeWg2U3BseEJEUWQ5RW02b2J3NXZYQWRMUTQyTmdWUkp3VlNq?=
- =?utf-8?B?S0RmZThPeWl6NHN5RDVkL0ZPUXBvM1FMdWUxeGJHZktFQlViZFdpSFF1VkV2?=
- =?utf-8?B?Z2RZcVBybWJFUHAyWkdLMExTYzEwNm5UaFpPQThjTTBUUjJ1Vml1K3oxb09O?=
- =?utf-8?B?ek5OVDhtN0RXSkU3V3FLRmRCOHdjM1BnQVQ4blVWd1NpMTVrM2htRHpBODha?=
- =?utf-8?B?NXVlcXhpSWJvOUE2bWloU0RGeXE3Z1djVzFIZmZ5OTFpQVBoUzQ4UHpwYnlH?=
- =?utf-8?B?MzBvK3NTcjBQbk5rRUd4M1ZEUG9ZMzErcHA0OEFwejM2Q3NGVlROaGhMMUhr?=
- =?utf-8?Q?3dI9GIADJcVjhxF1aE?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01a1c9be-3876-4bda-8538-08df5abb7282
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:55:24.1724 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3LoGw7yiCLSwdZXXXxKPgRoNM+JHyyS/FpFh4rvAiayCZkZguFdfUwnd2P3JCUpZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999087
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 4/4] drm/nouveau: make open/ioctl not always wake card up.
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+In-Reply-To: <20261215-nouveau-no-wake-v1-4-f498cc90a688@redhat.com>
+Date: Tue, 15 Dec 2026 18:56:24 +0400
+Cc: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>,
+ David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <44D326BE-6918-4BFA-8E41-33C8B36AED9F@gmail.com>
+References: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
+ <20261215-nouveau-no-wake-v1-4-f498cc90a688@redhat.com>
+To: airlied@redhat.com
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,271 +91,985 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 15:20, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
-> know whether its caller is going to write to them. udmabuf does, and so does
-> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
-> file is open for writing, and iommufd does not check the write seals.
-> 
-> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
-> new shared writable mapping apply: the call fails with EACCES if the file is
-> not open for writing, and with EPERM if it is sealed against writing.
+Amazing work, I really like the idea here. It goes even harder
+than I thought we could. As with anything touching nouveau=E2=80=99s
+vmm code though there are landmines. I was looking into a
+subset of this months ago, so here=E2=80=99s stuff I noticed
+from/compared with my notes:
 
-I think we should just always assume that the pinned memory will be written.
-
-At least currently I can't see any use case for read-only pinning.
-
-Regards,
-Christian.
-
-> Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
-> before the folios are pinned. After that, memfd_add_seals() sees the pins.
-> 
-> Both users now refuse a file that is open read-only. iommufd still accepts
-> one for a mapping that is only readable.
-> 
-> memfd_luo_preserve_folios() does not call memfd_pin_folios(). It takes its
-> own references to hand the contents to the next kernel, and nothing writes
-> to the file through them.
-> 
-> Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
-> In that thread Jason Gunthorpe asked for the check to be in
-> memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
-> 
-> The udmabuf part was found with the AI coding assistant Claude. Claude was
-> also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> On 15 Dec 2026, at 10:13=E2=80=AFAM, Dave Airlie via B4 Relay =
+<devnull+airlied.redhat.com@kernel.org> wrote:
+>=20
+> From: Dave Airlie <airlied@redhat.com>
+>=20
+> This reworks the device open and ioctl sequences so nvk
+> can (with some userspace patches) probe the device without
+> having to wake it up at all.
+>=20
+> This will allows gtk application startup on laptops with sleeping
+> GPUs to not take seconds.
+>=20
+> This makes instantiation of:
+> 1. nouveau_cli
+> 2. uvmm
+> lazy.
+>=20
+> open just creates the nouveau_cli object, but doesn't initialise
+> the internal nvif client. Later paths that touch the cli object
+> will instantiate the client if needed after the GPU has been
+> woken up.
+>=20
+> the vm_init ioctl, just stores the parameters now, but doesn't
+> instantiate the underlying nvif vmm object. This is done on the
+> first channel allocate or VM_BIND instead.
+>=20
+> With these lazy, and the close path checking, we can do the
+> probing sequences without a channel and vm.
+>=20
+> Signed-off-by: Dave Airlie <airlied@redhat.com>
 > ---
-> v2:
-> - memfd_pin_flags_t, a __bitwise type for the flag (David)
-> - the comment on MEMFD_PIN_WRITE says "may be written to" (David)
-> - the checks are in memfd_pin_writable(); the pinning code is unchanged,
->   renamed to __memfd_pin_folios(), and memfd_pin_folios() wraps it. The
->   kernel-doc moves down to the wrapper (David)
-> - the commit message says why memfd_luo needs no change (David)
-> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
-> 
-> Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
-> selftests. With the selftests as they are, the results are the same with and
-> without the patch: udmabuf passes tests 1 to 5 and then stops in the hugetlb
-> test, and iommufd passes 236 tests, including all that map a file, and fails
-> 5 (area_auto_iova in four variants and reserved_overflow).
-> 
-> I also have tests, which I can send to the maintainers privately. A read-only
-> file is refused with EACCES by udmabuf and, for a writable mapping, by
-> iommufd; iommufd still maps it readable. iommufd refuses a file with
-> F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM for a writable mapping and maps
-> it readable, and F_SEAL_WRITE fails with EBUSY while a writable mapping pins
-> the file. All pass with the patch; without it, the read-only cases fail.
-> 
-> The check runs when the folios are pinned. From reading the code, an
-> IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
-> read-only file, and the error comes when a domain is attached. If you prefer
-> the error in the ioctl, iommufd needs a check of its own as well.
-> 
-> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-> different patch there.
-> 
->  drivers/dma-buf/udmabuf.c     |  3 +-
->  drivers/iommu/iommufd/pages.c |  6 ++-
->  include/linux/mm.h            |  8 ++-
->  mm/gup.c                      | 98 ++++++++++++++++++++++++-----------
->  4 files changed, 83 insertions(+), 32 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-> index 0189374..b77ad3c 100644
-> --- a/drivers/dma-buf/udmabuf.c
-> +++ b/drivers/dma-buf/udmabuf.c
-> @@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
-> 
->         pgcnt = size >> PAGE_SHIFT;
->         end = start + (pgcnt << PAGE_SHIFT) - 1;
-> -       nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
-> +       nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
-> +                                    MEMFD_PIN_WRITE);
->         if (nr_folios <= 0)
->                 return nr_folios ? nr_folios : -EINVAL;
-> 
-> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-> index 7187a3f..dff0f04 100644
-> --- a/drivers/iommu/iommufd/pages.c
-> +++ b/drivers/iommu/iommufd/pages.c
-> @@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->         struct page **upages = user->upages;
->         unsigned long end = start + (npages << PAGE_SHIFT) - 1;
->         long nfolios = user->ufolios_len / sizeof(*user->ufolios);
-> +       memfd_pin_flags_t flags = 0;
-> +
-> +       if (user->gup_flags & FOLL_WRITE)
-> +               flags |= MEMFD_PIN_WRITE;
-> 
->         /*
->          * todo: memfd_pin_folios should return the last pinned offset so
-> @@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->          * if upages == NULL.
->          */
->         nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
-> -                                  nfolios, &offset);
-> +                                  nfolios, &offset, flags);
->         if (nfolios <= 0)
->                 return nfolios;
-> 
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index f5c9519..c719aa3 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -3637,9 +3637,15 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
->                     struct page **pages, unsigned int gup_flags);
->  long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
->                     struct page **pages, unsigned int gup_flags);
-> +
-> +typedef unsigned int __bitwise memfd_pin_flags_t;
-> +
-> +/* The pinned folios may be written to. */
-> +#define MEMFD_PIN_WRITE                ((__force memfd_pin_flags_t)(1 << 0))
-> +
->  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->                       struct folio **folios, unsigned int max_folios,
-> -                     pgoff_t *offset);
-> +                     pgoff_t *offset, memfd_pin_flags_t flags);
->  bool file_is_memfd_compatible(struct file *file);
->  int folio_add_pins(struct folio *folio, unsigned int pins);
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e68..1b98aa9 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3598,35 +3598,9 @@ bool file_is_memfd_compatible(struct file *file)
->  }
->  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
-> 
-> -/**
-> - * memfd_pin_folios() - pin folios associated with a memfd
-> - * @memfd:      the memfd whose folios are to be pinned
-> - * @start:      the first memfd offset
-> - * @end:        the last memfd offset (inclusive)
-> - * @folios:     array that receives pointers to the folios pinned
-> - * @max_folios: maximum number of entries in @folios
-> - * @offset:     the offset into the first folio
-> - *
-> - * Attempt to pin folios associated with a memfd in the contiguous range
-> - * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
-> - * the folios can either be found in the page cache or need to be allocated
-> - * if necessary. Once the folios are located, they are all pinned via
-> - * FOLL_PIN and @offset is populatedwith the offset into the first folio.
-> - * And, eventually, these pinned folios must be released either using
-> - * unpin_folios() or unpin_folio().
-> - *
-> - * It must be noted that the folios may be pinned for an indefinite amount
-> - * of time. And, in most cases, the duration of time they may stay pinned
-> - * would be controlled by the userspace. This behavior is effectively the
-> - * same as using FOLL_LONGTERM with other GUP APIs.
-> - *
-> - * Returns number of folios pinned, which could be less than @max_folios
-> - * as it depends on the folio sizes that cover the range [start, end].
-> - * If no folios were pinned, it returns -errno.
-> - */
-> -long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> -                     struct folio **folios, unsigned int max_folios,
-> -                     pgoff_t *offset)
-> +static long __memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> +                              struct folio **folios, unsigned int max_folios,
-> +                              pgoff_t *offset)
->  {
->         unsigned int flags, nr_folios, nr_found;
->         unsigned int i, pgshift = PAGE_SHIFT;
-> @@ -3753,6 +3727,72 @@ err:
-> 
->         return ret;
->  }
-> +
-> +/*
-> + * Checks what a new shared writable mapping of @memfd would check. On success,
-> + * i_mmap_writable is raised, so F_SEAL_WRITE cannot be added until the caller
-> + * lowers it with mapping_unmap_writable(). Once the folios are pinned,
-> + * memfd_add_seals() waits for the pins instead.
-> + */
-> +static int memfd_pin_writable(struct file *memfd)
-> +{
-> +       int seals = memfd_get_seals(memfd);
-> +
-> +       if (!(memfd->f_mode & FMODE_WRITE))
-> +               return -EACCES;
-> +       if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +               return -EPERM;
-> +       return mapping_map_writable(memfd->f_mapping);
+> drivers/gpu/drm/nouveau/nouveau_abi16.c |  69 +++++++++++++++------
+> drivers/gpu/drm/nouveau/nouveau_abi16.h |   2 +-
+> drivers/gpu/drm/nouveau/nouveau_drm.c   | 106 =
+++++++++++++++++++++------------
+> drivers/gpu/drm/nouveau/nouveau_drv.h   |  72 +++++++++++++++++-----
+> drivers/gpu/drm/nouveau/nouveau_exec.c  |   4 +-
+> drivers/gpu/drm/nouveau/nouveau_gem.c   |   6 +-
+> drivers/gpu/drm/nouveau/nouveau_sched.c |   2 +-
+> drivers/gpu/drm/nouveau/nouveau_uvmm.c  |  55 +++++++++++------
+> drivers/gpu/drm/nouveau/nouveau_uvmm.h  |  10 +++
+> 9 files changed, 226 insertions(+), 100 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c =
+b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+> index e56ffcf9878a..5a5fd0c8b5e1 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+> @@ -41,9 +41,8 @@
+> #include "nouveau_sched.h"
+>=20
+> static struct nouveau_abi16 *
+> -nouveau_abi16(struct drm_file *file_priv)
+> +nouveau_abi16_locked(struct nouveau_cli *cli)
+> {
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> if (!cli->abi16) {
+> struct nouveau_abi16 *abi16;
+> cli->abi16 =3D abi16 =3D kzalloc_obj(*abi16);
+> @@ -61,7 +60,18 @@ nouveau_abi16_get(struct drm_file *file_priv)
+> {
+> struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> mutex_lock(&cli->mutex);
+
+nouveau_cli() can now return NULL if nouveau_cli_init_locked() fails,
+which will dereference NULL here (and in other unchecked callers like
+nouveau_gem_ioctl_new(), nouveau_display_dumb_create(), and
+nouveau_svmm_init()).
+
+> - if (nouveau_abi16(file_priv))
+> + if (nouveau_abi16_locked(cli))
+> + return cli->abi16;
+> + mutex_unlock(&cli->mutex);
+> + return NULL;
 > +}
 > +
-> +/**
-> + * memfd_pin_folios() - pin folios associated with a memfd
-> + * @memfd:      the memfd whose folios are to be pinned
-> + * @start:      the first memfd offset
-> + * @end:        the last memfd offset (inclusive)
-> + * @folios:     array that receives pointers to the folios pinned
-> + * @max_folios: maximum number of entries in @folios
-> + * @offset:     the offset into the first folio
-> + * @flags:      MEMFD_PIN_WRITE if the folios may be written to, or 0
-> + *
-> + * Attempt to pin folios associated with a memfd in the contiguous range
-> + * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
-> + * the folios can either be found in the page cache or need to be allocated
-> + * if necessary. Once the folios are located, they are all pinned via
-> + * FOLL_PIN and @offset is populatedwith the offset into the first folio.
-> + * And, eventually, these pinned folios must be released either using
-> + * unpin_folios() or unpin_folio().
-> + *
-> + * It must be noted that the folios may be pinned for an indefinite amount
-> + * of time. And, in most cases, the duration of time they may stay pinned
-> + * would be controlled by the userspace. This behavior is effectively the
-> + * same as using FOLL_LONGTERM with other GUP APIs.
-> + *
-> + * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
-> + * @memfd must be open for writing (-EACCES) and must not be sealed against
-> + * writing (-EPERM).
-> + *
-> + * Returns number of folios pinned, which could be less than @max_folios
-> + * as it depends on the folio sizes that cover the range [start, end].
-> + * If no folios were pinned, it returns -errno.
-> + */
-> +long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> +                     struct folio **folios, unsigned int max_folios,
-> +                     pgoff_t *offset, memfd_pin_flags_t flags)
+> +static struct nouveau_abi16 *
+> +nouveau_abi16_get_lazy(struct drm_file *file_priv)
 > +{
-> +       long ret;
+> + struct nouveau_cli *cli =3D nouveau_cli_ptr(file_priv);
+> + mutex_lock(&cli->mutex);
+> + if (nouveau_abi16_locked(cli))
+> return cli->abi16;
+> mutex_unlock(&cli->mutex);
+> return NULL;
+> @@ -248,7 +258,6 @@ getparam_dma_ib_max(struct nvif_device *device)
+> int
+> nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+> {
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> struct nouveau_drm *drm =3D nouveau_drm(dev);
+> struct nvif_device *device =3D &drm->client.device;
+> struct nvkm_device *nvkm_device =3D nvxx_device(drm);
+> @@ -256,6 +265,10 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+> struct drm_nouveau_getparam *getparam =3D data;
+> struct pci_dev *pdev =3D to_pci_dev(dev->dev);
+>=20
+> + if (getparam->param =3D=3D NOUVEAU_GETPARAM_PTIMER_TIME &&
+> +    pm_runtime_suspended(dev->dev))
+> + return -EDEADLK;
 > +
-> +       if (!(flags & MEMFD_PIN_WRITE))
-> +               return __memfd_pin_folios(memfd, start, end, folios, max_folios,
-> +                                         offset);
+
+Checking pm_runtime_suspended() without a PM reference races with
+autosuspend (since the GPU can transition to D3cold before =
+nvif_device_time()
+does its MMIO read, and pm_runtime_suspended() is also false during
+RPM_SUSPENDING / RPM_RESUMING). Active PTIMER_TIME callers also skip
+pm_runtime_mark_last_busy() on this early return. Returning -EDEADLK
+unconditionally on the unawake pass (or using
+pm_runtime_get_if_active()) avoids both.
+
+Also, NOUVEAU_GETPARAM_GRAPH_UNITS calls nvkm_gr_units(), which does
+live BAR0 MMIO reads (0x1540) on NV40/NV50 (nv40_gr_units /
+nv50_gr_units), so pre-Fermi needs the GPU awake there too I think.
+
+> switch (getparam->param) {
+> case NOUVEAU_GETPARAM_CHIPSET_ID:
+> getparam->value =3D device->info.chipset;
+> @@ -328,7 +341,7 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+> getparam->value =3D 1;
+> break;
+> default:
+> - NV_PRINTK(dbg, cli, "unknown parameter %lld\n", getparam->param);
+> + NV_PRINTK(dbg, nouveau_cli_ptr(file_priv), "unknown parameter =
+%lld\n", getparam->param);
+> return -EINVAL;
+> }
+>=20
+> @@ -368,9 +381,9 @@ int
+> nouveau_abi16_ioctl_channel_alloc(ABI16_IOCTL_ARGS)
+> {
+> struct drm_nouveau_channel_alloc *init =3D data;
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> struct nouveau_drm *drm =3D nouveau_drm(dev);
+> struct nouveau_abi16 *abi16 =3D nouveau_abi16_get(file_priv);
+> + struct nouveau_cli *cli =3D abi16->cli;
+
+This dereferences abi16 before the `if (unlikely(!abi16))` check right
+below (same in nouveau_exec_ioctl_exec() and =
+nouveau_gem_ioctl_pushbuf()).
+
+> struct nouveau_abi16_chan *chan;
+> struct nvif_device *device =3D &cli->device;
+> u64 engine, runm;
+> @@ -430,6 +443,10 @@ =
+nouveau_abi16_ioctl_channel_alloc(ABI16_IOCTL_ARGS)
+> if (!runm || init->fb_ctxdma_handle =3D=3D ~0 || =
+init->tt_ctxdma_handle =3D=3D ~0)
+> return nouveau_abi16_put(abi16, -EINVAL);
+>=20
+> + ret =3D uvmm_check_and_init(cli);
+> + if (ret)
+> + return nouveau_abi16_put(abi16, ret);
 > +
-> +       ret = memfd_pin_writable(memfd);
-> +       if (ret)
-> +               return ret;
-> +       ret = __memfd_pin_folios(memfd, start, end, folios, max_folios, offset);
-> +       mapping_unmap_writable(memfd->f_mapping);
-> +       return ret;
+> /* allocate "abi16 channel" data and make up a handle for it */
+> chan =3D kzalloc_obj(*chan);
+> if (!chan)
+> @@ -751,7 +768,7 @@ nouveau_abi16_ioctl_gpuobj_free(ABI16_IOCTL_ARGS)
+> }
+>=20
+> static int
+> -nouveau_abi16_ioctl_mthd(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc)
+> +nouveau_abi16_ioctl_mthd(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+> {
+> struct nouveau_cli *cli =3D abi16->cli;
+> struct nvif_ioctl_mthd_v0 *args;
+> @@ -775,13 +792,16 @@ nouveau_abi16_ioctl_mthd(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *ioct
+> if (info->version !=3D 0x00)
+> return -EINVAL;
+>=20
+> - info =3D &cli->device.info;
+> + if (!cli->cli_inited)
+> + info =3D &cli->drm->client.device.info;
+> + else
+> + info =3D &cli->device.info;
+> memcpy(args->data, info, sizeof(*info));
+> return 0;
+> }
+>=20
+> static int
+> -nouveau_abi16_ioctl_del(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc)
+> +nouveau_abi16_ioctl_del(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+> {
+> struct nouveau_abi16_obj *obj;
+>=20
+> @@ -790,8 +810,11 @@ nouveau_abi16_ioctl_del(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *ioctl
+>=20
+> obj =3D nouveau_abi16_obj_find(abi16, ioctl->object);
+> if (obj) {
+> - if (obj->type =3D=3D ENGOBJ)
+> + if (obj->type =3D=3D ENGOBJ) {
+> + if (!awake)
+> + return -EDEADLK;
+> nvif_object_dtor(&obj->engobj);
+> + }
+> nouveau_abi16_obj_del(obj);
+> }
+>=20
+> @@ -799,7 +822,7 @@ nouveau_abi16_ioctl_del(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *ioctl
+> }
+>=20
+> static int
+> -nouveau_abi16_ioctl_new(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc)
+> +nouveau_abi16_ioctl_new(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+> {
+> struct nvif_ioctl_new_v0 *args;
+> struct nouveau_abi16_chan *chan;
+> @@ -825,6 +848,9 @@ nouveau_abi16_ioctl_new(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *ioctl
+> return 0;
+> }
+>=20
+> + if (!awake)
+> + return -EDEADLK;
+> +
+> chan =3D nouveau_abi16_chan(abi16, ioctl->token);
+> if (!chan)
+> return -EINVAL;
+> @@ -842,7 +868,7 @@ nouveau_abi16_ioctl_new(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *ioctl
+> }
+>=20
+> static int
+> -nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc)
+> +nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc, bool awake)
+> {
+> struct nvif_ioctl_sclass_v0 *args;
+> struct nouveau_abi16_chan *chan =3D NULL;
+> @@ -859,6 +885,10 @@ nouveau_abi16_ioctl_sclass(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *io
+> return -EINVAL;
+>=20
+> if (ioctl->token !=3D NVIF_IOCTL_V0_SCLASS_TOKEN_DEVICE) {
+> +
+> + if (!awake)
+> + return -EDEADLK;
+> +
+> chan =3D nouveau_abi16_chan(abi16, ioctl->token);
+> if (!chan)
+> return -EINVAL;
+> @@ -902,7 +932,7 @@ nouveau_abi16_ioctl_sclass(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *io
+> }
+>=20
+> int
+> -nouveau_abi16_ioctl(struct drm_file *filp, void __user *user, u32 =
+size)
+> +nouveau_abi16_ioctl(struct drm_file *filp, void __user *user, u32 =
+size, bool awake)
+> {
+> struct nvif_ioctl_v0 *ioctl;
+> struct nouveau_abi16 *abi16;
+> @@ -927,17 +957,20 @@ nouveau_abi16_ioctl(struct drm_file *filp, void =
+__user *user, u32 size)
+> goto done_free;
+> }
+>=20
+> - abi16 =3D nouveau_abi16_get(filp);
+> + if (!awake)
+> + abi16 =3D nouveau_abi16_get_lazy(filp);
+> + else
+> + abi16 =3D nouveau_abi16_get(filp);
+> if (unlikely(!abi16)) {
+> ret =3D -ENOMEM;
+> goto done_free;
+> }
+>=20
+> switch (ioctl->type) {
+> - case NVIF_IOCTL_V0_SCLASS: ret =3D nouveau_abi16_ioctl_sclass(abi16, =
+ioctl, argc); break;
+> - case NVIF_IOCTL_V0_NEW   : ret =3D nouveau_abi16_ioctl_new   (abi16, =
+ioctl, argc); break;
+> - case NVIF_IOCTL_V0_DEL   : ret =3D nouveau_abi16_ioctl_del   (abi16, =
+ioctl, argc); break;
+> - case NVIF_IOCTL_V0_MTHD  : ret =3D nouveau_abi16_ioctl_mthd  (abi16, =
+ioctl, argc); break;
+> + case NVIF_IOCTL_V0_SCLASS: ret =3D nouveau_abi16_ioctl_sclass(abi16, =
+ioctl, argc, awake); break;
+> + case NVIF_IOCTL_V0_NEW   : ret =3D nouveau_abi16_ioctl_new   (abi16, =
+ioctl, argc, awake); break;
+> + case NVIF_IOCTL_V0_DEL   : ret =3D nouveau_abi16_ioctl_del   (abi16, =
+ioctl, argc, awake); break;
+> + case NVIF_IOCTL_V0_MTHD  : ret =3D nouveau_abi16_ioctl_mthd  (abi16, =
+ioctl, argc, awake); break;
+> default:
+> ret =3D -EINVAL;
+> break;
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.h =
+b/drivers/gpu/drm/nouveau/nouveau_abi16.h
+> index 134b3ab58719..57c320dc96e9 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_abi16.h
+> +++ b/drivers/gpu/drm/nouveau/nouveau_abi16.h
+> @@ -40,7 +40,7 @@ struct nouveau_abi16 *nouveau_abi16_get(struct =
+drm_file *);
+> int  nouveau_abi16_put(struct nouveau_abi16 *, int);
+> void nouveau_abi16_fini(struct nouveau_abi16 *);
+> s32  nouveau_abi16_swclass(struct nouveau_drm *);
+> -int nouveau_abi16_ioctl(struct drm_file *, void __user *user, u32 =
+size);
+> +int nouveau_abi16_ioctl(struct drm_file *, void __user *user, u32 =
+size, bool awake);
+>=20
+> #define NOUVEAU_GEM_DOMAIN_VRAM      (1 << 1)
+> #define NOUVEAU_GEM_DOMAIN_GART      (1 << 2)
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c =
+b/drivers/gpu/drm/nouveau/nouveau_drm.c
+> index 8580964c95cf..cb752b9db76e 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+> @@ -207,7 +207,7 @@ nouveau_cli_work_queue(struct nouveau_cli *cli, =
+struct dma_fence *fence,
+> static void
+> nouveau_cli_fini(struct nouveau_cli *cli)
+> {
+> - struct nouveau_uvmm *uvmm =3D nouveau_cli_uvmm_locked(cli);
+> + struct nouveau_uvmm *uvmm =3D nouveau_cli_uvmm(cli);
+>=20
+> /* All our channels are dead now, which means all the fences they
+> * own are signalled, and all callback functions have been called.
+> @@ -231,10 +231,24 @@ nouveau_cli_fini(struct nouveau_cli *cli)
+> mutex_unlock(&cli->drm->client_mutex);
+> }
+>=20
+> -static int
+> -nouveau_cli_init(struct nouveau_drm *drm, const char *sname,
+> - struct nouveau_cli *cli)
+> +static void
+> +nouveau_cli_lazy_only(struct nouveau_drm *drm,
+> +      const char *sname,
+> +      struct nouveau_cli *cli)
+> {
+> + snprintf(cli->name, sizeof(cli->name), "%s", sname);
+> + cli->drm =3D drm;
+> + mutex_init(&cli->mutex);
+> +
+> + INIT_WORK(&cli->work, nouveau_cli_work);
+> + INIT_LIST_HEAD(&cli->worker);
+> + mutex_init(&cli->lock);
 > +}
->  EXPORT_SYMBOL_GPL(memfd_pin_folios);
-> 
->  /**
-> --
+> +
+> +int
+> +nouveau_cli_init_locked(struct nouveau_cli *cli)
+> +{
+> + struct nouveau_drm *drm =3D cli->drm;
+> static const struct nvif_mclass
+> mems[] =3D {
+> { NVIF_CLASS_MEM_GF100, -1 },
+> @@ -252,15 +266,6 @@ nouveau_cli_init(struct nouveau_drm *drm, const =
+char *sname,
+> {}
+> };
+> int ret;
+> -
+> - snprintf(cli->name, sizeof(cli->name), "%s", sname);
+> - cli->drm =3D drm;
+> - mutex_init(&cli->mutex);
+> -
+> - INIT_WORK(&cli->work, nouveau_cli_work);
+> - INIT_LIST_HEAD(&cli->worker);
+> - mutex_init(&cli->lock);
+> -
+> mutex_lock(&drm->client_mutex);
+> ret =3D nvif_client_ctor(&drm->_client, cli->name, &cli->base);
+> mutex_unlock(&drm->client_mutex);
+> @@ -318,6 +323,8 @@ nouveau_cli_init(struct nouveau_drm *drm, const =
+char *sname,
+> if (ret)
+> goto done;
+>=20
+> + /* Pairs with the lockless fast path in nouveau_cli(). */
+> + smp_store_release(&cli->cli_inited, true);
+> return 0;
+> done:
+> if (ret)
+
+A few things on nouveau_cli_init_locked():
+
+On error, `done:` calls nouveau_cli_fini() while cli->mutex is already
+held by nouveau_cli(). If DRM_NOUVEAU_VM_INIT already ran before lazy
+init, nouveau_cli_fini() -> nouveau_uvmm_fini() re-locks cli->mutex
+and self-deadlocks (and drops the uvmm ref without clearing
+cli->uvmm.ptr while cli is still attached to fpriv->driver_priv).
+
+Even once awake, nouveau_cli_init_locked() still eagerly constructs
+the unused legacy cli->vmm (this costs 5 GSP RPCs on first use + 5
+on close for every VM_BIND client). If we store the probed vmm_oclass
+on nouveau_cli and read BO page sizes from drm->client.vmm.vmm (see
+below), we can also defer legacy cli->vmm until actual legacy use so
+VM_BIND clients never pay for it at all.
+
+> @@ -645,7 +652,11 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
+> if (!drm->sched_wq)
+> return -ENOMEM;
+>=20
+> - ret =3D nouveau_cli_init(drm, "DRM", &drm->client);
+> + nouveau_cli_lazy_only(drm, "DRM", &drm->client);
+> +
+> + mutex_lock(&drm->client.mutex);
+> + ret =3D nouveau_cli_init_locked(&drm->client);
+> + mutex_unlock(&drm->client.mutex);
+> if (ret)
+> goto fail_wq;
+> /*
+> @@ -1259,13 +1270,9 @@ nouveau_drm_open(struct drm_device *dev, struct =
+drm_file *fpriv)
+> struct nouveau_drm *drm =3D nouveau_drm(dev);
+> struct nouveau_cli *cli;
+> char name[32];
+> - int ret;
+>=20
+> - /* need to bring up power immediately if opening device */
+> - ret =3D pm_runtime_get_sync(dev->dev);
+> - if (ret < 0 && ret !=3D -EACCES) {
+> - pm_runtime_put_autosuspend(dev->dev);
+> - return ret;
+> + if (!(cli =3D kzalloc_obj(*cli))) {
+> + return -ENOMEM;
+> }
+>=20
+> rcu_read_lock();
+> @@ -1273,14 +1280,7 @@ nouveau_drm_open(struct drm_device *dev, struct =
+drm_file *fpriv)
+> current->comm, pid_nr(rcu_dereference(fpriv->pid)));
+> rcu_read_unlock();
+>=20
+> - if (!(cli =3D kzalloc_obj(*cli))) {
+> - ret =3D -ENOMEM;
+> - goto done;
+> - }
+> -
+> - ret =3D nouveau_cli_init(drm, name, cli);
+> - if (ret)
+> - goto done;
+> + nouveau_cli_lazy_only(drm, name, cli);
+>=20
+> fpriv->driver_priv =3D cli;
+>=20
+> @@ -1288,20 +1288,14 @@ nouveau_drm_open(struct drm_device *dev, =
+struct drm_file *fpriv)
+> list_add(&cli->head, &drm->clients);
+> mutex_unlock(&drm->clients_lock);
+>=20
+> -done:
+> - if (ret && cli)
+> - kfree(cli);
+> -
+> - pm_runtime_mark_last_busy(dev->dev);
+> - pm_runtime_put_autosuspend(dev->dev);
+> - return ret;
+> + return 0;
+> }
+>=20
+> static void
+> nouveau_drm_postclose(struct drm_device *dev, struct drm_file *fpriv)
+> {
+> - struct nouveau_cli *cli =3D nouveau_cli(fpriv);
+> struct nouveau_drm *drm =3D nouveau_drm(dev);
+> + struct nouveau_cli *cli =3D nouveau_cli_ptr(fpriv);
+> int dev_index;
+>=20
+> /*
+> @@ -1313,7 +1307,10 @@ nouveau_drm_postclose(struct drm_device *dev, =
+struct drm_file *fpriv)
+> if (!drm_dev_enter(dev, &dev_index))
+> return;
+>=20
+> - pm_runtime_get_sync(dev->dev);
+> + bool do_pm =3D cli->cli_inited;
+> +
+> + if (do_pm)
+> + pm_runtime_get_sync(dev->dev);
+>=20
+> mutex_lock(&cli->mutex);
+> if (cli->abi16)
+> @@ -1326,8 +1323,10 @@ nouveau_drm_postclose(struct drm_device *dev, =
+struct drm_file *fpriv)
+>=20
+> nouveau_cli_fini(cli);
+> kfree(cli);
+> - pm_runtime_mark_last_busy(dev->dev);
+> - pm_runtime_put_autosuspend(dev->dev);
+> + if (do_pm) {
+> + pm_runtime_mark_last_busy(dev->dev);
+> + pm_runtime_put_autosuspend(dev->dev);
+> + }
+> drm_dev_exit(dev_index);
+> }
+>=20
+> @@ -1359,6 +1358,31 @@ nouveau_drm_ioctl(struct file *file, unsigned =
+int cmd, unsigned long arg)
+> struct drm_file *filp =3D file->private_data;
+> struct drm_device *dev =3D filp->minor->dev;
+> long ret;
+> + int nv_cmd =3D _IOC_NR(cmd) - DRM_COMMAND_BASE;
+> +
+> + /*
+> + * Some ioctls can be called without powering up the GPU.
+> + *
+> + * NVIF figures this out internally, other ioctls,
+> + * just list the few that are made safe.
+> + */
+> + switch (nv_cmd) {
+> + case DRM_NOUVEAU_NVIF:
+> + ret =3D nouveau_abi16_ioctl(filp, (void __user *)arg, =
+_IOC_SIZE(cmd), false);
+> + if (ret !=3D -EDEADLK)
+> + return ret;
+> + break;
+> + default:
+> + if (nv_cmd =3D=3D DRM_NOUVEAU_GETPARAM ||
+> +    nv_cmd =3D=3D DRM_NOUVEAU_VM_INIT ||
+> +    nv_cmd =3D=3D DRM_NOUVEAU_GET_ZCULL_INFO ||
+> +    cmd =3D=3D DRM_IOCTL_VERSION ||
+> +    cmd =3D=3D DRM_IOCTL_GET_CAP) {
+> + ret =3D drm_ioctl(file, cmd, arg);
+> + if (ret !=3D -EDEADLK)
+> + return ret;
+> + }
+> + }
+>=20
+> ret =3D pm_runtime_get_sync(dev->dev);
+> if (ret < 0 && ret !=3D -EACCES) {
+> @@ -1366,9 +1390,9 @@ nouveau_drm_ioctl(struct file *file, unsigned =
+int cmd, unsigned long arg)
+> return ret;
+> }
+>=20
+> - switch (_IOC_NR(cmd) - DRM_COMMAND_BASE) {
+> + switch (nv_cmd) {
+> case DRM_NOUVEAU_NVIF:
+> - ret =3D nouveau_abi16_ioctl(filp, (void __user *)arg, =
+_IOC_SIZE(cmd));
+> + ret =3D nouveau_abi16_ioctl(filp, (void __user *)arg, =
+_IOC_SIZE(cmd), true);
+> break;
+> default:
+> ret =3D drm_ioctl(file, cmd, arg);
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_drv.h =
+b/drivers/gpu/drm/nouveau/nouveau_drv.h
+> index 5fc75dc750ed..4ea52acfaa4c 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_drv.h
+> +++ b/drivers/gpu/drm/nouveau/nouveau_drv.h
+> @@ -104,6 +104,7 @@ struct nouveau_cli {
+> bool disabled;
+> } uvmm;
+>=20
+> + bool cli_inited;
+> struct nouveau_sched *sched;
+>=20
+> const struct nvif_mclass *mem;
+> @@ -130,19 +131,8 @@ struct nouveau_cli_work {
+> static inline struct nouveau_uvmm *
+> nouveau_cli_uvmm(struct nouveau_cli *cli)
+> {
+> - return cli ? cli->uvmm.ptr : NULL;
+> -}
+> -
+> -static inline struct nouveau_uvmm *
+> -nouveau_cli_uvmm_locked(struct nouveau_cli *cli)
+> -{
+> - struct nouveau_uvmm *uvmm;
+> -
+> - mutex_lock(&cli->mutex);
+> - uvmm =3D nouveau_cli_uvmm(cli);
+> - mutex_unlock(&cli->mutex);
+> -
+> - return uvmm;
+> + /* pairs with release in nouveau_uvmm_ioctl_vm_init */
+> + return cli ? smp_load_acquire(&cli->uvmm.ptr) : NULL;
+> }
+>=20
+> static inline struct nouveau_vmm *
+> @@ -160,6 +150,33 @@ nouveau_cli_vmm(struct nouveau_cli *cli)
+> return &cli->vmm;
+> }
+>=20
+> +int nouveau_uvmm_init_nvif_vmm(struct nouveau_cli *cli);
+> +
+> +static inline int uvmm_check_and_init(struct nouveau_cli *cli)
+> +{
+> + struct nouveau_uvmm *uvmm =3D nouveau_cli_uvmm(cli);
+> + int ret;
+> +
+> + /* pairs with release in this function */
+> + if (!uvmm || smp_load_acquire(&uvmm->vmm_init_done))
+> + return 0;
+> +
+> + /* Locking order is cli->mutex -> uvmm->mutex; CHANNEL_ALLOC
+> + * arrives holding cli->mutex from nouveau_abi16_get().
+> + */
+> + mutex_lock(&uvmm->mutex);
+> + ret =3D 0;
+> + if (!READ_ONCE(uvmm->vmm_init_done)) {
+> + ret =3D nouveau_uvmm_init_nvif_vmm(cli);
+> + if (!ret)
+> + smp_store_release(&uvmm->vmm_init_done, true); /* pairs with acquire =
+in this function */
+> +
+> + }
+> + mutex_unlock(&uvmm->mutex);
+> +
+> + return ret;
+> +}
+> +
+> static inline void
+> __nouveau_cli_disable_uvmm_noinit(struct nouveau_cli *cli)
+> {
+> @@ -180,12 +197,39 @@ nouveau_cli_disable_uvmm_noinit(struct =
+nouveau_cli *cli)
+> void nouveau_cli_work_queue(struct nouveau_cli *, struct dma_fence *,
+>    struct nouveau_cli_work *);
+>=20
+> +int nouveau_cli_init_locked(struct nouveau_cli *cli);
+> +
+> static inline struct nouveau_cli *
+> -nouveau_cli(struct drm_file *fpriv)
+> +nouveau_cli_ptr(struct drm_file *fpriv)
+> {
+> return fpriv ? fpriv->driver_priv : NULL;
+> }
+>=20
+> +static inline struct nouveau_cli *
+> +nouveau_cli(struct drm_file *fpriv)
+> +{
+> + struct nouveau_cli *cli =3D nouveau_cli_ptr(fpriv);
+> +
+> + if (cli) {
+> + WARN_ON(pm_runtime_suspended(fpriv->minor->dev->dev));
+> +
+
+nouveau_gem_object_close() still calls nouveau_cli(file_priv) before its
+own pm_runtime_get_sync(). On normal close(fd) after autosuspend
+(drm_file_free() -> drm_gem_release()) and on
+DRM_IOCTL_GEM_CLOSE (which bypasses nouveau_drm_ioctl() via
+nouveau_compat_ioctl()), this triggers WARN_ON(pm_runtime_suspended())
+(and can run nouveau_cli_init_locked() while suspended).
+
+> + /* Pairs with the lockless fast path in nouveau_cli_init_locked(). =
+*/
+> + if (smp_load_acquire(&cli->cli_inited))
+> + return cli;
+> +
+> + mutex_lock(&cli->mutex);
+> + if (!READ_ONCE(cli->cli_inited)) {
+> + int ret =3D nouveau_cli_init_locked(cli);
+> + if (ret !=3D 0) {
+> + mutex_unlock(&cli->mutex);
+> + return NULL;
+> + }
+> + }
+> + mutex_unlock(&cli->mutex);
+> + }
+> + return cli;
+> +}
+> +
+> static inline void
+> u_free(void *addr)
+> {
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_exec.c =
+b/drivers/gpu/drm/nouveau/nouveau_exec.c
+> index eea6619cffaa..4c71122268c2 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_exec.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_exec.c
+> @@ -212,7 +212,7 @@ nouveau_exec_job_init(struct nouveau_exec_job =
+**pjob,
+> struct drm_nouveau_exec_push *p =3D &__args->push.s[i];
+>=20
+> if (unlikely(p->va_len > NV50_DMA_PUSH_MAX_LENGTH)) {
+> - NV_PRINTK(err, nouveau_cli(__args->file_priv),
+> + NV_PRINTK(err, __args->chan->cli,
+>  "pushbuf size exceeds limit: 0x%x max 0x%x\n",
+>  p->va_len, NV50_DMA_PUSH_MAX_LENGTH);
+> return -EINVAL;
+> @@ -352,7 +352,7 @@ nouveau_exec_ioctl_exec(struct drm_device *dev,
+> struct drm_file *file_priv)
+> {
+> struct nouveau_abi16 *abi16 =3D nouveau_abi16_get(file_priv);
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> + struct nouveau_cli *cli =3D abi16->cli;
+> struct nouveau_abi16_chan *chan16;
+> struct nouveau_channel *chan =3D NULL;
+> struct nouveau_exec_job_args args =3D {};
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_gem.c =
+b/drivers/gpu/drm/nouveau/nouveau_gem.c
+> index 51188be57221..b9c94a1faed5 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_gem.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_gem.c
+> @@ -96,7 +96,7 @@ nouveau_gem_object_del(struct drm_gem_object *gem)
+> int
+> nouveau_gem_object_open(struct drm_gem_object *gem, struct drm_file =
+*file_priv)
+> {
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> + struct nouveau_cli *cli =3D nouveau_cli_ptr(file_priv);
+
+Right below this, nouveau_gem_object_open() checks:
+
+if (vmm->vmm.object.oclass < NVIF_CLASS_VMM_NV50)
+return 0;
+
+Before lazy init, object.oclass is 0, so PRIME_FD_TO_HANDLE on a fresh
+fd returns 0 early, skipping nouveau_vma_new() for legacy clients (so
+later GEM_INFO / GEM_PUSHBUF fail with -EINVAL) and bypassing the
+no_share -EPERM check for VM_BIND clients. Storing vmm_oclass on
+nouveau_cli (copied from drm->client's already probed oclass without
+touching hardware) fixes this cleanly.
+
+> struct nouveau_bo *nvbo =3D nouveau_gem_object(gem);
+> struct nouveau_drm *drm =3D nouveau_bdev(nvbo->bo.bdev);
+> struct device *dev =3D drm->dev->dev;
+> @@ -466,7 +466,7 @@ validate_init(struct nouveau_channel *chan, struct =
+drm_file *file_priv,
+>      struct drm_nouveau_gem_pushbuf_bo *pbbo,
+>      int nr_buffers, struct validate_op *op)
+> {
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> + struct nouveau_cli *cli =3D nouveau_cli_ptr(file_priv);
+> int trycnt =3D 0;
+> int ret =3D -EINVAL, i;
+> struct nouveau_bo *res_bo =3D NULL;
+> @@ -756,7 +756,7 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, =
+void *data,
+>  struct drm_file *file_priv)
+> {
+> struct nouveau_abi16 *abi16 =3D nouveau_abi16_get(file_priv);
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> + struct nouveau_cli *cli =3D abi16->cli;
+> struct nouveau_abi16_chan *temp;
+> struct nouveau_drm *drm =3D nouveau_drm(dev);
+> struct drm_nouveau_gem_pushbuf *req =3D data;
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_sched.c =
+b/drivers/gpu/drm/nouveau/nouveau_sched.c
+> index 680ddffefca1..1b94076c5834 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_sched.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_sched.c
+> @@ -32,7 +32,7 @@ nouveau_job_init(struct nouveau_job *job,
+> INIT_LIST_HEAD(&job->entry);
+>=20
+> job->file_priv =3D args->file_priv;
+> - job->cli =3D nouveau_cli(args->file_priv);
+> + job->cli =3D nouveau_cli_ptr(args->file_priv);
+> job->sched =3D sched;
+>=20
+> job->sync =3D args->sync;
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c =
+b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+> index 2026fe6b48c6..3d486379ffe3 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+> @@ -91,7 +91,7 @@ static int
+> nouveau_uvmm_vmm_sparse_ref(struct nouveau_uvmm *uvmm,
+>    u64 addr, u64 range)
+> {
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+>=20
+> return nvif_vmm_raw_sparse(vmm, addr, range, true);
+> }
+> @@ -100,7 +100,7 @@ static int
+> nouveau_uvmm_vmm_sparse_unref(struct nouveau_uvmm *uvmm,
+>      u64 addr, u64 range)
+> {
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+>=20
+> return nvif_vmm_raw_sparse(vmm, addr, range, false);
+> }
+> @@ -109,7 +109,7 @@ static int
+> nouveau_uvmm_vmm_get(struct nouveau_uvmm *uvmm,
+>     u64 addr, u64 range, u8 page_shift)
+> {
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+>=20
+> return nvif_vmm_raw_get(vmm, addr, range, page_shift);
+> }
+> @@ -118,7 +118,7 @@ static int
+> nouveau_uvmm_vmm_put(struct nouveau_uvmm *uvmm,
+>     u64 addr, u64 range, u8 page_shift)
+> {
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+>=20
+> return nvif_vmm_raw_put(vmm, addr, range, page_shift);
+> }
+> @@ -127,7 +127,7 @@ static int
+> nouveau_uvmm_vmm_unmap(struct nouveau_uvmm *uvmm,
+>       u64 addr, u64 range, u8 page_shift, bool sparse)
+> {
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+>=20
+> return nvif_vmm_raw_unmap(vmm, addr, range, page_shift, sparse);
+> }
+> @@ -138,7 +138,7 @@ nouveau_uvmm_vmm_map(struct nouveau_uvmm *uvmm,
+>     u64 bo_offset, u8 kind,
+>     struct nouveau_mem *mem)
+> {
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+> union {
+> struct gf100_vmm_map_v0 gf100;
+> } args;
+> @@ -481,7 +481,7 @@ select_page_shift(struct nouveau_uvmm *uvmm, =
+struct drm_gpuva_op_map *op)
+> return nvbo->page;
+>=20
+> struct nouveau_mem *mem =3D nouveau_mem(nvbo->bo.resource);
+> - struct nvif_vmm *vmm =3D &uvmm->vmm.vmm;
+> + struct nvif_vmm *vmm =3D uvmm_nvif_vmm(uvmm);
+> int i;
+>=20
+> /* If the given granularity doesn't fit, let's find one that will fit. =
+*/
+> @@ -1807,6 +1807,23 @@ nouveau_uvmm_vm_bind_ufree(struct =
+nouveau_uvmm_bind_job_args *args)
+> u_free(args->out_sync.s);
+> }
+>=20
+> +int
+> +nouveau_uvmm_init_nvif_vmm(struct nouveau_cli *cli)
+> +{
+> + int ret;
+> + struct nouveau_uvmm *uvmm =3D nouveau_cli_uvmm(cli);
+> +
+> + ret =3D nvif_vmm_ctor(&cli->mmu, "uvmm",
+> +    cli->vmm.vmm.object.oclass, RAW,
+> +    uvmm->kernel_managed_addr,
+> +    uvmm->kernel_managed_size,
+> +    NULL, 0, &uvmm->vmm.vmm);
+> + if (ret)
+> + return ret;
+> + uvmm->vmm_init_done =3D true;
+> + return 0;
+> +}
+> +
+
+The store to uvmm->vmm_init_done looks like a leftover? It runs before =
+the
+caller's smp_store_release(&uvmm->vmm_init_done, true), defeating the
+release barrier against lockless smp_load_acquire() readers.
+
+> int
+> nouveau_uvmm_ioctl_vm_bind(struct drm_device *dev,
+>   void *data,
+> @@ -1817,9 +1834,13 @@ nouveau_uvmm_ioctl_vm_bind(struct drm_device =
+*dev,
+> struct drm_nouveau_vm_bind *req =3D data;
+> int ret =3D 0;
+>=20
+> - if (unlikely(!nouveau_cli_uvmm_locked(cli)))
+> + if (unlikely(!nouveau_cli_uvmm(cli)))
+> return -ENOSYS;
+>=20
+> + ret =3D uvmm_check_and_init(cli);
+> + if (ret)
+> + return ret;
+> +
+> ret =3D nouveau_uvmm_vm_bind_ucopy(&args, req);
+> if (ret)
+> return ret;
+> @@ -1902,7 +1923,7 @@ nouveau_uvmm_ioctl_vm_init(struct drm_device =
+*dev,
+>   struct drm_file *file_priv)
+> {
+> struct nouveau_uvmm *uvmm;
+> - struct nouveau_cli *cli =3D nouveau_cli(file_priv);
+> + struct nouveau_cli *cli =3D nouveau_cli_ptr(file_priv);
+> struct drm_device *drm =3D cli->drm->dev;
+> struct drm_gem_object *r_obj;
+> struct drm_nouveau_vm_init *init =3D data;
+> @@ -1950,22 +1971,16 @@ nouveau_uvmm_ioctl_vm_init(struct drm_device =
+*dev,
+> /* GPUVM takes care from here on. */
+> drm_gem_object_put(r_obj);
+>=20
+> - ret =3D nvif_vmm_ctor(&cli->mmu, "uvmm",
+> -    cli->vmm.vmm.object.oclass, RAW,
+> -    init->kernel_managed_addr,
+> -    init->kernel_managed_size,
+> -    NULL, 0, &uvmm->vmm.vmm);
+> - if (ret)
+> - goto out_gpuvm_fini;
+> -
+> + uvmm->kernel_managed_addr =3D init->kernel_managed_addr;
+> + uvmm->kernel_managed_size =3D init->kernel_managed_size;
+> + uvmm->vmm_init_done =3D false;
+
+There are some issues with deferring nvif_vmm_ctor() here:
+
+1. Neither nouveau_gem_ioctl_new() nor nouveau_display_dumb_create()
+call uvmm_check_and_init(). Calling GEM_NEW after VM_INIT and before
+CHANNEL_ALLOC/VM_BIND makes nouveau_bo_alloc() read &uvmm->vmm.vmm
+while page_nr is 0, hitting WARN_ON(pi < 0) and returning -EINVAL.
+NVK hits this immediately during vkCreateDevice (allocating
+dev->zero_page before creating queues). Reading the static page[]
+table from &drm->client.vmm.vmm in nouveau_bo_alloc() fixes this
+cleanly without needing uvmm initialized at BO allocation time.
+
+2. Skipping nvif_vmm_ctor() makes DRM_NOUVEAU_VM_INIT succeed even on
+pre-NV50 GPUs and nouveau.noaccel=3D1 (where userspace relies on
+VM_INIT failing to detect !has_vm_bind), and defers hardware VA-limit
+validation (e.g. 40-bit vs 47-bit on Fermi/Kepler/Maxwell) until
+later CHANNEL_ALLOC/VM_BIND. Checking drm->client.vmm's oclass/limit
+and !drm->channel here preserves the old uAPI contract without waking =
+the
+GPU.
+
+> uvmm->vmm.cli =3D cli;
+> - cli->uvmm.ptr =3D uvmm;
+> + /* pairs with acquire in nouveau_cli_uvmm */
+> + smp_store_release(&cli->uvmm.ptr, uvmm);
+> mutex_unlock(&cli->mutex);
+>=20
+> return 0;
+>=20
+> -out_gpuvm_fini:
+> - drm_gpuvm_put(&uvmm->base);
+> out_unlock:
+> mutex_unlock(&cli->mutex);
+> return ret;
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.h =
+b/drivers/gpu/drm/nouveau/nouveau_uvmm.h
+> index 51925711ae90..9b183813f51d 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_uvmm.h
+> +++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.h
+> @@ -12,6 +12,9 @@ struct nouveau_uvmm {
+> struct nouveau_vmm vmm;
+> struct maple_tree region_mt;
+> struct mutex mutex;
+> + bool vmm_init_done;
+> + u64 kernel_managed_addr;
+> + u64 kernel_managed_size;
+> };
+>=20
+> struct nouveau_uvma_region {
+> @@ -41,6 +44,13 @@ struct nouveau_uvma {
+>=20
+> #define to_uvmm(x) uvmm_from_gpuvm((x)->va.vm)
+>=20
+> +static inline struct nvif_vmm *
+> +uvmm_nvif_vmm(struct nouveau_uvmm *uvmm)
+> +{
+> + WARN_ON(!uvmm->vmm_init_done);
+> + return &uvmm->vmm.vmm;
+> +}
+> +
+> struct nouveau_uvmm_bind_job {
+> struct nouveau_job base;
+>=20
+>=20
+> --=20
 > 2.56.1
-> 
+>=20
+>=20
+>=20
 
