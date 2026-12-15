@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B5A60A2617
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D153B606B55C
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dYj7vxhk
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HzQeuLN9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0CB2B112331;
-	Tue, 15 Dec 2026 21:54:20 +0000 (UTC)
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com
- [209.85.210.72])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7FDDC11232C
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:13 +0000 (UTC)
-Received: by mail-ot1-f72.google.com with SMTP id
- 46e09a7af769-862a8fcc3caso1485180a34.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:13 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1B80D112339;
+	Tue, 15 Dec 2026 21:54:26 +0000 (UTC)
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com
+ [209.85.161.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 684C1112320
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:12 +0000 (UTC)
+Received: by mail-oo1-f70.google.com with SMTP id
+ 006d021491bc7-71e03f31ff9so578972eaf.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371653; x=1797976453;
+ d=google.com; s=20260707; t=1797371651; x=1797976451;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
- b=dYj7vxhkI6Fn0nAPDDmEZiHwMMYsw5nsPwX2u4T+1bWPKgLInFwOpsoTbLLUMJHVhG
- ygrsJOCzgSF4YpNkCmSHUb8j9boxXcvBdZHSp5HbBhZLixIZh1EAcMpvYUUnQ81RcNua
- uRVhiVCSHNbjsYxnEXkZg9YquHdCnGQ24Q1LCAMDDMarhrDJ9UTmy01/Fe4/Zdz1jYDl
- W1V+03med+34sXhCI44waAZGUZ64RB12jnuTS/Xs3qS8qiPIDKyCySlbuogPGa6nhkEo
- 2r38R4/sdByrQiM9qTATd7aBR6qk/QdmD3Asodzrqv7D9gV3489EuCZ5Y9De/5W6aI//
- jCzg==
+ :content-type; bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
+ b=HzQeuLN9pJezBrMsGAe6eYWaISvOuISCQkyQyU64OcluLPigx4tGgMpByGYf0/A5mN
+ 37RAv38//d8O5kXfTy2AHjOMcnv+DWrSkosoOsm6FjhLSq0PWhfXbvKoW+GjA9QNcDt0
+ Ttiz9uuytY70Kf1bukgP+awhzLdaAeFUadBJgM4S6lQ0OZvHb5+8N2dLLs38XPbmNvj3
+ +IAynAmMyoMumoyrZwLS3K/sEJq1KNi9wzlKVsgMSy8No3+TFhkCWYQcmlGM/e3M8tXk
+ 754uh9M6NKyvIt1grBJfjy3FyXO+xmDuzSArOLsSLb97jkd6E5M1qS12p14BcENU+oVH
+ ocoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371653; x=1797976453;
+ d=1e100.net; s=20260707; t=1797371651; x=1797976451;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
- b=vm9jKU9zLfnuETvMN4PbNsQfg38mHovqEzZkGDeLP7AX2XDHs+2lCaHNTGqgfZQfQ+
- cFFy8KGxcXR8Tpt0L4ZKyfqSdwQGkkVgdfsqXExVfOjWybLwv/t4UDFvD22TGW/SNu0B
- J36QfK4Gj93U78WeSWKcYrJRE8gHTrvCxIZlwQKPCTAny24EPXzyeJFAhiLdEcIyNhFu
- xxAnpEGzM4YHKyGzFKl7CQP5bQnR/Si34vW7eolFyXkqGbg2EuGhHk4Gbach9EM/vUBW
- nGtqQdaVbbm5MeSndBGANRHmfPpHzv/Jv3rj/MO/AniteUPwYVWZyLrLg6sIQuOTg626
- LHOg==
+ bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
+ b=jMu5XXpn+rQjkwEAmP2zNlPkx8Z2zJxRjcbsjMHEAzJxBU6cxAJ2gX0JnqlQT7Zo+7
+ xh7humK0bcldv2FDj0nrEYPJ6IimQghHhhRctUlq/ua6aiDifcJ/FHtiT3yrAN7jb4s/
+ XxH3b0rpGizlF6DA6m4bFISP8JmRmi6yjf6uUoXZnCMbFIWe0rp0ObjtXBJcwbxDKy6v
+ khteJtHIyKBMP2fGK6No+jp3maXuyrSvw3pvg2QVporl4YpKEoVxLOdb+UvNh+laSzXP
+ AtSLjEkH/5yz2V7beYY+xNki0Kp2Jh7i/Uzu0kpK0HL4VV7clq9bKoauWuza0nQBLLiK
+ ckUg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHH8aSEd6dNTETeV9ULgMLw9IEna/cFBp8msgxp8DWYmuNKbolAnkvIn/Xi90wP5jD+koQbRjnp45A=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH723w3mtIcgb1x4jegeGW4akAeeJFTgRtS+fS/kwhFpeM7Tk0N
- Hm06VUMreEfowIGJ+M4dAJ79/ZBiU/hMm+w4SPl/dqytJEOL125OkeP7NCQJTzSZ22utBvDWqJE
- hFNzP5AiSH93r4w==
-X-Received: from ilax3.prod.google.com ([2002:a92:d303:0:b0:552:f0ad:7d64])
+ AL+hErGPOlz710VU2aVzFuWNZSQNeRe0Kl0CZooPrgdHOepk+Anh1XJIU7bfSOkF3x/nERHFMtemdS9mob8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGDQqlJUBhP3bHFiIN+SvRnn41IjMhZK4bcEp5rgQCPu0NIVw8u
+ oSFjeCv0UPxUVqDVObwLVElY211hLqxHYFCicChFVCua2m1dgejXeTMShB4qUceiusWOlwFJlOo
+ XTqWY4TpYASsClA==
+X-Received: from ilnv4.prod.google.com ([2002:a92:c804:0:b0:53c:f2dd:1e17])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:81c9:b0:71a:fb4b:a99b with SMTP id
- 006d021491bc7-71ff0434898mr86984eaf.45.1797371652564; 
- Tue, 15 Dec 2026 13:54:12 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:49 +0000
+ 2002:a05:6820:83d8:20b0:71b:bfdb:69c5 with SMTP id
+ 006d021491bc7-71f69c4bae6mr363579eaf.53.1797371651528; 
+ Tue, 15 Dec 2026 13:54:11 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:48 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-4-dmatlack@google.com>
-Subject: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
- restore config space
+Message-ID: <20261215215406.985352-3-dmatlack@google.com>
+Subject: [PATCH v3 02/20] PCI: Add accessors for the saved configuration space
+ header
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -99,42 +99,155 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read the configuration space header saved by the PCI core with
-pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
-instead of reading pci_dev.saved_config_space[] directly.
+Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
+and change the configuration space header that pci_save_state() saved,
+and use pci_saved_config_set_dword() in pci_std_update_resource() instead
+of writing pci_dev.saved_config_space[] directly.
 
-The PCI core is changing how it stores a device's saved configuration
-space, and saved_config_space[] is going away.
+The PCI core is about to change how it stores a device's saved
+configuration space, so code outside the PCI core must stop accessing
+saved_config_space[] directly. Export pci_saved_config_get_dword() for
+amdgpu, which writes the saved header back by hand after a reset.
+pci_saved_config_set_dword() is only needed inside the PCI core.
+
+For now, both accept only DWORD-aligned offsets within the header and
+are backed by saved_config_space[].
 
 No functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/pci/Makefile       |  3 +-
+ drivers/pci/pci.h          |  2 ++
+ drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
+ drivers/pci/setup-res.c    |  4 +--
+ include/linux/pci.h        |  1 +
+ 5 files changed, 63 insertions(+), 3 deletions(-)
+ create mode 100644 drivers/pci/saved-config.c
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
-index 95e288327e45..db133cbde761 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
-@@ -2947,13 +2947,13 @@ static ssize_t smu_v13_0_6_get_gpu_metrics(struct smu_context *smu, void **table
+diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
+index e8d003cb6757..55a32db2566f 100644
+--- a/drivers/pci/Makefile
++++ b/drivers/pci/Makefile
+@@ -5,7 +5,8 @@
+ obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
+ 				   remove.o pci.o pci-driver.o search.o \
+ 				   rebar.o rom.o setup-res.o irq.o vpd.o \
+-				   setup-bus.o vc.o mmap.o devres.o
++				   setup-bus.o vc.o mmap.o devres.o \
++				   saved-config.o
  
- static void smu_v13_0_6_restore_pci_config(struct smu_context *smu)
- {
--	struct amdgpu_device *adev = smu->adev;
-+	struct pci_dev *pdev = smu->adev->pdev;
- 	int i;
+ obj-$(CONFIG_PCI)		+= msi/
+ obj-$(CONFIG_PCI)		+= pcie/
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 8fc4b18738bf..f703a00a3e41 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+ 						   u16 cap);
  
- 	for (i = 0; i < 16; i++)
--		pci_write_config_dword(adev->pdev, i * 4,
--				       adev->pdev->saved_config_space[i]);
--	pci_restore_msi_state(adev->pdev);
-+		pci_write_config_dword(pdev, i * 4,
-+				       pci_saved_config_get_dword(pdev, i * 4));
-+	pci_restore_msi_state(pdev);
- }
++void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
++
+ #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+ #define PCI_PM_D3HOT_WAIT       10	/* msec */
+ #define PCI_PM_D3COLD_WAIT      100	/* msec */
+diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+new file mode 100644
+index 000000000000..8c0addc496c4
+--- /dev/null
++++ b/drivers/pci/saved-config.c
+@@ -0,0 +1,56 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Saved configuration space.
++ *
++ * pci_save_state() saves a device's configuration space header, and
++ * pci_restore_state() writes it back. Code that needs to read or change the
++ * saved values in between uses the accessors below, so that it does not
++ * depend on how the PCI core stores them.
++ */
++
++#include <linux/pci.h>
++
++#include "pci.h"
++
++static bool pci_saved_config_valid_off(unsigned int off)
++{
++	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
++			     !IS_ALIGNED(off, sizeof(u32)));
++}
++
++/**
++ * pci_saved_config_get_dword - get the saved value of a 32-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ *
++ * Only the configuration space header can be read with this, i.e. @off must
++ * be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
++ *
++ * Return: the value of the register saved by pci_save_state(), or 0 if @off
++ * is not valid.
++ */
++u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off)
++{
++	if (!pci_saved_config_valid_off(off))
++		return 0;
++
++	return dev->saved_config_space[off / sizeof(u32)];
++}
++EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
++
++/**
++ * pci_saved_config_set_dword - change the saved value of a 32-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ * @val: value to save
++ *
++ * Only the configuration space header can be changed with this, i.e. @off
++ * must be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
++ */
++void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val)
++{
++	if (!pci_saved_config_valid_off(off))
++		return;
++
++	dev->saved_config_space[off / sizeof(u32)] = val;
++}
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 376f09630a4a..539d276c1248 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -102,7 +102,7 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
+ 	}
  
- static int smu_v13_0_6_mode2_reset(struct smu_context *smu)
+ 	pci_write_config_dword(dev, reg, new);
+-	dev->saved_config_space[reg / 4] = new;
++	pci_saved_config_set_dword(dev, reg, new);
+ 	pci_read_config_dword(dev, reg, &check);
+ 
+ 	if ((new ^ check) & mask) {
+@@ -113,7 +113,7 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
+ 	if (res->flags & IORESOURCE_MEM_64) {
+ 		new = region.start >> 16 >> 16;
+ 		pci_write_config_dword(dev, reg + 4, new);
+-		dev->saved_config_space[(reg + 4) / 4] = new;
++		pci_saved_config_set_dword(dev, reg + 4, new);
+ 		pci_read_config_dword(dev, reg + 4, &check);
+ 		if (check != new) {
+ 			pci_err(dev, "%s: error updating (high %#010x != %#010x)\n",
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index c77bfcc1d759..a8075a246b18 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1541,6 +1541,7 @@ int pci_load_saved_state(struct pci_dev *dev,
+ 			 struct pci_saved_state *state);
+ int pci_load_and_free_saved_state(struct pci_dev *dev,
+ 				  struct pci_saved_state **state);
++u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off);
+ int pci_platform_power_transition(struct pci_dev *dev, pci_power_t state);
+ int pci_set_power_state(struct pci_dev *dev, pci_power_t state);
+ int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state);
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
