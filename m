@@ -2,43 +2,133 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A8C606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5FCD606A31D
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/mVJ2FS
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWyC3cAU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d93oVigG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEF9410EDE3;
-	Tue, 15 Dec 2026 22:30:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1F2310EDD4;
- Tue, 15 Dec 2026 22:30:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8EE69436B9;
- Tue, 15 Dec 2026 22:30:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551CD1F00936;
- Tue, 15 Dec 2026 22:30:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797373817;
- bh=vYE3rjMG26SFoyOHPldrrI5tuHSM8Gm+rQmFp/nYgUs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=K/mVJ2FSddegbtOULd5NmPbHCUGM13qS3G8ZqWRmA8lh3b6+BSrTYfg3ZLZWZLAA+
- LXlDc+kFmqMRVmr3i/8VZQsculg9rJGsWG7TZU41+YwqHbck00Tb+lVHCV1sTsCxtJ
- vXFA56aI9E87oslO+r/Ph1xi9swOrx8jntbfYKA+cf5NeWnTSZ91kD6Meb5LPLN/Uc
- Svm0mimLQ0QgFDlktNHY/GPQTSKeDNHFExfajy5kgyHMU8/1/d+O8hrUuRSOIypcv1
- r9wD/eTM67nnnoVDFRiMiKQcyRm/33H9D82RIMbLRpahXVfMYW50q93v/T9TftpQa8
- aWEGkxVrDrV1Q==
-Message-ID: <sashiko-outbox-271521@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
-To: =?utf-8?b?VHJ1bmcgTMOq?= <8@tle.id.au>, amd-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215221300.49296-1-8@tle.id.au>
-References: <20261215221300.49296-1-8@tle.id.au>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3C589112378;
+	Tue, 15 Dec 2026 22:38:03 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA25810EDDD
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:51 +0000 (UTC)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BFLGhem1982919
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:date:from:message-id:mime-version
+ :subject:to; s=qcppdkim1; bh=UwaIIvV8gpWFktElJ8JYbJuD4SnEchkTEym
+ xUA1N1Os=; b=nWyC3cAUqB7Fi4/7xYz/SL871jSckt8MOIgkN3WkOfZ4DtPV8CT
+ EEpvEebo78TCOCcYv6eyawteXLGJ9uiFYvYZM5ZJ7kxnN/o/cfdXTZSyLpNJuhW3
+ EuPe1/sYiwQ0GAWpILnAqQm/5vD+ZhAQBH1VwNAKHn4cLtuh6M2Jt3DRTJm3gUHz
+ FF5LTt1eyFcAUhxsM2YqetUEpGsDo0irn/Jd5wJaNQnaeNaXEqIewpxG74alzi/E
+ y79TSUAVbm34HMb1Ti6ru5+h4FaMfcGMsc3fZwTSWh0XXjNBnyFC/D3YavLc78GK
+ con1YiVqFLiHKJMJmsR6UeJMmDT+O2GITgQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
+ [209.85.214.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh0c63e-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 22:37:51 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id
+ d9443c01a7336-2f0651873abso16178625ad.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:37:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797374270; x=1797979070;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=UwaIIvV8gpWFktElJ8JYbJuD4SnEchkTEymxUA1N1Os=;
+ b=d93oVigGWRs6VAX6xUMDoJmt9MiEFiQfmTjYTCFY4OUD3l+vxpdOqQgRnAPKSmPFW3
+ hAbpkHXoYz7/iuZj0oFRfcFcQvtCbFLwXceZqrpX7wXmVxQ0tdxBbTr/ZGSWjyPFfk9/
+ Xz67ACe2Nz91H5Jx4Ogtoiepekfj8I6LNApEmb79SFUiNUBOagO6VmXo8C/BgjUNpVDq
+ fg0VI+qIR0/szcdmyS5hTfPX0Vv65598Vpx0M2edUvzsqxaPYiD1D7RmWMiMdXo+w8om
+ VyMf3ZqfUrwSdDuyoAt8ZqbKeoGkAmw1y1HFyEcZP5UrdXE80XyKyhPeg/AVVdbNJgGq
+ YIQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797374270; x=1797979070;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=UwaIIvV8gpWFktElJ8JYbJuD4SnEchkTEymxUA1N1Os=;
+ b=U3wsSedSxIpILsQuCi2JYktfFMj9aTyuRRZEpTxbQ2Nqpt75zp+Ko0Lr3YUPNxOvVz
+ 7g/un7VF9LKMh34QJrs/RLkfXrzgl9eYKf4VqYUqAH5V/Nh3Dn9qC9DD1tUztBzDvLqs
+ EAqL9Hj1OnRr5GfaKEgwsxIqjghfLIp26KaAnvHFAxS32h0489RuLF5w9Lxn3b930++6
+ hSZYj3X0ZYpw2vn86CiLdAyE5E94G+Mz+7PwgrmRzJcCO70ucX3/qCavGhwu0gdIM7vO
+ EB4RcYHnlFiMyr2BmRDAmeGqMIIO5iLCYix/El+GHVPBO0384tRN1l8ndVLO/e6PkmCC
+ JxAg==
+X-Gm-Message-State: AB4q+uHWu72eIS2mdleabvDSTZlO9ZxWf1ZLM9AxZB8L6EG+WeLZD/9y
+ xC5KD7eaFamgpby1SyYSVJc6mdDjQpLouSDKywTpwP3zG1f+Ym/o/EIicjATTp3yzuLPDgnP+51
+ ddY1B8r1sFrU4lDayPvN22uJJa7acCq+KjmXmXhIRbDUI3/K7ZRIaEfO6URhNgPud4NLilrFco+
+ KQVsA=
+X-Gm-Gg: AZFdTZeGlcPuDxmrdfl3sv3FMPt9S+QMgMP+chNMA67iGUNJqQbiG/sU2fcsF6Fow8h
+ nXwqx67sfoUS2Vf++arzZisRjZ2olVCYjE/MhWr3Cm6Hws3QX4e0fvPfCNu/VxwTd5pvJx3pMVU
+ k21q4WxEL1k/OAoqBznuBpAOZTeWxh7D1PtTCpv9E6UrcxSAv5Xj/Igr5uQ41GfO0lsymUrOr97
+ HhmC5amGYxZdkfqUNmkKFkgOeeKWPJVramFh5e1AM3X6PGBsq3o2jR7m5Ml1J4QX0PbGeLmtOA7
+ yngd/xADZWOpPdyx7Ct8DRKjK0JDHxCxvbsmHv90yFHisCKpFxZLVQ8iB1xpufzu7Cs+swjWVUP
+ 9mYs5O/eCqzXexCcJUufsZHzMuAtv/Lr56k5ZBOw7g1NupYxVTberQeD667k8hsbBgpwo4L3lSO
+ 79NukD4Xmbkc6JrYvSQP0/TkJQn6yQ7iFLGIXU9MJ7VGVLJ4UlvPqFSruSIYy3
+X-Received: by 2002:a17:903:3204:b0:2df:a4d8:57ad with SMTP id
+ d9443c01a7336-2f51f2f85dbmr5615655ad.72.1797374270529; 
+ Tue, 15 Dec 2026 14:37:50 -0800 (PST)
+X-Received: by 2002:a17:903:3204:b0:2df:a4d8:57ad with SMTP id
+ d9443c01a7336-2f51f2f85dbmr5615465ad.72.1797374269984; 
+ Tue, 15 Dec 2026 14:37:49 -0800 (PST)
+Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net.
+ [67.168.198.145]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f5095e4b3asm28605295ad.8.2026.12.15.14.37.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 14:37:49 -0800 (PST)
+From: Rob Clark <robin.clark@oss.qualcomm.com>
+To: dri-devel@lists.freedesktop.org
+Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ Jiwoo Kim <arpe1618@gmail.com>, Connor Abbott <cwabbott0@gmail.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK), 
+ linux-kernel@vger.kernel.org (open list),
+ linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK),
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Philipp Stanner <phasta@kernel.org>, Sean Paul <sean@poorly.run>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>
+Subject: [PATCH 0/7] drm/msm/gem: Various VM_BIND fixes
+Date: Tue, 15 Dec 2026 14:37:31 -0800
+Message-ID: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:30:16 +0000
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfX+RaVOgxFTQGR
+ F7NJG/pZ6T/WLSujQjjvqgYHYCDA7Pu26RztMbTpIm5ySvXp2SBXTJ7Om98oe63a2E9x/eZgUTL
+ PlZn3v/ziJQP5A6l4qLgKDgWEDWYyZRIp9b8N0OjhC88Lo45bWaM6fUx4XcN+t1RpSkkv3RfopR
+ dsMSVRt0XJeapuBbttLkdAUUyVLlQY0EiGqimdy34AlYvZ7ZAse5ME7oCUV7KSwR5RgznQQNw3Q
+ JpjQ8SAdCfPINcIeYAxCcyT2CwmM+qQOy1jJ6ldPHpuqooMHBKZuTlgm/WOLB2IWDr1nJN3ar7N
+ TJ8ze707xa3x33laXPLPVDFGxfRr8RSc0+71pzZ1pw2Hn+2NGavlNSUn1nz9spFQGTjI/SGSBDt
+ kHsIVIf5q8qog0cP7bRlVPjVRn15dOWe4Bod5jWmfNG8Y5KUIol/7wf/TN0ZxD3uKIUOi3ObMHr
+ TGPPgeiV0UtjhoabJrg==
+X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b21c13f cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=I43Fi3qS6dOzkz3fjb4A:9
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfX0D18M/rI8IHu
+ gH1IBp//3xINVt349Mw0wvKOhrYd6F0xYRToFndEB2o9sRRSYjahOraa0ytb/D4kZyMeWqvRYH9
+ fIFNHatxEvK2tsxOXG9xPesF7WmtYkE=
+X-Proofpoint-ORIG-GUID: 6joHiZr_qSQDEkGWCbcZ7c9Yp7Q8tjYA
+X-Proofpoint-GUID: 6joHiZr_qSQDEkGWCbcZ7c9Yp7Q8tjYA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150090
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,137 +139,35 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: amdgpu_pci_shutdown() skips MP1 unload for SMU
-  13/14 on PowerNV
-- [Low] drm/amdgpu: missing Fixes tag for commit a3a09142f43c
---
+The first two patches are small additions to dma_fence/sync_file used
+later in the series.
 
-commit b6cd9a5881c053695d88897b9aae43d10ff9e9d7
-Author: Trung L=C3=AA <8@tle.id.au>
+Jiwoo Kim (1):
+  drm/msm/gem: Reject VM_BIND of _NO_SHARE objects of other VMs
 
-> drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
->
-> Background, for those who have not met these machines: OpenPOWER systems
-> (IBM POWER8 and POWER9 servers, and the Raptor Talos II and Blackbird
-> desktop boards) run Linux on bare metal as the "powernv" platform. Their
-> firmware is OPAL, not a BIOS or UEFI. Two things about it matter here:
->
->  - It does not run a video option ROM. The GPU is posted by amdgpu.
->  - When the machine is restarted, a card in a PCIe slot is neither power
->    cycled nor reset. It reaches the next kernel in the state the previous
->    one left it in.
->
-> The result is that on these machines a Radeon card works after a cold
-> boot, but gives no picture after any restart ("reboot"), until power has
-> been removed. The machine itself boots normally. amdgpu fails to probe:
-> on a Navi 23 (RX 6600 XT), the MODE1 reset it does on init is refused by
-> the SMU.
->
->   amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
->   amdgpu 0000:03:00.0: MODE1 reset
->   amdgpu 0000:03:00.0: GPU mode1 reset
->   amdgpu 0000:03:00.0: SMU: valid command, bad prerequisites msg_reg: 2 r=
-esp_reg: fd
->   amdgpu 0000:03:00.0: GPU psp mode1 reset
->   amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff, =
-read: 70000 exp: 80000000
->   amdgpu 0000:03:00.0: PSP firmware loading failed
->   amdgpu 0000:03:00.0: hw_init of IP block <psp> failed -22
->   amdgpu 0000:03:00.0: Fatal error during GPU init
->
-> The first line shows that the card was not reset: its PCI command
-> register still has bus mastering enabled (0544). After a cold boot it
-> reads 0140.
->
-> The cause is in the shutdown path. amdgpu_pci_shutdown() sets mp1_state
-> to PP_MP1_STATE_UNLOAD, so the SMU is sent PrepareMp1ForUnload on every
-> shutdown and restart. That leaves the SMU waiting for the platform to
-> reset the GPU. PC firmware does that on a restart, so the next kernel
-> finds a fresh card. OPAL does not, so the next kernel finds the SMU still
-> unloaded, and the SMU refuses the reset.
->
-> If the driver is unbound before the restart instead, which does not send
-> PrepareMp1ForUnload, the same reset on the next boot succeeds:
->
->   amdgpu 0000:03:00.0: enabling device (0140 -> 0142)
->   amdgpu 0000:03:00.0: MODE1 reset
->   amdgpu 0000:03:00.0: GPU mode1 reset
->   amdgpu 0000:03:00.0: GPU smu mode1 reset
->   amdgpu 0000:03:00.0: GPU posting now...
->   amdgpu 0000:03:00.0: SMU is initialized successfully!
->
-> The unload is already skipped for a GPU that is passed through to a
-> virtual machine, where restarting the guest does not reset the GPU
-> either. A restart under OPAL is the same situation on bare metal, so skip
-> the unload there as well.
->
-> Resetting the slot afterwards is not an alternative. With the GPU in the
-> failed state, an EEH recovery of its slot completes, but the reset on
-> init then fails with the SMU not responding at all.
->
-> Tested on a Raptor Blackbird (POWER9, OPAL) with a PowerColor RX 6600 XT,
-> on 7.3.8: with this change, the GPU probes after a plain reboot, with the
-> command register still reading 0544.
->
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5056
-> Signed-off-by: Trung L=C3=AA <8@tle.id.au>
+Rob Clark (6):
+  dma-buf/dma-fence: Add cleanup helper
+  dma-buf/sync-file: Allow split allocation/initialization
+  drm/msm/gem: Split sync_file alloc/init
+  drm/msm/gem: Fix leaked obj in error path cleanup
+  drm/msm/gem: Move unusable status under the VM's lock
+  drm/msm/gem: Add VMA map_fence
 
-[Severity: Low]
-This fixes a warm-reboot probe failure introduced when PP_MP1_STATE_UNLOAD
-was added to amdgpu_pci_shutdown().  Should this include:
+ drivers/dma-buf/sync_file.c       |  30 +++++-
+ drivers/gpu/drm/msm/msm_gem.h     |  46 +++++++--
+ drivers/gpu/drm/msm/msm_gem_vma.c | 154 ++++++++++++++++++++++++------
+ include/linux/dma-fence.h         |   2 +
+ include/linux/sync_file.h         |   2 +
+ 5 files changed, 195 insertions(+), 39 deletions(-)
 
-  Fixes: a3a09142f43c ("drm/amdgpu: put the SMC into the proper state on re=
-set/unload")
+-- 
+2.56.1
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_drv.c
-> index 9c14008720063..154bca583ca61 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-
-[ ... ]
-
-> @@ -2613,7 +2632,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
->  	 * unfortunately we can't detect certain
->  	 * hypervisors so just do this all the time.
->  	 */
-> -	if (!amdgpu_passthrough(adev))
-> +	if (!amdgpu_passthrough(adev) && !amdgpu_no_platform_reset_on_restart())
->  		adev->mp1_state =3D PP_MP1_STATE_UNLOAD;
->  	amdgpu_device_prepare(dev);
->  	amdgpu_device_suspend(dev, true);
-
-[Severity: Medium]
-Should this skip PP_MP1_STATE_UNLOAD on discrete SMU 13/14 GPUs?
-
-On MP1 13.0.0, 13.0.7, 13.0.10, 14.0.2, and 14.0.3, smu_disable_dpms()
-returns early without disabling DPM features, relying on PrepareMp1ForUnloa=
-d.
-Skipping it leaves those cards in a high-voltage, high-temperature state on
-warm reboot (for example, in Petitboot or a kernel without amdgpu).
-
-Unlike SMU 11, those ASICs can recover from PrepareMp1ForUnload without a
-platform reset because their init-time MODE1 reset uses the debug mailbox
-(DEBUGSMC_MSG_Mode1Reset), added in 29b1b0b06def ("drm/amd/pm: use debug
-port for mode1 reset request on smu 13&14").
-
-For the same reason, smu_reset_mp1_state() already sends PP_MP1_STATE_UNLOAD
-on driver unload for discrete MP1 >=3D 13.0.0 since d76c66c6ad83 ("drm/amd/=
-pm:
-send unload command to smu during modprobe -r amdgpu").  Restricting this
-bypass to MP1 < 13.0.0 would avoid regressing SMU 13/14 on warm reboot.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215221300.4929=
-6-1-8@tle.id.au?part=3D1
