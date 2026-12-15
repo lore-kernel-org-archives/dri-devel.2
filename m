@@ -2,131 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185D0606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C11606A6AA
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j3lBDMGn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QyInSfxF
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nisbPVHd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77D4410E733;
-	Tue, 15 Dec 2026 08:52:19 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 782D310E6D8
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:52:08 +0000 (UTC)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF6nGuf1748712
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:52:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=; b=j3lBDMGnNBbgvh/F
- CK1XrxyyIq/ytZMWDEiYTDm7hDHy/0vbhAETmE+oXJgBs+BOzEjfbrhDXgyZiSIE
- 6jPVTUGysCuRH7Xa9t8DeUQ0Vf8slmP92HsTqtKpNatkB1igDevIc0XcFnVe/Pm/
- nwRbznljhExBaS+SBwlGvOhwwr2kDGcU8SIEhLdAgAkvI/kqNOXNJfjmPhw4lImz
- IbR8iWNvMa4BJpu3RfP+GN/kgUbnpMnPhFE1OZHAsiDr4EDyTgfbQwmT7/I6qGvT
- eRl9+fFdCcO/EwJxn59vxC29AkGwxpjfAT9P7/CX91cMu16ZCCO7jd7oWy9NGYn8
- wrYI4g==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma0fy4-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 08:52:07 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-38a4824d836so352436eec.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 00:52:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797324726; x=1797929526;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=;
- b=QyInSfxFRmIk914YU9jSdXFqCbRGFE2K1uIUFLxVLH3Zw7CkvSZ8RF5oqRb5NiD1Fp
- DaUnQJHdurfddg+CgKvFDmeF69Vydk2+poZLMgrYwpcSMQo6Pt0U0WtX170rHlTAx5fE
- 4hgiJ1LJBfb+GmJCfZM0FrnHAqR5l7nGQw/jI7lKurMmbTy/9AUZeJ+eDWe+dg9QOJDe
- 2XtPlvU0wQIWPIUh87fmp88sgFhU/STRpgp/cONPJGvoIFybLDRTq4L9+dwsci0PO2LT
- C/+QWvBwLu4POONHqbis6IbQwTYe9ITCj6DBvyi01Lw3i3dXNrHXBBeXGsR+YmzEkTHJ
- qPgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797324726; x=1797929526;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=;
- b=HLcawxVgVQM/mEMZu+8AD+1ghkDW0FmMtxuM/oF/zKRDMkiPgRIoInGaKqzvmXTTDF
- d0YyPABSAz1vRxD/pJYobtz/lLA7jAO2n3IDgoM7Da25QclfN4MwxCLqOKxq6no8h3IR
- vETpQtlQpvUFK8i3voH/Dfix8zk+8rJcFIBb0FVyGmGior92H746WtfCREVuQ+PfWUaO
- sWFyVQF05EAnnRVc8c5HzJAOXlq2ezjqlEsfnX8eQQhIw9bfNmo/z+fxQofJ5GRKOZth
- pLwspp6GO/xYfi7JVO3nqTf4zDuBBovHtSrIzIV31s08Hw6SJQ/bqs9bld69Hi6/36Lq
- N/rg==
-X-Gm-Message-State: AB4q+uGWCFB27d4o4hL4849owj9S7ij2eOrVXArzdePEGDrsTVWY9FgY
- GQzttj126YByIyirXfSeU7SYw/QPFaWUWYmxYIv+iF176/AJqZu2xzcy7J9vgr/riMG1gUTqGpP
- ZarROys7W0u4HoY/Fd3i39wrY+oj5ZSIzIpYA9X7XQFNzqRwlAKKVyd0tp0phroF9OnbyNFc=
-X-Gm-Gg: AZFdTZe1p5kKc0rS3xsknnEON5AlukqPTS63jRcq0UuhdrspOb3AVf+8aKw7rzJpGpj
- 6eJtLpoKzMXsgqshrNPey3kJ8+Az07lnBNI6bhXgFXT9QYYN1gRjXIbI/HiRdqnkss8vBiOKMtH
- 3jw1OMqamBMxFv5yKM4a+deXRrig/jjeg1E2804XHhndX0tJWwA5St8xJMmyxptCc1DkFFn+sfV
- Jsr+ICGH/gFExHAxbMZHmnI1KyHXaoyynA5944BkOgNtqrSXepDKUWzR0VzQxYNgqDeHTTHFies
- Kv5FCVBb4MJxmUJhUQw+LsD40Cn/UMfZ+bAgvEqYh0u+jGTA5ckJMAHuWUlzAjiI0qkq3g2LED6
- LhOGPUpodXBmP7SQo2G7bQVHh52zqtWSRrEoMBE0P1H0FP27KnHIIik4yd+b3dkNCp94XJ+7rvZ
- ni+epmg09IbUjofc2If4TbseILmHyE/hVJAv2ITqA1
-X-Received: by 2002:a05:7300:8ba9:b0:387:27c3:7fae with SMTP id
- 5a478bee46e88-389fc9756d3mr10878902eec.30.1797324726182; 
- Tue, 15 Dec 2026 00:52:06 -0800 (PST)
-X-Received: by 2002:a05:7300:8ba9:b0:387:27c3:7fae with SMTP id
- 5a478bee46e88-389fc9756d3mr10878879eec.30.1797324725534; 
- Tue, 15 Dec 2026 00:52:05 -0800 (PST)
-Received: from YUANJIEY2.ap.qualcomm.com (i-global254.qualcomm.com.
- [199.106.103.254]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a41a9308esm3002547eec.28.2026.12.15.00.52.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 00:52:05 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:52:00 +0800
-From: yuanjiey <yuanjie.yang@oss.qualcomm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v2 4/6] drm/msm/a6xx: free the preemption and
- pwrup_reglist buffers on destroy
-Message-ID: <ayD_sKHHlL97UG0f@YUANJIEY2.ap.qualcomm.com>
-References: <20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com>
- <20261215-dpu_unbind_rebind_display-v2-4-c54133fdf882@oss.qualcomm.com>
- <sashiko-outbox-270217@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 40E1C10FC9C;
+	Tue, 15 Dec 2026 08:55:25 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012012.outbound.protection.outlook.com [52.101.53.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D298A10E243;
+ Tue, 15 Dec 2026 08:55:18 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GFFS5Q5zySNLn5adhBbBqYzyE7gKxOue3V6RTQwbNex2EpJaHcBTmHdQqL4FEuEE+Eco2zuS63RrK89lkgpERccz20E9zBYMt4BN/JicsQ0HpeS5e32IPFr2YK7v6r3jJXRjdXFXC/9NVL2SOt71tiL3FgV7+UsWHwNR2wdvTAPKYAoSf4yCC/dgMykr9B9kNmloER5wGetLeH7qWb6AVl1oRaSYPcp12e9zWRqdMYFrJvM6dtFaTtj99B6akHR8ruKBRwYspF0rbGKh7yztqnP363b1hkhdWGKi/fZ+DQURI/2/4RzKJSn6v9JMB9OF1IE2RpQFk7Oy02utLe6N7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xTPEoOMb+5443JO1Kxlo+8YSxzBDDiF7VIhxxSZ9DbY=;
+ b=mm2jNgaF2L0EOfnzFz6Az0yhbZw0Co1jsJdvhMQmd1OQM3kRaadd5wlHA6gXj/2E9NIhnRWG/rX6izGKz+lRa2b6ou5uEK1ubXTcNvxfJti6Oj3pNG4BR2V7h7j5ZJuNE3pZ4ZNI3UwiUXQLmM28PRuYapx2oGLtHInLoKMxPdsVTcKf/OQwqd18+PSIWKv/rf05xH/pxS2iHqJCuN32YdqtLts2fQKpQ9J+UMKIF5Npam6eSYwOpEzFAscyKFlx8MrwFfYMyLB7585T+mrNG0vUmpAAcFiKDoZM+RVNHY75+1ypmVjn1yqpmK3mQRJ6W3WyaA75yGLcCFJwjwm1uw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xTPEoOMb+5443JO1Kxlo+8YSxzBDDiF7VIhxxSZ9DbY=;
+ b=nisbPVHdiARWhK/5I9JTJtWpufuzk6Yu57StJP6N1jRnIlFQIGriMVNIJx9043kK7clGgarIFNJEqEy1zaFnoaS5+Q/XAznD6+UwyT/nxceYJMujMouMr/sTDhRpx3QCgcC7QkMTP33uWKtjhVUQWHKSMvVi8Mf05tymTG0fqTM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by IA1PR12MB6482.namprd12.prod.outlook.com (2603:10b6:208:3a9::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Tue, 15 Dec
+ 2026 08:55:16 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
+ 08:55:14 +0000
+Message-ID: <b43f9a26-ab81-4d03-b660-2f1ae5dcd6f2@amd.com>
+Date: Tue, 15 Dec 2026 09:55:09 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 6/7] drm/prime: drm_gem_prime_handle_to_dmabuf() cleanup
+To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Daniel Almeida <daniel.almeida@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ open list <linux-kernel@vger.kernel.org>,
+ "open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b"
+ <linux-media@vger.kernel.org>,
+ "moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b"
+ <linaro-mm-sig@lists.linaro.org>
+References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
+ <20261214201546.1569466-7-robin.clark@oss.qualcomm.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261214201546.1569466-7-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0399.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:cf::8) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-270217@kernel.org>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNSBTYWx0ZWRfX1EZJOMIY4PX+
- jwrm1qEBM5LjC2ZOw6Tc8hzMlHKwkmrTXM98Gn7fU+eRXoRqYofUqYta1mQVjlBkpvq30BbKiPX
- nzNjI4tNta0+r6An63eN4P4kY9YpCXU=
-X-Proofpoint-GUID: 5L7HsNKmY0wAnbM5pZesTWlEcXHCu2kL
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b20ffb7 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=V9B4jxtMo4bz0mkpIjAA:9
- a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=scEy_gLbYbu1JhEsrz4S:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNSBTYWx0ZWRfXyIAp6BX3p/2l
- w6SXqZIwBmDSwZsSHZ0Z/DLLHy+SBfWsfqlndLdW0yYPLfeXw9rodUK33Ofy2sB/ynoguv5voll
- /MBouKu3QnXvEYn4I5elokeNDfv6uRCY/jyV5GlfdpZ+MqCXwQC2qWJn7Ovh8GnLqUzEV1lA75h
- 3/+1JfudarSQ+TAze4bsB7O/GwEXhQuo5+d2z6bQeb0VYTmp9Xd7hPiBsx3sHxp66tvt26NCUu/
- 0j9Lf3erJDYEdUGNBTRJhd5sF+kqzQlv0rPbCnBQzPWfdDkWd4boimPN1FN+6W6Ux8DS90b+Kh3
- 5u2w+DgYStSamMooKFb/UjqcF6C6NcOaQC6mScN/v3d7CnUiIUlBoHzwAlKAOtnlWAlDHGJvCcV
- aqExAizdKpgPTff0fC0MsLBz4Jl7TuwQm5sdlBGLOQGLtDeU0lONIB+O7CWbgJQTeKS8Z8sQfom
- EngXhqcAmG2znsiMwBA==
-X-Proofpoint-ORIG-GUID: 5L7HsNKmY0wAnbM5pZesTWlEcXHCu2kL
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
- adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150035
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|IA1PR12MB6482:EE_
+X-MS-Office365-Filtering-Correlation-Id: b30417a1-47cf-45c8-f860-08df5a892264
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|23010399003|366016|4143699003|11063799006|56012099006|22082099003|18002099003|261021123027099003|261102123227099003|261028144727099003|261102130727099003|261009223027099003|261022105027099003|261009221227099003|261021121427099003|261026140227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 2e5241a6k0vWbt33MU3XWg9sbu7Gsi+ODs3qIJJKiNTas+r5cIXtxfVzNL5CFmOH6kC2YkJgA0tEEJpcKvlNTnP3pkwYYcfzddkpuSUUpZE8HsPpdPb58VyxyqxU8Gie34MB/FAY7oBcCAhIBOpDd8t9rPuG4vxqthH/Ue5UScF2N3ohXxYKxHmemJpkvQ/OCashQhi9lf4FCEy/c2LE12rjeDX2D5uQQDjFmaVgUN/2NWrmKzYj2qHqI5gkDpij5aQwI3Arr/sd5KXisPds0VnTGamjtwxhHSnDYzWP1BeLYz6oxQuHcznCejDOzJCy4qfsYcTn+s8ZKJ04AV0BnPYXzHB+l/rg8lT9jTR4dKdMmTAHCwNjgM05KJh17koxPpgiJPxer7+woWv6H/XRjQa+Y161arPUu6sZxpWy4ozeZtU4a28a0fLZyRpssvoImJio3GcVSDqKk0PWAeEwJoMDmjqBsPsNq4us63Y0qiIvJjD0FPiRKSDAD5C+xBGmrF/g8l4NOJlYB7EuE/VC34iFWG1Bbc6IoyCBdW0hNnOXDenY1gEMYzE5PNAHa9f7gsAMDOAYfIGEzOP379jXnr11XCTv74PEEI20YIT4FYPKJJd11gQ95aLCTqrwRIL9y2Kc+YtHQRMxjXfnSfM9nsm0yoMZkCRtDRFK6ytuP0M=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(261021123027099003)(261102123227099003)(261028144727099003)(261102130727099003)(261009223027099003)(261022105027099003)(261009221227099003)(261021121427099003)(261026140227099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WWt2Qks0WUpQZU9SalR4YnZsTlZua1k1bGxTVGtKdHRUak9QdlBpMzJBK01r?=
+ =?utf-8?B?MmdIV1l4c21QMDFXN0NJTng5ekNra0w0czc0TnhOaE14QUYvUXYzT1NMaG9G?=
+ =?utf-8?B?MmhGYnBqc01UQVl4TVMzZUp3L0tpVU4zZXVPQVRHaE4wOFBaODc5c1EyV1lR?=
+ =?utf-8?B?TXdYS3FJZFFvbWVobm1jTXcvSEdvQmJEeEI4MGwzdnAzeDdhSUNHRmFwcmJK?=
+ =?utf-8?B?blp4M3VWcXdZM1VGeWJtQmZKam5nRUE1QmpwczhrUFZWeUxLYVpJL1BBdmtU?=
+ =?utf-8?B?MzVSdjNsbXlRcXdabkNOem5rYkpldFBFNjFRUW1FM1IyWjFUL0RtUGRoRUJx?=
+ =?utf-8?B?ekxaQVMyUFFuUXp2dUxHclVOQzAveVAwSk03cEZuZWFzZmhGbXh0VDBLdDdG?=
+ =?utf-8?B?dFAzWHVtNXEwU01nRmhtTFZnZmlTZ1lQZzRlUzl5Ykl5eEo1eEJjc20wNnFM?=
+ =?utf-8?B?bjZ0bktMSlh6T2tsVk9kL1A1QkU2eUh5S1RCSjZMYVRCM0oyQm1kVE14K1lq?=
+ =?utf-8?B?cVhZaFRmQjlCT1lXVEdaMTl4RjhkRUlDd2ZCUGJySXdJaDZHWlIyNmE3cFlR?=
+ =?utf-8?B?cW1LOXNCcHliN2ZTK2F1b1ZWV3NIVEdQalJ2bFplK3JveHZRbDNsU2pLcmtt?=
+ =?utf-8?B?VlF1cUhYR2p4TC8xVHg0Zyt6WDREcEFWa1lvRG1nYkNqWHBqSCtyK0ZGSlBm?=
+ =?utf-8?B?TS83ZS9obzBFY01HejlBVWRZRFlTRTRueis0ZytlUm56aHJ4WTNqN3NJdGR4?=
+ =?utf-8?B?bHlOeTBmWjBEQmRHQkdoWG5HcWo4NldkS3hEN21xUXM0RlVhRjZDMkZYWHU3?=
+ =?utf-8?B?eUdia1lqeHpVUW5hUUdCQTVSbzMyUklPNVhlZkFTZmg5dFZCUUZCYUNWR0U3?=
+ =?utf-8?B?L2NURWxidHZWTFkzTDJ6QU9RYkg2cVBXem1qVWM1T2JGaVVESVlFTXozNE4v?=
+ =?utf-8?B?bnlTWXZlNExpb0JLNDk0NmQxblFXS0xqeWhWTWlkNVFyMjFCd042Zk85Y2Zt?=
+ =?utf-8?B?bnpuWTFmRHNPSFZuR0NRYmFjb3pZZTFFS05ncUx6ZUJ2MjIzZXhRK1RhWXB6?=
+ =?utf-8?B?TTNxYmdwY0k2cG91eGV3dnkxS25jUkw4V1NwZkNqTzRhdnhmaVdXVmY5TzdE?=
+ =?utf-8?B?cWJoZzdBQndaMFlJd0EvR3ozK1lqdk5OS2JpQ0t6ZzdIejBjaEFVYURvSkpt?=
+ =?utf-8?B?aHdnMTJ2eTRoMXFIYVl3NUx4SGVhZFZ2cXh1MUU2YTVHUHcveEd0bldFaldH?=
+ =?utf-8?B?aU9pY3ExNUhYeTZWeEI5amRoU0libEpjbzNnZmhHUmNTNDFVMndUVzR1cHZS?=
+ =?utf-8?B?K1BVZm5EWjZSWmQyS2JKV2N3YlN1cUk2eHJ0U1g5NGJ0UnpzSVh2ZFJ1Y2xn?=
+ =?utf-8?B?dE0vdjRkcGxYWm9Wem1NWU1UVGRUVkVqU3ZMSnJGekpJaDR5eWVXNVBRRWZN?=
+ =?utf-8?B?d3NIV3UyYlJobUxIbUVqQjJLc3U4b0RaT2xLdkU2WXp1bWxOZzdyTVkzTm5m?=
+ =?utf-8?B?bmw1cm1qTWZkWFAwZktNc2ZOTVdqKzJJamxIV3NSYnhXZit2ZUJHamtydXpl?=
+ =?utf-8?B?VlNxckJWbW1PNTViREViN1RNWDZncGNiSDhnV0trc2lxZVdSUXFkb1R4SFhy?=
+ =?utf-8?B?VENxNnFpbFZ4NVdJaDZFb1ArWDZOMUFyRkIyUVp2V3N5QXNJMHp2Y0pPVGl2?=
+ =?utf-8?B?YU9DOUhpTklIbWl4WFZ0bGc1WE42bHB2NnVvOHdycjFrUnU5T1Y1Q3p5RjRq?=
+ =?utf-8?B?TUdIVUp6T0w0Y1VIcHZDUUZuSnNpN01Vb1ZmMGJBZDBaUFNoQWUwYzRYek96?=
+ =?utf-8?B?WEF1bDAxQVd6ZHBSelpLY1JBT2Fjd0c5SHJva2NHYWE1U2tKSkhkcFMwTGpH?=
+ =?utf-8?B?enk4YXZDeVdwa1hXS0drY3RhSEZUR2JQdDFTN3orOXR6S09kcWROUFFld1py?=
+ =?utf-8?B?SXlOMWFSNUF4Z2ZDbjZxNzB1Rys1b0dIWkpKNVZZYkxjSHg0S0dOZVZ5K2g1?=
+ =?utf-8?B?dVN2WitKeFQwaWF4YllOWEZWREhMNkxpdHNjeVB1anFxTjZ2a0ExSGplUm05?=
+ =?utf-8?B?MlJ4VSthcWRkcEtyM29rZ0dIN0NXTUhsY2dCNDVSWnRlWC9pVTViaEI0eC9j?=
+ =?utf-8?B?dTZoSVhobytlRkNvbmpISmgvVFE1ZlViN1pPNy83VXk5MUZpRjRZZFRhOXZr?=
+ =?utf-8?B?TVlzdHZnS0h0ZFg0cmRQK0ZWdkJFNEhMOUFFbXNDRTNCYngra0cxQ3dzVzlC?=
+ =?utf-8?B?NWZ2WUxWZlRPYXZoWGgvOU9FZS9OT2NPZzA4MWFGUGtCZlJmNU9OTzUzZEpo?=
+ =?utf-8?Q?zjI6uaYWSbLv9gNyP0?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b30417a1-47cf-45c8-f860-08df5a892264
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:55:14.5840 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fqcsfmlrGGQcjOj0LTqjw+9iV6F6BIXViRW8F4qj96RGRU0lXfl+w3mk4tir/Td2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6482
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -138,132 +139,116 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 08:33:25AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/msm/a6xx: a6xx_destroy() frees BOs while worker and IRQ
->   are still active
-> --
+On 12/14/26 21:15, Rob Clark wrote:
+> Use cleanup helpers to simplify error paths.
 > 
-> commit 98e6962edbf79e0cae21d36d98f3aeef899f82b1
-> Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+> Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+> ---
+>  drivers/gpu/drm/drm_prime.c | 56 +++++++++++++------------------------
+>  1 file changed, 20 insertions(+), 36 deletions(-)
 > 
-> drm/msm/a6xx: free the preemption and pwrup_reglist buffers on destroy
-> 
-> This commit frees all preemption buffers and shuts down preempt_timer in
-> a6xx_preempt_fini(), calls it alongside releasing pwrup_reglist_bo in
-> a6xx_destroy(), and avoids re-allocating pwrup_reglist_bo in
-> a6xx_ucode_load().
-> 
-> > diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-> > index 32d09626d379d..dfdcf6c99f0b4 100644
-> > --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-> > +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-> 
-> [ ... ]
-> 
-> > @@ -2364,6 +2367,8 @@ static void a6xx_destroy(struct msm_gpu *gpu)
-> >  	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
-> >  	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
-> >  
-> > +	a6xx_preempt_fini(gpu);
-> > +
-> >  	if (a6xx_gpu->sqe_bo) {
-> >  		msm_gem_unpin_iova(a6xx_gpu->sqe_bo, gpu->vm);
-> >  		drm_gem_object_put(a6xx_gpu->sqe_bo);
-> > @@ -2376,6 +2381,8 @@ static void a6xx_destroy(struct msm_gpu *gpu)
-> >  
-> >  	msm_gem_kernel_put(a6xx_gpu->shadow_bo, gpu->vm);
-> >  
-> > +	msm_gem_kernel_put(a6xx_gpu->pwrup_reglist_bo, gpu->vm);
-> > +
-> >  	a6xx_llc_slices_destroy(a6xx_gpu);
-> >  
-> >  	adreno_gpu_cleanup(adreno_gpu);
-> > diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> > index 1ce224a347cc2..35f6204f47619 100644
-> > --- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> > +++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> > @@ -368,8 +368,18 @@ void a6xx_preempt_fini(struct msm_gpu *gpu)
-> >  	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
-> >  	int i;
-> >  
-> > -	for (i = 0; i < gpu->nr_rings; i++)
-> > +	if (a6xx_gpu->preempt_timer.function)
-> > +		timer_shutdown_sync(&a6xx_gpu->preempt_timer);
-> > +
-> > +	for (i = 0; i < gpu->nr_rings; i++) {
-> >  		msm_gem_kernel_put(a6xx_gpu->preempt_bo[i], gpu->vm);
-> > +		a6xx_gpu->preempt_bo[i] = NULL;
-> > +		msm_gem_kernel_put(a6xx_gpu->preempt_smmu_bo[i], gpu->vm);
-> > +		a6xx_gpu->preempt_smmu_bo[i] = NULL;
-> > +	}
-> > +
-> > +	msm_gem_kernel_put(a6xx_gpu->preempt_postamble_bo, gpu->vm);
-> > +	a6xx_gpu->preempt_postamble_bo = NULL;
-> >  }
-> >  
-> >  void a6xx_preempt_init(struct msm_gpu *gpu)
-> 
-> [Severity: Medium]
-> Can recover_worker() still access the freed preemption and pwrup_reglist
-> BOs while a6xx_destroy() is tearing them down?
-> 
-> When a preemption is in flight at unbind, adreno_unbind() calls
-> adreno_system_suspend(), which times out with -EBUSY, resumes the DRM
-> scheduler, and still proceeds into a6xx_destroy() with the GPU active.
-> timer_shutdown_sync() prevents preempt_timer from re-arming, but it does
-> not flush gpu->recover_work or stop gpu->worker, which is only destroyed
-> later in adreno_gpu_cleanup() -> msm_gpu_cleanup().
+> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+> index c1b7b0621807..aee587c78ce2 100644
+> --- a/drivers/gpu/drm/drm_prime.c
+> +++ b/drivers/gpu/drm/drm_prime.c
+> @@ -432,47 +432,37 @@ struct dma_buf *drm_gem_prime_handle_to_dmabuf(struct drm_device *dev,
+>  			       struct drm_file *file_priv, uint32_t handle,
+>  			       uint32_t flags)
+>  {
+> -	struct drm_gem_object *obj;
+>  	int ret = 0;
 
+While at it I think setting ret to zero is now unnecessary as well and we have automated checkers who complain about that.
 
-I think this is a separate, pre-existing issue rather than something introduced
-by this patch. this should be fixed by other new patch.
+Apart from that it looks good to me,
+Christian.
 
-Thanks,
-Yuanjie
+> -	struct dma_buf *dmabuf;
+>  
+> -	mutex_lock(&file_priv->prime.lock);
+> -	obj = drm_gem_object_lookup(file_priv, handle);
+> -	if (!obj)  {
+> -		dmabuf = ERR_PTR(-ENOENT);
+> -		goto out_unlock;
+> -	}
+> +	guard(mutex)(&file_priv->prime.lock);
+> +
+> +	struct drm_gem_object *obj __free(drm_gem_put) =
+> +		 drm_gem_object_lookup(file_priv, handle);
+> +	if (!obj)
+> +		return ERR_PTR(-ENOENT);
+>  
+> -	dmabuf = drm_prime_lookup_buf_by_handle(&file_priv->prime, handle);
+> +	struct dma_buf *dmabuf __free(dma_buf) =
+> +		drm_prime_lookup_buf_by_handle(&file_priv->prime, handle);
+>  	if (dmabuf) {
+>  		get_dma_buf(dmabuf);
+> -		goto out;
+> +		return no_free_ptr(dmabuf);
+>  	}
+>  
+> -	mutex_lock(&dev->object_name_lock);
+> +	guard(mutex)(&dev->object_name_lock);
+> +
+>  	/* re-export the original imported object */
+>  	if (obj->import_attach) {
+>  		dmabuf = obj->import_attach->dmabuf;
+>  		get_dma_buf(dmabuf);
+> -		goto out_have_obj;
+> -	}
+> -
+> -	if (obj->dma_buf) {
+> +	} else if (obj->dma_buf) {
+>  		get_dma_buf(obj->dma_buf);
+>  		dmabuf = obj->dma_buf;
+> -		goto out_have_obj;
+> -	}
+> -
+> -	dmabuf = export_and_register_object(dev, obj, flags);
+> -	if (IS_ERR(dmabuf)) {
+> -		/* normally the created dma-buf takes ownership of the ref,
+> -		 * but if that fails then drop the ref
+> -		 */
+> -		mutex_unlock(&dev->object_name_lock);
+> -		goto out;
+> +	} else {
+> +		dmabuf = export_and_register_object(dev, obj, flags);
+> +		if (IS_ERR(dmabuf))
+> +			return dmabuf;
+>  	}
+>  
+> -out_have_obj:
+>  	/*
+>  	 * If we've exported this buffer then cheat and add it to the import list
+>  	 * so we get the correct handle back. We must do this under the
+> @@ -481,16 +471,10 @@ struct dma_buf *drm_gem_prime_handle_to_dmabuf(struct drm_device *dev,
+>  	 */
+>  	ret = drm_prime_add_buf_handle(&file_priv->prime,
+>  				       dmabuf, handle);
+> -	mutex_unlock(&dev->object_name_lock);
+> -	if (ret) {
+> -		dma_buf_put(dmabuf);
+> -		dmabuf = ERR_PTR(ret);
+> -	}
+> -out:
+> -	drm_gem_object_put(obj);
+> -out_unlock:
+> -	mutex_unlock(&file_priv->prime.lock);
+> -	return dmabuf;
+> +	if (ret)
+> +		return ERR_PTR(ret);
+> +
+> +	return no_free_ptr(dmabuf);
+>  }
+>  EXPORT_SYMBOL(drm_gem_prime_handle_to_dmabuf);
+>  
 
-
-> CPU0                              CPU1
-> adreno_unbind()
->   adreno_system_suspend() -> -EBUSY
->                                   <softirq: a6xx_preempt_timer()>
->                                     msm_trigger_recovery()
->                                       kthread_queue_work(recover_work)
->   a6xx_destroy()
->     a6xx_preempt_fini()
->       timer_shutdown_sync(...)
->       msm_gem_kernel_put(...)
->       preempt_bo[i] = NULL
->                                   recover_worker()
->                                     a6xx_recover()
->                                       ...
->                                       a6xx_preempt_record_reset()
->                                         preempt_bo[i]->size <-- NULL deref
->     adreno_gpu_cleanup()
->       msm_gpu_cleanup()
->         kthread_destroy_worker(...)
-> 
-> This causes a NULL pointer dereference on a6xx_gpu->preempt_bo[i]->size
-> and use-after-free writes through the unmapped vmap pointers.
-> 
-> In addition, gpu->irq is registered with devm_request_irq() and stays
-> enabled throughout a6xx_destroy(), so a6xx_preempt_irq() ->
-> a6xx_preempt_trigger() can still dereference unmapped BO vmaps and
-> program unmapped IOVAs into active CP hardware.  Because
-> adreno_system_suspend() calls resume_scheduler() on -EBUSY, the DRM
-> schedulers and ring hangcheck timers also remain active until
-> msm_gpu_cleanup() tears down the rings.
-> 
-> Disabling gpu->irq and draining gpu->worker and the ring schedulers
-> before freeing the BOs would close this teardown race.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com?part=4
