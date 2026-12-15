@@ -2,115 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AE4606A31D
-	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1A5606A331
+	for <dri-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=lechnology.com header.i=@lechnology.com header.a=rsa-sha256 header.s=default header.b=emN61GhS
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=H2EGlzDv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D772810E8DC;
-	Tue, 15 Dec 2026 14:08:28 +0000 (UTC)
-Received: from galaxy.gendns.com (galaxy.gendns.com [66.235.175.158])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD95810E8DC
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 14:08:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=lechnology.com; s=default; h=Content-Transfer-Encoding:Content-Type:
- In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
- :Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
- Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
- List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
- List-Archive; bh=q+K8LQbq8w55q4cxLZqnYXVevEpJ5cl0V9h8DY25BFk=; b=emN61GhSr8iQ
- w5wEznW9jQa0PrYsJPxTZfA9bYipnQSbKMGHdQyxZ2CyAv56m8oYhm/ukf9yXANTihvmLlK+EUivs
- r43/GdVQAvkPmigJRQzF6qKAVoT8ZZNy4vr08LoYBFLHZRLDzwypF6Gsv8az60NNnjlAYtOiEHb9m
- WOrUfYs4AM4lf+qrJW0qdliUNllzEUhEkxWsWVcHdLj8A2ZHhCbq1IVOHceNCKvJGcJk9cDL2kl2E
- UT+Lk746y8nu18hcO/Ika4kpdS6r9mPIrnPoYsIQgJijAijVbJEk2zuYboFTwcj6bcrBZbw0AWS5O
- 8kHgnV9rkNSKzlGd8q2vIg==;
-Received: from ip98-183-112-25.ok.ok.cox.net ([98.183.112.25]:33484
- helo=[192.168.1.143])
- by galaxy.gendns.com with essmtpa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
- (Exim 4.100.3) (envelope-from <david@lechnology.com>)
- id 1xdTCY-0000000FHyw-2Ta5; Tue, 15 Dec 2026 09:08:21 -0500
-Message-ID: <c5609811-b139-4199-bc3d-6cc149302610@lechnology.com>
-Date: Tue, 15 Dec 2026 08:08:20 -0600
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E1C310FF60;
+	Tue, 15 Dec 2026 14:11:14 +0000 (UTC)
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
+ [91.207.212.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C90E810FF60;
+ Tue, 15 Dec 2026 14:11:07 +0000 (UTC)
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+ by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6BF6YBN4003296; Tue, 15 Dec 2026 14:10:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=dk201812; bh=LjlKydom9pC3Us0wjPIaeOg
+ KTZ4c809dlVeMNNvryE8=; b=H2EGlzDv80AS3kvSYSzbH73vaJhQiCIpEVmEEBX
+ HU5g+VlnbdchW9uot9vG/5o01H39lQ84vG4kjZdD4vfS5PbXtHwaS9q2CJAqYoZj
+ AmMruFsFUWrmM6pB06m3f1ycO43/IuXgI95efAP07S63YdgA/3m0ykAyuVE98Rsa
+ TzSa07+1hfkbXogvKcCowtGkQsq9UxqW9BjfUhhOUURhGDkYOIZEFMzFDjOvnET7
+ 9+KsJWCj7Ue8UjvIytQrupHaJkAv2rPXWtx3/Oh8ALcgBpR7PMPU72upEfbPCYf7
+ tfVs8PzPH0D4nyFf+mECycvoEVIUSB4KM1Odrz14Xkxfuag==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwjf4r-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Tue, 15 Dec 2026 14:10:59 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 14:10:55 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Subject: [PATCH v4 0/3] drm/imagination: Relax padding requirement for
+ output only DEV_QUERY IOCTL
+Date: Tue, 15 Dec 2026 19:40:35 +0530
+Message-ID: <20261215-output_only_ioctl-v4-0-e66fa74df5d0@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 4/9] drm: Use designated initializers for spi_device_id
- arrays
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Michael Walle <mwalle@kernel.org>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>,
- Iker Pedrosa <ikerpedrosam@gmail.com>, Alex Lanzano
- <lanzano.alex@gmail.com>, dri-devel@lists.freedesktop.org,
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-References: <cover.1795002467.git.ukleinek@kernel.org>
- <5486432120db4d9081d1586ac528c41ce16f3cc5.1795002467.git.ukleinek@kernel.org>
-From: David Lechner <david@lechnology.com>
-Content-Language: en-US
-Autocrypt: addr=david@lechnology.com; keydata=
- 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
-In-Reply-To: <5486432120db4d9081d1586ac528c41ce16f3cc5.1795002467.git.ukleinek@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - galaxy.gendns.com
-X-AntiAbuse: Original Domain - lists.freedesktop.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - lechnology.com
-X-Get-Message-Sender-Via: galaxy.gendns.com: authenticated_id:
- davidmain+lechnology.com/only user confirmed/virtual account not confirmed
-X-Authenticated-Sender: galaxy.gendns.com: davidmain@lechnology.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFxKIWsC/4XNTQqDMBCG4atI1k0x8Tdd9R6liJmMGrBGTAwV8
+ e6N7kqhLt8P5pmVWJw0WnKLVjKh11abIUR6iQh09dAi1So04THPGWcZNbMbZ1eZoV8qbcD1FCQ
+ XNTCVlzIj4W6csNHvw3w8Q3faOjMtxwvP9vWf5hmNqWpAIgolS4C7frUO4QrmRXbO81OCB0LEM
+ q9FjKks5A+RnBJJIECoTIIoEsDsi9i27QPNxm+2OQEAAA==
+X-Change-ID: 20261215-output_only_ioctl-cb29ac1d68b5
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, David Airlie <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, Brajesh Gupta
+ <brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1947;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=jpOlR4FrXLye3vpx6nf93LZCb0Jz0USXhQVJsLSshQQ=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrIUptbi0YlDAuUnDmJvMATVdFaYZi4Gf+4P1j4
+ 8XWx3TQ2fqJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayFKbQAKCRDQJndZfgLx
+ cFj3D/4r/D4GhgIGyqRPvaysdkdT/dTkqMWwe2yTMsIezSwttXY4C30tZFjSJhkeBif6j9E0FYn
+ S9PK136WJJ39ODmzo1fj+mmf7m6idiBUyOqADfrSTMc2QPW8/BcosXKaTXQSYwWkMDhEfu3aory
+ XyzmucwYeOyDWNXiQxXBqSY1y1sOuCxH+8uvfgxL7dawMYkswY0Ncy2QHJw5Oo9/7Xp0wqC84Da
+ AKyMHcbaQR8ZIKc1WeeamRjzygQ93Onkd8WhhnNQArMHaWYa5sXNpn373CNyb45n0tzVApBTsLp
+ 7kcleD2dg+7O0e2CHk0Mks/uLtOOio1/vpG6+Qt4ZqGXfd4Fdi4DtkaRpaFIrUFjHL+16eCXJRA
+ H8+dyKWzj9SDH/tb7urpguv8A+WibDNT9wFF+JXod/khLymRQuNMmbx3rKnaRfdsKpXbzWgXpuY
+ rhovbHy+8BVuAfZOd0cpLAwHWwk/CbDZjIcpQ3EwVQ6F6IcpChU+DxFyD1F+oPNTtA8T9VAYuag
+ +cHuyDp9SJ3xTrOxmWnPWWXvg/QJymjv3Ve2AccpklSfLG7MPf3yHtVKGU8VkY98KH21WMi9mEk
+ kJJC5rjqONjA3PF6xWawnNrt2C378vH0jDNsavFlFNuSsa5a7ZoJWDu+dsj8FU9QIjEYa1uMU+x
+ HYDcrx9wxQ7vXmQ==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b214a73 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=VwQbUJbxAAAA:8 a=r_1tXGB3AAAA:8 a=bC-a23v3AAAA:8 a=CQj461ePjVDZif4WjUgA:9
+ a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: XSP36ql8F4YVraA7V2pWdSJRGBWU4Q2I
+X-Proofpoint-GUID: XSP36ql8F4YVraA7V2pWdSJRGBWU4Q2I
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX3uz+Y3r3YriL
+ 8f1lonlPHsFquDFjZwLRz2upF2P0J1ILKZdbEak3bysmruoI04aRN1T4h2GIJbHHdThgtJI2tdH
+ h7KGP5v1oeY9nUxorInlltskBE53QKpbFZfJDmxKjVdOa2UHGRXqAjTwkAeLv/YA2UAuL/wZSmj
+ wbgNjflQc+5Zzx2C2jnEhY+u/ejJV1RAbdYY89RxVZW0Q8v4P67pO6KcpD/lV8VhzP3gDN8ZVZ6
+ kin0AuQcaN3b86/o2Z5Z3dR8g/tCKDi/9uugsoDdsHJNCAcKeU80y32l1DXBZWQPU77IoC3AHOK
+ l2PNfbeG023X6GKPwZhmO2muSLnwEL2aTR2DaE85QJWkDEf7fhjqlOcZB/kpp9YZyGkRVblwcye
+ ++5LLOlig+Wq/1F/WSm5CLcxkceaeazDt37tTbyQTzmZeUJaLYpTaa8zHOLDR3UPRq0hhqYaL89
+ V1enycZ61FJGU2Q38PQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX8y/qTkp7R2Ai
+ Z5AEq+JUgAeVDQd/50IqnArV6u67XHA91CpReDK8uB3kFsw3igKAMmA6TDKJx33UAVab6s2UdS/
+ FDc3FCMLN56104SuW7Qws7jFvvIpU00=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,17 +104,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/18/26 6:08 AM, Uwe Kleine-König wrote:
-> Named initializers are better readable and more robust to changes of the
-> struct definition. This robustness is relevant for a planned change to
-> struct spi_device_id replacing .driver_data by an anonymous union.
-> 
+Update zero-initialized padding field requirement on input parameters
+for output only DEV_QUERY IOCTLs.
 
-Reviewed-by: David Lechner <david@lechnology.com>
+FW info DEV_QUERY IOCTL is not included in any released kernel yet.
+
+Reference to an earlier attempt to enfore zero padding field
+requirement for all cases is in
+https://lore.kernel.org/dri-devel/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com/.
+
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+Changes in v4:
+- Fix extra UTF-8 in FW info query commit as pointed by Sashiko.
+- Link to v3: https://patch.msgid.link/20261215-output_only_ioctl-v3-0-c9d5bc973ce5@imgtec.com
+
+Changes in v3:
+- Update fixes tag for GPU info DEV_QUERY as reported by Sashiko.
+- Fix return type for FW info DEV_QUERY as reported by Sashiko.
+- Link to v2: https://patch.msgid.link/20261215-output_only_ioctl-v2-0-90b6a90e4b7b@imgtec.com
+
+Changes in v2:
+- Restrict dropping zero-padding field validation requirement to output
+  only DEV_QUERY IOCTL as reported by Sashiko.
+- Update return value for FW info DEV_QUERY IOCTL after dropping zero
+  padding field check as reported by Sashiko.
+- Update expectation on query info DEV_QUERY IiOCTL params as reported
+  by Sashiko.
+- Link to v1: https://patch.msgid.link/20261215-output_only_ioctl-v1-0-dfcbee9db8cc@imgtec.com
+
+---
+Brajesh Gupta (3):
+      drm/imagination: Relax zero-padding requirements for DEV_QUERY IOCTL
+      drm/imagination: Relax padding field expectation for FW info query IOCTL
+      drm/imagination: Relax padding field expectation for GPU info query IOCTL
+
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ drivers/gpu/drm/imagination/pvr_fw.c  | 9 +--------
+ include/uapi/drm/pvr_drm.h            | 9 +++++----
+ 3 files changed, 7 insertions(+), 13 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261215-output_only_ioctl-cb29ac1d68b5
+
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
+
