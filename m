@@ -2,66 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A78C606A322
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3345C606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PyzuXlFC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec8pNox3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 30ADE10FF4C;
-	Wed, 16 Dec 2026 05:46:20 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F1FDA10F695;
- Wed, 16 Dec 2026 05:45:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797399908; x=1828935908;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=sOHjIXz3SSNRmCPaGPeSnSleUM3MXgFdaWWyeWQB/sk=;
- b=PyzuXlFCQl9PmqSNCnyQzQtHmJyqBxtIE9K3zp7ZmdbHUkO4+DLQ9UrD
- Kjm3CS5Fus9OgcP9iVTb7JKaU33ybgQBloAf2gfr1MyTcA7fM1sSVAOYv
- x05XP574vHiDGybWhn3qfrSoRSIEoah/vxuYcY7s64JffMRVDPHFSqN8p
- Fre3rRpvWY3wE9mXRxjrrUxShib9qhACHtAQerN3P7fBR8brk2ihYyyF2
- uiFm3kLkvxr64oibnJv60Y5c7MPl72BB1FGC2KMfQH3B0QSd/7UcJwCiS
- TRGF2zDUayk/XM716CGVQrrJem0+TKAhVIJJhpGQtC0SB38WaLqVJ8dAZ g==;
-X-CSE-ConnectionGUID: h3hmv8fcRV6sVEOzxzzhPw==
-X-CSE-MsgGUID: OVHT1F8PRmiyNdknlB7Qkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354653"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354653"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 21:44:38 -0800
-X-CSE-ConnectionGUID: tZsT/yMbQiicyVKS4g6PUg==
-X-CSE-MsgGUID: tJ/DzTUfT++bgykj4eGITg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339246"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 21:44:37 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v9 23/29] drm/xe: Add per-device dependency scheduler for IOVA
- defrag finalize
-Date: Tue, 15 Dec 2026 21:44:23 -0800
-Message-Id: <20261216054429.1443990-24-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
-References: <20261216054429.1443990-1-matthew.brost@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D3D510FFA3;
+	Wed, 16 Dec 2026 05:46:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BE9C10FEF6
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:45:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 2B10744434;
+ Wed, 16 Dec 2026 05:45:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E625D1F01566;
+ Wed, 16 Dec 2026 05:45:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797399932;
+ bh=BWPZkRsqgytX82J3ry9wsENCJqTzhCeSDGnPhzVsWtA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=ec8pNox3HmCCfV2I4TWvTGIrqyBy1c0AtsoTs13cGftqBJX2q0QsSzETqCdYl77yl
+ 6HZIjnzBRLFAROx/++o6hewbS/ilDRTRA19z5o31doHFjDCiOUcJXIccJWbm5jjHi2
+ hpsRPfNxyi+xvxKZh/Fb+g8h/384bdb1GWdLILFYOTlzJWJNX5C71f6mNzQ4wDf338
+ 97rip8B+2PnMgk80vz0OOGtXMyxmosCAy5TfWqnuYOnEo1rQHxAHgtMc59kJHiSi2b
+ xJQvIL9n6QG6VF7GCUwWNY1Nzcz7v1//D42Mn2koNOCZpLp8FeHK+jIv9hsPd8IrhT
+ GEPeILDhFHCJw==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+Subject: [PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic pools
+Date: Wed, 16 Dec 2026 11:07:59 +0530
+Message-ID: <20261216053807.127524-30-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -77,152 +81,194 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A future patch performs the destination DMA mapping of a defrag move in
-two stages when the BO is IOVA mapped: a temporary contiguous mapping of
-just that changed pages used for the GPU copy, followed by a post-copy
-finalize step that tears that mapping down and links the new backing
-into the (transferred) IOVA reservation. The finalize step must run only
-after the GPU copy it depends on has completed, so it is dispatched as
-an xe_dep_job.
+Allocate shared buddy pages with alloc_cc_shared() and release them with
+free_cc_shared(), leaving sharing-granule rounding and memory
+transitions to the common helpers.
 
-Add a per-device xe_dep_scheduler dedicated to these finalize jobs,
-created in xe_bo_defrag_init() (after the migrate contexts are up) and
-torn down in xe_bo_defrag_fini(). No users yet; the job itself is added
-in a later patch.
+Return the usable allocation size through swiotlb_alloc_tlb() and use it
+for pool capacity and slot metadata. This allows SWIOTLB to use the
+extra space from allocation rounding.
 
-v4:
- -Gate dep scheduler creation on use_dma_iommu (Niranjana)
-v8:
- - Run the scheduler on a private ordered workqueue and drain it
-   before tearing the scheduler down (Sashiko)
- - Only create the scheduler if defrag is supported (Sashiko)
-
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 40 +++++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_device_types.h | 16 +++++++++++
- 2 files changed, 55 insertions(+), 1 deletion(-)
+ kernel/dma/swiotlb.c | 80 +++++++++++++++++++++++++++-----------------
+ 1 file changed, 50 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index f234f89146e2..f80526b6e968 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -31,6 +31,7 @@
- #include <trace/events/gpu_mem.h>
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 786954bc5e6a..14c5ecfad1dc 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -22,6 +22,7 @@
  
- #include "xe_device.h"
-+#include "xe_dep_scheduler.h"
- #include "xe_dma_buf.h"
- #include "xe_drm_client.h"
- #include "xe_ggtt.h"
-@@ -1553,9 +1554,24 @@ static void xe_bo_defrag_fini(void *arg)
- 	 * ghost, which eviction at unbind can't find. With the worker disabled,
- 	 * all such ghosts have already been queued for delayed destruction, so
- 	 * flush it to tear down the old tt's DMA mappings before the device
--	 * goes away.
-+	 * goes away, while the IOVA finalize scheduler can still signal the
-+	 * fences it waits on.
- 	 */
- 	flush_workqueue(xe->ttm.wq);
+ #include <linux/cache.h>
+ #include <linux/cc_platform.h>
++#include <linux/cc_shared.h>
+ #include <linux/ctype.h>
+ #include <linux/debugfs.h>
+ #include <linux/dma-direct.h>
+@@ -711,42 +712,49 @@ void __init swiotlb_exit(void)
+  * @bytes:	Size of the buffer.
+  * @phys_limit:	Maximum allowed physical address of the buffer.
+  * @attrs:	DMA attributes for the allocation.
++ * @alloc_size: Receives the actual allocation size on success.
+  *
+- * Allocate pages from the buddy allocator. If successful, make the allocated
+- * pages decrypted that they can be used for DMA.
++ * Allocate private or shared pages from the buddy allocator.
+  *
+- * Return: Decrypted pages, %NULL on allocation failure, or ERR_PTR(-EAGAIN)
++ * Return: Allocated pages, %NULL on allocation failure, or ERR_PTR(-EAGAIN)
+  * if the allocated physical address was above @phys_limit.
+  */
+ static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
+-		u64 phys_limit, unsigned long attrs)
++		u64 phys_limit, unsigned long attrs, size_t *alloc_size)
+ {
+-	unsigned int order = get_order(bytes);
+ 	bool cc_shared = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
++	unsigned int order = get_order(bytes);
+ 	struct page *page;
+ 	phys_addr_t paddr;
+ 	void *vaddr;
+ 
+-	page = alloc_pages(gfp, order);
+-	if (!page)
+-		return NULL;
++	if (cc_shared) {
++		vaddr = alloc_cc_shared(gfp, bytes);
++		if (!vaddr)
++			return NULL;
 +
-+	if (xe->mem.defrag.iova_sched) {
-+		/*
-+		 * Every finalize job has run by now, but the scheduler may not
-+		 * have freed the last ones yet. Nothing queues new jobs anymore
-+		 * and the workqueue is private to the scheduler, so drain it
-+		 * rather than tear the scheduler down with jobs pending.
-+		 */
-+		drain_workqueue(xe->mem.defrag.iova_wq);
-+		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
-+		xe->mem.defrag.iova_sched = NULL;
-+		destroy_workqueue(xe->mem.defrag.iova_wq);
-+		xe->mem.defrag.iova_wq = NULL;
++		page = virt_to_page(vaddr);
++		bytes = cc_shared_alloc_size(vaddr);
++	} else {
++		page = alloc_pages(gfp, order);
++		if (!page)
++			return NULL;
++
++		bytes = PAGE_SIZE << order;
 +	}
+ 
+ 	paddr = page_to_phys(page);
+-	if (paddr + bytes - 1 > phys_limit) {
+-		__free_pages(page, order);
++	if (paddr > phys_limit || bytes - 1 > phys_limit - paddr) {
++		if (cc_shared)
++			free_cc_shared(vaddr);
++		else
++			__free_pages(page, order);
++
+ 		return ERR_PTR(-EAGAIN);
+ 	}
+ 
+-	vaddr = phys_to_virt(paddr);
+-	if (cc_shared && set_memory_decrypted((unsigned long)vaddr, PFN_UP(bytes)))
+-		goto error;
++	*alloc_size = bytes;
+ 	return page;
+-
+-error:
+-	/* Intentional leak if pages cannot be encrypted again. */
+-	if (cc_shared && !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
+-		__free_pages(page, order);
+-	return NULL;
  }
  
  /**
-@@ -1595,6 +1611,28 @@ int xe_bo_defrag_init_early(struct xe_device *xe)
+@@ -757,15 +765,19 @@ static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
+  * @phys_limit:	Maximum allowed physical address of the buffer.
+  * @gfp:	GFP flags for the allocation.
+  * @vaddr:	Receives the virtual address for the allocated buffer.
++ * @alloc_size: Returns the usable buffer size on success.
+  *
+  * Return: Allocated pages, or %NULL on allocation failure.
   */
- int xe_bo_defrag_init(struct xe_device *xe)
+ static struct page *swiotlb_alloc_tlb(struct device *dev,
+ 		struct io_tlb_mem *mem, size_t bytes,
+-		u64 phys_limit, gfp_t gfp, void **vaddr)
++		u64 phys_limit, gfp_t gfp, void **vaddr, size_t *alloc_size)
  {
-+	if (xe_bo_defrag_supported(xe) && use_dma_iommu(xe->drm.dev)) {
-+		struct xe_dep_scheduler *iova_sched;
-+		struct workqueue_struct *wq;
+ 	struct page *page;
+-	unsigned long attrs = mem->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
++	unsigned long attrs = 0;
 +
-+		wq = alloc_ordered_workqueue("xe-iova-defrag-wq",
-+					     WQ_MEM_RECLAIM);
-+		if (!wq)
-+			return -ENOMEM;
++	if (mem->cc_shared)
++		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+ 
+ 	*vaddr = NULL;
+ 	/*
+@@ -777,8 +789,12 @@ static struct page *swiotlb_alloc_tlb(struct device *dev,
+ 		if (!IS_ENABLED(CONFIG_DMA_COHERENT_POOL))
+ 			return NULL;
+ 
+-		return dma_alloc_from_pool(dev, bytes, vaddr, gfp,
+-					   attrs, dma_coherent_ok);
++		page = dma_alloc_from_pool(dev, bytes, vaddr, gfp, attrs,
++					   dma_coherent_ok);
++		if (page)
++			*alloc_size = bytes;
 +
-+#define XE_BO_MAX_IOVA_DEFRAG_JOBS	16	/* Picking a reasonable value */
-+		iova_sched = xe_dep_scheduler_create(xe, wq, "xe_iova_defrag",
-+						     XE_BO_MAX_IOVA_DEFRAG_JOBS);
-+#undef XE_BO_MAX_IOVA_DEFRAG_JOBS
-+		if (IS_ERR(iova_sched)) {
-+			destroy_workqueue(wq);
-+			return PTR_ERR(iova_sched);
-+		}
-+
-+		xe->mem.defrag.iova_wq = wq;
-+		xe->mem.defrag.iova_sched = iova_sched;
-+	}
-+
- 	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
++		return page;
+ 	}
+ 
+ 	gfp &= ~GFP_ZONEMASK;
+@@ -787,7 +803,8 @@ static struct page *swiotlb_alloc_tlb(struct device *dev,
+ 	else if (phys_limit <= DMA_BIT_MASK(32))
+ 		gfp |= __GFP_DMA32;
+ 
+-	while (IS_ERR(page = alloc_dma_pages(gfp, bytes, phys_limit, attrs))) {
++	while (IS_ERR(page = alloc_dma_pages(gfp, bytes, phys_limit, attrs,
++					     alloc_size))) {
+ 		if (IS_ENABLED(CONFIG_ZONE_DMA32) &&
+ 		    phys_limit < DMA_BIT_MASK(64) &&
+ 		    !(gfp & (__GFP_DMA32 | __GFP_DMA)))
+@@ -817,9 +834,9 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+ 	    dma_free_from_pool(NULL, vaddr, bytes))
+ 		return;
+ 
+-	/* Intentional leak if pages cannot be encrypted again. */
+-	if (!cc_shared ||
+-	    !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
++	if (cc_shared)
++		free_cc_shared(vaddr);
++	else
+ 		__free_pages(virt_to_page(vaddr), get_order(bytes));
  }
  
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 3c6c09401f74..9daec7120b6b 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -41,6 +41,7 @@
+@@ -834,8 +851,9 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+  * @gfp:	GFP flags for the allocations.
+  *
+  * Allocate and initialize a new IO TLB memory pool. The actual number of
+- * slabs may be reduced if allocation of @nslabs fails. If even
+- * @minslabs cannot be allocated, this function fails.
++ * slabs may be reduced if allocation of @nslabs fails, or increased to use
++ * allocation padding. If even @minslabs cannot be allocated, this function
++ * fails.
+  *
+  * Return: New memory pool, or %NULL on allocation failure.
+  */
+@@ -865,7 +883,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
  
- struct drm_pagemap_shrinker;
- struct intel_display;
-+struct xe_dep_scheduler;
- struct intel_dg_nvm_dev;
- struct xe_cpu_bind;
- struct xe_ggtt;
-@@ -364,6 +365,21 @@ struct xe_device {
- 			 * @mem.defrag.lock.
- 			 */
- 			unsigned int suspended;
-+			/**
-+			 * @mem.defrag.iova_sched: Dependency scheduler used to
-+			 * run the post-copy IOVA finalize job for defrag moves
-+			 * of IOVA-mapped BOs. The job tears down the temporary
-+			 * copy-step IOVA mapping and links the new backing into
-+			 * the (transferred) reservation once the GPU copy that
-+			 * its dependencies gate has completed.
-+			 */
-+			struct xe_dep_scheduler *iova_sched;
-+			/**
-+			 * @mem.defrag.iova_wq: Ordered workqueue private to
-+			 * @mem.defrag.iova_sched, so it can be drained of
-+			 * finished jobs before the scheduler is torn down.
-+			 */
-+			struct workqueue_struct *iova_wq;
- 		} defrag;
- 	} mem;
+ 	tlb_size = nslabs << IO_TLB_SHIFT;
+ 	while (!(tlb = swiotlb_alloc_tlb(dev, mem, tlb_size,
+-					 phys_limit, gfp, &tlb_vaddr))) {
++					 phys_limit, gfp, &tlb_vaddr, &tlb_size))) {
+ 		if (nslabs <= minslabs)
+ 			goto error_tlb;
+ 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+@@ -873,6 +891,8 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		tlb_size = nslabs << IO_TLB_SHIFT;
+ 	}
  
++	nslabs = tlb_size >> IO_TLB_SHIFT;
++
+ 	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+ 	pool->slots = (struct io_tlb_slot *)
+ 		__get_free_pages(gfp, slot_order);
 -- 
-2.34.1
+2.43.0
 
