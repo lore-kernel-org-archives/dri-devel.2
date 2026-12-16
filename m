@@ -2,126 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90799606A68C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99290606A32F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ufYDZuGR
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=evn3R1gI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 083D210E1E6;
-	Wed, 16 Dec 2026 12:07:47 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012034.outbound.protection.outlook.com
- [40.93.195.34])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C632710E031;
- Wed, 16 Dec 2026 12:07:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D97E810E928;
+	Wed, 16 Dec 2026 12:10:51 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012069.outbound.protection.outlook.com [40.107.209.69])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2801D10E928;
+ Wed, 16 Dec 2026 12:10:46 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o/ZWjZumDsTgfQVTMP7h83dU52KUWP3FlqS6hHonKzSQj7HUwnHc277AN0XicuXbH6Oha54km1bJbL8GhUA2hJ0qe2BBD/yQNaS8jw7DBih2s4AJu1mV6h3jEgf3ogvEahtXFM1CCRZs49cgQCV5iT3X6iWLpp0MWmijLWgzJPsXDh3L0MQzA0evsxmsG6SuuzoRS8fehbfy0z+2oV1a/s16gPPcKpCSf5XfonY2kjrtZI9ObJ/kOuhQbbcaKwKYRQaRq1wkgmMnPX1aPIaMTGKK7iWQgoiPO4yz0d4DnoQ2lycK1fpNaRd+LsmYOqU0UAYPobtzZzzqPWZ/i06R0A==
+ b=StgLD7cDADaucV4YN5NNFZlGiaaQjdsHjnp/Y1cz/jpfacTtU7BGpX3NYEh7EECrIdJmSYhVxbgBjzQ/uq663vYb1eWt5uIjsFwIDfPGmgpk6BlB7+MHNiY7KUCWIZQutLkbG/HWUKc2EJw/36cJnXpXrddL4KMgleJUVMp3vWgBVWGm8ew8NDRT2kMeVr5U1SkjLxXAyu6KdcTBrNlBVtw14yPUedxKyVHbDPO/wGv6VhEGoIKQilGv/YgcH3eOLKMGxB0mhr7/P5FMFrkP0itfR2iFH8almLD6ggXthUUQgl7wpM4YgeXdCIdArte0uursJZV6k7JWN3wAnBkzhQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1Iuggl0rmmNNj9MhS40Hy3ujKUhuwQ8/Y+zm1673Pww=;
- b=W/yIzJMMQppDFNyjXnClerFI5JzLGzmI78P8awFEAuKQnSCj98lsX+mto6h+2yfD0cpRnfmNh5jqXOJ/LyfAMER29S8HkAgNBY2EC2toT5A7qnUcyPWsGEnPZfPOGnZOwhAgw/BvI69tjzZrPjSOYKFwZpzgByRMPcUN1jYH2H+rFd8z/89rBVLH3TF75W0SmVNTFQzorT7o6pVATKO2J0Y5IRX3uyoKVz8/ZmzTXo9Yed0wqK9+FtooT0LJyFMzwq+9TUXUq0kB5Uuem/IAqQJIJtkB/p8wD7lUf3GiVXYSTTvkgn5sh2TJoV8gR1Jx/dIgk9HPbCGd0lMyiGMfIg==
+ bh=LHRHFEixDqQO8xO6FrFk+BNJWRBqC/8kPUTEavYU4sY=;
+ b=OT+hG7SlNUdU23PA6iI5LErmZq0ADNO0M0OC8IYj6V7gkYbDbQ+4B7Lj/3DxY/3kKrdrAvy2fnynAc5uu0o9lFzlMebnnoWQ2GluwGVgKSpHMfTx0TN4b0wNnNY2jEZVD6acOo57Qc7xp8+e6cU6Sp3+vnjggMR9p9cr9yeSuPC2VxqrtJYFs9vPDzhiW1fXTvPqtu0zFflFIynMpuNPC75fR4/1xuDlCseGaitsxjcX7FhUe05NurjC9Z4HqwX0MaMyh8eyvRvmFpZ3TzY6dy5ToryYjzaSXKXR3qmI0oDapoRD4u1lvozHC/B1fpdy9ds/jdz0m1wTVG+jlHm+Ew==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1Iuggl0rmmNNj9MhS40Hy3ujKUhuwQ8/Y+zm1673Pww=;
- b=ufYDZuGRsKKt97FJ5ytfo1+LcmbM4pqZDj21dJNvZEd3r+WqIxcS/BKcZoKAY88FHtmC0DisCFPf+cvP8VYQ4szW5iNwlhzaZQ6Mbe0t2ax5woe5qUmDAUAItSUdJh3LoK6GN8WJylSzR1VgMIzcTTW82znc5ohFlae471bqe4Q=
+ bh=LHRHFEixDqQO8xO6FrFk+BNJWRBqC/8kPUTEavYU4sY=;
+ b=evn3R1gIXtwSE2hA/cVGhUh6N2vMLxoEibtwIigtCI0NYW3nYGFiJ5UH7ilNO1wx19r8a19owoI2dwTqcm2kslGGu1/5ayXCvoXOU5vMZqOqJj399420Ar0PwQHSzRsRZkIo4+9pQEtkVXM+SilvsuL2I2dF85uVK9jzQEcidoI=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
  by MW3PR12MB4473.namprd12.prod.outlook.com (2603:10b6:303:56::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 12:07:35 +0000
+ 2026 12:10:43 +0000
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 12:07:35 +0000
-Message-ID: <3067972a-2bfb-4732-ab26-f9e112fe2195@amd.com>
-Date: Wed, 16 Dec 2026 13:07:31 +0100
+ 12:10:43 +0000
+Message-ID: <dacaa7fd-5818-4546-b068-0ba24a7c31d2@amd.com>
+Date: Wed, 16 Dec 2026 13:10:37 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/amdgpu: fail the guilty context's queued jobs on
- soft recovery
-To: Craig Andrews <candrews@integralblue.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- ZhenGuo Yin <zhenguo.yin@amd.com>
-References: <bc507ca7-c9ac-437e-a568-ae9ca7215026@amd.com>
- <20261216022244.1472243-1-candrews@integralblue.com>
+Subject: Re: [PATCH 7/7] drm/msm/gem: Add VMA map_fence
+To: rob.clark@oss.qualcomm.com, Jiwoo Kim <arpe1618@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ freedreno@lists.freedesktop.org, Connor Abbott <cwabbott0@gmail.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org
+References: <20261215223743.233144-8-robin.clark@oss.qualcomm.com>
+ <20261216014705.759-1-arpe1618@gmail.com>
+ <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
 Content-Language: en-US
 From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216022244.1472243-1-candrews@integralblue.com>
+In-Reply-To: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MN2PR01CA0044.prod.exchangelabs.com (2603:10b6:208:23f::13)
+X-ClientProxiedBy: MN2PR01CA0045.prod.exchangelabs.com (2603:10b6:208:23f::14)
  To PH7PR12MB5685.namprd12.prod.outlook.com
  (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|MW3PR12MB4473:EE_
-X-MS-Office365-Filtering-Correlation-Id: d511da62-0dae-481b-c055-08df5b6d2b85
+X-MS-Office365-Filtering-Correlation-Id: ef67656f-4b3c-4de9-604b-08df5b6d9b9f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|18002099003|22082099003|261022105027099003|10067099003|261102130727099003|261102123227099003|261026140227099003|261026121527099003|261021135927099003|261022075727099003|261028144727099003|261021121427099003|5023799004|56012099006|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: PH4WEcRj21voqpvuYU2oH3v4/B4bfdpDbChXYjhpslr/0Nk6sykQBjbBWEPQmAeIHGIb5ql0R+lH8pNu+WA3v9XQVpINigQSAEWv9LDxK6L3kITyg7wplceY/TS86z8rSbOmgZwc/4umwdww7JGpYCoRG2nh8u8bMm4Eh2sqeQkU6HkXgrLP5IttmNfGKQvvbkiDLXvl9UPqdsGcpJWvzggyyLAYiluPvHlRKgkZwemM6xWHPztY+0eEqj/7Xzaql6UaTC/ZCOx4NmwZEQU83/APQPG/VuX4bKPyt29R2ligI2QuusBzswzXKnTedtNw8LXiJy5ceaUMe4bREEZhswi21hFyoPrHNnEVdHwkVu/WOegLeoRLpl1zNuJ6Y5KKLQarFKdLIXANeEJDXWqUukGOiezdZrsyf/Dq8Moyt89KTw5yr+yijwyX6XbY0YO//qPNMZ3arvBsp205lG0DKpjyBMKVi8X32ecIVRd62yIlRKCuX4OusgktbMusEDqVb9dVCn+W/yhOHOCiRNBwzqIAyGgtaN++yX3skSB95qeQ9uV0K63SHR1n8o8XPzk7JZMR3r4rgcg1kMsNzHWcK+ggmG9AI/f/V6xwMtYZettA+hhPcnVz+hVAZJ0uhRAUdLCWGoMK53y6wPvaKyin+fgIAU8X9pxPy9H+ifke9+A=
+ ARA:13230040|366016|1800799024|376014|23010399003|7416014|18002099003|22082099003|261022105027099003|10067099003|261102123227099003|261026140227099003|261026121527099003|261021135927099003|261022075727099003|261028144727099003|261021121427099003|56012099006|11063799006|4143699003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: 0qOjAp3tXjGGkqYr8EmaNiAhdzCIM0CysVhmyP+a8n76ctYTmTmfPzsmRG49TpOTuncZJmgpv2LaN7LujByahi8bJoQtFL6NfE9ZvMIlboDtp5PmwfwrRlnN1a1ztVv6LlXvsI8uv7KOyh1X2KmyB9MHxnlr7+/J8txO2hwY+Y91e+A+f0u2iqifmzgSLXwGgBqiJSHxw9L1ofQ2p9yVLP1shKdkLS+rSM1U5VnP5wgqPC019wgGG9kTfM35hNJVNhDsrMy2P0bOQ2ZVlNZaArrrPyysKTDu57pJw2yAa2t3ajjRXga4YgbMWysgBfZ+yIE+3FA0Lys8C/2VMiiNEgA4+LGrtRm5PlyKg3M3jlpEVTT8+D7NENpO8DJJ+HF6FEszpvPxwws/o/RvStK3LgXPRN0H7ekXa2LV+nb6C6+jzHXOMyy+ChqYheV0q1v26NJMgpZlIEGHM5GrDjkfwSdjl5QfIKTnpsx+CEKKuy//PavEtZCKBJNpGtKMlmiKL+5Wgd5Q21i51rmi9imOj6oEJdLL17M3MObN5eUYVUIAYAMkNioYIrkRHOVDxljoRIZw/+hjALCKKNcNrczZ9hdDRHnYURj41JFyKmUxs8GgemPg2ccSRpzPapNEI1bl
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(261022105027099003)(10067099003)(261102130727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021135927099003)(261022075727099003)(261028144727099003)(261021121427099003)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007);
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(7416014)(18002099003)(22082099003)(261022105027099003)(10067099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021135927099003)(261022075727099003)(261028144727099003)(261021121427099003)(56012099006)(11063799006)(4143699003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WTJWcERCQnpxelBybkVCNXIzVmhnb3JsN1RNTnBIWVVTdUI3MFlWOXBWL3BO?=
- =?utf-8?B?TURRd2xyLzZqWWF4ejQrblYrcThZbGdPMUxnWDBxMmxZVHdnNnlVQnV5ekp3?=
- =?utf-8?B?T0NodXlwdEVwVmF4U2syRTFFMTBrWFVrM1lSVzdrOEhwYitYS1N0NEpLem1T?=
- =?utf-8?B?Vk85VU5zSy9wZ0V1YWZreEF5LzFKWitkMzVRNmtkbmNlL09VMzFJSCtXd3g4?=
- =?utf-8?B?bVVGMVljemJjM3g5MGVpZnczSWV0TitJbmxBVVlLejhHZ29HbUkxT2dKbGJh?=
- =?utf-8?B?WXVRK1F3QkdsaDgvRm1lMjc1N3o0cE0wTDRKOTE0TTRiNHJEUkp6Tmh0YStL?=
- =?utf-8?B?SmhZd0l1WmlRdzBKUEFzSThvdnJOTnJtMm50TDNxb2MyZlZuTDNZb0p0L1gw?=
- =?utf-8?B?WEVpTFVNVVlpd3M0NXQ1Slp3cDBYbHd0V3ZlZTdPdE1lMXBUdDJ4TEtabVdC?=
- =?utf-8?B?SjRBQ3pqWm4zT1IyMXlqdE04bitRejZ6dEZrVkVNcG55QXpMQklpVGo5RVo3?=
- =?utf-8?B?NjNpQ1I4bXpidC9BcldmUDVFNVhVclVRdnJqTmZwUE9Na3lEbkhVYks4cWVJ?=
- =?utf-8?B?eFpOKzZXYWNQTWxLOWlxWjJEZ0NYeUFYeDZ6OTVsWVJ5UXYrYUwrT1poT3Mz?=
- =?utf-8?B?bW83RndjYnM1OUhlcTFxcitpNTgzd3c2Q0xMY1JmcHJROFZCaUNKNlRRS1Rq?=
- =?utf-8?B?YUZOcUVsbzJFa0F3My9KZVExUmdNN3dzZkQ2dE9YeUhaYXpnS0NTbkpHdCtF?=
- =?utf-8?B?OEhFV1pjVlB5a1dTdFVnQzcwQ1NBSEpSMUlUNDFyMEVaRnhnM3ZsZHdudERU?=
- =?utf-8?B?dlFlYkd4U3Y2RXhCY3JSSlZqdmY1NUdWTDJvN3NoS2lsQ3R6TW9ucVpFamZW?=
- =?utf-8?B?azhaeHpiZElWMGVIeEdIYlRmaWJDdFJoYVdCbGo1VlpQN3ZhU1NCVVVWMmp5?=
- =?utf-8?B?QkgycHBiYWp4SG15Yjc0dER5VVBJSmNxWTQyWlNGaUd3Yk84bnBpeURSTDJU?=
- =?utf-8?B?K0NaMFh4em9LMzFhQW1wUUpTbkU3c0tpSERDdkxrNk1UQ04zNnlrNzA0TWhw?=
- =?utf-8?B?cWdUNTdGQlhUbnhtZGxJalFiK0o5MWlxVSt4cUVWalFvZjUyRnpJejBCVDNF?=
- =?utf-8?B?L1lacTMxZVZERGxGRENqMWE1YWhhV0NMNFk4MnorcndSWTVocG9nZEVld1R1?=
- =?utf-8?B?R3BUMzZsSkZnODBreFYrYnI3dHB3NGdYa0FzVVJDSTF2bnVTRHlSZmZISVdZ?=
- =?utf-8?B?ZENNcmZwWmtHRlpXeUFWeEJmc2VPcUZPMDFSZUQ5UkFkeXRYeXJMbWtLZzNt?=
- =?utf-8?B?VDNrQ1BxcFB0aWJ2SmhtK2RFeE1Qc2RvYzd3N096Y2pRaDNrQWlXYXI1cDVk?=
- =?utf-8?B?ai9JS2d1cUJyUkFCcUJnT09pQnZaYjhldmJ5bjlack9vd0ZBWjNNNGNlK3p3?=
- =?utf-8?B?akFHbXNHUThmS1VuQUFCNXJGc3B1T1loblRLK1BtRk8vdEtPUkVlZkNGaXZa?=
- =?utf-8?B?T3JBbXBRMmcxd1hVaUp2VjRMS3ZHNXVXaTU4SFFZVHhHNG4vMi9sUVducjFZ?=
- =?utf-8?B?S3MwV0x0YWE4ZEw0VG5xTUtxeVQyT1VLenF2ay95dWNuMmpsYTlPdU9NeU81?=
- =?utf-8?B?MzhLSXJhdUpMK2llSnpqWnBYQmVXTG5ORG9VNGE2aHBHK0pRMEFmYmZ0bmhv?=
- =?utf-8?B?OEFGTTduaGhKd2tpTXFmWGJyRmI3TWEyRG5oNHJjb3h3MjNsNHJhU3VjRktX?=
- =?utf-8?B?WmRwNjNLMWZiRFY4VXBvb2xYWXFJQ01oVWlSb3pNVWZURGRBQTZ3bVhocHVs?=
- =?utf-8?B?K0s4LzZzYWs3RlkvYnNSTlk1ZlRqaXprUWx3KzM5ellIb3Vvc2RBOHJFeGo4?=
- =?utf-8?B?N29Mb0NJbnlqbHpCVnU3eGxaeHJkekovdDBPTGJNL2tTUkRuSEY4cVpIV1RC?=
- =?utf-8?B?bGx1RnB6RDMrZGxCUmNaT092OFFBNFlXcUNRSndrd2N4aEpyeHk4cEM5c1A1?=
- =?utf-8?B?VUlJTkxtT2tsWFQrOEpqNFFhRHhSdlBUTmxMR3o4MUxWSk0zNVU3TGlhNS9l?=
- =?utf-8?B?Z3RKMWNrUVR5eFBtbnI2dnVjNTNxSzRNZkg5dS90VnArMW1xeGk0ck4wUzcw?=
- =?utf-8?B?dzRJZHJGVUtKS29lWFArS2ovTStrZUxaNHNadUhEUXhZSTFIZ1Z1MlpGY3lU?=
- =?utf-8?B?bjk5ZzZLMjg4akVSU0NtQytRQ2phZW8rMzFQOERlMjU4RGJ5MCt1WEJIcVd0?=
- =?utf-8?B?dm8ramVHRGFWbkh1OStGWlAybWVtRlpSMmlDTzcvLzVNT1pEWlRlRDh2SHZx?=
- =?utf-8?Q?BcMXzV5OEO1sx9/llr?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RE5RRExDc21jdllNWmZnUGhyZDEwS3lPYk9zWHNxckZKOWhjTGwxWjgydzln?=
+ =?utf-8?B?NDZFM1h0alpJcDVOQ3V6d0NqNjRRclJNWjJRN1V6YWpSLzZKcWpEdWpLZ0F3?=
+ =?utf-8?B?T1FqU3k2MkNqR2szZjdZb05mN1RtNFo1akNzYlNvaDJ3WjFlcGZQK2V0UElG?=
+ =?utf-8?B?OWo1VFJyQURMc0x2b3lWRnJqR0VCWE9GUVFBRTA5RDFMdmlPd3JTMG5kcEdZ?=
+ =?utf-8?B?ODVDZVF0ay9TT0lBcm9lQU83R0toOU05RHErUnMyMHBmUjVEQm9nbVY4Yld6?=
+ =?utf-8?B?d3NnTjVlVlV2MnNJRVRKY3VPNDdWQ0dNbHRGRlhsWkRiMC9QM0k3c2szWFJD?=
+ =?utf-8?B?K1JrSWFNbUlaR1A4bU1GNk1mbGdTN3pqYnp5K0xBN3hnODAzampxaFR6ZkUy?=
+ =?utf-8?B?clBXb29UOC84d1VveHp5K2lyaXlOd0Z3M3hGVDd2VXBGd29BU2N0TEpoQnJh?=
+ =?utf-8?B?R2FuNFRYQzA5N1hCRUVEK2VlV04wMDFkc1VwSmJoaWdTMjBSanYvZWZmdFVH?=
+ =?utf-8?B?NjR2dUhLSkRPckZ3NFF4ZW1BL3AvWDVhSzhZNGp3Y3IycDF2OG5UeW1ENGNT?=
+ =?utf-8?B?QXNHWVM3YlNqQWR5SEpCd3RjOEdyK29zWUovNzVqSVNtNzVnT1ZoanFWUjFn?=
+ =?utf-8?B?eEVjRHpGMDZzZUtBUzJqSnpIN1hnMTNoNGxhWE9VQWt0aUQraXVrTVM4a0NK?=
+ =?utf-8?B?dnpNZHRHWDBnSkplZ3E4RUp0c013NXJSRW9NeHh2MkZNcFdjeUFRSFlacnJ2?=
+ =?utf-8?B?eWdnTUlRczNSZFNNdURkaUlKSWZVWFFrbmIxVjc4eVRORXBhZ2NZQ0NYc2Yx?=
+ =?utf-8?B?MzRJL3JOYUxMa2VKWkRjQWtrVUFQR0MzaHkydHovNXNHdVphRDBaeVIxYWhj?=
+ =?utf-8?B?ZzdzV05Yd1JleTExdkhZcGQwTVZOS0hELzIzMnplTGhyR2lYK1d5VTlFdlV5?=
+ =?utf-8?B?S01KVE9FbTZlVjdVMDBaK0NaNnZueDFkeW03TnZ1V3ZkVkVIam1QdjQxVnZ5?=
+ =?utf-8?B?MkVHNUN2UDF1cHZScit5SDd2V0F1Vm9UWDRGRFowYlFMSzg1VENtVmkxZzg3?=
+ =?utf-8?B?NjRpY09NS1E2dnQ4YUhoWU81blJJazRoUkJRZGswTURoMnkyZlU2N0FkNldR?=
+ =?utf-8?B?TTFOMGxPd1Uram5zbC90M0Z3bFdZOW9uRnJFaEdFY0VmRUxXeWxtZWw0OGla?=
+ =?utf-8?B?aXBhbFRTNmxrWlRXamlVZ2JCVm92eE9STmpTamJncWI4eEpPOE1HSHRBNE55?=
+ =?utf-8?B?VmgrVXJtbnB5TGVTb05WWW1FUnpvNW11UnVhQlNscmF2aHd1SUsya1VFN3lB?=
+ =?utf-8?B?ODloRGxtS2JnV3A4dmR3SHBMTWxXYXlUVHZyRmVjSVA4TWR1QlhtREg0K1Bi?=
+ =?utf-8?B?cWw0SXA0NXB2UTg0cmp1RjM5OWpQcFRMWGVmN1ZhZy9jWEVLcGxmSmgrTk9E?=
+ =?utf-8?B?eENQZUR1MnRlcFFtT2RSNlRZdzFvNk10OTU5a1p5U1YrYUF2SzBXb1AzUGRx?=
+ =?utf-8?B?UVFldFlCUGpnOGVMQTVieHFpZUUxN1p3QjRkY1VBTTF6SlplRDExTmJ0WnU2?=
+ =?utf-8?B?SGlUc1MzNFMvTDFxeDM5T21ldVQ5NTB4VUF2U1B3M1VsaHYxc0ZQYThlWktD?=
+ =?utf-8?B?ZXBRbUdDQ3pNdTYwazh3VmhJcDdqSVgyY0tQdnhDQk9mZWRwRjJlSnMzTUhK?=
+ =?utf-8?B?Z2ZyQlFHL1VySkFUZjVhb3Azc2pNNHE3Y2t4dkZ5YjMydUMzME9tbUx0VTE3?=
+ =?utf-8?B?cWN5NEx6WFRVa29zV0tEbUtRN2lrcFg0TjM1QWpQYXdCKzk4UHFmMnl0VUNj?=
+ =?utf-8?B?Z050WnFOSFhlNG5wRmpWWDNEVHl5dVhXdXBETlVKNGNBZEU5Ly92RWsvVVVi?=
+ =?utf-8?B?bWd0RjRYSGg2RE1qTmtCOGxXRTZxUTJuNkhyakdKWmNCYS9udGIxNTUrZzlq?=
+ =?utf-8?B?Q1ovTWN6cHdxVWkybm5BcERIdGFUT21MRk83OTF0V2VJUWpHRWVoVWNCbklC?=
+ =?utf-8?B?cjJqdXlUbWtJL0ZVYmZ5N3BZMFNTcEZ0U0pTVVg3dkpBVHJvemJteEJ1UlFP?=
+ =?utf-8?B?aGwwR2kwb3VOdXNxU2RBWm9taGdMWkZNeW9HTG5oOHNVZTRCQmsyaU1uS1c0?=
+ =?utf-8?B?SHFqbExRUUtrUU5JcUxoQmw5Unh6cS94NkRiKytNeXpPNTR2cVNCRGRjSjlT?=
+ =?utf-8?B?TDhvS0pPSVZUY3VjVlFtRDF5bVRpcTJ3R0ZBcEtXNmVhRWlwV3RyZjV4YWNh?=
+ =?utf-8?B?bjhFWnM3MkU5NGQvSE4xSjhxc29TTldIZmg0cUlja1hod0F2dDZxR3ZLRkd3?=
+ =?utf-8?Q?nf+CMWWJNCcmj7URvv?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d511da62-0dae-481b-c055-08df5b6d2b85
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef67656f-4b3c-4de9-604b-08df5b6d9b9f
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:07:35.1602 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:10:43.1605 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OVztYZp3t5Csuk30qDl7TP90yJexdLwvXmRNLW+SKyj6xbzCALRAwRZFm6kGTStF
+X-MS-Exchange-CrossTenant-UserPrincipalName: 06GnzGmP+GR0PhW0xPht89hIxxoqzsd0384jKxEgHdMPfCBeezR5p1263LDGt2BZ
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4473
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -134,67 +138,80 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adding Timur as well.
-
-On 12/16/26 03:22, Craig Andrews wrote:
-> On 12/15/26, Christian König wrote:
->> No, with soft recovery VK_ERROR_DEVICE_LOST is not expected behavior.
+On 12/16/26 04:10, Rob Clark wrote:
+> On Tue, Dec 15, 2026 at 5:47 PM Jiwoo Kim <arpe1618@gmail.com> wrote:
 >>
->> Vulkan doesn't have a concept for killing only parts of a submission
->> chain, so the current behavior of only setting -ENODATA on the fence
->> which has killed waves is already correct.
+>> On Tue, Dec 15, 2026 at 2:37 PM Rob Clark <robin.clark@oss.qualcomm.com> wrote:
+>>> Use the existing job fence to detect if an unmap on a different queue
+>>> races ahead of a map job.  This way, any failed unmap is legitimately
+>>> a kernel bug.
+>>
+>> [...]
+>>
+>>> @@ -1471,6 +1517,16 @@ vm_bind_job_attach_fences(struct msm_vm_bind_job *job)
+>>>               dma_resv_add_fence(obj->resv, job->fence,
+>>>                                  DMA_RESV_USAGE_KERNEL);
+>>>       }
+>>> +
+>>> +     list_for_each_entry (vma, &job->vma_list, vm_bind_link) {
+>>> +             /*
+>>> +              * A VMA created by a remap step splitting an existing VMA
+>>> +              * will already hold a fence from the original VMA
+>>> +              */
+>>> +             if (vma->map_fence)
+>>> +                     continue;
+>>> +             vma->map_fence = dma_fence_get(job->fence);
+>>> +     }
+>>>  }
+>>
+>> The original VMA only holds a fence until the job that created it is
+>> freed, as msm_vma_job_free() clears map_fence then. After that, the
+>> prev/next VMAs of a remap start with a NULL map_fence and get the
+>> remap job's fence here, although that job does not map them: their
+>> pages were mapped by the earlier job.
+>>
+>> For example, with V mapped by a job that has since been freed: J1 on
+>> queue 1 unmaps the middle of V and waits for an in-fence, then J2 on
+>> queue 2 unmaps the prev VMA that J1 left. The two do not overlap, but
+>> J2's unmap op takes J1's fence as its map_fence, so if J2 runs first,
+>> it fails with "out of order unmap!" and the VM is marked unusable. The
+>> same happens when a map on one queue replaces part of V, and the rest
+>> of V is unmapped on another queue.
+>>
+>> Maybe prev/next could take over the original VMA's map_fence as it is,
+>> NULL or not, and only get the job's fence when the original VMA was
+>> created by the same job?
 > 
-> Thanks, that's helpful; however, two things still confuse me:
-> 
-> First, the kernel already returns an error after a soft recovery in
-> some cases. When nothing is queued behind the killed job, the next CS
-> ioctl fails with -ENODATA from the drm_sched_entity_error() check in
-> amdgpu_ctx_get_entity(), and RADV reports VK_ERROR_DEVICE_LOST. When
-> one or more jobs are queued behind it, the error is not seen and every
-> later submit succeeds. So today the result depends on queue depth. Is
-> the check in amdgpu_ctx_get_entity() meant to fire after a soft
-> recovery, or should it ignore -ENODATA?
+> It would be kinda nice to have a singleton "already signaled fence"
+> that we could plug in here instead of using NULL as an "already
+> signaled" value..
 
-Yeah I realized that as well while writing the response.
+Well we have the sub fence for that, see https://elixir.bootlin.com/linux/v7.2.8/source/drivers/dma-buf/dma-fence.c#L133
 
-It is quite inconsistent but makes sense from the technical side.
-
-> Second, if the application is meant to continue, how should it find
-> out that one submission did not complete? As far as I can tell, RADV
-> waits on syncobjs, which don't report the fence error, so the
-> application gets VK_SUCCESS and uses incomplete results. In my case
-> that was llama.cpp silently producing wrong output. Is there an
-> interface userspace should use for this, or is silent loss of one
-> submission the accepted cost of soft recovery?
-
-The syncfiles framework has an interface for that and syncobjs can export a fence as syncfile.
-
-We have proposal patches on the mailing list to add a proper interface to syncobjs as well (IIRC I've updated the link in the TODO list for the item), but so far nobody implemented the userspace side.
-
->> We also wanted to drop soft recovery and use queue recovery instead
->> exactly because of such issues.
-> 
-> For Polaris, gfx_v8_0 has no per-queue reset, so I assume that means
-> a full GPU reset there. That would at least give the application
-> VK_ERROR_DEVICE_LOST.
-
-Timur worked on that but I'm not sure what the status is now.
-
-Queue reset is basically soft reset but instead of resetting just the currently running waves until the fence in question signals with an error we cancel everything submitted by the same VMID (e.g. application).
-
-This is more consistent with what userspace Vulkan need because a singled canceled wave could can crash the submission behind them as well.
+Does that help?
 
 Regards,
 Christian.
 
 > 
-> Thanks,
-> Craig
+> We could keep the remap prev/next VMAs out of vma_list, but that also
+> means their fences wouldn't get cleared.. which is maybe not the end
+> of the world.  I guess we could just keep a pointer to the job that
+> "originally" created the VMA.. or just a flag that it is a clone of
+> (part of) an earlier VMA.  Hmm..
+> 
+>> This is from reading the code; I haven't reproduced it.
+> 
+> thanks, I appreciate the analysis
+> 
+> BR,
+> -R
 
