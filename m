@@ -2,45 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C61606A32E
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5820606A324
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5Hcwi/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKcPuTLT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F1FD1129D9;
-	Wed, 16 Dec 2026 14:59:15 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B23D61129D9
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4845D1129F4;
+	Wed, 16 Dec 2026 15:00:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BEB3A1129E0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:00:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9AB90443BA;
- Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6146F1F01569;
- Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D1CA662868;
+ Wed, 16 Dec 2026 15:00:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A401F01566;
+ Wed, 16 Dec 2026 15:00:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797433149;
- bh=UqlC0X1rmiVmr23c5nRZXd4PrH56/QGiaxUULW/BZdA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=hF5Hcwi/e1B0tBouNuRO07CIeaMLmLQ5m1UxDsCMSUHV29nQpkcnCsTEsTOY3Z5n0
- R7IYcNpeUFsg46n0NMAgsKkMIqp0qVwZFbS32Re+MIXAtajSrT1YfM4UKQVrgaDLjd
- nxcfFtj0wzCARN1tMn3zCLK81AK2X2swxVc+kv9YAhO+TdtTw9DBnWTBld+LyBkdGa
- nCZTdfju1soyyAevSJ/yodFAkE8Lhfd3EjJ5M5hMlTmoVkdEhuMz9UVY8RiKluhS/B
- 1CxqNLf38wVl0ymKKQzqyoEcCglsel0q+vjUdNobBEPpI8j+ovzHrOD+hMJVhppwOF
- hEAr7eyb2OpQQ==
-Message-ID: <sashiko-outbox-273258@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/11] drm/panel: drop the orientation workaround
- from get_modes()
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261216-drm-panel-orientation-v2-8-10f900a0d5c8@oss.qualcomm.com>
-References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-8-10f900a0d5c8@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797433205;
+ bh=GoSqRclEk9L975ouIwvgJe3R1NLyBGuuDgIXk3JlDg4=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=lKcPuTLTv9JIFBGfdBTaxGAQYdAkzMEzQunRH2ojRz1ZhU0c7N8QyA7k7jeDNxUat
+ LkBht+EoiP7PNc5TylLbFrtkJgWlc62MI4Jldp2vgrwzDvNg6eNunUk5HoOCo1YNFe
+ NmEQymHeXFXgpjqCnhpFfLIMcOSwmYC/uOL8okx9q8/3Rlz7cfPa5aVHBJt5YPcte1
+ nh/Rns3QX9s408aKKmRzsUt2newzsr1DuWWxlcfcbAAMb6Yb5wud+s4+Ji8hpYJVbD
+ I09vIENjmnn0Oi38aSJ/xOxFGMGSexbhZAKmOOfJKhbVk86Ak9rxSExUKex3gWoGIB
+ PvK7JYs00uXeg==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:59:08 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 15:59:59 +0100
+Message-Id: <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
+Cc: "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
+ "Gary Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Trevor Gross" <tmgross@umich.edu>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Rob Herring" <robh@kernel.org>, "Saravana Kannan"
+ <saravanak@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "Igor Korotin" <igor.korotin@linux.dev>,
+ <rust-for-linux@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <luca.ceresoli@bootlin.com>
+To: "Albert Esteve" <aesteve@redhat.com>, "Maxime Ripard" <mripard@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
+ <ayJZZTkXJJR-2kD1@houat>
+In-Reply-To: <ayJZZTkXJJR-2kD1@houat>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,86 +63,125 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/bridge: tc358767: missing panel orientation on legacy
-  connector
---
+On Wed Dec 16, 2026 at 10:55 AM CET, Maxime Ripard wrote:
+>>  impl Bridge {
+>> +    /// Allocates and initialises a new bridge, together with its drive=
+r
+>> +    /// data.
+>> +    ///
+>> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semantic=
+s: the
+>> +    /// initial reference count is dropped when `dev` is unbound, and `=
+T` is
+>> +    /// dropped at that point too. Use [`Registration::register`] to ad=
+d the
+>> +    /// bridge to the global bridge registry.
+>> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: ConnectorT=
+ype) -> Result<ARef<Self>> {
+>> +        // SAFETY: `dev` is valid by its type invariants;
+>> +        // `BridgeFuncsVTable::build()` returns a valid, static
+>> +        // `drm_bridge_funcs` pointer.
+>> +        let container =3D from_err_ptr(unsafe {
+>> +            bindings::__devm_drm_bridge_alloc(
+>> +                dev.as_raw(),
+>> +                core::mem::size_of::<BridgeContainer<T>>(),
+>> +                offset_of!(BridgeContainer<T>, bridge),
+>> +                BridgeFuncsVTable::<T>::build(),
+>> +            )
+>> +        })? as *mut BridgeContainer<T>;
+>> +
+>> +        // SAFETY: `container` is a valid pointer to the block allocate=
+d by
+>> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
+>> +        // initialised yet.
+>> +        unsafe {
+>> +            core::ptr::write(
+>> +                core::ptr::addr_of_mut!((*container).data),
+>> +                ManuallyDrop::new(data),
+>> +            );
+>> +        };
+>> +
+>> +        // SAFETY:
+>> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
+>> +        // - `container.cast()` is a valid pointer to the initialised
+>> +        //   `BridgeContainer<T>`.
+>> +        to_result(unsafe {
+>> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on f=
+ailure,
+>> +            // so `data` is dropped even if this registration fails.
+>> +            // Registering after `__devm_drm_bridge_alloc` ensures devr=
+es LIFO
+>> +            // order: `drop_bridge_data` runs before the initial bridge
+>> +            // reference is dropped, and thus before the container is f=
+reed.
+>> +            bindings::devm_add_action_or_reset(
+>> +                dev.as_raw(),
+>> +                Some(drop_bridge_data::<T>),
+>> +                container.cast(),
+>> +            )
+>> +        })?;
+>
+> I don't think that's correct. In their data, bridges might have two
+> different types of data: the ones used related to their underlying
+> device (clock, interrupts, etc.), and the ones to make the DRM driver
+> work (things like mutexes, workqueues, timers, connectors possibly,
+> etc.)
+>
+> The two kinds have different lifetimes. The device ones indeed need to
+> be dropped when the device goes away and their access gated by
+> drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
+> there and be dropped only when the last refcount to the bridge is
+> dropped.
 
-commit 372ecf08c5170ab8cf78b5f832e2abee84c6aa98
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Yes, there's two lifetimes that need to be decoupled. The lifetime of the c=
+ore
+data structure and the lifetime of the associated private data of the drive=
+r.
 
-drm/panel: drop the orientation workaround from get_modes()
+The core code should take care of this by synchronizing core callbacks that
+provide access to the associated driver's private data, such that they can'=
+t
+reach the driver anymore after the bridge is removed.
 
-This commit removes the drm_connector_set_panel_orientation() workaround fr=
-om
-get_modes() in eight DRM panel drivers.
+As Maxime mentions, drm_bridge_{enter,exit}() and drm_bridge_unplug() shoul=
+d be
+used for this. Currently, the C code leaves this synchronization to individ=
+ual
+drivers, but eventually it should be done by the subsystem, as this is a co=
+re
+lifetime constraint of the kernel's driver model.
 
-[ ... ]
+In terms of implementation details, please have a look at how the driver mo=
+del
+is implemented in Rust. I.e. we use Rust's native lifetime and ownership mo=
+del
+to represent the corresponding constraints given by the driver mode.
 
-> diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/pa=
-nel-edp.c
-> index 66bef06f2c5e3..cf857b6a31f1d 100644
-> --- a/drivers/gpu/drm/panel/panel-edp.c
-> +++ b/drivers/gpu/drm/panel/panel-edp.c
-> @@ -637,12 +637,6 @@ static int panel_edp_get_modes(struct drm_panel *pan=
-el,
->  	else if (!num)
->  		dev_warn(p->base.dev, "No display modes\n");
-> =20
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, p->orientation);
-> -
->  	return num;
->  }
-> =20
+The implementation of the drm::Registration [1] should provide a good refer=
+ence
+for that. I also recommend my Kernel Recipes talk [2] from this year, where=
+ I
+also talk about how this compares to the options we have in C to express th=
+is,
+and the follow-up from LPC [3].
 
-[Severity: Medium]
-Does this leave eDP panels behind tc358767 without panel orientation on
-legacy connector paths?
+(Sorry for having to reference talks, I'm also working on a document to
+summarize everything; I hope to get to it when things cool down a bit towar=
+ds
+the end of the year.)
 
-When a host attaches tc358767 without DRM_BRIDGE_ATTACH_NO_CONNECTOR,
-tc_edp_bridge_attach() attaches tc->bridge.next_bridge with
-DRM_BRIDGE_ATTACH_NO_CONNECTOR set, so panel_bridge_attach() returns early
-without creating a connector or setting orientation:
+Thanks,
+Danilo
 
-drivers/gpu/drm/bridge/tc358767.c:tc_edp_bridge_attach() {
-    ...
-	if (tc->bridge.next_bridge) {
-		/* If a connector is required then this driver shall create it */
-		ret =3D drm_bridge_attach(tc->bridge.encoder, tc->bridge.next_bridge,
-					&tc->bridge, flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-		if (ret)
-			return ret;
-	}
-    ...
-}
-
-tc_edp_bridge_attach() then creates tc->connector directly via
-drm_connector_init() and never calls drm_panel_bridge_set_orientation().
-Previously, tc_connector_get_modes() -> drm_bridge_get_modes() reached
-panel_edp_get_modes() (or panel_simple_get_modes()) to set the orientation.
-
-Without this workaround, rotated panels behind tc358767 on legacy hosts lose
-their panel orientation property and display unrotated output.  This is also
-an exception missing from the commit message's list of drivers that still
-rely on it.
-
-Should tc_edp_bridge_attach() call drm_panel_bridge_set_orientation() for
-tc->bridge.next_bridge before dropping this workaround?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm-panel-=
-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com?part=3D8
+[1] https://rust.docs.kernel.org/kernel/drm/driver/struct.Registration.html
+[2] https://kernel-recipes.org/en/2026/schedule/enforcing-device-driver-lif=
+ecycle-rules-at-compile-time/
+[3] https://youtu.be/3A2vGbc_rxs?t=3D672
