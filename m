@@ -2,64 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72346606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB771606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aBTvwUSp
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jE9/L0bI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D65D21126A5;
-	Wed, 16 Dec 2026 09:56:45 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 17D6C1126B3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:56:39 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D7603143D
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 01:56:35 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id
- 51EA13F86F
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 01:56:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797414998; bh=fX1cKoGiKiWZ8mVpzIhlWTMtszZxUgONZWBx2tH77Rw=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=aBTvwUSpAmrRvesznsetge6DEiHVCfggeFu5DM9rgH5fe9h2KJVB0vsZpYEPYdIRo
- 5l/PGMDWFIGOZq1sUIplXctLYf4o2mCaoEmn17yXPPL1oQSf0HlahP70tRTOHU2KNw
- YAcArAT3smOQaaej5Gowh4bapi8xdnmqWbt7xRTM=
-Date: Wed, 16 Dec 2026 09:56:12 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Daniel Almeida <daniel.almeida@collabora.com>,
- Alice Ryhl <aliceryhl@google.com>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
- Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jassi Brar <jassisinghbrar@gmail.com>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Ulf Hansson <ulfh@kernel.org>, dri-devel@lists.freedesktop.org,
- rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org,
- phone-devel@vger.kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: gpu: mali-valhall-csf: Add MT6983
-Message-ID: <ayJgPCNbij_Oc1k4@e142607>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
- <20261213-aries-gpu-v1-1-dce6149d3a96@yahoo.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5747A10E8AA;
+	Wed, 16 Dec 2026 09:57:11 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5E59510E8AA
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:57:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797415023;
+ bh=+6kP2XDvqnh58yPmvJc6KHhTBqvxnPEFgl3wEj2zi2Y=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=jE9/L0bI2+5+/FCkN3/ZWisup4XN/dki+LrPIqdF4OhKg62cvbLrBpvzAVTgsyLxH
+ 4xinF36fTFbaW5e4mjA56iQwMrN4Zm6tPq6leK5VW8S013WfSnY9otjEud/z4Kc17G
+ w0AbN9Hyr34A4JwsgTzH4I+y5JGm4yzMjn0lyzH8bmpgPkZMb6Pi/lgJvDrohMTUun
+ DvinLBI6cxbS8APv34WaiJ2+f+KPQPN4y7SuRQFJMl8NEHmFIYjGkCJ6GaucnPKfqK
+ Ar8jLJoYy8Zq/DPgxMPK+OWUdbVYuhexMGXRp2A9HbPWqV1Ati6D+0mRMNujigZKtm
+ R9zNyQv3kWsNg==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 802B617E0223;
+ Wed, 16 Dec 2026 10:57:03 +0100 (CET)
+Message-ID: <bff4dca6-425b-4cbe-bace-4a850e8510a0@collabora.com>
+Date: Wed, 16 Dec 2026 11:57:02 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213-aries-gpu-v1-1-dce6149d3a96@yahoo.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject
+ connectors lacking HDMI funcs
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Sam Ravnborg <sam@ravnborg.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+ <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
+ <ayJS-IbSPrGdVwPP@houat>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <ayJS-IbSPrGdVwPP@houat>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,65 +62,48 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 02:04:38PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On 12/16/26 11:01 AM, Maxime Ripard wrote:
+> Hi,
 > 
-> Add the Mali-G710 of the MediaTek MT6983 (Dimensity 9000), whose power
-> and frequency are managed by the GPUEB firmware like on MT8196.
+> On Wed, Dec 02, 2026 at 04:19:58AM +0200, Cristian Ciocaltea wrote:
+>> Connectors not initialized via drmm_connector_hdmi_init() may still end
+>> up in drm_atomic_helper_connector_hdmi_check(), e.g. when a driver
+>> reuses parts of the HDMI state helpers.  Such connectors used to fail
+>> gracefully: with max_bpc and supported_formats both zero,
+>> hdmi_compute_config() found no usable format/bpc combination and
+>> returned -EINVAL before hdmi_generate_infoframes() dereferenced
+>> hdmi.funcs.
+>>
+>> Upcoming changes replace the max_bpc and supported_formats fields with
+>> drm_connector_hdmi_funcs counterparts, which would cause a NULL pointer
+>> dereference in hdmi_compute_config() for such connectors.  Preserve the
+>> existing behaviour by returning -EINVAL early when hdmi.funcs is not
+>> set, along with a debug message, instead of running the format/bpc
+>> computation only to have it fail with misleading messages.
+>>
+>> While at it, fix an indentation issue in a later drm_dbg_kms() call.
+>>
+>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 > 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> I'm really not sure why we care. All connectors should be allocated
+> through drmm_connector_hdmi_init(), and if people want to use
+> drm_atomic_helper_connector_hdmi_check() without it, then the least they
+> can do is to set the funcs pointer. It just cannot make any sense
+> without it.
+> 
+> So I'm not sure why we should have funcs pointer check everywhere,
+> especially as deep as hdmi_compute_config is. If the only reason is to
+> make sashiko happy, then let's ignore it.
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Ack, I will drop this.
 
-Best regards,
-Liviu
-
-> ---
->  Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> index 8eccd4338a2b..be2512873c0d 100644
-> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> @@ -18,6 +18,7 @@ properties:
->      oneOf:
->        - items:
->            - enum:
-> +              - mediatek,mt6983-mali
->                - mediatek,mt8196-mali
->                - nxp,imx95-mali            # G310
->                - rockchip,rk3588-mali
-> @@ -127,7 +128,9 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: mediatek,mt8196-mali
-> +            enum:
-> +              - mediatek,mt6983-mali
-> +              - mediatek,mt8196-mali
->      then:
->        properties:
->          mali-supply: false
-> 
-> -- 
-> 2.56.1
-> 
-> 
-
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+Thanks,
+Cristian
