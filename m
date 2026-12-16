@@ -2,86 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46987606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697BD606A327
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqPdmsEO
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=JrBDbhup
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A2109112749;
-	Wed, 16 Dec 2026 10:44:11 +0000 (UTC)
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com
- [74.125.82.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CFC8F112749
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:44:04 +0000 (UTC)
-Received: by mail-dy1-f171.google.com with SMTP id
- 5a478bee46e88-387504e3f72so172010eec.2
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 02:44:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797417844; x=1798022644; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
- b=QqPdmsEOnJrFjQKAcLCNDcJ5p7AVcm1JL8PGiyqCNB5QBRr5OLwZCZjlE9rRXWnJz6
- JwhK4Iy8EO41UcZU9cEWoYPjdswZW4LHrX7l589ZYLFGj2vYAiZo51kKjKGiGpOpog4V
- I6WiUqVx1mhgQ3bckXE8Ez4ZC9VVgPSffSa0XQRYz+J4ZA0Pl/FVJBMyKKjj/mFSfQaD
- NyJ1zBHQ5pBdJRMEirAxE22XO3LX0UepYrB6bie+tCzBqYq/UUQn1KJwNRnEqARqq8r4
- UwMK/t3RpUBKqKpLFfEWyYkcgCbFJ+68LARseJQ3CJshrwOvw9IT39y3G/7uLfpbD0+O
- 8+TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797417844; x=1798022644;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
- b=1H7IIWT7Ilm1Z3Xju2+cFrNKcTUDPqDHqdtznQ3LyxsLXzdumz23N9CMohZ1I7ICeT
- cut0+8X/C1n3u0G3Kea6lZOrp+GrHKXopYi4hBepr1Lu0XOTDrc5VRf81jXBYDUDq9le
- FTaswQHWZr3NJfZGgNcfdY7Din/qAQZ7RdspDYXLqLVUIS7oLfrwaxEYe0HsoKbAFOir
- TIYLMGhyVE3Tihpx8+BF5xUNOA0zCuEVr0UI2VPykWYkd7EpAHKymeHsp6XiTGEdt46o
- 9jF9EnpuToGEsNTvL3FUsAfYnf7dyTbMX3cZIByFBhe9fSVL8dpt7Iu30rSY18/iUB2b
- kYrQ==
-X-Gm-Message-State: AB4q+uF2WgNgDWuOxcMRSl0vOz7NSfgxpZPm+TE+TZFCvKx3G6LoC5HD
- 23akeolZyCPNgc3Gq8dWUE2pZiYx1SUTcXR3wcoOcqiDV2rEzuhKUHNZ
-X-Gm-Gg: AZFdTZdRMfvk9x4s38RhzGsGpDv9UISfhG39rjN2G0vQVEBYlMfOLjNlFw050FCPNKq
- 1f5cBEdevL3S3IMMMzY/rg9pYKWjxjMU0EHQF0KslfGj6/fmgnoJB4emC7+CiYMrKH8ozkXAyKA
- yjC7n0kwvMH86ZgTeJssspzaacGFTeJYhR0RirKmFnKFRz7JbdfnCGoH4xeTm4rNuz57vf3EkVE
- A9OoG7u7otur/amwGk4ILpkvIdltCcD1DBwFNTj3W4dlTUsfDJrHXHyjxDwfy2Jd7wHaGfbjGD/
- IoVeYUb5dl8UciF1AOLUxa36yAEKaahpO9zpIiiczuQ81CjMy6KGqBo6HT4Qf8MT3PlGzP/lY+n
- F79oLjv4Oo53yS7kZdijw6qIWsmlzUzq3t+/qDScYI/33SL6EynTKSMkFWFMa8HzMv4ggUpLcBJ
- nO4jEdOwhmVeMplZKrTEDdmIilm8kFBOPFXLBZXhHYukBEATL/6G190E8E++W6+B8jFXvWFJGy7
- puWjriZpZXwrCWfIL3cziJquKRVe8CVOVgf8iCpUkaBaNZswz6pa9F7HmqjThUyX5bXaYuzQ5rC
- QP4rudJarJW2KN/MdSlExb1/eJH6+5yqvwpzACXMYJvHnRDLo3Wt1THCna73SHlmkYKytdAnQKY
- QcMCt4vDaWP55lpaYa/Mqfd0TkyXguPm/HDIp0NMKTFQR6g==
-X-Received: by 2002:a05:7023:e56:10b0:1b5:88a5:80a with SMTP id
- a92af1059eb24-1b8569ab75dmr3455376c88.2.1797417843843; 
- Wed, 16 Dec 2026 02:44:03 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b7841d92absm10117777c88.13.2026.12.16.02.43.59
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 02:44:03 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <rob.clark@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- freedreno@lists.freedesktop.org, Connor Abbott <cwabbott0@gmail.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [PATCH 7/7] drm/msm/gem: Add VMA map_fence
-Date: Wed, 16 Dec 2026 19:43:55 +0900
-Message-ID: <20261216104355.707-1-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
-References: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B44F611274C;
+	Wed, 16 Dec 2026 10:46:15 +0000 (UTC)
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 43E9F11274C
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:46:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+ s=smtp-int; t=1797418080;
+ bh=LC064u62a3Q5h4Y0Dsy6YsSaJcFl/EgW7kz8DmBLO3U=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=JrBDbhup57aQjmN2bptAah6cq0cCiemj2I7kqqfH2StEwetQ+SCWCVyRO18TWjGV0
+ uNgKMa140TFmvSLM034+vXnHmBlx5QEPxsRXOuptTLiPXxw5ve8rwEq0uSuzMp3QCV
+ tX8F0xX013uVJz171osOr0D/EaAUfFfL/gi8HcXIvGx/Ju7IuqaU37p/HTlLo9Lhht
+ tW4ul68GdiNr+BsenrVM62I70rOmzwcybPvKKJebPfpcsxme4RMBGHXcqjezVmvN0N
+ 4kj/shQm32UzryFLziKPba6MhclezczQA7sj8p04gM0Tb7nqzcTmesOFyz0wgMT2V2
+ Ot6c2lepgtFjg==
+Date: Wed, 16 Dec 2026 18:45:57 +0800
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: Will Deacon <will@kernel.org>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com,
+ liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ gary.yang@cixtech.com, fugang.duan@cixtech.com,
+ daniel.almeida@collabora.com, aliceryhl@google.com,
+ p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
+ karunika.choo@arm.com, lukas.zapolskas@arm.com,
+ chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+ iommu@lists.linux.dev, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ robin.wang@cixtech.com
+Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
+ AArch64 stage-1 PTEs
+Message-ID: <ayJr5cvD3BzQ_4cP@cix>
+References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+ <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+ <ayAUI5iDhXGD_vRi@willie-the-truck>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayAUI5iDhXGD_vRi@willie-the-truck>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,26 +59,52 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 7:10 PM Rob Clark <rob.clark@oss.qualcomm.com> wrote:
-> It would be kinda nice to have a singleton "already signaled fence"
-> that we could plug in here instead of using NULL as an "already
-> signaled" value..
+On 2026-12-14 16:06:59 +0000, Will Deacon wrote:
+> On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
+> > ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
+> > Hardware Attributes (PBHA) field in bits [62:59].
+> > 
+> > Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
+> > PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
+> > system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
+> > display and other bus masters cannot access the SLC, so GPU mappings of
+> > imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
+> > enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
+> > PBHA is needed to override only the SLC policy.
+> > 
+> > Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
+> > ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
+> > IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
+> > bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
+> > Keep these definitions in <linux/io-pgtable.h> instead of
+> > <linux/iommu.h> because PBHA is an ARM-specific page table attribute
+> > used directly by io-pgtable users.
+> > 
+> > Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+> > ---
+> >  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
+> >  include/linux/io-pgtable.h     | 13 +++++++++++++
+> >  2 files changed, 33 insertions(+), 1 deletion(-)
+> 
+> We can't really support PBHA, as we don't have a clue what the bits end
+> up doing and, even if we did, it would be an SoC-specific property that
+> would need to be described somehow by firmware.
+> 
+> Will
 
-dma_fence_get_stub() returns one: a reference to a static fence that
-is already signaled.
+Hi Will,
 
-If msm_vma_job_free() put the stub in map_fence instead of NULL, the
-remap would copy it to prev/next as it does now, and
-vm_bind_job_attach_fences() would leave them alone. Only VMAs created
-by the job itself would then have a NULL map_fence. The check in
-msm_vma_job_run() needs no change, since the stub is signaled.
+Thanks for the review. I will drop the io-pgtable-arm PBHA patch in v5.
+Instead, I will disable system-level cache allocation for CIX Sky1 inside
+the panthor driver(by configuring the GPU SYSC_ALLOC registers to NEVER_ALLOC
+for cix,sky1-mali), and drop the iommu recipients from v5.
 
-Thanks,
-Jiwoo Kim
+Best regards,
+Cunyuan
