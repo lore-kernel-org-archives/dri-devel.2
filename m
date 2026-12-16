@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BDE606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD66C606A327
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc9UmcON
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfSZaCoL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E236810EDFA;
-	Wed, 16 Dec 2026 05:42:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2DF0510F488;
+	Wed, 16 Dec 2026 05:43:00 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 288DB10EDFA
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:42:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2D96710F62C
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:42:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 965A761EB4;
+ by tor.source.kernel.org (Postfix) with ESMTP id A0A0560D16;
+ Wed, 16 Dec 2026 05:42:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126D01F0156C;
  Wed, 16 Dec 2026 05:42:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ADB31F01565;
- Wed, 16 Dec 2026 05:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797399757;
- bh=+ydKeO5dix/NkvbeZhzTxlFyVk1+fcLs6+s7LyVWrv8=;
+ s=k20260515; t=1797399772;
+ bh=npQ5X00AIEWmZM8nWMFQpa2q39fnUNdAHxQD48jgONU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Mc9UmcON/dd7jsfrdS6tWS4LP5UivYlxQBuXUxmcByX/FwaDOpXq2MmZO77tBLA6L
- Bfkhx6eh/OSwWthxjOBPh8nE8DJKMFiP3VvCWZpWt4nAyhvGGwif/1+hJhHoa2sp3B
- png24Bb1cR4qehpvt+IsaQRAnjCdQKgJsodG8EJjZI1oNyQC+MQxFRVVhYYPnfSj61
- AdWhBbZELZjgea9MkQcDWFp7nAqJUxt8Mym1IAJ2kchwYYU/UmUdkhJ/IRyvU8KPw+
- EN8QQAG4nL6a8WuiXW/+nJpcdjVuE2iKSYf75Bx5eAQDK75SYdE2eA0eTu1EiERlIB
- n5r83cxKXkOXw==
+ b=NfSZaCoLLzGuMMLlbHH83Gecl+HAGy6P1vTuYrBCxMDv96joakX7n5AIRjZaD7uHC
+ /4DFBVSdLKHCpMuT1++4E/NTTZxzOljs7PNxh1xnYN6U/cDTIKiVX11ufM7QNnNJeA
+ +EaClfFj7kXyV2yKc/DRzQoaK8egw7nGGVyAMXLUzvzUk0FckWce5o3J8/CWL4aejj
+ kQAT5vukGxb8IJ0rnBEPPXAD2cRM2/pfMsoMIrP4p3jJbsyAxQLYomWsEA24tGnQ/s
+ AxSgzCcv59OuBl19czf4BI7q9SOssYcdtIXDGx3VKsT5n9hte2Fc3gINafFdbcdnwD
+ kY218ar6M5gpg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v12 17/37] ptp: kvm: Allocate clock pairing buffer with
+Subject: [PATCH v12 18/37] virt: sev-guest: Allocate certificate buffer with
  alloc_cc_shared
-Date: Wed, 16 Dec 2026 11:07:47 +0530
-Message-ID: <20261216053807.127524-18-aneesh.kumar@kernel.org>
+Date: Wed, 16 Dec 2026 11:07:48 +0530
+Message-ID: <20261216053807.127524-19-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -86,89 +86,87 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use alloc_cc_shared() and free_cc_shared() to handle allocation, zeroing
-and the shared/private transitions.
+Use alloc_cc_shared() and free_cc_shared() for the cert data buffer,
+retaining GFP_KERNEL_ACCOUNT.
 
-Keep the CC_ATTR_GUEST_MEM_ENCRYPT checks, so ordinary KVM guests
-continue to use the static clock pairing buffer. A sharing failure now
-returns -ENOMEM through the allocator rather than propagating the
-transition error.
+The allocator rounds the request up to a power-of-two page count and
+retains the entire compound allocation until it is freed. Transition
+failures now use the generic shared-allocation diagnostics instead of
+snp_leak_pages() tracking. Allocation and sharing failures both return
+-ENOMEM.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/ptp/ptp_kvm_x86.c | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ drivers/virt/coco/sev-guest/sev-guest.c | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/ptp/ptp_kvm_x86.c b/drivers/ptp/ptp_kvm_x86.c
-index 811758bd8b0d..27ac0617b55b 100644
---- a/drivers/ptp/ptp_kvm_x86.c
-+++ b/drivers/ptp/ptp_kvm_x86.c
-@@ -5,8 +5,11 @@
-  * Copyright (C) 2017 Red Hat Inc.
+diff --git a/drivers/virt/coco/sev-guest/sev-guest.c b/drivers/virt/coco/sev-guest/sev-guest.c
+index 5fade6cc1357..269e9a45c072 100644
+--- a/drivers/virt/coco/sev-guest/sev-guest.c
++++ b/drivers/virt/coco/sev-guest/sev-guest.c
+@@ -7,6 +7,7 @@
+  * Author: Brijesh Singh <brijesh.singh@amd.com>
   */
  
-+#include <linux/cc_platform.h>
 +#include <linux/cc_shared.h>
- #include <linux/device.h>
- #include <linux/kernel.h>
-+#include <linux/pgtable.h>
- #include <asm/pvclock.h>
- #include <asm/kvmclock.h>
  #include <linux/module.h>
-@@ -14,7 +17,6 @@
- #include <uapi/linux/kvm_para.h>
- #include <linux/ptp_clock_kernel.h>
- #include <linux/ptp_kvm.h>
+ #include <linux/kernel.h>
+ #include <linux/types.h>
+@@ -14,7 +15,6 @@
+ #include <linux/io.h>
+ #include <linux/platform_device.h>
+ #include <linux/miscdevice.h>
 -#include <linux/set_memory.h>
+ #include <linux/fs.h>
+ #include <linux/tsm.h>
+ #include <linux/psp-sev.h>
+@@ -175,7 +175,6 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ 	struct snp_guest_req req = {};
+ 	int ret, npages = 0, resp_len;
+ 	sockptr_t certs_address;
+-	u64 pfn;
  
- static phys_addr_t clock_pair_gpa;
- static struct kvm_clock_pairing clock_pair_glbl;
-@@ -22,24 +24,15 @@ static struct kvm_clock_pairing *clock_pair;
+ 	if (sockptr_is_null(io->req_data) || sockptr_is_null(io->resp_data))
+ 		return -EINVAL;
+@@ -210,19 +209,11 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ 	 * zeros to indicate that certificate data was not provided.
+ 	 */
+ 	npages = report_req->certs_len >> PAGE_SHIFT;
+-	req.certs_data = alloc_pages_exact(npages << PAGE_SHIFT,
+-					   GFP_KERNEL_ACCOUNT | __GFP_ZERO);
++	req.certs_data = alloc_cc_shared(GFP_KERNEL_ACCOUNT,
++					 report_req->certs_len);
+ 	if (!req.certs_data)
+ 		return -ENOMEM;
  
- int kvm_arch_ptp_init(void)
- {
--	struct page *p;
- 	long ret;
- 
- 	if (!kvm_para_available())
- 		return -EOPNOTSUPP;
- 
- 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		p = alloc_page(GFP_KERNEL | __GFP_ZERO);
--		if (!p)
-+		clock_pair = alloc_cc_shared(GFP_KERNEL, sizeof(*clock_pair));
-+		if (!clock_pair)
- 			return -ENOMEM;
+-	pfn = PHYS_PFN(virt_to_phys(req.certs_data));
+-	ret = set_memory_decrypted((unsigned long)req.certs_data, npages);
+-	if (ret) {
+-		pr_err("failed to mark page shared, ret=%d\n", ret);
+-		snp_leak_pages(pfn, npages);
+-		return -EFAULT;
+-	}
 -
--		clock_pair = page_address(p);
--		ret = set_memory_decrypted((unsigned long)clock_pair, 1);
--		if (ret) {
--			/* The page may be left shared, so leak it. */
--			clock_pair = NULL;
--			goto nofree;
+ cmd:
+ 	/*
+ 	 * The intermediate response buffer is used while decrypting the
+@@ -272,14 +263,8 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ e_free:
+ 	kfree(report_resp);
+ e_free_data:
+-	if (npages) {
+-		if (set_memory_encrypted((unsigned long)req.certs_data, npages)) {
+-			WARN_ONCE(ret, "failed to restore encryption mask (leak it)\n");
+-			snp_leak_pages(pfn, npages);
+-		} else {
+-			free_pages_exact(req.certs_data, npages << PAGE_SHIFT);
 -		}
- 	} else {
- 		clock_pair = &clock_pair_glbl;
- 	}
-@@ -61,16 +54,14 @@ int kvm_arch_ptp_init(void)
- 
- err:
- 	kvm_arch_ptp_exit();
--nofree:
+-	}
++	free_cc_shared(req.certs_data);
++
  	return ret;
  }
  
- void kvm_arch_ptp_exit(void)
- {
- 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		/* Leak the page if it cannot be made private again. */
--		if (!WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1)))
--			free_page((unsigned long)clock_pair);
-+		free_cc_shared(clock_pair);
-+
- 		clock_pair = NULL;
- 	}
- }
 -- 
 2.43.0
 
