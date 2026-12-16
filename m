@@ -2,56 +2,145 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93104606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F581606A684
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 19:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMllpye3
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ib3sfYnH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB16E10E74C;
-	Wed, 16 Dec 2026 18:57:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9C6210E74C
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 18:57:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B36DD418C5;
- Wed, 16 Dec 2026 18:57:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7598B1F00936;
- Wed, 16 Dec 2026 18:57:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797447427;
- bh=+RXOWNcoE9fCR1w668gnMmT8fovdZVnFounA2bDx0+g=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=lMllpye3hQpimxM05ZheWIZpQMEG3MjfRFheUmt3NhdCIb9Gkem2L7h+jzCiadimt
- 5hUfSj6Mk0luB1M7dGE7l6vruSd7CntQGo61n3D/wALJJ1RZ/COMaGn/QGS3YY5F36
- ORCO5Hq2qStP5KW130tGD7IMHVaWihAtWGSdBaPvQLo1HVOWswFf3XqRexsy/V9NMn
- EylQqdnSr2zS2fLroGgVJBO7gWIiOgyTG56jj1SdPKGpjkC9WyfBt7JHvh5i2whnzW
- /HNPiCOHpY680g6vDAinjyzxyOi6LXBWeJhWXE9W47IIn602aZ47gu6hbGSlbyI1W5
- 5KBt7m8b2E/xw==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Kerem KIRMACI <kerem300yt@gmail.com>, Sumit Semwal <sumits@kernel.org>,
- Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Philipp
- Stanner <phasta@kernel.org>, Danilo
- Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
- Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?utf-8?Q?Bj=C3=B6rn?= Roy
- Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Trevor
- Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers
- as inline
-In-Reply-To: <20261215150558.1359-1-kerem300yt@gmail.com>
-References: <6rerm1tU7fF4g2Y_vIcWOb0ois5p3-uE20EYAcM0kVA5Unum3ACB_31VaoqxFsof_b3Jc-vMu85_cn033v0OGw==@protonmail.internalid>
- <20261215150558.1359-1-kerem300yt@gmail.com>
-Date: Wed, 16 Dec 2026 19:34:11 +0100
-Message-ID: <87mrq5nkgs.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C9C24112BC4;
+	Wed, 16 Dec 2026 19:00:20 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013060.outbound.protection.outlook.com
+ [40.93.196.60])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CCC96112BC3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 19:00:13 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K+JoUPsNjGxK8++aUbsoZx7m7Kau7UVtTTFcwlHjFxO3N9gACJUODMjpkDRc7IR8NyFA1rLHb8/Ibcn0FLxjb57Ix/oS5HzBXUMFO3Wq7NgAw8NteGyJMo4pJeEbxW/4ocahv5v9CPGj5SGAj0sKTTrRzkLryDD45a+kV+2FWpUCiSPdjzsLtW3Q0TOxs1HjFfyUAjgdbHZ89zPMjJ7EHAGhLUCm+5HKA4uw05yCuZHiLz1LQ7Bb6JrK/ieqzppnrlWxhZL1fponWnT0h8ItAdGDo3RgxNVSD4YuwuqqOpNqpjMB/gbSJvVFYRtJ+4TIeA6sMS6BFpTrtex5dDiE6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
+ b=C99CqLjzDdCV7dogPrYWGyp+YjIxGSgsLKM0C0psIKZ+jsZo0qKEhPA6QL2Jm3sb9g1qbY6f4vgCFvtRHMcvUDBfONdDTEHRMiW5R41uLNTxhLHgpxAS0pvyeYMgC+fC8r6fyYTm9TWcq6+djjStqHEso0k+FhgydNPsvRO92bVaFQj9lb+MqeV8MRPdgQBl5uB6DSqXRv3Nysvh+mZMAFcBGGGRm3LIm42NBb2E2E2BNgQs6caZxhnUmYiLSZOTulc9xDnVtRPcqiOuNDAqI6cq5qrbguGyizsKx8KxssF5PhSPJ9mnFsFuz0utzarXOXJvzTqD6op2ExbTt11s+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
+ b=Ib3sfYnHpeaELOFFWwrDfntYlD77yNyZrGOZMgGzwk2QwA5URQNtT47+1/LEW+UYLWSMAM0aUiziJaHTAdGUhemwAt30uGehzNixJI/3Ell/D56GYQ8saWJo+BuN/hQXg/8/uOrAWlGWjSpefmX7F3cqcgPdy0QvddkfSeycWO5NRpZt/SxBHOUJVD5tjzYoUdLiLZ7/E+e4aDoCP8ro5/i72mCGkkai2zgD966vlbJyy1z0NVu0Oo8K2Gs03kX4L0pTngxzU/PTPf03wIYb3r/Iw03GhlMzIb3xUA7XcD6VFXWUWrHoHVrtAct0V7+ChwVrgkBVb6xSUcSusGu0ng==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CH3PR12MB8533.namprd12.prod.outlook.com
+ (2603:10b6:610:159::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 19:00:01 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 19:00:01 +0000
+Date: Wed, 16 Dec 2026 14:59:59 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org,
+ linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261216185959.GB4979@nvidia.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+X-ClientProxiedBy: SA9PR13CA0120.namprd13.prod.outlook.com
+ (2603:10b6:806:24::35) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CH3PR12MB8533:EE_
+X-MS-Office365-Filtering-Correlation-Id: e4366926-d23f-4ee2-bc35-08df5ba6c945
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|376014|366016|7416014|4143699003|8126099003|11063799006|261021121427099003|261022105027099003|22082099003|18002099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Izo5Tqi9NCfhwn6dYg1tXRufhe9fWJ9acYNouQbaYlBbuwmqyfuCYaXfycdFCEjYrvtfhJqnyBcF3j5T+wNMJSMmLN+ilSONFAbk0+OC5wusJSDb3Wp7GSROxF8jlczrawHreOxEasxPDcDGAqNAlckiClzXQkZfO7RdxiHKmq7Fqf4GSHXbuvyh4D6VurU5NuS/x9fniO0KCSCsR2ncLdWQAioZwEmT91wU+CM1+j/GMjRI2Q4mk7OCsCcWWcXk338gjjLO7cUDPg2bXnhIGzGLg4GcyP483qXJ8RzHMYvha7TfgrZDrqXH38Yg50cVkVIgmqCWmsg4X1EVrffHx0UZPtWGXCxB6c0bMkOQ1c2+WvJcE80hp6uDicTxlfMvqYHvfeYp8Hoyrb4NnxVCyHo4XKcCAvLeZui6JGtM8kNo1KwVXiDyXz15+rNZnjPI8+332kjSVa6dPXAolKCH77dLUF7hr+C9yclrngGJsH8L7lQenlv150a4DVA1FJQZi3NCsqIWk/GDonWsjd+WXd3wIum4AqykljxVOAVlvRoiAtqzOB5IbyMm3hJsqNXrLTzgfn8sCrvWGKWuLVXiEBlrXEv+We2Ir7aYk9L2WLcqaRFf9nLTBlKshwVlD6u0yDrtEvYnHB+bQJjXwYs2b9cBxJpObN/QSzRTmyMvqjc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHBPR12MB731189.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(7416014)(4143699003)(8126099003)(11063799006)(261021121427099003)(261022105027099003)(22082099003)(18002099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cbMP4qikuaz4ldnhMVBw8TF/iPUKtEgkc57disuJmlHO1oRAxJwg4eXN4Ixk?=
+ =?us-ascii?Q?DPqBTOdCLk86Lr7vKKDeZVEtnjXkh8/Upnp8xeSSbhUXsgY6/lpdIfxkZZBf?=
+ =?us-ascii?Q?2CdYIPeuhnfYT+g+tXuqMQs4JII5dHuobceAKHvMGW9Z+kwEYiaJBYL0aHcu?=
+ =?us-ascii?Q?0AyA8xOnsm09mS9eK7oepWPnKRAdmexypGkq+S1meg6RdWui8h/mv27BltwV?=
+ =?us-ascii?Q?zHs4Nlz+xqQvNJ2pkYMPmb6tc1mYDx3SxHLM9cBYj2wAkDvYDrMOpTzdf/FA?=
+ =?us-ascii?Q?ApuEps/dpHIR1YqN5yxSiGKDsQofvkVxBzQ5dHmVSSBNyAk+Uh1r21VgZwMf?=
+ =?us-ascii?Q?E/Ql4iU0zq6j6PmjntWFgiHVsg3eIosUCCS7zRjY+KkF3Ch8iQ5dgvK2ymdM?=
+ =?us-ascii?Q?X/gCgKOj+DD12Gdimna6bzNce1HkIUGsvugf0vnW++ZqjCeScLv+frf7sc1j?=
+ =?us-ascii?Q?LamSfxxmBBlHzsCGze+RcYIR7UFsT9V3r/I+4waPCcnVMWjR3Dg80HxP/Dqh?=
+ =?us-ascii?Q?AYZ6uCPfMoaNuq0v9/WbM3hUoG/N5lWfSCXV5tMUd+RUHfEJLR3lOGOPyeis?=
+ =?us-ascii?Q?b6OuPtjSxiYLQ/PhPFPPX4NvUFRh0C1/HFnuguhTKW3FH2jkcVpOE1PIy6sh?=
+ =?us-ascii?Q?l19HlCBHNEYvwdmiG/As5CMIIWWBYLvPVD2Xvgdi/W5ZCfA85pzfd7xOtnqm?=
+ =?us-ascii?Q?2qOJG2+4KDuVIAmGdtyvrNAhIR9Udzc2JWdjRQPhw305LY3JjoXpQHlrzxVs?=
+ =?us-ascii?Q?zfZ2Kn3dze39t9/fPhUpqz/2g8/5N9xMuaqis995+t+8Uq7QtCnTsLiem2XB?=
+ =?us-ascii?Q?9bj69Tex5ANrfZSRGIuKCrVziDCgLcbWFcxQsXFhFL84v31pQog0wqVP43X2?=
+ =?us-ascii?Q?Gwz7/gUYM2f/FZlYXc1MQKH0J7TQhLNKONHJ/kLFPo3TrY4cT+jAxGxG3qEB?=
+ =?us-ascii?Q?mcKhMewtuudmb4ht2QaBzCdhjnU0l+0S53x6zcN/BhOeUSi/7n+0INM3mdoS?=
+ =?us-ascii?Q?/2pcEj/A3Z9x4qPSPQ0LEmqz4YzsvfErjuUH5ES54vosigb3SRb4PFGtCrn/?=
+ =?us-ascii?Q?mbsVl3SYKphfNH9eoiGxv4wu6d7640QHqPuetOSKmolCsYHySck9yYs28ASm?=
+ =?us-ascii?Q?V8HCAB2HixjixrvokNb/fg6wVDYxKTHyFfVLcyO3PzIfX3/TvjcnmN624KQt?=
+ =?us-ascii?Q?KMltNCL+fxoMBDT6ZTY2a9BQf+N174TPTTje+uRz381x1mfpYlZn3lVfxQL2?=
+ =?us-ascii?Q?Ur6jHIfkXW9r0sm6QhreSTRgl5z/R7jQHMLA3ZjRLgDMhJsc2L6cde7yewP4?=
+ =?us-ascii?Q?dSGaL5B5hBXcBqh/X4x9Pch2AyjcBrSplvxWq0com4r8Vs5oDalkpPwPrTVD?=
+ =?us-ascii?Q?Cdg3BbAXd//tPxQ+8VSLGIoMvXq7xPPROSNm5BUf7u6exghBsXAkVYT82OsZ?=
+ =?us-ascii?Q?eu4CG97Tlq2i5QiRIzLCwq4rM6uTKuMdxTv8OJJ4kn1w06MkBd+6SnfQtlQi?=
+ =?us-ascii?Q?WZMoVQ04gMhvQIvTaQePG/AeVZV1LXhh84WPytyFynV01lIuyUAm4sONwquH?=
+ =?us-ascii?Q?51LP72f8G/dNVUxTm1RrLJ+NPW6xm40xq1r1dLXvTvJOTfgKEn9pYdyWza+z?=
+ =?us-ascii?Q?UpFd702+w3xnRlthCCLa2ROtabX3A946p0oM+PfgXTeS+ovJAZDCTqUWGQP5?=
+ =?us-ascii?Q?eJGW8olrfJYxCa9qArkqHcur1C/V7MdR0/K2k+q6Kl9KUFUj?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4366926-d23f-4ee2-bc35-08df5ba6c945
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:00:01.0393 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5fza3sn+u4CKlRP4iSGad4JRno4YOHzEms7QJwElBrSBGSE0pwNAKirTKpfbP3MD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8533
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,47 +152,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-"Kerem KIRMACI" <kerem300yt@gmail.com> writes:
+On Wed, Dec 16, 2026 at 08:33:35AM -0800, Dave Hansen wrote:
+> On 12/16/26 00:35, Aneesh Kumar K.V wrote:
+> > Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+> > zeroing guarantee and using that for CoCo private-to-shared conversion?
+> 
+> Aneesh, something is wrong here. I think it's because this series is too
+> big and trying to do too many things at once. It's at v12 and on its way
+> to v120.
 
-> When building the kernel with CONFIG_RUST=y using the kernel.org
-> llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-> trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
->
->   - Fence::lock
->   - Fence::as_raw
->   - <FenceGuard as Drop>::drop
->   - <Fence as AlwaysRefCounted>::inc_ref
->   - <Fence as AlwaysRefCounted>::dec_ref
->
-> These methods are thin wrappers around C dma_fence functions
-> (dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
-> dma_fence_unlock_irqrestore) or trivial field accessors, while callers
-> such as Fence::is_signaled() and Fence::seqno() are already marked
-> as `#[inline]`.
->
-> Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
-> underlying C functions directly without going through Rust wrapper
-> trampolines.
->
-> After applying this patch, running
-> `nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
-> produces no output.
->
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Link: https://github.com/Rust-for-Linux/linux/issues/1145
-> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+I think you should try to implement an allocator API and come with
+*simple* conversions in one series to consume it. It can be
+ineffecient with extra memzeroing.
 
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
+Then do the DMA API in its own series when you have the allocator
+primitives..
 
-Best regards,
-Andreas Hindborg
+Lets not loose sight of the goal, we want to remove substantially all
+the calls to set_memory_decrypted() and move those uses to one of the
+allocator based interfaces.
 
+Try to go step by step to get the new interfaces and then things
+converted.
 
+> A _simple_ implementation might be to do the pKVM-required behavior
+> (clear before convert) universally. It wouldn't be optimized for things
+> like TDX, but TDX also wouldn't even notice.
 
+I'm pretty adament that anything that needs this must have a dedicated
+special purpose API. I don't know what what looks like and I don't
+know if we even have a user, but it should not be abusing the very low
+level arch helpers and assuming pkvm semantics..
+
+Jason
