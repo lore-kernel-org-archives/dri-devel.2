@@ -2,50 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E10606A68C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13EE606A322
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:07:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSXtZ2Iz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm6rzTQF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 896D8112B7B;
-	Wed, 16 Dec 2026 18:04:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D362112B76;
+	Wed, 16 Dec 2026 18:07:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0F13810E2FC
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 18:04:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C63F0112B74
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 18:07:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BCA09406F9;
- Wed, 16 Dec 2026 18:04:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C261F00936;
- Wed, 16 Dec 2026 18:04:26 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6C62A4675C;
+ Wed, 16 Dec 2026 18:07:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3602D1F0156A;
+ Wed, 16 Dec 2026 18:07:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797444268;
- bh=oNSiy6TFlhdWTvHK/JBMXYCUej95jaisc5/kkTcPRv8=;
- h=From:To:Cc:Subject:Date;
- b=BSXtZ2IzvhxrvWmlzODSG5s9O3Neh0jrE5Z8XETQRTeOtJjJR8rpuTQGK4bKNrZ2d
- HeKOeWE5ac7y8lotSKM2gMpUGb49z6uc0IF9VXhrEKaUwXQ7FJ4/7lYolyadQEQSgx
- 3L877ImBA4F8V+9D1XUciRd9Y+qs5P291tyntYudMXlaOqHVrj/4DaVLX63NQQUELn
- DwPkG1IxVZF68WGq5yGOKN4VD/X2ZTiJK1ZC+Gk2fr8cY/wCW3XmYX/VR+PFFYf5od
- 5VxnOnsmzcZYS0D0na245/UN87yRd4fxUacJ/c8CXHsTcpPK6U9r/tOS1uiEGGtJrR
- F5ga47kcbZ/Kw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Andi Shyti <andi.shyti@kernel.org>, Sumit Semwal <sumits@kernel.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Carlos Munoz <carlos@kenati.com>,
- =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
- linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linaro-mm-sig@lists.linaro.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v3] i2c: sh_mobile: Terminate DMA before freeing bounce buffer
- in sh_mobile_xfer()
-Date: Wed, 16 Dec 2026 18:04:13 +0000
-Message-ID: <20261216180423.2798689-1-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+ s=k20260515; t=1797444439;
+ bh=+wBnOIXEAIondgcFu7Ia1ybiAhlBGuOWtJluGC/hbBw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Hm6rzTQFYxQXugjUG+AA6rX6LPDPHpNjHkR+VU0JWwZg+hF9qGTbgjr4mlIjFVKQ2
+ 8ozWpc6lKL0nehOn9Z1i1vqPGLhijmtOQJIFsmG1PKOS9zDYOUtXVW6FG/jJe50+ep
+ p93vaxok0pVYI1Pn1NIQs97QVh24gxcC0JPHp7EVuLWWkcNlt1wJ4np3rGz67EzWjD
+ cR+UW37L+KdkWtoLhiK9uV/afAJnNist9a4niu8Ci6tpPBaMbmlZaeZUIyMdFXVRsR
+ 4zdVrJU/D07j958yczA9D7tlsEffHwX0xorCGv1Hwd986XscDN+ySxbpfOqHb4g1PG
+ 3P4BFXCyXK6Lg==
+Message-ID: <sashiko-outbox-273637@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] drm/msm: Add MSM_PARAM_GMEM_BASE_V2
+To: "Connor Abbott" <cwabbott0@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216-b4-msm-gmem-base-a7xx-v2-2-2e079d2b7264@gmail.com>
+References: <20261216-b4-msm-gmem-base-a7xx-v2-0-2e079d2b7264@gmail.com>
+ <20261216-b4-msm-gmem-base-a7xx-v2-2-2e079d2b7264@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 18:07:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,133 +50,71 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
-time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
-or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
-channel is still active or its callback is running, causing a
-use-after-free.  In addition, calling sh_mobile_i2c_cleanup_dma() from
-both sh_mobile_i2c_dma_callback() and sh_mobile_xfer() races on
-pd->dma_direction.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/msm: MSM_PARAM_GMEM_BASE silently changes from 0x100000
+  to 0 on A702
+--
 
-Move both DMA cleanup and i2c_put_dma_safe_msg_buf() to a single point
-in sh_mobile_xfer() after poll_busy()/poll_dte() completes (keeping
-pd->dma_direction owned exclusively by the transfer thread), protect
-pd->stop_after_dma updates under pd->lock in
-sh_mobile_i2c_dma_callback(), and invoke dmaengine_terminate_sync() in
-sh_mobile_i2c_cleanup_dma() only when !pd->stop_after_dma so normal
-transfers incur no termination overhead.
+commit 13c987b6369bf6c22826d66c4debc165e2bd438b
+Author: Connor Abbott <cwabbott0@gmail.com>
 
-Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
-Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f140f3
-Cc: stable@vger.kernel.org
-Suggested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Suggested-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+drm/msm: Add MSM_PARAM_GMEM_BASE_V2
 
-v2 => v3:
- - Drop sh_mobile_i2c_cleanup_dma(pd, false) from sh_mobile_i2c_dma_callback()
-   and move both DMA cleanup and i2c_put_dma_safe_msg_buf() after
-   poll_busy()/poll_dte() as suggested by Wolfram Sang and Gianfranco
-   Mariotti
- - Protect pd->stop_after_dma updates under pd->lock in the callback and
-   call dmaengine_terminate_sync() only when !pd->stop_after_dma
- - Pass pd->stop_after_dma && !err to i2c_put_dma_safe_msg_buf()
+This commit adds the MSM_PARAM_GMEM_BASE_V2 parameter returning
+adreno_gpu->gmem_base and updates MSM_PARAM_GMEM_BASE to return
+adreno_gpu->gmem_base for ADRENO_8XX_GEN1 and families older than
+ADRENO_6XX_GEN3.
 
-v1 => v2:
- - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so
-   normal DMA completions avoid dmaengine_terminate_sync() overhead
- - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap
-   finishes before SW_DONE can wake sh_mobile_xfer()
+> diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/ms=
+m/adreno/adreno_gpu.c
+> index 2c0f4d4dad918..9e31cb88f2b98 100644
+> --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
+> +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
+> @@ -383,12 +383,23 @@ int adreno_get_param(struct msm_gpu *gpu, struct ms=
+m_context *ctx,
+>  		*value =3D adreno_gpu->gmem;
+>  		return 0;
+>  	case MSM_PARAM_GMEM_BASE:
+> +		/*
+> +		 * This is wrong! However it is kept for backwards
+> +		 * compatibility with (broken) old userspace. Older Mesa relies
+> +		 * on this being 0 for ADRENO_6XX_GEN3 up to A7xx, but the
+> +		 * actual value is non-zero for some A7xx. It still relies on
+> +		 * it being correct up on A6XX_GEN1 through A6XX_GEN2, so still
+> +		 * return the correct value there.
+> +		 */
+>  		if (adreno_gpu->info->family >=3D ADRENO_8XX_GEN1)
+> -			*value =3D SZ_64M;
+> +			*value =3D adreno_gpu->gmem_base;
+>  		else if (adreno_gpu->info->family >=3D ADRENO_6XX_GEN3)
+>  			*value =3D 0;
+>  		else
+> -			*value =3D 0x100000;
+> +			*value =3D adreno_gpu->gmem_base;
 
- drivers/i2c/busses/i2c-sh_mobile.c | 42 ++++++++++++++++++------------
- 1 file changed, 26 insertions(+), 16 deletions(-)
+[Severity: Medium]
+Does this change MSM_PARAM_GMEM_BASE on A702 from 0x100000 to 0?
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index a2ade884b31e..b19e5507d878 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -449,8 +449,17 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
- 				? pd->dma_rx : pd->dma_tx;
- 
- 	/* only allowed from thread context! */
--	if (terminate)
--		dmaengine_terminate_sync(chan);
-+	if (terminate) {
-+		unsigned long flags;
-+		bool stop_after_dma;
-+
-+		spin_lock_irqsave(&pd->lock, flags);
-+		stop_after_dma = pd->stop_after_dma;
-+		spin_unlock_irqrestore(&pd->lock, flags);
-+
-+		if (!stop_after_dma)
-+			dmaengine_terminate_sync(chan);
-+	}
- 
- 	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
- 			 pd->msg->len, pd->dma_direction);
-@@ -461,12 +470,13 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
- static void sh_mobile_i2c_dma_callback(void *data)
- {
- 	struct sh_mobile_i2c_data *pd = data;
-+	unsigned long flags;
- 
--	sh_mobile_i2c_cleanup_dma(pd, false);
-+	spin_lock_irqsave(&pd->lock, flags);
- 	pd->pos = pd->msg->len;
- 	pd->stop_after_dma = true;
--
- 	iic_set_clr(pd, ICIC, 0, ICIC_TDMAE | ICIC_RDMAE);
-+	spin_unlock_irqrestore(&pd->lock, flags);
- }
- 
- static struct dma_chan *sh_mobile_i2c_request_dma_chan(struct device *dev,
-@@ -681,24 +691,24 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
- 			time_left = wait_event_timeout(pd->wait,
- 					pd->sr & (ICSR_TACK | SW_DONE),
- 					pd->adap.timeout);
--
--			/* 'stop_after_dma' tells if DMA xfer was complete */
--			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
--						 pd->stop_after_dma);
- 		}
- 
--		if (!time_left) {
--			if (pd->dma_direction != DMA_NONE)
--				sh_mobile_i2c_cleanup_dma(pd, true);
--
-+		if (!time_left)
- 			err = -ETIMEDOUT;
--			break;
--		}
--
--		if (pd->send_stop)
-+		else if (pd->send_stop)
- 			err = poll_busy(pd);
- 		else
- 			err = poll_dte(pd);
-+
-+		if (!pd->atomic_xfer) {
-+			if (pd->dma_direction != DMA_NONE)
-+				sh_mobile_i2c_cleanup_dma(pd, true);
-+
-+			/* 'stop_after_dma' tells if DMA xfer was complete */
-+			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
-+						 pd->stop_after_dma && !err);
-+		}
-+
- 		if (err < 0)
- 			break;
- 	}
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+In a6xx_catalog.c, A702 has family ADRENO_6XX_GEN1, so it takes the
+fallback else branch in adreno_get_param().  However, adreno_gpu_init()
+excludes adreno_is_a702() from the SZ_1M assignment and sets
+adreno_gpu->gmem_base to 0.
 
+Previously MSM_PARAM_GMEM_BASE returned 0x100000 on A702, so returning
+adreno_gpu->gmem_base here silently changes the legacy UAPI value for
+older userspace on A702.  If A702 needs to keep the old behavior for
+backwards compatibility, this branch should preserve 0x100000 on A702.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-msm-gme=
+m-base-a7xx-v2-0-2e079d2b7264@gmail.com?part=3D2
