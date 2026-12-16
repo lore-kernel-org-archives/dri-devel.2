@@ -2,86 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C644606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A651606A32E
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VZRTToxo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L5+KUXfn
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AHczxJMW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F07UsKE2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44C7710EF5A;
-	Wed, 16 Dec 2026 23:19:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C92DF112CAA;
+	Wed, 16 Dec 2026 23:19:54 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4C486112949
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:21 +0000 (UTC)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED965112A61
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:23 +0000 (UTC)
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGK6k231411219
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:20 GMT
+ 6BGK6emq461350
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=3iX9WKoPHND
- I8k/49rAqvFBBd8XHp9gEEy/qn5yQym8=; b=VZRTToxoW5dQrGnYdz/742VDi1q
- 3Mm4wczOlNSCB45WQcAqOQYYCD3KSxLZxTMGk9ciLcJUxnZ89zaD6d/4qsvU8ly0
- kdm6rvOQj+Sp71D6Atm0QGAbz5sYHliOeDfUPlBkJ4J4WDS4UkatdF0HgE3q6/O8
- ZfpawmmabCIrmQYkaBJLA9VgFRMmProOoDnTNvi4uRVx8BfJPUtbpCW0gK9bgbGK
- 5UzncaQ6JgWaELWqWo1yiXfzojG8zH1c3ZCTkEU4GZfCC6MeCEOpGIDohOqQR+mf
- H+X47wFI2bnWDkwZwE3Kg3DtLfeWJxnr0KShCvbq873ZxI8a4kh97lerZrQ==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
- [209.85.216.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0kafu-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=VX9/ewZEYWt
+ Y0ArVXenjmWeAyr6zdHyvYA3qIHOt1t8=; b=AHczxJMW0+wG1RG8XvfWZU55Xoa
+ 4HC8H8qI2bEARDfbJU5wObIpidKLAaxDqOKj98XiJYWVdl/aU4rfVOH9gJIvAEjV
+ G38BhyVIoFuIfeDRn65WfkR8WNJsOnBJjAsYzqk6D97Vnng8yPJONwnbis1lVrRJ
+ Q/99NdRyksv5dJOoof4MheKPg+quTER/ZKzzdoZLxbCgq6g25ZA0RhO+i9TUXOMy
+ dnSbnYhomOE7Av1UrxvZ+00JB1Lao/uCPzrETTuYw3GtVMhZN2JJ2kV5EeK2FIL8
+ xs8b7NOEuMy51HxNaUxxnLAlLdwAVTO0ettGn4g58gwG13E1w2aQt5ekMzg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
+ [209.85.216.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbhdgf-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:20 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id
- 98e67ed59e1d1-3b9618804bdso74434a91.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:19:20 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:22 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id
+ 98e67ed59e1d1-3b959e3574aso67061a91.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:19:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797463159; x=1798067959;
+ d=oss.qualcomm.com; s=google; t=1797463161; x=1798067961;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3iX9WKoPHNDI8k/49rAqvFBBd8XHp9gEEy/qn5yQym8=;
- b=L5+KUXfn3nl4xkUp4uRmSxkNEjj6y/jtGLYMKwFgsqMdlN7MKY/IilK6bSx3vyyjE4
- lCLY3mtbiOOnDQDtE+VJRr1xO/0lkJojBLj9Gz0MN77Wg/ZUM1GHC0porX1Ns+Yc7rrc
- qhd3Y6nzDDIOJ5OUlpPJauz0/rJcAuBmkl9L6snstMnZJyu78af4T09PhG4CQUzj3S5d
- x1rEUNRCLtHPafeOyKov7OrTqBKdx6KgjFGVC0kg21tYTgsQkG+uAbaT+GEmBRK/Ow6n
- SC6JGwoUt53Jfy4Hli8HPdxL9fPU0+G4EesSMMXxthfiQ3KRzUyvZg8URHLUq2qbh8Ad
- e2Bg==
+ bh=VX9/ewZEYWtY0ArVXenjmWeAyr6zdHyvYA3qIHOt1t8=;
+ b=F07UsKE2N66SBnvM+VPMokZCaksWbcF5qa0tzC4GxgMw+FUAxHlygUzE+LHDVf03VJ
+ AkkqDhsH92I6CFZKxD1Ng25FXn2miML/Vhb9w/wTIepVAfuvR1ojpU4JnihutchQwqN+
+ YICqkSmJuxmMeOzuFthaDS/We/ZazVXTwYgqjPI1SixzaMNqIbLIb/zjp9sVu+3ImmK9
+ EnYkOZLWTxVJA3Tyd1IjUp/Rmy6O3UZk5WcUHXYuJ+bd84fWfh4MfEeUAUlax4+hDEsO
+ sy4EYzAqNonIwQwvmXaQ4Idfbai0LYt2UVVkIfiVKLX6iCNBcoDQTLS3A4G+B4+8p5vM
+ U1EQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797463159; x=1798067959;
+ d=1e100.net; s=20260707; t=1797463161; x=1798067961;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=3iX9WKoPHNDI8k/49rAqvFBBd8XHp9gEEy/qn5yQym8=;
- b=oxr+gyQz102Ir3iozl2lI5o/ovUsuT2PkJQ9ILUuKjQrl77+cQPfsloKCsApopdoDL
- jhZaqw7nyrqRE+u6yKCvwle+4jgsDMj72k3c2K556eW2mT400q2LfUl0Lvzc4JWZyoBo
- qDSZ5FEwfxss+gP2+aDK/g63IT80QsxNKRUn6NC8zez+D/JCRyORbG3dllvVuUMP31/D
- 26YESzeFQH06o1qfcUWrOeGoGjGT+oOg5qk8XEZc0e0ZDZ50SIOZaye8CCIp4I/34VNi
- BEV6y/XK9dlJYQ5uLz+KGwUiP9B3pDUdzZKr/T4Xk4yu5o8SQEou3v9TP2QJETApT0iv
- NgWA==
-X-Gm-Message-State: AB4q+uGOGTsVQQHRQjJrRWmIB5PpOKlN5O86Wq4VPgbvkGboMRFmcdlK
- kdByMZjwkWQliHw+lZpNZdvLL53gPe1z3qgEUUL7IPSqqk3AJEYTvSXbfACl45l6a4vZlXChsvb
- 1ixaFgCNZvcPBVRZ8g0NVGG1ssRwe1Is/X6PklNle+5hpOzHG0ZXT/DY51xBrp2Q0IGffwwMmJG
- Sji70=
-X-Gm-Gg: AZFdTZfl9f/ucKI/u0/pey5VmPkp9scwtBxGi51K0VgiI0HJ9xU08AimbaB10bQngo7
- B4RnOS2uLGOBtR4DVbruRv+Ie3ceagjRsCuE8ZRDsA2O63uaCHDQsFL+ojswqPN3mNjnEoJdGQR
- zq0A6bbqWReRo6ol/aylwY4W/PLekoegVnSE5HVrtK8O/6bx2TBTa+yV9vTJgcEIYtVYYT21lhs
- 7r4vmEPDC/vvwsY6FQPfyk+sdbjaqxIRd7G0RoUo2vldNBe3FQDSQVKJcoWpYviDKko5eB1hxRQ
- HO4cF/xjlp5PJFpgl3uUtlpKhnlEnVBnlWs88e5gJQduS2jDJiVbHub1QjxEL6TCRVfjRlUkY+X
- 4af9/V+899dfG/95wT1VIPaIlxIKWNBv7SOemTByX4uYfXP50Wq6uE7wtNGwMr0gsvk+YdpWJiX
- 11gBNpKNSc6/ArnCYXFT1o/u//gUVsTZSsv6r0k+wruxwiw8VYsisBkm/kHltkVJGUctRxULC+
-X-Received: by 2002:a17:90b:398f:b0:3b1:832b:bb3d with SMTP id
- 98e67ed59e1d1-3b94c9e408cmr3294193a91.57.1797463159167; 
- Wed, 16 Dec 2026 15:19:19 -0800 (PST)
-X-Received: by 2002:a17:90b:398f:b0:3b1:832b:bb3d with SMTP id
- 98e67ed59e1d1-3b94c9e408cmr3294177a91.57.1797463158714; 
- Wed, 16 Dec 2026 15:19:18 -0800 (PST)
+ bh=VX9/ewZEYWtY0ArVXenjmWeAyr6zdHyvYA3qIHOt1t8=;
+ b=0OJ0g/T4SlWZeLeHnA/Z+lJ0JPiwpw7vECfXwpgpBgLSYl9e64fteyyqqItHWDRz5W
+ vxl/0iajfKGP9kmXDI22i7gkn3So1TMG0Df3FE/0dk5h6QqtTip21yYKjIkYRK/nQn24
+ XWLR1U7ODJ8ccCu0jsC/V5KPLHqqPLKrFEnMkBnowa1Maw7Jycw+BTcF+nadDxx9SrS0
+ tEzllIYiU69vKYOrCw+60FnPs1xR6UYdqxNuMLbLf3ReC4rlAeNpyEW9svgdi1udlK4Y
+ +aXd8cMrW1iZYVNTs4n4e0bI4zmuQn9YzDvwior2+p9znCPDWYzUIXSDAyw9amiQiFDX
+ MVVA==
+X-Gm-Message-State: AB4q+uE130ZAcmKhRhdn6ETFOKfP3SD35ZHgY3RRLQYcEQrWFB3ozNWi
+ CUw54JUjJw/ezCVa3jEGmgm2l66df7y8gxFYd4yMHN/DZ5XlEfc+fLFyKNfkbqYCoUmQd3x46sS
+ +R1b1hUkcH0r7hgqew2STGepNVqevlQwNnye0OipSMF8eto9kkvv3PDQQ1Ti5XmBSjLlV54lr4i
+ TrDoM=
+X-Gm-Gg: AZFdTZdFhfT6Gq1JdGIuhSqq/plYTCuiW6R9FEyXM5qtA+tj4/n+EoWaNfhMiS7Y9QE
+ K0QmcW8WWd/It4+mpxPchuNJWZBKpEOhuIcMWhgE8iKBDYl95Wq1zmQ9uqpCXiaFSqf3qQJ3nwP
+ WCBYlDz9ZOyKadp/d72e8ShNO2zxxXaESAH+ABpK4RagoYnv8Gee0XRfkCFM0Muk8yeuE3zVtEP
+ xG+ZbwychaQW5KurAOU8Mw22UoXl1EAotEvUZK96mZEer5fwVHoYqqsBHaBh8mLmNh1UA0EkQkB
+ t/aB8b/ELvQFGtkd4zzLHr8kT197VQdszF1rVYfCU5cDm76aNKLdiHF/yflRjBc7vnJWiN6FuSm
+ R1zaXOPUlyAg/AcnbDmJD3tuueD8/TtE6S3UXMGyR6bcRUoOrp9BG9OKDtdFTRABesCL98ebgWv
+ uzOnR1h6ozPCJlCqMMdOkgsCu5cAd5B9e9anRvpGIiTk/c1Bb2WsBcjJuje+C63LXgkJNc+xuO
+X-Received: by 2002:a17:90b:530c:b0:3b8:ade8:7e33 with SMTP id
+ 98e67ed59e1d1-3b94c93bdc7mr3391182a91.26.1797463161249; 
+ Wed, 16 Dec 2026 15:19:21 -0800 (PST)
+X-Received: by 2002:a17:90b:530c:b0:3b8:ade8:7e33 with SMTP id
+ 98e67ed59e1d1-3b94c93bdc7mr3391149a91.26.1797463160694; 
+ Wed, 16 Dec 2026 15:19:20 -0800 (PST)
 Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net.
  [67.168.198.145]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b94aefd74asm3892424a91.4.2026.12.16.15.19.17
+ 98e67ed59e1d1-3b9457f67cdsm4280772a91.0.2026.12.16.15.19.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 15:19:18 -0800 (PST)
+ Wed, 16 Dec 2026 15:19:19 -0800 (PST)
 From: Rob Clark <robin.clark@oss.qualcomm.com>
 To: dri-devel@lists.freedesktop.org
 Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
@@ -93,42 +93,49 @@ Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
  Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
  Marijn Suijten <marijn.suijten@somainline.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v2 6/7] drm/msm/gem: Move unusable status under the VM's lock
-Date: Wed, 16 Dec 2026 15:18:51 -0800
-Message-ID: <20261216231856.42175-7-robin.clark@oss.qualcomm.com>
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Philipp Stanner <phasta@kernel.org>,
+ linux-kernel@vger.kernel.org (open list),
+ linux-media@vger.kernel.org (open list:DMA BUFFER SHARING
+ FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b), 
+ linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING
+ FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
+Subject: [PATCH v2 7/7] drm/msm/gem: Add VMA map_fence
+Date: Wed, 16 Dec 2026 15:18:52 -0800
+Message-ID: <20261216231856.42175-8-robin.clark@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216231856.42175-1-robin.clark@oss.qualcomm.com>
 References: <20261216231856.42175-1-robin.clark@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: sdaYOrhKFo_i9RQ6pgvsGA4ekK-VPE2h
-X-Proofpoint-GUID: sdaYOrhKFo_i9RQ6pgvsGA4ekK-VPE2h
-X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b231c78 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
+X-Proofpoint-GUID: 1kqa20A1sz99rvHnKe-vgatAXc5WiR1b
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX0/gRcrDYbsBM
+ ZgyU9RqS08eawlrHAum7dOux03xpOUqGOZQSsGSqxDaiFIdNyoaDM7+Thb9TCRYGF/R670IAUTB
+ DLo7W5cqEgjc8bXeIx9pch9OQ0OeceA=
+X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b231c7a cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=dZ3gFDjn4unBlKfT2pUA:9 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX9LJoDRiVzI80
- +itnjQWKnXy5mkpF1wAnFSll49b9cnScFNVnqKlBhXmM0ZhvmRAJ4sD+q77ZZ3YWWfkVLkrOCHK
- DGcUqkJ2NnAvS9zClPzKmENjIGrgTR8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX5zAl821mVrZj
- dn88Lo0bm64PYdlf/HHJ18b4hPKefK94A70XKvZZ2v8Oc+NciZV01TSiBCRgV0LiwDMRW/nwx8f
- MvfJTAsW4ktYXSTbKOleOYc1uiUHyNih6w7GyUDMZZJBOS6zBC/VWAXdtPsXP2XTGLggC6odP3N
- K0yD1v4FLalv0YP5J3HxMmoQjfeFMC/dRq6bupMTP36nv4rrGjWsXHoPvqzB8MBe1MCHF3hvwrP
- npoiWyXdRJENX3AIdYvw9p97BuPVdYXkf06BllEA80YqsGKo7K/W69gyoexkMIMhbOYXee9PZ/Z
- /Sjo/oPXEOwWmu40rOoatMOrRCK/uyH+xAV4hbqiJafJ6YapXIbJioHc3amciNucWaviFessB0f
- 50ZW+WuqcuwJ8nl3UYWNZa8God4e3MdglVLn39l39e8OPixjZl9lfQdDjA91wBPOQxGNaYKkCP3
- eZYR22B0r94bOKcd9WA==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=LWG0dx5XpHXsQSBOVywA:9 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-ORIG-GUID: 1kqa20A1sz99rvHnKe-vgatAXc5WiR1b
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfXydlqg+9EzSrx
+ ro2ErJeq6dyGjXzg/Aq9w/2zYsL3lIZYGherkCwOpFnMgj5PinsKKbJRntj926LQ+1ZIdToaffN
+ rvoqvPzvR0vPuz2Rr+xkDXnn7F004LbGtleY+4mvaqXJBePMddpXt+aHTtHvGzioop7Jhtpb3Tt
+ +5QMeRGb3EL9b7kv7zjpdjhljdWE9Jyi7JdfT4zVfjXlawks2ifg7clQ7x3J+haoDGxvTcLcwxD
+ SBn2wwwaDZjXQhal7VMkYcBb7sxC4M2TPZ0gFXQ0IGgk+lmQMwh5Zsv/OENVwk3CJVJqV3wlecb
+ vjjgu680Hmz3Pw9Krw/1HpCXDOvAfFav8tdSHH8BGOJhqIwhSCylN1AUHrU0f94KorsglVoALzs
+ Y5WjhDC2i67eJaaSpFFxE4rU8CpfBSXZFRJ0GpnM7RBXQ4ewZuqxGXsMrOpbD3hKPG7ovmDp5Vk
+ hqEULhVY1NXP1eeoWCw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160092
+ priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
+ impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160092
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -148,104 +155,262 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This avoid dropping and re-aquiring the lock.
+Use the existing job fence to detect if an unmap on a different queue
+races ahead of a map job.  This way, any failed unmap is legitimately
+a kernel bug.
 
+Reported-by: Jiwoo Kim <arpe1618@gmail.com>
+Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/msm_gem_vma.c | 34 +++++++++++++++++++------------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/msm_gem.h     | 46 +++++++++++++++++++---
+ drivers/gpu/drm/msm/msm_gem_vma.c | 64 +++++++++++++++++++++++++++++--
+ 2 files changed, 100 insertions(+), 10 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/msm_gem.h b/drivers/gpu/drm/msm/msm_gem.h
+index 3825e8f07a14..3865953117f8 100644
+--- a/drivers/gpu/drm/msm/msm_gem.h
++++ b/drivers/gpu/drm/msm/msm_gem.h
+@@ -176,12 +176,46 @@ struct msm_gem_vma {
+ 	/** @base: inherit from drm_gpuva */
+ 	struct drm_gpuva base;
+ 
+-	/**
+-	 * @node: mm node for VA allocation
+-	 *
+-	 * Only used by kernel managed VMs
+-	 */
+-	struct drm_mm_node node;
++	union {
++		struct {
++			/**
++			 * @vm_bind_link: temporary link for newly created VMAs
++			 *
++			 * Link for newly created VMAs in a VM_BIND which need to
++			 * have their map_fence populated.  New VMAs are created
++			 * before drm_sched_job_arm(), which is when the map_fence
++			 * becomes available.  Note that a VMA can be created and
++			 * deleted in the same VM_BIND ioctl, in which case the
++			 * VMA removes itself from the list.  In this case, no
++			 * map_fence is needed, as no other ioctl sees the VMA,
++			 * so this is fine.
++			 *
++			 * Only used by userspace managed VMs (!vm->managed).
++			 *
++			 * Protected by the VM's drm_gpuvm_resv_obj() lock.
++			 */
++			struct list_head vm_bind_link;
++
++			/**
++			 * @map_fence: Fence signaled when async map completes
++			 *
++			 * If not NULL, the fence indicates the status of an async map
++			 * job.
++			 *
++			 * Only used by userspace managed VMs (!vm->managed).
++			 *
++			 * Protected by the VM's drm_gpuvm_resv_obj() lock.
++			 */
++			struct dma_fence *map_fence;
++		};
++
++		/**
++		 * @node: mm node for VA allocation
++		 *
++		 * Only used by kernel managed VMs (vm->managed).
++		 */
++		struct drm_mm_node node;
++	};
+ 
+ 	/** @mapped: Is this VMA mapped? */
+ 	bool mapped;
 diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 585556442577..563eb36735ba 100644
+index 563eb36735ba..3dac06f6df04 100644
 --- a/drivers/gpu/drm/msm/msm_gem_vma.c
 +++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -170,27 +170,22 @@ msm_gem_vm_free(struct drm_gpuvm *gpuvm)
- 	kfree_rcu(vm, rcu);
- }
+@@ -57,6 +57,9 @@ struct msm_vm_unmap_op {
+ 	/** @reason: The reason for the unmap */
+ 	const char *reason;
  
--/**
-- * msm_gem_vm_unusable() - Mark a VM as unusable
-- * @gpuvm: the VM to mark unusable
-- */
--void
--msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
-+static void
-+msm_gem_vm_unusable_locked(struct msm_gem_vm *vm)
- {
--	struct msm_gem_vm *vm = to_msm_vm(gpuvm);
- 	uint32_t vm_log_len = (1 << vm->log_shift);
- 	uint32_t vm_log_mask = vm_log_len - 1;
- 	uint32_t nr_vm_logs;
- 	int first;
- 
-+	lockdep_assert_held(&vm->mmu_lock);
++	/** @map_fence: Should be signaled before unmap runs */
++	struct dma_fence *map_fence;
 +
- 	vm->unusable = true;
+ 	/**
+ 	 * @queue_id: The id of the submitqueue the operation is performed
+ 	 * on, or zero for (in particular) UNMAP ops triggered outside of
+@@ -119,6 +122,8 @@ struct msm_vm_bind_job {
+ 	struct msm_mmu_prealloc prealloc;
+ 	/** @vm_ops: a list of struct msm_vm_op */
+ 	struct list_head vm_ops;
++	/** @vma_list: a list of newly created VMAs */
++	struct list_head vma_list;
+ 	/** @bos_pinned: are the GEM objects being bound pinned? */
+ 	bool bos_pinned;
+ 	/** @nr_ops: the number of userspace requested ops */
+@@ -360,8 +365,13 @@ void msm_gem_vma_close(struct drm_gpuva *vma)
+ 	if (vma->gem.obj)
+ 		msm_gem_assert_locked(vma->gem.obj);
  
- 	/* Bail if no log, or empty log: */
- 	if (!vm->log || !vm->log[0].op)
- 		return;
+-	if (vma->va.addr && vm->managed)
+-		drm_mm_remove_node(&msm_vma->node);
++	if (vm->managed) {
++		if (vma->va.addr)
++			drm_mm_remove_node(&msm_vma->node);
++	} else {
++		list_del(&msm_vma->vm_bind_link);
++		dma_fence_put(msm_vma->map_fence);
++	}
  
--	mutex_lock(&vm->mmu_lock);
--
- 	/*
- 	 * log_idx is the next entry to overwrite, meaning it is the oldest, or
- 	 * first, entry (other than the special case handled below where the
-@@ -218,8 +213,18 @@ msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
- 		       e->op, e->queue_id, e->iova,
- 		       e->iova + e->range);
+ 	drm_gpuva_remove(vma);
+ 	drm_gpuva_unlink(vma);
+@@ -403,6 +413,8 @@ msm_gem_vma_new(struct drm_gpuvm *gpuvm, struct drm_gem_object *obj,
+ 
+ 		range_start = vma->node.start;
+ 		range_end   = range_start + obj->size;
++	} else {
++		INIT_LIST_HEAD(&vma->vm_bind_link);
  	}
-+}
  
--	mutex_unlock(&vm->mmu_lock);
-+/**
-+ * msm_gem_vm_unusable() - Mark a VM as unusable
-+ * @gpuvm: the VM to mark unusable
-+ */
-+void
-+msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
-+{
-+	struct msm_gem_vm *vm = to_msm_vm(gpuvm);
-+	guard(mutex)(&vm->mmu_lock);
-+	msm_gem_vm_unusable_locked(vm);
- }
+ 	if (obj)
+@@ -484,6 +496,10 @@ vm_op_enqueue(struct op_arg *arg, struct msm_vm_op _op)
+ 		return -ENOMEM;
  
+ 	*op = _op;
++
++	if (op->op == MSM_VM_OP_UNMAP)
++		dma_fence_get(op->unmap.map_fence);
++
+ 	list_add_tail(&op->node, &arg->job->vm_ops);
+ 
+ 	if (op->obj)
+@@ -495,6 +511,8 @@ vm_op_enqueue(struct op_arg *arg, struct msm_vm_op _op)
  static void
-@@ -716,13 +721,15 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 	struct drm_device *dev = job->vm->drm;
- 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
- 	struct drm_gem_object *obj;
--	int ret = vm->unusable ? -EINVAL : 0;
-+	int ret;
+ vm_op_free(struct msm_vm_op *op)
+ {
++	if (op->op == MSM_VM_OP_UNMAP)
++		dma_fence_put(op->unmap.map_fence);
+ 	drm_gem_object_put(op->obj);
+ 	list_del(&op->node);
+ 	kfree(op);
+@@ -503,8 +521,12 @@ vm_op_free(struct msm_vm_op *op)
+ static struct drm_gpuva *
+ vma_from_op(struct op_arg *arg, struct drm_gpuva_op_map *op)
+ {
+-	return msm_gem_vma_new(arg->job->vm, op->gem.obj, op->gem.offset,
+-			       op->va.addr, op->va.addr + op->va.range);
++	struct drm_gpuva *vma =
++		msm_gem_vma_new(arg->job->vm, op->gem.obj, op->gem.offset,
++				op->va.addr, op->va.addr + op->va.range);
++	if (!IS_ERR(vma))
++		list_add_tail(&to_msm_vma(vma)->vm_bind_link, &arg->job->vma_list);
++	return vma;
+ }
  
- 	vm_dbg("");
+ static int
+@@ -573,6 +595,9 @@ msm_gem_vm_sm_step_remap(struct drm_gpuva_op *op, void *arg)
+ 	vm_dbg("orig_vma: %p:%p:%p: %016llx %016llx", vm, orig_vma,
+ 	       orig_vma->gem.obj, orig_vma->va.addr, orig_vma->va.range);
  
- 	mutex_lock(&vm->mmu_lock);
- 	vm->mmu->prealloc = &job->prealloc;
- 
-+	ret = vm->unusable ? -EINVAL : 0;
++	struct dma_fence *map_fence __free(dma_fence) =
++		dma_fence_get(to_msm_vma(orig_vma)->map_fence);
 +
- 	while (!list_empty(&job->vm_ops)) {
- 		struct msm_vm_op *op =
- 			list_first_entry(&job->vm_ops, struct msm_vm_op, node);
-@@ -745,14 +752,15 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 	if (mapped) {
+ 		uint64_t unmap_start, unmap_range;
+ 
+@@ -583,6 +608,7 @@ msm_gem_vm_sm_step_remap(struct drm_gpuva_op *op, void *arg)
+ 			.unmap = {
+ 				.iova = unmap_start,
+ 				.range = unmap_range,
++				.map_fence = map_fence,
+ 				.queue_id = job->queue->id,
+ 			},
+ 			.obj = orig_vma->gem.obj,
+@@ -623,6 +649,7 @@ msm_gem_vm_sm_step_remap(struct drm_gpuva_op *op, void *arg)
+ 
+ 		vm_dbg("prev_vma: %p:%p: %016llx %016llx", vm, prev_vma, prev_vma->va.addr, prev_vma->va.range);
+ 		to_msm_vma(prev_vma)->mapped = mapped;
++		to_msm_vma(prev_vma)->map_fence = dma_fence_get(map_fence);
+ 		prev_vma->flags = flags;
  	}
  
- 	vm->mmu->prealloc = NULL;
--	mutex_unlock(&vm->mmu_lock);
+@@ -633,6 +660,7 @@ msm_gem_vm_sm_step_remap(struct drm_gpuva_op *op, void *arg)
+ 
+ 		vm_dbg("next_vma: %p:%p: %016llx %016llx", vm, next_vma, next_vma->va.addr, next_vma->va.range);
+ 		to_msm_vma(next_vma)->mapped = mapped;
++		to_msm_vma(next_vma)->map_fence = dma_fence_get(map_fence);
+ 		next_vma->flags = flags;
+ 	}
+ 
+@@ -690,6 +718,7 @@ msm_gem_vm_sm_step_unmap(struct drm_gpuva_op *op, void *_arg)
+ 		.unmap = {
+ 			.iova = vma->va.addr,
+ 			.range = vma->va.range,
++			.map_fence = msm_vma->map_fence,
+ 			.queue_id = job->queue->id,
+ 		},
+ 		.obj = vma->gem.obj,
+@@ -745,6 +774,9 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 				ret = vm_map_op(vm, &op->map);
+ 			break;
+ 		case MSM_VM_OP_UNMAP:
++			if (op->unmap.map_fence && !ret &&
++			    !dma_fence_is_signaled(op->unmap.map_fence))
++				ret = UERR(EINVAL, dev, "out of order unmap!");
+ 			vm_unmap_op(vm, &op->unmap);
+ 			break;
+ 		}
+@@ -812,6 +844,17 @@ msm_vma_job_free(struct drm_sched_job *_job)
+ 		vm_op_free(op);
+ 	}
+ 
++	dma_resv_lock(drm_gpuvm_resv_obj(job->vm)->resv, NULL);
++	while (!list_empty(&job->vma_list)) {
++		struct msm_gem_vma *vma =
++			list_first_entry(&job->vma_list, struct msm_gem_vma, vm_bind_link);
++		struct dma_fence *fence = vma->map_fence;
++		vma->map_fence = dma_fence_get_stub();
++		dma_fence_put(fence);
++		list_del_init(&vma->vm_bind_link);
++	}
++	dma_resv_unlock(drm_gpuvm_resv_obj(job->vm)->resv);
++
+ 	wake_up(&vm->prealloc_throttle.wait);
  
  	/*
- 	 * We failed to perform at least _some_ of the pgtable updates, so
- 	 * now the VM is in an undefined state.  Game over!
- 	 */
- 	if (ret)
--		msm_gem_vm_unusable(job->vm);
-+		msm_gem_vm_unusable_locked(vm);
+@@ -1009,6 +1052,7 @@ vm_bind_job_create(struct drm_device *dev, struct drm_file *file, struct drm_gpu
+ 	job->vm = vm;
+ 	job->queue = queue;
+ 	INIT_LIST_HEAD(&job->vm_ops);
++	INIT_LIST_HEAD(&job->vma_list);
+ 
+ 	return job;
+ }
+@@ -1462,6 +1506,8 @@ vm_bind_job_prepare(struct msm_vm_bind_job *job)
+ static void
+ vm_bind_job_attach_fences(struct msm_vm_bind_job *job)
+ {
++	struct msm_gem_vma *vma;
 +
-+	mutex_unlock(&vm->mmu_lock);
+ 	for (unsigned i = 0; i < job->nr_ops; i++) {
+ 		struct drm_gem_object *obj = job->ops[i].obj;
  
- 	mutex_lock(&dev->gem_lru_mutex);
+@@ -1471,6 +1517,16 @@ vm_bind_job_attach_fences(struct msm_vm_bind_job *job)
+ 		dma_resv_add_fence(obj->resv, job->fence,
+ 				   DMA_RESV_USAGE_KERNEL);
+ 	}
++
++	list_for_each_entry (vma, &job->vma_list, vm_bind_link) {
++		/*
++		 * A VMA created by a remap step splitting an existing VMA
++		 * will already hold a fence from the original VMA
++		 */
++		if (vma->map_fence)
++			continue;
++		vma->map_fence = dma_fence_get(job->fence);
++	}
+ }
  
+ int
 -- 
 2.56.1
 
