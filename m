@@ -2,57 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BC4606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C986606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:48:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E5mv7RJW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ED48A10E64E;
-	Wed, 16 Dec 2026 06:47:11 +0000 (UTC)
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66AC110E34D
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:47:08 +0000 (UTC)
-X-UUID: 7ea6f48cf91c11f19a56ed5b684f684d-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19, REQID:1358910a-a00e-492f-b127-93073485c253, IP:0,
- U
- RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
- N:release,TS:-25
-X-CID-META: VersionHash:7db8b62, CLOUDID:7aeee04fb6705798170062f738fa2785,
- BulkI
- D:nil,BulkQuantity:0,SF:102|136|850|865|898,TC:nil,Content:0|15|50|99,EDM:
- -3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
- SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7ea6f48cf91c11f19a56ed5b684f684d-20261216
-X-User: yanglinlin@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
- (envelope-from <yanglinlin@kylinos.cn>)
- (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
- with ESMTP id 832216796; Wed, 16 Dec 2026 14:47:00 +0800
-From: Linlin Yang <yanglinlin@kylinos.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
- Prahlad Valluru <vvalluru@qti.qualcomm.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Linlin Yang <yanglinlin@kylinos.cn>, stable@vger.kernel.org
-Subject: [PATCH] drm/bridge: lontium-lt8713sx: fix firmware update error
- handling
-Date: Wed, 16 Dec 2026 14:46:45 +0800
-Message-Id: <20261216064645.412657-1-yanglinlin@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0366F10E6D7;
+	Wed, 16 Dec 2026 06:48:44 +0000 (UTC)
+Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FAC910E6D7
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:48:36 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=hiRM7JioUD8j8ovi8JgyQ3h33R1Mm/PuBbsTBdGbxkQ=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797403715; v=1; x=1798008515;
+ b=E5mv7RJWazP2BTzMogxH8XSi0hLSu/blTjpUHvpIRWiWINuimqybX/y5uCo278OQJB3OL5Ej
+ JBmEMqQsOO2KCQ6FCn6zQxwj+clfmOkz/2np7YwYJ+rdAnu3/GgH5t9l5S8NtWUEse+hfi/RZwz
+ twuCoCj4D0TknWrJxtjWahoM=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 6695bb406c6b010f;
+ Wed, 16 Dec 2026 06:48:34 +0000
+X-Mizu-Trace-ID: 6695bb406c6b010f
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Wed, 16 Dec 2026 01:48:24 -0500
+Subject: [PATCH v2] drm/drm_crtc: Skip the grace period for CRTCs that
+ never created a fence
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-feat-drm-crtc-cleanup-gp-v2-1-e80e75b7eb9b@linux.dev>
+X-B4-Tracking: v=1; b=H4sIADc0ImsC/42NQQqDMBBFryKz7hQTktZ25T2KizCOOmCjJBos4
+ t2beoIu34P//g6Rg3CEZ7FD4CRRJp9BXwqgwfmeUdrMoEt9U1pZ7Ngt2IY3UlgIaWTn1xn7Ge+
+ aDBlrKl0+IM/nwJ1sZ/rVZB4kLlP4nE9J/ewf0aRQYcWObOksGWfrUfy6XVtO0BzH8QV5PvOqw
+ AAAAA==
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,77 +57,101 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The size of the firmware file is only checked against the 256K upper
-limit. A file smaller than 64K wraps fw->size - SZ_64K around in the
-second memcpy() of lt8713sx_prepare_firmware_data(), which copies a
-huge amount of data and crashes the kernel. The first memcpy() also
-reads out of bounds.
+drm_crtc_cleanup() waits for an RCU grace period so that lockless
+readers of the out-fences a CRTC handed out cannot reach the CRTC after
+it is freed, since the fence ops dereference it. Such fences only exist
+once userspace has requested an out-fence on the CRTC in an atomic
+commit.
 
-The error paths of lt8713sx_prepare_firmware_data() release the
-firmware without clearing lt8713sx->fw, so the error path of
-lt8713sx_firmware_update() calls release_firmware() on the dangling
-pointer, a use-after-free.
+The wait is unconditional and runs once per CRTC, so tearing down a
+device costs one grace period per CRTC even when no fence was ever
+created, for instance when unbinding a GPU or removing a vkms device.
 
-Reject firmware files smaller than 64K and clear lt8713sx->fw when
-releasing it on the error path.
+Skip the wait when the fence sequence number shows that the CRTC never
+created a fence, and make that number 64-bit so that it cannot wrap
+back to zero on 32-bit architectures.
 
-Fixes: 4037c6adc1f9 ("drm/bridge: add support for lontium lt8713sx bridge driver")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
+Disabling a vkms device created through configfs with N CRTCs and no
+out-fences on a 32 vCPU VM, median of the per-boot medians of 10 runs
+over 3 boots of each module, range of the per-boot medians in
+parentheses:
+
+  CRTCs  before (ms)       after (ms)     change
+      1  12.2 (11.4-12.8)  6.1 (5.6-6.2)  -50.3%
+      4  36.8 (36.4-37.6)  7.0 (6.7-7.1)  -81.0%
+      8  60.8 (60.7-61.5)  7.9 (7.4-8.2)  -87.0%
+
+Fixes: 3be436cbd3d2 ("drm/drm_crtc: ensure dma_fence_ops remain valid during device unbind")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- drivers/gpu/drm/bridge/lontium-lt8713sx.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+V1 -> V2:
+- Make fence_seqno 64-bit so that it cannot wrap to zero and skip the
+  wait on 32-bit architectures (Sashiko review)
+- Update the drm_crtc_cleanup() kerneldoc for the conditional wait
+  (Sashiko review)
 
-diff --git a/drivers/gpu/drm/bridge/lontium-lt8713sx.c b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-index 18696b75bec1..6037bb4b34fe 100644
---- a/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-@@ -110,16 +110,22 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
+v1: https://lore.kernel.org/r/20261215-feat-drm-crtc-cleanup-gp-v1-1-8eac50a5c4a5@linux.dev
+---
+ drivers/gpu/drm/drm_crtc.c | 11 ++++++-----
+ include/drm/drm_crtc.h     |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_crtc.c b/drivers/gpu/drm/drm_crtc.c
+index 5295ec122e0d1..172b5f783d720 100644
+--- a/drivers/gpu/drm/drm_crtc.c
++++ b/drivers/gpu/drm/drm_crtc.c
+@@ -490,9 +490,9 @@ EXPORT_SYMBOL(__drmm_crtc_alloc_with_planes);
+  * drm_crtc_cleanup - Clean up the core crtc usage
+  * @crtc: CRTC to cleanup
+  *
+- * This function cleans up @crtc and removes it from the DRM mode setting core,
+- * after first waiting an RCU grace period to ensure @crtc->dev can safely be
+- * dereferenced by our dma_fence_ops.
++ * This function cleans up @crtc and removes it from the DRM mode setting core.
++ * If @crtc ever created a fence, it first waits an RCU grace period to ensure
++ * @crtc->dev can safely be dereferenced by our dma_fence_ops.
+  *
+  * Note that the function does *not* free the crtc structure itself, this is the
+  * responsibility of the caller.
+@@ -503,9 +503,10 @@ void drm_crtc_cleanup(struct drm_crtc *crtc)
  
- 	dev_dbg(lt8713sx->dev, "Firmware size: %zu bytes\n", lt8713sx->fw->size);
+ 	/* Ensure our dma_fence_ops remain valid for an RCU grace period after
+ 	 * the fence is signaled. This is necessary because our dma_fence_ops
+-	 * dereference crtc->dev.
++	 * dereference crtc->dev. Skip the wait if no fence was ever created.
+ 	 */
+-	synchronize_rcu();
++	if (crtc->fence_seqno)
++		synchronize_rcu();
  
-+	if (lt8713sx->fw->size < SZ_64K) {
-+		dev_err(lt8713sx->dev, "Firmware size too small\n");
-+		ret = -EINVAL;
-+		goto err_release;
-+	}
-+
- 	if (lt8713sx->fw->size > SZ_256K - 1) {
- 		dev_err(lt8713sx->dev, "Firmware size exceeds 256KB limit\n");
--		release_firmware(lt8713sx->fw);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto err_release;
- 	}
+ 	/* Note that the crtc_list is considered to be static; should we
+ 	 * remove the drm_crtc at runtime we would have to decrement all
+diff --git a/include/drm/drm_crtc.h b/include/drm/drm_crtc.h
+index 46546006f361c..757f566b8c742 100644
+--- a/include/drm/drm_crtc.h
++++ b/include/drm/drm_crtc.h
+@@ -1202,7 +1202,7 @@ struct drm_crtc {
+ 	 * Seqno variable used as monotonic counter for the fences
+ 	 * created on the CRTC's timeline.
+ 	 */
+-	unsigned long fence_seqno;
++	u64 fence_seqno;
  
- 	lt8713sx->fw_buffer = kvmalloc(SZ_256K, GFP_KERNEL);
- 	if (!lt8713sx->fw_buffer) {
--		release_firmware(lt8713sx->fw);
--		return -ENOMEM;
-+		ret = -ENOMEM;
-+		goto err_release;
- 	}
- 
- 	memset(lt8713sx->fw_buffer, 0xff, SZ_256K);
-@@ -149,6 +155,11 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
- 			i, lt8713sx->bank_crc_value[i]);
- 	}
- 	return 0;
-+
-+err_release:
-+	release_firmware(lt8713sx->fw);
-+	lt8713sx->fw = NULL;
-+	return ret;
- }
- 
- static void lt8713sx_config_parameters(struct lt8713sx *lt8713sx)
+ 	/**
+ 	 * @timeline_name:
+
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261215-feat-drm-crtc-cleanup-gp-72c4c4548209
+
+Best regards,
 -- 
-2.25.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
