@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 053BA606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CCF606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOZVPW9s
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UD12Z1vl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6944B10E172;
-	Wed, 16 Dec 2026 06:07:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 847F110E61B;
+	Wed, 16 Dec 2026 06:09:12 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8020A10E172;
- Wed, 16 Dec 2026 06:07:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E491B10E61B;
+ Wed, 16 Dec 2026 06:09:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 958DD601D4;
- Wed, 16 Dec 2026 06:07:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321721F00936;
- Wed, 16 Dec 2026 06:07:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E28EF601D4;
+ Wed, 16 Dec 2026 06:09:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79D0A1F00936;
+ Wed, 16 Dec 2026 06:09:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797401272;
- bh=5ab4CH+5AzVgRlAe1it1JZ2qm8S3r0x4CXjYkqda4Jg=;
+ s=k20260515; t=1797401344;
+ bh=ql81htyzrjnMiZNYQtYsi0+Dlze3NbHoyJlRos+NIf8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=eOZVPW9s04K0biT9GrH0bAcXv1DA9LL+/V443z149++c5y1DuFXd6uGxehRfbjGuh
- gOC+TSOCmkL2zsLaK7zQVy8yhJlAc5eecrrYTFGUtWWwEtmV6yPE7cypXe5CIKsWl1
- wZ9pja8lTrk3RuK98AWXKL5+rUCV7PRTlWeLAYloh1FvqimqBOwDTZ0OjxbZhSKJMW
- SXCBUNgsjH13JMFCaAIfEfMIvDh7Ql8/5UvJoHqF9jzZQ9qoWjkjGxCSO3jKsbp8VQ
- M352/mN90qSLD1u6jEExX7DHkN5nkZXrMqHvTsUxvjsS5pUfcD19SkW0xhv3HseBh8
- KiNRIAJ+2/AZA==
-Message-ID: <sashiko-outbox-272251@kernel.org>
+ b=UD12Z1vlCDoXejlJhNcLg06mj/UMs3QYllNdvUtAF6NlZcvu4YECjUcQlkf0BbW2I
+ JMRATkCIZwEiSmbku5H3Mn4In1hx52o3Kh6KXmi0GvLwXzjK9ug8CBGbjLcsat1ekD
+ fByd89gy3YIZu9hp9NkV3cxlc+rLQG2nwmuZotzuRbXCYmgqMvlzQmlmnEvz6pXYaH
+ NNptbTgsztcDP02Gg7G0EL2/A6pdQC4Zi+M2AxYbuvhf8ZGBf8glDpEoLVSdTlS+1V
+ wEhHJ68lLNjpnAJlxo/CSYL+uJYDU/h48rBiUXH63PMrY36ajJqTNNoP9jyPDPV9OQ
+ pKoTJWP9Cds1A==
+Message-ID: <sashiko-outbox-272257@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 17/29] drm/xe: Add Kconfig.profile options for BO
- defrag configuration
+Subject: Re: [PATCH v9 23/29] drm/xe: Add per-device dependency scheduler
+ for IOVA defrag finalize
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-18-matthew.brost@intel.com>
+In-Reply-To: <20261216054429.1443990-24-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-18-matthew.brost@intel.com>
+ <20261216054429.1443990-24-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:07:51 +0000
+Date: Wed, 16 Dec 2026 06:09:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,52 +62,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/xe: __xe_bo_defrag_remove() and defrag PM helpers lack
-  supported guard
+- [Medium] drm/xe: race between drm_sched_entity_wakeup() and
+  xe_bo_defrag_fini()
 --
 
-commit 2085e203665fdca3417f4a79e465a628ad4bc7c4
+commit 54af38c8130f73e2f91ca9dc3f67ecdca31d8dfb
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Add Kconfig.profile options for BO defrag configuration
+drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
 
-This commit exposes Kconfig.profile options for the BO defragmentation size
-limit and worker intervals, and disables defragmentation when the size limit
-is configured below 2M.
+This patch adds a per-device xe_dep_scheduler and private ordered
+workqueue for post-copy IOVA defrag finalize jobs, created in
+xe_bo_defrag_init() and torn down in xe_bo_defrag_fini().
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 85e7aa8c00a2a..21cf80a1a19e7 100644
+> index f234f89146e24..f80526b6e968b 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
 
 [ ... ]
 
-> @@ -1491,6 +1516,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
->  {
->  	xe_bo_assert_held(bo);
-> =20
-> +	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
-> +		return;
+> @@ -1553,9 +1554,24 @@ static void xe_bo_defrag_fini(void *arg)
+>  	 * ghost, which eviction at unbind can't find. With the worker disabled,
+>  	 * all such ghosts have already been queued for delayed destruction, so
+>  	 * flush it to tear down the old tt's DMA mappings before the device
+> -	 * goes away.
+> +	 * goes away, while the IOVA finalize scheduler can still signal the
+> +	 * fences it waits on.
+>  	 */
+>  	flush_workqueue(xe->ttm.wq);
 > +
->  	if (list_empty(&bo->defrag_link))
->  		return;
+> +	if (xe->mem.defrag.iova_sched) {
+> +		/*
+> +		 * Every finalize job has run by now, but the scheduler may not
+> +		 * have freed the last ones yet. Nothing queues new jobs anymore
+> +		 * and the workqueue is private to the scheduler, so drain it
+> +		 * rather than tear the scheduler down with jobs pending.
+> +		 */
+> +		drain_workqueue(xe->mem.defrag.iova_wq);
+> +		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
+> +		xe->mem.defrag.iova_sched =3D NULL;
+> +		destroy_workqueue(xe->mem.defrag.iova_wq);
+> +		xe->mem.defrag.iova_wq =3D NULL;
+> +	}
+>  }
 
-[Severity: Low]
-Should the xe_bo_defrag_supported() guard live in __xe_bo_defrag_remove()
-instead of only xe_bo_defrag_remove()?
+[Severity: Medium]
+Can an in-flight drm_sched_entity_wakeup() callback race with draining
+iova_wq and freeing iova_sched here?
 
-xe_ttm_bo_destroy() calls __xe_bo_defrag_remove() directly, so every BO
-destruction still acquires the device-global xe->mem.defrag.lock spinlock
-even when defragmentation is disabled at compile time or unsupported on VF
-CCS platforms.  Because no BO is ever added to xe->mem.defrag.list when
-xe_bo_defrag_supported() is false, guarding __xe_bo_defrag_remove() avoids
-that spinlock acquisition on every BO free.
+When a finalize job waits on a copy fence, drm_sched_run_job_work()
+re-queues itself on iova_wq after installing drm_sched_entity_wakeup().
+Once that callback clears entity->dependency, iova_wq can finish the job
+and unblock flush_workqueue() before drm_sched_wakeup() runs:
 
-Similarly, xe_bo_defrag_kick(), xe_bo_defrag_suspend(),
-xe_bo_defrag_resume(), and xe_bo_defrag_fini() lack early
-xe_bo_defrag_supported() guards and still acquire xe->mem.defrag.lock or
-execute workqueue barriers when defragmentation is disabled.
+CPU0                      CPU1                      CPU2
+drm_sched_entity_wakeup()
+  entity->dependency =3D NULL
+  dma_fence_put(f)
+                          drm_sched_run_job_work()
+                            pop & run finalize job
+                            signal s_fence->finished
+                                                    xe_bo_defrag_fini()
+                                                      flush_workqueue(...)
+                                                      drain_workqueue(...)
+                                                      xe_dep_scheduler_fini=
+()
+                                                        drm_sched_fini()
+                                                          kfree(sched_rq[0])
+  drm_sched_wakeup(
+    entity->rq->sched)  <-- use-after-free
+
+drm_sched_fini() frees sched->sched_rq[0] without an RCU grace period, so
+entity->rq->sched is a use-after-free.  If drm_sched_wakeup() runs earlier
+during drain_workqueue(), queueing work_run_job from the external fence
+context hits WARN_ONCE(!is_chained_work(wq)) in __queue_work().
+
+Calling synchronize_rcu() after flush_workqueue(xe->ttm.wq) and before
+drain_workqueue(xe->mem.defrag.iova_wq) would wait for any in-flight
+drm_sched_entity_wakeup() callback inside the fence lock's RCU read-side
+critical section to finish.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D17
+990-1-matthew.brost@intel.com?part=3D23
