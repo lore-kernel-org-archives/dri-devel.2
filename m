@@ -2,81 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23103606A688
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92CF0606A336
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DAH91FGy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRmKUZzs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7FC8A10EEDB;
-	Wed, 16 Dec 2026 20:47:37 +0000 (UTC)
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com
- [209.85.214.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A33D10EEDB
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:47:31 +0000 (UTC)
-Received: by mail-pl1-f175.google.com with SMTP id
- d9443c01a7336-2f4f5bf835dso253855ad.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 12:47:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797454050; x=1798058850; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RveetzB49nLEqV3EJD+MysLS5oTjvP0wVU3vhK8KVE4=;
- b=DAH91FGyOk6+zZwqUkbF2HbFNMreeVP30elYa0+aZev4gIf5f/JI32qA5czEOFfY14
- hGSX6lBQ2xjg9IUqTzXSYQB5kDqy+BIrBP+cPK5IJhgJiO/tEVKdAVKBjaeIhKI4fmqz
- ZpjUysw1e1SsCpdAB2JuoNNr9DIXHfXb8QtFBoe9A3SWEGHYOXPn/sJm7Qcd6b2VQX4s
- qhptwB433YiU/RscGaO65ausRdMrQJWThvDLKPuRmRLJ7fgQwcYrjYVIADapZpYyLXPa
- FpvDigjWbft09B0J9T6DEor68jKwJP7vta5vnEoog8UPDs7jCKOztYBJy9wYmkYa92sf
- 6U8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797454050; x=1798058850;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=RveetzB49nLEqV3EJD+MysLS5oTjvP0wVU3vhK8KVE4=;
- b=FTG0LpCAwSH8rq66sgxUOvk35lpzVaYgWbohuuMO/1TybFFx6g5AXIlEU0Msbc7ycs
- DTNn3W8wWicnCJUx9ifOicJPJd+GoesAaOFfg+TWcyYByOCytPENb5bAa2EUj8DErQBF
- 2008WOLcfgzthZY7sgOKPsrFRy+4dy3RXhRooYo09I4OUYPvfwhQIdeyDts/SJRzQ6Jx
- gpZGSZZOkAkX3t5v9xcXieq2s7L1vcQylWux/4RX1jYrUesDkzj8FxdzLGiD9Qw5Oc/f
- RutWC7oTX9rv/fqeJjv6f/i5ZFo3zstu25tn0eQV2Wxf8qF2pRmwLC5FOnLNVEQeEV7Y
- MafA==
-X-Forwarded-Encrypted: i=1;
- AL+hErE/qcDGMtZ4kslCun4EJi5Ql5Yof79jRuiWyr1t8PtRLgOSVZV9IhaOAxFW66pKeBK+7kDdtyvLTF4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFkgU0xlblDJ5KpZKlx6d0UgS/4wDBFoz3Jx7Bb24zW5DtuJPEc
- PWQMW8GOpJsVWcEVMKu5P7C5ID016B0NBJTu6oq1hzHkPM4uuPcGidQ=
-X-Gm-Gg: AZFdTZf730e0Pp3JWPvYsSJUl46RE7ioYnp4ZfIAX8cfA2xPMasZ5e/qnwNUP1WN2VJ
- L+PYi2g56rgtzIwQX7EU6Jlh+/vHFNEQc3exCp+zdutyRZSike+1L5WJhFlzfn8e9dW2/xSGctK
- 0TjXeW/SCK4bAAwGfjuQgaARybF54v88uPYfCL3AbGYbAH9IFlezqY83t0bdehAtqiCp3KHPy4W
- e0NDPx+5xlhBZoC3lsUXnhTHZTocvbo9wtoJKZTydEwhrV4V5IyE0V5rBmZO5sv7MKuTUfCQhXS
- QydldImX3l0vGRhCzh3J3Pkmo8UbOscWYyGHguX+ir/qHe54S4Oa06G9I+6mK/UU8qYPnENpXhi
- uTSocBFH9lK4yC7O/ekLH5W9shrkaBghJXmvmvg4AwGlYYAhm30+V9pj5lop32oBMustEDGqnJG
- K5KH0x7BT1FlGJVHgU+q42UHkjxh85rbmlycTH1F5PFVp5m3IAOwfVueMUuobPC3HV6ectqTYR+
- p4jXD9dLZzxzI7ev0iLFPQR+1Bz9bc7FQ1O0hAavab8IhIdA5Qi3tCbUi3Ju2Al1bqum2uXmVVK
- OpfECWuJ6xRxtL44qdG6VSSJ+Qc1mI8YCBzxUJ7KzJkze8dK9XwAAVTrrRZdKhC9VaWvP4hGFZx
- TAA3c8uxQ6uQXaA==
-X-Received: by 2002:a17:903:110f:b0:2ed:4b23:c417 with SMTP id
- d9443c01a7336-2f51f26ab5bmr37047585ad.11.1797454050361; 
- Wed, 16 Dec 2026 12:47:30 -0800 (PST)
-Received: from localhost.localdomain
- ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f516ea1829sm44061855ad.1.2026.12.16.12.47.27
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 12:47:29 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Lucas Stach <l.stach@pengutronix.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
- Russell King <linux+etnaviv@armlinux.org.uk>,
- Christian Gmeiner <christian.gmeiner@gmail.com>,
- etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] drm/etnaviv: clear MMU context pointer on GPU unbind
-Date: Thu, 17 Dec 2026 04:47:24 +0800
-Message-ID: <rc-900-20261201-vc-377-eecf4e877f7d@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE6EF112C13;
+	Wed, 16 Dec 2026 20:48:21 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6CF50112C13
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:48:16 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 8D50860612;
+ Wed, 16 Dec 2026 20:48:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026341F00936;
+ Wed, 16 Dec 2026 20:48:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797454095;
+ bh=OKos0lgWzS6Gt3Ze8e8cHkoBxqakPuIBURO7emNSe8U=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=IRmKUZzsBFtFPOMKzOGTi/eyE9qpc8m9sFNQanwT9SlMSPuhrTrZZuM0p2+VqAEJR
+ TIE5xTNj/9u0XZtUG0LCJxti3G2KmGoxSw2WH8NUrtAKTDmO38vHf2FvdVnzp0utu5
+ YhYHKWevTaBB8DcGbttxJlLP7Dq0VDEzZZk2hoZJcuO6BRHipF9aeM7JTps0T4KwI7
+ xiAPc5cCcH8Nm/K0ne3HkaQpW6oSYaJ4rzaFVseIiyiYWpJl9YN6/zMWyU/5urjq2R
+ De+Pir0QARDJw/eSLrFUmxxF7OyGJHTMHX4EM+V99ipaDjm1ijb6YF7Gal4wvlv1DP
+ 4tKH+8aYr9tRw==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 21:48:05 +0100
+Message-Id: <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
+Subject: Re: [PATCH v7 7/8] rust: pci: add StandardBarIndex and
+ Device::from_raw()
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261215012447.2730289-1-xinmengs@nvidia.com>
+ <20261215012447.2730289-8-xinmengs@nvidia.com>
+In-Reply-To: <20261215012447.2730289-8-xinmengs@nvidia.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,53 +68,123 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-etnaviv_gpu_unbind() puts gpu->mmu_context but leaves the pointer set.
-struct etnaviv_gpu is devm-allocated on the GPU platform device and
-survives an unbind and bind of the etnaviv master, so on the next bind
-etnaviv_gpu_init() calls etnaviv_hw_reset(), which puts the same
-context again. If the GPU has run a job and no DRM file is open at
-unbind time, the put in unbind drops the last reference and frees the
-context, and the second put is a use-after-free. Root can trigger this
-by unbinding and rebinding the driver through sysfs.
+On Tue Dec 15, 2026 at 2:24 AM CET, Simon Song wrote:
+> The Rust VFIO PCI abstraction needs a checked type for standard BAR
+> indices in its BAR length callback. It also needs to borrow a
+> pci::Device from the struct pci_dev pointer that the VFIO PCI core
+> keeps, to read the resource length.
+>
+> Add StandardBarIndex for indices below PCI_STD_NUM_BARS and
+> Device::from_raw() to borrow a Device from a struct pci_dev pointer.
+>
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+> ---
+>  rust/kernel/pci.rs    | 16 +++++++++++++++-
+>  rust/kernel/pci/io.rs | 29 +++++++++++++++++++++++++++++
+>  2 files changed, 44 insertions(+), 1 deletion(-)
+>
+> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+> index 706e8d8907477..1cbd61353c7b5 100644
+> --- a/rust/kernel/pci.rs
+> +++ b/rust/kernel/pci.rs
+> @@ -59,7 +59,8 @@
+>      ConfigSpaceSize,
+>      DevresBar,
+>      Extended,
+> -    Normal, //
+> +    Normal,
+> +    StandardBarIndex, //
+>  };
+>  pub use self::iov::{
+>      SriovDisable,
+> @@ -690,6 +691,19 @@ pub struct Device<Ctx: device::DeviceContext =3D dev=
+ice::Normal>(
+>  );
+> =20
+>  impl<Ctx: device::DeviceContext> Device<Ctx> {
+> +    /// Creates a reference to a [`Device`] from a pointer to a `struct =
+pci_dev`.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// `ptr` must point to a valid `struct pci_dev` whose reference cou=
+nt remains nonzero
+> +    /// throughout `'a`. The caller must uphold the guarantees of `Ctx` =
+throughout `'a`.
+> +    #[inline]
+> +    pub unsafe fn from_raw<'a>(ptr: *mut bindings::pci_dev) -> &'a Self =
+{
+> +        // SAFETY: By the safety requirements, `ptr` is valid for `'a`, =
+and `Self` is a
+> +        // transparent wrapper of `struct pci_dev`.
+> +        unsafe { &*ptr.cast() }
+> +    }
 
-Clear gpu->mmu_context after the put, as etnaviv_hw_reset() already
-does.
+This should be a separate patch.
 
-Fixes: 8f3eea9d01d7 ("drm/etnaviv: keep MMU context across runtime suspend/resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-This is independent of the companion etnaviv patch about the MMU
-global reference. This change concerns the per-GPU context pointer
-and can be applied on its own.
+I also think it would be nice to avoid having this function. I wonder if we=
+ can
+just do
 
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM_ETNAVIV=m CONFIG_DRM_ETNAVIV_THERMAL=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: root unbinds and rebinds the etnaviv driver through sysfs after the GPU has run at least one job and all DRM files are closed.
-Found by our LLM-integrated static analysis tool under development.
+      // SAFETY: The `IoContext` guarantees that the PCI device remains
+      // registered and alive for the lifetime of this borrow.
+      let dev =3D unsafe { device::Device::from_raw((*self.as_raw_vfio()).d=
+ev) };
 
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 1 +
- 1 file changed, 1 insertion(+)
+      // SAFETY: The VFIO device was allocated with the embedded struct
+      // device of a PCI device.
+      unsafe { device::AsBusDevice::from_device(dev) }
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 1ae31fdb2071..18f5864bfead 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -1869,6 +1869,7 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 
- 	if (gpu->mmu_context)
- 		etnaviv_iommu_context_put(gpu->mmu_context);
-+	gpu->mmu_context = NULL;
- 
- 	etnaviv_cmdbuf_free(&gpu->buffer);
- 	etnaviv_iommu_global_fini(gpu);
+where usually AsBusDevice is used with a generic type, but vfio::pci::Devic=
+e
+obviously always has a parent pci::Device.
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+> +
+>      #[inline]
+>      fn as_raw(&self) -> *mut bindings::pci_dev {
+>          self.0.get()
+> diff --git a/rust/kernel/pci/io.rs b/rust/kernel/pci/io.rs
+> index 953e16735c6ed..e4e6e36a99d24 100644
+> --- a/rust/kernel/pci/io.rs
+> +++ b/rust/kernel/pci/io.rs
+> @@ -158,6 +158,35 @@ fn as_view(self) -> ConfigSpace<'a, T> {
+>      }
+>  }
+> =20
+> +/// The index of one of the standard BARs of a PCI device.
+> +///
+> +/// # Invariants
+> +///
+> +/// The index is less than `PCI_STD_NUM_BARS`.
+> +#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+> +pub struct StandardBarIndex(u32);
+> +
+> +impl StandardBarIndex {
+> +    /// Creates a standard BAR index.
+> +    ///
+> +    /// Returns [`EINVAL`] if `index` is at least `PCI_STD_NUM_BARS`.
+> +    #[inline]
+> +    pub const fn new(index: u32) -> Result<Self> {
+> +        if index >=3D bindings::PCI_STD_NUM_BARS {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        // INVARIANT: `index` was checked above.
+> +        Ok(Self(index))
+> +    }
+> +
+> +    /// Returns the index as an integer.
+> +    #[inline]
+> +    pub const fn as_u32(self) -> u32 {
+
+I'd rather name this into_raw(). Also, most PCI functions use int instead o=
+f
+unsigned int I think.
