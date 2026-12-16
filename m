@@ -2,45 +2,150 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FFA606A32C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA02606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh/26Za5
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=t5WtJWfQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DFCB10E1EF;
-	Wed, 16 Dec 2026 06:21:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D2C1210E1EF;
- Wed, 16 Dec 2026 06:21:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8DB734361D;
- Wed, 16 Dec 2026 06:21:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BA51F01562;
- Wed, 16 Dec 2026 06:21:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797402092;
- bh=qZ6h8hrvV7hpeVpRtzYecic70N4NyFJ8VR30R4N/QNM=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Eh/26Za50sb1hEaEEB9V1+BcRIEyuMcDXEaKjr85ejiaSYRLlvKslyP6xBNM82qHl
- ePSRDRs7Jwr2e9JdnG8uJBTwyWknJvsrBuUZAfpppn7Tw35Svh/najOrUoc2x1d/dr
- plE7huRsGrZ5WWd2vQ8bhs074Cxyop4EEw28xOw/nb6paaWve1XNabHi3/vuJYBEx3
- lnSicnSvaBVxH+YuyIAGYdQTio0xKUbZkWY23JdIWuFK5z3IIDtNJenTCeZ2zuJqY7
- ckEXxPfk5WqCgi3hLq33JJQUTtcJg3MjKKzKb1rhtG8CNn5ZSyHrXUYbHj6bSUv+Ze
- cAadKOZhLtg6w==
-Message-ID: <sashiko-outbox-272292@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 26/29] drm/xe: Finalize defrag-IOVA copies with
- post-copy job
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-27-matthew.brost@intel.com>
-References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-27-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6966010E0D0;
+	Wed, 16 Dec 2026 06:23:51 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012028.outbound.protection.outlook.com
+ [40.93.195.28])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C7D5510E188
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:23:44 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OU3gyPA1rw9Y9etkerxRwNsFFcXsFRo+PUgo51x3UjM4o3D3p+2eL1Z0HQP6G1AGKdhuTA2nt5SON/4UP94ociD5rR2nGnMBS5Zpg4+zI+4q2/XvMAAecBxr0I+OvPpHW3tfjBA8fgAAg3R7FPZdzWLwAnZIwHNZDzQ9zugkcljphQ8S+IDXwctDE7d0QGnIApgcvDLOkmjgFpP6xLTLeXb2RilDb1WjOEIlS3Vic1X11TX/r1Q0N88HVU5NMM8XOxJxSKbCmow3U7/62BO5zBPzc6PsN110qkFelannGt+jNoYsY44FYmq7VQl34ggtxuhaE465OrDhO2qgICak5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=;
+ b=ZMfQ0cwdGQS//v/8I3SO68QYIk3Oq1usBN0DT9vvDqoOHsD6kUMU51usdj3MeLK6RyzFRZgBk5DLNT4DF+6yjyp0kcF+/udkq0FFtOOXAK53Zk7K3L7TACaGlJ8z6QbMnX1e5GCq6ZKAFKPeRsGdQkGtS69dvdqdL28pcDACpU13LtsdmT4soebxAYOU9CmNMjSGm1tmP527bkEki6aeOI5Vw1Vphexu7xLh8XymR8zhZ8Dyhq0Ub94XHTXGv1SleZWSSUh7ouOgJhVGG+9KB7cAKZGqlkCGKquxpaMY/td/h953XLdVa4b5SsmGGm2qcl9KtYFuK1sCrEr6mg2QIA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=;
+ b=t5WtJWfQo7G5pmxZjlxcs+UdNXooMyAviI/g2oeJhariTg1ZjwDutH7GXtnLscyrNeumUr1raYaPAzNhKXJ52BpWJnofW3/xtPINmSN3s8Am4cH02x1fcCG3h0I9/LMEGg2WKCRGh6clnnhjc8Vt4g7lSVJFbSuFbMb9UqIrohc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by DS2PR12MB9775.namprd12.prod.outlook.com
+ (2603:10b6:8:2bb::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 06:23:41 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 06:23:40 +0000
+Message-ID: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+Date: Wed, 16 Dec 2026 17:23:28 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5PR01CA0091.ausprd01.prod.outlook.com
+ (2603:10c6:10:207::8) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:21:31 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS2PR12MB9775:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5cb8b5ef-c02e-441a-0212-08df5b3d206c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|7416014|23010399003|376014|5023799004|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: ateIzTVW17atdJQsOuW20OAtbMGQnFsA+7dr8SY5orx4RagUjhM5/5k7nKw/XX8RGFcdneqp6fYlXK5NgP3TFLBK1fG7427D60/L5a6JFTIykjaM0Sm+VSRi3eziNbjiHE7mI7ryDSBwHOvFOq8duDl5uuoZHpGWIk/31PW9KAF8S+SgwjmPSP5cmmesrR+o0/kTgVFNXl/8Iow5tlWxr+h8HViD7hFjZfx+9fUNvSKhWkLaP0l30K8Pv1UatMeh81bvZrqcIWnDHMSdeGiIJMN59kxpZEIbY/Vz/pBf7cUPvH+TwzxHLwwHZCbl1gYfbE775wHbMm/KCl7NIL9LGbId8gD51RtXNY/Q048SGw1xy1xdx9tEpLofIw4glKuL1nWu+6xV4lV+toRi+bHWqiPBjnasifo38lD+J0VSD9eDiRr8ggWKIuu/R1t/Sumk+ybNm9YLKfSHLd6cR60OaoaonT9QO+MqXgEis0m+ei5HSetmDS8SHG6zBwkKHePLUy9SuYAvKqOEHDBxOlD2Z5vgLqUuoIOjk5ERKZXPtXtCaTR9IoKFhs7oFr13pOariRKnkrDYGuGfq/YMU+0gFzC+xrYOOhR1gpMW64e4LQawZ3OWU//jJOiyqRkOY0956POlznyXOjmT0RuTMaTeH0ONQNjG4I7gquFOkxkXyQM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA1PR12MB999228.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(7416014)(23010399003)(376014)(5023799004)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0tDeHZGSnNtS2FXc0QwcGt4VEVJbkVKSzRYS2hkYTVwNjBtOGhQNVRaUUdV?=
+ =?utf-8?B?ODRGYUF0Smpqd2h6MEE3TFNzTlFXa1FtVnJCS1ltRVgyRTlNSkdTN2hOd3dZ?=
+ =?utf-8?B?cXViM1Z6UitqVUdtNHVwVVhBUU52Ni9WQkF6aVRCVVMrdUhqd2ltc1NCc1hP?=
+ =?utf-8?B?N0NkL2E1S21nbk5PU0pVOWJvWUJXaWNMMW9NOG1uM3VIam04MGhWS0V1cndS?=
+ =?utf-8?B?ZHcwdDFLbWNVem1TTjhJQkl2RFA5TEQvcXFaUTRiWE9iUjBoTlp6NTR5d2tH?=
+ =?utf-8?B?UXU0NU5ScGk5Ymc0UGFMelo0WDVNWUZTUXNMU1hSTTNnemg2MG9XSUNMek5X?=
+ =?utf-8?B?S2d4RHoyM0dmalpBQSthU1VGQlBkYWNRTUpEL0NuZjVuelVUdDNVc25JLzJx?=
+ =?utf-8?B?WDJaNndFSTBXRHdvbG91cEVBRytCcThobGRiR2Vzc0tDbDYrdHEwNHBHK1Zu?=
+ =?utf-8?B?bkdzT0FVWjVlSVZQemJPSU1qVnI1WmVZcFVBTW01WXBBSnpHczlYTmxQeUN5?=
+ =?utf-8?B?OTRRSlpMeWFVZmdyUjhpSERlYkFRNTJGdzlmZnNZRUt4blN3ZTdwcFNuVysr?=
+ =?utf-8?B?bHl4N0JWMllqOVJWMHpPWFNlSXplMjJaN1hTT2ozYmtLYnBrWHJZbzNoSElU?=
+ =?utf-8?B?d0NXOGdiSVlhVXpvNXZ4RHNySjM2aEExRURaaEZPbUFySmxzMUxINjhVeDhB?=
+ =?utf-8?B?UlRjeFlLWlpwbnVoeDZxZ2Z6OXljZ2hNTFZZYjZJeHlxdUpKWWdYZndMT3Rl?=
+ =?utf-8?B?blRCb0M4SUxiVHZIanJVbmY4dGg1bmNtU0ZOVkVKQjlHK0xSU1k5MWo1SXFH?=
+ =?utf-8?B?VVJFZWpNRER6L3pobnJvbGZ2N3hRa2ROcDVEMS90S1RJMjRiVmtTcjlLUzN4?=
+ =?utf-8?B?cFNHVk9XY1RXWjRUZEROSG1CNjhheDJnOE9SaXN2dG83QTRYek1ISGRBM1N6?=
+ =?utf-8?B?blZXbXBMbklxYjZoV2thdWlCeFkxYnRpWDNGRkRHUEtLVlpzYWRCNTJiSEh0?=
+ =?utf-8?B?bDB4KzZaZldyUXJId2hmcXk1dVRML2h4NFdvcXQ2N2IwNk5sazlndklxWUlH?=
+ =?utf-8?B?b3FLdk0xTXdOa0FHRW9qM3ZKWXpiSDMwczFCOWoyOWpVRkJYZXdtVUFUNGRR?=
+ =?utf-8?B?ZUpRcm12emM2NnU5c1NKd0JUNzV0Q2V6TnJnbmhicGFubUsyWnZOMGoxM0RI?=
+ =?utf-8?B?UXpJaVd3bWN5MlRVTThCcHJZUWdJM0pMbjYydzF1eS85MmhIR2NoK1Z4NFZX?=
+ =?utf-8?B?bGdCZ1hqNmVzWjNTTWp3QUVKQldGRDFZNFlyWWNRYTNuTGZLcm9JYXhFc2ZN?=
+ =?utf-8?B?cGs0dThIL0dwaml5QUZNV01kTXhPQ0c1bkZTVjM3c3ZVWndackh5Z0NZWkF1?=
+ =?utf-8?B?eGljSGtuNk1mVjRVc05GM1VLeDd1TWhlL1NRZE1nVEt0MkV4aDdPMExzWWNY?=
+ =?utf-8?B?dmVQRlgrNTNodEhNeGNpL1NZYkFYSnNXVFBtTU4vdzRIM1N2VmN2L3VpRHl0?=
+ =?utf-8?B?d1R4K3ZzcXNHckhDSGJuVXU0RnpoaTdhOGRTVjlTeSsrN04vdWxiOVYrT3Br?=
+ =?utf-8?B?Q2JscTFZWUcyc2lqOW5vTldpQnZoVkVMenVia2ZDYU5nUlhBbFRXOStNME81?=
+ =?utf-8?B?RERtRWsxK2p0cDBBS2toeFh1RlpzS1I1elVpc0lNbFpOSi9ucElkMUk0UDhm?=
+ =?utf-8?B?ck9iWjdwODBZdUU5eUVIQldZeEU1dzN4L3A4aXNNS1d1WnRlcEg0VnFuZ3lP?=
+ =?utf-8?B?VktOeXBJSFFYT2ZNalBaZlVhQVdhOUJtMlBsZUZpeUhoK0hMTlA0cVVJUjBv?=
+ =?utf-8?B?UjgvNElqYW01NW9PZ2ZzSHdSc1ZQSDRqdlNGRHRORS8wUkQ0dFZBY1NKNWhm?=
+ =?utf-8?B?THBiTVV3dmZnVnkzQXFucStJaFprRnZnbEFUVlU2SFFoZVk2MVJMOEpSZ3Mw?=
+ =?utf-8?B?RHdFTGI2QWhrM25UYm43TGRwc0p0ejgvT3JBZGZyWHAweHY0aHpBSUloVE9K?=
+ =?utf-8?B?Yzh3RlBZdmtTMm1sdk5GdW5UMXd5UzFLSjVVYnJ3SnIvbCtreHBIU2hWQ1pj?=
+ =?utf-8?B?YTVERkJmc1loeW01ZlZaQ242YmpMYlJNdlptYi9OeHU0QnlDdzBsU2ZMeTZm?=
+ =?utf-8?B?Qzk4enBoSWNZQU9SNUR6TXhWOERJdmZ5TDF1c0pmZEFQRnJJVGkycEdDY0kv?=
+ =?utf-8?B?OUtGK3RqRFpBZ1F3bGdmR1d0cUgvbGt5R2Q2WnRSZmFLbmZodUg4OUtzeGR2?=
+ =?utf-8?B?WlJQKzZFMkpmV1dZYlh3QVI5QmVBbjJ5eno1UlNZVDRVRGpNRDZ6QnpyOHJO?=
+ =?utf-8?B?U3ZVZlY0WkExRTBka3dpY3hTYWllOTNIeitRbm15Q3hVK3FiWGoyQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5cb8b5ef-c02e-441a-0212-08df5b3d206c
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:23:40.8042 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0GsLvlyyIEYpWUtg1qocClZhwsXz96WXi5UfJdRmX46hUIiaUGkJy+ZvOnZCikgNX7yk8/w1y/JLgr+azZh/jA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9775
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,226 +156,195 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/xe: unrecovered dma_iova_link() failure breaks
-  dma_iova_destroy()
-- [Medium] drm/xe: IOVA defrag finalize jobs lack RPM ref and
-  suspend/FLR/shutdown drain
-- [Medium] drm/xe: per-run IOMMU IOTLB flushes serialized in
-  xe_iova_defrag_job_run()
-- [Medium] drm/xe: xe_bo_defrag_use_iova() doubles IOMMU work when
-  rebind still runs
-- [Low] drm/xe: commit message and comment misstate
-  xe_tt_iova_transfer() timing
---
-
-commit 7daa3848260f0ad188e26a6ec79f90ef453cd992
-Author: Matthew Brost <matthew.brost@intel.com>
-
-drm/xe: Finalize defrag-IOVA copies with post-copy job
-
-This commit wires up packed-copy defragmentation for IOVA-mapped BOs by
-mapping only changed pages for the GPU blit, transferring the old TT's
-IOVA reservation to the new TT, and queuing a post-copy dependency job
-to unlink old pages and relink the copied pages at their natural offsets.
-
-> The finalize job tears down the temporary packed mapping,
-> transfers the full old TT reservation to the new one, and
-> relinks the copied pages at natural offsets.
-
-[Severity: Low]
-Is this description accurate about when the IOVA reservation is
-transferred?
-
-xe_tt_iova_transfer() runs synchronously in xe_bo_defrag_iova_copy()
-before the finalize job is armed and pushed, not inside
-xe_iova_defrag_job_run().  The header comment above
-xe_bo_defrag_iova_copy() has the same mismatch.
-
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 25a31852764c1..22e2c88b69946 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-
-[ ... ]
-
-> +static struct dma_fence *xe_iova_defrag_job_run(struct xe_dep_job *dep_j=
-ob)
+On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+> CoCo shared memory may need to be allocated and transitioned in units larger
+> than the requested object. Before this change, users handled the resulting
+> capacity as follows:
+> 
+>    User                         Rounded capacity reused
+>    dma-buf system heap          no
+>    DMA-direct                   no
+>    regular GIC tables           no
+>    small GIC ITTs               yes, through a gen_pool
+>    early SWIOTLB pool           no
+>    late SWIOTLB pool            yes
+>    persistent dynamic SWIOTLB   no
+>    transient dynamic SWIOTLB    no, one mapping only
+>    atomic DMA pools             yes, through a gen_pool
+>    restricted SWIOTLB pool      no additional padding
+> 
+> Improve the early and persistent dynamic SWIOTLB pools. They already own
+> and transition backing rounded to the shared granule size, and SWIOTLB
+> is itself a suballocator. Advertise the rounded extent as slots, size
+> the slot metadata to match. This makes the extra capacity available
+> without reserving more backing memory.
+> 
+> Record the rounded capacity for buddy-backed shared transient pools too.
+> Keep the original suballocation size for non-blocking shared transient
+> pools, which allocate from the atomic DMA pools.
+> 
+> With pool start and end recording the rounded backing extent, use the
+> recorded size for memory transitions and freeing without aligning it
+> again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
+> suballocations are returned using their original size.
+> 
+> Do not attempt the same optimization for dma-buf, DMA-direct or regular
+> GIC objects. Those allocations have independent caller-visible sizes and
+> lifetimes. Reusing their padding requires a shared-granule suballocator
+> with reference counting, per-object mappings and accounting.
+> 
+> Note:
+> For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
+> already multiples of the 256 KiB IO_TLB segment size. Consequently, the
+> rounding does not change any runtime values on current CCA systems. It
+> instead makes the code express the intended invariant that pool metadata
+> describes the complete shared-granule-aligned backing allocation.
+> 
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
+>   1 file changed, 29 insertions(+), 11 deletions(-)
+> 
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index dbeb600cbf24..2ef9cdda4d7b 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
+> @@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
+>   	return DIV_ROUND_UP(val, IO_TLB_SIZE);
+>   }
+>   
+> +static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
 > +{
-
-[ ... ]
-
-> +	/*
-> +	 * For each changed run, unlink the old pages (still linked from the
-> +	 * adopted reservation).
-> +	 */
-> +	for (r =3D 0; r < job->copy.nr_runs; r++) {
-> +		size_t off =3D (size_t)job->copy.runs[r].start << PAGE_SHIFT;
-> +		size_t len =3D (size_t)job->copy.runs[r].count << PAGE_SHIFT;
+> +	unsigned long bytes = nslabs << IO_TLB_SHIFT;
 > +
-> +		dma_iova_unlink(dev, &xe_tt->iova, off, len,
-> +				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-> +	}
+> +	bytes = ALIGN(bytes, cc_shared_granule_size());
 > +
-> +	/*
-> +	 * Relink the freshly copied new pages from the snapshot captured at job
-> +	 * creation. The destination tt's page array may have been mutated (or
-> +	 * torn down) by TTM since then, so it is never dereferenced here.
-> +	 * Borrowed pages are shared with the old tt and stay correctly linked
-> +	 * for free, so the snapshot only covers the changed runs.
-> +	 */
-> +	for (l =3D 0; l < job->copy.nr_links; l++) {
-> +		int ret =3D dma_iova_link(dev, &xe_tt->iova,
-> +					job->copy.links[l].phys,
-> +					job->copy.links[l].offset,
-> +					job->copy.links[l].len,
-> +					DMA_BIDIRECTIONAL,
-> +					DMA_ATTR_SKIP_CPU_SYNC);
-> +		/*
-> +		 * Point of no failure: the data is already copied and the
-> +		 * reservation ownership has been transferred. A relink failure
-> +		 * leaves a hole in the mapping; there is no safe recovery, so
-> +		 * just warn.
-> +		 */
-> +		drm_WARN_ON(&xe->drm, ret);
-> +	}
-
-[Severity: High]
-Can a dma_iova_link() failure here leave stale IOMMU PTEs pointing to
-freed pages when the BO is later unmapped?
-
-__dma_iova_link() calls iommu_map_nosync() with GFP_ATOMIC, which can
-fail with -ENOMEM under memory pressure.  Continuing the loop leaves an
-unmapped hole inside xe_tt->iova while xe_tt->iova_linked stays true.
-
-When xe_tt_unmap_iova() later calls dma_iova_destroy() for the full
-reservation size, the IOMMU unmap path (both generic_pt __unmap_range()
-and __iommu_unmap_domain_pgtbl()) stops at the first unmapped hole and
-leaves all trailing PTEs installed, while dma_iova_destroy() still frees
-the IOVA range and TTM returns the pages to the allocator.  On SWIOTLB
-devices, iommu_dma_iova_unlink_range_slow() also returns early at the
-hole, leaking bounce slots for pages past it.
-
-> +
-> +	/* Sync the relinked changed runs into the device's view. */
-> +	for (r =3D 0; r < job->copy.nr_runs; r++) {
-> +		size_t off =3D (size_t)job->copy.runs[r].start << PAGE_SHIFT;
-> +		size_t len =3D (size_t)job->copy.runs[r].count << PAGE_SHIFT;
-> +
-> +		/*
-> +		 * Point of no failure (as with the relink above): warn on a
-> +		 * sync error so a stale IOMMU cache does not fail silently.
-> +		 */
-> +		drm_WARN_ON(&xe->drm, dma_iova_sync(dev, &xe_tt->iova, off, len));
-> +	}
-
-[Severity: Medium]
-Does issuing dma_iova_unlink() and dma_iova_sync() once per changed run
-amplify IOMMU flushes on the BO's kernel-fence critical path?
-
-Every dma_iova_unlink() runs a synchronous iommu_iotlb_sync() under
-domain->cache_lock, and every dma_iova_sync() triggers iommu_sync_map()
-(a synchronous flush per run on caching-mode or virtual IOMMUs).  Because
-all finalize jobs serialize on the single ordered xe-iova-defrag-wq
-before the BO's DMA_RESV_USAGE_KERNEL fence signals, fragmented BOs with
-many alternating borrowed and upgraded chunks stall subsequent
-xe_exec_ioctl() submissions and CPU faults behind 1 + nr_runs unlink
-flushes and nr_runs sync calls.
-
-At minimum, the second loop could coalesce dma_iova_sync() across the
-span from the first changed run to the end of the last one.
-
-[ ... ]
-
-> +	drm_sched_job_arm(&job->dep.drm);
-> +	fence =3D dma_fence_get(&job->dep.drm.s_fence->finished);
-> +	drm_sched_entity_push_job(&job->dep.drm);
-> +
-> +	dma_fence_put(copy_fence);
-> +
-> +	return fence;
-
-[Severity: Medium]
-Can xe_iova_defrag_job_run() execute dma_iova_*() on xe->drm.dev while
-the device is runtime-suspended, undergoing FLR, or suspending?
-
-xe_bo_defrag_suspend() returns as soon as xe_tile_migrate_wait() finishes
-(or immediately when xe_wedged(xe) is true), without draining
-xe->mem.defrag.iova_sched or the non-freezable xe-iova-defrag-wq:
-
-CPU0 (suspend / shutdown)         xe-iova-defrag-wq
-xe_bo_defrag_suspend()
-  xe_tile_migrate_wait()
-    (copy_fence signals)          drm_sched queues finalize job
-  return
-__xe_driver_flr() / suspend       xe_iova_defrag_job_run()
-                                    dma_iova_destroy() <-- IOMMU active
-
-Separately, xe_bo_defrag() drops its runtime PM reference right after
-xe_bo_defrag_iova_copy() returns, and xe_iova_defrag_job holds no
-reference of its own, so runtime suspend can put the GPU into D3 while
-the finalize job is queued or running.  On ATS-enabled IOMMUs,
-dma_iova_destroy() and dma_iova_unlink() then issue Device-TLB
-invalidations to a powered-off or resetting endpoint, causing
-invalidation timeouts.
-
-Holding a runtime PM reference across the finalize job's lifetime and
-draining the finalize scheduler and iova_wq in xe_bo_defrag_suspend()
-(even when wedged) would close both gaps.
-
-[ ... ]
-
-> +static bool xe_bo_defrag_use_iova(struct ttm_buffer_object *ttm_bo,
-> +				  struct ttm_tt *old_tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt, *old_xe_tt;
-> +
-> +	if (!old_tt || !ttm_bo->ttm)
-> +		return false;
-> +
-> +	xe_tt =3D container_of(ttm_bo->ttm, struct xe_ttm_tt, ttm);
-> +	old_xe_tt =3D container_of(old_tt, struct xe_ttm_tt, ttm);
-> +
-> +	/*
-> +	 * The old tt must hold a live IOVA mapping (the packed copy reads its
-> +	 * IOVA and the finalize job transfers its reservation to the new tt),
-> +	 * and the new tt must be eligible to take the temporary copy-step
-> +	 * reservation. Eligibility is a deterministic per-device decision taken
-> +	 * at tt creation, so for a given BO the old and new tt always agree;
-> +	 * the explicit old-tt check guards against ever routing a sg-fallback
-> +	 * old tt into xe_tt_iova_transfer() (which would copy an invalid iova).
-> +	 */
-> +	return xe_tt->iova_eligible && old_xe_tt->use_iova;
+> +	return bytes >> IO_TLB_SHIFT;
 > +}
+> +
+>   static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
+>   {
+>   	unsigned long i;
+> @@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
+>   	if (!mem->nslabs || mem->late_alloc)
+>   		return;
+>   
+> -	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
+> +	bytes = mem->nslabs << IO_TLB_SHIFT;
+>   
+>   	if (io_tlb_default_mem.cc_shared) {
+>   		int ret;
+> @@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
+>   }
+>   
+>   static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+> -		unsigned int flags,
+> +		unsigned long *alloc_nslabs, unsigned int flags,
+>   		int (*remap)(void *tlb, unsigned long nslabs))
+>   {
+> +	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
+> +	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
+>   	void *tlb;
+> -	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
+>   
+>   	/*
+>   	 * By default allocate the bounce buffer memory from low memory, but
+> @@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+>   		return NULL;
+>   	}
+>   
+> -	if (remap && remap(tlb, nslabs) < 0) {
+> +	if (remap && remap(tlb, aligned_nslabs) < 0) {
+>   		memblock_free(tlb, bytes);
+>   		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
+>   		return NULL;
+>   	}
+>   
+> +	*alloc_nslabs = aligned_nslabs;
+>   	return tlb;
+>   }
+>   
+> @@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>   {
+>   	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
+>   	unsigned long nslabs;
+> +	unsigned long alloc_nslabs;
+>   	unsigned int nareas;
+>   	size_t alloc_size;
+>   	void *tlb;
+> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>   		swiotlb_adjust_nareas(num_possible_cpus());
+>   
+>   	nslabs = default_nslabs;
+> -	nareas = limit_nareas(default_nareas, nslabs);
+> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
+> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
+> +					     remap)) == NULL) {
+>   		if (nslabs <= IO_TLB_MIN_SLABS)
+>   			return;
+>   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
 
-[Severity: Medium]
-Does selecting the packed-IOVA path unconditionally double IOMMU work
-when GPU rebind still runs and no pages are borrowed?
 
-On L2-flush-optimized hardware (Xe3.5+ iGPUs, where
-xe_device_is_l2_flush_optimized() is true), as well as preempt-fence
-VMs, fault-mode VMs, and unbound BOs, xe_bo_trigger_rebind() still
-invalidates and evicts the BO even when defrag_iova is true.  When a BO
-up to XE_BO_DEFRAG_SIZE_LIMIT is fully upgraded in one pass,
-ttm_tt_owned_pages(ttm_bo->ttm) equals num_pages (zero borrowed pages).
+The loop is trying to allocate 2 times fewer memory on every iteration but swiotlb_memblock_alloc() bumps the nslabs to the granule size if the requested memory for nslabs is smaller than cc_shared_granule_size()). Hardly possible in the real life I suppose (although I am considering making cc_shared_granule_size() return 2MB on AMD) but confusing, do I miss something?
 
-In that case the packed-IOVA path saves neither borrowed-page mappings
-nor GPU rebinds, while allocating a full-size temporary reservation,
-doing twice the dma_iova_link(), unlink, and sync work, and putting full
-IOMMU teardown and relink behind xe-iova-defrag-wq on the BO's kernel
-fence.  Falling back to the full-mapping path when no pages are borrowed
-and rebind cannot be avoided would avoid that overhead.
+Thanks,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D26
+
+
+> -		nareas = limit_nareas(nareas, nslabs);
+>   	}
+>   
+> +	nslabs = alloc_nslabs;
+> +	nareas = limit_nareas(default_nareas, nslabs);
+> +
+>   	if (default_nslabs != nslabs) {
+>   		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
+>   			default_nslabs, nslabs);
+> @@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
+>   	io_tlb_default_mem.nslabs = 0;
+>   #endif
+>   	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+> -	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
+> +	tbl_size = mem->end - mem->start;
+>   	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
+>   
+>   	if (io_tlb_default_mem.cc_shared) {
+> @@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+>   	    dma_free_from_pool(NULL, vaddr, bytes))
+>   		return;
+>   
+> -	if (cc_shared)
+> -		bytes = ALIGN(bytes, cc_shared_granule_size());
+> -
+>   	/* Intentional leak if pages cannot be encrypted again. */
+>   	if (!cc_shared ||
+>   	    !cc_make_private(vaddr, bytes))
+> @@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+>   		tlb_size = nslabs << IO_TLB_SHIFT;
+>   	}
+>   
+> +	/* Account for granule rounding in buddy-backed shared allocations. */
+> +	if (mem->cc_shared &&
+> +	    (!dev || gfpflags_allow_blocking(gfp))) {
+> +		nslabs = swiotlb_align_nslabs(nslabs);
+> +		tlb_size = nslabs << IO_TLB_SHIFT;
+> +	}
+> +
+>   	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+>   	pool->slots = (struct io_tlb_slot *)
+>   		__get_free_pages(gfp, slot_order);
+
+-- 
+Alexey
+
