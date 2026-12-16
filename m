@@ -2,90 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7638E606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C12E606A32C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:05:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qa6AR9Ge
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DgqQ23FY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 05D1E112D82;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1EA20112D84;
 	Thu, 17 Dec 2026 08:05:10 +0000 (UTC)
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com
- [74.125.224.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8012C10E980
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:11:17 +0000 (UTC)
-Received: by mail-yx1-f41.google.com with SMTP id
- 956f58d0204a3-6806ed4e83aso362284d50.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:11:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797491476; cv=none;
- d=google.com; s=arc-20260327;
- b=rBkH1SSnB/C50M2rHxWDCAlagz7CMl/72qwZ9MD7MYZsAxRo1ZD+zmpVqbTO5YXROG
- CbZa1jEekG90xm1Kb3/v1BCPCDCsckgIKxY3C92Rz6s4PVy5+veBEFecauMnbrbv+KdI
- aUOIuPwXN2VBElUc1+BaquJXYEDUZn9M/bPGcm0lOy43Kx3W29Jc8ujsy40ScVLZZMbU
- Vo244hdoKv3JENhdmDD16tu8Gu+EPxaAqeiE7TXLVdyVq/aj5RH/NJDejrOtVcaP/I6c
- XlKYM4ipurVERCYi/rS/Kiv1zL8FvSHGHdWCZPlGXO0ihKnhwLcDbRpCzPjhim627Lc5
- P8pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
- bh=gz8CEXFuX1umNxh+su5NjxtMlg4xaSiZ64c6aNqfnGs=;
- fh=Ft/2DQbE+bsT+yopNgBNfLzjV6xMhUzTHBE36x8qqIU=;
- b=sgiBV1Ktp2YTNohh1SlxRd2lcENYVID8pYMbgKxHeHY7gX5lnVKDRixVBEpiJjgmwj
- wXe7TEYmxZAEO3AKzxfY7wcfzhLVqha3V+J0Kwxdat8Anejj1Fm/DZB4T8IjIZvBuKHM
- JJLzdTngGpLIW0+v3Zwj7COPJDOB9lwXUd/T+jPCSAdQRoaDqZISXPtwQXpGCvgp38uo
- yClWMDWaX+3X6BsT1Jjj0WJwHd85d9Vsrdx7SZduZp7r3H4gC+nm3oSrqIHlxbhYVq43
- eqQvcbtkimPa+oT5HOXLA0BZpMJUtzd/x5JrIjcs28oaXJdU+FYtj+ZA5ATxXeUGzEPq
- Ab8g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 305B2112BCB
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 19:20:19 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bc1bb3e785so35785e9.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 11:20:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797491476; x=1798096276; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:mime-version:from:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gz8CEXFuX1umNxh+su5NjxtMlg4xaSiZ64c6aNqfnGs=;
- b=Qa6AR9Gex0IhNfJsDtC57ZdqYe/yVHSscS71SErZgYER9v9Piff3q3jXrHoQTHB+3L
- WSmgb+On0rfXjPCQum1uOZmmwc1XYajLG+rSM+VgskSiICUbvLx95AcxBUKrpn8v7grM
- rIhanJ8P4sS80xTjQfYsL2esHKBCk/znN9Xi5Y3s1Jim4II7w/tpAuWmRudn5RzjGtqW
- ZljJTEfQp6IBaSHNsFLdRPr74Vx1RhQJgR8DbLp84iFcQnrVjENrbKvTZonNaIoWwMKK
- P5NYqm/1d/ljjecHqPBXH7u8ZNpKsBTE92WPxAQbtmwRTphnNyOEguWFPUKZQYLrqhsU
- AsUg==
+ d=gmail.com; s=20260707; t=1797448817; x=1798053617; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
+ b=DgqQ23FYWB6mBVGrH3+RsZ2TltFxmf/q3en3K1WBr2/q37CLFX8Ftkq9ejHK2Rh9To
+ 851wY6fmrkgiMV1RMzK+J8v33YuM6MxrukxJSxd5aojuxJOkGvWLL7A0thZ9Nvh/Rl+h
+ KdWgzRdYi23/Lw0H32pazDPmpV47/iEPbaLL4nU+PSXLjRB5/aytsLZNsnuxqLt4IKij
+ a1s89V7aWnS5is2EPlC7+VXn6EC212YZstSdmO92fpL7F66F001Vm0W9SSHOwvxjoyNy
+ mlfJmHWDZlLxDpm426A5ER+HlvCXdDHi9a6BHriZQK7kNMp6yhiYjYQT7pEcaa5txe2L
+ j/ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797491476; x=1798096276;
- h=content-type:cc:to:subject:message-id:date:mime-version:from
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=gz8CEXFuX1umNxh+su5NjxtMlg4xaSiZ64c6aNqfnGs=;
- b=iwXwGAAm/EJC5k5JiN/R4GvhUPvFFpTowBTso1dgenmSC3xY+siGZRxtcM9qkvjP7b
- Zq9O2IFjAeV4B9b0dDwfBUri4UZhPw/xEXTjUm0J3eWNvrYAXZ7uTF1PEqdhFBAizdCh
- TRm8doJB+nEfPM3XW5sO+CeFRUaKCP/aW+JpGV83VPDEk/AW+CuTztSnTtetVDcKMj3i
- 8GNRWOxMu/c4GPME+xDYKMpHb2R8xbSqj9gjoBamRyqrbAqWx7byEQVy8QiOxlsNM62U
- tv/r4VnlwgQrtWB69AF+Sfa5D2AfD2LMnFc9uJjUPOTwJaGgqHMwwMNX5f+CZ/hCGM5n
- KQYA==
+ d=1e100.net; s=20260707; t=1797448817; x=1798053617;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
+ b=OMBcVRecMSrt/mZhRkeaAGjqhZhNaCtjn9rHTBv3Jj5Z93TVFdPVamnllR+R0xSAw4
+ 1udH6/lTjgPqofp+yaKpIErzxmM42i7Zr55fUxiemxJtNV5m56SixFWTCUX7UWbwg2QN
+ jpPJFtcMX8Ok1FMbXwAJizzkrsEYyRwscmOhiW/w0oNkRmJsC6achIRDmpQZQLJMrtND
+ 7N4WnBzRBdnrEWpMyO/znNcDh6gKbFRzvCPac84pUqfQo+04zHdO25db29kR9kGUzrj+
+ b86O9D5XhSmccTaL8uk94ZzWCH48anU1Eq20VhbP0BeaWfSRR2F7byL8XA5E8dS1+W0X
+ KgSQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFqi5mS7gVaDhNPVlQeGS1lMQ9PHF6Tekk7CyOcGiafjG/VqKSO2jt6V73Gwr1HVnDaIrzfS51qghY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH+o8NA+D6juTn0aoAHBK51+4C8+mdAqKvqDJoyazFZawTLDGH8
- 9rHWnryhDhTDPeJndUwYC+MSN+/mWeGXsrQPoFaiyKT2jedNhCXmhSZobHl2yLa1qhCcbZPHBdN
- j7AY3TWWEUDDNty26/WU/+75SXViIZs0=
-X-Gm-Gg: AZFdTZegf9mRJeWphZHl3OVF8ceGSr/YmqJfuc9IH9t1WHWGxMrTfGlSsku7Q8FkFPQ
- v4z5BctqeqoxhDXWUOKsXLwv4wC4P2zFLRAKY6/fP9PgTMzsyrTQWQJ9TFayuCIUg3KhgFmiwnp
- h878mMM/QgUdCt5oShOigCqLYN27V+anyDhKGRwYi8c9nwbJ45DaTZuRUMVSIHApH69cAsOjCM/
- NRFmwg/CJ6sKzp1j0Upnzi6Sy1+k8IrHir3lGoA81+wSOX7PqE1s4g4lZOBDGs/6WIVYZ4BZk3p
- jBs7DarEc3zJlLVocP33KnQCHaCKPY3fmj3zenqyzpdCOUGfU2Mk6o2ewwvftGOX7enk9k+y6yD
- 0dUoHbTRYrSyuQ/U/3sWD67q6MtpaR+tPMVrUxZWdp+/+rb/GqQge3Usk
-X-Received: by 2002:a53:b44c:0:b0:67d:b155:883d with SMTP id
- 956f58d0204a3-680b4efb007mr745858d50.16.1797491476184; Wed, 16 Dec 2026
- 23:11:16 -0800 (PST)
-Received: from 723974502065 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 23:11:15 -0800
-From: Qican Ma <goonsomeway@gmail.com>
+ AL+hErFwiEWjjlbBD4UzH9bLZJKRV9Eo6NNPqXIci03J1Ft9CxLGaHGo8arBjOVb9yNqYOOdYpErfrgpfKY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHCnxjjIo7vrccn2r06qdcGXfyPJOWIb3O7EJ2BimquwuWTttqZ
+ 6s2yb7licWJ0wLzmTUNgotTgWkoPBO9Lq3893KEKBAphpx0zRaczOLDZ
+X-Gm-Gg: AZFdTZdEmRkT/hh1aTN1EBT3k5Xnm4hP1e/ANJcUY2In7grruMzanP6kjG8ZisxJQyn
+ tMNQrRbhT8DrLCDmTLBa5V1cJaUPshKVlHXWPjUeJKzh2ZcUVA7ea3eMfV3DMpUKpfMgEGTjSID
+ ceY2z1+ik1Mbj7MyFXWWn1ZgGFPUEYL2Z2OgagcT9W1B7ovs1sTFh2EOxXnVYEdbox7p4ab0j7f
+ zx0K96YOJ9OW4ZMcV52JrBs9DQwPts3boxXrFlo8QxaaEuIpeU5RRxD3fie+11e1fivVpQRcNBi
+ fk4kdhSzRoXoEZc99WEJhfwO24hSjn1I+E91rer0LkSRASbxtViVaSuPmTTwGU9UE+4/YvkvmKS
+ J/qNsM53AY9z544FaAN9eARKjvDGWmeVATo74Q0G1rV76rzcfnn9BFz/xZzf9Vm0KdSe9bkQmNU
+ Zhh1eqyfcUjtRPjebfarDbhqtgu3gEfI+2eqq9ZSX+n6a81mtvsJaRRHIxFKolGSc007qQui0j1
+ zCM5Uj25JlGVj2fmoC5On+C3An//Tta1VPNTb73nDHbVpg59EH2IrXZDfQ91yuYwIAUPy9WFxdt
+ 9qCYk2pSCf9/S0L7qNHYLKcBik8L41hpwKAcY168FKgR5w==
+X-Received: by 2002:a05:600c:4f48:b0:4bd:92b9:7743 with SMTP id
+ 5b1f17b1804b1-4bd92d2a937mr73574795e9.5.1797448817446; 
+ Wed, 16 Dec 2026 11:20:17 -0800 (PST)
+Received: from xes-pc ([94.31.78.122]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd89790d6esm181582895e9.8.2026.12.16.11.20.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 11:20:17 -0800 (PST)
+From: =?UTF-8?q?Andr=C3=A9=20Wild?= <wild.andre.ae@gmail.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Andr=C3=A9=20Wild?= <wild.andre.ae@gmail.com>,
+ stable@vger.kernel.org
+Subject: [PATCH] drm/nouveau: zero new dumb buffers
+Date: Wed, 16 Dec 2026 20:18:51 +0100
+Message-ID: <20261216191851.22355-1-wild.andre.ae@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 23:11:15 -0800
-X-Gm-Features: Aa3M54oI8RqQFY3iCX4LhvB8EyHiRacx4DwwxuNX4dC6XTKynk-xO0AKubPlAGc
-Message-ID: <CA+OT+OMP34M1uhPPZrHzgUGLCiBS9qHDOcMfgrHTmeS46X8AOA@mail.gmail.com>
-Subject: [PATCH] accel/amdxdna: fix use-after-free of hwctx waitqueue in job
- release
-To: lizhi.hou@amd.com, mamin506@gmail.com
-Cc: max.zhen@amd.com, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:04:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,88 +89,103 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aie2_job_release() increments job->hwctx->job_free_cnt and then wakes
-up job->hwctx->priv->job_free_wq without any synchronization against
-aie2_hwctx_fini(). The fini path uses wait_event() on the counter
-equality job_submit_cnt == job_free_cnt; because the increment is not
-the last step of the release, the waiting side can observe the final
-count through the lockless fast path of wait_event(), return, and free
-hwctx->priv (and the hwctx itself in amdxdna_hwctx_destroy_rcu()) while
-the releasing CPU is still inside wake_up(), which then walks the
-waitqueue list and acquires the waitqueue spinlock in freed memory.
+nouveau does not clear the memory behind a new buffer object, so a dumb
+buffer in VRAM starts out with whatever was stored there before.
 
-Increment the counter and issue the wakeup inside the waitqueue lock
-with wake_up_locked(). This makes job_free_cnt == job_submit_cnt imply
-that every job release has entered that critical section, so teardown
-can drain any in-flight wakeup by acquiring and releasing the same lock
-once after wait_event() returns, before freeing the waitqueue memory.
+The fbdev emulation's buffer is such a dumb buffer. Since the switch to
+the generic fbdev helpers nothing clears it when it is created, and it
+is only written when fbcon or an fbdev user draws. With
+CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER and a quiet boot that never
+happens. Whenever the kernel restores the fbdev mode, for example
+between a compositor exiting at logout and the display manager's greeter
+starting, all outputs show stale VRAM contents, usually fragments of
+earlier frames, until the next client sets a mode.
 
-Found with an LLM-assisted code review tool and verified by inspection
-on v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to
-lack of AMD XDNA hardware.
+Dumb buffers created by userspace come from the same function and get
+the same uninitialized memory.
 
-Fixes: 4fd6ca90fc7f ("accel/amdxdna: Refactor hardware context destroy routine")
+Clear dumb buffers when they are created. Before the switch,
+nouveau_fbcon_zfill() did this for the fbdev buffer.
+
+Seen on a GP104 (GeForce GTX 1070) with three displays, GNOME on
+Wayland, v7.3.9. With this change on v7.3.9 the screens stay black at
+logout. On drm-misc-next it is compile-tested only.
+
+The problem was analysed and the change written with an AI coding
+assistant (Claude). The submitter reviewed it and tested it on the
+hardware above.
+
+Fixes: 4a16dd9d18a0 ("drm/nouveau/kms: switch to drm fbdev helpers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Qican Ma <goonsomeway@gmail.com>
+Assisted-by: Claude <noreply@anthropic.com>
+Signed-off-by: André Wild <wild.andre.ae@gmail.com>
 ---
- drivers/accel/amdxdna/aie2_ctx.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/nouveau_display.c | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
-index d3e46a0c4b3..f34ab28bdb6 100644
---- a/drivers/accel/amdxdna/aie2_ctx.c
-+++ b/drivers/accel/amdxdna/aie2_ctx.c
-@@ -77,12 +77,23 @@ static void aie2_cmd_put(struct amdxdna_drv_cmd *drv_cmd)
- static void aie2_job_release(struct kref *ref)
- {
- 	struct amdxdna_sched_job *job;
-+	wait_queue_head_t *wq;
-+	unsigned long flags;
-
- 	job = container_of(ref, struct amdxdna_sched_job, refcnt);
-+	wq = &job->hwctx->priv->job_free_wq;
-
- 	amdxdna_sched_job_cleanup(job);
-+	/* Paired with aie2_hwctx_fini(): incrementing the counter inside
-+	 * the waitqueue lock makes job_free_cnt == job_submit_cnt imply
-+	 * that every job release has entered this critical section, so
-+	 * teardown can drain the in-flight wakeups by acquiring the same
-+	 * lock once before freeing the waitqueue.
-+	 */
-+	spin_lock_irqsave(&wq->lock, flags);
- 	atomic64_inc(&job->hwctx->job_free_cnt);
--	wake_up(&job->hwctx->priv->job_free_wq);
-+	wake_up_locked(wq);
-+	spin_unlock_irqrestore(&wq->lock, flags);
- 	if (job->out_fence)
- 		dma_fence_put(job->out_fence);
- 	if (job->drv_cmd)
-@@ -897,6 +908,18 @@ void aie2_hwctx_fini(struct amdxdna_hwctx *hwctx)
- 	wait_event(hwctx->priv->job_free_wq,
- 		   atomic64_read(&hwctx->job_submit_cnt) ==
- 		   atomic64_read(&hwctx->job_free_cnt));
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index da07acea6..137aaa706 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -801,6 +801,35 @@ nouveau_display_resume(struct drm_device *dev, bool runtime)
+ 	drm_client_dev_resume(dev);
+ }
+ 
++/*
++ * Memory behind a new buffer object is not cleared, in VRAM it holds whatever
++ * was there before. A dumb buffer may be scanned out before anything is drawn
++ * into it, as with the fbdev emulation's buffer while fbcon defers its
++ * takeover, and it must not hand another client's old contents to userspace.
++ */
++static int
++nouveau_display_dumb_clear(struct nouveau_bo *nvbo)
++{
++	struct ttm_buffer_object *bo = &nvbo->bo;
++	struct iosys_map map;
++	int ret;
 +
-+	/* The counter comparison above is only a point-in-time check:
-+	 * the last aie2_job_release() increments job_free_cnt before it
-+	 * has finished waking up this waitqueue, and wait_event() may
-+	 * observe the final count without ever touching the waitqueue
-+	 * lock. Acquire and release the lock once so that any in-flight
-+	 * wake_up_locked() has completed before the waitqueue memory is
-+	 * freed below.
-+	 */
-+	spin_lock_irq(&hwctx->priv->job_free_wq.lock);
-+	spin_unlock_irq(&hwctx->priv->job_free_wq.lock);
++	/* The buffer is not pinned: keep it reserved so that it cannot move. */
++	ret = ttm_bo_reserve(bo, false, false, NULL);
++	if (ret)
++		return ret;
 +
- 	mutex_lock(&xdna->dev_lock);
++	ret = ttm_bo_vmap(bo, &map);
++	if (!ret) {
++		iosys_map_memset(&map, 0, 0, bo->base.size);
++		ttm_bo_vunmap(bo, &map);
++	}
++
++	ttm_bo_unreserve(bo);
++
++	return ret;
++}
++
+ int
+ nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
+ 			    struct drm_mode_create_dumb *args)
+@@ -824,6 +853,12 @@ nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
+ 	if (ret)
+ 		return ret;
+ 
++	ret = nouveau_display_dumb_clear(bo);
++	if (ret) {
++		drm_gem_object_put(&bo->bo.base);
++		return ret;
++	}
++
+ 	ret = drm_gem_handle_create(file_priv, &bo->bo.base, &args->handle);
+ 	drm_gem_object_put(&bo->bo.base);
+ 	return ret;
 
- 	aie2_hwctx_sched_free(ndev, hwctx->priv->sched);
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
+
