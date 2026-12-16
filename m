@@ -2,107 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22656606B757
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:12:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFDD606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bWg3bQL1
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HFcwSO6T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B4DF10EE2C;
-	Wed, 16 Dec 2026 17:12:41 +0000 (UTC)
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com
- [209.85.216.98])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5EB9010EE1D
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:12:34 +0000 (UTC)
-Received: by mail-pj1-f98.google.com with SMTP id
- 98e67ed59e1d1-3b8b7bc139fso1096110a91.0
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:12:34 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 61771112B0F;
+	Wed, 16 Dec 2026 17:14:23 +0000 (UTC)
+Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com
+ [209.85.214.227])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 35DA8112B0F
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:14:17 +0000 (UTC)
+Received: by mail-pl1-f227.google.com with SMTP id
+ d9443c01a7336-2f47a86637fso13078225ad.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:14:17 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797441154; x=1798045954;
+ d=1e100.net; s=20260707; t=1797441257; x=1798046057;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+W/9vWtzuLKcXgzSJhB8+4/3WiECKbcFC7A2rkjL3oM=;
- b=zyxEo6teb1jpf7RSkLiJ9OywLBdOT1L7j23w/xV85Hkp5pODRttmLJvwvMA7HOB46e
- pdzEawqWAPScxGpFKMQjzAyN94sIBaoKuTl+zIojyWhWB+Ncz+ndvttop+XZOZlad9KU
- J/C9bDoaQXYLXCBCnd2VZ1uRwnBRtYtIs5Ql+wPM6rtQ5DZvgQHTM5SV41RAPF87FF48
- OgLfXAXJzqr7IHfdxFbNVGdGTuySmA1vIoG3qLTtlEW6CtumCI/ScZq3dsWmrhyqbsMa
- hV/NSgLn7R7wB3tV/BR2lXhY1qVnCXr0QdNsHAQdQtWvN+FPp2zURcQ26mzTS39vwoCR
- AHng==
-X-Forwarded-Encrypted: i=1;
- AL+hErF5c9NUYI1jAc49Z+uzlPrUeJxK0vqxsi/+VGEGqQ1fGtzHwE6cWDKD7dYdyjnrFcQ7m13rNChx7zA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH1npe/PAMMsEGcSE9JYWx9zsEeyEXEYbCuT9aH0ktLT7nuuLcP
- +3XqJbFhTqmljI8m65TKfcezzoRo9pW76M3Au5Ro8U2rR7JLpCpAesfgCOPkqeIPrDtDXr3HEuQ
- 9EYW9mLUfqw+iCijgx3yyCkT0j5VpMj5WxLa9h75bbd/qBR93OhvBkLHvJmfTRFuvfzo9sAUiQ1
- LfaCI3wg95zn/V+mZbzB+GmtZYoF2MK+5VeTPjTaEvSuhED+IsXHdaCjdYDqXdZk92mWuNwMsJk
- +zc9uBUanCJnqRHeAYF
-X-Gm-Gg: AZFdTZeOUPhiEk/1vimbOznGW7Ipc26fDxAXkQln5iFQQivRSZdNfvVCsrvAsY4HF0D
- U4QyRPtT2jD2owJOjkvddMaM6wT/zLLQWkL7ZMvIj+/Qr3LnWz+k8rDLkw6vTqlMwSYsnWlXa/7
- Xp56DhjQ3cvnXv2Y/MVKHBuFTYIB8sQJebri2xnxfCwm2KwHBxUnb3e65NvXTMN9+Uzzu9sGSBH
- vsxTvdf/454t95Buf2CTqJBBVOGeFQR1EWwMqfxmxWnz8bx3AnuEk0Jz+oTWfWJ0QSIMtBX7RTV
- TaFYAwQsQHQdccQeWDnUvh+tkiC8lWXqCAeA/8819sWwYHC2fkrz/xp656TK7s1R5z36wVY5bWj
- KVOzPEwcSHxWQGM88UJsa9F/qBwx71iHlAPuMAScxCSTcWFyzSwBudJ8o8IZ5vIWN/STWehKvp1
- 7y82VsvKVv0a/ORsHuwIYZDzZ6ClO24ykUzqp+o89z
-X-Received: by 2002:a17:90b:384e:b0:3b9:52d6:6306 with SMTP id
- 98e67ed59e1d1-3b952d6635fmr1782802a91.51.1797441153688; 
- Wed, 16 Dec 2026 09:12:33 -0800 (PST)
+ bh=QMKdOqGAv8tWAmL+TMsG4ifDl2HF6mAP+8XKkKgB0/8=;
+ b=drmjeDTuOP6+uzDD8VUHzGuUcszPkeBv786+wFVPxPASsb5wNbmkrb/Uk7f9S/HNWF
+ 1MJr2TLakvLtgrDodOH1MaBMkKOuCjyQZu1GJo9z+eSLKMAIRt6izaxaIgY1mbrwnd6q
+ VDxEznoFDVLR1xNldI0t3d8otOCRIovEZNEY/XYs8RNOD3LDIRHxc0jz/hy6WfAFV7Lv
+ RgJTe1XcawfgVax4v6xpadFVfAUuxX65zvwyFEZyqCABV+pBY71sRemg0z3THb56HHIB
+ ac98+L+UzPK1G6bKOyPQ+n0l/cHw88tNz5l9aBDJFBsM/P/s4Ph8jbh8wuaDLAZUds69
+ vJFA==
+X-Gm-Message-State: AB4q+uG7RMDFjxNzplGgVTHhf1yrWx7PORIWXdVT/C/mih4ByYFjXx2C
+ unWw+TBo0QkmgyHII/K17ll0h/Rg78K13ZPNDlO8L4Zhss1JY1MW2aHPuTsyuSO8D1RNWKgBtqN
+ 83a5kPIK+yCQstOp2BKz63VLjB5ig1Oo450RzcdwuJ+Ra/j7iJ48gzhjasdWTORb3toeEeEojv0
+ i0N+RJCqnfjytgr9eJBouErctugxQtzSuOx4/IKZRsDWJT3gHjqwKNCqsZ/0FAwt0R0KFbwUjnb
+ cdE2Rx2i/4X1RwAzMFU
+X-Gm-Gg: AZFdTZcYxZqrnXzlnDaM2xWxfqoI5pAKBlgjEXW6fMUIEYW9t88uJiggftK3HtyE/mX
+ IRUjxYJbZFEjjQOPofHBQS/WbGPElQ/2TX9/ZwYEKaB4oKx4LZW2Swd8UT/EDM9qxyht/u8xeO2
+ KoyFGsFzLW5KF197PcXH9KrYq30su4kR95BgwDlSK1fRiTX1UjaF7UkIjCGeRt+CoPpyNOKoS0j
+ FM+uQBTtN1kMlLOlcIQSYq9yO/JMygAatgPxpTyeDdSJVHdD7Qb1SYL51pd2VhvIXjfNM4NMteT
+ 2laTDgiJCNYOSyM1QV1zqp0fcmbcpcnZnaA6sc9AyDz+RIrjo6gF9PlxRFTacjGWo254+6S3qha
+ JHnqpNREP2NrT/mN0EH/+4D6cbOZawNnJYMtoQ7Q7SeF166xGm/4y+ARyW7YkYQ75pwYv+lPglv
+ igumcuTqvac9ZSmn8I/pCid76L+FfO3U58y/UseHQpbq8=
+X-Received: by 2002:a17:903:1985:b0:2e9:7ff5:5459 with SMTP id
+ d9443c01a7336-2f51f41612cmr33433955ad.15.1797441256472; 
+ Wed, 16 Dec 2026 09:14:16 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+ (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
  by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3b935089c5dsm2397947a91.3.2026.12.16.09.12.33
+ d9443c01a7336-2f51ba87a3esm1335305ad.42.2026.12.16.09.14.15
  for <dri-devel@lists.freedesktop.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 16 Dec 2026 09:12:33 -0800 (PST)
+ Wed, 16 Dec 2026 09:14:16 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-4925ef75fc4so1420642f8f.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:12:32 -0800 (PST)
+Received: by mail-wr1-f70.google.com with SMTP id
+ ffacd0b85a97d-4a589b28bddso1415896f8f.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:14:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1797441152; x=1798045952;
+ d=broadcom.com; s=google; t=1797441254; x=1798046054;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=+W/9vWtzuLKcXgzSJhB8+4/3WiECKbcFC7A2rkjL3oM=;
- b=bWg3bQL11gOerXNJEYY/n07/AsPMuINCyZApYkmyHeCiGJ1QYtKJZBXweconC9zQko
- 9rLumKOL+TEOegmwSiCE5aY9E0cG0nhMwSbfiv+drISFi5gHnXVgDwmHwVl/OXI+gP8r
- cZSDQsRzhtQIpYRiBGTurBLSO0LYQBW6H2KWw=
-X-Forwarded-Encrypted: i=1;
- AL+hErGdOQZd+29nMxnLRHSlG0Da2e+ZRFJCU75xx/7qPA5qszrVoJ4PC0y8nFoQ5N0kmixa1ZFeOGNXnt0=@lists.freedesktop.org
-X-Received: by 2002:a05:6000:4301:b0:4a6:b87:d77f with SMTP id
- ffacd0b85a97d-4ea5b993d20mr6426182f8f.12.1797441151286; 
- Wed, 16 Dec 2026 09:12:31 -0800 (PST)
-X-Received: by 2002:a05:6000:4301:b0:4a6:b87:d77f with SMTP id
- ffacd0b85a97d-4ea5b993d20mr6426121f8f.12.1797441150826; Wed, 16 Dec 2026
- 09:12:30 -0800 (PST)
+ :content-type; bh=QMKdOqGAv8tWAmL+TMsG4ifDl2HF6mAP+8XKkKgB0/8=;
+ b=HFcwSO6ToGjCoTpcQJMkk9bGlupHPO5Z0msQ2zbTWlQui73H0cNEepPt10JDU1J0qY
+ pm++zr0VfCf7FpeAS5rVKRtPPYdUrKdp2eD7RiQ6RNpL6VoT4b+7laqz4Qnqj9QiHk0H
+ IhMvDu/MLrn9HP0O+1eKpnD81YyW07L6FWf7Q=
+X-Received: by 2002:a05:6000:3104:b0:4a4:6f81:ca15 with SMTP id
+ ffacd0b85a97d-4ea7ebdcb27mr5073458f8f.15.1797441254415; 
+ Wed, 16 Dec 2026 09:14:14 -0800 (PST)
+X-Received: by 2002:a05:6000:3104:b0:4a4:6f81:ca15 with SMTP id
+ ffacd0b85a97d-4ea7ebdcb27mr5073400f8f.15.1797441253863; Wed, 16 Dec 2026
+ 09:14:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
-In-Reply-To: <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
+References: <20261214223758.3104349-1-zack.rusin@broadcom.com>
+In-Reply-To: <20261214223758.3104349-1-zack.rusin@broadcom.com>
 From: Ian Forbes <ian.forbes@broadcom.com>
-Date: Wed, 16 Dec 2026 11:12:18 -0600
-X-Gm-Features: Aa3M54rY2RGNnRE_BYFFp_tT9ZsNftYpDAh6d5l_aperJZGEDE17rjii3vZO-2g
-Message-ID: <CAO6MGtgcS8aNEevqG-uVv8r7zjDkEDV=T-5fTA0bPtKhu=Hu0w@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- amd-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 11:14:02 -0600
+X-Gm-Features: Aa3M54o9rSXat6jJIcrcBQ_YZBd5EAhJB5dbI7ZyhM7paPHpngnnSpAQ3ic1h0w
+Message-ID: <CAO6MGtihJ+2o7u29r3-GPhoTnTJqLRgGg_Z35Y6Q9FK_iBAVPg@mail.gmail.com>
+Subject: Re: [PATCH] drm/vmwgfx: Fix use-after-free of the DX query context
+To: Zack Rusin <zack.rusin@broadcom.com>
+Cc: dri-devel@lists.freedesktop.org, maaz.mombasawala@broadcom.com, 
+ Zero Day Initiative <zdi-disclosures@trendmicro.com>, stable@kernel.org
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature";
- micalg=sha-256; boundary="000000000000611a500662c361cf"
+ micalg=sha-256; boundary="00000000000081214f0662c367d9"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,39 +96,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000611a500662c361cf
+--00000000000081214f0662c367d9
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 2:46=E2=80=AFPM Mario Limonciello
-<mario.limonciello@amd.com> wrote:
+On Mon, Dec 14, 2026 at 4:38=E2=80=AFPM Zack Rusin <zack.rusin@broadcom.com=
+> wrote:
+>
+> When a DX query MOB is moved to system memory, the driver uses its
+> context to read back the queries. Since context destruction doesn't
+> take the binding_mutex, the context can be freed while the driver
+> is still using it.
+>
+> Take the binding_mutex when setting and clearing the query MOB's
+> context pointer, just as we already do when reading it. Make sure
+> we don't clear the pointer if another context has since bound the
+> same MOB.
+>
+> Fixes: fd11a3c0bd39 ("drm/vmwgfx: Add DX query support. Various fixes.")
+> Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-C=
+AN-33336
+> Cc: stable@kernel.org
+> Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+> ---
+>  drivers/gpu/drm/vmwgfx/vmwgfx_context.c | 45 +++++++++++++++----------
+>  drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c |  3 +-
+>  2 files changed, 29 insertions(+), 19 deletions(-)
+>
 
-> +/**
-> + * enum drm_gpu_type - kind of GPU a &drm_device drives
-> + */
-> +enum drm_gpu_type {
-> +       /** @DRM_GPU_UNKNOWN: The driver does not report the GPU type. */
-> +       DRM_GPU_UNKNOWN =3D 0,
-> +       /**
-> +        * @DRM_GPU_INTEGRATED: An integrated GPU, for example an APU or =
-SoC
-> +        * GPU sharing system memory.
-> +        */
-> +       DRM_GPU_INTEGRATED,
-> +       /** @DRM_GPU_DISCRETE: A discrete GPU. */
-> +       DRM_GPU_DISCRETE,
-> +};
+Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
 
-Please add a VIRTUAL type.
-
---000000000000611a500662c361cf
+--00000000000081214f0662c367d9
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -239,13 +226,13 @@ D7FWsI36eJ8LkZkXqkIjdEEw0+1/e9NUup8hh9j/XpSY9sOEL6fm18OsOADZDreGAYIBGNbwUuC6
 BVwlmuGr+YFVHTHgRcFitfPlbZBaFAEZpJACgLMby7iTo7/sTguR6w9/pZ0IZfRHvom39Uo0HoPh
 W87VZcIXkwF/UXk+DjGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2Jh
 bFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDH6b
-z/2LSc7vm8OCcjANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgY7mRm+I5RVyVJcCc
-I0Q8XqS6cIZCMIWEAxOQwQ6f4BEwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
-CQUxDxcNMjYxMjE2MTcxMjMyWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
+z/2LSc7vm8OCcjANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgWdPsPRpPj+fCFPk5
+Y1ndOB/emGxjhtRB3f63ZqyLVOAwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
+CQUxDxcNMjYxMjE2MTcxNDE0WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
 ZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEw
-DQYJKoZIhvcNAQEBBQAEggEAJED8BnCbGht5kvRBS2Zpa/zt/ScF6wCUOW5GQWlpQH6r9Wh677+x
-e6gFA5OYgCZkBU+PUB4oD0dQFc1L8JNejjxXHq/rCK8YIJGhnK9QbcDjQTD7eznXHv0iV5TVAMHR
-QH1UB2s84RgT+S3rvNu1ASnS7Tjy888wsIwkjVdvSThQbDe9Z8H4eWvJgNMQSfK49IvinfaDSbtf
-8eWtpP+DVbjV2RvlJAmh3Wxn6ZdUahpiUmEnTivtiCFJXQ5LRrQbe070UYT8YlWXloe+aTmzj5g2
-g45MElg+NvRftUaTBd4jaIAKzzViZMl7tw5Yv9vEZ29SaL4p2SZHV4VvEy+EOg==
---000000000000611a500662c361cf--
+DQYJKoZIhvcNAQEBBQAEggEAKYjVWhxINjhLZC4YnA0gUSoFCYIn6cSt/Fkl6tPsyCA/0CoD4K5e
+NQxywgUp9YRdvLSS3am8eE4BJLHEZycQJUHcZrE75F6nCxhKJjEz265arVXSMjR12e9HQPgLY2VK
+vvOvuoevxL4YoKjkqnMkWxEz2bVz4e8Ds+4oHzLJN/vARtcLhBLSB+MTecFFRw4w9lJEsEzB7Yqk
+lbYYn4ozw1BD2TY90gYsPDaxipzdj93MjSZNmaTE4UQCVxUthjY1/TTaimo09vAxR6+OhNjKmnUA
+1+kyfWSpnrnrK28LNXRdwqf37jlZ5OgSsm9UnGw/7Lo/Rm5S4Pqposlppn0qzQ==
+--00000000000081214f0662c367d9--
