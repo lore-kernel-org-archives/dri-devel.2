@@ -2,88 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663F9606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:51:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D5B606A326
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:52:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oaEnxPzs
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=e3Zbqazn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3E6C112A50;
-	Wed, 16 Dec 2026 15:51:10 +0000 (UTC)
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com
- [209.85.167.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D7CB1112A46
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:50:40 +0000 (UTC)
-Received: by mail-lf1-f43.google.com with SMTP id
- 2adb3069b0e04-5c3a2facce9so1314178e87.2
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:50:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797436239; x=1798041039; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=/DogU5Lw3ibLWFp9RuNs9H+x0CKKRLfKO359ZIRQLls=;
- b=oaEnxPzsbbRKbtjpwidm3RIMykYAuTeD9MREPVAX82IynzeKL/O/VqmVAcnApSNKtg
- ntqc8XRAkrEbV60un9AoDglMm6iqAjTv92CmDMcwhi/erUN6L072daS5vdt3926oiESG
- 4HnTrGc7pcg3yTYnE0H8q+7p3UIsfS16xRnrhlJbH4VXXI5SGzF54h3I3tnH2GX7t5YS
- EGGv2YgQiU52+sPdq5AujNGDbNEUV21d3qiHF+ll5BPdIk7sSc5J9G5YUlHyn9hPvds4
- 7ZlgStrPud9egKZqr8qqMxSHHAo2XoNQG+E3XRZ2DbFzBbJU5LOTMlfR3MQ9CajPfhRn
- giEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797436239; x=1798041039;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/DogU5Lw3ibLWFp9RuNs9H+x0CKKRLfKO359ZIRQLls=;
- b=uKe+nbqzqVEBZda6S3VfuI8UxHJLjn795HsT4ZfyfhYja8R3RDqCYUMNXCRdZH3bCG
- VIqukYCgebcLGKVB3IE3GSZThhCJTp4GGE0Vt1HQBXIkfHwgd1JbrFSNSBIkU/H+/AKw
- QyWz4HDwnXKMCsRS+DqVR6SQbUnu9p6rwtWHlq9Ke41szyHhPJDBVMZMzZsxDzq9blB0
- KAJz+W2s09pYt2alcL2Iy3liSHb4fCLGWx2LcQyXSxzBMyydpp8KAQ8p5dkv33NZYKPR
- 4zvMXTtsm1JN+3VQxYgYv8FHMTME/pjfF9kNkqX98AU+Z3X49jJRlBbxRBLH0IcWGq7U
- 50OA==
-X-Gm-Message-State: AB4q+uGWm7vrQwibxN1s5Ho6eRnjwi/ynBeGLkC72R1F6SN1SDBsAW83
- 1FJC91DvT2Tp0LV8Motq0pcGBEhlMxDlN/0Jj5q2Mv1DuaVw9In6PSwu
-X-Gm-Gg: AZFdTZfzX+H3cXChdJl+/ylrTDkzNxCLd25w0Okg879zkj7h0H6QkXa5VNvUU0uMdoI
- lHXA1RIexMs0SJMdY21lohpYdm6++2J1KHGvLQsYNZs6OCHkfKjMTZPBo3IHsxZsYtg/LOn69Ms
- tyzl41h7RzEN0uimIPb3T4VixeQ0WQzaKXuT0A1MFfeZMurI/ZCgjvVw5tYlgvHn7WyUDGtZGOm
- Fq53WoeMaXKMFSrka3+MRmtg+4XffGlaRWi1xLqbaz83MXkSTDB6JTOOUfy8j6A/nbTsHXGE1rH
- p7uZRPDO+yYAn5/5Rtsg1NxYRTf2QKPdWSf6T5RBr8E1D4vpIlGOOKKtALXeaVeKqybLcofWvwe
- xbcu2eCxGhXz/K6XQKp34Thg5lRMdJ3o44hiOptK+tKJWqybuotzFCKrttKRrhU09oXqci56njK
- INewaqz2TuOHOAJKX+ppRbk4s+0gri66la6A5k9YXO9SEDpbBlNzkCPZoEvuz3XXQncNQC9QRS7
- Om6mDPUV9KT5pEYFHHMwR+6R4c45rfn+ogOWnLQXtJT0LxRAqbimdaGcvlOkdEcgeBN0vL6jIZX
- 98HkZvbF2CH8yjzmkwFr3FpViab1muBDwrn00gX9UdDuqpoaTkF6i0y9fC0P1sEGv4b19+MgCF2
- wsP3gtylo3B5wruS02HdP00Dy/RR0G9CHYTwV+BjfmGvCxRFLMgrA
-X-Received: by 2002:a05:6512:3b24:b0:5c5:5377:d98b with SMTP id
- 2adb3069b0e04-5c55377db63mr475864e87.21.1797436235248; 
- Wed, 16 Dec 2026 07:50:35 -0800 (PST)
-Received: from xeon ([188.163.112.69]) by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 07:50:34 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Mikko Perttunen <mperttunen@nvidia.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v11 08/13] dt-bindings: display: tegra: Document Tegra20 RGB
- port
-Date: Wed, 16 Dec 2026 17:49:51 +0200
-Message-ID: <20261216154956.405944-9-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216154956.405944-1-clamor95@gmail.com>
-References: <20261216154956.405944-1-clamor95@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A82B9112A53;
+	Wed, 16 Dec 2026 15:52:42 +0000 (UTC)
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
+ [165.173.180.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75E80112A57;
+ Wed, 16 Dec 2026 15:52:36 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797436345; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=dWp6pT8yr5yqeZt+uxCRAc15RujahlR89PoIrxc+1xDTbjQ2bk/7UM15mx6GTai/nakRvODrXWebFBDcHcZT6IeeiG2pA+FJXET4E1XI5IqUJb/pp7y9+SGhmiJcDlAnkgWC9s3vf3HWNSQ+sliw+jlG/IbeHI04QM65qZscGmc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1797436345;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=; 
+ b=jASINRg2WejuauiKS7ZcjDVGJ2p3NWDJikKPakveHx7xxY389IGlyk9PG2UhENuHpkqyJCuo/PjW9TSHwi608bKZadJO39TfMkyOjTtehW/jIly+1xWQxgRlfooRvZr0Ukd23QYB79B56zmglk+/vRu5bzYAVrdl+Fhgo7t9Vb8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+ dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=e3ZbqaznfnIopqy8H38Ikj4a7oF8JJFzzfHH6HYrPzcy9ednzeBK4ArJyM7sD1VxrQAFajaHlQDBdUcqkcAAC0edqrQSJ59HaRTwTOZfThVRn9NR8KPPQfemVFVUo2f71sedooA0WI0plFJpN1zz7X9zrfAVAw5i6FqqQvTOiTA=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797436343771823.1616362486625;
+ Wed, 16 Dec 2026 07:52:23 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Subject: [PATCH v2 0/2] Fix drm_sched_fini wqueue stop race
+Date: Wed, 16 Dec 2026 16:51:55 +0100
+Message-Id: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OwQ6CMBBEf4Xs2TVsMYqe/A/joS2LrBGqbSUaw
+ 7/bgkePk8y8eR8I7IUDHIoPeB4liBtSUKsCbKeHC6M0KYMq1ZZIVdj4HoPtuMFWBkGvLePeUqN
+ 0bYzZbSEt755bec3U03nJ4WmubGNG/RqeH890F5caGB0Yret7iYcin/QSLM4YzOdICokg4zoJ0
+ fn37DzSvP7p1X/1RkLCfV1WzLVOmpujdbebNs7rdXqE8zRNX6osdnkJAQAA
+X-Change-ID: 20261123-drm-sched-fini-race-9c1d2a8bbb76
+To: Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ kernel@collabora.com, intel-xe@lists.freedesktop.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,47 +70,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the single port used for the RGB output link. This property is
-already used in device trees, but was not documented.
+We've been told of a NULL pointer deref stack trace in
+drm_sched_run_job_work() on systems running panthor during teardown of a
+GPU context. The affected customer reported that by disabling the work
+items in drm_sched_fini(), rather than cancelling them through
+drm_sched_wqueue_stop(), the crash would go away. The reason was that a
+job could persist beyond the wqueue_stop, since they can be re-armed by
+one of the other work items being processed on a different CPU.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+Upon looking at the code I realised that drm_sched_wqueue_stop() was
+actually broken in several subtle ways that go beyond just changing
+which function of the workqueue APIs should be used.
+
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 ---
- .../bindings/display/tegra/nvidia,tegra20-dc.yaml  | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Changes in v2:
+- Get rid of flawed pause_lock mutex
+- Use SRCU to define and sync with a critical section, and turn
+  pause_submit into an atomic tristate for running/stopped/teardown that
+  prevents starts during teardown
+- Add patch to fix up the only other pause_submit user, which is Xe.
+- Link to v1: https://patch.msgid.link/20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com
 
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-index a42bf7ed37a28..77ed36ae881f8 100644
---- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-@@ -98,6 +98,20 @@ properties:
-         $ref: /schemas/types.yaml#/definitions/phandle
-         description: phandle of a display panel
- 
-+      port:
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        description: video port for RGB output
-+
-+        properties:
-+          endpoint:
-+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
-+            unevaluatedProperties: false
-+
-+            properties:
-+              bus-width:
-+                enum: [ 16, 18, 24 ]
-+
- allOf:
-   - if:
-       properties:
--- 
-2.53.0
+To: Matthew Brost <matthew.brost@intel.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Philipp Stanner <phasta@kernel.org>
+To: Christian König <ckoenig.leichtzumerken@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Boris Brezillon <boris.brezillon@collabora.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: kernel@collabora.com
+Cc: intel-xe@lists.freedesktop.org
+
+---
+Nicolas Frattaroli (2):
+      drm/sched: Prevent wqueue from restarting during teardown
+      drm/xe/guc: Replace direct pause_submit access
+
+ drivers/gpu/drm/scheduler/sched_main.c | 58 +++++++++++++++++++++++-----------
+ drivers/gpu/drm/xe/xe_guc_submit.c     |  2 +-
+ include/drm/gpu_scheduler.h            |  6 ++--
+ 3 files changed, 45 insertions(+), 21 deletions(-)
+---
+base-commit: d12827a002b365044301cd9900a879c7f3a4bc86
+change-id: 20261123-drm-sched-fini-race-9c1d2a8bbb76
+
+Best regards,
+--  
+Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
