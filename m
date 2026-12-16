@@ -2,100 +2,134 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C34606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 21:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89339606A338
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 21:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VffkmUgy
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=POosl+cu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MeVzDbA4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E35E10EA7F;
-	Wed, 16 Dec 2026 21:48:30 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010006.outbound.protection.outlook.com [52.101.85.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A67D10E9DE
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:48:24 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D67Bmadmk+Axz+2TZ/KBhwClH5ecjuUsNQDipxqBZ2vG4bMsOGM6xjOt7FEQac/Zi2WZohhvRca3NZvctUN6CBkM2R+olEU+H6GYa6OJmycCRBfKICW83DtZ4M5GoV/yuik2iR1A1Z+GPZmJWFa9j8ueERSJ65NfvNY81qOftqxq7Mve5NjmxlQFd/I0BKYMruLT8VEmHVOMZnr/M7cgybZH1UuLyadlPJ1i03KgzRNuBxa9FAKwfiUjyxs+SPfDaSwGpDnE7s8GD8Q4pcSNgmBbNJJnc4cK7FoGgyAyUCEStUeIVEJ4Pjf9eOnCfjEmKx3Ii+Babpn3XKEFa+/pOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gH1FObxscK65Skbym60DG1tuoxdc/47QmOfAgtAqUqU=;
- b=Zk/A2cU2ypdbiSNpMBMImCa0tQlbWcdIZ/qdLo+Mfk4tTUkGHX1WD76zyUGSVlhQexr4M7onOnW+BvdVtAlsUtsJvrqoBixDkKoa4wtfjQ65tLuIs1EHjzSElZenWcYNYX/+OTKLY1CilTDejCNh+rKFRJQ2mpb+mD8RXR61R0FXdyjdo65cggXx/k2roZ7indGJymiy1BC6Vxt/d8A55lsQ5UXrBW4CG2a8/LzM0eFwMp7/lmndby0PfMNO17FJl1KA3UN9kj/+wAM08uiyduhTJ5r/fZVaNgOrtSC9GiTKsyycCsT3/62zkeHMZNNHRKkcS7pR6hGuIAGd6FTbVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gH1FObxscK65Skbym60DG1tuoxdc/47QmOfAgtAqUqU=;
- b=VffkmUgyD/sj8Bgwipis06lkUS0DI9fEjIKhiX5h4DdVqEOn6gLai5mmKeiAWFQw2P5LEGnficA0rS5NFAy9UnXi49s1u/vyqGSOYE/5+7Npm/5pDZaE0cqhP+W/N/RuZqwHBDegoiO7fgTAvM8PB0gd1xqu1mMiHQ51F64/O00=
-Received: from CH0PR04CA0008.namprd04.prod.outlook.com (2603:10b6:610:76::13)
- by BN7PPF48E601ED5.namprd12.prod.outlook.com
- (2603:10b6:40f:fc02::6ce) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 21:48:17 +0000
-Received: from BL2PEPF000352D2.namprd02.prod.outlook.com
- (2603:10b6:610:76:cafe::6c) by CH0PR04CA0008.outlook.office365.com
- (2603:10b6:610:76::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 21:48:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BL2PEPF000352D2.mail.protection.outlook.com (10.167.254.9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 21:48:17 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 15:48:12 -0600
-Received: from xsjlizhih51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 15:48:12 -0600
-From: Lizhi Hou <lizhi.hou@amd.com>
-To: <ogabbay@kernel.org>, <quic_jhugo@quicinc.com>,
- <dri-devel@lists.freedesktop.org>, <mario.limonciello@amd.com>,
- <karol.wachowski@linux.intel.com>, <max.zhen@amd.com>
-CC: Lizhi Hou <lizhi.hou@amd.com>, <linux-kernel@vger.kernel.org>,
- <sonal.santan@amd.com>, <stable+noautosel@kernel.org>
-Subject: [PATCH V1] accel/amdxdna: Flush buffer caches after faulting user
- mappings for a job
-Date: Wed, 16 Dec 2026 13:48:07 -0800
-Message-ID: <20261216214807.1622207-1-lizhi.hou@amd.com>
-X-Mailer: git-send-email 2.34.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFC7B10E447;
+	Wed, 16 Dec 2026 21:54:45 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 39BD510E447
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:54:35 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BGK6dND325204
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:54:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ UOy/1/V6cH8VfzCAm7UEqCQEM9pz68Unu+b8BlOGP2U=; b=POosl+curLsuSwGn
+ FDAXc3gJ8dP0udq51gOGNtWa4qT4UkJq/4WjMS3cL1TcbU7592PMSXCNGLmv30+2
+ 8rPGNsIMfVdQZD4ubHXNeirhU/T7lD3Ro9JQdPkexcHWzJGDbtncdlDX6SJ/krPv
+ EA37pvYwTggzSdLUIvaHdYc5gzC954VjwJSd7FqH3rqoYkO7geBSydSc3fAkpUAP
+ jq4CxwUlRMiM2eIUlQZtczJz0cGHkTszdLx0V2Fg2DqNBFPJUbeBtq9sZCg0hpqq
+ iDnApJFoIhfQGIbjRSMdtJX2yDRLf4xRJzOLl0ZQPOlXN2vj4RyrfXcsArLI8JIv
+ nsG4cg==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9abcxf-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:54:34 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-5602d358163so1802081cf.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:54:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797458073; x=1798062873;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=UOy/1/V6cH8VfzCAm7UEqCQEM9pz68Unu+b8BlOGP2U=;
+ b=MeVzDbA4AWdDeY6LnFZLFmYfkAevZ1/HJYJE5+Qc9mZP8K+9C0vhh/3U29QjQCIaVE
+ 1KSSl6FkwGu5X/BEFX0R6FdCx4d5okoidle3Irl85nJDQUg/cq2vQ2bBj2VmFfyMPtfE
+ JmgsFrPC9eBvfQwflHsE17bgwh8/zaXCYUaT8AfRNkINSXPbURrAguSMly/yj4MJ248B
+ HyAxYR/1Q1r+0Lh8Wkpo2OyLeS/uR6PhMY6DW4qD13Iv89z2Co9D/Tr18aYae9RQ+nvp
+ GKNexEnDDsAUlFy1EwjCPdkiU95wJQOULWy8j564wqS5FG8yOgcvFch9Z20ehA6aEKs5
+ yWEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797458073; x=1798062873;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=UOy/1/V6cH8VfzCAm7UEqCQEM9pz68Unu+b8BlOGP2U=;
+ b=wtBjaoiEBUdtZobxiOAMbZXSmoIpVVo5ieKSpnzWBMuIZXmh0itvrVecYsA8NI02wH
+ 70S8dZX9ztZIP5251EPPJGkoHHEaHGnlNqnJSTiuknUS3fll9WpNns77MBlxWYXUK30h
+ 8syh9OBuX3FINxAq2zCC8IH18fZeYZ6GPGQmHw7asCj+03K+iajSmDqOk4bhPJia1Riv
+ Il/yma/X7wQ1HL5i+/Brq32tkv+3M10l2Xjcj8HIgn+n7pkVwE2yvkxAwP1C0gv5QlpQ
+ FAiG66P1A4QQBG82OPzA3menp5CNiuF2hs9JK7MWSbp9NcpfvaZMYcclhp9sLdr9kvpY
+ MiGA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFj3ArxVCGKVIDJQWh9dSJ5aod2l9sXoZj1aMZ4OKnuK9EBgt5JFrwho2hlPD87A8R/E97Ri+/hxRE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEx9hn5OnEmUZVaE9rPBbMLJnB2V7fpe1papFZQamKxltPFLxQu
+ 2O5SRlBAeFMakxVKUys6KeOI1z5SQs25gOxSCiWLBboHCC3GFe1kBDLSkux4s+GI3nHjyLuz0JS
+ gFmW9NlrjjBQSi1VoDHe+6VUNG56ICU2JFl4yOmgLT5xlYcAfdxOvEzZSx+IDDq0p3yjvlJI=
+X-Gm-Gg: AZFdTZeRvd+ak4HwLY61iiuZvVoDnjRqm42lBKqzvggmZLceXudsOoXeIC6QSGtC5bo
+ M2L9IIgZwIEEjtoQ9i2Ts5uldBWdAz2526mTTLVSa6FKaxRdQpvWhHTqZOnIVdemG1SAhNbnvnG
+ 9j9yBhbj/Sv/XIpQHFJzgzuCc3j4MMM/OvjySpRs95KJFPFarRs+PATFnraG2lRSh82Dr6wgP9/
+ /DRhm06Z5udGK2kiv36k0w/KiLA8EK+CQriQiEQXwXL4PypFiWThZPgtcVK3HlEN+Vz0rRmQsDH
+ L5+k5AHi1gv9q3uo0B19KP3yxbXHgLXuK8162UAbamlub8hFqsLQKFk0g/3NzvXw5RD/iyp0flC
+ ZOomIiMoRR83GxphwH2r1AWaNwk7ZnnzZDlEGbrS+2i96hAPMjjjrBB4f1NKyIR2miBvjYCN085
+ LCWI39FOLfoZ3SU3WnEDY2Kr2M2SKel53Y62TQvMq1yp1RXCmVqKfyjf+x5PubbYVQymnU7y7gZ
+ 4XSiX4=
+X-Received: by 2002:a05:622a:346:b0:560:2734:70ba with SMTP id
+ d75a77b69052e-5603fe3a1e1mr60240931cf.24.1797458073434; 
+ Wed, 16 Dec 2026 13:54:33 -0800 (PST)
+X-Received: by 2002:a05:622a:346:b0:560:2734:70ba with SMTP id
+ d75a77b69052e-5603fe3a1e1mr60240581cf.24.1797458072912; 
+ Wed, 16 Dec 2026 13:54:32 -0800 (PST)
+Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr.
+ [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8977c8d4sm225150895e9.4.2026.12.16.13.54.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 13:54:32 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:54:30 +0100
+From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
+To: Pierre Fur <piero.fur@gmail.com>
+Cc: srini@kernel.org, ekansh.gupta@oss.qualcomm.com,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [BUG] misc: fastrpc: use-after-free of compute-cb struct device
+ in dma_buf attachments and buffers across fastrpc_rpmsg_remove()
+Message-ID: <ayMIlmrIwHJdMIxK@tern>
+References: <CAEKsbxKYQzZNjzYvpCptTtgz7=+hxA0sQJU5tU06=ivTCLTo+g@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352D2:EE_|BN7PPF48E601ED5:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5351e1f5-ba65-48bb-5e46-08df5bbe4b09
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|56012099006|11063799006|5023799004|6133799003|18002099003|261021121427099003|261022105027099003|261026121527099003|261028144727099003|261022075727099003|261026140227099003|261009223027099003|261021123027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: dcfA4WsO7o61vbAe+eSfvHfOUtb9+VKYmEp44Bp74DsH1V4G4JJhi9sv7xS7peo65Or/gBxnBCuDJ5fNe5ZY2hRCOmOq4udVOxabyD7TFTjzOt+JO2/Eg9eTOG7DaRnM9ZWRQk9PBAX8BRD4mkovKC/lxtO7txnpCNaZS92DAn6DtuBeAohUCp4RKRw0rZGLJ4diam76yA3Umi5cujiBnO5D/HbvOyllE4QU2/7I+Y573+vjqTpbuTmvpNolqrZlL51JQqHep0dmuZOu/ldoKMKJdRzqN0aTICtwpviWYoDEdfhi1J/Q24dXpLDvU8+2EjAPOf+oc390Hoas07rxMGWQRVxX8qqewNZbnaIhJmcpx1klQFrjDgnXfTXzBcYnWAi94cuYYlzMBF8q/PBP3OCLXTRczO97rS5v8wFzUoiPbRq1WdWtwoG+rvKziYUfvZQyXgDjlQj1SbXQDG8qSlB9CQbJwXMAiwa9yYMj6hXLOdsEdrq8aFi48hHgiR7c+xFTQzBVwcH0Boa2BbS/yV5UH9oTtYgy/8moLLLsbpJyD70sPW3RC/c+6CSiud+UbD7eYhfkEajHYtEQTTsT/lHWOsUGN6ujjypySTpZq9Rq+QMb5eN3uc7uNioZcr9gXJZ/hQPcDt4FRs06wNSdtgRPKP4T9sP3qbKs0YbgKnhhG9wyv+aUQyKPuOTxAaoMhMx7uO7utb2qdawuTxtgvA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(5023799004)(6133799003)(18002099003)(261021121427099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022075727099003)(261026140227099003)(261009223027099003)(261021123027099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 3JGKlLkPsnjH7mF9B8S5/sHOLUv7ut7HzcaYUK++W9GAMHWylydV66OhbqKlRYmEAbNBE80uWu9uYhbg45mH2/Gt9PQKBBFCmm4ucv0RFQqvpqWzBnmZ/kFKOL05pwHr26iMVSUTKy6UN5rBzVfPRAgujTyl+FSqBw2q3TQY1D50turOasu5uZH1M8zYHw1xoT7m9LDeyTznnOLvKiDuIwUZm2sJqVBW4dmMtM3Yj4hvYF6xV0LcdLJ+wn+ilMkdinVLzbjVx4a+eZ2jEuzYgIduIWARNqWCWrwwlW045tlgjN36NhuiMgWMmLx5RgBbe8WyRU8uJKyL0gyAvdKXpnhEF9HEZx+5dT1IW9uQhDSfoCbujWgrqkwiigIlBChFZDGSe/D9JQfGd8bB2wap2rVJP38KUWEgMoIyoy5rXgaPcJVB6xsO4sQQrhWYe1oA
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 21:48:17.0276 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5351e1f5-ba65-48bb-5e46-08df5bbe4b09
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BL2PEPF000352D2.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPF48E601ED5
+In-Reply-To: <CAEKsbxKYQzZNjzYvpCptTtgz7=+hxA0sQJU5tU06=ivTCLTo+g@mail.gmail.com>
+X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b23089a cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=cDO-VHO7k4PpLMbyTd0A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: wt8diMeQqj3KyPpr7oTdgGNZ6IFlJw-c
+X-Proofpoint-GUID: wt8diMeQqj3KyPpr7oTdgGNZ6IFlJw-c
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX4FVF2on8Kklo
+ sHbcbMsDS6RZEqrDx/vftpGk7i72kUlQR/sYxTz6IP7KZstVXwg9Vrk66S99OEwOkCSmLAUoIMx
+ P+SNbFSIspJM9pGWOC7I5H28FS8YclM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX7+6gptCQepCd
+ QIzGfdMosBTT4rjMag3EoByOTb1U9HysYsBl6t3ZgH0NPai2S+mszyds2+bSyokWa+AE9O5dde9
+ +TRRNmfknYlGmJvIdr0V/51exefTJgXMv68Na5H7tilx5ue64YBvkJPchuEq/DemYgtj3ERPcor
+ x2zCGwlBIVLpicUjlquCN/if523FnSdjvn5ZbSXefiUa2zPNO0vAJoubvoP3SurDgvcL9u6SvjP
+ wf6x52marfp8OcfEVV8HBwn/3HrB7z1B48QIiQ0RQqgWGN3KwFGRiX1TMrFcvq1hYSW8u1FkIUj
+ ILJfr/F2fwU/C106EOMSPRo0L8zJW6mIBC32xjDt8SgpcwKkmDo5Kdx20Z1ERa84CHqvrmrNstC
+ TT47sLVDgxhBy0yZB6+v+pP3kVCQFs7XBoxhpWkiZSBGRwv5flz9+026tBVb9/uU8KjvRs+zsHJ
+ /kByDioFwTeicbfbxSQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160087
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,431 +141,65 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AIE2 device requires the driver to flush buffer caches before
-accessing buffers.
+Hi Pierre,
 
-Flush the pages of a user mapping after faulting them in.
+On Tue, Dec 15, 2026 at 06:28:15PM -0600, Pierre Fur wrote:
+> Hi Srinivas, Ekansh, Loïc,
+> 1. STILL UNFIXED in mainline (torvalds/linux HEAD d2aa638ce218) and
+>    linux-next: fastrpc_rpmsg_remove() destroys all compute-cb platform
+>    devices via of_platform_depopulate(&rpdev->dev) (or
+>    fastrpc_cb_devices_destroy() -> of_platform_device_destroy() in
+>    linux-next) while surviving struct fastrpc_user instances, their
+>    dma_buf attachments (fl->maps), coherent allocations (fl->init_mem,
+>    fl->mmaps, ctx->buf), pending ctx->put_work workers, and exported
+>    dma_bufs (FASTRPC_IOCTL_ALLOC_DMA_BUFF) still hold unreferenced raw
+>    pointers to &pdev->dev (sess->dev).
 
-Fixes: ac49797c1815 ("accel/amdxdna: Add GEM buffer object management")
-Cc: <stable+noautosel@kernel.org> # requires 41b5458595c6, unlikely to happen in most cases
-Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
----
- drivers/accel/amdxdna/amdxdna_gem.c     | 174 ++++++++++++++++++++----
- drivers/accel/amdxdna/amdxdna_gem.h     |  18 ++-
- drivers/accel/amdxdna/amdxdna_pci_drv.h |   5 +
- drivers/accel/amdxdna/npu1_regs.c       |   1 +
- drivers/accel/amdxdna/npu4_regs.c       |   1 +
- drivers/accel/amdxdna/npu5_regs.c       |   1 +
- drivers/accel/amdxdna/npu6_regs.c       |   1 +
- 7 files changed, 170 insertions(+), 31 deletions(-)
+Thanks for the detailed report. Shawn's "misc: fastrpc: Keep compute-cb
+devices across channel removal" fixes this: the compute-cb devices are
+now kept for as long as the module is loaded, so buffers and
+attachments released after a restart still have their device and IOMMU
+domain:
 
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
-index 3de8e1b55aea..ebabbccd6ef2 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.c
-+++ b/drivers/accel/amdxdna/amdxdna_gem.c
-@@ -14,7 +14,10 @@
- #include <linux/dma-direct.h>
- #include <linux/dma-resv.h>
- #include <linux/iosys-map.h>
-+#include <linux/mm.h>
- #include <linux/pagemap.h>
-+#include <linux/sched/mm.h>
-+#include <linux/sched/signal.h>
- #include <linux/swap.h>
- #include <linux/vmalloc.h>
- 
-@@ -165,9 +168,19 @@ void amdxdna_gem_heap_free(struct amdxdna_client *client, struct amdxdna_gem_obj
- 	mutex_unlock(&client->mm_lock);
- }
- 
--void amdxdna_gem_destroy_obj(struct amdxdna_gem_obj *abo)
-+/*
-+ * Undo amdxdna_gem_create_obj(), for the callers which do not own the memory
-+ * of the BO and cannot call amdxdna_gem_destroy_obj().
-+ */
-+static void amdxdna_gem_fini_obj(struct amdxdna_gem_obj *abo)
- {
-+	mutex_destroy(&abo->fault_lock);
- 	mutex_destroy(&abo->lock);
-+}
-+
-+void amdxdna_gem_destroy_obj(struct amdxdna_gem_obj *abo)
-+{
-+	amdxdna_gem_fini_obj(abo);
- 	kfree(abo);
- }
- 
-@@ -244,6 +257,8 @@ static bool amdxdna_hmm_invalidate(struct mmu_interval_notifier *mni,
- 
- 	down_write(&xdna->gpusvm.notifier_lock);
- 	mmu_interval_set_seq(mni, cur_seq);
-+	if (abo->mem.faultable)
-+		WRITE_ONCE(abo->mem.map_invalid, true);
- 	/*
- 	 * Flag the mapping as gone before the wait below, so that a submission
- 	 * racing with the unmap does not try to fault it in again.
-@@ -293,15 +308,74 @@ static bool amdxdna_umap_stale(struct drm_gpusvm *gpusvm,
- 			       struct amdxdna_umap *mapp)
- {
- 	/*
--	 * The pages of a BO whose mappings mmap() populated upfront are never
--	 * faulted in. Neither are the ones of a mapping which is gone: device
-+	 * The pages of a mapping which is gone are never faulted in: device
- 	 * accesses through it are rejected by the IOMMU, so there is nothing
- 	 * to fault in for it.
- 	 */
--	return mapp->abo->mem.map_invalid && !mapp->pages.flags.unmapped &&
-+	return !mapp->pages.flags.unmapped &&
- 		drm_gpusvm_pages_read_retry(gpusvm, &mapp->pages, &mapp->notifier);
- }
- 
-+#define AMDXDNA_FLUSH_NPAGES	512
-+
-+/*
-+ * amdxdna_umap_flush() - Flush the CPU caches over the pages of a mapping
-+ *
-+ * What this covers is the content the fault itself produced, which the kernel
-+ * wrote on behalf of the application: a zero page, the copy of a COW break, a
-+ * page read back from the page cache. The application cannot flush those, they
-+ * do not exist until the fault. What it writes into the buffer afterwards is
-+ * its own to flush, and it needs nothing from the driver to do so: the memory
-+ * is its own and CLFLUSH is available to it. A BO is therefore not flushed
-+ * again on every submission, only when a fault made new pages present.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+static int amdxdna_umap_flush(struct amdxdna_umap *mapp)
-+{
-+	struct mm_struct *mm = mapp->notifier.mm;
-+	unsigned long addr = mapp->start;
-+	struct page **pages;
-+	int ret = 0;
-+
-+	pages = kvmalloc_objs(*pages, AMDXDNA_FLUSH_NPAGES);
-+	if (!pages)
-+		return -ENOMEM;
-+
-+	/*
-+	 * Nothing can reach the mapping once the address space is gone, the
-+	 * notifier has either run or is about to.
-+	 */
-+	if (!mmget_not_zero(mm))
-+		goto free_pages;
-+
-+	while (addr < mapp->end) {
-+		unsigned long npages = min((mapp->end - addr) >> PAGE_SHIFT,
-+					   (unsigned long)AMDXDNA_FLUSH_NPAGES);
-+		long got;
-+
-+		mmap_read_lock(mm);
-+		got = get_user_pages_remote(mm, addr, npages, 0, pages, NULL);
-+		mmap_read_unlock(mm);
-+		if (got <= 0) {
-+			ret = got ? got : -EFAULT;
-+			break;
-+		}
-+
-+		drm_clflush_pages(pages, got);
-+		release_pages(pages, got);
-+
-+		addr += (unsigned long)got << PAGE_SHIFT;
-+		cond_resched();
-+	}
-+
-+	mmput(mm);
-+free_pages:
-+	kvfree(pages);
-+
-+	return ret;
-+}
-+
- static void amdxdna_hmm_unregister(struct amdxdna_gem_obj *abo,
- 				   struct vm_area_struct *vma)
- {
-@@ -362,8 +436,8 @@ static void amdxdna_hmm_unreg_work(struct work_struct *work)
- 	amdxdna_hmm_unreg_umaps(abo, false);
- }
- 
--/**
-- * amdxdna_gem_umap_populate() - Fault in the invalidated user mappings of a BO
-+/*
-+ * amdxdna_umap_fault_locked() - Fault in the invalidated user mappings of a BO
-  * @abo: The BO.
-  * @deadline: Jiffies after which to give up.
-  *
-@@ -373,17 +447,19 @@ static void amdxdna_hmm_unreg_work(struct work_struct *work)
-  * must check amdxdna_gem_umap_stale() under the notifier lock before using
-  * the mappings and retry if it fails.
-  *
-- * Two hardware contexts may fault the same mapping at the same time. That is
-- * left unserialized: with &drm_gpusvm_ctx.no_dma_map the only state recorded
-- * for a mapping is its notifier sequence, and the loser of such a race can
-- * only store an older sequence, which makes amdxdna_gem_umap_stale() report
-- * stale and the caller fault again.
-+ * Two hardware contexts may fault the same mapping at the same time, so this
-+ * runs with &amdxdna_gem_obj.fault_lock held, taken across both the fault and
-+ * the flush of a mapping. The fault publishes the notifier sequence of a
-+ * mapping before its pages are flushed, so a second context would otherwise
-+ * find the mapping no longer stale and submit against pages which have not
-+ * reached memory yet. The lock also keeps it from repeating work the first
-+ * context is already doing.
-  *
-  * Return: 0 on success, -ETIME if @deadline passed, negative error code on
-  * other failures.
-  */
--int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
--			      unsigned long deadline)
-+static int amdxdna_umap_fault_locked(struct amdxdna_gem_obj *abo,
-+				     unsigned long deadline)
- {
- 	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
- 	struct drm_gpusvm *gpusvm = &xdna->gpusvm;
-@@ -396,12 +472,16 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
- 
- 		found = false;
- 		drm_gpusvm_notifier_lock(gpusvm);
--		list_for_each_entry(mapp, &abo->mem.umap_list, node) {
--			if (amdxdna_umap_stale(gpusvm, mapp) &&
--			    kref_get_unless_zero(&mapp->refcnt)) {
--				found = true;
--				break;
-+		if (READ_ONCE(abo->mem.map_invalid)) {
-+			list_for_each_entry(mapp, &abo->mem.umap_list, node) {
-+				if (amdxdna_umap_stale(gpusvm, mapp) &&
-+				    kref_get_unless_zero(&mapp->refcnt)) {
-+					found = true;
-+					break;
-+				}
- 			}
-+			if (!found)
-+				WRITE_ONCE(abo->mem.map_invalid, false);
- 		}
- 		drm_gpusvm_notifier_unlock(gpusvm);
- 		if (!found)
-@@ -422,6 +502,16 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
- 			drm_gpusvm_notifier_unlock(gpusvm);
- 			if (unmapped)
- 				ret = 0;
-+		} else if (!ret && xdna->dev_info->need_flush) {
-+			ret = amdxdna_umap_flush(mapp);
-+			if (ret) {
-+				drm_gpusvm_notifier_lock(gpusvm);
-+				mapp->pages.notifier_seq = LONG_MAX;
-+				drm_gpusvm_notifier_unlock(gpusvm);
-+
-+				if (!fatal_signal_pending(current))
-+					ret = 0;
-+			}
- 		}
- 		amdxdna_umap_put(mapp);
- 		if (ret)
-@@ -429,6 +519,24 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
- 	}
- }
- 
-+int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
-+			      unsigned long deadline)
-+{
-+	int ret;
-+
-+	if (!READ_ONCE(abo->mem.map_invalid))
-+		return 0;
-+
-+	ret = mutex_lock_interruptible(&abo->fault_lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = amdxdna_umap_fault_locked(abo, deadline);
-+	mutex_unlock(&abo->fault_lock);
-+
-+	return ret;
-+}
-+
- /**
-  * amdxdna_gem_umap_stale() - Check whether a BO needs its user mappings faulted
-  * @abo: The BO.
-@@ -436,21 +544,28 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
-  * Must be called with the notifier lock held, which must be kept held until
-  * the fences of the jobs using @abo are published in its reservation object.
-  *
-+ * What is reported is &amdxdna_mem.map_invalid, not the notifier sequences of
-+ * the individual mappings. A fault publishes the sequence of a mapping before
-+ * the flush of its pages runs, so a submission which found @abo valid before
-+ * an invalidation, and therefore never entered amdxdna_gem_umap_populate() for
-+ * the fault another context is running, would find the mapping no longer stale
-+ * and arm its job against pages which have not reached memory yet. map_invalid
-+ * covers the fault and the flush both, see amdxdna_gem_umap_populate().
-+ *
-  * Return: True if amdxdna_gem_umap_populate() must be called for @abo.
-  */
- bool amdxdna_gem_umap_stale(struct amdxdna_gem_obj *abo)
- {
- 	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
--	struct amdxdna_umap *mapp;
- 
- 	lockdep_assert_held(&xdna->gpusvm.notifier_lock);
- 
--	list_for_each_entry(mapp, &abo->mem.umap_list, node) {
--		if (amdxdna_umap_stale(&xdna->gpusvm, mapp))
--			return true;
--	}
--
--	return false;
-+	/*
-+	 * Everything which makes a mapping stale sets map_invalid under the
-+	 * notifier lock: the notifier bumping the sequence of a mapping, and
-+	 * amdxdna_hmm_register() adding one which was never faulted.
-+	 */
-+	return READ_ONCE(abo->mem.map_invalid);
- }
- 
- int amdxdna_hmm_register(struct amdxdna_gem_obj *abo, struct vm_area_struct *vma,
-@@ -519,6 +634,9 @@ int amdxdna_hmm_register(struct amdxdna_gem_obj *abo, struct vm_area_struct *vma
- 	if (list_empty(&abo->mem.umap_list))
- 		abo->mem.uva = addr;
- 	list_add_tail(&mapp->node, &abo->mem.umap_list);
-+
-+	if (abo->mem.faultable)
-+		WRITE_ONCE(abo->mem.map_invalid, true);
- 	up_write(&xdna->gpusvm.notifier_lock);
- 
- 	return 0;
-@@ -536,6 +654,7 @@ amdxdna_gem_create_obj(struct drm_device *dev, size_t size)
- 	abo->pinned = false;
- 	abo->assigned_hwctx = AMDXDNA_INVALID_CTX_HANDLE;
- 	mutex_init(&abo->lock);
-+	mutex_init(&abo->fault_lock);
- 
- 	abo->mem.dma_addr = AMDXDNA_INVALID_ADDR;
- 	abo->mem.uva = AMDXDNA_INVALID_ADDR;
-@@ -574,7 +693,8 @@ void amdxdna_mark_map_invalid(struct amdxdna_gem_obj *abo)
- 	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
- 
- 	down_write(&xdna->gpusvm.notifier_lock);
--	abo->mem.map_invalid = true;
-+	abo->mem.faultable = true;
-+	WRITE_ONCE(abo->mem.map_invalid, true);
- 	up_write(&xdna->gpusvm.notifier_lock);
- }
- 
-@@ -824,7 +944,7 @@ static void amdxdna_gem_obj_free(struct drm_gem_object *gobj)
- 
- 	amdxdna_dma_unmap_bo(xdna, abo);
- 	amdxdna_gem_vunmap(abo);
--	mutex_destroy(&abo->lock);
-+	amdxdna_gem_fini_obj(abo);
- 
- 	if (is_import_bo(abo))
- 		amdxdna_imported_obj_free(abo);
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.h b/drivers/accel/amdxdna/amdxdna_gem.h
-index b55c5f11cbb1..2272aa4d19aa 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.h
-+++ b/drivers/accel/amdxdna/amdxdna_gem.h
-@@ -27,11 +27,15 @@ struct amdxdna_mem {
- 	u64				dma_addr;
- 	size_t				size;
- 	struct list_head		umap_list;
-+	bool				faultable;
- 	/*
--	 * True, if the pages of the user mappings have to be faulted in before
--	 * the device accesses them. A mapping which mmap() populated upfront,
--	 * which is a VM_PFNMAP one, must not be faulted in: hmm_range_fault()
--	 * rejects such a VMA.
-+	 * True, if a user mapping of the BO may have to be faulted in: it has
-+	 * never been faulted, or an MMU notifier invalidated it since it was,
-+	 * or a fault of it is still in progress. Only ever set for a faultable
-+	 * BO. This is what gates a submission, see amdxdna_gem_umap_stale().
-+	 * Protected by the gpusvm notifier lock, see
-+	 * amdxdna_gem_umap_populate() for the clearing side. Marked on both
-+	 * sides, as amdxdna_gem_umap_populate() also reads it locklessly.
- 	 */
- 	bool				map_invalid;
- 	/*
-@@ -47,6 +51,12 @@ struct amdxdna_gem_obj {
- 	u8				type;
- 	bool				pinned;
- 	struct mutex			lock; /* Protects: pinned, mem.kva, open_ref */
-+	/*
-+	 * Serializes amdxdna_gem_umap_populate(), so that the pages of a
-+	 * mapping are flushed before anything can observe the fault which
-+	 * made them present.
-+	 */
-+	struct mutex			fault_lock;
- 	struct amdxdna_mem		mem;
- 	int				open_ref;
- 	struct work_struct		hmm_unreg_work;
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.h b/drivers/accel/amdxdna/amdxdna_pci_drv.h
-index 8a19ac7812fa..5a7d03c5114f 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.h
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.h
-@@ -95,6 +95,11 @@ struct amdxdna_dev_info {
- 	int				doorbell_bar;
- 	int				device_type;
- 	int				first_col;
-+	/*
-+	 * True, if the device requires the driver to flush the CPU caches of
-+	 * a buffer before the device accesses it.
-+	 */
-+	bool				need_flush;
- 	u32				dev_mem_buf_shift;
- 	u64				dev_mem_base;
- 	size_t				dev_mem_size;
-diff --git a/drivers/accel/amdxdna/npu1_regs.c b/drivers/accel/amdxdna/npu1_regs.c
-index 0b45375ea110..ba1f9e808492 100644
---- a/drivers/accel/amdxdna/npu1_regs.c
-+++ b/drivers/accel/amdxdna/npu1_regs.c
-@@ -143,6 +143,7 @@ const struct amdxdna_dev_info dev_npu1_info = {
- 	.default_vbnv      = "RyzenAI-npu1",
- 	.dev_heap_max_size = AIE2_DEVM_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.dev_priv          = &npu1_dev_priv,
- 	.fw_feature_tbl    = npu1_fw_feature_table,
- 	.ops               = &aie2_ops,
-diff --git a/drivers/accel/amdxdna/npu4_regs.c b/drivers/accel/amdxdna/npu4_regs.c
-index 624c1babdff8..39f048b9d7e3 100644
---- a/drivers/accel/amdxdna/npu4_regs.c
-+++ b/drivers/accel/amdxdna/npu4_regs.c
-@@ -206,6 +206,7 @@ const struct amdxdna_dev_info dev_npu4_info = {
- 	.default_vbnv      = "RyzenAI-npu4",
- 	.dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
- 	.dev_priv          = &npu4_dev_priv,
- 	.fw_feature_tbl    = npu4_fw_feature_table,
-diff --git a/drivers/accel/amdxdna/npu5_regs.c b/drivers/accel/amdxdna/npu5_regs.c
-index 306b359d0cd3..67ab2b0a2087 100644
---- a/drivers/accel/amdxdna/npu5_regs.c
-+++ b/drivers/accel/amdxdna/npu5_regs.c
-@@ -109,6 +109,7 @@ const struct amdxdna_dev_info dev_npu5_info = {
- 	.default_vbnv      = "RyzenAI-npu5",
- 	.dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
- 	.dev_priv          = &npu5_dev_priv,
- 	.fw_feature_tbl    = npu4_fw_feature_table,
-diff --git a/drivers/accel/amdxdna/npu6_regs.c b/drivers/accel/amdxdna/npu6_regs.c
-index e68637d2a228..54458767bdb6 100644
---- a/drivers/accel/amdxdna/npu6_regs.c
-+++ b/drivers/accel/amdxdna/npu6_regs.c
-@@ -110,6 +110,7 @@ const struct amdxdna_dev_info dev_npu6_info = {
- 	.default_vbnv      = "RyzenAI-npu6",
- 	.dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
- 	.dev_priv          = &npu6_dev_priv,
- 	.fw_feature_tbl    = npu4_fw_feature_table,
--- 
-2.34.1
+  https://lore.kernel.org/all/20261213144138.99522-1-shengchao.guo@oss.qualcomm.com/
 
+It needs c3902eece111 and d344069044e1 from linux-next.
+
+>    Note: This may also relate directly to the active v7.4-rc7 regression
+>    tracked against 5cb8f2410bee [...]
+
+It does: that's the other half of it. Even with the compute-cb devices
+kept, the channel is removed before the remote processor is powered
+off, so the buffers of the invocations in flight were freed and
+unmapped while the DSP could still access them. On a Glymur CRD this
+made ADSP recovery fail with SMMU faults and a NoC error. I just posted
+a series that releases them, and the Audio PD remote heap, only once
+the remote processor is down:
+
+  https://lore.kernel.org/all/20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com/
+
+> 2. FIXED in mainline v7.4-rc7 (not yet in linux-7.3.y): [...]
+>    leak ctx -> fl -> fl->maps permanently.
+
+Note that 5cb8f2410bee and 28b1f55cba43, which fix that leak, are
+tagged for stable; without the two fixes above, they turn the leak into
+the use-after-free you describe (and into the failed recoveries I saw),
+so a 7.3.y backport needs all of them.
+
+I tested on the ADSP of a Glymur CRD only. If you can, it would be very
+helpful to test the CDSP stop/start scenario from your report on your
+OmniBook, with Shawn's v2 and my series on top of next-20261215 (which
+also has e1fc47d7e665, "iommu/arm-smmu: Work around Qualcomm SMMU-500
+TLBIVAL granule issue", which I needed for FastRPC to work at all on
+recent trees). A Tested-by on either series would help get them
+merged.
+
+Thanks,
+- Loïc
