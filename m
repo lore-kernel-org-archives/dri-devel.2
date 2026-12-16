@@ -2,99 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9733E606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806A9606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bagus.my.id header.i=@bagus.my.id header.a=rsa-sha256 header.s=google header.b=Vj0jQTK2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4hPRlAW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 28712112D62;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2C626112D63;
 	Thu, 17 Dec 2026 08:04:29 +0000 (UTC)
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com
- [209.85.208.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4008E10EA43
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:28:08 +0000 (UTC)
-Received: by mail-lj1-f171.google.com with SMTP id
- 38308e7fff4ca-3b2069b8551so596971fa.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 12:28:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797452886; cv=none;
- d=google.com; s=arc-20260327;
- b=I63iU6ixkv1fJc4u/l5W8UO/bAm5mldBbK0yRhjKbxGBrY3iP3GnFB34yGxh3Bgvp0
- ANrmi0oqLIADQ2GFhsFoFvybG1zVkJw/46rluDJk1002Ev8hjMqWMbPU3y6NB9TqUFkw
- nOWZ0x3ZYs+LVgOuYW78N7wZoYGF4lTsdOYSeJerrAshXTczikBbxXLIDv0H/HRg3XcA
- +6FDupD0Gdsezxb7HQfiuHL5mGFSwei4/O/0qG86qbm0giFjRh3COsuUmON9rPTrPzCV
- QwxCp1aZBLY3S01wqmGOeJP/2cV/mnzyIsYGCr6cpwjqgdO+lgJ5Hj0gSHLorHRPoiKc
- PnJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=yulHa629YTNxmHTsO4DJqi1UEowq+I7TS+2CyyjgCWc=;
- fh=dE/wQusRLCe01+jNSQw4csKGGly5vaYFR8tQqRmft4s=;
- b=Da4fiVJOMJjPsb/XDmFLRS6LoVDbOAX1eE1nGpUNR25WelDvHEYXHrZsskNcLDfXKy
- 8Zd5lRQDLz6hp4RPEx9hmizPiXSBYtnIOhpURGhC4jnDXddR+WH0CgmnfzNe4b7Q8V9/
- vsVlp3ta+38ngo+DJYhAWZz5VaWuHI6iNgfWD6h1Ia0LT8wrpimzT80AOZPVEHeVlph+
- FJXGol1xOQmnitBrQKv8nDr9U4SMDaE8U/BtEmh+PkVlvdAkdJ4Yl5zepAw81qHo7Y0k
- Rkb1VQ7midOrvmX6H1VaqFVu63dqeHnPqXhkdc/inbSI2hIOeKyNEsctIiFXA/KGexqL
- qrRg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4547A11290A
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:49:30 +0000 (UTC)
+Received: by mail-dy2-f7.google.com with SMTP id
+ 5a478bee46e88-387362aa672so436253eec.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:49:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=bagus.my.id; s=google; t=1797452886; x=1798057686; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=yulHa629YTNxmHTsO4DJqi1UEowq+I7TS+2CyyjgCWc=;
- b=Vj0jQTK2x5jBDgE72U1JdAy4uob/D9xyHAjuFgi1An9OVKUoqaAdiMTcVhdpYmpYx/
- KG34n35/qOw7sBUpZGLgHUAlbWvrEuEkHSXw2l5WCDcTOtn/7mBkGPCP2gAHpiFQJgYr
- fAw+RkfGX47BwT0QWB1343UBtVbuyTV8kA8Vw=
+ d=gmail.com; s=20260707; t=1797428969; x=1798033769; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=H6vkYjUTaRZn/9PpwYDq7xDmiZ3bMwU/VloRGAW9xCg=;
+ b=V4hPRlAWC2HzhArzbe31tyWYO0ZN0rBAf9AZKFkQQTz3aBMSDBYlbn3A5EWTjcq/Fa
+ nnV2wg4BF/J2jJRCWewC80/D4Tez0NLxgBG6v8Tswbk4vE7XgzZHuJWRC/1nxGbna8I3
+ C11Oc4PXaqPw/Wg/FnlYBznOgLaIbfdQL+Is00XWd0M7B7ZUS8igd61UdHxvB0t/5d2U
+ 1zbuXJRSE9c9Eq5CsfLAhRetVaAI5Du04qIMm/4fBOF8wzQ52ybwdXzhjmMrCxWhr5es
+ MP3mZr92qe9tv4Dv3PAHHgYDxmxP8mfBZ+Y3PkWIGNfewKKSz2BfSw1jzeepbnpV0lAz
+ nc7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797452886; x=1798057686;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=yulHa629YTNxmHTsO4DJqi1UEowq+I7TS+2CyyjgCWc=;
- b=j1BZJ4uVCrQrvZ3Qa4hnbLgUAGG9OpMxAXl90Go4vhqLQKcJRyXbs1MmRAvRcYJYB1
- Wuj2ndDicmamDXqkSHig1u0BFZP/iWnXDz3YnSKlx386a4NtdJHxeya1Y3FC4KwjKlTT
- qSletP0l77bLgMIO+IKSWNzLN6JhWZXAgJdpCwtIfI/60EMu5vt0h4aJglwFk2fPEpjk
- g7a1OV4gKf/vLfeNfzhDQTWAr9/KBSFn64VY6T4scpPYzyO8VcxknLrIA5IhZhmVJ3Ym
- KUocHiH2X5wITUoBNK/FlR5CL+MHX/3F7Hru6o2gbwt76xtSlDyqiquvGWRr9CjVbGhx
- 0vRA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGo3YZPJc7ZIAouMGqNi/1LHSLAzuSx/N0FdMDWWg9ch42B/kwYTRCLEDoG2u6HrF29obfWji8UtV4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHV2F8EFBBqGVorJD0NahZibflZ+eLt32gDuSa4u0jzmxq/i0JJ
- kpOFE8vVSN3ScKGJjlXlVre6Hpbrd4YbjHVFXbVvQiYBSGSPBzA7DHLyfuOd7Xe/e5gG1WPrqmE
- SNRVgDjuUiK9CiZpyG1MW4yLyLC+S5R6YqPQitGzcQg==
-X-Gm-Gg: AZFdTZdkdh8BS33gTQKejYh5Uz2aEgKBLd0/IkjwdAl469LaL1tPHR/asdUm637/N83
- TIGM7gwLDK8kyp+092Ik6mDxW1BQ3TKww1kWC1N7xSAuoYbdRmFrrZlmjnYnB1Qdy2zYkJR0AUo
- PNxF0WhD8qiRauXNg0mlN2NP9oHR2Yql4cbjPBvm0M+QdvsizFEQVw3RwvJWiAPgAAYxVpCSYyM
- s60tBu7KLKFG9wwtjuSwThRPqoe8rwmRwJ/b+2AULvBOTIkxkV7kyEPrFkR3S3PdLMeqFW7PYvp
- DUP1gGIVhbvSA7JZxp2q/ClzzPm+l0Rl3NL2ZgoLQtcfry4VJymT6OHUmwuDVSt8/WgkgdxMykD
- F4t5tDrzY1nb2a39vK13u/EhxI6wDEJYsFK2gfDwk7j8wEfEmzQQNijHT
-X-Received: by 2002:a05:651c:2103:b0:3ab:3bf3:1606 with SMTP id
- 38308e7fff4ca-3b9c9ee0b56mr12037811fa.24.1797452886009; Wed, 16 Dec 2026
- 12:28:06 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797428969; x=1798033769;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=H6vkYjUTaRZn/9PpwYDq7xDmiZ3bMwU/VloRGAW9xCg=;
+ b=qGRwKJ3AqIIThsnH8NtrSQbbzH3Xvn5mhxc8Rzz1UiiWgb8cTq8yfzutV+9IIjzS1U
+ GPMsbVs7oHGYe/cqqiMyS/MEszsWNK3eEST0eSxdmOdqvMt2zbWmSa25T30pCetGtQNH
+ tg0SSXhFgzs6IcTXUnRAG55szE7nGwnOg48u3wPfi43dxBss+Z2rmz5IksvlxLyMMKhk
+ /5ZfXNSYkqb3/4vZg7glPDC+LYOPWLMhVz3MQJ7SICrxRMnrgxMMDm65/d2y0m6NazyS
+ NPYc34/1lKw09EKEz8IrTQENhwKFDto6UWY+fyHXapwW1nqkm0iEN1Joa3Peu8QQlDgW
+ pEvA==
+X-Gm-Message-State: AB4q+uE1DGgEu+aT60JvCIWj/ZYlz/yiFN1ZDOoGnSKg7KY0wlKzY7W9
+ AIZ+WyAFx0QpvZKCPTZEetctrFL2dDuHCDk7TChgC47iYd3L422L+AbDRmz/30pPzjo=
+X-Gm-Gg: AZFdTZfrMYmByWlnkmGUkzdUfXPBcn7TI5RT7cjGRgNxwP/NJqBwpsBRbxdBk/Ewsc+
+ Tm2ZoPMYtw27Spaxc0ctYBaFmGhle6jVEs20XaIqYXny8kzbT9oBp7/Gnf03/zLIgNR10z97j60
+ 5WvjDcgUYQiQO78TsFptcF9Be99A0DejJnAKp0FMhmYa7DWm5vHgulNk7lYd7iWi8FeQdydsExK
+ 69+eNbEEp/H6VbdfP7Zsnst50zT3cC7Jm0MlqpNVUxAwC4OBevVRuqyiGu4+WG+z5WX+uvBYpLC
+ fJb9YIey8LB6lumnMu9QMzKz6rlEE9lnMJqUyKTwZqAW5Qm13zoGgxvqJgxCA/U3G9l5E8BXC9g
+ GSgzZRHL4rBPVh7R1QvtxKSKTW/h1Nd6yI1MYeM4HKC/L7JnqcNDc7bk4ST9GSIwwu8QxxzeQ2X
+ GK4aQqG9REv3YhHa071CZCjEOQOr8h49rJa4QAh6fHHvL4aEnMKuaeB+vGbEdUzHS6FY2rEVwrv
+ xIE4UsEc85TZmSxFiDBEsbjciAwLdMHya7CVEp/R6pT//R7iGO01WkQW1GtvJUQjatVZromMWOy
+ NQwwClf7f6RZggcU6/NXw5vPr7hOrTSHGTick+cOqN9FG5ZYaNya1A==
+X-Received: by 2002:a05:693c:228a:b0:36f:4981:da16 with SMTP id
+ 5a478bee46e88-38a577dc502mr2595275eec.25.1797428969380; 
+ Wed, 16 Dec 2026 05:49:29 -0800 (PST)
+Received: from DESKTOP-6D59KGG ([2605:52c0:2:6740:be24:11ff:fed5:81ea])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a619ea61esm1990437eec.2.2026.12.16.05.49.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 05:49:28 -0800 (PST)
+From: Zhou Qiuyue <n0ps1edzz@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Willy Tarreau <w@1wt.eu>,
+ virtualization@lists.linux.dev, spice-devel@lists.freedesktop.org
+Subject: [PATCH v4] drm/qxl: validate relocation destination offsets
+Date: Wed, 16 Dec 2026 21:49:23 +0800
+Message-ID: <20261216134923.1030-1-n0ps1edzz@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <179240154188.24976.18308245375219473922@gmail.com>
+References: <179240154188.24976.18308245375219473922@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
- <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
- <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
-In-Reply-To: <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
-From: Bagus Hanindhito <hanindhito@bagus.my.id>
-Date: Wed, 16 Dec 2026 14:27:30 -0600
-X-Gm-Features: Aa3M54rekEPa0glZy4tFho9mpp70y1d8mhONtShVwamD2sKwZI7mvNkTTp6kIzU
-Message-ID: <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
-Subject: Re: [PATCH] drm/prime: Respect the max segment size in
- drm_prime_pages_to_sg()
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:04:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -107,134 +87,286 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
-> On 16/12/2026 12:14 pm, Christian K=C3=B6nig wrote:
-> > On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
-[...]
-> > > Drivers that do not call dma_set_max_seg_size() get the default limit
-> > > of 64 KiB, which is also the PCI default, so their exported sg tables
-> > > can have more and smaller segments than before.
-> >
-> > Yeah that is clearly a no-go.
-> TBH, for the regularity with which this seems to come up, if we don't
-> anticipate any real DRM device having the DMA limitations of a 1990s ATA
-> controller, I wonder whether we shouldn't just do something like the
-> below...
+The QXL execbuffer ioctl lets userspace request relocations into a
+destination buffer object at an arbitrary offset.  The offset is not
+validated against the size of that object, and it is truncated before
+being used, so the relocation write can escape the object.
 
-Thanks, that would solve the 64 KiB problem. For PCI devices the
-default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
-plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
-then use dma_get_max_seg_size() without hurting drivers that never set
-it.
+Keep the destination offset wide and validate the complete 4- or 8-byte
+write against the destination object.  QXL protocol structures are
+packed, so permit unaligned fields while rejecting writes that cross the
+single mapped page.  Use put_unaligned() when applying valid relocations.
 
-One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
-dev->dma_dev for drivers like udl and gud, so the check would need to
-look at that device rather than dev->dev.
+For relocations targeting the command BO, validate the relative offset
+against the current command before adding the release offset, and use
+check_add_overflow() for that addition.  This prevents writes into the
+release header or adjacent commands sharing the BO.
 
-Christian, thanks for the swiotlb note. I will drop that comment.
+Finally, make the fallback mapping path treat page_offset as a byte
+offset, consistently with its callers and the io-mapping path, and
+propagate mapping failures.
 
-If you are both fine with this direction, I can send a v2 as a series
-with Robin's change first and the drm_prime change on top, and test it
-on the B70 setup again. Robin, would you rather send your patch
-yourself, or may I include it with your Signed-off-by?
+Rejected commands free their release before a dma_fence is initialized.
+Zero-initialize the release allocation as required by
+dma_fence_was_initialized(), which tests a flag in the embedded fence.
+Otherwise stale kmalloc contents can make the error path signal an
+uninitialized fence and spin on a stale lock pointer.
 
-Thanks,
-Bagus
+OpenAI Codex was used to review the public v3 feedback and prepare the
+code and changelog.  Its inputs were the v3 patch, the public review,
+and the affected QXL sources.  Boundary-model tests covered object and
+command ends, packed fields, and page crossings.  The patch was also
+reconstructed against the downloaded base sources.
 
-On Wed, Dec 16, 2026 at 11:08=E2=80=AFAM Robin Murphy <robin.murphy@arm.com=
-> wrote:
->
-> On 16/12/2026 12:14 pm, Christian K=C3=B6nig wrote:
-> > On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
-> >> From: Bagus Hanindhito <hanindhito@bagus.my.id>
-> >>
-> >> drm_prime_pages_to_sg() limits the segments of the sg table it builds
-> >> with dma_max_mapping_size(). That is the largest mapping the DMA backe=
-nd
-> >> can handle, and the direct and IOMMU backends return SIZE_MAX for it
-> >> unless swiotlb bounce buffering is used. The segment size limit that
-> >> drivers set with dma_set_max_seg_size() is not used, so physically
-> >> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
-> >>
-> >> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
-> >> padding that iommu_dma_map_sg() adds for the segment boundary can
-> >> overflow the 32-bit sg->length. Its dma-buf exports of system memory
-> >> BOs did not get the limit, and a second GPU behind an IOMMU failed to
-> >> import BOs larger than 4 GiB. A pending xe fix builds that sg table
-> >> itself [1].
-> >>
-> >> Use the smaller of the two limits, min_not_zero() of
-> >> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
-> >> the same code in videobuf2 [2].
-> >>
-> >> Drivers that do not call dma_set_max_seg_size() get the default limit
-> >> of 64 KiB, which is also the PCI default, so their exported sg tables
-> >> can have more and smaller segments than before.
-> >
-> > Yeah that is clearly a no-go.
-> TBH, for the regularity with which this seems to come up, if we don't
-> anticipate any real DRM device having the DMA limitations of a 1990s ATA
-> controller, I wonder whether we shouldn't just do something like the
-> below...
->
-> Cheers,
-> Robin.
->
->
-> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
-> index 0cdc606af8d1..d52be252fc31 100644
-> --- a/drivers/gpu/drm/drm_drv.c
-> +++ b/drivers/gpu/drm/drm_drv.c
-> @@ -29,6 +29,7 @@
->   #include <linux/bitops.h>
->   #include <linux/cgroup_dmem.h>
->   #include <linux/debugfs.h>
-> +#include <linux/dma-mapping.h>
->   #include <linux/export.h>
->   #include <linux/fs.h>
->   #include <linux/module.h>
-> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_=
-device *dev)
->         kfree(name);
->   }
->
-> +/* Drivers forgetting to set max_seg_size is a common issue */
-> +static void drm_dev_check_dma_parms(struct device *dev)
-> +{
-> +       size_t sz;
-> +
-> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) !=3D SZ_64K)
-> +               return;
-> +
-> +       sz =3D rounddown_pow_of_two(dma_get_seg_boundary(dev));
-> +       if (sz =3D=3D SZ_64K)
-> +               return;
-> +
-> +       dma_set_max_seg_size(dev, sz);
-> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjuste=
-d to %zu\n", sz);
-> +}
-> +
->   /**
->    * drm_dev_register - Register DRM device
->    * @dev: Device to register
-> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsign=
-ed long flags)
->         drm_panic_register(dev);
->         drm_client_sysrq_register(dev);
->
-> +       drm_dev_check_dma_parms(dev->dev);
-> +
->         DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
->                  driver->name, driver->major, driver->minor,
->                  driver->patchlevel,
->
+The patch passes checkpatch.pl --strict with the sign-off check excluded
+and builds in a W=1 kernel.  QEMU Q35/TCG tests with one and four CPUs
+bound the QXL driver and rejected four invalid relocations at object,
+page, wide, and command-header boundaries without a kernel fault.  Full
+details are recorded in the accompanying validation report.
 
-Bagus sent from smartphone; Apologize for brevity.
+Fixes: f64122c1f6ad ("drm: add new QXL driver. (v1.4)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
+---
+v4:
+ - treat page_offset as bytes in the fallback mapping path
+ - preserve valid packed, unaligned fields and reject page-straddling writes
+ - validate command-relative offsets before checked offset addition
+ - propagate mapping failures and unwind reserved buffer objects
+ - zero-initialize releases so rejected commands cannot signal a stale fence
+
+v3:
+ - require dst_offset alignment to prevent a page-straddling write
+
+v2:
+ - use a real-name Signed-off-by
+ - note that the reproducer and full report were sent on 2026-10-06
+
+ drivers/gpu/drm/qxl/qxl_ioctl.c   | 67 ++++++++++++++++++++++++++-----
+ drivers/gpu/drm/qxl/qxl_object.c  |  6 +--
+ drivers/gpu/drm/qxl/qxl_object.h  |  3 +-
+ drivers/gpu/drm/qxl/qxl_release.c |  2 +-
+ 4 files changed, 63 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/gpu/drm/qxl/qxl_ioctl.c b/drivers/gpu/drm/qxl/qxl_ioctl.c
+index 591b026..6ded25d 100644
+--- a/drivers/gpu/drm/qxl/qxl_ioctl.c
++++ b/drivers/gpu/drm/qxl/qxl_ioctl.c
+@@ -23,8 +23,10 @@
+  *          Alon Levy
+  */
+ 
++#include <linux/overflow.h>
+ #include <linux/pci.h>
+ #include <linux/uaccess.h>
++#include <linux/unaligned.h>
+ 
+ #include <drm/drm_print.h>
+ 
+@@ -73,7 +75,7 @@ int qxl_map_ioctl(struct drm_device *dev, void *data, struct drm_file *file_priv
+ struct qxl_reloc_info {
+ 	int type;
+ 	struct qxl_bo *dst_bo;
+-	uint32_t dst_offset;
++	u64 dst_offset;
+ 	struct qxl_bo *src_bo;
+ 	int src_offset;
+ };
+@@ -83,19 +85,24 @@ struct qxl_reloc_info {
+  * are on vram).
+  * *(dst + dst_off) = qxl_bo_physical_address(src, src_off)
+  */
+-static void
++static int
+ apply_reloc(struct qxl_device *qdev, struct qxl_reloc_info *info)
+ {
+ 	void *reloc_page;
+ 
+ 	reloc_page = qxl_bo_kmap_atomic_page(qdev, info->dst_bo, info->dst_offset & PAGE_MASK);
+-	*(uint64_t *)(reloc_page + (info->dst_offset & ~PAGE_MASK)) = qxl_bo_physical_address(qdev,
+-											      info->src_bo,
+-											      info->src_offset);
++	if (!reloc_page)
++		return -ENOMEM;
++
++	put_unaligned(qxl_bo_physical_address(qdev, info->src_bo,
++					      info->src_offset),
++		      (u64 *)(reloc_page +
++			      (info->dst_offset & ~PAGE_MASK)));
+ 	qxl_bo_kunmap_atomic_page(qdev, info->dst_bo, reloc_page);
++	return 0;
+ }
+ 
+-static void
++static int
+ apply_surf_reloc(struct qxl_device *qdev, struct qxl_reloc_info *info)
+ {
+ 	uint32_t id = 0;
+@@ -105,8 +112,13 @@ apply_surf_reloc(struct qxl_device *qdev, struct qxl_reloc_info *info)
+ 		id = info->src_bo->surface_id;
+ 
+ 	reloc_page = qxl_bo_kmap_atomic_page(qdev, info->dst_bo, info->dst_offset & PAGE_MASK);
+-	*(uint32_t *)(reloc_page + (info->dst_offset & ~PAGE_MASK)) = id;
++	if (!reloc_page)
++		return -ENOMEM;
++
++	put_unaligned(id, (u32 *)(reloc_page +
++				  (info->dst_offset & ~PAGE_MASK)));
+ 	qxl_bo_kunmap_atomic_page(qdev, info->dst_bo, reloc_page);
++	return 0;
+ }
+ 
+ /* return holding the reference to this object */
+@@ -183,6 +195,11 @@ static int qxl_process_single_command(struct qxl_device *qdev,
+ 
+ 	/* TODO copy slow path code from i915 */
+ 	fb_cmd = qxl_bo_kmap_atomic_page(qdev, cmd_bo, (release->release_offset & PAGE_MASK));
++	if (!fb_cmd) {
++		ret = -ENOMEM;
++		goto out_free_release;
++	}
++
+ 	unwritten = copy_from_user_inatomic_nontemporal
+ 		(fb_cmd + sizeof(union qxl_release_info) + (release->release_offset & ~PAGE_MASK),
+ 		 u64_to_user_ptr(cmd->command), cmd->command_size);
+@@ -204,6 +221,9 @@ static int qxl_process_single_command(struct qxl_device *qdev,
+ 	for (i = 0; i < cmd->relocs_num; ++i) {
+ 		struct drm_qxl_reloc reloc;
+ 		struct drm_qxl_reloc __user *u = u64_to_user_ptr(cmd->relocs);
++		u32 reloc_size;
++		u64 cmd_size = sizeof(union qxl_release_info) +
++			       (u64)cmd->command_size;
+ 
+ 		if (copy_from_user(&reloc, u + i, sizeof(reloc))) {
+ 			ret = -EFAULT;
+@@ -219,6 +239,8 @@ static int qxl_process_single_command(struct qxl_device *qdev,
+ 			goto out_free_bos;
+ 		}
+ 		reloc_info[i].type = reloc.reloc_type;
++		reloc_size = reloc.reloc_type == QXL_RELOC_TYPE_BO ?
++			     sizeof(u64) : sizeof(u32);
+ 
+ 		if (reloc.dst_handle) {
+ 			ret = qxlhw_handle_to_bo(file_priv, reloc.dst_handle, release,
+@@ -228,7 +250,27 @@ static int qxl_process_single_command(struct qxl_device *qdev,
+ 			reloc_info[i].dst_offset = reloc.dst_offset;
+ 		} else {
+ 			reloc_info[i].dst_bo = cmd_bo;
+-			reloc_info[i].dst_offset = reloc.dst_offset + release->release_offset;
++			if (reloc.dst_offset < sizeof(union qxl_release_info) ||
++			    reloc.dst_offset > cmd_size ||
++			    reloc_size > cmd_size - reloc.dst_offset ||
++			    check_add_overflow(reloc.dst_offset,
++					       (u64)release->release_offset,
++					       &reloc_info[i].dst_offset)) {
++				DRM_DEBUG("reloc dst offset out of bounds\n");
++				ret = -EINVAL;
++				goto out_free_bos;
++			}
++		}
++
++		if (reloc_info[i].dst_offset >
++			    reloc_info[i].dst_bo->tbo.base.size ||
++		    reloc_size > reloc_info[i].dst_bo->tbo.base.size -
++				 reloc_info[i].dst_offset ||
++		    offset_in_page(reloc_info[i].dst_offset) >
++			    PAGE_SIZE - reloc_size) {
++			DRM_DEBUG("reloc dst offset out of bounds\n");
++			ret = -EINVAL;
++			goto out_free_bos;
+ 		}
+ 
+ 		/* reserve and validate the reloc dst bo */
+@@ -251,14 +293,19 @@ static int qxl_process_single_command(struct qxl_device *qdev,
+ 
+ 	for (i = 0; i < cmd->relocs_num; ++i) {
+ 		if (reloc_info[i].type == QXL_RELOC_TYPE_BO)
+-			apply_reloc(qdev, &reloc_info[i]);
++			ret = apply_reloc(qdev, &reloc_info[i]);
+ 		else if (reloc_info[i].type == QXL_RELOC_TYPE_SURF)
+-			apply_surf_reloc(qdev, &reloc_info[i]);
++			ret = apply_surf_reloc(qdev, &reloc_info[i]);
++		if (ret)
++			goto out_backoff;
+ 	}
+ 
+ 	qxl_release_fence_buffer_objects(release);
+ 	ret = qxl_push_command_ring_release(qdev, release, cmd->type, true);
++	goto out_free_bos;
+ 
++out_backoff:
++	qxl_release_backoff_reserve_list(release);
+ out_free_bos:
+ out_free_release:
+ 	if (ret)
+diff --git a/drivers/gpu/drm/qxl/qxl_object.c b/drivers/gpu/drm/qxl/qxl_object.c
+index 313f6c3..c796295 100644
+--- a/drivers/gpu/drm/qxl/qxl_object.c
++++ b/drivers/gpu/drm/qxl/qxl_object.c
+@@ -204,7 +204,7 @@ int qxl_bo_pin_and_vmap(struct qxl_bo *bo, struct iosys_map *map)
+ }
+ 
+ void *qxl_bo_kmap_atomic_page(struct qxl_device *qdev,
+-			      struct qxl_bo *bo, int page_offset)
++			      struct qxl_bo *bo, unsigned long page_offset)
+ {
+ 	unsigned long offset;
+ 	void *rptr;
+@@ -223,7 +223,7 @@ void *qxl_bo_kmap_atomic_page(struct qxl_device *qdev,
+ 	return io_mapping_map_atomic_wc(map, offset + page_offset);
+ fallback:
+ 	if (bo->kptr) {
+-		rptr = bo->kptr + (page_offset * PAGE_SIZE);
++		rptr = bo->kptr + page_offset;
+ 		return rptr;
+ 	}
+ 
+@@ -232,7 +232,7 @@ fallback:
+ 		return NULL;
+ 	rptr = bo_map.vaddr; /* TODO: Use mapping abstraction properly */
+ 
+-	rptr += page_offset * PAGE_SIZE;
++	rptr += page_offset;
+ 	return rptr;
+ }
+ 
+diff --git a/drivers/gpu/drm/qxl/qxl_object.h b/drivers/gpu/drm/qxl/qxl_object.h
+index 875f632..8f935f1 100644
+--- a/drivers/gpu/drm/qxl/qxl_object.h
++++ b/drivers/gpu/drm/qxl/qxl_object.h
+@@ -63,7 +63,8 @@ int qxl_bo_pin_and_vmap(struct qxl_bo *bo, struct iosys_map *map);
+ int qxl_bo_vmap_locked(struct qxl_bo *bo, struct iosys_map *map);
+ int qxl_bo_vunmap_and_unpin(struct qxl_bo *bo);
+ void qxl_bo_vunmap_locked(struct qxl_bo *bo);
+-void *qxl_bo_kmap_atomic_page(struct qxl_device *qdev, struct qxl_bo *bo, int page_offset);
++void *qxl_bo_kmap_atomic_page(struct qxl_device *qdev, struct qxl_bo *bo,
++			      unsigned long page_offset);
+ void qxl_bo_kunmap_atomic_page(struct qxl_device *qdev, struct qxl_bo *bo, void *map);
+ extern struct qxl_bo *qxl_bo_ref(struct qxl_bo *bo);
+ extern void qxl_bo_unref(struct qxl_bo **bo);
+diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/qxl_release.c
+index 06979d0..ffc9e8f 100644
+--- a/drivers/gpu/drm/qxl/qxl_release.c
++++ b/drivers/gpu/drm/qxl/qxl_release.c
+@@ -91,7 +91,7 @@ qxl_release_alloc(struct qxl_device *qdev, int type,
+ 	int handle;
+ 	size_t size = sizeof(*release);
+ 
+-	release = kmalloc(size, GFP_KERNEL);
++	release = kzalloc(size, GFP_KERNEL);
+ 	if (!release) {
+ 		DRM_ERROR("Out of memory\n");
+ 		return -ENOMEM;
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+-- 
+2.56.1.windows.1
+
