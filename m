@@ -2,50 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CD0606A322
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C281606A322
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pMLmTnOu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4cJmKZN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 28D4710F565;
-	Wed, 16 Dec 2026 16:38:42 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1CE610F565
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:38:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 08726112AC4;
+	Wed, 16 Dec 2026 16:40:19 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA238112AC4
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:40:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2C46362D41;
- Wed, 16 Dec 2026 16:38:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB7D1F00936;
- Wed, 16 Dec 2026 16:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1797439115;
- bh=FgZaNDzLuyrKvBqlGT9peU0Wiy/Uq+v7t2AmYqQoPAA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=pMLmTnOuAtB5ggIQMF57dEMsczmdV+Ew/MdUYN7pCqjMgTfqR0ErOqCEjfCUvSHpB
- 1LQD5bgO8dHTSVnWqyb/62j1ohrhTLl3K80SoVyqakHAQBralYv0xxEjhWLq9JrvBo
- SiTyXE4qlqhj/JjthhCTN/HXMPkxHHElq+7jdDlA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, patches@lists.linux.dev,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>, dri-devel@lists.freedesktop.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH 6.18 582/986] drm/ttm: Destroy the ttm_tt in
- ttm_bo_move_null() when its no longer needed
-Date: Wed, 16 Dec 2026 15:47:21 +0100
-Message-ID: <20261216145342.848483157@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+ by sea.source.kernel.org (Postfix) with ESMTP id 7DB0341ACC;
+ Wed, 16 Dec 2026 16:40:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3130C1F00936;
+ Wed, 16 Dec 2026 16:40:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797439212;
+ bh=x1f1Cah5NRHoY2ZNTn15n60LwhNOgZYWGgW32iOUZoU=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=l4cJmKZNXvPClleWHOA+DSkxFqhw0z5DUDkL54dJq6RrXbrCr0wBBdEkpUOLUZf3d
+ v0ZiwxvUauHMnxzj2ewx+50thEXeCUJbtnAtxclqIGYZSQbYro77bKFQbG1neRlcTs
+ bAqjASNK0A8UGwL1lX+mqkJLuktkkupiO6bFmxQVNo/fiNT1Nma3sgmjJ64cVu3jJf
+ Vuqns1NSjqLiPSA93nYVMYkmrvu7NqTuscPCq2YwC104ITwy8zrfLd+Z3C2UOUNon5
+ EEDB1ePFTos74ZsvbG6xyTND0wGiGK/pcqzg2JaUxWz1EJPTaHWxkgwIvuQgs2PXX+
+ 96OqV9M2qU8Sg==
+Message-ID: <sashiko-outbox-273495@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7/8] drm/hisilicon/hibmc: Use framebuffer damage iterator
+To: "Thomas Zimmermann" <tzimmermann@suse.de>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261216160334.63561-8-tzimmermann@suse.de>
+References: <20261216160334.63561-1-tzimmermann@suse.de>
+ <20261216160334.63561-8-tzimmermann@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 16:40:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,105 +51,121 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Critical] drm/hibmc: out-of-bounds VRAM write in
+  hibmc_plane_atomic_update()
+- [Medium] drm/hibmc: stale VRAM when enabling plane with damage clips
+- [Medium] drm/hibmc: VRAM upload runs for invisible planes and disabled
+  CRTCs
+- [Medium] drm/hibmc: unclipped VRAM copy regression and false panning
+  rationale
+--
 
-------------------
+commit 3db1b7987e52b37050c5cca1b28e845a2fed011c
+Author: Thomas Zimmermann <tzimmermann@suse.de>
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+drm/hisilicon/hibmc: Use framebuffer damage iterator
 
-commit e950f467b8adbfb2f460d9b9454280cdbf597885 upstream.
+This commit switches hibmc_plane_atomic_update() from the plane damage
+iterator to the framebuffer damage iterator so that all framebuffer
+damage areas are copied to video memory without clipping to plane state.
 
-The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
-VRAM. In that case the bo may still carry a ttm_tt that was created
-for its deferred placement, and it is left dangling on a bo whose new
-resource doesn't use a ttm_tt.
+> diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c b/drivers/gpu=
+/drm/hisilicon/hibmc/hibmc_drm_de.c
+> index 7849abd0488e6..bf1a934eb2015 100644
+> --- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+> +++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+> @@ -107,7 +107,6 @@ static void hibmc_plane_atomic_update(struct drm_plan=
+e *plane,
+>  	struct drm_plane_state *new_state =3D drm_atomic_get_new_plane_state(st=
+ate, plane);
+>  	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
+ne_state(new_state);
+>  	struct drm_framebuffer *fb =3D new_state->fb;
+> -	struct drm_plane_state *old_state =3D drm_atomic_get_old_plane_state(st=
+ate, plane);
+>  	u32 gpu_addr =3D 0;
+>  	u32 reg;
+>  	u32 line_l;
+> @@ -117,10 +116,10 @@ static void hibmc_plane_atomic_update(struct drm_pl=
+ane *plane,
+> =20
+>  	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE) =3D=3D 0) {
+>  		struct drm_rect damage;
+> -		struct drm_atomic_helper_damage_iter iter;
+> +		struct drm_atomic_helper_fb_damage_iter iter;
+> =20
+> -		drm_atomic_helper_damage_iter_init(&iter, old_state, new_state);
+> -		drm_atomic_for_each_plane_damage(&iter, &damage) {
+> +		drm_atomic_helper_fb_damage_iter_init(&iter, new_state);
+> +		drm_atomic_for_each_fb_damage(&iter, &damage) {
+>  			struct iosys_map dst[DRM_FORMAT_MAX_PLANES] =3D {
+>  				IOSYS_MAP_INIT_VADDR_IOMEM(priv->vram + gpu_addr),
+>  			};
 
-Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
-or its memory type manager doesn't use a ttm_tt.
+[Severity: Critical]
+Can this write past the end of priv->vram when the framebuffer is larger
+than priv->vram_size?
 
-ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
-exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
-export that instead.
+priv->vram_size is only checked in hibmc_mode_config_mode_valid(), never
+during framebuffer creation or in hibmc_plane_atomic_check().  Without
+clipping to new_state->src or checking new_state->visible, a local DRM
+master can commit an oversized framebuffer on a smaller or disabled CRTC.
 
-Patch and commit message was drafted using an LLM.
+drm_fb_memcpy() then writes user-controlled pixel data past the
+devm_ioremap_wc() mapping, causing a kernel page fault or corrupting
+adjacent vmalloc memory if FB_DAMAGE_CLIPS skips the guard page.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261124190954.47690-1-thomas.hellstrom@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpu/drm/ttm/ttm_bo_util.c |   20 ++++++++++++++++++++
- include/drm/ttm/ttm_bo.h          |   15 ++-------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
+[Severity: Medium]
+Does dropping old_state leave stale VRAM on screen when a disabled
+primary plane is re-enabled with FB_DAMAGE_CLIPS?
 
---- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-+++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-@@ -202,6 +202,26 @@ out_src_iter:
- }
- EXPORT_SYMBOL(ttm_bo_move_memcpy);
- 
-+/**
-+ * ttm_bo_move_null() - assign memory for a buffer object.
-+ * @bo: The bo to assign the memory to.
-+ * @new_mem: The memory to be assigned, or NULL.
-+ *
-+ * Free the current resource of @bo and assign @new_mem to it. If @new_mem is
-+ * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
-+ * &struct ttm_tt, if any, is unpopulated and destroyed.
-+ */
-+void ttm_bo_move_null(struct ttm_buffer_object *bo,
-+		      struct ttm_resource *new_mem)
-+{
-+	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
-+		ttm_bo_tt_destroy(bo);
-+
-+	ttm_resource_free(bo, &bo->resource);
-+	ttm_bo_assign_mem(bo, new_mem);
-+}
-+EXPORT_SYMBOL(ttm_bo_move_null);
-+
- static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
- {
- 	struct ttm_transfer_obj *fbo;
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -341,19 +341,8 @@ static inline void ttm_bo_assign_mem(str
- 	bo->resource = new_mem;
- }
- 
--/**
-- * ttm_bo_move_null - assign memory for a buffer object.
-- * @bo: The bo to assign the memory to
-- * @new_mem: The memory to be assigned.
-- *
-- * Assign the memory from new_mem to the memory of the buffer object bo.
-- */
--static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
--				    struct ttm_resource *new_mem)
--{
--	ttm_resource_free(bo, &bo->resource);
--	ttm_bo_assign_mem(bo, new_mem);
--}
-+void ttm_bo_move_null(struct ttm_buffer_object *bo,
-+		      struct ttm_resource *new_mem);
- 
- /**
-  * ttm_bo_unreserve
+hibmc_crtc_helper_funcs has no atomic_check requiring a primary plane,
+so userspace can disable and re-enable the plane on an already-active
+CRTC without triggering a modeset.  drm_atomic_helper_check_plane_damage()
+only clears fb_damage_clips on a modeset.
 
+Previously, drm_atomic_helper_damage_iter_init() compared old_state->src
+and forced a full upload when enabling a disabled plane.  Now only the
+partial damage clips are copied, leaving stale pixels outside the clips
+in priv->vram.
 
+[Severity: Medium]
+Will this now upload VRAM for invisible planes and disabled CRTCs?
+
+hibmc_plane_atomic_check() passes can_update_disabled =3D true and returns
+0 when !new_plane_state->visible, while the default commit_tail omits
+DRM_PLANE_COMMIT_ACTIVE_ONLY.  Previously,
+drm_atomic_helper_damage_iter_init() exited early when !new_state->visible.
+
+drm_atomic_helper_fb_damage_iter_init() ignores plane_state->visible and
+hibmc_plane_atomic_update() only guards on if (!fb).  An off-screen
+primary plane on an active CRTC now overwrites live scanout at gpu_addr
+0, and updates on a disabled CRTC do unnecessary PCIe MMIO copies.
+
+[Severity: Medium]
+Is copying the full unclipped framebuffer justified when hibmc does not
+implement hardware panning?
+
+hibmc_plane_atomic_update() hardcodes gpu_addr =3D 0 and writes 0 to
+HIBMC_CRT_FB_ADDRESS without reading new_state->src, so off-screen
+framebuffer regions can never be scanned out.
+
+For a framebuffer larger than the active CRTC mode (such as 1920x1200 on
+an 800x600 or 1024x768 mode), removing plane_src clipping copies 3x to
+4.8x more data over PCIe BAR0 MMIO on every unclipped frame with no
+panning benefit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216160334.6356=
+1-1-tzimmermann@suse.de?part=3D7
