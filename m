@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9959A606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:16:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B8A606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Q9mJv1cD
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Q13FgeyY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DB8A81123FF;
-	Wed, 16 Dec 2026 00:16:26 +0000 (UTC)
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com
- [165.173.180.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E435310E33F
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:16:19 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1797380175; cv=none; 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5594910E33F;
+	Wed, 16 Dec 2026 00:17:11 +0000 (UTC)
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com
+ [165.173.182.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D5DBF10E33F
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:17:05 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797380221; cv=none; 
  d=zohomail.com; s=zohoarc; 
- b=MT0V5ajvWxrXmv/0FFifYXC8vI1drW11Ds1rf9+lMbpW7yHs+g02WjFyyqR5GPHrKAoW+s8yVZrDxhj00TT+ABYF/IamyLiltuyE8x7mboZYkGvR2+4khvd0y6E7mfHbQhWPdnWcAa0+HgNjzQoFYPcerd1h3vT8V/xK9u73wNs=
+ b=ah4AQJBNCwXb3lEFYNkTU22eRgM/4Y5mbOZiE7ZsiqG1dvKYFBDo0V/DBeRNOCqVMwjp/NNnQAywpzAackWUBxpeI230uC8c5IU2p8DpgM/wRovUQiAcV9dZbyDggHAAcmg/yyqz/Y9aW8m9rKk+V4tJADLRxpWj6xeKBo2YSTU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1797380175;
+ s=zohoarc; t=1797380221;
  h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=M7KIjNVaY4reuiZMGxfOR2REQqy91qbF3eKMkeHJW7o=; 
- b=TpBi5QJTYt08J7N5ycftRhhZDEfIQUdw8KQMuH2y80jFlTsqx2T+ZSc7iS87rkNYtuYzsodKWxdTYteAtup60q/I5I6tUrSGKDMiLzhbzE8eAS3CvXwuVNcYXH8SZrATEFTLWHHzRhkETYED9jcb2LioW05X64tDpRfgMnXs2Fk=
+ bh=ANFcKEZlx25dXNH9KkhpqMfqUZqNad18Nb6sQAUAZfM=; 
+ b=D2sIGH09BhqP+X8GdT0it898/tIKyll+tEpv1lQjdgTgWgiPZpmDJMq6MFhb4vdhW0+YYXuSHEkI5/LUxkA2gBqn4elv+VjbsuBbb/foGE6THl4R38eVxQC4h7Hd+CWB3JecbPQ8z/HDszZNvXPyY703zfrT1KchU8NfTp6iafo=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
  dkim=pass  header.i=collabora.com;
  spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
  dmarc=pass header.from=<adrian.larumbe@collabora.com>
 DKIM-Signature: a=rsa-sha256;
- b=Q9mJv1cDsz0YidYwY6m2I3rtGh3E+35pvFI7ozruKBExilTdDnWC2BQ6O2Pb77T2M+bQxa/vjxYwZ5pHyaD4C2XVqf72p5Tr7cELk6uAr0svzo0V85SVKxKUZFZuL3ytOBzUEjPuWuHMcUlV272wd40BhxN/eEa0kg9wy9UChCo=;
+ b=Q13FgeyY99lyairGlKmR4bkRCtO7bwXTi54cHHhd1lbRIW1bTLh/iEJSWBbqmombnDkleRtd8y3lPVLIEX4fUpFwYB7Tk3jLJvDEMoURCOEOOd5RrxsT3YtagguJ558y/jU3EhL+5fGRGeVDqsaJQke81fZvo1EuREO0hL2T8/8=;
  c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=M7KIjNVaY4reuiZMGxfOR2REQqy91qbF3eKMkeHJW7o=;
+ bh=ANFcKEZlx25dXNH9KkhpqMfqUZqNad18Nb6sQAUAZfM=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797380173603510.6988584667673;
- Tue, 15 Dec 2026 16:16:13 -0800 (PST)
-Date: Wed, 16 Dec 2026 00:16:07 +0000
+Received: by smtp.zohomail.com with SMTPS id 1797380220331251.7145584969851;
+ Tue, 15 Dec 2026 16:17:00 -0800 (PST)
+Date: Wed, 16 Dec 2026 00:16:54 +0000
 From: =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>
 To: =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -48,16 +48,16 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Daniel Almeida <daniel.almeida@collabora.com>, 
  Alice Ryhl <aliceryhl@google.com>, kernel-dev@igalia.com,
  dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] drm/panfrost: Refuse to export WB_MMAP BOs
-Message-ID: <ayHYPtW2lyIVhBb-@sobremesa>
+Subject: Re: [PATCH v2 2/4] drm/panfrost: Use drm_gem_shmem_sync()
+Message-ID: <ayHYbMdE4IhpwnNZ@sobremesa>
 References: <20261122-pan-drop-dma-buf-hooks-v2-0-2ed42dce9db6@igalia.com>
- <20261122-pan-drop-dma-buf-hooks-v2-3-2ed42dce9db6@igalia.com>
+ <20261122-pan-drop-dma-buf-hooks-v2-2-2ed42dce9db6@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261122-pan-drop-dma-buf-hooks-v2-3-2ed42dce9db6@igalia.com>
+In-Reply-To: <20261122-pan-drop-dma-buf-hooks-v2-2-2ed42dce9db6@igalia.com>
 X-Zoho-Virus-Status: 1
 X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.355.45
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -81,53 +81,119 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Reviewed-by: Adrián Larumbe <adrian.larumbe@collabora.com>
 
 On 22.11.2026 19:14, Maíra Canal wrote:
-> When a buffer is shared through dma-buf, clients are expected to bracket
-> their CPU accesses with DMA_BUF_IOCTL_SYNC, but there's no way to ensure
-> they do. With WC mappings, there are no CPU cache lines to maintain, so
-> waiting on fences is enough. With WB mappings, a missed sync can leave
-> dirty cache lines behind, which may later be written back over data the
-> GPU produced for another client.
+> panfrost_gem_sync() walks the shmem sgt without holding the resv lock,
+> so the shrinker can purge a BO and free the sgt during the walk. It also
+> repopulates purged BOs, allocating memory the shrinker can no longer
+> reclaim.
 > 
-> To avoid this, don't allow WB_MMAP BOs to be shared. PanVK already keeps
-> WB_MMAP BOs private, so this makes the kernel follow the same policy.
+> The common helper drm_gem_shmem_sync() has the same functionality as
+> panfrost_gem_sync(), but it also handles the mentioned cases. Translate
+> the Panfrost UAPI sync type to the common shmem type and use the helper
+> instead.
 > 
-> Suggested-by: Faith Ekstrand <faith.ekstrand@collabora.com>
-> Suggested-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Fixes: 7be45f548976 ("drm/panfrost: Add a PANFROST_SYNC_BO ioctl")
 > Signed-off-by: Maíra Canal <mcanal@igalia.com>
 > ---
->  drivers/gpu/drm/panfrost/panfrost_gem.c | 4 ++++
->  include/uapi/drm/panfrost_drm.h         | 1 +
->  2 files changed, 5 insertions(+)
+>  drivers/gpu/drm/panfrost/panfrost_gem.c | 74 +++------------------------------
+>  1 file changed, 5 insertions(+), 69 deletions(-)
 > 
 > diff --git a/drivers/gpu/drm/panfrost/panfrost_gem.c b/drivers/gpu/drm/panfrost/panfrost_gem.c
-> index 8c0facd498d7..e5546b5755f8 100644
+> index 518f24549b9d..8c0facd498d7 100644
 > --- a/drivers/gpu/drm/panfrost/panfrost_gem.c
 > +++ b/drivers/gpu/drm/panfrost/panfrost_gem.c
-> @@ -391,6 +391,10 @@ panfrost_gem_prime_export(struct drm_gem_object *obj, int flags)
->  		.resv = obj->resv,
->  	};
+> @@ -555,84 +555,20 @@ int
+>  panfrost_gem_sync(struct drm_gem_object *obj, u32 type, u32 offset, u32 size)
+>  {
+>  	struct panfrost_gem_object *bo = to_panfrost_bo(obj);
+> -	struct drm_gem_shmem_object *shmem = &bo->base;
+> -	const struct drm_device *dev = shmem->base.dev;
+> -	struct sg_table *sgt;
+> -	struct scatterlist *sgl;
+> -	unsigned int count;
+> -
+> -	/* Make sure the range is in bounds. */
+> -	if (offset + size < offset || offset + size > shmem->base.size)
+> -		return -EINVAL;
+> -
+> -	/* Disallow CPU-cache maintenance on imported buffers. */
+> -	if (drm_gem_is_imported(&shmem->base))
+> -		return -EINVAL;
+> +	enum drm_gem_shmem_sync_type shmem_type;
 >  
-> +	/* WB_MMAP BOs can't be shared. */
-> +	if (to_panfrost_bo(obj)->wb_mmap)
-> +		return ERR_PTR(-EINVAL);
-> +
->  	return drm_gem_dmabuf_export(dev, &exp_info);
+>  	switch (type) {
+>  	case PANFROST_BO_SYNC_CPU_CACHE_FLUSH:
+> +		shmem_type = DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH;
+> +		break;
+>  	case PANFROST_BO_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE:
+> +		shmem_type = DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE;
+>  		break;
+> -
+>  	default:
+>  		return -EINVAL;
+>  	}
+>  
+> -	/* Don't bother if it's WC-mapped */
+> -	if (shmem->map_wc)
+> -		return 0;
+> -
+> -	/* Nothing to do if the size is zero. */
+> -	if (size == 0)
+> -		return 0;
+> -
+> -	sgt = drm_gem_shmem_get_pages_sgt(shmem);
+> -	if (IS_ERR(sgt))
+> -		return PTR_ERR(sgt);
+> -
+> -	for_each_sgtable_dma_sg(sgt, sgl, count) {
+> -		if (size == 0)
+> -			break;
+> -
+> -		dma_addr_t paddr = sg_dma_address(sgl);
+> -		size_t len = sg_dma_len(sgl);
+> -
+> -		if (len <= offset) {
+> -			offset -= len;
+> -			continue;
+> -		}
+> -
+> -		paddr += offset;
+> -		len -= offset;
+> -		len = min_t(size_t, len, size);
+> -		size -= len;
+> -		offset = 0;
+> -
+> -		/* It's unclear whether dma_sync_xxx() is the right API to do CPU
+> -		 * cache maintenance given an IOMMU can register their own
+> -		 * implementation doing more than just CPU cache flushes/invalidation,
+> -		 * and what we really care about here is CPU caches only, but that's
+> -		 * the best we have that is both arch-agnostic and does at least the
+> -		 * CPU cache maintenance on a <page,offset,size> tuple.
+> -		 *
+> -		 * Also, I wish we could do a single
+> -		 *
+> -		 *      dma_sync_single_for_device(BIDIR)
+> -		 *
+> -		 * and get a flush+invalidate, but that's not how it's implemented
+> -		 * in practice (at least on arm64), so we have to make it
+> -		 *
+> -		 *      dma_sync_single_for_device(TO_DEVICE)
+> -		 *      dma_sync_single_for_cpu(FROM_DEVICE)
+> -		 *
+> -		 * for the flush+invalidate case.
+> -		 */
+> -		dma_sync_single_for_device(dev->dev, paddr, len, DMA_TO_DEVICE);
+> -		if (type == PANFROST_BO_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE)
+> -			dma_sync_single_for_cpu(dev->dev, paddr, len, DMA_FROM_DEVICE);
+> -	}
+> -
+> -	return 0;
+> +	return drm_gem_shmem_sync(&bo->base, offset, size, shmem_type);
 >  }
 >  
-> diff --git a/include/uapi/drm/panfrost_drm.h b/include/uapi/drm/panfrost_drm.h
-> index 7831c48c59c0..2cc44591e82b 100644
-> --- a/include/uapi/drm/panfrost_drm.h
-> +++ b/include/uapi/drm/panfrost_drm.h
-> @@ -126,6 +126,7 @@ struct drm_panfrost_wait_bo {
->  
->  /* Valid flags to pass to drm_panfrost_create_bo.
->   * PANFROST_BO_WB_MMAP can't be set if PANFROST_BO_HEAP is.
-> + * Also, PANFROST_BO_WB_MMAP BOs can't be exported.
->   */
->  #define PANFROST_BO_NOEXEC	1
->  #define PANFROST_BO_HEAP	2
+>  void
 > 
 > -- 
 > 2.56.0
+
 
 Adrian Larumbe
