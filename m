@@ -2,46 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30B4606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B56606A320
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EATmDClx
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=XWQCHhr2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0DAFE112A8D;
-	Wed, 16 Dec 2026 16:10:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D74F0112A8D
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:10:06 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5BC0F62C7F;
- Wed, 16 Dec 2026 16:10:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03191F01566;
- Wed, 16 Dec 2026 16:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797437406;
- bh=z/445FpP8Th6Mirz+3o2cQre6xuBhavO3Luc8UDSX2k=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=EATmDClxiRxPUTgsC+DMTYV+tihnHV9vH5S9Rb/gkdXw213bbDUdk1LSU509cBC/a
- Ejtq8OtNQpI5I0oAYC5r+SVfP9czcnzQRdwTPgQs5kgfBtnD2hFT7TNhceG69cwuVF
- YjTzfP/cO+KjgARTTMWR6QZyi3cYQWXi91AL2rwNdF1OdD7mIAtscj0pzsup3oQCX7
- nnbGww3Y8Rzh/evL7bm8lpuTkumMs8ZmH7dUYSG7Gw86vbpR6SiMr6JYo5Ek2rsG9N
- TZmUzo8l3RW12lqH+pj23IlqaPIXQKNuPs21D8Qrxd1ZTFjFxuEyclBzOPoQ5rrv8K
- 4clh33f8on6Rg==
-Message-ID: <sashiko-outbox-273425@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 11/13] drm/tegra: rgb: Parameterize configuration
- based on bus flags and bus width
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216154956.405944-12-clamor95@gmail.com>
-References: <20261216154956.405944-1-clamor95@gmail.com>
- <20261216154956.405944-12-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 69BBE112A90;
+	Wed, 16 Dec 2026 16:11:30 +0000 (UTC)
+Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com
+ [165.173.180.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEB2A112A90;
+ Wed, 16 Dec 2026 16:11:24 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797437484; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=l3IELvQ72cE6HJt3/yauOpzfyMXiAPNp7yMxgbKspDeBo+Kw17pp42bSZtUToIPtjlWTvst0L8g/UlUhO2fLMG7v+ZUcd17PzDqKwkudX+ha2v2QllaxvR7Q9dBa9bT41Ryv4ShJjSqmePjbVCVpOkbvx/Ebwlvf98D7CDtKHJI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1797437484;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=SE+Aj1il7EyG74k8dof0ss2s66mxc36PEkRGRVLuLmY=; 
+ b=KaPVwXljlcw3Odhqaw+JetsAJZr27D3TzFMfzW+YgqzVRwbq+RIJcUgYElEUt7/uA8ksvWEN3TCrjCjbWU6wCfMApNwiCh/OhCDxNQ5sEqlGQBO1vA6mBH5CI4zEdK/sk3qrmRUgEvu5+zpY/TwzwruZiaH3dCT9F4cWFU7Bnd0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+ dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=XWQCHhr2vGuqKUzv1GN9mFKh/zYi1dhRce5GC5BUJMAEsY4jZdZ4IM91P9Cf1BmZtDx2YZXo2RUFgPmeCM+uGO3nue0vugW99Bat4amUrbjrRBO5l2dh7HhR9iQbSIM0YQhctQS+yF/HGrpfi9ua/F2TxdoSqlhxQk3rFuDpP6c=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=SE+Aj1il7EyG74k8dof0ss2s66mxc36PEkRGRVLuLmY=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797437483267108.87033288643329; 
+ Wed, 16 Dec 2026 08:11:23 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 2/2] drm/xe/guc: Replace direct pause_submit access
+Date: Wed, 16 Dec 2026 17:11:20 +0100
+Message-ID: <bfFoXIo2RKKjgylFJvYUWA@collabora.com>
+In-Reply-To: <sashiko-outbox-273407@kernel.org>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+ <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
+ <sashiko-outbox-273407@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:10:05 +0000
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,150 +56,141 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/tegra: rgb: default 24-bit bus-width breaks legacy 18-bit
-  panel depth
-- [Medium] drm/tegra: rgb: tegra_dc_rgb_probe() skips
-  tegra_output_remove() on error
-- [Medium] drm/tegra: rgb: tegra_rgb_encoder_enable() ignores bridge
-  timings bus flags
-- [Low] drm/tegra: rgb: unused linux/media-bus-format.h include added in
-  rgb.c
-- [Low] drm/tegra: rgb: comment in tegra_rgb_encoder_enable() inverts
-  check order
---
+On Wednesday, 16 December 2026 17:05:32 Central European Standard Time sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] drm/xe: direct sched.base.running dec breaks workqueue
+>   stop/start
+> - [High] drm/sched: unsynchronized wqueue_stop()/wqueue_start() race and
+>   UAF
+> - [Medium] drm/xe: patch order after pause_submit removal breaks XE
+>   build/bisect
+> - [Medium] drm/sched: drm_sched_is_stopped() returns false during
+>   teardown
+> --
+> 
+> commit 925c74acfbf835e0eb5efeff3323cb372c0f7ba2
+> Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> 
+> drm/xe/guc: Replace direct pause_submit access
+> 
+> This commit replaces Xe's direct write to sched.base.pause_submit in
+> guc_exec_queue_init() with atomic_dec_if_positive(&q->guc->sched.base.running)
+> after the removal of pause_submit from struct drm_gpu_scheduler.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+> > index 0b231228bde8b..f968b3e8a056b 100644
+> > --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> > +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> > @@ -2183,7 +2183,7 @@ static int guc_exec_queue_init(struct xe_exec_queue *q)
+> >  		INIT_LIST_HEAD(&q->multi_queue.link);
+> >  		mutex_lock(&group->list_lock);
+> >  		if (group->stopped)
+> > -			WRITE_ONCE(q->guc->sched.base.pause_submit, true);
+> > +			atomic_dec_if_positive(&q->guc->sched.base.running);
+> >  		list_add_tail(&q->multi_queue.link, &group->list);
+> >  		mutex_unlock(&group->list_lock);
+> >  	}
+> 
+> [Severity: High]
+> Does directly decrementing sched.base.running here leave work_run_job and
+> work_free_job enabled while running is 0?
+> 
+> Commit "drm/sched: Prevent wqueue from restarting during teardown" removed
+> the drm_sched_is_stopped() checks from drm_sched_run_job_queue() and
+> drm_sched_run_free_queue(), so stopping submission now relies on
+> drm_sched_wqueue_stop() pairing the 1 -> 0 transition with
+> disable_work_sync() on both work items.
+> 
+> When a secondary queue is created while group->stopped is true (for example
+> during job timeout handling), leaving the work items enabled causes three
+> regressions.  Jobs submitted to the new queue still run and send GuC
+> commands while the group is supposed to be stopped.
+> 
+> Later, xe_guc_exec_queue_group_start() calls drm_sched_wqueue_start(), which
+> transitions running 0 -> 1 and calls enable_and_queue_work() on work items
+> with a disable count of 0, triggering the disable count underflow
+> WARN_ONCE() in work_offqd_enable().
+> 
+> In addition, a subsequent drm_sched_wqueue_stop() such as
+> guc_exec_queue_stop() during a reset observes running == 0 and returns early
+> without draining work_run_job or work_free_job, allowing lockless
+> pending_list traversal via xe_sched_first_pending_job() to race with
+> drm_sched_free_job_work() for a use-after-free.
+> 
+> Should Xe use a DRM scheduler helper that keeps sched->running and the work
+> item disable counts synchronized rather than mutating sched->running
+> directly?
+> 
+> [Severity: Medium]
+> Does updating Xe in a separate commit after commit "drm/sched: Prevent
+> wqueue from restarting during teardown" break CONFIG_DRM_XE builds and
+> bisectability?
+> 
+> That earlier commit removes pause_submit from struct drm_gpu_scheduler
+> without updating guc_exec_queue_init(), so CONFIG_DRM_XE fails to compile at
+> that commit and cannot be backported standalone via its stable tag.
+> 
+> Migrating Xe off direct pause_submit access before removing the field (or
+> combining both changes in one commit) would keep the tree buildable at every
+> step.
+> 
+> [Severity: High]
+> In commit "drm/sched: Prevent wqueue from restarting during teardown" earlier
+> in this series, can concurrent drm_sched_wqueue_stop() and
+> drm_sched_wqueue_start() calls race on sched->running and permanently wedge
+> the scheduler?
+> 
+> In Xe, guc_exec_queue_timedout_job() schedules xe_gt_reset_async() (which
+> runs xe_guc_submit_stop() -> drm_sched_wqueue_stop() on gt->reset.worker)
+> and immediately jumps to rearm calling xe_sched_submission_start() ->
+> drm_sched_wqueue_start() on gt->ordered_wq:
+> 
+> CPU0 (gt->reset.worker)           CPU1 (gt->ordered_wq)
+> drm_sched_wqueue_stop()
+>   cmpxchg(&sched->running, 1, 0)
+>                                   drm_sched_wqueue_start()
+>                                     cmpxchg(&sched->running, 0, 1)
+>                                     enable_and_queue_work(...)
+>                                       <-- WARN_ONCE: disable underflow
+>   disable_work_sync(...)          <-- disable == 1 while running == 1
+> 
+> Because there is no mutual exclusion around the state transition and
+> disable_work_sync() / enable_and_queue_work(), work_run_job and
+> work_free_job end up with a disable count of 1 while sched->running is 1, so
+> subsequent drm_sched_wqueue_start() calls return early and the scheduler
+> stays stalled.
+> 
+> Concurrent drm_sched_wqueue_stop() callers also race: if CPU0 transitions
+> running 1 -> 0 and blocks in disable_work_sync(), a second caller sees
+> cmpxchg return 0 and returns immediately while work_run_job or work_free_job
+> is still executing, allowing guc_exec_queue_stop() to walk pending_list
+> locklessly while drm_sched_free_job_work() frees jobs (use-after-free).
+> 
+> [Severity: Medium]
+> Also in commit "drm/sched: Prevent wqueue from restarting during teardown",
+> should drm_sched_is_stopped() check atomic_read(&sched->running) <= 0
+> instead of !atomic_read(&sched->running)?
+> 
+> During teardown, drm_sched_fini() sets sched->running to -1 and leaves it
+> negative, so !(-1) evaluates to false.  Callers such as
+> xe_sched_process_msg_queue() then treat the tearing-down scheduler as active
+> and can still queue work_process_msg, while drm_sched_job_is_signaled() can
+> trigger a spurious WARN_ON(!drm_sched_is_stopped(job->sched)).
+> 
+> 
 
-commit db8c5119031d0cd095e9b9f7170120e3a02a8083
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+Note: if any of these are actual problems, then Xe is currently already
+broken because pause_submit wasn't SMP safe. Not sure why Xe needs to
+touch it at all here.
 
-drm/tegra: rgb: Parameterize configuration based on bus flags and bus width
 
-This commit reads the RGB endpoint bus-width property during probe to
-configure DC_DISP_DISP_COLOR_CONTROL, and applies pixel data sample edge
-and display enable polarities from bridge state input_bus_cfg.flags in
-tegra_rgb_encoder_enable().
 
-> diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-> index aed9705dbf53c..cf5f948615834 100644
-> --- a/drivers/gpu/drm/tegra/rgb.c
-> +++ b/drivers/gpu/drm/tegra/rgb.c
-> @@ -5,7 +5,9 @@
->   */
-> =20
->  #include <linux/clk.h>
-> +#include <linux/media-bus-format.h>
-
-[Severity: Low]
-Is <linux/media-bus-format.h> used anywhere in rgb.c?  No MEDIA_BUS_FMT_*
-definitions are referenced in this file.
-
-[ ... ]
-
-> @@ -117,12 +125,30 @@ static void tegra_rgb_encoder_enable(struct drm_enc=
-oder *encoder,
->  	crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_state->crtc);
->  	mode =3D &crtc_state->adjusted_mode;
-> =20
-> +	/*
-> +	 * Get bus flags from the bridge state. This is done here because the
-> +	 * encoder's atomic check is called before bridges, so the bridge cannot
-> +	 * set its bus_flags on encoder's atomic check callback.
-> +	 */
-
-[Severity: Low]
-Is this comment inverted?  In drm_atomic_helper.c:mode_fixup(),
-drm_atomic_bridge_chain_check() runs before the encoder's atomic_check
-callback, not after it.
-
-> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge);
-> +	if (bridge_state)
-> +		bus_flags =3D bridge_state->input_bus_cfg.flags;
-
-[Severity: Medium]
-Does this miss bridges that publish input bus flags through
-output->bridge->timings->input_bus_flags without implementing atomic_check?
-
-drm_atomic_bridge_propagate_bus_flags() never copies
-bridge->timings->input_bus_flags into bridge_state->input_bus_cfg.flags.
-For example, lvds-codec stores the DT pclk-sample polarity only in
-bridge->timings->input_bus_flags, so pclk-sample =3D <0> gets ignored in
-favor of the posedge default.
-
-Checking output->bridge->timings->input_bus_flags when non-NULL and
-non-zero would preserve those bridge timings.
-
-[ ... ]
-
-> @@ -224,8 +270,9 @@ static void tegra_dc_of_node_put(void *data)
-> =20
->  int tegra_dc_rgb_probe(struct tegra_dc *dc)
->  {
-> -	struct device_node *np;
-> +	struct device_node *np, *ep;
->  	struct tegra_rgb *rgb;
-> +	u32 bus_width =3D TEGRA_DEFAULT_BUS_WIDTH;
-
-[Severity: Medium]
-Does defaulting bus_width to 24 bits regress existing Tegra20/Tegra30
-boards that use legacy nvidia,panel bindings without an OF graph bus-width?
-
-Previously rgb.c did not write DC_DISP_DISP_COLOR_CONTROL, so after reset
-BASE_COLOR_SIZE stayed at 0 (BASE_COLOR_SIZE_666, 18-bit).  Boards such as
-tegra20-colibri-eval-v3.dts have no OF graph endpoint and use 6-bpc panels,
-so writing BASE_COLOR_SIZE_888 switches them to 24-bit output.
-
-Defaulting an absent bus-width to 18-bit (or leaving BASE_COLOR_SIZE
-untouched when bus-width is not specified) would keep DT backwards
-compatibility.
-
-[ ... ]
-
-> @@ -251,6 +298,27 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
->  	if (err < 0)
->  		return err;
-> =20
-> +	ep =3D of_graph_get_endpoint_by_regs(np, -1, -1);
-> +	if (ep) {
-> +		of_property_read_u32(ep, "bus-width", &bus_width);
-> +		of_node_put(ep);
-> +	}
-> +
-> +	switch (bus_width) {
-> +	case 16:
-> +		rgb->base_color_size =3D BASE_COLOR_SIZE_565;
-> +		break;
-> +	case 18:
-> +		rgb->base_color_size =3D BASE_COLOR_SIZE_666;
-> +		break;
-> +	case 24:
-> +		rgb->base_color_size =3D BASE_COLOR_SIZE_888;
-> +		break;
-> +	default:
-> +		WARN(1, "%u bus width not supported\n", bus_width);
-> +		return -EINVAL;
-> +	}
-
-[Severity: Medium]
-Does returning -EINVAL here skip tegra_output_remove(&rgb->output)?
-
-tegra_output_probe() has already succeeded above, acquiring non-devm
-resources (panel reference, DDC adapter, EDID, and any threaded HPD IRQ
-registered with dev_id =3D &rgb->output).
-
-Jumping to the remove label (or validating bus_width before
-tegra_output_probe()) would avoid leaking those resources and leaving a
-dangling IRQ dev_id after devres frees rgb on probe failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216154956.4059=
-44-1-clamor95@gmail.com?part=3D11
