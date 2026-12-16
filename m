@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF57D606A329
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60CE4606A68B
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MsFK8Xvk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g9Gu42b2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1ADEA10F922;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8742810F9F1;
 	Wed, 16 Dec 2026 05:45:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D57AB10F652;
- Wed, 16 Dec 2026 05:44:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E227410F728;
+ Wed, 16 Dec 2026 05:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797399883; x=1828935883;
+ t=1797399884; x=1828935884;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=55RmGc6Uu7x89MhgHxeectYOAlR1lrfKLrxiWcsYDG8=;
- b=MsFK8XvkUKofiBqS6W4qi8kqKC+udbVN7Fet5C8Gs9z6ukppxaupyH9x
- Gi3lD4k6NrlEGAkCWv3b+PU00/cbmxVDWExBNl+9nd/3YOGmFnKcL9QqH
- 8ea9y5hZ3DWuZi1AiD6plsCLCuUJnHD/bkyJ2uSnOJ2ZVYwWKYUG6ZZVI
- dkP17lurhIp9B44ShdPWnpURU7Qk2x1cdc1QdD5wmwxM8pSkZ88SFMYvy
- PogdZ7/FsQh8dDDkWepcpp7Ejk6/lD1Wi2nO15dPna0f7mb38NFYT+DPB
- PLOTrkmxcNtfIliTgyZ4j8roO98x7WHH+TuL3CGhLSDGcb52Ra0WCL2kM Q==;
-X-CSE-ConnectionGUID: O7oLbiHESXGOOCSiJEVHqw==
-X-CSE-MsgGUID: BRNHuVmUQjamNykMgmQbxA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354487"
+ bh=Pv5DWl/ryiJych5iMN8BAhqWskqw/oKJbnC3aUuLTH8=;
+ b=g9Gu42b2i4Y7sYpI80HKl9TiMvn8dmyFluURlUB1RDhUphdB+nXuGnbx
+ Hn46Gp+cx4Ba3F3EA4x9jymPU/HWlslQhKxJZjCgnbZWO9jOtJ4wI40Nf
+ rqUqxFhmGirVw6L61H3Kwc+JdN7aYvZPb3LkgIIE2TI9x9eFqndVVJ2xX
+ xuOw3vwswJ8iFXG6Hk9HYeDUhGPJXdhVPC4yMqDbJBWkpwFYpnJly8udA
+ jrjkokxoajp3njloqYPC2cmHwN0XkAT1qou+Bjeeni8pWKBVsX5+Nu2p5
+ 5A/7jZ3MaT1GRhZoSsGuPAvGCn71PoiQmMI37GJ2ogXSWNqlcrL3uOIID Q==;
+X-CSE-ConnectionGUID: jswSEJIcRfKDo5j2bHacWg==
+X-CSE-MsgGUID: qWi3uJF4R6OBQsYc+cZrQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354499"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354487"
+   d="scan'208";a="6354499"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  15 Dec 2026 21:44:36 -0800
-X-CSE-ConnectionGUID: 3hvZeTMIQyGmaXa1YiSjSA==
-X-CSE-MsgGUID: SVb5dTkxSuSi2b/6RS/ujA==
+X-CSE-ConnectionGUID: 0uP4jR/MTHGwukkYW2HQNA==
+X-CSE-MsgGUID: M1x684VfTtO+85b6WhRT/Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339185"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339191"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  15 Dec 2026 21:44:36 -0800
@@ -52,10 +52,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v9 04/29] drm/ttm: Introduce ttm_pool_alloc_iter for
- __ttm_pool_alloc()
-Date: Tue, 15 Dec 2026 21:44:04 -0800
-Message-Id: <20261216054429.1443990-5-matthew.brost@intel.com>
+Subject: [PATCH v9 06/29] drm/ttm/pool: Keep chunks self-aligned when resuming
+ an interrupted restore
+Date: Tue, 15 Dec 2026 21:44:06 -0800
+Message-Id: <20261216054429.1443990-7-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
@@ -82,31 +82,20 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__ttm_pool_alloc() walks the page orders in a single loop whose body is
-about to grow several defragmentation phases (reusing old pages, a move
-budget, out-of-lock preallocation and fault injection). Left inline these
-interleave into one deeply nested block of gotos and combinatorial
-conditionals that is hard to follow and extend.
+__ttm_pool_alloc() fills a tt with a non-increasing order walk starting
+at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
+in the tt. ttm_pool_restore_and_alloc() however may be interrupted
+(e.g. -EINTR from ttm_pool_restore_commit()) and later resume
+__ttm_pool_alloc() at a non-zero offset. The walk then restarts at
+MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
+place a large chunk at an unaligned offset (e.g. an order-9 chunk at
+offset 256 after an order-8 fallback).
 
-Factor the loop's working state into a struct ttm_pool_alloc_iter and
-pull the per-order page acquisition and order-fallback into small phase
-helpers, so the main loop reads as a short sequence of named steps. This
-is a pure refactor with no functional change; subsequent patches extend
-the iterator with their defrag phases rather than nesting more logic into
-the loop.
-
-v4:
- - Drop restore field from iterator (Niranjana)
-v5:
- - Drop kernel style comment (Sashiko)
-v7:
- - Drop page from iterator, return it from
-   ttm_pool_iter_acquire_page() (Natalie)
-v8:
- - Drop beneficial_order from the iterator with the removal of
-   TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED (Sashiko)
-v9:
- - Drop unused alloc field from the iterator (Sashiko)
+That is harmless today, but upcoming defragmentation support relies on
+chunks being self-aligned to borrow whole chunks from an old tt at the
+same offset. Cap the starting order by the alignment of the offset being
+resumed at, which keeps the invariant at negligible cost: at worst an
+interrupted restore misses a single larger order.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -124,179 +113,41 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 131 +++++++++++++++++++++++----------
- 1 file changed, 91 insertions(+), 40 deletions(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1753529b9a01..63b617bc888d 100644
+index 9ffe1fd7063e..bc40ded08496 100644
 --- a/drivers/gpu/drm/ttm/ttm_pool.c
 +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -862,16 +862,88 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
- 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
- }
- 
-+/*
-+ * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc() loop
-+ *
-+ * Bundles the immutable inputs and the mutable per-order state that the
-+ * allocation phase helpers share, so the main loop reads as a short sequence
-+ * of named phases rather than one deeply nested block.
-+ */
-+struct ttm_pool_alloc_iter {
-+	/* Immutable for the duration of the allocation. */
-+	struct ttm_pool *pool;
-+	struct ttm_tt *tt;
-+	const struct ttm_operation_ctx *ctx;
-+	gfp_t gfp_flags;
-+
-+	/* Mutated as the loop walks the orders. */
-+	unsigned int order;
-+	enum ttm_caching page_caching;
-+	bool allow_pools;
-+};
-+
-+/*
-+ * Acquire a single page for the current order. Tries a same-order pool page,
-+ * then a fresh system allocation.
-+ *
-+ * Returns the page, or NULL on failure.
-+ */
-+static struct page *ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
-+{
-+	struct ttm_pool_type *pt;
-+	struct page *p;
-+
-+	/* Try to allocate a page from a pool if one exists. */
-+	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
-+	if (pt && it->allow_pools) {
-+		p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
-+		if (p)
-+			return p;
-+	}
-+
-+	/*
-+	 * If that fails or previously failed, allocate from system. Note that
-+	 * this also disallows additional pool allocations using write-back
-+	 * cached pools of the same order.
-+	 */
-+	it->page_caching = ttm_cached;
-+	it->allow_pools = false;
-+	return ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
-+				   it->ctx->beneficial_reclaim_backoff);
-+}
-+
-+/*
-+ * The current order could not be satisfied. Lower it and retry. Chunks that end
-+ * up below the beneficial order are accounted as sub-optimal on commit.
-+ *
-+ * Returns 0 to retry the (lowered) order, or a negative errno.
-+ */
-+static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-+{
-+	if (!it->order)
-+		return -ENOMEM;
-+
-+	it->order--;
-+	it->page_caching = it->tt->caching;
-+	it->allow_pools = true;
-+
-+	return 0;
-+}
-+
- static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			    const struct ttm_operation_ctx *ctx,
- 			    struct ttm_pool_alloc_state *alloc,
- 			    struct ttm_pool_tt_restore *restore)
- {
--	enum ttm_caching page_caching;
-+	struct ttm_pool_alloc_iter it = {
-+		.pool = pool,
-+		.tt = tt,
-+		.ctx = ctx,
-+		.page_caching = tt->caching,
-+		.allow_pools = true,
-+	};
+@@ -962,6 +962,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		.page_caching = tt->caching,
+ 		.allow_pools = true,
+ 	};
++	pgoff_t off = tt->num_pages - alloc->remaining_pages;
++	unsigned int start_order = MAX_PAGE_ORDER;
  	gfp_t gfp_flags = GFP_USER;
  	pgoff_t caching_divide;
--	unsigned int order;
--	bool allow_pools;
  	struct page *p;
- 	int r;
+@@ -983,7 +985,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
  
-@@ -889,49 +961,28 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	else
- 		gfp_flags |= GFP_HIGHUSER;
+ 	it.gfp_flags = gfp_flags;
  
--	page_caching = tt->caching;
--	allow_pools = true;
--	for (order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
--	     alloc->remaining_pages;
--	     order = ttm_pool_alloc_find_order(order, alloc)) {
--		struct ttm_pool_type *pt;
-+	it.gfp_flags = gfp_flags;
- 
--		/* First, try to allocate a page from a pool if one exists. */
--		p = NULL;
--		pt = ttm_pool_select_type(pool, page_caching, order);
--		if (pt && allow_pools)
--			p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
--
--		/*
--		 * If that fails or previously failed, allocate from system.
--		 * Note that this also disallows additional pool allocations using
--		 * write-back cached pools of the same order. Consider removing
--		 * that behaviour.
--		 */
--		if (!p) {
--			page_caching = ttm_cached;
--			allow_pools = false;
--			p = ttm_pool_alloc_page(pool, gfp_flags, order,
--						ctx->beneficial_reclaim_backoff);
--		}
--		/* If that fails, lower the order if possible and retry. */
-+	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-+	     alloc->remaining_pages;
-+	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
-+		/* Acquire a page (pool / system) for this order. */
-+		p = ttm_pool_iter_acquire_page(&it);
- 		if (!p) {
--			if (order) {
--				--order;
--				page_caching = tt->caching;
--				allow_pools = true;
--				continue;
--			}
--			r = -ENOMEM;
--			goto error_free_all;
-+			r = ttm_pool_iter_lower_order(&it);
-+			if (r)
-+				goto error_free_all;
-+			continue;
- 		}
--		r = ttm_pool_page_allocated(pool, order, p, page_caching, alloc,
--					    restore);
+-	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
++	/*
++	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
++	 * the order walk below is non-increasing, so that holds as long as it
++	 * starts at an order @off is aligned to. @off is only non-zero when
++	 * resuming an interrupted restore, which would otherwise restart at
++	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
++	 */
++	if (off)
++		start_order = min_t(unsigned int, start_order, __ffs(off));
 +
-+		r = ttm_pool_page_allocated(pool, it.order, p, it.page_caching,
-+					    alloc, restore);
- 		if (r)
- 			goto error_free_page;
- 
- 		if (ttm_pool_restore_valid(restore)) {
--			r = ttm_pool_restore_commit(restore, tt->backup, ctx, alloc);
-+			r = ttm_pool_restore_commit(restore, tt->backup, ctx,
-+						    alloc);
- 			if (r)
- 				goto error_free_all;
- 		}
-@@ -947,7 +998,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	return 0;
- 
- error_free_page:
--	ttm_pool_free_page(pool, page_caching, order, p, false);
-+	ttm_pool_free_page(pool, it.page_caching, it.order, p, false);
- 
- error_free_all:
- 	if (tt->restore)
++	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
+ 	     alloc->remaining_pages;
+ 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
+ 		/* Acquire a page (pool / system) for this order. */
 -- 
 2.34.1
 
