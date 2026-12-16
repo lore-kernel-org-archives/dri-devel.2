@@ -2,81 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262DD606A336
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0856606A32D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D7A8TJKk
+	dkim=pass (1024-bit key, unprotected) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=gwbutT0Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 978E910E124;
-	Wed, 16 Dec 2026 10:00:17 +0000 (UTC)
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 878E41126A8
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:00:10 +0000 (UTC)
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4bd84319f38so12737995e9.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 02:00:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797415209; x=1798020009;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0wXvgEkFhQnkfAoVIT4+OMUpQBP8WlvCanfZ3wkv82Q=;
- b=D7A8TJKkKnO69pYDLYJIdYH6xh6tKNyaFVXQMtE1FfnsstNXl4oyCOJkml1T3TJTC5
- k/OGVaeY2qUB/AqVJNQw2HRw2v1fC5ttJ0vU0VIw8+qaxzrMKip/K4SQmJAkqvDPoaBy
- tTtwe0t8fsrprZKc0h7aw4+7oPrK5AUgGMzq/cpbEi2b0YANeK36lJ5KSb2Zk88IqYos
- pHRczbAcCXUSRAJGLKPNflZtTjnG/wzd8zC78yctIo7EhqAV+ne06inlj2cmn2uVzEXS
- sFyGUuvXQHKtsVGEnlmOIxQSf7hYgHmVq9kQTWy6DMEgr24WXsSXBA0ZRxMvTgRYGZ6d
- v6ZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415209; x=1798020009;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=0wXvgEkFhQnkfAoVIT4+OMUpQBP8WlvCanfZ3wkv82Q=;
- b=yA465v/jre+zUf3KQQsn6qtA6UyE+zguoWz5jlwuZlnYgKstan+U4uYcG6kW5R54B/
- yr3T96MuIrftS3g5h/tEBZtTue85+IPpbVqUc2Lf6bAH5mBGmX5oTwlmNmcyU7a32bkQ
- S845QFKzM2d0h0UK0k6yo7o2T2VxsQ+18M6qCX7NFt+o578Q/qaTMZ+k7yxKvhdwv6ka
- Ck242NrA/DpZF4bGMlXX//CQicN3k4WUyzG4dygmarNXoR/BztwNwaw2x+tBB2Ev7zYL
- KOzpXgGrkCSwlevYygiPLUX7yE0U+krSiuvIhF8tfbfDN1XMZnAKgFVTFBGpbo46Ru0x
- t8Qw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHlittlC7EHIxYLQfkQCm3zFNdjqG5JVCH2jd92A9X9zK4jejyBB7wO0XDRuVTGhX6olQRrVyd/jGA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHo+NFULWQz5RCvLXJdhxm9MDBLnFZgnlKifDCFIkuZTiFFEbZl
- eFFgpukMzEmpYiGQ5ffNyOoAV91upfKOFxqXwD9rqNQu8Sb3Yp/nxvVN34+hCbMmh9KqwLHrYJJ
- yhYtqKEY4yODAQSHMtg==
-X-Received: from wrry1.prod.google.com ([2002:adf:fa41:0:b0:4dd:ba26:dac9])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8519:b0:4bd:92a2:7456 with SMTP id
- 5b1f17b1804b1-4bd92e49c77mr35943505e9.32.1797415202236; 
- Wed, 16 Dec 2026 02:00:02 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:00:01 +0000
-In-Reply-To: <20261215150558.1359-1-kerem300yt@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2B7DF1124F9;
+	Wed, 16 Dec 2026 10:01:23 +0000 (UTC)
+Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B928A1124F9
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:01:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
+ s=altu2504; t=1797415200;
+ bh=NBYenWHYHsZwLdzYuanrk2tMkjgcJoTVrZwqemEISzE=;
+ h=From:Date:Subject:MIME-Version:Message-Id:To;
+ b=gwbutT0ZosJ/Dc/pxdIKAopcJCW5LP2C2uEdHzdsPQtn9an11Et1eLx1w2AmYRCna
+ 4bhLr5duLzsf+E5nYbameWE51v3rdVG9UtUDILzGnMrnk89xmeDbi7G4Zdo5IYUXrL
+ A9TSPVaB8WJ8t31xPC9yQcB6JoZBXXpWisB2yTtA=
+X-QQ-mid: esmtpsz11t1797415198t364a4b63
+X-QQ-Originating-IP: EXyJrtVpKrCRVsYh+95yEYkQhkjFHSbnO1cvxn+novQ=
+Received: from [127.0.1.1] ( [58.22.7.114]) by bizesmtp.qq.com (ESMTP) with 
+ id ; Wed, 16 Dec 2026 17:59:56 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2416611850065881258
+From: Chaoyi Chen <kernel@airkyi.com>
+Date: Wed, 16 Dec 2026 17:59:55 +0800
+Subject: [PATCH] drm/rockchip: vop2: Fix gamma LUT update on rk3576
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261215150558.1359-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261216100001.652348-1-aliceryhl@google.com>
-Subject: Re: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers as
- inline
-From: Alice Ryhl <aliceryhl@google.com>
-To: Kerem KIRMACI <kerem300yt@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, Sumit Semwal <sumits@kernel.org>, 
- "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, 
- Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- "=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, 
- Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>,
- "=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>,
- linux-media@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-rk3576-gamma-v1-1-79504fa23ac5@rock-chips.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3aJsY1NzM930xNzcRF1jA3PTZAtjwyRjQ0sloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loA3kjzaXAAAAA=
+X-Change-ID: 20261216-rk3576-gamma-3075c831b319
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MMnP0fEUKo/hf9P41wr8EK/Dj2qZa8TWsX0iQGHlWyEVM7oEzopiQJpw
+ TzJWyDQvcCHycnbOut4feNtaBZZ88sAjzv687uO5oS5SqoQuAey7iIdaE6erCcFudoVXy4X
+ Zc7m6FYFwKbLztPlyBA3v0JuxEDPBwWbuePMKt6oKyvbmtUUjrOdG0s5DKJRBxfMybwrNci
+ Z2Tgwo0Ywj5dFruvgZy3fEG3irTyWIbvsMoVBxT2t5f9UcukASf27LLHuXlk2I7GcQ6JRDQ
+ UsRpPCYH5ioDF3XSp/sKF54I0XmGogTUCtHm+4BKa1K+sjTdjKCYklR83zp0z+N2Nu50EiO
+ KictYw9jV2erLNBkfs6egHQIIdej74QmEdN60p34wYGt2yGONE6olAVSBsHXI0e4014uwi9
+ bAdaIKBzhw2f/tOW2hY0dx5vglch+vVYjWdxbfJe6tV6Q9PVMEYrrhMbUAt9yG6ACQL6kQU
+ CRLMXWf2oWNCbGqvqgBGVJKVbK5Ed5WHylM0StLVW2S+ZM4+uZd7MOuRjGZKA/Kb6HBBRx0
+ NaPvxVzlmyyX6Ydb4w5wMKSIlkXBfkb4dIimchaBXYAeYKwkMfx4Z74hEp24LVIK1sB6SPR
+ 11/W1D1fUBRfCQIKTJdeL/d0yxieOE9KfbgH0rV1ymwZlZYDIMB+LNMZVo15R5g9vNR5zqW
+ oMJfnMJJtQTOJtf2xg+hxbIGv9MHSBMZYLph7u8DhMdUm9JIK4fqIlmpduNa80JrTnrM5GM
+ 3jFJTv7L1rFSTXwqQ7eHITa5sxQWQDf/IHjhmDd+CnrAFxSRF9gNLvnIC5Lcftvbuz+61S4
+ giqG9CBA9r+BuqeB7+9VtMzRRmXJLrhCB8am1H0+5vh8eHxfcIvf13yVjKoS6WgH7qc+mYX
+ 5vEDzZ9wrO8cmDCILtrKAMpJ113jKnVSudlcy4XH8oXXUajmYbSLVB+lCiybQMdn4d3Aeq+
+ obtntMidk2rjsC10e3PkIKM29EysMdParQQFICkdZcM7TiYbbg3bkJpyO
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,41 +78,54 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 06:05:58PM +0300, Kerem KIRMACI wrote:
-> When building the kernel with CONFIG_RUST=y using the kernel.org
-> llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-> trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
->
->   - Fence::lock
->   - Fence::as_raw
->   - <FenceGuard as Drop>::drop
->   - <Fence as AlwaysRefCounted>::inc_ref
->   - <Fence as AlwaysRefCounted>::dec_ref
->
-> These methods are thin wrappers around C dma_fence functions
-> (dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
-> dma_fence_unlock_irqrestore) or trivial field accessors, while callers
-> such as Fence::is_signaled() and Fence::seqno() are already marked
-> as `#[inline]`.
->
-> Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
-> underlying C functions directly without going through Rust wrapper
-> trampolines.
->
-> After applying this patch, running
-> `nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
-> produces no output.
->
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Link: https://github.com/Rust-for-Linux/linux/issues/1145
-> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+On rk3576, LUT_PORT_SEL register has a write mask, so we need to set
+it at the same time when writing.
+
+Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+---
+It seems KDE Plasma likes to use an Identity LUT on my machine,
+which would cause incorrect color output before this patch.
+
+Sorry I didn't catch this earlier.
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..704537aa9d24 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -1615,8 +1615,12 @@ static void vop2_crtc_atomic_set_gamma_seamless(struct vop2 *vop2,
+ 						struct vop2_video_port *vp,
+ 						struct drm_crtc *crtc)
+ {
+-	vop2_writel(vop2, RK3568_LUT_PORT_SEL,
+-		    FIELD_PREP(RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL, vp->id));
++	u32 sel = FIELD_PREP(RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL, vp->id);
++
++	if (vop2->version == VOP_VERSION_RK3576)
++		sel |= RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL << 16;
++
++	vop2_writel(vop2, RK3568_LUT_PORT_SEL, sel);
+ 	vop2_vp_dsp_lut_enable(vp);
+ 	vop2_crtc_write_gamma_lut(vop2, crtc);
+ 	vop2_vp_dsp_lut_update_enable(vp);
+
+---
+base-commit: a9083f011185065cf8a5118ee16750175cf130a3
+change-id: 20261216-rk3576-gamma-3075c831b319
+
+Best regards,
+--  
+Chaoyi Chen <chaoyi.chen@rock-chips.com>
+
