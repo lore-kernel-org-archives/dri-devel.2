@@ -2,46 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CE1606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85978606A329
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyFqFRa+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS9/JkIP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 612FB112A95;
-	Wed, 16 Dec 2026 16:08:50 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B1F77112A6B
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:08:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E454E112A6B;
+	Wed, 16 Dec 2026 16:09:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E627910EA22;
+ Wed, 16 Dec 2026 16:09:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7CAE945809;
- Wed, 16 Dec 2026 16:08:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282B11F00936;
- Wed, 16 Dec 2026 16:08:44 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 222AA62C89;
+ Wed, 16 Dec 2026 16:09:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797437359;
+ b=BqMB/Ef9AEl6ISWsXXfG7/eh7CJtqp1viWJI2lN2Bkk7DpSiNiBtVPb/M0cj4+oq/Qy2
+ m0gGqlp2jA4KL/KKuRTlyLIYfsRHFrWDZnY/J1swn0rHKwoyIiZUSXb9qIUH31ztwhpZl
+ BP59ARtcPkDrCOCQ2T8x4ZYJuYOvyO4mJQipOy3Me+QJ2xuVMKi3fwGtxksAMjfI63F2n
+ /A5SxelL8KtHl2h/K93wuy8NTv9Lsi5tzNHgNJmdfgkaufibbdzvMwS2NdJ7pYpQdXgHE
+ mn0GDaLMszAIlZ5DwudmBoWWQ0gXZcurYzP0l6SDj3aW+8McliU3crWEDI08l6jKvEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797437359;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=86s4eyqAAtdqvPOUhofveE24/uughzGes4HiF+ihzNk=;
+ b=I17zorUrc7PfCnYC0m140hppkFxYHoudlemeAnWSrIFQLrJc0+4Sixv4ywm7CA9J78M/
+ jYDQGcu//vQG96Y6LtOSDUjyalmXr4cNDxrVaoO97GzPgwDQngykNpdkUIJX0kwe8dkNy
+ +ta2dJg5gKOzvo2jv+sp7+ETHaXN+1gm5SGPEX8vOY3A+YlSX/cLTUZX4QGG7wLDARNhf
+ GWOEx1i2zlQcT9krN8SAVLkw6a8ROmWwDBNurhQSxdJMU3Ql2Srg3+Phbkc5SbOmH+Gab
+ CqdACod0rX5faUGVV06gPWBv0gTIhpvWJNmfU16MDS9HHs0RTZDFRWu9FvJSVsINCQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D97ED1F0156C;
+ Wed, 16 Dec 2026 16:09:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797437324;
- bh=XuyMUP+FBpmb4cl3ez0/Q8wSl76fywI5tNL7O6KopSk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=PyFqFRa+MmNIFM94Vika+1apKVVfqhrARiRIX6Jps7QJzF/VM+x41DBB/jDiwKKMB
- jEczM4uqtsSwgu1MOfUn2PID+vtOd6wyK3GiV431sA074oPmzNFGdZsxkIIZYSUHOs
- zG7r2XmopDl76BzTPrdjlt5EK4DBH2s4ZB7weJ/zv5nghcraeytVPctlNtCY+Ma2NG
- LXirV8QLS45/QAdDHEfht9shWvfrYAArTR5HTwNOIoEIOPZsGQhEtkyNU/W8YQExPV
- 1eb5cpAoUHwXpfSYId1zoAKcjMBMQpb4bT9vTW508CTK6DvFrthacuSBT22s/YdKEw
- jszXrOysVlm3w==
-Message-ID: <sashiko-outbox-273418@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 01/13] drm: Add MIPI DBI bus support for MIPI DBI
- Type A and B
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216154956.405944-2-clamor95@gmail.com>
-References: <20261216154956.405944-1-clamor95@gmail.com>
- <20261216154956.405944-2-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797437359;
+ bh=86s4eyqAAtdqvPOUhofveE24/uughzGes4HiF+ihzNk=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=cS9/JkIP+fyJf/fqQIlBniF6WVgJfTqLVuK3fvzkpMqwEBMrxNu7JibBZM4JT6ChQ
+ 7c2jshwpex0Hc4fofgn/Bt3qstI2Mprp/3FhImRTZgRwTdLyOK1ZToIOkIvohIXpj7
+ fCjAo2Z0aAHdY4UIpaGC+2QA950572D/64DYkeDZMcTSP7Pz+x1BngAqKGsyonHCpD
+ dhuqVItBrIiPjYBCSbppieymiKEWONNHROgyxZRphCBLN7Ow7qCVD/stZE6MTIP4b3
+ e8jxDp2Ac7Yg3dpM9Okb9oHySHiWjuL62MXGBZ4YxMzhereT4YIIEqdlaFYg8Pd7/5
+ QAwwAb4aS6SRw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 6D94C547E4;
+ Wed, 16 Dec 2026 16:09:18 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?=
+ <devnull+erenozen.protonmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 19:09:17 +0300
+Subject: [PATCH] drm/amd/display: Route DDC over AUX on links without a DDC pin
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:08:43 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-ddc-aux-no-pin-v1-1-e2738facee38@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MTQqAIBAG0KsM37qBFPrBq0QL07FmY6EUQXT3o
+ HeA96BKUalw9KDIpVX3DEemIYTN51VYIxzBtrY31vQcY2B/3px3PjSz7QY/+iWlEBIawlEk6f2
+ H0/y+H1EX4ZRgAAAA
+X-Change-ID: 20261216-ddc-aux-no-pin-257a8abffccf
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Mario Limonciello <superm1@kernel.org>, 
+ James Lin <PingLei.Lin@amd.com>, Chenyu Chen <chen-yu.chen@amd.com>, 
+ ChiaHsuan Chung <chiahsuan.chung@amd.com>, Wayne Lin <Wayne.Lin@amd.com>, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797437357; l=11842;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=b6pwqGfyypzO4GE+i8chFGzw5zSyrDvzQijY5wztoWg=;
+ b=Il+6cICJuxtco5FI7OIuHGTCR15KQpq5wMJC3n5hgCA/yW60dnF48ORw7SKoyr8UE45dEYk4b
+ pddQJtlH9zXBseOK+qqUWyE0WdI9YuK0vxvEONhAXgzLgRKhVy8N2ct
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,139 +100,310 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: erenozen@protonmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] drm: commit message describes nonexistent DBI host registration
-  and ops
-- [Low] drm: OF-only drm_mipi_dbi_bus coupled to CONFIG_DRM_MIPI_DBI
-- [Low] drm: mipi_dbi_write_buffer_multi() drops cmd from log and uses
-  EXPORT_SYMBOL
-- [Low] drm: undocumented host->dbi->cmdlock init requirement in MIPI
-  DBI bus API
---
+From: Eren Özen <erenozen@protonmail.com>
 
-commit a24a81bcdbf782bf111bab92e689b7a4a24882a3
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+Commit 04df54016a88 ("drm/amd/display: Guard connector I2C transfer
+without DDC pin") moved the ddc_pin check to the top of
+amdgpu_dm_i2c_xfer(), in front of the routing of DDC to native DP
+sinks over the AUX channel. That avoids the NULL dereference of
+ddc_service->link in the dm_test_i2c_xfer_no_ddc_pin() KUnit test, but
+it also stops the AUX routing on links that have no DDC pin.
 
-drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+The AUX path does not use the DDC pin. dm_dp_aux_transfer() goes
+through link_aux_transfer_raw(), which sends AUX through DMUB or the
+link's AUX instance on links without one. Userspace can already reach
+that path through the connector's "AMDGPU DM aux hw bus N" adapter.
 
-This commit adds a Linux driver model bus, peripheral registration API,
-and multi-command write helpers for MIPI DBI Type A and Type B parallel
-display interfaces.
+ddc_service_construct() leaves ddc_pin NULL on USB4 DPIA links, on
+force_to_use_aux links and when the VBIOS has no i2c record for the
+connector. On those links the connector's "ddc" bus returns -EIO
+again, so DDC/CI through it stops working. fwupd uses that bus for
+DDC/CI, which is why the AUX routing was added.
 
-> DBI hosts are registered by their respective drivers. During
-> registration, DBI peripherals are created from the device tree nodes
-> provided by the host.
->
-> DBI hosts expose operations that can be used by peripheral drivers to
-> access associated devices.
+Move the ddc_pin check back below the AUX routing, in front of the
+hardware i2c path only. Links with a DDC pin behave as before, and
+non-DP sinks on links without one still get -EIO. Every non-OEM
+adapter has a link, so give the fake ddc_service in
+dm_test_i2c_xfer_no_ddc_pin() a zeroed one.
 
-[Severity: Low]
-Does this description match the implemented API?  There is no host
-registration API here; host drivers register individual peripheral
-devices directly from a device tree node via
-devm_mipi_dbi_device_register().  Likewise, struct mipi_dbi_host_ops
-only provides attach and detach callbacks, while command transport goes
-through host->dbi->command via mipi_dbi_write_buffer_multi().
+Add KUnit tests: a DP sink is served over AUX with and without a DDC
+pin. Without a DDC pin, an HDMI sink, a missing sink and an AUX bus
+that is not set up get -EIO.
 
-> diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-> index 2c6bc093a923a..880f0dc930b85 100644
-> --- a/drivers/gpu/drm/Makefile
-> +++ b/drivers/gpu/drm/Makefile
-> @@ -166,7 +166,7 @@ obj-$(CONFIG_DRM_KMS_HELPER) +=3D drm_kms_helper.o
-> =20
->  obj-y			+=3D tests/
-> =20
-> -obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o
-> +obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o drm_mipi_dbi_bus.o
->  obj-$(CONFIG_DRM_MIPI_DSI) +=3D drm_mipi_dsi.o
+Fixes: 04df54016a88 ("drm/amd/display: Guard connector I2C transfer without DDC pin")
+Link: https://lore.kernel.org/all/20261125065631.3889665-16-chen-yu.chen@amd.com/
+Link: https://lore.kernel.org/all/20261118-superm1-amdgpu-ddc-v4-1-539eaeb4edd7@kernel.org/
+Cc: Mario Limonciello <superm1@kernel.org>
+Cc: James Lin <PingLei.Lin@amd.com>
+Cc: Chenyu Chen <chen-yu.chen@amd.com>
+Cc: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Cc: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
+---
+Mario, if you would rather fold this into a v5, that is fine with me.
+I raised the lost routing in my reply to [PATCH 15/27]
+"drm/amd/display: Guard connector I2C transfer without DDC pin" and in
+the DDC v4 thread (see the Link: tags).
 
-[Severity: Low]
-Should drm_mipi_dbi_bus.o have its own Kconfig option depending on OF?
-CONFIG_DRM_MIPI_DBI has no OF dependency and selects DRM_KMS_HELPER for
-the Type C SPI helpers, whereas drm_mipi_dbi_bus.c relies on
-of_driver_match_device and of_device_is_available().
+In amd-staging-drm-next the fixed commit is 1773bd25a4b2.
 
-When CONFIG_DRM_MIPI_DBI=3Dy and CONFIG_OF=3Dn, this still runs
-mipi_dbi_bus_init() at subsys_initcall and registers a non-functional
-mipi-dbi bus.  When CONFIG_DRM_MIPI_DBI=3Dm, a single Kconfig symbol also
-produces two separate modules (drm_mipi_dbi.ko and drm_mipi_dbi_bus.ko),
-and Type A/B drivers are forced to pull in DRM_KMS_HELPER and the Type C
-SPI helpers.  A separate symbol (similar to CONFIG_DRM_DISPLAY_DP_AUX_BUS)
-would avoid coupling the two.
+I ran the amdgpu_dm KUnit suite (UML): 1972/1972 pass. Without the
+amdgpu_dm_connector.c hunk, the new no-pin DP test fails with -EIO.
+I don't have USB4 DPIA or force_to_use_aux hardware, so I could not
+test it on a real link.
 
-> diff --git a/drivers/gpu/drm/drm_mipi_dbi_bus.c b/drivers/gpu/drm/drm_mip=
-i_dbi_bus.c
-> new file mode 100644
-> index 0000000000000..3362b5d4cd5a6
-> --- /dev/null
-> +++ b/drivers/gpu/drm/drm_mipi_dbi_bus.c
+AI note: prepared with help from Claude (claude-opus-5-5); reviewed
+and tested by me.
+---
+ .../amd/display/amdgpu_dm/amdgpu_dm_connector.c    |   8 +-
+ .../amdgpu_dm/tests/amdgpu_dm_connector_test.c     | 170 +++++++++++++++++++++
+ 2 files changed, 175 insertions(+), 3 deletions(-)
 
-[ ... ]
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 362a3c6ce7e3..3d490d79f663 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3515,9 +3515,6 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 	int i;
+ 	int result = -EIO;
+ 
+-	if (!ddc_service->ddc_pin)
+-		return result;
+-
+ 	if (!i2c->oem) {
+ 		struct dc_link *link = ddc_service->link;
+ 		struct amdgpu_dm_connector *aconnector = link->priv;
+@@ -3527,6 +3524,8 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 		 * channel; the physical i2c pins only reach DVI/HDMI sinks
+ 		 * (e.g. DP++ with a passive adapter).  Route accordingly so
+ 		 * the connector's single "ddc" bus works for either sink.
++		 * This must come before the ddc_pin check: USB4 DPIA and
++		 * force_to_use_aux links have no DDC pin, only AUX.
+ 		 */
+ 		if (aconnector && link->local_sink &&
+ 		    dc_is_dp_signal(link->local_sink->sink_signal) &&
+@@ -3534,6 +3533,9 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 			return i2c_transfer(&aconnector->dm_dp_aux.aux.ddc, msgs, num);
+ 	}
+ 
++	if (!ddc_service->ddc_pin)
++		return result;
++
+ 	cmd.payloads = kzalloc_objs(struct i2c_payload, num);
+ 
+ 	if (!cmd.payloads)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+index 5b0f41d0d5e3..9437490f2466 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+@@ -6489,6 +6489,8 @@ static void dm_test_i2c_xfer_no_ddc_pin(struct kunit *test)
+ 	KUNIT_ASSERT_NOT_NULL(test, i2c);
+ 	ddc = kunit_kzalloc(test, sizeof(*ddc), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, ddc);
++	ddc->link = kunit_kzalloc(test, sizeof(*ddc->link), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ddc->link);
+ 
+ 	i2c->ddc_service = ddc;
+ 	i2c_set_adapdata(&i2c->base, i2c);
+@@ -6632,6 +6634,170 @@ static void dm_test_i2c_xfer_rejects_addr_above_7bit(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&ctx->i2c->base, msgs, 2), -EINVAL);
+ }
+ 
++/* Fake DP AUX i2c bus that records the transfers routed to it. */
++static int dm_test_i2c_aux_xfers;
++static struct i2c_msg *dm_test_i2c_aux_msgs;
++static int dm_test_i2c_aux_num;
++
++static int dm_test_i2c_aux_xfer(struct i2c_adapter *adap,
++				struct i2c_msg *msgs, int num)
++{
++	dm_test_i2c_aux_xfers++;
++	dm_test_i2c_aux_msgs = msgs;
++	dm_test_i2c_aux_num = num;
++	return num;
++}
++
++static const struct i2c_algorithm dm_test_i2c_aux_algo = {
++	.master_xfer = dm_test_i2c_aux_xfer,
++};
++
++static void dm_test_i2c_aux_lock_bus(struct i2c_adapter *adap, unsigned int flags) {}
++
++static void dm_test_i2c_aux_unlock_bus(struct i2c_adapter *adap, unsigned int flags) {}
++
++static const struct i2c_lock_operations dm_test_i2c_aux_lock_ops = {
++	.lock_bus = dm_test_i2c_aux_lock_bus,
++	.unlock_bus = dm_test_i2c_aux_unlock_bus,
++};
++
++/*
++ * Build the adapter of a link whose connector has the fake DP AUX i2c bus
++ * above and a sink with @signal attached. Without @has_pin the ddc_service has
++ * no ddc_pin, as on USB4 DPIA and force_to_use_aux links.
++ */
++static struct amdgpu_i2c_adapter *
++dm_test_i2c_aux_setup(struct kunit *test, enum signal_type signal, bool has_pin)
++{
++	struct amdgpu_dm_connector *aconnector;
++	struct amdgpu_i2c_adapter *i2c;
++	struct ddc_service *ddc;
++	struct dc_link *link;
++	struct dc_sink *sink;
++
++	i2c = kunit_kzalloc(test, sizeof(*i2c), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, i2c);
++	ddc = kunit_kzalloc(test, sizeof(*ddc), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ddc);
++	link = kunit_kzalloc(test, sizeof(*link), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, link);
++	sink = kunit_kzalloc(test, sizeof(*sink), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, sink);
++	aconnector = kunit_kzalloc(test, sizeof(*aconnector), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, aconnector);
++	if (has_pin) {
++		ddc->ddc_pin = kunit_kzalloc(test, sizeof(*ddc->ddc_pin), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, ddc->ddc_pin);
++	}
++
++	aconnector->dm_dp_aux.aux.ddc.algo = &dm_test_i2c_aux_algo;
++	aconnector->dm_dp_aux.aux.ddc.lock_ops = &dm_test_i2c_aux_lock_ops;
++	sink->sink_signal = signal;
++	link->local_sink = sink;
++	link->priv = aconnector;
++	ddc->link = link;
++	i2c->ddc_service = ddc;
++	i2c_set_adapdata(&i2c->base, i2c);
++
++	dm_test_i2c_aux_xfers = 0;
++	dm_test_i2c_aux_msgs = NULL;
++	dm_test_i2c_aux_num = 0;
++
++	return i2c;
++}
++
++/**
++ * dm_test_i2c_xfer_no_ddc_pin_dp_sink_uses_aux - Test AUX routing without a DDC pin
++ * @test: The KUnit test context
++ *
++ * USB4 DPIA and force_to_use_aux links have no DDC pin. DDC to a native DP
++ * sink on such a link must still go over the connector's DP AUX i2c bus
++ * instead of failing with -EIO.
++ */
++static void dm_test_i2c_xfer_no_ddc_pin_dp_sink_uses_aux(struct kunit *test)
++{
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_DISPLAY_PORT, false);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), 1);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 1);
++	KUNIT_EXPECT_PTR_EQ(test, dm_test_i2c_aux_msgs, &msg);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_num, 1);
++}
++
++/**
++ * dm_test_i2c_xfer_ddc_pin_dp_sink_uses_aux - Test AUX routing with a DDC pin
++ * @test: The KUnit test context
++ *
++ * A link with a DDC pin still sends DDC to a native DP sink over AUX.
++ */
++static void dm_test_i2c_xfer_ddc_pin_dp_sink_uses_aux(struct kunit *test)
++{
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_DISPLAY_PORT, true);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), 1);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 1);
++	KUNIT_EXPECT_PTR_EQ(test, dm_test_i2c_aux_msgs, &msg);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_num, 1);
++}
++
++/**
++ * dm_test_i2c_xfer_no_ddc_pin_hdmi_sink_fails - Test a non-DP sink without a DDC pin
++ * @test: The KUnit test context
++ *
++ * A non-DP sink needs the physical DDC pins. Without a DDC pin the transfer
++ * must fail with -EIO and must not be sent over AUX.
++ */
++static void dm_test_i2c_xfer_no_ddc_pin_hdmi_sink_fails(struct kunit *test)
++{
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_HDMI_TYPE_A, false);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), -EIO);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 0);
++}
++
++/**
++ * dm_test_i2c_xfer_no_ddc_pin_no_aux_fails - Test no AUX route without a DDC pin
++ * @test: The KUnit test context
++ *
++ * Without a DDC pin, a DP link whose AUX i2c bus is not set up yet or that
++ * has no sink (e.g. an MST root) cannot send DDC: the transfer fails with
++ * -EIO.
++ */
++static void dm_test_i2c_xfer_no_ddc_pin_no_aux_fails(struct kunit *test)
++{
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_DISPLAY_PORT, false);
++	struct dc_link *link = i2c->ddc_service->link;
++	struct amdgpu_dm_connector *aconnector = link->priv;
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	aconnector->dm_dp_aux.aux.ddc.algo = NULL;
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), -EIO);
++
++	aconnector->dm_dp_aux.aux.ddc.algo = &dm_test_i2c_aux_algo;
++	link->local_sink = NULL;
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), -EIO);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 0);
++}
++
+ /* Fake ddc_service chain for amdgpu_dm_create_i2c() tests. */
+ struct dm_test_create_i2c_ctx {
+ 	struct ddc_service *ddc;
+@@ -11228,6 +11394,10 @@ static struct kunit_case amdgpu_dm_connector_tests[] = {
+ 	KUNIT_CASE(dm_test_i2c_xfer_oem_no_device),
+ 	KUNIT_CASE(dm_test_i2c_xfer_rejects_ten_bit_addr),
+ 	KUNIT_CASE(dm_test_i2c_xfer_rejects_addr_above_7bit),
++	KUNIT_CASE(dm_test_i2c_xfer_no_ddc_pin_dp_sink_uses_aux),
++	KUNIT_CASE(dm_test_i2c_xfer_ddc_pin_dp_sink_uses_aux),
++	KUNIT_CASE(dm_test_i2c_xfer_no_ddc_pin_hdmi_sink_fails),
++	KUNIT_CASE(dm_test_i2c_xfer_no_ddc_pin_no_aux_fails),
+ 	/* amdgpu_dm_create_i2c */
+ 	KUNIT_CASE(dm_test_create_i2c_oem),
+ 	KUNIT_CASE(dm_test_create_i2c_hw_bus),
 
-> +struct mipi_dbi_device *
-> +devm_mipi_dbi_device_register(struct device *dev, struct mipi_dbi_host *=
-host,
-> +			      struct device_node *np)
-> +{
-> +	struct mipi_dbi_device *dbidev;
-> +	int ret;
-> +
-> +	if (!host || !host->dev || !host->dbi || !host->dbi->command ||
-> +	    !host->ops || !host->ops->attach || !host->ops->detach || !np)
-> +		return ERR_PTR(-EINVAL);
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261216-ddc-aux-no-pin-257a8abffccf
 
-[Severity: Low]
-Should this API provide a host/dbi initialization helper or document
-that host drivers must call mutex_init(&host->dbi->cmdlock) before
-registering devices?  mipi_dbi_write_buffer_multi() calls
-mipi_dbi_command_stackbuf() -> mipi_dbi_command_buf(), which
-unconditionally locks dbi->cmdlock around dbi->command().  Previously
-only mipi_dbi_spi_init() initialized cmdlock, and neither struct
-mipi_dbi_host nor devm_mipi_dbi_device_register() mentions this
-requirement.
+Best regards,
+-- 
+Eren Özen <erenozen@protonmail.com>
 
-[ ... ]
 
-> +void mipi_dbi_write_buffer_multi(struct mipi_dbi_multi_context *ctx,
-> +				 u8 cmd, const u8 *data, size_t len)
-> +{
-> +	struct mipi_dbi_device *dbidev =3D ctx->dbidev;
-> +	struct device *dev =3D &dbidev->dev;
-> +	int ret;
-> +
-> +	if (ctx->accum_err)
-> +		return;
-> +
-> +	ret =3D mipi_dbi_command_stackbuf(dbidev->dbi, cmd, data, len);
-> +	if (ret < 0) {
-> +		ctx->accum_err =3D ret;
-> +		dev_err(dev, "sending dcs data %*ph failed: %d\n",
-> +			(int)len, data, ctx->accum_err);
-> +	}
-> +}
-> +EXPORT_SYMBOL(mipi_dbi_write_buffer_multi);
-
-[Severity: Low]
-Should this error message also log cmd?  Unlike
-mipi_dsi_dcs_write_buffer_multi(), cmd is passed separately and data
-contains only the optional parameters, so parameterless commands such as
-MIPI_DCS_EXIT_SLEEP_MODE (len =3D=3D 0) log "sending dcs data  failed: <err=
->"
-without identifying which command failed.
-
-Also, should this use EXPORT_SYMBOL_GPL() to match every other export in
-this file?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216154956.4059=
-44-1-clamor95@gmail.com?part=3D1
