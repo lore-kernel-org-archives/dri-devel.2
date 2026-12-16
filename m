@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD66C606A327
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FE9606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfSZaCoL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArQLwxKE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2DF0510F488;
-	Wed, 16 Dec 2026 05:43:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D77E10F334;
+	Wed, 16 Dec 2026 05:43:13 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D96710F62C
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:42:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B807910F334
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:43:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A0A0560D16;
+ by tor.source.kernel.org (Postfix) with ESMTP id 32118620FB;
+ Wed, 16 Dec 2026 05:43:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD971F01568;
  Wed, 16 Dec 2026 05:42:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126D01F0156C;
- Wed, 16 Dec 2026 05:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797399772;
- bh=npQ5X00AIEWmZM8nWMFQpa2q39fnUNdAHxQD48jgONU=;
+ s=k20260515; t=1797399786;
+ bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=NfSZaCoLLzGuMMLlbHH83Gecl+HAGy6P1vTuYrBCxMDv96joakX7n5AIRjZaD7uHC
- /4DFBVSdLKHCpMuT1++4E/NTTZxzOljs7PNxh1xnYN6U/cDTIKiVX11ufM7QNnNJeA
- +EaClfFj7kXyV2yKc/DRzQoaK8egw7nGGVyAMXLUzvzUk0FckWce5o3J8/CWL4aejj
- kQAT5vukGxb8IJ0rnBEPPXAD2cRM2/pfMsoMIrP4p3jJbsyAxQLYomWsEA24tGnQ/s
- AxSgzCcv59OuBl19czf4BI7q9SOssYcdtIXDGx3VKsT5n9hte2Fc3gINafFdbcdnwD
- kY218ar6M5gpg==
+ b=ArQLwxKEVy1NFTZrLorHKzLnG7D5Xzcr6uhu7DGs0eEh1rBBibtyhOcuduoJbJRh0
+ s5g13ILbXfvLfmrALIP7nqHlA0Cw6ZkE2d0mOYDItdaX0wX+MZv3GrW1thM+IH70cQ
+ p5gm/vBPBT7NNf0JS/jKmFetr+rWSfW7Bz+0AYSfvUqg3nIlfaRXdliIYSoaQ592hw
+ UtsYGJFz2h3HdpqvVy85tMUj3Q4fnLv9eoUMKW2Ct35+IUzR+X4f4lgtQTFGBlY1PL
+ Mqd6UaPwGd3Exmc/uvJ5Y5zsYcd+8p+2rVEINi6N8GIIsVOJxnPEmaHhwK4lTM1o7f
+ pdY4aWQJdL4Lw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v12 18/37] virt: sev-guest: Allocate certificate buffer with
- alloc_cc_shared
-Date: Wed, 16 Dec 2026 11:07:48 +0530
-Message-ID: <20261216053807.127524-19-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 19/37] irqchip/gic-v3-its: Resolve the default NUMA node
+ explicitly
+Date: Wed, 16 Dec 2026 11:07:49 +0530
+Message-ID: <20261216053807.127524-20-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -86,87 +86,46 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use alloc_cc_shared() and free_cc_shared() for the cert data buffer,
-retaining GFP_KERNEL_ACCOUNT.
+alloc_pages_node() resolves NUMA_NO_NODE to numa_mem_id() internally. In
+preparation for switching ITS allocations to the CoCo shared memory
+allocator, resolve the default node explicitly in
+its_alloc_pages_node().
 
-The allocator rounds the request up to a power-of-two page count and
-retains the entire compound allocation until it is freed. Transition
-failures now use the generic shared-allocation diagnostics instead of
-snp_leak_pages() tracking. Allocation and sharing failures both return
--ENOMEM.
+The CoCo shared memory allocator interprets NUMA_NO_NODE as a request to
+apply the current task's memory policy. Resolving it to numa_mem_id() in
+the common ITS allocation helper preserves the existing
+nearest-memory-node placement for all callers
 
+This patch does not change the current allocation behavior.
+
+Cc: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/virt/coco/sev-guest/sev-guest.c | 25 +++++--------------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+ drivers/irqchip/irq-gic-v3-its.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/virt/coco/sev-guest/sev-guest.c b/drivers/virt/coco/sev-guest/sev-guest.c
-index 5fade6cc1357..269e9a45c072 100644
---- a/drivers/virt/coco/sev-guest/sev-guest.c
-+++ b/drivers/virt/coco/sev-guest/sev-guest.c
-@@ -7,6 +7,7 @@
-  * Author: Brijesh Singh <brijesh.singh@amd.com>
-  */
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index c952c069f937..ada5c30af41e 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -32,6 +32,7 @@
+ #include <linux/set_memory.h>
+ #include <linux/slab.h>
+ #include <linux/syscore_ops.h>
++#include <linux/topology.h>
  
-+#include <linux/cc_shared.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/types.h>
-@@ -14,7 +15,6 @@
- #include <linux/io.h>
- #include <linux/platform_device.h>
- #include <linux/miscdevice.h>
--#include <linux/set_memory.h>
- #include <linux/fs.h>
- #include <linux/tsm.h>
- #include <linux/psp-sev.h>
-@@ -175,7 +175,6 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
- 	struct snp_guest_req req = {};
- 	int ret, npages = 0, resp_len;
- 	sockptr_t certs_address;
--	u64 pfn;
+ #include <linux/irqchip.h>
+ #include <linux/irqchip/arm-gic-v3.h>
+@@ -218,6 +219,9 @@ static struct page *its_alloc_pages_node(int node, gfp_t gfp,
+ 	struct page *page;
+ 	int ret = 0;
  
- 	if (sockptr_is_null(io->req_data) || sockptr_is_null(io->resp_data))
- 		return -EINVAL;
-@@ -210,19 +209,11 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
- 	 * zeros to indicate that certificate data was not provided.
- 	 */
- 	npages = report_req->certs_len >> PAGE_SHIFT;
--	req.certs_data = alloc_pages_exact(npages << PAGE_SHIFT,
--					   GFP_KERNEL_ACCOUNT | __GFP_ZERO);
-+	req.certs_data = alloc_cc_shared(GFP_KERNEL_ACCOUNT,
-+					 report_req->certs_len);
- 	if (!req.certs_data)
- 		return -ENOMEM;
- 
--	pfn = PHYS_PFN(virt_to_phys(req.certs_data));
--	ret = set_memory_decrypted((unsigned long)req.certs_data, npages);
--	if (ret) {
--		pr_err("failed to mark page shared, ret=%d\n", ret);
--		snp_leak_pages(pfn, npages);
--		return -EFAULT;
--	}
--
- cmd:
- 	/*
- 	 * The intermediate response buffer is used while decrypting the
-@@ -272,14 +263,8 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
- e_free:
- 	kfree(report_resp);
- e_free_data:
--	if (npages) {
--		if (set_memory_encrypted((unsigned long)req.certs_data, npages)) {
--			WARN_ONCE(ret, "failed to restore encryption mask (leak it)\n");
--			snp_leak_pages(pfn, npages);
--		} else {
--			free_pages_exact(req.certs_data, npages << PAGE_SHIFT);
--		}
--	}
-+	free_cc_shared(req.certs_data);
++	if (node == NUMA_NO_NODE)
++		node = numa_mem_id();
 +
- 	return ret;
- }
+ 	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
  
+ 	if (!page)
 -- 
 2.43.0
 
