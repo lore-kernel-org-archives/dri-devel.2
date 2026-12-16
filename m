@@ -2,49 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9195D606A32D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 469BF606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kCdFc3Hw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vhG7SY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBDE610EE25;
-	Wed, 16 Dec 2026 17:08:15 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id AC8BC10EE28;
- Wed, 16 Dec 2026 17:08:09 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 524D0143D;
- Wed, 16 Dec 2026 09:08:06 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6CAB23F632;
- Wed, 16 Dec 2026 09:08:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797440889; bh=bFzNXmp8YVAQuZncd0Si9shaH67Trq6Tj6x13o7kWIQ=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=kCdFc3HwlOZ7cvfSnmiAO55IAh30Dw2f0ZWmb3HEAPzFPi7XS4WW999ACIFhhwuuv
- ufoDXuK7yOmpGLYcwPcuceDNIf78rnMRXjPgopaJd2XEQ4dwJxBp0pnVAXlUS/A1SY
- R6++rqa68yIDWkhsBoNQdmTfpBIqGG7JwozFl7e4=
-Message-ID: <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
-Date: Wed, 16 Dec 2026 17:08:05 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9EDC7112B18;
+	Wed, 16 Dec 2026 17:11:07 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE11F10EE1C
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:11:01 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 40C1962E96;
+ Wed, 16 Dec 2026 17:11:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733F01F01562;
+ Wed, 16 Dec 2026 17:10:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797441061;
+ bh=KjMUK32sH8FLfSzVcmjH57glqO616usCVzEXVNVsDUc=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=B8vhG7SYgjZtM2kkhVuZ6r7glZWy3NhRkQqLfpNzEZKfPXOhCvUQyWUqu4ZvWgm6q
+ 4dO5PhW1k1xs6AEGYhy4HESRjCT/xPim6dYsr7IlTfMJSzapBbtFcsy3Zk9IkjtYkL
+ yYBCiQAc2PpLLgvn6+SlAzjq2BQCzOUZrs65Zj3k9B7jPApK/MUm0b3OYnkSyX/l3Z
+ sfJI+Yonl5OsmBzpmQmFcKOfye7c5bDmuYboaBy+ERaOGjJGE+y4VAuEAyi1Xom/17
+ U90MXY2ISu4gDI4Hn0IT5WnQYSEygSiV0qiHw00frci+eLAcNZ+pqKYVpPlnHoRAQx
+ pkmtEV+P1XCBg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+Date: Wed, 16 Dec 2026 22:40:43 +0530
+Message-ID: <yq5a7bh9jgmk.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/prime: Respect the max segment size in
- drm_prime_pages_to_sg()
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- hanindhito@bagus.my.id, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
-References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
- <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,91 +81,74 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 12:14 pm, Christian König wrote:
-> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
->> From: Bagus Hanindhito <hanindhito@bagus.my.id>
->>
->> drm_prime_pages_to_sg() limits the segments of the sg table it builds
->> with dma_max_mapping_size(). That is the largest mapping the DMA backend
->> can handle, and the direct and IOMMU backends return SIZE_MAX for it
->> unless swiotlb bounce buffering is used. The segment size limit that
->> drivers set with dma_set_max_seg_size() is not used, so physically
->> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
->>
->> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
->> padding that iommu_dma_map_sg() adds for the segment boundary can
->> overflow the 32-bit sg->length. Its dma-buf exports of system memory
->> BOs did not get the limit, and a second GPU behind an IOMMU failed to
->> import BOs larger than 4 GiB. A pending xe fix builds that sg table
->> itself [1].
->>
->> Use the smaller of the two limits, min_not_zero() of
->> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
->> the same code in videobuf2 [2].
->>
->> Drivers that do not call dma_set_max_seg_size() get the default limit
->> of 64 KiB, which is also the PCI default, so their exported sg tables
->> can have more and smaller segments than before.
-> 
-> Yeah that is clearly a no-go.
-TBH, for the regularity with which this seems to come up, if we don't
-anticipate any real DRM device having the DMA limitations of a 1990s ATA
-controller, I wonder whether we shouldn't just do something like the
-below...
+Dave Hansen <dave.hansen@intel.com> writes:
 
-Cheers,
-Robin.
+> On 12/16/26 00:35, Aneesh Kumar K.V wrote:
+>> Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+>> zeroing guarantee and using that for CoCo private-to-shared conversion?
+>
+> Aneesh, something is wrong here. I think it's because this series is too
+> big and trying to do too many things at once. It's at v12 and on its way
+> to v120.
+>
+> This zeroing stuff should be its own series.
+>
+> When you do that, it would be nice to have a single, coherent list of
+> all the implementations you're trying to cover plus their required and
+> desired zeroing rules.
+>
+> I do agree with Boris that the current implementation seems to conflate
+> the memory allocation *user* need for memory zeroing with the platform need.
+>
+> Also, I suspect this is trying to prematurely optimize things that don't
+> particularly need optimization. In the TDX world, for instance,
+> converting a page is a really heavy-duty operation. It's
+> slooooooooooooow. If the page was cleared twice, nobody would notice or
+> care.
+>
+> A _simple_ implementation might be to do the pKVM-required behavior
+> (clear before convert) universally. It wouldn't be optimized for things
+> like TDX, but TDX also wouldn't even notice.
 
 
-diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
-index 0cdc606af8d1..d52be252fc31 100644
---- a/drivers/gpu/drm/drm_drv.c
-+++ b/drivers/gpu/drm/drm_drv.c
-@@ -29,6 +29,7 @@
-  #include <linux/bitops.h>
-  #include <linux/cgroup_dmem.h>
-  #include <linux/debugfs.h>
-+#include <linux/dma-mapping.h>
-  #include <linux/export.h>
-  #include <linux/fs.h>
-  #include <linux/module.h>
-@@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
-  	kfree(name);
-  }
-  
-+/* Drivers forgetting to set max_seg_size is a common issue */
-+static void drm_dev_check_dma_parms(struct device *dev)
-+{
-+	size_t sz;
-+
-+	if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
-+		return;
-+
-+	sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
-+	if (sz == SZ_64K)
-+		return;
-+
-+	dma_set_max_seg_size(dev, sz);
-+	dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
-+}
-+
-  /**
-   * drm_dev_register - Register DRM device
-   * @dev: Device to register
-@@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
-  	drm_panic_register(dev);
-  	drm_client_sysrq_register(dev);
-  
-+	drm_dev_check_dma_parms(dev->dev);
-+
-  	DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
-  		 driver->name, driver->major, driver->minor,
-  		 driver->patchlevel,
+The API I am adding, alloc_cc_shared(), need to guarantees that the
+returned memory is shared and zeroed.
 
+That means we need a memset() after set_memory_decrypted(), because
+memory zeroed before conversion may not remain zeroed afterwards. For
+pKVM and s390, we also need to clear it before conversion to avoid
+exposing private data to the host.
+
+So one implementation could simply be:
+
+    alloc_pages(gfp | __GFP_ZERO, order);
+    set_memory_decrypted(...);
+    memset(...);
+
+with the usual error handling. Is that what you are suggesting?
+
+Another option would be to add a __weak arch_cc_make_shared() that calls
+set_memory_decrypted() and then memset(), as below. We could override it
+on s390 and arm64.
+
+int __weak arch_cc_make_shared(unsigned long addr, size_t size)
+{
+	int ret;
+
+	ret = set_memory_decrypted(addr, size >> PAGE_SHIFT);
+	if (ret)
+		return ret;
+
+	memset((void *)addr, 0, size);
+	return 0;
+}
+
+
+-aneesh
