@@ -2,47 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A05606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBE5606A329
 	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HQ8Wh+Jp
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rBNocsM7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBA59112D69;
-	Thu, 17 Dec 2026 08:05:08 +0000 (UTC)
-Received: from mail-106110.protonmail.ch (mail-106110.protonmail.ch
- [79.135.106.110])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5869C112913
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:51:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1797429088; x=1797688288;
- bh=8y9SZAY7X5XKFgRdpCFC9b8TqISOSHdb23fgvVToPNg=;
- h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=HQ8Wh+JpP1it39sYQx4MLIRsxs4m6WJI/h2FT5opskr14iBQ0jHzm79ry5i7QCoBI
- Jch3KZkFRlcKBraRY5CyXpRii6RmzDk0HbiKs9ryjc2vuOI3nO4qpvVXpm34RZ8fzf
- x1J+zgSDns77m1XZupm3rHYdke5nK1y9EOcKayAYI0RAd9KApD6hnlNIvAb411ZQhd
- rDhnqCOHP4ii3PhU4Hs1o0hhM1QTlGpQ92PIVjWPUMb1yBnJyhQWXJmQZcS3/C79qT
- BcX+bPkGPeptCRZ/jRWAJfgrDR6nudSUWtL4nEqj5vQ6Aaq+Lwq2O4TTsESn9WaV9k
- fjhE5v+TNQyXg==
-Date: Wed, 16 Dec 2026 13:51:24 +0000
-To: Sandy Huang <hjc@rock-chips.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 034D5112D7F;
+	Thu, 17 Dec 2026 08:05:09 +0000 (UTC)
+X-Greylist: delayed 2269 seconds by postgrey-1.36 at gabe;
+ Wed, 16 Dec 2026 15:40:00 UTC
+Received: from mail-08.mail-europe.com (mail-08.mail-europe.com
+ [57.129.93.249])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BC5910ECD2
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:40:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797435586; x=1797694786;
+ bh=w42wsqaoPXJK56bcaPhvcoStL3tJ8ZZ/zGFyvAs8D+8=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=rBNocsM7njFaQ6kkrxMXNhrH+ZJfh3jytWU8uRjOGStG/UAXZ4tCzdT51z3TiTvTc
+ GrKjT44WqFq41Ay0BrEjzeRFaIejaaJpsXmkgkybqjUJ6QNQXpkmT3QU3TC1qmmqsi
+ Tvr6/iVLeZfdQLPcTZf10L1veryv3x9tjlZRviomo7ExQqO6KGMuDG07bmh5tr8T13
+ BW2bekIonN4yJVIC5Zy7EkKLyh4cC9fKNdE7//0hBmMtV9+wdpIf4WSNMWPy4bPlwW
+ TGELL+wuKEVan6EPh2dNHVkQnNU4oMWGUvD2+3B+7Owq9dlGVsBCdbWgJ+h2GssR4n
+ QadbyUYnkJSdA==
+Date: Wed, 16 Dec 2026 15:39:43 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
- "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
- Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH] drm/rockchip: Release PX30 LVDS PHY on probe failure and
- remove
-Message-ID: <AC6eV_C4qZVOjq8VRrUC_aQ_sIULUz513D3j7fnsz55KOGCmOTJhNPlqs9_JC_j48k_22hIyMjELmk2c0Eu-K_tOJeMzQx665erzXvoQL2M=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: c32979ea05da7246c40afbe44e8f2c823840c1d8
+ Zaeem Mohamed <zaeem.mohamed@amd.com>, Ovidiu Bunea <ovidiu.bunea@amd.com>,
+ Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+ Duncan Ma <duncan.ma@amd.com>, Alex Hung <alex.hung@amd.com>,
+ Charlene Liu <charlene.liu@amd.com>, Roman Li <Roman.Li@amd.com>
+From: Ali Burak Sert <lckt0@protonmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>,
+ stable@vger.kernel.org
+Subject: [PATCH v2 3/3] drm/amd/display: Bound the DCN 3.5 and 4.2 SMU
+ response waits
+Message-ID: <20261216-dmub-bound-waits-v2-3-2dbea3e09f00@protonmail.com>
+In-Reply-To: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+References: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+Feedback-ID: 43716506:user:proton
+X-Pm-Message-ID: 6e17d3d964f1aef10977741f7367886cba54a0a9
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -59,87 +64,154 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-px30_lvds_probe() initializes the D-PHY, then sets its mode and powers
-it on. A mode or power-on failure leaves the PHY initialized. The
-successful path also has no matching power-off or exit when the device
-is removed.
+[Why]
+dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
+SMU response register up to max_retries times. When disable_timeout is
+set, each iteration also does:
 
-Register managed cleanup actions after initialization and power-on.
-Device resources run the power-off action before the exit action and
-also unwind initialization on later probe failures.
+=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+=09=09max_retries++;
+=09} while (max_retries--);
 
-An x86_64 QEMU KUnit test forced phy_set_mode() to fail in the actual
-probe helper. The PHY init count remained one after device cleanup
-before this change and returned to zero after it.
+The increment cancels the decrement, so the loop only exits when the SMU
+answers. If it never answers, the caller busy-waits in udelay(10)
+forever. disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b,
+so this affects production systems, not only debug builds.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Removing the increment alone is not enough. The callers pass 2000000
+retries of 10 us, which is about 20 seconds per wait, and
+dcn35_smu_send_msg_with_param() waits a second time on timeout. This
+value has been in dcn35_smu.c since DCN 3.5 support was added, but it
+never had an effect because the flag cancelled it. It is above the
+10 second hard lockup threshold, and these messages can be sent with
+interrupts disabled. The other DCN SMU helpers (dcn31, dcn314, dcn315
+and dcn316) pass 200000, about 2 seconds.
 
-Fixes: cca1705c3d89 ("drm/rockchip: lvds: Add PX30 support")
+[How]
+Remove the increment and use the same 200000-retry bound as the other
+DCN SMU helpers. A slow SMU is still waited for. An SMU that does not
+respond now ends the wait, and the send_msg functions take their
+existing timeout paths.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
+The worst case for one dcn35_smu_send_msg_with_param() call becomes
+about 6 seconds: the wait before sending, the wait after sending, and
+the second wait on timeout.
+
+Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
+Fixes: bd096a56da7c ("drm/amd/display: Add dcn42 DC resources")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_lvds.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c | 9 +++------
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c | 9 +++------
+ 2 files changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/roc=
-kchip/rockchip_lvds.c
-index 6b51fab44eb566ae332bb3ef0a761030a4179cbb..adc24b7c384843f9299bcaad8b7=
-55d7454ff0ab1 100644
---- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
-@@ -478,6 +478,16 @@ static int rk3288_lvds_probe(struct platform_device *p=
-dev,
- =09return 0;
- }
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/dri=
+vers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+index 9d8f81c3d..66bb48c12 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+@@ -125,9 +125,6 @@ static uint32_t dcn35_smu_wait_for_response(struct clk_=
+mgr_internal *clk_mgr, un
+ =09=09=09msleep(delay_us/1000);
+ =09=09else if (delay_us > 0)
+ =09=09=09udelay(delay_us);
+-
+-=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+-=09=09=09max_retries++;
+ =09} while (max_retries--);
 =20
-+static void px30_lvds_phy_exit(void *data)
-+{
-+=09phy_exit(data);
-+}
-+
-+static void px30_lvds_phy_power_off(void *data)
-+{
-+=09phy_power_off(data);
-+}
-+
- static int px30_lvds_probe(struct platform_device *pdev,
- =09=09=09   struct rockchip_lvds *lvds)
+ =09return res_val;
+@@ -139,7 +136,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
  {
-@@ -498,12 +508,21 @@ static int px30_lvds_probe(struct platform_device *pd=
-ev,
- =09ret =3D phy_init(lvds->dphy);
- =09if (ret)
- =09=09return ret;
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, px30_lvds_phy_exit,
-+=09=09=09=09=09lvds->dphy);
-+=09if (ret)
-+=09=09return ret;
+ =09uint32_t result;
 =20
- =09ret =3D phy_set_mode(lvds->dphy, PHY_MODE_LVDS);
- =09if (ret)
- =09=09return ret;
+-=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09ASSERT(result =3D=3D VBIOSSMC_Result_OK);
 =20
--=09return phy_power_on(lvds->dphy);
-+=09ret =3D phy_power_on(lvds->dphy);
-+=09if (ret)
-+=09=09return ret;
-+
-+=09return devm_add_action_or_reset(&pdev->dev, px30_lvds_phy_power_off,
-+=09=09=09=09=09=09lvds->dphy);
- }
+ =09if (result !=3D VBIOSSMC_Result_OK) {
+@@ -158,7 +155,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ =09/* Trigger the message transaction by writing the message ID */
+ =09REG_WRITE(MP1_SMN_C2PMSG_67, msg_id);
 =20
- static const struct rockchip_lvds_soc_data rk3288_lvds_data =3D {
+-=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result =3D=3D VBIOSSMC_Result_Failed) {
+ =09=09if (msg_id =3D=3D VBIOSSMC_MSG_TransferTableDram2Smu &&
+@@ -173,7 +170,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+=20
+ =09if (IS_SMU_TIMEOUT(result)) {
+ =09=09ASSERT(0);
+-=09=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09=09//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+ =09}
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/dri=
+vers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+index 5e8d979f2..7f994a3f5 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+@@ -117,9 +117,6 @@ static uint32_t dcn42_smu_wait_for_response(struct clk_=
+mgr_internal *clk_mgr,
+ =09=09=09msleep(delay_us/1000);
+ =09=09else if (delay_us > 0)
+ =09=09=09udelay(delay_us);
+-
+-=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+-=09=09=09max_retries++;
+ =09} while (max_retries--);
+=20
+ =09return res_val;
+@@ -131,7 +128,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ {
+ =09uint32_t result;
+=20
+-=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result !=3D DALSMC_Result_OK) {
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+@@ -149,7 +146,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ =09/* Trigger the message transaction by writing the message ID */
+ =09REG_WRITE(DAL_MSG_REG, msg_id);
+=20
+-=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result =3D=3D DALSMC_Result_Failed) {
+ =09=09if (msg_id =3D=3D DALSMC_MSG_TransferTableDram2Smu &&
+@@ -162,7 +159,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+=20
+ =09if (IS_SMU_TIMEOUT(result)) {
+ =09=09ASSERT(0);
+-=09=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09=09//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+ =09}
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 --=20
-2.54.0 (Apple Git-157)
+2.56.1
+
 
 
