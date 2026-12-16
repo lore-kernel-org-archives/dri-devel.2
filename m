@@ -2,65 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278F9606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9663606A329
 	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEJbAtOt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3taxwaE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 431C4112A7E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D2D9112A73;
 	Wed, 16 Dec 2026 16:00:00 +0000 (UTC)
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com
- [209.85.208.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E37D3112A6F
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:59:51 +0000 (UTC)
-Received: by mail-lj1-f175.google.com with SMTP id
- 38308e7fff4ca-3b2069b8551so20315501fa.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:59:51 -0800 (PST)
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com
+ [209.85.167.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E3C62112A77
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:59:53 +0000 (UTC)
+Received: by mail-lf1-f44.google.com with SMTP id
+ 2adb3069b0e04-5c3a4128725so1519655e87.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:59:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797436790; x=1798041590; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797436792; x=1798041592; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=NZW57GICvcZXADwuVvK3rgMQGR3UY83BR5EfVGqXQTA=;
- b=oEJbAtOtAHvTRl6l1clS+nxZQVh+ivhhfggV82K+JgZeVNcNOpToNEY4xqqXZYQY7b
- y4AT4TJCVKJBEXufhgJph8gToj2AdTagwphqw5c97L7nD9xmK/NSDZWNIWe/BjLryLOz
- QzNRduT8z9VIJj6lnS6Pm4MUcSJtzG3tKIMKBEOjDxu38cTCdv8fgvWMZqBfNiOQishz
- WXbo6lfssQIRsuanobDdroJN/EmAMhTs1v26x/S24YkQZRwKqeDBD/0TD39yBK6xyAfc
- GfNFQ5WtAfGdO82oTsWUxMlugI4xGVUhQPqrlYHhhCue9kDZ2b9g+k5ANBAI6uGx9QxT
- NsbA==
+ bh=Qy/UT9wWP5iwsqVWhmrxDBwuBH+65SnuA3qWtcNQOoA=;
+ b=q3taxwaEZ5AoaaRPvAO1TARTCeTkwQmIZ92c8xwYz42GmZwtxSdaaGsvLURsjEXu/x
+ cxw3ECr8c525OZyf7cnBCFTMAWwOl3kqODD9GELrmwagDWFuIV8JqlSdJQlgkNOwluwI
+ zyBjqmnHlM5BwIrHS1FSuS4QtKy49HhVWzvRNut6xRzoAFrS+15b4IlndAO2fjvioD2j
+ SaWZ6SBYdmF4BFPzEiRpI4JB/Ipr1ATuxiRphkHB06/O9XgwfZOxJlfJepgTgz2qcpD3
+ YPh8WDtA2NNo2FLQ/m9MYl+J3PvKNR5eJxGGFaY6QeOHuaW+PPVIVP8wY4M7qFNJMa0H
+ a25Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797436790; x=1798041590;
+ d=1e100.net; s=20260707; t=1797436792; x=1798041592;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=NZW57GICvcZXADwuVvK3rgMQGR3UY83BR5EfVGqXQTA=;
- b=PGG+diYbJe6PDpnsrxPvxZjfORQVL/3HDYUdDssnJLFOJiULx7poZnbCOk3lZiYPOW
- x1u83cvWie1IS32tBXs5I4Dg6xq1sOQZ2nkPoBtm55t3O+tuYHx0yNZyx4CMHgRrgyJ6
- dxAqokDVb/ag8DXWOiITHS/KaJlund5uwFVUzzdXYH8/Y0fQRPMnyHfLGRMpxUlRPf+d
- cFAxwYEQie9E+lk+XR6vHMl7tDI/Fr5xvX5dAg7ToOpRjx1hU2Ip/UsJE2Bo/Ks0GMuc
- nV2U9i01xO/KJaH0nZjvpL/RGyzqSlE89JTVTVYb73LdwS54JEiMRsFw9FsmX68G19l6
- ZI4A==
+ bh=Qy/UT9wWP5iwsqVWhmrxDBwuBH+65SnuA3qWtcNQOoA=;
+ b=l9LoakAQjIjrEY3eKNscVHXLSxM8SEGLZiHJUmljcyqBNMzlH0Cr2KDUfizNnyKZET
+ Wr4MhDfHGNTvkM/UZT///YlpjHTKdadN37e4lMvw2TfTKpPI36sTm/2CVokx2sIpMu7r
+ Zx+GStM6XO4bxJTO4M/vBpFp1P/QoJafcgar1HsSRS8f2G/17m3HqXftGQyA4qMPFzjK
+ PpyctS62mYjixjgG04VARPL9MOEyLmJLP3Ssn/wwnFkCtelhUj5nolg+CYKHLnnW0FDT
+ 2zHtbulgnOQ09BSkumzuUImi4zzzINd8gdjLeKCubkniEMoTScPVeqxT/QP0KKT/eBNK
+ f2Mg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHM/SIEa4SB7ojYsjUW89zjRVsXS+RAiUfYL0oCNr1s8R1K3fFb42T5XOwAt+LL9Y+jtvQHxMkVE0g=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGgb7EP7C8P9EDGVxf1M9boLPMtAYSDoVLU1lickR9zLwQ9vbMk
- GDpAWUMbiK2xUigTNZ7YMK4RUpy3eWKy5e+UmnkGyyY1fUS+LIHfi5gp
-X-Gm-Gg: AZFdTZdthOs/PjTef8mxcoW8ZJdLf2Db716ACbfSBs+aKIbhpZ8C1F2yCCWp1FzqOYx
- t4p2tVTIwElA80ABdLF9HDrnGw0blnGzR1ayCXWah+dwULuyXnuyn9ay5mJTrCFuwvb58CWABwG
- rCHvmXdcTBJlaTCSjeLhVcE7nPKOM/coNJqJxtfJVc+gOOiLY3AWqUOQU31XfxM3+7i0qMqqgdk
- wiGVv5OausDb/3GlH/L/JU1Nmn6SM8NFvEkXe7ZOCQ3upe141Vpp6DwZWdVEVZRTKjuXifBWP1i
- 0UcG5wy5BqIhDECtFQIbUwA9R32A0wP5ihWIQ5cGkN4/BoV6UrwAAVk839MFubGkRULrxfCqn/I
- 40ADyV9CsRNrWt2zVURaLAULqWQncHxhMhM3OzqbfDwN22fPgb0wIZTcJLJrLUloQVhsAvf/a+3
- +JV2wK302khxr/8SuEAo1j1ikDFcBB7i1hY2HmQzsMj063L2jnxw0HjsmmBiZD2DdR3H6RYwjpQ
- AlvTzGGiVyqcsPAlCQxdI+d5F63crTefa7jYAYF3Uo93Wv2H1pPFW/beWAhcnQ0SII+fSlrTL5+
- 3rRKvX0fDnPfHTZnVpcwCUWMnmoswA6RuezMOqhhCWFn6u3MVMU10lZaD3+QJq8qYga3cLhuSH1
- HbSLI84pWKiC1k0rDzEtWFx01grisjXw=
-X-Received: by 2002:a05:6512:3b8e:b0:5c3:7faf:fb14 with SMTP id
- 2adb3069b0e04-5c54bfe9503mr974992e87.40.1797436789868; 
- Wed, 16 Dec 2026 07:59:49 -0800 (PST)
+ AL+hErGaWmv/0QVIfN2a6F71zHrM4cbXjLu+/H0QWNai9sxoaqkmrDjL5+4RcJwMEkDBVXIZSkhI6wRSWR8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGz89U2kiEOyuhe9dOwaDgvq4kG+fEEXCtp8KZEoRzD7B6c64bf
+ GAAC0ns8BUJqX2AVrRVdZSE8uRyCT8BHQvCOvBSMfO/zB8j4H6J5gGHw
+X-Gm-Gg: AZFdTZdID2mwmz0w521oT6LfekEvTdkcKYeUwsBUGMJSBSXlibPQIHQlRkveKStPZ5e
+ AYWqdAKDf7mnU98qMTKvOe3loSgwM26yFeNhseChYyu1Rs2kWVApW7LOL2GXtVCS+ERt2a8/XZN
+ y9b7a70Tg8Y8dpGsvBdMAuMaT67CvRaM3meCrw3pyjItCLOufBpq3vuL4blNSButqM3a339Skk5
+ Gq55R8ETXuO69H4g1Xsx8FyQ23t3c62+dPcEzyipdWhrZgo2QP4lDSxUJ4dWB83ueM9wl2VWodk
+ qeY32sIkrtiaygISXLXHZEk/JO6N9M6EV93qETtyYOG6RkzIxAWUyCwxSus0aOyj9XEC7jobO/r
+ uKz671cLryWMXEdRe5oT6HK5sEEvoDpw4dW3i1QI8j5rC/JnZX3QiKCWgpOEH6clAMs5hbzvPld
+ Nuq+B0236yszng/pYC+VhPY5sdTJdi+Y/XnkyH+8IqJy8XrwWnW+fAt504tjbOjxYOsHAZJqtu9
+ uvLSiEzrac63L73B4YATEiTiisr/AC3beRFfEjVvNdAaLWYvBFLqR+PohKHvOQ5JMvpOJDBXsf2
+ fyujkcow/V7bUyO6YwG9+khBE1CnfXexfdTMsK002/yXQF0FZmumDYYaG0C26XkQj/h9ou865Ke
+ pNPsWRP41xHRgYrH0V9ggGpy9qnYUkdk=
+X-Received: by 2002:a05:6512:10d1:b0:5c3:aa1a:5200 with SMTP id
+ 2adb3069b0e04-5c54c02a6eemr1182206e87.30.1797436791313; 
+ Wed, 16 Dec 2026 07:59:51 -0800 (PST)
 Received: from xeon ([188.163.112.69]) by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54043b238sm1289434e87.70.2026.12.16.07.59.47
+ 2adb3069b0e04-5c54043b238sm1289434e87.70.2026.12.16.07.59.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 07:59:48 -0800 (PST)
+ Wed, 16 Dec 2026 07:59:50 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
  Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>,
@@ -71,9 +71,10 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
  dri-devel@lists.freedesktop.org
-Subject: [PATCH v9 1/4] dt-bindings: leds: Document Skyworks AAT2870
-Date: Wed, 16 Dec 2026 17:59:28 +0200
-Message-ID: <20261216155931.420378-2-clamor95@gmail.com>
+Subject: [PATCH v9 2/4] backlight: aat2870: Derive brightness steps from max
+ current
+Date: Wed, 16 Dec 2026 17:59:29 +0200
+Message-ID: <20261216155931.420378-3-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216155931.420378-1-clamor95@gmail.com>
 References: <20261216155931.420378-1-clamor95@gmail.com>
@@ -99,147 +100,87 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document Skyworks AAT2870 LED Backlight Driver and Multiple LDO Lighting
-Management Unit.
+The AAT2870 allows only 32 steps of brightness, with this amount defined
+by the maximum supported current. Remove the need for max_brightness by
+calculating the allowed number of steps from the maximum current.
 
-Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org> # for backlight
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org>
+Reviewed-by: Griffin Kroah-Hartman <griffin@kroah.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../bindings/leds/skyworks,aat2870.yaml       | 124 ++++++++++++++++++
- 1 file changed, 124 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
+ drivers/video/backlight/aat2870_bl.c | 38 ++++++++++------------------
+ 1 file changed, 13 insertions(+), 25 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
-new file mode 100644
-index 0000000000000..26e36803860ef
---- /dev/null
-+++ b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
-@@ -0,0 +1,124 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/leds/skyworks,aat2870.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/video/backlight/aat2870_bl.c b/drivers/video/backlight/aat2870_bl.c
+index 4fc2febd07b25..304f036414373 100644
+--- a/drivers/video/backlight/aat2870_bl.c
++++ b/drivers/video/backlight/aat2870_bl.c
+@@ -20,22 +20,9 @@ struct aat2870_bl_driver_data {
+ 	struct backlight_device *bd;
+ 
+ 	int channels;
+-	int max_current;
+ 	int brightness; /* current brightness */
+ };
+ 
+-static inline int aat2870_brightness(struct backlight_device *bd,
+-				     int brightness)
+-{
+-	struct aat2870_bl_driver_data *aat2870_bl = bl_get_data(bd);
+-	int val;
+-
+-	val = brightness * (aat2870_bl->max_current - 1);
+-	val /= bd->props.max_brightness;
+-
+-	return val;
+-}
+-
+ static inline int aat2870_bl_enable(struct aat2870_bl_driver_data *aat2870_bl)
+ {
+ 	struct aat2870_data *aat2870
+@@ -69,10 +56,11 @@ static int aat2870_bl_update_status(struct backlight_device *bd)
+ 	dev_dbg(&bd->dev, "brightness=%d, power=%d, state=%d\n",
+ 		 bd->props.brightness, bd->props.power, bd->props.state);
+ 
+-	ret = aat2870->write(aat2870, AAT2870_BLM,
+-			     (u8)aat2870_brightness(bd, brightness));
+-	if (ret < 0)
+-		return ret;
++	if (brightness) {
++		ret = aat2870->write(aat2870, AAT2870_BLM, (u8)brightness - 1);
++		if (ret < 0)
++			return ret;
++	}
+ 
+ 	if (brightness == 0) {
+ 		ret = aat2870_bl_disable(aat2870_bl);
+@@ -128,18 +116,18 @@ static int aat2870_bl_probe(struct platform_device *pdev)
+ 	else
+ 		aat2870_bl->channels = AAT2870_BL_CH_ALL;
+ 
+-	if (pdata->max_current > 0)
+-		aat2870_bl->max_current = pdata->max_current;
+-	else
+-		aat2870_bl->max_current = AAT2870_CURRENT_27_9;
+-
+ 	memset(&props, 0, sizeof(struct backlight_properties));
+ 
+ 	props.type = BACKLIGHT_RAW;
+-	if (pdata->max_brightness > 0)
+-		props.max_brightness = pdata->max_brightness;
 +
-+title: AAT2870 LED Backlight Driver and Multiple LDO Lighting Management Unit
-+
-+maintainers:
-+  - Svyatoslav Ryhel <clamor95@gmail.com>
-+
-+properties:
-+  compatible:
-+    const: skyworks,aat2870
-+
-+  reg:
-+    maxItems: 1
-+
-+  enable-gpios:
-+    description: GPIO connected to EN pin.
-+    maxItems: 1
-+
-+  vin-supply:
-+    description: Regulator providing power to the "IN" pin.
-+
-+  backlight:
-+    $ref: /schemas/leds/backlight/common.yaml#
-+    unevaluatedProperties: false
-+
-+    properties:
-+      compatible:
-+        const: skyworks,aat2870-backlight
-+
-+      led-max-microamp:
-+        minimum: 450
-+        maximum: 27900
-+        default: 27900
-+
-+      skyworks,channels:
-+        description: layout of active channels, where each bit represents
-+          one of 8 channels.
-+        $ref: /schemas/types.yaml#/definitions/uint8
-+        default: 0xff
-+
-+    required:
-+      - compatible
-+
-+  regulators:
-+    type: object
-+    additionalProperties: false
-+
-+    properties:
-+      compatible:
-+        const: skyworks,aat2870-regulator
-+
-+      in-ldo-supply:
-+        description: Phandle to parent supply of regulators populated under
-+          regulators node. They all share same parent.
-+
-+    patternProperties:
-+      "^ldo-(a|b|c|d)$":
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+
-+    required:
-+      - compatible
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        led-controller@60 {
-+            compatible = "skyworks,aat2870";
-+            reg = <0x60>;
-+
-+            enable-gpios = <&gpio 139 GPIO_ACTIVE_HIGH>;
-+            vin-supply = <&vdd_3v3_vbat>;
-+
-+            backlight {
-+                compatible = "skyworks,aat2870-backlight";
-+
-+                led-max-microamp = <27900>;
-+                skyworks,channels = /bits/ 8 <0xff>;
-+            };
-+
-+            regulators {
-+                compatible = "skyworks,aat2870-regulator";
-+
-+                in-ldo-supply = <&vdd_3v3_vbat>;
-+
-+                ldo-a {
-+                    regulator-min-microvolt = <1200000>;
-+                    regulator-max-microvolt = <1200000>;
-+                };
-+
-+                ldo-b {
-+                    regulator-min-microvolt = <3300000>;
-+                    regulator-max-microvolt = <3300000>;
-+                    regulator-always-on;
-+                };
-+
-+                ldo-c {
-+                    regulator-min-microvolt = <1800000>;
-+                    regulator-max-microvolt = <3300000>;
-+                    regulator-boot-on;
-+                };
-+
-+                ldo-d {
-+                    regulator-min-microvolt = <2700000>;
-+                    regulator-max-microvolt = <2800000>;
-+                };
-+            };
-+        };
-+    };
++	/*
++	 * The maximum number of brightness steps is determined by the max current.
++	 * The aat2870_current enum maps directly to the allowed brightness steps.
++	 */
++	if (pdata->max_current > 0)
++		props.max_brightness = pdata->max_current;
+ 	else
+-		props.max_brightness = 255;
++		props.max_brightness = AAT2870_CURRENT_27_9;
+ 
+ 	aat2870_bl->brightness = 0;
+ 	props.power = BACKLIGHT_POWER_ON;
 -- 
 2.53.0
 
