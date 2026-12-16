@@ -2,45 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6F0606A32E
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF39606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXu9FTcm
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DQiWGZxD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 76E9410E9C5;
-	Wed, 16 Dec 2026 16:22:36 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 73ADA10E9C5
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:22:29 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 27925402A8;
- Wed, 16 Dec 2026 16:22:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01AA1F00936;
- Wed, 16 Dec 2026 16:22:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797438149;
- bh=BZEWlSpUfCBx4Z74gvsFJHK0zcaoZucRQh2UQ1aJvnE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LXu9FTcmzPvh7Q1slb2lUM77aBpZgON2l+fzQshLilYIR5vcmE0yH6AcxVOSBb+Kk
- JFBj5VkxILAEmJQ5mp9cnuD+lw9LVt4aUwK655YsftcSFlRK6rdKcIkZZLWhD+Izzp
- n8gwzcofLqfdxX/th7QuXmM0A8jQ625LUQ0YFFTfSRZBeYqPRiI7tx7xEfM3TOOrQp
- aC8VJ4jqUpjAO9PVaG6djKygsadWabzlgtA+nEZ4Au9dmvS6r1mnMlx8cgjLM1MqhW
- q+/0lr+CM4sggGhiP8dfMdcw62WMWm0j+4G/i3wiU6TK2t0Ckqji8kLUwi+2dxAqCi
- TpCpbVREfCZRQ==
-Message-ID: <sashiko-outbox-273458@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/8] drm/ast: Use framebuffer damage iterator
-To: "Thomas Zimmermann" <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261216160334.63561-5-tzimmermann@suse.de>
-References: <20261216160334.63561-1-tzimmermann@suse.de>
- <20261216160334.63561-5-tzimmermann@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 86D6C112AA3;
+	Wed, 16 Dec 2026 16:22:42 +0000 (UTC)
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com
+ [74.125.224.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 63353112ACA
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:22:31 +0000 (UTC)
+Received: by mail-yx1-f51.google.com with SMTP id
+ 956f58d0204a3-677d35fd1d2so2194035d50.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:22:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797438150; cv=none;
+ d=google.com; s=arc-20260327;
+ b=YsbINlvR9Gbj6rru6D+jA4mTz9h1IdVVpOCPXuzMbmQDFx9YZcSKdHk2aPBec8/vvP
+ zyXGlHErKskjgphCaCqadj2Hp99VWGjK2xtVrEIs+gFHSPax/H83Hz3Z8X0zpi5z2fJ/
+ CWKFhVIAqCu0AxSDbTc4y6yP4R96hK643R2NLsQZapBjbnR2pe6KkZhzFz4j1N/uS/R9
+ eBVj/ZtS6NYwXL5/jFOaeY93mmUVGzuv5miiJ3I522Wzc2xf4jWS11Kpi33wZhGtnhqx
+ RUmyIbnCIzEZiUhdl5Hrl088nUvBsrHRvAQcBUX3QgYFOlNDAnuKeFEjSNX66kCRn0j+
+ ipGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=unsku7qOk9jywNhd6gzYZVw7Z8D9Gl9VaWHDbqy9zjI=;
+ fh=5TNcFszZpx/YK+n3sHr+Fii/UUj8z1Zzt/LzjBR+fZ0=;
+ b=S3U3tCTcYWAaN3yKHqnfQpmxYSYARBpGk6uqKTtf52WaE+serkpbC4zEFJHhd/shpe
+ Ept95srB+CjN6vs1D5ulFihx9vJFiBPfO7E3mlaI3dS/nj8KJieqRCqyU0RLWdaEpJnA
+ izM2LPFWl75rJtMJ5U0a3gvUXxtS1NMzqvf2EqPqvhT8/xg8IaVLniFjTY0PzwCqBX3h
+ plV7VWy5/skprb1BHGeT1WhTfB1oEepQENMChNhJPh4iqPBPoAPFaQ7MEw27FW5ICstZ
+ NS0cw37sxp2acvrCTD1jV/w2uuFvTIv8aknPngZbggx711YmYiNRia/g+z/yI+tpiRgL
+ zsfg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797438150; x=1798042950;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=unsku7qOk9jywNhd6gzYZVw7Z8D9Gl9VaWHDbqy9zjI=;
+ b=DQiWGZxDzVFBq8KeqLymuVuX76QRJLzn693IvcEZmUSm+XytBoUHzO6ZtaD3KEfFwl
+ pBCTin2Vlv5za9OmI1S6lhwH66OXVDOuSCNHzqq1/etdddsHyz5R8OkDcfcnFBDP5TsU
+ Xb/laZI/qFwnrI9L04MAJFMnFOnOnVIjfSf0D8iA46P35DaRyWqkApJgZEosLLOOWtHr
+ U44H22kVHySzr4dk2/pwQjiLD0XtOxuz2xxFzvIqk8SjPhTGTeiQIFST0ByxtQLTjNvY
+ DezzdIZ6yqvBEd1w+K2S0OQLUe1tZuhMvaiQvuVGUapwHRyf4GeEgl2swoNaOzJaR/0K
+ M9Yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797438150; x=1798042950;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=unsku7qOk9jywNhd6gzYZVw7Z8D9Gl9VaWHDbqy9zjI=;
+ b=pSqCZg4E2gCmxuKftEYzF7XW6lFXfYLM801fBk4lozH8JZCCZRxHtV3xRaEdIKX4/d
+ lb+cYruGk/XI/bcfaQEngoieSi4BHuPMjTwv4AoKM2vu8YOxL1HCnzbHy7JwVjuQDKKR
+ /ySkzCYmNhFeNYUsQ9VOlB9d6PjEvMSdS+uZk0iSdSdNbYiY5iw1b8kaD6Yj0JfN8pXY
+ tGaGWBRsvcqKeA4PqHGHjBbrJYGz7wbZqVORyky9iqhGL25Cdut4LRHWNt3F5QNOtqw9
+ cUYsO9YQwHTQ0sR9f1SumkyqpIODm12BafF43XucV1G/qsCFdEoRpVW6VUsCXAI+DXQo
+ GXjA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFwHUZY4UNnmXthfg0oHsQjSB9sUZZbaAmawwS0hBvo/LSthxhkFjYsVXJ6tgfZIbKz8GWYMx0cS2k=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEAVB/IOwOKddqays9T57nRUb7GJGBNk5PDqX9hecTgr4POJuLs
+ L6RrhR+iBF9zgsVPHyYJgo2Fp61VrYlvbPpViL4h3ffSiuGRp+ekVmUDkCsgoNYOISdsbfjwOZn
+ +kxbvp2i16fNhYanJ7v7EOck0lFXgYlp/8gV3H4c3dg==
+X-Gm-Gg: AZFdTZd8tOQGJGQWiLgDURVixkUeLiCqhr8/xEzcm69H2PXkAtPHy1jpOybcjN/RKtK
+ SH3iSD1te3HV2vq2RZJ+daVuOLaOArKYQAxpVDGjJjXfgG4iXFp8mFARG9rsfdI8SXjQKrN32YN
+ WDjgADAPTjHvNT+JyW+9Beff04ZGug5jdUsDH2RGpnZ+15nGk7+lcuY/CRD0bd2+K7twuShXhqw
+ 56q/RpxKBcLyPFBRtwDmVWnD4JsAJx2n8nmL7YOCL/nCWfhk5M6vusMMsCZpXMxfQLxKzD0u+3O
+ QUesNUgu2Qrhe+KCFWD7DSDMHi0C/fwVMFbuCUv3v/WIEbH3XVp8o7GBZK+/Nk92eKDkWozlV1V
+ 2ywiBVCxBQd7DjhrqUVhs4ND3jUz+fPUa8aD6WENxSNVx3pXeWekE/BBpcqM3L1JwJhplWUofeN
+ ff89VwqQz1Td3Lw80=
+X-Received: by 2002:a05:690e:138f:b0:67c:bd6:73ce with SMTP id
+ 956f58d0204a3-680a5ad50bbmr916370d50.89.1797438149893; Wed, 16 Dec 2026
+ 08:22:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:22:28 +0000
+References: <20261201-etnaviv-stall-fe-prefetch-v1-1-baead7d1f432@igalia.com>
+ <CAPGwodpPRejDMKjk4ecF9CXUvjj63WVq-vHAc+mgfWO+kNDdyw@mail.gmail.com>
+ <CAH9NwWehFFC+w0FfDbox497qMd3Xw7aAAJR8gHE_9s6Sx4=zAQ@mail.gmail.com>
+In-Reply-To: <CAH9NwWehFFC+w0FfDbox497qMd3Xw7aAAJR8gHE_9s6Sx4=zAQ@mail.gmail.com>
+From: Daniel Drake <ddrake@baylibre.com>
+Date: Wed, 16 Dec 2026 12:21:54 -0400
+X-Gm-Features: Aa3M54oNpPxfIrTtecavUmgp2jYj-BtIqHVLXusAsuddY20u00hCAI0AK8LEV6Q
+Message-ID: <CAPGwodpwsSy99m0FaWSV5T0Cidk3f8Ko+BSbv2p3DTWqNL8LbA@mail.gmail.com>
+Subject: Re: [PATCH] drm/etnaviv: Stall the FE prefetch on MMUv2 flush
+To: Christian Gmeiner <christian.gmeiner@gmail.com>
+Cc: Lucas Stach <l.stach@pengutronix.de>,
+ Russell King <linux+etnaviv@armlinux.org.uk>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ etnaviv@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, Christian Gmeiner <cgmeiner@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,185 +104,28 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Critical] drm/ast: heap overflow in
-  ast_cursor_plane_helper_atomic_update()
-- [Critical] drm/ast: VRAM ioremap overflow in
-  ast_primary_plane_helper_atomic_update()
-- [Medium] drm/ast: cursor enable skips image and base setup with empty
-  damage clips
-- [Medium] drm/ast: unnecessary cursor conversion and MMIO upload when
-  invisible
-- [Medium] drm/ast: primary plane copies off-screen fb over MMIO without
-  panning
---
+On Wed, 16 Dec 2026 at 09:26, Christian Gmeiner
+<christian.gmeiner@gmail.com> wrote:
+> > > The FE prefetch engine can run ahead of an MMUv2 flush and use stale
+> > > translations. This shows up as a spurious MMU fault. Stall the prefetch
+> > > with the flush, like gckHARDWARE_FlushMMU(..) in galcore.
+> > >
+> > > Fixes: 2e145a224866 ("drm/etnaviv: add flushing logic for MMUv2")
+> > > Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+> >
+> > Thanks! This survived an hour of my testing which would have
+> > previously exposed 10+ failures.
+> >
+> > Tested-by: Daniel Drake <ddrake@baylibre.com>
+>
+> In order to land this, I am looking for a Rb or an Ack.
 
-commit 418e1926500b16084a4bd255ab828f1082436a47
-Author: Thomas Zimmermann <tzimmermann@suse.de>
-
-drm/ast: Use framebuffer damage iterator
-
-This commit replaces the plane damage iterator with the framebuffer damage
-iterator in the ast cursor and primary plane atomic_update helpers so that
-all framebuffer damage areas are transferred to video memory regardless of
-plane state.
-
-> diff --git a/drivers/gpu/drm/ast/ast_cursor.c b/drivers/gpu/drm/ast/ast_c=
-ursor.c
-> index 690d4cd1db5ee..c55ae2a595f4a 100644
-> --- a/drivers/gpu/drm/ast/ast_cursor.c
-> +++ b/drivers/gpu/drm/ast/ast_cursor.c
-> @@ -252,7 +252,6 @@ static void ast_cursor_plane_helper_atomic_update(str=
-uct drm_plane *plane,
->  	struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_state(=
-state, plane);
->  	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
-ne_state(plane_state);
->  	struct drm_framebuffer *fb =3D plane_state->fb;
-> -	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
-ate(state, plane);
->  	struct ast_device *ast =3D to_ast_device(plane->dev);
->  	struct drm_rect damage;
->  	u64 dst_off =3D ast_plane->offset;
-> @@ -267,7 +266,7 @@ static void ast_cursor_plane_helper_atomic_update(str=
-uct drm_plane *plane,
->  	 * engine to the offset.
->  	 */
-> =20
-> -	if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &dama=
-ge)) {
-> +	if (drm_atomic_helper_fb_damage_merged(plane_state, &damage)) {
->  		const u8 *argb4444 =3D ast_cursor_plane_get_argb4444(ast_cursor_plane,
->  								   shadow_plane_state,
->  								   &damage);
-
-[Severity: Critical]
-Can this overflow ast_cursor_plane->argb4444 when the cursor plane is not
-visible?
-
-ast_cursor_plane_helper_atomic_check() returns early before validating the
-cursor framebuffer dimensions when !new_plane_state->visible:
-
-drivers/gpu/drm/ast/ast_cursor.c:ast_cursor_plane_helper_atomic_check() {
-    ...
-	if (ret || !new_plane_state->visible)
-		return ret;
-
-	if (new_fb->width > AST_MAX_HWC_WIDTH || new_fb->height > AST_MAX_HWC_HEIG=
-HT)
-		return -EINVAL;
-    ...
-}
-
-Since drm_atomic_helper_commit_planes() is called with flags=3D0,
-ast_cursor_plane_helper_atomic_update() still runs for an off-screen cursor
-or disabled CRTC.  drm_atomic_helper_fb_damage_merged() ignores
-plane_state->visible and returns damage covering the full framebuffer.
-
-ast_cursor_plane_get_argb4444() then writes past the fixed 8192-byte
-ast_cursor_plane->argb4444 array inside struct ast_device, causing a heap
-buffer overflow.  Immediately after, ast_cursor_calculate_checksum()
-underflows (AST_MAX_HWC_WIDTH - width) * sizeof(u16) and reads out of bound=
-s.
-
-[Severity: Medium]
-Can enabling or resizing the cursor plane with empty FB_DAMAGE_CLIPS skip
-ast_set_cursor_image() and ast_set_cursor_base()?
-
-Previously, drm_atomic_helper_damage_merged() compared plane_state->src
-against old_plane_state->src and forced a full update on enable or resize.
-Without that check, enabling the cursor on an active CRTC with an empty clip
-such as {0, 0, 0, 0} makes drm_atomic_helper_fb_damage_merged() return fals=
-e.
-
-ast_set_cursor_enabled(ast, true) then enables the hardware cursor with
-unprogrammed base address registers and stale cursor data.  Partial clips on
-enable or resize similarly leave the rest of ast_cursor_plane->argb4444
-stale.
-
-[Severity: Medium]
-Does ignoring plane_state->visible here cause unnecessary format conversion
-and MMIO uploads on invisible cursor updates?
-
-When an off-screen cursor plane is updated with fb_damage_clips left NULL
-(for example via legacy cursor moves), drm_atomic_helper_fb_damage_merged()
-now requests a full framebuffer update instead of returning false.
-
-Even for valid cursor framebuffers, every invisible cursor update then runs
-software conversion, checksum calculation, and an 8 KiB PCIe MMIO upload
-while holding ast->modeset_lock.
-
-> diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mod=
-e.c
-> index efecc11938874..78bc3130aa1d9 100644
-> --- a/drivers/gpu/drm/ast/ast_mode.c
-> +++ b/drivers/gpu/drm/ast/ast_mode.c
-> @@ -569,7 +569,7 @@ static void ast_primary_plane_helper_atomic_update(st=
-ruct drm_plane *plane,
->  	struct drm_crtc *crtc =3D plane_state->crtc;
->  	struct drm_crtc_state *crtc_state =3D drm_atomic_get_new_crtc_state(sta=
-te, crtc);
->  	struct drm_rect damage;
-> -	struct drm_atomic_helper_damage_iter iter;
-> +	struct drm_atomic_helper_fb_damage_iter iter;
-> =20
->  	if (!old_fb || (fb->format !=3D old_fb->format) || crtc_state->mode_cha=
-nged) {
->  		struct ast_crtc_state *ast_crtc_state =3D to_ast_crtc_state(crtc_state=
-);
-> @@ -580,8 +580,8 @@ static void ast_primary_plane_helper_atomic_update(st=
-ruct drm_plane *plane,
-> =20
->  	/* if the buffer comes from another device */
->  	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE) =3D=3D 0) {
-> -		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state=
-);
-> -		drm_atomic_for_each_plane_damage(&iter, &damage) {
-> +		drm_atomic_helper_fb_damage_iter_init(&iter, plane_state);
-> +		drm_atomic_for_each_fb_damage(&iter, &damage) {
->  			ast_handle_damage(ast_plane, shadow_plane_state->data, fb, &damage,
->  					  &shadow_plane_state->fmtcnv_state);
->  		}
-
-[Severity: Critical]
-Can this overflow ast->vram when the framebuffer is larger than
-ast_plane->size?
-
-mode_config allows framebuffers up to 1920x2048 (about 15 MiB at XRGB8888),
-while ast_mm_init() maps as little as 4 MiB of VRAM depending on the card
-and BMC reservation.  ast_primary_plane_helper_atomic_check() does not check
-that fb->height * fb->pitches[0] fits in ast_plane->size.
-
-Previously, plane damage iteration clipped copies to plane_state->src (the
-active mode), keeping non-panned standard-pitch framebuffers within VRAM.
-This change copies the full framebuffer via ast_handle_damage(), overwriting
-cursor VRAM and writing past the devm_ioremap_wc() mapping.
-
-[Severity: Medium]
-Should the primary plane copy off-screen framebuffer regions over PCIe MMIO
-when ast does not support hardware panning?
-
-When an attached framebuffer is larger than the active mode (such as a shar=
-ed
-multi-monitor framebuffer), this copies off-screen pixels and damage clips
-into ast->vram on every update while holding ast->modeset_lock, increasing
-PCIe MMIO writes and contention with DDC and DP polling.
-
-ast never reads plane_state->src and intentionally programs
-ast_set_start_address_crt1() only once in
-ast_primary_plane_helper_atomic_enable() with fixed offset 0 to avoid BMC
-scanout stalls, so the primary plane gets no fast panning benefit here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216160334.6356=
-1-1-tzimmermann@suse.de?part=3D4
+Reviewed-by: Daniel Drake <ddrake@baylibre.com>
