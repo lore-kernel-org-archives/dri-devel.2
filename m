@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61A2606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97584606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WAKMi7IN
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=M1W9m1Yw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44C401123CA;
-	Wed, 16 Dec 2026 00:03:09 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6FA0510E35B;
- Wed, 16 Dec 2026 00:03:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797379383; x=1828915383;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=nADsbeKDBGeUUs+kvKSrn10HY5Nzdz8JbtHFWRi29jg=;
- b=WAKMi7INBkBbX25JwTqJOuJjjeZfAdZVds6yNmw3c2Pm0g9waukH/XLE
- 8pi70NcQJCedKHLi80+nVI3/R9lx471p0DoJeNG7n9ChUnivRSAJ6EqOx
- Rsv8AR4/VjJl219c9qer8puv4t4DKytP97B+fk1Njs4iJUtIj9E2A++AH
- uOM/t3btm3U+wg15tdzAODaT1OFwbDfIf8oTNNyDvU8i4M9/OkKidDWhJ
- 2U900iGw2xoZsSNrK76Rnqn7YfXWVL9MYNMbuA6lX1KI9PnMtwxjjRBZB
- eQYlIUGIw0fQ4kb4p+djvMSSwcH9gQda7GWmhNvi7s9FsT3wNjtY8gFkP g==;
-X-CSE-ConnectionGUID: 3biAQKQdSgW7vWYb6VL59w==
-X-CSE-MsgGUID: cPZA+1w3QSWDtG7uyTdW1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6424889"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6424889"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 16:03:02 -0800
-X-CSE-ConnectionGUID: 691YrbTdQ1iwst8INoHDlQ==
-X-CSE-MsgGUID: 51feQ7IWR72Ra0Je8KpAFA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="16963258"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.187])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 16:02:59 -0800
-Date: Wed, 16 Dec 2026 02:02:55 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: andre@nadox.se, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
- changes
-Message-ID: <ayHVL1xZ4MGd1wvF@intel.com>
-References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
- <ayFwANyYfKsZjL6X@houat>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E770310E360;
+	Wed, 16 Dec 2026 00:11:33 +0000 (UTC)
+Received: from sender6-op-o13.zoho.com (sender6-op-o13.zoho.com
+ [165.173.180.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 47DEF10E360
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:11:27 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797379884; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=ZLd739M8JBm/9KUESD+CCBq7M/4rsvguwVEa37mgIkzTJEq2CS3Mmv+Z0XQE3ek6DT/cdMD6ecDVJbj9GZbdGZjlMjj/ms56Io4Lz+7w3WTIxmYlEh3NzDkbnf9Xqke5ul7A0zTJwS6z/7MM6FTcB4HCSNiRRvBXOzEuJhCeR5w=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1797379884;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=; 
+ b=Q48lsJH6j8ug0/hnFf3TN/Oi788mdlzhtfx+y+LnVR4oLMQu3qaCMWLBYiTQZVgNZZmASSkeT4toLwYFRkyZGpUzayvTY4OKRK+dGmg2Lh5sGIv0oQmtHlm85HAPwi0r1S/Xsh/HsUYSSAH6iJSXmI1HMQreEcdzxtgfKE69CG4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+ dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=M1W9m1Yw062b6Vnmb5S40+F7AcNTmCPny6p3jk9Lxne5KOdtF1fWXF3YoRPgpZjjnXC/hAkx+dj11UMFRJ9SZNO12thdGlAOtbaTdeA+b+uBTCEPoz/HcDwJQZ0sMYtzvOE0Xluu8tqhYjSagqJ3prV2OH4wlS9OWy/MNOPnqnQ=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797379883481305.7053297774904;
+ Tue, 15 Dec 2026 16:11:23 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Date: Tue, 15 Dec 2026 17:11:15 -0700
+Subject: [PATCH] drm/tyr: mark vm unusable for pgtable failures
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayFwANyYfKsZjL6X@houat>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-b4-mark_unusable-v1-1-703dc8bc8c6b@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OwQrCMBBEf6Xs2cAmrbHpr0iRbLrRoG01SYsi/
+ rtRL97mDbxhnpA4Bk7QVU+IvIYU5qmA3FTgTnY6sghDYVCotFRyK6gRo43nwzItydKFhUfrcFB
+ a1+igaNfIPty/k/v+x5FvS1nOvxLIJhZuHseQu8o20qDUg6dtScbUO4NkEIlVa8mwb1vSKBn+H
+ 3XV5w8WUeRHFGF2+ZKEl8geB0fe6m5toX+93jHUbofgAAAA
+X-Change-ID: 20261215-b4-mark_unusable-f0ac0d26630c
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Alvin Sun <alvin.sun@linux.dev>, 
+ Alvin Sun <sunke@kylinos.cn>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8391;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=12zUrxI5aDWB4kA2m0rK4LQHAtjrbWMj+jdtwaFEtAI=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNmK1zU9bnCs3qNysDXmKHdqt+c9VYGj4WE2SnGSQWziM
+ z452Nl2lLIwiHExyIopspy1N+oRr3pvpDv/fzPMHFYmkCEMXJwCMJFj3IwM5xsmrq1kj99is2b3
+ 1Fv7tseo72R75LHtn7quJJejtjCHJyPDh2//GEI6X52f8j183tec1353P14wqni60tmy63k6c/s
+ HFgA=
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,67 +73,206 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 05:54:15PM +0100, Maxime Ripard wrote:
-> On Tue, Dec 15, 2026 at 12:09:50PM +0100, André Jerleke via B4 Relay wrote:
-> > From: André Jerleke <andre@nadox.se>
-> > 
-> > If "max bpc" changes, connectors_changed gets set, and that always
-> > causes a full modeset. i915 and amdgpu compare the old and the new state
-> > and skip modesets that aren't needed, but they only clear mode_changed,
-> > so it doesn't help in this case.
-> 
-> Then it might be what we need to fix.
+Currently the gpuvm_unique lock is released before a vm is marked as
+unusable due to map_bo_range() or unmap_range() returning an error.
+This could allow a race between threads with conflicting vm_bind
+commands.
 
-connectors_changed really was added just to differentiate routing
-changes from other updates. The naming wasn't great though which
-probably has lead to people misusing it for other things as well.
+Furthermore, when a vm is marked as unusable, it is marked
+indiscriminately for all errors, even errors that are unrelated to
+the page table or the state of the vm.
 
-The idea was that connectors_changed only gets flagged for things that
-really need a full modeset, while mode_changed (another bad name given
-how it gets used these days) gets flagged for things that nominally
-require a full modeset, but the driver may be able to optimize away.
+Solve both of these issues by calling mark_unusable() within the
+existing mark_failed() function. Since mark_failed() is called while
+holding the gpuvm_unique lock, the race is eliminated. Since we no
+longer call mark_unusable for all VM_BIND errors, unrelated
+errors will no longer cause the vm to become unusable.
 
-Having two flags that basically do the same thing doesn't make much
-real sense. So I'm thinking the cleanest thing would be to rename
-connectors_changed to routing_changed and only set it for routing
-changes in the core/helpers. Or if people want to keep some kind of
-"some state changed on the connectors" flag for whatever reason
-then just add a separate routing_changed flag.
+Link: https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=8
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+This patch applies on top of v8 of Alvin Sun's VM and BO
+ioctl series[1] and addresses the VM failure handling issue
+identified by Sashiko[2].
 
-Also I don't think drm_atomic_helper_check_modeset() should even
-be checking these properties itself, but rather it should leave
-them to the connector's .atomic_check() to figure out (just
-like we do for all other properties).
+[1] https://lore.kernel.org/rust-for-linux/20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev/
+[2] https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=8
+---
+ drivers/gpu/drm/tyr/file.rs |  2 --
+ drivers/gpu/drm/tyr/vm.rs   | 33 ++++++++++++++++++---------------
+ 2 files changed, 18 insertions(+), 17 deletions(-)
 
-link_status perhaps should stay in drm_atomic_helper_check_modeset()
-since the way to fix a bad link is to do a full modeset, so all
-drivers will need to handle it in the same way.
+diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
+index fc2e811e332a..6fcb96f43724 100644
+--- a/drivers/gpu/drm/tyr/file.rs
++++ b/drivers/gpu/drm/tyr/file.rs
+@@ -429,7 +429,6 @@ fn vm_bind_exec_op(vm: &Vm<'_, '_>, file: &TyrDrmFile, op: &VmBindOp) -> Result
+                 return Err(EINVAL);
+             }
+             vm.map_bo_range(&bo, op.bo_offset, op.size, op.va, map_flags)
+-                .inspect_err(|_| vm.mark_unusable())
+         }
+         Ok(VmBindOpType::Unmap) => {
+             // Unmap must not carry map-specific flags or BO references.
+@@ -444,7 +443,6 @@ fn vm_bind_exec_op(vm: &Vm<'_, '_>, file: &TyrDrmFile, op: &VmBindOp) -> Result
+                 return Err(EINVAL);
+             }
+             vm.unmap_range(op.va, op.size)
+-                .inspect_err(|_| vm.mark_unusable())
+         }
+         Err(_) => {
+             dev_dbg!(
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index b2f5c0ab5bf6..76b2a78b4978 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -376,6 +376,9 @@ enum PtOpType {
+ /// Memory Management Unit (MMU) state is properly managed and Translation
+ /// Lookaside Buffer (TLB) entries are flushed.
+ pub(crate) struct PtUpdateContext<'a, 'res> {
++    /// VM being updated.
++    vm: &'a Vm<'a, 'res>,
++
+     /// Device used for DMA-mapping GEM shmem SG tables.
+     dev: &'a Device<Bound>,
+ 
+@@ -405,7 +408,7 @@ impl<'a, 'res> PtUpdateContext<'a, 'res> {
+     /// The context will automatically flush the TLB and
+     /// complete the update when dropped.
+     fn new(
+-        dev: &'a Device<Bound>,
++        vm: &'a Vm<'a, 'res>,
+         pt: &'a IoPageTable<'res, ARM64LPAES1>,
+         mmu: &'a Mmu<'res>,
+         as_data: &'a VmAsData<'res>,
+@@ -416,7 +419,8 @@ fn new(
+         mmu.start_vm_update(as_data, &region)?;
+ 
+         Ok(Self {
+-            dev,
++            vm,
++            dev: vm.dev,
+             pt,
+             mmu,
+             as_data,
+@@ -491,8 +495,8 @@ pub(crate) struct GpuVmData<'a> {
+ 
+ impl<'a> GpuVmData<'a> {
+     /// Records the region potentially left out of sync with gpuvm
+-    /// after a failed page-table update.
+-    fn mark_failed(&mut self, region: &Range<u64>) {
++    /// after a failed page-table update and marks the VM unusable.
++    fn mark_failed(&mut self, context: &PtUpdateContext<'_, '_>, region: &Range<u64>) {
+         // Out of an abundance of caution, expand the affected region
+         // in case it was mapped as a block (i.e. a huge page).
+         let block = Alignment::new::<{ PT_MIN_BLOCK_SIZE }>();
+@@ -505,9 +509,8 @@ fn mark_failed(&mut self, region: &Range<u64>) {
+         } else {
+             span.start.min(region.start)..span.end.max(region.end)
+         };
+-        // TODO when vm bind is enabled:
+-        // 1) Turn the VM into a state where it can't be used.
+-        // 2) disable the hardware address space so that gpu can't access failed mapping
++        context.vm.mark_unusable();
++        // TODO: disable the hardware address space so that gpu can't access failed mapping
+     }
+ 
+     /// Unmaps `region` from the page table.
+@@ -526,7 +529,7 @@ fn unmap(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Re
+         self.unmap_in_sync(context, region.start..to_probe.start)
+             .and_then(|()| pt_unmap_mapped(context.dev, context.pt, to_probe.clone()))
+             .and_then(|()| self.unmap_in_sync(context, to_probe.end..region.end))
+-            .inspect_err(|_| self.mark_failed(&region))
++            .inspect_err(|_| self.mark_failed(context, &region))
+     }
+ 
+     /// Unmaps `region`, which lies outside `pt_out_of_sync` and so is fully mapped.
+@@ -535,7 +538,7 @@ fn unmap_in_sync(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64
+             return Ok(());
+         }
+ 
+-        self.mark_failed(&region);
++        self.mark_failed(context, &region);
+         pt_unmap_mapped(context.dev, context.pt, region)
+     }
+ }
+@@ -734,7 +737,7 @@ fn exec_op<'b>(
+         match req.op_type {
+             VmOpType::Map(args) => {
+                 let mut pt_upd = PtUpdateContext::new(
+-                    self.dev,
++                    self,
+                     pt,
+                     self.mmu,
+                     &self.as_data,
+@@ -756,7 +759,7 @@ fn exec_op<'b>(
+             }
+             VmOpType::Unmap => {
+                 let mut pt_upd = PtUpdateContext::new(
+-                    self.dev,
++                    self,
+                     pt,
+                     self.mmu,
+                     &self.as_data,
+@@ -993,7 +996,7 @@ fn sm_step_map<'op>(
+                             start_iova..(start_iova + total_mapped),
+                         );
+                     }
+-                    self.mark_failed(&(start_iova..start_iova + op.length()));
++                    self.mark_failed(context, &(start_iova..start_iova + op.length()));
+                     return Err(e);
+                 }
+             };
+@@ -1007,7 +1010,7 @@ fn sm_step_map<'op>(
+ 
+             if total_mapped > 0 {
+                 if pt_unmap(context.dev, context.pt, start_iova..iova).is_err() {
+-                    self.mark_failed(&(start_iova..iova));
++                    self.mark_failed(context, &(start_iova..iova));
+                 }
+             }
+ 
+@@ -1132,7 +1135,7 @@ fn sm_step_remap<'op>(
+                 unmap_start - aligned_start,
+                 prot,
+             )
+-            .inspect_err(|_| self.mark_failed(&(region_start..region_end)))?;
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+         if let Some(tail_paddr) = tail_paddr {
+             pt_map(
+@@ -1143,7 +1146,7 @@ fn sm_step_remap<'op>(
+                 aligned_end - unmap_end,
+                 prot,
+             )
+-            .inspect_err(|_| self.mark_failed(&(region_start..region_end)))?;
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+ 
+         let (op_remapped, remap_ret) =
 
-> 
-> > KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
-> > of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
-> > the output stays the same. Still, the panel turns off for about a
-> > second, right before the login screen shows up.
-> > 
-> > Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
-> > already does if the output bpc changes.
-> 
-> That's not the same thing though. max_bpc is the upper limit userspace
-> sets. output_bpc is the actual value used.
-> 
-> As far as I'm concerned, the connector did change but the mode didn't
-> necessarily. So it's not really where it should be fixed imo, if it even
-> needs to be fixed.
-> 
-> Maxime
+---
+base-commit: a419016dfb5419993790b900be28ab9ef88b601e
+change-id: 20261215-b4-mark_unusable-f0ac0d26630c
+prerequisite-change-id: 20260901-tyr-ioctls-f10ef0dcbfa6:v8
+prerequisite-patch-id: 0216a8c640500ee20fed23d1e2d5fcd3d43b6651
+prerequisite-patch-id: 03cd46d569f47f4e2c36d853b184b23424eb9a2f
+prerequisite-patch-id: cd74805a71b0f1422a518e20c9201924700413f0
+prerequisite-patch-id: 14cfec4dce942eb954acae20dabf65f4885e4038
+prerequisite-patch-id: 172d7c6581cdd9b172d67b663d88f8a947586921
+prerequisite-patch-id: 2de2e573b3e959b1bbbbe1030eeb83d4144ff7ff
+prerequisite-patch-id: 2ce7d32e0d4cc1c656c349701c08d66fb1851a00
+prerequisite-patch-id: ce77bb3df5044a5766f2919d5e9e895ba1152f66
+prerequisite-patch-id: 277c4874d45795a3d348979e8bbfe6816a87e36d
 
+Best regards,
 -- 
-Ville Syrjälä
-Intel
+Deborah Brouwer <deborah.brouwer@collabora.com>
+
