@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8880E606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D14606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:12:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OasqE2Wq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8B1hVI3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EEA7511287F;
-	Wed, 16 Dec 2026 13:12:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0CA610ED8B;
+	Wed, 16 Dec 2026 13:12:43 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8076611287F
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:12:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DE041128A8
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:12:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C929B609F6;
- Wed, 16 Dec 2026 13:12:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDA41F00936;
- Wed, 16 Dec 2026 13:12:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 058BC609F6;
+ Wed, 16 Dec 2026 13:12:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EAA31F00936;
+ Wed, 16 Dec 2026 13:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797426725;
- bh=PSze510dBFYQpZAj/O4ixm+LOVoDw5OzLsje2a8WpS4=;
+ s=k20260515; t=1797426756;
+ bh=KmdcrxYzXDO443Hwjr/t8odHkJT3An1Y9VdLNFXGv8c=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=OasqE2Wq46xahht9GPvs563SObPtmr26BWm1HQugMS9UBj3UzvosdyJlJB9gI7Lys
- GpO+gL2ifOuPKZFCLBZmX62zKB6zoTd2+U6smY6HHMWCb7Kjc8sz/LKWG7XTtBpUOX
- 1zVFlnu7FjPno5ZFd/loBkIRwTTACp94HweG+o/2dKoiGNOMGETodN/87C5bNtEZ49
- mxeK7yqsikeHzMvfCSa/PzedGqLRGWO7Cpl9joOuN7hCfQWeTPuXdtSRqywzqy6YHb
- C2NHH8HjVinkC4Ug4lHKCujwwBce3ouZCCHiOZLhEqYBQQJTs52ACjxwyuMHVM2bt4
- +/Rl+3tmy7yfQ==
-Message-ID: <sashiko-outbox-273049@kernel.org>
+ b=c8B1hVI3TY7XX6RhKdxkeixB+N1sqXH3n9jbGnTTn2fvlrAy3whC2HMExWWe72g57
+ cIsDTYNpzEe19MTrQOcWR+zg6E5batVbBXHV14twdknNmCBfK+OFXLwBLKhAPxbxed
+ pqxXJVD2tyrLDcYMQAF97388ykNWUruCN9RzbTKy4HOR6Mh8cb82ELh4WhQLyEu/7U
+ UHD2d/1b/HBawucwsVuNxrs3vxPcXuUjKs8scp4uekJSQWuQqPXQIxOiSxIrhoC9Tp
+ UzrnRKnIM+XJoL0d59e+2EZ4yOFaIsC+MHI8VEF31JhGA+yNx2mQPYgMoA7XsXiqWP
+ G3Y6MHEERKbNw==
+Message-ID: <sashiko-outbox-273050@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/4] drm/imagination: Improve some logging in error
- paths
+Subject: Re: [PATCH v7 2/4] drm/imagination: Make the MIPS firmware headers
+ arch-independent
 To: "Alexandru Dadu" <alexandru.dadu@imgtec.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-b4-simplify-mips-pte-defs-v7-3-b609c462ed84@imgtec.com>
+In-Reply-To: <20261216-b4-simplify-mips-pte-defs-v7-2-b609c462ed84@imgtec.com>
 References: <20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com>
- <20261216-b4-simplify-mips-pte-defs-v7-3-b609c462ed84@imgtec.com>
+ <20261216-b4-simplify-mips-pte-defs-v7-2-b609c462ed84@imgtec.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 13:12:05 +0000
+Date: Wed, 16 Dec 2026 13:12:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,52 +62,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/imagination: wrong count and %d format in
-  pvr_vm_get_pt_phys_addrs()
+- [Low] drm/imagination: missing EXPLICIT_INCLUDE guard in
+  pvr_fw_mips_internal.h
 --
 
-commit 46f6fa80db88db8ca2efe0550c3d497676268f68
-Author: Matt Coster <opensource@mtcoster.net>
+commit 60a36f9fe1965c65c174f5655ae1ff1a0117200f
+Author: Alessio Belle <alessio.belle@imgtec.com>
 
-drm/imagination: Improve some logging in error paths
+drm/imagination: Make the MIPS firmware headers arch-independent
 
-This commit adds drm_err() messages when mapping an already mapped
-firmware object, unmapping an already unmapped firmware object, or
-passing too few DMA address slots to pvr_vm_get_pt_phys_addrs().
+This commit renames pvr_rogue_mips_internal.h and
+pvr_rogue_mips_internal_check.h to arch-independent names and updates their
+macros, structs, and callers in pvr_fw_mips.c and pvr_vm_mips.c to use PVR_
+prefixes.
 
 > diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.c b/drivers/gpu/drm/=
 imagination/pvr_vm_mips.c
-> index a2759c85302d7..9bc24693ba18a 100644
+> index cb140582ff92d..a2759c85302d7 100644
 > --- a/drivers/gpu/drm/imagination/pvr_vm_mips.c
 > +++ b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-
-[ ... ]
-
-> @@ -279,8 +280,12 @@ pvr_vm_get_pt_phys_addrs(struct pvr_device *pvr_dev,=
- u64 *phys_addrs, u32 max_nu
->  	static_assert(PVR_MIPS_PT_PAGE_COUNT * PAGE_SIZE >=3D
->  		      PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES * PVR_MIPSFW_PAGE_SIZE_4K);
+> @@ -3,10 +3,8 @@
 > =20
-> -	if (max_num_addrs < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES)
-> +	if (max_num_addrs < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES) {
-> +		drm_err(from_pvr_device(pvr_dev),
-> +			"Minimum %zu pages required for FW PT, but only %d DMA address slots =
-were provided\n",
-> +			ARRAY_SIZE(vm_data->pt_pages), max_num_addrs);
->  		return -EINVAL;
-> +	}
+>  #include "pvr_device.h"
+>  #include "pvr_gem.h"
+> +#include "pvr_fw_mips_internal.h"
+>  #include "pvr_mmu.h"
+> -#define PVR_ROGUE_MIPS_INTERNAL_H_EXPLICIT_INCLUDE
+> -#include "pvr_rogue_mips_internal.h"
+> -#undef PVR_ROGUE_MIPS_INTERNAL_H_EXPLICIT_INCLUDE
+>  #include "pvr_vm.h"
+>  #include "pvr_vm_mips.h"
 
 [Severity: Low]
-Should this log PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES instead of
-ARRAY_SIZE(vm_data->pt_pages)?
+Should this keep and rename PVR_ROGUE_MIPS_INTERNAL_H_EXPLICIT_INCLUDE to
+PVR_FW_MIPS_INTERNAL_H_EXPLICIT_INCLUDE rather than dropping it?
 
-vm_data->pt_pages is sized in host PAGE_SIZE units, so on 16 KiB or 64 KiB
-page-size kernels ARRAY_SIZE(vm_data->pt_pages) is 1 while
-PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES is 4.  If max_num_addrs is 2, this logs
-that at least 1 page is required when 2 slots were provided.
+Both pvr_fw_meta_internal.h and pvr_fw_riscv_internal.h enforce an
+explicit-include #error guard, with pvr_fw_meta.c and pvr_fw_riscv.c
+defining and undefining the macro around the include.
 
-Also, max_num_addrs is u32, so %u would match its type better than %d.
+Commit "drm/imagination: Limit access to the MIPS firmware interface" added
+the wrapper here, and removing it while leaving pvr_fw_mips_internal.h
+without a matching guard (and pvr_fw_mips.c without the wrapper) loses
+compile-time protection against including it from other files.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-simplif=
-y-mips-pte-defs-v7-0-b609c462ed84@imgtec.com?part=3D3
+y-mips-pte-defs-v7-0-b609c462ed84@imgtec.com?part=3D2
