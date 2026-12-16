@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6764606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F44606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=gbMjfBvN
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=E1RTiNud
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71D7B112D5A;
-	Thu, 17 Dec 2026 08:04:25 +0000 (UTC)
-X-Greylist: delayed 2255 seconds by postgrey-1.36 at gabe;
- Wed, 16 Dec 2026 15:39:42 UTC
-Received: from mail-05.mail-europe.com (mail-05.mail-europe.com [85.9.206.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E06210E373
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:39:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6F0EB112D4F;
+	Thu, 17 Dec 2026 08:04:28 +0000 (UTC)
+X-Greylist: delayed 2250 seconds by postgrey-1.36 at gabe;
+ Wed, 16 Dec 2026 15:39:33 UTC
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch
+ [79.135.106.30])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B51EF10E373
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1797435569; x=1797694769;
- bh=EtV6djFPURZ62cKGXeuRvRSbWexzsJ4f2H9xUXUSLeA=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=gbMjfBvNbtLCwqgvv/T4oG1WUxM8cXf1duHcghwL2YoO2k4LPh1jtBFCL6h1Jqdc9
- OmV5gHf1ivKT2AkeMtS+RWDSU0XxC08kLxfqOKFUG5yO3VKBb9/u86nQUIy6RxLCz5
- /9/0WNOB8y7XQ6dsd4nY1t5j5DLU7kzFqWG5Qru4dv69iA9U3EBCqKYyJELemzyyFK
- 72LOp7rrhSxIa50SPZs3lAa8NLBoJOXwWf8A1YtuhrYbOD7xi7oYkUq+v2qS8BskFi
- mGMIVDV/t5ciBCbVyo8bmzNg++zcTroED0PItf4l7y8f7A/SwQcjgfmls2pOjnSwo6
- jK+KF98DBAbTw==
-Date: Wed, 16 Dec 2026 15:39:26 +0000
+ s=protonmail3; t=1797435561; x=1797694761;
+ bh=1YtpOE93FEIgktxrGJhaioSvAm3gPy2gmcINurisskQ=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=E1RTiNudnqtvIZTC1Fj4ixhipFcbCeB5fujMZCLnZ5kQRNKR3lZjUh9Qxfet6E74U
+ 5egDYSipYgbyZTULzHHZ4k17sudmbhbWX8mtC3Ulp7NAjl+/Z8uwUlTgorAayabtkb
+ W5mOrLHwMBZJ9dQ7IGHsXnd0BRVVO3xx3PYQNNCrRx54wCsmAmVC+5LeLjnxIg8HzM
+ 3QT1QQVWO8MbP79I1m5ydzQy/kjDaCu7z6aQa5thW+FL4kIBswepKVQ27ZXbsoVlz6
+ V27O5TZnf7AWn1h30+r1dF1ylSgRpnhHMGVCziBUGEkCxRm8MdmHmCFiYxP9wfufBh
+ /lWjSKc5JpixQ==
+Date: Wed, 16 Dec 2026 15:39:17 +0000
 To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Rodrigo Siqueira <siqueira@igalia.com>,
  Alex Deucher <alexander.deucher@amd.com>,
@@ -38,14 +38,13 @@ To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Charlene Liu <charlene.liu@amd.com>, Roman Li <Roman.Li@amd.com>
 From: Ali Burak Sert <lckt0@protonmail.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>
-Subject: [PATCH v2 1/3] drm/amd/display: Don't treat a failed IPS exit as
- complete
-Message-ID: <20261216-dmub-bound-waits-v2-1-2dbea3e09f00@protonmail.com>
-In-Reply-To: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
-References: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+ linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>,
+ stable@vger.kernel.org
+Subject: [PATCH v2 0/3] drm/amd/display: Bound the waits that disable_timeout
+ makes infinite
+Message-ID: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
 Feedback-ID: 43716506:user:proton
-X-Pm-Message-ID: cc4a2ee6329a7b91ef82c61c414589d4ac72800d
+X-Pm-Message-ID: b7f1822be5aa2359874e7ae6486fd19066e0c25a
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -70,126 +69,92 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-[Why]
-dc_dmub_srv_exit_low_power_state() waits twice for DMCUB to report the
-hardware as powered up, through dc_dmub_srv_is_hw_pwr_up(dc_dmub_srv,
-true). If that fails it only hits ASSERT(0), and
-dc_dmub_srv_apply_idle_power_optimizations() then clears idle_allowed as
-if the exit had succeeded. Later hardware accesses skip the exit
-sequence and touch DCN while it may still be powered down.
+On DCN 3.5, 3.6, 4.2 and 4.2b, debug.disable_timeout is set by default.
+With that flag set, the DMUB waits in dc_dmub_srv.c and the SMU response
+waits in dcn35_smu.c and dcn42_smu.c retry with no upper limit. If the
+firmware never answers, the driver spins forever, often with dmub_lock
+held and interrupts disabled. The timeout and error handling written for
+that case are never reached.
 
-On ASICs that set debug.disable_timeout (DCN 3.5, 3.6, 4.2 and 4.2b)
-the wait cannot fail today, because it retries until DMCUB answers. The
-next patch bounds that wait, which makes this failure path reachable.
+I hit this on an ASUS ROG Zephyrus G14 (Radeon 880M, DCN 3.5): the
+machine froze completely four times in ten days. One trace shows
+dc_dmub_srv_wait_for_idle() spinning for over 20 minutes while holding
+the DC lock. Another shows the same wait triggering the NMI hard lockup
+detector, followed by soft lockups on every CPU. Details are in patch 2.
 
-[How]
-Return whether the hardware was reported as powered up. If it was not,
-leave idle_allowed set so that the next hardware access runs the exit
-sequence again. The existing comment already notes that the sequence is
-safe to run more than once.
+The series keeps the intent of 7c70e60fbf4b ("drm/amd/display: Disable
+DMCUB timeout for DCN35"): a slow DMCUB is still waited for instead of
+the driver carrying on while IPS may be active. It only adds an upper
+bound, so that firmware that has stopped responding is logged and handled
+instead of taking the whole system down.
 
-Nothing changes when DMCUB powers up normally.
+ - Patch 1 makes the IPS exit path stop treating a failed power-up wait
+   as success. On its own this changes nothing, because the wait cannot
+   fail yet.
+ - Patch 2 bounds the DMUB waits with a 2 second budget per submission.
+ - Patch 3 bounds the dcn35/dcn42 SMU waits the same way as dcn31 and
+   its derivatives.
+
+Changes in v2:
+ - Patch 2: the budget is now shared across a whole submission
+   (queueing and completion in dc_dmub_srv_cmd_run_list(), and all
+   commands in a list) instead of starting again for every wait. Each
+   attempt is clamped to the time left. After a budget has run out,
+   waits make a single attempt until DMCUB responds again, so CPUs
+   queued on dmub_lock do not each spend another full budget with
+   interrupts disabled.
+ - Patch 2: corrected the commit message. The default per-call timeout
+   is 500 ms, not 100 ms, so 2 seconds is four times the default.
+ - New patch 1: dc_dmub_srv_is_hw_pwr_up() can now fail, and the IPS
+   exit path previously ignored that and cleared idle_allowed anyway.
+ - Patch 3: v1 only removed the counter cancellation, which would still
+   have left a 20 second udelay() loop per wait. The waits now use the
+   same 200000-retry (about 2 second) bound as dcn31, dcn314, dcn315 and
+   dcn316. Corrected the commit message, which wrongly said these
+   already used the same bound. Added the missing Fixes: tag for dcn42.
+ - Thanks to the Sashiko review for pointing these out.
+
+Not addressed here: Sashiko also found that IS_SMU_TIMEOUT() in
+dcn42_smu.c checks for 0x0 while the dcn42 wait returns 0xFC on timeout,
+and that the send_msg functions return the stale argument register after
+a post-send timeout. Those bugs are not caused by disable_timeout. I can
+send separate fixes if wanted.
+
+Testing:
+ - Each patch builds on its own against amd-staging-drm-next
+   (e7b61e848) with clang and W=3D1, with no new warnings.
+   checkpatch --strict reports only four alignment checks on function
+   signatures that follow the existing style of dc_dmub_srv.c.
+ - An earlier version of this approach, backported to 7.2, has been in
+   daily use on the affected laptop since September 2026, with no
+   freezes since.
+ - The DMUB hang itself has not recurred since then, so the new error
+   paths have not yet run on real hardware. When DMCUB responds, each
+   wait exits on its first attempt as before.
+
+v1: https://lore.kernel.org/all/20261216-dmub-bound-waits-v1-0-535d96192bb2=
+@protonmail.com/
 
 Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
 ---
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c | 27 +++++++++++++++++++++---=
+Ali Burak Sert (3):
+      drm/amd/display: Don't treat a failed IPS exit as complete
+      drm/amd/display: Bound DMUB waits when disable_timeout is set
+      drm/amd/display: Bound the DCN 3.5 and 4.2 SMU response waits
+
+ .../drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c   |   9 +-
+ .../drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c   |   9 +-
+ drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c       | 195 +++++++++++++++++=
+----
+ drivers/gpu/drm/amd/display/dc/dc_dmub_srv.h       |   1 +
+ 4 files changed, 168 insertions(+), 46 deletions(-)
 ---
- 1 file changed, 21 insertions(+), 6 deletions(-)
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261216-dmub-bound-waits-b0ca7be5270b
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/drm=
-/amd/display/dc/dc_dmub_srv.c
-index 220e3fc34..6ce01b1c6 100644
---- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-+++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-@@ -1508,13 +1508,18 @@ static void dc_dmub_srv_notify_idle(const struct dc=
- *dc, bool allow_idle)
- =09=09dc_dmub_srv->needs_idle_wake =3D true;
- }
-=20
--static void dc_dmub_srv_exit_low_power_state(const struct dc *dc)
-+/*
-+ * Returns false if DMCUB did not report the hardware as powered up, in wh=
-ich
-+ * case the caller must not consider idle exited.
-+ */
-+static bool dc_dmub_srv_exit_low_power_state(const struct dc *dc)
- {
- =09struct dc_dmub_srv *dc_dmub_srv;
- =09uint32_t rcg_exit_count =3D 0, ips1_exit_count =3D 0, ips2_exit_count =
-=3D 0, ips1z8_exit_count =3D 0;
-+=09bool powered_up =3D true;
-=20
- =09if (!dc->ctx->dmub_srv || !dc->ctx->dmub_srv->dmub)
--=09=09return;
-+=09=09return true;
-=20
- =09dc_dmub_srv =3D dc->ctx->dmub_srv;
-=20
-@@ -1600,8 +1605,10 @@ static void dc_dmub_srv_exit_low_power_state(const s=
-truct dc *dc)
- =09=09=09=09=09ips_fw->signals.bits.ips1_commit,
- =09=09=09=09=09ips_fw->signals.bits.ips2_commit);
-=20
--=09=09=09=09if (!dc_dmub_srv_is_hw_pwr_up(dc->ctx->dmub_srv, true))
-+=09=09=09=09if (!dc_dmub_srv_is_hw_pwr_up(dc->ctx->dmub_srv, true)) {
- =09=09=09=09=09ASSERT(0);
-+=09=09=09=09=09powered_up =3D false;
-+=09=09=09=09}
-=20
- =09=09=09=09DC_LOG_IPS(
- =09=09=09=09=09"resync inbox1 (ips1_commit=3D%u ips2_commit=3D%u)",
-@@ -1631,8 +1638,10 @@ static void dc_dmub_srv_exit_low_power_state(const s=
-truct dc *dc)
- =09=09}
- =09}
-=20
--=09if (!dc_dmub_srv_is_hw_pwr_up(dc->ctx->dmub_srv, true))
-+=09if (!dc_dmub_srv_is_hw_pwr_up(dc->ctx->dmub_srv, true)) {
- =09=09ASSERT(0);
-+=09=09powered_up =3D false;
-+=09}
-=20
- =09DC_LOG_IPS("%s exit (count rcg=3D%u ips1=3D%u ips2=3D%u ips1z8=3D%u)",
- =09=09__func__,
-@@ -1640,6 +1649,8 @@ static void dc_dmub_srv_exit_low_power_state(const st=
-ruct dc *dc)
- =09=09ips1_exit_count,
- =09=09ips2_exit_count,
- =09=09ips1z8_exit_count);
-+
-+=09return powered_up;
- }
-=20
- void dc_dmub_srv_set_power_state(struct dc_dmub_srv *dc_dmub_srv, enum dc_=
-acpi_cm_power_state power_state)
-@@ -1737,17 +1748,21 @@ void dc_dmub_srv_apply_idle_power_optimizations(con=
-st struct dc *dc, bool allow_
- =09if (!allow_idle) {
- =09=09dc_dmub_srv->idle_exit_counter +=3D 1;
-=20
--=09=09dc_dmub_srv_exit_low_power_state(dc);
- =09=09/*
- =09=09 * Idle is considered fully exited only after the sequence above
- =09=09 * fully completes. If we have a race of two threads exiting
- =09=09 * at the same time then it's safe to perform the sequence
- =09=09 * twice as long as we're not re-entering.
- =09=09 *
-+=09=09 * If DMCUB did not report the hardware as powered up, idle is
-+=09=09 * left allowed so that the next hardware access runs the exit
-+=09=09 * sequence again instead of assuming it succeeded.
-+=09=09 *
- =09=09 * Infinite command submission is avoided by using the
- =09=09 * dm_execute_dmub_cmd submission instead of the "wake" helpers.
- =09=09 */
--=09=09dc_dmub_srv->idle_allowed =3D false;
-+=09=09if (dc_dmub_srv_exit_low_power_state(dc))
-+=09=09=09dc_dmub_srv->idle_allowed =3D false;
-=20
- =09=09dc_dmub_srv->idle_exit_counter -=3D 1;
- =09=09if (dc_dmub_srv->idle_exit_counter < 0) {
-
---=20
-2.56.1
+Best regards,
+-- =20
+Ali Burak Sert <lckt0@protonmail.com>
 
 
 
