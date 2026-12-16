@@ -2,46 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CF9606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268D5606A334
 	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUO6rjtR
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=g31VoJsN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D0F41125AC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79AFE1125AD;
 	Wed, 16 Dec 2026 08:46:38 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 586011125AC
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com
+ [209.85.210.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6D6571125AD
  for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:46:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3DEBA405E8;
- Wed, 16 Dec 2026 08:46:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB091F01566;
- Wed, 16 Dec 2026 08:46:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797410792;
- bh=1wzAPfSRYCKG62Q50tI7cb0xuuYc1P10bxaKAvWqFM0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DUO6rjtR8LXnca4Ov2a24f/izH8hHN63GBM3xGGXkPJTGHYgiylNXQqR5H9miauLE
- KlY1tD15rfUfgLqo9VylbK9utVxloGMSzroBNItiJoOlt7BJf1K/t23e0pPi7BZuVB
- zB6D/WtsX7NcnLmUNvOViuWj036mTMT8jUKhZH1Sy9wMw57hWT315XyLpG4a5PAq6G
- mVsfCduX3PPNKpvK3Qn08ipFq++wLnwSVb62WiRfbY0doK2k2C2G/Bez10Lh3qsvW7
- 7FXxv9cm29IUxOaEgLY6blD8dJMNI6aJIt00I3Q7pdu0A6keCgB9tbS2iY83kjSUfH
- w5FD9En7jG8Iw==
-Message-ID: <sashiko-outbox-272560@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB
- on 32-bit NPU SoCs
-To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216081143.2332759-13-midgy971@gmail.com>
-References: <20261216081143.2332759-1-midgy971@gmail.com>
- <20261216081143.2332759-13-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Received: by mail-pf1-f172.google.com with SMTP id
+ d2e1a72fcca58-8e8253e8cc1so1015355b3a.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:46:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=chromium.org; s=google; t=1797410792; x=1798015592;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=GxhHF8Ao8d4RT7xV6EfYZgpeWaaj1dz0hUxYdKOtgP4=;
+ b=g31VoJsNhy/jxGoXj3+zfWDGhyGkBtnHzXaEDVTwO9wtIbFlsAuxtVXlvHSyM5M2yX
+ 55rJcibcHU2/bwsmESVPmLyk2zY7zkvIEusOa04me/zZeIyUybQbQmy0IFR+nfWkf73T
+ NSrzLYNoCHeAKBuqbe2XoC7+0fjdY4bKaSaoQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797410792; x=1798015592;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=GxhHF8Ao8d4RT7xV6EfYZgpeWaaj1dz0hUxYdKOtgP4=;
+ b=Y2WZ5rGH4rf8s6MOFSaw4NaZpw+HBohHYC1nJRTEn6sZY40Iew2g4BUqSrAvSKFKUb
+ 9hU+KNo5nEv3qZ7yta91/u/1kWC9DFyDWw9+PqiBKT/2+J47xZ9rOWIcNCbst1tz8C2U
+ wzWH7ezwJqQgOTVL3M+bEBBuHOUaTZ9xVMJs1jsoe9CPgnJIkcu8y8VsXSVq9m8nNTOV
+ STlibjyE+VtC4RX9C3XzAq8WBqYZGxHc7VSnJnBgU7iqGa6EvptMvamHxjUQeCXtSgM9
+ 4kXKxg25PsREZ8MyA8OcXhI/7Vi8RLxjaHXi0ik3SsVmOgDyX6OVcrWc3SCGkVFA/Kiw
+ 03EQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGDdanOCnVr4EavKLzX+u5d55bypWq1AvIBXF27MdMHhJ0k8ZjysE8VV/RWwF5GyPHuTRJwrIQqdbg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGFcDtbCo+QWFs1kSTnCkRz9HLYySTV/gF8McYcluxYNjH82i7t
+ nRP3sUFAE8Sm9obhC0xqUcs04Ty2x0A3+f/ftECMpgSS+xJj6oe5iktUMToDXNjX3g==
+X-Gm-Gg: AZFdTZfx2nH4SYLqb73MSfoUz6VcD14kK4TXmXiuKjgUKgHBwapV/mIfFNPA9yZY7LL
+ 4BNp2P2D8gM8WgpxiUPsam/pYDn/+T2P0cD6QfwHl8Dd/jAnPdpnvQD89xqMln+dl66W6q8BqOw
+ RKd79zMj3VuTRG3dTFAERGIrwd5nLti1M2Y/zm3ezE9RRaiuQVXkftrGxjm+PYVPprhRSOED97Z
+ kxC3i7g1tMutLZ4HwU/CfC+Hwnf6/v7/4SFpVpKsR2gae1h07IAkzcQfgt50bYejFvkBeEWAcSJ
+ dbxMX6A5UY26zkfmPrk/POHaiEvzbYMSpN8FTPasM0dfgMpHS3oatmWAiu0kXeN1diM8+QJiZdY
+ g7796higkaKhzi/e92vMgiT28REdAYDw7rvKlDNGJaDzbTs6SfrtSTCKRjxCX6fjk2IyL4pI6SS
+ MHV7+cpazkp1eTy02VN86PIzEO1Keh5E6vnxgqeS4d+T8m7w47Qq8QTN0Z5UCXT7azkAGpz9ubw
+ 2SsB9qS0apA+t6xkxilp+eKo9LXsYYaGWa+YPBN74ec9ega02GzduTy12DNO+dVvWVmuCVWw2Ly
+ /QUQDAmDetWGH4LghFki7PDQVShpuJuZv9q12q8cvBl156OYiAkp8Forzt+AuMfdrAnJdpHgb07
+ ZtSNxOw==
+X-Received: by 2002:a05:6a00:909a:b0:8e2:273d:5762 with SMTP id
+ d2e1a72fcca58-8f09c431c56mr1370843b3a.0.1797410791908; 
+ Wed, 16 Dec 2026 00:46:31 -0800 (PST)
+Received: from localhost ([2a00:79e0:203d:7:c7f7:bb47:1ee2:f28c])
+ by smtp.gmail.com with UTF8SMTPSA id
+ d2e1a72fcca58-8ef79aed4dfsm4296609b3a.26.2026.12.16.00.46.29
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 16 Dec 2026 00:46:31 -0800 (PST)
+From: Chen-Yu Tsai <wenst@chromium.org>
+To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
+ Kyungmin Park <kyungmin.park@samsung.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Chen-Yu Tsai <wenst@chromium.org>, Andrzej Hajda <andrzej.hajda@intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v2 1/3] drm/exynos: hdmi: Move mode_valid to encoder and
+ replace mode_fixup
+Date: Wed, 16 Dec 2026 16:46:18 +0800
+Message-ID: <20261216084621.861491-2-wenst@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261216084621.861491-1-wenst@chromium.org>
+References: <20261216084621.861491-1-wenst@chromium.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:46:29 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,93 +91,160 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] accel/rocket: unconditional GFP_DMA32 panics or truncates DMA
-  if !ZONE_DMA32
---
+hdmi_mode_fixup() currently scans all connectors looking for one whose
+legacy connector->encoder matches the HDMI encoder, and falls back to
+copying the first valid mode from connector->modes into adjusted_mode
+whenever the requested pixel clock is unsupported.
 
-commit 66316cb6430b83630dba1dd12aa5fa2ff1b3b6d5
-Author: Midgy BALON <midgy971@gmail.com>
+This causes several issues under atomic modesetting:
+- On an initial enable from a disabled CRTC, legacy connector->encoder
+  is still NULL during atomic check, so hdmi_mode_fixup() skips mode
+  validation on the first modeset.
+- drm_atomic_helper_check_modeset()'s mode_fixup() invokes encoder
+  ->mode_fixup() even when neither mode_changed nor connectors_changed
+  is set. On a subsequent non-modeset commit that includes the
+  connector, connector->encoder now matches and hdmi_mode_fixup() can
+  silently replace crtc_state->adjusted_mode without triggering a
+  modeset, leaving hardware state (such as Mixer's MXR_BIT_INTERLACE)
+  out of sync with adjusted_mode and skipping
+  drm_atomic_add_affected_planes().
+- Even on a real modeset, substituting a fallback mode into
+  adjusted_mode leaves the HDMI PHY and timing generator programmed for
+  the unadjusted crtc->state->mode (failing the PHY configuration
+  lookup) while Mixer uses the fallback adjusted_mode, and traverses
+  connector->modes without holding dev->mode_config.mutex.
 
-accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+Move hdmi_mode_valid() from hdmi_connector_helper_funcs to
+exynos_hdmi_encoder_helper_funcs so both mode probing (via
+drm_mode_validate_pipeline()) and atomic modesets (via
+drm_atomic_helper_check_modeset()) validate the HDMI PHY pixel clock and
+reject unsupported modes cleanly. Replace hdmi_mode_fixup() with a
+minimal hdmi_atomic_check() that drops the broken fallback loop and only
+calls drm_mode_set_crtcinfo() when mode_changed or connectors_changed is
+set.
 
-This commit constrains the shmem mapping GFP mask to GFP_DMA32 in
-rocket_ioctl_create_bo() when the SoC's dma_bits is at most 32, keeping
-backing pages below 4 GiB before drm_gem_shmem_get_pages_sgt() faults
-them in.
+This bug was identified and the fix and commit message were drafted with
+an AI coding assistant (Antigravity / Gemini 4 Neon). Compile-tested for
+arm64 with LLVM=1 W=1; not runtime-tested on Exynos hardware.
 
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 8f802df3e0f14..5debe675523b5 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
+Fixes: 47a7deff3606 ("drm/exynos: atomic phase 3: use atomic .set_config helper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+---
+ drivers/gpu/drm/exynos/exynos_hdmi.c | 65 +++++-----------------------
+ 1 file changed, 11 insertions(+), 54 deletions(-)
 
-[ ... ]
+diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exynos/exynos_hdmi.c
+index ad36446c6bbb..149dcd9492df 100644
+--- a/drivers/gpu/drm/exynos/exynos_hdmi.c
++++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+@@ -930,10 +930,10 @@ static int hdmi_find_phy_conf(struct hdmi_context *hdata, u32 pixel_clock)
+ 	return -EINVAL;
+ }
+ 
+-static enum drm_mode_status hdmi_mode_valid(struct drm_connector *connector,
++static enum drm_mode_status hdmi_mode_valid(struct drm_encoder *encoder,
+ 					    const struct drm_display_mode *mode)
+ {
+-	struct hdmi_context *hdata = connector_to_hdmi(connector);
++	struct hdmi_context *hdata = encoder_to_hdmi(encoder);
+ 	int ret;
+ 
+ 	DRM_DEV_DEBUG_KMS(hdata->dev,
+@@ -952,7 +952,6 @@ static enum drm_mode_status hdmi_mode_valid(struct drm_connector *connector,
+ 
+ static const struct drm_connector_helper_funcs hdmi_connector_helper_funcs = {
+ 	.get_modes = hdmi_get_modes,
+-	.mode_valid = hdmi_mode_valid,
+ };
+ 
+ static int hdmi_create_connector(struct drm_encoder *encoder)
+@@ -993,59 +992,16 @@ static int hdmi_create_connector(struct drm_encoder *encoder)
+ 	return ret;
+ }
+ 
+-static bool hdmi_mode_fixup(struct drm_encoder *encoder,
+-			    const struct drm_display_mode *mode,
+-			    struct drm_display_mode *adjusted_mode)
++static int hdmi_atomic_check(struct drm_encoder *encoder,
++			     struct drm_crtc_state *crtc_state,
++			     struct drm_connector_state *conn_state)
+ {
+-	struct drm_device *dev = encoder->dev;
+-	struct drm_connector *connector;
+-	struct drm_display_mode *m;
+-	struct drm_connector_list_iter conn_iter;
+-	int mode_ok;
+-
+-	drm_mode_set_crtcinfo(adjusted_mode, 0);
+-
+-	drm_connector_list_iter_begin(dev, &conn_iter);
+-	drm_for_each_connector_iter(connector, &conn_iter) {
+-		if (connector->encoder == encoder)
+-			break;
+-	}
+-	if (connector)
+-		drm_connector_get(connector);
+-	drm_connector_list_iter_end(&conn_iter);
+-
+-	if (!connector)
+-		return true;
+-
+-	mode_ok = hdmi_mode_valid(connector, adjusted_mode);
+-
+-	if (mode_ok == MODE_OK)
+-		goto cleanup;
+-
+-	/*
+-	 * Find the most suitable mode and copy it to adjusted_mode.
+-	 */
+-	list_for_each_entry(m, &connector->modes, head) {
+-		mode_ok = hdmi_mode_valid(connector, m);
+-
+-		if (mode_ok == MODE_OK) {
+-			DRM_INFO("desired mode doesn't exist so\n");
+-			DRM_INFO("use the most suitable mode among modes.\n");
+-
+-			DRM_DEV_DEBUG_KMS(dev->dev,
+-					  "Adjusted Mode: [%d]x[%d] [%d]Hz\n",
+-					  m->hdisplay, m->vdisplay,
+-					  drm_mode_vrefresh(m));
+-
+-			drm_mode_copy(adjusted_mode, m);
+-			break;
+-		}
+-	}
++	if (!crtc_state->mode_changed && !crtc_state->connectors_changed)
++		return 0;
+ 
+-cleanup:
+-	drm_connector_put(connector);
++	drm_mode_set_crtcinfo(&crtc_state->adjusted_mode, 0);
+ 
+-	return true;
++	return 0;
+ }
+ 
+ static void hdmi_reg_acr(struct hdmi_context *hdata, u32 freq)
+@@ -1580,7 +1536,8 @@ static const struct drm_encoder_funcs exynos_hdmi_encoder_funcs = {
+ };
+ 
+ static const struct drm_encoder_helper_funcs exynos_hdmi_encoder_helper_funcs = {
+-	.mode_fixup	= hdmi_mode_fixup,
++	.mode_valid	= hdmi_mode_valid,
++	.atomic_check	= hdmi_atomic_check,
+ 	.enable		= hdmi_enable,
+ 	.disable	= hdmi_disable,
+ };
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> @@ -72,6 +74,27 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
-d *data, struct drm_file *
->  	if (IS_ERR(shmem_obj))
->  		return PTR_ERR(shmem_obj);
-> =20
-> +	/*
-> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
-> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
-> +	 * the NPU fetches them through the IOMMU and truncates addresses
-> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
-> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
-> +	 * soc_data cached in the DRM device (refcounted, alive while any
-> +	 * fd is open) rather than the devm-allocated cores array, which is
-> +	 * freed on unbind.  Note that on kernels without ZONE_DMA32 the
-> +	 * GFP_DMA32 flag is dropped by the page allocator; arm64 always
-> +	 * provides ZONE_DMA32, so this is safe there.
-> +	 */
-> +	if (to_rocket_device(dev)->soc_data->dma_bits <=3D 32) {
-> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
-> +
-> +		gfp_t mask =3D mapping_gfp_mask(mapping);
-> +
-> +		mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA=
-32;
-> +		mapping_set_gfp_mask(mapping, mask);
-> +	}
-
-[Severity: Medium]
-Can setting GFP_DMA32 unconditionally on shmem_obj->base.filp->f_mapping
-panic the kernel when CONFIG_ZONE_DMA32 is disabled?
-
-Contrary to the comment, arm64 allows disabling CONFIG_ZONE_DMA32 under
-CONFIG_EXPERT, and DRM_ACCEL_ROCKET does not depend on or select it.
-Without CONFIG_ZONE_DMA32, OPT_ZONE_DMA32 maps to ZONE_NORMAL, so shmem
-can allocate pages >=3D 4 GiB while __GFP_DMA32 stays in mapping->gfp_mask.
-
-On 4 KiB-page kernels, the subsequent drm_gem_shmem_get_pages_sgt() ->
-drm_gem_get_pages() call then hits a BUG_ON() panic:
-
-drivers/gpu/drm/drm_gem.c:drm_gem_get_pages() {
-    ...
-		BUG_ON(mapping_gfp_constraint(mapping, __GFP_DMA32) &&
-				(folio_pfn(folio) >=3D 0x00100000UL));
-    ...
-}
-
-On 16 KiB or 64 KiB page kernels, PFNs above 4 GiB can stay below
-0x00100000UL and bypass that check, silently mapping high physical pages
-that the 32-bit NPU AXI master truncates.
-
-Depending on or selecting ZONE_DMA32 in DRM_ACCEL_ROCKET (or falling
-back to GFP_DMA when CONFIG_ZONE_DMA is enabled and failing otherwise)
-would avoid both outcomes and allow updating the comment.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081143.2332=
-759-1-midgy971@gmail.com?part=3D11
