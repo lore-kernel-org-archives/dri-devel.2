@@ -2,139 +2,115 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E64606A69C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 01:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CCB606A324
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 01:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WLIog+4B
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sz55urBG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C0DCD10E5C2;
-	Wed, 16 Dec 2026 01:09:39 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010070.outbound.protection.outlook.com [52.101.201.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3240D10E5C2;
- Wed, 16 Dec 2026 01:09:33 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oiHpcYT/TfHk81v/r5N4kNodkBMzdl8zyHGZXB50I7pRm4bqvX1ROHk2QtdXkvPVdij0zLyFZsxd061rKzuh69gHV2ruuXtHva+KXybD4No0L7hvoBVDN6VXbZt/whdbDXsuisN6Q4u9u7hzhas5Dm5Kf0DFqXDPOx7+wk02knTF5BP/hBy6eqt/WEgv+f3sED7VRp7thyp8+TDhgXhK4za8AdY3dY+Dx/7tQQEZ6qHU4S89sUtHVuKgOmSyfD4fYFbTVfhsSfZLIc/poNWof8lnGASSYjLfe02/Outo8xJTENbc3/IUjOEQidKjK+JfqDapnOLFKF/AeByDBcH8nw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FkendJ7HmZBobdzIbOauIoWMhLdADxTnNOIsFDByXaM=;
- b=G/iyAAxwZ2mG31pZ1Wb2zHfzsEaB7w/XWDVFTbhv+n/Qr5556J09KYM/n6XuC3LfzSm/5cZjcS4DVBwROVRf7KLopNwW5wLSAsl6nmibomajim8qRoYisXYUEVhgirDqWIB11WljFYdSrp8TDzfcC/rU8V/I4dqacK17Q0/vEei4hQk+1RwXkS3Gq3nGloRhOI1lq1ed0VHrL2ZNIvb7zTdk/lyo2DdtNCup2f6sCEWmCPjPhv6OjFtlenWTVYZAlFxs0UVxnWQoTHZ0tfwkwmT5qaPH4i9BtLpS4u4I1HnZyM+CI/9KfVczrBhlnfUfjmXjL8BShnEKHh2VLV+fhA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FkendJ7HmZBobdzIbOauIoWMhLdADxTnNOIsFDByXaM=;
- b=WLIog+4BrC55R7vKJ4IIRuYkA57vj02eaAKsHtg6/VAuUC7girZxXDwykGhtwjCzFRDvThJVePoaRbU4RDc892JTEruOqET978IwPI/BhN11W+nNEOHJN4D0E6zoFBVLNG9K6QZFIFq1ym2RACJcGvvM+fIGTTX7ul5BF6M2AjlX8d2m1cm/g1F5iFNVy+T9uzZikRwBEVfXQ9Baf99iFTW899kZEO7klgWIBQ9+bTIk6gUImp8GHew40mlAB4Xt9ktmSt3P4IKk2IIy+7T5F20CMQS/J8mc1tnan92OL0XBEAtJZnCMiUFpF1lkZo8g/0bhZ7CwQQVm4cMdjV0cgg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by SJ5PPF7B9E98CB6.namprd12.prod.outlook.com
- (2603:10b6:a0f:fc02::99a) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 01:09:25 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 01:09:25 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 10:09:20 +0900
-Message-Id: <DNLR84U9RX2Q.10JASOCM7BDE7@nvidia.com>
-Subject: Re: [PATCH v2 11/17] gpu: nova-core: gsp: drain the message queue
- while waiting for GSP suspend
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Eliot Courtney" <ecourtney@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "John Hubbard"
- <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi"
- <ttabi@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
- <20261211-b4-r000-switch-v2-11-0b869dcbefec@nvidia.com>
- <DNK2ANIN92U1.26G27741V59JV@nvidia.com>
-In-Reply-To: <DNK2ANIN92U1.26G27741V59JV@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0161.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:383::6) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6AACF10E151;
+	Wed, 16 Dec 2026 01:12:31 +0000 (UTC)
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com
+ [209.85.160.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E5DF510E151
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 01:12:25 +0000 (UTC)
+Received: by mail-oa1-f48.google.com with SMTP id
+ 586e51a60fabf-4b5138f0991so1090810fac.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:12:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797383545; x=1797988345; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=vfEw06Ta5d7aAPDu3wfR2oH7I0rBt1TK+LGJnnFn0ew=;
+ b=sz55urBGGzUsNvSl96wA0HyC/QB3yiOd80wrbzrzFO+dVaAKr2tE9WGKeqMnivm0lg
+ U0dmjN1PlT9s2JGLn5WYDgo/cG9mkzgVXHvrE4Rkklz4LLBGLND6VMsJwlYJuB1T5RfF
+ D71piZMsczZlG4Fo4IYGKGuIjC4vsc44UuOrqQoerivVZ1Ku9kggRBEQ7ql9SZCGKoPO
+ wSJTlfzxiPBFX/I8NH8TjRPytS+tH4Uk+C+GANFyif16sAnDVECg849M55K1jxj+CNyN
+ f8W0m/jpY4ek3B4dIy5LRkYvrnmA5Q+zrSWoUgLDjo7RxyR/GVw1qjDGOBIOq5UyvLBT
+ 5EVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797383545; x=1797988345;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=vfEw06Ta5d7aAPDu3wfR2oH7I0rBt1TK+LGJnnFn0ew=;
+ b=IYUw1rDLJYWEjxssBRgnSyYYAzgo3I6imGE9M41crywe2Rd2aHfvlJ95Ge74b9KRT8
+ fAOHYLy+NsN2wnk54ToOr70/lhTQUcr3oeStS97sGAI/W3tJYNPL1QWCN13qLKgYPvk2
+ WX8hwf7JBtYlPLskxx5c2o0RuzBw/otd79Cd080wq8FP/nvo1LkQA0HQGzXMeAdK2R+9
+ oZlnZPjLZ2Cc8q2y4+2aCS31TMWWTd84yhJYWEXZcQNQ1OO3JMxODjSPBXCTs6VV4K1K
+ w5xdoMqNC1iroqTllwLA/hGJ0qmwrFqdxE/B+N9KkBCPYBs8ZYEXdl6f67j5WaIDB2Dy
+ Eyaw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHdZZuaa5UUSju3tRu0X6Jz3RaKu5Zx8SiktAYgPqbSbpSk9VIAvHPrqkiiZOjkVQEoSJarXdawN/4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHlyoP0iyQCirkdk6x9U2ssMhkOeLeiHxm6yygOg647vmvzsNCn
+ 6zrjHPG99hhw7OvsyhP740X03Zh5l69lM2wyau2UY5B5upo3nUGA1ZUk
+X-Gm-Gg: AZFdTZfXshAfqviCqCu4vgnUEaBs+dUql1ytEQsWrT3wwSynkYR6dLgX2cxzoxH1UPN
+ 3wRjEo1qOCpzMtP0Y/7dDAwBU+Y5ojrV8MXjPBe/LLobZnp8Wgb6UldU6D1LLINkZXEy1mNwR2z
+ HJULaZjo83PiTgqUwggvJ0lUigjDkLWlD+Pw3U9zWZI4vbP++/1BNKE7tHvDoKxrWzjttanuj92
+ CIVjDSyA190U6t6Uex0OZQ/3WYUtXHwh9McUAheWbf4aX1lMAeVtjd6Ld0aYTt1zp7TFpE+8tJQ
+ /gZSgTpQFZHZIX8JyCW5hU3oOnXsAaA/VzhdA3eF5H27jS9mXF1kIxxJ8/F1R6tfdInMeUZ1b20
+ gs/gb3rgUDPD1U8UPgQI/+pW25W0YpeCsIAXGpDdrPUHNnRcGGM+YfO+6KuiSZLduRcATsinHu+
+ bcuYCGAcHTBVEkPSbRulQABfIP03alm2r1tY7Hc0izz9AF9zvN3EXzFjELDZPXUS088d9SAoDUi
+ glhXB31ofW06NYL1p2Re43MhJmpQi1UZpKKbcM3nYsd1blBMHFONm5n4rz7nbVQ6tZiKl+0Q7Gq
+ VVPoq7vCBWkEtRPRBDC5Ow73ZXMvyQ8Tbf/puVJLyIgmf3Q7kDmB0qVN+H37yxpXnqZjR3zxn1T
+ i5BqOxSKOZ4BRZyRo4d00l2ceqaDDZVa419UYl3ppnaA7YtvcaQjaKaLYNNsOA2/kshoOCRtY0s
+ Si8rZqZmXibQAEDjKbWlqIDDE8jF7IAaYt4Coi3Ymgk4I9jkIllzIplzuFLPST4aGLe4ztRQdgN
+ Uw=
+X-Received: by 2002:a05:6820:812:b0:71d:a6cf:9dc9 with SMTP id
+ 006d021491bc7-71fe3d5015emr444671eaf.4.1797383544950; 
+ Tue, 15 Dec 2026 17:12:24 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+ by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-506b5d06f1esm3074160fac.2.2026.12.15.17.12.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 17:12:23 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v4 00/20] clk: send abort notifications when a parent
+ change is vetoed
+Date: Tue, 15 Dec 2026 18:12:11 -0700
+Message-Id: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SJ5PPF7B9E98CB6:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9b66ed49-1b52-4174-2edb-08df5b11397f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|10070799003|23010399003|1800799024|366016|7416014|4143699003|5023799004|56012099006|11063799006|261009223027099003|3023799007|18002099003|22082099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|261021123027099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: a0pILHbwAk9ZthMwrN67hggCKFePMHk8Y9Bkcy1EcbzfSd3wF+aiQCE0uHI2KjFmPS3mUE65Wyka2lv/t+i11dSvXoav/FXBhZZMmFBRWJqLOnHm8zng0SUAvL0926ou1TTp811HhdcedtLjLCmKyCh6ne0YKRDbV1lWsOHRndYWAl1p9AIbVNPZNDEale3cvxADqnVOUnWYViVVoA4mwDXKZkKoP87ZNoKk2qHNyzfj2SqgyH3prU03TkZoHbx7iDRiaYdXKkEdDntMpoIkunHnCFrnu406+SvrnwRkM9ZodcbCL8PSIybTwEvrlFpTNHnaQw7rLCqqd+kgqMiyUzPde0fPmaEhBTaYeMiX9ggCVh1IIVJVDC+pM7TBPkKkNXTfNqM31hrjQXz2Op0IM9bKe27UyvpBeZqZx7RiBD0SEzMCdMaJjYN9emlTOP+HrJucABa1anekCaYTA65DcQ0wNpXhPUOkS/aU2msWahD+FWeC5ny+0Kcy8xIiBkk8gb5/Z2l4hxXNiqbIvJeAC1w6omqKh1CMRsv82Di58BBrlEGDpYNuHQD0NCnSFguaOpZ8f/ZJFcBJYcWBCzqJ946iUxeOCKHy+vhyx6EY2PTBQptSBBKN7krQQvzHsiT0cfSGLZ3c5TFTQ+NJmXb3NlaNZHBA6v5sBoYR/Cy6+hA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(10070799003)(23010399003)(1800799024)(366016)(7416014)(4143699003)(5023799004)(56012099006)(11063799006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261026140227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OUhudmc4Q3pTQmo4QU9LaXNGNmxyTUxuSnA2cUViRi96aTNLSGN1UHZkOGR2?=
- =?utf-8?B?ajIrZXFBOWxJdVd2OG1Ed2Ficm9wOFZZZ3VOS1h5Q0djM2FYaVE1ZFBXR09T?=
- =?utf-8?B?dEZzdzk3ckxBMlMvTlFoVUV5RHZTYmdnMlgyYUxTQkttb1hoaTI4WE40Rmcw?=
- =?utf-8?B?WnZiS2d6VEVWRm1CUm5CUUI3WmpPYlZmUzdudGpQSFRQaVo0Ui83eTc1WHl4?=
- =?utf-8?B?M2dKRERvQzR0NjAzUmcyamUrbzZaQVZoN2kyMHBUVWdmR0dvbXd4bmd1YmpT?=
- =?utf-8?B?aVowTDZsN2hJb0grQ0JZVXdQbFBNT3lUZTd3NlhrTkZ3U2YzZWNiak5mMS9G?=
- =?utf-8?B?NnMra0ZTTnJ0S3Y0c1o5VlM2ajRkV0xjRkllcDNEYU9XS21ZSWFva0hoeFdx?=
- =?utf-8?B?Z3loT3Uvd2VhNWN1S3RSSE01TUZPSjNrOURsM2ZRWnZrN1gweXFqWFdpcG5O?=
- =?utf-8?B?QlFhK25iUmcwTjh1bSs2T2IybWJ5OUR3L2xkcE1Rc0U5S04rTzBqc1NPSlBC?=
- =?utf-8?B?T0ZGNUEwbjU1dmxaV3hjdjJmejNZWmNQdnBqRUdxODBWUm43TGEreXR0Zitm?=
- =?utf-8?B?UVg4QlRZM2dXWXkwRTcveTRtUzFvVUU3REFjemcwMjh0enc5YVRnNW5DelFO?=
- =?utf-8?B?cDJ1WVhVMGwxNkVXNWg5ak52Vmh2S3lGZU9mWi9tSCtMMjZ1VjBEMWVPb0Vq?=
- =?utf-8?B?S3gwOFlJckdjWHJwZ1pzN2dZQVU3MHFod3I4MTJSM3lsRVFQQlhJa3cyUmZx?=
- =?utf-8?B?SzdxbElyQVR4R09jV1pxS0VPMFo3NFpidUwvbVRMV0xaRjk0eUl4Y2pJTWQy?=
- =?utf-8?B?R2RVa2tEUTV2TUdKYkhFWFdTdGNpeVBkY2ZXdUV0OFI2VTRXanBkZi9YSnpo?=
- =?utf-8?B?dk5WUXFVSERzMEU0b3c4UmxHVERLTHhmQlR3TUk3TFVzdEVQSnFKMGhyS2w3?=
- =?utf-8?B?Zkcvb1MrblUyWVE2WU5uSERvQU9OVGlWQzloK0tOQ1c1N3plYWprc0JYc2hn?=
- =?utf-8?B?Nmx1emxkVGZDd1JISXFqR1lXcTI5MWFNN21qY0ZJUk1hSkx3d3NibldRWnpN?=
- =?utf-8?B?bzdkV0hOSTZZNitVZTI4ZjBsVS9aOTJvcno3c2xTUi9KQlJlODBBY0pVT0pE?=
- =?utf-8?B?Q3Z5SXkxWThJZVhMNHBXY2EwUStDYTQ1bTJlZWJTTHdEMUpRTTRtNkhwT0V2?=
- =?utf-8?B?aDFBTDc4bkFRclU0TlhldXdwbUxBWGhOcXlXdmhITUhCbEgvZ013MURtU1dm?=
- =?utf-8?B?QUZveGhKSjNDb2RCVnpCeXVTZSszRzdQZHY2KzBTYTU2aHVIZmdSdHhyUnJr?=
- =?utf-8?B?SHdWY0lEQkU2M3VwWTlTVGFpcE4veTVSdTN0cHFaR2gwTUUwT1pTMWhyeWxF?=
- =?utf-8?B?ZGErTXQyblN1OGdkcHlKV0tOamNpcE8rNmd1amVMcU9RYUZCMzNYRm5MR1NO?=
- =?utf-8?B?bVk1WmVZNWdaelk2ZFMvRTd5cXNVNHMyR2JNeHJ4cGc5MDJLcXVWUUl6TW1T?=
- =?utf-8?B?ZW9BTjFlZGVHZytnZFljV1ZCOXB0dlFMVmJ3Vmd4WWU3OFVjc2x2RTB4cHNF?=
- =?utf-8?B?VVU2K1htY29uU0sxbktNbjN0SnFONC9tTnhHajRQbEJPd1JnVUkrTTIwOWVO?=
- =?utf-8?B?Z3grS3AxYXlWQ3hHWWhKeWJKeStXUE91NXVwWW9Rb3dKTCtoV0VXZUZ1bTB6?=
- =?utf-8?B?RVNXZVZnZHRLYXhyTzNCY3Q4NzZoNzhjcnZIOVJLNk05STkxdUhGMnB0UHBT?=
- =?utf-8?B?RlFmTDhIMU82ZHFVaEx1SkpSKzZnSXZhZmtxUW80bjdMdVZ3NU1LaVM5Z2pG?=
- =?utf-8?B?NkJ0WTNDT2VveU1CMFh5d1Z1YXZtcG5mTjBHVm5PVmhKUTNyc1A2Szd0VWlJ?=
- =?utf-8?B?RXNPUmRzV2xWYWJKTy9sdWVmc2gzcTd2L2dNTUliN3JXdk15ZS9meXNIS2hr?=
- =?utf-8?B?cFhQWEFqSXFKTDV2dzJDeVY3N2pQUWNDSW5pWDM4TU55a3BHT01JZnlQdFdJ?=
- =?utf-8?B?eVhseW9HV21ORkhvYzF4UjVXSzdDSGZCb21LcGl3WFhUV2NFTHAyNzl4TDlk?=
- =?utf-8?B?TnpaSTZQMENOVU9kWlh1K3FWN3JwaHJXS1YwUUdnQzd3dHlyMW5LTFR4dVFm?=
- =?utf-8?B?eitPL05FZWkzQzMrNEVtdHk5Nm5ReDU5eWF2VlhKemI2M01IZVFtZStObWE1?=
- =?utf-8?B?NFM5K0JwSjBQUCtJTXE0WDEwSkpjVk5OZVJkTXFnbXJ1bjRycjJ0TUtld3Ri?=
- =?utf-8?B?MHVWQ21icUJIdlA5SU1ZYUFDTGM1NFpnMEp2aXVYNFVkNXNZamRPNXRKUjc1?=
- =?utf-8?B?aVdWU3BaOGRYWTFXWGpDMS92MGtzcGdLaUxRaVg4a0J4VFpma1VJbW12ck4v?=
- =?utf-8?Q?jEgqmTwnCEUtnTapvTp6ipnw0Sg/wKKLtwUYXTHXZaiUK?=
-X-MS-Exchange-AntiSpam-MessageData-1: pDNwthZbVfKS8Q==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9b66ed49-1b52-4174-2edb-08df5b11397f
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 01:09:25.2687 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8fal2jrcos48ssDa6Lw1swar7xBhtpJV+lFhyVPiaJunMbIkKzIe6oF5+uHJtEoDEndMKZ1C76zL02rlatXGMw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF7B9E98CB6
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OwW7DIAwG4FepOM8dNllGdtp7TDsAcRq2hlTAo
+ k5V3r3QHlrtUE3i8mP7038SiaPnJN42JxF58cnPoYTmaSPcaMKOwfclC5LUoiSE9GMnn8Htv+F
+ gIocMxs4xw4JgO1JknFZ9j6IAh8iDP17wj89rLtdf7HIV64Y1icFGE9xYvwr6XOHAx1zHo095j
+ r+XcgtW5l89ykOgTrWoURMN7n03Gb/funkStcdCN4pQPqQIJLwMxFq22HQN/qXUPaUeUqpQrnT
+ XHb4aJ/t7al3XM2Ymz2OLAQAA
+X-Change-ID: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Prashant Gaikwad <pgaikwad@nvidia.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Andrea Merello <andrea.merello@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org, Michal Simek <michal.simek@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
+ Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, linux-mediatek@lists.infradead.org, 
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
+ linux-i2c@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, 
+ Doug Anderson <dianders@chromium.org>, Max Schwarz <max.schwarz@online.de>, 
+ linux-rockchip@lists.infradead.org, Paul Cercueil <paul@crapouillou.net>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,93 +122,142 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 14, 2026 at 10:24 AM JST, Eliot Courtney wrote:
-> On Fri Dec 11, 2026 at 3:09 PM JST, Alexandre Courbot wrote:
->> From: John Hubbard <jhubbard@nvidia.com>
->>
->> Unlike r570's UnloadingGuestDriver RPC, which GSP-RM answers only once
->> it is ready to suspend, r000's GSP_SUSPEND command has no reply, and
->> GSP-RM posts messages while tearing down. Because the GSP event
->> interrupt is already unregistered before unload(), nothing drains the
->> queue during the wait for the RISC-V core to suspend.
->>
->> Drain the message queue on each poll iteration of shutdown_gsp(). On
->> r570, drain() returns immediately when no message is pending and
->> consumes any trailing events posted after the UnloadingGuestDriver
->> reply.
->>
->> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
->> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
->> ---
->>  drivers/gpu/nova-core/gsp/boot.rs | 23 +++++++++++++++++++++--
->>  1 file changed, 21 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/g=
-sp/boot.rs
->> index 2904f1ac7459..e19733e49049 100644
->> --- a/drivers/gpu/nova-core/gsp/boot.rs
->> +++ b/drivers/gpu/nova-core/gsp/boot.rs
->> @@ -106,8 +106,27 @@ fn shutdown_gsp(
->>          // Command to shut the GSP down.
->>          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(=
-mode))?;
->> =20
->> -        // Wait until GSP signals it is suspended.
->> -        gsp_falcon.wait_for_processor_suspend()
->> +        // Remains `true` as long as `cmdq.drain()` succeeds.
->> +        let mut drain_ok =3D true;
->> +
->> +        // Wait until GSP signals it is suspended. GSP-RM posts message=
-s while it suspends, and the
->> +        // GSP event interrupt is already freed, so this poll drains th=
-em.
->> +        read_poll_timeout(
->> +            || {
->> +                // Check `is_processor_suspended()` before draining to =
-keep waiting for suspend even
->> +                // if draining fails on a malformed message.
->> +                let suspended =3D gsp_falcon.is_processor_suspended();
->> +                if drain_ok && cmdq.drain().is_err() {
->> +                    drain_ok =3D false;
->> +                }
->
-> What about storing the first error here instead of just a boolean?
-> Then we can return the first error that occurred, like
->
-> let mut drain_result =3D Ok(());
->
-> // inside read poll timeout
-> if drain_result.is_ok() {
->   drain_result =3D cmdq.drain();
-> }
->
-> then after the read poll timeout:
->
-> let res =3D read_poll_timeout().map(|_| ());
->
-> drain_result.and(res)
->
-> Because if drain fails during shutdown probably GSP is in some error
-> state, so there's no guarantee it can come up again. So, IMO, it makes
-> sense to say that shutdown failed.
+When a driver vetoes clk_set_parent(), the mux keeps its old parent,
+but drivers that prepared for the switch never get an abort. A timer
+can keep a divider chosen for a rate increase that did not happen.
+On a veto, clk_set_parent() now notifies those drivers and returns
+-EBUSY without asking the provider to switch parents.
 
-Agree about the error state of the GSP here, but I'd prioritize
-ETIMEDOUT over them since that's the most significant error of the two:
+The clock core still stops PRE at the first veto. It sends ABORT only
+to the clocks PRE reached, using the same old and proposed rates. On
+the vetoing clock, ABORT restarts at the head of the notifier chain,
+so a callback can receive ABORT without having received PRE. Only
+PRE can be vetoed. A new SRCU helper lets POST and ABORT reach the
+rest of the chain even if one callback returns an error.
 
-    res.and(drain_result)
+A notifier can also trigger a nested change with the same rates. A new
+helper lets drivers match a completion to the PRE that changed their
+hardware. Cadence and Rockchip I2C can then avoid rewriting registers
+if they never changed the dividers. OMAP SSI resumes only the ports it
+quiesced and keeps the TX divisors for the unchanged rate. Tegra20
+EMC restores timings only if it programmed its shadow registers.
+Ingenic DRM unlocks its pixel clock mutex only for the change that
+acquired it.
 
-Although even there I'm not sure whether drain errors are really
-relevant. Once the GSP is shut down, the only way to interact with it
-again is to restart it, and there we would be back to a fresh state.
+The same bookkeeping lets clk_set_rate() unwind preparations when a
+clock keeps its old rate or runtime resume skips part of the tree.
+Keep notifier chains on each clock so that dispatch visits only the
+handles monitoring that clock.
 
-It doesn't matter much though since `unload` will continue with running the
-unload bundle regardless of the error returned, so in this case logging
-the drain problem is at least informative. Let me include your
-suggestion with the amendment above.
+Given the dependencies on the new clock notifier helpers, I suggest
+taking the series through the clk tree with acks from the respective
+subsystem maintainers.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v4:
+- Serialize Cadence I2C divider updates with clock gating and resume.
+  Reject nested changes while a prepared increase is outstanding, even
+  if the controller has suspended. Use the resulting rate on POST.
+- Pair the Ingenic DRM pixel clock mutex with the change that took it.
+- Allocate the first change record alongside the notifier chain under
+  the prepare lock.
+- Rebase on clk-next.
+- Link to v3: https://patch.msgid.link/20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com
+
+Changes in v3:
+- Keep clk_set_parent()'s existing stop at the first veto. Record the
+  clocks reached by PRE and replay their saved rate pairs on ABORT,
+  including across nested parent changes.
+- Match driver cleanup to the change that prepared the hardware. Let
+  peer callbacks unwind if a Tegra power-domain update fails.
+- Keep the Tegra30 EMC usable when either timing check rejects a rate.
+  Restore Cadence and Rockchip I2C dividers only after a prepared
+  clock increase.
+- Pair Tegra20 EMC timing updates with successful preparations.
+- Let POST and ABORT reach all subscribers despite callback errors.
+- Abort outstanding preparations if clk_set_rate() skips POST. Keep
+  notifier chains on the clock they monitor.
+- Clarify how a veto affects later notifiers on the same clock and which
+  rates are reported on success.
+- Use KUnit-managed lifetimes throughout the mux notifier fixture and
+  cover child POST suppression, a temporary divider, nested changes,
+  multiple handles, completion errors and a retry after an unchanged
+  rate.
+- Rebase on clk-next.
+- Link to v2: https://patch.msgid.link/20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com
+
+Changes in v2:
+- Notify the whole subtree with PRE_RATE_CHANGE before checking for a
+  veto, then send ABORT_RATE_CHANGE to the same subtree with the same
+  rates, as clk_set_rate() does. v1 sent ABORT_RATE_CHANGE through
+  __clk_recalc_rates(), which also reached notifiers that never saw
+  PRE_RATE_CHANGE, reported the current rate as both the old and new
+  rate, and overwrote req_rate (Brian)
+- Move the tests to their own patch, use clk_hw_get_clk_kunit() and
+  check the rates in the notifications (Brian)
+- Add a test for a notifier on a child of the mux
+- Drop Konrad's Acked-by since the fix has changed
+- Rebase on clk-next
+- Link to v1: https://patch.msgid.link/20261021-submit-clk-parent-abort-v1-v1-1-2936181822fc@gmail.com
+
+---
+James Hilliard (20):
+      clk: tegra: do not stop clock change completion notifications
+      memory: tegra: Leave the Tegra30 EMC state unchanged on clock abort
+      clk: let notifiers match completion to their preparation
+      soc/tegra: pmc: unlock only for a prepared PCLK change
+      clocksource/drivers/arm_global_timer: Restore only a prepared prescaler
+      clocksource/drivers/cadence-ttc: Pair prescaler writes with their clock change
+      serial: xilinx_uartps: Do not reset FIFOs after an unprepared clock change
+      clk: tegra: Restore the power domain only after a prepared increase
+      HSI: omap-ssi: Resume only ports quiesced for a clock change
+      clk: mediatek: Restore the bypassed mux parent only for its clock change
+      i2c: cadence: Restore dividers only for a prepared clock increase
+      memory: tegra: Restore Tegra20 EMC timings only after preparation
+      i2c: rk3x: Restore dividers only for a prepared clock increase
+      drm/ingenic: Unlock the pixel clock mutex only after preparation
+      notifier: Add an SRCU call for events that cannot be vetoed
+      clk: Deliver completion notifications even after a callback error
+      clk: send abort notifications when a parent change is vetoed
+      clk: Finish pending notifications when a rate change skips POST
+      clk: Keep notifier chains on the clock they monitor
+      clk: tests: Check notifier rollback on parent and rate changes
+
+ drivers/clk/clk.c                         | 308 ++++++++++++-----
+ drivers/clk/clk_test.c                    | 539 ++++++++++++++++++++++++++----
+ drivers/clk/mediatek/clk-mux.c            |  23 +-
+ drivers/clk/mediatek/clk-mux.h            |   2 +
+ drivers/clk/tegra/clk-device.c            |  28 +-
+ drivers/clocksource/arm_global_timer.c    |  12 +-
+ drivers/clocksource/timer-cadence-ttc.c   |  36 +-
+ drivers/gpu/drm/ingenic/ingenic-drm-drv.c |  12 +-
+ drivers/hsi/controllers/omap_ssi.h        |   3 +
+ drivers/hsi/controllers/omap_ssi_core.c   |  32 +-
+ drivers/i2c/busses/i2c-cadence.c          | 101 ++++--
+ drivers/i2c/busses/i2c-rk3x.c             |  17 +-
+ drivers/memory/tegra/tegra20-emc.c        |  21 +-
+ drivers/memory/tegra/tegra30-emc.c        |  20 +-
+ drivers/soc/tegra/pmc.c                   |  14 +-
+ drivers/tty/serial/xilinx_uartps.c        |  16 +
+ include/linux/clk.h                       |  81 ++++-
+ include/linux/notifier.h                  |   2 +
+ kernel/notifier.c                         |  38 ++-
+ 19 files changed, 1035 insertions(+), 270 deletions(-)
+---
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
