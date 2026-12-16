@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECD8606A693
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12487606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kNbAoBJD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoWDif7Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6C0D6112A2A;
-	Wed, 16 Dec 2026 15:48:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4989D10EC49;
+	Wed, 16 Dec 2026 15:48:58 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B9796112A30;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F248C112A33;
  Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9B1C143A28;
+ by sea.source.kernel.org (Postfix) with ESMTP id D422045A8B;
  Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1797436126;
- b=AuqzrmQoJDYpI4W6fKOuFUJgRc93ft9WERtgybBjWS/UyB5odoFeXYx/q2RjvGbkvc42
- flRI7q1CD+lSQIyTbl/zu1EGVOHovejVdQCs7xZ22yHxUTAnIes6GUWAacC0seqn3GkQi
- boBomv+dAfo+VufE9sSugQRDCcfbDQvqW316ph2bgL/Iyl/soHCfCxKAAZ+bsGVx5k4HP
- Ek85+QCJczt/77aGX0ddBowlsIXvnRqJkG4nkjKy9PPR6lgQfgnr0PY+pwVmaIrumjwUY
- YNiTXiBQ0D/FJHIItnreO+H+i4BcXO4o6LcXA7vnWSg3sxEst5yOBEH7oOv3u2VcmRQ==
+ b=N4PPulqrXnKa8Eb7yjwxSeVp5/J32VfZrHWg2o/AvkLXNBSD7XIeAcFEcS9CcZwzI7iV
+ 3o0VYrUFtzfghypxsa7axBNAG2H6oiMt9SrDEpikT7mqwxQuVxdUmY+aZUvUyhhQlRwJr
+ HUbvf7G5O/CJD3HYPrMewSsX2yvUBmgFhWJKZ5xv+ZY+BBH43PAAERzxbyUp1mxNkmLUq
+ rzl3PIy8DiAlfofh+14bHsFPCxwkRIQamt8WOINZ6NxEpXTJ1g2a8BsPKwHZuL96O0vTY
+ TOfkLFEZiPUJU4dP72TI+I2CHtuEMDOUwVl7JxjW/a+q7yyyYUkc7u6LFTlasndLcnA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1797436126;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=o7qUxkWYRMAZlzItXg6JqXqPyIebY9a8fxD0oDB/Lgk=;
- b=f3TUVUYhq/IfI+pIKtBcVM+4OF9YYEAsM/FUNpquJK3pTYQVvt9+nOr7jcZRGg0pDcq5
- o7VUgKTrZuLfPHHEUXwWCZBd+jUSbqWx+Xle8jbqUNB9WGGHUBY8iBra/8vyyryRr1mqS
- U94FICbS/AoaZ8GrYVAQA0A3w0jPqphPdOaUVl+iODGeaZXi688a/BgpW8PEefAeHpP/5
- 78ypjcfa/KIiM8IAujwTtLb9AIwoRJlK3sjOw8Xfpp44Ziai0AkjvXofZEkpWrAAA8GWK
- CLQ3OHGOtALxoMGRr+CWra1FqCEdZiGA1fZexS1tRoA+s5LM6J71lBtdRFH6T9VKf5A==
+ bh=iDSM/L4QOihv2oyuJ23TtUnfEWnq8pM8r0f2TNVrmFc=;
+ b=ytyyy6oK9kSKA9Kh+lcFcv2EGp0uhsB/BIXiBMgYU7RP2r3xrYe6vU1GLDySXXS+40nK
+ xHopaNMHdCJYGdJbcwwf7GNHHGtnyTY0CFl22Ksg+lQc4v0lOsmjayaeDpZP+avLFSjYr
+ t0oN7SkcRziJKiwRBfRAOo84Yk7kjaVMqXc2UKy9At635RHP/yqHnoiCuED1lgnXKg1iX
+ 08Et73aHwZ9lGc+M9bcAqQXyfZPLDHYIFlzyr22rqB8efZn/RPRMsl1lxRMQyDGcqGAPU
+ 4N7bJqds/CSfw4wlgNW8+ZhYoWnLGB7bZkBQx49qZhsgVvGeWSrQj6KdELVO3hD3N9g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 941091F00936;
- Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 05B691F01566;
+ Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797436126;
- bh=o7qUxkWYRMAZlzItXg6JqXqPyIebY9a8fxD0oDB/Lgk=;
+ bh=iDSM/L4QOihv2oyuJ23TtUnfEWnq8pM8r0f2TNVrmFc=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=kNbAoBJDuoVcuOz+GaqU7Y+7CnWdp2d9u5FTwDGUQhEaSbclxvwCyAMNQCiz0xhrV
- VMYd+wohLShK2LUWW3j21JAcqk6zDFbyXtZqq4mLI9OyfM/4RFqTFcdknKE9J4yZ3J
- fh4dqwLz7LnVdndxsL+g42fvBxRGYC3Oz7/G3I5M6CujtQXu5/BB+j7FadEFGPEoSd
- 5S4LB40d5jcUuFXLpI/GLOo2XTaAENtZhJI/1R2megk4J39/rEq4crJ0ZzwkiVhM1M
- Cvw8I6+rwhiNt0ravyvObQMEnk2En3lDxfcvpe6QXG3+qVk+ANV9Tl2TIyoG+d2LuI
- GUfX/vMfN6aCQ==
+ b=aoWDif7QcC1nKNwT3d7Uu0pOLNxut6KHkRVRv0GHEhiBeBCBCfbqfOcO3iHUU0G8O
+ 8olCSa3ZGCOS784JZGUSgV0UZ6MqGNdKdl4mXbXl/UjqJAea7lmrIWfiPWn0CGSc9y
+ uf8YzDRRYtF6zl1zXVbxgYcODyTOmXYR6kdz2z93Gr+p5xU2rch2nJFgNotrui7UdD
+ cvGNNDv5+pfAIGzKtVTpOZ5VwsAJZreoT7X7LYqeYAff0rXU97jHj1vGNdvYb3Yo7U
+ Zv72++wYZ9FgG2wTg1P8TABRTREsjb8D4YYqF7JzJKFTNGvr9Ap9noY5Wh369KLRo6
+ mJZUp+vvfAsNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 20E1E547AB;
+ by lkml.kernel.org (Postfix) with ESMTP id 89A56547B3;
  Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
 From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Date: Wed, 16 Dec 2026 21:18:43 +0530
-Subject: [PATCH v5 3/5] drm/msm/a6xx: Program the PDC sequencer on Adreno 620
+Date: Wed, 16 Dec 2026 21:18:45 +0530
+Subject: [PATCH v5 5/5] drm/msm/adreno: Add Adreno 620
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-adreno-a620-v5-3-7c05c2aee974@brar.si>
+Message-Id: <20261216-adreno-a620-v5-5-7c05c2aee974@brar.si>
 References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 In-Reply-To: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -78,13 +78,14 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Akhil P Oommen <akhilpo@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ishu Brar <patches@brar.si>
+ linux-kernel@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Ishu Brar <patches@brar.si>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=3572;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=2106;
  i=patches@brar.si; h=from:subject:message-id;
- bh=Yl2nIdiPdyDLIJVMSdAPZHEzihXbCE0ml3eT4Zmgf78=;
- b=e3H6NFO2CmPbpVVwUfZH7RTboP1/u+Hnvq1GmPodL5sTfED0P5A3dv7DTrWb7y3tNdmNzq2iU
- qqDNH0JjOogCQ7U48vCCYyI3j7AmsFmsjy2p29TwdOl5uHa1CE77/K3
+ bh=gsOxCrHWOI18fz+QOMI96/wtG/wUmBe+7ekbQ+vqAEI=;
+ b=LkU8BXqg9v9pd10jTC4ktzpDgjBoTTlaaH/lt6a+3M7kGPC0lN8IrCksWiVVgq5N5dTcNlLNR
+ LlmjzWSk7tDDLKki81jq6Gr+qX4haM61/0EXKriUQsR1VtoXnC0GhH6
 X-Developer-Key: i=patches@brar.si; a=ed25519;
  pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
 X-Endpoint-Received: by B4 Relay for patches@brar.si/default with auth_id=1189
@@ -111,89 +112,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ishu Brar <patches@brar.si>
 
-Unlike the rest of the A650 family, the A620 does not get its PDC set up
-by AOP (the downstream devicetree has no pdc_in_aop for it). Without the
-sequence, the RSC never acks the second power-up ("Unable to power on
-the GPU RSC") and the device hangs.
+Add the catalog entry for the Adreno 620 (chip ids 0x06020000 and
+0x06020001, the latter on v2 silicon) found in the Snapdragon
+765/765G/768G (SM7250). It is an A650 derivative and
+uses its SQE and GMU firmware and protect table, together with the A620
+zap shader.
 
-Program the sequence from the driver on A620. Like the downstream kgsl
-driver, also program the VRM command when cmd-db has a vrm.soc
-resource. Add adreno_is_a620() for the selection.
+The speed-bin fuse values map to the OPP bins as in the downstream
+"lito" devicetree: fuse 0 is the default bin and fuse 132 and 115 are
+the two alternate ones.
 
+The GMU clock gating mode is 0x00020202, which is what the downstream
+driver programs on every A6xx except the A612 and A615 family. Use the
+shared list of Bus Clock Managers so that the GMU bandwidth table is
+generated from the bandwidth levels of the GPU OPP table.
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c   | 20 ++++++++++++++++++--
- drivers/gpu/drm/msm/adreno/adreno_gpu.h |  5 +++++
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index 3173ab9e77f0..876a1052e7a1 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -691,6 +691,7 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
- 	u32 pdc_address_offset = cmd_db_read_addr("xo.lvl");
- 	u32 mx_addr = cmd_db_read_addr("mx.lvl");
- 	u32 cx_addr = cmd_db_read_addr("cx.lvl");
-+	u32 vrm_addr = 0;
- 	void __iomem *pdcptr;
- 	bool pdc_in_aop = false;
- 
-@@ -702,8 +703,11 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
- 	if (IS_ERR(pdcptr))
- 		return;
- 
--	if (adreno_is_a650_family(adreno_gpu) ||
--	    adreno_is_a7xx(adreno_gpu))
-+	/* Unlike the rest of the A650 family, A620 has no PDC setup from AOP */
-+	if (adreno_is_a620(adreno_gpu))
-+		vrm_addr = cmd_db_read_addr("vrm.soc");
-+	else if (adreno_is_a650_family(adreno_gpu) ||
-+		 adreno_is_a7xx(adreno_gpu))
- 		pdc_in_aop = true;
- 
- 	if (!pdc_in_aop && (!pdc_address_offset || !mx_addr || !cx_addr)) {
-@@ -780,6 +784,12 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR + 8, pdc_address_offset);
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_DATA + 8, 0x0);
- 
-+	if (vrm_addr) {
-+		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_MSGID + 12, 0x10108);
-+		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR + 12, vrm_addr + 0x4);
-+		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_DATA + 12, 0x0);
-+	}
-+
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD_ENABLE_BANK, 7);
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD_WAIT_FOR_CMPL_BANK, 0);
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CONTROL, 0);
-@@ -798,6 +808,12 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR + 8, pdc_address_offset);
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_DATA + 8, 0x3);
- 
-+	if (vrm_addr) {
-+		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_MSGID + 12, 0x10108);
-+		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR + 12, vrm_addr + 0x4);
-+		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_DATA + 12, 0x1);
-+	}
-+
- 	/* Setup GPU PDC */
- setup_pdc:
- 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_SEQ_START_ADDR, 0);
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-index 5598eb336be2..74d3b799202b 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-@@ -445,6 +445,11 @@ static inline int adreno_is_a619_holi(const struct adreno_gpu *gpu)
- 	return adreno_is_a619(gpu) && adreno_has_gmu_wrapper(gpu);
- }
- 
-+static inline int adreno_is_a620(const struct adreno_gpu *gpu)
-+{
-+	return gpu->info->chip_ids[0] == 0x06020000;
-+}
-+
- static inline int adreno_is_a621(const struct adreno_gpu *gpu)
- {
- 	return gpu->info->chip_ids[0] == 0x06020100;
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+index 62b4a55f05b3..f1757da6266f 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+@@ -955,6 +955,32 @@ static const struct adreno_info a6xx_gpus[] = {
+ 			{ 169, 2 },
+ 			{ 180, 1 },
+ 		),
++	}, {
++		.chip_ids = ADRENO_CHIP_IDS(0x06020000, 0x06020001),
++		.family = ADRENO_6XX_GEN3,
++		.fw = {
++			[ADRENO_FW_SQE] = "a650_sqe.fw",
++			[ADRENO_FW_GMU] = "a650_gmu.bin",
++		},
++		.gmem = SZ_512K,
++		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
++		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
++			  ADRENO_QUIRK_HAS_HW_APRIV,
++		.funcs = &a6xx_gpu_funcs,
++		.zapfw = "a620_zap.mbn",
++		.a6xx = &(const struct a6xx_info) {
++			.hwcg = a620_hwcg,
++			.protect = &a650_protect,
++			.gbif_cx = a640_gbif,
++			.gmu_cgc_mode = 0x00020202,
++			.prim_fifo_threshold = 0x00010000,
++			.bcms = a6xx_bcms,
++		},
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   0 },
++			{ 132, 1 },
++			{ 115, 3 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x06020100),
+ 		.family = ADRENO_6XX_GEN3,
 
 -- 
 2.56.1
