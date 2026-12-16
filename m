@@ -2,52 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5675B606A331
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C394606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=brygzCDb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1sB5DHx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BBAC910E130;
-	Wed, 16 Dec 2026 03:45:24 +0000 (UTC)
-Received: from io.pong.be (io.pong.be [5.161.177.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BAE810E0CC;
- Wed, 16 Dec 2026 03:45:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
- s=key1; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject
- :Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=XT4rCrG0tXf9QAiHgR+t7/PofEVs2ydGqudiDiRAlOs=; b=brygzCDbjNRQO53GF+ZKdiuEDA
- 57mk30y2wOKBJaaJZhMNyEasdL/CYI27vr1gZ1Be3r/oJHULiH66VQZIBE7X7P6RK2LsaODVLf3GD
- kBudkHx2nyUUcSvnGgkmHBVezCM+PShrUWODRP8lu6WcBoPNzFuhq0LgA3lKmgeIWM3pj/5HF3QzZ
- PsxFPaQVR9z1gnGXZrYVJAljVfByRN8WuifpjFMg+nSU66QeBLaUUIETFGrBxOjOiAyXCQNnjXWMN
- HQkbqZ2OT/ztgLeJ2SeN2tYSAa2BKg3Azr0Wwhfh0gGgRMid+iXmoZsdFhVB1bs3YcC/qadXplI//
- bB6ZBjUw==;
-Received: (helo=countzero) by io.pong.be with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
- id 1xdfx4-00000006BZJ-3MCe; Wed, 16 Dec 2026 03:45:14 +0000
-Date: Tue, 15 Dec 2026 22:45:14 -0500
-From: Ward Vandewege <ward@jhvc.com>
-To: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- suraj.kandpal@intel.com, alan.previn.teres.alexis@intel.com,
- rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, uma.shankar@intel.com
-Subject: Re: [PATCH] drm/i915/gsc: zero MTL HECI header before emitting command
-Message-ID: <ayIJSn9m6P_bVHr2@countzero.vandewege.net>
-References: <20261213234142.9060-1-ward@jhvc.com>
- <d29c1bae-3d33-47c3-90f4-304b2c54e79d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC44010E10A;
+	Wed, 16 Dec 2026 03:49:19 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7FEEC10E10A;
+ Wed, 16 Dec 2026 03:49:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 359624461F;
+ Wed, 16 Dec 2026 03:49:13 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797392953;
+ b=sGM0YuAZv8/yUup4PYUsVELP8Q5yOHAatDBLY8jBpUzIKiU/s8VNpo/yTozUNZCUXHpM
+ lBQ7lJF/osLKlS92zL/XLu+muj7WLyT95M/tGvgO0nFV2XULX7DaW8jGJSwFsC7m7qpJ3
+ I3IvKxcu97ih6/7qGhT184ULCthP+YmLmCjxfFKSwrjy7Bg1e2MvAULBfhqQRkduEH4F1
+ aQpHFLCNW2wTwY3bNGJEXkNKQ2CgV0y6N5QzzLY8R79cy7iW5WKojFIlXB7Vx0BLlTrdZ
+ AfolsH/R03nuP2vvQ4AXGJiMp5+K/MdnreZsy87kW1ZWMOcsZ1hTJ1UFnWdvCbYfXNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797392953;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=FFF9bd1vkQC+PvKOcWwHLGx3KhCQZZip0mP33w6pil0=;
+ b=hljUBXkwKFGP4YbkjIqzzERRHtmASBDEPYSRKHxnb+GH49f+9W+D7FHwZGn/oRo6ccmy
+ hz/btprvGIQAE+DzEq8cAyQDkWurXo1cDlP3Fpu0Au6HJ/xe+0nVRPxW5uN3+gopw6ZNP
+ 5mwiPEWnrIaYEUq6i5faLKKJ7EhFUMD6T8F59OTqVYzc8BpDe0MUf1fbaFCx67r7f7MfW
+ kHGny8pjyrI3GgmJ/KPcEEbA46rEt9Ei6JUMoNSQHHKW+WoEqQUABv0YIeZLxsUhaY+EA
+ t9zTPJyhHwA7rxTw2xb5pbZzA2aVFJk9Ru/POVxPrmQ7hiPCJQX0i8Qaes6lHc/U7dw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 7D65B1F01562;
+ Wed, 16 Dec 2026 03:49:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797392953;
+ bh=FFF9bd1vkQC+PvKOcWwHLGx3KhCQZZip0mP33w6pil0=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=C1sB5DHx2n2GXmu3nih1T0nsUHOBUEHextrJjI0//xQo7rliSEAxhAjdSHRUmBop0
+ IOpJhY/PehnKoSWgM2OvWP06+n6KgGYhZm1dyomR5msy8JmUyr2q8Qd9DdMVygLh2K
+ Gnvn5JChU92YGNbaVPap43an7JYCq2HzZR/+VgAgck23u2NB8OSDYdta+8O0qogwRv
+ JnOwdQjsZ64ZLfFb1aMZmuzqUJFOhhW73/Fn2iDlzIxw7GJLoMXGXSsylzp2+NASHs
+ lnZJfU6HiX6RYyDCVpzVUPen0cN36YJJ0aPjxfJtbRj8uqSvBHjr/dt+F1hQJ+nosX
+ 2uczYngionaUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id CEEA9544B4;
+ Wed, 16 Dec 2026 03:49:11 +0000 (UTC)
+From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
+Date: Wed, 16 Dec 2026 03:49:12 +0000
+Subject: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d29c1bae-3d33-47c3-90f4-304b2c54e79d@intel.com>
-X-URL: http://jhvc.com/
-User-Agent: Mutt/2.2.13 (2024-03-09)
-X-detected-kernel: by mail.pong.be: No match
-X-Clacks-Overhead: GNU Terry Pratchett
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+X-B4-Tracking: v=1; b=H4sIADcKImsC/yXMQQqDQAxA0atI1g04wxjEq4gLdaKNMCpJWwTx7
+ p3a5Vv8f4KxChs0xQnKHzHZ1gz3KGB89uvMKDEbfOnJeUcYNeGukhhTf6DxjKEO0xCJKioD5G5
+ XnuS4n233t72HhcfXbwTX9QWzF1FBdQAAAA==
+X-Change-ID: 20261216-drm-prime-max-seg-484fbd665604
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Robin Murphy <robin.murphy@arm.com>, 
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797392951; l=3438;
+ i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
+ bh=Qb4b0MTdoqja1HaJ6Zp9UQh0CAyrPuN44LcM3BdhhNg=;
+ b=kE9v7BPZWtAeHSkPqLdBT3IRLNCWhfOn9Ek60QzbZC2K9KxSde0m21zTUXu8mhPOi9EZAISqv
+ VeWFnrF/TgUDDxgl07qE64ggxzbow3POA4hCIUL9cTjQJP9m7a2luQ0
+X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
+ pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
+X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
+ auth_id=1807
+X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,68 +98,98 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hanindhito@bagus.my.id
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 03:56:50PM -0800, Ceraolo Spurio, Daniele wrote:
-> On 12/13/2026 3:41 PM, Ward Vandewege wrote:
-> > Unlike xe_gsc_emit_header(), intel_gsc_uc_heci_cmd_emit_mtl_header()
-> > does not zero struct intel_gsc_mtl_header before populating fields,
-> > leaving gsc_message_handle, flags, and status untouched.
-> >
-> > intel_huc_fw_auth_via_gsccs() reuses huc->heci_pkt without memsetting
-> > the header beforehand (since commit 08872cb13a71 ("drm/i915/mtl/huc:
-> > auth HuC via GSC")). When HuC auth receives GSC_OUTFLAG_MSG_PENDING on
->
-> Are you actually observing GSC_OUTFLAG_MSG_PENDING being returned by the GSC
-> for the HuC load? If so, is it happening every time or only sometimes? I
-> coded the handling of that to be future-proof, but that wasn't actually an
-> expected return for HuC auth on MTL.
->
-> No problem with the code change itself, but I want to understand what's
-> happening to make sure we're not just hiding some other issue.
+From: Bagus Hanindhito <hanindhito@bagus.my.id>
 
-Yes -- I instrumented intel_huc_fw_auth_via_gsccs() to confirm directly,
-and it happens every time (both cold boot and post-S3).
+drm_prime_pages_to_sg() limits the segments of the sg table it builds
+with dma_max_mapping_size(). That is the largest mapping the DMA backend
+can handle, and the direct and IOMMU backends return SIZE_MAX for it
+unless swiotlb bounce buffering is used. The segment size limit that
+drivers set with dma_set_max_seg_size() is not used, so physically
+contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
 
-For context, this is on MTL-P (8086:7d55) with Intel ME disabled in
-firmware (Dasharo coreboot), running mtl_gsc_1.bin r102.1.15.1926 and
-mtl_huc_gsc.bin 8.5.4. I haven't tested with ME enabled, so I don't know
-whether disabled ME plays a role or if it's normal for this GSC FW build.
+xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+padding that iommu_dma_map_sg() adds for the segment boundary can
+overflow the 32-bit sg->length. Its dma-buf exports of system memory
+BOs did not get the limit, and a second GPU behind an IOMMU failed to
+import BOs larger than 4 GiB. A pending xe fix builds that sg table
+itself [1].
 
-Trace from cold boot + one S3 cycle with this patch applied (logging
-msg_in->header before intel_gsc_uc_heci_cmd_emit_mtl_header(), and
-msg_out->header after each submit):
+Use the smaller of the two limits, min_not_zero() of
+dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+the same code in videobuf2 [2].
 
-  [    5.636161] i915 0000:00:02.0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
-  [    5.636183] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth pre-emit: in_handle=0x0 in_flags=0x0 in_status=0x0
-  [    5.656393] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 0: in_handle=0x0 out_flags=0x1 out_handle=0x8215ef2248f7d94a out_status=0x0 out_size=36
-  [    5.720947] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 1: in_handle=0x8215ef2248f7d94a out_flags=0x0 out_handle=0x0 out_status=0x0 out_size=52
-  [    5.720959] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth reply: huc_out.status=0x0
-  [    5.721261] i915 0000:00:02.0: [drm] GT1: HuC: authenticated for all workloads
+Drivers that do not call dma_set_max_seg_size() get the default limit
+of 64 KiB, which is also the PCI default, so their exported sg tables
+can have more and smaller segments than before.
 
-  [  223.298768] i915 0000:00:02.0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
-  [  223.298784] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth pre-emit: in_handle=0x8215ef2248f7d94a in_flags=0x0 in_status=0x0
-  [  223.318549] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 0: in_handle=0x0 out_flags=0x1 out_handle=0xdb40adabb9760bfb out_status=0x0 out_size=36
-  [  223.383286] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 1: in_handle=0xdb40adabb9760bfb out_flags=0x0 out_handle=0x0 out_status=0x0 out_size=52
-  [  223.383293] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth reply: huc_out.status=0x0
-  [  223.383510] i915 0000:00:02.0: [drm] GT1: HuC: authenticated for all workloads
+[1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-1-bfeb50d8494d@bagus.my.id/
+[2] https://lore.kernel.org/all/deb735ce-7de1-e59a-9de4-1365b374b417@arm.com/
 
-Attempt 0 consistently takes ~20 ms before returning out_flags=0x1
-(GSC_OUTFLAG_MSG_PENDING) with out_status=0x0 and a non-zero handle;
-attempt 1 (after msleep(50)) then completes cleanly with out_status=0x0
-and huc_out.status=0x0. The same ~85 ms GSC-load-to-HuC-auth delta shows
-up across all 15 earlier i915 runs (14 at 84.3-84.9 ms, 1 cold boot at
-95.6 ms) and all 5 xe runs (84.3-85.3 ms) on this laptop.
+Suggested-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
+---
+Matt suggested this as a follow-up to the xe dma-buf fix [1], which
+works around the same problem inside xe.
 
-(Also, Patchwork noted my address isn't on the CI allowlist -- if this looks
-good to you, could you trigger a CI retest on Patchwork?)
+Tested on two Arc Pro B70 GPUs with the Intel IOMMU in DMA translation
+mode: a drm-tip kernel with this patch, but without the xe fix, imports
+host buffers of 1 GiB, 4 GiB + 4 MiB, 8 GiB and 12 GiB on the second
+GPU, and the copies to and from them are correct, with no DMAR errors.
+Without either patch, the 8 GiB import hangs in VM_BIND.
 
-Thanks,
-Ward.
+Two notes on the effect on other drivers:
+
+- amdgpu, i915, msm, panthor and vmwgfx set the limit to UINT_MAX, so
+  their segments do not change.
+
+- Drivers that use this helper without calling dma_set_max_seg_size(),
+  for example radeon and nouveau, now get 64 KiB segments.
+
+[1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id/
+---
+ drivers/gpu/drm/drm_prime.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+index e27bda342..e35274db7 100644
+--- a/drivers/gpu/drm/drm_prime.c
++++ b/drivers/gpu/drm/drm_prime.c
+@@ -858,8 +858,17 @@ struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
+ 	if (!sg)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	if (dev)
+-		max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
++	if (dev) {
++		struct device *dma_dev = drm_dev_dma_dev(dev);
++
++		/*
++		 * Respect both the largest mapping the DMA backend can handle
++		 * (limited when swiotlb bounces) and the segment size limit
++		 * that the driver sets with dma_set_max_seg_size().
++		 */
++		max_segment = min_not_zero(dma_max_mapping_size(dma_dev),
++					   (size_t)dma_get_max_seg_size(dma_dev));
++	}
+ 	if (max_segment == 0)
+ 		max_segment = UINT_MAX;
+ 	err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
+
+---
+base-commit: 49f94d85d71d12f81dd98decf285a86d757a41ab
+change-id: 20261216-drm-prime-max-seg-484fbd665604
+
+Best regards,
+--  
+Bagus Hanindhito <hanindhito@bagus.my.id>
+
 
