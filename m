@@ -2,45 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD71B606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80E1606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:33:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoDcvPxF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yqk5lBw5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E581112AC2;
-	Wed, 16 Dec 2026 16:30:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 74655112AC2
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:30:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 305CE4221D;
- Wed, 16 Dec 2026 16:30:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1E021F01562;
- Wed, 16 Dec 2026 16:30:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797438626;
- bh=R6uWqrI9nrUSLIOBDqxT13GlzFUdlwakizuPU6mS5wc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=VoDcvPxFSg/tGtsyADcUm+AW38T1JIp/6ed5nKAVm4pQTd9DjwZas2Uy4V7APiR0g
- kXAjjWz6A2Vo2frXvJ3RPjQnw80aTVX+4FC11lt+6HUgywQ43wy8xyfOSGAutGAJ1A
- 6sX2WSeMaY5CtliHdCd+bm8rr7wAcuotRSpO6JsJ0WaDo5skpiQW6/BNMoucSev8LL
- k0sVifsWxX4YEf7KuF8H3G0WCYmZMbxkZpMYMIME5w1OFC0spDwP+BJZtdeDZ7SPt2
- 7RYXkHcnKom+2A5oo82lso6pFanTJnbQ9zfENNh4M0eUOLdPm/J0flyHn5qLBj5cLH
- WaTvq4SwdRDkQ==
-Message-ID: <sashiko-outbox-273478@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/8] drm/cirrus-qemu: Use framebuffer damage iterator
-To: "Thomas Zimmermann" <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261216160334.63561-7-tzimmermann@suse.de>
-References: <20261216160334.63561-1-tzimmermann@suse.de>
- <20261216160334.63561-7-tzimmermann@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3128310E2D3;
+	Wed, 16 Dec 2026 16:33:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2152610E2D3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:33:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797438824; x=1828974824;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=Hfpl9vokE688LV1ck74nmIVKyL5XF51vyaIdSZJ4vgA=;
+ b=Yqk5lBw5GkjauCjTsMpoU6ICSpA87BZm2ak+murj6N1f3fN6xBEMul7u
+ aYc3PDz6dbH87zkurNuXCAqAThjazhz0ITwx1XmuNFEiG0lZq5dhj1xQc
+ oYvhmdShvTVvTL3ZqnTLNe2UPBepRMgJSBKNUKYWUWdc+uUn8z8DU3pH9
+ dG1U0l+0dMRqMfKEcbgu5VenCMmckJK+b29mp/Anng/a/9KLWg/GFcIFT
+ KmIcNAoPxC0Y5Y0JH8l5KZy0j1Y0rLYjvCeHOuSjlw/je9rGXQLcx983N
+ 569tKYAHGBgCjIjUrYAF0kb2WJpaYYcyy85UwNWATGf2Ab2GHbMGvRJSd Q==;
+X-CSE-ConnectionGUID: FsMMk7+gTq2hKfDSbscFXg==
+X-CSE-MsgGUID: nomPMWr/Q/OW4cUf87x+MA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6557215"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6557215"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 08:33:43 -0800
+X-CSE-ConnectionGUID: UAcnJqAHQ7enwFPtNg/zBQ==
+X-CSE-MsgGUID: DR6K9GaKRPyurguNecBnGA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17906068"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75])
+ ([10.125.110.75])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 08:33:39 -0800
+Message-ID: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+Date: Wed, 16 Dec 2026 08:33:35 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:30:25 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ xsFNBE6HMP0BEADIMA3XYkQfF3dwHlj58Yjsc4E5y5G67cfbt8dvaUq2fx1lR0K9h1bOI6fC
+ oAiUXvGAOxPDsB/P6UEOISPpLl5IuYsSwAeZGkdQ5g6m1xq7AlDJQZddhr/1DC/nMVa/2BoY
+ 2UnKuZuSBu7lgOE193+7Uks3416N2hTkyKUSNkduyoZ9F5twiBhxPJwPtn/wnch6n5RsoXsb
+ ygOEDxLEsSk/7eyFycjE+btUtAWZtx+HseyaGfqkZK0Z9bT1lsaHecmB203xShwCPT49Blxz
+ VOab8668QpaEOdLGhtvrVYVK7x4skyT3nGWcgDCl5/Vp3TWA4K+IofwvXzX2ON/Mj7aQwf5W
+ iC+3nWC7q0uxKwwsddJ0Nu+dpA/UORQWa1NiAftEoSpk5+nUUi0WE+5DRm0H+TXKBWMGNCFn
+ c6+EKg5zQaa8KqymHcOrSXNPmzJuXvDQ8uj2J8XuzCZfK4uy1+YdIr0yyEMI7mdh4KX50LO1
+ pmowEqDh7dLShTOif/7UtQYrzYq9cPnjU2ZW4qd5Qz2joSGTG9eCXLz5PRe5SqHxv6ljk8mb
+ ApNuY7bOXO/A7T2j5RwXIlcmssqIjBcxsRRoIbpCwWWGjkYjzYCjgsNFL6rt4OL11OUF37wL
+ QcTl7fbCGv53KfKPdYD5hcbguLKi/aCccJK18ZwNjFhqr4MliQARAQABzUVEYXZpZCBDaHJp
+ c3RvcGhlciBIYW5zZW4gKEludGVsIFdvcmsgQWRkcmVzcykgPGRhdmUuaGFuc2VuQGludGVs
+ LmNvbT7CwXgEEwECACIFAlQ+9J0CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEGg1
+ lTBwyZKwLZUP/0dnbhDc229u2u6WtK1s1cSd9WsflGXGagkR6liJ4um3XCfYWDHvIdkHYC1t
+ MNcVHFBwmQkawxsYvgO8kXT3SaFZe4ISfB4K4CL2qp4JO+nJdlFUbZI7cz/Td9z8nHjMcWYF
+ IQuTsWOLs/LBMTs+ANumibtw6UkiGVD3dfHJAOPNApjVr+M0P/lVmTeP8w0uVcd2syiaU5jB
+ aht9CYATn+ytFGWZnBEEQFnqcibIaOrmoBLu2b3fKJEd8Jp7NHDSIdrvrMjYynmc6sZKUqH2
+ I1qOevaa8jUg7wlLJAWGfIqnu85kkqrVOkbNbk4TPub7VOqA6qG5GCNEIv6ZY7HLYd/vAkVY
+ E8Plzq/NwLAuOWxvGrOl7OPuwVeR4hBDfcrNb990MFPpjGgACzAZyjdmYoMu8j3/MAEW4P0z
+ F5+EYJAOZ+z212y1pchNNauehORXgjrNKsZwxwKpPY9qb84E3O9KYpwfATsqOoQ6tTgr+1BR
+ CCwP712H+E9U5HJ0iibN/CDZFVPL1bRerHziuwuQuvE0qWg0+0SChFe9oq0KAwEkVs6ZDMB2
+ P16MieEEQ6StQRlvy2YBv80L1TMl3T90Bo1UUn6ARXEpcbFE0/aORH/jEXcRteb+vuik5UGY
+ 5TsyLYdPur3TXm7XDBdmmyQVJjnJKYK9AQxj95KlXLVO38lczsFNBFRjzmoBEACyAxbvUEhd
+ GDGNg0JhDdezyTdN8C9BFsdxyTLnSH31NRiyp1QtuxvcqGZjb2trDVuCbIzRrgMZLVgo3upr
+ MIOx1CXEgmn23Zhh0EpdVHM8IKx9Z7V0r+rrpRWFE8/wQZngKYVi49PGoZj50ZEifEJ5qn/H
+ Nsp2+Y+bTUjDdgWMATg9DiFMyv8fvoqgNsNyrrZTnSgoLzdxr89FGHZCoSoAK8gfgFHuO54B
+ lI8QOfPDG9WDPJ66HCodjTlBEr/Cwq6GruxS5i2Y33YVqxvFvDa1tUtl+iJ2SWKS9kCai2DR
+ 3BwVONJEYSDQaven/EHMlY1q8Vln3lGPsS11vSUK3QcNJjmrgYxH5KsVsf6PNRj9mp8Z1kIG
+ qjRx08+nnyStWC0gZH6NrYyS9rpqH3j+hA2WcI7De51L4Rv9pFwzp161mvtc6eC/GxaiUGuH
+ BNAVP0PY0fqvIC68p3rLIAW3f97uv4ce2RSQ7LbsPsimOeCo/5vgS6YQsj83E+AipPr09Caj
+ 0hloj+hFoqiticNpmsxdWKoOsV0PftcQvBCCYuhKbZV9s5hjt9qn8CE86A5g5KqDf83Fxqm/
+ vXKgHNFHE5zgXGZnrmaf6resQzbvJHO0Fb0CcIohzrpPaL3YepcLDoCCgElGMGQjdCcSQ+Ci
+ FCRl0Bvyj1YZUql+ZkptgGjikQARAQABwsFfBBgBAgAJBQJUY85qAhsMAAoJEGg1lTBwyZKw
+ l4IQAIKHs/9po4spZDFyfDjunimEhVHqlUt7ggR1Hsl/tkvTSze8pI1P6dGp2XW6AnH1iayn
+ yRcoyT0ZJ+Zmm4xAH1zqKjWplzqdb/dO28qk0bPso8+1oPO8oDhLm1+tY+cOvufXkBTm+whm
+ +AyNTjaCRt6aSMnA/QHVGSJ8grrTJCoACVNhnXg/R0g90g8iV8Q+IBZyDkG0tBThaDdw1B2l
+ asInUTeb9EiVfL/Zjdg5VWiF9LL7iS+9hTeVdR09vThQ/DhVbCNxVk+DtyBHsjOKifrVsYep
+ WpRGBIAu3bK8eXtyvrw1igWTNs2wazJ71+0z2jMzbclKAyRHKU9JdN6Hkkgr2nPb561yjcB8
+ sIq1pFXKyO+nKy6SZYxOvHxCcjk2fkw6UmPU6/j/nQlj2lfOAgNVKuDLothIxzi8pndB8Jju
+ KktE5HJqUUMXePkAYIxEQ0mMc8Po7tuXdejgPMwgP7x65xtfEqI0RuzbUioFltsp1jUaRwQZ
+ MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
+ hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
+ vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
+In-Reply-To: <yq5aecbhk4hk.fsf@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,86 +136,37 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] drm/cirrus-qemu: out-of-bounds VRAM write for invisible
-  planes
-- [Medium] drm/cirrus-qemu: uncached MMIO copy amplification without
-  hardware panning
---
+On 12/16/26 00:35, Aneesh Kumar K.V wrote:
+> Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+> zeroing guarantee and using that for CoCo private-to-shared conversion?
 
-commit 6bd3c0588c1077d3e544efc798421cea9ced9d18
-Author: Thomas Zimmermann <tzimmermann@suse.de>
+Aneesh, something is wrong here. I think it's because this series is too
+big and trying to do too many things at once. It's at v12 and on its way
+to v120.
 
-drm/cirrus-qemu: Use framebuffer damage iterator
+This zeroing stuff should be its own series.
 
-This commit switches cirrus_primary_plane_helper_atomic_update() from the
-plane damage iterator to the framebuffer damage iterator so that all
-framebuffer damage areas are copied to video memory regardless of plane
-state.
+When you do that, it would be nice to have a single, coherent list of
+all the implementations you're trying to cover plus their required and
+desired zeroing rules.
 
-> diff --git a/drivers/gpu/drm/tiny/cirrus-qemu.c b/drivers/gpu/drm/tiny/ci=
-rrus-qemu.c
-> index 98664f573ff8a..fe4fa3308f8e7 100644
-> --- a/drivers/gpu/drm/tiny/cirrus-qemu.c
-> +++ b/drivers/gpu/drm/tiny/cirrus-qemu.c
+I do agree with Boris that the current implementation seems to conflate
+the memory allocation *user* need for memory zeroing with the platform need.
 
-[ ... ]
+Also, I suspect this is trying to prematurely optimize things that don't
+particularly need optimization. In the TDX world, for instance,
+converting a page is a really heavy-duty operation. It's
+slooooooooooooow. If the page was cleared twice, nobody would notice or
+care.
 
-> @@ -350,8 +350,8 @@ static void cirrus_primary_plane_helper_atomic_update=
-(struct drm_plane *plane,
->  	if (!old_fb || old_fb->pitches[0] !=3D fb->pitches[0])
->  		cirrus_pitch_set(cirrus, fb->pitches[0]);
-> =20
-> -	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-> -	drm_atomic_for_each_plane_damage(&iter, &damage) {
-> +	drm_atomic_helper_fb_damage_iter_init(&iter, plane_state);
-> +	drm_atomic_for_each_fb_damage(&iter, &damage) {
->  		unsigned int offset =3D drm_fb_clip_offset(fb->pitches[0], fb->format,=
- &damage);
->  		struct iosys_map dst =3D IOSYS_MAP_INIT_OFFSET(&vaddr, offset);
-
-[Severity: Critical]
-Can this write out of bounds past cirrus->vram when the plane is not
-visible?
-
-With offscreen coordinates on an enabled CRTC,
-drm_atomic_helper_check_plane_state() sets visible to false and
-cirrus_primary_plane_helper_atomic_check() returns 0 before checking
-CIRRUS_MAX_PITCH or CIRRUS_VRAM_SIZE.
-
-drm_atomic_helper_commit_planes() still invokes atomic_update() whenever
-crtc is non-NULL.  Unlike drm_atomic_helper_damage_iter_init(), the new
-iterator ignores visible, so a local DRM master user can submit an
-oversized framebuffer and write past the devm_ioremap() BAR0 mapping.
-
-That causes a page fault on guard pages or corrupts adjacent vmalloc
-memory.  Returning early on !plane_state->visible in atomic_update() (or
-validating framebuffer size before the visibility check) would avoid this.
-
-[Severity: Medium]
-Does this regress update performance by copying unclipped framebuffer areas
-into uncached cirrus->vram without any panning benefit?
-
-Because drm_atomic_helper_fb_damage_iter_init() ignores plane_state->src,
-every atomic update without FB_DAMAGE_CLIPS now copies the full framebuffer
-(up to 4 MB) via memcpy_toio() into the devm_ioremap() mapping instead of
-only the visible viewport.
-
-Although the commit message cites fast hardware panning, cirrus-qemu never
-reads plane_state->src and cirrus_pitch_set() hardcodes
-cirrus_set_start_address(cirrus, 0), so those extra offscreen copies are
-never scanned out.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216160334.6356=
-1-1-tzimmermann@suse.de?part=3D6
+A _simple_ implementation might be to do the pKVM-required behavior
+(clear before convert) universally. It wouldn't be optimized for things
+like TDX, but TDX also wouldn't even notice.
