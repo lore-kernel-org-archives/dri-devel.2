@@ -2,95 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12487606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC9B606A69B
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoWDif7Q
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHxHfVc5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4989D10EC49;
-	Wed, 16 Dec 2026 15:48:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F248C112A33;
- Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D422045A8B;
- Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797436126;
- b=N4PPulqrXnKa8Eb7yjwxSeVp5/J32VfZrHWg2o/AvkLXNBSD7XIeAcFEcS9CcZwzI7iV
- 3o0VYrUFtzfghypxsa7axBNAG2H6oiMt9SrDEpikT7mqwxQuVxdUmY+aZUvUyhhQlRwJr
- HUbvf7G5O/CJD3HYPrMewSsX2yvUBmgFhWJKZ5xv+ZY+BBH43PAAERzxbyUp1mxNkmLUq
- rzl3PIy8DiAlfofh+14bHsFPCxwkRIQamt8WOINZ6NxEpXTJ1g2a8BsPKwHZuL96O0vTY
- TOfkLFEZiPUJU4dP72TI+I2CHtuEMDOUwVl7JxjW/a+q7yyyYUkc7u6LFTlasndLcnA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797436126;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=iDSM/L4QOihv2oyuJ23TtUnfEWnq8pM8r0f2TNVrmFc=;
- b=ytyyy6oK9kSKA9Kh+lcFcv2EGp0uhsB/BIXiBMgYU7RP2r3xrYe6vU1GLDySXXS+40nK
- xHopaNMHdCJYGdJbcwwf7GNHHGtnyTY0CFl22Ksg+lQc4v0lOsmjayaeDpZP+avLFSjYr
- t0oN7SkcRziJKiwRBfRAOo84Yk7kjaVMqXc2UKy9At635RHP/yqHnoiCuED1lgnXKg1iX
- 08Et73aHwZ9lGc+M9bcAqQXyfZPLDHYIFlzyr22rqB8efZn/RPRMsl1lxRMQyDGcqGAPU
- 4N7bJqds/CSfw4wlgNW8+ZhYoWnLGB7bZkBQx49qZhsgVvGeWSrQj6KdELVO3hD3N9g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 05B691F01566;
- Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797436126;
- bh=iDSM/L4QOihv2oyuJ23TtUnfEWnq8pM8r0f2TNVrmFc=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=aoWDif7QcC1nKNwT3d7Uu0pOLNxut6KHkRVRv0GHEhiBeBCBCfbqfOcO3iHUU0G8O
- 8olCSa3ZGCOS784JZGUSgV0UZ6MqGNdKdl4mXbXl/UjqJAea7lmrIWfiPWn0CGSc9y
- uf8YzDRRYtF6zl1zXVbxgYcODyTOmXYR6kdz2z93Gr+p5xU2rch2nJFgNotrui7UdD
- cvGNNDv5+pfAIGzKtVTpOZ5VwsAJZreoT7X7LYqeYAff0rXU97jHj1vGNdvYb3Yo7U
- Zv72++wYZ9FgG2wTg1P8TABRTREsjb8D4YYqF7JzJKFTNGvr9Ap9noY5Wh369KLRo6
- mJZUp+vvfAsNw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 89A56547B3;
- Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
-From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Date: Wed, 16 Dec 2026 21:18:45 +0530
-Subject: [PATCH v5 5/5] drm/msm/adreno: Add Adreno 620
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B8A2112A39;
+	Wed, 16 Dec 2026 15:50:24 +0000 (UTC)
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com
+ [209.85.167.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C5C2112A37
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:50:18 +0000 (UTC)
+Received: by mail-lf1-f52.google.com with SMTP id
+ 2adb3069b0e04-5c3a381c84eso1540828e87.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:50:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797436216; x=1798041016; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=UiglAVVlMLdCcxaiO+pmmizbUOTVL2ydM2fe9O1bee4=;
+ b=UHxHfVc5az5tqvzb4tlJU7Y3N0ahTrBlGo/ljhZPLnAt9XX5u7Azdk+3XSeBzcGZwD
+ 9LFGorkKTPnx7RsRT4OJhvOSu+D7K7E12ieIaxMRH/kQZ0XnEHQSIAL0wRfiB0TK85yH
+ yq+ksEX4W4GQfxXHgxt0fRpGIBiooS+wej54K6O+BttTNtKct+eSFvSAXbRgHBZ0nXLF
+ ma1W6ks27vtW8iCKfDLCxwzBzF7VlVznd2x32zt5KDRKF0DALlbE8ZNn6PstzjV9NMpQ
+ glnkjincVeVx+o+keCHg9fSsljiThZrAIHHzl9hSUHY/nzXCqkWbLgDtLuIxjWNM5o4E
+ uHNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797436216; x=1798041016;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=UiglAVVlMLdCcxaiO+pmmizbUOTVL2ydM2fe9O1bee4=;
+ b=wu+Ael0x4aD9nxDG/xtkGkLz8aVf9Cgajsr948gWMnptsJln27VYl32ldauqTk77dC
+ 1O0cvgccShUPwkPVunCPBHxvnxwwuuE4wSZJJpK0IXitjvIXaS90R45AI8eSoD8Pglhp
+ MztoNsIFS3KYMnhTGFGVxYAIQbT0xUVMRJmk6iCHCF4L+7PxBRg9OByJO09ejTBM+pso
+ 0OxRDAJEO+XmsaoPGpF9JUCRmlRUgvOSeDISCHqWSgBtTZbdbH3SGajrIuX3Bs8y81cz
+ jyEd5BY3hwY5Oxdlbp9ojAvxraeSpTgGVpfvkXvkkbjvl/1LlxcIeI+FK4wPPPg7zT1q
+ LQIw==
+X-Gm-Message-State: AB4q+uFIHt+T+WXZTxwo02aIA+RG2khEemnot8VwCjXEFWenwp4ECktQ
+ DsHUczc7ZPeCkcWsGrobxXMoHhMUqf0wIuedkPI4LJroDKkp1mKkUWjk
+X-Gm-Gg: AZFdTZcZsNb4wnokClQ2aD5mRcNTPGKSq8lkBnE/5aofJ4iFbyOtpZVePu5JDz2o7Vf
+ urpB4jRMas1da9Chdd06G609H38hge+KAUUId3bubOnXXpnqo0eMAEjRr4gDgLGcPerQ6OF7/d0
+ w1Zijxm6RJrMfNhJWZV3BaCOQqwK8CsxtD8RItMp0JdztojNfz2wArTve7oMJ6TrdH4sHlVJS+u
+ 9x4n6SEVLQ1vBp6n1YiFNY5j2olsmjCh0cg2O+BoFFifR35Z2ZxRCDRIanFz05625PcfEKYoLMV
+ UgUV6RT4uQwtukHWmJwZbTlyHyQq9Pfiz8qjkj1vcXknDw7dUiopj5a9XcOvsqvlc8VUo6dUoeY
+ 0orMQ9QFXcM+1ZBJ0WbW5smZx1+AN8G1deSHfY+QT6lvkl1pldad9KtjjUOsA3VMa1ncQTIswVh
+ uQjKuPVlC5BGRuPoAQvXQCENLw2ndErDcqzVE33Dr4BL0xE+gk2CEw7mO3sQx7Wh9jZBd16u27S
+ avuNvh+a+FO+KYXlU6TXvZqUp+oLctIxhNml3JuijZJRQusJdTScG9QJK7mPG6zLmTs1GdncAW1
+ PlzFmMAQ6uv1kmIFhG10mmNDT0XXq6gLD2jMOZHLA/AOZzqPoGPKcJEKejQkvzYmLYeaN7sKZ8I
+ 4dlBtmYYznXWydTRSvx4RHqoW3IkvGe0=
+X-Received: by 2002:a05:6512:1148:b0:5c1:b29a:1ba3 with SMTP id
+ 2adb3069b0e04-5c54dd1ead9mr927689e87.29.1797436216081; 
+ Wed, 16 Dec 2026 07:50:16 -0800 (PST)
+Received: from xeon ([188.163.112.69]) by smtp.gmail.com with ESMTPSA id
+ 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 07:50:14 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Mikko Perttunen <mperttunen@nvidia.com>,
+ Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v11 00/13] drm/tegra: Add support for Tegra20/Tegra30 8-bit
+ CPU interface
+Date: Wed, 16 Dec 2026 17:49:43 +0200
+Message-ID: <20261216154956.405944-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-adreno-a620-v5-5-7c05c2aee974@brar.si>
-References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
-In-Reply-To: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Ishu Brar <patches@brar.si>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=2106;
- i=patches@brar.si; h=from:subject:message-id;
- bh=gsOxCrHWOI18fz+QOMI96/wtG/wUmBe+7ekbQ+vqAEI=;
- b=LkU8BXqg9v9pd10jTC4ktzpDgjBoTTlaaH/lt6a+3M7kGPC0lN8IrCksWiVVgq5N5dTcNlLNR
- LlmjzWSk7tDDLKki81jq6Gr+qX4haM61/0EXKriUQsR1VtoXnC0GhH6
-X-Developer-Key: i=patches@brar.si; a=ed25519;
- pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
-X-Endpoint-Received: by B4 Relay for patches@brar.si/default with auth_id=1189
-X-Original-From: Ishu Brar <patches@brar.si>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,77 +91,206 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: patches@brar.si
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ishu Brar <patches@brar.si>
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
 
-Add the catalog entry for the Adreno 620 (chip ids 0x06020000 and
-0x06020001, the latter on v2 silicon) found in the Snapdragon
-765/765G/768G (SM7250). It is an A650 derivative and
-uses its SQE and GMU firmware and protect table, together with the A620
-zap shader.
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
 
-The speed-bin fuse values map to the OPP bins as in the downstream
-"lito" devicetree: fuse 0 is the default bin and fuse 132 and 115 are
-the two alternate ones.
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
 
-The GMU clock gating mode is 0x00020202, which is what the downstream
-driver programs on every A6xx except the A612 and A615 family. Use the
-shared list of Bus Clock Managers so that the GMU bandwidth table is
-generated from the bandwidth levels of the GPU OPP table.
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Changes in v2:
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-index 62b4a55f05b3..f1757da6266f 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-@@ -955,6 +955,32 @@ static const struct adreno_info a6xx_gpus[] = {
- 			{ 169, 2 },
- 			{ 180, 1 },
- 		),
-+	}, {
-+		.chip_ids = ADRENO_CHIP_IDS(0x06020000, 0x06020001),
-+		.family = ADRENO_6XX_GEN3,
-+		.fw = {
-+			[ADRENO_FW_SQE] = "a650_sqe.fw",
-+			[ADRENO_FW_GMU] = "a650_gmu.bin",
-+		},
-+		.gmem = SZ_512K,
-+		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
-+		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
-+			  ADRENO_QUIRK_HAS_HW_APRIV,
-+		.funcs = &a6xx_gpu_funcs,
-+		.zapfw = "a620_zap.mbn",
-+		.a6xx = &(const struct a6xx_info) {
-+			.hwcg = a620_hwcg,
-+			.protect = &a650_protect,
-+			.gbif_cx = a640_gbif,
-+			.gmu_cgc_mode = 0x00020202,
-+			.prim_fifo_threshold = 0x00010000,
-+			.bcms = a6xx_bcms,
-+		},
-+		.speedbins = ADRENO_SPEEDBINS(
-+			{ 0,   0 },
-+			{ 132, 1 },
-+			{ 115, 3 },
-+		),
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x06020100),
- 		.family = ADRENO_6XX_GEN3,
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
+
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
+
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
+
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
+
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
+
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
+
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
+
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
+
+Changes in v10:
+- added driver check into mipi_dbi_bus_shutdown()
+- switched to PIN_VALUE_BIT and PIN_UNMASK_BIT macros
+- fixed drm helpers in encoder_disable calls of dsi, hdmi and sor
+- DISP_ALIGNMENT configuration moved into DBI bridge
+- added bus flag checks into rgb atomic_check()
+- in dbi base_color_size and disp_data_alignment are determined in
+  the attach callback based on bus_width
+- dropped nvidia,contiguous-rgb-pins property
+
+Changes in v11:
+- tegra_dsi_get_state() dropped, tegra_dsi_state is passed directly to
+  tegra_dsi_configure() with co-responding adjustments
+- fixed mixing of clock and data polarity
+- tegra_dc_stop() and tegra_dc_wait_idle() add to dc.h
+- tegra_dbi_stop_dc() dropped
+- disp_data_alignment hardcoded to LSB for DBI
+- move BASE_COLOR configuration into RGB
+- documented port property of RGB
+---
+
+Svyatoslav Ryhel (13):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  dt-bindings: display: tegra: Document Tegra20 RGB port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  drm/tegra: rgb: Parameterize configuration based on bus flags and bus
+    width
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
+
+ .../display/tegra/nvidia,tegra20-dbi.yaml     |  97 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  29 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Makefile                      |   2 +-
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 270 ++++++++++
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 241 ++++-----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 121 ++---
+ drivers/gpu/drm/tegra/Kconfig                 |   1 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 508 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   8 +-
+ drivers/gpu/drm/tegra/dc.h                    | 131 ++++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  54 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  95 +++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 ++-
+ include/drm/drm_mipi_dbi_bus.h                | 148 +++++
+ 19 files changed, 1570 insertions(+), 293 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
 
 -- 
-2.56.1
-
+2.53.0
 
