@@ -2,58 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F9B606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AC5606A68D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=s4Tv7+nk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WAR0D9P7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 61CA3112763;
-	Wed, 16 Dec 2026 10:48:49 +0000 (UTC)
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com
- [162.62.57.210])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4C315112756;
- Wed, 16 Dec 2026 10:48:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797418114; bh=HsZX3ee6KC86SJqmQhYKcUQcnEQOqgHMCtkq919ED5g=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=s4Tv7+nkq+bBu889T3U5s6Pg0mTOYdSA9Sq6jCQPqRwGW7fPIcIyxVmoH1vR7sPUa
- ADmriyAOE8XluzzqnfjHOjtiqRkEzLihE2ToxYIH7CU4UagTfqeolm0jemLfwiGmRz
- tnmY3ri8NcSsFbnEHKFkS3sF07BQQAhv1imI7aXo=
-Received: from ThinkPad-T14 ([240e:428:9026:4875:3088:a20b:70cb:c5c6])
- by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
- id C1E06802; Wed, 16 Dec 2026 18:48:30 +0800
-X-QQ-mid: xmsmtpt1797418113tuj23c3bx
-Message-ID: <tencent_E7D25D7A81497E84C9B3FBDD88F7A8255506@qq.com>
-X-QQ-XMAILINFO: NVJ0hJNx7N5Sv/VN5tmMf/b1SJOq13CwDQD5pAN9edNe+RcSgluT6mdEwkDEiY
- UzUGCLOh1L9aGT+0aWvwLi6RYHnd2BALc+LanZm/fjOeeoex4Qk0GYt2CAYYxqDzCTYlitCA9TQg
- w3ToJzHLb4clmEPtWcmL/uSfCCbMX5/7M9Xr5s8OR9YT6ehpvUu8+X2KpHo66HOwE0G9PfoBdmgZ
- 5ilOOEX6xJtsGKIxyFqlUqG8pFvKGHLjG7nYyy474A4T1Plg9zB+Vt7ONpTkKDGO76FjZzAjqq0F
- LQVo+vVyRmt0CzvNum8YkruD0DZl92ciSdzqVct9eG7Cr5EZ150Ib17juu4TzrMpS9cSduYqh3ge
- h6MOPebqeqFIunjGJpQpNJIbmgUBBt0wT2DuO/y7bsx8YPW0A63t0FVhhLOI3JfIrfudINjZnBrR
- TGtDXB0+alOht/Eo5pvdQ/OcTqarnuxVnc1/81cPtNmVCJ2ET7YtOV31RW8A/WR/vCSaAvLAWZ1V
- 89gHawQH1uwemTObD5F3ZX4L8VTj0OWuRvHgaJt8ScBqhN1mSCL2alldpJFVSOkkt/EtXKO7MsSf
- 7kmVeEYgmUvwnk9XbgblX7g7kwSHoySIdPMcf4BJ+3w5wsNn++emZn3L8iRa1jyy8C5FrxTo6wxM
- LPR0KNKNdLCbBovvOCblUYfA1m9a69r6hMkXEjwh0ntNKvBCnC0tBoX3/drhKuQbSV3Qfynctr6R
- 3ilGudp7DDpgq2qFsiTp1QRk7dsh6lpfxU6or2jf/jEBpftBeAz6/L/mbNomiplZ2/j0UgSRFdyZ
- qmPnLTbGiiiIxnooEyF1bm7sBfFJLimbKrQFQcG1VmqDIkhmiskJpI8xBKdaaVq3zk47GlQQTrGh
- xx7NGv3BhadLUsqIP0o+ujii23I5ZPUE83Sav+YtC/s3SKkfxYZUCfleVRRCLi5506cXetVuk2mS
- 21YRPIKUPEgX+tcCO0TR7Wa8i7DdXna2tXmLZXZ60QpRcwpPUm1BXv3i458qlU4TpCgygVBtHKXK
- ixeJsDXhrrdcqQAo89Sw0672xo6kY=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Yitian Shao <fighters390@qq.com>
-To: intel-gfx@lists.freedesktop.org
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7BE1E10E0EB;
+	Wed, 16 Dec 2026 10:54:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0295610E0EB
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:54:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 56CF060E5C;
+ Wed, 16 Dec 2026 10:54:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F031F00936;
+ Wed, 16 Dec 2026 10:54:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797418459;
+ bh=W0rD6RqRvwNjkGRk0/dpOZwKD6s1Zs9g6utbC76I1z0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=WAR0D9P72zS1Ky+Vw/QH7dv27HidXFTe3wP4IibUeuG6zh3VvdgRI2OfwISHxAIvK
+ FDa2VN2rKRqfrDDE/CAHgt+s7Ipyx95GYSsEgXNiJ7+PcDg9+PcKXedCnip6Y716hS
+ 1AfqCC+9Fzo5Xu+YZLdq7rTZQSrf93dTws1quMr3+u/tkcRgk5wZn1+VY/oJIMdRTn
+ d/exR6jvaYYyPqJgdFbH95sv1wLlPMziXUwoGwmHsGjuRbdbN4BXqkxKe8DZZFf+8B
+ 3n4zAVESuOJzvZWg1r5N9SY3NJMMNPc1S6AVE8fdXPgBA8C44QtlaPz4SoFbDRawCe
+ H0r3s9ez/LFOQ==
+Message-ID: <sashiko-outbox-272806@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v4 1/3] drm/tilcdc: Use the CRTC state instead of
+ the legacy modes
+To: =?utf-8?b?TcOgeGltIFBlZHJhemEgUGFkaWxsYQ==?= <maximpedraza@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v8 5/5] drm/i915/display: Force a full modeset on HDR metadata
- change
-Date: Wed, 16 Dec 2026 18:48:29 +0800
-X-OQ-MSGID: <20261216104830.68620-5-fighters390@qq.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
-References: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
+In-Reply-To: <20261216104053.3457080-2-maximpedraza@gmail.com>
+References: <20261216104053.3457080-1-maximpedraza@gmail.com>
+ <20261216104053.3457080-2-maximpedraza@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 10:54:18 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,77 +51,106 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_digital_connector_atomic_check() flags mode_changed when the HDR
-metadata changes. intel_crtc_check_fastset() then clears that flag again
-when the pipe configuration compares equal to the old one, and the fastset
-comparison ignores the infoframes entirely. A metadata-only change is
-therefore downgraded to a fastset, and intel_dp_aux_hdr_enable_backlight()
-never runs. That function also sets up the PQ decode and the segmented
-backlight, so switching between PQ and SDR without touching the rest of
-the mode leaves the TCON in its previous state.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/tilcdc: unsynchronized crtc->state dereference in
+  set_scanout() from IRQ
+- [Low] drm/tilcdc: inaccurate commit message claims on crtc->mode and
+  bridge clock
+--
 
-Flag connectors_changed instead of mode_changed for connectors that use
-the Intel AUX HDR interface. connectors_changed is not cleared by the
-fastset check, so such a commit always results in a full modeset and the
-TCON is reprogrammed with the new metadata.
+commit 4c903e3011384739e44a29a4dc5c48525fda9ca2
+Author: M=C3=A0xim Pedraza Padilla <maximpedraza@gmail.com>
 
-Proper fastset support for the AUX HDR interface can be added later.
+drm/tilcdc: Use the CRTC state instead of the legacy modes
 
-Fixes: 82ab75c4520c ("drm/i915/display: Allow fastset for change in HDR infoframe")
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Yitian Shao <fighters390@qq.com>
----
- drivers/gpu/drm/i915/display/intel_atomic.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+This commit replaces accesses to the legacy crtc->mode and crtc->hwmode
+fields in tilcdc_crtc.c with crtc->state->adjusted_mode.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
-index 8badcd4..a2efc1d 100644
---- a/drivers/gpu/drm/i915/display/intel_atomic.c
-+++ b/drivers/gpu/drm/i915/display/intel_atomic.c
-@@ -39,6 +39,7 @@
- #include "intel_cdclk.h"
- #include "intel_display_core.h"
- #include "intel_display_types.h"
-+#include "intel_dp_aux_backlight.h"
- #include "intel_dp_tunnel.h"
- #include "intel_fb.h"
- #include "intel_global_state.h"
-@@ -141,10 +142,24 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
- 	    new_conn_state->base.picture_aspect_ratio != old_conn_state->base.picture_aspect_ratio ||
- 	    new_conn_state->base.content_type != old_conn_state->base.content_type ||
- 	    new_conn_state->base.scaling_mode != old_conn_state->base.scaling_mode ||
--	    new_conn_state->base.privacy_screen_sw_state != old_conn_state->base.privacy_screen_sw_state ||
--	    !drm_connector_atomic_hdr_metadata_equal(old_state, new_state))
-+	    new_conn_state->base.privacy_screen_sw_state !=
-+	    old_conn_state->base.privacy_screen_sw_state)
- 		crtc_state->mode_changed = true;
- 
-+	if (!drm_connector_atomic_hdr_metadata_equal(old_state, new_state)) {
-+		/*
-+		 * The Intel AUX HDR interface sets up the PQ decode and the
-+		 * segmented backlight as well, so the TCON has to be
-+		 * reprogrammed even when nothing else changes. Force a full
-+		 * modeset via connectors_changed so that
-+		 * intel_dp_aux_hdr_enable_backlight() always runs.
-+		 */
-+		if (intel_dp_aux_is_hdr_backlight(to_intel_connector(conn)))
-+			crtc_state->connectors_changed = true;
-+		else
-+			crtc_state->mode_changed = true;
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.53.0
+> crtc->mode and crtc->hwmode are legacy fields that atomic drivers aren't
+> supposed to rely on. The atomic helpers only update crtc->mode on a
+> modeset, so a commit that doesn't need one, like the first one after a
+> state readout, would see whatever it held before.
+>
+> Use the adjusted mode of the CRTC state instead. It only differs from the
+> requested mode by the sync flags and the skew set in
+> tilcdc_crtc_mode_fixup(), so the vertical resolution used for the DMA
+> ceiling and the pixel clock are the same.
 
+[Severity: Low]
+Are the two claims in the commit message accurate?
+
+drm_atomic_helper_commit_tail() calls
+drm_atomic_helper_update_legacy_modeset_state(), which unconditionally
+assigns crtc->mode =3D new_crtc_state->mode for every CRTC in the atomic
+state, not only on a modeset.
+
+Also, tilcdc_encoder_create() attaches external bridges via
+devm_drm_of_get_bridge(), which can modify adjusted_mode.clock (e.g.,
+tc_edp_atomic_check() in tc358767.c).  Switching tilcdc_crtc_set_clk() to
+adjusted_mode.clock changes clock selection when a bridge adjusts it.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c b/drivers/gpu/drm/tilcd=
+c/tilcdc_crtc.c
+> index f619b7a6e70d9..1ca4a9c04bdde 100644
+> --- a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
+> +++ b/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
+> @@ -71,7 +71,7 @@ static void set_scanout(struct drm_crtc *crtc, struct d=
+rm_framebuffer *fb)
+>  		crtc->y * fb->pitches[0] +
+>  		crtc->x * fb->format->cpp[0];
+> =20
+> -	end =3D start + (crtc->mode.vdisplay * fb->pitches[0]);
+> +	end =3D start + (crtc->state->adjusted_mode.vdisplay * fb->pitches[0]);
+> =20
+>  	/* Write LCDC_DMA_FB_BASE_ADDR_0_REG and LCDC_DMA_FB_CEILING_ADDR_0_REG
+>  	 * with a single insruction, if available. This should make it more
+
+[Severity: High]
+Can set_scanout() dereference a swapped or freed crtc->state when called
+from tilcdc_crtc_irq()?
+
+When tilcdc_crtc_update_fb() runs close to vblank, it defers scanout to
+tilcdc_crtc->next_fb and returns.  drm_atomic_helper_commit_tail() then
+signals hw_done before next_fb is programmed, so a blocking commit B can
+swap crtc->state under crtc->mutex while commit A's flip is still pending:
+
+CPU0                               CPU1 (<hardirq>)
+commit A: tilcdc_crtc_update_fb()
+  tilcdc_crtc->next_fb =3D fb
+  drm_atomic_helper_commit_hw_done()
+
+commit B (CRTC disable):
+  drm_atomic_helper_swap_state()
+    wait commit A hw_done (done)
+    crtc->state =3D new_crtc_state
+  wait on commit A flip_done
+                                   tilcdc_crtc_irq()
+                                     set_scanout(crtc, next_fb)
+                                       read crtc->state->adjusted_mode
+                                       <-- reads commit B's state
+
+tilcdc_crtc_irq() only holds irq_lock, not crtc->mutex, and reading
+crtc->state after hw_done violates the drm_atomic_helper_commit_hw_done()
+contract.  When commit B disables the CRTC, adjusted_mode.vdisplay is
+zeroed, programming a DMA ceiling of start on rev 2 or start - 1 on rev 1.
+
+On a taller modeset, end exceeds the GEM buffer.  If commit A's flip_done
+completes early or times out, a disabling commit B can also free the old
+drm_crtc_state while tilcdc_crtc_irq() dereferences it (use-after-free).
+Caching vdisplay in tilcdc_crtc would avoid reading crtc->state in IRQ.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216104053.3457=
+080-1-maximpedraza@gmail.com?part=3D1
