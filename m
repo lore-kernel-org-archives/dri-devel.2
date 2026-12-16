@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9E2606A322
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598F7606A32E
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4yJVkJq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DGdO4O8P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 03215112731;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9BB5011273B;
 	Wed, 16 Dec 2026 10:41:08 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 143B2112734
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:41:01 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-48dee593f18so1359083f8f.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 02:41:01 -0800 (PST)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 972C511273B
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:40:58 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4eb1151b3easo194704f8f.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 02:40:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797417659; x=1798022459; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797417657; x=1798022457; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=a+UcHU3DKYHLe0gmdSTkg3JeSjay/qdGPVSUGt4qiFE=;
- b=o4yJVkJqq3neQ6zrtu17J7Sc7zG/r62GtKQC7kaIJ5SZh4m3eG1bR6f1YVi0yu+kvI
- LKwajE4emPgIIbahBwB2LeiUrD5beCkc+pVZeBjvOS2c/YGv1A49S+zgCskrtS0FA8mO
- tKlqJOeBsIk+6nM9mdcDNXUstqE6VtDz5s/i+OA9WdJL4C3jmUWlxpj/YFFJoEaNQSjN
- oOZdIbWgHhMWt49PK87AchOdv8i/4N5zAEvt0poEtpFqnhQJ3Sblti9BA3muSJBU+sSr
- hV2WL93q9W8/QWgGKs2lDr35saCAOvfmnUZQfCsx43NomJTI314iAKCXM/f1d9YjM/Nh
- nZ2Q==
+ bh=eQuFXP5Zwajp6dRE9nkaAd1yegF2k04EhwUqVKszqs0=;
+ b=DGdO4O8Pp+2GLzxIjl4YvIgDI/vOu6hwNhDvX1FRezM38KEp6r/xzbbJVL+xQyTHDS
+ qP+KPU8dB/P3rwYsPSXviTGPKxR4l04RDPiCZmROPxvWpETAUNBBBpOMngYUAmodwwui
+ zeAl/vlDZwnLl4ihlbYHn8gglvEFvxHPuIehTAqpt1lquW5oyvG23ahtpzsj8OwasHiz
+ j6Pptz6K1s0I3Su2aKCvQ+bmD6sDEJhCqZV539unhZFT3foANIXguAa/eKcViS76QRV1
+ L6RHMO0ASldgrPHegzGycc5mI/BBzxuGmeIH4pnFMGW7YtAWzrGPcR5J1dmM5l5d2H8d
+ 5jUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797417659; x=1798022459;
+ d=1e100.net; s=20260707; t=1797417657; x=1798022457;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=a+UcHU3DKYHLe0gmdSTkg3JeSjay/qdGPVSUGt4qiFE=;
- b=Ja56Y3wsEA5MOQ+F6zAeo2T3wjaeEe+cq3K3m7fFTrf97wb/QJz+l+9CJp7roy4EDv
- 0XJfYjy60fNaLi68HvDY/vvmR2GoXpO7VmACjOT2e4ssQGu3IkPl9qupQ2cGkjjwUX95
- AKDdBNh4b/3y6/oAreyJA5AyreBPNvpwby4VxX02hL0ex8kvlGN/avzljyg42gsM0wbM
- j5b8fN5XzAz9LOHMHmWwxjsX0G/HywmwrGSkh269/hLyfX7d7KaVASeKkaLDppzWIwfL
- vpawt/jMd0PQ83fqsjwYw0BAVeyq8/Pf3SR2L0qx0MMt1SAq134fbBzbSYk7h6bSAMB2
- l6BA==
+ bh=eQuFXP5Zwajp6dRE9nkaAd1yegF2k04EhwUqVKszqs0=;
+ b=zAhuJWbkMoNXkBRInKCX9Pz/3XqBemwFhgy5kFrbBexixuxtc2RSjjQlL4WYv5rnqb
+ 2hAjKWGNfCJGBZ3x2kVYHikBLD55IHm7c/PZiGwibMaHZ1qzFnqVEmnAwBHTDa4n/FbM
+ lhuVX9R1tgYCh6sAcfdOX5yfZ1Y44fJyUMcg3jx6RUL9sjIikWqFRkm9iwhfe8tv428o
+ 71nfbFKjej6Cnq6FFb+zku2vFsl1/6cbDTO7q1QV0qlt2ag8VdmJdLxSW3OTpUn/4tPb
+ 3pBKPLZriUS4CdlADkKkwd1z6rOmO8Kd2BBkJXDY8HwA8qjy65/k2QuwX1XkatRNWEgy
+ 2X3g==
 X-Forwarded-Encrypted: i=1;
- AL+hErHrRT9L0ok7lqXoLKX+m7+4AO2fg3bXL8A5jl3WqR9QYDZPqIMEou34v/Bs4qunnub2/xSQhpIz0UQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGG3LyaP6OygSCIiP96pR6LL4as2VbO7X1E1OUmK2wxDKehNcoh
- 9uCTwbWEkokVyIdbiJh6RrC1KT6p3TbqPkFRCWePTkQ6f7nLLJDO1IID
-X-Gm-Gg: AZFdTZdT8G1yduQX8JOyaSLsny1qIT/ZKmept3r7gMzuzPCa+tnQsg+QhK5eduq54DG
- fi6uVjpkgcqyFt+gd+gakc8XFah3JRoVs4KQTsTd1xxsk1JnOMhYAXG4SRqXTrOKSCERYJ5Dto+
- 3SJ9qlBQFFoTygFSJBDIQa4DEUzPU0Ug9i0illpqhUyU2YgWo3SCrzmCqenl1jxMSMm+BS1hzOe
- +p+hzQX7zuZY1tybwecrd5LGETP+fLQTEO/q4P2xxTwXEppzV/IyEfpZmvRJlIczm0WTlW+ZR9C
- nB2X2tSHYrGfMbXO0JHGzlOvvpKpHXXkOSOeM/NgTxPyeKQS2BbM42psP3KmM8x3NlSW6aeaR4+
- ZFGjPIp5U8IBWgTHADDsaNADKvitCNZibjA+SyzEkbVwQTzD58VLhl276l8r8lefHzIs8FifPHG
- upVynsdWXvlNZj5sd6A7yWB/pTJDNd//6SiMP4fBuNuCD58jeS+QA3fjdkk14ARIaFyaKCdHXp6
- Tf0/OgmMjMaSethgqsw+VSFTHC9VwrdHhXGMJi++Wovy2z/0JH4BsyoKznxARsSLHwrdTyyh6g3
- hbGJTBapyr9kAgUWyrtEQ7V2rfPkd1Gm+ZnkioDMsncjRoJ5ZW9holGznVg+D25n9hCKdz4NqAY
- PYY8=
-X-Received: by 2002:a05:6000:1868:b0:4e9:542b:5f56 with SMTP id
- ffacd0b85a97d-4ea7eebc360mr3353113f8f.37.1797417659369; 
- Wed, 16 Dec 2026 02:40:59 -0800 (PST)
+ AL+hErEkkj5hIZ4YfGqYUsZhFh58bPgyZsO5tYrSlEnb3X4HT7mlje+dZA8kEW72Fb4SWwr/QngxkO9Bnw4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHm4EDP0FeLyRWbWx1/kFzsOuzXmoSyAe2nAhku4pZiffVuF1SH
+ DW3KtQ03Cpg7cJMdS4z8/MA1xB5G6LuZf4BEM7icIAknhQ8po8e2zCkF
+X-Gm-Gg: AZFdTZdvhD0NPyO52wnELUbswjlkFbOfX6QtHeWKChWbPIdo5Pbvi6hq2g/GAASltAW
+ RR3qZs3VM3b1pcr+Cg/HGR0nQNKIvrTKXCag6o3S5kF5QRy5MKgo/2JZowmxBqweM1k0AyjH2DW
+ 7hZcbpD9BAhlC4HacCPXJXrIsL/Yr6n/j5Q65l3iAupMua8ggCp8i+FlCmGemMO6cglFDLrTBjZ
+ t3Zx7tnG5+e8tiym1t/tRE40CUg8MYH76BSU4KjBPN84WSexThdyRC7SS03R/1K5kSD61mt0zIM
+ KWnSADn72tC9bqvJUcN9gEKxqU7zqLDKtSqihctBh2ywQpGfHlfbelAwl81+vU7P1M1RXdw3VTz
+ YCTgFG9KpMQMw1g65Ipr2g0qV+konZRAto6b9oTYEewT/nunYeOi2sb/+LJDge5C/JpM0yjULSj
+ WLNgVA1Hq7YcFpHq24rGdc1V9I+PL5Ze3t078dwDZ0SaIPFtuRw2FU325jX3MAf4kjwyO+rw7jW
+ SJzDXDfqAWS+PbFyGtixNUZKBN0eBSgxdw9n6n8nqlXYw8j3/ZPqyr6Ba9QYJtx7pWCLHqEUcwe
+ dxnPmS/BvcTrFa9CgW0h+HxfTlB/ikLaDTK7xvE1ekIuaKUSRn0KVBwViUPzDw1vsoJ9S71QuI5
+ uyMQ=
+X-Received: by 2002:a05:6000:3c9:b0:48e:6264:c373 with SMTP id
+ ffacd0b85a97d-4ea7f47f0bfmr3492296f8f.14.1797417656871; 
+ Wed, 16 Dec 2026 02:40:56 -0800 (PST)
 Received: from ingenieria31.oficinasStQ.local ([79.112.182.70])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5b89e640sm4784380f8f.16.2026.12.16.02.40.58
+ ffacd0b85a97d-4ea5b89e640sm4784380f8f.16.2026.12.16.02.40.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 02:40:59 -0800 (PST)
+ Wed, 16 Dec 2026 02:40:56 -0800 (PST)
 From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
 To: Jyri Sarha <jyri.sarha@iki.fi>,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
@@ -73,10 +73,10 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v4 3/3] drm/panel: simple: Keep the enable GPIO as left by
- the bootloader
-Date: Wed, 16 Dec 2026 11:40:53 +0100
-Message-Id: <20261216104053.3457080-4-maximpedraza@gmail.com>
+Subject: [RFC PATCH v4 1/3] drm/tilcdc: Use the CRTC state instead of the
+ legacy modes
+Date: Wed, 16 Dec 2026 11:40:51 +0100
+Message-Id: <20261216104053.3457080-2-maximpedraza@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261216104053.3457080-1-maximpedraza@gmail.com>
 References: <20261216104053.3457080-1-maximpedraza@gmail.com>
@@ -103,43 +103,65 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The enable GPIO is requested as output low at probe, which turns the
-panel off and blanks a splash screen the bootloader left on it, even
-when the display state is read out and kept.
+crtc->mode and crtc->hwmode are legacy fields that atomic drivers aren't
+supposed to rely on. The atomic helpers only update crtc->mode on a
+modeset, so a commit that doesn't need one, like the first one after a
+state readout, would see whatever it held before.
 
-Request it with GPIOD_ASIS instead, and set it as output when the panel
-is powered up, since it may still be an input if the bootloader didn't
-touch it.
+Use the adjusted mode of the CRTC state instead. It only differs from the
+requested mode by the sync flags and the skew set in
+tilcdc_crtc_mode_fixup(), so the vertical resolution used for the DMA
+ceiling and the pixel clock are the same.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/panel/panel-simple.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/tilcdc/tilcdc_crtc.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 4455de340c34..65dc5add4b38 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -336,7 +336,7 @@ static int panel_simple_resume(struct device *dev)
- 		return err;
- 	}
+diff --git a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c b/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
+index f619b7a6e70d..1ca4a9c04bdd 100644
+--- a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
++++ b/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
+@@ -71,7 +71,7 @@ static void set_scanout(struct drm_crtc *crtc, struct drm_framebuffer *fb)
+ 		crtc->y * fb->pitches[0] +
+ 		crtc->x * fb->format->cpp[0];
  
--	gpiod_set_value_cansleep(p->enable_gpio, 1);
-+	gpiod_direction_output(p->enable_gpio, 1);
+-	end = start + (crtc->mode.vdisplay * fb->pitches[0]);
++	end = start + (crtc->state->adjusted_mode.vdisplay * fb->pitches[0]);
  
- 	if (p->desc->delay.prepare)
- 		msleep(p->desc->delay.prepare);
-@@ -664,7 +664,7 @@ static struct panel_simple *panel_simple_probe(struct device *dev)
- 		return ERR_CAST(panel->supply);
+ 	/* Write LCDC_DMA_FB_BASE_ADDR_0_REG and LCDC_DMA_FB_CEILING_ADDR_0_REG
+ 	 * with a single insruction, if available. This should make it more
+@@ -208,7 +208,7 @@ static void tilcdc_crtc_set_clk(struct drm_crtc *crtc)
+ 	clkdiv = 2; /* first try using a standard divider of 2 */
  
- 	panel->enable_gpio = devm_gpiod_get_optional(dev, "enable",
--						     GPIOD_OUT_LOW);
-+						     GPIOD_ASIS);
- 	if (IS_ERR(panel->enable_gpio))
- 		return dev_err_cast_probe(dev, panel->enable_gpio,
- 					  "failed to request GPIO\n");
+ 	/* mode.clock is in KHz, set_rate wants parameter in Hz */
+-	pclk_rate = crtc->mode.clock * 1000;
++	pclk_rate = crtc->state->adjusted_mode.clock * 1000;
+ 
+ 	ret = clk_set_rate(priv->clk, pclk_rate * clkdiv);
+ 	clk_rate = clk_get_rate(priv->clk);
+@@ -249,7 +249,7 @@ static void tilcdc_crtc_set_clk(struct drm_crtc *crtc)
+ 	tilcdc_crtc->lcd_fck_rate = clk_rate;
+ 
+ 	DBG("lcd_clk=%u, mode clock=%d, div=%u",
+-	    tilcdc_crtc->lcd_fck_rate, crtc->mode.clock, clkdiv);
++	    tilcdc_crtc->lcd_fck_rate, crtc->state->adjusted_mode.clock, clkdiv);
+ 
+ 	/* Configure the LCD clock divisor. */
+ 	tilcdc_write(dev, LCDC_CTRL_REG, LCDC_CLK_DIVISOR(clkdiv) |
+@@ -404,10 +404,7 @@ static void tilcdc_crtc_set_mode(struct drm_crtc *crtc)
+ 
+ 	set_scanout(crtc, fb);
+ 
+-	drm_mode_copy(&crtc->hwmode, &crtc->state->adjusted_mode);
+-
+-	tilcdc_crtc->hvtotal_us =
+-		tilcdc_mode_hvtotal(&crtc->hwmode);
++	tilcdc_crtc->hvtotal_us = tilcdc_mode_hvtotal(mode);
+ }
+ 
+ static void tilcdc_crtc_enable(struct drm_crtc *crtc)
 -- 
 2.39.5
 
