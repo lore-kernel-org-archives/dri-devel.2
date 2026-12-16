@@ -2,72 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52AB606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA44606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO/Kx1yy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3QA1oPL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2CF1710E246;
-	Wed, 16 Dec 2026 05:47:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C08110E33B;
+	Wed, 16 Dec 2026 05:58:12 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 24B1A10E246
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:47:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B407210E135;
+ Wed, 16 Dec 2026 05:58:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 99B6560215;
- Wed, 16 Dec 2026 05:47:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87D441F00936;
- Wed, 16 Dec 2026 05:47:14 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DC3E460A54;
+ Wed, 16 Dec 2026 05:58:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735351F00936;
+ Wed, 16 Dec 2026 05:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797400048;
- bh=r6lNQJN0mB/0Og2hUX8O5k5csPVHMcLnGngh9eY3IfY=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=JO/Kx1yyFT8PtG41zh0WerJ5Fyq1e32447k9a9USO66YzxpvX6hdyUQR0ycAz3fBS
- Ik3IUoL2Vl6zJs0ddErObNHbOYRhnM5E+R9x5Y7BGpWvPoL1xsmAlxhxlXJQSzeIiV
- CjnZlhOgJvQTbDKrqhG/+RGZEoP9EoR15MXZGaTpwa08YbUiud8xB4OWcK1YhOEaMn
- iyffVfjQc2Dy2m7fsbe1YHr2Qt9nlhImwGdKOgFADk605ggXFbXLTwbFcezkUL0WBD
- 2n3MSArIrHK+wujh5ZXc+b3UjNWPGXwM5abXPxrng3tS4aY8um45fjHf/xxSn5xqtA
- BCwCTtufJMcYw==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-Subject: [PATCH v12 37/37] swiotlb: Make rounded early pool capacity
- allocatable
-Date: Wed, 16 Dec 2026 11:08:07 +0530
-Message-ID: <20261216053807.127524-38-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ s=k20260515; t=1797400684;
+ bh=9o+ZGWNOH5YgmbnjQdWOUY+1eHKPSslJXwqiDmBTPTs=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=i3QA1oPLQq/yyOIbF9R+it6sateKozk2TqVA+GKE75jLh+ojoqnMV30rLTl/IzR4I
+ x21fFaetah8X6PHZYtpyouyz6EO9vkznoOyVbcFNswgPbGmKck+RXXF4pN1KRZA0i8
+ 9h5rKQkyhZrSbw+vk3L/w9JGFjeHwy1e9RK0E+FEkk758WnwFMBf8LimBSFgTvhw2Z
+ xMId8w0keFHlnfbH8nycGJQFdDuXepleUaXFeuXKaRheubyRcuaAPvwMwi5uowqzIU
+ JTT5ByuFQfFapM8oP0sPzNZAYeZOs6t2P/ORkhmIZ13E8JllaKYqOl1ALWoXH7SJdm
+ GLsybJdfZzyIA==
+Message-ID: <sashiko-outbox-272222@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 02/29] drm/ttm/pool: Add ttm_pool_page_order_nodma()
+ helper
+To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216054429.1443990-3-matthew.brost@intel.com>
+References: <20261216054429.1443990-1-matthew.brost@intel.com>
+ <20261216054429.1443990-3-matthew.brost@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 05:58:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,135 +51,119 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Early SWIOTLB memory is allocated in whole sharing granules, but its
-slot count still describes the original request. Return the allocated
-slab count from swiotlb_memblock_alloc() and use it to size slot
-metadata, select the area count and initialize the pool. Pass the
-rounded slab count to the remap callback as well.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] drm/ttm: ttm_pool_page_order_nodma() breaks ttm_pool API
+  consistency
+- [Low] drm/ttm: ttm_pool_page_order_nodma() doc omits head-page
+  precondition
+- [Low] drm/ttm: ttm_pool_unmap_and_free() bypasses
+  ttm_pool_page_order_nodma()
+--
 
-The recorded pool extent now describes the full allocation. Use it
-directly for transitions and release without repeating granule rounding.
-Late and dynamic pools already obtain their actual allocation size from
-the allocation helpers.
+commit 8e81a05a6b11d3beab7ffdcfd6e03fb09393e60b
+Author: Matthew Brost <matthew.brost@intel.com>
 
-Note:
-For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
-already multiples of the 256 KiB IO_TLB segment size. Consequently, the
-rounding does not change any runtime values on current CCA systems. It
-instead makes the code express the intended invariant that pool metadata
-describes the complete shared-granule-aligned backing allocation.
+drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- kernel/dma/swiotlb.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+This commit exports a new ttm_pool_page_order_nodma() helper that returns
+the allocation order recorded in page->private for non-dma_alloc TTM pools,
+and calls it from the existing internal ttm_pool_page_order().
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 9df16ac47c44..32908a559bcf 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
- 	return DIV_ROUND_UP(val, IO_TLB_SIZE);
- }
- 
-+static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
-+{
-+	unsigned long bytes = nslabs << IO_TLB_SHIFT;
-+
-+	bytes = ALIGN(bytes, cc_shared_granule_size());
-+
-+	return bytes >> IO_TLB_SHIFT;
-+}
-+
- static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
- {
- 	unsigned long i;
-@@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (!mem->nslabs || mem->late_alloc)
- 		return;
- 
--	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
-+	bytes = mem->nslabs << IO_TLB_SHIFT;
- 
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
-@@ -435,11 +444,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
- }
- 
- static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
--		unsigned int flags,
-+		unsigned long *alloc_nslabs, unsigned int flags,
- 		int (*remap)(void *tlb, unsigned long nslabs))
- {
-+	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
-+	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
- 	void *tlb;
--	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
- 
- 	/*
- 	 * By default allocate the bounce buffer memory from low memory, but
-@@ -457,12 +467,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 		return NULL;
- 	}
- 
--	if (remap && remap(tlb, nslabs) < 0) {
-+	if (remap && remap(tlb, aligned_nslabs) < 0) {
- 		memblock_free(tlb, bytes);
- 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
- 		return NULL;
- 	}
- 
-+	*alloc_nslabs = aligned_nslabs;
- 	return tlb;
- }
- 
-@@ -475,6 +486,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- {
- 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
- 	unsigned long nslabs;
-+	unsigned long alloc_nslabs;
- 	unsigned int nareas;
- 	size_t alloc_size;
- 	void *tlb;
-@@ -499,14 +511,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- 		swiotlb_adjust_nareas(num_possible_cpus());
- 
- 	nslabs = default_nslabs;
--	nareas = limit_nareas(default_nareas, nslabs);
--	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
-+	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
-+					     remap)) == NULL) {
- 		if (nslabs <= IO_TLB_MIN_SLABS)
- 			return;
- 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
--		nareas = limit_nareas(nareas, nslabs);
- 	}
- 
-+	nslabs = alloc_nslabs;
-+	nareas = limit_nareas(default_nareas, nslabs);
-+
- 	if (default_nslabs != nslabs) {
- 		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
- 			default_nslabs, nslabs);
-@@ -693,7 +707,7 @@ void __init swiotlb_exit(void)
- 	io_tlb_default_mem.nslabs = 0;
- #endif
- 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
--	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
-+	tbl_size = mem->end - mem->start;
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
- 
- 	if (mem->late_alloc) {
--- 
-2.43.0
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 16fd125d73754..c6fbcdba9bdb3 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
+d long num_to_free)
+>  	return num_pages;
+>  }
+> =20
+> +/**
+> + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM=
+ page
+> + * @p: The page to query.
+> + *
+> + * Return the allocation order that the TTM pool allocator recorded in
+> + * @p->private at allocation time. This only works for pages that were
+> + * allocated from a pool which does *not* use dma_alloc (i.e. pages back=
+ed by
+> + * alloc_pages_node()), where TTM stores the order directly in page->pri=
+vate.
+> + *
+> + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
+> + * pointer and this helper must not be used. Whether a TTM device uses
+> + * dma_alloc is fixed at ttm device init time, so callers are expected t=
+o know
+> + * from their TTM device configuration that their pages are not dma_alloc
+> + * backed before using this helper.
+> + *
+> + * Return: The allocation order of the page.
+> + */
 
+[Severity: Low]
+Should this kernel-doc specify that p must be the head page of a populated,
+pool-allocated chunk?
+
+ttm_pool_alloc_page() only sets p->private =3D order on the head page, while
+ttm_pool_allocated_page_commit() populates tt->pages[] with every subpage
+pointer.  Passing a tail page from tt->pages[] silently returns 0 instead
+of the chunk's allocation order.
+
+> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> +{
+> +	return p->private;
+> +}
+> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
+
+[Severity: Low]
+As reported by Natalie Vock on v6 [1], why add a pool-less
+ttm_pool_page_order_nodma() instead of exporting the existing
+ttm_pool_page_order()?
+
+Every other public ttm_pool_* helper in include/drm/ttm/ttm_pool.h takes
+struct ttm_pool *pool as its first argument.  Exporting a _nodma variant
+leaks TTM's internal page->private encoding split into the public API and
+omits any pool check.
+
+Callers across this series already have struct ttm_pool * available (for
+example &xe->ttm.pool in drivers/gpu/drm/xe/xe_bo.c), so exporting
+ttm_pool_page_order() with const struct page *p would keep the API uniform
+and reuse the existing helper.
+
+>  /* Return the allocation order based for a page */
+>  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
+ge *p)
+>  {
+> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
+ol *pool, struct page *p)
+>  		return dma->vaddr & ~PAGE_MASK;
+>  	}
+> =20
+> -	return p->private;
+> +	return ttm_pool_page_order_nodma(p);
+>  }
+
+[Severity: Low]
+Does ttm_pool_unmap_and_free() also need to call ttm_pool_page_order_nodma()
+when pool is NULL?
+
+The commit message notes using the helper to keep a single source of truth,
+but the else branch in ttm_pool_unmap_and_free() still open-codes
+order =3D page->private.
+
+[1] https://lore.kernel.org/r/L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
+990-1-matthew.brost@intel.com?part=3D2
