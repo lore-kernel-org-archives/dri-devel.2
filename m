@@ -2,50 +2,112 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F0E606A324
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F1B606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=POesvPgi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDIDaOBq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C73A10EC1A;
-	Wed, 16 Dec 2026 15:36:53 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C4DD10EE16
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:36:47 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EBB6242451;
- Wed, 16 Dec 2026 15:36:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54FC11F00936;
- Wed, 16 Dec 2026 15:36:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1797435406;
- bh=ft7klQ7OAvG9i6SZDKKrsMtArSmrJqq+yD8PNzKHxKo=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=POesvPgi8ZgROP52dvY6VfLNcKgoBohq7eE+dWKR92/r6JjV6TGMsvZ4fZSEomR0t
- LCW6XGWAymuIZS5oGoplorjMUyVa3LGPU8Nl3NoBNL+i3pY2hFE7HQko/TXkE5Eus0
- cp/GB8RJcf1if1berpuKOr6aTIy7zpHy1nDU6Sd4=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, patches@lists.linux.dev,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>, dri-devel@lists.freedesktop.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH 7.3 0688/1124] drm/ttm: Destroy the ttm_tt in
- ttm_bo_move_null() when its no longer needed
-Date: Wed, 16 Dec 2026 15:47:09 +0100
-Message-ID: <20261216145359.972710802@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF9B510E935;
+	Wed, 16 Dec 2026 15:43:47 +0000 (UTC)
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com
+ [209.85.167.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 628BE10E9CE
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:43:41 +0000 (UTC)
+Received: by mail-lf1-f54.google.com with SMTP id
+ 2adb3069b0e04-5c53f7f5334so206076e87.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:43:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797435819; cv=none;
+ d=google.com; s=arc-20260327;
+ b=pVj7vAroAAG4L5vY03ulGYYng5YLKnMJ9TFce6+Ga9Jb/Uvqc3PqPZan7fa8AuQlSi
+ 0Hdhf9+kOJT4/luaXfLCzEXMqpOJiUtb01VUj3pWpSwxJGdvvWythQZ6drbj9yAzNnhk
+ keZe36+SOKHUuF4bpxgwMFg0APNKK6eTu3gqGLt+GLZ2SUuDULG8XASBoIBifV6oNSGy
+ MOh2ehSnGu82X8w/nyyT8+3XmM4UCshxtek9kZ2ieg4V62k5bR/83yxMlfB9pJ3K+6St
+ xz8BTC3VDA1NP5Q2DBTwO3kBdcLXOtqNI0PLtEE/i8OJfqkk2vGeA3NRoTpK5OCzrr68
+ 0/YQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+ fh=RxvrkLBcGAzr0W0KgbmiwhEuYs1eFYgo3N2yk3X5ES0=;
+ b=TKfuT3H33KPpltysQd9hfkD2fnTQipSzaVOSf6erYqLq5e+SSlFafwba2JGkFjoGkv
+ 43D0XtJz8EHZooNr74ctKLOYBIRSDTVv5EALTi4ijHg2HLT7Q3doLZYEFBqOZUyrfREM
+ GbqDaTJQk5my9nr6CwuVOiRw3SLf+vOofxyZg3inGYzJylNS3cMB/hTLKEMcEmmn8fya
+ 6MrMbeL8Fjtf9nxshNpQMc+lgBCFoAV7tbEyXkxhGMjkP6EJn6W2qnnVgnKFNzkycm1z
+ AXB+HzsSgYId08yMXkOhoTQqsaoO7s3xv9IHWNWOvtRfwqbZFluU61HyOoh8I4YHml6O
+ f0RA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797435819; x=1798040619; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+ b=HDIDaOBq+zW5p4n9MZARVzJyeHy4ZGjTQasOWakQDlD6zGpTXTum/57OvUaagzu8xS
+ KgBDydDQ6o9fRLER4mXppF+1/KhB+mkVnrAhlatUmd3gW+UNje2ZgTosH2/MpiRN6p3Q
+ 1CQIDx/PkgviSGt5u06mys8LMm4mn3ghECBxutJSS/qXujCLBaAu/Vt0bOnDFHiD+MNn
+ 33iyL6qEdiKTGsXUT2qh2sZPyCo1brXo9EzYS0C+UZTm0rdgmo+uEzmK9l0BvvKBzQBV
+ llEs8Mg7O+ZC2+OJY0mZpqQZWnCXPUwS+zJF9WOhklHwdmqfOIBSfOdHuWgs2ZbEN4hT
+ Xh7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797435819; x=1798040619;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+ b=ovUuuPJ97N4XRB4JfLcJW7adiDfTIZ2ZLqsREdhprdM0Es7zJ4CnXo03u5b9p04hda
+ PtNZ2VIdrusQDxYMyE3bNF2T648rpKznj/rjl3esxZOSXKlCPWgK7wbMwWYK363jvd8v
+ ERtcUDKLipz9XnnUPJVebONLrOp5hgu+fHqldkijvs852RQZ5HPduRn7hK9SI4XGRlRT
+ zJ0X9jo5Z2pz9F1kWfzsXuJYGk8vBLMYrh4/oxf6M8p+2JfOcK3XteaSyncrOc/v7n1u
+ kcNZVUyTJGBafoMZmAZ1ebvXoIWXcBtA6NDYDLp2OQie280DZF5ao+/a5X3b/uerHt+8
+ w4KA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG+vINBFn30Zx3A5ivhi2GoALDjrFE8VFWN8KQFurEBomJ+BSfihzPYOr5bKph/B2fRazzT9Muxqb0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEokbVPx4QDXN2+LquxhkVNesNujY9ySbHppXUJCZUgXVTRKzcm
+ r3X/ZlpHs7jHUJ56cN7sefqyOtkYRYE1nXWaPZYiSfsPVltQUbcFUloMQt1B5orBO5Cslc8nCoV
+ JXgzsP2i9EyMsLlI4p1U67K1IEO3r9p4=
+X-Gm-Gg: AZFdTZdB0ai4VDhgu04PWwkXCdRpFU/19g9fcNzI03fV2s2/DuuW3MCza3wkoD961en
+ 3augMEBgvZaJ9/ufD+DgKbeR4Z9pGSwTgiiOXILLrTlMCZ1yenJVGNbSgtqGYlduKjEgeCLwGo/
+ Z8svOObiqoxNqB4+bhSvuaLXKBHgyFD8hZPsXIA685Vd3DyLv7eV+7jtf2psHL37g/yHdd2AD7Q
+ UiIolzG9Um4a2K8AmdHf+msgSfcJFYZ9mkrHC27XgxyTfLRbMocDHW3ylwD/wyvsSBz7vK4F4i9
+ 5SaB4Is3LtX6PKqs0npg6Y3q0Pi4t1pNA16oIBnupvj8ezxbH2z4bx+z4PC44pdg4Y4Sv+6H7WD
+ LynfckThoVj/cQ7WyG3wsBMzRWBL6WWDJqg94df1+5Oi7VdlpInIfz44w3KBrrhDJQvAQXbZ0f0
+ L4XdbSBhH/lF5xYmVX6JT8hjztQSo9G9UYWYVBsBfDLJjBNSYlB3CsaSoa59JYpfPlze80RsjC4
+ DkTFFSYDgV3a+9l1LNO4tHWB4h552nbjf2rm/6L+Z4Fy+umNT+0FM9ibE+/l2Vj0+koanGD/f+O
+ YXEyYimHN2Q3vDhIUw==
+X-Received: by 2002:a05:6512:10cf:b0:5bf:fab6:c41a with SMTP id
+ 2adb3069b0e04-5c54bee148amr1121892e87.3.1797435819122; Wed, 16 Dec 2026
+ 07:43:39 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-2-6d6239c260c0@redhat.com>
+ <ayJVeOpTX4WHNHdR@houat>
+In-Reply-To: <ayJVeOpTX4WHNHdR@houat>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Wed, 16 Dec 2026 16:43:25 +0100
+X-Gm-Features: Aa3M54rFxdyWy5RrlbM3HSHqwoBC8Fg8fEVSjXz61lKPjqlFLrBYGymz9Gq9Buk
+Message-ID: <CANiq72nAY5z=SJTVr3YQo_kxkV+Okrj7JVNE0hidBrjn9hENaA@mail.gmail.com>
+Subject: Re: [PATCH 2/7] rust: drm: add connector abstraction
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>,
+ rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,104 +119,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 16, 2026 at 10:17=E2=80=AFAM Maxime Ripard <mripard@kernel.org>=
+ wrote:
+>
+> I'm a bit uneasy with duplicating these two enums. It's not a big deal
+> because both are uapis and won't change, but they might be extended in
+> the C code, and we forget to update them in Rust.
+>
+> Is it something bindgen can deal with?
 
-------------------
+The duplication is bad, yeah. We have been thinking about this for a
+while (and better Rust <-> C `enum`s in general, including
+auto-generating the fallible/panicking/unchecked conversions):
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+  https://rust-for-linux.zulipchat.com/#narrow/channel/288089-General/topic=
+/Enum.20handling/near/392620696
+  https://github.com/rust-lang/rust-bindgen/issues/2646
 
-commit e950f467b8adbfb2f460d9b9454280cdbf597885 upstream.
+It will still take time, since it even it if lands, we need to wait
+for the minimum version to get into Debian Stable.
 
-The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
-VRAM. In that case the bo may still carry a ttm_tt that was created
-for its deferred placement, and it is left dangling on a bo whose new
-resource doesn't use a ttm_tt.
+Meanwhile, I had a workaround on the kernel side that catches new
+variants at build time which we could revive, but it requires a second
+`bindgen` pass which isn't great:
 
-Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
-or its memory type manager doesn't use a ttm_tt.
+  https://lore.kernel.org/rust-for-linux/CANiq72mgeVrcGcHXo1xjaRL1ix3vUsGbt=
+k179kpyJ6GAe9MMVg@mail.gmail.com/
 
-ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
-exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
-export that instead.
+We would need an actual C `enum` for that, though, i.e. not `#define`s.
 
-Patch and commit message was drafted using an LLM.
+In any case, I would use the constants from `bindings` here instead of
+the literals.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261124190954.47690-1-thomas.hellstrom@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpu/drm/ttm/ttm_bo_util.c |   20 ++++++++++++++++++++
- include/drm/ttm/ttm_bo.h          |   15 ++-------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
-
---- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-+++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-@@ -202,6 +202,26 @@ out_src_iter:
- }
- EXPORT_SYMBOL(ttm_bo_move_memcpy);
- 
-+/**
-+ * ttm_bo_move_null() - assign memory for a buffer object.
-+ * @bo: The bo to assign the memory to.
-+ * @new_mem: The memory to be assigned, or NULL.
-+ *
-+ * Free the current resource of @bo and assign @new_mem to it. If @new_mem is
-+ * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
-+ * &struct ttm_tt, if any, is unpopulated and destroyed.
-+ */
-+void ttm_bo_move_null(struct ttm_buffer_object *bo,
-+		      struct ttm_resource *new_mem)
-+{
-+	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
-+		ttm_bo_tt_destroy(bo);
-+
-+	ttm_resource_free(bo, &bo->resource);
-+	ttm_bo_assign_mem(bo, new_mem);
-+}
-+EXPORT_SYMBOL(ttm_bo_move_null);
-+
- static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
- {
- 	struct ttm_transfer_obj *fbo;
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -356,19 +356,8 @@ static inline void ttm_bo_assign_mem(str
- 	bo->resource = new_mem;
- }
- 
--/**
-- * ttm_bo_move_null - assign memory for a buffer object.
-- * @bo: The bo to assign the memory to
-- * @new_mem: The memory to be assigned.
-- *
-- * Assign the memory from new_mem to the memory of the buffer object bo.
-- */
--static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
--				    struct ttm_resource *new_mem)
--{
--	ttm_resource_free(bo, &bo->resource);
--	ttm_bo_assign_mem(bo, new_mem);
--}
-+void ttm_bo_move_null(struct ttm_buffer_object *bo,
-+		      struct ttm_resource *new_mem);
- 
- /**
-  * ttm_bo_unreserve
-
-
+Cheers,
+Miguel
