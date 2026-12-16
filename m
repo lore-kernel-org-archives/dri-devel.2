@@ -2,87 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E09606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:18:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33EB606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:20:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iM3K9FIC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK2zoj7Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1313811296B;
-	Wed, 16 Dec 2026 14:18:24 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB30F112975
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:18:18 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4a358881793so1266032f8f.0
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:18:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797430697; x=1798035497; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=PEzbQ48++gG21a/FdCzTygF0e9dm6t5lVC8Xdd992/0=;
- b=iM3K9FICjErFJ0g6oKpozTet+mQnPy0VDjnTp2WeVl3tyzqoXXZp4v90Ug4izJPbvY
- zsn5w1ezG36xHvryXEL3B0rTqsGxeb/NiYxIlY4UCluYP4nzIFt05xZmTXW0qIuG7hJw
- xSOuXed+QZGdFc0x1bqcx97sXBFgKihk9zdRenW9/xV0LKk8a593VNSYXRER0hi57BnH
- q6ug7YWtMmh0xnGrFJAvrV8uQ2vLy14O9UIHlz19j+yr9LfpykRuEA/gWXE9eYZnZhHg
- 3oKL3MLPx9tgVe7OmjrMkszTlt/eM9+7MDm13oxhu+BJFFOxhLvdpMH0EWmlBezJaJFw
- YdSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797430697; x=1798035497;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=PEzbQ48++gG21a/FdCzTygF0e9dm6t5lVC8Xdd992/0=;
- b=y+PVL84oeBjVkNN5OLTv9ULsFFc2HoEsmeXnxky9LOjHW3aRNhcqN3RjqXX69cRmM0
- ezR6NEGL0HiwNV99cv35/9LYNRPp6JfLoJT1k35JgzUpsTH+4wvt79dtLlXLuFeZYYh6
- i88IU0ckYwBMngSdXH4+7EszjCYJfMwB84lKxe13x4rFgTPOB6tNPx79wU+eV8OoA2HY
- B412LkiQheip5BDjxJujktwInJ85qOVzPMQzxRz/TywJUqlAQoQt1+HEFhy+4sAGc89P
- nZz1ZyhqSxVTxL9A/0pLdm7MYfiz61eugZ2jeyNjafbqdGN37UFbFwUKN5HGdn1agBZS
- 3jqw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHMAT0m9cVUT3F/dKDxMTZ+BqgHO9wAkLvN9mx0/JnFWMuFWJZSs/vWJzg2C1g74fgd+U8Dhk/2iBU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG2TTnsDQhwhrXYdEFCZWYju4Uiu1ZLgrwHd1+KrAF9o+bBArxS
- nl6AHvULlsCDQ4VRmSeGs0BN6ui/ZqFRppArU2BYXfUDVGNHEvNXUrcX
-X-Gm-Gg: AZFdTZez0K4VA7XX4/LlCTZP6B16IrYNGQuAbJ8PuwciIXmIiapIIUe7mc/Mv9ZrA1R
- hzDdTo0HvfsIgc09Ozlc2E9WOx4pswbMUtWkCF5YVY2rDAoqDWSfdAHORNouOH7Eh1k3AjeSJC0
- xmnX80uIgIyT3KWYiKX5MjkXUhL5rF33EOCve/f4qkyeFLp4N1nPi4vNDDW+9wceJTMIyy3oTPL
- xVtlW8TfJXj1q6Gcc+HK+0RY+DNKQMNzo3TFmQYgrWG5Siwdpm3xBgVBd2jvzllORkCKDDsJaYJ
- wSPXm7vykpfb/agVbfBgIlufsY8/sTHnKdGSYITVhDdoO+lhk6hzwAJwlJW1CV3ZtRzsAviW3lX
- aYZorPNp/e/uqnQs+4Xd0xglrYQ/forIro9DP4Oj4zRQOCas0o6rJvOKY1aQYvEusTOFNDE9Wc3
- TgwbT/Y9fbiMIc7CE9xDYQNgxchoKVLSyMTWI3lMl0KJrltRuH7C3jAsgStzfdlI67xd3iA0fhZ
- ilnHV3PxKBb8dEsVNsvIcMxXKxID9bllzzas/39SxllHWCJLXygNu76Y+8IyOcnHzWiR9IwJkJC
- ocbTd3w3wDGdP9z46ZzbqulrtsHTubvKLucYQ+23DI3DUWSNuZGQohPL
-X-Received: by 2002:a05:6000:29cd:b0:48d:f470:6b3e with SMTP id
- ffacd0b85a97d-4ea5bb7e0fdmr3903740f8f.13.1797430696782; 
- Wed, 16 Dec 2026 06:18:16 -0800 (PST)
-Received: from vitor-21h1cto1ww ([2001:8a0:c4c6:f00:35f3:e36b:1495:eb04])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5848ad47sm6821509f8f.4.2026.12.16.06.18.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 06:18:15 -0800 (PST)
-From: Vitor Soares <ivitro@gmail.com>
-To: Liu Ying <victor.liu@nxp.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>
-Cc: Vitor Soares <vitor.soares@toradex.com>, dri-devel@lists.freedesktop.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] drm/bridge: imx93-mipi-dsi: Fix D-PHY PLL VCO divider
-Date: Wed, 16 Dec 2026 14:18:06 +0000
-Message-ID: <20261216141806.987056-2-ivitro@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D9C211297D;
+	Wed, 16 Dec 2026 14:20:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 223CB11297D
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:20:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1013F627C4;
+ Wed, 16 Dec 2026 14:20:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F521F00936;
+ Wed, 16 Dec 2026 14:20:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797430836;
+ bh=fZw8Wy74YjK5rCcY9JBzP/F5Nb7Tg+bmRAII1WfDY04=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=jK2zoj7ZDkHRUpL1j9MWk5kz9ff9YPeoOrcjnbMCyyCVUp9SqBVrs7iv19aHcSkEI
+ usDQTwGn3hEonT2d6NrJqlOF27CpiCZj0VA1JDtBJKlbi96qjkez/T9zpVc23kWKU/
+ kF2VLNrlqddn1PHXfQ5V26nOlrMH+4i1g1OwsDdoVWF53BRB4SVGfVH1gEaceQqp3W
+ LtZJNXrdFcbnSWvy+8ruqXok1c1AglUn/NuXR9OttRWHyIeQ5FInBQmS8tzOU8+2UZ
+ ZlyRF8shxaz8rWyARhicLpFEl2XFSaOy2dVIEERmsCp/Cqa5w0Xkh3q1xyMRLYysxU
+ PmPH8HBNncd2Q==
+Message-ID: <sashiko-outbox-273200@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
+To: "Ding Feng" <dingf3ng@gmail.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
+Cc: "Yiming Qian" <yimingqian591@gmail.com>,
+ "Keenan Dong" <keenanat2000@gmail.com>, "John
+ Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Liam R .
+ Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy" <vivek.kasireddy@intel.com>,
+ "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
+ Stanner" <phasta@kernel.org>, "Kevin Tian" <kevin.tian@intel.com>, "Joerg
+ Roedel" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>,
+ "Robin Murphy" <robin.murphy@arm.com>, linux-mm@kvack.org,
+ dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
+In-Reply-To: <20261215142008.23424-1-dingf3ng@gmail.com>
+References: <20261215142008.23424-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 14:20:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,127 +62,106 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vitor Soares <vitor.soares@toradex.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/gup: memfd_pin_writable() omits IS_APPEND() check for
+  append-only files
+- [Medium] mm: memfd_pin_folios() calls memfd_pin_writable() before
+  argument validation
+--
 
-On a Toradex Lino iMX93 with the Toradex Capacitive Touch Display 7" DSI
-(1024x600, 54 MHz pixel clock, 4 lanes), the panel shows no image and the
-TI SN65DSI83 bridge on the display reports DSI sync errors:
+commit 75b8a01c72990a8952a3481baa28b1dcf5f31d18
+Author: Ding Feng <dingf3ng@gmail.com>
 
-  sn65dsi83 2-002c: Unexpected link status 0x80
-  sn65dsi83 2-002c: reset the pipe
-  sn65dsi83 2-002c: reset the pipe
-  ...
+mm/gup: check write access in memfd_pin_folios()
 
-The bridge error status stays at 0x81 (CHA_SYNCH_ERR, PLL_UNLOCK) and the
-driver resets the pipe every second.
+This commit adds a MEMFD_PIN_WRITE flag to memfd_pin_folios() to enforce
+write permission and write seal checks before pinning folios, and updates
+udmabuf and iommufd to pass it when write access is needed.
 
-The driver computes M and N with Fvco_div = 8 / DIV_ROUND_UP(Fout, 80 MHz),
-but the hardware divides by the Fvco_div that vco_cntl[5:4] selects from
-vco_prop_map[]. The two disagree for lane rates of 160 < rate < 166,
-320 < rate < 332 and 640 < rate < 662 Mbps, where the PLL then runs at
-half the requested rate.
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ace9e6832a397..1b98aa939d409 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
 
-This mode requires a lane rate of 324 Mbps (54 MHz x 24 bpp / 4 lanes).
-The driver programs M = 81, N = 6 for Fvco_div = 2, but vco_cntl = 0x27
-selects Fvco_div = 4, so the lanes run at 162 Mbps.
+[ ... ]
 
-Derive Fvco_div from the vco_cntl value that is programmed, so that M and
-N always match the hardware divider. The Renesas R-Car DSI driver derives
-the divider for R-Car V3U from vco_cntrl[5:4] in the same way. Lane rates
-where the two dividers agree get the same M, N and divider as before.
+> @@ -3753,6 +3727,72 @@ long memfd_pin_folios(struct file *memfd, loff_t s=
+tart, loff_t end,
+> =20
+>  	return ret;
+>  }
+> +
+> +/*
+> + * Checks what a new shared writable mapping of @memfd would check. On s=
+uccess,
+> + * i_mmap_writable is raised, so F_SEAL_WRITE cannot be added until the =
+caller
+> + * lowers it with mapping_unmap_writable(). Once the folios are pinned,
+> + * memfd_add_seals() waits for the pins instead.
+> + */
+> +static int memfd_pin_writable(struct file *memfd)
+> +{
+> +	int seals =3D memfd_get_seals(memfd);
+> +
+> +	if (!(memfd->f_mode & FMODE_WRITE))
+> +		return -EACCES;
+> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
+> +		return -EPERM;
+> +	return mapping_map_writable(memfd->f_mapping);
+> +}
 
-Fixes: ce62f8ea7e3f ("drm/bridge: imx: Add i.MX93 MIPI DSI support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
----
-NXP fixed the same mismatch in their downstream i.MX93 D-PHY driver,
-commit 473155e2a5ad ("LF-15978 phy: imx93-mipi-dphy: Fix MIPI DPHY Fout
-for some frequencies"), which also takes the divider from vco_cntrl[5:4].
----
- drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c | 33 +++++++++++----------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+[Severity: Medium]
+Should memfd_pin_writable() also check IS_APPEND(file_inode(memfd))?
 
-diff --git a/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c b/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c
-index 6453ea779606..82534fd25b86 100644
---- a/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c
-+++ b/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c
-@@ -76,7 +76,6 @@
- #define REF_CLK_RATE_MIN		MHZ(2)
- #define FOUT_MAX			MHZ(1250)
- #define FOUT_MIN			MHZ(40)
--#define FVCO_DIV_FACTOR			MHZ(80)
- 
- #define MBPS(x)				((x) * 1000000UL)
- 
-@@ -89,6 +88,9 @@
- #define N_MAX				16U
- #define N_MIN				1U
- 
-+/* struct dphy_pll_vco_prop::vco_cntl[5:4]: VCO divider 1, 2, 4 or 8 */
-+#define VCO_CNTL_FVCO_DIV_MASK		GENMASK(5, 4)
-+
- struct imx93_dsi {
- 	struct device *dev;
- 	struct regmap *regmap;
-@@ -216,6 +218,18 @@ static inline unsigned long data_rate_to_fout(unsigned long data_rate)
- 	return data_rate / 2;
- }
- 
-+static u8 dphy_pll_get_vco(struct phy_configure_opts_mipi_dphy *dphy_opts)
-+{
-+	unsigned long fout = data_rate_to_fout(dphy_opts->hs_clk_rate) / MHZ(1);
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(vco_prop_map); i++)
-+		if (fout <= vco_prop_map[i].max_fout)
-+			return vco_prop_map[i].vco_cntl;
-+
-+	return 0;
-+}
-+
- static int
- dphy_pll_get_configure_from_opts(struct imx93_dsi *dsi,
- 				 struct phy_configure_opts_mipi_dphy *dphy_opts,
-@@ -243,8 +257,9 @@ dphy_pll_get_configure_from_opts(struct imx93_dsi *dsi,
- 
- 	/* DPHY Databook 3.3.6.1 Output Frequency */
- 	/* Fout = Fvco / Fvco_div = (Fin * M) / (Fvco_div * N) */
--	/* Fvco_div could be 1/2/4/8 according to Fout range. */
--	fvco_div = 8UL / min(DIV_ROUND_UP(fout, FVCO_DIV_FACTOR), 8UL);
-+	/* Fvco_div is selected by vco_cntl[5:4] from vco_prop_map[] */
-+	fvco_div = 1 << FIELD_GET(VCO_CNTL_FVCO_DIV_MASK,
-+				  dphy_pll_get_vco(dphy_opts));
- 
- 	/* limitation: 2MHz <= Fin / N <= 8MHz */
- 	min_n = DIV_ROUND_UP_ULL((u64)fin, MHZ(8));
-@@ -330,18 +345,6 @@ dphy_pll_get_hsfreqrange(struct phy_configure_opts_mipi_dphy *dphy_opts)
- 	return 0;
- }
- 
--static u8 dphy_pll_get_vco(struct phy_configure_opts_mipi_dphy *dphy_opts)
--{
--	unsigned long fout = data_rate_to_fout(dphy_opts->hs_clk_rate) / MHZ(1);
--	int i;
--
--	for (i = 0; i < ARRAY_SIZE(vco_prop_map); i++)
--		if (fout <= vco_prop_map[i].max_fout)
--			return vco_prop_map[i].vco_cntl;
--
--	return 0;
--}
--
- static u8 dphy_pll_get_prop(struct phy_configure_opts_mipi_dphy *dphy_opts)
- {
- 	unsigned long fout = data_rate_to_fout(dphy_opts->hs_clk_rate) / MHZ(1);
--- 
-2.53.0
+shmem_fileattr_set() allows setting S_APPEND on tmpfs files and memfds,
+and may_open() permits opening them with O_RDWR | O_APPEND (setting
+FMODE_WRITE).  A caller can then pass that fd to IOMMU_IOAS_MAP_FILE and
+overwrite existing data, bypassing the -EACCES check in do_mmap().
 
+[ ... ]
+
+> +long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+> +		      struct folio **folios, unsigned int max_folios,
+> +		      pgoff_t *offset, memfd_pin_flags_t flags)
+> +{
+> +	long ret;
+> +
+> +	if (!(flags & MEMFD_PIN_WRITE))
+> +		return __memfd_pin_folios(memfd, start, end, folios, max_folios,
+> +					  offset);
+> +
+> +	ret =3D memfd_pin_writable(memfd);
+> +	if (ret)
+> +		return ret;
+> +	ret =3D __memfd_pin_folios(memfd, start, end, folios, max_folios, offse=
+t);
+> +	mapping_unmap_writable(memfd->f_mapping);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does calling memfd_pin_writable() before __memfd_pin_folios() bypass the
+input validation?
+
+memfd_pin_writable() dereferences memfd before __memfd_pin_folios()
+checks !memfd, causing a NULL pointer dereference if a caller passes a
+NULL memfd with MEMFD_PIN_WRITE.
+
+For invalid ranges such as a zero-sized UDMABUF_CREATE_LIST entry, it
+also changes -EINVAL to -EACCES/-EPERM and transiently raises
+i_mmap_writable, which can fail a concurrent F_SEAL_WRITE with -EBUSY.
+Moving the parameter checks before memfd_pin_writable() avoids both.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215142008.2342=
+4-1-dingf3ng@gmail.com?part=3D1
