@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3CA606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CCE606A32E
 	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chpV/iON
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BT49k2gX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0F50810FF94;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37FB110FFB0;
 	Wed, 16 Dec 2026 05:46:24 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4D95E10FDBD
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:46:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 52DF310FFA3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:46:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3319141986;
+ by tor.source.kernel.org (Postfix) with ESMTP id C914A624F5;
+ Wed, 16 Dec 2026 05:46:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD251F00936;
  Wed, 16 Dec 2026 05:46:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC691F01567;
- Wed, 16 Dec 2026 05:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797399961;
- bh=/RyvfbqzHta/sNP40F5MYOrpDpLkjO0CoJbx0yClfC8=;
+ s=k20260515; t=1797399975;
+ bh=1oQLBCZDR7gbBlrBhpa7eYVMozrpKqWzCLt0BOK5kes=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=chpV/iONP5gIyO3GsUQXFlndic5WBSW9M0P32JBBF+T/XFb7N0NiU1akZVwiA7v1I
- YLt3+XwsftjaidQTR1v3yqJ+wvIGQbJw3x0loAo6V1QSU7agaD3wDeZrtXR8uqSxhX
- oGxGNuxSEw9FHO3M+ujaDHOhxeackSDQJmUCLpV8CSqlIza0uwo1BipvNQr/9mvXuP
- Kre/Ooe+n6YV1730z9LTpFpeoCpv0oHHj61NbebpHC0Vfs+3ZwoySm5xhXv/UYSou4
- /LuKXi8Q1xGx0qO5dEUpyI2KX5rmX5y9ARoQXFrN6B4RnL05bHBoOre5XEXsKVi0hx
- k5t6d6eXH3R3Q==
+ b=BT49k2gXKBIx3n4tjzhUjH6TNC/8FHlvHqZ+ikEAWE+hgehxduyyWB8NKYrvogZqC
+ Du9L3bRXZApiNkhMU+BzUSg6Y7lv+UAFg37LZZLlPvPfWxeNKHlht2dk4AgFIEmUxu
+ nWLB8qNPIqaIqu4N7vGsnhksxtAVkiBsB0XcXO2Keeuzm1A38Add01XYlpW6sUcxx+
+ wTEL5dWQffUbFjAa9IB6w1zknmtrbHyu6qe1IK0E3UxOmFCyiW0uKV1L27BzLtWQya
+ ZjLysNH/aE4sayaagSuI2NPyxOAp7C6fd2OadMcxsqHfhyPgrYSUb9IpbxVYoekmm/
+ 8mggIJ6jbEBiQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v12 31/37] swiotlb: Align early pools to the CoCo sharing
- granule
-Date: Wed, 16 Dec 2026 11:08:01 +0530
-Message-ID: <20261216053807.127524-32-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 32/37] swiotlb: Use CoCo transition helpers for early pools
+Date: Wed, 16 Dec 2026 11:08:02 +0530
+Message-ID: <20261216053807.127524-33-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -86,72 +85,39 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Align and size the early memblock pool to the CoCo sharing granule size.
-Use the same rounded size when the pool is transitioned and released.
-Leave the slot count unchanged here. The following patch makes the
-allocation padding available to the SWIOTLB suballocator.
+Use cc_make_shared() and cc_make_private() for early default-pool
+transitions. These helpers validate alignment and size.
 
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ kernel/dma/swiotlb.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index c9468bbcb40b..6aac6947890d 100644
+index 6aac6947890d..87902ae26a40 100644
 --- a/kernel/dma/swiotlb.c
 +++ b/kernel/dma/swiotlb.c
-@@ -369,7 +369,8 @@ void __init swiotlb_update_mem_attributes(void)
- 
- 	if (!mem->nslabs || mem->late_alloc)
- 		return;
--	bytes = PAGE_ALIGN(mem->nslabs << IO_TLB_SHIFT);
-+
-+	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
- 
+@@ -375,8 +375,7 @@ void __init swiotlb_update_mem_attributes(void)
  	if (io_tlb_default_mem.cc_shared) {
  		int ret;
-@@ -436,8 +437,8 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 		unsigned int flags,
- 		int (*remap)(void *tlb, unsigned long nslabs))
- {
--	size_t bytes = PAGE_ALIGN(nslabs << IO_TLB_SHIFT);
- 	void *tlb;
-+	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
  
- 	/*
- 	 * By default allocate the bounce buffer memory from low memory, but
-@@ -445,9 +446,9 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 	 * memory encryption.
- 	 */
- 	if (flags & SWIOTLB_ANY)
--		tlb = memblock_alloc(bytes, PAGE_SIZE);
-+		tlb = memblock_alloc(bytes, cc_shared_granule_size());
- 	else
--		tlb = memblock_alloc_low(bytes, PAGE_SIZE);
-+		tlb = memblock_alloc_low(bytes, cc_shared_granule_size());
+-		ret = set_memory_decrypted((unsigned long)mem->vaddr,
+-					   bytes >> PAGE_SHIFT);
++		ret = cc_make_shared(mem->vaddr, bytes);
+ 		if (ret) {
+ 			pr_warn("Failed to decrypt default memory pool, disabling it\n");
+ 			swiotlb_mark_pool_used(mem);
+@@ -707,7 +706,7 @@ void __init swiotlb_exit(void)
+ 		bool leak_pages = false;
  
- 	if (!tlb) {
- 		pr_warn("%s: Failed to allocate %zu bytes tlb structure\n",
-@@ -456,7 +457,7 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 	}
+ 		if (io_tlb_default_mem.cc_shared &&
+-		    set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
++		    cc_make_private((void *)tbl_vaddr, tbl_size))
+ 			leak_pages = true;
  
- 	if (remap && remap(tlb, nslabs) < 0) {
--		memblock_free(tlb, PAGE_ALIGN(bytes));
-+		memblock_free(tlb, bytes);
- 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
- 		return NULL;
- 	}
-@@ -690,7 +691,7 @@ void __init swiotlb_exit(void)
- 	io_tlb_default_mem.nslabs = 0;
- #endif
- 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
--	tbl_size = PAGE_ALIGN(mem->end - mem->start);
-+	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
- 
- 	if (mem->late_alloc) {
+ 		memblock_free(mem->areas,
 -- 
 2.43.0
 
