@@ -2,98 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21B5606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3086606A320
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:41:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gB4B9SDw
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=aGBnph9H
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F22810EE37;
-	Wed, 16 Dec 2026 17:34:19 +0000 (UTC)
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com
- [209.85.219.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9A78410EE37
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:34:05 +0000 (UTC)
-Received: by mail-qv1-f48.google.com with SMTP id
- 6a1803df08f44-920fa86531fso1867456d6.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:34:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797442444; x=1798047244; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=CMWPvF05sggkQXn0g1hMi4Io1MdD+uptbJmEQLyQxFk=;
- b=gB4B9SDwQw9yBapu0f1DblEMIS+WS3yorbF5A2U1YZCsRrVXWwN2yDbAVze0IHoAU3
- 9yH//RTyi+lfjy8PHLaUoOmY6G5Ga9k6Ie71ZnBHMZv7ArIQi9m+YMwp0xeaSFOCb7pT
- An0cGHxvifQ25yEEdUlDmonDK6+jlF24qQQOnMvXBvyOQupjHX7X4MQ1gXytxSg5lEP+
- BQyRoInh1RdCkw5O3j9Qarnruf4NwyvegFuHXUuUVjpiwaps9rN3M7ic+tV2JOxd73Dr
- B33PuXYJ2HN+ceEQ7CAaQRa5LHXTrRkki889Sbx4z3PMylVMqVv10m0LBIRpNMGQiLgK
- a7Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797442444; x=1798047244;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=CMWPvF05sggkQXn0g1hMi4Io1MdD+uptbJmEQLyQxFk=;
- b=1zvKlWc4nS7tdwAxapNZSZqANjuidyJE9m//ridqzxpPnXiZ9a4/PeiIUTNwstyyf2
- dyDmf7JQCKRJqg5oBLkfCF2PNKWe+2kxj1YHMCmzBq+jXk1RNYZsgIE9xPN4IjwLrSBr
- /C+FUio1+LcCKhAQpvgJlF5rXDoWZcQ9gMNXL4gNoGSr8ouBLtgGo7A4O++zcATdKNV3
- ziBVkdO+OgGlljMA6aWeQqefXlQWbTgj4NRDCSJlRmqleH4SdxGX9YSA6AkJfOd5L+Tb
- MYglqpJHtNE42r83l56NzBhFZJjdRI37db96UfzNkV8j3WxNxfMef04xxREU2/axWA4i
- tZmA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGUVK1t7hN3IFM23bFdT8zGz3lAGDu8lzYUtbcVMaDtDW0c1oQKrXmVFkwj+VfFetTCrv7Oj29xLS8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFfHzMeBWgYcwWfht9oCK7zEU4/8V3pIs62afuC5NiYTjv5EByP
- cRCSwo4SM1acHeRC6ZhYmSLsu6UyoEd4Vth/FyBLDAxYE4smeM3UgDzMTUFrOqXw
-X-Gm-Gg: AZFdTZc9Ryu2PBCVUmmcEVyLuEAHtHzEYQU+0zPjepdMh3Y8I8ETwiguJdrC3pVydOW
- JMMqlP2+wrINs2rBhqE09vaYRa9hWSKgkDcdWLBlzHAWPcFBxDOnUsar1AK9qTsA/0ouq16mc0Y
- qb7qMfHgxrKFuSblr6OSC2ye3D1a4C/fkR/6Vv+/469SCKGTTORLTSRoxEQtur8bd2DWdKDlR/N
- l8M5dtb789I3rdW3zsE91rPAYE5XeWhEql326xvsbtGILcYrhHtO4bb0JQ//dw8YTPu2HPdy/GB
- 1QrFQmFCiSBWVsKjiq1/eDUooFM1WK9YQWnhA/h2rvNtf9E8aZososLXBDMYcA2Z7QyTs1Gmwzz
- nQEoipc85kTQwwuXQZ5UG3rvWb1uQ5goSPal+8fKTNFw7VotK7cXiynsFlbMZ/Zc5kojigcaAr9
- 7LNc+4EvtwOwCscheLOzwfiff3C5pftyw2nkHURbiuJq7n2CUuMU2Dsq15h4P8IRd5J2zCG/FJW
- dkmgm2YnSTpF+4fEmeDug/h3x3ntqLt+DW++Bw5+HDd3+Ftegu4ILsXltu8gTLLTYEr1topCen/
- fU2MhrLJt8Dwk8/ulSE9figO64MM5vFwgGOQx3yl5lC/gymml+Zaqoaf6LaBMA+tx0lMvEgUfSg
- 8Mt1NP8ZWAg==
-X-Received: by 2002:a05:6214:2502:b0:921:e1b1:77cb with SMTP id
- 6a1803df08f44-924352a6ce0mr75633746d6.0.1797442444356; 
- Wed, 16 Dec 2026 09:34:04 -0800 (PST)
-Received: from [192.168.50.20] ([142.255.23.46])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-924357d1b4bsm23142926d6.14.2026.12.16.09.34.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 09:34:04 -0800 (PST)
-From: Connor Abbott <cwabbott0@gmail.com>
-Date: Wed, 16 Dec 2026 12:32:52 -0500
-Subject: [PATCH 2/2] drm/msm: Add MSM_PARAM_GMEM_BASE_V2
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FC2F10EA39;
+	Wed, 16 Dec 2026 17:41:04 +0000 (UTC)
+Received: from LO3P265CU004.outbound.protection.outlook.com
+ (mail-uksouthazon11020098.outbound.protection.outlook.com [52.101.196.98])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2838710EA39
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:40:57 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fJhlfgf11aec6XDN7/RMdURFgiB+SxGcVcaAWH7cDIawHFUqBeEg2GdRFexUywmbSWOaRVEgidOn5EmUNy3FxP2lB19WBGvf2U6aOQwV/uSL2k7dMJanUTBVb8pyRoOQ5XKM/g4rUJJBniP6RCKWRwNUFXUt2e87yXZ9MvR2+K9DwyQ9fLv49x18jS39OdrXt3SHeL29LvnJA2VZ2one8iZXXs0cFgm28J3lNHJuLR6VtDfyvVfcP0dajrsP3nOH7MM7ETI3lgXRyhU+dLk1xw8L/hBCgCQLqJQxeWpYgpmGfecEif2SCYJq5bvhxdp+fhGusPAo/XMO/qLo3GycOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+zNLUluEYLs69mk4P7MxLGLG/8sag5+QhlQ0kIsISiU=;
+ b=wPU+ksjmxiPrmER3x964jskt+njyc/xIKrVo9dBTFvJgCn0Xb17OH033hakGbRmSb86lw59frEa8vkbN2oqk54xoN31CqW/Dvqpo8GMzXgEVwmdQLIksgEHeLc34S2vp8tg4i7OmNnylONH/OdMY7qCDi9hPhmOli/nKxMqxUQW3LNMS4S1mqtsYKyIeTt9AO+KQEtpdeCCXuuVoIEQJSngFypHNTHTTlv69OcPaZqqX1ZHOrSA55IGzDCd/VH9kXhOV905Va6IsftTqLjM5jmR7+bWlPld3hBRHAOcThNDFLeWl82jUdu2GhMWui3ST4aKrl3wP59FlGF1OX7kfZQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+zNLUluEYLs69mk4P7MxLGLG/8sag5+QhlQ0kIsISiU=;
+ b=aGBnph9HiAt2dSMjRSoqIJbhEfKq8qdqMAa/WcTfZksI9dgG83I58vVNZOxlrpNPLNIcI4PHLOGN+qGYJyrJgid4VfmF9aLMmGGCN9AIhUsSPRDS6oAnwr6r+jktiVtklTVTv2/v4DPFFy2LXsJHqNw1AVaFU9rV4pQrA5Taiuk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOVP265MB8709.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:488::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 17:40:53 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 17:40:53 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 17:40:52 +0000
+Message-Id: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
+Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
+ <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Will Deacon" <will@kernel.org>, "Peter Zijlstra"
+ <peterz@infradead.org>, "Mark Rutland" <mark.rutland@arm.com>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lyude Paul"
+ <lyude@redhat.com>, "Abdiel Janulgue" <abdiel.janulgue@gmail.com>, "Robin
+ Murphy" <robin.murphy@arm.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, <linux-mm@kvack.org>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <driver-core@lists.linux.dev>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alice Ryhl" <aliceryhl@google.com>, "Andreas Hindborg"
+ <a.hindborg@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
+ <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+ <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+In-Reply-To: <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+X-ClientProxiedBy: LO3P123CA0026.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:388::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-b4-msm-gmem-base-a7xx-v1-2-cbbab670f691@gmail.com>
-References: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
-In-Reply-To: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Connor Abbott <cwabbott0@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442441; l=2316;
- i=cwabbott0@gmail.com; s=20240426; h=from:subject:message-id;
- bh=A0r5g6Nl8xweW4/hLSLAyRfhNCvtGMTFB2Nzf3xzQtY=;
- b=8bLuoqEEWau5NRaaTR5mKS8EVH/E58Pun5jMhxGApNe2DzxcFFa7fUU8BKEMSD8JjXmr9nRTz
- 2Q0XrOTbFHZDqrXuBYd0+eWhXxJoqvA4aOL0E6Ns4QF2l+A9BfVdJXN
-X-Developer-Key: i=cwabbott0@gmail.com; a=ed25519;
- pk=dkpOeRSXLzVgqhy0Idr3nsBr4ranyERLMnoAgR4cHmY=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOVP265MB8709:EE_
+X-MS-Office365-Filtering-Correlation-Id: b865f1a1-9065-4b72-92de-08df5b9bbb3f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|1800799024|10070799003|366016|23010399003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261021133027099003|261021121427099003|261026121527099003|261026130827099003|261022113327099003|261021135927099003|261022105027099003|261022075727099003|6133799003|261026135527099003|261021123027099003|261021130227099003|261022115727099003|261026140227099003|18002099003|22082099003|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: XcgrdMPuOAn332A5P46/P1EunCoR3QePYDOEd6f4SgYc/63c/GfbQR9BXdgBmgE/mo97di/X2CluexuyHFRUIRCevUWo00D+QwSykcai/fx5KL+GXfIqwzmmlhw7gC3AaBspqW1xUMm4nq9d1xeKZI22nWyCOoreD4MPvjpxyEkJak6qr7wSetDQ++P0NRFDltHvJbhzcSUew+MrM05AR0XMkgzFfLujMg4VhglEriyCk4x3Ib67JeyNJ8uu+jrKNx8j07F3YFjjMXYE22nRud2fGZGMcSmuWl1tjXS6g5iF3oE+hTHCCVYfl996cNBeZj9KOQnU5hXUArL006sjoWKO0tq5cS42Sok20p+Pq6AupeRgaQobHPjJrb3yjpfKO514Had9lH4wwt/aGIWF9Dt6l5ZUCUu+mijVRBD3BhJJi6LiisWoYgbPWRVYL/aICeAoA8GPrx1KQPAngKZi66Y0fDSS/G8Whn9AN9T80E6+G9czlBnRRxBYf9bRhWD27RmLk8k39vsJLCRy+DGeETGCdkEW7i1qL5Xx1tGIhnWI5Vjsx3E0gSJ0WBY+nxM5kZaQoQBL3GsWGlWe3PW7Wrsjv/F66LNCwO0zOy2Z/kTDqCwB9UNFCpLFqI1k/mk5
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(1800799024)(10070799003)(366016)(23010399003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261021133027099003)(261021121427099003)(261026121527099003)(261026130827099003)(261022113327099003)(261021135927099003)(261022105027099003)(261022075727099003)(6133799003)(261026135527099003)(261021123027099003)(261021130227099003)(261022115727099003)(261026140227099003)(18002099003)(22082099003)(4143699003)(3023799007);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TUJaSGdzNXRUOElobWFDMEVuTElxZ1l4d2hUZmc1c0pwaFBpeDNpTUhscWdJ?=
+ =?utf-8?B?Wnp4ejljMTV1dkRCaEtxb2U0MUYxV0dFMmorQWJsRjZKdTlha3pVMUdMWVZz?=
+ =?utf-8?B?emlxWFdta3Fwcnlnc2RZUHh6RDZjWk9pVVpyZU55UWdBc1BKUS90RkF1R1VN?=
+ =?utf-8?B?NmJud3Ywa1B1dzJGSSsydnVlZjAxQ3JrVXdsTDQ3ZnR3OHZCdm91T1BXWHNJ?=
+ =?utf-8?B?M2kvSWhXaE1iZ2p5czl4K29lMW1KNVR3S3UxSlMybHN3aEtEMEs2V2d2N214?=
+ =?utf-8?B?NmlIUjZaQXROM0dqdk10cmVXRXozajQ3V2NjYncvNXF0cnJHWmljelZ5eWxu?=
+ =?utf-8?B?LzhjNS85NG8rSTZXQlhxZ0pHYUNWU3ZmTSsrbnRMc1NMbHVKYlZhS3VhQld1?=
+ =?utf-8?B?UVpaYkZFZ05veldZTEVFWWxycUlzbzBBcnlZc09KSzBjeXZlU1FOU0R1M3Zj?=
+ =?utf-8?B?dlhqWEQ2SHFLZmpIY2xQaExxMHNHeGhpbXFpSTcrL2tMNUlPSUhoeWtGZnd6?=
+ =?utf-8?B?SU50THkrVHR3ZDR3QXgvQzU4WnJycmRWajNzNExuRU90dmRZY2MyMGlEaHl2?=
+ =?utf-8?B?WFYySE5GSTRIL0lMQlVkd0V5L0c5bHNUTVp1cTFQemhZdGZmYVJHRTJiT3Fq?=
+ =?utf-8?B?aEt3N0xmZWFzeW8zN2M4eTBmTEN2UlpJT2wyT25xOGZxZjBkZ1RGQWc2SXZW?=
+ =?utf-8?B?SEN5SU4xWENsRG04ZER2bXpvb1R5RVRMYnhTelMvd3hqbXZLUnR1TkwwczJ1?=
+ =?utf-8?B?OGI2V09pMFU1dzZUb3RXcUt3OU9iWUdKK2Y1RkFDZ2djY2xWblNQUFBnbkJZ?=
+ =?utf-8?B?TnpSOVZPMnBPQjBTUnZLZUVVYmRnSFRJbTJoSWlEUjVMK2xtdGZOWEhnRTlS?=
+ =?utf-8?B?WUhVUitla2N5QkZhSnJpVTUxVVlic3pTcVM1ZnRwQmdsQnNRVjMwQy9BU09m?=
+ =?utf-8?B?SE9hYlZmeVU5Zy9MRkdxdndKMmZzQ25vM3ZFUzl5YjZJdEVibzZLaWJSTVVE?=
+ =?utf-8?B?NzhhSEtJS1NxUGw2d09vWmlaZDlOZXhtb0dGbDZZUkNRbCsrSmduckVyUE1t?=
+ =?utf-8?B?U3djUklRL3Z6Uk84OCtMUmdJWEFseHJPWlNYYVErWTRQbjVhWFVqcDRIOHRV?=
+ =?utf-8?B?STU5Q0VKbFVKU2tNMWVQR00zTHp2ekJMQVdpT0NJYVBEUjAvTk5JT3dUeEVQ?=
+ =?utf-8?B?NFkrTVZDblh4d2lhSFRIaHY3UUJrcmVHdUZMRGZkM3JyS0RrTWllT1RvNmJU?=
+ =?utf-8?B?MnZSRk5YR0QyMUozK3lGSGU3b1lCZUNpbjV2akM4R0RKbjBpL3c1TEVaZHlB?=
+ =?utf-8?B?L0JXck9vNzRXQjlzdkszMFp2b3NZRENrbDNRS2VVT3Nuc29ZUWRLRkNCQ1U2?=
+ =?utf-8?B?V3dST2E4RTArQWFrNTdtMG16aEprVnVyaG1sK2hkS1ZXM1VNS0YxdSt1Q3hk?=
+ =?utf-8?B?Z1BseDBBaGRZVGZwOGFvbnYva1dERm8rZmFhcGZXd1NJQWRvbkZpRkJGeXZn?=
+ =?utf-8?B?ZjJTV1BQOCtCN1d0NHFRQ011bkRtM1FvMHpyaWxuOHhYakYrVkJkaFRHbGF3?=
+ =?utf-8?B?UmZRc016YXlrUWtvNjdLek56Vjc3S2ZzWjJ3alM2bHZ1NmtvbVBLR2pjWkVk?=
+ =?utf-8?B?VnZzYkcycWNORkdkVFBZeVFUZ0xFUGZ5VlpDUVEySEpYTTg5NzQ4K1JqbWNZ?=
+ =?utf-8?B?eTBVR2tseWRoY0dEQkFsSTlMcDBaSmlNRnFmMm8vR080c2ZmeCtHUXRsSFpM?=
+ =?utf-8?B?WFBOYUZ0cDlLNmRxdG13VGpwczlDMFFWSUQzRHIvUzZka0NYTmpjcm9GdWd0?=
+ =?utf-8?B?MC91QmFhYVBsTTJydnFnWFBLWHp5dW93UWpjSFdOdTkxK3N1TE1QZDA1aWR6?=
+ =?utf-8?B?Y0c4eUNPNWF5ZEdLa0VmQlBIaDRyS1Q3NjJDNlhPUjUyNG00cGJJQjFLNlp0?=
+ =?utf-8?B?YmdGR0dSQU0zb3pOU0g2VytwQXYwVXIxMGxydzJhemxJekRKSXA3MW16bkhq?=
+ =?utf-8?B?MjNOTS9HQVNuN0g0cDVHNHdyaFpFSnRXRHdMdHFpdkRhaDJkUFBGdGtMMTdm?=
+ =?utf-8?B?cjRhMzUyak1jQW9HQjhYb0YwbkVaeE1qcmdtdHNNTXZoUVJ4VjI4blk5SHFJ?=
+ =?utf-8?B?cTdLWGFhNXF1M3J3OXFrMmdxQzh3cVV4UlAyeFFLMHNqejNLMWdVK1RLOTAw?=
+ =?utf-8?B?SStyd3U2bmg0bHVGTmlyOGNCUUFKZ0NIelcxdStnbHBwMjdSbkpoMi9UeVEz?=
+ =?utf-8?B?alJhMFVSTHRsZ1hRNExtejZUTlFwMVdGK2d0bWUzLzZzZ1dXNmhBUzNsWCtI?=
+ =?utf-8?B?c1lMWTEvZm1EcnhnMkIyeTFhQTVZQ0FwM0Z0QnhjYTQ0WFRHWGpBdz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: b865f1a1-9065-4b72-92de-08df5b9bbb3f
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 17:40:53.0615 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: az2fav6jqQZTnft8OZyQ2oqtNtyKnDNfFbfWeczOjO4hTCSvqKA3DItaNzJj6VxJ/Kh+UdgeuMZbprlUR2gyKA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOVP265MB8709
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,69 +145,123 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We can't fix the existing MSM_PARAM_GMEM_BASE since old userspace
-accidentally relies on us returning the wrong value on some a7xx GPUs.
-Instead we have to create a new parameter and migrate everything over to
-it. However we can fix MSM_PARAM_GMEM_BASE to use the single source of
-truth for GPUs where Mesa doesn't rely on it being broken.
+On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
+> On Fri, Nov 13, 2026 at 2:15=E2=80=AFPM Andreas Hindborg <a.hindborg@kern=
+el.org> wrote:
+>>
+>> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise ato=
+mic
+>> memory operations. This is the concurrent-safe counterpart of
+>> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
+>> `memcpy()`). Because of the atomicity at byte level, when the copy races
+>> with another concurrent atomic access (or when a normal read races with =
+an
+>> atomic read), or with an external access (from DMA or userspace), the
+>> behavior of this function is defined: the memory is copied at (at least)
+>> byte granularity.
+>>
+>> The helper is the building block for higher-level copy operations that n=
+eed
+>> to remain defined under racing accesses, such as the `SysMem` I/O backen=
+d,
+>> which copies to and from memory that may be shared with hardware or user
+>> space.
+>>
+>> The implementation forwards to the kernel's `memcpy()`, which is
+>> implemented in a way that byte-wise atomic memory load/store instruction=
+s
+>> are used.
+>>
+>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> ---
+>>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 36 insertions(+)
+>>
+>> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+>> index 6d27898add42..d25627fa6557 100644
+>> --- a/rust/kernel/sync/atomic.rs
+>> +++ b/rust/kernel/sync/atomic.rs
+>> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: orde=
+ring::Ordering>(
+>>      // per LKMM.
+>>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
+>>  }
+>> +
+>> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operati=
+ons.
+>> +///
+>> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonover=
+lapping()` (the equivalent
+>> +/// of standard C's `memcpy()`). Because of the atomicity at byte level=
+, when racing with another
+>> +/// concurrent atomic access (or when a normal read races with an atomi=
+c read), or with an external
+>> +/// access (from DMA or userspace), the behavior of this function is de=
+fined: the memory is copied
+>> +/// at (at least) byte granularity.
+>> +///
+>> +/// Implementation note: this is currently implemented by the kernel's =
+`memcpy()`, which is
+>> +/// implemented in a way such that byte-wise atomic memory load/store i=
+nstructions are used.
+>> +///
+>> +/// # Safety
+>> +///
+>> +/// Callers must ensure that:
+>> +///
+>> +/// - `src` is valid for atomic reads for `len` bytes for the duration =
+of the call.
+>> +/// - `dst` is valid for atomic writes for `len` bytes for the duration=
+ of the call.
+>> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do n=
+ot overlap.
+>> +#[inline]
+>> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
+>> +    // SAFETY: By the safety requirements of this function, the followi=
+ng operation will not:
+>> +    //  - Trap.
+>> +    //  - Invalidate any reference invariants.
+>> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy`=
+ is a byte-wise atomic
+>> +    //    operation and all operations by the Rust AM to the involved m=
+emory areas use byte-wise
+>> +    //    atomic semantics.
+>> +    //  - Copy between overlapping regions, which `memcpy()` does not s=
+upport.
+>> +    unsafe {
+>> +        bindings::memcpy(
+>> +            dst.cast::<kernel::ffi::c_void>(),
+>> +            src.cast::<kernel::ffi::c_void>(),
+>> +            len,
+>> +        )
+>> +    };
+>
+> It was previously believed that bindings::memcpy is not treated
+> specially by LLVM, but it looks like that isn't the case (or if it
+> used to be, I don't think it is anymore). Should we ask Rust about
+> using the unstable volatile memcpy intrinsic instead?
 
-Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
----
- drivers/gpu/drm/msm/adreno/adreno_gpu.c | 14 ++++++++++++--
- include/uapi/drm/msm_drm.h              |  1 +
- 2 files changed, 13 insertions(+), 2 deletions(-)
+I used to believe that this doesn't affect Rust, as Clang is involved in
+lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
+`bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
+generate llvm.memcpy).
 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-index 2c0f4d4dad91..c0cda17d9e2f 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-@@ -383,13 +383,23 @@ int adreno_get_param(struct msm_gpu *gpu, struct msm_context *ctx,
- 		*value = adreno_gpu->gmem;
- 		return 0;
- 	case MSM_PARAM_GMEM_BASE:
-+		/*
-+		 * This is wrong! However it is kept for backwards
-+		 * compatibility with (broken) old userspace. Older Mesa relies
-+		 * on this being 0 for ADRENO_6XX_GEN3 up to A7xx, but the
-+		 * actual value is non-zero for some A7xx. It still relies on
-+		 * it being correct up on A6XX_GEN1 through A6XX_GEN2, so still
-+		 * return the correct value there.
-+		 */
- 		if (adreno_gpu->info->family >= ADRENO_8XX_GEN1)
--			*value = SZ_64M;
-+			*value = adreno_gpu->gmem_base;
- 		else if (adreno_gpu->info->family >= ADRENO_6XX_GEN3)
- 			*value = 0;
- 		else
--			*value = 0x100000;
-+			*value = adreno_gpu->gmem_base;
- 		return 0;
-+	case MSM_PARAM_GMEM_BASE_V2:
-+		*value = adreno_gpu->gmem_base;
- 	case MSM_PARAM_CHIP_ID:
- 		*value = adreno_gpu->chip_id;
- 		if (!adreno_gpu->info->revn)
-diff --git a/include/uapi/drm/msm_drm.h b/include/uapi/drm/msm_drm.h
-index 3d363f12f66a..d48db0f5085b 100644
---- a/include/uapi/drm/msm_drm.h
-+++ b/include/uapi/drm/msm_drm.h
-@@ -118,6 +118,7 @@ struct drm_msm_timespec {
-  */
- #define MSM_PARAM_EN_VM_BIND 0x16  /* WO, once */
- #define MSM_PARAM_AQE	     0x17  /* RO */
-+#define MSM_PARAM_GMEM_BASE_V2 0x18 /* RO */
- 
- /* For backwards compat.  The original support for preemption was based on
-  * a single ring per priority level so # of priority levels equals the #
+However, it turns out that the SimplifyLibCalls pass can also make that
+transformation, so clang is not the only thing making that transformation.
+https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/Si=
+mplifyLibCalls.cpp
 
--- 
-2.55.0
+So if we don't have volatile memcpy intrinsic, the best way is to ensure th=
+at
+all platforms have `_memcpy` and we call that instead.
 
+Best,
+Gary
