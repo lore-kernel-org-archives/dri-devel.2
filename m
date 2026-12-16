@@ -2,54 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3A7606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD371606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpxxLxWO
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=aCvYVKZL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE61810E313;
-	Wed, 16 Dec 2026 08:38:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88227112583
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:38:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7006140210;
- Wed, 16 Dec 2026 08:38:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26DD1F00936;
- Wed, 16 Dec 2026 08:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797410316;
- bh=gnTs+T1ud6RVmI2bKuJ96edBWCxJXSNYpEv4dQenW2E=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=kpxxLxWOVUkoJQ+elQft0oVnxUUMX9sXY0V1LgQgewR4FyS+f8QEuaUvCzS2pAPFA
- L8HJe6Z9cWm4DENM4oRPbthYgYoXOVqrhsz05C11s7/SN/wh5CPRdH5HozZv9BbUyU
- BMNurzOBvPh6FLQwoGU+v3ZbasuQ0h/LA31WgTsdsqOPLEEgeRQd0GsQAvMIokXoQ5
- LQGbFzjfo47OWC/T0gTdV+c4yZYSrjleqE62ga7801h8FvLybebmHdmHppu5pJS2cR
- wwkV1tQRexTEkIeI9iPWvQYbYZKFQhh9Co9KLMfBTx7BwDYD8ELUVgOJzD3K0rwUXY
- ITrdAyAwRyIng==
-Date: Wed, 16 Dec 2026 09:38:33 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Sen Wang <sen@ti.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Wadim Egorov <w.egorov@phytec.de>, Devarsh Thakkar <devarsht@ti.com>
-Subject: Re: [PATCH v3 06/10] drm/bridge: sii902x: Convert to
- DRM_BRIDGE_OP_HDMI
-Message-ID: <ayJM3gI5zYTayyiA@houat>
-References: <20261216071555.3538537-1-sen@ti.com>
- <20261216071555.3538537-7-sen@ti.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 38D5D112593;
+	Wed, 16 Dec 2026 08:40:51 +0000 (UTC)
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D20F7112586
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:40:44 +0000 (UTC)
+Received: by mail-dl1-f47.google.com with SMTP id
+ a92af1059eb24-1b5d5f0ba39so1813754c88.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:40:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=furiosa.ai; s=google; t=1797410444; x=1798015244; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=lybA94saAamnlgjqLZ328+kcZcWT1PlLyJHRqKj8Dks=;
+ b=aCvYVKZL9A4YVYGHlkjUV1zUfmA79rG/fDOsoqlU7UxLBo8NAmSMztctiwSbyQPVzg
+ pz+BZ1OWlqJQ30hg0MDACeqTb0rBm2hraDGG4ODvwWYSmTNS/iwMqr3MaLw8CgI4ilB8
+ Cnby8GkXpJEe7G1r2Mch2n6j1JTs4ayFCztYk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797410444; x=1798015244;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lybA94saAamnlgjqLZ328+kcZcWT1PlLyJHRqKj8Dks=;
+ b=dq6xRt38pslM04ktmdx3hotmFELmGvbVbb2GmL2I5s1GI9wnJiXlOamxFrbS/Ddj1R
+ kkDg4q1cwtS1fZxpP28+Mysw/wdOcQ4zFZO8xkIBzpz96veaqky/fnR9/doSZgkTDEfV
+ 2NxcIMiuvu42EjWe0eX/3SdaMMdEac1Q6XFONBoB/22wv7vRY+zmkZNis9OCxWylnPGW
+ wPfe5q7n893bQLAGSHjs1kP44z8fYks0JCcyzmPkhZI5ZSsdJ1UrpOgrYrvG6GFCdaWA
+ f0XU3MsY8vA12mJcCokXmdjL4XFYGmd57W2WWr02S25v+wsv1zsg8rUr1SdEd0ZKRrwK
+ 6H1g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE96sZ3WIfX5DNZELXKzUuyQbfkbu5siebbf5trehA/SMUVvcPxw8kXtCnzcMkYBdnGiEMvOXGOZJ4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFrKJxI9R9AXmDHuwekBjpp5OFyVpIeoUmAH/4lmSjSJ+REzACd
+ WcpgPiZqlLUCj2LWhap0JNWzILOgozan9Zvfqkqfsztgqa+LTRVJrUddau7XJKbomTE=
+X-Gm-Gg: AZFdTZfK1sVmZumBIaRXi7iIZfkyvPAcr2ImRY49CyKvZFLiAuHkHCWD53UmIAwpAFt
+ Zk0dpYxZgNb+cPmTa4Zt0TsFyWqTxvOeVpMXYMaGVQT4+O3Jlii1LPMdrqQry5Avqx+dc4gcEix
+ OWIuHYstmrB+IJpPwt40SmGnuPzjLZwuTW7cN04z+eq2nGliF+p0aakcYyTIsI33l6F0NyjQXlv
+ AG9B7jlCG5XNT9fCeY7lj6IraF+nYqgZaTEXf2lYKpUdXo43Gj9SO2RFrO8eWU2Gi/o6d/6uCu8
+ 3HEWDGZOS57V82myItrMrB5yJH0zpLAg46DLL0v+vEIwEWUMy2RL80eHHE/y81nrRxQtdOGyNqe
+ YcvJQT/twCM4qG/66rDhHI7z8+3qsf92dJymruqDp/BER/B20Q/YaOEfuLzfu81Ch3ZbY68HCwD
+ 83mgwdU7ypIrfzx9DCnGTKb0zPnxNgpb2HyOeoKaBZlUA614QDrNhMVpu1Y5zohY00bj7JwElur
+ jOx5oVsIS+6HjEVX3pRRe6n0KFJzOkuHAXRhvY1Bq/CPdvn4jWCAzvfm2/rgy45FxJNLp4sxsA4
+ w4QPHQ+ZPoR4Q9uT00SVL5Iquza2KVtM8QAX4rXLL3oz/ElVmH2uSO7EtYhPLPTqIWO8sexYBeR
+ LxYPiHVx4h6gD0Oe9t7pmbNcuLhMBVkgsQBA=
+X-Received: by 2002:a05:7023:d208:10b0:1a0:b8f5:872d with SMTP id
+ a92af1059eb24-1b8e706b402mr1574809c88.4.1797410443727; 
+ Wed, 16 Dec 2026 00:40:43 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b78418aec6sm9631163c88.4.2026.12.16.00.40.40
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 00:40:43 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+ Gyeyoung Baek <gye976@gmail.com>, dri-devel@lists.freedesktop.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 0/2] accel/rocket: Report NPU usage through fdinfo
+Date: Wed, 16 Dec 2026 17:39:17 +0900
+Message-ID: <20261216084022.1098238-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206042530.571378-1-sidong.yang@furiosa.ai>
+References: <20261120141225.789350-1-sidong.yang@furiosa.ai>
+ <20261206042530.571378-1-sidong.yang@furiosa.ai>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
- protocol="application/pgp-signature"; boundary="5hu3i6ahjeg5vyfu"
-Content-Disposition: inline
-In-Reply-To: <20261216071555.3538537-7-sen@ti.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,265 +90,19 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Heiko,
 
---5hu3i6ahjeg5vyfu
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 06/10] drm/bridge: sii902x: Convert to
- DRM_BRIDGE_OP_HDMI
-MIME-Version: 1.0
+Both patches are reviewed (Maíra and Gyeyoung, plus Tvrtko and Philipp
+for the scheduler side) and still apply to drm-misc-next.
 
-On Wed, Dec 16, 2026 at 01:15:50AM -0600, Sen Wang wrote:
-> When the display driver attaches the bridge with
-> DRM_BRIDGE_ATTACH_NO_CONNECTOR, the bridge still builds the AVI
-> InfoFrame reports the ELD from its own struct, which is currently empty.
-> The AVI InfoFrame ignores the sink's EDID, and ALSA gets an empty ELD.
->=20
-> Therefore use DRM_BRIDGE_OP_HDMI, and DRM_BRIDGE_OP_HDMI_AUDIO when audio
-> is described in dt, so that the bridge connector builds the InfoFrams from
-> its own state and registers the audio codec with the sink's ELD.
->=20
-> This patch adds the required callbacks for DRM_BRIDGE_OP_HDMI/AUDIO,
-> namely:
->=20
-> - hdmi_tmds_char_rate_valid
-> - AVI, HDMI and Audio InfoFrame write and clear
-> - hdmi_audio startup, prepare, shutdown and mute_stream
->=20
-> As well as the bridge vendor/product strings, and the Kconfig selects for
-> the helper.
->=20
-> Signed-off-by: Sen Wang <sen@ti.com>
-> ---
->  drivers/gpu/drm/bridge/Kconfig   |   2 +
->  drivers/gpu/drm/bridge/sii902x.c | 247 +++++++++++++++++++++++++++++--
->  2 files changed, 233 insertions(+), 16 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kcon=
-fig
-> index c7da6b02d7b6..76dbabccbcd1 100644
-> --- a/drivers/gpu/drm/bridge/Kconfig
-> +++ b/drivers/gpu/drm/bridge/Kconfig
-> @@ -321,6 +321,8 @@ config DRM_SIL_SII8620
->  config DRM_SII902X
->  	tristate "Silicon Image sii902x RGB/HDMI bridge"
->  	depends on OF
-> +	select DRM_DISPLAY_HDMI_STATE_HELPER
-> +	select DRM_DISPLAY_HELPER
->  	select DRM_KMS_HELPER
->  	select REGMAP_I2C
->  	select I2C_MUX
-> diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/si=
-i902x.c
-> index 440539dfd0ea..3e793274d0a7 100644
-> --- a/drivers/gpu/drm/bridge/sii902x.c
-> +++ b/drivers/gpu/drm/bridge/sii902x.c
-> @@ -21,6 +21,7 @@
->  #include <linux/regulator/consumer.h>
->  #include <linux/clk.h>
-> =20
-> +#include <drm/display/drm_hdmi_state_helper.h>
->  #include <drm/drm_atomic_helper.h>
->  #include <drm/drm_bridge.h>
->  #include <drm/drm_drv.h>
-> @@ -396,6 +397,10 @@ static void sii902x_set_video_mode(struct sii902x *s=
-ii902x,
->  	if (ret)
->  		goto out;
-> =20
-> +	/* The HDMI connector helpers write the infoframes for the bridge conne=
-ctor */
-> +	if (!sii902x->connector.dev)
-> +		goto out;
-> +
+If Tomeu has no objection, could you take them through drm-misc-next?
 
-Why would this condition be false?
-
->  	ret =3D drm_hdmi_avi_infoframe_from_display_mode(&frame,
->  						       &sii902x->connector, adj);
->  	if (ret < 0) {
-> @@ -444,6 +449,9 @@ static void sii902x_bridge_atomic_enable(struct drm_b=
-ridge *bridge,
-> =20
->  	sii902x_set_video_mode(sii902x, &crtc_state->adjusted_mode);
-> =20
-> +	if (connector->hdmi.funcs)
-> +		drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
-> +
-
-Ditto
-
->  	mutex_lock(&sii902x->mutex);
-> =20
->  	regmap_update_bits(sii902x->regmap, SII902X_SYS_CTRL_DATA,
-> @@ -464,9 +472,16 @@ static int sii902x_bridge_attach(struct drm_bridge *=
-bridge,
->  	struct drm_device *drm =3D bridge->dev;
->  	int ret;
-> =20
-> -	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)
-> +	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR) {
-> +		/* The bridge connector registers its own HDMI codec */
-> +		if (!IS_ERR_OR_NULL(sii902x->audio.pdev)) {
-> +			platform_device_unregister(sii902x->audio.pdev);
-> +			sii902x->audio.pdev =3D NULL;
-> +		}
-> +
->  		return drm_bridge_attach(encoder, sii902x->bridge.next_bridge,
->  					 bridge, flags);
-> +	}
-> =20
->  	drm_connector_helper_add(&sii902x->connector,
->  				 &sii902x_connector_helper_funcs);
-> @@ -583,20 +598,6 @@ sii902x_bridge_mode_valid(struct drm_bridge *bridge,
->  	return MODE_OK;
->  }
-> =20
-> -static const struct drm_bridge_funcs sii902x_bridge_funcs =3D {
-> -	.attach =3D sii902x_bridge_attach,
-> -	.atomic_disable =3D sii902x_bridge_atomic_disable,
-> -	.atomic_enable =3D sii902x_bridge_atomic_enable,
-> -	.detect =3D sii902x_bridge_detect,
-> -	.edid_read =3D sii902x_bridge_edid_read,
-> -	.atomic_create_state =3D drm_atomic_helper_bridge_create_state,
-> -	.atomic_duplicate_state =3D drm_atomic_helper_bridge_duplicate_state,
-> -	.atomic_destroy_state =3D drm_atomic_helper_bridge_destroy_state,
-> -	.atomic_get_input_bus_fmts =3D sii902x_bridge_atomic_get_input_bus_fmts,
-> -	.atomic_check =3D sii902x_bridge_atomic_check,
-> -	.mode_valid =3D sii902x_bridge_mode_valid,
-> -};
-> -
->  static int sii902x_mute(struct sii902x *sii902x, bool mute)
->  {
->  	struct device *dev =3D &sii902x->i2c->dev;
-> @@ -966,6 +967,10 @@ static int sii902x_audio_codec_init(struct sii902x *=
-sii902x,
->  		return PTR_ERR(sii902x->audio.mclk);
->  	}
-> =20
-> +	sii902x->bridge.hdmi_audio_dev =3D dev;
-> +	sii902x->bridge.hdmi_audio_max_i2s_playback_channels =3D 2 * num_lanes;
-> +	sii902x->bridge.hdmi_audio_dai_port =3D SII902X_AUDIO_PORT_INDEX;
-> +
->  	sii902x->audio.pdev =3D platform_device_register_data(
->  		dev, HDMI_CODEC_DRV_NAME, PLATFORM_DEVID_AUTO,
->  		&codec_data, sizeof(codec_data));
-> @@ -973,6 +978,209 @@ static int sii902x_audio_codec_init(struct sii902x =
-*sii902x,
->  	return PTR_ERR_OR_ZERO(sii902x->audio.pdev);
->  }
-> =20
-> +static enum drm_mode_status
-> +sii902x_bridge_hdmi_tmds_char_rate_valid(const struct drm_bridge *bridge,
-> +					 const struct drm_display_mode *mode,
-> +					 unsigned long long tmds_rate)
-> +{
-> +	if (tmds_rate < SII902X_MIN_PIXEL_CLOCK_KHZ * 1000ULL)
-> +		return MODE_CLOCK_LOW;
-> +
-> +	if (tmds_rate > SII902X_MAX_PIXEL_CLOCK_KHZ * 1000ULL)
-> +		return MODE_CLOCK_HIGH;
-> +
-> +	return MODE_OK;
-> +}
-
-These will be filtered out already. You can drop it.
-
-> +
-> +static int sii902x_bridge_hdmi_write_avi_infoframe(struct drm_bridge *br=
-idge,
-> +						   const u8 *buffer, size_t len)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +
-> +	/* Do not send the infoframe header, but keep the CRC field. */
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_AVI_INFOFRAME,
-> +			  buffer + HDMI_INFOFRAME_HEADER_SIZE - 1,
-> +			  min_t(size_t, len - HDMI_INFOFRAME_HEADER_SIZE + 1,
-> +				HDMI_AVI_INFOFRAME_SIZE + 1));
-> +	mutex_unlock(&sii902x->mutex);
-> +
-> +	return 0;
-> +}
-> +
-> +static int sii902x_bridge_hdmi_clear_avi_infoframe(struct drm_bridge *br=
-idge)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +	u8 buf[HDMI_AVI_INFOFRAME_SIZE + 1] =3D { 0 };
-> +
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_AVI_INFOFRAME,
-> +			  buf, sizeof(buf));
-> +	mutex_unlock(&sii902x->mutex);
-> +
-> +	return 0;
-> +}
-> +
-> +static int sii902x_bridge_hdmi_write_audio_infoframe(struct drm_bridge *=
-bridge,
-> +						     const u8 *buffer,
-> +						     size_t len)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_MISC_INFOFRAME_BASE,
-> +			  buffer, min_t(size_t, len,
-> +					SII902X_TPI_MISC_INFOFRAME_SIZE));
-> +	mutex_unlock(&sii902x->mutex);
-> +
-> +	return 0;
-> +}
-> +
-> +static int sii902x_bridge_hdmi_clear_audio_infoframe(struct drm_bridge *=
-bridge)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +	u8 buf[SII902X_TPI_MISC_INFOFRAME_SIZE] =3D { 0 };
-> +
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_MISC_INFOFRAME_BASE,
-> +			  buf, sizeof(buf));
-> +	mutex_unlock(&sii902x->mutex);
-> +
-> +	return 0;
-> +}
-> +
-> +/* The audio infoframe uses the only misc infoframe buffer, so no HDMI V=
-SIF */
-> +static int sii902x_bridge_hdmi_write_hdmi_infoframe(struct drm_bridge *b=
-ridge,
-> +						    const u8 *buffer,
-> +						    size_t len)
-> +{
-> +	return 0;
-> +}
-
-I don't think that's true? My understanding is that you can write up to
-7 infoframes in the misc infoframe register, including audio and VSIF
-
-Maxime
-
---5hu3i6ahjeg5vyfu
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJOBAAKCRAnX84Zoj2+
-djWqAYCiDOirXUVou84rDuZPTCNtmQ3yWGHD4LRz4rkHdDf4sCEx3ODT+61+1Etd
-owMVmCoBfRcJn1+BKQo0fZHDB2BmlzwbHAnSsiMIit1ObRhY/7niVJXLbV2ibjOw
-/LroZBsYmw==
-=WhP3
------END PGP SIGNATURE-----
-
---5hu3i6ahjeg5vyfu--
+Thanks,
+Sidong
