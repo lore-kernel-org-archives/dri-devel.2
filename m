@@ -2,45 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACEF606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D356F606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaOjjmdL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9bKXhpL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1A01610FF17;
-	Wed, 16 Dec 2026 06:14:46 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F6C410E322;
- Wed, 16 Dec 2026 06:14:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4747B10E322;
+	Wed, 16 Dec 2026 06:15:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0B0A10E322
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:15:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7A71E60EEA;
- Wed, 16 Dec 2026 06:14:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18D981F01562;
- Wed, 16 Dec 2026 06:14:38 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 87BEA44F5B;
+ Wed, 16 Dec 2026 06:15:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1EB81F00936;
+ Wed, 16 Dec 2026 06:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797401678;
- bh=KwZPLcGaMG5epWfesF2IYiGZpf1RR9ex89jd/4pnpBw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=eaOjjmdLAaqWU1fNol8QeY1xvXq8RUxO1Y7kLxI769QcJBq5FviMbYRDy3tUWvNi/
- oq5G5BsHyzmA6MIMEtKd0z5UXfvTLtABrk6X4EHwseePQXY+8ZvpxmRKvtd4M1nlkd
- CthH5NdS7+mJZQMUVBkxueHuAsuhlf8V1eoQjaQfobHQXm2iMuNC7+VaZ+bxsqrd4f
- I0jc4eRKHpwkvqRVhoiaN31nP6qsGUfUVfTtcrSxeXfxUDos3Tw0SEnNa3UcjN+xqB
- 4oQXhkRi787hSpJYNOWDTU18fB7/zD/4fY8ZCF9i2Gk605xNlappOlcqTZjbiLcAli
- 76bjY3c2GOI3Q==
-Message-ID: <sashiko-outbox-272274@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 22/29] drm/xe: Use IOVA-based DMA mapping for
- eligible tt BOs
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-23-matthew.brost@intel.com>
-References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-23-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797401703;
+ bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=c9bKXhpLSBdI8DFRqvWOjdyBCpyPj9nCbzgzFuIlelncgFAWrbfuZPKruPFUSN1Jr
+ ro9lEBPOBdKev3+R9SQCu4+6j7mejp6DWDfUjYaKMB5cpEgXaF9wSYu1IMuiFUbCbc
+ WqRo0hU3BzPoZUjbSYhJPjLdvPCutgom9lli7AJmUEaeMSQjeowiCRTL/DpTcMeJR3
+ TNV1zZbausKogpRCG3wmAB1VblYWKojWGmrgaUBUv3zL81lossNr6f28xN3hkxPNkX
+ Z6ZplhIVRW0WeHZhdkr/gbo0AByqmx4kauAXuDR+wxPdQEc7QD7wD9Y1uI0U5fK1Vq
+ In5afHjeN1l6A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+Date: Wed, 16 Dec 2026 11:44:44 +0530
+Message-ID: <yq5ao6alkazv.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:14:37 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,7 +79,6 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -60,247 +87,84 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/xe: xe_tt_unmap_iova() use_dma_iommu() check races
-  iommu_deinit_device()
-- [Medium] drm/xe: xe_tt_unmap_iova() bypasses IOMMU lazy flush queue on
-  unmap
-- [Medium] drm/xe: xe_tt_unmap_iova() hits per-page IOMMU walk on
-  non-coherent devices
-- [Medium] drm/xe: xe_tt_map_iova() skips coalescing contiguous folios
-  into IOMMU runs
-- [Low] drm/xe: iova_dma_pages array doubles struct xe_ttm_tt slab size
-  under debugfs
---
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-commit 2ace22b430b0a18dc6712f9ca41b40e4547506b5
-Author: Matthew Brost <matthew.brost@intel.com>
+> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
 
-drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
+ [ ... 59 lines skipped ... ] 
 
-This commit adds an IOVA-based DMA mapping path for eligible ttm_tt buffer
-objects using dma_iova_try_alloc(), dma_iova_link(), dma_iova_sync(), and
-dma_iova_destroy(), falling back to the scatter-gather path when unavailabl=
-e.
-It also replaces xe_bo_sg()/xe_tt_sg() cursor users with a new
-xe_res_first_tt() helper.
+>> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   	int ret = -ENOMEM;
+>>   	pgprot_t prot __maybe_unused;
+>>   
+>> +	if (dma_pool->cc_shared) {
+>> +		int err;
+>> +
+>> +		err = cc_shared_round_size(pool_size, &shared_size);
+>> +		if (err)
+>> +			return err;
+>> +
+>> +		pool_size = shared_size;
+>> +		min_order = get_order(cc_shared_granule_size());
+>> +		if (min_order > MAX_PAGE_ORDER)
+>> +			return -E2BIG;
+>> +
+>> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+>
+>
+> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
+>
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 5226fdf22f6b2..f234f89146e24 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
 
-[ ... ]
+It is not clear to me why that change was needed before. We should
+already be marking things correctly. This patch passes attrs to
+dma_alloc_from_contiguous().
 
-> @@ -443,6 +447,40 @@ struct xe_ttm_tt {
->  	struct ttm_tt ttm;
->  	struct sg_table sgt;
->  	struct sg_table *sg;
-> +	/**
-> +	 * @iova: IOVA state describing the single contiguous IOVA mapping of
-> +	 * the tt pages. Only valid when @use_iova is true.
-> +	 */
-> +	struct dma_iova_state iova;
-> +	/**
-> +	 * @iova_eligible: Whether this tt may use the IOVA-based DMA API
-> +	 * instead of a scatter-gather list. A policy decision taken once at tt
-> +	 * creation time and stable for the lifetime of the tt.
-> +	 */
-> +	bool iova_eligible;
-> +	/**
-> +	 * @use_iova: Whether this tt currently holds an IOVA reservation and
-> +	 * is therefore DMA mapped using the IOVA-based DMA API instead of a
-> +	 * scatter-gather list. The reservation is taken when the tt is DMA
-> +	 * mapped and released when it is unmapped, so that it never outlives
-> +	 * the device's IOMMU domain (see xe_bo_pci_dev_remove_all()).
-> +	 */
-> +	bool use_iova;
-> +	/**
-> +	 * @iova_linked: Whether the tt pages are currently linked into the
-> +	 * IOVA mapping. Only meaningful when @use_iova is true.
-> +	 */
-> +	bool iova_linked;
-> +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> +	/**
-> +	 * @iova_dma_pages: Per-order count of DMA-mapped pages this tt
-> +	 * accounted into xe->mem.dma_mapped_pages[] for its IOVA mapping,
-> +	 * recorded at link time so the unlink can apply an exactly matching
-> +	 * decrement without re-walking tt->pages (which TTM may mutate, e.g.
-> +	 * during defrag). Counter ownership stays isolated in xe_bo.c.
-> +	 */
-> +	unsigned long iova_dma_pages[NR_PAGE_ORDERS];
-> +#endif
->  	/** @purgeable: Whether the content of the pages of @ttm is purgeable. =
-*/
->  	bool purgeable;
->  };
+>
+>> +	}
+>> +
+>>   	/* Cannot allocate larger than MAX_PAGE_ORDER */
+>>   	order = min(get_order(pool_size), MAX_PAGE_ORDER);
+>>   
+>> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   		pool_size = 1 << (PAGE_SHIFT + order);
+>>   		if (cma_in_zone(gfp))
+>>   			page = dma_alloc_from_contiguous(NULL, 1 << order,
+>> -							 order, 0, false);
+>> +							 order, attrs, false);
+>>   		if (!page)
+>>   			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>> -	} while (!page && order-- > 0);
+>> +	} while (!page && order-- > min_order);
+>>   	if (!page)
+>>   		goto out;
+>>   
+>> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   	 * shrink so no re-encryption occurs in dma_direct_free().
+>>   	 */
+>>   	if (dma_pool->cc_shared) {
+>> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
+>> -					   1 << order);
+>> +		ret = cc_make_shared(page_to_virt(page), pool_size);
+>
+>
+> cc_make_shared() is "if (!cc_validate_transition()
+> set_memory_decrypted()" and all the checks in cc_validate_transition()
+> seem useless as just above cc_shared_round_size/cc_shared_granule_size
+> were called, and then memory allocated (so page is valid) and so on...
+>
 
-[Severity: Low]
-Can iova_dma_pages[] use u32 instead of unsigned long, and can purgeable be
-grouped with the other bool fields?
+The sequence here is
+__dma_alloc_shared_contiguous()
+	cc_shared_round_size(size, &size)
+	page = __dma_alloc_contiguous(dev, size, gfp, attrs);
+	cc_make_shared(addr, size)
 
-On 64-bit kernels with CONFIG_DEBUG_FS enabled, the 88-byte unsigned long
-array plus trailing bool padding pushes sizeof(struct xe_ttm_tt) from 112 to
-224 bytes, doubling every tt allocation from kmalloc-128 to kmalloc-256 even
-when IOVA mapping is not used.  Since struct ttm_tt::num_pages is a uint32_=
-t,
-using u32 and grouping the bools brings it down to 168 bytes (kmalloc-192).
 
-[ ... ]
+I wanted to avoid using set_memory_decrypted() directly here and keep
+the calls within the cc_shared namespace. If the additional validation
+is a concern, I can add __cc_make_shared() that skips it. I guess the
+overhead is small enough to continue using cc_make_shared() for consistency
+and simplicity?
 
-> +static int xe_tt_map_iova(struct xe_device *xe, struct ttm_tt *tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt =3D container_of(tt, struct xe_ttm_tt, ttm);
-> +	struct device *dev =3D xe->drm.dev;
-> +	unsigned long num_pages =3D tt->num_pages;
-> +	unsigned long i =3D 0;
-> +	size_t mapped =3D 0;
-> +	int ret;
-> +
-> +	if (xe_tt->iova_linked)
-> +		return 0;
-> +
-> +	while (i < num_pages) {
-> +		struct page *page =3D tt->pages[i];
-> +		unsigned int order =3D ttm_pool_page_order_nodma(page);
-> +		size_t len =3D PAGE_SIZE << order;
-> +
-> +		ret =3D dma_iova_link(dev, &xe_tt->iova, page_to_phys(page),
-> +				    mapped, len, DMA_BIDIRECTIONAL,
-> +				    DMA_ATTR_SKIP_CPU_SYNC);
-> +		if (ret)
-> +			goto err_unlink;
-> +
-> +		xe_tt_account_iova_add(xe, xe_tt, order);
-> +		mapped +=3D len;
-> +		i +=3D 1UL << order;
-> +	}
-
-[Severity: Medium]
-Should this loop coalesce adjacent physically contiguous folios before
-calling dma_iova_link()?
-
-Unlike the sg path, where iommu_map_sg() merges adjacent physically
-contiguous segments before calling iommu_map_nosync(), calling
-dma_iova_link() once per folio bounds iommu_pgsize() by each folio's order.
-That prevents 1 GiB IOMMU superpages, stops adjacent sub-2 MiB folios from
-promoting to 2 MiB IOMMU superpages, and turns one page-table walk per
-contiguous run into one per folio.
-
-[ ... ]
-
-> +static void xe_tt_unmap_iova(struct xe_device *xe, struct ttm_tt *tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt =3D container_of(tt, struct xe_ttm_tt, ttm);
-> +
-> +	if (!xe_tt->use_iova)
-> +		return;
-> +
-> +	/*
-> +	 * A mapping can survive device removal, e.g. on a bo that was still
-> +	 * pinned for scanout when the device was unplugged. By then the device
-> +	 * has left its IOMMU group and the domain, with its IOVA space, is
-> +	 * gone: there is nothing left to tear down and any dma_iova_*() call
-> +	 * would dereference a NULL iommu group. Just drop the state, as the sg
-> +	 * unmap path implicitly does.
-> +	 */
-> +	if (!use_dma_iommu(xe->drm.dev)) {
-> +		if (xe_tt->iova_linked)
-> +			xe_tt_unaccount_iova(xe, xe_tt);
-> +		xe_tt->iova_linked =3D false;
-> +		xe_tt->use_iova =3D false;
-> +		return;
-> +	}
-
-[Severity: Medium]
-Can this use_dma_iommu() check race with iommu_deinit_device() during PCI
-hot-unplug?
-
-An IOVA-eligible scanout BO pinned by __xe_pin_fb_vma() is not on
-xe->pinned.late.external, so its mapping can survive
-xe_bo_pci_dev_remove_all() into device_del().  Nothing serializes
-xe_tt_unmap_iova() against iommu_deinit_device(), which frees
-group->default_domain and clears dev->iommu_group before
-dev_clear_dma_iommu() clears the flag checked by use_dma_iommu():
-
-CPU0 (hot-unplug)                     CPU1 (fd close / shrinker)
-device_del()
-  ...
-  iommu_deinit_device()
-    iommu_domain_free(default_domain)
-    group->default_domain =3D NULL
-                                      xe_tt_unmap_iova()
-                                        use_dma_iommu(dev) =3D=3D true
-    dev->iommu_group =3D NULL
-                                        dma_iova_destroy()
-                                          dma_iova_unlink()
-                                            iommu_get_dma_domain()
-                                              <-- NULL deref / UAF
-    dev_clear_dma_iommu(dev)
-
-Depending on the interleaving, CPU1 either dereferences a NULL
-dev->iommu_group or default_domain in iommu_get_dma_domain(), or hits a
-use-after-free on the freed domain and its iova_cookie inside
-dma_iova_destroy().
-
-> +	if (xe_tt->iova_linked) {
-> +		/*
-> +		 * Unmap with attrs 0 (matching the sg unmap path) so that the
-> +		 * CPU copy-back sync is performed for non-coherent or bounced
-> +		 * (SWIOTLB) mappings, even though the link was done with
-> +		 * DMA_ATTR_SKIP_CPU_SYNC.
-> +		 */
-> +		dma_iova_destroy(xe->drm.dev, &xe_tt->iova,
-> +				 dma_iova_size(&xe_tt->iova),
-> +				 DMA_BIDIRECTIONAL, 0);
-
-[Severity: Medium]
-Does switching eligible TT BO unmaps to dma_iova_destroy() regress unmap
-latency in the default x86 lazy IOMMU mode?
-
-The sg path goes through __iommu_dma_unmap(), which sets
-iotlb_gather.queued from cookie->fq_domain and defers IOTLB invalidations to
-per-CPU flush queues under CONFIG_IOMMU_DEFAULT_DMA_LAZY.  By contrast,
-dma_iova_unlink() never queues onto the flush queue and calls
-iommu_iotlb_sync() synchronously on every unmap.
-
-On Intel VT-d, every BO unpopulate, TT-to-system eviction, or shrinker purge
-will now take domain->cache_lock and qi->q_lock with interrupts disabled and
-busy-wait in qi_submit_sync(), causing tail-latency spikes and cross-CPU lo=
-ck
-contention under BO churn.
-
-[ ... ]
-
-> @@ -775,6 +1048,11 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_b=
-uffer_object *ttm_bo,
->  		}
->  	}
-> =20
-> +	xe_tt->iova_eligible =3D ttm_bo->type !=3D ttm_bo_type_sg &&
-> +		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-> +			       XE_BO_FLAG_PINNED)) &&
-> +		use_dma_iommu(xe->drm.dev);
-> +
->  	return tt;
->  }
-
-[Severity: Medium]
-Should iova_eligible also require dev_is_dma_coherent(xe->drm.dev)?
-
-Because xe_tt_unmap_iova() calls dma_iova_destroy() with attrs 0,
-non-coherent IOMMU hosts (such as non-coherent ARM64 or RISC-V systems with
-a discrete Xe GPU) enter iommu_dma_iova_unlink_range_slow() in
-dma_iova_unlink().  That loop steps by iovad->granule (4 KiB even for 2 MiB
-folios) and runs a full iommu_iova_to_phys() page-table walk plus
-swiotlb_tbl_unmap_single() on every granule.
-
-On the sg path, iommu_dma_sync_sg_for_cpu() walks the coalesced sg segments
-directly with no IOMMU page-table walks, so unmapping a large BO on a
-non-coherent host becomes much slower unless IOVA eligibility is gated on
-dev_is_dma_coherent().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D22
+-aneesh
