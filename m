@@ -2,88 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D82606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93104606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZxbcpa1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMllpye3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8BB2D10EE7B;
-	Wed, 16 Dec 2026 18:55:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB16E10E74C;
+	Wed, 16 Dec 2026 18:57:14 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 40E4010EE7A
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 18:55:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E9C6210E74C
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 18:57:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 28DFD40111;
- Wed, 16 Dec 2026 18:55:33 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797447333;
- b=sZK8w/LFjk7eFRKMwPWV79iERqa1Jy7Le4Tr/u1er085QrJYb2u2em9TK2PBNmJwwPPW
- EF6cKggkvv6EO4w7EmUXG+l7flXK4gVphgGcaEnqkczsRgkiniuYwbsMHsna1XpGhd8sN
- u0blk54KabEghgsrSObqgIUHUHG6XXyJvrlzJb5biTlRTRMMi9Nbjn8iWwJUhqI0Dmljx
- zaWRFJaTZQGNCZjYT9fIirotPkv93LTEVzsBHUpODh/IGLQh2EopSbJDogLBEevXjORsQ
- UCv/DKNszKQkt1dx8x5ux8616aPGF8pB5bZgseaxlDWbUffZWPRkiGCvsimpNUDrm0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797447333;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
- b=tVI0/SJC1YJyrFz5wOtcrn1lI8wKGWJ+ENlazSNzfKaTPwKj1e8Dv0ROtKTYRg/3NwQ5
- woypVxJ0gunUFrbP+NbdittL3wSqRvB1Nbo6VRUjH4ZPY/egN8eqvGBGZqVpZBxPM64dR
- ZFdsFmSJWlYA4tu1H+D+sSWhd0UJAWRvHq1RL5uHYLHe5rFgf+jaMo5pGDuf10xEqVXU5
- /HFRuGzVU0JLniM2vbqVrazMr2e+j0nS3fvpKYxqsOxCahfZGgBSxckm7No/g4Y3wDklA
- 7qUd9GGGX3Sv+PdPF2Oa05wUDq9KEAq4YR5udymv40j7IrypYtfFADl9R99len4D26A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 33B8D1F01566;
- Wed, 16 Dec 2026 18:55:32 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B36DD418C5;
+ Wed, 16 Dec 2026 18:57:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7598B1F00936;
+ Wed, 16 Dec 2026 18:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797447333;
- bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=WZxbcpa1BaNB/pN9Pbk8FO9bZhoi9B1B7RfGhOmwgFxED/SV3+JQKR+JGCFtDBp2p
- 3IJUusa3pk9miX0vASg0+EbQrEFWXNTAy1GbcWm7IV6jye3yNaAr9yVwo7kGwKva2M
- rNq37S7/xSf/xiAH6gqvcyW3sye81J36M0l+n0DilRds+2h9EqhphrswMag0YfiSQu
- dadUNMY1nI+izMGUOhaFmPYRqQdVo97tzdKFYVeV7k+MxOCNSD+uJFPV7HhDIhSbsO
- ruEaVQ6NRLId5t9Z8mJ88uSOB6JL5Oxah1rT1zhFt69C/dem1fNohtN4CWAX5MQqvS
- FTMoC3tLVr0Rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id B350454877;
- Wed, 16 Dec 2026 18:55:31 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:55:24 -0700
-Subject: [PATCH 2/2] drm/print,dyndbg: restore __drm_debug to uint from ulong
+ s=k20260515; t=1797447427;
+ bh=+RXOWNcoE9fCR1w668gnMmT8fovdZVnFounA2bDx0+g=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=lMllpye3hQpimxM05ZheWIZpQMEG3MjfRFheUmt3NhdCIb9Gkem2L7h+jzCiadimt
+ 5hUfSj6Mk0luB1M7dGE7l6vruSd7CntQGo61n3D/wALJJ1RZ/COMaGn/QGS3YY5F36
+ ORCO5Hq2qStP5KW130tGD7IMHVaWihAtWGSdBaPvQLo1HVOWswFf3XqRexsy/V9NMn
+ EylQqdnSr2zS2fLroGgVJBO7gWIiOgyTG56jj1SdPKGpjkC9WyfBt7JHvh5i2whnzW
+ /HNPiCOHpY680g6vDAinjyzxyOi6LXBWeJhWXE9W47IIn602aZ47gu6hbGSlbyI1W5
+ 5KBt7m8b2E/xw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Kerem KIRMACI <kerem300yt@gmail.com>, Sumit Semwal <sumits@kernel.org>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Philipp
+ Stanner <phasta@kernel.org>, Danilo
+ Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
+ Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn?= Roy
+ Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers
+ as inline
+In-Reply-To: <20261215150558.1359-1-kerem300yt@gmail.com>
+References: <6rerm1tU7fF4g2Y_vIcWOb0ois5p3-uE20EYAcM0kVA5Unum3ACB_31VaoqxFsof_b3Jc-vMu85_cn033v0OGw==@protonmail.internalid>
+ <20261215150558.1359-1-kerem300yt@gmail.com>
+Date: Wed, 16 Dec 2026 19:34:11 +0100
+Message-ID: <87mrq5nkgs.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-print-rd-mostly-v1-2-14000622b0d5@gmail.com>
-References: <20261216-drm-print-rd-mostly-v1-0-14000622b0d5@gmail.com>
-In-Reply-To: <20261216-drm-print-rd-mostly-v1-0-14000622b0d5@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jason Baron <jbaron@akamai.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797447330; l=5086;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=eas3Enj72cy5HyxvJIJLFk8ksG6u9MHGL2Mg4irO398=;
- b=z6c4XR3C9rlzKJ4dNzCCvznUORPqVT2Kn6/xxTEW5fEUodkMyw/2U3Rz5gwnvjY9ZBd9b87Jd
- 9LrfJ5jXYyKApbx/iKwsdyNPWnx63q99h7TfGMkTrqlAplSB8r012/w
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,144 +62,48 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: jim.cromie@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jim Cromie <jim.cromie@gmail.com>
+"Kerem KIRMACI" <kerem300yt@gmail.com> writes:
 
-Restore __drm_debug and struct ddebug_class_param.bits to uint from
-ulong; 64 flags is more than we will ever need, and is not effectively
-usable with the interface:
+> When building the kernel with CONFIG_RUST=y using the kernel.org
+> llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
+> trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
+>
+>   - Fence::lock
+>   - Fence::as_raw
+>   - <FenceGuard as Drop>::drop
+>   - <Fence as AlwaysRefCounted>::inc_ref
+>   - <Fence as AlwaysRefCounted>::dec_ref
+>
+> These methods are thin wrappers around C dma_fence functions
+> (dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
+> dma_fence_unlock_irqrestore) or trivial field accessors, while callers
+> such as Fence::is_signaled() and Fence::seqno() are already marked
+> as `#[inline]`.
+>
+> Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
+> underlying C functions directly without going through Rust wrapper
+> trampolines.
+>
+> After applying this patch, running
+> `nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
+> produces no output.
+>
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 
-  # 64 bits would be unwieldy here
-  echo 0x12345678 > /sys/module/drm/parameters/debug
+Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
 
-drm_debug_bitmap.bits points at extern __drm_debug so dyndbg updates
-it as shared state for drm_debug_enabled() and other ad-hoc debug
-checks outside classmaps' remit. That pointer coupling requires
-__drm_debug, module_param_named(..., uint), and
-ddebug_class_param.bits to change together in one commit.
+Best regards,
+Andreas Hindborg
 
-Accordingly, update lib/dynamic_debug.c to pass the local unsigned
-long `old_bits` to ddebug_apply_class_bitmap() (which uses
-test_bit()), format with 0x%x in param_get_dyndbg_classes(), and
-shrink DD_SYS_WRAP's backing variable in lib/test_dynamic_debug.c to
-unsigned int.
-
-Fixes: b9400852c080 ("dyndbg: add drm.debug style (drm/parameters/debug) bitmap support")
-Fixes: f158936b60a7 ("drm: POC drm on dyndbg - use in core, 2 helpers, 3 drivers.")
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
- drivers/gpu/drm/drm_print.c   | 4 ++--
- include/drm/drm_print.h       | 2 +-
- include/linux/dynamic_debug.h | 2 +-
- lib/dynamic_debug.c           | 8 +++++---
- lib/test_dynamic_debug.c      | 2 +-
- 5 files changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
-index 50cdeb1b15e2..2e7685849f44 100644
---- a/drivers/gpu/drm/drm_print.c
-+++ b/drivers/gpu/drm/drm_print.c
-@@ -40,7 +40,7 @@
-  * __drm_debug: Enable debug output.
-  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
-  */
--unsigned long __drm_debug __read_mostly;
-+unsigned int __drm_debug __read_mostly;
- EXPORT_SYMBOL(__drm_debug);
- 
- MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug category.\n"
-@@ -56,7 +56,7 @@ MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug cat
- "\t\tBit 9 (0x200) will enable DRMRES messages (managed resources code)");
- 
- #if !defined(CONFIG_DRM_USE_DYNAMIC_DEBUG)
--module_param_named(debug, __drm_debug, ulong, 0600);
-+module_param_named(debug, __drm_debug, uint, 0600);
- #else
- /* classnames must match vals of enum drm_debug_category */
- DECLARE_DYNDBG_CLASSMAP(drm_debug_classes, DD_CLASS_TYPE_DISJOINT_BITS, 0,
-diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
-index 0805903c093b..d3c302a770e9 100644
---- a/include/drm/drm_print.h
-+++ b/include/drm/drm_print.h
-@@ -39,7 +39,7 @@ struct drm_device;
- struct seq_file;
- 
- /* Do *not* use outside of drm_print.[ch]! */
--extern unsigned long __drm_debug;
-+extern unsigned int __drm_debug;
- 
- /**
-  * DOC: print
-diff --git a/include/linux/dynamic_debug.h b/include/linux/dynamic_debug.h
-index 05743900a116..dc21e3a8e86f 100644
---- a/include/linux/dynamic_debug.h
-+++ b/include/linux/dynamic_debug.h
-@@ -124,7 +124,7 @@ struct _ddebug_info {
- 
- struct ddebug_class_param {
- 	union {
--		unsigned long *bits;
-+		unsigned int *bits;
- 		unsigned int *lvl;
- 	};
- 	char flags[8];
-diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 18a71a9108d3..644f87d6969c 100644
---- a/lib/dynamic_debug.c
-+++ b/lib/dynamic_debug.c
-@@ -681,8 +681,9 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
- 				continue;
- 			}
- 			curr_bits ^= BIT(cls_id);
--			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, dcp->bits);
-+			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, &old_bits);
- 			*dcp->bits = curr_bits;
-+			old_bits = curr_bits;
- 			v2pr_info("%s: changed bit %d:%s\n", KP_NAME(kp), cls_id,
- 				  map->class_names[cls_id]);
- 			break;
-@@ -754,7 +755,8 @@ int param_set_dyndbg_classes(const char *instr, const struct kernel_param *kp)
- 			inrep &= CLASSMAP_BITMASK(map->length);
- 		}
- 		v2pr_info("bits:%lx > %s\n", inrep, KP_NAME(kp));
--		totct += ddebug_apply_class_bitmap(dcp, &inrep, dcp->bits);
-+		old_bits = *dcp->bits;
-+		totct += ddebug_apply_class_bitmap(dcp, &inrep, &old_bits);
- 		*dcp->bits = inrep;
- 		break;
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-@@ -796,7 +798,7 @@ int param_get_dyndbg_classes(char *buffer, const struct kernel_param *kp)
- 
- 	case DD_CLASS_TYPE_DISJOINT_NAMES:
- 	case DD_CLASS_TYPE_DISJOINT_BITS:
--		return scnprintf(buffer, PAGE_SIZE, "0x%lx\n", *dcp->bits);
-+		return scnprintf(buffer, PAGE_SIZE, "0x%x\n", *dcp->bits);
- 
- 	case DD_CLASS_TYPE_LEVEL_NAMES:
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-diff --git a/lib/test_dynamic_debug.c b/lib/test_dynamic_debug.c
-index 77c2a669b6af..2fb9b3889f67 100644
---- a/lib/test_dynamic_debug.c
-+++ b/lib/test_dynamic_debug.c
-@@ -40,7 +40,7 @@ module_param_cb(do_prints, &param_ops_do_prints, NULL, 0600);
-  * - tie together sysname, mapname, bitsname, flagsname
-  */
- #define DD_SYS_WRAP(_model, _flags)					\
--	static unsigned long bits_##_model;				\
-+	static unsigned int bits_##_model;				\
- 	static struct ddebug_class_param _flags##_model = {		\
- 		.bits = &bits_##_model,					\
- 		.flags = #_flags,					\
-
--- 
-2.56.1
 
 
