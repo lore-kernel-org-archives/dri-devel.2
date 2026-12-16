@@ -2,84 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF49606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB56606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=gB5GdmH/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5ws8vuL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E4C71123A3;
-	Wed, 16 Dec 2026 07:20:54 +0000 (UTC)
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D79FB112314
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:20:47 +0000 (UTC)
-Received: from localhost (localhost.localdomain [127.0.0.1])
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5B2CD40E021D; 
- Wed, 16 Dec 2026 07:20:45 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
- by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id ISBVouOnCGW0; Wed, 16 Dec 2026 07:20:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
- t=1797405641; bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=gB5GdmH/h604Rc/8HG1XwPZg/iKqujTHZra3O+l86ezfDPf/+0iNMwLOrlplaB4SR
- YtbR70IsNVowk/pS5LS2vns1xvnauMtNp8yyHFI/DvfsI/ibGl9Y9qq2jIMC4K1SD6
- aINGulnmTPXIgMHACynQc9tzWXzw+bNmG1yqUEC+cQ8qjAAspz4TcaIyjKSyJa2y5H
- bOR4RmjLGncXwO3KiWSk8aBXN4qWoCZzLJxojEiELILx1mcRVlNE2MlZ8QyfugCh44
- 8ulCImpQCBjhQDpMcoh5/oAIPN7eE1spgzXbGITxWB4Se/OhR6Vw40vLR+MSxcaSAe
- fy+q/MWujYywdGIMcKNpGXQ7yRFIUSiuj7wLViypS/fLmGvYUtmxlJM32cHeHGfZbF
- AYDt/YUE1ck9y+S/0TeqNozuuJ4JSLU7EMfJlkGVjxvQTasj/kFMWpnv/TwEugS/Uj
- AvlrNd2Kq5ThlueSIWYEbqzzhVgyucYHn0dd9sAY2qhFWwOgwVkGsO+0CwHHspX/fJ
- pBR+1pEL8dpxwUTW6xYRVB8+9PDfZyv3hYLUIK3SvaO8Z025CDCYuEGiWYb8pcAbvx
- gk/Ax9no6xHFjcpjQR+LImk+xqFSukfvAf4cw66ckCRjTAAloQn3FAhsFgTA2gZDiX
- 8erNPIpvqz9/4d16lNRAJWHY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest
- SHA256) (No client certificate requested)
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5A5B940E01B4;
- Wed, 16 Dec 2026 07:19:58 +0000 (UTC)
-Date: Tue, 15 Dec 2026 23:19:55 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7424F10E1AB;
+	Wed, 16 Dec 2026 07:23:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9056510E7B0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:23:10 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 49866412EF;
+ Wed, 16 Dec 2026 07:23:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8321F00936;
+ Wed, 16 Dec 2026 07:23:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797405790;
+ bh=QUKGY3T5amjuKre2NOIPhqapubhC64Jl4la0xFP08I4=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=A5ws8vuLrfspCQOwcPo11SAyFEt7UCLdeVTUG6PP3XQDFxcBFWItDLGfMP/dp9ESU
+ 1kyvuvcRpPts5a0u5WQhw/W288PhdtTEDXdN08EC/qWxV649bpXplgsYVjJQB4A2ML
+ tbxcs7rp5qZ906stJqDgQoLYOMxFkdM1/MHSIE62S+6PUQ2HRtiwgD0PaDQ4uAeT8w
+ gYcoo+jNkVkOEFKB+/DeBBiishlvYy0GWmdVhWcSqeh0eJXwY8zjrU0WxpledN6y7y
+ kEYBlEHaMb8OMFslKZHYgGN/jK+N1utvomYEVVT+pNC/b1O6LBXtqjHr+MtMK1p6Aa
+ xvW5X5xSAmSOQ==
+Message-ID: <sashiko-outbox-272367@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] Documentation: accel/amdxdna: document tracepoints
+To: "K Frank" <og_kbot@proton.me>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216071254.1221368-1-og_kbot@proton.me>
+References: <20261216071254.1221368-1-og_kbot@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+Date: Wed, 16 Dec 2026 07:23:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,100 +48,100 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
-> Clear the final mapping after __set_memory_enc_dec() succeeds.
-> Conversion may change the contents, so zeroing must follow the
-> successful transition. This applies to the common x86 wrapper, including
-> when no encryption change is needed.
-> 
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: Andy Lutomirski <luto@kernel.org>
-> Cc: Peter Zijlstra <peterz@infradead.org>
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: x86@kernel.org
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index 2aea3c72dd75..17379586093e 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->  
->  int set_memory_decrypted(unsigned long addr, int numpages)
->  {
-> -	return __set_memory_enc_dec(addr, numpages, false);
-> +	int ret = __set_memory_enc_dec(addr, numpages, false);
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] docs: accel/amdxdna: tracepoints.rst wrongly claims no xdna_job
+  on AIE2
+- [Low] docs: accel/amdxdna: merged RST bullet lists in Job lifecycle
+  section
+- [Low] docs: accel/amdxdna: wrong-field join mis-joins adjacent jobs,
+  not empty
+--
+
+commit c6b2da1e9a5e19787c80bd95399fe9107634a6b5
+Author: K Frank <og_kbot@proton.me>
+
+Documentation: accel/amdxdna: document tracepoints
+
+This commit adds Documentation/accel/amdxdna/tracepoints.rst to document
+the amdxdna driver's ftrace events, hardware context naming, job
+lifecycle, job pairing contract, and mailbox tracepoints, and links it
+from Documentation/accel/amdxdna/index.rst.
+
+> diff --git a/Documentation/accel/amdxdna/tracepoints.rst b/Documentation/=
+accel/amdxdna/tracepoints.rst
+> new file mode 100644
+> index 0000000000000..9d0a940e65df7
+> --- /dev/null
+> +++ b/Documentation/accel/amdxdna/tracepoints.rst
+> @@ -0,0 +1,206 @@
+
+[ ... ]
+
+> +The phases are emitted in the following order under normal
+> +operation. Note three non-obvious details:
+
+[ ... ]
+
+> +- Early error returns at the top of the run callback emit ``job
+> +  run`` without ``sent to device``; a failed submission emits
+> +  ``sent to device`` but never ``signaling fence``.
 > +
-> +	/*
-> +	 * Firmware may scrub pages with nonzero values during private-to-shared
-> +	 * conversion.
+> +- ``job received`` - ioctl entry (``amdxdna_debug_point``;
 
-Which firmware? Where?
+[Severity: Low]
+Will reStructuredText merge these two bullet lists into one?  Because
+both lists use the same "-" marker with only a blank line between them,
+Sphinx will render the seven job lifecycle phases as items 4 through 10
+of the "Note three non-obvious details:" list.
 
->	 * Clear the final shared mapping after the transition so
-> +	 * that callers receive zeroed memory.
-> +	 */
-> +	if (!ret)
-> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+Adding a short lead-in line or subheading before "job received" would
+separate them.
 
-So I looked.
+[ ... ]
 
-Lemme see if I understand it correctly:
+> +- ``job returned to user`` - emitted only in the wait-command ioctl
+> +  path, and only when ``ops->cmd_wait`` is implemented
+> +  (``amdxdna_ctx.c``). ``aie2_ops`` implements ``cmd_submit`` but
+> +  leaves ``cmd_wait`` unset, so no ``xdna_job`` events occur on
+> +  AIE2 devices. On AIE4 VF devices (``aie4_vf_ops``, which
 
-"Zero memory at the point required by each arm64 sharing implementation."
-- that sounds like some ARM requirement.
+[Severity: Low]
+Should this say "no job returned to user events" instead of "no xdna_job
+events"?
 
-So you're adding alloc_cc_shared() and basically making it a rule that if some
-sort of memory encryption is in use, then memory should always be zeroed.
-I fail to find an explanation why, maybe there is one.
+aie2_ops implements cmd_submit and all trace_xdna_job() call sites live
+in aie2_ctx.c, so xdna_job events do occur on AIE2 devices.  Leaving
+ops->cmd_wait unset only causes amdxdna_drm_wait_cmd_ioctl() to return
+-EOPNOTSUPP before emitting "job returned to user".
 
-Oh and caller should be careful not to zero it twice.
+[ ... ]
 
-Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-a good place to unconditionally clear memory - the name is fitting </irony>
-- so let's do it there. You're basically dancing around a bad choice
-- something I've been trying to explain so many times already - by toggling
- the GFP flags.
+> +- Distinguish the two sequence numbers in ``xdna_job`` lines:
+> +  ``seq#`` is the job's sequence (``job->seq``), ``seqno`` is the
+> +  finished-fence seqno of the same job. They advance together
+> +  under the hardware context's I/O lock with an offset of one
+> +  (``fence_seqno =3D=3D job->seq + 1``); joining on the wrong field
+> +  silently produces empty results.
 
-Dunno, I would've done the straight-forward thing:
+[Severity: Low]
+Does joining on the wrong field produce empty results, or does it
+silently mis-join adjacent jobs?
 
-void *alloc_cc_shared_node(int nid, gfp_t gfp
+Consecutive jobs on a hardware context receive job->seq =3D 0, 1, 2, ...
+and fence_seqno =3D 1, 2, 3, ....  Joining job->seq against fence_seqno
+only yields empty results for a single isolated job; on any multi-job
+trace, each job k >=3D 1 silently matches job k - 1's xdna_job events.
 
-...
-
-	if (encrypted && cc_make_shared(addr, size)) {
-		...
-	}
-
-	if (gfp &= __GFP_ZERO)
-		memset()
-
-That's it. Plain and simple. Clear the memory when the caller requests it.
-
-No hijacking of existing interfaces, no adding of a _nozero() new ones.
-Setting memory to decrypted did not really have anything to do with clearing
-that memory.
-
-But maybe I'm missing an aspect and this needs to be that unnecessarily
-confusing for some reason.
-
-Thx.	
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216071254.1221=
+368-1-og_kbot@proton.me?part=3D1
