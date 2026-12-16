@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6A7606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E85C606A331
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csl+CQLV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh1WAt55
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 885B710E06C;
-	Wed, 16 Dec 2026 05:46:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 99CE710FFD6
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:46:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9644810E252;
+	Wed, 16 Dec 2026 05:47:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6504110E012
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:46:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C3471611E2;
+ by sea.source.kernel.org (Postfix) with ESMTP id 42867445BF;
+ Wed, 16 Dec 2026 05:46:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC131F01562;
  Wed, 16 Dec 2026 05:46:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E6D1F01568;
- Wed, 16 Dec 2026 05:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797400004;
- bh=RM6MrW/m149RRvxomSEGzEvVd9g1fITFCROsu+MhTIo=;
+ s=k20260515; t=1797400019;
+ bh=srbiEm3xXpozI8KvXMccKgyMxmK7iWwt8PKQ7CvYxL8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=csl+CQLV94STP1kr4NcKWQY0XP5QgfnEOul25UJAu95S8OkVTRDqOKEYXptMJQicT
- PY4tbwWOK/fA3Mhmj44qAh0vULM8CLPKV2ly77yM1hwSO6op9xckxZB4vHF9FfRmsN
- OZF4LL2gj/A30eTN+rscZgBKaP5Dusu9Z4aNjCZoPvtk8NnDD5sHhXFeFRC7GpZR3S
- /lHeMm/cuGLLgGIK/HhRysbDNWM+jzEqxFHjMaRWUFrXeCNDWogABYkZH4vRn/1NXU
- rA6A0vNFjfpuWmHHv+gEqIu6jreVlZAoF/5Ee9jzyuoJ7UDjT5tGHEY5ioEjPAa2yI
- 0gtVMKAsTZF0w==
+ b=kh1WAt551kzQ/7QW9VvsYuxp6vIaMEgVzgctSi385x6KAd4GHAQisJTbk8QhXeQGR
+ t3u+7uv1nxbYUJ1LDv/QuwjBCiSZdPY3MRLIqpAUKWFRDyNIX9U8mX6KZC6VIYsoPO
+ UTXOPvk/++T0nQvVU9EgcS0MKH9yMU9w/ckEFpsbVnCSWylDCGPgfqKilQwoqiG0hr
+ q2tJRVZjO38nJbE+iPR/Kt9Y3vknhQTvTAQtbrnRDJ70M2kVqMpQwBQfoddjGEVb2c
+ 5FM9shsPvUTPPV2331xGFuA7Y3XkRSJggFjpv5NI8ieDF8kUxMlllT5vSyDJhRlDan
+ nOBifIXFALIXg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,15 +58,16 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v12 34/37] swiotlb: Reject misaligned restricted DMA pools for
- CoCo guests
-Date: Wed, 16 Dec 2026 11:08:04 +0530
-Message-ID: <20261216053807.127524-35-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 35/37] dma-buf: system_heap: Limit scatterlist entries to
+ the buffer size
+Date: Wed, 16 Dec 2026 11:08:05 +0530
+Message-ID: <20261216053807.127524-36-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,65 +87,55 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A restricted DMA pool is a firmware-described ownership boundary. Unlike
-a pool allocated by SWIOTLB itself, its base cannot be moved and its
-size cannot be rounded without claiming memory outside the reserved
-region.
+Shared allocations may be rounded up to the architecture sharing
+granule, making the final allocation larger than the remaining buffer
+length.
 
-Confidential-computing guests may require private/shared state changes
-to cover units larger than PAGE_SIZE. Passing a misaligned restricted
-region to set_memory_decrypted() can therefore fail.
+Describing the full allocation in the scatterlist would include padding
+beyond the dma-buf size. Scatterlist helpers such as sg_page_count() use
+sg->length without checking the buffer length. Consumers that allocate
+arrays based on the buffer length but fill them by walking the
+scatterlist could therefore overflow those arrays.
 
-Validate both the physical base and the complete reserved size with the
-common CoCo shared-range helper before allocating SWIOTLB metadata or
-performing a state transition. Perform the transition through
-cc_make_shared().
+Track the remaining buffer length when constructing the scatterlist and
+limit each entry to that length. The heap retains ownership of the whole
+backing allocation and releases it normally.
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
+This prepares the heap for allocations rounded to the sharing granule.
+
+Cc: Sumit Semwal <sumit.semwal@linaro.org>
+Cc: "T.J. Mercier" <tjmercier@google.com>
+Cc: "Christian König" <christian.koenig@amd.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/dma-buf/heaps/system_heap.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 18ed9652aeb1..9df16ac47c44 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -40,7 +40,6 @@
- #include <linux/pfn.h>
- #include <linux/rculist.h>
- #include <linux/scatterlist.h>
--#include <linux/set_memory.h>
- #include <linux/spinlock.h>
- #include <linux/string.h>
- #include <linux/swiotlb.h>
-@@ -2053,6 +2052,14 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 		return -EINVAL;
- 	}
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index c8959eadc71d..b5b8cdf65f23 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -406,6 +406,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 	struct system_heap_buffer *buffer;
+ 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+ 	unsigned long size_remaining = len;
++	unsigned long sg_remaining = len;
+ 	unsigned int max_order = orders[0];
+ 	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
+ 	bool cc_shared = priv->cc_shared;
+@@ -454,7 +455,11 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  
-+	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT) &&
-+	    !cc_shared_range_valid(rmem->base, rmem->size)) {
-+		dev_err(dev,
-+			"Restricted DMA pool must be aligned to %#zx bytes for memory encryption\n",
-+			cc_shared_granule_size());
-+		return -EINVAL;
-+	}
+ 	sg = table->sgl;
+ 	list_for_each_entry_safe(page, tmp_page, &pages, lru) {
+-		sg_set_page(sg, page, page_size(page), 0);
++		unsigned long sg_len;
 +
- 	/*
- 	 * Since multiple devices can share the same pool, the private data,
- 	 * io_tlb_mem struct, will be initialized by the first device attached
-@@ -2101,8 +2108,8 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 			int ret;
- 
- 			mem->cc_shared = true;
--			ret = set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
--						   (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
-+			ret = cc_make_shared(phys_to_virt(rmem->base),
-+					     nslabs << IO_TLB_SHIFT);
- 			if (ret) {
- 				dev_err(dev, "Failed to decrypt restricted DMA pool\n");
- 				kfree(pool->areas);
++		sg_len = min_t(unsigned long, page_size(page), sg_remaining);
++		sg_set_page(sg, page, sg_len, 0);
++		sg_remaining -= sg_len;
+ 		sg = sg_next(sg);
+ 		list_del(&page->lru);
+ 	}
 -- 
 2.43.0
 
