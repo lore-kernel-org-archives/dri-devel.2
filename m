@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6AB606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551B2606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6ajVGi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21E1E1126A8;
-	Wed, 16 Dec 2026 10:01:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B910410E2BD;
+	Wed, 16 Dec 2026 10:02:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E4B4C1126A8;
- Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49E8710E2BD;
+ Wed, 16 Dec 2026 10:02:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8AA1042CEC;
- Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2F11F00936;
- Wed, 16 Dec 2026 10:01:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 30C40412C8;
+ Wed, 16 Dec 2026 10:02:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503DA1F0156B;
+ Wed, 16 Dec 2026 10:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797415285;
- bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
+ s=k20260515; t=1797415338;
+ bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=SaCS9MVMdD12Eo6YRhRnQnHJ8APQKedYb7uTvsYkls2p1PvculyEMw/6Q2byDmNkl
- sVPydHhShK/nH5taKJUFI3fCBxOlsCEGG3d4cyX/dlapxJlbTzo1aVuotLJHRdexBC
- vz/bFWhpJh5jYfG+Y1hVXG4rQWoLOSKmEY9XPEF/a7/LUU3e/tdnXDeJ+/Wy60LQo0
- x1EgHFyqq/++n4vGNZofOL7w0ZkwMRH/DxcJFEQvseYcKOwWViLp/hLt33mfGT4Q66
- 076TL5VtLGlHBEKXbzrfJMtQBYtXRropwLs94FxrjWRWGs5gYH/QWY/HxrBKKAyfUa
- p0UP0Ha+qo4TQ==
+ b=AL6ajVGiX5q+XLx16fyS1ORaY8hwYNE2RNJJ7eOt2rSO6jsITtWRo9tTa0Cnuk/xY
+ Nnyp2ECC10+hA2BWoIrmHszf06ChJnTTbcScWwn9zV8KdO1yMiwTPLmzsVFXwhSk7B
+ +/YxxHg59WY7cCq4YrauLWK5oLzvC7B+hJKrtEPJpcuHnG1ngB+0Wbqdc+PM4/4yi2
+ mUoyU4wqCNBPgV7RqMfUEVeC0AnkJ88yD+4Q60nQoZbCdoKbuVmD2m8wTO3kh+XIau
+ qmGe773njXfjYveA9oqNwshKoAiMITpFpsiIBxNai1TFp0phnIhLoNW4zK/qmBRwm1
+ uBEAM9QAaBVfw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/6] dt-bindings: gpu: nvidia,gk20a: Require the
- fuse clock
+Subject: Re: [PATCH v3 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
+ while the GPU is powered
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Mikko Perttunen <mperttunen@nvidia.com>
 Cc: Thierry Reding <thierry.reding@kernel.org>, 
@@ -49,11 +49,11 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
  dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
  devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+In-Reply-To: <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
 References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
- <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
-Date: Wed, 16 Dec 2026 11:01:22 +0100
-Message-Id: <179741528213.27955.6364819737692268504.b4-reply@b4>
+ <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
+Date: Wed, 16 Dec 2026 11:02:14 +0100
+Message-Id: <179741533463.27955.10520770394334168404.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -76,27 +76,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
 > From: Sasha Levin <sashal@kernel.org>
 > 
-> The GM20B on Tegra210 often fails to initialize unless the fuse clock
-> is running while the GPU is powered, and the GPUs on the other Tegra
-> generations are expected to have the same requirement. Tegra194 already
-> describes the fuse clock for its GV11B.
+> Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
+> ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
+> bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
+> (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
+> 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
+> nvkm_device_ctor() stall until an asynchronous SError. How often depends
+> on the board; one board fails on every boot.
 > 
-> Make the fuse clock required for all of them, and list the exact clocks
-> for each GPU instead of allowing either the reference or the fuse clock
-> as the third one: GM20B takes the fuse clock after its reference clock,
-> the others take it after the GPU and power clocks.
+> nouveau powers the GPU up with the fuse clock gated: since commit
+> 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fuse
+> driver only enables that clock around its own fuse reads. NVIDIA's
+> downstream nvgpu driver enables the fuse clock along with the other GPU
+> clocks whenever the GPU is powered. Do the same: take an optional "fuse"
+> clock and keep it enabled from before the GPU rail is turned on until
+> after it is turned off. The clock is optional so that device trees that
+> lack it keep working as before.
 > 
-> The nouveau driver keeps treating the fuse clock as optional, so device
-> trees that lack it continue to work as before.
+> Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
+> this patch, the GPU failed to come up in 27 of 109 boots; with it, in 11
+> of 291, none of them with a garbage BOOT_0. On the board that failed on
+> every boot, 38 of 40 boots now succeed. The remaining failures are
+> mostly a register read that stalls until an SError; wherever the console
+> shows when, nouveau had already finished probing. Such stalls also occur
+> without this patch and are a separate problem. The Jetson Nano, which
+> shares the Tegra210 GPU node, still works (24 of 24 boots).
 > 
+> Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
-> Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
+> Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+
+IMO, your SoB implies that. We do not review our own commits usually.
+
+> Tested-by: Mikko Perttunen <mperttunen@nvidia.com> # GV11B
 > Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 > ---
->  .../devicetree/bindings/gpu/nvidia,gk20a.yaml      | 54 +++++++++++++++++-----
->  1 file changed, 42 insertions(+), 12 deletions(-)
+>  drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |  1 +
+>  drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c | 22 ++++++++++++++++------
+>  2 files changed, 17 insertions(+), 6 deletions(-)
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Except that:
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
