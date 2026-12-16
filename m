@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18716606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A40A606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVvQgI4G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ttuc5ojG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 851C210E029;
-	Wed, 16 Dec 2026 05:42:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9542E10ED97
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:42:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7DABA10ED97;
+	Wed, 16 Dec 2026 05:42:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB7C910EDFA
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:42:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7BDBA403B1;
+ by tor.source.kernel.org (Postfix) with ESMTP id 29FAD60DA4;
+ Wed, 16 Dec 2026 05:42:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F9EB1F01567;
  Wed, 16 Dec 2026 05:42:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB5C1F0156B;
- Wed, 16 Dec 2026 05:41:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797399728;
- bh=akglNamF/kLtbDMd8Bnc6bgnKpTojQka91kh//er1NE=;
+ s=k20260515; t=1797399742;
+ bh=Ozq/oMn8tyjBAa8QXSnSxeP8Rco4WHwbnKuTtilJFNc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=oVvQgI4GbFOw4gW0rjv8cJFb3Emby10BDTWU2/zlY+1pP1GtDPUnDCrGcViCoSZIf
- 2L5AccvQevvgdT2Pv6qYNcLAivsB+FiThpIa9PvUVspu/s/R4mT6+gJriAIl/tVGxW
- SYJVOEOTCZK5SB582iP80GlP+sKZGOWbuzv6pSGNtg/UuNMwzoMGQQCnxoDa5lsJRU
- CaF/+LCpRWSP2oD924af0bkbNqHqrZF6brUdhK+LytFXoSgImisbUDbJ+xcOH8qhqp
- IhgCDDcm0vapLzNBbQyK/q7PUbLMO6+n4Ahof9OVg2QzcDBUfOeUta91hNumGrJ0h0
- 8zbbnIZZWyLRg==
+ b=Ttuc5ojG54W1DnchVIt0mKUu7jw9i6NpfLgChfWryiUUZSBye8hysuQ3Uux43cGCa
+ oTLow0CqOTNO4Tq7jg5cU/y/pRmHwyWHH33mVJ8EF4A9bm0yBZHwfqEPRBnPxQzG1b
+ 2vAyBh6Wz2+bymbv1NzD2g5iUWjhW9h8YsOx/mjwLQf9wH8P03O8f2/VioT1O8A236
+ CBER6REFF6hpIAAnfhGVH2kx4gSUZ1S1SVSC25ox8277nCt9LaPVNRosFQ3JGg9Xq3
+ aQ+pPClNAYDvgrhGJUc8W5axQGovDbrB2ZOLkRpPiGDBkE+HfA3g1gPo8iu5cc4yJW
+ WwPHYg5WOlu+w==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
+Subject: [PATCH v12 16/37] x86/kvmclock: Allocate clock memory with
  alloc_cc_shared
-Date: Wed, 16 Dec 2026 11:07:45 +0530
-Message-ID: <20261216053807.127524-16-aneesh.kumar@kernel.org>
+Date: Wed, 16 Dec 2026 11:07:46 +0530
+Message-ID: <20261216053807.127524-17-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -86,73 +86,82 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use alloc_cc_shared() and free_cc_shared() to handle allocation, zeroing
-and the shared/private transitions. The allocator rounds the requested
-byte count and records the full allocation size, so the driver no longer
-needs to calculate page counts for either transition or cleanup.
+Use alloc_cc_shared() for the dynamically allocated KVM clock array.
+Remove the separate memset() because the allocator supplies zeroed clock
+array both with and without memory encryption.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/virt/coco/tdx-guest/tdx-guest.c | 29 +++----------------------
- 1 file changed, 3 insertions(+), 26 deletions(-)
+ arch/x86/kernel/kvmclock.c | 32 ++++++--------------------------
+ 1 file changed, 6 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/tdx-guest/tdx-guest.c
-index 11d741da3b35..a7c1cf71f7a6 100644
---- a/drivers/virt/coco/tdx-guest/tdx-guest.c
-+++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
-@@ -7,13 +7,13 @@
- 
- #define pr_fmt(fmt)			KBUILD_MODNAME ": " fmt
+diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
+index cb3d0ca1fa22..bb429a7141f3 100644
+--- a/arch/x86/kernel/kvmclock.c
++++ b/arch/x86/kernel/kvmclock.c
+@@ -3,6 +3,7 @@
+     Copyright (C) 2008 Glauber de Oliveira Costa, Red Hat Inc.
+ */
  
 +#include <linux/cc_shared.h>
- #include <linux/kernel.h>
- #include <linux/miscdevice.h>
+ #include <linux/clocksource.h>
+ #include <linux/kvm_para.h>
+ #include <asm/pvclock.h>
+@@ -15,8 +16,6 @@
+ #include <linux/sched/clock.h>
  #include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/string.h>
- #include <linux/uaccess.h>
+ #include <linux/slab.h>
 -#include <linux/set_memory.h>
- #include <linux/io.h>
- #include <linux/delay.h>
- #include <linux/sockptr.h>
-@@ -227,35 +227,12 @@ static size_t get_quote_buf_size(void)
+-#include <linux/cc_platform.h>
  
- static void free_quote_buf(struct tdx_quote_buf *buf)
+ #include <asm/hypervisor.h>
+ #include <asm/timer.h>
+@@ -225,40 +224,21 @@ void kvmclock_disable(void)
+ static void __init kvmclock_init_mem(void)
  {
--	size_t alloc_size = PAGE_ALIGN(get_quote_buf_size());
--	unsigned int count;
+ 	unsigned long ncpus;
+-	unsigned int order;
+-	struct page *p;
+-	int r;
++	size_t size;
+ 
+ 	if (HVC_BOOT_ARRAY_SIZE >= num_possible_cpus())
+ 		return;
+ 
+ 	ncpus = num_possible_cpus() - HVC_BOOT_ARRAY_SIZE;
+-	order = get_order(ncpus * sizeof(*hvclock_mem));
 -
--	count = alloc_size >> PAGE_SHIFT;
--
--	if (set_memory_encrypted((unsigned long)buf, count)) {
--		pr_err("Failed to restore encryption mask for Quote buffer, leak it\n");
+-	p = alloc_pages(GFP_KERNEL, order);
+-	if (!p) {
+-		pr_warn("%s: failed to alloc %d pages", __func__, (1U << order));
 -		return;
 -	}
 -
--	free_pages_exact(buf, alloc_size);
-+	free_cc_shared(buf);
+-	hvclock_mem = page_address(p);
++	size = ncpus * sizeof(*hvclock_mem);
+ 
+ 	/*
+ 	 * hvclock is shared between the guest and the hypervisor, must
+ 	 * be mapped decrypted.
+ 	 */
+-	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		r = set_memory_decrypted((unsigned long) hvclock_mem,
+-					 1UL << order);
+-		if (r) {
+-			__free_pages(p, order);
+-			hvclock_mem = NULL;
+-			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
+-			return;
+-		}
+-	}
+-
+-	memset(hvclock_mem, 0, PAGE_SIZE << order);
++	hvclock_mem = alloc_cc_shared(GFP_KERNEL, size);
++	if (!hvclock_mem)
++		pr_warn("%s: failed to allocate %zu bytes\n", __func__, size);
  }
  
- static struct tdx_quote_buf *alloc_quote_buf(void)
- {
--	size_t alloc_size = PAGE_ALIGN(get_quote_buf_size());
--	struct tdx_quote_buf *buf;
--	unsigned int count;
--
--	count = alloc_size >> PAGE_SHIFT;
--
--	buf = alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
--	if (!buf)
--		return NULL;
--
--	if (set_memory_decrypted((unsigned long)buf, count))
--		return NULL;
--
--	return buf;
-+	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
- }
- 
- /*
+ static int __init kvm_setup_vsyscall_timeinfo(void)
 -- 
 2.43.0
 
