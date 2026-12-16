@@ -2,49 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AFE606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14DB606A32C
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FEl+K8ZE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q0qm17hw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 142C11124D0;
-	Wed, 16 Dec 2026 08:12:49 +0000 (UTC)
-X-Greylist: delayed 104649 seconds by postgrey-1.36 at gabe;
- Wed, 16 Dec 2026 08:12:24 UTC
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D3A81124E8;
- Wed, 16 Dec 2026 08:12:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dE
- dU6nIRLVbGx8g9wSir9oc5EIeQBNMQI7EDNibLCng=; b=FEl+K8ZEhORFNc8G62
- OSHSVYJ5ISCFWQLYHNyBse/r0jgCw8uc5eh40a57x6MF1pLav95hNEBA4MEIjddW
- QsZFwfLwzP/gw7sw66lhOjX4x6rid84WLT3iGVAT//vF4UHXh7VgDDYYZ37pHt8F
- RuAlG7GuXplpihhwrXu9V4C44=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
- by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
- _____wD33x3RRyJriTJhPA--.61231S2; 
- Wed, 16 Dec 2026 16:12:02 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Emily Deng <Emily.Deng@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll on
- disconnect
-Date: Wed, 16 Dec 2026 16:11:58 +0800
-Message-ID: <20261216081159.412983-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id EA4B41124E8;
+	Wed, 16 Dec 2026 08:12:54 +0000 (UTC)
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com
+ [209.85.218.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B57B10FC8E
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:12:05 +0000 (UTC)
+Received: by mail-ej1-f49.google.com with SMTP id
+ a640c23a62f3a-c4d28f75d62so244980966b.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:12:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797408724; x=1798013524; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=MR1yFAvI/mBKF+rmAlbvbfqzccZZfoPN7xTGC8q60NE=;
+ b=q0qm17hwF22Xvq/y3qqo1XiJBHadxTD6aPffNQDq3MA6gLoel+zpUQL2baguFn5kjO
+ ZTvGtjLKdAl/adancsr1dKCsJRts4kckpYeaGImHC2hLfaviJmOA54PjNP61gBm3ubCB
+ Hf1xXActGV1GS0k6M1bs0ufC4EbjcxgDVCcoD0JHZ3BPZD3qLusGjjcaWzBFTKWCrIJR
+ NMMwBxmQZEfMLk0wzSdJ4nM1kYKT+hf5MnPIrV73FfCgKHVa+56eFS5exQOm4bzfWzhK
+ 5m36OOiwe87eNtWUORcpcQ55ROUpYYXP5c1oN6JIdxMYcQFPl2wEFVpZcJ5+rQXf7w4r
+ O7HQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797408724; x=1798013524;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=MR1yFAvI/mBKF+rmAlbvbfqzccZZfoPN7xTGC8q60NE=;
+ b=vv/WtPhzORbXqUXz0SMS8P/MbS9gBzKcK1qZOWB4TN32vx+VOpVwxfKWiN9AWz1LQA
+ P9GFyi6TT+EMv2WcU0HplTQMo3LON9U7utm3i61EvVZIcuaVLk+2W7wAW5e9es3ErGqb
+ m3ZEYSOfETyYQ8764SzKBi+cNYm/H7QxjdL9TIQXswF81XbyON7NMPInAXuoAtMxhoOh
+ U2DQ/FTEDiksQpkQKxjVmhsfrfqAytUGMpPRPSzHhGknuhC4mz08rVXD9fAZTC0Q1F1g
+ O1v1g32Hh4DfpEQ1QrQoqYj/U4oFwamWJf45nOF/1oXYygz4BfhWwPXdEwxNyOQ0ckr8
+ 2vKQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFodudvaUJPdxPTrqt85dhKKgY4by3JZKzdJ1zdTWOCdv0gW0WLRMeqU6qbXAqfTP2DcmDtp7HzOw0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF0p9F40+p3BjbpCdIn/q9VGEhFc5WXKSukPRbjNF7ZVyOUUxfk
+ Tucy9a8SjWhT5muDkH+DqJ8J33dWdRDpVs3escRHtD0AWn5P5t3IZrsQrAlIraCS
+X-Gm-Gg: AZFdTZeAwt6PsJ7hcwTO1RiNBOXCpkH+FDoHtmxPYhNkLrTHMQOiBc0vSin4PvLu+Sb
+ 5b0O97YzhQwgiXQe2dby43llOtsHPsAGenlmQcFv/zIn9qflLPRY2T2kmkvyhXtEz39+/5hLKz4
+ 1KWa3vo+cKHRNw2zKGPcWrDvgyjMMZfVJDyW1rxfuYj5jhTRYqXQQHHtYuT3x7g+FdRKTe9Puz+
+ F4YzTzn9EBLu9ahPbyMBv6H+b3vY8J+uBMn4IJa8Tzi4MnDLriKFuzqyprE6TAi3jGsZ+jghYPi
+ KCS/ZXGpXGJc3dUpigVgMz2ipCeXMwnOoOSOCfQEv4HV5l80FPEc59X1mtltt+oNfgnat/IruiU
+ 9J51AcFgyj7UZ+94aw1WDO0UdcbfCHsn83106pK+v+Nmc9K3CKMIwwSEPr9f/EI3TklWWHrN+7k
+ xPo3VDsNw+vqKtYqCR+yDbP4BJZpAlvZZAx4ddw4dUzEasTVAcw4Fanf6G+Ei2teew/f9m31tFt
+ Fu6EX5qJ+rypMaA+XTjURoagmBCMCuSO/uPnugeibroC1jI5KrVtuKgZ9fvMlqPw/o+amrJQdXj
+ pYf+WIYnhg//fOrTJ3pYey+WAE+02Pqv3XB7NgJnW+FKldCNsMxU3XTpJ5XUGuRf9Om9TiSL0Pa
+ DJU8xQPbPt2m8QPo9YCj6
+X-Received: by 2002:a05:6000:2403:b0:4ce:f18a:4888 with SMTP id
+ ffacd0b85a97d-4ea7f760effmr2375206f8f.40.1797408712469; 
+ Wed, 16 Dec 2026 00:11:52 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5be5c76csm3789773f8f.28.2026.12.16.00.11.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 00:11:52 -0800 (PST)
+From: MidG971 <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
+ joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ chaoyi.chen@rock-chips.com, xxm@rock-chips.com, gahing@gahingwoo.com,
+ Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH 09/13] accel: rocket: Keep the IOMMU domain attached across
+ jobs
+Date: Wed, 16 Dec 2026 09:11:39 +0100
+Message-Id: <20261216081143.2332759-11-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD33x3RRyJriTJhPA--.61231S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtFWxXw1UGFy7GFyDWF4xtFb_yoW3ZrW7pF
- W8Wa98tFWDZF17W3WFq3WDZr1ay3yxX3yxtw1akryDWa45Zr9Ivr95Jw10vF97WrZ7CF4x
- AFZrWa95ua1qvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbtxhUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hRqumsiR9TdUQAA38
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,232 +94,189 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both xgpu_ai_mailbox_trans_msg() and xgpu_nv_mailbox_trans_msg() clear
-TRN_MSG_VALID and spin in an unbounded while (trn) loop until
-TRN_MSG_ACK deasserts. When the PCIe device is hot-unplugged, register
-reads return 0xff so trn stays asserted, hanging teardown callers such
-as amdgpu_virt_request_full_gpu(adev, false) and any bad-page work
-synchronously canceled during device removal. xgpu_ai_mailbox_trans_msg()
-has no early exit on disconnect or timeout at all, and
-xgpu_nv_mailbox_trans_msg() only exits on 0xFFFFFFFF in RCV_DW0 or
-IDH_RAS_ERROR_DETECTED, which fails if the PF leaves TRN_MSG_ACK
-asserted while the device is still responsive or if RCV_DW0 differs.
+From: Midgy BALON <midgy971@gmail.com>
 
-Split the pre-send ACK-clear wait into
-xgpu_{ai,nv}_mailbox_wait_ack_clear() and the transmit/poll_ack() step
-into xgpu_{ai,nv}_mailbox_send_msg() while keeping
-xgpu_{ai,nv}_mailbox_trans_msg() invoking both for .trans_msg and
-ready_to_reset(). In wait_ack_clear(), exit immediately with -ENODEV when
-pci_dev_is_disconnected(adev->pdev) is true and bound the ACK-clear wait
-with AI/NV_MAILBOX_POLL_ACK_TIMEDOUT returning -ETIME (matching other
-mailbox timeouts and avoiding AMDGPU_RETRY_SRIOV_RESET() retries). Abort
-xgpu_{ai,nv}_send_access_requests*() early on -ENODEV or -ETIME from
-wait_ack_clear() while preserving the existing post-send poll_ack()
-"continue" fallback.
+Re-attaching the IOMMU domain on every job toggles the rk_iommu
+stall/reset handshake on an idle NPU MMU, which is slow and noisy, so
+attach the job's domain only when it differs from the one already
+attached, and keep it attached across jobs.
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Caching the raw struct iommu_domain pointer is not safe, though: the
+domain is freed by rocket_vm_destroy() when the last reference on the
+VM goes away (typically when the client closes its DRM fd), which can
+happen while the core still has the domain attached, leaving a
+dangling pointer in the core and in the rk_iommu (use-after-free on
+the next attach/detach, plus the WARN_ON in rk_iommu_domain_free()).
 
-Fixes: 48527e5296ed ("drm/amdgpu: refactoring mailbox to fix TDR handshake bugs(v2)")
-Fixes: 3636169cc0e1 ("drm/amdgpu: Add SRIOV mailbox backend for Navi1x")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+So cache the struct rocket_vm pointer instead and hold a kref
+reference on it for as long as its domain is attached: take the
+reference after a successful iommu_attach_group() and drop it right
+after every iommu_detach_group() (domain switch, job timeout reset,
+and core teardown), clearing the cached pointer at the same time
+so a failed re-attach cannot leave a stale entry.
+
+Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
-v2 -> v3:
-- Return -ETIME instead of -ETIMEDOUT on TRN_MSG_ACK clear timeout,
-  matching all other mailbox timeouts and avoiding
-  AMDGPU_RETRY_SRIOV_RESET() retries (Emily Deng).
-- Split xgpu_{ai,nv}_mailbox_wait_ack_clear() and
-  xgpu_{ai,nv}_mailbox_send_msg() so xgpu_{ai,nv}_send_access_requests*()
-  aborts early on pre-send -ENODEV or -ETIME without altering the
-  existing post-send poll_ack() "continue" fallback (Emily Deng).
+ drivers/accel/rocket/rocket_core.c | 14 +++++++++++-
+ drivers/accel/rocket/rocket_core.h |  8 +++++++
+ drivers/accel/rocket/rocket_drv.h  |  6 +++++
+ drivers/accel/rocket/rocket_job.c  | 35 +++++++++++++++++++++++++-----
+ 4 files changed, 57 insertions(+), 6 deletions(-)
 
-v2: https://lore.kernel.org/r/20261215030755.276310-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261214132647.227888-1-zihengw03@163.com
- drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c | 47 +++++++++++++++++++++++----
- drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c | 43 +++++++++++++++++++++---
- 2 files changed, 78 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
-index e9e3bf792..fe36e1f52 100644
---- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
-@@ -126,27 +126,44 @@ static int xgpu_ai_poll_msg(struct amdgpu_device *adev, enum idh_event event)
- 	return -ETIME;
+diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+index 1d96db868..229f13d29 100644
+--- a/drivers/accel/rocket/rocket_core.c
++++ b/drivers/accel/rocket/rocket_core.c
+@@ -12,6 +12,7 @@
+ #include <linux/reset.h>
+ 
+ #include "rocket_core.h"
++#include "rocket_drv.h"
+ #include "rocket_job.h"
+ 
+ int rocket_core_init(struct rocket_core *core)
+@@ -102,9 +103,20 @@ void rocket_core_fini(struct rocket_core *core)
+ {
+ 	pm_runtime_dont_use_autosuspend(core->dev);
+ 	pm_runtime_disable(core->dev);
++
++	/*
++	 * Stop the scheduler before tearing down the IOMMU so an in-flight
++	 * job can no longer touch the (about to be detached) domain.
++	 */
++	rocket_job_fini(core);
++
++	if (core->attached_vm) {
++		iommu_detach_group(NULL, core->iommu_group);
++		rocket_vm_put(core->attached_vm);
++		core->attached_vm = NULL;
++	}
+ 	iommu_group_put(core->iommu_group);
+ 	core->iommu_group = NULL;
+-	rocket_job_fini(core);
  }
  
--static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
--	      enum idh_request req, u32 data1, u32 data2, u32 data3)
-+static int xgpu_ai_mailbox_wait_ack_clear(struct amdgpu_device *adev)
- {
--	u32 reg;
--	int r;
-+	unsigned long end = jiffies + msecs_to_jiffies(AI_MAILBOX_POLL_ACK_TIMEDOUT);
- 	uint8_t trn;
+ void rocket_core_reset(struct rocket_core *core)
+diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+index 2fd114adb..f950af2e6 100644
+--- a/drivers/accel/rocket/rocket_core.h
++++ b/drivers/accel/rocket/rocket_core.h
+@@ -12,6 +12,8 @@
  
- 	/* IMPORTANT:
- 	 * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
- 	 * and with host's RCV_MSG_ACK cleared hw automatically clear host's RCV_MSG_ACK
- 	 * which lead to VF's TRN_MSG_ACK cleared, otherwise below xgpu_ai_poll_ack()
--	 * will return immediatly
-+	 * will return immediately
+ #include "rocket_registers.h"
+ 
++struct rocket_vm;
++
+ /**
+  * struct rocket_soc_data - per-SoC configuration data
+  * @num_cores: Number of NPU cores in this SoC.
+@@ -63,6 +65,12 @@ struct rocket_core {
+ 	struct reset_control_bulk_data resets[2];
+ 
+ 	struct iommu_group *iommu_group;
++	/*
++	 * VM whose IOMMU domain is currently attached to this core.  A
++	 * reference on the VM is held for as long as its domain is attached,
++	 * so the domain cannot be freed under us when a client closes its fd.
++	 */
++	struct rocket_vm *attached_vm;
+ 
+ 	struct mutex job_lock;
+ 	struct rocket_job *in_flight_job;
+diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
+index 7069ececf..9dc11227b 100644
+--- a/drivers/accel/rocket/rocket_drv.h
++++ b/drivers/accel/rocket/rocket_drv.h
+@@ -6,6 +6,7 @@
+ 
+ #include <drm/drm_mm.h>
+ #include <drm/gpu_scheduler.h>
++#include <linux/kref.h>
+ 
+ #include "rocket_device.h"
+ 
+@@ -31,4 +32,9 @@ struct rocket_file_priv {
+ struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
+ void rocket_vm_put(struct rocket_vm *vm);
+ 
++static inline void rocket_vm_hold(struct rocket_vm *vm)
++{
++	kref_get(&vm->kref);
++}
++
+ #endif
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 9bc66dbdc..41c4065c4 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -11,6 +11,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/overflow.h>
+ #include <linux/iommu.h>
++#include <linux/kref.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ 
+@@ -349,9 +350,26 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
+ 	if (ret < 0)
+ 		goto err_put_fences;
+ 
+-	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
+-	if (ret < 0)
+-		goto err_put_pm;
++	/*
++	 * Keep the domain attached across jobs; re-attach only on change,
++	 * to avoid the rk_iommu stall handshake on every job.  Hold a VM
++	 * reference while attached so fd close cannot free the domain
++	 * underneath us.
++	 */
++	if (core->attached_vm != job->vm) {
++		if (core->attached_vm) {
++			iommu_detach_group(NULL, core->iommu_group);
++			rocket_vm_put(core->attached_vm);
++			core->attached_vm = NULL;
++		}
++
++		ret = iommu_attach_group(job->vm->domain, core->iommu_group);
++		if (ret < 0)
++			goto err_put_pm;
++
++		rocket_vm_hold(job->vm);
++		core->attached_vm = job->vm;
++	}
+ 
+ 	scoped_guard(mutex, &core->job_lock) {
+ 		core->in_flight_job = job;
+@@ -388,7 +406,6 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+ 				return;
+ 			}
+ 
+-			iommu_detach_group(NULL, core->iommu_group);
+ 			dma_fence_signal(core->in_flight_job->done_fence);
+ 			pm_runtime_put_autosuspend(core->dev);
+ 			core->in_flight_job = NULL;
+@@ -434,7 +451,15 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
  	 */
- 	do {
-+		if (pci_dev_is_disconnected(adev->pdev))
-+			return -ENODEV;
-+
- 		xgpu_ai_mailbox_set_valid(adev, false);
- 		trn = xgpu_ai_peek_ack(adev);
- 		if (trn) {
-+			if (time_after(jiffies, end)) {
-+				dev_err(adev->dev,
-+					"TRN_MSG_ACK did not clear in %d msec\n",
-+					AI_MAILBOX_POLL_ACK_TIMEDOUT);
-+				return -ETIME;
-+			}
- 			dev_err_ratelimited(adev->dev, "trn=%x ACK should not assert! wait again !\n", trn);
- 			msleep(1);
- 		}
--	} while(trn);
-+	} while (trn);
-+
-+	return 0;
-+}
-+
-+static int xgpu_ai_mailbox_send_msg(struct amdgpu_device *adev,
-+				    enum idh_request req, u32 data1,
-+				    u32 data2, u32 data3)
-+{
-+	u32 reg;
-+	int r;
+ 	rocket_core_reset(core);
  
- 	reg = RREG32_NO_KIQ(SOC15_REG_OFFSET(NBIO, 0,
- 					     mmBIF_BX_PF0_MAILBOX_MSGBUF_TRN_DW0));
-@@ -173,12 +190,28 @@ static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
- 	return r;
- }
+-	iommu_detach_group(NULL, core->iommu_group);
++	/*
++	 * The reset wipes the IOMMU page-table base, so drop the attached
++	 * domain to force the next job to re-attach and reprogram it.
++	 */
++	if (core->attached_vm) {
++		iommu_detach_group(NULL, core->iommu_group);
++		rocket_vm_put(core->attached_vm);
++		core->attached_vm = NULL;
++	}
  
-+static int xgpu_ai_mailbox_trans_msg(struct amdgpu_device *adev,
-+				     enum idh_request req, u32 data1,
-+				     u32 data2, u32 data3)
-+{
-+	int r = xgpu_ai_mailbox_wait_ack_clear(adev);
-+
-+	if (r)
-+		return r;
-+
-+	return xgpu_ai_mailbox_send_msg(adev, req, data1, data2, data3);
-+}
-+
- static int xgpu_ai_send_access_requests(struct amdgpu_device *adev,
- 					enum idh_request req)
- {
- 	int r;
- 
--	xgpu_ai_mailbox_trans_msg(adev, req, 0, 0, 0);
-+	r = xgpu_ai_mailbox_wait_ack_clear(adev);
-+	if (r == -ENODEV || r == -ETIME)
-+		return r;
-+
-+	xgpu_ai_mailbox_send_msg(adev, req, 0, 0, 0);
- 
- 	/* start to check msg if request is idh_req_gpu_init_access */
- 	if (req == IDH_REQ_GPU_INIT_ACCESS ||
-diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
-index f6e99b07c..cd0d71737 100644
---- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
-@@ -151,30 +151,47 @@ static int xgpu_nv_poll_msg(struct amdgpu_device *adev, enum idh_event event)
- 	return -ETIME;
- }
- 
--static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
--	      enum idh_request req, u32 data1, u32 data2, u32 data3)
-+static int xgpu_nv_mailbox_wait_ack_clear(struct amdgpu_device *adev)
- {
--	int r;
-+	unsigned long end = jiffies + msecs_to_jiffies(NV_MAILBOX_POLL_ACK_TIMEDOUT);
- 	uint8_t trn;
- 
- 	/* IMPORTANT:
- 	 * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
- 	 * and with host's RCV_MSG_ACK cleared hw automatically clear host's RCV_MSG_ACK
- 	 * which lead to VF's TRN_MSG_ACK cleared, otherwise below xgpu_nv_poll_ack()
--	 * will return immediatly
-+	 * will return immediately
- 	 */
- 	do {
-+		if (pci_dev_is_disconnected(adev->pdev))
-+			return -ENODEV;
-+
- 		if (xgpu_nv_rcvd_ras_intr(adev))
- 			return -EBUSY;
- 
- 		xgpu_nv_mailbox_set_valid(adev, false);
- 		trn = xgpu_nv_peek_ack(adev);
- 		if (trn) {
-+			if (time_after(jiffies, end)) {
-+				dev_err(adev->dev,
-+					"TRN_MSG_ACK did not clear in %d msec\n",
-+					NV_MAILBOX_POLL_ACK_TIMEDOUT);
-+				return -ETIME;
-+			}
- 			dev_err_ratelimited(adev->dev, "trn=%x ACK should not assert! wait again !\n", trn);
- 			msleep(1);
- 		}
- 	} while (trn);
- 
-+	return 0;
-+}
-+
-+static int xgpu_nv_mailbox_send_msg(struct amdgpu_device *adev,
-+				    enum idh_request req, u32 data1,
-+				    u32 data2, u32 data3)
-+{
-+	int r;
-+
- 	dev_dbg(adev->dev, "trans_msg req = 0x%x, data1 = 0x%x\n", req, data1);
- 	WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW0, req);
- 	WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW1, data1);
-@@ -192,6 +209,18 @@ static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
- 	return r;
- }
- 
-+static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
-+				     enum idh_request req, u32 data1,
-+				     u32 data2, u32 data3)
-+{
-+	int r = xgpu_nv_mailbox_wait_ack_clear(adev);
-+
-+	if (r)
-+		return r;
-+
-+	return xgpu_nv_mailbox_send_msg(adev, req, data1, data2, data3);
-+}
-+
- static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *adev,
- 			enum idh_request req, u32 data1, u32 data2, u32 data3)
- {
-@@ -207,7 +236,11 @@ static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *adev,
- 		goto out;
- 	}
- 
--	r = xgpu_nv_mailbox_trans_msg(adev, req, data1, data2, data3);
-+	r = xgpu_nv_mailbox_wait_ack_clear(adev);
-+	if (r == -ENODEV || r == -ETIME)
-+		goto out;
-+	if (!r)
-+		r = xgpu_nv_mailbox_send_msg(adev, req, data1, data2, data3);
- 	if (r == -EBUSY) {
- 		dev_warn(adev->dev, "Ras interrupt detected, dropping request 0x%x\n", req);
- 		goto out;
-
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+ 	if (put_job_ref)
+ 		pm_runtime_put_autosuspend(core->dev);
 -- 
-2.43.0
+2.39.5
 
