@@ -2,71 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C484E606A331
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9195D606A32D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:08:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CF0tiGZw
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kCdFc3Hw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 35215112B0E;
-	Wed, 16 Dec 2026 17:01:45 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E93A5112B27
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:01:37 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 5AF724E419EC;
- Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 21C0E60887;
- Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id CA925103C1F9F; Wed, 16 Dec 2026 18:01:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797440493; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=Qy/pGK8CIk/A7d2YtnRr+44U/3KBmtOgtKtYOp+MMcY=;
- b=CF0tiGZwHWkUI9imjcoTJThMw/U1Asl6G/VEKLPB2s/bTIx5407HgD9oxM2P1UbWVUT/P8
- LJekl/56u8CgKhAEtkTaSeshLXFjtBGe2I8LUTQf8K4+TrThVKNPDXS6X+Yx33W3xA6GZZ
- oirsPkj+KZYkq9OyN+BDv1pk+d3bpMVvF/2gAzGCOmSryzAdQePtSoHVybQ2wFDrg6yOci
- kV2OgvtNAGm3ouJrHWuOS+eZkwgS29WA7wGp/2aPbDEqMcx7s9MwcwbMXO1tS9JPsKO63F
- agsi0LU1EcgaULHDWD3Li7V3n4OASrHMJXM1CBVF7UcCSAQe3X0a+Em9H1eJUQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset
- handles only on success
-Date: Wed, 16 Dec 2026 18:01:19 +0100
-Message-ID: <q4AqVlWFShyPT7omRhD7xg@bootlin.com>
-In-Reply-To: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
- <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EBDE610EE25;
+	Wed, 16 Dec 2026 17:08:15 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id AC8BC10EE28;
+ Wed, 16 Dec 2026 17:08:09 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 524D0143D;
+ Wed, 16 Dec 2026 09:08:06 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6CAB23F632;
+ Wed, 16 Dec 2026 09:08:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797440889; bh=bFzNXmp8YVAQuZncd0Si9shaH67Trq6Tj6x13o7kWIQ=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=kCdFc3HwlOZ7cvfSnmiAO55IAh30Dw2f0ZWmb3HEAPzFPi7XS4WW999ACIFhhwuuv
+ ufoDXuK7yOmpGLYcwPcuceDNIf78rnMRXjPgopaJd2XEQ4dwJxBp0pnVAXlUS/A1SY
+ R6++rqa68yIDWkhsBoNQdmTfpBIqGG7JwozFl7e4=
+Message-ID: <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
+Date: Wed, 16 Dec 2026 17:08:05 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ hanindhito@bagus.my.id, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+ <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,89 +56,91 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 5:39=E2=80=AFPM, Philipp Zabel wrote:
-> On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
-> > On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
-> > > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
-> > > > Retrieve clock and reset handles into local variables in tp_of_get_=
-clk()
-> > > > and tp_of_get_reset(), and store them in tp_data only after a succe=
-ssful
-> > > > lookup. A failed lookup then leaves the corresponding zero-initiali=
-zed
-> > > > field NULL instead of storing an error pointer, simplifying subsequ=
-ent
-> > > > error handling.
-> > > >=20
-> > > > No functional change intended.
-> > > >=20
-> > > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > > > ---
-> > > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++--=
-=2D-----------
-> > > >  1 file changed, 23 insertions(+), 19 deletions(-)
-> > > >=20
-> > > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/ph=
-y/cadence/phy-cadence-torrent.c
-> > > > index 05ebed86c5db..62fc47e15de7 100644
-> > > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *=
-tp_data)
-> > > >  static int tp_of_get_reset(struct tp_data *tp_data)
-> > > >  {
-> > > >  	struct device *dev =3D tp_data->dev;
-> > > > +	struct reset_control *rst;
-> > > > =20
-> > > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(de=
-v, 0);
-> > > > -	if (IS_ERR(tp_data->phy_rst)) {
-> > > > -		dev_err(dev, "%s: failed to get reset\n",
-> > > > -			dev->of_node->full_name);
-> > > > -		return PTR_ERR(tp_data->phy_rst);
-> > > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
-> > >=20
-> > > Is there a reason this reset control is not requested by its name
-> > > "torrent_reset"?
-> >=20
-> > Hello, yes, it is simply for compatibility reasons. In most device
-> > trees, the reset has no name since it is the only reset. Only the device
-> > trees with "torrent_reset" and "torrent_apb" resets have names specifie=
-d.
->=20
-> Makes sense, thanks. Could you replace this with:
->=20
-> 	rst =3D devm_reset_control_get_exclusive(dev, NULL);
->=20
-> ? It maps to the same call:
->=20
-> 	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
->=20
-> I'd like to remove the _by_index() API once all users are moved away
-> from it.
+On 16/12/2026 12:14 pm, Christian König wrote:
+> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+>>
+>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+>> unless swiotlb bounce buffering is used. The segment size limit that
+>> drivers set with dma_set_max_seg_size() is not used, so physically
+>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+>>
+>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+>> padding that iommu_dma_map_sg() adds for the segment boundary can
+>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+>> itself [1].
+>>
+>> Use the smaller of the two limits, min_not_zero() of
+>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+>> the same code in videobuf2 [2].
+>>
+>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>> can have more and smaller segments than before.
+> 
+> Yeah that is clearly a no-go.
+TBH, for the regularity with which this seems to come up, if we don't
+anticipate any real DRM device having the DMA limitations of a 1990s ATA
+controller, I wonder whether we shouldn't just do something like the
+below...
 
-I may have spoken too soon: I was convinced that `reset-names` was
-optional in the past.
-
-In v5.10, commit 4feac940ec14 ("dt-bindings: phy: cdns,torrent-phy: add
-reset-names") made reset-names a required property, and every Torrent PHY
-node in the upstream device trees, all added after this commit, declares
-the "torrent_reset" reset.
-
-So I will get the reset by name in v4 since it is cleaner and it is not
-going to break any user.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Cheers,
+Robin.
 
 
+diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+index 0cdc606af8d1..d52be252fc31 100644
+--- a/drivers/gpu/drm/drm_drv.c
++++ b/drivers/gpu/drm/drm_drv.c
+@@ -29,6 +29,7 @@
+  #include <linux/bitops.h>
+  #include <linux/cgroup_dmem.h>
+  #include <linux/debugfs.h>
++#include <linux/dma-mapping.h>
+  #include <linux/export.h>
+  #include <linux/fs.h>
+  #include <linux/module.h>
+@@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
+  	kfree(name);
+  }
+  
++/* Drivers forgetting to set max_seg_size is a common issue */
++static void drm_dev_check_dma_parms(struct device *dev)
++{
++	size_t sz;
++
++	if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
++		return;
++
++	sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
++	if (sz == SZ_64K)
++		return;
++
++	dma_set_max_seg_size(dev, sz);
++	dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
++}
++
+  /**
+   * drm_dev_register - Register DRM device
+   * @dev: Device to register
+@@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
+  	drm_panic_register(dev);
+  	drm_client_sysrq_register(dev);
+  
++	drm_dev_check_dma_parms(dev->dev);
++
+  	DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
+  		 driver->name, driver->major, driver->minor,
+  		 driver->patchlevel,
 
