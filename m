@@ -2,91 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C394606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA48F606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:53:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1sB5DHx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/+tU0gD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC44010E10A;
-	Wed, 16 Dec 2026 03:49:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19A7910E2D9;
+	Wed, 16 Dec 2026 03:52:53 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7FEEC10E10A;
- Wed, 16 Dec 2026 03:49:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A42010E323;
+ Wed, 16 Dec 2026 03:52:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 359624461F;
- Wed, 16 Dec 2026 03:49:13 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2ED3B44E8E;
+ Wed, 16 Dec 2026 03:52:47 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797392953;
- b=sGM0YuAZv8/yUup4PYUsVELP8Q5yOHAatDBLY8jBpUzIKiU/s8VNpo/yTozUNZCUXHpM
- lBQ7lJF/osLKlS92zL/XLu+muj7WLyT95M/tGvgO0nFV2XULX7DaW8jGJSwFsC7m7qpJ3
- I3IvKxcu97ih6/7qGhT184ULCthP+YmLmCjxfFKSwrjy7Bg1e2MvAULBfhqQRkduEH4F1
- aQpHFLCNW2wTwY3bNGJEXkNKQ2CgV0y6N5QzzLY8R79cy7iW5WKojFIlXB7Vx0BLlTrdZ
- AfolsH/R03nuP2vvQ4AXGJiMp5+K/MdnreZsy87kW1ZWMOcsZ1hTJ1UFnWdvCbYfXNg==
+ t=1797393167;
+ b=mUruvVbT09mPiLiiQ58OD5QYld/RH4omUn8FNmZ3KbJ+FbeNKdhWSjrcIT+DIRVil+GH
+ kfErveKBvYBBHJ3Dv/KRBRW3lCRzbEjy0JktlVx28wl2cF5zvj/l5wMtq2jWzTwcQOYKf
+ 7wHUdTUytgdZ9l/9OkqWAKULqVhIZylW5dRohZ6L5qA6ekVUK18E/aMOEAjQNmTMKJeMO
+ cLYYqgYuvfUbpdfix1baZ7u25Dj9KibIIdQQ4MCrwSlLdeVLTocaF/5SI/GOxVZ7SvoTA
+ KiGhP3GlhcdU/kcYfP8dLgRkmiAnJusL0QdtuArNodL9smAL6xdxCBdmms4BjhehofQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797392953;
+ c=relaxed/relaxed; t=1797393167;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=FFF9bd1vkQC+PvKOcWwHLGx3KhCQZZip0mP33w6pil0=;
- b=hljUBXkwKFGP4YbkjIqzzERRHtmASBDEPYSRKHxnb+GH49f+9W+D7FHwZGn/oRo6ccmy
- hz/btprvGIQAE+DzEq8cAyQDkWurXo1cDlP3Fpu0Au6HJ/xe+0nVRPxW5uN3+gopw6ZNP
- 5mwiPEWnrIaYEUq6i5faLKKJ7EhFUMD6T8F59OTqVYzc8BpDe0MUf1fbaFCx67r7f7MfW
- kHGny8pjyrI3GgmJ/KPcEEbA46rEt9Ei6JUMoNSQHHKW+WoEqQUABv0YIeZLxsUhaY+EA
- t9zTPJyhHwA7rxTw2xb5pbZzA2aVFJk9Ru/POVxPrmQ7hiPCJQX0i8Qaes6lHc/U7dw==
+ bh=fpyYDMaNpDn3XnR3JO878e9Ydd5J504jfsF4C5SKn2Y=;
+ b=zeomqVXNVBYtF4M6d9PlTJxCdk5MFNUYb1cWcu1Qi/GgO1BsSlQ4KzfL4MAv/95vJFbs
+ kGc+IuZrE7kfNYKcLk6jXWzFXACRVSJw+JNjTuPczJ32I5TVWuUZfuKKFS4vHX0tVKObT
+ BoPaSesvznXXNQMwyZFYXXUDdFnKKQSnWXmoBEGMfnN/jhe+goFbn3mMP5CGib8Vj/4IP
+ Q1fQgm0ni9AEqxgcpvCx1jo1Gcrg0fr1SAsMGAb7X0QJ7fB6OZli6ZMbKntkeeI0RqLi7
+ TNGD+nh4R4b9qHxpYrSCmbgUm3lLHhX5ZP9c09763yyeU6iVnS1bciJzfhaoa32vUiw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 7D65B1F01562;
- Wed, 16 Dec 2026 03:49:12 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 22F1B1F01565;
+ Wed, 16 Dec 2026 03:52:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797392953;
- bh=FFF9bd1vkQC+PvKOcWwHLGx3KhCQZZip0mP33w6pil0=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=C1sB5DHx2n2GXmu3nih1T0nsUHOBUEHextrJjI0//xQo7rliSEAxhAjdSHRUmBop0
- IOpJhY/PehnKoSWgM2OvWP06+n6KgGYhZm1dyomR5msy8JmUyr2q8Qd9DdMVygLh2K
- Gnvn5JChU92YGNbaVPap43an7JYCq2HzZR/+VgAgck23u2NB8OSDYdta+8O0qogwRv
- JnOwdQjsZ64ZLfFb1aMZmuzqUJFOhhW73/Fn2iDlzIxw7GJLoMXGXSsylzp2+NASHs
- lnZJfU6HiX6RYyDCVpzVUPen0cN36YJJ0aPjxfJtbRj8uqSvBHjr/dt+F1hQJ+nosX
- 2uczYngionaUg==
+ s=k20260515; t=1797393167;
+ bh=fpyYDMaNpDn3XnR3JO878e9Ydd5J504jfsF4C5SKn2Y=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=I/+tU0gDtfOjGZYfeuLHbVSuPj9T3Cl6NL61UH3+A4NJ7unFPwDlkkGYbF1b0tMYi
+ V9nK5N7Zc+IdFlFhTLFR/I+CGE3WYcGBosfhcQriV54A6u6DLSozq5nkdivkmdDBjJ
+ Bgowf3SKcTW+0bUu7l3g5ctC+sZegNOrha5nMQux5WqJdSoAeK6ZCHRJ9MdzmUVgJ3
+ xSd7jqBsgBr2lB31roFfFYwuT8XQzu+wWFV45rjnx0PHTWBOf9VAFLQ69LZGBmbYjl
+ rsmA7/tFkTGM3+8vJbrQAY5hoatlqdKXdQybx0mWfVKtpKs0gyN/6bR6RymAY588bK
+ FtBybanDZK94w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id CEEA9544B4;
- Wed, 16 Dec 2026 03:49:11 +0000 (UTC)
-From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
-Date: Wed, 16 Dec 2026 03:49:12 +0000
-Subject: [PATCH] drm/prime: Respect the max segment size in
- drm_prime_pages_to_sg()
+ by lkml.kernel.org (Postfix) with ESMTP id A7ACB544CE;
+ Wed, 16 Dec 2026 03:52:45 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Date: Tue, 15 Dec 2026 22:50:10 -0500
+Subject: [PATCH v6 2/5] drm/amd/pm: keep smu8 sclk level lookups within the
+ enabled levels
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
-X-B4-Tracking: v=1; b=H4sIADcKImsC/yXMQQqDQAxA0atI1g04wxjEq4gLdaKNMCpJWwTx7
- p3a5Vv8f4KxChs0xQnKHzHZ1gz3KGB89uvMKDEbfOnJeUcYNeGukhhTf6DxjKEO0xCJKioD5G5
- XnuS4n233t72HhcfXbwTX9QWzF1FBdQAAAA==
-X-Change-ID: 20261216-drm-prime-max-seg-484fbd665604
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Robin Murphy <robin.murphy@arm.com>, 
- Bagus Hanindhito <hanindhito@bagus.my.id>
+Message-Id: <20261215-smu8-overdrive-v6-2-0182380f79f6@etsu.edu>
+References: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
+In-Reply-To: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797392951; l=3438;
- i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
- bh=Qb4b0MTdoqja1HaJ6Zp9UQh0CAyrPuN44LcM3BdhhNg=;
- b=kE9v7BPZWtAeHSkPqLdBT3IRLNCWhfOn9Ek60QzbZC2K9KxSde0m21zTUXu8mhPOi9EZAISqv
- VeWFnrF/TgUDDxgl07qE64ggxzbow3POA4hCIUL9cTjQJP9m7a2luQ0
-X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
- pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
-X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
- auth_id=1807
-X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797393164; l=2910;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=L+T/LiuSw+6NIpt2sQLzfRa4fsN3FUAX/QLvPh4qTVE=;
+ b=cK3Uxi9MzIdOq7/2lx3N/MQCMmO3p6HWOG0hNCOitEKB1cgBpKq5VCnbMH3a9mIPb+lw3Stnz
+ jKCTvqNtTF9D1snbpRS5tynVY3x9D5knqf0gOLkq0Kbj2qhIRVSg07O
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,98 +96,94 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hanindhito@bagus.my.id
+Reply-To: hornejd@etsu.edu
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+From: Joshua Horne <hornejd@etsu.edu>
 
-drm_prime_pages_to_sg() limits the segments of the sg table it builds
-with dma_max_mapping_size(). That is the largest mapping the DMA backend
-can handle, and the direct and IOMMU backends return SIZE_MAX for it
-unless swiotlb bounce buffering is used. The segment size limit that
-drivers set with dma_set_max_seg_size() is not used, so physically
-contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+smu8_get_sclk_level() turns a clock into the index of an sclk level for
+the SMU. It searches the whole VBIOS dependency table, which can list
+more levels than the SMU enables (PPSMC_MSG_GetMaxSclkLevel), so a clock
+above the highest enabled level selects a level the SMU does not enable.
 
-xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
-padding that iommu_dma_map_sg() adds for the segment boundary can
-overflow the 32-bit sg->length. Its dma-buf exports of system memory
-BOs did not get the limit, and a second GPU behind an IOMMU failed to
-import BOs larger than 4 GiB. A pending xe fix builds that sg table
-itself [1].
+The clocks looked up stay within the enabled levels as long as those
+keep their VBIOS clocks: DC rounds the display's minimum engine clock up
+to one of the levels it gets from smu8_get_clock_by_type(), which
+reports only the enabled ones. Overdrive support for smu8, which follows
+in this series, can lower the enabled levels, and DCE 11.0 reads the
+levels only once, when its resources are constructed. Search only the
+enabled levels, so that the hidden levels never take part in a lookup.
 
-Use the smaller of the two limits, min_not_zero() of
-dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
-the same code in videobuf2 [2].
+This needs "drm/amd/pm: keep smu8 sclk level lookups within the table".
 
-Drivers that do not call dma_set_max_seg_size() get the default limit
-of 64 KiB, which is also the PCI default, so their exported sg tables
-can have more and smaller segments than before.
-
-[1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-1-bfeb50d8494d@bagus.my.id/
-[2] https://lore.kernel.org/all/deb735ce-7de1-e59a-9de4-1365b374b417@arm.com/
-
-Suggested-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
 ---
-Matt suggested this as a follow-up to the xe dma-buf fix [1], which
-works around the same problem inside xe.
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Tested on two Arc Pro B70 GPUs with the Intel IOMMU in DMA translation
-mode: a drm-tip kernel with this patch, but without the xe fix, imports
-host buffers of 1 GiB, 4 GiB + 4 MiB, 8 GiB and 12 GiB on the second
-GPU, and the copies to and from them are correct, with no DMAR errors.
-Without either patch, the 8 GiB import hangs in VM_BIND.
-
-Two notes on the effect on other drivers:
-
-- amdgpu, i915, msm, panthor and vmwgfx set the limit to UINT_MAX, so
-  their segments do not change.
-
-- Drivers that use this helper without calling dma_set_max_seg_size(),
-  for example radeon and nouveau, now get 64 KiB segments.
-
-[1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id/
----
- drivers/gpu/drm/drm_prime.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-index e27bda342..e35274db7 100644
---- a/drivers/gpu/drm/drm_prime.c
-+++ b/drivers/gpu/drm/drm_prime.c
-@@ -858,8 +858,17 @@ struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
- 	if (!sg)
- 		return ERR_PTR(-ENOMEM);
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+index 4fe4dd4ee007..0451988231fe 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -96,17 +96,30 @@ static uint32_t smu8_get_eclk_level(struct pp_hwmgr *hwmgr,
+ 	return i;
+ }
  
--	if (dev)
--		max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
-+	if (dev) {
-+		struct device *dma_dev = drm_dev_dma_dev(dev);
++static uint32_t smu8_get_max_sclk_level(struct pp_hwmgr *hwmgr);
 +
-+		/*
-+		 * Respect both the largest mapping the DMA backend can handle
-+		 * (limited when swiotlb bounces) and the segment size limit
-+		 * that the driver sets with dma_set_max_seg_size().
-+		 */
-+		max_segment = min_not_zero(dma_max_mapping_size(dma_dev),
-+					   (size_t)dma_get_max_seg_size(dma_dev));
-+	}
- 	if (max_segment == 0)
- 		max_segment = UINT_MAX;
- 	err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
+ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 				uint32_t clock, uint32_t msg)
+ {
+ 	int i = 0;
+ 	struct phm_clock_voltage_dependency_table *table =
+ 				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	uint32_t count;
++
++	/*
++	 * Select only levels that the SMU enables, as the VBIOS table can list
++	 * more. If smu8_get_max_sclk_level() returns 0, which only an SMU reply
++	 * of 0xffffffff causes, use the whole table, as smu8_init_sclk_limit()
++	 * does.
++	 */
++	count = min(table->count, smu8_get_max_sclk_level(hwmgr));
++	if (!count)
++		count = table->count;
+ 
+ 	switch (msg) {
+ 	case PPSMC_MSG_SetSclkSoftMin:
+ 	case PPSMC_MSG_SetSclkHardMin:
+-		for (i = 0; i < (int)table->count; i++) {
++		for (i = 0; i < (int)count; i++) {
+ 			if (clock <= table->entries[i].clk)
+ 				break;
+ 		}
+@@ -114,7 +127,7 @@ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 
+ 	case PPSMC_MSG_SetSclkSoftMax:
+ 	case PPSMC_MSG_SetSclkHardMax:
+-		for (i = table->count - 1; i >= 0; i--) {
++		for (i = count - 1; i >= 0; i--) {
+ 			if (clock >= table->entries[i].clk)
+ 				break;
+ 		}
+@@ -123,7 +136,7 @@ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 	default:
+ 		break;
+ 	}
+-	return clamp_t(int, i, 0, table->count - 1);
++	return clamp_t(int, i, 0, count - 1);
+ }
+ 
+ static uint32_t smu8_get_uvd_level(struct pp_hwmgr *hwmgr,
 
----
-base-commit: 49f94d85d71d12f81dd98decf285a86d757a41ab
-change-id: 20261216-drm-prime-max-seg-484fbd665604
-
-Best regards,
---  
-Bagus Hanindhito <hanindhito@bagus.my.id>
+-- 
+2.56.1
 
 
