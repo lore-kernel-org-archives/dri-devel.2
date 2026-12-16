@@ -2,45 +2,135 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6780B606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8063F606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJJx45HQ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RNLMPbMm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cn+HRK3k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C0FA010E0E1;
-	Wed, 16 Dec 2026 23:08:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9C1D110E0E1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:08:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 55A2041FE0;
- Wed, 16 Dec 2026 23:08:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24FA01F00936;
- Wed, 16 Dec 2026 23:08:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797462490;
- bh=HkpIz4SPNwn01T4NKhrCSePl148V3wK1gtRzSYJG1oo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FJJx45HQgabF4fd6gH5lRXmY5l4WABXbNbpGNzRL1/rbil+XfsXQhpnEUC2DzosuT
- lf7UeWYP8I0DaWjd0LQdKKaipsoy6m5sXlaMaPGcJUj0oKDI6bDTRsJAD9nBnxKYei
- Js968bfxkUlWBomEBD/BEY0hMtl9IbZahNWtu4PI7d3/DGWNHfiJu2ACL7HL0ji0uk
- Yx8bugSrooSzWYal9aKAHF1IZmMMPkQ+G+I6J6CS9ZeP2q8lvQ2asTRWDacRkFMLjC
- 4YajqcX0etptw5Ccirc+enwQAaZ5yHfHozW4VSsDkQQV2JMQ8Vb6sPZhmKYKvipIBN
- uZOIP5kShotyA==
-Message-ID: <sashiko-outbox-274149@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] drm/nouveau: don't wait for buffer idle on every
- move
-To: "Dave Airlie" <airlied@redhat.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-nouveau-bo-wait-v4-2-7674d52330ab@redhat.com>
-References: <20261217-nouveau-bo-wait-v4-0-7674d52330ab@redhat.com>
- <20261217-nouveau-bo-wait-v4-2-7674d52330ab@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 844A010E42B;
+	Wed, 16 Dec 2026 23:19:23 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F3F110E384
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:11 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BGK6v991411389
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=3ZNKHNk0cdKwtu/KUovopH
+ GB9r4vnKOMh+1LxZbncHU=; b=RNLMPbMmwhbQtiDWhVdQzRMZZ1dELP/3lBB/tS
+ RzEzoR0orAqvX3LJEo80k2WdO7YbxvyXhx0+U3mzxn7VmqOJlZT7mGYPJ6gwYp3g
+ y85X8rH3ucc3n4ALL5FMomUKRX9aZ8u8n5H686ZrJmdGh52ILa57iIMWJJWQRWKA
+ r9Uru7M3ilNP1yCq2ONH5ITMTDyz01xa81J8FDofuHZEiTAKm5oVoCAB/yUuUb/c
+ P6hNIMnPZe5ActWf5XsT2AtoR/Xb4RKO3w7Nvp5qc/61nUtSjRL1R+aU/nGfyDcU
+ Cb9QOiOtBSH1wb0GKfWhy5XTPTCtZZGdCkFqurx+n9sd+Haw==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
+ [209.85.210.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0kaeg-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:19:10 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id
+ d2e1a72fcca58-8e2baaf7599so142140b3a.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:19:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797463149; x=1798067949;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3ZNKHNk0cdKwtu/KUovopHGB9r4vnKOMh+1LxZbncHU=;
+ b=cn+HRK3kmwO4Aa7nRubdBSdO3w+nzl3wAwOYv2zqmOpxzpY63qBBXguk772U3YryZA
+ 6sjdqCIQbf0ncV+O22FqkBitfQ3guRHUYDeXGQcpkiNA5AITS+S2px73z4GXBEwea45J
+ /74P6nG8/LDPPbljsR3Vj731Tq8woy0rHJN+2vi6dQWH7xJ0FEK8/x83r50eSEpAEGW7
+ 3b1ha+IJVwgjtD2F6snu5FZb/U2mWngoWpVbi6fjqm9ctQSgqAtE4O5LWveBVbYfhFkw
+ A0lTbFQWZvIViGMAizCl0GUv6dSMdmZzAD0HBGj8RDZYoe2jdZ2+XEX+ZKjbHx8JOwwS
+ wJdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797463149; x=1798067949;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=3ZNKHNk0cdKwtu/KUovopHGB9r4vnKOMh+1LxZbncHU=;
+ b=d01oigWGC80lWGjL0FK8liKVg35yZA2eXe3OkXOKnBz0ZqiEcsP4dAI0o33/ImA6MW
+ iq9DYHn4UCVjxte0rwT7xgDxFuDWvqlN+RueAD8Hvf+kW/+YC6cimYOoRVHOM6pHsAsV
+ 1kVhH4VEv7ZV3D/6kOApvnVgN25OgxrjtZdjkOe69y4SU53GTiBuKAbYzQb6e93FwwvW
+ pgRTw3nJhlKKQnYAdDoZiGqZtvAUn5WDaBQ1rCfU0SLP7uQaGKO8bdzQkjifaX6zTaYF
+ yB/gDDJGbfgRUhnM98yjKwf5wBAoIQdYUGv80PhQbcAxElnB3LhMQix8fQuFUSW9tqdU
+ ld9A==
+X-Gm-Message-State: AB4q+uEEnh4yXRgktFTNTakOGYrEIE5FOmsh1o/TJhvP55q4d7/6aY70
+ KEQs9Rk8jcyt/0TNdsUEgs3UDP6QKoR8iyjiUa5GChoqE6vAlHUlY3MOe876+kASWprisOn86R1
+ svJyWoFgAtHGRg8WqPP0TasPD+7zK2qam3CbXZ4PgDMV1aoH5+Id5nBJQgj05y41x1FwyW9YXR6
+ 37Px8=
+X-Gm-Gg: AZFdTZcPWl1ZBhbcDn8ri87f7lGbYv3qdej78jaqQn8IIc64erRgG++dE3p+KxvxwgB
+ Y6EGExhXaClgCLvowiN/BFNkSQ/YQz7+h6s66QRi+moqXv+WEmFNEsHqKSfF81vD6Khu6bnIxSY
+ /xjJr9r0avgenkSGlmdAdOr7CbIxO9m2HJXUo6Bx6WfVKr1kV4AEBr6fDF3pDFsmN81LWT0oj+o
+ +ifaqTwhHPzYbLFrfUAn6qUPOG4X066iepPNc5Pl/0j+8KPilC5MXAvmrzfVJzQZrXmOqtdRhKg
+ sYw2MSICsipK31bhnmFnP2zXGRjlN4kJ4BtWMPRAGfy92/QiFL6tiywpNk7xn5i5F+tND0v828m
+ u2mx55KmRbE5OLyzl0HGG8MsodJiKxnv/RT/poGwY7ne0tWJ+KFUME2QnhtBvXI1J2j/O/mWBev
+ wzqADmpsAcA+7yR5oepW/Y8sfPKleM9kODBU7gdgGnx6aDRxNeXNbIdxbCqdPvlW5+oWdpbT18
+X-Received: by 2002:a17:90b:4a12:b0:3b9:6981:a242 with SMTP id
+ 98e67ed59e1d1-3b96981a37emr308131a91.31.1797463149366; 
+ Wed, 16 Dec 2026 15:19:09 -0800 (PST)
+X-Received: by 2002:a17:90b:4a12:b0:3b9:6981:a242 with SMTP id
+ 98e67ed59e1d1-3b96981a37emr308105a91.31.1797463148926; 
+ Wed, 16 Dec 2026 15:19:08 -0800 (PST)
+Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net.
+ [67.168.198.145]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b96d777485sm7499a91.1.2026.12.16.15.19.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 15:19:08 -0800 (PST)
+From: Rob Clark <robin.clark@oss.qualcomm.com>
+To: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Jiwoo Kim <arpe1618@gmail.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ David Airlie <airlied@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK), 
+ linux-kernel@vger.kernel.org (open list),
+ linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK),
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Philipp Stanner <phasta@kernel.org>, Sean Paul <sean@poorly.run>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>
+Subject: [PATCH v2 0/7] drm/msm/gem: Various VM_BIND fixes
+Date: Wed, 16 Dec 2026 15:18:45 -0800
+Message-ID: <20261216231856.42175-1-robin.clark@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 23:08:09 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: BtyGksxhBSyrsFMN7NL020fZnj43PgWN
+X-Proofpoint-GUID: BtyGksxhBSyrsFMN7NL020fZnj43PgWN
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b231c6e cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=I43Fi3qS6dOzkz3fjb4A:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX5+glODtPyI4G
+ IqigQ/rH6hCExIg+6THAI54fjoK7WE3gyxRfRBPIKcQ9E0pRwBOG2UXq56lgo+PWgH+4LfOYOhn
+ khMyly3EdIdWSHtUn6Z49XNuynjbBHM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX4cJ9TfIi5VJt
+ xVnkto0NWKq1/AaVF7n727Z50og+pIGDfz6tphRDgyloWtEJ3n95uMGe6XjSYfkyO96GWy9tp9U
+ 4aoqx7SvL8oshHm7DOjY1ieUqhBDd5Ci4/4jv0w+K0+8HoQkP1kLU/W3gFclOuI54AiqYZ6b/6x
+ XH/ikL3ijEf5PNpbRrc6xvLm7ecYo96EZk9TvzVgbM0s9AwV/vtz8MW005VgxvQztiD//5jj/WD
+ ui73gUxqifTrx/Qx7RHRCjg/6pTFp5ltu3V7BE2VepZzYO0czLQdrBg+ROH2HcrypPOvA0MuLGx
+ SItxTP8TNTum0/2jbceUjIraT2mrE9hKp8vcKlDzKu5VoZI8lraMYNLKixUfRzhGpakSV2oSbfd
+ OSEyE3h72vxwrP1xlQTDbdk0t4UnnjuUyySOFvqtAT+UiwNQRWuMFwK0egv+xgRejvpEof3vmck
+ mS7BndlcZ4Zb9NYBgig==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160092
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,105 +141,40 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/nouveau: nouveau_bo_move() sets NV10-NV40 tile before
-  fallback wait
---
+The first two patches are small additions to dma_fence/sync_file used
+later in the series.
 
-commit 33c978a375fc6fdfadfbe5273df40cd8a06c1553
-Author: Dave Airlie <airlied@redhat.com>
+v2:
+- Collect tags
+- Use dma_fence_get_stub()
+- Link to v1: https://lore.kernel.org/dri-devel/20261215223743.233144-1-robin.clark@oss.qualcomm.com
 
-drm/nouveau: don't wait for buffer idle on every move
+Jiwoo Kim (1):
+  drm/msm/gem: Reject VM_BIND of _NO_SHARE objects of other VMs
 
-This commit moves the upfront ttm_bo_wait_ctx() call in nouveau_bo_move()
-above the multihop check and skips it for null moves and moves from
-TTM_PL_SYSTEM, adding a fallback ttm_bo_wait_ctx() before
-ttm_bo_move_memcpy().
+Rob Clark (6):
+  dma-buf/dma-fence: Add cleanup helper
+  dma-buf/sync-file: Allow split allocation/initialization
+  drm/msm/gem: Split sync_file alloc/init
+  drm/msm/gem: Fix leaked obj in error path cleanup
+  drm/msm/gem: Move unusable status under the VM's lock
+  drm/msm/gem: Add VMA map_fence
 
-Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/524
+ drivers/dma-buf/sync_file.c       |  30 +++++-
+ drivers/gpu/drm/msm/msm_gem.h     |  46 +++++++--
+ drivers/gpu/drm/msm/msm_gem_vma.c | 154 ++++++++++++++++++++++++------
+ include/linux/dma-fence.h         |   2 +
+ include/linux/sync_file.h         |   2 +
+ 5 files changed, 195 insertions(+), 39 deletions(-)
 
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouve=
-au/nouveau_bo.c
-> index 401e6b2ed3766..196554298e751 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_bo.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> @@ -1170,6 +1170,17 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool=
- evict,
->  	struct nouveau_drm_tile *new_tile =3D NULL;
->  	int ret =3D 0;
-> =20
-> +	/* Null moves and moves from system placement need no idle wait:
-> +	 * they don't access the buffer contents (the software copy fallback
-> +	 * waits for that) and can't race a VM_BIND map job, which always
-> +	 * validates the buffer out of system placement first.
-> +	 */
-> +	if (old_reg && old_reg->mem_type !=3D TTM_PL_SYSTEM) {
-> +		ret =3D ttm_bo_wait_ctx(bo, ctx);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	/* Request the bounce before changing mappings or claiming a tile. */
->  	if (drm->ttm.move && old_reg &&
->  	    ((old_reg->mem_type =3D=3D TTM_PL_SYSTEM && bo->ttm &&
-> @@ -1188,9 +1199,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool =
-evict,
-> =20
->  	drm_gpuvm_bo_gem_evict(obj, evict);
->  	nouveau_bo_move_ntfy(bo, new_reg);
-> -	ret =3D ttm_bo_wait_ctx(bo, ctx);
-> -	if (ret)
-> -		goto out_ntfy;
-> =20
->  	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
->  		ret =3D nouveau_bo_vm_bind(bo, new_reg, &new_tile);
-> @@ -1227,7 +1235,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool=
- evict,
->  		ret =3D -ENODEV;
-> =20
->  	if (ret) {
-> -		/* Fallback to software copy. */
-> +		/* Fallback to software copy, which requires the bo idle;
-> +		 * the wait above is skipped for moves from system memory.
-> +		 */
-> +		ret =3D ttm_bo_wait_ctx(bo, ctx);
-> +		if (ret)
-> +			goto out;
->  		ret =3D ttm_bo_move_memcpy(bo, ctx, new_reg);
->  	}
+-- 
+2.56.1
 
-[Severity: Medium]
-Can a failed wait here leave an active NV10-NV40 hardware tile region
-over freed VRAM?
-
-On pre-Tesla GPUs when drm->ttm.move is NULL (for example with
-nouveau.noaccel=3D1), a TTM_PL_SYSTEM to TTM_PL_VRAM move skips both the
-upfront wait and the -EMULTIHOP bounce.  nouveau_bo_vm_bind() then
-programs hardware tiling registers for new_reg before reaching this wait.
-
-If the BO holds an unsignaled write fence (for instance imported via
-DMA_BUF_IOCTL_IMPORT_SYNC_FILE) and ttm_bo_wait_ctx() fails, out: calls
-nouveau_bo_vm_cleanup(bo, NULL, &new_tile).  That pins the unsignaled
-fence to tile->fence without clearing the hardware tile registers.
-
-ttm_bo_validate() then frees new_reg back to the VRAM allocator while
-nv10_bo_get_tile_region() refuses to reclaim the tile slot, corrupting
-subsequent VRAM allocations in that range.  If dma_resv_get_singleton()
-also fails in rollback, it sleeps uninterruptibly with MAX_SCHEDULE_TIMEOUT.
-
-Waiting upfront when !drm->ttm.move avoids programming a tile region
-before the wait can fail.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-nouveau-bo=
--wait-v4-0-7674d52330ab@redhat.com?part=3D2
