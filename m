@@ -2,86 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21431606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DA4606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1K06wf/
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=OMR6Y3VV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7EB071127E5;
-	Wed, 16 Dec 2026 11:40:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D87E51127BF
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 11:40:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F1AD3605CA;
- Wed, 16 Dec 2026 11:40:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797421243;
- b=jRQfC2qXIwK2kRTdFy+xctP3kere27pOS80/EMMnOpfLTk0boxlVmi38LO1JAh/E788r
- 8XfuYL/eEoMzekhzs8u3SxFDhPI7GGBpAuiU8Ys+jiJqdyk3Z2HxmOwIyg7WBl8/87cEW
- OaxQPMiZfvmkrlEONcqX5vWCseqpNczZuwCqBCZOtJUMXzedQSKnZf27y05i+LYXUylF9
- uOSCLFnLtqAii4X4qlNBFOiX1o5z0lfxjUxR8QkPufEHHr+2GnEEBAl9H+EhfFXTtv3f8
- wDDb7ipl+QVtFLcgMXNwT4CIxC1jt903DSrJrsShodkJFx6+pxPEwwyscBNnePRwSKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797421243;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=HQczFAJtnqDUUVtuLRGfK4V+UEyw9cwULt/PdqPd6Xw=;
- b=jg3x0vS5DU1xUzZw4q2rDTHFwjSfdsLEKDOlcxBkWTCPX41eLXSjkK11x6Ogeh0uqEwr
- Ex3AqxsP4uHyocpbZSK7GrD2xOUjEPHP+qM3/rIZEE5PiyBdMIf9H8OKkKUI1mJJxTZoF
- GyHbnjwjzxcvkbcXwuCQ0mJOK/J0CnNZj67AF52rJZ9XlnMIswMcy0gGj7p/7CgQaguZq
- vd51GcimmjPNKhnwo8SaZlVLYOK6zQnVrN6xCvxa8z1l6xDxceCcRqh4bTmDaFJVWePCo
- QNbZd3UfRQ6IJXNeisaUdOccFomSNgPq71JXWnpqKYfEpUO0zwFk7io7TYNuzdldDBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3CCD41F00936;
- Wed, 16 Dec 2026 11:40:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797421243;
- bh=HQczFAJtnqDUUVtuLRGfK4V+UEyw9cwULt/PdqPd6Xw=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=P1K06wf/F27hWkLyCPx+sJ/atBP6D1ND2cGv/2hMlzM5/HpNpqGNgGo3IjnDzTgBm
- qM0HYMAkJSptWrNKDQCkpeng4nttW8YPzE7QH7TTnc11tZOVqauPIpCkN7XfqTbF1k
- LNZp8sQ5bUWUax6UlBNCewbvQArN4BIY/Dmnpq6ewexvg6MYfQ6Z4FX7SNn6AQZnKK
- pE5rbncQREQ4jNZgMY5c4kibnUvEfvOkp0qAz4nCsNAUYO/dJcEj8qRoXM9mUQbzYC
- mvAYsg1D83d6MInjoOCP3M8aDrsA4C3CKT1LAbSPlA4oyrNlFiUNa/CyCOIWnDvg/M
- SvK/XOZ/GE03w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 9552354657;
- Wed, 16 Dec 2026 11:40:42 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:40:41 +0000
-Subject: [PATCH] accel: ethosu: Add read fences for input buffers
+	by gabe.freedesktop.org (Postfix) with ESMTP id 930341127C6;
+	Wed, 16 Dec 2026 11:40:58 +0000 (UTC)
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F4F61127C1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 11:40:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de; 
+ s=gloria202408;
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+ References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+ bh=wtRyFuAXUISHZ/djkCbkdGqLIFJUBzQ2AJ1VqhVWr/U=; b=OMR6Y3VVE+3wuFycbrRJeDweXt
+ Wmyo9Kpvums9kY2TQIFUSgm+6N5TAZHTI/VnNnJD/wFxLf7mriX+l8rsRzimHe8nWBciVmfXi/3NT
+ yfA8PUBT1s21EbtDwclF6/IGQArhIoHEnGNVYr4BkddZPG7AX6SnpY5H4Kqls2dK3Kl3wZobDa9iA
+ ZDPTMXXXRl61myu4XwAoFfbbwiIV9fMIYNY3/ke6bTLNeVEGN+GiN/TLcjKLQMatwA8ENakbGxWDr
+ JRvPv2/EY7KMIXgm8GxoMJrJ7K8wA34fBbT4iYqjFxdOkzmYueTOgn1TeuJdx+XfzmKN595RhengX
+ dR+x7bnQ==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Midgy BALON <midgy971@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
+Subject: Re: [PATCH 00/13] RK3568 NPU support for the rocket accelerator (RFC
+ v7)
+Date: Wed, 16 Dec 2026 12:40:43 +0100
+Message-ID: <agl_FpiYQ3OMdbkjMNVSjA@sntech.de>
+In-Reply-To: <20261216095343.2504526-1-midgy971@gmail.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-ethosu-read-fence-v1-1-95025a391d3e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALh4ImsC/yXMQQ6DIBBG4auYWXcSIIaFVzFdUPjRcYGG0aaJ8
- e6ldfkt3jtJUQVKQ3dSxVtU1tJgHx3FOZQJLKmZnHHeOusZ+7zqwRUhcUaJ4BySNei9yaan1m0
- VWT7/5/i8rcdrQdx/I7quLw8VmQV1AAAA
-X-Change-ID: 20261216-ethosu-read-fence-fad10e460f04
-To: robh@kernel.org, tomeu@tomeuvizoso.net
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- ogabbay@kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797421241; l=2298;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=IHpXKCW4SdRqRk57WtS74EQ33tAvaV/Z6wosPVohrcM=;
- b=Zsbz6b5X62w7tV8ZbdBsUmFAZu8uoG/GwaxkItC/T2zB31pGLXcH4VTCSevJdkBIU/1XEJMAt
- cmo1n3h08B1BIQQJvO+3fOXbEUn7E8UozSQ00q6NXPUvXfqPs1KtGXA
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,71 +51,95 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: shyckless@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi,
 
-ethosu_acquire_object_fences() collects the implicit dependencies of
-every region BO, but ethosu_attach_object_fences() only adds the job's
-completion fence to the BOs of output regions:
+Am Mittwoch, 16. Dezember 2026, 10:53:30 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Midgy BALON:
+> RFC v7 of the RK3568 NPU support for the mainline rocket accelerator,
+> addressing the sashiko review of v6, same base (v7.4-rc4).
+>=20
+> Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) =
+so
+> each maintainer can pick theirs; happy to split into separate series if
+> preferred.
+>
+> Changes since v6 (series-id 20261216081143.2332759-1-midgy971@gmail.com):
 
-	for (i = 0; i < job->region_cnt; i++)
-		if (info->output_region[job->region_bo_num[i]])
-			dma_resv_add_fence(bos[i]->resv, fence, DMA_RESV_USAGE_WRITE);
+this v7 has broken threading though. v6 had that still working.
 
-A BO that is only used as an input gets no fence for the job. So
-DRM_IOCTL_ETHOSU_BO_WAIT can return before the job has finished reading
-it, and waiting for write access on an exported dma-buf does not wait
-for that read either. A later writer that relies on implicit
-synchronization can then overwrite the input while the NPU is still
-using it.
+Please also try to have the vX in the individual patch subject, i.e.
 
-Add the fence to the other region BOs as well, with
-DMA_RESV_USAGE_READ. Space for one fence is already reserved for every
-region BO in ethosu_acquire_object_fences().
+	"[PATCH v6 02/13] foo bar"
 
-The same problem was fixed in the Rocket driver by commit 4d8cb7be620e
-("accel/rocket: publish read fences for input buffers").
+this helps identifying things even in the case threading has broken.
 
-Found with a static analysis tool and checked by hand.
 
-Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested on arm64 (W=1). I don't have Ethos-U hardware.
----
- drivers/accel/ethosu/ethosu_job.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Heiko
 
-diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
-index d4fc71436cae..2a98f6dfd214 100644
---- a/drivers/accel/ethosu/ethosu_job.c
-+++ b/drivers/accel/ethosu/ethosu_job.c
-@@ -109,9 +109,13 @@ static void ethosu_attach_object_fences(struct ethosu_job *job)
- 	struct drm_gem_object **bos = job->region_bo;
- 	struct ethosu_validated_cmdstream_info *info = to_ethosu_bo(job->cmd_bo)->info;
- 
--	for (i = 0; i < job->region_cnt; i++)
-+	for (i = 0; i < job->region_cnt; i++) {
-+		enum dma_resv_usage usage = DMA_RESV_USAGE_READ;
-+
- 		if (info->output_region[job->region_bo_num[i]])
--			dma_resv_add_fence(bos[i]->resv, fence, DMA_RESV_USAGE_WRITE);
-+			usage = DMA_RESV_USAGE_WRITE;
-+		dma_resv_add_fence(bos[i]->resv, fence, usage);
-+	}
- }
- 
- static int ethosu_job_push(struct ethosu_job *job)
+> - 01: single if/then/else with "sram-supply: false" in the else branch
+>   instead of a second if + "not: required:".
+> - 03: regulator-enable-ramp-delay is an enable time in microseconds, not
+>   a slew rate like regulator-ramp-delay: set to 500 us (RK809 enable
+>   ramp) instead of copying the 6001 uV/us value, which added ~6 ms of
+>   synchronous latency on every PD_NPU power-on.  NPU phandle overrides
+>   moved into alphabetical order; trailing blank line at EOF removed.
+> - 08: rocket_core_reset() now runs with a runtime PM reference held, so
+>   autosuspend cannot gate the clocks while the reset lines are asserted,
+>   and rocket_ioctl_create_bo() fails with -EAGAIN while a reset is
+>   pending on any core, so a concurrent iommu_map_sgtable() cannot issue
+>   IOMMU MMIO while the AHB/AXI reset is asserted.
+> - 09: all detach sites go through the new rocket_core_detach_vm();
+>   rocket_core_fini() stops the scheduler first, then resumes the device
+>   (which also resumes the IOMMU through the device link), masks and
+>   synchronizes the IRQ and resets the core before detaching, so no DMA or
+>   IRQ can race the detach.  rocket_postclose() detaches the closing fd's
+>   VM from any core still holding it, so its page tables are not pinned
+>   until the next job on that core.  (The remaining sashiko notes on this
+>   patch -- the stall handshake now only happening on VM switch, and
+>   TLB zaps under IRQ-off on BO map/unmap -- are the inherent cost of
+>   keeping the domain attached and are left as-is.)
+> - 11: GFP_DMA32 requires CONFIG_ZONE_DMA32 (the page allocator BUG_ONs
+>   otherwise): fall back to GFP_DMA when only ZONE_DMA exists, and
+>   fail with -ENOMEM when the kernel has no low-memory zone at all.
+> - 12 (Jiaxing Hu's patch, kept as author with his Signed-off-by): map
+>   -EINTR/-ERESTARTSYS from drm_gem_lock_reservations() to -EAGAIN, so the
+>   DRM core does not restart the ioctl with unchanged parameters and
+>   replay the jobs already queued in the batch.
+> - 13: ops selection moved from a probe-time of_device_is_compatible()
+>   override to the match table: "rockchip,rk3576-iommu" and
+>   "rockchip,rk3588-iommu" are listed explicitly (plain v2 ops) ahead of
+>   "rockchip,rk3568-iommu" (GFP_DMA32 + 32-bit DMA mask), because the
+>   RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a fallback
+>   compatible and would otherwise have been downgraded too.  The RK3568
+>   DMA mask is 32 bits since the DTE address field is 32-bit; the PTEs
+>   themselves can still carry a 40-bit PA (rk_mk_pte_v2).
+>=20
+> Verified on a Radxa ROCK 3B (RK3568, 8 GiB), booted as extlinux l19 with =
+this
+> series (branch v7) plus the Ethernet PHY LED dtb pick: conv2d-cal int8 ma=
+xdiff=3D1
+> (computes), MobileNetV1 int8 top1 match (class 550), maxdiff=3D1, exact=
+=3D99.2%,
+> 122.5 ms NPU vs 156.6 ms CPU (single run incl. delegate setup; NPU clock =
+is the
+> DT-assigned 200 MHz), 20x open/close of /dev/accel/accel0 after submits: 0
+> WARNING/BUG in dmesg, no BUS_ERROR, no job timeouts.
+>=20
+> Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+> reviewed, modified and verified by the author on a ROCK 3B board; the
+> submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+> changes are Jiaxing Hu's own work (Armbian build PR #11860).
+>=20
+> *** BLURB HERE ***
+>=20
 
 
 
