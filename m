@@ -2,139 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B8B606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56F5606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QBHdIugW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Za9nf1rC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgm8mZ7r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECDEB11296F;
-	Wed, 16 Dec 2026 14:41:46 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A413A11296F
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:41:35 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGBaw0p102077
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:41:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=888WaJ19ZAjBxEOlrmv68HAx
- WlyMBfetx9+MCQ0yFgs=; b=QBHdIugW1DOa6sduhuZlxUT2EEeDjyGYlFBKsTQr
- eSuJPT2gra9hlaLWxWg4SjvLNtWo3t8l4M2mGHpFdsfQP4m49f/lgde0wOHrKKuK
- T8yzbrDD/KZ9R6fUBFNXZ02w31D5NGwxHcm7G9YidO6T9SYLBIwaNDp+Oeoq+m5n
- cZETpA3FhZUQVn3ntsOzJ3dRoyV2nugBlzBXT5iaVoUnf2Y/YlSAak7+2kiux9yY
- Q4L79PlEO4k1oUlV/ixFBTrqJXEm4zm64De9ZHN0fcNt7QFY0NTCKrODABJm/dKM
- 9qsp7GtCulytSC9/uGiaQ8ohxRddEhFA4dwqEzFVBLNing==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsrv4f-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:41:35 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-560292e4c75so39749801cf.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:41:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797432094; x=1798036894;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=888WaJ19ZAjBxEOlrmv68HAxWlyMBfetx9+MCQ0yFgs=;
- b=Za9nf1rCydz/GQvbFDr/8e/19VfgKCm3cGPMDZtfMrvZ13oDoH2yuQm/vOzJ9yuNid
- Vtxe/lRSDIu8Bta7s7s34GmRG/bMeYS4IxRmG3yov2EUhimgY86UU3hFYkjqmJ/noGED
- iKgZFIGAx+vrwwX+4siKy1RMqMXlbpEuPuB8xujAYSvUXqV1v65sPMGvrbWflbLA5fEQ
- ne6qC/bJhUfoR2rTqYJKwHTHUMTyyGrUuS3FHFn+OlyhuH5OLHKRcScnhzwZnG2Xo814
- zhsTAxIaZTcZ3UQZRUrKlFS1yjSFyoODUUDd3S/vm/d2e3c4pXvUaoN1Ss8i/JagMXxI
- i8yA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797432094; x=1798036894;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=888WaJ19ZAjBxEOlrmv68HAxWlyMBfetx9+MCQ0yFgs=;
- b=U6ZCAGbEjJ6v3fNDBE7uZ1GRg0d2rja1nax8KcHgtO++zWQl6nIlt3733zlWcYAekc
- 1y9hXDjgMbn92WxoKhiPgnc16DyVjT4SsJQyHvPv+LWQLPLFQ8UFEVuRRc8nzqJl0Zgw
- lhY/WMUVJ1J5zfa619cy2DMGqX/ivVzer9FpqRW95bpn/L/vmy5dgWx1SBEJ1LK5dl46
- dhJjcPMLno+EHjKVu/PBSdeaQCuc7Bq0DJlOyjmt4isIZQGPG6nO/UYQlrMPOrZDrDN9
- wKUn1sCk2puIRHuIS9x2F8gdg3aLtLfxWUwDNsfaU4+boJPsk4MQJCa82RvjFdIzruRO
- YzLQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEa3XMOLzNynawORoAwPb021GRBB5ZF84Lgu77dkFQIvTdOHLficpMiV/GTCFzrrUCXrjBhZFuKMt0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHzIh6kpsIUhL3i/9t58Qx6YGeh3rw9nE0OOI+RYBmr8URoN17Q
- vJt0vCmFso3Nszx56CevIm+NmqIykq/C5jQ5EWI2bgir4mrU4DjdpRjUmKPZQdl4WsnCznImADE
- aYvwn2fq1sRJOejeAyntsSgXJBfkvIVqHOrUo2rn3skqcLQ9gIhcZLre2b0a7fhB+6H2X6qc=
-X-Gm-Gg: AZFdTZeCWDmp1WuRoFlg/K1OV2RPpAtv1kcoA9B10WLyPp7DADRNuHHVCr7JEICRyEK
- 1RK2w0lFOD7BSteFlj9i9a8s3dezm3PHrKZjCX76/syBMDhbl5g3R8cGg5GmLF9yRjwrXmV3frg
- TlSFC/HDghrzom15/srdv+8Ig3XGtY+ioJDMPtSURL6IUocUmC1vRhviQ/Yapv3+Gw9BWxIot+n
- CI/Fllw8kiI4ioYqb8tDge0BU/DJBPuFOTg0WkeVmg2PI0a2xtu2Q+bRzEcbgs3tQMCNXJEhX01
- cHRXvzvOkirPGZENJEtutEpnK1zjnyt+IZvTvFz6tXPJo020zC2qm4gLzFdw7cw8jXj2EJmof5e
- muZ1a8qsrU359ZjrYSx/yowcMHLhq/IWfKTatkr9uCnWJg0EpBd1r3AQI54ldna1HKMGqVeGjOh
- GvH61uFOwLoH1cZCTZL3a2sszcfiU+xlXuIvoTi+55N5/GEV8sbcMmtGZg29Q2Uj+SCrwq2nLq
-X-Received: by 2002:ac8:5987:0:b0:539:c527:259 with SMTP id
- d75a77b69052e-5603de35e95mr52753681cf.76.1797432093855; 
- Wed, 16 Dec 2026 06:41:33 -0800 (PST)
-X-Received: by 2002:ac8:5987:0:b0:539:c527:259 with SMTP id
- d75a77b69052e-5603de35e95mr52753101cf.76.1797432093244; 
- Wed, 16 Dec 2026 06:41:33 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3b9dee80fc3sm6957411fa.30.2026.12.16.06.41.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 06:41:32 -0800 (PST)
-Date: Wed, 16 Dec 2026 16:41:29 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, dri-devel@lists.freedesktop.org,
- linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 22/35] drm/panel: drop the orientation workaround from
- get_modes()
-Message-ID: <tbwxhsbjhnikchpfryojcjllcgfn5tgacrgh2l4jeqoph3c5wf@j2lmmz4g6jwt>
-References: <20261026-drm-panel-funcs-v1-22-5e3070a3478f@oss.qualcomm.com>
- <20261112143330.2576419-1-romain.tisserand@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D11510E99E;
+	Wed, 16 Dec 2026 14:42:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9534F10E2C3;
+ Wed, 16 Dec 2026 14:42:05 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6536B44326;
+ Wed, 16 Dec 2026 14:42:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19FA21F00936;
+ Wed, 16 Dec 2026 14:42:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797432125;
+ bh=AudQ38SerIRnWgZUlOYtVp56DSn+2bZ2K5SUQTEKI1U=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=hgm8mZ7rCWqqVOMsuUzBvkkS5cWi5TO6a3+F0uMmOQDqrewR4yB9tQtNCNXOnjbY9
+ gwbvnwobIc5ZfwS7gGpH+VR6oWvCUSNmWp1bn4n27X0/lhYn6Rti5y4gS/yh5VlLwh
+ G2p+6OQceWEX/YBO/DU3iNVWly1lw3qnNI7B7ERxB92wiidyM4LguzJTH+2OR7oBlo
+ hpa/rfEjrRzYXPvm9QYfbSD2gCbWnb3QANTz5IzCZYp1If6YufhF40eRKcMeP6UXoJ
+ spkBP3i/iJ6uwKaItuOWKtd+bQI+5Fki1l42+QnE2VY7S6wJ8DsJWiufZxQ3Z2BTGj
+ WBFH3VLr+cFzw==
+Message-ID: <sashiko-outbox-273240@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 2/3] drm/amdgpu: release the display lock when a GPU
+ recovery fails
+To: "Aaron Dyck" <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216135941.1116114-3-aaron.p.dyck@gmail.com>
+References: <20261216135941.1116114-1-aaron.p.dyck@gmail.com>
+ <20261216135941.1116114-3-aaron.p.dyck@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261112143330.2576419-1-romain.tisserand@gmail.com>
-X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b22a31f cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=3cdMHPLEaSdhk_cltxsA:9 a=CjuIK1q_8ugA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-GUID: r3pApNig8ufMMLFRCJFRRP4y7IPBhL6d
-X-Proofpoint-ORIG-GUID: r3pApNig8ufMMLFRCJFRRP4y7IPBhL6d
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1OCBTYWx0ZWRfX52pvcN6D5d1y
- Zl+27VX0x6+dXDlsO4dVwDEzJKeaab86yNkQYgzQCj9FLrcwhOYwKxReV6/zAHolCXvUJ5M7Ujq
- v47wfxy1aClZzIdDEZ+Npv44KjBpRThtBThafFoWeumXRifIKRudgCU0IFluNaVOrprEtgbMqKP
- 2qhES1A9/hleXTJF9NZhPC4vPPxumpqNEAF/iOxmmJQ/cRHinI8MI3TW1mgRrCp1WinibZhML/f
- FrDWTnZ7qAvAUv4RbdMTts0ngpQ5bLE/QU+cfk2tyFo/FJsbLAwN2CWh4sQRHKKk6GCZGL6Ab+l
- d/pKz+qbhVIalNDKrkXGhO5zlZI38/yoM9KAulMPsm3hhIfV1nGD56EFQ7x73vB2FxOiE5ENQzw
- DKw5Bkus5shuJ7LkhNAtOSBAOwLO+qSxBHMqeqlJeLqESTrdTBJDZw+y+pjGLZPVh586lWBZBjq
- RH/F7RxzENPPBiW0UDg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1OCBTYWx0ZWRfX6faLFIvrSCsM
- bS+VUXqD+X8sNRT+runDloIlIgB1qmuFxcHJIwhhMhXJAZGi0w+QVMqwGnH90E4K8A912iCsXzU
- B610gDbbmPnUoPe70AlKwJYx4+Xb3vw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160058
+Date: Wed, 16 Dec 2026 14:42:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,46 +51,265 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 12, 2026 at 03:33:30PM +0100, Romain TISSERAND wrote:
-> On Mon, Oct 26, 2026, Dmitry Baryshkov wrote:
-> > The exceptions are sun6i_mipi_dsi, sti_dvo and the Tegra DSI, which get
-> > the panel only after the DRM device has been registered.
-> > None of the in-tree boards using them has a rotated panel.
-> 
-> Two are on their way for sun6i_mipi_dsi, both A33 handhelds with the
-> panel mounted for landscape use, rotation = <270>: the Miyoo PocketGo S30
-> (ILI9488, panel series at [1]) and the Miyoo A30 (ST7701, not posted yet).
-> 
-> I sent a fix for this gap on 1 November [2]: sun6i_dsi_bind() reads the
-> rotation from the panel node, a child of the DSI node, and sets the
-> orientation on the connector before the DRM device is registered. It
-> does not rely on the panel driver, so it keeps working once the
-> get_modes() workaround is gone, and it skips port/ports nodes, so it
-> does not mind whether the board also links the panel through the graph.
-> Tested on the S30; it still applies to drm-misc-next as of 12 November.
-> 
-> Could your repost of 15+ take it, or point at it for sun6i_mipi_dsi? It
-> reads the DT itself rather than panel->orientation from your 23/35,
-> because the panel is not there yet at bind time. I am happy to rebase it
-> on top of your series if you prefer.
-> 
-> [1] https://lore.kernel.org/all/20261109160706.2272332-1-romain.tisserand@gmail.com/
-> [2] https://lore.kernel.org/all/20261101203406.1360656-1-romain.tisserand@gmail.com/
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] drm/amdgpu: self-deadlock on dm->dc_lock across -EAGAIN retry
+  in asic_reset()
+- [Medium] drm/amdgpu: cross-thread unlock of dm->dc_lock after failed
+  PCI slot reset
+- [Medium] drm/amdgpu: gating display lock cleanup on if (r) leaks
+  dc_lock on XGMI reset
+- [Medium] drm/amdgpu: follow-up dm_suspend() failure runs dm_resume()
+  before ASIC reset
+- [Medium] drm/amd/display: freeing cached_dc_state breaks display
+  recovery after reset
+- [Low] drm/amd/display: missing kernel-doc for dc_lock_held_for_reset
+  member
+--
 
-I will point out [2] in the cover letter. Thanks for the pointer (also I
-commented on your patch).
+commit 029b51054e15260e15a779412e708d681c3d5b46
+Author: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-> 
-> Romain
+drm/amdgpu: release the display lock when a GPU recovery fails
 
--- 
-With best wishes
-Dmitry
+This commit tracks reset-time acquisition of dm->dc_lock with a new
+dc_lock_held_for_reset flag and releases cached_dc_state and dc_lock at
+reset_unlock in amdgpu_device_gpu_recover() when GPU recovery fails.
+
+Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index 01096b69aa4f0..6ee158d9c94c1 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+
+[ ... ]
+
+> @@ -6600,8 +6617,10 @@ int amdgpu_device_gpu_recover(struct amdgpu_device=
+ *adev,
+>  skip_sched_resume:
+>  	amdgpu_device_gpu_resume(adev, &device_list, need_emergency_restart);
+>  reset_unlock:
+> -	if (r)
+> +	if (r) {
+>  		amdgpu_device_clear_asic_reset_res(&device_list);
+> +		amdgpu_device_display_reset_failed(&device_list);
+> +	}
+>  	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
+>  	amdgpu_ras_post_reset(adev, &device_list);
+>  end_reset:
+
+[Severity: High]
+Can an -EAGAIN retry inside amdgpu_device_asic_reset() still self-deadlock
+on dm->dc_lock before execution ever reaches reset_unlock?
+
+When amdgpu_dm_commit_zero_streams() fails, dm_suspend() returns -EINVAL
+with dm->dc_lock held and dm->cached_dc_state allocated, and
+amdgpu_ip_block_suspend() leaves the DCE block's status.hw set to true.
+amdgpu_device_asic_reset() still proceeds into amdgpu_do_asic_reset() ->
+amdgpu_device_reinit_after_reset(), which skips every IP block (including
+dm_resume()) because status.hw is still true, fails amdgpu_ib_ring_tests()
+with -EAGAIN, and jumps to retry.
+
+On retry, amdgpu_device_ip_suspend_phase1() re-enters dm_suspend() on the
+same thread without checking status.hw and deadlocks on
+mutex_lock(&dm->dc_lock), also leaking dm->cached_dc_state.  In a multi-GPU
+XGMI hive, an IB test failure on an earlier device similarly returns -EAGAIN
+before later devices run dm_resume(), causing the retry to self-deadlock in
+dm_suspend().
+
+Releasing cached_dc_state and unlocking dm->dc_lock on dm_suspend()'s error
+path (and dm_resume()'s DMUB init failure path), and running
+amdgpu_device_display_reset_failed() inside amdgpu_device_asic_reset()
+before retrying or returning an error, would avoid this.
+
+[Severity: Medium]
+Can gating amdgpu_device_display_reset_failed() on if (r) still leak
+dm->dc_lock on a multi-GPU XGMI reset?
+
+If dm_suspend() fails amdgpu_dm_commit_zero_streams(),
+amdgpu_device_asic_reset() stores -EINVAL in tmp_adev->asic_reset_res and
+continues into amdgpu_do_asic_reset().  For an XGMI hive,
+amdgpu_device_xgmi_reset_func() overwrites adev->asic_reset_res with 0 when
+the hardware reset succeeds; with DCE status.hw still true, dm_resume() is
+skipped, and if amdgpu_ib_ring_tests() returns 0 (for example when rings
+have sched.ready false), recovery reaches reset_unlock with r =3D=3D 0 while
+dm->dc_lock stays held.
+
+Calling amdgpu_device_display_reset_failed() unconditionally at reset_unlock
+avoids this leak, since dm_resume() already clears dc_lock_held_for_reset on
+a normal resume.
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index 2328c1aa0ead1..3da9bbaa19578 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+
+[ ... ]
+
+> @@ -3247,6 +3248,49 @@ static int dm_suspend(struct amdgpu_ip_block *ip_b=
+lock)
+>  	return 0;
+>  }
+> =20
+> +/**
+> + * amdgpu_dm_reset_failed - release dc_lock after a failed GPU reset
+> + *
+> + * @adev: amdgpu_device pointer
+> + *
+> + * dm_suspend() takes dc_lock and caches the DC state for a GPU reset.
+> + * dm_resume() restores the state and releases dc_lock. If the reset fai=
+ls
+> + * before dm_resume() runs, or dm_resume() returns early, dc_lock stays =
+held.
+> + * The next GPU reset then blocks in dm_suspend(), and so does every dis=
+play
+> + * commit on the device.
+> + *
+> + * Drop the cached state and release dc_lock. The hardware is not access=
+ed.
+> + * The display stays off until a later successful reset resumes it.
+> + *
+> + * Called from amdgpu_device_gpu_recover() on the failure path, with the=
+ reset
+> + * domain still locked.
+> + */
+> +void amdgpu_dm_reset_failed(struct amdgpu_device *adev)
+> +{
+> +	struct amdgpu_display_manager *dm =3D &adev->dm;
+> +
+> +	/*
+> +	 * dc_lock is held exactly while dm_suspend() has set this flag and
+> +	 * dm_resume() has not yet cleared it. Keying on cached_dc_state would
+> +	 * skip the unlock when dc_state_create_copy() returned NULL.
+> +	 */
+> +	if (!dm->dc_lock_held_for_reset)
+> +		return;
+> +
+> +	lockdep_assert_held(&dm->dc_lock);
+
+[Severity: Medium]
+Can a failed PCI slot reset cause amdgpu_dm_reset_failed() to unlock
+dm->dc_lock from a thread that does not own it?
+
+AER thread                         Recovery thread
+amdgpu_pci_slot_reset()
+  amdgpu_device_asic_reset()
+    dm_suspend()
+      mutex_lock(&dm->dc_lock)
+      dc_lock_held_for_reset =3D true
+  /* reset fails, asic_reset_res !=3D 0 */
+  amdgpu_device_recovery_put_reset_lock()
+                                   amdgpu_device_gpu_recover()
+                                     /* job already signaled */
+                                     goto skip_hw_reset
+                                     amdgpu_device_sched_resume()
+                                       /* sees stale asic_reset_res */
+                                     goto reset_unlock
+                                     amdgpu_dm_reset_failed()
+                                       lockdep_assert_held(&dm->dc_lock)
+                                       mutex_unlock(&dm->dc_lock)
+                                         <-- non-owner unlock
+
+amdgpu_pci_slot_reset() does not call amdgpu_device_display_reset_failed()
+or clear asic_reset_res before releasing the reset lock, so a later recovery
+on another thread can reach reset_unlock with r !=3D 0 without entering
+dm_suspend(), tripping lockdep_assert_held(&dm->dc_lock) and unlocking a
+mutex owned by the AER thread.  Running the cleanup inside
+amdgpu_device_asic_reset() (or on amdgpu_pci_slot_reset()'s error path)
+before releasing the reset lock would prevent this.
+
+> +
+> +	drm_warn(adev_to_drm(adev),
+> +		 "GPU reset failed before the display was resumed, releasing the displ=
+ay lock\n");
+> +
+> +	if (dm->cached_dc_state) {
+> +		dc_state_release(dm->cached_dc_state);
+> +		dm->cached_dc_state =3D NULL;
+> +	}
+
+[Severity: Medium]
+Does freeing dm->cached_dc_state here prevent a later successful GPU reset
+from resuming the display, contradicting the kernel-doc and commit message?
+
+dm_suspend() replaces dm->dc->current_state with a 0-stream state after
+copying it into dm->cached_dc_state.  Once amdgpu_dm_reset_failed() drops
+cached_dc_state, a later dm_suspend() copies that 0-stream current_state, so
+a subsequent successful dm_resume() commits 0 streams and never re-enables
+PFLIP, VBLANK, or VUPDATE interrupts until userspace triggers a full modeset
+or an S3 suspend/resume cycle.
+
+Unlocking dm->dc_lock with an empty dm->dc->current_state while DRM still
+considers CRTCs active also causes subsequent non-modeset plane commits to
+hit ASSERT(false) in update_planes_and_stream_state() and connector property
+updates to hit WARN_ON(!status) in amdgpu_dm_atomic_commit_tail().
+
+In addition, on battery power (DC_POWER_SOURCE_DC), a follow-up dm_suspend()
+passes a zero-initialized power_source (DC_POWER_SOURCE_AC) in
+amdgpu_dm_commit_zero_streams(), bypassing the early return in
+dc_commit_streams() and issuing a stream commit against unresumed DC/DMUB
+hardware.
+
+> +
+> +	dm->dc_lock_held_for_reset =3D false;
+> +	mutex_unlock(&dm->dc_lock);
+> +}
+
+[Severity: Medium]
+Can unlocking dm->dc_lock while DCE status.hw remains false cause a
+follow-up dm_suspend() failure to run dm_resume() before the ASIC reset?
+
+After a failed reset, amdgpu_dm_reset_failed() releases dm->dc_lock while
+the DCE block still has status.hw =3D=3D false.  On a follow-up recovery,
+amdgpu_device_ip_suspend_phase1() enters dm_suspend() without checking
+status.hw; if amdgpu_dm_commit_zero_streams() fails, its unwind path calls
+amdgpu_device_ip_resume_phase3(), which sees DCE status.hw =3D=3D false and
+invokes dm_resume() before amdgpu_do_asic_reset().
+
+If dm_resume() succeeds during unwind, it unlocks dm->dc_lock, re-enables
+display IRQs, and sets DCE status.hw =3D true right before the hardware res=
+et,
+allowing concurrent display commits to race with the ASIC reset and causing
+post-reset phase 3 to skip dm_resume().  If dc_state_create_copy() returned
+NULL in dm_suspend(), entering dm_resume() during unwind passes a NULL
+dc_state to link_enc_cfg_copy() and causes a NULL pointer dereference.
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+> index d15812d51d728..6c78a35d6b53c 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+> @@ -586,6 +586,12 @@ struct amdgpu_display_manager {
+> =20
+>  	struct drm_atomic_state *cached_state;
+>  	struct dc_state *cached_dc_state;
+> +	/*
+> +	 * Set by dm_suspend() when it takes dc_lock for a GPU reset, cleared
+> +	 * by dm_resume() before it unlocks. cached_dc_state cannot serve as
+> +	 * this marker: it may be NULL while dc_lock is held.
+> +	 */
+> +	bool dc_lock_held_for_reset;
+
+[Severity: Low]
+Documentation/gpu/amdgpu/display/display-manager.rst processes amdgpu_dm.h
+with kernel-doc, so adding dc_lock_held_for_reset with a plain /* ... */
+comment instead of kernel-doc syntax (or documenting @dc_lock_held_for_reset
+in the struct header block) will trigger a scripts/kernel-doc warning on W=
+=3D1
+or htmldocs builds.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135941.1116=
+114-1-aaron.p.dyck@gmail.com?part=3D2
