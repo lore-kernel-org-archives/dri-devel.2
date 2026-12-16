@@ -2,71 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0783606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:05:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D7606A322
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=dEa+1zhR;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9N02Dy3i;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=dEa+1zhR;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9N02Dy3i
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AZPbi4pG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z977jkLI;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AZPbi4pG;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z977jkLI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B5D7112A86;
-	Wed, 16 Dec 2026 16:04:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A8AD9112A85;
+	Wed, 16 Dec 2026 16:05:00 +0000 (UTC)
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7CE5112A85
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:04:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D07F112A85
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:04:47 +0000 (UTC)
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 952B31F833;
- Wed, 16 Dec 2026 16:03:40 +0000 (UTC)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 0F2291F845;
+ Wed, 16 Dec 2026 16:03:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437020; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ t=1797437021; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=XFyapOif8uDxuar3JgxTgzmZLY2COgv21C37fFxaLMM=;
- b=dEa+1zhR47B5rR+OnbbmcjR9/YLNR78O9jVJ7YBE3WvLu8a6B3n0iAH6NKzu6nT44ykrhh
- DGVDbnPkMlrfp8sdmWtdm1ruXpopkcst/tOgJcw5klmYpQ+bVSamTKZLNrYWDwSWVk06Sv
- 7JYdtVr4zQBtv8AyhltbO1th6XKL1zk=
+ bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
+ b=AZPbi4pGqaERmLuXe4qB6+uBb6Al+zStEA/WuCBlyThCO3yh209fsfMNFNOJpsui+I1mew
+ gJq/4cL6H/cgHQ3Rv7Fv5mi0bvmfhnvhG64KfSWhr0xiBo9u8YgVvHAlP+aMH0eToLyHE7
+ o504+REQb6f0KQHMXu6vH/DAtPpkFTo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437020;
+ s=susede2_ed25519; t=1797437021;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=XFyapOif8uDxuar3JgxTgzmZLY2COgv21C37fFxaLMM=;
- b=9N02Dy3iqNczI/qTCdTh4j0sUG/d6/V1NYg2Sk8zVky2vGeq3cL39kx8xIsLykkf+IGYdQ
- rCAYK9R9f+YYxWBw==
+ bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
+ b=z977jkLIHXyIm7vJRNvJoIAoTUYqjfx/4FwXCn6wJZfFrSZTpAHw0DMmWcqGSUNP5eqYdf
+ 0JRL9tb7ATjryyAQ==
 Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437020; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ t=1797437021; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=XFyapOif8uDxuar3JgxTgzmZLY2COgv21C37fFxaLMM=;
- b=dEa+1zhR47B5rR+OnbbmcjR9/YLNR78O9jVJ7YBE3WvLu8a6B3n0iAH6NKzu6nT44ykrhh
- DGVDbnPkMlrfp8sdmWtdm1ruXpopkcst/tOgJcw5klmYpQ+bVSamTKZLNrYWDwSWVk06Sv
- 7JYdtVr4zQBtv8AyhltbO1th6XKL1zk=
+ bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
+ b=AZPbi4pGqaERmLuXe4qB6+uBb6Al+zStEA/WuCBlyThCO3yh209fsfMNFNOJpsui+I1mew
+ gJq/4cL6H/cgHQ3Rv7Fv5mi0bvmfhnvhG64KfSWhr0xiBo9u8YgVvHAlP+aMH0eToLyHE7
+ o504+REQb6f0KQHMXu6vH/DAtPpkFTo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437020;
+ s=susede2_ed25519; t=1797437021;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=XFyapOif8uDxuar3JgxTgzmZLY2COgv21C37fFxaLMM=;
- b=9N02Dy3iqNczI/qTCdTh4j0sUG/d6/V1NYg2Sk8zVky2vGeq3cL39kx8xIsLykkf+IGYdQ
- rCAYK9R9f+YYxWBw==
+ bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
+ b=z977jkLIHXyIm7vJRNvJoIAoTUYqjfx/4FwXCn6wJZfFrSZTpAHw0DMmWcqGSUNP5eqYdf
+ 0JRL9tb7ATjryyAQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2C3A71350B;
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9B8AE13408;
  Wed, 16 Dec 2026 16:03:40 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T6
+ by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T7
  (envelope-from <tzimmermann@suse.de>); Wed, 16 Dec 2026 16:03:40 +0000
 From: Thomas Zimmermann <tzimmermann@suse.de>
 To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
@@ -76,32 +76,30 @@ To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
  ville.syrjala@linux.intel.com
 Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
  Thomas Zimmermann <tzimmermann@suse.de>
-Subject: [PATCH 5/8] drm/bochs: Use framebuffer damage iterator
-Date: Wed, 16 Dec 2026 16:53:46 +0100
-Message-ID: <20261216160334.63561-6-tzimmermann@suse.de>
+Subject: [PATCH 6/8] drm/cirrus-qemu: Use framebuffer damage iterator
+Date: Wed, 16 Dec 2026 16:53:47 +0100
+Message-ID: <20261216160334.63561-7-tzimmermann@suse.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216160334.63561-1-tzimmermann@suse.de>
 References: <20261216160334.63561-1-tzimmermann@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- MID_CONTAINS_FROM(1.00)[]; R_MISSING_CHARSET(0.50)[];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
- FROM_HAS_DN(0.00)[]; ARC_NA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; MIME_TRACE(0.00)[0:+];
- TO_DN_SOME(0.00)[]; RCPT_COUNT_TWELVE(0.00)[15];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; FROM_EQ_ENVFROM(0.00)[];
- RCVD_TLS_ALL(0.00)[];
- URIBL_BLOCKED(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo];
- FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
- RCVD_COUNT_TWO(0.00)[2];
- R_RATELIMIT(0.00)[to_ip_from(RLqirfcw6gnbcr9a9yhi49fhi6)];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; MID_CONTAINS_FROM(1.00)[];
+ NEURAL_HAM_LONG(-1.00)[-1.000]; R_MISSING_CHARSET(0.50)[];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ TO_MATCH_ENVRCPT_ALL(0.00)[]; ARC_NA(0.00)[];
+ DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ MIME_TRACE(0.00)[0:+]; RCPT_COUNT_TWELVE(0.00)[15];
+ FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
+ R_RATELIMIT(0.00)[to_ip_from(RLqirfcw6gnbcr9a9yhi49fhi6)];
+ TO_DN_SOME(0.00)[]; FROM_EQ_ENVFROM(0.00)[];
+ FROM_HAS_DN(0.00)[]; RCVD_TLS_ALL(0.00)[];
+ RCVD_COUNT_TWO(0.00)[2]; RCVD_VIA_SMTP_AUTH(0.00)[];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo];
+ FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Level: 
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -126,7 +124,7 @@ Use struct drm_atomic_helper_fb_damage_iter and helpers when updating
 the framebuffer data in video memory. Replace the current plane damage
 iterator.
 
-The bochs driver keeps a copy of the framebuffer data in video memory
+The cirrus-qemu driver keeps a copy of the framebuffer data in video memory
 for scanout. It updates the data for the current frame in each plane's
 atomic_update function. When the plane damage iterator clips the
 framebuffer damage areas against the plane geometry, invisible areas
@@ -141,34 +139,33 @@ driver now transfers all framebuffer damage areas in atomic_update.
 
 Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
 ---
- drivers/gpu/drm/tiny/bochs.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/tiny/cirrus-qemu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/tiny/bochs.c b/drivers/gpu/drm/tiny/bochs.c
-index c24adbcb77a3..4b73eb14277c 100644
---- a/drivers/gpu/drm/tiny/bochs.c
-+++ b/drivers/gpu/drm/tiny/bochs.c
-@@ -448,17 +448,16 @@ static void bochs_primary_plane_helper_atomic_update(struct drm_plane *plane,
- 	struct drm_device *dev = plane->dev;
- 	struct bochs_device *bochs = to_bochs_device(dev);
- 	struct drm_plane_state *plane_state = plane->state;
--	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
- 	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
- 	struct drm_framebuffer *fb = plane_state->fb;
+diff --git a/drivers/gpu/drm/tiny/cirrus-qemu.c b/drivers/gpu/drm/tiny/cirrus-qemu.c
+index 98664f573ff8..fe4fa3308f8e 100644
+--- a/drivers/gpu/drm/tiny/cirrus-qemu.c
++++ b/drivers/gpu/drm/tiny/cirrus-qemu.c
+@@ -335,7 +335,7 @@ static void cirrus_primary_plane_helper_atomic_update(struct drm_plane *plane,
+ 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
+ 	struct drm_framebuffer *old_fb = old_plane_state->fb;
+ 	struct iosys_map vaddr = IOSYS_MAP_INIT_VADDR_IOMEM(cirrus->vram);
 -	struct drm_atomic_helper_damage_iter iter;
 +	struct drm_atomic_helper_fb_damage_iter iter;
  	struct drm_rect damage;
+ 	int idx;
  
- 	if (!fb || !bochs->stride)
- 		return;
+@@ -350,8 +350,8 @@ static void cirrus_primary_plane_helper_atomic_update(struct drm_plane *plane,
+ 	if (!old_fb || old_fb->pitches[0] != fb->pitches[0])
+ 		cirrus_pitch_set(cirrus, fb->pitches[0]);
  
 -	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
 -	drm_atomic_for_each_plane_damage(&iter, &damage) {
 +	drm_atomic_helper_fb_damage_iter_init(&iter, plane_state);
 +	drm_atomic_for_each_fb_damage(&iter, &damage) {
- 		struct iosys_map dst = IOSYS_MAP_INIT_VADDR_IOMEM(bochs->fb_map);
+ 		unsigned int offset = drm_fb_clip_offset(fb->pitches[0], fb->format, &damage);
+ 		struct iosys_map dst = IOSYS_MAP_INIT_OFFSET(&vaddr, offset);
  
- 		iosys_map_incr(&dst, drm_fb_clip_offset(fb->pitches[0], fb->format, &damage));
 -- 
 2.56.1
 
