@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72FC606A334
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:06:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A32A606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fjpep1el
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PYCXckn3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 021E31124B4;
-	Wed, 16 Dec 2026 08:06:31 +0000 (UTC)
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com
- [162.62.57.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1F3A71124B4
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:06:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CDFF210E5F0;
+	Wed, 16 Dec 2026 08:08:55 +0000 (UTC)
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com
+ [162.62.57.87])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 756AA1124BF
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:06:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797408379; bh=uE4yBLTk35tjKU9Zn9pyWt7JEVNqCp+IB46coXkpUFM=;
+ t=1797408377; bh=WGoIlPGvdK8PMZebQQ03HJzRnbwLw7z+GxxTAGgbHTs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Fjpep1el9qXsj/yu1A8jp7YEB5WtAnjpL4drF45lSdZ1xOacwJeg2rsa2a/C7+Tac
- JDq1irS/zlGhTbwh9t+BG7lC3MbZq94K/HLMwD8DWES2KA6/NNE0HyjtUpe8TjF787
- kZnoz9IBv2Hryd9oX1aR5K+7x4o/swklpRmYDqas=
+ b=PYCXckn3ZbNqbWMDtY8vZbOhfC/kHhyq6QdLyU2xfM1atCnceKW6S5/sHkz5Cq/WP
+ 66tbKq39F2qMIy483Gu23T6zG+V1Wa15OZxbUA9sc/05iWxp9vu+juC6uugYokjuEY
+ LNlQIDPKYhj7IF5PpUDoZJOHePNfejXW9wpl+g+g=
 Received: from HF ([183.15.201.1])
  by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
  id 184A8ADC; Wed, 16 Dec 2026 16:06:04 +0800
-X-QQ-mid: xmsmtpt1797408375t4jvxd36p
-Message-ID: <tencent_A2E9571CB57A1CEE83CD4AFF7B9590F3C905@qq.com>
-X-QQ-XMAILINFO: Nr4sKL92GIu+GkpkL5PQgzhg0xiTA1p7sUs6yNHuc9vDHrYkQwvy+AmmnPYxE9
- kTEmS1uNtacIzmZhqjQqS6Llt4fG4BDbkjCz4GDyZGzXlC+dGSn/Ih69Ke4XRBG5GhKjEGw/itda
- gZ+nExEr39Dke0p5zxMBWi+vSP8oyhFvRJ+BArSIecSVlsP02/4BKwavEeAw96jHfGNsc695tNr1
- Je7l8zzV9GFgJjJ3iK8NO6cLbHPJCQ/ap6al39UCK3S9xLIRZUFSqOBDYFIsoKqLbrQ3nIVbEsYh
- yIdnwOy3TuOHX8/TgX7Q4suVOuZgceOkv9OkhaRxSSQubUwSX4Hcq5Wlu68TzqXjnITLTOvCmR29
- OA8fTbDjA96cbUfDuw1pOyTVfYgxfWpI3yKrMFoT1YWShS/VwWf2sJSKKSdjex0qiK7tjo8f3ZsX
- qq/eJSa0HJmSAH5mD/xDeFLIvwsIIf+T9zYrXiGRlWG3SDV808QYmckbm9036je1JAkr5R9pIxnJ
- TOYq4/VWg4GPZvwNXzqeqL5OdDwKwElPeeDCzD4yVXeS4RAXogCfbJasMgM6jtJmSqGtbFamhRzN
- 5GLUNXQgnhTXg3ki6aHTTzaOGyda6faYVAlHnrS9slPF1+j8SkyFEgO3B5HdYjHEOh5jK0x4jTp2
- s+FKJSv/OPJTLhMSa9q7wJc8eLqMeWyIv42G0dNaDRc2DJCKUz/t6ufFPacwNXC1AmVYZMehPynW
- jc6/HXUZN7WsQc7nVHkIg+H5mLBJpC54goX32MjJe9ZyqCeyUFWA/ObueBbxdZbyXh3Ss1KjpYRM
- wrbAKbfxIkWNQfZJ59gVTIzwaCvACzuJ8nuoM0qBhm/AJY8MzUtKAluPXMJVts7lYMqWD+1kZN4+
- CcAir0uIJj6vubGg/1wGJngu9o1bNioINARHyFPZYLOO3I+YjILJZ5IToMh5PNb9HsIKSvAM6qt9
- abFIWHEE9hspbzBne1OiRdpcd1b6+MLDu9/haOpb+tzB5tLnemKHlUe5onUn95hkrKdWdZbbijOP
- ROftK2SCs+0RCVQHv90cRYcYKnpnVubaq+WR8ke3McjbV9+frV/Dxw1ooz9j8aO/yxvqKtiOvqZu
- VIFGK7o5+Gq44/+liTLTPG4CVJNNq9uXInJjao
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-mid: xmsmtpt1797408372tijxgcuhr
+Message-ID: <tencent_078C6F7CDC5BC17ECB11963C41FF02A0420A@qq.com>
+X-QQ-XMAILINFO: MBP/tcZPA+qnUFYZ92GhbUUcxYRJt6wp0jGuHinfYe9xIaeKV+RHId0OWKL4AZ
+ R3wGm+S9yRx7ydJcm0Zr33JS/Zsroom+ou9/I500hsCt7hIKaBKqp1TB5i8EOomnRH/VjrdMoqus
+ dkPbsSKnx8voTR5m1bFznNG3rXRrS3E9W6+YW3NqAMH1KIkqB5uy7fzprhrSBuJ1vIVo8qks18xh
+ e9TKeTwHRpQKhvMODJGFPE5q9dEXdeeaC+U8umdePRsGg5OmR6I8ak6zJ7opDXJ9ylBMNWWlSVns
+ zgBoFkeV7eH4A+yo9eNsLIIzgMB2AZfe0t39DNPnXyNLmAdjZKwYbBf4BxFs34cvvfrJ0hipu5iH
+ k9HqhECAaxBdFx24W0OGGj5UoGOVs51CmDxbzmYtkrG0vAyCpQ1xof+jxg3QHjxFfn0Noq9UP+kV
+ 20+9LlvU1xYgIhR+ld+JHWxgXQ/+7B0jp9QtHll47eF4dnNFfzdWsaPN0VPjWU571TVaJ9tYjo1p
+ 6ZdJdLF0szCt4aDP+/2HIhfifBcosGdm9D+r3bndDS2mGcSRz7eaq2HjVdRl5QzcltoYYIzfG922
+ 6enOIs3ReL9lr7GhhsEYFh5D6Nl1WVLWOJ/Wg6Lnkeetu5ReXqAWLjXVCegEop5tUT48+aMtK/Pu
+ AoSXr5uxCn7C+fLVgsUe1cyyPPnU9j3lV4m68k7jW+pbzLXssqp+cznxDRB49OjLIAPKzxg2bRb9
+ dB/bHfiCxZAXy2D8fdA9GSisxVE4uyIyFkAslUclK96mpURlVc81IY3se1gRBAt5kpwom3d6qLKy
+ fUNU6CjGntWzhtnc3UBvDYAXuRqBs4V+8kAPfYmTfepyclc7890+D9A2UOB5o9u6PAlYg1ozgoSV
+ bKsSzvrS70Bh0lplk72I5byhKzgfmecvOwP4mcpI8ilolXKCdfMXU6baVDACbL04FGabZU4RRvw4
+ rFdhzRFvk3ygsBN3Y5K0oG73vKp4ZLNEW+Gc3Ub0nESRDIB1LbDBxPuwevlv1P6EhJ3cpfTCgSYT
+ bR4AMlczZNFo0xznbNGZET+Fb2eCFj/VpgLtkOO7D+3jkQDBmJyl7TWENfOEE=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Hefei <3066883572@qq.com>
 To: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
@@ -51,9 +50,9 @@ Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com,
  conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org,
  danielt@kernel.org, jingoohan1@gmail.com, pavel@kernel.org,
  griffin@kroah.com, rydberg@bitmath.org, deller@gmx.de, 3066883572@qq.com
-Subject: [PATCH v8 5/6] Input: add Jadard JD9365TX in-cell touchscreen driver
-Date: Wed, 16 Dec 2026 16:06:03 +0800
-X-OQ-MSGID: <20261216080604.1798-5-3066883572@qq.com>
+Subject: [PATCH v8 4/6] drm/panel: add VIEWE JD9365TX 7 inch DSI panel
+Date: Wed, 16 Dec 2026 16:06:02 +0800
+X-OQ-MSGID: <20261216080604.1798-4-3066883572@qq.com>
 X-Mailer: git-send-email 2.55.0.windows.5
 In-Reply-To: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
 References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
@@ -79,423 +78,432 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a polling I2C driver for the JD9365TX in-cell touch controller.
-Typical module FPCs expose I2C only, so the driver polls coordinate
-SRAM after opening the controller backdoor.
+Add a DRM panel driver for the VIEWE 7KF82 720x1280 Jadard JD9365TX
+2-lane MIPI-DSI module. The TX command set differs from JD9365DA
+(page select 0xDE, unlock 0xDF, lane config 0xCC).
+
+Use drm_of_get_panel_orientation(). The v3 series failed to build on
+drm-misc-next because it called the downstream of_drm_* helper.
 
 Signed-off-by: Hefei <3066883572@qq.com>
 ---
- MAINTAINERS                                 |   1 +
- drivers/input/touchscreen/Kconfig           |  12 +
- drivers/input/touchscreen/Makefile          |   1 +
- drivers/input/touchscreen/jadard_jd9365tx.c | 352 ++++++++++++++++++++
- 4 files changed, 366 insertions(+)
- create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ MAINTAINERS                                  |   1 +
+ drivers/gpu/drm/panel/Kconfig                |  11 +
+ drivers/gpu/drm/panel/Makefile               |   1 +
+ drivers/gpu/drm/panel/panel-viewe-jd9365tx.c | 359 +++++++++++++++++++
+ 4 files changed, 372 insertions(+)
+ create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index fcfe563..e56c881 100644
+index 56135e1..fcfe563 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -14322,6 +14322,7 @@ M:	Hefei <3066883572@qq.com>
- L:	linux-input@vger.kernel.org
+@@ -8826,6 +8826,7 @@ M:	Hefei <3066883572@qq.com>
+ L:	dri-devel@lists.freedesktop.org
  S:	Maintained
- F:	Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
-+F:	drivers/input/touchscreen/jadard_jd9365tx.c
+ F:	Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
++F:	drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
  
- JOURNALLING FLASH FILE SYSTEM V2 (JFFS2)
- M:	David Woodhouse <dwmw2@infradead.org>
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8a..3061aee 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -527,6 +527,18 @@ config TOUCHSCREEN_IPROC
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called bcm_iproc_tsc.
+ DRM DRIVER FOR VIRTUAL KERNEL MODESETTING (VKMS)
+ M:	Louis Chauvet <louis.chauvet@bootlin.com>
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 7a520b4..c6b004a 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -1395,6 +1395,17 @@ config DRM_PANEL_TRULY_NT35597_WQXGA
+ 	  Say Y here if you want to enable support for Truly NT35597 WQXGA Dual DSI
+ 	  Video Mode panel
  
-+config TOUCHSCREEN_JADARD_JD9365TX
-+	tristate "Jadard JD9365TX in-cell touchscreen"
-+	depends on I2C
++config DRM_PANEL_VIEWE_JD9365TX
++	tristate "VIEWE 7\" JD9365TX DSI panel"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
 +	help
-+	  Say Y here if you have a Jadard JD9365TX in-cell touchscreen.
-+	  The driver polls over I2C when no interrupt line is wired.
++	  Say Y here to enable the VIEWE 7" 720x1280 Jadard JD9365TX
++	  MIPI-DSI panel.
 +
 +	  If unsure, say N.
 +
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called jadard_jd9365tx.
-+
- config TOUCHSCREEN_S6SY761
- 	tristate "Samsung S6SY761 Touchscreen driver"
- 	depends on I2C
-diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de8..0e1581f 100644
---- a/drivers/input/touchscreen/Makefile
-+++ b/drivers/input/touchscreen/Makefile
-@@ -58,6 +58,7 @@ obj-$(CONFIG_TOUCHSCREEN_IMAGIS)	+= imagis.o
- obj-$(CONFIG_TOUCHSCREEN_IMX6UL_TSC)	+= imx6ul_tsc.o
- obj-$(CONFIG_TOUCHSCREEN_INEXIO)	+= inexio.o
- obj-$(CONFIG_TOUCHSCREEN_IPROC)		+= bcm_iproc_tsc.o
-+obj-$(CONFIG_TOUCHSCREEN_JADARD_JD9365TX) += jadard_jd9365tx.o
- obj-$(CONFIG_TOUCHSCREEN_LPC32XX)	+= lpc32xx_ts.o
- obj-$(CONFIG_TOUCHSCREEN_MAX11801)	+= max11801_ts.o
- obj-$(CONFIG_TOUCHSCREEN_MXS_LRADC)     += mxs-lradc-ts.o
-diff --git a/drivers/input/touchscreen/jadard_jd9365tx.c b/drivers/input/touchscreen/jadard_jd9365tx.c
+ config DRM_PANEL_VISIONOX_G2647FB105
+ 	tristate "Visionox G2647FB105"
+ 	depends on OF
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index da51759..22372b7 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -134,6 +134,7 @@ obj-$(CONFIG_DRM_PANEL_TPO_TD028TTEC1) += panel-tpo-td028ttec1.o
+ obj-$(CONFIG_DRM_PANEL_TPO_TD043MTEA1) += panel-tpo-td043mtea1.o
+ obj-$(CONFIG_DRM_PANEL_TPO_TPG110) += panel-tpo-tpg110.o
+ obj-$(CONFIG_DRM_PANEL_TRULY_NT35597_WQXGA) += panel-truly-nt35597.o
++obj-$(CONFIG_DRM_PANEL_VIEWE_JD9365TX) += panel-viewe-jd9365tx.o
+ obj-$(CONFIG_DRM_PANEL_VISIONOX_G2647FB105) += panel-visionox-g2647fb105.o
+ obj-$(CONFIG_DRM_PANEL_VISIONOX_RM69299) += panel-visionox-rm69299.o
+ obj-$(CONFIG_DRM_PANEL_VISIONOX_RM692E5) += panel-visionox-rm692e5.o
+diff --git a/drivers/gpu/drm/panel/panel-viewe-jd9365tx.c b/drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
 new file mode 100644
-index 0000000..1f89364
+index 0000000..9bd2641
 --- /dev/null
-+++ b/drivers/input/touchscreen/jadard_jd9365tx.c
-@@ -0,0 +1,352 @@
++++ b/drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
+@@ -0,0 +1,359 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2026 VIEWE
 + *
-+ * Jadard JD9365TX in-cell touchscreen (I2C @0x68, polling).
-+ * Typical DSI FPC has no interrupt line.
++ * DRM panel driver for VIEWE 7" 720x1280 Jadard JD9365TX (module 7KF82).
++ * 2-lane MIPI-DSI video mode. Optional reset-gpios; many FPCs use POR only.
 + */
 +
 +#include <linux/delay.h>
 +#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/input/mt.h>
-+#include <linux/input/touchscreen.h>
 +#include <linux/module.h>
 +#include <linux/of.h>
-+#include <linux/property.h>
 +#include <linux/regulator/consumer.h>
-+#include <linux/slab.h>
-+#include <linux/unaligned.h>
 +
-+#define JD_CHIP_ID			0x9084
-+#define JD_CHIP_ID_ALT			0x9032
-+#define JD_SOC_CHIP_ID2			0x40008076
-+#define JD_ERAM_BASE			0x20011000
-+#define JD_SECTION_READY_VAL		0xA55A
-+#define JD_MAX_DSRAM_NUM		25
-+#define JD_ESRAM_COORD_IDX		1
-+#define JD_ESRAM_SECTION_NUM		6
-+#define JD_DEFAULT_COORD_ADDR		0x20011120
-+#define JD_TOUCH_DATA_SIZE		78
-+#define JD_REPORT_MIN_SIZE		53
-+#define JD_FINGER_DATA_SIZE		5
-+#define JD_FINGER_NUM_ADDR		0
-+#define JD_TOUCH_COORD_INFO_ADDR	3
-+#define JD_MAX_POINTS			10
-+#define JD_DEFAULT_POLL_MS		16
++#include <video/mipi_display.h>
 +
-+struct jadard_tp {
-+	struct i2c_client *client;
-+	struct input_dev *input;
-+	struct touchscreen_properties prop;
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_of.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
++
++#define JD9365TX_DISPOFF_DELAY_MS	80
++#define JD9365TX_SLPIN_DELAY_MS		200
++#define JD9365TX_DISPON_DELAY_MS	20
++
++struct jd9365tx_panel {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
 +	struct gpio_desc *reset;
-+	u32 coord_addr;
-+	u16 touch_data_size;
-+	u16 max_points;
-+	unsigned int poll_interval_ms;
++	struct regulator *vdd;
++	struct regulator *iovcc;
++	enum drm_panel_orientation orientation;
 +};
 +
-+static int jd_bus_write(struct i2c_client *client, const u8 *cmd, u8 cmd_len,
-+			const u8 *data, u16 data_len)
++static inline struct jd9365tx_panel *to_jd9365tx(struct drm_panel *panel)
 +{
-+	u8 buf[64];
-+	struct i2c_msg msg;
-+	int ret;
-+
-+	if (cmd_len + data_len > sizeof(buf))
-+		return -EINVAL;
-+
-+	memcpy(buf, cmd, cmd_len);
-+	if (data_len)
-+		memcpy(buf + cmd_len, data, data_len);
-+
-+	msg.addr = client->addr;
-+	msg.flags = 0;
-+	msg.len = cmd_len + data_len;
-+	msg.buf = buf;
-+
-+	ret = i2c_transfer(client->adapter, &msg, 1);
-+	return ret == 1 ? 0 : (ret < 0 ? ret : -EIO);
++	return container_of(panel, struct jd9365tx_panel, panel);
 +}
 +
-+static int jd_bus_read(struct i2c_client *client, const u8 *cmd, u8 cmd_len,
-+		       u8 *data, u16 data_len)
++static void jd9365tx_panel_reset(struct jd9365tx_panel *ctx)
 +{
-+	struct i2c_msg msg[2];
-+	int ret;
-+
-+	msg[0].addr = client->addr;
-+	msg[0].flags = 0;
-+	msg[0].len = cmd_len;
-+	msg[0].buf = (u8 *)cmd;
-+	msg[1].addr = client->addr;
-+	msg[1].flags = I2C_M_RD;
-+	msg[1].len = data_len;
-+	msg[1].buf = data;
-+
-+	ret = i2c_transfer(client->adapter, msg, 2);
-+	return ret == 2 ? 0 : (ret < 0 ? ret : -EIO);
-+}
-+
-+static int jd_enter_backdoor(struct i2c_client *client)
-+{
-+	const u8 cmd[5] = { 0xF2, 0xAA, 0xF0, 0x0F, 0x55 };
-+	const u8 data = 0x68;
-+
-+	return jd_bus_write(client, cmd, sizeof(cmd), &data, 1);
-+}
-+
-+static int jd_read_reg(struct i2c_client *client, u32 addr, u8 *rdata, u16 rlen)
-+{
-+	u8 cmd[6];
-+
-+	cmd[0] = 0xF3;
-+	cmd[1] = (addr >> 24) & 0xFF;
-+	cmd[2] = (addr >> 16) & 0xFF;
-+	cmd[3] = (addr >> 8) & 0xFF;
-+	cmd[4] = addr & 0xFF;
-+	cmd[5] = 0x03;
-+
-+	return jd_bus_read(client, cmd, sizeof(cmd), rdata, rlen);
-+}
-+
-+static int jd_get_chip_id(struct i2c_client *client, u16 *id)
-+{
-+	u8 rbuf[2];
-+	int ret;
-+
-+	ret = jd_read_reg(client, JD_SOC_CHIP_ID2, rbuf, sizeof(rbuf));
-+	if (ret)
-+		return ret;
-+
-+	*id = (u16)((rbuf[1] << 8) | rbuf[0]);
-+	return 0;
-+}
-+
-+static bool jd_section_ready(struct i2c_client *client)
-+{
-+	u8 rbuf[2];
-+	unsigned int waited = 0;
-+
-+	do {
-+		usleep_range(2000, 3000);
-+		if (jd_read_reg(client, JD_ERAM_BASE, rbuf, sizeof(rbuf)))
-+			return false;
-+		waited += 2;
-+		if (((rbuf[1] << 8) | rbuf[0]) == JD_SECTION_READY_VAL)
-+			return true;
-+	} while (waited < 100);
-+
-+	return false;
-+}
-+
-+static int jd_resolve_coord_addr(struct jadard_tp *ts)
-+{
-+	u32 esram_num_addr = JD_ERAM_BASE + 4 + JD_MAX_DSRAM_NUM * 8;
-+	u32 esram_sec_addr = esram_num_addr + 4;
-+	u8 buf[JD_ESRAM_SECTION_NUM * 8];
-+	u32 addr, len;
-+	int ret;
-+
-+	ret = jd_read_reg(ts->client, esram_sec_addr, buf, sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	addr = get_unaligned_le32(&buf[JD_ESRAM_COORD_IDX * 8]);
-+	len = get_unaligned_le32(&buf[JD_ESRAM_COORD_IDX * 8 + 4]);
-+
-+	if (len < JD_REPORT_MIN_SIZE || len > JD_TOUCH_DATA_SIZE ||
-+	    addr < JD_ERAM_BASE ||
-+	    addr > JD_ERAM_BASE + 0x1000 - len)
-+		return -EINVAL;
-+
-+	ts->coord_addr = addr;
-+	ts->touch_data_size = (u16)len;
-+	return 0;
-+}
-+
-+static int jd_hw_init(struct jadard_tp *ts)
-+{
-+	u16 chip_id = 0;
-+	int ret;
-+
-+	ret = jd_enter_backdoor(ts->client);
-+	if (ret)
-+		return ret;
-+
-+	ret = jd_get_chip_id(ts->client, &chip_id);
-+	if (ret)
-+		return ret;
-+
-+	if (chip_id != JD_CHIP_ID && chip_id != JD_CHIP_ID_ALT)
-+		return -ENODEV;
-+
-+	if (jd_section_ready(ts->client) && !jd_resolve_coord_addr(ts))
-+		return 0;
-+
-+	ts->coord_addr = JD_DEFAULT_COORD_ADDR;
-+	ts->touch_data_size = JD_TOUCH_DATA_SIZE;
-+	return 0;
-+}
-+
-+static void jd_report_touches(struct jadard_tp *ts, const u8 *buf)
-+{
-+	u8 finger_num = buf[JD_FINGER_NUM_ADDR];
-+	unsigned int i;
-+
-+	/* Discard obviously invalid headers instead of clamping to max. */
-+	if (finger_num > ts->max_points)
++	if (!ctx->reset)
 +		return;
 +
-+	for (i = 0; i < ts->max_points; i++) {
-+		const u8 *c = buf + JD_TOUCH_COORD_INFO_ADDR +
-+			      i * JD_FINGER_DATA_SIZE;
-+		u16 x = get_unaligned_be16(c);
-+		u16 y = get_unaligned_be16(c + 2);
-+		u8 w = c[4];
-+		bool down;
-+
-+		/*
-+		 * Slots are fixed; inactive contacts report 0xFFFF/0xFFFF.
-+		 * Do not gate on finger_num, or a lower slot lift drops a
-+		 * still-active higher slot.
-+		 */
-+		down = x != 0xFFFF && y != 0xFFFF &&
-+		       x <= ts->prop.max_x && y <= ts->prop.max_y;
-+
-+		input_mt_slot(ts->input, i);
-+		input_mt_report_slot_state(ts->input, MT_TOOL_FINGER, down);
-+
-+		if (down) {
-+			touchscreen_report_pos(ts->input, &ts->prop, x, y, true);
-+			input_report_abs(ts->input, ABS_MT_TOUCH_MAJOR, w);
-+		}
-+	}
-+
-+	input_mt_sync_frame(ts->input);
-+	input_sync(ts->input);
++	gpiod_set_value_cansleep(ctx->reset, 1);
++	usleep_range(20000, 21000);
++	gpiod_set_value_cansleep(ctx->reset, 0);
++	usleep_range(20000, 21000);
 +}
 +
-+static void jd_poll(struct input_dev *input)
++static void jd9365tx_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
 +{
-+	struct jadard_tp *ts = input_get_drvdata(input);
-+	u8 buf[JD_TOUCH_DATA_SIZE];
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xdf, 0x90, 0x84, 0x14);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb, 0x46, 0x55, 0xb5, 0x22, 0x22,
++				     0x55);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x02);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb7, 0x16, 0x00, 0x6e, 0x44, 0x77);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb3, 0x00, 0x01, 0x50, 0x50, 0x3c,
++				     0x3c, 0xa0, 0x00, 0x20, 0xb6);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbc, 0x0c, 0x28, 0x88);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbd, 0x00, 0x5c, 0x56);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbf, 0x10, 0x35, 0xc3);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc0, 0xbd, 0xbd);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc3, 0x03, 0x09, 0x00, 0x04, 0x2b,
++				     0xe2);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc4, 0x05, 0xe3, 0x0d, 0xd1, 0x05,
++				     0x2c, 0x06, 0x51, 0x06, 0x51, 0x06, 0x51,
++				     0x00, 0xe0, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0xe0);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc5, 0x01, 0x00, 0x8c, 0x00, 0x5e,
++				     0x01, 0x7d, 0x09, 0x60, 0x02, 0xd0, 0x05,
++				     0x00, 0x00, 0x00, 0x02, 0x00, 0x02, 0x00,
++				     0x00, 0x00, 0x00, 0x01, 0x0e, 0x01, 0x92,
++				     0x02, 0x00, 0x02, 0xb0, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc6, 0x00, 0xe4, 0x00, 0xc8, 0x00,
++				     0x1d, 0x28, 0x82, 0x00, 0x00, 0x00, 0x01,
++				     0x00, 0x01, 0x00, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc8, 0x20, 0x80, 0xb4);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcb, 0x7c, 0x66, 0x57, 0x42, 0x32,
++				     0x2a, 0x1b, 0x1f, 0x0a, 0x26, 0x27, 0x25,
++				     0x44, 0x32, 0x41, 0x35, 0x35, 0x2b, 0x1e,
++				     0x14, 0x06, 0x7c, 0x66, 0x57, 0x42, 0x32,
++				     0x2a, 0x1b, 0x1f, 0x0a, 0x26, 0x27, 0x2d,
++				     0x4c, 0x3a, 0x41, 0x35, 0x35, 0x2b, 0x1e,
++				     0x14, 0x06);
++	/* 2-lane: 0x31, 4-lane: 0x33 */
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcc, 0x31);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x23, 0x0e, 0x23, 0x0e, 0x23,
++				     0x0e, 0x23, 0x0e, 0x23, 0x23, 0x22, 0x22);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xce, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0xaa, 0xaa,
++				     0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa,
++				     0xaa, 0xaa);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcf, 0x40, 0x00, 0x00, 0x3f, 0xff,
++				     0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x3f, 0xff, 0xff, 0x00, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd0, 0x00, 0x3f, 0x3f, 0x64, 0x64,
++				     0x3f, 0x3f, 0x3e, 0x3e, 0x2a, 0x2b, 0x3f,
++				     0x3f, 0x1f, 0x1d, 0x1b, 0x19, 0x17, 0x15,
++				     0x13, 0x11, 0x01, 0x03);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd1, 0x00, 0x3f, 0x3f, 0x64, 0x64,
++				     0x3f, 0x3f, 0x3e, 0x3e, 0x2a, 0x2b, 0x3f,
++				     0x3f, 0x1e, 0x1c, 0x1a, 0x18, 0x16, 0x14,
++				     0x12, 0x10, 0x00, 0x02);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd2, 0x00, 0x3f, 0x3f, 0x24, 0x24,
++				     0x3f, 0x3f, 0x3e, 0x3e, 0x2a, 0x2b, 0x3f,
++				     0x3f, 0x10, 0x12, 0x14, 0x16, 0x18, 0x1a,
++				     0x1c, 0x1e, 0x02, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd3, 0x00, 0xbf, 0xbf, 0xa4, 0xa4,
++				     0xbf, 0x3f, 0x3e, 0x3e, 0x2a, 0x2b, 0x3f,
++				     0x3f, 0x11, 0x13, 0x15, 0x17, 0x19, 0x1b,
++				     0x1d, 0x1f, 0x03, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd4, 0x00, 0x60, 0x0c, 0x01, 0x03,
++				     0x20, 0x04, 0x00, 0x00, 0x00, 0x07, 0x00,
++				     0x05, 0x1d, 0x01, 0x23, 0x45, 0x60, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x01, 0x05, 0x20,
++				     0x05, 0x22, 0x01, 0x03, 0x80, 0x0a, 0x00,
++				     0x0a, 0x05, 0x24, 0x05, 0x24, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10,
++				     0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00,
++				     0x20, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd5, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x3e, 0x00, 0x00,
++				     0x00, 0x0a, 0x78, 0x00, 0x00, 0x05, 0xe6,
++				     0xf7, 0xa0, 0x0f, 0x08, 0x08, 0x10, 0x00,
++				     0x2f, 0x04);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd7, 0x00, 0x09, 0x7d, 0x09, 0x7d,
++				     0x09, 0x7d, 0x09, 0x7d, 0x09, 0x7d, 0x09,
++				     0x7d, 0x09, 0x7d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc7, 0x14, 0x14, 0x04, 0x04, 0x47);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x30, 0x53);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xce, 0x09, 0x00, 0xe0, 0x00, 0xe0);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x02);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb3, 0x4a, 0xa3, 0xe2, 0x2f, 0x43);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb4, 0x7f);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb, 0x00, 0x7d, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x41, 0x40, 0x43, 0x04);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbd, 0x1b);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbf, 0x0f, 0x03);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc1, 0x50, 0x40, 0x00, 0x00, 0x00,
++				     0x02, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00,
++				     0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc2, 0x02, 0x42, 0x50, 0x00, 0x02,
++				     0xe0, 0x31);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc3, 0x20, 0xff);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc4, 0x00, 0x11, 0x07, 0x00, 0x0e,
++				     0x01, 0x08);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc6, 0x4a, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe5, 0x00, 0x70, 0x70, 0x19, 0xc8,
++				     0x09, 0x00, 0x42, 0x01, 0x30, 0x05, 0x00,
++				     0x00, 0x05, 0x07);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe6, 0x10, 0x0f, 0x88, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe9, 0x10, 0xa0, 0xa0);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xec, 0x10, 0x77, 0x0d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x03);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd1, 0x00, 0x00, 0x39, 0xff, 0x08);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xed, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x00);
++	/* TEAR_ON; Sleep Out / Display On follow in prepare() */
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_SET_TEAR_ON);
++	mipi_dsi_msleep(dsi_ctx, 30);
++}
++
++static int jd9365tx_prepare(struct drm_panel *panel)
++{
++	struct jd9365tx_panel *ctx = to_jd9365tx(panel);
++	struct mipi_dsi_device *dsi = ctx->dsi;
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = dsi };
 +	int ret;
 +
-+	ret = jd_read_reg(ts->client, ts->coord_addr, buf, ts->touch_data_size);
++	ret = regulator_enable(ctx->iovcc);
++	if (ret)
++		return ret;
++
++	ret = regulator_enable(ctx->vdd);
 +	if (ret) {
-+		/* Panel/power cycle drops backdoor mode; re-open it. */
-+		if (jd_hw_init(ts))
-+			return;
-+		ret = jd_read_reg(ts->client, ts->coord_addr, buf,
-+				  ts->touch_data_size);
-+		if (ret)
-+			return;
++		regulator_disable(ctx->iovcc);
++		return ret;
 +	}
 +
-+	jd_report_touches(ts, buf);
++	msleep(150);
++
++	jd9365tx_panel_reset(ctx);
++
++	jd9365tx_init_sequence(&dsi_ctx);
++	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, JD9365TX_DISPON_DELAY_MS);
++	if (dsi_ctx.accum_err)
++		goto err_power;
++
++	return 0;
++
++err_power:
++	gpiod_set_value_cansleep(ctx->reset, 1);
++	regulator_disable(ctx->vdd);
++	regulator_disable(ctx->iovcc);
++	return dsi_ctx.accum_err;
 +}
 +
-+static int jadard_tp_probe(struct i2c_client *client)
++static int jd9365tx_disable(struct drm_panel *panel)
 +{
-+	struct device *dev = &client->dev;
-+	struct jadard_tp *ts;
-+	struct input_dev *input;
-+	static const char * const supplies[] = { "vdd", "iovcc" };
-+	u32 val;
-+	int error;
++	struct jd9365tx_panel *ctx = to_jd9365tx(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
 +
-+	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-+	if (!ts)
-+		return -ENOMEM;
++	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, JD9365TX_DISPOFF_DELAY_MS);
++	return 0;
++}
 +
-+	ts->client = client;
-+	ts->max_points = JD_MAX_POINTS;
-+	ts->poll_interval_ms = JD_DEFAULT_POLL_MS;
-+	ts->touch_data_size = JD_TOUCH_DATA_SIZE;
-+	ts->coord_addr = JD_DEFAULT_COORD_ADDR;
++static int jd9365tx_unprepare(struct drm_panel *panel)
++{
++	struct jd9365tx_panel *ctx = to_jd9365tx(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
 +
-+	error = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies),
-+					       supplies);
-+	if (error)
-+		return error;
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, JD9365TX_SLPIN_DELAY_MS);
 +
-+	ts->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(ts->reset))
-+		return PTR_ERR(ts->reset);
-+
-+	if (ts->reset) {
-+		gpiod_set_value_cansleep(ts->reset, 1);
-+		usleep_range(10000, 11000);
-+		gpiod_set_value_cansleep(ts->reset, 0);
++	if (ctx->reset) {
++		gpiod_set_value_cansleep(ctx->reset, 1);
 +		usleep_range(20000, 21000);
 +	}
 +
-+	error = jd_hw_init(ts);
-+	if (error)
-+		return error;
-+
-+	if (!device_property_read_u32(dev, "poll-interval", &val) &&
-+	    val >= 8 && val <= 100)
-+		ts->poll_interval_ms = val;
-+
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+
-+	input->name = "Jadard JD9365TX Touchscreen";
-+	input->id.bustype = BUS_I2C;
-+
-+	input_set_abs_params(input, ABS_MT_POSITION_X, 0, 719, 0, 0);
-+	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, 1279, 0, 0);
-+	input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
-+
-+	touchscreen_parse_properties(input, true, &ts->prop);
-+
-+	error = input_mt_init_slots(input, ts->max_points, INPUT_MT_DIRECT);
-+	if (error)
-+		return error;
-+
-+	input_set_drvdata(input, ts);
-+	ts->input = input;
-+	i2c_set_clientdata(client, ts);
-+
-+	error = input_setup_polling(input, jd_poll);
-+	if (error)
-+		return error;
-+
-+	input_set_poll_interval(input, ts->poll_interval_ms);
-+
-+	error = input_register_device(input);
-+	if (error)
-+		return error;
++	regulator_disable(ctx->vdd);
++	regulator_disable(ctx->iovcc);
++	usleep_range(20000, 21000);
 +
 +	return 0;
 +}
 +
-+static const struct of_device_id jadard_tp_of_match[] = {
-+	{ .compatible = "jadard,jd9365tx" },
++/* 800 * 1510 * 50 / 1000 = 60400 */
++static const struct drm_display_mode jd9365tx_7kf82_mode = {
++	.clock		= 60400,
++	.hdisplay	= 720,
++	.hsync_start	= 720 + 20,
++	.hsync_end	= 720 + 20 + 20,
++	.htotal		= 720 + 20 + 20 + 40,
++	.vdisplay	= 1280,
++	.vsync_start	= 1280 + 200,
++	.vsync_end	= 1280 + 200 + 2,
++	.vtotal		= 1280 + 200 + 2 + 28,
++	.width_mm	= 87,
++	.height_mm	= 155,
++	.type		= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static int jd9365tx_get_modes(struct drm_panel *panel,
++			      struct drm_connector *connector)
++{
++	return drm_connector_helper_get_modes_fixed(connector,
++						    &jd9365tx_7kf82_mode);
++}
++
++static enum drm_panel_orientation
++jd9365tx_get_orientation(struct drm_panel *panel)
++{
++	struct jd9365tx_panel *ctx = to_jd9365tx(panel);
++
++	return ctx->orientation;
++}
++
++static const struct drm_panel_funcs jd9365tx_funcs = {
++	.prepare = jd9365tx_prepare,
++	.disable = jd9365tx_disable,
++	.unprepare = jd9365tx_unprepare,
++	.get_modes = jd9365tx_get_modes,
++	.get_orientation = jd9365tx_get_orientation,
++};
++
++static int jd9365tx_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct jd9365tx_panel *ctx;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(dev, struct jd9365tx_panel, panel,
++				   &jd9365tx_funcs, DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	ctx->dsi = dsi;
++	mipi_dsi_set_drvdata(dsi, ctx);
++
++	dsi->lanes = 2;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++			  MIPI_DSI_MODE_LPM;
++
++	ctx->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ctx->reset))
++		return PTR_ERR(ctx->reset);
++
++	ctx->vdd = devm_regulator_get(dev, "vdd");
++	if (IS_ERR(ctx->vdd))
++		return PTR_ERR(ctx->vdd);
++
++	ctx->iovcc = devm_regulator_get(dev, "iovcc");
++	if (IS_ERR(ctx->iovcc))
++		return PTR_ERR(ctx->iovcc);
++
++	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to get orientation\n");
++
++	ctx->panel.prepare_prev_first = true;
++
++	ret = drm_panel_of_backlight(&ctx->panel);
++	if (ret)
++		return ret;
++
++	drm_panel_add(&ctx->panel);
++
++	ret = mipi_dsi_attach(dsi);
++	if (ret < 0) {
++		drm_panel_remove(&ctx->panel);
++		return ret;
++	}
++
++	return 0;
++}
++
++static void jd9365tx_remove(struct mipi_dsi_device *dsi)
++{
++	struct jd9365tx_panel *ctx = mipi_dsi_get_drvdata(dsi);
++
++	mipi_dsi_detach(dsi);
++	drm_panel_remove(&ctx->panel);
++}
++
++static const struct of_device_id jd9365tx_of_match[] = {
++	{ .compatible = "viewe,7kf82" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, jadard_tp_of_match);
++MODULE_DEVICE_TABLE(of, jd9365tx_of_match);
 +
-+static const struct i2c_device_id jadard_tp_id[] = {
-+	{ .name = "jd9365tx" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, jadard_tp_id);
-+
-+static struct i2c_driver jadard_tp_driver = {
++static struct mipi_dsi_driver jd9365tx_driver = {
++	.probe = jd9365tx_probe,
++	.remove = jd9365tx_remove,
 +	.driver = {
-+		.name = "jadard-tp-jd9365tx",
-+		.of_match_table = jadard_tp_of_match,
++		.name = "panel-viewe-jd9365tx",
++		.of_match_table = jd9365tx_of_match,
 +	},
-+	.probe = jadard_tp_probe,
-+	.id_table = jadard_tp_id,
 +};
-+module_i2c_driver(jadard_tp_driver);
++module_mipi_dsi_driver(jd9365tx_driver);
 +
 +MODULE_AUTHOR("Hefei <3066883572@qq.com>");
-+MODULE_DESCRIPTION("Jadard JD9365TX in-cell touchscreen");
++MODULE_DESCRIPTION("VIEWE 7\" JD9365TX MIPI-DSI panel");
 +MODULE_LICENSE("GPL");
 -- 
 2.55.0.windows.5
