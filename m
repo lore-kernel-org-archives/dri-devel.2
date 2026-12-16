@@ -2,79 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226B2606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21B5606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FH4xPON
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gB4B9SDw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06B6310EE33;
-	Wed, 16 Dec 2026 17:34:10 +0000 (UTC)
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com
- [209.85.219.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9904510ED53
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:34:03 +0000 (UTC)
-Received: by mail-qv1-f52.google.com with SMTP id
- 6a1803df08f44-921df8e6848so1529016d6.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:34:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F22810EE37;
+	Wed, 16 Dec 2026 17:34:19 +0000 (UTC)
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com
+ [209.85.219.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A78410EE37
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 17:34:05 +0000 (UTC)
+Received: by mail-qv1-f48.google.com with SMTP id
+ 6a1803df08f44-920fa86531fso1867456d6.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:34:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797442442; x=1798047242; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=afMNvajUc/QkCH7B5d6FLRmeyIgLqdpLjj0Rld9UmBU=;
- b=0FH4xPONK9C+brr8uTz/MAPtgYxhS9m+xMRevZRHoJO+Y78UnK+GjcuYogsHAwPBTM
- pxxrFNmFV/SxMJ8DZBGb8VYLNRO4BxFDKlu4KjobvAEZ0PRxeS7TBOIlxCj2ei4G9Mv0
- Oimr26E52cIcYEaZPhGHdNv9qdXA+FZRdYH7CuitgIzvSUUpk4y42iARDr/Gid4waqqt
- NLreFE2QK70sQoxAL0GuvR8MICvvCkG/4ZoczXixqxtIoxWILjpvTBONAWMFzQv+pSyH
- 5ccrql7Jtgu+jXrRk8USvDzxtCk0Zb1xe47jJ+Xpv+LuLM96wn6sjFvzvrszp3ioRPPw
- 8HPA==
+ d=gmail.com; s=20260707; t=1797442444; x=1798047244; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=CMWPvF05sggkQXn0g1hMi4Io1MdD+uptbJmEQLyQxFk=;
+ b=gB4B9SDwQw9yBapu0f1DblEMIS+WS3yorbF5A2U1YZCsRrVXWwN2yDbAVze0IHoAU3
+ 9yH//RTyi+lfjy8PHLaUoOmY6G5Ga9k6Ie71ZnBHMZv7ArIQi9m+YMwp0xeaSFOCb7pT
+ An0cGHxvifQ25yEEdUlDmonDK6+jlF24qQQOnMvXBvyOQupjHX7X4MQ1gXytxSg5lEP+
+ BQyRoInh1RdCkw5O3j9Qarnruf4NwyvegFuHXUuUVjpiwaps9rN3M7ic+tV2JOxd73Dr
+ B33PuXYJ2HN+ceEQ7CAaQRa5LHXTrRkki889Sbx4z3PMylVMqVv10m0LBIRpNMGQiLgK
+ a7Tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797442442; x=1798047242;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=afMNvajUc/QkCH7B5d6FLRmeyIgLqdpLjj0Rld9UmBU=;
- b=YHByjA7iCRzz4gXsnnUDjmyUgJHzIyrs9YvYDyPQ+wQyis8LITsg7omZY8z5uFXTcS
- +3IvA276Vyv64ye3QGHVnZNfSgjtY7l0Y4TX151NfLFVNMxySBk0jdV4b5JLM1AIOxMR
- +sQB+xCJ69EOpXtbhc0EGWkzu41pWXZzwbTbMyUmIaFEgr5k2xoHAqm8v9P472si9VpG
- 3uDo0SD4ywbEjQFGT+0F/nqXMvJp/5CtTn94LmRjWgvnaW+RjySamp3RvsTQN1ob+dcC
- uuVQOvGzJwEE6NUtQYpAgLwtr5Ej1bT3HgKc5M11ogQWA4lJmDhfolq2QtzYeVpFbOw0
- 7y+w==
+ d=1e100.net; s=20260707; t=1797442444; x=1798047244;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=CMWPvF05sggkQXn0g1hMi4Io1MdD+uptbJmEQLyQxFk=;
+ b=1zvKlWc4nS7tdwAxapNZSZqANjuidyJE9m//ridqzxpPnXiZ9a4/PeiIUTNwstyyf2
+ dyDmf7JQCKRJqg5oBLkfCF2PNKWe+2kxj1YHMCmzBq+jXk1RNYZsgIE9xPN4IjwLrSBr
+ /C+FUio1+LcCKhAQpvgJlF5rXDoWZcQ9gMNXL4gNoGSr8ouBLtgGo7A4O++zcATdKNV3
+ ziBVkdO+OgGlljMA6aWeQqefXlQWbTgj4NRDCSJlRmqleH4SdxGX9YSA6AkJfOd5L+Tb
+ MYglqpJHtNE42r83l56NzBhFZJjdRI37db96UfzNkV8j3WxNxfMef04xxREU2/axWA4i
+ tZmA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEhUZrEHld0iOD+wwqLesBNBF+Df9hp6mJSobLWGgbyHTNceu/tEDvWCN1I2FJmNgBNHkdwXBK5UVs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHEcbpgR3MBwQS98BHuoZVQv5lLP4hhoC/2UnafcpnK4NR+AFlK
- q5Tc9fo7KroqxPVfjmq0zMbjd808G+Y2KgEX+VQOZ4YrVQRyTaWsYAe98tO80lvG
-X-Gm-Gg: AZFdTZeNmQuPiCHdA+tztzsNUQOSjBzGwFCcNrPNLtIVhDyG3xctpJ5Eu0gb9PeFXDR
- HwTgIwlflM73SyrVjvBM2PKpD64FUQVnfuvJjHrTA15AsPMTu3wZhQL78e7cB62D42JOTp8cPZx
- zq41yjwmOxJiFhttjxBh1uZawXod5IOws8jabU/cBTSPXLNtybZBm2nufXQpny1li9nOuL84CKh
- 4hiwnq+6dOpFOmTQmLQ63bijCUnRofC02dN77d/FNShSgLLe8tvMkD68zbicEI4C6MP/WZ3BHM0
- Opdz3jvc6G5mOWqi4dPUxf7IYSNdHzZi/YnU0AKcTQoD8WJ5axspT9BDcZCpf2/HsgY2nG9oZj+
- tu45GozMXYONq76htVQFm2lZcI/l8XFfmD4TM7I9x0kZ7P7jrZGAbIAbTwE8OysTiFkf2t6eY8d
- gKZ9oephqPOt6vHDHXtqNJG3A8VmIdbX2Tq+RAFxlViJMzcYDYADpMuasZKTE1Mg5UtD9y50I6K
- sGEQNSiaHKjZtzUDd1cU0vngxRZThJlPa52bNQFCkYx8f3nx11xoTn58Q/cQKSvk23/GdXQyxko
- CtDSAoUyj0wIkN2vM6oXUZfGvTY2sDA+y8DtULriZGhxMGqdZjEKsdpavsfFwHjJ/JUrEIXhft9
- KUumYLmMf6p5OVlqFeRkvrgJM3lpj5kmc
-X-Received: by 2002:a05:6214:d87:b0:922:f0e7:5e5e with SMTP id
- 6a1803df08f44-924358100b4mr77908556d6.4.1797442442162; 
- Wed, 16 Dec 2026 09:34:02 -0800 (PST)
+ AL+hErGUVK1t7hN3IFM23bFdT8zGz3lAGDu8lzYUtbcVMaDtDW0c1oQKrXmVFkwj+VfFetTCrv7Oj29xLS8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFfHzMeBWgYcwWfht9oCK7zEU4/8V3pIs62afuC5NiYTjv5EByP
+ cRCSwo4SM1acHeRC6ZhYmSLsu6UyoEd4Vth/FyBLDAxYE4smeM3UgDzMTUFrOqXw
+X-Gm-Gg: AZFdTZc9Ryu2PBCVUmmcEVyLuEAHtHzEYQU+0zPjepdMh3Y8I8ETwiguJdrC3pVydOW
+ JMMqlP2+wrINs2rBhqE09vaYRa9hWSKgkDcdWLBlzHAWPcFBxDOnUsar1AK9qTsA/0ouq16mc0Y
+ qb7qMfHgxrKFuSblr6OSC2ye3D1a4C/fkR/6Vv+/469SCKGTTORLTSRoxEQtur8bd2DWdKDlR/N
+ l8M5dtb789I3rdW3zsE91rPAYE5XeWhEql326xvsbtGILcYrhHtO4bb0JQ//dw8YTPu2HPdy/GB
+ 1QrFQmFCiSBWVsKjiq1/eDUooFM1WK9YQWnhA/h2rvNtf9E8aZososLXBDMYcA2Z7QyTs1Gmwzz
+ nQEoipc85kTQwwuXQZ5UG3rvWb1uQ5goSPal+8fKTNFw7VotK7cXiynsFlbMZ/Zc5kojigcaAr9
+ 7LNc+4EvtwOwCscheLOzwfiff3C5pftyw2nkHURbiuJq7n2CUuMU2Dsq15h4P8IRd5J2zCG/FJW
+ dkmgm2YnSTpF+4fEmeDug/h3x3ntqLt+DW++Bw5+HDd3+Ftegu4ILsXltu8gTLLTYEr1topCen/
+ fU2MhrLJt8Dwk8/ulSE9figO64MM5vFwgGOQx3yl5lC/gymml+Zaqoaf6LaBMA+tx0lMvEgUfSg
+ 8Mt1NP8ZWAg==
+X-Received: by 2002:a05:6214:2502:b0:921:e1b1:77cb with SMTP id
+ 6a1803df08f44-924352a6ce0mr75633746d6.0.1797442444356; 
+ Wed, 16 Dec 2026 09:34:04 -0800 (PST)
 Received: from [192.168.50.20] ([142.255.23.46])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-924357d1b4bsm23142926d6.14.2026.12.16.09.34.01
+ 6a1803df08f44-924357d1b4bsm23142926d6.14.2026.12.16.09.34.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 09:34:01 -0800 (PST)
+ Wed, 16 Dec 2026 09:34:04 -0800 (PST)
 From: Connor Abbott <cwabbott0@gmail.com>
-Subject: [PATCH 0/2] drm/msm: Add MSM_PARAM_GMEM_BASE_V2 to fix value
- returned to userspace
-Date: Wed, 16 Dec 2026 12:32:50 -0500
-Message-Id: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
+Date: Wed, 16 Dec 2026 12:32:52 -0500
+Subject: [PATCH 2/2] drm/msm: Add MSM_PARAM_GMEM_BASE_V2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTuQibWiVxEXSfytI6RKpkqg9
- O5GXX6L9xYyFIXRsVuo4K2mj6lBNh2lW5hGsF6ayTs/iJeBY8/ZMo8ZmWMwcNjXyge3FRf7XRA
- kau2z4Kr19z2d/7ZXvCPN3xmt6wdWHh/OeQAAAA==
-X-Change-ID: 20261216-b4-msm-gmem-base-a7xx-90310b45a1ec
+Message-Id: <20261216-b4-msm-gmem-base-a7xx-v1-2-cbbab670f691@gmail.com>
+References: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
+In-Reply-To: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
  Konrad Dybcio <konradybcio@kernel.org>, 
  Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
@@ -89,11 +87,11 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Connor Abbott <cwabbott0@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442441; l=2852;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442441; l=2316;
  i=cwabbott0@gmail.com; s=20240426; h=from:subject:message-id;
- bh=52pLggaDIvU6/+OY4NyqT9Udwnaa1+eoGk4/cVTbUDA=;
- b=Pr/kRlEy3z0h4Fih4MpEjnkRpxTFN5TfD1Jcgk5pUVoq76OB7Ysp4cL4cDGMoQH8YFy/kuYyW
- ybT5ZnNSL19DyeAq1ms9W7p80YuyGWrH0c10LTLxD7RBzIAiG+T2r9i
+ bh=A0r5g6Nl8xweW4/hLSLAyRfhNCvtGMTFB2Nzf3xzQtY=;
+ b=8bLuoqEEWau5NRaaTR5mKS8EVH/E58Pun5jMhxGApNe2DzxcFFa7fUU8BKEMSD8JjXmr9nRTz
+ 2Q0XrOTbFHZDqrXuBYd0+eWhXxJoqvA4aOL0E6Ns4QF2l+A9BfVdJXN
 X-Developer-Key: i=cwabbott0@gmail.com; a=ed25519;
  pk=dkpOeRSXLzVgqhy0Idr3nsBr4ranyERLMnoAgR4cHmY=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -115,61 +113,61 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All modern Adreno GPUs have a "GMEM aperture" in UCHE. This is a
-programmable region in UCHE where accesses are redirected to GMEM. The
-kernel programs a base address for the aperture (the "GMEM base") and
-communicates this to userspace via MSM_PARAM_GMEM_BASE.
-
-Currently, we only use the GMEM aperture to read the contents of
-attachments in GMEM as a texture (i.e. framebuffer fetch in GL or input
-attachments in Vulkan). This uses a special tiling in the texture
-descriptor, and it turns out that all the way since A650, this tiling
-makes the HW bypass the GMEM aperture, and the base address of the
-texture is reinterpreted as an offset in GMEM. We assumed this was only
-true on A8xx when bringing up A8xx, but actually this has been broken
-all the way since A650. On A650 (A6xx "gen 3") through A730 (A7xx "gen
-1"), this was hidden because the kernel also started programming the
-GMEM base to 0, but this changed back, with an offset of 16MB on newer
-A7xx. We would've noticed the breakage then, but we forgot to change the
-value returned by MSM_PARAM_GMEM_BASE and the kernel kept returning 0
-even when it wasn't. The two bugs cancelled out and it happened to work.
-
-This all fell apart with mesh shading, which uses GMEM with "normal"
-loads and stores and therefore still uses the GMEM aperture. There may
-be other cases we want to actually use the GMEM aperture in the future
-too.
-
-We can't just fix the value returned by the kernel, because Mesa before
-this MR still relies on the wrong value being returned. We also don't
-want to fix the value forever in Mesa. So we have to add a new
-MSM_PARAM_GMEM_BASE_V2 param. If the kernel doesn't support it, we fix
-it up in Mesa, after the change which makes us correctly ignore it for
-textures. This is kinda ugly, but is the price of backwards
-compatibility. At some point, Mesa can rely on a newer kernel and drop
-support for MSM_PARAM_GMEM_BASE and the kludges for it.
-
-This is the kernel half of the fix. The Mesa half is at [1].
-
-[1] https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47521
+We can't fix the existing MSM_PARAM_GMEM_BASE since old userspace
+accidentally relies on us returning the wrong value on some a7xx GPUs.
+Instead we have to create a new parameter and migrate everything over to
+it. However we can fix MSM_PARAM_GMEM_BASE to use the single source of
+truth for GPUs where Mesa doesn't rely on it being broken.
 
 Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
 ---
-Connor Abbott (2):
-      drm/msm: Split GMEM base determination from programming
-      drm/msm: Add MSM_PARAM_GMEM_BASE_V2
-
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c   |  4 ++--
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c   | 16 ++++------------
- drivers/gpu/drm/msm/adreno/a8xx_gpu.c   |  7 ++-----
- drivers/gpu/drm/msm/adreno/adreno_gpu.c | 27 +++++++++++++++++++++++++--
- drivers/gpu/drm/msm/adreno/adreno_gpu.h |  2 ++
+ drivers/gpu/drm/msm/adreno/adreno_gpu.c | 14 ++++++++++++--
  include/uapi/drm/msm_drm.h              |  1 +
- 6 files changed, 36 insertions(+), 21 deletions(-)
----
-base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
-change-id: 20261216-b4-msm-gmem-base-a7xx-90310b45a1ec
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Connor Abbott <cwabbott0@gmail.com>
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
+index 2c0f4d4dad91..c0cda17d9e2f 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
+@@ -383,13 +383,23 @@ int adreno_get_param(struct msm_gpu *gpu, struct msm_context *ctx,
+ 		*value = adreno_gpu->gmem;
+ 		return 0;
+ 	case MSM_PARAM_GMEM_BASE:
++		/*
++		 * This is wrong! However it is kept for backwards
++		 * compatibility with (broken) old userspace. Older Mesa relies
++		 * on this being 0 for ADRENO_6XX_GEN3 up to A7xx, but the
++		 * actual value is non-zero for some A7xx. It still relies on
++		 * it being correct up on A6XX_GEN1 through A6XX_GEN2, so still
++		 * return the correct value there.
++		 */
+ 		if (adreno_gpu->info->family >= ADRENO_8XX_GEN1)
+-			*value = SZ_64M;
++			*value = adreno_gpu->gmem_base;
+ 		else if (adreno_gpu->info->family >= ADRENO_6XX_GEN3)
+ 			*value = 0;
+ 		else
+-			*value = 0x100000;
++			*value = adreno_gpu->gmem_base;
+ 		return 0;
++	case MSM_PARAM_GMEM_BASE_V2:
++		*value = adreno_gpu->gmem_base;
+ 	case MSM_PARAM_CHIP_ID:
+ 		*value = adreno_gpu->chip_id;
+ 		if (!adreno_gpu->info->revn)
+diff --git a/include/uapi/drm/msm_drm.h b/include/uapi/drm/msm_drm.h
+index 3d363f12f66a..d48db0f5085b 100644
+--- a/include/uapi/drm/msm_drm.h
++++ b/include/uapi/drm/msm_drm.h
+@@ -118,6 +118,7 @@ struct drm_msm_timespec {
+  */
+ #define MSM_PARAM_EN_VM_BIND 0x16  /* WO, once */
+ #define MSM_PARAM_AQE	     0x17  /* RO */
++#define MSM_PARAM_GMEM_BASE_V2 0x18 /* RO */
+ 
+ /* For backwards compat.  The original support for preemption was based on
+  * a single ring per priority level so # of priority levels equals the #
+
+-- 
+2.55.0
 
