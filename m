@@ -2,128 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0990606A32C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:32:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2046606A339
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ntrCmQ+w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIQwGIcq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3875B11271F;
-	Wed, 16 Dec 2026 10:32:54 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012014.outbound.protection.outlook.com [40.107.209.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7BFF3112709;
- Wed, 16 Dec 2026 10:25:36 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ALFMgEDPaIAmc+YPYfZEzxDnm/ov+DXxgonexYtsEXnb0rMX6czIX3QOJiqnbMk9m/EjjtUz8MIGoZRJZMdKUGobfgN/oe+1yPTlnF2Qi4+NIzJ2L6lm9P4ZQGhorUOglJQozMDpF7asbsZFyX5fw9TEMeDokAF3Tqc01/4nUYw2X5jERm/zmgurRnGfzbJAQGb8n00XF3s3HaIhODCpp6J91HsLz2vemrlFs7+/XLx9Yp4qe70CMwgi2cUMAVTSAyfoBCa+RMc5tNnKrC6zrQJ0FapOb4AtQVl5vj0jqywcfVMkDFvRyDKBVcdLG6H7H1sq165onKeL+ssZn/wVgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a1VS/Yg25ONBQ81hboqSJyYF0xQ129ETkvEK6PeXphc=;
- b=HSoxytGHzX3xlo5GBLqvYVrP4era/2/0wf6Fw9iLP5Sj6YAY/0E/7yb4P80/7apA1tRcAblrI2JJh3JzHuw9VbFCTNA5mYWtnHoMqz68cxPTpswyFRd0I8KKHrj1l//iWKj2J7dQOReUJxiGobSZpParG6PFiECrkx9BjVWweawD9GKPp9dufl472FWlSBr+q/SgpB1J8JgWoXGTuQXLLHb0TIYUdMjYItOc7WiJe1siILJ2pyxdF3+7+uaYP1TBDJljcHu43gxlgRaAsB3+6FH6y0GdMhehGWRAmKJgMiykdqtYOTZ+V5LrnFVdYgXhTCWk6Z9kp1QNpvtjzCD6pA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a1VS/Yg25ONBQ81hboqSJyYF0xQ129ETkvEK6PeXphc=;
- b=ntrCmQ+w7ctxWxug/fC8vfiZrjk0XW0Fa7D9gGv/MsC4w7a6pDP7MtvJ0ADpJgit4n652llxxzqECAsdgymir2CthJlj1FVSHzZtMKzMjgx2sdGF7MuckIkU+M1ZVEbHQ1wENoFoWIDu9qFjF5eku7BmU5B/IZZ7Q2VYCEHfR6w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SN7PR12MB7021.namprd12.prod.outlook.com (2603:10b6:806:262::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 16 Dec
- 2026 10:25:32 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 10:25:32 +0000
-Message-ID: <0305af8e-cb6c-4c06-93a0-4e63b84e14a6@amd.com>
-Date: Wed, 16 Dec 2026 11:25:28 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/7] dma-buf/sync-file: Allow split
- allocation/initialization
-To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
- Jiwoo Kim <arpe1618@gmail.com>, Connor Abbott <cwabbott0@gmail.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- "open list:SYNC FILE FRAMEWORK" <linux-media@vger.kernel.org>,
- "moderated list:DMA BUFFER SHARING FRAMEWORK"
- <linaro-mm-sig@lists.linaro.org>, open list <linux-kernel@vger.kernel.org>
-References: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
- <20261215223743.233144-3-robin.clark@oss.qualcomm.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261215223743.233144-3-robin.clark@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0053.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cc::18) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4D091112729;
+	Wed, 16 Dec 2026 10:37:41 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CCB5510E5E7
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:37:34 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id C80116129F;
+ Wed, 16 Dec 2026 10:37:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43C691F00936;
+ Wed, 16 Dec 2026 10:37:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797417453;
+ bh=neffzqWotsZXzIxdgaR2NTohEQZNrNjjS2vmu2i4rWo=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GIQwGIcq3KexW/SoZRHkH8z/ZGOOsSovcJ/JdTgoP73QTKoyOqlkmTCIUdYsejZQK
+ fuC26AwtdIfMASS/H8yU4fKOWn8sO09VcQ80qxLyyzhwV0akVTiNxjoGNi0CU9KQOc
+ vUkGg4C4jpZLQghP9BqF047Edh+CWJahvBp4jbG078SjLbD3D5aJpVYgHu+KbEmFha
+ CnmvaSiXJ9o3UvVLSNkLXrgcdpJ9/98Yc14E8DzLiuOjTqWr+s1tq0Q1/JaCXmQVje
+ tXAB7GpqPxDVxiIUp7PbXH4AK2m8JiNV14g9o5+ll1ITEMcfBnKK2mGJiZUhjcq1Ic
+ 3e4l8YHC/YzUA==
+Message-ID: <sashiko-outbox-272768@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>,
+ "Vivek Kasireddy" <vivek.kasireddy@intel.com>,
+ "Sumit Semwal" <sumit.semwal@linaro.org>, 
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
+ Stanner" <phasta@kernel.org>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Kevin Tian" <kevin.tian@intel.com>, 
+ =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
+ Salvador" <osalvador@suse.de>, "David Hildenbrand" <david@kernel.org>, "Hugh
+ Dickins" <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>,
+ "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "John
+ Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>,
+ "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>,
+ =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Dave
+ Airlie" <airlied@redhat.com>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+ kexec@lists.infradead.org, "Hongfu
+ Li" <lihongfu@kylinos.cn>, media-ci@linuxtv.org
+In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SN7PR12MB7021:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2882cfd5-5009-41f4-8f3a-08df5b5eea22
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|7416014|1800799024|366016|10067099003|6133799003|261021121427099003|261021123027099003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261009223027099003|261022105027099003|11063799006|4143699003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: NBjIzquf6kpYSZN9sf74I6VU1NmGJzOFtpv29qj3yzHtfhT8VAZRcje5odXYpHULV18T1yGWmSCg0ITagf9pA+POGutekuasl0nnPdcdDcrVvl0clQli4NvjO0syGIC4KqZul8HA5txFtYipXaIF00/x/nZZ6eOSP/OINKY1UXz163lUF4G91L4rHOQ9MPjuY5kguvluzTtfP3gGRZSF+LaTZ6pSXVqrql3TIYf4Ei8R/82Z/kY3SBck+AJGuzviqdioBNd5kHRpyyHbRlevHivUBM6h2eutU8BpgN4lTVTiNJI5nHRpHwmDvoSyj6dlWfj2azh+tovmQM2fIGgMmraDHB5ML7IBKlk6S3BljSdSFqaI5ChhAqZhZ7DZiCkxsu5je72250k122pmwunMXT9F8XRqQbjZwGqRe5rfUufemwUsukeYxExg8dwMQTCD2WVX7rxnPxWs1zs9YVlTBIR9+OEY4mk/8Kg9r+ilpL5HFLEJjiqe3pwErJqCdaH5Ym1/JxCpWvTPrLGXBM7h0UPItAtDWzGJoifqGR1NL5TIgVpDAjEySrx2G0N+fv1wY6iigP0MRsmMg4MwjQK3AfcCFKCi7walO62Z8cJlQC8WwSku5sGvPgm/QHkjv+7JS0lyAQaRlNnLKdVlgNSv69NBN/KkzOQ64QP9RUT+TRA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(10067099003)(6133799003)(261021121427099003)(261021123027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261009223027099003)(261022105027099003)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MEdyYTVRYnJrMHBRVEhaL1pWVUlOMHRyNmp1bVNabkVtUUpINlk5Ry9GRCtm?=
- =?utf-8?B?bnBLZTRqeU9zUUZ1T3gzeXJmaWpCcWJZQkdXdGdnNlZBemtVMytuZG5YTUdw?=
- =?utf-8?B?U3lGem0vbkduaXE2UDBEVEpjdm1YWHR6RGZGdW4zNkJWeHhyYjJQZERJQjBF?=
- =?utf-8?B?QVl4TG1HWm05K2hQVVIwQkh0RkpnSk9iVHlqNExzUFJoYTUzamlCNk9RSWV0?=
- =?utf-8?B?T015TFhQMk1WeFg3VmxtNTh3dDVQVmFjd1N4a2prbmxVQUxMdXQzM1hoeGJo?=
- =?utf-8?B?b0pCQ1hjeFYxSlhyUGozT3YrYmV4akYwWHhxL210aER6UWZscmQrbkNSTFpG?=
- =?utf-8?B?UkJZVkQ5MElyZHIzUCszbXkzL1RrV0h5c0trRzB5Qko4N0kvSXU0YXI0VjAv?=
- =?utf-8?B?ekFsSTJ5bEJSd0xSRGplN0tPTGJldU9ZeGx5VWtraXV1T28rS1FJYXpza2xh?=
- =?utf-8?B?cWpMZFp2STVMRGQrK2xvMTVicEZ1SGtEOUZxVGpQODFqTCtDWFNuMjdPc0V1?=
- =?utf-8?B?U1pQTjVqaW5zRWNBMzB5bWlGMVlFYzZ3cDliTXM5aGZpTGN6TzJCUmNvR3J6?=
- =?utf-8?B?STlZZ3hCbUtjbWZZNktIS1pQTDdPcHVHajREbmhndFd0VHR4TWFWV2wrWW1k?=
- =?utf-8?B?c2ZnSXBmWTR3dEpEYnE4Q2l1WEdnTkRNb3BFUDdrVjUwMzRaUkx6cHRIcjdC?=
- =?utf-8?B?OHNLRU5yMFo4QWpOaC9QZWdFYS9DcUJVejd0MnFVbnN4bmF4dXE0WXVoSVJr?=
- =?utf-8?B?ZGZDYmpVeDNDeWNjM0FCMGlOTkJLT1lUTExGc3lGL0hFOS9JYTB1a3B2ejNF?=
- =?utf-8?B?OEtObWQxa2JwUjNWanhHNzVtWjhuR0pEMFlNUTZwdWQxNkRiRmRjTGdxMHZk?=
- =?utf-8?B?aUZMV3hDTFNFMGUvaytaZ2NGSkV5ZW1VTldLUlU5MjBIWUhmVnJqeWNITzNG?=
- =?utf-8?B?NFVRRGNVZzUrL3JIUzJZRjBmV0tjTkE5YU5pQWkyb1ZpTUJFR1A2NUdheXBV?=
- =?utf-8?B?OUF1azhVdVo4djN0VFFBeU91QXgzTjM4ZjRkam8rc1hMNXJrMVA4TVNobzQ0?=
- =?utf-8?B?enZzQnh1ckkycnorYkVZcVN3bVE3a3d5bkNUZ3F6T0V3TXcwaTk1MVd2aENm?=
- =?utf-8?B?SnlnQzZGdi80dTNTbHprS080MnkvTnNsSkdQVzgxc0ZZbkNJbDR3ZjBydHB0?=
- =?utf-8?B?cDd6emVzTlcrbytEV3NSY3FlcTNFUFQ1WGprc1R2L3hVSWRXUzZjYWM0MGlt?=
- =?utf-8?B?Q3hJTmduY1B2cHdDWCtkcDdvR1Fja2pDVnlwUkJVM3JLQ09JWUtndFcxTE94?=
- =?utf-8?B?dU56ZHpLVTZ0YW1GbWNhUitTZ0MxNURzSk4yZkIzdEJVRWk3WCtUS0pETWhh?=
- =?utf-8?B?eEdmTE1yNWdpRlVsbFpYWSszYWk3V0JZKzM4a3RQdFhsZ3lRcUpneFlQR0Ry?=
- =?utf-8?B?WVd1NndQSnJzWm44aWRjaEkxeHpuTU5OTDJQRDRXNzB1NThtODBkWHJ4RGJj?=
- =?utf-8?B?VStGU0FENTdOQVpHbU5WTlJzVFhaem0vbnpsZDZoZ282YmtEeXV5bnhHTUlh?=
- =?utf-8?B?SjdGMml6aStpbUpWejIyVzVnaVFoRHEwc1ZOdnI2dzc5RzR4QlZERGYxTWNr?=
- =?utf-8?B?SzlUTzZkSGtna0tXRkU0VzRjbjdIYllxRGo4TG0vWHF0aFJHSFF0QWIvODdQ?=
- =?utf-8?B?eFBqRnJqL0JrZTZzOEJVbk9sMVJvaWJhMTJtZlNIRjBuUVV6cjBjWmtIc1lC?=
- =?utf-8?B?Ukk4emxBb3gxcXhPMjJUYURXdlYzWVFJQWZuWnBhLzJHYmdDVGFQbFpaVWJj?=
- =?utf-8?B?V1BuaGMvSUFaK0lJd3F0TEhEbGZaUGhkdTEyVHVFTkZJcGFYOTlsT0xxWHZN?=
- =?utf-8?B?YkJhNThlZHlpQ3BxakxwSTdlbk5LQk1sekk4ODN5bnBjbjA1bWxKNmdpRzAy?=
- =?utf-8?B?clA5RVh0VEc2Mm1NcTg5cnRCL25Pd1Y2b2FGOTNWUFNpblh3ZWt2S3FBdE1i?=
- =?utf-8?B?RU1zQWpGSVZLMGxDbVdXYXgwMXdDR1JPcnlqL25JWkVLTkVkbHl2Q3JxTjNB?=
- =?utf-8?B?ZXN5YVFzbGh3TE5oWjVhc1ZNREFZNGpVeVBTOWdFaERVWEw0cmViQXFURlhB?=
- =?utf-8?B?R1U3clJicFJNRlNFZmgyK1ZRZC9mc0RaYlRtUmxaTkhXY0F1RWFQRHppWlR4?=
- =?utf-8?B?MGlFSTcyRWt3RFRjZ1BINTFTdHZkc3ZVYW53SVkrVklFa0hTaUdQUFg0YzB1?=
- =?utf-8?B?cm9STWFjQ1lRWHdsQWpoQXNiZldQbktNZEQ5ZGxQRjVhZm8zUGovdmJvcWFs?=
- =?utf-8?Q?irtotKbQta4Gs5HIwp?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2882cfd5-5009-41f4-8f3a-08df5b5eea22
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:25:32.5201 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /zigxLj/vb3zSHjJde3R9+50bKJCoc/wMPXHzsZpysVvCh6ios2/f67nAaNAruzw
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7021
+Date: Wed, 16 Dec 2026 10:37:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,107 +72,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 23:37, Rob Clark wrote:
-> In some cases, such as drivers utilizing drm/sched, we'd like to move
-> all potential failure points ahead of drm_sched_job_arm(), which is
-> supposed to be beyond the last point of failure.
-> 
-> Enable this by exposing the existing sync_file_alloc(), which can fail,
-> and adding sync_file_init() which cannot fail.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] iommufd: exited source_mm in pin_memfd_pages() breaks or
+  bypasses cgroups
+--
 
-Yeah that is one of the reasons why pretty much nobody is using sync_files any more, that was not well designed from the beginning.
+commit 4b7f48a1559f9d97d9f8ce4e6ddae05c0bf28d0a
+Author: Hongfu Li <lihongfu@kylinos.cn>
 
-You need a rather complicated dance in your driver of get_unused_fd_flags(), sync_file_alloc(), submission, sync_file_init(), fd_install() plus all the necessary cleanup if anything goes wrong.
+iommufd: charge memfd folios to the mapping owner's cgroups
 
-I strongly suggest to use a drm_syncobj for the command submission and the later calling DRM_IOCTL_SYNCOBJ_HANDLE_TO_FD with DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_EXPORT_SYNC_FILE instead.
+This commit threads an mm_struct pointer through memfd_pin_folios(),
+memfd_alloc_folio(), hugetlb_reserve_pages(), and
+alloc_hugetlb_folio_reserve() so iommufd can charge hugetlb memfd
+allocations to pages->source_mm rather than current->mm.
 
-If you need to get this working cleanly because of some legacy userspace driver stack then I'm ok with it, but I would rather like to avoid the additional complexity.
+> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+> index fcdbde007a9ab..2ecf30917823e 100644
+> --- a/drivers/iommu/iommufd/pages.c
+> +++ b/drivers/iommu/iommufd/pages.c
+[ ... ]
+> @@ -838,8 +839,8 @@ static long pin_memfd_pages(struct pfn_reader_user *u=
+ser, unsigned long start,
+>  	 * we can compute npages pinned, and avoid looping over folios here
+>  	 * if upages =3D=3D NULL.
+>  	 */
+> -	nfolios =3D memfd_pin_folios(user->file, start, end, user->ufolios,
+> -				   nfolios, &offset);
+> +	nfolios =3D memfd_pin_folios(user->file, pages->source_mm, start, end,
+> +				   user->ufolios, nfolios, &offset);
+>  	if (nfolios <=3D 0)
+>  		return nfolios;
 
-Regards,
-Christian.
+[Severity: High]
+Can pin_memfd_pages() pass an exited pages->source_mm here and either fail
+pinning with -ENOMEM or charge root_mem_cgroup instead of the confined
+cgroup?
 
-> 
-> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-> ---
->  drivers/dma-buf/sync_file.c | 30 ++++++++++++++++++++++++++++--
->  include/linux/sync_file.h   |  2 ++
->  2 files changed, 30 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-> index 2166bbdf7e4a..18244bb68914 100644
-> --- a/drivers/dma-buf/sync_file.c
-> +++ b/drivers/dma-buf/sync_file.c
-> @@ -20,7 +20,17 @@
->  
->  static const struct file_operations sync_file_fops;
->  
-> -static struct sync_file *sync_file_alloc(void)
-> +/**
-> + * sync_file_alloc() - create an uninitialized sync_file
-> + *
-> + * Creates an uninitialized sync_file.  The sync_file must be initialized
-> + * with sync_file_init() before it is exposed to userspace.
-> + *
-> + * This is useful for drivers that need to move potential failure points
-> + * to prior to arming a fence, as the allocation step can fail, but
-> + * sync_file_init() will not.
-> + */
-> +struct sync_file *sync_file_alloc(void)
->  {
->  	struct sync_file *sync_file;
->  
-> @@ -43,6 +53,22 @@ static struct sync_file *sync_file_alloc(void)
->  	kfree(sync_file);
->  	return NULL;
->  }
-> +EXPORT_SYMBOL(sync_file_alloc);
-> +
-> +/**
-> + * sync_file_init() - initialize a previous allocated sync_file
-> + * @sync_file:	previously allocated, but unintialized sync_file
-> + * @fence:	fence to add to the sync_fence
-> + *
-> + * An unitialized sync_file created with sync_file_alloc() must be initialized
-> + * with sync_file_init().
-> + */
-> +void sync_file_init(struct sync_file *sync_file, struct dma_fence *fence)
-> +{
-> +	WARN_ON(sync_file->fence);
-> +	sync_file->fence = dma_fence_get(fence);
-> +}
-> +EXPORT_SYMBOL(sync_file_init);
->  
->  static void fence_check_cb_func(struct dma_fence *f, struct dma_fence_cb *cb)
->  {
-> @@ -70,7 +96,7 @@ struct sync_file *sync_file_create(struct dma_fence *fence)
->  	if (!sync_file)
->  		return NULL;
->  
-> -	sync_file->fence = dma_fence_get(fence);
-> +	sync_file_init(sync_file, fence);
->  
->  	return sync_file;
->  }
-> diff --git a/include/linux/sync_file.h b/include/linux/sync_file.h
-> index 790ca021203a..da0ab3dc1d1b 100644
-> --- a/include/linux/sync_file.h
-> +++ b/include/linux/sync_file.h
-> @@ -55,6 +55,8 @@ struct sync_file {
->  
->  #define POLL_ENABLED 0
->  
-> +struct sync_file *sync_file_alloc(void);
-> +void sync_file_init(struct sync_file *sync_file, struct dma_fence *fence);
->  struct sync_file *sync_file_create(struct dma_fence *fence);
->  struct dma_fence *sync_file_get_fence(int fd);
->  char *sync_file_get_name(struct sync_file *sync_file, char *buf, int len);
+iopt_alloc_pages() only holds mmgrab() on pages->source_mm, and
+pfn_reader_user_pin() skips mmget_not_zero(pages->source_mm) when user->file
+is set.  If a confined child maps an unpopulated memfd and exits,
+mm_update_next_owner() clears pages->source_mm->owner to NULL.
 
+On later pinning, get_mem_cgroup_from_mm() sees a non-NULL mm with a NULL
+owner and charges root_mem_cgroup instead of falling back to current->mm,
+bypassing memory.max.  With CONFIG_CGROUP_HUGETLB and CONFIG_MEMCG enabled,
+hugetlb_cgroup_from_mm() returns NULL and fails pinning with -ENOMEM.
+
+The later commit "mm/hugetlb_cgroup: fall back to root when the mm has no
+owner" avoids the -ENOMEM by charging root_h_cgroup, which leaves the
+root_mem_cgroup bypass unfixed and extends the same bypass to
+hugetlb.<size>.max and hugetlb.<size>.rsvd.max.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-for-mem=
+fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D1
