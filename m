@@ -2,54 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B84606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038E060A6F62
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:04:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q8ilMm2e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 09DAB1124F2;
-	Wed, 16 Dec 2026 08:03:35 +0000 (UTC)
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5DC8E1124BF
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:03:32 +0000 (UTC)
-X-UUID: 2b3500a4f92711f19a56ed5b684f684d-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19, REQID:b32c7aa2-e1cd-47fa-936d-cfb43fe98fac, IP:0,
- U
- RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
- N:release,TS:-25
-X-CID-META: VersionHash:7db8b62, CLOUDID:5d37f04cb6433931afda5474fc465af9,
- BulkI
- D:nil,BulkQuantity:0,SF:102|136|850|865|898,TC:nil,Content:0|15|50|99,EDM:
- -3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
- SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 2b3500a4f92711f19a56ed5b684f684d-20261216
-X-User: yanglinlin@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
- (envelope-from <yanglinlin@kylinos.cn>)
- (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
- with ESMTP id 1714254594; Wed, 16 Dec 2026 16:03:24 +0800
-From: Linlin Yang <yanglinlin@kylinos.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
- Prahlad Valluru <vvalluru@qti.qualcomm.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Linlin Yang <yanglinlin@kylinos.cn>, stable@vger.kernel.org
-Subject: [PATCH v2] drm/bridge: lontium-lt8713sx: fix firmware update error
- handling
-Date: Wed, 16 Dec 2026 16:03:19 +0800
-Message-Id: <20261216080319.526738-1-yanglinlin@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6FA8B10E1E8;
+	Wed, 16 Dec 2026 08:04:12 +0000 (UTC)
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com
+ [162.62.57.87])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6DD351124B1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:04:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1797408241; bh=GiupTwCdANvHg7jW6g8z0TQ9cVIedof4GN4YtzHx7Bs=;
+ h=From:To:Cc:Subject:Date;
+ b=Q8ilMm2e4cGxHFxSdEODkRmFlSASipk2Gvd20ZEDduYpogq79OzLpKaMgKvHH0cs3
+ J+ZEM0LLIbRLcOhV2NV+fPIXgbnVl5MnrnP+rMy2iH8KGS742YWZPTw+mBAO0tLvOb
+ 4j8wgjMUPrMAqnOngoF03XWEIZvvKoaPSUaRibs4=
+Received: from HF ([183.15.201.1])
+ by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+ id F810AB2; Wed, 16 Dec 2026 16:03:56 +0800
+X-QQ-mid: xmsmtpt1797408236tsqjsibkw
+Message-ID: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
+X-QQ-XMAILINFO: MJ0+tmJFGEX8F3sma4s67jrFVTN+FQPUDY8+ZAIVgeuVSfhzYLUnEHBIg3cm+P
+ 4QOB5MsaPNFMeId1rrT/wIy7P9SZf/TLOf61FPneIEzH6+jcgLwiF9I2QpXaiPN4zoaDhoP+v8R2
+ QRC2tohB7D/xoShZ6R4pKQ18VLrguU6TDFdx1G/9qn/fp04Q22B1aMN+R30Hv6Lvl/Ii4GOgs3bQ
+ 3C+YuJ86rsS7QKHebamnA5B5v0Q+WjOX7vw5tH+EHWfruyb6SHlg8WmOql15E+HhLxtAY05dfs/U
+ 3oiHl5s6wTYctYMtvUmJRiAqaO0Do6aJKqhVd0uILmTx944vQ21J1qnL4TXqaDSeiG191lxvG3dv
+ cPS79Ydyr0GhHochZDMFDXtKKqR1scNKOILhJg8I1WSGMCFO6VShEbU+Sa3dQ2v20Wo1Pd7bDQsH
+ RegGWXjRFhsv81lecn6EdWJvB2pFcnYdLEdMpWVCEAxhkcZ+GfM4IpD3zzwDgEXWhBpFUNypy/VP
+ SqBFnI5d/QEHJK9Hohc1VlThmTxINqFSX6YQxB61R1yRgyx7hlAEg/yCtdhgYNckoIjBMGzGLfd0
+ ejXYbGLmeI1MNi3kFYLmbPC3TcVK4hQR58P7ECI55qeuZt+mgexixTkrYrlwymcM6cq1v/icMhK7
+ bfWbeFe67YocvABYyy+CItizlDTY0wX3ZYinJRN8UDjWBqxg6eNBOZaTx3Bv6Nz7N8IGmTB2cPJK
+ N1/FHG6cd0bzRQ81iIgBB7QSx2DIvbkG4yuvteC9Mgnt82jUeUz4G5Q9+zryO4Pgw0Xz9vxRYVE3
+ tQ/eF5JyPRJ3PJCFOGODeT6Dkm5NJC+bGcK5dMI3U0F6CdeQ4ARN8lZBEpzDffwB6sktsicwcfTp
+ c9apV1d7485kUyDB4wNAdN9zvdACze9AUgdbm7dtRMELuyV+L7/pjiduWPZY17hVvXEMTQSA1t1/
+ D1H5/Qa0OrNKOlimpOg8XboHygWBcVSgCyvwfOtZ2J1CW7KLE29qHstNhUt5LIHpslaJNIGGn9V0
+ rWVr/Uo4jrql/Q8D+IJSCwu7KD+0NWVygIzn/HN3o1MwJRWswp
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Hefei <3066883572@qq.com>
+To: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-fbdev@vger.kernel.org
+Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org,
+ danielt@kernel.org, jingoohan1@gmail.com, pavel@kernel.org,
+ griffin@kroah.com, rydberg@bitmath.org, deller@gmx.de, 3066883572@qq.com
+Subject: [PATCH v8 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
+Date: Wed, 16 Dec 2026 16:03:56 +0800
+X-OQ-MSGID: <20261216080356.772-1-3066883572@qq.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -64,114 +68,69 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The size of the firmware file is only checked against the 256K upper
-limit. A file smaller than 64K wraps fw->size - SZ_64K around in the
-second memcpy() of lt8713sx_prepare_firmware_data(), which copies a
-huge amount of data and crashes the kernel. The first memcpy() also
-reads out of bounds.
+Hi,
 
-The error paths of lt8713sx_prepare_firmware_data() release the
-firmware without clearing lt8713sx->fw, so the error path of
-lt8713sx_firmware_update() calls release_firmware() on the dangling
-pointer, a use-after-free.
+This series adds support for the VIEWE 7KF82 7" 720x1280 in-cell
+MIPI-DSI panel based on Jadard JD9365TX (2-lane video mode), plus the
+I2C touchscreen and I2C backlight MCU on the same FPC.
 
-Reject firmware files smaller than 64K and clear lt8713sx->fw when
-releasing it on the error path. Also remove the branch for files
-smaller than 64K from lt8713sx_firmware_upgrade(): such files never
-reached it, they crashed in lt8713sx_prepare_firmware_data() before.
-If main-only images smaller than 64K are a valid format, support for
-them has to be added to lt8713sx_prepare_firmware_data() instead.
+The programming model is not the same as panel-jadard-jd9365da-h3.c:
+page select is 0xDE, unlock is 0xDF, and the lane setting is 0xCC.
 
-Fixes: 4037c6adc1f9 ("drm/bridge: add support for lontium lt8713sx bridge driver")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
+Tested on Raspberry Pi 4 and Raspberry Pi 5. The dtoverlay is not part
+of this series:
+  https://github.com/raspberrypi/linux/pull/7633
 
----
-Changes in v2:
-- Remove the < SZ_64K branch in lt8713sx_firmware_upgrade(), which was
-  unreachable: files smaller than 64K crashed in
-  lt8713sx_prepare_firmware_data() before reaching it, as suggested by
-  review.
+Changes in v8:
+- panel binding: do not require port (Krzysztof)
+- touchscreen and backlight bindings: drop '|' on description
+  (Krzysztof)
 
----
- drivers/gpu/drm/bridge/lontium-lt8713sx.c | 37 +++++++++++++----------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+v7: https://lore.kernel.org/all/20261214-big-sage-hyrax-bccb71@quoll/
 
-diff --git a/drivers/gpu/drm/bridge/lontium-lt8713sx.c b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-index 18696b75bec1..fecfaccbcb4f 100644
---- a/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-@@ -110,16 +110,22 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
- 
- 	dev_dbg(lt8713sx->dev, "Firmware size: %zu bytes\n", lt8713sx->fw->size);
- 
-+	if (lt8713sx->fw->size < SZ_64K) {
-+		dev_err(lt8713sx->dev, "Firmware size too small\n");
-+		ret = -EINVAL;
-+		goto err_release;
-+	}
-+
- 	if (lt8713sx->fw->size > SZ_256K - 1) {
- 		dev_err(lt8713sx->dev, "Firmware size exceeds 256KB limit\n");
--		release_firmware(lt8713sx->fw);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto err_release;
- 	}
- 
- 	lt8713sx->fw_buffer = kvmalloc(SZ_256K, GFP_KERNEL);
- 	if (!lt8713sx->fw_buffer) {
--		release_firmware(lt8713sx->fw);
--		return -ENOMEM;
-+		ret = -ENOMEM;
-+		goto err_release;
- 	}
- 
- 	memset(lt8713sx->fw_buffer, 0xff, SZ_256K);
-@@ -149,6 +155,11 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
- 			i, lt8713sx->bank_crc_value[i]);
- 	}
- 	return 0;
-+
-+err_release:
-+	release_firmware(lt8713sx->fw);
-+	lt8713sx->fw = NULL;
-+	return ret;
- }
- 
- static void lt8713sx_config_parameters(struct lt8713sx *lt8713sx)
-@@ -362,18 +373,12 @@ static int lt8713sx_firmware_upgrade(struct lt8713sx *lt8713sx)
- 
- 	lt8713sx_block_erase(lt8713sx);
- 
--	if (lt8713sx->fw->size < SZ_64K) {
--		ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer, SZ_64K);
--		if (ret < 0) {
--			dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n", ret);
--			return ret;
--		}
--	} else {
--		ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer, lt8713sx->fw->size);
--		if (ret < 0) {
--			dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n", ret);
--			return ret;
--		}
-+	ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer,
-+				  lt8713sx->fw->size);
-+	if (ret < 0) {
-+		dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n",
-+			ret);
-+		return ret;
- 	}
- 	dev_dbg(lt8713sx->dev, "Write Data done.\n");
- 
+Thanks,
+Hefei
+
+Hefei (6):
+  dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+  dt-bindings: input: add Jadard JD9365TX touchscreen
+  dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
+  drm/panel: add VIEWE JD9365TX 7 inch DSI panel
+  Input: add Jadard JD9365TX in-cell touchscreen driver
+  backlight: add VIEWE 7KF82 I2C backlight driver
+
+ .../bindings/display/panel/viewe,7kf82.yaml   |  66 ++++
+ .../input/touchscreen/jadard,jd9365tx.yaml    |  63 +++
+ .../leds/backlight/viewe,7kf82-backlight.yaml |  46 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |  21 +
+ drivers/gpu/drm/panel/Kconfig                 |  11 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-viewe-jd9365tx.c  | 359 ++++++++++++++++++
+ drivers/input/touchscreen/Kconfig             |  12 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/jadard_jd9365tx.c   | 352 +++++++++++++++++
+ drivers/video/backlight/Kconfig               |  11 +
+ drivers/video/backlight/Makefile              |   1 +
+ drivers/video/backlight/viewe_bl_i2c.c        |  83 ++++
+ 14 files changed, 1029 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
+ create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.25.1
+2.55.0.windows.5
 
