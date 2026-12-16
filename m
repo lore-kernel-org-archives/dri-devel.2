@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B4B606A336
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03D1606A333
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyBfnnk7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQ8zGQjP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6613110FE68;
-	Wed, 16 Dec 2026 06:11:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29E2E10FDDA;
- Wed, 16 Dec 2026 06:11:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C7D110E060;
+	Wed, 16 Dec 2026 06:12:16 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16CFA10E060;
+ Wed, 16 Dec 2026 06:12:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E0F4D432AD;
- Wed, 16 Dec 2026 06:11:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97071F01565;
- Wed, 16 Dec 2026 06:11:32 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 808E960D24;
+ Wed, 16 Dec 2026 06:12:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD31F01568;
+ Wed, 16 Dec 2026 06:12:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797401492;
- bh=jY3OVNNlhZR+A8P41BA5XMv8dbQJWFB8JkDKxFlmCUc=;
+ s=k20260515; t=1797401529;
+ bh=jslrw46dgjz/doJ3HDZN5GBiUewerDvJlkIFCsAjtiQ=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=oyBfnnk7OnA/QBR4mvy7ZXqKIHmvIDvbl2S5bHnz8tASXNcL9g8bU7mCF23wK99Wy
- iPjQhfTHDWJbNCJRqY65+n+KJ/d7RJ3NPqpljeKUMuFLIl0G2yfDB2fcDLP44amGh9
- 9RYIzXRCJbekilq0IMSRW62lqvOFCtSmFar2P9HmF/QnLDQSFcKt3UK94AhLfEc96u
- Iy1xTANklpioGRJaX/xoDItrZEBE/6F1K7WtybFGoDt94K4nM4CrnKHfx/UuFlIwMB
- ksG7xOBeQ9AKci5cm6/W2aNaSZRqZG9X1wIjf7xN/BiBI8C7OtK2CDnUxYvaFykjEr
- y605T2iO43CKw==
-Message-ID: <sashiko-outbox-272266@kernel.org>
+ b=QQ8zGQjPvwbLSdc6y8wiA5J5J8P6QyyCtquwtbibnURfFxs4S6kYdrAbookWnMxYA
+ sWsNOA/TTnBfua1ogQTmWcpEjoOF02T7V1B8ADZZwFTjzikmJR/wimMSjfgxpcNpVv
+ CiHBPyGpyZp0DwsWD7zulU8gV9gXInxDgJYDHciPScZ2L7vxsZt5Hp/zRELy7FlbSC
+ n7pL1kkzvAVC9Ym2B6Gkfq0D609VNf98sdlt7U3yQS3tcf9jgS+eeKMlaRr8o3/kV4
+ iaiRs2DeW8TaokiK9EsfiLI5Bli1eJBuSphk86qchtIRGQKsnZ3LyyY9IN7DIVPi/p
+ g25H/5e9ffl1A==
+Message-ID: <sashiko-outbox-272268@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 24/29] drm/xe: Add packed copy-step IOVA mapping for
- defrag
+Subject: Re: [PATCH v9 08/29] drm/ttm: Add ttm_bo_defrag()
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-25-matthew.brost@intel.com>
+In-Reply-To: <20261216054429.1443990-9-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-25-matthew.brost@intel.com>
+ <20261216054429.1443990-9-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:11:32 +0000
+Date: Wed, 16 Dec 2026 06:12:08 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,118 +59,94 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: redundant O(num_pages) folio walks in IOVA defrag
-  helpers
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/ttm: ttm_tt_defrag() drains prealloc and runs
+  ttm_pool_free() under resv
+- [Low] drm/ttm: misplaced
+  EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate)
 --
 
-commit b1c49e39508ac6ee95d894ba2504ff6f98fb938c
+commit 4a9d74825556f1d779ebd8424db28a1e7d89287b
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Add packed copy-step IOVA mapping for defrag
+drm/ttm: Add ttm_bo_defrag()
 
-This commit adds helpers to diff a defragmented ttm_tt against its source,
-map only the changed pages into a packed IOVA range for the GPU copy, and
-transfer the old IOVA reservation to the new ttm_tt.
+This commit adds ttm_bo_defrag() and supporting ttm_tt and ttm_pool helpers
+to re-back buffer objects with beneficial-order pages from a preallocated
+pool while borrowing unchanged chunks from the old tt.
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index f80526b6e968b..25a31852764c1 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-
-[ ... ]
-
-> +__maybe_unused
-> +static void xe_tt_account_iova_pages(struct xe_device *xe,
-> +				     struct xe_ttm_tt *xe_tt)
-> +{
-> +	struct ttm_tt *tt =3D &xe_tt->ttm;
-> +	unsigned long i =3D 0;
-> +
-> +	while (i < tt->num_pages) {
-> +		unsigned int order =3D ttm_pool_page_order_nodma(tt->pages[i]);
-> +
-> +		xe_tt_account_iova_add(xe, xe_tt, order);
-> +		i +=3D 1UL << order;
-> +	}
-> +}
+> diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+> index 748f67995097f..2985c39846b20 100644
+> --- a/drivers/gpu/drm/ttm/ttm_tt.c
+> +++ b/drivers/gpu/drm/ttm/ttm_tt.c
 
 [ ... ]
 
-> +__maybe_unused
-> +static pgoff_t xe_tt_iova_walk_changed(struct ttm_tt *new_tt,
-> +				       struct ttm_tt *old_tt,
-> +				       void (*fn)(pgoff_t start, pgoff_t count,
-> +						  void *arg),
-> +				       void *arg)
-> +{
-> +	pgoff_t i =3D 0, n =3D new_tt->num_pages;
-> +	pgoff_t run_start =3D 0, nr_changed =3D 0;
-> +	bool in_run =3D false;
-> +
-> +	while (i < n) {
-> +		unsigned int order =3D ttm_pool_page_order_nodma(new_tt->pages[i]);
-> +		pgoff_t nr =3D 1UL << order;
-> +		bool changed =3D new_tt->pages[i] !=3D old_tt->pages[i];
-> +
-> +		if (changed) {
-> +			if (!in_run) {
-> +				run_start =3D i;
-> +				in_run =3D true;
-> +			}
-> +			nr_changed +=3D nr;
-> +		} else if (in_run) {
-> +			if (fn)
-> +				fn(run_start, i - run_start, arg);
-> +			in_run =3D false;
-> +		}
-> +
-> +		i +=3D nr;
-> +	}
-> +
-> +	if (in_run && fn)
-> +		fn(run_start, n - run_start, arg);
-> +
-> +	return nr_changed;
-> +}
+> @@ -441,15 +455,116 @@ void ttm_tt_unpopulate(struct ttm_device *bdev, st=
+ruct ttm_tt *ttm)
 
 [ ... ]
 
-> +__maybe_unused
-> +static void xe_tt_iova_transfer(struct xe_device *xe,
-> +				struct xe_ttm_tt *new_tt,
-> +				struct xe_ttm_tt *old_tt)
-> +{
-> +	new_tt->iova =3D old_tt->iova;
-> +	new_tt->use_iova =3D true;
-> +	new_tt->iova_linked =3D true;
+> +	ret =3D ttm_pool_defrag_alloc(pool, ttm, src, pp);
+> +	if (ret)
+> +		return ret;
 > +
-> +	xe_tt_unaccount_iova(xe, old_tt);
-> +	xe_tt_account_iova_pages(xe, new_tt);
+> +	ttm->nr_unowned_pages =3D ttm->num_pages -
+> +		((pgoff_t)(pp->used - used) << pp->order);
+> +	ttm->page_flags |=3D TTM_TT_FLAG_PRIV_POPULATED;
+> +	ttm_tt_charge(bdev, ttm, ttm_tt_owned_pages(ttm));
 > +
-> +	old_tt->iova_linked =3D false;
-> +	old_tt->use_iova =3D false;
-> +}
+> +	/*
+> +	 * Defragmentation is opportunistic: rather than swapping out other
+> +	 * buffer objects to make room for the new chunks, give up.
+> +	 */
+> +	if (!(ttm->page_flags & TTM_TT_FLAG_EXTERNAL) &&
+> +	    (atomic_long_read(&ttm_pages_allocated) > ttm_pages_limit ||
+> +	     atomic_long_read(&ttm_dma32_pages_allocated) >
+> +	     ttm_dma32_pages_limit)) {
+> +		ttm_tt_defrag_abort(bdev, ttm, src, pp);
+> +		return -ENOMEM;
+>  	}
 
 [Severity: Medium]
-Can xe_tt_iova_walk_changed() and xe_tt_iova_transfer() avoid full
-O(num_pages) folio walks over borrowed pages on every defrag slice?
+Can ttm_tt_defrag() check the remaining headroom against ttm_pages_limit
+and ttm_dma32_pages_limit before consuming chunks from pp?
 
-Both run under xe_bo_lock(bo) per slice.  On a large fragmented
-system-memory BO this scales quadratically across slices and extends BO
-lock hold times for concurrent GPU submissions and CPU faults.
+Near the global page limit, ttm_pool_defrag_alloc() consumes all available
+chunks from pp first and then fails the whole pass with -ENOMEM instead of
+doing a partial upgrade within the remaining headroom.  This also drains
+pp->used, wasting preallocated chunks for any remaining BOs in the pass.
 
-In xe_tt_iova_walk_changed(), ttm_tt_owned_pages(new_tt) already equals
-the exact changed page count set by ttm_tt_defrag().  Since defrag
-upgrades from offset 0 up to the slice budget, stopping once nr_changed
-reaches ttm_tt_owned_pages(new_tt) skips the trailing borrowed pages.
+Both this abort path and a bdev->funcs->defrag() failure in ttm_bo_defrag()
+run ttm_tt_defrag_abort() -> ttm_pool_free() under bo->base.resv.  That
+unmaps DMA, re-zeroes already-zeroed WC/UC pages in ttm_pool_type_give(),
+and can trigger ttm_pool_shrink() -> set_pages_wb() TLB shootdowns.
 
-Under CONFIG_DEBUG_FS, xe_tt_iova_transfer() drops
-old_tt->iova_dma_pages[] and calls xe_tt_account_iova_pages(), walking
-every borrowed page again with per-folio this_cpu_add() updates.  Updating
-from old_tt->iova_dma_pages[] with an O(changed) delta avoids this walk.
+Capping the upgrade count to the remaining headroom beforehand and rolling
+back pp->used for untouched chunks on pre-defrag aborts would allow partial
+upgrades and keep teardown outside bo->base.resv.
+
+[ ... ]
+
+> +void ttm_tt_defrag_abort(struct ttm_device *bdev, struct ttm_tt *ttm,
+> +			 struct ttm_tt *src, struct ttm_pool_prealloc *pp)
+> +{
+> +	ttm_tt_charge(bdev, ttm, -(long)ttm_tt_owned_pages(ttm));
+> +	ttm_pool_defrag_disown(ttm, src);
+> +	ttm_pool_free(pp->pool, ttm);
+> +
+>  	ttm->page_flags &=3D ~TTM_TT_FLAG_PRIV_POPULATED;
+>  	ttm->nr_suboptimal_pages =3D 0;
+> +	ttm->nr_unowned_pages =3D 0;
+>  }
+>  EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate);
+
+[Severity: Low]
+EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate) ended up attached to
+ttm_tt_defrag_abort() after the new defrag helpers were inserted above it.
+It should stay directly below ttm_tt_unpopulate().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D24
+990-1-matthew.brost@intel.com?part=3D8
