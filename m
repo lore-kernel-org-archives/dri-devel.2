@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34863606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 19:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394D2606A322
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 19:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZRrVru+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amT+HRtY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 682ED10EE8F;
-	Wed, 16 Dec 2026 19:47:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 81C7410EE91;
+	Wed, 16 Dec 2026 19:47:39 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D07BE10E6F0
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E3CD010EE8F
  for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 19:47:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A6C2745C3F;
+ by sea.source.kernel.org (Postfix) with ESMTP id CC7774335C;
  Wed, 16 Dec 2026 19:47:24 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1797450444;
- b=VHZDcQSW+2zPpWUbK2bzzEIlycVfHYKZ7pCbDN53AhLOhn1Xvl08SI1BlJ5UwDFS9d8A
- FA84JIkn+GaPzihyt0Mnk8d2nIHnh2v4vAdoAv7d8uPdy/dmkdioh+2kDu0Fdyhle30no
- V2z7b+OPuxZ49Q8etQJsIsRWiird4mJ4Z+bGBOmAc6JPsL/uHVEXWqAN1ou32b1qhAQNG
- RrP4YCPDSgVh/Y0yCS3v4yzuF3mRymMLRTg/rXXnr5IBv6tyGRNwygHZ73lCq6hCGHIZS
- u3/p9oA+hIbf/6hGCnaMDIOc85lUXHvcYs2CYsAa8OwtbqRpdwKAxUdfovXWl4kafNA==
+ b=AoamNDPzAMxdYAoHzhc/KHuOqb9HBOhMcO5tiwtkokXADzYXs8wXGlkhhxcdrylrqzBc
+ Nbtt4Y2RB6/hhCjSUoqXkm3ofWy+FKgEnqR3vsiUBcUYwqMMNM1u2ajJf4+kxGQQ08Ysl
+ fAZt40XENSJLQAv++awiRqJW1TgRB4LHNUb/aHmuRXMA6bK3+OeNqDqFIu6uOI30izO2z
+ YxAVsX4YZ6EJZX8FWEloH9zufLAme7NquwrMTtd42YE56zS/XHxFw4NdsHtUUdT5zUPJf
+ JVdrPmZ30TnA03bNXo/tqcOt6ypyUaqXu0Fb3N6yyGuwK2sVRM5oA95FtS4xTk0xX6g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1797450444;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=wQ+m92908kg3OG4OgCDuD6g0Q3mApzraq1sFZbYk4iA=;
- b=qGaLDtJcyY6FepgPXghDTI4GJr0rAHjBuAwjpRV0Zx31G+nH+g995QuCFpxi9lsNRXb9
- dBeMvALBY9qFnYsxzEzt6QFic7H/j6KSOC7gDyY9aCLFPccdKK2QyTd8a6lU1WAgpINFq
- bgOS2Dgjrhtx71UFLjn1g5NUD8C/xRZgNDbjV/f3O/kzJPwB//g2VvIuDppkmpqGPhZgq
- iAwKms3juGL0tYlD2fH4CcnhiwS7GutLU5O7zsvp2lK1VJU66ss5tG30k1jmfxb/n7S5m
- ZGUb/qgkMwWCgmeMs9TSAABbX2Iyi3HagQuzVjSzU+yxhQwBvfJBLlzeH1q70pO5Ghw==
+ bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
+ b=Dy0GWz+UQkmOFtrjFzSgmBV8borYIAJm46B572iYh8beInPXb/EVq6AZ9qnYEZEjHSNc
+ IuM96AoNdc7Glixjo21blNt/FULPjEHxjEgPmj2YC7Hevy39oMzPQZLNRLXVXeZ1A49wF
+ XmbXL69UauO0OPxVHHGzm4uZhKIGcwUMhZw1JXPg+RjXJQnpTRx4dXqtoEw8iyZhTuuCC
+ qmhFnVeDiDiKivIcbfPBKIf5beItQVV62Pe0G6SARBhV8KEWA37/nbalg7OjWLOb2UVms
+ J1F6E6EYTWIL0HzmsL5mczD28lElqdiR/4LIKTujYf5UQrZm8AIIPNCbmARuhBLCWAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id A79461F01567;
+ by smtp.kernel.org (Postfix) with ESMTPS id D67F61F00936;
  Wed, 16 Dec 2026 19:47:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797450444;
- bh=wQ+m92908kg3OG4OgCDuD6g0Q3mApzraq1sFZbYk4iA=;
+ bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=oZRrVru+4NoSGkd6mwDZoOM4B1ru1BJQXCdVQDZd/LBLOCCYlIi/NzmaZgtp5qBOM
- 7B2WOU10CQLsA936Xp+SJaqgzPJ9eOuJEvxemIyNHQKUJJGQsn9rYvUGbcRYSLbjqp
- PVP9ss7+0i80JuvYQnzwcqH7lwPojVR/+KUugf031fy3nJ5SwDW6Ok/C4bQCItXgdW
- VkjkK1yd9FVKc6rd7iv4elZxxdZzbFunW2PKvqN57Rt3g73N9c1m1alrZPM3IvCVVw
- bM1HQ3AVNGCWsjmE5C75UH3jW4u7pDxGMXr6of8dC01wdYTflYTDTqPsALM+h7H0um
- /+CnK3CHl7BxA==
+ b=amT+HRtYwDoQr2612eUkT2JyfC+DNldYEU17VgIzE9TYHiWFMv8OyvTFyb3sQ4hF6
+ 5rI2Cd1DhKW1wrilpwQb7zAXUjBU4unM8Px7roH2MuJedvhxv92p/0lNQSM1ILQ4dY
+ oAnbRyHoPjO5M96ZDWxqyiM164z2/3rvj4MH1+71tgBjmfHMqgTNxiOFUnFB2oNzoR
+ IKNiQFVuT4poZUcd9KxjNP6t5Ym1TVMKyE5SFpKpvbY3QCCoy4p0KXS3PpIyV+hNEv
+ 7eJh2wXvN6dHVhn8LP517fLVBX4niZIjPpa48yfVtAND0thSTohbteRhIOOPwCzg+/
+ WMdkQwGZhQiiQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 37B20548AB;
+ by lkml.kernel.org (Postfix) with ESMTP id 67CC7548AE;
  Wed, 16 Dec 2026 19:47:23 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 12:47:21 -0700
-Subject: [PATCH v2 1/2] drm/print: Mark __drm_debug as __read_mostly
+Date: Wed, 16 Dec 2026 12:47:22 -0700
+Subject: [PATCH v2 2/2] drm/print,dyndbg: restore __drm_debug to uint from
+ ulong
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-print-rd-mostly-v2-1-64906b347d03@gmail.com>
+Message-Id: <20261216-drm-print-rd-mostly-v2-2-64906b347d03@gmail.com>
 References: <20261216-drm-print-rd-mostly-v2-0-64906b347d03@gmail.com>
 In-Reply-To: <20261216-drm-print-rd-mostly-v2-0-64906b347d03@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -73,17 +74,17 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797450442; l=1854;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797450442; l=5086;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=3CJh5H40k2UA4qz7vujQVTX1nL94xb4Jf8Eo2y+W760=;
- b=FHKQHiANpuIUzwKyWvhFKu0TGxQi8RsNctjOhIP8fg98vlteYdDo4LqKR8la5CcA8siEMOFJt
- W/xGs49sfRVC6P0B5UXsSIoSICfoT8iWC/pGbXL3KcX0wYb085cxiMs
+ bh=eas3Enj72cy5HyxvJIJLFk8ksG6u9MHGL2Mg4irO398=;
+ b=gwhpDGKpItVFWiuKfRWnsHs3ORZwYwTiG2EUWL4aSLZXnqRi9hRJnjJx5QdrWUWSozx396+lt
+ NLkDU/6ZMoYCyZPA2vcSodG/lJ2/NXrsx05GJcO3vSbauTP33Gh2lG9
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
  auth_id=958
 X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,47 +106,131 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-Under a multi-client workload of 12 concurrent vkcubes on AMD iGPU,
-__drm_debug is read at ~83.3 kHz across multiple cores.
+Restore __drm_debug and struct ddebug_class_param.bits to uint from
+ulong; 64 flags is more than we will ever need, and is not effectively
+usable with the interface:
 
-But __drm_debug is written only when userspace does:
-  echo 0xff > /sys/module/drm/parameters/debug
+  # 64 bits would be unwieldy here
+  echo 0x12345678 > /sys/module/drm/parameters/debug
 
-In built-in (CONFIG_DRM=y) builds, drm-y links objects alphabetically in
-drivers/gpu/drm/Makefile, and ~15 intervening objects contribute no
-.bss globals. As a result, .bss symbols from separate files
-(drm_global_mutex in drm_file.c, drm_lease_idr_object in drm_lease.c,
-drm_class in drm_sysfs.c, and drm_debugfs_root in drm_debugfs.c) pack
-into the same 64-byte cacheline as __drm_debug — which is not obvious
-from inspecting drm_print.c alone.
+drm_debug_bitmap.bits points at extern __drm_debug so dyndbg updates
+it as shared state for drm_debug_enabled() and other ad-hoc debug
+checks outside classmaps' remit. That pointer coupling requires
+__drm_debug, module_param_named(..., uint), and
+ddebug_class_param.bits to change together in one commit.
 
-Mark __drm_debug as __read_mostly to relocate it to .data..read_mostly.
-In CONFIG_DRM=y builds this places it alongside other read-mostly globals
-(such as edid_fixup, dp_aux_i2c_*, and i915_modparams) in
-READ_MOSTLY_DATA(), isolating it from writable .bss neighbors and
-future-proofing against new writable globals added nearby. (In modular
-CONFIG_DRM=m builds, scripts/module.lds.S does not cacheline-align
-.data..read_mostly, though it still groups __drm_debug with read-mostly
-data.)
+Accordingly, update lib/dynamic_debug.c to pass the local unsigned
+long `old_bits` to ddebug_apply_class_bitmap() (which uses
+test_bit()), format with 0x%x in param_get_dyndbg_classes(), and
+shrink DD_SYS_WRAP's backing variable in lib/test_dynamic_debug.c to
+unsigned int.
 
+Fixes: b9400852c080 ("dyndbg: add drm.debug style (drm/parameters/debug) bitmap support")
+Fixes: f158936b60a7 ("drm: POC drm on dyndbg - use in core, 2 helpers, 3 drivers.")
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- drivers/gpu/drm/drm_print.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/drm_print.c   | 4 ++--
+ include/drm/drm_print.h       | 2 +-
+ include/linux/dynamic_debug.h | 2 +-
+ lib/dynamic_debug.c           | 8 +++++---
+ lib/test_dynamic_debug.c      | 2 +-
+ 5 files changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
-index 86cef1a37678..50cdeb1b15e2 100644
+index 50cdeb1b15e2..2e7685849f44 100644
 --- a/drivers/gpu/drm/drm_print.c
 +++ b/drivers/gpu/drm/drm_print.c
 @@ -40,7 +40,7 @@
   * __drm_debug: Enable debug output.
   * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
   */
--unsigned long __drm_debug;
-+unsigned long __drm_debug __read_mostly;
+-unsigned long __drm_debug __read_mostly;
++unsigned int __drm_debug __read_mostly;
  EXPORT_SYMBOL(__drm_debug);
  
  MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug category.\n"
+@@ -56,7 +56,7 @@ MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug cat
+ "\t\tBit 9 (0x200) will enable DRMRES messages (managed resources code)");
+ 
+ #if !defined(CONFIG_DRM_USE_DYNAMIC_DEBUG)
+-module_param_named(debug, __drm_debug, ulong, 0600);
++module_param_named(debug, __drm_debug, uint, 0600);
+ #else
+ /* classnames must match vals of enum drm_debug_category */
+ DECLARE_DYNDBG_CLASSMAP(drm_debug_classes, DD_CLASS_TYPE_DISJOINT_BITS, 0,
+diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
+index 0805903c093b..d3c302a770e9 100644
+--- a/include/drm/drm_print.h
++++ b/include/drm/drm_print.h
+@@ -39,7 +39,7 @@ struct drm_device;
+ struct seq_file;
+ 
+ /* Do *not* use outside of drm_print.[ch]! */
+-extern unsigned long __drm_debug;
++extern unsigned int __drm_debug;
+ 
+ /**
+  * DOC: print
+diff --git a/include/linux/dynamic_debug.h b/include/linux/dynamic_debug.h
+index 05743900a116..dc21e3a8e86f 100644
+--- a/include/linux/dynamic_debug.h
++++ b/include/linux/dynamic_debug.h
+@@ -124,7 +124,7 @@ struct _ddebug_info {
+ 
+ struct ddebug_class_param {
+ 	union {
+-		unsigned long *bits;
++		unsigned int *bits;
+ 		unsigned int *lvl;
+ 	};
+ 	char flags[8];
+diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
+index 18a71a9108d3..644f87d6969c 100644
+--- a/lib/dynamic_debug.c
++++ b/lib/dynamic_debug.c
+@@ -681,8 +681,9 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
+ 				continue;
+ 			}
+ 			curr_bits ^= BIT(cls_id);
+-			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, dcp->bits);
++			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, &old_bits);
+ 			*dcp->bits = curr_bits;
++			old_bits = curr_bits;
+ 			v2pr_info("%s: changed bit %d:%s\n", KP_NAME(kp), cls_id,
+ 				  map->class_names[cls_id]);
+ 			break;
+@@ -754,7 +755,8 @@ int param_set_dyndbg_classes(const char *instr, const struct kernel_param *kp)
+ 			inrep &= CLASSMAP_BITMASK(map->length);
+ 		}
+ 		v2pr_info("bits:%lx > %s\n", inrep, KP_NAME(kp));
+-		totct += ddebug_apply_class_bitmap(dcp, &inrep, dcp->bits);
++		old_bits = *dcp->bits;
++		totct += ddebug_apply_class_bitmap(dcp, &inrep, &old_bits);
+ 		*dcp->bits = inrep;
+ 		break;
+ 	case DD_CLASS_TYPE_LEVEL_NUM:
+@@ -796,7 +798,7 @@ int param_get_dyndbg_classes(char *buffer, const struct kernel_param *kp)
+ 
+ 	case DD_CLASS_TYPE_DISJOINT_NAMES:
+ 	case DD_CLASS_TYPE_DISJOINT_BITS:
+-		return scnprintf(buffer, PAGE_SIZE, "0x%lx\n", *dcp->bits);
++		return scnprintf(buffer, PAGE_SIZE, "0x%x\n", *dcp->bits);
+ 
+ 	case DD_CLASS_TYPE_LEVEL_NAMES:
+ 	case DD_CLASS_TYPE_LEVEL_NUM:
+diff --git a/lib/test_dynamic_debug.c b/lib/test_dynamic_debug.c
+index 77c2a669b6af..2fb9b3889f67 100644
+--- a/lib/test_dynamic_debug.c
++++ b/lib/test_dynamic_debug.c
+@@ -40,7 +40,7 @@ module_param_cb(do_prints, &param_ops_do_prints, NULL, 0600);
+  * - tie together sysname, mapname, bitsname, flagsname
+  */
+ #define DD_SYS_WRAP(_model, _flags)					\
+-	static unsigned long bits_##_model;				\
++	static unsigned int bits_##_model;				\
+ 	static struct ddebug_class_param _flags##_model = {		\
+ 		.bits = &bits_##_model,					\
+ 		.flags = #_flags,					\
 
 -- 
 2.56.1
