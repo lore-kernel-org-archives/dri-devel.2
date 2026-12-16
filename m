@@ -2,77 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D370606A324
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 01:58:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C584606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 02:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEMin3qh
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cEq/wocF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7DC8A10E09A;
-	Wed, 16 Dec 2026 01:58:30 +0000 (UTC)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BEB6E10E09A
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 01:58:23 +0000 (UTC)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b09a83d12aso941561a91.2
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 17:58:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797386303; x=1797991103; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=ttYAq9toVxsOU+cbooeQ5SQDk22s5AqdfsVVa+ioxPk=;
- b=KEMin3qhMyNW4vieBt//1Nci1LfAR+knA5GyfWyiGIo6Wc0QmW8g44bwidl+n/y93V
- eTfbkfSl6WIQb1TYT+AxjM7DYTm0abCzLaFJsI4Cvwc07+o6khvjrYa1qCpWujrAluwg
- K7h92gXey79S97skMkfZrIgCd7u3xYL3ynSAe1KjCKyw+f71LqXAvyxLNTyeGlAZkUXe
- SXPEFGsgsuAx9FSRfQrk0WD7ntkvl+//Rdk4noKEaQoVVyV9yr7YaU+tKaXbYPJRu5hc
- VqprYgzDCcsrxYWb/QlyjQlJZrvkrYFFAanudnglCBxuV93TSPO6mSacBUQ51ZcX8S/u
- gB1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797386303; x=1797991103;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ttYAq9toVxsOU+cbooeQ5SQDk22s5AqdfsVVa+ioxPk=;
- b=mGCfev0mDx6t1c7HLipYu1cAH6nUbgLYJ9nsuppIaN5hzMpClzqSdiDpPrg7m0IjC6
- WdhOtG68tgcNBg6TI9lq+Q6wh2zZvA5cKcBtQazvAl8I6XJD1RovCeMCEVc+NeK+g4KY
- UCNV47Km5gz8mJKl8RwFsIxT/G2sbtKHLVDUc8jtGX5e3p1/LrHjLqPKs8Y8ieF/kOGC
- IEb0ob3NL+f6MtkXJQP4qpeBhERFfSFpBXwI7H30pt5V/4Igryi3i9wVjDXyJn9hAwyv
- wUYMt08lekL8ttrhyz8oVUzCOo7xk/Tn6DVQzdsRwPMGqXNuqFfOAUcLR6ELcP1jlOg8
- An2Q==
-X-Gm-Message-State: AB4q+uHPZCT7KjG92GAyrc5UWQexXtREGJWXQl73BXDDmndH5tJLRzc7
- xK+2rOdgIZHkShT+WU+BysIDaR90QFENyAsvU16OuRUykW4uGArGZH9URGWQWA==
-X-Gm-Gg: AZFdTZfMiXDJ4FSvllbH0Xqb6YsWtkHga8xCs1AmN4VorXiv5YlrEe7HMDX+FBHcC3O
- 8fidxsLK4QhukzVgfnvkIBou/uooMDoM9wGcoMOd/2+LCsjKi55tj1sv3JcfKpOT/IXNLOFO3TO
- csJ0L9NqFAxunLEYZxjXChHNyvZBQB0KeQSLfuvu/vADIEQLpoIAw8dwMQ9BESEMZxJ0YjLbMja
- Jp9TywGjVEXbzWa+lzbswhRdHdfm7TQGR4muCIMLbBkzT0IA/PWK4erVuq+V6rQ5mHhD5MyeS1a
- XdEqh59o7GyqqTshl9R0ycm8dHNfX+rZs5nDXK8W5Y2of0SM3rQtKGV8Zl7s88P6jXAcfygSOfp
- cHu08cyTN0FMwt4H/kGm4XSPL/CWmC6MZN1D6c5IpCUqIlg3ZGDlE58fvaPmOctEHZuF79Wmudb
- xdx43FGIuBNWRdtb8JqVSk9NZAfNni6QnP09aeqYqq7kWcSM4Z/xwDBdE4fA5/buqTTJX7iRv4M
- GzDA0TsYT3lvhy52PXZRkipYAoE679aSxUu5s5+NJkQAKz4UGjvdr3cozVJ2h7x8tyuQBi/c3NY
- PF974XBhVu/NlzrRTmaMpAlKlfrZs1TPeEESfa5YyHx8iiiaYzB6walWRqziYg8nPeHWr/djIkT
- HmMUNkPHzd9BiSndP864TGhJJ8eO/V/tSwBkPVvRoNb7kKd3eMQ==
-X-Received: by 2002:a17:90b:4a90:b0:3b9:440a:704e with SMTP id
- 98e67ed59e1d1-3b94c9dac39mr412095a91.50.1797386303182; 
- Tue, 15 Dec 2026 17:58:23 -0800 (PST)
-Received: from daeinki-virtual-machine.localdomain ([58.124.60.88])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9352f1945sm6355364a91.14.2026.12.15.17.58.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 17:58:22 -0800 (PST)
-From: Inki Dae <inki.dae@samsung.com>
-To: airlied@linux.ie,
-	simona@ffwll.ch
-Cc: dri-devel@lists.freedesktop.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [GIT PULL] exynos-drm-fixes for v7.4
-Date: Wed, 16 Dec 2026 10:58:18 +0900
-Message-Id: <20261216015818.29997-1-inki.dae@samsung.com>
-X-Mailer: git-send-email 2.34.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DF7211243F;
+	Wed, 16 Dec 2026 02:03:30 +0000 (UTC)
+Received: from mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 711AC11242E
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 02:03:24 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=+T+XjzPSth9vNKqkkIGNxEf1OLdJXGW1hKaWQ2mrBqQ=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797386602; v=1; x=1797991402;
+ b=cEq/wocFSPRXJ9Nb4sxPFbTSL2v6P0KzcHE+1KmvxYhKcWaSNZHD1wlAF/BWWDB+SI3LREEO
+ S76A+iN0niLQ0bxTUe0aiGo8Ox1IsrQX/9WJz6yPYbgN+uwHY4xsdl99PZADrEdj2Gq12F3nwBm
+ PeGfGwkBpG2dYdITvXzBxj4U=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 053d88e23982c396;
+ Wed, 16 Dec 2026 02:03:22 +0000
+X-Mizu-Trace-ID: 053d88e23982c396
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Tue, 15 Dec 2026 21:03:16 -0500
+Subject: [PATCH v2] drm: Release the previous file owner from an RCU callback
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-feat-drm-file-pid-rcu-v2-1-9e23e6229f56@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAGPxIWsC/4WNQQqDMBBFryKz7hQTmlC76j2Ki9TM1AGrkmiwS
+ O7e1AuUv3of/vs7RApCEW7VDoGSRJnGAvpUQde78UUovjDoWlullUEmt6APb2QZCGfxGLoVjWk
+ MO64dkYKynQOxbIf30RbuJS5T+Bw3Sf3af8aksMS6p740zl6J74OM63b2lKDNOX8Bg4D1RLoAA
+ AA=
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Emil Velikov <emil.l.velikov@gmail.com>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,97 +57,135 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dave and Sima,
+drm_file_update_pid() makes the process issuing an ioctl the owner of a
+DRM file when another process used it last, which happens with fds
+handed over by a display server or inherited across fork(). Lockless
+readers dereference the owner under RCU, so the previous pid may only
+be dropped after a grace period.
 
-Please pull these Exynos DRM fixes for v7.4.
+The update waits for that grace period with synchronize_rcu() inside
+the ioctl. When processes take turns on a shared fd, every ioctl that
+changes the owner blocks for milliseconds instead of taking about a
+microsecond.
 
-The main fix moves Exynos DP pipe clock control to the encoder enable and disable callbacks. Marek tested it on an Exynos5250 Snow Chromebook, and Alexandre tested it on a Nexus 10. This also clears the Exynos dependency for the follow-up Analogix DP runtime PM fixes.
+Drop the previous owner from an RCU callback instead. The owner also
+decides who may set and drop master without CAP_SYS_ADMIN, so keep
+updating it and wait for the grace period as before if the callback
+cannot be allocated. Wait for the pending callbacks when the drm module
+is unloaded.
 
-The other fixes handle FIMD runtime resume failures, fix resource leaks in the HDMI, scaler, and DPI drivers, and reject zero-sized plane destinations.
+A parent and a forked child taking turns issuing DRM_IOCTL_GET_CAP on a
+shared virtio-gpu render node on a 32 vCPU VM, 100 round trips per run,
+median of the per-boot medians of 10 runs over 3 boots of each module,
+range of the per-boot medians in parentheses:
 
-If there’s still time, please include these fixes in this week’s DRM pull. Otherwise, I can resend them against drm-next for the v7.5 merge window.
+  operation             before (us)             after (us)      change
+  parent + child ioctl  7911.0 (7888.6-7913.9)  3.9 (3.1-3.9)  -99.95%
 
-Thanks,
-Inki Dae
+Fixes: 1c7a387ffef8 ("drm: Update file owner during use")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Fall back to synchronize_rcu() when the callback cannot be allocated,
+  since the owner also gates master permissions (Sashiko review)
+- Charge the callback allocation to the memcg (Sashiko review)
+- Re-check the owner under filelist_mutex to skip redundant callbacks
+  (Sashiko review)
 
-P.S. It looks like my November 9 pull request [1] wasn’t picked up. I’ve included all four fixes from that pull here.
+v1: https://lore.kernel.org/r/20261215-feat-drm-file-pid-rcu-v1-1-16ab249a68ef@linux.dev
+---
+ drivers/gpu/drm/drm_drv.c  |  2 ++
+ drivers/gpu/drm/drm_file.c | 37 ++++++++++++++++++++++++++++++++-----
+ 2 files changed, 34 insertions(+), 5 deletions(-)
 
-[1] https://www.mail-archive.com/dri-devel%40lists.freedesktop.org/msg652097.html (https://www.mail-archive.com/dri-devel%40lists.freedesktop.org/msg652097.html?utm_source=chatgpt.com)
+diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+index 0cdc606af8d18..2e2fc088c8261 100644
+--- a/drivers/gpu/drm/drm_drv.c
++++ b/drivers/gpu/drm/drm_drv.c
+@@ -1261,6 +1261,8 @@ static void drm_core_exit(void)
+ 	drm_sysfs_destroy();
+ 	WARN_ON(!xa_empty(&drm_minors_xa));
+ 	drm_connector_ida_destroy();
++	/* Wait for the old file owners queued by drm_file_update_pid() */
++	rcu_barrier();
+ }
+ 
+ static int __init drm_core_init(void)
+diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
+index ec820686b3021..556504528f45a 100644
+--- a/drivers/gpu/drm/drm_file.c
++++ b/drivers/gpu/drm/drm_file.c
+@@ -449,10 +449,24 @@ int drm_release(struct inode *inode, struct file *filp)
+ }
+ EXPORT_SYMBOL(drm_release);
+ 
++struct drm_file_old_pid {
++	struct rcu_head rcu;
++	struct pid *pid;
++};
++
++static void drm_file_put_old_pid(struct rcu_head *rcu)
++{
++	struct drm_file_old_pid *old = container_of(rcu, struct drm_file_old_pid, rcu);
++
++	put_pid(old->pid);
++	kfree(old);
++}
++
+ void drm_file_update_pid(struct drm_file *filp)
+ {
++	struct drm_file_old_pid *old;
++	struct pid *pid, *prev;
+ 	struct drm_device *dev;
+-	struct pid *pid, *old;
+ 
+ 	/*
+ 	 * Master nodes need to keep the original ownership in order for
+@@ -471,14 +485,27 @@ void drm_file_update_pid(struct drm_file *filp)
+ 	if (pid == rcu_access_pointer(filp->pid))
+ 		return;
+ 
++	old = kmalloc_obj(*old, GFP_KERNEL_ACCOUNT);
++
+ 	dev = filp->minor->dev;
+ 	mutex_lock(&dev->filelist_mutex);
+-	get_pid(pid);
+-	old = rcu_replace_pointer(filp->pid, pid, 1);
++	prev = rcu_dereference_protected(filp->pid,
++					 lockdep_is_held(&dev->filelist_mutex));
++	if (prev == pid) {
++		mutex_unlock(&dev->filelist_mutex);
++		kfree(old);
++		return;
++	}
++	rcu_assign_pointer(filp->pid, get_pid(pid));
+ 	mutex_unlock(&dev->filelist_mutex);
+ 
+-	synchronize_rcu();
+-	put_pid(old);
++	if (old) {
++		old->pid = prev;
++		call_rcu(&old->rcu, drm_file_put_old_pid);
++	} else {
++		synchronize_rcu();
++		put_pid(prev);
++	}
+ }
+ 
+ /**
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261215-feat-drm-file-pid-rcu-5595faf0aee1
 
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos tags/exynos-drm-fixes-for-v7.4
-
-for you to fetch changes up to da9b42f6ff546bef4e49f757b3c48ecc78908baa:
-
-  drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks (2026-12-16 10:24:48 +0900)
-
-----------------------------------------------------------------
-Exynos FIMD and DP fixes
-- Preserve the FIMD DP clock state if runtime resume fails.
-- Switch the FIMD-to-DP pipe clock in the encoder enable and disable callbacks to restore video after system resume.
-
-Exynos HDMI and DPI fixes
-- Free the HDMI EDID if the connector update fails.
-- Release the DPI panel node reference after panel lookup and on error paths.
-
-Exynos scaler fix
-- Drop the runtime PM reference if the scaler reset fails.
-
-Exynos plane fix
-- Reject a zero destination width or height during atomic plane validation to prevent division by zero.
-
-Exynos FIMC and GSC cleanup
-- Embed each formats array in its driver context as a flexible array member annotated with __counted_by for bounds checking.
-
-Exynos GEM fix
-- Remove the duplicate 0x prefix from DMA address output.
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      drm/exynos: hdmi: free EDID on connector update failure
-
-Chen-Yu Tsai (1):
-      drm/exynos/gem: Drop extra "0x" prefix in front of "%pad" format
-
-Jiale Yao (1):
-      drm/exynos: fimd: handle runtime resume failure for DP clock
-
-Marek Szyprowski (1):
-      drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks
-
-Rosen Penev (2):
-      drm/exynos: fimc: allocate formats as a flexible array member
-      drm/exynos: gsc: allocate formats as a flexible array member
-
-Shirong Zhao (1):
-      drm/exynos: reject zero-sized plane destination
-
-Wentao Liang (1):
-      drm/exynos: dpi: fix panel node reference leak
-
-Xiangwu Lai (1):
-      drm/exynos: scaler: Fix runtime PM reference leak in scaler_commit
-
- drivers/gpu/drm/exynos/exynos_dp.c         | 41 +++++++-----------------------
- drivers/gpu/drm/exynos/exynos_drm_dpi.c    |  7 ++++-
- drivers/gpu/drm/exynos/exynos_drm_fimc.c   | 16 ++++--------
- drivers/gpu/drm/exynos/exynos_drm_fimd.c   | 10 ++++++--
- drivers/gpu/drm/exynos/exynos_drm_gem.c    |  2 +-
- drivers/gpu/drm/exynos/exynos_drm_gsc.c    | 17 +++++--------
- drivers/gpu/drm/exynos/exynos_drm_plane.c  |  7 +++++
- drivers/gpu/drm/exynos/exynos_drm_scaler.c |  4 ++-
- drivers/gpu/drm/exynos/exynos_hdmi.c       |  4 ++-
- 9 files changed, 48 insertions(+), 60 deletions(-)
