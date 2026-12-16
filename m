@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E00606A337
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D7F606A337
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vEeDRUEm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQMpJQXy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 13244112A40;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 52746112A44;
 	Wed, 16 Dec 2026 15:50:51 +0000 (UTC)
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com
- [209.85.167.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5FEC6112A47
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:50:44 +0000 (UTC)
-Received: by mail-lf1-f42.google.com with SMTP id
- 2adb3069b0e04-5c51a145899so189403e87.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:50:44 -0800 (PST)
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com
+ [209.85.167.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49862112A49
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:50:30 +0000 (UTC)
+Received: by mail-lf1-f51.google.com with SMTP id
+ 2adb3069b0e04-5c39dfe8f97so2123944e87.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797436242; x=1798041042; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797436228; x=1798041028; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2CPA1tlmVmcPtqbeGjigfSzGeK6DnYtLxvlzMmX1hlc=;
- b=vEeDRUEmJnS2ie0oKru/zb00O3dbFYj3lR8VjzHyqq2sJZPeSpHZh6D66ajAFa5Xn5
- cfXkO9abYTvJ53MiYLJ0eub4Vxz7Ga0r+TxPUIVz6lYED3vYVMJoNhfxFr0dJM++GacU
- zT99kQ00EyO6kEhG8Q8V41pppQjVTCykmNkg3xtufe/7wfHG3xxN9pgHcnHS/RSz2TTp
- a1wOW5ZDkKMWtsRW6/grsNgctsdnYkr6j1E7YSKWDmgH5MBsCMK/OAUJ5aAu5Xu7oRpK
- U16hHN93nNUNpAu/yDbqMXSCPnmvh394Gp7h1QkFf6N2O+V9d5MY7EMdB1gq/PITHRf5
- H1Tg==
+ bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
+ b=PQMpJQXyN99yMvki8bTLlMNp3ffb70zk4iPp48tjWow6FM2hw0Gy/tpQu31cz3FD7X
+ i9P8ZQVWndap0A6St9ySdELgh921zFyyWUD04R/3OEs261BqeM9uqZYuriYdHOJCTGhQ
+ UmlKiFS0glpMEbpqkN2R72vmxJUtUn5+ETwaHhUyV40hIg4PJaavJLMTeoNDxPkvkpOM
+ SWLZjdcN3diPDGvo06lWRyDON6IjT1Z8YkzJskgwwqis3dfF+JcEDnnck89m3zjmXt3X
+ FzLHiRZZZdr7tBEcH3MExekDxVXy9N51aYLFrqLkHkIe+o8XXKTqGXx/EnYxtokr5QbJ
+ x6vA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797436242; x=1798041042;
+ d=1e100.net; s=20260707; t=1797436228; x=1798041028;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=2CPA1tlmVmcPtqbeGjigfSzGeK6DnYtLxvlzMmX1hlc=;
- b=YNInKuJnQ3ECtrvUAMvBVJOsvkbapC0DOp4ZhMiaG94jF9DBJUWABmAtVF7nlDemzP
- ItCmWzpxRw+YcSMVFgg+LNXtJ23HYMjkDP+R+7RFptGBEGlO2Y0mrGjRP++xBNTnD8H8
- lwF4sxW8cXED3pNy3Ank/qaRdCmnJimDagnanmHUvbseattNXV21B9u+RG2PSyaRx0N4
- Shi8cc3c4Y9Hpm27Ramlbz+IDV61FxjHDTjuk35BEELj4+jPNza2L0/OLrYnbmUPeDxp
- D0+xDosnmhQG+T7ZX95HPh922v5liwJr6rY7j076tBOteRt7XopOb4yoXKQ4+cLcZ31Z
- 7L3g==
-X-Gm-Message-State: AB4q+uE5offEPT+RA1cCUGkjfPbEa2v8hKm3ls3HvbRw73u/wHj7sWZN
- n0hBJ6A9/suxXXEukwd0fHxyzo29JnnUiRFf7tpg9sIYgfVi6MqfSaN1
-X-Gm-Gg: AZFdTZfTOg8SmLWC/HloFwwlBM7uiSleJ3eTMOIEWqLrICxT1ST7Kzn57//GlKDgUT0
- YXZC9meQ2VCSo/V2P/m0qRsxcfhLxZeX8b2Ev7OrefD4q89W48r796rKDf01lRKuyAGyxpkyxO8
- r7YMd3OhRhH2tvp+I3ubCwvrYZEBgK3yJ3TsAcQ4Ml4cVZipAscV7JjbsNgOPIel8JjwCfXs9M+
- APZIZ4V5eehRNcMH2Fp8MNUt/p+F80JcLib+Rb8bcSBHWhD7isydB01sMSmL28ggEoVDIN01fNR
- vQ2ePYj6+08taTEJ1gJsGhGvyAR2dqzpzuz2fBGHnRzViDEtVf91Utck2N//L6dvTMQnNPSA75f
- qg8ISKGzRo19g1Loz1ioxEcnosGuCbaR2m/CwuCA9HCh7mLtrUP4o086jRI+kpD7muVCXmSZAxB
- smtDYWFLMn5tSTut0kk52HmzEbB8nElFRaXgzWIFHBLQ63gP0LuwvmDJLOvQ/SgRB9ruxej52h0
- 4+bMnmTlocIaAScHVcQYdhlO1bW66r/VeRJyifdkvosXwJsCrLlVKrIqsxsg55MuTVwABAHI90c
- pjGrfl/AF5MDbSkVn0jsD8QS17/ceA1aQz8uXzr3y1548qKfpVFjiRwh95vs1aklHCcg6wxxkld
- iT0QkUwExSO8pRRSr50KidXhHGeaywow=
-X-Received: by 2002:a05:6512:609a:b0:5c1:57d2:354a with SMTP id
- 2adb3069b0e04-5c55551524cmr81906e87.18.1797436237899; 
- Wed, 16 Dec 2026 07:50:37 -0800 (PST)
+ bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
+ b=EUeM7uy8B+LwleTf6C39O0EGiLHkvz0ddHoiiVBTOCFxy9XE9nI7G144IRZXnOG6kP
+ Gm6a7tOH+HjN92WQ+HLi2OQhCTw4Y2pYH15RP6k9zp4zC4ZqkDQEnmJPycSKEA6ivbpP
+ yRkQb+MM+ETYV4RQYwpt9XY0AUio6qJGzcKraq+88XTyBuMG38Xs0Twg71kKpCZU7q9o
+ 261KjPp3tk2D69RN4f+8IuvzPTLITRHipUQ4zRuTijd6YPFKS2Gelc9O0tQMRy0TapxA
+ b+h7bAihdmZHFrotmK5rOgTLDtWBpqfnEZU9uEDPHsFXDb8++6/L0ZGOWbXx4nfDm+ap
+ HPSw==
+X-Gm-Message-State: AB4q+uFrhnNQXFg4bKFqhFS569L1lRRl1/axhWUZJhPzyLpRMlaG3Zb5
+ bFI9xW8Bd1lldZa21ff2HxbLcQrBlrYag6C9WvzcCKOQXvadMjgfPM2E
+X-Gm-Gg: AZFdTZfM2/jzTdscGw5i8T1Rey0ywaKknwoWFxQtvMFjiRwMX0R3BvhjyXxYRWdTQGX
+ gOS7U6am+zSPq2eq7KAa3Q8hLQzO6MwmgITfj/nJuctwUJ9zSM4PHAzoE7fyqjSmmQ9VSA5B4Je
+ 3D44thg1jkeLWsefqjpaawF/EofMLU6RzWzh8UKO4bw0NsKPWsuk6cyHc9epVYAp/KwmZpUKd+R
+ ehMVTcaIDr7PoXrkdCKEh1KcOJaQgMM6TO8C0qNaIRHIMO22A6mTn7h5s1rznjdaC3z7YNWx8m9
+ nEe5zvbE2XZvi+toiBniRBmVTDoUkFhVW0us6ame3bqRPbh5tcOzIoqAPVQJzQfrp81FMGYJD74
+ bCXdsHdZIEdXscLbshKGupc1WrJQd3G6tPhYX+U1+mrPOmEf88eRwaXqKPztks7HZTAX83fF/j7
+ tvOSnLhePhpkrQx5gyiSnx2tX1NYpzaXLUyU8OQAqSBRrNOmKm/83JB8I6I9yVLAOI3i2n5nIyb
+ pJjUPrnqRdu4ecuLnewcg6+yWc/ip9XmYeKJgg8kjwrneAZldduiO/87c2FcUHU0r2e4YXW2SCj
+ zL1jsOteWTNJ7DGFiQTu6hjIFI8dUb7O7cntlZeOzEuOliS7DvJnQD32AeM/B6BLN+vGiTAD/Et
+ nsVvw6CLTfwDe99tU5rNCn+1bHHwhWRg=
+X-Received: by 2002:a05:6512:10d6:b0:5c3:9ff0:cf73 with SMTP id
+ 2adb3069b0e04-5c54dd1d5d5mr999534e87.20.1797436228293; 
+ Wed, 16 Dec 2026 07:50:28 -0800 (PST)
 Received: from xeon ([188.163.112.69]) by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.35
+ 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 07:50:36 -0800 (PST)
+ Wed, 16 Dec 2026 07:50:27 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
@@ -74,9 +74,10 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Svyatoslav Ryhel <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v11 09/13] drm/tegra: output: Make panel parsing configurable
-Date: Wed, 16 Dec 2026 17:49:52 +0200
-Message-ID: <20261216154956.405944-10-clamor95@gmail.com>
+Subject: [PATCH v11 05/13] drm/panel: panel-lg-lh400wv3: Convert to
+ mipi_dbi_write_seq_multi()
+Date: Wed, 16 Dec 2026 17:49:48 +0200
+Message-ID: <20261216154956.405944-6-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216154956.405944-1-clamor95@gmail.com>
 References: <20261216154956.405944-1-clamor95@gmail.com>
@@ -102,163 +103,137 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tegra_output_probe() function performs panel parsing unconditionally,
-even for devices that do not require it or that handle panel parsing on
-their own (like DSI).
-
-This causes devices with dual DSI panels to fail, because they rely on the
-OF graph to find the secondary DSI controller, whereas
-tegra_output_probe() treats this port as a direct connection to the panel.
-An example of such a device is the Xiaomi Mi Pad. Make panel parsing
-configurable.
+Switch from the internal panel command-sending macro to a generic one to
+improve code reuse.
 
 Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/tegra/drm.h    |  2 +-
- drivers/gpu/drm/tegra/dsi.c    |  2 +-
- drivers/gpu/drm/tegra/hdmi.c   |  2 +-
- drivers/gpu/drm/tegra/output.c | 52 ++++++++++++++++++----------------
- drivers/gpu/drm/tegra/rgb.c    |  2 +-
- drivers/gpu/drm/tegra/sor.c    |  2 +-
- 6 files changed, 32 insertions(+), 30 deletions(-)
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 91 ++++++++++-------------
+ 1 file changed, 40 insertions(+), 51 deletions(-)
 
-diff --git a/drivers/gpu/drm/tegra/drm.h b/drivers/gpu/drm/tegra/drm.h
-index bc720ae8d95e1..e53fe68161cb8 100644
---- a/drivers/gpu/drm/tegra/drm.h
-+++ b/drivers/gpu/drm/tegra/drm.h
-@@ -156,7 +156,7 @@ static inline struct tegra_output *connector_to_output(struct drm_connector *c)
+diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
+index 6fe9654a7c3e8..f2dad3a6a2b7e 100644
+--- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
++++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
+@@ -34,19 +34,6 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
+ 	return container_of(panel, struct lg_lh400wv3, panel);
  }
  
- /* from output.c */
--int tegra_output_probe(struct tegra_output *output);
-+int tegra_output_probe(struct tegra_output *output, bool get_panel);
- void tegra_output_remove(struct tegra_output *output);
- int tegra_output_init(struct drm_device *drm, struct tegra_output *output);
- void tegra_output_exit(struct tegra_output *output);
-diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-index b5806a53e75ac..6d6adc485e51e 100644
---- a/drivers/gpu/drm/tegra/dsi.c
-+++ b/drivers/gpu/drm/tegra/dsi.c
-@@ -1617,7 +1617,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
- 	if (err < 0)
- 		return err;
- 
--	err = tegra_output_probe(&dsi->output);
-+	err = tegra_output_probe(&dsi->output, false);
- 	if (err < 0)
- 		return err;
- 
-diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
-index e6620a14c39da..28262526584e3 100644
---- a/drivers/gpu/drm/tegra/hdmi.c
-+++ b/drivers/gpu/drm/tegra/hdmi.c
-@@ -1855,7 +1855,7 @@ static int tegra_hdmi_probe(struct platform_device *pdev)
- 
- 	hdmi->output.dev = &pdev->dev;
- 
--	err = tegra_output_probe(&hdmi->output);
-+	err = tegra_output_probe(&hdmi->output, true);
- 	if (err < 0)
- 		return err;
- 
-diff --git a/drivers/gpu/drm/tegra/output.c b/drivers/gpu/drm/tegra/output.c
-index eebf0ec0eea0a..d7d7f6ce0a8c3 100644
---- a/drivers/gpu/drm/tegra/output.c
-+++ b/drivers/gpu/drm/tegra/output.c
-@@ -93,7 +93,7 @@ static irqreturn_t hpd_irq(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
--int tegra_output_probe(struct tegra_output *output)
-+int tegra_output_probe(struct tegra_output *output, bool get_panel)
+-#define panel_dbi_command(priv, cmd, seq...) \
+-({ \
+-	const u8 d[] = { seq }; \
+-	struct drm_panel *panel = &(priv)->panel; \
+-	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
+-	struct device *dev = panel->dev; \
+-	int ret; \
+-	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
+-	if (ret) \
+-		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
+-	ret; \
+-})
+-
+ static int lg_lh400wv3_prepare(struct drm_panel *panel)
  {
- 	struct device_node *ddc, *panel;
- 	const void *edid;
-@@ -103,31 +103,33 @@ int tegra_output_probe(struct tegra_output *output)
- 	if (!output->of_node)
- 		output->of_node = output->dev->of_node;
- 
--	err = drm_of_find_panel_or_bridge(output->of_node, -1, -1,
--					  &output->panel, &output->bridge);
--	if (err && err != -ENODEV)
--		return err;
+ 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
+@@ -73,57 +60,59 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+ static int lg_lh400wv3_enable(struct drm_panel *panel)
+ {
+ 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
 -
--	panel = of_parse_phandle(output->of_node, "nvidia,panel", 0);
--	if (panel) {
--		/*
--		 * Don't mix nvidia,panel phandle with the graph in a
--		 * device-tree.
--		 */
--		WARN_ON(output->panel || output->bridge);
+-	panel_dbi_command(priv, MIPI_DCS_EXIT_INVERT_MODE);
+-	panel_dbi_command(priv, MIPI_DCS_SET_TEAR_ON);
 -
--		if (output->panel) {
--			drm_panel_put(output->panel);
--			output->panel = NULL;
--		}
+-	panel_dbi_command(priv, MIPI_DCS_SET_PIXEL_FORMAT, MIPI_DCS_PIXEL_FMT_24BIT |
+-			  MIPI_DCS_PIXEL_FMT_24BIT << 4);
 -
--		output->panel = of_drm_find_panel(panel);
--		of_node_put(panel);
+-	panel_dbi_command(priv, 0xb2, 0x00, 0xc8);
+-	panel_dbi_command(priv, 0xb3, 0x00);
+-	panel_dbi_command(priv, 0xb4, 0x04);
+-	panel_dbi_command(priv, 0xb5, 0x42, 0x10, 0x10, 0x00, 0x20);
+-	panel_dbi_command(priv, 0xb6, 0x0b, 0x0f, 0x3c, 0x13, 0x13, 0xe8);
+-	panel_dbi_command(priv, 0xb7, 0x4c, 0x06, 0x0c, 0x00, 0x00);
 -
--		if (IS_ERR(output->panel)) {
--			err = PTR_ERR(output->panel);
--			output->panel = NULL;
-+	if (get_panel) {
-+		err = drm_of_find_panel_or_bridge(output->of_node, -1, -1,
-+						  &output->panel, &output->bridge);
-+		if (err && err != -ENODEV)
- 			return err;
+-	panel_dbi_command(priv, 0xc0, 0x01, 0x11);
+-	panel_dbi_command(priv, 0xc3, 0x07, 0x03, 0x04, 0x04, 0x04);
+-	panel_dbi_command(priv, 0xc4, 0x12, 0x24, 0x18, 0x18, 0x02, 0x49);
+-	panel_dbi_command(priv, 0xc5, 0x65);
+-	panel_dbi_command(priv, 0xc6, 0x41, 0x63);
+-
+-	panel_dbi_command(priv, 0xd0, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd1, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd2, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd3, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd4, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd5, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
+-
+-	panel_dbi_command(priv, MIPI_DCS_SET_COLUMN_ADDRESS, 0x00, 0x00, 0x01, 0xdf);
+-	panel_dbi_command(priv, MIPI_DCS_SET_PAGE_ADDRESS, 0x00, 0x00, 0x03, 0x1f);
+-
+-	panel_dbi_command(priv, MIPI_DCS_EXIT_SLEEP_MODE);
++	struct mipi_dbi_multi_context ctx = { .dbidev = priv->dbidev };
 +
-+		panel = of_parse_phandle(output->of_node, "nvidia,panel", 0);
-+		if (panel) {
-+			/*
-+			 * Don't mix nvidia,panel phandle with the graph in a
-+			 * device-tree.
-+			 */
-+			WARN_ON(output->panel || output->bridge);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_INVERT_MODE);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_TEAR_ON);
 +
-+			if (output->panel) {
-+				drm_panel_put(output->panel);
-+				output->panel = NULL;
-+			}
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_PIXEL_FORMAT, MIPI_DCS_PIXEL_FMT_24BIT |
++				 MIPI_DCS_PIXEL_FMT_24BIT << 4);
 +
-+			output->panel = of_drm_find_panel(panel);
-+			of_node_put(panel);
++	mipi_dbi_write_seq_multi(&ctx, 0xb2, 0x00, 0xc8);
++	mipi_dbi_write_seq_multi(&ctx, 0xb3, 0x00);
++	mipi_dbi_write_seq_multi(&ctx, 0xb4, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xb5, 0x42, 0x10, 0x10, 0x00, 0x20);
++	mipi_dbi_write_seq_multi(&ctx, 0xb6, 0x0b, 0x0f, 0x3c, 0x13, 0x13, 0xe8);
++	mipi_dbi_write_seq_multi(&ctx, 0xb7, 0x4c, 0x06, 0x0c, 0x00, 0x00);
 +
-+			if (IS_ERR(output->panel)) {
-+				err = PTR_ERR(output->panel);
-+				output->panel = NULL;
-+				return err;
-+			}
- 		}
- 	}
++	mipi_dbi_write_seq_multi(&ctx, 0xc0, 0x01, 0x11);
++	mipi_dbi_write_seq_multi(&ctx, 0xc3, 0x07, 0x03, 0x04, 0x04, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xc4, 0x12, 0x24, 0x18, 0x18, 0x02, 0x49);
++	mipi_dbi_write_seq_multi(&ctx, 0xc5, 0x65);
++	mipi_dbi_write_seq_multi(&ctx, 0xc6, 0x41, 0x63);
++
++	mipi_dbi_write_seq_multi(&ctx, 0xd0, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd1, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd2, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd3, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd4, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd5, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
++
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_COLUMN_ADDRESS, 0x00, 0x00, 0x01, 0xdf);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_PAGE_ADDRESS, 0x00, 0x00, 0x03, 0x1f);
++
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	msleep(120);
  
-diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-index 40a02cf5939aa..227a178f761bd 100644
---- a/drivers/gpu/drm/tegra/rgb.c
-+++ b/drivers/gpu/drm/tegra/rgb.c
-@@ -236,7 +236,7 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
- 	rgb->output.of_node = np;
- 	rgb->dc = dc;
+-	panel_dbi_command(priv, MIPI_DCS_WRITE_MEMORY_START);
+-	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_ON);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_WRITE_MEMORY_START);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
  
--	err = tegra_output_probe(&rgb->output);
-+	err = tegra_output_probe(&rgb->output, true);
- 	if (err < 0)
- 		return err;
+-	return 0;
++	return ctx.accum_err;
+ }
  
-diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/sor.c
-index 061c5dbb738be..ebac9068b670f 100644
---- a/drivers/gpu/drm/tegra/sor.c
-+++ b/drivers/gpu/drm/tegra/sor.c
-@@ -3803,7 +3803,7 @@ static int tegra_sor_probe(struct platform_device *pdev)
- 	if (err < 0)
- 		goto put_aux;
+ static int lg_lh400wv3_disable(struct drm_panel *panel)
+ {
+ 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
++	struct mipi_dbi_multi_context ctx = { .dbidev = priv->dbidev };
  
--	err = tegra_output_probe(&sor->output);
-+	err = tegra_output_probe(&sor->output, true);
- 	if (err < 0) {
- 		dev_err_probe(&pdev->dev, err, "failed to probe output\n");
- 		goto put_aux;
+-	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_OFF);
+-	panel_dbi_command(priv, MIPI_DCS_ENTER_SLEEP_MODE);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_OFF);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_ENTER_SLEEP_MODE);
+ 	msleep(150);
+ 
+-	panel_dbi_command(priv, 0xc1, 0x01);
++	mipi_dbi_write_seq_multi(&ctx, 0xc1, 0x01);
+ 	usleep_range(10000, 11000);
+ 
+-	return 0;
++	return ctx.accum_err;
+ }
+ 
+ static int lg_lh400wv3_unprepare(struct drm_panel *panel)
 -- 
 2.53.0
 
