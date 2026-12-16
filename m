@@ -2,45 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99841606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619F8606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuIOBnRM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 080FF112476;
-	Wed, 16 Dec 2026 07:35:45 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BDF5C11247A;
- Wed, 16 Dec 2026 07:35:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B9476112477;
+	Wed, 16 Dec 2026 07:35:59 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8186F112477
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:35:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 33BEA61F4F;
- Wed, 16 Dec 2026 07:35:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08E81F00936;
- Wed, 16 Dec 2026 07:35:37 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6741A42D9D;
+ Wed, 16 Dec 2026 07:35:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3157D1F00936;
+ Wed, 16 Dec 2026 07:35:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797406537;
- bh=SUWSP7mnjP3QOo3T5flfsoglISlb8QtOfficNV0XaxA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KuIOBnRMVFr7h54+cM72OVWet0IaKqWhdDnajx4ch4Baf82Da1nohQNviDhDB5JoQ
- 0RE6D+V8CAOUN5oIxuxtyyzlzkKLLHrhfQ/Ff77cPc4ImHgnNlB3uXwl63lTogilcH
- /Y/EfhttHWc2dFyYI+rQvP7wpDzvr7Sez716+D0e+0IpsJa47ET8qSqqym/MMS07y0
- Yzj/j5++T7xOS4jFeRLmMGSeNWJ4iAY9NZnm1MWLevxVvnzjUTdh0+gdUHaL0Q56eO
- D2FREDBCfErymUwg4HGTJ1P7gxB4hKhz21dULR2tS1C1S63nttJUko/W31KoMfUUvh
- N7m64SEZ6NK8A==
-Message-ID: <sashiko-outbox-272389@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] drm/amd/display: Test connector init with FRL
- status polling pending
-To: =?utf-8?b?RXJlbiDDlnplbg==?= <erenozen@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-frl-polling-wq-teardown-v3-3-b874cd1bc668@protonmail.com>
-References: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
- <20261216-frl-polling-wq-teardown-v3-3-b874cd1bc668@protonmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797406553;
+ bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=jthAPHOB/EEaMX4R84ygxDHedAEjKrjfKLwddr7Nl0dBovAYwTu0FrP4Hu4oHhVkA
+ jQH53DSnHdMD/twhy9c3mJUOO8ar7Sd79S5sxMv3qOzHMKyPwEfzdNbS9lQKFJyTL3
+ x/CJdZOjrB7EBNrxtN7HXShkwPEz++YfJZnuCqCn2QOetEptNByUeqlXN9TY5pm+LE
+ N+AvR/UZOFbgSYAO6MVKs0M78H+es9RO0B0PFhOnFHsseK+DuA8lLGgfiMcepfnM7I
+ VDoHJfQlzwN5KpoDVq7huCQyQui5xMqGDDmZwNxvKIsvkH8TrMAJRu4sNvioi8EY2U
+ lWk0Z2prVFtow==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable
+In-Reply-To: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+ <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+Date: Wed, 16 Dec 2026 13:05:35 +0530
+Message-ID: <yq5ah5gdk794.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 07:35:37 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,104 +79,64 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amd/display: KUnit FRL poll test can leave dangling
-  timer_list
-- [Low] drm/amd/display: KUnit queues FRL work with uninitialized dm
-  state
---
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-commit 04892ad6e654ab124e86a4cb54a358ade44a7abb
-Author: Eren =C3=96zen <erenozen@protonmail.com>
+> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
 
-drm/amd/display: Test connector init with FRL status polling pending
+ [ ... 117 lines skipped ... ] 
 
-This commit adds a KUnit test verifying that
-amdgpu_dm_connector_init_helper() leaves a pending FRL status polling
-delayed work and its polling delay untouched when initializing a
-DisplayPort MST connector.
+>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>>   		swiotlb_adjust_nareas(num_possible_cpus());
+>>   
+>>   	nslabs = default_nslabs;
+>> -	nareas = limit_nareas(default_nareas, nslabs);
+>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
+>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
+>> +					     remap)) == NULL) {
+>>   		if (nslabs <= IO_TLB_MIN_SLABS)
+>>   			return;
+>>   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+>
+>
+> The loop is trying to allocate 2 times fewer memory on every iteration
+> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
+> the requested memory for nslabs is smaller than
+> cc_shared_granule_size()). Hardly possible in the real life I suppose
+> (although I am considering making cc_shared_granule_size() return 2MB
+> on AMD) but confusing, do I miss something?
+>
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connec=
-tor_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connecto=
-r_test.c
-> index 5b0f41d0d5e3d..ac589186b6530 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_tes=
-t.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_tes=
-t.c
-> @@ -9849,6 +9849,39 @@ static void dm_test_init_helper_hpd_debounce_disab=
-led(struct kunit *test)
-[ ... ]
-> +static void dm_test_init_helper_keeps_pending_frl_poll(struct kunit *tes=
-t)
-> +{
-> +	struct dm_test_init_helper_ctx *ctx =3D
-> +		dm_test_init_helper_ctx_alloc(test, DRM_MODE_CONNECTOR_DisplayPort);
-> +	struct delayed_work *dwork =3D &ctx->dm->hdmi_frl_status_polling_work;
-> +
-> +	INIT_DELAYED_WORK(dwork, hdmi_frl_status_polling_work);
-> +	ctx->dm->hdmi_frl_status_polling_delay_ms =3D 100000;
-> +	ctx->aconnector->mst_root =3D ctx->aconnector;
-> +
-> +	/* Long delay: the work must stay pending and never run in this test. */
-> +	KUNIT_ASSERT_TRUE(test, queue_delayed_work(system_percpu_wq, dwork,
-> +						   msecs_to_jiffies(100000)));
 
-[Severity: Low]
-Can queuing the real hdmi_frl_status_polling_work callback crash a kworker
-if the test is stalled long enough for the timer to fire?
+No, you are correct. Once the request becomes smaller than the sharing
+granule, reducing it further does not necessarily reduce the backing
+allocation.
 
-dm_test_init_helper_ctx_alloc() leaves dm->dc_lock uninitialized and
-dm->dc NULL.  If a VM pause or scheduling stall delays cancellation past
-100 seconds, hdmi_frl_status_polling_work() locks the uninitialized mutex
-and hits a NULL pointer dereference on dm->dc.
+In the series, rounding to cc_shared_granule_size() is internal to the
+allocation APIs. Callers retain their requested sizes and existing
+fallback policies. After a successful allocation, callers that can use
+the additional capacity obtain the actual size with
+cc_shared_alloc_size().
 
-Using a local no-op callback avoids touching uninitialized dm state.
+The dma-buf system heap is the other example. alloc_largest_available()
+tries the existing candidate orders even when rounding produces the same
+backing size. Those attempts are still useful because the final fallback
+allows reclaim and does not set __GFP_NORETRY.
 
-> +
-> +	amdgpu_dm_connector_init_helper(ctx->dm, ctx->aconnector,
-> +					DRM_MODE_CONNECTOR_DisplayPort, ctx->link, 0);
-> +
-> +	KUNIT_EXPECT_TRUE(test, delayed_work_pending(dwork));
-> +	KUNIT_EXPECT_TRUE(test, timer_pending(&dwork->timer));
-> +	KUNIT_EXPECT_EQ(test, ctx->dm->hdmi_frl_status_polling_delay_ms, 100000=
-);
-> +
-> +	KUNIT_EXPECT_TRUE(test, cancel_delayed_work_sync(dwork));
-> +}
+Other examples are atomic_pool_expand(), which reduces the requested
+order, and the SWIOTLB allocation loops, which retain their
+IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
+the requested order rather than the rounded allocation size.
 
-[Severity: Medium]
-Can this leave a dangling timer_list in the live timer wheel when the
-regression under test actually occurs?
+So these loops still make progress through their requested sizes or
+allocation policies. However, as you point out, some attempts can
+request the same backing size after rounding.
 
-dwork lives inside KUnit-managed ctx->adev.  With
-CONFIG_DEBUG_OBJECTS_TIMERS disabled, a re-initialization via
-INIT_DELAYED_WORK() clears timer->entry.pprev in do_init_timer() without
-detaching the timer from timer_base.
-
-cancel_delayed_work_sync() -> try_to_grab_pending() -> timer_delete() then
-sees timer_pending() is false and skips detaching it, so KUnit frees
-ctx->adev while timer_base still points to dwork->timer, causing
-timer-wheel corruption and a softirq use-after-free.
-
-The same leak happens if amdgpu_dm_connector_init_helper() aborts before
-the inline cancel_delayed_work_sync(), since cancellation is not
-registered with kunit_add_action_or_reset().
-
-Checking that a sentinel callback in dwork->work.func and
-hdmi_frl_status_polling_delay_ms remain unchanged without arming a live
-timer avoids risking timer-wheel corruption on failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-frl-pollin=
-g-wq-teardown-v3-0-b874cd1bc668@protonmail.com?part=3D3
+-aneesh
