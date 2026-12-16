@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B59A606A324
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA94606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QoG9dRjO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJQug3I7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A16CB10FD86;
-	Wed, 16 Dec 2026 05:45:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA48210FDA5;
+	Wed, 16 Dec 2026 05:45:15 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BC7010F652;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 335C110FA40;
  Wed, 16 Dec 2026 05:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1797399899; x=1828935899;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=xr5hwT5qTfFhc7ZgzPOdLlEQBqPCmBY7OPUx22RoNKA=;
- b=QoG9dRjO8MkTdrfm3PAzClWq60GBeOhOi8dQRCTHPZ2iy1QZ+GxnMTV3
- DC0RFDQo9lBnA7kcDSQLeA90G9k6EogOwmreVfou0RH5oMKXhtC89mSO+
- BQDFHjd7zNQPOjLIIxKQFEF9OD9peZBfbtOOtKa+ZMky3WysV7kPSHeu4
- dS2erMPsHqtGGTpqdi1bq4prdk4eC8FDcsRk6y09Zs4oJH0uwtA7TevwA
- iK9MknLzOFpXTizay1GMIu5r1T0QEw4A8ETHw8u6cTq9MIJgwE3NtlTr7
- dIdQo295eklCtbxdafz14+OuhLo4+6+vq8qJtVs6D6V71I7TBteRExt3Z A==;
-X-CSE-ConnectionGUID: Tacd8NU3TbemOwY8b+KZMQ==
-X-CSE-MsgGUID: KoFMXWjnTnyFC2OBOBotsg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354624"
+ bh=R7B+a04sKwdZDuhQbGadYJNAvmCmwXQ7JfLOtbJh7J0=;
+ b=YJQug3I7/Vo+Mt+shq2new7mel6Sjfpkg0EUHbkUk6h1p41phHxTxRci
+ ICsXQy1GuuTKWumJVVHkvWwY9zUwsL1Dn/ZSMjVGZnvFA9qByjfWgVSqD
+ n+WIPfXFLcejDyiZCQLMWRq/cgRKSVUXjzzA6LM7irmycll66gE8+scwI
+ aFMpyNqLe803sZ1zdP2bdQae2FbaBLxFjT+ODLnQVLukPejIHZP9zFwQs
+ ltei4PXUP5bpvoX7FbU9ELfZZB3k6sDAYJIR70XzIKEZi2XeeaLK2nLsJ
+ UlmrH9NNzwbH7HE2g4D61a1Hu6jD/4LbU0RD54a711A+FJFIOHvDXWX2a A==;
+X-CSE-ConnectionGUID: fkuloeNrRQ+ow0FFigI4UA==
+X-CSE-MsgGUID: 71rjO70lQCuiPdAPTqKEYg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354616"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354624"
+   d="scan'208";a="6354616"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  15 Dec 2026 21:44:37 -0800
-X-CSE-ConnectionGUID: paFAx48hTFa49zuLNwIowQ==
-X-CSE-MsgGUID: sv28YH5/T4aanZF2fx8aEg==
+X-CSE-ConnectionGUID: wP/Xq4KbTi6C6KJp6+TYjA==
+X-CSE-MsgGUID: M9PaEbPxSVSPvbqiXuQnvA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339231"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339228"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  15 Dec 2026 21:44:36 -0800
@@ -52,9 +52,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v9 18/29] drm/xe: Add defrag profiling tracepoints
-Date: Tue, 15 Dec 2026 21:44:18 -0800
-Message-Id: <20261216054429.1443990-19-matthew.brost@intel.com>
+Subject: [PATCH v9 17/29] drm/xe: Add Kconfig.profile options for BO defrag
+ configuration
+Date: Tue, 15 Dec 2026 21:44:17 -0800
+Message-Id: <20261216054429.1443990-18-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
@@ -81,27 +82,29 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add two tracepoints to profile the page defragmentation worker:
+Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
+- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
+  work run
+- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
+- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
+  interval
 
- - xe_bo_defrag_worker: emitted on worker entry and exit with the
-   bytes processed in the run.
- - xe_bo_defrag_one: emitted per BO with the run budget, the prealloc
-   fill ratio (got/want) and the lock-held, lock-wait and prealloc
-   durations, plus the bytes consumed and the result.
+Update xe_bo.c to use these Kconfig options as defaults via #ifdef
+guards, maintaining backward compatibility with hardcoded values when
+not configured.
 
-These break down the cost of a defrag attempt into its locked vs
-unlocked phases, making it possible to confirm that the expensive
-beneficial-order allocation and cpu cache mode change happen outside
-the BO dma-resv lock and that the residual lock-held time is copy-bound
-(with the tail dominated by lock-wait behind active rendering).
+Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
+set less than 2M by returning early from xe_bo_defrag_update() (and
+xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
+worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
+limit is at least 2M. A limit of 2M or more must be 2M aligned, which
+is enforced with a BUILD_BUG_ON.
 
 v4:
- - Drop count from trace point
- - Add phase 1 to lockwait_us (Niranjana)
-v5:
- - Reword commit (Sashiko)
- - Use pp.count rather than used (Sashiko)
- - Record prealloc_ns regardless of failure (Sashiko)
+ - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
+ - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
+v8:
+ - Fix size limit comment, any value below 2M disables defrag (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -119,154 +122,153 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c       | 17 ++++++++++-
- drivers/gpu/drm/xe/xe_trace_bo.h | 52 ++++++++++++++++++++++++++++++++
- 2 files changed, 68 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.c         | 33 +++++++++++++++++++++++++++++-
+ 2 files changed, 63 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+index dd3985e502b8..32bc358e6968 100644
+--- a/drivers/gpu/drm/xe/Kconfig.profile
++++ b/drivers/gpu/drm/xe/Kconfig.profile
+@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
+ 	  set kept younger than this is never backed up and can cause OOM.
+ 	  Only set if that risk is preferred over thrashing a hot working
+ 	  set. 0 disables.
++
++config DRM_XE_BO_DEFRAG_SIZE_LIMIT
++	int "Maximum bytes to defrag per work run"
++	default 33554432
++	range 0 1073741824
++	help
++	  Maximum number of bytes the defrag worker will process in a single run
++	  before yielding and rescheduling itself. Set to less than large page
++	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
++	  defrag move synchronously reallocates and re-copies a BO's backing
++	  store, which is not free. If a large
++	  number of BOs become eligible at once, processing them all in one
++	  worker run would hold things up for a long, unbounded stretch.
++	  Instead, cap the work done per run and requeue, spreading the defrag
++	  effort out over time.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MS
++	int "Default delay before defrag worker run (ms)"
++	default 25
++	range 1 1000
++	help
++	  Default delay before (re)running the defrag worker, in milliseconds.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++	int "Upper bound for defrag worker interval (ms)"
++	default 15000
++	range 100 1000000
++	help
++	  Upper bound for the (exponentially backed off) defrag worker interval,
++	  in milliseconds, so repeated failures don't push the retry arbitrarily
++	  far out. 15000 ms = 15 seconds.
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 21cf80a1a19e..3602d33e24a8 100644
+index 85e7aa8c00a2..21cf80a1a19e 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1578,8 +1578,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	struct ttm_pool *pool = &ttm_bo->bdev->pool;
- 	struct ttm_pool_prealloc pp = {};
- 	enum ttm_caching caching;
--	unsigned int order, want;
-+	unsigned int order, want = 0;
-+	u64 lock_ns = 0, prealloc_ns = 0, lockwait_ns = 0;
- 	pgoff_t suboptimal;
-+	ktime_t t0;
- 	int ret = 0;
+@@ -63,17 +63,34 @@
+  * Only pages a move truly reallocates are charged; pages harvested from the old
+  * backing are free, so an object larger than the budget is upgraded in
+  * budget-sized slices across runs.
++ *
++ * Set below 2M to disable defrag completely, otherwise must be 2M aligned.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#else
+ #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++#endif
++
++/* Defrag is compiled in only with a size limit of at least 2M. */
++#define XE_BO_DEFRAG_ENABLED		(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M)
  
- 	*consumed = 0;
-@@ -1587,7 +1589,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ /* Default delay before (re)running the defrag worker, in milliseconds. */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MS		25
++#endif
  
- 	order = ttm_pool_prealloc_order(pool);
+ /*
+  * Upper bound for the (exponentially backed off) defrag worker interval, in
+  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++#endif
  
-+	t0 = ktime_get();
- 	xe_bo_lock(bo, false);
-+	lockwait_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	if (!xe_bo_needs_defrag(bo))
- 		goto remove;
+ static void xe_bo_defrag_worker(struct work_struct *w);
  
-@@ -1605,7 +1609,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 		goto remove;
- 	xe_bo_unlock(bo);
+@@ -1261,6 +1278,10 @@ static void xe_bo_defrag_fini(void *arg)
+  */
+ int xe_bo_defrag_init_early(struct xe_device *xe)
+ {
++	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
++	BUILD_BUG_ON(XE_BO_DEFRAG_ENABLED &&
++		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
++
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+ 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+@@ -1298,6 +1319,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
+ 	unsigned long delay;
  
-+	t0 = ktime_get();
- 	ret = ttm_pool_prealloc_fill(pool, caching, &pp, want);
-+	prealloc_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	if (ret)
- 		goto out;
- 	if (!pp.count) {
-@@ -1613,7 +1619,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 		goto out;
- 	}
+ 	lockdep_assert_held(&xe->mem.defrag.lock);
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
  
-+	t0 = ktime_get();
- 	xe_bo_lock(bo, false);
-+	lockwait_ns += ktime_to_ns(ktime_sub(ktime_get(), t0));
-+	t0 = ktime_get();
- 	if (!xe_bo_needs_defrag(bo))
- 		goto remove;
- 
-@@ -1644,6 +1653,7 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
- 				 *consumed >> 20);
- 	xe_bo_unlock(bo);
-+	lock_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	goto out;
- 
- remove:
-@@ -1653,6 +1663,8 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	if (ret)
- 		xe_gt_stats_incr(xe_root_mmio_gt(xe),
- 				 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
-+	trace_xe_bo_defrag_one(bo, budget, want, pp.count, lock_ns,
-+			       prealloc_ns, lockwait_ns, *consumed, ret);
- 	ttm_pool_prealloc_fini(pool, &pp);
- 	return ret;
- }
-@@ -1693,6 +1705,8 @@ static void xe_bo_defrag_worker(struct work_struct *w)
+ 	if (xe->mem.defrag.suspended)
  		return;
- 	}
- 
-+	trace_xe_bo_defrag_worker(xe, 0, true);
-+
- 	/*
- 	 * A wedged device (declared wedged or prepared for a PCI reset) skips
- 	 * GPU submission, so a defrag move would commit uncopied backing and
-@@ -1815,6 +1829,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 	if (rpm > 0)
- 		xe_pm_runtime_put(xe);
- 	drm_dev_exit(idx);
-+	trace_xe_bo_defrag_worker(xe, defrag_bytes, false);
+@@ -1406,6 +1428,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  * xe_bo_defrag_supported() - Whether background defragmentation is usable
+  * @xe: xe device instance
+  *
++ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
++ *
+  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+  * platform that requires CCS save/restore this interacts badly with CCS
+  * metadata migration (which is currently broken for VF migration), so disable
+@@ -1416,7 +1440,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  */
+ static bool xe_bo_defrag_supported(struct xe_device *xe)
+ {
+-	return !IS_VF_CCS_NEEDED(xe);
++	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
  }
  
- static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
-index 36fc7eb65882..d3c06fd4c7dd 100644
---- a/drivers/gpu/drm/xe/xe_trace_bo.h
-+++ b/drivers/gpu/drm/xe/xe_trace_bo.h
-@@ -90,6 +90,58 @@ TRACE_EVENT(xe_bo_move,
- 		      __get_str(new_placement_name), __get_str(device_id))
- );
+ static bool xe_bo_needs_defrag(struct xe_bo *bo)
+@@ -1452,6 +1476,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
  
-+TRACE_EVENT(xe_bo_defrag_worker,
-+	    TP_PROTO(struct xe_device *xe, u64 defrag_bytes, bool enter),
-+	    TP_ARGS(xe, defrag_bytes, enter),
-+	    TP_STRUCT__entry(__string(dev, dev_name(xe->drm.dev))
-+		     __field(u64, defrag_bytes)
-+		     __field(bool, enter)
-+		     ),
-+	    TP_fast_assign(__assign_str(dev);
-+		   __entry->defrag_bytes = defrag_bytes;
-+		   __entry->enter = enter;
-+		   ),
-+	    TP_printk("dev=%s %s defrag_bytes=%llu",
-+		      __get_str(dev), __entry->enter ? "enter" : "exit",
-+		      __entry->defrag_bytes)
-+);
+ 	xe_bo_assert_held(bo);
+ 	xe_assert(xe, xe_bo_needs_defrag(bo));
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	/*
+ 	 * Under the dma-resv lock only the dying-BO path in the worker can
+@@ -1491,6 +1516,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
 +
-+TRACE_EVENT(xe_bo_defrag_one,
-+	    TP_PROTO(struct xe_bo *bo, u64 budget, unsigned int prealloc_want,
-+		     unsigned int prealloc_got, u64 lock_ns, u64 prealloc_ns,
-+		     u64 lockwait_ns, u64 consumed, int ret),
-+	    TP_ARGS(bo, budget, prealloc_want, prealloc_got, lock_ns,
-+		    prealloc_ns, lockwait_ns, consumed, ret),
-+	    TP_STRUCT__entry(__string(dev, __dev_name_bo(bo))
-+		     __field(size_t, size)
-+		     __field(u64, budget)
-+		     __field(unsigned int, prealloc_want)
-+		     __field(unsigned int, prealloc_got)
-+		     __field(u64, lock_us)
-+		     __field(u64, prealloc_us)
-+		     __field(u64, lockwait_us)
-+		     __field(u64, consumed)
-+		     __field(int, ret)
-+		     ),
-+	    TP_fast_assign(__assign_str(dev);
-+		   __entry->size = xe_bo_size(bo);
-+		   __entry->budget = budget;
-+		   __entry->prealloc_want = prealloc_want;
-+		   __entry->prealloc_got = prealloc_got;
-+		   __entry->lock_us = div_u64(lock_ns, 1000);
-+		   __entry->prealloc_us = div_u64(prealloc_ns, 1000);
-+		   __entry->lockwait_us = div_u64(lockwait_ns, 1000);
-+		   __entry->consumed = consumed;
-+		   __entry->ret = ret;
-+		   ),
-+	    TP_printk("dev=%s size=%zu budget=%llu prealloc=%u/%u lock_us=%llu lockwait_us=%llu prealloc_us=%llu consumed=%llu ret=%d",
-+		      __get_str(dev), __entry->size, __entry->budget,
-+		      __entry->prealloc_got, __entry->prealloc_want,
-+		      __entry->lock_us, __entry->lockwait_us,
-+		      __entry->prealloc_us, __entry->consumed,
-+		      __entry->ret)
-+);
+ 	if (list_empty(&bo->defrag_link))
+ 		return;
+ 
+@@ -1510,6 +1538,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
 +
- DECLARE_EVENT_CLASS(xe_vma,
- 		    TP_PROTO(struct xe_vma *vma),
- 		    TP_ARGS(vma),
+ 	if (xe_bo_needs_defrag(bo))
+ 		xe_bo_defrag_add(bo);
+ 	else
 -- 
 2.34.1
 
