@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5E0606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D254606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJaqlA7z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrePUrCB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 726C310E3D4;
-	Wed, 16 Dec 2026 05:41:03 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2E49910E3D4
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:40:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 08FB610E595;
+	Wed, 16 Dec 2026 05:41:18 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA34110E4CC
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 05:41:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 12D7E41595;
+ by tor.source.kernel.org (Postfix) with ESMTP id 46A6661CFA;
+ Wed, 16 Dec 2026 05:41:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9CB1F01570;
  Wed, 16 Dec 2026 05:40:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB2F1F00936;
- Wed, 16 Dec 2026 05:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797399657;
- bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
+ s=k20260515; t=1797399671;
+ bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=DJaqlA7ztMyDaAThxQg3uNei9r4KnwwRZlh4GCoJQr16X0nFfHJGYVMHKlZ5uxSDc
- nHalTNXoUS4dBc+Z0qURTMJFgv2tdsFUealjn3LGmStp/h1fXnXCh0tYaIwgKHQ70U
- mwXy02kixe2B6/O7THTK4jQBxFTzkuFlxPLGqEYsDtVRtvHcmaJ1xXN/hFRBz+N7l1
- SmmbV165MGhEtaHrgyCcIq8e7k7OoplqURjgVPX5g4LhbRttcx0WKn8B+jPIPIU9Od
- 62E6bE46Rs3jv69uQEdf8YmOHZYyleYsn9zrhnGIdF3rFFdCA1IaVTYTzVEZpxjI3w
- IrGiv9XP8Poxw==
+ b=DrePUrCBAyEOAUWu/Y3sHhQmUiZzrrA1V2hs0CES2UAUpUBvr9cIt1G+Z+kGiGSvo
+ cz2DXYtcqoA5RqmoWgv825xjVmaq5q3ji9xemrGiiLyUwFuSU9KpWk2P7X4pCAd1Qe
+ BsKFrH09eSXllTi4clpNUzM55jc0I2h5scCMNb5HvEzsseAHXo0vNn0k3OR3LMYnWw
+ morC028SyZDXISO40um/eteecwIkBpQzZElyHO4oCDGrNuLi7WRaIeAnhlnFcAWRK5
+ NLthrfpHzSgX/4AHcOpnXMmMwsHWF+gPk8ZbADndC6uAiK2SBJgWz+A0ZQS8Cfnnbn
+ imHpWv0pEDwqw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v12 10/37] mm: Document zeroing by set_memory_decrypted() and
- update the fallback
-Date: Wed, 16 Dec 2026 11:07:40 +0530
-Message-ID: <20261216053807.127524-11-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 11/37] drivers: hv: Remove redundant clearing after
+ decryption
+Date: Wed, 16 Dec 2026 11:07:41 +0530
+Message-ID: <20261216053807.127524-12-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -86,48 +86,88 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The architecture implementations now clear memory during successful
-private-to-shared transitions. Make the no-encryption generic fallback
-clear the supplied range too.
+Successful set_memory_decrypted() calls now return zeroed memory. Remove
+redundant post-transition clears from the Hyper-V allocation paths. Keep
+explicit clearing when a path does not call the transition helper.
 
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- include/linux/set_memory.h | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ arch/x86/hyperv/hv_init.c |  1 -
+ drivers/hv/connection.c   |  7 -------
+ drivers/hv/hv.c           | 10 ++++++----
+ drivers/hv/hv_common.c    |  2 --
+ 4 files changed, 6 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-index 27c32fbabfec..43ab0d62b87e 100644
---- a/include/linux/set_memory.h
-+++ b/include/linux/set_memory.h
-@@ -5,6 +5,10 @@
- #ifndef _LINUX_SET_MEMORY_H_
- #define _LINUX_SET_MEMORY_H_
+diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
+index b90e6f487533..8b3e34a9d8de 100644
+--- a/arch/x86/hyperv/hv_init.c
++++ b/arch/x86/hyperv/hv_init.c
+@@ -157,7 +157,6 @@ static int hv_cpu_init(unsigned int cpu)
+ 			 */
+ 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
+ 				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
+-				memset(*hvp, 0, PAGE_SIZE);
+ 			}
+ 		}
  
-+#include <linux/string.h>
-+
-+#include <asm/page.h>
-+
- /**
-  * DOC: Kernel page table permissions
-  *
-@@ -21,7 +25,8 @@
-  *
-  * When an architecture does not implement these APIs they succeed without
-  * doing anything, so a return value of 0 does not mean that the permissions
-- * were actually changed.
-+ * were actually changed. set_memory_decrypted() also clears the range,
-+ * including when no encryption change is needed.
-  *
-  * Callers that depend on the permissions being applied must ensure that the
-  * architecture supports the required operation for the target addresses. The
-@@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long addr, int numpages)
+diff --git a/drivers/hv/connection.c b/drivers/hv/connection.c
+index 818667ef9c74..856b30462a7d 100644
+--- a/drivers/hv/connection.c
++++ b/drivers/hv/connection.c
+@@ -279,13 +279,6 @@ int vmbus_connect(void)
+ 		goto cleanup;
+ 	}
  
- static inline int set_memory_decrypted(unsigned long addr, int numpages)
- {
-+	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+-	/*
+-	 * Set_memory_decrypted() will change the memory contents if
+-	 * decryption occurs, so zero monitor pages here.
+-	 */
+-	memset(vmbus_connection.monitor_pages[0], 0x00, HV_HYP_PAGE_SIZE);
+-	memset(vmbus_connection.monitor_pages[1], 0x00, HV_HYP_PAGE_SIZE);
+-
+ 	msginfo = kzalloc(sizeof(*msginfo) +
+ 			  sizeof(struct vmbus_channel_initiate_contact),
+ 			  GFP_KERNEL);
+diff --git a/drivers/hv/hv.c b/drivers/hv/hv.c
+index fe50090dcc01..9f23c687b57b 100644
+--- a/drivers/hv/hv.c
++++ b/drivers/hv/hv.c
+@@ -123,12 +123,14 @@ static int hv_alloc_page(void **page, bool decrypt, const char *note)
+ 	if (!*page)
+ 		return -ENOMEM;
+ 
+-	if (decrypt)
++	if (decrypt) {
+ 		ret = set_memory_decrypted((unsigned long)*page, 1);
+-	if (ret)
+-		goto failed;
++		if (ret)
++			goto failed;
++	} else {
++		memset(*page, 0, PAGE_SIZE);
++	}
+ 
+-	memset(*page, 0, PAGE_SIZE);
  	return 0;
- }
- #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
+ 
+ failed:
+diff --git a/drivers/hv/hv_common.c b/drivers/hv/hv_common.c
+index df2577896271..404d2436346e 100644
+--- a/drivers/hv/hv_common.c
++++ b/drivers/hv/hv_common.c
+@@ -534,8 +534,6 @@ int hv_common_cpu_init(unsigned int cpu)
+ 				/* It may be unsafe to free 'mem' */
+ 				return ret;
+ 			}
+-
+-			memset(mem, 0x00, pgcount * HV_HYP_PAGE_SIZE);
+ 		}
+ 
+ 		/*
 -- 
 2.43.0
 
