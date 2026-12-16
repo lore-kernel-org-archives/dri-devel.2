@@ -2,150 +2,134 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA02606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9FB606A33D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=t5WtJWfQ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=g/X9O4WE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6966010E0D0;
-	Wed, 16 Dec 2026 06:23:51 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012028.outbound.protection.outlook.com
- [40.93.195.28])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C7D5510E188
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:23:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 148DC10E091;
+	Wed, 16 Dec 2026 06:32:21 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012034.outbound.protection.outlook.com [52.101.43.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4744A10E512
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:32:14 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OU3gyPA1rw9Y9etkerxRwNsFFcXsFRo+PUgo51x3UjM4o3D3p+2eL1Z0HQP6G1AGKdhuTA2nt5SON/4UP94ociD5rR2nGnMBS5Zpg4+zI+4q2/XvMAAecBxr0I+OvPpHW3tfjBA8fgAAg3R7FPZdzWLwAnZIwHNZDzQ9zugkcljphQ8S+IDXwctDE7d0QGnIApgcvDLOkmjgFpP6xLTLeXb2RilDb1WjOEIlS3Vic1X11TX/r1Q0N88HVU5NMM8XOxJxSKbCmow3U7/62BO5zBPzc6PsN110qkFelannGt+jNoYsY44FYmq7VQl34ggtxuhaE465OrDhO2qgICak5g==
+ b=b6GqisxG4x4xF0CzNOnCULF6J25Vnvu0j2bcWUHo4ZyO67O/Gw9Z9xHcnpThKoRlQ8o8O5m8FN3EnxaHVgv8O2Ldc4IwB92iQFcfJHhe7OnFCF5AdTsbVfoy1lxC44CeOVLrti4DBAi9yvNtjpOEpTIY8J061pgiraHU/tw1FUa413D5XQyplYSP843Bf68atdFZrFRA1qPbeU2vlyYPJgr+O5heZ+nMdTpcgC5s22NiBWau17+H4CrFaakhfzIfYm/6dLmJ51uoNmljD6e2Y90vlaWfN87z6Ru6n7MdIm25mmPCo5N4312tOS6aV1R4GC3abChs7ykDBiitUp2FZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=;
- b=ZMfQ0cwdGQS//v/8I3SO68QYIk3Oq1usBN0DT9vvDqoOHsD6kUMU51usdj3MeLK6RyzFRZgBk5DLNT4DF+6yjyp0kcF+/udkq0FFtOOXAK53Zk7K3L7TACaGlJ8z6QbMnX1e5GCq6ZKAFKPeRsGdQkGtS69dvdqdL28pcDACpU13LtsdmT4soebxAYOU9CmNMjSGm1tmP527bkEki6aeOI5Vw1Vphexu7xLh8XymR8zhZ8Dyhq0Ub94XHTXGv1SleZWSSUh7ouOgJhVGG+9KB7cAKZGqlkCGKquxpaMY/td/h953XLdVa4b5SsmGGm2qcl9KtYFuK1sCrEr6mg2QIA==
+ bh=hzSCZAa9I7RQEKj70kuECCJa8q9GIRHjExh2hhM4JN0=;
+ b=kCkpDzlWsCH///ixWfKQisr7rm+KK0ENXX52C6n/FdV5GJ/SF11kYiHgC3D1nk3m8Oo/IE81CuuTGvf8YRtrKUqzIKBgsfpAi8NQlDAYL1Tc85yytLIxwcKF5fz9i4x3SQAZ4xQNesd1w1zCzB5gAqhcwd2wtMIT2kSZ5o4Mk977kSno2B9DAvK/5XcADeRcWTKDA0+/hkHUNx3iGngyw8kqBxM5ofjCNbST7nNqhsQoZVcA9bzHf3fOGqqeaDmG3T+txqlqGSEG+uPs4r1zQFfAxt84LzeB6pFg1c78G7TPxseb+jEVCq7FJdx2KuZ27Goi8JeSVkPjg3eIZyLJnw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=;
- b=t5WtJWfQo7G5pmxZjlxcs+UdNXooMyAviI/g2oeJhariTg1ZjwDutH7GXtnLscyrNeumUr1raYaPAzNhKXJ52BpWJnofW3/xtPINmSN3s8Am4cH02x1fcCG3h0I9/LMEGg2WKCRGh6clnnhjc8Vt4g7lSVJFbSuFbMb9UqIrohc=
+ bh=hzSCZAa9I7RQEKj70kuECCJa8q9GIRHjExh2hhM4JN0=;
+ b=g/X9O4WEuHs0zITCQojtCRx3NNNle/o4oY4RydJJrwJklTKTCfrfQNbjgD0erYuW4g5VWoK1ICvvNpRvY9LmMvZmSIlXYvWZX1EC2Y+HWyDRhyqGQ5fq2BEGRsFKXNDDoDaVt2nhfwI5YOSv/31cMuhHva7cTcLk3fqMa7Ibq8wgkzBrx3EZQyFEu4g1w9VzF9Yig0f3pnyi+d7qnRiYNJfACAeUvtWDIDD4w9U92pGRy1udLIAHvpeseQsIuvIONwJC2wchTcKilUB1pBWLgBwYEOrdCGz4S20sNaw02ZL70jzrOZaSDCOUrKzhS78nsrVgps8dikNgdcA0sfnm9A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by DS2PR12MB9775.namprd12.prod.outlook.com
- (2603:10b6:8:2bb::13) with Microsoft SMTP Server (version=TLS1_2,
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by DS6PR12MB613404.namprd12.prod.outlook.com (2603:10b6:8:4f6::24)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 06:23:41 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 06:23:40 +0000
-Message-ID: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-Date: Wed, 16 Dec 2026 17:23:28 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ 2026 06:32:09 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 06:32:09 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
  Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5PR01CA0091.ausprd01.prod.outlook.com
- (2603:10c6:10:207::8) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+ Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org
+Cc: Thierry Reding <treding@nvidia.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-tegra@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, stable@vger.kernel.org,
+ Artur Kowalski <arturkow2000@gmail.com>,
+ Artur Kowalski <arturkow2000@gmail.com>
+Subject: Re: [PATCH] drm/tegra: gem: Fix mmap of arbitrary physical memory
+Date: Wed, 16 Dec 2026 15:32:05 +0900
+Message-ID: <Eo7puitFSwGNra8ShXie0A@nvidia.com>
+In-Reply-To: <20261128-tegra-drm-sec-fix-v1-1-81b9ef6d3185@gmail.com>
+References: <20261128-tegra-drm-sec-fix-v1-1-81b9ef6d3185@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: TY6P286CA0014.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:3b8::12) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS2PR12MB9775:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5cb8b5ef-c02e-441a-0212-08df5b3d206c
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS6PR12MB613404:EE_
+X-MS-Office365-Filtering-Correlation-Id: c3732bcc-4516-47f1-1a16-08df5b3e4fb1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|7416014|23010399003|376014|5023799004|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ateIzTVW17atdJQsOuW20OAtbMGQnFsA+7dr8SY5orx4RagUjhM5/5k7nKw/XX8RGFcdneqp6fYlXK5NgP3TFLBK1fG7427D60/L5a6JFTIykjaM0Sm+VSRi3eziNbjiHE7mI7ryDSBwHOvFOq8duDl5uuoZHpGWIk/31PW9KAF8S+SgwjmPSP5cmmesrR+o0/kTgVFNXl/8Iow5tlWxr+h8HViD7hFjZfx+9fUNvSKhWkLaP0l30K8Pv1UatMeh81bvZrqcIWnDHMSdeGiIJMN59kxpZEIbY/Vz/pBf7cUPvH+TwzxHLwwHZCbl1gYfbE775wHbMm/KCl7NIL9LGbId8gD51RtXNY/Q048SGw1xy1xdx9tEpLofIw4glKuL1nWu+6xV4lV+toRi+bHWqiPBjnasifo38lD+J0VSD9eDiRr8ggWKIuu/R1t/Sumk+ybNm9YLKfSHLd6cR60OaoaonT9QO+MqXgEis0m+ei5HSetmDS8SHG6zBwkKHePLUy9SuYAvKqOEHDBxOlD2Z5vgLqUuoIOjk5ERKZXPtXtCaTR9IoKFhs7oFr13pOariRKnkrDYGuGfq/YMU+0gFzC+xrYOOhR1gpMW64e4LQawZ3OWU//jJOiyqRkOY0956POlznyXOjmT0RuTMaTeH0ONQNjG4I7gquFOkxkXyQM=
+ ARA:13230040|10070799003|1800799024|7416014|366016|376014|23010399003|56012099006|11063799006|6133799003|3023799007|921020|22082099003|18002099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261009223027099003|261102123227099003|261102130727099003|10067099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: unRAx1EVQPZ5/BpvjAW/Ny3UDA34y0V76dXPCx8c/r9I912IUAdxYfmPODQctDMYbRq0iVICuUBiHd+QdOrGb/BOC2vewP0ryHnnfDMgzSfB/6MRAU5mZziKxdSs2YW8cC3RejXVpsvjL51Rg/FrKAP4o2I+J+bJUh6JFOniPWAzmaTk3ZO3R68DI2VnI7otIrH8KiMF813lP48S7D3jSmmdE8g4nKKfJeZVrOoidZrpctP5QKbkIeHT1leUByEW52VoHtnEhYqSD2S3F1+oBt6vYy8Ddtvvd2DlJRTaXbt74WowPz6Z8jb73Yh9tkNVggYE4XNls2U28Z/ds1xtkLPS/P6/ndWxe0WvW/Aw+/nrP/dwmbcBwYLYRTG20HHQoYrNe50C5shNB6B2d2tg6PTEvMzPHn8Ee4XnxWly+MdT/0gpF5TCPJZToL5CTe7OXuvatmmePByp59KrzKpZjsP/iD8BVr62RX3A06HjJgT+jUjVDc5zfcuamQbmoQvkjOcZoecA+ZJDQG4l86cs2Ei3Byy3nAmi+z8mG7H/BBszzizK3aPWWj0aTQaMxwwDBooApTVhGETpkjvlI+Jbj36czd9Jnq3/+8fJKY7CtGSTVqakrC/06WOH+Qm6hkUIVz+0t8WgPbUQuZlm27w9o6+sF7kA3zIUnghOMYm9merpKkaEL2XAbKVxWA8VOwEOYOj22fptzcWWO7y+c6omSw==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA1PR12MB999228.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(7416014)(23010399003)(376014)(5023799004)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);
+ IPV:NLI; SFV:NSPM; H:SJ2PR12MB9161.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(10070799003)(1800799024)(7416014)(366016)(376014)(23010399003)(56012099006)(11063799006)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261009223027099003)(261102123227099003)(261102130727099003)(10067099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0tDeHZGSnNtS2FXc0QwcGt4VEVJbkVKSzRYS2hkYTVwNjBtOGhQNVRaUUdV?=
- =?utf-8?B?ODRGYUF0Smpqd2h6MEE3TFNzTlFXa1FtVnJCS1ltRVgyRTlNSkdTN2hOd3dZ?=
- =?utf-8?B?cXViM1Z6UitqVUdtNHVwVVhBUU52Ni9WQkF6aVRCVVMrdUhqd2ltc1NCc1hP?=
- =?utf-8?B?N0NkL2E1S21nbk5PU0pVOWJvWUJXaWNMMW9NOG1uM3VIam04MGhWS0V1cndS?=
- =?utf-8?B?ZHcwdDFLbWNVem1TTjhJQkl2RFA5TEQvcXFaUTRiWE9iUjBoTlp6NTR5d2tH?=
- =?utf-8?B?UXU0NU5ScGk5Ymc0UGFMelo0WDVNWUZTUXNMU1hSTTNnemg2MG9XSUNMek5X?=
- =?utf-8?B?S2d4RHoyM0dmalpBQSthU1VGQlBkYWNRTUpEL0NuZjVuelVUdDNVc25JLzJx?=
- =?utf-8?B?WDJaNndFSTBXRHdvbG91cEVBRytCcThobGRiR2Vzc0tDbDYrdHEwNHBHK1Zu?=
- =?utf-8?B?bkdzT0FVWjVlSVZQemJPSU1qVnI1WmVZcFVBTW01WXBBSnpHczlYTmxQeUN5?=
- =?utf-8?B?OTRRSlpMeWFVZmdyUjhpSERlYkFRNTJGdzlmZnNZRUt4blN3ZTdwcFNuVysr?=
- =?utf-8?B?bHl4N0JWMllqOVJWMHpPWFNlSXplMjJaN1hTT2ozYmtLYnBrWHJZbzNoSElU?=
- =?utf-8?B?d0NXOGdiSVlhVXpvNXZ4RHNySjM2aEExRURaaEZPbUFySmxzMUxINjhVeDhB?=
- =?utf-8?B?UlRjeFlLWlpwbnVoeDZxZ2Z6OXljZ2hNTFZZYjZJeHlxdUpKWWdYZndMT3Rl?=
- =?utf-8?B?blRCb0M4SUxiVHZIanJVbmY4dGg1bmNtU0ZOVkVKQjlHK0xSU1k5MWo1SXFH?=
- =?utf-8?B?VVJFZWpNRER6L3pobnJvbGZ2N3hRa2ROcDVEMS90S1RJMjRiVmtTcjlLUzN4?=
- =?utf-8?B?cFNHVk9XY1RXWjRUZEROSG1CNjhheDJnOE9SaXN2dG83QTRYek1ISGRBM1N6?=
- =?utf-8?B?blZXbXBMbklxYjZoV2thdWlCeFkxYnRpWDNGRkRHUEtLVlpzYWRCNTJiSEh0?=
- =?utf-8?B?bDB4KzZaZldyUXJId2hmcXk1dVRML2h4NFdvcXQ2N2IwNk5sazlndklxWUlH?=
- =?utf-8?B?b3FLdk0xTXdOa0FHRW9qM3ZKWXpiSDMwczFCOWoyOWpVRkJYZXdtVUFUNGRR?=
- =?utf-8?B?ZUpRcm12emM2NnU5c1NKd0JUNzV0Q2V6TnJnbmhicGFubUsyWnZOMGoxM0RI?=
- =?utf-8?B?UXpJaVd3bWN5MlRVTThCcHJZUWdJM0pMbjYydzF1eS85MmhIR2NoK1Z4NFZX?=
- =?utf-8?B?bGdCZ1hqNmVzWjNTTWp3QUVKQldGRDFZNFlyWWNRYTNuTGZLcm9JYXhFc2ZN?=
- =?utf-8?B?cGs0dThIL0dwaml5QUZNV01kTXhPQ0c1bkZTVjM3c3ZVWndackh5Z0NZWkF1?=
- =?utf-8?B?eGljSGtuNk1mVjRVc05GM1VLeDd1TWhlL1NRZE1nVEt0MkV4aDdPMExzWWNY?=
- =?utf-8?B?dmVQRlgrNTNodEhNeGNpL1NZYkFYSnNXVFBtTU4vdzRIM1N2VmN2L3VpRHl0?=
- =?utf-8?B?d1R4K3ZzcXNHckhDSGJuVXU0RnpoaTdhOGRTVjlTeSsrN04vdWxiOVYrT3Br?=
- =?utf-8?B?Q2JscTFZWUcyc2lqOW5vTldpQnZoVkVMenVia2ZDYU5nUlhBbFRXOStNME81?=
- =?utf-8?B?RERtRWsxK2p0cDBBS2toeFh1RlpzS1I1elVpc0lNbFpOSi9ucElkMUk0UDhm?=
- =?utf-8?B?ck9iWjdwODBZdUU5eUVIQldZeEU1dzN4L3A4aXNNS1d1WnRlcEg0VnFuZ3lP?=
- =?utf-8?B?VktOeXBJSFFYT2ZNalBaZlVhQVdhOUJtMlBsZUZpeUhoK0hMTlA0cVVJUjBv?=
- =?utf-8?B?UjgvNElqYW01NW9PZ2ZzSHdSc1ZQSDRqdlNGRHRORS8wUkQ0dFZBY1NKNWhm?=
- =?utf-8?B?THBiTVV3dmZnVnkzQXFucStJaFprRnZnbEFUVlU2SFFoZVk2MVJMOEpSZ3Mw?=
- =?utf-8?B?RHdFTGI2QWhrM25UYm43TGRwc0p0ejgvT3JBZGZyWHAweHY0aHpBSUloVE9K?=
- =?utf-8?B?Yzh3RlBZdmtTMm1sdk5GdW5UMXd5UzFLSjVVYnJ3SnIvbCtreHBIU2hWQ1pj?=
- =?utf-8?B?YTVERkJmc1loeW01ZlZaQ242YmpMYlJNdlptYi9OeHU0QnlDdzBsU2ZMeTZm?=
- =?utf-8?B?Qzk4enBoSWNZQU9SNUR6TXhWOERJdmZ5TDF1c0pmZEFQRnJJVGkycEdDY0kv?=
- =?utf-8?B?OUtGK3RqRFpBZ1F3bGdmR1d0cUgvbGt5R2Q2WnRSZmFLbmZodUg4OUtzeGR2?=
- =?utf-8?B?WlJQKzZFMkpmV1dZYlh3QVI5QmVBbjJ5eno1UlNZVDRVRGpNRDZ6QnpyOHJO?=
- =?utf-8?B?U3ZVZlY0WkExRTBka3dpY3hTYWllOTNIeitRbm15Q3hVK3FiWGoyQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5cb8b5ef-c02e-441a-0212-08df5b3d206c
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZjJ5K21xbFdNaFVNUVNFeG1peGJWM2duUW83V3ZXOUVJalZVaFhPZnB1Q0dw?=
+ =?utf-8?B?dm1OaG91R2t6TWRPWCtmZno1MHBjZTVQTkI2U0ZBNFJLZm81OHpGaE9GL1hT?=
+ =?utf-8?B?Q0hLT04wNUdSbVhlbFl4NXpERlduZVVSa1NOa1IzS3IyZmxSbFhFN2dlRndS?=
+ =?utf-8?B?dVBSL1VBZTJUbzE2QjM3WjVKOTJHVGpoSmdZUXBQL1EzV25XZEh0MTVCU1E0?=
+ =?utf-8?B?VktzcTAzNERUUDVEOFdTVWhKU2VqcFJmcms1bkRITWcrL3pyV01DdzNhaFhP?=
+ =?utf-8?B?WkZsclVZUlpkMGtBemxtTWg2bFJFTDNEbEx6ZHprZk1hZzFTeTArdGdndlE1?=
+ =?utf-8?B?RE5acEFja0dqTktBcENjcEtIcDBNRXI0elpHYjZjV1N6TDJlZkRISFlLd2t5?=
+ =?utf-8?B?YVVwUExxb0tRNnR5eHlJR2lIbGJNWkdia3cwRHlqZklDZkJQYkJES1dmbkNC?=
+ =?utf-8?B?RVpnN1hmQ2l0RW9HWisyTjlDY2lGQXlFQktwL1R4NlNtL0swTklXaldsNWVL?=
+ =?utf-8?B?VGZQSFRQMWNXcm9EajhLRGxKUy9mL3FWc05sTFJBZ1pFc1JOUEVkSVE0K21s?=
+ =?utf-8?B?ZTgrOWt2OGZsVThBVG01Nzd0cWl5SzdoUkY5WVNzNlFGcWdMajBTbmNTcFZO?=
+ =?utf-8?B?WnNiMk1xRGJQRVREY2JPWHE4anFQemduUzlycnprUnlZRDc2VFhOL3BuQUJE?=
+ =?utf-8?B?ZXZKc1NSNEpiVWY4ZEp1eDFzSEk4aHc5VlFsZlQ3bFpmL1J3eExZK1Q4djlP?=
+ =?utf-8?B?NXJPenhPWmM0Um9RMnVvMGMxVWJZVFNjcG1KZURaRTE0aWY4a01pWFZteGxv?=
+ =?utf-8?B?cjlXSi83MjJRUzBJSW1EU3JPTGJ0OHZjQXRtWGRNMFdwaUxSdHU4Z0xBaW9t?=
+ =?utf-8?B?K1N0TmZsNUk1eDZndFpvUlpLdEdiZU5FTTRoZlNwWjhmKzI4Z05OdWtoQzI4?=
+ =?utf-8?B?Y09SMExXZHNnWW9nWVcxdkRRM0c3QmNHUHg5Q0FFKzRDTmp5TU9UMlppVlFI?=
+ =?utf-8?B?T1ZNMCtoTysvcWRVOXJBSnRhZkJvbGNSUFBjbU9adWVTRTEwZlBNZkkrWmpS?=
+ =?utf-8?B?bytuT3ZkWnc4YnlRenhESWFFaHMveEVHWHdQUDZ1YXdpdjV6UlIxdVdZbVJo?=
+ =?utf-8?B?T3lHd0NYbDVEN1ZHMkJKeWo0ZTdrMk1RMjV6WW1WWUp4OEplejJNWG5qV2JB?=
+ =?utf-8?B?UTBxOFRWbnFnQmtpRWtiSU52TS9uN1RkTlQyR24zVlR1M1RQOHlxWmpkTEJ3?=
+ =?utf-8?B?aFdLZFZFQXlxNVJLV2VZNDdoN3diTnVVR1RONGluTzArSlZiMElYVUd0bXAx?=
+ =?utf-8?B?ZDQvNHBGS2FzWFhIdUJlWXFNMEJ1bXh3UWQ3akxva0pVTVdSL01LK3hoRUkx?=
+ =?utf-8?B?Y0djYWNxMGsxdnU1TVFNZGFNNDRNZ2hidW53S3hJVjliVGRheDBJbHRoaVR1?=
+ =?utf-8?B?VzZlNE5PM3VlaEYxMjRDeUFlSUpYNk1BL2l6T1MrejVpWTlzSFdqNVZJTFdW?=
+ =?utf-8?B?TWZSdGpOTWtxcGQrODhuRmRhMkYwcTNEWVA0QnFzMWtabk5Zc0EyZjFTTk0v?=
+ =?utf-8?B?ZkllS3lxRE1tYk12N3NGNTJDV2txcUQ0MDRFcFJ5aGl3K0hiOXZHc1RUMHp1?=
+ =?utf-8?B?VkJFR2ZJTElHb1RaN2Q0Zi9VbWg1b2pabWRiUHNqU2JIRWRXd01VTjUxVFpF?=
+ =?utf-8?B?a09DbDBNSkFheTZWL25keWFNcUNlb3Y3WFRHN2U0b0w1K1Z5ZS9jZTFlakxa?=
+ =?utf-8?B?bDRNcTgzelc2akJOVHMxZlVZWUpsN2xud1F1RlhkNEhBWXhRa2pYVTRDWmVz?=
+ =?utf-8?B?bGkxYnhRWTRFdDdYWks3SHhvWWhpSkd5UDhjVnlWQ3NmdlJpUHRxRW5JOHZx?=
+ =?utf-8?B?ZzNmeFc2SitJWC9QL1FGMHlrMEc2UUMrM0FTQThlYm5jNkdwYTNJRktxRGdm?=
+ =?utf-8?B?dDNnVG9Rd1RyelRzditQVlZLeTRWd1VJUWVzWXJnWW9sb2pTb3ZwbkVSa3RZ?=
+ =?utf-8?B?NExnZElEQ2dDbk5IM25YUDJZb1FNbFplVDAyWE96TTVXRE1Oc1VqSHFqcXlh?=
+ =?utf-8?B?Tjg0dDN0K2NwSXhhQUE4TU5mdDRUMVltU0xINmwreHFvMEk2blk2b3ZJWUxH?=
+ =?utf-8?B?OTdnQ0x4bHRXU2hNVlJYWGhqa2M1TFRrN3lMQlZjZ3BKbjJTUGZJby9ZbVF6?=
+ =?utf-8?B?SWQ5djBaMnU5WkgvZ1NuRHpGbjhRNEJQYTJWaVlZejk0WncyMWVTQnFFSTlk?=
+ =?utf-8?B?akg5SDhIbnZmR3hXU29iRUZXSzVMYU85clgxMUNtaWdBRGc5SktISk4zZmND?=
+ =?utf-8?B?dFZPSUxXZjdKc0FsYWphcktFTkRiSWtCb2RtYmFpZEZDbEFwY1U1eEY2YVha?=
+ =?utf-8?Q?9vhEZIza14qMRF0tbwGOldI8Q0lIDvhIB5KKKpCjgGrTy?=
+X-MS-Exchange-AntiSpam-MessageData-1: +tBjJtTiS68+OQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3732bcc-4516-47f1-1a16-08df5b3e4fb1
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:23:40.8042 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:32:09.5518 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0GsLvlyyIEYpWUtg1qocClZhwsXz96WXi5UfJdRmX46hUIiaUGkJy+ZvOnZCikgNX7yk8/w1y/JLgr+azZh/jA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9775
+X-MS-Exchange-CrossTenant-UserPrincipalName: kFe+7NEW/syaU9ECnmBzGk9m9Ke+AWQmLeN1KbMjFCr+pTLyXRIsOFs5iyAroM8p+W1J4Bd1FdRfJtUxElOC+w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB613404
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -157,194 +141,123 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
-> CoCo shared memory may need to be allocated and transitioned in units larger
-> than the requested object. Before this change, users handled the resulting
-> capacity as follows:
-> 
->    User                         Rounded capacity reused
->    dma-buf system heap          no
->    DMA-direct                   no
->    regular GIC tables           no
->    small GIC ITTs               yes, through a gen_pool
->    early SWIOTLB pool           no
->    late SWIOTLB pool            yes
->    persistent dynamic SWIOTLB   no
->    transient dynamic SWIOTLB    no, one mapping only
->    atomic DMA pools             yes, through a gen_pool
->    restricted SWIOTLB pool      no additional padding
-> 
-> Improve the early and persistent dynamic SWIOTLB pools. They already own
-> and transition backing rounded to the shared granule size, and SWIOTLB
-> is itself a suballocator. Advertise the rounded extent as slots, size
-> the slot metadata to match. This makes the extra capacity available
-> without reserving more backing memory.
-> 
-> Record the rounded capacity for buddy-backed shared transient pools too.
-> Keep the original suballocation size for non-blocking shared transient
-> pools, which allocate from the atomic DMA pools.
-> 
-> With pool start and end recording the rounded backing extent, use the
-> recorded size for memory transitions and freeing without aligning it
-> again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
-> suballocations are returned using their original size.
-> 
-> Do not attempt the same optimization for dma-buf, DMA-direct or regular
-> GIC objects. Those allocations have independent caller-visible sizes and
-> lifetimes. Reusing their padding requires a shared-granule suballocator
-> with reference counting, per-object mappings and accounting.
-> 
-> Note:
-> For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
-> already multiples of the 256 KiB IO_TLB segment size. Consequently, the
-> rounding does not change any runtime values on current CCA systems. It
-> instead makes the code express the intended invariant that pool metadata
-> describes the complete shared-granule-aligned backing allocation.
-> 
-> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+On Sunday, November 29, 2026 5:48=E2=80=AFAM Artur Kowalski wrote:
+> __tegra_gem_mmap() has no handling for imported dma-bufs: this driver own=
+s
+> no pages array and no CPU mapping of it (bo->pages and bo->vaddr are
+> NULL), and on a platform where the Tegra DRM device is not behind a
+> driver-managed IOMMU domain, bo->iova is left at 0.
+
+Please first describe the concrete problem that we have and then how we=20
+fix it. Further exposition can be in subsequent paragraphs.=20
+
+>=20
+> Such a buffer falls into the !bo->pages branch and is passed to
+> dma_mmap_wc() with a NULL CPU address and iova 0. On a no-IOMMU
+> configuration
+
+gem->dev->dev points to the DRM virtual device, so in fact this is=20
+unrelated to IOMMU.
+
+> this maps physical address 0, and the following gem->size
+> bytes of unrelated physical memory, into the calling process. The
+> mapping is created writable, so a local user able to open the Tegra
+> render node and import a dma-buf (for example one exported from
+> /dev/video* by tegra-vde) can read and corrupt arbitrary physical
+> memory. On Tegra20 RAM starts at 0x0, so kernel memory is easily
+> accessible using moderately large buffers.
+>=20
+> drm_gem_is_imported() must not be used to detect the import here: it
+
+I'd say "cannot be used" -- but maybe this isn't needed at all, see=20
+below.
+
+> tests gem->import_attach, which this driver only sets when the buffer is
+> mapped into a driver-managed IOMMU domain, so it is false for imports on
+> no-IOMMU platforms -- exactly the vulnerable case. Test the
+> driver-private bo->dma_buf instead, which is set for every import.
+>=20
+> Cc: stable@vger.kernel.org
+> Fixes: 49f821919bb9 ("drm/tegra: gem: Remove premature import restriction=
+s")
+> Signed-off-by: Artur Kowalski <arturkow2000@gmail.com>
 > ---
->   kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
->   1 file changed, 29 insertions(+), 11 deletions(-)
-> 
-> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index dbeb600cbf24..2ef9cdda4d7b 100644
-> --- a/kernel/dma/swiotlb.c
-> +++ b/kernel/dma/swiotlb.c
-> @@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
->   	return DIV_ROUND_UP(val, IO_TLB_SIZE);
->   }
->   
-> +static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
-> +{
-> +	unsigned long bytes = nslabs << IO_TLB_SHIFT;
-> +
-> +	bytes = ALIGN(bytes, cc_shared_granule_size());
-> +
-> +	return bytes >> IO_TLB_SHIFT;
-> +}
-> +
->   static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
->   {
->   	unsigned long i;
-> @@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
->   	if (!mem->nslabs || mem->late_alloc)
->   		return;
->   
-> -	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
-> +	bytes = mem->nslabs << IO_TLB_SHIFT;
->   
->   	if (io_tlb_default_mem.cc_shared) {
->   		int ret;
-> @@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
->   }
->   
->   static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
-> -		unsigned int flags,
-> +		unsigned long *alloc_nslabs, unsigned int flags,
->   		int (*remap)(void *tlb, unsigned long nslabs))
->   {
-> +	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
-> +	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
->   	void *tlb;
-> -	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
->   
->   	/*
->   	 * By default allocate the bounce buffer memory from low memory, but
-> @@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
->   		return NULL;
->   	}
->   
-> -	if (remap && remap(tlb, nslabs) < 0) {
-> +	if (remap && remap(tlb, aligned_nslabs) < 0) {
->   		memblock_free(tlb, bytes);
->   		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
->   		return NULL;
->   	}
->   
-> +	*alloc_nslabs = aligned_nslabs;
->   	return tlb;
->   }
->   
-> @@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->   {
->   	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
->   	unsigned long nslabs;
-> +	unsigned long alloc_nslabs;
->   	unsigned int nareas;
->   	size_t alloc_size;
->   	void *tlb;
-> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->   		swiotlb_adjust_nareas(num_possible_cpus());
->   
->   	nslabs = default_nslabs;
-> -	nareas = limit_nareas(default_nareas, nslabs);
-> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
-> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
-> +					     remap)) == NULL) {
->   		if (nslabs <= IO_TLB_MIN_SLABS)
->   			return;
->   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+> I've seen drivers handling this case by forwarding mmap call to the
+> exporter, but its non-trivial so I'm leaving it out of security patch.
+>=20
+> Patch has been made with help of AI, hence, per security-bugs.rst I send
+> it as public. I have working reproducers.
+> ---
+>  drivers/gpu/drm/tegra/gem.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
+> index f76af733ea79..3ed9e8918e57 100644
+> --- a/drivers/gpu/drm/tegra/gem.c
+> +++ b/drivers/gpu/drm/tegra/gem.c
+> @@ -581,6 +581,19 @@ int __tegra_gem_mmap(struct drm_gem_object *gem, str=
+uct vm_area_struct *vma)
+>  {
+>  	struct tegra_bo *bo =3D to_tegra_bo(gem);
+> =20
+> +	/*
+> +	 * Reject mmap of imported buffers. Don't use drm_gem_is_imported, it
+> +	 * always returns false on platforms without IOMMU (e.g. Tegra20).
+> +	 * Without this check such a request reaches dma_mmap_wc() below
+> +	 * with a NULL CPU address and bo->iova, which is 0 on platforms withou=
+t
+> +	 * a Tegra IOMMU domain, mapping unrelated physical memory into user
+> +	 * space.
+> +	 */
 
+The full story isn't needed here, a reader in doubt can check the git=20
+history.=20
 
-The loop is trying to allocate 2 times fewer memory on every iteration but swiotlb_memblock_alloc() bumps the nslabs to the granule size if the requested memory for nslabs is smaller than cc_shared_granule_size()). Hardly possible in the real life I suppose (although I am considering making cc_shared_granule_size() return 2MB on AMD) but confusing, do I miss something?
-
-Thanks,
-
-
-
-> -		nareas = limit_nareas(nareas, nslabs);
->   	}
->   
-> +	nslabs = alloc_nslabs;
-> +	nareas = limit_nareas(default_nareas, nslabs);
-> +
->   	if (default_nslabs != nslabs) {
->   		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
->   			default_nslabs, nslabs);
-> @@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
->   	io_tlb_default_mem.nslabs = 0;
->   #endif
->   	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
-> -	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
-> +	tbl_size = mem->end - mem->start;
->   	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
->   
->   	if (io_tlb_default_mem.cc_shared) {
-> @@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
->   	    dma_free_from_pool(NULL, vaddr, bytes))
->   		return;
->   
-> -	if (cc_shared)
-> -		bytes = ALIGN(bytes, cc_shared_granule_size());
-> -
->   	/* Intentional leak if pages cannot be encrypted again. */
->   	if (!cc_shared ||
->   	    !cc_make_private(vaddr, bytes))
-> @@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
->   		tlb_size = nslabs << IO_TLB_SHIFT;
->   	}
->   
-> +	/* Account for granule rounding in buddy-backed shared allocations. */
-> +	if (mem->cc_shared &&
-> +	    (!dev || gfpflags_allow_blocking(gfp))) {
-> +		nslabs = swiotlb_align_nslabs(nslabs);
-> +		tlb_size = nslabs << IO_TLB_SHIFT;
+> +	if (bo->dma_buf) {
+> +		drm_gem_vm_close(vma);
+> +		return -EINVAL;
 > +	}
-> +
->   	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
->   	pool->slots = (struct io_tlb_slot *)
->   		__get_free_pages(gfp, slot_order);
 
--- 
-Alexey
+I think a more robust way to fix this would be to change the if=20
+conditions to check for the data that is relevant to that path, like=20
+e.g. tegra_bo_free does:
+
+	if (bo->vaddr) {
+		// ...
+	} else if (bo->pages) {
+		// ...
+	} else {
+		return -EINVAL;
+	}
+
+We can then in the future extend that with the proper imported buffer=20
+mmap path.
+
+Thank you for the patch!
+Mikko
+
+> +
+>  	if (!bo->pages) {
+>  		unsigned long vm_pgoff =3D vma->vm_pgoff;
+>  		int err;
+>=20
+> ---
+> base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+> change-id: 20261128-tegra-drm-sec-fix-3598acf641bd
+>=20
+> Best regards,
+> -- =20
+> Artur Kowalski <arturkow2000@gmail.com>
+>=20
+>=20
+
+
+
 
