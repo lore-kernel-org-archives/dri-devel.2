@@ -2,93 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289A0606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61A2606A321
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=R3KtPWUG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WAKMi7IN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 698661123CC;
-	Wed, 16 Dec 2026 00:01:43 +0000 (UTC)
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com
- [209.85.210.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 429601123CE
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:01:37 +0000 (UTC)
-Received: by mail-pf1-f175.google.com with SMTP id
- d2e1a72fcca58-8e8f515955eso962051b3a.1
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 16:01:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797379297; cv=none;
- d=google.com; s=arc-20260327;
- b=DGxecWo6utkyH8JIQpSfGCi/wM3LZxuitxl8CG6vEwoS476fCnEfmH6zPGnl42SteP
- 2b5h3pyHbP0WSrZJz1VUDbnAD3Y56nVN6XT1r5ETv7cIwS7L0GnRT46UV+/djm+u2ALO
- wSUvuzgxD1ujIB/MG9I23bZC6/+LzkgFNY55c91C/BLBbTllyJVSmo2lOvtnmsEa27xw
- SPJUcXmxxY3LsmJ/ZG3vi9uGWb8lKFgiDzUZDIxf5K/9psExr2dt/+CSrGEXLWPA1Zck
- qy4LYccHBRBYw8OqOuikYokmaIcSAIqQMFmgny5Kh+m0xidsByPUd1ClbUpK1ejzPwyf
- c1Dw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=98v5+oDInxkR5S6id0VwLg9oz96j9UbtsKCBepGTv5c=;
- fh=otET4i0pSPJg7TVd1TeNARtHJMJlx4hnPFgk/0aaElM=;
- b=ikvvmq4JbUjU83uKbbbmA0LqUJcnWZVhGCpz7TXVcnbmAwH7EKrfNqViHGzqOJe9UN
- a9Muz2Qs/S3P4GhZu+HcGCMLh1Rc3bsVxpR1AAgGx61RX51I7Yi+NFHwtlVjypGQy0dr
- 6RoSq48BqL+Ja/SJoCOsbWzCeI9luaIwKX6AbRJZPEzITEzTOX14+Jk3fKhj4y3OKrGp
- hrBYX0dhCkXQ3ysTAHTJGfBjJlb7ab25hKnPdu1yZtm9tcu3NgjXKSpOYrSRTqJSuBCB
- 5uderyBs5TpRPaDjg/KAy8nKwY/dPTYpvOJGrJLDzNKIWjetPIrueeRZKm6xmlrCekMS
- hZNQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 44C401123CA;
+	Wed, 16 Dec 2026 00:03:09 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6FA0510E35B;
+ Wed, 16 Dec 2026 00:03:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tle.id.au; s=google; t=1797379297; x=1797984097; darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=98v5+oDInxkR5S6id0VwLg9oz96j9UbtsKCBepGTv5c=;
- b=R3KtPWUGB4cO+dppAxCHFHZhEirj7vJHL07ynf9H5ph31ObPxWP5Xrnc5t1oh0LfJU
- 8dZUOl7jAy6YeffwR6Lk5fZbFq1cB1MsHPWu322GnUpzT+BlrOIbmZ9Ncm/G+aSetm8i
- RLmyIb45F2x3BDYaTR0YqccB+PLKVpxtOczynm9dGpP+ZfoAutPDU7h6tSGyECNPTv7q
- tELRrngoeNdR4d3MVufdOrJ8mtp3VyNDM5Y/r5GuFowCR7+7QlhezpzByuafVTMFMKKN
- mT56Lo+4CfWoLZh0/bMJt6BvEQW7X1tboJgBGIQpIwcq8G/AcKgipDoX0lyXCtPJRHwa
- 5EtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797379297; x=1797984097;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=98v5+oDInxkR5S6id0VwLg9oz96j9UbtsKCBepGTv5c=;
- b=v6KIYa8UXMRM7nxpjpnO0DPfDt2lmrrXcMF4iFuuXxSO01wTmtgyw3RwejAhnalRln
- 6aH3EaN+7vYLQNc11NF6SKjAVKXe1SSf9ss3gWPln9AO5fTB+nTMjiVEMBXZue5SM6eD
- j7IQYEoMVq7R3Kj0Dsf+SE+NiCii0VBeO/H6c4W1K0IWsxSfxkEC1A1/2SyPWeFYJb3h
- s2gAWOvcrlsQeQhh6I7cn8+nf0tk9gZUT0wiX3ZZjpq0xMijiWl2l3Usu3Docg3ACWCg
- 0+maZsbliFSoi5s+a3EQ4HKCEM6E090ZSQUJQq9/KN30IWnu1anNGvbYMSfrDQG4bdt6
- jsjA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFDl8L08w2ZvC9PC/CpfZw+4mgiTb0CgIoFXPtI9AI7jDF9gbyv7FL7BdITO+18fs2EM7DffWW/v5s=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE7LA7QRilgOX2oyUBfmK6i/YYYKZHOc5bAMjFEsXCLSckRrG4Y
- Twxr1d/BLSMG1LB9uWqjIR6rPxu5Z/FMYK4HaEHOVVc4rfF3sG8AUdpB/xVrHq0X/LbOSdXCu/h
- 6lb4hn8LmGRXj25ITO77gLCLygMm+NryxbUuhpAew479b602eR4F7gbJfLFy6
-X-Gm-Gg: AZFdTZfvmiNUQacFiNMs19xmUGpNQ7PKheW7qiXqsQmXzfRVN5AeQzgETmPytmKBEGn
- fKNU/HBHY3pzbZfZEEeiunFxHnB4NnMfcFp9Y5UxMFrahqg7vJFBm+7tU7DzPUOLKUsEDBd+qB6
- LKarwphDQINkqTAaIahM8xwMKCBtTM8uCPZppDuz9NNI/J2QoFCS2xq1Q1tZvoBQl67ZelXGCtA
- /qcKriUEXVxutYR1ZTDBbr5iPJuqmoBkmT+awE2m07PUwrAszgGnUI3ofJWGNw6GPlseU5ulyBI
- OjIFnqoQM3wWfGtUkVm7oP3CKKCd9J0z3bcifgVF28J5qPGFynZ/R9uzsaruENkPl0Q5Aoq69SA
- zj4IDsrsNDjZ4ncxN9nPIN01uryfEo65eDiRjo/0v5Vy0CuSjVTlhWLw/iKsuiI+hbMaNJ++eqI
- mvAgXCW3Upai7aR4ZjYHlzg9RkLMCgjv/qWiG/27KxGoubbuNx
-X-Received: by 2002:a17:90b:3d8f:b0:3b1:bee2:223d with SMTP id
- 98e67ed59e1d1-3b9461b920fmr821425a91.53.1797379296478; Tue, 15 Dec 2026
- 16:01:36 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797379383; x=1828915383;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=nADsbeKDBGeUUs+kvKSrn10HY5Nzdz8JbtHFWRi29jg=;
+ b=WAKMi7INBkBbX25JwTqJOuJjjeZfAdZVds6yNmw3c2Pm0g9waukH/XLE
+ 8pi70NcQJCedKHLi80+nVI3/R9lx471p0DoJeNG7n9ChUnivRSAJ6EqOx
+ Rsv8AR4/VjJl219c9qer8puv4t4DKytP97B+fk1Njs4iJUtIj9E2A++AH
+ uOM/t3btm3U+wg15tdzAODaT1OFwbDfIf8oTNNyDvU8i4M9/OkKidDWhJ
+ 2U900iGw2xoZsSNrK76Rnqn7YfXWVL9MYNMbuA6lX1KI9PnMtwxjjRBZB
+ eQYlIUGIw0fQ4kb4p+djvMSSwcH9gQda7GWmhNvi7s9FsT3wNjtY8gFkP g==;
+X-CSE-ConnectionGUID: 3biAQKQdSgW7vWYb6VL59w==
+X-CSE-MsgGUID: cPZA+1w3QSWDtG7uyTdW1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6424889"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6424889"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 16:03:02 -0800
+X-CSE-ConnectionGUID: 691YrbTdQ1iwst8INoHDlQ==
+X-CSE-MsgGUID: 51feQ7IWR72Ra0Je8KpAFA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="16963258"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.187])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 16:02:59 -0800
+Date: Wed, 16 Dec 2026 02:02:55 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: andre@nadox.se, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+Message-ID: <ayHVL1xZ4MGd1wvF@intel.com>
+References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
+ <ayFwANyYfKsZjL6X@houat>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215233933.51378-1-8@tle.id.au>
- <sashiko-outbox-271636@kernel.org>
-In-Reply-To: <sashiko-outbox-271636@kernel.org>
-From: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>
-Date: Wed, 16 Dec 2026 11:01:25 +1100
-X-Gm-Features: Aa3M54r_0VhRlIxK-Dd7sj1-8pmk6fSszTiqtLJFCvsGDL3UDFceFyFGmAP-Xx0
-Message-ID: <CAKS5YXSNdKeP-Wvw88fmioR9gRZshZGKYROJFWak6JXXc4EDxg@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/amdgpu: don't unload MP1 at shutdown on PowerNV
- before SMU 13
-To: sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="0000000000007e56e00662b4fa6c"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayFwANyYfKsZjL6X@houat>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,197 +73,67 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000007e56e00662b4fa6c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Tue, Dec 15, 2026 at 05:54:15PM +0100, Maxime Ripard wrote:
+> On Tue, Dec 15, 2026 at 12:09:50PM +0100, André Jerleke via B4 Relay wrote:
+> > From: André Jerleke <andre@nadox.se>
+> > 
+> > If "max bpc" changes, connectors_changed gets set, and that always
+> > causes a full modeset. i915 and amdgpu compare the old and the new state
+> > and skip modesets that aren't needed, but they only clear mode_changed,
+> > so it doesn't help in this case.
+> 
+> Then it might be what we need to fix.
 
-Agreed. Aldebaran resets over the normal mailbox and does not return
-early in smu_disable_dpms(), so it belongs with SMU 11 here. I will
-exclude only the five MP1 versions in the next version and update the
-comment and commit message.
+connectors_changed really was added just to differentiate routing
+changes from other updates. The naming wasn't great though which
+probably has lead to people misusing it for other things as well.
 
-On Wed, Dec 16, 2026 at 10:48=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+The idea was that connectors_changed only gets flagged for things that
+really need a full modeset, while mode_changed (another bad name given
+how it gets used these days) gets flagged for things that nominally
+require a full modeset, but the driver may be able to optimize away.
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/amdgpu: MP1 < 13.0.0 cutoff excludes Aldebaran (13.0.2)
->   on OPAL shutdown
-> --
->
-> commit 1e40aa0a451c27f69b20c7885fe8ca7a35f9b03f
-> Author: Trung L=C3=AA <8@tle.id.au>
->
-> drm/amdgpu: don't unload MP1 at shutdown on PowerNV before SMU 13
->
-> This commit skips setting PP_MP1_STATE_UNLOAD in amdgpu_pci_shutdown() on
-> PowerNV/OPAL systems for GPUs with MP1 IP version below 13.0.0 so the SMU
-> does not refuse a MODE1 reset after a warm reboot without a PCIe reset.
->
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> > index 9c14008720063..197fa65f8b0c2 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
->
-> [ ... ]
->
-> > @@ -2595,6 +2599,25 @@ amdgpu_pci_remove(struct pci_dev *pdev)
-> >       pci_wait_for_pending_transaction(pdev);
-> >  }
-> >
-> > +/*
-> > + * PrepareMp1ForUnload leaves the SMU waiting for the platform to rese=
-t
-> the
-> > + * GPU. Where the firmware does not reset PCI devices when the machine
-> is
-> > + * restarted, the SMU is still in that state when the next kernel
-> probes the
-> > + * GPU, and before SMU 13 it then refuses the reset that the driver
-> needs.
-> > + *
-> > + * SMU 13 and later are left alone: they rely on the unload to disable
-> their
-> > + * DPM features, and they request the reset through the debug mailbox.
-> > + */
-> > +static bool amdgpu_skip_mp1_unload_on_shutdown(struct amdgpu_device
-> *adev)
-> > +{
-> > +#ifdef CONFIG_PPC_POWERNV
-> > +     return firmware_has_feature(FW_FEATURE_OPAL) &&
-> > +            amdgpu_ip_version(adev, MP1_HWIP, 0) < IP_VERSION(13, 0, 0=
-);
-> > +#else
-> > +     return false;
-> > +#endif
-> > +}
->
-> [Severity: Medium]
-> Does the < IP_VERSION(13, 0, 0) cutoff miss Aldebaran (MP1 13.0.2)?
->
-> smu_disable_dpms() returns early only for MP1 13.0.0, 13.0.7, 13.0.10,
-> 14.0.2, and 14.0.3, and only those five use the debug mailbox for MODE1
-> reset.
->
-> Aldebaran (MP1 13.0.2) does not return early in smu_disable_dpms(), sends
-> MODE1 reset over the normal SMC mailbox in aldebaran_mode1_reset(), and
-> still sends PrepareMp1ForUnload in aldebaran_set_mp1_state().
->
-> On a PowerNV/OPAL warm reboot without a PCIe reset, Aldebaran will still
-> unload MP1 at shutdown without a debug-mailbox reset path on the next boo=
-t.
-> Should this check exclude only those five MP1 versions and update the
-> comment and commit message accordingly?
->
-> --
-> Sashiko AI review =C2=B7
-> https://sashiko.dev/#/patchset/20261215233933.51378-1-8@tle.id.au?part=3D=
-1
->
+Having two flags that basically do the same thing doesn't make much
+real sense. So I'm thinking the cleanest thing would be to rename
+connectors_changed to routing_changed and only set it for routing
+changes in the core/helpers. Or if people want to keep some kind of
+"some state changed on the connectors" flag for whatever reason
+then just add a separate routing_changed flag.
 
---0000000000007e56e00662b4fa6c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Also I don't think drm_atomic_helper_check_modeset() should even
+be checking these properties itself, but rather it should leave
+them to the connector's .atomic_check() to figure out (just
+like we do for all other properties).
 
-<div dir=3D"ltr">Agreed. Aldebaran resets over the normal mailbox and does =
-not return<br>early in smu_disable_dpms(), so it belongs with SMU 11 here. =
-I will<br>exclude only the five MP1 versions in the next version and update=
- the<br>comment and commit message.<br></div><br><div class=3D"gmail_quote =
-gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, Dec 16=
-, 2026 at 10:48=E2=80=AFAM &lt;<a href=3D"mailto:sashiko-bot@kernel.org">sa=
-shiko-bot@kernel.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quo=
-te" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-sty=
-le:solid;border-left-color:rgb(204,204,204);padding-left:1ex">Thank you for=
- your contribution! Sashiko AI review found 1 potential<br>
-issue to consider:<br>
-- [Medium] drm/amdgpu: MP1 &lt; 13.0.0 cutoff excludes Aldebaran (13.0.2)<b=
-r>
-=C2=A0 on OPAL shutdown<br>
---<br>
-<br>
-commit 1e40aa0a451c27f69b20c7885fe8ca7a35f9b03f<br>
-Author: Trung L=C3=AA &lt;<a href=3D"mailto:8@tle.id.au" target=3D"_blank">=
-8@tle.id.au</a>&gt;<br>
-<br>
-drm/amdgpu: don&#39;t unload MP1 at shutdown on PowerNV before SMU 13<br>
-<br>
-This commit skips setting PP_MP1_STATE_UNLOAD in amdgpu_pci_shutdown() on<b=
-r>
-PowerNV/OPAL systems for GPUs with MP1 IP version below 13.0.0 so the SMU<b=
-r>
-does not refuse a MODE1 reset after a warm reboot without a PCIe reset.<br>
-<br>
-&gt; diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_drv.c<br>
-&gt; index 9c14008720063..197fa65f8b0c2 100644<br>
-&gt; --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c<br>
-&gt; +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; @@ -2595,6 +2599,25 @@ amdgpu_pci_remove(struct pci_dev *pdev)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0pci_wait_for_pending_transaction(pdev);<br>
-&gt;=C2=A0 }<br>
-&gt;=C2=A0 <br>
-&gt; +/*<br>
-&gt; + * PrepareMp1ForUnload leaves the SMU waiting for the platform to res=
-et the<br>
-&gt; + * GPU. Where the firmware does not reset PCI devices when the machin=
-e is<br>
-&gt; + * restarted, the SMU is still in that state when the next kernel pro=
-bes the<br>
-&gt; + * GPU, and before SMU 13 it then refuses the reset that the driver n=
-eeds.<br>
-&gt; + *<br>
-&gt; + * SMU 13 and later are left alone: they rely on the unload to disabl=
-e their<br>
-&gt; + * DPM features, and they request the reset through the debug mailbox=
-.<br>
-&gt; + */<br>
-&gt; +static bool amdgpu_skip_mp1_unload_on_shutdown(struct amdgpu_device *=
-adev)<br>
-&gt; +{<br>
-&gt; +#ifdef CONFIG_PPC_POWERNV<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0return firmware_has_feature(FW_FEATURE_OPAL) &amp=
-;&amp;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 amdgpu_ip_version(adev, MP1=
-_HWIP, 0) &lt; IP_VERSION(13, 0, 0);<br>
-&gt; +#else<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0return false;<br>
-&gt; +#endif<br>
-&gt; +}<br>
-<br>
-[Severity: Medium]<br>
-Does the &lt; IP_VERSION(13, 0, 0) cutoff miss Aldebaran (MP1 13.0.2)?<br>
-<br>
-smu_disable_dpms() returns early only for MP1 13.0.0, 13.0.7, 13.0.10,<br>
-14.0.2, and 14.0.3, and only those five use the debug mailbox for MODE1<br>
-reset.<br>
-<br>
-Aldebaran (MP1 13.0.2) does not return early in smu_disable_dpms(), sends<b=
-r>
-MODE1 reset over the normal SMC mailbox in aldebaran_mode1_reset(), and<br>
-still sends PrepareMp1ForUnload in aldebaran_set_mp1_state().<br>
-<br>
-On a PowerNV/OPAL warm reboot without a PCIe reset, Aldebaran will still<br=
->
-unload MP1 at shutdown without a debug-mailbox reset path on the next boot.=
-<br>
-Should this check exclude only those five MP1 versions and update the<br>
-comment and commit message accordingly?<br>
-<br>
--- <br>
-Sashiko AI review =C2=B7 <a href=3D"https://sashiko.dev/#/patchset/20261215=
-233933.51378-1-8@tle.id.au?part=3D1" rel=3D"noreferrer" target=3D"_blank">h=
-ttps://sashiko.dev/#/patchset/20261215233933.51378-1-8@tle.id.au?part=3D1</=
-a><br>
-</blockquote></div>
+link_status perhaps should stay in drm_atomic_helper_check_modeset()
+since the way to fix a bad link is to do a full modeset, so all
+drivers will need to handle it in the same way.
 
---0000000000007e56e00662b4fa6c--
+> 
+> > KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
+> > of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
+> > the output stays the same. Still, the panel turns off for about a
+> > second, right before the login screen shows up.
+> > 
+> > Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
+> > already does if the output bpc changes.
+> 
+> That's not the same thing though. max_bpc is the upper limit userspace
+> sets. output_bpc is the actual value used.
+> 
+> As far as I'm concerned, the connector did change but the mode didn't
+> necessarily. So it's not really where it should be fixed imo, if it even
+> needs to be fixed.
+> 
+> Maxime
+
+-- 
+Ville Syrjälä
+Intel
