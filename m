@@ -2,105 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D7606A322
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:05:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46678606A326
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:05:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AZPbi4pG;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z977jkLI;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AZPbi4pG;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z977jkLI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZlb8o1T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A8AD9112A85;
-	Wed, 16 Dec 2026 16:05:00 +0000 (UTC)
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8D07F112A85
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:04:47 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 0F2291F845;
- Wed, 16 Dec 2026 16:03:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437021; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
- b=AZPbi4pGqaERmLuXe4qB6+uBb6Al+zStEA/WuCBlyThCO3yh209fsfMNFNOJpsui+I1mew
- gJq/4cL6H/cgHQ3Rv7Fv5mi0bvmfhnvhG64KfSWhr0xiBo9u8YgVvHAlP+aMH0eToLyHE7
- o504+REQb6f0KQHMXu6vH/DAtPpkFTo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437021;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
- b=z977jkLIHXyIm7vJRNvJoIAoTUYqjfx/4FwXCn6wJZfFrSZTpAHw0DMmWcqGSUNP5eqYdf
- 0JRL9tb7ATjryyAQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437021; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
- b=AZPbi4pGqaERmLuXe4qB6+uBb6Al+zStEA/WuCBlyThCO3yh209fsfMNFNOJpsui+I1mew
- gJq/4cL6H/cgHQ3Rv7Fv5mi0bvmfhnvhG64KfSWhr0xiBo9u8YgVvHAlP+aMH0eToLyHE7
- o504+REQb6f0KQHMXu6vH/DAtPpkFTo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437021;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QydXODF/F1u8uBZywxCSVemEOvaBDwJRjnzUAu60L+g=;
- b=z977jkLIHXyIm7vJRNvJoIAoTUYqjfx/4FwXCn6wJZfFrSZTpAHw0DMmWcqGSUNP5eqYdf
- 0JRL9tb7ATjryyAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9B8AE13408;
- Wed, 16 Dec 2026 16:03:40 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T7
- (envelope-from <tzimmermann@suse.de>); Wed, 16 Dec 2026 16:03:40 +0000
-From: Thomas Zimmermann <tzimmermann@suse.de>
-To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, airlied@gmail.com, simona@ffwll.ch,
- shiyongbang@huawei.com, tiantao6@hisilicon.com,
- kong.kongxinwei@hisilicon.com, kraxel@redhat.com, javierm@redhat.com,
- ville.syrjala@linux.intel.com
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
- Thomas Zimmermann <tzimmermann@suse.de>
-Subject: [PATCH 6/8] drm/cirrus-qemu: Use framebuffer damage iterator
-Date: Wed, 16 Dec 2026 16:53:47 +0100
-Message-ID: <20261216160334.63561-7-tzimmermann@suse.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216160334.63561-1-tzimmermann@suse.de>
-References: <20261216160334.63561-1-tzimmermann@suse.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 990C3112A93;
+	Wed, 16 Dec 2026 16:05:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89675112AA2;
+ Wed, 16 Dec 2026 16:05:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 4424B43BA7;
+ Wed, 16 Dec 2026 16:05:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F281F00936;
+ Wed, 16 Dec 2026 16:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797437133;
+ bh=Gcrrg1PwhiX5pa2EJaqMnjuBQ10tIKXQaSJqx0b8lZI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=dZlb8o1Tl3unSzdrc54PiF8T7MQWhYR3oJBiIvxbt9loB4lXSNqZN6lgDNobl6oh1
+ IT6XMFHk7kZwMnqHWw5cVRPgBQOdhq5DcCBVPNyoq68rpMJnVXADf0wj37SmDuu517
+ qjjzrzFWsgf++4AEDbGWmvncTDQv1Y1g2RGCQPUw0HTgoPujO2QsD+8bOw1IDA+Hab
+ mie5R1+lQeIeyJbKSdxrlV/5x7Ysn2oeFhteSqle9QuH+sPcEGZLuDoOLoqPQysczE
+ U3Nw48gDBhH1N/ewXhj7m7CEwDLE/ZIAt/qtz614iF9Dlv4/qSo9L0DKs0AIGWG59E
+ Dc5V1PChJE0bA==
+Message-ID: <sashiko-outbox-273407@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] drm/xe/guc: Replace direct pause_submit access
+To: "Nicolas Frattaroli" <nicolas.frattaroli@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+ <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; MID_CONTAINS_FROM(1.00)[];
- NEURAL_HAM_LONG(-1.00)[-1.000]; R_MISSING_CHARSET(0.50)[];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; ARC_NA(0.00)[];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- MIME_TRACE(0.00)[0:+]; RCPT_COUNT_TWELVE(0.00)[15];
- FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
- R_RATELIMIT(0.00)[to_ip_from(RLqirfcw6gnbcr9a9yhi49fhi6)];
- TO_DN_SOME(0.00)[]; FROM_EQ_ENVFROM(0.00)[];
- FROM_HAS_DN(0.00)[]; RCVD_TLS_ALL(0.00)[];
- RCVD_COUNT_TWO(0.00)[2]; RCVD_VIA_SMTP_AUTH(0.00)[];
- DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo];
- FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Level: 
+Date: Wed, 16 Dec 2026 16:05:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,61 +50,142 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use struct drm_atomic_helper_fb_damage_iter and helpers when updating
-the framebuffer data in video memory. Replace the current plane damage
-iterator.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/xe: direct sched.base.running dec breaks workqueue
+  stop/start
+- [High] drm/sched: unsynchronized wqueue_stop()/wqueue_start() race and
+  UAF
+- [Medium] drm/xe: patch order after pause_submit removal breaks XE
+  build/bisect
+- [Medium] drm/sched: drm_sched_is_stopped() returns false during
+  teardown
+--
 
-The cirrus-qemu driver keeps a copy of the framebuffer data in video memory
-for scanout. It updates the data for the current frame in each plane's
-atomic_update function. When the plane damage iterator clips the
-framebuffer damage areas against the plane geometry, invisible areas
-get lost. The framebuffer data in video memory is then out of date.
+commit 925c74acfbf835e0eb5efeff3323cb372c0f7ba2
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-The plane damage iterator therefore reports the entire plane as damaged
-when the plane changes its source area. This triggers an update of the
-video memory, but breaks fast hardware panning.
+drm/xe/guc: Replace direct pause_submit access
 
-Framebuffer damage iterators solve this by ignoring plane state. The
-driver now transfers all framebuffer damage areas in atomic_update.
+This commit replaces Xe's direct write to sched.base.pause_submit in
+guc_exec_queue_init() with atomic_dec_if_positive(&q->guc->sched.base.runni=
+ng)
+after the removal of pause_submit from struct drm_gpu_scheduler.
 
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
----
- drivers/gpu/drm/tiny/cirrus-qemu.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index 0b231228bde8b..f968b3e8a056b 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> @@ -2183,7 +2183,7 @@ static int guc_exec_queue_init(struct xe_exec_queue=
+ *q)
+>  		INIT_LIST_HEAD(&q->multi_queue.link);
+>  		mutex_lock(&group->list_lock);
+>  		if (group->stopped)
+> -			WRITE_ONCE(q->guc->sched.base.pause_submit, true);
+> +			atomic_dec_if_positive(&q->guc->sched.base.running);
+>  		list_add_tail(&q->multi_queue.link, &group->list);
+>  		mutex_unlock(&group->list_lock);
+>  	}
 
-diff --git a/drivers/gpu/drm/tiny/cirrus-qemu.c b/drivers/gpu/drm/tiny/cirrus-qemu.c
-index 98664f573ff8..fe4fa3308f8e 100644
---- a/drivers/gpu/drm/tiny/cirrus-qemu.c
-+++ b/drivers/gpu/drm/tiny/cirrus-qemu.c
-@@ -335,7 +335,7 @@ static void cirrus_primary_plane_helper_atomic_update(struct drm_plane *plane,
- 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
- 	struct drm_framebuffer *old_fb = old_plane_state->fb;
- 	struct iosys_map vaddr = IOSYS_MAP_INIT_VADDR_IOMEM(cirrus->vram);
--	struct drm_atomic_helper_damage_iter iter;
-+	struct drm_atomic_helper_fb_damage_iter iter;
- 	struct drm_rect damage;
- 	int idx;
- 
-@@ -350,8 +350,8 @@ static void cirrus_primary_plane_helper_atomic_update(struct drm_plane *plane,
- 	if (!old_fb || old_fb->pitches[0] != fb->pitches[0])
- 		cirrus_pitch_set(cirrus, fb->pitches[0]);
- 
--	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
--	drm_atomic_for_each_plane_damage(&iter, &damage) {
-+	drm_atomic_helper_fb_damage_iter_init(&iter, plane_state);
-+	drm_atomic_for_each_fb_damage(&iter, &damage) {
- 		unsigned int offset = drm_fb_clip_offset(fb->pitches[0], fb->format, &damage);
- 		struct iosys_map dst = IOSYS_MAP_INIT_OFFSET(&vaddr, offset);
- 
--- 
-2.56.1
+[Severity: High]
+Does directly decrementing sched.base.running here leave work_run_job and
+work_free_job enabled while running is 0?
 
+Commit "drm/sched: Prevent wqueue from restarting during teardown" removed
+the drm_sched_is_stopped() checks from drm_sched_run_job_queue() and
+drm_sched_run_free_queue(), so stopping submission now relies on
+drm_sched_wqueue_stop() pairing the 1 -> 0 transition with
+disable_work_sync() on both work items.
+
+When a secondary queue is created while group->stopped is true (for example
+during job timeout handling), leaving the work items enabled causes three
+regressions.  Jobs submitted to the new queue still run and send GuC
+commands while the group is supposed to be stopped.
+
+Later, xe_guc_exec_queue_group_start() calls drm_sched_wqueue_start(), which
+transitions running 0 -> 1 and calls enable_and_queue_work() on work items
+with a disable count of 0, triggering the disable count underflow
+WARN_ONCE() in work_offqd_enable().
+
+In addition, a subsequent drm_sched_wqueue_stop() such as
+guc_exec_queue_stop() during a reset observes running =3D=3D 0 and returns =
+early
+without draining work_run_job or work_free_job, allowing lockless
+pending_list traversal via xe_sched_first_pending_job() to race with
+drm_sched_free_job_work() for a use-after-free.
+
+Should Xe use a DRM scheduler helper that keeps sched->running and the work
+item disable counts synchronized rather than mutating sched->running
+directly?
+
+[Severity: Medium]
+Does updating Xe in a separate commit after commit "drm/sched: Prevent
+wqueue from restarting during teardown" break CONFIG_DRM_XE builds and
+bisectability?
+
+That earlier commit removes pause_submit from struct drm_gpu_scheduler
+without updating guc_exec_queue_init(), so CONFIG_DRM_XE fails to compile at
+that commit and cannot be backported standalone via its stable tag.
+
+Migrating Xe off direct pause_submit access before removing the field (or
+combining both changes in one commit) would keep the tree buildable at every
+step.
+
+[Severity: High]
+In commit "drm/sched: Prevent wqueue from restarting during teardown" earli=
+er
+in this series, can concurrent drm_sched_wqueue_stop() and
+drm_sched_wqueue_start() calls race on sched->running and permanently wedge
+the scheduler?
+
+In Xe, guc_exec_queue_timedout_job() schedules xe_gt_reset_async() (which
+runs xe_guc_submit_stop() -> drm_sched_wqueue_stop() on gt->reset.worker)
+and immediately jumps to rearm calling xe_sched_submission_start() ->
+drm_sched_wqueue_start() on gt->ordered_wq:
+
+CPU0 (gt->reset.worker)           CPU1 (gt->ordered_wq)
+drm_sched_wqueue_stop()
+  cmpxchg(&sched->running, 1, 0)
+                                  drm_sched_wqueue_start()
+                                    cmpxchg(&sched->running, 0, 1)
+                                    enable_and_queue_work(...)
+                                      <-- WARN_ONCE: disable underflow
+  disable_work_sync(...)          <-- disable =3D=3D 1 while running =3D=3D=
+ 1
+
+Because there is no mutual exclusion around the state transition and
+disable_work_sync() / enable_and_queue_work(), work_run_job and
+work_free_job end up with a disable count of 1 while sched->running is 1, so
+subsequent drm_sched_wqueue_start() calls return early and the scheduler
+stays stalled.
+
+Concurrent drm_sched_wqueue_stop() callers also race: if CPU0 transitions
+running 1 -> 0 and blocks in disable_work_sync(), a second caller sees
+cmpxchg return 0 and returns immediately while work_run_job or work_free_job
+is still executing, allowing guc_exec_queue_stop() to walk pending_list
+locklessly while drm_sched_free_job_work() frees jobs (use-after-free).
+
+[Severity: Medium]
+Also in commit "drm/sched: Prevent wqueue from restarting during teardown",
+should drm_sched_is_stopped() check atomic_read(&sched->running) <=3D 0
+instead of !atomic_read(&sched->running)?
+
+During teardown, drm_sched_fini() sets sched->running to -1 and leaves it
+negative, so !(-1) evaluates to false.  Callers such as
+xe_sched_process_msg_queue() then treat the tearing-down scheduler as active
+and can still queue work_process_msg, while drm_sched_job_is_signaled() can
+trigger a spurious WARN_ON(!drm_sched_is_stopped(job->sched)).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm-sched-=
+fini-race-v2-0-ca8319d70f99@collabora.com?part=3D2
