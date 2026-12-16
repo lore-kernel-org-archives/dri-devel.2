@@ -2,45 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C67606A334
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:22:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E827606A336
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlp+ROsa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9u+k/IH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D5861126F9;
-	Wed, 16 Dec 2026 10:22:05 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 57379112702
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:21:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8458E112723;
+	Wed, 16 Dec 2026 10:27:35 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9DB20112713
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:27:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 75BAA601EF;
- Wed, 16 Dec 2026 10:21:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07F71F00936;
- Wed, 16 Dec 2026 10:21:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 85CB741855;
+ Wed, 16 Dec 2026 10:27:29 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797416849;
+ b=KAOQphoSuJmlqZXJZ7TOEs9SwgefLde5iXZoeU2S8CvEGhyPSwvR/mvd3KUKpwR/C7It
+ JP9NA+ve/AWP97AJGx9MyleY3jgnsQjjIbrFjnveb1VXD8f8zXig88cGJjdmSrU1cQ7RZ
+ RY2kGfLXWYKxZCktDsWTkZl0vYPUbBLmQcqLWuErP+EaFC6ef2PunHt0IXhq0RL6/Iij/
+ Fet1khtyYxLRvJp94KYmIa3D3102bvSjRWN8kFqVRt67/WhE+w0mcrFjVW/W408jsEnfb
+ 3mX157D9uq139Q11qQkyD8GY0Ipup6fcPhlqdG+bVxmOooNguea5Dus9gCZmwbePWGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797416849;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=EFNZ+/Ma+sifC7V6mqf7vONRJ5e3HP8oKwO74nMhSWQ=;
+ b=V23ax8K++XBe81e+TtpUrY25oSkIomiUJ+c9BRgrR+jAdLVcx19WmO23HvyxwqJ7Je0R
+ fWkF63cH1vnVye786nwsL9q0KEMLkUm+rbhSOg/UcJ1kycTPSXT4VGZCCVPkaUZh3kq6o
+ iznO2D6FBA0DCHpHZ3Xjx+lUAfOLd9PXuM2UHeCbJ9zuLOzMguUyp+mmaS8tfbx+Iwmvu
+ zazRWpZ/axK5U7X8h/RMf8sbt8qoaALpaTn4IPXRUrK4orkKBDgS0ekVJiXKUTEYbNk5P
+ ALFQFcXo7oeQKTVHEBctNIOGbhNT8yMmgd5moI15EWA+FB3ryJc+PTanFYalp4c3VpA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id DE3C01F01566;
+ Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797416518;
- bh=6vAdC/vIQrJUidgKOS1OPCQBkmtTAzFtY8ODQEgnKtk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Nlp+ROsal+H0dozAxav2zKBsvDQUdTpt5v10DUEKucX4+ICmh7KmO5/dDTWSCfPpq
- odqcVIqEf9o1KDHbVWl+BktC29J+vfHE91Y0VZHcMUlPodm2X5Uxo4JJkyFWxxBpnt
- 5udGo2Q87s/tbd3xOrxlAiyVdcCPWfU95gclmPG+JnBXGjsixUFgRAcFO2LBZU8OOt
- NgXIWQEBSuLmhYuPSLjTLBlu1QoQ3y6YO0w7TfIRTfWhguuJO8SozvpZz4SjX9k+kV
- 62q/LxB+EVG7fdOXkMO1MpHVReVIBRvq6S6m34+4Txd+e9/l9xjvwlyGClVnlukt5c
- 7Eo3/7OBOjAGg==
-Message-ID: <sashiko-outbox-272737@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB
- on 32-bit NPU SoCs
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216095343.2504526-12-midgy971@gmail.com>
-References: <20261216095343.2504526-12-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797416849;
+ bh=EFNZ+/Ma+sifC7V6mqf7vONRJ5e3HP8oKwO74nMhSWQ=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=C9u+k/IHBZlE87FuPgGQ/CSmtNpXgTdZZAD2dhvapAYT/uLntmoi3+DYSUB2D7JC5
+ G+7Ig3J3zgaCSGih6aF0iCkin1+A1XHRGP8Zwpi6Apb1TOAnPDVOEowQb5BkBljCxF
+ LMJ4f98y8ZAU3RH+fDQvt5V631ji39JupO9/ujt2y6FoUIml4T8wQK/R1L93eogm6s
+ j6pRX1Efm5yHaL5c++yAXfZ/ArB1fLGuZpqSKT5/tcqq2jFAhvIF/EGzeKEHOQZquE
+ fHRjLOK/IH7kNyf20G4J2VOlEHW1HN/UcPuzzrPylKuo0pfJd0dMpe8hfPNds9QflF
+ 3i/sBC5ZOA5Ww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 728A85460C;
+ Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
+From: Maksym Holovach via B4 Relay <devnull+nergzd.nergzd723.xyz@kernel.org>
+Date: Wed, 16 Dec 2026 12:27:04 +0200
+Subject: [PATCH 2/6] dt-bindings: display: panel: novatek,nt36536: Add CSOT
+ XN251
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:21:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-iceland-upstream-v1-2-2476ee171ea2@nergzd723.xyz>
+References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
+In-Reply-To: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pengyu Luo <mitltlatltl@gmail.com>
+Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Maksym Holovach <nergzd@nergzd723.xyz>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=1189;
+ i=nergzd@nergzd723.xyz; s=20261216; h=from:subject:message-id;
+ bh=KQkl7hmMmBd2+hGCov8bfwF2T/0OX1SR1XFkqOPuLXY=;
+ b=nHnEEdOYQWARBtW2IiHyUxSTn1h+Q3vB8NimkR7IfYUumkO8w0Mq8Bsa9ff13Uw9fr99U6ipB
+ jG2Nr+lcrjRDs+DCNV3v9FSudKsf0qSp+8m+EGTyf4/TuuAdBswO6eg
+X-Developer-Key: i=nergzd@nergzd723.xyz; a=ed25519;
+ pk=l4Kv6d/WWY9ktcvzgtfrNUijHOXbS+pA96S64LWOISc=
+X-Endpoint-Received: by B4 Relay for nergzd@nergzd723.xyz/20261216 with
+ auth_id=1896
+X-Original-From: Maksym Holovach <nergzd@nergzd723.xyz>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,191 +101,48 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: nergzd@nergzd723.xyz
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] accel/rocket: drm_gem_shmem_object_free() bypasses kref, racing
-  with mmap
-- [Medium] accel/rocket: unconditional -ENOMEM without DMA zones on <=3D 4
-  GiB boards
-- [Medium] accel/rocket: UAF on devm rdev->cores during unbind in
-  create_bo/postclose
-- [Medium] accel/rocket: TOCTOU race between reset.pending check and
-  iommu_map_sgtable()
-- [Low] accel/rocket: commit log and comment misattribute GFP_DMA32
-  BUG_ON
---
+From: Maksym Holovach <nergzd@nergzd723.xyz>
 
-commit f78cc466de883b2b8c83a7343b7556f66702f7fc
-Author: Midgy BALON <midgy971@gmail.com>
+Document the CSOT XN251, a 3392x2400 dual-link DSI LCD panel driven by
+a Novatek NT36536, used in the OnePlus Pad 4.
 
-accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+Signed-off-by: Maksym Holovach <nergzd@nergzd723.xyz>
+---
+ Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-This commit restricts shmem backing pages for rocket GEM buffers to low
-memory on SoCs whose NPU AXI master has 32-bit DMA addressing, falling back
-from GFP_DMA32 to GFP_DMA and returning -ENOMEM if neither zone is enabled.
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml
+index 1e86f5329b22..d1b5be7d8f5e 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml
+@@ -13,7 +13,7 @@ description:
+   The Novatek NT36536 is a generic DSI Panel IC used to drive dsi
+   panels. Support video mode panels from China Star Optoelectronics
+   Technology (CSOT), such as PP8807HB1-1 which is a dual-link 10-bit
+-  panel.
++  panel, and XN251 which is a dual-link 8-bit panel.
+ 
+ allOf:
+   - $ref: panel-common-dual.yaml#
+@@ -23,6 +23,7 @@ properties:
+     items:
+       - enum:
+           - csot,pp8807hb1-1
++          - csot,xn251
+       - const: novatek,nt36536
+ 
+   reg:
 
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 7ce991771fc2e..09361f17d9ab9 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
+-- 
+2.56.1
 
-[ ... ]
 
-> @@ -74,6 +76,35 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
-d *data, struct drm_file *
->  	if (IS_ERR(shmem_obj))
->  		return PTR_ERR(shmem_obj);
-> =20
-> +	/*
-> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
-> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
-> +	 * the NPU fetches them through the IOMMU and truncates addresses
-> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
-> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
-> +	 * soc_data cached in the DRM device (refcounted, alive while any
-> +	 * fd is open) rather than the devm-allocated cores array, which is
-> +	 * freed on unbind.  GFP_DMA32 requires CONFIG_ZONE_DMA32 (the
-> +	 * allocator BUG_ONs otherwise): fall back to GFP_DMA when only
-> +	 * ZONE_DMA exists, and fail with -ENOMEM when there is no
-> +	 * low-memory zone at all.
-> +	 */
-
-[Severity: Low]
-Is the explanation of GFP_DMA32 without CONFIG_ZONE_DMA32 in this comment
-and the commit message accurate?
-
-When CONFIG_ZONE_DMA32 is disabled, include/linux/gfp.h defines
-OPT_ZONE_DMA32 as ZONE_NORMAL, so gfp_zone(GFP_DMA32) returns ZONE_NORMAL
-without triggering a page-allocator BUG_ON.  Instead, shmem silently
-allocates from ZONE_NORMAL (ignoring ZONE_DMA even if enabled) and
-drm_gem_get_pages() hits its own BUG_ON on 4 KiB pages when a folio PFN is
-at or above 0x100000.
-
-[Severity: Medium]
-Does this series still dereference the devm-allocated rdev->cores array
-without synchronizing against unbind?
-
-As this comment notes, rdev->cores is freed by devres_release_group() in
-rocket_remove() while open fds can still run ioctls and close handlers.
-Both the reset.pending loop later in rocket_ioctl_create_bo() (added in
-commit "accel: rocket: Reset the NPU before detaching the IOMMU on
-timeout") and the attached_vm loop in rocket_postclose() (added in commit
-"accel: rocket: Keep the IOMMU domain attached across jobs") read
-rdev->cores without drm_dev_enter()/drm_dev_exit() or locking:
-
-CPU0 (create_bo / postclose)         CPU1 (rocket_remove)
-for (i =3D 0; i < rdev->num_cores; i++)
-                                     rocket_core_fini(&rdev->cores[core])
-                                     rdev->num_cores--
-                                     rocket_device_fini(rdev)
-                                     devres_release_group(..., rdev_group)
-                                       kfree(rdev->cores)
-  rdev->cores[i].reset.pending
-    <-- use-after-free
-
-In addition, on multi-core SoCs (RK3588), rocket_remove() decrements
-rdev->num_cores without compacting removed slots, so removing a non-last
-core leaves a torn-down slot in 0..rdev->num_cores - 1 while skipping
-active higher-index cores.
-
-> +	if (to_rocket_device(dev)->soc_data->dma_bits <=3D 32) {
-> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
-> +		gfp_t mask =3D mapping_gfp_mask(mapping);
-> +
-> +		if (IS_ENABLED(CONFIG_ZONE_DMA32))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A32;
-> +		else if (IS_ENABLED(CONFIG_ZONE_DMA))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A;
-> +		else {
-> +			drm_gem_shmem_object_free(&shmem_obj->base);
-> +			return -ENOMEM;
-> +		}
-
-[Severity: High]
-Can calling drm_gem_shmem_object_free() here cause a use-after-free with a
-concurrent mmap()?
-
-drm_gem_shmem_create() already published obj->vma_node via
-drm_gem_create_mmap_offset().  Another thread calling mmap() on
-/dev/accel/accelN with the fake offset can acquire a kref on the object in
-drm_gem_object_lookup_at_offset() before drm_gem_shmem_object_free()
-unconditionally frees shmem_obj without checking obj->refcount:
-
-CPU0 (create_bo)                     CPU1 (mmap)
-drm_gem_shmem_create()
-  drm_gem_create_mmap_offset(obj)
-                                     drm_gem_object_lookup_at_offset()
-                                       kref_get_unless_zero(&obj->refcount)
-                                       drm_vma_offset_unlock_lookup(...)
-drm_gem_shmem_object_free(obj)
-  kfree(shmem_obj)
-                                     drm_vma_node_is_allowed(node, ...)
-                                       <-- use-after-free
-                                     drm_gem_object_put(obj)
-                                       <-- use-after-free / double free
-
-The pre-existing err label at the end of rocket_ioctl_create_bo() has the
-same direct drm_gem_shmem_object_free() call, which is reachable on default
-kernels whenever a later step fails.  Releasing the object with
-drm_gem_object_put() (after teaching rocket_gem_bo_free() to handle a NULL
-bo->vm), or checking zone availability before creating the GEM object for
-this branch, would avoid bypassing the refcount.
-
-[Severity: Medium]
-Should this check whether system RAM actually extends above 4 GiB before
-failing with -ENOMEM?
-
-On an RK3568 board with 4 GiB or less of RAM and an ARM64 kernel built
-under CONFIG_EXPERT with both CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32
-disabled, all physical memory is already below 4 GiB in ZONE_NORMAL, yet
-every DRM_IOCTL_ROCKET_CREATE_BO call will fail with -ENOMEM.  Since
-rocket_device_init() already sets the 32-bit DMA mask on dev->dev via
-dma_set_mask_and_coherent(), gating this block on
-dma_addressing_limited(dev->dev) would avoid breaking <=3D 4 GiB boards.
-
-> +
-> +		mapping_set_gfp_mask(mapping, mask);
-> +	}
-> +
->  	gem_obj =3D &shmem_obj->base;
->  	rkt_obj =3D to_rocket_bo(gem_obj);
-
-[Severity: Medium]
-Later in rocket_ioctl_create_bo(), does the unlocked reset.pending check
-added by commit "accel: rocket: Reset the NPU before detaching the IOMMU on
-timeout" have a TOCTOU race with rocket_core_reset()?
-
-Nothing serializes the atomic_read(&rdev->cores[i].reset.pending) check
-and iommu_map_sgtable() (or iommu_unmap() in rocket_gem_bo_free()) against
-rocket_job_timedout():
-
-CPU0 (create_bo)                     CPU1 (rocket_job_timedout)
-atomic_read(&core->reset.pending)
-  /* reads 0 */
-                                     atomic_set(&core->reset.pending, 1)
-                                     rocket_reset(core, sched_job)
-iommu_map_sgtable(vm->domain, ...)
-  rk_iommu_zap_iova_first_last(...)
-                                       rocket_core_reset(core)
-                                         <-- AHB/AXI reset during MMIO
-
-Because rocket_core_reset() asserts the AHB/AXI reset lines while the
-domain is still attached, concurrent IOMMU MMIO zap writes can be lost or
-stall the bus.  Serializing IOMMU map/unmap against rocket_core_reset()
-with a shared lock (such as an rw_semaphore) would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216095343.2504=
-526-1-midgy971@gmail.com?part=3D11
