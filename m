@@ -2,71 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D0D606A695
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACB0606A32C
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DbMPgNbr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DlltZE9;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DbMPgNbr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DlltZE9
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HgvCa5oR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IqGMuzKc;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HgvCa5oR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IqGMuzKc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E518F112A55;
-	Wed, 16 Dec 2026 16:03:51 +0000 (UTC)
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97398112A81
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:40 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C95E112A83;
+	Wed, 16 Dec 2026 16:03:56 +0000 (UTC)
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9268112A88
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:41 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
+ [IPv6:2a07:de40:b281:104:10:150:64:97])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 2C71A1F79D;
- Wed, 16 Dec 2026 16:03:39 +0000 (UTC)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id DEA2D21C99;
+ Wed, 16 Dec 2026 16:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437019; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ t=1797437018; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
- b=DbMPgNbr920HyNnjepllhd92o+VHVJObYc1jro7klhtXB0hzs7MgmsOZ3RKfq/ASKivzOz
- Xt20Mu9MDUKmtBzsQHyik8sK/19R5VlEDOyOFQCTIbHLj5cQ9NWbzAxn7B+KfmQB6PUTF2
- kFF8zaQ5L5/Bte64U7BKAHUip+TXIRM=
+ bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
+ b=HgvCa5oRp15e4bWU6QYhaaO6XbEFMq4PXiYMfC3PlC9D5Kr47gkH61K0kiqEQrlRxp3h2D
+ Oo/ubr3SbJbQHrcCa07MZZdT6sLiKwp8xQM8ru04ZhL/UOGFunt1pBoq8T48UR9YOpT5tu
+ igTVDiPSrAQ1mnlbbfQ5a1hn3FP9qzo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437019;
+ s=susede2_ed25519; t=1797437018;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
- b=9DlltZE9B/IEsGoyKkwiiBktZId0l0ozs7BfQUKOUyQNmkPQeXXjX6/jHlIXmP7VzRNr0N
- z+KeO24fgsCxeODw==
-Authentication-Results: smtp-out2.suse.de;
-	none
+ bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
+ b=IqGMuzKcrn1YR4fEycEb8/xZlUYeWffOrvXrf9CjCM5fNn782CApAHcF7kzULz5GblazX3
+ EpkKpU7v1V/28aDg==
+Authentication-Results: smtp-out1.suse.de;
+ dkim=pass header.d=suse.de header.s=susede2_rsa header.b=HgvCa5oR;
+ dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=IqGMuzKc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437019; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ t=1797437018; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
- b=DbMPgNbr920HyNnjepllhd92o+VHVJObYc1jro7klhtXB0hzs7MgmsOZ3RKfq/ASKivzOz
- Xt20Mu9MDUKmtBzsQHyik8sK/19R5VlEDOyOFQCTIbHLj5cQ9NWbzAxn7B+KfmQB6PUTF2
- kFF8zaQ5L5/Bte64U7BKAHUip+TXIRM=
+ bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
+ b=HgvCa5oRp15e4bWU6QYhaaO6XbEFMq4PXiYMfC3PlC9D5Kr47gkH61K0kiqEQrlRxp3h2D
+ Oo/ubr3SbJbQHrcCa07MZZdT6sLiKwp8xQM8ru04ZhL/UOGFunt1pBoq8T48UR9YOpT5tu
+ igTVDiPSrAQ1mnlbbfQ5a1hn3FP9qzo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437019;
+ s=susede2_ed25519; t=1797437018;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
- b=9DlltZE9B/IEsGoyKkwiiBktZId0l0ozs7BfQUKOUyQNmkPQeXXjX6/jHlIXmP7VzRNr0N
- z+KeO24fgsCxeODw==
+ bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
+ b=IqGMuzKcrn1YR4fEycEb8/xZlUYeWffOrvXrf9CjCM5fNn782CApAHcF7kzULz5GblazX3
+ EpkKpU7v1V/28aDg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B6DD013512;
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 479051350B;
  Wed, 16 Dec 2026 16:03:38 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T3
+ by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T2
  (envelope-from <tzimmermann@suse.de>); Wed, 16 Dec 2026 16:03:38 +0000
 From: Thomas Zimmermann <tzimmermann@suse.de>
 To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
@@ -76,31 +78,41 @@ To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
  ville.syrjala@linux.intel.com
 Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
  Thomas Zimmermann <tzimmermann@suse.de>
-Subject: [PATCH 2/8] drm/damage: Merge damage rectangles with
- drm_rect_enclose()
-Date: Wed, 16 Dec 2026 16:53:43 +0100
-Message-ID: <20261216160334.63561-3-tzimmermann@suse.de>
+Subject: [PATCH 1/8] drm/damage: Reorder drm_damage_helper.{c,h} source code
+Date: Wed, 16 Dec 2026 16:53:42 +0100
+Message-ID: <20261216160334.63561-2-tzimmermann@suse.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216160334.63561-1-tzimmermann@suse.de>
 References: <20261216160334.63561-1-tzimmermann@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+X-Rspamd-Queue-Id: DEA2D21C99
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.01 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
  BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
  MID_CONTAINS_FROM(1.00)[]; R_MISSING_CHARSET(0.50)[];
+ R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
  NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo];
- ARC_NA(0.00)[]; RCVD_VIA_SMTP_AUTH(0.00)[];
- FROM_HAS_DN(0.00)[]; RCPT_COUNT_TWELVE(0.00)[15];
- MIME_TRACE(0.00)[0:+]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- FROM_EQ_ENVFROM(0.00)[]; RCVD_TLS_ALL(0.00)[];
- RCVD_COUNT_TWO(0.00)[2];
- FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
+ MX_GOOD(-0.01)[];
  DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- TO_DN_SOME(0.00)[]; FREEMAIL_ENVRCPT(0.00)[gmail.com]
+ RCPT_COUNT_TWELVE(0.00)[15]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[];
+ FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
+ RCVD_TLS_ALL(0.00)[];
+ R_RATELIMIT(0.00)[to_ip_from(RLqtkr6cif1ebgurukgmwdm7xc)];
+ TO_DN_SOME(0.00)[];
+ SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+ FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
+ DKIM_TRACE(0.00)[suse.de:+]; RCVD_COUNT_TWO(0.00)[2];
+ DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+ RCVD_VIA_SMTP_AUTH(0.00)[];
+ DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+ FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Level: 
+X-Spam-Score: -12.01
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -120,81 +132,137 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Calculate bounding boxes of rectangles in drm_rect_enclose(). Use
-the helper to merge damage clips. Also initialize the damage rectangle
-with drm_rect_init(). Only shares common code, no functional changes.
+Sort damage-handling code into framebuffer helpers and plane-damage
+helpers. This will simplify later changes within the files. No
+functional changes.
 
 Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
 ---
- drivers/gpu/drm/drm_damage_helper.c | 10 ++--------
- drivers/gpu/drm/drm_rect.c          | 17 +++++++++++++++++
- include/drm/drm_rect.h              |  1 +
- 3 files changed, 20 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/drm_damage_helper.c | 72 +++++++++++++++--------------
+ include/drm/drm_damage_helper.h     | 13 ++++--
+ 2 files changed, 47 insertions(+), 38 deletions(-)
 
 diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
-index b4b3160931a5..557a4bcd7c31 100644
+index 74a7f4252ecf..b4b3160931a5 100644
 --- a/drivers/gpu/drm/drm_damage_helper.c
 +++ b/drivers/gpu/drm/drm_damage_helper.c
-@@ -321,17 +321,11 @@ bool drm_atomic_helper_damage_merged(const struct drm_plane_state *old_state,
- 	struct drm_rect clip;
- 	bool valid = false;
- 
--	rect->x1 = INT_MAX;
--	rect->y1 = INT_MAX;
--	rect->x2 = 0;
--	rect->y2 = 0;
-+	drm_rect_init(rect, INT_MAX, INT_MAX, -INT_MAX, -INT_MAX);
- 
- 	drm_atomic_helper_damage_iter_init(&iter, old_state, state);
- 	drm_atomic_for_each_plane_damage(&iter, &clip) {
--		rect->x1 = min(rect->x1, clip.x1);
--		rect->y1 = min(rect->y1, clip.y1);
--		rect->x2 = max(rect->x2, clip.x2);
--		rect->y2 = max(rect->y2, clip.y2);
-+		drm_rect_enclose(rect, &clip);
- 		valid = true;
+@@ -52,40 +52,6 @@ static void convert_clip_rect_to_rect(const struct drm_clip_rect *src,
  	}
- 
-diff --git a/drivers/gpu/drm/drm_rect.c b/drivers/gpu/drm/drm_rect.c
-index bd20a7535620..4e34524930cb 100644
---- a/drivers/gpu/drm/drm_rect.c
-+++ b/drivers/gpu/drm/drm_rect.c
-@@ -29,6 +29,23 @@
- #include <drm/drm_print.h>
- #include <drm/drm_rect.h>
- 
-+/**
-+ * drm_rect_enclose - increases rectangle
-+ * @r1: first rectangle
-+ * @r2: second rectangle
-+ *
-+ * Grows rectangle @r1 to contain @r2. @r1 will be overwritten with
-+ * the bounding box of both rectangles.
-+ */
-+void drm_rect_enclose(struct drm_rect *r1, const struct drm_rect *r2)
-+{
-+	r1->x1 = min(r1->x1, r2->x1);
-+	r1->y1 = min(r1->y1, r2->y1);
-+	r1->x2 = max(r1->x2, r2->x2);
-+	r1->y2 = max(r1->y2, r2->y2);
-+}
-+EXPORT_SYMBOL(drm_rect_enclose);
-+
- /**
-  * drm_rect_intersect - intersect two rectangles
-  * @r1: first rectangle
-diff --git a/include/drm/drm_rect.h b/include/drm/drm_rect.h
-index 46f09cf68458..14065fe80a3c 100644
---- a/include/drm/drm_rect.h
-+++ b/include/drm/drm_rect.h
-@@ -253,6 +253,7 @@ static inline bool drm_rect_overlap(const struct drm_rect *a,
- 		a->y2 > b->y1 && b->y2 > a->y1);
  }
  
-+void drm_rect_enclose(struct drm_rect *r1, const struct drm_rect *r2);
- bool drm_rect_intersect(struct drm_rect *r, const struct drm_rect *clip);
- bool drm_rect_clip_scaled(struct drm_rect *src, struct drm_rect *dst,
- 			  const struct drm_rect *clip);
+-/**
+- * drm_atomic_helper_check_plane_damage - Verify plane damage on atomic_check.
+- * @state: The driver state object.
+- * @plane_state: Plane state for which to verify damage.
+- *
+- * This helper function makes sure that damage from plane state is discarded
+- * for full modeset. If there are more reasons a driver would want to do a full
+- * plane update rather than processing individual damage regions, then those
+- * cases should be taken care of here.
+- *
+- * Note that &drm_plane_state.fb_damage_clips == NULL in plane state means that
+- * full plane update should happen. It also ensure helper iterator will return
+- * &drm_plane_state.src as damage.
+- */
+-void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
+-					  struct drm_plane_state *plane_state)
+-{
+-	struct drm_crtc_state *crtc_state;
+-
+-	if (plane_state->crtc) {
+-		crtc_state = drm_atomic_get_new_crtc_state(state,
+-							   plane_state->crtc);
+-
+-		if (WARN_ON(!crtc_state))
+-			return;
+-
+-		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
+-			drm_property_blob_put(plane_state->fb_damage_clips);
+-			plane_state->fb_damage_clips = NULL;
+-		}
+-	}
+-}
+-EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
+-
+ /**
+  * drm_atomic_helper_dirtyfb - Helper for dirtyfb.
+  * @fb: DRM framebuffer.
+@@ -203,6 +169,44 @@ int drm_atomic_helper_dirtyfb(struct drm_framebuffer *fb,
+ }
+ EXPORT_SYMBOL(drm_atomic_helper_dirtyfb);
+ 
++/*
++ * Plane damage
++ */
++
++/**
++ * drm_atomic_helper_check_plane_damage - Verify plane damage on atomic_check.
++ * @state: The driver state object.
++ * @plane_state: Plane state for which to verify damage.
++ *
++ * This helper function makes sure that damage from plane state is discarded
++ * for full modeset. If there are more reasons a driver would want to do a full
++ * plane update rather than processing individual damage regions, then those
++ * cases should be taken care of here.
++ *
++ * Note that &drm_plane_state.fb_damage_clips == NULL in plane state means that
++ * full plane update should happen. It also ensure helper iterator will return
++ * &drm_plane_state.src as damage.
++ */
++void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
++					  struct drm_plane_state *plane_state)
++{
++	struct drm_crtc_state *crtc_state;
++
++	if (plane_state->crtc) {
++		crtc_state = drm_atomic_get_new_crtc_state(state,
++							   plane_state->crtc);
++
++		if (WARN_ON(!crtc_state))
++			return;
++
++		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
++			drm_property_blob_put(plane_state->fb_damage_clips);
++			plane_state->fb_damage_clips = NULL;
++		}
++	}
++}
++EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
++
+ /**
+  * drm_atomic_helper_damage_iter_init - Initialize the damage iterator.
+  * @iter: The iterator to initialize.
+diff --git a/include/drm/drm_damage_helper.h b/include/drm/drm_damage_helper.h
+index 3661aeab2cd3..b5c686090351 100644
+--- a/include/drm/drm_damage_helper.h
++++ b/include/drm/drm_damage_helper.h
+@@ -34,6 +34,15 @@
+ 
+ #include <drm/drm_atomic_helper.h>
+ 
++int drm_atomic_helper_dirtyfb(struct drm_framebuffer *fb,
++			      struct drm_file *file_priv, unsigned int flags,
++			      unsigned int color, struct drm_clip_rect *clips,
++			      unsigned int num_clips);
++
++/*
++ * Plane damage
++ */
++
+ /**
+  * drm_atomic_for_each_plane_damage - Iterator macro for plane damage.
+  * @iter: The iterator to advance.
+@@ -66,10 +75,6 @@ struct drm_atomic_helper_damage_iter {
+ 
+ void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
+ 					  struct drm_plane_state *plane_state);
+-int drm_atomic_helper_dirtyfb(struct drm_framebuffer *fb,
+-			      struct drm_file *file_priv, unsigned int flags,
+-			      unsigned int color, struct drm_clip_rect *clips,
+-			      unsigned int num_clips);
+ void
+ drm_atomic_helper_damage_iter_init(struct drm_atomic_helper_damage_iter *iter,
+ 				   const struct drm_plane_state *old_state,
 -- 
 2.56.1
 
