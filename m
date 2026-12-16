@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC77E606A334
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 22:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C379606A324
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 22:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz1JRAK3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXKbF9/D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 289FC112A9B;
-	Wed, 16 Dec 2026 22:10:04 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C69F510EF55
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 22:09:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 90DD710EF5B;
+	Wed, 16 Dec 2026 22:17:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E12FF10EF55
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 22:17:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F273D609FB;
- Wed, 16 Dec 2026 22:09:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E841F00936;
- Wed, 16 Dec 2026 22:09:56 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 78258401A5;
+ Wed, 16 Dec 2026 22:17:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD6B1F01562;
+ Wed, 16 Dec 2026 22:17:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797458996;
- bh=m3fiBsDAh+lVVUXvD7exk6ewQSPZPPVKBNyTG/FaNC4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Jz1JRAK3Bkq6+MBf56LygbtJasLz+Q2QQ/PeXBMAKy9/PpTuTdoyanA2lroH9uhKj
- GCElrL3xtIRJZB1LvMrxg7aNp43XfyY8KZsNGD0fyYKS7nryHIbMx0IQjDLkVsvtsg
- pPobr4KShDKhYfcdaO5dFisg1BCAdN5vsz2WCBFlQ6BYXZZBBxE1ZVxS5VhLBmIGXu
- FuGyvoigQeBYh4vOVAi/wUuoT62Y4xlnLDLBgT/egdZFWA+HkpswkYP71QcJTTEkwo
- 7oOHBXyyx0brYXtz98pqobqTshrxhBrWJrM3w6rJ0LTdosyFwX2+vmem5WKDfXsMHn
- KkNMJM0sQfngQ==
-Message-ID: <sashiko-outbox-274092@kernel.org>
+ s=k20260515; t=1797459423;
+ bh=oy5xvhjdbmVsaVYQRUImUG/XGt4T12CEIhpaxHcdreo=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ZXKbF9/DhNqVDyYaQ+RXTGxlh2vgusEr4qsfaPkaDb0NurLbsipoRPVhqsf8MLbcY
+ Rpjw1q8+te6UnMvf1ofMyepuBDhI9SmfyGnoSENFN6n1fqo1EiFtxGmN4qwKR1pszY
+ SrEMg0tBsckTJ3d58lJk9ANtP48Zuk07N+0l5Q288oPMOMyJDILcFIOk9Tptt2F3hI
+ J4G5R8pG2iuDv++gc91E4wXDvn6C+Jc5gcIpfEjLSCtAjBY6O6RKaeGBIlyxehqaoO
+ 5dL7tzWjwo3kcfHeUV+a/m5myqnMahdn3lYgy2tX9KvUgrgwzYJgETgR44rQi4nFH+
+ 7lsPycJasJvYA==
+Message-ID: <sashiko-outbox-274107@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V1] accel/amdxdna: Flush buffer caches after faulting
- user mappings for a job
-To: "Lizhi Hou" <lizhi.hou@amd.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216214807.1622207-1-lizhi.hou@amd.com>
-References: <20261216214807.1622207-1-lizhi.hou@amd.com>
+Subject: Re: [PATCH v5 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
+To: "Rob Clark" <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: media-ci@linuxtv.org
+In-Reply-To: <20261216220702.836602-8-robin.clark@oss.qualcomm.com>
+References: <20261216220702.836602-1-robin.clark@oss.qualcomm.com>
+ <20261216220702.836602-8-robin.clark@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 22:09:56 +0000
+Date: Wed, 16 Dec 2026 22:17:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,192 +59,57 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] accel/amdxdna: amdxdna_umap_flush() returns 0 on dead mm,
-  skipping flush
-- [Medium] accel/amdxdna: redundant GUP without FOLL_UNLOCKABLE in
-  amdxdna_umap_flush()
-- [Medium] accel/amdxdna: amdxdna_umap_fault_locked() swallows flush
-  errors into spin
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] accel/amdxdna: partial unmap destroys notifier in
-  amdxdna_hmm_invalidate() [1]
+- [Low] drm/prime: commit message contradicts diff in
+  drm_gem_prime_fd_to_handle()
+- [Low] drm/prime: avoid __free() =3D NULL init in
+  drm_gem_prime_fd_to_handle()
 --
 
-commit 26d9468a8d2b6a8b8aaa57135b16270edfd3a49f
-Author: Lizhi Hou <lizhi.hou@amd.com>
+commit 1514c3e21703eda64f25f2609b6262e262a4d452
+Author: Rob Clark <robin.clark@oss.qualcomm.com>
 
-accel/amdxdna: Flush buffer caches after faulting user mappings for a job
+drm/prime: drm_gem_prime_fd_to_handle() cleanup
 
-This commit flushes CPU caches over user mappings after faulting their
-pages in on AIE2 devices, and serializes faulting and flushing with a
-per-BO fault_lock so concurrent submissions do not observe unflushed pages.
+This commit converts drm_gem_prime_fd_to_handle() to use __free() and
+scoped_guard() cleanup helpers instead of goto-based error handling.
 
-> diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/=
-amdxdna_gem.c
-> index 3de8e1b55aea4..ebabbccd6ef2f 100644
-> --- a/drivers/accel/amdxdna/amdxdna_gem.c
-> +++ b/drivers/accel/amdxdna/amdxdna_gem.c
+> Re-work drm_gem_prime_fd_to_handle() to utilize cleanup helpers.  Part
+> of the function is split out into a helper called under scoped_guard of
+> the prime.lock to keep things tidy.
 
-[ ... ]
+[Severity: Low]
+Does the commit message still match the diff?  No helper function is
+split out here; the lookup, import, handle creation, and prime
+registration all stay inline inside the scoped_guard() block in
+drm_gem_prime_fd_to_handle().
 
-> @@ -244,6 +257,8 @@ static bool amdxdna_hmm_invalidate(struct mmu_interva=
-l_notifier *mni,
-> =20
->  	down_write(&xdna->gpusvm.notifier_lock);
->  	mmu_interval_set_seq(mni, cur_seq);
-> +	if (abo->mem.faultable)
-> +		WRITE_ONCE(abo->mem.map_invalid, true);
->  	/*
->  	 * Flag the mapping as gone before the wait below, so that a submission
->  	 * racing with the unmap does not try to fault it in again.
-
-[Severity: High]
-This problem wasn't introduced by this patch, but there is a partial-unmap
-bug [1] right below this hunk in amdxdna_hmm_invalidate().
-
-When userspace unmaps only part of a tracked VMA, the MMU notifier passes
-MMU_NOTIFY_UNMAP for the unmapped sub-range.  Because the check only tests
-range->event =3D=3D MMU_NOTIFY_UNMAP without verifying that the range covers
-the whole mapping, it tears down the entire notifier via hmm_unreg_work.
-
-The remaining valid part of the VMA is then left untracked and unfaulted,
-causing IOMMU faults on subsequent submissions.
+> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+> index 260ab3accc54d..fdb846247effb 100644
+> --- a/drivers/gpu/drm/drm_prime.c
+> +++ b/drivers/gpu/drm/drm_prime.c
+> @@ -293,68 +293,53 @@ int drm_gem_prime_fd_to_handle(struct drm_device *d=
+ev,
+>  			       struct drm_file *file_priv, int prime_fd,
+>  			       uint32_t *handle)
+>  {
 
 [ ... ]
 
-> +static int amdxdna_umap_flush(struct amdxdna_umap *mapp)
-> +{
-> +	struct mm_struct *mm =3D mapp->notifier.mm;
-> +	unsigned long addr =3D mapp->start;
-> +	struct page **pages;
-> +	int ret =3D 0;
-> +
-> +	pages =3D kvmalloc_objs(*pages, AMDXDNA_FLUSH_NPAGES);
-> +	if (!pages)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * Nothing can reach the mapping once the address space is gone, the
-> +	 * notifier has either run or is about to.
-> +	 */
-> +	if (!mmget_not_zero(mm))
-> +		goto free_pages;
+> +		struct drm_gem_object *obj __free(drm_gem_put) =3D NULL;
+> +		if (dev->driver->gem_prime_import)
+> +			obj =3D dev->driver->gem_prime_import(dev, dma_buf);
+> +		else
+> +			obj =3D drm_gem_prime_import(dev, dma_buf);
 
-[Severity: High]
-Can returning 0 when mmget_not_zero(mm) fails let a job run against
-unflushed pages and expose stale DRAM contents on AIE2?
-
-When mm_users reaches 0, __mmput() runs blocking cleanup such as exit_aio()
-before exit_mmap() triggers amdxdna_hmm_invalidate().  If the process that
-owns client->mm exits while a peer sharing the accel fd submits a job, the
-mapping can stay live and unflushed:
-
-Process A (mm owner)              Process B (shared accel fd)
-                                  amdxdna_umap_fault_locked()
-                                    drm_gpusvm_get_pages()
-                                      fault fresh zeroed pages
-                                      mmput(A->mm)
-                                      publish mapp->pages.notifier_seq
-__mmput(A->mm)
-  exit_aio() (blocks before
-    exit_mmap())
-                                    amdxdna_umap_flush(mapp)
-                                      mmget_not_zero(A->mm) fails
-                                      return 0  <-- flush skipped
-                                    abo->mem.map_invalid =3D false
-                                  aie2_cmd_submit()
-                                    publish fence in abo->resv
-  exit_mmap()
-    amdxdna_hmm_invalidate()
-      dma_resv_wait_timeout()     aie2_sched_job_run()
-                                    device reads unflushed DRAM
-
-Because aie2_cmd_submit() records job->mm from current->mm (Process B),
-aie2_sched_job_run() passes mmget_not_zero(job->mm) and executes the job
-with client->pasid while the kernel-written zeros are still dirty in CPU
-caches.
-
-Returning -EFAULT when mmget_not_zero(mm) fails (matching
-drm_gpusvm_get_pages()) and propagating the failure without clearing
-map_invalid would close this window.
-
-> +	while (addr < mapp->end) {
-> +		unsigned long npages =3D min((mapp->end - addr) >> PAGE_SHIFT,
-> +					   (unsigned long)AMDXDNA_FLUSH_NPAGES);
-> +		long got;
-> +
-> +		mmap_read_lock(mm);
-> +		got =3D get_user_pages_remote(mm, addr, npages, 0, pages, NULL);
-> +		mmap_read_unlock(mm);
-> +		if (got <=3D 0) {
-> +			ret =3D got ? got : -EFAULT;
-> +			break;
-> +		}
-> +
-> +		drm_clflush_pages(pages, got);
-> +		release_pages(pages, got);
-> +
-> +		addr +=3D (unsigned long)got << PAGE_SHIFT;
-> +		cond_resched();
-> +	}
-
-[Severity: Medium]
-Can passing locked =3D NULL to get_user_pages_remote() hold mm->mmap_lock
-across blocking I/O and ignore fatal signals?
-
-With locked =3D NULL, is_valid_gup_args() omits FOLL_UNLOCKABLE, so
-faultin_page() drops FAULT_FLAG_ALLOW_RETRY and FAULT_FLAG_KILLABLE.  Any
-page reclaimed after drm_gpusvm_get_pages() then blocks on I/O under
-mmap_read_lock(), and VMAs needing FAULT_FLAG_ALLOW_RETRY (like uffd) fail.
-
-This also repeats a full-range page-table walk with FOLL_GET refcount churn
-right after drm_gpusvm_get_pages() already resolved and freed the PFNs, and
-forces amdxdna_umap_fault_locked() to mutate the internal
-mapp->pages.notifier_seq field on flush failure.
-
-Passing a non-NULL locked pointer, or flushing from the PFNs inside
-drm_gpusvm_get_pages() before it publishes notifier_seq, would avoid both
-problems.
-
-[ ... ]
-
-> @@ -422,6 +502,16 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj=
- *abo,
->  			drm_gpusvm_notifier_unlock(gpusvm);
->  			if (unmapped)
->  				ret =3D 0;
-> +		} else if (!ret && xdna->dev_info->need_flush) {
-> +			ret =3D amdxdna_umap_flush(mapp);
-> +			if (ret) {
-> +				drm_gpusvm_notifier_lock(gpusvm);
-> +				mapp->pages.notifier_seq =3D LONG_MAX;
-> +				drm_gpusvm_notifier_unlock(gpusvm);
-> +
-> +				if (!fatal_signal_pending(current))
-> +					ret =3D 0;
-> +			}
->  		}
->  		amdxdna_umap_put(mapp);
->  		if (ret)
-
-[Severity: Medium]
-Does clearing ret =3D 0 on every non-fatal error from amdxdna_umap_flush()
-turn persistent failures into an unthrottled 1-second retry spin?
-
-If kvmalloc_objs() fails with -ENOMEM, or GUP returns -EFAULT on a VMA
-rejected by arch_vma_access_permitted() in check_vma_flags() (which HMM
-does not check), resetting notifier_seq =3D LONG_MAX and ret =3D 0 makes the
-loop immediately re-fault and re-flush with no backoff until deadline.
-
-This burns CPU while holding abo->fault_lock for the full
-HMM_RANGE_DEFAULT_TIMEOUT, stalling other submitters of the BO, and then
-misreports the error as -ETIME instead of propagating the real errno.
-
-[1] https://sashiko.dev/#/bug/linux-78d59db5-7666-43d9-9f54-000d51bc9bcf
+[Severity: Low]
+Could obj be defined and initialized in a single statement (for example
+using a ternary expression) instead of initializing it to NULL first?
+Cleanup API conventions avoid splitting __free() declaration and
+initialization to prevent subtle destructor ordering bugs if additional
+guards or cleanup variables are added later.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216214807.1622=
-207-1-lizhi.hou@amd.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216220702.8366=
+02-1-robin.clark@oss.qualcomm.com?part=3D7
