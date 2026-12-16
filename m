@@ -2,84 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A52606A331
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2A6606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=A5TZdH5P
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JujySU/l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21E38112561;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D25B5112563;
 	Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com
- [209.85.208.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C38B110FE29
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 11:58:37 +0000 (UTC)
-Received: by mail-ed1-f51.google.com with SMTP id
- 4fb4d7f45d1cf-6b86bbce3d1so653277a12.0
- for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 03:58:37 -0800 (PST)
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
+ [209.85.216.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6609410E130
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 03:28:35 +0000 (UTC)
+Received: by mail-pj1-f42.google.com with SMTP id
+ 98e67ed59e1d1-3b4cd193b50so752591a91.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 19:28:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797335916; x=1797940716;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=rP05S8ekExJy6JWthGUR0O2HB+XFkT4ApZm6bPpOUFg=;
- b=A5TZdH5PobCjhPVjV0wofb+nYM3Vs33zu/gG4k1VL7T7QexlBLzEY3LGub2GBuH0Z+
- fiyBqxzH/eRNdb9+/cYMuwTS+QdctP0TUr1SOJ8gW+xqooxQzK+P8yTrJ7jXkNYq6nNK
- iekiIRt16pzIFq6lJyR2R9X05D4w6+G5CTpWytCt75jBnTu9ZgrbR0UI3YecG41yhIll
- xliXkKEjoT2VLV+MA9fYXA8Xzb0GU2W+WpV7v1TmAJQEoahEiaaO5JRl2fnudY080hyo
- A2ORkSIOj7YS0Myt/qO0l09HUOqR3snCCJp0yXfI8wIYVsemF00CLyhn3Mx4oRX76XXz
- 2xyw==
+ d=gmail.com; s=20260707; t=1797391715; x=1797996515; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=aJ+D3x5cP3mSGfQ6bhUAthw5IM0QSKEGmuIyHKC30sE=;
+ b=JujySU/lUuNTVGzJ3gOpxnalKugXGQu7gFvqkhi9T+fQdQ+zS12pW6wDPou6X/Bi+H
+ PKDh5DSnwovfOrb8zJuf4Tx5VwhJvdK3TQ7HvJdHjuQUMUr9iu7L4Ox0cyjWC8ZtQOkR
+ G4lLskhqyExcZfff360DPRzusEkwjkqQCJy5vXINtYOj7o/luJbbDZv70LyVf5phwlVa
+ T5xZXL1mUU0zMUjKpooSiriAtlGnna1J1JakFFkG0LB55E2ssEu34Orl4kBSXUWJhmeJ
+ IFK4rxp3r/PNXM+9eOIW6htuOJBuKiwQVDpF26JB4H6qGXro70A3eiokrb/VvS33ILKO
+ TGfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797335916; x=1797940716;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=rP05S8ekExJy6JWthGUR0O2HB+XFkT4ApZm6bPpOUFg=;
- b=xTVS9fBtH4rmao+VNH8LezLux3FTqFGmC3Vbf6D5BU3QaRrhUXqlAPqg9b/fdLeHFz
- jSPsJsnK5N5sZrop9BAx8E55gmrPGv5DAlrPpyt3w2veJS1tkIlbyvnJn32Ckz3tvaC6
- 2jc5yKtBhDAdHyKBE5qaXJ5QLqetY/WA4W9CsLH2/GEZqwDB6gvDcoSVbEpFWJdAh7o6
- lvBEcdXbplUKsE4jC+IkOK8yEFUA9UpVC9JBQ2FQ3PswSbm6QOntxqxS8ieEdGCdXN3t
- J+NjV3xq9HXwEtAVwcjKv9vDf9fPq7XurcuhDy9+z+3JjYFpyi9p22uczF9H5cKNG0BO
- n+vw==
-X-Forwarded-Encrypted: i=1;
- AL+hErE1KUmk/m05nZJPrerX2wDXZUOGdLOTjy6ZVK/H0/lVlfg7l5412oaRHbt7AJTejhRvuDL9DJx3wJk=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+s5n7kjPxuCOaoBMOgVOpaOw5XMGsRpgMWvi1n4lnFqqgJWLKr
- f5OakYawJ4sZS7YP6aJ9wmnTpsqm6XPG+OhToqagYDvWMKx/xZTcdQSe3VVsUUoLV/w=
-X-Gm-Gg: AZFdTZcHyZUa5inkprmhDUUPZj4k6h2Fi9UFxDnF1t2S8fMKWGABkRfNAZ49POpZlf7
- DV3J2JmGheUBJKUP24OYPYirms0pGIf7ZexAzaYQgWZsAkMSHBXu52n6HBVw+BtkTjhY3dr3t2h
- 5O6lCR7O0Jl9ZmdfzLnmaMSZBsS/LhoQtZ/xsN8sRIaxM2Gc4p7/LEk1tFkY8UjdNZFLGomm7xn
- gR9W56VIbBEUbKHZUxUJxs28PAOw69Y5+Rg/TYHorL61eFxgwMpF+ikAuCU5tC+dfUOoHLT+EKx
- 7TaYmpr3RCoewnKTNIJRYRFOg4k4yXDRQWGTYERraxVf/oAmmQX7GuB82NPYrNBogCjkFzPa0L4
- 04J0XX2LTf+S1pvxHRs/ztXgmyW861EMIfjcPZ5f4nOq/JjFbqRR7xkVpQDtFl2YZCvxsmHUbvx
- 04HilSR837FsqzrZiXzGbKwsDkt+dXuJDYk23MnYNv9V8pS+U6V5SiM2CfS+YElewuyyiLJjem3
- F4xjEu+EFnFMK/6iRQriu1KoXCara53Smna9WtiJWx64xGj9i4ukRB/U+T7VaOehoTMvv+kWJVU
- msnrZrt5KadzBe/S8eGqB5obaLq74lBce0i0fw==
-X-Received: by 2002:a17:906:7310:b0:c52:750d:881c with SMTP id
- a640c23a62f3a-c55f3bf1f61mr657035366b.42.1797335915628; 
- Tue, 15 Dec 2026 03:58:35 -0800 (PST)
-Received: from zephyr.guest.lc ([169.40.129.30])
+ d=1e100.net; s=20260707; t=1797391715; x=1797996515;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aJ+D3x5cP3mSGfQ6bhUAthw5IM0QSKEGmuIyHKC30sE=;
+ b=H5/R2jWQOfNiIa4QVKwR0NI4KYTY/ami8CtCIPdeJYoaDaAI3y/O9OcNKq+8dOvU0+
+ gh7BjAO/mjtroOKx3rFhE9AnDoa5A0QmHdw6KUMvAtlxMAoEnUwTz+cwHtZ71t6Su0+k
+ ENe4TCnqj1JjBGKeIB9V8zWs/T86hNK/74msGhHGhyzSgEHKfjcyVtvojRWty5lKwp/f
+ S7a+x+6BbogjwnxNnZ0AEwyJj3Lnk6uskEyDv91G0CyFIUvnsxAovoSF/sgNuVh+UhTh
+ BnFKnCaDPLgSIYQoB3fPJzHb4y1W9ippdhmX57t13YfElDnCxSq5Kk+bJQItOJcWGtIZ
+ wW0Q==
+X-Gm-Message-State: AB4q+uHmCppxAoxXkml2pO2N2GfUklyHfhcRCdcspjQ3sNTIXtlytQ6K
+ ueBdeNIQgaaa5wEnaLlyW7085Bkvn82eJjsQAdAYaXtZ7VAnSc5gD8Zz7OiLnhUa9XuBYg==
+X-Gm-Gg: AZFdTZcUVBGQJPSFac42t/3ErUXGIF0nhaYMpp2QLywTGPrPeSBZttUZVRe+P4GzoSm
+ DsoShFSYWTvSkhJXwRDxHP7Qcon7689f9lzenRo3B3nFj0wkbXlnWXevaM2R0IBbNYrW31YRCQN
+ ssOu5Xw8JUeu/H2B1g/rJKno6heq+SHx+DeeJockwb4cUoeSg9e1yXwyDlKs53TXPMFyBUzdF1b
+ 6AX6Pr38fRiylrY0MYpZF33bH/QPKgx3K8+qrlGzLDGkPxIvk4Av3LJJvoIPUegUpzR0sUB0357
+ LwAFKNODQZPRZtylO4Z1svW1TZEPOXrl9upQGjGNzUwfKffo1i4HdxrPzrYqX0cmhCJ20Sir6zz
+ smzr9cY/WMUZzeR3KIkvqka38gEtHWRbl1c0zGKoIvkpE0aHvaZQ8eExn+1c5ms7PdTSUPZppHC
+ BPO9rfL+jBaW3cWye+tdHEA2SQ2I9BPJ2AD6bWTf5iZaivt0ryPCHcfZytv8aBI9lqdPz0A6G6h
+ BRM/RSrq5J/A4aAeMUS6lMdnaLyFCl7NM3BEGvvaUqGvR3jj7Nvh48Yg/8rDtWxRVwog0KSpfw+
+ Dm5cuBWcWPwljlNnIXHB0XisfjCVjGh5RfEkH4WUHdtDuTZalk5epmUVNEZcrzS5O5adUS0FCOP
+ xH/8=
+X-Received: by 2002:a17:90b:3888:b0:3b8:9cbd:355c with SMTP id
+ 98e67ed59e1d1-3b94c9a5716mr703221a91.52.1797391714652; 
+ Tue, 15 Dec 2026 19:28:34 -0800 (PST)
+Received: from localhost.localdomain ([103.150.184.35])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c56578932e8sm50511666b.64.2026.12.15.03.58.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 03:58:35 -0800 (PST)
-From: Roman Linev <admin@mswin.me>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
- jonathan@marek.ca, freedreno@lists.freedesktop.org,
- robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org,
- abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
- marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch
-Subject: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: Select the v4.0 DSI PHYs
-Date: Tue, 15 Dec 2026 14:58:27 +0300
-Message-ID: <20261215115827.1302369-3-admin@mswin.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215115827.1302369-1-admin@mswin.me>
-References: <20261213102549.870390-1-admin@mswin.me>
- <20261215115827.1302369-1-admin@mswin.me>
+ 98e67ed59e1d1-3b9351edd6csm7074947a91.10.2026.12.15.19.28.32
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 15 Dec 2026 19:28:34 -0800 (PST)
+From: Liu Zhenlong <dragonliu2018@gmail.com>
+To: Karol Wachowski <karol.wachowski@linux.intel.com>,
+ Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	Liu Zhenlong <dragonliu2018@gmail.com>
+Subject: [PATCH] accel/ivpu: Drop redundant XArray lookup in ivpu_job_signal()
+Date: Wed, 16 Dec 2026 11:28:01 +0800
+Message-ID: <20261216032801.42188-1-dragonliu2018@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -95,64 +84,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe both SC8180X DSI PHYs as v4.0, as identified by the
-downstream SDMshrike device tree.
+ivpu_job_signal() looks up the completed job with xa_load() and then
+calls ivpu_job_remove_from_submitted_jobs(), which erases the same
+entry with xa_erase(). This walks the XArray twice, and since both
+steps run under submitted_jobs_lock, the first lookup adds neither
+synchronization nor validation.
 
-The generic qcom,dsi-phy-7nm compatible selects the v4.1
-configuration in the MSM DSI PHY driver. On the Huawei MateBook E
-Go LTE (gaokun2), this results in a noisy image despite both DSI
-hosts binding and the CRTC being active.
+xa_erase() returns the entry it removed, or NULL if the index was
+not present, so use the job returned by the helper for the NULL check
+and drop the xa_load(). The helper now also runs for a missing job,
+where the non-NULL check on the returned job keeps the busy_time
+accounting unchanged.
 
-Use qcom,dsi-phy-7nm-8150 for both PHYs to select the existing
-v4.0 configuration. This restores readable display output at
-1600x2560 at 60 Hz.
+Compile-tested: gcc 14.2.0 (Ubuntu 25.04), x86_64 defconfig with
+                CONFIG_DRM_ACCEL_IVPU=m.
+No Intel NPU hardware was available for runtime testing.
 
-Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
-Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
-Signed-off-by: Roman Linev <admin@mswin.me>
+Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
 ---
-An OpenAI coding assistant compared the sources, prepared this patch
-and message, and ran the automated follow-up test.
+ drivers/accel/ivpu/ivpu_job.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-The visual comparison used an out-of-tree board DT on v7.4-rc3.
-A follow-up RAM boot used this patch unchanged on linux-qclaptops
-b46f2b89ca3d with both board PHY overrides removed. Both PHY nodes
-matched the patched Qualcomm tree byte for byte. The live DT showed
-qcom,dsi-phy-7nm-8150 on both PHYs and DRM reported DSI-1 connected
-and enabled at 1600x2560, 60 Hz. The second run did not independently
-verify the image on the panel.
-
-A probe-time PLL lock warning remained during the visual comparison.
-
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -3183,7 +3183,7 @@
- 			};
+diff --git a/drivers/accel/ivpu/ivpu_job.c b/drivers/accel/ivpu/ivpu_job.c
+index 3d1ba1aa7eea..39df521dcfac 100644
+--- a/drivers/accel/ivpu/ivpu_job.c
++++ b/drivers/accel/ivpu/ivpu_job.c
+@@ -641,12 +641,10 @@ static struct ivpu_job *ivpu_job_signal(struct ivpu_device *vdev, u32 job_id, u3
  
- 			mdss_dsi0_phy: phy@ae94400 {
--				compatible = "qcom,dsi-phy-7nm";
-+				compatible = "qcom,dsi-phy-7nm-8150";
- 				reg = <0 0x0ae94400 0 0x200>,
- 				      <0 0x0ae94600 0 0x280>,
- 				      <0 0x0ae94900 0 0x260>;
-@@ -3253,7 +3253,7 @@
- 			};
+ 	lockdep_assert_held(&vdev->submitted_jobs_lock);
  
- 			mdss_dsi1_phy: phy@ae96400 {
--				compatible = "qcom,dsi-phy-7nm";
-+				compatible = "qcom,dsi-phy-7nm-8150";
- 				reg = <0 0x0ae96400 0 0x200>,
- 				      <0 0x0ae96600 0 0x280>,
- 				      <0 0x0ae96900 0 0x260>;
+-	job = xa_load(&vdev->submitted_jobs_xa, job_id);
++	job = ivpu_job_remove_from_submitted_jobs(vdev, job_id);
+ 	if (!job)
+ 		return NULL;
+ 
+-	ivpu_job_remove_from_submitted_jobs(vdev, job_id);
+-
+ 	if (job->job_status == VPU_JSM_STATUS_SUCCESS) {
+ 		if (job->file_priv->has_mmu_faults)
+ 			job->job_status = DRM_IVPU_JOB_STATUS_ABORTED;
+-- 
+2.55.0
+
