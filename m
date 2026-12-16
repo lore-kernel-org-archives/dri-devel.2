@@ -2,66 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0C2606A322
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A9A606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+FTLz8
+	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Gyhnbooe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5DDDE11272E;
-	Wed, 16 Dec 2026 10:41:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 30EDF10FB8B
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:37:39 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A613562445;
- Wed, 16 Dec 2026 10:37:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5321F00936;
- Wed, 16 Dec 2026 10:37:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797417458;
- bh=7zznfqacyFYr6uGsnnjRNQLsPM4n4WLv7qvFIr/LZ7g=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mP+FTLz8xg3GTPWGTpIMKV5N4/7Yrva//OmUWTyyvQxvQfhe74LN6IXUgjBjGJdCe
- Fu6GVuU/hZfis8ZrfPWZ1Nygme6p8BTEVbj/kLht2B5ZAzIygFIvfOXv3l6xkOK8Cp
- YhjNZKC2jt0SuZmcEcon02jwlXXhRoCxGeUyKqi47iUKn9xsdQuR5uzlnyKV7aYVZw
- N1x29oK7H6axOTVUFKTjfX875EG3oGd5jnVvugkuiLgw28K5Jgiq90oGbcN4aTBdJ5
- GQVaz6pwVgQEplRnejp5D7Oji/TGe6TLfdyCgujkgBVz5oWiG9NTN2WYISmPcnX1d/
- bGAi69XIbfLMA==
-Message-ID: <sashiko-outbox-272770@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm
- has no owner
-To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>,
- "Vivek Kasireddy" <vivek.kasireddy@intel.com>,
- "Sumit Semwal" <sumit.semwal@linaro.org>, 
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
- Stanner" <phasta@kernel.org>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Kevin Tian" <kevin.tian@intel.com>, 
- =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>,
- "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "David Hildenbrand" <david@kernel.org>, "Hugh
- Dickins" <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>,
- "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "John
- Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Andrew
- Morton" <akpm@linux-foundation.org>,
- "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
- Yadav" <pratyush@kernel.org>,
- =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Dave
- Airlie" <airlied@redhat.com>
-Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
- kexec@lists.infradead.org, "Hongfu
- Li" <lihongfu@kylinos.cn>, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 683A211271A;
+	Wed, 16 Dec 2026 10:42:53 +0000 (UTC)
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com
+ [209.85.208.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ACFF610FB8B
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:32:59 +0000 (UTC)
+Received: by mail-ed1-f45.google.com with SMTP id
+ 4fb4d7f45d1cf-6baa6f27904so2200783a12.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 02:32:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797417178; x=1798021978;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=iqI23iLlZC3r1a2TmyY5rvs8rubynmZ77j2kJp+Oja0=;
+ b=GyhnbooeRfKqZPhdVr+qpcYOalo/Xtb7MFTXnVgDfY6QHN6kCxuNKJWfhxPjag4iA/
+ bggcUENUzmVh0giWDlWmh9cMhTaA4FUvSBvBXLMMM+DqBV+GFgb168A+DJcxWQy31Qmx
+ g6k/VjNkl5tsHs3tu4rk2QIK0LfxJPI5XNWmkSBEQGgIDcIGnbC/PoLdWwt2OtuETyHS
+ o5d+dqXp7o5PjUdGPqwb94EJ0pT4TQ6Ff2ZESByey+lug5xe/3PpQsHwcnuJv9sGEUs1
+ ecHizVu4wVB8U7i6uVGGQbYGbUDt6psi6y4rTteAnyPoOnTWWBuKSTwuY758fjvNjihk
+ JqKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797417178; x=1798021978;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=iqI23iLlZC3r1a2TmyY5rvs8rubynmZ77j2kJp+Oja0=;
+ b=HCePOYcFQc9A1fH2TqWSVCI5s2XCt4dav0p620V4qoy5sMq4XPic1Y/WtGHQHy22Ls
+ N4vf44enqQiXnpaumwQtSP0ptP2W/7dMZk142H+PjbHq4HtIiAq5BXWEMB14mgOext1C
+ ZjBo9H36ReUGxWAfqnwxz6h+EYXZ88IY8lQJNhhJVh7bypmxcOOBSK0iOlc/cjXYLavW
+ d7wojEa9DXGlY2Wmj3pDzWg4z2A+ZU2DRMGVuQIYji573na3NNz7a0uZezqZPaJiOolL
+ W8sz9Gk+Edg9PLr/q5v4dO7agP+r0cVEO0gpIuPGvX62PAuORSX+GEeDuJeut7aTTjFz
+ 60ug==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHHlaJyoN7QcAdZYB7dDy4KerxnJgq38eLvRJ5E+MIJ1z8eAB/7FuOlcne1cUNgo4UJg7J8uK2NUbo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFmr8pzPYYBQs6f26Sm+CUYS/YryfPy02WpN2Q1mhVZX+PQjBW3
+ BT/orVDkiIPU5VQR3fTZQv0OERGzBNWGRPgYjLadzP6uTf8iLCDeEq1i/8vXV4hWw0w=
+X-Gm-Gg: AZFdTZe0lvHWF3DDkciPfSY+k1ke2QO2Ccs15+4S3VW0HdPrgsGKWNsrLx9jqkbEa3Y
+ VEc9hhpqlxSOn2zV4UX7q7KJc/p6kdolXWhwvktfTf0X0PGXEe8zO4kiD+qgLU/nA7+fmd9mAPA
+ lEysBSEqOGWi8CXKVikh83wvLLuXjDPuS9AYA4nsTDtoBpX8RLgxq37iT4Nq5ZjDIaO7lYD8WZz
+ Vxd+fhsKIRy/GwTyK/T1ZZdML/sQZLog+2nh7hDhA+ZQ8Eb+Xr8CkT5w3zPEdEUy0EG6iv47AvU
+ kwPX8LL7jhVqUpcJp4/6PKLWJH8nsS8RxVppKyiLEZgDfX+OrjGxLnDgciisQ+7IDyGIfM57ZGH
+ JG725z5IAhIdV8xMkHsOXCdF8KGCl0o0DncfRCqgYTfJSgsS3CP++T6Wm+xRYFygCyoEFnpfrWl
+ o+py+DpCRj/MkAbWsVbW3y0JcgUYGBgxmeifjw6QZPPQj2+7M7w+3qzRBUvRmp+g6XSUMJ31sTH
+ PG+hS5LeOXIYiWBtSgo7VmAXnEMGdsGSYg/JBXbwAMznyVtb14bohoOQzTCQAx8/Jt550NCv2r6
+ G/KwjuDR6K1ZrGZcTA8O8LdvFZJVp9+2mRf8SA==
+X-Received: by 2002:a05:6402:4594:b0:6bd:304c:688f with SMTP id
+ 4fb4d7f45d1cf-6c96048dfbcmr1151011a12.8.1797417177669; 
+ Wed, 16 Dec 2026 02:32:57 -0800 (PST)
+Received: from zephyr.guest.lc ([169.40.129.30])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6c805b286d2sm1607006a12.17.2026.12.16.02.32.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 02:32:57 -0800 (PST)
+From: Roman Linev <admin@mswin.me>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, vkoul@kernel.org,
+ neil.armstrong@linaro.org, mani@kernel.org, linux-phy@lists.infradead.org,
+ jonathan@marek.ca, lumag@kernel.org, freedreno@lists.freedesktop.org,
+ robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch
+Subject: [PATCH v3 3/3] arm64: dts: qcom: sc8180x: Select the v4.0 DSI PHYs
+Date: Wed, 16 Dec 2026 13:32:43 +0300
+Message-ID: <20261216103243.345527-4-admin@mswin.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216103243.345527-1-admin@mswin.me>
+References: <20261216103243.345527-1-admin@mswin.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:37:35 +0000
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Wed, 16 Dec 2026 10:42:52 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,81 +94,74 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
-  limits
---
+Both SC8180X DSI PHYs are v4.0, as described in the downstream
+SDMshrike device tree. The generic qcom,dsi-phy-7nm compatible selects
+the v4.1 configuration in the MSM DSI PHY driver. On the Huawei
+MateBook E Go LTE this leaves the panel displaying noise even though
+both DSI hosts bind and the CRTC is active.
 
-commit 0e8b7876cefb8cc561d577cf657073e58370e6df
-Author: Hongfu Li <lihongfu@kylinos.cn>
+Use the SC8180X compatible with qcom,dsi-phy-7nm-8150 as the fallback
+for both PHYs. The SM8150 v4.0 settings restore readable output at
+1600x2560 at 60 Hz.
 
-mm/hugetlb_cgroup: fall back to root when the mm has no owner
+Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
+Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
+Signed-off-by: Roman Linev <admin@mswin.me>
+---
+v3: Put the SC8180X compatible first on both PHYs, as suggested by
+    Krzysztof Kozlowski.
 
-This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
-of NULL when mm->owner is NULL, and removes the resulting NULL check in
-__hugetlb_cgroup_charge_cgroup().
+The visual comparison used a local board DT on v7.4-rc3 with the
+SM8150 compatible alone. A probe-time PLL warning remained.
 
-> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-> index 67446ad417571..51a62f4c4f09b 100644
-> --- a/mm/hugetlb_cgroup.c
-> +++ b/mm/hugetlb_cgroup.c
-> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(=
-struct mm_struct *mm)
->  	if (mm)
->  		task =3D rcu_dereference(mm->owner);
->  #endif
-> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
-> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
->  }
-> =20
->  static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_page=
-s,
-> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, u=
-nsigned long nr_pages,
->  again:
->  	rcu_read_lock();
->  	h_cg =3D hugetlb_cgroup_from_mm(mm);
-> -	if (!h_cg) {
-> -		rcu_read_unlock();
-> -		ret =3D -ENOMEM;
-> -		goto done;
-> -	}
->  	if (!css_tryget(&h_cg->css)) {
->  		rcu_read_unlock();
->  		goto again;
+With both local PHY compatible overrides removed, the only changes
+from the previously booted gaokun2 tree were the two compatible
+properties. Both PHYs remained enabled.
 
-[Severity: High]
-Does falling back to root_h_cgroup allow an unprivileged process to bypass
-hugetlb cgroup limits?
+An arm64 QEMU test on linux-qclaptops b46f2b89ca3d unflattened the
+DTBs as detached trees and used the registered msm_dsi_phy driver's
+match table. For each PHY, of_device_get_match_data() returned the
+same configuration pointer for v3 and the previously booted DTB.
+The old generic compatible selected v4.1. The SC8180X string alone
+did not match. This did not exercise PHY probe, PLL lock or scanout.
+The v3 pair has not been tested on the tablet.
 
-Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
-deliberately failed the charge when mm->owner is NULL because root_h_cgroup
-cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
+An OpenAI coding assistant compared the sources and test records,
+prepared this patch and message, and ran the host and QEMU checks.
 
-A confined process can create a hugetlb memfd, fork a child that maps it
-with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
-process_vm_writev() while the child exits.  mm_update_next_owner() then
-clears mm->owner to NULL while the mm and VMA remain alive.
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
-alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
-page cache, letting the parent use those hugepages with zero charge to its
-cgroup and exhaust the global hugetlb pool.
-
-For the iommufd case described in the commit message, userspace can already
-transfer pages->source_mm across exec or fd handoff via
-IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-for-mem=
-fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D3
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+index bbdca7d0..1b8e2417 100644
+--- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+@@ -3183,7 +3183,8 @@ opp-358000000 {
+ 			};
+ 
+ 			mdss_dsi0_phy: phy@ae94400 {
+-				compatible = "qcom,dsi-phy-7nm";
++				compatible = "qcom,sc8180x-dsi-phy-7nm",
++					     "qcom,dsi-phy-7nm-8150";
+ 				reg = <0 0x0ae94400 0 0x200>,
+ 				      <0 0x0ae94600 0 0x280>,
+ 				      <0 0x0ae94900 0 0x260>;
+@@ -3253,7 +3254,8 @@ mdss_dsi1_out: endpoint {
+ 			};
+ 
+ 			mdss_dsi1_phy: phy@ae96400 {
+-				compatible = "qcom,dsi-phy-7nm";
++				compatible = "qcom,sc8180x-dsi-phy-7nm",
++					     "qcom,dsi-phy-7nm-8150";
+ 				reg = <0 0x0ae96400 0 0x200>,
+ 				      <0 0x0ae96600 0 0x280>,
+ 				      <0 0x0ae96900 0 0x260>;
