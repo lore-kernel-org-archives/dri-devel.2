@@ -2,58 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6E3606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272FE606A329
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYdLpvYM
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=ZQq0srSb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC4E7112883;
-	Wed, 16 Dec 2026 13:03:09 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C3A23112883
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:03:02 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 08AB060CB6;
- Wed, 16 Dec 2026 13:03:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89E211F00936;
- Wed, 16 Dec 2026 13:02:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797426181;
- bh=cP0WpQI8snV1ZeGlyxOKCJLjJhT4uwhk1wbzKX9DopU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=iYdLpvYM0rC27xaeVj9BkPzOcLMmuKa5xhhk9xGas6Sfo8xCfiyxw+Alw4MzXT167
- gPPhJ6PKlwHXnZFcUEUdT/5aQJDk1gf4GQt581R3QuIV+5l29KhS1s2iQMvmK2CgRu
- ek14nCV1R1fHkquB7cK6vgcdK89o9ziRLdLVT0sMkHhb/i63wpCKUBfIvALX3OfKi9
- A5S/8Lt0SKa5oO5MxdNwGtgu5ST+BFb0hldA/l1EJqf5U4KsMNCjuaPz8iXjrTCrkL
- xozFNSdEI9jg7SPn00Q9STfpUpH2Khpt1NPx3NilxTIVKRoh5Id8sNRnlN5sq/NIAS
- JHIUxO6al7x+Q==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Adam Elkerkouri <adamelkerkouri@protonmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>,
- =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
- transmute::FromBytes
-Date: Wed, 16 Dec 2026 14:02:53 +0100
-Message-ID: <20261216130253.3036781-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
-References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
-X-Patch-Reply: applied
+	by gabe.freedesktop.org (Postfix) with ESMTP id 74EA3112884;
+	Wed, 16 Dec 2026 13:04:20 +0000 (UTC)
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
+ [185.132.180.163])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 29BC8112884;
+ Wed, 16 Dec 2026 13:04:14 +0000 (UTC)
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+ by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6BG6KoGs2765584; Wed, 16 Dec 2026 13:03:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=dk201812; bh=hLDXnknLIGe+PRcG1BB+UCw
+ j/mx1z7HqeK2qEaLOCZs=; b=ZQq0srSbKkg9icJ6derF7q+v8tQXFnPO4ha7C+J
+ 77EOjlXK0swwSslww+NXxbZYgJjdARwclq2h6xdQGZqAgi21wJcRS0rl/VDuemV0
+ 2PcMpt3s1+OPBe58vVeqFWFrrWFwJOKEszy7dbJcrqzQigcQTJ4mSd1ddAkSTsBn
+ Fky3/ulYnJA1Detu51uKGXg11GC9JIfeNPI6m1kKRHb1lDLqOqEn/2uJ4fFlUzdt
+ 9nmoP5OfWhEpHEzXuN72beVTlbHNJude8Y/4O4pvMSJ44JJHzAWT31CsHzcO2YJU
+ iYIfWku2uziWAym/JGk6hqqKw+eEVKae0rxS/jwl+Qk2Z+w==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80bn7n-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Wed, 16 Dec 2026 13:03:56 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
+ 2026 13:03:53 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH v7 0/4] drm/imagination: Clean up MIPS firmware interfaces
+Date: Wed, 16 Dec 2026 15:03:21 +0200
+Message-ID: <20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABmMImsC/43Oy26DMBAF0F+JvK4rz+AHZNX/qLLwY0hclYAwQ
+ Y0i/r0mXZQKyeryambOnQdLNEZK7Hh4sJHmmGJ/zcG8HJi/2OuZeAw5MxSoQYDkTvIUu+Eztnf
+ exSHxYSIeqE2c0BG0GqoAkuX7YaQ2fj3t99NPTjf3QX5awXXjEtPUj/dn+Qzr3n96ZuAij20wz
+ umaEN9id57Iv/q+Y2vRjBsKsURhpohQCvSistLtqGpL6RJVZUrVRtQm1BZruaPklmpKlMxUo5U
+ WEkhIsf9K/VLZKlEqU0E535rQKAt2R+ktVfxKZ0orUJXzjTXg/1DLsnwDsAfq50wCAAA=
+X-Change-ID: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>
+CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
+ <dri-devel@lists.freedesktop.org>, Alexandru Dadu
+ <alexandru.dadu@imgtec.com>, Brajesh Gupta <brajesh.gupta@imgtec.com>,
+ "Matt Coster" <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797426233; l=3559;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=aYqpKZfMCEwJ8sB6t9HwlKsGCaTWSBOyhPKLfSpN/BY=;
+ b=sXjl/CyxXNFQdsbDxrT64dX+Ztxi55S4yoFdFWk3uvxFjt8PIlc/Ou7eIlu297aTvyidn2lRD
+ sn/TsvXnhecDtZG9u1LjeSp4LNE1ok6F2E3e7A6l9ZeffBO4NVYxeFu
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b228c3c cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=QyXUC8HyAAAA:8 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=_O3DOGVWAAAA:8 a=e5mUnYsNAAAA:8 a=37_Hhy9oBCt8YZBu8RgA:9
+ a=QEXdDO2ut3YA:10 a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+ a=2TKV-7w1aU1AVAwN0oqT:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-GUID: IFLTvFvezKFz1lkytnLaUd9ptn-Smg3R
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX+CMRE7qdlvtq
+ xeJ4ciCr9B7ATg80hWkBQ/gASPmdxTqkgnAkj9wbDveOvoK6T5YDxXWZ+21aGaXyovPvCt8y1G/
+ xilNaydxxTcKbGthXMcvHxP2DGN4ksdqo4Uf8L4VGmN3Yv78Lj2pFgE+KAy0HXHDxYwBEwdvKzB
+ /zAG+r+hsTnievqZL8BF0yDy/00GnPDMRiJeAJJEiUFuMg1RapViezbXON7XCxavkNnoz9j6iYc
+ h2HCWZFpI4z1fQAKsBVpzjs8SZX9ICcMAiebyOKnQBe7hk9qqM+uESoE3lAvitLFqD4by4XL/Sg
+ EcX+jTRY7el6JM+mCnpr9nT1z2Xzj1v68qxyaW5xrHgW87jOHz/fU/oVoVDNrGZPmvMinhOR31h
+ vP8UqbwQbsipelNp2ZqHRRPBoN8bNMXR14jW9O92X0Vr7PK2Gvf/ZR3x5Ya2znWt/RvkJA4ovSA
+ 5YZGZCtCvtXz9C4op9Q==
+X-Proofpoint-ORIG-GUID: IFLTvFvezKFz1lkytnLaUd9ptn-Smg3R
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX5dRVpRQhOUtx
+ KyrVna8cW2iCxPZSIlrHEIljYEv/2RS1CsZmT1GETld2/ag6W+wNe+Wyfq3LdsfoSNvA5wxiRma
+ sYRubmqIm9NDdPyqNhtsfPcaCBR16fI=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,26 +99,90 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 23:28:53 -0500, Adam Elkerkouri wrote:
-> [PATCH] gpu: nova-core: fwsec: use zerocopy instead of transmute::FromBytes
+1. Limits access to the MIPS firmware interface, keeping its state
+   within the relevant implementation.
+2. Align MIPS firmware headers with the other processor headers and add
+   "_fw_" component to the headers filename.
+3. Improved logging in error paths.
+4. Simplify MIPS PTE definitions.
 
-Applied, thanks!
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+Changes in v7:
+- Update the pvr_vm_get_pt_phys_addrs() to use PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES.
+- Remove include guards around the include of pvr_rogue_mips_internal.h.
+- Added "Reviewed-by" tag.
+- Link to v6: https://patch.msgid.link/20261109-b4-simplify-mips-pte-defs-v6-0-65153bc9a71c@imgtec.com
 
-  Branch: drm-rust-next
-  Tree:   https://gitlab.freedesktop.org/drm/rust/kernel.git
+Changes in v6:
+- Included linux/types.h in pvr_vm_mips.h (issue reported by Sashiko). 
+- Link to v5: https://patch.msgid.link/20261102-b4-simplify-mips-pte-defs-v5-0-d5bcf7d95a1a@imgtec.com
 
-[1/1] gpu: nova-core: fwsec: use zerocopy instead of transmute::FromBytes
-      commit: 82eec08ca036
+Changes in v5:
+- Update documentation for pvr_fw_device struct (pointed out by Sashiko).
+- Link to v4: https://patch.msgid.link/20261029-b4-simplify-mips-pte-defs-v4-0-9656041e040b@imgtec.com
 
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+Changes in v4:
+- Update the commit messages to better describe the changes.
+- Link to v3: https://patch.msgid.link/20261026-b4-simplify-mips-pte-defs-v3-0-587087d8a284@imgtec.com
 
-The patch is queued up for the upcoming merge window for the next major kernel
-release.
+Changes in v3:
+- Squash a commit that ads "_fw_" component to the MIPS firmware headers filename. 
+- Link to v2: https://patch.msgid.link/20261022-b4-simplify-mips-pte-defs-v2-0-ee2402c03a4b@imgtec.com
+
+Changes in v2:
+- propagate the commit update to PVR_MIPSFW_TLB_GET_PA().
+- removed the RISC-V group from the target group of this update.
+- Link to v1: https://patch.msgid.link/20261014-b4-simplify-mips-pte-defs-v1-0-b4ad7bb68e22@imgtec.com
+
+To: Alessio Belle <alessio.belle@imgtec.com>
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org
+Cc: imagination@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+
+---
+Alessio Belle (2):
+      drm/imagination: Limit access to the MIPS firmware interface
+      drm/imagination: Make the MIPS firmware headers arch-independent
+
+Matt Coster (2):
+      drm/imagination: Improve some logging in error paths
+      drm/imagination: Simplify MIPS PTE definitions
+
+ drivers/gpu/drm/imagination/pvr_fw.c               |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw.h               |  11 +-
+ drivers/gpu/drm/imagination/pvr_fw_mips.c          |  77 +++--
+ drivers/gpu/drm/imagination/pvr_fw_mips.h          |  49 ---
+ drivers/gpu/drm/imagination/pvr_fw_mips_internal.h | 305 +++++++++++++++++++
+ .../drm/imagination/pvr_fw_mips_internal_check.h   |  35 +++
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c         |   1 -
+ drivers/gpu/drm/imagination/pvr_rogue_mips.h       | 335 ---------------------
+ drivers/gpu/drm/imagination/pvr_rogue_mips_check.h |  35 ---
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          | 163 +++++++---
+ drivers/gpu/drm/imagination/pvr_vm_mips.h          |   4 +
+ 11 files changed, 516 insertions(+), 505 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
+
