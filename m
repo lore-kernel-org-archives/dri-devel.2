@@ -2,105 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4088606E5C9
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 21:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF6B606A320
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 21:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KG+7z6gR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 13B6A112C62;
-	Wed, 16 Dec 2026 21:05:37 +0000 (UTC)
-Received: from fout-b7-smtp.messagingengine.com
- (fout-b7-smtp.messagingengine.com [202.12.124.150])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 35479112C62
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:05:25 +0000 (UTC)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
- by mailfout.stl.internal (Postfix) with ESMTP id 6A8441D0014A
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:05:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
- cc:cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
- x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
- iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
- gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
- 099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
- v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
- Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
- XPACQHjlQyanP6PrBa7Lqg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
- 1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
- 8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
- idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
- K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
- XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
- YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
- OoZXUGrCKw7N4a0TTOhmg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
- mf=PGFsZXhAc2hhemJvdC5vcmc+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm3:rsa-sha256:QuITg0Z3hbm+cXLGF58yu637m8aj5Z5FmdgvqEgIXidlda7
- Gfsh4EO9y7e9Kyu9FOkiLGdx0XvYSU75gdXl5uqHliWxBRmi63c0oXXOivfLHG6E
- HcfA5PWmh4Comq3+mZYWGwcDT5T6caastN9Pz6E02AQzWGsPznRUxD1r0m+/0dLh
- g/3awXkWcXP77PgowwEsWLCJBbLjJDkPMMFBsVidTs79BAQ42OGVMtbYm5EWtQB1
- cvPtJFBGSLadSEVpX8e+OTYqG/FWt2Y4AHsWap+1l0Pp67JszC9cji9Z+Lt7DMnh
- syEJs00lzIS78ZZ0fH2jQFDUP+c32sltJlxYObg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
-X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
- <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
- Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
-X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
-X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
- H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
- 4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
- UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
- FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
- y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
- 670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
- 4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
- Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
- 4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
-X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
- <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
- <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
- <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
- <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 16:05:21 -0500 (EST)
-Date: Wed, 16 Dec 2026 14:04:38 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
- <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
-Message-ID: <20261216140438.6ea20fc8@shazbot.org>
-In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 71CF710EA37;
+	Wed, 16 Dec 2026 21:13:11 +0000 (UTC)
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com
+ [209.85.222.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CCF4F10EA3C
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:13:05 +0000 (UTC)
+Received: by mail-qk1-f176.google.com with SMTP id
+ af79cd13be357-93cb60c9315so2308285a.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 13:13:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797455585; x=1798060385; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=kPJ7w9zZalQQFfu975X/DRdK0EEFdfYm0fkOEDK9JLU=;
+ b=KG+7z6gRUUTLJxRv2WAFum/jXUoPuT+8KRufiFT3o9ErMfyMNdUmCQH+e6k164yr8e
+ zQZ+V2bYkr59HbFwAIv/cCoHcYz6jLeUT6080u3coz7ywVLVIhXezy9BXlHL0DRZiI3+
+ f1kTa28mosKvMj38eh5wBK6s+T2EyqTEhKk1laqVtLSjH53KDTdXgDmAhtUT05fgiJ6i
+ QBjsDwW4S7QMKXNvS5VvQjd8mMnDSOpwjx8Lqo6IDHBoy3TZBjUKpXqTfTU/QzkEzgZh
+ BrGeuJLC20tC51QtoFetTU+lEs3AL8/MGo6VmDmdd3YE/C0b7dZ2gsNiVeaCta5bQutK
+ Zzow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797455585; x=1798060385;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=kPJ7w9zZalQQFfu975X/DRdK0EEFdfYm0fkOEDK9JLU=;
+ b=xFyHn4n2hAVgmnm4JnHKQAbJFk1PeJDg9pUt4VIetvcZ/cMDPD3Ac3JE5V4VCe6dyv
+ M5H851//Gw85XYgzrcWS6ZOgJ1DvgpT07F1q+pTH8fuVpXeM56l/ymdZyBjnKHrdiQE/
+ 0M12UpEOqcJqy8kIIHQsEG2FlOH/qI85hHN9aYsHUMJ09hFimSf7/ra31yq9lJsko3Pe
+ smqVCmx7ltTNQt9WbBEwtYKLu03XZvst6FXujTu3UEWTk76XqBG3JPTdiI0svkTfEiTV
+ w79LIqQCWITPUF0EPTYs/CrpomTRvjGEw+Pqg6k2G+z3Va7cLRY1AN0svtWbp50/hj/W
+ EebQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG8jsxAsG53zSpaqcyTR9wagW8i8Debc96kuW/EhVxf6I9NXp99QaPhS+CpcnJzgYEP9RBZTI0UY5s=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFqng5a/938WY/A7AacwnJwnffrs+DKyZMBHsUpXAYHR6N6/6zh
+ EiICjRZJk8g/D4nS6P2TZ8mbXzUmd6lpi0yqNWFI8jY1LoIP3o0IG+HV
+X-Gm-Gg: AZFdTZeusK4KCaOLAKCwO1t9vgr06FT2eQGkuVNI4lFxqnz82qUw9UBaU6OBDO/9Fzk
+ PwcTtt3pAWHryrdzmpivhUo5eLodFgX2Xop5G/v8r99It4TUD3+WGR9BBHDR6gcJg8xA3KsbKDS
+ 77LxdUes2CNkTm99RKWooSBIOaCRgShVkmQZDWd9zBU6IfsOFLyVsmE6oEymO4S/DZ5rGrHmMKy
+ +eAIIU9uZoaHEGlhLMDKKE9pVP5HIsB7IEhvEF7lMOL/gk72kTHvdiZG4Yb7jBk2yM/SeXie9u0
+ AL9vS34x30DMSeAn8tRs7Aq8ORGhIw7oeRuLtveET3PjufUufA/TNlGEU+jCCgna4POzA6nzhji
+ ULKgc9q2zAFdv44HrioBunahCKSkBaCi7QlwhdejuMuOY71TrAbfpmaxu7/vRusP0zGHehI8azV
+ QNAjLwWVXGz2Ov5sFaFi5ARajgoILkFnQf8j4sWsj5VydeoDnE/D5kZWk/N0GwOjGwpsoZ9XoEG
+ SuVhdOalPfEfHK10UpOsu6cWAlh3Gd8QzCODM7rcvz0i5JU6VFb9yGvLV8dxf+aUc+zLz5+JWEO
+ 0cCSQZJePv1oUAlEnq+CAn7mJdbYzlICzxM17s0amCqFrrbQebPNEGQ52FXVpWEsX0LPIn3UuCO
+ ny53Fdtzgd/4=
+X-Received: by 2002:a05:620a:6797:b0:94e:55f:763e with SMTP id
+ af79cd13be357-94e055f809emr366112585a.5.1797455584356; 
+ Wed, 16 Dec 2026 13:13:04 -0800 (PST)
+Received: from [192.168.50.20] ([142.255.23.46])
+ by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94d3ea7f459sm265005285a.26.2026.12.16.13.13.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 13:13:03 -0800 (PST)
+From: Connor Abbott <cwabbott0@gmail.com>
+Subject: [PATCH v3 0/2] drm/msm: Fix MSM_PARAM_GMEM_BASE
+Date: Wed, 16 Dec 2026 16:11:45 -0500
+Message-Id: <20261216-b4-msm-gmem-base-a7xx-v3-0-757f87bba9c5@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NwQ6CMBAFf4X07Jp2wRI8+R/GQ1sWqLFiWmwwh
+ H+3xYs3PU7y3szCAnlLgR2LhXmKNtjxnqDcFcwM6t4T2DYxQ45SoJCgK3DBQe/IgVaBQNXzDA0
+ vBdfVQQkyLH0fnjo7b97z5cPhqa9kpizLi8GGafSvLRxF3v1qRAEcjNZKy5p3shGn3il725vRs
+ dyI+JcFkwWJ102LukZZfVvWdX0DEwkn2BIBAAA=
+X-Change-ID: 20261216-b4-msm-gmem-base-a7xx-90310b45a1ec
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Connor Abbott <cwabbott0@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797455583; l=3814;
+ i=cwabbott0@gmail.com; s=20240426; h=from:subject:message-id;
+ bh=EnYH6iDRy1mywz7J7xd6RZnIBZGQUFysSFfskEEPtkg=;
+ b=Vq2qwI7yeR1PiatV6HfRyZN15atdIpv3IQ+k35wCT+v9ieSseYjtJlaT5vR26yn8GzTzCZltM
+ j1WocWo8m3lBHRSbqFyfh1rj1wygZnqozUqnCW3QMHwWlZLYPgg8OJZ
+X-Developer-Key: i=cwabbott0@gmail.com; a=ed25519;
+ pk=dkpOeRSXLzVgqhy0Idr3nsBr4ranyERLMnoAgR4cHmY=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,108 +107,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 00:25:48 +0530
-<mhonap@nvidia.com> wrote:
+All modern Adreno GPUs have a "GMEM aperture" in UCHE. This is a
+programmable region in UCHE where accesses are redirected to GMEM. The
+kernel programs a base address for the aperture (the "GMEM base") and
+communicates this to userspace via MSM_PARAM_GMEM_BASE.
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio-pci does not let the user access one range of a BAR, the MSI-X
-> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
-> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
-> one generic interface [2]. This series adds it, with the MSI-X table as
-> its first user.
-> 
-> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
-> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
-> Sashiko found in v1.
-> 
-> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
-> into a sorted list of ranges, each excluded from read, write or both.
-> No functional change.
-> 
-> Patch 8 adds a list for each standard BAR, fixed while the device is
-> registered, and puts the MSI-X table on it. The table location is read
-> once, at init, instead of at each open.
-> 
-> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
-> MSI-X test.
-> 
-> The vfio-cxl series adds the HDM decoder registers, and the mmap and
-> dma-buf exclusion with them.
-> 
-> Changes since v2 [3]:
-> - 1/9, 2/9:
->   - Fixes tags dropped
->   - Reviewed-by added; the messages name the later users of the error
->     paths (Yishai, Jonathan).
-> - 3/9:
->   - simpler fix (Alex).
-> - 4/9:
->   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
->     and the one-dword limit of an I/O Request (Richard).
-> - 7/9:
->   - size_t loop variable
->   - the loop runs under a NULL check of the list instead of after an
->     early return (Jonathan)
->   - the MSI-X block moves into the non-ROM branch, so patch 8 only
->     replaces it (Alex).
-> - 8/9:
->   - the message says why the ROM BAR keeps its list on the stack
->   - kernel-doc wording
->   - the registration helpers instead of refcount_read()
->   - u8 bar
->   - a comment on the clip of the table (Alex, Sashiko)
->   - the insertion point in its own variable
->   - the message says that a config read returning all ones also fails
->     the init (Richard).
->   - Blank line before the trailers (Jonathan).
->   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
-> 
-> Changes since v1 [5]:
-> - Patches 1 to 7 reworked after review, with Fixes tags added.
-> - Patch 8 reads the MSI-X table location once, at init, and a config
->   read error fails the init with -EIO; patch 9 removes msix_offset and
->   msix_size. A range added after registration gets -EBUSY.
-> 
-> Testing:
->  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
->    running CUDA/UVM workloads in guest.
-> 
-> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
-> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
-> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
-> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
-> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
-> 
-> Manish Honap (9):
->   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
->   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
->   vfio/nvgrace-gpu: Return 0 for a successful resmem access
->   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
->   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
->     range
->   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
->   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
->   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
->   vfio/pci: Refuse ioeventfds over write-excluded ranges
-> 
->  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
->  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
->  drivers/vfio/pci/virtio/main.c      |   6 +-
->  include/linux/vfio_pci_core.h       |  18 ++-
->  5 files changed, 269 insertions(+), 77 deletions(-)
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+Currently, we only use the GMEM aperture to read the contents of
+attachments in GMEM as a texture (i.e. framebuffer fetch in GL or input
+attachments in Vulkan). This uses a special tiling in the texture
+descriptor, and it turns out that all the way since A650, this tiling
+makes the HW bypass the GMEM aperture, and the base address of the
+texture is reinterpreted as an offset in GMEM. We assumed this was only
+true on A8xx when bringing up A8xx, but actually this has been broken
+all the way since A650, and Mesa has been adding the GMEM base where it
+shouldn't on A650 through A7xx. On A650 (A6xx "gen 3") through A730
+(A7xx "gen 1"), the GMEM aperture disappeared, but it was added back on
+A740, for use with "generic" loads/stores not through a texture, with a
+base of 16MB. However, we forgot to change the value returned by
+MSM_PARAM_GMEM_BASE and the kernel kept returning 0 even when the GMEM
+base wasn't actually 0. On A702 we had the opposite problem, where we
+returned a GMEM base of 1MB even when the UCHE aperture doesn't exist,
+making Mesa add an offset of 1MB when it shouldn't, but that
+happened to work due to the HW ignoring the high bits of the offset.
 
-Applied to vfio next branch for v7.5.  Thanks,
+This all fell apart with mesh shading, which uses GMEM with "normal"
+loads and stores and therefore still uses the GMEM aperture. There may
+be other cases we want to actually use the GMEM aperture on A740+ in the
+future too.
 
-Alex
+We already fixed A8xx, which was simpler case because Mesa already
+correctly ignored GMEM_BASE for textures. This is a more complete fix,
+which reworks how we program the registers so that they can never get
+out of sync again. We also bump the version so that Mesa can work around
+the issue with older kernels. It only avoids breaking old Mesa on A7xx
+GPUs with a GMEM aperture by relying on an undocumented HW feature. It
+turns out that when reading textures from GMEM the TP simply ignores
+offsets that are a multiple of 16MB (the largest GMEM size on A7xx is
+only 3MB), so adding the GMEM base of 16MB happens to work even on old
+Mesa that incorrectly adds the GMEM base for textures.
+
+This is the kernel half of the fix. The Mesa half is at [1].
+
+[1] https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47521
+
+Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
+---
+Changes in v3:
+- Rework series to not add a new param, since it turns out that changing
+  GMEM_BASE won't actually break old Mesa after testing on A750. Instead
+  bump the driver version.
+- Link to v2: https://patch.msgid.link/20261216-b4-msm-gmem-base-a7xx-v2-0-2e079d2b7264@gmail.com
+
+Changes in v2:
+- Fix missing "return 0" (sashiko)
+- Don't program GMEM aperture on GPUs where it is 0, following downstream
+  (sashiko)
+- Link to v1: https://patch.msgid.link/20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com
+
+---
+Connor Abbott (2):
+      drm/msm: Split GMEM base determination from programming
+      drm/msm: Fix MSM_PARAM_GMEM_BASE
+
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c   |  4 ++--
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c   | 14 ++++----------
+ drivers/gpu/drm/msm/adreno/a8xx_gpu.c   |  7 ++-----
+ drivers/gpu/drm/msm/adreno/adreno_gpu.c | 20 ++++++++++++++------
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h |  2 ++
+ drivers/gpu/drm/msm/msm_drv.c           |  3 ++-
+ 6 files changed, 26 insertions(+), 24 deletions(-)
+---
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+change-id: 20261216-b4-msm-gmem-base-a7xx-90310b45a1ec
+
+Best regards,
+--  
+Connor Abbott <cwabbott0@gmail.com>
+
