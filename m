@@ -2,65 +2,128 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603A6606A331
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6CA606A687
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:14:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VPtg0QRj
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Edo7rYSj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C7D8810E93B;
-	Wed, 16 Dec 2026 12:12:39 +0000 (UTC)
-Received: from mail-m60126.netease.com (mail-m60126.netease.com
- [210.79.60.126])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB32710E2A4
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 12:12:32 +0000 (UTC)
-Received: from [172.16.12.90] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 71297238f;
- Wed, 16 Dec 2026 20:12:27 +0800 (GMT+08:00)
-Message-ID: <de759b11-281a-4fc3-9602-3ff276aa064b@rock-chips.com>
-Date: Wed, 16 Dec 2026 20:12:26 +0800
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF9081127F4;
+	Wed, 16 Dec 2026 12:14:29 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011040.outbound.protection.outlook.com
+ [40.93.194.40])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF44F10E968;
+ Wed, 16 Dec 2026 12:14:22 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IzUPDXnP1DpayU7GaxezBXNLvT5rUZSwhcZcmyhuUAFEmTzJMP0o/L8KbvehsFXdtn3HUgWR9aIkW5BK+aL+DlFJq4y0myqD3wjui8+39LOa6DYtTR4CYzIEE7ntdD0Ho8R8D+JUk8YcQgGp9rYl0y9hTNsLvq3yNmN552b3/ZzAenTFBD6SR6P/sIjckvUKtnj8pv61ko9dpW5uZ1AQIV9l84ATUbEztZVSnvH5KO9Umde3vWSQ0nO3IrXlvLdb7/OdmaKvvQzLn3zdjkGrCbPZbI1appyNupk4TbMR8t5XsZ8rGnORZG0KpYKmUdqoGZB6B4YSOf+9sifZ4O971w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Q7yH8G2cjHZMrgKMXfApbGH/8xX7dkwfS1mOcvppm7I=;
+ b=IJz1WyhUdN9RG3+feUBGFtN0UHPc9vQO3zBXSKZYkgD5wvnOtv+NvSvY7PGMvSjB0DBz96Awy515bnLi6YjVRfnOJeP5GEgx4dXs41rT+qSyK+KeIskckNkvShbiN8QoLFs3KRTCsrQGTUJz05tJN5mdnJ4vz2WUb5vXKPFqyr/uFZ7gbYDLf7u6dsYkrI8WO8iUyEM1z2H/Uo1ROepCNBpatt95+aTsdLfyvvzuNorsqsnlyU7OnNseDW6zoFRSMm7N4nN91W4VPTBJmZ7jImfvkuI/+lXnlxjXKuK3zwSs1kyR74zefZLpfkqFeYdT29VHDvZc3gg9ouVO2QynCQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Q7yH8G2cjHZMrgKMXfApbGH/8xX7dkwfS1mOcvppm7I=;
+ b=Edo7rYSj+f/R5zQJqPrMf8+zJIPiXL8fUGIbAnLqSdeeNnZcd2xTfr0MXCXxgBwinAWWTYfcsvpugSFBflLiMtQg9fMhiGM/7Z71wtp7toLYYBygK74D98PjSuf+HNIlr0r7RlI7zwm0QaKl+aIyfBr1mwZR1GS8r54sDpdtKpU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS0PR12MB9446.namprd12.prod.outlook.com (2603:10b6:8:192::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 16 Dec
+ 2026 12:14:18 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 12:14:18 +0000
+Message-ID: <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+Date: Wed, 16 Dec 2026 13:14:13 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 22/23] drm/bridge: synopsys: dw-dp: Add audio support
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: hanindhito@bagus.my.id,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>,
- Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, kernel@collabora.com,
- linux-arm-kernel@lists.infradead.org
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
- <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>,
+ Robin Murphy <robin.murphy@arm.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
 Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa27ec4aa3403a7kunm12ee011f95582d
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQxlNVktIGUtCHhoeTkodTVYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=VPtg0QRja9E/qwefgXfJI6jRwrTmp+1TWM4bZWmMEVSh1HhaYyT5yzUQBPYB4+yJVTuDbLuA/CfRl7a2Q1QkAGPKIeRVTUvFb/ebYmrrGdEWg053uDcjKNp+95ovpTJBOdgocKRfDE3NVhY7RfBTzJ879jdMJLnHxxJA4WrfRO4=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=N9lfIQv6AutBcS+kcnIM6dsyDBaZ/cDqKp0H4fzOwQo=;
- h=date:mime-version:subject:message-id:from;
+X-ClientProxiedBy: BLAPR05CA0015.namprd05.prod.outlook.com
+ (2603:10b6:208:36e::15) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB9446:EE_
+X-MS-Office365-Filtering-Correlation-Id: c17039af-01c9-4520-0d2f-08df5b6e1bbb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|376014|1800799024|23010399003|7416014|18002099003|22082099003|10067099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261009221227099003|261009223027099003|261022113327099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261102130727099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: xduAZbTExhZlDuvfPiw03h4aH1EgIB0dYaORxOMO86AFPhhBQ+Gi7SPoOZl2O0UWhwFSI0AE9BxVtrOX71O+4JxcQ0D/lox8TxzYy0ghFHdQR6YYExssOgUl+bJCO6qGqd4mrjWC3DPDafK3TNEwp2GqTsPWMX6bXyg6U8oXyO7yuPHc0dyCUdrWkxXWPO7h8UD+QKEyGZYCtjOYb6a3eQzJcYOyiCd1maSC/n/leQZ4/nT0Qu0xLWYybrRk3Zm4Fkx69o00gTU2prkTrlYH6IG3k0c9F4FJNO9VJjBPSJkr3gknZ568GM/Nx+v83DeqD3jdHpKmozjNNVNVyZf1yr+tpr91a3Wp6iaC4HebDncVUrT467wh3SxAMLfLQbKtugOHLMslTqGuYd+8clioaXRui142LF107bROnIZOKCFkn0oJfs3s4U0s/KoxWPClmsHqlkfcxEbniQoEWYFlyK70daysCN7VPX1TZAAvR3DzpJQTwXpxvyQ/V2aux8fhjFexUcj/5Bz+hEotAbTtSsfehp26sXWh+NCORR+3q3V/nSSXDhtOK6kCBDd2ItAgF+jMTPWRVKsiCgQVwECtOLjC8UFtDK2VwG2DQKBi5BPxRN4EEaBLKQqbQiJMUxWn
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(7416014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009221227099003)(261009223027099003)(261022113327099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261102130727099003)(6133799003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?R3A1WSszUXBqZHdBUkV5TmgybGQ2MzlMZDNKTnRKSFBRNmQ4VVlpQWdNQW9S?=
+ =?utf-8?B?QmxMSy95THZFTGUySGQ1UGtXOElLVHArYTJPb2RXYWM1UHpCNkM5VXlTMjIv?=
+ =?utf-8?B?ajBqbXFaaXI3SnBEc2ZZbUR2Z3ljMzdlT2dYLzRPY2w3ck5QWWFGb25lckIz?=
+ =?utf-8?B?ZTBRMkpsQmhFVmRGU2c0cllUd1VIRG9lV0ZWc1piMXYxSldpeXgwTEZUSXRT?=
+ =?utf-8?B?NW1PK0JjbzRsa2tTNUpLbDY0ZE5ERnNWaWV2V2crTFpqdjhHUVBLRlVyR2lW?=
+ =?utf-8?B?VXhYVUxqZFZ1YjBpNGFVNWprS0g4MzJIbFFEMDRBTGttaDlhaEFsQ2Z2NGVF?=
+ =?utf-8?B?bEtmY0l6VnIxNGhxVjNnUk4yTFNpRFljY1RVZkVXaWJ1TzFoQ0pVTkh3VW5Z?=
+ =?utf-8?B?a3J4eC9NS2FZQUdYU1g0cWUyNzExVlBYVFZvbTlEcVVWMS9oNDdsNHpPajIy?=
+ =?utf-8?B?WXZBcUlyWExUWVRONWFYSWtYdFlCZXlvT282SzZtUTIvT0FhdjRSbGdOTDFv?=
+ =?utf-8?B?TVRsQ3BnNnp6MlU5bk0za3I5SnRhK2lJcmNLLy9ORzhBWUJTeFBmQWowQ0k0?=
+ =?utf-8?B?YzNEaXJXTE81eXB5M1RlYTVzNzVyY0htREJsT2luVGtzbktXMlEwRGpTdlFn?=
+ =?utf-8?B?cERMNEpQeHkyN0U5T0dDQVNmanlBaHZyM3JSRXRES2tNSXRTZ3BHMmtUQ0pq?=
+ =?utf-8?B?djVVNmo1c0JSajFzbmxWRmRhd3pRall2dHRtV0tCOXZUSHV0dnoySDE2bGpZ?=
+ =?utf-8?B?Y3djUm42U3NSS2YzenM5cTI0aDJtMm9UcXVtM3Z6VUtBQ2VXcWJVelZuelJZ?=
+ =?utf-8?B?M29VdS9IRUU3K013cldFYnpCRUhWSFBwOEs2NzFUU2Zjc1c5UXh1T296cXdo?=
+ =?utf-8?B?ZnZ0eTVTWVZoZ2I2dXdGNk1pMmUwZnJVUFR4YjFRaGpQbXhlemVEK3Rxbitj?=
+ =?utf-8?B?VXJxZUNqQWluSFVFaU12cENxc1lKTXdnanpMYWFOakI2WXpFV09GUFRHOXFl?=
+ =?utf-8?B?YVlFT1JGU2RsT3RxdXhPak1zb2xxaUd1bjhWWTdIZnducGJaZ3ZVRUtSbGQv?=
+ =?utf-8?B?d2xuekI4Zms1MTN3SlFzaGQ2Y01qb1NLOG5HWFM0UTd6Y0puL1BnRUltdytt?=
+ =?utf-8?B?VmRvbVU2RGhSMlo2ZkVOSlRBL01XN2ZqUkZMNEhFRlFLSElPVnZpUC8wSDhr?=
+ =?utf-8?B?UmJQcTRrTjVaUjllTFVQRStCdWZnVXgvOGh2UllwSU1aalNkUlU2dmZaOWkz?=
+ =?utf-8?B?RTVnOTZGUUFqNTRiMFZYNUhJNGg4dHdGVFB3NHlPZytaWE9oUTZGUjdCUXlx?=
+ =?utf-8?B?L2pOOG9YZE1OMitQY011RjRGbmlnZ1lJck9ELzBHSytnMzA2eEFCMHRLUzY4?=
+ =?utf-8?B?VG84RG5Cbml1OXFQWjhZVkIxKzIvclgrUk53T29yV0NIRnhQcnd0VS8yem1h?=
+ =?utf-8?B?UzMwcEZXS1ZhVUQyZ2lKYVJGUnJnYklaMzFjdEtmbXZqdVhVbUFiOXh3djdx?=
+ =?utf-8?B?TTNmcUdVcE5BenRXelBNZFVYNzZnaUZPbXhUbHhuMmtJNFZ4M1ovM1B1OGNq?=
+ =?utf-8?B?K2NXMVg2MGxIc1RFblZvcWpTcE5ydWgxTFphTjg3MlcvckhpaXZET1JrSWlB?=
+ =?utf-8?B?MnJaVjlRU3hzY2o0Y25xaW9wMGxEVnJMZHdnNGF3WENBREY4L0o0N20rT3Ex?=
+ =?utf-8?B?ZkRqK2oxTm5qd3JYMHFqUkRUQXQyWVh4clJ3T2FwM0c5S2xlSWhqN2E5eDJp?=
+ =?utf-8?B?UlhRMDBWc1ptODNRaEp6MGdhSkRTZjVIMXFzWExTS0kxUTNsRDhsRytwdEtz?=
+ =?utf-8?B?QUJPSWs0alpXV2FOZnpwVTlnbEdKRGRWRnAyaHlzZXBjaDdGRTg5YlZ4ZWI0?=
+ =?utf-8?B?Z3o4VUN6b2ozZGU1TkptNUxYVFRzR3piUmhIbTMzSlFhSWM3TlFJeFkxa244?=
+ =?utf-8?B?ZUhEWGRRSE5hYlVGNHpJKy9VQncramFCeEtkZld6ZnQ3U1AxbndMM2ZtTCtJ?=
+ =?utf-8?B?a0I1NThHYk9DT3M1bFlkT2wyWnYzbVByVndSaGtPczBGRm5SUkZCVlpDeUl4?=
+ =?utf-8?B?MWZDWGZZTjhnM0F2MXJsTkk4RmVvV3NvOGt5T251a3JORGF4ZmNLQnlKdkdz?=
+ =?utf-8?B?YUNncUxpV3VBcUt5MjNWMGgwdVlOdGNWTE1tWFlPeUV0WlVHeS9DZUZHZDZD?=
+ =?utf-8?B?a1pMYXA1UHVrVUxsZDlEVCtqb20ra1c0dHBEMjYvd2lJVnBZVkN5Q2ozb2dW?=
+ =?utf-8?B?ajdMZzArTlpBamFWS1VHWTdTWTc1bnpBVjlrSWZENUVyMWFPSkpiajFtNWRy?=
+ =?utf-8?Q?BbqDHxBTQAqaE7ec02?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c17039af-01c9-4520-0d2f-08df5b6e1bbb
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:14:18.1487 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: E2JaKRdVRrUWQyFlOIW7QEVceT6uxWUfUtFg8X1uv+lOyTEyDJxlBC/zTH9U1Ox8
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9446
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,499 +135,108 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 12/13/2026 2:26 AM, Sebastian Reichel wrote:
-> Implement audio support for the Synopsys DesignWare DisplayPort
-> controller.
+On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+> From: Bagus Hanindhito <hanindhito@bagus.my.id>
 > 
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+> unless swiotlb bounce buffering is used. The segment size limit that
+> drivers set with dma_set_max_seg_size() is not used, so physically
+> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+> 
+> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+> padding that iommu_dma_map_sg() adds for the segment boundary can
+> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+> itself [1].
+> 
+> Use the smaller of the two limits, min_not_zero() of
+> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+> the same code in videobuf2 [2].
+> 
+> Drivers that do not call dma_set_max_seg_size() get the default limit
+> of 64 KiB, which is also the PCI default, so their exported sg tables
+> can have more and smaller segments than before.
 
-Looks good for me. :)
+Yeah that is clearly a no-go.
 
-Tested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com> # RK3576 EVB2
-
+> 
+> [1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-1-bfeb50d8494d@bagus.my.id/
+> [2] https://lore.kernel.org/all/deb735ce-7de1-e59a-9de4-1365b374b417@arm.com/
+> 
+> Suggested-by: Matthew Brost <matthew.brost@intel.com>
+> Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
 > ---
->  drivers/gpu/drm/bridge/synopsys/dw-dp.c | 352 +++++++++++++++++++++++++++++++-
->  1 file changed, 351 insertions(+), 1 deletion(-)
+> Matt suggested this as a follow-up to the xe dma-buf fix [1], which
+> works around the same problem inside xe.
 > 
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> index 7c528461ac1d..af54f74781e3 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> @@ -23,16 +23,20 @@
->  #include <drm/drm_bridge.h>
->  #include <drm/drm_bridge_connector.h>
->  #include <drm/display/drm_dp_helper.h>
-> +#include <drm/display/drm_hdmi_audio_helper.h>
->  #include <drm/drm_edid.h>
->  #include <drm/drm_of.h>
->  #include <drm/drm_print.h>
->  #include <drm/drm_probe_helper.h>
->  
-> +#include <sound/hdmi-codec.h>
-> +
->  #define DW_DP_VERSION_NUMBER			0x0000
->  #define DW_DP_VERSION_TYPE			0x0004
->  #define DW_DP_ID				0x0008
->  
->  #define DW_DP_CONFIG_REG1			0x0100
-> +#define AUDIO_SELECT				GENMASK(2, 1)
->  #define DW_DP_CONFIG_REG2			0x0104
->  #define DW_DP_CONFIG_REG3			0x0108
->  
-> @@ -109,6 +113,10 @@
->  #define HBR_MODE_ENABLE				BIT(10)
->  #define AUDIO_DATA_WIDTH			GENMASK(9, 5)
->  #define AUDIO_DATA_IN_EN			GENMASK(4, 1)
-> +#define AUDIO_DATA_IN_EN_CHANNEL12		BIT(0)
-> +#define AUDIO_DATA_IN_EN_CHANNEL34		BIT(1)
-> +#define AUDIO_DATA_IN_EN_CHANNEL56		BIT(2)
-> +#define AUDIO_DATA_IN_EN_CHANNEL78		BIT(3)
->  #define AUDIO_INF_SELECT			BIT(0)
->  
->  #define DW_DP_SDP_VERTICAL_CTRL			0x0500
-> @@ -252,6 +260,8 @@
->  
->  #define SDP_REG_BANK_SIZE			16
->  
-> +#define DW_DP_SDP_VERSION			0x12
-> +
->  struct dw_dp_link_caps {
->  	bool enhanced_framing;
->  	bool tps3_supported;
-> @@ -305,6 +315,19 @@ struct dw_dp_hotplug {
->  	bool long_hpd;
->  };
->  
-> +enum dw_dp_audio_interface_support {
-> +	DW_DP_AUDIO_I2S_ONLY = 0,
-> +	DW_DP_AUDIO_SPDIF_ONLY = 1,
-> +	DW_DP_AUDIO_I2S_AND_SPDIF = 2,
-> +	DW_DP_AUDIO_NONE = 3,
-> +};
-> +
-> +enum dw_dp_audio_interface {
-> +	DW_DP_AUDIO_I2S = 0,
-> +	DW_DP_AUDIO_SPDIF = 1,
-> +	DW_DP_AUDIO_UNUSED,
-> +};
-> +
->  struct dw_dp {
->  	struct drm_bridge bridge;
->  	struct device *dev;
-> @@ -320,10 +343,19 @@ struct dw_dp {
->  	int irq;
->  	struct work_struct hpd_work;
->  	struct dw_dp_hotplug hotplug;
-> +	enum dw_dp_audio_interface audio_interface;
-> +	struct hdmi_audio_infoframe audio_infoframe;
-> +	int audio_channels;
-> +	int audio_sample_width;
-> +	bool audio_muted;
-> +	bool audio_plugged;
-> +	int audio_sdp_nr;
->  	/* Serialize hpd status access */
->  	struct mutex irq_lock;
->  	/* Serialize sdp_reg_bank access */
->  	struct mutex sdp_lock;
-> +	/* Serialize audio state */
-> +	struct mutex audio_lock;
->  
->  	struct drm_dp_aux aux;
->  
-> @@ -1694,6 +1726,264 @@ static int dw_dp_link_enable(struct dw_dp *dp)
->  	return ret;
->  }
->  
-> +static int dw_dp_audio_infoframe_send(struct dw_dp *dp)
-> +{
-> +	struct dw_dp_sdp sdp;
-> +	int ret;
-> +
-> +	ret = hdmi_audio_infoframe_pack_for_dp(&dp->audio_infoframe, &sdp.base,
-> +					       DW_DP_SDP_VERSION);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	sdp.flags = DW_DP_SDP_VERTICAL_INTERVAL;
-> +
-> +	return dw_dp_send_sdp(dp, &sdp);
-> +}
-> +
-> +static void dw_dp_audio_infoframe_clear(struct dw_dp *dp)
-> +{
-> +	if (dp->audio_sdp_nr >= 0) {
-> +		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
-> +		dp->audio_sdp_nr = -1;
-> +	}
-> +
-> +	regmap_clear_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
-> +			  EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP);
-> +	regmap_clear_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
-> +			  EN_AUDIO_STREAM_SDP);
-> +
-> +	regmap_clear_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_DATA_IN_EN);
-> +}
-> +
-> +static struct clk *dw_dp_audio_clk(struct dw_dp *dp,
-> +				   enum dw_dp_audio_interface audio_interface)
-> +{
-> +	switch (audio_interface) {
-> +	case DW_DP_AUDIO_I2S:
-> +		return dp->i2s_clk;
-> +	case DW_DP_AUDIO_SPDIF:
-> +		return dp->spdif_clk;
-> +	default:
-> +		return NULL;
-> +	}
-> +}
-> +
-> +static void __dw_dp_audio_disable(struct dw_dp *dp)
-> +{
-> +	dw_dp_audio_infoframe_clear(dp);
-> +
-> +	clk_disable_unprepare(dw_dp_audio_clk(dp, dp->audio_interface));
-> +
-> +	dp->audio_interface = DW_DP_AUDIO_UNUSED;
-> +}
-> +
-> +static int __dw_dp_audio_enable(struct dw_dp *dp)
-> +{
-> +	struct clk *unused_clk;
-> +	u8 audio_data_in_en;
-> +	int ret;
-> +
-> +	switch (dp->audio_channels) {
-> +	case 1:
-> +	case 2:
-> +		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12;
-> +		break;
-> +	case 8:
-> +		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12 |
-> +				   AUDIO_DATA_IN_EN_CHANNEL34 |
-> +				   AUDIO_DATA_IN_EN_CHANNEL56 |
-> +				   AUDIO_DATA_IN_EN_CHANNEL78;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	/*
-> +	 * Only the clock of the selected interface is kept running, but both
-> +	 * must be running while AUDIO_INF_SELECT is switched.
-> +	 */
-> +	unused_clk = dw_dp_audio_clk(dp, dp->audio_interface == DW_DP_AUDIO_I2S ?
-> +				     DW_DP_AUDIO_SPDIF : DW_DP_AUDIO_I2S);
-> +	ret = clk_prepare_enable(unused_clk);
-> +	if (ret)
-> +		return ret;
-> +
-> +	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1,
-> +			   AUDIO_DATA_IN_EN | NUM_CHANNELS | AUDIO_DATA_WIDTH |
-> +			   AUDIO_INF_SELECT | HBR_MODE_ENABLE | AUDIO_MUTE,
-> +			   FIELD_PREP(AUDIO_DATA_IN_EN, audio_data_in_en) |
-> +			   FIELD_PREP(NUM_CHANNELS, dp->audio_channels - 1) |
-> +			   FIELD_PREP(AUDIO_DATA_WIDTH, dp->audio_sample_width) |
-> +			   FIELD_PREP(AUDIO_INF_SELECT, dp->audio_interface) |
-> +			   FIELD_PREP(HBR_MODE_ENABLE, 0) |
-> +			   FIELD_PREP(AUDIO_MUTE, dp->audio_muted));
-> +
-> +	/* Wait for inf switch */
-> +	usleep_range(20, 40);
-> +
-> +	clk_disable_unprepare(unused_clk);
-> +
-> +	/*
-> +	 * Send audio stream during vertical and horizontal blanking periods.
-> +	 * Send out audio timestamp SDP once per video frame during the vertical
-> +	 * blanking period
-> +	 */
-> +	regmap_update_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
-> +			   EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP,
-> +			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1) |
-> +			   FIELD_PREP(EN_AUDIO_TIMESTAMP_SDP, 1));
-> +	regmap_update_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
-> +			   EN_AUDIO_STREAM_SDP,
-> +			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1));
-> +
-> +	if (dp->audio_sdp_nr >= 0) {
-> +		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
-> +		dp->audio_sdp_nr = -1;
-> +	}
-> +
-> +	dp->audio_sdp_nr = dw_dp_audio_infoframe_send(dp);
-> +	if (dp->audio_sdp_nr < 0) {
-> +		dw_dp_audio_infoframe_clear(dp);
-> +		return dp->audio_sdp_nr;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int dw_dp_audio_startup(struct drm_bridge *bridge,
-> +			       struct drm_connector *connector)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	dev_dbg(dp->dev, "audio startup\n");
-> +
-> +	return pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
-> +}
-> +
-> +static void dw_dp_audio_unprepare(struct drm_bridge *bridge,
-> +				  struct drm_connector *connector)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	__dw_dp_audio_disable(dp);
-> +}
-> +
-> +static int dw_dp_audio_prepare(struct drm_bridge *bridge,
-> +			       struct drm_connector *connector,
-> +			       struct hdmi_codec_daifmt *daifmt,
-> +			       struct hdmi_codec_params *params)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +	u8 supported_audio_interfaces;
-> +	enum dw_dp_audio_interface audio_interface;
-> +	u32 cfg1;
-> +	int ret;
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	/*
-> +	 * prepare might be called multiple times, so release the clocks
-> +	 * from previous calls to keep the calls in balance.
-> +	 */
-> +	if (dp->audio_interface != DW_DP_AUDIO_UNUSED)
-> +		__dw_dp_audio_disable(dp);
-> +
-> +	/* channel setup has hardware limitation */
-> +	switch (params->channels) {
-> +	case 1:
-> +	case 2:
-> +	case 8:
-> +		break;
-> +	default:
-> +		dev_err(dp->dev, "invalid audio channels %d\n", params->channels);
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (params->sample_width < 16 || params->sample_width > 24) {
-> +		dev_err(dp->dev, "invalid data sample width %d\n", params->sample_width);
-> +		return -EINVAL;
-> +	}
-> +
-> +	switch (daifmt->fmt) {
-> +	case HDMI_SPDIF:
-> +		audio_interface = DW_DP_AUDIO_SPDIF;
-> +		break;
-> +	case HDMI_I2S:
-> +		/*
-> +		 * It is recommended to use SPDIF instead of I2S, since the hardware
-> +		 * only inserts the PCUV control bits in SPDIF mode. In I2S mode they
-> +		 * would have to be provided manually.
-> +		 */
-> +		audio_interface = DW_DP_AUDIO_I2S;
-> +		break;
-> +	default:
-> +		dev_err(dp->dev, "invalid DAI format %d\n", daifmt->fmt);
-> +		return -EINVAL;
-> +	}
-> +
-> +	regmap_read(dp->regmap, DW_DP_CONFIG_REG1, &cfg1);
-> +	supported_audio_interfaces = FIELD_GET(AUDIO_SELECT, cfg1);
-> +
-> +	if (supported_audio_interfaces != DW_DP_AUDIO_I2S_AND_SPDIF &&
-> +	    supported_audio_interfaces != audio_interface) {
-> +		dev_err(dp->dev, "unsupported DAI %d\n", daifmt->fmt);
-> +		return -EINVAL;
-> +	}
-> +
-> +	ret = clk_prepare_enable(dw_dp_audio_clk(dp, audio_interface));
-> +	if (ret)
-> +		return ret;
-> +
-> +	dp->audio_infoframe = params->cea;
-> +	dp->audio_channels = params->channels;
-> +	dp->audio_sample_width = params->sample_width;
-> +	dp->audio_interface = audio_interface;
-> +
-> +	ret = __dw_dp_audio_enable(dp);
-> +	if (ret < 0) {
-> +		dev_err(dp->dev, "failed to enable audio\n");
-> +		__dw_dp_audio_disable(dp);
-> +		return ret;
-> +	}
-> +
-> +	dev_dbg(dp->dev, "audio prepare with %d channels using DAI=%d\n",
-> +		dp->audio_channels, dp->audio_interface);
-> +
-> +	return 0;
-> +}
-> +
-> +static void dw_dp_audio_shutdown(struct drm_bridge *bridge,
-> +				 struct drm_connector *connector)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	dev_dbg(dp->dev, "audio shutdown\n");
-> +
-> +	dw_dp_audio_unprepare(bridge, connector);
-> +	pm_runtime_put_autosuspend(dp->dev);
-> +}
-> +
-> +static int dw_dp_audio_mute_stream(struct drm_bridge *bridge,
-> +				   struct drm_connector *connector,
-> +				   bool enable, int direction)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	dev_dbg(dp->dev, "audio %smute\n", enable ? "" : "un");
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	dp->audio_muted = enable;
-> +
-> +	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_MUTE,
-> +			   FIELD_PREP(AUDIO_MUTE, enable));
-> +
-> +	return 0;
-> +}
-> +
->  static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
->  				       struct drm_atomic_commit *state)
->  {
-> @@ -1732,12 +2022,22 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
->  		dev_err(dp->dev, "failed to enable video: %d\n", ret);
->  		return;
->  	}
-> +
-> +	scoped_guard(mutex, &dp->audio_lock) {
-> +		if (dp->audio_interface != DW_DP_AUDIO_UNUSED) {
-> +			ret = __dw_dp_audio_enable(dp);
-> +			if (ret < 0)
-> +				dev_err(dp->dev, "failed to restore audio: %d\n", ret);
-> +		}
-> +	}
->  }
->  
->  static void dw_dp_reset(struct dw_dp *dp)
->  {
->  	int val;
->  
-> +	guard(mutex)(&dp->audio_lock);
-> +
->  	disable_irq(dp->irq);
->  	regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, CONTROLLER_RESET,
->  			   FIELD_PREP(CONTROLLER_RESET, 1));
-> @@ -1826,6 +2126,30 @@ static const struct drm_edid *dw_dp_bridge_edid_read(struct drm_bridge *bridge,
->  	return edid;
->  }
->  
-> +static void dw_dp_bridge_hpd_notify(struct drm_bridge *bridge,
-> +				    struct drm_connector *connector,
-> +				    enum drm_connector_status status)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +	bool plugged = status == connector_status_connected;
-> +	const struct drm_edid *drm_edid;
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	if (plugged == dp->audio_plugged)
-> +		return;
-> +	dp->audio_plugged = plugged;
-> +
-> +	/* The audio codec reads the ELD on plug, so update it first */
-> +	if (plugged) {
-> +		drm_edid = dw_dp_bridge_edid_read(bridge, connector);
-> +		drm_edid_connector_update(connector, drm_edid);
-> +		drm_edid_free(drm_edid);
-> +	}
-> +
-> +	drm_connector_hdmi_audio_plugged_notify(connector, plugged);
-> +}
-> +
->  static u32 *dw_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
->  						    struct drm_bridge_state *bridge_state,
->  						    struct drm_crtc_state *crtc_state,
-> @@ -1955,6 +2279,8 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
->  		goto err_runtime_pm_put;
->  	}
->  
-> +	dp->audio_plugged = false;
-> +
->  	enable_work(&dp->hpd_work);
->  	enable_irq(dp->irq);
->  
-> @@ -2049,7 +2375,13 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
->  	.atomic_disable = dw_dp_bridge_atomic_disable,
->  	.detect = dw_dp_bridge_detect,
->  	.edid_read = dw_dp_bridge_edid_read,
-> +	.hpd_notify = dw_dp_bridge_hpd_notify,
->  	.oob_notify = dw_dp_bridge_oob_notify,
-> +
-> +	.dp_audio_startup = dw_dp_audio_startup,
-> +	.dp_audio_prepare = dw_dp_audio_prepare,
-> +	.dp_audio_shutdown = dw_dp_audio_shutdown,
-> +	.dp_audio_mute_stream = dw_dp_audio_mute_stream,
->  };
->  
->  static int dw_dp_link_retrain(struct dw_dp *dp)
-> @@ -2266,6 +2598,10 @@ int dw_dp_probe(struct dw_dp *dp)
->  	if (ret)
->  		return ret;
->  
-> +	ret = devm_mutex_init(dev, &dp->audio_lock);
-> +	if (ret)
-> +		return ret;
-> +
->  	res = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(res))
->  		return PTR_ERR(res);
-> @@ -2386,12 +2722,26 @@ int dw_dp_probe(struct dw_dp *dp)
->  		return ret;
->  
->  	dp->vsc_sdp_nr = -1;
-> +	dp->audio_interface = DW_DP_AUDIO_UNUSED;
-> +	dp->audio_sdp_nr = -1;
->  
->  	bridge = &dp->bridge;
->  	bridge->of_node = dev->of_node;
-> -	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
-> +	bridge->ops = DRM_BRIDGE_OP_DP_AUDIO |
-> +		      DRM_BRIDGE_OP_DETECT |
-> +		      DRM_BRIDGE_OP_EDID |
-> +		      DRM_BRIDGE_OP_HPD;
->  	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
->  	bridge->ycbcr_420_allowed = true;
-> +	bridge->hdmi_audio_dev = dev;
-> +	bridge->hdmi_audio_max_i2s_playback_channels = 8;
-> +	bridge->hdmi_audio_i2s_formats = SNDRV_PCM_FMTBIT_S16_LE |
-> +					 SNDRV_PCM_FMTBIT_S20_3LE |
-> +					 SNDRV_PCM_FMTBIT_S24_3LE |
-> +					 SNDRV_PCM_FMTBIT_S24_LE;
-> +	/* No OF graph port for audio; DAIs use #sound-dai-cells */
-> +	bridge->hdmi_audio_dai_port = -1;
-> +	bridge->hdmi_audio_spdif_playback = true;
->  
->  	return devm_drm_bridge_add(dev, bridge);
->  }
+> Tested on two Arc Pro B70 GPUs with the Intel IOMMU in DMA translation
+> mode: a drm-tip kernel with this patch, but without the xe fix, imports
+> host buffers of 1 GiB, 4 GiB + 4 MiB, 8 GiB and 12 GiB on the second
+> GPU, and the copies to and from them are correct, with no DMAR errors.
+> Without either patch, the 8 GiB import hangs in VM_BIND.
 > 
+> Two notes on the effect on other drivers:
+> 
+> - amdgpu, i915, msm, panthor and vmwgfx set the limit to UINT_MAX, so
+>   their segments do not change.
+> 
+> - Drivers that use this helper without calling dma_set_max_seg_size(),
+>   for example radeon and nouveau, now get 64 KiB segments.
+> 
+> [1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id/
+> ---
+>  drivers/gpu/drm/drm_prime.c | 13 +++++++++++--
+>  1 file changed, 11 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+> index e27bda342..e35274db7 100644
+> --- a/drivers/gpu/drm/drm_prime.c
+> +++ b/drivers/gpu/drm/drm_prime.c
+> @@ -858,8 +858,17 @@ struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
+>         if (!sg)
+>                 return ERR_PTR(-ENOMEM);
+> 
+> -       if (dev)
+> -               max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
+> +       if (dev) {
+> +               struct device *dma_dev = drm_dev_dma_dev(dev);
+> +
+> +               /*
+> +                * Respect both the largest mapping the DMA backend can handle
+> +                * (limited when swiotlb bounces) and the segment size limit
+> +                * that the driver sets with dma_set_max_seg_size().
+> +                */
 
--- 
-Best, 
-Chaoyi
+SWIOTLB is *NOT* supported by DMA-buf and therefore shouldn't be supported here either.
+
+Regards,
+Christian.
+
+> +               max_segment = min_not_zero(dma_max_mapping_size(dma_dev),
+> +                                          (size_t)dma_get_max_seg_size(dma_dev));
+> +       }
+>         if (max_segment == 0)
+>                 max_segment = UINT_MAX;
+>         err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
+> 
+> ---
+> base-commit: 49f94d85d71d12f81dd98decf285a86d757a41ab
+> change-id: 20261216-drm-prime-max-seg-484fbd665604
+> 
+> Best regards,
+> --
+> Bagus Hanindhito <hanindhito@bagus.my.id>
+> 
+> 
 
