@@ -2,84 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382F5606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C13E606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 19:21:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDOFr4Qb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fjs8XVFQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7DD22112BBD;
-	Wed, 16 Dec 2026 19:11:32 +0000 (UTC)
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
- [209.85.214.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD6B1112BBD
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 19:11:25 +0000 (UTC)
-Received: by mail-pl1-f181.google.com with SMTP id
- d9443c01a7336-2f53e3f1f92so1191245ad.2
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 11:11:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797448285; x=1798053085; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
- b=DDOFr4Qbd5Fvuuxv7Ja8928rPjH11Fe7VKfTjP2FQXe2RXxUS4bQHRC5guUl5PRKMO
- xziWSsS+kJkIZsZOS3L8171KhMahYVX+ExUqRkKxb/ZYJ64/7AEFSd7bnD5juT0CDHDA
- uaD90II81F3OT4T99nBJjbQVOZxawPFu5sGPXxFWz+WUTk/R3nhYUqyxgiiD30CUG0ao
- X564KpkwG1F848iKGxtv6jd+9SAI12KbFXa5l5loYAjj30FSbX65BGGRKIuqTCagqV7B
- U7aW5dV8O2DRsH1+OU0ptSYpMmxaiRYvSQCZxDA4AvhaS3Z3UXISv8oYQL+RbaZsp8nd
- upvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797448285; x=1798053085;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
- b=vyOzcNAF/ih9ZgJtBTC/wIecuLl6lR6O1uW0F1t+rkYfRmnigUZcJVMb0p41erXwN1
- TjGBZfHDDH95BjRDdAHbPwAy0twt0TeXeItItBucW1leKYGtLdFeRCSE+51xXBnszTGK
- YDpsMtNx3w6T55El4dwF4Bkb339uQ3FW63wJ7pvCSo+rrJvUT1L2SmxBn8dLSvYn77HD
- 7e5y+btMbbV3pAcfbbJ9zuH6CdgFe4E8GO1hf6AdcwRPGEpVzgcGg4Nvznvo1h+4HjMo
- s7uqA6clxQjO1BQNqSeXJWBVdnzRnwFeNj9CxfkO5r2inqQwcABLi/dMiYBqNSkbSkL8
- 5pCw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFvS4YtrRXOiHl02/EW+pn1yTViOp+H9SY0pjvR7X26m5FnCUek/eRdd/IOB+QRprQzuOlDafq2cYU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHyJFG4oBasseIC8t2KtwiR/Y8cd4Ql63SV2z76svB5ghXHuqjD
- e3/CChusX8+IiNoQLypT91/7RniFY78jxkIMxeBZ2oIo2J/SRO7wo3Y=
-X-Gm-Gg: AZFdTZf3FIyw/NFn3IEPSMfH1m3FIuuZtJjllxLdBMFsUjFuBU74NNLOLag+LFJH2oF
- nyJWTyKmom3+ee3LO04M+KBMkgfmH0mxIi05242GrE6ECPHp2Uqp/ynqsinR6nvOZRMlYAcpwS9
- s3ggcyIm9DiQoGQRQb29fxuT9jwfKXQIK7TLfxOFRDbEWPcDTpA8i2BRZQXfEXbpEceXf/8lGQa
- 4aJRIgKdp10ZSraR6L046QpoPlyKh52Hb4q7tNVGZbhvBWawb+fLzwnGFsKZPkGRujmJqoS8ZE0
- AbBelNVuZEkIJiQmc1i/S/BZJ6TPrI7eoETehAjNPFciHtUfdIAwePtoykV4ijea7VsxL7uikh5
- isNZusDQKKj3taKfHS0KacMOrYCZbl5AMhLw7d7p3WOehGcoPTloqLSHW/nb0dzrQ+0SRno4Old
- 2KgMvEi09uZCPB5pRV6bq7rphYno7HEOYuDXdDRJCBD7PSHdgwguNKLqL89VUpSUMXtNegWOCBv
- mEO5LHu2Mv72iiXfbwD0/9bJG4CS9Yno4I1+I/JXSwOf5Pwm9c3yGyQM+qcpsNcKzdMQHamFTme
- vuBmJ6T09zroOY3wT5UGGpXCBcgryxRZ1pasRkLgcn0K2fs2t1Vr5NjtE0YqpYTzC2ljm7GlwEh
- zO9XTA9vDOp8rMxfL3Y33QaMMzu220pAK/lk=
-X-Received: by 2002:a17:902:f645:b0:2ed:edf:4e7b with SMTP id
- d9443c01a7336-2f51ff8d21fmr36677525ad.38.1797448285063; 
- Wed, 16 Dec 2026 11:11:25 -0800 (PST)
-Received: from localhost.localdomain
- ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f5095e3e88sm55784375ad.9.2026.12.16.11.11.21
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 11:11:24 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>, Alim Akhtar <alim.akhtar@samsung.com>,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: g2d: fix GEM object leak on repeated buffer
- register
-Date: Thu, 17 Dec 2026 03:11:17 +0800
-Message-ID: <rc-300c-20261202-vc-245-ee4c8ef8d715@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id BDC6310E9E9;
+	Wed, 16 Dec 2026 19:20:55 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DAC3112BD0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 19:20:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id C5CD2418FD;
+ Wed, 16 Dec 2026 19:20:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973531F00936;
+ Wed, 16 Dec 2026 19:20:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797448849;
+ bh=AtFulmOqss/w5WH9IU+JeVh8jfp4x7N1c/lzpYDVX80=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Fjs8XVFQ/p8Ize0losazN8RYqAM4tpMjqx6hRTlN/79q1+Wp8rzlO5eSLwKOMEnaz
+ lf0oeIRrKi10LGdfs2g6i32NGUeIKqqzyFWZdWRVthFz0/zKes6YTlj3FWAoK8WGy+
+ /xQEJN8IYZ/dBUAtF7RWqF2crX3DaqxvWTUwWto/ZXdS274BL5WbtQNfBfon/g97ZC
+ sh44xta2Cw7Y4i3wzwvUG1SSp3d+/ynL8V5hbrN/OoD7jysT3CPzXMhb1rUv4t9v3e
+ MMvxq4ZCbK7B24Ka0NKtGKsqxKqvN0gg4FtBLiQR+s+CYI3uYUI0c4WH9IRgEDmWvl
+ 3D/H5b32Eo+rQ==
+Message-ID: <sashiko-outbox-273738@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] Documentation: accel/amdxdna: document tracepoints
+To: "K Frank" <og_kbot@proton.me>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216191044.1439104-1-og_kbot@proton.me>
+References: <20261216071254.1221368-1-og_kbot@proton.me>
+ <20261216191044.1439104-1-og_kbot@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 19:20:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,69 +49,82 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-g2d_check_reg_offset() lets a cmdlist set the same buffer register,
-e.g. G2D_PAT_BASE_ADDR, more than once. g2d_map_cmdlist_gem() takes a
-GEM reference for each entry but stores it in buf_info->obj[reg_type],
-so each repeat overwrites the reference stored before it, and
-g2d_unmap_cmdlist_gem() puts only the one stored last. The overwritten
-objects keep their reference and are never freed, even after their
-handles and the DRM file are closed. Any user who can open the render
-node can repeat this with DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST and leak GEM
-buffers without bound. The Sashiko AI review bot reported this leak in
-July 2026, in reply to Pengpeng Hou's patch that bounds cmd_buf_nr by
-MAX_REG_TYPE_NR; that bound alone still accepts repeated entries.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs/amdxdna: tracepoints.rst misstates job lifecycle contexts
+  and ordering
+--
 
-Reject a buffer register that is already set in the same cmdlist,
-before any reference is taken. The kernel appends the only
-G2D_BITBLT_START after all buffer entries, so a repeated buffer
-register has no use. This also limits the buffer entries to
-MAX_REG_TYPE_NR, which keeps buf_info->reg_types[] in bounds.
+commit 7a44e70c300bf04ebb78e9b2b5b9a4d8c9b53c64
+Author: K Frank <og_kbot@proton.me>
 
-Fixes: 9963cb6ef9e6 ("drm/exynos: Deal with g2d buffer info more efficiently")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260722040832.80135-1-pengpeng@iscas.ac.cn/
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM=y CONFIG_DRM_EXYNOS=y CONFIG_DRM_EXYNOS_G2D=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: any process that can open the Exynos DRM render node (kernel built with CONFIG_DRM_EXYNOS_G2D=y, on a board whose G2D is bound, e.g. Exynos4412) calls DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST with the same buffer register twice, e.g. two G2D_PAT_BASE_ADDR entries.
-Found by our LLM-integrated static analysis tool under development.
+Documentation: accel/amdxdna: document tracepoints
 
- drivers/gpu/drm/exynos/exynos_drm_g2d.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+This patch adds tracepoint documentation for the amdxdna driver under
+Documentation/accel/amdxdna/tracepoints.rst and links it from the
+amdxdna documentation index.
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-index 280c1a41342a..df7081597260 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-@@ -1026,6 +1026,7 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
- 				int nr, bool for_addr)
- {
- 	struct g2d_cmdlist *cmdlist = node->cmdlist;
-+	unsigned long buf_mask = 0;
- 	int reg_offset;
- 	int index;
- 	int i;
-@@ -1056,6 +1057,11 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
- 
- 			reg_type = g2d_get_reg_type(g2d, reg_offset);
- 
-+			/* each buffer register can be set only once */
-+			if (buf_mask & BIT(reg_type))
-+				goto err;
-+			buf_mask |= BIT(reg_type);
-+
- 			/* check userptr buffer type. */
- 			if ((cmdlist->data[index] & ~0x7fffffff) >> 31) {
- 				buf_info->types[reg_type] = BUF_TYPE_USERPTR;
+> diff --git a/Documentation/accel/amdxdna/tracepoints.rst b/Documentation/=
+accel/amdxdna/tracepoints.rst
+> new file mode 100644
+> index 0000000000000..6ef59de5519c1
+> --- /dev/null
+> +++ b/Documentation/accel/amdxdna/tracepoints.rst
+> @@ -0,0 +1,211 @@
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+[ ... ]
+
+> +- The phases run in different execution contexts: the submit-side
+> +  phases (``job received``, ``job pushed``, ``job run``, ``sent to
+> +  device``) on the submitting task and the scheduler worker, and
+> +  the completion phases (``signaling fence``, ``job free``, ``job
+> +  release``) in the mailbox receive and scheduler free-job
+> +  workqueues. Events from
+> +  different CPUs are not globally ordered against each other; a
+> +  fast completion can trace ``signaling fence`` before ``sent to
+> +  device`` of the same job.
+
+[ ... ]
+
+> +- ``job pushed`` - emitted after the job has been handed to the DRM
+> +  scheduler, at the end of the submit ioctl
+> +  (``amdxdna_debug_point``; ``amdxdna_ctx.c``). Because the
+> +  scheduler worker can start the job before the submit ioctl
+> +  returns, ``job run`` may be traced before ``job pushed``.
+
+[Severity: Low]
+Does this accurately describe the execution contexts and ordering of the
+job lifecycle phases?
+
+aie2_cmd_submit() calls aie2_job_put() before returning to
+amdxdna_cmd_submit(), which only emits "job pushed" afterwards.  If
+aie2_sched_notify() and aie2_sched_job_free() drop their references
+first, aie2_job_release() runs synchronously on the submitting task.
+
+That puts "job release" outside the completion workqueues and lets every
+phase up through "job release" be traced before "job pushed".
+
+"job pushed" is also emitted outside the submit ioctl when
+aie2_hwctx_cfg_debug_bo() or aie2_hwctx_sync_debug_bo() calls
+amdxdna_cmd_submit() directly, without emitting "job received".
+
+On timeout, suspend, or context teardown, xdna_mailbox_stop_channel()
+drains in-flight messages via mailbox_msg_done(), emitting "signaling
+fence" on that thread instead of the mailbox receive workqueue.
+
+Finally, drm_sched_entity_kill_jobs_work() calls free_job directly for
+killed queued jobs, emitting "job free" and "job release" without "job
+run", "sent to device", or "signaling fence".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216191044.1439=
+104-1-og_kbot@proton.me?part=3D1
