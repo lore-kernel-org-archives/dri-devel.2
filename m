@@ -2,51 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E633F606C6F0
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D71606C6D8
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pgvQa1pZ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SHpXk64u
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D0A7112C06;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CBE2F112C43;
 	Wed, 16 Dec 2026 20:04:31 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012022.outbound.protection.outlook.com
- [40.107.200.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B7118112C49;
- Wed, 16 Dec 2026 20:04:09 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011041.outbound.protection.outlook.com [40.107.208.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B215C112C3A;
+ Wed, 16 Dec 2026 20:04:03 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xDcWDFdpi+CuCU6LETCJCv4T/nx7hy1tXe0c8VqnoZEwZay5OyO8kp7ZENxzX8iUnE1n6NkE1mI9YyfKkaRmJ4l8LJP+L0Pi47b9YhvF9Qw0ZQkBhuuhuqgB3aWFg1zKIYleNc+BL4aG7yVOvInuUXuPDQmyac7zD3jqzZNZDVJS6GeHOlLZDeeLG4483gl2IV77bL+4+mprE1lOl/rhSClzuKB34MQ0RjmIx+k3eRndLPNUmipxEEj++kHsvjbtBlPKz9d0Hm2mw85ea2oAB112KSnI5ZK6llgjomAoln0gHoeptLOUCpF1ifMrTdfUA6+N69ZOQqxPiNWKHsVuYA==
+ b=pu5J+0h0cq4rI2tRsQzPB6MUI7XnqTkbA34U4LecihKuDG5+Ob7pq/dMIHQIafXrg2nR4jc1oY1Qgd10eHzROB1HeO54D1BX7wKr3RdPGRusKTU7dDqgfN9gddLl6HYXNz0Xhi7mmun4fwSbf/ZLlNhAYgVnUTZt5e6BIz41OV+dh6zpB77mIqOrPN0g6gHkhdaag1FH3wMvLugLsuCCc+TcPbXd0MkC996FEeJPKlW2iu1oe+bPqWthcl3llJ2/g1kPwwQeGqrlFyxwq6hbWudYL5iDzz5xDgqC/W15JGZ3DuBGmgz7a2SoQHnbl633FpmeXrJBh+UOZBPsqHrmxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bj3f+uU3FjHCEgx2AFtVHGNaOGlFWl9GRe1PK6a0Te4=;
- b=J5b08Cml0WsXCSVy1V+XxdVgkose8JfFdycSK6uN06Ric0395brnjcj6naRUjjz0qDf7qY/+yNAm88W5sHfDWOz85gfZ5IUkx2pHVOHscwO7OA31rtydNEI0WTAyeRcsXdj8hw0+xxBaWd4mwwvdiIR9+9IyFXCXbpUSTsNWfru2R2JtPWiPZnaB36fao44Eefdlt36mxf+UD+CfNGlpP0siz0i+7xwcO3MD7QDAmGFbB5Kpgwi7RZ5k/Z9Tn2bfCImt5XnfZz835tVuKKzDdQWisH2wPycXxL4hqNgnl7/8/NjMVbfynHwt+1QdYocecl/Z0WAdkH/Vx9W37wF+bw==
+ bh=XjUNOCBwow3OMkBWNu+Tidru9RpcQsHF/rF3n04LLtg=;
+ b=F87XfcWNaGS5ylYEJbXy4oyaeHe31/R6Vy/5+vhOlTO/hZrmMAMa924n2mpBMHIguIQlbH72Dn25nGjLXur46mkKRU0hM2aFKUhRCUDsUsSXFeOgpQRoEZmSbVjBj6j7FVWwslxAUXKyXlPAbR+/QA2RFZXDXn3/HLiJA5XZCdM4cjvdPksh4pU2RPOysgpI5AUuSrY6GK0yYebjEjCOSD3FtG1BsE4Djrve7Y6KnPkWZggc42+GwcimGc3VVGaKjfEOCxCIj7o87HJO/RIwbw4sXlXqwAVhWrlbLkjL59gJ9hjpR5pcnWPRPxu1TC92J72aXGGwO/YUrjmd/2zM8Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bj3f+uU3FjHCEgx2AFtVHGNaOGlFWl9GRe1PK6a0Te4=;
- b=pgvQa1pZZP1/QwXjAsrpDk/3qgHse1ycSr1rLDd9ad9u8hVnQpdAVTIQZ4aMftjnp+g+IQz/OJqex78gEgZXg+XgI1kdz0CvkAwFevHigbckbgbUXNC8m11ZPjkXECdGFMWkbNgZWSf4R+Jg+bL6rmQTLefYqmuQXPoX5MFGLNIQGbQHRHmvx0obB07/9kvM7LsHrHvxvL44k/PgJ4e665OHY0G+kNMNVQtGIm69V9aD3klLXJwo8l5HCVIqCveDRGCt/qn39Kdgd+BS2n4MJ6u8FlujBvRj96WIeDbFrgYKlX1tI0hRiI4yEMmk8uzeHtDgkyg6R0AV8IzPQFahrw==
+ bh=XjUNOCBwow3OMkBWNu+Tidru9RpcQsHF/rF3n04LLtg=;
+ b=SHpXk64u8fU/60zHeHq+Uzessf0IqXI8jKlVJ4sG+KjkkHMHbAy7PZrTrNZGuNPMFlb1p3XdWgXbYD9Af5Boid5xLC2KXMAH7wg/UlA/JIvbcwtYittPJKm3zbVRBTQYkGGwxeXrTE6orIYAXgOVq7xEOsAaBJXNLbcZwD3z+rywoq4Sl/JEzdO1WJwtN/SAwJfRVAyV1WJ3flQxzHLnkZDU3NnHhS9A/Y0Bm8wM9ogVaOJZcOjs5JI4H6RnZ6pSrjdhpZ53C6D7d1TIrirYIpd5UsrhISDw+dBN0CBoPu5g2aBB+8s+4/rn4DcUdM+jOm6Wse9cMjhUA5HkXmjQcQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- DS7PR12MB5982.namprd12.prod.outlook.com (2603:10b6:8:7d::12) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Wed, 16 Dec 2026 20:03:48 +0000
+ PH7PR12MB6859.namprd12.prod.outlook.com (2603:10b6:510:1b5::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 20:03:37 +0000
 Received: from DS7PR12MB8371.namprd12.prod.outlook.com
  ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
  ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:48 +0000
+ 20:03:37 +0000
 From: Zi Yan <ziy@nvidia.com>
-Date: Wed, 16 Dec 2026 15:03:14 -0500
-Subject: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
+Date: Wed, 16 Dec 2026 15:03:08 -0500
+Subject: [PATCH for 7.6 17/26] mm/memremap, dax: set PG_folio on devdax pages
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
+Message-Id: <20261216-add_pg_folio-v1-17-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 To: Andrew Morton <akpm@linux-foundation.org>
@@ -76,77 +74,77 @@ Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
  linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
+ Zi Yan <ziy@nvidia.com>, Dan Williams <djbw@kernel.org>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQZPR01CA0092.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:84::11) To DS7PR12MB8371.namprd12.prod.outlook.com
+X-ClientProxiedBy: SA1P222CA0080.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:806:35e::17) To DS7PR12MB8371.namprd12.prod.outlook.com
  (2603:10b6:8:e9::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|DS7PR12MB5982:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4d288427-b9ca-471b-3496-08df5bafb204
+X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|PH7PR12MB6859:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6d90b69c-2360-469d-aa68-08df5bafabba
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|366016|23010399003|18002099003|22082099003|261026121527099003|10067099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261022075727099003|261028144727099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 0AnZBMGuYqztQU7Bs840+mOa2VPgXOkoosmlabhzAX7I1JVtDVHwF9jUVAI+iqai0WOgK2gu/CiGG/4lNnXptNDrmPsd4P6snqbdqUIK1eLH+wrtRqb5Dx0IZKRtWCY8P/r8ZT4LLGm3Dvl9GDFjuVBSfj3J113JxUmD9BncaY7WkFBcEg216WTpVmMd6cFTe3AHHpb4404hfN4NMudfMjhh7brTII+OsthqyLEexmXAOjPIVg6Tei8JA6mt66IfSrztRy+IHnHHyKy2ZGBmLIf1+Mm8ji4lf1ACuoi2ohPwyoZgeRa8b+wyI5eizskO5kzT4UU2IvpbJLPknMMi61oSDm0d54djhNRtjOwSaRk0pHxsJalU0EXL1kka1BxmD3KiteFgMeZV/7xoaI028tq3m9E9xR9MROf49D1hTJwfZVViDplCso96GxLhH4WC4suqHH1Foo/M5EqCI263ZpO6b4SNeL/PAiKinWjU1E/b2Upg0izFEo5gT/jOMQ132yb+/mGz8XKMBA+rg4bA9dM6L/mJxaDzEM2AykLoHj6cX84usKIVsCpu3lqW+/w+DQPPHmOqlwI0k1C7LkO7qw0n4zV2GzhAPm3ENGKD0pdDDtP9GJ5KBnIAo3pYO4NxILeNpkWSBxZ1H4/axjgpkwgYAL51ljIAkgxuQeJKxzo=
+ ARA:13230040|366016|23010399003|1800799024|7416014|376014|11063799006|56012099006|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261009223027099003|22082099003|18002099003|261021121427099003|261026121527099003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 7ncqA5Zd8ThtH14yhl3reca2kf3nV7nShMzxC63kxB/pq4qxOp+8oNGFMPsfV5JgF8VubQv53M2ovIwJdVnOGemlea+g/exd40XdeAPlLfJgnCIcw5pDEVdSmL8QJsmCy/z8XWXEobdB/Yd2kmqaSfR46YVhdj/uCHRYp2qwfGTDSgtgA7ctFwHT52ro9BfzDppQ9EWhF2122kDkECs/ODH9oRp4lRNNHfnmjsLQ3AXmN0p9Kbfm7KcENJpLzmpPQv2lyebMatygW8JpdmS3TylgRDG+HKnNSVfBKkuhPYH1VHU7giS/P9JityfkoKFUVHpPfTb3ypg0UjlzgsIKqwTfRNKq6HSXTJPuUdfvtSUngZBjL4JBaxKtzAGi/iCZoGKqmtfEr7X/LESjnKQoFQdObmkMjndpyZhwuPs2O7K4Bbb8jL8vtjvhypFFKLyhTs/AaWeGe0aPWkyRo5GFM/KMBtj5kbtKK836QVTOLJNzZo5SNkOqK+Tvq/QU+u1Ro7TCRxUPwh3/qVgvmc6M/lQWkg1V1LuWQX9SEMusAQ6eTCIU5JsD+nQJybrJs3TquCOd+RG/W7JU3dAq7vDdu9/tZ2YsKPLbUOhxvoEkP+Q+A17ikGeGAu/UPX6Me09/rdTK4ww6rfN6dIeWMQXEhNy7vrK9eJ+UQl3ePX14X8M=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026121527099003)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261022075727099003)(261028144727099003)(6133799003)(56012099006)(11063799006);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(56012099006)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261009223027099003)(22082099003)(18002099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?KzNwN3N3SFdrOWJHVmh3L1RwZjB5R1VWOTI5ZUF5bVVwQ2QwdXY5MVFPUjFj?=
- =?utf-8?B?eTk1bWdCNEREVUs5blhpQzNaK2d3OVA1NTZvNEVaTVA3Y0UrTjVMVUo5Y2ZT?=
- =?utf-8?B?a1JJaVZ5MFUyeWwwVUd2b0M3amxjUy9zdEM2c0MvVFNYemRtN0t2UHA0OVg5?=
- =?utf-8?B?U2l0cTY5a2lORVpiQ04zWDNwVFBwcGpoUUo2SEtMeEw1ZzFiNWExdlVGK3Rp?=
- =?utf-8?B?ZDFuSFh2NUMwYnFxRWR6VkhHQzNwNEpEa0w4Tmd1QU5QWDdIV3FGNk1wTUVz?=
- =?utf-8?B?YVVoaSs5MjhBTUgxN0xXQXNudWpVSUxFV2lxcENOYmlTRVdzQm9ZV3duMHpu?=
- =?utf-8?B?a2Q3VlR1REdpMHA2REZZWVpoaXozbm9maFRIS1ZzYUFXK244dnRLQ0hWMFBE?=
- =?utf-8?B?aVdMV0J2Q3J6eUFndXpPRlQ2b3J4OU14V2V0ZHBIVEEwRGcxZStiZnZIY0FP?=
- =?utf-8?B?S2p2MVBaWXBJOHhlYlQ4RVpXeEdPZDNHbWFQWU5xWUJDWTBrV0ppZlRzZ05C?=
- =?utf-8?B?YUV5emFZc3NwMmMreTlXd3pXbGFXUUhlNEY1d0gxL1dETmN6bUpiUnBXblpD?=
- =?utf-8?B?Y2JsWk8wWkFJQXpqN3lUWWdvNjczKzhvZ3B0SXR4ZXI3T0p6dHpvV2o5Vlkv?=
- =?utf-8?B?SU1rK1hBRmlUOERsUjUrcy9OeDlwQ24xMVAvTVRwRzZGRmtuRlRET3p1MEhG?=
- =?utf-8?B?eTJkZEhtR3pEcnZ0MEtkVGwyNGU5YlQvSmtjbTlaVkoreE40Sk9QelZnVkNa?=
- =?utf-8?B?Qy9BUUViaitJaFVTRXRLMGMxNVBnN1A1R1A5NFY1R01RaFZSb1MxdGY4MTlm?=
- =?utf-8?B?V3BYWWZTbnl0ZDF0QmhoWTM3WDFHQ3Nhem5JQU5HYWVqVWQ0N3lINU5HeTc1?=
- =?utf-8?B?aGRWQ2I1VGZBa25KckMxT3ZSOVQ3OFZZWjRFVDJzaTNsWUJ0SUNPYk4zck5F?=
- =?utf-8?B?T3lHM2xLcVhFSmJUV2xmaTZsQXVmL3p4clFobWRnS0lUc0I3QUZjY24zN3Rk?=
- =?utf-8?B?OFg3ay9BTFV6YWtNbjIwMloyTEMzV1lVVE0xMS9yYkRtOTNvUmVvWk5vL2ds?=
- =?utf-8?B?N1lrZ0JsSkVodnN0Zkp5b0l5Qk1GY203TzM2V2IyV3ZYak12eHVuRC9YTW84?=
- =?utf-8?B?eUlyZFIzUDZzM0ZhZnV3cVlVM0taZ3FBOVIveVlSeWt4NzkxKzV5TmN0bUtP?=
- =?utf-8?B?UnRlUzZlZXpQVTlhVFZvQUI0VWZFaXE2ZFJsOWwyc2dOOEgrY1M4SUdJRzlN?=
- =?utf-8?B?WndxY3l2QVc4NSs4cWg4QnFwa09JV1FLQ2FaLzM0M2JpQ1BkeUVBVmtac0Vl?=
- =?utf-8?B?SzBBSUtSV3VabCtDQjlRNzh4cjVNUzA5QWRTbU9IRVhWRm0xSVlrNHRxZXpl?=
- =?utf-8?B?KytLUVlianRuK3U1NllHSmVxMFdpc1FFd29tbm1KbkxpbEh5OTBYdXBISldj?=
- =?utf-8?B?Q1JJTzZaNGo2K3dBZDIzd0hXdXFNcEdlUy9rVUtWVmtJbEMyTy9SUk1ERmM2?=
- =?utf-8?B?MHV0K0k0dndIZmxKZy9JeVBGU25kUURDdFQ3c0FUeFIxbXF6RDJkcUs3eDk1?=
- =?utf-8?B?VjdkdkhBcWc2dW55QzhFMmsrTURyYjJ6K1Q0Z0d2Q1NqSGlMYWxXU1hhRmcv?=
- =?utf-8?B?UElDb1h5TjJCa2xkdXRtSSt4Nks4Q2owZEJXNmhEL01vNERkUU1Mcm9pNHBp?=
- =?utf-8?B?aEVybkltbk9QRGx2TG0zOGtIbHhoN0NtUGJBRGZQUVgybytyazhJQXJCNGRU?=
- =?utf-8?B?NTd0cThvU0tMc3doQ0xzMk9oVXIzNXpUUXk1TEd6NFlzL01WbTBYMnRWMkxT?=
- =?utf-8?B?Zy9CTmRYK0VZdi9QaFpGRGdZS0Zac29RNEVDc3dORUlVN0tTaWRCUC9FNWZB?=
- =?utf-8?B?MUt0TE9KK2RMVWgvZHJqM2t2eU1pZTk0MENqWDRwZ2lxZklyanVCaXQwUUR4?=
- =?utf-8?B?Tmplc1RNcHV4ZEZKVzBuZGVPVnRFRFlmcS9Jc1FNRzJFcklWNXRDMFMzcnpt?=
- =?utf-8?B?T3UvbFB5RFpCZ1BOWlROOTY4OENtT1lQamVvSGxaaGZYNEJBRGswc0R3ZGVM?=
- =?utf-8?B?NEhSbVY4SUtRcjlrMWJQSm52OFU1SWtRL2poMmtlaFJ0NGtUSXM3aUVyZHRp?=
- =?utf-8?B?amxCekJVZkR3eW1UNlpCcjd2M2xzcUJQMUxwQjVwSDlUZzBNSVlpWC9nZk1r?=
- =?utf-8?B?bm80amo5K3d2TVlGeWhaZnFQeEthMXd2ZENnTUcrRENmS2gvM2p3WG11RWZZ?=
- =?utf-8?B?eGNPTDFkYkZIL2hoaWwvNjNjdVhvTjdyQzNvS1V1aTIrQmZQUzJzUFJVcWQ3?=
- =?utf-8?Q?2hhM+C7/sk/oPoVHe5?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cDM3UmRGUDBmS29LY2NYVjV4U1d3cGVVcjAwZlVpWnBoOG1jTjJ0bXUxUk5q?=
+ =?utf-8?B?TEFUZ3VkeDRCK3krVUFYVVlybzBFWElzbzVoZ0c3YjBWYXA2TDZrT1Z1aEx1?=
+ =?utf-8?B?USt0b3BFeWRVYWpkaFZXM2U1bGlESWdnYTR0Wm9ZZmhYV1FOWGV3ajd1RGpR?=
+ =?utf-8?B?REwxRS9QRlBUMm56MStzNWIySE02ZXBpVnhpeE1uNkEwQ1NxTFhkSThUREQ5?=
+ =?utf-8?B?TTg5NDY2MFdaRkpUZXlHdDlOZnRPWGtxRVBaOS9DVG1ZN3Bkak1oZHNjTHJH?=
+ =?utf-8?B?MGUraDNzcHprSmowV3dVMGxpUVgwUldOdXVPdDYzOGJMck1yRU5JRU0yUXVZ?=
+ =?utf-8?B?Nk5CLzZLY2cxSjcxUWtkWGI4TDBCb25ncnNrUmRUYW9ITGJsM1J5RVA4Q2tT?=
+ =?utf-8?B?TjlzS2taMi9QOEJUWGhCU1pTMWxzbFRtN3NKRlZKRWNNNFVCRFcrc29BSUlr?=
+ =?utf-8?B?ZDFKbXdldWJRZStqZ1FvbEdyanc4SGswN3d3V2g2QzNhMGQzQmxMOVMvdXhu?=
+ =?utf-8?B?MnhzdzMybEhrdWJlNEwyVERaTnJtUUd6ZHZIVS9LR0M2MjhOM291R0lTZDEx?=
+ =?utf-8?B?bFJMNHpZVklxNnphd3Y0ZHUwd2hpNzZEUUNuSlJRZmxOcmd3dkpEY3NXTjRz?=
+ =?utf-8?B?anV5VFRpTU9sRFkwdEZpbllvNGQwbUI2eUQ0T1lGTkU5U3FKZmFtUkJRNk1v?=
+ =?utf-8?B?RkhZUStmZ0t1cStCQXgvaFkyZFF3YkN2Y0pUbC9XMytYcjZSSHM4OWZ0U2V5?=
+ =?utf-8?B?MHVTOW5icGxyRWVQd3dOVklrWlRRck4vQ0pEMDJTYVREZExJbGVaQUtuV3pj?=
+ =?utf-8?B?eG5iQWZWaDVYb291b05sd05kYi9YdGErZ0lPd1hzWVhiaXc1bjY0U1RLMXk0?=
+ =?utf-8?B?aTZ1TUN6c0I4ZnVVcW1FQktWMlV6OE54QlM0Vk5nbHZIRURaNzNPajFlRVlR?=
+ =?utf-8?B?RG8xSU51aVIvSUZRWENsNmFTY0JXdlQxak1VejlST3BYWVR0aDgwMUpPZ1Zn?=
+ =?utf-8?B?YXFNYzhyMFkveFUxNTlXcU9sUkFmSTFYYlAzWTEwT2s3SEhkOGNTUGVjbVVl?=
+ =?utf-8?B?aFVMRDU1eGFoSy9aeWtTSk1jSnFPZGQvSjFhVE94QytUbzdTU1FpR3BvOElm?=
+ =?utf-8?B?UXlWSXRvNkJUa0Y2WE5ic1VlRkdnWkJYQzNsM3luaDY5d0ZmS0E4VndrSW56?=
+ =?utf-8?B?cm03RHZyc3ZqeGFzaFVIK2FrQVFsamx0ejhUZXVLMzlPR2ZLdUpCNXoxNHVK?=
+ =?utf-8?B?NnBwSGRJR0UxelQ2cWs4cVp1UGlvL3hLNll5QU9tTGhJcjZEQjJ3WWxucENN?=
+ =?utf-8?B?OEhBVHZsTExmWUszMGN1RytRTThHUVZkSVlqeHMrcHNXam1rN2ZPY0FVRlR5?=
+ =?utf-8?B?d3ZwckFDdElCZFdDYkFJZnZvMHFiMXZiNUJVeXd4OTRmY0l6SDZDNmkwWHhy?=
+ =?utf-8?B?NlBJUjJqY1gwWFg4RzR1aHNvNU9CaVVNVHlXRXlGVE9aYzljQ2ZiNHRyay90?=
+ =?utf-8?B?ZEYxa216UzhrbW1jTSs1V3NMaXhLcEhqcjNZQ1J4YnNKbDVaM3pMWmk4VVFn?=
+ =?utf-8?B?UkpIYTNnYXVnbjhCVEZENHloRFAzL1AyckNLUyt3emFwT3lzSWpZN0ZzNmFk?=
+ =?utf-8?B?aWsxWm1uTDVGQzI0NDd6UWZKUGhVeHRiWWo1bEI5K1BET2dJT3l0UWtXSy9M?=
+ =?utf-8?B?RDdiTVpmNVZmZXg4eGwybE1DcEk4Z2hDcCtrNU5nRUNTQ1FqWnpYMnVQYzdV?=
+ =?utf-8?B?UFdqbGI1Q3gyYi9WR3d5eXRHQmRvMlZvRkxPVnRnYmVKdlg2SkYvNEJvWmlG?=
+ =?utf-8?B?aTJUcjA3TXZ6cU0vNGowekx2NTFRbldJN0hFNWRWOXFzMlJmR05RcVNaRlVF?=
+ =?utf-8?B?R3pjSld5OWxBYXhiaUJBVWtRNkRXUm1OajduYXRMdG5oWC82Mm42S2kveG1M?=
+ =?utf-8?B?TVAxcDUvVEdITE9uVGRsampKcjZuUEdLTmFPNDVkSTVvK01HQ04wdERlOGRJ?=
+ =?utf-8?B?WFRrVHYvcjBqV0lsUjRZNktjMm9kTVRhVy84QXJ3UmNtTE5CYkZtYTRaZndW?=
+ =?utf-8?B?REhhV04zcGU0WUZ1VS9IWDJJYjRQejEwcExwTHE1aUVScTNEa0l0bHFlRDgv?=
+ =?utf-8?B?aG9EOEZkV0tnWkpmVXZqYnF5Y241aGhXRDFROE5GNnI2RVF4aVFvUXQ5WkFX?=
+ =?utf-8?B?K1ZlbE1USXdHV1lpMmxnWmg2N1ZBY0tyQlo4S0J3OXl1ZndQS0cxTHNzTWpU?=
+ =?utf-8?B?ZW9aN2RNbGVCR3BZN005Z2xHOWh2cEFFRG1jNHVSeHdBendHZ1hpZXpSVlJP?=
+ =?utf-8?Q?qq75+u+MXI341HWOX+?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4d288427-b9ca-471b-3496-08df5bafb204
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6d90b69c-2360-469d-aa68-08df5bafabba
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:47.5730 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:37.0358 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OvTOwAx9nwbibS8cxsOB66DZeyMamvKnDT9JdfTMiM9rSCqLYbI7bQa/VRY8M0fq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5982
+X-MS-Exchange-CrossTenant-UserPrincipalName: emLM+PGRcgInV5GPkQHSGC+94oYn2S159oHeYGT3nvrl8bn4AXVL582ISamAEntx
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6859
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -166,105 +164,250 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
-or driver-allocated pages mapped into userspace) no longer maintain a
-mapcount or contribute to NR_FILE_MAPPED.
+devdax pages are rmappable folios, but they share MEMORY_DEVICE_GENERIC
+with non-folio users (mshv_vtl and Xen unpopulated). Add PGMAP_FOLIO to
+pgmap->flags (valid for MEMORY_DEVICE_GENERIC only) to identify
+folio-backed pagemaps and call __SetPageFolio() in
+memmap_init_zone_device_pages() and memmap_init_compound_page() when it
+is set.
+
+dev_dax_probe() sets PGMAP_FOLIO and uses devm_add_action_or_reset() on
+static devdax devices to clear it on unbind or probe failure, since their
+pgmap survives unbind/rebind.
+
+For devdax pages using vmemmap optimization, check pgmap at vmemmap
+template allocation time per section and set PG_folio accordingly.
+pfn_is_pgmap_folio() is added to tell if a PFN has a pgmap and PGMAP_FOLIO
+is set in pgmap->flags.
 
 Signed-off-by: Zi Yan <ziy@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
+To: Dan Williams <djbw@kernel.org>
+To: Vishal Verma <vishal.l.verma@intel.com>
+To: Dave Jiang <dave.jiang@intel.com>
+To: Alison Schofield <alison.schofield@intel.com>
 To: David Hildenbrand <david@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: "Liam R. Howlett" <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-mm@kvack.org
-Cc: linux-doc@vger.kernel.org
+To: Oscar Salvador <osalvador@suse.de>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Mike Rapoport <rppt@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>
 Cc: linux-kernel@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
+Cc: nvdimm@lists.linux.dev
+Cc: linux-cxl@vger.kernel.org
+Cc: linux-mm@kvack.org
 ---
- Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
- Documentation/filesystems/proc.rst       | 13 +++++++++++--
- 2 files changed, 20 insertions(+), 5 deletions(-)
+ drivers/dax/device.c     | 16 ++++++++++++++++
+ include/linux/memremap.h | 14 ++++++++++++++
+ mm/hugetlb.c             |  2 +-
+ mm/memremap.c            |  4 ++++
+ mm/mm_init.c             | 11 +++++++++--
+ mm/mm_init.h             |  2 +-
+ mm/sparse-vmemmap.c      | 15 ++++++++++++---
+ 7 files changed, 57 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
-index f000296e5ab37..b48960de5d272 100644
---- a/Documentation/admin-guide/mm/pagemap.rst
-+++ b/Documentation/admin-guide/mm/pagemap.rst
-@@ -50,7 +50,9 @@ There are four components to pagemap:
-    process. Bit 56 is clear when any page page of the larger allocation
-    is *maybe* mapped in a different process. In some cases, a large allocation
-    might be treated as "maybe mapped by multiple processes" even though this
--   is no longer the case.
-+   is no longer the case. For pages that are not tracked by reverse mapping
-+   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
-+   is always clear.
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index e52f4886fbaa4..8d0e465593dc2 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -377,6 +377,13 @@ static void dev_dax_kill(void *dev_dax)
+ 	kill_dev_dax(dev_dax);
+ }
  
-    Efficient users of this interface will use ``/proc/pid/maps`` to
-    determine which areas of memory are actually mapped and llseek to
-@@ -62,7 +64,9 @@ There are four components to pagemap:
-    (e.g., THP) is mapped. In these configurations, the average number of
-    mappings per page in this larger allocation is returned instead. However,
-    if any page of the large allocation is mapped, the returned value will
--   be at least 1.
-+   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
-+   certain driver-allocated pages mapped into userspace) report 0 even when
-+   mapped.
- 
- The page-types tool in the tools/mm directory can be used to query the
- number of times a page is mapped.
-@@ -183,7 +187,9 @@ LRU related page flags
- 9 - RECLAIM
-    The page will be reclaimed soon after its pageout IO completed.
- 11 - MMAP
--   A memory mapped page.
-+   A memory mapped page. Not set for pages that are not tracked by reverse
-+   mapping (e.g., vDSO or certain driver-allocated pages mapped into
-+   userspace).
- 12 - ANON
-    A memory mapped page that is not part of a file.
- 13 - SWAPCACHE
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index 8696359b06498..5c7c4c3337fd0 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
- as an approximation for the number of mappings of a page. The PSS calculation
- will be imprecise in this case.
- 
-+Pages that are not tracked by reverse mapping (e.g., vDSO or certain
-+driver-allocated pages mapped into userspace) do not maintain a mapcount.
-+Such pages are accounted as "private" and contribute their full size to PSS
-+even when mapped multiple times.
++static void dev_dax_clear_pgmap_folio(void *data)
++{
++	struct dev_pagemap *pgmap = data;
 +
- "Referenced" indicates the amount of memory currently marked as referenced or
- accessed.
++	pgmap->flags &= ~PGMAP_FOLIO;
++}
++
+ static int dev_dax_probe(struct dev_dax *dev_dax)
+ {
+ 	struct dax_device *dax_dev = dev_dax->dax_dev;
+@@ -428,6 +435,15 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ 	}
  
-@@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
- Note that some kernel configurations do not track the precise number of times
- a page part of a larger allocation (e.g., THP) is mapped. In these
- configurations, "mapmax" might correspond to the average number of mappings
--per page in such a larger allocation instead.
-+per page in such a larger allocation instead. Pages that are not tracked by
-+reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
-+userspace) do not maintain a mapcount and are not reflected in "mapmax".
+ 	pgmap->type = MEMORY_DEVICE_GENERIC;
++	pgmap->flags |= PGMAP_FOLIO;
++
++	if (static_dev_dax(dev_dax)) {
++		rc = devm_add_action_or_reset(dev, dev_dax_clear_pgmap_folio,
++					      pgmap);
++		if (rc)
++			return rc;
++	}
++
+ 	if (dev_dax->align > PAGE_SIZE)
+ 		pgmap->vmemmap_shift =
+ 			order_base_2(dev_dax->align >> PAGE_SHIFT);
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index 2f95ac90e4ba0..b378cd5b682c4 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -109,6 +109,8 @@ struct dev_pagemap_ops {
+ };
  
- 1.2 Kernel data
- ---------------
-@@ -1191,7 +1198,9 @@ Mapped
-               files which have been mmapped, such as libraries. Note that some
-               kernel configurations might consider all pages part of a larger
-               allocation (e.g., THP) as "mapped", as soon as a single page is
--              mapped.
-+              mapped. Pages that are not tracked by reverse mapping (e.g.,
-+              vDSO or certain driver-allocated pages mapped into userspace)
-+              are not included.
- Shmem
-               Total memory used by shared memory (shmem) and tmpfs
- KReclaimable
+ #define PGMAP_ALTMAP_VALID	(1 << 0)
++/* MEMORY_DEVICE_GENERIC only: devdax pages belong to rmappable folios */
++#define PGMAP_FOLIO		(1 << 1)
+ 
+ /**
+  * struct dev_pagemap - metadata for ZONE_DEVICE mappings
+@@ -304,4 +306,16 @@ static inline void put_dev_pagemap(struct dev_pagemap *pgmap)
+ 		percpu_ref_put(&pgmap->ref);
+ }
+ 
++static inline bool pfn_is_pgmap_folio(unsigned long pfn)
++{
++	struct dev_pagemap *pgmap = get_dev_pagemap(pfn);
++	bool is_folio = false;
++
++	if (pgmap) {
++		is_folio = !!(pgmap->flags & PGMAP_FOLIO);
++		put_dev_pagemap(pgmap);
++	}
++	return is_folio;
++}
++
+ #endif /* _LINUX_MEMREMAP_H_ */
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 1247da08a90fb..d9a59c84460e9 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -3472,7 +3472,7 @@ static void __init gather_bootmem_prealloc_node(unsigned long nid)
+ 		prev_h = h;
+ 
+ 		VM_BUG_ON(!hstate_is_gigantic(h));
+-		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
++		memmap_init_compound_page(page, pfn, zone, huge_page_order(h), false);
+ 		init_new_hugetlb_folio(folio);
+ 
+ 		section_set_compound_order_range(pfn, nr_pages, 0);
+diff --git a/mm/memremap.c b/mm/memremap.c
+index f8ba2b4bda5af..a8ac234d8cbc2 100644
+--- a/mm/memremap.c
++++ b/mm/memremap.c
+@@ -278,6 +278,10 @@ void *memremap_pages(struct dev_pagemap *pgmap, int nid)
+ 	if (WARN_ONCE(pgmap->vmemmap_shift > MAX_FOLIO_ORDER,
+ 		      "requested folio size unsupported\n"))
+ 		return ERR_PTR(-EINVAL);
++	if (WARN_ONCE((pgmap->flags & PGMAP_FOLIO) &&
++		      pgmap->type != MEMORY_DEVICE_GENERIC,
++		      "PGMAP_FOLIO is valid for MEMORY_DEVICE_GENERIC only\n"))
++		return ERR_PTR(-EINVAL);
+ 
+ 	switch (pgmap->type) {
+ 	case MEMORY_DEVICE_PRIVATE:
+diff --git a/mm/mm_init.c b/mm/mm_init.c
+index 17eb6578b0199..1b8f0e9a53445 100644
+--- a/mm/mm_init.c
++++ b/mm/mm_init.c
+@@ -737,18 +737,22 @@ static void __meminit memmap_init_page_from_template(struct page *page,
+ }
+ 
+ void __meminit memmap_init_compound_page(struct page *head, unsigned long pfn,
+-		const struct zone *zone, unsigned int order)
++		const struct zone *zone, unsigned int order, bool set_pg_folio)
+ {
+ 	unsigned long nr_pages = 1UL << order;
+ 	struct page template;
+ 
+ 	memmap_init_page(&template, zone_idx(zone), zone_to_nid(zone));
+ 	prep_compound_tail(&template, head, order);
++	if (set_pg_folio)
++		__SetPageFolio(&template);
+ 
+ 	/* Initialize the head page. */
+ 	__init_single_page(head, pfn, zone_idx(zone), zone_to_nid(zone));
+ 	set_page_count(head, 0);
+ 	__SetPageHead(head);
++	if (set_pg_folio)
++		__SetPageFolio(head);
+ 
+ 	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+ 		nr_pages = VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
+@@ -1105,6 +1109,8 @@ static void memmap_init_zone_device_pages(unsigned long start, unsigned long end
+ 	struct page template;
+ 
+ 	memmap_init_page(&template, zone_idx(zone), zone_to_nid(zone));
++	if (pgmap->flags & PGMAP_FOLIO)
++		__SetPageFolio(&template);
+ 	memmap_init_zone_device_folio(page_folio(&template), pgmap);
+ 
+ 	for (unsigned long pfn = start; pfn < end; pfn++) {
+@@ -1150,7 +1156,8 @@ void __ref memmap_init_zone_device(struct zone *zone,
+ 	for (pfn = start_pfn; pfn < end_pfn; pfn += pfns_per_compound) {
+ 		struct page *head = pfn_to_page(pfn);
+ 
+-		memmap_init_compound_page(head, pfn, zone, pgmap->vmemmap_shift);
++		memmap_init_compound_page(head, pfn, zone, pgmap->vmemmap_shift,
++					  !!(pgmap->flags & PGMAP_FOLIO));
+ 		memmap_init_zone_device_folio(page_folio(head), pgmap);
+ 	}
+ out:
+diff --git a/mm/mm_init.h b/mm/mm_init.h
+index 9ee9bcb8e6722..26c3b523e013b 100644
+--- a/mm/mm_init.h
++++ b/mm/mm_init.h
+@@ -103,6 +103,6 @@ void memblock_free_all(void);
+ 
+ void memmap_init_page(struct page *page, enum zone_type zone, int nid);
+ void __meminit memmap_init_compound_page(struct page *head, unsigned long pfn,
+-		const struct zone *zone, unsigned int order);
++		const struct zone *zone, unsigned int order, bool set_pg_folio);
+ 
+ #endif /* __MM_MM_INIT_H */
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index 82282a316389b..31c0813d285c4 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -151,7 +151,7 @@ int __meminit section_nr_vmemmap_pages(unsigned long pfn, unsigned long nr_pages
+ }
+ 
+ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+-		int node, struct vmem_altmap *altmap)
++		int node, struct vmem_altmap *altmap, bool is_folio)
+ {
+ 	const unsigned long pfn = page_to_pfn((struct page *)addr);
+ 	const unsigned int order = pfn_to_section_compound_order(pfn);
+@@ -159,7 +159,7 @@ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+ 	void *vaddr;
+ 
+ 	if (vmemmap_optimizable_pfn(pfn, order))
+-		return vmemmap_optimizable_pte_populate(pte, addr, node, false);
++		return vmemmap_optimizable_pte_populate(pte, addr, node, is_folio);
+ 
+ 	if (!pte_none(ptep_get(pte)))
+ 		return 0;
+@@ -265,12 +265,21 @@ static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int
+ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
+ 					 int node, struct vmem_altmap *altmap)
+ {
++	bool is_folio = false;
+ 	pgd_t *pgd;
+ 	p4d_t *p4d;
+ 	pud_t *pud;
+ 	pmd_t *pmd;
+ 	pte_t *pte;
+ 
++	/* check if pages from this section need PG_folio set */
++	if (start < end && slab_is_available()) {
++		unsigned long pfn = page_to_pfn((struct page *)start);
++
++		if (pfn_to_section_compound_order(pfn))
++			is_folio = pfn_is_pgmap_folio(pfn);
++	}
++
+ 	for (unsigned long addr = start; addr < end; addr += PAGE_SIZE) {
+ 		pgd = pgd_offset_k(addr);
+ 		p4d = vmemmap_pgd_populate(pgd, addr, node);
+@@ -285,7 +294,7 @@ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
+ 		pte = vmemmap_pmd_populate(pmd, addr, node);
+ 		if (!pte)
+ 			return -ENOMEM;
+-		if (vmemmap_pte_populate(pte, addr, node, altmap))
++		if (vmemmap_pte_populate(pte, addr, node, altmap, is_folio))
+ 			return -ENOMEM;
+ 		vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
+ 	}
 
 -- 
 2.53.0
