@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA44606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A057D606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3QA1oPL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFiHEGYt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C08110E33B;
-	Wed, 16 Dec 2026 05:58:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B407210E135;
- Wed, 16 Dec 2026 05:58:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F1F310E166;
+	Wed, 16 Dec 2026 05:59:02 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B10D611205F;
+ Wed, 16 Dec 2026 05:58:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DC3E460A54;
- Wed, 16 Dec 2026 05:58:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735351F00936;
- Wed, 16 Dec 2026 05:58:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6694143315;
+ Wed, 16 Dec 2026 05:58:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3C51F00936;
+ Wed, 16 Dec 2026 05:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797400684;
- bh=9o+ZGWNOH5YgmbnjQdWOUY+1eHKPSslJXwqiDmBTPTs=;
+ s=k20260515; t=1797400735;
+ bh=vb6BdpaqgQAeNgZOmNEW5Z1WfmUldRHhrJdwvglx5uw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=i3QA1oPLQq/yyOIbF9R+it6sateKozk2TqVA+GKE75jLh+ojoqnMV30rLTl/IzR4I
- x21fFaetah8X6PHZYtpyouyz6EO9vkznoOyVbcFNswgPbGmKck+RXXF4pN1KRZA0i8
- 9h5rKQkyhZrSbw+vk3L/w9JGFjeHwy1e9RK0E+FEkk758WnwFMBf8LimBSFgTvhw2Z
- xMId8w0keFHlnfbH8nycGJQFdDuXepleUaXFeuXKaRheubyRcuaAPvwMwi5uowqzIU
- JTT5ByuFQfFapM8oP0sPzNZAYeZOs6t2P/ORkhmIZ13E8JllaKYqOl1ALWoXH7SJdm
- GLsybJdfZzyIA==
-Message-ID: <sashiko-outbox-272222@kernel.org>
+ b=ZFiHEGYt60HyHPHa+wj34oB74By98FeFC4gvpue/npH+gY4wDW0NIBTWB23Kp7/8G
+ owtI1RDG7CGfOz1HWpIKo4SABwrbufz/nvNMshbUVuathM7JNzmcKuwRryiQ8IuNyB
+ gVlbAy6uuKu+q8ZoD9EmS9h7ODGmVaQJnVB3jFoTpYAincmU00MTk7jFGCB0YJzBNv
+ YN94EQ/UXHfh/xzLCnocD93x4zhZSWFzseCaJhHePCZ3FP4j47pv/idu666p08wChz
+ j3WBYB7qamtaW+WpFUJWPZOIepLAGy7yJxXaiYi0kigy92TuCpxRZr7h35ySGNlE20
+ B1xtJRDxZLhJg==
+Message-ID: <sashiko-outbox-272227@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 02/29] drm/ttm/pool: Add ttm_pool_page_order_nodma()
- helper
+Subject: Re: [PATCH v9 16/29] drm/xe: Add defrag GT stats
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-3-matthew.brost@intel.com>
+In-Reply-To: <20261216054429.1443990-17-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-3-matthew.brost@intel.com>
+ <20261216054429.1443990-17-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:58:04 +0000
+Date: Wed, 16 Dec 2026 05:58:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,110 +59,49 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] drm/ttm: ttm_pool_page_order_nodma() breaks ttm_pool API
-  consistency
-- [Low] drm/ttm: ttm_pool_page_order_nodma() doc omits head-page
-  precondition
-- [Low] drm/ttm: ttm_pool_unmap_and_free() bypasses
-  ttm_pool_page_order_nodma()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/xe: defrag_mb_moved MiB unit contradicts KiB doc in
+  xe_gt_stats.c
 --
 
-commit 8e81a05a6b11d3beab7ffdcfd6e03fb09393e60b
+commit 603cc80dca1a50110bfe35e1cc8f3fc109975445
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
+drm/xe: Add defrag GT stats
 
-This commit exports a new ttm_pool_page_order_nodma() helper that returns
-the allocation order recorded in page->private for non-dma_alloc TTM pools,
-and calls it from the existing internal ttm_pool_page_order().
+This commit adds five root-GT debugfs statistics counters to track page
+defragmentation worker activity, including defrag_mb_moved for the amount
+of backing memory re-allocated in MiB.
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 16fd125d73754..c6fbcdba9bdb3 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
-d long num_to_free)
->  	return num_pages;
->  }
-> =20
-> +/**
-> + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM=
- page
-> + * @p: The page to query.
-> + *
-> + * Return the allocation order that the TTM pool allocator recorded in
-> + * @p->private at allocation time. This only works for pages that were
-> + * allocated from a pool which does *not* use dma_alloc (i.e. pages back=
-ed by
-> + * alloc_pages_node()), where TTM stores the order directly in page->pri=
-vate.
-> + *
-> + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
-> + * pointer and this helper must not be used. Whether a TTM device uses
-> + * dma_alloc is fixed at ttm device init time, so callers are expected t=
-o know
-> + * from their TTM device configuration that their pages are not dma_alloc
-> + * backed before using this helper.
-> + *
-> + * Return: The allocation order of the page.
-> + */
+> diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_=
+stats.c
+> index 2a40924660eea..5ab0a9fa09dc7 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_stats.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_stats.c
+> @@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_ST=
+ATS_NUM_IDS] =3D {
+>  	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
+>  	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
+>  	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
+> +	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
+> +	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
+> +	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_coun=
+t"),
+> +	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
+> +	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
+>  };
 
 [Severity: Low]
-Should this kernel-doc specify that p must be the head page of a populated,
-pool-allocated chunk?
+Should defrag_mb_moved report KiB like the other data volume counters, or
+should DOC: Xe GT Statistics in this file be updated?
 
-ttm_pool_alloc_page() only sets p->private =3D order on the head page, while
-ttm_pool_allocated_page_commit() populates tt->pages[] with every subpage
-pointer.  Passing a tail page from tt->pages[] silently returns 0 instead
-of the chunk's allocation order.
-
-> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
-> +{
-> +	return p->private;
-> +}
-> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
-
-[Severity: Low]
-As reported by Natalie Vock on v6 [1], why add a pool-less
-ttm_pool_page_order_nodma() instead of exporting the existing
-ttm_pool_page_order()?
-
-Every other public ttm_pool_* helper in include/drm/ttm/ttm_pool.h takes
-struct ttm_pool *pool as its first argument.  Exporting a _nodma variant
-leaks TTM's internal page->private encoding split into the public API and
-omits any pool check.
-
-Callers across this series already have struct ttm_pool * available (for
-example &xe->ttm.pool in drivers/gpu/drm/xe/xe_bo.c), so exporting
-ttm_pool_page_order() with const struct page *p would keep the API uniform
-and reuse the existing helper.
-
->  /* Return the allocation order based for a page */
->  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
-ge *p)
->  {
-> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
-ol *pool, struct page *p)
->  		return dma->vaddr & ~PAGE_MASK;
->  	}
-> =20
-> -	return p->private;
-> +	return ttm_pool_page_order_nodma(p);
->  }
-
-[Severity: Low]
-Does ttm_pool_unmap_and_free() also need to call ttm_pool_page_order_nodma()
-when pool is NULL?
-
-The commit message notes using the helper to keep a single source of truth,
-but the else branch in ttm_pool_unmap_and_free() still open-codes
-order =3D page->private.
-
-[1] https://lore.kernel.org/r/L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev
+DOC: Xe GT Statistics states that data volume counters use KiB, and all
+existing data volume counters use the _kb suffix.  Because
+Documentation/gpu/xe/xe_gt_stats.rst renders that overview directly above
+enum xe_gt_stats_id, the MiB description for XE_GT_STATS_ID_DEFRAG_MB_MOVED
+contradicts it on the same page.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D2
+990-1-matthew.brost@intel.com?part=3D16
