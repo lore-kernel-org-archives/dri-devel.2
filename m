@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0959606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC912606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Bzu0E6kK
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kK9ruSWd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 435CC112750;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A01D411274E;
 	Wed, 16 Dec 2026 10:48:43 +0000 (UTC)
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com
- [162.62.57.210])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD516112750;
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com
+ [162.62.57.87])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 42E75112754;
  Wed, 16 Dec 2026 10:48:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797418112; bh=e0ATN3zdnQb/VNfQ8YTF/ZuPWN5sYBZB6y9OcimSS/c=;
+ t=1797418112; bh=d+a1pHSne9FAgEp2rXYN5Qi9ZvfxxyPAmcmXaamtIFk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Bzu0E6kKiYfIWQV2VRojnzhvkIccjf5sz7qh/vkOSaMzj4BW+ZKTjgsX/VkbEeLOY
- Qna2PL9ZZUxkMXmhGdqLmlsIVuoP54dYIgDDw+YnKYqRBeK1Icqa5bUXqgkJ1Kw8/P
- l9bje/DNIX9cITN8Ecdg7Ceak1BO3LotgLfI9Jsk=
+ b=kK9ruSWdoej52be3+8E1fh2ecjHoNDgIV55TMgw6NByQL1OCjd7x04Ku75pAeVcgY
+ oLKChfOfYpyeWEukQf3w3mjlysOv6uQSwUlvvGizchWsT/aMR8zjth/dtkEK/hFUju
+ QMTWcTgyEPD8zlZglNFQo4SHP8tSZtEDULpXEXfI=
 Received: from ThinkPad-T14 ([240e:428:9026:4875:3088:a20b:70cb:c5c6])
  by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
  id C1E06802; Wed, 16 Dec 2026 18:48:30 +0800
-X-QQ-mid: xmsmtpt1797418110tng53d3ex
-Message-ID: <tencent_93272D0F936CD26D4C32227E9EDDEF06BC09@qq.com>
-X-QQ-XMAILINFO: MBCaHFeDZPbXV81kUCF8AqapWLFyFmTWP5p34lKf6s5kSF0ztvd/KV/Fe/7jf6
- nRDOoU6y7W9YY0hHUlXLiW9TwSr9AL40cjiqiepXanUYOYWiNSiJoeo39StTQVZC3UXw6GIUowGe
- tluGFz1dewnXP7MPzVinQjLFzT8Fz0bPIAgKN5F8hGse51sLfHBGmW4VTqhFLvhov7hVRaa+8JXf
- 31muNk5Fw7rBGyCaRzxBn0zaqBtQWqqzppk6W69GGf2btIlVnD+SIYTxpO/7kkHYck/nnmEnfrQB
- mmk60FGHH2SanguXIVIeWzClI9g4Tsh9561KIJ9MQWlpQuGfnpdog4SB3MwrTQlNoHqq+UMvQX5Y
- ZHI8AN+DR/4k1wFjSIXQhloe5bivGeZrD9K2FhhVL3qWwXGiL0Bv4K1inr8MxIX20+AtPl81/iZ2
- PVAIxduGHuEIJ1x6flk1QckuYWs88B5vj0fQewPS+i1BzzQGi498Tb2afQNN1KGxxisjbiEQ8hrI
- /MC2qpw7TNBKLX4kD9a+UaVDz3AFMLtK5lXamUQLfHGqe75Oom3/p+2DRLV0WRbOgEp4UxsVG6qx
- O7ZlhS03u//CDWeyhUFPGeZSL0nmqWfpwggpBnsJivp/8xO+p+8y3a22KchL8fRmUu9d3Tun33CQ
- KMtg5zYcEF67rwhhxdA0P5vDI6x4uZ/XEsRYnN2IaQjO/9vpCgyExvx5hm7BwRz9wnzHkmrREW+L
- TiwC1ZHJmoYtJWLncXuP7eyxqiE48/NbsuNkgr5idkNrtSDqwk2JsFRrLnpwo/AVYVEBYXU3Dnwl
- t3WWndObhxvZWWw1ZjVb7WfOKxi+9kXSsb+xyS0mz+tf1JlZCYDtQ+fi4VCnVDSikLjxiYc0V2m4
- gCLKQbfuJSwnrwfjv+4OXULuioYuU77DjAY8kGyfuyFrHbYbpweaS55vhgxpVCqPkyYMfDY4pGes
- cct6vINsFQeBRKaRssAPKo0MA2Mjfg/15OAOvapLspJlckY3yrB8XtDa0rPTBfvaeFRATr2hlyIg
- BY9L1f4ztNszb3N1/9s1mZBXEOlVNEPH2sh56kUw==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-mid: xmsmtpt1797418111t6ekfas7n
+Message-ID: <tencent_C9FAB9C95E04FFF3D39D98F79C6546924706@qq.com>
+X-QQ-XMAILINFO: NZYNQwNkdR3OOtB93/mqXd4yTiEO2s7BZfoCUVtzXjJRZZaY6Gam2KNU+2I7w0
+ AvtUaejdlSxzd/AHf08hLPxin+31G5zc1kGbgVMFfkB1NYeVPbJ6FcCqgb4wTX2hx9f2BLyFX7P5
+ 8rzO9apbgLxtqEC6ZfmJr/GQeNP6Xj5H+0wn7Wb5q3yownSwCGXZd13QeGFULE476/wcfJMQCpU7
+ AF7YpRt6keYWMm38gKZ7riv+08RIA/CsE139Ly2k+7Yb8IdtF+Owca0e2JztYSZcGcoojl7ByIvZ
+ PXyG/ZqaY6XDpb1yMZpuPrN00w/rVlSLk7RLmdiX9rMh6sy67kUYH3upiXPxOCWfVrpwsz6rAu1o
+ kkYp0YU0whxLZX9oJQYbBJTYeN7iSBRysAUsXGrR7tv8o5Lf4eE/u5+W4gXyS6Txg3qetrBOYIYZ
+ fkzCfiMcfOJtEioGdy0Lu3s+csLQCFyVGS8rdn+Skr6HNTPUUoPdMZwewBGjenUGRNFs/w9owZFH
+ utfIZ7UuzuPC5DPOb3TNYqRbuy4ZDceB45rBMSM46ILCI+4dTHqLjnABGW4x2Vf/rzanlhZjXysv
+ BMtK3nBXbLbZWBl7Pk9yBKslrT1oX0gFLm1sS0dR/oSUIWTvdCu+9/AZx3xYmVN7jLJvhM7qaEh0
+ CB9Hulc3WZPvhmCvzf+G78kTNbSaxOE63Ed6LkJhttS9BKmpFavlkePDakIiT2oD4Ied5OimwU1G
+ 3LXVv0PvuxR7QQbp8rWH8p/I4/J41gGp+o+feWXQ0K8QEhKl8RJF1Lu+J/oX8VtHzl9aOcVfWMUy
+ 8/EW7g9qPLrRTrz1dfh2cWfTL2uxqUUNoUuX9MM2i5GyX83/NFbe/90j+HwpPgdWrsmVChJIj1Q2
+ 6MSxxPliq3zD9KPp1C8POQoO1/v2GRU6As4fohokIGp89NOuXOHwIAbVDxeDIs2dexTGTkjG+g4b
+ hfx+drvsjrNinN/CbTdOkKZpZD5eLrzp4IaU9hKt2Db2rhlB2caS9DTpPNdPI7j1/sNaxhjVKLbc
+ mkp7vUAQnG4t80AfkvJE4tZJJnHiK5zhRLdg3MuGp8G2lyvTvmTn1F/4RA5957So7LhvEWkA==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 From: Yitian Shao <fighters390@qq.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v8 1/5] drm/i915/dp: Drop LSPCON check from
- intel_dp_has_gamut_metadata_dip()
-Date: Wed, 16 Dec 2026 18:48:25 +0800
-X-OQ-MSGID: <20261216104830.68620-1-fighters390@qq.com>
+Subject: [PATCH v8 2/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with
+ TCON HDR support
+Date: Wed, 16 Dec 2026 18:48:26 +0800
+X-OQ-MSGID: <20261216104830.68620-2-fighters390@qq.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
 References: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
@@ -68,52 +68,138 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dp_has_gamut_metadata_dip() returns false for LSPCON encoders, which
-is not what the function is asking. The gamut metadata DIP exists
-regardless of whether LSPCON is in use; LSPCON just writes it through
-lspcon_write_infoframe().
+intel_dp_add_properties() attaches HDR_OUTPUT_METADATA only when the
+encoder can send a gamut metadata DIP, so pre-ICL eDP panels on port A
+never expose it even when their EDID advertises HDR.
 
-The check only existed to keep intel_dp_add_properties() from attaching
-HDR_OUTPUT_METADATA before intel_lspcon_detect_hdr_capability() has probed
-the hardware. Move that check to intel_dp_add_properties() where the
-attach decision is made.
+Those panels do not use a DIP at all: the metadata is programmed through
+the Intel AUX HDR interface, and the TCON capability is already known
+because intel_edp_backlight_setup() runs before intel_dp_add_properties().
+
+Factor the whole decision into intel_dp_hdr_metadata_supported() and let
+it accept eDP panels whose TCON advertises PQ (ST2084) decoding through
+the Intel AUX HDR backlight interface. Also require the backlight to be
+present in intel_dp_aux_is_hdr_backlight(): funcs is set even when
+intel_backlight_setup() fails or returns early because VBT reports no
+backlight, while intel_backlight_enable() bails out when backlight.present
+is false, so the TCON would never be programmed.
+
+Since no DIP is transmitted in that case, skip computing the infoframe
+when the encoder has no gamut metadata DIP, so that the computed state
+matches what is actually programmed.
 
 Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Yitian Shao <fighters390@qq.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c       | 31 +++++++++++++++++--
+ .../drm/i915/display/intel_dp_aux_backlight.c |  6 ++++
+ .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
+ 3 files changed, 37 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index bc7d86d..c58523a 100644
+index c58523a..a0a25e8 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -7205,9 +7205,6 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
- 	struct intel_display *display = to_intel_display(encoder);
- 	enum port port = encoder->port;
+@@ -73,6 +73,7 @@
+ #include "intel_display_wa.h"
+ #include "intel_dp.h"
+ #include "intel_dp_aux.h"
++#include "intel_dp_aux_backlight.h"
+ #include "intel_dp_hdcp.h"
+ #include "intel_dp_link_caps.h"
+ #include "intel_dp_link_training.h"
+@@ -3450,9 +3451,17 @@ intel_dp_compute_hdr_metadata_infoframe_sdp(struct intel_dp *intel_dp,
+ 					    const struct drm_connector_state *conn_state)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
++	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
+ 	int ret;
+ 	struct hdmi_drm_infoframe *drm_infoframe = &crtc_state->infoframes.drm.drm;
  
--	if (intel_bios_encoder_is_lspcon(encoder->devdata))
--		return false;
--
- 	if (DISPLAY_VER(display) >= 11)
- 		return true;
++	/*
++	 * Without a gamut metadata DIP there is nothing to program here; on
++	 * pre-ICL eDP the metadata goes through the AUX HDR interface instead.
++	 */
++	if (!intel_dp_has_gamut_metadata_dip(encoder))
++		return;
++
+ 	if (!conn_state->hdr_output_metadata)
+ 		return;
  
-@@ -7248,7 +7245,9 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
+@@ -7218,6 +7227,24 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
+ 	return false;
+ }
+ 
++static bool intel_dp_hdr_metadata_supported(struct intel_dp *intel_dp,
++					    struct intel_connector *connector)
++{
++	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
++
++	/* LSPCON attaches the property itself in intel_dp_connector_register() */
++	if (intel_bios_encoder_is_lspcon(encoder->devdata))
++		return false;
++
++	if (intel_dp_has_gamut_metadata_dip(encoder))
++		return true;
++
++	/* Pre-ICL eDP programs the metadata via the AUX HDR interface */
++	return intel_dp_is_edp(intel_dp) &&
++	       intel_dp_aux_is_hdr_backlight(connector) &&
++	       connector->panel.backlight.edp.intel_cap.supports_2084_decode;
++}
++
+ static void
+ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connector)
+ {
+@@ -7245,9 +7272,7 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
  		intel_attach_dp_colorspace_property(&connector->base);
  	}
  
--	if (intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
-+	/* LSPCON attaches the property itself in intel_dp_connector_register() */
-+	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
-+	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
+-	/* LSPCON attaches the property itself in intel_dp_connector_register() */
+-	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
+-	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
++	if (intel_dp_hdr_metadata_supported(intel_dp, connector))
  		drm_connector_attach_hdr_output_metadata_property(&connector->base);
  
  	if (HAS_VRR(display))
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
+index 2dc30cc..bd21d2f 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
+@@ -698,6 +698,12 @@ static const struct intel_panel_bl_funcs intel_dp_hdr_bl_funcs = {
+ 	.get = intel_dp_aux_hdr_get_backlight,
+ };
+ 
++bool intel_dp_aux_is_hdr_backlight(const struct intel_connector *connector)
++{
++	return connector->panel.backlight.present &&
++	       connector->panel.backlight.funcs == &intel_dp_hdr_bl_funcs;
++}
++
+ static const struct intel_panel_bl_funcs intel_dp_vesa_bl_funcs = {
+ 	.setup = intel_dp_aux_vesa_setup_backlight,
+ 	.enable = intel_dp_aux_vesa_enable_backlight,
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h
+index ed60c28..1fa1b93 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h
++++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.h
+@@ -6,8 +6,11 @@
+ #ifndef __INTEL_DP_AUX_BACKLIGHT_H__
+ #define __INTEL_DP_AUX_BACKLIGHT_H__
+ 
++#include <linux/types.h>
++
+ struct intel_connector;
+ 
+ int intel_dp_aux_init_backlight_funcs(struct intel_connector *intel_connector);
++bool intel_dp_aux_is_hdr_backlight(const struct intel_connector *connector);
+ 
+ #endif /* __INTEL_DP_AUX_BACKLIGHT_H__ */
 -- 
 2.53.0
 
