@@ -2,64 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4606F606A321
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581D0606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=A9XYMRtH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S/WvQfE+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B30C3112245;
-	Wed, 16 Dec 2026 06:58:39 +0000 (UTC)
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41D33112245
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 06:58:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com; 
- s=default;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
- References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=+Qfg+v9zcm2vpbeZDkFrJ+zaaIRW1lhOiQX986nxU9g=; b=A9XYMRtHyWsUs8fcZkW/Rq47kL
- dzT423D7T3Mv0lhUkrMQQoeU5heBYe1EBERNSDL1JxXsmbeSzCUFRR/uLUq7OCB8j7VBRy/cOMtaB
- F4ukmLdjLr1Gf6uExm/cGpSmyyKBS4YXRdoUqqsQJdDSET9bPxEqsJoxyYxMwZCA/r2kIMxFK7mAU
- CyUhJCy0fRDtztWXJAes9Oq1CLMV/uko44rKxPt8zAkzYTGI1uJmgQMZTCZqwRWY3ObO/7bTV148T
- bQBTSJMjd8+eBLpni8JNSmHIkixaTrF71v/9JgMCbF8Es5f8phxofhn8LjfZIW7DN8vrGy9jQWbMn
- 23LZrBDw==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:58774
- helo=[192.168.69.52])
- by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
- (Exim 4.100.3) (envelope-from <andrej.picej@norik.com>)
- id 1xdiy8-00000008cY5-3HtF; Wed, 16 Dec 2026 07:58:32 +0100
-Message-ID: <6cf156e0-3c48-43de-b9d7-2fd0de0811da@norik.com>
-Date: Wed, 16 Dec 2026 07:58:32 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id B5CC010E731;
+	Wed, 16 Dec 2026 07:06:58 +0000 (UTC)
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
+ [209.85.128.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D07F610FDAA
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:06:51 +0000 (UTC)
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bc287e4799so14991855e9.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 15 Dec 2026 23:06:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797404810; x=1798009610; darn=lists.freedesktop.org;
+ h=in-reply-to:from:content-language:references:cc:to:subject
+ :user-agent:mime-version:date:message-id:content-type:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=q4jNtVCFFxwJdoIaK9ZOhmgYiWTUhDReIOuKPLlbTYQ=;
+ b=S/WvQfE+YNh3gVOBBbY+MfD3qPhW6acGpdEip+4WVdTWnvCQnhzOt+jPu9OhHiHz9l
+ Gkrjde42Xb3H7uxdPXk7QaoZxOduN0pHPkjQS55KWXZXffdriYC/GEoj0AClxBHNIml/
+ a5dL4lJpoAoBLTaeWRJ0ruSTn/Z6GF05vDJ3JYVuVufOATUWFQVkhm9AtMcQPdSJ6Eds
+ 3ONdtX7u1lVFvRUV5hyH39LtUl0ivzJIXttD5GOlyAhooypnWyjMs5EpQl0b47d5zD6u
+ 2nqTJpFG1Y3pcphZ+7KtkvJj2IE7Wajk/UflUiGlCA5EIrT7JiUwKjzyKGzo1I+i8kjJ
+ uMJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797404810; x=1798009610;
+ h=in-reply-to:from:content-language:references:cc:to:subject
+ :user-agent:mime-version:date:message-id:content-type:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=q4jNtVCFFxwJdoIaK9ZOhmgYiWTUhDReIOuKPLlbTYQ=;
+ b=E9FdeqM+6sRXpMd719hTDzfG/4SEG8+MFU6mdD9tIUQrXx7QirpicWAQQnNfIqs6H7
+ Qu296Wc7tYSUvNBkLqp0wekzNepxYz6eCNSaqS43++sfulypmgI9xMiiz2XoibqiAE8/
+ vzMKOCwGvLs794MvWmgkfNKhGW7j99peOs4jGICpjdw8hTqsrzb5zy3XSi4qWKO3P/9S
+ awURW+MpLVwVQbdfwKXAdHeN3U6e0aU7kSektZyM/sj3ukz52kCap4wOjTL71221Nfti
+ mf/3nmj0N1DPUM4EPjePLrcHUg9v/83SU0d725ED0Ue3crYU4Ckh71xJnPIMHqbXUcCE
+ CpxA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHuknsZ6+oTJlzmE/ZsbGTUQymsTCS6kmEUCO1cW82IuKPlkF2saZIf1LonE5t1n8yWNl46EDN479c=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uESXdvDPk0vt73zMvYtdvcjC0dTUOau2QtoIhTiaaYq0uu6E50b
+ 7aPxWzIY7805wNxcqYj9KoXKAwzwAQojB4RVYMk5hkaNfn+tqHb7EUY1
+X-Gm-Gg: AZFdTZduJy1LGZgYHiRdAobr1MFTXO61FpPV33xSxmvrC7hcUBwDe9wVDqQoOxfXqxL
+ rd8LYhETX/QltkU+jcfBUqT5szHb8H5ZVkXlhCHO1C+9MzVbvrWnbNbTEYxFpXeqzIHH6cH+8ND
+ MCtyP7dkPCQ9EvJZ5Q8ENv0eLk8n3S4iVpkTfZvqIF2wcJO2Ktso+ny+5Qw54IF2H5sLrMZ4TOU
+ o1r8et2A0SeZYcJTWqpx2dY9PtZQs6dBAlOZOYqiSh7HmBX6x051gc1tndiW4fH6tQ8Ut/627wC
+ fw4+OnUbcBtcWBz8lBWzw62utKWQJAlzCETS4eOQKMga5m5Ef3jWr7oHpBdfsg6VZO7Spd3VKnh
+ 5vIaRd6eIpmMf7AlMrdzSnWTDyQVb5Xc9qzPraOQvSs6X++WZP+95SQhSzD5AFu6SZd04qWBGBb
+ no9+t5jy+KzYX0AcR6Rs7QjztS7KOXc3TrH1OskbXLZPkjGY6QDH+oHQicMSsfe7GuifqK9Qb+I
+ F40VcuXSBRgYmP1A9+8PxUmlCrNZNKANs1K16lum0oDE2YYEmCh5JIaFoumI9E9Kba5k3qy/Bps
+ vmB2ZJ2pDpt4BSehC7kebbI53BVXAI7kJlwDSdcb5MhPhwkI6B+mQi3e2Ro=
+X-Received: by 2002:a05:600c:524e:b0:4bd:8168:edab with SMTP id
+ 5b1f17b1804b1-4bd936aa3d9mr24780735e9.6.1797404809889; 
+ Tue, 15 Dec 2026 23:06:49 -0800 (PST)
+Received: from [192.168.66.19] ([95.179.249.152])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8c775a68sm111062545e9.9.2026.12.15.23.06.45
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 23:06:49 -0800 (PST)
+Content-Type: multipart/alternative;
+ boundary="------------nA5Bnmfbv6y75UdLHxWN0n5X"
+Message-ID: <32e424ef-40ef-4b3d-b84b-f65892445187@gmail.com>
+Date: Wed, 16 Dec 2026 08:06:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] arm64: dts:
- imx8mm-phyboard-polis-peb-av-10-ph128800t006: Fix display glitches
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org
-References: <20261208075341.1718159-1-andrej.picej@norik.com>
- <20261208075341.1718159-4-andrej.picej@norik.com>
- <sashiko-outbox-255962@kernel.org>
+Subject: Re: [PATCH v2] drm/vkms: stop the composer before the vblank state is
+ released
+To: Sidharth Saha <ssaha2000@gmail.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261209161551.560226-1-oaroraetimis@gmail.com>
+ <51ca0c6e-a060-4073-ae65-df49ef58b3a7@gmail.com> <ayHAwJlPR6_obiKC@Oarora>
+ <6c340ea9-e105-43e3-b38f-b4dc71f1fe87@gmail.com>
 Content-Language: en-US
-From: Andrej Picej <andrej.picej@norik.com>
-In-Reply-To: <sashiko-outbox-255962@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - lists.freedesktop.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+From: oaroraetimis <oaroraetimis@gmail.com>
+In-Reply-To: <6c340ea9-e105-43e3-b38f-b4dc71f1fe87@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,29 +96,79 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-1.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This is a multi-part message in MIME format.
+--------------nA5Bnmfbv6y75UdLHxWN0n5X
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-On 8. 12. 26 09:02, sashiko-bot@kernel.org wrote:
-> 
-> [Severity: Low]
-> This fixes display glitches on the PH128800T006-ZHC01 overlay, so stable
-> backport tooling will not track it without a Fixes tag.  Should this
-> include:
-> 
->    Fixes: f7a77fb14c7f ("arm64: dts: imx8mm-phyboard-polis-peb-av-10-ph128800t006")
-> 
+On 12/16/26 6:09 AM, Sidharth Saha wrote:
+> Thanks for the quick reply! Could you point me to the series you mean? 
 
-No. This patch needs patch 1: as long as the panel has a fixed mode,
-panel-simple rejects the panel-timing node. Patch 1 has no Fixes tag
-(see my reply there), so a Fixes tag here would only get this patch
-backported without the change it depends on.
 
-Best regards,
-Andrej
+[PATCH v2] drm/vkms: Keep composition enabled for concurrent users 
+<https://lore.kernel.org/all/20261129210542.53757-1-tipreaditya@gmail.com/#r>*https://lore.kernel.org/all/20261129210542.53757-1-tipreaditya@gmail.com/*
+
+*[PATCH v4 0/2] drm/vkms: give every composer user its own switch 
+https://lore.kernel.org/all/20261119-composer-v4-0-5973fc9296ee@gmail.com/ 
+<https://lore.kernel.org/all/20261119-composer-v4-0-5973fc9296ee@gmail.com/>*
+
+
+> On 12/15/2026 3:45 PM, Oarora Etimis wrote:
+>> We already have a similar series in the review queue --thank for your 
+>> contribution!
+>
+--------------nA5Bnmfbv6y75UdLHxWN0n5X
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><br>
+    </p>
+    <div class="moz-cite-prefix">On 12/16/26 6:09 AM, Sidharth Saha
+      wrote:<br>
+    </div>
+    <blockquote type="cite"
+      cite="mid:6c340ea9-e105-43e3-b38f-b4dc71f1fe87@gmail.com">Thanks
+      for the quick reply! Could you point me to the series you mean? </blockquote>
+    <p><br>
+    </p>
+    <p><a
+href="https://lore.kernel.org/all/20261129210542.53757-1-tipreaditya@gmail.com/#r"
+        id="t"
+style="overflow-wrap: anywhere; font-size: 13px; font-family: monospace; background: rgb(0, 0, 0); color: rgb(102, 153, 255); text-decoration: none;">[PATCH
+        v2] drm/vkms: Keep composition enabled for concurrent users </a><b
+style="overflow-wrap: anywhere; font-size: 13px; font-family: monospace; background: rgb(0, 0, 0); color: rgb(204, 204, 204); white-space: pre-wrap;"><a class="moz-txt-link-freetext" href="https://lore.kernel.org/all/20261129210542.53757-1-tipreaditya@gmail.com/">https://lore.kernel.org/all/20261129210542.53757-1-tipreaditya@gmail.com/</a></b></p>
+    <p><b
+style="overflow-wrap: anywhere; font-size: 13px; font-family: monospace; background: rgb(0, 0, 0); color: rgb(204, 204, 204); white-space: pre-wrap;"><a
+href="https://lore.kernel.org/all/20261119-composer-v4-0-5973fc9296ee@gmail.com/"
+style="overflow-wrap: anywhere; font-size: 13px; font-family: monospace; background: rgb(0, 0, 0); color: rgb(102, 153, 255); text-decoration: none;">[PATCH v4 0/2] drm/vkms: give every composer user its own switch  https://lore.kernel.org/all/20261119-composer-v4-0-5973fc9296ee@gmail.com/</a></b></p>
+    <p><br>
+    </p>
+    <blockquote type="cite"
+      cite="mid:6c340ea9-e105-43e3-b38f-b4dc71f1fe87@gmail.com">On
+      12/15/2026 3:45 PM, Oarora Etimis wrote:
+      <br>
+      <blockquote type="cite">We already have a similar series in the
+        review queue --thank for your contribution!
+        <br>
+      </blockquote>
+      <br>
+    </blockquote>
+  </body>
+</html>
+
+--------------nA5Bnmfbv6y75UdLHxWN0n5X--
