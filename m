@@ -2,46 +2,105 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E509606A680
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D0D606A695
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izw1Dy0h
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DbMPgNbr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DlltZE9;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DbMPgNbr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DlltZE9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BEC4A112A79;
-	Wed, 16 Dec 2026 16:01:14 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CFB73112A77
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:01:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 14CAD62C1D;
- Wed, 16 Dec 2026 16:01:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C42A1F01562;
- Wed, 16 Dec 2026 16:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797436867;
- bh=7zYFi8s94Erehuzl43gj+dY3Fl8b3NFsUOLeuocUsTc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=izw1Dy0heU4TIPPGZMUCXB56xCrN2r6togFzY8cRiug9JxTnPuA85nBC7+ZtpQcQ7
- EcfCUpbx2fA3+sp/pFtLhWvcm5m1B6R/cHUASQD/sg5132GFDufbkPJjNvqYIJGx9B
- zUHwScHiBGUdb1jSM6y0FI7Cms6xP2lcPABiVpuI9yZES8U9Y6AzHbxCLmbPh9VHtE
- XzBR91kWvBGHppOrUqr2Fu04LDk4vvu3oOxs22Sq4BcD1+vmd8tD3mgyVGhmI1S4+G
- UPtLk9gGljSf96oa6lOQxJzQ2zehZIwKGkU6xqObU3O7CKbgZydy07Tcg2dNI/FZ++
- pNbziy6Vhjb3w==
-Message-ID: <sashiko-outbox-273398@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 03/13] drm/panel: panel-hitachi-tx10d07vm0baa:
- Convert to mipi_dbi_write_seq_multi()
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216154956.405944-4-clamor95@gmail.com>
-References: <20261216154956.405944-1-clamor95@gmail.com>
- <20261216154956.405944-4-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id E518F112A55;
+	Wed, 16 Dec 2026 16:03:51 +0000 (UTC)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97398112A81
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:40 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 2C71A1F79D;
+ Wed, 16 Dec 2026 16:03:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1797437019; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
+ b=DbMPgNbr920HyNnjepllhd92o+VHVJObYc1jro7klhtXB0hzs7MgmsOZ3RKfq/ASKivzOz
+ Xt20Mu9MDUKmtBzsQHyik8sK/19R5VlEDOyOFQCTIbHLj5cQ9NWbzAxn7B+KfmQB6PUTF2
+ kFF8zaQ5L5/Bte64U7BKAHUip+TXIRM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1797437019;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
+ b=9DlltZE9B/IEsGoyKkwiiBktZId0l0ozs7BfQUKOUyQNmkPQeXXjX6/jHlIXmP7VzRNr0N
+ z+KeO24fgsCxeODw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1797437019; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
+ b=DbMPgNbr920HyNnjepllhd92o+VHVJObYc1jro7klhtXB0hzs7MgmsOZ3RKfq/ASKivzOz
+ Xt20Mu9MDUKmtBzsQHyik8sK/19R5VlEDOyOFQCTIbHLj5cQ9NWbzAxn7B+KfmQB6PUTF2
+ kFF8zaQ5L5/Bte64U7BKAHUip+TXIRM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1797437019;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Wgx38kcqDgA7XSiwi/D5jjIC8u5tWik2oqWyJOKi9og=;
+ b=9DlltZE9B/IEsGoyKkwiiBktZId0l0ozs7BfQUKOUyQNmkPQeXXjX6/jHlIXmP7VzRNr0N
+ z+KeO24fgsCxeODw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B6DD013512;
+ Wed, 16 Dec 2026 16:03:38 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T3
+ (envelope-from <tzimmermann@suse.de>); Wed, 16 Dec 2026 16:03:38 +0000
+From: Thomas Zimmermann <tzimmermann@suse.de>
+To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, airlied@gmail.com, simona@ffwll.ch,
+ shiyongbang@huawei.com, tiantao6@hisilicon.com,
+ kong.kongxinwei@hisilicon.com, kraxel@redhat.com, javierm@redhat.com,
+ ville.syrjala@linux.intel.com
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Subject: [PATCH 2/8] drm/damage: Merge damage rectangles with
+ drm_rect_enclose()
+Date: Wed, 16 Dec 2026 16:53:43 +0100
+Message-ID: <20261216160334.63561-3-tzimmermann@suse.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216160334.63561-1-tzimmermann@suse.de>
+References: <20261216160334.63561-1-tzimmermann@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:01:07 +0000
+Content-Transfer-Encoding: 8bit
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ MID_CONTAINS_FROM(1.00)[]; R_MISSING_CHARSET(0.50)[];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo];
+ ARC_NA(0.00)[]; RCVD_VIA_SMTP_AUTH(0.00)[];
+ FROM_HAS_DN(0.00)[]; RCPT_COUNT_TWELVE(0.00)[15];
+ MIME_TRACE(0.00)[0:+]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ FROM_EQ_ENVFROM(0.00)[]; RCVD_TLS_ALL(0.00)[];
+ RCVD_COUNT_TWO(0.00)[2];
+ FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
+ DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ TO_DN_SOME(0.00)[]; FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Level: 
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,108 +111,90 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/panel: returning error in hitachi_tx10d07vm0baa_disable()
-  wedges enable
-- [Low] drm/panel: mipi_dbi_write_buffer_multi() omits command opcode in
-  error logs
---
+Calculate bounding boxes of rectangles in drm_rect_enclose(). Use
+the helper to merge damage clips. Also initialize the damage rectangle
+with drm_rect_init(). Only shares common code, no functional changes.
 
-commit aa862b50aa1839166b4d9b58febadd8f0c49f793
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+---
+ drivers/gpu/drm/drm_damage_helper.c | 10 ++--------
+ drivers/gpu/drm/drm_rect.c          | 17 +++++++++++++++++
+ include/drm/drm_rect.h              |  1 +
+ 3 files changed, 20 insertions(+), 8 deletions(-)
 
-drm/panel: panel-hitachi-tx10d07vm0baa: Convert to mipi_dbi_write_seq_multi=
-()
+diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
+index b4b3160931a5..557a4bcd7c31 100644
+--- a/drivers/gpu/drm/drm_damage_helper.c
++++ b/drivers/gpu/drm/drm_damage_helper.c
+@@ -321,17 +321,11 @@ bool drm_atomic_helper_damage_merged(const struct drm_plane_state *old_state,
+ 	struct drm_rect clip;
+ 	bool valid = false;
+ 
+-	rect->x1 = INT_MAX;
+-	rect->y1 = INT_MAX;
+-	rect->x2 = 0;
+-	rect->y2 = 0;
++	drm_rect_init(rect, INT_MAX, INT_MAX, -INT_MAX, -INT_MAX);
+ 
+ 	drm_atomic_helper_damage_iter_init(&iter, old_state, state);
+ 	drm_atomic_for_each_plane_damage(&iter, &clip) {
+-		rect->x1 = min(rect->x1, clip.x1);
+-		rect->y1 = min(rect->y1, clip.y1);
+-		rect->x2 = max(rect->x2, clip.x2);
+-		rect->y2 = max(rect->y2, clip.y2);
++		drm_rect_enclose(rect, &clip);
+ 		valid = true;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/drm_rect.c b/drivers/gpu/drm/drm_rect.c
+index bd20a7535620..4e34524930cb 100644
+--- a/drivers/gpu/drm/drm_rect.c
++++ b/drivers/gpu/drm/drm_rect.c
+@@ -29,6 +29,23 @@
+ #include <drm/drm_print.h>
+ #include <drm/drm_rect.h>
+ 
++/**
++ * drm_rect_enclose - increases rectangle
++ * @r1: first rectangle
++ * @r2: second rectangle
++ *
++ * Grows rectangle @r1 to contain @r2. @r1 will be overwritten with
++ * the bounding box of both rectangles.
++ */
++void drm_rect_enclose(struct drm_rect *r1, const struct drm_rect *r2)
++{
++	r1->x1 = min(r1->x1, r2->x1);
++	r1->y1 = min(r1->y1, r2->y1);
++	r1->x2 = max(r1->x2, r2->x2);
++	r1->y2 = max(r1->y2, r2->y2);
++}
++EXPORT_SYMBOL(drm_rect_enclose);
++
+ /**
+  * drm_rect_intersect - intersect two rectangles
+  * @r1: first rectangle
+diff --git a/include/drm/drm_rect.h b/include/drm/drm_rect.h
+index 46f09cf68458..14065fe80a3c 100644
+--- a/include/drm/drm_rect.h
++++ b/include/drm/drm_rect.h
+@@ -253,6 +253,7 @@ static inline bool drm_rect_overlap(const struct drm_rect *a,
+ 		a->y2 > b->y1 && b->y2 > a->y1);
+ }
+ 
++void drm_rect_enclose(struct drm_rect *r1, const struct drm_rect *r2);
+ bool drm_rect_intersect(struct drm_rect *r, const struct drm_rect *clip);
+ bool drm_rect_clip_scaled(struct drm_rect *src, struct drm_rect *dst,
+ 			  const struct drm_rect *clip);
+-- 
+2.56.1
 
-This commit replaces the driver-local panel_dbi_command() macro with
-mipi_dbi_write_seq_multi() in hitachi_tx10d07vm0baa_enable() and
-hitachi_tx10d07vm0baa_disable().
-
-> diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/driver=
-s/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> index 8c17132728807..37bbd93edd8d0 100644
-> --- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> +++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-
-[ ... ]
-
-> @@ -73,118 +60,120 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm=
-_panel *panel)
->  static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
-
-[ ... ]
-
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
->  	msleep(110);
-> =20
-> -	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_ON);
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
-> =20
-> -	return 0;
-> +	return ctx.accum_err;
->  }
-
-[Severity: Low]
-Does mipi_dbi_write_buffer_multi() drop the command opcode from error logs?
-
-Unlike the removed panel_dbi_command() macro, mipi_dbi_write_buffer_multi()
-takes cmd separately from data[] but only formats data[]:
-
-drivers/gpu/drm/drm_mipi_dbi_bus.c:mipi_dbi_write_buffer_multi() {
-	...
-	if (ret < 0) {
-		ctx->accum_err =3D ret;
-		dev_err(dev, "sending dcs data %*ph failed: %d\n",
-			(int)len, data, ctx->accum_err);
-	}
-}
-
-When a transfer fails, the failing opcode is missing from the log, and
-zero-parameter commands like MIPI_DCS_EXIT_SLEEP_MODE print an empty payload
-("sending dcs data  failed: <err>").  Including cmd in the dev_err() format
-string would preserve the diagnostic.
-
->  static int hitachi_tx10d07vm0baa_disable(struct drm_panel *panel)
->  {
->  	struct hitachi_tx10d07vm0baa *priv =3D to_hitachi_tx10d07vm0baa(panel);
-> +	struct mipi_dbi_multi_context ctx =3D { .dbidev =3D priv->dbidev };
-> =20
-> -	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_OFF);
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_OFF);
->  	msleep(35);
-> =20
-> -	panel_dbi_command(priv, MIPI_DCS_ENTER_SLEEP_MODE);
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_ENTER_SLEEP_MODE);
->  	msleep(50);
-> =20
-> -	return 0;
-> +	return ctx.accum_err;
->  }
-
-[Severity: Medium]
-Can returning ctx.accum_err here leave panel->enabled stuck at true?
-
-If a DBI transfer fails during disable, returning a negative error causes
-drm_panel_disable() to exit before clearing panel->enabled, even though
-backlight_disable() already ran and drm_panel_unprepare() will still power
-off the panel.  Every later drm_panel_enable() then sees panel->enabled
-still set and skips re-enabling the panel and backlight.
-
-Sharing ctx across both calls also skips MIPI_DCS_ENTER_SLEEP_MODE if
-MIPI_DCS_SET_DISPLAY_OFF fails.  Clearing ctx.accum_err between the commands
-and returning 0 (as done in panel-feiyang-fy07024di26a30d.c) would keep
-panel->enabled consistent while letting the helper log failures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216154956.4059=
-44-1-clamor95@gmail.com?part=3D3
