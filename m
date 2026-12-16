@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D7F606A337
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BE6606A6AE
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQMpJQXy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=il10iM57
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 52746112A44;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9DA6E112A46;
 	Wed, 16 Dec 2026 15:50:51 +0000 (UTC)
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com
- [209.85.167.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 49862112A49
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:50:30 +0000 (UTC)
-Received: by mail-lf1-f51.google.com with SMTP id
- 2adb3069b0e04-5c39dfe8f97so2123944e87.0
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:50:30 -0800 (PST)
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com
+ [209.85.208.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DDB2B112A3C
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 15:50:42 +0000 (UTC)
+Received: by mail-lj1-f171.google.com with SMTP id
+ 38308e7fff4ca-3b02ef6d489so20447231fa.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 07:50:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797436228; x=1798041028; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797436241; x=1798041041; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
- b=PQMpJQXyN99yMvki8bTLlMNp3ffb70zk4iPp48tjWow6FM2hw0Gy/tpQu31cz3FD7X
- i9P8ZQVWndap0A6St9ySdELgh921zFyyWUD04R/3OEs261BqeM9uqZYuriYdHOJCTGhQ
- UmlKiFS0glpMEbpqkN2R72vmxJUtUn5+ETwaHhUyV40hIg4PJaavJLMTeoNDxPkvkpOM
- SWLZjdcN3diPDGvo06lWRyDON6IjT1Z8YkzJskgwwqis3dfF+JcEDnnck89m3zjmXt3X
- FzLHiRZZZdr7tBEcH3MExekDxVXy9N51aYLFrqLkHkIe+o8XXKTqGXx/EnYxtokr5QbJ
- x6vA==
+ bh=Za0cu70B/zzyt4Th3ioStBalFHmGRGXE9D0EMstGs2c=;
+ b=il10iM576OaJN/ohBnGfAGVzr0xENSJg0RG0IDIK/iueHB1oU13fq1/tWh/JQH9WRC
+ kKeZCGMySQirPP7wInImARl/j4tY0corck96bgo1IasNgqlnE8AoMTDSQAyi/bcT02jh
+ xIAuPaecxYBMy+uV7mJKCP87dmfPFS8ylUu5Vo1GBYJaB5X4k9wbLvlxifJUl4AH0xpH
+ BwXUC6ywve34PRezmFFDa+AbEjXZkLRzLbjZw0xBLI6cVS68dYGVME5gj8X1ni4pPjyA
+ nVV5I+qU0zYk92fYVUN7S2PUGQNOerHPa8+allHqTyz7Gttxabk1QC2E4bF/cdXKIwll
+ Yb4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797436228; x=1798041028;
+ d=1e100.net; s=20260707; t=1797436241; x=1798041041;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
- b=EUeM7uy8B+LwleTf6C39O0EGiLHkvz0ddHoiiVBTOCFxy9XE9nI7G144IRZXnOG6kP
- Gm6a7tOH+HjN92WQ+HLi2OQhCTw4Y2pYH15RP6k9zp4zC4ZqkDQEnmJPycSKEA6ivbpP
- yRkQb+MM+ETYV4RQYwpt9XY0AUio6qJGzcKraq+88XTyBuMG38Xs0Twg71kKpCZU7q9o
- 261KjPp3tk2D69RN4f+8IuvzPTLITRHipUQ4zRuTijd6YPFKS2Gelc9O0tQMRy0TapxA
- b+h7bAihdmZHFrotmK5rOgTLDtWBpqfnEZU9uEDPHsFXDb8++6/L0ZGOWbXx4nfDm+ap
- HPSw==
-X-Gm-Message-State: AB4q+uFrhnNQXFg4bKFqhFS569L1lRRl1/axhWUZJhPzyLpRMlaG3Zb5
- bFI9xW8Bd1lldZa21ff2HxbLcQrBlrYag6C9WvzcCKOQXvadMjgfPM2E
-X-Gm-Gg: AZFdTZfM2/jzTdscGw5i8T1Rey0ywaKknwoWFxQtvMFjiRwMX0R3BvhjyXxYRWdTQGX
- gOS7U6am+zSPq2eq7KAa3Q8hLQzO6MwmgITfj/nJuctwUJ9zSM4PHAzoE7fyqjSmmQ9VSA5B4Je
- 3D44thg1jkeLWsefqjpaawF/EofMLU6RzWzh8UKO4bw0NsKPWsuk6cyHc9epVYAp/KwmZpUKd+R
- ehMVTcaIDr7PoXrkdCKEh1KcOJaQgMM6TO8C0qNaIRHIMO22A6mTn7h5s1rznjdaC3z7YNWx8m9
- nEe5zvbE2XZvi+toiBniRBmVTDoUkFhVW0us6ame3bqRPbh5tcOzIoqAPVQJzQfrp81FMGYJD74
- bCXdsHdZIEdXscLbshKGupc1WrJQd3G6tPhYX+U1+mrPOmEf88eRwaXqKPztks7HZTAX83fF/j7
- tvOSnLhePhpkrQx5gyiSnx2tX1NYpzaXLUyU8OQAqSBRrNOmKm/83JB8I6I9yVLAOI3i2n5nIyb
- pJjUPrnqRdu4ecuLnewcg6+yWc/ip9XmYeKJgg8kjwrneAZldduiO/87c2FcUHU0r2e4YXW2SCj
- zL1jsOteWTNJ7DGFiQTu6hjIFI8dUb7O7cntlZeOzEuOliS7DvJnQD32AeM/B6BLN+vGiTAD/Et
- nsVvw6CLTfwDe99tU5rNCn+1bHHwhWRg=
-X-Received: by 2002:a05:6512:10d6:b0:5c3:9ff0:cf73 with SMTP id
- 2adb3069b0e04-5c54dd1d5d5mr999534e87.20.1797436228293; 
- Wed, 16 Dec 2026 07:50:28 -0800 (PST)
+ bh=Za0cu70B/zzyt4Th3ioStBalFHmGRGXE9D0EMstGs2c=;
+ b=gQYNFZGBgCIi1aroEpJ/8cfu8whs25DPFJkkiVLsAob+Als6vA59p6uVsgh1mDG6L9
+ 3LmkcD3fTQ/QIWS07hdLQMD8pKUXA8XuIEOMYnCq1/OXuZYDjG0IkcTTY3YV3jZhYsQw
+ 9f4d+ESpS7Ypf9FGXohqOLPrP0OndLALUmwrUIZKSV4ho92y9Z7YPTDEhZO1w2hX21j0
+ HmE1cxp23dQwBaaGDBypmgC9z1MGdmpCTBpgfE2uINCHEpcv1iNrHy1PG90G8AtAdQ7+
+ C/cvW0/xZ+DuwZeh3JhXfmgI+sHx9UzWycRtb/rnTrQzbKAkS6kb1iH0pleuGhCP1gME
+ rvGA==
+X-Gm-Message-State: AB4q+uGHN1jgd0xiwx6FDTobeBEbqXhmh1meeu6wfHgzPsw+kYobgibW
+ 1Sf12b5//OnThzGveYVUgeEYUSca4Lwn/EZwVajy4MAxiv8ZNSSu0jb/
+X-Gm-Gg: AZFdTZc8wVyCVdSiynurjED+d7gpNzqMF4beG+851Vf8YXTNuzl70VbXr06OL/RBXhi
+ YP9hQp1mdFwAfvSdoJPeSEdkvNpZklhUtVxh2wYTnzfoCB653zfULbeCIcOD5Jkl4Th5Tlxnwq8
+ y8HqJgpf957bXETNqnG1HMkD6iEFuCdmcU6JNyFHo0/iYlJpq0bMGdTW49SzPTDpzpff6WWAbyY
+ iTh1EMQ8TTtI5PaTCJ90oXObUYA0R+njScJe1PF1DC+qfsYYcY7oE0pzw966VOfJveE9jWFd2l6
+ qh5jeq7Csk76D6AA1WdhkzwMvTj1iKzmI4TuipUQbItVjYJXuH4ZC2qQkY3JeRVy1jzpOVcivNR
+ QMMoxPzBwnHnAAA+lJPZOUt16oG+3EVxd4v1/XkhHghoQwH34i/GNiaRmfrrqA6Qz6CkLO9qbde
+ zpWkBXzuVxldv728CETcTMKxGGKorOMXqB6+peo5WLqK4vVCGOtj3GwUWXJkTsZnk9fHH3yrdCG
+ vke2dDlRKOwUHf1UF5cMlzFlXY4GqIAw9NWm9ZFvRv+aG9UP3Zpy/bYLLiu8KvrV7tS1gILUz5Q
+ KAq7Ei9e++yCi5fDDSCSvKkQm8uYN0gAlpgiU0f7d0DJ7aCLCuSov0pn8KMwrFBy9/k2fhq0ay/
+ kZTxVt/PqwpV83qJCwhRSow48IrmbINA=
+X-Received: by 2002:a05:6512:2455:b0:5c5:4dfc:806d with SMTP id
+ 2adb3069b0e04-5c54dfc809amr710855e87.44.1797436240954; 
+ Wed, 16 Dec 2026 07:50:40 -0800 (PST)
 Received: from xeon ([188.163.112.69]) by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.26
+ 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 07:50:27 -0800 (PST)
+ Wed, 16 Dec 2026 07:50:40 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
@@ -74,10 +74,10 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Svyatoslav Ryhel <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v11 05/13] drm/panel: panel-lg-lh400wv3: Convert to
- mipi_dbi_write_seq_multi()
-Date: Wed, 16 Dec 2026 17:49:48 +0200
-Message-ID: <20261216154956.405944-6-clamor95@gmail.com>
+Subject: [PATCH v11 11/13] drm/tegra: rgb: Parameterize configuration based on
+ bus flags and bus width
+Date: Wed, 16 Dec 2026 17:49:54 +0200
+Message-ID: <20261216154956.405944-12-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216154956.405944-1-clamor95@gmail.com>
 References: <20261216154956.405944-1-clamor95@gmail.com>
@@ -103,137 +103,170 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Switch from the internal panel command-sending macro to a generic one to
-improve code reuse.
+Read the RGB endpoint bus-width property during probe (defaulting to 24
+bits) to configure base_color_size for 16-, 18-, or 24-bit output,
+returning -EINVAL on unsupported widths.
+
+In tegra_rgb_encoder_enable(), read input_bus_cfg.flags from the new
+bridge state with defaults for pixel data sample edge (posedge) and
+display enable polarity (active-high), and apply pixel data sample and DE
+signal polarities to the DC pin output polarity registers.
 
 Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 91 ++++++++++-------------
- 1 file changed, 40 insertions(+), 51 deletions(-)
+ drivers/gpu/drm/tegra/rgb.c | 72 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 70 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-index 6fe9654a7c3e8..f2dad3a6a2b7e 100644
---- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-+++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-@@ -34,19 +34,6 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
- 	return container_of(panel, struct lg_lh400wv3, panel);
+diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
+index aed9705dbf53c..cf5f948615834 100644
+--- a/drivers/gpu/drm/tegra/rgb.c
++++ b/drivers/gpu/drm/tegra/rgb.c
+@@ -5,7 +5,9 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/media-bus-format.h>
+ #include <linux/of.h>
++#include <linux/of_graph.h>
+ 
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_bridge_connector.h>
+@@ -16,6 +18,8 @@
+ #include "drm.h"
+ #include "dc.h"
+ 
++#define TEGRA_DEFAULT_BUS_WIDTH			24
++
+ struct tegra_rgb {
+ 	struct tegra_output output;
+ 	struct tegra_dc *dc;
+@@ -24,6 +28,8 @@ struct tegra_rgb {
+ 	struct clk *pll_d2_out0;
+ 	struct clk *clk_parent;
+ 	struct clk *clk;
++
++	u32 base_color_size;
+ };
+ 
+ static inline struct tegra_rgb *to_rgb(struct tegra_output *output)
+@@ -106,9 +112,11 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	struct tegra_output *output = encoder_to_output(encoder);
+ 	struct tegra_rgb *rgb = to_rgb(output);
+ 	struct drm_connector_state *conn_state;
++	struct drm_bridge_state *bridge_state;
+ 	struct drm_crtc_state *crtc_state;
+ 	struct drm_connector *connector;
+ 	struct drm_display_mode *mode;
++	u32 bus_flags = 0;
+ 	u32 value;
+ 
+ 	/* Get mode flags */
+@@ -117,12 +125,30 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+ 	mode = &crtc_state->adjusted_mode;
+ 
++	/*
++	 * Get bus flags from the bridge state. This is done here because the
++	 * encoder's atomic check is called before bridges, so the bridge cannot
++	 * set its bus_flags on encoder's atomic check callback.
++	 */
++	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
++	if (bridge_state)
++		bus_flags = bridge_state->input_bus_cfg.flags;
++
++	/* Default to DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE if nothing is set */
++	if (!(bus_flags & (DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
++			   DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE)))
++		bus_flags |= DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE;
++
++	/* Default to DRM_BUS_FLAG_DE_HIGH if nothing is set */
++	if (!(bus_flags & (DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_DE_LOW)))
++		bus_flags |= DRM_BUS_FLAG_DE_HIGH;
++
+ 	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
+ 
+ 	value = DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
+ 	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
+ 
+-	/* configure H- and V-sync signal polarities */
++	/* configure H- and V-sync and pixel data sample polarities */
+ 	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
+ 
+ 	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+@@ -135,13 +161,33 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	else
+ 		value &= ~LVS_OUTPUT_POLARITY_LOW;
+ 
++	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
++		value |= PIN_VALUE_BIT(PIN_LSC0);
++	else
++		value &= ~PIN_VALUE_BIT(PIN_LSC0);
++
+ 	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
+ 
++	/* configure DE signal polarities */
++	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
++
++	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
++		value |= PIN_VALUE_BIT(PIN_LSPI);
++	else
++		value &= ~PIN_VALUE_BIT(PIN_LSPI);
++
++	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
++
+ 	/* XXX: parameterize? */
+ 	value = DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
+ 		DISP_ORDER_RED_BLUE;
+ 	tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
+ 
++	value = tegra_dc_readl(rgb->dc, DC_DISP_DISP_COLOR_CONTROL);
++	value &= ~BASE_COLOR_SIZE_MASK;
++	value |= rgb->base_color_size;
++	tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_COLOR_CONTROL);
++
+ 	tegra_dc_commit(rgb->dc);
  }
  
--#define panel_dbi_command(priv, cmd, seq...) \
--({ \
--	const u8 d[] = { seq }; \
--	struct drm_panel *panel = &(priv)->panel; \
--	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
--	struct device *dev = panel->dev; \
--	int ret; \
--	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
--	if (ret) \
--		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
--	ret; \
--})
--
- static int lg_lh400wv3_prepare(struct drm_panel *panel)
+@@ -224,8 +270,9 @@ static void tegra_dc_of_node_put(void *data)
+ 
+ int tegra_dc_rgb_probe(struct tegra_dc *dc)
  {
- 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
-@@ -73,57 +60,59 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
- static int lg_lh400wv3_enable(struct drm_panel *panel)
- {
- 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
--
--	panel_dbi_command(priv, MIPI_DCS_EXIT_INVERT_MODE);
--	panel_dbi_command(priv, MIPI_DCS_SET_TEAR_ON);
--
--	panel_dbi_command(priv, MIPI_DCS_SET_PIXEL_FORMAT, MIPI_DCS_PIXEL_FMT_24BIT |
--			  MIPI_DCS_PIXEL_FMT_24BIT << 4);
--
--	panel_dbi_command(priv, 0xb2, 0x00, 0xc8);
--	panel_dbi_command(priv, 0xb3, 0x00);
--	panel_dbi_command(priv, 0xb4, 0x04);
--	panel_dbi_command(priv, 0xb5, 0x42, 0x10, 0x10, 0x00, 0x20);
--	panel_dbi_command(priv, 0xb6, 0x0b, 0x0f, 0x3c, 0x13, 0x13, 0xe8);
--	panel_dbi_command(priv, 0xb7, 0x4c, 0x06, 0x0c, 0x00, 0x00);
--
--	panel_dbi_command(priv, 0xc0, 0x01, 0x11);
--	panel_dbi_command(priv, 0xc3, 0x07, 0x03, 0x04, 0x04, 0x04);
--	panel_dbi_command(priv, 0xc4, 0x12, 0x24, 0x18, 0x18, 0x02, 0x49);
--	panel_dbi_command(priv, 0xc5, 0x65);
--	panel_dbi_command(priv, 0xc6, 0x41, 0x63);
--
--	panel_dbi_command(priv, 0xd0, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
--	panel_dbi_command(priv, 0xd1, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
--	panel_dbi_command(priv, 0xd2, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
--	panel_dbi_command(priv, 0xd3, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
--	panel_dbi_command(priv, 0xd4, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
--	panel_dbi_command(priv, 0xd5, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
--
--	panel_dbi_command(priv, MIPI_DCS_SET_COLUMN_ADDRESS, 0x00, 0x00, 0x01, 0xdf);
--	panel_dbi_command(priv, MIPI_DCS_SET_PAGE_ADDRESS, 0x00, 0x00, 0x03, 0x1f);
--
--	panel_dbi_command(priv, MIPI_DCS_EXIT_SLEEP_MODE);
-+	struct mipi_dbi_multi_context ctx = { .dbidev = priv->dbidev };
-+
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_INVERT_MODE);
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_TEAR_ON);
-+
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_PIXEL_FORMAT, MIPI_DCS_PIXEL_FMT_24BIT |
-+				 MIPI_DCS_PIXEL_FMT_24BIT << 4);
-+
-+	mipi_dbi_write_seq_multi(&ctx, 0xb2, 0x00, 0xc8);
-+	mipi_dbi_write_seq_multi(&ctx, 0xb3, 0x00);
-+	mipi_dbi_write_seq_multi(&ctx, 0xb4, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xb5, 0x42, 0x10, 0x10, 0x00, 0x20);
-+	mipi_dbi_write_seq_multi(&ctx, 0xb6, 0x0b, 0x0f, 0x3c, 0x13, 0x13, 0xe8);
-+	mipi_dbi_write_seq_multi(&ctx, 0xb7, 0x4c, 0x06, 0x0c, 0x00, 0x00);
-+
-+	mipi_dbi_write_seq_multi(&ctx, 0xc0, 0x01, 0x11);
-+	mipi_dbi_write_seq_multi(&ctx, 0xc3, 0x07, 0x03, 0x04, 0x04, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xc4, 0x12, 0x24, 0x18, 0x18, 0x02, 0x49);
-+	mipi_dbi_write_seq_multi(&ctx, 0xc5, 0x65);
-+	mipi_dbi_write_seq_multi(&ctx, 0xc6, 0x41, 0x63);
-+
-+	mipi_dbi_write_seq_multi(&ctx, 0xd0, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xd1, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xd2, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xd3, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xd4, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
-+	mipi_dbi_write_seq_multi(&ctx, 0xd5, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
-+
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_COLUMN_ADDRESS, 0x00, 0x00, 0x01, 0xdf);
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_PAGE_ADDRESS, 0x00, 0x00, 0x03, 0x1f);
-+
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
- 	msleep(120);
+-	struct device_node *np;
++	struct device_node *np, *ep;
+ 	struct tegra_rgb *rgb;
++	u32 bus_width = TEGRA_DEFAULT_BUS_WIDTH;
+ 	int err;
  
--	panel_dbi_command(priv, MIPI_DCS_WRITE_MEMORY_START);
--	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_ON);
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_WRITE_MEMORY_START);
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
+ 	np = of_get_child_by_name(dc->dev->of_node, "rgb");
+@@ -251,6 +298,27 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
+ 	if (err < 0)
+ 		return err;
  
--	return 0;
-+	return ctx.accum_err;
- }
- 
- static int lg_lh400wv3_disable(struct drm_panel *panel)
- {
- 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
-+	struct mipi_dbi_multi_context ctx = { .dbidev = priv->dbidev };
- 
--	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_OFF);
--	panel_dbi_command(priv, MIPI_DCS_ENTER_SLEEP_MODE);
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_OFF);
-+	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_ENTER_SLEEP_MODE);
- 	msleep(150);
- 
--	panel_dbi_command(priv, 0xc1, 0x01);
-+	mipi_dbi_write_seq_multi(&ctx, 0xc1, 0x01);
- 	usleep_range(10000, 11000);
- 
--	return 0;
-+	return ctx.accum_err;
- }
- 
- static int lg_lh400wv3_unprepare(struct drm_panel *panel)
++	ep = of_graph_get_endpoint_by_regs(np, -1, -1);
++	if (ep) {
++		of_property_read_u32(ep, "bus-width", &bus_width);
++		of_node_put(ep);
++	}
++
++	switch (bus_width) {
++	case 16:
++		rgb->base_color_size = BASE_COLOR_SIZE_565;
++		break;
++	case 18:
++		rgb->base_color_size = BASE_COLOR_SIZE_666;
++		break;
++	case 24:
++		rgb->base_color_size = BASE_COLOR_SIZE_888;
++		break;
++	default:
++		WARN(1, "%u bus width not supported\n", bus_width);
++		return -EINVAL;
++	}
++
+ 	rgb->clk = devm_clk_get(dc->dev, NULL);
+ 	if (IS_ERR(rgb->clk)) {
+ 		dev_err(dc->dev, "failed to get clock\n");
 -- 
 2.53.0
 
