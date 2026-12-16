@@ -2,97 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B277B606A31D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A860606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJVd7mov
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=htWo61q6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F022C11248A;
-	Wed, 16 Dec 2026 07:41:59 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 26B6111248A;
- Wed, 16 Dec 2026 07:41:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A000360120;
- Wed, 16 Dec 2026 07:41:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E821F00936;
- Wed, 16 Dec 2026 07:41:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797406913;
- bh=Bmij916UnDk6nXFgR5aS13OeQeejO/Yqxdqix57XkV8=;
- h=Date:Subject:From:To:Cc:References:In-Reply-To;
- b=CJVd7movG4iT4uqNYdimKxRUKamOZL7qpTisGpXbpul8e9kqS59f+v8ZAh5vIQOLq
- Mmha8AiGfY/WWgzP0HD1qnVs03CXvvPBBiPvoxzUdTCGBP2TgtHHu7cvMo4OAYfkDW
- LtIcTUvVxeljntwMr6J31WaH8NwKNfX6XyDyth3NMWB4dlDP5ghXOpuIMDLl0WE50X
- 54cuAp46k7/W4xC8agQJ2syvyjwVAv6RQMxZrNQnAfAPOWEqSqBZ7h8FjpE6CnyxlG
- f6+VoQi81yA8a97UQXbDMsH8T6GrF6D8kq4trKkYRCO2UYmO2AL87QTBncYXpQuNKQ
- oHMyzx6Nm2XGg==
-Message-ID: <f83e5041-33f5-4446-a9c1-29cfea9c6265@kernel.org>
-Date: Wed, 16 Dec 2026 08:41:47 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E00210E36E;
+	Wed, 16 Dec 2026 07:49:36 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5703B10E36E;
+ Wed, 16 Dec 2026 07:49:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797407369; x=1828943369;
+ h=mime-version:content-transfer-encoding:in-reply-to:
+ references:subject:from:cc:to:date:message-id;
+ bh=I6WieHPmlTPZmtCiYMv0Wvs4T7m8hRP6ILUXXlm3r/w=;
+ b=htWo61q6FaZ1LA13LPuMTOzYgrm703oJwckrKhd9/WziybFSlfEvqWQ7
+ Yqg8EM9E6KOaipj/pZ8uReXKV61TeF92BVJtrAEJPPIG5xyL3T+QoDTfo
+ i5MEsurFlysRzZxl8Pe/Z81LSLAXRRzIkFCLj7lRg6ePbUNfD8/cr/LZ2
+ V5jwKgkp9AI5Lral3Se+yNqaRsBj1SeBkxiOBFLnFtMXHd8kLzhde09XU
+ HSYGxOs8PP4wYh/oT3l0tEoTo4HYD3jlDSqt7e7Jn4ybGXheHf6xdlXKF
+ b7pZgaAQvX9M6GlHNvhh6UPbxVSJpCt4U2bkiRugAKyGKzlNpW04/mnyR Q==;
+X-CSE-ConnectionGUID: QbZHFoNTRPy2PyS6WF1rcA==
+X-CSE-MsgGUID: MdPA/yv6RQmXO75B+ZQZFg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6347413"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6347413"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 23:49:15 -0800
+X-CSE-ConnectionGUID: PDUroxHmQX+bARH8RwZokw==
+X-CSE-MsgGUID: PcvIjEToQv2K3rDUnD79/g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17434305"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.226])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 23:49:10 -0800
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
- additional block resets
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, konradybcio@kernel.org, lumag@kernel.org,
- abelvesa@kernel.org, Bjorn Andersson <andersson@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>
-References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
- <20261215-married-asp-of-artistry-bc5aed@quoll>
- <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
- <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <8d655dba-950c-4e33-992e-bba6b3ff86d1@kernel.org>
+References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
+ <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
+ <axgqFgwcrnPY1wmI@phenom.ffwll.local>
+ <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
+ <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
+ <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
+ <179681627134.87011.16250073802184723229@jlahtine-mobl>
+ <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
+ <179734753286.142857.15969812248733817544@jlahtine-mobl>
+ <8d655dba-950c-4e33-992e-bba6b3ff86d1@kernel.org>
+Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
+From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Cc: David Airlie <airlied@gmail.com>,
+ Mika Kuoppala <mika.kuoppala@linux.intel.com>, intel-xe@lists.freedesktop.org,
+ matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
+ gustavo.sousa@intel.com, jan.maslak@intel.com,
+ dominik.karol.piatkowski@intel.com, rodrigo.vivi@intel.com,
+ andrzej.hajda@intel.com, matthew.auld@intel.com, maciej.patelczyk@intel.com,
+ gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
+ dri-devel@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>,
+ Dominik Grzegorzek <dominik.grzegorzek@intel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>
+Date: Wed, 16 Dec 2026 09:49:07 +0200
+Message-ID: <179740734762.12629.3692151273586716869@jlahtine-mobl>
+User-Agent: alot/0.13.dev2+g40c57d620
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,30 +83,71 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 08:39, Krzysztof Kozlowski wrote:
-> On 15/12/2026 06:51, Qianhui Xu wrote:
->>> Some platforms provide more than one reset for the MDSS hardware block.
->>
->> Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
->>
->>> Only some? But you change it for everyone. You need to restrict such
->>> properties per each variants.
->>
->> The shared mdss-common schema describes one or two resets, and each
->> variant states its own bound: the other 28 platform schemas set
-> 
-> Really, where? I see no such code.
-> 
+Quoting David Hildenbrand (Arm) (2026-12-15 18:06:04)
+> On 12/15/26 16:12, Joonas Lahtinen wrote:
+> > Quoting David Hildenbrand (Arm) (2026-12-15 12:34:41)
+> >> On 12/9/26 12:37, Joonas Lahtinen wrote:
+> >>> Quoting Christian K=C3=B6nig (2026-12-09 11:05:17)
+> >>
+> >> Really, if the user (through the mmao'ed file) doesn't have write perm=
+ission
+> >> then no write should be performed on behalf of the user.
+> >>
+> >> What you are describing is what MAP_PRIVATE is for: just like debugger=
+s not
+> >> modifying your read-only bash executable when you intend to debug bash.
+> >>
+> >> There is simply no scenario where writing to a read-only file is valid=
+. It just
+> >> doesn't make any sense, and that's not how it works anywhere else in M=
+M.
+> >>
+> >> "catch accidentally modifying them" and "debuggers still want to poke =
+break
+> >> points into them" just isn't possible unless you support some form of
+> >> MAP_PRIVATE where we do exactly that: not modify the actual file but s=
+ome
+> >> private temporary copy.
+> >=20
+> > It seems like I may have misunderstood the ptrace() capabilities to be
+> > more than they really actually are.
+> >=20
+> > If ptrace() will not write to read-only MAP_SHARED, we absolutely don't
+> > need to or want to do that either.
+>=20
+> Exactly that's my point :)
 
-Not mentioning that I cannot even check as you did not bother to send
-the patch to all maintainers.
+Ok, thanks for confirming that.
 
-Best regards,
-Krzysztof
+> > If we're only using MAP_PRIVATE mappings then, would access_process_vm()
+> > and/or access_remote_vm() with FOLL_FORCE | FOLL_WRITE then be an OK
+> > way to facilitate those GPU breakpoint modifications?
+>=20
+> Assuming we'd add support for MAP_PRIVATE (for non-mmio) then, yes, FOLL_=
+FORCE |
+> FOLL_WRITE would replace the shared page/folio by a anon folio copy
+> (copy-on-write) in the page tables that you could safely modify.
+
+Excellent, I'm quite glad we can finally agree on a way forward.
+
+We're currently building up a harness of tests around this area and I
+will return to this after the holidays once we've ran more experiments.
+
+> The problem is that for MMIO it doesn't make any sense to work on a priva=
+te copy.
+
+Agreed. However I leave the MMIO discussion for Christian as we don't
+have a need for such access in debugging.
+
+Outside of debugging, any MMIOs that xe allows into the CPU address
+space are meant to be CPU writable. Otherwise we would just put them
+only in the GPU page tables or only write to them from KMD.
+
+Regards, Joonas
