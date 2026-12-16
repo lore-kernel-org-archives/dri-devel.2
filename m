@@ -2,65 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87684606A6A1
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FACF60A5BDD
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:12:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vbtAGBgX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT9HsYN0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE4D11124B1;
-	Wed, 16 Dec 2026 08:11:52 +0000 (UTC)
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
- [209.85.221.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B6C9B1124C1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:11:46 +0000 (UTC)
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-4a68190a2a7so1353825f8f.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:11:46 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 215151124C1;
+	Wed, 16 Dec 2026 08:11:53 +0000 (UTC)
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
+ [209.85.221.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2570D891D7
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:11:47 +0000 (UTC)
+Received: by mail-wr1-f43.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso998924f8f.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:11:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1797408705; x=1798013505; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=47ev454+Rurb3soRkteGQAYe+vWDd/NZX2wCfVQKEt0=;
- b=vbtAGBgX5VHfnKrbOhXWBbIYmyS/QhjqQ3H3aEX01zLZRd1c6OagrQcDsui77r7Gfq
- 2Xefb2jvQCDWGEHBk9SOSJ9utaWotRUKsjrvgBWRuyy9eUVPRwgXgpVhWdau25PHxEjq
- Vf2LU1PT9BDJSX4jM0FA7SyFSMhYUrEXM2950OirGh//n32c8N1JtgJ1zG1X4b5acm8d
- lu75Y78GiIpGn8ZCD32nnKVUUJjIsS+/IeCbEbcNHJbXT/xs7Yb+ibgO/VRnr4gra2hL
- fYBmZoc5hA4ICcB711BcOk7xgku33SG4bf6Npj9Vb/AjCmbBEQ9AJIVs6Xq7s+7Y9FWV
- Tqkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797408705; x=1798013505;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
  bh=47ev454+Rurb3soRkteGQAYe+vWDd/NZX2wCfVQKEt0=;
- b=IfZTBQT5hm0agTAsYUIvAVLZe1glwHwfa7KFa4Drp6VCYAYducN2fRqra/jhT7XQE4
- 7zJn1pPLTs3IG4rMePMwPmnHTY+z+VEQhHZAEy6T9IQvlVqTkNy8PSJnqe3Fq43Zv9cz
- REvmgGL5MTJ4nmYUC+NCN+ciWCzlQNWy+EoGURfid8KjmO/83bta3qX7kxO2fEdzboBN
- B0Sq3q7WEX6vt3ef9rby2nla5VR9D761+OZzrZmqC5bKSGEKNJj4VlhpEG4TVB+qqVrz
- ziHMxwjwmC7HcdsS5v2FkXOy8oBqY/AVRbBYkefQSzay7S/LvRtWrkLBxO3wu/4XvA5+
- 8b+g==
+ b=AT9HsYN0Wf9gsQ1m/zOgRQKMNwQfAKUTks/y1X3tNKIjGawDUkrTS5BIMiCZ3KR/1E
+ uNRPURXiHePf4xRNScHwN//TTVEdgONc2C2TqAIv48qM5sa+wdWHcjtd0pBRlT1/Im8K
+ Jju5YJk+S0x2/24QiqBFx81/WapRvDxC+/J0BxZw8EtLecnuxu4TBAV/zym+RV0HYJXl
+ XnLayBukyLiKixRAV82ZKUGOaPkaH/prFuBjOGnZFlDUCx7u3PLGAOgJnNl5lLxg/oAk
+ zNxDDgKatwa4bs2bNWJ/KuKF9Xs1eRO1VJ4zIbN6t5/nz1QZk1JUmr2T/NUDrmHGssAR
+ DVRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797408705; x=1798013505;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=47ev454+Rurb3soRkteGQAYe+vWDd/NZX2wCfVQKEt0=;
+ b=sdL2Bvj/j9WnKrC3p35v1B7hI9QEgfiw16fE970vqT05MiB3wKoelxT3xhYQqNjITa
+ tx60llrQ6+wp/1TNd5IubwnhiWc7QRTxSHDaMKQGE/NKOBrupAqAFHAaThSmTJxm/7VD
+ 5SC8C4FvmmtbaqO8wjG3pXawhOJqdY0Fw4XGnFc1HNW6NY6vBkNoPtJ9IsByApp5+TSO
+ K2HGfk2OjPMs38nMc8+qj5gKsWWWt84RVQ/HE6T2ynm4y+Tk+rPg17TfDhKMKI+XoqEk
+ hfaUsKqk8J4KCV1P3JYF+6Z58eC3csx4eSgc0daHzXRQ37OvaSvf6LUL8iCXBGlhpOz9
+ nfmQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGOdUkUkw89y4e+Oi/4uk4rvdPmBEWFgwxuP3hZO07/dvDV//XieidA44hyWBHPJ9Al/bVcafI6Zxs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFXVw1Zc6PyVZ8AdbyVlz8HBxv6fG1IcTgvPT/gOjVbfHW6zSp7
- tjXp3JDrR70+HVDW6vytUJCh6QsOPd0Rlpo9C35qxIkNOmU88x0fn4j3
-X-Gm-Gg: AZFdTZd0qUgWh+hWRMiHZjE9XzJsk/KHJcZuC4OzSP7AvGJeI8N6z+mUIYp1yxvVw5F
- LUKdVX2q3LQ0MrAZwJP+BZBVUY61PnsalDGS5HcQd92GMwoCseXTI+qSy41E6hbP9O/+oWXWQ3w
- xwIIXk1lMV4e9EBRbodvn0zHh2Zij675bbs0yC1DcCZR7J7f9sSalVZOfFTMsClKKJps+/pdoKL
- OcxNDD0ldiBI3cuPpzrQyDbTlAqRFiG1wE8eEdfsNoeKaH801BeZhtWam+vNYGmVGyq+I9/F/z8
- mU8UWrTa1QSBDWwyZBGFH3q5bpkWx3GNvUIwtzUzMmBqzzbi+/nGQ5kE2y/YVfw4GTB0fqix+Vg
- WTNplZ9mKS88z7WxPpZJDVjTYTSI+yeRpyKeqLv5xMKg1VH4s0qsgpVJSdZWlU+ZGHkZVxR0X02
- XiLamQvltK8JT6iTHj7XwqlPMIs6y3WWphwnFgh7tZBGVLGtZG83burrEkm/Ir9jyAXvgiAJEtT
- TlbUVSVNxqN31MZGnBdWsF/m0S+cXbcmXWuN8UJ2cvBe9Y2pwqvSr1pE5FMnQlIcFlxZlm61yyL
- f11YRpVoFGy/VA24Q7fYxT1uOQmr3k7BZok4KEeJKX/ArT6+HiiB5PdijAzw9ukFgSOKXPF6kjg
- JXnaSUigS55bxZQyUEVOR
-X-Received: by 2002:a05:6000:2087:b0:4e4:5e8c:5270 with SMTP id
- ffacd0b85a97d-4ea7fc2c8e2mr2388948f8f.45.1797408704779; 
- Wed, 16 Dec 2026 00:11:44 -0800 (PST)
+ AL+hErHYE+XZrqlp5zlLtRXl6puGgTGyGX6rpepUhBlfOZaqJfLRxOS401PgxFj/sSpZch0/AIIluPYxBis=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG9dqKDrCE/L2915DGK3puYY7TJLklIPah3xzoC+47HSobqpOyr
+ O1zZufLSEtA0N02Md8LcqVkabNsta+mKX3bJW5tCOcIRLpbeMb0uNuas
+X-Gm-Gg: AZFdTZf/9UKcrugsTdxIFBwDpQj7R7khE4gddg25+7B3nmTZ+5PYniuAAlkzXXtJpod
+ ZFCc0ryItdQiTkn2LhSA3ULMF21UlMC06XTOo1gdd4y9MFsWy+hhZr1owcdqhNvrKIGKnAIT3UE
+ dhERcmKb78WonS0+2y7FSN3wozVs92ZPhXfrn2lgWhNCJZBvewLrxPuPCiaBMTnlupzck0zwzMH
+ yl9/umsOF5IpfYj1LhHpET5jovHBolKdmXxD9I91rW2Vwf3XRDMBgKRdFfSV9oOgtHCs0qAdt/b
+ p//BIukGfD3qZtx93ktuvgmVbQGqOHlNhSLq5Rli4UTVgv0Y3XohuNVAXpfEGtJT/WmXd8HjiRI
+ XBqp6jnR22v35DwY77uu++T3mUdcVtSH2CsH+Ohz8zsTBjCgQ34T2mKoBXl9zxLtVhgoZbZgpIX
+ OB7Ndaz3j98vH9JGXrKzce15hVr+Hd+/ttEnL++HFw1Un0rDLcv4p+oF0juzb5LSNi9NU/fG8b7
+ kIols5UOF0pqzC6jKsyChnpNPZkqTHEQ2QqhXNPzJo4QdtWEZhxU0Q612qBfYlWiiZqww5yHIxq
+ yNCKd1SRkvf77CIC1vJ4tN8+U30uPkoBFW4y6wy7VwzPmc+Cr405Vs3On3RFF/OqCNHIYqwHg/o
+ fs1G67SvJNEaZLsLjC4Zn
+X-Received: by 2002:a05:6000:1788:b0:498:7be6:8d69 with SMTP id
+ ffacd0b85a97d-4ea596e8c28mr3600814f8f.6.1797408705513; 
+ Wed, 16 Dec 2026 00:11:45 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
  by smtp.gmail.com with ESMTPSA id
  ffacd0b85a97d-4ea5be5c76csm3789773f8f.28.2026.12.16.00.11.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 00:11:44 -0800 (PST)
+ Wed, 16 Dec 2026 00:11:45 -0800 (PST)
 From: MidG971 <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
@@ -70,9 +71,11 @@ Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
  chaoyi.chen@rock-chips.com, xxm@rock-chips.com, gahing@gahingwoo.com,
  Midgy BALON <midgy971@gmail.com>
 Subject: [PATCH 00/13] RK3568 NPU support for the rocket accelerator (RFC v6)
-Date: Wed, 16 Dec 2026 09:11:29 +0100
-Message-Id: <20261216081143.2332759-1-midgy971@gmail.com>
+Date: Wed, 16 Dec 2026 09:11:30 +0100
+Message-Id: <20261216081143.2332759-2-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
