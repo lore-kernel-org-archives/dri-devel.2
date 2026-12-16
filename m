@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F77606A69B
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A40E606A331
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dzh1LMBz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRdoYmrZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8FBA210E996;
-	Wed, 16 Dec 2026 14:48:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D8BB310E3A9;
+	Wed, 16 Dec 2026 14:48:21 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 64E1C10E3A9
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:48:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA80711293B
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 14:48:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C2850459FC;
- Wed, 16 Dec 2026 14:48:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 938E445B4D;
+ Wed, 16 Dec 2026 14:48:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797432490;
- b=OlP27HWofKJ/2/OnXay6fLvme2n5N7lx2b7BSbhS8lJpV2WxKuX44M72CdR1T17GDc0u
- vO9UaqKBKzJMCpb96byWHQ34ya6jTs/lgasHnsh/5PHWw45YF8J3jeB13QZiCkbY3WT25
- Dlu7Czn15SC0VXPMgsAJuW1s0GK3KT7uEM9KesNgfn292fbIDB9oczSDddbdM7KyZpo+M
- EqkVnqV3pchgnswS66ZcEQMZSq/91hpskheNvAGcaVXyqhd5iOAYeix8WKa5GVg1n2J5/
- b74GWTY7kc9gbveyBoBV7ZeTwbLjI2tzTd9rQgGx+Mvh33W6aPJvYkzbdzroUWtMQCQ==
+ t=1797432494;
+ b=I7ciuvLKm1T7ERc50NAQOyl9qlidp5CUPtmrfZg3yXWXRThfRM5K/BjgyGQaPXwedpS5
+ KlN1NDKwP+U05aDbhBQ/wUqBBgQWjzZUSjUPK0ZhaH/OdHn4+QPy2PoWLiI5XJlio4JBj
+ TB/CPZDlLrUl5LCQdTBDyXKAT1tulPoQClz7HUn5kz+hnwyrC2KHXq9bzjGQOr79ux2+p
+ MQzqnafWZOEsUT0sOEr04zA3MJZl22J1ucJGxYHhAU45u9dVkg/QUdxWfNr3p8t0pTVyn
+ BfaBvW/DRfwUmlFIaOpqNS8yLYwheEYvrOlEfUYYhmnHXAQKE3MyMOROWZEd0Rg03rw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797432490;
+ c=relaxed/relaxed; t=1797432494;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Y5pmD2R9Momn/UA//MfzND9ZYZS49lZ4d8ezvQZZ8mU=;
- b=DoVUcRrbM1OwCTZerqyjwS1UO03tMlN6WUsFuaRml77MIWxquRYgVTEVy31DDz1bYNfB
- 2ZH3hyCNEoIzIAIqWucUHtKP1MCAG6rSa9Hwos5dBjJRZ5Y5uo0PcTOaWCcWSGGeYs23H
- OFTS3xn50zlqhIo+CnKB7v1yS5i81M26XaPBu/vtx5JIaO46dVsVesxtQ73T12KNKwcN/
- w0t0M4tBsPldidKTihrveWXfMSGZDFHad5/zPvIc5DdzkxQEJJ50Oedf73ZPbxLFwI/Sh
- ymWi4YYwTmgHfgtuwzaJz+GDG1hap7zjI+zyntaNvDeB2/A/jTFfRAp9jxigtre53cA==
+ bh=AOhiToJVN2KM0V8GnOlaAyV8lUSTTk2TgtppHG9qhIo=;
+ b=JTQyXT/dA53FYgAWedT8Zg/sR2Apr9nFau3fGfUeTNC8/NguW5Y3q0bpe9/MjZRdioOE
+ ENYHDd95TtNn/8ACSjcoUj9Zokg16gp1vOr9HhyxoImZ2y8blK/Uwa7YOoWCimfoJJsRK
+ 0bPn/1Rej/h5YKv2yMsk04CNaz9JCxzssyj4IYSIqS907bIXS0BJmHeJnkwTK+zX+Kmrs
+ pf5herq/sDzdnSvSdmqdUZ+iE7WDcCWrxcQkZHCcMXBCkdU6EANaX6kUJbJ5IFg7J6G5k
+ Ex/EvcmlKYM0MTGir/shpoPHiU/843UI8ZsnLqeofoW05QlRUgAnCsu6q+CsR5tBbzQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id BFE3D1F01565;
- Wed, 16 Dec 2026 14:48:09 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 3C0AA1F0156B;
+ Wed, 16 Dec 2026 14:48:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797432490;
- bh=Y5pmD2R9Momn/UA//MfzND9ZYZS49lZ4d8ezvQZZ8mU=;
+ s=k20260515; t=1797432494;
+ bh=AOhiToJVN2KM0V8GnOlaAyV8lUSTTk2TgtppHG9qhIo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=Dzh1LMBzK38WePp+0qjsPxshq0S2LaDRX2TGCr0KnmjRVhtTcrPQ8z+uT1dyWPc7x
- 9/uopy1xPxHG3VPMiOq8nYnM84IOyaTk3Dh6YFRWqZUGQLR60+JKEtYrt05XS/z6BH
- JGtRiWbsZZvqI4qZKVQsGektZcD10bj0CLT0xIx8zfiBcfqQrAyvCoSeNUX2FfonkU
- 17pYqlzqS6oaCOoaiWDumMEWRCXKO3Y6iaGr286ckgxoyqY3/hakDKoJgqpYp6qMAR
- xxxcxD0oGNleDdeTW7Jxdo+0AtWLTa3fD71LnhUlnHnyjsP5gB1JLrOxOAEQb0j+UU
- juRo0gy0Z6VZQ==
+ b=ZRdoYmrZJj59/ad5qkuYcgjIFMkNZ5jrQagMc6QMNgv/SRtMCdoTux4qyyHHpGwz2
+ IY17xsqOx3h6vfPdCYWLaed2qekqP+mqpYAwzJVYe5xuJjJocL4rDrgJDz4Mkshj9k
+ 8VY/d/SgvmKZtnbdLXvxmHzlf3fTQnWm04ZBzcI5w7HtpcI2Tr62V6CGw1toXH9OJI
+ x1zzNtQcxssr6j2Zjp9MJjMY0IivF7rHME7UVV0bt6zJ6takIAUifzZ2sR7AyVHuRU
+ ooaXbhV1Yf8QR97Fj6xGWTkzTg7hBJS4Hvydzu6RvVh/1emgtj4LHCnqiKuUpzAigm
+ 5Xrpzm00sd5PQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 44C6C54742;
- Wed, 16 Dec 2026 14:48:09 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 425CF5476C;
+ Wed, 16 Dec 2026 14:48:10 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 16:47:37 +0200
-Subject: [PATCH v2 01/11] drm/bridge: anx6345: set the panel orientation on
- the connector
+Date: Wed, 16 Dec 2026 16:47:41 +0200
+Subject: [PATCH v2 05/11] drm/stm: lvds: set the panel orientation on the
+ connector
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-panel-orientation-v2-1-10f900a0d5c8@oss.qualcomm.com>
+Message-Id: <20261216-drm-panel-orientation-v2-5-10f900a0d5c8@oss.qualcomm.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
 In-Reply-To: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -104,16 +104,16 @@ Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
  linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
  linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1112;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=979;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=y9b5QfiKRZfsyuHAfhQpkrb7QG29//svx4HsfIfsK5c=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqShR7UQaMXp/lozs4fw1hNNf5HJ2aEVvuo9L
- 3vTRJGsRYyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkoQAKCRCLPIo+Aiko
- 1dvLB/9/KQi+U+xNxrvUc+2cRMbhKTFbp13IlWE6EJGEOba/rIxCWQ1FlT4RUlvWn3Oqav0GQqa
- hzw5tYF1NP//7DBygal/+lJlFGN11Gs8AmXIfUFjp3t2DYV1fnZvutRIVflse66tcRJOTeF4L1D
- SVtaO+NV1vk4ftV55YbaXbEDFtKCUXf7vrF5Y5APdjt01nE00v09w0TsLcS3aQDPQgEB/wnGTpo
- b4ELwdyiqCN/ZcM2IL5uULNgo/M9Nx+yNChu8nyjMFU5P4pVA4JWxY0d1hx8/1x2eiOb5LujvM1
- rz1WCIYKLa6rDkwhvdaHTScvMeJOeEZhdh6jgz4hMUq3wDGW
+ bh=jED680bpFwBVjB2SPhgSZGe3vE5WtB4Vfwn2E7xWifc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqSjawelDzkcHqlB6GhqohOwXgt0P6VqaTxTe
+ 0akkWeGJqyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkowAKCRCLPIo+Aiko
+ 1TxTB/sGs11qBbHZEon024195g+zf8q/2cUEQW3eiHfXGcooKtd0Nf6DcsYni/+LVFC0z+NVQLD
+ xX2e+e7HugHuKJnV6aqItNyl4inxyDfexio+k8zHXR77nR44gsyn67ahnstgvlA/FDvezXgbTzL
+ lqaFkLWEyrFnl/g+dT27v8Xd2IfGY4XSGQqPt8evSdt1qS8DFcJZydKgzcVbPsl/mejMG8PDaM6
+ gRSTCh6yfOYOObBzhmkyc/WteSpsf2Jdrru9KunLcDaw1/nHCnTW0Q1KCDQTk2HIjFPQxS5kWem
+ RTI45eVVIuPOG+EKkxGegQzUKYIyi5uiUKNeWkvvX04No4WG
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -147,27 +147,26 @@ get_modes() of some panel drivers, which runs too late.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/bridge/analogix/analogix-anx6345.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/stm/lvds.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-index 0cff9ff0265a..9baa1c446f59 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-@@ -525,6 +525,13 @@ static int anx6345_bridge_attach(struct drm_bridge *bridge,
+diff --git a/drivers/gpu/drm/stm/lvds.c b/drivers/gpu/drm/stm/lvds.c
+index e72a64f14f47..39359910dbad 100644
+--- a/drivers/gpu/drm/stm/lvds.c
++++ b/drivers/gpu/drm/stm/lvds.c
+@@ -975,6 +975,12 @@ static int lvds_attach(struct drm_bridge *bridge, struct drm_encoder *encoder,
  
- 	anx6345->connector.polled = DRM_CONNECTOR_POLL_HPD;
+ 	drm_connector_helper_add(connector, &lvds_conn_helper_funcs);
  
-+	err = drm_connector_set_orientation_from_panel(&anx6345->connector,
-+						       anx6345->panel);
-+	if (err) {
-+		DRM_ERROR("Failed to set panel orientation: %d\n", err);
-+		goto connector_cleanup;
++	ret = drm_connector_set_orientation_from_panel(connector, lvds->panel);
++	if (ret < 0) {
++		drm_err(bridge->dev, "Failed to set panel orientation: %d\n", ret);
++		return ret;
 +	}
 +
- 	err = drm_connector_attach_encoder(&anx6345->connector,
- 					   encoder);
- 	if (err) {
+ 	ret = drm_connector_attach_encoder(connector, encoder);
+ 
+ 	return ret;
 
 -- 
 2.47.3
