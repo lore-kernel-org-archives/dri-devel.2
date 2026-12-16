@@ -2,55 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F089D606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1423A606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQ/IED5f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nk/aMWpG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 523731125BA;
-	Wed, 16 Dec 2026 08:51:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D8FD01125B9;
- Wed, 16 Dec 2026 08:51:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7015810E1C8;
+	Wed, 16 Dec 2026 08:53:40 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B7E811125BD
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:53:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 229CD612FA;
- Wed, 16 Dec 2026 08:51:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264601F01562;
- Wed, 16 Dec 2026 08:51:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 636954035C;
+ Wed, 16 Dec 2026 08:53:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D651F00936;
+ Wed, 16 Dec 2026 08:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797411091;
- bh=o4Q/r2QxNPqn/MojZ4bCJOZNG9npxJcqp4s3GnWpiEA=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=LQ/IED5fP2EYY4RBpF6IhVr3ZP8KMFfKfYgFo0dq+2fHZAEIXZFVlSfsiG1JIhvox
- 7UTtI4bSTdgYURX77lZ9F5F30+khJ0r8GL9rEY4ftK3YtLCWIw0KvPWjyj0fN0ZUZI
- Cvi5TQ72XZPFnGOrBWzz7+5f03prMY/mRnndKkaHAFzulboY+30UDV9r7ns5zpsUb8
- uswu8/gfW3c7yQj+KuvqFCJFX+s8SzIOI/30838a0efblLDnPoC1I3Lb3PkjbXphud
- J1RwOLxKOmoSIkbR3HaKHHAy8v1dV0dX1bPkdHf6a1wur5pPt3ldssxZm/ok6KU5Sp
- J8Od26WDyutnA==
-Date: Wed, 16 Dec 2026 09:51:28 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Roman Linev <admin@mswin.me>
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, 
- lumag@kernel.org, jonathan@marek.ca, freedreno@lists.freedesktop.org, 
- robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org,
- abhinav.kumar@linux.dev, 
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org, 
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Subject: Re: [PATCH v2 1/2] dt-bindings: display/msm: Fix SC8180X DSI PHY
- selection
-Message-ID: <20261216-resourceful-fat-ara-a2adee@quoll>
-References: <20261213102549.870390-1-admin@mswin.me>
- <20261215115827.1302369-1-admin@mswin.me>
- <20261215115827.1302369-2-admin@mswin.me>
+ s=k20260515; t=1797411214;
+ bh=7C5i73xf8OGHng+qeWAQ5JXu4+LgvAuzVTi8pEYpwac=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=nk/aMWpGs4oI92zxIf4j2WUdeYBQczTaylpXaLxxXw11FeQr6nUMwKWkV6wZPD6Cq
+ OrOBsvcg7sCjuYlC2ZqcUKACrZsafGN0t4daWLaY0MEI1hSpL4bFK4+PKiVc2aRZhq
+ 4vhBwIqwWvXqfwP5mvk3UyG4JhaRhK+Sb0oWSg7paVwaIrx+lDJmOqTwPd+s33ANy2
+ 27azO37ykbAz38+yCHUCWHEwbVenajLXy+4mjVQ0rqLvHNeXipbZReZ/eDpBQMt99N
+ dSvApHlTO7k8Y/OQEoTOWBSQtJGd8iITGxcFftdMzxjZCfmBc12RBnfETr/9YRfkVB
+ 2CVT6Zl+0cVTA==
+Message-ID: <sashiko-outbox-272571@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
+To: "Albert Esteve" <aesteve@redhat.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215115827.1302369-2-admin@mswin.me>
+Date: Wed, 16 Dec 2026 08:53:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,45 +51,132 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 02:58:26PM +0300, Roman Linev wrote:
-> The SC8180X MDSS binding requires the generic 7 nm DSI PHY compatible,
-> which selects the v4.1 configuration. The downstream SDMshrike display
-> description identifies both PHYs as v4.0. Using the v4.0 configuration
-> restored readable scanout on the Huawei MateBook E Go LTE.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] rust: drm: UB from uninitialized C buffer slice in
+  read_block_trampoline()
+- [Medium] rust: drm: Edid::from_raw_owned() is safe fn without unsafe
+  or INVARIANT
+- [Low] rust: drm: missing inline attribute on small and C-forwarding
+  Edid methods
+- [Low] rust: drm: horizontal ffi import in edid.rs violates vertical
+  import style
+--
 
-So was this ever working or not? Are the devices compatible? This will
-have impact on the DTS users.
+commit 916c478f05bade571c32501cb7f5f26810991d8d
+Author: Albert Esteve <aesteve@redhat.com>
 
-> 
-> Allow the existing SM8150 v4.0 PHY compatible and use it in both
-> examples. Keep the old value as deprecated for existing device trees.
-> The generic 7 nm PHY schema already describes both compatibles.
-> 
-> Fixes: fd5c9b3c99da ("dt-bindings: display/msm: describe MDSS on SC8180X")
-> Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
-> Signed-off-by: Roman Linev <admin@mswin.me>
-> ---
-> An OpenAI coding assistant compared the sources and prepared this
-> change after checking the DTS correction against the parent schema.
-> 
->  Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
+rust: drm: add EDID abstraction
 
+This commit adds a Rust Edid abstraction wrapping struct drm_edid with
+support for reading EDID blocks via I2C DDC or a custom block reader,
+and widens I2cAdapter::as_raw() visibility to pub(crate).
 
-Do not attach (thread) your patchsets to some other threads (unrelated
-or older versions). This buries them deep in the mailbox and might
-interfere with applying entire sets. See also:
-https://elixir.bootlin.com/linux/v6.16-rc2/source/Documentation/process/submitting-patches.rst#L830
+> diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
+> new file mode 100644
+> index 0000000000000..d536f9d6a504d
+> --- /dev/null
+> +++ b/rust/kernel/drm/edid.rs
+> @@ -0,0 +1,96 @@
 
-Best regards,
-Krzysztof
+[ ... ]
 
+> +use crate::{
+> +    bindings,
+> +    drm::connector::Connector,
+> +    error::Result,
+> +    ffi::{c_int, c_uint, c_void},
+> +    i2c,
+> +};
+
+[Severity: Low]
+The ffi import groups c_int, c_uint, and c_void on a single line rather
+than using the vertical import layout with one item per line and a
+trailing empty comment (//) as specified in
+Documentation/rust/coding-guidelines.rst.
+
+[ ... ]
+
+> +impl Edid {
+> +    /// Creates an owned instance from a raw pointer returned by the C E=
+DID
+> +    /// API, taking over its ownership. Returns `None` if `ptr` is NULL.
+> +    pub(crate) fn from_raw_owned(ptr: *const bindings::drm_edid) -> Opti=
+on<Self> {
+> +        NonNull::new(ptr.cast_mut()).map(Self)
+> +    }
+
+[Severity: Medium]
+Should Edid::from_raw_owned() be marked unsafe?
+
+It accepts an arbitrary raw pointer and wraps it in Edid, whose Drop
+implementation frees it via bindings::drm_edid_free().  Because it is a
+safe pub(crate) function, safe code in the kernel crate can pass a
+borrowed or duplicate pointer and trigger an invalid or double free.
+
+Marking it pub(crate) unsafe fn with a Safety section and adding an
+INVARIANT comment when constructing Self would uphold Edid's documented
+invariants.
+
+[ ... ]
+
+> +impl Drop for Edid {
+> +    fn drop(&mut self) {
+> +        // SAFETY: per the invariants, we own `self.0`.
+> +        unsafe { bindings::drm_edid_free(self.0.as_ptr()) };
+> +    }
+> +}
+
+[Severity: Low]
+Small and C-forwarding methods in kernel crate abstractions should carry
+#[inline] so they can be inlined across crate boundaries without LTO.
+Edid::from_raw_owned(), Edid::read_ddc(), Edid::read_custom(),
+Drop::drop(), and I2cAdapter::as_raw() in rust/kernel/i2c.rs omit it.
+
+> +
+> +unsafe extern "C" fn read_block_trampoline<R: EdidReadBlocks>(
+> +    ctx: *mut c_void,
+> +    buf: *mut u8,
+> +    block: c_uint,
+> +    len: usize,
+> +) -> c_int {
+> +    // SAFETY: `ctx` is the `&mut R` we passed in, valid for this synchr=
+onous
+> +    // call; `buf` is writable for `len` bytes per the C contract.
+> +    let reader =3D unsafe { &mut *(ctx as *mut R) };
+> +    let slice =3D unsafe { core::slice::from_raw_parts_mut(buf, len) };
+> +    match reader.read_block(slice, block) {
+> +        Ok(()) =3D> 0,
+> +        Err(e) =3D> e.to_errno(),
+> +    }
+> +}
+
+[Severity: High]
+Does core::slice::from_raw_parts_mut(buf, len) cause undefined behavior
+by creating a &mut [u8] over uninitialized kernel heap memory?
+
+In drivers/gpu/drm/drm_edid.c, _drm_do_get_edid() allocates and grows
+the EDID buffer with kmalloc() and krealloc() using GFP_KERNEL without
+__GFP_ZERO, then passes pointers into it to the read_block callback.
+
+Constructing &mut [u8] from uninitialized memory triggers immediate Rust
+undefined behavior on every hardware EDID read via Edid::read_custom(),
+and lets safe EdidReadBlocks::read_block() implementations read or leave
+behind uninitialized slab bytes.
+
+Zero-initializing buf with core::ptr::write_bytes(buf, 0, len) before
+building the slice, or taking &mut [MaybeUninit<u8>] in read_block() and
+ensuring full initialization before returning 0, would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm_bridge=
+_bindings-v1-0-6d6239c260c0@redhat.com?part=3D4
