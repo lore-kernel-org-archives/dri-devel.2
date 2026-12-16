@@ -2,95 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C0560A5BE1
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:32:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA302606A33C
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FHivxCJ+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hR3mNiFP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B93810EE93;
-	Wed, 16 Dec 2026 20:32:47 +0000 (UTC)
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com
- [209.85.128.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16AC310EA60
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:32:41 +0000 (UTC)
-Received: by mail-yw1-f176.google.com with SMTP id
- 00721157ae682-8b335eeb340so25516967b3.0
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 12:32:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797453160; cv=none;
- d=google.com; s=arc-20260327;
- b=NZ9uHnnw6WqHF2cJS04kwWJXU2iTYlTMdsbSkHthoj2xbfbTNbxfOJC1LvZWztnCvg
- UfsEQ4g4bhmRltof7ei1Z6XtSTwrfAm2uCF2ZOkYphDnpX5K8aOuYnvqthHMIT/Zj3b9
- MDEY+VANW4iMVWzWFmpJHGYOPbmw2I+ZBFVwRGTDcNpCaV6rywxirw9W50vUHMlIsdOx
- FWDXyqTM1sf5qyw4pUW8SN5btHGspMSSBWDFAplSLm7/RjPkFlJfSIyevZ2lAwpAv5Mf
- /eIKKoLf+u0F/AolSA8M8JlyFkdsadne0sq2gP47tZW6DHewgst84KXUWaELk3TkyDBu
- OZKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
- fh=bN3WHTlzXcVIr2RkgMpk3NXK/DwXOefqRaFpMbeYf7s=;
- b=q2MKg/TDH5HTgGvO+iOLtire0fw+wsXJse7PTAvu0SS4qU0oL9R+yPZe3wXxt1s75i
- /JT9cjMH/gbSXEJAsUrIbLbhUH1ojBJQ0DTEnxBSmJ8q6teDkRTQHKfokTpp6yIXs5hi
- IDU/vwoLkBNgT3DEbVy4WSUFv0uiML2PEDX0SwoC/T47+krj6RI5v/lEuvwoWmnD28lL
- KzRIV0PWaltu3TMCQq68W4CYERE9crGirdKKw+P2ow/At10iXGRvc7DmScr5XpYc82GI
- fT9NZ0GazScjWlrgLqi0MhTWW+5QgEiGDfEuoo5k9/ZIRuWl+cGKHGRVoGPBxF2kr8Pc
- Mhww==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797453160; x=1798057960; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
- b=FHivxCJ+0WYQtCnwhPvZVY0k+NUI0ZHPbCIklEtxRogV3qhzVXki8sGpQaLTLVOyAo
- hpyPdo4LxUwM3ZDcuxfaBm2LHeZqL/h2uGM0hXVhXGqrRpwc2UJzEInTo81Fg1F49DHg
- 9TH8vdXvhBLTq53voErsmS3mol6pDodJoKAqOOimMoCPBVy8uqZCUcqy9SXKqoJjzGYH
- VuNGAT+Z0u9FZJqjxLHvhEFfhEHNuE7efA0dI0jsKzucqo7J0KBkJ2WP2w4Oq+UDKjHj
- XctuvaHXUBS3mb5QioVWfRqECv9bbOt8E/aNVqd/pKoL7fjg51EjokwQUXK8d1j9DrmO
- ajWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797453160; x=1798057960;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
- b=f8kGtv+gLBntQa7J++v5xWaUGWPXZ15rOF1GYhFpiwj/8BHmNQwpGY/YgRKnFbb8LP
- ZyJeCV3lqEJz/bbaPBxf59EmDo7dvBS42uH4NbtooxqKXXw6lmo6gdWp5c1zcx5yxEFq
- LO9WAJ1XeDwolXgvigIMsy3TqVjm/SmRcI+UTDTzq7vR4LKDZoZEg4NvPmDxJmnaAdlh
- J/CLKauTG4k/tkOeyUygvdqhKpK8s9rQqvgOj9CBlvfnrCln0rbECCD44Qvjg4wjoNDL
- QDT0s6++THS7olpLgKPPp8/qWvoFAKPkwTMv791Mf78xYK3HLjAdkFg4QZ8E0ORuTA+c
- O0Bg==
-X-Gm-Message-State: AB4q+uHL4AHq5wXI4pbELvVlCdXE7E57+XNgKs7MiUW3XxmCWP5Zf7Q2
- 9HiH3t2+Fh+qqMcAZjdIPEiA36BGU0BbFMCGy9mmakzcNh3ocTBzaNIPwkN5li5hKl+sa/HqF5i
- DFSKRxi6XXY5kv21bwaAsh42FsFEMaJCDnK2eLrI=
-X-Gm-Gg: AZFdTZdTF+wZCm4rshInlbxT8JVn23zmNkui1AZwbAomBYNxopoyNmuyCQw/9ejh8gR
- AYJdzL3fjJgfT7wPYjKwcMz55bWSaHcB3/qIZUwCDyCgoXQJFfMbEoMAWFsGKxxN4jpRWASeOmt
- yncWybmFnuG95Nyi8LbW04535IjiZIcqaLrmOS+3iUBkv2G0JY7WULkNeih1i7ppE7bY/gLBgRl
- kz2nvKOHuNTH/tE+O631daTgs6CFwaPiWfeOv78CzQgksbO04zrGmToqbJutAG6HDR4n9HZtSHg
- Gd/43NwM6s39gqkRhB3eyKUczTz9v+FYjPNVCCF6BrXW2hOfoZ2qWa4I8XbAOgJ0D/TtCp3603z
- 0svNA0l6pQ6lsEKawuoC9qHnuM4d9lwoSFZe5j3xqfQweL6tvCvAl1CTRlG21B+noQOo6siFzYx
- 6sPYi7ZgeFxsRI+sZseFjEGkZK6Y3eAYWXTLUt
-X-Received: by 2002:a05:690c:a858:20b0:8b7:c136:fa9b with SMTP id
- 00721157ae682-8b7c1370675mr7809257b3.79.1797453160001; Wed, 16 Dec 2026
- 12:32:40 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 59A9310EECA;
+	Wed, 16 Dec 2026 20:42:22 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 990C310E9FB;
+ Wed, 16 Dec 2026 20:42:15 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id CC40961DED;
+ Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593561F01562;
+ Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797453734;
+ bh=pEFhtPcwL1fcEn/uku3KClg/6subq98kj3jGyV55Tbw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=hR3mNiFPY4WEjT/myzVUuiQMXmaBvu7lxPqu3ZjNsZLN8TrcnhqwHe7wu86ObP9DT
+ sy9cL8l/5ublavZK3dViFbICs4QK9dFQqe8CoXboqRuRhG1Y4z9PIbZpxLw5Rc72E5
+ Ifia1ki+a6Lm36FkQSopeC7fNy8Rlqko8XQqe+BVb4MDsa7jGMX31z/Z0ZcwS0dUG7
+ M75l3ljbr9VpucpSFvxLGexXw6YDPdwZ4jWeBXrxqCF08jzjsQF2OzDBCjQwbKs5Zh
+ giPdSaKDZSO2SAqdehFjqv1EW5NNZ7OvtkyRWWffRBGpz2nH2aje2SB76AXuqKK4Gq
+ b94aj+SXcwOBg==
+Message-ID: <sashiko-outbox-273844@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 4/8] drm/amdgpu: don't read VRAM of a powered down
+ device for the devcoredump
+To: "Matt Turner" <mattst88@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ media-ci@linuxtv.org
+In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-4-e74b556769ce@gmail.com>
+References: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
+ <20261216-amdgpu-devcoredump-fixes-v7-4-e74b556769ce@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216-drm-print-rd-mostly-v2-0-64906b347d03@gmail.com>
- <20261216-drm-print-rd-mostly-v2-2-64906b347d03@gmail.com>
- <sashiko-outbox-273787@kernel.org>
-In-Reply-To: <sashiko-outbox-273787@kernel.org>
-From: jim.cromie@gmail.com
-Date: Wed, 16 Dec 2026 13:32:11 -0700
-X-Gm-Features: Aa3M54rtFSfpqbFRBfSyABQQlH2ZGtgMLOEAZXHehJhU1cHkbKVGwsl8QFZqYgk
-Message-ID: <CAJfuBxwi-NWhprhnFTjL_Mz9TAoUDeQdnU2ZU8196p+GBmk=sQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] drm/print,
- dyndbg: restore __drm_debug to uint from ulong
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 20:42:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,31 +52,168 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 12:57=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> >  #if !defined(CONFIG_DRM_USE_DYNAMIC_DEBUG)
-> > -module_param_named(debug, __drm_debug, ulong, 0600);
-> > +module_param_named(debug, __drm_debug, uint, 0600);
->
-> [Severity: Low]
-> Should this patch also document drm.debug in
-> Documentation/admin-guide/kernel-parameters.txt?
->
-> This changes the drm.debug parameter from ulong to uint when
-> CONFIG_DRM_USE_DYNAMIC_DEBUG is disabled.  Because kernel-parameters.txt
-> already has a drm.edid_firmware entry for the drm module, drm.debug shoul=
-d
-> be documented there too (format, behavior, and applicable architectures).
->
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amdgpu: TOCTOU and missing loop recheck on no_hw_access
+  in devcoredump
+- [Low] drm/amdgpu: unannotated concurrent writes to adev->in_suspend
+--
 
-drm.debug is documented via MODULE_PARM_DESC (and DRM is tristate);
+commit 1f0767b7fc5cc48c7a764bcdcf9b4de1fe323987
+Author: Matt Turner <mattst88@gmail.com>
 
-IIUC, kernel-parameters.txt is primarily for builtins
+drm/amdgpu: don't read VRAM of a powered down device for the devcoredump
+
+This commit prevents the devcoredump worker from reading VRAM when
+no_hw_access is set, holds a runtime PM reference during VRAM reads, and
+adds coredump_vram_lock to synchronize with system suspend.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
+pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> index 539607a51ad67..5dbc20985a006 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+
+[ ... ]
+
+> @@ -338,12 +342,40 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  			struct amdgpu_device *bo_adev =3D
+>  				amdgpu_ttm_adev(abo->tbo.bdev);
+>  			struct amdgpu_res_cursor cursor;
+> -			int idx;
+> +			bool aborted =3D false;
+> +			int idx, pm;
+> =20
+>  			/* The aperture path doesn't check for unplug itself. */
+>  			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
+>  				break;
+> =20
+> +			/*
+> +			 * A failed resume sets no_hw_access without
+> +			 * unplugging the device.
+> +			 */
+> +			if (bo_adev->no_hw_access) {
+> +				drm_dev_exit(idx);
+> +				break;
+> +			}
+> +
+> +			/*
+> +			 * Without CONFIG_PM this always returns -EINVAL. With
+> +			 * it, -EINVAL means system suspend has disabled runtime
+> +			 * PM.
+> +			 */
+> +			pm =3D pm_runtime_get_if_active(bo_adev->dev);
+> +			if (!pm || (pm < 0 && IS_ENABLED(CONFIG_PM))) {
+> +				drm_dev_exit(idx);
+> +				break;
+> +			}
+> +
+> +			/*
+> +			 * The PM reference doesn't cover system suspend, which
+> +			 * disables runtime PM only after the IPs are suspended.
+> +			 * amdgpu_coredump_suspend() waits for the reads
+> +			 * instead.
+> +			 */
+> +			mutex_lock(&bo_adev->coredump_vram_lock);
+>  			off =3D 0;
+>  			amdgpu_res_first(abo->tbo.resource, offset, size,
+>  					 &cursor);
+> @@ -355,15 +387,23 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  				 */
+>  				u64 len =3D min_t(u64, cursor.size, SZ_4K);
+> =20
+> +				if (READ_ONCE(bo_adev->in_suspend)) {
+> +					aborted =3D true;
+> +					break;
+> +				}
+> +
+>  				amdgpu_devcoredump_read_vram(bo_adev, cursor.start,
+>  							     &ib_content[off], len);
+>  				off +=3D len / 4;
+>  				amdgpu_res_next(&cursor, len);
+>  				cond_resched();
+>  			}
+
+[Severity: Medium]
+Can bo_adev->no_hw_access become true after the single check above, letting
+amdgpu_devcoredump_read_vram() read from an absent or PCIe-frozen device?
+
+bo_adev->no_hw_access is checked once before taking the runtime PM reference
+and coredump_vram_lock, and is never rechecked inside the 4 KiB read loop:
+
+CPU0 (kworker)                        CPU1 (suspend/resume)
+amdgpu_devcoredump_print_ibs()
+  if (bo_adev->no_hw_access) /*false*/
+  <preempted>
+                                      amdgpu_device_suspend()
+                                      ...
+                                      amdgpu_pmops_resume()
+                                        if (!pci_device_is_present(...))
+                                          adev->no_hw_access =3D true
+                                        amdgpu_device_resume()
+                                          adev->in_suspend =3D false
+  pm_runtime_get_if_active(...)
+  mutex_lock(&bo_adev->coredump_vram_lock)
+  amdgpu_devcoredump_read_vram(...)   <-- reads absent device VRAM
+
+Mid-loop transitions have the same gap: amdgpu_pci_error_detected() sets
+no_hw_access =3D true on a PCIe DPC/AER frozen channel without setting
+in_suspend or taking coredump_vram_lock.
+
+Because amdgpu_device_aper_access() does not check no_hw_access, issuing
+HDP invalidations and BAR0 memcpy_fromio() reads against an absent or
+frozen device can fill the coredump with 0xffffffff garbage, trigger PCIe
+completer aborts, or cause platform-dependent machine checks.
+
+The plain unlocked read of bo_adev->no_hw_access also races with concurrent
+plain writes under KCSAN.  Checking READ_ONCE(bo_adev->no_hw_access) inside
+the per-chunk loop (or in amdgpu_device_aper_access()) would close both
+windows.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index ba41776184dde..1a004d50cede4 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> @@ -4671,6 +4671,7 @@ int amdgpu_device_suspend(struct drm_device *dev, b=
+ool notify_clients)
+>  	amdgpu_vm_flush_entities(adev);
+> =20
+>  	adev->in_suspend =3D true;
+> +	amdgpu_coredump_suspend(adev);
+> =20
+>  	if (amdgpu_sriov_vf(adev)) {
+>  		if (!adev->in_runpm)
+
+[Severity: Low]
+Should writes to adev->in_suspend use WRITE_ONCE() and release-acquire
+ordering now that amdgpu_devcoredump_print_ibs() reads it concurrently with
+READ_ONCE()?
+
+amdgpu_device_suspend() sets adev->in_suspend =3D true with a plain store
+before acquiring coredump_vram_lock in amdgpu_coredump_suspend(), while the
+worker polls READ_ONCE(bo_adev->in_suspend) under that lock.  That
+concurrent plain store against READ_ONCE() is a KCSAN data race.
+
+The clearing paths in amdgpu_device_resume() (after device_resume_early()
+re-enables runtime PM) and in amdgpu_device_suspend() error unwind also use
+plain stores without coredump_vram_lock.
+
+Without smp_store_release() paired with smp_load_acquire() (or taking
+coredump_vram_lock), prior resume or unwind writes are not ordered before
+the worker observes in_suspend as false on weakly ordered architectures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-amdgpu-dev=
+coredump-fixes-v7-0-e74b556769ce@gmail.com?part=3D4
