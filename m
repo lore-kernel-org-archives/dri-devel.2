@@ -2,71 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0856606A32D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:01:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6AB606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=gwbutT0Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B7DF1124F9;
-	Wed, 16 Dec 2026 10:01:23 +0000 (UTC)
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B928A1124F9
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:01:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
- s=altu2504; t=1797415200;
- bh=NBYenWHYHsZwLdzYuanrk2tMkjgcJoTVrZwqemEISzE=;
- h=From:Date:Subject:MIME-Version:Message-Id:To;
- b=gwbutT0ZosJ/Dc/pxdIKAopcJCW5LP2C2uEdHzdsPQtn9an11Et1eLx1w2AmYRCna
- 4bhLr5duLzsf+E5nYbameWE51v3rdVG9UtUDILzGnMrnk89xmeDbi7G4Zdo5IYUXrL
- A9TSPVaB8WJ8t31xPC9yQcB6JoZBXXpWisB2yTtA=
-X-QQ-mid: esmtpsz11t1797415198t364a4b63
-X-QQ-Originating-IP: EXyJrtVpKrCRVsYh+95yEYkQhkjFHSbnO1cvxn+novQ=
-Received: from [127.0.1.1] ( [58.22.7.114]) by bizesmtp.qq.com (ESMTP) with 
- id ; Wed, 16 Dec 2026 17:59:56 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2416611850065881258
-From: Chaoyi Chen <kernel@airkyi.com>
-Date: Wed, 16 Dec 2026 17:59:55 +0800
-Subject: [PATCH] drm/rockchip: vop2: Fix gamma LUT update on rk3576
+	by gabe.freedesktop.org (Postfix) with ESMTP id 21E1E1126A8;
+	Wed, 16 Dec 2026 10:01:32 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E4B4C1126A8;
+ Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 8AA1042CEC;
+ Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2F11F00936;
+ Wed, 16 Dec 2026 10:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797415285;
+ bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
+ h=Subject:From:To:Cc:In-Reply-To:References:Date;
+ b=SaCS9MVMdD12Eo6YRhRnQnHJ8APQKedYb7uTvsYkls2p1PvculyEMw/6Q2byDmNkl
+ sVPydHhShK/nH5taKJUFI3fCBxOlsCEGG3d4cyX/dlapxJlbTzo1aVuotLJHRdexBC
+ vz/bFWhpJh5jYfG+Y1hVXG4rQWoLOSKmEY9XPEF/a7/LUU3e/tdnXDeJ+/Wy60LQo0
+ x1EgHFyqq/++n4vGNZofOL7w0ZkwMRH/DxcJFEQvseYcKOwWViLp/hLt33mfGT4Q66
+ 076TL5VtLGlHBEKXbzrfJMtQBYtXRropwLs94FxrjWRWGs5gYH/QWY/HxrBKKAyfUa
+ p0UP0Ha+qo4TQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-rk3576-gamma-v1-1-79504fa23ac5@rock-chips.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mz3aJsY1NzM930xNzcRF1jA3PTZAtjwyRjQ0sloJaCotS0zAqwcdG
- xEH5xaVJWanIJyAyl2loA3kjzaXAAAAA=
-X-Change-ID: 20261216-rk3576-gamma-3075c831b319
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+Subject: Re: [PATCH v3 1/6] dt-bindings: gpu: nvidia,gk20a: Require the
+ fuse clock
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>
-X-Mailer: b4 0.16.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MMnP0fEUKo/hf9P41wr8EK/Dj2qZa8TWsX0iQGHlWyEVM7oEzopiQJpw
- TzJWyDQvcCHycnbOut4feNtaBZZ88sAjzv687uO5oS5SqoQuAey7iIdaE6erCcFudoVXy4X
- Zc7m6FYFwKbLztPlyBA3v0JuxEDPBwWbuePMKt6oKyvbmtUUjrOdG0s5DKJRBxfMybwrNci
- Z2Tgwo0Ywj5dFruvgZy3fEG3irTyWIbvsMoVBxT2t5f9UcukASf27LLHuXlk2I7GcQ6JRDQ
- UsRpPCYH5ioDF3XSp/sKF54I0XmGogTUCtHm+4BKa1K+sjTdjKCYklR83zp0z+N2Nu50EiO
- KictYw9jV2erLNBkfs6egHQIIdej74QmEdN60p34wYGt2yGONE6olAVSBsHXI0e4014uwi9
- bAdaIKBzhw2f/tOW2hY0dx5vglch+vVYjWdxbfJe6tV6Q9PVMEYrrhMbUAt9yG6ACQL6kQU
- CRLMXWf2oWNCbGqvqgBGVJKVbK5Ed5WHylM0StLVW2S+ZM4+uZd7MOuRjGZKA/Kb6HBBRx0
- NaPvxVzlmyyX6Ydb4w5wMKSIlkXBfkb4dIimchaBXYAeYKwkMfx4Z74hEp24LVIK1sB6SPR
- 11/W1D1fUBRfCQIKTJdeL/d0yxieOE9KfbgH0rV1ymwZlZYDIMB+LNMZVo15R5g9vNR5zqW
- oMJfnMJJtQTOJtf2xg+hxbIGv9MHSBMZYLph7u8DhMdUm9JIK4fqIlmpduNa80JrTnrM5GM
- 3jFJTv7L1rFSTXwqQ7eHITa5sxQWQDf/IHjhmDd+CnrAFxSRF9gNLvnIC5Lcftvbuz+61S4
- giqG9CBA9r+BuqeB7+9VtMzRRmXJLrhCB8am1H0+5vh8eHxfcIvf13yVjKoS6WgH7qc+mYX
- 5vEDzZ9wrO8cmDCILtrKAMpJ113jKnVSudlcy4XH8oXXUajmYbSLVB+lCiybQMdn4d3Aeq+
- obtntMidk2rjsC10e3PkIKM29EysMdParQQFICkdZcM7TiYbbg3bkJpyO
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
+ <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+Date: Wed, 16 Dec 2026 11:01:22 +0100
+Message-Id: <179741528213.27955.6364819737692268504.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,54 +66,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
+> From: Sasha Levin <sashal@kernel.org>
+> 
+> The GM20B on Tegra210 often fails to initialize unless the fuse clock
+> is running while the GPU is powered, and the GPUs on the other Tegra
+> generations are expected to have the same requirement. Tegra194 already
+> describes the fuse clock for its GV11B.
+> 
+> Make the fuse clock required for all of them, and list the exact clocks
+> for each GPU instead of allowing either the reference or the fuse clock
+> as the third one: GM20B takes the fuse clock after its reference clock,
+> the others take it after the GPU and power clocks.
+> 
+> The nouveau driver keeps treating the fuse clock as optional, so device
+> trees that lack it continue to work as before.
+> 
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+> ---
+>  .../devicetree/bindings/gpu/nvidia,gk20a.yaml      | 54 +++++++++++++++++-----
+>  1 file changed, 42 insertions(+), 12 deletions(-)
 
-On rk3576, LUT_PORT_SEL register has a write mask, so we need to set
-it at the same time when writing.
-
-Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
-Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
----
-It seems KDE Plasma likes to use an Identity LUT on my machine,
-which would cause incorrect color output before this patch.
-
-Sorry I didn't catch this earlier.
----
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index 76d151b8bc52..704537aa9d24 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -1615,8 +1615,12 @@ static void vop2_crtc_atomic_set_gamma_seamless(struct vop2 *vop2,
- 						struct vop2_video_port *vp,
- 						struct drm_crtc *crtc)
- {
--	vop2_writel(vop2, RK3568_LUT_PORT_SEL,
--		    FIELD_PREP(RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL, vp->id));
-+	u32 sel = FIELD_PREP(RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL, vp->id);
-+
-+	if (vop2->version == VOP_VERSION_RK3576)
-+		sel |= RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL << 16;
-+
-+	vop2_writel(vop2, RK3568_LUT_PORT_SEL, sel);
- 	vop2_vp_dsp_lut_enable(vp);
- 	vop2_crtc_write_gamma_lut(vop2, crtc);
- 	vop2_vp_dsp_lut_update_enable(vp);
-
----
-base-commit: a9083f011185065cf8a5118ee16750175cf130a3
-change-id: 20261216-rk3576-gamma-3075c831b319
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
---  
-Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
