@@ -2,58 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8D2606A327
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CD2606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WY9Vh/06
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYyv5qs3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 216961125E1;
-	Wed, 16 Dec 2026 09:06:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A281010E918;
+	Wed, 16 Dec 2026 09:07:48 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F3B21125DE
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 09:06:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F079310E918;
+ Wed, 16 Dec 2026 09:07:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4680D40349;
- Wed, 16 Dec 2026 09:06:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990231F01566;
- Wed, 16 Dec 2026 09:06:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9398C408D7;
+ Wed, 16 Dec 2026 09:07:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0C71F00936;
+ Wed, 16 Dec 2026 09:07:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797411963;
- bh=7k5Tn8oD/O5kexm1S/7fGtxg+jWROx7HuEoZIo2lVuI=;
+ s=k20260515; t=1797412062;
+ bh=fAGcR9qjWk+nsJEsa8Dw96xNRaYzepJjMtOyYtVEXrs=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=WY9Vh/06kLDFdLul/GuoeYRtErvDfHlP5H3X8Gs64dHr20j7pbqyomiicmoYHBsTM
- fK0Fn3r7p4Sc+NHT3BnmYXwrER4+kZDhzfbvA6TgPGmP+DypGOtwERz6XhllXQIDpn
- RA1KykLH6dE+iaGh4dKrMQZgrKu/AomkGE/bgEWc4Ky5rF941fphTx77CWYCHtbDRs
- wb8dUs50i6O1kJpqnLSWRiX439pVd9B4gCFyLHd8QhRnVUlrktzTv/qrsgTlLDXS2n
- u8/AafvsCbHUkUpf0Uaxr9iOL62wCEB7Ormut++obMUFROutLuKcf9OgHmg9ToSn5G
- WAH/mbB+AVPGg==
-Date: Wed, 16 Dec 2026 10:06:00 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Albert Esteve <aesteve@redhat.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>,
- =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
- Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
- rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 1/7] rust: of: add Node type
-Message-ID: <ayJUJtU-BgbDzyQd@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
+ b=hYyv5qs3BXVbjKTyww7ovFzLGDYT7lv73sbf81dApnO6SuJCkbx0AMtw8GsLy2lp6
+ oYC6jXCetvNfVEk6R/b767IVI5sECnlQYBoXl00vx8Lzvi0TuHhUUaKMIDn5MkGnsx
+ lPJ1volX7rqg6wqmE6ClyIkElyvVJR45/MZ2zupfAd7YLgNjaPUAT2D2Z9MAbCMCOw
+ it/wj4IAz5VWnW0dntBKKJ7wTdVjFcOtGp3/24ADYK9r0fQJEMqQHUm2Oz3zIFlDd1
+ 3yZoBF1XlvE2aI6QUxsM/gbDv0OyralZZeUJLR44hpdXc5QAvo7nVcn0Z1RHJauu9Z
+ 30dpa9/OX5I+w==
+Date: Wed, 16 Dec 2026 10:07:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Jordan Crouse <jordan@cosmicpenguin.net>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Taniya Das <taniya.das@oss.qualcomm.com>,
+ Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, 
+ Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
+ fallback
+Message-ID: <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
+ <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
- protocol="application/pgp-signature"; boundary="5nn5psm5abmw7fza"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
+In-Reply-To: <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,47 +82,26 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 15, 2026 at 08:37:02PM +0200, Abel Vesa wrote:
+> On 26-12-15 19:00:36, Akhil P Oommen wrote:
+> > From: Taniya Das <taniya.das@oss.qualcomm.com>
+> > 
+> > Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
+> > Kaanapali fallback compatible so the node is bound only by the
+> > Hawi-specific driver descriptor.
+> > 
+> > Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
+> > Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> > Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+> 
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> 
 
---5nn5psm5abmw7fza
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/7] rust: of: add Node type
-MIME-Version: 1.0
+Commimt msg is not sufficient to justify broken bisectability and users
+of the DTS (including CURRENT user, so the branch where this is going to
+be applied). Please do not accept such compatible renames with such poor
+explanations.
 
-Hi,
+Best regards,
+Krzysztof
 
-On Wed, Dec 16, 2026 at 09:44:19AM +0100, Albert Esteve wrote:
-> Add a Rust abstraction for `struct device_node`, the device
-> tree node type.
->=20
-> `Node` wraps `struct device_node` type pointer and implements
-> `AlwaysRefCounted`, allowing owned references to device
-> tree nodes to be held. To do so, add C helpers to make
-> them always accessible from Rust bindings, independently
-> from the configuration.
->=20
-> This abstraction is needed for subsequent patches, in particular
-> for creating drm_bridge instances from a device's node.
->=20
-> Signed-off-by: Albert Esteve <aesteve@redhat.com>
-
-The best practice right now is to use fwnodes and they already have a
-binding. If we're going to build a safe abstraction over bridges, it
-might be best to skip device_node entirely?
-
-Maxime
-
---5nn5psm5abmw7fza
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJUdwAKCRAnX84Zoj2+
-dp+UAX9DNF6zTwSEVZPnfMPdHEdNcSyC4PDPYcV+UY5Tu/fvS0qzymmWtHPxKsJ1
-DOwUhvYBgIB8Sla0dwjEHCDQ1gKkubUASd+fbQ2YTc9CDH7LnD8MMdgqZhPWmzRZ
-O4soGg+fPg==
-=Owmt
------END PGP SIGNATURE-----
-
---5nn5psm5abmw7fza--
