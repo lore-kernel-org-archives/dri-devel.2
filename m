@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03D1606A333
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54696606A31D
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 06:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQ8zGQjP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQJ5NRDv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4C7D110E060;
-	Wed, 16 Dec 2026 06:12:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B5DB710E492;
+	Wed, 16 Dec 2026 06:13:08 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16CFA10E060;
- Wed, 16 Dec 2026 06:12:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A6A410E322;
+ Wed, 16 Dec 2026 06:13:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 808E960D24;
- Wed, 16 Dec 2026 06:12:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD31F01568;
- Wed, 16 Dec 2026 06:12:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0050960E18;
+ Wed, 16 Dec 2026 06:13:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903751F00936;
+ Wed, 16 Dec 2026 06:13:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797401529;
- bh=jslrw46dgjz/doJ3HDZN5GBiUewerDvJlkIFCsAjtiQ=;
+ s=k20260515; t=1797401581;
+ bh=EnPGXcV0p0jUV2ZhQ5HeZVp84uBILYQyED4ehydokfs=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QQ8zGQjPvwbLSdc6y8wiA5J5J8P6QyyCtquwtbibnURfFxs4S6kYdrAbookWnMxYA
- sWsNOA/TTnBfua1ogQTmWcpEjoOF02T7V1B8ADZZwFTjzikmJR/wimMSjfgxpcNpVv
- CiHBPyGpyZp0DwsWD7zulU8gV9gXInxDgJYDHciPScZ2L7vxsZt5Hp/zRELy7FlbSC
- n7pL1kkzvAVC9Ym2B6Gkfq0D609VNf98sdlt7U3yQS3tcf9jgS+eeKMlaRr8o3/kV4
- iaiRs2DeW8TaokiK9EsfiLI5Bli1eJBuSphk86qchtIRGQKsnZ3LyyY9IN7DIVPi/p
- g25H/5e9ffl1A==
-Message-ID: <sashiko-outbox-272268@kernel.org>
+ b=WQJ5NRDvT5RDEmrPf4uPmjxXbYpESBG2eXuDK/CKnVKiUZTepNldC3cI/gSrqJ1Qg
+ DNNO1RNK9HlZFr8C64ZppVc7pqVA35yVd9wwsAQC2nnHaosQEMC+HRx4NnX9N5mE4v
+ cyA9vNlUZcPD8Cs+f3rJoGqUxAgblUmI9T7ivpOk9RWrOqW3AIESQxklaObttpEtCI
+ cuQ6iI/Tx1JDVxKPFWq3ZeZAI+8D30mIY6tz8pQc9LSwxQ8OddR9ZkyfV1x/Gfk4fV
+ Xr344+5r56dAx1r+jLdsXl1sRinp+qdEx9xBZqkuNXAZnE5btVfsFp3rbrTVhdjB1I
+ zSLQbsGQPMTOw==
+Message-ID: <sashiko-outbox-272270@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 08/29] drm/ttm: Add ttm_bo_defrag()
+Subject: Re: [PATCH v9 20/29] drm/xe: Don't DMA map tt pages after device
+ unplug
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-9-matthew.brost@intel.com>
+In-Reply-To: <20261216054429.1443990-21-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-9-matthew.brost@intel.com>
+ <20261216054429.1443990-21-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:12:08 +0000
+Date: Wed, 16 Dec 2026 06:13:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,92 +62,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/ttm: ttm_tt_defrag() drains prealloc and runs
-  ttm_pool_free() under resv
-- [Low] drm/ttm: misplaced
-  EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate)
+- [High] drm/xe: xe_bo_move() exempts imported dma-bufs from post-unplug
+  TT guard
+- [Medium] drm/xe: xe_bo_move() eviction exemption permits post-remove
+  TT DMA maps
 --
 
-commit 4a9d74825556f1d779ebd8424db28a1e7d89287b
+commit d6489da56c0f0b3b426e266caf0640f1c97ef455
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/ttm: Add ttm_bo_defrag()
+drm/xe: Don't DMA map tt pages after device unplug
 
-This commit adds ttm_bo_defrag() and supporting ttm_tt and ttm_pool helpers
-to re-back buffer objects with beneficial-order pages from a preallocated
-pool while borrowing unchanged chunks from the old tt.
+This commit rejects non-eviction moves into XE_PL_TT in xe_bo_move() once
+the DRM device is unplugged, while exempting evictions, temporary
+VRAM-to-TT hops, and imported ttm_bo_type_sg BOs.
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
-> index 748f67995097f..2985c39846b20 100644
-> --- a/drivers/gpu/drm/ttm/ttm_tt.c
-> +++ b/drivers/gpu/drm/ttm/ttm_tt.c
-
-[ ... ]
-
-> @@ -441,15 +455,116 @@ void ttm_tt_unpopulate(struct ttm_device *bdev, st=
-ruct ttm_tt *ttm)
-
-[ ... ]
-
-> +	ret =3D ttm_pool_defrag_alloc(pool, ttm, src, pp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ttm->nr_unowned_pages =3D ttm->num_pages -
-> +		((pgoff_t)(pp->used - used) << pp->order);
-> +	ttm->page_flags |=3D TTM_TT_FLAG_PRIV_POPULATED;
-> +	ttm_tt_charge(bdev, ttm, ttm_tt_owned_pages(ttm));
-> +
-> +	/*
-> +	 * Defragmentation is opportunistic: rather than swapping out other
-> +	 * buffer objects to make room for the new chunks, give up.
-> +	 */
-> +	if (!(ttm->page_flags & TTM_TT_FLAG_EXTERNAL) &&
-> +	    (atomic_long_read(&ttm_pages_allocated) > ttm_pages_limit ||
-> +	     atomic_long_read(&ttm_dma32_pages_allocated) >
-> +	     ttm_dma32_pages_limit)) {
-> +		ttm_tt_defrag_abort(bdev, ttm, src, pp);
-> +		return -ENOMEM;
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index 3602d33e24a8e..892e995b0e54c 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -1865,6 +1865,25 @@ static int xe_bo_move(struct ttm_buffer_object *tt=
+m_bo, bool evict,
+>  		return 0;
 >  	}
+> =20
+> +	/*
+> +	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
+> +	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
+> +	 * create new ones, e.g. when an exported dma-buf moved out to system
+> +	 * is migrated back to TT by begin_cpu_access(): such a mapping would
+> +	 * outlive the device's IOMMU group and crash on unmap. Evictions are
+> +	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
+> +	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
+> +	 * the final TT -> SYSTEM pass drops it again. So is the temporary hop
+> +	 * through TT when such an eviction goes VRAM -> SYSTEM because TT is
+> +	 * over its limit, which TTM does not flag as an eviction.
+> +	 */
+> +	if (ttm_bo->type !=3D ttm_bo_type_sg && new_mem->mem_type =3D=3D XE_PL_=
+TT &&
+> +	    !evict &&
+> +	    !(mem_type_is_vram(old_mem_type) &&
+> +	      (new_mem->placement & TTM_PL_FLAG_TEMPORARY)) &&
+> +	    drm_dev_is_unplugged(&xe->drm))
+> +		return -ENODEV;
+
+[Severity: High]
+Should imported dma-bufs (ttm_bo_type_sg) also be rejected here instead of
+exempted?
+
+During xe_bo_pci_dev_remove_all(), evicting an imported dma-buf to
+XE_PL_SYSTEM calls xe_bo_move_notify() -> xe_bo_trigger_rebind(), queueing
+preempt_rebind_work_func() for LR VMs.  That worker runs without
+drm_dev_enter() and re-validates the imported BO back into XE_PL_TT.
+
+Because ttm_bo->type =3D=3D ttm_bo_type_sg bypasses this check, xe_bo_move()
+proceeds to xe_bo_move_dmabuf() and calls dma_buf_map_sgt() on the unplugged
+device.  That creates a DMA mapping outliving the PCI device's IOMMU group,
+causing a NULL pointer dereference on map or in dma_buf_unmap_sgt().
 
 [Severity: Medium]
-Can ttm_tt_defrag() check the remaining headroom against ttm_pages_limit
-and ttm_dma32_pages_limit before consuming chunks from pp?
+Can the !evict exemption still allow new TT DMA mappings after
+xe_bo_pci_dev_remove_all() has finished?
 
-Near the global page limit, ttm_pool_defrag_alloc() consumes all available
-chunks from pp first and then fails the whole pass with -ENOMEM instead of
-doing a partial upgrade within the remaining headroom.  This also drains
-pp->used, wasting preallocated chunks for any remaining BOs in the pass.
+If an exported VRAM BO is P2P-pinned via xe_dma_buf_pin() during device
+removal, ttm_resource_manager_evict_all() skips it as unevictable.  After
+xe_pci_remove() finishes and devm runs xe_migrate_fini(), xe_dma_buf_unpin()
+can return that BO to the VRAM LRU.
 
-Both this abort path and a bdev->funcs->defrag() failure in ttm_bo_defrag()
-run ttm_tt_defrag_abort() -> ttm_pool_free() under bo->base.resv.  That
-unmaps DMA, re-zeroes already-zeroed WC/UC pages in ttm_pool_type_give(),
-and can trigger ttm_pool_shrink() -> set_pages_wb() TLB shootdowns.
+A later P2P xe_dma_buf_map() on another exported BO lacks a drm_dev_enter()
+guard while the VRAM manager remains active until final drm_device release,
+so VRAM pressure can evict the first BO.  xe_evict_flags() routes it to
+XE_PL_TT, bypassing this guard with no removal pass left to drop the map.
 
-Capping the upgrade count to the remaining headroom beforehand and rolling
-back pp->used for untouched chunks on pre-defrag aborts would allow partial
-upgrades and keep teardown outside bo->base.resv.
-
-[ ... ]
-
-> +void ttm_tt_defrag_abort(struct ttm_device *bdev, struct ttm_tt *ttm,
-> +			 struct ttm_tt *src, struct ttm_pool_prealloc *pp)
-> +{
-> +	ttm_tt_charge(bdev, ttm, -(long)ttm_tt_owned_pages(ttm));
-> +	ttm_pool_defrag_disown(ttm, src);
-> +	ttm_pool_free(pp->pool, ttm);
-> +
->  	ttm->page_flags &=3D ~TTM_TT_FLAG_PRIV_POPULATED;
->  	ttm->nr_suboptimal_pages =3D 0;
-> +	ttm->nr_unowned_pages =3D 0;
->  }
->  EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate);
-
-[Severity: Low]
-EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate) ended up attached to
-ttm_tt_defrag_abort() after the new defrag helpers were inserted above it.
-It should stay directly below ttm_tt_unpopulate().
+That reaches xe_tt_map_sg() and xe_migrate_copy() on the removed device,
+risking a NULL IOMMU group dereference or use-after-free.  Scoping the
+eviction exemption to xe_bo_pci_dev_remove_all() would prevent post-removal
+evictions into TT.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D8
+990-1-matthew.brost@intel.com?part=3D20
