@@ -2,80 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F13606A32D
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CF9606A331
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cSRQU7w2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUO6rjtR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 65E161125A9;
-	Wed, 16 Dec 2026 08:46:34 +0000 (UTC)
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
- [209.85.216.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E15261125A9
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:46:27 +0000 (UTC)
-Received: by mail-pj1-f41.google.com with SMTP id
- 98e67ed59e1d1-3b542b4d7bcso742804a91.0
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:46:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=chromium.org; s=google; t=1797410787; x=1798015587;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
- b=cSRQU7w2F/jfgva37B/9CP4kAAFJcA5Itv9xhIsLguvN9i+602yiJ3MWxo8gOtuGbo
- AD18tWLeW63Xv8QsV4D69f9y6CobR1IsjM+osGa7AksV22VcQEUUOqyBGsbJXIZLJ9KQ
- 6lUMulucHY/yOdAz9581YNrTiVaVKkDOmAx5Q=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797410787; x=1798015587;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
- b=zrOCAPCAaXUajnp7DKLnxLnvPh4r4StqvsCowyAE9DulD9DXeifEu8XnusSvOion0G
- 7smiCeKz6OM26/YMqYTURlwf1a99uVy8wjBDPIZVQRJ1DtE+08KWRcPogi3YLSsTCLJB
- NaKvtYTqqFq4LfuM1ceX+IzEbQCyVAqxs4D9lxjQyjz20wh/lQbNbe8u6swuehr3DXhQ
- BvolwupQdaJ9xJ2JY8TysC8SuRDan1gQnj95ZkIy71SHvHQC9soLga701x+B3C83TjKE
- Id+jzL2WJOoy2z+sgVWOTP1DsMl2CgVSvyPbXxeP65WLS/qUJe6/aSRIVqnMBC80RB1j
- pOPw==
-X-Forwarded-Encrypted: i=1;
- AL+hErH7B258ncxQXkrzrxYEHjfb+OKlXoRa5QrFUjxuLc0fb5wbs58wtLGNj7CvijmK5u/Aywvc6VteLZ0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFGflkhsqxxDB43764oX2GlZHgfxa7Zb3Uj3aYqW2WFqx/QQUOh
- HRJh8+7lDoxuL9eU39aH+xqEvqviacmm/vecYUd0qDE/GbNr6qfKVtGBxKIXH965ow==
-X-Gm-Gg: AZFdTZfVJu44Y99ly1wb6qktMD3EnOT1EqaR4edJbRirBCLfQ2XdXRF1OgvkCVr3uLE
- Nqno2IP1fpcsb5F97po/bZpgPqzz/HmApaa/1EU+f90/nZp6Rc1BR01LR28P9fCHq6fq3RGawvy
- +N2LBu70yLljsuqs+mXXOY7yQwGb1UoLl6L50UcetqIvENN8hWCHAnE6KXodqrgKUTZbDfUkb7j
- N2yxzryAl6E5vFVz+Z+r5KW/9ngt9UUhNmXe1yTkIPdM7X3BtR+JjeZIeOGOfByoAjzh5ODFtnI
- lss5dngm8W9/KOVNMTxTomEIW80ZPrFdAZh8AZMz2b1WFnCPh7w+yX4hIF8rpjvwW3GcvM3jQmn
- IE7nvR5EDAXSDqpOKpJCKmF1Xt2i5qOMCesvN1Ekqi4Saa2+/iIzJtRkYAdPr2XsZgfwhoc1ybd
- 9zCH7vdaiAhN34FwYJIEI6K73ThSM87L8xergUEpg2k6N9f78jfLuqpRBXVUfxckVB9DJsbkMZM
- eGYkYAfRWSKXIy8tE9GdB2eOaGrmAup2mr3nf3edQp/itSWWWmbAh74QGdD2v3/UY+MGjtV5Pra
- hVj0oKrD4qrFkpX/c1n3SffTG8h3nYXvuHl4pb2pxd9LZ1TqkGoW6SL/qqru8N0wjEj6VRe9SIS
- TP0MsxA==
-X-Received: by 2002:a17:90b:39c5:b0:3b5:35eb:5e89 with SMTP id
- 98e67ed59e1d1-3b94c96d42bmr1145681a91.37.1797410787102; 
- Wed, 16 Dec 2026 00:46:27 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:c7f7:bb47:1ee2:f28c])
- by smtp.gmail.com with UTF8SMTPSA id
- 98e67ed59e1d1-3b94aee8acdsm1589287a91.2.2026.12.16.00.46.24
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 00:46:26 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>, Andrzej Hajda <andrzej.hajda@intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/3] drm/exynos: Fix interlaced VP scanout validation
-Date: Wed, 16 Dec 2026 16:46:17 +0800
-Message-ID: <20261216084621.861491-1-wenst@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D0F41125AC;
+	Wed, 16 Dec 2026 08:46:38 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 586011125AC
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:46:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3DEBA405E8;
+ Wed, 16 Dec 2026 08:46:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB091F01566;
+ Wed, 16 Dec 2026 08:46:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797410792;
+ bh=1wzAPfSRYCKG62Q50tI7cb0xuuYc1P10bxaKAvWqFM0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=DUO6rjtR8LXnca4Ov2a24f/izH8hHN63GBM3xGGXkPJTGHYgiylNXQqR5H9miauLE
+ KlY1tD15rfUfgLqo9VylbK9utVxloGMSzroBNItiJoOlt7BJf1K/t23e0pPi7BZuVB
+ zB6D/WtsX7NcnLmUNvOViuWj036mTMT8jUKhZH1Sy9wMw57hWT315XyLpG4a5PAq6G
+ mVsfCduX3PPNKpvK3Qn08ipFq++wLnwSVb62WiRfbY0doK2k2C2G/Bez10Lh3qsvW7
+ 7FXxv9cm29IUxOaEgLY6blD8dJMNI6aJIt00I3Q7pdu0A6keCgB9tbS2iY83kjSUfH
+ w5FD9En7jG8Iw==
+Message-ID: <sashiko-outbox-272560@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB
+ on 32-bit NPU SoCs
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216081143.2332759-13-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
+ <20261216081143.2332759-13-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 08:46:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,84 +52,93 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi everyone,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] accel/rocket: unconditional GFP_DMA32 panics or truncates DMA
+  if !ZONE_DMA32
+--
 
-This is v2 of the series fixing interlaced VP scanout validation in
-Exynos DRM.
+commit 66316cb6430b83630dba1dd12aa5fa2ff1b3b6d5
+Author: Midgy BALON <midgy971@gmail.com>
 
-Changes since v1:
-- Moved hdmi_mode_valid() to exynos_hdmi_encoder_helper_funcs and
-  dropped the broken connector->modes fallback loop in Patch 1 to avoid
-  desyncing the HDMI PHY from Mixer and to eliminate the unlocked
-  connector->modes traversal (Sashiko AI review).
-- Updated Patch 2's commit message to drop the reference to the removed
-  hdmi_atomic_check() fallback and the inaccurate claim that exynos_drm
-  does not call drm_crtc_vblank_reset().
-- Tightened Patch 3's mixer_atomic_check() to require fb->height to be a
-  non-zero multiple of 2 * fb->format->vsub (catching 4k + 2 heights
-  with odd chroma scanline counts) and dropped the drm_gem_fb_create()
-  description from Patch 3's commit body (Sashiko AI review).
-- Link to v1:
-  https://lore.kernel.org/all/20261215072415.2975393-1-wenst@chromium.org/
+accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
 
-This short series fixes an out-of-bounds DMA read in Exynos Mixer's
-Video Processor (VP) interlaced scanout path, reported by Sashiko AI
-review on "[PATCH] drm/exynos: Switch to drm_gem_fb_create()" [1], along
-with two prerequisite atomic state-handling fixes that prevent the new
-validation from being bypassed:
+This commit constrains the shmem mapping GFP mask to GFP_DMA32 in
+rocket_ioctl_create_bo() when the SoC's dma_bits is at most 32, keeping
+backing pages below 4 GiB before drm_gem_shmem_get_pages_sgt() faults
+them in.
 
-- Patch 1 moves hdmi_mode_valid() to exynos_hdmi_encoder_helper_funcs so
-  both mode probing and atomic modesets validate the HDMI PHY pixel
-  clock and reject unsupported modes cleanly, and replaces
-  hdmi_mode_fixup() (and its legacy connector->encoder scan and broken
-  connector->modes fallback) with a minimal hdmi_atomic_check() that
-  only updates crtcinfo on actual modesets.
-- Patch 2 moves the MXR_BIT_INTERLACE flag update out of
-  mixer_mode_fixup() back into mixer_commit() using adjusted_mode->flags
-  and atomic bitops, and switches MXR_BIT_VSYNC in
-  mixer_enable_vblank()/mixer_disable_vblank() to atomic bitops as well
-  so all runtime updates to ctx->flags are atomic and MXR_BIT_INTERLACE
-  stays in sync with adjusted_mode.
-- Patch 3 adds mixer_atomic_check() to reject interlaced modes when the
-  VP plane framebuffer height is smaller than, or not a multiple of,
-  2 * fb->format->vsub, keeping both top- and bottom-field DMA accesses
-  within validated buffer bounds.
+> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
+ket_gem.c
+> index 8f802df3e0f14..5debe675523b5 100644
+> --- a/drivers/accel/rocket/rocket_gem.c
+> +++ b/drivers/accel/rocket/rocket_gem.c
 
-This series has no dependency on [1] and should ideally be applied
-before it so that the drm_gem_fb_create() conversion does not widen the
-out-of-bounds read window.
+[ ... ]
 
-Note: mixer_mode_fixup() also mutates ctx->scan_value during atomic
-check; that pre-existing issue is orthogonal to interlaced VP scanout
-and is left out of scope for this series.
+> @@ -72,6 +74,27 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
+d *data, struct drm_file *
+>  	if (IS_ERR(shmem_obj))
+>  		return PTR_ERR(shmem_obj);
+> =20
+> +	/*
+> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
+> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
+> +	 * the NPU fetches them through the IOMMU and truncates addresses
+> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
+> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
+> +	 * soc_data cached in the DRM device (refcounted, alive while any
+> +	 * fd is open) rather than the devm-allocated cores array, which is
+> +	 * freed on unbind.  Note that on kernels without ZONE_DMA32 the
+> +	 * GFP_DMA32 flag is dropped by the page allocator; arm64 always
+> +	 * provides ZONE_DMA32, so this is safe there.
+> +	 */
+> +	if (to_rocket_device(dev)->soc_data->dma_bits <=3D 32) {
+> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
+> +
+> +		gfp_t mask =3D mapping_gfp_mask(mapping);
+> +
+> +		mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA=
+32;
+> +		mapping_set_gfp_mask(mapping, mask);
+> +	}
 
-These fixes and commit messages were identified and drafted with an AI
-coding assistant (Antigravity / Gemini 4 Neon) following the Sashiko AI
-review reports on [1] and v1. All patches were compile-tested for arm64
-with LLVM=1 W=1, and have not been runtime-tested on Exynos hardware.
+[Severity: Medium]
+Can setting GFP_DMA32 unconditionally on shmem_obj->base.filp->f_mapping
+panic the kernel when CONFIG_ZONE_DMA32 is disabled?
 
-[1] https://lore.kernel.org/all/20261209092741.3169037-1-wenst@chromium.org/
+Contrary to the comment, arm64 allows disabling CONFIG_ZONE_DMA32 under
+CONFIG_EXPERT, and DRM_ACCEL_ROCKET does not depend on or select it.
+Without CONFIG_ZONE_DMA32, OPT_ZONE_DMA32 maps to ZONE_NORMAL, so shmem
+can allocate pages >=3D 4 GiB while __GFP_DMA32 stays in mapping->gfp_mask.
 
-Thanks
-Chen-Yu
+On 4 KiB-page kernels, the subsequent drm_gem_shmem_get_pages_sgt() ->
+drm_gem_get_pages() call then hits a BUG_ON() panic:
 
-Chen-Yu Tsai (3):
-  drm/exynos: hdmi: Move mode_valid to encoder and replace mode_fixup
-  drm/exynos: mixer: Update MXR_BIT_INTERLACE in mixer_commit()
-  drm/exynos: mixer: Validate VP framebuffer height in interlaced mode
+drivers/gpu/drm/drm_gem.c:drm_gem_get_pages() {
+    ...
+		BUG_ON(mapping_gfp_constraint(mapping, __GFP_DMA32) &&
+				(folio_pfn(folio) >=3D 0x00100000UL));
+    ...
+}
 
- drivers/gpu/drm/exynos/exynos_hdmi.c  | 65 +++++----------------------
- drivers/gpu/drm/exynos/exynos_mixer.c | 56 ++++++++++++++++++++---
- 2 files changed, 60 insertions(+), 61 deletions(-)
+On 16 KiB or 64 KiB page kernels, PFNs above 4 GiB can stay below
+0x00100000UL and bypass that check, silently mapping high physical pages
+that the 32-bit NPU AXI master truncates.
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Depending on or selecting ZONE_DMA32 in DRM_ACCEL_ROCKET (or falling
+back to GFP_DMA when CONFIG_ZONE_DMA is enabled and failing otherwise)
+would avoid both outcomes and allow updating the comment.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081143.2332=
+759-1-midgy971@gmail.com?part=3D11
