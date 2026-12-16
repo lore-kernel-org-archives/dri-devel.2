@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15622606A320
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3E1606A320
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+02lJ3l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=db0JK3vl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78F8210E19F;
-	Wed, 16 Dec 2026 11:04:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19A2A112766;
+	Wed, 16 Dec 2026 11:05:23 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A52110E19F;
- Wed, 16 Dec 2026 11:04:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AD5EE11276E
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 11:05:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 59CB4609EC;
- Wed, 16 Dec 2026 11:04:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB20E1F00936;
- Wed, 16 Dec 2026 11:04:16 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2D22A609EC;
+ Wed, 16 Dec 2026 11:05:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82401F00936;
+ Wed, 16 Dec 2026 11:05:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797419057;
- bh=c8qxwlkmL5MKuq4iDwZ3naxNQCrTPgyfpG6bk1cai1U=;
+ s=k20260515; t=1797419115;
+ bh=691Xg+4PGHBvzaieGir0ofl4L7pB+GEvniCUOqPlV4g=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=D+02lJ3l7Fs2kRSQojo7EeLCF/I23tihMOX2hdfUTA9+KmOBO0ALQgNASyVCLjJ9A
- iOw2Vpux+x+WisxsgkRCDfWkRIBMDymSiNF1m+MSPn1zYoWWcjKnGphxBh8Fc8zV/S
- ieIOrTezu5hCpPbjXZsrCZgAOlTtYuOQNytSnGAivr0fwgeC37LX/95/RtqU1puG2/
- g4NwjeDHA9xc7gP1BmWw62L+31dOT4pGefkMTlTc+MiZADYFvxpa726/mdOyqrACJg
- vJk4X52K9Ah2DKywTqnZYYah3RuTjq68cLhTUuaZhLIzdJqgvlUbeHOLGSAPiHP76+
- kdNr9mjCVVNLQ==
-Message-ID: <sashiko-outbox-272836@kernel.org>
+ b=db0JK3vlPUT3fY3apddmdxM84GnlbJnmOQHO95FLldkVNJUmhf5bKW45e+FH2tQmN
+ d4HnFvpwdODLn1kwslSfNGUJKz5YspIvxLhll26NUMmwGN4p6C0LiSOHjEcnYE01u8
+ f844lVUW2MEWC8l7/B7s1pBDYc+XeZ+Liv773BUkhBGndsTWeppKZSANNfT/vPd4FQ
+ +RLaqMyBLS8DU6n5jNT/CuuxcH4Tm1V62xyNvxSpXphQWuptnnmODBS8qdflQ2vZm1
+ CS6Dy8zp+7LG6JDy+l5nEYarhWaHZIrnp3TwXwFII9pVUxjURTQrIxP52ed5PMk5Qu
+ 4oR2Yg42rb67w==
+Message-ID: <sashiko-outbox-272840@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/5] drm/i915/display: Force a full modeset on HDR
- metadata change
-To: "Yitian Shao" <fighters390@qq.com>, intel-gfx@lists.freedesktop.org
+Subject: Re: [RFC PATCH v4 3/3] drm/panel: simple: Keep the enable GPIO as
+ left by the bootloader
+To: =?utf-8?b?TcOgeGltIFBlZHJhemEgUGFkaWxsYQ==?= <maximpedraza@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <tencent_E7D25D7A81497E84C9B3FBDD88F7A8255506@qq.com>
-References: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
- <tencent_E7D25D7A81497E84C9B3FBDD88F7A8255506@qq.com>
+In-Reply-To: <20261216104053.3457080-4-maximpedraza@gmail.com>
+References: <20261216104053.3457080-1-maximpedraza@gmail.com>
+ <20261216104053.3457080-4-maximpedraza@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:04:16 +0000
+Date: Wed, 16 Dec 2026 11:05:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,81 +55,90 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915: over-broad full modeset on AUX HDR metadata changes
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/panel: simple: enable_gpio state desync in
+  panel_simple_probe()
+- [Medium] drm/panel: simple: unchecked gpiod_direction_output() in
+  panel_simple_resume()
 --
 
-commit e5504c44ee0eb9aaf8dd5905863533faac917aae
-Author: Yitian Shao <fighters390@qq.com>
+commit 3e42df457f329e875cd44f2168e02c0b449b6823
+Author: M=C3=A0xim Pedraza Padilla <maximpedraza@gmail.com>
 
-drm/i915/display: Force a full modeset on HDR metadata change
+drm/panel: simple: Keep the enable GPIO as left by the bootloader
 
-This commit flags connectors_changed instead of mode_changed in
-intel_digital_connector_atomic_check() when HDR metadata changes on a
-connector using the Intel AUX HDR backlight interface, forcing a full
-modeset so intel_dp_aux_hdr_enable_backlight() runs.
+This commit requests the panel enable GPIO with GPIOD_ASIS during probe
+instead of GPIOD_OUT_LOW, and switches panel_simple_resume() to
+gpiod_direction_output() so the GPIO direction is configured on power-up.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/dr=
-m/i915/display/intel_atomic.c
-> index b042c3cc78e11..d1cbae3519095 100644
-> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
-> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
-
-[ ... ]
-
-> @@ -141,10 +142,24 @@ int intel_digital_connector_atomic_check(struct drm=
-_connector *conn,
->  	    new_conn_state->base.picture_aspect_ratio !=3D old_conn_state->base=
-.picture_aspect_ratio ||
->  	    new_conn_state->base.content_type !=3D old_conn_state->base.content=
-_type ||
->  	    new_conn_state->base.scaling_mode !=3D old_conn_state->base.scaling=
-_mode ||
-> -	    new_conn_state->base.privacy_screen_sw_state !=3D old_conn_state->b=
-ase.privacy_screen_sw_state ||
-> -	    !drm_connector_atomic_hdr_metadata_equal(old_state, new_state))
-> +	    new_conn_state->base.privacy_screen_sw_state !=3D
-> +	    old_conn_state->base.privacy_screen_sw_state)
->  		crtc_state->mode_changed =3D true;
+> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel=
+/panel-simple.c
+> index 4455de340c346..65dc5add4b382 100644
+> --- a/drivers/gpu/drm/panel/panel-simple.c
+> +++ b/drivers/gpu/drm/panel/panel-simple.c
+> @@ -336,7 +336,7 @@ static int panel_simple_resume(struct device *dev)
+>  		return err;
+>  	}
 > =20
-> +	if (!drm_connector_atomic_hdr_metadata_equal(old_state, new_state)) {
-> +		/*
-> +		 * The Intel AUX HDR interface sets up the PQ decode and the
-> +		 * segmented backlight as well, so the TCON has to be
-> +		 * reprogrammed even when nothing else changes. Force a full
-> +		 * modeset via connectors_changed so that
-> +		 * intel_dp_aux_hdr_enable_backlight() always runs.
-> +		 */
-> +		if (intel_dp_aux_is_hdr_backlight(to_intel_connector(conn)))
-> +			crtc_state->connectors_changed =3D true;
-> +		else
-> +			crtc_state->mode_changed =3D true;
-> +	}
+> -	gpiod_set_value_cansleep(p->enable_gpio, 1);
+> +	gpiod_direction_output(p->enable_gpio, 1);
+> =20
+>  	if (p->desc->delay.prepare)
+>  		msleep(p->desc->delay.prepare);
 
 [Severity: Medium]
-Should connectors_changed only be set when AUX TCON state actually changes?
+Should the return value of gpiod_direction_output() be checked here?
 
-On panels with supports_sdp_colorimetry, intel_dp_aux_fill_hdr_tcon_params()
-sets INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX.  An HDR-to-HDR metadata update
-then uses the Gamut Metadata SDP already programmed during fastset without
-requiring any AUX TCON reprogramming.
+With GPIOD_ASIS in probe, output setup is deferred here.  If it fails (for
+example on a GPIO expander error), p->supply stays enabled and
+GPIOD_FLAG_IS_OUT remains unset, so panel_simple_suspend() later fails
+with -EPERM when clearing the GPIO.
 
-Since 82ab75c4520c ("drm/i915/display: Allow fastset for change in HDR
-infoframe"), those updates ran as fastsets.  With connectors_changed set,
-commits without DRM_MODE_ATOMIC_ALLOW_MODESET regress with -EINVAL in
-drm_atomic_check_only(), and allowed modesets stall on a panel power cycle.
+Because DRM_PANEL_SIMPLE does not depend on GPIOLIB and the
+!CONFIG_GPIOLIB stub returns -ENOSYS even for a NULL desc, the check needs
+to be guarded by if (p->enable_gpio) and disable p->supply on error.
 
-Restricting connectors_changed to intel_dp_in_hdr_mode() transitions (or
-max_cll/max_fall changes when INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX is not
-set) and using mode_changed otherwise would preserve fastset when TCON state
-is unchanged.
+> @@ -664,7 +664,7 @@ static struct panel_simple *panel_simple_probe(struct=
+ device *dev)
+>  		return ERR_CAST(panel->supply);
+> =20
+>  	panel->enable_gpio =3D devm_gpiod_get_optional(dev, "enable",
+> -						     GPIOD_OUT_LOW);
+> +						     GPIOD_ASIS);
+>  	if (IS_ERR(panel->enable_gpio))
+>  		return dev_err_cast_probe(dev, panel->enable_gpio,
+>  					  "failed to request GPIO\n");
+
+[Severity: High]
+Does leaving enable_gpio untouched with GPIOD_ASIS desynchronize the
+driver's power state from a bootloader-enabled panel?
+
+panel_simple_probe() still leaves panel->base.prepared and
+panel->base.enabled false, panel->supply unenabled, and the device in
+RPM_SUSPENDED via pm_runtime_enable(), with no readout hook to adopt an
+already-on panel.
+
+When the display state is kept without calling drm_panel_prepare(),
+regulator_late_cleanup() disables a non-always-on panel->supply at
+late_initcall_sync while enable_gpio stays high, blanking the panel and
+risking back-powering through the enable pin.
+
+In the same handoff case, panels with p->ddc autosuspend 1000 ms after
+panel_simple_get_modes() and turn off the active display.  Later DPMS off
+or shutdown also hits the !panel->prepared and !panel->enabled guards in
+drm_panel_unprepare() and drm_panel_disable(), leaving enable_gpio high.
+
+Even without readout, if drm_panel_prepare() is never called,
+pm_runtime_force_suspend() and panel_simple_shutdown() skip powering the
+panel down because the device is already RPM_SUSPENDED and unprepared,
+leaving enable_gpio asserted across suspend, shutdown, and removal.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_6D02E7B9E38=
-ED8BBD6722DC930DDCD242605@qq.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216104053.3457=
+080-1-maximpedraza@gmail.com?part=3D3
