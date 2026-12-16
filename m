@@ -2,80 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A50606A32E
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2F2606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/ysv8s3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJJtrZre
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 02FBB112525;
-	Wed, 16 Dec 2026 08:26:48 +0000 (UTC)
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
- [209.85.214.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13748112525
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:26:42 +0000 (UTC)
-Received: by mail-pl1-f178.google.com with SMTP id
- d9443c01a7336-2f1d18fbb98so13068135ad.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 00:26:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797409601; x=1798014401; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=wznrx+BVf27tUyGRG4ZoWd7v7cohLEZW9tZQSW7G/SA=;
- b=Z/ysv8s3qseuBC6PBTnQ3Gy/7ZcxymxYB4GC1mptAuXbkrixt9Y4He2SkIR0n4T27b
- XaS03l1fdmz/YqtbwW68+y3H2a7Hy5urDL/nP7DLi593xEg8nKmQdqEvKOiTTfBg/b35
- mIdVzegbJm/kvAj6k5MhGaaiCGpWRpgqovA5deglAAWXku24MOvKSvqO0TnaFnbQ/pow
- uIP7nqdReRYWnDyWdxENFc7+zdm4yhdvStJfMPGFDvEIG+p5bivvtn6p+auerWCm8eeb
- A64iYLRCLAvhFqnvHJJNJ/fhnyvr45pqP5k6iQuvC90x7osC88ZGfikcweyqaDs9o66T
- DdIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797409601; x=1798014401;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=wznrx+BVf27tUyGRG4ZoWd7v7cohLEZW9tZQSW7G/SA=;
- b=yusp91bUiN1OiWDhBlCRFKB1S6gHI4zAZB4vBXH4bgFTacEFRi1R1APy8cpQ5BGuMS
- tDQLyCMzLhshBdnVhwwwfIZKmpO7RiwL8OxizLWGlqffipVv5pPngWZPXCvb43Ec587Z
- grvzTLkf4Kz5sagNI+EhrYQhu6k0ZJhyJHA3rC9zrWmHgZf0wi/5bGJh4JGAadVuTvkS
- Uj6d55YlYQA17lWa1Vk0yjzR8Kam2+IFkPdX1PCKdRsETy7JCClgZ/cJvWm4GHw9M83l
- 41hILFMQLkafdvieG/6Pg7b0V0JbaGCoNQBFxej6b2wqDaFmvGe9gzqa6/6BWxRnenFa
- A1MA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHc4uBVXZu/CThQa8e4ZZLzlLu5DY7U3EG61lgTST/ltvpa4jGHy5LI0mu3edryBneYfuroWoh8FrU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG9PvrOP83zOimi2WzkMHYVbLVhI2i7ndRFxfHUZurSJdc3JA+0
- 90SlACrbY217n0Ai1Rmnzj63YV7TvU7MNW7u9BCQvcmXzFGF25ohHDyPWGg91kjKcR91LQ==
-X-Gm-Gg: AZFdTZdwAaZ59jqMnZRnf3pjw9RgOBichML4A8seHBc/UMsTEozfhxKm3Ebz5pGDmWV
- x0LH7qiiAeul+dWvH5v1reAehsz3kcPEa6yww3fyG364k0czQ8oUTxM/T8CQONyvIbEOFNuTgTv
- LHC5zALtRdyI3Tyx95uKnI2NWOR+yWwGLYO0ikDGZhmOQFQYObjHQanP4lLqWZKWXeywUMgUBUy
- pm8OkwDIY/43YlQv2cstT34S6SzVDOiv+VQtNzfAy6TzPZUI8zfLKqiiwX4VvrdJihqFBNw/AEu
- tXLDRTVIEkxNuYvXa84DWYizlSd5rlgOFINTAtpijqp9uuI9MPb/QFYpVHqf7E722RaVrPuTTjz
- 9GGJvLfw7H0LTdY71v2IyXkwkS/Mir9C62oGe808kYQShMR6id1GwAQjNyiycI3HfndyBLh6iCz
- LNXvDtL3H5spB81qcqHD3Oac/uuB1R3wnwYIVHbdj2Pn19IyvDlAUtWZu+TCjjieRrr0YDGhabx
- 1bV1Xllws9grwfSRJqdQWkFlAZ5ReD4Q5cgEUUM8klYLLWzFbZ4l9RzgzGj9Tjcv5hzBvRmdoBO
- iQp3uOqhh6E4Abu7LzTIuMGlnHt4XEs+N5GMQvUd2J6yxk3vC0JVmiISG+wmMU/oBf9Db1+Sbac
- ZSUtQVPGYnf6jgIBTQS1lOLEX
-X-Received: by 2002:a17:903:19e7:b0:2f1:7129:3222 with SMTP id
- d9443c01a7336-2f52129fc8emr13518125ad.62.1797409601462; 
- Wed, 16 Dec 2026 00:26:41 -0800 (PST)
-Received: from localhost.localdomain ([103.150.184.35])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509b9cac2sm40043065ad.50.2026.12.16.00.26.39
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 00:26:41 -0800 (PST)
-From: Liu Zhenlong <dragonliu2018@gmail.com>
-To: karol.wachowski@linux.intel.com
-Cc: andrzej.kacprowski@linux.intel.com, dragonliu2018@gmail.com,
- dri-devel@lists.freedesktop.org, ogabbay@kernel.org
-Subject: Re: [PATCH] accel/ivpu: Drop redundant XArray lookup in
- ivpu_job_signal()
-Date: Wed, 16 Dec 2026 16:26:27 +0800
-Message-ID: <20261216082627.67763-1-dragonliu2018@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <f717a793-3f63-498a-915b-33e5c0ad9619@linux.intel.com>
-References: <f717a793-3f63-498a-915b-33e5c0ad9619@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B1D63112528;
+	Wed, 16 Dec 2026 08:30:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 747C611252D
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:30:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id E6F4461828;
+ Wed, 16 Dec 2026 08:30:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FBA41F00936;
+ Wed, 16 Dec 2026 08:30:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797409802;
+ bh=DWf2PV78EbKx6Bst/pDyVLtXrQHhQ1GQKhXyw0qaCDw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=JJJtrZre2454ueKcUT0F/3CHvhbwsF8VEwYNZN8IIe6l4USFXzuCE4/5v58b3nMO1
+ QYCrBbjjfPaY87O7Q4aTSMlg6SzAMth3ZWvzukUhxz79d/2uUZhf4Rv0rTl8DoC7rc
+ ZEPMNSjImRLYNLbwzzpNsjPXESxtvJ4nLkUaYxCaOf9KKfAWXGZD5R7fn9IGvpQRB6
+ n4Cozq7Tlk63rHXOxONq+mgBaufWbBFmEqtbvw+MaMc0f2ojfZc4HV3zTvjEQ2C6VO
+ K8BQWCY5nI+w3zkOd5rVPFqaac56M+QoK66x0QBEh6nJ5TOdxa5lfZQGPge6HcgSI4
+ FMcyLiKAzvmkg==
+Message-ID: <sashiko-outbox-272513@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 01/13] dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+ RK3568
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216081143.2332759-3-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
+ <20261216081143.2332759-3-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 08:29:59 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,25 +52,72 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16-Dec-26 8:32, Karol Wachowski wrote:
-> BTW, I couldn't find your original submission on lore.kernel.org.
-> Could you please check whether it was held for moderation or rejected by
-> the mailing list?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: npu: use if/then/else with sram-supply: false in
+  allOf
+--
 
-Thanks for the review. I was not subscribed to dri-devel when I sent
-it, so the list copy never reached the archive; I received no rejection
-notice, so I assume it was held for moderation. I have subscribed now
-and resent the patch to the list as a new thread, with your Reviewed-by
-added:
+commit 9b531ca828a761f46cd2e143a04e4f8e5f10a50c
+Author: Midgy BALON <midgy971@gmail.com>
 
-https://lore.kernel.org/all/20261216082047.55680-1-dragonliu2018@gmail.com/
+dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
 
-The only change is the Reviewed-by tag.
+This commit adds the rockchip,rk3568-rknn-core compatible to the RKNN core
+binding and makes sram-supply required on RK3588 and disallowed on RK3568.
+
+> diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-c=
+ore.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.=
+yaml
+> index caca2a4903cd1..a0207b76a71d9 100644
+> --- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+> +++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+
+[ ... ]
+
+> @@ -75,7 +76,25 @@ required:
+>    - resets
+>    - reset-names
+>    - npu-supply
+> -  - sram-supply
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: rockchip,rk3588-rknn-core
+> +    then:
+> +      required:
+> +        - sram-supply
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: rockchip,rk3568-rknn-core
+> +    then:
+> +      not:
+> +        required:
+> +          - sram-supply
+
+[Severity: Low]
+Could this use a single if/then/else block with "sram-supply: false" under
+"else: properties:" instead of a second if block with "not: required:"?
+
+With "not: required:", dt-validate dumps the whole node as a negation
+failure when an RK3568 DTS sets sram-supply, rather than flagging the
+disallowed property.  A single if/then/else block also avoids duplicating
+the compatible check and matches example-schema.yaml.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081143.2332=
+759-1-midgy971@gmail.com?part=3D1
