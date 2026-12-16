@@ -2,117 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACB0606A32C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245D7606A689
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HgvCa5oR;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IqGMuzKc;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HgvCa5oR;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IqGMuzKc
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=tcwMDYRM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C95E112A83;
-	Wed, 16 Dec 2026 16:03:56 +0000 (UTC)
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C9268112A88
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:41 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
- [IPv6:2a07:de40:b281:104:10:150:64:97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id DEA2D21C99;
- Wed, 16 Dec 2026 16:03:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437018; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
- b=HgvCa5oRp15e4bWU6QYhaaO6XbEFMq4PXiYMfC3PlC9D5Kr47gkH61K0kiqEQrlRxp3h2D
- Oo/ubr3SbJbQHrcCa07MZZdT6sLiKwp8xQM8ru04ZhL/UOGFunt1pBoq8T48UR9YOpT5tu
- igTVDiPSrAQ1mnlbbfQ5a1hn3FP9qzo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437018;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
- b=IqGMuzKcrn1YR4fEycEb8/xZlUYeWffOrvXrf9CjCM5fNn782CApAHcF7kzULz5GblazX3
- EpkKpU7v1V/28aDg==
-Authentication-Results: smtp-out1.suse.de;
- dkim=pass header.d=suse.de header.s=susede2_rsa header.b=HgvCa5oR;
- dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=IqGMuzKc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797437018; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
- b=HgvCa5oRp15e4bWU6QYhaaO6XbEFMq4PXiYMfC3PlC9D5Kr47gkH61K0kiqEQrlRxp3h2D
- Oo/ubr3SbJbQHrcCa07MZZdT6sLiKwp8xQM8ru04ZhL/UOGFunt1pBoq8T48UR9YOpT5tu
- igTVDiPSrAQ1mnlbbfQ5a1hn3FP9qzo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797437018;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YuGZ13RQTEB1KlbU9DGQceGtZnv7+AvyULiyeqrERhk=;
- b=IqGMuzKcrn1YR4fEycEb8/xZlUYeWffOrvXrf9CjCM5fNn782CApAHcF7kzULz5GblazX3
- EpkKpU7v1V/28aDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 479051350B;
- Wed, 16 Dec 2026 16:03:38 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id RZC8LVm2ImutBgAAD6G6ig:T2
- (envelope-from <tzimmermann@suse.de>); Wed, 16 Dec 2026 16:03:38 +0000
-From: Thomas Zimmermann <tzimmermann@suse.de>
-To: airlied@redhat.com, jfalempe@redhat.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, airlied@gmail.com, simona@ffwll.ch,
- shiyongbang@huawei.com, tiantao6@hisilicon.com,
- kong.kongxinwei@hisilicon.com, kraxel@redhat.com, javierm@redhat.com,
- ville.syrjala@linux.intel.com
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
- Thomas Zimmermann <tzimmermann@suse.de>
-Subject: [PATCH 1/8] drm/damage: Reorder drm_damage_helper.{c,h} source code
-Date: Wed, 16 Dec 2026 16:53:42 +0100
-Message-ID: <20261216160334.63561-2-tzimmermann@suse.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216160334.63561-1-tzimmermann@suse.de>
-References: <20261216160334.63561-1-tzimmermann@suse.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5AB33112A5C;
+	Wed, 16 Dec 2026 16:04:02 +0000 (UTC)
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net
+ [178.154.239.207])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 778C710EDFB
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:54 +0000 (UTC)
+Received: from mail-nwsmtp-smtp-corp-main-68
+ (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
+ by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id C466F80885;
+ Wed, 16 Dec 2026 19:03:52 +0300 (MSK)
+Received: from [127.0.1.1]
+ by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id l3co0l8aLqM0-YoQE4vXv;
+ Wed, 16 Dec 2026 19:03:52 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+ s=default; t=1797437032;
+ bh=NFPFWX70XmVltGVpO7yG5y88Cxp6xMeHbavRrus/Ajw=;
+ h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
+ b=tcwMDYRMqKgPV9Ai+RbIC+UULV+REd31LslcuVsXP4bp+J5LSID/sCSHmnflvSE51
+ ywrrv4FX4VsefJakPOlQoKK/z1gT0W4e87LjwI+IQyhAOy9tMKy2x0r6gYPBz6ajf/
+ 2CZDkZTbyEMyCs8gzWmcmcyP8O5+yDuOkZqKFKUU=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-68;
+ dkim=pass header.i=@yandex-team.ru
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Date: Wed, 16 Dec 2026 19:03:14 +0300
+Subject: [PATCH v5 2/4] fbdev: acquire firmware framebuffer apertures
+ before mapping
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: DEA2D21C99
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- MID_CONTAINS_FROM(1.00)[]; R_MISSING_CHARSET(0.50)[];
- R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MX_GOOD(-0.01)[];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- RCPT_COUNT_TWELVE(0.00)[15]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[];
- FREEMAIL_TO(0.00)[redhat.com,linux.intel.com,kernel.org,gmail.com,ffwll.ch,huawei.com,hisilicon.com];
- RCVD_TLS_ALL(0.00)[];
- R_RATELIMIT(0.00)[to_ip_from(RLqtkr6cif1ebgurukgmwdm7xc)];
- TO_DN_SOME(0.00)[];
- SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
- FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
- DKIM_TRACE(0.00)[suse.de:+]; RCVD_COUNT_TWO(0.00)[2];
- DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
- DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
- RCVD_VIA_SMTP_AUTH(0.00)[];
- DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
- FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Level: 
-X-Spam-Score: -12.01
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-efi-earlycon-v5-2-f6be4b2914b0@yandex-team.ru>
+References: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
+In-Reply-To: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
+To: Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
+ Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,142 +69,112 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sort damage-handling code into framebuffer helpers and plane-damage
-helpers. This will simplify later changes within the files. No
-functional changes.
+efifb and simplefb acquire their framebuffer apertures after mapping
+the framebuffer. Ensure acquisition goes ahead of mapping, so each
+driver claims the range before accessing it.
 
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 ---
- drivers/gpu/drm/drm_damage_helper.c | 72 +++++++++++++++--------------
- include/drm/drm_damage_helper.h     | 13 ++++--
- 2 files changed, 47 insertions(+), 38 deletions(-)
+ drivers/video/fbdev/efifb.c    | 12 +++++++-----
+ drivers/video/fbdev/simplefb.c | 22 ++++++++++++----------
+ 2 files changed, 19 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
-index 74a7f4252ecf..b4b3160931a5 100644
---- a/drivers/gpu/drm/drm_damage_helper.c
-+++ b/drivers/gpu/drm/drm_damage_helper.c
-@@ -52,40 +52,6 @@ static void convert_clip_rect_to_rect(const struct drm_clip_rect *src,
+diff --git a/drivers/video/fbdev/efifb.c b/drivers/video/fbdev/efifb.c
+index 6361861b3ccf3..28295829932b1 100644
+--- a/drivers/video/fbdev/efifb.c
++++ b/drivers/video/fbdev/efifb.c
+@@ -478,6 +478,13 @@ static int efifb_probe(struct platform_device *dev)
+ 			mem_flags &= md.attribute;
+ 		}
  	}
- }
- 
--/**
-- * drm_atomic_helper_check_plane_damage - Verify plane damage on atomic_check.
-- * @state: The driver state object.
-- * @plane_state: Plane state for which to verify damage.
-- *
-- * This helper function makes sure that damage from plane state is discarded
-- * for full modeset. If there are more reasons a driver would want to do a full
-- * plane update rather than processing individual damage regions, then those
-- * cases should be taken care of here.
-- *
-- * Note that &drm_plane_state.fb_damage_clips == NULL in plane state means that
-- * full plane update should happen. It also ensure helper iterator will return
-- * &drm_plane_state.src as damage.
-- */
--void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
--					  struct drm_plane_state *plane_state)
--{
--	struct drm_crtc_state *crtc_state;
--
--	if (plane_state->crtc) {
--		crtc_state = drm_atomic_get_new_crtc_state(state,
--							   plane_state->crtc);
--
--		if (WARN_ON(!crtc_state))
--			return;
--
--		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
--			drm_property_blob_put(plane_state->fb_damage_clips);
--			plane_state->fb_damage_clips = NULL;
--		}
--	}
--}
--EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
--
- /**
-  * drm_atomic_helper_dirtyfb - Helper for dirtyfb.
-  * @fb: DRM framebuffer.
-@@ -203,6 +169,44 @@ int drm_atomic_helper_dirtyfb(struct drm_framebuffer *fb,
- }
- EXPORT_SYMBOL(drm_atomic_helper_dirtyfb);
- 
-+/*
-+ * Plane damage
-+ */
 +
-+/**
-+ * drm_atomic_helper_check_plane_damage - Verify plane damage on atomic_check.
-+ * @state: The driver state object.
-+ * @plane_state: Plane state for which to verify damage.
-+ *
-+ * This helper function makes sure that damage from plane state is discarded
-+ * for full modeset. If there are more reasons a driver would want to do a full
-+ * plane update rather than processing individual damage regions, then those
-+ * cases should be taken care of here.
-+ *
-+ * Note that &drm_plane_state.fb_damage_clips == NULL in plane state means that
-+ * full plane update should happen. It also ensure helper iterator will return
-+ * &drm_plane_state.src as damage.
-+ */
-+void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
-+					  struct drm_plane_state *plane_state)
-+{
-+	struct drm_crtc_state *crtc_state;
-+
-+	if (plane_state->crtc) {
-+		crtc_state = drm_atomic_get_new_crtc_state(state,
-+							   plane_state->crtc);
-+
-+		if (WARN_ON(!crtc_state))
-+			return;
-+
-+		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
-+			drm_property_blob_put(plane_state->fb_damage_clips);
-+			plane_state->fb_damage_clips = NULL;
-+		}
++	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
++	if (err) {
++		pr_err("efifb: cannot acquire aperture\n");
++		goto err_release_fb;
 +	}
-+}
-+EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
 +
- /**
-  * drm_atomic_helper_damage_iter_init - Initialize the damage iterator.
-  * @iter: The iterator to initialize.
-diff --git a/include/drm/drm_damage_helper.h b/include/drm/drm_damage_helper.h
-index 3661aeab2cd3..b5c686090351 100644
---- a/include/drm/drm_damage_helper.h
-+++ b/include/drm/drm_damage_helper.h
-@@ -34,6 +34,15 @@
+ 	if (mem_flags & EFI_MEMORY_WC)
+ 		info->screen_base = ioremap_wc(efifb_fix.smem_start,
+ 					       efifb_fix.smem_len);
+@@ -569,11 +576,6 @@ static int efifb_probe(struct platform_device *dev)
+ 		goto err_unmap;
+ 	}
  
- #include <drm/drm_atomic_helper.h>
+-	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
+-	if (err) {
+-		pr_err("efifb: cannot acquire aperture\n");
+-		goto err_fb_dealloc_cmap;
+-	}
+ 	err = devm_register_framebuffer(&dev->dev, info);
+ 	if (err < 0) {
+ 		pr_err("efifb: cannot register framebuffer\n");
+diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
+index 60e5dcec201ff..bcda04a048bde 100644
+--- a/drivers/video/fbdev/simplefb.c
++++ b/drivers/video/fbdev/simplefb.c
+@@ -599,17 +599,11 @@ static int simplefb_probe(struct platform_device *pdev)
+ 	par->size = info->fix.smem_len;
  
-+int drm_atomic_helper_dirtyfb(struct drm_framebuffer *fb,
-+			      struct drm_file *file_priv, unsigned int flags,
-+			      unsigned int color, struct drm_clip_rect *clips,
-+			      unsigned int num_clips);
+ 	info->fbops = &simplefb_ops;
+-	info->screen_base = ioremap_wc(info->fix.smem_start,
+-				       info->fix.smem_len);
+-	if (!info->screen_base) {
+-		ret = -ENOMEM;
+-		goto error_fb_release;
+-	}
+ 	info->pseudo_palette = par->palette;
+ 
+ 	ret = simplefb_clocks_get(par, pdev);
+ 	if (ret < 0)
+-		goto error_unmap;
++		goto error_fb_release;
+ 
+ 	ret = simplefb_regulators_get(par, pdev);
+ 	if (ret < 0)
+@@ -637,24 +631,32 @@ static int simplefb_probe(struct platform_device *pdev)
+ 		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
+ 		goto error_genpds;
+ 	}
 +
-+/*
-+ * Plane damage
-+ */
++	info->screen_base = ioremap_wc(info->fix.smem_start,
++				       info->fix.smem_len);
++	if (!info->screen_base) {
++		ret = -ENOMEM;
++		goto error_genpds;
++	}
 +
- /**
-  * drm_atomic_for_each_plane_damage - Iterator macro for plane damage.
-  * @iter: The iterator to advance.
-@@ -66,10 +75,6 @@ struct drm_atomic_helper_damage_iter {
+ 	ret = register_framebuffer(info);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Unable to register simplefb: %d\n", ret);
+-		goto error_genpds;
++		goto error_unmap;
+ 	}
  
- void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
- 					  struct drm_plane_state *plane_state);
--int drm_atomic_helper_dirtyfb(struct drm_framebuffer *fb,
--			      struct drm_file *file_priv, unsigned int flags,
--			      unsigned int color, struct drm_clip_rect *clips,
--			      unsigned int num_clips);
- void
- drm_atomic_helper_damage_iter_init(struct drm_atomic_helper_damage_iter *iter,
- 				   const struct drm_plane_state *old_state,
+ 	dev_info(&pdev->dev, "fb%d: simplefb registered!\n", info->node);
+ 
+ 	return 0;
+ 
++error_unmap:
++	iounmap(info->screen_base);
+ error_genpds:
+ 	simplefb_detach_genpds(par);
+ error_regulators:
+ 	simplefb_regulators_destroy(par);
+ error_clocks:
+ 	simplefb_clocks_destroy(par);
+-error_unmap:
+-	iounmap(info->screen_base);
+ error_fb_release:
+ 	framebuffer_release(info);
+ error_release_mem_region:
+
 -- 
 2.56.1
 
