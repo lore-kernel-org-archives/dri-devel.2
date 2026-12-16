@@ -2,101 +2,140 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE88606A6AE
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A469606A696
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cryrcNfI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO25XG2K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 040A2112BFD;
-	Wed, 16 Dec 2026 20:17:48 +0000 (UTC)
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com
- [209.85.128.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A2CC112BEE
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:17:25 +0000 (UTC)
-Received: by mail-yw1-f170.google.com with SMTP id
- 00721157ae682-8b7c4178744so11221027b3.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 12:17:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797452244; x=1798057044; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=TD+NjdtLY49jORq3zl2sTekfemi/D1uFiyv2OsJmvl8=;
- b=cryrcNfIGmDoPq1u9EsLTtkQweR87UBXSsOOfaXi7Jv2aJ4vBvn7XREruNOkCfe3Mw
- WyuJiDWbM7NG9t6XnVmqSaU3U6++lNCor0LM/Br34lUhl9O7bzjUZn738IKhmBeBQZMT
- sEr+ap0dJEPqoWj9GFIz/J6GvMORtib6vgXKUotdqmsm1LcBsBNtzFst9gt0OKixOBrz
- jk1Byk6ZHzW9Wn31V3hJdK9eNhH2xtbV/tZwiw5gxQvekninIfINSNEuRwM6gC1h1EFK
- bchgZeYx6uqG0cTvSon1NLJIvKPfbwct7YOhsUYpRfzG5t5yt455zdTjtchBzCR+/bAv
- zDpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797452244; x=1798057044;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=TD+NjdtLY49jORq3zl2sTekfemi/D1uFiyv2OsJmvl8=;
- b=0pU6pnWzYC9QgNDuitYslnJ2mfJwrr7d1X3mEoO+C00veXiO63DRxwBGjyjuBZXdus
- dGCRYnMm/HlJgwZWynanghY21BGr591cJi2wIYRxIOOABZWzNiylRySp7M1ENfLF+4dJ
- qudZEVuEq67FVnF3CV76BlsH8b+izyyZBsqf+UM0LqZETeL2tOfOeOButOs7dV7XPsSO
- JrUFv+k79ctrqsCuEqvHvqoTB3yc7qESIcQ8SmHzHj+z2+QS/smWquRUbP8r2z1Cd3Dl
- QoCIZrieTvgctu6ogPLOVBYWRCtWEDyHAhYgvcxLtwn4vidBh2hBCtvjFYnxs5gXylUK
- t+5w==
-X-Forwarded-Encrypted: i=1;
- AL+hErExV4modRkmuJN4E3KJawRDOfrxrndY/Rk1bQJve4FhD52i7Z7NCvyiB2wArQDcrI2EsGeuJcmDRcQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHI4/dWhG+6yCmNPpKiVfubJ/oBN8bPUOzBvz+nomiXkQT3rEWA
- Vyq5Pa3PdguSZU1Eo3H+zD9K530pIJbp6Rrwr6BXCoHOuIOrWL/DI/U1
-X-Gm-Gg: AZFdTZd5tOInybqKBmHff58lP1i4rEeP6LjS9b/Cf4HUeP52E89GllWYFDXknT+autq
- hvPZxLjZ1K0dANU6zbba54dmpnNw0JgRoj2/FRou/K++IVy1E3jAp5Sd3A3B2rRWxI+U2U6dEO0
- 7pQWQ9YP+7WLq6zgxL6yho5xFWh6TTfK308ctIeWme21oDYdWNaO1PHgSJMaKj7WzUCmsVMUKhW
- au51D0kPnY16jBcVqy7jOZdgDkInAC5DwD1OAlumoVr4cGy7irbzIJHKuso6eIxY3sNSMZPZ9iS
- EMst+FHgKzaWvFyc8WJhvwwRYoZm2Du5MunUl4+daOCHS5M5lmPiAeNKMlflQ7YGDc//oMNrsow
- K6DWH0NxdQv/+IrShtvoQG1+DksQ4zT9vm9PHHA6a+EXtV4XB6bIkyNFB8OcGFNAU3cxj8eRJxE
- dE75R2ykQxWo4DUfmLpxPdHHjS+WiEnMd4mR2SHmZsyC22TCtgfnZIJzQyB1+5echqt2YO/vHn3
- +Mp16r/oIY4tk4aIpoCHs018Lya/x/19MCThshDbF+KGqEfLLRYKbdYDLRQZmoacjBtCRPRTLqR
- 8SWGC+vdgrpGjEHbKzoVjfEmDS+g5KQL/5PKZT0cljOjVVWsD1L9VpIMEi1hr2XLaUAoX0eQphF
- x/XInXdzmViheU/6J/jnapR6Hzk5Oh/nQYmdCQMQFRIasOnb0CtI4IMU+lWxLL6U=
-X-Received: by 2002:a05:690c:e1c9:20b0:8b7:59d0:cbb3 with SMTP id
- 00721157ae682-8b7bf22b762mr9411427b3.61.1797452244009; 
- Wed, 16 Dec 2026 12:17:24 -0800 (PST)
-Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
- by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7c5bd9b1bsm10134107b3.43.2026.12.16.12.17.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 12:17:21 -0800 (PST)
-Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
- by framework [203.0.113.13] (msmtpd) with ESMTP;
- Wed, 16 Dec 2026 15:17:20 -0500
-From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 16 Dec 2026 15:17:13 -0500
-Subject: [PATCH v7 6/8] drm/amdgpu: don't wait for the devcoredump worker
- at teardown
+	by gabe.freedesktop.org (Postfix) with ESMTP id E800A112C2A;
+	Wed, 16 Dec 2026 20:28:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D605510E9FF;
+ Wed, 16 Dec 2026 20:28:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 40D5040D3C;
+ Wed, 16 Dec 2026 20:28:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C4E1F00936;
+ Wed, 16 Dec 2026 20:28:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797452907;
+ bh=E9lccm0xVkpwp+WdOVKvw4kPpwI2yqbCl5WKb570/yc=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=ZO25XG2KktdBcFjA8JrhSSjqExxVKVyomnBPZlVZExLSrsLSf2VaESJt3bsGLZOPL
+ wy1xTXluwGQbwg3EodQhyudLuRbiMk6V5G8yJe4uWd8kSNR9U4sIDBOdWImiQDNNef
+ gbBfR0r1Y/E9gD3nk1iSYF+hQewIHTrjQJYyDY+0863ZqgHX0ySlZ7pL2yo6Fyzc3j
+ LLMocJjrIbyyPSMsUQmJ0baHOAUaF9QugTbQqio/RFsvtfdqB9j40/AHc722QYu7Cr
+ GZN5F0u7enRqZxhmSWIix8I5pONyJb+ilxpUTh9z9lCMFbq8ejIGv6z4uDbO0TL7hz
+ WKNyLBT6JuCBw==
+Message-ID: <bea03c74-a133-4993-8d2e-8a4aabb96568@kernel.org>
+Date: Wed, 16 Dec 2026 21:27:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-amdgpu-devcoredump-fixes-v7-6-e74b556769ce@gmail.com>
-References: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
-In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
- Jesse Zhang <Jesse.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>, 
- Hawking Zhang <Hawking.Zhang@amd.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Matt Turner <mattst88@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10277; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=7SJcznqJeXpglb7Dekxf22foUcRgCHCWMRwsyrsxW18=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKVPh55n7Naf5LdwSd7svQ/ud9TsnLbvPUeU0P25q8b4
- qZq/ots75jIwiDGxWAppsgSt16RZVbbjqU+p6V/wcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
- hkCGjhEDF6cATLVmKSPDhscWbVWRi+xvZoap7JnEbFJRVxR+RcDqscqnOp7Dy29/YmQ4f0pldbH
- J3v8VjNkLnXLUGCec/3ts5kWNO7wmly9s4S1gBAA=
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+To: Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang
+ <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
+ Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -108,279 +147,72 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,RCVD_ILLEGAL_IP,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The coredump worker reserves the VM root PD and the BOs of the IBs of the
-hung job with drm_exec, which waits for the reservations to be released.
-amdgpu_pci_remove() holds the device lock while it flushes the worker in
-amdgpu_coredump_fini(). The worker can be waiting for the root PD, which
-amdgpu_userq_vm_validate_and_restore_queue() holds while it waits for
-the reset domain lock in amdgpu_userq_map_helper(). PCIe error recovery
-holds that lock for write from amdgpu_pci_error_detected() until
-amdgpu_pci_resume(), and the PCI core takes the device lock for each of
-those callbacks, which closes the cycle.
+On 12/16/26 21:02, Zi Yan wrote:
+> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
+> "mm/page-flags: remove PG_private") to identify pages belonging to
+> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
+> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+> 
+> It is on top of mm-next-2026-12-16.
+> 
+> It is almost the end of the year, but I would like to push this out, so
+> that people are aware of the fundamental changes in MM.
+> 
+> Happy New Year! :)
+> 
+> Background and design
+> =====================
+> 
+> User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
+> reverse-mapping walks; calling into rmap only maintains mapcount,
+> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+> rmappable-folio invariants in rmap (see the TODO in
+> __folio_rmap_sanity_checks() in the base tree).
+> 
+> For ordinary buddy-allocated folios, PG_folio is set at allocation time in
+> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
+> before the folio is unfrozen, and cleared in __free_pages_prepare() before
+> returning the pages to the buddy allocator. Restored memfd-LUO folios and
+> ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set PG_folio
+> in their respective initialization paths. Hugetlb folios keep their own
+> rmap paths and do not set PG_folio.
+> 
+> Setting PG_folio per page aligns with the per-page memdesc direction,
+> where each page will carry its own type.
+> 
+> Overview
+> ========
+> 
+> 1. Preparation (patches 1-12):
+>    - Mark folios rmappable before unfreezing them in the folio allocators.
+>    - Allocate or initialize folios directly in:
+>        a) NOMMU ramfs (via alloc_folio_pages_exact()),
+>        b) SquashFS bio reads,
+>        c) KHO/memfd-LUO restored folios (standalone fix),
+>        d) nouveau and test_hmm migration destinations,
+>        e) Btrfs extent buffers, and
+>        f) device-private order-0 callers (folding zone_device_page_init()
+>           into zone_device_folio_init()).
+>    - Allocate the huge zero folio and movable_ops migration destinations
+>      without marking them rmappable.
 
-Trylocking the reservations would leave the IBs out of most dumps, since
-command submission and processes cleaning up after the reset contend for
-them right when the worker runs. So don't wait for the worker at
-teardown. amdgpu_coredump_queue() takes a reference on the drm_device
-for the worker, which drops it when it is done, so adev stays around
-until then even if the device is removed. Holding drm_dev_enter() across
-the whole worker wouldn't help: drm_dev_unplug() waits for it in
-synchronize_srcu(), which is the same wait.
+We probably want to get most of the above out of the way, such that we are left
+with mostly core-mm changes I can then merge through my tree easily without
+causing too many conflicts.
 
-The worker only touches the hardware to read VRAM, which drm_dev_enter()
-already keeps it from doing once amdgpu_pci_remove() has unplugged the
-device, before amdgpu_device_fini_hw() tears it down. A device whose
-probe failed is never unplugged, so amdgpu_coredump_fini() also sets a
-flag under coredump_vram_lock that stops the worker reading VRAM, as
-amdgpu_coredump_suspend() does for system suspend.
+But let's discuss more details in the new year :)
 
-A worker that outlives its device still runs module code, so queue it
-on a workqueue of its own, which the module destroys when it is
-unloaded, after the PCI driver is unregistered.
-
-amdgpu_coredump_fini() still frees a coredump that was captured but
-never queued, but leaves a queued one to the worker.
-
-This reverts the flush added by commit bf89091035e3 ("drm/amdgpu: flush
-coredump work before HW teardown"); drm_dev_enter() and coredump_hw_fini
-now keep the worker off the torn down hardware.
-
-Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
-Fixes: bf89091035e3 ("drm/amdgpu: flush coredump work before HW teardown")
-Reported-by: Christian König <christian.koenig@amd.com>
-Closes: https://lore.kernel.org/r/a38323a3-dfcd-4e12-b482-a777bc325cd2@amd.com
-Suggested-by: Christian König <christian.koenig@amd.com>
-Link: https://lore.kernel.org/r/8033f8d5-6c97-46c8-8a58-e831ffb2b5a1@amd.com
-Signed-off-by: Matt Turner <mattst88@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu.h              |  2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 73 +++++++++++++++++++-----
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c          |  8 +++
- 4 files changed, 70 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 7ec1addffede..e64bf3336902 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -941,6 +941,8 @@ struct amdgpu_device {
- 	struct work_struct		coredump_work;
- 	/* Held by the coredump worker while it reads this device's VRAM. */
- 	struct mutex			coredump_vram_lock;
-+	/* Set under coredump_vram_lock once the hardware is torn down. */
-+	bool				coredump_hw_fini;
- #endif
- 
- 	struct mutex			benchmark_mutex;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index caa327d04891..70d07b9e09ed 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -48,10 +48,20 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
- void amdgpu_coredump_suspend(struct amdgpu_device *adev)
- {
- }
-+int amdgpu_coredump_module_init(void)
-+{
-+	return 0;
-+}
-+void amdgpu_coredump_module_fini(void)
-+{
-+}
- #else
- 
- #define AMDGPU_CORE_DUMP_SIZE_MAX (256 * 1024 * 1024)
- 
-+/* Unloading the module waits for the workers; device teardown doesn't. */
-+static struct workqueue_struct *amdgpu_coredump_wq;
-+
- const char *hw_ip_names[MAX_HWIP] = {
- 	[GC_HWIP]		= "GC",
- 	[HDP_HWIP]		= "HDP",
-@@ -252,6 +262,13 @@ static bool amdgpu_devcoredump_can_read_vram(struct amdgpu_device *adev)
- 	       !amdgpu_ras_is_err_state(adev, AMDGPU_RAS_BLOCK__ANY);
- }
- 
-+/* @adev is being suspended, or its hardware has been torn down. */
-+static bool amdgpu_devcoredump_vram_blocked(struct amdgpu_device *adev)
-+{
-+	lockdep_assert_held(&adev->coredump_vram_lock);
-+	return READ_ONCE(adev->in_suspend) || adev->coredump_hw_fini;
-+}
-+
- static void
- amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			     struct amdgpu_coredump_info *coredump,
-@@ -400,7 +417,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 				 */
- 				u64 len = min_t(u64, cursor.size, SZ_4K);
- 
--				if (READ_ONCE(bo_adev->in_suspend)) {
-+				if (amdgpu_devcoredump_vram_blocked(bo_adev)) {
- 					aborted = true;
- 					break;
- 				}
-@@ -658,7 +675,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	 */
- 	coredump = xchg(&adev->coredump, NULL);
- 	if (!coredump)
--		return;
-+		goto put;
- 
- 	/* Do a one-time preparation of the coredump output because
- 	 * repeatingly calling drm_coredump_printer is very slow.
-@@ -668,7 +685,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	coredump->formatted = kvzalloc(coredump->formatted_size, GFP_KERNEL);
- 	if (!coredump->formatted) {
- 		amdgpu_devcoredump_free(coredump);
--		return;
-+		goto put;
- 	}
- 
- 	amdgpu_devcoredump_format(coredump->formatted, coredump->formatted_size, coredump);
-@@ -678,6 +695,10 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	 */
- 	dev_coredumpm(coredump->adev->dev, THIS_MODULE, coredump, 0, GFP_NOWAIT,
- 		      amdgpu_devcoredump_read, amdgpu_devcoredump_free);
-+
-+put:
-+	/* This can free adev, and this work item with it. */
-+	drm_dev_put(adev_to_drm(adev));
- }
- 
- void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
-@@ -803,14 +824,22 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
-  */
- void amdgpu_coredump_queue(struct amdgpu_device *adev)
- {
-+	struct drm_device *dev = adev_to_drm(adev);
- 	int idx;
- 
- 	/* Once unplugged, amdgpu_coredump_fini() frees it instead. */
--	if (!drm_dev_enter(adev_to_drm(adev), &idx))
-+	if (!drm_dev_enter(dev, &idx))
- 		return;
- 
--	if (READ_ONCE(adev->coredump))
--		queue_work(system_dfl_wq, &adev->coredump_work);
-+	/*
-+	 * Nothing waits for the worker at teardown, so keep adev alive until it
-+	 * is done.
-+	 */
-+	if (READ_ONCE(adev->coredump)) {
-+		drm_dev_get(dev);
-+		if (!queue_work(amdgpu_coredump_wq, &adev->coredump_work))
-+			drm_dev_put(dev);
-+	}
- 
- 	drm_dev_exit(idx);
- }
-@@ -826,17 +855,19 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
- 	struct amdgpu_coredump_info *coredump;
- 
- 	/*
--	 * Finish deferred coredump formatting before HW/IP teardown. On
--	 * removal the device is unplugged by now, so the worker can't be
--	 * queued again.
-+	 * Don't flush the worker: it waits for reservations whose holders can
-+	 * wait for a reset that needs the device lock held here. It holds a
-+	 * device reference, and stops reading VRAM once coredump_hw_fini is
-+	 * set.
- 	 */
--	flush_work(&adev->coredump_work);
-+	mutex_lock(&adev->coredump_vram_lock);
-+	adev->coredump_hw_fini = true;
-+	mutex_unlock(&adev->coredump_vram_lock);
-+
-+	/* A queued worker frees the coredump itself. */
-+	if (work_pending(&adev->coredump_work))
-+		return;
- 
--	/*
--	 * A coredump captured during a reset that is still running is never
--	 * queued. Don't format it here, as the worker would read the GPU in
--	 * the middle of that reset.
--	 */
- 	coredump = xchg(&adev->coredump, NULL);
- 	if (coredump)
- 		amdgpu_devcoredump_free(coredump);
-@@ -856,4 +887,16 @@ void amdgpu_coredump_suspend(struct amdgpu_device *adev)
- 	mutex_lock(&adev->coredump_vram_lock);
- 	mutex_unlock(&adev->coredump_vram_lock);
- }
-+
-+int amdgpu_coredump_module_init(void)
-+{
-+	amdgpu_coredump_wq = alloc_workqueue("amdgpu-coredump", WQ_UNBOUND, 0);
-+	return amdgpu_coredump_wq ? 0 : -ENOMEM;
-+}
-+
-+/* Wait for the coredump workers before the module text goes away. */
-+void amdgpu_coredump_module_fini(void)
-+{
-+	destroy_workqueue(amdgpu_coredump_wq);
-+}
- #endif
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-index 39c5ecdb170c..89d46fe72d3b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-@@ -74,4 +74,6 @@ void amdgpu_coredump_queue(struct amdgpu_device *adev);
- void amdgpu_coredump_init(struct amdgpu_device *adev);
- void amdgpu_coredump_fini(struct amdgpu_device *adev);
- void amdgpu_coredump_suspend(struct amdgpu_device *adev);
-+int amdgpu_coredump_module_init(void);
-+void amdgpu_coredump_module_fini(void);
- #endif
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 60d1c194d8cf..6eb21e4614f2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -42,6 +42,7 @@
- 
- #include "amdgpu.h"
- #include "amdgpu_amdkfd.h"
-+#include "amdgpu_dev_coredump.h"
- #include "amdgpu_dma_buf.h"
- #include "amdgpu_drv.h"
- #include "amdgpu_fdinfo.h"
-@@ -3297,6 +3298,10 @@ static int __init amdgpu_init(void)
- 	if (r)
- 		return r;
- 
-+	r = amdgpu_coredump_module_init();
-+	if (r)
-+		goto error_fini_sync;
-+
- 	amdgpu_register_atpx_handler();
- 	amdgpu_acpi_detect();
- 
-@@ -3323,6 +3328,8 @@ static int __init amdgpu_init(void)
- error_release_acpi:
- 	amdgpu_acpi_release();
- 	amdgpu_unregister_atpx_handler();
-+	amdgpu_coredump_module_fini();
-+error_fini_sync:
- 	amdgpu_sync_fini();
- 	return r;
- }
-@@ -3339,6 +3346,7 @@ static void __exit amdgpu_exit(void)
- 	 */
- 	amdgpu_amdkfd_fini();
- 	pci_unregister_driver(&amdgpu_kms_pci_driver);
-+	amdgpu_coredump_module_fini();
- 	amdgpu_acpi_release();
- 	amdgpu_unregister_atpx_handler();
- 	amdgpu_sync_fini();
+[...]
 
 -- 
-2.56.1
+Cheers,
 
+David
