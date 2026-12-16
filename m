@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD62606A339
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5675B606A331
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=X07Uioov
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=brygzCDb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A15610E02E;
-	Wed, 16 Dec 2026 03:44:30 +0000 (UTC)
-Received: from mail-m16023653232.xmail.ntesmail.com
- (mail-m16023653232.xmail.ntesmail.com [160.236.53.232])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3EEA310E02E
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 03:44:22 +0000 (UTC)
-Received: from [172.16.12.90] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 71178f279;
- Wed, 16 Dec 2026 11:44:19 +0800 (GMT+08:00)
-Message-ID: <8c3175d2-6161-44ee-bf70-15544c8adaa6@rock-chips.com>
-Date: Wed, 16 Dec 2026 11:44:17 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id BBAC910E130;
+	Wed, 16 Dec 2026 03:45:24 +0000 (UTC)
+Received: from io.pong.be (io.pong.be [5.161.177.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BAE810E0CC;
+ Wed, 16 Dec 2026 03:45:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
+ s=key1; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject
+ :Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=XT4rCrG0tXf9QAiHgR+t7/PofEVs2ydGqudiDiRAlOs=; b=brygzCDbjNRQO53GF+ZKdiuEDA
+ 57mk30y2wOKBJaaJZhMNyEasdL/CYI27vr1gZ1Be3r/oJHULiH66VQZIBE7X7P6RK2LsaODVLf3GD
+ kBudkHx2nyUUcSvnGgkmHBVezCM+PShrUWODRP8lu6WcBoPNzFuhq0LgA3lKmgeIWM3pj/5HF3QzZ
+ PsxFPaQVR9z1gnGXZrYVJAljVfByRN8WuifpjFMg+nSU66QeBLaUUIETFGrBxOjOiAyXCQNnjXWMN
+ HQkbqZ2OT/ztgLeJ2SeN2tYSAa2BKg3Azr0Wwhfh0gGgRMid+iXmoZsdFhVB1bs3YcC/qadXplI//
+ bB6ZBjUw==;
+Received: (helo=countzero) by io.pong.be with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+ (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
+ id 1xdfx4-00000006BZJ-3MCe; Wed, 16 Dec 2026 03:45:14 +0000
+Date: Tue, 15 Dec 2026 22:45:14 -0500
+From: Ward Vandewege <ward@jhvc.com>
+To: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ suraj.kandpal@intel.com, alan.previn.teres.alexis@intel.com,
+ rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, uma.shankar@intel.com
+Subject: Re: [PATCH] drm/i915/gsc: zero MTL HECI header before emitting command
+Message-ID: <ayIJSn9m6P_bVHr2@countzero.vandewege.net>
+References: <20261213234142.9060-1-ward@jhvc.com>
+ <d29c1bae-3d33-47c3-90f4-304b2c54e79d@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/15] iommu: rockchip: Use a 32-bit DMA mask for RK3568
- v2 IOMMUs
-To: MidG971 <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Simon Xue <xxm@rock-chips.com>,
- tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org, joro@8bytes.org,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-15-midgy971@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261215104332.1959585-15-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa27cf373c103a7kunme649320c8dd830
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTE4ZVhhMQx1LSUxLS01IH1YVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
- b=X07UioovTzHpQY3FXaU2Wwdeo7NS/cUqXeQc1xmmzkGIZausxnqTji4ch93uYOancu2R8w8KD4VqkPPS8lhrH3y1xI7ExbvoiAyarxU2pHhXu/eCYIyks3n2Omvfbc7iV9yhYB36JHhVTl4oveTgfvvYa8Yfc3oqqAH3y7DFTzE=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=UThh684DHQywWTVICwj8nFiarPIzRXmCB/pvexaG9LQ=;
- h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d29c1bae-3d33-47c3-90f4-304b2c54e79d@intel.com>
+X-URL: http://jhvc.com/
+User-Agent: Mutt/2.2.13 (2024-03-09)
+X-detected-kernel: by mail.pong.be: No match
+X-Clacks-Overhead: GNU Terry Pratchett
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,89 +59,67 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Tue, Dec 15, 2026 at 03:56:50PM -0800, Ceraolo Spurio, Daniele wrote:
+> On 12/13/2026 3:41 PM, Ward Vandewege wrote:
+> > Unlike xe_gsc_emit_header(), intel_gsc_uc_heci_cmd_emit_mtl_header()
+> > does not zero struct intel_gsc_mtl_header before populating fields,
+> > leaving gsc_message_handle, flags, and status untouched.
+> >
+> > intel_huc_fw_auth_via_gsccs() reuses huc->heci_pkt without memsetting
+> > the header beforehand (since commit 08872cb13a71 ("drm/i915/mtl/huc:
+> > auth HuC via GSC")). When HuC auth receives GSC_OUTFLAG_MSG_PENDING on
+>
+> Are you actually observing GSC_OUTFLAG_MSG_PENDING being returned by the GSC
+> for the HuC load? If so, is it happening every time or only sometimes? I
+> coded the handling of that to be future-proof, but that wasn't actually an
+> expected return for HuC auth on MTL.
+>
+> No problem with the code change itself, but I want to understand what's
+> happening to make sure we're not just hiding some other issue.
 
-On 12/15/2026 6:43 PM, MidG971 wrote:
-> From: Midgy BALON <midgy971@gmail.com>
-> 
-> The RK3568 MMU page walkers are 32-bit AXI masters. With the generic
-> v2 ops (40-bit DMA mask, no GFP_DMA32) the page table is allocated
-> above 4 GiB on boards with more than 4 GiB of RAM and the walker cannot
-> fetch the DTE, so the first translation faults (BUS_ERROR). Select
-> 32-bit ops on RK3568 machines; RK3576/RK3588 keep the 40-bit v2 ops.
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/iommu/rockchip-iommu.c | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
-> 
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-> index 1fa3110b1..c967d4b64 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-> @@ -1214,6 +1214,9 @@ static const struct iommu_ops rk_iommu_ops = {
->  	}
->  };
->  
-> +static struct rk_iommu_ops iommu_data_ops_v2;
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568;
-> +
->  static int rk_iommu_probe(struct platform_device *pdev)
->  {
->  	struct device *dev = &pdev->dev;
-> @@ -1233,6 +1236,13 @@ static int rk_iommu_probe(struct platform_device *pdev)
->  	iommu->num_mmu = 0;
->  
->  	iommu->rk_ops = of_device_get_match_data(dev);
-> +
-> +	/* The RK3568's MMU page walkers are 32-bit; keep their page tables
-> +	 * below 4 GiB so the walker can fetch the DTE on >4 GiB boards. */
-> +	if (iommu->rk_ops == &iommu_data_ops_v2 &&
-> +	    of_machine_is_compatible("rockchip,rk3568"))
-> +		iommu->rk_ops = &iommu_data_ops_v2_rk3568;
-> +
->  	if (!iommu->rk_ops)
->  		return -ENOENT;
->  
-> @@ -1370,6 +1380,21 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->  	.gfp_flags = 0,
->  };
->  
-> +/*
-> + * RK3568 variant: the MMU page walkers are 32-bit AXI masters, so the
-> + * page table itself must live below 4 GiB.  On boards with more than
-> + * 4 GiB of RAM the generic v2 ops allocate the DTE above 4 GiB and the
-> + * walker cannot fetch it, so the first translation faults (BUS_ERROR at
-> + * the faulting IOVA).
-> + */
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
-> +	.pt_address = &rk_dte_pt_address_v2,
-> +	.mk_dtentries = &rk_mk_dte_v2,
-> +	.mk_ptentries = &rk_mk_pte_v2,
-> +	.dma_bit_mask = DMA_BIT_MASK(32),
-> +	.gfp_flags = GFP_DMA32,
-> +};
-> +
+Yes -- I instrumented intel_huc_fw_auth_via_gsccs() to confirm directly,
+and it happens every time (both cold boot and post-S3).
 
-Simon told me that although the DTE is 32bit, you can still use a 40bit PA.
+For context, this is on MTL-P (8086:7d55) with Intel ME disabled in
+firmware (Dasharo coreboot), running mtl_gsc_1.bin r102.1.15.1926 and
+mtl_huc_gsc.bin 8.5.4. I haven't tested with ME enabled, so I don't know
+whether disabled ME plays a role or if it's normal for this GSC FW build.
 
-Perhaps he has a better way to help you handle this:
+Trace from cold boot + one S3 cycle with this patch applied (logging
+msg_in->header before intel_gsc_uc_heci_cmd_emit_mtl_header(), and
+msg_out->header after each submit):
 
-Cc: Simon Xue <xxm@rock-chips.com>
+  [    5.636161] i915 0000:00:02.0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
+  [    5.636183] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth pre-emit: in_handle=0x0 in_flags=0x0 in_status=0x0
+  [    5.656393] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 0: in_handle=0x0 out_flags=0x1 out_handle=0x8215ef2248f7d94a out_status=0x0 out_size=36
+  [    5.720947] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 1: in_handle=0x8215ef2248f7d94a out_flags=0x0 out_handle=0x0 out_status=0x0 out_size=52
+  [    5.720959] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth reply: huc_out.status=0x0
+  [    5.721261] i915 0000:00:02.0: [drm] GT1: HuC: authenticated for all workloads
 
->  static const struct of_device_id rk_iommu_dt_ids[] = {
->  	{	.compatible = "rockchip,iommu",
->  		.data = &iommu_data_ops_v1,
+  [  223.298768] i915 0000:00:02.0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
+  [  223.298784] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth pre-emit: in_handle=0x8215ef2248f7d94a in_flags=0x0 in_status=0x0
+  [  223.318549] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 0: in_handle=0x0 out_flags=0x1 out_handle=0xdb40adabb9760bfb out_status=0x0 out_size=36
+  [  223.383286] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 1: in_handle=0xdb40adabb9760bfb out_flags=0x0 out_handle=0x0 out_status=0x0 out_size=52
+  [  223.383293] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth reply: huc_out.status=0x0
+  [  223.383510] i915 0000:00:02.0: [drm] GT1: HuC: authenticated for all workloads
 
--- 
-Best, 
-Chaoyi
+Attempt 0 consistently takes ~20 ms before returning out_flags=0x1
+(GSC_OUTFLAG_MSG_PENDING) with out_status=0x0 and a non-zero handle;
+attempt 1 (after msleep(50)) then completes cleanly with out_status=0x0
+and huc_out.status=0x0. The same ~85 ms GSC-load-to-HuC-auth delta shows
+up across all 15 earlier i915 runs (14 at 84.3-84.9 ms, 1 cold boot at
+95.6 ms) and all 5 xe runs (84.3-85.3 ms) on this laptop.
+
+(Also, Patchwork noted my address isn't on the CI allowlist -- if this looks
+good to you, could you trigger a CI retest on Patchwork?)
+
+Thanks,
+Ward.
 
