@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE68F606A32C
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:12:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1BA606A331
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVGKLdVE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMz+phjY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3046610E945;
-	Wed, 16 Dec 2026 10:12:47 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4FC7210E945
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:12:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A99571126B3;
+	Wed, 16 Dec 2026 10:13:41 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9DE501126B3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:13:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 225204500B;
- Wed, 16 Dec 2026 10:12:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA7761F01567;
- Wed, 16 Dec 2026 10:12:40 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id BCF7D626A6;
+ Wed, 16 Dec 2026 10:13:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F48C1F00936;
+ Wed, 16 Dec 2026 10:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797415961;
- bh=wAiuM+sOZumX7j6cWDOpEH+TQJWp3sQohqcToT5J4LA=;
+ s=k20260515; t=1797416013;
+ bh=kPX+t3qqrL9/Qpj3s+eL0YZKDdcpOxxHQZcuFFgwHo8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JVGKLdVErytx2zXYCrBDa1m9M1pZ2afJEfzF+A47mI/Vg04Xis5NhxMIKNAkASeDv
- Gv1qG4xQ21gertxj1rADr/bx6OApDxCZUyrMEZ7qFNvl0BjIvYjis15P2/gYBc0q99
- rpokAHQi478EPcZYmsk211YZg3p54Jxpscz3BYhfBIvujsHYBijuOceKbuOIZmGdDc
- hMdJTVAvC2w4J7mga1KOX4Nko1I67NOuL47ca3ksNpxiIwojFhCmLy0ABEsv1caAqn
- FjRvqKEOXmHj33iBiXrKl4QFsEYOorC+YrNTwwS4nNQdOFI3IpH3dGb+jPQSliDQS7
- W0XztAD+9Afzg==
-Message-ID: <sashiko-outbox-272716@kernel.org>
+ b=HMz+phjY9YEKcarZgpqZuhYd2twqfpxQBWNYRhGnE0oSJTy7/q+6EbAQHcPtVaBgg
+ SDvMF6xj7iZx+6fcLHIJHMrojrzWypkB+VvqMKvicfI+YwkSR5NpBkG8RcLS3UQrfB
+ TwktpGyAc0Rsscv+GWuLozcjPvboMPJAlwZb/wvHquo+XqwSQuIOFTbO5WFKutaPQg
+ NZj9Gfu8RIhmix+XLtIzCqdlBhRMe5GzFqv4S46UdWB66Iqe3EwmzI8KWDnt0elKad
+ WPJczGJRbAM6hQ1nUWIGuK9a8g4FcSqj/+9IpS9Aj38kQfnlPciQHvpqilCEW7Izuv
+ L6CT95J6IohdA==
+Message-ID: <sashiko-outbox-272720@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/13] accel: rocket: Return the error when a job of a
- submit fails
+Subject: Re: [PATCH 02/13] arm64: dts: rockchip: rk356x: Add the NPU and its
+ IOMMU
 To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216095343.2504526-13-midgy971@gmail.com>
-References: <20261216095343.2504526-13-midgy971@gmail.com>
+In-Reply-To: <20261216095343.2504526-3-midgy971@gmail.com>
+References: <20261216095343.2504526-3-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:12:40 +0000
+Date: Wed, 16 Dec 2026 10:13:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,70 +62,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] accel/rocket: -EAGAIN remap in rocket_ioctl_submit() still
-  replays jobs
+- [Medium] arm64: dts: rockchip: rk356x NPU assigned-clocks clobbers
+  SCMI CLK_NPU
 --
 
-commit c9299cb06e92821e3633e0c0291f9ae173ec4c87
+commit ada1080b733688ecd6d168cdd3526da9422d415e
 Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Return the error when a job of a submit fails
+arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
 
-This commit checks the return value of rocket_ioctl_submit_job() in
-rocket_ioctl_submit(), stops the submission loop on the first error, and
-remaps -EINTR and -ERESTARTSYS to -EAGAIN before returning.
+This commit adds the NPU power domain, NPU core, and NPU IOMMU device tree
+nodes to the RK356x base dtsi.
 
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index d37a235e6a8d2..a594d50d44886 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -725,8 +725,21 @@ int rocket_ioctl_submit(struct drm_device *dev, void=
- *data, struct drm_file *fil
->  	}
+> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/b=
+oot/dts/rockchip/rk356x-base.dtsi
+> index 1a4562df20ee5..c366f9cd11811 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+
+[ ... ]
+
+> @@ -572,6 +581,36 @@ power-domain@RK3568_PD_RKVENC {
+>  		};
+>  	};
 > =20
-> =20
-> -	for (i =3D 0; i < args->job_count; i++)
-> -		rocket_ioctl_submit_job(dev, file, &jobs[i]);
-> +	for (i =3D 0; i < args->job_count; i++) {
-> +		ret =3D rocket_ioctl_submit_job(dev, file, &jobs[i]);
-> +		if (ret)
-> +			break;
-> +	}
-> +
-> +	/*
-> +	 * drm_gem_lock_reservations() inside rocket_job_push() can fail with
-> +	 * -EINTR/-ERESTARTSYS on a pending signal.  The DRM core restarts
-> +	 * ioctls returning those with unchanged parameters, which would
-> +	 * replay the jobs already queued in this batch; report -EAGAIN
-> +	 * instead so userspace does not restart the ioctl.
-> +	 */
-> +	if (ret =3D=3D -EINTR || ret =3D=3D -ERESTARTSYS)
-> +		ret =3D -EAGAIN;
+> +	rknn_core_0: npu@fde40000 {
+> +		compatible =3D "rockchip,rk3568-rknn-core";
+> +		reg =3D <0x0 0xfde40000 0x0 0x1000>,
+> +		      <0x0 0xfde41000 0x0 0x1000>,
+> +		      <0x0 0xfde43000 0x0 0x1000>;
+> +		reg-names =3D "pc", "cna", "core";
+> +		interrupts =3D <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
+> +		clocks =3D <&cru ACLK_NPU>, <&cru HCLK_NPU>,
+> +			 <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;
+> +		clock-names =3D "aclk", "hclk", "npu", "pclk";
+> +		assigned-clocks =3D <&scmi_clk SCMI_CLK_NPU>, <&cru CLK_NPU>;
+> +		assigned-clock-rates =3D <200000000>, <200000000>;
 
 [Severity: Medium]
-Does remapping -EINTR and -ERESTARTSYS to -EAGAIN actually stop userspace
-from restarting the ioctl and replaying already-queued jobs?
+Does assigning CLK_NPU after SCMI_CLK_NPU clobber the clock configuration
+that SCMI firmware just applied?
 
-libdrm's drmIoctl() retries ioctls with unchanged parameters on both EINTR
-and EAGAIN, which rocket_ioctl_create_bo() itself relies on.  If a signal
-interrupts drm_gem_lock_reservations() mid-batch, returning -EAGAIN still
-replays earlier jobs on the NPU and can corrupt in-place buffers.
+__set_clk_rates() applies assigned-clock-rates in order, so clk_set_rate()
+runs on SCMI_CLK_NPU and then on CRU CLK_NPU.  In clk-rk3568.c, CLK_NPU is
+the top-level mux on RK3568_CLKSEL_CON(7) between clk_npu_pre_ndft (from
+CLK_NPU_SRC) and the unregistered npu_pvtpll_out, not a separate AXI clock.
 
-This remapping also runs when i =3D=3D 0 (including single-job submissions)
-before any job has been queued, altering the standard DRM UAPI EINTR
-restartability contract in Documentation/gpu/drm-uapi.rst.
+Unlike CLK_GPU_SRC and CLK_GPU_PRE_MUX, which are marked read-only so Linux
+does not fight SCMI_CLK_GPU, CLK_NPU, CLK_NPU_PRE_NDFT, and CLK_NPU_SRC are
+writable with CLK_SET_RATE_PARENT.
 
-The new comment and commit message are also inaccurate in stating that the
-DRM core restarts ioctls returning -EINTR/-ERESTARTSYS; drm_ioctl() returns
-the driver's error code directly, while syscall exit restarts -ERESTARTSYS
-and userspace drmIoctl() retries both EINTR and EAGAIN.
+Because CCF caches CLK_NPU's boot rate and does not re-read the register
+after SCMI_CLK_NPU runs, clk_mux_determine_rate_flags() skips npu_pvtpll_out
+and writes RK3568_CLKSEL_CON(7) directly.  This overwrites SCMI's mux and
+divider settings and can reparent CLK_NPU away from its PVTPLL parent.
 
-Because DRM_IOCTL_ROCKET_SUBMIT is input-only (DRM_IOW), fixing this
-properly requires completing all fallible job preparation and reservation
-locking for the whole batch before arming and pushing any job, as in
-panthor_ioctl_group_submit().
+Should CLK_NPU be dropped from assigned-clocks (or placed before
+SCMI_CLK_NPU if it is only intended as a fallback)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216095343.2504=
-526-1-midgy971@gmail.com?part=3D12
+526-1-midgy971@gmail.com?part=3D2
