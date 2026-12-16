@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7DD606A31F
-	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06238606A31F
+	for <dri-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:12:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qfJKkEy5
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dDeJ8rKM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B7FB910E393;
-	Wed, 16 Dec 2026 10:12:02 +0000 (UTC)
-X-Greylist: delayed 20122 seconds by postgrey-1.36 at gabe;
- Wed, 16 Dec 2026 10:11:55 UTC
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5034F10E2DC;
+	Wed, 16 Dec 2026 10:12:07 +0000 (UTC)
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AB0AA10E2DC
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4411210E381
  for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 10:11:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5w
- UNeOHgRP30fZjQbZRtIoR8rbno/iRjTfUDIHmfVAE=; b=qfJKkEy5qsBXllpDfj
- Y9BAALv0d7gh98x6Ikj87RxS6exz3KqanYXy2rES4hxStCJI4nxGaM+1hLThsNgH
- psMzxv6U3qLjr+4Hucpgjp637Kj4Nqst53jvt0aqOxQpTmZNZgjSOGdeaNztg0Wc
- BuehmWeNIlJsPpKKw2CDp0Uyw=
+ s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+ MIME-Version; bh=i5e4+bI35aOOS7x60gHA8ELsZwgWyv+/rhmkT/wualk=;
+ b=dDeJ8rKMfvXlKSbsO6XGeHej+p1vO4D77ha1/zZR6XsQvz2ZHZV80fW7iELsBP
+ /rL82WK2FpyHAS063ACkHwQ/oq3yXNQgcs+/b3XKgFKh6id3Lv/rCARdPZBRYMwE
+ VWHC+6L8rK2wTpd/zFF7ywzOCFYZ8+UlBFo0wJoR4iyno=
 Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
- by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id
- _____wDXf4rLYyJrqImoPQ--.41432S2; 
- Wed, 16 Dec 2026 18:11:24 +0800 (CST)
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
+ _____wD3H+7DYyJroJ4HQQ--.15771S2; 
+ Wed, 16 Dec 2026 18:11:15 +0800 (CST)
 From: Yi Lu <cod2643377464@163.com>
-To: Matthew Brost <matthew.brost@intel.com>,
+To: Philipp Stanner <phasta@mailbox.org>
+Cc: Matthew Brost <matthew.brost@intel.com>,
  Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- Philipp Stanner <phasta@mailbox.org>
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+ Christian =?utf-8?q?K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
- Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Subject: [PATCH v2] drm/sched: Use READ_ONCE() in spsc_queue_peek()
-Date: Wed, 16 Dec 2026 18:11:25 +0800
-Message-ID: <20261216101125.408-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Yi Lu <amatri@whu.edu.cn>,
+ Jing Chen <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,
+ Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Subject: Re: [PATCH] drm/sched: Use READ_ONCE() in spsc_queue_peek()
+Date: Wed, 16 Dec 2026 18:11:17 +0800
+Message-ID: <179741587709.401.8695780451919498006@163.com>
+In-Reply-To: <51c02f0a29011203d724f844b5e477dd4c423bf9.camel@mailbox.org>
+References: <20261216043606.505-1-cod2643377464@163.com>
+ <51c02f0a29011203d724f844b5e477dd4c423bf9.camel@mailbox.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDXf4rLYyJrqImoPQ--.41432S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr45Jw17Kr1xGrW3GF1Utrb_yoW8tF1DpF
- W3JFnxAa4rGFWUKFWDtry2gF43Zr98KF9FqryxK3s5ZF1qvF4rXryF9r13ZFs5Ar4DAw4j
- yrWIkFZ0qr17ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UWq2_UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8w1vXWsiY83olAAA3X
+X-CM-TRANSID: _____wD3H+7DYyJroJ4HQQ--.15771S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF1fCw47KFW7ur4rXF48tFb_yoW8AF4xpF
+ W7tF9rGF4kJrWfKF1kGa1UuFy5Ars5JFyYqr1fGFykAF45Z3Z3Zr4ftryxXF1UXr1qy34F
+ vrWFgF9Iy3ZxZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRt8nwUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0gNsWmsiY8NvVgAA33
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,65 +59,54 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Yi Lu <amatri@whu.edu.cn>
+On Wed, 16 Dec 2026 10:38:58 +0100, Philipp Stanner wrote:
+> That sounds wrong to me. How can ACCESS_ONCE be related to a race? It
+> missing should be UB. I'm also not sure whether it makes any guarantees
+> in regards to ordering? It merely tells the compiler "don't optimize
+> this away".
+>
+> Now if you think that there are real ordering issues, then this would
+> not suffice.
+...
+> Is an actual bug observed in the wild?
+...
+> Don't get me wrong, we could merge this as a precaution, it has upsides
+> and no downsides, but we could set clear (in the commit message)
+> whether we completely solve an issue with that or whether this fully
+> solves something or whether it's a "best effort improvement".
 
-In spsc_queue, spsc_queue_push() writes queue->head via WRITE_ONCE()
-when pushing into an empty queue, and spsc_queue_pop() reads queue->head
-via READ_ONCE(), whereas spsc_queue_peek() performs a plain unmarked
-load of queue->head.
+Hi Philipp,
 
-On current mainline, empty-to-non-empty transitions on entity->job_queue
-are serialized by entity->lock and rq->lock (since commit 2ab510e63197
-("drm/sched: Fix virtual runtime race")), and no runtime bug has been
-observed in the wild. However, as long as the lockless spsc_queue
-helper remains in place, leaving spsc_queue_peek() as an unmarked plain
-load is inconsistent with spsc_queue_push()/spsc_queue_pop() and relies
-on callers never peeking concurrently with a first-element push to avoid
-unmarked-access UB.
+Thanks for the review!
 
-Use READ_ONCE(queue->head) in spsc_queue_peek() as a precautionary,
-best-effort improvement to prevent compiler load tearing or reloading
-and keep the spsc_queue accessors consistent until spsc_queue is
-replaced.
+- No actual bug or crash was observed in the wild; this was spotted via
+  static inspection of spsc_queue.
 
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
-v1: https://lore.kernel.org/r/20261216043606.505-1-cod2643377464@163.com
-Changes in v2:
-- Rewrite commit message to clarify current mainline locking (since
-  commit 2ab510e63197) and make clear that this is a precautionary,
-  best-effort improvement against unmarked-access UB rather than a fix
-  for an observed runtime or memory-ordering bug (Philipp Stanner,
-  Sashiko).
-- Drop Fixes: tags accordingly.
- include/drm/spsc_queue.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- You are completely right about READ_ONCE() and the v1 commit message:
+  READ_ONCE() does not provide general CPU memory ordering, and we are
+  not claiming an active ordering bug here. Moreover, on current
+  mainline (since commit 2ab510e63197 ("drm/sched: Fix virtual runtime
+  race")), entity->lock and rq->lock already serialize the
+  empty-to-non-empty transitions on entity->job_queue.
 
-diff --git a/include/drm/spsc_queue.h b/include/drm/spsc_queue.h
-index ee9df8c..39bada7 100644
---- a/include/drm/spsc_queue.h
-+++ b/include/drm/spsc_queue.h
-@@ -54,7 +54,7 @@ static inline void spsc_queue_init(struct spsc_queue *queue)
- 
- static inline struct spsc_node *spsc_queue_peek(struct spsc_queue *queue)
- {
--	return queue->head;
-+	return READ_ONCE(queue->head);
- }
- 
- static inline int spsc_queue_count(struct spsc_queue *queue)
--- 
-2.43.0
+- As you noted, the point of marking the load in spsc_queue_peek() is
+  purely to avoid an unmarked plain C load (compiler load
+  tearing/reloading UB if ever invoked concurrently with a first-element
+  push) and keep spsc_queue_peek() consistent with spsc_queue_push() and
+  spsc_queue_pop() while spsc_queue is still around.
+
+I will send a v2 shortly with the commit message rewritten to state
+clearly that this is a precautionary, best-effort improvement (and with
+the Fixes: tags dropped accordingly).
+
+Best regards,
+Yi Lu
 
