@@ -2,56 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A64B606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0464606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8tW1eIQ
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGZY6pVd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E06E810E477;
-	Thu, 17 Dec 2026 18:12:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10B0A10E477
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:12:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 56D13605FD;
- Thu, 17 Dec 2026 18:12:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189731F000D9;
- Thu, 17 Dec 2026 18:12:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797531130;
- bh=j6td+v4oHCKiHd3zfnVJrk0PbpRGGHNbqQJX9XWB0pw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=c8tW1eIQUYBgMD56lFDBZ5ZTDgcVz0bUERb+uJ/7CRFma3PZEr1qUMJ/gib2zicXm
- FA5xlIVNoGyXIH0tItM/2LtO/XWBme5KvF6QF28YoM+kqa3k5cLqunmvcdcw2sUuFg
- 5D/7TF31CgcU8uUt/pWGo1pLm4K/MVqvseMFcxjl72+ANS34kKIverogfUfmAaNPLc
- p1WznUkhHTTA5LAp6dh8sW6BSoogBfiD99Evuff+uuDJN4Wn9ccvFz2l1fYzf0ZSa0
- va1cQRMY3eYDlyKQIoHGgqSqHQ9v1z/Ta0YU8PppFlHA8x84h+rkelxbQdfaUknIbm
- HTuXoRUe+M7NQ==
-Message-ID: <sashiko-outbox-275876@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
-To: "Ding Feng" <dingf3ng@gmail.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
-Cc: "Yiming Qian" <yimingqian591@gmail.com>,
- "Keenan Dong" <keenanat2000@gmail.com>, "John
- Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Liam R .
- Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy" <vivek.kasireddy@intel.com>,
- "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
- Stanner" <phasta@kernel.org>, "Kevin Tian" <kevin.tian@intel.com>, "Joerg
- Roedel" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>,
- "Robin Murphy" <robin.murphy@arm.com>, linux-mm@kvack.org,
- dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261216181137.9736-1-dingf3ng@gmail.com>
-References: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 15D3410E431;
+	Thu, 17 Dec 2026 18:33:55 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BE86D10E431
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:33:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797532427;
+ bh=DuJz13r90PpQj6co2et72iliMpaxRe5nelrNQg7YEeg=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=IGZY6pVd2TfzjO+a4nHiMh0TQgGTcKgrtmwm0P3NmZhyQ0cz3ZRI/1sIVH4pdrs6T
+ gjwb86QkOwdtHK8Bx8qDvr5InShuctF6AQtOCgRsyAkoOjDN/wcrplO21KsH8oo1tn
+ EFAC1OKz38MMVSl+0mpLH5sMP0lMJ2Pg8mgDgjXcAYqUVmjF6+SPfgzPDX+w1dzAI5
+ 2Y5OS8rwgF3BX3f2zokxAGMKgTY7nNfxUSvIN5xgGTGoNLNUTPnEJihZ9oXvxXtLlt
+ w5lRf9vrvXnSS2rbQuPbGUk6us7ribiX9fr/iWXz15WTXDcHENrFAneyahwLWFSfIE
+ /js4sQRxiK7+A==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: cristicc)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 3BCD617E0183;
+ Thu, 17 Dec 2026 19:33:45 +0100 (CET)
+Message-ID: <fa65db7a-1752-4ef7-8618-97f7b88b11d9@collabora.com>
+Date: Thu, 17 Dec 2026 20:33:44 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:12:08 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 68/74] drm/connector: Remove drmm_connector_hdmi_ini2()
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
+ <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
+ <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
+ Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
+ Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
+Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
+ linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
+References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
+ <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
+ <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+ <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
+ <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,86 +77,80 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mm/gup: memfd_pin_folios() unconditionally checks write access
---
+Hi Luca,
 
-commit 14e55b189e728d5b5a164740a311d34baba548b1
-Author: Ding Feng <dingf3ng@gmail.com>
+On 12/17/26 8:05 PM, Luca Ceresoli wrote:
+> Hi Cristian,
+> 
+> On Fri Dec 11, 2026 at 6:43 PM CET, Cristian Ciocaltea wrote:
+>> Hi Luca,
+>>
+>> On 12/11/26 4:30 PM, Luca Ceresoli wrote:
+>>> Hello Cristian,
+>>>
+>>> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
+>>>> All callers have been converted to the new drmm_connector_hdmi_init()
+>>>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
+>>>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
+>>>>
+>>>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+>>>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+>>>
+>>> Any news about removing the old drmm_connector_hdmi_ini2()?
+>>>
+>>> As of current drm-misc-next it is used only by tests, so I guess the test
+>>> need to be converted to the new _init() API first. After all, testing a
+>>> function that is unused outside of testing is pretty useless, isn't it? :)
+>>>
+>>> So I was wondering whether you have a specific series to do that.
+>>
+>> Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
+>> happy with:
+>>
+>>   [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
+>>
+>> The remaining 5 patches are just tests that need R-b/A-b, and some of them have
+>> a runtime dependency on a couple of commits from drm-misc-fixes that haven't
+>> been merged back to drm-misc-next yet.
+>>
+>> Now I'm wondering why b4 didn't pick you among the target email recipients. The
+>> only bridge-related changes in that series are for
+>> drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
+>>
+>>   $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
+>>   Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
+>>   Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
+>>   Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
+>>   David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
+>>   Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
+>>   Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
+>>   [...]
+>>
+>> So you are not listed as maintainer, and b4 seems to trigger separate
+>> invocations, and both exclude non-maintainers:
+>>
+>>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
+>>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
+>>
+>> I added you manually to the recipients list in the cover letter so you won't
+>> miss the next revision(s).
+> 
+> And indeed I got the v3 in my inbox, and reviewed it. Thanks! :)
 
-mm/gup: check write access in memfd_pin_folios()
+Thanks for your quick review!
 
-This commit adds shared writable-mapping access and seal checks to
-memfd_pin_folios(), keeping i_mmap_writable elevated while pinning so
-F_SEAL_WRITE cannot be added concurrently.
+I'm preparing v4 addressing some (minor) findings from Sashiko, and if there are
+no objections I'm going to merge the first 19 patches (the one mentioned above
+has been dropped).
 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e6832a397..6b920da7870f1 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
->  }
->  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
-> =20
-> +/*
-> + * Applies the access and seal checks of a new shared writable mapping of
-> + * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot=
- be
-> + * added until the caller lowers it with mapping_unmap_writable(). After=
- that,
-> + * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
-> + */
-> +static int memfd_pin_writable(struct file *memfd)
-> +{
-> +	int seals =3D memfd_get_seals(memfd);
-> +
-> +	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
-> +	    IS_APPEND(file_inode(memfd)))
-> +		return -EACCES;
-> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +		return -EPERM;
-> +	return mapping_map_writable(memfd->f_mapping);
-> +}
-
-[ ... ]
-
-> @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t s=
-tart, loff_t end,
->  	if (end >=3D i_size_read(file_inode(memfd)))
->  		return -EINVAL;
-> =20
-> +	ret =3D memfd_pin_writable(memfd);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-Does unconditionally requiring write access here regress read-only
-IOMMU_IOAS_MAP_FILE mappings?
-
-iommufd supports read-only file mappings (IOMMU_IOAS_MAP_READABLE without
-IOMMU_IOAS_MAP_WRITEABLE) by clearing pages->writable in
-iopt_map_file_pages() and rejecting writes, yet pin_memfd_pages() still
-pins them through memfd_pin_folios().
-
-As a result, read-only mappings of read-only, append-only, or write-sealed
-files now fail with -EACCES or -EPERM (lazily on domain attach if the IOAS
-has no domain yet).  This breaks QEMU guests using read-only shared
-file-backed memory with iommufd and would regress stable kernels.
-
-Passing a write-intent flag to memfd_pin_folios() would let udmabuf and
-writable IOMMU_IOAS_MAP_FILE enforce write checks without breaking
-read-only mappings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216181137.9736=
--1-dingf3ng@gmail.com?part=3D1
+Regards,
+Cristian
