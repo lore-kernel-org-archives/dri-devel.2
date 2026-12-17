@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0E2606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA11606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jn6DHeuB
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jYrRcBoB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D6E75113035;
-	Thu, 17 Dec 2026 13:09:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABF1210F003;
+	Thu, 17 Dec 2026 13:09:38 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C8DD113034
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:08:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 80C13113029
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:08:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797512928;
- bh=3T+vVtvA819ebGafzmU3uR3BNZQUqLU3pfKcb/uIXTY=;
+ s=mail; t=1797512926;
+ bh=7He3HAdBNwQfMVKnpDpFLEhoCvQptxnnzrFUGFU/mIw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=jn6DHeuBZV3CxzJH6WR8ZiddRYnRpvfYARkBrm7fJmycvlpOvzTlfl+Huosv7YiqI
- CYpfbZFCad3tziKCxzbalx3nm3SgOq+I7PVE8k5EXNBi+HwAPmT+obE7b4SiTXTaBj
- egqZ0qNoMlChH9Pde8lGgbHC4tV6rpajq5RMHpVtuCQqvLXcMFN4AKdvsm7MICCm4O
- wWHff2A6Pd4K2anfAMkMORbEKNKk1M5Gysh6D4jlAakG4wRBMwVlQoJzZpKiqUJbNe
- 52+ILVRyacIOG8rEwhMVljZ0PMopxesVivvC0QhzF2MreNJiBw8tGu0zJChv/5KzBH
- K+mH4aHHhdViA==
+ b=jYrRcBoBHCc3Ggn6uwW8UxQmiYbmeF1YEjBCB8pg/EZ6s5meAH7inxIkLhlTic4Vb
+ JJZpA5HG6FB86/BYmwrS7VmIPS6NkLFrmmS/qYzEQtwj+KvomJGWzW01rxBaaoB4Qn
+ pGtMbBgYYW98nxIFgcsvdYqAZf7toVbi/c3s09HME1Curbz2lsmRghmwqcQs8rh7rZ
+ E5D40dt45KbkcRKrjSPJxRIljeutErP20h6e1FGzZXVFdioGfopIXQJhOw8y/TySLw
+ SoCxcYYadw2bN41OcgYcN7D4qxuFLgZYpI8CHLpz0J7BpAbJN5NKY9tQ150xiRyn8o
+ bOITXPnzeYKxQ==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id E9D5217E1072;
- Thu, 17 Dec 2026 14:08:47 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 6032517E0EA9;
+ Thu, 17 Dec 2026 14:08:46 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:41 +0200
-Subject: [PATCH v3 08/24] drm/connector: Drop redundant hdmi
- supported_formats field
+Date: Thu, 17 Dec 2026 15:08:39 +0200
+Subject: [PATCH v3 06/24] drm/connector: Remove drmm_connector_hdmi_ini2()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-8-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-6-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -71,70 +70,153 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that all users migrated to the new drmm_connector_hdmi_init()
-signature, supported_formats is provided through struct
-drm_connector_hdmi_funcs, a reference to which is already stored in
-drm_connector_hdmi.
-
-Drop the redundant field from drm_connector_hdmi and point its users to
-hdmi.funcs->supported_formats instead.
+All callers have been converted to the new drmm_connector_hdmi_init()
+signature, so drop the transitional drmm_connector_hdmi_init2() helper
+along with its declaration, EXPORT_SYMBOL() and kernel-doc.
 
 Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
 Tested-by: Robin Räber <robin.raebi@gmail.com>
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
 Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_state_helper.c | 2 +-
- drivers/gpu/drm/drm_connector.c                 | 3 ---
- include/drm/drm_connector.h                     | 6 ------
- 3 files changed, 1 insertion(+), 10 deletions(-)
+ drivers/gpu/drm/drm_connector.c | 102 ----------------------------------------
+ include/drm/drm_connector.h     |   9 ----
+ 2 files changed, 111 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-index b553ca0c5a71..48331fbf6392 100644
---- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-+++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-@@ -427,7 +427,7 @@ sink_supports_format_bpc(const struct drm_connector *connector,
- 		return false;
- 	}
- 
--	if (!(connector->hdmi.supported_formats & BIT(format))) {
-+	if (!(connector->hdmi.funcs->supported_formats & BIT(format))) {
- 		drm_dbg_kms(dev, "%s format unsupported by the connector.\n",
- 			    drm_hdmi_connector_get_output_format_name(format));
- 		return false;
 diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 898b619aa699..0cb38d4427e2 100644
+index da0b16f25ac4..e1cd4f720b37 100644
 --- a/drivers/gpu/drm/drm_connector.c
 +++ b/drivers/gpu/drm/drm_connector.c
-@@ -617,9 +617,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
- 	if (ret)
- 		return ret;
+@@ -682,108 +682,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ }
+ EXPORT_SYMBOL(drmm_connector_hdmi_init);
  
--	/* TODO: remove after conversion to new drmm_connector_hdmi_init() */
--	connector->hdmi.supported_formats = hdmi_funcs->supported_formats;
+-/**
+- * drmm_connector_hdmi_ini2 - Init a preallocated HDMI connector
+- * @dev: DRM device
+- * @connector: A pointer to the HDMI connector to init
+- * @vendor: HDMI Controller Vendor name
+- * @product: HDMI Controller Product name
+- * @funcs: callbacks for this connector
+- * @hdmi_funcs: HDMI-related callbacks for this connector
+- * @connector_type: user visible type of the connector
+- * @ddc: optional pointer to the associated ddc adapter
+- * @supported_formats: Bitmask of @drm_output_color_format listing supported output formats
+- * @max_bpc: Maximum bits per char the HDMI connector supports
+- *
+- * Initialises a preallocated HDMI connector. Connectors can be
+- * subclassed as part of driver connector objects.
+- *
+- * Cleanup is automatically handled with a call to
+- * drm_connector_cleanup() in a DRM-managed action.
+- *
+- * The connector structure should be allocated with drmm_kzalloc().
+- *
+- * The @drm_connector_funcs.destroy hook must be NULL.
+- *
+- * Returns:
+- * Zero on success, error code on failure.
+- */
+-int drmm_connector_hdmi_ini2(struct drm_device *dev,
+-			     struct drm_connector *connector,
+-			     const char *vendor, const char *product,
+-			     const struct drm_connector_funcs *funcs,
+-			     const struct drm_connector_hdmi_funcs *hdmi_funcs,
+-			     int connector_type,
+-			     struct i2c_adapter *ddc,
+-			     unsigned long supported_formats,
+-			     unsigned int max_bpc)
+-{
+-	int ret;
 -
- 	/*
- 	 * The supported HDMI version can be used to determinate the maximum
- 	 * TMDS character rate allowed by the specification. Some controllers,
+-	if (!vendor || !product)
+-		return -EINVAL;
+-
+-	if ((strlen(vendor) > DRM_CONNECTOR_HDMI_VENDOR_LEN) ||
+-	    (strlen(product) > DRM_CONNECTOR_HDMI_PRODUCT_LEN))
+-		return -EINVAL;
+-
+-	if (!(connector_type == DRM_MODE_CONNECTOR_HDMIA ||
+-	      connector_type == DRM_MODE_CONNECTOR_HDMIB))
+-		return -EINVAL;
+-
+-	if (!supported_formats || !(supported_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444)))
+-		return -EINVAL;
+-
+-	if (connector->ycbcr_420_allowed != !!(supported_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420)))
+-		return -EINVAL;
+-
+-	if (!(max_bpc == 8 || max_bpc == 10 || max_bpc == 12))
+-		return -EINVAL;
+-
+-	if (!hdmi_funcs->avi.clear_infoframe ||
+-	    !hdmi_funcs->avi.write_infoframe ||
+-	    !hdmi_funcs->hdmi.clear_infoframe ||
+-	    !hdmi_funcs->hdmi.write_infoframe)
+-		return -EINVAL;
+-
+-	ret = drmm_connector_init(dev, connector, funcs, connector_type, ddc);
+-	if (ret)
+-		return ret;
+-
+-	connector->hdmi.supported_formats = supported_formats;
+-	strtomem_pad(connector->hdmi.vendor, vendor, 0);
+-	strtomem_pad(connector->hdmi.product, product, 0);
+-
+-	/*
+-	 * drm_connector_attach_max_bpc_property() requires the
+-	 * connector to have a state.
+-	 */
+-	if (connector->funcs->atomic_create_state) {
+-		struct drm_connector_state *state;
+-
+-		state = connector->funcs->atomic_create_state(connector);
+-		if (IS_ERR(state))
+-			return PTR_ERR(state);
+-
+-		connector->state = state;
+-	}
+-
+-	drm_connector_attach_max_bpc_property(connector, 8, max_bpc);
+-	connector->max_bpc = max_bpc;
+-
+-	if (max_bpc > 8)
+-		drm_connector_attach_hdr_output_metadata_property(connector);
+-
+-	ret = drm_connector_attach_color_format_property(connector, supported_formats);
+-	if (ret)
+-		return ret;
+-
+-	connector->hdmi.funcs = hdmi_funcs;
+-
+-	return 0;
+-}
+-EXPORT_SYMBOL(drmm_connector_hdmi_ini2);
+-
+ /**
+  * drm_connector_attach_edid_property - attach edid property.
+  * @connector: the connector
 diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index 70c73e9759e2..cbda7474b1f8 100644
+index d9aa372939bd..86fffdbd57d9 100644
 --- a/include/drm/drm_connector.h
 +++ b/include/drm/drm_connector.h
-@@ -2180,12 +2180,6 @@ struct drm_connector_hdmi_audio {
-  * struct drm_connector_hdmi - DRM Connector HDMI-related structure
-  */
- struct drm_connector_hdmi {
--	/**
--	 * @supported_formats: Bitmask of @drm_output_color_format
--	 * supported by the controller.
--	 */
--	unsigned long supported_formats;
--
- 	/**
- 	 * @max_tmds_char_rate: Maximum TMDS character rate, in Hz,
- 	 * supported by the controller.
+@@ -2803,15 +2803,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 			     const struct drm_connector_hdmi_funcs *hdmi_funcs,
+ 			     int connector_type,
+ 			     struct i2c_adapter *ddc);
+-int drmm_connector_hdmi_ini2(struct drm_device *dev,
+-			     struct drm_connector *connector,
+-			     const char *vendor, const char *product,
+-			     const struct drm_connector_funcs *funcs,
+-			     const struct drm_connector_hdmi_funcs *hdmi_funcs,
+-			     int connector_type,
+-			     struct i2c_adapter *ddc,
+-			     unsigned long supported_formats,
+-			     unsigned int max_bpc);
+ void drm_connector_attach_edid_property(struct drm_connector *connector);
+ int drm_connector_register(struct drm_connector *connector);
+ int drm_connector_dynamic_register(struct drm_connector *connector);
 
 -- 
 2.56.0
