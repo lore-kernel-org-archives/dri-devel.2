@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BC6606A321
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B624606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUG3nLjJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1FDB710E4D2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C21210FDDF;
 	Thu, 17 Dec 2026 05:48:15 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5DF110E4D2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6483510E4D2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 27F0261FA5;
- Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16EA61F0156C;
- Thu, 17 Dec 2026 05:47:55 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DBA3F61F8B;
+ Thu, 17 Dec 2026 05:48:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A29A1F01576;
+ Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486476;
- bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
+ s=k20260515; t=1797486482;
+ bh=kSEqEhIckyputpLvERFb6+VABd3YcwjxGUrOKnQVcg0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DTOrTvgvDgdCvGIJ7Hx/3j+iEU58oMetjMJHdqSeZMSve1ev4wi0b15Ki5X+K6RGq
- C8jee5r9sXYREeBO4TPOCCcMsKcnw44lcFad2ZTdimr20PhrPrFuo0s3LTGQzs6MwI
- H2YzmiPakxfwhz5LRuX19SqmkU97qO45VnrTj3Ixusewo/nPPkpWLD6P8/84mbsy6p
- x8eRM2lRXXX8HXzC2s/4uyY3aM7VRLSQhrTjqNfLT30K3rvNLsy9uCQEcW2bBPUiwr
- H2Ok6qIDW6xukHlJl7nvqPQx+7d085jF8wjcITFSjb69yeGzUJ3ggrJoraFlIhWIyt
- QQNhN9MWiLe5g==
-Message-ID: <sashiko-outbox-274541@kernel.org>
+ b=VUG3nLjJMSsMwB8BoAAhHdY+QuZMsCIaJaQu0kmlH67I5kygeQc7Lni5iFeYRiIJL
+ RU+X9/Aub1XekNBHGKmomCe5fz2ZPrYr33cM1Ckb3ugKKAFQ4LVaiYUGQsCegbTOaw
+ Gc5yIWbPyOt/hZYIa9d7y6/r5oJqAwW+viH0KXFVRR2fL0AjjX/WhAkjuvIxOabc6D
+ ghosjVKQ5M2DehTgOn6Q/R2nrAJq30OGVAT7AKgvo9NTdiPc52+F0SF2074ugffn1B
+ RQWy/ed0dQk7AcgDiwu11gE7nGg3f8FlJXOxkHLHMzHzWgr0NMvCj1UhiKyvul+6KE
+ X+gpI9fcI4gvA==
+Message-ID: <sashiko-outbox-274547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
- alloc_cc_shared
+Subject: Re: [PATCH v12 21/37] dma-contiguous: Prepare allocation and free
+ interfaces for shared memory
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>, 
@@ -59,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-16-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-22-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-16-aneesh.kumar@kernel.org>
+ <20261216053807.127524-22-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:54 +0000
+Date: Thu, 17 Dec 2026 05:47:59 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,59 +88,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] virt: tdx-guest: power-of-two over-allocation in
-  alloc_quote_buf()
+- [Low] dma-contiguous: unused attrs added to
+  dma_alloc_from_contiguous()
 --
 
-commit 1f7f2500e937a19e08261db6a1442414f4f8f82a
+commit 9ca6b7105306b7b8e55865f42fc44c564e0c514d
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
+dma-contiguous: Prepare allocation and free interfaces for shared memory
 
-This commit replaces alloc_pages_exact()/free_pages_exact() and manual
-set_memory_decrypted()/set_memory_encrypted() calls for the TDX guest quote
-buffer with alloc_cc_shared() and free_cc_shared().
+This commit adds a DMA attributes argument to dma_alloc_from_contiguous(),
+dma_alloc_contiguous(), and dma_free_contiguous(), and adds an optional
+alloc_size output parameter to dma_alloc_contiguous().
 
-> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/=
-tdx-guest/tdx-guest.c
-> index 11d741da3b35f..a7c1cf71f7a6a 100644
-> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
-> +++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
-
-[ ... ]
-
->  static struct tdx_quote_buf *alloc_quote_buf(void)
+> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+> index 90937dc7c627d..70fb55392e65b 100644
+> --- a/kernel/dma/contiguous.c
+> +++ b/kernel/dma/contiguous.c
+> @@ -366,7 +367,7 @@ int __init dma_contiguous_reserve_area(phys_addr_t si=
+ze, phys_addr_t base,
+>   * function.
+>   */
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int align, bool no_warn)
+> +		unsigned int align, unsigned long attrs, bool no_warn)
 >  {
-> -	size_t alloc_size =3D PAGE_ALIGN(get_quote_buf_size());
-> -	struct tdx_quote_buf *buf;
-> -	unsigned int count;
-> -
-> -	count =3D alloc_size >> PAGE_SHIFT;
-> -
-> -	buf =3D alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
-> -	if (!buf)
-> -		return NULL;
-> -
-> -	if (set_memory_decrypted((unsigned long)buf, count))
-> -		return NULL;
-> -
-> -	return buf;
-> +	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
->  }
+>  	if (align > CONFIG_CMA_ALIGNMENT)
+>  		align =3D CONFIG_CMA_ALIGNMENT;
 
 [Severity: Low]
-Can switching from alloc_pages_exact() to alloc_cc_shared() permanently pin
-nearly twice as much shared memory for the quote buffer?
+As reported by Jason Gunthorpe on v11 [1], does dma_alloc_from_contiguous()
+need the new attrs parameter at all?
 
-When tdx_get_max_quote_size() reports a power-of-two size such as 128 KiB,
-get_quote_buf_size() adds the 24-byte struct tdx_quote_buf header, pushing
-the request just past a power-of-two boundary.
+Later in this series, atomic pools in kernel/dma/pool.c move to
+dma_alloc_contiguous(), leaving no callers that pass a non-zero attrs to
+dma_alloc_from_contiguous().  The remaining call sites in
+arch/arm/mm/dma-mapping.c and kernel/kexec_file.c just pass 0.
 
-Unlike alloc_pages_exact(), alloc_cc_shared() rounds up to a compound order
-and retains the unused tail pages until module unload.  That converts and
-pins 256 KiB instead of 132 KiB, even though tdx_report_new_locked() only
-passes PAGE_ALIGN(quote_buf_size) to tdx_hcall_get_quote().
+The follow-up patch also only enforces alignment and count for
+__DMA_ATTR_ALLOC_CC_SHARED here without converting pages to shared memory,
+and dma_release_from_contiguous() does not take attrs or convert them back.
+This contradicts the commit message and diverges from dma_alloc_contiguous(=
+).
+
+Dropping attrs from dma_alloc_from_contiguous() avoids the unused parameter,
+the API inconsistency, and the churn in unrelated callers.
+
+[1] https://lore.kernel.org/r/20261203153644.GA1074888@ziepe.ca
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D15
+24-1-aneesh.kumar@kernel.org?part=3D21
