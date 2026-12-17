@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0095606A680
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A48B606A680
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIyWikL6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNI3sxZx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 62B3010EA80;
-	Thu, 17 Dec 2026 08:49:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E20610EA6C;
+	Thu, 17 Dec 2026 08:49:45 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9EB410EA6C
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:49:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6433510EA6C
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:49:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C811260E7D;
- Thu, 17 Dec 2026 08:49:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F8B1F01564;
- Thu, 17 Dec 2026 08:49:08 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DABAF61F5B;
+ Thu, 17 Dec 2026 08:49:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2582A1F01564;
+ Thu, 17 Dec 2026 08:49:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797497349;
- bh=hKFSpycZ+ojd96NaISfIzj20BudYzQVa1MLMFZe8lh8=;
+ s=k20260515; t=1797497378;
+ bh=ocYxO4vRZi4s3rb+BRR+q+FCII6sgdSjr5upxeoK4cs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HIyWikL6Xapkp1+q/9K2bkoa2eMDPhPGxM+CgU5AHTf4efF+SvIKzbQ8C+tsxNHvp
- pzA729i9clatwY1k7oEfkrO8WW32L81e1XyTz3Kjjd5MOKUcp2yOGGgmuY85PuI/8X
- BONIX7RACa99Dzshk1vk2nQcvMbdBpMLcnTKv3UkziKSyCqRv/FDYvjkWcHbKG/njl
- eapGziCcK0rewKTjePdfyQzYjd/XhaLA4GDwgtmQfBC32BYaTWkIwXwxbGulITV5t+
- GZygZZXFKCA1Q+H12ve6DDqRiU5XQusE1OkohrZb+91QHKJ203hS0nxHsXveWfRR1j
- Mzzb0nbcP16eQ==
-Message-ID: <sashiko-outbox-274817@kernel.org>
+ b=DNI3sxZxkMCT9/JZa2inayXznUEwo1qbM3RNZHTY5tu7xf+rr4KNDJbrC9ecGxmso
+ rDkfBa4vT4NlgMgI6Fdfj49CdqVa/LR/uQNhWZK74zjQRfl55AlIUAZpWQi6P0OS2V
+ Wpwzda6YD5czK0WfqcGKXwSZ4i21fCQ66P3ovfXqHy6OJr3czaOMFpbFGMPKdvrhqM
+ D0ZFThDwDLq+k7106tYqHselfe4ABOMV9+zFjiaLQIU4NlYZXuTEDFimUjrib+Onnv
+ 3mKPncCkmZxLNuSEBh0ibqiVyqDe89MLBs1DrUDRD2+9bjGIJ48gy5kwRSOIQJr2qX
+ dxpVhWm+H42sw==
+Message-ID: <sashiko-outbox-274821@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 04/18] gpu: nova-core: gsp: add the GSP_INIT command
- and its reply
+Subject: Re: [PATCH v4 12/18] gpu: nova-core: gsp: drain the message queue
+ while waiting for GSP suspend
 To: "Alexandre Courbot" <acourbot@nvidia.com>,
  "Danilo Krummrich" <dakr@kernel.org>, "Alice
  Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
@@ -47,14 +47,14 @@ Cc: "John Hubbard" <jhubbard@nvidia.com>,
  Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
  Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-b4-r000-switch-v4-4-5bdb5cfe3d4a@nvidia.com>
+In-Reply-To: <20261217-b4-r000-switch-v4-12-5bdb5cfe3d4a@nvidia.com>
 References: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
- <20261217-b4-r000-switch-v4-4-5bdb5cfe3d4a@nvidia.com>
+ <20261217-b4-r000-switch-v4-12-5bdb5cfe3d4a@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:49:08 +0000
+Date: Thu, 17 Dec 2026 08:49:36 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,56 +76,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] gpu: nova-core: non-yielding 15s udelay busy-wait polling
-  GspInit completion
+- [Medium] gpu: nova-core: unbounded cmdq.drain() bypasses
+  shutdown_gsp() timeout
 --
 
-commit 42e8b674ec81383d1606c15841edfae01b32d4d0
+commit 59dcdbb994c80ae0e5b24df6e9f217ab732efd3f
 Author: John Hubbard <jhubbard@nvidia.com>
 
-gpu: nova-core: gsp: add the GSP_INIT command and its reply
+gpu: nova-core: gsp: drain the message queue while waiting for GSP suspend
 
-This commit implements the GMC GSP_INIT command and its reply decoder,
-encoding system information and registry keys into an NVKV request and
-decoding the GSP-RM response into GspStaticInfo.
+This commit replaces the falcon suspend wait in Gsp::shutdown_gsp() with
+a poll loop that drains the GSP message queue on each iteration until the
+RISC-V processor reports suspended.
 
-> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
--core/gsp/commands/gmc.rs
-> new file mode 100644
-> index 0000000000000..9e8f40911472a
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> @@ -0,0 +1,134 @@
-
-[ ... ]
-
-> +impl CommandToGsp for GspInit {
-> +    const COMMAND: GmcCommandId =3D GmcCommandId::GspInit;
-> +    /// Largest reply that the driver accepts, in bytes.
-> +    const MAX_REPLY_SIZE: u32 =3D cv!(GMC_MAX_PAYLOAD_SIZE);
-> +    /// `GspInit` can take longer than 5 seconds to complete on some SKU=
-s.
-> +    const COMPLETION_TIMEOUT: Delta =3D Delta::from_secs(15);
+> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
+p/boot.rs
+> index 2904f1ac74593..910a653b581d5 100644
+> --- a/drivers/gpu/nova-core/gsp/boot.rs
+> +++ b/drivers/gpu/nova-core/gsp/boot.rs
+> @@ -106,8 +106,29 @@ fn shutdown_gsp(
+>          // Command to shut the GSP down.
+>          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(m=
+ode))?;
+> =20
+> -        // Wait until GSP signals it is suspended.
+> -        gsp_falcon.wait_for_processor_suspend()
+> +        let mut drain_result =3D Ok(());
+> +
+> +        // Wait until GSP signals it is suspended. GSP-RM posts messages=
+ while it suspends, and the
+> +        // GSP event interrupt is already freed, so this poll drains the=
+m.
+> +        let res =3D read_poll_timeout(
+> +            || {
+> +                // Check `is_processor_suspended()` before draining to k=
+eep waiting for suspend even
+> +                // if draining fails on a malformed message.
+> +                let suspended =3D gsp_falcon.is_processor_suspended();
+> +                // Only drain if it didn't fail before.
+> +                if drain_result.is_ok() {
+> +                    drain_result =3D cmdq.drain();
+> +                }
+> +                Ok(suspended)
+> +            },
+> +            |suspended| *suspended,
+> +            Delta::from_millis(10),
+> +            Delta::from_secs(5),
+> +        )
+> +        .map(|_| ());
 
 [Severity: Medium]
-As reported by Eliot Courtney on v2 [1], does waiting up to 15 seconds for
-GspInit completion busy-wait in a non-yielding loop?
+As reported by Eliot Courtney on v1 [1], can cmdq.drain() bypass the
+5-second timeout in shutdown_gsp()?
 
-CmdqInner::await_gmc_reply() passes COMPLETION_TIMEOUT down to
-CmdqInner::wait_for_msg(), which calls read_poll_timeout() with a 1 us
-sleep delta.  For durations of 10 us or less, fsleep() uses udelay(), and
-read_poll_timeout() only calls cpu_relax() without cond_resched().
+read_poll_timeout() only checks the timeout and sleeps after the poll
+closure returns.  CmdqInner::drain() loops without a deadline or message
+limit using Delta::ZERO, which polls the ring directly without sleeping
+and advances the CPU read pointer as each message is consumed.
 
-On CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY kernels, this spins on
-a CPU for over 5 seconds during normal boot on slower SKUs and up to 15
-seconds on timeout while holding the Cmdq mutex, starving runnable tasks
-and risking RCU CPU stall or soft-lockup warnings.
+If wedged GSP firmware keeps posting valid messages without suspending,
+drain() spins indefinitely holding Cmdq::inner.  Gsp::unload() then
+never runs unload_bundle to reset the GSP, hanging device unbind and
+risking soft lockups on non-preemptible kernels.
 
-Could CommandToGsp specify a polling interval (or derive one from the
-timeout) above 10 us so fsleep() sleeps instead of busy-waiting?
+Bounding drain() with a monotonic deadline, similar to
+CmdqInner::await_msg_with(), or a per-call message cap would keep the
+suspend timeout effective.
 
-[1] https://lore.kernel.org/r/DNKF2NMMQN5G.Y8YU6TIZ6R4F@nvidia.com
+[1] https://lore.kernel.org/r/DNBO1S1E1492.31ZNAOWG9Q72U@nvidia.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-r000-sw=
-itch-v4-0-5bdb5cfe3d4a@nvidia.com?part=3D4
+itch-v4-0-5bdb5cfe3d4a@nvidia.com?part=3D12
