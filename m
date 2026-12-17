@@ -2,75 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81AB606A33D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522BB606A337
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCrevMaZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D4ieA12j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 25BC310EFCA;
-	Thu, 17 Dec 2026 14:48:42 +0000 (UTC)
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com
- [209.85.216.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5CCFF10EFCA
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:48:36 +0000 (UTC)
-Received: by mail-pj1-f45.google.com with SMTP id
- 98e67ed59e1d1-3b48847e58bso48532a91.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 06:48:36 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7D69113141;
+	Thu, 17 Dec 2026 14:51:27 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6240911313E
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797518916; x=1798123716; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=rCV9Zrmg6tlqWKejr+QioZcSFqDxNv7ah2AlAs2ox0w=;
- b=QCrevMaZaYQChLrTcZ4UjUL2JP2SrIB7oiYH3idIimzPK9sIUMsWq8gvrkVUfBpNaM
- ilEijiVAUjj1leMYjYgY2/h35DUwHyo0ZNgk30To8sUM1VkYQRiLxXaJl//PJJ6TalZR
- UINlfxs+HMuQKd4rttrsJ8lv4kt6uwZKHqDhUp6vtQ8ysHdqhudXlWAvXO58QtoW6Cgb
- +Ek1ujux1rqDIeD4KeVo4ZfdFlmzek1h/dzd9yEPNr2ndkshmJj4RM2oNoxrIDA5gv+f
- DkC1g57jp2lthBqR9sdtm5xIxTxQ+/1pJxK69Nq1FEAe/xrenTicWIK/t0FUTpYnHgdG
- +Yag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797518916; x=1798123716;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=rCV9Zrmg6tlqWKejr+QioZcSFqDxNv7ah2AlAs2ox0w=;
- b=daYuauvb70Uufj/algU6E7R7JDySvV+gzP5tr+xaLpggFxcCpdLuL7QHAV17dMCO7G
- Tmmu88bNGs19oi5+4RdhYovlNdYwC42qEGxY19/zt7pqM/tHwWc57xQRBwjkzooTuKpn
- vvLQKgSEGalsVqQUNw/DNO0wFq7m0A3RFKxTNOxnar5VUklwOqUgsL4F/zHixAy4cY7o
- GjS9PU56pADtTdK1BSQp3VTvxTPjWQaQrM9kk9t98gtCfcyVAOTgkh30UFbIT0bzLprn
- NAgnXSPOaMLW/+DVWMOdTwxzGxSrRcAICXIop49LfNLr8X0C4UuFaf91d9mEg1XF4N10
- 77fw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFYZwiyTyuxnwxYrl616KOwr/OwIMvG5ODBnMzFnTjmIkMXELw0PvcIv17FcfzviY+HkVRvhyZHwtc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG/lzoOUZZy9CV/X7+zSD3y/G/S7/miqvLsllUpZGI009lITFnF
- zKIt2gZSjjTzYZq1X7gD/3CP+vWRMILm6CveC6/3ddi2zwueeFvAykDp
-X-Gm-Gg: AZFdTZfc5TX19Bf4DPysIvxiguPkA+dr0aFuhYZtiAwrKh7Ou2EcJnkrdwpTEv0coYU
- enML+1qilXJzdrCSsiGTRTcVllIU96bEzH0x1NH2EO7nMzJiDQDFtU4YvxxuOA25sGdbbr2Y7R5
- CuAY4vvDxCPFCe96DoyFz4vJfd9fRfhW/hOgMvJV2p+ru/g24FWxxRggMzUFOIsXdFy+1p5qhPs
- E7ynx2teaaANB34H6x8oSk4TRCApGbT4npPHnSLiKOvw8znTEBauy/0dCtdv4qMtoWQ5mN2U9Mm
- +BcxiNsOx+cau8ptDemhSY8Ww6SKu/lnipiz6RIxdBbnxeX3lEJeynJiv1M2VV0EeAEv3h+stK9
- lIgTbQ6cfOUbHHdRwfRmohxniQ1AyKwWF0hN4v6R8Hbxn/R8HL0ElYUnkEtbXU/je7yvdwjqYVZ
- 7Vr8lfSjB4OBsz7MwwPXOTUuDr/3W8F6pdL9FT9D3sxaRmqHVkB7sFq4aQqDA89hNhgLyQY26DX
- lRkyIwR10fwex/S20apdM7SdyGOEhrZovOgOPk8PkE996L1QWQriQet7ET0jqsH6kaS+5cOo5/k
- 1lPs4774EqJQaVeLs06+d67PjcJ4HRXF2I5SNgrlldY4u0w=
-X-Received: by 2002:a17:90b:39b0:b0:3b3:bcc2:490 with SMTP id
- 98e67ed59e1d1-3b96fac6b49mr3006255a91.1.1797518915801; 
- Thu, 17 Dec 2026 06:48:35 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9561437b9sm9623014a91.2.2026.12.17.06.48.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 06:48:35 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/amdgpu: fix list walk race in amdgpu_vm_lock_individual()
-Date: Thu, 17 Dec 2026 22:48:31 +0800
-Message-ID: <20261217144831.848999-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797519081; x=1829055081;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+ b=D4ieA12j+kY9Wof17+kEfWSSpcfYOHtMoZvVCGCQN3tVp5Vk8PuusQuK
+ ZNc5eELQUkuf6ZXZGJTCIiFIaQK/82UcIErGRIkN+XxC7WmjUNo4/ZQm1
+ yRkAUfCiqvQ2Bqu19shppERJzdspyTLrImEmXeQE6zr3HQgxF/FhGnIPK
+ Vm1XzbcaW3vBKPzy0I5upvutljwyHo3b3obrkV8dCoE7+r+dUmXTcpC7a
+ HtlxpNXYxAYJHvA9+0MemqqUlk7pxoa//47GYKAutpyadAJJwYVCGz8kd
+ gMZhw/heWwVuZuN3g0uWqAZ7M4D/tqe2jjB+okZkSuBLbMq02fa2+RRhK A==;
+X-CSE-ConnectionGUID: U3QuQlhzRMGWuK72RsNQkQ==
+X-CSE-MsgGUID: eOqpV7mdSp+nMufKxvSYfA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6532169"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6532169"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 06:51:21 -0800
+X-CSE-ConnectionGUID: EgsYphWMRPG2t8pBM5nfUQ==
+X-CSE-MsgGUID: ICZa4hJNTvyuX9lpNGBgLg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17549546"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135])
+ ([10.125.110.135])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 06:51:20 -0800
+Message-ID: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Date: Thu, 17 Dec 2026 06:51:12 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,90 +139,33 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_vm_lock_individual() tracks a list cursor (prev) across
-spin_unlock(&vm->individual_lock) while calling drm_exec_prepare_obj().
-While vm->individual_lock is dropped, a concurrent
-amdgpu_vm_bo_invalidate() (e.g., from a TTM move/eviction on a shared BO
-or an MMU notifier callback) can move prev or prev->next from
-vm->individual.idle to vm->individual.needs_update.
+On 12/16/26 18:42, Borislav Petkov wrote:
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+> What CoCo firmware stack and what does that have to do with zeroed memory?
 
-Advancing prev = prev->next after reacquiring vm->individual_lock can
-then skip subsequent BOs on vm->individual.idle, or follow prev onto
-vm->individual.needs_update where !list_is_head(prev->next,
-&vm->individual.idle) never matches and casts &vm->individual.needs_update
-as struct amdgpu_bo_va.
+IIRC, there are SEV (or maybe it was SME) variants that don't hide
+ciphertext. They change the memory encryption key on conversions. Reads
+after this see the old contents, but decrypted with the wrong key.
 
-Move each entry from vm->individual.idle to a local list before dropping
-vm->individual_lock, and splice the remaining entries back onto
-vm->individual.idle before returning, including on error. Callers hold
-the root PD reservation lock so entries cannot be removed concurrently,
-while concurrent amdgpu_vm_bo_invalidate() calls safely unlink entries
-from the local list under vm->individual_lock via list_move().
+It's not quite right to say that the conversion modifies the contents,
+though. It _looks_ that way, but there was no actual write to memory.
 
-Fixes: 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
-Notes:
-- Compile-tested drivers/gpu/drm/amd/amdgpu/amdgpu_vm.o (x86_64, W=1) with 0 warnings.
+TDX also _must_ write to the memory as a part of the private=>shared
+conversion process. You get machine checks without them because TDX
+endeavors to hide ciphertext.
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index a99c2ef14..9f3f4bee9 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -478,15 +478,16 @@ int amdgpu_vm_lock_pd(struct amdgpu_vm *vm, struct drm_exec *exec,
- int amdgpu_vm_lock_individual(struct amdgpu_vm *vm, struct drm_exec *exec,
- 			      unsigned int num_fences)
- {
--	struct list_head *prev = &vm->individual.idle;
- 	struct amdgpu_bo_va *bo_va;
- 	struct amdgpu_bo *bo;
--	int ret;
-+	LIST_HEAD(locked);
-+	int ret = 0;
- 
--	/* We can only trust prev->next while holding the lock */
- 	spin_lock(&vm->individual_lock);
--	while (!list_is_head(prev->next, &vm->individual.idle)) {
--		bo_va = list_entry(prev->next, typeof(*bo_va), base.vm_status);
-+	while (!list_empty(&vm->individual.idle)) {
-+		bo_va = list_first_entry(&vm->individual.idle,
-+					 typeof(*bo_va), base.vm_status);
-+		list_move_tail(&bo_va->base.vm_status, &locked);
- 
- 		bo = bo_va->base.bo;
- 		if (bo) {
-@@ -495,16 +496,15 @@ int amdgpu_vm_lock_individual(struct amdgpu_vm *vm, struct drm_exec *exec,
- 
- 			ret = drm_exec_prepare_obj(exec, &bo->tbo.base, num_fences);
- 			amdgpu_bo_unref(&bo);
--			if (unlikely(ret))
--				return ret;
--
- 			spin_lock(&vm->individual_lock);
-+			if (unlikely(ret))
-+				break;
- 		}
--		prev = prev->next;
- 	}
-+	list_splice(&locked, &vm->individual.idle);
- 	spin_unlock(&vm->individual_lock);
- 
--	return 0;
-+	return ret;
- }
- 
- /**
--- 
-2.56.1
-
+Aneesh, I also think it would be a valuable exercise to collect all of
+the "encryption" users you are targeting here and explain what their
+properties and constraints are. That seems like excellent cover letter
+fodder.
