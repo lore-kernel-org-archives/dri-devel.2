@@ -2,86 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C675B606A32C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:36:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140D0606A32F
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tljsZcGX
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mwQbiZjN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3DFB410F001;
-	Thu, 17 Dec 2026 17:36:04 +0000 (UTC)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EEE0C10EB86
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:35:57 +0000 (UTC)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b413d04c93so660872a91.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:35:57 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6FEDF10EB86;
+	Thu, 17 Dec 2026 17:36:32 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 12E6110EFBA;
+ Thu, 17 Dec 2026 17:36:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797528957; x=1798133757; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
- b=tljsZcGXM5EyzawlqWigyyL6NNGQCC7aWgtnrzG0mbehtPfe685WVwe/GEK92dpDZT
- 3NV3TB438n4HpHoRLdz/QCj8SFxXxnGEMsXPjCGZ4H+LfAGz9O6b8PblH1gpE6W37cME
- it9yyZx6Nbs1sXO08TVys/JYG28TlQrG5CLQQVofG9e2c6lFzBvhZdPDFm9GJRhs0VSj
- J2BFkL53t8MudXA6mauON5eUhcl0T3YglZuYGaI+rMm1K9ShZyh/jA3SSCZx4swG44GJ
- iavBw8O97FA8aJ87CTo7fIMdbkqRA/mKI5LP5GnfkjK+VDQC7BTa1l11itFf4z61CHyC
- 1CBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797528957; x=1798133757;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
- b=kW46f/fJ9O6VC6FrKH3NnhO6p+aNw6zkCjVpMOA6s4qd/i21Zp6x5OVyCfNvNS+zNc
- jPQTIStm0cXh4fhUMI348vTBrhXTshiylgfBo4RIOzN1A7G96E2h/XzNPysAJ/QvBM40
- 3LBf6PXF4dbE34UdFuTAW4Jmc31IUnPYJPafUeQ0HO0FiyuKxfKgXAyB4fOJtutOFqcG
- ASf1ryzKmNRy5LW64daPe1Gg6ouFjZPMVqEihb0nGwkqsC8nB33AqWkqPKB5C1lrRz/p
- 9OiZkq7L8DJnNPMhg0c+BKdylK7GD4Ipki+X3zM0FCOdT8pXUINwIo86YFGRQk+pr5EM
- /FRA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFOonCOl6DY/jdUgxjVGisp+pueCG6tbP69p5H0pDOKWSlll6sH86Rgt32fCAjgg/GsvSG+LppIgZg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEbUi5WMYRnxfRF7IyZMUqW0ngDSgwCzHvREeyQLujAHU+8eu4x
- UPbIkS2AJ78KNX89eNej1g8NU1AlktHp7lyZJE58+zi0P2oyenY3fwrH
-X-Gm-Gg: AZFdTZcXqixWSmdYoEV/aoclB+ykj5n8JAJZnRKq+BvC/zlb+u1PA5V4nEirCqZgMgf
- 6mv3ayXKyUHCqlwEMwZkkzBrYGJC7YVZbNQ30Si5A897u9hYSo61qoZCw35lr6rA0P3oZ0UnsIl
- QKsZglZ7iNvKBAcNfRTUP50z+DpJkbpOdxKgkrYFMtSfaMbyJE2k5r4hK/svHKOMDzRbVOgbUO4
- pLUg6AqoFfHLYvEMDw6hY/7DKzwRnlGlrdVNS4NV6zPuxtcngdAXIANKK/+Bf2aa0UhAjqG+rL/
- dPjUWi1oC1G6q7D0MhIMjKwDzWG43coUz3QgslUUlRnU9KrnhN4zee7CV8OCaXif+5Yh69Nkmhm
- 9Qb12zz9BkOLY3kAHUYFC9MmWQiNkTl8ZlpRv18Cw0ECRE2xaH8NM2kMrdgAi8O8t5f6G6/WsvC
- dvy1KrmG/MtF3f9ITUnDpkXJXaEhMD+B4VJeP6sN0Vjv4l8Rrf3nGltWDuRYIdUmsE4ChSIPsZL
- N8IPL9zmTePxOF1xpLW7+gFJav5syW/ps5kn6Xfij1MaN6q4i6an7NMojlq76VTgoDSgToqpjLn
- Jir3G3e5/rmJYScJQLo+vqqgU3TUpL0D+A9C2Gq8e3uMSxjQcIKUl2ZwA+04xOlSZkDc7XAdNSx
- Eyhznw/dx
-X-Received: by 2002:a17:90a:1189:b0:3b9:86c9:3997 with SMTP id
- 98e67ed59e1d1-3b986c939f0mr344844a91.19.1797528957340; 
- Thu, 17 Dec 2026 09:35:57 -0800 (PST)
-Received: from [127.0.0.1] ([81.88.147.213]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b93531d3d9sm17071573a91.17.2026.12.17.09.35.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 09:35:56 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Federico Amedeo Izzo <federico@izzo.pro>,
- Zhongyuan Zhang <zhongyuan026@gmail.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management
- changes
-Date: Thu, 17 Dec 2026 22:35:36 +0500
-Message-ID: <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261211065643.14520-1-beat@softbase.tech>
-References: <20261211065643.14520-1-beat@softbase.tech>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797528986; x=1829064986;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=UN434icxHOQoFWQO7ofaspqTqv+8S2uWsfD+d8VDWEE=;
+ b=mwQbiZjNqHIJhVsU+E+Yr4IoutybyD8fhQ64vnRuD+0bZVmCzxOxLzkL
+ op6dCmz4Kuu8D3ykCRU3PBLLOfalxEqYCT6P28t9QF95L6jI7aBtuivdz
+ /M9SKomF0k3MSSeNhweqsw4CYP0FCuhTi3IFatYJpIUS7nYPLnpN4xud5
+ nmEiM1kvfiOcFukvhQYyKqMLue+xXdDuTa9WeclHmAbldqigx111F3/Xq
+ fTHEZ7BEnitdthhfsASysDVVPeCkWOstImHmzwtQpNI5lZB0qfd1hv1FF
+ QjRWk0L6JgDPWVl4oqKMJ0TxqCBIeNb+gh8c5JDbVOQiApJc+3ayMTM5A g==;
+X-CSE-ConnectionGUID: rW3K6bxWRhSq+pHTxI2I1A==
+X-CSE-MsgGUID: iTAJ3lPVQC6r+1qLu0QQSg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6707698"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6707698"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 09:36:26 -0800
+X-CSE-ConnectionGUID: HatvQDrRQKuI7GfPgUzM4A==
+X-CSE-MsgGUID: JuXPCYwWTP2+h9BRnfLdQQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17475018"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.39])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 09:36:24 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, jani.nikula@intel.com, jeevan.b@intel.com
+Subject: [PATCH v4 1/4] drm/xe/display: remove xe display kunit tests
+Date: Thu, 17 Dec 2026 19:36:13 +0200
+Message-ID: <aabaf483f1d189cb3e4441339aaf3a859b6475cd.1797528775.git.jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797528775.git.jani.nikula@intel.com>
+References: <cover.1797528775.git.jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -94,38 +66,128 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I hit this on a Xiaomi Pad 6 (SM8250) running Linux 7.3.8. The tablet
-has a dual-DSI panel, and a 4K TV at 30 Hz is connected over DP through
-a USB-C hub. GNOME is set to use only the external display.
+In preparation for creating a dedicated display module, remove the
+display kunit tests from xe. They were duplicated between i915 and xe,
+and still remain in i915 after this, and will be migrated from i915 to
+the dedicated module in subsequent changes.
 
-After login, GNOME turned the panel off. About a second later the MDSS
-started taking SMMU context faults at an IOVA inside the greeter's DP
-framebuffer, in its UBWC metadata. The register dump showed the old DP
-pipe still pointing at that buffer. In the same dump the DP CRTC state
-already had ctl_0 and LM0/1, while the encoder's last flush had gone
-through ctl_1 with an empty mask. The faults did not stop, both screens
-stayed black and the compositor hung.
+v2: Also remove .kunitconfig-display (Sashiko)
 
-Without the series this happened on both cold boots with the TV
-attached that I tried. Warm reboots were clean. My kernel also carried
-a local patch that kept the CRTC resources on colour-only updates when
-the DSPP need did not change, and the faults happened with it in place.
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_dp_link_caps.c   |  7 -------
+ .../gpu/drm/i915/display/intel_dp_link_training.c   |  7 -------
+ drivers/gpu/drm/xe/.gitignore                       |  1 -
+ drivers/gpu/drm/xe/.kunitconfig-display             | 11 -----------
+ drivers/gpu/drm/xe/Makefile                         |  3 ---
+ drivers/gpu/drm/xe/display/tests/Makefile           | 13 -------------
+ 6 files changed, 42 deletions(-)
+ delete mode 100644 drivers/gpu/drm/xe/.kunitconfig-display
+ delete mode 100644 drivers/gpu/drm/xe/display/tests/Makefile
 
-With both patches applied, and that local patch dropped, the same
-sequence was clean 4 times out of 4: cold boot with the TV attached,
-login, the picture moves to the TV, no SMMU faults. Replugging the hub
-in a running session, which turns the panel off the same way, was also
-clean.
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
+index abec3e2519ca..f8b7a23987b7 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
+@@ -1306,13 +1306,6 @@ const struct intel_dp_link_caps_test_ops i915_display_dp_link_caps_test_ops = {
+ };
+ EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_caps_test_ops);
+ 
+-#else
+-
+-const struct intel_dp_link_caps_test_ops intel_display_dp_link_caps_test_ops = {
+-	INTEL_DP_LINK_CAPS_TEST_OPS_INIT
+-};
+-EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_caps_test_ops);
+-
+ #endif	/* I915 */
+ 
+ #undef INTEL_DP_LINK_CAPS_TEST_OPS_INIT
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+index 1efc78b329a6..5b84694f7f82 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+@@ -2841,13 +2841,6 @@ const struct intel_dp_link_training_test_ops i915_display_dp_link_training_test_
+ };
+ EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_training_test_ops);
+ 
+-#else
+-
+-const struct intel_dp_link_training_test_ops intel_display_dp_link_training_test_ops = {
+-	INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
+-};
+-EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_training_test_ops);
+-
+ #endif	/* I915 */
+ 
+ #undef INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
+diff --git a/drivers/gpu/drm/xe/.gitignore b/drivers/gpu/drm/xe/.gitignore
+index 6dad8a5a2135..8778bf132674 100644
+--- a/drivers/gpu/drm/xe/.gitignore
++++ b/drivers/gpu/drm/xe/.gitignore
+@@ -2,4 +2,3 @@
+ *.hdrtest
+ /generated
+ /xe_gen_wa_oob
+-!.kunitconfig-display
+diff --git a/drivers/gpu/drm/xe/.kunitconfig-display b/drivers/gpu/drm/xe/.kunitconfig-display
+deleted file mode 100644
+index 17020aa4ded3..000000000000
+--- a/drivers/gpu/drm/xe/.kunitconfig-display
++++ /dev/null
+@@ -1,11 +0,0 @@
+-CONFIG_EXPERT=y
+-CONFIG_MODULES=y
+-CONFIG_KUNIT=y
+-CONFIG_PCI=y
+-CONFIG_DEBUG_FS=y
+-CONFIG_BLK_DEV_INITRD=y
+-CONFIG_MAGIC_SYSRQ=y
+-CONFIG_DRM=m
+-CONFIG_DRM_XE=m
+-CONFIG_DRM_XE_DISPLAY=y
+-CONFIG_DRM_XE_KUNIT_TEST=m
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index 3bfffdf5cbf6..1350e28ff05b 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -383,9 +383,6 @@ xe-$(CONFIG_DRM_XE_DP_TUNNEL) += \
+ 
+ obj-$(CONFIG_DRM_XE) += xe.o
+ obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
+-ifeq ($(CONFIG_DRM_XE_DISPLAY),y)
+-	obj-$(CONFIG_DRM_XE_KUNIT_TEST) += display/tests/
+-endif
+ 
+ # header test
+ hdrtest_find_args := -not -path xe_rtp_helpers.h
+diff --git a/drivers/gpu/drm/xe/display/tests/Makefile b/drivers/gpu/drm/xe/display/tests/Makefile
+deleted file mode 100644
+index c71686458072..000000000000
+--- a/drivers/gpu/drm/xe/display/tests/Makefile
++++ /dev/null
+@@ -1,13 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0
+-
+-subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
+-	-I$(srctree)/drivers/gpu/drm/i915/display/
+-
+-# Rule to build display code shared with i915
+-$(obj)/i915-display/tests/%.o: $(srctree)/drivers/gpu/drm/i915/display/tests/%.c FORCE
+-	$(call cmd,force_checksrc)
+-	$(call if_changed_rule,cc_o_c)
+-
+-obj-$(CONFIG_DRM_XE_KUNIT_TEST) += xe_display_test.o
+-xe_display_test-y = \
+-		i915-display/tests/intel_dp_link_test.o
+-- 
+2.47.3
 
-I did not test colour changes on their own, such as toggling Night
-Light.
-
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # SM8250 (Xiaomi Pad 6), DSI + DP
