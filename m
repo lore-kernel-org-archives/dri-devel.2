@@ -2,76 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E188F606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 053B4606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z++rJ9B5
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qRjQdqLV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47B70112F1F;
-	Thu, 17 Dec 2026 10:48:08 +0000 (UTC)
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com
- [209.85.214.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E930B112F20
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:47:53 +0000 (UTC)
-Received: by mail-pl1-f170.google.com with SMTP id
- d9443c01a7336-2f45de3b78eso1449365ad.2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 02:47:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797504473; x=1798109273; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HKxKzJ4hNEfGad8h6TBdTKPqOcfo1qvtKaQ8XhZxnC4=;
- b=z++rJ9B5cQu1Q4ssoS4K4DyUQbLJdcVEkLAASMy67jpK9bOOkeCfTPzINNmM7X89oS
- kmkIhMvpb29vmkeNeY31hz6kjn57I3W/kLXw5iVhMUl3opNpVA7dFyQAc4uByy5xDrs5
- mvlV8TECwB8ovyVq2NAh0vpTavQd/dYaXGSBFD0S9wuEipkQ5DMP4mUmDLm8P8jIXgnK
- A6Wo9vre7aIkAuWmYamAmJqvRw+Quz0yUtC7ID80K9qOZsOOHnyKCv4YpJtOpbEzPeAz
- 4rfjWAkxU9bh+m73JAE3h9g8s/a/rRBcPHAirhuZOSFCUwsE5U7p2ehi6yS5t2kH/V02
- rFrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797504473; x=1798109273;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=HKxKzJ4hNEfGad8h6TBdTKPqOcfo1qvtKaQ8XhZxnC4=;
- b=YZfG5j1TjnKQA2ZApflqJd0+yrS2CEs97VnnvlBoFlw4QY2iKeg1a5R0D7ncPNGH73
- 0eRqoIDe0G9FMvFT0Lqbq2JGMqbg2+44S+MBl6HnXveHES2H9dCX3Re70WjtFqvg4bes
- t6WFVrKaMEqTuymTSH3i+sKh014B+m0c98b81ldlqDDgOw0e60h7JCuFtDJkg0xpkI5N
- KmEhdc6buoGsZ0DPKks2QO77EeTGPg69StrVItY2LBj33FW3MpC4WujXhEtc53Rzq3VO
- qPyWUTYjdE92QuWb/1ofr0UgdfIytdcQsOggbJ4SK/3nPRL/76wrLwSJKBdFb8GzaDll
- ljJw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHG/ROJ/yCXDWJJUyuXcphTD5sdFBu37aGQG9byRoYcL3biLjp6WqTZDKxhlEhYFOvbW+XvN8v57O8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEzgg2GEGVhW7FdTNQW3qR8A+ugSTZPOfS8AhdPXbUKOYh7HIzR
- g3/z6ibX1bY1hIKkAv9sqQ7CFAuxsOrtQBl9otsZdVmIMZ4vzmNTSDsCgkja6dtY
-X-Gm-Gg: AZFdTZdVe0ir1pc8ag5KRB3V6Lq85N9kZN6zxCl6iNOb1V6brzMXJxRbqT454UmKa1Y
- ofjFEwuCxVtRg9CQST9cZk3KshydWGatNL+PqUaX+vZ7PKg5CHi187pdzxPDRoIEiy/lRpLx5Ol
- rkpesLcJ/t8ni52JNUucwea4wAu/LapjW6+jPhDIyGlFBbsO0MOX6Y5ceBXmubMxBU7v3J4pgMa
- SCG6cRSases5HMLSD36sGOIeX7WrotbpKgd808k22/PyvZAUyL8v4ONfAK8CpywXwyCDv57tqDo
- ijKHV52Xze9VGHWvHBDWsFdJD8a2UhNOIqPwTub2kvmu1ZWupwcyC0wSLaAJV8N5DvgFNDtDb8v
- RfSfKUvL0HJzpQDcycra3j+7YionhM4i0Hv1EfYBpQBS2QR4NWSVKmwCvJEvoXMyeS75Jh01sck
- B0IaRO46cddQaDONGIU6bcxbEMr4JROKkPHWRrVudEIDcGUEBTOoQnbPeoyhvQmmMlLMZYSNlUt
- prQbsM0DRwwGG/J+TqNwbmjThDGdfp9i1QqtdKoHcH+WfBbqpb/VYpcH4H/0AuSJlPMJijtZqEo
- zeZjqyWCESgvw9sQs0zAEe9NM10u44be/xwFKK1trG1kEYA=
-X-Received: by 2002:a17:90b:394b:b0:3b8:b407:300 with SMTP id
- 98e67ed59e1d1-3b96ffa7bcamr1915612a91.4.1797504473224; 
- Thu, 17 Dec 2026 02:47:53 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9351d7715sm15537209a91.3.2026.12.17.02.47.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 02:47:52 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH v2 2/2] drm/amdgpu/userq: revalidate userptr BOs from
- individual VM list on restore
-Date: Thu, 17 Dec 2026 18:47:45 +0800
-Message-ID: <20261217104745.583789-3-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217104745.583789-1-wirsbf@gmail.com>
-References: <20261217104745.583789-1-wirsbf@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5CF4B112F2D;
+	Thu, 17 Dec 2026 10:59:57 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9240C10EE58
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:59:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797505190;
+ bh=2NtORBgzIr46OqseYjVeNhkDKja7PHRvL97czRC5s20=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=qRjQdqLVD1oWqGRDwlOiLt+ttiew6/XAo7IgxAMEAz8Zk2EjdrYm9uNEdU2Tau10y
+ 6lFpy0SlsN6EdHkS4sz9QuDwYsizVYP+DQvojQ1z14DgURtVZkCWCU1AZOi5VEcjSz
+ Y34qByRY1pfmNdCp73n1exCdURi/ZkGclPfqpSDJ6jHxDihCsgHeU9SFmNdpZXfypR
+ KPctpw2FtHiC0a7wTdx/dNjkjJ5maX4k3pQk5bN5UJd+ekAl9+5X0kHrc9sYDaECxK
+ rUAIxrx7zTdaNoTO4krv3/Hy7HTwJHGdZ9PzPWqRXnbCNMRoZwr1VeVGd3e5y5Ii2s
+ 8Gpc6J7+IgN0A==
+Received: from laura.lan (unknown [100.64.0.215])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: laura.nao)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 67C4A17E0183;
+ Thu, 17 Dec 2026 11:59:49 +0100 (CET)
+From: Laura Nao <laura.nao@collabora.com>
+To: liviu.dudau@arm.com
+Cc: akash.goel@arm.com, aliceryhl@google.com, boris.brezillon@collabora.com,
+ chris.diamand@arm.com, daniel.almeida@collabora.com,
+ dri-devel@lists.freedesktop.org, florent.tomasin@arm.com,
+ karunika.choo@arm.com, laura.nao@collabora.com,
+ linux-kernel@vger.kernel.org, lukas.zapolskas@arm.com,
+ rust-for-linux@vger.kernel.org, steven.price@arm.com
+Subject: Re: [RFC PATCH 5/5] drm/panthor: Add support for FW2.0
+Date: Thu, 17 Dec 2026 11:59:37 +0100
+Message-Id: <20261217105937.37473-1-laura.nao@collabora.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <ayMYBmVjxaKoVVBN@e142607>
+References: <ayMYBmVjxaKoVVBN@e142607>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -86,601 +57,290 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
-switched the userptr revalidation and page-table fence wait loops in
-amdgpu_userq_vm_validate_and_restore_queue() from vm->done to
-vm->always_valid.idle. Because userptr BOs use private reservation
-objects, they live on vm->individual.*, never vm->always_valid.*.
+On 12/17/26 00:00, Liviu Dudau wrote:
+> On Wed, Dec 16, 2026 at 04:48:00PM +0100, Laura Nao wrote:
+>> Hi Liviu,
+>
+> Hi Laura,
+>
+>>
+>> On 12/11/26 18:35, Liviu Dudau wrote:
+>>> ...
+>>> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
+>>> index 1528488f7a669..a94e1bb254e79 100644
+>>> --- a/drivers/gpu/drm/panthor/panthor_fw.c
+>>> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
+>>> ...
+>>> +/**
+>>> + * panthor_fw_alloc_ctx_syncbuf() - Allocate a context-specific sync buffer.
+>>> + * @ptdev: Device
+>>> + * @vm: VM for which the sync buffer is allocated.
+>>> + * @size: size of the buffer.
+>>> + *
+>>> + * Newer GPU firmware uses a pool of sync blocks from where sync objects
+>>> + * can be allocated. The blocks are of fixed sizes: each new block is
+>>> + * double the size of the previous block, with block zero being the
+>>> + * size of the FW page size.
+>>> + *
+>>> + * We use the drm_mm code to allocate addresses for sync buffers.
+>>> + *
+>>> + * Return: A valid pointer in case of success, an ERR_PTR() otherwise.
+>>> + */
+>>> +struct panthor_kernel_bo *
+>>> +panthor_fw_alloc_ctx_syncbuf(struct panthor_device *ptdev,
+>>> +			     struct panthor_vm *vm,
+>>> +			     size_t size)
+>>> +{
+>>> +	struct panthor_fw_context *ctx;
+>>> +	struct panthor_vm *fw_vm = panthor_fw_vm(ptdev);
+>>> +	u32 block_size = panthor_fw_page_size(ptdev);
+>>> +	u8 fw_type = panthor_fw_get_type(ptdev);
+>>> +	struct panthor_kernel_bo *kbo = NULL;
+>>> +	u32 ctx_id = panthor_vm_ctxid(vm);
+>>> +	struct panthor_kernel_bo *buf;
+>>> +	int ret, idx;
+>>> +
+>>> +	if (fw_type == 1) {
+>>> +		buf = panthor_kernel_bo_create(ptdev, vm, size,
+>>> +					       DRM_PANTHOR_BO_NO_MMAP,
+>>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
+>>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
+>>> +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
+>>> +					       "Group sync objects");
+>>> +		if (IS_ERR(buf))
+>>> +			return buf;
+>>> +
+>>> +		ret = panthor_kernel_bo_vmap(buf);
+>>> +		if (ret) {
+>>> +			panthor_kernel_bo_destroy(buf);
+>>> +			return ERR_PTR(ret);
+>>> +		}
+>>> +
+>>> +		memset(buf->kmap, 0, size);
+>>> +
+>>> +		return buf;
+>>> +	} else if (fw_type != 2)
+>>> +		return ERR_PTR(-EINVAL);
+>>> +
+>>> +	ctx = panthor_fw_get_ctx_iface(ptdev, ctx_id);
+>>> +	if (!ctx)
+>>> +		return ERR_PTR(-EINVAL);
+>>> +
+>>> +	buf = kzalloc_obj(*buf);
+>>> +	if (!buf)
+>>> +		return ERR_PTR(-ENOMEM);
+>>> +
+>>> +	/* generate an offset for the sync buffer */
+>>> +	mutex_lock(&ctx->sync_buf_lock);
+>>> +	ret = drm_mm_insert_node_in_range(&ctx->sync_mm, &buf->va_node, size, 0, 0,
+>>> +					  0, SZ_4G, DRM_MM_INSERT_LOW);
+>>> +	mutex_unlock(&ctx->sync_buf_lock);
+>>> +
+>>> +	if (ret) {
+>>> +		kfree(buf);
+>>> +		drm_err(&ptdev->base, "Failed to alloc %lu address space: %d", size, ret);
+>>> +		return ERR_PTR(ret);
+>>> +	}
+>>> +
+>>> +	/* find in which bucket of sync buffers this node belongs */
+>>> +	idx = get_syncbuf_idx(buf->va_node.start, block_size);
+>>> +	if (idx < 0) {
+>>> +		ret = idx;
+>>> +		goto err_syncbuf_idx;
+>>> +	}
+>>> +
+>>> +	kbo = ctx->sync_buffers[idx];
+>>> +
+>>> +	if (!kbo) {
+>>> +		u32 buf_size = (1 << idx) * block_size;
+>>> +		struct panthor_gem_object *bo;
+>>> +
+>>> +		kbo = panthor_kernel_bo_create(ptdev, fw_vm, buf_size,
+>>> +					       DRM_PANTHOR_BO_NO_MMAP,
+>>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
+>>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
+>>> +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
+>>> +					       "VM sync buffers");
+>>> +		if (IS_ERR(kbo)) {
+>>> +			panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
+>>> +			return ERR_CAST(kbo);
+>>> +		}
+>>> +
+>>> +		ret = panthor_kernel_bo_vmap(kbo);
+>>> +		if (ret) {
+>>> +			panthor_kernel_bo_destroy(kbo);
+>>> +			goto err_syncbuf_idx;
+>>> +		}
+>>> +
+>>> +		memset(kbo->kmap, 0, buf_size);
+>>> +		bo = to_panthor_bo(kbo->obj);
+>>> +		dma_sync_sgtable_for_device(ptdev->base.dev, bo->dmap.sgt, DMA_TO_DEVICE);
+>>> +		ctx->sync_buffers[idx] = kbo;
+>>> +
+>>> +		if (fw_type == 2) {
+>>> +			/* Update FW2.0 about the new blocks */
+>>> +			struct panthor_fw_ctx_input_iface *ctx_input = ctx->bo->kmap;
+>>> +
+>>> +			ctx_input->sync_buf_n[idx] = panthor_kernel_bo_gpuva(kbo);
+>>> +			ctx_input->sync_blk_count += (1 << idx);
+>>> +		}
+>>> +	}
+>>> +
+>>> +	buf->kmap = kbo->kmap + (buf->va_node.start - ((1UL << idx) - 1) * block_size);
+>>> +	return buf;
+>>> +
+>>> +err_syncbuf_idx:
+>>> +	panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
+>>> +	return ERR_PTR(ret);
+>>> +}
+>>> +
+>>
+>> On FWv2, panthor_fw_alloc_ctx_syncbuf() reserves a va_node from         
+>> ctx->sync_mm. That range is backed by context sync buffers created in   
+>> the FW VM and cached in ctx->sync_buffers[idx] (nothing is mapped on the 
+>> group's VM). However, panthor_queue_get_syncwait_obj()  still looks the 
+>> address up in the group's VM (panthor_vm_get_bo_for_va(group->vm,...)) 
+>> so it doesn't return a BO. As a consequence,
+>> panthor_queue_eval_syncwait() returns -EINVAL. sync_upd_work() will     
+>> print a warning but it will still unblock the queue.                    
+>>                                                                         
+>> Running panthor_group is probably not enough to trigger this, as        
+>> group_submit doesn't block on a SYNC_WAIT.
+>
+> You are right! During the development I've mostly focused on the kernel
+> side where I've made sure that syncobjs are used correctly and missed
+> the problem with the syncwait call. I guess I need to special case
+> that one as well.
+>
+> I agree group_submit is not enough for testing, I'm adding a panthor_sync
+> igt test as well for my development environment.
+>
+>>                                                                         
+>> We probably need a way to look the address up in ctx->sync_buffers for  
+>> FWv2, keeping the user VM lookup for ordinary user BOs.
+>
+> Yes, in FWv2 all sync objects are now in the firmware address space (well,
+> they are offsets, but still).
+>
+>>
+>>> ...
+>>> diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
+>>> index aa32820f97819..0d7abf33efbdf 100644
+>>> --- a/drivers/gpu/drm/panthor/panthor_sched.c
+>>> +++ b/drivers/gpu/drm/panthor/panthor_sched.c
+>>> ...
+>>> @@ -1979,8 +2192,28 @@ group_unbind_locked(struct panthor_group *group)
+>>>  	if (cancel_work(&group->tiler_oom_work))
+>>>  		group_put(group);
+>>>  
+>>> -	for (u32 i = 0; i < group->queue_count; i++)
+>>> +	for (u32 i = 0; i < group->queue_count; i++) {
+>>> +		struct panthor_queue *queue = group->queues[i];
+>>> +
+>>> +		if (fw_type == 2) {
+>>> +			queue->insert = queue->iface.input->insert;
+>>> +			queue->extract = queue->iface.output->extract;
+>>> +			queue->iface.input = NULL;
+>>> +			queue->iface.output = NULL;
+>>> +		}
+>>>  		group->queues[i]->doorbell_id = -1;
+>>> +	}
+>>> +
+>>> +	if (fw_type == 2) {
+>>> +		panthor_kernel_bo_destroy(group->protm_suspend_hw_buf);
+>>> +		group->protm_suspend_hw_buf = NULL;
+>>> +		panthor_kernel_bo_destroy(group->suspend_hw_buf);
+>>> +		group->suspend_hw_buf = NULL;
+>>> +	}
+>>> +	panthor_kernel_bo_destroy(group->protm_suspend_buf);
+>>> +	group->protm_suspend_buf = NULL;
+>>> +	panthor_kernel_bo_destroy(group->suspend_buf);
+>>> +	group->suspend_buf = NULL;
+>>
+>> suspend_buf/protm_suspend_buf are now created on group bind and 
+>> destroyed on group unbind, regardless of the FW version. I wonder if we 
+>> should keep the previous behavior for FWv1 (allocate at group creation, 
+>> destroy on group release). Otherwise, when the group is suspended and 
+>> unbound, the group's state saved in the buffer is destroyed and on 
+>> resume the FW restores from a newly allocated buffer. Am I missing 
+>> something?
+>
+> No, you're not missing much. TBH, I've moved the code there during development
+> as it was easier to manage the CTX_INPUT allocations, but I think I can move
+> it back to group creation/destruction.
+>
 
-Fix individual/userptr validation and close the MMU notifier race on
-userqueue VM restore:
-- Leave userptr BOs off ttm_bo_validate(allowed_domains) in
-  amdgpu_userq_bo_validate() and WPTR locking, and clear stale PTEs on
-  invalidated userptrs (ignoring KFD-managed userptr BOs whose HMM
-  notifiers are managed separately by KFD).
-- Walk locked objects in &exec for both DRM userptr revalidation and
-  individual last_pt_update waits (skipping always_valid, kernel, and
-  unbound/KFD BOs, plus BOs no longer present in the VM).
-- Track the validated MMU interval sequence on struct amdgpu_ttm_tt so
-  already-valid userptrs avoid redundant HMM faults, key the HMM xarray
-  by BO pointer, check xa_store() errors, free hmm_pfns early, and
-  handle -EFAULT/-EPERM/-ESRCH (leaving PTEs cleared) and bounded
-  -EAGAIN retries cleanly.
-- Lock tracked range->bo entries across retry passes, reserve one
-  BOOKKEEP fence slot per locked BO prior to acquiring
-  adev->notifier_lock, and verify all userptr BOs under
-  adev->notifier_lock before installing the eviction fence and calling
-  amdgpu_vm_handle_moved(adev, vm, &exec.ticket).
+Yeah, if I understand correctly on resume we only need to remap the same
+memory at the new slot's VA. So I think we can create/destroy the buffer 
+at group creation/release (as it was on FWv1), unmap on suspend and 
+remap at the new slot's address on resume.
 
-Fixes: 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
- .../drm/amd/amdgpu/amdgpu_eviction_fence.c    |  29 --
- .../drm/amd/amdgpu/amdgpu_eviction_fence.h    |   2 -
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  36 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h       |   6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c     | 281 +++++++++++++++---
- 5 files changed, 287 insertions(+), 67 deletions(-)
+>>
+>>> ...  
+>>>  int panthor_sched_init(struct panthor_device *ptdev)
+>>>  {
+>>> -	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
+>>> -	struct panthor_fw_csg_iface *csg_iface = panthor_fw_get_csg_iface(ptdev, 0);
+>>> -	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, 0, 0);
+>>>  	struct panthor_scheduler *sched;
+>>>  	u32 gpu_as_count, num_groups;
+>>>  	int prio, ret;
+>>> @@ -4102,10 +4375,11 @@ int panthor_sched_init(struct panthor_device *ptdev)
+>>>  	if (!sched)
+>>>  		return -ENOMEM;
+>>>  
+>>> -	/* The highest bit in JOB_INT_* is reserved for globabl IRQs. That
+>>> -	 * leaves 31 bits for CSG IRQs, hence the MAX_CSGS clamp here.
+>>> +	/* For now we clamp the maximum number of groups to MAX_CSGS, even
+>>> +	 * if the firmware supports more groups, to keep backwards
+>>> +	 * compatibility with user space.
+>>>  	 */
+>>> -	num_groups = min_t(u32, MAX_CSGS, glb_iface->control->group_num);
+>>> +	num_groups = min_t(u32, MAX_CSGS, panthor_fw_get_num_groups(ptdev));
+>>>
+>>
+>> Wrt scheduling on FWv2, I wonder whether we could simplify things a bit.
+>> If I understand correctly, FWv2 can handle many more groups at a time 
+>> than FWv1 so it doesn't require the same tick logic. The implementation
+>> here still limits the scheduler to 16 CSG slots/31 CSG interfaces and 
+>> keeps the tick. Given FWv2's higher limit, would it make sense to raise 
+>> these limits and simply fail group creation when slots run out? and 
+>> reintroduce the tick logic later if more groups are needed.
+>> Groups could then stay bound to a CSG for their whole lifetime (programmed
+>> on creation/freed on destruction), and submission would just be writing 
+>> the ring buffer and ringing the doorbell.
+>
+> Yes, once the dust settles we should increase the limits (or, my preference,
+> remove them and just fail when we can't allocate slots on FWv1). It was
+> easier for me to test with user space that had baked-in limits I did not
+> violate, that's why I've kept it for now.
+>
+>>
+>> Other parts would need adjusting (e.g. suspend/resume, AS ID limit) and 
+>> I may be missing other constraints, but this could give a simpler 
+>> implementation that delegates scheduling to the FW.
+>
+> AS ID is still limited to 8.
+>
+>> [...]  Would this be 
+>> feasible as a simpler first iteration?
+>
+> I'm not sure what you're referring to here.
+>
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-index 3e891a6..e824e02 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-@@ -176,35 +176,6 @@ void amdgpu_evf_mgr_install_fence(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 				   DMA_RESV_USAGE_BOOKKEEP);
- }
- 
--int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
--			 struct drm_exec *exec)
--{
--	struct amdgpu_eviction_fence *ev_fence;
--	struct drm_gem_object *obj;
--
--	/* Create and initialize a new eviction fence */
--	ev_fence = amdgpu_evf_mgr_alloc_fence(evf_mgr);
--	if (!ev_fence)
--		return -ENOMEM;
--
--	/* Remember it for newly added BOs */
--	{
--		struct dma_fence *old =
--			rcu_dereference_protected(evf_mgr->ev_fence, true);
--
--		rcu_assign_pointer(evf_mgr->ev_fence, &ev_fence->base);
--		dma_fence_put(old);
--	}
--
--	/* And add it to all existing BOs */
--	drm_exec_for_each_locked_object(exec, obj) {
--		struct amdgpu_bo *bo = gem_to_amdgpu_bo(obj);
--
--		amdgpu_evf_mgr_attach_fence(evf_mgr, bo);
--	}
--	return 0;
--}
--
- void amdgpu_evf_mgr_detach_fence(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 				 struct amdgpu_bo *bo)
- {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.h
-index 5828da2..5335d39 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.h
-@@ -65,8 +65,6 @@ void amdgpu_evf_mgr_install_fence(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 				  struct amdgpu_eviction_fence *ev_fence);
- int amdgpu_evf_mgr_attach_fence(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 				struct amdgpu_bo *bo);
--int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
--			 struct drm_exec *exec);
- void amdgpu_evf_mgr_detach_fence(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 				 struct amdgpu_bo *bo);
- void amdgpu_evf_mgr_init(struct amdgpu_eviction_fence_mgr *evf_mgr);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 642150d..f913832 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -743,6 +743,8 @@ struct amdgpu_ttm_tt {
- 	uint64_t		userptr;
- 	struct task_struct	*usertask;
- 	uint32_t		userflags;
-+	unsigned long		notifier_seq;
-+	bool			notifier_seq_valid;
- 	bool			bound;
- 	int32_t			pool_id;
- };
-@@ -804,6 +806,32 @@ out_unlock:
- 	return r;
- }
- 
-+/**
-+ * amdgpu_ttm_tt_userptr_valid - check if bound userptr pages match CPU mappings
-+ * @bo: userptr buffer object to test
-+ * @locked: true when caller holds @adev->notifier_lock
-+ *
-+ * Return: true if @bo has bound userptr pages whose recorded MMU interval
-+ * sequence has not been invalidated, false otherwise.
-+ */
-+bool amdgpu_ttm_tt_userptr_valid(struct amdgpu_bo *bo, bool locked)
-+{
-+	struct amdgpu_ttm_tt *gtt;
-+
-+	if (!bo || !bo->tbo.ttm)
-+		return false;
-+
-+	gtt = ttm_to_amdgpu_ttm_tt(bo->tbo.ttm);
-+	if (!amdgpu_ttm_tt_is_userptr(bo->tbo.ttm) || !gtt->notifier_seq_valid)
-+		return false;
-+
-+	if (locked)
-+		return !mmu_interval_read_retry(&bo->notifier,
-+						gtt->notifier_seq);
-+
-+	return !mmu_interval_check_retry(&bo->notifier, gtt->notifier_seq);
-+}
-+
- #endif
- 
- /*
-@@ -815,10 +843,18 @@ out_unlock:
-  */
- void amdgpu_ttm_tt_set_user_pages(struct ttm_tt *ttm, struct amdgpu_hmm_range *range)
- {
-+	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
- 	unsigned long i;
- 
- 	for (i = 0; i < ttm->num_pages; ++i)
- 		ttm->pages[i] = range ? hmm_pfn_to_page(range->hmm_range.hmm_pfns[i]) : NULL;
-+
-+	if (range) {
-+		gtt->notifier_seq = range->hmm_range.notifier_seq;
-+		gtt->notifier_seq_valid = true;
-+	} else {
-+		gtt->notifier_seq_valid = false;
-+	}
- }
- 
- /*
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-index 19b2389..3752d84 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-@@ -214,12 +214,18 @@ uint64_t amdgpu_ttm_domain_start(struct amdgpu_device *adev, uint32_t type);
- #if IS_ENABLED(CONFIG_DRM_AMDGPU_USERPTR)
- int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
- 				 struct amdgpu_hmm_range *range);
-+bool amdgpu_ttm_tt_userptr_valid(struct amdgpu_bo *bo, bool locked);
- #else
- static inline int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
- 					       struct amdgpu_hmm_range *range)
- {
- 	return -EPERM;
- }
-+
-+static inline bool amdgpu_ttm_tt_userptr_valid(struct amdgpu_bo *bo, bool locked)
-+{
-+	return false;
-+}
- #endif
- 
- #if IS_ENABLED(CONFIG_HMM_MIRROR)
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 783459f..4fbdf5a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -1063,6 +1063,8 @@ amdgpu_userq_bo_validate(struct amdgpu_device *adev, struct drm_exec *exec,
- 
- 	spin_lock(&vm->individual_lock);
- 	while (!list_empty(&vm->individual.needs_update)) {
-+		bool is_userptr, clear;
-+
- 		bo_va = list_first_entry(&vm->individual.needs_update,
- 					 struct amdgpu_bo_va,
- 					 base.vm_status);
-@@ -1076,13 +1078,22 @@ amdgpu_userq_bo_validate(struct amdgpu_device *adev, struct drm_exec *exec,
- 		if (unlikely(ret))
- 			return ret;
- 
--		amdgpu_bo_placement_from_domain(bo, bo->allowed_domains);
--		ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
--		if (ret)
--			return ret;
-+		is_userptr = amdgpu_ttm_tt_is_userptr(bo->tbo.ttm);
-+		if (!is_userptr) {
-+			amdgpu_bo_placement_from_domain(bo, bo->allowed_domains);
-+			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
-+			if (ret)
-+				return ret;
-+		}
-+
-+		clear = false;
-+		if (is_userptr)
-+			clear = !bo->kfd_bo || !bo->tbo.resource ||
-+				bo->tbo.resource->mem_type == TTM_PL_SYSTEM ||
-+				READ_ONCE(bo->kfd_bo->invalid);
- 
- 		/* This moves the bo_va to the idle list */
--		ret = amdgpu_vm_bo_update(adev, bo_va, false);
-+		ret = amdgpu_vm_bo_update(adev, bo_va, clear);
- 		if (ret)
- 			return ret;
- 
-@@ -1093,6 +1104,80 @@ amdgpu_userq_bo_validate(struct amdgpu_device *adev, struct drm_exec *exec,
- 	return 0;
- }
- 
-+#define AMDGPU_USERQ_MAX_RESTORE_RETRIES 8
-+#define AMDGPU_USERQ_RESTORE_DELAY_MS 1
-+#define AMDGPU_USERQ_XA_FETCH XA_MARK_0
-+#define AMDGPU_USERQ_XA_FAILED XA_MARK_1
-+
-+static bool amdgpu_userq_userptrs_valid_locked(struct amdgpu_vm *vm,
-+					       struct drm_exec *exec,
-+					       struct xarray *xa)
-+{
-+	struct amdgpu_hmm_range *range;
-+	struct drm_gem_object *obj;
-+	unsigned long tmp_key;
-+
-+	dma_resv_assert_held(vm->root.bo->tbo.base.resv);
-+
-+	xa_for_each(xa, tmp_key, range) {
-+		if (xa_get_mark(xa, tmp_key, AMDGPU_USERQ_XA_FAILED))
-+			continue;
-+		if (!amdgpu_hmm_range_valid(range))
-+			return false;
-+	}
-+
-+	drm_exec_for_each_locked_object(exec, obj) {
-+		struct amdgpu_bo *bo = gem_to_amdgpu_bo(obj);
-+		struct amdgpu_bo_va *bo_va;
-+
-+		if (!amdgpu_ttm_tt_is_userptr(bo->tbo.ttm) || bo->kfd_bo)
-+			continue;
-+		if (xa_load(xa, (unsigned long)bo))
-+			continue;
-+
-+		bo_va = amdgpu_vm_bo_find(vm, bo);
-+		if (!bo_va)
-+			continue;
-+
-+		if (!bo->tbo.resource ||
-+		    bo->tbo.resource->mem_type != TTM_PL_TT ||
-+		    !amdgpu_ttm_tt_userptr_valid(bo, true))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static void amdgpu_userq_unbind_invalid_userptrs(struct amdgpu_device *adev,
-+						 struct amdgpu_vm *vm,
-+						 struct xarray *xa)
-+{
-+	struct ttm_operation_ctx ctx = { false, false };
-+	struct amdgpu_hmm_range *range;
-+	unsigned long tmp_key;
-+
-+	xa_for_each(xa, tmp_key, range) {
-+		struct amdgpu_bo *bo = range->bo;
-+		struct amdgpu_bo_va *bo_va;
-+
-+		if (xa_get_mark(xa, tmp_key, AMDGPU_USERQ_XA_FAILED) ||
-+		    amdgpu_hmm_range_valid(range))
-+			continue;
-+
-+		if (bo->tbo.resource &&
-+		    bo->tbo.resource->mem_type != TTM_PL_SYSTEM) {
-+			amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_CPU);
-+			ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
-+		}
-+
-+		bo_va = amdgpu_vm_bo_find(vm, bo);
-+		if (bo_va)
-+			amdgpu_vm_bo_update(adev, bo_va, true);
-+
-+		xa_set_mark(xa, tmp_key, AMDGPU_USERQ_XA_FETCH);
-+	}
-+}
-+
- /* Make sure the whole VM is ready to be used */
- static int
- amdgpu_userq_vm_validate_and_restore_queue(struct amdgpu_userq_mgr *uq_mgr)
-@@ -1101,11 +1186,14 @@ amdgpu_userq_vm_validate_and_restore_queue(struct amdgpu_userq_mgr *uq_mgr)
- 	bool invalidated = false, new_addition = false;
- 	struct ttm_operation_ctx ctx = { true, false };
- 	struct amdgpu_device *adev = uq_mgr->adev;
-+	struct amdgpu_eviction_fence *ev_fence = NULL;
- 	struct amdgpu_hmm_range *range;
- 	struct amdgpu_vm *vm = &fpriv->vm;
--	unsigned long key, tmp_key;
-+	unsigned int retries = 0;
-+	unsigned long tmp_key;
- 	struct amdgpu_bo_va *bo_va;
- 	struct amdgpu_usermode_queue *queue;
-+	struct drm_gem_object *obj;
- 	struct amdgpu_bo *bo;
- 	struct drm_exec exec;
- 	struct xarray xa;
-@@ -1150,6 +1238,14 @@ retry_lock:
- 		if (unlikely(ret))
- 			goto unlock_all;
- 
-+		xa_for_each(&xa, tmp_key, range) {
-+			ret = drm_exec_prepare_obj(&exec, &range->bo->tbo.base,
-+						   TTM_NUM_MOVE_FENCES + 1);
-+			drm_exec_retry_on_contention(&exec);
-+			if (unlikely(ret))
-+				goto unlock_all;
-+		}
-+
- 		/*
- 		 * WPTR BOs are VM-mapped, but each BO has its own reservation
- 		 * object. Lock them into this drm_exec ww context so the later
-@@ -1168,6 +1264,9 @@ retry_lock:
- 			if (unlikely(ret))
- 				goto unlock_all;
- 
-+			if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
-+				continue;
-+
- 			amdgpu_bo_placement_from_domain(bo, bo->allowed_domains);
- 			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &wptr_ctx);
- 			if (unlikely(ret))
-@@ -1178,22 +1277,53 @@ retry_lock:
- 	if (invalidated) {
- 		xa_for_each(&xa, tmp_key, range) {
- 			bo = range->bo;
--			amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_CPU);
--			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
--			if (ret)
--				goto unlock_all;
-+			bo_va = amdgpu_vm_bo_find(vm, bo);
-+			if (!bo_va) {
-+				xa_erase(&xa, tmp_key);
-+				amdgpu_hmm_range_free(range);
-+				continue;
-+			}
-+
-+			if (xa_get_mark(&xa, tmp_key, AMDGPU_USERQ_XA_FAILED)) {
-+				if (bo->tbo.resource &&
-+				    bo->tbo.resource->mem_type != TTM_PL_SYSTEM) {
-+					amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_CPU);
-+					ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
-+				}
-+				ret = amdgpu_vm_bo_update(adev, bo_va, true);
-+				if (ret)
-+					goto unlock_all;
-+				continue;
-+			}
-+
-+			if (xa_get_mark(&xa, tmp_key, AMDGPU_USERQ_XA_FETCH))
-+				continue;
-+
-+			if (bo->tbo.resource &&
-+			    bo->tbo.resource->mem_type != TTM_PL_SYSTEM) {
-+				amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_CPU);
-+				ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
-+				if (ret)
-+					goto unlock_all;
-+			}
- 
- 			amdgpu_ttm_tt_set_user_pages(bo->tbo.ttm, range);
-+			kvfree(range->hmm_range.hmm_pfns);
-+			range->hmm_range.hmm_pfns = NULL;
- 
- 			amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_GTT);
- 			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
- 			if (ret)
- 				goto unlock_all;
-+
-+			ret = amdgpu_vm_bo_update(adev, bo_va, false);
-+			if (ret)
-+				goto unlock_all;
- 		}
- 		invalidated = false;
- 	}
- 
--	ret = amdgpu_vm_handle_moved(adev, vm, NULL);
-+	ret = amdgpu_vm_handle_moved(adev, vm, &exec.ticket);
- 	if (ret)
- 		goto unlock_all;
- 
-@@ -1207,45 +1337,73 @@ retry_lock:
- 	if (ret)
- 		goto unlock_all;
- 
--	key = 0;
- 	/* Validate User Ptr BOs */
--	list_for_each_entry(bo_va, &vm->always_valid.idle, base.vm_status) {
--		bo = bo_va->base.bo;
--		if (!bo)
-+	drm_exec_for_each_locked_object(&exec, obj) {
-+		unsigned long bo_key;
-+
-+		bo = gem_to_amdgpu_bo(obj);
-+		if (!amdgpu_ttm_tt_is_userptr(bo->tbo.ttm) || bo->kfd_bo)
- 			continue;
- 
--		if (!amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
-+		bo_va = amdgpu_vm_bo_find(vm, bo);
-+		if (!bo_va)
- 			continue;
- 
--		range = xa_load(&xa, key);
--		if (range && range->bo != bo) {
--			xa_erase(&xa, key);
--			amdgpu_hmm_range_free(range);
--			range = NULL;
-+		bo_key = (unsigned long)bo;
-+		range = xa_load(&xa, bo_key);
-+		if (range) {
-+			if (xa_get_mark(&xa, bo_key, AMDGPU_USERQ_XA_FETCH))
-+				new_addition = true;
-+			continue;
- 		}
- 
-+		if (bo->tbo.resource &&
-+		    bo->tbo.resource->mem_type == TTM_PL_TT &&
-+		    amdgpu_ttm_tt_userptr_valid(bo, false) &&
-+		    !bo_va->cleared && !bo_va->base.moved &&
-+		    list_empty(&bo_va->invalids))
-+			continue;
-+
-+		range = amdgpu_hmm_range_alloc(bo);
- 		if (!range) {
--			range = amdgpu_hmm_range_alloc(bo);
--			if (!range) {
--				ret = -ENOMEM;
--				goto unlock_all;
--			}
-+			ret = -ENOMEM;
-+			goto unlock_all;
-+		}
- 
--			xa_store(&xa, key, range, GFP_KERNEL);
--			new_addition = true;
-+		ret = xa_err(xa_store(&xa, bo_key, range, GFP_KERNEL));
-+		if (ret) {
-+			amdgpu_hmm_range_free(range);
-+			goto unlock_all;
- 		}
--		key++;
-+		xa_set_mark(&xa, bo_key, AMDGPU_USERQ_XA_FETCH);
-+		new_addition = true;
- 	}
- 
- 	if (new_addition) {
-+		if (++retries > AMDGPU_USERQ_MAX_RESTORE_RETRIES) {
-+			ret = -EAGAIN;
-+			goto unlock_all;
-+		}
-+
- 		drm_exec_fini(&exec);
--		xa_for_each(&xa, tmp_key, range) {
--			if (!range)
-+		xa_for_each_marked(&xa, tmp_key, range, AMDGPU_USERQ_XA_FETCH) {
-+			kvfree(range->hmm_range.hmm_pfns);
-+			range->hmm_range.hmm_pfns = NULL;
-+			ret = amdgpu_ttm_tt_get_user_pages(range->bo, range);
-+			if (ret == -EFAULT || ret == -EPERM || ret == -ESRCH) {
-+				xa_clear_mark(&xa, tmp_key, AMDGPU_USERQ_XA_FETCH);
-+				xa_set_mark(&xa, tmp_key, AMDGPU_USERQ_XA_FAILED);
-+				ret = 0;
- 				continue;
--			bo = range->bo;
--			ret = amdgpu_ttm_tt_get_user_pages(bo, range);
-+			}
-+			if (ret == -EAGAIN) {
-+				ret = 0;
-+				continue;
-+			}
- 			if (ret)
- 				goto free_ranges;
-+
-+			xa_clear_mark(&xa, tmp_key, AMDGPU_USERQ_XA_FETCH);
- 		}
- 
- 		invalidated = true;
-@@ -1264,6 +1422,16 @@ retry_lock:
- 	 */
- 	list_for_each_entry(bo_va, &vm->always_valid.idle, base.vm_status)
- 		dma_fence_wait(bo_va->last_pt_update, false);
-+	drm_exec_for_each_locked_object(&exec, obj) {
-+		bo = gem_to_amdgpu_bo(obj);
-+		if (amdgpu_vm_is_bo_always_valid(vm, bo) ||
-+		    bo->tbo.type == ttm_bo_type_kernel)
-+			continue;
-+
-+		bo_va = amdgpu_vm_bo_find(vm, bo);
-+		if (bo_va)
-+			dma_fence_wait(bo_va->last_pt_update, false);
-+	}
- 	/*
- 	 * The PRT bo_va is kept off the state lists, so its PTE update fence
- 	 * lands in prt_va->last_pt_update rather than vm->last_update; wait on
-@@ -1279,6 +1447,11 @@ retry_lock:
- 			goto unlock_all;
- 		}
- 
-+		if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm) &&
-+		    (!bo->tbo.resource ||
-+		     bo->tbo.resource->mem_type != TTM_PL_TT))
-+			continue;
-+
- 		ret = amdgpu_ttm_alloc_gart(&bo->tbo);
- 		if (unlikely(ret)) {
- 			drm_file_err(uq_mgr->file,
-@@ -1290,15 +1463,42 @@ retry_lock:
- 		queue->wptr_obj.gpu_addr = amdgpu_bo_gpu_offset(bo) + queue->wptr_offset;
- 	}
- 
--	ret = amdgpu_evf_mgr_rearm(&fpriv->evf_mgr, &exec);
--	if (ret) {
--		drm_file_err(uq_mgr->file, "Failed to replace eviction fence\n");
-+	ev_fence = amdgpu_evf_mgr_alloc_fence(&fpriv->evf_mgr);
-+	if (!ev_fence) {
-+		drm_file_err(uq_mgr->file, "Failed to allocate eviction fence\n");
-+		ret = -ENOMEM;
- 		goto unlock_all;
- 	}
- 
-+	drm_exec_for_each_locked_object(&exec, obj) {
-+		ret = dma_resv_reserve_fences(obj->resv, 1);
-+		if (ret)
-+			goto unlock_all;
-+	}
-+
-+	mutex_lock(&adev->notifier_lock);
-+	if (!amdgpu_userq_userptrs_valid_locked(vm, &exec, &xa)) {
-+		mutex_unlock(&adev->notifier_lock);
-+		dma_fence_put(&ev_fence->base);
-+		ev_fence = NULL;
-+		amdgpu_userq_unbind_invalid_userptrs(adev, vm, &xa);
-+		if (++retries > AMDGPU_USERQ_MAX_RESTORE_RETRIES) {
-+			ret = -EAGAIN;
-+			goto unlock_all;
-+		}
-+		drm_exec_fini(&exec);
-+		invalidated = false;
-+		goto retry_lock;
-+	}
-+	amdgpu_evf_mgr_install_fence(&fpriv->evf_mgr, &exec, ev_fence);
-+	ev_fence = NULL;
-+	mutex_unlock(&adev->notifier_lock);
-+
- 	ret = amdgpu_userq_restore_all(uq_mgr);
- 
- unlock_all:
-+	if (ev_fence)
-+		dma_fence_put(&ev_fence->base);
- 	drm_exec_fini(&exec);
- free_ranges:
- 	xa_for_each(&xa, tmp_key, range) {
-@@ -1323,6 +1523,15 @@ static void amdgpu_userq_restore_worker(struct work_struct *work)
- 		goto put_fence;
- 
- 	ret = amdgpu_userq_vm_validate_and_restore_queue(uq_mgr);
-+	if (ret == -EAGAIN) {
-+		if (!READ_ONCE(fpriv->evf_mgr.shutdown)) {
-+			unsigned long delay =
-+				msecs_to_jiffies(AMDGPU_USERQ_RESTORE_DELAY_MS);
-+
-+			schedule_delayed_work(&uq_mgr->resume_work, delay);
-+		}
-+		goto put_fence;
-+	}
- 	if (ret) {
- 		drm_file_err(uq_mgr->file, "Failed to validate BOs to restore ret=%d\n", ret);
- 		goto put_fence;
--- 
-2.56.1
+I just meant I don't know how easy it would be to rework the current
+implementation and achieve that on v1 (after this rfc), as I haven't 
+looked into all the implications of raising the slot limit yet. But 
+since the goal is to delegate scheduling to the FW, I think it's worth
+exploring.
 
+Best,
+
+Laura
