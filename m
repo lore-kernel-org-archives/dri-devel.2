@@ -2,85 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E977606A32D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E036E606A339
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RC+JlAwA
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Aynz+ICO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0FCBC10F08E;
-	Thu, 17 Dec 2026 21:46:00 +0000 (UTC)
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
- [209.85.167.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5302110F08E
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:45:53 +0000 (UTC)
-Received: by mail-oi1-f197.google.com with SMTP id
- 5614622812f47-4b597558c4cso1685258b6e.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:45:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797543952; x=1798148752;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
- b=RC+JlAwAD7mIXA3pxczkl0O1fADzo4phRIO3zZmM/2tz8UnODRYYoxTkhl6/5k5EmG
- P499IuXsiwfvJpL3trkFJl2KIhirQQnU/SndWLD5nhUkVHIr5N1QKmZocQoH0XPCrLIT
- p1T5lHcOX2FvpfQAaAa1SU6mxK/qpRusAilcWlK11uuLFD5qV0zH29VWfY2KqZEXoPkc
- faJcR7hkoFHcDb4UeafettNRhfi4vNkWW3/ouRF8UOal6/DSUbWZ1PhAxBYbLCKatnxT
- +ZVtHqkp29LKsybJ52l2rwdSN8nZeeUMQN/ckPDdjlsirPVuvSF/1U90UjOI1cR9J/Zp
- n3rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797543952; x=1798148752;
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
- b=hmwOFgAB9UwPi5c+2dw1y4tVzi9PBGW3RyqmPKGWCvcTnkfDxGw5synX7zWTe272Bm
- QmqG+xdPTsYYAvLURdGhRWH2GXkIy0Kt0XxBljCiYG11OBeUxnhReHH0OMgyt0NXgVM9
- Dt9n6oioYEtLpyxs+ksQn+tHAjF3Q4Y4Yn5O+p6WYG46IppVB65wP7ANIAz2VTPcAe9o
- /WRSAkODqsKiX612+pxqf40ZzIh29owPeRkzqj0pald8eK3Yl3E6QnaGGMeaaZbMw9yG
- 8xVnWJ2QQI06BoNIe7nnOo9lOoliqVHWaVJkW+BPLcAN391WsjLiQTQcGmO3/NWTA4CY
- Hweg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFE7JiQORZWSkYKP5qCTXHNwT/l8jRVmyTkVCfY53BSbdNuWrQ9RsmORDo9oQbI8jUTNwHvYPX1qnQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uErZm3tcGiiFMo7JQtKPy92xmqRupX5tnFXyRf2LpHlP3EGv0Wv
- bZnE7B1MciOd3oithA89eLqHbEp3szGcLisOUaedzg7Xm+z/OUymxMJGWk0xszyelHF+fmyQfjB
- X8kl00efLJgi3t34ulv5oN+Cr7MhhHPS24g==
-X-Received: from ilb21-n1.prod.google.com
- ([2002:a05:6e02:5315:10b0:555:2fa0:8426])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c1fa:b0:582:4f94:d9ce with SMTP id
- 5614622812f47-583c00d34a8mr105556b6e.35.1797543952146; 
- Thu, 17 Dec 2026 13:45:52 -0800 (PST)
-Date: Thu, 17 Dec 2026 21:45:51 +0000
-In-Reply-To: <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B4D110F05B;
+	Thu, 17 Dec 2026 22:02:55 +0000 (UTC)
+X-Greylist: delayed 422 seconds by postgrey-1.36 at gabe;
+ Thu, 17 Dec 2026 22:02:49 UTC
+Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 812AF10F05B
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 22:02:49 +0000 (UTC)
+Received: from localhost.localdomain ([87.6.138.161])
+ by Aruba SMTP with ESMTPSA
+ id eJRvxYAUsFYYXeJRvxjmoB; Thu, 17 Dec 2026 22:55:44 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1797544544; bh=mvdoYKtZ5OtjZvru8cnM8xkB8ulyBi5Xb/m74nOJaRg=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=Aynz+ICOPS8Hxz0RCcQ42CGC0s7h3j9T0239qM3tTVkhLfae3jF3qQTUwZFI/hiWf
+ DA24jEDy7OHku2kM0zxg0fzIMWq/0Dah2B6GifWzmv3nrG0x49w505tIAqCWtGgOyD
+ BRQ89xlnI9vJvF99cdo5En2Bd+b0RKjXBgsjJEWe7JjvCW3MeuIHmYieoiDkU+f57l
+ y4ymx5U3UzSUVDN0OimTHr+ElkFclE/MgP2HQ+QweCvCQLEPzBHWQKimhXbgrjUO+F
+ ONHXOALDpn++KCcdIxGExQBR+QbcGKWOSiiN8G3tcEUQot6Sm7WoxHQjk425DAjHq/
+ LwMeoPdcipbFA==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>,
+ =?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panfrost: keep the GPU clock low while runtime suspended
+Date: Thu, 17 Dec 2026 22:55:43 +0100
+Message-ID: <20261217215543.3502753-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org>
- <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
- <20261217180611.1137866-1-rathodpriyank@google.com>
- <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217214551.2086490-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, 
- linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfJos3KzNi/TQ8FoU8fgx3gerlXbqPxa7NrRPuEOf0a2Up1bvZxKnTJ7LTkrg2Mvu2VbLf5TINcarvZj2yzBVuSLtJfS7C42DIPlyP0g5va9COTig/UYk
+ GcwDqOYsfL1eb0JhypcvjwCAcnWqfGvOPmf+a931Jc0CnaRR1DPU8GiRk/RN/MYcSOO4frRjwn0Y9TED496GID94BLpnBNUcUAsOTvr8hvmPQThTSanQ0Zhb
+ 0j+wo/NFXy05ThVTFTTwqYHym/wsY1m+49e1V6tCCrWJiuFFGgtdtsZVMrQXOCE1TzdPlXcOwz2gyo4CKosTob7wygRzKhI3G8aYj4SbApBsHe9tR9MxllCc
+ oTRgwtqu0obOIMfOXUf1Q+BTZLD+oBe8hpCFL7BPWdYu6skr6r2FJKYiqbd5ht2qjCota+fhmeJyZoaM89QTf1c6l6oD05FbPqcoeV+CEk2qi4fOsCx+Fqly
+ 5ou1+lelKb5GzhHY7NKPzJY+mhUdDuPsS+ajNjAvkDLEF7YYCYDOU1QJIUio8KD635ESCzNUEoOO6iBKrWgteLjerandQxZUxmcGMwg0ugN+1B0IIS3X2Xe0
+ 7JMGqt4rK0/2yA/Civ+RMWhEOxfJxkVY4xayQCoKK7Zz3z+NSpU2tUE+yaONZdO9D3k=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,44 +60,152 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey Ryan,
+The power domain of the GPU is switched off and on by the generic power
+domain core around the runtime PM callbacks of panfrost, with the GPU
+clock at its last rate. On the Rockchip PX30, when devfreq keeps the
+clock at the highest operating point (480 MHz, as with the userspace or
+performance governors), powering the domain up fails:
 
-On Thu, 17 Dec 2026 13:57:49 -0600, Ryan Brue wrote:
-> I did have to clear it in a small bounded loop, because the pending PME=
-=20
-> doesn't raise an interrupt here. If Root Status is 00030009 on resume,=20
-> clearing it once gives 00010009, the port's interrupt count doesn't=20
-> change, and the port keeps waking up. Clearing it again fixes that.
->
-> One question though: pci_pm_bridge_power_up_actions() only runs when=20
-> resuming from D3cold. From D3hot, could this lose a PME that the port=20
-> reports on behalf of a conventional PCI device? If that matters, would=20
-> you limit this to D3cold if it were you?
+  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
 
-On 0x00030009: bit 17 is PME Pending (PCIe r7.0 7.5.3.14), so clearing
-PME Status once lets hardware promote the queued PME into bit 16
-immediately. Doing a small bounded loop under data->lock makes sense =E2=80=
-=94
-just re-check PCI_POSSIBLE_ERROR(rtsta) and
-FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) =3D=3D pci_dev_id(port) on each
-pass so a queued downstream PME isn't swallowed.
+and the next GPU register access ends with an SError and a kernel panic.
+At 200 MHz the domain powers up fine.
 
-For D3hot vs D3cold: pci_pm_default_resume_early() already sets
-port->current_state to PCI_D0 before pm->runtime_resume runs, so
-pcie_pme_runtime_resume() can't see prev_state directly anyway. If you
-want to preserve conventional PCI PMEs from D3hot too, you could call
-pcie_pme_walk_bus(port->subordinate) under down_read(&pci_bus_sem) right
-after dropping data->lock (guarded by `if (port->subordinate)` since
-RCECs also bind pcie_pme). It only touches non-PCIe children with
-PMCSR.PME_Status set, doesn't clear port->pme_poll, and avoids any
-async workqueue races.
+So let's put the clock at the lowest operating point once the GPU is
+powered off in runtime suspend, and also when devfreq changes the rate
+while the GPU is suspended, then restore the devfreq rate at runtime
+resume, when the power domain is on again.
 
-Thanks,
-Priyank
+Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
+GPU clock pinned at 480 MHz with the userspace governor: without this
+patch the board panics at the first runtime resume, with it glmark2
+runs repeatedly.
+
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+ drivers/gpu/drm/panfrost/panfrost_devfreq.c | 49 +++++++++++++++++++++
+ drivers/gpu/drm/panfrost/panfrost_devfreq.h |  2 +
+ drivers/gpu/drm/panfrost/panfrost_device.c  |  4 ++
+ 3 files changed, 55 insertions(+)
+
+diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+index 0fe81d259274..3de05179deb2 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+@@ -7,6 +7,7 @@
+ #include <linux/nvmem-consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_opp.h>
++#include <linux/pm_runtime.h>
+ 
+ #include <drm/drm_print.h>
+ 
+@@ -28,6 +29,46 @@ static void panfrost_devfreq_update_utilization(struct panfrost_devfreq *pfdevfr
+ 	pfdevfreq->time_last_update = now;
+ }
+ 
++/*
++ * The power domain of the GPU is switched on and off with the GPU clock at
++ * its current rate, and the Rockchip PX30 fails to power the domain up
++ * ("failed to get ack on domain 'gpu'") when that is the highest operating
++ * point, which happens when devfreq keeps the clock there (userspace or
++ * performance governor). So keep the clock at the lowest operating point
++ * while the GPU is runtime suspended.
++ */
++void panfrost_devfreq_set_suspend_rate(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++	unsigned long freq = 0;
++	struct dev_pm_opp *opp;
++
++	if (!pfdevfreq->devfreq || !pfdev->clock)
++		return;
++
++	opp = dev_pm_opp_find_freq_ceil(pfdev->base.dev, &freq);
++	if (IS_ERR(opp))
++		return;
++	dev_pm_opp_put(opp);
++
++	if (clk_get_rate(pfdev->clock) > freq &&
++	    clk_set_rate(pfdev->clock, freq))
++		dev_err(pfdev->base.dev, "Failed to set the suspend clock rate\n");
++}
++
++void panfrost_devfreq_restore_rate(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++
++	if (!pfdevfreq->devfreq || !pfdev->clock ||
++	    !pfdevfreq->current_frequency)
++		return;
++
++	if (clk_get_rate(pfdev->clock) != pfdevfreq->current_frequency &&
++	    clk_set_rate(pfdev->clock, pfdevfreq->current_frequency))
++		dev_err(pfdev->base.dev, "Failed to restore the clock rate\n");
++}
++
+ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
+ 				   u32 flags)
+ {
+@@ -44,6 +85,14 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
+ 	if (!err)
+ 		pfdev->pfdevfreq.current_frequency = *freq;
+ 
++	/*
++	 * The rate is restored when the GPU is resumed, after its power domain
++	 * is switched on.
++	 */
++	if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
++		     READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
++		panfrost_devfreq_set_suspend_rate(pfdev);
++
+ 	return err;
+ }
+ 
+diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+index 48dbe185f206..86df87f19031 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+@@ -38,6 +38,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_resume(struct panfrost_device *pfdev);
+ void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
++void panfrost_devfreq_set_suspend_rate(struct panfrost_device *pfdev);
++void panfrost_devfreq_restore_rate(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
+ void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
+diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
+index 40eda3612f84..16b294fcf95f 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -528,6 +528,9 @@ static int panfrost_device_runtime_resume(struct device *dev)
+ 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
+ 	int ret;
+ 
++	/* The power domain is on: go back to the devfreq rate */
++	panfrost_devfreq_restore_rate(pfdev);
++
+ 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
+ 		ret = reset_control_deassert(pfdev->rstc);
+ 		if (ret)
+@@ -558,6 +561,7 @@ static int panfrost_device_runtime_suspend(struct device *dev)
+ 	panfrost_mmu_suspend_irq(pfdev);
+ 	panfrost_gpu_suspend_irq(pfdev);
+ 	panfrost_gpu_power_off(pfdev);
++	panfrost_devfreq_set_suspend_rate(pfdev);
+ 
+ 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
+ 		panfrost_clks_disable(pfdev, true);
+-- 
+2.47.3
+
