@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E8B606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6396E606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrD6BIiR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0U5LrE0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DA29010E620;
-	Thu, 17 Dec 2026 21:34:06 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9747F10E620
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:34:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BFE1110E08D;
+	Thu, 17 Dec 2026 21:38:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9CB5010E08D
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:38:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 80F6B4169F;
- Thu, 17 Dec 2026 21:34:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507811F000D9;
- Thu, 17 Dec 2026 21:34:00 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AD04361276;
+ Thu, 17 Dec 2026 21:38:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553E41F000DB;
+ Thu, 17 Dec 2026 21:38:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797543240;
- bh=5G6h04eQ5hKGa5vxj/caF7KYSGak113qAqjQUbl9Xgs=;
+ s=k20260515; t=1797543499;
+ bh=rEGqJwQXUZrytLPA+wqhr5LkgS58WRCKYq2JVdMun8Y=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=NrD6BIiRct6KjUeT4MeYp+jhrvPEdC6dHmKYwFUt6DM1dqb+Ydc/y6G2SNvb969Hq
- CB84ZTUO/xRjfYTXeODkSmmPrimK0MLjae9UUDp8CeL+pP1PZ2hUKJP3I/3BikNYdy
- 7FvvGihIujQF6fm9vbd+TzbdppcLGuzp3rG8+D7nj+OMSTN6xDGXmKQQ3jOBCNXFJA
- RDpcbFYyAIB+Q8faAyQAyOUSy43haGu/oFmf7YGKHPVos4zddYsgeMkrFAYwIbjtZx
- zEB5WcQwS5/1Zahca/RT7AfeP8rcrlh7YBbBLGGhESa3FRRT7vw93gJ9r98jcGwGFW
- nEvyT4cm0Z/rw==
-Message-ID: <sashiko-outbox-276259@kernel.org>
+ b=m0U5LrE03HR/Iz1LM0CC7p/bL4X1aRRXQir4trrvC+9wEIamb0xXUW4Fri/j/wPi4
+ PLOB0UN95q7gyWx21cjaZzrhjx7kuBXNC1fH1coCNEX8/9Z3vpudF0IoAtkhcBid2J
+ cCPssnu24Q4uMQLjHYooB1OuONEx1J9nilpZ6C4c3PXtLaD6Qbt37mO43htAJXzfdh
+ t6WS1stAAwCz3O3et8c1crPbt7vMJXQkZO9LMekBkYAEhjFIuYJGAWSf8zE8hCdcpX
+ bjgGKPcB21aYABzgUlB1HUl2lwWJicNJa3qs8jYYokPTl6X0lIYg0i63u5DBGAXlr3
+ u+P1lKir4RFBg==
+Message-ID: <sashiko-outbox-276270@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/24] drm/tests: edid: Fix conformity for 4K RGB/YUV
- 340MHz EDID
+Subject: Re: [PATCH v4 18/24] drm/tests: hdmi: Verify scrambler_needed
+ computation
 To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-13-47945d3f6b71@collabora.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-18-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v4-13-47945d3f6b71@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v4-18-47945d3f6b71@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:33:59 +0000
+Date: Thu, 17 Dec 2026 21:38:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,84 +55,95 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/tests: missing Fixes trailer for commit 54a5f1c4d5f8
+- [Low] drm/tests: modeset locks leaked on KUNIT_ASSERT failure in
+  scrambler tests
 --
 
-commit bb1933329b9d4f647b77a52fb7266d7d245f9741
+commit 29e79ca8427e4360d700b77c747d2125e79b369c
 Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-> drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz EDID
->
-> The test EDID added by commit 54a5f1c4d5f8 ("drm/tests: hdmi: Provide
-> EDID supporting 4K@30Hz with RGB/YUV") fails 'edid-decode --check'
-> (v1.33.0) with the following issues:
->
->   Warnings:
->
->   Block 1, CTA-861 Extension Block:
->     IT Video Formats are overscanned by default, but normally this should=
- be underscanned.
->     YCbCr 4:2:0 Capability Map Data Block: Some YCbCr 4:2:0 timings are i=
-nvalid for HDMI 2.1
->       (which requires an RGB timings pixel rate >=3D 590 MHz).
->
->   Failures:
->
->   Block 0, Base EDID:
->     Vendor & Product Identification: EDID 1.3 does not support week 0xff.
->     Detailed Timing Descriptor #1: Mismatch of image size 1600x900 mm vs =
-display size 960x540 mm.
->   Block 1, CTA-861 Extension Block:
->     Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8: Max TMDS rate =
-is > 0 and <=3D 340 or > 600.
->     YCbCr 4:2:0 Video Data Block: This Data Block is empty.
->     Missing VCDB, needed for Set Selectable RGB Quantization to avoid int=
-erop issues.
->   EDID:
->     Base EDID: The DTD max image size is 1600x900mm, which is larger than=
- the display size 960.0x540.0mm.
->
-> Address them while preserving the advertised maximum resolution, BPC and
-> TMDS clock used by the existing KUnit tests:
->
-> - Week 0xff is not valid for EDID 1.3; set it to 0x00 so that the Model
->   year field becomes a regular Year of Manufacture.
-> - Align the DTD image size with the Basic Display Parameters maximum
->   image size (96 cm x 54 cm).
-> - The HDMI Forum VSDB Max TMDS Character Rate must be 0 when no rate
->   above 340 MHz is supported.  The HDMI VSDB still advertises 340 MHz as
->   Max TMDS Clock.
-> - Drop the empty YCbCr 4:2:0 Video Data Block.  VIC 95 (3840x2160@30Hz)
->   remains advertised as YUV420-capable via the YCbCr 4:2:0 Capability
->   Map Data Block, which references the corresponding entry in the
->   regular Video Data Block.
-> - Add a Video Capability Data Block advertising selectable RGB and YCC
->   quantization range plus underscan for IT/CE formats; also set the 'IT
->   Video Formats Underscanned' bit in the CTA-861 extension header to
->   match.
->
-> The only remaining warning is HDMI 2.1 related and can be ignored, as it
-> requires that any mode listed in the YCbCr 4:2:0 Capability Map Data
-> Block has a corresponding RGB pixel clock >=3D 590 MHz.
->
-> Reviewed-by: Maxime Ripard <mripard@kernel.org>
-> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+drm/tests: hdmi: Verify scrambler_needed computation
+
+This commit adds five KUnit tests to drm_hdmi_state_helper_test.c to verify
+that scrambler_needed is computed from the TMDS character rate across
+different modes, formats, and color depths, and is cleared when switching
+back to a low-rate mode.
+
+> diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers=
+/gpu/drm/tests/drm_hdmi_state_helper_test.c
+> index 3437a0a528c0e..c2433c2db7dbc 100644
+> --- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+> +++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+
+[ ... ]
+
+> @@ -2264,6 +2292,363 @@ static void drm_test_check_disable_connector(stru=
+ct kunit *test)
+
+[ ... ]
+
+> +static void drm_test_check_scrambler_needed_cleared(struct kunit *test)
+> +{
+
+[ ... ]
+
+> +	drm_modeset_acquire_init(&ctx, 0);
+> +
+> +retry_conn_enable:
+> +	ret =3D drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
+> +						     preferred, &ctx);
+> +	if (ret =3D=3D -EDEADLK) {
+> +		ret =3D drm_modeset_backoff(&ctx);
+> +		if (!ret)
+> +			goto retry_conn_enable;
+> +	}
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +	KUNIT_EXPECT_GT(test, conn->state->hdmi.tmds_char_rate,
+> +			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
+> +	KUNIT_ASSERT_TRUE(test, conn->state->hdmi.scrambler_needed);
+> +
+> +retry_conn_low_rate:
+> +	ret =3D drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
+> +						     low_rate_mode, &ctx);
+> +	if (ret =3D=3D -EDEADLK) {
+> +		ret =3D drm_modeset_backoff(&ctx);
+> +		if (!ret)
+> +			goto retry_conn_low_rate;
+> +	}
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +	KUNIT_EXPECT_LE(test, conn->state->hdmi.tmds_char_rate,
+> +			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
+> +	KUNIT_EXPECT_FALSE(test, conn->state->hdmi.scrambler_needed);
+> +
+> +	drm_modeset_drop_locks(&ctx);
+> +	drm_modeset_acquire_fini(&ctx);
+> +}
 
 [Severity: Low]
-This fixes EDID 1.3 and CTA-861 conformity defects in the test EDID
-introduced by 54a5f1c4d5f8 ("drm/tests: hdmi: Provide EDID supporting
-4K@30Hz with RGB/YUV").  Should this include:
+Can these KUNIT_ASSERT_* calls leak the modeset locks held in ctx?
+drm_kunit_helper_enable_crtc_connector() acquires connection_mutex and
+crtc->mutex under ctx and leaves them held until the cleanup at the end of
+the test.
 
-  Fixes: 54a5f1c4d5f8 ("drm/tests: hdmi: Provide EDID supporting 4K@30Hz wi=
-th RGB/YUV")
+If an assertion fails while those locks are held, KUnit aborts the test
+kthread via kthread_exit() without running drm_modeset_drop_locks(&ctx).
+do_exit() then reports a lockdep splat, and kunit_cleanup() hits
+WARN_ON(!list_empty(&lock->head)) in drm_modeset_lock_fini().
+
+The other four scrambler tests added here have the same issue.  Using
+KUNIT_EXPECT_* and jumping to drm_modeset_drop_locks(&ctx) and
+drm_modeset_acquire_fini(&ctx) on failure (or dropping locks before
+asserting) would avoid exiting with locks held.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-drm-conn-h=
-dmi-cleanup-v4-0-47945d3f6b71@collabora.com?part=3D13
+dmi-cleanup-v4-0-47945d3f6b71@collabora.com?part=3D18
