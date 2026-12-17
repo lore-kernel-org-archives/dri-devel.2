@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2616A606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8E6606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrivkK6W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8iR1TVp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1095310FE88;
-	Thu, 17 Dec 2026 05:48:46 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2EBA510E8F3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3964E10FFBE;
+	Thu, 17 Dec 2026 05:49:05 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0CC310FCE5
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0D57440991;
- Thu, 17 Dec 2026 05:48:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5921F01564;
- Thu, 17 Dec 2026 05:48:16 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 23E8161FA6;
+ Thu, 17 Dec 2026 05:48:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265E91F01565;
+ Thu, 17 Dec 2026 05:48:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486497;
- bh=fqlXIrnR3JuPcGMPYLbQpGhZe1yEAWepcc+SIbSA4C4=;
+ s=k20260515; t=1797486490;
+ bh=JKPvnRUQzBNaEcwxYgm8eYDR83qMMhi68bTIrVh6mLk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UrivkK6WXiBmRMUf77BAaDOLDFrVuAH+YGnf/VTUezcIkDq2LD2Yo3CI16KCx8dWN
- VP/SVNrAkJWVTcI98eFL8RufeUgRetShxwkS1UIl7rGctzc9L0Da9q+banu72A1Ny4
- JAKzJnqKwOAqEqh0HZ/xixs5nbQ+HeeMwV3lt3NRQcE91jBp3/GEsRpRSijQIguuDc
- LwYjnwUfZEDsqP9Uc8gk89k6Iyxqgs0CA7FAlCAmzI44Yecxbn7IqmKAm764skNcCk
- MAxuhz96SyZlPue2W1A0i2jderEG0Yezx1wUO898tdG1LxUvknmda6TTsALtPPjrqO
- 9F4EM+z60CqcQ==
-Message-ID: <sashiko-outbox-274563@kernel.org>
+ b=M8iR1TVp5Xyv4h8tjjDg76pWv+syeNg+2rOD2f6qmG8cj/FyOVOEPfyyc5vXoZ0Ht
+ LTwEtQ0j7qv3ozpCnbfbnZ1rHquPZWNc0EJa1fxXkxLRPcK8h8hWmnJVeO8R5JZldy
+ kGHRnxIm8d3G1ZwwhA3ahmlmFaDGdJsP249S3NkzQSAtXfj1p47DyIHfro39TfLPDt
+ QCREG0lWe/u6Xc3BAaRu5vbDHs+QZiQk3kKmsr5UJJOfWcLcZQc6cieIffccZ/7Dfj
+ 9ZOXie5oGuMRPLStScBPVaWdJpx9ofgk6iWVSOobHjHcJ+bsMWRLgZvvhMJ/mV9Fao
+ yKueDc3iJYMyg==
+Message-ID: <sashiko-outbox-274556@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 37/37] swiotlb: Make rounded early pool capacity
- allocatable
+Subject: Re: [PATCH v12 30/37] swiotlb: Use the shared allocator for the
+ late default pool
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>, 
@@ -59,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-38-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-31-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-38-aneesh.kumar@kernel.org>
+ <20261216053807.127524-31-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:48:15 +0000
+Date: Thu, 17 Dec 2026 05:48:08 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,56 +88,103 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] swiotlb: unchecked overflow in swiotlb_align_nslabs() causes
-  div-by-zero
+- [Medium] swiotlb: retry loop in swiotlb_init_late() leaks blocks on
+  share failure
 --
 
-commit f524b62bf8a78a4441e1ba25d1d644f0a7bfe4db
+commit 0a82150e60518d7c866e9dd8f839ff32f8bbb44e
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-swiotlb: Make rounded early pool capacity allocatable
+swiotlb: Use the shared allocator for the late default pool
 
-This commit returns the granule-aligned slab count from
-swiotlb_memblock_alloc() and uses it for the remap callback, pool
-metadata, area count, and subsequent pool transitions and teardown.
+This commit switches late default SWIOTLB pool allocation and teardown
+for shared pools to alloc_cc_shared() and free_cc_shared(), and bases
+retry halving on the requested order rather than the rounded slab count.
 
 > diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index 9df16ac47c44c..32908a559bcfc 100644
+> index 14c5ecfad1dc2..c9468bbcb40be 100644
 > --- a/kernel/dma/swiotlb.c
 > +++ b/kernel/dma/swiotlb.c
-> @@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
->  	return DIV_ROUND_UP(val, IO_TLB_SIZE);
->  }
+
+[ ... ]
+
+> @@ -582,10 +582,16 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+>  	nslabs =3D SLABS_PER_PAGE << order;
 > =20
-> +static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
-> +{
-> +	unsigned long bytes =3D nslabs << IO_TLB_SHIFT;
+>  	while ((SLABS_PER_PAGE << order) > IO_TLB_MIN_SLABS) {
+> -		vstart =3D (void *)__get_free_pages(gfp_mask | __GFP_NOWARN,
+> -						  order);
+> +		alloc_size =3D PAGE_SIZE << order;
+> +		if (io_tlb_default_mem.cc_shared)
+> +			vstart =3D alloc_cc_shared(gfp_mask | __GFP_NOWARN,
+> +						 alloc_size);
+> +		else
+> +			vstart =3D (void *)__get_free_pages(gfp_mask | __GFP_NOWARN,
+> +							  order);
+>  		if (vstart)
+>  			break;
 > +
-> +	bytes =3D ALIGN(bytes, cc_shared_granule_size());
+>  		order--;
+>  		nslabs =3D SLABS_PER_PAGE << order;
+>  		retried =3D true;
+> @@ -594,21 +600,37 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+>  	if (!vstart)
+>  		return -ENOMEM;
+> =20
+> -	if (remap)
+> -		rc =3D remap(vstart, nslabs);
+> -	if (rc) {
+> -		free_pages((unsigned long)vstart, order);
+> +	if (io_tlb_default_mem.cc_shared)
+> +		alloc_size =3D cc_shared_alloc_size(vstart);
+> =20
+> -		nslabs =3D ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+> -		if (nslabs < IO_TLB_MIN_SLABS)
+> -			return rc;
+> -		retried =3D true;
+> -		goto retry;
+> +	nslabs =3D alloc_size >> IO_TLB_SHIFT;
 > +
-> +	return bytes >> IO_TLB_SHIFT;
-> +}
+> +	if (remap) {
+> +		rc =3D remap(vstart, nslabs);
+> +		if (rc) {
+> +			if (io_tlb_default_mem.cc_shared)
+> +				free_cc_shared(vstart);
+> +			else
+> +				free_pages((unsigned long)vstart, order);
+> +			/*
+> +			 * order records the requested size; nslabs
+> +			 * includes allocation rounding. Halve the request
+> +			 * so retries reach IO_TLB_MIN_SLABS. Halving
+> +			 * nslabs could repeat the same request
+> +			 * indefinitely.
+> +			 */
+> +			nslabs =3D ALIGN((SLABS_PER_PAGE << order) >> 1, IO_TLB_SEGSIZE);
+> +			if (nslabs <=3D IO_TLB_MIN_SLABS)
+> +				return rc;
+> +
+> +			retried =3D true;
+> +			goto retry;
+> +		}
+>  	}
 
 [Severity: Medium]
-Can swiotlb_align_nslabs() overflow and wrap to 0, leading to a
-divide-by-zero panic during early boot?
+Can this retry loop leak multiple blocks of physical memory when
+cc_make_shared() fails?
 
-Neither the left shift nor ALIGN() checks for overflow.  On 32-bit
-kernels, passing swiotlb=3D2097024 on the command line causes
-swiotlb_adjust_nareas() to round default_nslabs up to 0x200000
-(1UL << 21), which wraps bytes and the returned slab count to 0.
+alloc_cc_shared_node() returns NULL both on page allocation failure and
+when cc_make_shared() fails after permanently leaking the block.  Because
+swiotlb_init_late() cannot distinguish the two, a persistent transition
+failure (for example via xen_mm_init()) leaks a block on every iteration.
 
-swiotlb_memblock_alloc() then passes 0 to memblock_alloc() or
-memblock_alloc_low(), which returns a non-NULL pointer because
-memblock_add_range() succeeds immediately when size is 0.
+Previously set_memory_decrypted() ran once outside the loop, leaking at
+most one allocation and returning its error code rather than -ENOMEM.
 
-swiotlb_init_remap() propagates alloc_nslabs =3D 0 into nslabs and gets
-nareas =3D 0 from limit_nareas().  swiotlb_init_io_tlb_pool() then
-triggers a divide-by-zero in nslabs / mem->nareas.
-
-Checking for overflow (or rejecting aligned_nslabs =3D=3D 0 in
-swiotlb_memblock_alloc()) would prevent this.
+Also, when cc_shared_granule_size() exceeds alloc_size, neither retry
+loop stops at the sharing granule.  cc_shared_round_size() then rounds
+each smaller request back up, repeating identical granule-sized
+allocations and transitions down to IO_TLB_MIN_SLABS.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D37
+24-1-aneesh.kumar@kernel.org?part=3D30
