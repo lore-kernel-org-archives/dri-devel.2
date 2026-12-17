@@ -2,140 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C829606A6B5
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E35C606AB3C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WElacHBw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KC+t/cDU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fe9o2XYB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB13410EF8F;
-	Thu, 17 Dec 2026 17:14:49 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8F58F10EF8F
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:14:38 +0000 (UTC)
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BHH8iFV4074245
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:14:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=6CIGBI8ZSvnEviWWlsHOR/7w
- XDxQ2zRMi7V54ctenjw=; b=WElacHBw4RWwbi+AV6Zl70t5CBUXJaleg+R4jQ6m
- fBQ4uFFy8cRzhWS31ezQJ2zZY+q7pjFRPth0GVbIs6wI6d1/UEfyWF6pWs0zUFW3
- AQxTEVNiocSzO7pNNXpfsjyaNTs53Lb5UNyafbfdxdBD4a2gih0H269GNBwmsaK6
- ms+Z+O5svg1n2m36Ggtzaq+rPxZ6daCi4dI9agRj8RNVSYdvfaYDfB4hIWBugXZk
- mxslmXe99wlAPUv6bi+K3WFJe+93Z/bEa/w0p6xrqnyeO5T2AWqBpZmucMJiW6b1
- AvwIzR7jJ7HZ9nxJUobHQLeujaKUmC63k04I7khoXg4MWw==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
- [209.85.217.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmhq68nqh-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:14:37 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id
- ada2fe7eead31-7dd75cad546so91995137.3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:14:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797527677; x=1798132477;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=6CIGBI8ZSvnEviWWlsHOR/7wXDxQ2zRMi7V54ctenjw=;
- b=KC+t/cDUMzyIDHGuMBvlwLpkFObetkTeo2/ObsiI/pcNsdOixNjUYW0SFUUg7i7ZNM
- Ezw5zVyWpXg06KmOw3WXONC6XbUsUPYUtI37r2bYRlj2PXbFcIV2mB1i8+0Go5bz4KNo
- 8EASW6zWKWJxRgZWVwMarniuJgqmegSazp4l19bpxJpq5gtVbDCFC1q2EZ2P5Ws64xXO
- ZHE3G5ysdyGsS1j0plVgvS/MHGz7NEQRmwAulM2JDFpxViUKdRLGiHBnKoNR4njP8Hlv
- nudZAFocwR9QMfawzvjwnnTvhyGb9fBTPzs6oc82q9/hF45rs6zoZFg2e9PBBb4FsWp0
- qEig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797527677; x=1798132477;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=6CIGBI8ZSvnEviWWlsHOR/7wXDxQ2zRMi7V54ctenjw=;
- b=X6Gg+9+0e1qqJPrB2X3/Bvlk9wZNgwgFBC+JIbN6v2Z45HNPvQpifZuvcyFJKiNskb
- s4EjJNxViE2+oyWOMTVkK2+YQ0xVLxO5mFy3pYjnYMS+vp/WOZoqzyHfLH0sWWkGUTbY
- AYzjMpfOCTDWl7g88MlaQktb+r39AvsldUdfK9LZOPYtTfUpDJOgbTZuVJoLaXkr49Vq
- DZHri36WFkWiaqcVvupWjrY24LmBsOcTQ2XXMveML4GHY0Tz1ZYuc06oJuMk69tTD92U
- 9TdSXPWNSATDgVHbCDtO9skURhFg3Gd5qiaek4sUXGyfE6gn9FhUxik5sUXicTwY19O2
- 3OpQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGNEYqjtkewKmnLjuL9rOF1GDs7tqxy2OILAuUg4DqtUwYuTUbMIH94+dPVjUrpK2xnw6bJjOH6nt0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHL/07LKvugVBPxnz9siGG4DW7CHRlWNUEIyCi3USstNo1h8PZ8
- me6W61nNId5VJVbZ8ud1gxZZ8fNehSsBImSz2HgeBJsIwvR5n1MNWlqNtMIwOyh6vC4EZurcpIX
- ShRPybVPXZJeJOoRb8240E26Fzo+2OMYOiHe80dUNCU9ds2qTNSWDqrP+3Xk1xamZAks6mxU=
-X-Gm-Gg: AZFdTZe9f/JE0KXHJKlR2gkvDy4DSteqr0ULOTYae/SookIRmwy9U64JsC49heVrXPo
- Nh070RvEVvTyTpqpksInCpZsMqjwOPNiJfwyocgTeBoGROqZq3W3+24ryEDaNmDQ/Tl2Us+W6Le
- ZUbIVDM4XR3aBp/yCPkAmqucjUOrPcZG1x5adc1m0gqvt2DTgTUc5f2WccyAIAv85pcKzANQnpq
- QrBbeFcTScs/YXE6m0VPge2HhxOfDOrq702+qq+Qn0Swei8wLiV7i972TQf5hElNmkHnmz/Nu2e
- bwz7uugBMKSFQNfcSuC2vM/LrrlO2CuNk6kGuNJCZNdHVMkLYK0bM4c8UFIMX0i1++rSv/551f1
- 1a2cfa00z+Sx/UzFn207RKAD+e9o8dCKSLNhWhUou7COKR6Zbu40sDOAQbYjmssUn391jHWoLUN
- fmEz67Yz+Mip2DKuYRQyyx6/61F1Ic+dRfsYNhzDIERU0D/RBhkh5djLvsfZif3PsCEV4sNp8b
-X-Received: by 2002:a05:6102:160f:b0:7cc:26e4:1943 with SMTP id
- ada2fe7eead31-7dd6c35d5aamr1289661137.28.1797527676524; 
- Thu, 17 Dec 2026 09:14:36 -0800 (PST)
-X-Received: by 2002:a05:6102:160f:b0:7cc:26e4:1943 with SMTP id
- ada2fe7eead31-7dd6c35d5aamr1289618137.28.1797527675984; 
- Thu, 17 Dec 2026 09:14:35 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54040c243sm1890826e87.49.2026.12.17.09.14.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 09:14:34 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:14:32 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sdm845: Describe the SLPI fastrpc
- compute banks
-Message-ID: <zt3mw7jbke74tocjzylqgdkvbov5usmdumucll5a4d6p3edm4m@2dvfnuhb6mma>
-References: <20261210-sdm845-slpi-v1-0-b6060bab638a@oss.qualcomm.com>
- <20261210-sdm845-slpi-v1-2-b6060bab638a@oss.qualcomm.com>
- <904d5a6e-4426-4046-8062-fef9d50a613e@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C42FB11325C;
+	Thu, 17 Dec 2026 17:14:59 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38CCB113257
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:14:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id DF7A342DEF;
+ Thu, 17 Dec 2026 17:14:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2241F000DA;
+ Thu, 17 Dec 2026 17:14:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797527691;
+ bh=5wzZR3tfiKK2uhVRls/nt01xfaE59Bty9beEix7YJfU=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Fe9o2XYBk6/Coo/NCJynoG1qGOZQQxHW8Ke3BrNQ6aNw1Vu67HZewRHaUEHe1mlUe
+ Zd+K4z3Nq3KYBkFLFRObVCuL5i6VI6bGfPmxqFsNNZb4DLfWxRII5f92zDAYF473UM
+ L5t0Nk1efY3sndWEjj+s90gbdES25KGIL9ywgcpweZXndPpDzHmqNtUqIKZrx19AAD
+ vxIMlq1ETJTsNCFEwR3TJ1cF0A56hQTFpNKCP0oHscb2d/hxFlRQ06iPvzNXATpLvF
+ C1ybMYODrbYUdVifPM4syneEc8ZWdtB5jf/ciWt8DCmVjKSuowYUQWgL/9TG1lxci8
+ bF+/h1Dc/JkCQ==
+Message-ID: <sashiko-outbox-275742@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 09/10] arm64: dts: ti: k3-am62p-j722s-common-main:
+ Add support for DSS
+To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-beagley-ai-display-v7-9-cc226a0642d0@ideasonboard.com>
+References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
+ <20261217-beagley-ai-display-v7-9-cc226a0642d0@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <904d5a6e-4426-4046-8062-fef9d50a613e@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX9JRXnT8othLL
- J7iQoI1TfDT7tv1PZu/h7AhzXNo1Q2jDruc0tcs6v+TDt+0wmjrGfI3WKtiEmX+mPLJc+6fUtaA
- QYHUhH1Ve4iWnrMw1ze7Lpaj1rmiKXPyiPmJexLRqzMgk+fk1myhJJJK3v8+YQqGCqMTE8PYNH7
- JpDZv9kuROfgWZRMR6KvWDQTtB/8O77pwuwwsgcdirP0yUX+W37LNzFDOTkNygMHDt38tBucPg3
- 4ehCETGL4s3fVR8ZhRzrs5/mbh3BJ3frS6RIK4foO1bpXQHUO/0hsSNWwRbNrC5yC0E/COhKGut
- 6x99jC21Jeej2iuanE+eUGdHgn5cYxhD9x9VnBy0BN9bWftU2i5jUCexap/2yHYbwieU8MXJEvb
- O9HUjNLmr121PbgAisx8/usJXnLEhkNh16XYXhlOwHteP7R4ErXC4Bwj/P/Ilre+S53a3eW7CSc
- /uWzRZ1UBtXioh9Qtrw==
-X-Authority-Analysis: v=2.4 cv=fK+sTpae c=1 sm=1 tr=0 ts=6b24187d cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=sKsJ-oiULDWIsQfQewEA:9 a=CjuIK1q_8ugA:10 a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX5aw2otwu+KF2
- ZGA/xt8yNxVgxREsVX+8ZoV9GdFV6Hv7HXiqjuECHJIA4OsIgCCyjZiPVo3kKPZ1v7o8aJPsYsO
- nX1miN+er/BjDDk+mlPa9XAuteyGESc=
-X-Proofpoint-ORIG-GUID: xiU19hXpHU1tsQyj7n_3h4XmJ0Gpg0wj
-X-Proofpoint-GUID: xiU19hXpHU1tsQyj7n_3h4XmJ0Gpg0wj
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 suspectscore=0 phishscore=0 lowpriorityscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170068
+Date: Thu, 17 Dec 2026 17:14:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,55 +52,233 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 03:00:39PM +0100, Konrad Dybcio wrote:
-> On 12/10/26 2:21 PM, Dmitry Baryshkov wrote:
-> > The SLPI fastrpc node has a single compute bank with session ID 0 and
-> > no iommus, so its sessions go out on the SLPI's default stream 0x7a0.
-> > That stream is owned by the hypervisor and only reaches memory assigned
-> > to SSC_Q6: any buffer outside the fastrpc reserved pool is a fatal SMMU
-> > fault that resets the SoC.
-> > 
-> > The SLPI has compute banks on streams 0x7a1-0x7a3, selected by session
-> > IDs 1-3, the same layout as later SoCs. Describe them instead.
-> > 
-> > This depends on the fastrpc driver placing SDM845 SLPI session buffers
-> > in their session ID window.
-> > 
-> > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> > ---
-> > Depends on patch 1 ("misc: fastrpc: Place SDM845 SLPI session buffers in
-> > their SID window"). Please merge this only after it has landed.
-> > ---
-> >  arch/arm64/boot/dts/qcom/sdm845.dtsi | 17 +++++++++++++++--
-> >  1 file changed, 15 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/arch/arm64/boot/dts/qcom/sdm845.dtsi b/arch/arm64/boot/dts/qcom/sdm845.dtsi
-> > index 97897dd1ecf8..f08ec998da3f 100644
-> > --- a/arch/arm64/boot/dts/qcom/sdm845.dtsi
-> > +++ b/arch/arm64/boot/dts/qcom/sdm845.dtsi
-> > @@ -3525,9 +3525,22 @@ fastrpc {
-> >  					#address-cells = <1>;
-> >  					#size-cells = <0>;
-> >  
-> > -					compute-cb@0 {
-> > +					compute-cb@1 {
-> >  						compatible = "qcom,fastrpc-compute-cb";
-> > -						reg = <0>;
-> > +						reg = <1>;
-> > +						iommus = <&apps_smmu 0x7a1 0x0>;
-> 
-> no dma-coherent?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: ti: missing required ports nodes on DSS, OLDI,
+  and DSI nodes
+- [Low] arm64: dts: ti: duplicate dss0_vp1_clk and dss1_vp1_clk across
+  SoC dtsis
+- [Low] arm64: dts: ti: non-generic node name oldi-io-controller@8600
+  for syscon
+--
 
-No, SDM845 wasn't dma-coherent.
+commit 190730885af87f72b2eb2e462584b08107401969
+Author: Jayesh Choudhary <j-choudhary@ti.com>
 
--- 
-With best wishes
-Dmitry
+arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS
+
+This commit adds the DSS0, DSS1, OLDI, DPHY-TX, and DSI device tree nodes
+for AM62P and J722S, along with their bus address ranges and OLDI divider
+clocks.
+
+> diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arc=
+h/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+> index e93f4ddbb2ddc..378459164a91e 100644
+> --- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+> +++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+> @@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
+>  			#clock-cells =3D <0>;
+>  		};
+> =20
+> +		dss_oldi_io_ctrl: oldi-io-controller@8600 {
+> +			compatible =3D "ti,am625-dss-oldi-io-ctrl", "syscon";
+> +			reg =3D <0x8600 0x200>;
+> +		};
+> +
+>  		phy_gmii_sel: phy@4044 {
+>  			compatible =3D "ti,am654-phy-gmii-sel";
+>  			reg =3D <0x4044 0x8>;
+
+[Severity: Low]
+Should this node use the generic syscon@8600 name instead of
+oldi-io-controller@8600?  The Devicetree specification and syscon.yaml
+expect syscon@<offset> for syscon nodes, matching the other syscon nodes
+in k3-am62p-j722s-common-wakeup.dtsi.
+
+[ ... ]
+
+> +	dss0: dss@30200000 {
+> +		compatible =3D "ti,am62p-dss";
+> +		reg =3D <0x00 0x30200000 0x00 0x1000>, /* common */
+> +		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
+> +		      <0x00 0x30206000 0x00 0x1000>, /* vid */
+> +		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
+> +		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
+> +		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
+> +		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
+> +		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
+> +		reg-names =3D "common", "vidl1", "vid",
+> +			    "ovr1", "ovr2", "vp1", "vp2", "common1";
+> +		power-domains =3D <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
+> +		clocks =3D <&k3_clks 186 6>,
+> +			 <&dss0_vp1_clk>,
+> +			 <&k3_clks 186 2>;
+> +		clock-names =3D "fck", "vp1", "vp2";
+> +		interrupts =3D <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
+> +		status =3D "disabled";
+> +
+> +		oldi-transmitters {
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <0>;
+> +
+> +			dss0_oldi0: oldi@0 {
+> +				reg =3D <0>;
+> +				clocks =3D <&k3_clks 186 0>;
+> +				clock-names =3D "serial";
+> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
+> +				power-domains =3D <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
+> +				status =3D "disabled";
+> +			};
+> +
+> +			dss0_oldi1: oldi@1 {
+> +				reg =3D <1>;
+> +				clocks =3D <&k3_clks 186 0>;
+> +				clock-names =3D "serial";
+> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
+> +				power-domains =3D <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
+> +				status =3D "disabled";
+> +			};
+> +		};
+> +	};
+
+[ ... ]
+
+> +	dss1: dss@30220000 {
+> +		compatible =3D "ti,am62p-dss";
+> +		reg =3D <0x00 0x30220000 0x00 0x1000>, /* common */
+> +		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
+> +		      <0x00 0x30226000 0x00 0x1000>, /* vid */
+> +		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
+> +		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
+> +		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
+> +		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
+> +		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
+> +		reg-names =3D "common", "vidl1", "vid",
+> +			    "ovr1", "ovr2", "vp1", "vp2", "common1";
+> +		power-domains =3D <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
+> +		clocks =3D <&k3_clks 232 8>,
+> +			 <&dss1_vp1_clk>,
+> +			 <&k3_clks 232 4>;
+> +		clock-names =3D "fck", "vp1", "vp2";
+> +		interrupts =3D <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
+> +		status =3D "disabled";
+> +
+> +		oldi-transmitters {
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <0>;
+> +
+> +			dss1_oldi1: oldi@1 {
+> +				reg =3D <1>;
+> +				clocks =3D <&k3_clks 232 0>;
+> +				clock-names =3D "serial";
+> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
+> +				power-domains =3D <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
+> +				status =3D "disabled";
+> +			};
+> +		};
+> +	};
+> +
+> +	dsi0: dsi@30500000 {
+> +		compatible =3D "ti,j721e-dsi";
+> +		reg =3D <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
+> +		clocks =3D <&k3_clks 231 2>, <&k3_clks 231 5>;
+> +		clock-names =3D "dsi_p_clk", "dsi_sys_clk";
+> +		power-domains =3D <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
+> +		interrupt-parent =3D <&gic500>;
+> +		interrupts =3D <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
+> +		phys =3D <&dphy_tx0>;
+> +		phy-names =3D "dphy";
+> +		status =3D "disabled";
+> +	};
+
+[Severity: Medium]
+Are dss0, dss1, their OLDI child nodes, and dsi0 missing their required
+ports subnodes?
+
+ti,am65x-dss.yaml validates oldi@0 and oldi@1 inline against
+ti,am625-oldi.yaml, which requires ports (with port@0 and port@1) even
+when the OLDI child is disabled.  Enabling dss0 or dss1 for DPI or DSI
+without populating unused OLDI children fails make dtbs_check.
+
+cdns,dsi.yaml similarly requires ports with port@1 on dsi0.  Adding
+skeleton ports subnodes with labels here, as in k3-am62-main.dtsi and
+k3-j721e-main.dtsi, keeps unused OLDI nodes schema-valid and lets board
+files attach endpoints by phandle.
+
+> diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/t=
+i/k3-am62p.dtsi
+> index 9d6266d6ddb82..08541e615fb6e 100644
+> --- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
+> +++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
+
+[ ... ]
+
+> @@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
+>  		};
+>  	};
+> =20
+> +	dss0_vp1_clk: clock-divider-oldi-dss0 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 186 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+> +	dss1_vp1_clk: clock-divider-oldi-dss1 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 232 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+>  	#include "k3-am62p-j722s-common-thermal.dtsi"
+>  };
+> =20
+> diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/t=
+i/k3-j722s.dtsi
+> index ca10c6904b69f..dd04accfc5189 100644
+> --- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+> +++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+> @@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
+>  		};
+>  	};
+> =20
+> +	dss0_vp1_clk: clock-divider-oldi-dss0 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 186 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+> +	dss1_vp1_clk: clock-divider-oldi-dss1 {
+> +		compatible =3D "fixed-factor-clock";
+> +		clocks =3D <&k3_clks 232 0>;
+> +		#clock-cells =3D <0>;
+> +		clock-div =3D <7>;
+> +		clock-mult =3D <1>;
+> +	};
+> +
+>  	#include "k3-am62p-j722s-common-thermal.dtsi"
+>  };
+
+[Severity: Low]
+Can dss0_vp1_clk and dss1_vp1_clk live once under a root / { ... }; node
+in k3-am62p-j722s-common-main.dtsi instead of being duplicated in both
+k3-am62p.dtsi and k3-j722s.dtsi?  Those two files are the only includers
+of k3-am62p-j722s-common-main.dtsi, which is the sole consumer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-beagley-ai=
+-display-v7-0-cc226a0642d0@ideasonboard.com?part=3D9
