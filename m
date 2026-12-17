@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6C3606A32D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BB1606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEMImAGV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWFzDyqw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A1F4110E1D8;
-	Thu, 17 Dec 2026 19:45:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5588710E1D8
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 19:45:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9EC6F10F06B;
+	Thu, 17 Dec 2026 19:56:00 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8AFA710F06B;
+ Thu, 17 Dec 2026 19:55:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 224E04533D;
- Thu, 17 Dec 2026 19:45:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03A71F000D9;
- Thu, 17 Dec 2026 19:45:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 6D47062F53;
+ Thu, 17 Dec 2026 19:55:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0357D1F000DA;
+ Thu, 17 Dec 2026 19:55:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797536721;
- bh=LrrapcMB/Rh7ltHFJGJBcTxRdSfpHObDEiUhV7KHshc=;
+ s=k20260515; t=1797537353;
+ bh=FU5HEl9IEZt8I/Z/2glxEdTnv3I1TAQ0aiL/hVl2T4k=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KEMImAGVfTr6nAuYyVU25Kag7S/2/L7qkfBFt0kU5dvcawdW5p8hFmlvZoxtsoWQW
- ooVnHCzLNd1vE2oYHfySqsKHI9vLucsujjkJHqUNRYw9EC7jXvW2xHZre3JEWX4jJb
- Xxla/3SJxfFHYduC7Er+a5RFkp5eI/+drTm73eROQaRQlIeRKgUVyu+RGD7LoCcKSz
- w7C4O/L0KxZnilY95S4fdOTr9b9XcA558hMutYB86XnVspHYIVuqqcPoVQCQser8OT
- E7ZC8ZjZSBzi24mZ7sFvpR8JH29zYexOViRXJF/a/o98Qr7uLgLH/2/pBZx4GTGAJw
- 6IdX5DhOJvQqQ==
-Message-ID: <sashiko-outbox-276070@kernel.org>
+ b=hWFzDyqwOAcNIW0xIGNqO1YrIuITGrraAq1XI54tka33wF0+RqezDENa2aF5Pkl0G
+ vd+LA/xjdenpYeR2MJ2bsvUZFlhTIBxEVDEV/S130Qt2P89HvPgkyyzuydUVlZmxM6
+ l82/m0I/sjEPPgicCEVs4hFjVgk4fleNZtIB0Z+ED4cKmyNu3UxqI+StKh1s+EYuXi
+ eiG05OeKw3IFoLvoCzCR2BZPeJSv+/keSj7By1IJ+7/yqeqT6k9IUCq08aD2V9hkYK
+ JD7j18DyB2WbTcdhtVS5uDZPqdsVxzkzNlhz5ZVTKnfRPZjoIn2Qrqwh8pdounLnBw
+ 6OVKk+eVuIoKw==
+Message-ID: <sashiko-outbox-276092@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 23/36] media: qcom: av1e: Return the encoded frames
-To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-24-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-24-dipayaan.roy@oss.qualcomm.com>
+Subject: Re: [PATCH v2 2/2] drm/amd/display: Check the FRL link again while
+ a Samsung TV wakes up
+To: =?utf-8?b?QW5kcnplaiBQacSFdHlzemVr?= <andrzej.piatyszek@gmail.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217193842.1626986-3-andrzej.piatyszek@gmail.com>
+References: <20261217193842.1626986-1-andrzej.piatyszek@gmail.com>
+ <20261217193842.1626986-3-andrzej.piatyszek@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:45:20 +0000
+Date: Thu, 17 Dec 2026 19:55:52 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,303 +56,437 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 13 potential
 issues to consider:
-- [High] media: qcom: av1e: UAF in av1e_frame_done() on missing IRQ sync
-  at stop
-- [High] media: qcom: av1e: deadlock from DMABUF fence wait in shared
-  IRQ thread
-- [Medium] media: qcom: av1e: av1e_fixup_bitstream() emits keyframes
-  without seq header
-- [Medium] media: qcom: av1e: 32-bit overflow in av1e_fixup_bitstream()
-  total check
-- [Medium] media: qcom: av1e: DMA direction mismatch on CAPTURE DMABUF
-  CPU sync
-- [Medium] media: qcom: av1e: heavy bitstream fixup stalls shared core
-  IRQ thread
-- [Low] media: qcom: av1e: av1e_device_run() does not reserve
-  AV1E_BITS_HEADROOM
-- [Low] media: qcom: av1e: unconditional workqueue wakeup in
-  av1e_frame_done()
+- [High] drm/amd/display: ABBA deadlock with GPU reset in
+  amdgpu_dm_wait_for_frl_sink()
+- [High] drm/amd/display: missing adev->shutdown check in
+  dm_frl_wait_allowed()
+- [Medium] drm/amd/display: unlocked local_sink deref in
+  amdgpu_dm_wait_for_frl_sink()
+- [Medium] drm/amd/display: race on other->local_sink in
+  dm_frl_should_wait()
+- [Medium] drm/amd/display: retry failure in
+  amdgpu_dm_wait_for_frl_sink() skips updates
+- [Medium] drm/amd/display: dm_frl_should_wait() stalls on cable or AVR
+  FRL rate limits
+- [Medium] drm/amd/display: dc_lock held across FRL retries stalls
+  commits and boot cap
+- [Medium] drm/amd/display: missing dc_exit_ips_for_hw_access() before
+  SCDC read
+- [Medium] drm/amd/display: dm_frl_should_wait() misses FRL stream
+  contention and override
+- [Medium] drm/amd/display: dm_resume() and HPD debounce omit FRL wake
+  retry handling
+- [Medium] drm/amd/display: 15s wait in handle_hpd_irq_helper() blocks
+  delayed_hpd_wq
+- [Low] drm/amd/display: timeout overshoot and extra SCDC read in FRL
+  wake loop
+- [Low] drm/amd/display: KUnit fake I2C xfer can dereference
+  ZERO_SIZE_PTR
 --
 
-commit 0e891e626c92a607991b093ff43abc35101676e4
-Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+commit 6568a231fa2be5c9248712c433e4346157a333ca
+Author: Andrzej Pi=C4=85tyszek <andrzej.piatyszek@gmail.com>
 
-media: qcom: av1e: Return the encoded frames
+drm/amd/display: Check the FRL link again while a Samsung TV wakes up
 
-This commit wires up the encode frame completion callback to look up and
-return OUTPUT and CAPTURE buffers, prepend temporal delimiter and sequence
-header OBUs to CAPTURE bitstreams, and reschedule jobs via a work item.
+This commit adds a frl_wake_timeout_ms EDID quirk for the Samsung
+QE65Q80T TV and a helper, amdgpu_dm_wait_for_frl_sink(), that sleeps and
+re-runs dc_link_detect() on boot and hotplug until the link trains at
+the sink's advertised FRL rate or times out.
 
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media=
-/platform/qcom/av1e/av1e_vidc.c
-> index 8e84066d013c6..c4041f2368f8f 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
-> +++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index 83eb5a7a15c60..157cfaaac3662 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 
 [ ... ]
 
-> +static u8 *av1e_cap_begin_cpu(struct av1e_inst *inst, struct vb2_buffer =
-*vb,
-> +			      enum dma_data_direction dir)
-> +{
-> +	struct dma_buf *dbuf =3D NULL;
-> +	u8 *vaddr;
-> +	int ret;
+> @@ -1944,6 +1945,139 @@ void amdgpu_dm_apply_delay_after_dpcd_poweroff(st=
+ruct amdgpu_device *adev,
+>  }
+>  EXPORT_IF_KUNIT(amdgpu_dm_apply_delay_after_dpcd_poweroff);
+> =20
+> +/* Pause between two link checks while a sink with frl_wake_timeout_ms i=
+s silent */
+> +#define AMDGPU_DM_FRL_WAKE_RECHECK_MS 1000
 > +
-> +	if (vb->memory =3D=3D VB2_MEMORY_DMABUF)
-> +		dbuf =3D vb->planes[0].dbuf;
+> +/*
+> + * Limit for the wait at boot. Until the boot detection is done, the GPU=
+ has
+> + * no DRM device, so the boot splash and the display manager wait as wel=
+l.
+> + * Plymouth, for example, falls back to text mode after 8 s by default.
+> + */
+> +#define AMDGPU_DM_FRL_WAKE_BOOT_MS 3000
 > +
-> +	if (dbuf) {
-> +		ret =3D dma_buf_begin_cpu_access(dbuf, dir);
-
-[Severity: High]
-Can calling dma_buf_begin_cpu_access() synchronously inside the shared IRQ
-thread deadlock the encoder core?
-
-av1e_frame_done() runs inside av1e_hfi_isr_handler(), which services fence
-completions and MsgQ replies for every session on the device.
-dma_buf_begin_cpu_access() waits on dma_resv fences with
-MAX_SCHEDULE_TIMEOUT, and an IRQ kthread cannot be interrupted by userspace
-signals:
-
-IRQ thread (av1e_hfi_isr_handler)     Task (av1e_close / unbind)
-av1e_frame_done()
-  av1e_cap_begin_cpu()
-    dma_buf_begin_cpu_access()
-      dma_resv_wait_timeout(...)
-      [blocks on unsignaled fence]
-                                      av1e_session_destroy()
-                                        synchronize_irq(core->irq)  <-- han=
-gs
-
-If an imported CAPTURE DMABUF carries an unsignaled fence, all sessions on
-the core stall, any cross-session fence dependency deadlocks permanently,
-and av1e_close() or driver unbind hangs uninterruptibly waiting on the IRQ
-thread.  Offloading bitstream fixup and DMABUF CPU access to a per-instance
-work item avoids blocking the shared IRQ thread.
-
-[ ... ]
-
-> +static u32 av1e_fixup_bitstream(struct av1e_inst *inst, u8 *base, u32 ca=
-p, u32 offset,
-> +				u32 len, bool key)
+> +/*
+> + * Whether another check could bring the link up to the FRL rate that it=
+s sink
+> + * advertises. The caller holds dc_lock, because the other links can cha=
+nge
+> + * their sinks, and because dc_link_detect() uses the same DDC bus under=
+ it.
+> + */
+> +static bool dm_frl_should_wait(const struct dc_link *link)
 > +{
-> +	struct av1e_seq_hdr *seq =3D &inst->sess.seq_hdr;
-> +	u32 td_len =3D 0, seq_len =3D 0, seq_skip =3D 0, hdr_len, payload, tota=
-l;
-> +	const u8 *seq_data =3D seq->buff.kva;
-> +	u8 *data =3D base + offset;
-> +	bool has_seq =3D false;
+> +	const struct amdgpu_dm_connector *aconnector =3D link->priv;
+> +	unsigned int i;
+> +	u8 version;
+> +
+> +	if (!link->local_sink ||
+> +	    !link->local_sink->edid_caps.panel_patch.frl_wake_timeout_ms ||
+> +	    link->frl_verified_link_cap.frl_link_rate >=3D
+> +	    link->frl_reported_link_cap.frl_link_rate)
+> +		return false;
 
-[ ... ]
+[Severity: Medium]
+Can dm_frl_should_wait() stall for the full timeout when a cable or AVR
+legitimately caps the link below the TV's advertised FRL rate?
 
-> +	if (key && !has_seq && seq_data) {
-> +		seq_len =3D READ_ONCE(seq->len);
-> +		if (seq_len && av1e_obu_type(seq_data) =3D=3D AV1_OBU_TEMPORAL_DELIMIT=
-ER)
-> +			seq_skip =3D av1e_obu_len(seq_data, seq_len);
-> +		seq_len =3D seq_len > seq_skip ? seq_len - seq_skip : 0;
+In hdmi_frl_perform_link_training_with_fallback(), DC steps down
+frl_link_rate for both a silent sink (LINK_RESULT_TIMEOUT) and an active
+rate downgrade (LINK_RESULT_LOWER_LINKRATE) without recording why it
+stepped down.  When the TV is behind an HDMI 2.0 cable or AVR that
+answers SCDC sink version 1, frl_verified_link_cap.frl_link_rate stays
+below frl_reported_link_cap.frl_link_rate, so every hotplug and boot
+repeats destructive dc_link_detect() until the 15 s (or 3 s) timeout
+expires.  Recording whether link training actually timed out would avoid
+retrying permanent rate limits.
+
+> +
+> +	/*
+> +	 * DC drives FRL on one HDMI link at a time. While another link has an
+> +	 * FRL sink, DC links this sink without FRL training, so waiting can't
+> +	 * help.
+> +	 */
+> +	for (i =3D 0; i < link->dc->link_count; i++) {
+> +		const struct dc_link *other =3D link->dc->links[i];
+> +
+> +		if (other && other !=3D link && other->local_sink &&
+> +		    dc_is_hdmi_frl_signal(other->local_sink->sink_signal))
+> +			return false;
 > +	}
 
 [Severity: Medium]
-Can this emit a keyframe without a sequence header OBU if
-HFI_CMD_SESSION_GET_SEQ_HEADER failed or has not populated seq->len yet?
+Is holding dc_lock enough to protect dereferencing other->local_sink?
 
-av1e_session_start() only waits for HFI_CMD_OPEN, and
-av1e_session_process_msg_pkt() logs and breaks on a short or failed
-HFI_CMD_SESSION_GET_SEQ_HEADER reply without failing the session, leaving
-sess->seq_hdr.len at 0.  When key && !has_seq evaluates with seq_len =3D=3D=
- 0
-or NULL seq_data, av1e_fixup_bitstream() still returns a non-zero total, so
-av1e_frame_done() completes the buffer with V4L2_BUF_FLAG_KEYFRAME and
-VB2_BUF_STATE_DONE, delivering an undecodable AV1 bitstream.
+Several disconnect paths release and clear link->local_sink under only
+that connector's hpd_lock without holding dc_lock, for example
+amdgpu_dm_connector_poll() (after unlocking dc_lock) and
+amdgpu_dm_emulated_link_detect():
 
-> +	payload =3D len - td_len;
-> +	hdr_len =3D td_len ?: sizeof(av1e_td_obu);
-> +	total =3D hdr_len + seq_len + payload;
-> +	if (total > cap) {
-> +		dev_warn_ratelimited(inst->core->dev,
-> +				     "session %u: no room for OBU headers (%u > %u)\n",
-> +				     inst->sess.id, total, cap);
-> +		return 0;
-> +	}
+CPU0 (TV HPD worker)              CPU1 (other connector)
+mutex_lock(&dm->dc_lock)
+dm_frl_should_wait(link)
+  if (other->local_sink)          amdgpu_dm_connector_poll()
+                                    dc_sink_release(other->local_sink)
+                                    other->local_sink =3D NULL
+                                    amdgpu_dm_update_connector_after_detect=
+()
+                                      dc_sink_release(...)  // kfree
+    other->local_sink->sink_signal  <-- use-after-free
 
-[Severity: Low]
-Can the firmware consume the AV1E_BITS_HEADROOM reserved for these OBU
-headers?
-
-av1e_calc_fmt() adds AV1E_BITS_HEADROOM on top of bits_size, but
-av1e_device_run() passes the full vb2_plane_size(&dst_vb->vb2_buf, 0) as
-frame.output_len.  If the firmware writes within seq_len +
-sizeof(av1e_td_obu) bytes of cap, total > cap triggers here and drops the
-frame with VB2_BUF_STATE_ERROR.  Reserving AV1E_BITS_HEADROOM from
-frame.output_len in av1e_device_run() would prevent that.
-
-> +	/* The FW TD lands below its payload, so it moves first */
-> +	if (td_len)
-> +		memmove(base, data, td_len);
-> +	memmove(base + total - payload, data + td_len, payload);
+Because dm_frl_should_wait() holds neither other's hpd_lock nor a
+reference on other->local_sink, the sink can be freed concurrently.
 
 [Severity: Medium]
-Can hdr_len + seq_len + payload overflow 32-bit total and cause an
-out-of-bounds write in memmove()?
+Does checking only other->local_sink miss cases where DC skips FRL
+training anyway?
 
-Neither av1e_queue_setup() nor av1e_buf_prepare() caps the CAPTURE plane
-size, so cap can approach U32_MAX via VIDIOC_CREATE_BUFS or
-VB2_MEMORY_DMABUF.  Unlike av1e_frame_done(), which checks
-(u64)done->start_offset + len > cap in 64-bit arithmetic, total is u32: if
-non-conforming firmware returns len near cap so total wraps below cap, the
-capacity check passes and (base + total) - payload underflows below base.
-Computing total as u64 and writing to base + hdr_len + seq_len avoids the
-overflow.
+DC's actual contention check in is_hdmi_frl_in_use() inspects
+link->dc->current_state->streams[] and returns true when another HDMI
+link still has an active FRL stream (even after its local_sink was
+cleared) or when two HDMI streams are active and either uses FRL.  In
+addition, when dc->debug.force_frl_rate =3D=3D 0xF, hdmi_frl_verify_link_ca=
+p()
+returns early while frl_reported_link_cap.frl_link_rate stays non-zero.
+In both cases dm_frl_should_wait() still returns true and retries
+dc_link_detect() for the full 15 s timeout.
 
 [ ... ]
 
-> +static u32 av1e_finish_bitstream(struct av1e_inst *inst, struct vb2_v4l2=
-_buffer *vbuf, u32 cap,
-> +				 u32 offset, u32 len, bool key)
+> +static bool dm_frl_wait_allowed(struct amdgpu_device *adev)
 > +{
-> +	struct vb2_buffer *vb =3D &vbuf->vb2_buf;
-> +	u8 *vaddr;
-> +
-> +	vaddr =3D av1e_cap_begin_cpu(inst, vb, DMA_BIDIRECTIONAL);
-> +	if (!vaddr)
-> +		return 0;
-> +
-> +	len =3D av1e_fixup_bitstream(inst, vaddr, cap, offset, len, key);
-> +	av1e_cap_end_cpu(vb, DMA_BIDIRECTIONAL);
-
-[Severity: Medium]
-Does syncing CAPTURE DMABUFs with DMA_BIDIRECTIONAL mismatch the direction
-they were mapped with?
-
-av1e_queue_init() leaves dst_vq->bidirectional unset, so VB2 sets
-dma_dir =3D DMA_FROM_DEVICE and vb2_dc_map_dmabuf() maps imported DMABUFs
-with DMA_FROM_DEVICE.  Heap exporters such as system_heap forward
-DMA_BIDIRECTIONAL directly to dma_sync_sgtable_for_cpu() and
-dma_sync_sgtable_for_device(), tripping CONFIG_DMA_API_DEBUG check_sync()
-on every non-empty DMABUF frame and risking bounce-buffer sync mishandling.
-Setting dst_vq->bidirectional =3D 1 in av1e_queue_init() aligns the mapping
-and sync directions.
-
-[ ... ]
-
-> +static void av1e_frame_done(struct av1e_session *sess,
-> +			    const struct av1e_hfi_cmd_encode_frame_done *done, bool error)
-> +{
-
-[ ... ]
-
-> +	spin_lock_irqsave(&inst->buf_lock, flags);
-> +	if (done->output_buffer) {
-> +		dst =3D av1e_find_buf(&inst->dst_inflight, done->output_buffer, 0, fal=
-se);
-> +		if (dst) {
-> +			list_del_init(&dst->list);
-> +			inst->num_dst_inflight--;
-> +		}
-> +	}
-> +
-> +	if (released !=3D AV1E_INPUT_NOT_RELEASED) {
-> +		src =3D av1e_find_src(inst, released);
-> +		if (!src) {
-> +			miss =3D true;
-> +			src =3D av1e_find_buf(&inst->src_inflight, 0, done->tag, true);
-> +		}
-> +		if (src) {
-> +			list_del_init(&src->list);
-> +			inst->num_src_inflight--;
-> +		}
-> +	}
-> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
-
-[Severity: High]
-Can av1e_frame_done() use-after-free dst, vb->planes[0].dbuf, and
-sess->seq_hdr.buff.kva when streaming stops concurrently?
-
-av1e_frame_done() unlinks src and dst from the inflight lists and drops
-inst->buf_lock before running av1e_finish_bitstream() and
-vb2_buffer_done().  Neither av1e_session_stop() nor av1e_stop_streaming()
-synchronizes with core->irq, and av1e_close() also runs
-v4l2_m2m_streamoff() before av1e_session_destroy() calls
-synchronize_irq():
-
-CPU0 (IRQ thread)                     CPU1 (STREAMOFF / REQBUFS(0))
-av1e_frame_done()
-  spin_lock_irqsave(&inst->buf_lock)
-  list_del_init(&dst->list)
-  spin_unlock_irqrestore(...)
-  av1e_finish_bitstream()
-    dma_buf_begin_cpu_access()
-    [sleeps]
-                                      av1e_stop_streaming()
-                                        av1e_session_stop()
-                                          av1e_session_free_buffers()
-                                            dma_free_attrs(seq->buff.kva)
-                                        av1e_return_buffers() [misses dst]
-                                        __vb2_queue_cancel()
-                                      VIDIOC_REQBUFS(0) [frees av1e_buf]
-    av1e_fixup_bitstream()
-      memcpy(..., seq_data, ...)  <-- use-after-free
-    av1e_cap_end_cpu()
-      dma_buf_end_cpu_access(dbuf)  <-- NULL deref / use-after-free
-  vb2_buffer_done(&dst->...)  <-- use-after-free
-
-Because av1e_return_buffers() misses the already-unlinked buffers,
-__vb2_queue_cancel() hits WARN_ON(owned_by_drv_count) and releases the
-queue, allowing REQBUFS(0) or close() to tear down the buffers and DMABUF
-while av1e_frame_done() is still using them.  Synchronizing with the IRQ
-handler before freeing session buffers and returning from
-av1e_stop_streaming() would close this race.
-
-[ ... ]
-
-> +		vbuf->vb2_buf.planes[0].data_offset =3D 0;
-> +		if (len) {
-> +			len =3D av1e_finish_bitstream(inst, vbuf, cap, done->start_offset, le=
-n, key);
-> +			if (!len)
-> +				state =3D VB2_BUF_STATE_ERROR;
-> +		}
-
-[Severity: Medium]
-Does running av1e_finish_bitstream() inline in av1e_frame_done() stall the
-shared IRQ thread across all sessions?
-
-av1e_hfi_isr_handler() is a single core-wide IRQ thread serving all
-sessions and the 8-slot CmdQ fence pool.  For VB2_MEMORY_MMAP on
-non-coherent hardware, dst_vq allocates uncached memory, so
-av1e_fixup_bitstream() copies the whole bitstream payload over uncached
-memory on every keyframe or non-zero offset; for VB2_MEMORY_DMABUF,
-av1e_cap_begin_cpu() and av1e_cap_end_cpu() perform two full-buffer cache
-sweeps plus dma_buf_vmap_unlocked() inline.  While the IRQ thread is
-occupied, fence wakeups and MsgQ draining for every other session block.
-
-[ ... ]
-
-> +	av1e_queue_work(inst);
+> +	/* A suspend and a GPU reset both wait for the hotplug work to finish */
+> +	return !adev->in_suspend && !amdgpu_in_reset(adev);
 > +}
 
-[Severity: Low]
-Does av1e_frame_done() need to schedule inst->work unconditionally on every
-frame completion?
+[Severity: High]
+Should dm_frl_wait_allowed() also check !adev->shutdown?
 
-v4l2_m2m_qbuf() and v4l2_m2m_job_finish() already keep scheduling ready
-buffer pairs until a queue is empty or av1e_job_ready() hits
-AV1E_MAX_INFLIGHT.  Calling av1e_queue_work() unconditionally re-acquires
-inst->buf_lock and wakes a kworker to run v4l2_m2m_try_schedule() (taking
-the core-wide m2m_dev->job_spinlock twice) even when the pipeline was not
-at AV1E_MAX_INFLIGHT, no buffers are ready, or the session is stopped or
-errored.  Scheduling only when inst->started && !inst->error and a full
-inflight slot was just freed would avoid these extra wakeups.
+During driver unload, PCI removal, or system shutdown,
+amdgpu_device_fini_hw() sets adev->shutdown =3D true (without setting
+in_suspend or in_gpu_reset) and runs dm_hw_fini() before flushing HPD
+work:
+
+CPU0 (shutdown / unload)          CPU1 (HPD worker)
+amdgpu_device_fini_hw()
+  adev->shutdown =3D true
+  dm_hw_fini()
+    devres_release_group(i2c)
+      i2c_del_adapter()           msleep(AMDGPU_DM_FRL_WAKE_RECHECK_MS)
+        memset(&adap->dev, 0)     dm_frl_wait_allowed() -> true
+    amdgpu_dm_fini()
+      dc_dmub_srv_destroy()       dc_link_detect()
+      destroy_workqueue(...)      drm_scdc_readb(&aconnector->i2c->base)
+                                    amdgpu_dm_i2c_xfer()
+                                      i2c_get_adapdata() -> NULL
+                                      i2c->ddc_service  <-- NULL deref
+
+Once i2c_del_adapter() clears adap->dev, amdgpu_dm_i2c_xfer() crashes on
+a NULL pointer dereference in addition to touching destroyed DMUB state
+and stalling teardown for up to 15 s.
+
+[ ... ]
+
+> +bool amdgpu_dm_wait_for_frl_sink(struct amdgpu_device *adev,
+> +				 struct dc_link *link,
+> +				 enum dc_detect_reason reason, bool detected)
+> +{
+> +	unsigned int timeout_ms =3D 0;
+> +	unsigned long timeout;
+> +	bool wait;
+> +
+> +	if (detected && link->local_sink)
+> +		timeout_ms =3D dm_frl_wake_timeout_ms(link->local_sink, reason);
+
+[Severity: Medium]
+Can reading link->local_sink here without dc_lock or a sink reference
+cause a use-after-free?
+
+handle_hpd_irq_helper() drops dc_lock before calling
+amdgpu_dm_wait_for_frl_sink(), and amdgpu_dm_update_connector_after_detect()
+has not yet taken a connector reference on the new sink.  Meanwhile,
+hdmi_frl_status_polling_work() acquires only dm->dc_lock (not hpd_lock)
+and can call dc_link_detect(dc_link, DETECT_REASON_RETRAIN):
+
+CPU0 (HPD worker)                 CPU1 (FRL polling work)
+handle_hpd_irq_helper()
+  mutex_unlock(&dm->dc_lock)
+  amdgpu_dm_wait_for_frl_sink()
+    if (detected &&               mutex_trylock(&dm->dc_lock)
+        link->local_sink)         dc_link_detect(link, RETRAIN)
+                                    link_disconnect_sink(link)
+                                    dc_sink_release(prev_sink) // kfree
+      dm_frl_wake_timeout_ms(
+        link->local_sink, ...)    <-- use-after-free
+
+Computing timeout_ms inside the dc_lock critical section alongside
+dm_frl_should_wait() would prevent this race.
+
+> +	if (!timeout_ms || !dm_frl_wait_allowed(adev))
+> +		return detected;
+> +
+> +	timeout =3D jiffies + msecs_to_jiffies(timeout_ms);
+> +
+> +	mutex_lock(&adev->dm.dc_lock);
+> +	wait =3D dm_frl_should_wait(link);
+> +	mutex_unlock(&adev->dm.dc_lock);
+
+[Severity: High]
+Can calling mutex_lock(&adev->dm.dc_lock) after dm_frl_wait_allowed()
+cause an ABBA deadlock with GPU reset?
+
+During GPU reset, dm_suspend() holds dm->dc_lock while calling
+amdgpu_dm_irq_suspend() -> flush_work(&handler->work), waiting for the
+HPD worker running handle_hpd_irq_helper() ->
+amdgpu_dm_wait_for_frl_sink().  Because dm_frl_wait_allowed() is checked
+outside dc_lock (both here and on every retry iteration after msleep()),
+a GPU reset starting between the check and mutex_lock() deadlocks both
+threads:
+
+CPU0 (GPU reset)                  CPU1 (HPD worker)
+----                              ----
+                                  dm_frl_wait_allowed() -> true
+lock(&dm->dc_lock)
+flush_work(&handler->work)
+                                  lock(&dm->dc_lock)
+
+ *** DEADLOCK ***
+
+CPU0: dm_suspend() -> amdgpu_dm_irq_suspend() -> flush_work()
+CPU1: handle_hpd_irq_helper() -> amdgpu_dm_wait_for_frl_sink()
+
+The same deadlock also occurs if a third thread holds dc_lock when the
+HPD worker blocks on mutex_lock() and dm_suspend() acquires dc_lock next.
+
+Separately, dm_frl_wait_allowed() reads adev->in_suspend as a plain bool
+without READ_ONCE() concurrently with amdgpu_device_suspend().
+
+[Severity: Medium]
+Should dc_exit_ips_for_hw_access(adev->dm.dc) be called before this
+initial dm_frl_should_wait() call, just like in the retry loop below?
+
+Both callers drop dc_lock before invoking amdgpu_dm_wait_for_frl_sink(),
+leaving a window where amdgpu_dm_idle_worker() can acquire dc_lock and
+re-enable IPS via dc_allow_idle_optimizations().  dm_frl_should_wait()
+then calls drm_scdc_readb() -> amdgpu_dm_i2c_xfer() -> dc_submit_i2c(),
+which accesses DCN I2C registers directly without exiting IPS.
+
+> +
+> +	while (wait && time_before(jiffies, timeout)) {
+> +		msleep(AMDGPU_DM_FRL_WAKE_RECHECK_MS);
+> +		if (!dm_frl_wait_allowed(adev))
+> +			break;
+> +
+> +		mutex_lock(&adev->dm.dc_lock);
+> +		drm_dbg_driver(adev_to_drm(adev),
+> +			       "Link %d at FRL rate %d below sink rate %d, checking again\n",
+> +			       link->link_index,
+> +			       link->frl_verified_link_cap.frl_link_rate,
+> +			       link->frl_reported_link_cap.frl_link_rate);
+> +		dc_exit_ips_for_hw_access(adev->dm.dc);
+> +		detected =3D dc_link_detect(link, reason);
+> +		wait =3D detected && dm_frl_should_wait(link);
+> +		mutex_unlock(&adev->dm.dc_lock);
+> +	}
+
+[Severity: Medium]
+Does repeatedly holding the global dc_lock across full dc_link_detect()
+retries stall other active displays on the same GPU?
+
+For a 10 Gbps FRL sink that stays silent,
+hdmi_frl_perform_link_training_with_fallback() sweeps 5 rates with
+msleep(200) plus 220 ms busy-wait polls for FLT_READY (and FLT_UPDATE)
+per rate, holding dc_lock continuously for ~2.1 to 3.2 s per retry.
+Hot per-frame paths for other monitors such as amdgpu_dm_commit_planes()
+contend on dc_lock, freezing those displays in multi-second bursts over
+the 15 s window.
+
+[Severity: Medium]
+What happens if a retry dc_link_detect() transiently fails after the
+initial detection succeeded?
+
+In detect_link_and_local_sink(), a transient EDID_NO_RESPONSE on HDMI
+disconnects prev_sink, leaves a fresh unparsed sink in link->local_sink,
+and returns false.  Overwriting detected with false exits the retry loop
+early even with timeout remaining and causes both callers to skip
+amdgpu_dm_update_connector_after_detect() and hotplug notification,
+leaving aconnector->dc_sink NULL on boot or out of sync with
+link->local_sink.
+
+[Severity: Low]
+Can this loop overshoot AMDGPU_DM_FRL_WAKE_BOOT_MS (and the 15 s hotplug
+timeout) by several seconds, and issue a wasted SCDC read at expiry?
+
+Because time_before(jiffies, timeout) is checked only before msleep(1000)
+and dc_link_detect(), an iteration that finishes just before the 3 s boot
+cap sleeps another 1 s and starts a ~2.1 to 3.2 s FRL fallback sweep,
+pushing total boot detection past Plymouth's 8 s fallback.  In addition,
+dm_frl_should_wait() runs an SCDC read on the last iteration even when
+jiffies is already past timeout.
+
+[ ... ]
+
+> @@ -2719,6 +2853,7 @@ static int amdgpu_dm_initialize_drm_device(struct a=
+mdgpu_device *adev)
+>  			dc_exit_ips_for_hw_access(dm->dc);
+>  			ret =3D dc_link_detect(link, DETECT_REASON_BOOT);
+>  			mutex_unlock(&dm->dc_lock);
+> +			ret =3D amdgpu_dm_wait_for_frl_sink(adev, link, DETECT_REASON_BOOT, r=
+et);
+> =20
+>  			if (ret) {
+>  				amdgpu_dm_update_connector_after_detect(aconnector);
+
+[Severity: Medium]
+Are S3/S4 resume and debounced HDMI hotplug intentionally omitted from
+FRL wake retries?
+
+dm_resume() runs dc_link_detect(..., DETECT_REASON_RESUMEFROMS3S4)
+without calling amdgpu_dm_wait_for_frl_sink(), and adev->in_suspend
+stays true until the end of amdgpu_device_resume(), which also blocks
+waiting on any early post-resume HPD IRQ.  Similarly, when
+hdmi_hpd_debounce_delay_ms is enabled, handle_hpd_irq_helper() exits
+early while amdgpu_dm_hdmi_hpd_debounce_work() runs dc_link_detect()
+without calling amdgpu_dm_wait_for_frl_sink(), leaving the TV at a
+degraded FRL rate or TMDS until another hotplug.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/driv=
+ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> index 58470dd5a074b..f12f3d0649975 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> @@ -1454,6 +1454,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct =
+amdgpu_dm_connector *aconnect
+>  		ret =3D dc_link_detect(aconnector->dc_link, reason);
+>  		if (!amdgpu_in_reset(adev))
+>  			mutex_unlock(&adev->dm.dc_lock);
+> +		ret =3D amdgpu_dm_wait_for_frl_sink(adev, aconnector->dc_link, reason,=
+ ret);
+>  		if (ret) {
+>  			/* w/a delay for certain panels */
+>  			amdgpu_dm_apply_delay_after_dpcd_poweroff(adev, aconnector->dc_sink);
+
+[Severity: Medium]
+Does sleeping up to 15 s synchronously inside handle_hpd_irq_helper()
+head-of-line block all other connectors' HPD handling?
+
+On DMUB-outbox GPUs, dm_dmub_outbox1_low_irq() queues all connectors'
+HPD and HPD_IRQ notifications onto the single-threaded delayed_hpd_wq,
+where dmub_hpd_callback() calls handle_hpd_irq_helper() under
+aconnector->hpd_lock.  Parking that worker in
+amdgpu_dm_wait_for_frl_sink() stalls DP link-loss recovery, MST sideband
+messages, and plug/unplug handling for every other connector on the GPU;
+offloading FRL re-checks to a per-connector delayed_work (like
+hdmi_hpd_debounce_work) would avoid monopolizing delayed_hpd_wq.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c=
+ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
+> index 28ea2f8fbaf6a..d6e37095a9bae 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
+
+[ ... ]
+
+> +static int dm_test_frl_ddc_xfer(struct i2c_adapter *adap, struct i2c_msg=
+ *msgs,
+> +				int num)
+> +{
+> +	struct dm_test_frl_ddc *ddc =3D container_of(adap, struct dm_test_frl_d=
+dc, i2c.base);
+> +
+> +	ddc->reads++;
+> +	if (ddc->suspend_adev)
+> +		ddc->suspend_adev->in_suspend =3D true;
+> +	if (ddc->version < 0)
+> +		return ddc->version;
+> +
+> +	/* drm_scdc_readb() writes the offset, then reads one byte */
+> +	msgs[num - 1].buf[0] =3D ddc->version;
+> +	return num;
+> +}
+
+[ ... ]
+
+> +	ret =3D i2c_add_adapter(&ddc->i2c.base);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+
+[Severity: Low]
+Can registering this fake adapter globally with i2c_add_adapter() let a
+zero-length I2C_RDWR transfer dereference ZERO_SIZE_PTR in
+dm_test_frl_ddc_xfer()?
+
+While dm_test_wait_for_frl_sink_scdc_answers() sleeps for 1000 ms, the
+adapter is exposed via /dev/i2c-N.  i2cdev_ioctl_rdwr() passes
+ZERO_SIZE_PTR for msgs[i].len =3D=3D 0, and dm_test_frl_ddc_xfer() writes
+msgs[num - 1].buf[0] without checking len >=3D 1 or I2C_M_RD.
+Initializing the local i2c_adapter fields directly (as in
+dm_test_read_local_edid_i2c_no_response()) avoids global registration
+and external I2C interference.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D23
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217193842.1626=
+986-1-andrzej.piatyszek@gmail.com?part=3D2
