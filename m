@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C531A606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DD5606A323
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fi+xG7rN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fBsnyGOy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E6F911307A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B0B911307B;
 	Thu, 17 Dec 2026 13:38:31 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DCE3D10EFEF;
- Thu, 17 Dec 2026 13:38:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 449E910EFCB;
+ Thu, 17 Dec 2026 13:38:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797514689; x=1829050689;
+ t=1797514693; x=1829050693;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=iaEylYR974EL95PioVvdwkTKVEvv3a1aucOLEJEcth8=;
- b=fi+xG7rNfCh9gLy1h35TqzuiPjBBIAeQ22RCuRjIu95JS75yZPv90IXK
- OwI5VjbEdAJfJjfmqZ9i1aydaJ3AhWNmN8L8fJwYnjLDAa4mYetn+fXfP
- pgS1rggCiPw8lYy6txwVYW1+oTWWnSIhO0upopXWXD7uxup4/cPVXe5Bp
- PK2omrzTPHNJ/FkxsycN1a8E7fGYMPrhInwid3In9uDJ0DUhXmpEZggOB
- XAQFJM7vFEDYVQ1YgLT3AZmmANOxnTncwKI7dy5OJIGdwKQXWSjpoA6Uw
- lQMT62qkjZKEAkZytimzq+4bDzECbX1jU+IZqJrXCxhXzW1+qQUScRtY0 g==;
-X-CSE-ConnectionGUID: JKdkCVy7Qj2brMuKZ/kK3A==
-X-CSE-MsgGUID: 2RUKv6YDSxWFuQHaRbOQFg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594110"
+ bh=acQEGppe6quXUVYz3JFtbPgLd7bXgcfuYuCYiaVbprA=;
+ b=fBsnyGOy5isoGgBDY/nkEKC+RUTJbu/rwotzCvEjEgTPyBmqoCv9qJH4
+ TLh3j5Z4l6YCl9P9ISmEIBaTCMa6JRd440pdolT7ajVL5j8ggT5v5tVL0
+ Ruy461wAFm6wi7yF+poxgOafqEVhPKH00GN19hxjnuIPpMhASIL/mos6W
+ XrS/rZyqoCEC4Khk78dpQLeKqzkTFc5O5VbsIwePcuyk022u5qTwp1B3y
+ Z1aOd6F2rJV0Awe0weqTHk2uZFeq9Q3l1oY2e3eluu7orUenrT1SMlwIV
+ Ia70V0k0EKqYIpWhADE0Qn0wkxrrhcJgmdVSz9r29R6XfJC/hQxLg1Xge A==;
+X-CSE-ConnectionGUID: eDrE/ZnhQRqidi1/vVU8Sg==
+X-CSE-MsgGUID: 4Tugl90BTdGzeBgC+prNNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594117"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6594110"
+   d="scan'208";a="6594117"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:38:09 -0800
-X-CSE-ConnectionGUID: rRWqsP7bSD6z863w1Vhljw==
-X-CSE-MsgGUID: /x5qLDqcQXmmRK8zGn4ffg==
+ 17 Dec 2026 05:38:13 -0800
+X-CSE-ConnectionGUID: k6dK63LmQvutQHqDgYzsdQ==
+X-CSE-MsgGUID: w3ZmZrHPRT6LMLjq4G2qdQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17734019"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17734036"
 Received: from slindbla-desk.ger.corp.intel.com (HELO fedora)
  ([10.245.245.162])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:38:07 -0800
+ 17 Dec 2026 05:38:11 -0800
 From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
@@ -49,10 +49,10 @@ Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
  dri-devel@lists.freedesktop.org
-Subject: [PATCH v2 4/6] drm/ttm,
- drm/xe: Gate reserve-dipping backup on may_writeback
-Date: Thu, 17 Dec 2026 14:37:33 +0100
-Message-ID: <20261217133735.39501-5-thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v2 6/6] drm/xe: Only defer shrinker work a more capable
+ context might do
+Date: Thu, 17 Dec 2026 14:37:35 +0100
+Message-ID: <20261217133735.39501-7-thomas.hellstrom@linux.intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
 References: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
@@ -79,263 +79,282 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Backup of order-0 pages may dip into the kernel memory reserves,
-regardless of whether writeback is requested. Without writeback, that
-only exchanges TTM pages for dirty shmem pages, while shmem metadata
-memory usage may grow, rather than relieving the memory pressure that
-the shrinker is trying to relieve.
+The xe shrinkers return SHRINK_STOP if they didn't scan any pages, and
+otherwise report the actual number of pages scanned, even if the walk
+ran out of shrinkable bos or backup memory before reaching
+nr_to_scan. In both cases the core defers the remaining scan work to
+subsequent shrinker invocations, capped at twice the shrinker count.
+However, the count includes all populated, unpinned bos, also those
+that can't currently be shrunk, so the deferred work can grow very
+large and cause excessive shrinking later.
 
-Ensure that we only dip into the kernel reserves while requesting
-writeback of the dirty shmem pages. If the shrinker context is such
-that writeback is not allowed, don't dip into the kernel reserves.
+Deferring work is only useful if a more capable reclaim context might
+be able to do it. So if the walk ends early, return SHRINK_STOP only if
+the last walk pass skipped bos because
+- the context doesn't allow waiting for the gpu, or
+- the device was runtime suspended and couldn't be woken, or
+- backup ran out of memory without may_writeback, so that kernel
+  reserves couldn't be used.
 
-To that end, split the writeback flag into two:
-- may_writeback: Writeback is allowed, and backup may then dip into the
-  kernel reserves, but only with writeback.
-- force_writeback: The old writeback flag, renamed.
+Otherwise report all shrinkable (or purgeable) pages as scanned, which
+ends the core's scan loop without deferring any work.
 
-The xe shrinker sets may_writeback whenever writeback is allowed, also
-in the early passes where force_writeback is cleared.
-
-v2:
-- Only dip into the kernel reserves with writeback. (Sashiko, Natalie
-  Vock)
-- Only allow order-0 pages to use the kernel reserves. (Sashiko)
-- Set may_writeback also in the early xe shrinker passes, and drop the
-  allow_writeback parameter. (Sashiko)
-- Keep backing up the remaining sub-pages after a partial high-order
-  backup failure.
-- Use alloc_gfp rather than a separate bool. (Natalie Vock)
-- Rewrite the commit message.
+Have xe_bo_shrink() return -EAGAIN rather than 0 when skipping a bo
+because the device is runtime suspended, so that the walk can tell.
 
 Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_bo_util.c |  3 ++-
- drivers/gpu/drm/ttm/ttm_pool.c    | 36 ++++++++++++++++++++-----------
- drivers/gpu/drm/xe/xe_bo.c        |  6 +++---
- drivers/gpu/drm/xe/xe_bo.h        |  7 ++++--
- drivers/gpu/drm/xe/xe_shrinker.c  | 10 +++++----
- include/drm/ttm/ttm_bo.h          |  7 ++++--
- include/drm/ttm/ttm_tt.h          |  8 +++++--
- 7 files changed, 50 insertions(+), 27 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c       |   9 ++-
+ drivers/gpu/drm/xe/xe_shrinker.c | 112 ++++++++++++++++++++++++++-----
+ 2 files changed, 101 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_bo_util.c
-index d2fba06c9b4b..544ced7cbb14 100644
---- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-+++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-@@ -1161,7 +1161,8 @@ long ttm_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
- 
- 	lret = ttm_tt_backup(bdev, bo->ttm, (struct ttm_backup_flags)
- 			     {.purge = flags.purge,
--			      .writeback = flags.writeback});
-+			      .may_writeback = flags.may_writeback,
-+			      .force_writeback = flags.force_writeback});
- 
- 	if (lret > 0 && !ttm_tt_is_partial(bo->ttm)) {
- 		spin_lock(&bdev->lru_lock);
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 7d228b78cc7a..c55bd83abc69 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -1182,7 +1182,8 @@ static void ttm_pool_restore_abort(struct ttm_tt *tt)
-  * If backup of a page fails for whatever reason, @ttm will still be
-  * partially backed up, retaining those pages for which backup fails.
-  * In that case, this function can be retried, possibly after freeing up
-- * memory resources.
-+ * memory resources. Backup only dips into the kernel reserves while
-+ * requesting writeback, and only if @flags->may_writeback is set.
-  *
-  * Return: Number of pages actually backed up or freed, or negative
-  * error code on error.
-@@ -1291,7 +1292,9 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
- 	else
- 		gfp = GFP_HIGHUSER;
- 
--	alloc_gfp = GFP_KERNEL | __GFP_HIGH | __GFP_NOWARN | __GFP_RETRY_MAYFAIL;
-+	/* Don't dip into kernel reserves unless @flags->may_writeback is set. */
-+	alloc_gfp = GFP_KERNEL | __GFP_HIGH | __GFP_NOWARN |
-+		    __GFP_RETRY_MAYFAIL | __GFP_NOMEMALLOC;
- 
- 	num_pages = tt->num_pages;
- 
-@@ -1315,13 +1318,7 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
- 		order = ttm_pool_page_order(pool, page);
- 		npages = 1UL << order;
- 
--		/*
--		 * We don't allow dipping kernel reserves for high order backup
--		 */
--		if (order)
--			alloc_gfp |= __GFP_NOMEMALLOC;
--		else
--			alloc_gfp &= ~__GFP_NOMEMALLOC;
-+		alloc_gfp |= __GFP_NOMEMALLOC;
- 
- 		/*
- 		 * Back up the compound atomically at its native order. If
-@@ -1331,10 +1328,23 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
- 		if (unlikely(i + npages > num_pages))
- 			break;
- 
--		handle = ttm_backup_backup_folio(backup, page_folio(page),
--						 order, flags->writeback, i,
--						 gfp, alloc_gfp,
--						 &nr_backed);
-+retry:
-+		/*
-+		 * Dipping into the kernel reserves implies writeback, so the
-+		 * folio doesn't just add to the memory pressure.
-+		 */
-+		handle = ttm_backup_backup_folio(backup, page_folio(page), order,
-+						 flags->force_writeback ||
-+						 !(alloc_gfp & __GFP_NOMEMALLOC),
-+						 i, gfp, alloc_gfp, &nr_backed);
-+		/* Only order-0 pages are allowed to dip into reserves. */
-+		if (unlikely(handle == -ENOMEM && !order &&
-+			     (alloc_gfp & __GFP_NOMEMALLOC) &&
-+			     flags->may_writeback)) {
-+			alloc_gfp &= ~__GFP_NOMEMALLOC;
-+			goto retry;
-+		}
-+
- 		/*
- 		 * Zero progress on this compound (whether order 0 or a
- 		 * high-order compound that failed before backing up even
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 62600d333d57..724c8710929a 100644
+index 724c8710929a..559a3b266efb 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1530,7 +1530,6 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 	*scanned += old_remaining;
- 	lret = ttm_bo_shrink(ctx, bo, (struct ttm_bo_shrink_flags)
- 			     {.purge = true,
--			      .writeback = false,
- 			      .allow_move = false});
- 
- 	xe_ttm_tt_account_shrunk(bo->bdev, bo->ttm, old_remaining);
-@@ -1619,8 +1618,9 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
- 	*scanned += old_remaining;
- 	lret = ttm_bo_shrink(ctx, bo, (struct ttm_bo_shrink_flags)
- 			     {.purge = false,
--			      .writeback = flags.writeback,
--			      .allow_move = true});
-+			      .allow_move = true,
-+			      .may_writeback = flags.may_writeback,
-+			      .force_writeback = flags.force_writeback});
- 	if (needs_rpm)
- 		xe_pm_runtime_put(xe);
- 
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 6a1ae07d2904..57b46b381a3d 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -622,11 +622,14 @@ static inline unsigned int xe_sg_segment_size(struct device *dev)
- /**
-  * struct xe_bo_shrink_flags - flags governing the shrink behaviour.
-  * @purge: Only purging allowed. Don't shrink if bo not purgeable.
-- * @writeback: Attempt to immediately move content to swap.
-+ * @may_writeback: Writeback is allowed. Backup may then dip into the
-+ * kernel reserves, but only with writeback. See struct ttm_backup_flags.
-+ * @force_writeback: Attempt to immediately move content to swap.
+@@ -1572,7 +1572,9 @@ xe_bo_eviction_valuable(struct ttm_buffer_object *bo, const struct ttm_place *pl
+  * is updated.
+  *
+  * Return: The number of pages shrunken or purged, or negative error
+- * code on failure.
++ * code on failure. In particular, -EBUSY if the bo can't be shrunk at this
++ * point, -EAGAIN if the bo can't be shrunk since the device is runtime
++ * suspended, and -ENOMEM if out of backup memory.
   */
- struct xe_bo_shrink_flags {
- 	u32 purge : 1;
--	u32 writeback : 1;
-+	u32 may_writeback : 1;
-+	u32 force_writeback : 1;
- };
+ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
+ 		  const struct xe_bo_shrink_flags flags,
+@@ -1611,8 +1613,11 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
+ 	/* System CCS needs gpu copy when moving PL_TT -> PL_SYSTEM */
+ 	needs_rpm = (!IS_DGFX(xe) && bo->resource->mem_type != XE_PL_SYSTEM &&
+ 		     xe_bo_needs_ccs_pages(xe_bo));
+-	if (needs_rpm && !xe_pm_runtime_get_if_active(xe))
++	if (needs_rpm && !xe_pm_runtime_get_if_active(xe)) {
++		/* The shrinker may wake the device in a later call. */
++		lret = -EAGAIN;
+ 		goto out_unref;
++	}
  
- void xe_bo_bump_lru_locked(struct xe_bo *bo);
+ 	old_remaining = ttm_tt_remaining_pages(tt);
+ 	*scanned += old_remaining;
 diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shrinker.c
-index 64e5e684f591..28dbc0291a7a 100644
+index 28dbc0291a7a..b1b2bf0c5812 100644
 --- a/drivers/gpu/drm/xe/xe_shrinker.c
 +++ b/drivers/gpu/drm/xe/xe_shrinker.c
-@@ -180,7 +180,8 @@ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
-  * Try shrinking idle objects without writeback first, then if not sufficient,
-  * try also non-idle objects and finally if that's not sufficient either,
+@@ -104,12 +104,28 @@ static void xe_shrinker_runtime_pm_put(struct xe_shrinker *shrinker, bool runtim
+ 		xe_pm_runtime_put(shrinker->xe);
+ }
+ 
++/*
++ * Whether @bo is unsuitable for shrinking only because @ctx doesn't allow
++ * waiting for the gpu.
++ */
++static bool xe_shrinker_needs_wait(struct ttm_buffer_object *bo,
++				   struct ttm_operation_ctx *ctx)
++{
++	struct ttm_operation_ctx wait_ctx = *ctx;
++
++	if (!ctx->no_wait_gpu)
++		return false;
++
++	wait_ctx.no_wait_gpu = false;
++	return ttm_bo_shrink_suitable(bo, &wait_ctx);
++}
++
+ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 			      struct ttm_operation_ctx *ctx,
+ 			      const struct xe_bo_shrink_flags flags,
+ 			      unsigned long min_age,
+ 			      unsigned long to_scan, unsigned long *scanned,
+-			      unsigned long *freed)
++			      unsigned long *freed, bool *defer)
+ {
+ 	struct xe_device *xe = shrinker->xe;
+ 	unsigned int mem_type;
+@@ -117,6 +133,7 @@ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 	int ret = 0;
+ 	s64 lret;
+ 
++	*defer = false;
+ 	for (mem_type = XE_PL_SYSTEM; mem_type <= XE_PL_TT; ++mem_type) {
+ 		struct ttm_resource_manager *man = ttm_manager_type(&xe->ttm, mem_type);
+ 		struct ttm_bo_lru_cursor curs;
+@@ -131,8 +148,10 @@ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 
+ 		if (mem_type != XE_PL_SYSTEM && !rpm &&
+ 		    xe_device_is_l2_flush_optimized(xe)) {
+-			if (!__xe_shrinker_runtime_pm_get(shrinker))
++			if (!__xe_shrinker_runtime_pm_get(shrinker)) {
++				*defer = true;
+ 				break;
++			}
+ 			rpm = true;
+ 		}
+ 
+@@ -150,14 +169,30 @@ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 				continue;
+ 			}
+ 
+-			if (!ttm_bo_shrink_suitable(ttm_bo, ctx))
++			if (!ttm_bo_shrink_suitable(ttm_bo, ctx)) {
++				*defer |= xe_shrinker_needs_wait(ttm_bo, ctx);
+ 				continue;
++			}
+ 
+ 			lret = xe_bo_shrink(ctx, ttm_bo, flags, scanned);
+ 			/* Like the TTM LRU walk, skip bos we can't shrink now. */
+ 			if (lret == -EBUSY)
+ 				continue;
++			/* A more capable reclaim context might shrink this bo. */
++			if (lret == -EAGAIN) {
++				*defer = true;
++				continue;
++			}
+ 			if (lret < 0) {
++				/*
++				 * Out of backup memory, so skipped bos don't
++				 * matter. Only with may_writeback could a
++				 * backup use the kernel reserves. If it
++				 * already did, no context can do better, so
++				 * override any earlier defer.
++				 */
++				if (lret == -ENOMEM)
++					*defer = !flags.may_writeback;
+ 				ret = lret;
+ 				goto out;
+ 			}
+@@ -182,13 +217,16 @@ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
   * add writeback. This avoids stalls and explicit writebacks with light or
-- * moderate memory pressure.
-+ * moderate memory pressure. If allowed by @flags, backups dipping into the
-+ * kernel reserves are written back also in the earlier passes.
+  * moderate memory pressure. If allowed by @flags, backups dipping into the
+  * kernel reserves are written back also in the earlier passes.
++ *
++ * On return, @defer is set if the last pass skipped bos that a more capable
++ * reclaim context might be able to shrink.
   */
  static int xe_shrinker_walk(struct xe_shrinker *shrinker,
  			    struct ttm_operation_ctx *ctx,
-@@ -194,7 +195,7 @@ static int xe_shrinker_walk(struct xe_shrinker *shrinker,
- 	int ret;
- 
+ 			    const struct xe_bo_shrink_flags flags,
+ 			    unsigned long min_age,
+ 			    unsigned long to_scan, unsigned long *scanned,
+-			    unsigned long *freed)
++			    unsigned long *freed, bool *defer)
+ {
+ 	bool no_wait_gpu = true;
+ 	struct xe_bo_shrink_flags save_flags = flags;
+@@ -197,21 +235,21 @@ static int xe_shrinker_walk(struct xe_shrinker *shrinker,
  	swap(no_wait_gpu, ctx->no_wait_gpu);
--	save_flags.writeback = false;
-+	save_flags.force_writeback = false;
+ 	save_flags.force_writeback = false;
  	ret = __xe_shrinker_walk(shrinker, ctx, save_flags, min_age,
- 				 to_scan, scanned, freed);
+-				 to_scan, scanned, freed);
++				 to_scan, scanned, freed, defer);
  	swap(no_wait_gpu, ctx->no_wait_gpu);
-@@ -208,7 +209,7 @@ static int xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 	if (ret || *scanned >= to_scan)
+ 		return ret;
+ 
+ 	if (!ctx->no_wait_gpu) {
+ 		ret = __xe_shrinker_walk(shrinker, ctx, save_flags, min_age,
+-					 to_scan, scanned, freed);
++					 to_scan, scanned, freed, defer);
+ 		if (ret || *scanned >= to_scan)
  			return ret;
  	}
  
--	if (flags.writeback)
-+	if (flags.force_writeback)
+ 	if (flags.force_writeback)
  		ret = __xe_shrinker_walk(shrinker, ctx, flags, min_age,
- 					 to_scan, scanned, freed);
+-					 to_scan, scanned, freed);
++					 to_scan, scanned, freed, defer);
  
-@@ -435,7 +436,8 @@ static unsigned long xe_shrinker_scan(struct shrinker *shrink, struct shrink_con
+ 	return ret;
+ }
+@@ -404,6 +442,42 @@ static bool xe_shrinker_runtime_pm_get(struct xe_shrinker *shrinker)
+ 	return __xe_shrinker_runtime_pm_get(shrinker);
+ }
+ 
++/*
++ * Complete a scan. If the walk ended before scanning sc->nr_to_scan pages,
++ * because it ran out of shrinkable bos or backup memory, only return
++ * SHRINK_STOP, which makes the core defer the remaining scan work, if
++ * @defer indicates that a more capable reclaim context might do better.
++ * Otherwise, report all shrinkable (or with @purge, purgeable) pages as
++ * scanned, ending the core's scan loop without deferring work: the count
++ * includes bos that can't currently be shrunk and would otherwise inflate
++ * the deferred work.
++ */
++static unsigned long xe_shrinker_scan_done(struct xe_shrinker *shrinker,
++					   struct shrink_control *sc, int ret,
++					   unsigned long nr_scanned,
++					   unsigned long freed, bool defer,
++					   bool purge)
++{
++	long population;
++
++	if (!ret && nr_scanned >= sc->nr_to_scan) {
++		sc->nr_scanned = nr_scanned;
++		return freed;
++	}
++
++	if (defer)
++		return SHRINK_STOP;
++
++	read_lock(&shrinker->lock);
++	population = purge ? shrinker->purgeable_pages :
++		shrinker->shrinkable_pages;
++	read_unlock(&shrinker->lock);
++
++	sc->nr_scanned = max3(nr_scanned, sc->nr_to_scan,
++			      (unsigned long)max(population, 0L));
++	return freed;
++}
++
+ static unsigned long xe_shrinker_scan_purgeable(struct shrinker *shrink,
+ 						struct shrink_control *sc)
+ {
+@@ -416,13 +490,14 @@ static unsigned long xe_shrinker_scan_purgeable(struct shrinker *shrink,
  	struct xe_bo_shrink_flags shrink_flags = {
- 		.purge = false,
- 		/* Don't request writeback without __GFP_IO. */
--		.writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
-+		.may_writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
-+		.force_writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
+ 		.purge = true,
  	};
- 	bool runtime_pm;
++	bool defer;
++	int ret;
  
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 53d130a02111..cd2c0158eeaf 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -249,15 +249,18 @@ s64 ttm_lru_walk_for_evict(struct ttm_lru_walk *walk, struct ttm_device *bdev,
- /**
-  * struct ttm_bo_shrink_flags - flags to govern the bo shrinking behaviour
-  * @purge: Purge the content rather than backing it up.
-- * @writeback: Attempt to immediately write content to swap space.
-  * @allow_move: Allow moving to system before shrinking. This is typically
-  * not desired for zombie- or ghost objects (with zombie object meaning
-  * objects with a zero gem object refcount)
-+ * @may_writeback: Writeback is allowed. Backup may then dip into the
-+ * kernel reserves, but only with writeback. See struct ttm_backup_flags.
-+ * @force_writeback: Attempt to immediately write content to swap space.
-  */
- struct ttm_bo_shrink_flags {
- 	u32 purge : 1;
--	u32 writeback : 1;
- 	u32 allow_move : 1;
-+	u32 may_writeback : 1;
-+	u32 force_writeback : 1;
- };
+-	xe_shrinker_walk(shrinker, &ctx, shrink_flags, 0, nr_to_scan, &nr_scanned,
+-			 &freed);
+-
+-	sc->nr_scanned = nr_scanned;
++	ret = xe_shrinker_walk(shrinker, &ctx, shrink_flags, 0, nr_to_scan,
++			       &nr_scanned, &freed, &defer);
  
- long ttm_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
-diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
-index c292a8f0583f..bbdfc3a44d2e 100644
---- a/include/drm/ttm/ttm_tt.h
-+++ b/include/drm/ttm/ttm_tt.h
-@@ -315,12 +315,16 @@ unsigned long ttm_tt_pages_limit(void);
- /**
-  * struct ttm_backup_flags - Flags to govern backup behaviour.
-  * @purge: Free pages without backing up. Bypass pools.
-- * @writeback: Attempt to copy contents directly to swap space, even
-+ * @may_writeback: Writeback is allowed. Backup may then dip into the
-+ * kernel reserves, but only while requesting writeback of the resulting
-+ * dirty shmem pages. If not set, kernel reserves are never used.
-+ * @force_writeback: Attempt to copy contents directly to swap space, even
-  * if that means blocking on writes to external memory.
-  */
- struct ttm_backup_flags {
- 	u32 purge : 1;
--	u32 writeback : 1;
-+	u32 may_writeback : 1;
-+	u32 force_writeback : 1;
- };
+-	return nr_scanned ? freed : SHRINK_STOP;
++	return xe_shrinker_scan_done(shrinker, sc, ret, nr_scanned, freed,
++				     defer, true);
+ }
  
- long ttm_tt_backup(struct ttm_device *bdev, struct ttm_tt *tt,
+ static unsigned long xe_shrinker_scan(struct shrinker *shrink, struct shrink_control *sc)
+@@ -439,19 +514,20 @@ static unsigned long xe_shrinker_scan(struct shrinker *shrink, struct shrink_con
+ 		.may_writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
+ 		.force_writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
+ 	};
+-	bool runtime_pm;
++	bool runtime_pm, defer;
++	int ret;
+ 
+ 	/* Might need runtime PM to access backed-up or CCS-compressed data. */
+ 	runtime_pm = xe_shrinker_runtime_pm_get(shrinker);
+ 
+-	xe_shrinker_walk(shrinker, &ctx, shrink_flags,
+-			 xe_shrinker_min_age(shrinker), nr_to_scan, &nr_scanned,
+-			 &freed);
++	ret = xe_shrinker_walk(shrinker, &ctx, shrink_flags,
++			       xe_shrinker_min_age(shrinker), nr_to_scan,
++			       &nr_scanned, &freed, &defer);
+ 
+-	sc->nr_scanned = nr_scanned;
+ 	xe_shrinker_runtime_pm_put(shrinker, runtime_pm);
+ 
+-	return nr_scanned ? freed : SHRINK_STOP;
++	return xe_shrinker_scan_done(shrinker, sc, ret, nr_scanned, freed,
++				     defer, false);
+ }
+ 
+ /* Wake up the device for shrinking. */
 -- 
 2.56.1
 
