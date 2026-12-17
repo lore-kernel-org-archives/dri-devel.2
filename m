@@ -2,80 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5657D606A32F
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8013606A32E
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlHJ3HgY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8H9pBd0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B52A610EB04;
-	Thu, 17 Dec 2026 09:29:46 +0000 (UTC)
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
- [209.85.221.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB42A112E90
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:29:40 +0000 (UTC)
-Received: by mail-wr1-f46.google.com with SMTP id
- ffacd0b85a97d-498f5fa5103so261585f8f.2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 01:29:40 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 16B61112E77;
+	Thu, 17 Dec 2026 09:30:04 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8C13112E96
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:29:57 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bd97590eb2so4487875e9.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 01:29:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797499779; x=1798104579; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797499796; x=1798104596; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mqtGiL90JePCfqvqWV4bIiskAv6iegj00SEpvhex7j8=;
- b=qlHJ3HgYco/13ML11gvh+dKbq554O1uFtPcYwLbRPaO/xOx6zzj6SKj7M5CP5XSjoh
- OMhKpxW0h7gJ565TrmKwxro2RQfEywoc1TWflPMtovOFg41PXve+le9yQWWjT2E2X0Kn
- wQY32eOFGtYuKgnjHjB3FdOw0drvUYM5dq/UrcgdAAtZtyNYVwVfhPEx44QgVVXJ4dug
- JoQcFGF9v9tAs3YmXEPZ9DRUI91c+8W1vLUO3Qy5tqqkY/9kbvy2RtsiN7jOqnbKY2bA
- mSGgzet5d+a7nK4kb7pGdTxqhCfhnTeR9bxYF1oOQr2f6utZAGyXQbVnlFyjSyOmpal9
- 1/Ow==
+ bh=CFHzsjelzRGO7LV+H8RJ9DMA0P9GkSQ/6KTY9c2hpSw=;
+ b=n8H9pBd0a1Bl0FkAFgo+MBreFLAKYgJe7iCy5rZjWyWY57se3UBVVdplg3sSxeq6Co
+ HizHLGZg71irgv4sKgvw3VU1Qd0CBCdN2YzTBVMxLzxQqY3Z2lNc/WFA8zzOvKS09m7o
+ vx7UThi/bsR77+h2UknOGlv8RRPcohgAdYVYzgZR3JoVaDFNsMmeDV79Ed5cOaa5vua6
+ U7IdxnRU1CPr7qBho4RaKe/+ieSfSUlZFU20IYFLAZexB9MrKjBn+97JSxthAaYq21iD
+ ZxnjvWcbM0RwXjxLvWTQwjzpu448vnAJW9mQWvCaoh7OYLsHF5YEop9cHKOntS//lgIH
+ E9VQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797499779; x=1798104579;
+ d=1e100.net; s=20260707; t=1797499796; x=1798104596;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=mqtGiL90JePCfqvqWV4bIiskAv6iegj00SEpvhex7j8=;
- b=Ql0YLGjBrNg1VQlxzM7auHgPoG1Sq3QmDJH5g2HxYsSZip9xOH9gYhP68AHrnrSRAj
- rG+CvgQuzkl12wOx8JTQaJJecercE9Pmy3eP3SLabAMhZ7V5csBWiJYsJcWTDbcd1luu
- DAUpCKCyw371FKborUnofLPu84slSoJHr2sCrF6mQrQdI/WTfNSVKkQDrgwRu8cn1HUj
- heqpheK+FjNfFqX/a9zXUA1LRZSG35OqA48AAtUvx8RGnhFO8Xd/cKSPpfQub6tKagP3
- 77fvSqcLFaTg2PaTGBGWgUxdVggPBgiiMjTsV4bYuJ+6pecZ+6RtZuA+k7kyTb/wGxga
- 5Ifw==
-X-Gm-Message-State: AB4q+uFhXiv+shZZ6nFvYmIKOlVlGVgmEhusTizVyklNOBiXLPlE3VBj
- SXv2qg3ENkIPo55QlpQpj0vnKC7feo05UKCoekmdnEfU2akf8Ik1ndJe
-X-Gm-Gg: AZFdTZdyox9cpMUXCf8pyFBwbVxtQDveikm2PsJ+WCsPTL2Vd80ErGbDciExdRP52fM
- nBWhagIbAzpAqBSC/ylr6xxoH7rhd3U/bEQ1xaKxalOqZvw/B2icqhG5Nxu+Gg0FbQLjFxCzPHr
- +y3MGTn5Rgp25kk2AsayFC8g1rTDP5BpBHU4lFecT5P1o+oDswgx95Brdymqa0OH14Qt3l7G7PD
- oSGhxi6cAfi6PH0U/jjXaqRTi7iXTokCbnIQxMh2LpyKU+5UxSnwlbzVlQ7m/R0pDAN97zEn1Gn
- Nq2g65I4eWCY1U1AvUL95hhfmYP6PBdkyIu4JfL70CbPgOOidsYZOE0CSxifM/Cuw1oHCGKtaPq
- WoK8Uln4oT+SDdmUqMpJjotcwuKgUUIj4A8wcUkd9S13vDkSHbt/sqgwSk+JtINqA2MffsxI8ar
- azLkHk7Qbb+aQSypXrjUWJz/Xla8ezgpmBpdpkfSBsqL/WmPr0uW0PDik71MBP0u2ZE6ZmTKDZM
- V123PDg7IfluGA5DcC7TlOrMHWJMAxkSVX85VnLFfnl6hpMs03WiEAt+MxsRJkL9gH79Pq60wBd
- /U7l3JFFAlYHDoGJd0svEQJkOTKtrEBqlK31tBUDlTqg7lzy3M+nD9F9VVYM
-X-Received: by 2002:a05:6000:1a86:b0:4eb:65e7:b4c1 with SMTP id
- ffacd0b85a97d-4ec1a883b3bmr2175201f8f.6.1797499778870; 
- Thu, 17 Dec 2026 01:29:38 -0800 (PST)
+ bh=CFHzsjelzRGO7LV+H8RJ9DMA0P9GkSQ/6KTY9c2hpSw=;
+ b=blc6Xr/hnXaEf3C8P68uXAlo0DFGI7ILKtyEvKFVsMV46NMve9GwMTlhARZdI+Nhuu
+ HUykdR9mG7jsGgGKusH2tCgjr3kOHPNCUpbrv4VYd2GqTxMNW79lKWPjdIXuws0oXw9n
+ MViW2Sqz6m0xJR7rD7BLVn+91vLCIernE2WuCMIRouYXkBheygtSNpAo7zeoe9jKe+SC
+ OJlFCXmsszYZT82bkoqazMH/MB8dheqr6yHY1ZqVR6wuIxADb5PVI3BX9g2xci/AcWYS
+ z/yc9uJb1+f6G6oYD9d+0+Y9Ev51y5CPJBj/eQBzdVkZS6/bmp/SHr/tpsg25Je2qbA7
+ QkxQ==
+X-Gm-Message-State: AB4q+uFnwojhUGp3DVC6GJH88uJTGBTSiPvqdPcPa5jav/R8l/8sJ5OK
+ 5ZHeGG0D4TEAALPYNjGjHZK5oS2ZE8p7kgBrw1m/vaOoXB/yWAbWGrVE
+X-Gm-Gg: AZFdTZfMaaoiu8ZfwAonVv3SyTAHcutsj+TUv+YZqqymKpKp5wWaTlQDOoUVCNHISRY
+ 2s32Xqm3F0wupLF0NVZKsrXYSn8r17656Wo6rt7Rh+dX0nztKXRINvX4QmuMS4e7mr0hwM/Cjo2
+ dH7ncSyqZFOMPPjPwW6UXzFKMfpq/adFZUtS18dRiDBnzauA4SBIBlOfGEsgHYgjWf9ZRGGKgh4
+ Qw4w2XHCrHfbUcPm89lRHFGhb53Z+0VMKhPeKvVGu+PRGP3wW6ik3w+RxqG1+ulsyOOV6PUOehS
+ 0LMOHV5ZK1sJ5a/YayRF50Prgl1P6Y1qk7mwBilo3lIOz4oSfGzTyIu8psjEXwbuv6/4t8cfzV9
+ wroCzlL0caa48eKtUi0hNjSqlpFtR1boskkfyqrNYum5FNkKn2R0pp14xg+C6ZVUhoqai1YN0SQ
+ 23lecB6Phv9ssis8etfc5DAW6QC6PEYvZLL4+rHIIZdHr2oEmy86dKXXU48BPJUlAoMRirgs3E9
+ wSL5POtWZleYVNcxtwcBVu2d7XlMpQm7amJTR8dtumY/mDPIHPjNBO9//PnwURZ6P6NHHlHqnLo
+ W/ZLdF3vC6InmmDA4Fe/Fqq2wAqn/A396gZGX1gk58DorYwPicZ3EhCG2eHV
+X-Received: by 2002:a05:600c:628c:b0:4bb:ac6c:de67 with SMTP id
+ 5b1f17b1804b1-4bd9e0bab26mr23280505e9.14.1797499795531; 
+ Thu, 17 Dec 2026 01:29:55 -0800 (PST)
 Received: from [172.28.226.198] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ec9c60c76asm550103f8f.6.2026.12.17.01.29.33
+ 5b1f17b1804b1-4bd8bfb8911sm173050605e9.4.2026.12.17.01.29.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 01:29:38 -0800 (PST)
+ Thu, 17 Dec 2026 01:29:55 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mairacanal@riseup.net>, 
- =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Oarora Etimis <oaroraetimis@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261207090522.12675-1-oaroraetimis@gmail.com>
-References: <20261207090522.12675-1-oaroraetimis@gmail.com>
-Subject: Re: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
-Message-Id: <179749977379.46679.3009312190896659088.b4-ty@b4>
-Date: Thu, 17 Dec 2026 10:29:33 +0100
+In-Reply-To: <20261117-fixp-msbset-v1-1-60526519ae2d@gmail.com>
+References: <20261117-fixp-msbset-v1-1-60526519ae2d@gmail.com>
+Subject: Re: [PATCH] drm/fixed: use fls64() in drm_fixp_msbset()
+Message-Id: <179749979137.46760.400026185222729681.b4-ty@b4>
+Date: Thu, 17 Dec 2026 10:29:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -100,15 +95,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 07 Dec 2026 10:05:21 +0100, Oarora Etimis wrote:
-> block_y * block_pitch can exceed INT_MAX and make the offset negative,
-> which reads in front of the buffer. Use size_t for the block pitch and
-> the offset.
+On Tue, 17 Nov 2026 12:32:19 +0100, Oarora Etimis wrote:
+> Replace the loop with fls64() on the value with the sign folded away.
+> 
+> Output is unchanged. The loop runs once per bit it has to skip, so a
+> channel value takes it about 47 iterations and 347 executed
+> instructions. The replacement is 6, and the work is one bit scan: bsr on
+> x86-64, two bsrl on i386, clz on arm and riscv.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] drm/vkms: widen the packed pixel offset to size_t
-      commit: d5e920f93daaafb80aa52a2b915e7c722705de71
+[1/1] drm/fixed: use fls64() in drm_fixp_msbset()
+      commit: 57df5570d4f04579ff125a095b1dfedc80d9f3c2
 
 Best regards,
 -- 
