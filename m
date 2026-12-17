@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C568606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AA1606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:10:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jad+kW4G
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hhA4h2+t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D7851113023;
-	Thu, 17 Dec 2026 13:09:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7AAAA113031;
+	Thu, 17 Dec 2026 13:10:16 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1AD1E113015
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CAB77113035
  for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:08:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797512935;
- bh=6yuQWnT5fcZdayP3tao/ZXGfIL4bBNRHAimOLEvDB9g=;
+ s=mail; t=1797512936;
+ bh=9JAH4kQxKYdXLf4p2nU9kCRngm94tyyxMeazRouZqu0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=jad+kW4GXkOi/uqMNik0iwu5K5RdAoxftvR03pqlYbmVJqIrowzU0ugWvBRYGhNQN
- XsPSBJHceW2lYOLZe3fUteGWbvzntQ/+NerQ2kjRUCuOt0ze0iyYw2hRBFl61Z1KoG
- WZGqIFFzFOVsj/59L4WI0KlkhfcGbhfYt+I7poHvLbr8iRSrJOy6pZvXgUWnaD6fzq
- catGqBKxKA/e5LsZ3q4F3zgIDiqF6yMbt4biaVrvDFwSGmpQ824SsQje1Vem1TML0G
- 5RWLF4i5YrrzgTSIAITp8rSxuuG5xfAP71WES3x3i67H24uacrMYhAdgE2zsDkW/Uk
- CBW11GZpvFchQ==
+ b=hhA4h2+tp0GStWBzqM83aqhNUKX+AhZDQWAwXoVU1rc7AWMQuTG7B+n7GAkpnWZgK
+ jrqQ6KbQLiIIVZsGDcrmhMhYGhpPFR+ABysi9vo5k53z0a1uwzSFcsfxj1fazOV/iZ
+ oCDPVn1bfn1naPv9GQff6nbfIr1Cv0qJtWWAzyn/GXia1mbLXRCswnKyrjPD4Enb0B
+ Uxg05yS09a/q92kvsth6kQWKJ9VqfGkY6E+g1bF6nygPvWI4r0Q191TJcwq94O1VnL
+ n6XJI/zLPjh1KElESFxCsuOAFSciSvoL/lGMzEyNw3623QubQZ0UGAMMwxJSe6Bt9s
+ h/sqF/03nf6bw==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id B0BC617E0EA9;
- Thu, 17 Dec 2026 14:08:55 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 73B1F17E00B2;
+ Thu, 17 Dec 2026 14:08:56 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:51 +0200
-Subject: [PATCH v3 18/24] drm/tests: hdmi: Verify scrambler_needed computation
+Date: Thu, 17 Dec 2026 15:08:52 +0200
+Subject: [PATCH v3 19/24] drm/tests: hdmi: Add SPD InfoFrame vendor/product
+ coverage
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-18-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-19-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -67,52 +68,107 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Scrambling is only required when the TMDS character rate exceeds 340
-MHz, so the decision must be based on that rate rather than on the mode
-clock.  Add atomic-check tests on an HDMI 2.0 connector, for which the
-core infers scrambler support and a 600 MHz TMDS limit, covering:
+The vendor and product strings provided through struct
+drm_connector_hdmi_funcs end up in the SPD InfoFrame, whose fields are
+defined by the HDMI specification as fixed-size: 8 bytes for the vendor
+name and 16 bytes for the product description, padded with zeros and
+left without any trailing NUL when a name spans the whole field.
 
-- 1080p@60 CEA (148.5 MHz TMDS): scrambler_needed clear
-- 4K@60 RGB preferred mode (594 MHz TMDS): scrambler_needed set
-- 4K@60 YUV420 (297 MHz TMDS): scrambler_needed clear
-- 4K@30 RGB at 10 bpc (371.25 MHz TMDS): scrambler_needed set
-
-Also check that scrambler_needed is cleared when switching from a
-high-rate to a low-rate mode, instead of being carried over from the
-previous state.
+Add a connector variant implementing the SPD InfoFrame hooks, along with
+parametrized tests covering both the padded and the exact length cases.
+Check the names both in the connector state and in the packed InfoFrame
+passed to the .write_infoframe() hook, which is captured for that
+purpose.
 
 Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 390 +++++++++++++++++++++
- 1 file changed, 390 insertions(+)
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 167 ++++++++++++++++++++-
+ 1 file changed, 166 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index 3437a0a528c0..c2433c2db7db 100644
+index c2433c2db7db..325ad781b531 100644
 --- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
 +++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -216,6 +216,34 @@ static const struct drm_connector_hdmi_funcs reject_over_165mhz_connector_hdmi_f
- 	},
+@@ -38,6 +38,9 @@ struct drm_atomic_helper_connector_hdmi_priv {
+ 	size_t current_edid_len;
+ 
+ 	int hdmi_update_failures;
++
++	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
++	size_t spd_infoframe_len;
  };
  
-+static int accept_scrambler_enable(struct drm_connector *connector)
+ #define connector_to_priv(c) \
+@@ -3473,6 +3476,167 @@ static void drm_test_check_infoframes(struct kunit *test)
+ 	drm_modeset_acquire_fini(&ctx);
+ }
+ 
++struct drm_hdmi_spd_infoframe_test {
++	const char *name;
++	const char *vendor;
++	const char *product;
++	char expected_vendor[HDMI_SPD_INFOFRAME_VENDOR_LEN];
++	char expected_product[HDMI_SPD_INFOFRAME_PRODUCT_LEN];
++};
++
++static const struct drm_hdmi_spd_infoframe_test drm_hdmi_spd_infoframe_tests[] = {
++	{
++		.name = "shorter-than-field",
++		.vendor = "Vend",
++		.product = "Prod",
++		.expected_vendor = { 'V', 'e', 'n', 'd' },
++		.expected_product = { 'P', 'r', 'o', 'd' },
++	},
++	{
++		.name = "whole-field",
++		.vendor = "VendorVe",
++		.product = "ProductProductPr",
++		.expected_vendor = {
++			'V', 'e', 'n', 'd', 'o', 'r', 'V', 'e',
++		},
++		.expected_product = {
++			'P', 'r', 'o', 'd', 'u', 'c', 't',
++			'P', 'r', 'o', 'd', 'u', 'c', 't',
++			'P', 'r',
++		},
++	},
++};
++
++static void drm_hdmi_spd_infoframe_desc(const struct drm_hdmi_spd_infoframe_test *t,
++					char *desc)
 +{
++	strscpy(desc, t->name, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_spd_infoframe, drm_hdmi_spd_infoframe_tests,
++		  drm_hdmi_spd_infoframe_desc);
++
++static int capture_spd_write_infoframe(struct drm_connector *connector,
++				       const u8 *buffer, size_t len)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	if (len > sizeof(priv->spd_infoframe))
++		return -EINVAL;
++
++	memcpy(priv->spd_infoframe, buffer, len);
++	priv->spd_infoframe_len = len;
++
 +	return 0;
 +}
 +
-+static int accept_scrambler_disable(struct drm_connector *connector)
-+{
-+	return 0;
-+}
-+
-+static const struct drm_connector_hdmi_funcs scrambler_connector_hdmi_funcs = {
++/*
++ * The SPD InfoFrame is only generated for connectors implementing the
++ * related hooks, hence the SPD tests cannot rely on the plain dummy funcs.
++ */
++static const struct drm_connector_hdmi_funcs dummy_connector_hdmi_spd_funcs = {
 +	.vendor = "Vendor",
 +	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_2_0,
++	.supported_hdmi_ver = HDMI_VERSION_1_4,
 +	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
 +	.max_bpc = 8,
-+	.scrambler_enable = accept_scrambler_enable,
-+	.scrambler_disable = accept_scrambler_disable,
 +	.avi = {
 +		.clear_infoframe = accept_infoframe_clear_infoframe,
 +		.write_infoframe = accept_infoframe_write_infoframe,
@@ -121,387 +177,109 @@ index 3437a0a528c0..c2433c2db7db 100644
 +		.clear_infoframe = accept_infoframe_clear_infoframe,
 +		.write_infoframe = accept_infoframe_write_infoframe,
 +	},
++	.spd = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = capture_spd_write_infoframe,
++	},
 +};
 +
- static int dummy_connector_get_modes(struct drm_connector *connector)
++/*
++ * Test that the vendor and product names end up in the SPD InfoFrame padded
++ * with zeros, and without any trailing NUL when spanning the whole field,
++ * both in the connector state and in the packed buffer handed over to the
++ * driver.
++ */
++static void drm_test_check_spd_infoframe(struct kunit *test)
++{
++	const struct drm_hdmi_spd_infoframe_test *param = test->param_value;
++	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_spd_funcs;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	struct drm_connector_state *conn_state;
++	struct drm_display_mode *preferred;
++	struct hdmi_spd_infoframe *frame;
++	struct drm_connector *conn;
++	struct drm_device *drm;
++	struct drm_crtc *crtc;
++	const u8 *payload;
++	int ret;
++
++	hdmi_funcs.vendor = param->vendor;
++	hdmi_funcs.product = param->product;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&hdmi_funcs,
++				test_edid_hdmi_1080p_rgb_max_200mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	drm = &priv->drm;
++	crtc = priv->crtc;
++	conn = &priv->connector;
++
++	preferred = find_preferred_mode(conn);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++
++	drm_encoder_helper_add(&priv->encoder, &test_encoder_helper_funcs);
++
++	drm_modeset_acquire_init(&ctx, 0);
++
++retry_conn_enable:
++	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
++						     crtc, conn,
++						     preferred,
++						     &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_conn_enable;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, priv->hdmi_update_failures, 0);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++	KUNIT_ASSERT_TRUE(test, conn_state->hdmi.infoframes.spd.set);
++
++	frame = &conn_state->hdmi.infoframes.spd.data.spd;
++
++	KUNIT_EXPECT_MEMEQ(test, frame->vendor, param->expected_vendor,
++			   sizeof(frame->vendor));
++	KUNIT_EXPECT_MEMEQ(test, frame->product, param->expected_product,
++			   sizeof(frame->product));
++
++	KUNIT_ASSERT_EQ(test, priv->spd_infoframe_len, HDMI_INFOFRAME_SIZE(SPD));
++	KUNIT_EXPECT_EQ(test, priv->spd_infoframe[0], HDMI_INFOFRAME_TYPE_SPD);
++
++	payload = priv->spd_infoframe + HDMI_INFOFRAME_HEADER_SIZE;
++	KUNIT_EXPECT_MEMEQ(test, payload, param->expected_vendor,
++			   HDMI_SPD_INFOFRAME_VENDOR_LEN);
++	KUNIT_EXPECT_MEMEQ(test, payload + HDMI_SPD_INFOFRAME_VENDOR_LEN,
++			   param->expected_product,
++			   HDMI_SPD_INFOFRAME_PRODUCT_LEN);
++	KUNIT_EXPECT_EQ(test,
++			payload[HDMI_SPD_INFOFRAME_VENDOR_LEN +
++				HDMI_SPD_INFOFRAME_PRODUCT_LEN],
++			HDMI_SPD_SDI_PC);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
+ static int reject_infoframe_write_infoframe(struct drm_connector *connector,
+ 					    const u8 *buffer, size_t len)
  {
- 	struct drm_atomic_helper_connector_hdmi_priv *priv =
-@@ -2264,6 +2292,363 @@ static void drm_test_check_disable_connector(struct kunit *test)
+@@ -3946,9 +4110,10 @@ static void drm_test_check_reject_audio_infoframe(struct kunit *test)
  	drm_modeset_acquire_fini(&ctx);
  }
  
-+/*
-+ * Test that on an HDMI connector with source+sink scrambling support, driving
-+ * a sub-340 MHz CEA mode, we end up with scrambler_needed cleared.
-+ */
-+static void drm_test_check_scrambler_needed_low_rate(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *low_rate_mode;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	unsigned long long rate;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&scrambler_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, drm_connector_hdmi_scrambler_supported(conn));
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_TRUE(test, info->hdmi.scdc.supported);
-+	KUNIT_ASSERT_TRUE(test, info->hdmi.scdc.scrambling.supported);
-+
-+	low_rate_mode = drm_kunit_display_mode_from_cea_vic(test, drm, 16);
-+	KUNIT_ASSERT_NOT_NULL(test, low_rate_mode);
-+
-+	rate = drm_hdmi_compute_mode_clock(low_rate_mode, 8,
-+					   DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
-+						     low_rate_mode, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_LE(test, conn_state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that on an HDMI connector with source+sink scrambling support, driving
-+ * the 4K@60 RGB preferred mode (594 MHz TMDS, above the 340 MHz threshold),
-+ * we end up with scrambler_needed set.
-+ */
-+static void drm_test_check_scrambler_needed_high_rate(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	unsigned long long rate;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&scrambler_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, drm_connector_hdmi_scrambler_supported(conn));
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_TRUE(test, info->hdmi.scdc.supported);
-+	KUNIT_ASSERT_TRUE(test, info->hdmi.scdc.scrambling.supported);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 8,
-+					   DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
-+						     preferred, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_GT(test, conn_state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_TRUE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that on an HDMI connector with source+sink scrambling support, driving
-+ * the 4K@60 preferred mode with a YUV420 output format (297 MHz TMDS), we end
-+ * up with scrambler_needed cleared.
-+ */
-+static void drm_test_check_scrambler_needed_yuv420(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = scrambler_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_atomic_commit *state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420);
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, drm_connector_hdmi_scrambler_supported(conn));
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_TRUE(test, info->hdmi.scdc.supported);
-+	KUNIT_ASSERT_TRUE(test, info->hdmi.scdc.scrambling.supported);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_ASSERT_TRUE(test, drm_mode_is_420_also(&conn->display_info, preferred));
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
-+						     preferred, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format,
-+			DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_GT(test, conn_state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_TRUE(test, conn_state->hdmi.scrambler_needed);
-+
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+
-+retry_conn_state:
-+	conn_state = drm_atomic_get_connector_state(state, conn);
-+	if (PTR_ERR(conn_state) == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_state;
-+	}
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, conn_state);
-+
-+	conn_state->color_format = DRM_CONNECTOR_COLOR_FORMAT_YCBCR420;
-+
-+	ret = drm_atomic_commit(state);
-+	if (ret == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_state;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format,
-+			DRM_OUTPUT_COLOR_FORMAT_YCBCR420);
-+	KUNIT_EXPECT_LE(test, conn_state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that on an HDMI connector with source+sink scrambling support, driving
-+ * a 4K@30 mode (297 MHz TMDS at 8 bpc) with 10 bpc RGB (371.25 MHz TMDS), we
-+ * end up with scrambler_needed set, i.e. the decision accounts for the bpc.
-+ */
-+static void drm_test_check_scrambler_needed_deep_color(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = scrambler_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_mode *mode;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	unsigned long long rate;
-+	int ret;
-+
-+	hdmi_funcs.max_bpc = 10;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+
-+	mode = drm_kunit_display_mode_from_cea_vic(test, drm, 95);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+
-+	rate = drm_hdmi_compute_mode_clock(mode, 8, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LE(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	rate = drm_hdmi_compute_mode_clock(mode, 10, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
-+						     mode, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 10);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format,
-+			DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_GT(test, conn_state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_TRUE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that on an HDMI connector with source+sink scrambling support,
-+ * switching from the 4K@60 RGB preferred mode (594 MHz TMDS) to a 1080p@60
-+ * CEA mode (148.5 MHz TMDS), we end up with scrambler_needed cleared.
-+ */
-+static void drm_test_check_scrambler_needed_cleared(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_display_mode *low_rate_mode;
-+	struct drm_display_mode *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	unsigned long long rate;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&scrambler_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 8,
-+					   DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	low_rate_mode = drm_kunit_display_mode_from_cea_vic(test, drm, 16);
-+	KUNIT_ASSERT_NOT_NULL(test, low_rate_mode);
-+
-+	rate = drm_hdmi_compute_mode_clock(low_rate_mode, 8,
-+					   DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LE(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
-+						     preferred, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	KUNIT_EXPECT_GT(test, conn->state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_ASSERT_TRUE(test, conn->state->hdmi.scrambler_needed);
-+
-+retry_conn_low_rate:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm, crtc, conn,
-+						     low_rate_mode, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_low_rate;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	KUNIT_EXPECT_LE(test, conn->state->hdmi.tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_FALSE(test, conn->state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
- struct color_format_test_param {
- 	enum drm_connector_color_format fmt;
- 	enum drm_output_color_format expected;
-@@ -2534,6 +2919,11 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_check_tests[] = {
- 	KUNIT_CASE(drm_test_check_tmds_char_rate_rgb_8bpc),
- 	KUNIT_CASE(drm_test_check_tmds_char_rate_rgb_10bpc),
- 	KUNIT_CASE(drm_test_check_tmds_char_rate_rgb_12bpc),
-+	KUNIT_CASE(drm_test_check_scrambler_needed_low_rate),
-+	KUNIT_CASE(drm_test_check_scrambler_needed_high_rate),
-+	KUNIT_CASE(drm_test_check_scrambler_needed_yuv420),
-+	KUNIT_CASE(drm_test_check_scrambler_needed_deep_color),
-+	KUNIT_CASE(drm_test_check_scrambler_needed_cleared),
- 	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format,
- 			 check_hdmi_color_format_gen_params),
- 	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format_420_only,
+-
+ static struct kunit_case drm_atomic_helper_connector_hdmi_infoframes_tests[] = {
+ 	KUNIT_CASE(drm_test_check_infoframes),
++	KUNIT_CASE_PARAM(drm_test_check_spd_infoframe,
++			 drm_hdmi_spd_infoframe_gen_params),
+ 	KUNIT_CASE(drm_test_check_reject_avi_infoframe),
+ 	KUNIT_CASE(drm_test_check_reject_hdr_infoframe_bpc_8),
+ 	KUNIT_CASE(drm_test_check_reject_hdr_infoframe_bpc_10),
 
 -- 
 2.56.0
