@@ -2,59 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB032606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8393E606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U/JQOTFZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3363510E850;
-	Thu, 17 Dec 2026 12:51:53 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA01C113001
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:51:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7CC6843F20;
- Thu, 17 Dec 2026 12:51:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487B71F00936;
- Thu, 17 Dec 2026 12:51:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797511906;
- bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=L5jpuRlJDxtE5Ip39xr6RozZ72NMnku47Hj272JAstRX0dj2VgvwSgdI/1hXAEJQ8
- C3WqnwJWYLw7lfxMlkqneX+GT2JMl/FGKW10h8g2R/dFstcXDUdmZ/Sux3PzEADO0A
- hoeqsTu8iG/G41rSd3QoFVKmNTMVOK9cf6ZxkiG7iB8uY9gKG3H1obU+OhyXsfQIBV
- xp/X6xiejogRFCZs9nsXW+nqoLOQiPHeZpy+Vho0svVrNDanbiB4cqImt/KijLdqzM
- elVHC1zCHvqU0LAFdIFlqx450n50thiPxTxBxKM01CmzfBX+NY+fzLvzM7YqJIwt4K
- WSsv4ltXdyxPQ==
-Date: Thu, 17 Dec 2026 12:51:39 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
- Kiran Gunda <quic_kgunda@quicinc.com>,
- Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- mfd@lists.linux.dev
-Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
- restarts to ten per second
-Message-ID: <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
-References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
- <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id BF9BC10E435;
+	Thu, 17 Dec 2026 12:54:26 +0000 (UTC)
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C267410E435;
+ Thu, 17 Dec 2026 12:54:19 +0000 (UTC)
+Received: from smtp202.mailbox.org (smtp202.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::202])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqrMX5BnGzKqc1;
+ Thu, 17 Dec 2026 13:54:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1797512056; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
+ b=U/JQOTFZmPXZMrp1y3qHPbE3u64UweS9uQEyqUgelwJn6IC1SffgfimvL8coeiI9eDv0wp
+ MZOxOmovTW7w++CcWAQsJnHKP2YrZ8jKrJK8VZvW0HzXLqIwALYDOxP8eZHYOrjHCm4x+e
+ BZKXQ69qkRqHRbpR6FwcC4NgwYVgQCJPrVsq1Ucnsx+mnTR63GUIklq/iiyvPK16i7ClUO
+ wut8v084lf8zY2BBnyY7mj5KqqPeLmpulwbLgIeTBf6nE4rzeW1U4w8ZsvNQsM/8+47fpc
+ RQMnK8UvROjWh0qbSGosI/Zse8Q/wCGtpNjtC16v2acXvybCYoIvUvTkH0mpmQ==
+Message-ID: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
+ teardown
+From: Philipp Stanner <phasta@mailbox.org>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
+ <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
+ Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Boris Brezillon
+ <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
+ <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+Date: Thu, 17 Dec 2026 13:54:11 +0100
+In-Reply-To: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+ <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="nQkUqiSuk1efJBiM"
-Content-Disposition: inline
-In-Reply-To: <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
-X-Cookie: You are magnetic in your bearing.
+X-MBO-RS-ID: 64f79b2958a0e3ad949
+X-MBO-RS-META: mzhajh4d7xwtjkdhsucc55pn7jziss5s
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,48 +68,154 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
+> a single atomic register does not a mutual exclusion primitive
+> make.
 
---nQkUqiSuk1efJBiM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hm, what does that mean?
 
-On Thu, Dec 17, 2026 at 12:08:58PM +0200, Dmitry Baryshkov wrote:
-> The short-circuit handler is meant to restart the module up to ten
-> times within a second and keep the outputs off after that. However the
-> window start is moved to the time of every fault, so the handler only
-> looks at the gap since the previous fault: occasional faults coming
-> less than a second apart, e.g. one every 0.8s, never reset the counter
-> and eventually turn the outputs off for good. On top of that the limit
-> is checked with a '>' before the counter is incremented, allowing
-> eleven restarts.
+> The effect of this is that work_run_job and work_free_job could re-queue
+> each other. More pressingly, work_tdr could restart the wqueue entirely,
+> as it might trigger a drm scheduler reset. This means that during
+> drm_sched_fini, a late running timeout job could re-start the work
+
+s/timeout/timedout
+
+Important little difference :)
+
+Or maybe better "timewout worker"?
+
+> queue, queue jobs, and cause a null pointer dereference on sched_rq in
+> the work function.
 >=20
-> Start the window at the first fault only and stop at ten restarts.
+> To fix this, use SRCU as a handy way to define a critical section during
+> wqueue_start which teardown can synchronise with. pause_submit is
+> replaced with a "running" atomic, which can emulate both the old (but
+> busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
+> teardown flag during drm_sched_fini.
 
-This looks like a random fix that's mixed in with this series for some
-reason, is there a dependency I'm missing?
+I would cut the "emulate" wording. It's a more robust replacement for
+the old mechanism.
 
---nQkUqiSuk1efJBiM
-Content-Type: application/pgp-signature; name="signature.asc"
+> To initialise the SRCU, the drm_sched_init function is lightly
+> refactored. Doing a debug print during -ENOMEM is generally agreed to be
+> not very useful as the print itself will also be unable to allocate, so
+> it's removed altogether.
 
------BEGIN PGP SIGNATURE-----
+The print tries allocate?? O=C3=B4
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj2toACgkQJNaLcl1U
-h9Bczgf/RbIWqj42fc+xLCE3puhwSAq0jAVelWopoWybNS1woPvUmdyi1iA4B04J
-CpCq+ADY8zSPFGmDg4JlWJbJLGXm++iDae2qDv2KiZHzU4Ozm82Ts7nJo7p3c9Aw
-bQTykb9gcxFYFWlNM/hm6dWxDNd2FpC8MD3enk35cpCJlpn4CZ+LwX18tktF8PXI
-ZMGrKDzqIQ02bSexKDYHfVk2F9FxIx2DIQo7BJvW88R4Cf7h+WbMqr9Ll8P88j+x
-F/lbDL6de8x8y+u7o50bMguuuh5GQWBgJA0CRSyzGtqx6PHN8rdrWSuZUVw7JJAk
-4+DuXgI9ryEt8M2ltJf4Ntrt4A4bDQ==
-=muPf
------END PGP SIGNATURE-----
+Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
+these in the past.
 
---nQkUqiSuk1efJBiM--
+>=20
+> @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sch=
+ed)
+> =C2=A0{
+> =C2=A0	int i;
+> =C2=A0
+> +	atomic_set(&sched->running, -1);
+
+The semantic meaning of -1 did not get clear to me.
+
+What do you need the third state for? Shouldn't true and false be
+sufficient?
+
+> +	/* Wait for all concurrent starts that haven't seen the teardown flag *=
+/
+> +	synchronize_srcu(&sched->srcu);
+
+I think the comment would be unnecessary if 'srcu' had a better name.
+'is_running_srcu_syncer' or sth, and running -> is_running?
+
+
+> =C2=A0	drm_sched_wqueue_stop(sched);
+> =C2=A0
+> =C2=A0	/* Wakeup everyone stuck in drm_sched_entity_flush for this schedu=
+ler */
+> =C2=A0	wake_up_all(&sched->job_scheduled);
+> =C2=A0
+> =C2=A0	/* Confirm no work left behind accessing device structures */
+> -	cancel_delayed_work_sync(&sched->work_tdr);
+> +	disable_delayed_work_sync(&sched->work_tdr);
+
+Is that change for performance reasons? Has the comment above to be
+adjusted?
+
+>=20
+> @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+> =C2=A0 */
+> =C2=A0void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	WRITE_ONCE(sched->pause_submit, true);
+> -	cancel_work_sync(&sched->work_run_job);
+> -	cancel_work_sync(&sched->work_free_job);
+> +	int ret;
+> +
+> +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
+> +	if (!ret)
+> +		return;
+> +
+> +	disable_work_sync(&sched->work_run_job);
+> +	disable_work_sync(&sched->work_free_job);
+
+In JobQueue we do a synchronize_srcu() here to ensure that everyone has
+seen the update. Only this way you know that all workers have really
+stopped once this function returns. Why is that not done here?
+
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> =C2=A0
+> @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> =C2=A0 */
+> =C2=A0void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	WRITE_ONCE(sched->pause_submit, false);
+> -	queue_work(sched->submit_wq, &sched->work_run_job);
+> -	queue_work(sched->submit_wq, &sched->work_free_job);
+> +	guard(srcu)(&sched->srcu);
+
+What does the guard achieve here?
+
+> +
+> +	if (atomic_cmpxchg(&sched->running, 0, 1))
+> +		return;
+> +
+> +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
+> +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
+
+If you unconditionally queue the workers, as we used to do, then they
+will always see the flag in the right state. workqueue ensures
+ordering.
+
+Right?
+
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_start);
+> =C2=A0
+> @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
+> =C2=A0 */
+> =C2=A0bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	return READ_ONCE(sched->pause_submit);
+> +	return !atomic_read(&sched->running);
+
+So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
+true", aren't they?
+
+
+
+
+But in general we're going to the right direction here, thx for working on =
+it
+
+
+Philipp
