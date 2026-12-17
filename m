@@ -2,61 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1260A606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551FF606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I7a3WX5h
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=TPeZjO13
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77E21113053;
-	Thu, 17 Dec 2026 13:13:11 +0000 (UTC)
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
- [210.118.77.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3318E113053
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:13:05 +0000 (UTC)
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
- by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261217131303euoutp027d623da8f9cd4e4289f4163fd1ab31f7~yDLeNwINX2956829568euoutp02s
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:13:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
- 20261217131303euoutp027d623da8f9cd4e4289f4163fd1ab31f7~yDLeNwINX2956829568euoutp02s
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC9EC113054;
+	Thu, 17 Dec 2026 13:15:53 +0000 (UTC)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com
+ [210.118.77.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8E082113054
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:15:46 +0000 (UTC)
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261217131545euoutp01f0a973c55faeff083a183415029a5bf1~yDN0ZHHTC0942909429euoutp01E
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:15:45 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261217131545euoutp01f0a973c55faeff083a183415029a5bf1~yDN0ZHHTC0942909429euoutp01E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1797513183;
- bh=i1oFa74CrT3ZUSlIfEIw/xdq3YOqSuONcOFEKNB9YG0=;
- h=From:To:Cc:Subject:Date:References:From;
- b=I7a3WX5hChhqHHSsX3E6uLRY+j+1iqUdSM9PQAjetqQ/hPCrlfikkryzITgJyx1Hx
- wZ87x962kdVftjO7ntHLiQBPgB5pi+SiVUh2c+C+oSdfKzVbSIi6VGKas4EwMAMMhN
- 00RTa5TxwqEIntu0ontzM1vy7Sccsp1XVlZLFlzg=
+ s=mail20170921; t=1797513345;
+ bh=HPUj+7lhuoIoTgHkwwkudrePQxtxZW5xdYEUVbJmca0=;
+ h=Date:Subject:From:To:Cc:In-Reply-To:References:From;
+ b=TPeZjO13yOBWwtftVsFgeLMhBMxoyGj21u4oCpoLgxr1iaDDhAYucH9hwlur/NP2v
+ zZRbxT/GSZAbQiZbmfZuhJDAl2ucAwgPL/7DL1dB19AmpjuHtT6Si0R+cgx7vhRuNh
+ V4qiil+ovKlkHPwCaRxYPQOLln1OFIqPYM26E03Y=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
- eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
- 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3~yDLd3funR0914409144eucas1p1g;
- Thu, 17 Dec 2026 13:13:03 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217131544eucas1p2ab2410c960751570bdc1d229b50dd9d2~yDN0JRoHg1456614566eucas1p2h;
+ Thu, 17 Dec 2026 13:15:44 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
  eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
- 20261217131302eusmtip281150eb3479cec29cf3591060463f488~yDLdR0UCh1186211862eusmtip2t;
- Thu, 17 Dec 2026 13:13:02 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Inki Dae
- <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, Andrzej
- Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
- Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Maxime Ripard <mripard@kernel.org>
-Subject: [PATCH] drm/exynos: dsi: Add the component from the DSI host attach
- hook
-Date: Thu, 17 Dec 2026 14:12:56 +0100
-Message-ID: <20261217131257.2270956-1-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
+ 20261217131544eusmtip2720c9a559bd66d4b06f97f98c7575ff8~yDNzu4mnP1629016290eusmtip2e;
+ Thu, 17 Dec 2026 13:15:44 +0000 (GMT)
+Message-ID: <478755e8-bd5c-4948-b7bf-893659638117@samsung.com>
+Date: Thu, 17 Dec 2026 14:15:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] drm/panel: Create connector state in
+ panel_bridge_attach() when missing
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, Neil Armstrong
+ <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
+ <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Jagan Teki <jagan@amarulasolutions.com>
+Content-Language: en-US
+In-Reply-To: <fdeebd33-1388-4702-9ed6-0073115570d7@samsung.com>
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3
+X-CMS-MailID: 20261217131544eucas1p2ab2410c960751570bdc1d229b50dd9d2
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3
+X-RootMTR: 20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4
 X-EPHeader: CA
-X-CMS-RootMailID: 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3
-References: <CGME20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3@eucas1p1.samsung.com>
+X-CMS-RootMailID: 20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4
+References: <CGME20261210142651eucas1p16fcde34fa37cf060a398af4293a283b4@eucas1p1.samsung.com>
+ <20261210142645.374219-1-m.szyprowski@samsung.com> <axq-LARQE7pal48N@houat>
+ <e3260ebe-e469-4aab-b003-c4a858762d26@samsung.com> <ax_zOgxXKQbFDkx4@houat>
+ <fdeebd33-1388-4702-9ed6-0073115570d7@samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,183 +72,92 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Register the MIPI-DSI host from the probe function and add the component
-to the DRM master only once a downstream panel or bridge has attached to
-the host, as described in the "special care dsi" section of drm_bridge.c
-and done by vc4_dsi. The bind hook then initializes the encoder and
-attaches the whole bridge chain, so the downstream device is always known
-and attached before the DRM device is registered.
+On 14.12.2026 17:20, Marek Szyprowski wrote:
+> On 14.12.2026 14:53, Maxime Ripard wrote:
+>> On Thu, Dec 10, 2026 at 04:55:32PM +0100, Marek Szyprowski wrote:
+>>> On 10.12.2026 16:00, Maxime Ripard wrote:
+>>>> On Thu, Dec 10, 2026 at 03:26:44PM +0100, Marek Szyprowski wrote:
+>>>>> panel_bridge_attach() only initialized the connector state when the DRM
+>>>>> device was already registered, relying on the driver's initial state
+>>>>> setup (drm_mode_config_reset() or drm_mode_config_create_initial_state())
+>>>>> to do it otherwise. That is not enough if the attach, which is called from
+>>>>> the panel driver's probe, runs after the initial state was created but
+>>>>> before drm_dev_register() has set the registered flag. The connector then
+>>>>> has no state at all.
+>>>>>
+>>>>> This race happens rarely on Exynos4412 based Trats2 board. The connector
+>>>>> state stays NULL, which triggers a WARN in
+>>>>> drm_atomic_helper_connector_duplicate_state() from fbcon, and later
+>>>>> makes userspace (i.e. modetest) crash the kernel with a NULL pointer
+>>>>> dereference in drm_atomic_connector_get_property(). Adding a delay
+>>>>> between the initial state creation and drm_dev_register() makes it
+>>>>> reproducible on every boot.
+>>>> That sounds like we should address the source of this instability then.
+>>>> If the state was never created then we would have a 100% crash case but
+>>>> the race you're describing suggests that there's another issue going
+>>>> on.
+>>>>
+>>>> I also think, and this might or might not be related to your issue, that
+>>>> we should call private_obj_init before running the attach so that
+>>>> bridges are always attached with a state.
+>>> The state isn't never created, only in one of three orderings. The attach
+>>> comes from the panel driver's probe, which runs concurrently with
+>>> exynos_drm_bind().
+>> I assume both are compiled as drivers then? Which panel are we talking about?
+>>
+>>> If it runs before drm_mode_config_create_initial_state(), that call
+>>> creates the state. If it runs after drm_dev_register(),
+>>> panel_bridge_attach() creates it (registered is 1).
+>> Why would a panel driver registration run after drm_dev_register() ?
+>> Every LVDS/DSI controller I can think of waits for their panel to be
+>> available before moving forward and component_bind_all() would wait for
+>> each component to be there, panel included.
+>>
+>> And the bridge should be attached in your bind hook, not when a DSI
+>> device is attached.
+> The thing attached to the DSIM isn't necessarily a panel: on Exynos5250 
+> Arndale it's a Toshiba TC358764 DSI-to-LVDS bridge with the panel behind
+> it, on Trats2 it's an S6E8AA0 DSI panel and on TM2E it is S6E3HF2 DSI
+> panel.
+>
+> In both cases samsung_dsim_host_attach() runs from the next device's DSI
+> attach, not from the bind hook. That device is a mipi_dsi_device (not a
+> component), so component_bind_all() doesn't wait for it, and it can probe
+> at any time after exynos_dsi_bind() has registered the DSI host (for example
+> when its module is loaded, as on my test setup). The attach also needs two
+> things that exist only at that point: the drm_device (drm_bridge_attach()
+> uses encoder->dev, set up in exynos_dsi_bind()) and the DSI parameters
+> (lanes, format, mode_flags), which come from the next device's
+> mipi_dsi_attach().
+>
+> That has been the case since beginning of the Exynos DSI driver and the
+> conversion to the Samsung DSIM bridge (see 34263c1b1593 and 934aef885f9d)
+> did not change that design, but it changed a timing a bit, so the bug
+> the $subject patch fixes is a bit more exposed.
+Exynos DSI code predates vc4_dsi and recommendation in 
+Documentation/gpu/drm-kms-helpers.rst: Special Care with MIPI-DSI bridges,
+that's why it used such design.
 
-Until now the host was registered from the bind hook and the bridge chain
-was attached from the host attach hook, which runs whenever the
-downstream device probes, for example when its module gets loaded. That
-could happen at any point after the bind, including between the creation
-of the initial KMS state and drm_dev_register(). Together with the panel
-bridge only creating the connector state if the DRM device is already
-registered, this left the connector without a state.
+I've played a bit with the Exynos DSI driver code and indeed it is quite easy
+to rework it to match the preferred design described in the mentioned document.
 
-The DSI parameters are now stored in the host attach hook, before the
-component can be bound. The hotplug event sent from attach and detach is
-not needed any more: removing the downstream device removes the component
-and with it the DRM device.
 
-This changes when the Exynos DRM device is created: it now waits for the
-downstream device of every enabled DSI host to attach, so a missing panel
-driver delays or prevents the whole device, including other outputs such
-as HDMI.
+Here it is:
+https://lore.kernel.org/all/20261217131257.2270956-1-m.szyprowski@samsung.com/
 
-Suggested-by: Maxime Ripard <mripard@kernel.org>
-Link: https://lore.kernel.org/all/ax_zOgxXKQbFDkx4@houat/
-Closes: https://lore.kernel.org/all/20261210142645.374219-1-m.szyprowski@samsung.com/
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
-This patch has been developed with an aid of LLM under my supervision.
-It has been tested on real Trats, Trats2, Arndale and TM2e boards.
+However the $subject patch is still valid and fixes the real issue on Exynos
+boards until that rework is applied. It would be also a good candidate for
+backporting to stable.
 
 Best regards
+-- 
 Marek Szyprowski, PhD
 Samsung R&D Institute Poland
----
- drivers/gpu/drm/exynos/exynos_drm_dsi.c | 85 ++++++++++++-------------
- 1 file changed, 41 insertions(+), 44 deletions(-)
-
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_dsi.c b/drivers/gpu/drm/exynos/exynos_drm_dsi.c
-index b4d06cac20cb..55eb95c3c65a 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_dsi.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_dsi.c
-@@ -37,44 +37,6 @@ static irqreturn_t exynos_dsi_te_irq_handler(struct samsung_dsim *dsim)
- 	return IRQ_HANDLED;
- }
- 
--static int exynos_dsi_host_attach(struct samsung_dsim *dsim,
--				  struct mipi_dsi_device *device)
--{
--	struct exynos_dsi *dsi = dsim->priv;
--	struct drm_encoder *encoder = &dsi->encoder;
--	struct drm_device *drm = encoder->dev;
--
--	drm_bridge_attach(encoder, &dsim->bridge,
--			  list_first_entry_or_null(&encoder->bridge_chain,
--						   struct drm_bridge,
--						   chain_node), 0);
--
--	mutex_lock(&drm->mode_config.mutex);
--
--	dsim->lanes = device->lanes;
--	dsim->format = device->format;
--	dsim->mode_flags = device->mode_flags;
--	exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_LCD)->i80_mode =
--			!(dsim->mode_flags & MIPI_DSI_MODE_VIDEO);
--
--	mutex_unlock(&drm->mode_config.mutex);
--
--	if (drm->mode_config.poll_enabled)
--		drm_kms_helper_hotplug_event(drm);
--
--	return 0;
--}
--
--static void exynos_dsi_host_detach(struct samsung_dsim *dsim,
--				   struct mipi_dsi_device *device)
--{
--	struct exynos_dsi *dsi = dsim->priv;
--	struct drm_device *drm = dsi->encoder.dev;
--
--	if (drm->mode_config.poll_enabled)
--		drm_kms_helper_hotplug_event(drm);
--}
--
- static int exynos_dsi_bind(struct device *dev, struct device *master, void *data)
- {
- 	struct samsung_dsim *dsim = dev_get_drvdata(dev);
-@@ -90,9 +52,29 @@ static int exynos_dsi_bind(struct device *dev, struct device *master, void *data
- 
- 	ret = exynos_drm_set_possible_crtcs(encoder, EXYNOS_DISPLAY_TYPE_LCD);
- 	if (ret < 0)
--		return ret;
-+		goto err_encoder_cleanup;
- 
--	return mipi_dsi_host_register(&dsim->dsi_host);
-+	exynos_drm_crtc_get_by_type(drm_dev, EXYNOS_DISPLAY_TYPE_LCD)->i80_mode =
-+			!(dsim->mode_flags & MIPI_DSI_MODE_VIDEO);
-+
-+	/*
-+	 * The component is added only once the downstream panel or bridge is
-+	 * attached to the DSI host, so the whole bridge chain can be attached
-+	 * here.
-+	 */
-+	ret = drm_bridge_attach(encoder, &dsim->bridge,
-+				list_first_entry_or_null(&encoder->bridge_chain,
-+							 struct drm_bridge,
-+							 chain_node), 0);
-+	if (ret)
-+		goto err_encoder_cleanup;
-+
-+	return 0;
-+
-+err_encoder_cleanup:
-+	drm_encoder_cleanup(encoder);
-+
-+	return ret;
- }
- 
- static void exynos_dsi_unbind(struct device *dev, struct device *master, void *data)
-@@ -100,8 +82,6 @@ static void exynos_dsi_unbind(struct device *dev, struct device *master, void *d
- 	struct samsung_dsim *dsim = dev_get_drvdata(dev);
- 
- 	dsim->bridge.funcs->atomic_disable(&dsim->bridge, NULL);
--
--	mipi_dsi_host_unregister(&dsim->dsi_host);
- }
- 
- static const struct component_ops exynos_dsi_component_ops = {
-@@ -109,6 +89,23 @@ static const struct component_ops exynos_dsi_component_ops = {
- 	.unbind	= exynos_dsi_unbind,
- };
- 
-+static int exynos_dsi_host_attach(struct samsung_dsim *dsim,
-+				  struct mipi_dsi_device *device)
-+{
-+	/* The DSI parameters have to be known when the component gets bound. */
-+	dsim->lanes = device->lanes;
-+	dsim->format = device->format;
-+	dsim->mode_flags = device->mode_flags;
-+
-+	return component_add(dsim->dev, &exynos_dsi_component_ops);
-+}
-+
-+static void exynos_dsi_host_detach(struct samsung_dsim *dsim,
-+				   struct mipi_dsi_device *device)
-+{
-+	component_del(dsim->dev, &exynos_dsi_component_ops);
-+}
-+
- static int exynos_dsi_register_host(struct samsung_dsim *dsim)
- {
- 	struct exynos_dsi *dsi;
-@@ -120,12 +117,12 @@ static int exynos_dsi_register_host(struct samsung_dsim *dsim)
- 	dsim->priv = dsi;
- 	dsim->bridge.pre_enable_prev_first = true;
- 
--	return component_add(dsim->dev, &exynos_dsi_component_ops);
-+	return mipi_dsi_host_register(&dsim->dsi_host);
- }
- 
- static void exynos_dsi_unregister_host(struct samsung_dsim *dsim)
- {
--	component_del(dsim->dev, &exynos_dsi_component_ops);
-+	mipi_dsi_host_unregister(&dsim->dsi_host);
- }
- 
- static const struct samsung_dsim_host_ops exynos_dsi_exynos_host_ops = {
--- 
-2.43.0
 
