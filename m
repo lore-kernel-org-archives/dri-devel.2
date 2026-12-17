@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E73606A320
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BC6606A321
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROEaDOFQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C2DCA10E4C6;
-	Thu, 17 Dec 2026 05:48:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1FDB710E4D2;
+	Thu, 17 Dec 2026 05:48:15 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 72BB510E4D2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A5DF110E4D2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E8B4F61FA9;
- Thu, 17 Dec 2026 05:47:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23D01F01568;
- Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 27F0261FA5;
+ Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16EA61F0156C;
+ Thu, 17 Dec 2026 05:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486470;
- bh=oNaI+SuETvGkGa8VGu6LvdW9FKIaQewLpIuh6JO6G0A=;
+ s=k20260515; t=1797486476;
+ bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ROEaDOFQiXKpACUHeJa7oXYLdqD1jUCvrhcwFD8knOmOgybgm5xULfAyemzChtEKD
- AXm3PWcJuoB8Wea82zPVDzr+Zk1WJeCYBoVK+ajiIg/WDvAA6q3VwAsSIzLqGJHbJI
- Ny8UEQbRQQeZSXFQKiax/myB9QSgSABFUh5ipEvURfNhxjxhXIeE/+YCKFLQ2sBRPX
- k16b7Lklwpr2AFvNE4lFQsBUDwt6IwND6Cc6zJAU0XbBrLMwgc0qqryXm4sWqEVyjH
- Tk0wLpEhTscYvWEsCnuWrWlGBiaQ2dlVfRF2Bh4RnPcwe/56lm6p7+0IcMNoiRLa1R
- IEj4bByOl3rMg==
-Message-ID: <sashiko-outbox-274536@kernel.org>
+ b=DTOrTvgvDgdCvGIJ7Hx/3j+iEU58oMetjMJHdqSeZMSve1ev4wi0b15Ki5X+K6RGq
+ C8jee5r9sXYREeBO4TPOCCcMsKcnw44lcFad2ZTdimr20PhrPrFuo0s3LTGQzs6MwI
+ H2YzmiPakxfwhz5LRuX19SqmkU97qO45VnrTj3Ixusewo/nPPkpWLD6P8/84mbsy6p
+ x8eRM2lRXXX8HXzC2s/4uyY3aM7VRLSQhrTjqNfLT30K3rvNLsy9uCQEcW2bBPUiwr
+ H2Ok6qIDW6xukHlJl7nvqPQx+7d085jF8wjcITFSjb69yeGzUJ3ggrJoraFlIhWIyt
+ QQNhN9MWiLe5g==
+Message-ID: <sashiko-outbox-274541@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 10/37] mm: Document zeroing by
- set_memory_decrypted() and update the fallback
+Subject: Re: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
+ alloc_cc_shared
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>, 
@@ -59,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-11-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-16-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-11-aneesh.kumar@kernel.org>
+ <20261216053807.127524-16-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:48 +0000
+Date: Thu, 17 Dec 2026 05:47:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,67 +88,59 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: stale no-op and arm64 notes in kernel-page-tables.rst
+- [Low] virt: tdx-guest: power-of-two over-allocation in
+  alloc_quote_buf()
 --
 
-commit 5f3f82d7eb675de7408ad0c1862ea41635d549de
+commit 1f7f2500e937a19e08261db6a1442414f4f8f82a
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-mm: Document zeroing by set_memory_decrypted() and update the fallback
+virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
 
-This commit updates the kernel-doc comment in include/linux/set_memory.h to
-state that set_memory_decrypted() clears the range even when no encryption
-change is needed, and makes the generic fallback zero the memory with
-memset().
+This commit replaces alloc_pages_exact()/free_pages_exact() and manual
+set_memory_decrypted()/set_memory_encrypted() calls for the TDX guest quote
+buffer with alloc_cc_shared() and free_cc_shared().
 
-> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-> index 27c32fbabfec9..43ab0d62b87e4 100644
-> --- a/include/linux/set_memory.h
-> +++ b/include/linux/set_memory.h
-
-[ ... ]
-
-> @@ -21,7 +25,8 @@
->   *
->   * When an architecture does not implement these APIs they succeed witho=
-ut
->   * doing anything, so a return value of 0 does not mean that the permiss=
-ions
-> - * were actually changed.
-> + * were actually changed. set_memory_decrypted() also clears the range,
-> + * including when no encryption change is needed.
->   *
->   * Callers that depend on the permissions being applied must ensure that=
- the
->   * architecture supports the required operation for the target addresses=
-. The
+> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/=
+tdx-guest/tdx-guest.c
+> index 11d741da3b35f..a7c1cf71f7a6a 100644
+> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
+> +++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
 
 [ ... ]
 
-> @@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long =
-addr, int numpages)
-> =20
->  static inline int set_memory_decrypted(unsigned long addr, int numpages)
+>  static struct tdx_quote_buf *alloc_quote_buf(void)
 >  {
-> +	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
->  	return 0;
+> -	size_t alloc_size =3D PAGE_ALIGN(get_quote_buf_size());
+> -	struct tdx_quote_buf *buf;
+> -	unsigned int count;
+> -
+> -	count =3D alloc_size >> PAGE_SHIFT;
+> -
+> -	buf =3D alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
+> -	if (!buf)
+> -		return NULL;
+> -
+> -	if (set_memory_decrypted((unsigned long)buf, count))
+> -		return NULL;
+> -
+> -	return buf;
+> +	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
 >  }
->  #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
 
 [Severity: Low]
-Should Documentation/mm/kernel-page-tables.rst be updated alongside
-include/linux/set_memory.h?
+Can switching from alloc_pages_exact() to alloc_cc_shared() permanently pin
+nearly twice as much shared memory for the quote buffer?
 
-The "Unimplemented APIs silently succeed" section still states that the
-generic stubs in include/linux/set_memory.h return 0 without doing any work,
-which now contradicts set_memory_decrypted() zeroing the range.
+When tdx_get_max_quote_size() reports a power-of-two size such as 128 KiB,
+get_quote_buf_size() adds the 24-byte struct tdx_quote_buf header, pushing
+the request just past a power-of-two boundary.
 
-Its arm64 section also still states that the memory encryption helpers are
-effective only when the kernel runs as a confidential guest, whereas
-set_memory_decrypted() in arch/arm64/mm/mem_encrypt.c (updated in commit
-"arm64: Zero memory during private-to-shared transitions") now clears the
-range even when crypt_ops is NULL.
+Unlike alloc_pages_exact(), alloc_cc_shared() rounds up to a compound order
+and retains the unused tail pages until module unload.  That converts and
+pins 256 KiB instead of 132 KiB, even though tdx_report_new_locked() only
+passes PAGE_ALIGN(quote_buf_size) to tdx_hcall_get_quote().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D10
+24-1-aneesh.kumar@kernel.org?part=3D15
