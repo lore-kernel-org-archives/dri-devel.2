@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18217606A322
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F891606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T03joprB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu2591He
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A0EC1122D3;
-	Thu, 17 Dec 2026 05:53:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49FDE1126A7;
+	Thu, 17 Dec 2026 05:53:50 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B0C6112B01;
- Thu, 17 Dec 2026 05:53:43 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 23C1D412AA;
- Thu, 17 Dec 2026 05:53:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BFA1F0156D;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B099B112827;
  Thu, 17 Dec 2026 05:53:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9425E449BE;
+ Thu, 17 Dec 2026 05:53:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B361F01569;
+ Thu, 17 Dec 2026 05:53:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486823;
- bh=7w5eTI/FBD4d0sApcBmR5ZUeuI91xud7GjgeDQSdAgQ=;
+ s=k20260515; t=1797486818;
+ bh=FkM3nfJh19H7l/ejcm8zp7eEd+Oj/l5Ubj4tOv5FpW4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=T03joprBT2RFOAr+FCYSVGnQJe91c5rU20VwF7wY/GsYNHUJ3Tsp4C9BK7VpY0QBF
- X5Wctm+mzqcjO5Y3wxfE6PtrkbbgJeFtrFfDeuAIlABTFrnLiWk5hV1CtgwCmL02GS
- ovkLwE/Qs2cC9iQVWibZj2/hVineJoyTt+OFeKA2g+7+do1dmKBAIFaLfnQ5KYi2D9
- phHkC8VOrJIc2MrHdGhxBIc1/ibZwCabEBXj5zdZPHnvLPHoFXNVC367f65/4XWFbX
- KSq91dabuywrBYyZEz5YUqg7GzAW93YtnD5AjaqzeLaJ0dhD7lKaB3q4Z4F+F6zkyU
- Fbbko4CHh2k5A==
+ b=Qu2591HeUjMWke8PMS3zdQin64KZH4hXiPAv8opqs69Ztwm1hA9V7ubA/JLD0gHvo
+ TxOMxBWBSnQfQXJAbjOBelqUfGYT+vifseisZeSZTg2I/lpaphQRla4QnmmvbK4QHZ
+ Glrs2lDhqYtqctuBqEyKbkB1zd6gA4oc1iZKDVH5ivhrHCd/9GSkqeUgJ3cNBy8+cX
+ J5ZCWKbOu+u17SWqIdz7GnzMrsg2v4AijjE85jEDaP3aLluA35QawsgV+LrG0rDYrd
+ p6hY90wdI8gY/r9piTR8q3RGkknnq7U3pwKmCWxvYT3k2X8+WDKtfNbJA7MkOpvD24
+ lo8/dWHoy2K3A==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:51 -0600
-Subject: [PATCH v3 08/14] drm/virtio: report the device type
+Date: Wed, 16 Dec 2026 23:52:50 -0600
+Subject: [PATCH v3 07/14] drm/vmwgfx: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-8-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-7-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -99,22 +99,22 @@ dev_type sysfs attribute reports the device as virtual.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/virtio/virtgpu_drv.c | 2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff7f..f30ed47b95f47 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -104,6 +104,8 @@ static int virtio_gpu_probe(struct virtio_device *vdev)
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+index 0f101aedb49a0..6f356899c3796 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+@@ -1643,6 +1643,8 @@ static int vmw_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  	if (ret)
- 		goto err_free;
+ 		goto out_error;
  
-+	drm_dev_set_type(dev, DRM_DEV_TYPE_VIRTUAL);
++	drm_dev_set_type(&vmw->drm, DRM_DEV_TYPE_VIRTUAL);
 +
- 	ret = drm_dev_register(dev, 0);
+ 	ret = drm_dev_register(&vmw->drm, 0);
  	if (ret)
- 		goto err_deinit;
+ 		goto out_unload;
 
 -- 
 2.53.0
