@@ -2,63 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E02606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF09606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VqRHBwOw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJjkl4JW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 68FD6112D50;
-	Thu, 17 Dec 2026 08:02:22 +0000 (UTC)
-Received: from mta1.migadu.com (out-153.mta1.migadu.com [95.215.58.153])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0DAA910E990
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:02:15 +0000 (UTC)
-X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=24QhpWvum6DPOHsxi4P0+VkkeSCAmIJOtX6an49BR0U=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797494534; v=1; x=1798099334;
- b=VqRHBwOw/0YS9gpWkLUKJLhr6RXW/jWCUiOdtree7JWbYDHvt13DSJb2PcxDdu9HE+EBq5PX
- GU2vgc2F2A48xVqiVGhorcS4TYi2423wBOIZLLcz2e/ZZuyK7/u072KoqLcy5P45L3EI+8jZ4Wg
- 5yr1TNGoA5N12qsJEOJVtPa4=
-X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id b5b61dad513a4685;
- Thu, 17 Dec 2026 08:02:12 +0000
-X-Mizu-Trace-ID: b5b61dad513a4685
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ced5c32e-2d5f-4bf9-b97c-0e063fea38ad@linux.dev>
-Date: Thu, 17 Dec 2026 16:02:04 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1921710E990;
+	Thu, 17 Dec 2026 08:03:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 43F5110E348
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:03:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D7514550A;
+ Thu, 17 Dec 2026 08:03:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE75E1F01565;
+ Thu, 17 Dec 2026 08:03:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797494629;
+ bh=wNg9Yw3JCxHpUbv3juWWRsZJUGouC8RNoIeoC7iLWbQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GJjkl4JWhS8wlMiHmawzXXsfQ5JsVbpqe2tpHDkE+8ToozOo7tQYkRj3WJNCdLc4e
+ f+RfOiMcviFTCYnxxUpqFCpHXSkCNdXOYHQzHqrmagAqS8w5h+NNrmDsQkFZ007Jg5
+ GjT7PqybvDX1j2zcaaQ8RROb5hws6A1QIlgcuWGUzxXbKCGCfZn3r3Cx8evd5t5Kyu
+ ty2hGnWdkGMNQSWWaMzoZMkzbJyJlkfI5fnCKzrjgg4qYCmB4NndGToMm8fYp+36qs
+ PYm/yaO7IgUnHhgTeTNERsvNDy32EnNmegHGv1D0E+sQ2ub7WlBelixv+rcHDL366j
+ t1g7vv3V4iDQQ==
+Message-ID: <sashiko-outbox-274748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] drm/tyr: synchronize firmware sections for device
+ after loading
+To: "Shengqiang Zeng" <poilandgginchi@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261217-batch4-work-v1-3-03b589fbc5e2@gmail.com>
+References: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
+ <20261217-batch4-work-v1-3-03b589fbc5e2@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
- kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
- media-ci@linuxtv.org
-Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
- no owner
-To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
- <sashiko-outbox-272770@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <sashiko-outbox-272770@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 08:03:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,83 +51,90 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/tyr: WC vmap aliases with SWIOTLB sync in
+  Firmware::init_section_mem()
+--
 
-在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
->    limits
-> --
->
-> commit 0e8b7876cefb8cc561d577cf657073e58370e6df
-> Author: Hongfu Li <lihongfu@kylinos.cn>
->
-> mm/hugetlb_cgroup: fall back to root when the mm has no owner
->
-> This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
-> of NULL when mm->owner is NULL, and removes the resulting NULL check in
-> __hugetlb_cgroup_charge_cgroup().
->
->> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
->> index 67446ad417571..51a62f4c4f09b 100644
->> --- a/mm/hugetlb_cgroup.c
->> +++ b/mm/hugetlb_cgroup.c
->> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
->>   	if (mm)
->>   		task = rcu_dereference(mm->owner);
->>   #endif
->> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
->> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
->>   }
->>   
->>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->>   again:
->>   	rcu_read_lock();
->>   	h_cg = hugetlb_cgroup_from_mm(mm);
->> -	if (!h_cg) {
->> -		rcu_read_unlock();
->> -		ret = -ENOMEM;
->> -		goto done;
->> -	}
->>   	if (!css_tryget(&h_cg->css)) {
->>   		rcu_read_unlock();
->>   		goto again;
-> [Severity: High]
-> Does falling back to root_h_cgroup allow an unprivileged process to bypass
-> hugetlb cgroup limits?
->
-> Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
-> deliberately failed the charge when mm->owner is NULL because root_h_cgroup
-> cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
->
-> A confined process can create a hugetlb memfd, fork a child that maps it
-> with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
-> process_vm_writev() while the child exits.  mm_update_next_owner() then
-> clears mm->owner to NULL while the mm and VMA remain alive.
->
-> Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
-> alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
-> page cache, letting the parent use those hugepages with zero charge to its
-> cgroup and exhaust the global hugetlb pool.
->
-> For the iommufd case described in the commit message, userspace can already
-> transfer pages->source_mm across exec or fd handoff via
-> IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
+commit 73f98a48509865b3a1c24dee080469d9e90d269c
+Author: Shengqiang Zeng <poilandgginchi@gmail.com>
 
-Patch 3/3 does not match the behavior introduced by commit 5e8c440eea2e
-("mm/hugetlb_cgroup: charge faults to mm->owner"), which deliberately
-fails the charge when mm->owner is NULL. I will drop patch 3/3 in v2.
+drm/tyr: synchronize firmware sections for device after loading
 
--- 
-Best regards,
-Hongfu
+This commit brackets the firmware section copy in
+Firmware::init_section_mem() with bidirectional DMA sync_for_cpu() and
+sync_for_device() calls on the BO's scatter-gather table.
 
+> diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
+> index aea151ff1f934..59d94c70522d3 100644
+> --- a/drivers/gpu/drm/tyr/fw.rs
+> +++ b/drivers/gpu/drm/tyr/fw.rs
+
+[ ... ]
+
+> @@ -179,10 +180,22 @@ fn init_section_mem(dev: &Device, mem: &mut KernelB=
+o<'drm>, data: &KVec<u8>) ->
+>              return Err(EINVAL);
+>          }
+> =20
+> +        let sgt =3D mem.bo().sg_table(dev)?;
+> +
+> +        // SAFETY: This is a newly allocated, native shmem BO. `sg_table=
+()` checks that
+> +        // `dev` owns the BO and keeps its DMA_BIDIRECTIONAL mapping liv=
+e. The MCU has
+> +        // not been started, and no other CPU user has access to this fi=
+rmware BO.
+> +        unsafe { sgt.sync_for_cpu(dev, DataDirection::Bidirectional) };
+> +
+>          for (i, &byte) in data.iter().enumerate() {
+>              vmap.try_write8(byte, i)?;
+>          }
+> =20
+> +        // SAFETY: The mapping, device and direction are unchanged. All =
+CPU writes
+> +        // above have finished, and the MCU is only started after all se=
+ctions have
+> +        // been loaded. The CPU does not access this BO again before it =
+is unmapped.
+> +        unsafe { sgt.sync_for_device(dev, DataDirection::Bidirectional) =
+};
+> +
+>          Ok(())
+>      }
+
+[Severity: High]
+Can these bidirectional DMA sync calls corrupt the firmware BO when SWIOTLB
+bounce buffering is active?
+
+KernelBo::new() creates firmware shmem BOs with map_wc: true, so
+mem.bo().vmap::<0>() maps the backing pages with pgprot_writecombine()
+(non-cacheable MT_NORMAL_NC on arm64).
+
+When SWIOTLB is active (for example with RAM above the GPU's pa_bits DMA
+mask), sgt.sync_for_cpu() calls swiotlb_bounce(), copying the zeroed bounce
+buffer into phys_to_virt(orig_addr) via the cacheable linear mapping and
+leaving dirty zero cache lines.
+
+The loop then writes the firmware through the non-cacheable WC vmap alias
+without updating those dirty lines, so sgt.sync_for_device() bounces stale
+zeroes back from phys_to_virt(orig_addr) into the bounce buffer fetched by
+the MCU, breaking MCU boot.
+
+On DMA-coherent devices, both sync calls are also no-ops and do not drain WC
+stores.  Mapping firmware BOs cacheable (map_wc: false) would keep the CPU
+writes consistent with swiotlb_bounce().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-wor=
+k-v1-0-03b589fbc5e2@gmail.com?part=3D3
