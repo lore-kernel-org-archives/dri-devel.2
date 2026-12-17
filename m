@@ -2,74 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FD8606A32C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42402606A323
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7JsXUdL
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBau0G1a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 76118112FDE;
-	Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
-Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C280610EFD2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:41:51 +0000 (UTC)
-Received: by mail-dl2-f4.google.com with SMTP id
- a92af1059eb24-1b5e3f5d33eso349779c88.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:41:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797511311; x=1798116111; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=wajI/SAmNVcrz/7+19G+THUuEl1+GhhiNtz4TjdqMmg=;
- b=F7JsXUdLngsEmby8Liy+lqwIc47MiPc8OBfhZbGwMM9xAEyItoO+gqimVBp+qx3jWZ
- qW6bg8Ue2W1n6GlMOOk580n1n31V+kPclTp1AXLY8Mmh64hvyqxKihVrBni3KUPWAso/
- 8MFJIOVTiuoiXAB8ry/xRriD1Ec1okqSHVFK+zOhYBaO1V9CZJFoOnEStV0Zb+BnSIYm
- krl7aDwhs6WK764s6+euoERsldyrErHCey2iXfmqHIuZvR5N6YaaIyvzSZPDliTdLqAf
- zFg/9mjzBzCf/MnEaNqmEgYXBci//nBA7e/0sXKWaeS2PbOmqYadltv8JyJOSegpKSIF
- 8H9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797511311; x=1798116111;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=wajI/SAmNVcrz/7+19G+THUuEl1+GhhiNtz4TjdqMmg=;
- b=f2TLnCBe3HmOSdoAGIlyJ7Zioa3HfS5X+tPqm/zG8fC6L3g6VBLCLaOqEasWdRZTFF
- pap0kcuvOMycewKam9RYzB0c/1pzyK0g5Yorlo8PfItovERY7+OFPp0qMp6mar1Jer/0
- E93yq4m1dsnCg3dEnNAUrcJhzJSyhwhXG3cS8k2mTj1y036krSgPfveM3e6CC05mb6UN
- rkwvLAbEgx2vPyQaWOjVg+zdfEckp1sc7z9ntTpW5h3NgIr2pW89EqKf+oUtCHtaUJtm
- uoCQbRhxJRfsQwtGZxrOH73nR8H2noIWqq3vKmNuuxUEWYksKVfhFT+XyvyvNtpeyu8W
- 2Gkw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFviR+auVIVmJMMDTHIcCSj8kysxupi2KVUSKJQHw9oiP4ATSW1yYARQc1dXBK0J7isIVWQw8qqyuE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGirDsv7sCVpOLsNJ8nhkiGaa8EGhdzM4S2QUOyHNyhmF8znGfM
- 4/H71ZzYvAfDmT6E++ZUVxp31VeWOec8J45LeKWMhr02JEUtOxBV/p1P
-X-Gm-Gg: AZFdTZeBTFml5GpS/tJTxS9RJh65fIBbosfIAomOtNgsRhg8KQXIPTHT2DNXMRHVvD8
- pjQvA7L89SFIumueV+mxJv9+SA5Kc74vOq+5WIeN88u6IHPIj8vgOZK+5vPAOVeuW5IHIFVFlji
- YXs+8D3c64s23SIGisUFiE3Opw0tkmYb2AHB8/yVAqYzrokSHxRjGkQ7Y29QB2YaTYjwshK1wh6
- Z/j5EKj+2SBpoHHzdsvaBkwznM0PrtJxAsVYbSk4O+q/jgrvVyNxYl2xnA0lh7x8B7r3qQVCV+w
- zjA+V1hhBhuGpSckRP4WxAi242xY7enpvqwmnsJGM61zymzST69yibJtJCvlPNjOcGJ4YYpAYzE
- MPs1kjtSBY776VEXj8D/20HSmoXJSdJI+XbhiOkqRhT+XkEHgquGjsxTtn7o2LeKVZp6wHcIgJm
- J6ZU8sEuhglKFFYtO1PtWBmfhW7xvYs6j/Vy9UP8Gch//q/mhimg8PV3AdIAZWpLy6ZEnUtau/3
- Ajeb7mAa3bqWXivCbRN2xYkGMFGksblwqOT/iBk8FreqxTvuRPxL99yIvxthEjEbvn3KsOY0lEE
- yKc8llFJDxRDzIij/8iSzXPJO7mYOSZCyb4qoLv9GsVr/w==
-X-Received: by 2002:a05:7023:d201:20b0:1b7:8073:c168 with SMTP id
- a92af1059eb24-1bc0a40cd47mr1511195c88.6.1797511310761; 
- Thu, 17 Dec 2026 04:41:50 -0800 (PST)
-Received: from MS-A2.. ([38.71.27.225]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b7841a6739sm17405062c88.6.2026.12.17.04.41.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 04:41:50 -0800 (PST)
-From: Li Ruijian <li.richking@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Chris Wilson <chris@chris-wilson.co.uk>,
- Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/modes: Restore 250 kHz pixel clock steps in drm_cvt_mode()
-Date: Thu, 17 Dec 2026 20:41:43 +0800
-Message-ID: <20261217124144.2400368-1-li.richking@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82A78112FFD;
+	Thu, 17 Dec 2026 12:42:06 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 424EA10EFD2;
+ Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D21091476;
+ Thu, 17 Dec 2026 04:41:56 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E118B3F628;
+ Thu, 17 Dec 2026 04:41:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797511319; bh=X9iwW42zBiSwsoK0THft2CAch+txqzyy1YVZu3J1cFw=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=JBau0G1aa0rhSpIL6YBXmGgLDTE3v09f0j+/C2+doiY5Laq5lLraRgit3dXSEzXmo
+ fG8YFxdWpA/gZIKLfqP3e8tSayB6xef4TGCmgYPSGAeurFK+bYItndktml1JvVkPja
+ ZMO2heOdRwsS8rWHsfwFMlXYoKnEIae4k2PKzL5g=
+Message-ID: <59b7eee7-20c8-4186-867f-eb9dc8676681@arm.com>
+Date: Thu, 17 Dec 2026 12:41:56 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: Bagus Hanindhito <hanindhito@bagus.my.id>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+ <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+ <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
+ <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -82,107 +58,142 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Without EDID, virtio-gpu can add both a DMT mode and a preferred CVT
-mode for the same resolution. For 1680x1050 at 60 Hz, the CVT clock
-is 146357 kHz instead of 146250 kHz. This keeps
-drm_connector_list_update() from merging the otherwise identical modes.
+On 2026-12-16 8:27 pm, Bagus Hanindhito wrote:
+> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
+>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+> [...]
+>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>> can have more and smaller segments than before.
+>>>
+>>> Yeah that is clearly a no-go.
+>> TBH, for the regularity with which this seems to come up, if we don't
+>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>> controller, I wonder whether we shouldn't just do something like the
+>> below...
+> 
+> Thanks, that would solve the 64 KiB problem. For PCI devices the
+> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
+> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
+> then use dma_get_max_seg_size() without hurting drivers that never set
+> it.
+> 
+> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
+> dev->dma_dev for drivers like udl and gud, so the check would need to
+> look at that device rather than dev->dev.
 
-The conversion to a 64-bit intermediate left the remainder calculation
-reading the zero-initialized mode clock. Store the quotient first, then
-round the clock down to a multiple of 250 kHz. Check both normal and
-reduced blanking against the corresponding DMT clocks in KUnit.
+Oh, that's a good point - we should *not* be messing with DMA proxy 
+devices like USB host controllers that are not owned by a DRM driver, so 
+maybe this idea doesn't really work anyway. In fact from memory I think 
+USB 2.0 *is* genuinely limited to 64KB segments, so all the more reason 
+to respect the constraints of dma_dev in case it isn't the GPU/display 
+itself.
 
-OpenAI Codex identified the bug, wrote the fix and test, and ran KUnit.
+Thanks,
+Robin.
 
-Fixes: 8a5bbf327aa1 ("drm: Use u64 for intermediate dotclock calculations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Ruijian <li.richking@gmail.com>
----
-Booted next-20261216 with CONFIG_DRM_KUNIT_TEST=y on x86_64 and i386
-under QEMU 8.2.2 TCG. With only the test hunk, drm_modes_cvt failed
-on both (146357 and 119217 kHz). With the fix, both clocks match the
-DMT entries (146250 and 119000 kHz). All 664 tests selected by
-kunit.filter_glob=drm* passed on each architecture.
+> 
+> Christian, thanks for the swiotlb note. I will drop that comment.
+> 
+> If you are both fine with this direction, I can send a v2 as a series
+> with Robin's change first and the drm_prime change on top, and test it
+> on the B70 setup again. Robin, would you rather send your patch
+> yourself, or may I include it with your Signed-off-by?
+> 
+> Thanks,
+> Bagus
+> 
+> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
+>>
+>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+>>>>
+>>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+>>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+>>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+>>>> unless swiotlb bounce buffering is used. The segment size limit that
+>>>> drivers set with dma_set_max_seg_size() is not used, so physically
+>>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+>>>>
+>>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+>>>> padding that iommu_dma_map_sg() adds for the segment boundary can
+>>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+>>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+>>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+>>>> itself [1].
+>>>>
+>>>> Use the smaller of the two limits, min_not_zero() of
+>>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+>>>> the same code in videobuf2 [2].
+>>>>
+>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>> can have more and smaller segments than before.
+>>>
+>>> Yeah that is clearly a no-go.
+>> TBH, for the regularity with which this seems to come up, if we don't
+>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>> controller, I wonder whether we shouldn't just do something like the
+>> below...
+>>
+>> Cheers,
+>> Robin.
+>>
+>>
+>> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+>> index 0cdc606af8d1..d52be252fc31 100644
+>> --- a/drivers/gpu/drm/drm_drv.c
+>> +++ b/drivers/gpu/drm/drm_drv.c
+>> @@ -29,6 +29,7 @@
+>>    #include <linux/bitops.h>
+>>    #include <linux/cgroup_dmem.h>
+>>    #include <linux/debugfs.h>
+>> +#include <linux/dma-mapping.h>
+>>    #include <linux/export.h>
+>>    #include <linux/fs.h>
+>>    #include <linux/module.h>
+>> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
+>>          kfree(name);
+>>    }
+>>
+>> +/* Drivers forgetting to set max_seg_size is a common issue */
+>> +static void drm_dev_check_dma_parms(struct device *dev)
+>> +{
+>> +       size_t sz;
+>> +
+>> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
+>> +               return;
+>> +
+>> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
+>> +       if (sz == SZ_64K)
+>> +               return;
+>> +
+>> +       dma_set_max_seg_size(dev, sz);
+>> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
+>> +}
+>> +
+>>    /**
+>>     * drm_dev_register - Register DRM device
+>>     * @dev: Device to register
+>> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
+>>          drm_panic_register(dev);
+>>          drm_client_sysrq_register(dev);
+>>
+>> +       drm_dev_check_dma_parms(dev->dev);
+>> +
+>>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
+>>                   driver->name, driver->major, driver->minor,
+>>                   driver->patchlevel,
+>>
+> 
+> Bagus sent from smartphone; Apologize for brevity.
 
-A separate local KUnit check used drm_add_modes_noedid() followed by
-the preferred CVT mode and drm_connector_list_update(). Both normal
-blanking entries merged into one and the reduced blanking mode stayed
-distinct. No physical display was used.
-
-For stable trees without drm_kunit_add_mode_destroy_action(), apply
-only the drm_modes.c hunk. Codex also drafted this message as part
-of a review of DRM timing arithmetic.
-
- drivers/gpu/drm/drm_modes.c            |  2 +-
- drivers/gpu/drm/tests/drm_modes_test.c | 34 +++++++++++++++++++++++++-
- 2 files changed, 34 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_modes.c b/drivers/gpu/drm/drm_modes.c
-index e1eed13a8e94f57666037189c39b9423dd057a2d..6dcc13254e43e57aceca37a8db8385f96008703f 100644
---- a/drivers/gpu/drm/drm_modes.c
-+++ b/drivers/gpu/drm/drm_modes.c
-@@ -803,8 +803,8 @@ struct drm_display_mode *drm_cvt_mode(struct drm_device *dev, int hdisplay,
- 	tmp = drm_mode->htotal; /* perform intermediate calcs in u64 */
- 	tmp *= HV_FACTOR * 1000;
- 	do_div(tmp, hperiod);
--	tmp -= drm_mode->clock % CVT_CLOCK_STEP;
- 	drm_mode->clock = tmp;
-+	drm_mode->clock -= drm_mode->clock % CVT_CLOCK_STEP;
- 	/* 18/16. Find actual vertical frame frequency */
- 	/* ignore - just set the mode flag for interlaced */
- 	if (interlaced) {
-diff --git a/drivers/gpu/drm/tests/drm_modes_test.c b/drivers/gpu/drm/tests/drm_modes_test.c
-index f5b20f92df8be73ad9ef46aedae8b855e637e4dd..c79056617d0eaf2a5e71a57ce1b85d68aff89d97 100644
---- a/drivers/gpu/drm/tests/drm_modes_test.c
-+++ b/drivers/gpu/drm/tests/drm_modes_test.c
-@@ -201,7 +201,39 @@ static struct kunit_suite drm_modes_analog_tv_test_suite = {
- 	.test_cases = drm_modes_analog_tv_tests,
- };
- 
--kunit_test_suite(drm_modes_analog_tv_test_suite);
-+static void drm_test_modes_cvt_clock(struct kunit *test)
-+{
-+	struct drm_test_modes_priv *priv = test->priv;
-+	struct drm_display_mode *mode;
-+	int ret;
-+
-+	/* DMT 0x3a: 1680x1050 at 60 Hz */
-+	mode = drm_cvt_mode(priv->drm, 1680, 1050, 60, false, false, false);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+	ret = drm_kunit_add_mode_destroy_action(test, mode);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, mode->clock, 146250);
-+
-+	/* DMT 0x39: same mode with reduced blanking */
-+	mode = drm_cvt_mode(priv->drm, 1680, 1050, 60, true, false, false);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+	ret = drm_kunit_add_mode_destroy_action(test, mode);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, mode->clock, 119000);
-+}
-+
-+static struct kunit_case drm_modes_cvt_tests[] = {
-+	KUNIT_CASE(drm_test_modes_cvt_clock),
-+	{ }
-+};
-+
-+static struct kunit_suite drm_modes_cvt_test_suite = {
-+	.name = "drm_modes_cvt",
-+	.init = drm_test_modes_init,
-+	.test_cases = drm_modes_cvt_tests,
-+};
-+
-+kunit_test_suites(&drm_modes_analog_tv_test_suite, &drm_modes_cvt_test_suite);
- 
- MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
- MODULE_DESCRIPTION("Kunit test for drm_modes functions");
-
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
