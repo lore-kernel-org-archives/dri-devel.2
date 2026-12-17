@@ -2,134 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEF9606A68C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A562606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dxwLN+0y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3u6qcsM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2EF3110E197;
-	Thu, 17 Dec 2026 10:23:45 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013038.outbound.protection.outlook.com
- [40.107.201.38])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88A6E10E197;
- Thu, 17 Dec 2026 10:23:38 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nLNRqUFRWvN5LaR9qvJs+MdCyua3xW7bJFh1YyOn08KAtFXTfatnPbKt8Tt32jtFu5jYy0HYnLJjd4LA1Ke/TvGBFpClhLUvHB/kUDKx/M2h3Vyfs0KD4F/Wk650Pp3rCinvzksNVpjNMrhPHk8KNWyziTIMxwymTomK7Ocy5NBjJhzyr4DjCVlJJbtzHw8pBTqNKR9bHUOWwJbWMyYbSkkrlAgvGUq5wJThWn5gilh41YoIQqmD/Lsbp7lwgx05B4UwwvlGUQpKoyZIUvzvjBB+Yuot5iISa6KznPjCjG9KG++kFbLiaavRXpME0q2QhcpIIkFBAaICBZfJ5t7Tzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=AB2tUZ4wA7Xcy5SBYtX3sqtMszkvJ8F7UGXl2npH5X8=;
- b=Sl7wq8CensXOQDmew9P7ufVj5lNv1vaR01HT7pBG1tE8Vf28QEe3h+6B9Id4JeN7z5Fz/C6Zc8UllVdWqQJ84UJhnqSdvq03TfV/1xVcdaNvCrLI1FyEpxTlpAgj5FwWUZ4ofeGOjIto6LRslfBUB4Ro1m7iHMqQgipAw2Dust3thUdDYimjGkttMzYkdsE56dmDa4dpjH9NCE98lNRPmNNmAFX2YrEjTy6rT0kAgJcTJPXEUKHSB0Dz3NWwbuMjMabBaRfe1rLJdLwFdMh6W5lyty+xuvSiexKzEUsoykkKqmFq3MydeAxq23EVYGGIOoyufiNK0ChVRsi/eUF5aw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=AB2tUZ4wA7Xcy5SBYtX3sqtMszkvJ8F7UGXl2npH5X8=;
- b=dxwLN+0yM2FqP8bhEP41JeiyybDXwOdcM/ooEYhdK0jiSvzT3NIRZYsXVxJmwmmMwV1PBCPIZyHX5/OhqJHtRs2DQ7xcn7yBXMFaClyrGG5EEGLfOHAjTizB6MBdREPPrSDuxGEoIIl3RsqMhRV24Xv+8D90Mv0x7TPWxMv4srcyoU4+NNCVkoU1wM8ca9dsNgwEHKmGlqJypeReJCDROurGu1N5cefEzZ0RBjq7bJzKo1SBcz1+FCjSrG1YCo8HxByLxoxQItDYrle6/VqEAAnyn1Slrm1dxks4QUUL1ausTyi0Rrk6giiYsYN9rpbzv7DlJ17A2OxFiTrsZy1WPQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by SJ5PPF28EF61683.namprd12.prod.outlook.com
- (2603:10b6:a0f:fc02::98e) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Thu, 17 Dec
- 2026 10:23:33 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 10:23:33 +0000
-Date: Thu, 17 Dec 2026 18:23:26 +0800
-From: Richard Cheng <icheng@nvidia.com>
-To: Dan Carpenter <error27@gmail.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org, 
- dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, 
- djbw@kernel.org, karol.wachowski@linux.intel.com, 
- andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com, 
- James.Bottomley@hansenpartnership.com, mkp@kernel.org,
- jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, 
- ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com,
- linux-pci@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
- dri-devel@lists.freedesktop.org, 
- linux-arm-msm@vger.kernel.org, mhi@lists.linux.dev,
- linux-crypto@vger.kernel.org, 
- qat-linux@intel.com, dmaengine@vger.kernel.org, linux-media@vger.kernel.org, 
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-wireless@vger.kernel.org, 
- linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
- linux-staging@lists.linux.dev, 
- kvm@vger.kernel.org, virtualization@lists.linux.dev,
- intel-xe@lists.freedesktop.org, 
- newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com
-Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
- function reset
-Message-ID: <ayO3o_XlreeELoIN@MWDK4CY14F>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-3-icheng@nvidia.com>
- <ayO0ilvHXE2GxnY9@stanley.mountain>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayO0ilvHXE2GxnY9@stanley.mountain>
-X-ClientProxiedBy: KL1PR02CA0028.apcprd02.prod.outlook.com
- (2603:1096:820:d::15) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2E7710E40A;
+	Thu, 17 Dec 2026 10:24:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8A4210E40A
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:24:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 7E9DE41349;
+ Thu, 17 Dec 2026 10:24:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16FAF1F01564;
+ Thu, 17 Dec 2026 10:24:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797503067;
+ bh=elzteahM05RE+lSUPNe7j50rmpWTH1iBPBEyh12IMPo=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Z3u6qcsMl6NiSbKKqs+KYxCqFmYf0daT/WlKGwsxJyGo3Wv4iLizUCuUacGg5XOyT
+ OWXqRkugikEuAsH4nph79mLhz1p5YcW/jp2EjGmewHe2OIrfyr3XZ8H1k5pQboMqKP
+ xlgpKeWR/g1YsItkybBtNwqaUmCdmXX+OZiIXJYM+oiH2kT2/zeXdPeBZpSq8obGmq
+ PQJd+7qMCaNbUI5gnhJQkRzVIinQzv8KqxmpZk/fcOQieZKWdjWv3YkbsG0t9KTEy8
+ piTAoYyUzXtV2mwlCAwmNaQa4Ab6o9cRgpQvewxXrB/CuNuir8vS3JbGsT/01t8Kpn
+ UMILtl8mlcLyw==
+Message-ID: <sashiko-outbox-275046@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/7] backlight: qcom-wled: fix string detection
+ brightness on WLED5
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261217-sm8150-display-card-v3-1-19c16f1f2afe@oss.qualcomm.com>
+References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
+ <20261217-sm8150-display-card-v3-1-19c16f1f2afe@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|SJ5PPF28EF61683:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3230e6de-11e5-47c4-6f98-08df5c27cda3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|23010399003|1800799024|366016|4143699003|11063799006|261026121527099003|261022075727099003|261022105027099003|261026140227099003|22082099003|18002099003|261028144727099003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info: b8S3Eub/5mUCH65zR8WuCXTMy+d+g/F+rzhrLh0Fpz7yFV6Z62gy79pBSFFQj65bB8/fwrpp2RV04ZzfKp0kayDP1rbRCjFY08jswkM90nZXCDloFbjf0G0NFLnXsxco7HH0JNksrP5h5i1aN5cu1+Itoq8OmaEJiqVaZLKZ20l1PXok/wmfha6S2/DOxbp3d2fTQ8OOYP3VkZhnr6ePX2o+gZEGL0pGNAYiCII/5gGcjg3BXWG+op1o0XqhOGhSqq715fhQZDAr4r5iz35fGuULP54Vz73lDbX1JCoKYh4IS1JWRlxq6OH3r7sLh0Jzw+ivgHIkO/nW2hXXqxjOUv7s6ntfOb8lskRJNJjl+ewl3wx6yk0bjY88fzlTaujLaxYiQAB29XYLtPkCbOGElzkVuHTMJr0z0PO3dB2lRONkxPAEFzKrtBzsLhXwKxQk0zPmdMffPt2vrJK5lJXDFZoPx4SZ4Wl7BLHDhyuK0sGgXdzLObnP6AmU/h+cSTbgt/83R/79V/nvhZirdJ/C779ZanHCOT2tBRy2C6qoCK6Wl2fbs57xarx7mlUqeGH7I5j6IlANyzQmAuw5IdwDFjFf1NPGt+HRawp9zhOq/d2pw5tKuI+ZmFv/sNbxwyorF9pWlFt/zwBoBGoG8AcTL5oKw0vx46wbuMOlDWMM+9Q=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR12MB903269.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(4143699003)(11063799006)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(22082099003)(18002099003)(261028144727099003)(56012099006)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?O8xDVyquSQjYGvwgez5MZevcoG39B2Y6t6FQ0x8lYSN0Kdu2LR6Q6mhTT4Fg?=
- =?us-ascii?Q?+CZ5G+Z2Z6YTMPSlP2sSCD7zUFW1ikULnQuavyJcFCzjcx3UvG3St8mv54n5?=
- =?us-ascii?Q?STpHde3xrrIpLXmr3EoIrFFLReddYCRz/whHELmhc0zMlSIuykdi2jFqqBVl?=
- =?us-ascii?Q?0uS+JXNF919IiKbjb303YLgmfsmqV0OJnIMORdlxRXO5QwSrLRHijEjp1aY+?=
- =?us-ascii?Q?4t5mgxcdREmwYS60mg9v6kDSTeNtkRB7DcgfB5Tjkb+xIEdC2k9ryDnJN1a/?=
- =?us-ascii?Q?ROQc2OWd5iEo4rYz+VaydSRmdp90RXkvl3hgv+B99BvJaPfztCnFwKh1ttoO?=
- =?us-ascii?Q?zmmDhEItpn2Bh3T/eQTpd7b1QvBndE4M61rz4I/O8w3wAQiutFRsknmXq0RN?=
- =?us-ascii?Q?1KzUa2sjnQ2xsuJdJWMc5TXX/c7PWFqqR14ThIWwR8D3iBOh1wB8/Jk6Srkh?=
- =?us-ascii?Q?I839ty0x8f4+IIFzBDpUGhFmigCln4NxhUYr7EFSMChKBLNSO/fjeOR8eK90?=
- =?us-ascii?Q?wgcYyawTd8CQhlX/c9NbuZ3lpFp+Zzv9cz2t3sdHHh/AknWdNF7HcyOjAviV?=
- =?us-ascii?Q?4CSK06D4tbPANwkdDlOmZzTwU0esK7Yo5YEs+w7gtpltoSWHmbXZA8F3n4Wn?=
- =?us-ascii?Q?mV/hHyD/8nsuSmHnnvwUNGwPtGz315QKjuE+hnfpHDbzS0UoDDPDNM0VVw43?=
- =?us-ascii?Q?YW1ufClmUsT4Wt9MrnTVR7piA94W+yQ16WGlkwfGADwqeXpju+Dc2y9TxBry?=
- =?us-ascii?Q?u0sJAGyOxthvNskZfLFeDB1pXkR0TihdLuyAH7X4bjEYIrTdIfBJiREwzgpV?=
- =?us-ascii?Q?t7kZhCg2MkIR4iks27amU6PCPqo291VujO3gFI3rpgvLU6QI5kf9tddfcH01?=
- =?us-ascii?Q?Rvm72QJH0os6EvmvFiKe1dJ4O9kdhdR86+fP7u+FijOdfKX472ipZmxLftqg?=
- =?us-ascii?Q?46v8u+xYfeNPWw1ItsMLuJQQkEi/kChRn9Dt7kjZWAP3IZZP1ziHHZ0GIDxa?=
- =?us-ascii?Q?XpqkIuhhT0vh2tJ4RBKtBwU1DrKzhSUZPPjJZAdbr8Y4GFaJxZMvUZi0U/Yz?=
- =?us-ascii?Q?62qbvno01WDzJnc5cqBjOLCtwbt/G7n6sMmTRuRZTKM6Z6grP9bzfaNhcux7?=
- =?us-ascii?Q?hNcIx8Qug8z/kSfocZV4Ssf4AcVZC2cKY2G8FHWSPBkStXfOequTj5ONQmc2?=
- =?us-ascii?Q?TbWafTbNPwefucQZb4aGeiyf/TC8sBYUOPX+fcx2+D9rYwo6kXUKt5chhHW/?=
- =?us-ascii?Q?wRVCurlPwkjR80qvSd+r6CmtAgJ9Ihc6V0/cx8nTdzIfSlvEFVbyKtduEmAI?=
- =?us-ascii?Q?M6HiHzJS2E18wJBmAybQr8kaWA5OAEePAjWHso5ypzQzGsClg7SV3osWcnsH?=
- =?us-ascii?Q?1QSY923Ph2OYULcKJXP8nnNe4rWzwvuAdco1gl8bxYX8hsls4p19hXkWY5os?=
- =?us-ascii?Q?buWQ/0dllTLxmuza8eQJzYmANP3t8/q4bKHy4IUAV0Xkikk2gLCNLjIR6OWO?=
- =?us-ascii?Q?Lo19ZP3fJwiX/hNnav1yr/tchN0knro95dwvukxHDMoqoUkr+W0gE6jeSNfT?=
- =?us-ascii?Q?7npY87C5XaeQTMJbH+hN5wUmYBk8FeDttPM5wTwu8LuNLOVlz8u7dwdZ36/q?=
- =?us-ascii?Q?UcLqosiTSqV6wFEkcqFu1jw2/OSFpSzQFjoBbMExHWaMHkP4AO621cNdcx6Q?=
- =?us-ascii?Q?tNuQf33PBO1OO2vsnXNfcd4NsOrEyP99QC82ge+gMFWZ4hpKGR1uRLwe+ZeO?=
- =?us-ascii?Q?TK5sBcD33Q=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3230e6de-11e5-47c4-6f98-08df5c27cda3
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:23:33.6354 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FO1Rd6jk/LTzdFKep9kgOv9KprTeSwyXKWTIXmhwfciEDmGhBg9lne0kkCIwo7W1mXwka6+yTbTgR+qRiFNymA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF28EF61683
+Date: Thu, 17 Dec 2026 10:24:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,48 +52,69 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 01:08:10PM +0800, Dan Carpenter wrote:
-> On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
-> > A successful reset does not guarantee successful state restoration.
-> > Currently, PCI function reset interfaces return only the reset result
-> > and may report success even when state restoration fails.
-> > 
-> > Return the restoration error if the reset succeeded.
-> > Preserve reset error even both operation fail.
-> 
-> It's unclear what the motivation is for this.  Is this part of an
-> incoming feature or does it fix a bug for users or is it just a
-> correctness issue that doesn't have a known effect for runtime?
-> 
-> I'm all in favour of correctness fixes, but the commit message
-> should be a bit more clear.
-> 
-> regards,
-> dan carpenter
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] backlight: qcom-wled: wled5_setup() runs detection before
+  reading brightness
+--
 
-Hi Dan,
+commit 76cd0292bca366180a8587d6dccbde8bd87760f3
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Thanks for the review,
+backlight: qcom-wled: fix string detection brightness on WLED5
 
-This was originally intend to fix a bug during my local testing.
-I've addressed it explicitly in v1 [1] , throughout the iteration
-I found the issue is more generic so I didn't bring it up.
+This commit switches wled_auto_string_detection() to use the per-version
+wled_set_brightness() callback, moves wled5_mod_sync_toggle() into
+wled5_set_brightness(), and stops clamping zero brightness to the 0.1% lower
+limit on WLED5.
 
-I'll make sure to mention the original bug and motivation in the next
-version.
+> diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backligh=
+t/qcom-wled.c
+> index 6643ecc965769..27fe5203abcc9 100644
+> --- a/drivers/video/backlight/qcom-wled.c
+> +++ b/drivers/video/backlight/qcom-wled.c
 
-[1]:
-https://lore.kernel.org/all/20260929020405.9724-1-icheng@nvidia.com/
+[ ... ]
 
-Best regards,
-Richard Cheng.
- 
+> @@ -792,7 +784,7 @@ static void wled_auto_string_detection(struct wled *w=
+led)
+>  	}
+> =20
+>  	/* Restore brightness */
+> -	rc =3D wled4_set_brightness(wled, wled->brightness);
+> +	rc =3D wled->wled_set_brightness(wled, wled->brightness);
+>  	if (rc < 0) {
+>  		dev_err(wled->dev, "Failed to set brightness after auto detection rc=
+=3D%d\n",
+>  			rc);
+
+[Severity: Medium]
+Can this blank a bootloader-lit display on WLED5 when auto string detection
+triggers at probe?
+
+wled_probe() calls wled5_setup() -> wled_auto_detection_at_init() while
+wled->brightness is still 0, before wled_read_brightness() runs.  If the
+bootloader handed off a lit backlight and detection triggers during setup,
+this call now writes 0 and latches it via wled5_mod_sync_toggle().
+
+wled_read_brightness() then reads back 0 instead of the bootloader brightne=
+ss,
+leaving the screen dark until a later brightness update.  Previously,
+wled4_set_brightness() wrote WLED4 offsets and never toggled the WLED5 mod
+sync bit, so the bootloader brightness was left intact.
+
+Calling wled_read_brightness() before wled5_setup() (and re-reading after
+setup in case detection disables the module) would preserve it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-sm8150-dis=
+play-card-v3-0-19c16f1f2afe@oss.qualcomm.com?part=3D1
