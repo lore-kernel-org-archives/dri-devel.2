@@ -2,75 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17289606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37E4606A689
 	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=Eo2FcByC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmDJlu4a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A988112A0B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82DAF112A1F;
 	Fri, 18 Dec 2026 08:34:26 +0000 (UTC)
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com
- (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com
- [52.13.214.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9FB1C10EAAE
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:26:31 +0000 (UTC)
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com
+ [209.85.216.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 224AD113430
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 22:15:49 +0000 (UTC)
+Received: by mail-pj1-f46.google.com with SMTP id
+ 98e67ed59e1d1-3b413d04c93so796799a91.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:15:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797545749; cv=none;
+ d=google.com; s=arc-20260327;
+ b=TPn+8BEry8AcUW1cvfle5H5/KNp4+G8bAYCdeM+nPjSEk9Olb6ojsXqYkw+XXacts5
+ U4fpKWWwU6coYj5V+fHwzLzRQpTWC6Yw35N+WSwtLrJDVo//96iztsvUcD3OG2x1uq3M
+ nCBCeLMLP+p1gPBel+bAEGE6b4hJwHIEHJeuRdsXDrbB/7SqHmZRdRdpPlurpyoKzl+N
+ KqKAxQeS47Aj4L/CesWqJI7fqiqjAoVmzPWaXzVT50CbCRM1+Pc5pV29YB/aICp7NAfO
+ cfWdy5kM1eIq8kWqoGagKEgqeXZTAUNSKzycXAcbRP4Mrig8wN2GDiYyEYtl6FhEA62w
+ +m8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=u4p3pSoKxXCDCQuIMnrMVOwFQUyUKABSCb38Ft5X0d0=;
+ fh=UYdTlqUIDWU2NjBvFMGOl9QemR1YR7QUW1OUvjj5eo8=;
+ b=HuIQHC5EvXkEgNEseAgtFIuLpvcS6a8ph8MwvAGfQyHSNeWg4IXiSgtCP8OxSEAi7m
+ CM8aRGWPbHv7ozhz9PI5/6d8umFA6JBkK3Kl0kZ07vroSZKUoNjHjDr/JxR7ISSYouYB
+ 7P0NdmBA3Z3Q1qFBiaya166cw1VC0AXLHo3EbM3fQY1Y58VXUzpQYCZDHym6rVbbjHEU
+ sla7gGi/FPL6Nx+K7mOpufhKEMb770GmOI7ha30skYddQavRQ96wmz7akTHksDyQQDtK
+ 5LIaPS307GMWR+8X6f8o+zuFU0UwcYTo8XeH3hvL8zBSwZbSKSYmlSQCbkPyPJSRAMVY
+ N0dA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
- s=amazoncorp2; t=1797524791; x=1829060791;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=5EqokbOncPFqqk4LOmGhvVCVWP5Nhu4vZf+JYVvOJLY=;
- b=Eo2FcByC+cbmdH31l3Hnecq6wvKmFhBvaA/xDfL0bNO561DH+iGplAc/
- DXhEKDS+TyNSwyYKARD6wQOhr6ENuZQ5YlOyD0nkxMPr4iR+v0P7RtIp6
- AWUxV++DbjleTwxXfS0XjKNIN30okjznJzFiQD74LTDknX4Uk3SJ7wXLm
- dp+OG37gjpxXGlQOtF0qrRuQ5lIY+Zc/t5NlDd7tltdr8hjMyjFm3AjRy
- d6S9wsx7/3vtqgmqoWskRGL5ISgqOqH7Qq1lq1+PWN5M2b6vPkT4f8FTL
- pwtmQCmwzE8StlHq/3raOAhZrOc7I+BSDv2FQaMdIuvg0NCnQ4v6kPw4W g==;
-X-CSE-ConnectionGUID: SaORdT4iTAK8fmS8MdyU3A==
-X-CSE-MsgGUID: NCU8SjkMRDqoMS+mtzvAiw==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; d="scan'208";a="37253420"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO
- smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
- by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with
- ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:26:29 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:30345]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525]
- with esmtp (Farcaster)
- id 702af95f-d206-48ff-b7b3-67df2d24a05b; Thu, 17 Dec 2026 16:26:29 +0000 (UTC)
-X-Farcaster-Flow-ID: 702af95f-d206-48ff-b7b3-67df2d24a05b
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:26:28 +0000
-Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:26:25 +0000
-From: Jasper Wise <jaspwise@amazon.co.uk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
-CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
- <xuanzhuo@linux.alibaba.com>, David Airlie <airlied@redhat.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>, Dmitry Osipenko
- <dmitry.osipenko@collabora.com>, Gurchetan Singh
- <gurchetansingh@chromium.org>, Chia-I Wu <olvaffe@gmail.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter
- <simona@ffwll.ch>, <dri-devel@lists.freedesktop.org>,
- <virtualization@lists.linux.dev>, Alexander Graf <graf@amazon.com>,
- <nh-open-source@amazon.com>, Stefan Hajnoczi <stefanha@redhat.com>, "Paolo
- Bonzini" <pbonzini@redhat.com>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 11/14] drm/virtio: decline VIRTIO_F_DMB
-Date: Thu, 17 Dec 2026 16:19:21 +0000
-Message-ID: <20261217161924.1174113-12-jaspwise@amazon.co.uk>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+ d=gmail.com; s=20260707; t=1797545749; x=1798150549; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=u4p3pSoKxXCDCQuIMnrMVOwFQUyUKABSCb38Ft5X0d0=;
+ b=fmDJlu4aJ0cwwu9dtMQsxK+0iFYcE0G5Oug2mAw1yeIRC2rrI/CzvSoTmNAHkgH6OY
+ Zc1f5PvP7eZTtnKrmUTJuA0OVmBbOJTfKbSBiGMyKBs+HSrwVFdL4F/sKVyt1lDJ6kQs
+ E4QBUsuWoqDCt0SmXePVDRFSEJ4Alu81bV8cB61uGAyuHeehhYXOXhAKHkf14EK1VpLn
+ +Ei6gPpkNQvhgs2OejElNk5Oahi2qEE8uHFKKJXZXY99QsSLaBNv9rc/oUm16zGJmO0H
+ kpCpdVEAqVn1H+OXHdaBacjqXSAlSq0kjLwE/oAdntgqeJH3yryLn44UEXC+A87K4UC/
+ 5rnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797545749; x=1798150549;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=u4p3pSoKxXCDCQuIMnrMVOwFQUyUKABSCb38Ft5X0d0=;
+ b=KlMtfyvYUULW4WLL5cdoUXvAzoXSAUcg3dgjROcz7CNZsmZICP2Fp73tqS86Pt1lBq
+ oNjnh5J9tBsS6baj1J2ecHMLwvkVuRMArdFzjFD5akECVBcDTp8MX7Zg66k86NFfvkBb
+ RSUjDcWUCZMiNBYSZ4Z9yc8M3oH3fuLEBe5S6Mf9ti86LFar36iXd/HISpywjQJ8lwW3
+ Ht0fkw5Qaa/ZFAnLYV3OyStl9mGqoSiwzi89VxJ8hd4Ug5P8obeTItd8z+6R98izmVMp
+ poY/fNnKJR9uKOoW42t/IHRLD1u/25g5/DSguEAek7IKgSIjkfWofBSl2VKVQ+/kE9Uo
+ qRyA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFOKKBHJuCOqL1MXj6C75xnphOi5J5zBhp774/oC0UPp6qURjU94yzPWlrNqiz0m4pFCV39HZPzX5g=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEPIIBeVfedFSKrkYbMP/h1i88iv+6WLfTtBoaVqO4ypVMzlRRf
+ ra9UsK90IUBzB3niY3NHf5PfZWVH8yr8qUv0k8bskpt5hVoiBB6Ny5Ek+/4czbVv+1D1v1tiGBX
+ OqMBBqaBsP2b06ABC8dd6mFYiSw+n/1k6RN1c7WphLnnB
+X-Gm-Gg: AZFdTZdqTgZpck0Qca/Y2/ru9Jy+rtBumrIgaDLcanDmHGnC9k5GXP0RPYyqob3Wd6j
+ SvIG+qccVc0TkyXwHQgReWezso6Inj5DV51qQ4xpSYSxyXAdQoXncjniJtE0RTKIqzI2U5/j6Lc
+ sfYltb6jFQJcUKQuvLLedo9KYGvGTk9OoUg3xt2mH61n/2w+2ekVbsX3r178KUDCKGos3VmkZ9Y
+ BrgmdavDni0OBglon9M88EiOHSnONW4V8QivwLSCxbtECtzFiON8qOk2oCo+btaaBn4Cniju0gu
+ VRguvya3l5a1DXOsoC2qWL/NWiuRlHdPCqc8u5vqaO/84AK9SAn8je8P6DR50HQTWaenwO9n7KG
+ FE9iBPfQxPZCd4MuSFTY0HnSQd4C/mr4AbmbkRl40Glk4afu3N185bLQJ4Q8=
+X-Received: by 2002:a17:90b:53cb:b0:3b8:b73b:732e with SMTP id
+ 98e67ed59e1d1-3b96fff27f0mr2914495a91.51.1797545748610; Thu, 17 Dec 2026
+ 14:15:48 -0800 (PST)
+Received: from 697753085301 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 16:15:47 -0600
+From: Jialin Yang <zeshimengxin71453@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Date: Thu, 17 Dec 2026 16:15:47 -0600
+X-Gm-Features: Aa3M54qgCKZR1DBPrMXnFSfOxRQ4zHrhceW861MYcGGdcrQ0zzB-mRgnmisbBn8
+Message-ID: <CAJ5MVFLG8qNmLMHoRfc3bpmnDLK8cpmhgOwSoOxNSQcKYUTrWQ@mail.gmail.com>
+Subject: [PATCH] drm/panel: nt36523: round up Xiaomi Mi Pad 5 Pro 120 Hz pixel
+ clock
+To: Jianhua Lu <lujianhua000@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Cc: Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Fri, 18 Dec 2026 08:34:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -83,77 +105,68 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A driver that negotiates VIRTIO_F_DMB places every buffer it makes
-available, and all memory a request refers to, inside the Device Memory
-Buffer region the device owns. The backing pages a driver attaches to a
-resource are memory a request refers to, and the specification names them
-as its example of it.
+The 120 Hz modes for the Xiaomi Mi Pad 5 Pro (xiaomi,elish) BOE and CSOT
+panels compute the pixel clock with integer division:
 
-virtio_gpu_object_shmem_init() describes a resource's backing with an
-ordinary shmem scatter-gather table, which drm_gem_shmem_get_pages_sgt()
-allocates and maps against the PCI device, and it publishes either the
-DMA address or the guest physical address of each entry depending on
-virtio_gpu_use_dma_api(). The entry list itself would reach the device
-inside the region; neither kind of address names a position in it, so a
-device confined to the region cannot read the pages the entries name.
+  (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000
+  (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000
 
-Placing that memory in the region is not a matter of mapping it elsewhere:
-the region is sized for the virtqueues and the buffers, and a resource's
-backing is routinely larger than it.
+Truncation drops the fractional pixel clock and yields ~119.9999 Hz.
+Mutter then reports 119999 mHz over wl_output and Waydroid's
+hwcomposer truncates that further to 119 Hz (8403361 ns), causing
+periodic frame drops against the real 120 Hz panel.
 
-Decline the feature until virtio-gpu can place that memory in the region.
-A device that offers VIRTIO_F_DMB is then driven as an ordinary one, and a
-device that requires it fails negotiation rather than rendering from memory
-it cannot reach.
+Use DIV_ROUND_UP() so both modes report 120000 mHz (120.000 Hz).  The
+rounding adds less than 1 kHz to the pixel clock, which is within the
+panel timing tolerances and keeps both modes at 120.000 Hz.
 
-Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
-Assisted-by: ClaudeCode:claude-opus-5 checkpatch sparse
-Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
+Fixes: de8ac5696ebc ("drm/panel: nt36523: Set 120Hz fps for
+xiaomi,elish panels")
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 ---
- drivers/gpu/drm/virtio/virtgpu_drv.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff7..28c4a2265822 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -163,6 +163,20 @@ static void virtio_gpu_config_changed(struct virtio_device *vdev)
- 	schedule_work(&vgdev->config_changed_work);
- }
- 
-+static int virtio_gpu_validate(struct virtio_device *vdev)
-+{
-+	/*
-+	 * A resource's backing pages are memory a request refers to, and a
-+	 * driver that negotiates VIRTIO_F_DMB places that memory in the
-+	 * region the device owns.  virtio_gpu_object_shmem_init() attaches
-+	 * ordinary shmem pages instead, so decline the feature rather than
-+	 * hand the device addresses it cannot reach.
-+	 */
-+	__virtio_clear_bit(vdev, VIRTIO_F_DMB);
-+
-+	return 0;
-+}
-+
- static struct virtio_device_id id_table[] = {
- 	{ VIRTIO_ID_GPU, VIRTIO_DEV_ANY_ID },
- 	{ 0 },
-@@ -269,6 +283,7 @@ static struct virtio_driver virtio_gpu_driver = {
- 	.feature_table_size = ARRAY_SIZE(features),
- 	.driver.name = KBUILD_MODNAME,
- 	.id_table = id_table,
-+	.validate = virtio_gpu_validate,
- 	.probe = virtio_gpu_probe,
- 	.remove = virtio_gpu_remove,
- 	.shutdown = virtio_gpu_shutdown,
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 34b9123..6937a2a 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -8,6 +8,7 @@
+ #include <linux/backlight.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/math.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
+@@ -889,7 +890,7 @@ static int j606f_boe_init_sequence(struct panel_info *pinfo)
+
+ static const struct drm_display_mode elish_boe_modes[] = {
+ 	{
+-		.clock = (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000,
++		.clock = DIV_ROUND_UP((1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168)
+* 120, 1000),
+ 		.hdisplay = 1600,
+ 		.hsync_start = 1600 + 60,
+ 		.hsync_end = 1600 + 60 + 8,
+@@ -903,7 +904,7 @@ static const struct drm_display_mode elish_boe_modes[] = {
+
+ static const struct drm_display_mode elish_csot_modes[] = {
+ 	{
+-		.clock = (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000,
++		.clock = DIV_ROUND_UP((1600 + 200 + 40 + 52) * (2560 + 26 + 4 +
+168) * 120, 1000),
+ 		.hdisplay = 1600,
+ 		.hsync_start = 1600 + 200,
+ 		.hsync_end = 1600 + 200 + 40,
 -- 
-2.50.1
-
+2.56.1
