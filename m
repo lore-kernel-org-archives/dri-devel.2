@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF08606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD3D606A331
 	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XR+xVT0x
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ea9RHXEx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFD9A1133E3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E37CF1133E9;
 	Thu, 17 Dec 2026 21:27:19 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0370C10F0B9
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:27:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 457D21133E2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:27:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797542824;
- bh=TGUDvisS81S+IjtLzRFm68GaqdKNzdpqcnoy0stXTIE=;
+ s=mail; t=1797542818;
+ bh=51lcrJNzWMoGD1ZegtCzDOOu35Bsn482214e15rai2k=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=XR+xVT0x5K4IeNATkfM0mwtwkLlc48cGb6ye/vxMJ3xLi0ex+miOkktDhzI2F1s1g
- 6YPkqGheNZTnI6A+oJQTk4NIjJ9Eoc7k+WTrFnOOIimvoGXOaR7XpCaMiYQ5nMPZCE
- cGMorO1UBVzO1K4htYHrVQdrI1buntGbqIMkCiEXSg1WylOwlG0FoDPLiFIAVUVmzj
- jagvrqC0/SV4kFvzG0KZzcWjNCOawa06wDMcJP4QleMxhc3gWAVJ+YT3/3cqOH+zBR
- tkhKrM5yVu9u7FOhYb7PYkFZS+T9C3bZXICYM09kff636h6W1onNUI/HwbeF9G6Vy9
- DmgwywF21A+uA==
+ b=Ea9RHXExY2Au2jJ98x+sf80AC5wjxNnwr6cngmwQjK3VwEBYW63wQHKWSg1pkYPaH
+ nLyxYQYSkhovIH8mBksWOc3Ik3Rl1QLWPt4Lltqx8cpIykBV2jugJIV1WPS/M/ElJb
+ 1v2GFn64c5g/VYoDuXEN4wvSVa0kO2ya3puuqXpHAFMM5FPBrc042SVIxfty8McOS+
+ zX1dRUtTwayBRNFWHiS0UlrP+uZLm4XR6EDfvDLqCe4bkDBLZ5s2Korli7zXEWxgr/
+ LS3jwXjdVa2gUTL/L04PkRgrAg4A439t1lG/64upvyDlwLDCdu6ularN2cThhBwI1i
+ lYZID1IXvM+Tw==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 98F9617E0EA9;
- Thu, 17 Dec 2026 22:27:04 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id A028017E0778;
+ Thu, 17 Dec 2026 22:26:58 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 23:26:50 +0200
-Subject: [PATCH v4 17/24] drm/tests: hdmi: Cover mode validation against
- connector max_tmds_char_rate
+Date: Thu, 17 Dec 2026 23:26:43 +0200
+Subject: [PATCH v4 10/24] drm/connector: Use the SPD InfoFrame field length
+ defines
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-17-47945d3f6b71@collabora.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-10-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -47,7 +47,9 @@ To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
 Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
+ Igor Paunovic <royalnet026@gmail.com>
 X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,161 +70,124 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test the hdmi_clock_valid() logic that rejects modes whose TMDS
-character rate exceeds connector->hdmi.max_tmds_char_rate.
+DRM_CONNECTOR_HDMI_{VENDOR,PRODUCT}_LEN used to size the vendor and
+product arrays in struct drm_connector_hdmi.  Those arrays are gone and
+both names are now only validated before being copied into the SPD
+InfoFrame, hence the limits they have to be checked against are the ones
+of the SPD InfoFrame fields themselves.
 
-Exercise both an explicit limit set through drm_connector_hdmi_funcs'
-supported_tmds_char_rate and the limit inferred from supported_hdmi_ver.
+Switch the remaining users over to
+HDMI_SPD_INFOFRAME_{VENDOR,PRODUCT}_LEN and drop the DRM specific
+defines, so that the two cannot drift apart.
 
-Also verify that a driver hook can further restrict the connector limit.
-
-Acked-by: Maxime Ripard <mripard@kernel.org>
+Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Tested-by: Robin Räber <robin.raebi@gmail.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 116 +++++++++++++++++++++
- 1 file changed, 116 insertions(+)
+ drivers/gpu/drm/drm_connector.c            |  4 ++--
+ drivers/gpu/drm/tests/drm_connector_test.c | 13 +++++++------
+ include/drm/drm_connector.h                |  8 ++++----
+ 3 files changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index 3268bda0030d..3437a0a528c0 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -190,6 +190,32 @@ static const struct drm_connector_hdmi_funcs reject_100mhz_connector_hdmi_funcs
- 	},
- };
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index 3fda52515b33..dcae52317046 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -579,8 +579,8 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 	if (!hdmi_funcs->vendor || !hdmi_funcs->product)
+ 		return -EINVAL;
  
-+static enum drm_mode_status
-+accept_any_connector_tmds_char_rate_valid(const struct drm_connector *connector,
-+					  const struct drm_display_mode *mode,
-+					  unsigned long long tmds_rate)
-+{
-+	return MODE_OK;
-+}
-+
-+static const struct drm_connector_hdmi_funcs reject_over_165mhz_connector_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_3,
-+	.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
-+	.tmds_char_rate_valid = accept_any_connector_tmds_char_rate_valid,
-+	.avi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+	.hdmi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+};
-+
- static int dummy_connector_get_modes(struct drm_connector *connector)
- {
- 	struct drm_atomic_helper_connector_hdmi_priv *priv =
-@@ -2791,6 +2817,93 @@ static void drm_test_check_mode_valid_reject_max_clock(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, preferred->clock, 25200);
- }
+-	if ((strlen(hdmi_funcs->vendor) > DRM_CONNECTOR_HDMI_VENDOR_LEN) ||
+-	    (strlen(hdmi_funcs->product) > DRM_CONNECTOR_HDMI_PRODUCT_LEN))
++	if ((strlen(hdmi_funcs->vendor) > HDMI_SPD_INFOFRAME_VENDOR_LEN) ||
++	    (strlen(hdmi_funcs->product) > HDMI_SPD_INFOFRAME_PRODUCT_LEN))
+ 		return -EINVAL;
  
-+/*
-+ * Test that the max_tmds_char_rate inferred from supported_hdmi_ver is applied
-+ * as a mode-filtering limit: with an HDMI 1.3 connector and no driver hook,
-+ * drm_hdmi_connector_mode_valid() will reject modes whose TMDS character rate
-+ * exceeds 340 MHz, even though the sink itself advertises a higher limit
-+ * (600 MHz).
-+ */
-+static void
-+drm_test_check_mode_valid_reject_inferred_max_tmds_char_rate(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_display_mode *preferred;
-+
-+	hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_3;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, &hdmi_funcs,
-+					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	preferred = find_preferred_mode(&priv->connector);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 2560);
-+	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 1600);
-+	KUNIT_EXPECT_EQ(test, preferred->clock, 268500);
-+}
-+
-+/*
-+ * Test that a connector-provided max_tmds_char_rate limit (165 MHz) takes
-+ * precedence over a permissive .tmds_char_rate_valid() driver hook and
-+ * drm_hdmi_connector_mode_valid() will reject modes whose computed TMDS
-+ * character rate exceeds the connector limit.
-+ */
-+static void
-+drm_test_check_mode_valid_connector_max_tmds_char_rate_precedes_driver_hook(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_display_mode *preferred;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+					&reject_over_165mhz_connector_hdmi_funcs,
-+					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	preferred = find_preferred_mode(&priv->connector);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 2048);
-+	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 1152);
-+	KUNIT_EXPECT_EQ(test, preferred->clock, 162000);
-+}
-+
-+/*
-+ * Test that a connector-provided max_tmds_char_rate (165 MHz) can be further
-+ * limited by a more restrictive (100 MHz) .tmds_char_rate_valid() driver hook
-+ * and drm_hdmi_connector_mode_valid() will reject modes whose computed TMDS
-+ * character rate exceeds the hook limit.
-+ */
-+static void
-+drm_test_check_mode_valid_driver_hook_limits_connector_max_tmds_char_rate(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = reject_100mhz_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_display_mode *preferred;
-+
-+	hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_3;
-+	hdmi_funcs.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, &hdmi_funcs,
-+					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	preferred = find_preferred_mode(&priv->connector);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 1440);
-+	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 900);
-+	KUNIT_EXPECT_EQ(test, preferred->clock, 88750);
-+}
-+
- /*
-  * Test that drm_hdmi_connector_mode_valid() will accept modes that require a
-  * 4:2:0 chroma subsampling, even if said mode would violate maximum clock
-@@ -2881,6 +2994,9 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_mode_valid_tests[] = {
- 	KUNIT_CASE(drm_test_check_mode_valid_reject),
- 	KUNIT_CASE(drm_test_check_mode_valid_reject_rate),
- 	KUNIT_CASE(drm_test_check_mode_valid_reject_max_clock),
-+	KUNIT_CASE(drm_test_check_mode_valid_reject_inferred_max_tmds_char_rate),
-+	KUNIT_CASE(drm_test_check_mode_valid_connector_max_tmds_char_rate_precedes_driver_hook),
-+	KUNIT_CASE(drm_test_check_mode_valid_driver_hook_limits_connector_max_tmds_char_rate),
- 	KUNIT_CASE(drm_test_check_mode_valid_yuv420_only_max_clock),
- 	KUNIT_CASE(drm_test_check_mode_valid_reject_yuv420_only_connector),
- 	KUNIT_CASE(drm_test_check_mode_valid_accept_yuv420_also_connector_rgb),
+ 	if (!hdmi_funcs->supported_formats ||
+diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
+index d98c6a42ccae..591557c4a8bb 100644
+--- a/drivers/gpu/drm/tests/drm_connector_test.c
++++ b/drivers/gpu/drm/tests/drm_connector_test.c
+@@ -771,7 +771,7 @@ static void drm_test_connector_hdmi_init_product_valid(struct kunit *test)
+ 	priv->hdmi_funcs.product = "Prod";
+ 
+ 	KUNIT_ASSERT_LT(test, strlen(priv->hdmi_funcs.product),
+-			DRM_CONNECTOR_HDMI_PRODUCT_LEN);
++			HDMI_SPD_INFOFRAME_PRODUCT_LEN);
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
+ 				       &dummy_funcs,
+@@ -794,7 +794,7 @@ static void drm_test_connector_hdmi_init_product_length_exact(struct kunit *test
+ 	priv->hdmi_funcs.product = "ProductProductPr";
+ 
+ 	KUNIT_ASSERT_EQ(test, strlen(priv->hdmi_funcs.product),
+-			DRM_CONNECTOR_HDMI_PRODUCT_LEN);
++			HDMI_SPD_INFOFRAME_PRODUCT_LEN);
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
+ 				       &dummy_funcs,
+@@ -817,7 +817,7 @@ static void drm_test_connector_hdmi_init_product_length_too_long(struct kunit *t
+ 	priv->hdmi_funcs.product = "ProductProductProduct";
+ 
+ 	KUNIT_ASSERT_GT(test, strlen(priv->hdmi_funcs.product),
+-			DRM_CONNECTOR_HDMI_PRODUCT_LEN);
++			HDMI_SPD_INFOFRAME_PRODUCT_LEN);
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
+ 				       &dummy_funcs,
+@@ -840,7 +840,7 @@ static void drm_test_connector_hdmi_init_vendor_valid(struct kunit *test)
+ 	priv->hdmi_funcs.vendor = "Vend";
+ 
+ 	KUNIT_ASSERT_LT(test, strlen(priv->hdmi_funcs.vendor),
+-			DRM_CONNECTOR_HDMI_VENDOR_LEN);
++			HDMI_SPD_INFOFRAME_VENDOR_LEN);
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
+ 				       &dummy_funcs,
+@@ -863,7 +863,7 @@ static void drm_test_connector_hdmi_init_vendor_length_exact(struct kunit *test)
+ 	priv->hdmi_funcs.vendor = "VendorVe";
+ 
+ 	KUNIT_ASSERT_EQ(test, strlen(priv->hdmi_funcs.vendor),
+-			DRM_CONNECTOR_HDMI_VENDOR_LEN);
++			HDMI_SPD_INFOFRAME_VENDOR_LEN);
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
+ 				       &dummy_funcs,
+@@ -884,7 +884,8 @@ static void drm_test_connector_hdmi_init_vendor_length_too_long(struct kunit *te
+ 
+ 	priv->hdmi_funcs = dummy_hdmi_funcs;
+ 	priv->hdmi_funcs.vendor = "VendorVendor";
+-	KUNIT_ASSERT_GT(test, strlen(priv->hdmi_funcs.vendor), DRM_CONNECTOR_HDMI_VENDOR_LEN);
++	KUNIT_ASSERT_GT(test, strlen(priv->hdmi_funcs.vendor),
++			HDMI_SPD_INFOFRAME_VENDOR_LEN);
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
+ 				       &dummy_funcs,
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index 1157b909e11c..be7b4b4a12b6 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -1485,15 +1485,15 @@ struct drm_connector_infoframe_funcs {
+  * and controller capabilities
+  */
+ struct drm_connector_hdmi_funcs {
+-#define DRM_CONNECTOR_HDMI_VENDOR_LEN	8
+ 	/**
+-	 * @vendor: HDMI Controller Vendor name.
++	 * @vendor: HDMI Controller Vendor name, at most
++	 * HDMI_SPD_INFOFRAME_VENDOR_LEN characters long.
+ 	 */
+ 	const char *vendor;
+ 
+-#define DRM_CONNECTOR_HDMI_PRODUCT_LEN	16
+ 	/**
+-	 * @product: HDMI Controller Product name
++	 * @product: HDMI Controller Product name, at most
++	 * HDMI_SPD_INFOFRAME_PRODUCT_LEN characters long.
+ 	 */
+ 	const char *product;
+ 
 
 -- 
 2.56.0
