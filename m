@@ -2,38 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C0D606A691
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:03:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A2D606A685
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1mZFkgm9
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PGyOlEHj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CAD9010EFC6;
-	Thu, 17 Dec 2026 18:03:41 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58AC010EF65
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:03:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C6D110EF1A;
+	Thu, 17 Dec 2026 18:03:50 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3667810EFC6
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:03:36 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 0737D1A1B08;
- Thu, 17 Dec 2026 18:03:30 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 74659C072AB;
+ Thu, 17 Dec 2026 18:03:52 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id D046060439;
- Thu, 17 Dec 2026 18:03:29 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id CE5E460439;
+ Thu, 17 Dec 2026 18:03:34 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id B29A0103C1126; Thu, 17 Dec 2026 19:03:25 +0100 (CET)
+ with ESMTPSA id B6788103C1F48; Thu, 17 Dec 2026 19:03:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797530608; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797530613; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=WOj0X+hMKPcZdScqi6WT65UCS4jwdjvq7+q/HFO2bHE=;
- b=1mZFkgm9Y7dOWbnZc0e6V4AvTKQV3I4kpcA3Xp2Z9aWY71z7PLRa+QtvW0Bcu0dV9w3y0m
- dUQjW7Q09aVtw/SP+at+JaBB9OIWF+NWXmI2R4fqi9bOebbAa11LBE3kRtQB/x5CGBFkWb
- GWdOZmBbGpuc4YmSS5ylh9ETS4UHPj7Z27m3qb/Tmg2yrfv9qDY6vnKlAkkDlHXs5G6jIH
- wUYk0ekruFHeypGlBMejUCTFKZjlGBYpoeWqZiJ7zkUnNL7j1tL9qnI0l/jCBIrwsUjTN6
- P5jKh1oi4YSGaC+M/WQjsCQTpMe3yMFl5ZRSfFUj1UqZgiUf5Lt4DbTEYRCdQg==
+ bh=P0dROed+bW79b9hBk2QePvNFPCv8XhzHouS/0NmUIq4=;
+ b=PGyOlEHj9++ewOVkSq5CX9CNiLQvseOCdr2XjIJhJvfSL8s1CLReVoUGAPOMc/+kDwrSG7
+ 4tzgVn2q4MGqHSFWnGrTdoORTw0h8VB4AVc8ttz/kEalkcHREJ7Ces0QpYlCDXXCv4rvDW
+ ClpdeTlKvE2lBIxW+fAIEo6QIALH9edD9qw0UP6jRPYzheX3IRvRUafQhl+znD8BrhbmJA
+ NAb3DSwvmx8Lek8M9gl84ctSpTqzqqlXlBaIkC//lTuL/28v5qf78Ga5CNxzBhm464coKG
+ rWcnEmwt93Gr7abMuR7EwCFNd3ayUw9rRVD2OyOTTyKuEsseP42NMGRr16mWZA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 09/24] drm/connector: Drop redundant max_bpc field
+Subject: Re: [PATCH v3 22/24] drm/tests: bridge: Set supported HDMI version
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -42,15 +42,12 @@ Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Diederik de Haas <diederik@cknow-tech.com>, 
- =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
- Igor Paunovic <royalnet026@gmail.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-9-3e838d2231b2@collabora.com>
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-22-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-9-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-22-3e838d2231b2@collabora.com>
 Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056175.816964.17684903059614390258.b4-review@b4>
+Message-Id: <179753056177.816964.14302017590891775543.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -71,13 +68,16 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 15:08:42 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
-> Now that all users migrated to the new drmm_connector_hdmi_init()
-> signature, max_bpc is provided through struct drm_connector_hdmi_funcs,
-> a reference to which is already stored in drm_connector_hdmi.
+On Thu, 17 Dec 2026 15:08:55 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> Bridges using DRM_BRIDGE_OP_HDMI are now expected to also provide a
+> supported HDMI version.  This is not yet enforced, but will become
+> mandatory once the migration to the new HDMI connector initialization
+> API is completed.
 > 
-> Drop the redundant connector->max_bpc field and point its users to
-> hdmi.funcs->max_bpc instead.
+> Advertise HDMI 1.4 as the default for the test bridges, since that is
+> the highest version that does not require additional initialization
+> data.  This also avoids implying support for HDMI capabilities they do
+> not currently model.
 > 
 > [...]
 
