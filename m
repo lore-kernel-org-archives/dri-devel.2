@@ -2,70 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26516606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A01E606A320
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NsYae7fc
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pt4oj4i/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3675810FD09;
-	Thu, 17 Dec 2026 04:43:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6143E10FE16;
+	Thu, 17 Dec 2026 04:43:48 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0557510F709
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:15 +0000 (UTC)
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 026E510F8E2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797482595;
+ s=mimecast20190719; t=1797482607;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Q/XDDoZXMiU+fmq91fLmkQtKvLvtjUMd2CEt/kz9y2g=;
- b=NsYae7fc08Ti3H2JBhLcHAFO/AiPydzgCSSdTYREa72ydXw4D6ySK4r7CabmlM65QPiGc8
- m+IVuIrUCqjuK2OErFK90J6tAzgqFw5HnPL0O2b82mHdpB0GKTE82KicjXm9G3vACV+9Xm
- p3GgDkaTZl5451yIlPLYXxxbR7vqQwc=
-Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com
- [209.85.208.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=quUn8MkbRE4TPv/A0g6+bWfnQU4CdQSes8aXd98/6to=;
+ b=Pt4oj4i/fr4bhuSDLdyUmI2oi59HaubJqApaQcGHY5d0z9Abrmvl5ndoPOr0C424+uSMqA
+ 3q//ownv+Zr8fu1x891s3EIC95rS5qQKT3I8arGLbAdKGdcciMYbCeCf2l9FiCbUjpQfHX
+ Rwi2pIgOFOM0fjUisUSVEhWeJdOKEC4=
+Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com
+ [209.85.167.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-630-9w-ziQwqMDKIevxDCZeghw-1; Thu, 17 Dec 2026 04:43:13 +0000
-X-MC-Unique: 9w-ziQwqMDKIevxDCZeghw-1
-X-Mimecast-MFC-AGG-ID: 9w-ziQwqMDKIevxDCZeghw_1797482592
-Received: by mail-lj1-f199.google.com with SMTP id
- 38308e7fff4ca-3ad36e654f1so2354471fa.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:13 -0800 (PST)
+ us-mta-343-EsFL3UxqO9mWRD2KF9hy8Q-1; Thu, 17 Dec 2026 04:43:25 +0000
+X-MC-Unique: EsFL3UxqO9mWRD2KF9hy8Q-1
+X-Mimecast-MFC-AGG-ID: EsFL3UxqO9mWRD2KF9hy8Q_1797482604
+Received: by mail-lf1-f72.google.com with SMTP id
+ 2adb3069b0e04-5c556389dbaso30832e87.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:25 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797482592; x=1798087392;
+ d=1e100.net; s=20260707; t=1797482604; x=1798087404;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Q/XDDoZXMiU+fmq91fLmkQtKvLvtjUMd2CEt/kz9y2g=;
- b=pKaE0eO4qnuMQJ4xaq/SMrpRkOgjLRorSDfaNpvA5aUvP4MeBYyIBo+Hvv8obPxKdo
- loIoLJ1yplISzdA7ESNbpMTuyIJdKtloyqPruGs3KV7+34PqvJiM8q5mbjzWDyF7CdIB
- 6oEuZYDp15GJP7rNFhIhZhvsKltP6RAP2W0yA+W0Rdy2IUe/CRGqnuiJh638qU4rEu0D
- 42rE4aezkxWFCHNO+TJS00xDIHTdv4sQ/ObRwRJG84DnOlD6yQD9Jj4w2izjOvt8CkVw
- BIVfa5569UqmsgKWy/iN9G32j9O8v75N1K84bJZbY4+4+DDOgdXZPIcWXd+c2OSF9Pb/
- YJYg==
-X-Gm-Message-State: AB4q+uE9iPmCulyWtl+mMTzv+Nl/dCHVStL906MXBwkhqyog7siGPwAu
- c/pISHlXfoJCYwyujtcVRI2VrjAhSeoNk51FaZXQ1GEyykJxiG7Fe3nBS35CpXES8sZpz7FMi+o
- y+W5nadC//dpw51vyaZcESkLGDHXA8fjNOO9E0kMt95blpJzMH1QefIXzYqV3ME/O7KD0
-X-Gm-Gg: AZFdTZeF1IV+ozl61iKXXbU7jew5ysWmcP/y4r9gdrYyVTTTDxUEjrp/PgfYMsPEIvb
- feuvhzG6b/dQiKUuAhGRLfQGnROiDoF1+ws9LWk3M/ZzR9LnpYVMMu+0Zmp9rTcDE/ljiXHAzpy
- eAqt6Yk+pGCNYNKfZgyxAOA+VkMU5O/shqPNxKHDP/qPhka/v/25hJT1NeIpZefaG2SLm4gJdVy
- u9zJOw1J2O5OLsqbaQ8oXQUI9bvsyN9DjU0SCnDU0p7n8zBGQ8CxwkzPfOXZWTzXd+tcphqq2gC
- mq2gB2rGyRqEkKi7zqCSAP5XP+a8eYeRxfc+BUquleK1UNOucYBxGXINrAu5OhZhJFHbFrCRvod
- 0tJVP57KDMKxxsKcGFNSxKrgfRrYiQQRRpVZzkDEzrA0SXE7HbAo1RAiMc0OCTlba5VEyqVl0OM
- Ka8Fpv
-X-Received: by 2002:a05:6512:3d8e:b0:5c5:1c97:6502 with SMTP id
- 2adb3069b0e04-5c55ac765a2mr169433e87.2.1797482591895; 
- Wed, 16 Dec 2026 20:43:11 -0800 (PST)
-X-Received: by 2002:a05:6512:3d8e:b0:5c5:1c97:6502 with SMTP id
- 2adb3069b0e04-5c55ac765a2mr169415e87.2.1797482591375; 
- Wed, 16 Dec 2026 20:43:11 -0800 (PST)
+ bh=quUn8MkbRE4TPv/A0g6+bWfnQU4CdQSes8aXd98/6to=;
+ b=XBZrIT5Ao+ZIs7a+Ixw+F74bwI7SxoCAXdKbpGtpkTJ9/vAlEDEuNP3b3SP/Mz9l0M
+ SgtblyIbdbpCcjfKwyRT6jeYDbsqgkbGjeRdmNv84zafyUWNQFhpC5zo4zwfwq2OEAIN
+ gowMg9v1OAZarbfR1Qg/BfxJ5KuCu8THf3gTwq57eVlvwKE1+GQB9o1jd1yrujir8Spv
+ BimOF22NQJUHIQwt6xlco4lfdCNqazQbcG7py4dM2chBoGQ4t8vloFMPddmcjNP4MxP3
+ YtXfJfTGMH68HM96MdftOO5Mm2nNcDtslGShOSfKwFD+Pb4VpzYrT+8Hw3APSc9izw52
+ ZwUA==
+X-Gm-Message-State: AB4q+uH+Mukmj7pZd4hPAm8MAeHtCgKtRCdxIo4CKpz2EOlL1lP4bYNN
+ +7htENuq/xOp2dI2wL9d2fiWT/UFmqZWx3eW3iaS50RKT4jt3JZ1Oo9KISreO7a0jLynFn9pF13
+ 8ZXTkllHq2mLBCBRv6FwelehC64ADZKWvJOrcdZ76ur1TSzjWoBebS4jtFFARQolCazSZ
+X-Gm-Gg: AZFdTZe9AoFVMRdu2g0/mJPmL8LekPKKNdGmzxZ6+YXDZ1iJ5w1R+9q20M6ejatnV54
+ 5Bejy5ezx8DsdLJu17I9v6MTplcfI6jt3QcV0nld6N5R7mKVwQAiHZvm6XyWVLdQWo8Giqudeci
+ D5qvNEuqNdB7ALFNm7IzRKkftk724stOdOsTEagCyyCQbJ2fs4J4Emta2/d1cHBRsGWZXtJg+pr
+ D0HHdd+DKIdN24Zqnnx6GubKeFlP9Rn1hhsXxcDThxWPhR7rpDOXsmmUwdyYePT6O+EzFLVUj7g
+ eJSrbaTn8hkfQGyPRfHLUplySMNIXreGA+TkInqah9Yf7YIQpXDw3tQ0Tw99z40vodQ/RfyS0Gq
+ awkDzUfG3m1d4C2r/xAxcLFXCpbfrKpGcG58tm5Q4V7SFS4GpQhFgh5XUOOQwawi28n9qYdLos4
+ 28RKnl
+X-Received: by 2002:a05:6512:3c94:b0:5c3:5491:b73d with SMTP id
+ 2adb3069b0e04-5c55af2b72amr124848e87.41.1797482604185; 
+ Wed, 16 Dec 2026 20:43:24 -0800 (PST)
+X-Received: by 2002:a05:6512:3c94:b0:5c3:5491:b73d with SMTP id
+ 2adb3069b0e04-5c55af2b72amr124845e87.41.1797482603660; 
+ Wed, 16 Dec 2026 20:43:23 -0800 (PST)
 Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.07
+ 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 20:43:08 -0800 (PST)
+ Wed, 16 Dec 2026 20:43:23 -0800 (PST)
 From: mpenttil@redhat.com
 To: linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
@@ -81,17 +81,16 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Michal Hocko <mhocko@suse.com>, Lyude Paul <lyude@redhat.com>,
  Danilo Krummrich <dakr@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own MIGRATE
- invalidations
-Date: Thu, 17 Dec 2026 06:42:00 +0200
-Message-ID: <20261217044208.3464597-12-mpenttil@redhat.com>
+Subject: [PATCH v19 15/19] drm/nouveau: serialize the copy channel users
+Date: Thu, 17 Dec 2026 06:42:04 +0200
+Message-ID: <20261217044208.3464597-16-mpenttil@redhat.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217044208.3464597-1-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: wjo-ye-mcW4eUhgOE3XFxeu9yNTRJTK2OjPXHoG3dqg_1797482592
+X-Mimecast-MFC-PROC-ID: go5nPIoSrSBByCT9Jy9uyGpJ3p6yh-2KREpVyFqR07s_1797482604
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -116,163 +115,232 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mika Penttilä <mpenttil@redhat.com>
 
-Every dmirror of a device skips MMU_NOTIFY_MIGRATE invalidations owned
-by the device, since the migrating dmirror updates its page table
-itself. But a second dmirror of the same device (a second open) never
-updates its page table on a migration it doesn't run: after a CPU fault
-migrates a device private page back, its entry still points at the
-freed backing page, and a read through it is a use after free.
+The migration copy channel is shared by TTM buffer moves and the dmem
+users (CPU faults in migrate_to_ram(), bulk migration and chunk
+eviction). TTM serializes its own moves with cli->mutex, but the dmem
+users take no lock, so they can interleave the copy and clear commands
+they write to the push buffer, and the fences they emit, with each other
+and with TTM moves.
 
-Record the task running a migration in the dmirror, and skip only the
-invalidations of that migration; a dmirror's ioctls now run one at a
-time, so no other thread on the same fd overwrites the record, or fills
-the page table while the migration skips its invalidation. Other
-dmirrors, and every dmirror for a CPU fault back, now invalidate.
-Migrations back to system memory don't skip at all: the invalidation
-clears the range from every dmirror, so the xa_erase() of
-dmirror_devmem_fault_alloc_and_copy() is no longer needed. That clearing
-shows in hmm-tests' benchmark_thp_migration: about 0.13 ms per 2 MB
-migrated back to system memory.
+Add drm->ttm.chan_lock for all users of the channel. The dmem wrappers
+nouveau_dmem_copy() and nouveau_dmem_clear() take it around their
+pushes, nouveau_fence_new() around the fence emit on the channel (also
+when suspend idles it), and nouveau_bo_move_m2mf() around the fence
+sync, the copy and the fence emit. It is never held across memory
+allocation: migrate_to_ram() copies under svmm->mutex, and reclaim can
+take svmm->mutex through the mmu notifier. So the fences are allocated
+before taking it. Under it, nouveau_fence_sync() neither waits nor
+allocates: nouveau_bo_move() has waited for the fences of the bo, and
+TTM reserved the fence slot. dmem can't use cli->mutex instead, since
+TTM allocates memory under it.
 
-A second dmirror reads the device's own device private pages through
-hmm_range_fault(), and dmirror_do_fault() stored the device private page
-itself, which has no memory behind it: dmirror_do_read() and
-dmirror_do_write() would access a pfn without RAM. Map its backing page
-instead, as dmirror_migrate_finalize_and_map() does.
-
-Fixes: 7d17e83abec1 ("mm/hmm/test: use the new migration invalidation")
+Fixes: 5be73b690875 ("drm/nouveau/dmem: device memory helpers for SVM")
 Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
 ---
- lib/test_hmm.c | 43 +++++++++++++++++++++++++++++++++++--------
- 1 file changed, 35 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_bo.c    | 36 ++++++++++++++++------
+ drivers/gpu/drm/nouveau/nouveau_dmem.c  | 41 +++++++++++++++++++++----
+ drivers/gpu/drm/nouveau/nouveau_drv.h   |  9 ++++++
+ drivers/gpu/drm/nouveau/nouveau_fence.c |  7 +++++
+ drivers/gpu/drm/nouveau/nouveau_ttm.c   |  1 +
+ 5 files changed, 79 insertions(+), 15 deletions(-)
 
-diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-index 545e4d39e621..914dc212f53e 100644
---- a/lib/test_hmm.c
-+++ b/lib/test_hmm.c
-@@ -93,6 +93,10 @@ struct dmirror {
- 	struct mmu_interval_notifier	notifier;
- 	struct mutex			mutex;
- 	__u64			flags;
-+	/* Task running a migration for this dmirror, see invalidate */
-+	struct task_struct		*migrating;
-+	/* One ioctl at a time: none runs during a migration of this dmirror */
-+	struct mutex			ioctl_mutex;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb92575eb4..7ffbc2645502 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -954,22 +954,36 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict,
+ 			return ret;
+ 	}
+ 
++	/* Allocated here: no allocation under ttm.chan_lock. */
++	ret = nouveau_fence_create(&fence, chan);
++	if (ret)
++		return ret;
++
+ 	if (drm_drv_uses_atomic_modeset(drm->dev))
+ 		mutex_lock(&cli->mutex);
+ 	else
+ 		mutex_lock_nested(&cli->mutex, SINGLE_DEPTH_NESTING);
+ 
++	/*
++	 * chan is shared with the dmem migration copies. Under the lock
++	 * nouveau_fence_sync() neither waits nor allocates: nouveau_bo_move()
++	 * waited for the fences of the bo (ttm_bo_wait_ctx()), and
++	 * ttm_bo_handle_move_mem() reserved the fence slot.
++	 */
++	mutex_lock(&drm->ttm.chan_lock);
+ 	ret = nouveau_fence_sync(nouveau_bo(bo), chan, true, ctx->interruptible);
+-	if (ret)
+-		goto out_unlock;
+-
+-	ret = drm->ttm.move(chan, bo, bo->resource, new_reg);
+-	if (ret)
+-		goto out_unlock;
+-
+-	ret = nouveau_fence_new(&fence, chan);
+-	if (ret)
++	if (!ret)
++		ret = drm->ttm.move(chan, bo, bo->resource, new_reg);
++	if (ret) {
++		mutex_unlock(&drm->ttm.chan_lock);
++		goto out_free;
++	}
++	ret = nouveau_fence_emit(fence);
++	mutex_unlock(&drm->ttm.chan_lock);
++	if (ret) {
++		nouveau_fence_unref(&fence);
+ 		goto out_unlock;
++	}
+ 
+ 	/* TODO: figure out a better solution here
+ 	 *
+@@ -983,7 +997,11 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict,
+ 	ret = ttm_bo_move_accel_cleanup(bo, &fence->base, evict, false,
+ 					new_reg);
+ 	nouveau_fence_unref(&fence);
++	goto out_unlock;
+ 
++out_free:
++	/* Not emitted, so not yet a dma_fence to put. */
++	kfree(fence);
+ out_unlock:
+ 	mutex_unlock(&cli->mutex);
+ 	return ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+index eacac8055834..ec6332d7d5b3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
++++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+@@ -75,6 +75,7 @@ struct nouveau_dmem_chunk {
+ struct nouveau_dmem_migrate {
+ 	nouveau_migrate_copy_t copy_func;
+ 	nouveau_clear_page_t clear_func;
++	/* drm->ttm.chan; serialized with TTM by drm->ttm.chan_lock */
+ 	struct nouveau_channel *chan;
  };
  
- /*
-@@ -172,6 +176,7 @@ static int dmirror_fops_open(struct inode *inode, struct file *filp)
+@@ -93,6 +94,34 @@ struct nouveau_dmem_dma_info {
+ 	size_t size;
+ };
  
- 	dmirror->mdevice = container_of(cdev, struct dmirror_device, cdevice);
- 	mutex_init(&dmirror->mutex);
-+	mutex_init(&dmirror->ioctl_mutex);
- 	xa_init(&dmirror->pt);
++/*
++ * The fence for the copy is emitted after the lock is dropped, by
++ * nouveau_fence_new(): a TTM move queued in between only delays it.
++ */
++static int nouveau_dmem_copy(struct nouveau_drm *drm, u64 npages,
++			     enum nouveau_aper dst_aper, u64 dst_addr,
++			     enum nouveau_aper src_aper, u64 src_addr)
++{
++	int ret;
++
++	mutex_lock(&drm->ttm.chan_lock);
++	ret = drm->dmem->migrate.copy_func(drm, npages, dst_aper, dst_addr,
++					   src_aper, src_addr);
++	mutex_unlock(&drm->ttm.chan_lock);
++	return ret;
++}
++
++static int nouveau_dmem_clear(struct nouveau_drm *drm, u32 length,
++			      enum nouveau_aper dst_aper, u64 dst_addr)
++{
++	int ret;
++
++	mutex_lock(&drm->ttm.chan_lock);
++	ret = drm->dmem->migrate.clear_func(drm, length, dst_aper, dst_addr);
++	mutex_unlock(&drm->ttm.chan_lock);
++	return ret;
++}
++
+ static struct nouveau_dmem_chunk *nouveau_page_to_chunk(struct page *page)
+ {
+ 	return container_of(page_pgmap(page), struct nouveau_dmem_chunk,
+@@ -168,10 +197,10 @@ static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
+ 	if (dma_mapping_error(dev, dma_info->dma_addr))
+ 		return -EIO;
  
- 	ret = mmu_interval_notifier_insert(&dmirror->notifier, current->mm,
-@@ -290,6 +295,20 @@ static int dmirror_do_fault(struct dmirror *dmirror, struct hmm_range *range)
- 		page = hmm_pfn_to_page(*pfns);
- 		WARN_ON(!page);
- 
+-	if (drm->dmem->migrate.copy_func(drm, folio_nr_pages(sfolio),
+-					 NOUVEAU_APER_HOST, dma_info->dma_addr,
+-					 NOUVEAU_APER_VRAM,
+-					 nouveau_dmem_page_addr(spage))) {
++	if (nouveau_dmem_copy(drm, folio_nr_pages(sfolio),
++			      NOUVEAU_APER_HOST, dma_info->dma_addr,
++			      NOUVEAU_APER_VRAM,
++			      nouveau_dmem_page_addr(spage))) {
+ 		dma_unmap_page(dev, dma_info->dma_addr, page_size(dpage),
+ 					DMA_BIDIRECTIONAL);
+ 		return -EIO;
+@@ -764,13 +793,13 @@ static unsigned long nouveau_dmem_migrate_copy_one(struct nouveau_drm *drm,
+ 		dma_info->size = page_size(spage);
+ 		if (dma_mapping_error(dev, dma_info->dma_addr))
+ 			goto out_free_page;
+-		if (drm->dmem->migrate.copy_func(drm, folio_nr_pages(page_folio(spage)),
++		if (nouveau_dmem_copy(drm, folio_nr_pages(page_folio(spage)),
+ 			NOUVEAU_APER_VRAM, paddr, NOUVEAU_APER_HOST,
+ 			dma_info->dma_addr))
+ 			goto out_dma_unmap;
+ 	} else {
+ 		dma_info->dma_addr = DMA_MAPPING_ERROR;
+-		if (drm->dmem->migrate.clear_func(drm, page_size(dpage),
++		if (nouveau_dmem_clear(drm, page_size(dpage),
+ 			NOUVEAU_APER_VRAM, paddr))
+ 			goto out_free_page;
+ 	}
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drv.h b/drivers/gpu/drm/nouveau/nouveau_drv.h
+index 5fc75dc750ed..25225a2bc026 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drv.h
++++ b/drivers/gpu/drm/nouveau/nouveau_drv.h
+@@ -241,6 +241,15 @@ struct nouveau_drm {
+ 			    struct ttm_buffer_object *,
+ 			    struct ttm_resource *, struct ttm_resource *);
+ 		struct nouveau_channel *chan;
 +		/*
-+		 * Device private pages are backed by system pages: map those.
-+		 * The entry holds no reference: when the page migrates away,
-+		 * every dmirror but the one running the migration invalidates
-+		 * it, and that one updates its page table itself.
++		 * Serializes the users of chan, TTM buffer moves and the dmem
++		 * (SVM) migration copies: the commands they write to its push
++		 * buffer and the fences they emit (nouveau_fence_new() takes
++		 * it for chan). Taken under cli->mutex and svmm->mutex. Never
++		 * allocate memory while holding it: reclaim can take
++		 * svmm->mutex through the mmu notifier.
 +		 */
-+		if (is_device_private_page(page)) {
-+			struct folio *folio = page_folio(page);
-+			struct page *rpage = BACKING_PAGE(folio_page(folio, 0));
-+
-+			page = folio_page(page_folio(rpage),
-+					  folio_page_idx(folio, page));
-+		}
-+
- 		entry = page;
- 		if (*pfns & HMM_PFN_WRITE)
- 			entry = xa_tag_pointer(entry, DPT_XA_TAG_WRITE);
-@@ -326,11 +345,15 @@ static bool dmirror_interval_invalidate(struct mmu_interval_notifier *mni,
- 	struct dmirror *dmirror = container_of(mni, struct dmirror, notifier);
++		struct mutex chan_lock;
+ 		struct nvif_object copy;
+ 		int mtrr;
+ 		int type_vram;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_fence.c b/drivers/gpu/drm/nouveau/nouveau_fence.c
+index ddc4fdaecf61..3a1c11b2967f 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_fence.c
++++ b/drivers/gpu/drm/nouveau/nouveau_fence.c
+@@ -423,13 +423,20 @@ int
+ nouveau_fence_new(struct nouveau_fence **pfence,
+ 		  struct nouveau_channel *chan)
+ {
++	struct nouveau_drm *drm = chan->cli->drm;
++	/* The TTM copy channel is shared with dmem, see ttm.chan_lock */
++	bool shared = chan == drm->ttm.chan;
+ 	int ret = 0;
  
- 	/*
--	 * Ignore invalidation callbacks for device private pages since
--	 * the invalidation is handled as part of the migration process.
-+	 * Ignore the invalidation of a migration this dmirror is running
-+	 * itself: its page table is updated as part of that migration. Every
-+	 * other dmirror of the device, and every migration this dmirror isn't
-+	 * running (another dmirror's, a CPU fault back), still invalidates,
-+	 * so no dmirror keeps a page that is migrated away and freed.
- 	 */
- 	if (range->event == MMU_NOTIFY_MIGRATE &&
--	    range->owner == dmirror->mdevice)
-+	    range->owner == dmirror->mdevice &&
-+	    READ_ONCE(dmirror->migrating) == current)
- 		return true;
- 
- 	if (mmu_notifier_range_blockable(range))
-@@ -1194,7 +1217,6 @@ static vm_fault_t dmirror_devmem_fault_alloc_and_copy(struct migrate_vma *args,
- 
- 			src_page = pfn_to_page(page_to_pfn(spage) + i);
- 
--			xa_erase(&dmirror->pt, addr >> PAGE_SHIFT);
- 			addr += PAGE_SIZE;
- 			copy_highpage(dst_page, src_page);
- 		}
-@@ -1320,6 +1342,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 
- 	ret = 0;
- 	mmap_read_lock(mm);
-+	WRITE_ONCE(dmirror->migrating, current);
- 	for (addr = start; addr < end; addr = next) {
- 		vma = vma_lookup(mm, addr);
- 		if (!vma || !(vma->vm_flags & VM_READ)) {
-@@ -1348,6 +1371,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 		dmirror_migrate_finalize_and_map(&args, dmirror);
- 		migrate_vma_finalize(&args);
- 	}
-+	WRITE_ONCE(dmirror->migrating, NULL);
- 	mmap_read_unlock(mm);
- 	mmput(mm);
- 
-@@ -1371,6 +1395,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 	goto free_mem;
- 
- out:
-+	WRITE_ONCE(dmirror->migrating, NULL);
- 	mmap_read_unlock(mm);
- 	mmput(mm);
- free_mem:
-@@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
- 	cmd.cpages = 0;
- 	cmd.faults = 0;
- 
-+	mutex_lock(&dmirror->ioctl_mutex);
- 	switch (command) {
- 	case HMM_DMIRROR_READ:
- 		ret = dmirror_read(dmirror, &cmd);
-@@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
- 		ret = dmirror_read_unlocked(dmirror, &cmd, 0);
- 		break;
- 	default:
--		return -EINVAL;
-+		ret = -EINVAL;
- 	}
-+	mutex_unlock(&dmirror->ioctl_mutex);
+ 	ret = nouveau_fence_create(pfence, chan);
  	if (ret)
  		return ret;
  
-@@ -1820,9 +1847,9 @@ static vm_fault_t dmirror_devmem_fault(struct vm_fault *vmf)
++	if (shared)
++		mutex_lock(&drm->ttm.chan_lock);
+ 	ret = nouveau_fence_emit(*pfence);
++	if (shared)
++		mutex_unlock(&drm->ttm.chan_lock);
+ 	if (ret)
+ 		nouveau_fence_unref(pfence);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_ttm.c b/drivers/gpu/drm/nouveau/nouveau_ttm.c
+index cfc0868e2dd3..556907892a4a 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_ttm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_ttm.c
+@@ -348,6 +348,7 @@ nouveau_ttm_init(struct nouveau_drm *drm)
  	}
- 	migrate_vma_pages(&args);
- 	/*
--	 * No device finalize step is needed since
--	 * dmirror_devmem_fault_alloc_and_copy() will have already
--	 * invalidated the device page table.
-+	 * No device finalize step is needed: the MMU_NOTIFY_MIGRATE
-+	 * invalidation of migrate_vma_setup() already cleared the range from
-+	 * the page table of every dmirror.
- 	 */
- 	migrate_vma_finalize(&args);
- err:
+ 
+ 	mutex_init(&drm->ttm.io_reserve_mutex);
++	mutex_init(&drm->ttm.chan_lock);
+ 	INIT_LIST_HEAD(&drm->ttm.io_reserve_lru);
+ 
+ 	NV_INFO(drm, "VRAM: %d MiB\n", (u32)(drm->gem.vram_available >> 20));
 -- 
 2.55.0
 
