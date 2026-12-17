@@ -2,167 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED01A606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 06:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23222606A32E
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 06:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=MwSeIOGw;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Lh9cVW4L
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BQrjCRlG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5BDB210E47F;
-	Thu, 17 Dec 2026 06:18:00 +0000 (UTC)
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com
- [148.163.154.28])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B383C10E3BC
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 06:17:48 +0000 (UTC)
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
- by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BH3b2N51889329; Thu, 17 Dec 2026 00:17:32 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint-05-2026; bh=LfMhaFUHLzxPzZOqZhmPOO+egYHQUoy85iM1VVSi9
- m8=; b=MwSeIOGwoSwifNXQ2qthSiv7qb8dJqoSwIfmAmNTqqSPlKCzVNJajeWzO
- 6thI07okwVs3nlu3bVcM/Vz4FQPmZ4/hZ146rgJNrImUjKH9ln3/WpXqrFVI9FyK
- kJo3kaJn8jGBOobKc8+gE3sDR7uKkgy5MqODzc+Kp9ng+X1VcMI3EzPkDf5dUdEg
- gbUsgPotwsMEbIt+TA6AXx8CVf+wxJqci+C6cOt7OANKvLlMbU1DrpC9gC3OW76B
- PI5ihn4yJC1Ejd6jIFgl2wS21N+Z/e4RhQK9tbGwoGtxlUkByR2WLN2TrGgYOJqo
- nylpj/RBPnGFx9EDEVD5xSluR+PDg==
-Received: from mw6pr02cu001.outbound.protection.outlook.com
- (mail-westus2azon11012016.outbound.protection.outlook.com [52.101.48.16])
- by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jm6hth2g5-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Thu, 17 Dec 2026 00:17:31 -0600 (CST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 86B1810E868;
+	Thu, 17 Dec 2026 06:19:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C96010E6A1;
+ Thu, 17 Dec 2026 06:19:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797488394; x=1829024394;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=u6/vljfoQnE48nnq9ZFhYyFQ5wbEWbH2u/KU8BZ7Pb8=;
+ b=BQrjCRlGI8YCyZv8dfDFut7jGJKdyXqP+5VU2QQd7+YCYr4oboybxtJG
+ j887eRNrQixhwDfjDAErkpO8ESn9UEOqY3K+WHJtxdxjVf3RVZv2EotM4
+ SvlROzfT+xJfqcJswwMlf4xOB5VuCPZ2gHOeZbkCfp9mnA5TiHVhdXggJ
+ A0k/bazYxCieeIhDZUTOrAAtGMssV5ktZ6yEW+jLMMW2bOH+akcJxaE4J
+ +ZZUUUQyK+J8rdYi2TKHngz2+DPgv526Cl1VJ+nLweugVIwNbvY2+azOS
+ QgRhBMY1BR8AVU2pHIT7Jjy0vLj02zcMGXALVGbH30jHxp3+DR0bKVOe2 A==;
+X-CSE-ConnectionGUID: DDvohB0VQcCH8X9WH3B/Jw==
+X-CSE-MsgGUID: zmvd6pGFRa+11CRFPq9XKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6520842"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6520842"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 22:19:50 -0800
+X-CSE-ConnectionGUID: 5/44f+siQZqqRZS5gecNgg==
+X-CSE-MsgGUID: GOLasi+nRcecSZ85tsi/sA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17448301"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 22:19:49 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 22:19:49 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 22:19:49 -0800
+Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.39) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 22:19:47 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=io4W7nNzsLyTwBJ6YsrWve99sYnTtx+HeZ6KXeDmf64Ryf/eNyR1EKBu0c6BJNvjHO+GUzkZwGvIcdFAomm3T7p7KEPYItTvstfja4cUL+PAMFVrQI2eifLiRHVciHFIZq6DSEngLArfL1do22KTMqobtSMzrjXns5rC7Z4IsyExcHypJNsNLgKQl771DE81XUwwk8hPN3d1uh/qRNQIRdw+e4/JhLgewNvRkZIIeJyUrfxikJVru6gLKa8I/6OEH8lek99U6hxUhCJDELW6FgxFRJ38/OgdNogtriewhJaO/vo8nhMfyrywyztDO8ulaFvyUPRrsvJWYRWGs0TPaA==
+ b=p5Q3NMMnhMag+UxIxicNd5jUaDI/Lzwr4wSL0kzS9MJNpCPKai8M27k/Fp6p8CaAyV9NQdciNZUusVpbaB7FfxW6WG5Nk23nES+Xle3Z5z2AjXzmwQGnRnfoYdNVSvAUkCbsCWbPYYxYzhv9D/2FtfO6DmpU7uR1G2yGCFYxuQ4qxBlslnZicjsgewAX+L+VodHA1vXpFG1vY0tY/1Id9mUEy4KWz/Uh8jmjkYOGAvladlneCllREFkYCoJuqPjuol6JYAWrd1YPJOx3h3zMnV48PAzXClXmsHnOl+2cP3SOi+0100ZU5GoiTD3/9igiowF0Wq7SPcj5GDgMwPc/Hg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LfMhaFUHLzxPzZOqZhmPOO+egYHQUoy85iM1VVSi9m8=;
- b=vxwxkY4ixIcApVfBnLstfFKPbWXpoEJt8BHbgHvlJld+n9vnapwl5I4PIOL4SkPHRgfkiGz+04DC0aRsCGfzoSMsuvOASRZDyxIuWYVxX7NDGGMMfohN3i29S1VXw4kvkfXstzf6omejmEgWwmD7+bvXzDiI4ZTtWLK2SKEdHMVOcqqIflsexHH4Dc3S2f2pL9xJ2k181/6OTbq3cLoOsQJun72IBnKYn6gxOQY/6lKc+ZjxxI4VN2yGV1uedwqj7fdH7ZLDdo+rniC6tAdqxOHsg8d9yNZ8wnaqxY+7+7edG4F+iRCQj0njcxIJcHDH9QR36iD626o2suJOtYctSQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=phytec.de smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LfMhaFUHLzxPzZOqZhmPOO+egYHQUoy85iM1VVSi9m8=;
- b=Lh9cVW4Lrx7M7aG4brslzlYi1IAtgNIdH0fwk8rNCtBMrPo2A7KHt8cxLfiqjvbQOkUOy/PMWa9MPDZIuwHuuYW6gbe0iDEQFv8Fv9UqGW1H9KiCgoCjdOQwTGzL4+igFEf5ffiSMehrhNJc6OVq0OWdrpOFqfsvtisTp4WyxEU=
-Received: from BN9PR03CA0959.namprd03.prod.outlook.com (2603:10b6:408:108::34)
- by DS7PR10MB4975.namprd10.prod.outlook.com (2603:10b6:5:3b1::10) with
+ bh=u6/vljfoQnE48nnq9ZFhYyFQ5wbEWbH2u/KU8BZ7Pb8=;
+ b=fit9KJ9RuTEKdaKHlMbqzy7iUupcTfG0hTDjwij+7yaZBEZqZIAansJX0QfJMWk/ajKrSFreAzQKLCS18RdCzZWggT9XkiRGb255nh6XxO0W3WBuPbFoKkBVdMs+o9+gv/Dt3oxIRHcLM+TFI3IFhiq9ZIPN6r6DN1XyV20IvkIog2yaDsPgi+NNS+vGaT3VS4d8k0ICpGUDWknGDqZwKTIHvqRTlIf8dKyO8OlKCOz0wgpPpoRucQn2z65Y2kp1MUNokRxmFV0t3w/XlTpQ/cRXfnDLfqi6sbRTE+CxnX2Z1conqKKaiTaiXjOlOFgjfMug4PLOMwUxsWEEtWqpdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DM4PR11MB5456.namprd11.prod.outlook.com (2603:10b6:5:39c::14)
+ by DS6PR11MB721915.namprd11.prod.outlook.com (2603:10b6:8:4c5::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 06:17:27 +0000
-Received: from BL6PEPF0006C3E1.namprd02.prod.outlook.com
- (2603:10b6:408:108:cafe::ac) by BN9PR03CA0959.outlook.office365.com
- (2603:10b6:408:108::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 17 Dec 2026 06:17:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- BL6PEPF0006C3E1.mail.protection.outlook.com (10.167.249.231) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 06:17:27 +0000
-Received: from DLEE202.ent.ti.com (157.170.170.77) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 17 Dec
- 2026 00:17:08 -0600
-Received: from DLEE203.ent.ti.com (157.170.170.78) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 17 Dec
- 2026 00:17:08 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE203.ent.ti.com
- (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 17 Dec 2026 00:17:08 -0600
-Received: from [10.249.34.25] ([10.249.34.25])
- by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BH6H7L6907440;
- Thu, 17 Dec 2026 00:17:07 -0600
-Message-ID: <281d6129-24db-4179-969c-771047ecea40@ti.com>
-Date: Thu, 17 Dec 2026 00:17:06 -0600
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 06:19:46 +0000
+Received: from DM4PR11MB5456.namprd11.prod.outlook.com
+ ([fe80::62e5:4a7c:f965:9082]) by DM4PR11MB5456.namprd11.prod.outlook.com
+ ([fe80::62e5:4a7c:f965:9082%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 06:19:45 +0000
+From: "Lin, Shuicheng" <shuicheng.lin@intel.com>
+To: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, Natalie
+ Vock <nat@pixelcluster.dev>, Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ "Auld, Matthew" <matthew.auld@intel.com>, "Brost, Matthew"
+ <matthew.brost@intel.com>, =?iso-8859-1?Q?Thomas_Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2] drm/ttm: Don't warn on oversized page directory
+ allocations
+Thread-Topic: [PATCH v2] drm/ttm: Don't warn on oversized page directory
+ allocations
+Thread-Index: AQHdeZ6/7xp52b9J/UeaSwsMBETrm7dg6Lpw
+Date: Thu, 17 Dec 2026 06:19:45 +0000
+Message-ID: <DM4PR11MB5456013BDC3B56D83519821CEA5D2@DM4PR11MB5456.namprd11.prod.outlook.com>
+References: <20261121095703.1571697-2-shuicheng.lin@intel.com>
+In-Reply-To: <20261121095703.1571697-2-shuicheng.lin@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM4PR11MB5456:EE_|DS6PR11MB721915:EE_
+x-ms-office365-filtering-correlation-id: 052428c5-a3b6-4bca-1b0f-08df5c05bf05
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|376014|366016|1800799024|10070799003|22082099003|18002099003|38070700021|10067099003|261009223027099003|261009221227099003|261102123227099003|261102130727099003|261021123027099003|261026140227099003|261021135927099003|261028144727099003|261022105027099003|261021121427099003|261026121527099003|6133799003|56012099006|11063799006;
+x-microsoft-antispam-message-info: 9jOfPH/YI/kuM6nyYaosNI3Okr4+7joAFPkGKOMn+JFC3qeQYqNqC16wtJkgJ3EsW7ep86Jc6Vjvl3E++P9zFZ0yXTVRXtFfzVMfwjwCXl+HZc7fv8QNGFnhqjOTxiEIdNNZBOIT5KWF/fvNu4T3+lOPYFRf+N+t21pLXF/kjnF+fnnLBwU+gY4DpqBjZQ0F1ITNGixDWmEwr0FKphdkCz6ctX9HvHqZSbaOhCA2sXzV9n89fJD1KlS6awJ5oSa/0xsQE+pkZAV8llzgaoju8RttXJ0Jg5sFSmCvU+LKGB19JRhMiUpEttLuNXRU8kKXwl8kyG991KPgfUgiFu6KhL4zveGCuZ1R1jP+y9vy2+lfawUkiIX6yia73z3s7ZahtuXywjcuk4QyZ37UBXKZO6y0TTDj0cYopo9+Fp7YNn6Z+77oG4kjO7v+mtkvgOnRD6gPW/FbDkFDnJ2/QWG3wBxU/mqsEhsKBRZSBt+tec1zMoeStoVHq6mlUunaxJ/946wgkKRPBPrEuSx/EpJWObtgSUy894iX6WTCE8TBl468kLf2XAjdHluGQ30XODaiMcsuTDskfdB6RoCxwd66/yKWjBfAnbGOJY6a1V7WRumt3YYCY8PC9gP2jq4sVjx3YaQUYm9OtIv5zVCdrDe30SyyOJRKnXulsEbwiAyLlJk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR11MB5456.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(10070799003)(22082099003)(18002099003)(38070700021)(10067099003)(261009223027099003)(261009221227099003)(261102123227099003)(261102130727099003)(261021123027099003)(261026140227099003)(261021135927099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026121527099003)(6133799003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?bbP08NuLHuKUxSD0I1vb0GhBDD1e/xw7PzfcOtkjS9Vv8frXGjwnX5H73x?=
+ =?iso-8859-1?Q?oJt3UO4Hg+nK9kQcwHKYPzoGo7VMYHmKVsYTX2lFr/wfBsx/JtihyVkcHw?=
+ =?iso-8859-1?Q?MxfXgLXDyNRfMl1Dx49pm6j/5OrPnVRWtbXoe00muZj5z+idJb0JCgX6bT?=
+ =?iso-8859-1?Q?HRiAzOcU0MMp8Y+GDhoOqkp3/6qkby7qiWfaNa4lCBUkiS1c0WGinlCwVW?=
+ =?iso-8859-1?Q?ytUeei2jSihaDQhCV8mC8Z1Cff0JXwosbUevZ0ymI0V422pwY//6WRXCFU?=
+ =?iso-8859-1?Q?sYgBmi8el3PlfsdE6JOJDpj9dXoG8ObKUUKysHsY57iCf0xnJ47IxL0wUN?=
+ =?iso-8859-1?Q?8k1eEAnSvZjPNPaRrl4z+c9DQnrad3uPDaF6FhnPcao8txy3CMFV0svaAz?=
+ =?iso-8859-1?Q?0trJ1iTp8CFL9hedDgoX6H5sVrI2OkJ/LQu4YPp3FAXUl5WS1ebVoRQQYt?=
+ =?iso-8859-1?Q?XeQ+ML15qRjxpEU7vmLgqtenRk3unBpliUqMbKgLOTz1ldPpKna/pLrJQ8?=
+ =?iso-8859-1?Q?dXmZ1uLqNUDqd2DazAuNwYI4pzZW1VbQPkN4wcz4kqmzBxHn0UWbf7o+1i?=
+ =?iso-8859-1?Q?cv4cO2JE6azJk3cJSw1hUPyZw11lC3bdKK59wXpSzO5Gc9PeNF/YlKvO96?=
+ =?iso-8859-1?Q?i0Ezs7N92qTXtGnWQFih8iTXF68VUOFJpiLWyg/3XxDr5b9SV4+UZHaY6z?=
+ =?iso-8859-1?Q?pzOHgRch8eGYcGOlqEf49HtDt+7MWS5it5MGBHQPxumcoTzraVYpbT0Ixw?=
+ =?iso-8859-1?Q?aPpDnTcz19VOGFOYmwvjszg/Hui/nSOyxeYddqoqs95vOtJORhu54znjW3?=
+ =?iso-8859-1?Q?rBcBNqccexXxfA+YmApKEXgQ/MNMZwo0BxL68c5ioyh98ZsHTYl701qrhS?=
+ =?iso-8859-1?Q?iyyHZBicGt93I8VBvntsMmyXDSBkOKRzsCjzz+v7lFcgqdUB+OS9Fd7cK5?=
+ =?iso-8859-1?Q?bZe2xmEXr08Jd5bV1lWBCUU4ppLG046VJxz6J8GTnkjS/93uiOJJOPlLD+?=
+ =?iso-8859-1?Q?pV4QoerzcXfis9pi8IFSb8sn9mnJN+qb1It8+eQbbt1+HPDBhUegB6fDVo?=
+ =?iso-8859-1?Q?E8AGeEpL5RNUqDo/IfL+u6hXkS/A5tBsaoHr6pd3RWey2KSZYOIKTQn5q3?=
+ =?iso-8859-1?Q?1EGJAOH3W8ZzRYRQwnCPNh+8bGqIltUV5I5jZkICjM8WOfVGBnhKl7BJXG?=
+ =?iso-8859-1?Q?L+xmVCakQ7XZIXO2sWwwPwA8SiOx/v25ujFCrOZFbTdTQa5harojSe9mxu?=
+ =?iso-8859-1?Q?hmc7CD1ua3MpBjsFAflg+Yzzp1gZNDlge+BhhY68ztthssaiwmjkYzqL0/?=
+ =?iso-8859-1?Q?LT537PONDYhdIz0VM9UWouelLbDwd7XzPi+t8fZzcPO55lGRUhNVSO28LL?=
+ =?iso-8859-1?Q?2oI/ihdFcx+mlpJjXjadqVbWTnVbMWUoWKtk5CuzKr/Li9CUYTcZkMz7NS?=
+ =?iso-8859-1?Q?RZiV6g+0ufSCSY0YovEYIobhDspXGxQjPguLfJ0+ZHAXV/AdpKLw4+IPIL?=
+ =?iso-8859-1?Q?YPg1/nhp9O2+F/FXbHBPoNXF9wm1wFoYctfyd+NUW0fFRcSLfn0ipmS+kV?=
+ =?iso-8859-1?Q?pW3F5HMHSOmd8Zvy/lbSWvgmH02pSN/7+YCbiRfHB7sLtA2Q9agZGThZDH?=
+ =?iso-8859-1?Q?Mq4MqcABOlCeTrjSBzSquTyLpsAFsrgSWTA6UGPdcTZRMO+Q5cE1W0Go/E?=
+ =?iso-8859-1?Q?JhY5WvhyfNyxdYunk86OynXESpRKi0caYPkSghJS/5mHyKFDLArxjTf8i+?=
+ =?iso-8859-1?Q?jD23QT/RR3RkL2j5OZ7CNoHB8HhWsBwcJBuKBjm3sAQTJv+LsGLuCrT8mt?=
+ =?iso-8859-1?Q?tQjoe+vp+lsv2GJZpQ5Iw1eDhEewVvKbR5+CZkHsu1BWEPR3f2SjMg5TAp?=
+ =?iso-8859-1?Q?bu?=
+x-ms-exchange-antispam-messagedata-1: mxEfkdXXtIqqvQ==
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 06/10] drm/bridge: sii902x: Convert to
- DRM_BRIDGE_OP_HDMI
-To: Maxime Ripard <mripard@kernel.org>
-CC: <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, "Wadim
- Egorov" <w.egorov@phytec.de>, Devarsh Thakkar <devarsht@ti.com>
-References: <20261216071555.3538537-1-sen@ti.com>
- <20261216071555.3538537-7-sen@ti.com> <ayJM3gI5zYTayyiA@houat>
-Content-Language: en-US
-From: "Wang, Sen" <sen@ti.com>
-In-Reply-To: <ayJM3gI5zYTayyiA@houat>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3E1:EE_|DS7PR10MB4975:EE_
-X-MS-Office365-Filtering-Correlation-Id: 80d6c56d-d731-4198-ed20-08df5c056c55
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|82310400026|36860700016|7416014|376014|1800799024|56012099006|4143699003|6133799003|22082099003|18002099003|261026140227099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: +WwVFXVUu6SmvAIYcn9jU2VBa2e/tWI1+iTU3JkKFB2V/BLQzmj/iuEaRar7rP+yrh6XfsnX+o35gCHxJ7oR2eDbN9JAFw2tndU2sgJPCe965qIHNdoikuizRGx5/jG84PjsPvn0eoJ8B8z3mnm8s8bOk7GtIjSAcDeAZW01jttxFhCK8gOCX10eDNxG/xQSzyh0pbcZdj3ex9H6EiRKuoiYhWI+EZ8rIMda0eupHknMAQF0HnIMvzFhQ/tPM0XcjDlJktCF3iwOqNWegPClyCzzdKzPRMSB7odOXaKBVFUtfznnCC7pvB0yjGnlsN45UpUwfqnMQKkrQz8dygKx6gDYpRcCk38jM3OKMHn/OrQoh4t4E25gf1pTG+fh1hA02wY5M7vhtBjBdjQObiBogsJ6Rj60+KpkbKscC/qhVgjM+QncwuoSrfLsSKyADdlKppaQznWDZkkQLtQDFMQnO0vdkTYHBLHFAPdmOEOIh14pWOnvjA4vwWlKfd+MT0SbEF0C+48KgctM+bML9WfHNeWY8fYIePC4qWCy3FXk/p6CxFxI4BHRAfVRNdPdksiKLGBNfrLXycUS0tqwWGKAUGryL9dY3O1BIAzGyfUQsSEYhV2T4MQN4a5aODFhlQQF/86qdGdivr0BHohlgDsTpgqyyR2k3jBbzin0tvfr1uZlJp45fAfXy9buODgK1+S30d0iA/HyuDodJlJhU+o1Zg==
-X-Forefront-Antispam-Report: CIP:198.47.23.194; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:lewvzet200.ext.ti.com; PTR:InfoDomainNonexistent;
- CAT:NONE;
- SFS:(13230040)(23010399003)(82310400026)(36860700016)(7416014)(376014)(1800799024)(56012099006)(4143699003)(6133799003)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: V9EtyCrR2JTqjlIifjJjVwWezMipUKw7qm159IfZxfJitHYGj4R2HVjapeU+VTYMU6l3S+Es9Ge6sMQB8DXPojQOwt65RMfNqbX9ysVsEU6lxIeTao3L6HJwEh+KKwnQT10ttDR4EIcSY/BpJ5TotpOMPk1ct0YiHd6+ePkri4miJWifVDrzdoQsbo8RK+XT6XCdFWNvyJzN2IcN80NR2FXe0ZVRTKdW0IcVyfCLgrsp0NyyVwdyemWAjJPr/IZCsdy89f+YdtsWZeowblPzGeDF7eV7FVfVNqaYXJ8E0UiEc1mc7W8QB7x9/Rmneyzs6vnVkCrK5yv8SuZoX7mpHr2xaM0bm39Os7FC2A4F8A7RZfqcQalCx7vXAQ7Itqo886a64QoootZbaU507fovoeL5QvIIBXfxtkJ9t21dVgTYKBr1W3kuDdp7bMtJuGfG
-X-Exchange-RoutingPolicyChecked: ek13eC2on4rVnvvmXAhSoukRa6XThK63z/lfHJ+ooL7akZEC3h35EmOpiCUy6cFNh0lxI5XnrKB9j7y91pMEw1mFRhcvAPRwUJxXcwgRDQDNMLuUO0yKD0IWwl2KJdbJd5Y0el7KPNFLw6kn+9QZQuAsbrzbEnQEoq7Luy8h3jfGmAMvFFCX11/XgCtYlp+0dg0LLXkqYBxdVTZ5EWpK6Qla3W4L2ici4ANtPWUAeD08qrgy8ZxyX4iFif8qHqzYMVmm7FNiUefa1SYp01/ry+PLGQH/wTn3ElfJ2pfqKUJeLp8TRcXXQ+mhho9YcVsuC14o/A6/gyknHiMC5C+rXQ==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:17:27.0839 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80d6c56d-d731-4198-ed20-08df5c056c55
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7; Ip=[198.47.23.194];
- Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BL6PEPF0006C3E1.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR10MB4975
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyNCBTYWx0ZWRfXyoOwzXTS1bhd
- lNwWrmjpG1u7JPZYjvLyZowfSlYXhCfN3tqJ++TEo4hajq7+SXxL5BDzEEpqIcShVhBNUvlhwK6
- KylKSHD7Be1ZXKyQ2sFihIkP6UWVcIs=
-X-Proofpoint-ORIG-GUID: rHsVEpuOxAIsID_5ZUw9rb1bdRWW7JSG
-X-Proofpoint-GUID: rHsVEpuOxAIsID_5ZUw9rb1bdRWW7JSG
-X-Authority-Analysis: v=2.4 cv=H9pOUOYi c=1 sm=1 tr=0 ts=6b237e7b cx=c_pps
- a=V6LhDW2JNEJwPIi/f6b7qA==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=sozttTNsAAAA:8
- a=szuY2mSJE24P_b_lyD0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyNCBTYWx0ZWRfX8ixa8CuQC8ds
- Sco+zLDE1/tDovJUaVrfJqkUPD7gSYJNITpmoIqMwWsiT8P0AdNbD/YWtbXrKAtOl6dqrxN592v
- DqGxS5euSAVUtYB7XBYzEQ7KLqkF7A9RxpyqsRmpSenHEvdjThtc5vHw0HEmIoMTXIdeurjKBOt
- UJvDUUhz9LAH6obXQ17gj1MgdXJBPpQYcoCnHbqriQT2uG3Quk7zPPNaqL8nCovoX/RJln+hMKm
- HLHWeXpt7UjY0GkPVDwlOCz44ztbCcqoPL43NiqlqhneSpVWpslNT7uu/T3oNXrrfkfFn2gIzev
- SHuRcySqwrXqjB4KThDEzk4Cn5LjqSY2efqzk/9daAgdBSKHGF/PbzxcwRFHIwjI3mG1Mfn+Mok
- 848ywxY8SrtjvxQG85L6a2pdP/1pMiNSk+yYyHVFw8KVe5yeOa4cdMQ+l8Q34Bfcs47OpzOiWpH
- WdDyXO7E4vpMo/2MlEQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 bulkscore=0
- lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170024
+X-Exchange-RoutingPolicyChecked: EUsjFMyLv021oEpUSilTqosHuplBQRkLbxLIMtqER3pUmKa6MNr94S3ku7z6bXtvwFOaszYfSzWirrkmLkEdjitrHnZfl/yqDM+Lvrjz2IDsByZYjwRnB5k/gwx1JAxzmJ8yBxKUen5JLK2aV4muUK9AxWAgTuPzF9UDO5/TUmkgnBkTy2sJF7dQTq9nFnFQEAsnZPsA9wAoSb2hkaYyCCwTFJ4jtPKzWuWR04yZ5T3+oHh7RaPZS1Q93oWg1Suscik9K4O117xkTuzukhrcr3QCk6qzGCQkZgdcApUDykg9TI3obRj58KLY4j0xHvD4DQDOT1OCMqoQREOath5Xzw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB5456.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 052428c5-a3b6-4bca-1b0f-08df5c05bf05
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 06:19:45.8685 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: SjZY3LZneCJC4zerVTR7HmCIZ2bCACr46kPBKV8y5i/fDc3+462du3sUSnf90EGR0GgcMK/4RsdXP/1u/74t7A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB721915
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -174,117 +167,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime, thanks for the review,
+Hi all,
+May I ask review of this patch?
+Thanks.
 
-On 12/16/2026 2:38 AM, Maxime Ripard wrote:
-> On Wed, Dec 16, 2026 at 01:15:50AM -0600, Sen Wang wrote:
->> When the display driver attaches the bridge with
->> DRM_BRIDGE_ATTACH_NO_CONNECTOR, the bridge still builds the AVI
->> InfoFrame reports the ELD from its own struct, which is currently empty.
->> The AVI InfoFrame ignores the sink's EDID, and ALSA gets an empty ELD.
->>
->> Therefore use DRM_BRIDGE_OP_HDMI, and DRM_BRIDGE_OP_HDMI_AUDIO when audio
->> is described in dt, so that the bridge connector builds the InfoFrams from
->> its own state and registers the audio codec with the sink's ELD.
->>
->> This patch adds the required callbacks for DRM_BRIDGE_OP_HDMI/AUDIO,
->> namely:
->>
->> - hdmi_tmds_char_rate_valid
->> - AVI, HDMI and Audio InfoFrame write and clear
->> - hdmi_audio startup, prepare, shutdown and mute_stream
->>
->> As well as the bridge vendor/product strings, and the Kconfig selects for
->> the helper.
->>
->> Signed-off-by: Sen Wang <sen@ti.com>
->> ---
->> @@ -396,6 +397,10 @@ static void sii902x_set_video_mode(struct sii902x *sii902x,
->>  	if (ret)
->>  		goto out;
->>  
->> +	/* The HDMI connector helpers write the infoframes for the bridge connector */
->> +	if (!sii902x->connector.dev)
->> +		goto out;
->> +
-> 
-> Why would this condition be false?
-> 
-I kept the old code path of when a display driver attaches w/o
-DRM_BRIDGE_ATTACH_NO_CONNECTOR, so right now it would still create the
-old plain drm_connector.
+An IGT test case is created also to trigger this warning: https://patchwork=
+.freedesktop.org/patch/771918/?series=3D179275&rev=3D1
 
-Looking at other drivers (adv7511) maybe the preference now is to have
-drm_bridge_connector instead for this case and drop the old code path
-completely, but I'm not certain because I don't have a board with this
-configuration to test with.
+Best Regards
+Shuicheng
 
-Would you suggest me to call drm_bridge_connector_init() in this case?
+On Sat, Nov 21, 2026 5:57 PM Shuicheng Lin wrote:
+> The page directory size in ttm_tt_alloc_page_directory() and
+> ttm_dma_tt_alloc_page_directory() comes from the user-supplied BO size.
+> kvmalloc() warns on requests above INT_MAX unless __GFP_NOWARN is set,
+> so userspace can trigger a WARN (or a panic with panic_on_warn) by creati=
+ng
+> a huge BO, e.g. a 1 TiB sysmem BO on xe with DEFER_BACKING:
+>=20
+>   WARNING: mm/slub.c:7144 at __kvmalloc_node_noprof+0x665/0x810
+>   Call Trace:
+>    ttm_tt_init+0x1e0/0x2b0
+>    xe_ttm_tt_create+0x2cf/0x4b0 [xe]
+>    ttm_tt_create+0x17c/0x310
+>    ...
+>    xe_gem_create_ioctl+0x70f/0x12b0 [xe]
+>=20
+> The failure is already handled and the ioctl returns -ENOMEM, so pass
+> __GFP_NOWARN to both allocations.
+>=20
+> v2 (Sashiko):
+>   - Also pass __GFP_NOWARN in ttm_sg_tt_alloc_page_directory(), whose
+>     size comes from an imported dma-buf
+>=20
+> Fixes: 7661809d493b ("mm: don't allow oversized kvmalloc() calls")
+> Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
+> ---
+>  drivers/gpu/drm/ttm/ttm_tt.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+> index b645a1818184..7d6c9247507b 100644
+> --- a/drivers/gpu/drm/ttm/ttm_tt.c
+> +++ b/drivers/gpu/drm/ttm/ttm_tt.c
+> @@ -117,7 +117,8 @@ EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_create);
+>   */
+>  static int ttm_tt_alloc_page_directory(struct ttm_tt *ttm)  {
+> -	ttm->pages =3D kvcalloc(ttm->num_pages, sizeof(void*), GFP_KERNEL);
+> +	ttm->pages =3D kvcalloc(ttm->num_pages, sizeof(void *),
+> +			      GFP_KERNEL | __GFP_NOWARN);
+>  	if (!ttm->pages)
+>  		return -ENOMEM;
+>=20
+> @@ -127,7 +128,8 @@ static int ttm_tt_alloc_page_directory(struct ttm_tt
+> *ttm)  static int ttm_dma_tt_alloc_page_directory(struct ttm_tt *ttm)  {
+>  	ttm->pages =3D kvcalloc(ttm->num_pages, sizeof(*ttm->pages) +
+> -			      sizeof(*ttm->dma_address), GFP_KERNEL);
+> +			      sizeof(*ttm->dma_address),
+> +			      GFP_KERNEL | __GFP_NOWARN);
+>  	if (!ttm->pages)
+>  		return -ENOMEM;
+>=20
+> @@ -137,7 +139,8 @@ static int ttm_dma_tt_alloc_page_directory(struct
+> ttm_tt *ttm)
+>=20
+>  static int ttm_sg_tt_alloc_page_directory(struct ttm_tt *ttm)  {
+> -	ttm->dma_address =3D kvzalloc_objs(*ttm->dma_address, ttm-
+> >num_pages);
+> +	ttm->dma_address =3D kvzalloc_objs(*ttm->dma_address, ttm-
+> >num_pages,
+> +					 GFP_KERNEL | __GFP_NOWARN);
+>  	if (!ttm->dma_address)
+>  		return -ENOMEM;
+>=20
+>=20
+> base-commit: 61df0d1929e7e99d38404a1be02c461a8f6a3f5a
+> --
+> 2.43.0
 
-
->>  	ret = drm_hdmi_avi_infoframe_from_display_mode(&frame,
->>  						       &sii902x->connector, adj);
->>  	if (ret < 0) {
->> @@ -444,6 +449,9 @@ static void sii902x_bridge_atomic_enable(struct drm_bridge *bridge,
->>  
->>  	sii902x_set_video_mode(sii902x, &crtc_state->adjusted_mode);
->>  
->> +	if (connector->hdmi.funcs)
->> +		drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
->> +
-> 
-> Ditto
-> 
-
-Same here, preserved for the old drm_connector path but I can go with
-drm_bridge_connector.
-
->> +static enum drm_mode_status
->> +sii902x_bridge_hdmi_tmds_char_rate_valid(const struct drm_bridge *bridge,
->> +					 const struct drm_display_mode *mode,
->> +					 unsigned long long tmds_rate)
->> +{
->> +	if (tmds_rate < SII902X_MIN_PIXEL_CLOCK_KHZ * 1000ULL)
->> +		return MODE_CLOCK_LOW;
->> +
->> +	if (tmds_rate > SII902X_MAX_PIXEL_CLOCK_KHZ * 1000ULL)
->> +		return MODE_CLOCK_HIGH;
->> +
->> +	return MODE_OK;
->> +}
-> 
-> These will be filtered out already. You can drop it.
-> 
-
-Sounds good
-
->> +/* The audio infoframe uses the only misc infoframe buffer, so no HDMI VSIF */
->> +static int sii902x_bridge_hdmi_write_hdmi_infoframe(struct drm_bridge *bridge,
->> +						    const u8 *buffer,
->> +						    size_t len)
->> +{
->> +	return 0;
->> +}
-> 
-> I don't think that's true? My understanding is that you can write up to
-> 7 infoframes in the misc infoframe register, including audio and VSIF
-> 
-> Maxime
-
-You're probably right, I don't have the TPI register map for this
-device. I assumed it this way and display/audio works just fine without
-VSIF and SPD infoframe.
-
-If there's any external reference that you're aware of I would love to
-take a look, but anyhow I can strip the comment and leave it unimplemented.
-
-Happy holidays,
-Sen Wang
