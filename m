@@ -2,76 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231F5606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A032606A333
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fM8nqp11
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1z4Um6b3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8FD8F10E528;
-	Thu, 17 Dec 2026 14:16:25 +0000 (UTC)
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com
- [209.85.215.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1FE8B10E59B
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:16:19 +0000 (UTC)
-Received: by mail-pg1-f181.google.com with SMTP id
- 41be03b00d2f7-ce13ae177a4so72525a12.3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 06:16:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797516978; x=1798121778; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
- b=fM8nqp11AAFugHUIVuF0drca6077iv9yMljplDtkoj4W6qSm5XaSB/uRzSJ9Ra175k
- 3HnhPEOTUI2hrrUNK0IlPCqUpQxQAUKAgSDD0PfHjGIKtStZ8SabfPu48P4xiIHjUTWb
- Y6a51rQbLJcqRkKCr/FgLmrTwqgqlOvFQ9BvV00tpgAgpqr9g5LS6tonT+C9kmEKo8gv
- juayhRoBD41xuxHUb3aAIHzdYKQWeUvbwjccuG2I8M9dFWgG+L0JxnCIdTrAcx3iawhM
- scEt14K3Pzkfcjt+x/CpHmd7Ja24a5wl5Q3D6D5p0eNr1buQhTuOkUZgU98bMjUXyMXe
- DD5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797516978; x=1798121778;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
- b=f5VaVGipXIh9gD9LSO8u4sRQqBInq8M/1So6r2aqQDW+fog7narPJm5FL/unwI5Dbm
- uDoq9gQd177OWEMS1UKmVW6Ii4MyMLZDfsgtLWu+p/tS+7Vtt/1h+c0+tMj/nLycI+OY
- ti1HJKQkHvmuGdheuK9x0UneO2t/OrBC0iZWdXx3haqBQbGUpoiGV1wSj/BjmFmweC2V
- O/mozExlwjcMzXsNqtUU0RVqfjSXWGvWCzagdJ9rp4iF0L8mMEwklYiStebihLpYe2W4
- ynLNePdm1LPoMh3AXbFrN05KHrumeXVkK3SWuEaSVbRiCGI0lw3D/yH70Qu1Nl3EnEBj
- B4VA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHQWMwukTTf8NHbXjD23ek9mQckuTfH+CAw+eCOpCWZyez9yhFCNrk1G+NHSZfSfdTRv81QKwk5PDw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFb2iwuZOgVNzaOUoH3iSKBFwKR+1mJc1mw0+h+CaDKHdLYV45z
- GVMI7F36Mvse9/MXB6nIjtv2dY9ZoDwBBvhiYD4QzVK1XwMB4u5IoO8p
-X-Gm-Gg: AZFdTZf0DtULXXJxkcAtNOb9384mCanASAKEE+EqyEm5KkioD4JIpiTQtF1omcpo/Yp
- bpbz5gjXeQXE+2XCsTU6nCKf74BDFL6HZVl+3pVcsCmkAXtxEwwqjVxIZdxF7TaxtmifjBOlhky
- 8UbBSfNPNNdcX4TlgHHsFojJpW+Il6an7nNDIIopnDsBe5K6jXOXUz1ppr0ly5Ll9i7wlFR52ox
- RcZTkExsZpPPPhRcs3hoQ3p4PYKbgopx4MTpNSdP9JVBAQcLG4vtWRR53H0k185kweZTWAJURVm
- 43/uZPfTKlglZPq5/sy14gE9Nrf0jU0HXZwYdyIpkGBzch8mz4rPtYnQGbapY7wcpi7m3QMkCDm
- kzez6j7pxO5HwIGvSm8OkOSOLzM6+UasbfdU5vAWC9MVxC3KVsv+bb3qne2kZoYAYqWMtT9ouXF
- 3t6n7yvjZ3x1hufUDXKSf3RZOhfVkFKteeoQdXxhovcDup34DAtv7OchfyDHHaZN8LeItiVfdLd
- R8CrqV+5NCSrgTPNr+sXoLaoqxyFUleoJCJZHchyH/3bxI0fHmJltTN7OxsxIXoGvlqSbLkbdHN
- 9WnQwDad7S2k6C5VYJogjnTrEi5j7goNU73Z29NNTM4rL9I=
-X-Received: by 2002:aa7:8d8c:0:b0:8e0:75d3:12b5 with SMTP id
- d2e1a72fcca58-8f20dbe74famr2124666b3a.1.1797516978339; 
- Thu, 17 Dec 2026 06:16:18 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a597247sm8356042b3a.45.2026.12.17.06.16.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 06:16:18 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/amdgpu: fix RCU update in amdgpu_evf_mgr_rearm()
-Date: Thu, 17 Dec 2026 22:15:58 +0800
-Message-ID: <20261217141613.806602-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6560310E3F0;
+	Thu, 17 Dec 2026 14:21:55 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 435F010E5C8
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:21:48 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 043C04E419FE;
+ Thu, 17 Dec 2026 14:21:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id BF1DC604ED;
+ Thu, 17 Dec 2026 14:21:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id C8284103C1015; Thu, 17 Dec 2026 15:21:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797517300; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding; bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=;
+ b=1z4Um6b3TpKfEebsy4la7zCJOW29xCe77rX5ZTI5OMRfuBMnJg5+BHTapQY6A/UE3tnBjf
+ NlvjoKsLFkL2M2g8t+4AqSKlx/Bef4E0ofnuPuSpgg5pnuMyD0DALxRhP9YBS69U/tWKZU
+ bWSM7NJ8EPLRkZvwV2iXvQM5lMGn+1mnqr7cbVHAmEW+OZXc/KdW6WbmjNtbk37scoucgj
+ 0OsKnG+VMDEO8G3zUg8Q+KF1DI1A8haEwXpwLmirjSjjhHyu1M4pGMjniIZw9yARztW4ES
+ 6945EmsHaGqniFW5r2rdnwU0KyWC9LYVWZdrBgWovs43OPl/XObF2Y0thI+5sQ==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Subject: [PATCH 00/23] drm: remove devm_drm_of_get_bridge(), part 1
+Date: Thu, 17 Dec 2026 15:21:19 +0100
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBAAv1L27IIJVqlfEQlJs6krJimbGoTSv
+ xsVj8PAzAqFhKnAuVtBqHLhnBqoXQfjzaaJkH1j0Ht9VEpp9BJxtokexgn75oViroSeajRNmhz
+ MRMvfKhxsr/WpD84eBmjZWSjw67u8XH9cnu5O4/L5wLa9AZkHM6qUAAAA
+X-Change-ID: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Jagan Teki <jagan@amarulasolutions.com>, Liu Ying <victor.liu@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Manikandan Muralidharan <manikandan.m@microchip.com>, 
+ Dharma Balasubiramani <dharma.b@microchip.com>, 
+ Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Douglas Anderson <dianders@chromium.org>
+Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,59 +75,134 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-evf_mgr->ev_fence is an __rcu pointer read concurrently via
-dma_fence_get_rcu_safe() in amdgpu_evf_mgr_get_fence().
+devm_drm_of_get_bridge() is deprecated. By now it is just a complicated
+wrapper to of_drm_get_bridge_by_endpoint(), and it does not implement
+bridge refcounting. Replace all users in drivers/gpu/drm/bridge/.
 
-In amdgpu_evf_mgr_rearm(), dma_fence_put() is called on the old fence
-before evf_mgr->ev_fence is updated, and the pointer is assigned directly
-without rcu_assign_pointer(). Concurrent readers can therefore observe a
-zero-refcount fence still published in evf_mgr->ev_fence or observe the
-new fence pointer before its initialization is visible.
+== Two problematic drivers
 
-Use rcu_replace_pointer() to publish the new eviction fence before
-dropping the reference to the old one.
+Most conversions are trivial, but two drivers (anx7625 and parade-ps8640)
+had a semi-theoretical bug that this series would have worsened. So I added
+a fix commit for each to fix at least the most dangerous effects in a
+relatively simple way.
 
-Fixes: 2cd7284ba54b ("drm/amdgpu: completely rework eviction fence handling v2")
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
+The fixes are in patches 1 and 15.
+
+@Doug: I think you are the most qualified to look at those fixes in
+addition to the respective driver authors, because it involves
+devm_of_dp_aux_populate_bus().
+
+== Grand plan
+
+This is part of the work to support hotplug of DRM bridges.
+
+Here's the work breakdown (➜ marks the current series):
+
+1. ➜ add refcounting to DRM bridges struct drm_bridge,
+      based on devm_drm_bridge_alloc()
+    A. ✔ add new alloc API and refcounting (v6.16)
+    B. ✔ convert all bridge drivers to new API (v6.17)
+    C. ✔ kunit tests (v6.17)
+    D. ✔ add get/put to drm_bridge_add/remove() + attach/detach()
+         and warn on old allocation pattern (v6.17)
+    E. ➜ add get/put on drm_bridge accessors
+       1. ✔ drm_bridge_chain_get_first_bridge(), add cleanup action (v6.18)
+       2. ✔ drm_bridge_get_prev_bridge() (v6.18)
+       3. ✔ drm_bridge_get_next_bridge() (v6.19)
+       4. ✔ drm_for_each_bridge_in_chain() (v6.19)
+       5. ✔ drm_bridge_connector_init (v6.19)
+       6. ✔ protect encoder bridge chain with a mutex (v7.2)
+       7. ✔ of_drm_find_bridge
+          a. ✔ add of_drm_get_bridge() (v7.0),
+               convert basic direct users (v7.0-v7.1)
+          b. ✔ convert direct of_drm_get_bridge() users, part 2 (v7.0)
+          c. ✔ convert direct of_drm_get_bridge() users, part 3 (v7.0)
+          d. ✔ convert direct of_drm_get_bridge() users, part 4 (v7.1-v7.2)
+          e. ✔ bridge-only drm_of_find_panel_or_bridge() users (v7.2)
+       8. ➜ panel_bridge lifetime
+          a. ✔ cleanup DRM_PANEL in bridge drivers (v7.4)
+	  b. ✔ embed a drm_bridge in every drm_panel (v7.4)
+	  c. ✔ remove *_of_get_bridge(): non-OF drivers (v7.5)
+	  d. ✔ remove drmm_of_get_bridge() (v7.5)
+	  e. ➜ remove devm_drm_of_get_bridge(), part 1
+	  f.   remove devm_drm_of_get_bridge(), part 2
+       9. ✔ enforce drm_bridge_add before drm_bridge_attach (v6.19)
+    F. ✔ debugfs improvements
+       1. ✔ add top-level 'bridges' file (v6.16)
+       2. ✔ show refcount and list lingering bridges (v6.19)
+ 2. ✔ handle gracefully atomic updates during bridge removal
+    A. ✔ Add drm_bridge_enter/exit() to protect device resources (v7.0)
+    B. ✔ Add drm_bridge_clear_and_put() (v7.1)
+ 3. ✕ DSI host-device driver interaction
+ 4. ✔ removing the need for the "always-disconnected" connector
+ 5. ✔ Migrate i.MX LCDIF driver to bridge-connector (v7.2)
+ 6. … DRM bridge hotplug
+    A. … Bridge hotplug management in the DRM core
+       1. ✔ bridge-connector: attach encoder to the connector (v7.2)
+       2. … drm bridge hotplug
+    B.   Device tree description
+
 ---
-Notes:
-- Split out from the earlier userq v2 series as requested by Christian König.
-- Compile-tested drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.o (x86_64, W=1) with 0 warnings.
+Luca Ceresoli (23):
+      drm/bridge: anx7625: fix bridge relinking
+      drm/bridge: anx7625: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: aux-bridge: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: cdns-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: chipone-icn6211: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: imx8*-ldb: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: imx8*-ldb: simplify and improve error logging
+      drm/bridge: imx93-pdfc: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ite-it6263: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: microchip-lvds: fix missing bridge removal
+      drm/bridge: microchip-lvds: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: nwl-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: nxp-ptn3460: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8622: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8640: fix bridge relinking
+      drm/bridge: parade-ps8640: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8640: replace "panel [bridge]" naming with "next bridge"
+      drm/bridge: tc358762: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: tc358764: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: tc358775: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-dlpc3433: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-sn65dsi83: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-sn65dsi86: stop using devm_drm_of_get_bridge(), handle bridge refcounting
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/bridge/analogix/anx7625.c      | 60 ++++++++++++++++++--------
+ drivers/gpu/drm/bridge/analogix/anx7625.h      |  2 +-
+ drivers/gpu/drm/bridge/aux-bridge.c            | 11 +++--
+ drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c |  6 ++-
+ drivers/gpu/drm/bridge/chipone-icn6211.c       |  9 ++--
+ drivers/gpu/drm/bridge/imx/imx-ldb-helper.c    | 22 +++++-----
+ drivers/gpu/drm/bridge/imx/imx-ldb-helper.h    |  1 -
+ drivers/gpu/drm/bridge/imx/imx93-pdfc.c        |  5 +--
+ drivers/gpu/drm/bridge/ite-it6263.c            | 12 +++---
+ drivers/gpu/drm/bridge/microchip-lvds.c        | 16 +++----
+ drivers/gpu/drm/bridge/nwl-dsi.c               | 10 ++---
+ drivers/gpu/drm/bridge/nxp-ptn3460.c           | 13 +++---
+ drivers/gpu/drm/bridge/parade-ps8622.c         | 13 +++---
+ drivers/gpu/drm/bridge/parade-ps8640.c         | 59 ++++++++++++++++++-------
+ drivers/gpu/drm/bridge/tc358762.c              | 15 +++----
+ drivers/gpu/drm/bridge/tc358764.c              | 11 ++---
+ drivers/gpu/drm/bridge/tc358775.c              | 13 +++---
+ drivers/gpu/drm/bridge/ti-dlpc3433.c           | 11 ++---
+ drivers/gpu/drm/bridge/ti-sn65dsi83.c          | 16 +++----
+ drivers/gpu/drm/bridge/ti-sn65dsi86.c          | 21 ++++-----
+ 20 files changed, 177 insertions(+), 149 deletions(-)
+---
+base-commit: 6d57ffe5e2ee7faf042f39e2a802e304200f7395
+change-id: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-index f8652fd05..fd298fc22 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-@@ -123,6 +123,7 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 			 struct drm_exec *exec)
- {
- 	struct amdgpu_eviction_fence *ev_fence;
-+	struct dma_fence *old;
- 	struct drm_gem_object *obj;
- 
- 	/* Create and initialize a new eviction fence */
-@@ -138,8 +139,8 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 			 atomic_inc_return(&evf_mgr->ev_fence_seq));
- 
- 	/* Remember it for newly added BOs */
--	dma_fence_put(evf_mgr->ev_fence);
--	evf_mgr->ev_fence = &ev_fence->base;
-+	old = rcu_replace_pointer(evf_mgr->ev_fence, &ev_fence->base, true);
-+	dma_fence_put(old);
- 
- 	/* And add it to all existing BOs */
- 	drm_exec_for_each_locked_object(exec, obj) {
--- 
-2.56.1
+Best regards,
+--  
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
