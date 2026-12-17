@@ -2,98 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C436D606A32C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E90606A32F
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TVCYA/YK
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=U2ae5o7G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 353B810E454;
-	Thu, 17 Dec 2026 11:04:40 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2C3110EEB9
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:04:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797505473;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=ZPqb0sDnqJutnO/ZeFqUwg8CZ3tcBLyHd2eSxx6wBz8=;
- b=TVCYA/YKt+NkDwq/5AQs9f4mYzAwQT/us4m7cX1XAzOJavQdJl0Nnzmp5GRLPFGcYYxwRu
- P0r/OyJkSy1w75ynWogn5G+9dHqo/ZuJ0aEQ0xRvHbFnZ9QQyoFSM0qBa0E52CFXc0Vmqh
- ssAZoJgy9TGe6ONroagAesGHaBjJQag=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-460-lL2LF_GWMbeKjGXdf3ucWw-1; Thu, 17 Dec 2026 11:04:32 +0000
-X-MC-Unique: lL2LF_GWMbeKjGXdf3ucWw-1
-X-Mimecast-MFC-AGG-ID: lL2LF_GWMbeKjGXdf3ucWw_1797505471
-Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-4e4c519bb9cso486927f8f.3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:04:32 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797505471; x=1798110271;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
- b=YZ4Wzyialswq/I50pw060GgYLM8dzRcT8LCy3hk2BqFJHGluW+qkjjoaZ7kca8PT4H
- FKI16k/cxHruznce2ywK66PJCB6ik224F5yA2L7vVbRjhE0GGxLHvZtA0RQM5xbfiupN
- tHRwQrAROLGn56qKSjsGkRme2h3fVLW0P1tKE1ORWtERPRP8v4edVF5ux2Yl+RANErJs
- PmIKpzVWcQvVXqKdNuvfXu5g6kOhzyX74C4lqhAAsja52cbb91tPjBiKFeIboR3QfGWQ
- /xcH1S7/6/eGJENchP3Xxw4CUD0O/r4zFrVr+u5YdbAXzfnXPESfIc14jexvqUwIuey1
- Dirg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGL0PEPaWvh1IRDf2qazCK0VHLjyvwMggb/TPV5MGtTHS6WTgfDq+NyrNKvso46kUzKsqrqTHTil6A=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH0Il3Yp7JAxmoYjZrOv4JLQoMTwqE4fFUzCj92WoyvRaX0P3s0
- c61eOwTviqGrAAI/FSiXF3qFB5P4YNgmeR4NgM0NKKWU9Khyk7mBcZO7YpBX1BiJOuu+qcfj1oG
- G8nlQwLf3W4Iws3SPYDPVFjB/2WKYPYiIwH/JJmcQ/iAA//nbOCaCwROi2u7hTpzg5fCO0A==
-X-Gm-Gg: AZFdTZcaV2Lj+fgGWsO/kiCvRCIsG2TpcnfXNtMZZ77s8Q/Dt/TYxAArVxMYBEM4xLc
- h4tP/EtbvvtaTa+fEv6Art3vW/pC0CazBTUQFfajtmz2Q5PIIsNcFIIfnzX9KoGtRNy2gzSvSJH
- 5QM82rx78bCz2ngbfX57a5wThrrUOPJrUfAImqBpt30jMBH025vXskXXLud3SG7vFGwgGoteHbG
- BaCtC4VoMlbwHveUEiCmDBGzhHmBUFUdT/PNAfErHYJmasNz5oAVRUl9JfQ3x+1C4n10VWrpYCz
- ncivkmjvnNoDgi3/EeGiIBYlUNRWwvz1nTtIt83dmP1mLvHgp6Pz1hXH9NsIq7Mvsxdjp3hhWOC
- IURxzndsEOLbVTfVq7Wh0mOgLMlR0vwk3zoJaaxXU2wUCOHvykth2McjZC/8QA63YFr8etH/ndX
- kFtkLyt3wHtasU/bUfdlyL/1etT/A9qGkj5Wjqrrl5dBh5xMaMug==
-X-Received: by 2002:a5d:6f0b:0:b0:4e4:7bb0:8ffe with SMTP id
- ffacd0b85a97d-4ec1d79c43fmr2430763f8f.12.1797505470819; 
- Thu, 17 Dec 2026 03:04:30 -0800 (PST)
-X-Received: by 2002:a5d:6f0b:0:b0:4e4:7bb0:8ffe with SMTP id
- ffacd0b85a97d-4ec1d79c43fmr2430697f8f.12.1797505470154; 
- Thu, 17 Dec 2026 03:04:30 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5be5d4cdsm11719282f8f.31.2026.12.17.03.04.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 03:04:29 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>, Maarten
- Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>, Brigham
- Campbell <me@brighamcampbell.com>, Christophe JAILLET
- <christophe.jaillet@wanadoo.fr>, Jori Koolstra <jkoolstra@xs4all.nl>,
- Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 2/2] drm/ch1115: add support for Chipwealth CH1115
- OLED controller
-In-Reply-To: <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com>
-References: <cover.1795008752.git.nico.antinori.7@gmail.com>
- <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com>
-Date: Thu, 17 Dec 2026 12:04:28 +0100
-Message-ID: <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F4B110E522;
+	Thu, 17 Dec 2026 11:12:36 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011053.outbound.protection.outlook.com [40.107.208.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49ED010E530;
+ Thu, 17 Dec 2026 11:12:30 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DSwSl+u+gANPZ2CAy7/OMfW1ehiGZsCxrJAl+3T3Pus9DttoCDlCTTxMxR8tI8+IlZJGgydcgXGwtbSb8gZGMuDdXixTFfizrU6ZGohkH0y5lNyjpsgUIi6zBz0gDBIGdRImBcyco6AhnG9Th2Bt7pSEj+nMk0i4ULr4QVuPEWjXf7y5WaG7OEq6397m40ZL16/7GNZxy8qyItSbp5xUoXVFc2qgFKr6L1evpGvhoWo5c7FEL3fTn/C0XTFRQfAvEdaC7aRQ1DbyhusgDVQE2+ljYmFmRMnYwNFRhKVHj12/HxzwjFnE4uVUSByyNChwV22TzlOk45XeP7f3xXChbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1El/cYDadyYgDid87TVesNwd9jQduVZSwRXxDJbY58E=;
+ b=Bn+WRlaHr2HGOh9mJz72S1TJjLZ59I2qDVqAN3YWDvNdEYVGmEsy7aOSy4Fxeask0djI3nb9h7y+FhFU6oSXfamRsTpdck4+H8ZMOxwCLjyC8/f4EE0VvkqML6+hNY9aKqcSb19fpmh9/Xou8CZahuJdAageEHbH2sNGjGJ94EmSrdd0VZTOfhHGcQHO5Flg0XvWsa7auqMq/3PLDbfSV4/4YeXg6x3NUbmiJB3jQrzCUJqRIXALcMbqj85R5ZWRB6hE/TEzXR0cFW6KmRpGlXQrOsUhqnVy7kYrU9WJ+SF2v/uNR3PP8ivZI00cZl6pyAgk6/FBf3Z9SECwcx/OHw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1El/cYDadyYgDid87TVesNwd9jQduVZSwRXxDJbY58E=;
+ b=U2ae5o7GgmBToMRKC6TxyP/wyQNvT1xSsTa/IXw/jbl7MDnxXG755R6qs74VzThA8KmsSvxBY0+9L+13STjbkJ07dCF/syNVGXqPeE0f6FeH3ApfMdL0H8Lco3L65d4tABJlqEc1bW8V9ItQck7/AhVpi7bUzfuWaAFEehb1+Y83uaztnd1fubPRHxeg2wFBiJ0Ceb5N0hx3okIwWpjxLC4exS+6duBzv5evZIg1QLnrZigTXh/RP/WN6cuNYWctEja27EpCnDYHa0AdNXOo9SyIJKhFsk75UtgmtgGMBBvku4qi3D//DwLCuclCzXM3SSmGoJyS81NJhPOgvkEcRg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS5PR12MB378793.namprd12.prod.outlook.com (2603:10b6:8:47d::23)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
+ 2026 11:12:25 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 11:12:24 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 20:12:21 +0900
+Message-Id: <DNMYODJ1SPNQ.HLDLS73W7LR4@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
+ <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "John Hubbard"
+ <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi"
+ <ttabi@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v2 14/17] gpu: nova-core: switch to the r000 GSP firmware
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
+ <20261211-b4-r000-switch-v2-14-0b869dcbefec@nvidia.com>
+ <DNLZJH1A73VY.1VHPM1MM7FBHC@nvidia.com>
+In-Reply-To: <DNLZJH1A73VY.1VHPM1MM7FBHC@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0346.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:7c::14) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: tOV92xUxcl3AibC74XUsFI-ReIjrduSrFOIOgo1jDgM_1797505471
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS5PR12MB378793:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7a32738-ab43-478e-aed7-08df5c2ea094
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|10070799003|366016|376014|7416014|23010399003|1800799024|11063799006|5023799004|56012099006|4143699003|6133799003|3023799007|18002099003|22082099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261026121527099003|261009223027099003|261022075727099003|261022113327099003|261026140227099003|261022115727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: G+l6t3GYVkSyjmojbGKzEOxFAsL3x5jLrMqc8R1NH0Ehj23jhDgYLubxC0TUCd/O7hyyAL3dyZlqWXSufMSaBfEu4MiDBP0NG1/46OwUnL9gRHbMnmh4FuYf1u1oZO2DE5bM62mq7thZ4TWB2L1yjletwYDWv1EmlTWoJz0FkJU8usXElJOoz32YZhy+aTM4yZybUqkpSiBijD2pJgWle/2aijsYKQ72yg2PgZrwX018MST8URR4oeyMQ/96c0+xGJKB/QFrAm7SNQsVbsryc4LLTzWJTc23H99t7HlzeRETMzAx6lhYOoknJ7wIHT9yZHHwJJW2dlJtldCk27/Ec3VARKKmobcYHONZRJu0wuQwsyF8NB3SFqPRvR8omSgKZ6r0pVnOTXqrrNAWHsxhne/nNueeMw383x49GPMOPfoT0Z/uNnzW23qB9Lp8z/7lzePdpC6aSYs3AKWo9jY0PojAhKUqXB/5hEvT7jw5/nU1GBHtGScEYQZ8aLbRNKiqr1DNLCa4pPrbRHHDfsBSVFhgiN/92HGAspJ67b/nLs6WafyQg6kr5Ge/dhXkjn9EJHFDW1nEFSGO2SZnmxT/pgrx1Egy50EppOuNgV2Zhjk/InAUCgPViBIkCXzDy7e8EBqwO3vRqKEjxcvse+ejbSFtY2RP4Hjdaad2vldq538=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(10070799003)(366016)(376014)(7416014)(23010399003)(1800799024)(11063799006)(5023799004)(56012099006)(4143699003)(6133799003)(3023799007)(18002099003)(22082099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261009223027099003)(261022075727099003)(261022113327099003)(261026140227099003)(261022115727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bG5QQlhJRkpJbEcvTXhZVGxjTENaU0RaaGhwQ2x3QzhnR2Q3aVR0SDhOS0RZ?=
+ =?utf-8?B?R29XcEdEYzhON0R0V0k0eFF4aXNQMkF1OTFCWGU4cHhqYTF1bEhXbnY4Nzc4?=
+ =?utf-8?B?RzBOcUZBUzZpcmVoY2EyekIwaE9tVmRzS011WVRlWWFWZEhMaVg2b2J6bHRM?=
+ =?utf-8?B?YnVSeVFRVTdabm5TN0xxY3o5TFFNWHk0dThBcGFCZU5ub0hMZnl6dlZhL1Az?=
+ =?utf-8?B?Zk5PclZkMm5rR2hxdE9ackpEL0xzNzQrVlNwaEx0ZzV5Ti9UUTNIQ0lGRExS?=
+ =?utf-8?B?RXA2UXZRV2pwVXVmUlp5eElzenc1UFZ5cm9oM0M1RW9xeDFHNGh1U1dJQ1BW?=
+ =?utf-8?B?bEhHbUU1eml2MTNFWFNyRmQ1akdyU1cwNmRQUFd2cVNpZjNENW1uWXdwZUF2?=
+ =?utf-8?B?UENLakN6SGFtajRKV3hXVzhGT0ZvOERJSU1uWXJBZHNmOWpwQjFHd3BKbWlu?=
+ =?utf-8?B?Uis0ZlI4QzVqRVVpcTZVWnMwZGJtZ0VpbS9VTytabGxtcVIxL2wvckJyRENG?=
+ =?utf-8?B?K0Y4QmpQd0RUbDdlR0FoR1VYMXpBRW1pQk5tMnJrakJRNC95UjErWTI4M2di?=
+ =?utf-8?B?aDN3ZUR6NWc0MVlmbEV1M1R1cG1hYUZwZWFiVEVQbzJ3YTR1WEx5eEpmOHZt?=
+ =?utf-8?B?TGF0Mmk1RnlBOUV4M2U5c1M4WWlPOHBGd2xRU1Q0K2N5WTN3b3oyNVFBTkVP?=
+ =?utf-8?B?Z0RZS25TOC9GMXU0RkUvQUJHS04rMzlIV3VNcC9pMW50VlRxMWR2NnJSZUkw?=
+ =?utf-8?B?VEJoRC94cnJWYUdwUXZOWjhUdXpWSW1HMUFTQk9MSEtrNGxrc1hLNTFrYW4y?=
+ =?utf-8?B?ZUZhZkJmMXRkR2NjZUlMR0YzQ3lUeWZaL3dhUS9uRlZtSnZsTG9SYzM3MitB?=
+ =?utf-8?B?T09WZGdMSDJPaHJlcHBmcUcrUngzV0JEZ216VlNXTW1jTWkyTlNkdGNnMUJQ?=
+ =?utf-8?B?YjFrVzIvQjlwSjhIVnh1LzB3VnRKbFdNRnYwb1J5NlpLMlpPd05KSzB1Qllj?=
+ =?utf-8?B?eVJqK2JMcjVobjZCazdmbHhrTGVJY2dHNk9ucnVwcllGN3JtUDlveEpweUJN?=
+ =?utf-8?B?ZG90NUJ3M0lxQWdnMkUrekw0UEpVZnhRTjhlcGFoVFBOVUdhM2lJR3l2MndY?=
+ =?utf-8?B?dEJ5aENvaUNJOXYwTTB1UWprMzlVcGhPMG9PK0RlUnlDTzFIRHdkem0ydG5Y?=
+ =?utf-8?B?ZzBXc1FVSVBvUVRySDVuamZFR1hINEMwRFdSamdwZk1DUXFMY1BCV3BGYlNw?=
+ =?utf-8?B?a3FJcm5lWUxaYUVGeFZxV1BWSzg5RDM2cldyQ2ZrRzB2OTlTZlRiMFIrVVNz?=
+ =?utf-8?B?KzNZcFlaWlE3RnVQSTgrcjU1VGIwaGt4YkZrdHZVRkdkc0FzQWZSMzdNaGdu?=
+ =?utf-8?B?OEI1UHBQR0hrZWlQRTlLakNBejUrbWtpWTFITWtiSndzMFRaa2psYTFCM3A4?=
+ =?utf-8?B?MEY3aUZaQWkxdndsbGhkVm16M3p1R0NxcHloT1JsTURIaUdpTEF1SFhpdGFX?=
+ =?utf-8?B?azNyQ3RvUVRFSEFZTXU5bE1aOTRXTTUxa2huZzBVVDdSNkg4VXcydXcxWHgw?=
+ =?utf-8?B?UlBGbnB0U2hQaGFhemEydHl4UXM2WmtMYW1wbUpwT0hHZmF6b3BwNVVsMTNZ?=
+ =?utf-8?B?RVdRdW1CcERCc09vR1hqRXF5dkY2UVFpQkdzMnd2RFc2L1JJOHBFZ1RISEF2?=
+ =?utf-8?B?TU5hTENUTWkwM0lDT2VhRXBOOEFJWnNGeXIwbFRrMHdnNzltbWdmM1BEWVZu?=
+ =?utf-8?B?QkdpYTRkTzE3TEl4K0pvYmVGenNoNno0RkEreVJzblp3OXh2TkdsclMwaENl?=
+ =?utf-8?B?ckxOc3hCc2Z1eDZsdEpxL0UwcU81TUdNbk52Y215NTAzVU5rTjFKazNySk54?=
+ =?utf-8?B?QUVZUGRHUFpXbnN5MlpQNXRJb2tidGpVcEJuVFZza2hUUGk4MGVCZG8xVEVt?=
+ =?utf-8?B?ZFNBb0twVWw0c2RIbDIveUJQWkZvbkp4QXpDaWpBT3BpeWozZk1lSnFnMy80?=
+ =?utf-8?B?MzRFR0hJaE1pZUtDVjVvYm9rZ1dMbFpBYUU2eTlSc1hraTkremlQMGJjUVVY?=
+ =?utf-8?B?YnJXdjQwL2NDcmRxS0R3akR2RDlzc2xGTnZsd0hlZFdhNkEvN3h3R0dKZkpv?=
+ =?utf-8?B?NTZQRkw4NHZkTVRWTzQ0bkxvR3VqMVp5UFBTbG9tazE4alZubWR5TEFGbS9k?=
+ =?utf-8?B?bWV3YW83NW9sV2trU0JJQVI5RlNHZmN2SDF1OUNTSjhtdzExK2xxbTRhYXdW?=
+ =?utf-8?B?M0VsSGl0Q0NLYkpkY0wvaGc5OHFFVzlWS3VabjROU3JIZzJxTVFGT0hXY3BP?=
+ =?utf-8?B?U1RuYVBON29LdlVRcGNBYWczY2UzemR6RTZCY2U1WnNtK3BrNnJxV1E4Tms0?=
+ =?utf-8?Q?WTkEmjf36hqrPOkRvz3OTF8vDUoRVjGnQLLu/jFUhtToR?=
+X-MS-Exchange-AntiSpam-MessageData-1: hIOEpR6PmcdqXw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7a32738-ab43-478e-aed7-08df5c2ea094
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:12:24.4484 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0+ErMzrS6CsqkWhRAzkggZ9dHtISktUBLSTHDyJpZJGASyKSE6jNi21EBHN5BiLEodzP3J1vpCQhKjny14bUeg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PR12MB378793
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,190 +145,227 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Nicol=C3=A1s Antinori <nico.antinori.7@gmail.com> writes:
-
-Hello Nicol=C3=A1s,
-
-> Chipwealth CH1115 is a controller for monochrome dot matrix OLED panels.
+On Wed Dec 16, 2026 at 4:40 PM JST, Eliot Courtney wrote:
+> On Fri Dec 11, 2026 at 3:09 PM JST, Alexandre Courbot wrote:
+>> From: John Hubbard <jhubbard@nvidia.com>
+>>
+>> The r000 GSP firmware is not compatible with the r570 firmware that
+>> nova-core boots:
+>>
+>> * Every queue element opens with the r000 queue element header, and the
+>>   queue pointers are in BAR0 registers, where r570 keeps them in shared
+>>   memory.
+>>
+>> * The GSP_INIT and GSP_SUSPEND commands replace the four RPC commands
+>>   that the r570 boot and shutdown paths send, and the reply to GSP_INIT
+>>   replaces the init-done event.
+>>
+>> * Load-and-execute GMC events replace the command sequences that the
+>>   r570 GSP-RM sends for the GSP sequencer to run.
+>>
+>> * GSP-RM requires two more buffers at boot: the ucodes image and the
+>>   state monitor buffer.
+>>
+>> The driver loads one firmware, so a driver that handles some of these
+>> differences and not the others boots neither firmware.
+>>
+>> Switch the bindings, the message queue, the boot sequence and the
+>> shutdown path to r000 together. Mark the post-boot HAL hook and r570 RPC
+>> commands module as dead code until follow-up patches delete them.
+>>
+>> Keep the RPC send and reply paths, and mark them as dead code. The
+>> driver sends no RPC command, but the r000 GSP-RM still accepts RPC
+>> commands once it is up.
+>>
+>> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+>> [acourbot: deslop and split.]
+>> [acourbot: zero the driver's queue pointer registers on cmdq constructio=
+n.]
+>> [acourbot: do not drop unread GSP messages when the ring is full.]
+>> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+>> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+>> ---
 >
-> Add DRM support for this chip using i2c bus and the MAINTAINERS entry
-> for this driver.
+> [...]
 >
-> Signed-off-by: Nicol=C3=A1s Antinori <nico.antinori.7@gmail.com>
-> ---
+>> @@ -82,14 +85,27 @@ pub(crate) fn boot(
+>> =20
+>>          dev_dbg!(pdev, "RISC-V active? {}\n", gsp_falcon.is_riscv_activ=
+e(),);
+>> =20
+>> -        hal.post_boot(&self, ctx, &gsp_fw)?;
+>> -
+>> -        // Wait until GSP is fully initialized.
+>> -        commands::rpc::wait_gsp_init_done(&self.cmdq)?;
+>> -
+>> +        // GSP-RM answers `GSP_INIT` once it has finished starting, whi=
+ch includes the
+>> +        // load-and-execute events that it raises along the way.
+>> +        let libos_dma_address =3D self.libos.dma_address();
+>
+> I must have missed this in an earlier review but I think we should pass
+> &Coherent here instead of DmaAddress. I'll do this in a follow-up.
 
-[...]
+Thanks!
 
-> +static void ch1115_prepare_buffer(struct ch1115_device *ch1115,
-> +=09=09=09=09  const struct iosys_map *vmap,
-> +=09=09=09=09  struct drm_framebuffer *fb,
-> +=09=09=09=09  struct drm_rect *rect,
-> +=09=09=09=09  struct drm_format_conv_state *fmtcnv_state)
-> +{
-> +=09unsigned int dst_pitch;
-> +=09struct iosys_map dst;
-> +
-> +=09dst_pitch =3D DIV_ROUND_UP(ch1115->width, 8);
+>
+>> +        let bootloader_app_version =3D gsp_fw.bootloader.app_version;
+>>          let static_info =3D self
+>>              .cmdq
+>> -            .send_rpc_command(commands::rpc::GetGspStaticInfo)?;
+>> +            .send_gmc_command(
+>> +                GspInit::new(
+>> +                    pdev,
+>> +                    chipset,
+>> +                    ctx.timer.sys_timer_offset_ns,
+>> +                    ctx.vgpu.state(),
+>> +                )?,
+>> +                |event| {
+>> +                    ctx.handle_load_exec_event(libos_dma_address, bootl=
+oader_app_version, event)
+>> +                },
+>> +            )?
+>> +            .map_err(|status| {
+>> +                dev_err!(dev, "GSP_INIT failed with status {:#x}\n", st=
+atus);
+>> +                EIO
+>> +            })?;
+>> =20
+>>          Ok(super::BootResult {
+>>              unload_bundle: unload_guard.dismiss().1,
+>> @@ -103,8 +119,8 @@ fn shutdown_gsp(
+>>          gsp_falcon: &Falcon<'_, Gsp>,
+>>          mode: PowerStateLevel,
+>>      ) -> Result {
+>> -        // Command to shut the GSP down.
+>> -        cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(=
+mode))?;
+>> +        // Command to shut the GSP down. GSP-RM does not answer it.
+>> +        cmdq.send_gmc_command_no_wait(GspSuspend::new(mode))?;
+>> =20
+>>          // Remains `true` as long as `cmdq.drain()` succeeds.
+>>          let mut drain_ok =3D true;
+>> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/g=
+sp/cmdq.rs
+>> index a2358f7224af..b4b36db3c21d 100644
+>> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
+>> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+>> @@ -1,12 +1,12 @@
+>>  // SPDX-License-Identifier: GPL-2.0
+>>  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION &=
+ AFFILIATES. All rights reserved.
+>> =20
+>> -// The transport header of the r570 firmware carries no message type, s=
+o nothing can produce or
+>> -// consume a GMC message before the switch to r000. Until then the modu=
+le is built as dead code.
+>> -#[expect(dead_code)]
+>>  pub(super) mod gmc;
+>> +#[expect(dead_code)]
+>>  pub(super) mod rpc;
+>> =20
+>> +use core::cell::Cell;
+>> +
+>>  use kernel::{
+>>      device,
+>>      dma::{
+>> @@ -25,10 +25,8 @@
+>>      prelude::*,
+>>      sync::{
+>>          barrier::{
+>> -            dma_mb,
+>> -            Full,
+>> -            Read,
+>> -            Write, //
+>> +            mb,
+>> +            Full, //
+>>          },
+>>          Mutex, //
+>>      },
+>> @@ -45,38 +43,43 @@
+>> =20
+>>  use pin_init::pin_init_scope;
+>> =20
+>> +use zerocopy::FromBytes as _;
+>> +
+>>  use crate::{
+>>      driver::Bar0,
+>>      gsp::{
+>>          fw::{
+>> -            GspMsgElement,
+>> -            MsgqRxHeader,
+>>              MsgqTxHeader,
+>> +            QueueElementHeader,
+>>              GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
+>>          },
+>>          PteArray,
+>>          GSP_PAGE_SHIFT,
+>>          GSP_PAGE_SIZE, //
+>>      },
+>> -    sbuffer::SBufferIter, //
+>> +    mctp::NvdmType,
+>>  };
+>> =20
+>>  use super::regs;
+>> =20
+>>  /// Marker type representing the absence of a reply for a command. Comm=
+ands using this as their
+>> -/// reply type are sent using [`Cmdq::send_rpc_command_no_wait`].
+>> +/// reply type are sent using [`Cmdq::send_gmc_command_no_wait`] or
+>> +/// [`Cmdq::send_rpc_command_no_wait`].
+>>  pub(crate) struct NoReply;
+>> =20
+>>  /// Trait implemented by types that can be sent as a single command que=
+ue element.
+>>  ///
+>> -/// The command queue allocates `size()` bytes after the `GspMsgElement=
+` header and calls `write()`
+>> -/// to fill them.
+>> +/// The command queue allocates `size()` bytes after the [`QueueElement=
+Header`] and calls `write()`
+>> +/// to fill them with the message header and the message.
+>>  trait CommandElement {
+>> -    /// Size in bytes of the element, not including the `GspMsgElement`=
+ header.
+>> +    /// NVDM type that the queue element header announces for this kind=
+ of message.
+>
+> It's a little hard to follow this kind of comment since it has a
+> "inanimate object performs action on something" type structure. Could
+> you rephrase slightly and if possible fix up any others you notice?
 
-I think this needs to be after you calculate the rect? And then do
+Yup, I'll algo to through earlier commits of the series and fixup as
+appropriate.
 
-        dst_pitch =3D DIV_ROUND_UP(drm_rect_width(rect), 8);
-> +
-> +=09rect->y1 =3D round_down(rect->y1, CH1115_PAGE_HEIGHT);
-> +=09rect->y2 =3D min_t(unsigned int, round_up(rect->y2, CH1115_PAGE_HEIGH=
-T), ch1115->height);
-> +
-> +=09rect->x1 =3D (rect->x1 / 8) * 8;
-> +=09rect->x2 =3D min_t(unsigned int, DIV_ROUND_UP(rect->x2, 8) * 8, ch111=
-5->width);
-> +
-> +=09iosys_map_set_vaddr(&dst, ch1115->hwbuf + rect->y1 * dst_pitch + rect=
-->x1 / 8);
-> +=09drm_fb_xrgb8888_to_mono(&dst, &dst_pitch, vmap, fb, rect, fmtcnv_stat=
-e);
-> +}
-> +
+>
+> [...]
+>
+>> diff --git a/drivers/gpu/nova-core/gsp/hal.rs b/drivers/gpu/nova-core/gs=
+p/hal.rs
+>> index a0117d6d16a2..caf249f37445 100644
+>> --- a/drivers/gpu/nova-core/gsp/hal.rs
+>> +++ b/drivers/gpu/nova-core/gsp/hal.rs
+>> @@ -46,6 +46,7 @@ fn boot<'gpu>(
+>>      ///
+>>      /// This method is called by the GSP boot code after the GSP is con=
+firmed to be running, and
+>>      /// after the initialization commands have been pushed onto its que=
+ue.
+>> +    #[expect(dead_code)]
+>>      fn post_boot(
+>>          &self,
+>>          _gsp: &Gsp<'_>,
+>
+> I think this breaks on rustc 1.85 with CONFIG_WERROR=3Dy, so might need t=
+o
+> use `allow` here.
 
-[...]
-
-> +static int ch1115_mode_config_init(struct ch1115_device *ch1115)
-> +{
-> +=09struct drm_device *dev =3D &ch1115->dev;
-> +=09int ret;
-> +
-> +=09ret =3D drmm_mode_config_init(dev);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-
-Since you are using shawod-plane helpers (DRM_GEM_SHADOW_PLANE_FUNCS), I
-think you need to allow the max width/height to be bigger. Otherwise the
-framebuffer can't be bigger than the panel size. I suspect things like
-console scrolling with fbcon to not work in this case.
-
-So you need something like the following:
-
-        dev->mode_config.max_width =3D max_t(unsigned long, ch1115->width, =
-DRM_SHADOW_PLANE_MAX_WIDTH);
-        dev->mode_config.max_height =3D max_t(unsigned long, ch1115->height=
-, DRM_SHADOW_PLANE_MAX_HEIGHT);
-
-> +=09dev->mode_config.min_width =3D ch1115->width;
-> +=09dev->mode_config.max_width =3D ch1115->width;
-> +=09dev->mode_config.min_height =3D ch1115->height;
-> +=09dev->mode_config.max_height =3D ch1115->height;
-> +=09dev->mode_config.preferred_depth =3D 24;
-> +=09dev->mode_config.funcs =3D &ch1115_mode_config_funcs;
-> +
-> +=09return 0;
-> +}
-
-> +static int ch1115_primary_plane_helper_atomic_check(struct drm_plane *pl=
-ane,
-> +=09=09=09=09=09=09    struct drm_atomic_commit *state)
-> +{
-> +=09struct drm_plane_state *new_plane_state =3D drm_atomic_get_new_plane_=
-state(state, plane);
-> +=09struct drm_crtc *new_crtc =3D new_plane_state->crtc;
-> +=09struct drm_crtc_state *new_crtc_state =3D NULL;
-> +
-> +=09if (new_crtc)
-> +=09=09new_crtc_state =3D drm_atomic_get_new_crtc_state(state, new_crtc);
-> +
-> +=09return drm_atomic_helper_check_plane_state(new_plane_state, new_crtc_=
-state,
-> +=09=09=09=09=09=09   DRM_PLANE_NO_SCALING,
-> +=09=09=09=09=09=09   DRM_PLANE_NO_SCALING,
-> +=09=09=09=09=09=09   false, false);
-
-Most drivers that use a shadow-buffer also do:
-
-
-=09ret =3D drm_atomic_helper_check_plane_state(plane_state, crtc_state,
-=09=09=09=09=09=09  DRM_PLANE_NO_SCALING,
-=09=09=09=09=09=09  DRM_PLANE_NO_SCALING,
-=09=09=09=09=09=09  false, false);
-=09if (ret)
-=09=09return ret;
-=09else if (!plane_state->visible)
-=09=09return 0;
-
-and I think you should add the same guard.
-
-> +}
-> +
-> +static void ch1115_primary_plane_helper_atomic_update(struct drm_plane *=
-plane,
-> +=09=09=09=09=09=09      struct drm_atomic_commit *state)
-> +{
-> +=09struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_=
-state(state, plane);
-> +=09struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_stat=
-e(state, plane);
-> +=09struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_p=
-lane_state(plane_state);
-> +=09struct drm_framebuffer *fb =3D plane_state->fb;
-> +=09struct drm_atomic_helper_damage_iter iter;
-> +=09struct drm_device *dev =3D plane->dev;
-> +=09struct drm_rect damage;
-> +=09struct ch1115_device *ch1115 =3D drm_to_ch1115(plane->dev);
-> +=09int idx;
-> +
-> +=09if (!fb)
-> +=09=09return;
-> +
-> +=09if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE))
-> +=09=09return;
-> +
-> +=09if (!drm_dev_enter(dev, &idx))
-> +=09=09goto out_drm_gem_fb_end_cpu_access;
-> +
-> +=09drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_stat=
-e);
-> +=09drm_atomic_for_each_plane_damage(&iter, &damage) {
-> +=09=09ch1115_prepare_buffer(ch1115,
-> +=09=09=09=09      &shadow_plane_state->data[0],
-> +=09=09=09=09      fb, &damage,
-> +=09=09=09=09      &shadow_plane_state->fmtcnv_state);
-> +
-> +=09=09ch1115_fb_update_rect(fb, &damage);
-> +=09}
-> +
-> +=09drm_dev_exit(idx);
-> +
-> +out_drm_gem_fb_end_cpu_access:
-> +=09drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-> +}
-
-I think the drm_dev_enter() should happen before the drm_gem_fb_begin_cpu_a=
-ccess().
-And same for _exit(), should happen after the _end_cpu_access().
-
-> +
-> +static void ch1115_primary_plane_helper_atomic_disable(struct drm_plane =
-*plane,
-> +=09=09=09=09=09=09       struct drm_atomic_commit *state)
-> +{
-> +=09struct drm_device *dev =3D plane->dev;
-> +=09struct ch1115_device *ch1115 =3D drm_to_ch1115(plane->dev);
-
-why not just use dev since you already have plane->dev in that variable?
-
-Other than the things I pointed out, the driver looks good to me.
-So if you fix them in a new revision, feel free to add:
-
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-
---=20
-Best regards,
-
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+This one doesn't trigger, but TU102's implementation needs to be marked
+with `#[allow(dead_code)]`. I'll fix that.
