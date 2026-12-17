@@ -2,126 +2,134 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAA4606A33E
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C05606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JHo+TunJ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OXckhV2h;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OMF8cbWm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D4CB112ECA;
-	Thu, 17 Dec 2026 09:49:49 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010021.outbound.protection.outlook.com [52.101.61.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E1C5F112EAB
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:49:40 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C+T8vUuOCakjV2IK6ysRR+yiWyQ5Pi8GlJM16VeDOXFRxi14oe+ZCj9Fmp10XQxo8/et8rle6Vo3EKwkaXWie+u+SpZcTogS9sn3qAcm1gfaZx8gMATESC1kwXtuzluwHpgNHn4rQKuaNgiLEiaHX23oW3xZFVHSM7Wha7+QySP5zQSeF+FHU5bzLY0HSo5ZELXdUPLb8JnoN7Gn3AKjJonYNqGFmucuKw7MDLVbBo/lQoerxu3DD/xDBOpNVZQA27Z1WuA3ELuG5VBs/0f50jK1sBXK40oNcU0X4mOHUOkOhVThKh703vYfPMPi1hTUZI9aAaucGNOEAjFWOL7MXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
- b=HKqRtrnwYd/KTZ9ULjBZXEPRo9erqZj5bOMPSAVqXjDF7/78gQW6+Jd7vaoS+sZ1GuaXjMK8Vde+3875BaGEnWeTSQmzRdGOKgUEMBG4lyFog988Yi3Q5F2ucD8SUMIAflQu6BD0dT8ADbS0CsaHTGZVrd2PaYQ9WCbV6LY2mwTHUz6TfAFLmCpuzt29jxLLN3jBQ5BVGZIDzH62wOnNTukfYSE6ef3x5wV1CkthcpZHrPBnDRL3kiSREpsNOf6hCbD+naJkTAWsi1g7DDN+nNAzfPfQI9JZWuPLKLLqpghDfBh3LrFiOil+KMESVIqjbTaXeo/g3NSTo/YJpF4Pwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
- b=JHo+TunJDlYghfDEVdJ3xOYTTHUsCK2OttAHFMFyEL/pgNvGcbVbWJhEFUMM+qpLo8yINRL9sWxJBmPRHOSmPFU6OdbZx7dFZfr/el6qe41JR09euUfPT++L2fb6wUcPLMpTVVJf2vQw5BSQeilzD6umiLHLTVpiDKJaPv/Nw0I=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH7PR12MB5735.namprd12.prod.outlook.com (2603:10b6:510:1e2::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 09:49:36 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 09:49:36 +0000
-Message-ID: <3b2d50c7-d1c9-4364-931d-bfc8fee082ca@amd.com>
-Date: Thu, 17 Dec 2026 10:49:31 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] dma-buf/udmabuf: serialize sg_table init and map
- bidirectionally
-To: luob87709@gmail.com, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>,
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261217033751.512-1-luob87709@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261217033751.512-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LV3P220CA0040.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:408:2c7::7) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 62ADB112ECE;
+	Thu, 17 Dec 2026 09:50:06 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 08A12112ECE
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:49:54 +0000 (UTC)
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BH7c7pH2772923
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:49:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ ed4BI4W6GMtTubq48YrEiRcgMRh0KXaTRyOsLDrCgDw=; b=OXckhV2hvQhdFi4J
+ sqf/vKpNDupjf+y03pGNDDGyXu23K/a4IfZLNr1OXgAaAmDWwAfsJVM1aAnaz/SH
+ V7m9B75SSKUHv13p558DP0U+lMJS2ebK9o6zVFSzDSO8q24zoUkhHbLsQ7tEn2VW
+ hvDptozqxeUlmm6/RO8/RRVCPTzwZNEjd5YZAeXnvwhriJDFbyxUaj5r8QHrOEA5
+ x0xY35M5Mt922uGk8haYF7W/ro0LuPp4tcuq8T30YBlZXQ56JpSaLesqPEib3wcP
+ Ni4UK1gmeZfvtfUDpD+EUpfaLaOP7/F14dgoG/Q4Yx/iZMApUTfE1JprkoCnDCSL
+ j0Zd3g==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
+ [209.85.214.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e39mm-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:49:53 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id
+ d9443c01a7336-2f53b32627eso8892215ad.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 01:49:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797500993; x=1798105793;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:subject:from:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ed4BI4W6GMtTubq48YrEiRcgMRh0KXaTRyOsLDrCgDw=;
+ b=OMF8cbWmS+seqUCAC936UDzMPtfEXcxrXjzWinS1/TPb+Lkd50Z04rtsr2fQ3qsxlt
+ IBHj/gjEL7LZ4RUvprhAV39wdbW7YpVW4pL5uwZ4i4VprWUGdsj5f1ocRCEktI8gwqYe
+ MaWaKaKk5RW6xFyFJxooiCA3sYhfeX9euhsWISDN2c3zoZkI8D3KWLaBdx9AM52p2k+q
+ aYhx8vks3wVpgo3JJD0NfxMUY9tFPg54ZFhXU9fcvqZuCUh0lDyFyUnBKjoa7Xc9mT3X
+ cvNS4xJtM4al+0UTdkqk9IZB5RvyXSCKeqtWdXRXh/3+Oi+R8C8+8xC3WidccHHRDmL0
+ zpBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797500993; x=1798105793;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:subject:from:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ed4BI4W6GMtTubq48YrEiRcgMRh0KXaTRyOsLDrCgDw=;
+ b=DcJhy/pGQyjFRJnMi/AEZXS1ZJWbzSx2rI1/pLxBw8fcSUQXKRl5cnAXzrIAcPmV2y
+ xLOpWM6GPgOW/+T+hN9Xvf1zAEEP4tRrGuwfrBTiJYTw+o9zYMYAfpILptaYW/vH2xHU
+ DH6g2tDbR9fsPyoMBRAmu3Lu0M8AOYaz01HB9sGVGZJqB1tUxEY0uop8cwfXljVM5a2x
+ +9Pa6YQgEtG6QfEPLOBKiS0bvXK5xnt4jtW6LC+Upc9SCuWkk38Lenmk92Qjr3mLycig
+ 9OlmOZCol9QeVc3j5jSxhmG74rfhWRBZLkHAkrKHiNobX+2JM9pa5L8VD5ys4F9M0bCs
+ t2VA==
+X-Gm-Message-State: AB4q+uGESRxRwyR8HQU7eH55x9P7Xf3+Pd0O+yUFkS/FqP9aU1YPakfh
+ uEihKb5GNemi5OwELumSe82YeM1uDF8fvDjIHqkPrXOrrZWL2MoS+G7HaKadPRncak+Gnz9Kym0
+ 7WzNwOwp/pgMh27O3YPsK/EaD3XmfL5J8BX2bQFD29dpx6YFDLMja0ALhOV7RVOFHXUeMGAYWFW
+ sATGs=
+X-Gm-Gg: AZFdTZcX9bY12CFHGjoF0pVNKVYMdMG16YJYq7UqrZ/e7jxx3OsnvcEoSQMgq0wgGof
+ xedGWtEoHoZTA88vZA+9D0Wekh6w0vCpcK+drCD4SO14vwcjZbbpsCx2kRZFURo/4w+u8x01FXb
+ FaOsJaETwt9+JVBdH9QxnNwuYSEk9kAtvXWedo+9AcmFTQ3kDzxgKP6nBHhPgHVHt1Ds6KhC4bH
+ qvcLRX78XzQDIel0SzrujEUkyEjOGRtFDbuM29izQYE/baB9PIvglYA0q+s1PQyrTAOp8m6/eNt
+ XfzcPpsoUOZvK1fgDZ3vV9OFIy7TgiL60pb0ry6lKRi59/9xwTEMqyyNr0G4iHxQTnR7yNxZvl0
+ if39YJWggIFce+6v/cilQFi2AJN8MbPrugkFKNDEarLzve8tCxoaWFFpLTynGBXaZ04VvTlZmvL
+ hPJhNz2cbjOJXCRddjWeMVF1dLGXHdNvZOU4dSUIX8CELHD1WzjWmsJg==
+X-Received: by 2002:a17:902:e890:b0:2f5:59dc:2441 with SMTP id
+ d9443c01a7336-2f559dc29f9mr3351115ad.33.1797500992900; 
+ Thu, 17 Dec 2026 01:49:52 -0800 (PST)
+X-Received: by 2002:a17:902:e890:b0:2f5:59dc:2441 with SMTP id
+ d9443c01a7336-2f559dc29f9mr3350915ad.33.1797500992356; 
+ Thu, 17 Dec 2026 01:49:52 -0800 (PST)
+Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6?
+ ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f509cc6ac6sm68753075ad.62.2026.12.17.01.49.48
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 17 Dec 2026 01:49:51 -0800 (PST)
+Message-ID: <ea90e59d-ee5b-47a6-bb24-31b71e681520@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:49:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH7PR12MB5735:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d6b19d8-6a94-4d01-c30c-08df5c230f98
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|7416014|23010399003|366016|376014|5023799004|56012099006|6133799003|11063799006|22082099003|18002099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261102130727099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: f5k1/mAbxHi+nr+u3DmSCgrOM4t5a3wvBRqb4TsEwLXOsoqT48UwpeLeAUk6VukdvA3fbeYz019Z9Z7mwG9R1XZuapjfczAdZJwqlM571kQ6xk2FvPyRwOL3QGN1xNShiIXWRisL+a7Gg6iPWqpwdGqGRWAQ8Lgbrd5nNxACjb1XqQsjfSTzkYURTp9hbwfbBLmv3gqThbDlXk9+5h/hwY30sEK7d8ewhKFBLhyaNH8ZApzUISHDplcmSUBv1Tk1uWQuvEyHze2XlTWTbk7Nc+nwewUF/zAl1gwQx/NVQq/QURzcfvepUCz1F1+13sETcqABbihGrv//S2t6KoIfge7OeCYrVYqwr+h4JA96r1bYI82tdI0cW2+98M186r+oonALClsoJszhb1DQEr2kAy4yNmnVCbBgUuuQq2c0OxJ+zPNDVBBjZ2oJgXL8X5b+btLl+ex5ymp8vaLBVfVDsrP/2R4joDsX/6R9qlM8xVzH5f27/MWYKd91gvsE+F6I4hPk649jvO81C1dwDMNYCVdf8uXP7KUpTVqT8Ob8tI0j+yhuujwufBt30OY0bZEkcm3bytk6ZkWK+MsOWfdZdRMESvGpfAkVVadpAvqnuhEU6H6VhQkAa1d6zx6pHqB+oxERNTPAYLamz9rOBLlaV+XiEWPTjuLC62gtPTWiKss=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(7416014)(23010399003)(366016)(376014)(5023799004)(56012099006)(6133799003)(11063799006)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102130727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d1gyL1RTYlJja2h6YzJ3WEF1SVV3dVY5RkxLeVhNZkRrd1REZCs2dGtHNEFS?=
- =?utf-8?B?VVNhTG9FYVdlK3JHNmhqWTFhaDMvak45Vy9ZTGZXdFBCUnU5eStnWVpaM3Jy?=
- =?utf-8?B?TUtVc2ZWaHlRMFBjTFZDbld6MllLeHVkQmRZaHFWa29KVHdYZVRYTlQ3eTg1?=
- =?utf-8?B?QlVhQk1wRERiMnhOZVBKOGQ2bUd3Y29JUG1EcHdWSUdoOUxrVEt6cXZlZ1dp?=
- =?utf-8?B?TDRPb29qVUVqdmt4K0d0NEU1VExaMDFBaWtnNmJtYkFwZnU2eThlekdnVUNs?=
- =?utf-8?B?MENuWWM3b2xMc0dmWldFYkJ2dzcvaFF2UlpjRmlkRlNjRk9iK1U2Q3BoaWNw?=
- =?utf-8?B?dTRVOGlBVGVtMS9BdGsyNTVBMXZTelBhOThSaStqU3ZyQis1WW1jaUNjRFlY?=
- =?utf-8?B?Q1NWK243Z0Jub0o1bExrTjQ3bXR1L3ZzWSt0OGFjZFBvblA2dFV5bHpvVXRm?=
- =?utf-8?B?WXU3dzlTR2pWZkhHdUZiS0J4SjRLZEQvN2pydmdQQlhGb3dzOHc3cEF0YWJJ?=
- =?utf-8?B?YTg2UERPL3VLaHhiNmlQL1NhNHpWYkZKVTYwallObWVFQzlmWWE5K05DbW1S?=
- =?utf-8?B?LzgrS3BYU1p3Y0F3SWdTZElqSHRqL0RoRElFQlBEbmxiSTZHNkgwTFFWMmNC?=
- =?utf-8?B?dXhFU3VkU0NrTEkzcm0zUHAzakwwdU1aM1FFWHJPVExmSXkyNFE1eERTVE95?=
- =?utf-8?B?QXgwVjMwYUZxMmdJR1RBWWdLZFlDa2FHZGV3Z0hDZXQ1Z1AzdjI5SUVoTUNB?=
- =?utf-8?B?ZzJGNncxQ3ZQYk9GRVE1bnFOS3lRblJpNlg5THh1bGNCdWkrcWJBWDd3Qld0?=
- =?utf-8?B?LzdIWU1ic2hEMnROVkduVTN0eFgyeW4yMnZBZmRCRHkrREFVQ1orTlJQTUUx?=
- =?utf-8?B?SDZxTTJnNHZ3eElEYXo5MDZDK1ZmM3hEcWV4ZU1kV0dFL2pnK1hMNld6dTU0?=
- =?utf-8?B?ZU9WdUNTZXZXUS9LRFVXUTQ0VWxWbHh4cy9ERU5TT1BLK1pqWk40NExDQUls?=
- =?utf-8?B?K0MrY2dsTEwvU1dPRXhHWFBkK0hCS3hwRWY5ZHhGdGc0UDgrMHR1M1ErNmsv?=
- =?utf-8?B?emJJU0pMNkJhWTdwV1dJVEh2RmpZb2ZObG1FcFhMRGFpS28xaHk2eDB0STd5?=
- =?utf-8?B?ejF2YTV0Wko2K0Z6dnZRK3R0MHg3cGxiK1BZd2tDVEJ4U3lmV2RIcEh4MWdo?=
- =?utf-8?B?VExWbjJ5NkNmWVcyMTBzWXppTld5bm16cWxvb0J6NVhhV0hZejRjb1djc0F2?=
- =?utf-8?B?LytvT0RFc1ppa3cwZERPVlFvdFg2bU1KVm5vZ0gva1dGOVp3TTVvdHpwZ3RT?=
- =?utf-8?B?UFI1TXdUSmRCZHo1U0F5VVlSWkJQTXNVT3NyNHlzczExWlV4NDFjMUpxT2k5?=
- =?utf-8?B?RWJtUlBLL2ZQd0hhVGtYelIyTGk1a0ZPQXFtWHdtbFR4RjcweDVFQm9UYnhl?=
- =?utf-8?B?cktHZTRrd3RtVk1wbFZsQlFLb2xydlAvblpyaFAvV0hRWGFsaHZ4Q0N4Skpn?=
- =?utf-8?B?NDBoWXAzYUV0OThkSGdUQ3pTUUlrSGorQ1dWanN5a01namc3dHlHWEdIS1B3?=
- =?utf-8?B?QXgyQ2gyMkx5MGdkK29iTFRJVlhNWWZ2U1pBQ1E4K05MWXRGSlBUNEtFSDBC?=
- =?utf-8?B?azJKL0l4YUxqV3REUmVNd25vc2VZQ1BYc1V3cWpoY0htc2RjVmhFSkZhV2k0?=
- =?utf-8?B?RVQ3b1BHN0hkU09qeFRMODNyVnd1cXo2cktaTnQ2MjQzaVRWTWhQaHB5bEY4?=
- =?utf-8?B?S251eUtIcThYdFI2azZvUVh6dzhoOUl2a3h5dGlMTy9iZzVIRGFNc1ltNW0v?=
- =?utf-8?B?OUphMTllNWtpLzdUYXBkUmFtWFBaajNJd3RDRnBsSE1GK0tid3lZUmVwQkVP?=
- =?utf-8?B?ZlE0VWdkemJ4RTd6VExCTDZIa1VhTGE3eEFISTNCalRHRHYwQVJDQ0dCUnZ3?=
- =?utf-8?B?SUdLbzV3bEgzQ3BtM3dLUGhPMWZSa05HaWtUOHpHT1JPMU1PTnUwRFRXa3Z6?=
- =?utf-8?B?QUkrZjJYb3A2TEk4bjdRN2c5Q2tOS3g0bmJ0Ym1LQUE4T2IweVovTzJBM215?=
- =?utf-8?B?VXQzKzBUaXNuU1Y4OFBmNHRBSDdOUTdEWkN6TUNzZzg1NTI1c1FjR3JhMFps?=
- =?utf-8?B?ZkcvZS93bk9OTHBPd1RVcW1NVVBBZWM4MmFsUUtGeiswTlAyaEtXOG5RUnRa?=
- =?utf-8?B?MDZMcFBuVXdBdk5KZ3NsRm5NbWpBa3lvaTUrQ1BZVDVVayt3ci82OGhwb3Fy?=
- =?utf-8?B?ay9BRGVPRDc3M0lZNENKTkZpMGcrQkJrV0lGa3BDZDczZUlYMGI4eG9VbDAz?=
- =?utf-8?Q?Td4lqHd1BsXYA/lgnM?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d6b19d8-6a94-4d01-c30c-08df5c230f98
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:49:36.7421 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +YGe1apPSkp2TopvdyAQZMS2jNWq7EoIV/E0fE+vIvxrx5baUeiGPGIA1HY++v2A
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5735
+User-Agent: Mozilla Thunderbird
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v2 6/8] drm/msm/hdmi_phy_eliza: Add support for
+ Synopsys-based HDMI phy on Eliza
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-6-844fad3d958d@oss.qualcomm.com>
+ <sashiko-outbox-253364@kernel.org>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-253364@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23b042 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=bkFztZMlw4BL1RjDk-sA:9 a=QEXdDO2ut3YA:10 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: -3Lr_BGkzjuMrSRAyzP9vbM1er0HbXNW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOCBTYWx0ZWRfX1hpj7Y8z8k1p
+ yhv9tTXmFrq6yVSj5Qbt1i1WNee6Mr/YVmlbPu1ydHROBYsgVUtO95Q6BXYtD5x3LAQsK5Tsytf
+ BL8YLkLjFw+BYEgW58rTCm2XjdFvd44=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOCBTYWx0ZWRfX9c1iPYPm3xwJ
+ yNjhhv3GcEYIP3FwN3nEsFUmBIbLfH1MNuc58O30JyuClgcJsSSOXs7/tgiI20FIFp8TD1cMvvx
+ XxI+Q7AVRymyf7kwlgXRIQiXo9feWu1N8fVvnSJQ6mrg4THXdH7867buH1xhMwCRcug9kjFyata
+ ifGjyEoJYGwOcgV6oLMC+Hxk/XjH0K7it5pgIpBRQ8F+aZNTlJMHRy1QT9OPbwbrI98/hWo/+L4
+ pxbBbt+RAuQiRzXns3im5jMnIReXptkT/EDtRG8XK9CEeZvbklV4v0IM4JAqwsiqpXQ7vkKhD90
+ DZycwVx9T5LUbXcAra3kbdBUHK4+6rdJMdldPlfpNM81tCRfsFX/hKbZSVgferr4ZH0ehAkfLbX
+ cRkJJfPXAIuj3PS92tJ/ENaFjArs9Eg5b+QNRbrFiE65T7lcRWmoouQJfqv2hM+taqTHVrxAVP3
+ 2ON1VtSNYX4CySAGggA==
+X-Proofpoint-ORIG-GUID: -3Lr_BGkzjuMrSRAyzP9vbM1er0HbXNW
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
+ suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170038
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,179 +141,235 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 04:37, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
-> 
-> dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
-> exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
-> holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
-> DMA-maps ubuf->sg without synchronization, causing three issues:
-> 
-> 1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
->    udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
->    The overlapping writes to ubuf->sg leak both the displaced sg_table
->    allocations and their active DMA mappings, and trigger overlapping
->    cacheline warnings under CONFIG_DMA_API_DEBUG=y:
-> 
->    DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
->    WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
->     debug_dma_map_sg+0x51b/0xcb0
->     dma_map_sgtable+0x6a/0xe0
->     get_sg_table.isra.0+0xcc/0x150
->     begin_cpu_udmabuf+0x161/0x230
-> 
-> 2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
->    transiently exposes an ERR_PTR() in ubuf->sg to concurrent
->    begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
-> 
-> 3. Mapping the cached buffer-wide ubuf->sg with the first caller's
->    unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
->    direction-mismatch warning as soon as a subsequent sync uses a
->    different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
-> 
->    DMA-API: misc udmabuf: device driver syncs DMA memory with different
->    direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
->    WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
->     end_cpu_udmabuf+0x13e/0x1a0
-> 
-> Because ubuf->sg is write-once (allocated once in begin_cpu_udmabuf() and
-> freed only in release_udmabuf()), use smp_load_acquire() on the fast path
-> in both begin_cpu_udmabuf() and end_cpu_udmabuf(), and take a per-buffer
-> mutex only on the one-time NULL initialization path in begin_cpu_udmabuf(),
-> publishing the mapped table via smp_store_release() only after
-> get_sg_table() succeeds.  Map and unmap the cached ubuf->sg with
-> DMA_BIDIRECTIONAL (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so
-> each sync still performs only the caller-requested direction).
-> 
-> Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
-> Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
-> Changes in v2:
-> - Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
->   fast path of begin_cpu_udmabuf() and end_cpu_udmabuf() so ubuf->lock is
->   only acquired during one-time ubuf->sg initialization (suggested by Sashiko).
-> - Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
->   regression with CONFIG_DMA_API_DEBUG=y (delta=0, BAD_COUNT=0).
-> 
->  drivers/dma-buf/udmabuf.c | 41 +++++++++++++++++++++++++--------------
->  1 file changed, 26 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-> index df6dd00..544a7f9 100644
-> --- a/drivers/dma-buf/udmabuf.c
-> +++ b/drivers/dma-buf/udmabuf.c
-> @@ -9,6 +9,7 @@
->  #include <linux/memfd.h>
->  #include <linux/miscdevice.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/shmem_fs.h>
->  #include <linux/hugetlb.h>
->  #include <linux/slab.h>
-> @@ -39,8 +40,8 @@ struct udmabuf {
->  	pgoff_t nr_pinned;
->  	struct folio **pinned_folios;
->  
-> +	struct mutex lock; /* protects one-time sg initialization */
+On 07/12/2026 06:31, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 15 potential
+> issues to consider:
+> - [High] drm/msm/hdmi: premature platform_set_drvdata() in
+>   msm_hdmi_phy_probe()
+> - [High] drm/msm/hdmi: PLL registers not reprogrammed on re-enable at
+>   same pixclock
+> - [High] drm/msm/hdmi: negative s64 values passed to unsigned
+>   DIV_ROUND_DOWN_ULL()
+> - [High] drm/msm/hdmi: 64-bit divisors truncated to 32 bits in do_div()
+>   and gcd()
+> - [High] drm/msm/hdmi: wrong tx_clk_div and rxvcosel rounding in PLL
+>   calculator
+> - [High] drm/msm/hdmi: off-by-one multiplier overflows 16-bit quotient
+>   register
+> - [High] drm/msm/hdmi: inverted vco_freq band values in
+>   hdmi_eliza_pll_calculator()
+> - [Medium] drm/msm/hdmi: premature division truncates REF_CLK_HZ 38.4
+>   MHz to 38 MHz
+> - [Medium] drm/msm/hdmi: wrong tx_clk_div above 500 MHz in
+>   hdmi_eliza_pll_calculator()
+> - [Medium] drm/msm/hdmi: wrong mpll_lut entries for 27.027 MHz and 25.2
+>   MHz
+> - [Medium] drm/msm/hdmi: missing tx_clk_div read in
+>   hdmi_eliza_pll_recalc_rate()
+> - [Medium] drm/msm/hdmi: hdmi_eliza_phy_init() ignores SRAM and TX poll
+>   timeouts
+> - [Low] drm/msm/hdmi: commit message mismatches actual core PHY changes
+> - [Low] drm/msm/hdmi: 32-bit overflow in pixclock * bpp in TX lane
+>   configuration
+> - [Low] drm/msm/hdmi: 32-bit overflow in hdmi_eliza_phy_tx_lane_config()
 
-Please don't add a new lock for this, use the dma_resv lock instead.
 
-And in general comments either above the member or for the whole structure and preferable as kerneldoc.
+All ack, except few discussed below:
 
->  	struct sg_table *sg;
-> -	enum dma_data_direction sg_dir;
->  	struct miscdevice *device;
->  };
->  
-> @@ -213,7 +214,7 @@ static void release_udmabuf(struct dma_buf *buf)
->  	struct device *dev = ubuf->device->this_device;
->  
->  	if (ubuf->sg)
-> -		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
-> +		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
->  
->  	deinit_udmabuf(ubuf);
->  	kfree(ubuf);
-> @@ -224,21 +225,26 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
->  {
->  	struct udmabuf *ubuf = buf->priv;
->  	struct device *dev = ubuf->device->this_device;
-> +	struct sg_table *sg;
->  
-> -	if (!ubuf->sg) {
-> -		ubuf->sg = get_sg_table(dev, buf, direction);
-> -		if (IS_ERR(ubuf->sg)) {
-> -			int ret;
-> -
-> -			ret = PTR_ERR(ubuf->sg);
-> -			ubuf->sg = NULL;
-> -			return ret;
-> -		} else {
-> -			ubuf->sg_dir = direction;
-> +	/* Pairs with smp_store_release() below */
-> +	sg = smp_load_acquire(&ubuf->sg);
+...
 
-Please stop such hacks and just properly grab the lock.
+> [ ... ]
+> 
+>> +static const struct hdmi_pll_eliza_mpll mpll_lut[] = {
+>> +	{ 25200000, { MPLL(0xb0, 0xe525, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
+>> +	{ 27000000, { MPLL(0xc0, 0x8000, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
+>> +	{ 27027000, { MPLL(0xc0, 0x9ccc, 4, 1, 5, 2, 0, 3, 0xb, 0x12) }, },
+> 
+> [Severity: Medium]
+> Are the mpll_lut[] entries for 27.027 MHz and 25.2 MHz programmed with the
+> wrong divider parameters?
+> 
+> The 27027000 Hz entry sets remainder = 4 with denominator = 1 (remainder >=
+> denominator); denominator should be 5 for exact 27.027 MHz, otherwise
+> hdmi_eliza_pll_recalc_rate() reports 27027011 Hz, outside the +/- 1 Hz
+> tolerance in msm_hdmi_bridge_tmds_char_rate_valid().  The 25200000 Hz entry
+> encodes 25174822 Hz (25.2 MHz / 1.001) instead of 25200000 Hz (which is
+> exact at multiplier = 0xb2, quotient = 0).
 
-This is not something which needs to run in paralel.
+These are taken from downstream which took them from PLL calculator.
+hdmi_eliza_pll_recalc_rate() might be as well wrong, because I reverse
+engineered it a bit trying.
 
-Regards,
-Christian.
 
-> +	if (!sg) {
-> +		mutex_lock(&ubuf->lock);
-> +		sg = ubuf->sg;
-> +		if (!sg) {
-> +			sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
-> +			if (IS_ERR(sg)) {
-> +				mutex_unlock(&ubuf->lock);
-> +				return PTR_ERR(sg);
-> +			}
-> +			/* Publish mapped sg_table before lockless readers see it */
-> +			smp_store_release(&ubuf->sg, sg);
->  		}
-> +		mutex_unlock(&ubuf->lock);
->  	}
->  
-> -	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
-> +	dma_sync_sgtable_for_cpu(dev, sg, direction);
->  	return 0;
->  }
->  
-> @@ -247,11 +253,14 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
->  {
->  	struct udmabuf *ubuf = buf->priv;
->  	struct device *dev = ubuf->device->this_device;
-> +	struct sg_table *sg;
->  
-> -	if (!ubuf->sg)
-> +	/* Pairs with smp_store_release() in begin_cpu_udmabuf() */
-> +	sg = smp_load_acquire(&ubuf->sg);
-> +	if (!sg)
->  		return -EINVAL;
->  
-> -	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
-> +	dma_sync_sgtable_for_device(dev, sg, direction);
->  	return 0;
->  }
->  
-> @@ -363,6 +372,8 @@ static long udmabuf_create(struct miscdevice *device,
->  	if (!ubuf)
->  		return -ENOMEM;
->  
-> +	mutex_init(&ubuf->lock);
-> +
->  	pglimit = ((u64)size_limit_mb * 1024 * 1024) >> PAGE_SHIFT;
->  	for (i = 0; i < head->count; i++) {
->  		pgoff_t subpgcnt;
+> 
+> [ ... ]
+> 
+>> +	/* expon = floor(log2(4.999999e9/base_rate)) */
+>> +	utemp = 4.999999e9;
+>> +
+>> +	do_div(utemp, base_rate);
+>> +	expon = fls64(utemp) - 1;
+> 
+> [Severity: High]
+> Can do_div() and DIV_ROUND_UP_ULL() silently truncate 64-bit divisors to 32
+> bits here and later in hdmi_eliza_pll_calculator()?
 
+ack, kbuild robot also found it now.
+
+> 
+> Even on 64-bit architectures, do_div() casts its divisor to uint32_t.  For
+> any non-LUT pixel clock >= 429.497 MHz, base_rate and bit_rate exceed
+> U32_MAX, so do_div(utemp, base_rate) and the later DIV_ROUND_UP_ULL() calls
+> dividing by bit_rate and base_rate truncate the divisor and cause the
+> calculation to fail with -EINVAL or overflow.
+> 
+> In addition, aux1 is 38400000000 (> U32_MAX), so gcd(aux1, aux2) exceeds
+> U32_MAX for common non-LUT modes such as 25.175 MHz or 40 MHz and is
+> truncated by DIV_ROUND_UP_ULL() (and on 32-bit builds, gcd() itself
+> truncates 36-bit aux1 and aux2 to unsigned long).  Using div64_u64() /
+> DIV64_U64_ROUND_UP() and avoiding the redundant 1000x scaling of aux1 and
+> aux2 avoids the truncation.
+> 
+> [ ... ]
+> 
+>> +	/* multiplier = 2*(floor(bit_rate) * 2**expon / ref_clk_int) -16) */
+>> +	multiplier = DIV_ROUND_UP_ULL(vco_freq, ref_clk_int);
+>> +	multiplier = 2 * (multiplier - 16 - 1);
+>> +	cfg->multiplier = multiplier;
+> 
+> [Severity: High]
+> Does computing multiplier with ceil - 1 undercount by one integer step when
+> vco_freq is an exact multiple of ref_clk_int?
+> 
+> For a non-LUT rate like 144 MHz (vco_freq = 2.88 GHz = 75 * 38.4 MHz),
+> DIV_ROUND_UP_ULL() returns 75 and subtracting 1 yields multiplier = 0x74
+> instead of 0x76.  That produces cfg->quotient = 0x10000, which
+> hdmi_eliza_pll_configure_pll() silently truncates to 0x0000 across the two
+> 8-bit registers, leaving the PLL output off by ~1.3%.  Floor division via
+> div_u64(vco_freq, ref_clk_int) without subtracting 1 avoids this.
+
+I think fixed, but honestly its all slop guessing from some random
+broken Python code. I don't have even reference manual for this.
+
+> 
+>> +	/* f_rx_vco = bit_rate * 2**floor(log2(6e9/bit_rate)); */
+>> +	utemp = 6e9;
+>> +	f_rx_vco = DIV_ROUND_UP_ULL(utemp, bit_rate);
+>> +	f_rx_vco = ilog2(f_rx_vco);
+>> +	f_rx_vco = bit_rate * (1UL << f_rx_vco);
+> 
+> [Severity: High]
+> Does ceiling division in the f_rx_vco calculation misprogram cfg->rxvcosel
+> for non-LUT rates in [400 MHz, 500 MHz]?
+> 
+> For rates in (300 MHz, 600 MHz), 6e9 / bit_rate is in (1, 2), so
+> DIV_ROUND_UP_ULL() rounds it up to 2 instead of flooring to 1 as the comment
+> specifies.  Between 400 MHz and 500 MHz this doubles f_rx_vco above 5 GHz
+> and selects rxvcosel = 4 instead of 3 (compare 495 MHz in mpll_lut[], which
+> uses rxvcosel = 3).
+> 
+> [ ... ]
+> 
+>> +	/* tx_clk_div = log2(round(vco_freq/base_rate) * 2) */
+>> +	utemp = DIV_ROUND_UP_ULL(vco_freq, base_rate);
+>> +	cfg->tx_clk_div = ilog2(utemp * 2);
+> 
+> [Severity: Medium]
+> Does DIV_ROUND_UP_ULL(vco_freq, base_rate) compute the wrong tx_clk_div for
+> non-LUT pixel clocks above 500 MHz?
+> 
+> When rate > 499.9999 MHz, expon is -1 and vco_freq / base_rate is 0.5, which
+> DIV_ROUND_UP_ULL() rounds up to 1, giving tx_clk_div = 1 instead of 0
+> (compare 594 MHz in mpll_lut[]) and halving the output pixel clock.  Setting
+> cfg->tx_clk_div = expon + 1 directly avoids this.
+> 
+>> +	/*
+>> +	 * FIXME: For rate 198000000, LUT has vco_freq 2 but calculator gives 3
+>> +	 * FIXME: For rate 198000000 and many others, LUT has cp_prop_holder 11,
+>> +	 * but calculator gives 12
+>> +	 */
+>> +	utemp = 3.389e9;
+>> +	utemp2 = 5e9;
+>> +	if (vco_freq <= utemp) {
+>> +		cfg->vco_freq = 2;
+>> +	} else if (vco_freq < utemp2) {
+>> +		cfg->vco_freq = 3;
+> 
+> [Severity: High]
+> Are the cfg->vco_freq band values inverted here?
+> 
+> Across all 21 entries of mpll_lut[], VCO frequencies <= 3.389 GHz use
+> vco_freq = 3 and VCO frequencies between 3.389 GHz and 5 GHz use
+> vco_freq = 2, the opposite of what hdmi_eliza_pll_calculator() assigns.
+> This also explains the FIXME above for 198 MHz.
+
+Who knows which one is correct. LUT table or code - both generated by
+random broken AI slop tool...
+
+
+....
+
+> 
+>> +static unsigned long hdmi_eliza_pll_recalc_rate(struct clk_hw *hw,
+>> +					       unsigned long parent_rate)
+>> +{
+>> +	struct hdmi_pll_eliza *pll = hw_clk_to_pll(hw);
+>> +	struct hdmi_phy *phy = pll_get_phy(pll);
+>> +	u64 rate;
+>> +
+>> +	pll->cfg.multiplier = hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_3) << 8;
+>> +	pll->cfg.multiplier += hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_2);
+>> +
+>> +	pll->cfg.quotient = hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_7) << 8;
+>> +	pll->cfg.quotient += hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_6);
+>> +
+>> +	pll->cfg.remainder = hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_9) << 8;
+>> +	pll->cfg.remainder += hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_8);
+>> +
+>> +	pll->cfg.denominator = hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_5) << 8;
+>> +	pll->cfg.denominator += hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_4);
+>> +
+>> +	if (!pll->cfg.denominator)
+>> +		return 0;
+>> +
+>> +	rate = hdmi_eliza_pll_vco_freq(REF_CLK_HZ, pll->cfg.multiplier,
+>> +				       pll->cfg.quotient, pll->cfg.remainder,
+>> +				       pll->cfg.denominator);
+>> +
+>> +	/* rate = vco_freq * 2 / (10 * 2^tx_clk_div) */
+>> +	rate *= 2;
+>> +	do_div(rate, 10);
+>> +	rate >>= pll->cfg.tx_clk_div;
+> 
+> [Severity: Medium]
+> Should hdmi_eliza_pll_recalc_rate() read REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_1
+> instead of shifting by the cached pll->cfg.tx_clk_div?
+
+Denominator guarantees that except when bootloader would set something
+which won't happen, but anyway I can fix this.
+
+> 
+
+...
+
+> 
+> [Severity: Medium]
+> Should hdmi_eliza_phy_init() propagate -ETIMEDOUT from SRAM and TX ready
+> polling instead of discarding it?
+> 
+> Because struct hdmi_phy_cfg::init and msm_hdmi_phy_init() return void,
+> msm_hdmi_bridge_atomic_pre_enable() cannot detect a PHY initialization
+> timeout and proceeds to prepare clocks, power up TX lanes, and enable HDMI
+> mode instead of unwinding.
+
+Bigger rework. TODO.
+
+Best regards,
+Krzysztof
