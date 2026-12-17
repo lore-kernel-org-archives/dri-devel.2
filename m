@@ -2,45 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7FD606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:35:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0346D606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:43:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksURZvWk
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I5fC/MiD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7CD8810EE1A;
-	Thu, 17 Dec 2026 10:35:30 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1240E10EDEB;
- Thu, 17 Dec 2026 10:35:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 43EC061CF6;
- Thu, 17 Dec 2026 10:35:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CE01F01564;
- Thu, 17 Dec 2026 10:35:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797503723;
- bh=d9acCyZIkpDKB0qxLeXCBZPkxdRLylwAkgzVxKpil7w=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ksURZvWk652fPq0b913rlY4gDqsbNJydAPOjeaoNMjD+Imb/3ZX6Yy5dObJSsz/AE
- ue8bKMqwOmfiq7T9x2zdHIs8Vu6dEbenbYikl1xbnQNXaNi1IDgl5OCQZTDvnSgzBu
- c5rWPYgPcE3TAc0ftkgw8cSGVgFdpGyP5AgclvFSaJvM5KcSaOb8uepwwZbopSQ0pn
- XIhfim38y/Z5zxw5sUZBCQ3CjmLgALe1HppxhYwYK4uNTFM5GfMo7sikA6FV3WetTo
- RcsB/d+UTeZfE0eplMBJENQUCugPrWyQ5E4wkfxesgHsYANLxb4YGLxtMwOBDz8dco
- t5SCLugIEvOVw==
-Message-ID: <sashiko-outbox-275060@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] gpu/buddy: track the dirty ranges of partially
- clear blocks
-To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
- dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
-References: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6244A112EFB;
+	Thu, 17 Dec 2026 10:43:39 +0000 (UTC)
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
+ [213.167.242.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ECE3A112EFB
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:43:32 +0000 (UTC)
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi
+ [91.158.153.178])
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id 905AD269;
+ Thu, 17 Dec 2026 11:40:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+ s=mail; t=1797504041;
+ bh=tbUyGRGvOZiXToVWg/r20zOafkw9H8r1RqBtasdMc2k=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=I5fC/MiDVtJzduAvcwGpkJj5rJ3QNhDB+0vDANl6NVlh4zYUv2uM7hvtXUYdtA6EQ
+ Bk0Fw/o38eZeMKYPpQr0X/Klv9s14uq1fIS7Ck5SzEuWsstYk6H3MhwvpijlFyZNGY
+ uk/5UIhp3ALQlHxtGZTUUAIRMon8A4hMWyl7c1dk=
+Message-ID: <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
+Date: Thu, 17 Dec 2026 12:43:27 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:35:22 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
+To: max.oss.09@gmail.com, Max Krummenacher <max.krummenacher@toradex.com>,
+ Francesco Dolcini <francesco@dolcini.it>
+Cc: Adrien Grassein <adrien.grassein@gmail.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20250728150059.2642055-1-max.oss.09@gmail.com>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ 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
+In-Reply-To: <20250728150059.2642055-1-max.oss.09@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,166 +100,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] gpu/buddy: redundant O(E log N) dirty-extent restore/detach
-  churn on trim
-- [Medium] gpu/buddy: stale dirty_extents on OOM rollback in
-  gpu_buddy_block_trim()
-- [Medium] gpu/buddy: unbounded dirty-extent detachment in
-  gpu_buddy_remove_dirty()
---
+Hi,
 
-commit e800aba2ff97e974cdfccc75bfe87b9452d00e7a
-Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
+> From: Max Krummenacher <max.krummenacher@toradex.com>
+> 
+> The datasheet of lontium-lt8912b doesn't require blanking during
+> the HFP period. Thus use LP during HFP.
+> 
+> Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
+> as the DSI host.
 
-gpu/buddy: track the dirty ranges of partially clear blocks
+I'm a bit curious about this change. I started looking at this, as it 
+broke output with Renesas' DSI (rcar-dsi).
 
-This patch detaches dirty extents from the dirty tracker onto allocated
-mixed blocks during clear allocations so drivers can iterate and clear
-only the dirty sub-ranges via gpu_buddy_for_each_dirty_range().
+Studying the issue with a DSI analyzer showed me one issue with 
+rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent 
+EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it 
+when the EoTps are only in the vertical blanking. But when HFP was 
+changed to LP blanking, we get EoTps after every line, and that wasn't 
+ok with lt8912b.
 
-> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
-> index a1e9f5ebe05af..fc0318d5cdc75 100644
-> --- a/drivers/gpu/buddy.c
-> +++ b/drivers/gpu/buddy.c
+Adding EoTp support to rcar-dsi helped there. However, I still see blank 
+screens with certain modes, and I can't see what's wrong with the DSI 
+transmission. So a few questions:
 
-[ ... ]
+Where does the lt8912b datasheet say it supports LP-11 for horizontal 
+blanking?
 
-> +static void gpu_buddy_remove_dirty(struct gpu_buddy *mm,
-> +				   struct gpu_buddy_block *block,
-> +				   unsigned long flags)
-> +{
-> +	u64 start =3D gpu_buddy_block_offset(block);
-> +	u64 size =3D gpu_buddy_block_size(mm, block);
-> +	struct list_head *out =3D NULL;
-> +
-> +	INIT_LIST_HEAD(&block->dirty_extents);
-> +
-> +	if (gpu_buddy_block_is_clear(block))
-> +		return;
-> +
-> +	if (block->has_clear && (flags & GPU_BUDDY_CLEAR_ALLOCATION))
-> +		out =3D &block->dirty_extents;
-> +
-> +	gpu_dirty_tracker_remove_range(&mm->dirty, start, size, out);
-> +}
+tc358768 driver doesn't support MIPI_DSI_MODE_VIDEO_NO_HFP, so what is 
+the value of testing with tc358768?
 
-[Severity: Medium]
-Can detaching an unbounded number of dirty extents on every
-GPU_BUDDY_CLEAR_ALLOCATION pin slab_extents across live BO lifetimes and
-cause allocator-lock latency spikes under fragmentation?
+What video modes did you test? The EoTp fix on rcar helped with many 
+modes, but I still see multiple modes failing, which get fixed if I 
+change HFP blanking to blanking packet: 1680x1050@59.88, 
+1280x1024@75.02, 1280x1024@60.02.
 
-In amdgpu, userspace GEM and KFD VRAM BOs keep
-AMDGPU_GEM_CREATE_VRAM_CLEARED in bo->flags, so amdgpu_vram_mgr_new()
-still sets GPU_BUDDY_CLEAR_ALLOCATION when amdgpu_bo_move() migrates a BO
-into VRAM.  Because the move path blits or copies data without calling
-amdgpu_ttm_clear_buffer() or gpu_buddy_block_free_dirty_ranges(), the
-detached extents stay pinned until amdgpu_vram_mgr_del() frees them.
+A quick look at samsung-dsim hints that it doesn't deal with the case 
+where HFP size is too small for LP-11 blanking. Did you try with short 
+HFPs to validate the functionality?
 
-gpu_dirty_tracker_remove_range() also has no cap on detached extents (up
-to block_size / (2 * chunk_size)), even when a driver falls back to
-whole-block clearing, and gpu_dirty_extents_free() walks that list
-without cond_resched() while holding the allocator lock in __mark_free()
-and gpu_block_free().  Capping the detached extent count, gating
-detachment behind an opt-in or dropping ranges on moves, and yielding on
-large frees would avoid both the slab retention and the lock-hold spikes.
+And last, why was this change made? I feel using LP-11 blanking in 
+horizontal blanking is a bit tricky with DSI. It requires quite exact 
+timing calculations, involving analog HS-LP-HS times that are not at all 
+obvious on most platforms. Does it really help with saving power? How much?
 
-> +
-> +static void gpu_buddy_restore_dirty(struct gpu_buddy *mm,
-> +				    struct gpu_buddy_block *block)
-> +{
-> +	struct gpu_dirty_extent *ext, *tmp;
-> +
-> +	list_for_each_entry_safe(ext, tmp, &block->dirty_extents, link) {
-> +		list_del(&ext->link);
-> +		__gpu_dirty_tracker_mark_dirty(&mm->dirty, ext->start,
-> +					       ext->end - ext->start, ext);
-> +	}
-> +}
+  Tomi
 
-[Severity: Medium]
-Does trimming or retrying a fragmented mixed clear allocation cause
-redundant O(E log N) dirty-tracker churn under the allocator lock?
+> Signed-off-by: Max Krummenacher <max.krummenacher@toradex.com>
+> 
+> ---
+> 
+>   drivers/gpu/drm/bridge/lontium-lt8912b.c | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/bridge/lontium-lt8912b.c b/drivers/gpu/drm/bridge/lontium-lt8912b.c
+> index 3e49d855b364..760d89493276 100644
+> --- a/drivers/gpu/drm/bridge/lontium-lt8912b.c
+> +++ b/drivers/gpu/drm/bridge/lontium-lt8912b.c
+> @@ -494,6 +494,7 @@ static int lt8912_attach_dsi(struct lt8912 *lt)
+>   
+>   	dsi->mode_flags = MIPI_DSI_MODE_VIDEO |
+>   			  MIPI_DSI_MODE_LPM |
+> +			  MIPI_DSI_MODE_VIDEO_NO_HFP |
+>   			  MIPI_DSI_MODE_NO_EOT_PACKET;
+>   
+>   	ret = devm_mipi_dsi_attach(dev, dsi);
 
-In gpu_buddy_alloc_blocks(), when original_size !=3D size and trimming is
-enabled, gpu_buddy_remove_dirty() detaches all E dirty extents from the
-last mixed block, only for gpu_buddy_block_trim() to immediately call
-gpu_buddy_restore_dirty() and re-insert all E extents before
-__alloc_range() detaches the kept sub-ranges a second time.  The same
-detach-and-restore cycle repeats across failed candidate blocks in
-__alloc_contig_try_harder().
-
-In addition, gpu_buddy_restore_dirty() calls
-__gpu_dirty_tracker_mark_dirty() for each extent, doing three O(log N)
-RB-tree descents per extent even though detached interior extents are
-already sorted and non-adjacent, so only the first and last can merge
-with neighbours in mm->dirty.
-
-[ ... ]
-
-> @@ -1888,22 +2039,21 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
->  	parent =3D block->parent;
->  	block->parent =3D NULL;
-> =20
-> -	__mark_free(mm, block, was_clear ? GPU_BLOCK_CLEAR : GPU_BLOCK_DIRTY);
-> +	__mark_free(mm, block, orig_state);
->  	mm->avail +=3D gpu_buddy_block_size(mm, block);
-> =20
->  	list_add(&block->tmp_link, &dfs);
->  	err =3D  __alloc_range(mm, &dfs, new_start, new_size,
-> -			     was_clear ? GPU_BUDDY_CLEAR_ALLOCATION : 0,
-> +			     orig_state !=3D GPU_BLOCK_DIRTY ?
-> +			     GPU_BUDDY_CLEAR_ALLOCATION : 0,
->  			     blocks, NULL);
->  	if (err) {
-> +		gpu_buddy_remove_dirty(mm, block,
-> +				       orig_state =3D=3D GPU_BLOCK_MIXED ?
-> +				       GPU_BUDDY_CLEAR_ALLOCATION : 0);
->  		mark_allocated(mm, block);
->  		mm->avail -=3D gpu_buddy_block_size(mm, block);
-> -		if (!was_clear) {
-> -			gpu_dirty_tracker_remove_range(&mm->dirty,
-> -						       gpu_buddy_block_offset(block),
-> -						       gpu_buddy_block_size(mm, block));
-> -		}
-> -		if (was_clear)
-> +		if (orig_state =3D=3D GPU_BLOCK_CLEAR)
->  			block->header |=3D GPU_BUDDY_HEADER_CLEAR;
->  		list_add(&block->link, blocks);
->  	}
-
-[Severity: Medium]
-Can this OOM rollback leave block->dirty_extents non-empty yet missing a
-dirty sub-range, causing stale VRAM to go uncleared?
-
-Consider trimming a mixed block [0, 4M) with non-adjacent dirty ranges
-[0, 2M) and [2.5M, 3M) to [0, 3M).  __alloc_range() splits [0, 4M) and
-allocates the fully-dirty left child [0, 2M), removing and freeing its
-dirty extent from mm->dirty because left->has_clear is false.  If
-splitting the right child [2M, 4M) then fails with -ENOMEM, rollback via
-__gpu_buddy_free_list() calls gpu_dirty_tracker_mark_dirty() to re-insert
-[0, 2M); if that slab_extents allocation also fails under OOM, [0, 2M) is
-silently dropped from mm->dirty.  gpu_buddy_remove_dirty() here then
-detaches only [2.5M, 3M) onto block->dirty_extents.
-
-Both gpu_buddy_alloc_blocks() and amdgpu_vram_mgr_new() ignore the error
-from gpu_buddy_block_trim().  With commit "drm/amdgpu: clear only the
-dirty ranges of partially clear blocks", amdgpu_ttm_clear_buffer() sees a
-non-empty dirty_extents list and clears only [2.5M, 3M), leaving dirty
-VRAM [0, 2M) exposed to userspace.  Passing 0 instead of
-GPU_BUDDY_CLEAR_ALLOCATION on this rollback path leaves dirty_extents
-empty and safely falls back to a whole-block clear.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217101736.2110=
-845-1-Arunpravin.PaneerSelvam@amd.com?part=3D1
