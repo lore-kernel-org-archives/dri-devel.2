@@ -2,100 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F311606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844CF606A32C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dB1Y/bUS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ApyH6qJG
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DSj4/Y4H;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rr0Wrocx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD6E4112EE6;
-	Thu, 17 Dec 2026 10:09:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E5CCD112EDD;
+	Thu, 17 Dec 2026 10:09:34 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5524F112EDC
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:09:15 +0000 (UTC)
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 318CB112EE4
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:09:24 +0000 (UTC)
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BH7bvh02395333
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:09:15 GMT
+ 6BH9ANPe1013568
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:09:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- F6XRJDhvrt8/oV28jblcZP0vmx46dB8mwfB/iOSrPNo=; b=dB1Y/bUSHZExxYwy
- GSOp5G5f/aq2ceLPbVLnaPz1PSSNX+1xFWOKUWYp0373q8ZiQpQbpwDNd9484xG/
- mCZIs6BYC7xBXEEZl8/GiCxSwh0EDwyQxC2l2Un7cR6MFoUol/8erKCLg6+BJIkH
- GXdxBoi57U2seSL1db2xXfcUkfqNs+Q/RsZxyIGnKkValHJQPlFkJ6PA4uavpCXt
- RLzskFfCtbM4YZRjK359WveSbNxcgZnl9wxstzZ80LGZD4erLpgwovahdMXUCGHJ
- g3fSgj/kzr2H7gk1AUz6iX3BDRqT3cgoRoVd/cV1hxznOXVFmzEARm5M7XZqWwwL
- 7uNYmg==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxqxkrau-1
+ ddEJb1bYGWqOeOO+Km8ExuOcOAaZ1szoxMx4sHtfEAw=; b=DSj4/Y4H5X2iSdgo
+ 2CLDcDtkBgRlWEtezG3WN7SsOHfsFCBMoO3XHBFamzHMGGr4lQEP0ZKVmVL4FR3Q
+ MIZt5FnDSK53a7kmTZSWujLPuJfaF+t2jcC3UKcyhs81tMnAqBy1/xxF8mK4Jzbv
+ 2PrdBOQ2Zf7K9zWZav9sIOaNhIxeCRxBgRjI/1xmeDk9GnSrfhSvKGyt+39g1OfE
+ WEuYWYjXaonySa4qpKfR4Vek3rfuZIdB1j0EZJb2MQ2VltcMlDMafV0zZe1ZOwnr
+ V0ceEEMbuy++FkSLLKI8hfk+1zfU6/x/mOLmJtg2qkcfMi7tw93sqweorZN24HrE
+ fpdAtw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcveg7n5-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:09:14 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-9210ad74fdeso9018586d6.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 02:09:14 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:09:23 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-94e09c4d687so100736985a.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 02:09:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797502154; x=1798106954;
+ d=oss.qualcomm.com; s=google; t=1797502163; x=1798106963;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F6XRJDhvrt8/oV28jblcZP0vmx46dB8mwfB/iOSrPNo=;
- b=ApyH6qJG6j31kDl6o/3MKshr9PXCxVxrwqh5uP94iy61TZ+0ycYbGer0cr/1w9gidz
- rhCV7OLEP0IsSs+eMHxt0Xml3mzHpJgZzVYd01XmQIm3S/V0q7iGYzTnYW1PsIplysP0
- nHSGSd5w7A9WWX70Yf7Ye4ca22u1k1wZMNlGcBsj2MUYIDon7vbp2M467QoD32UF8+2h
- 2SpSzLy/BzWJwzxitB+Gix9kXLagcuCWU6PBLeg1WdtvYHBDatri+x9ASDeVMbbFglDh
- gT5qWox49JnaT7+2IRgVelkFuHUbApU/zaMG48LetMLVmwDDvoZjIPa5fCyL/kRA4bnr
- QJeQ==
+ bh=ddEJb1bYGWqOeOO+Km8ExuOcOAaZ1szoxMx4sHtfEAw=;
+ b=Rr0WrocxELfKYlpdJZixYYUg8jwMPV7gcojFUhXq7yP1K2wRdZUcS63uJtAD0V8wBt
+ 1OmIh70BWqQXGtRXELIeIck1hVy6SRphA064DFeAeG/qktI5dRw7RVceZDNV9+ASGdS6
+ mbHLDqP6Ep3Wyz74TL3oMYEIInynFkFRi2uOXP5EUdeVwFG5crF2eLzSRauoT5z6OeU0
+ Gev/RDXCE0+pE/yMB25QWsHFK05EatC10FkRj6fCwKcVNKGzMIfeisV9ZSPHn2KknxJr
+ Jam8IkBauFwyhlfZGU/5dDKTaK+wao4unuZljQ+jPUMWLl3K8MpNZnfYU/59HOWdtvxl
+ yxhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797502154; x=1798106954;
+ d=1e100.net; s=20260707; t=1797502163; x=1798106963;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=F6XRJDhvrt8/oV28jblcZP0vmx46dB8mwfB/iOSrPNo=;
- b=KIdG5hf7zkkU00gjDYqKNDuDebYHJTRVj5imCnKJPht2hjeoWpEsGiORCriOK1wk/y
- yQYLT4WL7hGBNFNGBWCu/KeB8v8FcIyQT9Z72F7NH4Q7rcYL0ybOQdCHo6aZLmU9Vbvu
- H9+iUsMkbFwFoxgn5y/csZ+jnrHRH9rzHyw2SKUjoTU37HQW0xoxabPgYmplvQt0MVsI
- r+cmgcz+pQqGl51Yn4Ff3JcUQAUrznYAUcmfxunXGosSVaohFhWRmXzHQFLqcRs3ngPN
- NcK49LR67sxnfYAyjmtLJHWB1OAn6UdGluUIaw7K1L3cvpRrqHEH11/H01QQ+3QqSnl1
- xPXA==
+ bh=ddEJb1bYGWqOeOO+Km8ExuOcOAaZ1szoxMx4sHtfEAw=;
+ b=miNzNYqKpfEu/O8uwGXZziYkxLWp15VR1q4RfKDxfucYVLNi3bjmy8Luc+XU5LKM1e
+ exIIBe11lEKocb7bD1qoJPBEbSs8NBInsgCKAG833P3Hn89CbpYm1fUKaSxFWl/qnRXq
+ sWXybVDAtjDHEAhq/F1qyxAiW3OVvHpmmwpkdf7W0ASYWklg+RI9VK/vWFzIlgruA8Gi
+ 4oaE1+DsIhz8M8F+N1vViMUPOtWACkV6IEAjKzpaIqA9i57CYckyCeavNIaNZ7G6Fzgg
+ BPOIlqdMrkuaDHXV3rTVTgWogw3v/gxwhf4+jocBhXtWbvgCKmfQhjFCiyncaocTWseg
+ b41g==
 X-Forwarded-Encrypted: i=1;
- AL+hErEGB9piT3+r8X5f7xM6D8m4sxqNyg3dNkGdhEVjSCbD/f44UxIyB9bYHEfKKRhhm3PYB7oZBZOwBh8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE7yRUoMS3wEY3Q9kDZdAzxFtXAm/ttBjJAQLDxGjUmmrdJD29+
- pTcMrFzTDfa1SOC9+i0XhfSvwVpfkSMsEbw80h14tELyzLLqHT9PcQ3jdr+/4dd0YcYHzH6mst7
- eJG3zGcg3JM2Aks4LdcTguehVtDmApGsDBxE+2rRrw8FTLnZC3uCVgF3elD9tIwAbu0By53k=
-X-Gm-Gg: AZFdTZdNE6dSR6oKPgmdwwhY+6GZgawtLt56KCPYg98wlQ+22VJlwsf43qvFF2rCWD2
- 0aqthTqENnGw2paPXcQpS69yFhjkrfTeOG3ZEfv0xyp0/WDxJsQBi+sI86bDdRgjYMii3L9IJdL
- XFCyY48VT/gZiZEs5Q4XIZGV34hZvDAIdF6jQHr21eD4zzg/jp7w9H0u2wDToSTZ4zPBDnSFErV
- Uw0PO+PkDcRa8hOWOdcHg8jczBCyxhZ/PjJfVMtws6d1xjUtp+ZxNnq2yTQ/ofw8Y4UHrCLu551
- RST6jTG19Roa08hmuchGvUskOyQbgbj5RDWieh/q/9MxelnoisZP/8y66gNa25qGTI/xBtXtII5
- bUXm3PZ/D9Vw3iQyZLiYo2rhyP7cJWm+eAktuNBI9g5xbql1G92ojDjQlHnHqLpLrCwzIPtfgTO
- wSyiQOu2AHc0TDRWKwGR3IAx7+ybqhzdMFNG3JumrZyjzEUqdVNXZ9MzClkgbocT8DNxbVun94
-X-Received: by 2002:a05:620a:199b:b0:949:7fc8:c71a with SMTP id
- af79cd13be357-94f0e883ff5mr200332985a.3.1797502153756; 
- Thu, 17 Dec 2026 02:09:13 -0800 (PST)
-X-Received: by 2002:a05:620a:199b:b0:949:7fc8:c71a with SMTP id
- af79cd13be357-94f0e883ff5mr200329185a.3.1797502153263; 
- Thu, 17 Dec 2026 02:09:13 -0800 (PST)
+ AL+hErG6TYsxfOqHJtfQBkUxfzQzF6YU/lnyc08nH6iIadMAkw1/DP3eLzh7ifNtYScIJJZYLYA5o8tZycE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEY+oBeX0M4F/bKu7jdNnCscjL3Pyf5HwEf27ft47rJy2ovWQ7k
+ XSnIM32t1y2dEfWKNXnnYy5Lxn+JNKWFK4dSWjiNFm4wYpQ56YCIYtoMZuSjzjGX/yE7v1Iz4Ta
+ 6OUEs0BGEfDKnh4HQQtFpGCWVc4s9qhqvfxS3cSpwep2xfplbk7JZEcQDajFXXavY2CeIlFk=
+X-Gm-Gg: AZFdTZeehag6ij9sexrHTTtXN7Y2RryflNtngGUr7mzwV5dEN1EW25quAsNZDiK6/Qd
+ 8+y1zJ29C6gRTPJ2kBB7VEcXSleGn/5ugIk/OpIZ6ggV8IBrgQVA1HlaNysgouE2Mo3rZ40tO/3
+ SkUyD22IJ0jFt6kJ64MCrdZdSdeP+fAHG5snktM8H4Wsu2UWyQ+z9mLLt7E6VykcfkWDIkwTF/4
+ RTayQaoipvg89tup1IwpfsS2k0C5OQSnXH2PDxOC0qlOgh28Mr7ngYEMm2OAa5Y/wmPW+o4lIbM
+ jU6hYp2Qf+1utEvCk0VJyjq6tNgd9fA2sXm5SwaxnC29WbG/DBC9NwV9xTDsbyXTcI5bR2K5A/Z
+ Lo1ijRL+y1iGNpAWNxRIpBYjynX01ZZvqAS5wRNh7PvyCSU1nMqaMnnetMqhrctNvokJhf36qV+
+ UDcvQj107A9h8NiLL/LmK9Sd67ITtRS07skybItoXMuUfQqbS8t86bji3xNj++39iPOfqyLAMW
+X-Received: by 2002:a05:620a:4083:b0:94b:fe90:86ab with SMTP id
+ af79cd13be357-94f0ea77d6bmr222648485a.7.1797502162657; 
+ Thu, 17 Dec 2026 02:09:22 -0800 (PST)
+X-Received: by 2002:a05:620a:4083:b0:94b:fe90:86ab with SMTP id
+ af79cd13be357-94f0ea77d6bmr222644485a.7.1797502162183; 
+ Thu, 17 Dec 2026 02:09:22 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3b9de3a15e7sm11926671fa.14.2026.12.17.02.09.11
+ 38308e7fff4ca-3b9de3a15e7sm11926671fa.14.2026.12.17.02.09.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 02:09:11 -0800 (PST)
+ Thu, 17 Dec 2026 02:09:20 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 12:08:57 +0200
-Subject: [PATCH v3 1/7] backlight: qcom-wled: fix string detection
- brightness on WLED5
+Date: Thu, 17 Dec 2026 12:09:02 +0200
+Subject: [PATCH v3 6/7] arm64: dts: qcom: sm8150: add MDSS reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-sm8150-display-card-v3-1-19c16f1f2afe@oss.qualcomm.com>
+Message-Id: <20261217-sm8150-display-card-v3-6-19c16f1f2afe@oss.qualcomm.com>
 References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
 In-Reply-To: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
@@ -110,44 +109,47 @@ To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
  Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, mfd@lists.linux.dev
+ devicetree@vger.kernel.org, mfd@lists.linux.dev,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4555;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=922;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=80a381R6+57qbn+NhL3zoQIJWdJcgYvFTBZoeej4jEA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrI7TATt8WAtf7tr+MnVSVtFXTfaerXc3P1xoJL
- vk9wpnrbIiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayO0wAAKCRCLPIo+Aiko
- 1RGvCACgkld0/xEj0zLOv3UKuH80lHZxXB+vc6mXQoR2UDqT2XRF4Rjg+KaJAMlXH4X86eKAvL3
- BqIUePVFWvLLj/KFHKM3B8FqHS/vdiNErt+6/y4X6GZ0hFwR3GIW0sj1GYaK3V+Nu0fPfL82Zwc
- LKUDshV46AzVIYPRZOdhAYC5q6kdgf6FDGxvx7vHGv4dfnz6fGkzAa8viOUq+00pWPbfwib0juT
- 4LU+WWipB5w3V7Zuj+LqB6nG2CWmZTRLL4ISuRLqb92vVisgmji+7vjz7KFL0r90/+jHl4pXKqx
- zbDsj86yRuIfMgogjkXOqi0uAapqzCwGdeCESfhIuiIeloTi
+ bh=7Ha6ZUJgTdpjTWQV/iyxV1r5GbJunwW8JqkvzZYGBsc=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bylsPKc7YtfsjM321vvyNzwlX9bNUFRy4KXoqc9qryt
+ mBFmX9EJ6MxCwMjF4OsmCKLT0HL1JhNyWEfdkythxnEygQyhYGLUwAmsqWQ/X9SUv2hsOhj89RU
+ I8oV7jcHf3pwzL7qhaJRwsmKzcmZm7mifylx7ckOTg/LVF46jXV+V5/6t5aozW+u/9er3LAqSGF
+ 3RmRpUNMcli/2pdlX8uxzerv3VIcoiK/sjHtT7u+mu/LMPU/GRM3zxvfd5lVOmD99sXWK9U27iP
+ Q0rsl9wVUqhtJcnILTvLU7a6SaPD/67uQ+8G/z+pgagXPnKmrnr1xqPufmh6iXM79vZzzS1391k
+ rX5hkepkiumq/O+nfZpvtFtkZs5DN0pjAnpwQaMoRYrejdpijyZptf3xMNa8G3j6iXfv79VOSmU
+ krrcV+j83fT6tCzuZ+VX54hbrG+4pOg5O0HwU3bevv+qAA==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: 8tAJrweHwzhFiE6AAPTXVsdDAP5CMRsY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfX3WuftP2aqXbH
- ok1je27Pp9yihNdAvaM1XSSbw52OskYpz0vvJs67QseJ0MOPNsSAhMp/X9C+SO/pxXSeG2+9pVZ
- ptKjxCq3z4HYd4dExM13ijzPmYIRFV4=
-X-Authority-Analysis: v=2.4 cv=dIszC+Zb c=1 sm=1 tr=0 ts=6b23b4ca cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfX4c0zsJWq0Vmv
+ gvYRGjCOXviQgSB7hKE3n2o4QsRJ3/bds/cA/u3ZjnmFSuD3pwoeXmc9JPi2O0wTRYjKKAo/6iL
+ ppnilPQJYYg5Zlvgqy4/m0hsSB1cc0o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfX2jhwQriyrxtg
+ FQFkDy/jOVlTT2Jozvj9pJfAKRTYOLMqkxJKldlB2hbWKoDjtORe4rFhL6pYS4x+4VwBuiQpTmD
+ X8iY9eA0p9CDWmmJwJcB58JpZ6N466cTKCZehHfcsfvToSRGDPG9jP+GNudg2SzX0OHvo8FSZCp
+ Zwg8s7xN/KDtyT17xzyGdjn01EkfJOvB56wR+QFs75FfXOf8HgaRkWBLwqIcW2HRg5qwThpkEVZ
+ vZTR9ubxTgf0VR9xKTPdUEIZqbCgl9rOHKLGdpBNzKOq1xJ4LBrvDa3dwwvWSIWd8AM7hmkhrvi
+ F6ky+xG3FOBl/IfX/cCjcW9r5PoAyqU12v602/KCe9PS5vvCD4jO/Zn4UCG9xAgaNyI5PCQRS4t
+ SqIR1Q31jp/hNSepSzhqAlHZ02fXXRHWnMi0e6d0OA5DhA20RAwC7daXq3TelMoMZmmjK2UvFHn
+ e6ffybyqnU2va5+DpKw==
+X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b23b4d3 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=hFKwaYh5mWT670dYNJEA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfXwAo/8L6elrgy
- i+7mU15G9Ntotg5oIpEBlybFpyUc1Ir6TyvsAcdWaEijxhCj36rKscO57H8yd/C3T5ntV/UJmJx
- clVhPN1O3nYYQnK9iLhatQALVUS2XvTK3pLZ2CG2xPIQ535QOGt82l602y2rDoL4dvQ6jJyPxCY
- GDXo/RBnp2nOPKoPY1SNfK+LHjHk4EZfFVqwkhns+EGHY6wvLSG0daDHzOI6dMudkxHf075QYx2
- aK0iEQpus5XX4No1KA6XXCYn6sHtnCWCjlWc+Akq27kj3T872MNzoZjtvUl8K/6YMVpKaP2me1k
- 9kgc19+rq1hSvEZT+iNIcWXVHwKDtx9teOrwo/tYDnai7v0py9sD7rPGxDhIGPKFicpokQgzc8u
- f7lJP5xSkZG0AkKB2krHqmbDtAp09x6pjtaokyximKlSAjtqvkjE+rgYFHfNoK0tQ0eo1i2Uhv7
- PiFVGzXnxW4nQ3JN2yA==
-X-Proofpoint-ORIG-GUID: 8tAJrweHwzhFiE6AAPTXVsdDAP5CMRsY
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=Bz10KyuN3JYNdhx7gBUA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-GUID: MkyTcf5GHCJnbquCxVGJLfAx7MxnNIiD
+X-Proofpoint-ORIG-GUID: MkyTcf5GHCJnbquCxVGJLfAx7MxnNIiD
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 phishscore=0 adultscore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170040
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -169,138 +171,29 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The string detection sets the test brightness through
-wled4_set_brightness(). On WLED5 that writes to unrelated registers and
-the detection runs with whatever brightness has been programmed before.
+The bootloader can leave the display running, as it does on the SM8150
+HDK with the display card attached. Describe the MDSS reset so that the
+driver can bring the hardware into a known state before using it.
 
-Use the per-version callback. A WLED5 brightness write also only takes
-effect once the module sync bit is toggled, which so far was done by
-wled_update_status() alone. Toggle it in wled5_set_brightness() instead,
-so that every caller of the callback gets the new value.
-
-The detection runs at probe, before the brightness is read back, and
-restores a brightness of 0. wled5_set_brightness() raised any value
-below 0.1% to that limit, so the module would be left lit and the
-backlight registered with that brightness instead of the default one.
-Clamp only non-zero values, as wled4_set_brightness() does.
-
-Fixes: 62a1d3f623ac ("backlight: qcom-wled: Add support for WLED5 peripheral that is present on PM8150L PMICs")
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/video/backlight/qcom-wled.c | 58 ++++++++++++++++---------------------
- 1 file changed, 25 insertions(+), 33 deletions(-)
+ arch/arm64/boot/dts/qcom/sm8150.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
-index 6643ecc96576..27fe5203abcc 100644
---- a/drivers/video/backlight/qcom-wled.c
-+++ b/drivers/video/backlight/qcom-wled.c
-@@ -270,6 +270,24 @@ static int wled4_set_brightness(struct wled *wled, u16 brightness)
- 	return 0;
- }
+diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+index 5bf385abb1e6..d33846b7ace7 100644
+--- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+@@ -3832,6 +3832,7 @@ mdss: display-subsystem@ae00000 {
  
-+static int wled5_mod_sync_toggle(struct wled *wled)
-+{
-+	int rc;
-+	u8 val;
-+
-+	rc = regmap_update_bits(wled->regmap,
-+				wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
-+				WLED5_SINK_REG_SYNC_MASK, 0);
-+	if (rc < 0)
-+		return rc;
-+
-+	val = (wled->cfg.mod_sel == MOD_A) ? WLED5_SINK_REG_SYNC_MOD_A_BIT :
-+					     WLED5_SINK_REG_SYNC_MOD_B_BIT;
-+	return regmap_update_bits(wled->regmap,
-+				  wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
-+				  WLED5_SINK_REG_SYNC_MASK, val);
-+}
-+
- static int wled5_set_brightness(struct wled *wled, u16 brightness)
- {
- 	int rc, offset;
-@@ -277,7 +295,7 @@ static int wled5_set_brightness(struct wled *wled, u16 brightness)
- 	__le16 v;
+ 			iommus = <&apps_smmu 0x800 0x420>;
  
- 	/* WLED5's lower limit is 0.1% */
--	if (brightness < low_limit)
-+	if (brightness > 0 && brightness < low_limit)
- 		brightness = low_limit;
++			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>;
+ 			status = "disabled";
  
- 	v = cpu_to_le16(brightness & WLED5_SINK_REG_BRIGHT_MAX_15B);
-@@ -288,7 +306,10 @@ static int wled5_set_brightness(struct wled *wled, u16 brightness)
- 
- 	rc = regmap_bulk_write(wled->regmap, wled->sink_addr + offset,
- 			       &v, sizeof(v));
--	return rc;
-+	if (rc < 0)
-+		return rc;
-+
-+	return wled5_mod_sync_toggle(wled);
- }
- 
- static int wled_read_brightness(struct wled *wled)
-@@ -392,24 +413,6 @@ static int wled3_sync_toggle(struct wled *wled)
- 	return rc;
- }
- 
--static int wled5_mod_sync_toggle(struct wled *wled)
--{
--	int rc;
--	u8 val;
--
--	rc = regmap_update_bits(wled->regmap,
--				wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
--				WLED5_SINK_REG_SYNC_MASK, 0);
--	if (rc < 0)
--		return rc;
--
--	val = (wled->cfg.mod_sel == MOD_A) ? WLED5_SINK_REG_SYNC_MOD_A_BIT :
--					     WLED5_SINK_REG_SYNC_MOD_B_BIT;
--	return regmap_update_bits(wled->regmap,
--				  wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
--				  WLED5_SINK_REG_SYNC_MASK, val);
--}
--
- static int wled_ovp_fault_status(struct wled *wled, bool *fault_set)
- {
- 	int rc;
-@@ -495,17 +498,6 @@ static int wled_update_status(struct backlight_device *bl)
- 				dev_err(wled->dev, "wled sync failed rc:%d\n", rc);
- 				goto unlock_mutex;
- 			}
--		} else {
--			/*
--			 * For WLED5 toggling the MOD_SYNC_BIT updates the
--			 * brightness
--			 */
--			rc = wled5_mod_sync_toggle(wled);
--			if (rc < 0) {
--				dev_err(wled->dev, "wled mod sync failed rc:%d\n",
--					rc);
--				goto unlock_mutex;
--			}
- 		}
- 	}
- 
-@@ -652,7 +644,7 @@ static void wled_auto_string_detection(struct wled *wled)
- 	}
- 
- 	/* Set low brightness across all sinks */
--	rc = wled4_set_brightness(wled, AUTO_DETECT_BRIGHTNESS);
-+	rc = wled->wled_set_brightness(wled, AUTO_DETECT_BRIGHTNESS);
- 	if (rc < 0) {
- 		dev_err(wled->dev, "Failed to set brightness for auto detection rc=%d\n",
- 			rc);
-@@ -792,7 +784,7 @@ static void wled_auto_string_detection(struct wled *wled)
- 	}
- 
- 	/* Restore brightness */
--	rc = wled4_set_brightness(wled, wled->brightness);
-+	rc = wled->wled_set_brightness(wled, wled->brightness);
- 	if (rc < 0) {
- 		dev_err(wled->dev, "Failed to set brightness after auto detection rc=%d\n",
- 			rc);
+ 			#address-cells = <2>;
 
 -- 
 2.47.3
