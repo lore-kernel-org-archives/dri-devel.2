@@ -2,59 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A48B606A680
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C20606A681
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNI3sxZx
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DpNnx5hG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E20610EA6C;
-	Thu, 17 Dec 2026 08:49:45 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6433510EA6C
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:49:39 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DABAF61F5B;
- Thu, 17 Dec 2026 08:49:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2582A1F01564;
- Thu, 17 Dec 2026 08:49:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797497378;
- bh=ocYxO4vRZi4s3rb+BRR+q+FCII6sgdSjr5upxeoK4cs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DNI3sxZxkMCT9/JZa2inayXznUEwo1qbM3RNZHTY5tu7xf+rr4KNDJbrC9ecGxmso
- rDkfBa4vT4NlgMgI6Fdfj49CdqVa/LR/uQNhWZK74zjQRfl55AlIUAZpWQi6P0OS2V
- Wpwzda6YD5czK0WfqcGKXwSZ4i21fCQ66P3ovfXqHy6OJr3czaOMFpbFGMPKdvrhqM
- D0ZFThDwDLq+k7106tYqHselfe4ABOMV9+zFjiaLQIU4NlYZXuTEDFimUjrib+Onnv
- 3mKPncCkmZxLNuSEBh0ibqiVyqDe89MLBs1DrUDRD2+9bjGIJ48gy5kwRSOIQJr2qX
- dxpVhWm+H42sw==
-Message-ID: <sashiko-outbox-274821@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/18] gpu: nova-core: gsp: drain the message queue
- while waiting for GSP suspend
-To: "Alexandre Courbot" <acourbot@nvidia.com>,
- "Danilo Krummrich" <dakr@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>,
- "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>,
- "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>,
- "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>
-Cc: "John Hubbard" <jhubbard@nvidia.com>,
- "Alistair Popple" <apopple@nvidia.com>, "Timur
- Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
- Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-b4-r000-switch-v4-12-5bdb5cfe3d4a@nvidia.com>
-References: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
- <20261217-b4-r000-switch-v4-12-5bdb5cfe3d4a@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id E01F110E353;
+	Thu, 17 Dec 2026 08:54:21 +0000 (UTC)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com
+ [210.118.77.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 51C7510E353
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:54:15 +0000 (UTC)
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261217085413euoutp01c105a91134722d434c94d9e209d1fc45~x-pekk6s70064500645euoutp014
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:54:13 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261217085413euoutp01c105a91134722d434c94d9e209d1fc45~x-pekk6s70064500645euoutp014
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1797497653;
+ bh=9QcC54Hdd8n8drG/SVWp46hV1x9g5hxSZMf82XAs7Og=;
+ h=From:To:Cc:Subject:Date:References:From;
+ b=DpNnx5hGuDgQ5/KNYGNbCfPb9ki4MLWDyo1TGvmhrzZZLTA+exfLiQOmL253GBtIQ
+ xr/wz8IpM8mLZYObH+5mVL0yCl+ulxBtaVajToKXRNUZGrdNW5RMYW7T9lEk7ZMA2x
+ x0nAbt4PCM34Jz+bNo2D8NP3FEDYuOXJuaIP5res=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217085412eucas1p205eed8b3e1197b099ee7bf5d1f1983af~x-pd7gHIz1141711417eucas1p2T;
+ Thu, 17 Dec 2026 08:54:12 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+ eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217085412eusmtip28a81e00423642dcdf446f601c974d196~x-pdVDMhf0531905319eusmtip2S;
+ Thu, 17 Dec 2026 08:54:12 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Luca
+ Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH v2] drm/bridge: Create the private object state before
+ calling attach
+Date: Thu, 17 Dec 2026 09:54:04 +0100
+Message-ID: <20261217085405.1680893-1-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:49:36 +0000
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261217085412eucas1p205eed8b3e1197b099ee7bf5d1f1983af
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261217085412eucas1p205eed8b3e1197b099ee7bf5d1f1983af
+X-EPHeader: CA
+X-CMS-RootMailID: 20261217085412eucas1p205eed8b3e1197b099ee7bf5d1f1983af
+References: <CGME20261217085412eucas1p205eed8b3e1197b099ee7bf5d1f1983af@eucas1p2.samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,86 +69,98 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpu: nova-core: unbounded cmdq.drain() bypasses
-  shutdown_gsp() timeout
---
+drm_bridge_attach() initialized the bridge's private object, and thus
+its state, only after the bridge's attach hook returned. An attach hook
+might trigger atomic operations, for example by registering a connector
+on an already registered DRM device (which sends a hotplug uevent) or by
+attaching a downstream bridge, which can therefore run while the bridge
+still has no state.
 
-commit 59dcdbb994c80ae0e5b24df6e9f217ab732efd3f
-Author: John Hubbard <jhubbard@nvidia.com>
+Initialize the private object before linking the bridge into the
+encoder's bridge chain and calling the attach hook, so the bridge is
+never reachable without a state. If the hook fails, unlink the bridge
+from the chain first and only then tear the private object down. While
+at it, stop ignoring the return value of drm_atomic_private_obj_init(),
+so an allocation failure now fails the attach instead of leaving a
+bridge without a state.
 
-gpu: nova-core: gsp: drain the message queue while waiting for GSP suspend
+Fixes: 751465913f04 ("drm/bridge: Add a drm_bridge_state object")
+Fixes: ca8453ce037e ("drm/bridge: Switch private_obj initialization to atomic_create_state")
+Suggested-by: Maxime Ripard <mripard@kernel.org>
+Link: https://lore.kernel.org/all/axq-LARQE7pal48N@houat/
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+---
+Changelog:
 
-This commit replaces the falcon suspend wait in Gsp::shutdown_gsp() with
-a poll loop that drains the GSP message queue on each iteration until the
-RISC-V processor reports suspended.
+v2:
+- Initialize the private object before linking the bridge into the
+  encoder's bridge chain, and on attach failure unlink the bridge first
+  and only then finalize the private object (as drm_encoder_cleanup()
+  does), as pointed out by the Sashiko review
+- Added Fixes tags
+- Clarified in the commit description that the hotplug event comes from
+  connector registration, not from the bridge's HPD
+---
+ drivers/gpu/drm/drm_bridge.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
-p/boot.rs
-> index 2904f1ac74593..910a653b581d5 100644
-> --- a/drivers/gpu/nova-core/gsp/boot.rs
-> +++ b/drivers/gpu/nova-core/gsp/boot.rs
-> @@ -106,8 +106,29 @@ fn shutdown_gsp(
->          // Command to shut the GSP down.
->          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(m=
-ode))?;
-> =20
-> -        // Wait until GSP signals it is suspended.
-> -        gsp_falcon.wait_for_processor_suspend()
-> +        let mut drain_result =3D Ok(());
-> +
-> +        // Wait until GSP signals it is suspended. GSP-RM posts messages=
- while it suspends, and the
-> +        // GSP event interrupt is already freed, so this poll drains the=
-m.
-> +        let res =3D read_poll_timeout(
-> +            || {
-> +                // Check `is_processor_suspended()` before draining to k=
-eep waiting for suspend even
-> +                // if draining fails on a malformed message.
-> +                let suspended =3D gsp_falcon.is_processor_suspended();
-> +                // Only drain if it didn't fail before.
-> +                if drain_result.is_ok() {
-> +                    drain_result =3D cmdq.drain();
-> +                }
-> +                Ok(suspended)
-> +            },
-> +            |suspended| *suspended,
-> +            Delta::from_millis(10),
-> +            Delta::from_secs(5),
-> +        )
-> +        .map(|_| ());
+diff --git a/drivers/gpu/drm/drm_bridge.c b/drivers/gpu/drm/drm_bridge.c
+index b6cdbc172f68..c56b88663248 100644
+--- a/drivers/gpu/drm/drm_bridge.c
++++ b/drivers/gpu/drm/drm_bridge.c
+@@ -664,6 +664,16 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
+ 	bridge->dev = encoder->dev;
+ 	bridge->encoder = encoder;
+ 
++	/*
++	 * The bridge must have a state before it becomes reachable through the
++	 * encoder's bridge chain and before its attach hook runs.
++	 */
++	ret = drm_atomic_private_obj_init(bridge->dev, &bridge->base,
++					  bridge->name,
++					  &drm_bridge_priv_state_funcs);
++	if (ret)
++		goto err_reset_bridge;
++
+ 	mutex_lock(&encoder->bridge_chain_mutex);
+ 	if (previous)
+ 		list_add(&bridge->chain_node, &previous->chain_node);
+@@ -674,20 +684,20 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
+ 	if (bridge->funcs->attach) {
+ 		ret = bridge->funcs->attach(bridge, encoder, flags);
+ 		if (ret < 0)
+-			goto err_reset_bridge;
++			goto err_unlink_bridge;
+ 	}
+ 
+-	drm_atomic_private_obj_init(bridge->dev, &bridge->base, bridge->name,
+-				    &drm_bridge_priv_state_funcs);
+-
+ 	return 0;
+ 
+-err_reset_bridge:
+-	bridge->dev = NULL;
+-	bridge->encoder = NULL;
++err_unlink_bridge:
++	/* Unlink first so nobody can reach the state we are about to free. */
+ 	mutex_lock(&encoder->bridge_chain_mutex);
+ 	list_del(&bridge->chain_node);
+ 	mutex_unlock(&encoder->bridge_chain_mutex);
++	drm_atomic_private_obj_fini(&bridge->base);
++err_reset_bridge:
++	bridge->dev = NULL;
++	bridge->encoder = NULL;
+ 
+ 	if (ret != -EPROBE_DEFER)
+ 		DRM_ERROR("failed to attach bridge %pOF to encoder %s: %d\n",
+-- 
+2.43.0
 
-[Severity: Medium]
-As reported by Eliot Courtney on v1 [1], can cmdq.drain() bypass the
-5-second timeout in shutdown_gsp()?
-
-read_poll_timeout() only checks the timeout and sleeps after the poll
-closure returns.  CmdqInner::drain() loops without a deadline or message
-limit using Delta::ZERO, which polls the ring directly without sleeping
-and advances the CPU read pointer as each message is consumed.
-
-If wedged GSP firmware keeps posting valid messages without suspending,
-drain() spins indefinitely holding Cmdq::inner.  Gsp::unload() then
-never runs unload_bundle to reset the GSP, hanging device unbind and
-risking soft lockups on non-preemptible kernels.
-
-Bounding drain() with a monotonic deadline, similar to
-CmdqInner::await_msg_with(), or a per-call message cap would keep the
-suspend timeout effective.
-
-[1] https://lore.kernel.org/r/DNBO1S1E1492.31ZNAOWG9Q72U@nvidia.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-r000-sw=
-itch-v4-0-5bdb5cfe3d4a@nvidia.com?part=3D12
