@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE37E606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:34:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E8B606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UK0tAKsH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrD6BIiR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 39DC710E5C8;
-	Thu, 17 Dec 2026 21:33:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA29010E620;
+	Thu, 17 Dec 2026 21:34:06 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 432C910E5C8
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:33:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9747F10E620
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:34:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C0EF641354;
- Thu, 17 Dec 2026 21:33:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91E1E1F000DA;
- Thu, 17 Dec 2026 21:33:49 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 80F6B4169F;
+ Thu, 17 Dec 2026 21:34:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507811F000D9;
+ Thu, 17 Dec 2026 21:34:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797543229;
- bh=1v6Ke2/rwt9oVV0e1/GI362usnZmIzVQWZPtlhQTvMY=;
+ s=k20260515; t=1797543240;
+ bh=5G6h04eQ5hKGa5vxj/caF7KYSGak113qAqjQUbl9Xgs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UK0tAKsHPU4otZi4/tAa37jpThgmPTDLonHsiJpFKfcF/raZ1zSyXOhtKMcwl7jf6
- R15hKC6TLQ8xRsBQCS8NbsJdCtD8T0qxMeWG2faO6ZBL51X2q9aLZg65O9cp1UsYrG
- BaYzJXR+gwafkETX/+IxDI2MRlHrxn3lP+uTbn/Egb1WWAY7BfplOTSij9aoYVSia0
- F4tTDrWiKdOR869OSnP536sbeSqDw4e9HBBbtKb4JIc9TZSvmFRTgPO5TDWgUE5Gii
- LpjIfKW3UuC7FK7eo9H/4OAITE3b0+C36Gs6L42rfeH0W9EjS97aj+lRQbBAA6vsZu
- 3ViDK3386V0Lg==
-Message-ID: <sashiko-outbox-276257@kernel.org>
+ b=NrD6BIiRct6KjUeT4MeYp+jhrvPEdC6dHmKYwFUt6DM1dqb+Ydc/y6G2SNvb969Hq
+ CB84ZTUO/xRjfYTXeODkSmmPrimK0MLjae9UUDp8CeL+pP1PZ2hUKJP3I/3BikNYdy
+ 7FvvGihIujQF6fm9vbd+TzbdppcLGuzp3rG8+D7nj+OMSTN6xDGXmKQQ3jOBCNXFJA
+ RDpcbFYyAIB+Q8faAyQAyOUSy43haGu/oFmf7YGKHPVos4zddYsgeMkrFAYwIbjtZx
+ zEB5WcQwS5/1Zahca/RT7AfeP8rcrlh7YBbBLGGhESa3FRRT7vw93gJ9r98jcGwGFW
+ nEvyT4cm0Z/rw==
+Message-ID: <sashiko-outbox-276259@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/24] drm/tests: edid: Fix conformity for 1080p+4K
- YUV420 200MHz EDID
+Subject: Re: [PATCH v4 13/24] drm/tests: edid: Fix conformity for 4K RGB/YUV
+ 340MHz EDID
 To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-12-47945d3f6b71@collabora.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-13-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v4-12-47945d3f6b71@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v4-13-47945d3f6b71@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:33:49 +0000
+Date: Thu, 17 Dec 2026 21:33:59 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,16 +62,16 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/tests: missing Fixes trailer for commit 58fe1d78605e
+- [Low] drm/tests: missing Fixes trailer for commit 54a5f1c4d5f8
 --
 
-commit 8a680b894f992900ed62b7eb78895706d335c282
+commit bb1933329b9d4f647b77a52fb7266d7d245f9741
 Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-> drm/tests: edid: Fix conformity for 1080p+4K YUV420 200MHz EDID
+> drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz EDID
 >
-> The test EDID added by commit 58fe1d78605e ("drm/tests: hdmi: Provide
-> EDID supporting 4K@30Hz with YUV420 only") fails 'edid-decode --check'
+> The test EDID added by commit 54a5f1c4d5f8 ("drm/tests: hdmi: Provide
+> EDID supporting 4K@30Hz with RGB/YUV") fails 'edid-decode --check'
 > (v1.33.0) with the following issues:
 >
 >   Warnings:
@@ -79,67 +79,60 @@ Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 >   Block 1, CTA-861 Extension Block:
 >     IT Video Formats are overscanned by default, but normally this should=
  be underscanned.
->     YCbCr 4:2:0 Video Data Block: Some YCbCr 4:2:0 timings are invalid fo=
-r HDMI 2.1
+>     YCbCr 4:2:0 Capability Map Data Block: Some YCbCr 4:2:0 timings are i=
+nvalid for HDMI 2.1
 >       (which requires an RGB timings pixel rate >=3D 590 MHz).
->   EDID:
->     Base EDID: Some timings are out of range of the Monitor Ranges:
->       Maximum Clock: 297.000 MHz (Monitor: 170.000 MHz)
->     CTA-861: Multiple native progressive timings are defined.
 >
 >   Failures:
 >
 >   Block 0, Base EDID:
 >     Vendor & Product Identification: EDID 1.3 does not support week 0xff.
+>     Detailed Timing Descriptor #1: Mismatch of image size 1600x900 mm vs =
+display size 960x540 mm.
 >   Block 1, CTA-861 Extension Block:
 >     Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8: Max TMDS rate =
 is > 0 and <=3D 340 or > 600.
->     YCbCr 4:2:0 Capability Map Data Block: Empty Capability Map.
->     YCbCr 4:2:0 Video Data Block: YCbCr 4:2:0-only VIC 95 is also a regul=
-ar VIC.
+>     YCbCr 4:2:0 Video Data Block: This Data Block is empty.
 >     Missing VCDB, needed for Set Selectable RGB Quantization to avoid int=
 erop issues.
 >   EDID:
->     CTA-861: The maximum HDMI TMDS clock is 200000 kHz, but one or more v=
-ideo timings go up to 297000 kHz.
+>     Base EDID: The DTD max image size is 1600x900mm, which is larger than=
+ the display size 960.0x540.0mm.
 >
-> Address them while preserving the advertised maximum resolutions, BPC
-> and TMDS clock used by the existing KUnit tests:
+> Address them while preserving the advertised maximum resolution, BPC and
+> TMDS clock used by the existing KUnit tests:
 >
 > - Week 0xff is not valid for EDID 1.3; set it to 0x00 so that the Model
 >   year field becomes a regular Year of Manufacture.
+> - Align the DTD image size with the Basic Display Parameters maximum
+>   image size (96 cm x 54 cm).
 > - The HDMI Forum VSDB Max TMDS Character Rate must be 0 when no rate
->   above 340 MHz is supported.  The HDMI VSDB still advertises 200 MHz as
+>   above 340 MHz is supported.  The HDMI VSDB still advertises 340 MHz as
 >   Max TMDS Clock.
-> - VIC 95 (3840x2160@30Hz) was reported as YUV420-only but was listed in
->   both the regular Video Data Block and the YCbCr 4:2:0 Video Data
->   Block.  Drop it from the regular VDB (so it stays advertised in the
->   4:2:0 VDB only) and remove the now unnecessary empty YCbCr 4:2:0
->   Capability Map Data Block.
+> - Drop the empty YCbCr 4:2:0 Video Data Block.  VIC 95 (3840x2160@30Hz)
+>   remains advertised as YUV420-capable via the YCbCr 4:2:0 Capability
+>   Map Data Block, which references the corresponding entry in the
+>   regular Video Data Block.
 > - Add a Video Capability Data Block advertising selectable RGB and YCC
 >   quantization range plus underscan for IT/CE formats; also set the 'IT
 >   Video Formats Underscanned' bit in the CTA-861 extension header to
 >   match.
-> - Bump the Display Range Limits max pixel clock from 170 MHz to 300 MHz
->   so it covers the 297 MHz pixel rate of VIC 95.
-> - Drop the 'native' flag from VIC 16 in the Video Data Block so it is no
->   longer flagged as a second native progressive timing alongside the
->   preferred DTD.
 >
 > The only remaining warning is HDMI 2.1 related and can be ignored, as it
-> requires that any mode listed in the YCbCr 4:2:0 Video Data Block must
-> have a corresponding RGB pixel clock >=3D 590 MHz.
+> requires that any mode listed in the YCbCr 4:2:0 Capability Map Data
+> Block has a corresponding RGB pixel clock >=3D 590 MHz.
 >
-> Acked-by: Maxime Ripard <mripard@kernel.org>
+> Reviewed-by: Maxime Ripard <mripard@kernel.org>
 > Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
 [Severity: Low]
-This fixes EDID conformity defects introduced in
-test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz.  Should this include:
+This fixes EDID 1.3 and CTA-861 conformity defects in the test EDID
+introduced by 54a5f1c4d5f8 ("drm/tests: hdmi: Provide EDID supporting
+4K@30Hz with RGB/YUV").  Should this include:
 
-  Fixes: 58fe1d78605e ("drm/tests: hdmi: Provide EDID supporting 4K@30Hz wi=
-th YUV420 only")
+  Fixes: 54a5f1c4d5f8 ("drm/tests: hdmi: Provide EDID supporting 4K@30Hz wi=
+th RGB/YUV")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-drm-conn-h=
-dmi-cleanup-v4-0-47945d3f6b71@collabora.com?part=3D12
+dmi-cleanup-v4-0-47945d3f6b71@collabora.com?part=3D13
