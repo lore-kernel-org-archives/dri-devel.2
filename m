@@ -2,46 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92547606A339
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B54606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kneb5jsd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMUZVNdp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E9BEC10F00E;
-	Thu, 17 Dec 2026 17:17:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73650113259;
+	Thu, 17 Dec 2026 17:19:38 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E64EE10F00E
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:17:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0F00D113259;
+ Thu, 17 Dec 2026 17:19:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1CC566062B;
- Thu, 17 Dec 2026 17:17:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99BF01F000D9;
- Thu, 17 Dec 2026 17:17:34 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 40A216062B;
+ Thu, 17 Dec 2026 17:19:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B581F000D9;
+ Thu, 17 Dec 2026 17:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797527854;
- bh=+Nl7iu+uAYQLWRiFiUbiZvMelKIeu6S7Ei0N/VxipH4=;
+ s=k20260515; t=1797527971;
+ bh=vmYo2pUX9T3oiDI28+gCifXqQIVUBhLDCs22wswaM30=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=kneb5jsd4ZO5+ABa9XzsNJt3n0G/vFTZNKlkvTU16xdcsBRdm7EG2ISdUWDvY+Phd
- e7f0CCUMY4QEwFhWpuoMpnZKKMdTJnafcJPHzKOsNJaXkXAz7qEqgWsqTw5DA/USZ6
- 2Dz3d2uLWTTeugjXdLj5B8ZmUf8cZ6aNKezrs0J9iIin07/CYl5UFInEwqHSgbd9QA
- ccnGDdwR8se5lig8i+JpKwU0JancS8y9UB51s1QFAm7T2HLsREd+y0Sphchpga5dzs
- R3x2e0xw93F6wGQ4YhgPr3sQbwHrSwOQnwhD2ox4Vaa85g2Tv4KOc1lmGKS9/4aQcG
- OOsrYogxUIwVw==
-Message-ID: <sashiko-outbox-275748@kernel.org>
+ b=FMUZVNdp/6KcIocyUfN3n/V8vYAothI+3uPGFP390oy6pWNCVAHg4W955O9+cD4uR
+ y6vWljMSzWrpVg3jzvQRrOO52YVdqsUmAcMg6kutLfkOxliq553Zal8huwJYxl672t
+ UKyObObdk664Xrc4AHwTrJhAqRTIGMwkAdZsVfPa/AnLAxyLrS2agzEQQtFYmU4Zbm
+ a33QR2tEZyjyo6MLoW7C+MTQAGqWpNfiufHnXFOYtSxlD8GNNLQAG0PGMfWavqKcwK
+ x2x30G7IDQ0XE5niGfD4Qr5AP6h2zw/N8cvRJO9A9wfDPkQ7Fu2ujZYSzbg/pKje7l
+ XOoITLp6nCfmA==
+Message-ID: <sashiko-outbox-275750@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/10] arm64: dts: ti: beagley-ai: Enable HDMI
- display and audio
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
-References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
- <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
+Subject: Re: [PATCH] drm/amdgpu: keep GTT-fallback per-VM BOs on evicted list
+To: "Kyle Bowers" <kyle@eski.dev>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217-amdgpu-vm-gtt-fallback-v1-1-14dad87f7155@eski.dev>
+References: <20261217-amdgpu-vm-gtt-fallback-v1-1-14dad87f7155@eski.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:17:34 +0000
+Date: Thu, 17 Dec 2026 17:19:30 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,84 +53,129 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: ti: beagley-ai: mcasp1 missing auxclk-fs-ratio or
-  48 kHz clock
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/amdgpu: per-CS PTE rewrite and TLB flush loop for
+  GTT-fallback per-VM BOs
+- [Medium] drm/amdgpu: missing visible VRAM and XCP size checks in
+  preferred-domain check
 --
 
-commit 3f753a491afb6bc8b7b7b4e73e73ce580993d38a
-Author: Andrew Davis <afd@ti.com>
+commit 0ccc1b48983c973dbe0ff912dd01700e8ee807e8
+Author: Kyle Bowers <kyle@eski.dev>
 
-arm64: dts: ti: beagley-ai: Enable HDMI display and audio
+drm/amdgpu: keep GTT-fallback per-VM BOs on evicted list
 
-This commit enables HDMI display and audio on the BeagleY-AI board by wiring
-up DSS1, the IT66122 HDMI bridge on I2C1, McASP1 for I2S audio, and the HDMI
-connector and simple-audio-card nodes.
+This commit adds amdgpu_vm_bo_in_preferred_domain() to treat GTT as a
+fallback domain for VRAM|GTT BOs on discrete GPUs, keeping GTT-resident
+per-VM BOs on vm->always_valid.evicted so amdgpu_vm_validate() retries
+moving them to VRAM.
 
-> diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/=
-boot/dts/ti/k3-am67a-beagley-ai.dts
-> index 8b4b3b80a29d9..ef5205232e5dc 100644
-> --- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-> +++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-
-[ ... ]
-
-> +	sound0: sound {
-> +		compatible =3D "simple-audio-card";
-> +		simple-audio-card,name =3D "it66122 HDMI";
-> +		simple-audio-card,format =3D "i2s";
-> +		simple-audio-card,bitclock-master =3D <&hdmi_dailink_master>;
-> +		simple-audio-card,frame-master =3D <&hdmi_dailink_master>;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd=
+/amdgpu/amdgpu_vm.c
+> index 592a018598baa..0321b00a71e31 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> @@ -389,6 +389,33 @@ void amdgpu_vm_update_stats(struct amdgpu_vm_bo_base=
+ *base,
+>  	spin_unlock(&vm->stats_lock);
+>  }
+> =20
+> +/**
+> + * amdgpu_vm_bo_in_preferred_domain - check if BO is in a preferred doma=
+in
+> + * @bo: BO to check
+> + *
+> + * On discrete GPUs, GTT is only a fallback when VRAM is also preferred
+> + * (see amdgpu_bo_placement_from_domain()), so a GTT-resident VRAM|GTT BO
+> + * is not in a preferred domain.
+> + *
+> + * Return: true if @bo is in a preferred domain, false otherwise.
+> + */
+> +static bool amdgpu_vm_bo_in_preferred_domain(struct amdgpu_bo *bo)
+> +{
+> +	struct amdgpu_device *adev =3D amdgpu_ttm_adev(bo->tbo.bdev);
+> +	u32 domain;
 > +
-> +		hdmi_dailink_master: simple-audio-card,cpu {
-> +			sound-dai =3D <&mcasp1>;
-> +			system-clock-direction-out;
-> +		};
+> +	if (!bo->tbo.resource)
+> +		return false;
 > +
-> +		simple-audio-card,codec {
-> +			sound-dai =3D <&it66122>;
-> +		};
-> +	};
-
-[ ... ]
-
-> +&mcasp1 {
-> +	status =3D "okay";
-> +	#sound-dai-cells =3D <0>;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&main_mcasp1_pins_default>;
-> +	op-mode =3D <0>; /* MCASP_IIS_MODE */
-> +	tdm-slots =3D <2>;
-> +	serial-dir =3D <  /* 0: INACTIVE, 1: TX, 2: RX */
-> +		1 0 0 0
-> +		0 0 0 0
-> +		0 0 0 0
-> +		0 0 0 0
-> +	>;
-> +};
+> +	domain =3D amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type);
+> +	if (!(adev->flags & AMD_IS_APU) &&
+> +	    (bo->preferred_domains & AMDGPU_GEM_DOMAIN_VRAM) &&
+> +	    domain =3D=3D AMDGPU_GEM_DOMAIN_GTT)
+> +		return false;
+> +
+> +	return (bo->preferred_domains & domain) !=3D 0;
+> +}
 
 [Severity: Medium]
-Does &mcasp1 need auxclk-fs-ratio or a 48 kHz-divisible clock parent?
+Can this trap a BO permanently on vm->always_valid.evicted when it is too
+large to fit in its VRAM placement window?
 
-sound0 configures mcasp1 as bitclock and frame master with
-system-clock-direction-out.  &mcasp1 inherits <&k3_clks 191 2> (the 96 MHz
-main_1_hsdivout6_clk) from k3-am62p-j722s-common-main.dtsi, which
-simple_util_parse_clk() passes to davinci_mcasp_set_sysclk().
+On non-ReBAR discrete GPUs, a VRAM|GTT per-VM BO larger than
+visible_vram_size with AMDGPU_GEM_CREATE_CPU_ACCESS_REQUIRED (for example
+after a CPU page fault in amdgpu_bo_fault_reserve_notify()) can never
+migrate to VRAM.  The same holds for a BO larger than its XCP partition.
 
-Without auxclk-fs-ratio, davinci_mcasp_hw_rule_format() checks the fixed
-96 MHz sysclk against DAVINCI_MAX_RATE_ERROR_PPM (1000 ppm).  With
-tdm-slots =3D <2>, 48 kHz (as well as 32, 96, and 192 kHz) exceeds 1000 ppm
-for every shared HDMI PCM format, so hw_params fails with -EINVAL.
+Because amdgpu_vm_bo_in_preferred_domain() still returns false, every
+command submission enters amdgpu_vram_mgr_new() even when VRAM is empty,
+acquires vram_mgr->lock, and runs gpu_buddy_alloc_blocks() until it fails
+with -ENOSPC.
 
-Other K3 boards using mcasp1 as I2S clock master for HDMI audio (such as
-k3-am625-beagleplay.dts) set auxclk-fs-ratio =3D <2177> here.
+[ ... ]
+
+> @@ -1459,9 +1485,7 @@ int amdgpu_vm_bo_update(struct amdgpu_device *adev,=
+ struct amdgpu_bo_va *bo_va,
+>  	 * next command submission.
+>  	 */
+>  	if (amdgpu_vm_is_bo_always_valid(vm, bo)) {
+> -		if (bo->tbo.resource &&
+> -		    !(bo->preferred_domains &
+> -		      amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type)))
+> +		if (bo->tbo.resource && !amdgpu_vm_bo_in_preferred_domain(bo))
+>  			amdgpu_vm_bo_evicted(&bo_va->base);
+>  		else
+>  			amdgpu_vm_bo_idle(&bo_va->base);
+
+[Severity: High]
+Will putting GTT-resident BOs back on vm->always_valid.evicted cause a
+full PTE rewrite and GPU TLB flush on every command submission while VRAM
+is full?
+
+On each submission, amdgpu_vm_validate() validates every BO on
+vm->always_valid.evicted and unconditionally marks it moved even when
+ttm_bo_validate() keeps the existing GTT resource with zero bytes moved:
+
+drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c:amdgpu_vm_validate() {
+    ...
+	list_for_each_entry_safe(bo_base, tmp, &vm->always_valid.evicted,
+				 vm_status) {
+		r =3D validate(param, bo_base->bo);
+		if (r)
+			return r;
+
+		bo_base->moved =3D true;
+		amdgpu_vm_bo_needs_update(bo_base);
+	}
+    ...
+}
+
+In the same submission, amdgpu_vm_handle_moved() calls
+amdgpu_vm_bo_update(), which sees bo_va->base.moved, rewrites every PTE
+over SDMA with DRM_SCHED_FENCE_DONT_PIPELINE on vm->last_update, bumps
+vm->tlb_seq, and puts the BO back on vm->always_valid.evicted.
+
+That stalls GFX and compute work behind redundant SDMA jobs and forces a
+full VM TLB flush on every CS under VRAM pressure, or permanently for a
+VRAM|GTT BO larger than total VRAM.  Only setting bo_base->moved and
+moving to needs_update when the BO actually migrated would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-beagley-ai=
--display-v7-0-cc226a0642d0@ideasonboard.com?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-amdgpu-vm-=
+gtt-fallback-v1-1-14dad87f7155@eski.dev?part=3D1
