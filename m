@@ -2,68 +2,148 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314AB606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7889E606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/AlQgRk
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ie34DGkd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 91A4610F094;
-	Thu, 17 Dec 2026 20:08:04 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D25B10F075;
- Thu, 17 Dec 2026 20:07:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D646A45F22;
- Thu, 17 Dec 2026 20:07:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7331F000DA;
- Thu, 17 Dec 2026 20:07:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797538065;
- bh=9IF8lLtGzFGrsmsff7fha9SCprLngZM1TOzcuK4JaWo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=j/AlQgRkuXIRqQr2+uIpu8yFQPAPtrR/5yaUwbvkSWJaOqbUbmdGbnXZXUymdI+1t
- s4WQLc8IuiosndAuLtRi2ZqsVTazX//U/nGWCDLyOp1fJZPWYkjdezWApSN7p6W02o
- 2Gz+OpGSsAyM5bDOjzkE149ZpjFJiZKLv6O9+hXtsjB/QNjg0/rXK9oOlMQlv2K3vZ
- Lq4FZ47jdMP82l95gJWHuVHBur6LgvpKULdLCOvP30XD1U7+oigLJDxez8eOskTDY1
- gYPrUV1khPeoH2EJ1YybE9j0tN/u380CsyFLAQTFhYG9UPWpbZjIai140bzVp5Z199
- DjmKBYStj3xKw==
-Message-ID: <sashiko-outbox-276134@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 22/26] mm: skip rmap operations for
- non-rmappable folios/pages
-To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>,
- "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Johannes Weiner" <hannes@cmpxchg.org>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Hugh
- Dickins" <hughd@google.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
- Singh" <balbirs@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>,
- "Barry
- Song" <baohua@kernel.org>, "Brendan Jackman" <brendan.jackman@linux.dev>,
- "Byungchul Park" <byungchul@sk.com>, "Dev Jain" <dev.jain@arm.com>,
- "Gregory Price" <gourry@gourry.net>, "Harry
- Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>,
- "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Matthew
- Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
- Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>,
- "Rik van Riel" <riel@surriel.com>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- kexec@lists.infradead.org, dri-devel@lists.freedesktop.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
- nvdimm@lists.linux.dev, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB7F610F09A;
+	Thu, 17 Dec 2026 20:14:41 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013009.outbound.protection.outlook.com
+ [40.107.201.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9460610F09A;
+ Thu, 17 Dec 2026 20:14:35 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g9fRRSyoZscbCrEXD7GVrCtU/Z/gDHAc3Bv2VJhBUHcP0WFd+vd2GRbsilmWE4MfrFAZnRmdteJORfeGmtAqdHdoAGy8ILTub+KIXgItNmDvYOiPuZo6OMW63nfGuc6zpo0NJP0zXGhupOb1CnX3nYxaG7ivfTQ4jwgGtD5aKZ4Ng2H9lSgsmzo37E1y4/+0Ks469RNe5Ba1W/do3UuYlQNlwordhi17nku/Ug3OxkDDKeYojHO5ulzMhGj8OU7iNPo1WbDdCkNJHKz4NTIEb2Iablff5LDe6SN/j80sSCELSL/QSXrKXKvY7g61VpLBKoenacWE/jMCE767cMkMKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GwfKugci0tRBJ7mjCb4d96kUZ9K1ok591lbFxdAkHG8=;
+ b=mLP6qAGXydj0zZ5K+3Ccj1tBRiZy+dXPRnmc9f7fOf0YebEFwEQr6zIBLl22+xAn/TCVuf9mJC3MdfWvoiBx7R6t87ahTWpUcIIcRJoTJKJ07EleqbV2Hx0X2j1+pIuWlwv4T14mqxQnusBu89OkYgOvJopfixVoFxuZWugBtAtU08nsZtS9yU55CNmMTEeGZe7ADHAVJ16uN8sUgSgFOgt137rit2vIW1+Ilkmm4tKiZmYpL3y+AblJzi9lCWIkwh/SpXAjR5yGC4eE4iRH7hj8ch0HjfF3wHlSmIsgjsfbiL2VvyiSqJTx3H7K9R3FEf1BlwF1uVJkREvRDkN+xQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GwfKugci0tRBJ7mjCb4d96kUZ9K1ok591lbFxdAkHG8=;
+ b=Ie34DGkdGGM2j7PPdvZ6YtdG4I/+tInKVo/F1khctq6OY7a2+yl1MaTgc21aeRl2Dvbn+FOjKGOz/jJ5QO8uvhunBJVaJUTgWe0fFpESQY1rAzMntx7uh1vC+Ya2aQ82LO7xM47tx3k2ElDdGLyRA+FDOZ6NBzmCXrrRQIVEqlDMJR21wD0jJ3SCNLZDNjImbYO7Hu3/GpdQhDqOpdf2tZLF1GAiatuJ70eM1wYbuYMi8UXCsbBMzjd4bpEdgzyIaVDkE1YCNMRfF5BYN1EZHk6hRGufwvPx3DlGdeQLfElnvMrWHnbhdBevWvAir+cbM0Znrfyu2/riKfWxPFHlRg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by LY0PR12MB016253.namprd12.prod.outlook.com (2603:10b6:404:222::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
+ 2026 20:14:31 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 20:14:31 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Matthew Wilcox <willy@infradead.org>, Hugh Dickins <hughd@google.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ linux-mm@kvack.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, kvm@vger.kernel.org,
+ amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
+ nvdimm@lists.linux.dev, Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <tatashin@kernel.org>, dsterba@suse.cz
+Subject: Re: [PATCH for 7.6 05/26] mm/memfd_luo: mark restored memfd folio
+ rmappable
+Date: Thu, 17 Dec 2026 15:14:29 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <2E294170-DA6B-485E-B35D-035B42AC4980@nvidia.com>
+In-Reply-To: <sashiko-outbox-276117@kernel.org>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
+ <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+ <sashiko-outbox-276117@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL1PR13CA0304.namprd13.prod.outlook.com
+ (2603:10b6:208:2c1::9) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:43 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|LY0PR12MB016253:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2c5f173e-4fbc-496b-4d5d-08df5c7a5c20
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|366016|7416014|1800799024|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: fAEh7lJkNvllpSUUVzq/X0zO0ef/KbK0jJx39OD0889GsOZ6gv3TS04amjmf2tK8UMEWJy+HUX4NdeQQT/6kq3v39Lh2Dy91B2t8cipEneps7hWQw+jDtfZNhxzm3gliwobkGhkNx0OUJjZzEGaWcF1/IU3Sw21OUXaycxPzxQsg8FHFXe2SKEHfd8keykMrsb1SBJAOgG4WTj9wAyxQVOXIRvNPjLGT4yllXexlS8N42DJJdch6PnWSBQEceCkRoroulpOwFioMtfpCSMrsfBgca9gaMMVGMvcPaTMGTSnvXU+DKg90ndEsgrFmum7olojc4FSW6Y7LsLC+ZoDzPOf3sbH8cRxFe+SqWid0vrNst245ZId+08Ag05AKADaaIQJVKI5neIamwpUITSCJkDaTcrQYL0U8b0kgr4WYlOpCIEIBKeKHYPiF5/0pG+ChTcR5/sMoOIT8MF+h/fJJ7VLzJNCr+PhWvCAjN6NQGU1zo8aDlZdJ+09cvsmYqsyioPINPGFlQWsE1BhBOO8lQKkMjFYBNjcpe7QrUU5s8eZUdQhJEWLGGjykDqwvaRMHRGc4v5lkLAIHyf8zCUT0YJolYySjjK/cVZn7D4zVX7pQ/hSRD10LTS2bjwExAE88rujnhRdXJSsWoRNzeIt0gvf9Obxx5b78i58WwwbzUZM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA0PR12MB8374.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(366016)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TGZRUjFxRXVEOXBoTHJNQjdqRFUvZmllUWhpZmZNL1crOC9xSWdIL0dJME9X?=
+ =?utf-8?B?ZDhtS1J3Q3NFeldaZlpPMUVpYnJoWGZWQ0lBNnI4cGVwc0hiMmxSeGNPSDhm?=
+ =?utf-8?B?THFlVXIyTW1lUVk1UlFFcGJBdC91bER3ZXhGSnU1UllsUkRkQjJUWHJZdmRp?=
+ =?utf-8?B?SEtZdThYWFdUMkhQckwwRWRPZ002aDRvSzVSMkJUNUNTZGJFZnBPWmRRRDRt?=
+ =?utf-8?B?K05DYkZuZnpSMFkrcHdZdmNjS3pwTXhVWFdQWXlsNjZzWis2K1JtVm1aYkhS?=
+ =?utf-8?B?TG9xakRXRXBIbFlYT29LbjZHZFdlamd0SjhNWjlMamQ0MVh1Mm9kZDhRaHdU?=
+ =?utf-8?B?RmFzMkhhNG0ycjMyM0VnUi9PN3I3SXRuYjdCcFN1ejk3dDhBNFVleWpIVUtI?=
+ =?utf-8?B?cFltUkxDOU91VkpzcTFKOWR0MUZNNWJWVGQwWVlpYnR6U0F5UHpra3FDVDFr?=
+ =?utf-8?B?ekVqSkN6UW9BakcxTlE2OVR1MEQ4dytSUXMwd0QvelZMWEhpWkdJU0hmS2tz?=
+ =?utf-8?B?NlNSbFNuc0dsOHJHZld4YitST2k3ZGlMWjd5K0Eybm9NSlhoVDlDNDhwQWZS?=
+ =?utf-8?B?MDNqRFhVb3BCTVdpTXJPUFh2YkZCVEtvMnZjdGNYbzFBQWs5TzlWYnR3dXNP?=
+ =?utf-8?B?NnBETytGMFI2ZTkrcTVTRkFvTnhSZnlhb1V3NU1JY3BFZS9iRmFmREttVC9T?=
+ =?utf-8?B?bDREU0ZuNEN6RUt0dHpCb1lZYjBNNWNJQzNLY25ZVFR2NmlFTzYwSlp3Z0Yv?=
+ =?utf-8?B?Z054VnFka0N1aFQ4UmNHOWRmWGQ4Y1BMWXU1QjlRSjhlT25oVkZ2a3NMWm1W?=
+ =?utf-8?B?Y2tGdDZBTXpkNFRLNmk2Q2V1UFpia2dFUmdoYXd1TzBXbVF3M1VQNTV0L1Jx?=
+ =?utf-8?B?Wk9FRC9GNlE4dGptQTNKTnRpMVVqVjB3eUdZS0dRc3ZJR1BDZXF2R0hsY0Uv?=
+ =?utf-8?B?Njl5Q3RKRXBpYXVqZmcvY3pLUVBMZE5TVGNkSHdQNTZ0b3p0and6V1lpUXAz?=
+ =?utf-8?B?ckxoMHpJN1FWblhuYkJwdDlWbFpjNGk4eVVjamtJQnJOb1A1cHVyS1I5SmhN?=
+ =?utf-8?B?SzRSeGtiVERGN2o3bXdYd1Fib254ZXJGYzQxQ24ybnpSYUVkVGJzdzljaDBm?=
+ =?utf-8?B?KzkvVGFIYjUvVEhhU0FaeDdPR0FhdElJMTVuNnZlbzU5VGFiLzhDMkZBNytP?=
+ =?utf-8?B?OElmS28xblNhMWpETkwvNi8xTmVnTTFRUjFpRWVwS2lnYkVqb2U1MXVORzVm?=
+ =?utf-8?B?N1kwaHBRT3RpMGlwUmJ4TEZaUzhGSVVzcEFKN01lUnl3ZU9uOG9laHpHMXU4?=
+ =?utf-8?B?bERhOUVqZGtvTlRQdWhhZnRHa2YvVUFUakhTMXZkcmVGb0hUK2V4Qzl1dXNT?=
+ =?utf-8?B?eXVEVzBOSzZZeCtyd214Tnk0NllrQXNQazJIMmptU0V4VlpKVlN3TDhSQ3JB?=
+ =?utf-8?B?WnVHdG95Q25lck5jOUFQV3NEaUdHWlJoWm1QM3gxQlluZmdvWFhzOHpzd1NN?=
+ =?utf-8?B?aVl4OEJkb2xHT3pqOWt5aCsrV1dMd1VlWm1RVVFmaGFteTRrWXV0VmpGZ2xq?=
+ =?utf-8?B?aFg0U1F3Q0JXTjZlK3Vtc0FYTVFWL1hheWpDc2dPTlN0eXAwWjBsQ3NYMmFi?=
+ =?utf-8?B?dEVyOWd5VWdhQ1dpTWJQZUpqS2V3Ri9NcWdCaVBnaW9WMnR5d1FjSjJKVjhZ?=
+ =?utf-8?B?anJ1N1NZc2hGNU8zRTNvMFdnc0U0aDlCS0NtZGo2SXVkaVJTdVZNNTNka0Nh?=
+ =?utf-8?B?SlQ5NlhVOVg1d0x3Mlo4ZlV1ZGR5U3hoK1gxVGhBSVhzQ2Q5V3h4RWc4VE5L?=
+ =?utf-8?B?aTc2TnRCOElHYzVKemN4NkhDeHk0WU45ZXN1N1JKZ2czR3hDTjRuQ2JUOTRM?=
+ =?utf-8?B?RTM4UCtqMUZDRUdKQS9DNmRDMTQ3ZXJ4Vm9FVXhHbzI3UHhJYnhVazE3cGRH?=
+ =?utf-8?B?Q0dnUTJhM0RHMVM2dThnQzg0RHV1Y0xCMUVGd3hvanpjSWZleE41OThTTThE?=
+ =?utf-8?B?bkhBYjZBWThmWUJRRWJrRStTTjhYMU16MjgvQTVCeG52bGlsQzBWZmpxeXNC?=
+ =?utf-8?B?dTZrYkd4bVZhM3RoMTRMR3kxb29BVG9Pc2xhOVJ1UDg2bjNqOUZ3TXlpL0pp?=
+ =?utf-8?B?TWFHOUdRdUxVNHlNSjhEVmJhbWVQeXQ4Z0pRdE9DeDBic3k0VTlVSTAxdG5p?=
+ =?utf-8?B?eTc5b1VJVlRVTitwbHF4YVlyWnBmcEpQVW80R2pUNkZmV2ZQR2lYdHJvMDl0?=
+ =?utf-8?B?L25zamtJTjRIdEVSZlJOSTZJdFBSWm0xUFVwYy9vT2lCN1FGRm1pOGRNRk9R?=
+ =?utf-8?Q?j35fTEzqcDnFNcWkFM?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2c5f173e-4fbc-496b-4d5d-08df5c7a5c20
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:14:31.3006 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UNsTllLsErmqSXiom0JHe6X0x1ZHuedKibC8HIT161RoNTkslaL/MjEISsI8tM4g
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB016253
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,7 +154,6 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -83,180 +162,72 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm: zero mapcount breaks folio_maybe_mapped_shared() and
-  traps vDSO in NUMA
-- [Medium] mm: folio_maybe_mapped_shared() returns false for shared
-  non-rmappable folios
-- [Medium] mm: skipping rmap breaks folio_mapped() check in
-  unpoison_memory()
-- [Low] mm: madvise_cold_or_pageout_pte_range() fails to skip
-  non-rmappable folios
-- [Low] mm: zap_present_folio_ptes() sets *force_flush when delay_rmap
-  is false
---
+On 17 Dec 2026, at 15:07, sashiko-bot@kernel.org wrote:
 
-commit 76053ca8cfb2151023bd5151984f2f6d6dc4872f
-Author: Zi Yan <ziy@nvidia.com>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/memfd_luo: call page_rmappable_folio() on unfrozen folio
+> --
+>
+> commit cd077d435727e4964839ee786fded0cbf4cc16f6
+> Author: Zi Yan <ziy@nvidia.com>
+>
+> mm/memfd_luo: mark restored memfd folio rmappable
+>
+> This commit calls page_rmappable_folio() on folios restored by
+> kho_restore_folio() in memfd_luo_retrieve_folios() before inserting them =
+into
+> the shmem page cache.
+>
+>> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+>> index 6b68220275ebe..52051dfb5d53e 100644
+>> --- a/mm/memfd_luo.c
+>> +++ b/mm/memfd_luo.c
+>> @@ -441,6 +441,7 @@ static int memfd_luo_retrieve_folios(struct file *fi=
+le,
+>>  			err =3D -EIO;
+>>  			goto put_folios;
+>>  		}
+>> +		folio =3D page_rmappable_folio(&folio->page);
+>
+> [Severity: Medium]
+> Can a concurrent PFN walker observe this folio before page_rmappable_foli=
+o()
+> finishes setting it up?
+>
+> kho_restore_folio() calls kho_init_folio(), which sets the head page refc=
+ount
+> to 1 with relaxed set_page_count(page, 1).  Calling page_rmappable_folio(=
+)
+> afterwards leaves the folio unfrozen without a release barrier, breaking =
+the
+> contract from commit "mm: mark folios rmappable before unfreezing them":
+>
+> CPU0                                 CPU1
+> memfd_luo_retrieve_folios()
+>   kho_restore_folio()
+>     kho_init_folio()
+>       set_page_count(page, 1)
+>                                      __damon_get_folio()
+>                                        folio_try_get()  <-- missing flags
+>   page_rmappable_folio(&folio->page)
+>
+> A speculative PFN walker such as __damon_get_folio() can acquire a refere=
+nce
+> before PG_large_rmappable (and later PG_folio across subpages) is publish=
+ed.
+> Keeping the folio frozen until page_rmappable_folio_unfreeze() runs would
+> close this window.
 
-mm: skip rmap operations for non-rmappable folios/pages
+Yes, exactly. I mentioned this issue in the cover letter. This
+requires introducing a new function like kho_restore_frozen_folio()
+first. Maybe I should add that as a new preparation patch.
 
-This commit gates rmap add, dup, and remove calls on folio_test_rmappable()
-so non-rmappable user-mapped folios no longer update mapcount, while keeping
-refcount and RSS accounting unchanged.  It also falls back to PTEs in
-do_set_pmd(), skips mlock/munlock for non-rmappable folios, returns false
-from __folio_page_mapped_exclusively(), and updates the mapcount
-documentation.
+>
+> --=20
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_f=
+olio-v1-0-ee31b3b253a3@nvidia.com?part=3D5
 
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index 33712dfffd373..7149d263f5324 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
 
-[ ... ]
-
-> @@ -2155,7 +2158,11 @@ static inline int folio_mapcount(const struct foli=
-o *folio)
->   * folio_mapped - Is this folio mapped into userspace?
->   * @folio: The folio.
->   *
-> - * Return: True if any page in this folio is referenced by user page tab=
-les.
-> + * User mappings of non-rmappable folios other than hugetlb folios are n=
-ot
-> + * tracked and this function returns false for them.
-> + *
-> + * Return: True if any page in this folio has a tracked mapping in user =
-page
-> + * tables.
->   */
->  static inline bool folio_mapped(const struct folio *folio)
->  {
-
-[Severity: Medium]
-Does returning false from folio_mapped() for non-rmappable folios break
-the guard in mm/memory-failure.c:unpoison_memory()?
-
-When tcp_zerocopy_receive() maps a non-rmappable RX page via
-vm_insert_pages() and frees the skb, the user PTE holds the sole
-remaining reference (folio_ref_count() =3D=3D 1).  If software-simulated
-memory_failure() sets PG_hwpoison and exits because the non-LRU page is
-not HWPoisonHandlable(), a later unpoison_memory() passes the
-folio_ref_count() > 1 check and now bypasses folio_mapped().
-
-unpoison_memory() then clears PG_hwpoison and drops the PTE's last
-reference, freeing the page to the buddy allocator while it is still
-mapped in user page tables.  That leads to a use-after-free and a
-double free when the VMA is unmapped.  Any replacement check in
-unpoison_memory() still needs to allow unpoisoning free buddy pages
-marked PageHWPoisonTakenOff(), which also lack PG_folio.
-
-[ ... ]
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 225e0335685e0..e4ee75f6dd5d8 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-
-[ ... ]
-
-> @@ -1761,7 +1763,7 @@ static __always_inline void zap_present_folio_ptes(=
-struct mmu_gather *tlb,
->  		if (pte_dirty(ptent)) {
->  			folio_mark_dirty(folio);
->  			if (tlb_can_delay_rmap()) {
-> -				delay_rmap =3D true;
-> +				delay_rmap =3D folio_test_rmappable(folio);
->  				*force_flush =3D true;
->  			}
->  		}
-
-[Severity: Low]
-Should *force_flush =3D true also be gated on folio_test_rmappable(folio)?
-
-Leaving *force_flush set when delay_rmap is false causes zap_pte_range()
-to run a synchronous tlb_flush_mmu_tlbonly() under ptl, call
-tlb_flush_rmaps() as a no-op, and flush mmu_gather at every PMD boundary
-for dirty non-rmappable mappings.  Checking
-tlb_can_delay_rmap() && folio_test_rmappable(folio) avoids breaking
-mmu_gather batching.
-
-[ ... ]
-
-> @@ -2548,7 +2550,8 @@ static int insert_page_into_pte_locked(struct vm_ar=
-ea_struct *vma, pte_t *pte,
->  			pteval =3D maybe_mkwrite(pte_mkdirty(pteval), vma);
->  		}
->  		inc_mm_counter(vma->vm_mm, mm_counter_file(folio));
-> -		folio_add_file_rmap_pte(folio, page, vma);
-> +		if (folio_test_rmappable(folio))
-> +			folio_add_file_rmap_pte(folio, page, vma);
->  	}
->  	set_pte_at(vma->vm_mm, addr, pte, pteval);
->  	return 0;
-
-[Severity: Medium]
-Does leaving folio_mapcount() at 0 cause folio_maybe_mapped_shared() to
-return false for shared non-rmappable folios, regressing NUMA migration
-syscalls?
-
-vma_migratable() allows mappings created by remap_vmalloc_range() and
-vm_insert_page(), so shared non-rmappable folios reach
-mm/mempolicy.c:migrate_folio_add().  Instead of skipping them as shared,
-migrate_folio_add() now calls folio_isolate_lru(), fails on the non-LRU
-page, and increments nr_failed, causing mbind(MPOL_MF_STRICT |
-MPOL_MF_MOVE) to fail with -EIO and migrate_pages() to report unmigrated
-pages.
-
-In mm/migrate.c:__add_folio_for_migration(), move_pages() without
-MPOL_MF_MOVE_ALL also falls through to folio_isolate_lru() and reports
--EBUSY instead of -EACCES for shared non-rmappable folios including
-[vdso].
-
-[Severity: Low]
-In mm/madvise.c:madvise_cold_or_pageout_pte_range(), does
-folio_maybe_mapped_shared() returning false now send shared
-non-rmappable compound folios into split_folio()?
-
-For a partial-range MADV_COLD or MADV_PAGEOUT on a shared VM_MIXEDMAP
-VMA backed by high-order __GFP_COMP pages (such as an af_packet ring
-buffer), madvise_cold_or_pageout_pte_range() drops ptl and calls
-split_folio() before checking folio_test_lru().  folio_check_splittable()
-rejects the folio with -EBUSY, which falsely increments
-THP_SPLIT_PAGE_FAILED and MTHP_STAT_SPLIT_FAILED in __folio_split().
-
-[ ... ]
-
-> @@ -5932,7 +5942,7 @@ void set_pte_range(struct vm_fault *vmf, struct fol=
-io *folio,
->  			flush_tlb_page(vma, addr);
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
-> -	} else {
-> +	} else if (folio_test_rmappable(folio)) {
->  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->  	}
->  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
-
-[Severity: Medium]
-Can leaving folio_mapcount() at 0 cause automatic NUMA balancing to
-repeatedly trap [vdso] with PROT_NONE faults?
-
-[vdso] is a shared CoW special mapping whose pages from vdso_fault() are
-non-rmappable and pass the VMA filters in task_numa_work().
-mm/mempolicy.c:folio_can_map_prot_numa() previously skipped [vdso] via
-vma_is_cow_mapping(vma) && folio_maybe_mapped_shared(folio), which now
-evaluates to false.
-
-As a result, change_prot_numa() marks [vdso] PTEs PROT_NONE on
-multi-node systems whenever fewer than GUP_PIN_COUNTING_BIAS processes
-map it.  Hot vDSO calls such as clock_gettime() then trap into
-do_numa_page(), fail folio_isolate_lru(), record TNF_MIGRATE_FAIL, and
-keep the VMA marked accessed so subsequent scan cycles re-trap it.
-numa_migrate_check() also loses TNF_SHARED classification for VM_SHARED
-non-rmappable VMAs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D22
+Best Regards,
+Yan, Zi
