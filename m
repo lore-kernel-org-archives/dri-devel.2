@@ -2,177 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB2B606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7702A606A323
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qPRjdOQH
+	dkim=pass (2048-bit key) header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=syQz51Mv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3FF8E10F09E;
-	Thu, 17 Dec 2026 20:47:51 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012033.outbound.protection.outlook.com
- [40.107.200.33])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDD7C10F06D;
- Thu, 17 Dec 2026 20:47:44 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=el4PXDcheujxVo2t1Wqiqmu8zLTQIOJLNKOf7yx6EISP789FYN6jIR8FJsmih3DCFxlj+4rPyPTL3DTP/g98X5wPIt5hjZ4rr/DZO8QuXzTjA9P/+/A9ARIW/XaP40Opfl7dV+Ycw2USKjilfIOB969p+AR5NcY0pQLELFYpxFA0LkyVNKA+5QOH0YKh6V1RjeCRE0J3eDeRZyovd/s9URvnmrnPPvRyn6bzg4J6g8rpvOr2MozzNtn0sC2omksMYyg/i3NRXpSoUCKGT/JNj3/FhZYSth/mOicIFKfY0/pofDk98DlCXMHZM/V1MS5gcryc7cIEtL4BiqSTLx8DtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
- b=fotj2ee0qMui6yiQZdU2bEwAd4x7CQXuNWEW965G11Ry6x5dE69YPwD1QB1vdiFZY/PpCwNVKKQTrheZgjW5yFAqWQqdjuLNiJEVNLQ4vfjzOBrRA1dgpKT40tBb4cJbFBfq2A1+SOy2eiYbqXq+W2dxVtONLppzW4z5EINVcOgWdytHmOkKdWFq0BujneKN1tEyCLPCrvCATid+h2iXvePunkycBaPHgC56tJ2en56NTxFzLL3CKPfF+SWNsibjdinRUzyMefPxKlHxvVLD22W3P2tpQKsc+OegUa5rMEgnQIQhVeLX4zSRrbm2pqRDtnZgtDpwMtEhiYmfEuYSkQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
- b=qPRjdOQH8M/h7S8JOtvpdPXDYxveezs12KRWmnn3dSNn//S9/YszcaIzVPnlxbcmlqEbL1lPj5RdrVdHUhyoxp/Nwlzpm7sX+VzrJ32nUIlx5CZulmLhUx8/oCEOJYLjaVX4wkgPdSaTie/8go2e/EoLd9qh7nM5kaR0joB9q2stp/4y0t0AfM/5BeTLt+RFVqr3P1kT8vktAHD+enH4UZRZX0Q8JYKSLTXwgpuuPc6A3OQHEhcYC5sVqlwNzpvzIk3ShHNpRhBgsnee8tl4zwa9amA2tXc4yScuwX3kBSk3cx4/4IqP7VU00zookI5iQSpi/CHFbZ2qqJnu3Xf3YQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by SN7PR12MB7275.namprd12.prod.outlook.com (2603:10b6:806:2ae::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
- 2026 20:47:28 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 20:47:28 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Hugh Dickins <hughd@google.com>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org, 
- linux-doc@vger.kernel.org, Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Date: Thu, 17 Dec 2026 15:47:24 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <ADE7CB21-7DD5-4C27-AC11-534F66FAAC70@nvidia.com>
-In-Reply-To: <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
- <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
- <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-MS-Reactions: disallow
-X-ClientProxiedBy: IA4P220CA0012.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:208:558::17) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2FCE10F06D;
+	Thu, 17 Dec 2026 20:53:58 +0000 (UTC)
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com
+ [209.85.160.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A460510F06D
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 20:53:52 +0000 (UTC)
+Received: by mail-qt1-f176.google.com with SMTP id
+ d75a77b69052e-56030093250so18564081cf.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:53:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ndufresne-ca.20260707.gappssmtp.com; s=20260707; t=1797540831; x=1798145631;
+ darn=lists.freedesktop.org; 
+ h=mime-version:user-agent:content-type:autocrypt:references
+ :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+ b=syQz51MvdNsKhl6Rx4c9SKG7/KEZas48Vs0VnIPC+lsR+egKnokPGVlI18jf9Dva8s
+ jYUrxWVxRAHx27Xnv2KS12ipdPbYzdQWGojNSS4Zknk9MQg6WVcW/f8lpzDpgxluZQ/+
+ HO62eTjW/vHRs/4BPiE9D/ukJd1WOUrkQgPUvAFtc6j+NWE+3qKE/MAKKDDpDYpqgH24
+ nlyqgyhkC7Oi2lI5eG9Me/etsH8pF9MeHqRn6JiNjkyBIt3d2+FmwQdoSznKmoYnKF3Z
+ XA6tVHV1/Q16QEBAzB9piH1qesLTsTErjRKt4OGrgS+FJX6nhlIyTsxNPsD/NJSayvK/
+ ICrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797540831; x=1798145631;
+ h=mime-version:user-agent:content-type:autocrypt:references
+ :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+ b=ZnP5IEWZ7VGRjjrUXwsNTrjFUIrj7HmKRpunEY3huhMRdQYMW3rW5g8KONOBu10ALh
+ xeqCHekXByTDQUyWvb9oprU0Qxm6Pp9r8yMT5sl+TjIr5w+SFiR7TD30UUSD6KmtH9Ss
+ 8ax0aumR5gyWNtkmJAZTUGDg8PvQzSt3bmP2Rfls0NklfUw6ZhdcEIEmT7msO1csIXkp
+ NhY3lnW+frRZ/NRcUbCFG3wPAZsuN2pgXCMtKZiZEcGwW1HdVHf/B0p5fpqN2XrgGCae
+ luBSwl4vjUm7VDg1/UbN5FeGvC5XLaVYYdGDNP6RD9Zw8Z+kmVJ9BmpLcrT0lWOYzXcJ
+ L6sQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEJUNf8eFNvP0q9v0gVJKrsZCeCzF8djsdSHl2VIBFm1rJAcRGPlD2bDfWS78g990/JSLLabUoSogQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH+gEp5VjX/tuHnC9YXNH3+cSui8i5vNF9gHPHduPG19abQUu5k
+ jKiioH3M1WHTHIUJj96LQb+Y2g+OxG28SvwigA3bIixLlxDkdfQeHA/xCLt7a45WiQg=
+X-Gm-Gg: AZFdTZc5bXS3XXq5cN42/olfC4LXJYHD8SEliTlKeOOWRDklHInzoAUbx98292VDqQ1
+ sJxURDt6lWHD+pxp/yVVtkzpa0NHNpZ0Cw+0fJPSwoL1jS9rQrlG/f89DnO6kTPS646vLduEZI+
+ qXpxdnn7DcMV1wvKl0Jp4T333LK9q+qqbW1mtZmf6Pslo+J3OSS96jdYx31dO8Txqwhqc44pj47
+ XZzHSfUqrDfoM1Xpu2ltrDUKairE+9wzk/9mlJg0X49U2IO/h7SuVQKgjJWCsdTauosutXAZf8D
+ AuH2tAs63pm8OyKO6NDRaeCYO/f11clVwSTbnJSSe1bDvK3c/wO92o+qYgN82IdF/FRJqtNCTII
+ Iq2MhDzLbGIlc9jIdjFF6bPOVSSNreHKkZ6Ejvvpe+zy/InnXCy0GBZADgMcTUgoIiYsXmhtolG
+ 4N+6Ius8sfa5HB9k8vLA3po9lYg6lqkOcuFOyc0xam7kibUqvjhKKP+UBS2j7a9+AAynB+0XyGO
+ gmHS0R8QIhjLmesySJwCbC02EnK5O27Um6Pw79ywtQ03UXi03SO5JuBXhTn/Ii2qEdKF4nxjX3/
+ Cdgi3eNq7pQAF8lG7aKQ3MSyuWMVga6NAAJiMU46rDw6USYbBke7+yDg/qvOYQ/OfzqL5joIHqo
+ Q+Q==
+X-Received: by 2002:ac8:5e10:0:b0:560:32a4:1c65 with SMTP id
+ d75a77b69052e-56050a34fb9mr52695511cf.33.1797540831361; 
+ Thu, 17 Dec 2026 12:53:51 -0800 (PST)
+Received: from ?IPv6:2606:6d00:11:46a9::c07? ([2606:6d00:11:46a9::c07])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-5603dfd8a8dsm53703821cf.2.2026.12.17.12.53.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 12:53:50 -0800 (PST)
+Message-ID: <799392220c098f40d69b8a594ee1e3fa01b2737d.camel@ndufresne.ca>
+Subject: Re: [PATCH 00/13] RK3568 NPU support for the rocket accelerator
+ (RFC v6)
+From: Nicolas Dufresne <nicolas@ndufresne.ca>
+To: MidG971 <midgy971@gmail.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
+ joro@8bytes.org, 	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ chaoyi.chen@rock-chips.com, xxm@rock-chips.com, gahing@gahingwoo.com
+Date: Thu, 17 Dec 2026 15:53:48 -0500
+In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
+Autocrypt: addr=nicolas@ndufresne.ca; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Content-Type: multipart/signed; micalg="pgp-sha512";
+ protocol="application/pgp-signature"; boundary="=-L470+pCzWX9NLDYI6fSu"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SN7PR12MB7275:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d05df5c-60a6-4940-c197-08df5c7ef667
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|7416014|376014|1800799024|23010399003|4143699003|11063799006|56012099006|22082099003|18002099003|10067099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: puNaXh3EyCZ7ji9OAyJKUj++5f0ZURnNcz0RPeqI/L72pDUSb7TSnn4nmTtLmu2cJgJpYBexmG20qP9Si8Cf9KOUdQYI6Cpzag0JaB/9XCYy8ymYe0wvmboViPMaN18bDlNXPUxNCELJ8E8fi1Qf4ztLiU73Fjk+mTd5mIatjvLSMXttnwQLThxivFfBnufliAmXUfueDEn5pPijNsLWmTA6Jtn0hKi01v/PqCB+LJs04HZkerGr5y4e7QriDdLX0DagD5gbYQEMhTQe6nvowvKdPIQVo2PEfNCUu18h5yx3Apx7A8yGpVeWVE0d7dLGp4LUuFCcphI58r/DIG+U4dv7mn+X9aS7MRBVsSLYaHMFpvLTgEDRn0BPsnp1yyldw0o6dIGVxxztMtsm5RU4XrGdCl5RAIlOz8zbtpA/eZ/Whq3k6G+V3zSVHSFCQLOoyJtbz2Ik/nn8NCscUHYrcB6oYs9Y+2NoEbTyAKuvLOZAyuDCdS4krTCOjI2k0OCkh4M5fOuXH6owphldLkykEIQLR9muM1zJj4MBptwJ/tYCDNo7O17gmqmausrfE6yglR5mXCMAKbl+Q0cxxLLXRg26NeTR2m05TJv3X2Pj9/qhMHKyblA+HkTl4HkwI7pIuHmSZRZelMgsNWYf2POJNRSA5T0R3Mvay4HsznW1ZSU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA0PR12MB8374.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SHl5R093V250eUZySnAyS0Mxb0tYVVlGMGR2bDduRjRrODMvT3E4UUg2dUU3?=
- =?utf-8?B?dUxZMnRGdkMvRDVtVkFQQlRkOUZDanczZTZHQkVuUXk1RUpNaTlRN1VVRWtW?=
- =?utf-8?B?alZHcDE0RDVsY2hjVzZVaXVqTVRBVVVHN21RNmF1R0pqWjhiVTQrU1pPRVJM?=
- =?utf-8?B?em1IWGIwbDh1bVJUUkVFM0JJdWZ2M0dEWVIrdlBmMllXVGphS3F4c25JbjNO?=
- =?utf-8?B?bHAyS2FMY1NkOUwzNnVxYU5BNS9NZmJBWW1NOVpVYy9BUzZrNUdJL005VDdo?=
- =?utf-8?B?N3lIS0JKclRXRkwxK3loNzdpZmNvSTdqYmJibmc3THZVNml1SktJK0FLbEVv?=
- =?utf-8?B?OHJ6OXM0N0FLTzE5bUd1UjlLdHVmeTNkeXBYa1VjODdYdTNaRlFMcmhCMG9Z?=
- =?utf-8?B?a2syQmxxOElEYi9vR1BKZkxJdnJxVWpPTlpGUEZ6ZlpLK2U0RjFmdmRLa20y?=
- =?utf-8?B?VTlPa1Q1QkZua2FsUmUxNkgxL2pBVkRKby9raHNrYit2VUI4cFdpYjVCU3JP?=
- =?utf-8?B?YlNzeUtqWi8vclhoUVVNMWpCZmJ0enRsOVNrVVBTUnN3NHhaWWZZTTJnYmN5?=
- =?utf-8?B?Rm1DWGZFdTFNSHdYR1Q3RFMrNTRDYnlyYmVydUp0YW1nOWl1U3dMcTBZdVBQ?=
- =?utf-8?B?S3RDNGhrWUtMa2ZhUVI5ZXlDWDZtR2FXU0djYkVWWW11Q0RmeUtnMXM5bTZP?=
- =?utf-8?B?UjBtWC9MbURIaWg0bUhVWSs4NzdPejRrcjRTYnlOQW52MTlXQ3hBVExwWTg0?=
- =?utf-8?B?MWZLTUJocU0zcnpxc3Z2dHpEeTVxN0pUUUI2QUFJcGxsRCs2VmdqeFhCRzI1?=
- =?utf-8?B?UWU3alR6UVdsYjJvNXRoWUExR3pXRGQxTkVFYmpoYjRHaldKcVFuK1VqUUR2?=
- =?utf-8?B?MWdGU1hwMk1PcEJBYU5WTURaQ1ZlcitnTXg4Y0UrdU5XMmF1UjdSM0NBWFJ3?=
- =?utf-8?B?eFU5RGNmelZCV0pLbnZ3R202ajF6bExMNjZ6L3IvTzdaWkMwSzZEQmxzbHFZ?=
- =?utf-8?B?b0ZzNE8xbGhKVHZDeEFmUkE3bXgwemtmTnphelNpK3p4aEtQUHZ3RzdIU1h6?=
- =?utf-8?B?bDduNmw5bVNMQ1dLT2ZzRk1iMy9YdkpyNUI1VjFsMXNhemt2T25oRmpUQmdq?=
- =?utf-8?B?a2RoTkZMUWUyZ3BQalI2WmN5dDZPSHl0UW1SdEhGdUhOdEdPYmdBS2JKVVRr?=
- =?utf-8?B?dEtuK0JtTG9lbFVLdHJ1WjRhZUNiKzVHTzlTNE1TSHhMTzZ6Q0NWUUpIU1Uv?=
- =?utf-8?B?OWtiWkV5R2VIY3dUdmd4V3V3MVAxalFGdXRGTGp6bFA3N3VISVlaQVdNWlpZ?=
- =?utf-8?B?RmxvQjc1L0dhTkw3V1Z3cnZzWU5lYUlOSU93ZFVNblQ4eW1DNHRMUkZoNHhG?=
- =?utf-8?B?ZERwcThLZ1pSQ3VROGZzZDBETk5JR2h3MFlDSDhFNko2T1kzWnI5emZrUTJQ?=
- =?utf-8?B?elFxOWY3RTZ1U2VsYXVGNHg5d0VibXFPMHJvbFUwTVQvcnNkZUpiSUtWQjVF?=
- =?utf-8?B?dDJYTGgyQlcrM2JqNU40VEh2RElQY214QUgzYjlDeUphcWdyOHNiZXUyOFIx?=
- =?utf-8?B?YUlrUE5QUjlJRVI2OXBUOFBYYUVvR3lZODVCZVpHSVZYak5jNXFnbk9ncjY5?=
- =?utf-8?B?d29pZWh4MVlZUW9DR202RERSUEhtOXh1SFNQcEl1SW85K1VjdVBzc2g1S0NO?=
- =?utf-8?B?VlhNenI1NEp5eWFGR2hSZGlveDlzMmoxbU1KeTA0aXlqVTd0TWVMVmNibUFo?=
- =?utf-8?B?UGJzMGI1Rm4xQ3F2RGVOZmdZMUg3aFk3Y2RwdEx5UUNwTjAyWmZPZGorNkQv?=
- =?utf-8?B?UGdMUTBHLzJaMjBScktZQmYvOXNsTEtMenIraUdRNHd0WGxxSFpaa2Mxalhw?=
- =?utf-8?B?c25LcDZFcWZGa2lEaWhtZ09CZVJ6azFPbEpqNGNzNWdLZG45M3lHWXQ2bDhI?=
- =?utf-8?B?dldsdVM5eEhHVExHNDZCOHpQZmRQcU5OYVJaeHg4VEtKSXFKWFJ1SlNpT0Vp?=
- =?utf-8?B?a05odEpudHdGM3U3NGVMUkJhQ1g5T0J5dS9TOG9KZnBjUmMwMUNUL2pieVR6?=
- =?utf-8?B?Q2txM25SZHZZb005emQvMUl4b2JDQWZsN0E3ck03cndSREMrV2JBNzdjcStT?=
- =?utf-8?B?SklxV01KdVh2UTFUV29qM3ZTTFc3ZG9reXFubStJczJNVHNQbHRBRHBxODFY?=
- =?utf-8?B?SXB0YTk2cHJHU0pEWmVPTWVHYVdDSnZqZU5ua01rRHZwTCtnUHF5K2RneVhq?=
- =?utf-8?B?R0RBQU9SR3lkSDI0L1o5LzlCeGRtRXFRTFJsR044elF5ZjhzUjRLU3pzWHJ0?=
- =?utf-8?Q?gptLthrXqKUwIUd56p?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d05df5c-60a6-4940-c197-08df5c7ef667
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:47:28.1958 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Iq7NX4lN+SqPyabiRFxthTN5RC6shepMdr3HOthUXmt4muOv9c28zx8ppeSPiDZM
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7275
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -184,36 +106,148 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 17 Dec 2026, at 4:28, David Hildenbrand (Arm) wrote:
+--=-L470+pCzWX9NLDYI6fSu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
->>
->> Again, this is really frustrating.
->>
->>>
->>> Why do you want hugetlb to get PG_folio?
->>
->> Just curious. Because as you said PG_folio is meant to rmappable memory, but
->> hugetlb is also rmappable.
->
-> Yeah, if it's a folio, it should later have PG_folio.
->
-> IIRC back when I discussed the rmappable thing with Willy, we agreed that it
-> should also be set for hugetlb. But I think the added implementation effort made
-> him not set it for now. But it's something that should be handled I think.
+Hi,
 
-I discussed this with willy in today’s THP cabal meeting and confirmed
-that hugetlb will get PG_folio.
+Le mercredi 16 d=C3=A9cembre 2026 =C3=A0 09:11 +0100, MidG971 a =C3=A9crit=
+=C2=A0:
+> From: Midgy BALON <midgy971@gmail.com>
+>=20
+> RFC v6 of the RK3568 NPU support for the mainline rocket accelerator,
+> addressing the sashiko review of v5 and Chaoyi Chen's comments, rebased
+> onto v7.4-rc7 (no changes in the touched files since v7.4-rc4).
+>=20
+> Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) =
+so
+> each maintainer can pick theirs; happy to split into separate series if
+> preferred.
+>=20
+> Changes since v5 (series-id 20261215104332.1959585-1-midgy971@gmail.com):
 
-My plan is to get this patchset merged then come up with a new series of
-adding PG_folio to hugetlb. That probably would add folio_test_hugetlb()
-in a few places in core-mm.
+Versioning should go in the [], so [PATCH v5 00/13]. None of the tooling
+will figure-out. Also, is this really an RFC at this point?
 
-Best Regards,
-Yan, Zi
+Nicolas
+
+>=20
+> - All split subject lines rejoined; checkpatch --strict clean.
+> - 08 (was 04): reset-before-detach comment shortened; carries
+>   Reviewed-by: Chaoyi Chen.
+> - 09 (was 05): the attached IOMMU domain is tracked via a refcounted
+>   struct rocket_vm * (attached_vm) instead of a raw iommu_domain *,
+>   with the kref taken after a successful iommu_attach_group() and
+>   dropped right after every iommu_detach_group() (domain switch, timeout
+>   reset, core fini), clearing the pointer at the same time including the
+>   error path.  This fixes a use-after-free when a client closes its DRM
+>   fd while its domain is still attached to a core (sashiko Critical),
+>   and the WARN_ON in rk_iommu_domain_free() from rocket_postclose.
+> - 11 (was 13): GEM create_bo reads dma_bits from the soc_data cached in
+>   struct rocket_device (refcounted with the DRM device) instead of the
+>   devm-allocated cores array, fixing a UAF on unbind while an fd is open.
+> - 10 (was 09): regcmd_count sanity check is scale-aware (PC_DATA_AMOUNT
+>   holds ceil(n/scale)-1; on RK3568 the limit is 16 bits, not 17).
+> - 07 (was 03, folding was-10): the probe-time 1 GHz clock kick is gone
+>   entirely; the compute clock rate is left to DT assigned-clocks and
+>   later devfreq, and the NPU works correctly at the assigned 200 MHz.
+> - 01-04: dt-bindings first, then dts; rockchip,pmu dropped (per Jonas
+>   Karlman); pd_npu in its own VD_NPU group with PCLK_NPU_PRE; CLK_NPU
+>   assigned 200 MHz; vdd_npu boot-on/min-825 mV disclosed +
+>   regulator-enable-ramp-delay; sram-supply and duplicate &power override
+>   removed (RK3568 has no NPU SRAM rail).
+> - 13 (was 14): per Simon Xue (via Chaoyi Chen), the RK3568 v2 IOMMU
+>   walkers are 32-bit for table fetches but PTEs can still carry a 40-bit
+>   PA, so only the page-table allocation is constrained: GFP_DMA32 with
+>   the 40-bit DMA mask kept.  Matched on the IOMMU node's own
+>   "rockchip,rk3568-iommu" compatible (covers RK3566 too).
+> - 07/10/12 carry Co-developed-by + Signed-off-by of Jiaxing Hu for the
+>   patches folded from his Armbian work (confirmed by him); 12 keeps
+>   him as author.
+> - 06 (was 02): probe bounds check uses rdev->max_cores; soc_data cached
+>   once in probe.
+>=20
+> Verified on a Radxa ROCK 3B (RK3568, 8 GiB): conv2d-cal int8 maxdiff=3D1,
+> MobileNetV1 int8 top1 match class 550, maxdiff=3D1, exact=3D99.2%, ~129 m=
+s NPU
+> vs ~156 ms CPU, 0 BUS_ERROR/timeouts, and no WARN_ON on fd close.
+>=20
+> Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+> reviewed, modified and verified by the author on a ROCK 3B board; the
+> submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+> changes are Jiaxing Hu's own work (Armbian build PR #11860).
+>=20
+> Jiaxing Hu (1):
+>       accel: rocket: Return the error when a job of a submit fails
+>=20
+> Midgy BALON (12):
+>       the remaining 12 patches (see shortlog below)
+>=20
+>  .../bindings/npu/rockchip,rk3588-rknn-core.yaml    | 21 ++++++-
+>  arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    | 18 +++++-
+>  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      | 39 ++++++++++++
+>  drivers/accel/rocket/rocket_core.c                 | 16 ++++-
+>  drivers/accel/rocket/rocket_core.h                 | 22 +++++++
+>  drivers/accel/rocket/rocket_device.c               | 17 ++---
+>  drivers/accel/rocket/rocket_device.h               |  4 +-
+>  drivers/accel/rocket/rocket_drv.c                  | 28 ++++++++-
+>  drivers/accel/rocket/rocket_drv.h                  |  6 ++
+>  drivers/accel/rocket/rocket_gem.c                  | 23 +++++++
+>  drivers/accel/rocket/rocket_job.c                  | 72 ++++++++++++++++=
++-----
+>  drivers/iommu/rockchip-iommu.c                     | 26 ++++++++
+>  12 files changed, 258 insertions(+), 34 deletions(-)
+> Midgy BALON (ceab4147f):
+>       iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
+> Jiaxing Hu (dbb7275a7):
+>       accel: rocket: Return the error when a job of a submit fails
+> Midgy BALON (ed19f4456):
+>       accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+> Midgy BALON (ff68c16cc):
+>       accel: rocket: Count the RK3568 command stream in single entries
+> Midgy BALON (c1ed03bd8):
+>       accel: rocket: Keep the IOMMU domain attached across jobs
+> Midgy BALON (3287c91aa):
+>       accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+> Midgy BALON (097f1717d):
+>       accel: rocket: Add RK3568 SoC support
+> Midgy BALON (daacac5f6):
+>       accel: rocket: Derive DMA width and core count from match data
+> Midgy BALON (635fd3ada):
+>       accel: rocket: Introduce per-SoC rocket_soc_data
+> Midgy BALON (56a11a27f):
+>       arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for t=
+he NPU MMU
+> Midgy BALON (90c7c7285):
+>       arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+> Midgy BALON (4b1d74b49):
+>       arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+> Midgy BALON (30ffe6f2d):
+>       dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--=-L470+pCzWX9NLDYI6fSu
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCayRL3AAKCRDZQZRRKWBy
+9JGIAQDSKNzEIUcCciks/VlXLAJmhQJWf8VCR5DFSr4Xb8noaAEAzZBwMwzCH0lW
+/4kiGbjM+//bXAdD69YcHvNtpB3oowI=
+=PXI1
+-----END PGP SIGNATURE-----
+
+--=-L470+pCzWX9NLDYI6fSu--
