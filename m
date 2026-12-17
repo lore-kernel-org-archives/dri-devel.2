@@ -2,77 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BC6606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C519C606A32C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:45:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKq6UBzz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0CI2OPf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3317310E59E;
-	Thu, 17 Dec 2026 15:43:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3847E1131B8;
+	Thu, 17 Dec 2026 15:45:23 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D0DE10E59E
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:43:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E22F1131B8
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:45:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EB61940C34;
- Thu, 17 Dec 2026 15:43:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98711F000D9;
- Thu, 17 Dec 2026 15:42:50 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CD96A42A09;
+ Thu, 17 Dec 2026 15:45:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9D51F000D9;
+ Thu, 17 Dec 2026 15:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797522183;
- bh=sPhDjasE2VKOfOMW/lI3obh9UCS/Gpim0brnZVybuYE=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=QKq6UBzzcBh712gjIdKs4IXl2fjxgQyLDqT6/9bl0LY6BtexPYsBx3wri1n+Ab4O5
- 5CMQvh6dpfvNcCZ6yuN3xZ950h9u9WZ9qkLrEfbEPufbt+9RFEJMpAY5cGLj2Ucpc4
- bLQPBaCC+N28mL9VibSELeIbYUSy8XjP9VG2FPyxvrwRoUqp02xEAAjsmA0mSoLYUY
- n0Avn2lo2UbWX8ab0lE+B3V5lS1JFfXxglRLjg0dOUg1hxdg3BC79FGv2Ffbk9M7kf
- GfWlKLAfEt7+9Xwoi9sWwSTu+FTu4t9lv4e1fQr7K8MCTmhTqC/WdOPkqZV8/SIOWw
- MQ8JqpQB4YPbA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>,
-	Borislav Petkov <bp@alien8.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-Date: Thu, 17 Dec 2026 21:12:46 +0530
-Message-ID: <yq5ay09nj4ll.fsf@kernel.org>
+ s=k20260515; t=1797522316;
+ bh=MqmurabYesMJUf9qI/u59Al6nxlOdmStXjRie+2KX8k=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=V0CI2OPf674o8EDqbTjaBb3nSZuNfoiCMfSz+vFCcWiD1EgzKndHZgXvIjg1RcubU
+ lecTmQUNJWvtuHdsBAabSnD6ncRuxiYa+tiKbPr7AoGoSUYTfok88BDShXwQvmb6tb
+ /tF6VTT6oTbwaOvj+zm4j1/TQgZjRKbrEXnPWZ1YalCXS80WHKSMC61vCAu49cNdHB
+ ziDsDKUjrdSyfykmxjPOPOvTwzSAep8icDPGJG2VRoj1syASSBj+EFYA49x7P+vWgy
+ IZJp13Bw3zL+4Ptjp3l0LHYZ2dfBLPlagR0XHUZAvWA1JDfewx9AqK5fXQ1wbDi9En
+ QOFO69e/CEHog==
+Message-ID: <sashiko-outbox-275588@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] misc: fastrpc: don't dereference the user from
+ dma-buf callbacks
+To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217-fastrpc-uaf-v2-1-e2a0130694cb@oss.qualcomm.com>
+References: <20261217-fastrpc-uaf-v2-0-e2a0130694cb@oss.qualcomm.com>
+ <20261217-fastrpc-uaf-v2-1-e2a0130694cb@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Thu, 17 Dec 2026 15:45:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,41 +51,53 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dave Hansen <dave.hansen@intel.com> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] misc: fastrpc: unused dangling fl pointer left in struct
+  fastrpc_buf
+--
 
-> On 12/16/26 18:42, Borislav Petkov wrote:
->> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
->>> I meant the CoCo firmware stack. As you can see from the existing x86
->>> callers that need zeroed memory, they do memset() after a
->>> private-to-shared conversion because the conversion can modify the
->>> contents.
->> What CoCo firmware stack and what does that have to do with zeroed memory?
->
-> IIRC, there are SEV (or maybe it was SME) variants that don't hide
-> ciphertext. They change the memory encryption key on conversions. Reads
-> after this see the old contents, but decrypted with the wrong key.
->
-> It's not quite right to say that the conversion modifies the contents,
-> though. It _looks_ that way, but there was no actual write to memory.
->
-> TDX also _must_ write to the memory as a part of the private=>shared
-> conversion process. You get machine checks without them because TDX
-> endeavors to hide ciphertext.
->
-> Aneesh, I also think it would be a valuable exercise to collect all of
-> the "encryption" users you are targeting here and explain what their
-> properties and constraints are. That seems like excellent cover letter
-> fodder.
+commit ff0e117a407c5ee8f73d192185cc49c4b4304898
+Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-I will do that as part of the next iteration.
+misc: fastrpc: don't dereference the user from dma-buf callbacks
 
+This commit stores the raw DMA handle in struct fastrpc_buf and uses it in
+fastrpc_buf_free(), fastrpc_dma_buf_attach(), and fastrpc_mmap(), instead
+of stripping the SID via buf->fl->cctx.
 
--aneesh
+> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+> index 283521a70ecfa..b93d441ff033a 100644
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
+> @@ -232,6 +232,8 @@ struct fastrpc_buf {
+>  	struct dma_buf *dmabuf;
+>  	struct device *dev;
+>  	void *virt;
+> +	/* Raw DMA API handle, without the SID offset */
+> +	dma_addr_t dma_handle;
+>  	dma_addr_t dma_addr;
+>  	u64 size;
+>  	/* Lock for dma buf attachments */
+
+[Severity: Low]
+Can the fl field be removed from struct fastrpc_buf now?  With the
+buf->fl->cctx dereferences gone, buf->fl is only assigned in
+__fastrpc_buf_alloc() and never read.
+
+Keeping a write-only pointer that dangles once struct fastrpc_user is
+freed makes it easy to reintroduce the same use-after-free.  Dropping it
+also lets __fastrpc_buf_alloc() drop its unused fl parameter.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-fastrpc-ua=
+f-v2-0-e2a0130694cb@oss.qualcomm.com?part=3D1
