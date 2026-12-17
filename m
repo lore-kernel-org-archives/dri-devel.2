@@ -2,70 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E8C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A262606A321
 	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jd9ENO/i
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BMv3lgu9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7798510FB12;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7A03B10FE1D;
 	Thu, 17 Dec 2026 04:43:49 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2EB4D10ED5D
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:19 +0000 (UTC)
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4149610FD79
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797482598;
+ s=mimecast20190719; t=1797482613;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=sIcZEKLS8A4qYWH+Nvm+atiY3+xflz0SkGHt2VcqoF0=;
- b=Jd9ENO/iXO3ELiafbUYEvKb71trMMXsOT0/PgpcQovnZai92P3qqfC1wy3fFDl+LZfMHAI
- HH1GeUbjFNrsWwvydKp93ijdQSpmsiCYMMfcEh9sUZY0BErqS5ZsqDPvz6zvS51tSoo6FO
- 54fFbI+4GJT+JPrylj9maOkvr6cDops=
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
- [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=EW/9q2wW2rdoHLhO9tqED6JZGNpSnOiM+dz02yroTsU=;
+ b=BMv3lgu9aLB3s582pFSgOKRldxClGaN5O9+mExYrDr7i4G2C9hqKsPgsN0vQofi+1mom7U
+ RWpxPPEGFtMfPRhU1FtEmMJ+cFLS5763HZjBF7K3CLgNZTGdSpp0XH8HHIAqlIKRrUmOfO
+ Cwrc/YNow3Aw46izeUquJN7LWbM8RP4=
+Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com
+ [209.85.208.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-661-ftW3MfnWPaGTRU_Pbj-egg-1; Thu, 17 Dec 2026 04:43:16 +0000
-X-MC-Unique: ftW3MfnWPaGTRU_Pbj-egg-1
-X-Mimecast-MFC-AGG-ID: ftW3MfnWPaGTRU_Pbj-egg_1797482595
-Received: by mail-lf1-f71.google.com with SMTP id
- 2adb3069b0e04-5c387718754so111079e87.3
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:16 -0800 (PST)
+ us-mta-130-s9cWODUsNHOXRJIqvKGCOA-1; Thu, 17 Dec 2026 04:43:31 +0000
+X-MC-Unique: s9cWODUsNHOXRJIqvKGCOA-1
+X-Mimecast-MFC-AGG-ID: s9cWODUsNHOXRJIqvKGCOA_1797482610
+Received: by mail-lj1-f200.google.com with SMTP id
+ 38308e7fff4ca-3b8deeda3a6so1101961fa.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:31 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797482595; x=1798087395;
+ d=1e100.net; s=20260707; t=1797482610; x=1798087410;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=sIcZEKLS8A4qYWH+Nvm+atiY3+xflz0SkGHt2VcqoF0=;
- b=OW0YortS7tGDENKiry1uC6GJLS9D2KqA7BU/53tBTTXgSo3dbb/wJw3dCvc5jlkRGW
- ZIoMTIf2kaybRBuV6zdvoXn25p+rOP1On8N1WmEm2xkLEkYy4wkz8uWJzFlW7RwiuWsA
- eFFpjUhQsjaDPeQodQB4F2Y+m8aeram1ivIUFC3DSKfSFD43TLWmRKIntdyWsI+5pN/J
- NMz56eu2LjGgjDizps2o7ZmAa7sMJd7mxhvyEVgP/zt00IO95J24gZpD0UleIBM1cwHQ
- DFVzeeRCZzwnvqLg2Log+lNV7rHwUu0yUAPy4RigTnnRPdAdoL6whszY1m4gkMDjp4BW
- SUyQ==
-X-Gm-Message-State: AB4q+uEHCRCk8sKCLnG4+YT1wp2h3WXG5RVQAQV/jxNvlWv7Y1RjXDUC
- b59UNTY644YD+ZtmC3oAQBu6XGuUAgSbNpDJVIMwS8VqAXJaKu049BAaRhLiv0NG/16VyT+27J6
- e2lN8zyBG38emVnbyootFqMWKf376czt93WUHe0JmhMh4f/tLtLDc5AKsUzRtqpfiyus3
-X-Gm-Gg: AZFdTZfmFXlVBY6jWcbr8Ng6hTvgMRqfyupJv8uor+E7io9M4Sd9zvOL0ukPYTHegHr
- MQFf94VnltJPVX6+ZaAa7bKzFD1pvxV9hypGDZPKLENClES5gc98xx+DAYrFhl8OskTXn+T+74m
- dhJRLgAe02bI3c6nIVd+kPAytepumNlC/kvoCA/o+NN3iqYQoafHcZDM5yojFCuim3vsBfMjhw1
- w8OQVXL2xgXXndZNo5JbD6MLpyCl2Q5VJQ52+wsqC7sF2LMwd2qzQz8kJf7IjSs8tpwpaL70Ne9
- FjcwS7C9PUgtJ3/cDYRFPvRL7P6uGT4PDlbhapYH61QUmO3bG5Zz1erR9g7IO7wUOG1a/26t2SG
- rl/gMMVIz5QznNXxJAHG3deQQQzaEUIRlk0pHMQBHxUWXuV4kjGom2DbOT/zo5tIj2U+1nR7zq6
- 0ws9FC
-X-Received: by 2002:a05:6512:b98:b0:5c3:3776:a345 with SMTP id
- 2adb3069b0e04-5c55af1f37dmr188704e87.61.1797482595126; 
- Wed, 16 Dec 2026 20:43:15 -0800 (PST)
-X-Received: by 2002:a05:6512:b98:b0:5c3:3776:a345 with SMTP id
- 2adb3069b0e04-5c55af1f37dmr188684e87.61.1797482594615; 
- Wed, 16 Dec 2026 20:43:14 -0800 (PST)
+ bh=EW/9q2wW2rdoHLhO9tqED6JZGNpSnOiM+dz02yroTsU=;
+ b=lvY92LE8M/0Lh1kooWnMrWp97vcgBeSIs3iffZs/F1UBISQVt9UXQ1hariozLkyy+9
+ pYL6OZ5q63KFPpz3V7QXFWSSDD9L2dsuVYB3zxncZ8fsT/gmPwwa+NslLJfGt9OkDYow
+ CajaUf2J8eFvaDh/7u5f+BZJTd+CUxnatW24y3TgKKxb/K+xXUdYlEh137Zcsev0uc4q
+ iMkVNEbXNZO4NzrmYJiOhSHaGJTewu9OTGF6/00cBV+NeqGVeoudIuQhlrq2Y/XGLnj+
+ tuhzH81DProZ6fppOd0cVjyMrlO90ojtLBQp0or2LTlFMM3dUSPOi01UWA7RvzqSe/hM
+ ADIA==
+X-Gm-Message-State: AB4q+uGL5UiVpLqv8HuIjJYVbQXIL/QNIX/aUrUlPz0N5yIlOObwJpPM
+ /4xco+nFyefjTi+iLFWWs9L+2kEmEOdk2YVB0zFXTTUsNl1kh4tyhunrQKCpfQ3CYD81sai3Q2Y
+ 2WACwdr+qaWJ0VcNCsfj9Jtp6ALxBSn6YPocbKKZ+MTc/Xce4Nvq+E0rW4C0Ho3vk3C25
+X-Gm-Gg: AZFdTZeW+hAkDgEGiFZaFtmgSuP0shX/BWIbxdLw6TwQF445m+wAhJuFsCxjd02Adit
+ nJWW0fRKYzmTyGXxABlkvg4uJveq+uXhB1k6SOUU9pVY8/o57fwKBbLUYvKlTQlSKNKliNg/Hu+
+ GOdEmOVgtKTDz+b7liL3IiY6/9dFlxc0Kd0XVDm/BvYnluX1lt2T7hSiNEy1ryB0IGHiqzbr54d
+ VnMcdglUxZsIA50llyHqXzIPPpeCtsMV8pW3xayllTr4yyLyhz2HTHlYsDH4R8PDdoctJ5F4kDF
+ w5dyD6Ubh+hVGz2eNthDmadY0LN1jafIeLEXdINZT8xH1TJdnPLTgbbopEGsLY1mJJ2e4Lt2WiJ
+ UTp1wxiWjM6AxHUOsj71YjK8Ae4Wo+hQ7/DFJK3BVBroDHV2iZZUc/Anfto0QSYzsC5PN0u8Zo9
+ UsiiZK
+X-Received: by 2002:a05:6512:2513:b0:5c5:4dd7:9433 with SMTP id
+ 2adb3069b0e04-5c55af2da6emr149258e87.59.1797482609954; 
+ Wed, 16 Dec 2026 20:43:29 -0800 (PST)
+X-Received: by 2002:a05:6512:2513:b0:5c5:4dd7:9433 with SMTP id
+ 2adb3069b0e04-5c55af2da6emr149236e87.59.1797482609414; 
+ Wed, 16 Dec 2026 20:43:29 -0800 (PST)
 Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.12
+ 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 20:43:13 -0800 (PST)
+ Wed, 16 Dec 2026 20:43:28 -0800 (PST)
 From: mpenttil@redhat.com
 To: linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
@@ -81,17 +81,17 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Michal Hocko <mhocko@suse.com>, Lyude Paul <lyude@redhat.com>,
  Danilo Krummrich <dakr@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v19 12/19] selftests/mm: hmm-tests: read through a second
- mirror after fault back
-Date: Thu, 17 Dec 2026 06:42:01 +0200
-Message-ID: <20261217044208.3464597-13-mpenttil@redhat.com>
+Subject: [PATCH v19 17/19] drm/nouveau/dmem: commit migrate_to_ram() only
+ after the copy is confirmed
+Date: Thu, 17 Dec 2026 06:42:06 +0200
+Message-ID: <20261217044208.3464597-18-mpenttil@redhat.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217044208.3464597-1-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: dxDZsuJkmMLpkxNFn3K2KZn31svPUnG4XJGlGSCrVZk_1797482595
+X-Mimecast-MFC-PROC-ID: o0fyzn4hJPq1jXXTQdxK3DaX4NsklqfCYLuGU3y1tns_1797482610
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -116,87 +116,304 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mika Penttilä <mpenttil@redhat.com>
 
-Migrate pages to device memory through the fixture's mirror, read them
-through a second open of the device, fault them back from the CPU and
-change them, then read again through the second mirror. It has to
-fault the pages again and see the new data, not keep the backing pages
-of the device memory that was freed.
+nouveau_dmem_migrate_to_ram() ignores the nouveau_fence_new() result,
+commits the migration with migrate_vma_pages() before the copy has
+completed, and then waits for the fence, ignoring a timeout. A failed
+fence allocation leaves the fence uninitialized, and a copy that doesn't
+complete in time leaves the process with a page that wasn't fully
+copied. And when the copy can't be queued, finalize maps the unwritten
+destination in place of the device private page, losing its data.
 
+Allocate the fence before queuing the copy, so that no allocation can
+fail once it runs, and don't queue a copy on a dead channel. If the copy
+can't be queued, free the destination, so that finalize restores the
+device private pte. Wait for the fence, up to its own timeout, and
+commit the migration only once the copy is confirmed: a fence signaled
+with an error, as a channel kill does, doesn't count. Otherwise abort
+it: finalize restores the device private pte with the data intact, and
+the fault returns SIGBUS. The destination page and its DMA mapping may
+still be in use by the copy engine, so they are leaked rather than
+freed: no completion signal can be relied on to free them, as a channel
+teardown signals pending fences without an error. The copy and its fence
+are queued under one hold of the channel lock, as TTM does, so nothing
+is pushed in between, and a killed channel is checked again under it;
+the destination is locked and DMA-mapped before. A fence that can't be
+emitted (a killed channel, or no ring space for a second) leaves the
+copy unconfirmed too. A copy that times out can be aborted again on a
+later fault, each time leaking its page; a GPU in that state needs a
+reset anyway. The early returns after allocating the src/dst arrays now
+free them too.
+
+In testing on a GTX 1080 Ti (over 50 OpenCL runs with migrate on fault,
+and runs without), every copy completed within the wait; the abort path
+was never taken.
+
+The leak is just a safety net in experimental code not meant for
+production. Even as such, with lots of testing, it has never been hit.
+If it ever becomes a problem, a later fix will be made, if feasible on
+this hardware.
+
+Fixes: c32287471077 ("gpu/drm/nouveau: enable THP support for GPU memory migration")
+Fixes: bfe69ef94aee ("nouveau: simplify nouveau_dmem_migrate_to_ram")
+Fixes: d9b719394a11 ("nouveau/dmem: refactor nouveau_dmem_fault_copy_one()")
 Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
 ---
- tools/testing/selftests/mm/hmm-tests.c | 59 ++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+ drivers/gpu/drm/nouveau/nouveau_dmem.c | 175 +++++++++++++++++++++----
+ 1 file changed, 149 insertions(+), 26 deletions(-)
 
-diff --git a/tools/testing/selftests/mm/hmm-tests.c b/tools/testing/selftests/mm/hmm-tests.c
-index e5f273ca84c1..6f2b1950376e 100644
---- a/tools/testing/selftests/mm/hmm-tests.c
-+++ b/tools/testing/selftests/mm/hmm-tests.c
-@@ -937,6 +937,65 @@ TEST_F(hmm, migrate)
- 	hmm_buffer_free(buffer);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+index ec6332d7d5b3..218e016475f0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
++++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+@@ -95,8 +95,8 @@ struct nouveau_dmem_dma_info {
+ };
+ 
+ /*
+- * The fence for the copy is emitted after the lock is dropped, by
+- * nouveau_fence_new(): a TTM move queued in between only delays it.
++ * Queues a copy under the lock. migrate_to_ram() holds the lock across its
++ * copy and the fence emit instead, as TTM does (nouveau_dmem_copy_folio()).
+  */
+ static int nouveau_dmem_copy(struct nouveau_drm *drm, u64 npages,
+ 			     enum nouveau_aper dst_aper, u64 dst_addr,
+@@ -181,13 +181,73 @@ static void nouveau_dmem_fence_done(struct nouveau_fence **fence)
+ 	}
  }
  
+-static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
+-				   struct folio *sfolio, struct folio *dfolio,
+-				   struct nouveau_dmem_dma_info *dma_info)
 +/*
-+ * A second open of the device is a second mirror. After reading device
-+ * private pages migrated by the first one, it must not keep their backing
-+ * pages once the CPU faults the pages back: it has to fault them again.
++ * Wait for the copy fence, interrupt driven, up to the fence's own timeout,
++ * and confirm the copy: a fence signaled with an error, as a channel kill
++ * does to its pending fences, doesn't confirm it.
++ *
++ * Returns 0 on completion, -EBUSY on timeout, -EIO if the fence signaled
++ * with an error. Consumes the fence reference.
 + */
-+TEST_F(hmm, migrate_second_fd)
++static int nouveau_dmem_fence_confirm(struct nouveau_fence **fence)
 +{
-+	struct hmm_buffer *buffer;
-+	unsigned long npages;
-+	unsigned long size;
-+	unsigned long i;
-+	int *ptr;
-+	int fd2;
-+	int ret;
++	int ret = nouveau_fence_wait(*fence, true, false);
 +
-+	if (hmm_is_coherent_type(variant->device_number))
-+		SKIP(return, "CPU accesses don't migrate device coherent pages back");
++	if (!ret && dma_fence_get_status(&(*fence)->base) < 0)
++		ret = -EIO;
++	nouveau_fence_unref(fence);
 +
-+	npages = 4;
-+	size = npages << self->page_shift;
-+
-+	buffer = hmm_buffer_alloc(size, size,
-+				  PROT_READ | PROT_WRITE,
-+				  MAP_PRIVATE | MAP_ANONYMOUS, -1);
-+	ASSERT_NE(buffer, NULL);
-+
-+	for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
-+		ptr[i] = i;
-+
-+	/* Migrate to device memory through the first mirror. */
-+	ret = hmm_migrate_sys_to_dev(self->fd, buffer, npages);
-+	ASSERT_EQ(ret, 0);
-+	ASSERT_EQ(buffer->cpages, npages);
-+
-+	/* Read the device private pages through a second mirror. */
-+	fd2 = hmm_open(variant->device_number);
-+	ASSERT_GE(fd2, 0);
-+	ret = hmm_dmirror_cmd(fd2, HMM_DMIRROR_READ, buffer, npages);
-+	ASSERT_EQ(ret, 0);
-+	ASSERT_EQ(buffer->cpages, npages);
-+	for (i = 0, ptr = buffer->mirror; i < size / sizeof(*ptr); ++i)
-+		ASSERT_EQ(ptr[i], i);
-+
-+	/* Fault the pages back to system memory and change them. */
-+	for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
-+		ptr[i] = -i;
-+
-+	/* The second mirror must fault again and see the new data. */
-+	ret = hmm_dmirror_cmd(fd2, HMM_DMIRROR_READ, buffer, npages);
-+	ASSERT_EQ(ret, 0);
-+	ASSERT_EQ(buffer->cpages, npages);
-+	ASSERT_EQ(buffer->faults, 1);
-+	for (i = 0, ptr = buffer->mirror; i < size / sizeof(*ptr); ++i)
-+		ASSERT_EQ(ptr[i], -i);
-+
-+	ASSERT_EQ(close(fd2), 0);
-+	hmm_buffer_free(buffer);
++	return ret;
 +}
 +
- /*
-  * Migrate private file memory to device private memory.
-  */
++/*
++ * The copy could not be confirmed (no fence, timeout, or a fence signaled with
++ * an error): don't migrate, so finalize restores the original ptes and the
++ * source stays valid. The copy engine may still be writing the destination,
++ * and there is no telling when it stops, so keep the destination folios: take
++ * them out of dst[], so that migrate_vma_pages() doesn't migrate those entries
++ * and finalize doesn't free them, and keep their allocation reference. The
++ * caller skips the DMA unmap. Only the destination is written by the copy;
++ * the source is restored and stays in use.
++ *
++ * This is rare: the copy didn't complete within the deadline. Leaking is the
++ * safe choice then: the engine may still write the destination, and no
++ * completion signal can be relied on to free it (a channel teardown signals
++ * pending fences without an error, so a fence callback can't tell a completed
++ * copy). The leaked destination stays allocated with its DMA mapping. A fence
++ * that can't be emitted (a killed channel, or no ring space for a second)
++ * leaves the copy unconfirmed too. A copy that times out, or whose fence
++ * can't be emitted, can be aborted again on a later fault, each time leaking
++ * its destination; a GPU in that state needs a reset anyway.
++ *
++ * The leak is just a safety net in experimental code not meant for
++ * production. Even as such, with lots of testing, it has never been hit. If
++ * it ever becomes a problem, a later fix will be made, if feasible on this
++ * hardware.
++ */
++static void nouveau_dmem_migrate_abort(struct nouveau_drm *drm,
++				       struct migrate_vma *args)
++{
++	unsigned long i;
++
++	for (i = 0; i < args->npages; i++) {
++		struct page *dpage = migrate_pfn_to_page(args->dst[i]);
++
++		if (dpage) {
++			folio_unlock(page_folio(dpage));
++			args->dst[i] = 0;
++		}
++	}
++	NV_ERROR_ONCE(drm, "svm: copy not confirmed, migration aborted\n");
++}
++
++
++/* Locks the destination and maps it for the copy, before the copy lock */
++static int nouveau_dmem_map_folio(struct nouveau_drm *drm, struct folio *dfolio,
++				  struct nouveau_dmem_dma_info *dma_info)
+ {
+ 	struct device *dev = drm->dev->dev;
+ 	struct page *dpage = folio_page(dfolio, 0);
+-	struct page *spage = folio_page(sfolio, 0);
+ 
+ 	folio_lock(dfolio);
+ 
+@@ -196,28 +256,37 @@ static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
+ 	dma_info->size = page_size(dpage);
+ 	if (dma_mapping_error(dev, dma_info->dma_addr))
+ 		return -EIO;
++	return 0;
++}
+ 
+-	if (nouveau_dmem_copy(drm, folio_nr_pages(sfolio),
+-			      NOUVEAU_APER_HOST, dma_info->dma_addr,
+-			      NOUVEAU_APER_VRAM,
+-			      nouveau_dmem_page_addr(spage))) {
+-		dma_unmap_page(dev, dma_info->dma_addr, page_size(dpage),
+-					DMA_BIDIRECTIONAL);
+-		return -EIO;
+-	}
++/*
++ * Queues the copy into a destination mapped by nouveau_dmem_map_folio(), with
++ * drm->ttm.chan_lock held. migrate_to_ram() keeps the lock across the copy and
++ * its fence, and unmaps the destination if this fails; teardown eviction
++ * emits its fence later, as before.
++ */
++static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
++				   struct folio *sfolio,
++				   struct nouveau_dmem_dma_info *dma_info)
++{
++	struct page *spage = folio_page(sfolio, 0);
+ 
+-	return 0;
++	return drm->dmem->migrate.copy_func(drm, folio_nr_pages(sfolio),
++					    NOUVEAU_APER_HOST,
++					    dma_info->dma_addr,
++					    NOUVEAU_APER_VRAM,
++					    nouveau_dmem_page_addr(spage));
+ }
+ 
+ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
+ {
+ 	struct nouveau_drm *drm = page_to_drm(vmf->page);
+ 	struct nouveau_dmem *dmem = drm->dmem;
+-	struct nouveau_fence *fence;
++	struct nouveau_fence *fence = NULL;
+ 	struct nouveau_svmm *svmm;
+ 	struct page *dpage;
+ 	vm_fault_t ret = 0;
+-	int err;
++	int err, fret = 0;
+ 	struct migrate_vma args = {
+ 		.vma		= vmf->vma,
+ 		.pgmap_owner	= drm->dev,
+@@ -262,10 +331,24 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
+ 	 * than just one page on CPU fault. When such fault happens it is very
+ 	 * likely that more surrounding page will CPU fault too.
+ 	 */
+-	if (migrate_vma_setup(&args) < 0)
+-		return VM_FAULT_SIGBUS;
++	if (migrate_vma_setup(&args) < 0) {
++		ret = VM_FAULT_SIGBUS;
++		goto err;
++	}
+ 	if (!args.cpages)
+-		return 0;
++		goto done;
++
++	/* Don't queue a copy on a dead channel: it could only be aborted */
++	if (atomic_read(&dmem->migrate.chan->killed)) {
++		ret = VM_FAULT_SIGBUS;
++		goto done;
++	}
++
++	/* Allocated before the copy is queued: no allocation can fail after */
++	if (nouveau_fence_create(&fence, dmem->migrate.chan)) {
++		ret = VM_FAULT_OOM;
++		goto done;
++	}
+ 
+ 	if (order)
+ 		dpage = folio_page(vma_alloc_folio(GFP_HIGHUSER | __GFP_ZERO,
+@@ -274,6 +357,7 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
+ 		dpage = alloc_page_vma(GFP_HIGHUSER | __GFP_ZERO, vmf->vma,
+ 					vmf->address);
+ 	if (!dpage) {
++		kfree(fence);	/* not emitted: not yet a dma_fence */
+ 		ret = VM_FAULT_OOM;
+ 		goto done;
+ 	}
+@@ -286,18 +370,52 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
+ 	svmm = folio_zone_device_data(sfolio);
+ 	mutex_lock(&svmm->mutex);
+ 	nouveau_svmm_invalidate(svmm, args.start, args.end);
+-	err = nouveau_dmem_copy_folio(drm, sfolio, dfolio, &dma_info);
++	err = nouveau_dmem_map_folio(drm, dfolio, &dma_info);
++	if (!err) {
++		/* Held across copy and fence: nothing is pushed in between */
++		mutex_lock(&drm->ttm.chan_lock);
++		/* Killed meanwhile: checked again under the lock */
++		err = atomic_read(&dmem->migrate.chan->killed) ? -EIO :
++		      nouveau_dmem_copy_folio(drm, sfolio, &dma_info);
++		if (err) {
++			mutex_unlock(&drm->ttm.chan_lock);
++			dma_unmap_page(drm->dev->dev, dma_info.dma_addr,
++				       dma_info.size, DMA_BIDIRECTIONAL);
++		}
++	}
+ 	mutex_unlock(&svmm->mutex);
+ 	if (err) {
++		kfree(fence);	/* not emitted */
++		/*
++		 * Nothing was copied: free the destination, so that finalize
++		 * restores the device private pte instead of mapping it.
++		 */
++		folio_unlock(dfolio);
++		args.dst[0] = 0;
++		folio_put(dfolio);
+ 		ret = VM_FAULT_SIGBUS;
+ 		goto done;
+ 	}
+ 
+-	nouveau_fence_new(&fence, dmem->migrate.chan);
++	/*
++	 * Commit the migration only once the copy is confirmed. Without a
++	 * fence the copy can't be confirmed: treat it as failed.
++	 */
++	fret = nouveau_fence_emit(fence);
++	mutex_unlock(&drm->ttm.chan_lock);
++	if (fret)
++		nouveau_fence_unref(&fence);
++	if (!fret)
++		fret = nouveau_dmem_fence_confirm(&fence);
++	if (fret) {
++		/* finalize restores the device private pte, data intact */
++		nouveau_dmem_migrate_abort(drm, &args);
++		ret = VM_FAULT_SIGBUS;
++	} else {
++		dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
++			       DMA_BIDIRECTIONAL);
++	}
+ 	migrate_vma_pages(&args);
+-	nouveau_dmem_fence_done(&fence);
+-	dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
+-				DMA_BIDIRECTIONAL);
+ done:
+ 	migrate_vma_finalize(&args);
+ err:
+@@ -550,10 +668,15 @@ nouveau_dmem_evict_chunk(struct nouveau_dmem_chunk *chunk)
+ 			}
+ 
+ 			dst_pfns[i] = migrate_pfn(page_to_pfn(dpage));
++			if (nouveau_dmem_map_folio(chunk->drm,
++						   page_folio(dpage),
++						   &dma_info[i]))
++				continue;
++			mutex_lock(&chunk->drm->ttm.chan_lock);
+ 			nouveau_dmem_copy_folio(chunk->drm,
+ 				page_folio(migrate_pfn_to_page(src_pfns[i])),
+-				page_folio(dpage),
+ 				&dma_info[i]);
++			mutex_unlock(&chunk->drm->ttm.chan_lock);
+ 		}
+ 	}
+ 
 -- 
 2.55.0
 
