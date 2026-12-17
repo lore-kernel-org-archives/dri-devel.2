@@ -2,95 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57E6606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7203606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwdmmSl4
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1n2NBhY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0595C10EFBE;
-	Thu, 17 Dec 2026 11:19:08 +0000 (UTC)
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
- [209.85.128.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 19C8110E00E
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:19:01 +0000 (UTC)
-Received: by mail-wm1-f52.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so6125175e9.2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:19:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797506339; cv=none;
- d=google.com; s=arc-20260327;
- b=GdJJrzP1iOmdyp3cD5rS4gMMRr1/uORc3fETCbq53yCB6MiWAGh+tqms0fvb/wD5XM
- jtQBUWCeWXy+oo+ZYjMeOyYgahLmtTr8s+HbMbO7AsdO+6Y9fCtnOeLUA7Pe767aa1KG
- Px7tFL7ks5L5WA8IYrAwdgN/85GRsQWsmaUqJ/etEHPWWAihxaCsBSnOLt6npJTZFkVc
- ioA7xJ+ZZY+h04MLCIZkotrAOZ5fau/8mmwDuBXjKb5+4ngjTZawWjqwztFtJCfNQzqI
- lQYVJu4sa6QgW8cPPziWQGDo/dmuUG+TxA4yhQGNPbqjy16XWcMxUlZxgCh9newjVDm1
- Wc5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=20uNjc/hdtEBh7qPWkg5hKRbE9a78om9V/DMHo/nBj0=;
- fh=n9dU3i5kQPBG8KJS6aJC46h33B/C+3MB3reUNjDZq4I=;
- b=kQIlCj84g+E+zIiNgQKAWonv4BD5jfQ9IjCKtCFwFShdknov9C48Q8jYNBhbQ4iRCQ
- bMaSKjVlHwlhc/3tqG0b0PtATfX4np75hDBSZ+zlexj9f/IkwAmAZ1gCgTYhuAyEsycY
- sNBlqeq0DD4pSyst4e2ufC27bxHa2svSDq0Eti/gfsNuQReUzT+qHs/gQxXpeaDmUpAm
- b2QB6jE/1Lc8Cl6sXRKz1QARYkf+c8x3bWcuOfkbT2XpYWTDHB5hKI7M2Ml7+sIg2rOJ
- eV3hm26Q/SF+sIWuQixcibzx/JuYP2TkEUlBuR8BZo7PR4nbpBbFItWWVRCRU3wlYXKO
- 2cTw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797506339; x=1798111139; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=20uNjc/hdtEBh7qPWkg5hKRbE9a78om9V/DMHo/nBj0=;
- b=YwdmmSl4r4zM4a8YQc6/XTn2cSwIV7vX6aOVB370HOMjWj8nZh4c95vPZf8gB6Zoqq
- 2LXaRExdd7LZ8sKnoGvpoZIweGbrcXmIxd97jdcFY7QV1GWfK+B2YLvCSnsKvVsIOmhT
- Hvx6w0r+CumuDkzj51vh70eUdKsjexE4QapHj1QMbQUaC5RA/PhbsPfjwugxfmdc4bd9
- HbUb5jOBKfkF8VBiPxsa427iI2HsPcrE5UckG5syE9Z9JmTgjEpNIgre6iTjPPaFuqO2
- g9WCHSks/+KfNzOF3Qqnp6SFn+Y0v3nbM8676DTgGSDPrwxfiegf8I9b5iS30OR1lvCL
- zeUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797506339; x=1798111139;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=20uNjc/hdtEBh7qPWkg5hKRbE9a78om9V/DMHo/nBj0=;
- b=sTsAz654A7KqgIvqhl6pUpzFvBz08DptzMoewdneJzM9Mtdxptdxd/3KwOj7Nbfg8L
- jQbGE6tizTIK+KsObsVmy30F2gkH4qRP2G8X5bcZ9ztfpQK+95Avg0xB0oNn2DilZ1Et
- jbYNPFxVNSHSdIirDTgVDUqLDL7AhXC4YTk8HFYhWz95bCVYjPNYo7rIhjVCehT7IicQ
- d341qRTUFAqyj5K54dPynEmVKZoNzKonCHYw6kDOimd4wFZhpIjgfDYXQoPS/XcYpQjZ
- NBEWB/XY4yo550vPoEBlMcv+WnhmUuqGJJxaZpsOIRxS0WTkTodXWbc51Z7Smv0rMDul
- nJ/A==
-X-Gm-Message-State: AB4q+uG1Qot4OmzwYpA0/CD9fPqDH2F2RfPvkkdzbL7qa/5q79UeZbUQ
- WTCZr9989M+tpew6htBUNsrBRgPrymfd/VvnZC2ktdVuRhYC32+4j6pNGAmJWaZcFEEYyeJ3X0U
- 2yI1Efd+oZlhzLwXFDlGUuqbY2YuvJbU=
-X-Gm-Gg: AZFdTZecsruv1OyU9MfQkLJRfJixEs5lg4kLb17KaY3gJbF/e0rkXtGMYwHwJu6FQH7
- dkREIrtSlxc6qCZRZdiAXuaVHGVbebMOFIJ4rvFKdwuYtSoRuT17s4U/Juk7Lq0o8iRpwsXxC7B
- 9p322EMSq/fBP5smuzErf0y/SbmSpHFjNlOeZY8ngg6u5DOxczyX+xYkVLGzB5rjep3Y0bkV0pb
- GgCkxj7l/5qYFOMBWHUqqGhKtsMB8jbrX/yozuUhu3m9SUasUc5CMYiUrap2D8xqLYOknkF5K41
- bMnNdBM5rYau867+DOoljem3B+0OvTt2wi7KpFMSjUvttQ35biFuc+Tc6Rt7i3xnr/9kjTzVGnh
- onE1I/tIfxK5mk9Go4I2bADrKVrHSJ5W/Ne80qeszb9OhQkAAeZmdcwehSb0JHZas6QtpBRuLOF
- TJbnM76Dv9L5MSNG0sSuYeTfY6NggA3Pa5YrHXAA==
-X-Received: by 2002:a05:600d:3:b0:4bc:290e:3f46 with SMTP id
- 5b1f17b1804b1-4bd9e0eeb99mr20132135e9.33.1797506339162; Thu, 17 Dec 2026
- 03:18:59 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3937510E4EC;
+	Thu, 17 Dec 2026 11:36:11 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id BFA3D10E4CA;
+ Thu, 17 Dec 2026 11:36:04 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 909C81476;
+ Thu, 17 Dec 2026 03:36:01 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A8F7C3F86F;
+ Thu, 17 Dec 2026 03:36:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797507364; bh=6LhZ4+bLXGwt5vInaZD/7NVTt3mW25tzrJOMGWenLQU=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=e1n2NBhYF5aACsWDFAISxxiXsCd10n6n0l6BWd2Rdv1NSMHi7C2SNdZMf2MfMR2eG
+ x/iZW0lUJgHZq/T5b3b3gEzixAsAcOVU4oc6vXUb4YynXExcvbyL8TRCuL29M6qOGY
+ teO+ZuJ6v3VhiR/28Uf3rbX0ZoFF+ylZyUcrmz20=
+Message-ID: <f94d9af4-bb61-4867-a6a3-07fff3fa129f@arm.com>
+Date: Thu, 17 Dec 2026 11:36:01 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
- <20261217-batch4-work-v2-3-f1f3d101d82d@gmail.com>
- <sashiko-outbox-274926@kernel.org>
-In-Reply-To: <sashiko-outbox-274926@kernel.org>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Thu, 17 Dec 2026 19:18:44 +0800
-X-Gm-Features: Aa3M54qrYrXcIsWbTfe1adFXnCFzBeGzD3tWi8k_YOQnwkaOEr2WD9UtfE9QQuU
-Message-ID: <CAGdLfDf=54qW2abQp1UqZMz7VG0o5PQM4b02Tjg=DzZjcX2-HQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] drm/tyr: synchronize firmware sections for device
- after loading
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+ <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+ <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
+ <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+ <e972f065-e896-4080-8d9e-ce92f4e5b2aa@amd.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <e972f065-e896-4080-8d9e-ce92f4e5b2aa@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,144 +59,186 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I'll look into the rounding and channel state issues, and update
-the commit message in patch 2/2. I'll allow time for maintainer
-feedback and address the findings together in the next revision.
+On 2026-12-17 9:02 am, Christian König wrote:
+> 
+> 
+> On 12/16/26 21:27, Bagus Hanindhito wrote:
+>> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
+>>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>> [...]
+>>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>>> can have more and smaller segments than before.
+>>>>
+>>>> Yeah that is clearly a no-go.
+>>> TBH, for the regularity with which this seems to come up, if we don't
+>>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>>> controller, I wonder whether we shouldn't just do something like the
+>>> below...
+>>
+>> Thanks, that would solve the 64 KiB problem. For PCI devices the
+>> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
+>> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
+>> then use dma_get_max_seg_size() without hurting drivers that never set
+>> it.
+> 
+> I think drm_prime_pages_to_sg() should *not* use dma_get_max_seg_size() in the first place.
+> 
+> As far as I understand it that function is really only for >20 year old HW and affects how the sg table should be used and *not* how it should be constructed. See arch/x86/kernel/amd_gart_64.c for an example.
 
-Shengqiang Zeng
+How it is constructed is an inherent part of how it is used. If you're 
+building a scatterlist for a DMA operation, you have to take the 
+constraints of that DMA operation into account. Yes, the dma_map_sg() 
+implementation may merge multiple physical segments into a single DMA 
+segment within the given device's segment size/boundary limits, but it 
+cannot do the opposite. If you pass a scatterlist of a single 128KB 
+segment while also saying that no DMA segment may be more than 64KB long 
+or cross a 64KB boundary, there is nothing that any dma_map_sg() 
+implementation can do to correctly satisfy that impossible request, and 
+this is why dma-debug warns about it.
 
-<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8817=E6=97=A5=E5=91=
-=A8=E5=9B=9B 17:48=E5=86=99=E9=81=93=EF=BC=9A
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/tyr: map_wc=3Dfalse breaks firmware visibility on
->   dma-coherent GPUs
-> - [Medium] drm/tyr: vmap alias kept live across sync_for_device() in
->   init_section_mem()
-> --
->
-> commit 49c09768ddf019739a5201c4c83db1f64fd820bc
-> Author: Shengqiang Zeng <poilandgginchi@gmail.com>
->
-> drm/tyr: synchronize firmware sections for device after loading
->
-> This commit switches kernel-owned Tyr buffer objects to cacheable mapping=
-s
-> and wraps firmware section writes in DMA ownership transfers for the CPU =
-and
-> device.
->
-> > diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
-> > index aea151ff1f934..3c9ae8010fa9b 100644
-> > --- a/drivers/gpu/drm/tyr/fw.rs
-> > +++ b/drivers/gpu/drm/tyr/fw.rs
->
-> [ ... ]
->
-> > @@ -179,10 +180,22 @@ fn init_section_mem(dev: &Device, mem: &mut Kerne=
-lBo<'drm>, data: &KVec<u8>) ->
-> >              return Err(EINVAL);
-> >          }
-> >
-> > +        let sgt =3D mem.bo().sg_table(dev)?;
-> > +
-> > +        // SAFETY: This is a newly allocated, cacheable native shmem B=
-O. `sg_table()` checks that
-> > +        // `dev` owns the BO and keeps its DMA_BIDIRECTIONAL mapping l=
-ive. The MCU has
-> > +        // not been started, and no other CPU user has access to this =
-firmware BO.
-> > +        unsafe { sgt.sync_for_cpu(dev, DataDirection::Bidirectional) }=
-;
-> > +
-> >          for (i, &byte) in data.iter().enumerate() {
-> >              vmap.try_write8(byte, i)?;
-> >          }
-> >
-> > +        // SAFETY: The mapping, device and direction are unchanged. Al=
-l CPU writes
-> > +        // above have finished, and the MCU is only started after all =
-sections have
-> > +        // been loaded. The CPU does not access this BO again before i=
-t is unmapped.
-> > +        unsafe { sgt.sync_for_device(dev, DataDirection::Bidirectional=
-) };
-> > +
-> >          Ok(())
-> >      }
->
-> [Severity: Medium]
-> Does keeping the cacheable vmap alias live across sgt.sync_for_device()
-> violate the vmap DMA coherency rules?
->
-> With map_wc set to false, mem.bo().vmap::<0>() creates a cacheable vmallo=
-c
-> alias earlier in init_section_mem() and does not drop it until function e=
-xit.
-> dma_sync_sgtable_for_device() and SWIOTLB bounce copies operate on the
-> physical linear mapping rather than the vmap alias.
->
-> On architectures with VIVT or VIPT-aliasing D-caches, such as 32-bit ARM
-> permitted by CONFIG_DRM_TYR, dirty firmware bytes in the vmap alias are n=
-ot
-> flushed until vunmap() runs flush_cache_vunmap() on drop, so the device s=
-ync
-> can observe stale data and corrupt firmware loading.
->
-> Acquiring vmap after sgt.sync_for_cpu() and dropping it before
-> sgt.sync_for_device() would keep the vmap alias coherent with the DMA
-> ownership transfers.
->
-> > diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
-> > index 3bf3787f5c3fd..b0ffdb7e914e2 100644
-> > --- a/drivers/gpu/drm/tyr/gem.rs
-> > +++ b/drivers/gpu/drm/tyr/gem.rs
-> > @@ -118,7 +118,8 @@ pub(crate) fn new(
-> >              ddev,
-> >              bo_size,
-> >              shmem::ObjectConfig {
-> > -                map_wc: true,
-> > +                // Match the cacheable linear mapping used by SWIOTLB =
-bounce copies.
-> > +                map_wc: false,
-> >                  parent_resv_obj: None,
-> >              },
-> >              BoCreateArgs { flags: 0 },
->
-> [Severity: Medium]
-> Can switching KernelBo::new() to map_wc: false break firmware visibility =
-on
-> dma-coherent Mali Valhall CSF platforms?
->
-> Tyr binds to the generic arm,mali-valhall-csf compatible, whose Devicetre=
-e
-> binding permits dma-coherent.  When dev_is_dma_coherent(dev) is true, bot=
-h
-> dma_direct_sync_sg_for_device() and iommu_dma_sync_sg_for_device() skip
-> arch_sync_dma_for_device() and assume the device snoops CPU caches.
->
-> Tyr currently hardcodes the GPU and MMU to non-coherent operation:
-> COHERENCY_ENABLE is never programmed, MEMATTR::attribute_from_mair() alwa=
-ys
-> encodes Coherency::MidgardInnerDomain, and coherent_walk is false.
->
-> On a dma-coherent platform without SWIOTLB bouncing, writes to the cachea=
-ble
-> firmware BO stay dirty in the CPU D-cache while the non-coherent MCU fetc=
-hes
-> stale or zeroed DRAM bytes, causing firmware boot and probe to fail.
->
-> Either enabling GPU coherency when dev_is_dma_coherent(dev) is true or
-> rejecting dma-coherent devices at probe time would avoid this regression.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-w=
-ork-v2-0-f1f3d101d82d@gmail.com?part=3D3
+See how max_segment_size is used all through the block layer when 
+constructing requests, e.g. bvec_split_segs() - yes it uses its own 
+internal queue_limits representation of the value, but that is synced to 
+dma_parms in scsi_init_limits().
+
+Sure you can say "oh but that doesn't matter for DRM because no 
+supported DRM device would have such limitations", but for as long as 
+DRM continues to use dma_map_sg(), the way to communicate that to the 
+DMA layer is by setting the limits to large-enough-to-not-really-matter 
+values, either in every individual driver, and/or as some centralised 
+policy.
+
+Note that in practice it's only IOMMU-based DMA API implementations 
+which bother with segment merging, so yes, at a glance the 20-year-old 
+"legacy" architectures might appear overrepresented in this respect, but 
+only because all the modern ones have now converged on iommu-dma.
+
+> We should either have a static limit which prevents sg->length from overflowing in drm_prime_pages_to_sg(), similar to what i915, amdgpu and pretty much all other drivers do.
+> 
+> See function i915_sg_segment_size() as example: size_t max = min_t(size_t, UINT_MAX, dma_max_mapping_size(dev));
+> 
+> As an alternative we could change dma_max_mapping_size() to not return SIZE_MAX by default when iommu_dma_map_sg() can't handle it. That should most likely be UINT_MAX instead.
+
+It's not really about overflow in one particular DMA API implementation, 
+this is a fundamental aspect of the scatterlist design. Sure it's a bit 
+of a pain, and certainly one of the many reasons why nobody likes 
+scatterlists much any more, but it is what it is.
+
+Thanks,
+Robin.
+
+> 
+> Regards,
+> Christian.
+> 
+>>
+>> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
+>> dev->dma_dev for drivers like udl and gud, so the check would need to
+>> look at that device rather than dev->dev.
+>>
+>> Christian, thanks for the swiotlb note. I will drop that comment.
+>>
+>> If you are both fine with this direction, I can send a v2 as a series
+>> with Robin's change first and the drm_prime change on top, and test it
+>> on the B70 setup again. Robin, would you rather send your patch
+>> yourself, or may I include it with your Signed-off-by?
+>>
+>> Thanks,
+>> Bagus
+>>
+>> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
+>>>
+>>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>>>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+>>>>>
+>>>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+>>>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+>>>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+>>>>> unless swiotlb bounce buffering is used. The segment size limit that
+>>>>> drivers set with dma_set_max_seg_size() is not used, so physically
+>>>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+>>>>>
+>>>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+>>>>> padding that iommu_dma_map_sg() adds for the segment boundary can
+>>>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+>>>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+>>>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+>>>>> itself [1].
+>>>>>
+>>>>> Use the smaller of the two limits, min_not_zero() of
+>>>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+>>>>> the same code in videobuf2 [2].
+>>>>>
+>>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>>> can have more and smaller segments than before.
+>>>>
+>>>> Yeah that is clearly a no-go.
+>>> TBH, for the regularity with which this seems to come up, if we don't
+>>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>>> controller, I wonder whether we shouldn't just do something like the
+>>> below...
+>>>
+>>> Cheers,
+>>> Robin.
+>>>
+>>>
+>>> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+>>> index 0cdc606af8d1..d52be252fc31 100644
+>>> --- a/drivers/gpu/drm/drm_drv.c
+>>> +++ b/drivers/gpu/drm/drm_drv.c
+>>> @@ -29,6 +29,7 @@
+>>>    #include <linux/bitops.h>
+>>>    #include <linux/cgroup_dmem.h>
+>>>    #include <linux/debugfs.h>
+>>> +#include <linux/dma-mapping.h>
+>>>    #include <linux/export.h>
+>>>    #include <linux/fs.h>
+>>>    #include <linux/module.h>
+>>> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
+>>>          kfree(name);
+>>>    }
+>>>
+>>> +/* Drivers forgetting to set max_seg_size is a common issue */
+>>> +static void drm_dev_check_dma_parms(struct device *dev)
+>>> +{
+>>> +       size_t sz;
+>>> +
+>>> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
+>>> +               return;
+>>> +
+>>> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
+>>> +       if (sz == SZ_64K)
+>>> +               return;
+>>> +
+>>> +       dma_set_max_seg_size(dev, sz);
+>>> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
+>>> +}
+>>> +
+>>>    /**
+>>>     * drm_dev_register - Register DRM device
+>>>     * @dev: Device to register
+>>> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
+>>>          drm_panic_register(dev);
+>>>          drm_client_sysrq_register(dev);
+>>>
+>>> +       drm_dev_check_dma_parms(dev->dev);
+>>> +
+>>>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
+>>>                   driver->name, driver->major, driver->minor,
+>>>                   driver->patchlevel,
+>>>
+>>
+>> Bagus sent from smartphone; Apologize for brevity.
+> 
+
