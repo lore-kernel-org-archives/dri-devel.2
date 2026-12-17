@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E040B606A32F
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5417B606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=STo5qTfc
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0079510EFC1;
-	Thu, 17 Dec 2026 18:03:36 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 08E5A10EF1A
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:03:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 99BE610EF28;
+	Thu, 17 Dec 2026 18:03:40 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7A2210EF1A
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:03:33 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id C67F74E419FA;
- Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id AB8AB1A1B0F;
+ Thu, 17 Dec 2026 18:03:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 94C5060439;
- Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 7B7AC60439;
+ Thu, 17 Dec 2026 18:03:32 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id C5DBD103C125F; Thu, 17 Dec 2026 19:03:22 +0100 (CET)
+ with ESMTPSA id 32BB0103C1285; Thu, 17 Dec 2026 19:03:28 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797530605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797530611; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=vUr5ljyET1YDWR+212I5Ffctpy52s1TGa82L8IvjWBY=;
- b=STo5qTfcWDSoC3ZVGaFS2kvQ4lrwXD15BaWlUb/xv4MVIhY3hAKJMYeDMDlgMnukKzz/5V
- 2QPbweqOZtZmx+cC2FwZR42dq24kCKUGcLxtI2pg0CRTVFdw7xceAHzaJJnvQIevbhnIxh
- zXFutllDjpzuRdctnVYRuPr4anuH1LhGCIf67Adg8CM8n39TFuNOuKWWn8A4zEevpHW4U/
- ZrZJKzX3SvqqFVvCVhwFRalSs0ps4dMNB9GVZMQg20/ffqV5ZMJzqOphkZHUKOveW3nj3J
- nES8b6fkeHrJqtk2IOkBrOaNML2AP4nP59BwET3kfawikstLJvrlZUGjsGOVCw==
+ bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
+ b=Ot1d5ydfOVOGFXfUDE0AeNiqJkaH/Gf4Nh3fxTI8+sfMd8SHDMjg+pQOSxuNUe9N7nmaw3
+ 5GcfOuKAfuEUQCMvjkF5YQ+oz+4Q9Dxua1spQJmNKhR5QuSFQpsBYU/uZcTaMlqbjo6g5j
+ H7lxDzeo9EbbQ0SWKuPuCdc6X18pccqd0H+01Id7AETTdlKFiUqhDj0xJDocbaO56zRc59
+ ZkOC1EtBR/sAbYG5pFd9CRJcrlG+rB0q8sCBAnhI2XLsqQ5HK7fciOQKCeqiIUJiiGAXNG
+ IStrr5XDxZrlyY7wBXG1UjcFwDuWNdqT/OTg0iVsPkedxInUT6yn0BnFG3yVxQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 08/24] drm/connector: Drop redundant hdmi
- supported_formats field
+Subject: Re: [PATCH v3 11/24] drm/connector: Fix comment in
+ drmm_connector_hdmi_init()
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -43,15 +43,12 @@ Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Diederik de Haas <diederik@cknow-tech.com>, 
- =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
- Igor Paunovic <royalnet026@gmail.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-8-3e838d2231b2@collabora.com>
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-8-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
 Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056174.816964.16834606539047896529.b4-review@b4>
+Message-Id: <179753056176.816964.2875101421285055443.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -72,14 +69,14 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 15:08:41 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
-> Now that all users migrated to the new drmm_connector_hdmi_init()
-> signature, supported_formats is provided through struct
-> drm_connector_hdmi_funcs, a reference to which is already stored in
-> drm_connector_hdmi.
+On Thu, 17 Dec 2026 15:08:44 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> The comment related to the computation of maximum TMDS character rate
+> refers to a non-existent caps->max_tmds_char_rate, a left-over from the
+> early stages of development.
 > 
-> Drop the redundant field from drm_connector_hdmi and point its users to
-> hdmi.funcs->supported_formats instead.
+> Update the statement to reference hdmi_funcs->supported_tmds_char_rate.
+> While at it, replace the incorrect "determinate" with "determine" in the
+> same comment block.
 > 
 > [...]
 
