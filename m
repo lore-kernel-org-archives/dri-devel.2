@@ -2,53 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB2606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1260A606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V7ttfTOl
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I7a3WX5h
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B96011304E;
-	Thu, 17 Dec 2026 13:10:18 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC603113031
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:08:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797512933;
- bh=J18UI5Rs5WXDmkkS3HqZxVQQfgdvcJ4lqlqAnjvlwxs=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=V7ttfTOlAk6AmzKtEQqesKTKkEGTxnOiRbNgz+tA4Yk4h94KPpJJ0bYSP3uTcp5KS
- b5oF2nAuCNjiqjzK+z1n/E4sI6SLGHKXf+/hEv2f6SttQO2sJ+sFB32HP6F7IIL44m
- EtX7I+c1kn9yxwWHJvT3wYPVulo86J/dzcoFt8fHFAKJ/z8Kb55Q9DM0FLR7Uv3vYG
- /NgtOqX7EnaEwHjcectLb1aqxMifCZjuJfHGq0VYl3CwbL6IUFdQLAerqBKhaJth6J
- Cex35DTtQqu9WjUQVqobO23yzdldVmZetaoLGmJ52VVSrj1ZEW9+dbHcYHya/D8DwU
- Kjj6bIknuW05g==
-Received: from localhost (unknown [100.64.0.241])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 5D3E417E116D;
- Thu, 17 Dec 2026 14:08:53 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:48 +0200
-Subject: [PATCH v3 15/24] drm/tests: connector: Add HDMI max_tmds_char_rate
- init coverage
+	by gabe.freedesktop.org (Postfix) with ESMTP id 77E21113053;
+	Thu, 17 Dec 2026 13:13:11 +0000 (UTC)
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
+ [210.118.77.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3318E113053
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:13:05 +0000 (UTC)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261217131303euoutp027d623da8f9cd4e4289f4163fd1ab31f7~yDLeNwINX2956829568euoutp02s
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:13:03 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261217131303euoutp027d623da8f9cd4e4289f4163fd1ab31f7~yDLeNwINX2956829568euoutp02s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1797513183;
+ bh=i1oFa74CrT3ZUSlIfEIw/xdq3YOqSuONcOFEKNB9YG0=;
+ h=From:To:Cc:Subject:Date:References:From;
+ b=I7a3WX5hChhqHHSsX3E6uLRY+j+1iqUdSM9PQAjetqQ/hPCrlfikkryzITgJyx1Hx
+ wZ87x962kdVftjO7ntHLiQBPgB5pi+SiVUh2c+C+oSdfKzVbSIi6VGKas4EwMAMMhN
+ 00RTa5TxwqEIntu0ontzM1vy7Sccsp1XVlZLFlzg=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+ eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3~yDLd3funR0914409144eucas1p1g;
+ Thu, 17 Dec 2026 13:13:03 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+ eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217131302eusmtip281150eb3479cec29cf3591060463f488~yDLdR0UCh1186211862eusmtip2t;
+ Thu, 17 Dec 2026 13:13:02 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Inki Dae
+ <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, Andrzej
+ Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
+ Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Maxime Ripard <mripard@kernel.org>
+Subject: [PATCH] drm/exynos: dsi: Add the component from the DSI host attach
+ hook
+Date: Thu, 17 Dec 2026 14:12:56 +0100
+Message-ID: <20261217131257.2270956-1-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-15-3e838d2231b2@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
-To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+X-RootMTR: 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3
+References: <CGME20261217131303eucas1p19a84797d9a6af68252b8237f66d09be3@eucas1p1.samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,265 +68,183 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add KUnit tests for the new drmm_connector_hdmi_init() extension, which
-infers the connector's max_tmds_char_rate from the HDMI specification
-version advertised by the driver, for every known version.  Also
-validate a driver-capped max_tmds_char_rate against the version-inferred
-limit: override below, accept at, reject above, reject when no version
-is advertised.  Additionally, make sure an HDMI 2.0 connector capped at
-the HDMI 1.3 limit is still reported as scrambling capable.
+Register the MIPI-DSI host from the probe function and add the component
+to the DRM master only once a downstream panel or bridge has attached to
+the host, as described in the "special care dsi" section of drm_bridge.c
+and done by vc4_dsi. The bind hook then initializes the encoder and
+attaches the whole bridge chain, so the downstream device is always known
+and attached before the DRM device is registered.
 
-Since HDMI_VERSION_2_0 requires scrambler callbacks to be provided, add
-a dummy_hdmi_funcs_scrambler instance for tests that initialize HDMI 2.0
-connectors.
+Until now the host was registered from the bind hook and the bridge chain
+was attached from the host attach hook, which runs whenever the
+downstream device probes, for example when its module gets loaded. That
+could happen at any point after the bind, including between the creation
+of the initial KMS state and drm_dev_register(). Together with the panel
+bridge only creating the connector state if the DRM device is already
+registered, this left the connector without a state.
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+The DSI parameters are now stored in the host attach hook, before the
+component can be bound. The hotplug event sent from attach and detach is
+not needed any more: removing the downstream device removes the component
+and with it the DRM device.
+
+This changes when the Exynos DRM device is created: it now waits for the
+downstream device of every enabled DSI host to attach, so a missing panel
+driver delays or prevents the whole device, including other outputs such
+as HDMI.
+
+Suggested-by: Maxime Ripard <mripard@kernel.org>
+Link: https://lore.kernel.org/all/ax_zOgxXKQbFDkx4@houat/
+Closes: https://lore.kernel.org/all/20261210142645.374219-1-m.szyprowski@samsung.com/
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- drivers/gpu/drm/tests/drm_connector_test.c | 207 +++++++++++++++++++++++++++++
- 1 file changed, 207 insertions(+)
+This patch has been developed with an aid of LLM under my supervision.
+It has been tested on real Trats, Trats2, Arndale and TM2e boards.
 
-diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
-index 591557c4a8bb..698706fca5db 100644
---- a/drivers/gpu/drm/tests/drm_connector_test.c
-+++ b/drivers/gpu/drm/tests/drm_connector_test.c
-@@ -54,6 +54,34 @@ static const struct drm_connector_hdmi_funcs dummy_hdmi_funcs = {
- 	},
+Best regards
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+---
+ drivers/gpu/drm/exynos/exynos_drm_dsi.c | 85 ++++++++++++-------------
+ 1 file changed, 41 insertions(+), 44 deletions(-)
+
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_dsi.c b/drivers/gpu/drm/exynos/exynos_drm_dsi.c
+index b4d06cac20cb..55eb95c3c65a 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_dsi.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_dsi.c
+@@ -37,44 +37,6 @@ static irqreturn_t exynos_dsi_te_irq_handler(struct samsung_dsim *dsim)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int exynos_dsi_host_attach(struct samsung_dsim *dsim,
+-				  struct mipi_dsi_device *device)
+-{
+-	struct exynos_dsi *dsi = dsim->priv;
+-	struct drm_encoder *encoder = &dsi->encoder;
+-	struct drm_device *drm = encoder->dev;
+-
+-	drm_bridge_attach(encoder, &dsim->bridge,
+-			  list_first_entry_or_null(&encoder->bridge_chain,
+-						   struct drm_bridge,
+-						   chain_node), 0);
+-
+-	mutex_lock(&drm->mode_config.mutex);
+-
+-	dsim->lanes = device->lanes;
+-	dsim->format = device->format;
+-	dsim->mode_flags = device->mode_flags;
+-	exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_LCD)->i80_mode =
+-			!(dsim->mode_flags & MIPI_DSI_MODE_VIDEO);
+-
+-	mutex_unlock(&drm->mode_config.mutex);
+-
+-	if (drm->mode_config.poll_enabled)
+-		drm_kms_helper_hotplug_event(drm);
+-
+-	return 0;
+-}
+-
+-static void exynos_dsi_host_detach(struct samsung_dsim *dsim,
+-				   struct mipi_dsi_device *device)
+-{
+-	struct exynos_dsi *dsi = dsim->priv;
+-	struct drm_device *drm = dsi->encoder.dev;
+-
+-	if (drm->mode_config.poll_enabled)
+-		drm_kms_helper_hotplug_event(drm);
+-}
+-
+ static int exynos_dsi_bind(struct device *dev, struct device *master, void *data)
+ {
+ 	struct samsung_dsim *dsim = dev_get_drvdata(dev);
+@@ -90,9 +52,29 @@ static int exynos_dsi_bind(struct device *dev, struct device *master, void *data
+ 
+ 	ret = exynos_drm_set_possible_crtcs(encoder, EXYNOS_DISPLAY_TYPE_LCD);
+ 	if (ret < 0)
+-		return ret;
++		goto err_encoder_cleanup;
+ 
+-	return mipi_dsi_host_register(&dsim->dsi_host);
++	exynos_drm_crtc_get_by_type(drm_dev, EXYNOS_DISPLAY_TYPE_LCD)->i80_mode =
++			!(dsim->mode_flags & MIPI_DSI_MODE_VIDEO);
++
++	/*
++	 * The component is added only once the downstream panel or bridge is
++	 * attached to the DSI host, so the whole bridge chain can be attached
++	 * here.
++	 */
++	ret = drm_bridge_attach(encoder, &dsim->bridge,
++				list_first_entry_or_null(&encoder->bridge_chain,
++							 struct drm_bridge,
++							 chain_node), 0);
++	if (ret)
++		goto err_encoder_cleanup;
++
++	return 0;
++
++err_encoder_cleanup:
++	drm_encoder_cleanup(encoder);
++
++	return ret;
+ }
+ 
+ static void exynos_dsi_unbind(struct device *dev, struct device *master, void *data)
+@@ -100,8 +82,6 @@ static void exynos_dsi_unbind(struct device *dev, struct device *master, void *d
+ 	struct samsung_dsim *dsim = dev_get_drvdata(dev);
+ 
+ 	dsim->bridge.funcs->atomic_disable(&dsim->bridge, NULL);
+-
+-	mipi_dsi_host_unregister(&dsim->dsi_host);
+ }
+ 
+ static const struct component_ops exynos_dsi_component_ops = {
+@@ -109,6 +89,23 @@ static const struct component_ops exynos_dsi_component_ops = {
+ 	.unbind	= exynos_dsi_unbind,
  };
  
-+static int accept_scrambler_enable(struct drm_connector *connector)
++static int exynos_dsi_host_attach(struct samsung_dsim *dsim,
++				  struct mipi_dsi_device *device)
 +{
-+	return 0;
++	/* The DSI parameters have to be known when the component gets bound. */
++	dsim->lanes = device->lanes;
++	dsim->format = device->format;
++	dsim->mode_flags = device->mode_flags;
++
++	return component_add(dsim->dev, &exynos_dsi_component_ops);
 +}
 +
-+static int accept_scrambler_disable(struct drm_connector *connector)
++static void exynos_dsi_host_detach(struct samsung_dsim *dsim,
++				   struct mipi_dsi_device *device)
 +{
-+	return 0;
++	component_del(dsim->dev, &exynos_dsi_component_ops);
 +}
 +
-+static const struct drm_connector_hdmi_funcs dummy_hdmi_funcs_scrambler = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_2_0,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
-+	.scrambler_enable = accept_scrambler_enable,
-+	.scrambler_disable = accept_scrambler_disable,
-+	.avi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+	.hdmi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+};
-+
- static const struct drm_connector_funcs dummy_funcs = {
- 	.atomic_create_state	= drm_atomic_helper_connector_create_state,
- 	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
-@@ -1229,6 +1257,178 @@ KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_type_invalid,
- 		  drm_connector_hdmi_init_type_invalid_tests,
- 		  drm_connector_hdmi_init_type_desc);
+ static int exynos_dsi_register_host(struct samsung_dsim *dsim)
+ {
+ 	struct exynos_dsi *dsi;
+@@ -120,12 +117,12 @@ static int exynos_dsi_register_host(struct samsung_dsim *dsim)
+ 	dsim->priv = dsi;
+ 	dsim->bridge.pre_enable_prev_first = true;
  
-+/*
-+ * Test that the registration of an HDMI connector without an explicit max TMDS
-+ * character rate being provided succeeds, and the connector limit is inferred
-+ * from the advertised HDMI specification version.
-+ */
-+struct drm_connector_hdmi_init_max_tmds_rate_inferred_case {
-+	const char *desc;
-+	enum hdmi_version ver;
-+	unsigned long long expected;
-+};
-+
-+static void drm_test_connector_hdmi_init_max_tmds_rate_inferred(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	const struct drm_connector_hdmi_init_max_tmds_rate_inferred_case *params =
-+		test->param_value;
-+	int ret;
-+
-+	priv->hdmi_funcs = params->ver < HDMI_VERSION_2_0 ?
-+				dummy_hdmi_funcs : dummy_hdmi_funcs_scrambler;
-+	priv->hdmi_funcs.supported_hdmi_ver = params->ver;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			params->expected);
-+}
-+
-+static const struct drm_connector_hdmi_init_max_tmds_rate_inferred_case
-+drm_connector_hdmi_init_max_tmds_rate_inferred_tests[] = {
-+	{ "unknown",	HDMI_VERSION_UNKNOWN,	0 },
-+	{ "1.0",	HDMI_VERSION_1_0,	HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "1.1",	HDMI_VERSION_1_1,	HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "1.2",	HDMI_VERSION_1_2,	HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "1.3",	HDMI_VERSION_1_3,	HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "1.4",	HDMI_VERSION_1_4,	HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "2.0",	HDMI_VERSION_2_0,	HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "2.1",	HDMI_VERSION_2_1,	HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ },
-+	{ "2.2",	HDMI_VERSION_2_2,	HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ },
-+};
-+
-+static void drm_connector_hdmi_init_max_tmds_rate_inferred_desc(
-+	const struct drm_connector_hdmi_init_max_tmds_rate_inferred_case *t,
-+	char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_max_tmds_rate_inferred,
-+		  drm_connector_hdmi_init_max_tmds_rate_inferred_tests,
-+		  drm_connector_hdmi_init_max_tmds_rate_inferred_desc);
-+
-+/*
-+ * Test that the registration of an HDMI connector providing a max TMDS
-+ * character rate strictly below the version-inferred limit succeeds, and
-+ * the connector limit is overridden.
-+ */
-+static void drm_test_connector_hdmi_init_max_tmds_rate_override(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs;
-+	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_4;
-+	priv->hdmi_funcs.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI 2.0 connector capping its max TMDS
-+ * character rate at the HDMI 1.3 limit succeeds, and the connector limit is
-+ * overridden while the scrambling capability is still reported.
-+ */
-+static void drm_test_connector_hdmi_init_max_tmds_rate_override_hdmi20(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
-+	priv->hdmi_funcs.supported_tmds_char_rate = HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector providing a max TMDS
-+ * character rate equal to the version-inferred limit succeeds.
-+ */
-+static void drm_test_connector_hdmi_init_max_tmds_rate_at_limit(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs;
-+	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_2;
-+	priv->hdmi_funcs.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
-+			HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector providing a max TMDS
-+ * character rate that exceeds the limit inferred from the advertised HDMI
-+ * specification version fails.
-+ */
-+static void drm_test_connector_hdmi_init_max_tmds_rate_off_limit(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs;
-+	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_2;
-+	priv->hdmi_funcs.supported_tmds_char_rate = HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector providing a non-zero max
-+ * TMDS character rate without an HDMI specification version fails, as the
-+ * version-inferred limit defaults to zero and any positive override would
-+ * exceed it.
-+ */
-+static void drm_test_connector_hdmi_init_max_tmds_rate_no_version(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs;
-+	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_UNKNOWN;
-+	priv->hdmi_funcs.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
- static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_valid),
- 	KUNIT_CASE(drm_test_connector_hdmi_init_bpc_8),
-@@ -1254,6 +1454,13 @@ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 			 drm_connector_hdmi_init_type_valid_gen_params),
- 	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_type_invalid,
- 			 drm_connector_hdmi_init_type_invalid_gen_params),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_max_tmds_rate_inferred,
-+			 drm_connector_hdmi_init_max_tmds_rate_inferred_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_override),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_override_hdmi20),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_at_limit),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_off_limit),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_no_version),
- 	{ }
- };
+-	return component_add(dsim->dev, &exynos_dsi_component_ops);
++	return mipi_dsi_host_register(&dsim->dsi_host);
+ }
  
-
+ static void exynos_dsi_unregister_host(struct samsung_dsim *dsim)
+ {
+-	component_del(dsim->dev, &exynos_dsi_component_ops);
++	mipi_dsi_host_unregister(&dsim->dsi_host);
+ }
+ 
+ static const struct samsung_dsim_host_ops exynos_dsi_exynos_host_ops = {
 -- 
-2.56.0
+2.43.0
 
