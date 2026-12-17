@@ -2,134 +2,145 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17B5606A69C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F557606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0z2Clcj
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xnn+ASKV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SM6g9crs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56AD610EA6E;
-	Thu, 17 Dec 2026 09:10:21 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012068.outbound.protection.outlook.com [52.101.53.68])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 670CB112E3E
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:10:15 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fxel+I4AYkD6f5QXRGzJrpq8lDCtnpHnwraGOE6Vv8ZlyzPYtDZRZgSD04X+vkPywb//bHj0HUTgtsCafHSgnxMOrOCyqP5PLJd1HV9GAi5MT1hniB/b6Du2SGdzry16wARf475nrIfQayD9oO5aS7t2r8fzG6Svs/RBVtHVLqMLrrbxbhkRbC3hl0INON741zmEZIEGaGuu/DFRykarLi9vqihS9tOdbrHFSizg01KAKTsdX7JPnRtual0591URGLgl2U4L7DMbYd0uUpirR5FcF+6d8Gq5SzgHsRD605/UbVlRWoyR5FrlnmGt32pXG9bH93GDcOWeHW43MhhWLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
- b=JpB5Vbt3I6lpHlYnEg/a4h/D7pPbxNmv+QrLlQz3cUik+0Z5aNnBnWAeYrD2CYDxqgdjqUSf+BnOve87ptdmZ+8tAsduXvsBmuXbw8YMmwcS+NfOSMUd3c1CNaZ00iZebrG14t9H79DHeWW0zze2bRxeRKEGUwpt60HJbvWXDibC3HN0z/hMPWUdzA73S1QgYBYoXItW/ZuHqakAed7kFIgB8AyvvHvhQL4yFCV/LLRmZamv8cnHyw8gYb60urdWSdAw7kPsTQgNMWXqPN960WP9i5XcYw/CBFIGrwj4IWf2aADmWzkEltCMVrlldqmIKwAGr5VY7XcqBubaglosgA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
- b=T0z2ClcjD20WJARI442MrnN1L5VcmBe3lGsAIQkSznaDL9GIPbUjXjF4ORuuFDVOL7ynN8Wn3ZXSTqyN8D35+soICQkAsVXJemsmP6u19wyvb3USfWQViMjkr6qPU28pCwjRR6vT1llkEL0+92DdEppsNM9ewwygp9wN1vK53U4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS7PR12MB8370.namprd12.prod.outlook.com (2603:10b6:8:eb::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 09:10:11 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 09:10:11 +0000
-Message-ID: <b5114247-0b80-499a-9980-420d931fcda1@amd.com>
-Date: Thu, 17 Dec 2026 10:10:02 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0162.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ba::16) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DC58610E129;
+	Thu, 17 Dec 2026 09:16:16 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F5D110E129
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:16:05 +0000 (UTC)
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BH7c6FC4071363
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:16:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ ZWqx5DlxCQ0LV6FdV06qp/LDb+kC1lowW3BZVfrSpsc=; b=Xnn+ASKV+fF7AccL
+ t7ybd5yAiJlpGnGqirMldRNh+JUElBSjhbMz2vQq8Wuz7pfy/cRkeIVplU2SKDd9
+ fPw61Rklm7/I4qgfJAk3ceEhVDTw9X+aP9Rt3dNFMzYZf8I5546fyY0LwfDJpCtX
+ Fv2nhT5P9R55ulE6dosRM9+UbwXZoOgrpJfikGGNsueRfRrriXtpb1bD48lARFu9
+ FdohJFuIzeBnZ6wxCvIJE+wfcDhtu4ItngO7i+KgoLZOymskSW443lRiiYq9YBb6
+ ++lVF9gsEsTKIjJ1i7fmOLK7aSEkAAds15Bv7vIek7EHzgu2A9cI2X+9iHW+F8X3
+ pR2qsg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h48bj-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:16:04 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-94e8dbc494bso14568285a.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 01:16:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797498964; x=1798103764;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=ZWqx5DlxCQ0LV6FdV06qp/LDb+kC1lowW3BZVfrSpsc=;
+ b=SM6g9crsXsem4PD6v5c0FpgJJgU1fbHoJl85frq6YUBgnT8dScSPpEA9+VprZ1q/rX
+ Oi6baSdWt6f8HOal0CirYsar9wcsdKycw8Az148so3lF9tUVHh41SQko2MK5QWhYg4A3
+ GWsizEP16UyYcVbwEhH/Te/2giMKB9GfdpeuQb0TF0HuchWuolKL+grULxI/8uUai9rg
+ FKZSC8wTvVNnz+ElzUAWFxs+1VUfFrAkbuxanQ1y1PXACHnRUO6mtZzBaklWfnYxLSVq
+ xqw61vXDBNB4sOxlq/SKVnFhWQYYUFFL3fq6TlTNoG30vEQ+q3Vo01EYeCTcgx2AHR2G
+ QOFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797498964; x=1798103764;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ZWqx5DlxCQ0LV6FdV06qp/LDb+kC1lowW3BZVfrSpsc=;
+ b=Pr67IiLLq8T/qFUJOFZ54uBL3zmm7p7MFY7dwD0D8c2u/WrficD9FRHyeAiL4xzia3
+ 4KPJprUYKlEeq0g2/S00ZSk4Jmxj7+c9ZCWqFSe372kHLrsSql3IJh0XIgG9mEMnEPjx
+ Tb/c1NP7j8+W4UFShGYbxvhofSOHfZc77m59iJhC8KT//yFoqCaHhYJ3QFw79/I4YlSE
+ 3N7kcjENLieWxq8eDleHQ4ttFs7gLayXoE+e7aq2h5HIArJDPylPWHz9mUXkc7jra/Fm
+ ZsnNRUK98ZUOjUivnjm38T9BWG6YdqzSQSSssTTBj89NNzwDYgT31l1FbQX7O17z5Sq9
+ KKAw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFRpGJVwoymsHgHdZ84U6/2QKdV/RMbjL/MvBMgWKfT9lXI+4cTuqNUU/HOWXYH871nTU0rTm2Din4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGTq1FIxvVkWJ7l9nJgndEnqz3OM0lXUVMpQxfZHQN/62u5PYSF
+ xHYOFO2d9R1N6G035qosMmAhmFBq4nm9m4o6AXPQEh628rySRnYpU87dFtOXC0Km6x4ewRCeU9t
+ jrgeMAdsgeDyJwZl/zYnNga1gAUtXg3HJ5sOOmtS53LaGTPIPUPJvJbdHz4YbQG5eeblCb2c=
+X-Gm-Gg: AZFdTZctVdSjcoWd+EmXeAg2HAA5vBRkhCTuw7f9SP3T1hOMYHXyigjmaD9MaFwkDXL
+ YwGhrB6fkR3heZ9SeqrpU3ZYuba9MezAacUSz4VK8I4lz9QKP0M6yog+EnolV/yYo30bJdJ23Jg
+ rw+ev6Av71z4aY6QxCPJ9YHRPuruL9XbAkmF5aRiyfT45kXtFIh25rsWlTbgmDRYK5era/v5WVv
+ spDQZI46lyZjDzQQ11zZNR9qNWjyUzBObEjh0okyZAfV0RwvPboZkxJV1IQJvUi4ZSI0G9+nyi3
+ FrGNdLJkDZaKl2ILx9NHiJB6qwuF45/mV/bIFW0IgQ2IFk2BQyYdpb8iXGEuVLXlXHn0IJpRuHI
+ /uwRuT9CjcRPfHBTqwhfXUq7OEBlPouUc6sJP6TFTN7azNlZDAjqzJHKBUBhwwK0iRBXYlTpo+9
+ 8YM+/+sw==
+X-Received: by 2002:a05:620a:9534:b0:94c:b6e3:da79 with SMTP id
+ af79cd13be357-94f0b74d002mr204676685a.0.1797498963807; 
+ Thu, 17 Dec 2026 01:16:03 -0800 (PST)
+X-Received: by 2002:a05:620a:9534:b0:94c:b6e3:da79 with SMTP id
+ af79cd13be357-94f0b74d002mr204672685a.0.1797498963336; 
+ Thu, 17 Dec 2026 01:16:03 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c5670eb1bd9sm158138866b.42.2026.12.17.01.15.59
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 17 Dec 2026 01:16:02 -0800 (PST)
+Message-ID: <315cf618-b544-4cfa-96e1-9426141514be@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:15:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB8370:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|366016|23010399003|56012099006|11063799006|261009223027099003|6133799003|13003099007|22082099003|18002099003|261026140227099003|261102130727099003|261022075727099003|261022115727099003|261026130827099003|261022113327099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261021135927099003|261021130227099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: HnvdPU7dNi1ggLC98hE2Rakhe4LJEa0TP4bDF+l6mq3CED7JvCBGhZPL6sxByshnJsfNCUxJ0OfGjdgejdtkVOhb5KCp26+xUg2RKUGwSXPNz4swP0wIRipKHWOr++Ieq4uFIjxe6p00sX3v6JHmCf1EjpF1A5+Jzt0T6DH/J5JlV9VTBZpl67c2eBw4giQoENjgw7giqdFfQUvnpo8TFGQKbbCh4Z+qAf1+vOmdo8PPUpQN7b6/cXK6Q8H8zlrN6/ilS4u0uKxQc6cpnJXJ+QMga5HjgFu78OOukBj5bj7R6AzFDNbstKWIDX8E7znJzejS87/1V4xm1XGXMQ06Fu/JpprcYZ4TLI4jqTQxb4IoIgt/MuPqkISMNrSILMDdOCaEwGomTHFt6Wfns9qJnrv/cfwzw3DVjnHOVp8Fspa/RNBN82ynWz9UtZ6m6fCAIBEQHixj/cQCXLJCXSCqxHWXe9xK7bKhAPXTryAvZxUCsKOZeLsFVqoM/q5j5ZY5uQpnvsH5OKRjy/dzVAJA1NG5J12bEwVzIUGc0bwx5k/lSlqvJzmbBLu8dhFTUX2MZRWVEp5fGJ8PXL9X84DszxBAtTTfLAl0MGiRXDCY5eM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(261009223027099003)(6133799003)(13003099007)(22082099003)(18002099003)(261026140227099003)(261102130727099003)(261022075727099003)(261022115727099003)(261026130827099003)(261022113327099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261021130227099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TlVVVzJxMjJLT3QwYkJTN3ZtNWdPV2NnMzZjMzJJRkZ4QjlsL3krL1JHbWZz?=
- =?utf-8?B?Slpwc1g2V1BmcXllY29rdDAySU9CdDVvaHU4bWlVbjd1dUM5d3FtR3VuajlN?=
- =?utf-8?B?eTJWdzdCTnNWNXpSNnBkb2s3Sis4c01QNGFqbU44cnBablcrbkhjS2Z4WFM0?=
- =?utf-8?B?REpZRVBEY1J5M2N5QUpiQUtyaXlTRXZsOUN5VTV6VGd3eUhFOER6bkJBaTlW?=
- =?utf-8?B?V0Z3Zy9JMTdFT2t3d2VxTlJ4amE2Tlg1akhSQ2lMNWxsRzNPdCtBanZhSWRu?=
- =?utf-8?B?clUyN3NJdU9RVHE3WUM5ZzJMa1dTUlM0elZYY0NGaTNxMHB5TnQwQlVWRi9n?=
- =?utf-8?B?V01kdkMwK3ZBeUs0eDNJZGZ1a0hVT3U2WkFKSG5XM3F2RFpmRzJLaUxGeWgz?=
- =?utf-8?B?Y2VqdFA5UHlkZU9tQWk0L0dLdmhtUnllOXVETUNOdUoza1laRlBHdlFOS0hq?=
- =?utf-8?B?RHNLSHE2YjBSemJNTE9wUVhncmNZRVd3clBRSGh3TjJrSGgvbkkvcWFlZXBo?=
- =?utf-8?B?c1EycDMrdk9PUi9LMk5wMkt0N05iV2JObCtRcnpRT2JrR29lOWt1WGNQOVN0?=
- =?utf-8?B?NWR5bTdhVFBxUEh2VVdQSk1vbURYWHREcFFMTUlrVjFDaUd0NW55amxmV2Zq?=
- =?utf-8?B?NjBaTEVuUWlUWmM3aHljZkpRb2FWeG5HUnJIQmRJODBiNVRKcEZ0eGJyUkov?=
- =?utf-8?B?ZDFSU25GcEVtdCtnYXpnUE1NaWpRRkR3NlJLb0k2QkpRVHFiT2hmakgzVHFO?=
- =?utf-8?B?RkM1MTBhMk9mOTMxc3JWcEJ1L05kSlNKb0xuWjBnNkR4ZGNuR0pUaW9jYU8y?=
- =?utf-8?B?QnJ2a0FWeGpiZVlkR2JPRVBMMU1ocms4V1JsZjlyQzB4bUlBR2RucklaenBT?=
- =?utf-8?B?QXRwMU0zcGFueTZqYVlJejhXUnhiS0VNbTNCZkwxSDlidFkwZ25nbVpGN1Vs?=
- =?utf-8?B?T2JVZE9FL0g5NWNtNDI4RWYvS3kwT3c2TkdJakdGZzRoMHVCUzdtNm5KWTV0?=
- =?utf-8?B?QklPM0l5Q2djNjEwYjQxMUZoS0xFcWwxNXRDQTFUQnBJTzZNbm8rblJQS1h0?=
- =?utf-8?B?QnRlS2NWT0ljY04rKzI5enVkVjVuOHlrcUUxQ1gxdEo3cDJJTE1hbFQ5WkhJ?=
- =?utf-8?B?ZUVITS9GR3ZDL3ozZ0pVOUVFREVITDhPandkWWE3RzRsS0NxdGdjaU9WU1VM?=
- =?utf-8?B?ZU4wRmhjOEZuYjFuVU5Ia01sYkdkOXN1dThVSjFXRUFHcmJLOXAvMVpRaTdT?=
- =?utf-8?B?V0hqZitvNzR5c0NtN3poQXlkZkxPMWQzOUVObTFVWEoxWlduamRXNDE5cGx6?=
- =?utf-8?B?eFlQN0w3UE9Qb240TFBjb1ZwUEhxTnlOcDFpREZudFZNdGFsSC9tMmM5d1Rl?=
- =?utf-8?B?aWowYXlPaHFpL0lJSTFEWXZJTkRGYk1UVUtjbThuTis5Y09QQlFlMUxvWmJ4?=
- =?utf-8?B?a3Uzd1Z3WFNsWFp0bmNHeDYwdENUaDFEcHVIYnl0WmVPdm9LR3dmZzZGQjJN?=
- =?utf-8?B?bXRLaVlUWEMwYkt5R0pvV3NOVVUzZ3YvWjdNYkFteFVzK3BaMzJ1SFU0KzJT?=
- =?utf-8?B?T2h4eURwUGVrN0M4SzJVRHJnSk9OSUduOFl3R3B4SFQ5LzZPM0M3ejZ2N1d1?=
- =?utf-8?B?NWdmY1NEam9OWlZhMW1FbVRYdnRBNjhtZ3EvZkcvK1g5TWVkVjNQclVLYWZW?=
- =?utf-8?B?TFpEa0o0dXJzRVNDV29qS3pIWTBDNmxPc2NUaGNqYnJIS0NxY0JjZ3FqNTYy?=
- =?utf-8?B?Qk55bW5SSjZVQ2NYMnBUTW5MVzQxSU1ZUGIzaVpLMzdBdXVqMDF2VFpaZWtX?=
- =?utf-8?B?YjBYWnQrTi9VeGFSaXpCKzlTR0JheFBCSU9OZTFvMHorZ21UQWRDVjBPRTBB?=
- =?utf-8?B?V3VTaVNQT3B1NDFkcmVIRHI4eXRzYUc0aFoyR3hueEhlaUFSY2xrY3FVcWdQ?=
- =?utf-8?B?OVIrNmpHOUVLNEdDbkZidkhxTkt2VWhweWpoMWkzSTNLc3daYlJaN2t5ZDZN?=
- =?utf-8?B?NTVkdjQ5YWtrcVc4Sm1TN3B3WkFHcFNBSlJvd2poTDJvVFFoOFJYbGFpUlVT?=
- =?utf-8?B?VllRRWhlZVN1MnV6MFhpZ1M1K2VmRk1QdW5LODMxYm9WS0RBU29BaG5vdDFW?=
- =?utf-8?B?cGFzY21EOWc4UEVWTFpCOThDWnlXTUp0Q2txUVFBa0J0S2o5NVNYdGp5TVh6?=
- =?utf-8?B?NTBkd1ppMEVPQ25HbStJbDFwaHM1YkJabVluREhtNlFpajNkM0MvOWFJUktO?=
- =?utf-8?B?NVphR0ZseWgrM1VkNWtWSitGNXdSdk1XTW9RVHVKOUV3dW9RdVFWeHhJOGFj?=
- =?utf-8?Q?4ycSOnxNe2dRFWvQE7?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:10:11.3206 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3/OxCPlyTRVyzfcdnqCv2ptZ3JpSAe+bu07+0IxXYRzFcPb6CAJum/S+E4RzhUrs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8370
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/5] drm/msm/a6xx: Read the PDC resource addresses from
+ cmd-db
+To: patches@brar.si, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
+ <20261216-adreno-a620-v5-2-7c05c2aee974@brar.si>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261216-adreno-a620-v5-2-7c05c2aee974@brar.si>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNiBTYWx0ZWRfXwTqze80cBgXR
+ dZynhJR+NVGyrcLyCwrTvqvaz+5NxyA5ly+eCSsmTxbJGAvoyMZJ8Aw3sOqitkmycHLiel/U0O6
+ 3zOK1d6Ip0fIQwjFlMDbAsspVrW/62qY/3UrLzQjWOzfZ2n4XvNdZX8bSCPofble7vHbsEAo5+o
+ ab7Vy4NKobkUB0JhAnB9zFs5q1PPKKVQPSODODxgBnDO1qBwe1g6r2cLZT0m0Ic6WJxzKAW+fab
+ bIfbB/tPIq3flw1hVuyV+SjbFhcTtlEjfDBclhi1HgFmW/cQF7D6ZDAslhrQS9vrPthwoNnn4uZ
+ RHkuGEDcdVCVp1cCt3AjUN13y/vnDzgRyCje4USofrvlBO8547jYS+QrsEUWMspQUlIJ4T6CcU7
+ jStAW8hP7AfY3T8AoNmKJxrF3J54JiF/kX95+h3y6HZKfDu+7UQMVSs7D+9qo7xMWcxgamCN0wq
+ 9N7IU9o1O2NfqqKUDIw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNiBTYWx0ZWRfX1lQCGYWBK7Ef
+ HOrKS8i1raltPtDoAuYwwwc8n2Rf2Ng+nUPkjp3kEdV1VSmbnrHLv0xCyE3k92oxf5RDqqx7GiF
+ GFaHeZZ2f6AIQcKovT+u1uVzIyBMv3g=
+X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b23a854 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=VU_ZnAhXrbLeQt2rDNYA:9 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-ORIG-GUID: fs5SsNXneX0NySRhxoG7VZE4Ju06U7zF
+X-Proofpoint-GUID: fs5SsNXneX0NySRhxoG7VZE4Ju06U7zF
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
+ adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170036
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,172 +152,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 19:11, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-> checking that its caller may write to them. udmabuf and a writable
-> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-> checks that the file is open for writing, and iommufd ignores the write
-> seals.
+On 12/16/26 4:48 PM, Ishu Brar via B4 Relay wrote:
+> From: Ishu Brar <patches@brar.si>
 > 
-> Treat every pin as a write and apply the checks of a new shared writable
-> mapping: EACCES if the file is not open for reading and writing or is
-> append-only, EPERM if it is sealed against writing. i_mmap_writable
-> stays raised for the duration of the call, so F_SEAL_WRITE cannot be
-> added before the folios are pinned. After that, memfd_add_seals() sees
-> the pins.
+> The GMU PDC sequence is programmed with the RPMh addresses of the xo, mx
+> and cx resources, which are hardcoded per platform. Read them from
+> cmd-db by name instead, as the downstream kgsl driver does. The PDC is
+> not programmed (an error is printed) if cmd-db lacks any of them, and
+> the GMU bind is deferred until cmd-db is ready.
 > 
-> udmabuf exports a dma-buf that its importers may write, and already
-> refuses write-sealed memfds. For iommufd, a read-only
-> IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
-> append-only or is write-sealed now fails too.
+> No functional change is intended: cmd-db holds the same addresses as
+> the hardcoded values.
 > 
-> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-> its own references to hand the contents to the next kernel and never
-> writes through them.
-> 
-> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-> there, where Jason Gunthorpe asked for the check to live in
-> memfd_pin_folios(). David Hildenbrand and Christian König asked for
-> every pin to count as a write.
-> 
-> The udmabuf case was found with the AI coding assistant Claude, which
-> was also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Suggested-by: Christian König <christian.koenig@amd.com>
-> Cc: stable@vger.kernel.org # 6.11.x
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-
-I'm seriously not an expert for this code, so I don't think I can judge the correctness of this change.
-
-But feel free to add:
-
-Acked-by: Christian König <christian.koenig@amd.com>
-
-Regards,
-Christian.
-
+> Signed-off-by: Ishu Brar <patches@brar.si>
 > ---
-> v3:
-> - no flag: every pin is checked as a write, so udmabuf, iommufd and
->   include/linux/mm.h are unchanged (Christian, David)
-> - EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
->   file not open for reading
-> - argument checks run first (Sashiko)
-> - v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
-> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
-> 
-> Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
-> is not open for writing, is append-only or is write-sealed. QEMU's
-> iommufd backend maps every shared, fd-backed RAM block with
-> IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
-> with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
-> would fail to map its devices. If that has to keep working, I'll bring
-> back v2's flag.
-> 
-> Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
-> selftests give the same results with and without the patch: udmabuf
-> passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
-> 236 tests, every file mapping test among them, and fails 5
-> (area_auto_iova in four variants and reserved_overflow).
-> 
-> I have more tests, which I can send privately. udmabuf refuses a file
-> not open for reading, a file not open for writing and an append-only
-> memfd with EACCES. iommufd refuses a read-only file with EACCES and a
-> file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
-> F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
-> with the patch. Without it, the udmabuf cases and the read-only iommufd
-> case fail.
-> 
-> The check runs at pin time, so on an IOAS without a domain
-> IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
-> comes when a domain is attached. An error from the ioctl itself would
-> need a separate check in iommufd.
-> 
-> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-> different fix there.
-> 
->  mm/gup.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e68..6b920da 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
->  }
->  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->  
-> +/*
-> + * Applies the access and seal checks of a new shared writable mapping of
-> + * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
-> + * added until the caller lowers it with mapping_unmap_writable(). After that,
-> + * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
-> + */
-> +static int memfd_pin_writable(struct file *memfd)
-> +{
-> +	int seals = memfd_get_seals(memfd);
-> +
-> +	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
-> +	    IS_APPEND(file_inode(memfd)))
-> +		return -EACCES;
-> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +		return -EPERM;
-> +	return mapping_map_writable(memfd->f_mapping);
-> +}
-> +
->  /**
->   * memfd_pin_folios() - pin folios associated with a memfd
->   * @memfd:      the memfd whose folios are to be pinned
-> @@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->   * would be controlled by the userspace. This behavior is effectively the
->   * same as using FOLL_LONGTERM with other GUP APIs.
->   *
-> + * The folios are pinned for writing, so the rules of a new shared writable
-> + * mapping apply: the call fails with -EACCES if @memfd is not open for reading
-> + * and writing or is append-only, and with -EPERM if it is sealed against
-> + * writing.
-> + *
->   * Returns number of folios pinned, which could be less than @max_folios
->   * as it depends on the folio sizes that cover the range [start, end].
->   * If no folios were pinned, it returns -errno.
-> @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	if (end >= i_size_read(file_inode(memfd)))
->  		return -EINVAL;
->  
-> +	ret = memfd_pin_writable(memfd);
-> +	if (ret)
-> +		return ret;
-> +
->  	if (is_file_hugepages(memfd)) {
->  		h = hstate_file(memfd);
->  		pgshift = huge_page_shift(h);
-> @@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	} while (ret == -EAGAIN);
->  
->  	memalloc_pin_restore(flags);
-> +	mapping_unmap_writable(memfd->f_mapping);
->  	return ret ? ret : nr_folios;
->  err:
->  	memalloc_pin_restore(flags);
->  	unpin_folios(folios, nr_folios);
-> +	mapping_unmap_writable(memfd->f_mapping);
->  
->  	return ret;
->  }
 
+Tested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com> # SC8280XP CRD
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
