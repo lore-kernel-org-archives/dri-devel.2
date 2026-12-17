@@ -2,51 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92715606A32E
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB899606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VnZXjRK5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNemvmS0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC4A710E073;
-	Thu, 17 Dec 2026 15:14:22 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75DE310E073
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:14:16 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 8BB824E419FF;
- Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 5E670604ED;
- Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 945B1103C1F34; Thu, 17 Dec 2026 16:14:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797520449; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=2a4NqL0tox6XRSX7/EFxUu4qid0zj4TzzPmzp/e4w8Y=;
- b=VnZXjRK5xT/s76enV67ukx+G9MX3XuP3dfT/WX7MTDJBgjAKys41tMHEf58/E388uGbSg4
- qCFr9HrnQ3TWSAgLAbRIt+3BFV5QjYrwHJGEwO5MlRShYr/VWs6TmxYODcn8fvuXr5Ss/+
- oja7vecxfOQA9hYWb7vcd2R+dk5x5ExxK3C7ab+oWcBUm+CcQ0lpEhdzRkZIRMlsuCn/iR
- wXee7JMNph0kuL6ZQnYDuAaUmrmosdZegXsCq+FrqbInBTAtbx2DqEN45BdlFZk1z9IOID
- TEc+AZFWu4ijBfaGjSNOBdBtikUerACZyikkg6R+XE1YOBtwE2ntxH+tq139Og==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v3 16/21] phy: cadence-torrent: allow config on an
- already-configured DP link
-Date: Thu, 17 Dec 2026 16:14:06 +0100
-Message-ID: <kArCUN7XTVqGfo0caBNO4w@bootlin.com>
-In-Reply-To: <sashiko-outbox-261830@kernel.org>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-16-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261830@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 47EB811317B;
+	Thu, 17 Dec 2026 15:18:25 +0000 (UTC)
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
+ [74.125.82.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2023E113187
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:18:19 +0000 (UTC)
+Received: by mail-dy1-f181.google.com with SMTP id
+ 5a478bee46e88-33bb5afa736so104397eec.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:18:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797520698; x=1798125498; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=CiSeVnfWx2l5C7HU4p9T4ecsn8AwS9QMgGlEEMaLoDY=;
+ b=TNemvmS0hqpZbORYcYRasvFGfVnlSm+FURTR/wn+TUvUBWCXsGGFHvWgdlN+N/jemk
+ FYOH0p/aIHmC5M5MDx1AuGAZeT9g3/PFaN6V7cn509rFg+qI0vi/31w//IXg2lys94Rj
+ yMow2BpqT2x1AT04TKaDRuQs6SUnZXW1deA+txUi3/edcwu2gmvwH1Q/E9COJpb6+NjT
+ fVjQeEXyEy9UXjkv7Fa3nTyXSEnwnETT/gNt2L3Soh1bgmddXHZmZq/jAjJq379ym616
+ cbKKFWRbLnENelgqvkgoo4cUDczN7HASeKNFrrzKrpfTV0TZ5tA0WLrZiaXx0wRKRpAP
+ a5dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797520698; x=1798125498;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=CiSeVnfWx2l5C7HU4p9T4ecsn8AwS9QMgGlEEMaLoDY=;
+ b=L3JCi772wSGNU7EzuPjeAZ5u2OQHt7JbcAO54eZvisPbD71lYVOeU2fEaf10JdhZ/K
+ 2pbUNRgp/dbhAZIEV1yWIcl6aSNikfuuJQCD0QBThos9fnF+9v65nMwpeyKBLjPK2eaS
+ ShQzvpEnL2CWA33JtEhmDIbakVo8wibWRO8yw5hc0/2g69c7DoUNbp+Rh8DOFKbgdqPR
+ ydcnlssSho/MkZxJKx6ly1S6Sq4SBvP/UZqxhuOAxl8QiXA5Cwrq4tdL7zV7g1sUVoXH
+ f14xmimtOMw+FmTJcLHNidBTbkScvBHpOg/ey1WHMKAampZ+Gxn6/+62N6Vp6aPtqlrS
+ rRFQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHAaZHEr7018mRBmmjNIHpOxJ3p9he3adKU9D3NFcC2E+4q+nY6Y5Jhr14ci8F3+I9qQ+2FSVZlyFg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEBdPKCdtRxO9gLP9EnfVkDW68aYNBf8M5r1ZmJflGVgYjNZpfn
+ YG0sE5ewS9ACgkeyqgV63GxBPffo+s4bRNUc1GsCqW68E9PkWSL83CBS
+X-Gm-Gg: AZFdTZccarHPNQs0w6p0+aawzFwsXwA9tQlXYr9tzrQ+ym+EORySrWaXMmjqxyLOqs+
+ h8zCtC8QxZzeIf/BU9uElq0+90sP80ybnQZTIi5o8EB1OiSQf4HIH9jRpSeSTM20RTYD+7wlJ/G
+ JEROxL3axSyH8cIdWQzTFQxEnKX5YJ8BaEufGMAAO28h16T4qCsDeXmsgz2gasnq2PWmY9b8mq8
+ NQjN/vsDEZ0b0SgdF3ndre74ieQRKbnEYy0L4cr8ds0ddBEtlw9550Oihvme0DyVEADDIzO7PDT
+ kWJHhFHoC+uliwibbMWsDyBFdjZ23wFL6M32TLbS9bJZDLFasM3zrFuxKKHT7uBXVdJxxcqXLoF
+ pNx5z/ESaFv/l2DIMxXn2TS8+u8+simJkCBjerHBh8CuBAvF3a+I7uXF5tDMu//lb0R9/7pAcIq
+ 7uZ4FzclHH8XqsGp4jbCf6LPR4l6Hq0m7eYvor4MbYdA7p1b3uexUyS1nJVOKqLPZ+iI8UpbuT4
+ ubYPVGN5JZYE7TOdg+bSEoZzszvmdYjks+JeJOiFZCvakXHm681qLS2+8lOqr+++Vi1ORsOaya5
+ lY9LdcPPx9myNw8UzLDbcPdh1nhPzJS6l3Loz4bFtToowAI/6BX/GP2zCvIMTQBdgvU=
+X-Received: by 2002:a05:7300:d810:b0:384:cea9:a109 with SMTP id
+ 5a478bee46e88-38a71e57aa6mr2294104eec.0.1797520698214; 
+ Thu, 17 Dec 2026 07:18:18 -0800 (PST)
+Received: from [127.0.0.1] ([204.152.208.132])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a619ea61esm13386488eec.2.2026.12.17.07.18.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 07:18:17 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: =?UTF-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/amdgpu: fix list walk race in
+ amdgpu_vm_lock_individual()
+In-Reply-To: <ff592797-0167-4773-8823-9701d38e2f56@amd.com>
+References: <20261217144831.848999-1-wirsbf@gmail.com>
+ <ff592797-0167-4773-8823-9701d38e2f56@amd.com>
+Date: Thu, 17 Dec 2026 23:18:07 +0800
+Message-ID: <179752068724.884251.15696415319960384185@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,140 +88,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 7:21=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: unpowered DPTX PHY_RESET read during
->   probe
-> - [Medium] phy: cadence-torrent: tp_dp_find_used_lanes() can store
->   invalid num_lanes
-> --
->=20
-> commit bb1430d76586f3c3bcfa50cb993fa295bcbd3d24
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: allow config on an already-configured DP link
->=20
-> This commit allows DisplayPort phy_configure() calls when the PHY was
-> already configured by the bootloader, and recovers the active DP lane
-> count from PHY_RESET during probe.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 40ebddcce821a..f9ca0d1f6699d 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -1338,6 +1338,27 @@ static int tp_dp_verify_config(const struct tp_l=
-ink *link,
-> >  	return 0;
-> >  }
-> > =20
-> > +static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struc=
-t tp_link *link)
-> > +{
-> > +	u32 mlane =3D link->mlane;
-> > +	u32 used_lanes_mask;
-> > +	u32 all_lane_mask;
-> > +	u32 value;
-> > +
-> > +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
-> > +	value =3D tp_reg_dptx_read(tp_data, PHY_RESET);
-> > +
-> > +	/* only keep the lanes not in reset */
-> > +	used_lanes_mask =3D value & all_lane_mask;
-> > +
-> > +	/* only keep the lanes with Tx differential output not into electrica=
-l idle */
-> > +	used_lanes_mask &=3D (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_=
-mask;
-> > +
-> > +	/* update the number of used lanes */
-> > +	used_lanes_mask >>=3D mlane;
-> > +	link->num_lanes =3D __ffs(~used_lanes_mask);
-> > +}
->=20
-> [Severity: Medium]
-> Can tp_dp_find_used_lanes() store an invalid lane count in link->num_lane=
-s?
->=20
-> tp_is_already_configured() checks the controller-wide PHY_PMA_CMN_CTRL1[0]
-> bit, so a multilink SERDES where the bootloader only brought up a non-DP
-> link leaves all DP lanes in reset or electrical idle.  __ffs(~0U) then
-> overwrites link->num_lanes with 0 (or 3 for partial masks).
->=20
-> If the system suspends and resumes before phy_configure() sets lanes,
-> tp_dp_phy_init() calls tp_dp_set_lanes(tp_data, link, 0), leaving all DP
-> lanes in electrical idle, and tp_dp_run() enables 0 lanes while returning=
- 0.
+On 12/17/26 15:54, Christian König wrote:
+> No it can't. That is the whole point of the algorithm used here.
+>
+> Prev either points to the unchangeable list head or a buffer which is locked.
+>
+> We still need to better handle userptrs, but that is WIP.
 
-If the bootloader has not configured the DisplayPort link in a multilink
-SERDES case, the detected num_lanes will indeed be 0, and the DisplayPort
-will remain non-operational after suspend/resume until someone sets the
-lane count via phy_configure().
-This is expected: if neither the bootloader nor any consumer configured
-the link, it cannot work, which is normal.
+Agreed, prev itself is safe for non-userptr BOs, and my commit message
+was misleading by mixing that in.
 
-> In that same multilink case, tp_phy_init() also skips tp_dp_phy_init() wh=
-en
-> already_configured is true, so PHY_AUX_CTRL and PHY_RESET bit 8 (0x0100) =
-are
-> never programmed before tp_phy_configure() runs.
+The problem is prev->next: after re-taking individual_lock the loop
+assumes prev->next is still the bo_va we just locked. But between
+spin_unlock() and drm_exec_prepare_obj() actually acquiring A's resv,
+anybody holding A's resv (another VM validating the shared BO, or an
+eviction) can move A off the idle list without the root PD:
 
-There is currently no use case for that. Still, it could become an issue in
-the multilink SERDES case where the bootloader configured the other link but
-not the DisplayPort one. This series is not going to add support for this
-use case to keep it as simple as possible.
+  idle = [A, B, C], prev = &vm->individual.idle
 
-> > @@ -2803,6 +2831,9 @@ static int cdns_torrent_phy_probe(struct platform=
-_device *pdev)
-> >  		ret =3D tp_configure_links(tp_data);
-> >  		if (ret)
-> >  			goto cleanup;
-> > +	} else {
-> > +		dev_dbg(dev, "already configured\n");
-> > +		tp_init_already_configured_links_opts(tp_data);
-> >  	}
->=20
-> [Severity: High]
-> Is it safe to read PHY_RESET from tp_data->base during
-> cdns_torrent_phy_probe()?
->=20
-> On TI K3 J721E (arch/arm64/boot/dts/ti/k3-j721e-main.dtsi), dptx_phy at
-> 0x0a030a00 sits inside the mhdp/DSS_EDP0 block under exclusive power doma=
-in
-> k3_pds 151 and clock k3_clks 151 36, separate from serdes_wiz4 (k3_pds 29=
-7).
->=20
-> cdns_mhdp_probe() calls devm_of_phy_get_by_index() before
-> pm_runtime_enable() and pm_runtime_resume_and_get(), so Torrent PHY probe
-> must finish while MHDP is still powered off.
->=20
-> When tp_is_already_configured() is true because the bootloader initialize=
-d a
-> sibling non-DP link without powering on MHDP,
-> tp_init_already_configured_links_opts() -> tp_dp_find_used_lanes() reads
-> PHY_RESET unpowered and unclocked, risking an external abort or bus hang.
->=20
-> Deferring the PHY_RESET read to a phy_ops callback, after cdns-mhdp8546 h=
-as
-> powered on MHDP, would avoid touching the register window during probe.
+  CPU0 (lock_individual)          CPU1
+  bo_va = A
+  spin_unlock(individual_lock)
+                                  dma_resv_lock(A->resv)
+                                  amdgpu_bo_move_notify(A)
+                                    amdgpu_vm_bo_invalidate()
+                                      list_move(A, &individual.needs_update)
+                                  dma_resv_unlock(A->resv)
+  drm_exec_prepare_obj(A)
+  spin_lock(individual_lock)
+  prev = prev->next               /* == B, not locked */
 
-Indeed this might be an issue. In v4 tp_dp_find_used_lanes() will be called
-from tp_phy_init().
+So B is skipped (never locked, no eviction fence), and prev now points
+to an unlocked BO which can itself be moved onto needs_update later.
 
+Minimal fix keeping your cursor approach:
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+-		prev = prev->next;
++		if (prev->next == &bo_va->base.vm_status)
++			prev = prev->next;
 
+If that looks fine to you I'll send it as v2.
 
-
+Regards,
+Li Sheng
