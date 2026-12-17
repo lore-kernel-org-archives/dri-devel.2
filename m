@@ -2,44 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89F4606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 06:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D43A606A338
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 06:31:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzWi74V6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuSKgrRT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 202E910E607;
-	Thu, 17 Dec 2026 06:30:00 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 441AA10E607
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 06:29:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F028C40D6F;
- Thu, 17 Dec 2026 06:29:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31221F00936;
- Thu, 17 Dec 2026 06:29:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797488993;
- bh=INIvflJrsekzdpILezzA7DuWuC5Rx4KnVUJHKUP2DsY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FzWi74V6PJv8Rk1fwNogeHFxZCzNiHfI5cPBqFwew9+7hTorEATVDSJN6rOtRy4dy
- AADNGv32Wsl+t4nZ/oGVyvb0fCg2k0dURN0uTg9izYf5sfB7kvgOZYO5/55QkCRPGB
- Uo50HZ9LqIVrW5viihewQf2RNdGxXy5dVU3DkEsvivOV+j4ILZNrlbv8KAUqSINGWi
- 6NvyMDVIYx5KjRnTAnRP0ivafSQKSo4fkBjB2C3BUnarz6uMChZ6/MkkrFEShAE8j7
- HBgSTM5eXeyfdmPLPrlqBTkc81EMDPRJzUijZIorZ+NhO6yLPbjZvbmqI7H++FQQs2
- DrJ/iPBu3CDCw==
-Message-ID: <sashiko-outbox-274606@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
-To: "Ryan Brue" <ryanbrue.dev@gmail.com>
-Cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id E1ACB1126C1;
+	Thu, 17 Dec 2026 06:30:54 +0000 (UTC)
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com
+ [209.85.210.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 165E310E6A1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 06:30:49 +0000 (UTC)
+Received: by mail-pf1-f181.google.com with SMTP id
+ d2e1a72fcca58-8e0bcaeed37so292528b3a.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 22:30:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797489048; x=1798093848; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=QlCUoKvai7ghuk03OOzSowvqbFQNTjgB93dIxz3uYtc=;
+ b=uuSKgrRTv7bhXxY5wmPVAmM+HbZOiM5K3jaaXxiDO/bbgORtXs2WTpKl51L7wXUtHp
+ XifMSbpJQWkAccfXu+7RoC9xIGNifPiW/5u4gAjc9KzSgRgx+AmsmkCUVF6TxkoL7iIR
+ AkGxm6BcDbaQIBmElsa9DmLQsX3yjXg4We0H3mATwoF0Wpz72ZvCWC3Gja3UsJ44omsr
+ saHITlpWY6cTq6rNYZjDwuR7RihQcrZy9RXkInltDCkF24FFS+lNSG7YfOuDxTjhZmdJ
+ ikVAWfkJOgR2UwNaJNtreCIL47bPmTwHarAwkn/ORFLmgPdRKLv2eqpiuaGEhEB2WovL
+ wM9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797489048; x=1798093848;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=QlCUoKvai7ghuk03OOzSowvqbFQNTjgB93dIxz3uYtc=;
+ b=KjUMvI4CkBXKdsr4MM40FYEZ14doQ2U7LMaVInUPIfuv6VSUv+9Cd3d/QwDeN/fFte
+ zf4hYZ8C82GljG737g3gybEDCB04l32a4rxbDRxWEfR510adVkFfi8rs5s73z1bO1ZvL
+ sZ/ErUvs6h/EiaQFHuPxDsPh3rPzR/i8xd3Ti7TyheUMZU87kCazCDwr9NOR2+wlewpj
+ xs+s8PYOE0AMqRbhTySePyRz8FnaTtfoUYaflMyng21cw17abISXMurGCZaDoqjXnrMy
+ +kv9m2Vf0L7M9m8GVHkBjWnPWm964dXa2Y2P4au5B9MHzcx1CUnZ2zNbYmTanad5ENec
+ MJXw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErExqv7OnRHL9PpSlXmd6M8HWGBQv6JwY3P9MAI+WgoNdJshkw3GmVsbM0jeXijEXF75StRU5E6uJbE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFCpITv8UqfHEd7fFGqnkxIRQwbCvfZDPC44X5rhXQ5fQOQ5oTl
+ MSeCU1EJ9jEB3q4HPNj1pgsAz2l0v+NGjD+KvtvDQ/Oz8MYrbv3mlnI=
+X-Gm-Gg: AZFdTZdVETqrbj/j3WTQ/IcIhk7CvstKybEqfH4+M6hYPol9vcqHM0YxTdcJDcezMuq
+ tQdr10uTcRte54Fs4BEii//ByJw/uXsP9RKx2NUpXeRLxEZ9A7aYHjlglLnzsLDKE3ROm3zIyT7
+ bRx/O87tDzQotX+pPlS2sy5yl56DJIT2YjxLA27GwAWO1B42p1BSIz9cvT8BOiDSXHdd+FUIFce
+ OUe96y1WXaIdrJUPO8afVWviq5+g5Hsaw3h9sF7zjh0pIhD93HA4kpSPiu8FwcvhJrOEroeOu+p
+ /nLof+O4Mj1EGzYvwp1yHQkHYduZI/DxF5ThDd2lm5Y5OhhYq79APAGn/Nykk5WTjX8FoHxPHUv
+ x/Rx36ykVSc53SWF+elqb9bWEC5Jm7Pm5Pizg7U5fC0gssoBDc0qVB7THLlHyL5Hj6Wq/dnMKSI
+ 1pr117YaO3blca2TbUeq0Z9cl5SMSqqcjDySWccF84IAFmWkosbTbydORiqaFTtj+y1bslWsllb
+ hOjpLUggyYFVyWB1gSGK23fdr0KTUF5gnzyVWE6oq9wLU8VdTgjqlDRleNvkhwGHHj7LiXHCJXp
+ 3+MhH3UKhDyYmr+dCBptjRqtJkCsYDbma171t1iJ25g0X6SEtDTKa8lAAzFsfwq+gJQlOBVV9vo
+ Mrf5VzSgegTsn6g==
+X-Received: by 2002:a17:90a:6c90:b0:3b3:b61f:52a0 with SMTP id
+ 98e67ed59e1d1-3b97013dd66mr460477a91.22.1797489048261; 
+ Wed, 16 Dec 2026 22:30:48 -0800 (PST)
+Received: from freddie-kane.lan ([71.212.222.246])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b934dbba1asm14477695a91.15.2026.12.16.22.30.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 22:30:47 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: robin.clark@oss.qualcomm.com,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Nabige Aala <nabige.aala@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] drm/msm/dpu: don't reuse an SSPP that another CRTC
+ still scans out
+Date: Wed, 16 Dec 2026 22:30:38 -0800
+Message-ID: <20261217063038.2052621-1-burke.cates@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213214033.1491655-1-burke.cates@gmail.com>
+References: <20261213214033.1491655-1-burke.cates@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:29:53 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,124 +92,49 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI/PME: async work in pcie_pme_runtime_resume() races with
-  suspend
-- [Medium] PCI/PME: pcie_pme_runtime_resume() clears port->pme_poll
-  without IRQ
---
+Saw Sashiko's reviews of both patches and all of the feedback makes
+sense, save for the one question. I will send a v2 in a week or two.
 
-commit 08278818cbe884695c667d235e43dc0d931af2a3
-Author: Ryan Brue <ryanbrue.dev@gmail.com>
+Links:
+https://sashiko.dev/#/patchset/20261213214033.1491655-1-burke.cates@gmail.com?part=1
+https://sashiko.dev/#/patchset/20261213214033.1491655-1-burke.cates@gmail.com?part=2
 
-PCI/PME: Handle PMEs without an interrupt on runtime resume
+I plan on addressing the following in v2:
+- patch 1: NULL dereference in dpu_kms_global_destroy_state() on the
+  probe error path
+- patches 1 and 2: dpu_rm_try_sspp() picks a free SSPP whose release
+  commit is still in flight, so a faster CRTC waits on a slower one's
+  vblank
+- patch 2: the async (cursor) flush can read sspp_donor_mask from a
+  newer swapped state and wait on a CRTC outside its crtc_mask
+- patch 2: the inline donor wait in dpu_kms_flush_commit() holds back
+  unrelated CRTCs in the same commit
+- patch 1 (Low): dpu_kms_prepare_commit() waits while holding
+  commit_lock
 
-This commit adds a runtime_resume callback to the PCIe PME port service
-driver to schedule its existing PME work item when PCI_EXP_RTSTA_PME is set
-for the root port itself, and downgrades the spurious PME log message to
-debug level.
+The one I could use some direction on is the legacy cursor point:
+- Without the series: a legacy cursor update that moves an SSPP to
+  another CRTC is async and returns at once, but the other CRTC can
+  still be scanning that SSPP out: underrun.
+- With patch 1: that cursor update runs synchronously instead, and can
+  wait up to a vblank while holding the modeset locks, which holds up
+  commits on the other CRTCs. Only when the cursor update moves an SSPP.
+- Question: is that stall acceptable, or should v2 keep the cursor
+  path async (e.g. never give the cursor an SSPP with a pending
+  release)?
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Since v2 is coming, feel free to hold off on reviewing v1.
 
-> diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
-> index 4996cc4789f33..b6a26b692b52e 100644
-> --- a/drivers/pci/pcie/pme.c
-> +++ b/drivers/pci/pcie/pme.c
+AI coding assistants helped me review Sashiko's findings and draft this
+reply.
 
-[ ... ]
-
-> @@ -439,6 +439,31 @@ static int pcie_pme_resume(struct pcie_device *srv)
->  	return 0;
->  }
-> =20
-> +/**
-> + * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
-> + * @srv: PCIe service device to resume.
-> + *
-> + * Some root ports report a PME from themselves when powered up from D3c=
-old,
-> + * without raising an interrupt.  Handle it, or it wakes the port again =
-on the
-> + * next runtime suspend.
-> + */
-> +static int pcie_pme_runtime_resume(struct pcie_device *srv)
-> +{
-> +	struct pcie_pme_service_data *data =3D get_service_data(srv);
-> +	u32 rtsta;
-> +
-> +	/* The service is being removed. */
-> +	if (!data)
-> +		return 0;
-> +
-> +	pcie_capability_read_dword(srv->port, PCI_EXP_RTSTA, &rtsta);
-> +	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME) &&
-> +	    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) =3D=3D pci_dev_id(srv->po=
-rt))
-> +		schedule_work(&data->work);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can scheduling data->work asynchronously here race with system or runtime
-suspend?
-
-During system suspend, pci_pm_suspend() calls pm_runtime_resume() right
-before pcie_pme_suspend().  When wakeup is enabled and enable_irq_wake()
-succeeds, pcie_pme_suspend() returns early without setting data->noirq or
-flushing data->work.
-
-CPU0                                kworker
-pci_pm_suspend()
-  pm_runtime_resume()
-    pcie_pme_runtime_resume()
-      schedule_work(&data->work)
-  pcie_pme_suspend()
-    enable_irq_wake() -> return 0
-pci_pm_suspend_noirq()
-  /* port enters D3cold */
-                                    pcie_pme_work_fn()
-                                      read PCI_EXP_RTSTA -> 0xffffffff
-                                      pcie_pme_interrupt_enable(port, true)
-                                        <-- writes 0xffff to PCI_EXP_RTCTL
-
-Because PCI_EXP_RTSTA_PME is still set on suspend, the port can wake
-immediately.  Even after PCI_POSSIBLE_ERROR(rtsta) breaks out of the loop,
-pcie_pme_interrupt_enable() does an unchecked read-modify-write on
-PCI_EXP_RTCTL, writing 0xffff and racing with pci_restore_pcie_state().
-
-The same race applies to runtime suspend since data->work holds no runtime
-PM reference on &srv->port->dev: if the port enters D3cold mid-work,
-pci_check_pme_status() reads 0xffff, writes 0xfeff, and calls
-pm_request_resume(&port->dev).
-
-Handling and clearing the pending PME synchronously in
-pcie_pme_runtime_resume() (or holding a runtime PM reference across
-data->work and flushing it in pcie_pme_suspend()) would avoid these races.
-
-[Severity: Medium]
-Should this path clear port->pme_poll when no PME interrupt occurred?
-
-pcie_pme_work_fn() calls pcie_pme_handle_request(port, pci_dev_id(port)),
-which unconditionally sets port->pme_poll =3D false.  That assumes a native
-PME interrupt proved interrupts work, whereas pci_acpi_wake_dev() only
-clears pme_poll after an ACPI wakeup notification actually fires.
-
-Here data->work is scheduled on a software-initiated runtime resume where
-no interrupt was raised.  Clearing port->pme_poll permanently disables the
-pci_pme_list_scan() D3hot polling fallback for a root port whose native PME
-interrupts may not work.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-clear-root=
--pme-d3cold-v1-1-c3f824b84340@gmail.com?part=3D1
+Warmest regards,
+Burke
