@@ -2,83 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330BB606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA02606A32C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YLxtz7NS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0eYwvRK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7CB1F10F002;
-	Thu, 17 Dec 2026 18:06:20 +0000 (UTC)
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com
- [209.85.215.199])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BD3010F023
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:06:13 +0000 (UTC)
-Received: by mail-pg1-f199.google.com with SMTP id
- 41be03b00d2f7-ce138f05715so1066728a12.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:06:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797530773; x=1798135573;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
- b=YLxtz7NSrlq5BDyhv3p6xHPluooXUUxECCPgiM1m9vlOFzX7foJXLwCIZEbmwrP4JE
- AWVyzAvNlzenez3mz1ncYU/prdxRFJUz6JkvpoVCsiy9zbyib3fUOdO3VwyydsoRtpcA
- 4X2ftTCloQQlaEmXvGsAKr1qDVkMVsggxQlOeQU/vNNmeMmFiudSjakXTSoKHVbpmCVp
- ywmFJoPVifEmP+ext1ey1STDlOYEqVAeViOeFBVZmUDPhheAdTcB6aJ1pZpasu2zxKja
- FzrsaHOuBPTZtfNgVqDMmEXeZB1XKjbFsa6P0v+rZ41mUTt+uEYrOuHL0DZnRGStEHne
- rm1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797530773; x=1798135573;
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
- b=0NyYU6eecQJX5cC2exo+AsFsHRFUfN79IBhxSRqsA98v186D7mmXbm4Z2wweLGBWF1
- pinMuYsXs+5okoL94DsIKIqkDxsF1H4i0633Q8u20/68/HG5O2SU/SUq/B7flCthbRKd
- QjI3Z1XqDiBhSHvDDlcjovdKTQwWT1k9AOSdJXglYLDk2jOEzWIt2tFggy6QQ/Th2bl2
- I9NbthJZ1wD/VMWGE7IbsQWLBqBuKC2WTeUT9zabXjVgKEoYF3HZSdtHuk885U5VH1y0
- rOF0ECCqmpA+nzYw454r8ARxZXTp5Rcc3lgmEEUlXPhk0Ej4RGOmMzAg0PuRAitVfibF
- uIIg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFTRWXQxro9YtsWQXgqP1rsqrQ15I/JO8DaYwQYwCfHtoyfBPkfKN0q3EKhm6I/wNVmv1TI8t/9+v4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHtHFoEbv4ixb4+68oE48UGc0xI8M9+sZfVupT0gaWAfZJPxcM+
- 7igcA8HP2hjeoFXCVYux0eusggpKYzbo+NYaF/7C73YCE2EkROuj0YKKpxflgXi6rnCS1JGiCa5
- cxXiLZO/NNxsgX0wBhJeK7SqFw5kkocSMDg==
-X-Received: from pgcle14-n1.prod.google.com
- ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id
- adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229; 
- Thu, 17 Dec 2026 10:06:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:06:11 +0000
-In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org>
- <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, 
- linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 04AF210E20F;
+	Thu, 17 Dec 2026 18:09:36 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F00610E20F
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:09:29 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B9E1261C72;
+ Thu, 17 Dec 2026 18:09:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5827C1F000D9;
+ Thu, 17 Dec 2026 18:09:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797530968;
+ bh=+S4fDidoqn8tCBTTPl8HbIzEm6QdofyL51Y4HcygQRE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=U0eYwvRKzOhH+N+NuLP+q0hh+m56tGqeh2q5bu+guRVc3ErX17KU5r5nMqC/s70AZ
+ S+yEnGtxwBVJpHKgSnNmRHE6I14yVx4QHPbkvIVZB7w8NhIwCuF1EStoYhDB/bdA7f
+ quBnQjax90Cz/FqTqT9SDksZArxkWxhpP0jjkdzSOewzzbZm8IpM0MeCxo+jY4JmKR
+ Tah2sg1+yiAiDSDc05yRkB4iW50NC5XdldpiAUYayLQsc3eL2vec17as/IwQisI0Ri
+ tMi7lyTQNCehXG0cgf667gSL+IqxkiYhf+owIMAURPzH2RtbIq9GocCS6wJjqUWMQA
+ NlvBffDQmqPtg==
+Message-ID: <sashiko-outbox-275874@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
+To: "Rob Clark" <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: media-ci@linuxtv.org
+In-Reply-To: <20261217175957.31567-8-robin.clark@oss.qualcomm.com>
+References: <20261217175957.31567-1-robin.clark@oss.qualcomm.com>
+ <20261217175957.31567-8-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 18:09:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,33 +50,57 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey Ryan,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/prime: avoid __free() =3D NULL init in
+  drm_gem_prime_fd_to_handle()
+--
 
-On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
-> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
-> work item has run, flush it in pcie_pme_suspend(), and only clear=20
-> port->pme_poll if the port=E2=80=99s own PME Status was set.
+commit 7881558d210f80bdddb7294fc82e19bd9c61f33a
+Author: Rob Clark <robin.clark@oss.qualcomm.com>
 
-Instead of scheduling data->work and downgrading the spurious-interrupt
-pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
-pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
-be cleaner.
+drm/prime: drm_gem_prime_fd_to_handle() cleanup
 
-pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
-and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
-pcie_pme_handle_request() ends up walking an active bus for nothing and
-still shouldn't clear port->pme_poll when no IRQ fired. Clearing
-RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
-pme_poll intact, and lets hardware raise any PME Pending event via a
-normal IRQ.
+This commit reworks drm_gem_prime_fd_to_handle() to use scoped_guard()
+and __free() cleanup helpers for mutex unlocking and reference
+counting.
 
-Thanks,
-Priyank
+> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+> index 260ab3accc54d..fdb846247effb 100644
+> --- a/drivers/gpu/drm/drm_prime.c
+> +++ b/drivers/gpu/drm/drm_prime.c
+> @@ -293,68 +293,53 @@ int drm_gem_prime_fd_to_handle(struct drm_device *d=
+ev,
+>  			       struct drm_file *file_priv, int prime_fd,
+>  			       uint32_t *handle)
+>  {
+
+[ ... ]
+
+> +		struct drm_gem_object *obj __free(drm_gem_put) =3D NULL;
+> +		if (dev->driver->gem_prime_import)
+> +			obj =3D dev->driver->gem_prime_import(dev, dma_buf);
+> +		else
+> +			obj =3D drm_gem_prime_import(dev, dma_buf);
+
+[Severity: Low]
+Can obj be defined and initialized in a single statement instead of
+initializing it to NULL first?
+
+include/linux/cleanup.h recommends avoiding the "__free(...) =3D NULL"
+pattern to prevent cleanup ordering bugs if more guards are added later.
+Since both branches run at the same scope, a ternary expression can
+initialize obj directly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217175957.3156=
+7-1-robin.clark@oss.qualcomm.com?part=3D7
