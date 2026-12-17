@@ -2,153 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F5E606A32C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7FD606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 10:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTNL5h7s;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d55vkE0q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksURZvWk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A2E9110EAEF;
-	Thu, 17 Dec 2026 10:33:16 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97D5A10EAEF
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:33:05 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BHAHBdw238302
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:33:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=; b=UTNL5h7sbAKX7C2c
- zHbRz/gBZvH60TKqwH6tQBGM6nigx8ncCWRtNkZoe5qRC6ysruGy6E5kfkG5fGe2
- BFKtmvSvE09mNgGcYywdg9WEUsHb6gTTZHwJZCAuXoz7oAocWGTsaSdWZkT15ZY2
- oSw58U6Bq1Ustt3OPjE0RGQ8f668qNv7We0qM2zFTfa6IX2yZp1nbvwoKCiP26U1
- lo05lR9JtyeEUs7nzQBt2RBf38/fUTF2AZXToo9DpsbBhdvgrN2k1r122xpUh6dB
- ttg/ty/Kw4OXVZhmRIdc+E762nL5JaITiRqinNhx22/T/nSFRbSovaSxYo2zRpS9
- 9ehWrg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdunr1rf-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 10:33:04 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-93f1f1f2ecfso18641385a.3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 02:33:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797503584; x=1798108384;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
- b=d55vkE0qfRhnz50CuXlnINbzQKuBWhf3P8SWxsdzdC+e9v7QLWpspr7H7xM85HKAWS
- Iq5zDQRY/NymapPx4OLQ+WgJfYBrY6l4qPw5LSLKad7WC1PTX9TaynWHL3lNtv4HZShG
- GGDfy20pWiTdrRK5ViwCoHAG6GfHv4lQO1Ab6rRJ2Bu6EOO8BirNwJkNWTu5ZZwTvh6k
- FSuF0LX87EMN9bJsYAC1O6rPwoymZwtOUJkGxV2bYgQg3tQSYiENcqIjsJwpPqp55sAC
- owSt/gHWalD3u4ydk2pGnsaxXBWnJ+B/dYmpKYt/k/NAYSVQD06ElVmR8q6cJ7pod0Gp
- 6F0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797503584; x=1798108384;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
- b=FESNSRWOHiiQgBvWRPfFAtKc9lGH4m7CLTlJk38bnDFl07OmidSBWBXVxbwOsN3ere
- Esh2x6D/R5e9/ugI49k4nVYQ43CRfbp2i1zBW1a71TzM6KG/r7tBX3wAP3FTKidKqVwx
- A/J6fFliQyF0xUi/ZgHz7aOnU45u3N2i5hbdIDWKN9aNKl/9z6xf6X5686GHAqjPMNsS
- paW8FT5D701T7dV3pHWBEIIaMOqLWJ0/pY5T0q52HtOZulxTjn8XLtoMqrSAaaN8Bcao
- XwbRwHlSb0rNq93r5fHfWSG14M7MUugsGyyw+H7RUfoFdDSQhRHtGyrTtA4sqnWS64CC
- X7fg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEMD5vRWXh39CRPaFwhKBnjOXrRdZZVpEoCU6QvaPJPuzDaSUXe4RKtLjQCR9j2KKNezUhSO3/yhzg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGNpTnlhwLdIJKZC1+gCo6jPWCp0MQ49CVfRHor1/XmNpfVHhNj
- M+3vI+R/346YgQJeFOIMRArBQCceYMW82NUAeCFkOTxIXtAGK/FGXeuZ8rGRI+ws5KSJiMkcXxM
- oK8bxyYQ+MjHTkIGVv/0tjNZI+CfPGn7fLuNPXgakQW+eB3El5wJBwr9gjRo0th7g6QhYKAQ=
-X-Gm-Gg: AZFdTZdfdIkh+OfuLpmcD2Gwpa2ABN0WvcxTNW74BME5IaJ1nFoHzp44myrUzxLpat0
- z931X9vtAY46v+VBBX45kkv5Gr0pVfmaFiQTxT6tIEKPT6yWZWfQeuYY6YM2Si1sbjf3pY5O/iK
- 9FWvKbkuhDNqw80A8pcLggLSq7QXy1pq3jY8mUqDglwScOVDA7y3jDytKSrGhmeCnw198wcXi1A
- dxAK+J+/j6KMix0wT2fPINp5xrEvQ/Ts9nM+fcks1YoT3T4H/9WCxrjsd6LsA55IoVo+UEEPSmX
- FP+w/GsA/yYObXMcbIsVnBdL3wbH3zmhSqs6XH+m+Ybdxr/h4AfmS2prDCSXHWznk1EcG5AjW6a
- bx3WRxcdRkOVTIDm/uUsxFLi+75SULsijIKL5nWFDWqzBAnGhZzDbR7lzEgS++yq7+2kboZTHgW
- euRS69Ug==
-X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id
- af79cd13be357-94f139420b8mr200714285a.6.1797503583770; 
- Thu, 17 Dec 2026 02:33:03 -0800 (PST)
-X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id
- af79cd13be357-94f139420b8mr200709685a.6.1797503583276; 
- Thu, 17 Dec 2026 02:33:03 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c8063e01b8sm2807363a12.29.2026.12.17.02.32.56
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 17 Dec 2026 02:33:01 -0800 (PST)
-Message-ID: <0d1d65b1-c9dc-4882-9e69-fa799645c4e7@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 11:32:55 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7CD8810EE1A;
+	Thu, 17 Dec 2026 10:35:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1240E10EDEB;
+ Thu, 17 Dec 2026 10:35:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 43EC061CF6;
+ Thu, 17 Dec 2026 10:35:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CE01F01564;
+ Thu, 17 Dec 2026 10:35:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797503723;
+ bh=d9acCyZIkpDKB0qxLeXCBZPkxdRLylwAkgzVxKpil7w=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ksURZvWk652fPq0b913rlY4gDqsbNJydAPOjeaoNMjD+Imb/3ZX6Yy5dObJSsz/AE
+ ue8bKMqwOmfiq7T9x2zdHIs8Vu6dEbenbYikl1xbnQNXaNi1IDgl5OCQZTDvnSgzBu
+ c5rWPYgPcE3TAc0ftkgw8cSGVgFdpGyP5AgclvFSaJvM5KcSaOb8uepwwZbopSQ0pn
+ XIhfim38y/Z5zxw5sUZBCQ3CjmLgALe1HppxhYwYK4uNTFM5GfMo7sikA6FV3WetTo
+ RcsB/d+UTeZfE0eplMBJENQUCugPrWyQ5E4wkfxesgHsYANLxb4YGLxtMwOBDz8dco
+ t5SCLugIEvOVw==
+Message-ID: <sashiko-outbox-275060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] gpu/buddy: track the dirty ranges of partially
+ clear blocks
+To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
+ dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
+References: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and
- qcom_pas_prepare_and_auth_reset()
-To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
- Sumit Garg <sumit.garg@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>, Mauro Carvalho Chehab
- <mchehab@kernel.org>,
- Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
- netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
- ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org
-References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfXwyJoHHtg+DT0
- grKUTyg+KJElLfwpFZu5XMvHLFz/11GUayBs0CDaELIbncszI8nakL/mnhCAi4qUwFNJLAlY8j5
- cx1FKdfbAF9ei/gxHirkYJsq3OhveNA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX8SCrG0kr/KZN
- dhkaG5MvDTz0hwkuIClNyJz4psyo7MGpCiAWbys7yCpLZM0a/fZoYjcYhNJ0GXtmuFoPYQgF3Bd
- MLaGZWZxk5Cu/02Oez601+5mFz25oqfkaYRW2Qbfg9qwKfRNV3/rYRSV0MSmc7SwVKI9r0PB5z2
- LrcIW7WuHcmoJlwLaBtriwKNzgsU6Iw5q6q/R+Z2k0EgXVXUyh7rTdvXZePbVWZIlf3Qjn9euL8
- Rx5m76I6n6S/gNA2Ka9GF4YC54wT0S5OdBZS7nx2Ddrd757m7kzfiZ4miLLiIQcL0+WKPxGswHq
- mdOKz5JLBIVOiHmr982PDwAQiXQhoEt/7VJEn6I48STolAUfUOWH6fKxLNAmcogWuWSm6lWKMub
- ANy22vaHW6hen/So96fCBSeqoEfiua9B1UNKItdCWa2lSD0+2F20pAfqNu7QeDk6+eDs2O4UnHW
- t5N9EyRUByLhbM91arg==
-X-Proofpoint-GUID: nV7lKcNdsQvAOWIYNGYmXWb4cUNyvF2O
-X-Proofpoint-ORIG-GUID: nV7lKcNdsQvAOWIYNGYmXWb4cUNyvF2O
-X-Authority-Analysis: v=2.4 cv=Aq97T+9P c=1 sm=1 tr=0 ts=6b23ba60 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=oDnw5ChOTzSnzWG-7g0A:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170041
+Date: Thu, 17 Dec 2026 10:35:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -159,29 +51,166 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 8:24 PM, Mukesh Ojha wrote:
-> In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
-> public function, migrate every user to the new PAS context-aware API
-> qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
-> 
-> This series migrates every remaining caller of the deprecated APIs
-> (qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
-> removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
-> 
-> Requesting the Ack from subsystem owners to get this series merge
-> through Bjorn's tree.
-> 
-> Changes in v4:
->  - Addressed Sasiko comments and added new R-b tags.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpu/buddy: redundant O(E log N) dirty-extent restore/detach
+  churn on trim
+- [Medium] gpu/buddy: stale dirty_extents on OOM rollback in
+  gpu_buddy_block_trim()
+- [Medium] gpu/buddy: unbounded dirty-extent detachment in
+  gpu_buddy_remove_dirty()
+--
 
-Sashiko has a number more comments
+commit e800aba2ff97e974cdfccc75bfe87b9452d00e7a
+Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 
-Konrad
+gpu/buddy: track the dirty ranges of partially clear blocks
+
+This patch detaches dirty extents from the dirty tracker onto allocated
+mixed blocks during clear allocations so drivers can iterate and clear
+only the dirty sub-ranges via gpu_buddy_for_each_dirty_range().
+
+> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
+> index a1e9f5ebe05af..fc0318d5cdc75 100644
+> --- a/drivers/gpu/buddy.c
+> +++ b/drivers/gpu/buddy.c
+
+[ ... ]
+
+> +static void gpu_buddy_remove_dirty(struct gpu_buddy *mm,
+> +				   struct gpu_buddy_block *block,
+> +				   unsigned long flags)
+> +{
+> +	u64 start =3D gpu_buddy_block_offset(block);
+> +	u64 size =3D gpu_buddy_block_size(mm, block);
+> +	struct list_head *out =3D NULL;
+> +
+> +	INIT_LIST_HEAD(&block->dirty_extents);
+> +
+> +	if (gpu_buddy_block_is_clear(block))
+> +		return;
+> +
+> +	if (block->has_clear && (flags & GPU_BUDDY_CLEAR_ALLOCATION))
+> +		out =3D &block->dirty_extents;
+> +
+> +	gpu_dirty_tracker_remove_range(&mm->dirty, start, size, out);
+> +}
+
+[Severity: Medium]
+Can detaching an unbounded number of dirty extents on every
+GPU_BUDDY_CLEAR_ALLOCATION pin slab_extents across live BO lifetimes and
+cause allocator-lock latency spikes under fragmentation?
+
+In amdgpu, userspace GEM and KFD VRAM BOs keep
+AMDGPU_GEM_CREATE_VRAM_CLEARED in bo->flags, so amdgpu_vram_mgr_new()
+still sets GPU_BUDDY_CLEAR_ALLOCATION when amdgpu_bo_move() migrates a BO
+into VRAM.  Because the move path blits or copies data without calling
+amdgpu_ttm_clear_buffer() or gpu_buddy_block_free_dirty_ranges(), the
+detached extents stay pinned until amdgpu_vram_mgr_del() frees them.
+
+gpu_dirty_tracker_remove_range() also has no cap on detached extents (up
+to block_size / (2 * chunk_size)), even when a driver falls back to
+whole-block clearing, and gpu_dirty_extents_free() walks that list
+without cond_resched() while holding the allocator lock in __mark_free()
+and gpu_block_free().  Capping the detached extent count, gating
+detachment behind an opt-in or dropping ranges on moves, and yielding on
+large frees would avoid both the slab retention and the lock-hold spikes.
+
+> +
+> +static void gpu_buddy_restore_dirty(struct gpu_buddy *mm,
+> +				    struct gpu_buddy_block *block)
+> +{
+> +	struct gpu_dirty_extent *ext, *tmp;
+> +
+> +	list_for_each_entry_safe(ext, tmp, &block->dirty_extents, link) {
+> +		list_del(&ext->link);
+> +		__gpu_dirty_tracker_mark_dirty(&mm->dirty, ext->start,
+> +					       ext->end - ext->start, ext);
+> +	}
+> +}
+
+[Severity: Medium]
+Does trimming or retrying a fragmented mixed clear allocation cause
+redundant O(E log N) dirty-tracker churn under the allocator lock?
+
+In gpu_buddy_alloc_blocks(), when original_size !=3D size and trimming is
+enabled, gpu_buddy_remove_dirty() detaches all E dirty extents from the
+last mixed block, only for gpu_buddy_block_trim() to immediately call
+gpu_buddy_restore_dirty() and re-insert all E extents before
+__alloc_range() detaches the kept sub-ranges a second time.  The same
+detach-and-restore cycle repeats across failed candidate blocks in
+__alloc_contig_try_harder().
+
+In addition, gpu_buddy_restore_dirty() calls
+__gpu_dirty_tracker_mark_dirty() for each extent, doing three O(log N)
+RB-tree descents per extent even though detached interior extents are
+already sorted and non-adjacent, so only the first and last can merge
+with neighbours in mm->dirty.
+
+[ ... ]
+
+> @@ -1888,22 +2039,21 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
+>  	parent =3D block->parent;
+>  	block->parent =3D NULL;
+> =20
+> -	__mark_free(mm, block, was_clear ? GPU_BLOCK_CLEAR : GPU_BLOCK_DIRTY);
+> +	__mark_free(mm, block, orig_state);
+>  	mm->avail +=3D gpu_buddy_block_size(mm, block);
+> =20
+>  	list_add(&block->tmp_link, &dfs);
+>  	err =3D  __alloc_range(mm, &dfs, new_start, new_size,
+> -			     was_clear ? GPU_BUDDY_CLEAR_ALLOCATION : 0,
+> +			     orig_state !=3D GPU_BLOCK_DIRTY ?
+> +			     GPU_BUDDY_CLEAR_ALLOCATION : 0,
+>  			     blocks, NULL);
+>  	if (err) {
+> +		gpu_buddy_remove_dirty(mm, block,
+> +				       orig_state =3D=3D GPU_BLOCK_MIXED ?
+> +				       GPU_BUDDY_CLEAR_ALLOCATION : 0);
+>  		mark_allocated(mm, block);
+>  		mm->avail -=3D gpu_buddy_block_size(mm, block);
+> -		if (!was_clear) {
+> -			gpu_dirty_tracker_remove_range(&mm->dirty,
+> -						       gpu_buddy_block_offset(block),
+> -						       gpu_buddy_block_size(mm, block));
+> -		}
+> -		if (was_clear)
+> +		if (orig_state =3D=3D GPU_BLOCK_CLEAR)
+>  			block->header |=3D GPU_BUDDY_HEADER_CLEAR;
+>  		list_add(&block->link, blocks);
+>  	}
+
+[Severity: Medium]
+Can this OOM rollback leave block->dirty_extents non-empty yet missing a
+dirty sub-range, causing stale VRAM to go uncleared?
+
+Consider trimming a mixed block [0, 4M) with non-adjacent dirty ranges
+[0, 2M) and [2.5M, 3M) to [0, 3M).  __alloc_range() splits [0, 4M) and
+allocates the fully-dirty left child [0, 2M), removing and freeing its
+dirty extent from mm->dirty because left->has_clear is false.  If
+splitting the right child [2M, 4M) then fails with -ENOMEM, rollback via
+__gpu_buddy_free_list() calls gpu_dirty_tracker_mark_dirty() to re-insert
+[0, 2M); if that slab_extents allocation also fails under OOM, [0, 2M) is
+silently dropped from mm->dirty.  gpu_buddy_remove_dirty() here then
+detaches only [2.5M, 3M) onto block->dirty_extents.
+
+Both gpu_buddy_alloc_blocks() and amdgpu_vram_mgr_new() ignore the error
+from gpu_buddy_block_trim().  With commit "drm/amdgpu: clear only the
+dirty ranges of partially clear blocks", amdgpu_ttm_clear_buffer() sees a
+non-empty dirty_extents list and clears only [2.5M, 3M), leaving dirty
+VRAM [0, 2M) exposed to userspace.  Passing 0 instead of
+GPU_BUDDY_CLEAR_ALLOCATION on this rollback path leaves dirty_extents
+empty and safely falls back to a whole-block clear.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217101736.2110=
+845-1-Arunpravin.PaneerSelvam@amd.com?part=3D1
