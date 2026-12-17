@@ -2,24 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B61606BBA6
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190C0606A6A2
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RH39OdOV
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oqFFpPdQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E8FB711332D;
-	Thu, 17 Dec 2026 18:49:53 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010069.outbound.protection.outlook.com [52.101.46.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 94C6811332B
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:49:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5937911332E;
+	Thu, 17 Dec 2026 18:49:58 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012043.outbound.protection.outlook.com
+ [40.93.195.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA99A11332D
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:49:44 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aIXQvr8XhFnBiyz/hXg0zlVE+iEYWQKMWsyxQ/OV9rknxs7lLEWgKUjAHnd8u6jwEJWojCbS/CuL7gSBRPR2cMZ47iLFDY84s0whIzFLm0a8RrNQMSxY+NXybGsTbOVMC1PwNjaoK5yklom9b6JjQkOSwRJB8r7j05BVqeO3BdapB3/kTW2rjE9v1cDb/pQJf7LsTB3WYeydCVN4/FWnRXoATkygCzQ01b74ayrmNB0JJfvHCnblwJQrT7TGDZSCYTo+gGhBhC4ykUZGF0teHFTo7398NAPQRUttL2TwJsRBeLK+pEWTttKIIWiam4blRwRLNNLTm/UQyz8FVpiAyQ==
+ b=unWmhcD97tP9GN2a0yTMSBSwARhjlA6lTWgeXOoxr5phkmV0Q/CAidtR1Q1FaPydwamcQFFLeInDGNWDjdpr8zSJQYRIYoZ/ojEYkDp7ajXEDP5f1aqF6UJgHzkKx+GQVllUpdL4AMHjc0niDn7VCdE4GJ9L8nFLdR6dPI/slWYEm+65QFXbCP1Dw2V/ZQ+esvJjVAr3bNxffD77vHoN/MKZKv1Z+F9k8BfPrPygvh9dDtj9mow0jXQdmvi45fon0Gy87G0tuNLMdgu8Q+YTDt8jA9Um5aBJZd4MACTQnC9yW16urNRr7Tuo8zCoPGk/KwrSJ/Xtvpr1o45SJlOxlA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4Lytztb2rPgmFORyGISSgEzKdVcUL/FjAQfs+pPqyF4=;
- b=BZ2XJE2UzWBIoxnoIfzfvvOSNYJNMW4YrvgN9sETTRrZBbLkJHYNCQyPwKGR/YLsjN0mZ5maJb0Peyiq35Ysp/sehjE/p6mTHas6u7jwkE3jzZThqmJFgvbpRH04Hud74XER9q06XJ+jbxvyfBnrNoSg32fWioZiVzEUR6Ws3fii11ISdQntAtzYaOUlzZBbY3drotGr748ie/LPPMtsi8SKAPxoXzIm6XJYyGgj1/Ji6zd6ghfb0XdLyi8wBe21AoafKq5ZLup35qO4w30Bp4QJUkYf5jet791tbwVyFfOzogBdAratYyoS7XQK15K9YFJ+HdlF61XKj2DmazpFig==
+ bh=85RN9w07XdoK/6V2X9W/I5eFvZ8pUU3QwvH/+Qyqd1I=;
+ b=Gb71ewarxZ+/d0mrt+SpxwUk4hcscrkzLi2YiHIi274FMbbNpm/v+1r9LM8GvdFsCoExzJxOsdDXOfITmloutn5VZjRfYM9EvWY7dQZYkYyAheWjbfqvNLdQBmM2UzVGeIs7QHqry/jZBgMKMTk7xuJPXfHjwhq+m2rO2EiWyb5VukQiGr4kNPNt5IpaQaePiZI+CpJI36p1cqCdQCefIvt9vbQnEQ+guEEcbSAJAfmjBUyVLR9tHe4PHEizxDyDBW6b9I34/ecWZgjjQHWCaaWx8Rax+KKuOKDJnhkgkhsJRbx8+q60UBsefoyXci54/8hOZSX4tCFeUQLRpgzbrQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -27,18 +28,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4Lytztb2rPgmFORyGISSgEzKdVcUL/FjAQfs+pPqyF4=;
- b=RH39OdOVyUhvtyn+tgG2JJzT9JoZb9WH7fu6EmE0UxmmihngFe2ZM8VngJrNaY88WD7Zx9NsRl/dmEyEtbiJLxTmxCKJt0s9/fppQiJQJG4+uAq/nc/cKAfLz1HJ6YCVXeXspJhaQMt3S6dptx9nQYMdrYElorHu8BBH90eWW4LhYtq5bT9K8MbIs4bshBKHtJRtm38+5Q0pGg7iYc3ewU3EqotvFxZFvofe0ALGDvI1Kifq39tY2qaxeJbuxl9zDX1O/s/lNSgkQoys4BGdDe1m7Yd04WeVmw47dEZuwY+3cjvt1tn807nSxmNFxGk71s9jT40p6R6uKXJpmjrhYQ==
-Received: from PH8PR07CA0042.namprd07.prod.outlook.com (2603:10b6:510:2cf::8)
- by BL4PR12MB9721.namprd12.prod.outlook.com (2603:10b6:208:4ed::12)
+ bh=85RN9w07XdoK/6V2X9W/I5eFvZ8pUU3QwvH/+Qyqd1I=;
+ b=oqFFpPdQSX3XBepJUk/qXFlayBA5kzpR/t1xfYfMLrdxZa22L2Vgf1YIj5m0YNs2PQwIw4E/jIEHqYTVsEqy65gSs43xI89YfyaPyxqNxU6PfUmEtKqksOoHKWIg7OQirdePe/1sgR7QEwI0br98E3FMd32ARIoNt5qv9NuhcbYSRe8/WVQEQaEgTJY786/70wFjgFF02RnkTdw3QYwlo4mUG9QXDqbsho6WUTTPKGiG2+l8G8rtpxrN4GXZJTTlw1ZGmezPMg6ztI37/8B7guh/OI1kvH7gA2AW7y4bId3tENRBrqkzslrSGhtinESG4MauSXygajbyiYSpLlCCOQ==
+Received: from PH8PR05CA0001.namprd05.prod.outlook.com (2603:10b6:510:2cc::22)
+ by MW3PR12MB4412.namprd12.prod.outlook.com (2603:10b6:303:58::10)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 18:49:24 +0000
-Received: from CY8PEPF0000005A.namprd21.prod.outlook.com
- (2603:10b6:510:2cf:cafe::ae) by PH8PR07CA0042.outlook.office365.com
- (2603:10b6:510:2cf::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:49:23 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 18:49:37 +0000
+Received: from CY8PEPF00000059.namprd21.prod.outlook.com
+ (2603:10b6:510:2cc:cafe::8e) by PH8PR05CA0001.outlook.office365.com
+ (2603:10b6:510:2cc::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 18:49:37 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
@@ -47,17 +48,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.160 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.160) by
- CY8PEPF0000005A.mail.protection.outlook.com (10.167.247.23) with Microsoft
+ CY8PEPF00000059.mail.protection.outlook.com (10.167.247.22) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 18:49:23 +0000
+ 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 18:49:37 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:48:57 -0800
+ 2026 10:49:12 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:48:42 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 10:48:57 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -77,10 +78,9 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 14/32] gpu: nova-core: gsp: cmdq: add
- send_gmc_command_await_event
-Date: Fri, 18 Dec 2026 00:14:22 +0530
-Message-ID: <e07ba098244719e7e00f49ad13c4da3a46fe31e1.1797530386.git.alkumar@nvidia.com>
+Subject: [PATCH v8 15/32] gpu: nova-core: vgpu: add r000 plugin bindings
+Date: Fri, 18 Dec 2026 00:14:23 +0530
+Message-ID: <9cb903ead7f35b88a93cc1529b0d99327ca3f17b.1797530386.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
 References: <cover.1797530386.git.alkumar@nvidia.com>
@@ -92,29 +92,29 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PEPF0000005A:EE_|BL4PR12MB9721:EE_
-X-MS-Office365-Filtering-Correlation-Id: 229ac0e0-43f3-4ccd-b6a6-08df5c6e77e3
+X-MS-TrafficTypeDiagnostic: CY8PEPF00000059:EE_|MW3PR12MB4412:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7e02704a-4741-4712-b99f-08df5c6e7ffb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|7416014|82310400026|36860700016|23010399003|56012099006|11063799006|3023799007|18002099003|22082099003|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: aX1Zl7cie7mQHeV38IeCFW3ZP5fF9PTEtVu2+S1g3GjGYAEvrljuMgMppvpdIWuigJLuSsVsQ2slqMclJqkyeGtdqkSvxw3o+Nqu10759r5eojlJ0UU5aqo7CsWl7Oek67Tdsdzhdif0eTlA8Pgkz+LZVblxmYYMn34h556if1bIsE0hEszek09zcOKO7mxlkoMuVeCCOp8fpTVh9oDVD3atirmpRzxr0WildgmMn8uZ9e1SPz9HcTC4SWAzojSuLGnk05jFuKQF3sjP+UxX7nc5UztwGrYb4kv+E+ZZUdSKeJ1FRyBSpLQHNvlluycNtafIVfVxPkwiNdsELhN6uDwxWQ1ADIdaFL2P0hk93ZUfVPVVhO3r8gyqPUws5GXHjQlUli9DTJAG/NHwQ/aT82x3qXklmV0yB7AJSUMAtwFI8RVyeajpFrHIgy4cegZBzppTGWqHGfgNlL72023WOdoUqkCTuXfHaNflxpUKfxlFYhPv6VqR/Ygm4LpRXHYbS7X5zCb0STHtFVZYhZDI/K4WuWLcnqSyVixpPod2RB8b2R5+qjc+eGYtSTh44fCxFbaEpKU108CqVFk3GNu0LK0Kymbvzp+lzPfmnbE6F3T7yb6BpQye57HuXZ577fRdLFuILpqyuIAADriKhiXnco4nFw0TBWhMvS8xnj3buksZ0RdTEMr/sEeb4Odc1sS5QRP2ML2oAAYewc4NoLsN2w==
+ ARA:13230040|7416014|376014|82310400026|23010399003|1800799024|36860700016|11063799006|56012099006|3023799007|18002099003|22082099003|260925021911599003|260925021311599003|260925022911599003|261026121527099003|261028144727099003|261102123227099003|261021135927099003|261021121427099003|261022075727099003|261022113327099003|261026140227099003|261022105027099003|261102130727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 6bkYOETE9KJgeP9Fn5Fdk64Kh1CHEUY8o2Xla4GmaXNzDoYzaHyZLh5/foDLN1XQVUNR9Errsn2Rd4blcRuZ+OC66yF61DxV+fYCdo9LjHZRcn31nONUpjh7iTzth0aj3eGokZe1Q9rMluzaMY1ygsGJXc/GVbxkY81zwS+x7dUuN9M3j+z8+qEgaak7nxOvulFW8o2J5AF7frW5uV3QXaz24ETfMmD249VuhVZ2/nO/YuJS/IMqP7nBD92xzl5zmOfTZnpwTfnRKnE8Eg6qI0uGXl7sT5EWw6JCAAH9IwyErkM3T2YY1kMhJFeHPmy2xSXGjFZWGGCog3jHrooAj0E/Fde2fFrXiDEJpfbDsaiziLVYK1h50MBd54ee6ixsP3kg6XsCpZM8HCVV9i1mHsrCXgPX+9sLAD/OCNP9jEPZZaQYq/XC+lX9JeAMrPMOGLoCegh8wmpPci8CR7Ar9J4538I7lLGwi/aHlIWA+EXI7HVZyM/Y+DDdAoxjW3789ir5Qn5xSx7bUmxZQ88i66XNE9BPYRIjIXnYpCCw30WKt8OOTPM4+H6zm1Dxo27sGaWNVBV3Awyrg2cOG9+kMPj5HVpO7v2T9O3XcMuAx4spfpbAsKY4Q6NsQZ+XZGw9ZUA8TDiOxyK7HNR6TgnV+fr+aaJcgWJ6MwjxwoKwpS1lZVPd/Hkp7FZhBkJ957/MjgYKXJjfTQw1aneIPLmDuA==
 X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(7416014)(82310400026)(36860700016)(23010399003)(56012099006)(11063799006)(3023799007)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(10067099003);
+ SFS:(13230040)(7416014)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(56012099006)(3023799007)(18002099003)(22082099003)(260925021911599003)(260925021311599003)(260925022911599003)(261026121527099003)(261028144727099003)(261102123227099003)(261021135927099003)(261021121427099003)(261022075727099003)(261022113327099003)(261026140227099003)(261022105027099003)(261102130727099003)(261009223027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: C/E9DwnsdAkhyRCelgu6TkhvotdAyF3Z3avlglMvqelj+RWkkaLncCpPepAv5Vz01KpVh7B3zTeIKtaG+jc3KcqZ1H2goRDeIkkr1JSk4EhShCkr7r3ufrt6zJeIL+Cxc/PIvEw3m/HnmiiqQHk2jdf3hM2N4NdMpfapmMdwhmXO1B55eit/GNvAiCoW/Q6V/mcMKTthzGBcMrf6wdTiQDzYJ4iRKaYZsgsal2jfAMaeroIlqYd7fASg/5RiYA8WC/xXAb6PzHafsQIZim6AGe7mGtgdQhOW1KYv5bvVNatyFvflGJ3RqVmif3Dn4WQuN8mHf+Lzrvul4mjEH86KCl8jYCCZm5XMST+KdZ/pTZE2uqneg31UYbPHSCMiz8VPOEalNKi8Zrhco9/+OdtWlYLTCUDiblUTWabR85hS3gZZTE9VUbM2qWgbZjuW5QEd
+X-MS-Exchange-AntiSpam-MessageData-0: aM17R+La0bb/AfhtqNJIYBw0RdvHREFxKOHL8I/9O1go2AnLMTgV2/GVfk/56owwIBE0G58bjKbe8nPrRD2YeFiCy3wffYHYO+2RIFxVDZQy+moqECgyBNlC8ofwsgFKhMh3nr1jgK6OIQulNcSmTwWiBdTv0zikibR/WugyAwPmZBZdiSdAzmDcfQftPxj3dX3/MaPxL/2UITLDUgpfZRSb8zqoEXqcZX1qcZ/59o/3jqJtR+dnpfm8ZUc+OLh5/j/wh5wgRP/ak3/T8tJnVRFxB/BranDvsyYrWvyJ8lEACbYQRQoet4x4lk/1J5eJ1sf08fn13qSmw6ueZkyaM+mLcDn+Chw+3W4HAdtNdYqqAMJs3+dYRdH6zjhFn3aRi47nTiAq1Wso2hcWe/B0u2JEelWKgTCsoGlj5hSz5ZGANFV+luiW2hGTFxFC8F4P
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:49:23.6811 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 229ac0e0-43f3-4ccd-b6a6-08df5c6e77e3
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:49:37.2757 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7e02704a-4741-4712-b99f-08df5c6e7ffb
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF0000005A.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF00000059.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9721
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4412
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,90 +134,267 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alexandre Courbot <acourbot@nvidia.com>
+From: Zhi Wang <zhiw@nvidia.com>
 
-Some GMC commands are not answered, and report their completion with a
-separate event instead. Receiving that event after releasing the queue
-would let another receiver, such as the interrupt thread, consume it.
+Add the bindgen declarations Nova needs from dev_vgpu_gsp_shared.h for
+the r000 vGPU plugin interface. These describe the control and response
+regions, RPC message IDs, and firmware-defined buffer sizes.
 
-Add a method that sends such a command and offers the GMC events that
-follow to a closure until it accepts one, all under a single lock of
-the queue. The wait is bounded by the command's `COMPLETION_TIMEOUT`.
+Keep the plugin bindings in a private vGPU module so they can be
+updated separately from the main GSP bindings.
 
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/cmdq.rs     |  4 +--
- drivers/gpu/nova-core/gsp/cmdq/gmc.rs | 44 +++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+), 2 deletions(-)
+ drivers/gpu/nova-core/vgpu.rs                 |   1 +
+ drivers/gpu/nova-core/vgpu/fw.rs              |   4 +
+ drivers/gpu/nova-core/vgpu/fw/r000_00.rs      |  25 +++
+ .../gpu/nova-core/vgpu/fw/r000_00/bindings.rs | 182 ++++++++++++++++++
+ 4 files changed, 212 insertions(+)
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
 
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index e210dc760a34..f45f2454f868 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -66,8 +66,8 @@
- use super::regs;
+diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
+index c445a6ae4cf1..7f73d8be1142 100644
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -21,6 +21,7 @@
+     gsp::commands::FifoEngineList, //
+ };
  
- /// Marker type representing the absence of a reply for a command. Commands using this as their
--/// reply type are sent using [`Cmdq::send_gmc_command_no_wait`] or
--/// [`Cmdq::send_rpc_command_no_wait`].
-+/// reply type are sent using [`Cmdq::send_gmc_command_no_wait`],
-+/// [`Cmdq::send_rpc_command_no_wait`], or [`Cmdq::send_gmc_command_await_event`].
- pub(crate) struct NoReply;
++mod fw;
+ mod hal;
  
- /// Trait implemented by types that can be sent as a single command queue element.
-diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-index 2ff5fbc48d77..2045e6a2e5eb 100644
---- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-@@ -353,6 +353,50 @@ pub(crate) fn send_gmc_command<C>(
-         })
-     }
- 
-+    /// Sends `command`, which the GSP does not answer, and waits for the event that completes it.
-+    ///
-+    /// GMC events are passed to `on_event` until it returns `Ok(Some(_))`, which ends the wait.
-+    /// Other messages are logged and consumed.
-+    ///
-+    /// The queue is locked for the entire send+receive cycle, including the calls to `on_event`,
-+    /// so that no other receiver can consume the event. `on_event` must thus not use the queue.
-+    ///
-+    /// # Errors
-+    ///
-+    /// - `EMSGSIZE` if the command does not fit in a single command queue element.
-+    /// - `ETIMEDOUT` if space does not become available to send the command, or if `on_event`
-+    ///   accepts no event within [`CommandToGsp::COMPLETION_TIMEOUT`] of the send.
-+    /// - `EIO` if the variable payload requested by the command has not been entirely
-+    ///   written to by its [`CommandToGsp::init_variable_payload`] method, or if a message fails
-+    ///   framing validation.
-+    ///
-+    /// Error codes returned by the command initializer and by `on_event` are propagated as-is.
-+    #[expect(dead_code)]
-+    pub(crate) fn send_gmc_command_await_event<C, R>(
-+        &self,
-+        command: C,
-+        on_event: impl Fn(&GmcMessage<'_>) -> Result<Option<R>>,
-+    ) -> Result<R>
-+    where
-+        C: CommandToGsp<Reply = NoReply>,
-+        Error: From<C::InitError>,
-+    {
-+        self.with_inner_locked(|inner| {
-+            inner.send_gmc_command(command)?;
-+            let dev = inner.dev;
+ /// vGPU state detected during GPU construction.
+diff --git a/drivers/gpu/nova-core/vgpu/fw.rs b/drivers/gpu/nova-core/vgpu/fw.rs
+new file mode 100644
+index 000000000000..e4571cfe11a3
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/fw.rs
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 +
-+            inner.await_msg_with(C::COMPLETION_TIMEOUT, |message| match message {
-+                GspParsedMessage::Gmc(event) if !event.header.command().is_response() => {
-+                    on_event(&event)
-+                }
-+                _ => {
-+                    message.log(dev);
-+                    Ok(None)
-+                }
-+            })
-+        })
++mod r000_00;
+diff --git a/drivers/gpu/nova-core/vgpu/fw/r000_00.rs b/drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+new file mode 100644
+index 000000000000..77d6b06961f7
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Bindings generated by `bindgen` from the r000 GSP firmware headers.
++//!
++//! Use them only through the parent module, which abstracts or re-exports the symbols that the
++//! driver needs.
++
++#![allow(
++    dead_code,
++    clippy::all,
++    clippy::undocumented_unsafe_blocks,
++    clippy::ptr_as_ptr,
++    clippy::ref_as_ptr,
++    missing_docs,
++    non_camel_case_types,
++    non_upper_case_globals,
++    non_snake_case,
++    improper_ctypes,
++    unreachable_pub,
++    unsafe_op_in_unsafe_fn
++)]
++use kernel::ffi;
++use pin_init::MaybeZeroable;
++
++include!("r000_00/bindings.rs");
+diff --git a/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
+new file mode 100644
+index 000000000000..85f965335b64
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
+@@ -0,0 +1,182 @@
++// SPDX-License-Identifier: GPL-2.0
++
++pub type __u8 = ffi::c_uchar;
++pub type __u16 = ffi::c_ushort;
++pub type __u32 = ffi::c_uint;
++pub type __u64 = ffi::c_ulonglong;
++pub type u8_ = __u8;
++pub type u16_ = __u16;
++pub type u32_ = __u32;
++pub type u64_ = __u64;
++pub const GSP_PLUGIN_BOOTLOADED: u32 = 1315261039;
++pub const VGPU_CPU_GSP_CTRL_BUFF_VERSION: u32 = 2;
++pub const VGPU_CPU_GSP_CTRL_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_RESPONSE_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_MESSAGE_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_MIGRATION_BUFF_REGION_SIZE: u32 = 2097152;
++pub const VGPU_CPU_GSP_ERROR_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_INIT_TASK_LOG_BUFF_REGION_SIZE: u32 = 131072;
++pub const VGPU_CPU_GSP_VGPU_TASK_LOG_BUFF_REGION_SIZE: u32 = 262144;
++pub const VGPU_CPU_GSP_KERNEL_TASK_LOG_BUFF_REGION_SIZE: u32 = 65536;
++pub const VGPU_CPU_GSP_GUEST_RPC_TRACE_BUFF_REGION_SIZE: u32 = 65536;
++pub const VGPU_CPU_GSP_COMMUNICATION_BUFF_TOTAL_SIZE: u32 = 2637824;
++pub type VGPU_CPU_GSP_BOOL = u32_;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_VGX_VERSION {
++    pub major_number: u32_,
++    pub minor_number: u32_,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_GUEST_INFO {
++    pub vgx_version: VGPU_CPU_GSP_VGX_VERSION,
++    pub guest_driver_version_buffer_length: u32_,
++    pub guest_version_buffer_length: u32_,
++    pub guest_title_buffer_length: u32_,
++    pub guest_changelist_number: u32_,
++    pub guest_driver_version_buffer: [ffi::c_char; 256usize],
++    pub guest_version_buffer: [ffi::c_char; 256usize],
++    pub guest_title_buffer: [ffi::c_char; 256usize],
++    pub guest_branch_buffer: [ffi::c_char; 256usize],
++}
++impl Default for VGPU_CPU_GSP_GUEST_INFO {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
 +    }
-+
-     /// Sends `command` to the GSP without waiting for a reply.
-     ///
-     /// # Errors
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union VGPU_CPU_GSP_CTRL_BUFF_REGION {
++    pub buf: [u8_; 4096usize],
++    pub __bindgen_anon_1: VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1 {
++    pub version: u32_,
++    pub message_type: u32_,
++    pub message_seq_num: u32_,
++    pub __bindgen_padding_0: [u8; 4usize],
++    pub response_buff_offset: u64_,
++    pub message_buff_offset: u64_,
++    pub migration_buff_offset: u64_,
++    pub error_buff_offset: u64_,
++    pub guest_rpc_trace_buff_offset: u64_,
++    pub migration_buf_cpu_access_offset: u32_,
++    pub is_migration_in_progress: u8_,
++    pub __bindgen_padding_1: [u8; 3usize],
++    pub error_buff_cpu_get_idx: u32_,
++    pub guest_rpc_trace_buff_cpu_get_idx: u32_,
++    pub attached_vgpu_count: u32_,
++    pub is_gr_init_done: u8_,
++    pub __bindgen_padding_2: [u8; 3usize],
++    pub host_info: [VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1__bindgen_ty_1; 16usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1__bindgen_ty_1 {
++    pub vgpu_type_id: u32_,
++    pub host_gpu_pci_id: u32_,
++    pub pci_dev_id: u32_,
++    pub vgpu_uuid: [u8_; 16usize],
++}
++impl Default for VGPU_CPU_GSP_CTRL_BUFF_REGION {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_VERSION_NEGOTIATION: MESSAGE = 1;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_SETUP_CONFIG_PARAMS_AND_INIT: MESSAGE = 2;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_RESET: MESSAGE = 3;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_STOP_WORK: MESSAGE = 4;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_CANCEL_STOP: MESSAGE = 5;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_SAVE_STATE: MESSAGE = 6;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_CANCEL_SAVE: MESSAGE = 7;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_RESTORE_STATE: MESSAGE = 8;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_RESTORE_DEFERRED_STATE: MESSAGE = 9;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_RESUME_WORK: MESSAGE = 10;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_CONSOLE_VNC_STATE: MESSAGE = 11;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_VF_BAR0_REG_ACCESS: MESSAGE = 12;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_UPDATE_BME_STATE: MESSAGE = 13;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_RESET_MIGRATION_BUFFER_PTR: MESSAGE = 14;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_RELEASE_CLIENT_DATABASE: MESSAGE = 15;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_CHECK_IS_ALIVE: MESSAGE = 16;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_SEND_STATIC_INFO: MESSAGE = 17;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MAX: MESSAGE = 18;
++pub type MESSAGE = ffi::c_uint;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_DISPLAYLESS_SURFACE {
++    pub sequence_update_start: u64_,
++    pub sequence_update_end: u64_,
++    pub effective_fb_page_size: u32_,
++    pub rect_width: u32_,
++    pub rect_height: u32_,
++    pub surface_width: u32_,
++    pub surface_height: u32_,
++    pub surface_size: u32_,
++    pub surface_offset: u32_,
++    pub surface_format: u32_,
++    pub surface_kind: u32_,
++    pub surface_pitch: u32_,
++    pub surface_type: u32_,
++    pub surface_block_height: u8_,
++    pub __bindgen_padding_0: [u8; 3usize],
++    pub is_blanking_enabled: VGPU_CPU_GSP_BOOL,
++    pub is_flip_pending: VGPU_CPU_GSP_BOOL,
++    pub is_free_pending: VGPU_CPU_GSP_BOOL,
++    pub is_memory_blocklinear: VGPU_CPU_GSP_BOOL,
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union VGPU_CPU_GSP_RESPONSE_BUFF_REGION {
++    pub buf: [u8_; 4096usize],
++    pub __bindgen_anon_1: VGPU_CPU_GSP_RESPONSE_BUFF_REGION__bindgen_ty_1,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_RESPONSE_BUFF_REGION__bindgen_ty_1 {
++    pub message_seq_num_received: u32_,
++    pub message_seq_num_processed: u32_,
++    pub result_code: u32_,
++    pub guest_rpc_version: u32_,
++    pub migration_buf_gsp_access_offset: u32_,
++    pub migration_state_save_complete: u32_,
++    pub is_migration_allowed: VGPU_CPU_GSP_BOOL,
++    pub __bindgen_padding_0: [u8; 4usize],
++    pub surface: [VGPU_CPU_GSP_DISPLAYLESS_SURFACE; 4usize],
++    pub error_buff_gsp_put_idx: u32_,
++    pub grid_license_state: u32_,
++    pub guest_os_type: u32_,
++    pub frl_config: u32_,
++    pub guest_info: VGPU_CPU_GSP_GUEST_INFO,
++    pub is_guest_info_populated: VGPU_CPU_GSP_BOOL,
++    pub guest_rpc_trace_buff_gsp_put_idx: u32_,
++}
++impl Default for VGPU_CPU_GSP_RESPONSE_BUFF_REGION__bindgen_ty_1 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++impl Default for VGPU_CPU_GSP_RESPONSE_BUFF_REGION {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
