@@ -2,24 +2,24 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C14260A3803
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF8360A2600
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pBJ7pEMN
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bbsLe6Yq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5656610F050;
-	Thu, 17 Dec 2026 18:48:52 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012030.outbound.protection.outlook.com [40.107.209.30])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E3C5A10F04F
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:48:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC0DF10F04F;
+	Thu, 17 Dec 2026 18:49:08 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012059.outbound.protection.outlook.com [52.101.53.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6617E10F04F
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:49:03 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pG2HJ/KUWLhpQnK/IynPmyqColChogSu9XxkKOyh93w9PVO9GOmpnzT//RAWTs/3Zptnub/asCFFkcDPU/4Pt2JeUoaoIv+RMvd/YtIwf/yrIHy5t/ZilDsZ1oCCbklTwydYMUQExDiHUh7E9G0OXusJZ6Vubc0N8p5o8iVwCdGLW5SFKhu8H3+lhrEH3So0btQyle+y4u4oSSXEh9jnlYg5z/ndTesOUPzkNWV9GZLSB27rlMPi/CagXOgkf2882k7Vd2kJBxCq1lZs+74dDnaLYy9gj7O3wz+M+Y6jTakA3irRbazzNhw33iHpavLcXuFbFpdBW/PgzOGcccUmUA==
+ b=VKU61QlCrx7RTDX8QzEtfVICv9GCm6yjTC9VEGel/VyWlZsHtsuJP/uYEldNEZm9AQKk6a1kL1n+N8aDqdMSVG+m/2gFRzcB3CyGrErtMngeUjFeGa3WW+1wjEifcDTgHka5EM8fc5Mq/y0Y5CuUzj9UixSleqVUr+bd7/CC7YDWsTatFh9UjSf6reDyDj4NLe2Jgd1dsVr6ZB3VIFKo8oB1LhtRdpl5BWQxQKR5BAMDyzMsj+awDscSccXQeSgfgb9BcMvT3m7/OFjv+pLPmEWUiTy3sDkZKz3NGOM7wQFRzHbO/59/tFaGdK9ZRwy4A3K4FJ/0Cr02RyQ+f5DsWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=N8d7Hijh1caMf9MnnZ7Towmr1Yy+o/5sMG8BKwggp/o=;
- b=Rl7a2sKfqTwJ/GJZRPa8RzAtini6nnpn2uHYikrNPwXDNhSOljlcg3JJiRAtoQj+fCJcg1akTrlHgFPVcZJPhqaC02/rG0KvD5VN4WE8rKlBW5qRx+lo7hWIdlLh4D6QN7b6+9YdtMTlb6lp7X57Q4zrl8wSankrDTtC1R2u/lJG4j90asvM8cl4ZXd8fbps6v6UBKgLnhlTosyD4XyQJeF0xY6kQqNDuuK90K9HZC2c5crk3VYH0b+Gd5S+5qnpYZfchxflV2Yxp3Emyh/3Loq/d/Asph/g9dJsQCv1+7UkkqFqb80j44l774nV5IC8WYnutqcxmxXLlhij7IPcEw==
+ bh=K6bWIxLrAfKBk5YLlAdC0WwhfQI5uuMtcNOkznOWzBM=;
+ b=acjSRzfKJGkWF0i1NvbUat0Nu2E9ZYtIk/4LVXtVHKiH+uDBh2+f8JMd8U1hCRqJx+h0OhqkRB2vOCM5redRmRHBaiw0rbUvyKYc+dhPJUo/nnRxm5jwbJ5lN9CDubmkbwjmnPotABzrspfG4YY/M1DKr2unZ/CM9ZTRk+HzNU9jtafImieYAXZf6LmrEw1n9X9OcFCJsryc01VFQnoUIpWEMA18lMLjU72vn1QvhnxEPReQq7ULYnsV7imblydsYLvhRgGg3YxsetzMt+BWIYKjdGb+JYiF7wPkrTf61TeEFKt3pDOGI/CmlhPMas8FSZdN884gYNple2RXsFTseA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -27,18 +27,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=N8d7Hijh1caMf9MnnZ7Towmr1Yy+o/5sMG8BKwggp/o=;
- b=pBJ7pEMNJ43ku6T6SIL5FeZMQehH0F+xacK1NWQzad5yH0/izGGCSce4Eu89scWGT8SNiRACSwBeSm7OyNNTIMbuGIEZ3KmC79ZcawotCo8oZ1lZVSFHtJzntgj+TxnWdjzL+UzGB6hfqtxfb5TXGas2OlUCVQZb9qmn8vl6HjQww0N9jAL+9Ya7PzEG2mKy6+AMZGORDQHsB9HC8kX2MbhSKn2fsJumViz6x/IhB11ulmofMdPCgW+E2jTVdjXf4r9N92PSomfHNMpzECf7xjJe04XKetWD+a7b/PAjY5qoo1618G99phvj/muQcsgr2vd/k47b6LQjWN1BKpnH0A==
-Received: from SJ0PR03CA0239.namprd03.prod.outlook.com (2603:10b6:a03:39f::34)
- by SN7PR12MB6863.namprd12.prod.outlook.com (2603:10b6:806:264::19)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 18:48:39 +0000
-Received: from SJ1PEPF000037B6.namprd05.prod.outlook.com
- (2603:10b6:a03:39f:cafe::1f) by SJ0PR03CA0239.outlook.office365.com
- (2603:10b6:a03:39f::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:48:39 +0000
+ bh=K6bWIxLrAfKBk5YLlAdC0WwhfQI5uuMtcNOkznOWzBM=;
+ b=bbsLe6YqI2SzbIoOngce7vNGPRlv7h6rXkyuSspEC7hWe4+z2tUA6+P2FFyRFAxUMz3XDariRz95hGXrMNeTPTLCPezk15e43SeRSp3ut+Vj3cJ0DFnS/urBDYzZDNvj18g1qsdYcWKTkZMCHpx0a70fL6meJ57SNrQoJJ+g7d1d+vC9Jw+0PMOAd32tuQKsuM7WEQqDUWvPL6FpKpsP8RkZWWqeUktsy2ypDiwWuLGdRwEHBQrfuPKNOy21Eg87sja5RTxjm/n8m+rfmwF2zyCy8pTf+ufUf7k8NC5gp5IIKYFdzrh3s/19UUkU1Gu2w2rTwtKUYYUE9XKorPABZA==
+Received: from BYAPR06CA0023.namprd06.prod.outlook.com (2603:10b6:a03:14b::45)
+ by DM3PR12MB9325.namprd12.prod.outlook.com (2603:10b6:0:46::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 18:48:54 +0000
+Received: from SJ1PEPF000037B5.namprd05.prod.outlook.com
+ (2603:10b6:a03:14b:cafe::e) by BYAPR06CA0023.outlook.office365.com
+ (2603:10b6:a03:14b::45) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Thu, 17
+ Dec 2026 18:48:52 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
@@ -47,17 +47,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B6.mail.protection.outlook.com (10.167.244.203) with Microsoft
+ SJ1PEPF000037B5.mail.protection.outlook.com (10.167.244.200) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:39 +0000
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:51 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:48:13 -0800
+ 2026 10:48:28 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:47:58 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 10:48:13 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -77,9 +77,10 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 11/32] gpu: nova-core: mm: add BarMapping
-Date: Fri, 18 Dec 2026 00:14:19 +0530
-Message-ID: <512bafebd29d91835f7bb4d0507b96950ddebdf2.1797530386.git.alkumar@nvidia.com>
+Subject: [PATCH v8 12/32] gpu: nova-core: gsp: cmdq: gmc: add types for
+ variable-length payloads
+Date: Fri, 18 Dec 2026 00:14:20 +0530
+Message-ID: <27b291c58ba4945d476f277e390989ed08e7f107.1797530386.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
 References: <cover.1797530386.git.alkumar@nvidia.com>
@@ -91,29 +92,29 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B6:EE_|SN7PR12MB6863:EE_
-X-MS-Office365-Filtering-Correlation-Id: cd1f5e4d-5bf1-4064-bf62-08df5c6e5d83
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B5:EE_|DM3PR12MB9325:EE_
+X-MS-Office365-Filtering-Correlation-Id: 826ded5a-f8d2-4abf-1902-08df5c6e6476
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003|261021135927099003|261102123227099003|261009223027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: T3PJ0vYmBcpRrbJhUGjk64avDfo4ZSUyaIMEQl01GXq9AX8Ppm8bGjlXojhzNkj2dlLSn3La2NHrjmaieZN0Rs6IF8g1G2+Bsc7CVejW+KIIRndTH7tz8qJKlQVIFslOGLtP9pEDffOEaeqw6pD+yeakIU3uea4SR3mj4MsOG8AXvfT5ZlxOOJnEQX8pMRp45Au6I9VTWeGO+fQpnuX2b7k25/RvjADlWII86VJwJNOrwcYBGl2DUwnZmeR5hUgEzBvtpxBNJsik+VTifMUsOtwl/bSpBvgwZZT2Olwm8QysKgRGIf3ISHYiEcGpaeIRYXyj4R1uT2pO87zNNKiThRX09vK/vSjnsFF08zOZ662+Wb/uq+g3I14+xxkpQyAcoI+BujBu8oCGHPr95TJHlSzOKRi7GFhPJV3kIYw0riOVD0RvUz9/EuqUUlQXlB9qqUV7knGR1i5dbE+1bCp4uBJVy2nXgiei4AY2iKsgT2SG8faxIvHmyUKC2bXufn3bghtn4x4ZX6CFcBzQ+CJ9c1rkN70Cg7SKLLQawROcjBzD7bV2HViAglYBQ66A1xVuzbRd6d4lRh5mSPmysALm/Dg2LHwmjPIOoT5ifNJ8Na0+aQzde/4zO0qo7k+bGbgBjTNsWDqmDPgM76HC0iGHMnFsQrqcy0qE/QNh15cHcI2pX6C0QJ5FRWPtZ2bn6t7y9I0FzGtpf4WeiyMTvoFoDw==
+ ARA:13230040|1800799024|36860700016|82310400026|23010399003|7416014|376014|56012099006|5023799004|11063799006|3023799007|22082099003|18002099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +yaSbDk4eJngkwpgC/EUci3uDyymHBxghRqEQxL1ujpNUKfnIU9pGGntM5OJn5LQ7W/k9PqYysov06/hFxGm/wWav1Rde908I5GVOXBk7UqyPQFWACm3wDbygChKcunR9gPuYz+2HwmHrnaD5cKhlLosZx//vHJQJFE5/adG0hqlv++b91JGUHQx1vEsVu1Z9sIRG90qDTG7lZNOM+dYPvVTV7nfy7Z8fpPTdWf9aLEg8gDnjQOh3P4eEphOzrTVsc2o2ygzGVtGtxSf3Xlfx3ygM64aqCqSorQ+1uDBvH77J8pJtj6EAsklxUUXZE/m0UuYwrM1oURG05DS6RlMTIvq0ix+rG/hjMNGkmOyexNQ6lvwR6Y00vNGm/JF9fI7ajoAXAlBKLaZteUFuONmY8Y0obVi7dKPQk5gOhhEK2r8oIsR5AQ8ZTfDOqwqGrg6r5eCP9Z9A/LgcFixUlKFwTQFnAxaZGCJV+huBP6HwLoChRNHBycbBo3DQhl7bM+ODNEhZbLKiTU30qcOcGPGtw+XNaoJxZF0n4lPOuv1DwigEoDe8pWw10/qlwB7VDAhMFbQUm49rXhhe25Fd+7W/eSJJL+Q7HPqxxhxOLAWm0Z5f3oaf4iVIJaLBgecvaapZAZ0WszalhBhu8PakX7kJ2StaeLFIumAGuJbNlMI+IdhTqS3gljsiDgeM5LraXzSyxQBMzOplzzeTLmShZn31w==
 X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261021135927099003)(261102123227099003)(261009223027099003)(261026140227099003)(10067099003);
+ SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(7416014)(376014)(56012099006)(5023799004)(11063799006)(3023799007)(22082099003)(18002099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Ps6v3NpRtuFoPVDA1mNFtzPn6ZyNfn8fFWSONvD8U7rupic5d9Q93NkAOdrXm/z9rpvoeTsV8u+DQQz19AgPy0wz+KEyhu2r8fND0/oSv/uYacbeZiFMhp2XSbDElk+JXihdWLOht6MhF3XyGVt/tBfbvM/WXkpHUJxL91RsxjmuA8M2yNy621t05YM0iCnJ/0viJEOTBJeSC7nWgDmdIoMfyh6A62QeQK/At1hTuf2GMGhgtmsWDfUBgduaELL8CVzrbRtU9YIysy3ESxXkS4GI0z8J6huNTpLXpK/h8IvcbaogRXl91zhIlE84p7+SG9H0buC98SzKijRdFGNwZZhYF5GbyCN4IKEY9t8UOZdoNL76B0ugPd+nRZhQuObSLtfqNGI6FO0LdfNCn+1/5DM+V805JwaqMqdfG6Is2WfPZbuegoFwOv7RVcdI/Ygf
+X-MS-Exchange-AntiSpam-MessageData-0: euYposKEALc+V7ZYKlckNMssdZN1F24D4CkD3qXmvYxp85o4+r+CwqDMSOoERabLzq1slpF71mn46tXSRG6qtRFy2mnQLYnEBN23U5b58YfGEAGsL91MCN8hnY/pvlnqxrlU8y+1V9//jFF1+8/4FKmAn74bhGe3bWoolImPk+eF4KTzp3tpvVPf9l22mR50WBovz0hjq1BDqvyuUCYFB8y9yMS8PhcE8VwUIaKfLtdBb4+J2J4Q3P6NbbWLRa41kD+sPbF4RGfEkFid0nui6mWTY+MSpFLW4sVXvpCmA+rvcrl7MSXcOYSIhMb92TUK+r5X01Q14QTAbSFTERz2RLNs3ZSYtozJH00u1CjMC7EvMmU/QDHMRjvAun+g4jIPRt/cIBZvnbNu6QTDJ85IKxhGGPAeQtpFLpR6uQe3hHFDo4y1ivays2ceeaq5yj4m
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:39.4688 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd1f5e4d-5bf1-4064-bf62-08df5c6e5d83
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:51.1263 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 826ded5a-f8d2-4abf-1902-08df5c6e6476
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B6.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B5.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6863
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9325
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,179 +134,214 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zhi Wang <zhiw@nvidia.com>
+From: Alexandre Courbot <acourbot@nvidia.com>
 
-vGPU communication buffers need CPU access to regions within their
-VramBlocks. Add BarMapping to map these regions through BAR1.
+Both the `CommandToGsp` and `MessageFromGsp` traits support a
+variable-length payload, described using a `SBufferIter` of two slices
+to represent the fact that the payload might wrap around the message
+queue.
 
-Store a VramRegion view that borrows its backing allocation, and carry
-that borrow through the mapping's lifetime. Borrow BarUser and GpuMm
-for mapping operations and unmap on drop. Use a higher-ranked cleanup
-callback to keep the resource and backing lifetimes covariant.
+The type of this slice is rather convoluted, and does not convey its
+purpose, eventually getting in the way of writing clean implementations
+of the traits.
 
-Provide an explicit unmap operation that consumes BarMapping and returns
-the borrowed VramRegion on success. On failure, return FailedBarUnmap
-with the error and mapping resources. The failed object exposes only
-error() and region(), so the type system prevents further MMIO access
-and unmap retries.
+Define two type aliases, `CommandPayload` and `MessagePayload` that are
+shorter to type and obvious as to their purpose, and use them where
+relevant.
 
-Dismiss the automatic unmap callback before the explicit attempt. The
-owner must retain the failed object and its backing allocation until
-device teardown.
-
-Cc: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/mm/bar_user.rs | 121 ++++++++++++++++++++++++++-
- 1 file changed, 119 insertions(+), 2 deletions(-)
+ drivers/gpu/nova-core/gsp/cmdq/gmc.rs     | 25 +++++----
+ drivers/gpu/nova-core/gsp/commands/gmc.rs | 62 +++++++++++------------
+ drivers/gpu/nova-core/gsp/load_exec.rs    |  9 ++--
+ 3 files changed, 48 insertions(+), 48 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index 1ac03d0ede5d..619ba6393a65 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -10,9 +10,17 @@
-         Mmio, //
-     },
-     new_mutex,
--    num::casts::arch::IntoSafeCastArch,
-+    num::casts::{
-+        arch::IntoSafeCastArch,
-+        FromSafeCast, //
-+    },
-     prelude::*,
--    sync::Mutex, //
-+    ptr::{
-+        Alignable,
-+        Alignment, //
-+    },
-+    sync::Mutex,
-+    types::ScopeGuard, //
- };
+diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+index 5fa2b8c145b0..2ff5fbc48d77 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+@@ -42,6 +42,18 @@
+ pub(crate) const GMC_MAX_PAYLOAD_SIZE: usize =
+     GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<QueueElementHeader>() - size_of::<GmcApiHeader>();
  
- use crate::{
-@@ -23,6 +31,7 @@
-             MappedRange,
-             Vmm, //
-         },
-+        vram::VramRegion,
-         GpuMm,
-         Pfn,
-         Vfn,
-@@ -184,6 +193,114 @@ fn drop(&mut self) {
++/// Payload of a GMC command.
++///
++/// Since the command queue is circular, the payload may loop onto the start of the queue. Hence it
++/// is presented as a [`SBufferIter`] of potentially two elements.
++pub(crate) type CommandPayload<'a> = SBufferIter<core::array::IntoIter<&'a mut [u8], 2>>;
++
++/// Payload of a GMC message.
++///
++/// Since the message queue is circular, the payload may loop onto the start of the queue. Hence it
++/// is presented as a [`SBufferIter`] of potentially two elements.
++pub(crate) type MessagePayload<'a> = SBufferIter<core::array::IntoIter<&'a [u8], 2>>;
++
+ /// Trait implemented by types representing a GMC command to send to the GSP.
+ ///
+ /// The main purpose of this trait is to provide [`Cmdq`] with the information it needs to send
+@@ -99,10 +111,7 @@ fn variable_payload_len(&self) -> usize {
+     /// unwritten space will lead to an error.
+     ///
+     /// Most commands don't have a variable-length payload, so this does nothing by default.
+-    fn init_variable_payload(
+-        &self,
+-        _dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
+-    ) -> Result {
++    fn init_variable_payload(&self, _dst: &mut CommandPayload<'_>) -> Result {
+         Ok(())
      }
+ 
+@@ -183,18 +192,14 @@ pub(crate) trait MessageFromGsp: Sized {
+     type InitError;
+ 
+     /// Method reading the reply from the payload of the message and returning it.
+-    fn read(
+-        payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>,
+-    ) -> Result<Self, Self::InitError>;
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError>;
  }
  
-+/// Resources required to access and tear down one BAR1 mapping.
-+struct BarMappingResources<'res, 'reg> {
-+    access: BarUserAccess<'res>,
-+    mm: &'res GpuMm<'res>,
-+    region: VramRegion<'reg>,
-+}
-+
-+/// A live BAR mapping that borrows its backing VRAM allocation.
-+///
-+/// The resource borrow and the backing allocation's borrow are independent. Dropping a live
-+/// mapping attempts to unmap it and may sleep. Use [`Self::unmap`] to handle errors explicitly.
-+#[must_use]
-+pub(crate) struct BarMapping<'res, 'reg> {
-+    inner: ScopeGuard<BarMappingResources<'res, 'reg>, for<'a, 'b> fn(BarMappingResources<'a, 'b>)>,
-+}
-+
-+/// Resources retained after a failed BAR1 unmap, with no further MMIO access or unmap attempts.
-+///
-+/// The owner must retain this object, and its backing allocation, until device teardown makes
-+/// the stale mapping harmless. Dropping this object does not retry the failed operation.
-+#[must_use]
-+pub(crate) struct FailedBarUnmap<'res, 'reg> {
-+    resources: BarMappingResources<'res, 'reg>,
-+    error: Error,
-+}
-+
-+#[expect(dead_code)]
-+impl<'reg> FailedBarUnmap<'_, 'reg> {
-+    pub(crate) fn error(&self) -> Error {
-+        self.error
-+    }
-+
-+    pub(crate) fn region(&self) -> &VramRegion<'reg> {
-+        &self.resources.region
-+    }
-+}
-+
-+#[expect(dead_code)]
-+impl<'res, 'reg> BarMapping<'res, 'reg> {
-+    /// Maps `region`, which must start and end on a page boundary.
-+    pub(crate) fn new(
-+        bar_user: &'res BarUser<'res>,
-+        mm: &'res GpuMm<'res>,
-+        region: VramRegion<'reg>,
-+        writable: bool,
-+    ) -> Result<Self> {
-+        const PAGE_SIZE_ALIGN: Alignment = Alignment::new::<PAGE_SIZE>();
-+        const U64_PAGE_SIZE: u64 = cv!(PAGE_SIZE);
-+
-+        let range = region.range();
-+        if range.start.align_down(PAGE_SIZE_ALIGN) != range.start
-+            || range.end.align_down(PAGE_SIZE_ALIGN) != range.end
-+        {
-+            return Err(EINVAL);
-+        }
-+
-+        let num_pages = usize::try_from(region.len() / U64_PAGE_SIZE).map_err(|_| EOVERFLOW)?;
-+        let mut pfns = KVec::with_capacity(num_pages, GFP_KERNEL)?;
-+        for page in 0..num_pages {
-+            let address = u64::from_safe_cast(page)
-+                .checked_mul(U64_PAGE_SIZE)
-+                .and_then(|byte_offset| byte_offset.checked_add(range.start))
-+                .ok_or(EOVERFLOW)?;
-+            pfns.push(Pfn::from(VramAddress::from_raw(address)), GFP_KERNEL)?;
-+        }
-+
-+        let access = bar_user.map(mm, &pfns, writable)?;
-+
-+        Ok(Self {
-+            inner: ScopeGuard::new_with_data(
-+                BarMappingResources { access, mm, region },
-+                unmap_on_drop,
-+            ),
-+        })
-+    }
-+
-+    pub(crate) fn region(&self) -> &VramRegion<'reg> {
-+        &self.inner.region
-+    }
-+
-+    /// Returns a typed MMIO view of a `T` located at the start of the mapped region.
-+    ///
-+    /// Returns an error if a `T` does not fit within the region or is not properly aligned.
-+    pub(crate) fn view<T>(&self) -> Result<Mmio<'_, T>> {
-+        // The mapping covers exactly the region, so this also checks that the `T` fits within it.
-+        self.inner.access.view(0)
-+    }
-+
-+    /// Consumes the live mapping, returning its region only after unmapping succeeds.
-+    ///
-+    /// On failure the returned object retains the resources, prohibits further MMIO access,
-+    /// and prevents automatic cleanup from retrying the operation.
-+    pub(crate) fn unmap(self) -> Result<VramRegion<'reg>, FailedBarUnmap<'res, 'reg>> {
-+        let mut resources = self.inner.dismiss();
-+        match resources.access.unmap(resources.mm) {
-+            Ok(()) => Ok(resources.region),
-+            Err(error) => Err(FailedBarUnmap { resources, error }),
-+        }
-+    }
-+}
-+
-+// Independent callback lifetimes keep BarMapping covariant.
-+fn unmap_on_drop(mut resources: BarMappingResources<'_, '_>) {
-+    if let Err(error) = resources.access.unmap(resources.mm) {
-+        kernel::pr_err!("failed to unmap BAR1 region: {:?}\n", error);
-+    }
-+}
-+
- /// Run MM subsystem self-tests during probe.
- ///
- /// Tests page table infrastructure and `BAR1` MMIO access using the `BAR1`
+ /// Reply type for commands that the GSP answers with a status and no payload.
+ impl MessageFromGsp for () {
+     type InitError = Infallible;
+ 
+-    fn read(
+-        _payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>,
+-    ) -> Result<Self, Self::InitError> {
++    fn read(_payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
+         Ok(())
+     }
+ }
+diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+index 44a51c3ef9e8..927e81b6e624 100644
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -10,38 +10,37 @@
+     time::Delta, //
+ };
+ 
+-use crate::{
+-    gsp::{
+-        cmdq::{
+-            gmc::{
+-                CommandToGsp,
+-                MessageFromGsp,
+-                GMC_MAX_PAYLOAD_SIZE, //
+-            },
+-            NoReply, //
++use crate::gsp::{
++    cmdq::{
++        gmc::{
++            CommandPayload,
++            CommandToGsp,
++            MessageFromGsp,
++            MessagePayload,
++            GMC_MAX_PAYLOAD_SIZE, //
+         },
++        NoReply, //
++    },
++    commands::{
++        GspStaticInfo,
++        PowerStateLevel, //
++    },
++    fw::{
+         commands::{
+-            GspStaticInfo,
+-            PowerStateLevel, //
+-        },
+-        fw::{
+-            commands::{
+-                GspInitRequest,
+-                GspInitResponseSchema,
+-                GspSuspendFlags, //
+-            },
+-            GmcCommandId, //
++            GspInitRequest,
++            GspInitResponseSchema,
++            GspSuspendFlags, //
+         },
+-        nvkv::{
+-            Decoder,
+-            Encodable,
+-            Encoder,
+-            Schema,
+-            UnknownKeyPolicy, //
+-        },
+-        GspBootContext, //
++        GmcCommandId, //
++    },
++    nvkv::{
++        Decoder,
++        Encodable,
++        Encoder,
++        Schema,
++        UnknownKeyPolicy, //
+     },
+-    sbuffer::SBufferIter, //
++    GspBootContext, //
+ };
+ 
+ /// The `GSP_INIT` command, which carries the system information and registry keys to GSP-RM.
+@@ -94,10 +93,7 @@ fn variable_payload_len(&self) -> usize {
+         self.payload_bytes().len()
+     }
+ 
+-    fn init_variable_payload(
+-        &self,
+-        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
+-    ) -> Result {
++    fn init_variable_payload(&self, dst: &mut CommandPayload<'_>) -> Result {
+         dst.write_all(self.payload_bytes())
+     }
+ }
+@@ -140,7 +136,7 @@ impl MessageFromGsp for GspStaticInfo {
+     ///   or omits a required key, if GSP-RM reported no framebuffer region, or if the FIFO engine
+     ///   count or indexed entries exceed the supported table capacity.
+     /// - `ENOMEM` if the words, decoded regions, or FIFO engine IDs cannot be allocated.
+-    fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Self> {
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+         let words = payload.flush_into_kvvec::<u64>(GFP_KERNEL)?;
+ 
+         let decoder = Decoder::new(&words, UnknownKeyPolicy::Ignore);
+diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
+index 71ae3a2b75a5..b5c02e382364 100644
+--- a/drivers/gpu/nova-core/gsp/load_exec.rs
++++ b/drivers/gpu/nova-core/gsp/load_exec.rs
+@@ -12,8 +12,6 @@
+ //!   memory (DMEM) of a falcon, and the DMA engine that loads a binary into them. The DMA engine
+ //!   accesses the framebuffer or system memory through the FBIF (Framebuffer Interface).
+ 
+-use core::array;
+-
+ use kernel::{
+     device,
+     dma::DmaAddress,
+@@ -42,7 +40,8 @@
+     gsp::{
+         cmdq::gmc::{
+             GmcMessage,
+-            MessageFromGsp, //
++            MessageFromGsp,
++            MessagePayload, //
+         },
+         fw::GmcCommandId,
+         GspBootContext, //
+@@ -382,7 +381,7 @@ struct HsBinaryParams {
+ impl MessageFromGsp for HsBinaryParams {
+     type InitError = Error;
+ 
+-    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+         let mut params = Self::new_zeroed();
+ 
+         payload.read_exact(params.as_mut_bytes())?;
+@@ -498,7 +497,7 @@ fn fbif_target(&self) -> Result<FalconFbifTarget> {
+ impl MessageFromGsp for GenericBootloaderParams {
+     type InitError = Error;
+ 
+-    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+         let mut params = Self::new_zeroed();
+ 
+         payload.read_exact(params.as_mut_bytes())?;
