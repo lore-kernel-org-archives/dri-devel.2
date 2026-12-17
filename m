@@ -2,95 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAA6606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 07:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7090E606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 07:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d22HHBKS
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dx4dIAFJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CBED6112D3B;
-	Thu, 17 Dec 2026 07:53:37 +0000 (UTC)
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com
- [209.85.210.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 998BC112D47
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:53:31 +0000 (UTC)
-Received: by mail-pf1-f179.google.com with SMTP id
- d2e1a72fcca58-8e1e3569cf9so194875b3a.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:53:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797494011; x=1798098811; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=uAbYxri0jdTDdps0O7mdmoEkKWM/MXyfuExKQ2g+4eU=;
- b=d22HHBKSYIk/q68jSs9BLCZyiFb+V72qfPt+m0I8twX3aQz2Ujt7Z2pbb4lcMo05Sl
- P/yhcS87udnvycBDeQeZX3GGQ30H2QawwP01r4m7sIQmk7yRUepnbw03e1inGMiAyS3d
- DL8GO7R+EDDVykPCu/LeMxX3zUw99lRIPmy9jKuVY1lip6hUXi7wyfLow48keDTATnfh
- ercMEGOICW6JOm3Jgkb/84nQj3cHoj9yOH2o/66K3Rrhr0ZkYFZtzFN7TMoPOpagm/sE
- Iz5AiZbatYGcXlNb0zinhjXq42ngEMoVMUb64m0tnADJ0mi46nG+UD6NR12HR7w81XpT
- Jd0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797494011; x=1798098811;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=uAbYxri0jdTDdps0O7mdmoEkKWM/MXyfuExKQ2g+4eU=;
- b=gW1punx9Bt0FiH7BpBnkvi6kTR2HoG8HP4x9MzRSzQkJ8VHP2sINAy4x0jKT5zY6Gm
- 7XIB/6aVqeJdjhYzzyGNSpmTVS5B6V96enlC2s2eSuvQLYjwZXoLuRGRaWaqX/4g0hUv
- irJ6ptN7zKfWosySw9V8VOEVlp7GWnmDDnFHEt/VZe4GFGcHhpsIpV7r6p15iHJD7TKT
- +SYMEQ/9JflsJWqJrcBeneZmgSKn2t4oodybVMWe78MyWk5KklTsFQFZTC18dJzyN71I
- hoGgNDTzluQ/XiEAgbov6fp46IHl8ngacQo94aSxh6Msaooqh5VIoYhkevOoM/117mmE
- Mo4Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErFY8y1hQmgg5RofFwhcNIYkhEPs4IXOJgBEHDc/GNSdJgzTHH1zgQfYJ8sGtYF+WmgG4pf22rbcric=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEH8UEgeZ7xror5NxNIyvI0MvDH7+WYZlv5L3Kc4G6t/JYbugpI
- LwG1CK+kD17bm7fW5bptVifAl+Dwpdf/IRiFtzEDRMqpS1chAmvkmtD5
-X-Gm-Gg: AZFdTZfv6bV4ijmVg1ELG6LficgtQSCy0bn/ajrJ52QFpoMk1YyAwJK+sPrzd6JnfU0
- 1+BnowlZ/U1G28c0oKRYd31j5ayRfncaQjiVTRLCfsthqW+wm6rDFed6F51xzJe+I3+F/NwqL06
- LdQOznsu+kI2kPbzJCTHkx1AxGtYtNxYWSPwf2pvSEMvMfY07Jqe9lM5vgMDON7M+KOLlrKnsx0
- 6bJDYN38rtsj1/CqW1Cen2XWjG73Fr3CXNBz9daSYaNyWX7r0ySB7UGgoLIcNbechk9rzuCDK6S
- pmpR5IoYCnIirVKLLkCb5OwtIk0mBJPznYgVIpylT+6krdt+v9wXAATh/w3jlR8mAdvEcnLdvUK
- BHw5mbW999LSNQi6MCp+70aOvoSSib+bIuD/IFzktZbZTFayGUC/HqcjPWsZ1MLagi/Xk92aqjN
- NYFA5bf2lDWd8aDkb/ya2LyGos/2E8gpep6N9j0j2XRPj9mGmjbR0EuOiMA6gFiixdPLnn7n56J
- UFTTr2j41me3ByIsmFUrqAN0aYjjy1FwCr1lYS9fhKWSM9ZKiNRPkCaVOqzn1VxYY/CzNN/qHrH
- Q/iB5Mzeriffq7X5bf+X4vl8GO+1q/FovxjoAbJpjQ1CPOw/0463mc6mbVj9vtc/WUCofm5yO6Z
- Ik8xRiX9sQTQZJV0VgBgvYpeK78RuATXuEYtQ29SaFMsy7uI=
-X-Received: by 2002:a05:6a00:1f04:b0:8e2:3cd6:4243 with SMTP id
- d2e1a72fcca58-8f21091addbmr774638b3a.22.1797494010955; 
- Wed, 16 Dec 2026 23:53:30 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7608c012sm7461518b3a.2.2026.12.16.23.53.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 23:53:30 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>,
- Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>,
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Deborah Brouwer <deborah.brouwer@collabora.com>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- llvm@lists.linux.dev
-Subject: [PATCH 2/2] drm/tyr: stop polling AS slots after a command timeout
-Date: Thu, 17 Dec 2026 15:52:32 +0800
-Message-ID: <20261217-batch4-work-v1-2-43f61b22479e@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
-References: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B9B3810E288;
+	Thu, 17 Dec 2026 07:55:28 +0000 (UTC)
+Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 756D910E288
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:55:22 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=2m+k4/KVNfqT92Wt8LqVmfjACsV+dFfoFZMdm3ZwI+M=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797494120; v=1; x=1798098920;
+ b=Dx4dIAFJGL+f8Yt1rS6WwneOV2tKJp7bonuaId3iUmqv57HLiGTeEXpk8MzA7Amnwu6aWaqG
+ QWCWcoXuDpznpLCoBTS0bi6vN7UIGEeBa+kga9C4DWqv0hbL/8zXdEV/e3Gt2yS0z4SIseBNN0S
+ DPe3ZtWjjReNso0lZ8EJs5p4=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 97a9cc899d2b8fd8;
+ Thu, 17 Dec 2026 07:55:15 +0000
+X-Mizu-Trace-ID: 97a9cc899d2b8fd8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b3f96316-d571-4e17-a5ee-2365d222c135@linux.dev>
+Date: Thu, 17 Dec 2026 15:55:06 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
+ kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
+ media-ci@linuxtv.org
+Subject: Re: [PATCH 1/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
+ <sashiko-outbox-272768@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <sashiko-outbox-272768@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -103,110 +70,69 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An AS command that leaves AS_STATUS active causes every subsequent
-command to wait for the full 10 ms polling timeout. Tyr currently has
-no reset support to recover a stuck command.
 
-Remember slots whose readiness poll returned ETIMEDOUT. On a subsequent
-wait, read STATUS once and return EIO if the slot is still active.
-Clear the timeout bit once the slot becomes idle so that a late command
-completion does not permanently prevent later commands or teardown.
-Also recheck STATUS after a polling timeout before recording the fault,
-since the task may have been preempted after its last register read.
+在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] iommufd: exited source_mm in pin_memfd_pages() breaks or
+>    bypasses cgroups
+> --
+>
+> commit 4b7f48a1559f9d97d9f8ce4e6ddae05c0bf28d0a
+> Author: Hongfu Li <lihongfu@kylinos.cn>
+>
+> iommufd: charge memfd folios to the mapping owner's cgroups
+>
+> This commit threads an mm_struct pointer through memfd_pin_folios(),
+> memfd_alloc_folio(), hugetlb_reserve_pages(), and
+> alloc_hugetlb_folio_reserve() so iommufd can charge hugetlb memfd
+> allocations to pages->source_mm rather than current->mm.
+>
+>> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+>> index fcdbde007a9ab..2ecf30917823e 100644
+>> --- a/drivers/iommu/iommufd/pages.c
+>> +++ b/drivers/iommu/iommufd/pages.c
+> [ ... ]
+>> @@ -838,8 +839,8 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>>   	 * we can compute npages pinned, and avoid looping over folios here
+>>   	 * if upages == NULL.
+>>   	 */
+>> -	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+>> -				   nfolios, &offset);
+>> +	nfolios = memfd_pin_folios(user->file, pages->source_mm, start, end,
+>> +				   user->ufolios, nfolios, &offset);
+>>   	if (nfolios <= 0)
+>>   		return nfolios;
+> [Severity: High]
+> Can pin_memfd_pages() pass an exited pages->source_mm here and either fail
+> pinning with -ENOMEM or charge root_mem_cgroup instead of the confined
+> cgroup?
+>
+> iopt_alloc_pages() only holds mmgrab() on pages->source_mm, and
+> pfn_reader_user_pin() skips mmget_not_zero(pages->source_mm) when user->file
+> is set.  If a confined child maps an unpopulated memfd and exits,
+> mm_update_next_owner() clears pages->source_mm->owner to NULL.
+>
+> On later pinning, get_mem_cgroup_from_mm() sees a non-NULL mm with a NULL
+> owner and charges root_mem_cgroup instead of falling back to current->mm,
+> bypassing memory.max.  With CONFIG_CGROUP_HUGETLB and CONFIG_MEMCG enabled,
+> hugetlb_cgroup_from_mm() returns NULL and fails pinning with -ENOMEM.
+>
+> The later commit "mm/hugetlb_cgroup: fall back to root when the mm has no
+> owner" avoids the -ENOMEM by charging root_h_cgroup, which leaves the
+> root_mem_cgroup bypass unfixed and extends the same bypass to
+> hugetlb.<size>.max and hugetlb.<size>.rsvd.max.
 
-Check readiness before writing the AS configuration or LOCKADDR
-registers. This prevents a retry from overwriting parameters while an
-earlier command is still active. Validate the slot before accessing
-registers or shifting the timeout mask, and preserve non-timeout errors.
-
-Link: https://lore.kernel.org/all/20261208-emailbox-review-0008-v2-1-98644ebc1852@gmail.com/
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
----
- drivers/gpu/drm/tyr/mmu/address_space.rs | 45 +++++++++++++++++++++++++++-----
- 1 file changed, 39 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
-index cadf400d2f19..3522444f3674 100644
---- a/drivers/gpu/drm/tyr/mmu/address_space.rs
-+++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
-@@ -150,2 +150,5 @@ fn as_config(&self) -> Result<AddressSpaceConfig> {
- pub(crate) struct AddressSpaceManager<'drm> {
-+    /// Bitmask of AS slots whose last readiness poll timed out.
-+    as_fault: u32,
-+
-     /// Parent device used for logging.
-@@ -179,2 +182,3 @@ pub(super) fn new(
-         Ok(Self {
-+            as_fault: 0,
-             dev,
-@@ -217,5 +221,8 @@ fn validate_as_slot(&self, as_nr: usize) -> Result {
-     /// Returns an error if polling times out after 10ms or if register access fails.
--    fn as_wait_ready(&self, as_nr: usize) -> Result {
-+    /// A slot that previously timed out is checked once and returns [`EIO`] while
-+    /// it is still active. If it has become idle, its timeout state is cleared.
-+    fn as_wait_ready(&mut self, as_nr: usize) -> Result {
-+        self.validate_as_slot(as_nr)?;
-         let io = &*self.iomem;
--        let op = || {
-+        let read_status = || {
-             let status_reg = STATUS::try_at(as_nr).ok_or(EINVAL)?;
-@@ -223,6 +230,30 @@ fn as_wait_ready(&self, as_nr: usize) -> Result {
-         };
-+        let fault_bit = 1 << as_nr;
-+        if self.as_fault & fault_bit != 0 {
-+            if read_status()?.active_ext() {
-+                return Err(EIO);
-+            }
-+            self.as_fault &= !fault_bit;
-+            return Ok(());
-+        }
-+
-         let cond = |status: &STATUS| -> bool { !status.active_ext() };
--        poll::read_poll_timeout(op, cond, Delta::from_micros(50), Delta::from_millis(10))?;
-+        let result = poll::read_poll_timeout(
-+            &read_status,
-+            cond,
-+            Delta::from_micros(50),
-+            Delta::from_millis(10),
-+        );
- 
--        Ok(())
-+        if matches!(result, Err(ETIMEDOUT)) {
-+            // The slot may have completed while this task was preempted after
-+            // the last status read. Check once more before recording a timeout.
-+            if !read_status()?.active_ext() {
-+                return Ok(());
-+            }
-+            self.as_fault |= fault_bit;
-+            dev_err!(self.dev, "AS {} command timed out", as_nr);
-+        }
-+
-+        result.map(|_| ())
-     }
-@@ -253,3 +284,3 @@ fn as_send_cmd_and_wait(&mut self, as_nr: usize, cmd: MmuCommand) -> Result {
-     fn as_enable(&mut self, as_nr: usize, as_config: &AddressSpaceConfig) -> Result {
--        self.validate_as_slot(as_nr)?;
-+        self.as_wait_ready(as_nr)?;
- 
-@@ -296,3 +327,3 @@ fn as_enable(&mut self, as_nr: usize, as_config: &AddressSpaceConfig) -> Result
-     fn as_disable(&mut self, as_nr: usize) -> Result {
--        self.validate_as_slot(as_nr)?;
-+        self.as_wait_ready(as_nr)?;
- 
-@@ -396,2 +427,4 @@ fn as_start_update(&mut self, as_nr: usize, region: &Range<u64>) -> Result {
- 
-+        self.as_wait_ready(as_nr)?;
-+
-         let io = &*self.iomem;
+The analysis is correct, and I will fix this in v2.
 
 -- 
-2.43.0
+Best regards,
+Hongfu
 
