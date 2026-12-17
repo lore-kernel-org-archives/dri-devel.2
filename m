@@ -2,95 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EE6606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD26606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:45:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=nVWL4OT/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/PMk9ea
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D9A0810EFD2;
-	Thu, 17 Dec 2026 12:42:44 +0000 (UTC)
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
- [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 938B010EFD2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:42:38 +0000 (UTC)
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi
- [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id E9EA66DC;
- Thu, 17 Dec 2026 13:39:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797511187;
- bh=QpMkfQBeMvl2kL9UJMgFhifudnIQPhReLnrcik6IAi8=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=nVWL4OT/HHCSqtc0BN2di07XFUGTXsZc1Rwe3qCIfNKCkd5SGFhQ+2rX+dHacJUA7
- bKPkTi+wO/c3JvaumSEE+0zwI0uAC5ZhFwHManf4B4stGUY2KJYDsr+ltZHIaSiBcz
- N06bYzLP6T5arUhAerQIT4iW7+1casdKMfs6mVDo=
-Message-ID: <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
-Date: Thu, 17 Dec 2026 14:42:33 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7CE14112FE5;
+	Thu, 17 Dec 2026 12:45:38 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 313B2112FE5
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:45:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id DA8AD43597;
+ Thu, 17 Dec 2026 12:45:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8901F01565;
+ Thu, 17 Dec 2026 12:45:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797511532;
+ bh=UiwAR4U7qP91DhEmTfipWBrAUt9+XFNeBD/tDAGTXls=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=d/PMk9ea7BVyuBHTtno73zkHKmnwOAURAgfh+tliwCpa2Y2zcJvMMf2GSsUcKn4Zh
+ n503OQ7xGSVxzoPAARwSIGTkKMgntznGiXeCiNpF7E2WHyasw+6YTVvQ1TwHwcZrrH
+ kVCwfYwztktGvv1XT/sx+cTU/bVDlrWge2EHY2mJrjAQ5eEv+8hOElyLbNYMjvo1rO
+ UwKadvJ0GGHzZrsfMxnKxi9fnwCrinLl4g7lL40F4qlzy0DOfRNZt0i9RthDjYQJZH
+ 1Yx3JyaIIEp9ci51ZqJ9/5kUAgdo+6PoufxUoRfeyblJjXYlgG7y3ONpol/TarazD2
+ +EoxpVRCNdO6A==
+Message-ID: <sashiko-outbox-275246@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] accel/ivpu: Add Quality of Service (QoS) support
+To: "Dawid Osuchowski" <dawid.osuchowski@linux.intel.com>,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217122204.3062905-4-dawid.osuchowski@linux.intel.com>
+References: <20261217122204.3062905-1-dawid.osuchowski@linux.intel.com>
+ <20261217122204.3062905-4-dawid.osuchowski@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
-To: Max <max.oss.09@gmail.com>, Francesco Dolcini <francesco@dolcini.it>
-Cc: Adrien Grassein <adrien.grassein@gmail.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20250728150059.2642055-1-max.oss.09@gmail.com>
- <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
- <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
-Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- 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
-In-Reply-To: <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 12:45:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,119 +50,188 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Max,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] accel/ivpu: ivpu_is_capable() misses JSM API 3.42 check for
+  QoS
+- [Medium] accel/ivpu: ivpu_cmdq_set_qos() races with device reset and
+  recovery
+- [Low] accel/ivpu: DRM_IVPU_CAP_CMDQ_SET_QOS skips UAPI capability ID 6
+--
 
-On 17/12/2026 14:26, Max wrote:
-> Hi Tomi
-> 
-> As I'm retired I no longer have access to documentation
+commit 5095a62946f838ecc0f4b6dbec4eadba50024c20
+Author: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
 
-Ah, so beach and margaritas? ;)
+accel/ivpu: Add Quality of Service (QoS) support
 
-> and HW. I added some notes below from memory and hope
-> Francesco can chime in with better information.
-> 
-> Am Donnerstag, dem 17.12.2026 um 12:43 +0200 schrieb Tomi Valkeinen:
->> Hi,
->>
->> On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
->>> From: Max Krummenacher <max.krummenacher@toradex.com>
->>>
->>> The datasheet of lontium-lt8912b doesn't require blanking during
->>> the HFP period. Thus use LP during HFP.
->>>
->>> Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
->>> as the DSI host.
->>
->> I'm a bit curious about this change. I started looking at this, as it
->> broke output with Renesas' DSI (rcar-dsi).
->>
->> Studying the issue with a DSI analyzer showed me one issue with
->> rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent
->> EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it
->> when the EoTps are only in the vertical blanking. But when HFP was
->> changed to LP blanking, we get EoTps after every line, and that wasn't
->> ok with lt8912b.
->>
->> Adding EoTp support to rcar-dsi helped there. However, I still see blank
->> screens with certain modes, and I can't see what's wrong with the DSI
->> transmission. So a few questions:
->>
->> Where does the lt8912b datasheet say it supports LP-11 for horizontal
->> blanking?
->>
->> tc358768 driver doesn't support MIPI_DSI_MODE_VIDEO_NO_HFP, so what is
->> the value of testing with tc358768?
-> 
-> The patch addressed an issue we had with
-> samsung-dsim -> lt8912b -> monitor.
-> The other system where I had access was
-> RGB -> tc358768 -> lt8912b -> monitor.
-> So this was regression testing. It worked with and without the
-> patch.
-> 
->>
->> What video modes did you test? The EoTp fix on rcar helped with many
->> modes, but I still see multiple modes failing, which get fixed if I
->> change HFP blanking to blanking packet: 1680x1050@59.88,
->> 1280x1024@75.02, 1280x1024@60.02.
->>
->> A quick look at samsung-dsim hints that it doesn't deal with the case
->> where HFP size is too small for LP-11 blanking. Did you try with short
->> HFPs to validate the functionality?
-> 
-> I only tested with modes the various monitors we use for testing
-> provided in their EDID.
-> 
->>
->> And last, why was this change made? I feel using LP-11 blanking in
->> horizontal blanking is a bit tricky with DSI. It requires quite exact
->> timing calculations, involving analog HS-LP-HS times that are not at all
->> obvious on most platforms. Does it really help with saving power? How much?
-> 
-> In the samsung-dsim case at least some modes didn't produce a
-> useful picture. IIRC the monitor showed output like it wasn't
-> able to sync.
+This commit adds per-command-queue Quality of Service (QoS) level support
+for NPU 60XX and newer, exposing DRM_IVPU_CAP_CMDQ_SET_QOS,
+DRM_IVPU_PARAM_CMDQ_QOS, and a qos field in struct drm_ivpu_cmdq_create.
 
-Do you mean that without this change, some modes didn't work, but with 
-the change all modes (from your monitor) worked?
+> diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
+> index 2c761a6aa6cad..30a3fcc70660f 100644
+> --- a/drivers/accel/ivpu/ivpu_drv.c
+> +++ b/drivers/accel/ivpu/ivpu_drv.c
+> @@ -245,6 +245,8 @@ bool ivpu_is_capable(struct ivpu_device *vdev, u32 ca=
+pability)
+>  	case DRM_IVPU_CAP_MANAGE_CMDQ:
+>  	case DRM_IVPU_CAP_CMDQ_SET_PRIORITY:
+>  		return vdev->fw->sched_mode =3D=3D VPU_SCHEDULING_MODE_HW;
+> +	case DRM_IVPU_CAP_CMDQ_SET_QOS:
+> +		return ivpu_hw_ip_gen(vdev) >=3D IVPU_HW_IP_60XX;
+>  	default:
+>  		return false;
+>  	}
 
-> It for sure wasn't about saving power. I didn't do any measurements.
+[Severity: Medium]
+Should DRM_IVPU_CAP_CMDQ_SET_QOS also check that the loaded firmware
+implements JSM API 3.42 or newer?
 
-Alright.
+This patch bumps VPU_JSM_API_VER_MINOR to 42 and repurposes reserved_1 in
+struct vpu_ipc_msg_payload_hws_set_context_sched_properties as qos, while
+ivpu_fw_parse() still accepts firmware down to JSM API 3.24 via
+IVPU_FW_CHECK_API_COMPAT().
 
-Based on that, I'd almost lean towards reverting this change. lt8912b 
-works fine with horizontal blanking packets. LP-11 blanking brings 
-additional restrictions, not handled by rcar-dsi and, afaics (I haven't 
-tested), samsung-dsim.
+On NPU 60XX running older compatible firmware (3.24 through 3.41), the
+driver advertises QoS support and sends non-zero values in what the
+firmware expects to be zero padding.  That either causes the firmware to
+reject VPU_JSM_MSG_SET_CONTEXT_SCHED_PROPERTIES (breaking queue
+registration or QoS updates) or silently ignores the level while
+DRM_IVPU_PARAM_CMDQ_QOS reports it as active.
 
-The behavior you saw suggests to me that there's an issue with 
-samsung-dsim, and, somehow, using LP-11 for HFP helped with this 
-particular encoder. This is just a guess, of course.
+[ ... ]
 
-That said, the change is not wrong as such: lt8912b does support LP-11 
-horizontal blanking, and possibly all the modes would work fine on 
-rcar-dsi if the driver fell back to blanking packets when HFP gets small 
-enough (but, I think, samsung-dsim would break if not improved similarly).
+> diff --git a/drivers/accel/ivpu/ivpu_job.c b/drivers/accel/ivpu/ivpu_job.c
+> index 6942f17022bf4..a96f14ddbce6d 100644
+> --- a/drivers/accel/ivpu/ivpu_job.c
+> +++ b/drivers/accel/ivpu/ivpu_job.c
 
-But my feeling is that LP-11 blanking in general is just more risky 
-(wrt. drivers supporting it correctly) than blanking packets, and its 
-only point is to save power.
+[ ... ]
 
-And that said, if rcar-dsi doesn't support the LP-11 blanking limits 
-correctly, maybe it should just ignore MIPI_DSI_MODE_VIDEO_NO_HFP (and 
-the other flags) and always use blanking packets. But the same goes for 
-samsung-dsim, yet there LP-11 blanking helps with the issue you saw...
+> +int ivpu_cmdq_set_qos(struct ivpu_file_priv *file_priv, u32 cmdq_id, u64=
+ qos)
+> +{
+> +	struct ivpu_device *vdev =3D file_priv->vdev;
+> +	struct ivpu_cmdq *cmdq;
+> +	u8 jsm_qos;
+> +	int ret =3D 0;
+> +
+> +	ret =3D ivpu_cmdq_qos_args_check(vdev, cmdq_id, qos);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D ivpu_rpm_get(vdev);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	mutex_lock(&file_priv->lock);
+> +
+> +	cmdq =3D ivpu_cmdq_acquire(file_priv, cmdq_id);
+> +	if (!cmdq || cmdq->is_legacy) {
+> +		ret =3D -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	jsm_qos =3D ivpu_job_to_jsm_qos(qos);
+> +	if (cmdq->qos =3D=3D jsm_qos)
+> +		goto out;
+> +
+> +	if (cmdq->db_id) {
+> +		ret =3D ivpu_jsm_hws_set_context_sched_properties(vdev, file_priv->ctx=
+.id, cmdq_id,
+> +								cmdq->priority, jsm_qos);
+> +		if (ret)
+> +			goto out;
+> +	}
+> +
+> +	cmdq->qos =3D jsm_qos;
+> +
+> +out:
+> +	mutex_unlock(&file_priv->lock);
+> +	ivpu_rpm_put(vdev);
+> +	return ret;
+> +}
 
-I love DSI! ;)
+[Severity: Medium]
+Can ivpu_cmdq_set_qos() race with device reset or recovery?
 
-  Tomi
+Unlike ivpu_submit() and ivpu_context_abort_work_fn(), ivpu_cmdq_set_qos()
+does not hold down_read(&vdev->pm->reset_lock) around ivpu_rpm_get() and
+the JSM call.  If the device was RPM_SUSPENDED when ivpu_pm_reset_begin()
+called pm_runtime_disable(), dev->power.last_status stays RPM_SUSPENDED
+even after pm_runtime_set_active() runs in ivpu_pm_reset_complete():
 
+CPU0 (reset/recovery)             CPU1 (DRM_IVPU_PARAM_CMDQ_QOS)
+ivpu_pm_reset_begin()
+  pm_runtime_disable()
+    last_status =3D RPM_SUSPENDED
+  down_write(&reset_lock)
+...
+ivpu_pm_reset_complete()
+  ivpu_resume()
+  pm_runtime_set_active()
+    runtime_status =3D RPM_ACTIVE
+  up_write(&reset_lock)
+                                  ivpu_cmdq_set_qos()
+                                    ivpu_rpm_get()
+                                      pm_runtime_resume_and_get()
+                                        -> -EACCES (disable_depth > 0)
+                                      pm_runtime_set_suspended()
+                                        <-- corrupts runtime_status
+  pm_runtime_enable()
+
+Because ivpu_rpm_get() unconditionally calls pm_runtime_set_suspended() on
+error, this overwrites runtime_status back to RPM_SUSPENDED while the NPU
+is powered on and booted, breaking autosuspend and causing the next resume
+to invoke ivpu_resume() on an already-booted device.
+
+If the device was RPM_ACTIVE at pm_runtime_disable(), rpm_resume() returns
+1 while disable_depth > 0, allowing ivpu_cmdq_set_qos() to send
+VPU_JSM_MSG_SET_CONTEXT_SCHED_PROPERTIES mid-reset and fail spuriously
+instead of waiting for reset completion.
+
+[ ... ]
+
+> diff --git a/include/uapi/drm/ivpu_accel.h b/include/uapi/drm/ivpu_accel.h
+> index 9ce19d9c3131b..d1312a263fabc 100644
+> --- a/include/uapi/drm/ivpu_accel.h
+> +++ b/include/uapi/drm/ivpu_accel.h
+
+[ ... ]
+
+> @@ -150,6 +158,15 @@ extern "C" {
+>   */
+>  #define DRM_IVPU_CAP_CMDQ_SET_PRIORITY	5
+> =20
+> +/**
+> + * DRM_IVPU_CAP_CMDQ_SET_QOS
+> + *
+> + * Driver supports DRM_IVPU_PARAM_CMDQ_QOS parameter to get/set command
+> + * queue Quality of Service level.
+> + * This allows changing command queue Quality of Service level after cre=
+ation.
+> + */
+> +#define DRM_IVPU_CAP_CMDQ_SET_QOS	7
+> +
+
+[Severity: Low]
+Should DRM_IVPU_CAP_CMDQ_SET_QOS be 6 instead of 7?
+
+All existing DRM_IVPU_CAP_* values are numbered sequentially from 1 to 5,
+and nothing defines or reserves ID 6.  Leaving an undocumented gap in the
+permanent UAPI capability namespace risks an ABI collision if ID 6 is later
+assigned differently upstream and downstream; if ID 6 is intentionally
+skipped, documenting that reservation here would avoid confusion.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217122204.3062=
+905-1-dawid.osuchowski@linux.intel.com?part=3D3
