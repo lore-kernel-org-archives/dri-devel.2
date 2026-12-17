@@ -2,87 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AED606A320
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 02:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D72606A320
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 03:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=kDO4Fb5/
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=umAxk9go
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6340C10E3DB;
-	Thu, 17 Dec 2026 02:43:37 +0000 (UTC)
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C4BC710EAB2
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 02:43:31 +0000 (UTC)
-Received: from localhost (localhost.localdomain [127.0.0.1])
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A4C0840E021D; 
- Thu, 17 Dec 2026 02:43:28 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
- by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id xCpwEfD97n6o; Thu, 17 Dec 2026 02:43:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
- t=1797475405; bh=00TcMcEbzAONhh3xJe92pybKWpuuMq8IKzo0SzpfJVI=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=kDO4Fb5/FySD2oS0YEpqauUpVa7qHup8MX3HBzkF7nZ79hr4kbEuIFWNbVTrTCbTQ
- 8aSiiQ5P5mTSXJp4Ha2WD0XJnfV2xdTOaEpBt8JUEhOnhsN0dc5F0tSQNdlBuLuOw4
- m1TaZWuS5RU9Vl2J6TCF/TPAolvBhbtdHso1XgLEr3zYp6BaQYAc6zE8DkICcRl6Kf
- j7yQ16dZyIYRd3fwd7gpjCd+aUQkph67GSu9CPqWFGJ0wH8vSCkPegj3LFP/PxAryT
- oxmFw+YnXRjtgaLiK7W3slGc5jH6hyELUzz2lojY/92CrdZ4oL+k37/piU9iG7pIYQ
- CaB8Bj1OXE4ABDzfXDfEasEWgcpHPrSYW7RvPgKl6eb8alncS3V/SuETXE6Kyu6VSM
- JFIpY7+KgyQd2tatQxh5CLErJLTPKjPmfb6qtgy8hkuAvnr+kkSVOLwVUX50TCrGPJ
- ND9FTWUCj14JllzcoRvCeTg4ZEFgmP393zuzfXDF++p3hjy5PPeRt5gMBpQ1Agabeo
- X5KIS4wgaGL/flqpGvrrBzlQVw9aW8KOkcUsw+FsmGcTtXQjXz4+IVns85cEMzhZlc
- 0U/8B97uy3h8JXAwN9uYNTSw9jFWUI2cCM4IdCwX/UwHB+vFEWSOHFS8TS6exBA+Ql
- bxYyk+Vk6IT2nZ3NbYaN+1+M=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest
- SHA256) (No client certificate requested)
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 8AA0C40E01B4;
- Thu, 17 Dec 2026 02:42:41 +0000 (UTC)
-Date: Wed, 16 Dec 2026 18:42:38 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D48110E162;
+	Thu, 17 Dec 2026 03:29:34 +0000 (UTC)
+X-Greylist: delayed 364 seconds by postgrey-1.36 at gabe;
+ Thu, 17 Dec 2026 03:26:48 UTC
+Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB2ED10E162
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:26:48 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=thsJncJw7lneGfWOfs56U3kW1BB/FrZ+ZUy2kJTlCNI=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797478006; v=1; x=1798082806;
+ b=umAxk9gokeqhkoBy1H+TmyV7G5nLuK7DDIvDoR/IP2wL+iDB6FmVVcDm++uFO9V2rV3nLSni
+ 0McZKzy9s2uOaGmdpLVy6rACFDmgeEmg9ovMopaon/FmZnOPp165z6qQuGg+grQs6bshBHQkbSh
+ aHlAZyzVlcIcnli87VMc6jmg=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 7b8aededb625457e;
+ Thu, 17 Dec 2026 03:20:38 +0000
+X-Mizu-Trace-ID: 7b8aededb625457e
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5aecbhk4hk.fsf@kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+Date: Thu, 17 Dec 2026 11:20:13 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
+ Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, David Sterba <dsterba@suse.com>,
+ Chris Mason <mason@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+To: Zi Yan <ziy@nvidia.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,23 +106,361 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
-> I meant the CoCo firmware stack. As you can see from the existing x86
-> callers that need zeroed memory, they do memset() after a
-> private-to-shared conversion because the conversion can modify the
-> contents.
 
-What CoCo firmware stack and what does that have to do with zeroed memory?
 
--- 
-Regards/Gruss,
-    Boris.
+> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
+>=20
+> This series uses the PG_folio page flag (reserved by commit =
+b26c65bedbff4
 
-https://people.kernel.org/tglx/notes-about-netiquette
+Hi Zi Yan,
+
+I'd like to understand the semantics of the PG_folio page flag, both
+currently and in the future.
+
+Judging by its name, my impression is that it marks whether a page (or
+a contiguous memory block) is part of a folio. I understand that's not
+what it does today =E2=80=94 it seems more narrowly scoped. Is the =
+intent that
+it will become a general "this page belongs to a folio" marker in the
+future, or will it remain a specialized flag for a specific subset of
+folios?
+
+> "mm/page-flags: remove PG_private") to identify pages belonging to
+> non-hugetlb rmappable folios, and stops calling into rmap for =
+user-mapped
+> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+>=20
+> It is on top of mm-next-2026-12-16.
+>=20
+> It is almost the end of the year, but I would like to push this out, =
+so
+> that people are aware of the fundamental changes in MM.
+>=20
+> Happy New Year! :)
+>=20
+> Background and design
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> User-mapped driver/kernel pages have no anon_vma or page-cache mapping =
+for
+> reverse-mapping walks; calling into rmap only maintains mapcount,
+> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+> rmappable-folio invariants in rmap (see the TODO in
+> __folio_rmap_sanity_checks() in the base tree).
+>=20
+> For ordinary buddy-allocated folios, PG_folio is set at allocation =
+time in
+> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
+
+This is really frustrating. HugeTLB is getting singled out for special
+treatment again. I haven't looked deeply into the code implementation, =
+so
+I just wanted to ask: can't we really unify this?
+
+Thanks,
+Muchun
+
+> before the folio is unfrozen, and cleared in __free_pages_prepare() =
+before
+> returning the pages to the buddy allocator. Restored memfd-LUO folios =
+and
+> ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set =
+PG_folio
+> in their respective initialization paths. Hugetlb folios keep their =
+own
+> rmap paths and do not set PG_folio.
+>=20
+> Setting PG_folio per page aligns with the per-page memdesc direction,
+> where each page will carry its own type.
+>=20
+> Overview
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> 1. Preparation (patches 1-12):
+>   - Mark folios rmappable before unfreezing them in the folio =
+allocators.
+>   - Allocate or initialize folios directly in:
+>       a) NOMMU ramfs (via alloc_folio_pages_exact()),
+>       b) SquashFS bio reads,
+>       c) KHO/memfd-LUO restored folios (standalone fix),
+>       d) nouveau and test_hmm migration destinations,
+>       e) Btrfs extent buffers, and
+>       f) device-private order-0 callers (folding =
+zone_device_page_init()
+>          into zone_device_folio_init()).
+>   - Allocate the huge zero folio and movable_ops migration =
+destinations
+>     without marking them rmappable.
+>=20
+> 2. Mark rmappable folios and remove PG_large_rmappable (patches =
+13-18):
+>   - Add PG_folio helpers and set PG_folio per-page in
+>     page_rmappable_folio() and folio splitting.
+>   - Set PG_folio on device-private/coherent, fsdax, and devdax pages,
+>     introducing PGMAP_FOLIO-keyed shared vmemmap tail templates so
+>     unmarked compound MEMORY_DEVICE_GENERIC users (e.g., mshv_vtl) =
+keep
+>     PG_folio clear on shared tails.
+>   - Remove PG_large_rmappable, switching readers to
+>     folio_test_rmappable().
+>=20
+> 3. Skip rmap for non-rmappable user-mapped pages and update docs
+>   (patches 19-23):
+>   - Add folio_maybe_mapped() and convert MIPS and SH aliasing D-cache
+>     helpers (flushing the kernel alias in MIPS copy_user_highpage() on
+>     aliasing caches when PG_dcache_dirty is clear for untracked =
+non-zero
+>     sources).
+>   - Gate rmap add, dup, and remove on folio_test_rmappable() while
+>     preserving refcounts, RSS, and dirty-PTE *force_flush; skip =
+per-folio
+>     mlock/munlock on non-rmappable pages; return false for
+>     PM_MMAP_EXCLUSIVE; and fall back to PTEs in do_set_pmd().
+>   - Document the procfs and pagemap behavior.
+>=20
+> 4. Add debug assertions (patches 24-26):
+>   - Replace the __folio_rmap_sanity_checks() TODO with head and
+>     first/last subpage PG_folio checks, and assert PG_folio (or =
+hugetlb
+>     where applicable) in folio_add_new_anon_rmap(),
+>     folio_move_anon_rmap(), rmap_walk(), and rmap_walk_locked().
+>   - Assert rmappability in __filemap_add_folio() (allowing hugetlb) =
+and
+>     shmem_add_to_page_cache().
+>=20
+> User-visible changes
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> Non-rmappable user-mapped pages keep refcounts, RSS =
+(RssFile/RssShmem),
+> and VMA-level mlock accounting (VM_LOCKED / mm->locked_vm), but no =
+longer
+> participate in rmap mapcount, NR_FILE_MAPPED, or per-folio =
+mlock/munlock:
+>=20
+> - /proc/meminfo (Mapped), /proc/vmstat (nr_mapped), and memcg
+>  file_mapped/mapped_file no longer include them.
+> - /proc/PID/smaps and smaps_rollup: Rss is unchanged; shared =
+non-rmappable
+>  pages (such as [vdso]) are accounted as Private_* and contribute =
+their
+>  full (undivided) size to Pss.
+> - /proc/kpagecount reports 0, /proc/kpageflags clears KPF_MMAP,
+>  /proc/PID/pagemap clears bit 56 (PM_MMAP_EXCLUSIVE), and
+>  /proc/PID/numa_maps omits them from mapmax=3D.
+> - With CONFIG_TRANSPARENT_HUGEPAGE=3Dy, removing PG_large_rmappable =
+causes
+>  hwpoison-inject debugfs (hwpoison_filter()) to treat compound
+>  fsdax/devdax folios as KPF_THP (/proc/kpageflags still skips
+>  ZONE_DEVICE).
+> - For some multiply-mapped driver pages, losing mapcount-based sharing
+>  information can change move_pages() per-page status from -EACCES to
+>  -EBUSY, cause mbind(MPOL_MF_STRICT | MPOL_MF_MOVE) to report -EIO =
+when
+>  migration is attempted and fails, and stop NUMA hinting from setting
+>  TNF_SHARED where sharing depends on mapcount.
+>=20
+> THP allocation overhead
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> Non-atomic __SetPageFolio() marks every page of a folio at allocation
+> time. The measurement ran in a VM (AMD Threadripper 3960X CPU, =
+identical
+> non-debug kernels without DEBUG_VM/KASAN/PAGE_OWNER/PAGE_TABLE_CHECK/
+> LOCKDEP, pinned to CPU 0, median of 3 runs) comparing patch 1 (before
+> PG_folio) against the full series:
+>=20
+>  Benchmark                         Base      Series       Delta
+>  =
+-------------------------------------------------------------------------
+>  folio_alloc(o0)+put (500k)       71 ns       74 ns     +3 ns   =
+(+4.2%)
+>  folio_alloc(o4)+put (200k)      129 ns      171 ns    +42 ns  =
+(+32.6%)
+>  folio_alloc(o9)+put (100k)     1374 ns     2023 ns   +649 ns  =
+(+47.2%)
+>  batch128 o9 alloc (no zero)     467 ns     1120 ns   +653 ns =
+(+139.8%)
+>  batch128 o9 free  (no zero)    1108 ns     1104 ns     -4 ns   =
+(-0.4%)
+>  folio_alloc(o9|ZERO) hot       31.7 us     32.6 us   +0.9 us   =
+(+2.8%)
+>  batch128 o9 alloc (ZERO)      147.5 us    148.5 us   +1.0 us   =
+(+0.7%)
+>  userspace 2M THP fault        154.3 us    154.2 us   -0.1 us  =
+(-0.06%)
+>=20
+> The 512-page __SetPageFolio() loop adds ~650 ns (~1.27 ns/page) per 2 =
+MiB
+> THP allocation (+47.2% for unzeroed alloc+free, +139.8% for isolated
+> unzeroed batch alloc), with no measurable increase in free time since
+> __free_pages_prepare() already touches every subpage. Against batched
+> 2 MiB zeroing the increase is +0.7%, and userspace 2 MiB anonymous THP
+> faults (512 MiB, 20 rounds) were essentially unchanged. Folding the
+> marking into compound tail preparation (prep_compound_tail()) can be
+> explored later if unzeroed large-folio allocation overhead becomes a
+> concern.
+>=20
+> Testing
+> =3D=3D=3D=3D=3D=3D=3D
+>=20
+> Runtime testing in a VM with CONFIG_DEBUG_VM=3Dy, =
+CONFIG_DEBUG_VM_PGFLAGS=3Dy,
+> CONFIG_PAGE_TABLE_CHECK=3Dy, page_table_check=3Don, and emulated =
+devdax/fsdax
+> NVDIMMs (0 dmesg warnings, BUGs, bad_page, print_bad_pte, or
+> page_table_check errors):
+>=20
+> - mm selftests (0 failures): cow (770 pass, 8 xfail), gup_longterm (50
+>  pass, GUP_TEST=3Dy), hmm-tests (38 pass, 40 device-coherent skipped =
+with
+>  test_hmm.ko), migration (6 pass), split_huge_page_test (19 pass, 43
+>  skip), khugepaged (76 pass, 1 skip), uffd-unit-tests (111 pass, 11
+>  skip), rmap (5 pass), mlock2-tests (15 pass), pagemap_ioctl (119 =
+pass),
+>  ksm_functional_tests (11 pass, PROC_MEM_ALWAYS_FORCE=3Dy), and =
+hugetlb
+>  selftests (hugetlb-mmap, hugetlb-mremap, hugetlb-madvise,
+>  hugetlb_fault_after_madv, hugetlb-shm, hugetlb_madv_vs_map: 10 pass).
+> - Non-rmappable user mappings and net: compound PACKET_RX_RING =
+(order-4)
+>  fork covering both 1-page and batched copy/zap paths, io_uring SQ/SQE
+>  mmap + fork, fork + ptrace write (CoW) into vDSO, and KVM vCPU mmap +
+>  mlock + fork (PM_MMAP_EXCLUSIVE =3D=3D 0 verified on all four =
+original
+>  non-rmappable mappings before CoW); psock_tpacket (V1/V2/V3 RX/TX),
+>  tcp_mmap -z -i (1 GiB zerocopy loopback), and uprobes.
+> - Filesystems and DAX: Btrfs remount metadata readback (256 MiB, 400
+>  files, drop_caches + sha256sum), XFS fsdax (-o dax=3Dalways) mmap + =
+fork +
+>  ftruncate, devdax 1 GiB PUD-aligned mmap + fork, and a test module
+>  verifying distinct shared vmemmap tail templates (PageFolio set vs.
+>  clear) on the same ZONE_DEVICE node in both cold creation orders =
+(order
+>  9 marked->unmarked and order 7 unmarked->marked).
+>=20
+> Build testing:
+> - x86-64: full bzImage with THP=3Dn + DEBUG_VM + HUGETLB + =
+PAGE_TABLE_CHECK,
+>  NUMA=3Dn (patch 1 and HEAD), and
+>  DEBUG_VM/PAGE_MAPCOUNT/THP/HUGETLB/ZONE_DEVICE combinations.
+> - Cross builds: riscv64 NOMMU (nommu_virt_defconfig + ramfs), =
+MIPS32/64
+>  Malta, PowerPC64 LE (radix/hash 4K/64K), arm64 (4K/64K), and x86-32.
+>=20
+> LLM use
+> =3D=3D=3D=3D=3D=3D=3D
+>=20
+> LLMs were used to plan, review, and test the patchset.
+>=20
+> Note
+> =3D=3D=3D
+> The pages/folios restored via kho_restore_folio() in
+> memfd_luo_retrieve_folio() are already refcounted and can be seen by =
+PFN
+> walkers, a separate fix is needed to prevent that by restoring =
+pages/folios
+> in frozen state.
+>=20
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> ---
+> Zi Yan (26):
+>      mm: mark folios rmappable before unfreezing them
+>      mm/page_alloc: add alloc_folio_pages_exact() for NOMMU
+>      ramfs: use alloc_folio_pages_exact() in =
+ramfs_nommu_expand_for_mapping()
+>      squashfs: use folio_alloc() in squashfs_bio_read()
+>      mm/memfd_luo: mark restored memfd folio rmappable
+>      drm/nouveau: allocate folio instead of page when order is 0
+>      lib/test_hmm: allocate folio instead of page when order is 0
+>      btrfs: use btrfs_alloc_folio_array() for folio allocation
+>      mm/zone_device: use zone_device_folio_init() for device private =
+folios
+>      mm/zone_device: convert zone_device_page_init() to =
+zone_device_folio_init()
+>      mm: stop allocating zero_folio with folio_alloc()
+>      mm/compaction,migrate: do not mark movable_ops destination pages =
+rmappable
+>      mm: add PG_folio for rmappable folios except hugetlb
+>      mm/zone_device: set PG_folio in zone_device_folio_init()
+>      fs/dax: set PG_folio on a fsdax folio at its initialization
+>      mm/vmemmap-optimization: support PG_folio on shared tail pages
+>      mm/memremap, dax: set PG_folio on devdax pages
+>      mm: remove PG_large_rmappable and its users
+>      mm: add folio_maybe_mapped() helper
+>      mips/mm: use folio_maybe_mapped() in aliasing D-cache helpers
+>      sh/mm: use folio_maybe_mapped() in aliasing D-cache helpers
+>      mm: skip rmap operations for non-rmappable folios/pages
+>      docs/mm: document procfs and pagemap behavior for non-rmappable =
+pages
+>      mm/rmap: make sure only rmappable and hugetlb folios can enter =
+rmap code
+>      mm/filemap: __filemap_add_folio() only gets rmappable folios and =
+hugetlb
+>      mm/shmem: shmem_add_to_page_cache() only gets rmappable folios
+>=20
+> Documentation/admin-guide/mm/pagemap.rst  | 12 ++++++--
+> Documentation/filesystems/proc.rst        | 13 ++++++--
+> Documentation/mm/vmemmap-optimization.rst |  9 +++---
+> arch/mips/mm/c-r4k.c                      |  2 +-
+> arch/mips/mm/cache.c                      |  3 +-
+> arch/mips/mm/init.c                       | 16 ++++++++--
+> arch/powerpc/kvm/book3s_hv_uvmem.c        |  2 +-
+> arch/sh/mm/cache-sh4.c                    |  2 +-
+> arch/sh/mm/cache.c                        |  9 +++---
+> drivers/dax/device.c                      | 16 ++++++++++
+> drivers/gpu/drm/amd/amdkfd/kfd_migrate.c  |  2 +-
+> drivers/gpu/drm/nouveau/nouveau_dmem.c    |  2 +-
+> fs/btrfs/extent_io.c                      |  6 ++--
+> fs/dax.c                                  | 16 +++++++++-
+> fs/proc/page.c                            |  4 +--
+> fs/proc/task_mmu.c                        |  3 ++
+> fs/ramfs/file-nommu.c                     | 15 ++-------
+> fs/squashfs/block.c                       |  8 +++--
+> include/linux/gfp.h                       |  6 ++++
+> include/linux/memremap.h                  | 25 +++++++++------
+> include/linux/mm.h                        | 40 =
+++++++++++++++++++++----
+> include/linux/page-flags.h                | 27 +++++++++++++---
+> include/linux/rmap.h                      | 16 +++-------
+> include/linux/vmemmap-optimization.h      |  5 +--
+> lib/test_hmm.c                            |  3 +-
+> mm/compaction.c                           |  9 ++++--
+> mm/filemap.c                              |  2 ++
+> mm/huge_memory.c                          | 22 ++++++-------
+> mm/hugetlb.c                              |  2 +-
+> mm/internal.h                             | 33 ++++++++++++++++++--
+> mm/memfd_luo.c                            |  1 +
+> mm/memory.c                               | 24 ++++++++++-----
+> mm/mempolicy.c                            |  9 +++---
+> mm/memremap.c                             | 22 ++++++++-----
+> mm/migrate.c                              |  9 +++++-
+> mm/migrate_device.c                       |  1 -
+> mm/mlock.c                                |  3 +-
+> mm/mm_init.c                              | 11 +++++--
+> mm/mm_init.h                              |  2 +-
+> mm/page_alloc.c                           | 51 =
++++++++++++++++++++++++++++++--
+> mm/rmap.c                                 | 10 ++++++
+> mm/shmem.c                                |  1 +
+> mm/sparse-vmemmap.c                       | 15 +++++++--
+> mm/vmemmap-optimization.c                 | 24 ++++++++++-----
+> 44 files changed, 379 insertions(+), 134 deletions(-)
+> ---
+> base-commit: f9da99da569df51c36eaadb488334009533e9858
+> change-id: 20261011-add_pg_folio-256def804701
+>=20
+> Best regards,
+> -- =20
+> Yan, Zi
+>=20
+
