@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F7606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC880606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jIdOlCiC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFrwBB8Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EFC8210E9DF;
-	Thu, 17 Dec 2026 13:38:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0DDC410E274;
+	Thu, 17 Dec 2026 13:38:12 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E42C610E274;
- Thu, 17 Dec 2026 13:37:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6C7A310E54E;
+ Thu, 17 Dec 2026 13:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797514680; x=1829050680;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=HS1reKiC9gT6nc+BgCSw1edSoNnBlvWqXOu0xsb6U3k=;
- b=jIdOlCiC8jws5y860iIIgzcGZBp4lSmnDiJrBYTx1P2GOyMxDPQmONGi
- v/6kGpNnhWBiVfdIxMzu1OlN7Oe7ega0Cx05DJJTvxLEPm6GdH4bm2qsC
- ybbqig2MnI7PU9FH1HjT0S6Eofe7NDkvL/o0N8CaokQNc8QUPl8avY1Bu
- R+zNFjU7BeoGnBcJVNyUAJH1hcIOe7aqDnpKt0swBT2fWqjdnvCItleoU
- cxuxdas0iyhXtGMOtc9wVoWT9THrvYjElHbik7fjxb0hq3xCnn7zMyk3D
- HymxT41sH9S8ZnLOaIBhaW06Xwp9DL7FakepdqA3Kb0+2HzQxFuTnECqq A==;
-X-CSE-ConnectionGUID: Kr6K7nEESnGcOxQdYIKQwg==
-X-CSE-MsgGUID: bNv9AphCTsiRaKj3fumNbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594085"
+ t=1797514685; x=1829050685;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=vYrEYPZWFosFcbKUhD3gvo54KS44oxy/6tUBEtvFryA=;
+ b=cFrwBB8Y1WqTiANIR1KHuK9gq9Gtj7rUDhvD+lzldArJCoB2yuVSgch5
+ d2oHCDu8cmkmKoy2vu5epYcIFOC7XqOZU0NH7bmaimgwO7Uk+im3Gr4Ub
+ CmHomil2ppNdvuZYH/ibyghXNyXlbIuQjSQdlz9NxVkiE4L2fZL/7dOPF
+ sfcf5OyY0RHWPsdRPrpE257m8WFO0z36Qn/oe8DFUoVDUQEiKdzG4W3jI
+ uTHYAraz7uB7K4/7hjaZxMqa85GB1sOxeYE4hME7IDMldpChOO0n9kxf8
+ tRZDNuGp7HKOJ838ST/Qle7OFSwbKxdXWdKUt0/sBVMQuEPIokpXFMBDZ Q==;
+X-CSE-ConnectionGUID: WxH7kDt2S1GuaVsRgSdgGw==
+X-CSE-MsgGUID: F+TrEVisRhCRc2+47X5mAA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594098"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6594085"
+   d="scan'208";a="6594098"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:38:00 -0800
-X-CSE-ConnectionGUID: 0YuWWwk5QkG0E84sln8SnA==
-X-CSE-MsgGUID: auFztlVDSoCISUdTYgUNEQ==
+ 17 Dec 2026 05:38:04 -0800
+X-CSE-ConnectionGUID: Pj5yE8QrQUWWmTxgdymNxA==
+X-CSE-MsgGUID: rc64ilIgRAmHiwH7LJSNEw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17733973"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17734000"
 Received: from slindbla-desk.ger.corp.intel.com (HELO fedora)
  ([10.245.245.162])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:37:58 -0800
+ 17 Dec 2026 05:38:02 -0800
 From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
@@ -49,11 +49,13 @@ Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
  dri-devel@lists.freedesktop.org
-Subject: [PATCH v2 0/6] drm/ttm,
- drm/xe: Rework shrinker backup and fix TTM partial backups
-Date: Thu, 17 Dec 2026 14:37:29 +0100
-Message-ID: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v2 2/6] drm/xe/bo: Pass page and tt counts to the shrinker
+ account helpers
+Date: Thu, 17 Dec 2026 14:37:31 +0100
+Message-ID: <20261217133735.39501-3-thomas.hellstrom@linux.intel.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
+References: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -69,107 +71,139 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the TTM shrinker backs up a ttm_tt, order-0 pages may dip into the
-kernel memory reserves to allocate the shmem destination folios, also
-when writeback isn't requested. That only exchanges TTM pages for dirty
-shmem pages, while shmem metadata memory usage may grow, rather than
-relieving the memory pressure the shrinker is trying to relieve.
+xe_ttm_tt_account_add() and xe_ttm_tt_account_subtract() always
+account tt->num_pages and a single populated tt. Partial backup
+support will need to account a subset of a tt's pages, and to keep
+a partially backed-up tt counted as populated.
 
-This series makes backup dip into the kernel reserves only while
-requesting writeback of the dirty shmem pages, and never if the
-shrinker context doesn't allow writeback, as in direct reclaim. As a
-consequence, a backup is more likely to stop part way through when
-running out of memory. A failed restore can likewise leave some pages
-resident and some backed up. The ttm_tt has no way to represent such a
-partially backed-up state, so its status and the driver's shrinker
-accounting can become inconsistent, and the expected increase in
-partial backups makes that more important to handle.
+Add explicit page and tt count parameters. All callers pass
+tt->num_pages and 1, so there is no functional change.
 
-The series therefore introduces TTM_TT_FLAG_PARTIAL, which allows a tt
-to be partially backed up, keeping track of the pages that were
-already backed up and the pages that are still resident, and converts
-the Xe shrinker accounting to track the number of remaining resident
-pages. Finally, the Xe shrinker is made to stop when backup runs out
-of memory, and to only defer shrinking work that a more capable
-reclaim context might be able to do.
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+---
+ drivers/gpu/drm/xe/tests/xe_bo.c |  6 ++++--
+ drivers/gpu/drm/xe/xe_bo.c       | 28 ++++++++++++++++------------
+ 2 files changed, 20 insertions(+), 14 deletions(-)
 
-Patch 1 stops marking backed-up shmem folios accessed.
-Patch 2 is a pure refactor of the Xe shrinker account helpers.
-Patch 3 introduces TTM_TT_FLAG_PARTIAL and the matching Xe accounting.
-Patch 4 ensures backup only dips into the kernel reserves while
-requesting writeback, splitting the writeback flag into may_writeback
-and force_writeback.
-Patch 5 makes TTM report -ENOMEM from backup, so that the Xe shrinker
-stops rather than trying further bos.
-Patch 6 makes the Xe shrinker defer work only when a more capable
-reclaim context might do it, avoiding excessive deferred shrinking.
-
-v2:
-- Renamed the series from "drm/ttm, drm/xe: Support partially
-  backed-up ttm_tts" to reflect the extended scope.
-- Patch 1: Add Reviewed-by from Matthew Brost.
-- Patch 3: Fix DMA mapping, flag and accounting issues on failed
-  backup and restore. (Sashiko, kernel test robot)
-- Patch 4: Only dip into the kernel reserves with writeback, and only
-  for order-0 pages. (Sashiko, Natalie Vock)
-- Patch 5: New patch. Stop the xe shrinker when backup runs out of
-  memory.
-- Patch 6: New patch. Don't defer xe shrinker work that a more capable
-  reclaim context can't do either.
-
-Not addressed: Sashiko noted that xe_bo_shrink() adds a bo's pages to
-the scanned count before trying to shrink it, so bos that fail with
--EBUSY in the first, non-writeback, xe shrinker pass may use up the
-scan budget and skip the later passes. That behaviour is pre-existing
-and not changed by this series, so it's left for a separate fix.
-
-Testing:
-- W=1 build, checkpatch and kernel-doc are clean.
-- TTM and Xe KUnit tests pass.
-- The partial backup and restore paths are exercised by the
-  shrink-fault-inject* subtests of the xe_bo_shrink IGT test, posted
-  separately, using the TTM backup_fault_inject debugfs attribute. They
-  need CONFIG_FAULT_INJECTION and CONFIG_FAULT_INJECTION_DEBUG_FS. The
-  may_writeback retry in patch 4 is only hit statistically by that test.
-
-IGT test: https://patchwork.freedesktop.org/series/176563/
-
-Test-with: 20261021123315.10033-1-thomas.hellstrom@linux.intel.com
-
-AI tool use: an AI coding assistant was used for review and for
-drafting parts of the implementation and commit messages. The author has
-reviewed and takes responsibility for all of the changes.
-
-Thomas Hellström (6):
-  drm/ttm: Don't mark backed-up shmem folios accessed
-  drm/xe/bo: Pass page and tt counts to the shrinker account helpers
-  drm/ttm, drm/xe: Introduce TTM_TT_FLAG_PARTIAL for partially backed-up
-    tts
-  drm/ttm, drm/xe: Gate reserve-dipping backup on may_writeback
-  drm/ttm: Stop shrinking when out of backup memory
-  drm/xe: Only defer shrinker work a more capable context might do
-
- drivers/gpu/drm/ttm/ttm_backup.c        |   1 -
- drivers/gpu/drm/ttm/ttm_bo.c            |   5 +-
- drivers/gpu/drm/ttm/ttm_bo_util.c       |  16 +-
- drivers/gpu/drm/ttm/ttm_pool.c          | 198 +++++++++++++++++++++---
- drivers/gpu/drm/ttm/ttm_pool_internal.h |   4 +
- drivers/gpu/drm/ttm/ttm_tt.c            |  35 ++++-
- drivers/gpu/drm/xe/tests/xe_bo.c        |   6 +-
- drivers/gpu/drm/xe/xe_bo.c              | 122 +++++++++++----
- drivers/gpu/drm/xe/xe_bo.h              |   7 +-
- drivers/gpu/drm/xe/xe_shrinker.c        | 122 ++++++++++++---
- include/drm/ttm/ttm_bo.h                |   7 +-
- include/drm/ttm/ttm_tt.h                |  53 +++++--
- 12 files changed, 472 insertions(+), 104 deletions(-)
-
+diff --git a/drivers/gpu/drm/xe/tests/xe_bo.c b/drivers/gpu/drm/xe/tests/xe_bo.c
+index 22a2e8f8143a..f001ded6c607 100644
+--- a/drivers/gpu/drm/xe/tests/xe_bo.c
++++ b/drivers/gpu/drm/xe/tests/xe_bo.c
+@@ -736,9 +736,11 @@ static int shrink_test_run_device(struct xe_device *xe)
+ 		 * other way around, they may not be subject to swapping...
+ 		 */
+ 		if (alloced < purgeable) {
+-			xe_ttm_tt_account_subtract(xe, &xe_tt->ttm);
++			xe_ttm_tt_account_subtract(xe, &xe_tt->ttm,
++						   xe_tt->ttm.num_pages, 1);
+ 			xe_tt->purgeable = true;
+-			xe_ttm_tt_account_add(xe, &xe_tt->ttm);
++			xe_ttm_tt_account_add(xe, &xe_tt->ttm,
++					      xe_tt->ttm.num_pages, 1);
+ 			bo->ttm.priority = 0;
+ 			spin_lock(&bo->ttm.bdev->lru_lock);
+ 			ttm_bo_move_to_lru_tail(&bo->ttm);
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index c89b39b503fe..e1cb3a775484 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -454,24 +454,26 @@ struct sg_table *xe_bo_sg(struct xe_bo *bo)
+  * Account ttm pages against the device shrinker's shrinkable and
+  * purgeable counts.
+  */
+-static void xe_ttm_tt_account_add(struct xe_device *xe, struct ttm_tt *tt)
++static void xe_ttm_tt_account_add(struct xe_device *xe, struct ttm_tt *tt,
++				  long num_pages, long tts)
+ {
+ 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
+ 
+ 	if (xe_tt->purgeable)
+-		xe_shrinker_mod_pages(xe->mem.shrinker, 0, tt->num_pages, 1);
++		xe_shrinker_mod_pages(xe->mem.shrinker, 0, num_pages, tts);
+ 	else
+-		xe_shrinker_mod_pages(xe->mem.shrinker, tt->num_pages, 0, 1);
++		xe_shrinker_mod_pages(xe->mem.shrinker, num_pages, 0, tts);
+ }
+ 
+-static void xe_ttm_tt_account_subtract(struct xe_device *xe, struct ttm_tt *tt)
++static void xe_ttm_tt_account_subtract(struct xe_device *xe, struct ttm_tt *tt,
++				       long num_pages, long tts)
+ {
+ 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
+ 
+ 	if (xe_tt->purgeable)
+-		xe_shrinker_mod_pages(xe->mem.shrinker, 0, -(long)tt->num_pages, -1);
++		xe_shrinker_mod_pages(xe->mem.shrinker, 0, -num_pages, -tts);
+ 	else
+-		xe_shrinker_mod_pages(xe->mem.shrinker, -(long)tt->num_pages, 0, -1);
++		xe_shrinker_mod_pages(xe->mem.shrinker, -num_pages, 0, -tts);
+ }
+ 
+ static bool xe_ttm_bo_is_imported(struct ttm_buffer_object *tbo)
+@@ -505,7 +507,8 @@ static void xe_bo_account_pin(struct xe_bo *bo)
+ 
+ 	if (bo->ttm.pin_count == 1 && bo->ttm.ttm && ttm_tt_is_populated(bo->ttm.ttm) &&
+ 	    !xe_ttm_bo_is_imported(&bo->ttm))
+-		xe_ttm_tt_account_subtract(xe, bo->ttm.ttm);
++		xe_ttm_tt_account_subtract(xe, bo->ttm.ttm,
++					   bo->ttm.ttm->num_pages, 1);
+ }
+ 
+ /*
+@@ -536,7 +539,8 @@ static void xe_bo_account_unpin(struct xe_bo *bo)
+ 
+ 	if (last_unpin && bo->ttm.ttm && ttm_tt_is_populated(bo->ttm.ttm) &&
+ 	    !xe_ttm_bo_is_imported(&bo->ttm))
+-		xe_ttm_tt_account_add(xe, bo->ttm.ttm);
++		xe_ttm_tt_account_add(xe, bo->ttm.ttm, bo->ttm.ttm->num_pages,
++				      1);
+ }
+ 
+ /**
+@@ -684,7 +688,7 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
+ 		return err;
+ 
+ 	xe_tt->purgeable = false;
+-	xe_ttm_tt_account_add(ttm_to_xe_device(ttm_dev), tt);
++	xe_ttm_tt_account_add(ttm_to_xe_device(ttm_dev), tt, tt->num_pages, 1);
+ 	update_global_total_pages(ttm_dev, tt->num_pages);
+ 
+ 	return 0;
+@@ -701,7 +705,7 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
+ 	xe_tt_unmap_sg(xe, tt);
+ 
+ 	ttm_pool_free(&ttm_dev->pool, tt);
+-	xe_ttm_tt_account_subtract(xe, tt);
++	xe_ttm_tt_account_subtract(xe, tt, tt->num_pages, 1);
+ 	update_global_total_pages(ttm_dev, -(long)tt->num_pages);
+ }
+ 
+@@ -1481,7 +1485,7 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
+ 			      .allow_move = false});
+ 
+ 	if (lret > 0) {
+-		xe_ttm_tt_account_subtract(xe, bo->ttm);
++		xe_ttm_tt_account_subtract(xe, bo->ttm, bo->ttm->num_pages, 1);
+ 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
+ 	}
+ 
+@@ -1573,7 +1577,7 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
+ 		xe_pm_runtime_put(xe);
+ 
+ 	if (lret > 0) {
+-		xe_ttm_tt_account_subtract(xe, tt);
++		xe_ttm_tt_account_subtract(xe, tt, tt->num_pages, 1);
+ 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
+ 	}
+ 
 -- 
 2.56.1
 
