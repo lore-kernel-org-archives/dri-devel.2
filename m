@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7288E606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B89C606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cquU6E7k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jg29AKQ/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC66610F00A;
-	Thu, 17 Dec 2026 13:59:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 935D1113098;
+	Thu, 17 Dec 2026 14:00:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87EC710F00A;
- Thu, 17 Dec 2026 13:58:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C2CE8113098;
+ Thu, 17 Dec 2026 14:00:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6760C41363;
- Thu, 17 Dec 2026 13:58:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C43E1F00936;
- Thu, 17 Dec 2026 13:58:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6F2C440A89;
+ Thu, 17 Dec 2026 14:00:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E5B1F01567;
+ Thu, 17 Dec 2026 14:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797515937;
- bh=wNAK1R5oceY1hbHQ1jfTvaZc9r9MGqu2vSuZTaNA4HA=;
+ s=k20260515; t=1797516006;
+ bh=1sZni8zcrw6ID5PtlTCRwNf4jzk9Zg8zW2CshelEc6I=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=cquU6E7ks9+TuMeUDvf5lym56IbT0x9z5zoQyAaDYPxK0y/xcDAtmDtb10EMb6/8a
- 6+5AAHY2CFlNyVJSx3RSjICD8U8RLSXxY6/hdj9JexXZpy03x5/ln/PbXOgs9GZDbr
- k917pJ2oh52o1Clgtqb5u3tx0bnSP0nI3YKpJ2Y/9jiJBlpG5kW/PzUYwZKf2x5IiY
- UkVcPLTBbUmuV59Uj/eg/MdJEfmBfCT/HiyJaTls9yzleZUyns3hrylKjylYc5x6gI
- 8RhqUlpMeHu5px6/KUYnmgv1YGF+C1dnAUt5O7UsugT64JQlRGJ1RcpvYL+FY0tTV0
- ss7Hl7Uca4yig==
-Message-ID: <sashiko-outbox-275427@kernel.org>
+ b=Jg29AKQ/+lWEukY+tsvNwgRIowgkGaHGIEFYiIZ2Ci4lbulkKIMbj7JynWGCv+LqR
+ MXAkmmMrZxmMm2MsqsETz0ZzSAehpU2eP7NCIr0IvLbj7Fvs3v/WYbAzDUgKGSgVs2
+ iinwrF1ZIJMPWbFpwftPx2aLmFkfA3CF+SmygJUjHYcZVMNDCdFYigGAY2x91LbOMp
+ +/GSg6mdeZZjWnr+/NP1XREdmB75+OXFBjXKfAFul59AAhZB1UqkYrYIBtIELqzbUQ
+ ZS9Uc+E7zCONOLDW3dibD5xyHlQVxCC2VlOlPfYP8nNzbnNLpi9q6V32z1QjvTX8mf
+ qalaCVDOBHqSg==
+Message-ID: <sashiko-outbox-275429@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/6] drm/ttm, drm/xe: Gate reserve-dipping backup on
- may_writeback
+Subject: Re: [PATCH v2 6/6] drm/xe: Only defer shrinker work a more capable
+ context might do
 To: =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>,
  intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217133735.39501-5-thomas.hellstrom@linux.intel.com>
+In-Reply-To: <20261217133735.39501-7-thomas.hellstrom@linux.intel.com>
 References: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
- <20261217133735.39501-5-thomas.hellstrom@linux.intel.com>
+ <20261217133735.39501-7-thomas.hellstrom@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:58:56 +0000
+Date: Thu, 17 Dec 2026 14:00:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,122 +61,187 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/ttm: ttm_pool_backup() doubles slowpath allocs on order-0
-  pages under OOM
-- [Medium] drm/ttm: ttm_pool_backup() keeps __GFP_HIGH set, bypassing
-  reserve gating
+- [High] drm/xe: xe_shrinker_scan_done() causes redundant LRU walks and
+  deferral bugs
+- [Medium] drm/xe: xe_shrinker_scan_done() discards progress by
+  returning SHRINK_STOP
+- [Medium] drm/xe: xe_shrinker_needs_wait() defers unshrinkable GPU-busy
+  BOs
+- [Medium] drm/xe: shrinker error paths spuriously set or preserve defer
+- [Medium] drm/xe: __xe_shrinker_walk() misses mid-BO -ENOMEM deferral
+  on partial backup
 --
 
-commit b001f765992e1b8ffeda991619ddaf5b72188aa6
+commit 792634ac7a64992346dd6dd409ddd7ff6b5009e9
 Author: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-drm/ttm, drm/xe: Gate reserve-dipping backup on may_writeback
+drm/xe: Only defer shrinker work a more capable context might do
 
-This commit splits the TTM and Xe backup writeback flag into may_writeback
-and force_writeback, and updates ttm_pool_backup() to only clear
-__GFP_NOMEMALLOC on an order-0 retry with writeback enabled.
+This commit changes the xe shrinkers to return SHRINK_STOP only when a
+walk ends early after skipping BOs that a more capable reclaim context
+could shrink, and otherwise reports the shrinkable or purgeable population
+as scanned so the core does not defer remaining work.
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 7d228b78cc7a9..c55bd83abc69b 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shr=
+inker.c
+> index 28dbc0291a7a9..b1b2bf0c58126 100644
+> --- a/drivers/gpu/drm/xe/xe_shrinker.c
+> +++ b/drivers/gpu/drm/xe/xe_shrinker.c
+> @@ -104,12 +104,28 @@ static void xe_shrinker_runtime_pm_put(struct xe_sh=
+rinker *shrinker, bool runtim
+>  		xe_pm_runtime_put(shrinker->xe);
+>  }
+> =20
+> +/*
+> + * Whether @bo is unsuitable for shrinking only because @ctx doesn't all=
+ow
+> + * waiting for the gpu.
+> + */
+> +static bool xe_shrinker_needs_wait(struct ttm_buffer_object *bo,
+> +				   struct ttm_operation_ctx *ctx)
+> +{
+> +	struct ttm_operation_ctx wait_ctx =3D *ctx;
+> +
+> +	if (!ctx->no_wait_gpu)
+> +		return false;
+> +
+> +	wait_ctx.no_wait_gpu =3D false;
+> +	return ttm_bo_shrink_suitable(bo, &wait_ctx);
+> +}
+
+[Severity: Medium]
+Can xe_shrinker_needs_wait() return true for GPU-busy BOs that
+xe_bo_shrink() unconditionally rejects with -EBUSY even when waiting is
+allowed?
+
+Imported DMA-BUF BOs omit TTM_TT_FLAG_EXTERNAL_MAPPABLE in
+xe_ttm_tt_create(), yet ttm_tt_populate() still marks them populated, so
+a busy imported BO passes ttm_bo_shrink_suitable() once no_wait_gpu is
+cleared.  The same applies to BOs failing xe_bo_eviction_valuable() and
+partially backed-up non-purgeable BOs during a purge scan, causing
+spurious deferral and re-accumulating shrinker->nr_deferred.
 
 [ ... ]
 
-> @@ -1291,7 +1292,9 @@ long ttm_pool_backup(struct ttm_pool *pool, struct =
-ttm_tt *tt,
->  	else
->  		gfp =3D GFP_HIGHUSER;
-> =20
-> -	alloc_gfp =3D GFP_KERNEL | __GFP_HIGH | __GFP_NOWARN | __GFP_RETRY_MAYF=
-AIL;
-> +	/* Don't dip into kernel reserves unless @flags->may_writeback is set. =
-*/
-> +	alloc_gfp =3D GFP_KERNEL | __GFP_HIGH | __GFP_NOWARN |
-> +		    __GFP_RETRY_MAYFAIL | __GFP_NOMEMALLOC;
-
-[Severity: Medium]
-Does leaving __GFP_HIGH set in alloc_gfp still allow backups to dip into
-kernel reserves even with __GFP_NOMEMALLOC set?
-
-alloc_flags_slowpath() grants ALLOC_MIN_RESERVE whenever __GFP_HIGH is
-present without checking __GFP_NOMEMALLOC, letting __zone_watermark_ok()
-halve WMARK_MIN.  shmem_alloc_and_add_folio() passes alloc_gfp to both the
-folio and xarray metadata allocations.
-
-When zones are below WMARK_MIN during an early non-writeback pass, an
-order-0 allocation can succeed from reserves instead of returning -ENOMEM,
-bypassing the writeback retry and turning TTM pages into dirty shmem pages.
-High-order and !may_writeback backups can also dip into reserves.
-
-Omitting __GFP_HIGH initially and only setting it alongside clearing
-__GFP_NOMEMALLOC on the order-0 retry path (then clearing it again each
-iteration) would keep reserve access gated on may_writeback.
+> @@ -150,14 +169,30 @@ static int __xe_shrinker_walk(struct xe_shrinker *s=
+hrinker,
 
 [ ... ]
 
-> @@ -1315,13 +1318,7 @@ long ttm_pool_backup(struct ttm_pool *pool, struct=
- ttm_tt *tt,
->  		order =3D ttm_pool_page_order(pool, page);
->  		npages =3D 1UL << order;
-> =20
-> -		/*
-> -		 * We don't allow dipping kernel reserves for high order backup
-> -		 */
-> -		if (order)
-> -			alloc_gfp |=3D __GFP_NOMEMALLOC;
-> -		else
-> -			alloc_gfp &=3D ~__GFP_NOMEMALLOC;
-> +		alloc_gfp |=3D __GFP_NOMEMALLOC;
-> =20
->  		/*
->  		 * Back up the compound atomically at its native order. If
-> @@ -1331,10 +1328,23 @@ long ttm_pool_backup(struct ttm_pool *pool, struc=
-t ttm_tt *tt,
->  		if (unlikely(i + npages > num_pages))
->  			break;
-> =20
-> -		handle =3D ttm_backup_backup_folio(backup, page_folio(page),
-> -						 order, flags->writeback, i,
-> -						 gfp, alloc_gfp,
-> -						 &nr_backed);
-> +retry:
-> +		/*
-> +		 * Dipping into the kernel reserves implies writeback, so the
-> +		 * folio doesn't just add to the memory pressure.
-> +		 */
-> +		handle =3D ttm_backup_backup_folio(backup, page_folio(page), order,
-> +						 flags->force_writeback ||
-> +						 !(alloc_gfp & __GFP_NOMEMALLOC),
-> +						 i, gfp, alloc_gfp, &nr_backed);
-> +		/* Only order-0 pages are allowed to dip into reserves. */
-> +		if (unlikely(handle =3D=3D -ENOMEM && !order &&
-> +			     (alloc_gfp & __GFP_NOMEMALLOC) &&
-> +			     flags->may_writeback)) {
-> +			alloc_gfp &=3D ~__GFP_NOMEMALLOC;
-> +			goto retry;
-> +		}
+>  			lret =3D xe_bo_shrink(ctx, ttm_bo, flags, scanned);
+>  			/* Like the TTM LRU walk, skip bos we can't shrink now. */
+>  			if (lret =3D=3D -EBUSY)
+>  				continue;
+> +			/* A more capable reclaim context might shrink this bo. */
+> +			if (lret =3D=3D -EAGAIN) {
+> +				*defer =3D true;
+> +				continue;
+> +			}
+>  			if (lret < 0) {
+> +				/*
+> +				 * Out of backup memory, so skipped bos don't
+> +				 * matter. Only with may_writeback could a
+> +				 * backup use the kernel reserves. If it
+> +				 * already did, no context can do better, so
+> +				 * override any earlier defer.
+> +				 */
+> +				if (lret =3D=3D -ENOMEM)
+> +					*defer =3D !flags.may_writeback;
 
 [Severity: Medium]
-Can setting __GFP_NOMEMALLOC unconditionally on every order-0 page double
-the slowpath allocation work when force_writeback and may_writeback are
-both set?
+Should -ENOMEM set *defer =3D !flags.may_writeback during a purgeable scan?
 
-In pass 3 of xe_shrinker_walk(), writeback is already enabled on the first
-call, and __alloc_pages_slowpath() already tries above-watermark allocation
-via get_page_from_freelist() before falling back to PF_MEMALLOC reserves.
+xe_shrinker_scan_purgeable() leaves flags.may_writeback false even in
+kswapd, and purging does not use backup memory, yet xe_bo_shrink_purge()
+can return -ENOMEM from ttm_bo_mem_space() -> ttm_sys_man_alloc() on
+XE_PL_TT BOs, unconditionally deferring kswapd work.
 
-Under reserve pressure, forcing __GFP_NOMEMALLOC first causes a full failed
-shmem_read_folio_gfp() round-trip (xarray lookup, shmem THP fallback loop,
-and buddy slowpath) on every order-0 page before immediately repeating it
-on retry.
+Also, if pass 1 of xe_shrinker_walk() sets *defer =3D true under its
+temporary no_wait_gpu =3D true override and then aborts on a non-ENOMEM
+error, xe_shrinker_walk() returns early without running pass 2 and leaves
+that stale *defer =3D true for kswapd.
 
-Clearing __GFP_NOMEMALLOC upfront when !order && flags->force_writeback &&
-flags->may_writeback avoids that redundant first pass.
+>  				ret =3D lret;
+>  				goto out;
+>  			}
+
+[Severity: Medium]
+Does checking lret =3D=3D -ENOMEM here miss a mid-BO backup -ENOMEM when
+partial progress was made?
+
+When ttm_pool_backup() hits -ENOMEM after backing up at least one page
+without may_writeback, it returns the positive shrunken page count rather
+than -ENOMEM and ttm_tt_backup() sets TTM_TT_FLAG_PARTIAL.  If this
+happens on the last idle BO before reaching to_scan, *defer stays false
+and xe_shrinker_scan_done() drops the remaining deferred work instead of
+deferring it to kswapd; with may_writeback set, a mid-BO -ENOMEM also
+fails to override an earlier *defer =3D true.
+
+[ ... ]
+
+> @@ -404,6 +442,42 @@ static bool xe_shrinker_runtime_pm_get(struct xe_shr=
+inker *shrinker)
+
+[ ... ]
+
+> +static unsigned long xe_shrinker_scan_done(struct xe_shrinker *shrinker,
+> +					   struct shrink_control *sc, int ret,
+> +					   unsigned long nr_scanned,
+> +					   unsigned long freed, bool defer,
+> +					   bool purge)
+> +{
+> +	long population;
+> +
+> +	if (!ret && nr_scanned >=3D sc->nr_to_scan) {
+> +		sc->nr_scanned =3D nr_scanned;
+> +		return freed;
+> +	}
+> +
+> +	if (defer)
+> +		return SHRINK_STOP;
+
+[Severity: Medium]
+Does returning SHRINK_STOP whenever defer is true discard reclaimed and
+scanned page accounting from BOs already shrunk in this call?
+
+If earlier BOs freed pages before the walk hit a GPU-busy BO or a backup
+-ENOMEM (which can happen even when nr_scanned >=3D sc->nr_to_scan, since
+xe_bo_shrink() updates *scanned before ttm_bo_shrink() fails),
+do_shrink_slab() breaks on SHRINK_STOP before accumulating freed or
+subtracting sc->nr_scanned.  That under-reports reclaimed pages to vmscan
+and leaves already-scanned work in shrinker->nr_deferred.
+
+> +
+> +	read_lock(&shrinker->lock);
+> +	population =3D purge ? shrinker->purgeable_pages :
+> +		shrinker->shrinkable_pages;
+> +	read_unlock(&shrinker->lock);
+> +
+> +	sc->nr_scanned =3D max3(nr_scanned, sc->nr_to_scan,
+> +			      (unsigned long)max(population, 0L));
+> +	return freed;
+> +}
+
+[Severity: High]
+Can returning 0 with sc->nr_scanned based on the post-walk population
+trigger a storm of empty LRU walks in do_shrink_slab()?
+
+In do_shrink_slab(), total_scan can reach 2 * freeable (for example on
+purge_shrink at priority 0 or drop_slab_node()).  Once BOs are purged or
+backed up, population drops to 0 and sc->nr_scanned falls back to
+sc->nr_to_scan (128 pages for purge_shrink), so the loop makes up to
+total_scan / batch_size empty scan_objects() calls instead of stopping;
+because ttm_bo_shrink() keeps shrunk and purged BOs on the XE_PL_SYSTEM
+LRU, each empty call performs full LRU walks under bdev->lru_lock.
+
+Even when population stays equal to freeable, reporting 1 * population
+does not cover total_scan up to 2 * freeable or nr + delta in
+next_deferred, so it neither exits do_shrink_slab() in one pass nor
+clears deferred work.  It also inflates SLABS_SCANNED by the full device
+population whenever nr_to_scan or ttm_backup_bytes_avail() is small.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217133735.3950=
-1-1-thomas.hellstrom@linux.intel.com?part=3D4
+1-1-thomas.hellstrom@linux.intel.com?part=3D6
