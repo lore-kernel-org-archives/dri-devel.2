@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8425D606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE68606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fer8BRud
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqit+fkt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC08410E889;
-	Thu, 17 Dec 2026 00:46:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8091D10E889
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 00:46:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E16E10E468;
+	Thu, 17 Dec 2026 00:54:28 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5DEAB10E468
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 00:54:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C749C60E46;
- Thu, 17 Dec 2026 00:46:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7A91F00936;
- Thu, 17 Dec 2026 00:46:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 195E641429;
+ Thu, 17 Dec 2026 00:54:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21C11F00936;
+ Thu, 17 Dec 2026 00:54:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797468403;
- bh=1fvRWqhguTkK5OYaPornwHu0tPODgUkFEd4LQEGYjV4=;
+ s=k20260515; t=1797468862;
+ bh=9L19fWeHA96c7aNI/lm+b2G0rs+B5sGsupdEqXT+aZY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fer8BRud/POXhNgZ7UyomLiZ8Zjk+FsLajAPotlHTynATcGXo+vEJ5/4pjIjuD7bw
- Hu7dEtRaMYLo29/AbFObGXk8lCjKoXxOdTGm//PGW+IoR0TAMxtYCrN/LRvn1slYuX
- YTz7+VcqzU2WIjjGOJQtB96/qop6Y/k8c8FPXFTKWL3p3WYa+BXX6LHwtOO8qn1LX0
- wu2xUgMWvI/TyqUFGuYegdbBc4q4FMJykaz/K+SANBf84JZpDghojVe52Y6i4eCkTo
- BEdlV/MWSS2YuZcvJOMBLLR/z49ETg1uQ7Rc1/BEF+jt7fTuNqXH11Qm8FmL+DJreL
- V/sH6+78IrptQ==
-Message-ID: <sashiko-outbox-274280@kernel.org>
+ b=bqit+fktFCmf9sKi/yf3tiZGDno1O4x7c0q70+YjlNuRAK1ENMiaKpVmS3J17/3Yf
+ 1Vsw7hLaJK5m24L6OcVALaTmzKfZkXivlURipKxfNaJrPicoXMGwvp2OQQAFt7oF89
+ w+U2nxGM9rHlMwJ8D4EtsX+xxpuHUzpzYTQx1T6mjLVFMWJ+diu5Rs04B8Ucdp2K2O
+ WBfEQFdchRHQt58mBtNy/hKRvpE3NnmEMZ7raSWRvADCBEKKNl58AxnehEqAXQvnf0
+ qlxU6rNHP4xVwHaz2Vbwz4swHWea6gvYeN+Jv/SaIq7wH/qNT9sQXi5hakVJwtzaDC
+ WB/6iUmzfSKjQ==
+Message-ID: <sashiko-outbox-274289@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 08/13] accel: rocket: Reset the NPU before detaching
- the IOMMU on timeout
+Subject: Re: [PATCH v8 09/13] accel: rocket: Keep the IOMMU domain attached
+ across jobs
 To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217001735.3242899-9-midgy971@gmail.com>
+In-Reply-To: <20261217001735.3242899-10-midgy971@gmail.com>
 References: <20261216095343.2504526-1-midgy971@gmail.com>
  <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-9-midgy971@gmail.com>
+ <20261217001735.3242899-10-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 00:46:42 +0000
+Date: Thu, 17 Dec 2026 00:54:21 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,291 +62,381 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] accel/rocket: rocket_reset() omits rdev->reset_lock around core
-  reset
-- [Medium] accel/rocket: missing reset_lock on err_unmap in
-  rocket_ioctl_create_bo()
-- [Medium] accel/rocket: rocket_ioctl_create_bo() loops on num_cores
-  instead of max_cores
-- [Medium] accel/rocket: devm_mutex_init() destroys reset_lock before
-  DRM device release
-- [Medium] accel/rocket: create_bo() allocates and discards shmem pages
-  on -EAGAIN retry
-- [Medium] accel/rocket: exclusive reset_lock serializes all concurrent
-  BO map/unmap ops
-- [Medium] accel/rocket: unconditional rocket_core_reset() when core is
-  not RPM_ACTIVE
-- [Medium] accel/rocket: unmasked shared rk_iommu/NPU IRQ races with
+- [Critical] accel/rocket: continue in scoped_guard detaches IOMMU
+  domain mid-DMA
+- [High] accel/rocket: UAF/OOB in rk_iommu_resume() racing with
+  rocket_postclose()
+- [Medium] accel/rocket: rocket_core_fini() fails to quiesce IRQs and
+  in-flight jobs
+- [Medium] accel/rocket: unchecked pm_runtime_resume_and_get()
+  underflows PM refcount
+- [Medium] accel/rocket: rocket_postclose() IOMMU detach races
   rocket_core_reset()
+- [Medium] accel/rocket: rocket_postclose() num_cores loop races probe
+  and remove
+- [Medium] accel/rocket: IRQ-disabled IOMMU zap storms on BO unmap and
+  fd close
+- [Medium] accel/rocket: triple rk_iommu handshake on cold VM switch in
+  rocket_job_run()
+- [Medium] accel/rocket: pm_runtime_put_sync() races autosuspend in
+  rocket_core_fini()
 --
 
-commit 5092eea07ab3b14816f80f62a135267f08f7a326
+commit fb84c32ab77947e496faf58bf015c56018aa0fbb
 Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+accel: rocket: Keep the IOMMU domain attached across jobs
 
-This commit moves iommu_detach_group() after rocket_core_reset() in
-rocket_reset(), holds a runtime PM reference across the reset, and adds a
-per-device reset_lock to serialize BO IOMMU map/unmap operations against
-core resets.
+This commit keeps a client's IOMMU domain attached to an NPU core across
+jobs by caching the rocket_vm with a kref under a per-core vm_lock,
+detaching it on domain switch, reset, fd close, and core teardown.
 
-> diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/=
-rocket_device.c
-> index 6753faca95f71..82e796ea398f2 100644
-> --- a/drivers/accel/rocket/rocket_device.c
-> +++ b/drivers/accel/rocket/rocket_device.c
-> @@ -42,6 +42,10 @@ struct rocket_device *rocket_device_init(struct platfo=
-rm_device *pdev,
->  	if (err)
->  		return ERR_PTR(-ENOMEM);
-> =20
-> +	err =3D devm_mutex_init(dev, &rdev->reset_lock);
-> +	if (err)
-> +		return ERR_PTR(-ENOMEM);
-
-[Severity: Medium]
-Can devm_mutex_init() destroy rdev->reset_lock while userspace still holds
-open file descriptors or GEM BOs?
-
-rdev is allocated with devm_drm_dev_alloc(), so struct rocket_device stays
-alive until the final drm_dev_put().  When the last core is unbound in
-rocket_remove(), devres_release_group(&drm_dev->dev, rdev_group) runs
-immediately and calls mutex_destroy(&rdev->reset_lock).  Any subsequent
-rocket_gem_bo_free() or rocket_ioctl_create_bo() then locks an already
-destroyed mutex, triggering CONFIG_DEBUG_MUTEXES warnings.
-
-Using drmm_mutex_init(ddev, &rdev->reset_lock) would tie the mutex lifetime
-to struct drm_device.
-
-> diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/=
-rocket_device.h
-> index 922d667cb58c5..5a60bfdfe32a1 100644
-> --- a/drivers/accel/rocket/rocket_device.h
-> +++ b/drivers/accel/rocket/rocket_device.h
-> @@ -16,6 +16,7 @@ struct rocket_device {
->  	struct drm_device ddev;
-> =20
->  	struct mutex sched_lock;
-> +	struct mutex reset_lock;
-
-[Severity: Medium]
-Does an exclusive device-wide mutex serialize all concurrent BO map and unm=
-ap
-operations across independent clients?
-
-Each open DRM file has its own iommu_domain, and both iommu_map_sgtable() a=
-nd
-iommu_unmap() are O(BO size) operations; rk_iommu_zap_lines() issues an MMIO
-write for every 4 KiB page.  Holding reset_lock exclusively across those
-calls stalls unrelated clients' CREATE_BO ioctls and drm_sched free_job
-teardowns in rocket_job_cleanup() even when no reset is happening.
-
-Since map and unmap only need exclusion against the rare core reset path, a
-rw_semaphore (or percpu_rw_semaphore) with shared locking on map/unmap and
-exclusive locking on reset would preserve concurrency.
-
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 8f802df3e0f14..5443e4c167058 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
+> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/ro=
+cket_core.c
+> index 1d96db868c6e6..85e532c1ed1b4 100644
+> --- a/drivers/accel/rocket/rocket_core.c
+> +++ b/drivers/accel/rocket/rocket_core.c
 
 [ ... ]
 
-> @@ -94,10 +100,26 @@ int rocket_ioctl_create_bo(struct drm_device *dev, v=
-oid *data, struct drm_file *
->  	if (ret)
->  		goto err;
+> @@ -98,13 +100,50 @@ int rocket_core_init(struct rocket_core *core)
+>  	return 0;
+>  }
 > =20
-> -	ret =3D iommu_map_sgtable(vm->domain,
-> -				rkt_obj->mm.start,
-> -				shmem_obj->sgt,
-> -				IOMMU_READ | IOMMU_WRITE);
-> +	/*
-> +	 * Don't program the IOMMU while a core reset is in progress:
-> +	 * rocket_core_reset() asserts the AHB/AXI lines and concurrent IOMMU
-> +	 * MMIO can be lost.  Hold the reset lock across the check and the map
-> +	 * so the reset cannot start in between; fail with -EAGAIN so
-> +	 * userspace retries.
-> +	 */
-> +	scoped_guard(mutex, &rdev->reset_lock) {
-> +		for (i =3D 0; i < rdev->num_cores; i++) {
-> +			if (atomic_read(&rdev->cores[i].reset.pending)) {
-> +				ret =3D -EAGAIN;
-> +				goto err_remove_node;
-> +			}
-> +		}
-
-[Severity: Medium]
-Can iterating up to rdev->num_cores race with probe/remove and miss active
-cores?
-
-rocket_probe() and rocket_remove() mutate rdev->num_cores without locking,
-and rocket_remove() decrements it without compacting rdev->cores[].  On a
-multi-core SoC such as RK3588, unbinding core 0 drops rdev->num_cores to 2
-while core 2 remains active at rdev->cores[2], so this loop skips checking
-core 2's reset.pending.
-
-Iterating up to immutable rdev->max_cores avoids both issues, as unused slo=
-ts
-are zero-initialized and sibling helpers find_core_for_dev() and
-sched_to_core() already do the same.
-
-[Severity: Medium]
-Does returning -EAGAIN here cause userspace retry loops to repeatedly
-allocate and discard BO backing pages?
-
-This check runs after drm_gem_shmem_create() and
-drm_gem_shmem_get_pages_sgt() have already allocated, pinned, and DMA-mapped
-all backing pages for args->size.  Because reset.pending stays set across a=
-ll
-of rocket_reset() (including drm_sched_stop() and synchronize_irq()), a
-libdrm drmIoctl() retry loop will thrash full buffer allocations until the
-reset finishes, and direct ioctl callers see an undocumented -EAGAIN even on
-unrelated clients.
-
-Since rocket_core_reset() only asserts reset for udelay(10), holding
-reset_lock around iommu_map_sgtable() (as rocket_gem_bo_free() already does
-for iommu_unmap()) avoids -EAGAIN altogether; if -EAGAIN is kept, the pendi=
-ng
-check should run before allocating backing pages.
-
+> +/* Caller must hold core->vm_lock. */
+> +void rocket_core_detach_vm(struct rocket_core *core)
+> +{
+> +	if (!core->attached_vm)
+> +		return;
 > +
-> +		ret =3D iommu_map_sgtable(vm->domain,
-> +					rkt_obj->mm.start,
-> +					shmem_obj->sgt,
-> +					IOMMU_READ | IOMMU_WRITE);
+> +	iommu_detach_group(NULL, core->iommu_group);
+> +	rocket_vm_put(core->attached_vm);
+> +	core->attached_vm =3D NULL;
+> +}
+> +
+>  void rocket_core_fini(struct rocket_core *core)
+>  {
+> +	/*
+> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
+> +	 * job can no longer touch the (about to be detached) domain.
+> +	 */
+> +	rocket_job_fini(core);
+> +
+> +	/*
+> +	 * Quiesce the core under the reset lock so no BO map/unmap can race
+> +	 * the reset, then detach under the VM lock.  Take a runtime PM
+> +	 * reference first (which also resumes the IOMMU through the device
+> +	 * link), synchronize the IRQ, and put the reference synchronously so
+> +	 * the clocks are really off before pm_runtime_disable().  The IRQ is
+> +	 * not disabled here: the line is shared between cores and that would
+> +	 * unbalance the disable count for the next user.
+> +	 */
+> +	if (pm_runtime_enabled(core->dev))
+> +		pm_runtime_resume_and_get(core->dev);
+
+[Severity: Medium]
+Can this unchecked pm_runtime_resume_and_get() underflow
+core->dev->power.usage_count?
+
+When pm_runtime_resume_and_get() fails, it drops its own reference via
+pm_runtime_put_noidle(), leaving usage_count unchanged.  If
+rocket_core_init() fails pm_runtime_resume_and_get() and unwinds through
+rocket_core_fini(), pm_runtime_enabled(core->dev) is still true, so the
+unconditional pm_runtime_put_sync() below decrements usage_count below
+zero and rocket_core_reset() runs with clocks off.
+
+> +	synchronize_irq(core->irq);
+> +	scoped_guard(mutex, &core->rdev->reset_lock) {
+> +		rocket_core_reset(core);
+> +	}
+> +	scoped_guard(mutex, &core->vm_lock) {
+> +		rocket_core_detach_vm(core);
 > +	}
 
 [Severity: Medium]
-Should the err_unmap unwind path later in rocket_ioctl_create_bo() also hold
-rdev->reset_lock?
+Does rocket_core_fini() fully quiesce an in-flight job and its completion
+IRQ before resetting the core and detaching the IOMMU?
 
-If drm_gem_handle_create() fails after the lock is dropped, err_unmap calls
-iommu_unmap() without reset_lock:
+rocket_job_fini() stops new submissions but does not wait for a running
+hardware job.  Unlike rocket_reset(), this path never masks INTERRUPT_MASK
+under core->job_lock and calls synchronize_irq() before rocket_core_reset():
 
-drivers/accel/rocket/rocket_gem.c:rocket_ioctl_create_bo() {
-    ...
-err_unmap:
-	iommu_unmap(vm->domain,
-		    rkt_obj->mm.start, rkt_obj->size);
-    ...
-}
+CPU0                              IRQ thread
+rocket_core_fini()
+  synchronize_irq(core->irq)
+  /* hardware task completes */
+                                  rocket_job_handle_irq()
+  rocket_core_reset(core)
+  rocket_core_detach_vm(core)
+                                    rocket_job_hw_submit()  <-- after detach
 
-That leaves an unserialized rk_iommu_zap_iova() MMIO path against
-rocket_core_reset().
+A late IRQ waking after synchronize_irq() can write MMIO with clocks
+disabled or submit the next task of a multi-task job after the IOMMU
+domain is detached.
+
+In addition, if rocket_core_reset() aborts the job before its IRQ fires,
+core->in_flight_job is never cleared and its runtime PM reference is
+leaked; core->sched.credit_count also stays non-zero, so
+rocket_device_runtime_suspend() returns -EBUSY and leaves clocks enabled
+across pm_runtime_disable().
+
+> +	if (pm_runtime_enabled(core->dev))
+> +		pm_runtime_put_sync(core->dev);
+> +
+>  	pm_runtime_dont_use_autosuspend(core->dev);
+>  	pm_runtime_disable(core->dev);
+
+[Severity: Medium]
+Does pm_runtime_put_sync() actually suspend the core before
+pm_runtime_disable() while autosuspend is still enabled?
+
+pm_runtime_resume_and_get() refreshes dev->power.last_busy, and with
+use_autosuspend still active, pm_runtime_put_sync() falls into
+rpm_suspend(..., RPM_AUTO) and only arms the 50 ms autosuspend timer.
+
+If that timer fires before pm_runtime_dont_use_autosuspend(),
+pm_suspend_timer_fn() queues RPM_REQ_AUTOSUSPEND; update_autosuspend()
+then sees request_pending with RPM_REQ_AUTOSUSPEND and returns -EAGAIN,
+and pm_runtime_disable() cancels the queued work via __pm_runtime_barrier().
+That leaves the core RPM_ACTIVE with all four clocks prepared and enabled,
+leaking their prepare/enable counts on unbind.
+
+Calling pm_runtime_dont_use_autosuspend() before pm_runtime_put_sync(), or
+using pm_runtime_put_sync_suspend(), avoids the autosuspend timer.
+
+[ ... ]
+
+> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/roc=
+ket_drv.c
+> index ac38dcde7403b..a90342fec3ad6 100644
+> --- a/drivers/accel/rocket/rocket_drv.c
+> +++ b/drivers/accel/rocket/rocket_drv.c
+> @@ -121,8 +121,31 @@ static void
+>  rocket_postclose(struct drm_device *dev, struct drm_file *file)
+>  {
+>  	struct rocket_file_priv *rocket_priv =3D file->driver_priv;
+> +	struct rocket_device *rdev =3D to_rocket_device(dev);
+> +	unsigned int i;
+> =20
+>  	rocket_job_close(rocket_priv);
+> +
+> +	/*
+> +	 * Detach the closing fd's VM from any core still holding it, so the
+> +	 * domain's page tables are not pinned until the next job on that
+> +	 * core.  Skip cores with an in-flight job: detaching mid-DMA would
+> +	 * fault the walker; the next job or reset switches VMs anyway.
+> +	 */
+> +	for (i =3D 0; i < rdev->num_cores; i++) {
+> +		struct rocket_core *core =3D &rdev->cores[i];
+> +
+> +		scoped_guard(mutex, &core->vm_lock) {
+
+[Severity: Medium]
+Can iterating 0..rdev->num_cores lock an uninitialized core->vm_lock during
+probe or skip active cores after out-of-order removal?
+
+rocket_device_init() registers /dev/accel/accel* on the first core, and
+rocket_probe() increments rdev->num_cores before rocket_core_init() ->
+rocket_job_init() initializes core->vm_lock.  A client closing its fd
+during multi-core probe can lock a zero-initialized mutex and crash.
+
+Separately, rocket_remove() decrements rdev->num_cores without compacting
+rdev->cores[].  Unbinding a lower-indexed core first leaves higher-indexed
+active cores past rdev->num_cores, so rocket_postclose() skips them and
+leaves the closing fd's VM and page tables pinned.
+
+> +			if (core->attached_vm !=3D rocket_priv->vm)
+> +				continue;
+> +			scoped_guard(mutex, &core->job_lock) {
+> +				if (core->in_flight_job)
+> +					continue;
+> +			}
+> +			rocket_core_detach_vm(core);
+> +		}
+> +	}
+
+[Severity: Critical]
+Does this continue exit only the inner scoped_guard(mutex, &core->job_lock)
+and fall through to rocket_core_detach_vm(core) while a job is in flight?
+
+scoped_guard() expands to a for loop, so continue binds to that inner loop
+rather than the outer for (i =3D 0; i < rdev->num_cores; i++).  When a user
+submits a job and immediately closes the fd, drm_sched_entity_destroy()
+does not wait for hardware completion, so rocket_postclose() sees a
+non-NULL core->in_flight_job, breaks out of job_lock, and still calls
+rocket_core_detach_vm(core).
+
+While the core is runtime-active, iommu_detach_group() ->
+rk_iommu_disable() disables IOMMU paging into 1:1 physical identity bypass
+and un-stalls the MMU mid-DMA.  Both the running task and subsequent tasks
+of a multi-task job then DMA directly against physical RAM without IOMMU
+translation.
+
+[ ... ]
 
 > diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
 ket_job.c
-> index 454d465a39e37..288bd6452fd2f 100644
+> index 288bd6452fd2f..6a4cc1f5885e4 100644
 > --- a/drivers/accel/rocket/rocket_job.c
 > +++ b/drivers/accel/rocket/rocket_job.c
 
 [ ... ]
 
-> @@ -424,13 +424,22 @@ rocket_reset(struct rocket_core *core, struct drm_s=
-ched_job *bad)
->  	scoped_guard(mutex, &core->job_lock) {
->  		put_job_ref =3D core->in_flight_job;
+> @@ -349,9 +350,24 @@ static struct dma_fence *rocket_job_run(struct drm_s=
+ched_job *sched_job)
+>  	if (ret < 0)
+>  		goto err_put_fences;
 > =20
-> -		iommu_detach_group(NULL, core->iommu_group);
-> -
->  		core->in_flight_job =3D NULL;
->  	}
-> =20
-> -	/* Proceed with reset now. */
+> -	ret =3D iommu_attach_group(job->vm->domain, core->iommu_group);
+> -	if (ret < 0)
+> -		goto err_put_pm;
 > +	/*
-> +	 * Reset first: a wedged AXI master would make the IOMMU detach stall
-> +	 * time out.  Hold a runtime PM reference while asserting the reset
-> +	 * lines so autosuspend cannot gate the clocks mid-reset.  The reset
-> +	 * also wipes the page-table base, so the domain is detached below to
-> +	 * force re-attach.
+> +	 * Keep the domain attached across jobs; re-attach only on change,
+> +	 * to avoid the rk_iommu stall handshake on every job.  Hold a VM
+> +	 * reference while attached so fd close cannot free the domain
+> +	 * underneath us.
 > +	 */
-> +	pm_active =3D pm_runtime_get_if_active(core->dev) > 0;
->  	rocket_core_reset(core);
-> +	if (pm_active)
-> +		pm_runtime_put_autosuspend(core->dev);
+> +	scoped_guard(mutex, &core->vm_lock) {
+> +		if (core->attached_vm !=3D job->vm) {
+> +			rocket_core_detach_vm(core);
+> +
+> +			ret =3D iommu_attach_group(job->vm->domain, core->iommu_group);
+> +			if (ret < 0)
+> +				goto err_put_pm;
+> +
+> +			rocket_vm_hold(job->vm);
+> +			core->attached_vm =3D job->vm;
+> +		}
+> +	}
 
 [Severity: High]
-Does rocket_reset() omit acquiring rdev->reset_lock around the core reset?
+Can pm_runtime_resume_and_get(core->dev) before taking core->vm_lock race
+with rocket_postclose() and cause a use-after-free in rk_iommu_resume()?
 
-Neither rocket_reset() nor rocket_core_reset() acquires rdev->reset_lock in
-this commit, directly contradicting the commit message.  With
-iommu_detach_group() moved after rocket_core_reset(), the resetting core's
-rk_iommu stays attached and powered on while srst_a and srst_h are asserted,
-so a concurrent rocket_gem_bo_free() calling iommu_unmap() (or a create_bo
-passing the pending check before reset.pending is set) executes
-rk_iommu_zap_iova() -> rk_iommu_zap_lines() during reset.
+Because core->attached_vm now stays attached across autosuspend, resuming
+core->dev wakes the linked rk_iommu supplier into RPM_RESUMING and runs
+rk_iommu_resume() -> rk_iommu_enable() without holding core->vm_lock or a
+VM reference (the same ordering exists in rocket_core_fini()):
 
-Commit "accel: rocket: Keep the IOMMU domain attached across jobs" later ad=
-ds
-scoped_guard(mutex, &core->rdev->reset_lock) in rocket_reset(), but omitting
-it here breaks bisectability and any standalone backport of this Fixes
-commit.
+CPU0 (client B job)               CPU1 (client A close)
+rocket_job_run()
+  pm_runtime_resume_and_get()
+    rk_iommu_resume()
+      rk_iommu_enable()
+        domain =3D iommu->domain
+        rk_iommu_enable_stall()
+                                  rocket_postclose()
+                                    lock(&core->vm_lock)
+                                    rocket_core_detach_vm()
+                                      rk_iommu_identity_attach()
+                                        iommu->domain =3D &rk_identity_doma=
+in
+                                        pm_runtime_get_if_in_use() =3D=3D 0
+                                      rocket_vm_put(vmA)
+                                    rocket_vm_put(vmA)
+                                      rk_iommu_domain_free()
+        rk_domain->dt_dma  <-- use-after-free
 
-The commit message also refers to rocket_gem_bo_free() as
-rocket_gem_free_object().
-
-[Severity: Medium]
-Can rocket_core_reset() still run while runtime suspend is gating clocks or
-after the core is already suspended?
-
-pm_runtime_get_if_active() returns 0 immediately without waiting whenever
-runtime_status is RPM_SUSPENDING or RPM_SUSPENDED, yet rocket_core_reset()
-is called unconditionally:
-
-CPU0                              CPU1
-rocket_reset()
-  drm_sched_stop()
-    /* credit_count -> 0 */
-  <irq> rocket_job_handle_irq()
-    pm_runtime_put_autosuspend()
-    core->in_flight_job =3D NULL
-                                  pm_runtime autosuspend
-                                    /* RPM_SUSPENDING */
-                                    rocket_device_runtime_suspend()
-                                      rocket_job_is_idle() -> true
-  pm_runtime_get_if_active() -> 0
-  rocket_core_reset()               clk_bulk_disable_unprepare()
-    reset_control_bulk_assert()       <-- clocks gated mid-reset
-
-Asserting and deasserting synchronous srst_a and srst_h lines with clocks
-being disabled or off can leave the NPU core improperly reset or hung.  Usi=
-ng
-pm_runtime_resume_and_get(core->dev) (or synchronizing with suspend before
-deciding whether to reset) would prevent this race.
-
-> +
-> +	iommu_detach_group(NULL, core->iommu_group);
+Because iommu->dev is in RPM_RESUMING, pm_runtime_get_if_in_use() returns
+0 without waiting for rk_iommu_resume(), so CPU1 frees rk_domain while
+CPU0 is still in rk_iommu_enable().  CPU0 then reads freed slab memory
+(or reads out-of-bounds before static rk_identity_domain if it saw the
+updated pointer) and enables paging with a stale or garbage DTE address.
 
 [Severity: Medium]
-Can a shared rk_iommu/NPU interrupt fire and issue MMIO while
-rocket_core_reset() holds the AHB/AXI reset lines asserted?
+Does calling pm_runtime_resume_and_get(core->dev) before checking
+core->attached_vm !=3D job->vm trigger three rk_iommu handshakes on a cold
+VM switch?
 
-Previously, iommu_detach_group() ran rk_iommu_disable() and cleared
-RK_MMU_INT_MASK before rocket_core_reset().  With detach moved below the
-reset, rk_iommu interrupts remain enabled on the shared GIC_SPI line (shared
-between each rknn_core_X and rknn_mmu_X with IRQF_SHARED on RK3588 and
-RK3568) without disable_irq(core->irq):
+When an autosuspended core wakes for a different client, resuming
+core->dev first runs rk_iommu_resume() -> rk_iommu_enable() for the old
+VM, then rocket_core_detach_vm() runs rk_iommu_disable() for that old VM,
+and finally iommu_attach_group() runs rk_iommu_enable() for the new VM
+(compared to one handshake before this patch).  Detaching a mismatched VM
+while the IOMMU is still suspended avoids the extra enable/disable pair.
 
-CPU0                              <hardirq>
+[ ... ]
+
+> @@ -388,7 +404,6 @@ static void rocket_job_handle_irq(struct rocket_core =
+*core)
+>  				return;
+>  			}
+> =20
+> -			iommu_detach_group(NULL, core->iommu_group);
+>  			dma_fence_signal(core->in_flight_job->done_fence);
+>  			pm_runtime_put_autosuspend(core->dev);
+>  			core->in_flight_job =3D NULL;
+
+[Severity: Medium]
+Does keeping the IOMMU domain attached across the 50 ms autosuspend window
+cause IRQ-disabled TLB zap storms on BO unmap and fd close?
+
+With per-job detach removed, rk_domain->iommus stays populated with active
+IOMMUs (up to four MMU banks on RK3588) between jobs and during fd close.
+rocket_gem_bo_free() holds the device-wide rdev->reset_lock across
+iommu_unmap(), which calls rk_iommu_zap_iova() under spin_lock_irqsave()
+and performs one RK_MMU_ZAP_ONE_LINE MMIO write per 4 KiB page per bank
+(up to 4,096 writes per 4 MiB chunk with local IRQs disabled).
+
+Because drm_file_free() runs drm_gem_release() before rocket_postclose(),
+every closing client pays this per-page shootdown storm across all active
+cores right before rocket_postclose() detaches the VM anyway.
+
+[ ... ]
+
+> @@ -434,12 +449,21 @@ rocket_reset(struct rocket_core *core, struct drm_s=
+ched_job *bad)
+>  	 * also wipes the page-table base, so the domain is detached below to
+>  	 * force re-attach.
+>  	 */
+> -	pm_active =3D pm_runtime_get_if_active(core->dev) > 0;
+> -	rocket_core_reset(core);
+> -	if (pm_active)
+> -		pm_runtime_put_autosuspend(core->dev);
+> +	scoped_guard(mutex, &core->rdev->reset_lock) {
+> +		pm_active =3D pm_runtime_get_if_active(core->dev) > 0;
+> +		rocket_core_reset(core);
+> +		if (pm_active)
+> +			pm_runtime_put_autosuspend(core->dev);
+> =20
+> -	iommu_detach_group(NULL, core->iommu_group);
+> +		/*
+> +		 * The reset wipes the IOMMU page-table base, so drop the
+> +		 * attached domain to force the next job to re-attach and
+> +		 * reprogram it.
+> +		 */
+> +		scoped_guard(mutex, &core->vm_lock) {
+> +			rocket_core_detach_vm(core);
+> +		}
+> +	}
+
+[Severity: Medium]
+Can rocket_postclose() run rk_iommu_disable() concurrently with
+rocket_core_reset() asserting the AHB/AXI reset lines?
+
+rocket_reset() clears core->in_flight_job and then runs
+rocket_core_reset() under rdev->reset_lock without holding core->vm_lock
+(and rocket_core_fini() does the same), while rocket_postclose() calls
+rocket_core_detach_vm() under core->vm_lock without rdev->reset_lock:
+
+CPU0                          CPU1
 rocket_reset()
-  synchronize_irq(core->irq)
-  rocket_core_reset()
+  core->in_flight_job =3D NULL
+  lock(&rdev->reset_lock)
+  rocket_core_reset(core)
     reset_control_bulk_assert()
-                                  rk_iommu_irq()
-                                    rk_iommu_read(..., RK_MMU_INT_STATUS)
-                                  rocket_job_irq_handler()
-                                    rocket_pc_readl(..., INTERRUPT_RAW_STAT=
-US)
-                                      <-- hardirq MMIO during AHB/AXI reset
+                              rocket_postclose()
+                                lock(&core->vm_lock)
+                                rocket_core_detach_vm(core)
+                                  rk_iommu_disable()  <-- MMIO during reset
 
-Because hardirq handlers cannot take rdev->reset_lock, bracketing
-rocket_core_reset() with disable_irq(core->irq) and enable_irq(core->irq)
-would prevent concurrent IRQ MMIO during reset.
+Holding core->vm_lock inside rdev->reset_lock across both
+rocket_core_reset() and rocket_core_detach_vm() in rocket_reset() and
+rocket_core_fini() closes this race while keeping the reset_lock ->
+vm_lock order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217001735.3242=
-899-1-midgy971@gmail.com?part=3D8
+899-1-midgy971@gmail.com?part=3D9
