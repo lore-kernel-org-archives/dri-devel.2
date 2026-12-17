@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA05606A32F
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56D9606A32D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IGH2hPn+
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QflPnEuU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4BDE710EA1F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFF651130D8;
 	Thu, 17 Dec 2026 14:22:48 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EFBC01130D8
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:22:37 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4817710EA1F
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:22:42 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 3D307C072A7;
- Thu, 17 Dec 2026 14:22:54 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 1988B1A1AFA;
+ Thu, 17 Dec 2026 14:22:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id A19A5604ED;
- Thu, 17 Dec 2026 14:22:36 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id DE4C6604ED;
+ Thu, 17 Dec 2026 14:22:40 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A4AA3103C1249; Thu, 17 Dec 2026 15:22:29 +0100 (CET)
+ with ESMTPSA id 3A127103C1EEC; Thu, 17 Dec 2026 15:22:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797517353; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797517358; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=b4SL4lCGYHBNshmGu22t4ipVjc8P7oy/hyPRz/RHoBQ=;
- b=IGH2hPn+npjKQ+w7ULJZ6iqIg8yGUDLTmthWBm6IbyI0p5Ys3LCgKm6AazkYSgBFVIG1B5
- /mkAYtH4MXeLVhbpfrZQUTqxs4C6dR8+i+YztQicnY52GdSOYrjzCXYxtXetyn8ba7uCK8
- TpUBhQPUfgHiakNevod1fcypRJ+WCdjKETR6CV23AjTRfCtNrijXDtJYKlYhqQKLgMaIZZ
- fean8u8DQooiyIWhjxQxhut1wNgq164M81/Hj8VTAh7DyaJl8rzRsh2oOzTCrgBhKgUmt9
- 8DLcUN2Qi5tef6veBr76pDD/bznCsAy7ygmaxhDC8tVcEHW9LrzOX4pM3frKWQ==
+ bh=UIKfFxYPi3KaAowVV5r5NVTQmSbXEfCCBX1SObNjw9Y=;
+ b=QflPnEuUm51ZdLsGV29L+Ajl8gz8P3UitHmPHIaDTjQAR2lwd2hDz4N/B3o8TCx95fhkmH
+ Sipv4ETR6ZHc63ijDjDf+FHxL5i5rsUTwYC06DCv3Rp10Cxw9T0TgzE1sfwb69fQy/1x6c
+ +a2vzCHgbWi9kzuhPTzkKV37YCIyBTiycroGsPB4aVpsgeS7ePYOWbi1X7iAIlWCYKQj3U
+ 3CTgyXwhcda6gsmA+i6qwIr08QzTU/1f2e4Fzrae63NJHH8+BQGV5w45w9GcsWhpWo5yUE
+ MUKyomWjInDBhLaSYMEd3QeEYlQJdB73dOOhWbBtfXbFLLMuqM3moJ9bjTevWA==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:27 +0100
-Subject: [PATCH 08/23] drm/bridge: imx93-pdfc: stop using
+Date: Thu, 17 Dec 2026 15:21:28 +0100
+Subject: [PATCH 09/23] drm/bridge: ite-it6263: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-8-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-9-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -84,43 +84,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 devm_drm_of_get_bridge() is deprecated and does not get a reference to the
-returned bridge. Switch to of_drm_get_bridge_by_endpoint(), which allows
-avoiding the short window where the returned bridge is not refcounted.
+returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
+returned bridge is put by using bridge.next_bridge.
 
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/imx/imx93-pdfc.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/bridge/ite-it6263.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/imx/imx93-pdfc.c b/drivers/gpu/drm/bridge/imx/imx93-pdfc.c
-index 2e5019ed951a..880b746be4b0 100644
---- a/drivers/gpu/drm/bridge/imx/imx93-pdfc.c
-+++ b/drivers/gpu/drm/bridge/imx/imx93-pdfc.c
-@@ -16,7 +16,6 @@
+diff --git a/drivers/gpu/drm/bridge/ite-it6263.c b/drivers/gpu/drm/bridge/ite-it6263.c
+index e8e0197171e1..ac6004ba3714 100644
+--- a/drivers/gpu/drm/bridge/ite-it6263.c
++++ b/drivers/gpu/drm/bridge/ite-it6263.c
+@@ -198,7 +198,6 @@ struct it6263 {
+ 	struct regmap *hdmi_regmap;
+ 	struct regmap *lvds_regmap;
+ 	struct drm_bridge bridge;
+-	struct drm_bridge *next_bridge;
+ 	struct gpio_desc *reset_gpio;
+ 	int lvds_data_mapping;
+ 	bool lvds_dual_link;
+@@ -353,6 +352,7 @@ static int it6263_parse_dt(struct it6263 *it)
+ {
+ 	struct device *dev = it->dev;
+ 	struct device_node *port0, *port1;
++	struct drm_bridge *next_bridge;
+ 	int ret = 0;
  
- #include <drm/drm_atomic_state_helper.h>
- #include <drm/drm_bridge.h>
--#include <drm/drm_panel.h>
- 
- #define IMX93_DISPLAY_MUX_REG		0x60
- #define PARALLEL_DISP_FORMAT		GENMASK(10, 8)
-@@ -190,14 +189,14 @@ static int imx93_pdfc_bridge_probe(struct platform_device *pdev)
- 					     "failed to query bus-width\n");
+ 	it->lvds_data_mapping = drm_of_lvds_get_data_mapping(dev->of_node);
+@@ -362,11 +362,13 @@ static int it6263_parse_dt(struct it6263 *it)
+ 		return it->lvds_data_mapping;
  	}
  
--	next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
-+	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
- 	if (IS_ERR(next_bridge))
- 		return dev_err_probe(dev, PTR_ERR(next_bridge),
+-	it->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 2, 0);
+-	if (IS_ERR(it->next_bridge))
+-		return dev_err_probe(dev, PTR_ERR(it->next_bridge),
++	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 2, 0);
++	if (IS_ERR(next_bridge))
++		return dev_err_probe(dev, PTR_ERR(next_bridge),
  				     "failed to get next bridge\n");
- 	pdfc->dev = dev;
- 	pdfc->bridge.of_node = dev->of_node;
- 	pdfc->bridge.type = DRM_MODE_CONNECTOR_DPI;
--	pdfc->bridge.next_bridge = drm_bridge_get(next_bridge);
-+	pdfc->bridge.next_bridge = next_bridge;
  
- 	return devm_drm_bridge_add(dev, &pdfc->bridge);
- }
++	it->bridge.next_bridge = next_bridge;
++
+ 	port0 = of_graph_get_port_by_id(dev->of_node, 0);
+ 	port1 = of_graph_get_port_by_id(dev->of_node, 1);
+ 	if (port0 && port1) {
+@@ -676,7 +678,7 @@ static int it6263_bridge_attach(struct drm_bridge *bridge,
+ 	struct drm_connector *connector;
+ 	int ret;
+ 
+-	ret = drm_bridge_attach(encoder, it->next_bridge, bridge,
++	ret = drm_bridge_attach(encoder, bridge->next_bridge, bridge,
+ 				flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 	if (ret < 0)
+ 		return ret;
 
 -- 
 2.56.1
