@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443E0606A32C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EB3606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zz+Y/HHH
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rk1xCH86
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C6AC1130F0;
-	Thu, 17 Dec 2026 14:24:10 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A333C1130F0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:24:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5373C1130ED;
+	Thu, 17 Dec 2026 14:24:16 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE8E61130E7
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:24:09 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id DEDD6C072A7;
- Thu, 17 Dec 2026 14:24:19 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id B07A21A1AFA;
+ Thu, 17 Dec 2026 14:24:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 536A1604ED;
- Thu, 17 Dec 2026 14:24:02 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 7A87D604ED;
+ Thu, 17 Dec 2026 14:24:08 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A94A5103C1C62; Thu, 17 Dec 2026 15:23:54 +0100 (CET)
+ with ESMTPSA id 1245C103C110D; Thu, 17 Dec 2026 15:23:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797517439; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797517445; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=5wk3brpZYgZ4Trshrpo4W+wNi/o/MBel81xJGKde1Tw=;
- b=Zz+Y/HHHKqIxHU81jlbZx8whMAh13ZDorF34OWN6ffp8ZQyj1wRY1raNzKiF7Jp8AoJNnJ
- J2OTYcLOxF5SwJCjDZ/RUr+Qny1PX5K4ZF9Hm5P2pXXpGOSBzARrreRXeMaqfwWEP6iMib
- 4z1CXPgEcOnYACNv7hZ6GEUBjYYA2P2B3WRQPoQaYhuSkS+JapQk8RDSnoX4FfZkqr2Tv8
- d7M4iQjI7BkM8N8OrC3Z20Fs+8avNTnUV/u/Ygq/hnmlMRanVXqNd0nqjh7L00BGZsMQHL
- G+F5R1kP11e6YrBRIXMKAH9I5yJ5lAnWlSvxmKCqNdtsUxCq+CvKL/Vn1AZy1w==
+ bh=K4T6uzvD5PqCQngklZrg5KSSwSMtF+r8bApautUWtm0=;
+ b=rk1xCH86Jdd+VgvEioUYqE8rJLAxZNVhSPz179UF+IUN0bcBAQD2nNaFCz4GfbgiJHxTb+
+ b9TzbW7b6EYD+ev1ooUEK+B66uWtwWkN8jv094l8t98v45TtvI5ihaiBOS+1kjB3Rrp4/5
+ TQdWZd5UMiRwNAB90f83KKa/yi3MUD3RoT6ZQrH1Qq/ge8QMlisDVRjHv3pvCl/Wzshwrv
+ fGHQbgKUZEHyZhaa6dMTn1/Bc1HYmmbC7yTfoyBMlh3EJK/qVIcildo8xYj6v9n6ounWSo
+ WOm3wAIz0lGGj7WPqshwVbfp8c+f34aA4eF/k3xAo8V+btUNhpQVvNIN5V1q2g==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:40 +0100
-Subject: [PATCH 21/23] drm/bridge: ti-dlpc3433: stop using
+Date: Thu, 17 Dec 2026 15:21:41 +0100
+Subject: [PATCH 22/23] drm/bridge: ti-sn65dsi83: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-21-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-22-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -87,47 +87,63 @@ devm_drm_of_get_bridge() is deprecated and does not get a reference to the
 returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
 returned bridge is put by using bridge.next_bridge.
 
+This allows to remove the @panel_bridge field, whose name is obsolete
+because the panel bridge abstraction is now gone.
+
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/ti-dlpc3433.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/bridge/ti-sn65dsi83.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/ti-dlpc3433.c b/drivers/gpu/drm/bridge/ti-dlpc3433.c
-index a0d376b0d646..57fd9b2fc633 100644
---- a/drivers/gpu/drm/bridge/ti-dlpc3433.c
-+++ b/drivers/gpu/drm/bridge/ti-dlpc3433.c
-@@ -55,7 +55,6 @@ enum input_source {
- struct dlpc {
- 	struct device		*dev;
- 	struct drm_bridge	bridge;
--	struct drm_bridge	*next_bridge;
- 	struct device_node	*host_node;
- 	struct mipi_dsi_device	*dsi;
- 	struct drm_display_mode	mode;
-@@ -244,9 +243,7 @@ static void dlpc_mode_set(struct drm_bridge *bridge,
- static int dlpc_attach(struct drm_bridge *bridge, struct drm_encoder *encoder,
- 		       enum drm_bridge_attach_flags flags)
+diff --git a/drivers/gpu/drm/bridge/ti-sn65dsi83.c b/drivers/gpu/drm/bridge/ti-sn65dsi83.c
+index 77ef1613c5f5..fd2147204b78 100644
+--- a/drivers/gpu/drm/bridge/ti-sn65dsi83.c
++++ b/drivers/gpu/drm/bridge/ti-sn65dsi83.c
+@@ -160,7 +160,6 @@ struct sn65dsi83 {
+ 	struct device			*dev;
+ 	struct regmap			*regmap;
+ 	struct mipi_dsi_device		*dsi;
+-	struct drm_bridge		*panel_bridge;
+ 	struct gpio_desc		*enable_gpio;
+ 	struct regulator		*vcc;
+ 	bool				lvds_dual_link;
+@@ -299,10 +298,7 @@ static int sn65dsi83_attach(struct drm_bridge *bridge,
+ 			    struct drm_encoder *encoder,
+ 			    enum drm_bridge_attach_flags flags)
  {
--	struct dlpc *dlpc = bridge_to_dlpc(bridge);
+-	struct sn65dsi83 *ctx = bridge_to_sn65dsi83(bridge);
 -
--	return drm_bridge_attach(encoder, dlpc->next_bridge, bridge, flags);
+-	return drm_bridge_attach(encoder, ctx->panel_bridge,
+-				 &ctx->bridge, flags);
 +	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
  }
  
- static const struct drm_bridge_funcs dlpc_bridge_funcs = {
-@@ -281,9 +278,9 @@ static int dlpc3433_parse_dt(struct dlpc *dlpc)
- 		return dev_err_probe(dev, PTR_ERR(dlpc->vcc_flsh),
- 				     "failed to get VCC_FLSH supply\n");
+ static void sn65dsi83_detach(struct drm_bridge *bridge)
+@@ -877,7 +873,7 @@ static int sn65dsi83_parse_lvds_endpoint(struct sn65dsi83 *ctx, int channel)
  
--	dlpc->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
--	if (IS_ERR(dlpc->next_bridge))
--		return PTR_ERR(dlpc->next_bridge);
-+	dlpc->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
-+	if (IS_ERR(dlpc->bridge.next_bridge))
-+		return PTR_ERR(dlpc->bridge.next_bridge);
+ static int sn65dsi83_parse_dt(struct sn65dsi83 *ctx, enum sn65dsi83_model model)
+ {
+-	struct drm_bridge *panel_bridge;
++	struct drm_bridge *next_bridge;
+ 	struct device *dev = ctx->dev;
+ 	u32 output_port = 2;
+ 	int ret;
+@@ -922,11 +918,11 @@ static int sn65dsi83_parse_dt(struct sn65dsi83 *ctx, enum sn65dsi83_model model)
+ 		of_node_put(port3);
+ 	}
  
- 	endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
- 	dlpc->dsi_lanes = of_property_count_u32_elems(endpoint, "data-lanes");
+-	panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node, output_port, 0);
+-	if (IS_ERR(panel_bridge))
+-		return dev_err_probe(dev, PTR_ERR(panel_bridge), "Failed to get panel bridge\n");
++	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, output_port, 0);
++	if (IS_ERR(next_bridge))
++		return dev_err_probe(dev, PTR_ERR(next_bridge), "Failed to get next bridge\n");
+ 
+-	ctx->panel_bridge = panel_bridge;
++	ctx->bridge.next_bridge = next_bridge;
+ 
+ 	ctx->vcc = devm_regulator_get(dev, "vcc");
+ 	if (IS_ERR(ctx->vcc))
 
 -- 
 2.56.1
