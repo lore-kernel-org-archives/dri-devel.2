@@ -2,71 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2E1606B7E9
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E0C606A323
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdtyVJpM
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XP6f7/ad
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B045E1131D3;
-	Thu, 17 Dec 2026 16:06:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 119191131A8;
- Thu, 17 Dec 2026 16:06:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797523584; x=1829059584;
- h=date:from:to:cc:subject:in-reply-to:message-id:
- references:mime-version;
- bh=smXshlyKjJ02PF1Ct76Wfcx4JyY87J+f+nloYqfuLy4=;
- b=SdtyVJpMMPDni1uE7nKiTUVwkkCr4ICHaGSbBVDipdWUNqup3xmNzdr1
- V0G5maoUY9lbAWARw6hEeHBTg/i2bh7nAaZ4or8E69pCA6HeXd704ZYqa
- jhdQiCES4iZUfQI+KFW+zRHDcwb5xfhKzfpBEWmGalasnvJzI0vhmbtqL
- TFQzkKc/6EVNo1DICYKD2ENvJl92TIUO1B1n2ISU/QM8EBwXIeXTPMFX0
- hPfFfo8bKFYGK44+RNHKGMywTFsagmUd5sngZGcLk08rF6ctD0MObTDOK
- IjYp0t0CT1TaRB1s3TtEjhKr4PuQ9Ds7i7L/7QXBY8Bkse5hcGYQlb358 w==;
-X-CSE-ConnectionGUID: 5N1jImyaSAqcfSOuWErQ7A==
-X-CSE-MsgGUID: Rr1UwVu/RbGP5pfqLdirfA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="172346"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="172346"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 08:06:23 -0800
-X-CSE-ConnectionGUID: 1NLURH2mTJOSqnUctbG6gA==
-X-CSE-MsgGUID: E+Bd2q0WSpaN0kuVcFwI5g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17889228"
-Received: from ettammin-mobl3.ger.corp.intel.com ([10.245.245.231])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 08:06:17 -0800
-Date: Thu, 17 Dec 2026 18:03:31 +0200 (EET)
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org
-cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- =?ISO-8859-15?Q?Ville_Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>, 
- Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, 
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- =?ISO-8859-15?Q?Tom=E1=A8_Hnyk?= <tomashnyk@gmail.com>, 
- Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio
- endpoints
-In-Reply-To: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-Message-ID: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7 02160 Espoo
+	by gabe.freedesktop.org (Postfix) with ESMTP id BAE8910EB66;
+	Thu, 17 Dec 2026 16:09:33 +0000 (UTC)
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
+ [210.118.77.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E63D10EBD3
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:09:27 +0000 (UTC)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261217160926euoutp02fcea82d9008ab22a6ab21ea8a034bdfe~yFldzSYU43071830718euoutp02M
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:09:26 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261217160926euoutp02fcea82d9008ab22a6ab21ea8a034bdfe~yFldzSYU43071830718euoutp02M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1797523766;
+ bh=HPr46Y9dBQEfeH2HUeq8gvjGlpDM2aJlu5tv61vdlJ0=;
+ h=From:To:Cc:Subject:Date:References:From;
+ b=XP6f7/adCZ5JqnQHN3nx3wQv5aDgdR3mz+st4TsgDeQcnRyTeBwWtdrfXE1wpUjhn
+ i38FdWEpmZdQXRjBSlWHynTtvOh/Pf6oviDqLK1N8G/zCdQqFL8MxJ9lpgyMByBr3M
+ 6C9ObOxxmvzF+EjW980c2YF4HDqzUnGT0NtVu3Fk=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242~yFlddZte00165201652eucas1p2a;
+ Thu, 17 Dec 2026 16:09:25 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+ eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261217160925eusmtip116726e7cd62f458fedc291073e4867cc~yFlc1QDfw2588825888eusmtip1Z;
+ Thu, 17 Dec 2026 16:09:25 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Inki Dae
+ <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, Andrzej
+ Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
+ Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Maxime Ripard <mripard@kernel.org>
+Subject: [PATCH v2 0/2] drm/exynos: dsi: Add the component from the DSI host
+ attach hook
+Date: Thu, 17 Dec 2026 17:09:13 +0100
+Message-ID: <20261217160917.2405309-1-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242
+X-EPHeader: CA
+X-CMS-RootMailID: 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242
+References: <CGME20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242@eucas1p2.samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,38 +68,64 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey,
+Hi,
 
-On Mon, 30 Nov 2026, Kai Vehmanen wrote:
+This series reworks the Exynos DSI glue to follow the preferred design
+described in the "special care dsi" section of drivers/gpu/drm/drm_bridge.c
+and implemented by vc4_dsi: the MIPI-DSI host is registered in probe and
+the component is added to the DRM master only once a downstream panel or
+bridge has attached to the host. The bind hook then attaches the whole
+bridge chain, so the downstream device is always attached before the DRM
+device is registered.
 
-> The ELD Port_ID field (bytes 8..15 of the baseline block) is typically
-> zero on Linux today: drm_edid_to_eld() leaves it empty and no in-tree driver
-> fills it in. amdgpu, radeon and nouveau pass the raw connector->eld to
-> the audio component. On the amdgpu DC Azalia register path the value
-> is a hardcoded constant, the same for every port.
-> Only closed display drivers fill the value.
-[...]
-> so every driver gets it without changes. I went with an opt-in helper
-> to avoid changing the ELD contents seen by all drivers and existing
-> userspace at once.
-[...]
-> Pipewire added support for "Port_ID" in merge request:
-> https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
+The current design lets the panel or bridge attach at any time after the
+bind, including between the creation of the initial KMS state and
+drm_dev_register(). Together with panel_bridge_attach() only creating the
+connector state on an already registered device, this can leave the panel
+connector without a state.
 
-a friendly ping on this series. Patches 1-2 have reviews from 
-sound and xe/i915 maintainers. No comments from other GPU drivers.
+The first patch fixes a TE interrupt ordering issue that the rework would
+otherwise expose, the second one is the rework itself.
 
-Is the common bit ok for drm-misc?
+This patchset has been developed with an aid of LLM under my supervision.
+It has been tested on real Trats, Trats2, Arndale and TM2e boards.
 
-To clarify the merge path: would drm-misc maintainers be okay with acking 
-patch 1 so the whole series can go through drm-intel-next (or should I 
-split patch 1 out for drm-misc-next)?
+Best regards
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
-Br, Kai
+
+Changelog:
+
+v2:
+- Added patch 1/2: unregister the TE interrupt before the platform detach
+  hook runs, as the hook now removes the component and tears down the DRM
+  objects the TE handler uses, as pointed out by the Sashiko review
+- Attach the bridge in the bind hook without a previous bridge instead of
+  looking at the encoder's bridge chain, which is empty at that point, as
+  pointed out by the Sashiko review
+- Dropped the unused drm/drm_probe_helper.h include
+
+v1: https://lore.kernel.org/all/20261217131257.2270956-1-m.szyprowski@samsung.com/
+
+
+Patch summary:
+
+Marek Szyprowski (2):
+  drm/bridge: samsung-dsim: Unregister the TE interrupt before detaching
+  drm/exynos: dsi: Add the component from the DSI host attach hook
+
+ drivers/gpu/drm/bridge/samsung-dsim.c   |  8 ++-
+ drivers/gpu/drm/exynos/exynos_drm_dsi.c | 78 +++++++++++--------------
+ 2 files changed, 39 insertions(+), 47 deletions(-)
+
+-- 
+2.43.0
+
