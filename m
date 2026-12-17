@@ -2,82 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FAD606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F7B606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 06:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HFiMqKvZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muuGBojn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0686310E39F;
-	Thu, 17 Dec 2026 05:56:59 +0000 (UTC)
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com
- [209.85.216.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A9C71122C8
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:56:44 +0000 (UTC)
-Received: by mail-pj1-f44.google.com with SMTP id
- 98e67ed59e1d1-3b5f0fe6f68so90144a91.2
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:56:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797487004; x=1798091804; darn=lists.freedesktop.org;
- h=references:in-reply-to:message-id:date:subject:cc:to:from
- :mime-version:content-transfer-encoding:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=d73uJOngctEh+4LVTCuBnDS4UsmuYD7xKzSgIE76i04=;
- b=HFiMqKvZc74xWGD+aUua70bYUayYZcBbsm/Hf2I2dSEXh6GNDAxvc1qMGcRxrapSrX
- rRuvF80AyhPUstqnmlTESemwkPc5oTHH0LyxM1dgST285WHMMvb0qfR2rZ4Z0l1MkTuU
- e29YXo/bsUYVi2wGlNWjHutmLtJlFDgeshsDjKa3cBtkBLwxdr5H4b0kl4cM/+Pzi1pq
- QJZfCcMCONHgTQBiu2FcMIZmItA+QRBzgI362Ut6rE4ay8d/CGLjlkjIrnrcI7ItdKb4
- Bh90i9xkd9rY6Z27Sb/ROWuIOBDVH6Y9dRsWR+MaXLMnSNEhB+wqZbhIvhmSFZ1rNEOF
- hr4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797487004; x=1798091804;
- h=references:in-reply-to:message-id:date:subject:cc:to:from
- :mime-version:content-transfer-encoding:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=d73uJOngctEh+4LVTCuBnDS4UsmuYD7xKzSgIE76i04=;
- b=Byr6/3Usfo6Fh6b0cM3iqtLNnPvabLytQYwCxVEWtIZpyw+An1LJsFugUB+bRhRgUP
- WxuKg906cKEqv8JqrbwlEJdnm9zOnu/8cOYakUX4nv3NBGwwNUuUrNCm1wr+4vJ9/puu
- 8FqNwf3665LrOKGKCTt5HpritFmn3UDCjwum5z/18jTGnI9EGCsvqfiru8l/NLKSixOJ
- 2mlTwtRNbyxX4nW3J7b6aCg1buIf4hsnlwNAZoi4/8Y+VGKuR0w8wp+BQqn7TLrCs3Jn
- QctU8Qck00QGRk39SGaZXmbtbX0mCdnbv+jEioKipFwdbBr3CcHlpAVPTAspR8ArEUjM
- rVvQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFQAlwVFR3xudOPH3qbvtizpdw+ZILaG++H3X+KDr8eNtkVWV57AvlpjZ5DZXmCv3tySTOpzEquMl4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGGQkiYPyWJvxoHPo5eM4ZiscTKdEaKwX8FsNlGpXRR8RydtqsY
- 5UaueDXzqem8mifba846SXF6zRojK/fjnPtkXlEZpSkLuRVh++hlzhZ3
-X-Gm-Gg: AZFdTZfOOBwQweMDsksKY2eNOMHnVpnhDuG0AjsZOIpO2TAnTYYN84fJ+Cb8NaNcts5
- 8dP8eS+4x2nmwZ1WZo6nl3SYWVSXek576nxueNOP6AZbib1S20etoSIcr4gWTTq0FMzU4CoTVE6
- kbaVCJFedcludscSrHoOP023rVvrVEt8ILNPQyiZt4gzEcTNwfwxK4ZgMkpdY1dnwkZ+lu/FdH2
- QenlDMEiCwepFQjuPj0HhR65+Aqlzk8LVGqLUXh+63y8ItqeXBBNbDIYRd/bOgJfUx0buGFnBcS
- RtbXekbYInDWkaSBa2hftFYwTdLrkGCp7wfFq6/FE5NXot48ClCFVf6VhXk/Qz50/wpOXd1W8dc
- 0JCdR4oZm4A7ANrGMqQaOeynRKYlpbDsZhD87M8526B50JwDOaB2tZWCJOz8dko/YmabsFA2/lK
- vHIXDLQt7q/QyUhdG2foeL6K4MrgqJUSvqxzHw8gQB1dq0154L0mLRW2mIkejbwg8ytElA0Rjq+
- 0jmR+x0Tf/24EFcw1aIN9HgcVHOdCeKhKDEhB4RfLvrV8GJ4qLMwKrp2edx3Fv/icPKdLpOAG9f
- oBiUbGiKIvqGoYbIB5S3nIMDuK4StpwdKf/fIlvSnDF8l8lGoQ==
-X-Received: by 2002:a17:903:38c3:b0:2f4:990a:ee19 with SMTP id
- d9443c01a7336-2f54871f3a5mr14343325ad.0.1797487003661; 
- Wed, 16 Dec 2026 21:56:43 -0800 (PST)
-Received: from [169.254.0.1] ([159.226.94.124])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509a56c2fsm69896715ad.31.2026.12.16.21.56.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 21:56:43 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0DDA110E697;
+	Thu, 17 Dec 2026 06:02:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0378A10E679;
+ Thu, 17 Dec 2026 06:01:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2138661B71;
+ Thu, 17 Dec 2026 06:01:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B00F41F00936;
+ Thu, 17 Dec 2026 06:01:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797487271;
+ bh=kCE/BVDThQxkl0exSt16ztWYHa/oePoWzQ3xX6gwc+s=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=muuGBojn/0zlskKli45wgpjqX0v3Ygi3REi5lOwe1Kks6sQ+q3zsU47ioj2Ck3/kL
+ Sr2NMeNCoTbXaOZueBs0g3zbx/upQO4IxMdixpw4SMtHfFl4vadQpTTE/PGSYZuyY7
+ tf50bf3AvB+/ryfE3dgt/RJNqr1xlf/UY1ptPJ8LG0oR8nt0nQdVG6XxtjcRqrKeuL
+ kQ+lcUkNQ2BvZTA5aiJtl80yuop58fZKY3+sGA6ZojaVhEx8v8YKDNGXN2Kg9NCCj8
+ zSvudIAuJBBgFJhEP2X/Cl53EmCpD/GSPcdDEYtha4iVjzgeO4ZRnh3yxhg2dYSPVl
+ R+52m9RnfdLdQ==
+Message-ID: <sashiko-outbox-274584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 03/14] drm/i915: report the device type
+To: "Mario Limonciello" <superm1@kernel.org>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime
+ Ripard" <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Alex
+ Deucher" <alexander.deucher@amd.com>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Jani
+ Nikula" <jani.nikula@linux.intel.com>,
+ "Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, "Rodrigo
+ Vivi" <rodrigo.vivi@intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
+ "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>,
+ "Lyude Paul" <lyude@redhat.com>, "Danilo Krummrich" <dakr@kernel.org>,
+ "Zack Rusin" <zack.rusin@broadcom.com>, "Broadcom
+ internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>, "David
+ Airlie" <airlied@redhat.com>, "Gerd Hoffmann" <kraxel@redhat.com>, "Dmitry
+ Osipenko" <dmitry.osipenko@collabora.com>,
+ "Gurchetan Singh" <gurchetansingh@chromium.org>, "Chia-I
+ Wu" <olvaffe@gmail.com>, "Louis Chauvet" <louis.chauvet@bootlin.com>, "Haneen
+ Mohammed" <hamohammed.sa@gmail.com>, "Melissa Wen" <melissa.srw@gmail.com>,
+ "Oarora Etimis" <oaroraetimis@gmail.com>, "Min Ma" <mamin506@gmail.com>,
+ "Lizhi Hou" <lizhi.hou@amd.com>, "Oded
+ Gabbay" <ogabbay@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
+ =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>,
+ "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>
+Cc: "Lijo Lazar" <lijo.lazar@amd.com>, "Ian Forbes" <ian.forbes@broadcom.com>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ virtualization@lists.linux.dev, nova-gpu@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261216-amd-staging-drm-next-v3-3-d86f404866f2@kernel.org>
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+ <20261216-amd-staging-drm-next-v3-3-d86f404866f2@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Li Sheng <wirsbf@gmail.com>
-To: Qiang Yu <yuq825@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/lima: serialize heap buffer expansion with bo->lock
-Date: Thu, 17 Dec 2026 13:56:41 +0800
-Message-ID: <179748700107.117346.8557648641275144343@gmail.com>
-In-Reply-To: <20261208095822.2975972-1-wirsbf@gmail.com>
-References: <20261208095822.2975972-1-wirsbf@gmail.com>
+Date: Thu, 17 Dec 2026 06:01:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,18 +83,52 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Qiang,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915: i915_driver_register() ignores intel_vgpu_active()
+  for dev_type
+--
 
-Gentle ping on this patch. Please let me know if you have any feedback
-or if anything needs to be adjusted.
+commit e23db97cdf5985fc9c45fd2a3bbf271f5fd86d1a
+Author: Mario Limonciello <superm1@kernel.org>
 
-Thanks,
-Li Sheng
+drm/i915: report the device type
+
+This commit sets the DRM device type in i915_driver_register() using
+IS_DGFX() so that the dev_type sysfs attribute reports discrete or
+integrated.
+
+> diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i9=
+15_driver.c
+> index aeb7b24c81c8b..1fffa04b3d3f0 100644
+> --- a/drivers/gpu/drm/i915/i915_driver.c
+> +++ b/drivers/gpu/drm/i915/i915_driver.c
+> @@ -613,6 +613,9 @@ static int i915_driver_register(struct drm_i915_priva=
+te *dev_priv)
+> =20
+>  	intel_vgpu_register(dev_priv);
+> =20
+> +	drm_dev_set_type(&dev_priv->drm, IS_DGFX(dev_priv) ?
+> +			 DRM_DEV_TYPE_DISCRETE : DRM_DEV_TYPE_INTEGRATED);
+
+[Severity: Medium]
+Should this check intel_vgpu_active(dev_priv) and report
+DRM_DEV_TYPE_VIRTUAL for Intel GVT-g guest vGPUs?
+
+intel_vgpu_detect() already runs during i915_driver_probe(), and GVT-g
+presents the PCI ID of the underlying integrated GPU so IS_DGFX() is
+false.  Without checking intel_vgpu_active(), the dev_type sysfs
+attribute reports integrated instead of virtual inside a GVT-g guest VM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-amd-stagin=
+g-drm-next-v3-0-d86f404866f2@kernel.org?part=3D3
