@@ -2,45 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EE6606A683
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F7606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzzTF/1C
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jIdOlCiC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 32DF910EFE7;
-	Thu, 17 Dec 2026 13:35:48 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A266E10EFCB
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:35:41 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4E1974038D;
- Thu, 17 Dec 2026 13:35:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8601F00936;
- Thu, 17 Dec 2026 13:35:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797514541;
- bh=uNA0dR2qp6BJ85Cv5TV3foNYcomUijg2BW5X9GQzExc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LzzTF/1Cw7/PVuklPSq/GKwuFoLjQpB6v5bmOnqEdlqQgSMYNfePixR+lkZmP5pzy
- M6ybNL1uZS/VngNrNGbIJT3ONTk0nZIaXskS5EW9TjAz+BFdcArPwMrRRyMzjv64vW
- Cp1QhZkqBOG034rUFayqcVDDCHPoff4zScH2tBG+2IbshgGYEPM1M6SNg4QyKWjdsn
- W96Qb9u3p4s3pm1D1EdPVPIV4xn4mJ937EBCOCsz39sn6L/s/XQJMXG2JTsLmwFPWF
- 9wHnODMa+OHQ5jmt7V89ThQyu1LBmFeHDsb8KHiC3teOmAaLHjCiw1zr0ZZhWfaeAk
- oj6XXQ4RuFCew==
-Message-ID: <sashiko-outbox-275370@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 19/24] drm/tests: hdmi: Add SPD InfoFrame
- vendor/product coverage
-To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-19-3e838d2231b2@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-19-3e838d2231b2@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id EFC8210E9DF;
+	Thu, 17 Dec 2026 13:38:05 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E42C610E274;
+ Thu, 17 Dec 2026 13:37:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797514680; x=1829050680;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=HS1reKiC9gT6nc+BgCSw1edSoNnBlvWqXOu0xsb6U3k=;
+ b=jIdOlCiC8jws5y860iIIgzcGZBp4lSmnDiJrBYTx1P2GOyMxDPQmONGi
+ v/6kGpNnhWBiVfdIxMzu1OlN7Oe7ega0Cx05DJJTvxLEPm6GdH4bm2qsC
+ ybbqig2MnI7PU9FH1HjT0S6Eofe7NDkvL/o0N8CaokQNc8QUPl8avY1Bu
+ R+zNFjU7BeoGnBcJVNyUAJH1hcIOe7aqDnpKt0swBT2fWqjdnvCItleoU
+ cxuxdas0iyhXtGMOtc9wVoWT9THrvYjElHbik7fjxb0hq3xCnn7zMyk3D
+ HymxT41sH9S8ZnLOaIBhaW06Xwp9DL7FakepdqA3Kb0+2HzQxFuTnECqq A==;
+X-CSE-ConnectionGUID: Kr6K7nEESnGcOxQdYIKQwg==
+X-CSE-MsgGUID: bNv9AphCTsiRaKj3fumNbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594085"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6594085"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 05:38:00 -0800
+X-CSE-ConnectionGUID: 0YuWWwk5QkG0E84sln8SnA==
+X-CSE-MsgGUID: auFztlVDSoCISUdTYgUNEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17733973"
+Received: from slindbla-desk.ger.corp.intel.com (HELO fedora)
+ ([10.245.245.162])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 05:37:58 -0800
+From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH v2 0/6] drm/ttm,
+ drm/xe: Rework shrinker backup and fix TTM partial backups
+Date: Thu, 17 Dec 2026 14:37:29 +0100
+Message-ID: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:35:40 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,110 +68,108 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/tests: leaked modeset locks on abort in
-  drm_test_check_spd_infoframe()
---
+When the TTM shrinker backs up a ttm_tt, order-0 pages may dip into the
+kernel memory reserves to allocate the shmem destination folios, also
+when writeback isn't requested. That only exchanges TTM pages for dirty
+shmem pages, while shmem metadata memory usage may grow, rather than
+relieving the memory pressure the shrinker is trying to relieve.
 
-commit ef80cb1e8e0336fca220f4a1880aab5d272c3cc8
-Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+This series makes backup dip into the kernel reserves only while
+requesting writeback of the dirty shmem pages, and never if the
+shrinker context doesn't allow writeback, as in direct reclaim. As a
+consequence, a backup is more likely to stop part way through when
+running out of memory. A failed restore can likewise leave some pages
+resident and some backed up. The ttm_tt has no way to represent such a
+partially backed-up state, so its status and the driver's shrinker
+accounting can become inconsistent, and the expected increase in
+partial backups makes that more important to handle.
 
-drm/tests: hdmi: Add SPD InfoFrame vendor/product coverage
+The series therefore introduces TTM_TT_FLAG_PARTIAL, which allows a tt
+to be partially backed up, keeping track of the pages that were
+already backed up and the pages that are still resident, and converts
+the Xe shrinker accounting to track the number of remaining resident
+pages. Finally, the Xe shrinker is made to stop when backup runs out
+of memory, and to only defer shrinking work that a more capable
+reclaim context might be able to do.
 
-This commit adds parametrized KUnit tests verifying that vendor and product
-strings are properly zero-padded and packed into the HDMI SPD InfoFrame in
-both the connector state and the buffer passed to .write_infoframe().
+Patch 1 stops marking backed-up shmem folios accessed.
+Patch 2 is a pure refactor of the Xe shrinker account helpers.
+Patch 3 introduces TTM_TT_FLAG_PARTIAL and the matching Xe accounting.
+Patch 4 ensures backup only dips into the kernel reserves while
+requesting writeback, splitting the writeback flag into may_writeback
+and force_writeback.
+Patch 5 makes TTM report -ENOMEM from backup, so that the Xe shrinker
+stops rather than trying further bos.
+Patch 6 makes the Xe shrinker defer work only when a more capable
+reclaim context might do it, avoiding excessive deferred shrinking.
 
-> diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers=
-/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> index c2433c2db7dbc..325ad781b5315 100644
-> --- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> +++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+v2:
+- Renamed the series from "drm/ttm, drm/xe: Support partially
+  backed-up ttm_tts" to reflect the extended scope.
+- Patch 1: Add Reviewed-by from Matthew Brost.
+- Patch 3: Fix DMA mapping, flag and accounting issues on failed
+  backup and restore. (Sashiko, kernel test robot)
+- Patch 4: Only dip into the kernel reserves with writeback, and only
+  for order-0 pages. (Sashiko, Natalie Vock)
+- Patch 5: New patch. Stop the xe shrinker when backup runs out of
+  memory.
+- Patch 6: New patch. Don't defer xe shrinker work that a more capable
+  reclaim context can't do either.
 
-[ ... ]
+Not addressed: Sashiko noted that xe_bo_shrink() adds a bo's pages to
+the scanned count before trying to shrink it, so bos that fail with
+-EBUSY in the first, non-writeback, xe shrinker pass may use up the
+scan budget and skip the later passes. That behaviour is pre-existing
+and not changed by this series, so it's left for a separate fix.
 
-> @@ -3473,6 +3476,167 @@ static void drm_test_check_infoframes(struct kuni=
-t *test)
+Testing:
+- W=1 build, checkpatch and kernel-doc are clean.
+- TTM and Xe KUnit tests pass.
+- The partial backup and restore paths are exercised by the
+  shrink-fault-inject* subtests of the xe_bo_shrink IGT test, posted
+  separately, using the TTM backup_fault_inject debugfs attribute. They
+  need CONFIG_FAULT_INJECTION and CONFIG_FAULT_INJECTION_DEBUG_FS. The
+  may_writeback retry in patch 4 is only hit statistically by that test.
 
-[ ... ]
+IGT test: https://patchwork.freedesktop.org/series/176563/
 
-> +static void drm_test_check_spd_infoframe(struct kunit *test)
-> +{
+Test-with: 20261021123315.10033-1-thomas.hellstrom@linux.intel.com
 
-[ ... ]
+AI tool use: an AI coding assistant was used for review and for
+drafting parts of the implementation and commit messages. The author has
+reviewed and takes responsibility for all of the changes.
 
-> +	drm_modeset_acquire_init(&ctx, 0);
-> +
-> +retry_conn_enable:
-> +	ret =3D drm_kunit_helper_enable_crtc_connector(test, drm,
-> +						     crtc, conn,
-> +						     preferred,
-> +						     &ctx);
-> +	if (ret =3D=3D -EDEADLK) {
-> +		ret =3D drm_modeset_backoff(&ctx);
-> +		if (!ret)
-> +			goto retry_conn_enable;
-> +	}
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +	KUNIT_ASSERT_EQ(test, priv->hdmi_update_failures, 0);
-> +
-> +	conn_state =3D conn->state;
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> +	KUNIT_ASSERT_TRUE(test, conn_state->hdmi.infoframes.spd.set);
-> +
-> +	frame =3D &conn_state->hdmi.infoframes.spd.data.spd;
-> +
-> +	KUNIT_EXPECT_MEMEQ(test, frame->vendor, param->expected_vendor,
-> +			   sizeof(frame->vendor));
-> +	KUNIT_EXPECT_MEMEQ(test, frame->product, param->expected_product,
-> +			   sizeof(frame->product));
-> +
-> +	KUNIT_ASSERT_EQ(test, priv->spd_infoframe_len, HDMI_INFOFRAME_SIZE(SPD)=
-);
-> +	KUNIT_EXPECT_EQ(test, priv->spd_infoframe[0], HDMI_INFOFRAME_TYPE_SPD);
-> +
-> +	payload =3D priv->spd_infoframe + HDMI_INFOFRAME_HEADER_SIZE;
-> +	KUNIT_EXPECT_MEMEQ(test, payload, param->expected_vendor,
-> +			   HDMI_SPD_INFOFRAME_VENDOR_LEN);
-> +	KUNIT_EXPECT_MEMEQ(test, payload + HDMI_SPD_INFOFRAME_VENDOR_LEN,
-> +			   param->expected_product,
-> +			   HDMI_SPD_INFOFRAME_PRODUCT_LEN);
-> +	KUNIT_EXPECT_EQ(test,
-> +			payload[HDMI_SPD_INFOFRAME_VENDOR_LEN +
-> +				HDMI_SPD_INFOFRAME_PRODUCT_LEN],
-> +			HDMI_SPD_SDI_PC);
-> +
-> +	drm_modeset_drop_locks(&ctx);
-> +	drm_modeset_acquire_fini(&ctx);
-> +}
+Thomas Hellström (6):
+  drm/ttm: Don't mark backed-up shmem folios accessed
+  drm/xe/bo: Pass page and tt counts to the shrinker account helpers
+  drm/ttm, drm/xe: Introduce TTM_TT_FLAG_PARTIAL for partially backed-up
+    tts
+  drm/ttm, drm/xe: Gate reserve-dipping backup on may_writeback
+  drm/ttm: Stop shrinking when out of backup memory
+  drm/xe: Only defer shrinker work a more capable context might do
 
-[Severity: Low]
-Can a failing KUNIT_ASSERT_* here leak the modeset locks held in ctx?
+ drivers/gpu/drm/ttm/ttm_backup.c        |   1 -
+ drivers/gpu/drm/ttm/ttm_bo.c            |   5 +-
+ drivers/gpu/drm/ttm/ttm_bo_util.c       |  16 +-
+ drivers/gpu/drm/ttm/ttm_pool.c          | 198 +++++++++++++++++++++---
+ drivers/gpu/drm/ttm/ttm_pool_internal.h |   4 +
+ drivers/gpu/drm/ttm/ttm_tt.c            |  35 ++++-
+ drivers/gpu/drm/xe/tests/xe_bo.c        |   6 +-
+ drivers/gpu/drm/xe/xe_bo.c              | 122 +++++++++++----
+ drivers/gpu/drm/xe/xe_bo.h              |   7 +-
+ drivers/gpu/drm/xe/xe_shrinker.c        | 122 ++++++++++++---
+ include/drm/ttm/ttm_bo.h                |   7 +-
+ include/drm/ttm/ttm_tt.h                |  53 +++++--
+ 12 files changed, 472 insertions(+), 104 deletions(-)
 
-drm_kunit_helper_enable_crtc_connector() returns with the modeset ww_mutex
-locks still held in ctx.  If any of the KUNIT_ASSERT_* checks fail, KUnit
-aborts the test kthread via kthread_exit(0), skipping
-drm_modeset_drop_locks() and drm_modeset_acquire_fini().
+-- 
+2.56.1
 
-Exiting with held locks triggers debug_check_no_locks_held() (disabling
-lockdep for subsequent tests) and causes KUnit teardown to hit
-WARN_ON(!list_empty(&lock->head)) in drm_modeset_lock_fini() while the
-locks remain linked to the exited thread's stack ctx.
-
-Dropping the locks before failing (or registering a KUnit cleanup action
-for ctx) would avoid this, and the spd_infoframe checks do not need the
-modeset locks held.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-drm-conn-h=
-dmi-cleanup-v3-0-3e838d2231b2@collabora.com?part=3D19
