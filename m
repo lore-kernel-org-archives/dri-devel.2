@@ -2,71 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8E6606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:49:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B585606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8iR1TVp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3964E10FFBE;
-	Thu, 17 Dec 2026 05:49:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE568112026;
+	Thu, 17 Dec 2026 05:53:14 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0CC310FCE5
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 22CED10E49B;
+ Thu, 17 Dec 2026 05:53:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 23E8161FA6;
- Thu, 17 Dec 2026 05:48:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265E91F01565;
- Thu, 17 Dec 2026 05:48:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2748A61F8B;
+ Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897B01F0156D;
+ Thu, 17 Dec 2026 05:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486490;
- bh=JKPvnRUQzBNaEcwxYgm8eYDR83qMMhi68bTIrVh6mLk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=M8iR1TVp5Xyv4h8tjjDg76pWv+syeNg+2rOD2f6qmG8cj/FyOVOEPfyyc5vXoZ0Ht
- LTwEtQ0j7qv3ozpCnbfbnZ1rHquPZWNc0EJa1fxXkxLRPcK8h8hWmnJVeO8R5JZldy
- kGHRnxIm8d3G1ZwwhA3ahmlmFaDGdJsP249S3NkzQSAtXfj1p47DyIHfro39TfLPDt
- QCREG0lWe/u6Xc3BAaRu5vbDHs+QZiQk3kKmsr5UJJOfWcLcZQc6cieIffccZ/7Dfj
- 9ZOXie5oGuMRPLStScBPVaWdJpx9ofgk6iWVSOobHjHcJ+bsMWRLgZvvhMJ/mV9Fao
- yKueDc3iJYMyg==
-Message-ID: <sashiko-outbox-274556@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 30/37] swiotlb: Use the shared allocator for the
- late default pool
-To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>, 
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Joerg Roedel" <joro@8bytes.org>,
- "Marc Zyngier" <maz@kernel.org>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Robin Murphy" <robin.murphy@arm.com>,
- "Steven
- Price" <steven.price@arm.com>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- "Suzuki
- K Poulose" <suzuki.poulose@arm.com>, "Will Deacon" <will@kernel.org>, "T.J.
- Mercier" <tjmercier@google.com>, "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Heiko Carstens" <hca@linux.ibm.com>,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Sven
- Schnelle" <svens@linux.ibm.com>, "Dave Hansen" <dave.hansen@linux.intel.com>,
- "Kiryl
- Shutsemau" <kas@kernel.org>, "Rick Edgecombe" <rick.p.edgecombe@intel.com>,
- "Paolo
- Bonzini" <pbonzini@redhat.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Haiyang
- Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>, "Dexuan
- Cui" <decui@microsoft.com>, "Andy Lutomirski" <luto@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
- "Gerald
- Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>,
- x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, "Oliver
- Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-31-aneesh.kumar@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-31-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797486786;
+ bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+ h=From:Subject:Date:To:Cc;
+ b=Hlms58B64qjTydSgrXDTzurBkcSUJtpbg90cA+DPT27PdVmxQNNIjfhWJFQmmYppg
+ AKk83Ouiozxd5YoGA5xgDkL4Ge3isHpPzCJgMap6nteyXrcQZbbnZL2/pmPLF+/Mfg
+ n7bsmhxGwthwn8Ah9DTgWWLJdefagvn8YqZD6k7lLrglLF39j96yqu6YXMUvGtyfyV
+ +HmQJaEuUl0OoOamMH8FN4AUk1KCdCGptV/U9j+fr4D8KUpjefkzvzr4Q4rNPwDC65
+ NrRusJwF4mfl4j6FMAVNKI1uFjiB3v7K6iSPNUIqihWhCSKtYwfXhBn2w+fjjkMku+
+ 6V+j72uQ9m7XQ==
+From: Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v3 00/14] drm: add a generic dev_type sysfs attribute
+Date: Wed, 16 Dec 2026 23:52:43 -0600
+Message-Id: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:48:08 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhKsagr72FYlHaAMaGQthIM4
+ e4WPIDLl7z//gqBPFOAe7aCp5kDjy6BPGVgeu06QraJocgLJYr8inqwGKLu2HVo/YCOlogqFxc
+ tlTRVKSFNJ08tL0f2Wf84vJsXmbi3dqPnEEf/OX5nsXt/LmaBAo26tZVubFMK+Uja2YwD1Nu2f
+ QEmN3USyAAAAA==
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,114 +88,146 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] swiotlb: retry loop in swiotlb_init_late() leaks blocks on
-  share failure
---
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  This series adds a
+dev_type file on card, render, and accel nodes that reads "integrated",
+"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
+vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
 
-commit 0a82150e60518d7c866e9dd8f839ff32f8bbb44e
-Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+The file is not present for drivers that don't set the type.
 
-swiotlb: Use the shared allocator for the late default pool
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
+---
+Changes in v3:
+- Rename the sysfs attribute from gpu_type to dev_type (and enum
+  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
+  card and render nodes, and report it in amdxdna, as suggested by Lijo
+  Lazar.
+- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
+  UnregisteredDevice::set_type() bindings) and use it across C and Rust
+  drivers (including nova and tyr), as suggested by Matthew Brost and
+  Jani Nikula.
+- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
+  report it in vmwgfx, virtio, qxl, and vkms.
+- Clarify documentation to describe host SoC locality (integrated vs
+  discrete vs virtual).
+- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
+  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
+  xe).
+- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
 
-This commit switches late default SWIOTLB pool allocation and teardown
-for shared pools to alloc_cc_shared() and free_cc_shared(), and bases
-retry halving on the requested order rather than the rounded slab count.
+Changes in v2:
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
 
-> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index 14c5ecfad1dc2..c9468bbcb40be 100644
-> --- a/kernel/dma/swiotlb.c
-> +++ b/kernel/dma/swiotlb.c
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: David Airlie <airlied@redhat.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+To: Gurchetan Singh <gurchetansingh@chromium.org>
+To: Chia-I Wu <olvaffe@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>
+To: Melissa Wen <melissa.srw@gmail.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+To: Min Ma <mamin506@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+Cc: Lijo Lazar <lijo.lazar@amd.com>
+Cc: Ian Forbes <ian.forbes@broadcom.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev
+Cc: spice-devel@lists.freedesktop.org
+Cc: rust-for-linux@vger.kernel.org
+Cc: nova-gpu@lists.linux.dev
 
-[ ... ]
+---
+Mario Limonciello (14):
+      drm/sysfs: add a dev_type attribute
+      drm/amdgpu: report the device type
+      drm/i915: report the device type
+      drm/xe: report the device type
+      drm/radeon: report the device type
+      drm/nouveau: report the device type
+      drm/vmwgfx: report the device type
+      drm/virtio: report the device type
+      drm/qxl: report the device type
+      drm/vkms: report the device type
+      accel/amdxdna: report the device type
+      rust: drm: add DeviceType and UnregisteredDevice::set_type()
+      drm/nova: report the device type
+      drm/tyr: report the device type
 
-> @@ -582,10 +582,16 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
->  	nslabs =3D SLABS_PER_PAGE << order;
-> =20
->  	while ((SLABS_PER_PAGE << order) > IO_TLB_MIN_SLABS) {
-> -		vstart =3D (void *)__get_free_pages(gfp_mask | __GFP_NOWARN,
-> -						  order);
-> +		alloc_size =3D PAGE_SIZE << order;
-> +		if (io_tlb_default_mem.cc_shared)
-> +			vstart =3D alloc_cc_shared(gfp_mask | __GFP_NOWARN,
-> +						 alloc_size);
-> +		else
-> +			vstart =3D (void *)__get_free_pages(gfp_mask | __GFP_NOWARN,
-> +							  order);
->  		if (vstart)
->  			break;
-> +
->  		order--;
->  		nslabs =3D SLABS_PER_PAGE << order;
->  		retried =3D true;
-> @@ -594,21 +600,37 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
->  	if (!vstart)
->  		return -ENOMEM;
-> =20
-> -	if (remap)
-> -		rc =3D remap(vstart, nslabs);
-> -	if (rc) {
-> -		free_pages((unsigned long)vstart, order);
-> +	if (io_tlb_default_mem.cc_shared)
-> +		alloc_size =3D cc_shared_alloc_size(vstart);
-> =20
-> -		nslabs =3D ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
-> -		if (nslabs < IO_TLB_MIN_SLABS)
-> -			return rc;
-> -		retried =3D true;
-> -		goto retry;
-> +	nslabs =3D alloc_size >> IO_TLB_SHIFT;
-> +
-> +	if (remap) {
-> +		rc =3D remap(vstart, nslabs);
-> +		if (rc) {
-> +			if (io_tlb_default_mem.cc_shared)
-> +				free_cc_shared(vstart);
-> +			else
-> +				free_pages((unsigned long)vstart, order);
-> +			/*
-> +			 * order records the requested size; nslabs
-> +			 * includes allocation rounding. Halve the request
-> +			 * so retries reach IO_TLB_MIN_SLABS. Halving
-> +			 * nslabs could repeat the same request
-> +			 * indefinitely.
-> +			 */
-> +			nslabs =3D ALIGN((SLABS_PER_PAGE << order) >> 1, IO_TLB_SEGSIZE);
-> +			if (nslabs <=3D IO_TLB_MIN_SLABS)
-> +				return rc;
-> +
-> +			retried =3D true;
-> +			goto retry;
-> +		}
->  	}
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  3 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
+ drivers/gpu/drm/nova/driver.rs            |  3 +-
+ drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
+ drivers/gpu/drm/tyr/driver.rs             |  3 +-
+ drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
+ drivers/gpu/drm/xe/xe_device.c            |  3 ++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ rust/helpers/drm.c                        |  7 +++++
+ rust/kernel/drm/device.rs                 | 28 +++++++++++++++++++
+ rust/kernel/drm/mod.rs                    |  1 +
+ 18 files changed, 171 insertions(+), 2 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261208-amd-staging-drm-next-6015a363c743
 
-[Severity: Medium]
-Can this retry loop leak multiple blocks of physical memory when
-cc_make_shared() fails?
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
-alloc_cc_shared_node() returns NULL both on page allocation failure and
-when cc_make_shared() fails after permanently leaking the block.  Because
-swiotlb_init_late() cannot distinguish the two, a persistent transition
-failure (for example via xen_mm_init()) leaks a block on every iteration.
-
-Previously set_memory_decrypted() ran once outside the loop, leaking at
-most one allocation and returning its error code rather than -ENOMEM.
-
-Also, when cc_shared_granule_size() exceeds alloc_size, neither retry
-loop stops at the sharing granule.  cc_shared_round_size() then rounds
-each smaller request back up, repeating identical granule-sized
-allocations and transitions down to IO_TLB_MIN_SLABS.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D30
