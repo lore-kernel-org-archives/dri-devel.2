@@ -2,60 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9918606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:36:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DEDB606A336
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:36:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=lWLN2S5l;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=tNslpO8u
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Le815bNZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 25063112C04;
-	Fri, 18 Dec 2026 08:35:57 +0000 (UTC)
-X-Greylist: delayed 858 seconds by postgrey-1.36 at gabe;
- Thu, 17 Dec 2026 15:15:06 UTC
-Received: from e234-56.smtp-out.ap-northeast-1.amazonses.com
- (e234-56.smtp-out.ap-northeast-1.amazonses.com [23.251.234.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46273113188;
- Thu, 17 Dec 2026 15:15:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
- d=brar.si; t=1797519646;
- h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
- bh=Kf1XZFwiPABB7bnO+6bq2m3eeU2ibMJk3raaMMylnv4=;
- b=lWLN2S5l9kcomBY7kV72K/7CIMdPFJg+u5EPDx8bY7u9Pdu/dMNdwW+0z4PXaBki
- LRMS4mk0CsSpVchmQ90uBPofKVgI14aabP9nHH8NFyqAUKp8xT2EZMwq46LYlZL99CB
- hUdvwbEexz+TuQAmyg4EmuFI758VsKvPaLqjz6Io=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
- s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797519646;
- h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
- bh=Kf1XZFwiPABB7bnO+6bq2m3eeU2ibMJk3raaMMylnv4=;
- b=tNslpO8uYa+byhecsr4Vuhc0iVHYCLAPicVWCFZvI6KDQppGLtW56A6J2+BgFdHx
- XKl3doMj7TNlkYnvc5dESUAhRleVTlzDS5pBDefi3IUS9ZTltSplxlKYljdH4jD6sb0
- OsZUN1BbPbg2C44vY8ACN9G/ytAf5X2OVlDqV39w=
-In-Reply-To: <c082bd36-0892-4644-8e88-29be67034bc7@oss.qualcomm.com>
-Message-ID: <010601a284851ca0-db3cfd26-a476-4d3a-a8df-717ff9a36d19-000000@ap-northeast-1.amazonses.com>
-References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
- <20261216-adreno-a620-v5-3-7c05c2aee974@brar.si>
- <c082bd36-0892-4644-8e88-29be67034bc7@oss.qualcomm.com>
-X-Pmail-ID: <1797519645337.62eae5177b6b@brar.si>
-From: Ishu Brar <patches@brar.si>
-To: konrad.dybcio@oss.qualcomm.com
-Cc: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev, 
- jesszhan0024@gmail.com, sean@poorly.run, 
- marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com, 
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
- simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, konradybcio@kernel.org, 
- akhilpo@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/5] drm/msm/a6xx: Program the PDC sequencer on
- Adreno 620
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 15:00:45 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 129EE112C55;
+	Fri, 18 Dec 2026 08:36:18 +0000 (UTC)
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
+ [209.85.221.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC12210F085
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 20:07:59 +0000 (UTC)
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-4acb44dcd7bso906612f8f.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:07:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797538078; x=1798142878; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
+ b=Le815bNZXa/1PlGyb8AP7RSwcGN03N1GgOBp/P2zfc1jriNCWWTJNqeKqQr34Ahgyv
+ pxWL+Gw8suK0k3vfD+tudGmDkYDbfa/6RgtQBnh7PMR6PB/ArgGKhIJcHIP/3BOx8AUf
+ Ps8zonvkb9koZOiIbyzD3RRkV3d5a7ul5aPGE2CElfT7vn8n4loDZ3v3OyhBISU7RzRy
+ FZ+Mmz0Ne39xkSiE3GK0tDGwyAUD61u92vF1JQzhPyKv90Q7ykVf/zbQebfsLD4qy+Yd
+ HQjgEAduvkbhqGBXh4AQ2WgZNFpJ+395Br6wJEGU9l486r/iSlkyJHbmdobzB+YOR1XK
+ 4bCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797538078; x=1798142878;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
+ b=O7yuo1A/hS7MnnU+fExPARYJEBDqQyrhVH9XpVaieIiHY8w3rQQFPhmo2CA7myn9oi
+ UszVBBsusQGxcdeLNnl7lm7D99FE7RRvy/10rlUv/bfmO6wSUXaonvilJaT23isTGXxR
+ MvX5XRM354TW/7AIiAv3Kma/xskt6MPhCfSRw1Mi8u0cQvl+fa321HSfeeQ4akaME26i
+ gTE9WebGOjoDS+UqbmvC+4B9sbHvWEasgbA/NFFZIdB9XN4AxOhWbN5hMklq7TdTwuwX
+ mI+DjXt6SIBblTFlUJU5UVPv5Ykp59UNlFsKGbjrWfNNg0mS5/YlHO8/uT2IIjM0SWqJ
+ 1Kxw==
+X-Gm-Message-State: AB4q+uHu7YO74WDqSn0He0YsH63PacYAk1wub/bzTEW20my7TJD03aiE
+ yIixllHuqoJPJ6vHvt+IFI3sTKCrn6TggIMM+J8hmLtZq7Wjvc8byZVH
+X-Gm-Gg: AZFdTZcVw/1OPHVQDjdIQqfupZWcUjznE7PpqDN1Wke9bB4QbEaKg/gQL+Gb/P4ciBr
+ 0JcKpYT7ozse/gZqNBSNwQoLB7GjAT+b+ZutIqj1Bp+YILxRgsOgwIKhzO49Z4sy8nL4IWc6JWP
+ mUFeYobQkbxZUg1jV4wXefba/h98LdlXetylFyKaVZ70c6X/D9UKlwfyNuey9P3mEI9hDQCsqj9
+ 3RMGhNL+WEgnylcmHb6+WISJeVE44Sew4ML32hkKkoE5/OsEk+pwZUoEe/757b04Wlt7lkOFrsw
+ 3AzGWSWKM9S135hDP9g5Io5sNnLJkOtsPwjGioZNND5dTVDXAQzSvc7jXBVqsEr+f9xVE1xPvpI
+ sLO0EysgPr0JeyWxKrx8rOIvUe1VgQQNm+w3PrUgohpC3KvTh3WDYtnyTHvQY65dQmKam2L5TE0
+ +/QMOloSRoygm8+eTAQeItIwDx2w+b/jslXT2GsDG7YSGyTzXUGQH9TaHmax+p8ZJOOhDID0XQy
+ hWiB7ITXLmvGxf/fiyj4ddga/3+JIWTeKjFeWTLN55iGVHEiNrEPnxVaNrBG336L0xEtXBTJcfZ
+ HI+vhHnxtgxf76GmFV31+OKUf9uALBtr6POErHchB4qzGMvN4Ieryc6yvpghnMDnTeY=
+X-Received: by 2002:a05:6000:40c8:b0:4e3:a4e:4370 with SMTP id
+ ffacd0b85a97d-4ec1f1aa4bfmr5846352f8f.34.1797538077912; 
+ Thu, 17 Dec 2026 12:07:57 -0800 (PST)
+Received: from Matej-PC (Cust-249-48.Ada-Net.cz. [95.140.249.48])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5b89e7a7sm15060544f8f.17.2026.12.17.12.07.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 12:07:57 -0800 (PST)
+From: =?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
+Subject: [PATCH] staging: fbtft: remove excess gpios kernel-doc description
+Date: Thu, 17 Dec 2026 21:07:15 +0100
+Message-ID: <20261217200715.71375-1-matej.pacl@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.5YL5VvZ+qZ0e19wo5UdMspzrKjMAjMWs/SlfuwHJq77JVCQWpVGwyETo7FaXf+sztO4bYMxF6WHssrYHSY+K7X2T1EZhOskwm44pQQStdKG0Jdj3d5ybzIXFkMTcPBXllY63oWIrFhJN26LFqLzTuHiXuqj9UCHxIuFhxi7IM0GCfceBHtKocmWdFsR9dK9X:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
-X-SES-Outgoing: 2026.12.17-23.251.234.56
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 18 Dec 2026 08:34:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,74 +84,37 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 10:28:22 +0100, Konrad Dybcio wrote:
-> On 12/16/26 4:48 PM, Ishu Brar via B4 Relay wrote:
->> From: Ishu Brar <patches@brar.si>
->>=20
->> Unlike the rest of the A650 =
-family, the A620 does not get its PDC set up
->> by AOP (the downstream =
-devicetree has no pdc_in_aop for it). Without the
->> sequence, the RSC =
-never acks the second power-up ("Unable to power on
->> the GPU RSC") and the device hangs.
->>=20
->> Program the sequence from =
-the driver on A620. Like the downstream kgsl
->> driver, also program the =
-VRM command when cmd-db has a vrm.soc
->> resource. Add adreno_is_a620() for=
- the selection.
->>=20
->> Signed-off-by: Ishu Brar <patches@brar.si>
->> ---
->
-> The Sashiko comment claiming this write end up being inert on the
-> RPMH side is intriguing..
->
-> For a quick test, if you drop this commit, =
-do you observe any
-> change in behavior?
->
-> Konrad
+struct fbtft_platform_data no longer has a gpios member, which causes a
+kernel-doc warning about an excess struct member description.
 
+Remove the stale @gpios entry from the struct fbtft_platform_data
+kernel-doc comment.
 
-Tested both on next-20261215.
+Signed-off-by: Matěj Pácl <matej.pacl@gmail.com>
+---
+ drivers/staging/fbtft/fbtft.h | 1 -
+ 1 file changed, 1 deletion(-)
 
-With this commit dropped, first GPU power-up=
- works, second one fails:
+diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
+index 9a9c68b70..55878231e 100644
+--- a/drivers/staging/fbtft/fbtft.h
++++ b/drivers/staging/fbtft/fbtft.h
+@@ -122,7 +122,6 @@ struct fbtft_display {
+ /**
+  * struct fbtft_platform_data - Passes display specific data to the driver
+  * @display: Display properties
+- * @gpios: Pointer to an array of pinname to gpio mappings
+  * @rotate: Display rotation angle
+  * @bgr: LCD Controller BGR bit
+  * @fps: Frames per second (this will go away, use @fps in @fbtft_display)
+-- 
+2.56.1
 
-  adreno_gmu 3d6a000.gmu: [drm:a6xx_gmu_resume] =
-*ERROR* Unable to power on the GPU RSC
-
-and phone hangs after it, so =
-sequence itself is needed.
-
-Sashiko comment is only about VRM command, and =
-I think it's right.
-Enable mask stays 7, so 4th command is never sent. kgsl=
- does same, it
-writes cmd3 for vrm.soc but leaves PDC_GPU_TCS1/3_CMD_ENABLE=
-_BANK at 7,
-I copied it as is. v1 of this patch had no VRM command at all =
-and GPU
-worked same.
-
-I also tried mask 0xf when vrm.soc is there (0x43400 =
-on this phone),=20
-I can see any difference, GPU power cycles and system =
-suspend/resume work
-same as with 7.
-
-Should i drop VRM command, or keep it =
-with mask fixed?
-
-Thanks,
-Ishu Brar
