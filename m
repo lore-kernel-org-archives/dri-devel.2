@@ -2,99 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D72606A320
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 03:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9BA606A320
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 03:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=umAxk9go
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYusRQPR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8D48110E162;
-	Thu, 17 Dec 2026 03:29:34 +0000 (UTC)
-X-Greylist: delayed 364 seconds by postgrey-1.36 at gabe;
- Thu, 17 Dec 2026 03:26:48 UTC
-Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB2ED10E162
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:26:48 +0000 (UTC)
-X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=thsJncJw7lneGfWOfs56U3kW1BB/FrZ+ZUy2kJTlCNI=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797478006; v=1; x=1798082806;
- b=umAxk9gokeqhkoBy1H+TmyV7G5nLuK7DDIvDoR/IP2wL+iDB6FmVVcDm++uFO9V2rV3nLSni
- 0McZKzy9s2uOaGmdpLVy6rACFDmgeEmg9ovMopaon/FmZnOPp165z6qQuGg+grQs6bshBHQkbSh
- aHlAZyzVlcIcnli87VMc6jmg=
-X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 7b8aededb625457e;
- Thu, 17 Dec 2026 03:20:38 +0000
-X-Mizu-Trace-ID: 7b8aededb625457e
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id B339E10E013;
+	Thu, 17 Dec 2026 03:38:00 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A617110E013
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:37:54 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id A3CD561EEB;
+ Thu, 17 Dec 2026 03:37:53 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797478673;
+ b=tyaWa4ifuEhtkn73bgrzVffmMXpTFQE/NRNkGYc7A2lgkx76RHdp64LeEFq3rfAy1si+
+ k9dDVUGz+aNvHWDDg2wk7Us5fqK7Fu8JAENuNgsHoCh2xkDzMtvIuGtjklnFf31PXi0fc
+ 5rOh5MIQuMSSCZ9w/7n7bSFTziKvsVblqPm1+qi3HIpOlZD/+UDCVUoL3pZZzjGJELWWu
+ PtgReTuSPK5dawuXmnlHM/p+cqkW1Zsvnf1pppFkjpCtaHdHIb5Yvd5JYy1nYD5fB/m2V
+ UsMXk7nR0PU2kxIDP2lPs7FMsLi/h4K2W1jQheWdde2DZaFaEXXeOybAKbWShdb7XGg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797478673;
+ h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+ Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=rJ6W27nHxzCY8M4ZT0unyiZnEhy8Ds2S5FDOZmUv1RM=;
+ b=IlsVNA4HQLgpNRqLIeu0eePYb+5y+/8JQQA2HnADqgZaioo0IczBcyH675jv8HVqrZoo
+ Vjb26+eUuH1SDnWfq+6MwXIVu5L3vnQ3+PBS+ap8H53Jk8k+L+iIJi+Yw2aZSTZAIJH3j
+ gdWsRhH2pPK/W4XG5qeFWoDchUKINBlrHjG6M8Nb1HdUh7B2xx6l8BitZkde5U7ImUCQb
+ A/qPpDcAduftXsIHFQ9DmfLKPNP6FKyodbDH1dyTO3W1GlOz8P8esFy1Nek45VKUK8R3n
+ kc/8qrDl7VnN5guoBXU9cQOTTEjyjnY+d+ie3pacwBTu21TKpmL6NjV7w11rA8jc+qQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D059C1F0156A;
+ Thu, 17 Dec 2026 03:37:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797478673;
+ bh=rJ6W27nHxzCY8M4ZT0unyiZnEhy8Ds2S5FDOZmUv1RM=;
+ h=From:To:Cc:Subject:Date:Reply-To;
+ b=XYusRQPRGSXe2GXTIiojV+OpEYmNheIs6//j5vxp5NDxzlUVRHsrqspm6foPmsuyT
+ ohztCc05secjMxB+ZOxeTJGxkcIJGvzsST40OGAv2aKhzz3sZcKqqTqicPgNiYWGCJ
+ aYCxPm/RMYh+rqPMr2gjMqazTg7WwILuksuFFOpZIkeaHQ8lK7+yo3eKUwCdwiZi/T
+ WkwpsjD64i0x3cIzn5tCLw7wFFvysTT4tVWBp84F1/5mR25Lfk9YaxwwMO0WsOZRok
+ 33mY0lIOaoCOhBdfSx1ps6NiuIQFpCWU0Bv6youYWC7E9NsSCPENeHASTnY5Nev/bw
+ fRkk4os94A3SQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 609E754A0C;
+ Thu, 17 Dec 2026 03:37:52 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2] dma-buf/udmabuf: serialize sg_table init and map
+ bidirectionally
+Date: Thu, 17 Dec 2026 11:37:51 +0800
+Message-ID: <20261217033751.512-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-Date: Thu, 17 Dec 2026 11:20:13 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797478671; l=5622;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=JTPFDSCpRW1McqVUHg/I3TFGUjg4tPK58phk+BHtTmE=;
+ b=zyOl/ikwxvYNSQ8elzXyJx8wRdlLNG6BeXn6ntU84P1DwpARXImNfPREjpwQc/1N8U98QJpzW
+ AX4CPLlnUOgDUmfTv+0aNJ6mEw7bQ1ES1IfFFYF/64yAVOOv85n4hPX
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,362 +93,171 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: luob87709@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Bin Luo <luob87709@gmail.com>
+
+dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
+exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
+holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
+DMA-maps ubuf->sg without synchronization, causing three issues:
+
+1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
+   udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
+   The overlapping writes to ubuf->sg leak both the displaced sg_table
+   allocations and their active DMA mappings, and trigger overlapping
+   cacheline warnings under CONFIG_DMA_API_DEBUG=y:
+
+   DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
+   WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
+    debug_dma_map_sg+0x51b/0xcb0
+    dma_map_sgtable+0x6a/0xe0
+    get_sg_table.isra.0+0xcc/0x150
+    begin_cpu_udmabuf+0x161/0x230
+
+2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
+   transiently exposes an ERR_PTR() in ubuf->sg to concurrent
+   begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
+
+3. Mapping the cached buffer-wide ubuf->sg with the first caller's
+   unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
+   direction-mismatch warning as soon as a subsequent sync uses a
+   different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
+
+   DMA-API: misc udmabuf: device driver syncs DMA memory with different
+   direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
+   WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
+    end_cpu_udmabuf+0x13e/0x1a0
+
+Because ubuf->sg is write-once (allocated once in begin_cpu_udmabuf() and
+freed only in release_udmabuf()), use smp_load_acquire() on the fast path
+in both begin_cpu_udmabuf() and end_cpu_udmabuf(), and take a per-buffer
+mutex only on the one-time NULL initialization path in begin_cpu_udmabuf(),
+publishing the mapped table via smp_store_release() only after
+get_sg_table() succeeds.  Map and unmap the cached ubuf->sg with
+DMA_BIDIRECTIONAL (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so
+each sync still performs only the caller-requested direction).
+
+Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
+Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v2:
+- Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
+  fast path of begin_cpu_udmabuf() and end_cpu_udmabuf() so ubuf->lock is
+  only acquired during one-time ubuf->sg initialization (suggested by Sashiko).
+- Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
+  regression with CONFIG_DMA_API_DEBUG=y (delta=0, BAD_COUNT=0).
+
+ drivers/dma-buf/udmabuf.c | 41 +++++++++++++++++++++++++--------------
+ 1 file changed, 26 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index df6dd00..544a7f9 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -9,6 +9,7 @@
+ #include <linux/memfd.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/shmem_fs.h>
+ #include <linux/hugetlb.h>
+ #include <linux/slab.h>
+@@ -39,8 +40,8 @@ struct udmabuf {
+ 	pgoff_t nr_pinned;
+ 	struct folio **pinned_folios;
+ 
++	struct mutex lock; /* protects one-time sg initialization */
+ 	struct sg_table *sg;
+-	enum dma_data_direction sg_dir;
+ 	struct miscdevice *device;
+ };
+ 
+@@ -213,7 +214,7 @@ static void release_udmabuf(struct dma_buf *buf)
+ 	struct device *dev = ubuf->device->this_device;
+ 
+ 	if (ubuf->sg)
+-		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
++		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
+ 
+ 	deinit_udmabuf(ubuf);
+ 	kfree(ubuf);
+@@ -224,21 +225,26 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
+ {
+ 	struct udmabuf *ubuf = buf->priv;
+ 	struct device *dev = ubuf->device->this_device;
++	struct sg_table *sg;
+ 
+-	if (!ubuf->sg) {
+-		ubuf->sg = get_sg_table(dev, buf, direction);
+-		if (IS_ERR(ubuf->sg)) {
+-			int ret;
+-
+-			ret = PTR_ERR(ubuf->sg);
+-			ubuf->sg = NULL;
+-			return ret;
+-		} else {
+-			ubuf->sg_dir = direction;
++	/* Pairs with smp_store_release() below */
++	sg = smp_load_acquire(&ubuf->sg);
++	if (!sg) {
++		mutex_lock(&ubuf->lock);
++		sg = ubuf->sg;
++		if (!sg) {
++			sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
++			if (IS_ERR(sg)) {
++				mutex_unlock(&ubuf->lock);
++				return PTR_ERR(sg);
++			}
++			/* Publish mapped sg_table before lockless readers see it */
++			smp_store_release(&ubuf->sg, sg);
+ 		}
++		mutex_unlock(&ubuf->lock);
+ 	}
+ 
+-	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
++	dma_sync_sgtable_for_cpu(dev, sg, direction);
+ 	return 0;
+ }
+ 
+@@ -247,11 +253,14 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
+ {
+ 	struct udmabuf *ubuf = buf->priv;
+ 	struct device *dev = ubuf->device->this_device;
++	struct sg_table *sg;
+ 
+-	if (!ubuf->sg)
++	/* Pairs with smp_store_release() in begin_cpu_udmabuf() */
++	sg = smp_load_acquire(&ubuf->sg);
++	if (!sg)
+ 		return -EINVAL;
+ 
+-	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
++	dma_sync_sgtable_for_device(dev, sg, direction);
+ 	return 0;
+ }
+ 
+@@ -363,6 +372,8 @@ static long udmabuf_create(struct miscdevice *device,
+ 	if (!ubuf)
+ 		return -ENOMEM;
+ 
++	mutex_init(&ubuf->lock);
++
+ 	pglimit = ((u64)size_limit_mb * 1024 * 1024) >> PAGE_SHIFT;
+ 	for (i = 0; i < head->count; i++) {
+ 		pgoff_t subpgcnt;
+-- 
+2.43.0
 
 
-> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
-
-Hi Zi Yan,
-
-I'd like to understand the semantics of the PG_folio page flag, both
-currently and in the future.
-
-Judging by its name, my impression is that it marks whether a page (or
-a contiguous memory block) is part of a folio. I understand that's not
-what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
-it will become a general "this page belongs to a folio" marker in the
-future, or will it remain a specialized flag for a specific subset of
-folios?
-
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->=20
-> It is on top of mm-next-2026-12-16.
->=20
-> It is almost the end of the year, but I would like to push this out, =
-so
-> that people are aware of the fundamental changes in MM.
->=20
-> Happy New Year! :)
->=20
-> Background and design
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> User-mapped driver/kernel pages have no anon_vma or page-cache mapping =
-for
-> reverse-mapping walks; calling into rmap only maintains mapcount,
-> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
-> rmappable-folio invariants in rmap (see the TODO in
-> __folio_rmap_sanity_checks() in the base tree).
->=20
-> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
-> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
-
-This is really frustrating. HugeTLB is getting singled out for special
-treatment again. I haven't looked deeply into the code implementation, =
-so
-I just wanted to ask: can't we really unify this?
-
-Thanks,
-Muchun
-
-> before the folio is unfrozen, and cleared in __free_pages_prepare() =
-before
-> returning the pages to the buddy allocator. Restored memfd-LUO folios =
-and
-> ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set =
-PG_folio
-> in their respective initialization paths. Hugetlb folios keep their =
-own
-> rmap paths and do not set PG_folio.
->=20
-> Setting PG_folio per page aligns with the per-page memdesc direction,
-> where each page will carry its own type.
->=20
-> Overview
-> =3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> 1. Preparation (patches 1-12):
->   - Mark folios rmappable before unfreezing them in the folio =
-allocators.
->   - Allocate or initialize folios directly in:
->       a) NOMMU ramfs (via alloc_folio_pages_exact()),
->       b) SquashFS bio reads,
->       c) KHO/memfd-LUO restored folios (standalone fix),
->       d) nouveau and test_hmm migration destinations,
->       e) Btrfs extent buffers, and
->       f) device-private order-0 callers (folding =
-zone_device_page_init()
->          into zone_device_folio_init()).
->   - Allocate the huge zero folio and movable_ops migration =
-destinations
->     without marking them rmappable.
->=20
-> 2. Mark rmappable folios and remove PG_large_rmappable (patches =
-13-18):
->   - Add PG_folio helpers and set PG_folio per-page in
->     page_rmappable_folio() and folio splitting.
->   - Set PG_folio on device-private/coherent, fsdax, and devdax pages,
->     introducing PGMAP_FOLIO-keyed shared vmemmap tail templates so
->     unmarked compound MEMORY_DEVICE_GENERIC users (e.g., mshv_vtl) =
-keep
->     PG_folio clear on shared tails.
->   - Remove PG_large_rmappable, switching readers to
->     folio_test_rmappable().
->=20
-> 3. Skip rmap for non-rmappable user-mapped pages and update docs
->   (patches 19-23):
->   - Add folio_maybe_mapped() and convert MIPS and SH aliasing D-cache
->     helpers (flushing the kernel alias in MIPS copy_user_highpage() on
->     aliasing caches when PG_dcache_dirty is clear for untracked =
-non-zero
->     sources).
->   - Gate rmap add, dup, and remove on folio_test_rmappable() while
->     preserving refcounts, RSS, and dirty-PTE *force_flush; skip =
-per-folio
->     mlock/munlock on non-rmappable pages; return false for
->     PM_MMAP_EXCLUSIVE; and fall back to PTEs in do_set_pmd().
->   - Document the procfs and pagemap behavior.
->=20
-> 4. Add debug assertions (patches 24-26):
->   - Replace the __folio_rmap_sanity_checks() TODO with head and
->     first/last subpage PG_folio checks, and assert PG_folio (or =
-hugetlb
->     where applicable) in folio_add_new_anon_rmap(),
->     folio_move_anon_rmap(), rmap_walk(), and rmap_walk_locked().
->   - Assert rmappability in __filemap_add_folio() (allowing hugetlb) =
-and
->     shmem_add_to_page_cache().
->=20
-> User-visible changes
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Non-rmappable user-mapped pages keep refcounts, RSS =
-(RssFile/RssShmem),
-> and VMA-level mlock accounting (VM_LOCKED / mm->locked_vm), but no =
-longer
-> participate in rmap mapcount, NR_FILE_MAPPED, or per-folio =
-mlock/munlock:
->=20
-> - /proc/meminfo (Mapped), /proc/vmstat (nr_mapped), and memcg
->  file_mapped/mapped_file no longer include them.
-> - /proc/PID/smaps and smaps_rollup: Rss is unchanged; shared =
-non-rmappable
->  pages (such as [vdso]) are accounted as Private_* and contribute =
-their
->  full (undivided) size to Pss.
-> - /proc/kpagecount reports 0, /proc/kpageflags clears KPF_MMAP,
->  /proc/PID/pagemap clears bit 56 (PM_MMAP_EXCLUSIVE), and
->  /proc/PID/numa_maps omits them from mapmax=3D.
-> - With CONFIG_TRANSPARENT_HUGEPAGE=3Dy, removing PG_large_rmappable =
-causes
->  hwpoison-inject debugfs (hwpoison_filter()) to treat compound
->  fsdax/devdax folios as KPF_THP (/proc/kpageflags still skips
->  ZONE_DEVICE).
-> - For some multiply-mapped driver pages, losing mapcount-based sharing
->  information can change move_pages() per-page status from -EACCES to
->  -EBUSY, cause mbind(MPOL_MF_STRICT | MPOL_MF_MOVE) to report -EIO =
-when
->  migration is attempted and fails, and stop NUMA hinting from setting
->  TNF_SHARED where sharing depends on mapcount.
->=20
-> THP allocation overhead
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Non-atomic __SetPageFolio() marks every page of a folio at allocation
-> time. The measurement ran in a VM (AMD Threadripper 3960X CPU, =
-identical
-> non-debug kernels without DEBUG_VM/KASAN/PAGE_OWNER/PAGE_TABLE_CHECK/
-> LOCKDEP, pinned to CPU 0, median of 3 runs) comparing patch 1 (before
-> PG_folio) against the full series:
->=20
->  Benchmark                         Base      Series       Delta
->  =
--------------------------------------------------------------------------
->  folio_alloc(o0)+put (500k)       71 ns       74 ns     +3 ns   =
-(+4.2%)
->  folio_alloc(o4)+put (200k)      129 ns      171 ns    +42 ns  =
-(+32.6%)
->  folio_alloc(o9)+put (100k)     1374 ns     2023 ns   +649 ns  =
-(+47.2%)
->  batch128 o9 alloc (no zero)     467 ns     1120 ns   +653 ns =
-(+139.8%)
->  batch128 o9 free  (no zero)    1108 ns     1104 ns     -4 ns   =
-(-0.4%)
->  folio_alloc(o9|ZERO) hot       31.7 us     32.6 us   +0.9 us   =
-(+2.8%)
->  batch128 o9 alloc (ZERO)      147.5 us    148.5 us   +1.0 us   =
-(+0.7%)
->  userspace 2M THP fault        154.3 us    154.2 us   -0.1 us  =
-(-0.06%)
->=20
-> The 512-page __SetPageFolio() loop adds ~650 ns (~1.27 ns/page) per 2 =
-MiB
-> THP allocation (+47.2% for unzeroed alloc+free, +139.8% for isolated
-> unzeroed batch alloc), with no measurable increase in free time since
-> __free_pages_prepare() already touches every subpage. Against batched
-> 2 MiB zeroing the increase is +0.7%, and userspace 2 MiB anonymous THP
-> faults (512 MiB, 20 rounds) were essentially unchanged. Folding the
-> marking into compound tail preparation (prep_compound_tail()) can be
-> explored later if unzeroed large-folio allocation overhead becomes a
-> concern.
->=20
-> Testing
-> =3D=3D=3D=3D=3D=3D=3D
->=20
-> Runtime testing in a VM with CONFIG_DEBUG_VM=3Dy, =
-CONFIG_DEBUG_VM_PGFLAGS=3Dy,
-> CONFIG_PAGE_TABLE_CHECK=3Dy, page_table_check=3Don, and emulated =
-devdax/fsdax
-> NVDIMMs (0 dmesg warnings, BUGs, bad_page, print_bad_pte, or
-> page_table_check errors):
->=20
-> - mm selftests (0 failures): cow (770 pass, 8 xfail), gup_longterm (50
->  pass, GUP_TEST=3Dy), hmm-tests (38 pass, 40 device-coherent skipped =
-with
->  test_hmm.ko), migration (6 pass), split_huge_page_test (19 pass, 43
->  skip), khugepaged (76 pass, 1 skip), uffd-unit-tests (111 pass, 11
->  skip), rmap (5 pass), mlock2-tests (15 pass), pagemap_ioctl (119 =
-pass),
->  ksm_functional_tests (11 pass, PROC_MEM_ALWAYS_FORCE=3Dy), and =
-hugetlb
->  selftests (hugetlb-mmap, hugetlb-mremap, hugetlb-madvise,
->  hugetlb_fault_after_madv, hugetlb-shm, hugetlb_madv_vs_map: 10 pass).
-> - Non-rmappable user mappings and net: compound PACKET_RX_RING =
-(order-4)
->  fork covering both 1-page and batched copy/zap paths, io_uring SQ/SQE
->  mmap + fork, fork + ptrace write (CoW) into vDSO, and KVM vCPU mmap +
->  mlock + fork (PM_MMAP_EXCLUSIVE =3D=3D 0 verified on all four =
-original
->  non-rmappable mappings before CoW); psock_tpacket (V1/V2/V3 RX/TX),
->  tcp_mmap -z -i (1 GiB zerocopy loopback), and uprobes.
-> - Filesystems and DAX: Btrfs remount metadata readback (256 MiB, 400
->  files, drop_caches + sha256sum), XFS fsdax (-o dax=3Dalways) mmap + =
-fork +
->  ftruncate, devdax 1 GiB PUD-aligned mmap + fork, and a test module
->  verifying distinct shared vmemmap tail templates (PageFolio set vs.
->  clear) on the same ZONE_DEVICE node in both cold creation orders =
-(order
->  9 marked->unmarked and order 7 unmarked->marked).
->=20
-> Build testing:
-> - x86-64: full bzImage with THP=3Dn + DEBUG_VM + HUGETLB + =
-PAGE_TABLE_CHECK,
->  NUMA=3Dn (patch 1 and HEAD), and
->  DEBUG_VM/PAGE_MAPCOUNT/THP/HUGETLB/ZONE_DEVICE combinations.
-> - Cross builds: riscv64 NOMMU (nommu_virt_defconfig + ramfs), =
-MIPS32/64
->  Malta, PowerPC64 LE (radix/hash 4K/64K), arm64 (4K/64K), and x86-32.
->=20
-> LLM use
-> =3D=3D=3D=3D=3D=3D=3D
->=20
-> LLMs were used to plan, review, and test the patchset.
->=20
-> Note
-> =3D=3D=3D
-> The pages/folios restored via kho_restore_folio() in
-> memfd_luo_retrieve_folio() are already refcounted and can be seen by =
-PFN
-> walkers, a separate fix is needed to prevent that by restoring =
-pages/folios
-> in frozen state.
->=20
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> ---
-> Zi Yan (26):
->      mm: mark folios rmappable before unfreezing them
->      mm/page_alloc: add alloc_folio_pages_exact() for NOMMU
->      ramfs: use alloc_folio_pages_exact() in =
-ramfs_nommu_expand_for_mapping()
->      squashfs: use folio_alloc() in squashfs_bio_read()
->      mm/memfd_luo: mark restored memfd folio rmappable
->      drm/nouveau: allocate folio instead of page when order is 0
->      lib/test_hmm: allocate folio instead of page when order is 0
->      btrfs: use btrfs_alloc_folio_array() for folio allocation
->      mm/zone_device: use zone_device_folio_init() for device private =
-folios
->      mm/zone_device: convert zone_device_page_init() to =
-zone_device_folio_init()
->      mm: stop allocating zero_folio with folio_alloc()
->      mm/compaction,migrate: do not mark movable_ops destination pages =
-rmappable
->      mm: add PG_folio for rmappable folios except hugetlb
->      mm/zone_device: set PG_folio in zone_device_folio_init()
->      fs/dax: set PG_folio on a fsdax folio at its initialization
->      mm/vmemmap-optimization: support PG_folio on shared tail pages
->      mm/memremap, dax: set PG_folio on devdax pages
->      mm: remove PG_large_rmappable and its users
->      mm: add folio_maybe_mapped() helper
->      mips/mm: use folio_maybe_mapped() in aliasing D-cache helpers
->      sh/mm: use folio_maybe_mapped() in aliasing D-cache helpers
->      mm: skip rmap operations for non-rmappable folios/pages
->      docs/mm: document procfs and pagemap behavior for non-rmappable =
-pages
->      mm/rmap: make sure only rmappable and hugetlb folios can enter =
-rmap code
->      mm/filemap: __filemap_add_folio() only gets rmappable folios and =
-hugetlb
->      mm/shmem: shmem_add_to_page_cache() only gets rmappable folios
->=20
-> Documentation/admin-guide/mm/pagemap.rst  | 12 ++++++--
-> Documentation/filesystems/proc.rst        | 13 ++++++--
-> Documentation/mm/vmemmap-optimization.rst |  9 +++---
-> arch/mips/mm/c-r4k.c                      |  2 +-
-> arch/mips/mm/cache.c                      |  3 +-
-> arch/mips/mm/init.c                       | 16 ++++++++--
-> arch/powerpc/kvm/book3s_hv_uvmem.c        |  2 +-
-> arch/sh/mm/cache-sh4.c                    |  2 +-
-> arch/sh/mm/cache.c                        |  9 +++---
-> drivers/dax/device.c                      | 16 ++++++++++
-> drivers/gpu/drm/amd/amdkfd/kfd_migrate.c  |  2 +-
-> drivers/gpu/drm/nouveau/nouveau_dmem.c    |  2 +-
-> fs/btrfs/extent_io.c                      |  6 ++--
-> fs/dax.c                                  | 16 +++++++++-
-> fs/proc/page.c                            |  4 +--
-> fs/proc/task_mmu.c                        |  3 ++
-> fs/ramfs/file-nommu.c                     | 15 ++-------
-> fs/squashfs/block.c                       |  8 +++--
-> include/linux/gfp.h                       |  6 ++++
-> include/linux/memremap.h                  | 25 +++++++++------
-> include/linux/mm.h                        | 40 =
-++++++++++++++++++++----
-> include/linux/page-flags.h                | 27 +++++++++++++---
-> include/linux/rmap.h                      | 16 +++-------
-> include/linux/vmemmap-optimization.h      |  5 +--
-> lib/test_hmm.c                            |  3 +-
-> mm/compaction.c                           |  9 ++++--
-> mm/filemap.c                              |  2 ++
-> mm/huge_memory.c                          | 22 ++++++-------
-> mm/hugetlb.c                              |  2 +-
-> mm/internal.h                             | 33 ++++++++++++++++++--
-> mm/memfd_luo.c                            |  1 +
-> mm/memory.c                               | 24 ++++++++++-----
-> mm/mempolicy.c                            |  9 +++---
-> mm/memremap.c                             | 22 ++++++++-----
-> mm/migrate.c                              |  9 +++++-
-> mm/migrate_device.c                       |  1 -
-> mm/mlock.c                                |  3 +-
-> mm/mm_init.c                              | 11 +++++--
-> mm/mm_init.h                              |  2 +-
-> mm/page_alloc.c                           | 51 =
-+++++++++++++++++++++++++++++--
-> mm/rmap.c                                 | 10 ++++++
-> mm/shmem.c                                |  1 +
-> mm/sparse-vmemmap.c                       | 15 +++++++--
-> mm/vmemmap-optimization.c                 | 24 ++++++++++-----
-> 44 files changed, 379 insertions(+), 134 deletions(-)
-> ---
-> base-commit: f9da99da569df51c36eaadb488334009533e9858
-> change-id: 20261011-add_pg_folio-256def804701
->=20
-> Best regards,
-> -- =20
-> Yan, Zi
->=20
 
