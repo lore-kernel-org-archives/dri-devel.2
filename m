@@ -2,52 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE1E606A33B
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420AA606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:10:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qZsjm1TZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 826C6112FA3;
-	Thu, 17 Dec 2026 12:05:35 +0000 (UTC)
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4141112FA3
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:05:32 +0000 (UTC)
-X-UUID: 25063824fa1211f19a56ed5b684f684d-20261217
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19, REQID:7eda05c2-04c5-4f32-82a5-dad7b5b07c9d, IP:0,
- U
- RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
- release,TS:0
-X-CID-META: VersionHash:7db8b62, CLOUDID:9a6bdd942e83069e02ee698667c6d998,
- BulkI
- D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
- P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
- ,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 25063824fa1211f19a56ed5b684f684d-20261217
-X-User: yanglinlin@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
- (envelope-from <yanglinlin@kylinos.cn>)
- (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
- with ESMTP id 865887416; Thu, 17 Dec 2026 20:05:26 +0800
-From: Linlin Yang <yanglinlin@kylinos.cn>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Oarora Etimis <oaroraetimis@gmail.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Leandro Ribeiro <leandro.ribeiro@collabora.com>,
- Daniel Stone <daniels@collabora.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Linlin Yang <yanglinlin@kylinos.cn>
-Subject: [PATCH v3] drm: validate plane formats at device registration
-Date: Thu, 17 Dec 2026 20:04:48 +0800
-Message-Id: <20261217120448.790271-1-yanglinlin@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id A345C10EFE0;
+	Thu, 17 Dec 2026 12:10:36 +0000 (UTC)
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
+ [213.167.242.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E5D1510EFE0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:10:29 +0000 (UTC)
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi
+ [91.158.153.178])
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id E2A686DC;
+ Thu, 17 Dec 2026 13:07:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+ s=mail; t=1797509258;
+ bh=w0XFuyD5vQ6uHCKl/fJbrzaFJyKfuSOb9rb4/kTAuaA=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=qZsjm1TZ/UgoCRz9xWk+UgKHWJXY5Uv4bzY+4oehPyZGTzflMxa3ziHFCUk+wSOKN
+ 0Fef+fQANmg59nuSqeFFf2Df+kHlfmCsZwvRIHN9mGKGbHSxk3QvVzJh81XJbbHdxk
+ aABw0KQLIqbTb5dyKjwv2jcODjEN1AYooJdyzxws=
+Message-ID: <29b8f72c-f6db-4e76-8a8e-a838088e974a@ideasonboard.com>
+Date: Thu, 17 Dec 2026 14:10:24 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/omap: reassign hw overlays left stale by
+ suspend/resume
+To: Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org
+Cc: Andreas Kemnade <andreas@kemnade.info>, linux-omap@vger.kernel.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ bparrot@ti.com
+References: <20261111224015.2003c9ba@kemnade.info>
+ <7hld5ql626.fsf@baylibre.com>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ xsFNBE6ms0cBEACyizowecZqXfMZtnBniOieTuFdErHAUyxVgtmr0f5ZfIi9Z4l+uUN4Zdw2
+ wCEZjx3o0Z34diXBaMRJ3rAk9yB90UJAnLtb8A97Oq64DskLF81GCYB2P1i0qrG7UjpASgCA
+ Ru0lVvxsWyIwSfoYoLrazbT1wkWRs8YBkkXQFfL7Mn3ZMoGPcpfwYH9O7bV1NslbmyJzRCMO
+ eYV258gjCcwYlrkyIratlHCek4GrwV8Z9NQcjD5iLzrONjfafrWPwj6yn2RlL0mQEwt1lOvn
+ LnI7QRtB3zxA3yB+FLsT1hx0va6xCHpX3QO2gBsyHCyVafFMrg3c/7IIWkDLngJxFgz6DLiA
+ G4ld1QK/jsYqfP2GIMH1mFdjY+iagG4DqOsjip479HCWAptpNxSOCL6z3qxCU8MCz8iNOtZk
+ DYXQWVscM5qgYSn+fmMM2qN+eoWlnCGVURZZLDjg387S2E1jT/dNTOsM/IqQj+ZROUZuRcF7
+ 0RTtuU5q1HnbRNwy+23xeoSGuwmLQ2UsUk7Q5CnrjYfiPo3wHze8avK95JBoSd+WIRmV3uoO
+ rXCoYOIRlDhg9XJTrbnQ3Ot5zOa0Y9c4IpyAlut6mDtxtKXr4+8OzjSVFww7tIwadTK3wDQv
+ Bus4jxHjS6dz1g2ypT65qnHen6mUUH63lhzewqO9peAHJ0SLrQARAQABzTBUb21pIFZhbGtl
+ aW5lbiA8dG9taS52YWxrZWluZW5AaWRlYXNvbmJvYXJkLmNvbT7CwY4EEwEIADgWIQTEOAw+
+ ll79gQef86f6PaqMvJYe9QUCX/HruAIbAwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgAAKCRD6
+ PaqMvJYe9WmFD/99NGoD5lBJhlFDHMZvO+Op8vCwnIRZdTsyrtGl72rVh9xRfcSgYPZUvBuT
+ VDxE53mY9HaZyu1eGMccYRBaTLJSfCXl/g317CrMNdY0k40b9YeIX10feiRYEWoDIPQ3tMmA
+ 0nHDygzcnuPiPT68JYZ6tUOvAt7r6OX/litM+m2/E9mtp8xCoWOo/kYO4mOAIoMNvLB8vufi
+ uBB4e/AvAjtny4ScuNV5c5q8MkfNIiOyag9QCiQ/JfoAqzXRjVb4VZG72AKaElwipiKCWEcU
+ R4+Bu5Qbaxj7Cd36M/bI54OrbWWETJkVVSV1i0tghCd6HHyquTdFl7wYcz6cL1hn/6byVnD+
+ sR3BLvSBHYp8WSwv0TCuf6tLiNgHAO1hWiQ1pOoXyMEsxZlgPXT+wb4dbNVunckwqFjGxRbl
+ Rz7apFT/ZRwbazEzEzNyrBOfB55xdipG/2+SmFn0oMFqFOBEszXLQVslh64lI0CMJm2OYYe3
+ PxHqYaztyeXsx13Bfnq9+bUynAQ4uW1P5DJ3OIRZWKmbQd/Me3Fq6TU57LsvwRgE0Le9PFQs
+ dcP2071rMTpqTUteEgODJS4VDf4lXJfY91u32BJkiqM7/62Cqatcz5UWWHq5xeF03MIUTqdE
+ qHWk3RJEoWHWQRzQfcx6Fn2fDAUKhAddvoopfcjAHfpAWJ+ENc7BTQROprNHARAAx0aat8GU
+ hsusCLc4MIxOQwidecCTRc9Dz/7U2goUwhw2O5j9TPqLtp57VITmHILnvZf6q3QAho2QMQyE
+ DDvHubrdtEoqaaSKxKkFie1uhWNNvXPhwkKLYieyL9m2JdU+b88HaDnpzdyTTR4uH7wk0bBa
+ KbTSgIFDDe5lXInypewPO30TmYNkFSexnnM3n1PBCqiJXsJahE4ZQ+WnV5FbPUj8T2zXS2xk
+ 0LZ0+DwKmZ0ZDovvdEWRWrz3UzJ8DLHb7blPpGhmqj3ANXQXC7mb9qJ6J/VSl61GbxIO2Dwb
+ xPNkHk8fwnxlUBCOyBti/uD2uSTgKHNdabhVm2dgFNVuS1y3bBHbI/qjC3J7rWE0WiaHWEqy
+ UVPk8rsph4rqITsj2RiY70vEW0SKePrChvET7D8P1UPqmveBNNtSS7In+DdZ5kUqLV7rJnM9
+ /4cwy+uZUt8cuCZlcA5u8IsBCNJudxEqBG10GHg1B6h1RZIz9Q9XfiBdaqa5+CjyFs8ua01c
+ 9HmyfkuhXG2OLjfQuK+Ygd56mV3lq0aFdwbaX16DG22c6flkkBSjyWXYepFtHz9KsBS0DaZb
+ 4IkLmZwEXpZcIOQjQ71fqlpiXkXSIaQ6YMEs8WjBbpP81h7QxWIfWtp+VnwNGc6nq5IQDESH
+ mvQcsFS7d3eGVI6eyjCFdcAO8eMAEQEAAcLBXwQYAQIACQUCTqazRwIbDAAKCRD6PaqMvJYe
+ 9fA7EACS6exUedsBKmt4pT7nqXBcRsqm6YzT6DeCM8PWMTeaVGHiR4TnNFiT3otD5UpYQI7S
+ suYxoTdHrrrBzdlKe5rUWpzoZkVK6p0s9OIvGzLT0lrb0HC9iNDWT3JgpYDnk4Z2mFi6tTbq
+ xKMtpVFRA6FjviGDRsfkfoURZI51nf2RSAk/A8BEDDZ7lgJHskYoklSpwyrXhkp9FHGMaYII
+ m9EKuUTX9JPDG2FTthCBrdsgWYPdJQvM+zscq09vFMQ9Fykbx5N8z/oFEUy3ACyPqW2oyfvU
+ CH5WDpWBG0s5BALp1gBJPytIAd/pY/5ZdNoi0Cx3+Z7jaBFEyYJdWy1hGddpkgnMjyOfLI7B
+ CFrdecTZbR5upjNSDvQ7RG85SnpYJTIin+SAUazAeA2nS6gTZzumgtdw8XmVXZwdBfF+ICof
+ 92UkbYcYNbzWO/GHgsNT1WnM4sa9lwCSWH8Fw1o/3bX1VVPEsnESOfxkNdu+gAF5S6+I6n3a
+ ueeIlwJl5CpT5l8RpoZXEOVtXYn8zzOJ7oGZYINRV9Pf8qKGLf3Dft7zKBP832I3PQjeok7F
+ yjt+9S+KgSFSHP3Pa4E7lsSdWhSlHYNdG/czhoUkSCN09C0rEK93wxACx3vtxPLjXu6RptBw
+ 3dRq7n+mQChEB1am0BueV1JZaBboIL0AGlSJkm23kw==
+In-Reply-To: <7hld5ql626.fsf@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,89 +98,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_format_info() returns NULL for formats without an entry in the
-format table, such as DRM_FORMAT_R16 or DRM_FORMAT_GR88. A driver
-that exposes such a format on a plane without a blend mode property
-crashes at device registration when drm_mode_config_validate()
-dereferences the format info.
+Hi,
 
-Core already rejects unknown formats at framebuffer creation, but
-never validates the formats that drivers register with a plane. Warn
-about unknown formats in drm_mode_config_validate(), and only report
-the blend-mode warning for formats with format info.
+On 15/12/2026 21:03, Kevin Hilman wrote:
+> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
+> but not omapdrm's global state.  Suspend's disable commit releases the
+> planes' hw overlays from the global overlay map; resume restores the
+> saved plane states, which still point at those overlays, and
+> omap_plane_atomic_check() keeps them since nothing seems to have
+> changed.  The map now says the overlays are free while planes use them,
+> and the next suspend warns when it releases them again:
+> 
+>    WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
+> 
+> Drop a plane's overlays in atomic_check when the global map doesn't
+> assign them to the plane, so that a visible plane gets overlays assigned
+> again.
 
-Fixes: 860e748bddcc ("drm: ensure blend mode supported if pixel format with alpha exposed")
-Suggested-by: Oarora Etimis <oaroraetimis@gmail.com>
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
-Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
+This sounds a bit odd to me. If the issue is that suspend/resume messes 
+up the state, shouldn't the fix then be at suspend/resume? Why does it 
+have to be in atomic_check? So why not clear the overlay and r_overlay 
+at omap_drm_suspend (or resume).
 
----
-Changes in v3:
-- Drop the redundant "Please fix." from the blend-mode warning, as
-  suggested by review.
+  Tomi
 
-Changes in v2:
-- Warn about unknown formats in drm_mode_config_validate(), and skip
-  unknown formats when checking the blend mode, as suggested by
-  review. A plain NULL check would have made the crash disappear but
-  left the invalid format in place unnoticed.
----
- drivers/gpu/drm/drm_mode_config.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_mode_config.c b/drivers/gpu/drm/drm_mode_config.c
-index 48a56f23dadb..b8a0edd9766a 100644
---- a/drivers/gpu/drm/drm_mode_config.c
-+++ b/drivers/gpu/drm/drm_mode_config.c
-@@ -874,16 +874,30 @@ static void validate_blend_mode_for_alpha_formats(struct drm_plane *plane)
- 		return;
- 
- 	for (i = 0; i < plane->format_count; i++) {
--		fmt = drm_format_info(plane->format_types[i]);
--		if (fmt->has_alpha) {
-+		fmt = __drm_format_info(plane->format_types[i]);
-+		if (fmt && fmt->has_alpha) {
- 			drm_warn(plane->dev,
--				 "[PLANE:%d:%s] pixel format with alpha exposed but blend mode not setup. Please fix.\n",
-+				 "[PLANE:%d:%s] pixel format with alpha exposed but blend mode not setup\n",
- 				 plane->base.id, plane->name);
- 			break;
- 		}
- 	}
- }
- 
-+static void validate_plane_formats(struct drm_plane *plane)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < plane->format_count; i++) {
-+		if (!__drm_format_info(plane->format_types[i])) {
-+			drm_warn(plane->dev,
-+				 "[PLANE:%d:%s] unknown pixel format %p4cc\n",
-+				 plane->base.id, plane->name,
-+				 &plane->format_types[i]);
-+		}
-+	}
-+}
-+
- void drm_mode_config_validate(struct drm_device *dev)
- {
- 	struct drm_encoder *encoder;
-@@ -943,6 +957,7 @@ void drm_mode_config_validate(struct drm_device *dev)
- 		if (plane->type == DRM_PLANE_TYPE_PRIMARY)
- 			num_primary++;
- 
-+		validate_plane_formats(plane);
- 		validate_blend_mode_for_alpha_formats(plane);
- 	}
- 
--- 
-2.25.1
+> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
+> Reported-by: Andreas Kemnade <andreas@kemnade.info>
+> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
+> Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
+> ---
+> Tested on omap3-beagle-xm (OMAP3630) and omap3-beagle (OMAP3530),
+> omap2plus_defconfig, mainline v7.4-rc7-14-g741be8d29b7e, rtcwake -m mem
+> cycles: without this patch every suspend after the first warns as above
+> (xM 19/20, beagle 4/5); with it, none.  The xM also needs two OMAP3 PM
+> fixes queued for v7.5 to boot and resume reliably (604ef0e4d9d1,
+> 20ae98b36071 in omap-next).
+> 
+> Found and fixed with the help of an AI assistant (Claude); I reviewed and
+> tested it.
+> 
+>   drivers/gpu/drm/omapdrm/omap_plane.c | 14 ++++++++++++++
+>   1 file changed, 14 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/omapdrm/omap_plane.c b/drivers/gpu/drm/omapdrm/omap_plane.c
+> index e3f60046afcc..ba0008660e58 100644
+> --- a/drivers/gpu/drm/omapdrm/omap_plane.c
+> +++ b/drivers/gpu/drm/omapdrm/omap_plane.c
+> @@ -208,6 +208,7 @@ static int omap_plane_atomic_check(struct drm_plane *plane,
+>   	struct omap_drm_private *priv = plane->dev->dev_private;
+>   	struct omap_plane_state *omap_state = to_omap_plane_state(new_plane_state);
+>   	struct omap_global_state *omap_overlay_global_state;
+> +	struct drm_plane **overlay_map;
+>   	struct drm_crtc_state *crtc_state;
+>   	bool new_r_hw_overlay = false;
+>   	bool new_hw_overlay = false;
+> @@ -250,6 +251,19 @@ static int omap_plane_atomic_check(struct drm_plane *plane,
+>   	DBG("%s: visible %d -> %d", plane->name,
+>   	    old_plane_state->visible, new_plane_state->visible);
+>   
+> +	/*
+> +	 * drm_atomic_helper_suspend() saves the plane states but not the
+> +	 * global state, so after resume the plane state can still hold hw
+> +	 * overlays that the global overlay map no longer assigns to this
+> +	 * plane.  Drop them: a visible plane then gets overlays assigned
+> +	 * again, and they are not released a second time.
+> +	 */
+> +	overlay_map = omap_overlay_global_state->hwoverlay_to_plane;
+> +	if (omap_state->overlay && overlay_map[omap_state->overlay->idx] != plane)
+> +		omap_state->overlay = NULL;
+> +	if (omap_state->r_overlay && overlay_map[omap_state->r_overlay->idx] != plane)
+> +		omap_state->r_overlay = NULL;
+> +
+>   	if (!new_plane_state->visible) {
+>   		omap_overlay_release(state, omap_state->overlay);
+>   		omap_overlay_release(state, omap_state->r_overlay);
 
