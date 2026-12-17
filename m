@@ -2,82 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89588606AB3D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD274606A32E
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GYshxPd2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVSwG+2S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA1ED113262;
-	Thu, 17 Dec 2026 17:15:10 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1DCDF113257
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:14:58 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 61014C072B8;
- Thu, 17 Dec 2026 17:15:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id B9D5F60439;
- Thu, 17 Dec 2026 17:14:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A697F103C1FA4; Thu, 17 Dec 2026 18:14:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797527693; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=Ps/EqljAe3B7+TKE+tRPagP6KR4qp9uZWrDn4GLuZkU=;
- b=GYshxPd2UgHYxGY7WFtdEiStBi5Cv0YvuPhsuxpPRpN5XyzDw4g3fV88kVJL9HWgZdgeHy
- BBm0UK0+SjlPpGxAlz+MZ9vxznm+6xBUrIwgLsdJqatlVNukztYmHPfaz1GzrAzHJGlZMQ
- VnL5TNkv8RrUgz+mX+fzmcpqvtNaVQfGViLF87bXAkX3CDgqWXilJvjtjuFzeGHuZCYWaT
- GkvrRmEZb9JxphJ3yc5jCZrKj3T3wapN6ZHeXljaJc7gKOk0Eomn4O1UmtIPvI8Bbu8dp6
- KgGdgk8Z01dsryXXmMjki4zKh1Xhy/qfLuDiYhjinuE0yFxh1rp+KnNWyKOzDg==
+	by gabe.freedesktop.org (Postfix) with ESMTP id 47A3A113257;
+	Thu, 17 Dec 2026 17:17:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 477F810EF3B
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 17:16:59 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 039544410A;
+ Thu, 17 Dec 2026 17:16:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81571F000D9;
+ Thu, 17 Dec 2026 17:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797527818;
+ bh=N+JsMlOEWlOKGvUfYgKsNiPINiG54h12vWAw9jLVy84=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=bVSwG+2SZGC549iPzS5vjjffSvgrWtZoVYCp5zznF4N/VjWf3AZNl3XvSMzKuM1QT
+ cn+pQlK4e9uUxGhbMBfFiDGsNuOwdTJU+ykH/kxSM2MPoeR6GKCQr0uKOAxU8+7RYp
+ 2u0xkEoBK4vI2AvTJNNBZDYxyZRTdUNXopImWQaXrqK7Ju0GVGizVrOSwpS12gO313
+ 4E71UocDDg5GTSNq+oIG12MG5coq0D2jI7X9jL+0QVVed4czfQt0f6/oxAjWG5ff+T
+ I4ywqx5vreBPSMtumV8LBV+CvSDjEw1TGX1+LhlfBc9x23VQV1ZYJl1rcUYNrE0cvP
+ RHz1R4X6BhBhg==
+Message-ID: <sashiko-outbox-275746@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 08/10] drm/tidss: Add support for AM62P display
+ subsystem
+To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
+References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
+ <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 11/11] drm/panel: remove the get_orientation() callback
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
- Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
- Yannick Fertre <yannick.fertre@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
- Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
- Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Purism Kernel Team <kernel@puri.sm>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, 
- Romain TISSERAND <romain.tisserand@gmail.com>
-In-Reply-To: <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
-References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 18:13:59 +0100
-Message-Id: <179752763942.808129.12832646226771535498.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 17 Dec 2026 17:16:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,23 +52,66 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 16:47:47 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
-> All implementations were copies of the code that lives in the panel core
-> now, and none is left.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/tidss: data race on global dispc_common_regmap across dual
+  DSS instances
+--
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+commit 65efa00793498b8fb6a1e37907fdde76d655a567
+Author: Swamil Jain <s-jain1@ti.com>
 
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+drm/tidss: Add support for AM62P display subsystem
 
+This commit adds the "ti,am62p-dss" compatible string to tidss_of_table,
+reusing dispc_am625_feats to enable the dual-instance DSS on TI AM62P.
+
+> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
+dss_drv.c
+> index a16101fb9ad99..9aa463b81b869 100644
+> --- a/drivers/gpu/drm/tidss/tidss_drv.c
+> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
+> @@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] =3D=
+ {
+>  	{ .compatible =3D "ti,am625-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am62a7-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am62l-dss", .data =3D &dispc_am62l_feats, },
+> +	{ .compatible =3D "ti,am62p-dss", .data =3D &dispc_am625_feats, },
+
+[Severity: Low]
+Can enabling two concurrent DSS instances on AM62P trigger a data race
+on the global dispc_common_regmap pointer?
+
+In drivers/gpu/drm/tidss/tidss_dispc.c, dispc_common_regmap is a
+file-scope global written with an unmarked store in dispc_init().  Once
+the first DSS instance finishes tidss_probe(), its IRQ handler reads
+dispc_common_regmap via REG() while the second instance probes:
+
+CPU0 (dss0)                        CPU1 (dss1)
+tidss_irq_handler()                tidss_probe()
+  ...                                dispc_init()
+    dispc_k3_clear_irqstatus()         dispc_common_regmap =3D
+      dispc_read(...,                    dispc->feat->common_regs;
+                 DISPC_IRQSTATUS)        <-- data race
+
+Both AM62P instances reuse dispc_am625_feats and store the same
+tidss_am65x_common_regs pointer, so register offsets are not corrupted.
+However, the unmarked concurrent read and write will trigger KCSAN
+data-race reports under strict configurations (CONFIG_KCSAN_STRICT).
+
+Removing the global dispc_common_regmap and indexing
+dispc->feat->common_regs directly from struct dispc_device would keep
+each instance isolated.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-beagley-ai=
+-display-v7-0-cc226a0642d0@ideasonboard.com?part=3D8
