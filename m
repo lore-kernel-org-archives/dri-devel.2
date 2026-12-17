@@ -2,63 +2,109 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7090E606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 07:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5AA606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 07:59:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dx4dIAFJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B9B3810E288;
-	Thu, 17 Dec 2026 07:55:28 +0000 (UTC)
-Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 756D910E288
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:55:22 +0000 (UTC)
-X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=2m+k4/KVNfqT92Wt8LqVmfjACsV+dFfoFZMdm3ZwI+M=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797494120; v=1; x=1798098920;
- b=Dx4dIAFJGL+f8Yt1rS6WwneOV2tKJp7bonuaId3iUmqv57HLiGTeEXpk8MzA7Amnwu6aWaqG
- QWCWcoXuDpznpLCoBTS0bi6vN7UIGEeBa+kga9C4DWqv0hbL/8zXdEV/e3Gt2yS0z4SIseBNN0S
- DPe3ZtWjjReNso0lZ8EJs5p4=
-X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 97a9cc899d2b8fd8;
- Thu, 17 Dec 2026 07:55:15 +0000
-X-Mizu-Trace-ID: 97a9cc899d2b8fd8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <b3f96316-d571-4e17-a5ee-2365d222c135@linux.dev>
-Date: Thu, 17 Dec 2026 15:55:06 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 868FF10E212;
+	Thu, 17 Dec 2026 07:59:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0C2910E212;
+ Thu, 17 Dec 2026 07:59:34 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id E095460E5E;
+ Thu, 17 Dec 2026 07:59:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2978B1F01564;
+ Thu, 17 Dec 2026 07:59:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797494373;
+ bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=LjYfZWYGwe8R23WNKjoFyQ2WGu6z9+p25g/WSuyxZH/Xn5I2X6j3tpZAY2ttfHQBP
+ QMY6uCWgQoTt0IEYAlLRQ8IlCTi/PEUWkdQCEt6nm4bxDhufjAH+LcTE/7rVRxR6Da
+ k/meEmGoFN91uRl+VgTpbWEdmnIlRF/YMAOMaw2V06uEFI8XHGOwfGA1u24qj6GW/2
+ 4m5CYXiWHgPhWakix11+WEJlFCV8fT/hiA0eNA/dFoMywGcpGe5wAMF4CNfP3NsKFX
+ QF7Fh3sum1UvEyEXLV4pqULwwASFrd7iGqzxWjMlmHGk4KtaUM+n1cjeYuTPjJRO5Z
+ lwNxyiH7J4Ozg==
+Message-ID: <ce4ec7fa-ac32-4952-85d0-638906a53a5a@kernel.org>
+Date: Thu, 17 Dec 2026 08:59:22 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
- kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
- media-ci@linuxtv.org
-Subject: Re: [PATCH 1/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
- <sashiko-outbox-272768@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <sashiko-outbox-272768@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
+ <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kuogee Hsieh <quic_khsieh@quicinc.com>,
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
+ <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
+ <ba4ca3fd-c49c-4b9f-9851-861483ad06f2@oss.qualcomm.com>
+ <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
+Content-Language: en-US
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,69 +116,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 11/12/2026 12:08, Konrad Dybcio wrote:
+> On 12/11/26 12:05 PM, Konrad Dybcio wrote:
+>> On 12/11/26 11:53 AM, Nabige Aala wrote:
+>>> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
+>>> MDSS revisions used by Nord.
+>>>
+>>> This adds:
+>>> - INTF_9 and INTF_10 to enum dpu_intf
+>>> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
+>>> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
+>>>
+>>> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
+>>> which matches how MDP_INTFn_INTR(intf) derives the index.
+>>>
+>>> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+>>> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+>>> ---
+>>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
+>>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
+>>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
+>>>  3 files changed, 24 insertions(+)
+>>>
+>>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+>>> index 5b7cd5241f45..c9c297ca080c 100644
+>>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+>>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+>>> @@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
+>>
+>> But DPU7.0/SM8350 only goes up to INTF5..
+>>
+>> DPU8-12 go up to INTF8
+>>
+>> Only MDSS13 gets INTF9/10
+> 
+> Correction, 12.1 (Nord) does too and so does 12.2 (Glymur)
+> 
+> 12.4 (Eliza) gets up to INTF11
+> 
+> But then 13.0 (Kaanapali) gets up to INTF10 only, again.. perhaps
+> we can't have a if (ver > X) for this
 
-在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] iommufd: exited source_mm in pin_memfd_pages() breaks or
->    bypasses cgroups
-> --
->
-> commit 4b7f48a1559f9d97d9f8ce4e6ddae05c0bf28d0a
-> Author: Hongfu Li <lihongfu@kylinos.cn>
->
-> iommufd: charge memfd folios to the mapping owner's cgroups
->
-> This commit threads an mm_struct pointer through memfd_pin_folios(),
-> memfd_alloc_folio(), hugetlb_reserve_pages(), and
-> alloc_hugetlb_folio_reserve() so iommufd can charge hugetlb memfd
-> allocations to pages->source_mm rather than current->mm.
->
->> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
->> index fcdbde007a9ab..2ecf30917823e 100644
->> --- a/drivers/iommu/iommufd/pages.c
->> +++ b/drivers/iommu/iommufd/pages.c
-> [ ... ]
->> @@ -838,8 +839,8 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->>   	 * we can compute npages pinned, and avoid looping over folios here
->>   	 * if upages == NULL.
->>   	 */
->> -	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
->> -				   nfolios, &offset);
->> +	nfolios = memfd_pin_folios(user->file, pages->source_mm, start, end,
->> +				   user->ufolios, nfolios, &offset);
->>   	if (nfolios <= 0)
->>   		return nfolios;
-> [Severity: High]
-> Can pin_memfd_pages() pass an exited pages->source_mm here and either fail
-> pinning with -ENOMEM or charge root_mem_cgroup instead of the confined
-> cgroup?
->
-> iopt_alloc_pages() only holds mmgrab() on pages->source_mm, and
-> pfn_reader_user_pin() skips mmget_not_zero(pages->source_mm) when user->file
-> is set.  If a confined child maps an unpopulated memfd and exits,
-> mm_update_next_owner() clears pages->source_mm->owner to NULL.
->
-> On later pinning, get_mem_cgroup_from_mm() sees a non-NULL mm with a NULL
-> owner and charges root_mem_cgroup instead of falling back to current->mm,
-> bypassing memory.max.  With CONFIG_CGROUP_HUGETLB and CONFIG_MEMCG enabled,
-> hugetlb_cgroup_from_mm() returns NULL and fails pinning with -ENOMEM.
->
-> The later commit "mm/hugetlb_cgroup: fall back to root when the mm has no
-> owner" avoids the -ENOMEM by charging root_h_cgroup, which leaves the
-> root_mem_cgroup bypass unfixed and extends the same bypass to
-> hugetlb.<size>.max and hugetlb.<size>.rsvd.max.
+If I understood correctly your suggestion, I split my patch for HDMI
+Eliza into two patches - INTF9-11 and Eliza HDMI - which should
+supersede this one.
 
-The analysis is correct, and I will fix this in v2.
-
--- 
 Best regards,
-Hongfu
-
+Krzysztof
