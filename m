@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78849606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8B5606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URH1Z3Ld
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceWBZ878
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 991BB10EB6C;
-	Thu, 17 Dec 2026 05:48:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 724BC10E4A6
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2C4710FCE5;
+	Thu, 17 Dec 2026 05:48:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 380FF10E4A6
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E248761DDB;
- Thu, 17 Dec 2026 05:48:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1809C1F01567;
- Thu, 17 Dec 2026 05:48:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1E52F40713;
+ Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DD81F01568;
+ Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486484;
- bh=SskrEHyIjj77ys+43ZsbseflKaDbL4Kq3vxwjJaFpfE=;
+ s=k20260515; t=1797486479;
+ bh=9ZOUJ/Q67kavfsjkhvWRQnOpOBnHfSBpT7qNZMX50u4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=URH1Z3LdvxHY1kDNdd1dt+LXSPjF5WrSmqcO0qvIEGBK2upKkMdvHYzvADn4ZpHP+
- MIVStded0l2IAbW4G48EBuPcSHU8knkXVAofus5c3HsCZPxxq19RH/DAvquuVrItGt
- TWBhZyt15e0nCJ9wCRF002UPLOjbl9SMv9pKaboKlfGVxnE1JMltTy5OuMRe9vxJH3
- GUGhY/2eO5QcFtFEw1uYtvHA8D3ZIOrD72gcUyxourzwik2w6ke8mriAknyeMg+Au/
- ++CFUco9NC5Ni/HF+uOI83iO9zzJYctjL3VhVgCRjXBhJdFOHah3/TZreeqXN1VvFY
- AIOa3Bs6CV45Q==
-Message-ID: <sashiko-outbox-274551@kernel.org>
+ b=ceWBZ878MYJG9Pn9cBU+3Pi5CiYtbiIxGl0LlqXnoPfULlf5wM+nS/C0tEOOAo0un
+ 8NKy0A2dWA50DloTMRXglEkbmqtTfvVnPLQVN2nKqlpNZk1lLxdBH9nQUFnA84mvnN
+ W6WJPMEOVI7r+i1/wVLxGOQ1827hovHrHI/mXZof+QuBxVWNuLZANQ2IERd6EfYH3x
+ qySyHkhHsnooNvWTx/hvuGFKc618pfhDlGrzHUaHzgHguI7x/2atcrtbndceNFHZJ/
+ 0fI6Sxcipd9CDWYDvehp0642VB2se8Jt1RgvcEfise6retqwEsDvlfnHrmjeEdWGje
+ 96782MqE67H8w==
+Message-ID: <sashiko-outbox-274546@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 25/37] dma-pool: Use CoCo shared allocation helpers
- for atomic pools
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>, 
@@ -59,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-26-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-21-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-26-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:48:02 +0000
+Date: Thu, 17 Dec 2026 05:47:56 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,111 +86,184 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] dma-pool: atomic_pool_expand() cascades leaks on
-  cc_make_shared() failure
-- [Medium] dma-pool: redundant granule-rounded retries in
-  atomic_pool_expand()
+- [High] irqchip/gic-v3-its: sleepable alloc_cc_shared_node() called in
+  atomic context
+- [Medium] irqchip/gic-v3-its: LPI kexec reservation omits
+  granule-rounded shared size
+- [Low] irqchip/gic-v3-its: itt_alloc_pool() bypasses pool at PAGE_SIZE,
+  not granule
 --
 
-commit 06fd4509eeca05c7aa9c59eb01fcc011bc49674b
+commit 1012cf8981d70c8c8934fc6d7fba5fb64891d8ac
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-dma-pool: Use CoCo shared allocation helpers for atomic pools
+irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocat=
+or
 
-This commit switches atomic DMA pool expansion to use dma_alloc_contiguous()
-with __DMA_ATTR_ALLOC_CC_SHARED and alloc_cc_shared() for shared pools,
-tracking the actual allocated size for remapping, pool registration, and
-accounting.
+This commit switches GICv3 ITS table and command queue allocations from
+alloc_pages_node() and set_memory_decrypted() to alloc_cc_shared_node()
+and free_cc_shared(), and adds the granule-rounded allocation size to
+itt_pool.
 
-> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
-> index 088149b991035..372183bde4451 100644
-> --- a/kernel/dma/pool.c
-> +++ b/kernel/dma/pool.c
+> diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v=
+3-its.c
+> index ada5c30af41ea..cc64384109def 100644
+> --- a/drivers/irqchip/irq-gic-v3-its.c
+> +++ b/drivers/irqchip/irq-gic-v3-its.c
 
 [ ... ]
 
-> @@ -82,46 +82,68 @@ static bool cma_in_zone(gfp_t gfp)
->  	return true;
->  }
+> @@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
 > =20
-> +static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_po=
-ol,
-> +		unsigned int order, gfp_t gfp, bool *from_cma, size_t *alloc_size)
-> +{
-> +	size_t size =3D PAGE_SIZE << order;
-> +	unsigned long attrs =3D 0;
-> +	struct page *page;
-> +	void *addr;
-> +
-> +	*from_cma =3D false;
-> +
-> +	if (dma_pool->cc_shared)
-> +		attrs =3D __DMA_ATTR_ALLOC_CC_SHARED;
-> +
-> +	if (cma_in_zone(gfp)) {
-> +		page =3D dma_alloc_contiguous(NULL, size, gfp, attrs, &size);
-> +		if (page) {
-> +			*from_cma =3D true;
-> +			*alloc_size =3D size;
-> +			return page;
-> +		}
-> +	}
-> +
-> +	if (dma_pool->cc_shared) {
-> +		addr =3D alloc_cc_shared(gfp | __GFP_NOWARN, size);
-> +		if (!addr)
-> +			return NULL;
-> +
-> +		*alloc_size =3D cc_shared_alloc_size(addr);
-> +		return virt_to_page(addr);
-> +	}
+>  static gfp_t gfp_flags_quirk;
+> =20
+> -static struct page *its_alloc_pages_node(int node, gfp_t gfp,
+> -					 unsigned int order)
+> +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
+>  {
+> -	struct page *page;
+> -	int ret =3D 0;
+> -
+>  	if (node =3D=3D NUMA_NO_NODE)
+>  		node =3D numa_mem_id();
+> =20
+> -	page =3D alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+> -
+> -	if (!page)
+> -		return NULL;
+> -
+> -	ret =3D set_memory_decrypted((unsigned long)page_address(page),
+> -				   1 << order);
+> -	/*
+> -	 * If set_memory_decrypted() fails then we don't know what state the
+> -	 * page is in, so we can't free it. Instead we leak it.
+> -	 * set_memory_decrypted() will already have WARNed.
+> -	 */
+> -	if (ret)
+> -		return NULL;
+> -
+> -	return page;
+> -}
+> -
+> -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+> -{
+> -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
+> +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
+> +				    PAGE_SIZE << order);
+>  }
 
-[Severity: Medium]
-Can this cascade into leaking multiple CMA and buddy blocks when
-cc_make_shared() fails?
+[Severity: High]
+Can its_alloc_node() be called from atomic context here?
 
-Both __dma_alloc_shared_contiguous() and alloc_cc_shared_node() leak
-pages and return NULL on cc_make_shared() failure, making it look like
-allocation failure.  A failed CMA conversion falls through to
-alloc_cc_shared(), and atomic_pool_expand() retries both down to order 0.
+alloc_cc_shared_node() unconditionally calls might_sleep(), but
+allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
+from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
 
-That leaks up to 2 * (order + 1) blocks per expansion instead of one,
-and __dma_alloc_from_pool() keeps re-scheduling atomic_pool_work while
-gen_pool_avail(pool) < atomic_pool_size.  Distinguishing conversion
-failure from allocation failure would let the loop stop after the first.
+  gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
+    allocate_vpe_l1_table()
+
+On GICv4.1 systems where a secondary CPU cannot inherit a VPE L1 table,
+this hits a sleeping-in-atomic-context splat under
+CONFIG_DEBUG_ATOMIC_SLEEP even on non-CoCo hosts, and can sleep in
+cc_make_shared() when CC_ATTR_MEM_ENCRYPT is active.
+
+its_setup_lpi_prop_table() and allocate_lpi_tables() also pass GFP_NOWAIT
+into alloc_cc_shared_node().
 
 [ ... ]
 
->  	/* Cannot allocate larger than MAX_PAGE_ORDER */
->  	order =3D min(get_order(pool_size), MAX_PAGE_ORDER);
+> @@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
+>  static void *itt_alloc_pool(int node, int size)
+>  {
+>  	unsigned long addr;
+> -	struct page *page;
+> +	void *table_base;
+> =20
+> -	if (size >=3D PAGE_SIZE) {
+> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order=
+(size));
+> -
+> -		return page ? page_address(page) : NULL;
+> -	}
+> +	if (size >=3D PAGE_SIZE)
+> +		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
 > =20
 >  	do {
-> -		pool_size =3D 1 << (PAGE_SHIFT + order);
-> -		if (cma_in_zone(gfp))
-> -			page =3D dma_alloc_from_contiguous(NULL, 1 << order,
-> -							 order, 0, false);
+>  		addr =3D gen_pool_alloc(itt_pool, size);
+>  		if (addr)
+>  			break;
+> =20
+> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
 > -		if (!page)
-> -			page =3D alloc_pages(gfp | __GFP_NOWARN, order);
-> +		page =3D atomic_pool_alloc_single(dma_pool, order, gfp, &from_cma,
-> +						&pool_size);
->  	} while (!page && order-- > 0);
+> +		table_base =3D its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
+> +		if (!table_base)
+>  			break;
+> =20
+> -		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, n=
+ode);
+> +		/*
+> +		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
+> +		 * Add the entire shared allocation to the pool so the extra
+> +		 * space can be used for other ITTs.
+> +		 */
+> +		gen_pool_add(itt_pool, (unsigned long)table_base,
+> +			     cc_shared_alloc_size(table_base), node);
+>  	} while (!addr);
+> =20
+>  	return (void *)addr;
+> @@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
+>  		return;
+> =20
+>  	if (size >=3D PAGE_SIZE) {
+> -		its_free_pages(addr, get_order(size));
+> +		free_cc_shared(addr);
+>  		return;
+>  	}
+
+[Severity: Low]
+Should itt_alloc_pool() and itt_free_pool() compare size against
+cc_shared_granule_size() instead of PAGE_SIZE?
+
+When the sharing granule is larger than PAGE_SIZE, any device with an ITT
+size between PAGE_SIZE and cc_shared_granule_size() bypasses itt_pool and
+takes a full-granule shared allocation and transition of its own instead
+of suballocating from the shared chunks already in the pool.
+
+[ ... ]
+
+> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
+> =20
+>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+>  {
+> -	struct page *prop_page;
+> +	void *addr;
+> =20
+> -	prop_page =3D its_alloc_pages(gfp_flags,
+> -				    get_order(LPI_PROPBASE_SZ));
+> -	if (!prop_page)
+> +	addr =3D its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
+> +	if (!addr)
+>  		return NULL;
+> =20
+> -	gic_reset_prop_table(page_address(prop_page));
+> +	gic_reset_prop_table(addr);
+> =20
+> -	return prop_page;
+> +	return virt_to_page(addr);
+>  }
 
 [Severity: Medium]
-Should this loop stop at get_order(cc_shared_granule_size()) when
-dma_pool->cc_shared is set?
+Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
+cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
+and LPI_PENDBASE_SZ?
 
-When cc_shared_granule_size() exceeds PAGE_SIZE, cc_shared_round_size()
-in both __dma_alloc_shared_contiguous() and alloc_cc_shared_node()
-rounds smaller sizes back up to a full granule.  Every iteration below
-the granule order then repeats the exact same failing allocation.
-
-Under memory pressure, each extra retry re-runs CMA isolation under
-cma->alloc_mutex and buddy direct reclaim on system_wq.  Clamping the
-starting order and loop lower bound to get_order(cc_shared_granule_size())
-for shared pools avoids these redundant retries.
+alloc_cc_shared_node() rounds up and shares a full sharing granule, which
+can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
+the unreserved tail pages of those granules can be handed out as normal
+private RAM while the granule remains shared with the untrusted host.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D25
+24-1-aneesh.kumar@kernel.org?part=3D20
