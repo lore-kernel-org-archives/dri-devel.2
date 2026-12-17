@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD5A606A33F
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FF5606A332
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 09:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zvgTWU7l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MPHb7xWT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 448D7112E93;
-	Thu, 17 Dec 2026 09:34:26 +0000 (UTC)
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
- [209.85.210.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B6367112E86
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:34:19 +0000 (UTC)
-Received: by mail-pf1-f171.google.com with SMTP id
- d2e1a72fcca58-8b4c8b51b58so388332b3a.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 01:34:19 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8417E112E8C;
+	Thu, 17 Dec 2026 09:34:45 +0000 (UTC)
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com
+ [209.85.215.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFABA112E95
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 09:34:39 +0000 (UTC)
+Received: by mail-pg1-f169.google.com with SMTP id
+ 41be03b00d2f7-cd61cef87f1so252416a12.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 01:34:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797500059; x=1798104859; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797500079; x=1798104879; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=nPbDs+PeovfQaWJQbvzdM4hf4NDWDKDyC6+PBI1vimM=;
- b=zvgTWU7l8ea2gOMy5rc7g7kj/GKeSuZRrtaU2+nRh0Aa81bWXWUwmmiVa3sB9J7APP
- +VXIiFQmZAtgNgYjFhYeMUIoBfnqpcRSfEbSxVYoKKyzBPRnCsE31XRygEB8ByuNqFek
- y22bLY5BI5HHCmDoeqfscMxXK2oDpH7a9CRaioV3kDk0P2IKkqVptswQAZNL1gLatvbY
- nDyXIU1Bb9+1ASLS8Aw/X5hMhnZWbWox4wVKLreWPEsSpePpzE/0SLRyfhq+U52WhsbO
- WCSiju44T/JZ+6TmoR4IuyQh42PZpwE6DXZSpqJnPq9ZIg4U49yFNkTRPr3RYDNlPiU4
- UI4A==
+ bh=APujz2JEwJ88XE0kAb4QGTV1/jfW49D6Elne7E0XGX4=;
+ b=MPHb7xWTO/vybnmkPHJjlKAnRTJOIeUEhWLoA6WX/sGstzSKlzp7VUI+1Gu+Sz+uZG
+ c0EwAvUVcnMQgQAgy2PJLp5Srn84qcWSDyNswBzFqJJy48YA3x50xK2matK22Hyo1KFi
+ nxqz/DKpRleaLc/Y3l//kotM2h9B7/yhqOpnwycmzd6MC4bCPaJpoVzqn1wYMSVYYx3b
+ 8CmbKG6I43p4KEdpzAY1aNrktCFVpxX/h++F20at2MuJYIl2jqSmIsk2og0f2dNEWClX
+ 7xZL0OsS7+B8k/KXjmmEP6TxrW8PBRdkyAjJAT5z2n7s0iVMzj53HXQH4LG2Ef1NKHJL
+ /saw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797500059; x=1798104859;
+ d=1e100.net; s=20260707; t=1797500079; x=1798104879;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=nPbDs+PeovfQaWJQbvzdM4hf4NDWDKDyC6+PBI1vimM=;
- b=lDT6MzwANMZuPJdGhS8jT2RZBzZpG8xsnzWeQMEA70Dj5bGiGCdAqV50IHDHKNgaan
- dhPkj2bdcXDpvJ2AiPXOEiM+VFLECm9XmXfNkWPVotIacnw0aiPwOyQVhTKmxQwsDHmM
- dfWJ2h9dsD+5sqjSvzQ18viwgmYSM5tYk5gHyn4wqrhyCcoO7UUClJ9zULgMMPDfbFB0
- gJT0Heaf5fo+MTSzZhqafQaTu7rX/QYq8dn0dzB6mym24KEDf55tp2BV54p+1e5M+av+
- MNADiAddB5OVjNYlfEfSy2QEBEHW4pm5C4jm+Py8XZXiFNKhTFPLaJCSnpdikkCaJ6xX
- SjlQ==
+ bh=APujz2JEwJ88XE0kAb4QGTV1/jfW49D6Elne7E0XGX4=;
+ b=WY00pk4bwhff7VoWGm/K68QExmsFoMrD/9jj90ejCol5Y98OvGpARU94eD0KgpTNZa
+ MV3QeoiRuiOhexzDJK1SxTVQ62vLpj1OAHetSOj1AxD2KcQrw1H+2SAfRgutS0P3BTtR
+ nOQqx2tv3UhApq2eIA4dKPks6BXr12Q2pWkmHAD84bG+0KKrLd58jlkOwv3bixTloQBg
+ sKRjHhNmN/75XlhWf+oJfzM/xg4vODqeb8SMZDSfxx1x33hgT3bJr1OJRT+77TWubDgF
+ YDTT9nh3pKxM/ppaFWEKV3jGU+g1fVKtYMLaILBIic/hMH8b38I78FeddbIkFMgShd+5
+ 7H7w==
 X-Forwarded-Encrypted: i=1;
- AL+hErHAzwn+cWWOFCMa1QZGBZuUabVNHKUhEwRc9LpmMfDGWGWkjWj+V4WmueVM7KN+jpEO1WJ6abyDsBs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFHUjUxr8mGfPy6uSGH6Sil6pRAN7cbh0QluOF+jpAx8LhMrrQQ
- xqOJd1lCWERqVPZcrbBnIfofQ+9oloUP9V6kyHkyiqZl1yZhHm8z9EPw
-X-Gm-Gg: AZFdTZfIr1j3PMuah7+sNFbkcDk1149LxdmP0qDwOdnrAzkd0pUjhpP+Ya4ca+hqi+C
- Ep7fvf4VnuauZrUOsPYZEBV94FygVlgmwuVqQkTqpGwa3+put/TP+L2Z3osfBMDZQhaLoTjbdx9
- 2IB7N7ltKrm3KBu5eIiXWDxprWVMZoQasYJOvv/3dFxC7WONdKgqCx7VgW/lw9+PNfI+Y2n2OCM
- w51fSpNFFDfvfXiDZOK86KNIMNoAwRtk8G7nT7dFSImDYTROscnXHBoxRhyTwtNPMqtUsQtCfkF
- fAgdV2LhQ8X41Xd83OExcDBtanhh5CkinAspGbKFyxWJ+ZSvtVDVVzFJlJn0z6SD7W9a5h/QkDc
- MTTTCN5dsCf2lBq+klPeyIKO731xQUQ5k84jj392b4bKXXXr4IcL8TZQSlhWRAjOvjpTSiEC7sx
- N4dEMUSj38b0RfzetxouedIgn/VmG5wF3pWJzWLY+yOVQCgPlWgLYzRPPSYbCvz729c2HqJh2uW
- ax7OEQMmHiKi4Xi0s+1z3YTKSAeOT9I1m0zC//0I1ldxB8Oq8+f2RkTPMgJzIl9aRG0bjAykGKC
- Sec8Pm1tzVwvZ6QTRgybndAhvCGWIb1j5XHrVSZLC/J29VhiFx3GvUlHQOTOEcVHqPGQehfrY86
- nC5XzMigDzU8lAyLUTGaHP5YsuvH2bKAtNBLJc29urIz7n5w=
-X-Received: by 2002:a05:6a00:1d9d:b0:8e1:9359:d4b5 with SMTP id
- d2e1a72fcca58-8f21279d16emr950363b3a.32.1797500058979; 
- Thu, 17 Dec 2026 01:34:18 -0800 (PST)
+ AL+hErHP+l+A3u4R40OcpaVFQDv04tKzxQT/y7NUqgLYAkA/EHsJq1LRil12E9NHeN8kQJO6Ohvh9ZnYYyg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFtW60QSdpegrSxcmuJxhpCfCc0JYZzQJp14rnqdqgDXkyLIJxT
+ jOkRhy4E5jyOWPYxVuseZIJr0tHKeUuw6KWpSOstHOGDscIPHjD2NY1/
+X-Gm-Gg: AZFdTZcrXqRkuCrdEkuUOnVwcmjy3Q5720uJZ2K6ijxYonn6majKesOuZyzk9WZ/xnM
+ oMhBwR3rAIcBD47zmZzpmSVtlO2AEy2rc7QWDm1jrmooebW231G3Wkfm2gLK9GWjmREiY9ePTQ+
+ cGtNS+Hl1au7JvI4cGzzWdHcxCIdLB7JDGnt6pHrUlpYweKOc1LC+MXsffwwxCgzqPoFMLKvZVe
+ r8DDtkXdF6pX6RLsAa8erZkUtyBDiLffhATzBeZphE65zTYx2p8yqrdfNjSDdaZ4hDfO4b1qqTj
+ Di6VKd7fdtriCxHK3LQjUlGwyYdQ6Tc3qiGKu1vKhlN5SVGDxvzmHxCjADPPlyJbv/gr4tJQlvB
+ Iv2CfFmmPTi5Dz5hozzE67DfTAXakST1sB4+4/tafByPT1+0EoloX07yHI85fWwPNWi1UTA3mtb
+ L7gBb8Lj/qh2mpkJhVWGzWNCmas4CTXNXv2/BbSqLFxItALGNUCOgKkggMG9a2gbzDStrWdryeg
+ YiRizAo/rvxowPI1f+GMJLMj0ZnV9+L+BQYJOKw4rkHkvBRQXJAkiCpFpA+CuiUZGn8JvybA6am
+ bmiHRsuz8xjC2Pvmdb3lF3xHzE/dkIEZGd5mY9YeXRv7xJaC2dPpstqmCr9doZDDsEqNzUrj6Ke
+ yeCo4H62aaERC/U3TkBS7Ivh7MnXkXapAkL7OFCoS+hJ2qd0=
+X-Received: by 2002:a05:6a20:4310:b0:425:87e4:3a8d with SMTP id
+ adf61e73a8af0-429e7fb2ef3mr1427691637.31.1797500079106; 
+ Thu, 17 Dec 2026 01:34:39 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a1b5ac1sm7486742b3a.42.2026.12.17.01.33.54
+ d2e1a72fcca58-8ef7a1b5ac1sm7486742b3a.42.2026.12.17.01.34.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 01:34:18 -0800 (PST)
+ Thu, 17 Dec 2026 01:34:38 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
  Daniel Almeida <daniel.almeida@collabora.com>
@@ -79,10 +79,11 @@ Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Boris Brezillon <boris.brezillon@collabora.com>,
  Deborah Brouwer <deborah.brouwer@collabora.com>,
  dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- driver-core@lists.linux.dev
-Subject: [PATCH v2 2/3] rust: scatterlist: add DMA ownership synchronization
-Date: Thu, 17 Dec 2026 17:33:06 +0800
-Message-ID: <20261217-batch4-work-v2-2-f1f3d101d82d@gmail.com>
+ driver-core@lists.linux.dev, stable@vger.kernel.org
+Subject: [PATCH v2 3/3] drm/tyr: synchronize firmware sections for device
+ after loading
+Date: Thu, 17 Dec 2026 17:33:07 +0800
+Message-ID: <20261217-batch4-work-v2-3-f1f3d101d82d@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
 References: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
@@ -110,88 +111,88 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add unsafe wrappers for dma_sync_sgtable_for_cpu() and
-dma_sync_sgtable_for_device(). A borrowed SGTable does not retain the
-mapping device or direction, so callers must establish the mapping and
-ownership requirements.
+Firmware BOs are DMA-mapped when they are inserted into the MCU VM, before
+the section bytes are written through the CPU mapping. Return ownership
+to the CPU before those writes and synchronize the completed section for
+the device before the MCU can fetch it.
 
-Use the DMA API through C helpers so that configuration handling and DMA
-debugging remain in the common DMA implementation.
+Use the same DMA_BIDIRECTIONAL direction as the shmem mapping, and obtain
+the scatterlist through sg_table() to validate the mapping device. The
+firmware BO is private and the MCU has not been started during this
+ownership transfer.
 
+Use a cacheable mapping for kernel-owned firmware BOs. SWIOTLB copies
+through the cacheable linear mapping, so a write-combined vmap alias
+would not remain coherent with bounce-buffer synchronization.
+
+Fixes: 44e7e7f7cffb ("drm/tyr: add Microcontroller Unit (MCU) booting")
+Cc: stable@vger.kernel.org
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
- rust/helpers/dma.c         | 14 ++++++++++++++
- rust/kernel/scatterlist.rs | 35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 49 insertions(+)
+Backporting requires the DMA ownership synchronization API in patch 2.
 
-diff --git a/rust/helpers/dma.c b/rust/helpers/dma.c
-index ff8f24dae9df..a574fa6fd6a8 100644
---- a/rust/helpers/dma.c
-+++ b/rust/helpers/dma.c
-@@ -54,3 +54,17 @@ __rust_helper unsigned int rust_helper_dma_get_max_seg_size(struct device *dev)
- {
- 	return dma_get_max_seg_size(dev);
+ drivers/gpu/drm/tyr/fw.rs  | 15 ++++++++++++++-
+ drivers/gpu/drm/tyr/gem.rs |  3 ++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
+index aea151ff1f93..3c9ae8010fa9 100644
+--- a/drivers/gpu/drm/tyr/fw.rs
++++ b/drivers/gpu/drm/tyr/fw.rs
+@@ -19,6 +19,7 @@
+         Bound,
+         Device, //
+     },
++    dma::DataDirection,
+     drm::{
+         gem::BaseObject, //
+     },
+@@ -166,7 +167,7 @@ fn drop(&mut self) {
  }
+ 
+ impl<'drm> Firmware<'drm> {
+-    fn init_section_mem(dev: &Device, mem: &mut KernelBo<'drm>, data: &KVec<u8>) -> Result {
++    fn init_section_mem(dev: &Device<Bound>, mem: &mut KernelBo<'drm>, data: &KVec<u8>) -> Result {
+         if data.is_empty() {
+             return Ok(());
+         }
+@@ -179,10 +180,22 @@ fn init_section_mem(dev: &Device, mem: &mut KernelBo<'drm>, data: &KVec<u8>) ->
+             return Err(EINVAL);
+         }
+ 
++        let sgt = mem.bo().sg_table(dev)?;
 +
-+__rust_helper void rust_helper_dma_sync_sgtable_for_cpu(struct device *dev,
-+							struct sg_table *sgt,
-+							enum dma_data_direction dir)
-+{
-+	dma_sync_sgtable_for_cpu(dev, sgt, dir);
-+}
++        // SAFETY: This is a newly allocated, cacheable native shmem BO. `sg_table()` checks that
++        // `dev` owns the BO and keeps its DMA_BIDIRECTIONAL mapping live. The MCU has
++        // not been started, and no other CPU user has access to this firmware BO.
++        unsafe { sgt.sync_for_cpu(dev, DataDirection::Bidirectional) };
 +
-+__rust_helper void rust_helper_dma_sync_sgtable_for_device(struct device *dev,
-+							   struct sg_table *sgt,
-+							   enum dma_data_direction dir)
-+{
-+	dma_sync_sgtable_for_device(dev, sgt, dir);
-+}
-diff --git a/rust/kernel/scatterlist.rs b/rust/kernel/scatterlist.rs
-index 3a5250f85000..f62c5b2cfa3c 100644
---- a/rust/kernel/scatterlist.rs
-+++ b/rust/kernel/scatterlist.rs
-@@ -152,6 +152,41 @@ fn as_raw(&self) -> *mut bindings::sg_table {
-         self.inner.0.get()
+         for (i, &byte) in data.iter().enumerate() {
+             vmap.try_write8(byte, i)?;
+         }
+ 
++        // SAFETY: The mapping, device and direction are unchanged. All CPU writes
++        // above have finished, and the MCU is only started after all sections have
++        // been loaded. The CPU does not access this BO again before it is unmapped.
++        unsafe { sgt.sync_for_device(dev, DataDirection::Bidirectional) };
++
+         Ok(())
      }
  
-+    /// Synchronizes the DMA-mapped buffer for CPU access.
-+    ///
-+    /// Before the device accesses the buffer again, call [`Self::sync_for_device`].
-+    ///
-+    /// # Safety
-+    ///
-+    /// The table must have a live DMA mapping for `dev`, with the same direction `dir`.
-+    /// `dir` must not be [`dma::DataDirection::None`].
-+    /// The device must have finished accessing the buffer, and the caller must ensure that
-+    /// neither the device nor other CPU users access it during the ownership transfer.
-+    #[inline]
-+    pub unsafe fn sync_for_cpu(&self, dev: &Device<Bound>, dir: dma::DataDirection) {
-+        // SAFETY: The caller guarantees that the mapping, device, direction and access
-+        // ownership satisfy the requirements of `dma_sync_sgtable_for_cpu()`.
-+        unsafe { bindings::dma_sync_sgtable_for_cpu(dev.as_raw(), self.as_raw(), dir.into()) };
-+    }
-+
-+    /// Synchronizes the DMA-mapped buffer for device access.
-+    ///
-+    /// Call this after CPU access and before the device accesses the buffer. Before accessing
-+    /// the buffer from the CPU again, call [`Self::sync_for_cpu`] or unmap it.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The table must have a live DMA mapping for `dev`, with the same direction `dir`.
-+    /// `dir` must not be [`dma::DataDirection::None`].
-+    /// All CPU accesses to the buffer must have finished, and the caller must ensure that
-+    /// neither the device nor other CPU users access it during the ownership transfer.
-+    #[inline]
-+    pub unsafe fn sync_for_device(&self, dev: &Device<Bound>, dir: dma::DataDirection) {
-+        // SAFETY: The caller guarantees that the mapping, device, direction and access
-+        // ownership satisfy the requirements of `dma_sync_sgtable_for_device()`.
-+        unsafe { bindings::dma_sync_sgtable_for_device(dev.as_raw(), self.as_raw(), dir.into()) };
-+    }
-+
-     /// Returns an [`SGTableIter`] bound to the lifetime of `self`.
-     pub fn iter(&self) -> SGTableIter<'_> {
-         // SAFETY: `self.as_raw()` is a valid pointer to a `struct sg_table`.
+diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+index 3bf3787f5c3f..b0ffdb7e914e 100644
+--- a/drivers/gpu/drm/tyr/gem.rs
++++ b/drivers/gpu/drm/tyr/gem.rs
+@@ -118,7 +118,8 @@ pub(crate) fn new(
+             ddev,
+             bo_size,
+             shmem::ObjectConfig {
+-                map_wc: true,
++                // Match the cacheable linear mapping used by SWIOTLB bounce copies.
++                map_wc: false,
+                 parent_resv_obj: None,
+             },
+             BoCreateArgs { flags: 0 },
 
 -- 
 2.43.0
