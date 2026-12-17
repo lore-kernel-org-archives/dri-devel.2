@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7ECB606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DDA606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4dGc3CD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKlIJ18Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 28D7C10FEAE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C6D6010E4A6;
 	Thu, 17 Dec 2026 05:48:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 07F3C10E4C6
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:55 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5A40B10E4D2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B537C444C4;
- Thu, 17 Dec 2026 05:47:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A1F1F01568;
- Thu, 17 Dec 2026 05:47:53 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D0BDD61FC4;
+ Thu, 17 Dec 2026 05:48:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F8071F01567;
+ Thu, 17 Dec 2026 05:48:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486474;
- bh=dfbHUCUg57KNx0nfj3FFRXQ/L86KAtrKTl4SS1WUaiA=;
+ s=k20260515; t=1797486488;
+ bh=y6rN/RPO+5wrye+lVpslbWz5WEiMUq2R+XHkY/a3zWI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=j4dGc3CDuugpsvh2YajY2F6ja/s40eM1sr1dTEEA8onhthhwWI002fPVuLR2vJdkd
- cn416yHlBhPNINcubeR05aIQgbwgF1K6OVblz8C34OMIYM7fy0lI0xfnzgwAjfiE/M
- wxpHGmtuh7buiZSvBICIqMMNG92FK6bT2LbDoVOU+9SsbJWis5NXSUT6TYixfW/Nu7
- k5WYFRjYB6uWeH4xc/2yL39CKzaf5CFjTkpeepnoZQyjtjU+8hNQe9ZhgNGuNcpuF3
- irsBey/hVfgGNmz8B/vGDpQsSl7D+d9s/WmiFjINQU32tE7jH/apTK7bGYsmWeoWwW
- g1TsXarSWo+tQ==
-Message-ID: <sashiko-outbox-274540@kernel.org>
+ b=JKlIJ18YDHYoduL8+qC5171Lyr4Ev0waIMTwAfduR4bUHzX8JzKuMPDOmY1Wza9PD
+ Os5IY7RP4/P3erNhFJ2Ov3zP58OV5aRGcJtR8gZPH2Jc19PADXG74jh7egoZrY7ESZ
+ HpeL0gKJZxYSGOJoiGR9YS0yr1RIyhTKV1dL2090jIgkT1bdBmnOGcuHSRMwWRe2cW
+ PdC6nMtx0egSJPXa9XylYj+SLbVCzbYc8ok1tOXfFUOstryKsdNDvhH7DbmgKc3RFj
+ 0+/s3e8xmB1H4yYyBmTUg7JjTdu4xsqvQ+asgqTMcMMCDon0WkPhQzxJcJUxlwlHTR
+ 0XGgh4N5Vo22Q==
+Message-ID: <sashiko-outbox-274555@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks
- with alloc_cc_shared_node
+Subject: Re: [PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic
+ pools
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>, 
@@ -59,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-15-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-30-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-15-aneesh.kumar@kernel.org>
+ <20261216053807.127524-30-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:52 +0000
+Date: Thu, 17 Dec 2026 05:48:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,118 +86,153 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] hv: vmbus_alloc_buffer() ignores cc_shared_granule_size() and
-  alloc size
-- [Medium] hv: vmbus_alloc_buffer() retries and leaks on
-  cc_make_shared() failure
+- [Medium] swiotlb: total_used underflow on transient pool unmap after
+  slab rounding
+- [Medium] swiotlb: CoCo shared transition and leak risk before
+  phys_limit check
+- [Medium] swiotlb: wasted memset and slot init on expanded transient
+  pools
 --
 
-commit 1fa72922d07d89a335aac2c358e4897b26726d52
+commit 243fda3a03a223a9e4f8e1a92f9d7a491d456708
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-drivers: hv: Allocate shared VMBus chunks with alloc_cc_shared_node
+swiotlb: Use the shared allocator for dynamic pools
 
-This commit switches vmbus_alloc_buffer() and vmbus_free_buffer() to alloca=
-te
-and free host-visible VMBus buffer chunks via alloc_cc_shared_node() and
-free_cc_shared() instead of calling alloc_pages_node() and
-set_memory_decrypted()/set_memory_encrypted() directly.
+This commit switches dynamic SWIOTLB pool allocations to use
+alloc_cc_shared() and free_cc_shared() for shared memory, and returns the
+actual allocation size from swiotlb_alloc_tlb() so swiotlb_alloc_pool() can
+use the rounded-up capacity.
 
-> diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-> index 997e78182f8d0..9f93cfeb17b94 100644
-> --- a/drivers/hv/channel.c
-> +++ b/drivers/hv/channel.c
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index 786954bc5e6a6..14c5ecfad1dc2 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
 
 [ ... ]
 
-> @@ -704,6 +697,7 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channe=
-l,
+>  static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
+> -		u64 phys_limit, unsigned long attrs)
+> +		u64 phys_limit, unsigned long attrs, size_t *alloc_size)
+>  {
+> -	unsigned int order =3D get_order(bytes);
+>  	bool cc_shared =3D attrs & __DMA_ATTR_ALLOC_CC_SHARED;
+> +	unsigned int order =3D get_order(bytes);
+>  	struct page *page;
+>  	phys_addr_t paddr;
+>  	void *vaddr;
 > =20
->  	while (remaining) {
->  		struct page *page;
-> +		void *chunk;
->  		gfp_t gfp;
+> -	page =3D alloc_pages(gfp, order);
+> -	if (!page)
+> -		return NULL;
+> +	if (cc_shared) {
+> +		vaddr =3D alloc_cc_shared(gfp, bytes);
+> +		if (!vaddr)
+> +			return NULL;
+> +
+> +		page =3D virt_to_page(vaddr);
+> +		bytes =3D cc_shared_alloc_size(vaddr);
+> +	} else {
+> +		page =3D alloc_pages(gfp, order);
+> +		if (!page)
+> +			return NULL;
+> +
+> +		bytes =3D PAGE_SIZE << order;
+> +	}
 > =20
->  		order =3D min(order, ilog2(remaining));
-> @@ -712,30 +706,20 @@ void *vmbus_alloc_buffer(struct vmbus_channel *chan=
-nel,
->  		 * Use __GFP_NORETRY | __GFP_NOWARN to avoid OOM-killing,
->  		 * but try harder at order 0 since that is the final
->  		 * fallback.
-> -		 * __GFP_COMP stores order information in the page folio.
->  		 */
-> -		gfp =3D GFP_KERNEL | __GFP_ZERO;
-> +		gfp =3D GFP_KERNEL;
->  		if (order)
-> -			gfp |=3D __GFP_COMP | __GFP_NORETRY | __GFP_NOWARN;
-> +			gfp |=3D __GFP_NORETRY | __GFP_NOWARN;
-> =20
-> -		page =3D alloc_pages_node(cpu_to_node(channel->target_cpu),
-> -					gfp, order);
-> -		if (!page) {
-> +		chunk =3D alloc_cc_shared_node(cpu_to_node(channel->target_cpu),
-> +					     gfp, PAGE_SIZE << order);
-> +		if (!chunk) {
->  			if (!order--)
->  				goto err;
->  			continue;
->  		}
-> =20
-> -		ret =3D set_memory_decrypted((unsigned long)page_address(page),
-> -					   1U << order);
-> -		if (ret) {
-> -			/*
-> -			 * set_memory_decrypted() failed; the page state is
-> -			 * unknown so it must be leaked rather than freed.
-> -			 */
-> -			goto err;
-> -		}
-> -
+>  	paddr =3D page_to_phys(page);
+> -	if (paddr + bytes - 1 > phys_limit) {
+> -		__free_pages(page, order);
+> +	if (paddr > phys_limit || bytes - 1 > phys_limit - paddr) {
+> +		if (cc_shared)
+> +			free_cc_shared(vaddr);
+> +		else
+> +			__free_pages(page, order);
+> +
+>  		return ERR_PTR(-EAGAIN);
+>  	}
 
 [Severity: Medium]
-Can this retry loop leak multiple chunks when cc_make_shared() fails?
+Does calling alloc_cc_shared() before checking phys_limit cause wasted
+shared/private transitions and risk leaking pages on retry?
 
-Previously, set_memory_decrypted() failure jumped straight to err and leaked
-only that chunk.  alloc_cc_shared_node() returns NULL on both allocation and
-cc_make_shared() failures (after leaking the chunk), so vmbus_alloc_buffer()
-now treats a transition error as an order fallback.
+Previously, alloc_dma_pages() checked phys_limit on private pages and freed
+out-of-range allocations directly with __free_pages(), only calling
+set_memory_decrypted() once a valid range was obtained.
 
-On a persistent failure, such as -EBUSY from __set_memory_enc_dec() after
-set_memory_enc_stop_conversion() acquires mem_enc_lock during kexec, the lo=
-op
-retries down to order 0 and permanently leaks a chunk at every order.  On a
-transient failure, it leaks the chunk and continues instead of aborting.
+When swiotlb_alloc_tlb() retries across zones on a confidential computing
+guest (for example when CONFIG_ZONE_DMA32 is disabled or phys_limit falls
+between zone boundaries), alloc_cc_shared() now transitions the multi-MB
+buffer to shared memory (incurring hypercalls, direct-map splits, broadcast
+TLB shootdowns, and zeroing) before checking phys_limit.
 
-> +		page =3D virt_to_page(chunk);
->  		chunks[chunk_cnt++] =3D page;
+If the allocation lands above phys_limit, free_cc_shared() has to convert
+the pages back via cc_make_private(), and if that conversion fails,
+free_cc_shared() permanently leaks the rejected buffer.
+
+[ ... ]
+
+> @@ -865,7 +883,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct =
+device *dev,
 > =20
->  		for (i =3D 0; i < (1U << order); i++)
+>  	tlb_size =3D nslabs << IO_TLB_SHIFT;
+>  	while (!(tlb =3D swiotlb_alloc_tlb(dev, mem, tlb_size,
+> -					 phys_limit, gfp, &tlb_vaddr))) {
+> +					 phys_limit, gfp, &tlb_vaddr, &tlb_size))) {
+>  		if (nslabs <=3D minslabs)
+>  			goto error_tlb;
+>  		nslabs =3D ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+> @@ -873,6 +891,8 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct =
+device *dev,
+>  		tlb_size =3D nslabs << IO_TLB_SHIFT;
+>  	}
+> =20
+> +	nslabs =3D tlb_size >> IO_TLB_SHIFT;
 
 [Severity: Medium]
-Does vmbus_alloc_buffer() handle cc_shared_granule_size() larger than
-PAGE_SIZE properly?
+Can expanding nslabs to the full allocation size cause mem->total_used to
+underflow when a transient pool is unmapped?
 
-alloc_cc_shared_node() rounds len up to cc_shared_granule_size(), so its
-minimum order is granule_order =3D get_order(cc_shared_granule_size()).  If
-fragmentation drops order to 0, __GFP_NORETRY | __GFP_NOWARN is cleared on
-a multi-page granule and order stays latched at 0 for all remaining pages.
+For non-cc_shared transient pools requested by swiotlb_find_slots(),
+alloc_dma_pages() rounds *alloc_size up to PAGE_SIZE << order, making
+pool->nslabs larger than nr_slots(alloc_size) whenever the bounce buffer is
+not a power-of-two multiple of PAGE_SIZE (for example, a 2 KiB mapping on
+4 KiB pages yields pool->nslabs of 2 instead of 1).
 
-Each remaining page then allocates, zeroes, and transitions a full granule
-just to map one page (16x memory and transition amplification on a 64 KiB
-granule for a netvsc receive buffer), and the inflated chunk_cnt multiplies
-free_cc_shared() transitions on teardown as well.
+swiotlb_search_pool_area() only adds the requested nslots to
+mem->total_used via inc_used_and_hiwater(), and the extra slabs in a
+transient pool are never allocated.  On unmap, swiotlb_del_transient()
+calls dec_used(dev->dma_io_tlb_mem, pool->nslabs), subtracting the inflated
+pool->nslabs.
 
-Even without fragmentation, non-granule-aligned tails like the 255-page
-netvsc transmit buffer split across every set bit in remaining and allocate
-a separate granule for each piece.  During fallback, decrementing order from
-granule_order - 1 to 1 also repeats the same rounded-up allocation.
+Once mem->total_used drops below zero, inc_used_and_hiwater_real() assigns
+the negative count to unsigned long new_used, wrapping near ULONG_MAX and
+permanently corrupting mem->used_hiwater and io_tlb_used in debugfs.
+Keeping the requested nslabs for transient pools, or decrementing by
+pool->areas[0].used in swiotlb_del_transient(), would avoid the underflow.
 
-Flooring the minimum order at granule_order (dropping __GFP_NORETRY |
-__GFP_NOWARN there) and consuming min(remaining,
-cc_shared_alloc_size(chunk) >> PAGE_SHIFT) pages per chunk would fix this.
+> +
+>  	slot_order =3D get_order(array_size(sizeof(*pool->slots), nslabs));
+>  	pool->slots =3D (struct io_tlb_slot *)
+>  		__get_free_pages(gfp, slot_order);
+
+[Severity: Medium]
+Will expanding nslabs for single-use transient pools add unnecessary slot
+initialization and memset() overhead on the GFP_NOWAIT fallback path?
+
+When swiotlb_find_slots() falls back to a transient pool for a
+non-cc_shared mapping whose size is not a power-of-two multiple of
+PAGE_SIZE, swiotlb_init_io_tlb_pool() now initializes all rounded-up
+pool->slots entries and synchronously zeroes the full nslabs << IO_TLB_SHIFT
+buffer with memset() in GFP_NOWAIT DMA mapping context (up to 64 KiB
+instead of 2 KiB on 64 KiB page kernels).
+
+Because transient pools are attached only to dev->dma_io_tlb_pools for that
+single bounce buffer and freed on unmap, none of the extra slabs can ever
+be reused.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D14
+24-1-aneesh.kumar@kernel.org?part=3D29
