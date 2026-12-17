@@ -2,44 +2,172 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9899D606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 03:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C163F606A326
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 04:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9LkZJv7
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mW2kqKyY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0263810E2D8;
-	Thu, 17 Dec 2026 03:54:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EC29110E2D8;
- Thu, 17 Dec 2026 03:54:04 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1D8F2600CF;
- Thu, 17 Dec 2026 03:54:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB771F01564;
- Thu, 17 Dec 2026 03:54:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797479643;
- bh=p594GXrDryvTOXNeZpu4+TJLo00YFgAiMJZ1WeILwUg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=R9LkZJv7JDVhFH20bEDENkBCyQtgssSdl6a8f2SNTE1GPIY2TtWdwkYmDqXvhhkMT
- tvN3kfmBptMzimalm3BefZTUWvHMNdnAKSpFIk6UlO9ha4zPJk7TgmXmc2wp+JmdWY
- itMEyCn4hzaUrgG9VNeIFr3aLvlW3PphIv7kX2pvSlk73UhF6fb/LBs8DD6oUV+E4T
- vXcY5UeqyOhsQMpyjx79OXjLCJsypRuVmNgWMZMDzca6diM8mHLOzEDR0ZNBQjppVr
- D2Y6CTII+psvX87jL08A8l2DhK7lmaSrpZ5tSUVc1Sn6XgzkWGM3OpJ8YhK7ufuVm0
- DQHKt5fkBe3Sw==
-Message-ID: <sashiko-outbox-274429@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/xe/gsc: reload GSC FW after S3 when proxy init
- failed
-To: "Ward Vandewege" <ward@jhvc.com>, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217033918.7234-1-ward@jhvc.com>
-References: <20261217033918.7234-1-ward@jhvc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D7F310E225;
+	Thu, 17 Dec 2026 04:03:34 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010059.outbound.protection.outlook.com [52.101.46.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 82DCB10E0C7;
+ Thu, 17 Dec 2026 04:03:27 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zQdKmWOViiYf0N9TvRkpGvJtdczDQYTRJEtdwuJfkKcPjdyZP2Q43C/Rlc/mn1HVqz9n+llQgmLCb/zpK6PNEb9OC0TBizqVUJJFkL/rr2mP3qvTY7Nb48Yofdha8nEwMQql4+ZzPo8VH7yiTTHuN3+cwL1h15W/AS1/jIfjL8Vjagw09bR4BQAu/JoVjD/L69G5/ZPYtxNc+Ambdq9VNJgJBj8bg+iAt398joslu+Y/jsQWxMtq2dEIZPQcHBme4RYJ3+FwNIPh+H79NWmOxb1RUIngbqo/19pwiNeYjMUWvvU07iKY6e1mtGuUe/WEnszRMIJnSKQYe4lJTn/rVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=dCUAhzrUJZ8yId9Q64vhLdP9jXI7xJhoQXht/j8Wmq1G4GjEgkhPvFBeRSJfyB2GZSIrsf64jLQ+I6dy+uQ/Lwrhn3YCUECfI9cWrcGqDVymOj5POSCe7KExTB1YrO0fPhpJtzMV4MjvwBRkedNEl7m2OkGpgHrwxr70EmDRUeyWAQNcWzFOiugVm1FRPZ2fuOJWGJo3oasrr5RFHE8YfRD4oQkMOCvKtd2aXNhuJ+JXX0Y3mp7ZJ8mizSWDfKxLqfsUeESgzHJIePD34qovY0Ae862QHsxHz+y5kx9deH/B/IAHWAjxr+Y8f/hmyFz7WTYEDvcKXgKfflvXv7ICJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=mW2kqKyY7djVcgIf1w1WTUbUSo1AhpTfvqjZ7isMVLC//sG31TMfd2/pzpisxtJcII9Uy01QBRlLE6AwZFXztVEe7Ijfk+RWZv3IUSzCPAAwKcG/TQ3OD0OxpmSKpLIa+dfxXzUofJ5FINu/uLGRzlSkjPbCvuoJu8TXi32Q5qy2gFwTIKCP5TPZ+O9hLxi+ewAhl8w+DrLhnR5jb/S1KRYQ/tG8T9SrijRsfVZc5EJNfJg7ia1xaZR9Pdu1knuA/g5IBm4ycQpDEjjhtnMe3jK+UCrVwaoW0+xBJCyX4/985pVi5I/yqzxXLDXUsgDRShv/ARLqFBh1t4CxdhHp7A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by IA3PR12MB807852.namprd12.prod.outlook.com (2603:10b6:208:715::6)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 04:03:22 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 04:03:21 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+Date: Wed, 16 Dec 2026 23:03:17 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+In-Reply-To: <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR11CA0016.namprd11.prod.outlook.com
+ (2603:10b6:208:23b::21) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 03:54:03 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|IA3PR12MB807852:EE_
+X-MS-Office365-Filtering-Correlation-Id: c5cbe5f5-a06f-4643-e2bb-08df5bf2b0a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|7416014|366016|23010399003|376014|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Ew9ywv1M08goR9Mg67cpVka2bw5v7LNOndxHYOpf+uHr3asjeM+FiLw4rE5w3N53QTEGQYkDt+D2KQ/A/skDDJI59nxGOEYFwVEEYTVSo926qQ4o4hJMHxFV5D7DL/vRifrDg7gmizAciVz2q+o3C7piZ/igYZaTsdmTE3B4hMkB/l0otUQKE/iS1pfWT0Bt/2e+wqRzlNWzOMwUXQi9ZJ21oNLoNh7EoCENdOcjZnMwW5/93jeV1XmMh2+SvjnxyawxqEyH/YXAaS/XprOWG430vWj1w7GFwtEay27l9waBQSXfIFUTaMT8X9JIJWPZfZiP1DKhp5lKhtd4TdGWLeWBlnbYk3lJe7RhCyYcEJn194Y8wAmQNyBH/CM+MTm4qX/VQXyrGiNYviN6qye1h69bPhsdl/lc4KBIE6l8QIa080sHOkB2unkRJEZtbFB+LXWhLO9nZmhNVblzA8dzNSYDTatkK/Ii3XhuAgXGzQDkLz2wI9XGEVp238BstrHbuazDcg/2F83QhKBNZDiRrY5z0Zr5hKlA563gqJkK03g7tGl1PCahMuJET7mk7l/fp7MJny9JIWyJzaMu2LSJr89MdhOIVGCy4PPNUIHaMxWhx9PruzYe/4jm04JsV5rVeLBnXCJ806MSVTOxzDbeEe6ALS1v15ZjoJoH5mrzjdQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA0PR12MB8374.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(7416014)(366016)(23010399003)(376014)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MU1iU0hlZ3ZxbCtoNjcrcFYxNjdkNG5XcTlqWTVTeDFKVEdwMkFSZDJTclJI?=
+ =?utf-8?B?aDVkb0srNkMwMzF5S3FUY2pKMFk5T3Era3dUaDJtcU1HK3hwMGVramxEZjRa?=
+ =?utf-8?B?VGRDSEN3djdOSVV4Y2RSV01oeTA1OGZQY3I5SWJPTFV4Qm1oUzdFMERlNHEw?=
+ =?utf-8?B?bERZNHprYW91V0tqeW9IWFBEeGVVYnBCcU1PZHVxeWVDZmVOR2d0blNlcFVh?=
+ =?utf-8?B?TVZ3LzlZNWZrR0NBLy92ME1QbmMwR1dRSDFEMFByMzN5LzVyN3EycFpIOTZ3?=
+ =?utf-8?B?MWxLYmFjd1N1ZWQ0K3M3Y0JONWpMWlIyNnFNK1RNRWVQdzNPRVFEUlhJWGNl?=
+ =?utf-8?B?WHNWMHM5UHdDTGFwK2VSNVE4d1FCaWxCdkx4ckRKOVRzbVIzZkluajNVVkp6?=
+ =?utf-8?B?SDN0TWhscW02bURVTTQ1T0gvOTFZemxVK0ptT0xDT1JXeEdlMlBxR2pEZG5k?=
+ =?utf-8?B?WDZZbDdZVk5xK1dFeUFIeFhkTXh5dU4xanFRbjFQMzBMN3pPb3NXL0QzME1Y?=
+ =?utf-8?B?S0tOTS9UNmNseitsaTZDTnoyMzhET3pyYlk1dXZvSzlteE02RnlTeWNPZi9n?=
+ =?utf-8?B?UlQ4cC8rL1hxM25LcldTM1NOWHlNSzZRZ2NWaG5YK2dIQTFpNUNPSmJNQ0RD?=
+ =?utf-8?B?ZWJ2NHkwT1V4Z2JWSHpqNFlsL1pJVnZ5UHR1VHRBUEFHSldaQkQzSnJmY3Jh?=
+ =?utf-8?B?UHlVUkVsNVFuaEdQS1NrVGR6RTgrUWQ0eTIwYXd2VmdFL1dCNEpiQkNTY3Nr?=
+ =?utf-8?B?NzI0N2J1b29pdnh2eFI0aHplNWgxZzMwU1UrWHJ0bGt4TjhIem52NGRXYThB?=
+ =?utf-8?B?ZnFFa05JSlFSZFYxc0h2ZlRyNkd1eFlZQ2xSakdnbnpVeFp3MVNyWElkdFUr?=
+ =?utf-8?B?b3pIc0c5VVp4bWJpTlZ3Tzl1MkJnOHlXVm9mWEpUMkpVZnhDUmFnblY3WTFu?=
+ =?utf-8?B?eFl5K2JTMkZaeTdEaEQzT21XemhxdWhscGJYN051eElJcnkxZ1FBOUJ0ZlZZ?=
+ =?utf-8?B?SXo0SjZmZStjTzdwb0pzSkk0UDI5Ni93SG1QcERaWWNldEZrbTBUbDdaYXhq?=
+ =?utf-8?B?OUpWY29RMi9nSXhreE1DbGhOdDI4Vzc5d1NlQnpMWW1zUnB1Qmg5NlJWOThK?=
+ =?utf-8?B?Rk5UQWhWMGxrYjFZNVNjbTE2Ym12QzBzK3MxSjU1UTVJOTA0U04vTmVtNllE?=
+ =?utf-8?B?U0Y4aXlCWHhuK0QvbElwMC9zaGlaZVFHTzNnTmd6cVk0VEg4M0d5c1ZWMUNW?=
+ =?utf-8?B?ak1pS3dhbHlHQ3RzWXVQQ0Z3Z2JHQXgyQmxRVGJLQ3hSYWVvRHJVMnJ6MjVa?=
+ =?utf-8?B?c0M2TDB4VEM0VXhoZ1BzVVBxdi9ZRjlmRHNrd0hmN3ZDaWNoYXdtMTVTWGI0?=
+ =?utf-8?B?WWxKdmJLMW5ZRmQ5eVBFZmRINWVHZVdoNytLa0NIVFBWSnpGWGx0VG01MGVm?=
+ =?utf-8?B?Z0h0V2NUcXdnclFTNXJzYnlLUzBkV2diblYvbUszTkRRZGpmV0pDQkF2UzlQ?=
+ =?utf-8?B?VkRFODJwYTBwdWNCZ1Q3TzE4MGJpZzNpZUt6dVlQM09EbGE2em81Mldsa0E5?=
+ =?utf-8?B?V1djY2hvQ0R0TXpmY0g0eUhleXlCU2gwbG9zc1hOOW1jaUYrWkZZWDUrWkhk?=
+ =?utf-8?B?N3gwc2Z3dkZtRjhYKyt2dUs0b0NueHhkQ2pYekc3ci9HY1czcWdPU3ErZzdQ?=
+ =?utf-8?B?alJ6SXB1S1pTWkhvZXFYdlgyNURjb0xaSElOQXhDOEhDeSttaE9GVUVtWVJV?=
+ =?utf-8?B?NlcrOFNZeW96RnNWVy9nMUZxK3FEa2liM3o4SDF3d0tuYkdGNlROVCtNYkxQ?=
+ =?utf-8?B?SlAzNFZJd29EYXJYak0vYlJYbzU4MDZvK3JpaG1NbHpGcXIybnptUGtKNkl6?=
+ =?utf-8?B?TnZ5MkVsZ2p6SzdWaWFkS1lWWU5OMzNwOFBud0tqTjV5Q0tXMko3clVRSWpZ?=
+ =?utf-8?B?QmhzZWpHMU1yN05vT2oxbWNLTzJ3ekZWWklIL3NheWVsaStucGswRFgyNVN1?=
+ =?utf-8?B?ejVZT1NEVENQKzQ1ZTBlUDByVWlKMVVSRlNjd1F0bWNtODBjWnlQUVBRUnhu?=
+ =?utf-8?B?aTJuVkN0L1VrUFlvZHNzaFlVSnZqUjBsVFdpZlRsNHVkNzlGNTNqaEVOeTZN?=
+ =?utf-8?B?TC9ESDFMbEcvNVdDVUI5OEhzZlVHd3RXWnNjTzBhVGV4bHRMamFpdW5zZktZ?=
+ =?utf-8?B?ZWNOMHVZVmxkR0JEUmxYWkkrNVBNN084NEZJNnpFNlJtUE5hVEtacEdrc0lE?=
+ =?utf-8?B?Vm4zNlRwR2NJVWEza0E1WDRjME85RWVxZzhlZFRuSWd2bkdKODR6Vkx2UkUy?=
+ =?utf-8?Q?wUzQAtO3/VVP3QmOAh?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c5cbe5f5-a06f-4643-e2bb-08df5bf2b0a3
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:03:21.6080 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TqFnVYFR3bbis+85qdWupxwP6nOKrXXhQE009SYM419O1JfulOx2lLg05ifZrzJW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB807852
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,175 +178,88 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/xe/gsc: stale proxy.init_failed after gsc_upload()
-  failure
-- [Medium] drm/xe/gsc: 1s proxy poll in xe_gsc_stop_prepare() during
-  post-S3 reload
-- [Medium] drm/xe/gsc: lockless race between gsc_work() and
-  xe_gsc_load_start()
-- [Medium] drm/xe/gsc: post-S3 reload clears fw error during PXP
-  readiness query
---
+On 16 Dec 2026, at 22:20, Muchun Song wrote:
 
-commit fee5c2fe1f9e70af15e4fc8c3c44aeed95706aae
-Author: Ward Vandewege <ward@jhvc.com>
+>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
+>>
+>> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
+>
+> Hi Zi Yan,
+>
+> I'd like to understand the semantics of the PG_folio page flag, both
+> currently and in the future.
+>
+> Judging by its name, my impression is that it marks whether a page (or
+> a contiguous memory block) is part of a folio. I understand that's not
+> what it does today — it seems more narrowly scoped. Is the intent that
+> it will become a general "this page belongs to a folio" marker in the
+> future, or will it remain a specialized flag for a specific subset of
+> folios?
 
-drm/xe/gsc: reload GSC FW after S3 when proxy init failed
+I want to clarify the definition of “folio” first. folio was added by
+willy to represent a chunk of memory managed as a whole (order-0 or
+compound pages), but as willy converted more and more struct page,
+we discovered that the initial definition of folio is too broad and
+wanted to limit it to only rmappable memory, i.e., anonymous memory
+and pagecache memory and give other kinds of folio different names.
+More details can be found at: https://kernelnewbies.org/MatthewWilcox/Memdescs.
 
-This commit tracks GSC proxy initialization failure separately in
-gsc->proxy.init_failed so xe_gsc_load_start() can reload GSC firmware after
-ACPI S3 resets the hardware, while skipping proxy initialization on
-subsequent reloads.
+To answer your question, PG_folio is going to identify rmappable memory
+only. For other types of pages, we are planning to have different
+structs for them. For example, we already have struct slab and
+struct ptdesc, where the former can be a compound page. There will be
+more struct page types coming.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-> index 8edb8cee3cbd8..a59a672aba794 100644
-> --- a/drivers/gpu/drm/xe/xe_gsc.c
-> +++ b/drivers/gpu/drm/xe/xe_gsc.c
+>
+>> "mm/page-flags: remove PG_private") to identify pages belonging to
+>> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
+>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+>>
+>> It is on top of mm-next-2026-12-16.
+>>
+>> It is almost the end of the year, but I would like to push this out, so
+>> that people are aware of the fundamental changes in MM.
+>>
+>> Happy New Year! :)
+>>
+>> Background and design
+>> =====================
+>>
+>> User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
+>> reverse-mapping walks; calling into rmap only maintains mapcount,
+>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+>> rmappable-folio invariants in rmap (see the TODO in
+>> __folio_rmap_sanity_checks() in the base tree).
+>>
+>> For ordinary buddy-allocated folios, PG_folio is set at allocation time in
+>> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
+>
+> This is really frustrating. HugeTLB is getting singled out for special
+> treatment again. I haven't looked deeply into the code implementation, so
+> I just wanted to ask: can't we really unify this?
 
-[ ... ]
+It is the other way around. HugeTLB has its own code path in rmap code,
+that is why it does not get PG_folio. HugeTLB even does not have
+PG_large_rmappable set in current code base, so a lot more effort will
+be required to bring PG_folio, which can be seen as PG_rmappable for
+any order, to hugetlb.
 
-> @@ -299,9 +307,17 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
->  	if (xe_huc_is_authenticated(&gt->uc.huc, XE_HUC_AUTH_VIA_GUC))
->  		xe_huc_auth(&gt->uc.huc, XE_HUC_AUTH_VIA_GSC);
-> =20
-> +	if (gsc->proxy.init_failed) {
-> +		xe_gt_info(gt,
-> +			   "GSC FW reloaded without proxy (previous proxy init failed)\n");
-> +		return -ENODEV;
-> +	}
-> +
->  	ret =3D xe_gsc_proxy_start(gsc);
-> -	if (ret)
-> +	if (ret) {
-> +		gsc->proxy.init_failed =3D true;
->  		return ret;
-> +	}
-> =20
->  	xe_gt_dbg(gt, "GSC proxy init completed\n");
+There were discussions on removing hugetlb special code and merging hugetlb
+into core-mm, but none got into real code changes. Adding PG_folio
+to hugetlb in current code base would add more !folio_test_hugetlb()
+checks in core-mm.
 
-[Severity: Medium]
-Can gsc->proxy.init_failed stay stale if a post-S3 gsc_upload() fails?
+Why do you want hugetlb to get PG_folio?
 
-Once proxy init fails on boot, gsc->proxy.init_failed remains true.  If a
-subsequent post-S3 reload fails earlier in gsc_upload_and_init() when
-gsc_upload() returns an error (such as a timeout in gsc_fw_wait()),
-gsc_work() sets gsc->fw back to XE_UC_FIRMWARE_LOAD_FAIL without clearing
-gsc->proxy.init_failed.
 
-When that failed upload leaves GSC in reset, every later xe_gsc_load_start()
-on GT reset or S3 resume treats it as a proxy-only failure and retries
-gsc_upload() repeatedly, incurring repeated timeout cycles and breaking the
-rule from 2160f6f6e3cf ("drm/xe/gsc: Do not attempt to load the GSC multiple
-times").  Clearing gsc->proxy.init_failed when gsc_upload() fails with
-ret !=3D -EEXIST would keep retries limited to proxy-only failures.
-
-[ ... ]
-
-> @@ -518,15 +534,19 @@ void xe_gsc_load_start(struct xe_gsc *gsc)
->  		return;
-> =20
->  	/*
-> -	 * The GSC HW is only reset by driver FLR or D3cold entry. We don't
-> -	 * support the former at runtime, while the latter is only supported on
-> -	 * DGFX, for which we don't support GSC. Therefore, if GSC failed to
-> -	 * load previously there is no need to try again because the HW is
-> -	 * stuck in the error state.
-> +	 * On iGPUs, the GSC HW survives GT resets and D3hot, and at runtime is
-> +	 * only reset by driver FLR or ACPI S3 (D3cold is only supported on DGF=
-X,
-> +	 * for which we don't support GSC). If GSC failed to load previously,
-> +	 * only retry when it failed solely at proxy init and the HW is back in
-> +	 * reset (e.g., after S3 resume) so media GT can re-enter MC6.
->  	 */
->  	xe_assert(xe, !IS_DGFX(xe));
-> -	if (xe_uc_fw_is_in_error_state(&gsc->fw))
-> -		return;
-> +	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
-> +		if (!gsc->proxy.init_failed || !gsc_fw_is_in_reset(gt))
-> +			return;
-> +
-> +		xe_uc_fw_sanitize(&gsc->fw);
-> +	}
-
-[Severity: Medium]
-Will a GT reset during the post-S3 reload window stall xe_gsc_stop_prepare()
-for a full second?
-
-Calling xe_uc_fw_sanitize(&gsc->fw) moves gsc->fw out of error state while
-gsc_work() runs asynchronously, even though gsc_upload_and_init() will skip
-xe_gsc_proxy_start() because gsc->proxy.init_failed is true.  If
-gt_reset_worker() runs xe_uc_stop_prepare() -> xe_gsc_stop_prepare() before
-gsc_work() restores XE_UC_FIRMWARE_LOAD_FAIL, xe_gsc_stop_prepare() calls
-xe_gsc_wait_for_proxy_init_done(gsc).
-
-Because proxy init is never started, HECI1_FWSTS1_PROXY_STATE_NORMAL is
-never reached, so gt_reset_worker() stalls for the 1-second timeout while
-holding XE_FORCEWAKE_ALL and logs a spurious error.  Waiting on
-gsc_fw_wait(gt) instead when gsc->proxy.init_failed is true would avoid the
-timeout.
-
-[Severity: Medium]
-Does clearing gsc->fw out of error state here transiently break the
-drm_xe_query_pxp_status UAPI contract after S3 resume?
-
-While gsc_work() is queued or running gsc_upload() and xe_huc_auth(),
-gsc->fw.status is XE_UC_FIRMWARE_LOADABLE or XE_UC_FIRMWARE_TRANSFERRED.
-xe_pxp_get_readiness_status() only checks
-xe_uc_fw_status_to_error(pxp->gt->uc.gsc.fw.status) and does not check
-gsc->proxy.init_failed, so DRM_XE_DEVICE_QUERY_PXP_STATUS flips from -EIO
-back to 0 ("PXP init still in progress") and pxp_start() returns -EBUSY.
-
-The UAPI documents that -EIO means PXP will never be enabled and status 0
-only occurs shortly after driver load.  Checking gsc->proxy.init_failed in
-xe_pxp_get_readiness_status() would keep -EIO consistent across S3 resume.
-
-> =20
->  	/* GSC FW survives GT reset and D3Hot */
->  	if (gsc_fw_is_loaded(gt)) {
-
-[Severity: Medium]
-Could a concurrent GT reset race with gsc_work() here and clobber
-XE_UC_FIRMWARE_LOAD_FAIL back to XE_UC_FIRMWARE_TRANSFERRED?
-
-gt_reset_worker() on gt->ordered_wq calls do_gt_restart() ->
-xe_uc_load_hw() -> xe_gsc_load_start() without flushing gsc->work on
-gsc->wq or holding a shared lock:
-
-CPU0 (gsc->wq)                   CPU1 (gt->ordered_wq)
-gsc_work()
-  gsc_upload_and_init()
-    gsc_upload()
-    set status =3D TRANSFERRED
-                                 gt_reset_worker()
-                                   ...
-                                   xe_gsc_load_start()
-                                     fw_is_in_error_state() -> false
-    if (proxy.init_failed)
-      return -ENODEV;
-  set status =3D LOAD_FAIL
-                                     gsc_fw_is_loaded() -> true
-                                     set status =3D TRANSFERRED
-                                       <-- clobbers LOAD_FAIL
-
-Once gsc->fw is stuck in XE_UC_FIRMWARE_TRANSFERRED after gsc_work() exits,
-xe_pxp_get_readiness_status() returns 0 instead of -EIO indefinitely and
-every subsequent GT reset stalls for 1 second in xe_gsc_stop_prepare().
-
-Separately, gsc->proxy.init_failed and gsc->fw.__status are read and
-written locklessly without ordering between gsc->wq and gt->ordered_wq,
-causing a data race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217033918.7234=
--1-ward@jhvc.com?part=3D1
+Best Regards,
+Yan, Zi
