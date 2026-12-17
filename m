@@ -2,88 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A80606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5673606A321
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:33:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Ccydl3xD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j/xrOyUw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A397710E463;
-	Thu, 17 Dec 2026 05:29:36 +0000 (UTC)
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
- [91.207.212.86])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 14CAB10FB72;
- Thu, 17 Dec 2026 05:29:08 +0000 (UTC)
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
- by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6BH4Baq5848309; Thu, 17 Dec 2026 05:28:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=Z
- ME5bigPB/TZBO0xPEYGyJhw6ZDA9+BECf7pXGMDMMM=; b=Ccydl3xDHv01pmwO3
- T3ZbDCE0Ekmte+EfsVOddozE9kRAytfKkLes7sT6xBUd/Pzczj4XyspiTvcjgVzZ
- oPBJ/IY8hdCw1mnEHAJev/JN941ucBzadKzYW52OnmkPEsuw9SWmFsCLjaVqxqiI
- Br5fVVkIPOWuB1GIP5HPyIQ6KeLGdbO/ZHoSXqThveFDpyQaf80kvKQKU7ZkkoP3
- dkY7gXlgNL/nFrqHMy9IZCmvnavccgiHq6ELFfc1SuBFkqmlGludpto0PMm8qR7L
- 7O84ExCTohU29E90kHJLGw07pLjHkaXIwOmZt6a8b6htid3swMX+CH46w8sx8oFN
- KVgJw==
-Received: from hhmail01.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwkx4e-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Thu, 17 Dec 2026 05:28:58 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 05:28:56 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Thu, 17 Dec 2026 07:28:36 +0200
-Subject: [PATCH v7 5/6] drm/imagination: Generalize FW segment loading
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E75110E010;
+	Thu, 17 Dec 2026 05:33:11 +0000 (UTC)
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com
+ [209.85.216.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2AFED10E053
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:33:05 +0000 (UTC)
+Received: by mail-pj1-f46.google.com with SMTP id
+ 98e67ed59e1d1-3b51284667cso12567a91.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 21:33:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797485585; x=1798090385; darn=lists.freedesktop.org;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Xxu3wYVo3gi/JdcsCevTmbKljgFhn75WSHrOdAZMyIs=;
+ b=j/xrOyUwlmjBRxCrgDffj37BCu0adKQUtBxcEJPz5zWkX+EKADOXuu1HQ8FhzD+YxX
+ ff5LrXtZxrHP3yfOhzNn8KQNFNWodi1+82zmfY2FgTnSp1SfJ8YKYPlzkjdb3MWMzn8h
+ CJUrRGoXQEfF/ribFy7Prev28uwEAc6rGYna+pAPzaXdqax4CUsVXlx9ZwNdFVfWDlnu
+ kWM0DgzysDNS05MVshdrRXRructDiVvaObUOipepFY2/ADfjBRzRAxYTqqI/yBsf9o7p
+ zRWhHLUC29IvQc2sMizYCMH8SduNszg/crnjzwdyF9O4DcR2qVxgwR7zZSMxWKiuoVNP
+ oCZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797485585; x=1798090385;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Xxu3wYVo3gi/JdcsCevTmbKljgFhn75WSHrOdAZMyIs=;
+ b=1YznDUTWeBZfIcCq8Avs48L0GeaR9A3LH/H0t+GgGF5NaY/Ul5Yd94xyXJWwhrRMuW
+ GBrfv1JqyFFdol/tzuePAIz5+kQ+cUcLn9Rck01NtgRDGt3wRmfCKm7pstrnJZrWrGfB
+ moHSq3FmdGuaN0zC+36+lNW4LXdPFBrWrpKm85kJdzHAW8VY+AZ6/WnM8wAuyDlgBq1b
+ ReDURr5zCgkCLCU+8jpQRx5ridp5LJwgnpeXGPL4DyGuOm/A6+diJJTNVSLROCjG2Nha
+ YTh5AFN8ZsEhX9WgsodSrL3KpcVKAUVnQHdLpJfZVfc1mRZOyo03Ofvr+YNZsKCsuqtT
+ G+jw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGqQf4g+eudOLllUSytC/WW5avd1/1MP0ejvaZiPJfRY6laPP/j7uWdjAG2vo2fZVle4WRaLh1G7oU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEcUTDHmehjd1cr0nWxDZbvTbx0egnwsRCjLUSO83SwQQvXKnco
+ F1mBuV1tbXHHZw+JYFnsiB3s8TRa7RtyI20EUmbhoblBihJY9NWIIpYVwkOEKRz2
+X-Gm-Gg: AZFdTZdkt8CTKZ4h+rCdGdMZbLxWl6UsaOpQtj+14cLtKXj4jj2wZ14PMNrbUZiOVi6
+ Ao4LKLgbc+lViJGv4f0l4YdbpduwkwCh09uf4JeOTuwOnGERX2o8KPL39ZouDI/1xMG5tUEQHN1
+ FYJ6l+etXlzLD0eHkW2yDMioLySYGulGbo2Xh9OHPnJUPXu2rt6UOWu7rSlxbC/VnzpOcrKFT2B
+ ovqXe3k4Dj0Ntb0pV2Uv6HZQ722edE6a5pbQG9372yzXnpIP2VrruQWSdz7clwVnkcwire+CVhi
+ 715IXw46dSy1YSe9K6VMsY0ECkrD+7mgorziQueGj0GoeztjwtJXvgkiExPmGoPjf3WqwF4UgQ5
+ +HgG6u5vJRr/uySHO23sUUkkb/pOG4zhsxfj46z/RXkPzve9Xp95+a6ZZ/aydnsMA+jIsW+y08V
+ 2CsWvOURAkOvZNo3iGIqZm8GxzDYuKmouzTAdslgJ1z2K+oUGYaAOCXyr02HyTbCy8N3lubz22o
+ F5YkxAMi9coZvXF91PB1ABwKOlvK/DjJe7OreRZBMbRJ3R8ag4icHSxTh83uKEy2t1kVd2jdRNr
+ 2DhqrOZG8QqrmurYtQZ/WhlwUnX0nGB648Fjw//+lQF36/Djh2iWUwS8FmQ3Cmk1Vl/iQm4=
+X-Received: by 2002:a17:90b:52cf:b0:3b8:adae:e1d2 with SMTP id
+ 98e67ed59e1d1-3b970165039mr825433a91.4.1797485584340; 
+ Wed, 16 Dec 2026 21:33:04 -0800 (PST)
+Received: from [169.254.0.1] ([159.226.94.124])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b96e788d9asm1236917a91.16.2026.12.16.21.33.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 21:33:03 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ Christian König <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/amdgpu/userq: revalidate userptr BOs from individual VM
+ list on restore
+Date: Thu, 17 Dec 2026 13:33:00 +0800
+Message-ID: <179748558063.92748.11984445384620247673@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261217-b4-commonize-fw-segment-loading-v7-5-c114f4b61724@imgtec.com>
-References: <20261217-b4-commonize-fw-segment-loading-v7-0-c114f4b61724@imgtec.com>
-In-Reply-To: <20261217-b4-commonize-fw-segment-loading-v7-0-c114f4b61724@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
- <luigi.santivetti@imgtec.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <linux-hardening@vger.kernel.org>, Alexandru Dadu
- <alexandru.dadu@imgtec.com>, Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485328; l=34917;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=GbQ3ai1mak36VgFz3h1rXu85GRCDJQW+5WKF9+JSSNQ=;
- b=BJ2U0UYakfoUsrtpeWcKh6nv2JHFdrqoVMYYBemmuD5mTWKFj9n4tV2za0VTc3R0abAh1W9ol
- FXZ+C08GWMGA6m677WR485n7sGc5SytfuO4dPjBcPCRpZV0qvuPFWap
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b23731a cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=TiqXqhx0olkZ1tBPAPwA:9 a=5e2WyIOXw8PF6d9t:21
- a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-ORIG-GUID: wKbWpDk43GVzx-8CDFS12HUoQNedfiGR
-X-Proofpoint-GUID: wKbWpDk43GVzx-8CDFS12HUoQNedfiGR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMSBTYWx0ZWRfXxdloXl5yOZeg
- dZaRaOkZVmTVLO1E5gZqIYf70mazzFHq5XDO0uxfoOtSMZexEMucARFSbeiv/WTZRgFw6qjwyHb
- rGg8dBnSBjMdh5uqjIVHDDaTJ18LvXTDogffQj2oGmrU9N34sqLS0zeq8dQyPPB7Bd3ZsbPNEyV
- /NtHEEc3fRjvSReHykqViWf/Mq3dlwlg5Z/eUbrfBcZHtj2hSwjssQ7sQoi8W5ZwmoI00xciRV4
- c2ExxLL/gOpjbSWTdoyen645fongg6/MiOLD2h6mzHEEHS0ZiWkd2EgYj0lky52cFaaGBLU5+gA
- yf+gg7S5yEx6Yed0Cil9exvNw1ANoppxcWFIA7bgxE7f+JS0YfGVDjVrrGMAhhvBJrNEZOVoJDi
- 8wTd0A/SBDFxD71pj6yeWM1gI7EUIBIlA7uL3N2dQrJi0kfVH4hEkWn1gBGW7xNMrRwp5lrs7wg
- tepthyYNa5JAp32jv3w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMSBTYWx0ZWRfX0VEKLFhcJOfj
- OGQsSYKgivQ1lG2kQ5pI4LIhoOYdg+5Ecw9n1UVsshoK0RDhh5MSvVEptCVic004fAUmLi0MGK0
- mETFn+BjY/0n3MM2vQN6wzAk9x2dHWQ=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,917 +83,145 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Coster <matt.coster@imgtec.com>
+Commit 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
+switched the userptr revalidation and page-table fence wait loops in
+amdgpu_userq_vm_validate_and_restore_queue() from vm->done to
+vm->always_valid.idle.
 
-There are currently (up to) four firmware segments loaded from the file,
-mostly in the same way. To reduce duplication (and make it less
-error-prone to add support for new segments), replace all that with a
-descriptor table and iterate over the segments everywhere instead of
-copy-pasting things every time.
+Because userptr BOs are created with private reservation objects,
+their bo_va entries live on vm->individual.*, never vm->always_valid.*.
+As a result:
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+- amdgpu_userq_bo_validate() updates userptr BOs with clear=false,
+  leaving stale PTEs valid instead of clearing them before re-faulting.
+- amdgpu_userq_vm_validate_and_restore_queue() never sees any userptr
+  BOs on vm->always_valid.idle, skipping amdgpu_ttm_tt_get_user_pages(),
+  PTE updates, and dma_fence_wait(bo_va->last_pt_update, false).
+
+Clear stale PTEs on userptr BOs in amdgpu_userq_bo_validate(), update
+userptr PTEs after re-binding pages, and walk locked objects in &exec
+for both userptr revalidation and individual last_pt_update waits while
+skipping always_valid BOs and the root page directory.
+
+Fixes: 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_fw.c       | 339 ++++++++++++-----------------
- drivers/gpu/drm/imagination/pvr_fw.h       |  75 ++-----
- drivers/gpu/drm/imagination/pvr_fw_meta.c  |  58 +++--
- drivers/gpu/drm/imagination/pvr_fw_mips.c  |  23 +-
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |  41 ++--
- drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
- 6 files changed, 217 insertions(+), 336 deletions(-)
+Notes:
+- Compile-tested drivers/gpu/drm/amd/amdgpu/amdgpu_userq.o (x86_64, W=1)
+  with CONFIG_DRM_AMDGPU_USERPTR=y; not hardware-tested on GFX11/GFX12.
+- Found by static code inspection with AI-assisted review; all changes
+  were reviewed and verified by the author.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index 180b7f28ea43..694764de0ecf 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -54,40 +54,30 @@ pvr_fw_get_section_desc(struct pvr_device *pvr_dev, enum pvr_fw_section_name sec
- 	return NULL;
- }
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 47 +++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 37 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+index 783459f..073241c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -1076,6 +1076,15 @@ amdgpu_userq_bo_validate(struct amdgpu_device *adev, struct drm_exec *exec,
+ 		if (unlikely(ret))
+ 			return ret;
  
-+struct pvr_fw_segment_desc {
-+	const char *name;
-+	bool required;
-+	void *(*create_and_map)(struct pvr_device *pvr_dev,
-+				struct pvr_fw_segment *segment,
-+				u32 fixed_data_addr);
-+};
++		if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm)) {
++			ret = amdgpu_vm_bo_update(adev, bo_va, true);
++			if (ret)
++				return ret;
 +
- static void
- layout_get_sizes(struct pvr_device *pvr_dev)
- {
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
- 
--	fw_mem->code_alloc_size = 0;
--	fw_mem->data_alloc_size = 0;
--	fw_mem->core_code_alloc_size = 0;
--	fw_mem->core_data_alloc_size = 0;
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++)
-+		fw_mem->segments[seg].size = 0;
- 
- 	/* Extract section sizes from FW layout table. */
--	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
--		switch (desc->segment) {
--		case PVR_FW_SEGMENT_CODE:
--			fw_mem->code_alloc_size += desc->size;
--			break;
--		case PVR_FW_SEGMENT_DATA:
--			fw_mem->data_alloc_size += desc->size;
--			break;
--		case PVR_FW_SEGMENT_CORE_CODE:
--			fw_mem->core_code_alloc_size += desc->size;
--			break;
--		case PVR_FW_SEGMENT_CORE_DATA:
--			fw_mem->core_data_alloc_size += desc->size;
--			break;
--		default:
--			break;
--		}
--	}
-+	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc)
-+		fw_mem->segments[desc->segment].size += desc->size;
- }
- 
- int
--pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size, void *fw_code_ptr,
--			void *fw_data_ptr, void *fw_core_code_ptr, void *fw_core_data_ptr,
-+pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size,
-+			const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
- 			void **host_addr_out)
- {
- 	u32 end_addr;
-@@ -102,26 +92,8 @@ pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size, void *fw
- 
- 		if (addr >= entry_start_addr && addr < entry_end_addr &&
- 		    end_addr > entry_start_addr && end_addr <= entry_end_addr) {
--			switch (desc->segment) {
--			case PVR_FW_SEGMENT_CODE:
--				*host_addr_out = fw_code_ptr;
--				break;
--
--			case PVR_FW_SEGMENT_DATA:
--				*host_addr_out = fw_data_ptr;
--				break;
--
--			case PVR_FW_SEGMENT_CORE_CODE:
--				*host_addr_out = fw_core_code_ptr;
--				break;
-+			*host_addr_out = segments[desc->segment].host_copy;
- 
--			case PVR_FW_SEGMENT_CORE_DATA:
--				*host_addr_out = fw_core_data_ptr;
--				break;
--
--			default:
--				return -EINVAL;
--			}
- 			/* Direct Mem write to mapped memory */
- 			addr -= desc->base_addr;
- 			addr += desc->alloc_offset;
-@@ -210,8 +182,8 @@ fw_sysinit_init(void *cpu_ptr, void *priv)
- 	pvr_fw_object_get_fw_addr(fw_mem->sysdata_obj, &fwif_sysinit->fw_sys_data_fw_addr);
- 	pvr_fw_object_get_fw_addr(fw_mem->gpu_util_fwcb_obj,
- 				  &fwif_sysinit->gpu_util_fw_cb_ctl_fw_addr);
--	if (fw_mem->core_data_obj) {
--		pvr_fw_object_get_fw_addr(fw_mem->core_data_obj,
-+	if (fw_mem->segments[PVR_FW_SEGMENT_CORE_DATA].obj) {
-+		pvr_fw_object_get_fw_addr(fw_mem->segments[PVR_FW_SEGMENT_CORE_DATA].obj,
- 					  &fwif_sysinit->coremem_data_store.fw_addr);
- 	}
- 
-@@ -461,6 +433,76 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
- 	pvr_fw_object_destroy(fw_mem->fwif_connection_ctl_obj);
- }
- 
-+static void *
-+pvr_fw_segment_map_standard(struct pvr_device *pvr_dev, struct pvr_fw_segment *segment,
-+			    __always_unused u32 fixed_data_addr)
-+{
-+	return pvr_fw_object_create_and_map(pvr_dev, segment->size,
-+					    PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
-+					    NULL, NULL,
-+					    &segment->obj);
-+}
-+
-+static void *
-+pvr_fw_segment_map_code(struct pvr_device *pvr_dev, struct pvr_fw_segment *segment,
-+			__always_unused u32 fixed_data_addr)
-+{
-+	/*
-+	 * Code allocation must be at the start of the firmware heap, otherwise
-+	 * firmware processor will be unable to boot.
-+	 *
-+	 * This has the useful side-effect that for every other object in the
-+	 * driver, a firmware address of 0 is invalid.
-+	 */
-+	return pvr_fw_object_create_and_map_offset(pvr_dev, 0, segment->size,
-+						   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
-+						   NULL, NULL,
-+						   &segment->obj);
-+}
-+
-+static void *
-+pvr_fw_segment_map_data(struct pvr_device *pvr_dev, struct pvr_fw_segment *segment,
-+			u32 fixed_data_addr)
-+{
-+	if (pvr_dev->fw_dev.defs->has_fixed_data_addr) {
-+		u32 base_addr = fixed_data_addr & pvr_dev->fw_dev.fw_heap_info.offset_mask;
-+
-+		return pvr_fw_object_create_and_map_offset(pvr_dev, base_addr,
-+							   segment->size,
-+							   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
-+							   NULL, NULL,
-+							   &segment->obj);
-+	}
-+
-+	return pvr_fw_segment_map_standard(pvr_dev, segment, fixed_data_addr);
-+}
-+
-+static const struct pvr_fw_segment_desc pvr_fw_segment_descs[PVR_FW_SEGMENT_COUNT] = {
-+	[PVR_FW_SEGMENT_CODE] = { .name = "code", .required = true,
-+				  .create_and_map = pvr_fw_segment_map_code },
-+	[PVR_FW_SEGMENT_DATA] = { .name = "data", .required = true,
-+				  .create_and_map = pvr_fw_segment_map_data },
-+	[PVR_FW_SEGMENT_CORE_CODE] = { .name = "core_code", .required = false,
-+				       .create_and_map = pvr_fw_segment_map_standard },
-+	[PVR_FW_SEGMENT_CORE_DATA] = { .name = "core_data", .required = false,
-+				       .create_and_map = pvr_fw_segment_map_standard },
-+};
-+
-+static void
-+pvr_fw_destroy_segments(struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
-+{
-+	for (int i = PVR_FW_SEGMENT_COUNT - 1; i >= 0; i--) {
-+		struct pvr_fw_segment *segment = &segments[i];
-+
-+		if (segment->obj)
-+			pvr_fw_object_destroy(segment->obj);
-+		segment->obj = NULL;
-+
-+		kfree(segment->host_copy);
-+		segment->host_copy = NULL;
-+	}
-+}
-+
- /**
-  * pvr_fw_process() - Process firmware image, allocate FW memory and create boot
-  *                    arguments
-@@ -477,11 +519,8 @@ pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
-+	void *host_ptrs[PVR_FW_SEGMENT_COUNT] = { NULL };
- 	const struct pvr_fw_section_desc *private_data;
--	u8 *fw_code_ptr;
--	u8 *fw_data_ptr;
--	u8 *fw_core_code_ptr;
--	u8 *fw_core_data_ptr;
- 	int err;
- 
- 	layout_get_sizes(pvr_dev);
-@@ -491,142 +530,63 @@ pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
- 		return -EINVAL;
- 
- 	/* Allocate and map memory for firmware sections. */
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		const struct pvr_fw_segment_desc *desc = &pvr_fw_segment_descs[seg];
-+		struct pvr_fw_segment *segment = &fw_mem->segments[seg];
-+		void *host_ptr;
-+
-+		if (!segment->size) {
-+			if (desc->required) {
-+				drm_err(drm_dev, "Required FW segment '%s' is empty\n", desc->name);
-+				err = -EINVAL;
-+				goto err_out;
-+			}
- 
--	/*
--	 * Code allocation must be at the start of the firmware heap, otherwise
--	 * firmware processor will be unable to boot.
--	 *
--	 * This has the useful side-effect that for every other object in the
--	 * driver, a firmware address of 0 is invalid.
--	 */
--	fw_code_ptr = pvr_fw_object_create_and_map_offset(pvr_dev, 0, fw_mem->code_alloc_size,
--							  PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--							  NULL, NULL, &fw_mem->code_obj);
--	if (IS_ERR(fw_code_ptr)) {
--		drm_err(drm_dev, "Unable to allocate FW code memory\n");
--		return PTR_ERR(fw_code_ptr);
--	}
--
--	if (pvr_dev->fw_dev.defs->has_fixed_data_addr) {
--		u32 base_addr = private_data->base_addr & pvr_dev->fw_dev.fw_heap_info.offset_mask;
--
--		fw_data_ptr =
--			pvr_fw_object_create_and_map_offset(pvr_dev, base_addr,
--							    fw_mem->data_alloc_size,
--							    PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--							    NULL, NULL, &fw_mem->data_obj);
--	} else {
--		fw_data_ptr = pvr_fw_object_create_and_map(pvr_dev, fw_mem->data_alloc_size,
--							   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--							   NULL, NULL, &fw_mem->data_obj);
--	}
--	if (IS_ERR(fw_data_ptr)) {
--		drm_err(drm_dev, "Unable to allocate FW data memory\n");
--		err = PTR_ERR(fw_data_ptr);
--		goto err_free_fw_code_obj;
--	}
++			spin_lock(&vm->individual_lock);
 +			continue;
 +		}
- 
--	/* Core code and data sections are optional. */
--	if (fw_mem->core_code_alloc_size) {
--		fw_core_code_ptr =
--			pvr_fw_object_create_and_map(pvr_dev, fw_mem->core_code_alloc_size,
--						     PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--						     NULL, NULL, &fw_mem->core_code_obj);
--		if (IS_ERR(fw_core_code_ptr)) {
--			drm_err(drm_dev,
--				"Unable to allocate FW core code memory\n");
--			err = PTR_ERR(fw_core_code_ptr);
--			goto err_free_fw_data_obj;
-+		segment->host_copy = kzalloc(segment->size, GFP_KERNEL);
-+		if (!segment->host_copy) {
-+			err = -ENOMEM;
-+			goto err_out;
++
+ 		amdgpu_bo_placement_from_domain(bo, bo->allowed_domains);
+ 		ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
+ 		if (ret)
+@@ -1106,6 +1115,7 @@ amdgpu_userq_vm_validate_and_restore_queue(struct amdgpu_userq_mgr *uq_mgr)
+ 	unsigned long key, tmp_key;
+ 	struct amdgpu_bo_va *bo_va;
+ 	struct amdgpu_usermode_queue *queue;
++	struct drm_gem_object *obj;
+ 	struct amdgpu_bo *bo;
+ 	struct drm_exec exec;
+ 	struct xarray xa;
+@@ -1178,6 +1188,13 @@ retry_lock:
+ 	if (invalidated) {
+ 		xa_for_each(&xa, tmp_key, range) {
+ 			bo = range->bo;
++			bo_va = amdgpu_vm_bo_find(vm, bo);
++			if (!bo_va) {
++				xa_erase(&xa, tmp_key);
++				amdgpu_hmm_range_free(range);
++				continue;
++			}
++
+ 			amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_CPU);
+ 			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
+ 			if (ret)
+@@ -1189,6 +1206,10 @@ retry_lock:
+ 			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
+ 			if (ret)
+ 				goto unlock_all;
++
++			ret = amdgpu_vm_bo_update(adev, bo_va, false);
++			if (ret)
++				goto unlock_all;
  		}
--	} else {
--		fw_core_code_ptr = NULL;
--	}
- 
--	if (fw_mem->core_data_alloc_size) {
--		fw_core_data_ptr =
--			pvr_fw_object_create_and_map(pvr_dev, fw_mem->core_data_alloc_size,
--						     PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
--						     NULL, NULL, &fw_mem->core_data_obj);
--		if (IS_ERR(fw_core_data_ptr)) {
--			drm_err(drm_dev,
--				"Unable to allocate FW core data memory\n");
--			err = PTR_ERR(fw_core_data_ptr);
--			goto err_free_fw_core_code_obj;
-+		host_ptr = desc->create_and_map(pvr_dev, segment, private_data->base_addr);
-+		if (IS_ERR(host_ptr)) {
-+			drm_err(drm_dev, "Failed to allocate FW memory for segment '%s'\n",
-+				desc->name);
-+			err = PTR_ERR(host_ptr);
-+			goto err_out;
- 		}
--	} else {
--		fw_core_data_ptr = NULL;
--	}
- 
--	fw_mem->code = kzalloc(fw_mem->code_alloc_size, GFP_KERNEL);
--	fw_mem->data = kzalloc(fw_mem->data_alloc_size, GFP_KERNEL);
--	if (fw_mem->core_code_alloc_size)
--		fw_mem->core_code = kzalloc(fw_mem->core_code_alloc_size, GFP_KERNEL);
--	if (fw_mem->core_data_alloc_size)
--		fw_mem->core_data = kzalloc(fw_mem->core_data_alloc_size, GFP_KERNEL);
--
--	if (!fw_mem->code || !fw_mem->data ||
--	    (!fw_mem->core_code && fw_mem->core_code_alloc_size) ||
--	    (!fw_mem->core_data && fw_mem->core_data_alloc_size)) {
--		err = -ENOMEM;
--		goto err_free_kdata;
-+		host_ptrs[seg] = host_ptr;
+ 		invalidated = false;
  	}
+@@ -1209,11 +1230,8 @@ retry_lock:
  
--	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware,
--					       fw_mem->code, fw_mem->data, fw_mem->core_code,
--					       fw_mem->core_data, fw_mem->core_code_alloc_size);
+ 	key = 0;
+ 	/* Validate User Ptr BOs */
+-	list_for_each_entry(bo_va, &vm->always_valid.idle, base.vm_status) {
+-		bo = bo_va->base.bo;
+-		if (!bo)
+-			continue;
 -
-+	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware, fw_mem->segments);
- 	if (err)
--		goto err_free_kdata;
--
--	memcpy(fw_code_ptr, fw_mem->code, fw_mem->code_alloc_size);
--	memcpy(fw_data_ptr, fw_mem->data, fw_mem->data_alloc_size);
--	if (fw_mem->core_code)
--		memcpy(fw_core_code_ptr, fw_mem->core_code, fw_mem->core_code_alloc_size);
--	if (fw_mem->core_data)
--		memcpy(fw_core_data_ptr, fw_mem->core_data, fw_mem->core_data_alloc_size);
--
--	/* We're finished with the firmware section memory on the CPU, unmap. */
--	if (fw_core_data_ptr) {
--		pvr_fw_object_vunmap(fw_mem->core_data_obj);
--		fw_core_data_ptr = NULL;
--	}
--	if (fw_core_code_ptr) {
--		pvr_fw_object_vunmap(fw_mem->core_code_obj);
--		fw_core_code_ptr = NULL;
-+		goto err_out;
-+
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		const struct pvr_fw_segment *segment = &fw_mem->segments[seg];
-+
-+		if (!segment->obj)
-+			continue;
-+
-+		memcpy(host_ptrs[seg], segment->host_copy, segment->size);
-+
-+		host_ptrs[seg] = NULL;
-+		pvr_fw_object_vunmap(segment->obj);
- 	}
--	pvr_fw_object_vunmap(fw_mem->data_obj);
--	fw_data_ptr = NULL;
--	pvr_fw_object_vunmap(fw_mem->code_obj);
--	fw_code_ptr = NULL;
- 
- 	return 0;
- 
--err_free_kdata:
--	kfree(fw_mem->core_data);
--	kfree(fw_mem->core_code);
--	kfree(fw_mem->data);
--	kfree(fw_mem->code);
--
--	if (fw_core_data_ptr)
--		pvr_fw_object_vunmap(fw_mem->core_data_obj);
--	if (fw_mem->core_data_obj)
--		pvr_fw_object_destroy(fw_mem->core_data_obj);
--
--err_free_fw_core_code_obj:
--	if (fw_core_code_ptr)
--		pvr_fw_object_vunmap(fw_mem->core_code_obj);
--	if (fw_mem->core_code_obj)
--		pvr_fw_object_destroy(fw_mem->core_code_obj);
--
--err_free_fw_data_obj:
--	if (fw_data_ptr)
--		pvr_fw_object_vunmap(fw_mem->data_obj);
--	pvr_fw_object_destroy(fw_mem->data_obj);
--
--err_free_fw_code_obj:
--	if (fw_code_ptr)
--		pvr_fw_object_vunmap(fw_mem->code_obj);
--	pvr_fw_object_destroy(fw_mem->code_obj);
-+err_out:
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		if (host_ptrs[seg])
-+			pvr_fw_object_vunmap(fw_mem->segments[seg].obj);
-+	}
-+
-+	pvr_fw_destroy_segments(fw_mem->segments);
- 
- 	return err;
- }
-@@ -652,24 +612,13 @@ pvr_fw_reinit_code_data(struct pvr_device *pvr_dev)
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
- 	int err;
- 
--	err = pvr_copy_to_fw(fw_mem->code_obj, fw_mem->code, fw_mem->code_alloc_size);
--	if (err)
--		return err;
--
--	err = pvr_copy_to_fw(fw_mem->data_obj, fw_mem->data, fw_mem->data_alloc_size);
--	if (err)
--		return err;
-+	for (int seg = 0; seg < PVR_FW_SEGMENT_COUNT; seg++) {
-+		auto segment = &fw_mem->segments[seg];
- 
--	if (fw_mem->core_code) {
--		err = pvr_copy_to_fw(fw_mem->core_code_obj, fw_mem->core_code,
--				     fw_mem->core_code_alloc_size);
--		if (err)
--			return err;
--	}
-+		if (!segment->obj)
-+			continue;
- 
--	if (fw_mem->core_data) {
--		err = pvr_copy_to_fw(fw_mem->core_data_obj, fw_mem->core_data,
--				     fw_mem->core_data_alloc_size);
-+		err = pvr_copy_to_fw(segment->obj, segment->host_copy, segment->size);
- 		if (err)
- 			return err;
- 	}
-@@ -680,19 +629,7 @@ pvr_fw_reinit_code_data(struct pvr_device *pvr_dev)
- static void
- pvr_fw_cleanup(struct pvr_device *pvr_dev)
- {
--	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
--
--	kfree(fw_mem->core_data);
--	kfree(fw_mem->core_code);
--	kfree(fw_mem->data);
--	kfree(fw_mem->code);
--
--	if (fw_mem->core_code_obj)
--		pvr_fw_object_destroy(fw_mem->core_code_obj);
--	if (fw_mem->core_data_obj)
--		pvr_fw_object_destroy(fw_mem->core_data_obj);
--	pvr_fw_object_destroy(fw_mem->code_obj);
--	pvr_fw_object_destroy(fw_mem->data_obj);
-+	pvr_fw_destroy_segments(pvr_dev->fw_dev.mem.segments);
- }
- 
- /**
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index df7753c3ed98..d4c19738ed78 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -134,6 +134,12 @@ struct pvr_fw_metadata {
- 	struct pvr_fw_section_desc sections[] __counted_by(num_sections);
- };
- 
-+struct pvr_fw_segment {
-+	u32 size;
-+	struct pvr_fw_object *obj;
-+	void *host_copy;
-+};
-+
- /**
-  * struct pvr_fw_defs - FW processor function table and static definitions
-  */
-@@ -171,11 +177,8 @@ struct pvr_fw_defs {
- 	 * Load and process firmware image.
- 	 * @pvr_dev: Target PowerVR device.
- 	 * @firmware: Pointer to firmware image.
--	 * @fw_code_ptr: Pointer to firmware code section.
--	 * @fw_data_ptr: Pointer to firmware data section.
--	 * @fw_core_code_ptr: Pointer to firmware core code section. May be %NULL.
--	 * @fw_core_data_ptr: Pointer to firmware core data section. May be %NULL.
--	 * @core_code_alloc_size: Total allocation size of core code section.
-+	 * @segments: Firmware segments, includes host pointers for populating
-+	 * and firmware objects for reference.
- 	 *
- 	 * This function is mandatory.
- 	 *
-@@ -184,8 +187,7 @@ struct pvr_fw_defs {
- 	 *  * Any appropriate error on failure.
- 	 */
- 	int (*fw_process)(struct pvr_device *pvr_dev, const struct firmware *firmware,
--			  u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr,
--			  u8 *fw_core_data_ptr, u32 core_code_alloc_size);
-+			  const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT]);
- 
- 	/**
- 	 * @vm_map:
-@@ -298,53 +300,8 @@ struct pvr_fw_defs {
-  * struct pvr_fw_mem - FW memory allocations
-  */
- struct pvr_fw_mem {
--	/** @code_obj: Object representing firmware code. */
--	struct pvr_fw_object *code_obj;
--
--	/** @data_obj: Object representing firmware data. */
--	struct pvr_fw_object *data_obj;
--
--	/**
--	 * @core_code_obj: Object representing firmware core code. May be
--	 *                 %NULL if firmware does not contain this section.
--	 */
--	struct pvr_fw_object *core_code_obj;
--
--	/**
--	 * @core_data_obj: Object representing firmware core data. May be
--	 *                 %NULL if firmware does not contain this section.
--	 */
--	struct pvr_fw_object *core_data_obj;
--
--	/** @code: Driver-side copy of firmware code. */
--	u8 *code;
--
--	/** @data: Driver-side copy of firmware data. */
--	u8 *data;
--
--	/**
--	 * @core_code: Driver-side copy of firmware core code. May be %NULL if firmware does not
--	 *             contain this section.
--	 */
--	u8 *core_code;
--
--	/**
--	 * @core_data: Driver-side copy of firmware core data. May be %NULL if firmware does not
--	 *             contain this section.
--	 */
--	u8 *core_data;
--
--	/** @code_alloc_size: Allocation size of firmware code section. */
--	u32 code_alloc_size;
--
--	/** @data_alloc_size: Allocation size of firmware data section. */
--	u32 data_alloc_size;
--
--	/** @core_code_alloc_size: Allocation size of firmware core code section. */
--	u32 core_code_alloc_size;
--
--	/** @core_data_alloc_size: Allocation size of firmware core data section. */
--	u32 core_data_alloc_size;
-+	/** @segments: Firmware segments loaded from file. */
-+	struct pvr_fw_segment segments[PVR_FW_SEGMENT_COUNT];
- 
- 	/**
- 	 * @fwif_connection_ctl_obj: Object representing FWIF connection control
-@@ -496,8 +453,8 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
- const struct pvr_fw_section_desc *
- pvr_fw_get_section_desc(struct pvr_device *pvr_dev, enum pvr_fw_section_name section);
- int
--pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size, void *fw_code_ptr,
--			void *fw_data_ptr, void *fw_core_code_ptr, void *fw_core_data_ptr,
-+pvr_fw_find_mmu_segment(struct pvr_device *pvr_dev, u32 addr, u32 size,
-+			const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
- 			void **host_addr_out);
- 
- int
-@@ -589,9 +546,9 @@ int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
- void pvr_fw_free_metadata_and_device_info(struct pvr_device *pvr_dev);
- 
- /* Util functions defined in pvr_fw_util.c. These are intended for use in pvr_fw_<arch>.c files. */
--int
--pvr_fw_process_elf_command_stream(struct pvr_device *pvr_dev, const u8 *fw, u8 *fw_code_ptr,
--				  u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr);
-+int pvr_fw_process_elf_command_stream(
-+	struct pvr_device *pvr_dev, const u8 *fw,
-+	const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT]);
- 
- int
- pvr_fw_info_get(const struct pvr_device *pvr_dev, struct drm_pvr_ioctl_dev_query_args *args);
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 1082a5edb5b8..a91456078331 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -107,8 +107,9 @@ add_boot_arg(u32 **boot_conf, u32 param, u32 data)
- 
- static int
- meta_ldr_cmd_loadmem(struct drm_device *drm_dev, const u8 *fw,
--		     struct pvr_meta_ldr_l1_data_blk *l1_data, u32 coremem_size, u8 *fw_code_ptr,
--		     u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr, const u32 fw_size)
-+		     struct pvr_meta_ldr_l1_data_blk *l1_data, u32 coremem_size,
-+		     const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
-+		     const u32 fw_size)
- {
- 	struct pvr_meta_ldr_l2_data_blk *l2_block =
- 		(struct pvr_meta_ldr_l2_data_blk *)(fw +
-@@ -136,8 +137,7 @@ meta_ldr_cmd_loadmem(struct drm_device *drm_dev, const u8 *fw,
- 		offset &= ~META_MEM_GLOBAL_RANGE_BIT;
- 	}
- 
--	err = pvr_fw_find_mmu_segment(pvr_dev, offset, data_size, fw_code_ptr, fw_data_ptr,
--				      fw_core_code_ptr, fw_core_data_ptr, &write_addr);
-+	err = pvr_fw_find_mmu_segment(pvr_dev, offset, data_size, segments, &write_addr);
- 	if (err) {
- 		drm_err(drm_dev,
- 			"Addr 0x%x (size: %d) not found in any firmware segment",
-@@ -153,7 +153,7 @@ meta_ldr_cmd_loadmem(struct drm_device *drm_dev, const u8 *fw,
- static int
- meta_ldr_cmd_zeromem(struct drm_device *drm_dev,
- 		     struct pvr_meta_ldr_l1_data_blk *l1_data, u32 coremem_size,
--		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr)
-+		     const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
- 	struct pvr_device *pvr_dev = to_pvr_device(drm_dev);
- 	u32 offset = l1_data->cmd_data[0];
-@@ -169,8 +169,7 @@ meta_ldr_cmd_zeromem(struct drm_device *drm_dev,
- 	/* Global range is aliased to local range */
- 	offset &= ~META_MEM_GLOBAL_RANGE_BIT;
- 
--	err = pvr_fw_find_mmu_segment(pvr_dev, offset, byte_count, fw_code_ptr, fw_data_ptr,
--				      fw_core_code_ptr, fw_core_data_ptr, &write_addr);
-+	err = pvr_fw_find_mmu_segment(pvr_dev, offset, byte_count, segments, &write_addr);
- 	if (err) {
- 		drm_err(drm_dev,
- 			"Addr 0x%x (size: %d) not found in any firmware segment",
-@@ -241,10 +240,8 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  *                                firmware sections
-  * @pvr_dev: Device pointer.
-  * @firmware: Pointer to firmware image.
-- * @fw_code_ptr: Pointer to FW code section.
-- * @fw_data_ptr: Pointer to FW data section.
-- * @fw_core_code_ptr: Pointer to FW coremem code section.
-- * @fw_core_data_ptr: Pointer to FW coremem data section.
-+ * @segments: Firmware segments, includes host pointers for populating and
-+ * firmware objects for reference.
-  * @boot_conf_ptr: Pointer to boot config argument pointer.
-  *
-  * Returns :
-@@ -253,9 +250,9 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  */
- static int
- process_ldr_command_stream(struct pvr_device *pvr_dev,
--			   const struct firmware *firmware, u8 *fw_code_ptr,
--			   u8 *fw_data_ptr, u8 *fw_core_code_ptr,
--			   u8 *fw_core_data_ptr, u32 **boot_conf_ptr)
-+			   const struct firmware *firmware,
-+			   const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT],
-+			   u32 **boot_conf_ptr)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	const u8 *fw = firmware->data;
-@@ -288,10 +285,8 @@ process_ldr_command_stream(struct pvr_device *pvr_dev,
- 		switch (l1_data->cmd & PVR_META_LDR_CMD_MASK)
- 		case PVR_META_LDR_CMD_LOADMEM: {
- 			err = meta_ldr_cmd_loadmem(drm_dev, fw, l1_data,
--						   coremem_size,
--						   fw_code_ptr, fw_data_ptr,
--						   fw_core_code_ptr,
--						   fw_core_data_ptr, fw_size);
-+						   coremem_size, segments,
-+						   fw_size);
- 			if (err)
- 				return err;
- 			break;
-@@ -302,10 +297,7 @@ process_ldr_command_stream(struct pvr_device *pvr_dev,
- 
- 		case PVR_META_LDR_CMD_ZEROMEM:
- 			err = meta_ldr_cmd_zeromem(drm_dev, l1_data,
--						   coremem_size,
--						   fw_code_ptr, fw_data_ptr,
--						   fw_core_code_ptr,
--						   fw_core_data_ptr);
-+						   coremem_size, segments);
- 			if (err)
- 				return err;
- 			break;
-@@ -361,6 +353,8 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
-+	u64 data_seg_gpu_addr =
-+		pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj);
- 	u64 seg_out_addr_top =
- 		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
- 					      PVR_FW_SEGMMU_META_BIFDM_ID);
-@@ -373,7 +367,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- 		 */
- 		if (desc->segment == PVR_FW_SEGMENT_DATA) {
- 			u32 seg_id = PVR_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+			u64 seg_out_addr = data_seg_gpu_addr;
- 
- 			seg_out_addr += desc->alloc_offset;
- 			seg_out_addr |= seg_out_addr_top;
-@@ -441,14 +435,13 @@ configure_meta_caches(u32 **boot_conf_ptr)
- 
- static int
- pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
--		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
--		    u32 core_code_alloc_size)
-+		    const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
-+	const struct pvr_fw_segment *core_code_seg;
- 	u32 *boot_conf;
- 	int err;
- 
--	boot_conf = ((u32 *)fw_code_ptr) + PVR_FW_BOOTLDR_CONF_OFFSET;
-+	boot_conf = (u32 *)segments[PVR_FW_SEGMENT_CODE].host_copy + PVR_FW_BOOTLDR_CONF_OFFSET;
- 
- 	/* Slave port and JTAG accesses are privileged. */
- 	add_boot_arg(&boot_conf, META_CR_SYSC_JTAG_THREAD,
-@@ -457,9 +450,7 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	configure_seg_mmu(pvr_dev, &boot_conf);
- 
- 	/* Populate FW sections from LDR image. */
--	err = process_ldr_command_stream(pvr_dev, firmware, fw_code_ptr,
--					 fw_data_ptr, fw_core_code_ptr,
--					 fw_core_data_ptr, &boot_conf);
-+	err = process_ldr_command_stream(pvr_dev, firmware, segments, &boot_conf);
- 	if (err)
- 		return err;
- 
-@@ -468,11 +459,12 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	/* End argument list. */
- 	add_boot_arg(&boot_conf, 0, 0);
- 
--	if (fw_dev->mem.core_code_obj) {
-+	core_code_seg = &segments[PVR_FW_SEGMENT_CORE_CODE];
-+	if (core_code_seg->obj) {
- 		u32 core_code_fw_addr;
- 
--		pvr_fw_object_get_fw_addr(fw_dev->mem.core_code_obj, &core_code_fw_addr);
--		add_boot_arg(&boot_conf, core_code_fw_addr, core_code_alloc_size);
-+		pvr_fw_object_get_fw_addr(core_code_seg->obj, &core_code_fw_addr);
-+		add_boot_arg(&boot_conf, core_code_fw_addr, core_code_seg->size);
- 	} else {
- 		add_boot_arg(&boot_conf, 0, 0);
- 	}
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-index a616c36185eb..af3c4f572a7a 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-@@ -32,11 +32,11 @@ pvr_mips_fini(struct pvr_device *pvr_dev)
- 
- static int
- pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
--		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
--		    u32 core_code_alloc_size)
-+		    const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mips_data *fw_data = fw_dev->processor_data.mips_data;
-+	struct pvr_fw_mips_data *fw_data = pvr_dev->fw_dev.processor_data.mips_data;
-+	struct pvr_fw_object *code_obj = segments[PVR_FW_SEGMENT_CODE].obj;
-+	struct pvr_fw_object *data_obj = segments[PVR_FW_SEGMENT_DATA].obj;
- 	const struct pvr_fw_section_desc *boot_code_entry;
- 	const struct pvr_fw_section_desc *boot_data_entry;
- 	const struct pvr_fw_section_desc *exception_code_entry;
-@@ -45,8 +45,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	dma_addr_t dma_addr;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
--						fw_core_code_ptr, fw_core_data_ptr);
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, segments);
- 	if (err)
- 		return err;
- 
-@@ -56,22 +55,22 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 	if (!boot_code_entry || !boot_data_entry || !exception_code_entry)
- 		return -EINVAL;
- 
--	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.code_obj->gem, boot_code_entry->alloc_offset,
-+	WARN_ON(pvr_gem_get_dma_addr(code_obj->gem, boot_code_entry->alloc_offset,
- 				     &fw_data->boot_code_dma_addr));
--	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.data_obj->gem, boot_data_entry->alloc_offset,
-+	WARN_ON(pvr_gem_get_dma_addr(data_obj->gem, boot_data_entry->alloc_offset,
- 				     &fw_data->boot_data_dma_addr));
--	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.code_obj->gem,
--				     exception_code_entry->alloc_offset,
-+	WARN_ON(pvr_gem_get_dma_addr(code_obj->gem, exception_code_entry->alloc_offset,
- 				     &fw_data->exception_code_dma_addr));
- 
- 	stack_entry = pvr_fw_get_section_desc(pvr_dev, PVR_FW_SECTION_STACK);
- 	if (!stack_entry)
- 		return -EINVAL;
- 
--	boot_data = (struct rogue_mipsfw_boot_data *)(fw_data_ptr + boot_data_entry->alloc_offset +
-+	boot_data = (struct rogue_mipsfw_boot_data *)(segments[PVR_FW_SEGMENT_DATA].host_copy +
-+						      boot_data_entry->alloc_offset +
- 						      ROGUE_MIPSFW_BOOTLDR_CONF_OFFSET);
- 
--	WARN_ON(pvr_fw_object_get_dma_addr(fw_dev->mem.data_obj, stack_entry->alloc_offset,
-+	WARN_ON(pvr_fw_object_get_dma_addr(data_obj, stack_entry->alloc_offset,
- 					   &dma_addr));
- 	boot_data->stack_phys_addr = dma_addr;
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index 10f5c3c17cfd..9c7a4dd4d6fe 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -23,6 +23,8 @@
- static int
- pvr_riscv_wrapper_init(struct pvr_device *pvr_dev)
- {
-+	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
-+
- 	const u64 common_opts =
- 		((u64)(ROGUE_FW_HEAP_RISCV_SIZE
- 		       >> ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_SIZE_ALIGNSHIFT)
-@@ -30,8 +32,8 @@ pvr_riscv_wrapper_init(struct pvr_device *pvr_dev)
- 		((u64)MMU_CONTEXT_MAPPING_FWPRIV
- 		 << ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_CBASE_SHIFT);
- 
--	u64 code_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.code_obj);
--	u64 data_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+	u64 code_addr = pvr_fw_obj_get_gpu_addr(fw_mem->segments[PVR_FW_SEGMENT_CODE].obj);
-+	u64 data_addr = pvr_fw_obj_get_gpu_addr(fw_mem->segments[PVR_FW_SEGMENT_DATA].obj);
- 
- 	/* This condition allows us to OR the addresses into the register directly. */
- 	static_assert(ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_DEVVADDR_SHIFT ==
-@@ -72,37 +74,34 @@ struct rogue_riscv_fw_boot_data {
- 
- static int
- pvr_riscv_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
--		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
--		     u32 core_code_alloc_size)
-+		     const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mem *fw_mem = &fw_dev->mem;
- 	struct rogue_riscv_fw_boot_data *boot_data;
-+	struct pvr_fw_object *core_code_obj;
-+	struct pvr_fw_object *core_data_obj;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
--						fw_core_code_ptr, fw_core_data_ptr);
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, segments);
- 	if (err)
--		goto err_out;
-+		return err;
- 
--	boot_data = (struct rogue_riscv_fw_boot_data *)fw_data_ptr;
-+	boot_data = segments[PVR_FW_SEGMENT_DATA].host_copy;
- 
--	if (fw_mem->core_code_obj) {
--		boot_data->coremem_code_dev_vaddr = pvr_fw_obj_get_gpu_addr(fw_mem->core_code_obj);
--		pvr_fw_object_get_fw_addr(fw_mem->core_code_obj, &boot_data->coremem_code_fw_addr);
--		boot_data->coremem_code_size = pvr_fw_obj_get_object_size(fw_mem->core_code_obj);
-+	core_code_obj = segments[PVR_FW_SEGMENT_CORE_CODE].obj;
-+	if (core_code_obj) {
-+		boot_data->coremem_code_dev_vaddr = pvr_fw_obj_get_gpu_addr(core_code_obj);
-+		pvr_fw_object_get_fw_addr(core_code_obj, &boot_data->coremem_code_fw_addr);
-+		boot_data->coremem_code_size = pvr_fw_obj_get_object_size(core_code_obj);
- 	}
- 
--	if (fw_mem->core_data_obj) {
--		boot_data->coremem_data_dev_vaddr = pvr_fw_obj_get_gpu_addr(fw_mem->core_data_obj);
--		pvr_fw_object_get_fw_addr(fw_mem->core_data_obj, &boot_data->coremem_data_fw_addr);
--		boot_data->coremem_data_size = pvr_fw_obj_get_object_size(fw_mem->core_data_obj);
-+	core_data_obj = segments[PVR_FW_SEGMENT_CORE_DATA].obj;
-+	if (core_data_obj) {
-+		boot_data->coremem_data_dev_vaddr = pvr_fw_obj_get_gpu_addr(core_data_obj);
-+		pvr_fw_object_get_fw_addr(core_data_obj, &boot_data->coremem_data_fw_addr);
-+		boot_data->coremem_data_size = pvr_fw_obj_get_object_size(core_data_obj);
- 	}
- 
- 	return 0;
--
--err_out:
--	return err;
- }
- 
- static int
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_util.c b/drivers/gpu/drm/imagination/pvr_fw_util.c
-index 377fe72d86b8..0396b2aa111f 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_util.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_util.c
-@@ -16,19 +16,16 @@
-  *                                       firmware sections
-  * @pvr_dev: Device pointer.
-  * @fw: Pointer to firmware image.
-- * @fw_code_ptr: Pointer to FW code section.
-- * @fw_data_ptr: Pointer to FW data section.
-- * @fw_core_code_ptr: Pointer to FW coremem code section.
-- * @fw_core_data_ptr: Pointer to FW coremem data section.
-+ * @segments: Firmware segments, includes host pointers for populating and
-+ * firmware objects for reference.
-  *
-- * Returns :
-+ * Returns:
-  *  * 0 on success, or
-- *  * -EINVAL on any error in ELF command stream.
-+ *  * -%EINVAL on any error in ELF command stream.
-  */
- int
- pvr_fw_process_elf_command_stream(struct pvr_device *pvr_dev, const u8 *fw,
--				  u8 *fw_code_ptr, u8 *fw_data_ptr,
--				  u8 *fw_core_code_ptr, u8 *fw_core_data_ptr)
-+				  const struct pvr_fw_segment segments[static PVR_FW_SEGMENT_COUNT])
- {
- 	struct elf32_hdr *header = (struct elf32_hdr *)fw;
- 	struct elf32_phdr *program_header = (struct elf32_phdr *)(fw + header->e_phoff);
-@@ -43,8 +40,8 @@ pvr_fw_process_elf_command_stream(struct pvr_device *pvr_dev, const u8 *fw,
++	drm_exec_for_each_locked_object(&exec, obj) {
++		bo = gem_to_amdgpu_bo(obj);
+ 		if (!amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
  			continue;
  
- 		err = pvr_fw_find_mmu_segment(pvr_dev, program_header->p_vaddr,
--					      program_header->p_memsz, fw_code_ptr, fw_data_ptr,
--					      fw_core_code_ptr, fw_core_data_ptr, &write_addr);
-+					      program_header->p_memsz, segments,
-+					      &write_addr);
- 		if (err) {
- 			drm_err(drm_dev,
- 				"Addr 0x%x (size: %d) not found in any firmware segment",
-
--- 
-2.43.0
-
+@@ -1243,6 +1261,8 @@ retry_lock:
+ 			if (!range)
+ 				continue;
+ 			bo = range->bo;
++			kvfree(range->hmm_range.hmm_pfns);
++			range->hmm_range.hmm_pfns = NULL;
+ 			ret = amdgpu_ttm_tt_get_user_pages(bo, range);
+ 			if (ret)
+ 				goto free_ranges;
+@@ -1258,12 +1278,19 @@ retry_lock:
+ 		goto unlock_all;
+ 
+ 	/*
+-	 * We need to wait for all VM updates to finish before restarting the
+-	 * queues. Using the idle list like that is now ok since everything is
+-	 * locked in place.
++	 * Wait for locked individual/userptr BO page-table updates to finish
++	 * before restarting the queues (vm->last_update covers always_valid
++	 * BOs and page directories/tables).
+ 	 */
+-	list_for_each_entry(bo_va, &vm->always_valid.idle, base.vm_status)
+-		dma_fence_wait(bo_va->last_pt_update, false);
++	drm_exec_for_each_locked_object(&exec, obj) {
++		bo = gem_to_amdgpu_bo(obj);
++		if (amdgpu_vm_is_bo_always_valid(vm, bo))
++			continue;
++
++		bo_va = amdgpu_vm_bo_find(vm, bo);
++		if (bo_va)
++			dma_fence_wait(bo_va->last_pt_update, false);
++	}
+ 	/*
+ 	 * The PRT bo_va is kept off the state lists, so its PTE update fence
+ 	 * lands in prt_va->last_pt_update rather than vm->last_update; wait on
