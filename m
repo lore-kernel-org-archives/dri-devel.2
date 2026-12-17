@@ -2,45 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452F8606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E977606A32D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzMzxzCi
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RC+JlAwA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD2BA10EA11;
-	Thu, 17 Dec 2026 21:42:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D9C910E890
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:42:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 43E8244628;
- Thu, 17 Dec 2026 21:42:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1514F1F000D9;
- Thu, 17 Dec 2026 21:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797543755;
- bh=/PI1yAJI+yHTL/bloC/gXck6Ue6i1uveLJ2SZelv/cM=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=dzMzxzCiXQ+wQs7FXQbptyYEPOmZOiv+4YKNsdWZPBADTEITZlSNYQGG23Nj0n55e
- tFgzl6z3qoKDOH6OhmxRBV5PxMRrGSJP5rNA7l+aiTG9LXFXB+qfg6CTL9wLuLEtXu
- iNS3tNqmybVhL4KJ7IYYpcmHtH4Bt7D9w4jerdpuBFp/CjUf+vrax1mJAFTshDcJgS
- 5U7Q59ayw4cwbQDEmjroyDoH7WYt036RUw9zRh4GPSQRn4O+d9KK7cRnTrGA0NqAiU
- ugQLXkoY0Ua61NJ5n16A7ocK/zs2U7Y81WF6Z3CcPVYHK+gQmNDFYiI92F5cuENGF4
- QAu2B0ZSe6Qgw==
-Message-ID: <sashiko-outbox-276280@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 20/24] drm/tests: hdmi: Add HDMI 2.0 scrambling
- helpers coverage
-To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-20-47945d3f6b71@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v4-20-47945d3f6b71@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FCBC10F08E;
+	Thu, 17 Dec 2026 21:46:00 +0000 (UTC)
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
+ [209.85.167.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5302110F08E
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:45:53 +0000 (UTC)
+Received: by mail-oi1-f197.google.com with SMTP id
+ 5614622812f47-4b597558c4cso1685258b6e.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:45:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797543952; x=1798148752;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:references:mime-version:in-reply-to:date:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
+ b=RC+JlAwAD7mIXA3pxczkl0O1fADzo4phRIO3zZmM/2tz8UnODRYYoxTkhl6/5k5EmG
+ P499IuXsiwfvJpL3trkFJl2KIhirQQnU/SndWLD5nhUkVHIr5N1QKmZocQoH0XPCrLIT
+ p1T5lHcOX2FvpfQAaAa1SU6mxK/qpRusAilcWlK11uuLFD5qV0zH29VWfY2KqZEXoPkc
+ faJcR7hkoFHcDb4UeafettNRhfi4vNkWW3/ouRF8UOal6/DSUbWZ1PhAxBYbLCKatnxT
+ +ZVtHqkp29LKsybJ52l2rwdSN8nZeeUMQN/ckPDdjlsirPVuvSF/1U90UjOI1cR9J/Zp
+ n3rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797543952; x=1798148752;
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:references:mime-version:in-reply-to:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
+ b=hmwOFgAB9UwPi5c+2dw1y4tVzi9PBGW3RyqmPKGWCvcTnkfDxGw5synX7zWTe272Bm
+ QmqG+xdPTsYYAvLURdGhRWH2GXkIy0Kt0XxBljCiYG11OBeUxnhReHH0OMgyt0NXgVM9
+ Dt9n6oioYEtLpyxs+ksQn+tHAjF3Q4Y4Yn5O+p6WYG46IppVB65wP7ANIAz2VTPcAe9o
+ /WRSAkODqsKiX612+pxqf40ZzIh29owPeRkzqj0pald8eK3Yl3E6QnaGGMeaaZbMw9yG
+ 8xVnWJ2QQI06BoNIe7nnOo9lOoliqVHWaVJkW+BPLcAN391WsjLiQTQcGmO3/NWTA4CY
+ Hweg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFE7JiQORZWSkYKP5qCTXHNwT/l8jRVmyTkVCfY53BSbdNuWrQ9RsmORDo9oQbI8jUTNwHvYPX1qnQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uErZm3tcGiiFMo7JQtKPy92xmqRupX5tnFXyRf2LpHlP3EGv0Wv
+ bZnE7B1MciOd3oithA89eLqHbEp3szGcLisOUaedzg7Xm+z/OUymxMJGWk0xszyelHF+fmyQfjB
+ X8kl00efLJgi3t34ulv5oN+Cr7MhhHPS24g==
+X-Received: from ilb21-n1.prod.google.com
+ ([2002:a05:6e02:5315:10b0:555:2fa0:8426])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:c1fa:b0:582:4f94:d9ce with SMTP id
+ 5614622812f47-583c00d34a8mr105556b6e.35.1797543952146; 
+ Thu, 17 Dec 2026 13:45:52 -0800 (PST)
+Date: Thu, 17 Dec 2026 21:45:51 +0000
+In-Reply-To: <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:42:34 +0000
+Mime-Version: 1.0
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org>
+ <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+ <20261217180611.1137866-1-rathodpriyank@google.com>
+ <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217214551.2086490-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+ Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, 
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,152 +91,45 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] drm/tests: unconditional I2C adapter setup in
-  __connector_hdmi_init()
-- [Low] drm/tests: scdc_test_flush_work() can spuriously return false on
-  self-rearm
---
+Hey Ryan,
 
-commit 69316a0b6749c36bbad1b0992fe900d1e7321e12
-Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+On Thu, 17 Dec 2026 13:57:49 -0600, Ryan Brue wrote:
+> I did have to clear it in a small bounded loop, because the pending PME=
+=20
+> doesn't raise an interrupt here. If Root Status is 00030009 on resume,=20
+> clearing it once gives 00010009, the port's interrupt count doesn't=20
+> change, and the port keeps waking up. Clearing it again fixes that.
+>
+> One question though: pci_pm_bridge_power_up_actions() only runs when=20
+> resuming from D3cold. From D3hot, could this lose a PME that the port=20
+> reports on behalf of a conventional PCI device? If that matters, would=20
+> you limit this to D3cold if it were you?
 
-drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage
+On 0x00030009: bit 17 is PME Pending (PCIe r7.0 7.5.3.14), so clearing
+PME Status once lets hardware promote the queued PME into bit 16
+immediately. Doing a small bounded loop under data->lock makes sense =E2=80=
+=94
+just re-check PCI_POSSIBLE_ERROR(rtsta) and
+FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) =3D=3D pci_dev_id(port) on each
+pass so a queued downstream PME isn't swallowed.
 
-This commit adds a fake DDC adapter emulating an SCDC register map and a
-new KUnit suite covering drm_hdmi_mode_needs_scrambling(),
-drm_connector_hdmi_{enable,disable}_scrambling(), and the SCDC status
-monitoring work.
+For D3hot vs D3cold: pci_pm_default_resume_early() already sets
+port->current_state to PCI_D0 before pm->runtime_resume runs, so
+pcie_pme_runtime_resume() can't see prev_state directly anyway. If you
+want to preserve conventional PCI PMEs from D3hot too, you could call
+pcie_pme_walk_bus(port->subordinate) under down_read(&pci_bus_sem) right
+after dropping data->lock (guarded by `if (port->subordinate)` since
+RCECs also bind pcie_pme). It only touches non-PCIe children with
+PMCSR.PME_Status set, doesn't clear port->pme_poll, and avoids any
+async workqueue races.
 
-> diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers=
-/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> index 325ad781b5315..82ae4a86c850a 100644
-> --- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> +++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-
-[ ... ]
-
-> @@ -356,12 +533,21 @@ __connector_hdmi_init(struct kunit *test,
->  	conn->ycbcr_420_allowed =3D !!(hdmi_funcs->supported_formats &
->  				     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420));
-> =20
-> +	if (ddc_algo) {
-> +		ret =3D register_fake_ddc_adapter(test, ddc_algo);
-> +		KUNIT_ASSERT_EQ(test, ret, 0);
-> +	}
-> +
->  	priv->hdmi_funcs =3D *hdmi_funcs;
->  	ret =3D drmm_connector_hdmi_init(drm, conn,
->  				       &dummy_connector_funcs,
->  				       &priv->hdmi_funcs,
->  				       DRM_MODE_CONNECTOR_HDMIA,
-> -				       NULL);
-> +				       ddc_algo ? &priv->ddc : NULL);
-
-[ ... ]
-
-> @@ -379,7 +565,10 @@ __connector_hdmi_init(struct kunit *test,
->  }
-> =20
->  #define drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, funcs=
-, edid)	\
-> -	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid))
-> +	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid), &fake_ddc_al=
-go)
-> +
-> +#define drm_kunit_helper_connector_hdmi_init_with_ddc_algo(test, funcs, =
-edid, algo) \
-> +	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid), algo)
-
-[Severity: Low]
-Should drm_kunit_helper_connector_hdmi_init_with_edid_funcs() keep passing
-NULL for ddc_algo instead of &fake_ddc_algo?
-
-Because no caller passes NULL, the if (ddc_algo) check in
-__connector_hdmi_init() is dead code and all ~66 pre-existing non-DDC test
-executions now register and remove a fake I2C adapter via i2c_add_adapter()
-and i2c_del_adapter().
-
-i2c_del_adapter() blocks in wait_for_completion(&adap->dev_released), and
-under CONFIG_DEBUG_KOBJECT_RELEASE=3Dy kobject_release() delays each deleti=
-on
-by 1 to 4 seconds.  Across the existing test suites this adds roughly 165
-seconds on average and risks hitting KUnit's 300-second timeout.
-
-Passing &fake_ddc_algo only from tests that exercise DDC/SCDC would avoid
-the extra bus churn and teardown delays.
-
-[ ... ]
-
-> +/*
-> + * Check the SCDC monitoring work got armed and stop it, so that the tes=
-t can
-> + * safely inspect the fake sink afterwards.
-> + *
-> + * Return: true if the work was pending or running, false if it was idle.
-> + */
-> +static bool scdc_test_flush_work(struct drm_connector *connector)
-> +{
-> +	bool armed;
-> +
-> +	armed =3D flush_delayed_work(&connector->hdmi.scdc_work);
-> +	scdc_test_stop_work(connector);
-> +
-> +	return armed;
-> +}
-
-[Severity: Low]
-Can scdc_test_flush_work() spuriously return false when scdc_work re-arms
-itself?
-
-flush_delayed_work() re-enables IRQs between timer_delete_sync() and
-flush_work().  If the 1000 ms timer already fired before timer_delete_sync(=
-),
-the kworker can re-arm the delayed work and finish process_one_work() before
-start_flush_work() acquires pool->lock:
-
-kunit thread                        kworker
-drm_connector_hdmi_enable_scrambling()
-  schedule_delayed_work(&scdc_work)
-  ... (delayed > 1000 ms) ...
-                                    process_one_work()
-                                      set_work_pool_and_clear_pending()
-                                      drm_connector_hdmi_scdc_work()
-scdc_test_flush_work()
-  flush_delayed_work()
-    local_irq_disable()
-    timer_delete_sync() -> 0
-    local_irq_enable()
-                                        schedule_delayed_work(&scdc_work)
-                                      ... exits process_one_work()
-    flush_work()
-      start_flush_work() -> false   <-- PWQ clear, worker gone
-  scdc_test_stop_work()
-    cancel_delayed_work_sync() -> true (discarded)
-
-Because scdc_test_stop_work() discards the return value of
-cancel_delayed_work_sync(), scdc_test_flush_work() returns false and
-spuriously fails drm_test_hdmi_scrambling_enable_disable() or
-drm_test_hdmi_scrambling_work_restore().
-
-Separately, in the common path where the timer has not expired,
-flush_delayed_work() forces an extra run of drm_connector_hdmi_scdc_work()
-that rewrites SCDC_TMDS_CONFIG before the tests assert its value, which can
-mask a failure in the initial setup path.
-
-Returning cancel_delayed_work_sync(&connector->hdmi.scdc_work) directly
-avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-drm-conn-h=
-dmi-cleanup-v4-0-47945d3f6b71@collabora.com?part=3D20
+Thanks,
+Priyank
