@@ -2,34 +2,34 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8B5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADD9606A320
 	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceWBZ878
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIh2Kjye
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2C4710FCE5;
-	Thu, 17 Dec 2026 05:48:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3443410FD72;
+	Thu, 17 Dec 2026 05:48:40 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 380FF10E4A6
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E6AEE10FE88
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:48:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1E52F40713;
- Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DD81F01568;
- Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CBB0845EE2;
+ Thu, 17 Dec 2026 05:48:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02FCD1F00936;
+ Thu, 17 Dec 2026 05:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486479;
- bh=9ZOUJ/Q67kavfsjkhvWRQnOpOBnHfSBpT7qNZMX50u4=;
+ s=k20260515; t=1797486495;
+ bh=yGYa0VMCP2JaZgDqIIKHEpYxIe0T+rpzwt5IVcwNYFE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ceWBZ878MYJG9Pn9cBU+3Pi5CiYtbiIxGl0LlqXnoPfULlf5wM+nS/C0tEOOAo0un
- 8NKy0A2dWA50DloTMRXglEkbmqtTfvVnPLQVN2nKqlpNZk1lLxdBH9nQUFnA84mvnN
- W6WJPMEOVI7r+i1/wVLxGOQ1827hovHrHI/mXZof+QuBxVWNuLZANQ2IERd6EfYH3x
- qySyHkhHsnooNvWTx/hvuGFKc618pfhDlGrzHUaHzgHguI7x/2atcrtbndceNFHZJ/
- 0fI6Sxcipd9CDWYDvehp0642VB2se8Jt1RgvcEfise6retqwEsDvlfnHrmjeEdWGje
- 96782MqE67H8w==
-Message-ID: <sashiko-outbox-274546@kernel.org>
+ b=LIh2Kjye7nqBFJsBlh7hcxRnxxxfhIPTe/Ia/OS2RaRzi7K7e/SZd2GSpZzIUz4O8
+ EOpVs9o11WBfDhRICuhxalsF3vAce/n1otkuCYjOQk1EBTuMOWguxVsyZbdW9MTI/m
+ GH6lfA4Dc7cLDtKym6dOIrK2i3MTfLYrRJ62NQMFgysJNPHe6w80imUZCWUOVMgvUb
+ 56M6UQhkQdHfbl9Btti+v0WIbfpJ71hf59aiUanBGPuQv7hOrKtepRCL43XsyZISQp
+ 1iQZyeNuQu78o1Yn9FxZiFBUGor496qobjv4wcvb4WV8dJM/KBEY21dpq0yUrPEhzQ
+ AKYXGqUakOPEQ==
+Message-ID: <sashiko-outbox-274562@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+Subject: Re: [PATCH v12 36/37] dma-buf: system_heap: Allocate shared buffers
  using CoCo shared memory allocator
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
@@ -59,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-21-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-37-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-21-aneesh.kumar@kernel.org>
+ <20261216053807.127524-37-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:56 +0000
+Date: Thu, 17 Dec 2026 05:48:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,182 +88,131 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] irqchip/gic-v3-its: sleepable alloc_cc_shared_node() called in
-  atomic context
-- [Medium] irqchip/gic-v3-its: LPI kexec reservation omits
-  granule-rounded shared size
-- [Low] irqchip/gic-v3-its: itt_alloc_pool() bypasses pool at PAGE_SIZE,
-  not granule
+- [Medium] dma-buf: system_heap: order fallback multiplies
+  alloc_cc_shared() leaks
+- [Medium] dma-buf: system_heap: eager shared conversion amplifies
+  failure-path IPIs
+- [Low] dma-buf: system_heap: granule rounding defeats max_order
+  fallback latch
 --
 
-commit 1012cf8981d70c8c8934fc6d7fba5fb64891d8ac
+commit 69f8c727a41db37cb952c46d28b8982723b9b7ef
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocat=
-or
+dma-buf: system_heap: Allocate shared buffers using CoCo shared memory allo=
+cator
 
-This commit switches GICv3 ITS table and command queue allocations from
-alloc_pages_node() and set_memory_decrypted() to alloc_cc_shared_node()
-and free_cc_shared(), and adds the granule-rounded allocation size to
-itt_pool.
+This commit switches the system_cc_shared dma-buf heap from allocating
+private pages and calling set_memory_decrypted() afterwards to using
+alloc_cc_shared() and free_cc_shared().  It also caps scatterlist entry
+lengths to the requested buffer size so granule-rounded allocations do not
+expose extra memory to importers.
 
-> diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v=
-3-its.c
-> index ada5c30af41ea..cc64384109def 100644
-> --- a/drivers/irqchip/irq-gic-v3-its.c
-> +++ b/drivers/irqchip/irq-gic-v3-its.c
-
-[ ... ]
-
-> @@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
-> =20
->  static gfp_t gfp_flags_quirk;
-> =20
-> -static struct page *its_alloc_pages_node(int node, gfp_t gfp,
-> -					 unsigned int order)
-> +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
->  {
-> -	struct page *page;
-> -	int ret =3D 0;
-> -
->  	if (node =3D=3D NUMA_NO_NODE)
->  		node =3D numa_mem_id();
-> =20
-> -	page =3D alloc_pages_node(node, gfp | gfp_flags_quirk, order);
-> -
-> -	if (!page)
-> -		return NULL;
-> -
-> -	ret =3D set_memory_decrypted((unsigned long)page_address(page),
-> -				   1 << order);
-> -	/*
-> -	 * If set_memory_decrypted() fails then we don't know what state the
-> -	 * page is in, so we can't free it. Instead we leak it.
-> -	 * set_memory_decrypted() will already have WARNed.
-> -	 */
-> -	if (ret)
-> -		return NULL;
-> -
-> -	return page;
-> -}
-> -
-> -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
-> -{
-> -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
-> +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
-> +				    PAGE_SIZE << order);
->  }
-
-[Severity: High]
-Can its_alloc_node() be called from atomic context here?
-
-alloc_cc_shared_node() unconditionally calls might_sleep(), but
-allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
-from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
-
-  gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
-    allocate_vpe_l1_table()
-
-On GICv4.1 systems where a secondary CPU cannot inherit a VPE L1 table,
-this hits a sleeping-in-atomic-context splat under
-CONFIG_DEBUG_ATOMIC_SLEEP even on non-CoCo hosts, and can sleep in
-cc_make_shared() when CC_ATTR_MEM_ENCRYPT is active.
-
-its_setup_lpi_prop_table() and allocate_lpi_tables() also pass GFP_NOWAIT
-into alloc_cc_shared_node().
+> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/=
+system_heap.c
+> index b5b8cdf65f23a..bcc07876e0d1c 100644
+> --- a/drivers/dma-buf/heaps/system_heap.c
+> +++ b/drivers/dma-buf/heaps/system_heap.c
 
 [ ... ]
 
-> @@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
->  static void *itt_alloc_pool(int node, int size)
->  {
->  	unsigned long addr;
-> -	struct page *page;
-> +	void *table_base;
-> =20
-> -	if (size >=3D PAGE_SIZE) {
-> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order=
-(size));
-> -
-> -		return page ? page_address(page) : NULL;
-> -	}
-> +	if (size >=3D PAGE_SIZE)
-> +		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
-> =20
->  	do {
->  		addr =3D gen_pool_alloc(itt_pool, size);
->  		if (addr)
->  			break;
-> =20
-> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
-> -		if (!page)
-> +		table_base =3D its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
-> +		if (!table_base)
->  			break;
-> =20
-> -		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, n=
-ode);
+> @@ -390,7 +373,14 @@ static struct page *alloc_largest_available(unsigned=
+ long size,
+>  		flags =3D order_flags[i];
+>  		if (mem_accounting)
+>  			flags |=3D __GFP_ACCOUNT;
+> -		page =3D alloc_pages(flags, orders[i]);
+> +
 > +		/*
-> +		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
-> +		 * Add the entire shared allocation to the pool so the extra
-> +		 * space can be used for other ITTs.
+> +		 * Sharing-granule rounding in system_heap_alloc_order() may
+> +		 * produce the same allocation order as an earlier attempt.
+> +		 * Still try again: the final fallback allows reclaim and
+> +		 * does not set __GFP_NORETRY.
 > +		 */
-> +		gen_pool_add(itt_pool, (unsigned long)table_base,
-> +			     cc_shared_alloc_size(table_base), node);
->  	} while (!addr);
+> +		page =3D system_heap_alloc_order(orders[i], flags, cc_shared);
+>  		if (!page)
+>  			continue;
+>  		return page;
+
+[Severity: Medium]
+Can this retry loop multiply permanent page leaks when cc_make_shared()
+fails?
+
+alloc_cc_shared_node() returns NULL both on an alloc_pages() OOM failure
+and when cc_make_shared() fails (for example -EBUSY from
+set_memory_decrypted() or a hypervisor conversion error), after
+intentionally leaking the allocated compound page and any __GFP_ACCOUNT
+charge.  Because alloc_largest_available() treats every NULL return as
+allocation pressure, a persistent conversion failure now allocates and
+permanently leaks up to three separate compound blocks per call, and a
+size-specific failure on order 8 followed by success on a smaller order
+silently leaks the 1 MiB block while returning a valid dma_buf.
+
+Previously, alloc_largest_available() only called alloc_pages() and
+system_heap_allocate() stopped on the first decryption error.  Propagating
+an error pointer (or distinguishing conversion failure from OOM) would let
+the loop stop instead of retrying.
+
+[ ... ]
+
+> @@ -439,12 +429,14 @@ static struct dma_buf *system_heap_allocate(struct =
+dma_heap *heap,
+>  			goto free_buffer;
+>  		}
 > =20
->  	return (void *)addr;
-> @@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
->  		return;
+> -		page =3D alloc_largest_available(size_remaining, max_order);
+> +		page =3D alloc_largest_available(size_remaining, max_order,
+> +					       cc_shared);
+>  		if (!page)
+>  			goto free_buffer;
 > =20
->  	if (size >=3D PAGE_SIZE) {
-> -		its_free_pages(addr, get_order(size));
-> +		free_cc_shared(addr);
->  		return;
+>  		list_add_tail(&page->lru, &pages);
+> -		size_remaining -=3D page_size(page);
+> +		/* Sharing-granule rounding can exceed the remaining buffer length. */
+> +		size_remaining -=3D min(size_remaining, page_size(page));
+>  		max_order =3D compound_order(page);
+>  		i++;
 >  	}
 
 [Severity: Low]
-Should itt_alloc_pool() and itt_free_pool() compare size against
-cc_shared_granule_size() instead of PAGE_SIZE?
+Does setting max_order from compound_order(page) defeat the order-fallback
+latch when the sharing granule is larger than PAGE_SIZE?
 
-When the sharing granule is larger than PAGE_SIZE, any device with an ITT
-size between PAGE_SIZE and cc_shared_granule_size() bypasses itt_pool and
-takes a full-granule shared allocation and transition of its own instead
-of suballocating from the shared chunks already in the pool.
+On a 64 KiB sharing-granule system with 4 KiB pages, when orders 8 and 4
+fail under fragmentation with HIGH_ORDER_GFP and order 0 succeeds with
+LOW_ORDER_GFP, alloc_cc_shared() returns an order-4 compound page.  That
+leaves max_order at 4 instead of 0, so every remaining chunk retries the
+failing HIGH_ORDER_GFP order-4 attempt before falling back to
+LOW_ORDER_GFP.  On a platform with a sharing granule of 1 MiB or larger,
+orders[0] and orders[1] also round to the same order with identical
+HIGH_ORDER_GFP flags and repeat on every chunk, contradicting the comment
+in alloc_largest_available().
+
+Latching max_order to the orders[] entry that succeeded rather than
+compound_order(page) would preserve the fallback behavior.
 
 [ ... ]
 
-> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
-> =20
->  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
->  {
-> -	struct page *prop_page;
-> +	void *addr;
-> =20
-> -	prop_page =3D its_alloc_pages(gfp_flags,
-> -				    get_order(LPI_PROPBASE_SZ));
-> -	if (!prop_page)
-> +	addr =3D its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
-> +	if (!addr)
->  		return NULL;
-> =20
-> -	gic_reset_prop_table(page_address(prop_page));
-> +	gic_reset_prop_table(addr);
-> =20
-> -	return prop_page;
-> +	return virt_to_page(addr);
->  }
+>  free_buffer:
+>  	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+> -		__free_pages(page, compound_order(page));
+> +		system_heap_free_page(page, cc_shared);
 
 [Severity: Medium]
-Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
-cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
-and LPI_PENDBASE_SZ?
+Does converting each chunk to shared memory inside the allocation loop
+cause an IPI and latency regression on partial allocation failures?
 
-alloc_cc_shared_node() rounds up and shares a full sharing granule, which
-can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
-the unreserved tail pages of those granules can be handed out as normal
-private RAM while the granule remains shared with the untrusted host.
+Previously, system_heap_allocate() deferred set_memory_decrypted() until
+all pages and the sg_table were allocated, so an OOM, memcg limit, or
+SIGKILL partway through only ran __free_pages() with zero CoCo transitions.
+Now, if a large fragmented allocation fails or is killed after K chunks,
+each chunk undergoes both set_memory_decrypted() during allocation and
+set_memory_encrypted() during rollback.  On x86 SEV/TDX, each transition
+runs vm_unmap_aliases(), direct-map splitting, hypervisor calls, and 1 to 2
+cpa_flush() broadcast TLB shootdown IPIs, stalling all guest vCPUs with 2*K
+to 4*K shootdowns and delaying SIGKILL exit across K synchronous
+re-encryptions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D20
+24-1-aneesh.kumar@kernel.org?part=3D36
