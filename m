@@ -2,34 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265DB606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75996606A320
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ZIjDOR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g133kvno
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8129710E4E5;
-	Thu, 17 Dec 2026 05:47:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A5B2E10E573;
+	Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 024CB10E4A6
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 67EA010E4A6
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:47:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4434361FFE;
- Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB021F01568;
- Thu, 17 Dec 2026 05:47:44 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DEDEA61FAD;
+ Thu, 17 Dec 2026 05:47:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EAD1F0156C;
+ Thu, 17 Dec 2026 05:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486466;
- bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
+ s=k20260515; t=1797486472;
+ bh=nocDb/ob7NhjBZS0gAKUt/+c/TClHbxCDw887Qh34hM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=L7ZIjDORocl2V6P0G+DGMUAx9Qei/cdahhJ6XPSkWykcjxi66bSMcnr6Fn4p6M9Q5
- NH6zAHP2G2zEuzwCZ+i6TzZqRfaA+1Kop0DV+spUylYlJDZ3kOo6qxONjvahBRdmlM
- FIPRJItBFBWSuWIBCv7TBTTFp+mK7Jn6InQbTLXO3xHOouAj4jryJk8cpqGWyS8DKz
- 6yXAtu4mzragHMFl+SJf58J2lgTJWSri/HMnjlJe5Xt+5qGHQqk4UBORqMCW0Rgt6c
- Gty34AgU94G+Vyn0IhbDpsummZ0Bsncvz7yvPb3VwbUDwSLdnf4sdBuQPdGnEO3R2T
- 4CnDMIvR5G+dw==
-Message-ID: <sashiko-outbox-274528@kernel.org>
+ b=g133kvnohXkPffQZRkvU1jehLryOTrQYEbJspyPWdH4pGRA5o+alQtuYrYUlQPK0F
+ D9jMJMFTJgHT/KVKUlPIFUFHsRXWxu3T3yqPH2nyKg+uvskcmK7ApL5/VtPs5RMycL
+ 1A7EkjgVoP736EnuOop4+cO5NRI7YtNyKT6f+PLbdtyPb0D89BqQhnpwt+YObHrAJ0
+ cRKbP8nWNiegLv0q4mB+KUMddOXT5ZKoL3IjJpo7KF9uMdBE+8ZJkn4U+cLe2aFbz+
+ WO2QG/OmD7m89FGSK9VNC9bcnwyfhHdsWORw77kZavi1ktvL2aQlEcZ88zzp8bLZeM
+ Bh2drpm32djaQ==
+Message-ID: <sashiko-outbox-274537@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
+Subject: Re: [PATCH v12 11/37] drivers: hv: Remove redundant clearing after
+ decryption
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>, 
@@ -58,14 +59,14 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>,
  x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-3-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-12-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
+ <20261216053807.127524-12-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:44 +0000
+Date: Thu, 17 Dec 2026 05:47:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,138 +79,59 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm: KASAN-tagged addr in cc_make_shared() leaks memory on
-  arm64 CCA
-- [Medium] mm: alloc_cc_shared_node() ignores caller GFP_NOFS/NOIO in
-  cc_make_shared()
-- [Low] mm: commit message contradicts unconditional zeroing in
-  alloc_cc_shared_node()
-- [Low] mm: alloc_cc_shared() lacks _noprof and alloc_hooks() profiling
-  wrappers
-- [Low] mm: cc_make_shared() and cc_make_private() lack might_sleep()
-  and docs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drivers: hv: redundant zeroing on VMBus ring and UIO GPADL
+  buffers
 --
 
-commit fa162e3ec344b9f2fec27da0a7b7cd1ef50df107
+commit 89e7794305dd99801d100d4deb41feaf5d247594
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-mm: Add an allocator for CoCo shared memory
+drivers: hv: Remove redundant clearing after decryption
 
-This commit adds alloc_cc_shared(), alloc_cc_shared_node(),
-free_cc_shared(), and supporting granule and transition helpers in
-mm/cc_shared.c for allocating physically contiguous CoCo shared memory.
+This commit removes redundant memset() calls after set_memory_decrypted() in
+Hyper-V page allocation paths, while keeping explicit zeroing when decrypti=
+on
+is not performed.
 
-> support. Preserve task NUMA policy for NUMA_NO_NODE. Defer requested
-> zeroing until after the transition, which may modify memory contents.
-
-[Severity: Low]
-Does this description match the implementation?  alloc_cc_shared_node()
-strips __GFP_ZERO and unconditionally zeroes the allocation with memset(),
-matching its kernel-doc ("The entire allocation is shared and zeroed.")
-even when __GFP_ZERO was not passed.
-
-> diff --git a/mm/cc_shared.c b/mm/cc_shared.c
-> new file mode 100644
-> index 0000000000000..e60e2269adb61
-> --- /dev/null
-> +++ b/mm/cc_shared.c
-
-[ ... ]
-
-> +int cc_make_shared(void *addr, size_t size)
-> +{
-> +	int ret =3D cc_validate_transition(addr, size);
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
-> +}
+> Successful set_memory_decrypted() calls now return zeroed memory. Remove
+> redundant post-transition clears from the Hyper-V allocation paths. Keep
+> explicit clearing when a path does not call the transition helper.
 
 [Severity: Medium]
-Does passing a KASAN-tagged addr to set_memory_decrypted() and
-set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+Should this cleanup also drop the redundant zeroing on VMBus ring buffers a=
+nd
+UIO GPADL buffers?
 
-Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-cc_validate_transition() succeeds because virt_addr_valid() and
-virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-__is_lm_address(addr) without stripping it and returns -EINVAL.
-alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-compound allocation.
+Earlier in this series, commit "x86/mm: Clear memory after successful
+decryption transitions" changed set_memory_decrypted() to zero memory
+unconditionally on success, including on non-confidential VMs.
 
-Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-are also not preserved across a destructive private-to-shared transition,
-risking tag check faults on subsequent accesses.  Passing
-(unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-would avoid both issues.
+In drivers/hv/channel.c:vmbus_alloc_ring(), the ring buffer is allocated wi=
+th
+GFP_KERNEL | __GFP_ZERO, and then __vmbus_open() -> __vmbus_establish_gpadl=
+()
+calls set_memory_decrypted() whenever !channel->co_ring_buffer.  This zeroes
+the entire ring buffer twice on every primary and sub-channel open.
 
-> +
-> +int cc_make_private(void *addr, size_t size)
-> +{
-> +	int ret =3D cc_validate_transition(addr, size);
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return set_memory_encrypted((unsigned long)addr, size >> PAGE_SHIFT);
-> +}
+Similarly, drivers/uio/uio_hv_generic.c:hv_uio_probe() uses vzalloc() for
+RECV_BUFFER_SIZE (31 MB) and SEND_BUFFER_SIZE (16 MB) before
+vmbus_establish_gpadl() calls set_memory_decrypted() when
+!channel->co_external_memory, doubling zeroing from 47 MB to 94 MB per prob=
+e.
 
-[Severity: Low]
-As reported by Catalin Marinas on RFC v7 [1], should cc_make_shared() and
-cc_make_private() call might_sleep() and document their sleepable context
-requirement?
-
-Both call set_memory_decrypted() or set_memory_encrypted(), which take
-mutexes and allocate page tables on CoCo platforms (such as
-vmap_purge_lock on x86 and pgtable_split_lock on arm64).  Unlike
-alloc_cc_shared_node() and free_cc_shared(), neither helper has a
-might_sleep() check, so atomic-context misuse would go undetected under
-CONFIG_DEBUG_ATOMIC_SLEEP on non-CoCo hosts.
-
-[ ... ]
-
-> +	if (nid =3D=3D NUMA_NO_NODE)
-> +		page =3D alloc_pages(gfp, order);
-> +	else
-> +		page =3D alloc_pages_node(nid, gfp, order);
-
-[Severity: Low]
-Should alloc_cc_shared_node() and alloc_cc_shared() use _noprof variants
-wrapped with alloc_hooks() in include/linux/cc_shared.h?
-
-Calling alloc_pages() and alloc_pages_node() directly attributes all CoCo
-shared allocations in /proc/allocinfo to mm/cc_shared.c rather than the
-calling driver or subsystem when CONFIG_MEM_ALLOC_PROFILING is enabled.
-
-[ ... ]
-
-> +	if (encrypted && cc_make_shared(addr, size)) {
-
-[Severity: Medium]
-Can cc_make_shared() perform GFP_KERNEL reclaim even when the caller
-passed GFP_NOIO, GFP_NOFS, or a non-reclaiming gfp mask?
-
-set_memory_decrypted() can split large direct-map mappings with hardcoded
-GFP_PGTABLE_KERNEL (for example in x86 split_large_page() and arm64
-split_kernel_leaf_mapping_locked()).  Callers such as DMA pool allocations
-with GFP_NOIO or DRM TTM with GFP_NOFS can then recurse into block-I/O or
-filesystem reclaim while holding locks.  Wrapping cc_make_shared() with
-memalloc_apply_gfp_scope(gfp) and memalloc_restore_scope(), as in
-__pcpu_map_pages(), would preserve the caller's reclaim constraints.
-
-[1] https://lore.kernel.org/r/arOlmBBWdZTi8Xre@arm.com
+Passing __GFP_ZERO only when newchannel->co_ring_buffer is set, and using
+vmalloc() when !channel->co_external_memory, would avoid the extra zeroing
+on Hyper-V guests.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D2
+24-1-aneesh.kumar@kernel.org?part=3D11
