@@ -2,101 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297E8606A320
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 04:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37727606A321
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 04:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iQJeCoFx
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=brqAarCy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8792310E789;
-	Thu, 17 Dec 2026 04:42:33 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012004.outbound.protection.outlook.com
- [40.93.195.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 025BD10E789
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:42:28 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BMrr6mL0KQMKGUNeaSxf8XkibF3kjFLSs3uHLmLoRv9LAQbdfGsWChN5f8dgf8JoILWoZetQIW7KEOfQeo5gyYhs0FAH9I0Gnl1R+K6zCLcQ7F3iU3MUnPeQwwzXC6rUmDc69T+2ybgDfH34zbgdNiyFeGJoTtz+Vc/xxntPbyXMYOUmIIxsdswDyuQ6f0ckiJppUW7rYU6a/OcQxbV35YuGrC5UpTm8sR8vPpd60GQrOk9xp68F3YGHIkcs52gBTJJhqu2J8mtiofJ6qqYns5ISY02/AceZAjXz4S4a0wnWzWOfM7upWa044Hakwx7md+9WmPLsQUSqsroDuccncA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0oR1o5pG7GDiy0Exf513qs1F7Hy0xQh2sWwICoFS1ns=;
- b=SKOSzUzk/bJYYYVst3CCLUaKgVVe9Fu6/Hretukjkps2rFz9EBZOvg5qrVMofIWxH6LMX4ZS2brR/nqkARNKbXXIWevOgHr3elWg0eJDFk2nCgyJm3xZFeAeoxnDCTc6UPMJhJ7Tyuq4tLjtMPtBfmP3zQRbIvXqFXQsPaY8/yCGP53o8xZSBof9oEDcUMu78TslDNmDBxnK9QVmUGdp9zL7QrR8KDa07IDkd4wF7JK3+3BHucQR6MJJbtlxkpETwg1JjbQ3hMutKvClTP2W54Z2aKRqSbxXFXjEdFli3Q62lghD45e6FgGapcKVW+WktuHIPjQF8mFSYKGzZ+6iHw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0oR1o5pG7GDiy0Exf513qs1F7Hy0xQh2sWwICoFS1ns=;
- b=iQJeCoFxXGxHI9UguAPgXpGgdJbn45386TjqninE9IbpqW4Gsrfe1P9CN0T+uSIu6yKHkBWic+jX+o/gmoHkN7dPJveTZnW6n1M7Ni7xrb5RvHXHHy6zULU6ZSmU3q/dvvYYy214AhmpggNIacLw00mV5HZTM5Fzc3DU/a4YGzk=
-Received: from BLAPR03CA0097.namprd03.prod.outlook.com (2603:10b6:208:32a::12)
- by DM4PR12MB8475.namprd12.prod.outlook.com (2603:10b6:8:190::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
- 2026 04:42:22 +0000
-Received: from IA0PEPF0000003A.namprd03.prod.outlook.com
- (2603:10b6:208:32a:cafe::52) by BLAPR03CA0097.outlook.office365.com
- (2603:10b6:208:32a::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.5 via Frontend Transport; Thu, 17
- Dec 2026 04:42:21 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- IA0PEPF0000003A.mail.protection.outlook.com (10.167.249.71) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 04:42:21 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 22:42:21 -0600
-Received: from xsjlizhih51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 22:42:20 -0600
-From: Lizhi Hou <lizhi.hou@amd.com>
-To: <ogabbay@kernel.org>, <quic_jhugo@quicinc.com>,
- <dri-devel@lists.freedesktop.org>, <mario.limonciello@amd.com>,
- <karol.wachowski@linux.intel.com>, <max.zhen@amd.com>
-CC: Lizhi Hou <lizhi.hou@amd.com>, <linux-kernel@vger.kernel.org>,
- <sonal.santan@amd.com>, <stable+noautosel@kernel.org>
-Subject: [PATCH V2] accel/amdxdna: Flush buffer caches after faulting user
- mappings for a job
-Date: Wed, 16 Dec 2026 20:42:20 -0800
-Message-ID: <20261217044220.1666721-1-lizhi.hou@amd.com>
-X-Mailer: git-send-email 2.34.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E3E210E97E;
+	Thu, 17 Dec 2026 04:42:42 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 249F010E8C1
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:42:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797482556;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=W2lmNDUVB47NSm6WhU/Bmfia8hOsGmw6dANMO87T8m8=;
+ b=brqAarCyy9t7ReYF9dyKF0aFm8hl4LlqTn2mC9nbocS15kPidbgTjcZDJfhultzYWue98p
+ ncfNGSLc1PMA9LT3oDhuAbN9t3mlgRG/j9Z2QCdLAv24B0X3sNao0FiEmlPn7nCg/OazNh
+ PzDRuT+72ri7zfCTwruOVMKsD7r7eoA=
+Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
+ [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-640-qGYZeoPxP7uSWr3LoLvM2g-1; Thu, 17 Dec 2026 04:42:34 +0000
+X-MC-Unique: qGYZeoPxP7uSWr3LoLvM2g-1
+X-Mimecast-MFC-AGG-ID: qGYZeoPxP7uSWr3LoLvM2g_1797482553
+Received: by mail-lf1-f69.google.com with SMTP id
+ 2adb3069b0e04-5be4b14ffd6so458926e87.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 20:42:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797482553; x=1798087353;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=W2lmNDUVB47NSm6WhU/Bmfia8hOsGmw6dANMO87T8m8=;
+ b=RRmWmhLR5dLVB7PuTm43ogclEvBWbzH5YQwo3GuwA7/dQjTlBl/Kmqry1s93tH6Twu
+ ROq/x7oap8bUiFasjLFVtNcY7adLUgrimbPYF7BWfRGtkANHPRrSbhPMqUoZ3Fs8ql74
+ e3GK+jbjOdhwDGDQy52fB2yQX1Sul2NZWOCvIYgOed7v6vbFYw9yDOqlTKWzvwt1FF2s
+ YiaQdpUSbJLrwuXcNufBzf2rAAseB/9Fz8PpsHX3Y7vU6+7yWiYLYdjrfh8S+oHCPOsw
+ s7T4ZAQzg6zrosq7jacj19N5HyJFoHJc2OvYQIM76BGdo7DaFylRzX4Fm5zDxPK+8VZR
+ uWww==
+X-Gm-Message-State: AB4q+uHEJKukxqaqTq00PttLP1J2yPqUyCSniV06QktUXuaZBzNJ5pTB
+ 2qWxOMsume5oy4rwB/jKP6+tZFLA8ksSRmVARtMIy8gDtvmO0rT7PqA6dzrrfuaZ7/bZ6DwyFpD
+ UjFjNiy4mkPHJatalm4xIoym/YTRybl8+j0Ao79fJw7C84xdi19b/RG/NHZmg6UVSOG6x
+X-Gm-Gg: AZFdTZfYiUDebkmKWvdWT3UfH76L2N0TMM7MxtRY6Hrofyq+fnszKFFy2bF3s+iw+sm
+ NRpOF8YrkMnrpYoE/O03yv1zGuj3QxXhI5DMHBUahe+N3ryrUB5jDsmzs4Fn9l4Ue61L5RwVXSV
+ PqP/D0+55jmztAFpa4j1uBtyeReHg0B+bDO86lxtUFTRSJhKA7UY6V4f74HP/6JmDkV4H+BIynu
+ 1xCtgAYeEzgdu2PhtLrZnaGkLgQOjsi4wadMJ3Sez/uC2ZIu+cjhWuPTw7GfFOvR8zqLoadhmVa
+ OEaJaYIW51ZVcLOmrnjZSS3yePr1jnrlfpkfBbClniLiwGY6VEXUQDGMFP9oVJ70NjryUn6g4MP
+ rn4TDFdK40jz42pkyFJLBhD9D/lRR8nj9Cl/1AINafvk3NWz2df20sYwTUgsdhFzVudiME8kixb
+ bgyBYg
+X-Received: by 2002:a05:6512:1089:b0:5c3:9795:cc8f with SMTP id
+ 2adb3069b0e04-5c555586b42mr437911e87.18.1797482552580; 
+ Wed, 16 Dec 2026 20:42:32 -0800 (PST)
+X-Received: by 2002:a05:6512:1089:b0:5c3:9795:cc8f with SMTP id
+ 2adb3069b0e04-5c555586b42mr437896e87.18.1797482551939; 
+ Wed, 16 Dec 2026 20:42:31 -0800 (PST)
+Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
+ by smtp.gmail.com with ESMTPSA id
+ 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.42.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 20:42:30 -0800 (PST)
+From: mpenttil@redhat.com
+To: linux-mm@kvack.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Mika=20Penttil=C3=A4?= <mpenttil@redhat.com>,
+ David Hildenbrand <david@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
+ Leon Romanovsky <leonro@nvidia.com>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Lyude Paul <lyude@redhat.com>,
+ Danilo Krummrich <dakr@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH v19 00/19] migrate on fault for device pages
+Date: Thu, 17 Dec 2026 06:41:49 +0200
+Message-ID: <20261217044208.3464597-1-mpenttil@redhat.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: NNvS5T0FGMZcZTmgoZ_nIA-rgZfS0_l97ww8q9d18Mk_1797482553
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF0000003A:EE_|DM4PR12MB8475:EE_
-X-MS-Office365-Filtering-Correlation-Id: 81cfa413-dd46-4de8-4b78-08df5bf823b7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|18002099003|10067099003|261021121427099003|261021123027099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|261102123227099003|261028144727099003|6133799003|5023799004|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: Dqp/MxX2DPLk+80ADsOKxiSJ1Vod761DrI7R2bNApIrIzxHPRrkihs52Ic4QRrDrG9RWrFOWvk/RwkY9y8qRiDn8Yy1IgO3i/rpNrR5QJ6VoztdU60f2d5EMQutj2Gu5zWHltCrhPSb69XM/DJ6Jr6qc76hBMw34r6HwTAGId0MXw1xZqogtJdc2/OrbmiOKfiBd3RHuL6LA/VoPf0ETnpRVBfyAXoe0LEgmpBz4qDcTSNPzxbqypYiUHhSTF1zPiVn6ITFN41A709A6y4RPKf0zPwl3afIjc4WXLJP/vl9YfE1gfQGFd20dgd4toeFeoCF57iM05FEvTLFlXKo/nssXs+lsh6AnDYo8WTwGlN8WhKDlAkfugt5WYB5zDhA7ui8BYtH7E5w1VguF8829Rd2pj53x57HBZm4uOLLoogO64mcYQUGQOvn0aT8OpbBTGEfpMZ9I6xKX88xaT/BfjHlz4yXGy7oycR0RJEY+yA9k/3szJQ8CEVCIAEnL/AJnE+M6nMdhD5kfwM+OJoOAs8RCt+0VPRbEOQ9jtPxiPYH9720CNcoRswTneTYGauePwtP/od3NWnyfd7EGEWT730hV9sw7vYXAYHl6pPCN4HmFCVOUgaSms3gzn94EWVbLhy83Wdhau6FyeqkgV0cv/j4M6pqlA5SPoE1jAYmGW4A+RCCz6t/Xxq3/V4QEOqDfubgSN3AnLXrGIipAMKhXXg==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(261102123227099003)(261028144727099003)(6133799003)(5023799004)(56012099006)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 0+/L4pCLixdwrnoposPeq2fqhaNUn1HbcgBDgQykeYdvj3VumWjeU3IcftjJg4cvURLQ0S4lvVgjBTpDbO6eiZZNizFASt1AYeTKD2UlAXTGHBaaf9lwDU19yqcBIgInbhGa6tAOH2awQGBsuoXJRnWQB3pW9WVJt3lf4UaQ8RctPgeREFMgZk0n4/u4CzXfTYWPOPkmdgAnqk9m+HNfzQDPOZkGhG0BO1vlZFXMLfVmS4y9aM284sJDi+ZIqA1Ce9YROHzcP/0v3k+cSKmaO8432HcJcatH1WosQYawb4p+U8Rl1410r7Ct05sCvQbmkYo3OS7aHa6s7DI8nYuRKae7vQtNQEji0qKOszgCgFatO5ee+BvLDX9Y8NhGS57RKfcap4Xs+6YOqHqTMJNVu9oxH5tPtH3FNzJ9FdFs/eHGGiCwTlTnWBIoRpWLllaR
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:42:21.8689 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 81cfa413-dd46-4de8-4b78-08df5bf823b7
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF0000003A.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB8475
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,429 +103,355 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AIE2 device requires the driver to flush buffer caches before
-accessing buffers.
+From: Mika Penttilä <mpenttil@redhat.com>
 
-Flush the pages of a user mapping after faulting them in.
+Currently, the way device page faulting and migration works is not
+optimal, if you want to do both fault handling and migration at once.
 
-Fixes: ac49797c1815 ("accel/amdxdna: Add GEM buffer object management")
-Cc: <stable+noautosel@kernel.org> # unlikely to happen in most cases
-Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
----
-V2
-  Fixed sashiko comments
-  Removed faultable flag
+Being able to migrate not present pages (or pages mapped with incorrect
+permissions, eg. COW) to the GPU requires doing either of the following
+sequences:
 
- drivers/accel/amdxdna/amdxdna_gem.c     | 184 ++++++++++++++++++++----
- drivers/accel/amdxdna/amdxdna_gem.h     |  12 +-
- drivers/accel/amdxdna/amdxdna_pci_drv.h |   5 +
- drivers/accel/amdxdna/npu1_regs.c       |   1 +
- drivers/accel/amdxdna/npu4_regs.c       |   1 +
- drivers/accel/amdxdna/npu5_regs.c       |   1 +
- drivers/accel/amdxdna/npu6_regs.c       |   1 +
- 7 files changed, 172 insertions(+), 33 deletions(-)
+1. hmm_range_fault() - fault in non-present pages with correct
+   permissions, etc.
+2. migrate_vma_*() - migrate the pages
 
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
-index 3de8e1b55aea4..80f8a179b4a49 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.c
-+++ b/drivers/accel/amdxdna/amdxdna_gem.c
-@@ -14,7 +14,10 @@
- #include <linux/dma-direct.h>
- #include <linux/dma-resv.h>
- #include <linux/iosys-map.h>
-+#include <linux/mm.h>
- #include <linux/pagemap.h>
-+#include <linux/sched/mm.h>
-+#include <linux/sched/signal.h>
- #include <linux/swap.h>
- #include <linux/vmalloc.h>
- 
-@@ -165,9 +168,19 @@ void amdxdna_gem_heap_free(struct amdxdna_client *client, struct amdxdna_gem_obj
- 	mutex_unlock(&client->mm_lock);
- }
- 
--void amdxdna_gem_destroy_obj(struct amdxdna_gem_obj *abo)
-+/*
-+ * Undo amdxdna_gem_create_obj(), for the callers which do not own the memory
-+ * of the BO and cannot call amdxdna_gem_destroy_obj().
-+ */
-+static void amdxdna_gem_fini_obj(struct amdxdna_gem_obj *abo)
- {
-+	mutex_destroy(&abo->fault_lock);
- 	mutex_destroy(&abo->lock);
-+}
-+
-+void amdxdna_gem_destroy_obj(struct amdxdna_gem_obj *abo)
-+{
-+	amdxdna_gem_fini_obj(abo);
- 	kfree(abo);
- }
- 
-@@ -244,6 +257,22 @@ static bool amdxdna_hmm_invalidate(struct mmu_interval_notifier *mni,
- 
- 	down_write(&xdna->gpusvm.notifier_lock);
- 	mmu_interval_set_seq(mni, cur_seq);
-+	/*
-+	 * Every invalidation marks the BO, including one which only changed the
-+	 * permissions of a mapping. A mapping which mmap() populated upfront is
-+	 * a VM_PFNMAP one, which hmm_range_fault() rejects, so
-+	 * amdxdna_gem_umap_populate() never clears the mark again and every
-+	 * later submission against the BO fails. That is intended: the PTEs the
-+	 * device reaches through the PASID changed under it, so the mapping can
-+	 * no longer be trusted, and failing the submission beats letting the
-+	 * device run into an IOMMU fault.
-+	 *
-+	 * MMU_NOTIFY_SOFT_DIRTY is the one event which leaves such a mapping
-+	 * alone: clear_refs_test_walk() skips a VM_PFNMAP VMA, while the
-+	 * notifier range it runs under spans the whole address space. A BO
-+	 * marked by it is failed for no gain.
-+	 */
-+	WRITE_ONCE(abo->mem.map_invalid, true);
- 	/*
- 	 * Flag the mapping as gone before the wait below, so that a submission
- 	 * racing with the unmap does not try to fault it in again.
-@@ -293,15 +322,74 @@ static bool amdxdna_umap_stale(struct drm_gpusvm *gpusvm,
- 			       struct amdxdna_umap *mapp)
- {
- 	/*
--	 * The pages of a BO whose mappings mmap() populated upfront are never
--	 * faulted in. Neither are the ones of a mapping which is gone: device
-+	 * The pages of a mapping which is gone are never faulted in: device
- 	 * accesses through it are rejected by the IOMMU, so there is nothing
- 	 * to fault in for it.
- 	 */
--	return mapp->abo->mem.map_invalid && !mapp->pages.flags.unmapped &&
-+	return !mapp->pages.flags.unmapped &&
- 		drm_gpusvm_pages_read_retry(gpusvm, &mapp->pages, &mapp->notifier);
- }
- 
-+#define AMDXDNA_FLUSH_NPAGES	512
-+
-+/*
-+ * amdxdna_umap_flush() - Flush the CPU caches over the pages of a mapping
-+ *
-+ * What this covers is the content the fault itself produced, which the kernel
-+ * wrote on behalf of the application: a zero page, the copy of a COW break, a
-+ * page read back from the page cache. The application cannot flush those, they
-+ * do not exist until the fault. What it writes into the buffer afterwards is
-+ * its own to flush, and it needs nothing from the driver to do so: the memory
-+ * is its own and CLFLUSH is available to it. A BO is therefore not flushed
-+ * again on every submission, only when a fault made new pages present.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+static int amdxdna_umap_flush(struct amdxdna_umap *mapp)
-+{
-+	struct mm_struct *mm = mapp->notifier.mm;
-+	unsigned long addr = mapp->start;
-+	struct page **pages;
-+	int ret = 0;
-+
-+	pages = kvmalloc_objs(*pages, AMDXDNA_FLUSH_NPAGES);
-+	if (!pages)
-+		return -ENOMEM;
-+
-+	if (!mmget_not_zero(mm)) {
-+		ret = -EFAULT;
-+		goto free_pages;
-+	}
-+
-+	while (addr < mapp->end) {
-+		unsigned long npages = min((mapp->end - addr) >> PAGE_SHIFT,
-+					   (unsigned long)AMDXDNA_FLUSH_NPAGES);
-+		int locked = 1;
-+		long got;
-+
-+		mmap_read_lock(mm);
-+		got = get_user_pages_remote(mm, addr, npages, 0, pages, &locked);
-+		if (locked)
-+			mmap_read_unlock(mm);
-+		if (got <= 0) {
-+			ret = got ? got : -EFAULT;
-+			break;
-+		}
-+
-+		drm_clflush_pages(pages, got);
-+		release_pages(pages, got);
-+
-+		addr += (unsigned long)got << PAGE_SHIFT;
-+		cond_resched();
-+	}
-+
-+	mmput(mm);
-+free_pages:
-+	kvfree(pages);
-+
-+	return ret;
-+}
-+
- static void amdxdna_hmm_unregister(struct amdxdna_gem_obj *abo,
- 				   struct vm_area_struct *vma)
- {
-@@ -362,8 +450,8 @@ static void amdxdna_hmm_unreg_work(struct work_struct *work)
- 	amdxdna_hmm_unreg_umaps(abo, false);
- }
- 
--/**
-- * amdxdna_gem_umap_populate() - Fault in the invalidated user mappings of a BO
-+/*
-+ * amdxdna_umap_fault_locked() - Fault in the invalidated user mappings of a BO
-  * @abo: The BO.
-  * @deadline: Jiffies after which to give up.
-  *
-@@ -373,17 +461,19 @@ static void amdxdna_hmm_unreg_work(struct work_struct *work)
-  * must check amdxdna_gem_umap_stale() under the notifier lock before using
-  * the mappings and retry if it fails.
-  *
-- * Two hardware contexts may fault the same mapping at the same time. That is
-- * left unserialized: with &drm_gpusvm_ctx.no_dma_map the only state recorded
-- * for a mapping is its notifier sequence, and the loser of such a race can
-- * only store an older sequence, which makes amdxdna_gem_umap_stale() report
-- * stale and the caller fault again.
-+ * Two hardware contexts may fault the same mapping at the same time, so this
-+ * runs with &amdxdna_gem_obj.fault_lock held, taken across both the fault and
-+ * the flush of a mapping. The fault publishes the notifier sequence of a
-+ * mapping before its pages are flushed, so a second context would otherwise
-+ * find the mapping no longer stale and submit against pages which have not
-+ * reached memory yet. The lock also keeps it from repeating work the first
-+ * context is already doing.
-  *
-  * Return: 0 on success, -ETIME if @deadline passed, negative error code on
-  * other failures.
-  */
--int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
--			      unsigned long deadline)
-+static int amdxdna_umap_fault_locked(struct amdxdna_gem_obj *abo,
-+				     unsigned long deadline)
- {
- 	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
- 	struct drm_gpusvm *gpusvm = &xdna->gpusvm;
-@@ -396,12 +486,16 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
- 
- 		found = false;
- 		drm_gpusvm_notifier_lock(gpusvm);
--		list_for_each_entry(mapp, &abo->mem.umap_list, node) {
--			if (amdxdna_umap_stale(gpusvm, mapp) &&
--			    kref_get_unless_zero(&mapp->refcnt)) {
--				found = true;
--				break;
-+		if (READ_ONCE(abo->mem.map_invalid)) {
-+			list_for_each_entry(mapp, &abo->mem.umap_list, node) {
-+				if (amdxdna_umap_stale(gpusvm, mapp) &&
-+				    kref_get_unless_zero(&mapp->refcnt)) {
-+					found = true;
-+					break;
-+				}
- 			}
-+			if (!found)
-+				WRITE_ONCE(abo->mem.map_invalid, false);
- 		}
- 		drm_gpusvm_notifier_unlock(gpusvm);
- 		if (!found)
-@@ -422,6 +516,16 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
- 			drm_gpusvm_notifier_unlock(gpusvm);
- 			if (unmapped)
- 				ret = 0;
-+		} else if (!ret && xdna->dev_info->need_flush) {
-+			ret = amdxdna_umap_flush(mapp);
-+			if (ret) {
-+				drm_gpusvm_notifier_lock(gpusvm);
-+				mapp->pages.notifier_seq = LONG_MAX;
-+				drm_gpusvm_notifier_unlock(gpusvm);
-+
-+				if (!fatal_signal_pending(current))
-+					ret = 0;
-+			}
- 		}
- 		amdxdna_umap_put(mapp);
- 		if (ret)
-@@ -429,6 +533,24 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
- 	}
- }
- 
-+int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
-+			      unsigned long deadline)
-+{
-+	int ret;
-+
-+	if (!READ_ONCE(abo->mem.map_invalid))
-+		return 0;
-+
-+	ret = mutex_lock_interruptible(&abo->fault_lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = amdxdna_umap_fault_locked(abo, deadline);
-+	mutex_unlock(&abo->fault_lock);
-+
-+	return ret;
-+}
-+
- /**
-  * amdxdna_gem_umap_stale() - Check whether a BO needs its user mappings faulted
-  * @abo: The BO.
-@@ -436,21 +558,28 @@ int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
-  * Must be called with the notifier lock held, which must be kept held until
-  * the fences of the jobs using @abo are published in its reservation object.
-  *
-+ * What is reported is &amdxdna_mem.map_invalid, not the notifier sequences of
-+ * the individual mappings. A fault publishes the sequence of a mapping before
-+ * the flush of its pages runs, so a submission which found @abo valid before
-+ * an invalidation, and therefore never entered amdxdna_gem_umap_populate() for
-+ * the fault another context is running, would find the mapping no longer stale
-+ * and arm its job against pages which have not reached memory yet. map_invalid
-+ * covers the fault and the flush both, see amdxdna_gem_umap_populate().
-+ *
-  * Return: True if amdxdna_gem_umap_populate() must be called for @abo.
-  */
- bool amdxdna_gem_umap_stale(struct amdxdna_gem_obj *abo)
- {
- 	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
--	struct amdxdna_umap *mapp;
- 
- 	lockdep_assert_held(&xdna->gpusvm.notifier_lock);
- 
--	list_for_each_entry(mapp, &abo->mem.umap_list, node) {
--		if (amdxdna_umap_stale(&xdna->gpusvm, mapp))
--			return true;
--	}
--
--	return false;
-+	/*
-+	 * Everything which makes a mapping stale sets map_invalid under the
-+	 * notifier lock: the notifier bumping the sequence of a mapping, and
-+	 * amdxdna_mark_map_invalid() for a mapping which was never faulted.
-+	 */
-+	return READ_ONCE(abo->mem.map_invalid);
- }
- 
- int amdxdna_hmm_register(struct amdxdna_gem_obj *abo, struct vm_area_struct *vma,
-@@ -536,6 +665,7 @@ amdxdna_gem_create_obj(struct drm_device *dev, size_t size)
- 	abo->pinned = false;
- 	abo->assigned_hwctx = AMDXDNA_INVALID_CTX_HANDLE;
- 	mutex_init(&abo->lock);
-+	mutex_init(&abo->fault_lock);
- 
- 	abo->mem.dma_addr = AMDXDNA_INVALID_ADDR;
- 	abo->mem.uva = AMDXDNA_INVALID_ADDR;
-@@ -574,7 +704,7 @@ void amdxdna_mark_map_invalid(struct amdxdna_gem_obj *abo)
- 	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
- 
- 	down_write(&xdna->gpusvm.notifier_lock);
--	abo->mem.map_invalid = true;
-+	WRITE_ONCE(abo->mem.map_invalid, true);
- 	up_write(&xdna->gpusvm.notifier_lock);
- }
- 
-@@ -824,7 +954,7 @@ static void amdxdna_gem_obj_free(struct drm_gem_object *gobj)
- 
- 	amdxdna_dma_unmap_bo(xdna, abo);
- 	amdxdna_gem_vunmap(abo);
--	mutex_destroy(&abo->lock);
-+	amdxdna_gem_fini_obj(abo);
- 
- 	if (is_import_bo(abo))
- 		amdxdna_imported_obj_free(abo);
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.h b/drivers/accel/amdxdna/amdxdna_gem.h
-index b55c5f11cbb18..3e8364bf08101 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.h
-+++ b/drivers/accel/amdxdna/amdxdna_gem.h
-@@ -27,12 +27,6 @@ struct amdxdna_mem {
- 	u64				dma_addr;
- 	size_t				size;
- 	struct list_head		umap_list;
--	/*
--	 * True, if the pages of the user mappings have to be faulted in before
--	 * the device accesses them. A mapping which mmap() populated upfront,
--	 * which is a VM_PFNMAP one, must not be faulted in: hmm_range_fault()
--	 * rejects such a VMA.
--	 */
- 	bool				map_invalid;
- 	/*
- 	 * Cache the first mmap uva as PASID addr, which can be accessed by driver
-@@ -47,6 +41,12 @@ struct amdxdna_gem_obj {
- 	u8				type;
- 	bool				pinned;
- 	struct mutex			lock; /* Protects: pinned, mem.kva, open_ref */
-+	/*
-+	 * Serializes amdxdna_gem_umap_populate(), so that the pages of a
-+	 * mapping are flushed before anything can observe the fault which
-+	 * made them present.
-+	 */
-+	struct mutex			fault_lock;
- 	struct amdxdna_mem		mem;
- 	int				open_ref;
- 	struct work_struct		hmm_unreg_work;
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.h b/drivers/accel/amdxdna/amdxdna_pci_drv.h
-index 8a19ac7812fa9..5a7d03c5114f3 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.h
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.h
-@@ -95,6 +95,11 @@ struct amdxdna_dev_info {
- 	int				doorbell_bar;
- 	int				device_type;
- 	int				first_col;
-+	/*
-+	 * True, if the device requires the driver to flush the CPU caches of
-+	 * a buffer before the device accesses it.
-+	 */
-+	bool				need_flush;
- 	u32				dev_mem_buf_shift;
- 	u64				dev_mem_base;
- 	size_t				dev_mem_size;
-diff --git a/drivers/accel/amdxdna/npu1_regs.c b/drivers/accel/amdxdna/npu1_regs.c
-index 0b45375ea1108..ba1f9e808492a 100644
---- a/drivers/accel/amdxdna/npu1_regs.c
-+++ b/drivers/accel/amdxdna/npu1_regs.c
-@@ -143,6 +143,7 @@ const struct amdxdna_dev_info dev_npu1_info = {
- 	.default_vbnv      = "RyzenAI-npu1",
- 	.dev_heap_max_size = AIE2_DEVM_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.dev_priv          = &npu1_dev_priv,
- 	.fw_feature_tbl    = npu1_fw_feature_table,
- 	.ops               = &aie2_ops,
-diff --git a/drivers/accel/amdxdna/npu4_regs.c b/drivers/accel/amdxdna/npu4_regs.c
-index 624c1babdff86..39f048b9d7e37 100644
---- a/drivers/accel/amdxdna/npu4_regs.c
-+++ b/drivers/accel/amdxdna/npu4_regs.c
-@@ -206,6 +206,7 @@ const struct amdxdna_dev_info dev_npu4_info = {
- 	.default_vbnv      = "RyzenAI-npu4",
- 	.dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
- 	.dev_priv          = &npu4_dev_priv,
- 	.fw_feature_tbl    = npu4_fw_feature_table,
-diff --git a/drivers/accel/amdxdna/npu5_regs.c b/drivers/accel/amdxdna/npu5_regs.c
-index 306b359d0cd39..67ab2b0a20872 100644
---- a/drivers/accel/amdxdna/npu5_regs.c
-+++ b/drivers/accel/amdxdna/npu5_regs.c
-@@ -109,6 +109,7 @@ const struct amdxdna_dev_info dev_npu5_info = {
- 	.default_vbnv      = "RyzenAI-npu5",
- 	.dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
- 	.dev_priv          = &npu5_dev_priv,
- 	.fw_feature_tbl    = npu4_fw_feature_table,
-diff --git a/drivers/accel/amdxdna/npu6_regs.c b/drivers/accel/amdxdna/npu6_regs.c
-index e68637d2a228e..54458767bdb6f 100644
---- a/drivers/accel/amdxdna/npu6_regs.c
-+++ b/drivers/accel/amdxdna/npu6_regs.c
-@@ -110,6 +110,7 @@ const struct amdxdna_dev_info dev_npu6_info = {
- 	.default_vbnv      = "RyzenAI-npu6",
- 	.dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
- 	.device_type       = AMDXDNA_DEV_TYPE_KMQ,
-+	.need_flush        = true,
- 	.rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
- 	.dev_priv          = &npu6_dev_priv,
- 	.fw_feature_tbl    = npu4_fw_feature_table,
+Or:
+
+1. migrate_vma_*() - migrate present pages
+2. If non-present pages detected by migrate_vma_*():
+   a) call hmm_range_fault() to fault pages in
+   b) call migrate_vma_*() again to migrate now present pages
+
+The problem with the first sequence is that you always have to do two
+page walks even when most of the time the pages are present or zero page
+mappings so the common case takes a performance hit.
+
+The second sequence is better for the common case, but far worse if
+pages aren't present because now you have to walk the page tables three
+times (once to find the page is not present, once so hmm_range_fault()
+can find a non-present page to fault in and once again to setup
+the migration).
+
+It is also tricky to code correctly. Today, drivers such as Xe implement
+migrate-on-fault through multiple HMM page-table walks and migrate_vma
+calls. This requires additional presence checks, range-size adjustments,
+and retries to handle non-present pages, partial migration collection,
+and concurrent page-table changes. The resulting complexity and repeated
+walks are consequences of the missing MM primitive. This series allows
+faults to be resolved and pages collected for migration in a single
+walk, simplifying the implementation and reducing the race windows
+between separate operations. One page table walk could cost over 1000
+cpu cycles on x86-64, which is a significant hit.
+
+We should be able to walk the page table once, faulting pages in as
+required and replacing them with migration entries if requested. The
+current collector can't fault in, so add an HMM based collector that
+collects as the current one does, and additionally faults in if asked.
+
+Add a new flag to HMM APIs, HMM_PFN_REQ_MIGRATE, which asks
+hmm_range_fault() to prepare the pages for migration during fault
+handling (migrate on fault, MOF below). migrate_vma_setup() collects
+through the same walk, without faulting. An extra benefit is that
+migrate_vma.vma gets populated by the walk, so it doesn't need to be
+looked up separately.
+
+Collecting into the address-indexed hmm_pfns array, with stale entries
+rolled back when a range is walked again, also removes a class of
+problems in the current collector, where a racing MADV_DONTNEED can make
+the append-style collecting arrays overrun. Errors don't leave anything
+collected: hmm_range_fault() releases what it collected before
+returning one.
+
+Without faulting: migrate_vma_setup()
+-------------------------------------
+
+migrate_vma_setup() collects through the new walk without faulting, and
+collects the same pages as the current collector, except where
+collecting is unsafe, can't work or can't reach device memory:
+
+  - only anonymous folios are collected: file folios, which could only
+    move to system memory, are not, and a shared vma or a file vma
+    without an anon_vma is walked without collecting
+  - KSM folios are not collected
+  - device coherent large folios are neither split nor migrated
+  - holes of userfaultfd missing-mode vmas are not collected, and a
+    uffd-wp protected zero page is kept
+  - a large folio that is busy (trylock fails) is skipped instead of
+    split
+
+So cpages can be lower than before in those cases. It can also be
+higher: a large folio that can't be split no longer ends the walk of its
+pmd range, the rest of the range is still collected.
+
+With faulting: hmm_range_fault() and HMM_PFN_REQ_MIGRATE
+-------------------------------------------------------
+
+A migrating hmm_range_fault() call faults what the requested access
+needs and collects in the same walk: before collecting anything in a pte
+table, it faults what that table needs in one pass. It doesn't fault
+where that is unsafe or unneeded:
+
+  - not while it holds collected folios: the fault could wait for a lock
+    held by a task that is itself waiting for those folios (e.g. another
+    driver's migrate_to_ram()); the entries are left for the caller to
+    retry
+  - not the caller's own device private pages, which are reported or
+    collected as they are
+  - not empty entries or the zero page of an anonymous vma, which are
+    collected as holes
+
+and a write-faulting migration never collects a read-only page (e.g.
+COW shared): it is faulted for write first. REQ_FAULT | REQ_WRITE on a
+vma without VM_WRITE fails with -EPERM. A vma where nothing can be
+collected (shared, or file backed without an anon_vma) is walked as by a
+plain hmm_range_fault().
+
+Some cases take more than one call:
+
+  - splitting a THP with an mmu interval notifier makes the walk stale:
+    it splits what it finds, faulting and collecting nothing more, and
+    returns -EBUSY once; the caller retries
+  - a fault that invalidates the range (e.g. breaking COW) makes the
+    call return -EBUSY; the retry collects
+  - a page that needs a fault past entries collected in an earlier pte
+    table is left for the next call; a device fault handler retries
+    until the range is writable, as the selftest does
+
+Performance
+-----------
+
+Measured with a test_hmm benchmark (not part of this series, at
+https://github.com/mjp111/kernel/commit/v19-mof-bench) in an
+x86-64 VM: a write migration of 16-256 MB in 64-page chunks, each chunk
+redone until all of it is on the device and writable, checked the way a
+driver can (from the walks and one notifier sequence, not by looking
+into the device). Median of 15 runs, without data copy, to isolate what
+the series changes: walks, collection and retries (real copies are DMA).
+The two sequences at the start of this letter, sequence 1
+(hmm_range_fault() then migrate_vma_*()) and sequence 2
+(migrate_vma_*(), then hmm_range_fault() and migrate_vma_*() again),
+each under one mmap lock hold, against MOF; how much less time MOF
+takes:
+
+  case                                     sequence 1   sequence 2
+  present, writable pages                  1.5%         ~0
+  unpopulated memory (never written)       61%          ~0
+  COW shared after fork(), child running   ~0           39%
+  another thread keeps forking             ~0           22-27%
+  busy: fork + MADV_DONTNEED + writes      10-34%       26-50%
+  threads MADV_DONTNEED and write pages    ~0           ~0
+
+Each sequence loses in a common case: sequence 1 faults in and zeroes
+every page of unpopulated memory, then migrates it (on a real device
+also copying the zeroes over the bus); sequence 2 collects read-only
+pages it can't use and needs another round. Which case a range is in
+isn't known before walking it, and one range can hold both; MOF
+handles each entry as it finds it. Drivers also usually look up the
+pages to map with another hmm_range_fault() after migrating (e.g. Xe's
+drm_gpusvm_get_pages()); MOF already returns them.
+
+With hmm-tests' benchmark_thp_migration, migrate_vma_setup() through the
+new walk is on par with the old collector to device memory, and 1.5x
+faster back to system memory with THPs (same test_hmm invalidation
+rules).
+
+Testing
+-------
+
+Tested in an x86-64 VM with the HMM test device, passing the selftests,
+which now also cover migrate on fault with COW shared pages and a second
+mirror of the same device. Checked for regressions with the existing
+migrate_vma_setup() tests.
+
+For nouveau migrate on fault the test harness was: Fedora 44, Mesa
+Rusticl, and a fine-grained-system-SVM OpenCL program, on a Pascal
+GP102 (GTX 1080 Ti). The program passes a plain malloc pointer (64
+pages, array of integers) to the GPU, increments each element on the
+GPU, and verifies the result on the CPU, so it drives both directions
+of migration. It was run repeatedly with and without SVM_BIND
+migration, the latter with svm_migrate_on_fault=1 (over 50 runs).
+
+The series was also checked locally with AI review (sashiko), for both
+the existing non-faulting flows and the new faulting ones.
+
+nouveau
+-------
+
+Patches 15-19 add a real user of HMM_PFN_REQ_MIGRATE: migrate on fault
+for nouveau SVM, which is experimental (DRM_NOUVEAU_SVM). It is opt-in
+with the svm_migrate_on_fault module parameter, default off, latched per
+process when it sets up SVM. Migrate on fault makes pages land in VRAM,
+and get copied back, much more often, which exposed pre-existing
+problems in the nouveau SVM code that these patches fix:
+
+  - 15 serializes the users of the shared TTM copy channel
+  - 16 keeps the channel's pushbuffer clamped when a GPFIFO wait times
+    out, so later pushes aren't silently dropped (an nvif fix)
+  - 17 makes migrate_to_ram() commit only a confirmed copy, queuing the
+    copy and its fence under one hold of the channel lock
+  - 18 stops a second SVM address space on the same mm from keeping
+    GPU mappings of pages migrated away
+
+Known limits are documented where they apply: faults are replayed once
+per migrated page, and the replay is global, so waiting warps fault
+again (3.6 times the fault buffer entries in testing, collapsing into
+about the same handled faults; one replay per batch is left for later);
+a copy that can't be confirmed leaks its destination rather than freeing
+a page the engine may still write (a GPU in that state needs a reset);
+and two nvkm limits shared with nouveau_range_fault() are left for
+separate fixes (an address space with migrate on fault maps 4 KiB GPU
+pages only, so it doesn't hit the small-unmap one).
+
+Changes in v19:
+  - collector: no faulting while collected folios are held, so what a
+    pte table needs is faulted in one pass before collecting in it;
+    empty entries and the zero page collected as holes; a write-faulting
+    migration doesn't collect read-only pages; TLB flushes batched over
+    the cleared range; busy large folios skipped under the PTL; a folio
+    that fails to split left as reported, the walk going on; KSM folios
+    not collected; device coherent large folios never split or migrated;
+    a uffd protected zero page kept also when protected after collection
+    (06, 07)
+  - once the walk is stale (a split with a notifier) only splitting
+    continues, without faults, and the walk returns -EBUSY once (06, 07)
+  - a migrating fault that doesn't start past the previous one ends the
+    call with -EBUSY, the caller retrying with the mmap lock dropped
+    (03, 06)
+  - a shared vma, or a file vma without an anon_vma, is walked as
+    without migration: no invalidation, nothing collected (06)
+  - pmd lock only for huge or non-present pmds; pfn entries of a huge
+    pmd written after the lock is dropped (04, 07)
+  - on error nothing stays collected, released after the invalidation
+    ends; the release comes with collection (06)
+  - -EPERM for a faulting write migration on a read-only vma (03)
+  - dropped MIGRATE_VMA_FAULT and MIGRATE_VMA_WRITE, which had no
+    in-tree users (09)
+  - Documentation/mm/hmm.rst: the driver's notifier must skip its own
+    MIGRATE invalidation; a change found before mapping means the
+    migration is committed but not mapped (14)
+  - lib/test_hmm: fixed invalidating one page past the range (10), and
+    a dmirror now skips only its own MIGRATE invalidations (11); new
+    selftests for a second mirror (12) and for COW shared pages (13)
+  - nouveau: copy channel users serialized (15), the pushbuffer kept
+    clamped on a GPFIFO wait timeout (16), migrate_to_ram() commits only
+    a confirmed copy, with the copy and its fence under one hold of the
+    channel lock (17), per address space MIGRATE skip (18); migrate on
+    fault reworked: VRAM pool grown asynchronously (no chunk allocation
+    under the mmap lock), the copy channel only tried from the fault
+    path, ring space for the copies and fence reserved before queuing (a
+    ring still full after the channel's timeout turns migrate on fault
+    off), GPU mapping cleared before the copy, 4 KiB GPU pages in
+    address spaces with migrate on fault, the source mapped
+    DMA_TO_DEVICE, pool growth stopped before the fault worker on
+    teardown and suspend, fallback to nouveau_range_fault() only when it
+    can help, the policy latched per address space, documented in
+    Documentation/gpu/nouveau.rst (19)
+
+Answers to sashiko's concerns on v18:
+https://sashiko.dev/#/patchset/20261201045531.3622535-1-mpenttil%40redhat.com
+
+patch 09
+  Q "are MIGRATE_VMA_FAULT and MIGRATE_VMA_WRITE needed when they have
+  no in-tree users?"
+  A Dropped in v19.
+
+patch 14 (now 19)
+  Q "Can nouveau_dmem_migrate_fault() race with TTM buffer moves on the
+  shared copy channel?"
+  A TTM moves and the dmem copies now serialize on drm->ttm.chan_lock
+  (patch 15).
+  Q "When fret is non-zero, does aborting the migration leave the
+  DMA-mapped source system RAM folio unpinned while the copy engine may
+  still be reading from it?"
+  A On abort the copied source folios are kept as well.
+  Q "This adds the nouveau.svm_migrate_on_fault module parameter without
+  an entry in Documentation/admin-guide/kernel-parameters.txt (or
+  Documentation/gpu/nouveau.rst)"
+  A Documented in Documentation/gpu/nouveau.rst.
+  Q "Does a migrate-on-fault walk that splits a PTE-mapped large folio
+  self-invalidate its own mmu_interval_notifier?"
+  A The walk now returns -EBUSY once it is stale, before anything is
+  copied, and the fault is retried.
+
+Link to v18:
+https://lore.kernel.org/linux-mm/20261201045531.3622535-1-mpenttil@redhat.com/
+
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Leon Romanovsky <leonro@nvidia.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Balbir Singh <balbirs@nvidia.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Lyude Paul <lyude@redhat.com>
+Cc: Danilo Krummrich <dakr@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+
+Mika Penttilä (19):
+  mm/Kconfig: changes for migrate on fault for device pages
+  mm: add helper to convert HMM pfn to migrate pfn
+  mm/hmm: preparations for HMM to participate in migration
+  mm/hmm: do the plumbing for HMM to participate in migration
+  mm/hmm: implement rollback for device page migration in HMM pagewalk
+  mm/hmm: migrate collection in HMM pagewalk - pte level
+  mm/hmm: migrate collection in HMM pagewalk - pmd level
+  mm/hmm: add lazy MMU mode support for migration in HMM pagewalk
+  mm: enable device page migration from HMM pagewalk
+  lib/test_hmm: don't invalidate the page past the end of the range
+  lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
+  selftests/mm: hmm-tests: read through a second mirror after fault back
+  lib/test_hmm: add a new testcase for the migrate on fault
+  Documentation/mm/hmm: document migration through hmm_range_fault()
+  drm/nouveau: serialize the copy channel users
+  drm/nouveau/nvif: keep the pushbuffer clamped on a GPFIFO wait timeout
+  drm/nouveau/dmem: commit migrate_to_ram() only after the copy is
+    confirmed
+  drm/nouveau/svm: skip only the migrating svmm's own MIGRATE
+    invalidations
+  drm/nouveau/svm: add support for migrate on fault
+
+ Documentation/gpu/nouveau.rst                |   13 +
+ Documentation/mm/hmm.rst                     |  136 +-
+ arch/powerpc/include/asm/book3s/64/pgtable.h |    2 +-
+ drivers/gpu/drm/drm_pagemap.c                |    2 +-
+ drivers/gpu/drm/nouveau/nouveau_bo.c         |   36 +-
+ drivers/gpu/drm/nouveau/nouveau_dmem.c       |  777 ++++++-
+ drivers/gpu/drm/nouveau/nouveau_dmem.h       |   19 +
+ drivers/gpu/drm/nouveau/nouveau_drm.c        |   12 +-
+ drivers/gpu/drm/nouveau/nouveau_drv.h        |    9 +
+ drivers/gpu/drm/nouveau/nouveau_fence.c      |    7 +
+ drivers/gpu/drm/nouveau/nouveau_svm.c        |  204 +-
+ drivers/gpu/drm/nouveau/nouveau_svm.h        |   22 +
+ drivers/gpu/drm/nouveau/nouveau_ttm.c        |    1 +
+ drivers/gpu/drm/nouveau/nvif/chan.c          |    8 +-
+ include/linux/hmm.h                          |   42 +-
+ include/linux/migrate.h                      |   88 +-
+ include/linux/mmu_notifier.h                 |    7 +-
+ lib/test_hmm.c                               |  291 ++-
+ lib/test_hmm_uapi.h                          |   22 +-
+ mm/Kconfig                                   |    1 +
+ mm/hmm.c                                     | 2008 ++++++++++++++++--
+ mm/migrate_device.c                          |  622 +-----
+ tools/testing/selftests/mm/hmm-tests.c       |  318 +++
+ 23 files changed, 3774 insertions(+), 873 deletions(-)
+
+drm-tip
+base-commit: 7bc395bf8abeb9ec31bb60b5c7767c6d40523b11
 -- 
-2.34.1
+2.55.0
 
