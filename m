@@ -2,62 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09446071273
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F7E606A32E
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AAGiJ0Sx
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RRxWQbYA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50997113346;
-	Thu, 17 Dec 2026 18:52:23 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010007.outbound.protection.outlook.com [52.101.201.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 02A0D10F03B
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:52:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 349A610E52A;
+	Thu, 17 Dec 2026 18:52:34 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013004.outbound.protection.outlook.com
+ [40.107.201.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC9D511335E
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:52:27 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l+1cIKuylUkz7lWzRxSrvALqdIr4pOxNFdADJBmZK+XnjozOb4KoVq+PrQikZI32rsld5Y/hmi1vwUDjL76HbMZIR7sKhoqK2q9a6UAGdzUsNqSxYoMUf+OHRxPJqZdTBKH4k1NdDNVOm7isM19JlDIIfR3mP9P+QPP4ULcydZsjFnbtTukwkKgDJDTaGTihIlEuNC5YG6x6dO7p7rMS0DvWr6vTV5qcQB1LC4Fp5YbM+XdSV+KqJcSjHukC+u5K3EnOPhhtOgXLVSfnUYhxOMU/NEIdx1f1pF3e8waStvVqsnsh72TPnHZkPVx9yTeytL67ZJAhb0uIKBuBR7UzVg==
+ b=ACIDll1hgxPS0YejaHHqACsChrVmPHJcpJG6WBSDm/CiGSRVJfTrioXZj8iSzHF8KXvjBvI+paftKPrDcRPLB3rbWKmgXSCGYfBcCpQ4xHiiSoeo8xNVPiXuoKZDPvXDnjfQ46WftU31bS+KgRfcfjQ1FirsBbdXYjmxmSmjliyuU4O6vQ6dxwb9NY5VtjMlSpAoV7clTU7ik9fOHo1ELBYg3KQVwzE6KcgWn3z45RlfL2WTIesI8oq8I3rt0pdGgP4OhNdptS+vNLdbNqVtPq0t2D+gq9lYANcitvE7lpWTS4TQD3hNPSm0c2OuvGNAJecosvRlNl17ubRGIZiOuQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fXnIzQf7KB8yhWTmSM7+RiHR1thdDeXzZhOwOODwX8w=;
- b=L3BFq64SaC+z8FbcQd4FfrKCj6lJinJllv+JYEmw8R8W13sW351w9Ll8sHcHwQlE0FbpQ0VvdnHVYPhe/zaEpssSb3EWdi946tPKDmub11n6zMnZQoKEzGNDatuuAJeEagewMVHEAGDZUwfZRBcBXLsQ8U4OIdUwK3Y+yiKCvBFv5q3BOor9IAQtIMT05PG3n6DpsCa55GpHdXUs2E/yz2Kro4Re9Lxg6MsYSthJSVpCzGHQladLihq1PlBF3l5EkODRkV3ydeWSuQMCNUuELCB8TczSnTFI7GP4ile5F9SXk3VnxaxT9zfOzIDS50XUkms/VhxULwPG31UtbPCXyg==
+ bh=hgG5StQcJuCNBdGPwJ7wtd7uvZDW4EGOL7HWfFSmt/0=;
+ b=TKCjtJ7hjSUoGfkZDUylWo2t+GnVDP8Bzj2WmW0+1+YvHKpsRgfbpEdumwemoZKdVYRhvhWy4POa11EiPVEFwUpFuyRe6Kl9e+hVkF4xOk8L211p9FGTsQE6rM7EdicocVl/DwUB1rHdJNsmPtNIZ/hGWEchxp8+n3Pw4pGnKPYbckaUEduvRwxJX8BtiwaJNlaOWvvEJIAzbeA54inkeaJRo+sc3yvBBGrykMDNIfOROop63xU5OYyb8/nAeNThPDaUn9fDxCs/mb4GFQo1w7DNAANj3mH+zVkz5NsKhaBev2l/VSrTSrXhxHh+ovUMIdEkJLlW1HObWvVB69RllA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fXnIzQf7KB8yhWTmSM7+RiHR1thdDeXzZhOwOODwX8w=;
- b=AAGiJ0SxBN6w+sMbNtcCvYBGI50if4wn4cZoz0oIQb6lS12nwc7LUFuRSx5gin1NwVP7PVw2TBaUN9uFEBi/1tkEKZrBPurA6kPbN6lff4tzJ+YOSMw/w9oViwnzCxYgt/0xD4hcfQGwrQjI5Ke+swSQafIfuaA/BJY5pvB38+cNHflmtEwi3mzCvkZBA8a4iT4CDRHk3ysDN6BKiICQGSGxTDvlCSjjP3jLIDQ0iZddycAnB9OH2cnkJ+YTyZsBhI2RmxQiUlHnA+JRvne+UlbADTOEwhxU1QIt5E4JbJLjfnZolN3bjHKpN5X68uB76rtBsER3YDtPZVe/6ePw2w==
-Received: from CH5PR05CA0020.namprd05.prod.outlook.com (2603:10b6:610:1f0::13)
- by DS4PR12MB9609.namprd12.prod.outlook.com (2603:10b6:8:278::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 18:52:04 +0000
-Received: from CH2PEPF00016D48.namprd02.prod.outlook.com
- (2603:10b6:610:1f0:cafe::33) by CH5PR05CA0020.outlook.office365.com
- (2603:10b6:610:1f0::13) with Microsoft SMTP Server (version=TLS1_3,
+ bh=hgG5StQcJuCNBdGPwJ7wtd7uvZDW4EGOL7HWfFSmt/0=;
+ b=RRxWQbYAXDJ+U9EYWUkN/MYYZxKVmRhSzqIkyCqUlZV7abf/+k4MI4baP33MkYHuKbXN+scmpWqO6bmFYN0NE2o8NPq4lS3qEjHVFPvqJUDek0ADJaF5Ff+QQWfCZGzEWHQwni1nAPdF/OtlPAqAHWQFPPqXwqU8NiwzBE3HRwu9jn068zXW6/wmXur9tN+/9HdaEyQTp2qGZh3GXqUa55/mpjzWmyqYecuOQ7cbzVLTcKMz5O0YxQxDmsgEWfECuY3GpilRvY18I0lPPhdA1/cDo4waE/Fkc6XPGQ4g5pqnMTaMnuOOt2XByOpDq6rsoToGNgdudVq5ZDoeY2Lv8g==
+Received: from SJ0PR13CA0218.namprd13.prod.outlook.com (2603:10b6:a03:2c1::13)
+ by BL1PR12MB5732.namprd12.prod.outlook.com (2603:10b6:208:387::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 18:52:19 +0000
+Received: from BY1PEPF0002695B.namprd05.prod.outlook.com
+ (2603:10b6:a03:2c1:cafe::7f) by SJ0PR13CA0218.outlook.office365.com
+ (2603:10b6:a03:2c1::13) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
- Dec 2026 18:52:04 +0000
+ Dec 2026 18:52:19 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161)
+ is 216.228.117.160)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CH2PEPF00016D48.mail.protection.outlook.com (10.167.244.117) with Microsoft
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BY1PEPF0002695B.mail.protection.outlook.com (10.167.244.169) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:52:03 +0000
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:52:19 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:51:41 -0800
+ 2026 10:51:56 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:51:26 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 10:51:41 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -77,9 +78,10 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 25/32] gpu: nova-core: vgpu: add GSP plugin RPC transactions
-Date: Fri, 18 Dec 2026 00:14:33 +0530
-Message-ID: <b91916c5f8a0cd8e9a8534943229f337d7c756b2.1797530386.git.alkumar@nvidia.com>
+Subject: [PATCH v8 26/32] gpu: nova-core: vgpu: negotiate the GSP plugin RPC
+ version
+Date: Fri, 18 Dec 2026 00:14:34 +0530
+Message-ID: <48bb7839f33d762715ca2d5d00fb9826dcdf2354.1797530386.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
 References: <cover.1797530386.git.alkumar@nvidia.com>
@@ -91,29 +93,29 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D48:EE_|DS4PR12MB9609:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8668b4c6-ecd2-434b-1146-08df5c6ed76d
+X-MS-TrafficTypeDiagnostic: BY1PEPF0002695B:EE_|BL1PR12MB5732:EE_
+X-MS-Office365-Filtering-Correlation-Id: 77f373fa-a537-4d5f-ff25-08df5c6ee0ad
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|7416014|82310400026|36860700016|1800799024|56012099006|11063799006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261028144727099003|261022113327099003|261026140227099003|261022075727099003|261026121527099003|261102123227099003|261021123027099003|261022105027099003|261021135927099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Jv60mYhO+Ni/MVM3DSADKvIwDe1yaqx9o50W/7s+/7WjOT6IQ0qx5OT6T3YVzP9nht6Kx6A/MNk56B5OnGwcteHfnPb3HXBWtAz8mn5Lxi7Odk/XnHFdpB2SB3gi6xO9N/RrpoFk+zwqs9NI4101dY0h9wFquMXKA+GjfnCDcNSxskSfSUESZIjj6Temea0nHCT6Qaq1f9UezD+rDmjdB1KZg8MwPlrUSX3O+Ictv5gX3PaJgyOy1QpALj85oDViK2UQ2I6zyOp+CWrBoAOz8sM0dpUB+06WoS29J7iepOGl4d+mikGt53SLSmpzLPvnhb60SAfFUVRnOVPS4pCRvmEfNt4oS49R/ga1xRtZYhmhoTm93V7dYojcblKgSHDEbsxUbpvDT2l8+6GxSt8VAeawPCajZ7GWITnEl529uljcN5hhiuUi2HhdSJMowW+uDwxvWrlDxEUbPB+RSnR7+qMtqVVD+WFo0NB3+3o/5EY6y+oohbKCJy+HvosD41mDUutWjNXOrOqkmHPa9OUFLeAEdFzxf/cJkMp5n6Ot8GSfL+g5mvJj0Owy74E1Pp9IYBDReUSq8Wu68TJqkaX5AE+yJQVynPAFMYjBrja179oVY4KVpE1ERK2uMZtzKseQDnaKpLODJ5vIZRDGjgw5B71JJ9520ogOW3L7GtoUfO7ZZLc7tRbQOR4cYrSrCBg+xzIG2xssTjicUF5YJzqXjA==
-X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(7416014)(82310400026)(36860700016)(1800799024)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261028144727099003)(261022113327099003)(261026140227099003)(261022075727099003)(261026121527099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021135927099003)(261021121427099003)(10067099003);
+ ARA:13230040|23010399003|1800799024|7416014|36860700016|82310400026|376014|11063799006|56012099006|261009223027099003|6133799003|3023799007|22082099003|18002099003|261022105027099003|261102123227099003|261026121527099003|261021123027099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: GXb4Dp1wOleCii2kuLp1c+nO3CTpCWf6G/l/MDXEZ98yf6MC03YB2rqcGfRLl0jGyWdBs+npW1H+rl16OLsnxDfEKNZzSeM7a6BT2YncyEruQsKpk4Ge8IMVDHnBOXyv/QIfIZsJZZ1/NYpoXsCnxte82M5unqcJzLgjZiu0BPYRSQUmfbQhFDNyGqabFTX8qReKHubaIDTG9X5ByNQVRjEAMNcuJSRykNQbDa+gxX+ako8WRYjTytD0KERUUXlMrVbje7kZcRds2+Tqlmk/Ayd3Y8foGq1O4XTQy/Hk8PvIEoBbg3qPRr/eV3/HG04XAPk7leytgpynSnJnXSoudJzCAVYZnY23Rce3IZ97Fa3B2+xcgp5M2+k1npBZlQRmfE4A3sWMLNeSKZVkCWqgRHrhVY+2KQ5Rm6gWiTKBR0GvJoZypbIgpdumK6Ftw2nSprZOhwwnEkdTV1+GCXZLANdr7iOTXi1ZtJJk5zWu8nRHkjfwwVqTmkxXUY/NfK+Uocv+xGMy9F+L4kqfhml12Kn6sHeVm62Eg6ZtnWD5bKimz61HVAhg4dQNVbLSl3cIX4vYL6J6sD1gjap7Ul8K4MgXA5dDt2+iyXHK72ewbUYv5kGdsc44lWf57RBPyqXagUFi3rt8+oqpr/ikHJuDuXWlEa82UgAtgNoMf+c2oEucsMfG36YcZbwEXTHuJmlbKgqNQXqvPpcD/dC3kos5vQ==
+X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(7416014)(36860700016)(82310400026)(376014)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: N0Zl21mtl3FEYSFThxjnhIa+n2Klt1aPk2l7SBQGM5zzyVfnCdYaRN8FVtgGF7aFlCV2ZtDSycF5YQ0RkzvvbcMtDbGtlP2JImIEk64CPC1G3XjYAahk2ievDoO4J6A+3Q3Z22wK7w9jNZGA5yOKy0wmKjSffNHHBWggv9csh7puKlaIllwbgdO2G5I6oU6ODY2MwRh1vjOWELUS1RQsWYA7Y4yHpGxpZTlVA1guEFmurunuw+GAOdZznmPgpeTVKg+AzF8ws48mEi3kyzjSnav5jdQ+tqwc70FWBs1y65lFy1LZsEPo58eZW4lRCqgVQaQpi808pzggoeMQITHGRiLlMZCRwnFTVZPZ0Kt4x3C2yK0Kawmz19Pzjsq/xgUu1JnKCf7HYkycuMAhSPNa3b1FXAE7c1IfKErs2gnHUdrHx7JKUBDCvIYjV0P+Q8PI
+X-MS-Exchange-AntiSpam-MessageData-0: 09y5a/QO2vjU4UqBCKtcb5TUpWrEk+zXBtKiL3b5AxXl8vaYpVZcbia88DfAuxIBNqzBrMjFsYKZH07O01cnruPJUItd+y9zJyRCuSMgSVojGDymCkjNpTI4J1n8wFTE9s8GgSga2CNh81ZbKhOqwwTxbEMtZiEwpOjZ4EWq1p8exVayUN4eOx/O8wmmIS8o+H24ILYY/AT0l8znJXd9R/XkBLeGGZr5CEg18mpqvrStUUKpET5HQGzastbAXx1UBobwr4sO3a3ac45O6fwY0k8YakA3VsJfD5NGJNC21RtyZO0w8ny6EVDdqswB9mlHXlgzBoP8zxfF4x52xBNyxgKtzsy0vd1F3daWypWETeHEo/17Kmct4touzsc0FUW2WY6CG13fIKkVJc37oMPJoHsbonloPfNJhZC0gXIu2O/5zC915F5Th3eclyIVL0Gq
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:03.9245 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8668b4c6-ecd2-434b-1146-08df5c6ed76d
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:19.5281 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77f373fa-a537-4d5f-ff25-08df5c6ee0ad
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF00016D48.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF0002695B.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9609
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5732
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -135,485 +137,110 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Zhi Wang <zhiw@nvidia.com>
 
-A GSP plugin consumes a shared-buffer request after its VF doorbell is
-rung and publishes completion in the response region.
+The host must negotiate the RPC protocol with the booted GSP plugin
+before sending instance configuration.
 
-Add PluginRpc to own the communication mapping together with the
-instance's stable BAR0 and validated GFID. Accept typed RPC message IDs,
-copy the payload before publishing its sequence, advance the local
-sequence, ring and read back the doorbell, then wait for a matching
-completion and check its firmware status.
+After observing the plugin's ready marker, initialize the shared RPC
+buffers and submit the existing typed version-negotiation request
+through the instance's PluginRpc channel.
 
-Keep one sequence identity for each published request, including a
-request whose doorbell or wait later fails, and bound completion polling
-with the RPC timeout. Delegate explicit unmap to the owned communication
-region so teardown errors retain its owner; ordinary drop releases the
-mapping through BarMapping.
-
+Co-developed-by: Eliot Courtney <ecourtney@nvidia.com>
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
 Signed-off-by: Zhi Wang <zhiw@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/gpu.rs                  |   1 +
- drivers/gpu/nova-core/regs.rs                 |  29 +++-
- drivers/gpu/nova-core/vgpu.rs                 |   6 +
- drivers/gpu/nova-core/vgpu/fw.rs              |  13 ++
- drivers/gpu/nova-core/vgpu/fw/commands.rs     |  10 ++
- drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs |  40 ++++-
- drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs  | 164 ++++++++++++++++++
- drivers/gpu/nova-core/vgpu/instance.rs        |  13 +-
- 8 files changed, 267 insertions(+), 9 deletions(-)
- create mode 100644 drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
+ drivers/gpu/nova-core/vgpu/commands.rs       | 20 ++++++++++++++++----
+ drivers/gpu/nova-core/vgpu/fw/commands.rs    |  1 -
+ drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs |  2 --
+ drivers/gpu/nova-core/vgpu/instance.rs       |  3 +++
+ 4 files changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-index 5fc7125fc381..b751cea44c55 100644
---- a/drivers/gpu/nova-core/gpu.rs
-+++ b/drivers/gpu/nova-core/gpu.rs
-@@ -612,6 +612,7 @@ pub(crate) fn new<'a>(
-                     VgpuState::Enabled { .. } => Some(KBox::pin_init(
-                         VgpuManager::new(
-                             dev,
-+                            bar,
-                             &gsp_resources.get_ref().gsp.cmdq,
-                             bar_user.get_ref(),
-                             mm.get_ref(),
-diff --git a/drivers/gpu/nova-core/regs.rs b/drivers/gpu/nova-core/regs.rs
-index 050054a2b23d..f9d9f56a2999 100644
---- a/drivers/gpu/nova-core/regs.rs
-+++ b/drivers/gpu/nova-core/regs.rs
-@@ -13,7 +13,10 @@
- use pin_init::Zeroable;
- 
- use crate::{
--    driver::NovaRegisters,
-+    driver::{
-+        Bar0,
-+        NovaRegisters, //
-+    },
-     falcon::{
-         DmaTrfCmdSize,
-         FalconCoreRev,
-@@ -39,6 +42,30 @@
-     pub(crate) NV_PBUS_SW_SCRATCH(u32)[64] @ 0x00001400 {}
+diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
+index 54285cace160..fa41f6943c2d 100644
+--- a/drivers/gpu/nova-core/vgpu/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/commands.rs
+@@ -39,11 +39,15 @@
+     },
+     sbuffer::SBufferIter,
+     vgpu::{
+-        fw::commands::{
+-            AssignedVfVgpuType,
+-            VgpuProperties,
+-            VgpuPropertiesSchema, //
++        fw::{
++            commands::{
++                AssignedVfVgpuType,
++                VgpuProperties,
++                VgpuPropertiesSchema, //
++            },
++            RpcMessage,
+         },
++        gsp_plugin_rpc::PluginRpc,
+         instance::Gfid,
+         Dbdf,
+     },
+@@ -271,3 +275,11 @@ pub(super) fn send_cleanup(dev: &device::Device, cmdq: &Cmdq<'_>, gfid: Gfid) ->
+     dev_dbg!(dev, "cleanup: gfid={} done\n", gfid.get());
+     Ok(())
  }
- 
-+// VIRTUAL_FUNCTION
 +
-+register! {
-+    base: NovaRegisters;
-+
-+    // PF BAR0 exposes the virtual-function register window at 0x00b8_0000.
-+    pub(crate) NV_VIRTUAL_FUNCTION_PRIV_DOORBELL(u32) @ 0x00b8_2200 {
-+        31:0 handle;
-+    }
-+}
-+
-+impl NV_VIRTUAL_FUNCTION_PRIV_DOORBELL {
-+    const DOORBELL_STRIDE: u32 = 32;
-+    const DOORBELL_VECTOR: u32 = 17;
-+
-+    /// Notify the GSP plugin for the given guest function and read back the doorbell.
-+    pub(crate) fn ring_gsp_plugin(bar0: Bar0<'_>, gfid: u16) {
-+        // A `u16` GFID produces a handle of at most 0x1f_fff1, which fits in `u32`.
-+        let value = u32::from(gfid) * Self::DOORBELL_STRIDE + Self::DOORBELL_VECTOR;
-+        bar0.write_reg(Self::zeroed().with_handle(value));
-+        let _ = bar0.read(NV_VIRTUAL_FUNCTION_PRIV_DOORBELL);
-+    }
-+}
-+
- // PGC6 register space.
- //
- // `GC6` is a GPU low-power state where VRAM is in self-refresh and the GPU is powered down (except
-diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
-index 73fb24f77dcf..225903244e7a 100644
---- a/drivers/gpu/nova-core/vgpu.rs
-+++ b/drivers/gpu/nova-core/vgpu.rs
-@@ -13,6 +13,7 @@
- };
- 
- use crate::{
-+    driver::Bar0,
-     fsp::{
-         Fsp,
-         VgpuMode, //
-@@ -37,6 +38,7 @@
- mod commands;
- mod fw;
- mod gsp_plugin_comm;
-+mod gsp_plugin_rpc;
- mod hal;
- mod instance;
- mod vram;
-@@ -137,6 +139,7 @@ struct VgpuManagerInner<'gpu> {
-     #[pin]
-     instances: Mutex<VgpuInstances<'gpu>>,
-     dev: &'gpu device::Device<device::Bound>,
-+    bar: Bar0<'gpu>,
-     cmdq: &'gpu Cmdq<'gpu>,
-     bar_user: &'gpu BarUser<'gpu>,
-     mm: &'gpu GpuMm<'gpu>,
-@@ -150,8 +153,10 @@ struct VgpuManagerInner<'gpu> {
- 
- impl<'gpu> VgpuManager<'gpu> {
-     /// Retains runtime parameters from a completed vGPU-enabled GSP boot.
-+    #[expect(clippy::too_many_arguments)]
-     pub(crate) fn new(
-         dev: &'gpu device::Device<device::Bound>,
-+        bar: Bar0<'gpu>,
-         cmdq: &'gpu Cmdq<'gpu>,
-         bar_user: &'gpu BarUser<'gpu>,
-         mm: &'gpu GpuMm<'gpu>,
-@@ -165,6 +170,7 @@ pub(crate) fn new(
-             inner <- pin_init!(VgpuManagerInner {
-                 instances <- new_mutex!(VgpuInstances::new(), "nova-core::vgpu-instances"),
-                 dev,
-+                bar,
-                 cmdq,
-                 bar_user,
-                 mm,
-diff --git a/drivers/gpu/nova-core/vgpu/fw.rs b/drivers/gpu/nova-core/vgpu/fw.rs
-index 84a89c32a77b..76bd2b7e4e52 100644
---- a/drivers/gpu/nova-core/vgpu/fw.rs
-+++ b/drivers/gpu/nova-core/vgpu/fw.rs
-@@ -12,6 +12,8 @@
- // Alias to avoid repeating the version number with every use.
- use r000_00 as bindings;
- 
-+pub(super) use commands::RpcMessage;
-+
- pub(super) use bindings::{
-     GSP_PLUGIN_BOOTLOADED,
-     VGPU_CPU_GSP_COMMUNICATION_BUFF_TOTAL_SIZE,
-@@ -28,3 +30,14 @@
-     VGPU_CPU_GSP_RESPONSE_BUFF_REGION_SIZE,
-     VGPU_CPU_GSP_VGPU_TASK_LOG_BUFF_REGION_SIZE, //
- };
-+
-+/// State observed in the response buffer for an expected RPC sequence.
-+pub(super) enum RpcResponse {
-+    Pending {
-+        /// Last sequence completed by firmware.
-+        sequence: u32,
-+    },
-+    Complete {
-+        status: u32,
-+    },
++/// Negotiate the host protocol with a bootloaded GSP plugin.
++pub(super) fn negotiate_plugin_version(
++    dev: &device::Device,
++    rpc: &mut PluginRpc<'_, '_>,
++) -> Result {
++    rpc.rpc_call(dev, RpcMessage::VersionNegotiation, &[])
 +}
 diff --git a/drivers/gpu/nova-core/vgpu/fw/commands.rs b/drivers/gpu/nova-core/vgpu/fw/commands.rs
-index 464dbb874530..d8aab1419696 100644
+index d8aab1419696..48acc54a467b 100644
 --- a/drivers/gpu/nova-core/vgpu/fw/commands.rs
 +++ b/drivers/gpu/nova-core/vgpu/fw/commands.rs
-@@ -31,6 +31,16 @@
-     vgpu::Dbdf, //
- };
+@@ -34,7 +34,6 @@
+ use super::bindings;
  
-+use super::bindings;
-+
-+/// Message types supported by the nova-core plugin RPC channel.
-+#[expect(dead_code)]
-+#[derive(Clone, Copy)]
-+#[repr(u32)]
-+pub(crate) enum RpcMessage {
-+    VersionNegotiation = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_VERSION_NEGOTIATION,
-+}
-+
+ /// Message types supported by the nova-core plugin RPC channel.
+-#[expect(dead_code)]
  #[derive(Clone, Copy)]
- struct SwizzId(u32);
- 
-diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
-index 2168cd7220ca..06ee9bc6d450 100644
---- a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
-+++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
-@@ -30,7 +30,9 @@
- use super::fw::{
-     self,
-     RawControlRegion,
--    RawResponseRegion, //
-+    RawResponseRegion,
-+    RpcMessage,
-+    RpcResponse, //
- };
- 
- /// Layout of the plugin communication region, located at the start of the management heap.
-@@ -188,7 +190,6 @@ pub(super) fn is_plugin_ready(&self) -> Result<bool> {
-     }
- 
-     /// Initialize the shared control and response buffers for plugin RPC.
--    #[expect(dead_code)]
-     pub(super) fn initialize(&self) -> Result {
-         let comm = self.view()?;
-         let control = io_project!(comm, .control.__bindgen_anon_1);
-@@ -239,6 +240,41 @@ pub(super) fn initialize(&self) -> Result {
-         Ok(())
-     }
- 
-+    /// Copy and publish one RPC request to firmware.
-+    pub(super) fn submit(&self, message: RpcMessage, sequence: u32, data: &[u8]) -> Result {
-+        let comm = self.view()?;
-+        let control = io_project!(comm, .control.__bindgen_anon_1);
-+        let buffer = io_project!(comm, .message);
-+
-+        if data.len() > buffer.size() {
-+            return Err(E2BIG);
-+        }
-+        io_project!(buffer, [try: ..data.len()]).copy_from_slice(data);
-+
-+        // CAST: `RpcMessage` has a `u32` representation.
-+        io_write!(control, .message_type, message as u32);
-+        io_write!(control, .message_seq_num, sequence);
-+
-+        // Complete the posted BAR1 writes before ringing the BAR0 doorbell.
-+        let _ = io_read!(control, .message_seq_num);
-+
-+        Ok(())
-+    }
-+
-+    /// Read firmware's response for an expected RPC sequence.
-+    pub(super) fn response(&self, expected_sequence: u32) -> Result<RpcResponse> {
-+        let response = io_project!(self.view()?, .response.__bindgen_anon_1);
-+
-+        let sequence = io_read!(response, .message_seq_num_processed);
-+        if sequence != expected_sequence {
-+            return Ok(RpcResponse::Pending { sequence });
-+        }
-+
-+        Ok(RpcResponse::Complete {
-+            status: io_read!(response, .result_code),
-+        })
-+    }
-+
-     /// Invalidate the PTEs and release the communication mapping.
-     ///
-     /// Failed unmaps retain their resources and original error without retrying the operation.
+ #[repr(u32)]
+ pub(crate) enum RpcMessage {
 diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs b/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
-new file mode 100644
-index 000000000000..13e18bf77f9a
---- /dev/null
+index 13e18bf77f9a..92cb21aac96f 100644
+--- a/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
 +++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
-@@ -0,0 +1,164 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+//! GSP plugin RPC.
-+//!
-+//! ```text
-+//! Host (PluginRpc)       Shared RPC buffer (VRAM)       GSP plugin
-+//!       |                           |                       |
-+//!       |-- BAR1: payload --------->| Message               |
-+//!       |-- BAR1: type, sequence -->| Control               |
-+//!       |                           |                       |
-+//!       |-- BAR0: VF doorbell ----------------------------->|
-+//!       |                           |<-- read request ------|
-+//!       |                           |                       | process RPC
-+//!       |                           |<-- completion --------|
-+//!       |-- poll processed seq ---->| Response              |
-+//!       |<-- matching seq, status --|                       |
-+//! ```
-+
-+use kernel::{
-+    device,
-+    io::poll::read_poll_timeout,
-+    prelude::*,
-+    time::{
-+        Delta,
-+        Instant,
-+        Monotonic, //
-+    },
-+};
-+
-+use crate::{
-+    driver::Bar0,
-+    regs::NV_VIRTUAL_FUNCTION_PRIV_DOORBELL, //
-+};
-+
-+use super::{
-+    fw::{
-+        RpcMessage,
-+        RpcResponse, //
-+    },
-+    gsp_plugin_comm::CommBufferRegion,
-+    instance::Gfid, //
-+};
-+
-+/// BAR1-backed channel used to communicate with one GSP plugin.
-+pub(super) struct PluginRpc<'pool, 'gpu> {
-+    comm: CommBufferRegion<'pool, 'gpu>,
-+    bar0: Bar0<'gpu>,
-+    gfid: Gfid,
-+    message_sequence: u32,
-+}
-+
-+impl<'pool, 'gpu> PluginRpc<'pool, 'gpu> {
-+    pub(super) fn new(comm: CommBufferRegion<'pool, 'gpu>, bar0: Bar0<'gpu>, gfid: Gfid) -> Self {
-+        Self {
-+            comm,
-+            bar0,
-+            gfid,
-+            message_sequence: 0,
-+        }
-+    }
-+
-+    pub(super) fn comm(&self) -> &CommBufferRegion<'pool, 'gpu> {
-+        &self.comm
-+    }
-+
-+    /// Initialize the control and response buffers for the first RPC.
-+    #[expect(dead_code)]
-+    pub(super) fn init_rpc(&mut self) -> Result {
-+        self.comm.initialize()?;
-+        self.message_sequence = 0;
-+        Ok(())
-+    }
-+
-+    fn next_sequence(&self) -> u32 {
-+        let sequence = self.message_sequence.wrapping_add(1);
-+        if sequence == 0 {
-+            1
-+        } else {
-+            sequence
-+        }
-+    }
-+
-+    /// Write one RPC message, ring the VF doorbell, and wait for its response.
-+    #[expect(dead_code)]
-+    pub(super) fn rpc_call(
-+        &mut self,
-+        dev: &device::Device,
-+        message_type: RpcMessage,
-+        data: &[u8],
-+    ) -> Result {
-+        let sequence = self.next_sequence();
-+        self.comm.submit(message_type, sequence, data)?;
-+        self.message_sequence = sequence;
-+
-+        dev_dbg!(
-+            dev,
-+            "vGPU RPC: gfid={} type={} bytes={} sequence={}\n",
-+            self.gfid.get(),
-+            // CAST: `RpcMessage` has a `u32` representation.
-+            message_type as u32,
-+            data.len(),
-+            sequence,
-+        );
-+
-+        NV_VIRTUAL_FUNCTION_PRIV_DOORBELL::ring_gsp_plugin(self.bar0, self.gfid.get());
-+        self.wait_response(dev, sequence)
-+    }
-+
-+    fn wait_response(&self, dev: &device::Device, expected_sequence: u32) -> Result {
-+        let start = Instant::<Monotonic>::now();
-+        let mut last_sequence = None;
-+
-+        let response = read_poll_timeout(
-+            || self.comm.response(expected_sequence),
-+            |response| match *response {
-+                RpcResponse::Complete { .. } => true,
-+                RpcResponse::Pending { sequence } => {
-+                    last_sequence = Some(sequence);
-+                    false
-+                }
-+            },
-+            Delta::from_millis(1),
-+            Delta::from_secs(120),
-+        )
-+        .inspect_err(|error| {
-+            if let Some(sequence) = last_sequence.filter(|_| *error == ETIMEDOUT) {
-+                dev_dbg!(
-+                    dev,
-+                    "vGPU RPC: sequence {} timed out; last response was {}\n",
-+                    expected_sequence,
-+                    sequence,
-+                );
-+            }
-+        })?;
-+
-+        let RpcResponse::Complete { status } = response else {
-+            unreachable!();
-+        };
-+
-+        if status != 0 {
-+            dev_dbg!(
-+                dev,
-+                "vGPU RPC: sequence {} failed with status {}\n",
-+                expected_sequence,
-+                status,
-+            );
-+            return Err(EIO);
-+        }
-+
-+        dev_dbg!(
-+            dev,
-+            "vGPU RPC: sequence {} completed after {:?}\n",
-+            expected_sequence,
-+            start.elapsed(),
-+        );
-+        Ok(())
-+    }
-+
-+    /// Release the BAR1 mapping.
-+    pub(super) fn unmap(&mut self) -> Result {
-+        self.comm.unmap()
-+    }
-+}
+@@ -65,7 +65,6 @@ pub(super) fn comm(&self) -> &CommBufferRegion<'pool, 'gpu> {
+     }
+ 
+     /// Initialize the control and response buffers for the first RPC.
+-    #[expect(dead_code)]
+     pub(super) fn init_rpc(&mut self) -> Result {
+         self.comm.initialize()?;
+         self.message_sequence = 0;
+@@ -82,7 +81,6 @@ fn next_sequence(&self) -> u32 {
+     }
+ 
+     /// Write one RPC message, ring the VF doorbell, and wait for its response.
+-    #[expect(dead_code)]
+     pub(super) fn rpc_call(
+         &mut self,
+         dev: &device::Device,
 diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-core/vgpu/instance.rs
-index d35cd189698f..f360e8329833 100644
+index f360e8329833..6ddd7ebb2b60 100644
 --- a/drivers/gpu/nova-core/vgpu/instance.rs
 +++ b/drivers/gpu/nova-core/vgpu/instance.rs
-@@ -43,6 +43,7 @@
-         VgpuProperties, //
-     },
-     gsp_plugin_comm::CommBufferRegion,
-+    gsp_plugin_rpc::PluginRpc,
-     vram::{
-         VgpuVramLayout,
-         VgpuVramSlot,
-@@ -147,7 +148,7 @@ struct VgpuInstance<'block, 'res> {
-     vgpu_type: VgpuType,
-     vm_pid: u32,
-     num_plugin_channels: u32,
--    comm: CommBufferRegion<'block, 'res>,
-+    plugin_rpc: PluginRpc<'block, 'res>,
-     // Unmap the communication region before returning its slot and channel IDs.
-     vram_slot: VgpuVramSlot<'block>,
-     chids: ChannelIdReservation<'res>,
-@@ -176,7 +177,7 @@ fn teardown(&mut self, vgpu: &VgpuManagerInner<'res>) -> Result {
-                 send_cleanup(vgpu.dev, vgpu.cmdq, self.gfid)?;
-                 self.needs_teardown = false;
-             }
--            self.comm.unmap()
-+            self.plugin_rpc.unmap()
-         })();
-         if let Err(error) = result {
-             self.failure = Some(error);
-@@ -193,7 +194,7 @@ fn bootload(
-     ) -> Result {
-         let fb = &self.vram_slot.fbmem;
-         let mgmt = &self.vram_slot.mgmt_heap;
--        let logs = self.comm.plugin_logs()?;
-+        let logs = self.plugin_rpc.comm().plugin_logs()?;
+@@ -31,6 +31,7 @@
  
-         let payload = encode_vgpu_bootload(BootloadInfo {
-             dbdf: self.dbdf,
-@@ -221,12 +222,12 @@ fn bootload(
-             payload.len() * size_of::<u64>(),
-         );
+ use super::{
+     commands::{
++        negotiate_plugin_version,
+         send_bootload,
+         send_cleanup,
+         send_shutdown,
+@@ -161,6 +162,8 @@ impl<'res> VgpuInstance<'_, 'res> {
+     fn activate(&mut self, vgpu: &VgpuManagerInner<'res>) -> Result {
+         let dev = vgpu.dev;
+         self.bootload(dev, vgpu.cmdq, vgpu.fifo_engine_list)?;
++        self.plugin_rpc.init_rpc()?;
++        negotiate_plugin_version(dev, &mut self.plugin_rpc)?;
  
--        self.comm.clear_plugin_ready()?;
-+        self.plugin_rpc.comm().clear_plugin_ready()?;
-         let result = send_bootload(dev, cmdq, &payload);
-         self.needs_teardown = !matches!(&result, Err(BootloadError::NotOwned(_)));
-         result.map_err(BootloadError::into_error)?;
- 
--        wait_plugin_ready(dev, &self.comm)?;
-+        wait_plugin_ready(dev, self.plugin_rpc.comm())?;
- 
-         dev_dbg!(dev, "bootload: gfid={} plugin ready\n", self.gfid.get());
          Ok(())
-@@ -411,7 +412,7 @@ fn allocate_instance(
-             vgpu_type,
-             vm_pid,
-             num_plugin_channels: PLUGIN_CHANNELS_PER_ENGINE,
--            comm,
-+            plugin_rpc: PluginRpc::new(comm, vgpu.bar, gfid),
-             vram_slot,
-             chids,
-             needs_teardown: false,
+     }
