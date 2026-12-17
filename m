@@ -2,42 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBE3606A33C
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6855F606A6B0
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DkJbdbJs
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ssEI7b1d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4C8AC113235;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C0EE113236;
 	Thu, 17 Dec 2026 16:50:26 +0000 (UTC)
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
  [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 377B5113229
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:50:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 36D1711322B
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 16:50:20 +0000 (UTC)
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi
  [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4DE35269;
- Thu, 17 Dec 2026 17:47:26 +0100 (CET)
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id BBB936DC;
+ Thu, 17 Dec 2026 17:47:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797526047;
- bh=Yt0byeiLO95zqqeqX3bGYszeaFODGQSY1lWuYZWnOvA=;
- h=From:Subject:Date:To:Cc:From;
- b=DkJbdbJssSC6vusVTCsfxRiA4QkTYzoy2Zq/hj/CIWwRtqUhBCYNHlad7ii5bE8gF
- 4qSV8v0cH74KBIMSf4MYZpY3s5MaezqiI2p56lLYUhmK2W5x5Tao7VcILTvUMIiOcD
- 9kBLygOeUcVjboFDsXbWV0rZA9bp9FT0hjyIZnEM=
+ s=mail; t=1797526049;
+ bh=jbv9rfE9IWmVuIZ2xZgERgFt3KcCgpzzRhqdu9pHZV4=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+ b=ssEI7b1dUrA2ROzFq1fm8Cleg+rCmocEK1E+EzMI5B7NP4gvXF/QwnGySlM1dmEiC
+ E7HXvc27rUFgq+qIH6LmjZIdAj5QaTvQmS9y8V+vy8wLx7tYoIQCe+kygEOlcHqBlU
+ 9y3Re4DceJDhNNTiv++L6GRkP0VXBddxClVAIGFg=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Subject: [PATCH v7 00/10] drm/tidss: Add BeagleY-AI display support
-Date: Thu, 17 Dec 2026 18:49:48 +0200
-Message-Id: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
+Date: Thu, 17 Dec 2026 18:49:49 +0200
+Subject: [PATCH v7 01/10] dt-bindings: display: ti,am65x-dss: Add AM62P DSS
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QS07DMBAG4KtUXmNkjx9JuuIeiIXtGbeWSlLsE
- hFVuTtOkQiLhOU/0nzzuLNCOVFhx8OdZRpTSUNfQ/N0YOHs+hPxhDUzEGCFBsE9udOFJu4Sx1S
- uFzdxbKJVOiCZqFltvGaK6euBvr795Ewfn9W+rcVzKrchT4/Bo1yq/84YJRc8WmiNVhhR6peE5
- MrQ+8FlfA7DO1vUEVbJSLUpQZU66nygiGR92JHUHwm6TUlVqYmVCQalw7gj6V9Jih1JVwlDE8E
- bBbppdySzSlJsX2eWP8nQoiAD3u/9ya4SiO2dbJVkJ0m3HQAotyHN8/wN35AH4UICAAA=
-X-Change-ID: 20260420-beagley-ai-display-d7f634cde5f4
+Message-Id: <20261217-beagley-ai-display-v7-1-cc226a0642d0@ideasonboard.com>
+References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
+In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -52,24 +48,23 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
- Andrew Davis <afd@ti.com>
+ Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8799;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3568;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=Yt0byeiLO95zqqeqX3bGYszeaFODGQSY1lWuYZWnOvA=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBK/LTglQJ2DceHeV4Axx34AdDprCvAXxXRsl
- locmmoZElmJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSvwAKCRD6PaqMvJYe
- 9UWhEACHNMKW2dm18PMsBbme8mGaxSP+5N73I4OnneyYC0cgM2sgbCd97Gn2kt8Qcbl+MF9Y4s2
- x9qTTXWS0b7tGfdJKzgohZLxiktiN3Pq1u0MMc2TOh5D6un4yvRqIKPaxEnoHmvaSgqVl2p6IK7
- 6Gzfz7tEG7EstSkMo3qVMZsln418KAScqJkYy9U7c+dxRgYN2alXaREg+CbTbPEJDFwCBbYOYaT
- P+lkonZVtzrUFGrvcY39dRQHUvOHN7XYABu+fVI5CX9kL3pLkWB+FGdtEpuJEr880IqyKbtkjHZ
- vOB9KP56TZTPskbisxVylfuhIUeDuqe6rPhOSNzNzMEsItW6gJTA9Lv78u7Q/ESfqhgu0k3nzs9
- g/+xA84Xc6fduRB3dkIiA03zNtBiPciJv5CfxDJ66dmOo5XPVHjUtZLPkf06klHXuUksSmY5LZw
- ciqgUt20JxPwQU5+6fM0SiQ6E152/2pdPMCSoeMUzndlDs4Mhsjn+Vi0a5e3bRJG86+iWfEWOYq
- ru2PNLrJfg5row2eH/fu5vNv3EZfNfv60ABny5rcpSBhynKDObPH5a2O6urfyT1MViWal3L0QRl
- s/X3UXxDM24F1fiGKLLTEUEhrlIZ9vR9GHOlNEFbNsaOPoh8Uf84oJk8vrfRd7IPEyvAlzsJIZH
- VwGU5YHbVPnZx6g==
+ bh=jbv9rfE9IWmVuIZ2xZgERgFt3KcCgpzzRhqdu9pHZV4=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLEOowsO54jWhSfP6XPSmeIm4IhU8gJDrtpQ
+ XrIk+zOJz+JAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxAAKCRD6PaqMvJYe
+ 9UCkD/91XommRHrXt1NWNQV8zY3AITtHNSSNNsKDvy/HMXif8kUWzRZLemvVtT7FoOTBDcU3xoz
+ ITBT5ZHJfvXh4tqXy376c8QUElfPEehv+uVhx/cgsOXI0ll+WKsgGIHRehLg2Ww3Tp52nJUmNg7
+ UA5tXaouzi9EJOemGH7HfDbLWaYZBQia6WfjsdjD1w3ZCFdv9951CFC6nXpQnBg3OdwG9UtnEOc
+ I1U4dfOQy9K13yVe3F5dje3eoyk6P7mBeX0VFr6pQLdagJ2ubyy9WYibqTe45ez+M2vuBVEwMNl
+ dz/o8kVDZMo98pqd8G/CUajduUpyZ75HbMJwiMUqYSXQBMkkRVmoNAKp6eY9Fa8iN3QJ4OMQGEu
+ 5IDvEDbB7F5upirD2bWyoPUxZ9ehjhCcLLR3VeWRZI5bdrjTojD2T8wOS8hQdtnQhZwWkIGoeK3
+ ddfK2SLummh+sy6z6LdnOUOB6utpTq/qK96X7WNOg1neRGYqyuvM3rM7zBE8T+TRw6j/hmapbfP
+ JSL4h3raMOufKhYfoLd4elfqywgmsm5V0mGyDIHBsdDaxaL1/Slr9qoeQcy6uAkYGppk5Y+LbTA
+ QTYTxfT6ug1WoWAXSEXrrLsnbCB3ANdOYslfwcQAHZUH0TXhKp2CjGRVZ5Ll/5WHzfknsvJmfwY
+ bKQwUHu4clHdbaQ==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -91,192 +86,85 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series aims to add display support for all display interfaces on
-BeagleY-AI board. More generally, it adds display support for TI AM62P,
-J722S, and related SoCs.
+TI's AM62P, J722S and AM67A SoCs contain same implementation of the
+display subsystem (DSS). There are two instances of the DSS (DSS0 and
+DSS1), each with two video ports (VP) and two video planes.
+Additionally the SoCs contain two OLDI TXes (OLDI0 and OLDI1), a MIPI
+DSI TX and a MIPI DPI output path.
 
-The main topics to highlight:
+DSS0 supports:
+- VP0: OLDI0 in single-link mode, or OLDI0 and OLDI1 in dual-link or
+  clone mode.
+- VP1: DPI
 
-- The data and sync signal polarities require accessing a register
-  (DPI0_CLK_CTRL) in the CTRL_MMR block. This has already been discussed
-  e.g. in
-  https://lore.kernel.org/all/20250730-fix-edge-handling-v1-0-1bdfb3fe7922%40bootlin.com/.
-  This topic is still open, and it also touches already upstreamed SoCs
-  with DSS (AM625). In other words, with this series, we don't have full
-  polarity support, and DPI works exactly like upstream AM625's does.
+DSS1 supports:
+- VP0: OLDI1 in single-link mode, or DPI
+- VP1: DPI or DSI
 
-- In the SoC, the two OLDI TX instances are shared between the two DSS
-  instances. This has been a bit tricky to solve neatly. In this series
-  the result is that in the DT we have three OLDI TX nodes, two under
-  DSS0, one under DSS1, representing the OLDIs that the DSS instance
-  can use.
+The DSI is only connected to VP1 of DSS1, but OLDI and DPI are shared
+between the DSS instances. Thus only a single VP can output to DPI, and
+a single VP can use an OLDI block. Note that in single-link
+configuration OLDI0 can be used by DSS0, and at the same time OLDI1 can
+be used by DSS1.
 
-- I'm no audio expert, but based on the original dts from Robert Nelson,
-  I did get HDMI audio working, but I see "davinci-mcasp
-  2b10000.audio-controller: Sample-rate is off by 400 PPM".
+The DSS IP itself is compatible with older SoCs. While we could use
+"ti,am625-dss" compatible string, we add a new one "ti,am62p-dss" to be
+on the safe side in case the driver needs to do something special for
+the dual-DSS case in the future.
 
-- The OLDI TXes have individual power-domains. This required quite large
-  changes to how the OLDI code is designed. In this version we add small
-  devices and drivers for the OLDI PDs, as aux devices/drivers. The
-  only point of these devices is to manage the PDs.
+Original patch by Swamil Jain <s-jain1@ti.com>
 
-With this series one can use the HDMI output on BeagleY-AI. I have also
-tested the DSI output with Raspberry Pi's 7" DSI display, and OLDI
-output with an oscilloscope (I don't have a suitable OLDI panel) with
-extra DT overlays.
-
-A note: current drm-misc-next, upon which this is based, is -rc2 and
-will crash the HDMI pipeline. The fix, d00ba321499c ("ASoC: soc-core:
-reset rtd->num_components after allocation"), is in -rc3.
-
- Tomi
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Aradhya Bhatia <aradhya.bhatia@linux.dev>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
-Changes in v7:
-- Drop tx-num-evt and rx-num-evt for HDMI from dts (similar to
-  3b4a03357aee)
-- Drop the component model for DSS and OLDI. I kept finding more and
-  more complications, especially when considering how to add the
-  bootsplash support (state-readout).
-- Support OLDI PDs as separate small aux devices, for the sole purpose
-  of managing the PDs. It feels slightly hackish, but no solution so far
-  has felt perfect. And this one is small.
-- Link to v6: https://patch.msgid.link/20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com
+ .../bindings/display/ti/ti,am65x-dss.yaml          | 27 ++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-Changes in v6:
-- Dropped all dependencies. They are either merged or not needed.
-- Dropped the dev_pm_domain_attach_by_node() based solution. This one
-  uses aux devices for OLDI and component-model.
-- Added quite many restructuring commits in preparation for the
-  aux/component-model change.
-- Link to v5: https://patch.msgid.link/20261103-beagley-ai-display-v5-0-f1c8d0e52bb4@ideasonboard.com
+diff --git a/Documentation/devicetree/bindings/display/ti/ti,am65x-dss.yaml b/Documentation/devicetree/bindings/display/ti/ti,am65x-dss.yaml
+index db7d3d216b64..5ddee18b4982 100644
+--- a/Documentation/devicetree/bindings/display/ti/ti,am65x-dss.yaml
++++ b/Documentation/devicetree/bindings/display/ti/ti,am65x-dss.yaml
+@@ -28,11 +28,38 @@ description: |
+   On AM62A7, the first VP is tied off in the SoC, and the second VP is routed to
+   external MIPI DPI pins.
+ 
++  AM62P SoC contains two instances of the DSS:
++  On AM62P DSS0, the first VP is connected to two OLDI TX instances (the second
++  TX shared with DSS1), the second VP to external MIPI DPI pins (shared with
++  DSS1).
++  On AM62P DSS1, the first VP is connected either to the second OLDI TX, or
++  external MIPI DPI pins. The second VP is connected to either the external MIPI
++  DPI pins or a Cadence DSI TX.
++
++  An important note about OLDIs on AM62P:
++
++  There are two OLDI hardware blocks. Each OLDI has certain configuration that
++  has to be done before it can be used. The OLDI blocks get this configuration
++  directly from the DSS block, via DSS registers. However, as a single OLDI
++  block can be used either with DSS0 or DSS1, the source for the configuration
++  changes according to a mux. This mux is set according to the OLDI
++  configuration registers in DSS0. Thus the OLDI control paths change at
++  runtime, and it is not obvious how to structure this in the DT bindings.
++
++  The solution used here is that each DSS node contains the OLDI nodes that can
++  be used with that DSS. Thus the DSS0 node has two OLDI child nodes, OLDI0 and
++  OLDI1, and the DSS1 node has one OLDI child node, OLDI1, so three OLDI DT
++  nodes in total. The two OLDI1 nodes thus refer to the same piece of hardware,
++  and they cannot be used at the same time. The selection which OLDI nodes to
++  use are chosen in the board dts files, so assuming the dts files are correct,
++  no resource conflict can happen.
++
+ properties:
+   compatible:
+     enum:
+       - ti,am625-dss
+       - ti,am62a7-dss
++      - ti,am62p-dss
+       - ti,am65x-dss
+ 
+   reg:
 
-Changes in v5:
-- Add Rb tags from Aradhya
-- New cleanup patch: "drm/tidss: Use the AM625 features for AM62A7"
-- Ensure tidss_oldi_create_pd_devs() is only called for primary OLDI
-- Add missing cbass ranges for DSS1 and DSI (DSS was already there) to k3-am62p.dtsi
-- Link to v4: https://patch.msgid.link/20261029-beagley-ai-display-v4-0-dc7f2b532478@ideasonboard.com
-
-Changes in v4:
-- Based on today's drm-misc-next
-- Dropped the CTRL MMR related code. This means the DPI polarities are
-  not quite right (the same as AM625)
-- Dropped the commit to convert OLDI to an aux driver. This version uses
-  a new (unmerged) PM dev_pm_domain_attach_by_node() to manage the OLDI
-  power domains.
-- Dropped a bunch of commits which were merged via "[PATCH 00/10]
-  drm/tidss: Preparation for AM62P and BeagleY-AI display support"
-  series.
-- Dropped tested-by tags, as the series has changed quite a bit.
-- Includes new fixes and cleanup patches:
-  - vp_bus_type removal: 
-    - "Add helper to identify the AM65x OLDI video port"
-    - "Stop using vp_bus_type for directly connected panels"
-    - "Drop the tied off video port check from mode validation"
-    - "Remove the unused vp_bus_type feat"
-  - OLDI:
-    - "Drop unnecessary forward declaration"
-    - "Fix wrong return value from tidss_oldi_mode_valid()"
-    - "Fix serial clock reference leak"
-    - "Fix cleanup on a failed init"
-    - "Move the setup of one OLDI TX to its own function"
-    - "Add power domain support"
-- Link to v3: https://patch.msgid.link/20260529-beagley-ai-display-v3-0-7fefdc5d1adf@ideasonboard.com
-
-Changes in v3:
-- Base on "[PATCH 0/6] arm64: ti: Use syscon for the Control Module"
-- Drop quotation marks from Rb tags
-- Drop Tested-by tags for the bindings patches
-- "drm/tidss: Add external data and sync signal edge configuration": Fix
-  error handling
-- "drm/tidss: Add support for DPIENABLE bit": set/unset DPIENABLE in
-  prepare/unprepare
-- "drm/tidss: oldi: Convert OLDI to an aux driver": Improve cleanups
-  (of_node_put, clk_put, device_link_del)
-- Dropped "arm64: dts: ti: k3-am62p-j722s-common-main: Make main_conf a syscon"
-- "arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS": Add
-  missing clocks and ti,oldi-io-ctrl for oldi1 node. Drop unused
-  main-gpio0-ioexp-intr-default-pins node. Fix MCASP1_AXR0 pin
-  direction. Fix DSS videoport numbering.
-- Link to v2: https://lore.kernel.org/r/20260513-beagley-ai-display-v2-0-9e9bcefde6bc@ideasonboard.com
-
-Changes in v2:
-- Add Rb and Tb tags
-- Drop "dt-bindings: mfd: syscon: Add ti,am625-dss-dpi0-clk-ctrl
-  compatible", which is now implemented with the below changes.
-- New patch "dt-bindings: display: ti,am65x-dss: Add ti,dpi-io-ctrl"
-- Modify "drm/tidss: Add external data and sync signal edge
-  configuration" to use the 'ti,dpi-io-ctrl' with offset.
-- New patch "arm64: dts: ti: k3-am62p-j722s-common-main: Make main_conf
-  a syscon".
-- Modify "arm64: dts: ti: k3-am62p-j722s-common-main: Add support for
-  DSS" to set 'ti,dpi-io-ctrl' properties
-- Drop generic desc in DT bindings for power-domains property
-- Fix pm_runtime_get_sync() return value check
-- Link to v1: https://lore.kernel.org/r/20260420-beagley-ai-display-v1-0-f628543dfd14@ideasonboard.com
-
-To: Jyri Sarha <jyri.sarha@iki.fi>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Swamil Jain <s-jain1@ti.com>
-To: Jayesh Choudhary <j-choudhary@ti.com>
-To: Devarsh Thakkar <devarsht@ti.com>
-To: Aradhya Bhatia <a-bhatia1@ti.com>
-To: Nishanth Menon <nm@ti.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-To: Tero Kristo <kristo@kernel.org>
-Cc: Jyri Sarha <jsarha@ti.com>
-Cc: Tomi Valkeinen <tomi.valkeinen@ti.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-
----
-Andrew Davis (1):
-      arm64: dts: ti: beagley-ai: Enable HDMI display and audio
-
-Jayesh Choudhary (1):
-      arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS
-
-Swamil Jain (1):
-      drm/tidss: Add support for AM62P display subsystem
-
-Tomi Valkeinen (7):
-      dt-bindings: display: ti,am65x-dss: Add AM62P DSS
-      drm/tidss: Remove the unused 'is_enabled'
-      drm/tidss: oldi: Skip the bridge lookup for a secondary OLDI TX
-      drm/tidss: oldi: Remove the next bridge check in the bridge attach
-      drm/tidss: oldi: Use of_drm_get_bridge_by_endpoint()
-      drm/tidss: oldi: Use scoped helpers for the OF node references
-      drm/tidss: oldi: Add power domain support
-
- .../bindings/display/ti/ti,am65x-dss.yaml          |  27 ++
- .../boot/dts/ti/k3-am62p-j722s-common-main.dtsi    | 110 +++++++
- arch/arm64/boot/dts/ti/k3-am62p.dtsi               |  20 ++
- arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts     | 178 +++++++++++
- arch/arm64/boot/dts/ti/k3-j722s.dtsi               |  16 +
- drivers/gpu/drm/tidss/Kconfig                      |   1 +
- drivers/gpu/drm/tidss/tidss_dispc.c                |   6 -
- drivers/gpu/drm/tidss/tidss_drv.c                  |  54 +++-
- drivers/gpu/drm/tidss/tidss_drv.h                  |   4 +
- drivers/gpu/drm/tidss/tidss_oldi.c                 | 338 ++++++++++++++++-----
- drivers/gpu/drm/tidss/tidss_oldi.h                 |   4 +
- 11 files changed, 670 insertions(+), 88 deletions(-)
----
-base-commit: f55214bedd962e2c70d45f958b4b5624fed9f5bc
-change-id: 20260420-beagley-ai-display-d7f634cde5f4
-
-Best regards,
---  
-Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+-- 
+2.53.0
 
