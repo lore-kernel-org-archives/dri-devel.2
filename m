@@ -2,76 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B068606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7638E606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWkswwkT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qa6AR9Ge
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D2ACC112D81;
-	Thu, 17 Dec 2026 08:05:09 +0000 (UTC)
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
- [209.85.128.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DEEAE112AE4
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 16:45:21 +0000 (UTC)
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bc1bb3e785so11477235e9.1
- for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 08:45:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 05D1E112D82;
+	Thu, 17 Dec 2026 08:05:10 +0000 (UTC)
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com
+ [74.125.224.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8012C10E980
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:11:17 +0000 (UTC)
+Received: by mail-yx1-f41.google.com with SMTP id
+ 956f58d0204a3-6806ed4e83aso362284d50.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 16 Dec 2026 23:11:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797491476; cv=none;
+ d=google.com; s=arc-20260327;
+ b=rBkH1SSnB/C50M2rHxWDCAlagz7CMl/72qwZ9MD7MYZsAxRo1ZD+zmpVqbTO5YXROG
+ CbZa1jEekG90xm1Kb3/v1BCPCDCsckgIKxY3C92Rz6s4PVy5+veBEFecauMnbrbv+KdI
+ aUOIuPwXN2VBElUc1+BaquJXYEDUZn9M/bPGcm0lOy43Kx3W29Jc8ujsy40ScVLZZMbU
+ Vo244hdoKv3JENhdmDD16tu8Gu+EPxaAqeiE7TXLVdyVq/aj5RH/NJDejrOtVcaP/I6c
+ XlKYM4ipurVERCYi/rS/Kiv1zL8FvSHGHdWCZPlGXO0ihKnhwLcDbRpCzPjhim627Lc5
+ P8pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=gz8CEXFuX1umNxh+su5NjxtMlg4xaSiZ64c6aNqfnGs=;
+ fh=Ft/2DQbE+bsT+yopNgBNfLzjV6xMhUzTHBE36x8qqIU=;
+ b=sgiBV1Ktp2YTNohh1SlxRd2lcENYVID8pYMbgKxHeHY7gX5lnVKDRixVBEpiJjgmwj
+ wXe7TEYmxZAEO3AKzxfY7wcfzhLVqha3V+J0Kwxdat8Anejj1Fm/DZB4T8IjIZvBuKHM
+ JJLzdTngGpLIW0+v3Zwj7COPJDOB9lwXUd/T+jPCSAdQRoaDqZISXPtwQXpGCvgp38uo
+ yClWMDWaX+3X6BsT1Jjj0WJwHd85d9Vsrdx7SZduZp7r3H4gC+nm3oSrqIHlxbhYVq43
+ eqQvcbtkimPa+oT5HOXLA0BZpMJUtzd/x5JrIjcs28oaXJdU+FYtj+ZA5ATxXeUGzEPq
+ Ab8g==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797439520; x=1798044320; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=xE/19nH53PfCHtt/ySSa9KBpr0cRQHgJAbmzntojZz0=;
- b=OWkswwkTGB198/a2w+QpdRUF9yUmeUqTMcrJLq+V6dkyvRNSuK9DSbgux8YUhi/Ik/
- 3DVTDA+sCvWZgKjRi4nHI9API2wYUUlYSq4bF0/MSNoFKTfdQ+E9ZR+P5p9o20LDC585
- nEkNwEWpWCc91qslPTQ3TEOXx8bn4yme19TeXyFtVnGhBQz4EEaaS9njGNkFsu2hkrVa
- PT2Lx8b36Tg9eqKKXQ5T+FxJv6+snKQ/xAquX4CVTU0ieP9OtErySQOPpejb2tuB3GMt
- jsG7mqNV79X3H8FZZote3k3B2SPlbaODxjlOpofYmPtkGZ3JfAJCqZ1rptmI524PkS8P
- 8fZQ==
+ d=gmail.com; s=20260707; t=1797491476; x=1798096276; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=gz8CEXFuX1umNxh+su5NjxtMlg4xaSiZ64c6aNqfnGs=;
+ b=Qa6AR9Gex0IhNfJsDtC57ZdqYe/yVHSscS71SErZgYER9v9Piff3q3jXrHoQTHB+3L
+ WSmgb+On0rfXjPCQum1uOZmmwc1XYajLG+rSM+VgskSiICUbvLx95AcxBUKrpn8v7grM
+ rIhanJ8P4sS80xTjQfYsL2esHKBCk/znN9Xi5Y3s1Jim4II7w/tpAuWmRudn5RzjGtqW
+ ZljJTEfQp6IBaSHNsFLdRPr74Vx1RhQJgR8DbLp84iFcQnrVjENrbKvTZonNaIoWwMKK
+ P5NYqm/1d/ljjecHqPBXH7u8ZNpKsBTE92WPxAQbtmwRTphnNyOEguWFPUKZQYLrqhsU
+ AsUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797439520; x=1798044320;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=xE/19nH53PfCHtt/ySSa9KBpr0cRQHgJAbmzntojZz0=;
- b=SlPUVZJg/C9ZQm/z3tEPu42VskRBo5rPeui6/JHgn2PrWXcyvvWxF9WZWkb7A4Mk/Y
- 5VF5cyIh0MslwsfRWrcNFBlGQYjuEaWUC47wYUy4GrWn4+9hRWG6wsKOZWfHdUUZvSgG
- VT1dvjVtPZ4RZumabF4A305hHlUT1O2qmLxvP3NpjH9iQ0lN2PZ17Vwhf/w28mcJSW6P
- f64Pav6W4J2NLYsc9aE6nRqfQpXvH8tV0L4xaOB51GQdRMHQWpqvn6L64oG+JDZGrtRW
- BUGCF+Udkta/cNfpswc6/hT68dBJRF5PngpMO0i0jjRKvEIAW6HsdnI/jiY5piUERa9F
- G7rA==
+ d=1e100.net; s=20260707; t=1797491476; x=1798096276;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=gz8CEXFuX1umNxh+su5NjxtMlg4xaSiZ64c6aNqfnGs=;
+ b=iwXwGAAm/EJC5k5JiN/R4GvhUPvFFpTowBTso1dgenmSC3xY+siGZRxtcM9qkvjP7b
+ Zq9O2IFjAeV4B9b0dDwfBUri4UZhPw/xEXTjUm0J3eWNvrYAXZ7uTF1PEqdhFBAizdCh
+ TRm8doJB+nEfPM3XW5sO+CeFRUaKCP/aW+JpGV83VPDEk/AW+CuTztSnTtetVDcKMj3i
+ 8GNRWOxMu/c4GPME+xDYKMpHb2R8xbSqj9gjoBamRyqrbAqWx7byEQVy8QiOxlsNM62U
+ tv/r4VnlwgQrtWB69AF+Sfa5D2AfD2LMnFc9uJjUPOTwJaGgqHMwwMNX5f+CZ/hCGM5n
+ KQYA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEKhtvkmbumlbtJArJDcktTz5zNUHe4QlXUdi+1JVjjazwalVYJL5/mgjOHrehkn7ju1ghMJ3egjqw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFlgyie8/mhUD5ouBgRlUK6SgTXUq7sAkPv8iguceXoIDk8r0d/
- kzIJHs7zk35kl8HQiFQDCzKzzE6hb0Ef8SkiO9Mbo2Zfq4re5mykBGpT
-X-Gm-Gg: AZFdTZdLdFfZa3Epr8Q1wVMpGBATrfyXI4+FySxZeoN8ySHU8lSliTYMN6tWDIDdvok
- cQ2PeEYeiadRbXjI6EF4NkttzzA3dXMQudp5ppa5hzoIGb/SibxscRlHbrvaX1Lk/veDf9dVlXN
- Pxil9BXsV/oOlmdE3ztZXgq0E3Z7/EJvBJ3p1/7cmi71e4q80efRYUkEkSW3VuWFsoPKgdPCDuj
- uIpgHF5y+FTo/cVdNr3pOJ0giu43OpV0dkbsI2cu7moBBn8LRVkLkFxR+x96pEoX6PEmWmtNINn
- 13dWJOd54aw8+aUkUfouWTw2uKhwuO5y6hZqHZX3KLkKJ3YfAfEnmYXOGN9asYWqzmvVH8ylyG+
- dES2y5QMlPyQrw0R6pUryf7ue0qOeO/VEpuBTseibHP1Qm7QtYz/FGmYl/JXhhlPnqQiuqLw4wk
- SKCM54RRLNK+7D1bYflR78yMf0QmgDJpEBoyyg+6ymmYs9ha+SQM6vGFXiMHvLGiRUvSZc6c3dI
- ZwA5clrwGlFQCg4dwPxjlREVWo50bJCTuI9gnMOlgYOA/Lr3W65JZSkAXMpKOU1B8wJTlxhAjpK
- YhLbotlc3c+LDgChnHN3LIKJzxZuTf/NKhyG2dIbjBb703k6QMbEHEnvNxm0owYPFvaoUIKCT4Q
- wJ8MbMrg=
-X-Received: by 2002:a05:600c:3490:b0:4bb:7347:d5df with SMTP id
- 5b1f17b1804b1-4bd92d3d61fmr61339515e9.13.1797439520138; 
- Wed, 16 Dec 2026 08:45:20 -0800 (PST)
-Received: from fedora ([193.165.157.230]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5be5d4cdsm6612518f8f.31.2026.12.16.08.45.19
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 08:45:19 -0800 (PST)
-From: =?UTF-8?q?Pavel=20Ondra=C4=8Dka?= <pavel.ondracka@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: alexander.deucher@amd.com, christian.koenig@amd.com, daniel@0x0f.com,
- dri-devel@lists.freedesktop.org, airlied@gmail.com, simona@ffwll.ch
-Subject: [PATCH] drm/radeon: Unregister the DRM device on PCI remove
-Date: Wed, 16 Dec 2026 17:44:42 +0100
-Message-ID: <20261216164442.1778955-1-pavel.ondracka@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ AL+hErFqi5mS7gVaDhNPVlQeGS1lMQ9PHF6Tekk7CyOcGiafjG/VqKSO2jt6V73Gwr1HVnDaIrzfS51qghY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH+o8NA+D6juTn0aoAHBK51+4C8+mdAqKvqDJoyazFZawTLDGH8
+ 9rHWnryhDhTDPeJndUwYC+MSN+/mWeGXsrQPoFaiyKT2jedNhCXmhSZobHl2yLa1qhCcbZPHBdN
+ j7AY3TWWEUDDNty26/WU/+75SXViIZs0=
+X-Gm-Gg: AZFdTZegf9mRJeWphZHl3OVF8ceGSr/YmqJfuc9IH9t1WHWGxMrTfGlSsku7Q8FkFPQ
+ v4z5BctqeqoxhDXWUOKsXLwv4wC4P2zFLRAKY6/fP9PgTMzsyrTQWQJ9TFayuCIUg3KhgFmiwnp
+ h878mMM/QgUdCt5oShOigCqLYN27V+anyDhKGRwYi8c9nwbJ45DaTZuRUMVSIHApH69cAsOjCM/
+ NRFmwg/CJ6sKzp1j0Upnzi6Sy1+k8IrHir3lGoA81+wSOX7PqE1s4g4lZOBDGs/6WIVYZ4BZk3p
+ jBs7DarEc3zJlLVocP33KnQCHaCKPY3fmj3zenqyzpdCOUGfU2Mk6o2ewwvftGOX7enk9k+y6yD
+ 0dUoHbTRYrSyuQ/U/3sWD67q6MtpaR+tPMVrUxZWdp+/+rb/GqQge3Usk
+X-Received: by 2002:a53:b44c:0:b0:67d:b155:883d with SMTP id
+ 956f58d0204a3-680b4efb007mr745858d50.16.1797491476184; Wed, 16 Dec 2026
+ 23:11:16 -0800 (PST)
+Received: from 723974502065 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 16 Dec 2026 23:11:15 -0800
+From: Qican Ma <goonsomeway@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 23:11:15 -0800
+X-Gm-Features: Aa3M54oI8RqQFY3iCX4LhvB8EyHiRacx4DwwxuNX4dC6XTKynk-xO0AKubPlAGc
+Message-ID: <CA+OT+OMP34M1uhPPZrHzgUGLCiBS9qHDOcMfgrHTmeS46X8AOA@mail.gmail.com>
+Subject: [PATCH] accel/amdxdna: fix use-after-free of hwctx waitqueue in job
+ release
+To: lizhi.hou@amd.com, mamin506@gmail.com
+Cc: max.zhen@amd.com, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:04:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,56 +98,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing drm_put_dev also dropped the call to drm_dev_unregister.
-This skips radeon_driver_unload_kms on unbind or module unload and
-can trigger a warning in irq_domain_remove.
+aie2_job_release() increments job->hwctx->job_free_cnt and then wakes
+up job->hwctx->priv->job_free_wq without any synchronization against
+aie2_hwctx_fini(). The fini path uses wait_event() on the counter
+equality job_submit_cnt == job_free_cnt; because the increment is not
+the last step of the release, the waiting side can observe the final
+count through the lockless fast path of wait_event(), return, and free
+hwctx->priv (and the hwctx itself in amdxdna_hwctx_destroy_rcu()) while
+the releasing CPU is still inside wake_up(), which then walks the
+waitqueue list and acquires the waitqueue spinlock in freed memory.
 
-Call drm_dev_unregister on PCI remove and leave the final
-drm_dev_put to devres.
+Increment the counter and issue the wakeup inside the waitqueue lock
+with wake_up_locked(). This makes job_free_cnt == job_submit_cnt imply
+that every job release has entered that critical section, so teardown
+can drain any in-flight wakeup by acquiring and releasing the same lock
+once after wait_event() returns, before freeing the waitqueue memory.
 
-Fixes: 745bae76acdd ("drm/radeon: Remove calls to drm_put_dev()")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/4897
-Link: https://gitlab.freedesktop.org/mesa/mesa/-/jobs/119135816
+Found with an LLM-assisted code review tool and verified by inspection
+on v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to
+lack of AMD XDNA hardware.
+
+Fixes: 4fd6ca90fc7f ("accel/amdxdna: Refactor hardware context destroy routine")
 Cc: stable@vger.kernel.org
-Signed-off-by: Pavel Ondračka <pavel.ondracka@gmail.com>
+Signed-off-by: Qican Ma <goonsomeway@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon_drv.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/accel/amdxdna/aie2_ctx.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/radeon/radeon_drv.c b/drivers/gpu/drm/radeon/radeon_drv.c
-index 53d06053dec8..350ef7518b84 100644
---- a/drivers/gpu/drm/radeon/radeon_drv.c
-+++ b/drivers/gpu/drm/radeon/radeon_drv.c
-@@ -367,6 +367,13 @@ static int radeon_pci_probe(struct pci_dev *pdev,
- 	return ret;
- }
- 
-+static void radeon_pci_remove(struct pci_dev *pdev)
-+{
-+	struct drm_device *dev = pci_get_drvdata(pdev);
-+
-+	drm_dev_unregister(dev);
-+}
-+
- static void
- radeon_pci_shutdown(struct pci_dev *pdev)
+diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
+index d3e46a0c4b3..f34ab28bdb6 100644
+--- a/drivers/accel/amdxdna/aie2_ctx.c
++++ b/drivers/accel/amdxdna/aie2_ctx.c
+@@ -77,12 +77,23 @@ static void aie2_cmd_put(struct amdxdna_drv_cmd *drv_cmd)
+ static void aie2_job_release(struct kref *ref)
  {
-@@ -620,6 +627,7 @@ static struct pci_driver radeon_kms_pci_driver = {
- 	.name = DRIVER_NAME,
- 	.id_table = pciidlist,
- 	.probe = radeon_pci_probe,
-+	.remove = radeon_pci_remove,
- 	.shutdown = radeon_pci_shutdown,
- 	.driver.pm = &radeon_pm_ops,
- };
--- 
-2.56.1
+ 	struct amdxdna_sched_job *job;
++	wait_queue_head_t *wq;
++	unsigned long flags;
 
+ 	job = container_of(ref, struct amdxdna_sched_job, refcnt);
++	wq = &job->hwctx->priv->job_free_wq;
+
+ 	amdxdna_sched_job_cleanup(job);
++	/* Paired with aie2_hwctx_fini(): incrementing the counter inside
++	 * the waitqueue lock makes job_free_cnt == job_submit_cnt imply
++	 * that every job release has entered this critical section, so
++	 * teardown can drain the in-flight wakeups by acquiring the same
++	 * lock once before freeing the waitqueue.
++	 */
++	spin_lock_irqsave(&wq->lock, flags);
+ 	atomic64_inc(&job->hwctx->job_free_cnt);
+-	wake_up(&job->hwctx->priv->job_free_wq);
++	wake_up_locked(wq);
++	spin_unlock_irqrestore(&wq->lock, flags);
+ 	if (job->out_fence)
+ 		dma_fence_put(job->out_fence);
+ 	if (job->drv_cmd)
+@@ -897,6 +908,18 @@ void aie2_hwctx_fini(struct amdxdna_hwctx *hwctx)
+ 	wait_event(hwctx->priv->job_free_wq,
+ 		   atomic64_read(&hwctx->job_submit_cnt) ==
+ 		   atomic64_read(&hwctx->job_free_cnt));
++
++	/* The counter comparison above is only a point-in-time check:
++	 * the last aie2_job_release() increments job_free_cnt before it
++	 * has finished waking up this waitqueue, and wait_event() may
++	 * observe the final count without ever touching the waitqueue
++	 * lock. Acquire and release the lock once so that any in-flight
++	 * wake_up_locked() has completed before the waitqueue memory is
++	 * freed below.
++	 */
++	spin_lock_irq(&hwctx->priv->job_free_wq.lock);
++	spin_unlock_irq(&hwctx->priv->job_free_wq.lock);
++
+ 	mutex_lock(&xdna->dev_lock);
+
+ 	aie2_hwctx_sched_free(ndev, hwctx->priv->sched);
+-- 
+2.54.0 (Apple Git-157)
