@@ -2,94 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EA4606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FD8606A32C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=JXMCaj+d
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7JsXUdL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 68926112CF1;
-	Thu, 17 Dec 2026 12:41:54 +0000 (UTC)
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
- [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 63AA0112FEA
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:41:48 +0000 (UTC)
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi
- [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id E3B426DC;
- Thu, 17 Dec 2026 13:38:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797511137;
- bh=jfNeWqRRJCi7S5nzPfIF1yFNHA/K8dmYkC5TPeKCmDE=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=JXMCaj+dTXTI+bhiU9/r/1Xv/0Sx0FrjIUxtowNCGNecMSBTs8M17wf1TI3xu44tr
- 6eHZfbeespJwTkIY+kaYjEIqbb1wisteXSm2juP64cJb1eZTvmgOAWlsmAd5IpdPIf
- 1M/RGr5vZSjfh7Mdo0tN3flHIqjkmY1JTS04RpbM=
-Message-ID: <289ec1f2-63e5-4233-b255-c0581a3e6b24@ideasonboard.com>
-Date: Thu, 17 Dec 2026 14:41:43 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id 76118112FDE;
+	Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
+Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C280610EFD2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:41:51 +0000 (UTC)
+Received: by mail-dl2-f4.google.com with SMTP id
+ a92af1059eb24-1b5e3f5d33eso349779c88.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 04:41:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797511311; x=1798116111; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=wajI/SAmNVcrz/7+19G+THUuEl1+GhhiNtz4TjdqMmg=;
+ b=F7JsXUdLngsEmby8Liy+lqwIc47MiPc8OBfhZbGwMM9xAEyItoO+gqimVBp+qx3jWZ
+ qW6bg8Ue2W1n6GlMOOk580n1n31V+kPclTp1AXLY8Mmh64hvyqxKihVrBni3KUPWAso/
+ 8MFJIOVTiuoiXAB8ry/xRriD1Ec1okqSHVFK+zOhYBaO1V9CZJFoOnEStV0Zb+BnSIYm
+ krl7aDwhs6WK764s6+euoERsldyrErHCey2iXfmqHIuZvR5N6YaaIyvzSZPDliTdLqAf
+ zFg/9mjzBzCf/MnEaNqmEgYXBci//nBA7e/0sXKWaeS2PbOmqYadltv8JyJOSegpKSIF
+ 8H9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797511311; x=1798116111;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=wajI/SAmNVcrz/7+19G+THUuEl1+GhhiNtz4TjdqMmg=;
+ b=f2TLnCBe3HmOSdoAGIlyJ7Zioa3HfS5X+tPqm/zG8fC6L3g6VBLCLaOqEasWdRZTFF
+ pap0kcuvOMycewKam9RYzB0c/1pzyK0g5Yorlo8PfItovERY7+OFPp0qMp6mar1Jer/0
+ E93yq4m1dsnCg3dEnNAUrcJhzJSyhwhXG3cS8k2mTj1y036krSgPfveM3e6CC05mb6UN
+ rkwvLAbEgx2vPyQaWOjVg+zdfEckp1sc7z9ntTpW5h3NgIr2pW89EqKf+oUtCHtaUJtm
+ uoCQbRhxJRfsQwtGZxrOH73nR8H2noIWqq3vKmNuuxUEWYksKVfhFT+XyvyvNtpeyu8W
+ 2Gkw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFviR+auVIVmJMMDTHIcCSj8kysxupi2KVUSKJQHw9oiP4ATSW1yYARQc1dXBK0J7isIVWQw8qqyuE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGirDsv7sCVpOLsNJ8nhkiGaa8EGhdzM4S2QUOyHNyhmF8znGfM
+ 4/H71ZzYvAfDmT6E++ZUVxp31VeWOec8J45LeKWMhr02JEUtOxBV/p1P
+X-Gm-Gg: AZFdTZeBTFml5GpS/tJTxS9RJh65fIBbosfIAomOtNgsRhg8KQXIPTHT2DNXMRHVvD8
+ pjQvA7L89SFIumueV+mxJv9+SA5Kc74vOq+5WIeN88u6IHPIj8vgOZK+5vPAOVeuW5IHIFVFlji
+ YXs+8D3c64s23SIGisUFiE3Opw0tkmYb2AHB8/yVAqYzrokSHxRjGkQ7Y29QB2YaTYjwshK1wh6
+ Z/j5EKj+2SBpoHHzdsvaBkwznM0PrtJxAsVYbSk4O+q/jgrvVyNxYl2xnA0lh7x8B7r3qQVCV+w
+ zjA+V1hhBhuGpSckRP4WxAi242xY7enpvqwmnsJGM61zymzST69yibJtJCvlPNjOcGJ4YYpAYzE
+ MPs1kjtSBY776VEXj8D/20HSmoXJSdJI+XbhiOkqRhT+XkEHgquGjsxTtn7o2LeKVZp6wHcIgJm
+ J6ZU8sEuhglKFFYtO1PtWBmfhW7xvYs6j/Vy9UP8Gch//q/mhimg8PV3AdIAZWpLy6ZEnUtau/3
+ Ajeb7mAa3bqWXivCbRN2xYkGMFGksblwqOT/iBk8FreqxTvuRPxL99yIvxthEjEbvn3KsOY0lEE
+ yKc8llFJDxRDzIij/8iSzXPJO7mYOSZCyb4qoLv9GsVr/w==
+X-Received: by 2002:a05:7023:d201:20b0:1b7:8073:c168 with SMTP id
+ a92af1059eb24-1bc0a40cd47mr1511195c88.6.1797511310761; 
+ Thu, 17 Dec 2026 04:41:50 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b7841a6739sm17405062c88.6.2026.12.17.04.41.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 04:41:50 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Chris Wilson <chris@chris-wilson.co.uk>,
+ Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/modes: Restore 250 kHz pixel clock steps in drm_cvt_mode()
+Date: Thu, 17 Dec 2026 20:41:43 +0800
+Message-ID: <20261217124144.2400368-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/omap: reassign hw overlays left stale by
- suspend/resume
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org,
- linux-omap@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- bparrot@ti.com
-References: <20261111224015.2003c9ba@kemnade.info>
- <7hld5ql626.fsf@baylibre.com>
- <29b8f72c-f6db-4e76-8a8e-a838088e974a@ideasonboard.com>
- <20261217133941.499fd198@kemnade.info>
-Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- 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
-In-Reply-To: <20261217133941.499fd198@kemnade.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,47 +82,107 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Without EDID, virtio-gpu can add both a DMT mode and a preferred CVT
+mode for the same resolution. For 1680x1050 at 60 Hz, the CVT clock
+is 146357 kHz instead of 146250 kHz. This keeps
+drm_connector_list_update() from merging the otherwise identical modes.
 
-On 17/12/2026 14:39, Andreas Kemnade wrote:
-> On Thu, 17 Dec 2026 14:10:24 +0200
-> Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
-> 
->> Hi,
->>
->> On 15/12/2026 21:03, Kevin Hilman wrote:
->>> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
->>> but not omapdrm's global state.  Suspend's disable commit releases the
->>> planes' hw overlays from the global overlay map; resume restores the
->>> saved plane states, which still point at those overlays, and
->>> omap_plane_atomic_check() keeps them since nothing seems to have
->>> changed.  The map now says the overlays are free while planes use them,
->>> and the next suspend warns when it releases them again:
->>>
->>>     WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
->>>
->>> Drop a plane's overlays in atomic_check when the global map doesn't
->>> assign them to the plane, so that a visible plane gets overlays assigned
->>> again.
->>
->> This sounds a bit odd to me. If the issue is that suspend/resume messes
->> up the state, shouldn't the fix then be at suspend/resume? Why does it
->> have to be in atomic_check? So why not clear the overlay and r_overlay
->> at omap_drm_suspend (or resume).
->>
-> I think the issue is that the overlay does not come back after resume, because
-> at some point an old state is restored and the overlay is not moved around.
-> Do not find my logs at the moment.
-> But with this odd fix this all seems to work with OMAP3 + DPI/SPI Panel.
-Yes, I didn't mean the fix doesn't help. I meant how the fix is 
-implemented didn't look good (as in, what I'd try) to me.
+The conversion to a 64-bit intermediate left the remainder calculation
+reading the zero-initialized mode clock. Store the quotient first, then
+round the clock down to a multiple of 250 kHz. Check both normal and
+reduced blanking against the corresponding DMT clocks in KUnit.
 
-  Tomi
+OpenAI Codex identified the bug, wrote the fix and test, and ran KUnit.
 
+Fixes: 8a5bbf327aa1 ("drm: Use u64 for intermediate dotclock calculations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
+---
+Booted next-20261216 with CONFIG_DRM_KUNIT_TEST=y on x86_64 and i386
+under QEMU 8.2.2 TCG. With only the test hunk, drm_modes_cvt failed
+on both (146357 and 119217 kHz). With the fix, both clocks match the
+DMT entries (146250 and 119000 kHz). All 664 tests selected by
+kunit.filter_glob=drm* passed on each architecture.
+
+A separate local KUnit check used drm_add_modes_noedid() followed by
+the preferred CVT mode and drm_connector_list_update(). Both normal
+blanking entries merged into one and the reduced blanking mode stayed
+distinct. No physical display was used.
+
+For stable trees without drm_kunit_add_mode_destroy_action(), apply
+only the drm_modes.c hunk. Codex also drafted this message as part
+of a review of DRM timing arithmetic.
+
+ drivers/gpu/drm/drm_modes.c            |  2 +-
+ drivers/gpu/drm/tests/drm_modes_test.c | 34 +++++++++++++++++++++++++-
+ 2 files changed, 34 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_modes.c b/drivers/gpu/drm/drm_modes.c
+index e1eed13a8e94f57666037189c39b9423dd057a2d..6dcc13254e43e57aceca37a8db8385f96008703f 100644
+--- a/drivers/gpu/drm/drm_modes.c
++++ b/drivers/gpu/drm/drm_modes.c
+@@ -803,8 +803,8 @@ struct drm_display_mode *drm_cvt_mode(struct drm_device *dev, int hdisplay,
+ 	tmp = drm_mode->htotal; /* perform intermediate calcs in u64 */
+ 	tmp *= HV_FACTOR * 1000;
+ 	do_div(tmp, hperiod);
+-	tmp -= drm_mode->clock % CVT_CLOCK_STEP;
+ 	drm_mode->clock = tmp;
++	drm_mode->clock -= drm_mode->clock % CVT_CLOCK_STEP;
+ 	/* 18/16. Find actual vertical frame frequency */
+ 	/* ignore - just set the mode flag for interlaced */
+ 	if (interlaced) {
+diff --git a/drivers/gpu/drm/tests/drm_modes_test.c b/drivers/gpu/drm/tests/drm_modes_test.c
+index f5b20f92df8be73ad9ef46aedae8b855e637e4dd..c79056617d0eaf2a5e71a57ce1b85d68aff89d97 100644
+--- a/drivers/gpu/drm/tests/drm_modes_test.c
++++ b/drivers/gpu/drm/tests/drm_modes_test.c
+@@ -201,7 +201,39 @@ static struct kunit_suite drm_modes_analog_tv_test_suite = {
+ 	.test_cases = drm_modes_analog_tv_tests,
+ };
+ 
+-kunit_test_suite(drm_modes_analog_tv_test_suite);
++static void drm_test_modes_cvt_clock(struct kunit *test)
++{
++	struct drm_test_modes_priv *priv = test->priv;
++	struct drm_display_mode *mode;
++	int ret;
++
++	/* DMT 0x3a: 1680x1050 at 60 Hz */
++	mode = drm_cvt_mode(priv->drm, 1680, 1050, 60, false, false, false);
++	KUNIT_ASSERT_NOT_NULL(test, mode);
++	ret = drm_kunit_add_mode_destroy_action(test, mode);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, mode->clock, 146250);
++
++	/* DMT 0x39: same mode with reduced blanking */
++	mode = drm_cvt_mode(priv->drm, 1680, 1050, 60, true, false, false);
++	KUNIT_ASSERT_NOT_NULL(test, mode);
++	ret = drm_kunit_add_mode_destroy_action(test, mode);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, mode->clock, 119000);
++}
++
++static struct kunit_case drm_modes_cvt_tests[] = {
++	KUNIT_CASE(drm_test_modes_cvt_clock),
++	{ }
++};
++
++static struct kunit_suite drm_modes_cvt_test_suite = {
++	.name = "drm_modes_cvt",
++	.init = drm_test_modes_init,
++	.test_cases = drm_modes_cvt_tests,
++};
++
++kunit_test_suites(&drm_modes_analog_tv_test_suite, &drm_modes_cvt_test_suite);
+ 
+ MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
+ MODULE_DESCRIPTION("Kunit test for drm_modes functions");
+
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
