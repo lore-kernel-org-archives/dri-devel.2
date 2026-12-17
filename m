@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988AC606A329
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE6A606A32D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 08:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuHedbMy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHrhlvVU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C0609112DCB;
-	Thu, 17 Dec 2026 08:06:46 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 19BC4112DC7
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 08:06:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1AC2510E47A;
+	Thu, 17 Dec 2026 08:18:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1D24910E36C;
+ Thu, 17 Dec 2026 08:18:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4C77760F97;
- Thu, 17 Dec 2026 08:06:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDC81F00936;
- Thu, 17 Dec 2026 08:06:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B681F462DA;
+ Thu, 17 Dec 2026 08:18:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC531F01571;
+ Thu, 17 Dec 2026 08:18:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797494791;
- bh=kt5yyteYlsEwWQN5bHZ49f5jULh2Gxm7xVP8yv330Ts=;
+ s=k20260515; t=1797495529;
+ bh=Eo+mFNJB3A2KljRSUCRXh606M2hlMXcumpqF+REkTHM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nuHedbMyfaf/YlSriW9M1QugEE4T9pZumXzYfI50N5aNCYdk8zBu7uRTo01T2mGTg
- E23OQOtAw9LKcYeSW50jfGlWHDo25EHHSYEq6O/eR6bBgONHKRCme4MxcdgUJp3uaF
- 77KAPsvr7TsPDowEOI10ueam61YH/KO1eizUm8EUtNvReU2T/QSXzpc6gf9dVhgpC0
- XNIew8hjBZGYABHLoW47Mjv7a67NvA9PsrhH10XIc+ZkvtP1wI1Jf6HT/8jKxlp6SA
- htIbYvqKHvBTLIO+/gaCkiNggtH2unu2ZLW6cTRzrrZgGbpA3bIknLibvGkTsUOeZJ
- 4AFE8dtgPLrRA==
-Message-ID: <sashiko-outbox-274749@kernel.org>
+ b=DHrhlvVUAl1v09pbTqUFf+4yjGlWUZHxLA1Le+P5PmiSwkx7As5LDqczc2odfAIJ3
+ GVAIJARUH042leiqPRdAJC7sJVqvyLngblDYUo9U7N9iKJHK4V5ySputjOiQ3COC1/
+ LugvJ08/ccrP2jSjGdHGUdlWCAwZ0p03WP5YvGAwsRK7QCp3ROzuc9KXjb1TDQXBXu
+ 9IuRwWLX6Ye0BDcIj0hqKif8dIG3XOx1cuEFNQxAtQJZ5aC0VB6al2n69e+Cp1awP6
+ +G3Wn0Id9i+2yavAcCGCz3JuJMoP5iBHkNqPydJkVut9zwSjPdDCILryfFY39SapmA
+ nIXJsnyOBUPEw==
+Message-ID: <sashiko-outbox-274765@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/tyr: retain slot data when activation fails
-To: "Shengqiang Zeng" <poilandgginchi@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261217-batch4-work-v1-1-43f61b22479e@gmail.com>
-References: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
- <20261217-batch4-work-v1-1-43f61b22479e@gmail.com>
+Subject: Re: [PATCH] drm/radeon: Unregister the DRM device on PCI remove
+To: =?utf-8?b?UGF2ZWwgT25kcmHEjWth?= <pavel.ondracka@gmail.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216164442.1778955-1-pavel.ondracka@gmail.com>
+References: <20261216164442.1778955-1-pavel.ondracka@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:06:30 +0000
+Date: Thu, 17 Dec 2026 08:18:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,80 +54,79 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/tyr: Slot::Faulted drops IoPageTable before GPU reset on
-  probe/unbind
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/radeon: radeon_pci_remove() unsafely tears down rdev with
+  open fds/mmaps
+- [High] drm/radeon: radeon_pci_remove() causes fbdev NULL deref and UAF
+  on close
 --
 
-commit 98e64d2498991a4721b80e7119dc319ee41457e7
-Author: Shengqiang Zeng <poilandgginchi@gmail.com>
+commit a60d148e623858ba56cfd88ac715a2ac008e9261
+Author: Pavel Ondra=C4=8Dka <pavel.ondracka@gmail.com>
 
-drm/tyr: retain slot data when activation fails
+drm/radeon: Unregister the DRM device on PCI remove
 
-This commit adds a Slot::Faulted state to SlotManager so that when slot
-activation fails, the slot data is retained until the slot manager is
-destroyed and the slot is excluded from future allocations.  It also
-updates the safety comment in VmAsData::as_config() to reflect this.
+This commit re-adds a radeon_pci_remove() callback to radeon_kms_pci_driver
+that calls drm_dev_unregister() when the PCI device is removed.
 
-Link: https://lore.kernel.org/all/20261207-emailbox-review-0005-v1-1-e19c1d=
-a33991@gmail.com/
+Link: https://gitlab.freedesktop.org/mesa/mesa/-/jobs/119135816
 
-> diff --git a/drivers/gpu/drm/tyr/slot.rs b/drivers/gpu/drm/tyr/slot.rs
-> index d194ead53f710..1aa4d220b729f 100644
-> --- a/drivers/gpu/drm/tyr/slot.rs
-> +++ b/drivers/gpu/drm/tyr/slot.rs
-
-[ ... ]
-
-> @@ -235,7 +245,14 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_=
-data: &T::SlotData) -> Resul
+> diff --git a/drivers/gpu/drm/radeon/radeon_drv.c b/drivers/gpu/drm/radeon=
+/radeon_drv.c
+> index ad5dc88fd9bbd..ae90932dd52f8 100644
+> --- a/drivers/gpu/drm/radeon/radeon_drv.c
+> +++ b/drivers/gpu/drm/radeon/radeon_drv.c
+> @@ -1065,6 +1065,13 @@ static int radeon_pci_probe(struct pci_dev *pdev,
+>  	return ret;
+>  }
 > =20
->      /// Activates a slot for the given seat.
->      fn activate_slot(&mut self, slot_idx: usize, slot_data: T::SlotData)=
- -> Result {
-> -        self.manager.activate(slot_idx, &slot_data)?;
-> +        if let Err(err) =3D self.manager.activate(slot_idx, &slot_data) {
-> +            // The activation callback may have programmed hardware befo=
-re failing.
-> +            // Keep its resources alive and prevent reuse of the slot.
-> +            self.slots[slot_idx] =3D Slot::Faulted {
-> +                _slot_data: slot_data,
-> +            };
-> +            return Err(err);
-> +        }
->          self.record_active_slot(slot_idx, slot_data);
->          Ok(())
->      }
+> +static void radeon_pci_remove(struct pci_dev *pdev)
+> +{
+> +	struct drm_device *dev =3D pci_get_drvdata(pdev);
+> +
+> +	drm_dev_unregister(dev);
+> +}
 
-[Severity: Medium]
-Does storing slot_data in Slot::Faulted prevent the IoPageTable from being
-freed while the GPU may still reference it?
+[Severity: High]
+Can calling drm_dev_unregister() here crash or trigger a use-after-free if
+userspace holds a DRM fd or GEM mmap open across PCI unbind or hot-unplug?
 
-The only current caller of Vm::activate() is Firmware::new(), called from
-TyrPlatformDriver::probe().  If AddressSpaceManager::as_enable() writes
-TRANSTAB and times out on MmuCommand::Update, activate_slot() moves the
-Arc<VmAsData> into Slot::Faulted and returns the error.
+Unlike drm_dev_unplug(), drm_dev_unregister() leaves dev->unplugged false,
+skips unmap_mapping_range(), and runs radeon_driver_unload_kms() before
+drm_minor_unregister().  radeon_driver_unload_kms() finalizes TTM in
+radeon_ttm_fini() and sets dev->dev_private to NULL.
 
-probe() then unwinds and drops its local mmu first, before regulators and
-clocks and without resetting the GPU or powering off L2.  Dropping mmu
-destroys SlotManager and immediately runs IoPageTable::drop() ->
-free_io_pgtable_ops() while hardware may still reference the page table.
+When an already-open DRM fd is closed afterwards, drm_file_free() releases
+GEM/TTM BOs against the finalized TTM device (use-after-free) and then calls
+radeon_driver_postclose_kms(), which dereferences NULL dev->dev_private in
+mutex_lock(&rdev->gem.mutex).
 
-This causes a DMA use-after-free and breaks the IoPageTable::ttbr() safety
-contract claimed in VmAsData::as_config().  The same teardown order also
-happens on unbind in TyrDrmRegistrationData, where fw drops the last
-Arc<Mmu> before clks and regulators without a GPU reset.
+Because dev->unplugged stays false, drm_ioctl() also keeps dispatching
+ioctls such as radeon_info_ioctl() against NULL dev->dev_private.  Unrevoked
+GEM mmaps can fault in radeon_gem_fault() into torn-down TTM state, and a
+concurrent open() can hit radeon_driver_open_kms() with NULL dev_private.
 
-Resetting or powering down the GPU before dropping Mmu on probe failure
-and unbind would ensure hardware is idle before retained page tables are
-freed.
+[Severity: High]
+Does unregistering the device while /dev/fb0 is open cause a NULL pointer
+dereference and use-after-free when /dev/fb0 is closed?
+
+drm_dev_unregister() calls unregister_framebuffer(), but an open /dev/fb0
+holds a reference on fb_info and defers radeon_fbdev_fb_destroy().
+drm_dev_unregister() then runs radeon_driver_unload_kms(), tearing down
+mode_config and TTM and clearing dev->dev_private to NULL.
+
+When /dev/fb0 is closed, fb_release() calls radeon_fbdev_fb_release(),
+which loads NULL from fb_helper->dev->dev_private and dereferences
+rdev_to_drm(rdev)->dev.  put_fb_info() then invokes radeon_fbdev_fb_destroy=
+()
+against the destroyed mode_config and TTM state.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-wor=
-k-v1-0-43f61b22479e@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216164442.1778=
+955-1-pavel.ondracka@gmail.com?part=3D1
