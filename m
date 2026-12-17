@@ -2,106 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE7D606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BC7606A32C
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=FkPaGGBr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3fQZn/+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E560E10E37F;
-	Thu, 17 Dec 2026 13:25:57 +0000 (UTC)
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com
- [74.125.224.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C17710E37F
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:25:51 +0000 (UTC)
-Received: by mail-yx1-f41.google.com with SMTP id
- 956f58d0204a3-680b4095ddaso739448d50.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 05:25:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797513950; cv=none;
- d=google.com; s=arc-20260327;
- b=QKfbF/GKK0shfpHnctTcA4y0TOiTYwdvrpES9Mb7JpoNPr8g1EFuDhFvoD9PY+Z4Dv
- Ju07z7YPji7DslkBHNzdvRKhuYUP8cOXv31B1E7v93jGIzRBTT5LPrJTRGtl6AlrhWtt
- 2JfG3/q6xq/NGgbs9lLmmJqQX0n95mkC/A7hq+sY3WXNVjGLi43LMyII2vk9YhZVWj/m
- 1CVzdCdGd2T3SGzb0Vmp1Idh2YXH08UPbvhOwym2dCcHV72267nOr5WS+gXTpfCwkaNJ
- WDua54nuW4uy9MxAQ6F5lMItx7eS/6I/GeAJEhwUPa+H3jtZERO75PnDIDb9V1X6q0mJ
- ppIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
- fh=OMuk/hU8hbz4lacb6B5trRs/RQn5AngG5v3ueeC6saY=;
- b=aPXnX4CL94XoyvSXeJCxF9VlvBX8rLH7vqOsu1nUTjUG/vahhrdVF2mfoNnIDewoww
- fmd0oi23+OnfmeCGmbfWCxbco7cGgt6EXbNawUcmwjZoAOrSTSRJGRsEe+mqVAh2Y+Xn
- dFq7wuTgmxLoNlbBZLcIwNr5K4pLvziV4gylSA2C8dxNhUzjOvx7yf7jK6/YRLoYvTza
- BNou2FV5RheSMkHpfxAfEGkbiBLfpaVEkywWFAd8eqgEV0mKw3iA0+RXmUHgO+jgWZvk
- FJ6EfGZJ3Mr67bWCPMD04qKPtxen0L+SLajROMN/atMzBGWA17+kGHQwDtRa2lov4ChP
- NHSA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1797513950; x=1798118750;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
- b=FkPaGGBrJMIsj+CuCYO9M7KyDNqz0pZypI/wBup90xXXk5KhxkPIhXAPAjVi0HeBMt
- P93Z6Ci2kzQHEVINshM4jozVk9cO+faOAOL9c4DTGrqPt8C9Kf0gKIWVO945MvYy8cMo
- Pk07BFM7vYKRzivR26N3oSnLIVDgFGBLh1sx8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797513950; x=1798118750;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
- b=kKuduDqT3W2uoh/egicXh7odpnqpVvsndq4IhArIS2Lnu86v+m1uDtmvDKxn/DE7Je
- lKzZ4nVDt1XpT263NaxOICRtvT5VEEqI41azMYue9kyKG9Hvt/NoMecx8MNk2Cbeyhyo
- FE9hxkJAMqvbKitWKL/HfEskTMw8Tpok6PW6zK4xWZCseWU0KdT9aiAfSWJVw0PDbQ73
- 83iriKnz5Dnh6u3p9i/eIMwnT/bk+68r7jDzJvsD7neKbVR3fDP5aWKEUIwHx3+hzWWs
- ukMeKeNl1ZTo67YV5rIUDi8Ln92PlAsgeBwM0mRp/e/9IspA0wkzhTJJq/2SixT2N3/g
- polA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFm2sPnv7rId4XpS1LkNmld7dqtlO4Tnt1rptLcNK9X/Rr/LgSnvXteeIuIQMCxD2l/zl9W0hAF4Fw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHCKPc2Ui8awstIjE0CYLyJ280dGvmnC9EPHiIsR3Da9/PXHtxw
- cS8wv2ISXvpCtmItfoAciqJg6bh5VqpMsd52bjjhyOc/hGt95SyAsUQ56LFOr/sNJ45BP/ggacn
- ticmwoXIyeczpEP7qWVqyGTH27Ma0qqHjYXILj5oEkQ==
-X-Gm-Gg: AZFdTZcrOKNtUbxRTFOgxY8MKzCY5qq5gSttAKcN1rqSFS8RqzPK1MugC7/JeYOTsH2
- THJFnZaYaUFFl+swtTckGeSA4egqDSOAXZmFzrkLRfmpc03zHYNcTOscf7mM7sQurXyp3sVkW7n
- 40lgkqo++Mr9cVQ7h/pg916ohd5fDyLD4+KvJQK+kz1Yy1LCwtEzCSVyZq4hDVe5tuobyzofbQ5
- 0W9+IFUxBuHdp8erB0N2omy98rFo0v6N2uEhGzcvkr3NzIgO6pipxYIip/ZkzZiMxQ7S+4muw4U
- 80Lxq3m1FVQTjjK5Atj7qFFWPkX6sPHDYoZhAT8VlcjcBy8PJnNQ/3q//Hh8aCj43AVIEH55Zu/
- 93GcFzOOHTgEV/Mw9gbEn7Ml5d3HKztYSPVsgoLfZe7UZokxr2oRW/xsCjUlxyxgeO52DIttevk
- 4SUrMGOfPsU2xP
-X-Received: by 2002:a05:690e:4510:10b0:680:95b3:5fe5 with SMTP id
- 956f58d0204a3-680bd5abe83mr477860d50.30.1797513950152; Thu, 17 Dec 2026
- 05:25:50 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF62F11306C;
+	Thu, 17 Dec 2026 13:26:46 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 43CAD11306B
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 13:26:40 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 50641613F3;
+ Thu, 17 Dec 2026 13:26:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E92A51F00936;
+ Thu, 17 Dec 2026 13:26:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797513999;
+ bh=iBNNuYNSLR8KlrYH5UGnZUhgNnEJfFsrlhfmdzqIczI=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=L3fQZn/+6NpzBx8BWG13nZsG6IpuShv5NONPgv+v8Nq8heI4Viz9e3R/ET2vjxFac
+ b0IGgfT8qj+tewpQEweTk0hHJj0pHPGNB2C0JESNgLtqlFiLrTcXQhw04wdEp8sh6+
+ XeeQXPTnaN2ADsRGx4IvCTZe0vMYdQRod6lka4ngaEnt2BmSKrx0D3/aiNUgLLJBwC
+ oJBJeEqSSJuyXcpnnj414I8ivJ0sRu/BUtvPr65XdLHyTwtLq/oF8slr8rKSbvz1nw
+ 9uFJfFtNNYqY+uKXVo3CmmJfXDxk6c1JBehJD+lnQh8qvkdqz/rMhQqEsi41Os4qoV
+ +VnAVGXWB0PEA==
+Message-ID: <sashiko-outbox-275354@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 13/24] drm/tests: edid: Fix conformity for 4K RGB/YUV
+ 340MHz EDID
+To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-13-3e838d2231b2@collabora.com>
+References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-13-3e838d2231b2@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
- <20261211143522.1625424-3-dario.binacchi@amarulasolutions.com>
- <179732852525.298758.15646485013440395581.b4-reply@b4>
-In-Reply-To: <179732852525.298758.15646485013440395581.b4-reply@b4>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Thu, 17 Dec 2026 14:25:38 +0100
-X-Gm-Features: Aa3M54rRRQBsd2ADBOgTEsUOprZIFJ0zFDHXNXT0RCmxvVqYjmvBsa6wRJhN8FU
-Message-ID: <CABGWkvpkJf58W5N1kEYr-yNKBRoPbi5JidjSr=YrRL=AYSLg7g@mail.gmail.com>
-Subject: Re: [RFC PATCH v3 2/6] drm/mxsfb: Use the bridge connector
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maxime Ripard <mripard@kernel.org>, linux-amarula@amarulasolutions.com, 
- michael@amarulasolutions.com, 
- =?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
- simon.holesch@bshg.com, David Airlie <airlied@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marek Vasut <marex@denx.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 13:26:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,93 +51,96 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Luca,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/tests: commit message cites removed YCbCr 4:2:0 Video Data
+  Block
+- [Low] drm/tests: missing Fixes trailer for commit 54a5f1c4d5f8
+--
 
-On Tue, Dec 15, 2026 at 10:55=E2=80=AFAM Luca Ceresoli
-<luca.ceresoli@bootlin.com> wrote:
+commit 10fe8dd92c14641f6a2a56ac2a184ac928e92683
+Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+
+> drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz EDID
 >
-> Hi Dario,
+> The test EDID added by commit 54a5f1c4d5f8 ("drm/tests: hdmi: Provide
+> EDID supporting 4K@30Hz with RGB/YUV") fails 'edid-decode --check'
+> (v1.33.0) with the following issues:
 >
-> On 2026-12-11 15:35 +0100, Dario Binacchi wrote:
-> > The state readout of a connector is implemented by the bridge
-> > connector helper.
+>   Warnings:
 >
-> Even if you didn't need SRO, this patch would definitely be worthwhile! :=
-)
+>   Block 1, CTA-861 Extension Block:
+>     IT Video Formats are overscanned by default, but normally this should=
+ be underscanned.
+>     YCbCr 4:2:0 Capability Map Data Block: Some YCbCr 4:2:0 timings are i=
+nvalid for HDMI 2.1
+>       (which requires an RGB timings pixel rate >=3D 590 MHz).
 >
-> > Use it, as the LCDIF driver already does, in place
-> > of the connector each bridge creates on its own.
-> >
-> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-> >
-> > ---
-> > The bridges used with this driver have not been checked one by one
-> > for DRM_BRIDGE_ATTACH_NO_CONNECTOR support.
+>   Failures:
 >
-> Thanks for clarifying that. I'll be glad to add by R-by when that is done=
-.
-
-Done. As far as I can tell from reading the code, all bridges
-connected to this driver
-in the in-tree DTs handle the flag. I only tested the BSH board
-(samsung-dsim and a panel).
-
-I built the in-tree dtbs of the SoCs using this driver, overlays
-included, and followed the graph
-from the LCDIF. Here are the results.
-
-Forward the flags to the next bridge:
-  - lontium-lt9211
-  - lontium-lt9611
-  - lvds-codec
-  - nwl-dsi
-  - samsung-dsim
-  - tc358762
-  - ti-sn65dsi83
-
-Don't create the connector when the flag is set:
-  - adv7511
-  - lontium-lt8912b
-  - simple-bridge
-  - tda998x
-  - ti-sn65dsi86
-  - drm_panel.c (all the panels)
-
-Requires the flag:
-  display-connector
-
-This shows the relevant lines:
-
-  git grep -nE -A1 'drm_bridge_attach\(enc|& DRM_BRIDGE_ATTACH_NO_CONN' \
-      -- drivers/gpu/drm/bridge drivers/gpu/drm/drm_panel.c
-
-I will update the note in v4.
-
-Thanks and regards,
-Dario
+>   Block 0, Base EDID:
+>     Vendor & Product Identification: EDID 1.3 does not support week 0xff.
+>     Detailed Timing Descriptor #1: Mismatch of image size 1600x900 mm vs =
+display size 960x540 mm.
+>   Block 1, CTA-861 Extension Block:
+>     Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8: Max TMDS rate =
+is > 0 and <=3D 340 or > 600.
+>     YCbCr 4:2:0 Video Data Block: This Data Block is empty.
+>     Missing VCDB, needed for Set Selectable RGB Quantization to avoid int=
+erop issues.
+>   EDID:
+>     Base EDID: The DTD max image size is 1600x900mm, which is larger than=
+ the display size 960.0x540.0mm.
 >
-> Thanks for converting yet another driver to the drm_bridge_connector!
+> Address them while preserving the advertised maximum resolution, BPC and
+> TMDS clock used by the existing KUnit tests:
 >
-> Luca
+> - Week 0xff is not valid for EDID 1.3; set it to 0x00 so that the Model
+>   year field becomes a regular Year of Manufacture.
+> - Align the DTD image size with the Basic Display Parameters maximum
+>   image size (96 cm x 54 cm).
+> - The HDMI Forum VSDB Max TMDS Character Rate must be 0 when no rate
+>   above 340 MHz is supported.  The HDMI VSDB still advertises 340 MHz as
+>   Max TMDS Clock.
+> - Drop the empty YCbCr 4:2:0 Video Data Block.  VIC 95 (3840x2160@30Hz)
+>   remains advertised as YUV420-capable via the YCbCr 4:2:0 Capability
+>   Map Data Block, which references the corresponding entry in the
+>   regular Video Data Block.
+> - Add a Video Capability Data Block advertising selectable RGB and YCC
+>   quantization range plus underscan for IT/CE formats; also set the 'IT
+>   Video Formats Underscanned' bit in the CTA-861 extension header to
+>   match.
 >
+> The only remaining warning is HDMI 2.1 related and can be ignored, as it
+> requires that any mode listed in the YCbCr 4:2:0 Video Data Block must
+> have a corresponding RGB pixel clock >=3D 590 MHz.
 
+[Severity: Low]
+Should this refer to the YCbCr 4:2:0 Capability Map Data Block instead of
+the YCbCr 4:2:0 Video Data Block?  This patch drops the empty YCbCr 4:2:0
+Video Data Block, and the updated edid-decode output attributes the HDMI 2.1
+warning to the YCbCr 4:2:0 Capability Map Data Block.
+
+> Reviewed-by: Maxime Ripard <mripard@kernel.org>
+> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+
+[Severity: Low]
+This fixes conformity errors in the test EDID added by 54a5f1c4d5f8
+("drm/tests: hdmi: Provide EDID supporting 4K@30Hz with RGB/YUV").  Should
+this include:
+
+  Fixes: 54a5f1c4d5f8 ("drm/tests: hdmi: Provide EDID supporting 4K@30Hz wi=
+th RGB/YUV")
 
 --=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-drm-conn-h=
+dmi-cleanup-v3-0-3e838d2231b2@collabora.com?part=3D13
