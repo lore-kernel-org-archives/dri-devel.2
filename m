@@ -2,44 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B652E606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BC6606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYa7qVId
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKq6UBzz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 053E31131C6;
-	Thu, 17 Dec 2026 15:41:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3317310E59E;
+	Thu, 17 Dec 2026 15:43:10 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92D201131C6;
- Thu, 17 Dec 2026 15:41:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1D0DE10E59E
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:43:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 445C14677E;
- Thu, 17 Dec 2026 15:41:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B8ED1F000DA;
- Thu, 17 Dec 2026 15:41:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id EB61940C34;
+ Thu, 17 Dec 2026 15:43:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98711F000D9;
+ Thu, 17 Dec 2026 15:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797522103;
- bh=v5hR00/3PAdup2lDIeZf7RimEH5nHI+NHJiOmYk/3AY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UYa7qVIdFWL/IhwZDZXtIgG1LqOscfVGRdzPSoVJ1FdatRj6N+FqaFx4iTrLcwSv1
- schlwYNacupyg8LYiTDEmliNXAm1X3Q6OAaA5iDwDo0Yo2YYTeus2cls+YRBHqZexW
- qEFSpduT2CoI43iAKGkf038vNmLMLyzYGy/16QNzbJfmOAWpN2Z6UOJbrgZ+f78RRK
- oto6mWTkogYOHMR6hKyBsHdLA0zsYu8m/ILwtNxDNTMZbRP7CVQYiUD1mucc3khPwb
- 4diieX4bpRoJpUpVWQgHHzSivz7rDAX5cTw6SsUWSA2dX1UwjkkloK0X7sz4cycmw1
- M/lhVwGD6e/YQ==
-Message-ID: <sashiko-outbox-275584@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/amdgpu: fix list walk race in
- amdgpu_vm_lock_individual()
-To: "Li Sheng" <wirsbf@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217152935.901203-1-wirsbf@gmail.com>
-References: <20261217152935.901203-1-wirsbf@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797522183;
+ bh=sPhDjasE2VKOfOMW/lI3obh9UCS/Gpim0brnZVybuYE=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=QKq6UBzzcBh712gjIdKs4IXl2fjxgQyLDqT6/9bl0LY6BtexPYsBx3wri1n+Ab4O5
+ 5CMQvh6dpfvNcCZ6yuN3xZ950h9u9WZ9qkLrEfbEPufbt+9RFEJMpAY5cGLj2Ucpc4
+ bLQPBaCC+N28mL9VibSELeIbYUSy8XjP9VG2FPyxvrwRoUqp02xEAAjsmA0mSoLYUY
+ n0Avn2lo2UbWX8ab0lE+B3V5lS1JFfXxglRLjg0dOUg1hxdg3BC79FGv2Ffbk9M7kf
+ GfWlKLAfEt7+9Xwoi9sWwSTu+FTu4t9lv4e1fQr7K8MCTmhTqC/WdOPkqZV8/SIOWw
+ MQ8JqpQB4YPbA==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>,
+	Borislav Petkov <bp@alien8.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Date: Thu, 17 Dec 2026 21:12:46 +0530
+Message-ID: <yq5ay09nj4ll.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:41:42 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,49 +83,41 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amdgpu: Fixes tag cites refactoring commit instead of
-  introducing commit
---
+Dave Hansen <dave.hansen@intel.com> writes:
 
-commit ebe462e88dc85685f2f4360028f26ff2354ee444
-Author: Li Sheng <wirsbf@gmail.com>
-
-> drm/amdgpu: fix list walk race in amdgpu_vm_lock_individual()
+> On 12/16/26 18:42, Borislav Petkov wrote:
+>> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>>> I meant the CoCo firmware stack. As you can see from the existing x86
+>>> callers that need zeroed memory, they do memset() after a
+>>> private-to-shared conversion because the conversion can modify the
+>>> contents.
+>> What CoCo firmware stack and what does that have to do with zeroed memory?
 >
-> While vm->individual_lock is dropped to lock a BO, the BO can be moved
-> from the individual idle list to the needs_update list. Advancing prev
-> unconditionally then skips the next BO and leaves prev pointing to a BO
-> which is not locked.
+> IIRC, there are SEV (or maybe it was SME) variants that don't hide
+> ciphertext. They change the memory encryption key on conversions. Reads
+> after this see the old contents, but decrypted with the wrong key.
 >
-> Only advance prev if the BO is still the next entry on the list.
+> It's not quite right to say that the conversion modifies the contents,
+> though. It _looks_ that way, but there was no actual write to memory.
 >
-> Fixes: 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> TDX also _must_ write to the memory as a part of the private=>shared
+> conversion process. You get machine checks without them because TDX
+> endeavors to hide ciphertext.
+>
+> Aneesh, I also think it would be a valuable exercise to collect all of
+> the "encryption" users you are targeting here and explain what their
+> properties and constraints are. That seems like excellent cover letter
+> fodder.
 
-[Severity: Low]
-Should the Fixes tag point to 39203f5e6dcf ("drm/amdgpu: fix userq VM
-validation v4") instead?
+I will do that as part of the next iteration.
 
-Commit 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4") only
-renamed amdgpu_vm_lock_done_list() to amdgpu_vm_lock_individual() (along
-with vm->done and vm->status_lock).  The unconditional prev =3D prev->next
-advancement after dropping and reacquiring the lock was introduced in
-39203f5e6dcf ("drm/amdgpu: fix userq VM validation v4"), so citing the
-later commit leaves earlier stable kernels uncovered:
 
-  Fixes: 39203f5e6dcf ("drm/amdgpu: fix userq VM validation v4")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217152935.9012=
-03-1-wirsbf@gmail.com?part=3D1
+-aneesh
