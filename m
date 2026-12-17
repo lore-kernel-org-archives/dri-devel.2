@@ -2,113 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7240606A334
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:32:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA98606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CvX6bfBb
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Io2gcqDh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 01F3F10E93E;
-	Thu, 17 Dec 2026 15:32:24 +0000 (UTC)
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A6B010E93E
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:32:18 +0000 (UTC)
-Received: by mail-dl1-f52.google.com with SMTP id
- a92af1059eb24-1b5d5fdefe2so1035857c88.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 07:32:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797521537; cv=none;
- d=google.com; s=arc-20260327;
- b=sHG0IdVbUOKUkK77vyiIeumislnmNUHKYJ0q3EDweosWchMkzB08WXU8J+T5kCUgU1
- pz5A9+YDU3niNhswh0b9Q//2CLnxsomESKHGx8Lbgvc8aGJksXInsrxmRlYTUfKfjVH1
- EgvWMZDneutcw1nHROXDWW5bpE8JriyUiWTXxd4DHmgXYsXkfFCKS7GESLnZU24pc8lP
- RGJ3VrFl7CnK0g6bGvoo1H3IOiUo3R2lgvIF1IEmOxZVbnJboHzvWywvyIcdILIWBP3g
- JQD7SM1CmChZfUMezTH+YG6U4VgmhaCHy9+hS9Ruw3pSxVnz5O/X26Adddh84S/cets7
- 1rtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
- fh=PHfknWnNimnH3ZogwqTxI6kaUAXJKOf9Jvtcd6wzMHw=;
- b=ChbegMqcy2pfk35mVqrVyIvry7tkvDGXZB46anw7emCWoH8HEVUgi525bp/BHwcq+c
- BKwhzLbHtU+d2Z/3imM+gbwb3f8qIXt0ovW8vh9yhdUbxOyFdO+bogcd1Y1Gkd282b2F
- kG5rhy5sKb4/2HDYZgwdzibjQx4I3wqyTSorsOgk2kn3l79hKiSuLi/M4DB1anFT3Vnb
- zaJ+n82Hi8GIqGcKf4uHxbLmU3zgpo8KHXAa5ASIOdE0XB3EdoaySS31iGJ10c3Z+cKt
- cV7dEjZwRTpN+2GLiLrBtnmbRbX8m72sLoC9LYYSiq4oVP1W0WaukzM+pA/wuMMSgCeo
- /WHA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797521537; x=1798126337;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
- b=CvX6bfBbTkwQtPAtbWxitMumTSGkjWAxbYtTHtbJlD52lkfVcJTKgUzBgXrULx25Ml
- UT3yTsk2ydGuOfWExjt8vScpGLhmJba4373bzx4qBAEOfZP3p8jafElMHUJ2iWN/Fhoj
- Egz9qv6XsjP6Ya3lSAPvDyltcXp+ettv0c8C0tBwuUrIMTGxCYmwPxloRJaWKmDBVXxa
- omxFEIa4F0/+j5VcHFOQRAm42XdyZfOp6xfg0meMLrg3YW0ZIYUF0FT5Z95hcJTE+90K
- lB+PTwWnXsY3/c5zE4jkdMnOy35Jrkv7pRTukB5OvQdvSWCmmupqXdZoqt72qBAxXaUZ
- rbfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797521537; x=1798126337;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
- b=hYhsIoUgpbnFLNjSj/1ylJSeRxPSwgUDgIzegC3MNr8tbl+kGH53Mw5DzkHwnqnziH
- MjxQWPxEu5ZwYv/h+gbyE9dC30y6LJdfiF3UalgFy70JJ5wrICaJj4c/smRDvZFehl4R
- iTXq2FdH9vy1APFtYSi3m4A7+x1P6a64Q0zKpExUoitT+L4Ird7Gnjj0ZDobklZ8rlSi
- FF3POw1uihuYhkuPJ0m68GetvmmS8DnTPKtcG2rGJ4aIyO0ccA/iCh6dTXMFFbqgjDNU
- hiom+9EyQ8wVQA47Qus85lo1zsQdoGIYTl9O66mLuXDv0aA6u92yUrgVfEaShaiPPIvR
- BxmQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEZbvuGHZTu7QvGTR7vtGN3jhmmvfaVo+0bLldiPOKRtkIXNhL64aR15ySZJKI/ypC4H5U01xBFVQg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEKqKVJ6Unsav2ooXJxz1s+Ke3O7MxaLkT/B/u+OKjbSvznfwyo
- YeTTSRlIB6pDYe7y+YygesUZ1Crg7jOokf9uMMD1ZQjbQaaf8lVSJtbYBFEJDGcxOimTEWPuvZz
- FR5dPOuLK4IG+NMtu68Z/kyFdSD6dK1cnKshfGSgA
-X-Gm-Gg: AZFdTZeIMrQL5o38OBjdyPt1vUV0P23RUUsOSIm4nYDsuUk6ZM7bJ3D2+40q8mksGUC
- 8nTlYmb/s4ZeDX5hQApD6pQs5PWhS0B2cEdXoBUjCmUo1dH6uRFUy30qNF9Hcc1euPNsYTtBCx/
- ByBdNOEBEfhYSuYm9t8F5jaAZjatSm3ZmZZY5fzST7jVsWsE36MBM6V1eRdXtfgNwbbVHzt1nkM
- d+c4TM0kAWrPn5ir9S5eQkOhT80gej/MHyprVhPLM7EGRA3IXd3kynuo6wCfJd+qn9MJOwRfBtC
- PMt4AvWdInMmUchIeSyiNNLJ02yhBzR/MdlkCy5hqNy/MExdstcX2UGEuwnxc46uRAzWoMyU8f4
- oLCNEoCamD2EH7nTUizsNNQQQDiKbI8TGcyRihK//6btYnUO4qntZHKttUL5CuwRlABzOocIQYV
- k=
-X-Received: by 2002:a05:701b:4512:20b0:187:c940:21b9 with SMTP id
- a92af1059eb24-1bc09e49fd4mr1845612c88.30.1797521535598; Thu, 17 Dec 2026
- 07:32:15 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4AB8110E5ED;
+	Thu, 17 Dec 2026 15:35:19 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id DC37010E5ED
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 15:35:12 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8A1ED143D;
+ Thu, 17 Dec 2026 07:35:09 -0800 (PST)
+Received: from e120398-lin.trondheim.arm.com (e120398-lin.trondheim.arm.com
+ [10.42.46.160])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6230E3F632;
+ Thu, 17 Dec 2026 07:35:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797521712; bh=oQhuPUl7RYdZmXKkG931ROg00rw2o5QiL2jNbYXDKho=;
+ h=From:To:Cc:Subject:Date:From;
+ b=Io2gcqDhY0/UQDQYPBYCKfV3WXQj0vtwhp/MCbZ4psN8+jPFfyI7ns1aBbR/Lw4lW
+ 9gM6w4pktQK5lYmQ7x6CU+tjqwwxGvFkCpW+u2IrQD1ehKUwLSvXyM0a3a0F+eQZw0
+ k5ymclzlMTQq0Qii67teovN7Fg2dSHm1S0hlAQDE=
+From: Ketil Johnsen <ketil.johnsen@arm.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: Ketil Johnsen <ketil.johnsen@arm.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panthor: Fix and improve CS_TILER_OOM handling
+Date: Thu, 17 Dec 2026 16:34:17 +0100
+Message-ID: <20261217153419.1070962-1-ketil.johnsen@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207133807.3175503-1-matt@readmodwrite.com>
- <20261207133807.3175503-10-matt@readmodwrite.com>
-In-Reply-To: <20261207133807.3175503-10-matt@readmodwrite.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Thu, 17 Dec 2026 16:31:37 +0100
-X-Gm-Features: Aa3M54oW-PplB7I6UxhD9_s_YjqRdE1JvKVYTuEZMUxmiNNVmIMFbis0Z84zliQ
-Message-ID: <CAG_fn=Whhh-CZu3qZEgDE6GwEuPRgK4w8HBAnqPABH407pTWMA@mail.gmail.com>
-Subject: Re: [PATCH v5 09/10] stackdepot: Store compressed frames in stack
- records
-To: Matt Fleming <matt@readmodwrite.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
- Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>,
- Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@intel.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
- Kieran Bingham <kbingham@kernel.org>, Omar Sandoval <osandov@osandov.com>, 
- Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, 
- kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
- kernel-team@cloudflare.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -120,103 +55,363 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 7, 2026 at 2:38=E2=80=AFPM Matt Fleming <matt@readmodwrite.com>=
- wrote:
->
-> From: Matt Fleming <mfleming@cloudflare.com>
->
-> On KASAN machines stack depot can exhaust stack_depot_max_pools. On
-> 64-bit kernels, kernel and module text addresses can be losslessly
-> stored as signed 32-bit offsets from _stext, thereby reducing the
-> number of pools and saving memory.
->
-> When every frame of a persistent record is within +/-2 GiB of _stext,
-> store the 32-bit offsets in a new 'compressed_entries' union member and
-> mark the record STACK_RECORD_COMPRESSED. Narrow 'size' to u16 and add a
-> u16 'flags' field so the 32-byte header size is unchanged
-> (CONFIG_STACKDEPOT_MAX_FRAMES is at most 256). A record with any frame
-> that cannot be compressed keeps all its frames uncompressed.
->
-> Evictable records (saved with STACK_DEPOT_FLAG_GET) are not compressed
-> because those records always allocate the maximum size anyway and
-> compressing frames doesn't shrink the allocation.
->
-> The hash is still computed over the uncompressed frames, so identical
-> traces deduplicate regardless of representation.
->
-> Record sizes for common frame counts:
->
->   frames   uncompressed   compressed   reduction
->   ------   ------------   ----------   ---------
->        8           96 B         64 B       33.3%
->       16          160 B         96 B       40.0%
->       28          256 B        144 B       43.8%
->       32          288 B        160 B       44.4%
->       64          544 B        288 B       47.1%
->
-> On production KASAN hosts this reduced the number of stack depot pools
-> per 1000 stacks:
->
->   arch     uncompressed   compressed   saving
->   ------   ------------   ----------   ------
->   x86-64          15.80         9.25    41.5%
->   arm64           15.97        11.64    27.1%
->
-> arm64 saves less because we run a lot of BPF programs whose code
-> addresses can't be compressed.
->
-> Suggested-by: Marco Elver <elver@google.com>
-> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+This fixes a couple of issues with CS_TILER_OOM, all which are tied
+to suspension of groups with an unhandled CS_TILER_OOM event.
 
-Please address the Sashiko finding and the KMSAN nits below.
+Issue 1: When a group was suspended with a pending CS_TILER_OOM, then
+this event could accidentally be acked on resumed, because the
+CS_TILER_OOM is not explicitly set. In this case, the FW would pick
+up whatever random GPU VA values present in heap_start/end and try
+to access those.
 
-Reviewed-by: Alexander Potapenko <glider@google.com>
+Issue 2: Resuming a group with pending CS_TILER_OOM without acking it
+causes FW to first clear the event, then re-raise it.
 
+During the temporary cleared state the req/ack field would indicate
+no pending CS_TILER_OOM, and the OOM fields, like heap_address,
+vt_start, heap_vt_start, heap_vt_end and heap_frag_end would
+also not be correct.
 
-> @@ -833,9 +907,15 @@ EXPORT_SYMBOL_GPL(stack_depot_put);
->  void stack_depot_print(depot_stack_handle_t handle)
->  {
->         struct stack_record *stack =3D depot_print_fetch(handle);
-> +       unsigned long frame;
->
-> -       if (stack)
-> -               stack_trace_print(stack->entries, stack->size, 0);
-> +       if (!stack)
-> +               return;
-> +       for (unsigned int i =3D 0; i < stack->size; i++) {
-> +               frame =3D depot_stack_entry(stack, i);
-> +               kmsan_unpoison_memory(&frame, sizeof(frame));
-> +               stack_trace_print(&frame, 1, 0);
-> +       }
+The OOM handler cs_slot_process_tiler_oom_event_locked() is not
+synchronized with group suspend and resume, so it can be running
+at any time. It is therefor important that this handler deals
+with this temporary cleared state condition.
 
-Nothing poisons `frame` between the loop iterations, so it's okay to
-only call kmsan_unpoison_memory() once before the loop.
+With the fixes for the above race conditions, it was quite trivial
+to also improve on the chunk allocation, by simply storing the
+allocated chunk along side the OOM data, so that the chunk was
+ready as soon as the group was resumed. And with that in place,
+it was even more trivial to ack the event directly on resume if
+a chunk was already allocated.
 
->  }
->  EXPORT_SYMBOL_GPL(stack_depot_print);
->
-> @@ -843,9 +923,23 @@ int stack_depot_snprint(depot_stack_handle_t handle,=
- char *buf, size_t size,
->                        int spaces)
->  {
->         struct stack_record *stack =3D depot_print_fetch(handle);
-> +       unsigned int generated, total =3D 0;
-> +       unsigned long frame;
->
-> -       return stack ? stack_trace_snprint(buf, size, stack->entries,
-> -                                          stack->size, spaces) : 0;
-> +       if (!stack)
-> +               return 0;
-> +       for (unsigned int i =3D 0; i < stack->size && size; i++) {
-> +               frame =3D depot_stack_entry(stack, i);
-> +               kmsan_unpoison_memory(&frame, sizeof(frame));
+Signed-off-by: Ketil Johnsen <ketil.johnsen@arm.com>
+---
+ drivers/gpu/drm/panthor/panthor_sched.c | 211 +++++++++++++++++-------
+ 1 file changed, 152 insertions(+), 59 deletions(-)
 
-Ditto
+diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
+index f1f171f636a82..8cd169f2c4d0c 100644
+--- a/drivers/gpu/drm/panthor/panthor_sched.c
++++ b/drivers/gpu/drm/panthor/panthor_sched.c
+@@ -501,6 +501,24 @@ struct panthor_queue {
+ 		/** @profiling.seqno: Index of the next available profiling information slot. */
+ 		u32 seqno;
+ 	} profiling;
++
++	/** @tiler_oom: Tiler OOM data. */
++	struct {
++		/** @tiler_oom.heap_address: heap_address value captured on CS_TILER_OOM. */
++		u64 heap_address;
++
++		/** @tiler_oom.vt_start: heap_vt_start value captured on CS_TILER_OOM. */
++		u32 vt_start;
++
++		/** @tiler_oom.vt_end: heap_vt_end value captured on CS_TILER_OOM. */
++		u32 vt_end;
++
++		/** @tiler_oom.frag_end: heap_frag_end value captured on CS_TILER_OOM. */
++		u32 frag_end;
++
++		/** @tiler_oom.new_chunk_va: New heap chunk, not yet handed off to GPU. */
++		u64 new_chunk_va;
++	} tiler_oom;
+ };
+ 
+ /**
+@@ -588,7 +606,7 @@ struct panthor_group {
+ 	atomic_t fatal_queues;
+ 
+ 	/** @tiler_oom: Mask of queues that have a tiler OOM event to process. */
+-	atomic_t tiler_oom;
++	u32 tiler_oom;
+ 
+ 	/** @queue_count: Number of queues in this group. */
+ 	u32 queue_count;
+@@ -1123,14 +1141,38 @@ queue_resume_timeout(struct panthor_queue *queue)
+ static void
+ cs_slot_prog_locked(struct panthor_device *ptdev, u32 csg_id, u32 cs_id)
+ {
+-	struct panthor_queue *queue = ptdev->scheduler->csg_slots[csg_id].group->queues[cs_id];
++	struct panthor_group *group = ptdev->scheduler->csg_slots[csg_id].group;
++	struct panthor_queue *queue = group->queues[cs_id];
+ 	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
++	u32 req_val = CS_IDLE_SYNC_WAIT | CS_IDLE_EMPTY | CS_STATE_START;
++	u32 req_mask = CS_IDLE_SYNC_WAIT | CS_IDLE_EMPTY | CS_STATE_MASK |
++		       CS_TILER_OOM;
+ 
+ 	lockdep_assert_held(&ptdev->scheduler->lock);
+ 
+ 	queue->iface.input->extract = queue->iface.output->extract;
+ 	drm_WARN_ON(&ptdev->base, queue->iface.input->insert < queue->iface.input->extract);
+ 
++	/* Make sure we don't accidentally ack any pending tiler OOM events */
++	if (group->tiler_oom & BIT(cs_id)) {
++		if (queue->tiler_oom.new_chunk_va) {
++			cs_iface->input->heap_start =
++				queue->tiler_oom.new_chunk_va;
++			cs_iface->input->heap_end =
++				queue->tiler_oom.new_chunk_va;
++			queue->tiler_oom.new_chunk_va = 0;
++			group->tiler_oom &= ~BIT(cs_id);
++			/* ACK */
++			req_val |= cs_iface->output->ack & CS_TILER_OOM;
++		} else {
++			/* Leave as pending */
++			req_val |= ~cs_iface->output->ack & CS_TILER_OOM;
++		}
++	} else {
++		/* Clear potentially lingering event */
++		req_val |= cs_iface->output->ack & CS_TILER_OOM;
++	}
++
+ 	cs_iface->input->ringbuf_base = panthor_kernel_bo_gpuva(queue->ringbuf);
+ 	cs_iface->input->ringbuf_size = panthor_kernel_bo_size(queue->ringbuf);
+ 	cs_iface->input->ringbuf_input = queue->iface.input_fw_va;
+@@ -1138,13 +1180,7 @@ cs_slot_prog_locked(struct panthor_device *ptdev, u32 csg_id, u32 cs_id)
+ 	cs_iface->input->config = CS_CONFIG_PRIORITY(queue->priority) |
+ 				  CS_CONFIG_DOORBELL(queue->doorbell_id);
+ 	cs_iface->input->ack_irq_mask = ~0;
+-	panthor_fw_update_reqs(cs_iface, req,
+-			       CS_IDLE_SYNC_WAIT |
+-			       CS_IDLE_EMPTY |
+-			       CS_STATE_START,
+-			       CS_IDLE_SYNC_WAIT |
+-			       CS_IDLE_EMPTY |
+-			       CS_STATE_MASK);
++	panthor_fw_update_reqs(cs_iface, req, req_val, req_mask);
+ 	if (queue->iface.input->insert != queue->iface.input->extract)
+ 		queue_resume_timeout(queue);
+ }
+@@ -1512,43 +1548,42 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
+ {
+ 	struct panthor_device *ptdev = group->ptdev;
+ 	struct panthor_scheduler *sched = ptdev->scheduler;
++	struct panthor_queue *queue;
+ 	u32 renderpasses_in_flight, pending_frag_count;
+ 	struct panthor_heap_pool *heaps = NULL;
+-	u64 heap_address, new_chunk_va = 0;
+-	u32 vt_start, vt_end, frag_end;
+-	int ret, csg_id;
++	u64 heap_address, new_chunk_va = 0, return_chunk_va = 0;
++	int ret = 0;
++
++	queue = cs_id < group->queue_count ? group->queues[cs_id] : NULL;
++	if (drm_WARN_ON(&ptdev->base, !queue)) {
++		ret = -EINVAL;
++		return ret;
++	}
+ 
+ 	mutex_lock(&sched->lock);
+-	csg_id = group->csg_id;
+-	if (csg_id >= 0) {
+-		struct panthor_fw_cs_iface *cs_iface;
+ 
+-		cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
+-		heaps = panthor_vm_get_heap_pool(group->vm, false);
+-		heap_address = cs_iface->output->heap_address;
+-		vt_start = cs_iface->output->heap_vt_start;
+-		vt_end = cs_iface->output->heap_vt_end;
+-		frag_end = cs_iface->output->heap_frag_end;
+-		renderpasses_in_flight = vt_start - frag_end;
+-		pending_frag_count = vt_end - frag_end;
++	/* Take a consistent snapshot of the in-flight status */
++	spin_lock(&sched->events_lock);
++	heap_address = queue->tiler_oom.heap_address;
++	renderpasses_in_flight =
++		queue->tiler_oom.vt_start - queue->tiler_oom.frag_end;
++	pending_frag_count =
++		queue->tiler_oom.vt_end - queue->tiler_oom.frag_end;
++	spin_unlock(&sched->events_lock);
++
++	if (queue->tiler_oom.new_chunk_va) {
++		/* We already have allocated a new chunk, use that */
++		new_chunk_va = queue->tiler_oom.new_chunk_va;
++		queue->tiler_oom.new_chunk_va = 0;
+ 	}
+-	mutex_unlock(&sched->lock);
+ 
+-	/* The group got scheduled out, we stop here. We will get a new tiler OOM event
+-	 * when it's scheduled again.
+-	 */
+-	if (unlikely(csg_id < 0))
+-		return 0;
++	mutex_unlock(&sched->lock);
+ 
++	heaps = panthor_vm_get_heap_pool(group->vm, false);
+ 	if (IS_ERR(heaps)) {
+ 		ret = -EINVAL;
+ 		heaps = NULL;
+-	} else if (frag_end > vt_end || vt_end >= vt_start) {
+-		ret = -EINVAL;
+-	} else {
+-		/* We do the allocation without holding the scheduler lock to avoid
+-		 * blocking the scheduling.
+-		 */
++	} else if (!new_chunk_va) {
+ 		ret = panthor_heap_grow(heaps, heap_address,
+ 					renderpasses_in_flight,
+ 					pending_frag_count, &new_chunk_va);
+@@ -1560,48 +1595,85 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
+ 	 * implement incremental rendering.
+ 	 */
+ 	if (ret && ret != -ENOMEM) {
+-		drm_warn(&ptdev->base, "Failed to extend the tiler heap\n");
++		drm_warn(&ptdev->base, "Failed to extend the tiler heap");
+ 		atomic_or(BIT(cs_id), &group->fatal_queues);
+ 		sched_queue_delayed_work(sched, tick, 0);
+-		goto out_put_heap_pool;
++		goto out;
+ 	}
+ 
+ 	mutex_lock(&sched->lock);
+-	csg_id = group->csg_id;
+-	if (csg_id >= 0) {
++
++	drm_WARN_ON(&ptdev->base, queue->tiler_oom.new_chunk_va);
++	queue->tiler_oom.new_chunk_va = new_chunk_va;
++
++	if (group->csg_id >= 0) {
+ 		struct panthor_fw_csg_iface *csg_iface;
+ 		struct panthor_fw_cs_iface *cs_iface;
+ 
+-		csg_iface = panthor_fw_get_csg_iface(ptdev, csg_id);
+-		cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
++		csg_iface = panthor_fw_get_csg_iface(ptdev, group->csg_id);
++		cs_iface = panthor_fw_get_cs_iface(ptdev, group->csg_id, cs_id);
++
++		/* Sync with IRQ handler. Especially import to make acking of
++		 * CS_TILER_OOM and update of group->tiler_oom atomic
++		 */
++		spin_lock(&sched->events_lock);
++
++		/* The group could have been just resumed with a pending
++		 * CS_TILER_OOM. In this case, the FW will clear the pending
++		 * CS_TILER_OOM for a brief moment, before it re-raises the
++		 * event. That is why we must check req^ack here, since we
++		 * can't ack the event in that case. In this case, the event
++		 * will re raised again, so we handle the event then.
++		 */
++		if ((cs_iface->input->req ^ cs_iface->output->ack) & CS_TILER_OOM) {
++			cs_iface->input->heap_start =
++				queue->tiler_oom.new_chunk_va;
++			cs_iface->input->heap_end =
++				queue->tiler_oom.new_chunk_va;
++			queue->tiler_oom.new_chunk_va = 0;
++
++			panthor_fw_update_reqs(cs_iface, req,
++					       cs_iface->output->ack,
++					       CS_TILER_OOM);
++			panthor_fw_toggle_reqs(csg_iface, doorbell_req,
++					       doorbell_ack, BIT(cs_id));
++			panthor_fw_ring_csg_doorbells(ptdev,
++						      BIT(group->csg_id));
++		} else {
++			/* It is possible that the cs_slot_prog_locked()
++			 * privided a chunk and acked the event already.
++			 * If that is the case, then we are holding on to a
++			 * chunk which is potentially not needed. Free it!
++			 * If that is not the case, then we will receive a
++			 * new CS_TILER_OOM event and alloc a new anyway.
++			 */
++			return_chunk_va = queue->tiler_oom.new_chunk_va;
++			queue->tiler_oom.new_chunk_va = 0;
++		}
+ 
+-		cs_iface->input->heap_start = new_chunk_va;
+-		cs_iface->input->heap_end = new_chunk_va;
+-		panthor_fw_update_reqs(cs_iface, req, cs_iface->output->ack, CS_TILER_OOM);
+-		panthor_fw_toggle_reqs(csg_iface, doorbell_req, doorbell_ack, BIT(cs_id));
+-		panthor_fw_ring_csg_doorbells(ptdev, BIT(csg_id));
++		group->tiler_oom &= ~BIT(cs_id);
++
++		spin_unlock(&sched->events_lock);
+ 	}
+-	mutex_unlock(&sched->lock);
+ 
+-	/* We allocated a chunck, but couldn't link it to the heap
+-	 * context because the group was scheduled out while we were
+-	 * allocating memory. We need to return this chunk to the heap.
+-	 */
+-	if (unlikely(csg_id < 0 && new_chunk_va))
+-		panthor_heap_return_chunk(heaps, heap_address, new_chunk_va);
++	mutex_unlock(&sched->lock);
+ 
+-	ret = 0;
++out:
++	if (return_chunk_va)
++		panthor_heap_return_chunk(heaps, heap_address, return_chunk_va);
+ 
+-out_put_heap_pool:
+ 	panthor_heap_pool_put(heaps);
+ 	return ret;
+ }
+ 
+ static void group_tiler_oom_work(struct work_struct *work)
+ {
++	u32 tiler_oom;
+ 	struct panthor_group *group =
+ 		container_of(work, struct panthor_group, tiler_oom_work);
+-	u32 tiler_oom = atomic_xchg(&group->tiler_oom, 0);
++
++	scoped_guard(spinlock, &group->ptdev->scheduler->events_lock)
++		tiler_oom = group->tiler_oom;
+ 
+ 	while (tiler_oom) {
+ 		u32 cs_id = ffs(tiler_oom) - 1;
+@@ -1620,13 +1692,36 @@ cs_slot_process_tiler_oom_event_locked(struct panthor_device *ptdev,
+ 	struct panthor_scheduler *sched = ptdev->scheduler;
+ 	struct panthor_csg_slot *csg_slot = &sched->csg_slots[csg_id];
+ 	struct panthor_group *group = csg_slot->group;
++	struct panthor_queue *queue;
++	struct panthor_fw_cs_iface *cs_iface =
++		panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
+ 
+ 	lockdep_assert_held(&sched->events_lock);
+ 
+ 	if (drm_WARN_ON(&ptdev->base, !group))
+ 		return;
+ 
+-	atomic_or(BIT(cs_id), &group->tiler_oom);
++	if (cs_iface->output->heap_frag_end > cs_iface->output->heap_vt_end ||
++	    cs_iface->output->heap_vt_end >= cs_iface->output->heap_vt_start) {
++		drm_err(&ptdev->base, "Heap data mismatch");
++		atomic_or(BIT(cs_id), &group->fatal_queues);
++		sched_queue_delayed_work(sched, tick, 0);
++		return;
++	}
++
++	queue = cs_id < group->queue_count ? group->queues[cs_id] : NULL;
++	if (drm_WARN_ON(&ptdev->base, !queue))
++		return;
++
++	/* Save the OOM data, this allows us to process the OOM even if the
++	 * group is scheduled out.
++	 */
++	queue->tiler_oom.heap_address = cs_iface->output->heap_address;
++	queue->tiler_oom.vt_start = cs_iface->output->heap_vt_start;
++	queue->tiler_oom.vt_end = cs_iface->output->heap_vt_end;
++	queue->tiler_oom.frag_end = cs_iface->output->heap_frag_end;
++
++	group->tiler_oom |= BIT(cs_id);
+ 
+ 	/* We don't use group_queue_work() here because we want to queue the
+ 	 * work item to the heap_alloc_wq.
+@@ -1987,8 +2082,6 @@ group_unbind_locked(struct panthor_group *group)
+ 
+ 	panthor_vm_idle(group->vm);
+ 
+-	/* Tiler OOM events will be re-issued next time the group is scheduled. */
+-	atomic_set(&group->tiler_oom, 0);
+ 	if (cancel_work(&group->tiler_oom_work))
+ 		group_put(group);
+ 
+-- 
+2.43.0
+
