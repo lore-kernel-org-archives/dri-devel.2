@@ -2,92 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC6F606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3341606A323
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X8MWdfhz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+SiyN+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF48F10E635;
-	Thu, 17 Dec 2026 19:57:59 +0000 (UTC)
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com
- [74.125.231.138])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B49610F049
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 19:57:52 +0000 (UTC)
-Received: by mail-oo2-f10.google.com with SMTP id
- 46e09a7af769-8654beabcaaso400255a34.1
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:57:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797537472; x=1798142272; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
- b=X8MWdfhzvXr1xi8PzgaU1V/QnBb92suYXgomBzNcMTPs7XtYnGEyaEOArFSI+M9NIj
- DmUo4goq80bZKU6iN07L+oyEey5I+oqJKhF610bR5MKjEEh4z/HRpX841Cpn+1RigMTy
- DDmSElw7HDHD3oF6C215KTJ7GoMFYvvcigANBFNzBdvOVTlz045YOhSSSqACeM0MRrCJ
- VGQGbzA9kyvu4aEGD7Fl/G4NqgoIViyqE7GZwhkw+4tgCmVIcbGsagizbcAKHjgTQ7eD
- RgpojeOh1jliIxhpmQam1mR743Prr0sib/808sNdgwEas81QcJ7rKeeA46cskQ3bbo6V
- QISA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797537472; x=1798142272;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
- b=qP1/Lbd+t6L6uzFjU3UHPZzZ/KSrR+OQOgH4e0S/mfb+Kc/dLLAoTAXu5TUDEExTws
- 7XCgNw/gyWTS5HoRglEpoXl9lQmiDFFsrCtSaS0F6ZC9h1c6r8SGX0UplpDPGcxuMeG/
- W2ixHNgcHpWBJJdNyLLVm52gumIqz0rABiHu0SC+oa2D27mKyz4GKF26dKLJ6IpQRwOx
- 2ujxz7cB6xs03IHqLa2S13EXVwLp8mduxXJY+3rLJ1B9GYz//eomg7yshWOkX7Y6Yxnl
- a+KTzV6EezQew9Trf6LvDvplbvBDssRzqqPz/jFNcjDDhicySSar0LjkGk/Zpa3p0dIz
- goYw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHyq9rWvtXrVyt/7ICjZ+sj+r7Xi/cPP3POyMxcDvfenTYcEsFAm5MO3ICPqDBHs8m1BMVgkFjcq5k=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF9HjQrFv8NDnOPlT6WVPzB8SZQ2VGRb5VI81vdAo6Ru5N4yxrN
- GAGqTIq9Lt6i4OUT9+GmxC0OwiuhfU3ux1ABBdBk33QrpUp4ONaRBkh+
-X-Gm-Gg: AZFdTZd9Yw8h88HDpsOUD9VcZR8T2f6V6BxIp1BANm8CUCx7euqL30zP6ooKUQnG/FI
- cfAfOrAFSYngHrhj1RacflMrXLOJvWn6rNekCh+AvURzJ1c1wO7Q3TQweQLSGgWwuOAnpMLMb8o
- Oh4IePxLS8ysXaGT7GQNsZvm6BdAlcRX4perWIJUmT4P1kOc1Oh0UuHVpmowOcrq8+C+B19z4RL
- uSw1UGJt5QANbqkIm42xUEuD9ij/dlv8PfWk31rBP080YnJGChj4Jf2SKD2NcBDNSv30dgJpkHy
- FoLDOmag0WyhdI4zbVzAWrojFSpt/jkF0ro2gR58Oo/lSQKcG4P7qMDL/sbxomzAgIzlDxDJOWm
- CdeB+zlnOqy8K/tKHcTB5bzUxbayC0glbFFjGTy04f/BMKog9n1hboy8ajM+fAgG/c5NAGOnf98
- LYz2tQ67h3/J4bvFLMw15Q1m/XHrqgjZfZ+yB7jPn31fglWgal0ADXd/HBS+5cbr6FJVzDa7lw4
- 8Iw74W7xbgNYJIaVPJI2Y0hWZ/UKNRRKv+fRHI2trOnHCxtR5vRVhT6SWTnzZWZ5tRXqhQP10t4
- 7sqoCLsGNhJVKuyzyYuLkhfzXo5pQIaEkdj7Vae3TQnALMf57FKS4L9JjFplz0tJhVE=
-X-Received: by 2002:a05:6830:4127:b0:866:fc1:58ae with SMTP id
- 46e09a7af769-866304aa5dfmr2407678a34.12.1797537472066; 
- Thu, 17 Dec 2026 11:57:52 -0800 (PST)
-Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
- by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-865920d896esm9555012a34.1.2026.12.17.11.57.50
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 17 Dec 2026 11:57:51 -0800 (PST)
-Message-ID: <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
-Date: Thu, 17 Dec 2026 13:57:49 -0600
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5287F10F04A;
+	Thu, 17 Dec 2026 20:07:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9590710F086;
+ Thu, 17 Dec 2026 20:07:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id CE1B9605C4;
+ Thu, 17 Dec 2026 20:07:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209861F000D9;
+ Thu, 17 Dec 2026 20:07:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797538052;
+ bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=mY+SiyN+LC/WXUGWoe10MF7f91mf+SSnPHfx6jnjWGp0pneVjiYB5ZfCPmJFhoQd9
+ cpSu3hyArcZxVqXqolTUzBSgb8D0aQ3jbZbLyxcnih0QmdUTQka4wpElxP64ncOM9v
+ /lnmX17r9AB/rx7FF9/RobOzDKFjxFiPNqdBePKs5jTwzDdd27oeBRTNJWsKpelp17
+ 250hQ+8Ynsdj10Qk0PoCSjfs7FqzGAsv+nCTZVHdE1xIXGlfCVF6/3/qyCk61/cfGI
+ mBf7b7KrWj6aKcP01eAvamJvPJVr+8cZjUA4wXvV67W/diGw7ZznEIaViy/YGHXfjt
+ kark0oeV0nspg==
+Message-ID: <sashiko-outbox-276117@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH for 7.6 05/26] mm/memfd_luo: mark restored memfd folio
+ rmappable
+To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>,
+ "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Johannes Weiner" <hannes@cmpxchg.org>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Hugh
+ Dickins" <hughd@google.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
+ Salvador" <osalvador@suse.de>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>,
+ "Barry
+ Song" <baohua@kernel.org>, "Brendan Jackman" <brendan.jackman@linux.dev>,
+ "Byungchul Park" <byungchul@sk.com>, "Dev Jain" <dev.jain@arm.com>,
+ "Gregory Price" <gourry@gourry.net>, "Harry
+ Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>,
+ "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>,
+ "Rik van Riel" <riel@surriel.com>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ kexec@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
+ nvdimm@lists.linux.dev, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>,
+ dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Lukas Wunner <lukas@wunner.de>,
- Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, stable@vger.kernel.org
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org>
- <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
- <20261217180611.1137866-1-rathodpriyank@google.com>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <20261217180611.1137866-1-rathodpriyank@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 20:07:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,50 +76,65 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Priyank, thanks for looking.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/memfd_luo: call page_rmappable_folio() on unfrozen folio
+--
 
-On 12/17/26 12:06 PM, Priyank Rathod wrote:
-> Instead of scheduling data->work and downgrading the spurious-interrupt
-> pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
-> pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
-> be cleaner.
->
-> pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
-> and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
-> pcie_pme_handle_request() ends up walking an active bus for nothing and
-> still shouldn't clear port->pme_poll when no IRQ fired. Clearing
-> RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
-> pme_poll intact, and lets hardware raise any PME Pending event via a
-> normal IRQ.
->
-> Thanks,
-> Priyank
+commit cd077d435727e4964839ee786fded0cbf4cc16f6
+Author: Zi Yan <ziy@nvidia.com>
 
+mm/memfd_luo: mark restored memfd folio rmappable
 
-That's a lot simpler, and after testing that approach it indeed works on 
-my 16APH8 :) I will change v2 to use that approach.
+This commit calls page_rmappable_folio() on folios restored by
+kho_restore_folio() in memfd_luo_retrieve_folios() before inserting them in=
+to
+the shmem page cache.
 
-I did have to clear it in a small bounded loop, because the pending PME 
-doesn't raise an interrupt here. If Root Status is 00030009 on resume, 
-clearing it once gives 00010009, the port's interrupt count doesn't 
-change, and the port keeps waking up. Clearing it again fixes that.
+> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+> index 6b68220275ebe..52051dfb5d53e 100644
+> --- a/mm/memfd_luo.c
+> +++ b/mm/memfd_luo.c
+> @@ -441,6 +441,7 @@ static int memfd_luo_retrieve_folios(struct file *fil=
+e,
+>  			err =3D -EIO;
+>  			goto put_folios;
+>  		}
+> +		folio =3D page_rmappable_folio(&folio->page);
 
+[Severity: Medium]
+Can a concurrent PFN walker observe this folio before page_rmappable_folio()
+finishes setting it up?
 
-One question though: pci_pm_bridge_power_up_actions() only runs when 
-resuming from D3cold. From D3hot, could this lose a PME that the port 
-reports on behalf of a conventional PCI device? If that matters, would 
-you limit this to D3cold if it were you?
+kho_restore_folio() calls kho_init_folio(), which sets the head page refcou=
+nt
+to 1 with relaxed set_page_count(page, 1).  Calling page_rmappable_folio()
+afterwards leaves the folio unfrozen without a release barrier, breaking the
+contract from commit "mm: mark folios rmappable before unfreezing them":
 
-Best regards,
+CPU0                                 CPU1
+memfd_luo_retrieve_folios()
+  kho_restore_folio()
+    kho_init_folio()
+      set_page_count(page, 1)
+                                     __damon_get_folio()
+                                       folio_try_get()  <-- missing flags
+  page_rmappable_folio(&folio->page)
 
-Ryan Brue
+A speculative PFN walker such as __damon_get_folio() can acquire a reference
+before PG_large_rmappable (and later PG_folio across subpages) is published.
+Keeping the folio frozen until page_rmappable_folio_unfreeze() runs would
+close this window.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D5
