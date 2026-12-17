@@ -2,91 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420AA606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114EE606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qZsjm1TZ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=45wcWsDT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A345C10EFE0;
-	Thu, 17 Dec 2026 12:10:36 +0000 (UTC)
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
- [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E5D1510EFE0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 12:10:29 +0000 (UTC)
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi
- [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id E2A686DC;
- Thu, 17 Dec 2026 13:07:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1797509258;
- bh=w0XFuyD5vQ6uHCKl/fJbrzaFJyKfuSOb9rb4/kTAuaA=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=qZsjm1TZ/UgoCRz9xWk+UgKHWJXY5Uv4bzY+4oehPyZGTzflMxa3ziHFCUk+wSOKN
- 0Fef+fQANmg59nuSqeFFf2Df+kHlfmCsZwvRIHN9mGKGbHSxk3QvVzJh81XJbbHdxk
- aABw0KQLIqbTb5dyKjwv2jcODjEN1AYooJdyzxws=
-Message-ID: <29b8f72c-f6db-4e76-8a8e-a838088e974a@ideasonboard.com>
-Date: Thu, 17 Dec 2026 14:10:24 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id A15B2112F92;
+	Thu, 17 Dec 2026 12:14:02 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011029.outbound.protection.outlook.com [52.101.52.29])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7EF2210EF8E;
+ Thu, 17 Dec 2026 12:13:56 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tE83EmRcFXkLMSNkqy1NEU0ain8AvEI7a5Pl15xnl1PQZwqZ1DNnBY9ZbphaLZcbNdDiCSKuKVOZoiVxiMq8KUM7w46Cp/1DgdNucdz4p7NZy0Hp1IT8oqnqBi0BrMYihTk1hq9ugibYFQxivJQa1qegFlaTWXZuTQye9Q2aqm3XtwSJtPa5hwTU+/bDsGs2lqR1Id9I5kM/FGwKuYL26qZyvx0S/FogYnXNfk2O2p8oZbb9bV/LA1hdIF6JG1zJ1g7hCQxMR2R9MOUbawO0MMTLwNbh63HTxXHprpuUKP1NucwG9oEcEwAc8joE8euyU25/iXHTfpNJEC6ZhDGYGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5FBN96qwvvkfv7MoVm1cht2lgs1a9Yy2+aFYNKPwl6M=;
+ b=UI7mDmnrG9WXQUfj0wXnkdyGZHv5MQ2V33bZfJTet/BL086Qwd4kPvClOqjAYEN/Bbl8e+cEGSl6DAs1wb/Hyaxqw1M5ze7tQ2B3rIW/3em41ZaFoijoDsuSc5bIxySM4wNF7zyJs2BOYXQHAsM6SZ1S8Jd1uTYsFAr/7uhYfhONm/9v7A3WjzNXHITfzQupM8osENYjSexCDvZtGAaY4zWyFljH/R5IsKGmA0tPX9yEdHz6tVf2Eqea2ZWRavYXknq8rJmryisaGx7oBNrjC/5TRlJlhkrdrkPI2jFQpzy6IKFRIsgUanLS4PoGjv9HJtg7R14X9B1CDBbJRXZrlw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5FBN96qwvvkfv7MoVm1cht2lgs1a9Yy2+aFYNKPwl6M=;
+ b=45wcWsDT9CWYplqdH1Hj4QcR/LKSXvnpAOAPQXb66q4xFvERqa5br6SV4eLjfHmYY53HVqSvGt1+T5U1jxpU0vTtvNQ0mW4hReXDo6arPXKqqk8vJ9w6eKi8vMgKil+425AUjXQa6gIufbd/LM/M1ieu8OLj/MtCgcswoV+W5dc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CH4PR12MB968995.namprd12.prod.outlook.com (2603:10b6:610:51e::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
+ 2026 12:13:54 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
+ 12:13:52 +0000
+Message-ID: <01cc0d49-767e-47f3-8378-9eeb327632a5@amd.com>
+Date: Thu, 17 Dec 2026 13:13:48 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/amdgpu: fail the guilty context's queued jobs on
+ soft recovery
+To: Craig Andrews <candrews@integralblue.com>,
+ =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ ZhenGuo Yin <zhenguo.yin@amd.com>
+References: <957c31156290bd69c6ead089a8779192012a7a42.camel@gmail.com>
+ <20261217061015.18591-1-candrews@integralblue.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261217061015.18591-1-candrews@integralblue.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0198.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e5::13) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/omap: reassign hw overlays left stale by
- suspend/resume
-To: Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org
-Cc: Andreas Kemnade <andreas@kemnade.info>, linux-omap@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- bparrot@ti.com
-References: <20261111224015.2003c9ba@kemnade.info>
- <7hld5ql626.fsf@baylibre.com>
-Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- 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
-In-Reply-To: <7hld5ql626.fsf@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CH4PR12MB968995:EE_
+X-MS-Office365-Filtering-Correlation-Id: a973ed02-a7b2-470f-5a70-08df5c3736a0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|376014|1800799024|5023799004|56012099006|11063799006|4143699003|6133799003|22082099003|18002099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: n3cJzfS689Q47t2QCczv998titnagkeo9mAF1xRIimOAYBD2LtxOHsXuePT2Sx7fHUJKswI4R64FViWXRukQdVKRLczpJTOxBzGwdRQDr1KROJn0GMueAcmaaKEKzvmWST1paFBQRRkG9eFulHk8e/0akNxpUYcjlLjArOzV6OnYvGjAB0xXZlJUBfIG+fypIKy5P0Sc3PMJNZU4+lJvVwBqs85jCGUhQxe5CeqC0LZTgW9XGyAWJ/kR8nV0SFcuYp9WbaEh2DEY8dmZniW9gbS2vAwOgooFQwqpqCYBvu7lymIDfgLqSCdv+gw9InpjqucNr7DsR87evceT3rWxTT3rsGHObtOyKjiUkDUCMKPotxWcpH2knxzkKT9FpPxm2RyzlstILiNAnsfYoL4WEpEMsQjlBwx/GyBBETd2hrpTYIDXfTroENDCm/HZMjPvl9Nf0NtiqlI7sLKtzukiexeH332FMAM9JqIs0GHo8jAlepvzB07pB3vkjQBnkPgHUSDfZz8TcypjzlolBWnuNr2rDTmtASDPNCoQyosLl7gMYV9Xqcdx6UBpqxefHk41/JF7VTMez/uYj9hI/qqp80x5bbynjVa6Y3lg7qIuHNMkFwDuKBz79V7lj6aiTyb5SC2Xf/J3rYDP2TReqhJVrtR45tO6JjITiUu6zZIs2oE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(5023799004)(56012099006)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bm55OWNCQTh2R2R1VFBDdVRsN1dBMnZHR1pKbEV1TnF4b0NqUVlXWFZTTFNl?=
+ =?utf-8?B?bFF0VkdFamY2YzVSbG1USFZ5SVkxb2pCTTltSlhQZjRMN0xJeXQ2cjcxSmEw?=
+ =?utf-8?B?QmorbTRUbWF2a3JYZ2R0ZjNwc1liVzZkejNSY0F5Z0I0N0c5cHFGMitaUWFY?=
+ =?utf-8?B?NkVCL1VYdWJMbFlUeFI3RC9rMVFESko5cG9MeTFDMDV6K2RSYS9Ob3FSYThP?=
+ =?utf-8?B?L0Z2V0wrZXNCTlpheWxxSURrWGNFRXFZM3EzZFhMRjYwN3dKbVAvb21wK2pF?=
+ =?utf-8?B?RWRCNUZFMmhDbWJrTmlwMVprTEFXZGRrbHNHRUU4ejJJajdmSXI0cXFlOS9x?=
+ =?utf-8?B?Q3ZvREJVKzl6OStpYWZGMjRHdkdZZDNMeFV2RkVHM09KNVpJVkNWblZQL1BI?=
+ =?utf-8?B?dGtncHh6VXUycUVheWZTRlNJOWRCRnNFZWVVVEt2OWU3WXpCNnJWWVArMHAv?=
+ =?utf-8?B?UElJZ1JxYzRhdnkzS1l0V2wvWTZNU1V4aGZMbi9OVEcvak1NWklWYnBidXFS?=
+ =?utf-8?B?d1JQWEYyU1IrQkdGem5iRVM5UHJIY3JCQVlhNUp4aGZHVEM4Yks2aS9KRmNZ?=
+ =?utf-8?B?NW9GZ1paS3ZaWnBRZHdBeUpTbFhrNGh0U0luc0dEZ2NZaGQxUWN5OFFDaWJv?=
+ =?utf-8?B?SmJRYnZCQU5peHRhQ09KZkZUVWxlL1lCUDFLVThMVVF3NHVvc1E4K1MwRXN4?=
+ =?utf-8?B?OFpTNlFETDNxci9ZcGIxam45TkFtNERHa2hONXcvWWJvK2hNVHBxR2liazVX?=
+ =?utf-8?B?NzFtVXlITHIza2FlbUZxRWN0a3ZBTzgvVzZCNFdscDllNXRXbWlnVDJ6dHZh?=
+ =?utf-8?B?cWtDV3JReUo4eGFzYlh3Nnp4Kyswdm1xZXcvSUlnSjVYMTdpZzJwMnNTd2hw?=
+ =?utf-8?B?c0haS2NVdUxZOFo5clBLUGxpNWVLdGVYMlFHaHF4d3JDQ0dxMjk0S1MwcnFK?=
+ =?utf-8?B?eFllbkRJUWMzcFFoNzlsV09WMFMvMisreE83MWVBUmZLRnpWM2JIaWQyam1i?=
+ =?utf-8?B?NWZXT1RjK09tb0FzbnJkVjhoeklQYXFaTTRuS29JbGhkV28zMU9KcUZVV21h?=
+ =?utf-8?B?TUJZMHE4ZjRQU0VqQmdWTmhYbGpkMlZPOG1YcEVPSnhvNG9sZlIvVERTakRP?=
+ =?utf-8?B?eng2bVZwY25PVlNWUGNLZE9qWHhFV0hMWHExdUs1YWpxLzFiRXR4aTYwVFFJ?=
+ =?utf-8?B?aFF6a0ZnZDllRlJlR2R0bVRBVjlKY0JTNDN1YVowTUpjbGk5YVRteFpGR2Nm?=
+ =?utf-8?B?YWdXbktwc3hzcm9kb1lGaGZRQXIxL3dOZmxnVG1aRmljdU5VU3FNRkIxbkhs?=
+ =?utf-8?B?U2ljZmlTZVdkMkRRbEdKS3hhWHZnOVhmVy85aEwyUmRjWk9pVG5kYUJJUnUv?=
+ =?utf-8?B?ckRremQ2M0VvWkkxQmZTd3lYakp1eFBIdzZTWHE5cUNVS0h6TmhZeVdSN0Rw?=
+ =?utf-8?B?aWFDTjBpSENudGdzbGhIaGd4bU5ZSUNqMTBBRlBoTHFkQUpZcGlIekNvQ3ls?=
+ =?utf-8?B?QXlkU0RiTkt5VjFMV0JNMHlVSW5vQXdoUzdqUElPNTVuRDRkZzFyWUFONnFG?=
+ =?utf-8?B?TkhBSnNIZTE3YUpyVTZwVDVQV0lkL0U5ODF0dHBTbEIyd0t1NFkySFQ0S3hl?=
+ =?utf-8?B?NmlkWlRCQ1hLcFk5VFZYcEtCQ1JwU1puRys1cGFHc3VlblZKWnFhRGNhWWEy?=
+ =?utf-8?B?KytEWmo0RmtXWmp1TXg3UUdDTytGb2RvM2lMbmRDVm0ydWYvUjVVaEM4QXQ1?=
+ =?utf-8?B?bHJ2NkNFL01JUThhR1Q3dit4d3dTYnZlcExQbkpCam9ZTHhUdjJDN3ZVbG8w?=
+ =?utf-8?B?TzNzSW1BYW9DTnd0dHV0NmtkY2FmbmVsR2VlTXJ6NHpuR25oY2R6VENrOWJQ?=
+ =?utf-8?B?SE1qbEY4VzFlVUNVTXVCN0o0TklHUmV1S1FlL0U2QXE1QXJCc3FWeGVPcVY1?=
+ =?utf-8?B?YWZEWmtKdVRyVFBDc3V0RDFOV0p3dTVPMGtmS04xbTA3UW9rWmtnRFJnSG0r?=
+ =?utf-8?B?U1dmbEVNMXhlUmpFeXVGc0FZOHdRYUJTSzBoenJmbnJLdWJ3TnRQRS9pOG5B?=
+ =?utf-8?B?bytLaUp6RWFkczRrT3lEYk1QTVRQNVdVZ0tIY1NDKzZtT2VUNmlQQS8xQUdw?=
+ =?utf-8?B?VHJXQ3c1RWxtZ1p0QzR2YkFPMnc0TjRTUzBBK25NTEsrUjRIQzV0WVlDN1h4?=
+ =?utf-8?B?SlBjUHBKVEo3dGtYclYxSTVXaExyTTZxK294c2ZNRTNhempRQTFuTGQ0Nmdy?=
+ =?utf-8?B?NGlPR29OKzBLTVNERDBxYlBsVkV0RTNkWUh5OXhiQzNIZXYzMVdYdExRbHJk?=
+ =?utf-8?Q?Viw23tnO5Rm/YwZqI0?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a973ed02-a7b2-470f-5a70-08df5c3736a0
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:13:52.4658 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Jfp2OudJFj76NXFLvX+35Qzn23IXPcRkKyQqLR5npbsfh6Nl50Bp8hGwHCgl+p9o
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB968995
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,86 +133,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On 12/17/26 07:10, Craig Andrews wrote:
+> On Wed, 2026-12-16 at 16:10 +0100, Timur Kristóf wrote:
+>> If we both agree, I can send a series to delete soft recovery for good.
+>> What do you guys think about that?
+> 
+> That would fix my problem, so I'm in favor. Thanks to both of you for
+> explaining.
 
-On 15/12/2026 21:03, Kevin Hilman wrote:
-> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
-> but not omapdrm's global state.  Suspend's disable commit releases the
-> planes' hw overlays from the global overlay map; resume restores the
-> saved plane states, which still point at those overlays, and
-> omap_plane_atomic_check() keeps them since nothing seems to have
-> changed.  The map now says the overlays are free while planes use them,
-> and the next suspend warns when it releases them again:
-> 
->    WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
-> 
-> Drop a plane's overlays in atomic_check when the global map doesn't
-> assign them to the plane, so that a visible plane gets overlays assigned
-> again.
+Works for me as well.
 
-This sounds a bit odd to me. If the issue is that suspend/resume messes 
-up the state, shouldn't the fix then be at suspend/resume? Why does it 
-have to be in atomic_check? So why not clear the overlay and r_overlay 
-at omap_drm_suspend (or resume).
+> 
+> To check what that would look like on Polaris, I booted 7.3.8 with
+> amdgpu.debug_mask=0x4 (soft recovery disabled) and ran the reproducer
+> from the issue again. Every timeout went to the gfx_v8_0 IP block soft
+> reset, and every reset worked:
+> 
+>   amdgpu 0000:08:00.0: ring comp_1.1.0 timeout, signaled seq=42, emitted seq=44
+>   amdgpu 0000:08:00.0: Starting gfx_v8_0 IP block soft reset
+>   amdgpu 0000:08:00.0: GRBM_SOFT_RESET=0x000F0005
+>   amdgpu 0000:08:00.0: SRBM_SOFT_RESET=0x00008100
+>   amdgpu 0000:08:00.0: Successful gfx_v8_0 IP block soft reset
+>   amdgpu 0000:08:00.0: [drm] device wedged, but no recovery needed
+> 
+> That was 4 resets in a row (with 0, 1 and 4 jobs queued behind the
+> timed out one, and once with no later submit). The desktop on the same
+> GPU kept running. In each case where the application submitted again,
+> vkQueueSubmit() returned VK_ERROR_DEVICE_LOST, also with jobs queued,
+> so the result no longer depends on queue depth.
+> 
+> Two things I noticed, in case they matter:
+> 
+> - vkWaitForFences() on the killed submission still returns VK_SUCCESS;
+>   the application only sees the error at its next submit. That matches
+>   what Christian said about syncobjs.
 
-  Tomi
+It would definitely be a good idea if we can improve that. As I said the kernel side for that is already on the mailing list.
 
-> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
-> Reported-by: Andreas Kemnade <andreas@kemnade.info>
-> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
-> Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
-> ---
-> Tested on omap3-beagle-xm (OMAP3630) and omap3-beagle (OMAP3530),
-> omap2plus_defconfig, mainline v7.4-rc7-14-g741be8d29b7e, rtcwake -m mem
-> cycles: without this patch every suspend after the first warns as above
-> (xM 19/20, beagle 4/5); with it, none.  The xM also needs two OMAP3 PM
-> fixes queued for v7.5 to boot and resume reliably (604ef0e4d9d1,
-> 20ae98b36071 in omap-next).
+Regards,
+Christian.
+
+> - RADV printed "This context is guilty of a hard recovery" when nothing
+>   was queued behind the killed job, but "This context is innocent" when
+>   jobs were queued, although the same context timed out in both cases.
 > 
-> Found and fixed with the help of an AI assistant (Claude); I reviewed and
-> tested it.
+> I can test the series on Polaris10 when you send it.
 > 
->   drivers/gpu/drm/omapdrm/omap_plane.c | 14 ++++++++++++++
->   1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/omapdrm/omap_plane.c b/drivers/gpu/drm/omapdrm/omap_plane.c
-> index e3f60046afcc..ba0008660e58 100644
-> --- a/drivers/gpu/drm/omapdrm/omap_plane.c
-> +++ b/drivers/gpu/drm/omapdrm/omap_plane.c
-> @@ -208,6 +208,7 @@ static int omap_plane_atomic_check(struct drm_plane *plane,
->   	struct omap_drm_private *priv = plane->dev->dev_private;
->   	struct omap_plane_state *omap_state = to_omap_plane_state(new_plane_state);
->   	struct omap_global_state *omap_overlay_global_state;
-> +	struct drm_plane **overlay_map;
->   	struct drm_crtc_state *crtc_state;
->   	bool new_r_hw_overlay = false;
->   	bool new_hw_overlay = false;
-> @@ -250,6 +251,19 @@ static int omap_plane_atomic_check(struct drm_plane *plane,
->   	DBG("%s: visible %d -> %d", plane->name,
->   	    old_plane_state->visible, new_plane_state->visible);
->   
-> +	/*
-> +	 * drm_atomic_helper_suspend() saves the plane states but not the
-> +	 * global state, so after resume the plane state can still hold hw
-> +	 * overlays that the global overlay map no longer assigns to this
-> +	 * plane.  Drop them: a visible plane then gets overlays assigned
-> +	 * again, and they are not released a second time.
-> +	 */
-> +	overlay_map = omap_overlay_global_state->hwoverlay_to_plane;
-> +	if (omap_state->overlay && overlay_map[omap_state->overlay->idx] != plane)
-> +		omap_state->overlay = NULL;
-> +	if (omap_state->r_overlay && overlay_map[omap_state->r_overlay->idx] != plane)
-> +		omap_state->r_overlay = NULL;
-> +
->   	if (!new_plane_state->visible) {
->   		omap_overlay_release(state, omap_state->overlay);
->   		omap_overlay_release(state, omap_state->r_overlay);
+> Thanks,
+> Craig
 
