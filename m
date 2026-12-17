@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD3D606A331
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:27:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78C8606A331
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ea9RHXEx
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=R/zc/B2v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E37CF1133E9;
-	Thu, 17 Dec 2026 21:27:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D0BE810F0D1;
+	Thu, 17 Dec 2026 21:27:24 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 457D21133E2
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DA7161133E3
  for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:27:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797542818;
- bh=51lcrJNzWMoGD1ZegtCzDOOu35Bsn482214e15rai2k=;
+ s=mail; t=1797542819;
+ bh=T0kroZfsOsj7SdiiiqyUTU8pbNCGsrwSvPMBPF3Vn80=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=Ea9RHXExY2Au2jJ98x+sf80AC5wjxNnwr6cngmwQjK3VwEBYW63wQHKWSg1pkYPaH
- nLyxYQYSkhovIH8mBksWOc3Ik3Rl1QLWPt4Lltqx8cpIykBV2jugJIV1WPS/M/ElJb
- 1v2GFn64c5g/VYoDuXEN4wvSVa0kO2ya3puuqXpHAFMM5FPBrc042SVIxfty8McOS+
- zX1dRUtTwayBRNFWHiS0UlrP+uZLm4XR6EDfvDLqCe4bkDBLZ5s2Korli7zXEWxgr/
- LS3jwXjdVa2gUTL/L04PkRgrAg4A439t1lG/64upvyDlwLDCdu6ularN2cThhBwI1i
- lYZID1IXvM+Tw==
+ b=R/zc/B2vROTV/qnmD0pqJOkgfm/tTmcdRzjzrtMvdxYTvIjDdWRfral2iR54fBBty
+ L/5ZFEczQ1IEVvsKCUNzXFFHn/tjyRffTPJ6SudtwekjQVR7KQImld4yGV13fawmkV
+ TSefJI79fkEXrGyWeCFcF+NABuQU39vvQV3WmLzd3+sXG0JBpmkqvpjmzv9L4g8qB9
+ 5COH0b3y7qBaxRjIIXJ76yIpWftHOAMWx2+cP4dvEOpPxBhja7TzkhTQRRvNpbnzsf
+ M40+WTI0+q1wSS72HWA0WNkQCWarV7GSUTvdUe9e1o5LWNHO+rj6isl5tDrnrbWB0u
+ SlRMZkBD+wKhg==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id A028017E0778;
- Thu, 17 Dec 2026 22:26:58 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 76A7E17E079B;
+ Thu, 17 Dec 2026 22:26:59 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 23:26:43 +0200
-Subject: [PATCH v4 10/24] drm/connector: Use the SPD InfoFrame field length
- defines
+Date: Thu, 17 Dec 2026 23:26:44 +0200
+Subject: [PATCH v4 11/24] drm/connector: Fix comment in
+ drmm_connector_hdmi_init()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-10-47945d3f6b71@collabora.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-11-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -47,9 +47,7 @@ To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
 Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
- Igor Paunovic <royalnet026@gmail.com>
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,124 +68,43 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DRM_CONNECTOR_HDMI_{VENDOR,PRODUCT}_LEN used to size the vendor and
-product arrays in struct drm_connector_hdmi.  Those arrays are gone and
-both names are now only validated before being copied into the SPD
-InfoFrame, hence the limits they have to be checked against are the ones
-of the SPD InfoFrame fields themselves.
+The comment related to the computation of maximum TMDS character rate
+refers to a non-existent caps->max_tmds_char_rate, a left-over from the
+early stages of development.
 
-Switch the remaining users over to
-HDMI_SPD_INFOFRAME_{VENDOR,PRODUCT}_LEN and drop the DRM specific
-defines, so that the two cannot drift apart.
+Update the statement to reference hdmi_funcs->supported_tmds_char_rate.
+While at it, replace the incorrect "determinate" with "determine" in the
+same comment block.
 
 Reviewed-by: Maxime Ripard <mripard@kernel.org>
-Tested-by: Robin Räber <robin.raebi@gmail.com>
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/drm_connector.c            |  4 ++--
- drivers/gpu/drm/tests/drm_connector_test.c | 13 +++++++------
- include/drm/drm_connector.h                |  8 ++++----
- 3 files changed, 13 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/drm_connector.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 3fda52515b33..dcae52317046 100644
+index dcae52317046..1af1fbb816b3 100644
 --- a/drivers/gpu/drm/drm_connector.c
 +++ b/drivers/gpu/drm/drm_connector.c
-@@ -579,8 +579,8 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
- 	if (!hdmi_funcs->vendor || !hdmi_funcs->product)
- 		return -EINVAL;
+@@ -618,13 +618,13 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 		return ret;
  
--	if ((strlen(hdmi_funcs->vendor) > DRM_CONNECTOR_HDMI_VENDOR_LEN) ||
--	    (strlen(hdmi_funcs->product) > DRM_CONNECTOR_HDMI_PRODUCT_LEN))
-+	if ((strlen(hdmi_funcs->vendor) > HDMI_SPD_INFOFRAME_VENDOR_LEN) ||
-+	    (strlen(hdmi_funcs->product) > HDMI_SPD_INFOFRAME_PRODUCT_LEN))
- 		return -EINVAL;
- 
- 	if (!hdmi_funcs->supported_formats ||
-diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
-index d98c6a42ccae..591557c4a8bb 100644
---- a/drivers/gpu/drm/tests/drm_connector_test.c
-+++ b/drivers/gpu/drm/tests/drm_connector_test.c
-@@ -771,7 +771,7 @@ static void drm_test_connector_hdmi_init_product_valid(struct kunit *test)
- 	priv->hdmi_funcs.product = "Prod";
- 
- 	KUNIT_ASSERT_LT(test, strlen(priv->hdmi_funcs.product),
--			DRM_CONNECTOR_HDMI_PRODUCT_LEN);
-+			HDMI_SPD_INFOFRAME_PRODUCT_LEN);
- 
- 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
- 				       &dummy_funcs,
-@@ -794,7 +794,7 @@ static void drm_test_connector_hdmi_init_product_length_exact(struct kunit *test
- 	priv->hdmi_funcs.product = "ProductProductPr";
- 
- 	KUNIT_ASSERT_EQ(test, strlen(priv->hdmi_funcs.product),
--			DRM_CONNECTOR_HDMI_PRODUCT_LEN);
-+			HDMI_SPD_INFOFRAME_PRODUCT_LEN);
- 
- 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
- 				       &dummy_funcs,
-@@ -817,7 +817,7 @@ static void drm_test_connector_hdmi_init_product_length_too_long(struct kunit *t
- 	priv->hdmi_funcs.product = "ProductProductProduct";
- 
- 	KUNIT_ASSERT_GT(test, strlen(priv->hdmi_funcs.product),
--			DRM_CONNECTOR_HDMI_PRODUCT_LEN);
-+			HDMI_SPD_INFOFRAME_PRODUCT_LEN);
- 
- 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
- 				       &dummy_funcs,
-@@ -840,7 +840,7 @@ static void drm_test_connector_hdmi_init_vendor_valid(struct kunit *test)
- 	priv->hdmi_funcs.vendor = "Vend";
- 
- 	KUNIT_ASSERT_LT(test, strlen(priv->hdmi_funcs.vendor),
--			DRM_CONNECTOR_HDMI_VENDOR_LEN);
-+			HDMI_SPD_INFOFRAME_VENDOR_LEN);
- 
- 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
- 				       &dummy_funcs,
-@@ -863,7 +863,7 @@ static void drm_test_connector_hdmi_init_vendor_length_exact(struct kunit *test)
- 	priv->hdmi_funcs.vendor = "VendorVe";
- 
- 	KUNIT_ASSERT_EQ(test, strlen(priv->hdmi_funcs.vendor),
--			DRM_CONNECTOR_HDMI_VENDOR_LEN);
-+			HDMI_SPD_INFOFRAME_VENDOR_LEN);
- 
- 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
- 				       &dummy_funcs,
-@@ -884,7 +884,8 @@ static void drm_test_connector_hdmi_init_vendor_length_too_long(struct kunit *te
- 
- 	priv->hdmi_funcs = dummy_hdmi_funcs;
- 	priv->hdmi_funcs.vendor = "VendorVendor";
--	KUNIT_ASSERT_GT(test, strlen(priv->hdmi_funcs.vendor), DRM_CONNECTOR_HDMI_VENDOR_LEN);
-+	KUNIT_ASSERT_GT(test, strlen(priv->hdmi_funcs.vendor),
-+			HDMI_SPD_INFOFRAME_VENDOR_LEN);
- 
- 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
- 				       &dummy_funcs,
-diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index 1157b909e11c..be7b4b4a12b6 100644
---- a/include/drm/drm_connector.h
-+++ b/include/drm/drm_connector.h
-@@ -1485,15 +1485,15 @@ struct drm_connector_infoframe_funcs {
-  * and controller capabilities
-  */
- struct drm_connector_hdmi_funcs {
--#define DRM_CONNECTOR_HDMI_VENDOR_LEN	8
- 	/**
--	 * @vendor: HDMI Controller Vendor name.
-+	 * @vendor: HDMI Controller Vendor name, at most
-+	 * HDMI_SPD_INFOFRAME_VENDOR_LEN characters long.
+ 	/*
+-	 * The supported HDMI version can be used to determinate the maximum
++	 * The supported HDMI version can be used to determine the maximum
+ 	 * TMDS character rate allowed by the specification. Some controllers,
+ 	 * however, may support a lower rate than that version would imply.
+ 	 *
+-	 * A non-zero caps->max_tmds_char_rate lets drivers override this
+-	 * default with the actual controller capability. A value of zero keeps
+-	 * the limit inferred from supported_hdmi_ver.
++	 * A non-zero hdmi_funcs->supported_tmds_char_rate lets drivers override
++	 * this default with the actual controller capability. A value of zero
++	 * keeps the limit inferred from supported_hdmi_ver.
  	 */
- 	const char *vendor;
- 
--#define DRM_CONNECTOR_HDMI_PRODUCT_LEN	16
- 	/**
--	 * @product: HDMI Controller Product name
-+	 * @product: HDMI Controller Product name, at most
-+	 * HDMI_SPD_INFOFRAME_PRODUCT_LEN characters long.
- 	 */
- 	const char *product;
- 
+ 	if (hdmi_funcs->supported_hdmi_ver >= HDMI_VERSION_2_0)
+ 		connector->hdmi.max_tmds_char_rate = HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ;
 
 -- 
 2.56.0
