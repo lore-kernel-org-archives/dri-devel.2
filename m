@@ -2,25 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C7A606A68A
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE49606A68D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=aUmrhmk3
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B+di/e5V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ED52E113322;
-	Thu, 17 Dec 2026 18:48:09 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013057.outbound.protection.outlook.com
- [40.93.196.57])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E5DB810F044
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:48:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 905A210F044;
+	Thu, 17 Dec 2026 18:48:21 +0000 (UTC)
+Received: from CY7PR03CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11010014.outbound.protection.outlook.com
+ [40.93.198.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F1FC113247
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:48:15 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LjXEIFQphOuqM+wBdapeL3vVt+ta8t8GgYL5XDC5OSVe9Y8h8o1uQIG/IFNx2WC/4oBxQRE07dkfKhDvjenPitZ+0VdNIUvbvpeKOPLKuH2mox7ENJCwJsGV/cW5y8b9Su28y1zotkGwc8nJ8kVp6jS6ZECpjXK8xWiry8m2PgjIE99p3FiLUs6aAzzjfNx702SU4Q8Hbftxvvwy4+9VkL6OS4VrSVfBpLbxAQYR1kwhEZUg2B2tdK8hvP755PcWTV4queCjVs9hWG4cUqnr5zkb7VnK+KTn6fR0YjgXtltOFjGjT1Hi2IDkUrou8z3i+zhlRYYwI5Qs0yYNPvY2Jg==
+ b=OEYd+AYFIBDZRim5PWmxV4GxUVMpwNH8QbsS21RglxwfXorc0ReqckbUh3seurQTXdvniENDJ3m8Xr0PAZVNPM0QHc70fQ5MHZfaIodZn5VsunBHWl+3lWDkR8zYBpq0TESsaR2UViwKGV/TlkDhJx57FMZnjIvB4L9u1aUc00GWCna6tyVrSfzU1v54KMz8OJ/wXMtCLvFumHnRW7BlNSL3UR/TsufCo44LWqJzuQbibIjvUOgZfUQQ1xG5bE5aPjsLWehD7MI2UXhndekVUj3TMMrCCfBYvV14XcKTFkAKsFX+TdXpQxhFzcemlnZfzrILN7pCl0tgVLpdAoEB+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KQT4JhT4u4pTUc/sraVG8RZwz8UJfjn+PYMoXfPfm54=;
- b=j8sBQ3R5PXA1d05XgyG50Mo/Nekwav1w7OHRvaKUwdWRfrs7CKI8okbhLeryyCeZ2uQssoC6qGsx+ZNrjNIU5V2ViZHmaVK+IO9IPct/mACMZlUU0FY7Cgwh8Lwb2HO5BET6yKMs3YmT6FWnZ5UgjTlQZ32de2SNRkma0iO3VaJ4EiPhlAWrXKPwl7Fq5Mp90UcKTGg5IYpUyK8/YP0Z/QGXncI9yZYUPE3s5xJdoiBzqaJKQlfOlVHtvkMcFgJXFrDHGfnUNXBg9gzN6gMnQBf7NpdznIZ3XOlvjEIyJ8S47MfSQBJsW0/rES+QGiQeQvr0Y2dSkKbnCeetGX3Ffw==
+ bh=aZTWE5r1AmK3mSSrsYZXXUqZsVoSHcnWnO2xGTJkVqA=;
+ b=UiJcFfrDwL8ezCUjpcBt8uKaCGIk1n+oP0EFKLHxMI1MrHFziRcGuCXeMzRfQPSAXm0Ryh3MZvpGC1cFufQHsx6V0/j9Wyt7s+XPm9afUcGU5yXVrjysZSppSQ4lQPwhT7DcHJiXbylemqR9JlwMwJpu1Thfn1r15WXmTCkzdDdhzVI3Pws+EMO0Qo3EQXzSrnmhwwPmiG5OnhEK+B+92/JH/6qQg+q+PUpvqwpvt4K0RGBe0ee/n8wgVw9bpUkePTujq2mL1PP/4SFhF3npCocHWJ2aPU/KqEyIItrFNzWTMhpjw1Wa/JuFpIml1yePTyJB12sGTBJm6/5tuulB2Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -28,18 +28,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KQT4JhT4u4pTUc/sraVG8RZwz8UJfjn+PYMoXfPfm54=;
- b=aUmrhmk3GkhIgssnoZ2V8KMNQan7HdNbGIKzHRaWxmB1Or+zlp9YQs6fqb3DZh87GN3cpoQxVZWzTOu2Z0UgnerRKTIb1C+EdBlNiwl+DpfuY3m8Q3mmvzU2EN9XZy2u/xay/gHrNRn4aWK7Ea1YsPyA6CYERCmdgII8dmyzr8sTI8xIS55xzZi22vbAmWL+00+mUbBD+2eEHTd1/Ug5JVgUvVVyy02nvmnqXNARrf/xqLjurSXetN+YRNWMvA5AvQGSyAaSe8NCE9Glt+hj4WvrriUmyDgodu4Kb5LI1FvN6VHn94aCagRVEoqsK2Fo7e5KxX6igu0jXHIqjSHJUw==
-Received: from BY3PR05CA0037.namprd05.prod.outlook.com (2603:10b6:a03:39b::12)
- by DS5PPFEAC589ED8.namprd12.prod.outlook.com (2603:10b6:f:fc00::667)
+ bh=aZTWE5r1AmK3mSSrsYZXXUqZsVoSHcnWnO2xGTJkVqA=;
+ b=B+di/e5VzSzdWtSlABaJFBchxlA64nh5Tm3irNnFRIZ6FkKXexNY39atE0A1kyKV0AtobqBmrrP+vBIvG1rJ/UkeOJ5yS3DppRqOfMrJBf74lK1+J0vWlhfN1tUMNDyiZ4yIcfT3fh9YYw0foOI3G+pG1zPnbt/VjExq8rfg6I3QKSdZsHBV8YzucWHnaQz7qUzRwiqAxkuWPDlee/IdAWIxi2wf1Dy35+Qsy+xBS0nj1JywSzk4sFKKNHRuHo77flowzG1F9mIg4rhk5G1EKL9KsFUlbgUrRKXFBjKeRijj9aCl/Cva6igH09HpwZgZ3TW/RnN+QFF37QknopwY+A==
+Received: from PH8PR07CA0030.namprd07.prod.outlook.com (2603:10b6:510:2cf::16)
+ by PH7PR12MB9126.namprd12.prod.outlook.com (2603:10b6:510:2f0::21)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 18:47:56 +0000
-Received: from SJ1PEPF000037B4.namprd05.prod.outlook.com
- (2603:10b6:a03:39b:cafe::a8) by BY3PR05CA0037.outlook.office365.com
- (2603:10b6:a03:39b::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
- Dec 2026 18:47:56 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 18:48:08 +0000
+Received: from SJ1PEPF000037B9.namprd05.prod.outlook.com
+ (2603:10b6:510:2cf:cafe::a6) by PH8PR07CA0030.outlook.office365.com
+ (2603:10b6:510:2cf::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 18:48:08 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
@@ -48,17 +48,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B4.mail.protection.outlook.com (10.167.244.196) with Microsoft
+ SJ1PEPF000037B9.mail.protection.outlook.com (10.167.244.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:47:56 +0000
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:08 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:47:29 -0800
+ 2026 10:47:44 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:47:15 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 10:47:29 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -78,44 +78,43 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 08/32] gpu: nova-core: mm: retain BAR1 reservations after
- unmap failure
-Date: Fri, 18 Dec 2026 00:14:16 +0530
-Message-ID: <ab8108a5721791f58a84fb0f9656ad6a84635ca4.1797530386.git.alkumar@nvidia.com>
+Subject: [PATCH v8 09/32] gpu: nova-core: mm: add VramBlock
+Date: Fri, 18 Dec 2026 00:14:17 +0530
+Message-ID: <44ef56fd4c65b751b33738c9e0b04db7d61f9173.1797530386.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
 References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B4:EE_|DS5PPFEAC589ED8:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3499e7b5-70f4-471c-d4bf-08df5c6e43ca
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B9:EE_|PH7PR12MB9126:EE_
+X-MS-Office365-Filtering-Correlation-Id: a1a4c536-ce44-4338-6b96-08df5c6e4b0f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261022113327099003|261021121427099003|261021123027099003|261021135927099003|261102123227099003|261009223027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: zERY/P83DzIOkWQltRX+RFaqIk8ugXvX8BhGYlcKtM7xRP31lyKq7bSxWULVRgzF01bsi3y9i/umm4atRnqr5eo31j/FHxCv5+xXOKlc6FKl4kUwwQCgSLBL9Se9rSpmmOacfVCJki+5qyvPerJr/t9Tic1Xm0bjRxGwHaLcGu5lBRUbTPDPrnFZBbdMiHbWS+5XD4t1tpIySfwVK1TdnepQo12leqVoYkMQlzPHHviD/WU65kAJ07i3h7H43EO3CZthwVZs9Ui8k0u+11FyfnU3ulrKpveNQlGF1F9Tzt/zcEbfOfR9fv8j7Dv7XtixPbHxQyjPTQZhTXFHCjfCqerlZ9Fvv2BTbWNToD3bXI6js5DZ0uu4ZNk6hjXHerJw+Wu995lq9zB1NKKjXs8oFRoM5nZGFkyAsNoBh64kkk37q5MhUWUMOpQMhduocbgN1XBt+YQiICZqsHPs8W+w/L/WdE+eJGBxLiXWHqUlH+kse+27voUGzpcBAhsVAQfoDVkmdUta57edlOjy2BAMa7NAzUrKfgTZV3dXnxhzWzPpj98YN/wT1shBNN0xqfTS7b6GebXty1eRWsSc6DHS25OOJcSAjpj1l5Qi8XJHEqXzYcZDO//FrVKqNgvrs3ovAZ3xUeMa2t3zhDHryFoNxrtJfJlLeJZ0+PZ8eSFAml40y6UJisSC3JqOVHxx6CYYyuIC1UiKVODKAKZnf6ZD+A==
+ ARA:13230040|82310400026|23010399003|36860700016|376014|7416014|1800799024|22082099003|18002099003|10067099003|261028144727099003|261102123227099003|261009223027099003|261026121527099003|261022113327099003|261022105027099003|261021121427099003|261026140227099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: nUpXPnriJhC542sjcvrFTAdnIXmRxJ9w6pbATEh8zc/vMn/h9vVVfW+ltYYmcbi6D3IDNE+7Ip51SjgCmcbEmvGH9TEN++aeG0DQxS+Wa/fYOBqIZFFv7RkGAW9jqNDsdBkuOZWI4yWi0wsNWvAlVySlMpT01wyL3H7ZK1ie3Opt+D4zj0C1kf5S0DMejAwLDnkmjs2Awz2GdezJyzQZR6/bPEOP3AKO/3StAM/363YovIlg+5YB1W2bsERORXnDsfB+96aI7RgjQsu3t3fKA4ejQ/FsL/jzoSACxMSTHJML4+ukoZq/FpTa1nqlTW3Ho6yGNAHMSqRcJUoFuT5tR3JgrGRL2eXAGv7fKWsWh9VCD1KL0I/ERs/b4gDr1ntpR4F3c/HQfu+40E8F8Dy1yMxIqYJnTwHEr0mcRPJutcsTVv0GIhwiG2tFihibo8FaTF2c+94Ggtfquf0HKthqkF+utZM5/yZ7s+MAv2tSdMq3vHmsZKtIzTNU5zj9oCnUsRPd8ENXsLg4GB2yZbe//iwfI0Jg8fSVEEODFJ3aC1ZaiooN0opF4G7XMn1+miwBLzkgfgiDrIllp1y3MwNhVYURnor7P/w/l7RC+sDUqhHJbTbPi0DkL2szf/2yM0wJV3nKJktyprQ2xWlwYgHdEghXlM6dCmb4lwlC9M6siX1cxBmg92GTGjVs2XaQyIzXXgfem/3U1SvGcV7pUwFSXA==
 X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261022113327099003)(261021121427099003)(261021123027099003)(261021135927099003)(261102123227099003)(261009223027099003)(261026140227099003)(10067099003);
+ SFS:(13230040)(82310400026)(23010399003)(36860700016)(376014)(7416014)(1800799024)(22082099003)(18002099003)(10067099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261022113327099003)(261022105027099003)(261021121427099003)(261026140227099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: EoOnkVbfXGN1kSUbkhcFToCA9L43LFaW6XyE2lk8hRZgOBuay+A33uvYUiOHR0PWr5ii53Vm2lQNS22PasLgTQay+Cb7kL/hVgxOz9qPjIPopBO4hexY4b9CklTuk3v7F6zQao2qof4DaY39W5rgP1y2by4TAYpulLxw/PY9MyIb08aOZ9jMniJ50wpMh+Zbsu5/pXfKX0Gxi17aB8ZgT/U4HnFFk404lHgs3nTuULcH6etHraDfb5+jPGeGqU6Eub4Zb9xBsnw2q4Gz5XkrRoZ9azYsfHN4E1gCAX987z+AcitsAJ+0heLpO2cF77RUtwN/1cXxqtEKg2bTI1iAWqr63AqPYJJ+UmxP00kbjC/UqInEz0rMroga75F8MztpV9BSDvSF5HMmQR+n6mfdlykhv3SUHB3PM9yru7Q0kRs5P5RaXryw5Lw0c6qldd/M
+X-MS-Exchange-AntiSpam-MessageData-0: cmzDgKZn1Z7rCq3wVYqdeCW9YhPZtoI5yHovDA5FA/TdyLlGAunuloAkpqYjI5b0lSPIO4zkRlzL5pM07ENJ5DP1rAvx0PuoAZd+IFAK+Ihq69U/LvGxbOvtB0PKBExMzFBJJI0em74nBg1E8s45bobImfFiASVu314p8qzNKTWd5XDoNWY0tPAhc5Zw2b7BlprpB3uC5WxA2nsYkM5+MA7uH71tPunHe6jTkUjZpw0DfSZTvFFjL841mZpMSpqAyZr04R4J7T8Ys85j/xaubVtwh0lXX/+aAqDPqR8p7eVeeYIJXOyxy2yd+vB5zs3EzJv+TkMzE3TAMfSMRUpr90mPxitNa2UyMge77l1oINbjJI1/JWExwTCHgQuXaPUJe/kcX1vxXRNK/AsoKHSCLbcT0QzWZcQfBAqfOYj3lHk5hXJf58xQgO7xJoM29Hzs
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:47:56.3129 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3499e7b5-70f4-471c-d4bf-08df5c6e43ca
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:08.5080 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a1a4c536-ce44-4338-6b96-08df5c6e4b0f
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B4.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B9.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPFEAC589ED8
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9126
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,168 +136,146 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Zhi Wang <zhiw@nvidia.com>
 
-Vmm::unmap_pages currently returns a virtual address range to its pool
-even when PTE invalidation or its TLB flush fails. Hardware can still
-use that mapping, so reusing the range can alias a live mapping.
+vGPU memory slots need allocations at fixed offsets within usable VRAM.
+Add GpuMm::alloc_vram_range and VramBlock to own these exact allocations
+and return their storage to the buddy allocator on drop.
 
-Borrow MappedRange during unmap and release its VA reservation only
-after invalidation succeeds. Disarm its drop guard at that point and
-reject a second unmap of a range whose guard is already disarmed.
+Embed AllocatedBlocks directly as a pinned field of VramBlock and return
+a pinned initializer from alloc_vram_range. This lets a caller embed the
+reservation in its owning object without a separate allocation for the
+AllocatedBlocks wrapper.
 
-Keep BarUserAccess's mapped state until unmap succeeds, and update its
-callers to pass a borrowed range. A failed unmap leaves the VA reserved;
-callers must retain the backing storage while hardware may still access
-it.
+Use the buddy allocator's range validation and retain the checks for
+absolute physical address overflow and alignment.
 
-Extend the MM self-test to unmap an old range after its virtual address
-has been reused. Require the stale token to fail without invalidating
-the new mapping.
-
-Fixes: 4e4182282d4e ("gpu: nova-core: mm: Add multi-page mapping API to VMM")
-Fixes: 159427b21352 ("gpu: nova-core: mm: Add BAR1 user interface")
+Cc: Alistair Popple <apopple@nvidia.com>
 Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/mm/bar_user.rs | 35 +++++++++++++++++++---------
- drivers/gpu/nova-core/mm/vmm.rs      | 22 ++++++++++-------
- 2 files changed, 37 insertions(+), 20 deletions(-)
+ drivers/gpu/nova-core/mm.rs      | 12 +++++
+ drivers/gpu/nova-core/mm/vram.rs | 84 ++++++++++++++++++++++++++++++++
+ 2 files changed, 96 insertions(+)
+ create mode 100644 drivers/gpu/nova-core/mm/vram.rs
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index e06a88180321..1ac03d0ede5d 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -102,8 +102,7 @@ pub(crate) fn map(
- /// Borrows the [`BarUser`] managing the mapping for the lifetime of the access object.
- pub(crate) struct BarUserAccess<'a> {
-     bar_user: &'a BarUser<'a>,
--    /// [`BarUserAccess::release`] [`Option::take`]s this; `Some` at
--    /// drop time means `release()` was never called.
-+    /// Cleared only after PTE invalidation and its TLB flush succeed.
-     mapped: Option<MappedRange>,
- }
+diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
+index 0818358ab12c..d0b88bc916d9 100644
+--- a/drivers/gpu/nova-core/mm.rs
++++ b/drivers/gpu/nova-core/mm.rs
+@@ -90,6 +90,8 @@ macro_rules! impl_pfn_bounded {
+ mod regs;
+ pub(super) mod tlb;
+ pub(super) mod vmm;
++#[expect(dead_code)]
++pub(crate) mod vram;
  
-@@ -111,16 +110,22 @@ pub(crate) struct BarUserAccess<'a> {
- impl BarUserAccess<'_> {
-     /// Tear down the BAR1 mapping.
-     pub(crate) fn release(mut self, mm: &GpuMm<'_>) -> Result {
--        let mapped = self.mapped.take().ok_or(EINVAL)?;
-+        self.unmap(mm)
+ /// GPU Memory Manager - owns all core MM components.
+ ///
+@@ -130,6 +132,16 @@ pub(crate) fn new(
+         })
+     }
+ 
++    /// Creates an initializer for an exact byte range relative to the buddy allocator's base.
++    #[expect(dead_code)]
++    pub(crate) fn alloc_vram_range(
++        &self,
++        range: ops::Range<u64>,
++        align: Alignment,
++    ) -> impl PinInit<vram::VramBlock, Error> {
++        vram::VramBlock::new(self.buddy(), range, align)
 +    }
 +
-+    fn unmap(&mut self, mm: &GpuMm<'_>) -> Result {
-+        let Some(mapped) = self.mapped.as_ref() else {
-+            return Ok(());
-+        };
-         let mut vmm = self.bar_user.vmm.lock();
-         vmm.unmap_pages(mm, mapped)?;
-+        self.mapped = None;
-         Ok(())
-     }
- 
-     /// Returns the active mapping.
-     fn mapped(&self) -> &MappedRange {
--        // `mapped` is only `None` after `take()` in `release`; hence unwrap()
--        // cannot panic here.
-+        // `release` consumes the access, so no accessor can run after successful release.
-         self.mapped.as_ref().unwrap()
-     }
- 
-@@ -171,7 +176,7 @@ impl Drop for BarUserAccess<'_> {
-     fn drop(&mut self) {
-         if self.mapped.is_some() {
-             kernel::pr_warn!(
--                "BarUserAccess dropped without calling release(). BarUser address space will leak.\n"
-+                "BarUserAccess dropped with a live mapping; BAR1 VA remains reserved.\n"
-             );
-         }
-         // The inner `MappedRange`'s own `MustUnmapGuard` will also fire,
-@@ -280,19 +285,27 @@ pub(crate) fn run_self_test(
-     };
- 
-     // Cleanup - invalidate PTE.
--    vmm.unmap_pages(mm, mapped)?;
-+    vmm.unmap_pages(mm, &mapped)?;
- 
-     // Test 2: Two-phase prepare/execute API.
-     let prepared = vmm.prepare_map(mm, 1, None)?;
-     let mapped2 = vmm.execute_map(mm, prepared, &[test_pfn], true)?;
-+    // An old token must not invalidate a new mapping that reused its address.
-+    let repeated_unmap = vmm.unmap_pages(mm, &mapped);
-     let readback = vmm.read_mapping(mm, mapped2.vfn_start)?;
--    let test2_passed = if readback == Some(test_pfn) {
-+    let test2_passed = if mapped2.vfn_start == test_vfn
-+        && repeated_unmap == Err(EINVAL)
-+        && readback == Some(test_pfn)
-+    {
-         true
-     } else {
--        dev_err!(dev, "MM: Test 2 FAILED - Two-phase map readback mismatch\n");
-+        dev_err!(
-+            dev,
-+            "MM: Test 2 FAILED - Remapped page or stale-token rejection mismatch\n"
-+        );
-         false
-     };
--    vmm.unmap_pages(mm, mapped2)?;
-+    vmm.unmap_pages(mm, &mapped2)?;
- 
-     // Test 3: Range-constrained allocation with a hole — exercises block.size()-driven
-     // BAR1 mapping. A 4K hole is punched at base+16K, then a single 32K allocation
-@@ -384,7 +397,7 @@ pub(crate) fn run_self_test(
-             }
-         }
- 
--        vmm.unmap_pages(mm, mapped)?;
-+        vmm.unmap_pages(mm, &mapped)?;
-     }
- 
-     // Verify aggregate: all returned block sizes must sum to allocation size.
-diff --git a/drivers/gpu/nova-core/mm/vmm.rs b/drivers/gpu/nova-core/mm/vmm.rs
-index 16f4ee54f3a3..cbc0b0d35fa4 100644
---- a/drivers/gpu/nova-core/mm/vmm.rs
-+++ b/drivers/gpu/nova-core/mm/vmm.rs
-@@ -116,7 +116,9 @@ fn disarm(&self) {
- impl Drop for MustUnmapGuard {
-     fn drop(&mut self) {
-         if self.armed.get() {
--            kernel::pr_warn!("MappedRange dropped without calling unmap_pages()\n");
-+            kernel::pr_warn!(
-+                "MappedRange dropped without successful unmapping; VA reservation remains retained.\n"
-+            );
-         }
-     }
- }
-@@ -325,23 +327,25 @@ pub(crate) fn map_pages(
-     }
- 
-     /// Unmap all pages in a [`MappedRange`] with a single TLB flush.
--    pub(crate) fn unmap_pages(&mut self, mm: &GpuMm<'_>, range: MappedRange) -> Result {
--        let result = self
--            .pt_map
--            .invalidate_ptes(mm, range.vfn_start, range.num_pages);
+     /// Access the [`GpuBuddy`] allocator.
+     pub(crate) fn buddy(&self) -> &GpuBuddy {
+         &self.buddy
+diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/vram.rs
+new file mode 100644
+index 000000000000..948ef0c2cfcd
+--- /dev/null
++++ b/drivers/gpu/nova-core/mm/vram.rs
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++//! VRAM allocation.
++
++use core::ops::Range;
++
++use kernel::{
++    gpu::buddy::{
++        AllocatedBlocks,
++        GpuBuddy,
++        GpuBuddyAllocFlags,
++        GpuBuddyAllocMode, //
++    },
++    prelude::*,
++    ptr::{
++        Alignable,
++        Alignment, //
++    }, //
++};
++
++use super::PAGE_SIZE;
++
++/// A physically contiguous VRAM allocation.
++///
++/// # Invariants
++///
++/// `range.start <= range.end`.
++#[pin_data]
++pub(crate) struct VramBlock {
++    #[pin]
++    _blocks: AllocatedBlocks,
++    range: Range<u64>,
++}
++
++impl VramBlock {
++    /// Creates an initializer for an exact byte range relative to the buddy allocator's base.
 +    ///
-+    /// A failed invalidation retains the VA reservation. The caller must keep
-+    /// the mapped storage alive while hardware may still access it.
-+    pub(crate) fn unmap_pages(&mut self, mm: &GpuMm<'_>, range: &MappedRange) -> Result {
-+        if !range._drop_guard.armed.get() {
-+            return Err(EINVAL);
-+        }
-+        self.pt_map
-+            .invalidate_ptes(mm, range.vfn_start, range.num_pages)?;
- 
-         // TODO: Internal page table pages (PDE, PTE pages) are still kept around.
-         // This is by design as repeated maps/unmaps will be fast. As a future TODO,
-         // we can add a reclaimer here to reclaim if VRAM is short. For now, the PT
-         // pages are dropped once the `Vmm` is dropped.
- 
--        // Free the VA range regardless of PTE invalidation success, so that the VA
--        // range is recovered even on failure (PTEs may be stale, but that is better
--        // than leaking both PTEs and VA range).
-         self.free_vfn(range.vfn_start);
- 
-         // Unmap complete, safe to drop `MappedRange`.
-         range._drop_guard.disarm();
--        result
-+        Ok(())
-     }
- }
++    /// Range and alignment validation run when the initializer executes, before reserving VRAM.
++    pub(crate) fn new(
++        buddy: &GpuBuddy,
++        range: Range<u64>,
++        align: Alignment,
++    ) -> impl PinInit<Self, Error> {
++        const PAGE_SIZE_ALIGN: Alignment = Alignment::new::<PAGE_SIZE>();
++
++        let align = if align > PAGE_SIZE_ALIGN {
++            align
++        } else {
++            PAGE_SIZE_ALIGN
++        };
++        let base = buddy.base_offset();
++        // Preparing this initializer retains the allocator without reserving VRAM. Inverted
++        // ranges use a zero size here and are rejected before the initializer can run.
++        let blocks = buddy.alloc_blocks(
++            GpuBuddyAllocMode::Range(range.clone()),
++            range.end.saturating_sub(range.start),
++            align,
++            GpuBuddyAllocFlags::default(),
++        );
++
++        pin_init::pin_init_scope(move || {
++            if range.start > range.end {
++                return Err(EINVAL);
++            }
++            let start = base.checked_add(range.start).ok_or(EOVERFLOW)?;
++            let end = base.checked_add(range.end).ok_or(EOVERFLOW)?;
++            if start.align_down(align) != start {
++                return Err(EINVAL);
++            }
++
++            Ok(try_pin_init!(Self {
++                _blocks <- blocks,
++                // INVARIANT: `range.start <= range.end` was checked above.
++                range: start..end,
++            }))
++        })
++    }
++
++    /// Returns the absolute physical VRAM byte range, including the buddy allocator's base offset.
++    pub(crate) const fn range(&self) -> &Range<u64> {
++        &self.range
++    }
++}
