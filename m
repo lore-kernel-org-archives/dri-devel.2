@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4409F606A322
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 233C8606A33E
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1rS06Sj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cva+0ORX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C516112092;
-	Thu, 17 Dec 2026 05:53:31 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D2C1112092;
- Thu, 17 Dec 2026 05:53:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25452112043;
+	Thu, 17 Dec 2026 05:53:38 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 428551122C8;
+ Thu, 17 Dec 2026 05:53:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 02CD4417F0;
+ by tor.source.kernel.org (Postfix) with ESMTP id B6AB262029;
+ Thu, 17 Dec 2026 05:53:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C401F0180B;
  Thu, 17 Dec 2026 05:53:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2C191F01564;
- Thu, 17 Dec 2026 05:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486804;
- bh=9ljzcknyugV0VHvs7PUdfa2UaoaBsx0gc2kdvjO3Cm8=;
+ s=k20260515; t=1797486809;
+ bh=1wDazLVczdO55jnC8F0FDzXi8p/hs9puWr9Q0tlVj7I=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=R1rS06SjYb/XsJNv/i5jEOn7+Oj6gQn6i28MhfM2wcFdd3UcNVJCPG2xkJROlkBkA
- IbqhMMqD6mzAzRgCWu/Qb1tZvfUAeYYNzf2motxQL+MpVj89ccfBPZoWvimcikQVqq
- e758pZRIhXGtgVbX08ahX0ZOJkJjM+Wy3+exnXfx+ODqdObOQ1Ko9CZe+EzczdBNnr
- ngTNiPZfxZ9T0JNj2dZVPvgLiuV7Ev8kCKTHOXK2PMlsFmC/bw2bGPkS6x+AveYi/8
- lLgkHH4u3a1qG4mozsdYmpQjfwm8G1gpTHZuYNIoXMynnkerZJJzUrF5WNS4uhZLcv
- xVZ1hX4xUa0bQ==
+ b=Cva+0ORXOmN84xujBnK0gd4bdqBkMptHD3Bt2mpy3HRwZi7YI3P0hPlpecafDjw3H
+ 2JTC5t88uu0H21fQowEbb1klWeuueJuLNxQClRDYvGkxMJ8VBs+2aLhmp9SPaMN+V+
+ zxOVwhMRjqNRG2Fub8d4l7Zd9EYRriFJHoknbAud/OBuo4WjZUO8EoTR/aeNOucSLd
+ tWiILMaDuzx8VtPlpdEJ8nAGMdbL3Mew4sLWEF1GGfyW3UJhdUA+ugSd6LMJuEuwNi
+ fVRv4KxgvARO0JtWYgFq+sl5Vv30Lfwn7c0hbWfAE4J2XZTIInJT3AWrStKiydau29
+ Zk/5DSvQ7mwVw==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:47 -0600
-Subject: [PATCH v3 04/14] drm/xe: report the device type
+Date: Wed, 16 Dec 2026 23:52:48 -0600
+Subject: [PATCH v3 05/14] drm/radeon: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-amd-staging-drm-next-v3-4-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-5-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -95,30 +95,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports whether the device is discrete or
-integrated.  The type comes from IS_DGFX().
+dev_type sysfs attribute reports whether the device is discrete or an
+IGP/APU.  The type comes from the RADEON_IS_IGP flag.
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Acked-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_device.c | 3 +++
+ drivers/gpu/drm/radeon/radeon_drv.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 7e6027f49a4ca..a4361d6e84bc4 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1049,6 +1049,9 @@ int xe_device_probe(struct xe_device *xe)
- 	if (err)
- 		return err;
+diff --git a/drivers/gpu/drm/radeon/radeon_drv.c b/drivers/gpu/drm/radeon/radeon_drv.c
+index 53d06053dec8a..5b4b95b5be38b 100644
+--- a/drivers/gpu/drm/radeon/radeon_drv.c
++++ b/drivers/gpu/drm/radeon/radeon_drv.c
+@@ -347,6 +347,9 @@ static int radeon_pci_probe(struct pci_dev *pdev,
+ 	if (ret)
+ 		goto err;
  
-+	drm_dev_set_type(&xe->drm, IS_DGFX(xe) ?
-+			 DRM_DEV_TYPE_DISCRETE : DRM_DEV_TYPE_INTEGRATED);
++	drm_dev_set_type(ddev, rdev->flags & RADEON_IS_IGP ?
++			 DRM_DEV_TYPE_INTEGRATED : DRM_DEV_TYPE_DISCRETE);
 +
- 	err = drm_dev_register(&xe->drm, 0);
- 	if (err)
- 		return err;
+ 	ret = drm_dev_register(ddev, flags);
+ 	if (ret)
+ 		goto err;
 
 -- 
 2.53.0
