@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B89C606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A63B606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jg29AKQ/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=np41hT64
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 935D1113098;
-	Thu, 17 Dec 2026 14:00:12 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C2CE8113098;
- Thu, 17 Dec 2026 14:00:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB6DF10E585;
+	Thu, 17 Dec 2026 14:02:43 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3EB8310E585;
+ Thu, 17 Dec 2026 14:02:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6F2C440A89;
- Thu, 17 Dec 2026 14:00:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E5B1F01567;
- Thu, 17 Dec 2026 14:00:06 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9394061184;
+ Thu, 17 Dec 2026 14:02:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA6E1F00936;
+ Thu, 17 Dec 2026 14:02:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797516006;
- bh=1sZni8zcrw6ID5PtlTCRwNf4jzk9Zg8zW2CshelEc6I=;
+ s=k20260515; t=1797516156;
+ bh=2lUoqiHfLv4FEw5IZdJrgdlzycPCC7v6uYhVP+zf1jI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Jg29AKQ/+lWEukY+tsvNwgRIowgkGaHGIEFYiIZ2Ci4lbulkKIMbj7JynWGCv+LqR
- MXAkmmMrZxmMm2MsqsETz0ZzSAehpU2eP7NCIr0IvLbj7Fvs3v/WYbAzDUgKGSgVs2
- iinwrF1ZIJMPWbFpwftPx2aLmFkfA3CF+SmygJUjHYcZVMNDCdFYigGAY2x91LbOMp
- +/GSg6mdeZZjWnr+/NP1XREdmB75+OXFBjXKfAFul59AAhZB1UqkYrYIBtIELqzbUQ
- ZS9Uc+E7zCONOLDW3dibD5xyHlQVxCC2VlOlPfYP8nNzbnNLpi9q6V32z1QjvTX8mf
- qalaCVDOBHqSg==
-Message-ID: <sashiko-outbox-275429@kernel.org>
+ b=np41hT64ntzrMx9/bfxB5nxXXSaSWZZTaFKcfdhHbvoD/4FwsxYP3L20nITib3Qr2
+ 7dtRiQDqVlE5s7qTqTPxwvjYTQqnaXb0PyWGIQtwt8GRVCEYUwVY7e0LeFIF4xPCIT
+ lrUHrNPzbZEVUxZZVI+6UwVNinqKSqd7lR4r9FvTLZijmAj89J6xWW2t8gEXMQacXj
+ qplNYqbYwO5d0Dkedg0Ym8JTenKBChMyFFGdpiGUUvr9SED65yYN5bK5oHxXmIk5vV
+ Zo8744YPLgyM3epIkJJMWRrjzDtYyhScu+uX46SoCIvvjfbHGnmLuT6sJiv1MbLdbQ
+ f4DqJpkd6mrHA==
+Message-ID: <sashiko-outbox-275431@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] drm/xe: Only defer shrinker work a more capable
- context might do
+Subject: Re: [PATCH v2 3/6] drm/ttm, drm/xe: Introduce TTM_TT_FLAG_PARTIAL
+ for partially backed-up tts
 To: =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>,
  intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217133735.39501-7-thomas.hellstrom@linux.intel.com>
+In-Reply-To: <20261217133735.39501-4-thomas.hellstrom@linux.intel.com>
 References: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
- <20261217133735.39501-7-thomas.hellstrom@linux.intel.com>
+ <20261217133735.39501-4-thomas.hellstrom@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 14:00:05 +0000
+Date: Thu, 17 Dec 2026 14:02:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,187 +61,261 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] drm/xe: xe_shrinker_scan_done() causes redundant LRU walks and
-  deferral bugs
-- [Medium] drm/xe: xe_shrinker_scan_done() discards progress by
-  returning SHRINK_STOP
-- [Medium] drm/xe: xe_shrinker_needs_wait() defers unshrinkable GPU-busy
-  BOs
-- [Medium] drm/xe: shrinker error paths spuriously set or preserve defer
-- [Medium] drm/xe: __xe_shrinker_walk() misses mid-BO -ENOMEM deferral
-  on partial backup
+- [Medium] drm/xe: partial BOs at LRU head starve shrinker via
+  remaining_pages scan
+- [Medium] drm/xe: xe_bo_set_purgeable_shrinker() ignores
+  TTM_TT_FLAG_PARTIAL tts
+- [Low] drm/ttm: ttm_pool_backup() rescans from index 0 on partial
+  re-entry
+- [Low] drm/ttm: ttm_pool_backup() treats valid DMA address 0 as
+  unmapped
+- [Low] drm/ttm: ttm_tt_restore() scans all pages on every failed
+  restore
+- [Low] drm/xe: xe_bo_has_pages() and NUMA debugfs omit
+  TTM_TT_FLAG_PARTIAL
+- [Low] drm/ttm: pgoff_t remaining_pages grows struct ttm_tt past 64
+  bytes
 --
 
-commit 792634ac7a64992346dd6dd409ddd7ff6b5009e9
+commit b206a3fe7c5714496f03c59ca682c0e952ae169f
 Author: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-drm/xe: Only defer shrinker work a more capable context might do
+drm/ttm, drm/xe: Introduce TTM_TT_FLAG_PARTIAL for partially backed-up tts
 
-This commit changes the xe shrinkers to return SHRINK_STOP only when a
-walk ends early after skipping BOs that a more capable reclaim context
-could shrink, and otherwise reports the shrinkable or purgeable population
-as scanned so the core does not defer remaining work.
+This commit introduces TTM_TT_FLAG_PARTIAL and ttm_tt::remaining_pages so
+that partially backed-up or failed-restore tts stay on the normal LRU and
+can be targeted for continued shrinking.  It also updates ttm_pool_backup(),
+ttm_tt_restore(), and xe shrinker accounting to handle partial tts.
 
-> diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shr=
-inker.c
-> index 28dbc0291a7a9..b1b2bf0c58126 100644
-> --- a/drivers/gpu/drm/xe/xe_shrinker.c
-> +++ b/drivers/gpu/drm/xe/xe_shrinker.c
-> @@ -104,12 +104,28 @@ static void xe_shrinker_runtime_pm_put(struct xe_sh=
-rinker *shrinker, bool runtim
->  		xe_pm_runtime_put(shrinker->xe);
->  }
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
+bo_util.c
+> index 8c5de3a0506f1..d2fba06c9b4be 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+> @@ -1163,7 +1163,7 @@ long ttm_bo_shrink(struct ttm_operation_ctx *ctx, s=
+truct ttm_buffer_object *bo,
+>  			     {.purge =3D flags.purge,
+>  			      .writeback =3D flags.writeback});
 > =20
-> +/*
-> + * Whether @bo is unsuitable for shrinking only because @ctx doesn't all=
-ow
-> + * waiting for the gpu.
-> + */
-> +static bool xe_shrinker_needs_wait(struct ttm_buffer_object *bo,
-> +				   struct ttm_operation_ctx *ctx)
-> +{
-> +	struct ttm_operation_ctx wait_ctx =3D *ctx;
-> +
-> +	if (!ctx->no_wait_gpu)
-> +		return false;
-> +
-> +	wait_ctx.no_wait_gpu =3D false;
-> +	return ttm_bo_shrink_suitable(bo, &wait_ctx);
-> +}
+> -	if (lret > 0) {
+> +	if (lret > 0 && !ttm_tt_is_partial(bo->ttm)) {
+>  		spin_lock(&bdev->lru_lock);
+>  		ttm_resource_del_bulk_move_unevictable(bo->resource, bo);
+>  		ttm_resource_move_to_lru_tail(bo->resource);
 
 [Severity: Medium]
-Can xe_shrinker_needs_wait() return true for GPU-busy BOs that
-xe_bo_shrink() unconditionally rejects with -EBUSY even when waiting is
-allowed?
+Can skipping ttm_resource_move_to_lru_tail() for partial BOs starve the
+xe shrinker at the head of the XE_PL_SYSTEM LRU?
 
-Imported DMA-BUF BOs omit TTM_TT_FLAG_EXTERNAL_MAPPABLE in
-xe_ttm_tt_create(), yet ttm_tt_populate() still marks them populated, so
-a busy imported BO passes ttm_bo_shrink_suitable() once no_wait_gpu is
-cleared.  The same applies to BOs failing xe_bo_eviction_valuable() and
-partially backed-up non-purgeable BOs during a purge scan, causing
-spurious deferral and re-accumulating shrinker->nr_deferred.
-
-[ ... ]
-
-> @@ -150,14 +169,30 @@ static int __xe_shrinker_walk(struct xe_shrinker *s=
-hrinker,
+When a large partial BO backs up only a few pages before hitting -ENOMEM,
+it stays at the head of the LRU while xe_bo_shrink() still charges the
+entire old_remaining to *scanned.  If old_remaining exceeds to_scan,
+__xe_shrinker_walk() exits before visiting any other BO, xe_shrinker_walk()
+skips the GPU-wait and writeback passes, and do_shrink_slab() drains
+total_scan on the same head-of-line BO on every shrinker pass.
 
 [ ... ]
 
->  			lret =3D xe_bo_shrink(ctx, ttm_bo, flags, scanned);
->  			/* Like the TTM LRU walk, skip bos we can't shrink now. */
->  			if (lret =3D=3D -EBUSY)
->  				continue;
-> +			/* A more capable reclaim context might shrink this bo. */
-> +			if (lret =3D=3D -EAGAIN) {
-> +				*defer =3D true;
-> +				continue;
-> +			}
->  			if (lret < 0) {
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 6894536e85ce3..7d228b78cc7a9 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+
+[ ... ]
+
+> @@ -1120,9 +1253,18 @@ long ttm_pool_backup(struct ttm_pool *pool, struct=
+ ttm_tt *tt,
+> =20
+>  			order =3D ttm_pool_page_order(pool, page);
+>  			num_pages =3D 1UL << order;
+> -			if (tt->dma_address)
+> +			if (tt->dma_address && tt->dma_address[i]) {
+>  				ttm_pool_unmap(pool, tt->dma_address[i],
+>  					       num_pages);
 > +				/*
-> +				 * Out of backup memory, so skipped bos don't
-> +				 * matter. Only with may_writeback could a
-> +				 * backup use the kernel reserves. If it
-> +				 * already did, no context can do better, so
-> +				 * override any earlier defer.
+> +				 * Don't unmap again on partial re-entry.
+> +				 * Pages left resident are never re-mapped;
+> +				 * restore copies them into newly mapped
+> +				 * pages.
 > +				 */
-> +				if (lret =3D=3D -ENOMEM)
-> +					*defer =3D !flags.may_writeback;
+> +				memset(&tt->dma_address[i], 0,
+> +				       num_pages * sizeof(*tt->dma_address));
+> +			}
 
-[Severity: Medium]
-Should -ENOMEM set *defer =3D !flags.may_writeback during a purgeable scan?
+[Severity: Low]
+Is 0 safe to use as an unmapped sentinel for tt->dma_address[]?
 
-xe_shrinker_scan_purgeable() leaves flags.may_writeback false even in
-kswapd, and purging does not use backup memory, yet xe_bo_shrink_purge()
-can return -ENOMEM from ttm_bo_mem_space() -> ttm_sys_man_alloc() on
-XE_PL_TT BOs, unconditionally deferring kswapd work.
+0 is a valid DMA bus address in the Linux DMA API (ttm_pool_map() checks
+dma_mapping_error(), which tests DMA_MAPPING_ERROR).  If a page is mapped
+at bus address 0, ttm_pool_backup() will skip ttm_pool_unmap() before
+freeing it and leak the DMA mapping.  Using DMA_MAPPING_ERROR (here and in
+ttm_pool_restore_abort()), or unmapping committed pages in
+ttm_pool_restore_abort() so partial re-entries do not need a sentinel,
+would avoid this.
 
-Also, if pass 1 of xe_shrinker_walk() sets *defer =3D true under its
-temporary no_wait_gpu =3D true override and then aborts on a non-ENOMEM
-error, xe_shrinker_walk() returns early without running pass 2 and leaves
-that stale *defer =3D true for kswapd.
+> @@ -1136,6 +1278,14 @@ long ttm_pool_backup(struct ttm_pool *pool, struct=
+ ttm_tt *tt,
+>  	if (flags->purge)
+>  		return shrunken;
+> =20
+> +	/*
+> +	 * The resident pages are now cached and unmapped, which is the state
+> +	 * of a partial tt. Mark it as such already, so that the tt stays
+> +	 * consistent also if not a single page can be backed up.
+> +	 */
+> +	tt->page_flags &=3D ~TTM_TT_FLAG_PRIV_POPULATED;
+> +	tt->page_flags |=3D TTM_TT_FLAG_PARTIAL;
 
->  				ret =3D lret;
->  				goto out;
->  			}
+[Severity: Low]
+Will repeated partial re-entries into ttm_pool_backup() cause O(N^2)
+scanning over tt->pages[] on large BOs?
 
-[Severity: Medium]
-Does checking lret =3D=3D -ENOMEM here miss a mid-BO backup -ENOMEM when
-partial progress was made?
-
-When ttm_pool_backup() hits -ENOMEM after backing up at least one page
-without may_writeback, it returns the positive shrunken page count rather
-than -ENOMEM and ttm_tt_backup() sets TTM_TT_FLAG_PARTIAL.  If this
-happens on the last idle BO before reaching to_scan, *defer stays false
-and xe_shrinker_scan_done() drops the remaining deferred work instead of
-deferring it to kswapd; with may_writeback set, a mid-BO -ENOMEM also
-fails to override an earlier *defer =3D true.
+The backup loop immediately below always restarts at index 0 and steps
+one handle at a time across every already-backed-up entry while holding
+bo->base.resv.  In addition, the DMA-unmap loop above only checks
+(tt->dma_address || flags->purge), so on drivers using tt->dma_address,
+non-purge partial re-entries without an aborted restore also rescan all
+tt->num_pages entries even though DMA mappings were already cleared.
 
 [ ... ]
 
-> @@ -404,6 +442,42 @@ static bool xe_shrinker_runtime_pm_get(struct xe_shr=
-inker *shrinker)
+> diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+> index b645a18181843..6b561d70c9d58 100644
+> --- a/drivers/gpu/drm/ttm/ttm_tt.c
+> +++ b/drivers/gpu/drm/ttm/ttm_tt.c
 
 [ ... ]
 
-> +static unsigned long xe_shrinker_scan_done(struct xe_shrinker *shrinker,
-> +					   struct shrink_control *sc, int ret,
-> +					   unsigned long nr_scanned,
-> +					   unsigned long freed, bool defer,
-> +					   bool purge)
-> +{
-> +	long population;
-> +
-> +	if (!ret && nr_scanned >=3D sc->nr_to_scan) {
-> +		sc->nr_scanned =3D nr_scanned;
-> +		return freed;
+> @@ -300,10 +311,22 @@ int ttm_tt_restore(struct ttm_device *bdev, struct =
+ttm_tt *tt,
+>  {
+>  	int ret =3D ttm_pool_restore_and_alloc(&bdev->pool, tt, ctx);
+> =20
+> -	if (ret)
+> +	if (ret) {
+> +		/*
+> +		 * Let the shrinker reclaim pages made resident by the
+> +		 * failed restore, and let drivers account for them.
+> +		 */
+> +		if (ttm_tt_is_backed_up(tt) &&
+> +		    ttm_pool_restore_has_resident(tt)) {
+> +			tt->page_flags &=3D ~TTM_TT_FLAG_BACKED_UP;
+> +			tt->page_flags |=3D TTM_TT_FLAG_PARTIAL;
+> +		}
+> +		if (ttm_tt_is_partial(tt))
+> +			tt->remaining_pages =3D ttm_pool_resident_pages(tt);
+>  		return ret;
 > +	}
-> +
-> +	if (defer)
-> +		return SHRINK_STOP;
+
+[Severity: Low]
+Does calling ttm_pool_resident_pages() here turn repeated interruptible
+restore retries into O(N) scans per interruption?
+
+Previously, an -EINTR or -ENOMEM return from ttm_pool_restore_and_alloc()
+was O(1), whereas ttm_pool_resident_pages() walks the entire tt->pages[]
+array while holding bo->base.resv.  Since ttm_pool_restore_commit()
+already inspects each entry as it restores it, updating remaining_pages
+incrementally there would keep interruptions O(1).
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index e1cb3a7754848..62600d333d57f 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+
+[ ... ]
+
+> @@ -678,20 +698,38 @@ static int xe_ttm_tt_populate(struct ttm_device *tt=
+m_dev, struct ttm_tt *tt,
+>  	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
+>  		return 0;
+> =20
+> -	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
+> +	/*
+> +	 * A purgeable backed-up tt was purged and holds neither pages nor
+> +	 * handles. Partial tts are never purgeable: madvise only marks
+> +	 * populated tts purgeable, and the shrinker purges those fully.
+> +	 */
+> +	if ((ttm_tt_is_backed_up(tt) || ttm_tt_is_partial(tt)) &&
+> +	    !xe_tt->purgeable) {
 
 [Severity: Medium]
-Does returning SHRINK_STOP whenever defer is true discard reclaimed and
-scanned page accounting from BOs already shrunk in this call?
+What happens if userspace marks a partial BO DONTNEED via
+DRM_IOCTL_XE_VM_MADVISE?
 
-If earlier BOs freed pages before the walk hit a GPU-busy BO or a backup
--ENOMEM (which can happen even when nr_scanned >=3D sc->nr_to_scan, since
-xe_bo_shrink() updates *scanned before ttm_bo_shrink() fails),
-do_shrink_slab() breaks on SHRINK_STOP before accumulating freed or
-subtracting sc->nr_scanned.  That under-reports reclaimed pages to vmscan
-and leaves already-scanned work in shrinker->nr_deferred.
+xe_bo_set_purgeable_state() lowers bo->ttm.priority to XE_BO_PRIORITY_LOW
+and sets XE_MADV_PURGEABLE_DONTNEED, but xe_bo_set_purgeable_shrinker()
+returns early because !ttm_tt_is_populated(tt) is true for a partial tt.
+That leaves xe_tt->purgeable false and remaining_pages accounted in
+shrinker->shrinkable_pages instead of purgeable_pages.
 
-> +
-> +	read_lock(&shrinker->lock);
-> +	population =3D purge ? shrinker->purgeable_pages :
-> +		shrinker->shrinkable_pages;
-> +	read_unlock(&shrinker->lock);
-> +
-> +	sc->nr_scanned =3D max3(nr_scanned, sc->nr_to_scan,
-> +			      (unsigned long)max(population, 0L));
-> +	return freed;
-> +}
+As a result, the purgeable shrinker skips the BO with -EBUSY,
+xe_shrinker_lru_young() skips the XE_BO_PRIORITY_LOW band, and
+xe_shrinker_scan() backs up the DONTNEED pages to shmem instead of
+purging them.  Note that simply setting xe_tt->purgeable on a partial tt
+would also require xe_ttm_tt_populate() and xe_bo_shrink_purge() to drop
+remaining resident pages and backup handles rather than treating it as
+already purged.
 
-[Severity: High]
-Can returning 0 with sc->nr_scanned based on the post-walk population
-trigger a storm of empty LRU walks in do_shrink_slab()?
+[ ... ]
 
-In do_shrink_slab(), total_scan can reach 2 * freeable (for example on
-purge_shrink at priority 0 or drop_slab_node()).  Once BOs are purged or
-backed up, population drops to 0 and sc->nr_scanned falls back to
-sc->nr_to_scan (128 pages for purge_shrink), so the loop makes up to
-total_scan / batch_size empty scan_objects() calls instead of stopping;
-because ttm_bo_shrink() keeps shrunk and purged BOs on the XE_PL_SYSTEM
-LRU, each empty call performs full LRU walks under bdev->lru_lock.
+> @@ -1169,7 +1216,8 @@ static int xe_bo_move(struct ttm_buffer_object *ttm=
+_bo, bool evict,
+>  		return ret;
+>  	}
+> =20
+> -	tt_has_data =3D ttm && (ttm_tt_is_populated(ttm) || ttm_tt_is_swapped(t=
+tm));
+> +	tt_has_data =3D ttm && (ttm_tt_is_populated(ttm) || ttm_tt_is_swapped(t=
+tm) ||
+> +			      ttm_tt_is_partial(ttm));
 
-Even when population stays equal to freeable, reporting 1 * population
-does not cover total_scan up to 2 * freeable or nr + delta in
-next_deferred, so it neither exits do_shrink_slab() in one pass nor
-clears deferred work.  It also inflates SLABS_SCANNED by the full device
-population whenever nr_to_scan or ttm_backup_bytes_avail() is small.
+[Severity: Low]
+Should xe_bo_has_pages() and xe_bo_print_numa_info_locked() also handle
+ttm_tt_is_partial()?
+
+xe_bo_has_pages() only checks ttm_tt_is_populated(), so bo_meminfo()
+omits resident pages of partial BOs from fdinfo drm-resident-system even
+when a zero-progress backup left all pages resident.  Likewise,
+xe_bo_print_numa_info_locked() now falls past ttm_tt_is_swapped() to
+!ttm_tt_is_populated() and reports partial BOs as not populated.
+
+[ ... ]
+
+> diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
+> index 406437ad674bf..c292a8f0583fa 100644
+> --- a/include/drm/ttm/ttm_tt.h
+> +++ b/include/drm/ttm/ttm_tt.h
+
+[ ... ]
+
+> @@ -101,11 +107,14 @@ struct ttm_tt {
+>  #define TTM_TT_FLAG_EXTERNAL_MAPPABLE	BIT(3)
+>  #define TTM_TT_FLAG_DECRYPTED		BIT(4)
+>  #define TTM_TT_FLAG_BACKED_UP	        BIT(5)
+> +#define TTM_TT_FLAG_PARTIAL		BIT(6)
+> =20
+> -#define TTM_TT_FLAG_PRIV_POPULATED	BIT(6)
+> +#define TTM_TT_FLAG_PRIV_POPULATED	BIT(7)
+>  	uint32_t page_flags;
+>  	/** @num_pages: Number of pages in the page array. */
+>  	uint32_t num_pages;
+> +	/** @remaining_pages: Number of resident (non-backed-up) pages. */
+> +	pgoff_t remaining_pages;
+
+[Severity: Low]
+Could remaining_pages be uint32_t and placed in the existing 4-byte
+padding hole after enum ttm_caching caching?
+
+Since num_pages is already uint32_t, using an 8-byte pgoff_t here grows
+struct ttm_tt from 64 to 72 bytes on 64-bit kernels, spilling it across a
+second cacheline and pushing embedding structs such as struct xe_ttm_tt
+and struct radeon_ttm_tt from kmalloc-96 into kmalloc-128.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217133735.3950=
-1-1-thomas.hellstrom@linux.intel.com?part=3D6
+1-1-thomas.hellstrom@linux.intel.com?part=3D3
