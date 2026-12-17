@@ -2,43 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF5E606A323
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231F5606A31D
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IiuyK2XO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fM8nqp11
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 892C51130B2;
-	Thu, 17 Dec 2026 14:07:43 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF32110EFF5
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:05:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9356F436D2;
- Thu, 17 Dec 2026 14:05:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631441F01566;
- Thu, 17 Dec 2026 14:05:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797516310;
- bh=d8xvPenUIAc151VCDhFeMwwzxkXOuexrKmV/VBOtPlo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=IiuyK2XOQtxjXWg7eJd2MYrhSG0LL43uN9ClV02tIxQhi4QYdkMggeh0KRZ46E18I
- at8f5FKrPlh41s/+Je9LNPSYVGq8muneRgKvxW0TLw1710MnqCyv/Xo0gj54aqQoH5
- fBWzMOx5Mswo6QIBEapaKY9bOGf4zfiGf70zFLkOytLcFV8HbWEplCgLCTyNOfdl4J
- W+fo5NjroA2b2q1gESPl0nQnJkyYLnRXhz5A/4kQDASe58Gy91M3ouV/pQICrgkxCM
- 2h3eqWGfs4mVC6kraK9xDrstM8AcDoRNXEYgerBVRcUyE3JjauW1V43HUeptvVsyu4
- RWrr3am+vIhpA==
-Message-ID: <sashiko-outbox-275433@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] drm/imagination: Validate GPU info query padding
-To: "Brajesh Gupta" <brajesh.gupta@imgtec.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-dev_query_ioctl_fix-v4-1-95c7a9129c76@imgtec.com>
-References: <20261217-dev_query_ioctl_fix-v4-1-95c7a9129c76@imgtec.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8FD8F10E528;
+	Thu, 17 Dec 2026 14:16:25 +0000 (UTC)
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com
+ [209.85.215.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FE8B10E59B
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 14:16:19 +0000 (UTC)
+Received: by mail-pg1-f181.google.com with SMTP id
+ 41be03b00d2f7-ce13ae177a4so72525a12.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 06:16:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797516978; x=1798121778; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
+ b=fM8nqp11AAFugHUIVuF0drca6077iv9yMljplDtkoj4W6qSm5XaSB/uRzSJ9Ra175k
+ 3HnhPEOTUI2hrrUNK0IlPCqUpQxQAUKAgSDD0PfHjGIKtStZ8SabfPu48P4xiIHjUTWb
+ Y6a51rQbLJcqRkKCr/FgLmrTwqgqlOvFQ9BvV00tpgAgpqr9g5LS6tonT+C9kmEKo8gv
+ juayhRoBD41xuxHUb3aAIHzdYKQWeUvbwjccuG2I8M9dFWgG+L0JxnCIdTrAcx3iawhM
+ scEt14K3Pzkfcjt+x/CpHmd7Ja24a5wl5Q3D6D5p0eNr1buQhTuOkUZgU98bMjUXyMXe
+ DD5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797516978; x=1798121778;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
+ b=f5VaVGipXIh9gD9LSO8u4sRQqBInq8M/1So6r2aqQDW+fog7narPJm5FL/unwI5Dbm
+ uDoq9gQd177OWEMS1UKmVW6Ii4MyMLZDfsgtLWu+p/tS+7Vtt/1h+c0+tMj/nLycI+OY
+ ti1HJKQkHvmuGdheuK9x0UneO2t/OrBC0iZWdXx3haqBQbGUpoiGV1wSj/BjmFmweC2V
+ O/mozExlwjcMzXsNqtUU0RVqfjSXWGvWCzagdJ9rp4iF0L8mMEwklYiStebihLpYe2W4
+ ynLNePdm1LPoMh3AXbFrN05KHrumeXVkK3SWuEaSVbRiCGI0lw3D/yH70Qu1Nl3EnEBj
+ B4VA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHQWMwukTTf8NHbXjD23ek9mQckuTfH+CAw+eCOpCWZyez9yhFCNrk1G+NHSZfSfdTRv81QKwk5PDw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFb2iwuZOgVNzaOUoH3iSKBFwKR+1mJc1mw0+h+CaDKHdLYV45z
+ GVMI7F36Mvse9/MXB6nIjtv2dY9ZoDwBBvhiYD4QzVK1XwMB4u5IoO8p
+X-Gm-Gg: AZFdTZf0DtULXXJxkcAtNOb9384mCanASAKEE+EqyEm5KkioD4JIpiTQtF1omcpo/Yp
+ bpbz5gjXeQXE+2XCsTU6nCKf74BDFL6HZVl+3pVcsCmkAXtxEwwqjVxIZdxF7TaxtmifjBOlhky
+ 8UbBSfNPNNdcX4TlgHHsFojJpW+Il6an7nNDIIopnDsBe5K6jXOXUz1ppr0ly5Ll9i7wlFR52ox
+ RcZTkExsZpPPPhRcs3hoQ3p4PYKbgopx4MTpNSdP9JVBAQcLG4vtWRR53H0k185kweZTWAJURVm
+ 43/uZPfTKlglZPq5/sy14gE9Nrf0jU0HXZwYdyIpkGBzch8mz4rPtYnQGbapY7wcpi7m3QMkCDm
+ kzez6j7pxO5HwIGvSm8OkOSOLzM6+UasbfdU5vAWC9MVxC3KVsv+bb3qne2kZoYAYqWMtT9ouXF
+ 3t6n7yvjZ3x1hufUDXKSf3RZOhfVkFKteeoQdXxhovcDup34DAtv7OchfyDHHaZN8LeItiVfdLd
+ R8CrqV+5NCSrgTPNr+sXoLaoqxyFUleoJCJZHchyH/3bxI0fHmJltTN7OxsxIXoGvlqSbLkbdHN
+ 9WnQwDad7S2k6C5VYJogjnTrEi5j7goNU73Z29NNTM4rL9I=
+X-Received: by 2002:aa7:8d8c:0:b0:8e0:75d3:12b5 with SMTP id
+ d2e1a72fcca58-8f20dbe74famr2124666b3a.1.1797516978339; 
+ Thu, 17 Dec 2026 06:16:18 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ef7a597247sm8356042b3a.45.2026.12.17.06.16.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 06:16:18 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/amdgpu: fix RCU update in amdgpu_evf_mgr_rearm()
+Date: Thu, 17 Dec 2026 22:15:58 +0800
+Message-ID: <20261217141613.806602-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 14:05:09 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,106 +82,60 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/imagination: UAPI regression in
-  pvr_dev_query_gpu_info_get()
-- [Low] drm/imagination: inaccurate Returns kernel-doc in
-  pvr_dev_query_gpu_info_get()
---
+evf_mgr->ev_fence is an __rcu pointer read concurrently via
+dma_fence_get_rcu_safe() in amdgpu_evf_mgr_get_fence().
 
-commit 5a22c5b9b6a4921aa790af1b9e3da332d9c70d93
-Author: Brajesh Gupta <brajesh.gupta@imgtec.com>
+In amdgpu_evf_mgr_rearm(), dma_fence_put() is called on the old fence
+before evf_mgr->ev_fence is updated, and the pointer is assigned directly
+without rcu_assign_pointer(). Concurrent readers can therefore observe a
+zero-refcount fence still published in evf_mgr->ev_fence or observe the
+new fence pointer before its initialization is visible.
 
-drm/imagination: Validate GPU info query padding
+Use rcu_replace_pointer() to publish the new eviction fence before
+dropping the reference to the old one.
 
-This commit updates pvr_dev_query_gpu_info_get() to copy struct
-drm_pvr_dev_query_gpu_info from userspace and reject non-zero _padding_c,
-and updates PVR_UOBJ_MIN_SIZE() for that struct to include _padding_c.
+Fixes: 2cd7284ba54b ("drm/amdgpu: completely rework eviction fence handling v2")
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+Notes:
+- Split out from the earlier userq v2 series as requested by Christian König.
+- Compile-tested drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.o (x86_64, W=1) with 0 warnings.
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imag=
-ination/pvr_drv.c
-> index 2d522a8e46ad6..b61a15809f349 100644
-> --- a/drivers/gpu/drm/imagination/pvr_drv.c
-> +++ b/drivers/gpu/drm/imagination/pvr_drv.c
-> @@ -349,6 +349,8 @@ rogue_get_cdm_max_local_mem_size_regs(struct pvr_devi=
-ce *pvr_dev)
->   *
->   * Returns:
->   *  * 0 on success, or if size is requested using a NULL pointer, or
-> + *  * -%EINVAL if args contained non-zero reserved fields or
-> + *    if the input object is smaller than the minimum required, or
->   *  * -%E2BIG if the indicated length of the allocation is less than is
->   *    required to contain the copied data, or
->   *  * -%EFAULT if local memory could not be copied to userspace.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-[Severity: Low]
-Does the updated Returns comment contradict itself on undersized buffers?
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
+index f8652fd05..fd298fc22 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
+@@ -123,6 +123,7 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
+ 			 struct drm_exec *exec)
+ {
+ 	struct amdgpu_eviction_fence *ev_fence;
++	struct dma_fence *old;
+ 	struct drm_gem_object *obj;
+ 
+ 	/* Create and initialize a new eviction fence */
+@@ -138,8 +139,8 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
+ 			 atomic_inc_return(&evf_mgr->ev_fence_seq));
+ 
+ 	/* Remember it for newly added BOs */
+-	dma_fence_put(evf_mgr->ev_fence);
+-	evf_mgr->ev_fence = &ev_fence->base;
++	old = rcu_replace_pointer(evf_mgr->ev_fence, &ev_fence->base, true);
++	dma_fence_put(old);
+ 
+ 	/* And add it to all existing BOs */
+ 	drm_exec_for_each_locked_object(exec, obj) {
+-- 
+2.56.1
 
-The new -EINVAL bullet covers buffers smaller than the minimum required,
-while the next bullet still attributes too-small allocations to -E2BIG.
-With PVR_UOBJ_GET(), undersized buffers return -EINVAL, whereas -E2BIG
-comes from args->size > sizeof(gpu_info) with non-zero trailing bytes.
-
-The -EFAULT bullet also omits copy-from-user failures from PVR_UOBJ_GET().
-
-> @@ -365,6 +367,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_de=
-v,
->  		return 0;
->  	}
-> =20
-> +	err =3D PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
-> +	if (err < 0)
-> +		return err;
-> +	if (gpu_info._padding_c)
-> +		return -EINVAL;
-> +
->  	gpu_info.gpu_id =3D
->  		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
->  	gpu_info.num_phantoms =3D rogue_get_num_phantoms(pvr_dev);
-> diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imag=
-ination/pvr_drv.h
-> index 4e058a6fdd5ca..d28301bf8a9df 100644
-> --- a/drivers/gpu/drm/imagination/pvr_drv.h
-> +++ b/drivers/gpu/drm/imagination/pvr_drv.h
-> @@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *=
-out, u32 min_stride, u32
->  #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
->  	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
->  	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
-> -	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
-> +	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
->  	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_=
-size_regs) \
->  	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
->  	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
-
-[Severity: High]
-Can this break existing userspace callers of
-DRM_PVR_DEV_QUERY_GPU_INFO_GET?
-
-struct drm_pvr_dev_query_gpu_info has been UAPI since f99f5f3ea7ef
-("drm/imagination: Add GPU ID parsing and firmware loading") and has only
-output fields plus _padding_c.  Previously args->pointer was write-only,
-so callers with an uninitialized buffer now fail with -EINVAL.
-
-Raising PVR_UOBJ_MIN_SIZE() from num_phantoms (12 bytes) to _padding_c
-(16 bytes) also rejects previously accepted args->size values of 12..15
-with -EINVAL.  For args->size > sizeof(gpu_info), copy_struct_from_user()
-now returns -E2BIG on non-zero trailing bytes that pvr_set_uobj() cleared.
-
-With the Fixes: tag, this UAPI tightening would also be backported to
-stable kernels.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-dev_query_=
-ioctl_fix-v4-1-95c7a9129c76@imgtec.com?part=3D1
