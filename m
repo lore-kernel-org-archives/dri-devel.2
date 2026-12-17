@@ -2,38 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC72606A68E
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A048D60A2613
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D3BKNC3X
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F68WZdvO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D663410EAA0;
-	Thu, 17 Dec 2026 18:03:23 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C02E710EE2F
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:03:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E728710EE2F;
+	Thu, 17 Dec 2026 18:03:30 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DA3D810EE2F
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 18:03:24 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 0B847C072AB;
- Thu, 17 Dec 2026 18:03:34 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id A49C14E419DA;
+ Thu, 17 Dec 2026 18:03:23 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 5B8AF60439;
- Thu, 17 Dec 2026 18:03:16 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 7297C60439;
+ Thu, 17 Dec 2026 18:03:23 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 654DF103C1F48; Thu, 17 Dec 2026 19:03:07 +0100 (CET)
+ with ESMTPSA id ABC73103C1285; Thu, 17 Dec 2026 19:03:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797530590; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797530598; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=JE6E/pd4EorfEkVVngeuK9cBbsKXoyXSCvn54xy+pVI=;
- b=D3BKNC3X1TuE1UdPAd7epuM742hrzqFX1erNiFBEGgLvw0dDr1KDssFT7EoYYj5ubtbfUN
- lyPMmz0p221xN3ijfToWPWgMH8ceTKmPSeybwukxCVY9Y8G/SQGbyTow40IZyg9QylD0qz
- wucp2oFg6zFePuTmUZrFg1Rn5uCeDMN+4J3pUT13cwgfinS4F8t8iSuEAw0ny9a2O1x+Ui
- /6c6ua1O/0moROXrPtIbLtrpsvY6Vr30xOAujvrNs87sk6CjikpUUHw1biq7RTrOQlShKO
- xwFomj3NFUY+tr7wjBDDSTvj0TxqRtKjW5SVeXanUO6albG4MlDNwj/TtTN1TQ==
+ bh=X+H82caFndMoySiA23JCaZzZKAL9kulh31HjFVxjz2k=;
+ b=F68WZdvOJyG9ocjCizrXQJf8xuTGsR0PadMDAtq0YIt1zJlt9BIwVnGnC1UPo3DLdN+qvV
+ Vc/+eCOxqf+FIplhqEPw9xp5liSMKWp0Ob97bIh+P6vn8kAZhgFLDVmcNnMLNyY1chtaWR
+ Tbt8vySbBnx6gVtM5aQt/4kGLcsBb0rd0EmYUhvvfsi1vKBmUWhYkwIerKbkUp6Ek/sjbn
+ MscY/qs8uiVSW6gEadp4YjCbzX3+BDI6KWenaQ3BCJPN86rvn5H+5M14OW3hkRS36rkfA/
+ 06ft2r3xb+WZFUUXDShxWUsaDyDxFxj65P+W7SxOejGQiqeBq7I7oOfM539v3w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 06/24] drm/connector: Remove drmm_connector_hdmi_ini2()
+Subject: Re: [PATCH v3 07/24] drm/connector: Drop redundant hdmi
+ vendor/product fields
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -46,11 +47,11 @@ Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Diederik de Haas <diederik@cknow-tech.com>, 
  =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
  Igor Paunovic <royalnet026@gmail.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-6-3e838d2231b2@collabora.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-7-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-6-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-7-3e838d2231b2@collabora.com>
 Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056173.816964.8392567450260675292.b4-review@b4>
+Message-Id: <179753056174.816964.2849107304691767393.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -71,12 +72,18 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 15:08:39 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
-> All callers have been converted to the new drmm_connector_hdmi_init()
-> signature, so drop the transitional drmm_connector_hdmi_init2() helper
-> along with its declaration, EXPORT_SYMBOL() and kernel-doc.
+On Thu, 17 Dec 2026 15:08:40 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> Now that all users migrated to the new drmm_connector_hdmi_init()
+> signature, vendor and product are provided through struct
+> drm_connector_hdmi_funcs, a reference to which is already stored in
+> drm_connector_hdmi.
+> 
+> Drop the redundant fields from drm_connector_hdmi and point its users to
+> hdmi.funcs->vendor and hdmi.funcs->product instead.
+> 
+> [...]
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
 Luca Ceresoli, Bootlin
