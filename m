@@ -2,147 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3281606A31D
-	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57E6606A329
+	for <dri-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=djk3nqOZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX25kI8S
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwdmmSl4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0757510E46A;
-	Thu, 17 Dec 2026 11:14:10 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1028710E504
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:13:58 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BHBB4nQ1901867
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:13:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 0Qh1nkvi/8wy2+dmXn3Mz8Q/+of1KuCkkA9+L4zToXg=; b=djk3nqOZ18KC6c/S
- v2s4chlUS5x/QfpgKujeGhou3HypqlJVhhaqYZDWjmr8XRe2MvValO6ahxBNFFMx
- afDoNge5Jr82C2vD9IynFYZPyHFb7vw7M0XPlDZSYJ+XGhwkVPU/snY0A3eLRX56
- a6kirK/hE7Gs1D+nch2jlSNvto3XYa7Qet2P020VlI8KqgREnG/a8bA+4BwSgBWP
- qTvHU6eax37LHUJ3XdWQLcnUwNyIOWKM2uGSCFMpvyGDsASmaKnnQe8MJvFgOA2c
- C4+Vf+S9YWGLnLhF6rQcpVt+G5fknsm2DlyrtaN08LUUlexXC0hbPJAsGuiG6HKC
- 6NSaDw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxsahv-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:13:57 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-94e38b1d393so17396485a.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:13:57 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0595C10EFBE;
+	Thu, 17 Dec 2026 11:19:08 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 19C8110E00E
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 11:19:01 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so6125175e9.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 03:19:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797506339; cv=none;
+ d=google.com; s=arc-20260327;
+ b=GdJJrzP1iOmdyp3cD5rS4gMMRr1/uORc3fETCbq53yCB6MiWAGh+tqms0fvb/wD5XM
+ jtQBUWCeWXy+oo+ZYjMeOyYgahLmtTr8s+HbMbO7AsdO+6Y9fCtnOeLUA7Pe767aa1KG
+ Px7tFL7ks5L5WA8IYrAwdgN/85GRsQWsmaUqJ/etEHPWWAihxaCsBSnOLt6npJTZFkVc
+ ioA7xJ+ZZY+h04MLCIZkotrAOZ5fau/8mmwDuBXjKb5+4ngjTZawWjqwztFtJCfNQzqI
+ lQYVJu4sa6QgW8cPPziWQGDo/dmuUG+TxA4yhQGNPbqjy16XWcMxUlZxgCh9newjVDm1
+ Wc5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=20uNjc/hdtEBh7qPWkg5hKRbE9a78om9V/DMHo/nBj0=;
+ fh=n9dU3i5kQPBG8KJS6aJC46h33B/C+3MB3reUNjDZq4I=;
+ b=kQIlCj84g+E+zIiNgQKAWonv4BD5jfQ9IjCKtCFwFShdknov9C48Q8jYNBhbQ4iRCQ
+ bMaSKjVlHwlhc/3tqG0b0PtATfX4np75hDBSZ+zlexj9f/IkwAmAZ1gCgTYhuAyEsycY
+ sNBlqeq0DD4pSyst4e2ufC27bxHa2svSDq0Eti/gfsNuQReUzT+qHs/gQxXpeaDmUpAm
+ b2QB6jE/1Lc8Cl6sXRKz1QARYkf+c8x3bWcuOfkbT2XpYWTDHB5hKI7M2Ml7+sIg2rOJ
+ eV3hm26Q/SF+sIWuQixcibzx/JuYP2TkEUlBuR8BZo7PR4nbpBbFItWWVRCRU3wlYXKO
+ 2cTw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797506037; x=1798110837;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0Qh1nkvi/8wy2+dmXn3Mz8Q/+of1KuCkkA9+L4zToXg=;
- b=kX25kI8ScKMEplhj8aqQmhHLY0DNSngNAOjA4L1TkSI0+gb9Dl7nNuIa7cQiHDUiCE
- mgT82wR6V33jtXHZcRBu4RwAaD4qefn6pd2S21Fots2a30gEcLH8jC7AmSoGhACPQMc0
- 6o7BiQjS8InWu4tR1wTf5WYqHC9bGf/BYwXsPVoWMyU5nLfoQk8LTPGs3omscFz64C7Q
- EpFEmO5gUeN4PvxMDc1DpXRJ9Osx2PtHSDQ24q8eURxcxfGhfXCXvbazAC6Jq1x9rxY+
- wT2LdtWH1mEIsJFPrOq2ArpDNU1hiC+m3T3gkBT8QOzCkAOwvZNfkFlPxQdWJMJXxulh
- 4dxQ==
+ d=gmail.com; s=20260707; t=1797506339; x=1798111139; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=20uNjc/hdtEBh7qPWkg5hKRbE9a78om9V/DMHo/nBj0=;
+ b=YwdmmSl4r4zM4a8YQc6/XTn2cSwIV7vX6aOVB370HOMjWj8nZh4c95vPZf8gB6Zoqq
+ 2LXaRExdd7LZ8sKnoGvpoZIweGbrcXmIxd97jdcFY7QV1GWfK+B2YLvCSnsKvVsIOmhT
+ Hvx6w0r+CumuDkzj51vh70eUdKsjexE4QapHj1QMbQUaC5RA/PhbsPfjwugxfmdc4bd9
+ HbUb5jOBKfkF8VBiPxsa427iI2HsPcrE5UckG5syE9Z9JmTgjEpNIgre6iTjPPaFuqO2
+ g9WCHSks/+KfNzOF3Qqnp6SFn+Y0v3nbM8676DTgGSDPrwxfiegf8I9b5iS30OR1lvCL
+ zeUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797506037; x=1798110837;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=0Qh1nkvi/8wy2+dmXn3Mz8Q/+of1KuCkkA9+L4zToXg=;
- b=hZYP2iuq0HTbyCnPd/vPBSj23J8zX1JXo1/O/cKsoZusijlX8nUxfXtWesw7Pjx9r3
- S36I1BrZnwA3MHJEaT4Yw+91WHYoUO1TE+FIG/f5BiVTw3kIPFEMcGXFarEqfA4L3Gxg
- s4izmSZo8rJDOZtgviWieWgrHnZplXmWYNn9zy/0Wv7FtbHQpE+819ZsxTDVxC+nVVrD
- oyytUfQDVD9YIUVdZ4/aFQdvk17oDclFDm02Ps2i1dTJbVHo9vGn69zPVDdHOKIoW+oc
- vM02H8JvzPbYD12eNA6zFXuJUUPTtNYhHWOjQ806YaRPcDFzJ+5D5Z0E9Wt1MW6XPLzQ
- tbYg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEaZ4Jl5aXKqlkeUgY+l247l1gvdQEdU7y3Yzse1lN2XfOfhdNjE+HT5AEfV31hJBERz32GWYcMpFc=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFnaXjEZqwxugVL80ALUmIp8VsjUjhECJ7y0bJAoSrJ2qo2ABrG
- KtDi6mRTGwnPRVx1wO6NEIcDaNxQoyhjgkMAqnfJPTs8ZDmzhgBXRf2tmVaa4CKMTbkzdgbUdFM
- mitpR9DHTTJ9hOnzKEDZld6lEGNrsBp6fjvh6RceytJdfCCiddV6bV+QydS8qvzIdQhtGzGY=
-X-Gm-Gg: AZFdTZc5K8kgIzraRMWeykC5Bdb1//ofUJar1LbcCR+tP/vkmT39TXgbUS56NRyVVlf
- jiGZBOfSUuGnpBV4bw+HCCYt+ScqRu3vKgUm6Mdd1/pxs0p7rphKQVlygOAohA4K2rRwfbAW84p
- 5UxUyId0YB5G6liw5nSSmaSUFzdKzCZsNfQz4bbnSBuXlUeMcvXUlbiJil6CqPzY0d4yGV9mBKZ
- +3PFpq+uXwsqP1KoXQAn+mdKIvTm0yBoKitKakaZhQ5PhaH1qaDlwMEKiNG6qFt6WhYBXARXji6
- i8ymn87oCC69XAeanKM9jjlTLD/5CG2DWGkpGEPYJwbw6HVHdyhiC1E+dLfk+/lsoVWEJrrnvRM
- zxHKMxoIb92uoe13WJ3znK2OWMowKx42Niw3Fhk7Yj34MIalepJtUT+m4W2XMPgyaynwPag/ssK
- MJ6Ytytw==
-X-Received: by 2002:a05:620a:4894:b0:94e:49e3:cc15 with SMTP id
- af79cd13be357-94f0f9eb959mr260513285a.2.1797506037274; 
- Thu, 17 Dec 2026 03:13:57 -0800 (PST)
-X-Received: by 2002:a05:620a:4894:b0:94e:49e3:cc15 with SMTP id
- af79cd13be357-94f0f9eb959mr260506185a.2.1797506036767; 
- Thu, 17 Dec 2026 03:13:56 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c8064d8c37sm2757644a12.33.2026.12.17.03.13.54
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 17 Dec 2026 03:13:55 -0800 (PST)
-Message-ID: <cc795db5-76b7-47b7-a2fb-f361c78b5eb5@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 12:13:53 +0100
+ d=1e100.net; s=20260707; t=1797506339; x=1798111139;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=20uNjc/hdtEBh7qPWkg5hKRbE9a78om9V/DMHo/nBj0=;
+ b=sTsAz654A7KqgIvqhl6pUpzFvBz08DptzMoewdneJzM9Mtdxptdxd/3KwOj7Nbfg8L
+ jQbGE6tizTIK+KsObsVmy30F2gkH4qRP2G8X5bcZ9ztfpQK+95Avg0xB0oNn2DilZ1Et
+ jbYNPFxVNSHSdIirDTgVDUqLDL7AhXC4YTk8HFYhWz95bCVYjPNYo7rIhjVCehT7IicQ
+ d341qRTUFAqyj5K54dPynEmVKZoNzKonCHYw6kDOimd4wFZhpIjgfDYXQoPS/XcYpQjZ
+ NBEWB/XY4yo550vPoEBlMcv+WnhmUuqGJJxaZpsOIRxS0WTkTodXWbc51Z7Smv0rMDul
+ nJ/A==
+X-Gm-Message-State: AB4q+uG1Qot4OmzwYpA0/CD9fPqDH2F2RfPvkkdzbL7qa/5q79UeZbUQ
+ WTCZr9989M+tpew6htBUNsrBRgPrymfd/VvnZC2ktdVuRhYC32+4j6pNGAmJWaZcFEEYyeJ3X0U
+ 2yI1Efd+oZlhzLwXFDlGUuqbY2YuvJbU=
+X-Gm-Gg: AZFdTZecsruv1OyU9MfQkLJRfJixEs5lg4kLb17KaY3gJbF/e0rkXtGMYwHwJu6FQH7
+ dkREIrtSlxc6qCZRZdiAXuaVHGVbebMOFIJ4rvFKdwuYtSoRuT17s4U/Juk7Lq0o8iRpwsXxC7B
+ 9p322EMSq/fBP5smuzErf0y/SbmSpHFjNlOeZY8ngg6u5DOxczyX+xYkVLGzB5rjep3Y0bkV0pb
+ GgCkxj7l/5qYFOMBWHUqqGhKtsMB8jbrX/yozuUhu3m9SUasUc5CMYiUrap2D8xqLYOknkF5K41
+ bMnNdBM5rYau867+DOoljem3B+0OvTt2wi7KpFMSjUvttQ35biFuc+Tc6Rt7i3xnr/9kjTzVGnh
+ onE1I/tIfxK5mk9Go4I2bADrKVrHSJ5W/Ne80qeszb9OhQkAAeZmdcwehSb0JHZas6QtpBRuLOF
+ TJbnM76Dv9L5MSNG0sSuYeTfY6NggA3Pa5YrHXAA==
+X-Received: by 2002:a05:600d:3:b0:4bc:290e:3f46 with SMTP id
+ 5b1f17b1804b1-4bd9e0eeb99mr20132135e9.33.1797506339162; Thu, 17 Dec 2026
+ 03:18:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/5] arm64: dts: qcom: nord: Add GPU and GMU nodes
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, Shivam Rawat <shivrawa@qti.qualcomm.com>
-References: <20261118-nord-gpu1-v2-0-8d6d9908b7c5@oss.qualcomm.com>
- <20261118-nord-gpu1-v2-3-8d6d9908b7c5@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261118-nord-gpu1-v2-3-8d6d9908b7c5@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23c3f5 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=GS9hGxBgXBVpQNT4ZgUA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: c992BJBF7ce2AQtA19AF1TALoDnXKHy_
-X-Proofpoint-GUID: c992BJBF7ce2AQtA19AF1TALoDnXKHy_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NCBTYWx0ZWRfX+92ZU0X7rK1W
- cvhaQYDPUhu5e7ub7qrHVRlJPb2cfRP4/pCl0Dnxb5QrNmpKJRYG41KzkdR6gALIahZQvk5GgG4
- IOvPFFj/KCyyb2YFDNaE/5WA/CZM26FTPZ75BDGdqFwowT53VjHA88UdxOL8OrI4shA5VvjyyPU
- 5mfYBP5KjvSi3AcakktHk1hSKgqUnwZ93qZwbbFFELG/F7+Z2gKo4hfE1LUU9gq8ZI0FWDIAYBW
- puvfRmth4MJQSEiR6j2KCAokI2dp7HaGbnhz14ZNe3vpkJNpEKX+unp6hHtu3rChp7U1/r8k5+Y
- necMOV340QPF5fzAQnjQiReqO/a8WCDAgN/KcPN1d0LTuycCVBNFvJskBx8qlSXImy/QG7nuRDK
- ziyXol76PpneoIeyA0dSZjZuAERGDVUKISxOrg7jYS/9LvId57qR3KZDy62Hu5RPO7hFDHb9r1i
- aiX0d5QhEHLEw4/uWDQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NCBTYWx0ZWRfX/gdeDWGnGQBm
- YtMka8DI5eN5Ajw9MQpqrOOd8lAWyqx+FsY/OUjrVXsqrXr+/9++ykBgi7aKcKLm19671E4Q9n3
- ESmy3aFz8yjEhQK1yzIflLEED7+VIUM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170044
+References: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
+ <20261217-batch4-work-v2-3-f1f3d101d82d@gmail.com>
+ <sashiko-outbox-274926@kernel.org>
+In-Reply-To: <sashiko-outbox-274926@kernel.org>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Thu, 17 Dec 2026 19:18:44 +0800
+X-Gm-Features: Aa3M54qrYrXcIsWbTfe1adFXnCFzBeGzD3tWi8k_YOQnwkaOEr2WD9UtfE9QQuU
+Message-ID: <CAGdLfDf=54qW2abQp1UqZMz7VG0o5PQM4b02Tjg=DzZjcX2-HQ@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] drm/tyr: synchronize firmware sections for device
+ after loading
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -154,43 +102,144 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/18/26 12:00 AM, Akhil P Oommen wrote:
-> From: Shivam Rawat <shivrawa@qti.qualcomm.com>
-> 
-> Nord SoC integrates an Adreno 753 GPU as its primary GPU, belonging to
-> the A7xx Gen3 family, along with its Graphics Management Unit (GMU).
-> 
-> Add the GPU and GMU nodes together with their OPP tables. The GPU sits
-> behind adreno_smmu_0 and uses the gen71300 zap shader, while the GMU is
-> clocked and powered from GPUCC.
+I'll look into the rounding and channel state issues, and update
+the commit message in patch 2/2. I'll allow time for maintainer
+feedback and address the findings together in the next revision.
 
-[...]
+Shengqiang Zeng
 
-
-> +&gpu_0 {
-> +	operating-points-v2 = <&gpu_opp_table_0>;
-> +
-> +	interconnects = <&hscnoc MASTER_GFX3D QCOM_ICC_TAG_ALWAYS
-> +			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-> +	interconnect-names = "gfx-mem";
-> +
-> +	gpu_opp_table_0: opp-table {
-> +		compatible = "operating-points-v2-adreno",
-> +			     "operating-points-v2";
-> +
-> +		opp-468000000 {
-> +			opp-hz = /bits/ 64 <468000000>;
-> +			opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
-> +			opp-peak-kBps = <781250>;
-> +		};
-
-No speedbins?
-
-Konrad
+<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8817=E6=97=A5=E5=91=
+=A8=E5=9B=9B 17:48=E5=86=99=E9=81=93=EF=BC=9A
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/tyr: map_wc=3Dfalse breaks firmware visibility on
+>   dma-coherent GPUs
+> - [Medium] drm/tyr: vmap alias kept live across sync_for_device() in
+>   init_section_mem()
+> --
+>
+> commit 49c09768ddf019739a5201c4c83db1f64fd820bc
+> Author: Shengqiang Zeng <poilandgginchi@gmail.com>
+>
+> drm/tyr: synchronize firmware sections for device after loading
+>
+> This commit switches kernel-owned Tyr buffer objects to cacheable mapping=
+s
+> and wraps firmware section writes in DMA ownership transfers for the CPU =
+and
+> device.
+>
+> > diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
+> > index aea151ff1f934..3c9ae8010fa9b 100644
+> > --- a/drivers/gpu/drm/tyr/fw.rs
+> > +++ b/drivers/gpu/drm/tyr/fw.rs
+>
+> [ ... ]
+>
+> > @@ -179,10 +180,22 @@ fn init_section_mem(dev: &Device, mem: &mut Kerne=
+lBo<'drm>, data: &KVec<u8>) ->
+> >              return Err(EINVAL);
+> >          }
+> >
+> > +        let sgt =3D mem.bo().sg_table(dev)?;
+> > +
+> > +        // SAFETY: This is a newly allocated, cacheable native shmem B=
+O. `sg_table()` checks that
+> > +        // `dev` owns the BO and keeps its DMA_BIDIRECTIONAL mapping l=
+ive. The MCU has
+> > +        // not been started, and no other CPU user has access to this =
+firmware BO.
+> > +        unsafe { sgt.sync_for_cpu(dev, DataDirection::Bidirectional) }=
+;
+> > +
+> >          for (i, &byte) in data.iter().enumerate() {
+> >              vmap.try_write8(byte, i)?;
+> >          }
+> >
+> > +        // SAFETY: The mapping, device and direction are unchanged. Al=
+l CPU writes
+> > +        // above have finished, and the MCU is only started after all =
+sections have
+> > +        // been loaded. The CPU does not access this BO again before i=
+t is unmapped.
+> > +        unsafe { sgt.sync_for_device(dev, DataDirection::Bidirectional=
+) };
+> > +
+> >          Ok(())
+> >      }
+>
+> [Severity: Medium]
+> Does keeping the cacheable vmap alias live across sgt.sync_for_device()
+> violate the vmap DMA coherency rules?
+>
+> With map_wc set to false, mem.bo().vmap::<0>() creates a cacheable vmallo=
+c
+> alias earlier in init_section_mem() and does not drop it until function e=
+xit.
+> dma_sync_sgtable_for_device() and SWIOTLB bounce copies operate on the
+> physical linear mapping rather than the vmap alias.
+>
+> On architectures with VIVT or VIPT-aliasing D-caches, such as 32-bit ARM
+> permitted by CONFIG_DRM_TYR, dirty firmware bytes in the vmap alias are n=
+ot
+> flushed until vunmap() runs flush_cache_vunmap() on drop, so the device s=
+ync
+> can observe stale data and corrupt firmware loading.
+>
+> Acquiring vmap after sgt.sync_for_cpu() and dropping it before
+> sgt.sync_for_device() would keep the vmap alias coherent with the DMA
+> ownership transfers.
+>
+> > diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+> > index 3bf3787f5c3fd..b0ffdb7e914e2 100644
+> > --- a/drivers/gpu/drm/tyr/gem.rs
+> > +++ b/drivers/gpu/drm/tyr/gem.rs
+> > @@ -118,7 +118,8 @@ pub(crate) fn new(
+> >              ddev,
+> >              bo_size,
+> >              shmem::ObjectConfig {
+> > -                map_wc: true,
+> > +                // Match the cacheable linear mapping used by SWIOTLB =
+bounce copies.
+> > +                map_wc: false,
+> >                  parent_resv_obj: None,
+> >              },
+> >              BoCreateArgs { flags: 0 },
+>
+> [Severity: Medium]
+> Can switching KernelBo::new() to map_wc: false break firmware visibility =
+on
+> dma-coherent Mali Valhall CSF platforms?
+>
+> Tyr binds to the generic arm,mali-valhall-csf compatible, whose Devicetre=
+e
+> binding permits dma-coherent.  When dev_is_dma_coherent(dev) is true, bot=
+h
+> dma_direct_sync_sg_for_device() and iommu_dma_sync_sg_for_device() skip
+> arch_sync_dma_for_device() and assume the device snoops CPU caches.
+>
+> Tyr currently hardcodes the GPU and MMU to non-coherent operation:
+> COHERENCY_ENABLE is never programmed, MEMATTR::attribute_from_mair() alwa=
+ys
+> encodes Coherency::MidgardInnerDomain, and coherent_walk is false.
+>
+> On a dma-coherent platform without SWIOTLB bouncing, writes to the cachea=
+ble
+> firmware BO stay dirty in the CPU D-cache while the non-coherent MCU fetc=
+hes
+> stale or zeroed DRAM bytes, causing firmware boot and probe to fail.
+>
+> Either enabling GPU coherency when dev_is_dma_coherent(dev) is true or
+> rejecting dma-coherent devices at probe time would avoid this regression.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-w=
+ork-v2-0-f1f3d101d82d@gmail.com?part=3D3
