@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C90B606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395A5606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFxd1I8S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNbkjLop
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F1D4910E0CB;
-	Fri, 18 Dec 2026 09:18:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9754811350E;
+	Fri, 18 Dec 2026 09:19:20 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7CF9B11350E
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:18:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F346311350E
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:19:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3720041FDD
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:18:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074991F000D9;
- Fri, 18 Dec 2026 09:18:42 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DD64340214
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:19:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3D51F000D9;
+ Fri, 18 Dec 2026 09:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797585523;
- bh=+N9gIMVWkOoHiiX3EV0GsSjnhKyu1xxJjJr+Kdh07O4=;
+ s=k20260515; t=1797585554;
+ bh=MzHJkMmeyXX+36dZWD1IxFS0NWCT0+0P4XEm5xmWx6o=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=MFxd1I8SCu7Oi0M908MnX9AncsEg2p33hFq7PqLmFmKWgGUKxJqczjIcSCSxawDlM
- HJWMKA5jyiIc7ZXnO/gDkZT1gUNHl0Hd5zkKhunyvYkjLNXgXHB7XwNteaOfgxKxS+
- bpo2VC4UkGtE3qptO3T+ueqID161biIaxXXlkAY79uI3oghPVksj2pnPwQtBtWv9JT
- n+Mco1BnD6MlgbttWBswy2mRH0+oHoKNiFkkEABlalZYlvH/wsnd2DWSqzM2fM9not
- RdC88MEnBEVh2awvUL+Jwpb/eUVfLONHNKVShyQlpxaHatD3uD8uCUH37jldJd3BKi
- E2ZgVDUF4DTtA==
-Message-ID: <sashiko-outbox-277143@kernel.org>
+ b=TNbkjLopexcLsr/IZlThGnlJyrR097b80i0LWFIElXpS9t/XolgWwV/f8L23i5wK9
+ 9VfyMSjar5Yp+Xt/xadYEFMeQHjk0e7UV+P+ih4Jrwlbw31CoK9hjhh7qpPRjY805M
+ Dlaie2ucoMPBvllqqP0/yAkH2T0A9CaENBBYIavcMjLa0uLsOlrQfGfZ0cJ70MpkKh
+ Nub48f+fhtxoMYAGtGTpg3LnTHX6R8DQbrXBfUEx9NI3aXIoqL9zdWiFv+36y8Zl6i
+ 8OBfG7QeH2URb0knanoWdcBBtPr551s3diOMRDMtbKoFSGgxqOrIqKwqTuJA2dlVpp
+ WyL/rRBY6+Z2w==
+Message-ID: <sashiko-outbox-277144@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 14/29] drm/tests: Add tests for the atomic state
- readout
+Subject: Re: [PATCH v12 12/29] drm/atomic-state-helper: Provide
+ atomic_compare_state helpers
 To: "Maxime Ripard" <mripard@kernel.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-drm-state-readout-v12-14-fa96143f4e5b@kernel.org>
+In-Reply-To: <20261218-drm-state-readout-v12-12-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
- <20261218-drm-state-readout-v12-14-fa96143f4e5b@kernel.org>
+ <20261218-drm-state-readout-v12-12-fa96143f4e5b@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:18:42 +0000
+Date: Fri, 18 Dec 2026 09:19:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,236 +60,244 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] drm/tests: unsynchronized writes to global
-  drm_atomic_sro_status race with DRM
-- [Low] drm/tests: uninitialized dma_obj read after
-  kunit_warning_suppress()
-- [Low] drm/tests: wrong mode comment for CEA VIC 4 in
-  SRO_TEST_OTHER_MODE_VIC
-- [Low] drm/tests: UAF in drm_mode_config_cleanup() on cropped plane
-  test OOM
-- [Low] drm/tests: leak of sro_state, drm_device ref, and states on
-  KUNIT_ASSERT abort
-- [Low] drm/tests: KUNIT_ASSERT abort leaks modeset locks and
-  ww_acquire_ctx
+- [Medium] drm: drm_atomic_helper_plane_compare_state() checks raw
+  unclipped coordinates
+- [Medium] drm: STATE_CHECK_INFOFRAME() mismatches stale HDMI vendor
+  infoframe length
+- [Medium] drm/atomic-state-helper: compare unrecoverable HDCP/aspect
+  connector props
+- [Medium] drm/atomic-state-helper: byte-exact memcmp on quantized
+  LUT/CTM blobs
+- [Low] drm: drm_atomic_helper_crtc_compare_state() checks software-only
+  no_vblank flag
+- [Low] drm: drm_atomic_helper_connector_compare_state() checks
+  tv.select_subconnector
+- [Low] drm/atomic-state-helper: skip hdmi.scrambler_needed in connector
+  compare
+- [Low] drm/atomic-state-helper: compare legacy YUV color props with
+  color_pipeline
 --
 
-commit 09dbe8985e4117dbe64553453295a4fd672e7827
+commit 1c50c592f37f55377487ed4ff84d75b751c0e95b
 Author: Maxime Ripard <mripard@kernel.org>
 
-drm/tests: Add tests for the atomic state readout
+drm/atomic-state-helper: Provide atomic_compare_state helpers
 
-This commit adds KUnit test suites covering the DRM atomic state readout
-container API, state check and comparison helpers, readout modes, initial
-state creation, and GEM DMA helper.
+This commit adds default state comparison helpers for planes, CRTCs,
+connectors, and bridges, and wires the bridge private object compare
+callback to the bridge's atomic_sro_compare_state hook.
 
-> diff --git a/drivers/gpu/drm/tests/drm_atomic_state_readout_test.c b/driv=
-ers/gpu/drm/tests/drm_atomic_state_readout_test.c
-> new file mode 100644
-> index 0000000000000..c29baa2860845
-> --- /dev/null
-> +++ b/drivers/gpu/drm/tests/drm_atomic_state_readout_test.c
-
-[ ... ]
-
-> +#define SRO_TEST_MODE_VIC	16	/* 1920x1080@60Hz */
-> +#define SRO_TEST_OTHER_MODE_VIC	4	/* 640x480@60Hz */
-
-[Severity: Low]
-CEA VIC 4 is 1280x720@60Hz (as documented in SRO_TEST_SCALED_MODE_VIC later
-in this file), while 640x480@60Hz is CEA VIC 1.  Should either the VIC value
-or the comment be updated to match?
+> diff --git a/drivers/gpu/drm/drm_atomic_state_readout_helper.c b/drivers/=
+gpu/drm/drm_atomic_state_readout_helper.c
+> index a8514c141ab4c..2d3491588642e 100644
+> --- a/drivers/gpu/drm/drm_atomic_state_readout_helper.c
+> +++ b/drivers/gpu/drm/drm_atomic_state_readout_helper.c
 
 [ ... ]
 
-> +static void drm_test_sro_state_install(struct kunit *test)
+> @@ -1214,6 +1215,431 @@ void drm_atomic_helper_sro_install_state(struct d=
+rm_atomic_sro_state *state)
+
+[ ... ]
+
+> +bool drm_atomic_helper_plane_compare_state(struct drm_plane *plane,
+> +					   struct drm_printer *p,
+> +					   struct drm_plane_state *expected,
+> +					   struct drm_plane_state *actual)
 > +{
 
 [ ... ]
 
-> +	sro_state =3D drm_atomic_sro_state_alloc(&priv->drm);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, sro_state);
-> +
-> +	plane_state =3D priv->plane->funcs->atomic_create_state(priv->plane);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_state);
-
-[ ... ]
-
-> +	drm_atomic_helper_sro_install_state(sro_state);
-> +
-> +	/* The read out states are now owned by the objects */
-> +	KUNIT_ASSERT_PTR_EQ(test, priv->plane->state, plane_state);
-> +	KUNIT_ASSERT_PTR_EQ(test, priv->crtc->state, crtc_state);
-> +	KUNIT_ASSERT_PTR_EQ(test, connector->state, conn_state);
-> +	KUNIT_ASSERT_PTR_EQ(test, obj->state, obj_state);
-> +	KUNIT_EXPECT_TRUE(test, priv->crtc->state->active);
+> +	STATE_CHECK_S32(ret, p, plane->name, expected, actual, crtc_x);
+> +	STATE_CHECK_S32(ret, p, plane->name, expected, actual, crtc_y);
+> +	STATE_CHECK_U32(ret, p, plane->name, expected, actual, crtc_w);
+> +	STATE_CHECK_U32(ret, p, plane->name, expected, actual, crtc_h);
 > +
 > +	/*
-> +	 * Freeing the container after the installation must not destroy
-> +	 * the installed states.
+> +	 * NOTE: We can't check src_x and src_y: the source offsets are
+> +	 * baked into the DMA base address and cannot be read back.
 > +	 */
-> +	drm_atomic_sro_state_free(sro_state);
-
-[Severity: Low]
-Can a failing KUNIT_ASSERT_* here leak sro_state and its drm_device
-reference?
-
-drm_atomic_sro_state_alloc() takes a drm_dev_get() reference that is only
-dropped by drm_atomic_sro_state_free().  If one of the KUNIT_ASSERT_PTR_EQ()
-checks or earlier state allocations aborts the test, drm_managed_release()
-never runs during teardown, leaking priv->drm and the vblank worker kthread
-started by drm_vblank_init().
-
-The same pattern appears in drm_test_sro_state_set_get(),
-drm_test_sro_state_install_replaces_state(),
-drm_test_sro_state_install_partial(), and the drm_atomic_sro_compare tests
-for manually created object states.  Registering cleanup with
-kunit_add_action_or_reset() would avoid leaking them on assertion failures.
-
-[ ... ]
-
-> +static void drm_test_sro_readout_and_compare(struct kunit *test)
-> +{
-
-[ ... ]
-
-> +	drm_modeset_acquire_init(&ctx, 0);
-> +
-> +	commit =3D drm_kunit_helper_atomic_state_alloc(test, &priv->drm, &ctx);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, commit);
-> +
-> +	crtc_state =3D drm_atomic_get_crtc_state(commit, priv->crtc);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
-
-[ ... ]
-
-> +	drm_modeset_drop_locks(&ctx);
-> +	drm_modeset_acquire_fini(&ctx);
-> +}
-
-[Severity: Low]
-Does a failing KUNIT_ASSERT_* between drm_modeset_acquire_init() and
-drm_modeset_acquire_fini() exit the test kthread with modeset locks and
-ww_acquire_ctx still held?
-
-A failed KUNIT_ASSERT_* aborts via kthread_exit(0) without running
-drm_modeset_drop_locks(&ctx) or drm_modeset_acquire_fini(&ctx).  Under
-CONFIG_PROVE_LOCKING this trips debug_check_no_locks_held() in do_exit()
-(disabling lockdep kernel-wide), and leaves acquired locks linked into dead
-stack memory so drm_mode_config_cleanup() hits WARN_ON(!list_empty(&lock->h=
-ead))
-in drm_modeset_lock_fini().
-
-drm_test_sro_readout_and_compare_scope(), drm_test_sro_readout_no_modeset(),
-and drm_test_sro_readout_and_compare_blanked() have the same issue, includi=
-ng
-on functional KUNIT_ASSERT_* checks after drm_atomic_check_only() and
-drm_atomic_helper_swap_state().
-
-[ ... ]
-
-> +static void drm_test_sro_readout_mode_exit(struct kunit *test)
-> +{
-> +	drm_atomic_sro_status =3D (unsigned long)test->priv;
-> +}
-
-[ ... ]
-
-> +	drm_atomic_sro_status =3D DRM_ATOMIC_SRO_ENABLED;
-> +	ret =3D drm_atomic_helper_sro_readout_state(&priv->drm);
-> +	KUNIT_EXPECT_EQ(test, ret, -ENOTSUPP);
-> +	KUNIT_EXPECT_NULL(test, priv->plane->state);
-> +	KUNIT_EXPECT_NULL(test, priv->crtc->state);
-> +
-> +	drm_atomic_sro_status =3D DRM_ATOMIC_SRO_SKIP_MISSING_READOUT;
-> +	ret =3D drm_atomic_helper_sro_readout_state(&priv->drm);
+> +	STATE_CHECK_U32_16_16(ret, p, plane->name, expected, actual, src_w);
+> +	STATE_CHECK_U32_16_16(ret, p, plane->name, expected, actual, src_h);
 
 [Severity: Medium]
-Can these unsynchronized writes to global drm_atomic_sro_status race with
-live DRM drivers?
+Can comparing crtc_x/y/w/h and src_w/h cause false mismatches whenever a
+visible plane is partially clipped against the CRTC viewport?
 
-CONFIG_DRM_KUNIT_TEST is tristate and can run on a live system (via module
-load, debugfs, or built-in alongside async driver probes).  Because
-drm.atomic_readout is a read-only module parameter, DRM core reads
-drm_atomic_sro_status without locking on every blocking atomic commit
-(commit_tail() -> drm_atomic_sro_readout_and_compare() ->
-drm_atomic_sro_device_can_readout()) and during bridge attachment:
-
-CPU0                                 CPU1
-drm_test_sro_readout_mode_skip_...()
-  drm_atomic_sro_status =3D
-    DRM_ATOMIC_SRO_SKIP_MISSING_READOUT
-                                     drm_bridge_attach()
-                                       reads drm_atomic_sro_status
-                                       binds ..._funcs_with_sro
-                                         <-- wrong vtable for live bridge
-  drm_atomic_sro_status =3D saved
-
-Besides the KCSAN data race, a live bridge attaching concurrently can
-permanently bind drm_bridge_priv_state_funcs_with_sro despite lacking SRO
-hooks, and concurrent blocking commits can observe transient mode changes
-even when booted with drm.atomic_readout=3D0.
+drm_atomic_helper_check_plane_state() clips plane_state->src and
+plane_state->dst in place while leaving the raw userspace coordinates in
+crtc_x/y/w/h and src_w/h untouched, and drivers program the hardware from
+the clipped rectangles.  Hardware readout cannot recover the off-screen
+portions of a partially clipped plane, so checking those raw fields will
+trigger spurious drm_warn() mismatches even though the clipped dst and src
+size checks below already verify the scanned-out geometry.
 
 [ ... ]
 
-> +	expected =3D priv->plane->funcs->atomic_create_state(priv->plane);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, expected);
-> +	drm_framebuffer_get(fb);
-> +	expected->fb =3D fb;
-
-[ ... ]
-
-> +	actual =3D priv->plane->funcs->atomic_create_state(priv->plane);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, actual);
-
-[Severity: Low]
-Can an allocation failure for actual cause a use-after-free of fb during
-teardown?
-
-If KUNIT_ASSERT_NOT_ERR_OR_NULL(test, actual) aborts, expected is never
-destroyed and keeps its extra reference on fb.  During LIFO KUnit teardown,
-mock_fb_cleanup() drops fb's refcount from 2 to 1 so fb stays on
-mode_config.fb_list, kunit_kzalloc()'s cleanup then frees fb, and
-drm_mode_config_cleanup() hits WARN_ON(!list_empty(&dev->mode_config.fb_lis=
-t))
-and dereferences the freed fb.
-
-[ ... ]
-
-> +static void drm_test_sro_gem_dma_create_custom_driver(struct kunit *test)
-> +{
-> +	struct drm_gem_dma_object *dma_obj;
-> +	struct drm_device *drm;
-> +
-> +	if (!IS_ENABLED(CONFIG_BUG))
-> +		kunit_skip(test, "requires CONFIG_BUG");
-> +
-> +	drm =3D sro_test_gem_device_create(test, &sro_test_gem_custom_driver);
-> +
-> +	kunit_warning_suppress(test) {
-> +		dma_obj =3D drm_atomic_helper_sro_create_gem_dma_object(drm,
-> +								      SRO_TEST_DMA_ADDR,
-> +								      PAGE_SIZE);
-> +		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
+> +	/*
+> +	 * The color encoding and range only apply to the YUV formats,
+> +	 * and the hardware doesn't store them for the other ones. The
+> +	 * format has been compared with the framebuffers already.
+> +	 */
+> +	if (expected->fb->format->is_yuv) {
+> +		STATE_CHECK_U32(ret, p, plane->name, expected, actual, color_encoding);
+> +		STATE_CHECK_U32(ret, p, plane->name, expected, actual, color_range);
 > +	}
-> +
-> +	KUNIT_ASSERT_TRUE(test, IS_ERR(dma_obj));
-> +	KUNIT_EXPECT_EQ(test, PTR_ERR(dma_obj), -EOPNOTSUPP);
-> +}
 
 [Severity: Low]
-Can IS_ERR(dma_obj) read an uninitialized stack variable if
-kunit_start_suppress_warning() fails?
+Should color_encoding and color_range be skipped when
+expected->color_pipeline is set?
 
-kunit_warning_suppress() expands to a for loop that executes zero times when
-kunit_start_suppress_warning() fails (which records a non-aborting
-KUNIT_FAIL() and returns NULL), leaving dma_obj uninitialized and risking
--Wmaybe-uninitialized warnings with CONFIG_WERROR.  Initializing dma_obj to
-NULL or moving the assertions inside the kunit_warning_suppress() block
-avoids this.
+For clients using DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE, the legacy
+COLOR_ENCODING and COLOR_RANGE properties are hidden and ignored in favor of
+the colorop pipeline, leaving any previously set values stale in expected.
+Comparing them unconditionally on YUV planes will produce spurious mismatch
+warnings against hardware programmed from the color pipeline.
+
+[ ... ]
+
+> +bool drm_atomic_helper_crtc_compare_state(struct drm_crtc *crtc,
+> +					  struct drm_printer *p,
+> +					  struct drm_crtc_state *expected,
+> +					  struct drm_crtc_state *actual)
+> +{
+
+[ ... ]
+
+> +	/* Both active, compare everything. */
+> +	STATE_CHECK_BOOL(ret, p, crtc->name, expected, actual, no_vblank);
+
+[Severity: Low]
+Is no_vblank a software-only flag that shouldn't be compared against
+hardware readout?
+
+drm_atomic_helper_check_modeset() sets no_vblank in software when
+!drm_dev_has_vblank(dev), and some CRTCs (such as writeback CRTCs) set it in
+atomic_check.  Because __drm_atomic_helper_crtc_state_init() leaves
+no_vblank false in a pristine readout state and nothing in readout populates
+it, active blocking commits on no-vblank or writeback CRTCs will hit a
+spurious mismatch here.
+
+[ ... ]
+
+> +	STATE_CHECK_PROPERTY_BLOB(ret, p, crtc->name, expected, actual, degamma=
+_lut);
+> +	STATE_CHECK_PROPERTY_BLOB(ret, p, crtc->name, expected, actual, ctm);
+> +	STATE_CHECK_PROPERTY_BLOB(ret, p, crtc->name, expected, actual, gamma_l=
+ut);
+
+[Severity: Medium]
+Can STATE_CHECK_PROPERTY_BLOB() match degamma_lut, ctm, and gamma_lut on
+hardware with lower precision than the UAPI structs?
+
+STATE_CHECK_PROPERTY_BLOB() does a byte-exact memcmp() over the full 16-bit
+channels and unvalidated reserved field of struct drm_color_lut, and over
+all 64 bits of the S31.32 coefficients in struct drm_color_ctm.  Drivers
+quantize these when programming hardware (for example, tidss shifts LUT
+channels to 8 or 10 bits in dispc_vp_set_gamma() and drops the lower 24
+fractional bits of CTM coefficients), so a blob reconstructed from hardware
+cannot match the committed userspace blob byte-for-byte, producing spurious
+mismatch warnings on color-management commits.
+
+[ ... ]
+
+> +bool drm_atomic_helper_connector_compare_state(struct drm_connector *con=
+n,
+> +					       struct drm_printer *p,
+> +					       struct drm_connector_state *expected,
+> +					       struct drm_connector_state *actual)
+> +{
+
+[ ... ]
+
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, tv.select_subconn=
+ector);
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, tv.subconnector);
+
+[Severity: Low]
+Should tv.select_subconnector be excluded here, like max_bpc and
+hdmi.broadcast_rgb below?
+
+tv.select_subconnector is the userspace request (defaulting to
+DRM_MODE_SUBCONNECTOR_Automatic), while tv.subconnector is the resolved
+output actually driven on hardware.  Hardware registers cannot tell whether
+an active output came from Automatic or an explicit selection, so checking
+tv.select_subconnector will cause false mismatches on TV connectors.
+
+[ ... ]
+
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, picture_aspect_ra=
+tio);
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, content_type);
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, hdcp_content_type=
+);
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, scaling_mode);
+> +	STATE_CHECK_U32(ret, p, conn->name, expected, actual, content_protectio=
+n);
+
+[Severity: Medium]
+Can content_protection, hdcp_content_type, and picture_aspect_ratio be
+reliably compared against hardware readout?
+
+DRM_MODE_CONTENT_PROTECTION_DESIRED is a software request state that
+transitions asynchronously to ENABLED after authentication, whereas hardware
+only knows whether encryption is active or off, so a blocking commit
+requesting DESIRED will mismatch readout either way.  hdcp_content_type is
+also checked unconditionally even when content_protection is UNDESIRED and
+HDCP hardware is disabled.
+
+Similarly, picture_aspect_ratio defaults to HDMI_PICTURE_ASPECT_NONE and
+drm_hdmi_avi_infoframe_from_display_mode() derives the transmitted AVI
+InfoFrame aspect ratio from the mode or VIC, so hardware cannot distinguish
+NONE from an explicit override (and the transmitted value is already covered
+by hdmi.infoframes.avi.data below).
+
+[ ... ]
+
+> +	STATE_CHECK_BOOL(ret, p, conn->name, expected, actual, hdmi.infoframes.=
+hdmi.set);
+> +	if (expected->hdmi.infoframes.hdmi.set && actual->hdmi.infoframes.hdmi.=
+set)
+> +		STATE_CHECK_INFOFRAME(ret, p, conn->name, expected, actual, hdmi.infof=
+rames.hdmi.data);
+
+[Severity: Medium]
+Can STATE_CHECK_INFOFRAME() falsely mismatch hdmi.infoframes.hdmi.data on
+non-modeset blocking commits for 4K HDMI VIC or 3D modes?
+
+drm_atomic_helper_connector_hdmi_check() unconditionally runs
+hdmi_generate_hdmi_vendor_infoframe() ->
+drm_hdmi_vendor_infoframe_from_display_mode(), which calls
+hdmi_vendor_infoframe_init() (setting length to 4) and fills vic or
+s3d_struct without calling hdmi_vendor_infoframe_check().  On a non-modeset
+commit, hdmi_vendor_infoframe_pack() does not run to update length, so
+expected keeps length 4 while hardware readout via
+hdmi_vendor_any_infoframe_unpack() sets length to 5 or 6, causing the raw
+memcmp() in STATE_CHECK_INFOFRAME() to fail even when the wire infoframes
+are identical.
+
+[ ... ]
+
+> +	STATE_CHECK_U64(ret, p, conn->name, expected, actual, hdmi.tmds_char_ra=
+te);
+> +
+> +	/*
+> +	 * hdmi.scrambler_needed is derived from hdmi.tmds_char_rate, so
+> +	 * comparing tmds_char_rate already covers it.
+> +	 */
+
+[Severity: Low]
+Does skipping hdmi.scrambler_needed leave it unverified during readout?
+
+During SRO readout, drm_atomic_helper_sro_readout_connector_state() does not
+derive hdmi.scrambler_needed from hdmi.tmds_char_rate, so each driver's
+readout hook must populate it directly.  Without comparing it here, a driver
+that forgets to set hdmi.scrambler_needed on modes above 340 MHz will pass
+verification and install a state with scrambling marked false, which
+consumers like drm_connector_hdmi_enable_scrambling() check directly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-state-=
-readout-v12-0-fa96143f4e5b@kernel.org?part=3D14
+readout-v12-0-fa96143f4e5b@kernel.org?part=3D12
