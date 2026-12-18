@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD98606A33E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5275606A6A4
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvA2YGSB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jX0Iq2/L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC43D1138AE;
-	Fri, 18 Dec 2026 16:41:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 311191138B8;
+	Fri, 18 Dec 2026 16:42:19 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8330B1138AE
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:41:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F9941138BA
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:42:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3255B4385F;
- Fri, 18 Dec 2026 16:41:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9EE31F008B4;
- Fri, 18 Dec 2026 16:41:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 07DFD40E17;
+ Fri, 18 Dec 2026 16:42:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1BBD1F000DB;
+ Fri, 18 Dec 2026 16:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797612101;
- bh=gW05o9OtaoAeYm9ERHXZjikvNXJ2WPY9Og7Wh+VxpG8=;
+ s=k20260515; t=1797612132;
+ bh=fkafYfCekME3WuSshZN3KbOoxt4ckGlf8FiAVo/aoGI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=NvA2YGSBlC06sKpmKHPGlMNw193ab0TJGiH64FtjCbjdm6NLJGUELtrRi224KoMQW
- tsIYk69G+4a9EbP5QcxwFpbIxqK8SM2LPfV1GRnCSv4VqDLl+r68CavQWZB0LZtMkI
- p/l9xrUwokmMB1jmQuoFRaIy6TtuN51RnS975NUVi23Sh1YZPAbiUG5VLTOb59PpWe
- cfDwuhLmZNWJ0OdoW7cIPntqEGq/Bn7dCB8C5UZ4oSQocWHtphrk6u3GfTVcHqdaTn
- 0MGr/JLUFy6aBTvJQqLBDuImk/I866orxlsf1QXTiKAqQSlc/I/XGRu2OO46l3MWe7
- aaRLp+QCFzgPg==
-Message-ID: <sashiko-outbox-278190@kernel.org>
+ b=jX0Iq2/LGb5XKRhi01C3Tjtxuembf8a10DobpWumK8VAoUQ4jJSmVf/1zyfwNmGny
+ rtoIHAPq1xPZoanee+g7Xl8pw/AANGaMCqwrRfsTE47qhXQ7IELPpFB5v/6SVTjRid
+ dUmztGut7G5r3JNaYQLzfJMm6mjYOgqekcL6krlh08IlbcbcNjY/S9vBJVaJQKLgGA
+ w2lnITTo3fkTXSrA4F4sa8tEr2fcxjdECqDuui+nt87ShXcHjq3uZYVYjhNL1CSU+n
+ 1dwFPAIjXW2msGaIBlpE/HhP+TZ7zx/8CBBWO14lF4fmGWVxYi9BzqzoFmWtMdnJNc
+ a0iLEy+7uUrkA==
+Message-ID: <sashiko-outbox-278192@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 10/13] drm/tegra: Convert to use atomic versions of
- drm_encoder_helper_funcs
+Subject: Re: [PATCH v12 01/13] drm: Add MIPI DBI bus support for MIPI DBI
+ Type A and B
 To: "Svyatoslav Ryhel" <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218162507.144870-11-clamor95@gmail.com>
+In-Reply-To: <20261218162507.144870-2-clamor95@gmail.com>
 References: <20261218162507.144870-1-clamor95@gmail.com>
- <20261218162507.144870-11-clamor95@gmail.com>
+ <20261218162507.144870-2-clamor95@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:41:40 +0000
+Date: Fri, 18 Dec 2026 16:42:12 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,122 +61,81 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] drm/tegra: open-coded encoder-to-CRTC lookups duplicate DRM
-  atomic helpers
-- [Low] drm/tegra: incomplete atomic conversion in SOR enable helpers
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm: module unload UAF of mipi_dbi_device_release() in
+  mipi_dbi_bus_exit()
 --
 
-commit a2f935011a987e6e60204b8284bd04ca1f162320
+commit 3617af2775cfbfe15c09e027017c18036296b681
 Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+drm: Add MIPI DBI bus support for MIPI DBI Type A and B
 
-This commit converts the Tegra DSI, HDMI, RGB, and SOR encoders from
-the legacy enable() and disable() encoder helper callbacks to
-atomic_enable() and atomic_disable(), resolving the CRTC, mode, and
-connector state from the atomic commit state.
+This commit adds a MIPI DBI bus framework for Type A and Type B parallel
+interfaces, allowing host drivers to register peripheral devices from
+device tree nodes and peripheral drivers to attach and send DCS commands.
 
-> diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-> index 6d6adc485e51e..94406151ea2cd 100644
-> --- a/drivers/gpu/drm/tegra/dsi.c
-> +++ b/drivers/gpu/drm/tegra/dsi.c
+> diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
+> index 61111d50b1c65..600b9aecbe8a7 100644
+> --- a/drivers/gpu/drm/Kconfig
+> +++ b/drivers/gpu/drm/Kconfig
+> @@ -38,6 +38,13 @@ config DRM_MIPI_DBI
+>  	depends on DRM
+>  	select DRM_KMS_HELPER
+> =20
+> +config DRM_MIPI_DBI_BUS
+> +	tristate
+> +	depends on DRM && OF
+> +	select DRM_MIPI_DBI
+> +	help
+> +	  MIPI DBI bus support for Type A and Type B parallel interfaces.
+> +
+>  config DRM_MIPI_DSI
+>  	bool
+>  	depends on DRM
 
 [ ... ]
 
-> @@ -855,14 +844,21 @@ static void tegra_dsi_unprepare(struct tegra_dsi *d=
-si)
->  		dev_err(dsi->dev, "failed to suspend: %d\n", err);
->  }
-> =20
-> -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
-> +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
-> +				      struct drm_atomic_commit *comm_state)
->  {
->  	struct tegra_output *output =3D encoder_to_output(encoder);
-> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->  	struct tegra_dsi *dsi =3D to_dsi(output);
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *connector;
-> +	struct tegra_dc *dc;
->  	u32 value;
->  	int err;
-> =20
-> +	connector =3D drm_atomic_get_old_connector_for_encoder(comm_state, enco=
-der);
-> +	conn_state =3D drm_atomic_get_old_connector_state(comm_state, connector=
-);
-> +	dc =3D to_tegra_dc(conn_state->crtc);
-
-[Severity: Low]
-Can this use drm_atomic_get_old_crtc_for_encoder() instead of open-coding
-the encoder -> connector -> conn_state -> crtc lookup?
-
-connector and conn_state are unused afterwards, and the core helper also
-guards against a NULL connector or conn_state.  The same pattern appears
-in tegra_hdmi_encoder_disable(), tegra_sor_hdmi_disable(), and
-tegra_sor_dp_disable().
-
-Similarly, tegra_hdmi_encoder_enable() and tegra_rgb_encoder_enable() only
-fetch connector and conn_state to read conn_state->crtc and could use
-drm_atomic_get_new_crtc_for_encoder().
+> diff --git a/drivers/gpu/drm/drm_mipi_dbi_bus.c b/drivers/gpu/drm/drm_mip=
+i_dbi_bus.c
+> new file mode 100644
+> index 0000000000000..d6361bb48261b
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_mipi_dbi_bus.c
+> @@ -0,0 +1,272 @@
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/sor.c
-> index ebac9068b670f..8a4d5e30ea286 100644
-> --- a/drivers/gpu/drm/tegra/sor.c
-> +++ b/drivers/gpu/drm/tegra/sor.c
+> +	dbidev->dev.bus =3D &mipi_dbi_bus_type;
+> +	dbidev->dev.release =3D mipi_dbi_device_release;
 
 [ ... ]
 
-> @@ -2244,22 +2251,30 @@ static void tegra_sor_hdmi_disable(struct drm_enc=
-oder *encoder)
->  	host1x_client_suspend(&sor->client);
->  }
-> =20
-> -static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
-> +static void tegra_sor_hdmi_enable(struct drm_encoder *encoder,
-> +				  struct drm_atomic_commit *comm_state)
->  {
->  	struct tegra_output *output =3D encoder_to_output(encoder);
->  	unsigned int h_ref_to_sync =3D 1, pulse_start, max_ac;
-> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->  	struct tegra_sor_hdmi_settings *settings;
-> +	struct drm_connector_state *conn_state;
->  	struct tegra_sor *sor =3D to_sor(output);
-> +	struct drm_crtc_state *crtc_state;
-> +	struct drm_connector *connector;
->  	struct tegra_sor_state *state;
->  	struct drm_display_mode *mode;
-> +	struct tegra_dc *dc;
->  	unsigned long rate, pclk;
->  	unsigned int div, i;
->  	u32 value;
->  	int err;
-> =20
-> -	state =3D to_sor_state(output->connector.state);
-> -	mode =3D &encoder->crtc->state->adjusted_mode;
-> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
-der);
-> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
-);
-> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->cr=
-tc);
-> +	dc =3D to_tegra_dc(conn_state->crtc);
-> +	state =3D to_sor_state(conn_state);
-> +	mode =3D &crtc_state->adjusted_mode;
+> +static void __exit mipi_dbi_bus_exit(void)
+> +{
+> +	bus_unregister(&mipi_dbi_bus_type);
+> +}
+> +module_exit(mipi_dbi_bus_exit);
 
-[Severity: Low]
-Should tegra_sor_mode_set() and tegra_sor_hdmi_scdc_start() also take the
-atomic dc and mode from their callers, like tegra_dsi_configure() does?
+[Severity: Medium]
+Can unloading drm_mipi_dbi_bus.ko cause a use-after-free in
+mipi_dbi_device_release()?
 
-Both helpers are only called from tegra_sor_hdmi_enable() and
-tegra_sor_dp_enable(), which already resolve dc and mode from comm_state.
-However, tegra_sor_mode_set() still reads sor->output.encoder.crtc and
-tegra_sor_hdmi_scdc_start() reads encoder.crtc->state->adjusted_mode.
+CONFIG_DRM_MIPI_DBI_BUS is tristate with module_exit(), but
+devm_mipi_dbi_device_register() sets dbidev->dev.bus and
+dbidev->dev.release without pinning the module for the lifetime of
+dbidev->dev, and bus_unregister() does not wait for device_release().
+
+If an external reference to &dbidev->dev outlives host and panel unload,
+such as a drm_panel_add_follower() consumer holding
+get_device(panel->dev), rmmod frees the module text and rodata.  When
+that reference later drops, device_release() jumps into freed text.
+
+Making CONFIG_DRM_MIPI_DBI_BUS bool (like CONFIG_DRM_MIPI_DSI) or
+removing module_exit() would prevent unloading the bus module while
+devices may still be pending release.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218162507.1448=
-70-1-clamor95@gmail.com?part=3D10
+70-1-clamor95@gmail.com?part=3D1
