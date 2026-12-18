@@ -2,88 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7287A606A336
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 06:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2561606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 06:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=csA2KLYK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Co0xL4+A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFE1C10E0C4;
-	Fri, 18 Dec 2026 06:40:56 +0000 (UTC)
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com
- [209.85.210.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 004D910E18E
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 06:40:50 +0000 (UTC)
-Received: by mail-ot1-f47.google.com with SMTP id
- 46e09a7af769-86448194350so963679a34.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 22:40:50 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E001710E134;
+	Fri, 18 Dec 2026 06:42:45 +0000 (UTC)
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com
+ [209.85.160.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 927ED10E134
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 06:42:39 +0000 (UTC)
+Received: by mail-oa1-f50.google.com with SMTP id
+ 586e51a60fabf-451a49abd8aso932175fac.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 22:42:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797576050; x=1798180850; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797576159; x=1798180959; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=WXGNWN/If4L6N1vTP2ifMhu1spixsLqaZPLP6YSITSc=;
- b=csA2KLYKuzMT0uqxJXdkcqduA4EXiOCwbxb5M8jFn9CbtSxy9iLDAqg76A6ukO4N1f
- btArZCp3KiUtHAMPpKsamxGH4O99CeCIgkMC6inP7+dUJAh4Vui3EGDKvtPDpBaYQN+k
- E1m52x19sW/2xdgoezsEEabExqvQugtSmsgh0zb3rzrbxp87Nfo+NhgcdBlzBA35NQym
- lHYdYZj5IWF3DXkutiYqwrEHwXy6U63k3xqoigbcKn9fSOz3Ay705Ju3FTDo2bMaWz3X
- qlRH1Ll79iCsZ+yHs0wOCO4+yBjifjz3l7GJXHtu4WtrApEAMwtZHWc3izLItq20as/C
- T+Ew==
+ :content-type; bh=kdG0nYDlsFtvq3MYBOKj0/XF9djRgRce/r7xAihzu7c=;
+ b=Co0xL4+A+s3lR/4MsooJ/f0gXsBNMdSYskYez8JOAK4uUDkMup0CHlV1BhlShibkDt
+ 9mUnw1Z0zdcZAarvrn9qIYtStfWeuMryb90l43xsw8Yj8IdvUGjd0rPWCvMSKxPqnYDM
+ D7znjuYJB5fdyJn7StiUhAyFB+45gyBEGi2rF51SX8uQBXII9wNBETwcbMVZttrkBEH5
+ eVcYh/OKyfm1kBsGj6txaypvjNL+Wg+3OsdNUtcdxE0OAaMPXPe/0h8ZB9yNHEAqylLB
+ rDPQyvy0EJcKXLftNPEr4UzLflv6iX2/zGzdmKn7z3fapb0vhBqnLlt6xvlK40SxBF3T
+ MdVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797576050; x=1798180850;
+ d=1e100.net; s=20260707; t=1797576159; x=1798180959;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=WXGNWN/If4L6N1vTP2ifMhu1spixsLqaZPLP6YSITSc=;
- b=Aq/JzgVlkkT1wJ9TGuFHUg5dggs6vqFHlnHgTSVuOI3vSi3CsWfkc30D7DOo3YaWDn
- Nzifx3t1kehZsSDO+tGDei3gGAhwhmW0DmgjYeaiQzA0g53jHnehwUK2RAz0OCATsNpk
- 8G2wPXMpguzgIXmtgjG1LHqtg7iCbnejrjY/z1NcjQYBgCZdW//o1kngJtozE50vg90Z
- d0PfZz+cvdp1q3gPqj1vpTBKVa0GMscfhFBNQALrYSfow+Oys43Tf+BJLKCrfOM/fsKi
- Tqu+8sg2sn3SLUbFo+BFWg8lRjgKWYq28q+78orXD95RMhlzoQWt4aw0+MMk8H+5EGFh
- SUSg==
-X-Gm-Message-State: AB4q+uGf6UfYldK3gIscb0SKo4iRaZnTOU63vlXJgLDCHvZv1GdqHDfp
- omLKQakQQDPhiW7Bu/GxElp9J3eEHY/gXBiRUo1hont0GKmGZdTX//R1
-X-Gm-Gg: AZFdTZczHxaGXXj2DHS5wcRCD2V2ndo8qEMhr1ls+pIZEeOO8155d9rUHEY+XvJL38D
- AN2lM1T5jkdCJZ734cuYcYWDUqaoEJtF7PqqR3m6oV1wnYvaloz+oKB+IOvyuvdpAaIc/x23/+r
- bivRmEsPeELrLhmbiYRy1ceCSxeyts6Fr7HY4etVM3B4w7z7bbBNn8T70Pg1VK95YsGH1n+El3U
- L+DOPSEIfMl0k6/m77qJC7GiwaAjQku7C44QKSlJJDvq3QZP8t4ljSQuuMo8Pq58gkEX94ei22n
- 1osep8XrlGZEXDYJekYniFCvKLOIEv3PgLAIeIERb3+R0VgW8lo/ber7tuLDdC+/YnmHgs8Von8
- Pmg5Q/e8eXxIqLyFCae39c88026MxJQ1buRWkyVNajYNsuuOYA0YYMmaBOlTEty3V3d8y9YEn7C
- GTTtnb8w25olbdjqd3yb1u6dsvoJGOn/vYv+Ju0RPKLb8TW+770A65uU7Prlj9R/pw3E2/XHksi
- DbPAH3UIt2Tx8CXQQ5TMTUwmAJFsOeIkzSZtG0faUMSk7XK4WhTvtg/xTFYh5PgyXfnvlTcjtVE
- xwQTu7pnWvq7cKJSE2F6lV+UPU0x0vropsYqjsJdszduCtiAtma/+0SZMmWGInio2favpQmdaAd
- 4mXT1G8p6jwF4D6mJlXrqTaeDjJTg
-X-Received: by 2002:a05:6830:2641:b0:862:8364:7962 with SMTP id
- 46e09a7af769-866304c123cmr3505815a34.23.1797576049893; 
- Thu, 17 Dec 2026 22:40:49 -0800 (PST)
+ bh=kdG0nYDlsFtvq3MYBOKj0/XF9djRgRce/r7xAihzu7c=;
+ b=kmQ7g2W/y/Dqp9ZExs90UsD1u74mzXnTxLMWvoAe/IOpVO/wq7TPRVCQjhCFs4756R
+ 2e3vs1frgQgmb7UMgrN8ZdU4fze7cXd0Xkkm8kU+4v5CJ9w1z6hvaEQR8WKOJiMYuqu3
+ oVR8CpDoF5V5l8HhUrLz//irNUrCZw4ag2juXne65XifDO26+Cspk12BDaVUIgkK0new
+ rBghpAKdYy0z3kvTQR1uu5aQFDedMoU5vNH1u98CQQGpdmJTzmeEr/3xy+UDlWLmZK/d
+ RQaOEeaq8zSK32UGjCF2tlWx34dJ9O5Vk9mjt444WUYcP7HiDye501R08ZvbiwYFNfNZ
+ CP1w==
+X-Gm-Message-State: AB4q+uGws4WYXvlD/eJZ7qcRxwxDtIM6ufzmLFjDQ/mR38+nve9VbqmG
+ I/jIuQw+jSZnV++c65URxLiKFe3IzAMFdRXkT6rBpx0fkxeueStuBuXu
+X-Gm-Gg: AZFdTZd7VHtTplgu7bWK7IFzlzP0odPl1AcY0/zSaxlwKf7A9bOBAgN/wDdojIveG/D
+ GVg7z6c/RBMIrPNSt0ngFo8gJ8wU/H7ewJ7vIuSct7fOMkVkC2A/6uVEF6pbSkgPCpQsILMcjMT
+ FQSiYSX22626n1MVqYhO5BqBGv4tGuMriz62grp2KOIbS9WY5iOROfJlbzXhZT8b2UjFzmcndAZ
+ GuffIxJld+icxSozuDZULXAfrkBGxr2dLpG/HoG/NedK2ajwChhEAUBluSBHybGWdAxaDIoYLZP
+ dZWlAUxrOWEFZLAn8dAvCJts83aB/VYHR0xdeg/IHxrAeARhL9eWLl3y3IIKHaXqSLHnGozpseN
+ kX49PLi5BDj+toRR0tHUiS0STPdN3S/+pv/yk+TKwN+o9Z8c5waMLLGut/yF8k8vBusclqEDj54
+ 8TrNBOtAHbFAcQTjS81yw9xiVVWsrVRPqJLQkNFUZP8wloUynzIoBMvBTDZPv73EO28kMGxS7hu
+ fY8DsemXic52hqPvmex3UN9BRbcuRTks2LmcrsQYp4xnigB6b33HGNcrHgj/PbgnnICV6BMfVFu
+ LQrT0UTQYGTXbEM71oJ8V7DNePN3h/VQpOyKU2PKcI67s+MZSZJelxJwVHVqvhcoaRJKXWvq91X
+ EpzjONHWE7vpO2D6TvtenGVtu37OO
+X-Received: by 2002:a05:6870:1b05:b0:48f:e0e5:a1fe with SMTP id
+ 586e51a60fabf-50c8e5fc151mr3132972fac.50.1797576158672; 
+ Thu, 17 Dec 2026 22:42:38 -0800 (PST)
 Received: from ?IPV6:2600:8800:1aa1:b100:e4cf:20ee:96b6:8ea8?
  ([2600:8800:1aa1:b100:e4cf:20ee:96b6:8ea8])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8659614673bsm10821745a34.6.2026.12.17.22.40.47
+ 586e51a60fabf-506baa1810asm9481783fac.5.2026.12.17.22.42.37
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 17 Dec 2026 22:40:48 -0800 (PST)
-Message-ID: <00e941be-1610-4357-92e9-4f481da0f603@gmail.com>
-Date: Thu, 17 Dec 2026 23:40:46 -0700
+ Thu, 17 Dec 2026 22:42:38 -0800 (PST)
+Message-ID: <c5957e58-802d-4a4a-9808-7f043e36ebda@gmail.com>
+Date: Thu, 17 Dec 2026 23:42:36 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] drm/vkms: give every composer user its own switch
-To: Oarora Etimis <oaroraetimis@gmail.com>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Liviu Dudau <liviu.dudau@arm.com>,
- Rodrigo Siqueira <siqueira@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261119-composer-v4-0-5973fc9296ee@gmail.com>
+Subject: Re: [PATCH v2] drm/vkms: Keep composition enabled for concurrent users
+To: Aditya Tipre <tipreaditya@gmail.com>, louis.chauvet@bootlin.com
+Cc: dri-devel@lists.freedesktop.org, oaroraetimis@gmail.com,
+ hamohammed.sa@gmail.com, simona@ffwll.ch, melissa.srw@gmail.com,
+ corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261129210542.53757-1-tipreaditya@gmail.com>
 Content-Language: en-US
 From: Sidharth Saha <ssaha2000@gmail.com>
-In-Reply-To: <20261119-composer-v4-0-5973fc9296ee@gmail.com>
+In-Reply-To: <20261129210542.53757-1-tipreaditya@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -105,17 +97,17 @@ X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Oarora,
+Hi Aditya,
 
-On Thu, Nov 19, 2026 at 03:49:06PM +0100, Oarora Etimis wrote:
- > The composer has one switch, shared by the CRC reader and the writeback
- > jobs, so either of them turns it off for the other.
+On Sun, Nov 29, 2026 at 04:05:42PM -0500, Aditya Tipre wrote:
+ > CRC capture and writeback share composer_enabled. Cleaning up a writeback
+ > clears this flag even when CRC capture is still active.
 
-Thanks for pointing me to this series. It also fixes the bug I reported
-in the other thread: kms_writeback@writeback-check-output timing out
-when writeback-fb-id ran before it in the same IGT process. There, the
-previous job's deferred cleanup turns the composer off while the next
-job is pending; with a count per job, that can't happen anymore.
+This also fixes a writeback-only case I ran into:
+kms_writeback@writeback-check-output times out when writeback-fb-id ran
+before it in the same IGT process. The previous job's deferred cleanup
+turns the composer off while the next job is pending, so that job is
+never composed. With a reference per job, it stays on.
 
 Reproducer, on a freshly loaded vkms:
 
@@ -123,16 +115,16 @@ Reproducer, on a freshly loaded vkms:
 
 I tested on drm-misc-next (e46572d1a0d2) in an x86_64 VirtualBox VM
 with IGT 45b7aef25, loading a fresh vkms for each test, with and
-without the series:
+without your patch:
 
-                                          stock      with v4
+                                          stock      with v2
    reproducer (3 fresh loads)             fail 3/3   pass 3/3
    check-output again, same load          fail 3/3   pass 3/3
    full kms_writeback x3, one load        check-output fails every run;
-                                          with v4 all 4 runnable subtests
+                                          with v2 all 4 runnable subtests
                                           pass (2 XRGB2101010 skips)
    kms_pipe_crc_basic, then kms_writeback, then kms_pipe_crc_basic again:
-                                          with v4 writeback passes and
+                                          with v2 writeback passes and
                                           CRC still works afterwards
    rmmod right after writeback-fb-id x3   ok         ok
 
@@ -140,14 +132,14 @@ No warnings in dmesg. This also means the
 kms_writeback@writeback-check-output entry in
 drivers/gpu/drm/ci/xfails/vkms-none-fails.txt can go once this lands.
 
-One note: the series no longer applies cleanly to drm-misc-next. The
+One note: the patch no longer applies cleanly to drm-misc-next. The
 kernel-doc of struct vkms_output in vkms_drv.h conflicts with
 9c01914eee08 ("drm/vkms: precompute the gamma LUT for every channel
 value"). git am -3 resolves it automatically, so it's only context.
 
-I ran the same tests on Aditya's patch for the same TODO item, with the
-same results:
-https://lore.kernel.org/dri-devel/20261129210542.53757-1-tipreaditya@gmail.com/
+I ran the same tests on Oarora's series for the same TODO item, with
+the same results:
+https://lore.kernel.org/dri-devel/20261119-composer-v4-0-5973fc9296ee@gmail.com/
 
 An AI assistant (Claude Code) helped me investigate the bug and write
 the test script; I ran the tests myself.
