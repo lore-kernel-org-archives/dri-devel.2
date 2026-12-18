@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39283606C1BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727A660A261A
 	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dI4yQBYC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJt6O3Bw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B1E1113ADB;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FB7D113AD4;
 	Fri, 18 Dec 2026 23:12:34 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D2C2113AC6;
- Fri, 18 Dec 2026 23:12:20 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 82DD1113AD1;
+ Fri, 18 Dec 2026 23:12:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 713D9452D4;
- Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id F1BC562487;
+ Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797635538;
- b=fhOtT01xQ7gLu6xs9nJ9G894kAHupkox9sQyZRYuq353w06sP9MhgusfoRSHMbioPsZJ
- bIbfxwA6lqgwHnw1Vf9k3LIbEKI/F0FWYLWwF3VHrsbWOs90gOWI/XrOOyrMfYm/KrDZ6
- Dj+ILv0UiVvWDUlcEStixM2gmjtbAzLN8gNPzyqpVg1lQMFeThwKECiHsP3xwSI1HWDc6
- Yu56i4ibbq5oYq+0BsbGnNHPgdv5h8r7ga0OtCAhHmCAL13gf6gWuKP58V755UAutOdkx
- R2ZSMy/hGvMyFhWoRytXHj2JOnyo5BCQNkAT7VKY9lr1mlw3sFwC7v7f3YyNnvPD/CA==
+ t=1797635541;
+ b=A5RKlIzLjfDpfKzwD0SjGqLjTd/NOjByxGp2m1zbf49JpAjaCfyvZSRAXiPH4wbRNUJd
+ MHbvA2NKyznyRnxh1+2nT8wpu1+PMVO6EaVU9cmR1S6HRRlbrmiGqtD8nGQPydYH64uv2
+ ahV+ZqHsSyDCAsdwodGLP+bYyTV+IMITnnLJEq5pDFUvnD3dPp+mpsJify57xeSwIMkku
+ RyBKVVhUSnY7PisleF1Pt/vny2dz4d3JvfjyzRYyB+HsArAKrNe3mJsHbU1vu1pzIUtoH
+ UXf3NXrWN2kKfp4i9DGy2aZFOni9QDlbShf6htbH0u7kzTGfBnCRhy68NctY5PQ2ktQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797635538;
+ c=relaxed/relaxed; t=1797635541;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=PiiD2civU/804jkeulTAjt1w5p+DHAmERV+ac31PXAs=;
- b=Y4IgDRUBuRe2sgf9pg2sLTuzcHUKi7W9DS9BQDaUBU8ijbHA12JNDglbNCqRLtSP7lbv
- fzNNGbcPQN9Lh13DazwP+XNdR1dqD//NRim5xvGdSL8px6YQbjLLfl32O9JnLu8+1H/46
- SMu2gK3CZIb0QY0R5Hy3aaiA6Dc73j0HBS8esEkyh+2gwgr2IYPfT23s39htVBofM+IP7
- z0jBWRd9Ez2Jyi9ozVTO3U+Itx7pWTv2RID529YGzRM+S/OMOKTq0Rcu/XQqIPqvbLB49
- d5rjHxFtmseOyLF/LR780JlyfaTahUxsdv7mGlCFq/eHaOCe7unGCH6EaddKLpRn0Yw==
+ bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
+ b=N/kRdIgsWCyXMWL79WxT50X9TrMgX5vajjtKm2/KwSigfU+Fj/xikn3iRrEdcU3RAUEb
+ 6Tlsf0GQwsZgmwQRx1pTti9VYYaefUe8JMzbI7Ac48xRHSUrKOPeltM3XbraCY3rL7Yn2
+ olErIDtlQ3D8ISWtyjpTM0xd1mFJNmAVTCBRhAV+fDoz8dh8WaBL/TQZgufJYy7P0lKx7
+ quIbmfe3JO4FjD21jKCcjaLCIuV6E2nsWRuzDHrTPIEsy9srGuf15ZIeCsj786MqjTXZ5
+ 9WlCsvD+y2hgHUUkc4aF5Y4iIo5BKh5oBzRlmXD5xm3vp5roc/n6WbGTtRnMtc3yc+Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 608B31F00AED;
- Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635538;
- bh=PiiD2civU/804jkeulTAjt1w5p+DHAmERV+ac31PXAs=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=dI4yQBYCv8vavMl1bUKmBF00xbBZ8CaDPlPcaoc/ygk4rQyhnw1aaGnBQACf9JGxK
- KGR2HBamQMBmbANMXkdvb+t/VExD2mwCX5r/VFLVodGpm35SjSv/pP5y9J6Zm8qm5h
- zMyYIRvo8vTM80Lk9tlMBjoMYkiiaQXi2ndfaEsZKVEi9ybs7zf4HtcCzePYlXylL6
- UzCATbQkiIqSVTkYVdue+Ul077VPRGz5nab8de6E+osnWx8jggjZS4fZApmlGMxnfI
- xDLTvL6vpxRZ9nBPpyggte/BzsFbXLBLWhTlwHSWctLuqoxPmmFbRmYHrN1XcA5N+c
- 1mNn9HMnl4/BA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 7A30755552;
+ by smtp.kernel.org (Postfix) with ESMTPS id 146BA1F000DD;
  Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797635541;
+ bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=fJt6O3BwyefNSY+seM19EdDmxfjr1jyU2VntXsCXaq1cnLKQY0nxiPJLBO3gpi38T
+ yf+xUJFYVLbGKssSMI+F/WptCO3HeG1QaO9XW/d6oWuCwaSMsRgF1ymTWem1msJSI8
+ DniF05NAndIZ4qlgBrPCVyJybegenAR2pak66E7OxSkBCAzq4NbO5eaTvyXABNCXcX
+ WwS3fCKdoXxuSML9uYSRHJFPOromJmT2MEEkToZRtrK2MxlW2L6ldqRVpPjrTAUP8M
+ pwgOfhYyTFF5igJqMrpqxRTsad8j1PuUuzcZAaivI2UwXe7nlQWDQubfFsME8h3cbz
+ SabvpKLwtQt/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 8E67D55547;
+ Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:33 +0200
-Subject: [PATCH v16 07/70] regulator: dt-bindings: qcom,spmi: document the
- regulator modes
+Date: Sat, 19 Dec 2026 01:11:30 +0200
+Subject: [PATCH v16 04/70] drm/msm/a5xx: map the A508, A509 and A512 speed
+ bin fuses
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-7-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-4-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -97,16 +97,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2284;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4950;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=SPn8kifcOqVqEhGS8cGyVyMu7Gq7GPQQ7KBR9PDh0RM=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2nA5+2YXbq8GmwFGGUzulGZgbd/aDyEgipH
- tXIM9rgaISJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pwAKCRCLPIo+Aiko
- 1UlhB/9lTR8HXlqXLH+ybJxFNw3SR1IdqpR+XYezoDSV64iidYi1wvHadH//CeZPOduYGAB+D4X
- UfF1wH+Ct8IA08uEHL1XlpfvgLrHoqodUSnLBRYC4TsJvLPI0Y0QJCt6wN53I6ERyNNMyZX2qPu
- 20Nc+H6k+mFzBCBBKzaIvg8m3sNq363SHzL+ejeAbJm6khypifGxBGO2w8vjP6M5CXC6mERQZVx
- vObl2MPbUQkcoUp/NjXvTQCEbH17DDfyVwba0QdFVnxfpBHkapHHKb3YgZswxiKhe9ihgSE/tz6
- zRAakyLarVjAaJ8/7Qckcj7uoVheiap9jSnV1SHww0aFmTdf
+ bh=bC/qaTtzzQqDGN5kgv7v3k9FThyzt6SRc/gUoqhgVjc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2lAENfXmOFgA47Co/KAJ083Px6r2Xci9WjC
+ l+RnEfzGbyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pQAKCRCLPIo+Aiko
+ 1RqSB/0bwz5ESOr209Ypc7xDnVqnBMdlv3RQ3sagarR02O9ZEMaKRq+mDqLLL4I2K+VmI7P0whr
+ xuwm809dhLlyaFIJxOj6mo7aNaQtS+AOzxYOyImmx2TNAc4WU7HxZZEp7C16XZYTprHz/DC0Lny
+ Pm21jHsSSM+Kmr1LqGcQufpYoMQmLy7BLnII4ShklNLKIyhjCAh21iYRofpb8awzzkBwrcTLfPK
+ n8Y7R2M780tyEqzWMjbqnryYZ1cb036ggvu0/GeOsw0NiKc0WoIAEIDMAqwGNR7LjQlCdXsDlCg
+ D+S4vwoGrhJLrKeSHK6Z7t+pJ0OT9t4lCjKwfacNJChmtpqR
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -134,62 +134,153 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver maps regulator-initial-mode and regulator-allowed-modes
-values to the PMIC modes, but the binding never said which values
-exist, so a board wanting to restrict the modes has to write bare
-numbers.
+The A508, A509 and A512 GPU OPP tables are filtered by speed bin, but
+there is no mapping from the fuse value to the bin: check_speed_bin()
+uses the raw fuse value as a bit index. Most fuse values are well beyond
+31; on arm64 the shift wraps and picks an unrelated bit. SDM660 fuse
+135 lands on bit 7, which the SDM630-derived table enables for 775 MHz,
+above the 647 MHz that bin runs, while fuses 157, 146, 122, 90 and 78
+select no OPP and the GPU fails to probe.
 
-Add constants for the three modes and document both properties.
+Add the fuse to bin tables of the vendor kernel to the catalog and use
+them when present, and defer the probe while the fuse cannot be read
+yet. Leave bin 0 for an unknown fuse, so that such a part only gets the
+OPPs every bin runs, and put fuse 0, the vendor default, in the top bin.
+
+Pick the bin numbers so that the existing device trees stay safe. The
+SDM630 775 MHz OPP is masked with 0xa2, so the A508 bins are numbered
+from 1: the top bin gets it, bins 2 and 3 do not. The SDM660 and SDM636
+device trees merge the same table into theirs, with the other OPPs
+masked 0xff. The A509 and A512 bins running 647 MHz or faster use bits
+2 to 4, outside 0xa2, and get at most 647 MHz from such a table. The
+bins topping out at 585, 430 and 370 MHz use bits 8 to 10 and still get
+no OPP from it, rather than frequencies they cannot run.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../devicetree/bindings/regulator/qcom,spmi-regulator.yaml  | 13 +++++++++++++
- include/dt-bindings/regulator/qcom,spmi-regulator.h         | 13 +++++++++++++
- 2 files changed, 26 insertions(+)
+ drivers/gpu/drm/msm/adreno/a5xx_catalog.c | 24 +++++++++++++++++++++
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c     | 36 ++++++++++++++++++++++++++++---
+ 2 files changed, 57 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml b/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
-index aea849e8eadf..c6299233ea69 100644
---- a/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
-+++ b/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
-@@ -43,6 +43,19 @@ patternProperties:
-     unevaluatedProperties: false
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
+index babd320f3b73..92c284317164 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
+@@ -58,6 +58,12 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+ 		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a508_zap.mdt",
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   1 },
++			{ 162, 1 },
++			{ 146, 2 },
++			{ 135, 3 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05000900),
+ 		.family = ADRENO_5XX,
+@@ -76,6 +82,15 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.funcs = &a5xx_gpu_funcs,
+ 		/* Adreno 509 uses the same ZAP as 512 */
+ 		.zapfw = "a512_zap.mdt",
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   2 },
++			{ 157, 2 },
++			{ 146, 3 },
++			{ 135, 4 },
++			{ 122, 8 },
++			{ 90,  9 },
++			{ 78,  10 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05010000),
+ 		.family = ADRENO_5XX,
+@@ -108,6 +123,15 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+ 		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a512_zap.mdt",
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   2 },
++			{ 157, 2 },
++			{ 146, 3 },
++			{ 135, 4 },
++			{ 122, 8 },
++			{ 90,  9 },
++			{ 78,  10 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(
+ 			0x05030002,
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index d31d11ddd34a..db6d5a7e522b 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -1806,10 +1806,11 @@ static bool a5xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return progress;
+ }
  
-     properties:
-+      regulator-initial-mode:
-+        enum: [ 0, 1, 2 ]
-+        description:
-+          Defined in include/dt-bindings/regulator/qcom,spmi-regulator.h.
-+          For switching regulators HPM is forced PWM and AUTO lets the
-+          regulator choose between PWM and PFM by load.
+-static void check_speed_bin(struct device *dev)
++static int check_speed_bin(struct device *dev, const struct adreno_info *info)
+ {
+ 	struct nvmem_cell *cell;
+-	u32 val;
++	u32 val, fuse;
++	int i, ret;
+ 
+ 	/*
+ 	 * If the OPP table specifies a opp-supported-hw property then we have
+@@ -1820,6 +1821,29 @@ static void check_speed_bin(struct device *dev)
+ 	 */
+ 	val = 0x80;
+ 
++	if (info->speedbins) {
++		ret = adreno_read_speedbin(dev, &fuse);
++		if (ret == -ENOENT)
++			fuse = 0;
++		else if (ret)
++			return dev_err_probe(dev, ret, "failed to read the speed bin\n");
 +
-+      regulator-allowed-modes:
-+        items:
-+          enum: [ 0, 1, 2 ]
-+        description:
-+          Defined in include/dt-bindings/regulator/qcom,spmi-regulator.h.
++		val = BIT(0);
++		for (i = 0; info->speedbins[i].fuse != SHRT_MAX; i++) {
++			if (info->speedbins[i].fuse == fuse) {
++				val = BIT(info->speedbins[i].speedbin);
++				break;
++			}
++		}
 +
-       qcom,ocp-max-retries:
-         description:
-           Maximum number of times to try toggling a voltage switch off and
-diff --git a/include/dt-bindings/regulator/qcom,spmi-regulator.h b/include/dt-bindings/regulator/qcom,spmi-regulator.h
-new file mode 100644
-index 000000000000..0566fc9e67bb
---- /dev/null
-+++ b/include/dt-bindings/regulator/qcom,spmi-regulator.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
++		if (info->speedbins[i].fuse == SHRT_MAX)
++			DRM_DEV_ERROR(dev, "missing support for speed-bin: %u\n",
++				      fuse);
 +
-+#ifndef _DT_BINDINGS_REGULATOR_QCOM_SPMI_REGULATOR_H
-+#define _DT_BINDINGS_REGULATOR_QCOM_SPMI_REGULATOR_H
++		devm_pm_opp_set_supported_hw(dev, &val, 1);
++		return 0;
++	}
 +
-+#define QCOM_SPMI_REGULATOR_MODE_LPM	0
-+#define QCOM_SPMI_REGULATOR_MODE_HPM	1
-+#define QCOM_SPMI_REGULATOR_MODE_AUTO	2
+ 	cell = nvmem_cell_get(dev, "speed_bin");
+ 
+ 	if (!IS_ERR(cell)) {
+@@ -1836,6 +1860,8 @@ static void check_speed_bin(struct device *dev)
+ 	}
+ 
+ 	devm_pm_opp_set_supported_hw(dev, &val, 1);
 +
-+#endif
++	return 0;
+ }
+ 
+ static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+@@ -1861,7 +1887,11 @@ static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+ 
+ 	a5xx_gpu->lm_leakage = 0x4E001A;
+ 
+-	check_speed_bin(&pdev->dev);
++	ret = check_speed_bin(&pdev->dev, config->info);
++	if (ret) {
++		kfree(a5xx_gpu);
++		return ERR_PTR(ret);
++	}
+ 
+ 	nr_rings = 4;
+ 
 
 -- 
 2.47.3
