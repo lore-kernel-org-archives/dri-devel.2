@@ -2,69 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2C8606A336
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E343606A681
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UY2XJcUv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zk13Hs+I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 310DC113B3E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2A58113B41;
 	Fri, 18 Dec 2026 23:13:50 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 74A76113ADC;
- Fri, 18 Dec 2026 23:12:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61317113AE3;
+ Fri, 18 Dec 2026 23:12:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 583734558B;
- Fri, 18 Dec 2026 23:12:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5691341E90;
+ Fri, 18 Dec 2026 23:12:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797635550;
- b=2odbFF/G9Gbx8qaO5kwC30EGvCuEVEd3w5xkNlWtZVD3y3MeI/balq1oMLHG+SNIoh1M
- TfDpLPuyAwmk2p2SWOF8j5kt3IDSnk20VQa+c2CK92e6bkWzSkD2thl/gMNDa+YMskdBK
- MLTkWZaiOJFq/dsmbnZ1cyNSnDwAVlmFIqWBJFhY/gDGtj8MQlPOHA1x0XFviz5XGBjzF
- B2Aa3mUU/9gCoeVqYY8XRMFDJhgQtgv6RyMk8urJV42OFLiY7pMJq00G+sZH8Rg9h/if3
- tHgHX+JUvog031I+WiGDHSnt2q1x2Trfmq/W9Kd9tEK4rfLfPhbqUFzAzn0oNupP8vQ==
+ t=1797635576;
+ b=l3QrMGJmjK4I20vb3uZYILrYwDi/9+i8mx0UhePruT6HK1jPkrHLK2r59/LUYoXVLSbN
+ kvREIk3ViaCVJE9TLvetwrbxBK4YnIg6LRN/rdVjzb8fXsR/rsNFokOxTSE0vaSsYtw1j
+ TwnFJ/p+b2SaMhW3iMieN0dBFX3IP8jv8zVkyUHL5lHgoPL8saiMuf+ywNESPW47tERVt
+ rantD8dcaAn8rcdzCpNZDz0wx1jOyCImj9JrvgTrAzet9WWlt652avVzY2JJzOyi2OqgW
+ mIbynT0qdem3zPL1ulF7ycBtpXAGfMXSxoxEk9xlT3Neh1V7w5UrCWic5RZtiiZ5XaA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797635550;
+ c=relaxed/relaxed; t=1797635576;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=UTM6q/nzHeIpFi9YSofghtJSeUYhXLraTAY+Y+hSf7s=;
- b=UW2v03gY7FmNfZdAAu8ls672+ZUK1nfM/Va/tYjLPXEEk/q56vp9TBir8ZhmbSR0oYVr
- ol2pJug7rnZCbBhPommz16avNAnfW3aNw/hyTLST1AYk9Q29ARzlChPd7N8D6T7HFWHta
- kwyDIJaM/5W34wkMW6hhP0ieUTLC82H7BCr05sXFzEI3yYLItToT84Q+3KZMewJ6zqymI
- OSq0mbWKsZ25Z7iNbkb23O43QM5o8RGyPlRzYWEOg4vjkmhE2I/XdOxpqQwYDiZzUx4Dm
- UVxUu0oIPpD+YmFpZRFv8QySIhpAVD3PmIziZX/WljMyz+M/VJwKGsqskX9jgjtf0HA==
+ Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=IIVYWyQbLxmniiO9EHpgHSAIMdP4lHIcWI2YNJVpDq0=;
+ b=opphvdDxcXBCnCD9E46+MgrBZ68Cg4fipwZUlV8jcuB3PAIlLyJnscQZbwZkG6nbcLnD
+ hnGCvXWb8v94MQm/rSWgwCBJRmu6iiCLXVF7GKFqrt/+zqTc50bv9kwGtJOOUWca33Onq
+ 2847VJeKAAq1dUvvUmkzCvWFTdJ3eQEAR/PeEa/Ifg+vBULQFD2HgeKaQGE4WZ54gFkUs
+ y+5OqYa1RSN0llyM7DUEmsZJQZ/0UIJcgmF+UhYQ9379gmLazbQjr1YucS52YR1W/9/i2
+ LroiI4E05SFasMvsZf7RoCeT//40EGw5XAoMYgU869v6nTCKwSi4MY4I4ziyKnJWwDw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 859D81F01D5C;
- Fri, 18 Dec 2026 23:12:22 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0174D1F011CC;
+ Fri, 18 Dec 2026 23:12:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635550;
- bh=UTM6q/nzHeIpFi9YSofghtJSeUYhXLraTAY+Y+hSf7s=;
+ s=k20260515; t=1797635576;
+ bh=IIVYWyQbLxmniiO9EHpgHSAIMdP4lHIcWI2YNJVpDq0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=UY2XJcUvcOm7hSsxFlxmO6wPRT1KplvagX6fBdCG3xRvGRZmwxDQGqN2gNk/rdV4W
- HfFFoK8pcGqO42bkl3f/OhA5wu8MTuj0kLI/6cxzqNna+a2rq82wjpCgup3cKkXcx6
- ETCRCo6c4psXBvZ1tWT/yKRaum8i4s+It569bZXotKWpt1Mo1kOF4b+YarzgaGiXbn
- XiZHB74cz6pEvXihfIeZUY8VFXWjVYHNqHegUQpNWmJoR0X/4GS3V0dr0MdQh93hsg
- vbZ9yeU8BxZjfAAhrOS+0XxFQEYQd1GydVnmbcjZrrnabBAHTxSoVmPsOuUMVCDda+
- fi1YnfiVoc6xg==
+ b=Zk13Hs+IzAftIwlRWdFnnYk77ZQ2kLtLlQCTKrLkJr1M0gb2vOzy8Y/QLpqx7AqsF
+ UiQwT02riZKb7WDtk+ghnGRRVOKx92Y9gXvh0dyiNNIP/gLLCDI3TZxtom36cx6MO4
+ c8SXy2PC5rwtgWaKj6AIkWc0c84I+XqRAiJKDVckkNZUmHwPJ2fe+3n36k5VZoXUZF
+ Sng9lTwPc28HTnarP0YsdTSn1Ptk6Ukfju15kd3E/hcGS9pg11uhguGayGtqkbjMtI
+ gbbNHwLvHwHcrg6vr+R5cVGuaYFmYB1yiGMOXHzhFgE/2zU1Dg+jMwAv7dyrmxntJd
+ czzWfzPUUsgGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id BF5F95559C;
- Fri, 18 Dec 2026 23:12:20 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 1254D55627;
+ Fri, 18 Dec 2026 23:12:29 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:54 +0200
-Subject: [PATCH v16 28/70] pmdomain: qcom: cpr-common: add the corner
- arithmetic helpers
+Date: Sat, 19 Dec 2026 01:12:30 +0200
+Subject: [PATCH v16 64/70] arm64: dts: qcom: msm8998: Configure SAWs and
+ cpufreq_hw
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-28-34de6f321794@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-cpr3-gfx-v16-64-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -95,24 +96,25 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+ linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3326;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4489;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=zticVpQGdJzst9ob275a3FywiSUhkFo+/vwFYmI/iJo=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bq3k2xvxLN5163Zw2Y1X9Jg0vQxK+mcIfbdMM5Ee3Ws
- z8tlfPvZDRmYWDkYpAVU2TxKWiZGrMpOezDjqn1MINYmUCmMHBxCsBEVnpwMHQJsLD76ipoyt/R
- tp8dsCb06H81sW3vJy5TjLG4/P9didTud96Mq8snRL3J22z1qkhh7qSfZqufye7Z5HlroXDPndJ
- NUm0fihyirVlFeU2lGsqmv5IL3Lnc84lI/4Gn2wTSatSD3raEFy7YZSy9YrpBleTLYhZ+tWVfpa
- 8Ws+z9ayfhZLf+XJne67/y64MzjmQ9P5cd3vK7UofB+5VRq+eDdau38uT7xjUkr04IPHc8NKPv2
- hsvXhl1mY/bk4qlDrr92WZauaevYL9yHWNkCMNrmac9Uwq/a7f/CJQy+Dcx7PVqvsTzDS1qWwwk
- EprnmbkkvOHYMkNn0gYmlsee0fnbq8yDFtv/LRP+/IkFAA==
+ bh=3NsXrKqW1bAntl5kdHwl6SF/7DjbpYQDREPBiyt0E8c=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bq3qMVR8z8ExnXLJ/hLukwN3m/cZCbtJPyV1vXvllNq
+ u9evAnqZDRmYWDkYpAVU2TxKWiZGrMpOezDjqn1MINYmUCmMHBxCsBEjvxn/2cxw8fE9d6zZ3NO
+ z7/O0dxbdCpR+4GXhTgHa2nM2+b/ZYpbLRvi7p7kOvZQ7HTdxiS3nR0cG75y5lbKsguZOspPnqY
+ 0sXvN/weTuEJeXArXWTKrpccu7HzyyUiXCUe6Ovo1tI+dzJYRznhunKa8Vuz2nBD3xp/rpj9jcf
+ dXK2gTevjR3OGxvWPC65DP+rLb/B+lbXR6tP/twZV1v1z5+cNzp8kE5NzS79SISUwQSS7wuF/Ex
+ 88h1tbW0bLp7Tpb+YnszzVL+ET+njdy9jT0YhVvYtLa9UG7NueaRFUX/wmZuD5Oa7mH68o/sOYf
+ UH19Qt/ixlfVSUuOdL9VknScNiPl6/zlGQa7wv9KN6wGAA==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,99 +134,149 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
 
-The CPRh, GFX CPR3 and CPU CPR3 drivers that follow all interpolate
-linearly between fuse corners the way the vendor drivers do, adjust the
-target quotients for a voltage change and decode the sign-magnitude
-fused voltages, which cpr_read_fuse_uV() so far did inline.
+Add the L2 SAW nodes of both clusters and the CPUFREQ HW node, and point
+the CPUs at their frequency domains, so that the OSM can be programmed
+and CPU frequency scaling becomes available.
 
-Add these as inline helpers to the common header, and decode the fused
-voltage in cpr_read_fuse_uV() with the helper.
+The CPUFREQ HW node also describes the RCG clocking the OSM, which the
+driver has to set to 200 MHz for the OSM timers to be right, and takes
+the speed bin fuse, as it selects which of the operating points the
+part supports.
 
+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+[db: add the speed bin nvmem cell, describe the OSM clock RCG, drop
+ qcom,pll-div]
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr-common.c | 10 +---------
- drivers/pmdomain/qcom/cpr-common.h | 33 +++++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 9 deletions(-)
+ arch/arm64/boot/dts/qcom/msm8998.dtsi | 42 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
-index ab29aec1b1e1..7bb5457683dc 100644
---- a/drivers/pmdomain/qcom/cpr-common.c
-+++ b/drivers/pmdomain/qcom/cpr-common.c
-@@ -52,7 +52,6 @@ static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
- 			    int adj, const char *init_v_efuse,
- 			    struct device *dev)
- {
--	int steps, uV;
- 	u32 bits = 0;
- 	int ret;
+diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/qcom/msm8998.dtsi
+index 42be63704f19..d6fc30182682 100644
+--- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
+@@ -148,6 +148,7 @@ cpu0: cpu@0 {
+ 			operating-points-v2 = <&cpu0_opp_table>;
+ 			power-domains = <&apc_cprh 0>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 0>;
  
-@@ -60,15 +59,8 @@ static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
- 	if (ret)
- 		return ret;
+ 			l2_0: l2-cache {
+ 				compatible = "cache";
+@@ -167,6 +168,7 @@ cpu1: cpu@1 {
+ 			operating-points-v2 = <&cpu0_opp_table>;
+ 			power-domains = <&apc_cprh 0>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 0>;
+ 		};
  
--	steps = bits & ~BIT(init_v_width - 1);
--	/* Not two's complement.. instead highest bit is sign bit */
--	if (bits & BIT(init_v_width - 1))
--		steps = -steps;
--
--	uV = ref_uV + steps * step_size_uV;
--
- 	/* Apply open-loop fixed adjustments to fused values */
--	return uV + adj;
-+	return cpr_fused_uV(bits, init_v_width, step_size_uV, ref_uV) + adj;
- }
+ 		cpu2: cpu@2 {
+@@ -180,6 +182,7 @@ cpu2: cpu@2 {
+ 			operating-points-v2 = <&cpu0_opp_table>;
+ 			power-domains = <&apc_cprh 0>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 0>;
+ 		};
  
- const struct cpr_fuse *cpr_get_fuses(struct device *dev, int tid,
-diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
-index 1f4268b8baf6..575d4409e89e 100644
---- a/drivers/pmdomain/qcom/cpr-common.h
-+++ b/drivers/pmdomain/qcom/cpr-common.h
-@@ -1,6 +1,8 @@
- /* SPDX-License-Identifier: GPL-2.0 */
+ 		cpu3: cpu@3 {
+@@ -193,6 +196,7 @@ cpu3: cpu@3 {
+ 			operating-points-v2 = <&cpu0_opp_table>;
+ 			power-domains = <&apc_cprh 0>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 0>;
+ 		};
  
-+#include <linux/bits.h>
- #include <linux/clk.h>
-+#include <linux/math64.h>
- #include <linux/platform_device.h>
- #include <linux/pm_opp.h>
- #include <linux/regulator/consumer.h>
-@@ -111,3 +113,34 @@ int cpr_interpolate(const struct corner *corner, int step_volt,
- 		    const struct fuse_corner_data *fdata);
- int cpr_check_vreg_constraints(struct device *dev, struct regulator *vreg,
- 			       struct fuse_corner *f);
+ 		cpu4: cpu@100 {
+@@ -206,6 +210,7 @@ cpu4: cpu@100 {
+ 			operating-points-v2 = <&cpu4_opp_table>;
+ 			power-domains = <&apc_cprh 1>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 1>;
+ 
+ 			l2_1: l2-cache {
+ 				compatible = "cache";
+@@ -225,6 +230,7 @@ cpu5: cpu@101 {
+ 			operating-points-v2 = <&cpu4_opp_table>;
+ 			power-domains = <&apc_cprh 1>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 1>;
+ 		};
+ 
+ 		cpu6: cpu@102 {
+@@ -238,6 +244,7 @@ cpu6: cpu@102 {
+ 			operating-points-v2 = <&cpu4_opp_table>;
+ 			power-domains = <&apc_cprh 1>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 1>;
+ 		};
+ 
+ 		cpu7: cpu@103 {
+@@ -251,6 +258,7 @@ cpu7: cpu@103 {
+ 			operating-points-v2 = <&cpu4_opp_table>;
+ 			power-domains = <&apc_cprh 1>;
+ 			power-domain-names = "perf";
++			qcom,freq-domain = <&cpufreq_hw 1>;
+ 		};
+ 
+ 		cpu-map {
+@@ -3979,6 +3987,11 @@ glink-edge {
+ 			};
+ 		};
+ 
++		power-manager@17812000 {
++			compatible = "qcom,msm8998-gold-saw2-v4.1-l2", "qcom,saw2";
++			reg = <0x17812000 0x1000>;
++		};
 +
-+/*
-+ * Voltage of a fuse holding a sign-magnitude number of steps from the
-+ * reference voltage: the highest of its @width bits is the sign.
-+ */
-+static inline int cpr_fused_uV(u32 fuse, int width, int step_uV, int ref_uV)
-+{
-+	int steps = fuse & (BIT(width - 1) - 1);
+ 		apcs_glb: mailbox@17911000 {
+ 			compatible = "qcom,msm8998-apcs-hmss-global",
+ 				     "qcom,msm8994-apcs-kpss-global";
+@@ -3987,6 +4000,11 @@ apcs_glb: mailbox@17911000 {
+ 			#mbox-cells = <1>;
+ 		};
+ 
++		power-manager@17912000 {
++			compatible = "qcom,msm8998-silver-saw2-v4.1-l2", "qcom,saw2";
++			reg = <0x17912000 0x1000>;
++		};
 +
-+	if (fuse & BIT(width - 1))
-+		steps = -steps;
+ 		timer@17920000 {
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
+@@ -4045,6 +4063,30 @@ frame@17928000 {
+ 			};
+ 		};
+ 
++		cpufreq_hw: cpufreq@179c1000 {
++			compatible = "qcom,msm8998-cpufreq-hw";
++			reg = <0x179c1000 0x1000>, <0x179c3000 0x1000>,
++			      <0x179c0000 0x1000>, <0x179c2000 0x1000>,
++			      <0x179d112c 0x8>,
++			      <0x17914800 0x100>, <0x17814800 0x100>;
++			reg-names = "freq-domain0", "freq-domain1",
++				    "osm-domain0", "osm-domain1",
++				    "osm-rcg", "osm-acd0", "osm-acd1";
 +
-+	return ref_uV + steps * step_uV;
-+}
++			clocks = <&rpmcc RPM_SMD_XO_A_CLK_SRC>,
++				 <&gcc HMSS_GPLL0_CLK_SRC>;
++			clock-names = "xo", "alternate";
 +
-+/* Interpolate at @f between two set points, like the vendor drivers do */
-+static inline int cpr_interpolate_linear(u64 f_low, int y_low, u64 f_high,
-+					 int y_high, u64 f)
-+{
-+	if (f_low >= f_high || y_low > y_high || f < f_low || f > f_high)
-+		return y_high;
++			/* The SMUX *must* be at 300 MHz for LUT[0] entry */
++			assigned-clocks = <&gcc HMSS_GPLL0_CLK_SRC>;
++			assigned-clock-rates = <300000000>;
 +
-+	return y_high - (int)div64_u64((u64)(y_high - y_low) * (f_high - f),
-+				       f_high - f_low);
-+}
++			nvmem-cells = <&cpr_efuse_speedbin>;
++			nvmem-cell-names = "speed_bin";
 +
-+/* Quotient change resulting from @uV with an RO scaling @ro_scale per V */
-+static inline int cpr_quot_adjustment(int ro_scale, int uV)
-+{
-+	return div_s64((s64)ro_scale * uV, 1000000);
-+}
++			#freq-domain-cells = <1>;
++		};
++
+ 		apc_cprh: power-controller@179c8000 {
+ 			compatible = "qcom,msm8998-cprh";
+ 			reg = <0x179c8000 0x4000>,
 
 -- 
 2.47.3
