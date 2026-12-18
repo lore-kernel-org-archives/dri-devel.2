@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D6060A2607
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6FA606A6A7
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA6UdKmo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRTvw2e0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 318921136F3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 311A41136E1;
 	Fri, 18 Dec 2026 13:48:15 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81E8F10E18C
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:48:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC87D10F1E6
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 69665404FF;
- Fri, 18 Dec 2026 13:48:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9C03545DF4;
+ Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797601685;
- b=UMO/lABeIQbNKRAYrXVnPVv2RSHG6yjF1YkkKnTbQ2y/+d8tikptlS9W/d7rnSMnJXdC
- QeSpxdKa70ZqdDVZ7R+GI74xtF1jlSF8uuQZ61Q9yWEaFAIfC5fyJgu0i+4WkLrEwJQN6
- zYdDIjnANl6b0pWY+UU0id+4bp3JrgnSZQiWUJ//AoepkFaiLNnZnoO0QfNxmVqFMIzw7
- xRQfH54+cp/+Qz3X2uVdmkN8pCI0bilivFWwOg3jSFXwF6rawEmtym6XhxG26zkXkVIGQ
- EJTFsBtsi8cfyAN0aEZUhw+lMiqOtQbkPX/8y9aFO9VIxunWI6KdwpISjQcoNyz1J8w==
+ t=1797601680;
+ b=b/MRwx9+U31m2D1ZthViLVl3Dlir+wXMSfiXrSTWZ49QwFp19QEe/K34+9Sut7dJPSpm
+ bdsCLrfY/LR1Zi/KUxQfUMQsymmwh8+42uzLf5wUvff19b4UHJvP+h3bVzL2zQ1f7Ul9F
+ LzGUAC8cBqyDxKgUVtylPS4TsluVMwgeaMbS0aZ3o8VQZgXL4TRd5GM9JRlCGbez+mmY+
+ XNkMSmR5AG/O3zPinT0rC77M/UOdcGs9kz7YIsmZfZJePIJeRjfno5HgB6Fnmpt6CXfXf
+ nQGFeh5wkKMaI4qDjVxhtkoD9Dqz/1jn/QCexgS7JqYaDwUZfhsDHBRsQPEIQgqV4wg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797601685;
+ c=relaxed/relaxed; t=1797601680;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=npO3w6N39UzOd9TRiX6XNLvX/OJtKOW11YNfdd1RsO0=;
- b=HQGaiDZ5QIVAlegyBayEJrNuUs5eXLFYzcRkwvzzwUQstxOfSNBFTOs1zayc2hjGvEvf
- v0aox7bd1VljKr331NAXRLZyokI/tZEJL0N1pDqmCMRUgSTaIO4TSQ68IjPTj2qreMYPs
- XO/Xpz6nCPIqBZgD/pe3nLFG5f6IlevCfr0+HbBw8O0uYP+y28GKLGEVWzyqcT4OPx5sI
- De2vv5cr9N0G+D+1yD8rGEK3yx6CnAwTkY1bxIazWbNQ8Q8HFkcPq6u81aTBBV5q3/Ecb
- xSiXjVybLMgPRuwAjhSPKkXev7xZufllXnUIBHCo7QSZicjY1kxFfh/f5Fx1r9CgqWg==
+ bh=cqwZ7hul6cpsY2Nnv3RlOTtPCHV5gX8Ri9hcj79tTro=;
+ b=2R6fsCvXD3rxdjgAsPBP2fK/sB/xMLs3u4kLTzyS/P167bThsxitne5xNxypq2eYRV7l
+ 55KEhQPYT551B44DA5s3ZQJdsTHmmNhUVgpW0DHeAoZvd85JB5PEPHniN5/avGTGEAAaT
+ RgyrQXQDVvt7jAT9MpriZocEc0IW5ehFbqkZUGhJCBTh/2KFDnViWufDBUneMr5giSAF9
+ tIB901IgxMaw9HJhULxtTjVW3Kn1WN67Q3jR8vOYeMiJQM53zUTmh83tZ9L2oWmhIuEfB
+ bTJlQqNmTUaz06ZTHf9UAWTkVx6BExA5e4NtZBoae8T7mKXKqV8dhhc7ALVkKPT91XA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id A471B1F00AF7;
- Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 9982B1F00AEC;
+ Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797601685;
- bh=npO3w6N39UzOd9TRiX6XNLvX/OJtKOW11YNfdd1RsO0=;
+ s=k20260515; t=1797601680;
+ bh=cqwZ7hul6cpsY2Nnv3RlOTtPCHV5gX8Ri9hcj79tTro=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=MA6UdKmoU/37HY+hjjZDHBZlmdwS1lHbXVI/Mq2/5Qqe5xpWAy9uMKSpnNpB/GwBy
- BPQkcpg0JHKBViVO6D5SD2YkMznTm9GI9qOFDG+RRHqi7sG3dHLAU/jCgayIyB398i
- jgFhrzo1+twScgvMO/qKNrpPbup0V6CWgN14zu8SInzN32899+ED0JMsEiyXV+YN00
- tC7eTYON0IYZVcpOA75dz14W3da5MkNK75VD9nsmOmRUMcp7vG1O1rXRQxiNnft4Ju
- cAcP6oHVFzm+JlALsuiGFK+As87nRYb2u7g5hIpuBSse00oJJ7+cNdRZJhvJ66N7Xd
- zheKrBD/eTCeA==
+ b=VRTvw2e0VkEroDXIn+JEHfP6khNAZlbS7Lu6UHNs7Q8yYjo8PtCeBIwsJYtNXHplv
+ fr/c3aAR5OB/mJPXfxcm8KeRyRpLB7d6jBrWQzeiWVQdXXc0QL8YHlUv2UIKh4NAfd
+ kV5KuIgR92pPCNtwW9RjzldcQl9I1iU2nQh/samCyHeDOTbYzK5iyZj/FKmAFJdEY5
+ S81Ccch/4WSjo9CjW22eop/5YvKNWEstZpWUWLWlz98l21G0ngsb3s/k0oxgeK2D1v
+ t8bHYi/e/2vJS9eofG3hN2x8qyO0DShQqPZDwd0J42EbAWcKmLGg2yL77ytwOiHyc5
+ TGOjLJTwPsPXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 20C8355333;
- Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id BF98F5531E;
+ Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:48:04 +0000
-Subject: [PATCH 13/20] drm/meson: add OSD blend block
+Date: Fri, 18 Dec 2026 13:47:58 +0000
+Subject: [PATCH 07/20] drm/meson: introduce VPU pipeline definitions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-meson-vpu-pipeline-v1-13-f693ed1dc1d9@amlogic.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-7-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -77,11 +77,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=3758;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=3687;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=kjKWCxW27KrW9JlsnLh15FGIlABBtmgrNYceWo6TScc=;
- b=rA3WCiWarnthLVhNRFaiopWreWj/E5OM1aiiD41JU6oZ5wBRkE04PIJF91+LaGmfD1DeII9K3
- IWQEoxhJh5fA5n6YoPFkqg0vQlC3pY9m5L/zfkLAYcsv28dZ9QkpWqD
+ bh=Gqo7UXnLxFPxRDKG1iO3XaPfLPWQ2Tzvzhi9rK2o5ww=;
+ b=CkOKVDKhyJurHFwa0ZalTXfPcqfUaVOwlo7Efin8OeU8tO8PLysncyi+nK7xbyI2ezsM63Eey
+ UDIR1w4POpmA9iG5tFkPJ5dRkRPxbU/mJwP60nrJzoYR4uB7HHxV07d
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -100,122 +100,147 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: ao.xu@amlogic.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ao Xu <ao.xu@amlogic.com>
 
-Introduce the OSD blending hardware block.
+Introduce the VPU pipeline and pipeline state structures.
 
-Move OSDBLEND initialization and hardware configuration into a dedicated
-block implementation.
+Define the pipeline topology, block management and pipeline state
+interfaces used to represent the display processing path.
 
-Separate OSD blending from the VPP preblend and postblend processing
-stages.
+The pipeline state provides a central place to track the state of hardware
+blocks involved in an atomic display update.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/blocks/meson_osd_blend.c | 87 ++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
+ drivers/gpu/drm/meson/meson_pipeline.h | 113 +++++++++++++++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
 
-diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_blend.c b/drivers/gpu/drm/meson/blocks/meson_osd_blend.c
+diff --git a/drivers/gpu/drm/meson/meson_pipeline.h b/drivers/gpu/drm/meson/meson_pipeline.h
 new file mode 100644
-index 000000000000..b0db08848212
+index 000000000000..4b7cba18f541
 --- /dev/null
-+++ b/drivers/gpu/drm/meson/blocks/meson_osd_blend.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+#include <linux/array_size.h>
-+#include <linux/soc/amlogic/meson-canvas.h>
++++ b/drivers/gpu/drm/meson/meson_pipeline.h
+@@ -0,0 +1,113 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (c) 2026 Amlogic, Inc. All rights reserved.
++ * Author: Ao Xu <ao.xu@amlogic.com>
++ *
++ * Written by:
++ *     Ao Xu <ao.xu@amlogic.com>
++ */
 +
-+#include <drm/drm_framebuffer.h>
-+#include <drm/drm_fb_dma_helper.h>
-+#include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_print.h>
++#ifndef __MESON_PIPELINE_H
++#define __MESON_PIPELINE_H
 +
-+#include "meson_block_common.h"
++#include <drm/drm_atomic.h>
 +
-+static int meson_osd_blend_init(struct meson_vpu_block *block,
-+				 struct meson_vpu_pipeline *pipe)
-+{
-+	struct meson_rdma_channel *channel = pipe->rdma_handle;
-+	u32 val = (u32)VIU_OSD_BLEND_REORDER(0, 1) |
-+		  (u32)VIU_OSD_BLEND_REORDER(1, 0) |
-+		  (u32)VIU_OSD_BLEND_REORDER(2, 0) |
-+		  (u32)VIU_OSD_BLEND_REORDER(3, 0) |
-+		  (u32)VIU_OSD_BLEND_DIN_EN(1) |
-+		  (u32)VIU_OSD_BLEND1_DIN3_BYPASS_TO_DOUT1 |
-+		  (u32)VIU_OSD_BLEND1_DOUT_BYPASS_TO_BLEND2 |
-+		  (u32)VIU_OSD_BLEND_DIN0_BYPASS_TO_DOUT0 |
-+		  (u32)VIU_OSD_BLEND_BLEN2_PREMULT_EN(1) |
-+		  (u32)VIU_OSD_BLEND_HOLD_LINES(4);
++struct meson_canvas;
++struct drm_crtc;
++struct meson_vpu_block;
++struct meson_vpu_block_state;
++struct meson_vpu_data;
++struct meson_rdma_channel;
 +
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_CTRL, val);
++#define MESON_MAX_CRTC  3
++#define MESON_MAX_PLANES  4
 +
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_DUMMY_DATA0, 0);
-+	return 0;
-+}
++#define OSD_CANVAS_NUM  2
++#define VD_CANVAS_NUM  6
 +
-+static void meson_osd_blend_enable(struct meson_vpu_block *block,
-+				   struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	meson_osd_blend_init(block, pipe_st->pipeline);
-+}
++/*
++ * One pipeline per CRTC
++ */
++struct meson_vpu_pipeline {
++	u32 pipe_index;
++	const struct meson_vpu_pipeline_desc *desc;
++	struct drm_crtc *crtc;
++	struct meson_vpu_block *blocks;
++	u32 num_blocks;
++	struct meson_rdma_channel *rdma_handle;
 +
-+static void meson_osd_blend_disable(struct meson_vpu_block *block,
-+				    struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
-+
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_CTRL, 0);
-+}
-+
-+static void meson_osd_blend_setup(struct meson_vpu_block *block,
-+				  struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
-+	struct meson_vpu_plane_info *plane_info = &pipe_st->plane_info[0];
-+	uint32_t osd_blend_din0_scope_h;
-+	uint32_t  osd_blend_din0_scope_v;
-+	uint32_t osd_blend0_size;
-+	uint32_t osd_blend1_size;
-+	u32 dst_y, dst_h;
-+
-+	if (plane_info->interlace) {
-+		dst_y = plane_info->dst_y >> 1;
-+		dst_h = plane_info->dst_h >> 1;
-+	} else {
-+		dst_y = plane_info->dst_y;
-+		dst_h = plane_info->dst_h;
-+	}
-+
-+	osd_blend_din0_scope_h = ((plane_info->dst_x + plane_info->dst_w - 1) << 16) |
-+				  plane_info->dst_x;
-+	osd_blend_din0_scope_v = ((dst_y + dst_h - 1) << 16) | dst_y;
-+
-+
-+	osd_blend0_size = (dst_h << 16) | plane_info->dst_w;
-+	osd_blend1_size = (dst_h << 16) | plane_info->dst_w;
-+
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_DIN0_SCOPE_H, osd_blend_din0_scope_h);
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_DIN0_SCOPE_V, osd_blend_din0_scope_v);
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_BLEND0_SIZE, osd_blend0_size);
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_BLEND1_SIZE, osd_blend1_size);
-+}
-+
-+/* vpp blend operation for g12a/g12b/sm1 */
-+const struct meson_vpu_block_ops meson_osd_blend_ops = {
-+	.init_block = meson_osd_blend_init,
-+	.enable_block = meson_osd_blend_enable,
-+	.disable_block = meson_osd_blend_disable,
-+	.setup_block = meson_osd_blend_setup,
++	struct meson_canvas *canvas;
++	u8 canvas_osd[OSD_CANVAS_NUM];
++	u8 canvas_vd[VD_CANVAS_NUM];
++	u8 osd_front_idx;
++	u8 front_idx;
 +};
++
++/*
++ * One pipeline_state per atomic commit
++ */
++/*
++ * meson vpu plane info
++ */
++struct meson_vpu_plane_info {
++	struct drm_framebuffer *fb;
++	u32 format;
++	u64 phy_addr;
++	u32 src_x;
++	u32 src_y;
++	u32 src_w;
++	u32 src_h;
++
++	u32 dst_x;
++	u32 dst_y;
++	u32 dst_w;
++	u32 dst_h;
++
++	u32 fb_w;
++	u32 fb_h;
++	u32 mode_width;
++	u32 mode_height;
++	u8 global_alpha;
++	u8 pixel_blend;
++
++	u8 zorder;
++
++	bool enable;
++	bool interlace;
++};
++
++struct meson_vpu_pipeline_state {
++	struct meson_vpu_plane_info plane_info[MESON_MAX_PLANES];
++	u32 plane_mask;
++	u64 block_mask;
++	u32 updated_planes;
++	u32 disabled_planes;
++	bool committed;
++	struct meson_vpu_pipeline *pipeline;
++};
++
++/* lifecycle */
++int meson_vpu_pipeline_init(struct device *dev, struct meson_vpu_pipeline *pipeline,
++			    const struct meson_vpu_pipeline_desc *desc,
++			    const struct meson_vpu_data *data);
++void meson_vpu_pipeline_destroy(struct meson_vpu_pipeline *pipe);
++
++/* core ops */
++void meson_vpu_pipeline_plane_update(struct meson_vpu_pipeline_state *pipe_state,
++				     unsigned int plane_index);
++void meson_vpu_pipeline_plane_disable(struct meson_vpu_pipeline_state *pipe_state,
++				      unsigned int plane_index);
++int meson_vpu_pipeline_init_block(struct meson_vpu_pipeline *pipe);
++int meson_vpu_pipeline_atomic_check(struct meson_vpu_pipeline *pipe,
++				    struct meson_vpu_pipeline_state *pipe_state,
++				    struct drm_atomic_commit *state);
++bool meson_vpu_pipeline_format_mod_supported(struct meson_vpu_pipeline *pipe,
++					     u32 format, u64 modifier);
++void meson_vpu_pipeline_atomic_commit(struct meson_vpu_pipeline *pipe,
++				      struct meson_vpu_pipeline_state *old_state,
++				      struct meson_vpu_pipeline_state *new_state);
++
++int meson_alloc_canvases(struct meson_canvas *canvas, u8 *ids, int count);
++void meson_free_canvases(struct meson_canvas *canvas, u8 *ids, int count);
++
++#endif
 
 -- 
 2.53.0
