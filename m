@@ -2,26 +2,26 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBF0606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93035606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hP8TVi3J
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=PNK9BBeb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3DA51135FB;
-	Fri, 18 Dec 2026 11:33:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE8231135FF;
+	Fri, 18 Dec 2026 11:33:29 +0000 (UTC)
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BFF6A1135FB
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C10C1135FA
  for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:33:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
  s=smtp-int; t=1797593699;
- bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
+ bh=VL88yTFC1caL5WRrEtfqrgjGT/YK4/ZNnMQK0lbSTmQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=hP8TVi3JGE7NxT6lePVJNWVptfOdALU7mzJdkNh5Q7N53JxOI7cTMrDAgF2r2wHiQ
- z1qruFGM6enh6c8fu98A+vxSdP+B49NkQbrn80PSwW+zewmk7WfuSBKxt+IaFMr2ZE
- RM6ADuQKz/WqivMWJZwl+tgW9BqWpOQB5xoL5OupnINnACxchDiFvilc0pv1pcnqGa
- O419kd6+4A84VmECMvRg8INGsdL07TBIp771OQNJzd5SNfcWGcRrjyrGC2z23l8cIq
- uFmm6e/IHFjL/pF6Xs4ol5JZCHLYpsQU20SWtRLLP3wR2XoKYaU5y1+KFUQOZOMNLf
- LifksVXLCKB9A==
+ b=PNK9BBebEDe6YeJyjx6K4SdT1aYfe8E98WJ1Mozzh5c8VzXJNRanPlUkb8mXp4hyv
+ B7b6C3U6cUrZsa3XB6s5Fs6yDUTvMuaUnMDw5TFOIR1xu1S8V+OPEu4xUfN/UCTYjW
+ 0lpnxwooHsgxW6W5Wonle+POUZMOgoOv5Ao2Si2upbM7NUCiMRPFihGG8uQffUgr38
+ M5vFbs7ck4uhh0Ka3kIK1is9qhX1wzfWtVKvazoUCFHS9y2dWkkwmBjzmUMi75ZdNQ
+ iu2BFUXshq9xb2/aqdgVYBzHsCoP4WJibIDeSMq0aAOciMIfybA6u+B5YWUCLU4zMZ
+ L0oV1Vie6iO7Q==
 From: Cunyuan Liu <cunyuan.liu@cixtech.com>
 To: boris.brezillon@collabora.com, steven.price@arm.com, liviu.dudau@arm.com,
  robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
@@ -34,9 +34,9 @@ Cc: akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
  cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com,
  cunyuan.liu@cixtech.com
-Subject: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
-Date: Fri, 18 Dec 2026 19:32:45 +0800
-Message-ID: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
+Subject: [PATCH v6 4/5] drm/panthor: Add CIX Sky1 compatible
+Date: Fri, 18 Dec 2026 19:32:44 +0800
+Message-ID: <20261218113245.3008548-5-cunyuan.liu@cixtech.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
 References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
@@ -62,59 +62,46 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
-external reset and GPU power domain.
+Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
+cix,sky1-mali compatible string.
 
-Keep the node disabled in the SoC file and enable it on Orion O6.
+Set devfreq_disabled because Sky1 SCMI firmware performance levels also
+encode shader-core counts and are not mapped to Panthor OPPs yet.
+
+Set sysc_never_alloc because devices on the Sky1 MMHUB bus cannot
+access the system-level cache, so GPU accesses must not allocate into
+the system-level cache while keeping GPU L2 caching.
 
 Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 ---
- arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
- arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
- 2 files changed, 20 insertions(+)
+ drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-index e39c87774c12..853c9c6f202c 100644
---- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-+++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-@@ -52,6 +52,10 @@ &fch_gpio3 {
- 	status = "okay";
- };
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index 94320799d5d7..d623cdbd515c 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
  
-+&gpu {
-+	status = "okay";
+ ATTRIBUTE_GROUPS(panthor);
+ 
++static const struct panthor_soc_data soc_data_cix_sky1 = {
++	.devfreq_disabled = true,
++	.sysc_never_alloc = true,
 +};
 +
- &iomuxc {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_hog>;
-diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
-index 0a820f45feb9..d5d347964ad7 100644
---- a/arch/arm64/boot/dts/cix/sky1.dtsi
-+++ b/arch/arm64/boot/dts/cix/sky1.dtsi
-@@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
- 			};
- 		};
+ static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
+ 	.asn_hash_enable = true,
+ 	.asn_hash = { 0xb, 0xe, 0x0, },
+@@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
+ };
  
-+		gpu: gpu@15010000 {
-+			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
-+			reg = <0x0 0x15010000 0x0 0x480000>;
-+			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-+			interrupt-names = "job", "mmu", "gpu";
-+			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-+				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-+			clock-names = "core", "stacks";
-+			resets = <&s5_syscon SKY1_GPU_RESET_N>;
-+			power-domains = <&smc_devpd SKY1_PD_GPU>;
-+
-+			status = "disabled";
-+		};
-+
- 		s5_syscon: syscon@16000000 {
- 			compatible = "cix,sky1-s5-system-control", "syscon";
- 			reg = <0x0 0x16000000 0x0 0x1000>;
+ static const struct of_device_id dt_match[] = {
++	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
+ 	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
+ 	{ .compatible = "rockchip,rk3588-mali" },
+ 	{ .compatible = "arm,mali-valhall-csf" },
 -- 
 2.53.0
 
