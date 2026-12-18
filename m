@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B4B606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF32606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:29:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCiMHjgt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1/YSxhE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E70FD113B8D;
-	Fri, 18 Dec 2026 23:29:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3AC75113B8D
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:29:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E9DD113B8E;
+	Fri, 18 Dec 2026 23:29:45 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B315113B8E
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:29:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7B35B61C91;
- Fri, 18 Dec 2026 23:29:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D494B1F000DA;
- Fri, 18 Dec 2026 23:29:32 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2A752410DC;
+ Fri, 18 Dec 2026 23:29:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8751F000DB;
+ Fri, 18 Dec 2026 23:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797636573;
- bh=c022L06p5+lWFglA0ldJ7CorTTnip/k3dAh80B2WHlU=;
+ s=k20260515; t=1797636579;
+ bh=2FHMA33dU6ykchIxrVYQJl0Sb5cKrp8Rcdm/SP7uy8A=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZCiMHjgtc6RLrhnuVz6MsQIEQUjcymIjg4Jndf1+Ygx1x61wJeyevYSCTCOW8Wr1Z
- GvHsl23MupBpGip6N1DD16Tw4yJX1cdJPgWTQOhsKhJgFF9jurvynjifPVDocLMib8
- wR+M02wg7ViWGEusNoubCbGc10DYlKlgkTmDYUYMyNxJmuGyJ+K1sY6SqqZHgyzc4+
- 9WI1kZeTLWEZpkXR/hB95Y+5nxII5/9K0E6iibcZ/Hch51J1WCtE9crkprd2M0N9LE
- fAb61+rSRN4+xh4gLnmtet8pF82x+5zcg74baqllvAZblg4oyLG2l4+gSv/FclxZui
- 2WoqkH4vnXEkQ==
-Message-ID: <sashiko-outbox-278786@kernel.org>
+ b=k1/YSxhEW+QBncVtYm+4tc0F0Fr79myeCKYbx4mVJQclBpPz3j7PUeBHHF+gnFwIq
+ UTPsbWxou3PHSYV98rHcSmG3b/7H+ysWLZXEx1D7gmh0SzJtNm+DYWI9aRITFdAsPF
+ nMrf6Xwq6+WQohKQxcAnjJ2c7T3Z8Im836oWjqXLWrpSRqvSS3ZIPnrgxyCoh4bkge
+ NDAJoPj/D9+HXgLlHqr+4X9dAKbY2yEpfvLEG7dJZ38u46swFxdEuNjdZNa3/QtilX
+ nSLDvfNiWT8+zPTQp3ua0yGd9f4C3Zvj7U0qgdQ0FEm+eCxlQZeKsQiHwLXViI15ua
+ 4XgYEZECb24Ow==
+Message-ID: <sashiko-outbox-278787@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 14/70] pmdomain: core: don't translate a dropped
- vote to the parent
+Subject: Re: [PATCH v16 19/70] pmdomain: qcom: cpr: Move common functions to
+ new file
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-14-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-19-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-14-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-19-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:29:32 +0000
+Date: Fri, 18 Dec 2026 23:29:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,93 +64,126 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] pmdomain: unratelimited dev_err() spam on pstate 0 without OPP
-  table
-- [Medium] pmdomain: pstate 0 OPP lookup skips disabled OPPs and
-  validation checks
-- [Medium] pmdomain: pstate 0 triggers global opp_table_lock and O(N)
-  table walk
+- [Low] pmdomain: qcom: cpr: cpr_populate_fuse_common() mutates static
+  fdata in place
+- [Low] pmdomain: qcom: cpr-common.h lacks header include guards
+- [Low] pmdomain: qcom: cpr-common.h references private struct cpr_desc
 --
 
-commit b767798a8c864a1f335c57543b0fead3836d8306
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 7c3e4f50e9ba524af29cad577e55a00b8bfa4116
+Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.or=
+g>
 
-pmdomain: core: don't translate a dropped vote to the parent
+pmdomain: qcom: cpr: Move common functions to new file
 
-This commit short-circuits genpd_xlate_performance_state() to return 0
-when pstate is 0 and no level-0 OPP is found on the subdomain.
+This commit extracts shared CPR helper functions and data structures from
+cpr.c into cpr-common.c and cpr-common.h in preparation for CPRv3, CPRv4,
+and CPR-Hardened drivers.
 
-> diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-> index 9c362b4faa430..0545d5c68e1d1 100644
-> --- a/drivers/pmdomain/core.c
-> +++ b/drivers/pmdomain/core.c
-> @@ -453,6 +453,15 @@ static int genpd_xlate_performance_state(struct gene=
-ric_pm_domain *genpd,
->  	if (!parent->set_performance_state)
->  		return pstate;
-> =20
-> +	/* Without an OPP at level 0, state 0 is no vote on the parent either */
-> +	if (!pstate) {
-> +		struct dev_pm_opp *opp __free(put_opp) =3D
-> +			dev_pm_opp_find_level_exact(&genpd->dev, 0);
+> diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/c=
+pr-common.c
+> new file mode 100644
+> index 0000000000000..d10cfc8cf56ff
+> --- /dev/null
+> +++ b/drivers/pmdomain/qcom/cpr-common.c
+
+[ ... ]
+
+> +int cpr_populate_fuse_common(struct device *dev,
+> +			     struct fuse_corner_data *fdata,
+> +			     const struct cpr_fuse *cpr_fuse,
+> +			     struct fuse_corner *fuse_corner,
+> +			     int step_volt, int init_v_width,
+> +			     int init_v_step)
+> +{
+
+[ ... ]
+
+> +	fdata->min_uV =3D roundup(fdata->min_uV, step_volt);
+> +	fdata->max_uV =3D roundup(fdata->max_uV, step_volt);
 > +
-> +		if (IS_ERR(opp))
-> +			return 0;
-> +	}
+> +	fuse_corner->min_uV =3D fdata->min_uV;
+> +	fuse_corner->max_uV =3D fdata->max_uV;
+
+[Severity: Low]
+Does cpr_populate_fuse_common() need to modify fdata->min_uV and
+fdata->max_uV in place?
+
+cpr_fuse_corner_init() passes pointers into the static
+qcs404_cpr_desc.cpr_fuses.fuse_corner_data array without locking, so
+concurrent probes perform unsynchronized writes to shared descriptor data.
+
+Keeping fdata non-const is also inconsistent with cpr_calculate_scaling()
+and cpr_interpolate(), which both take const struct fuse_corner_data *.
+Assigning the rounded values directly into fuse_corner->min_uV and
+fuse_corner->max_uV would let fdata be const.
+
+[ ... ]
+
+> diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/c=
+pr-common.h
+> new file mode 100644
+> index 0000000000000..5cdfc6e803364
+> --- /dev/null
+> +++ b/drivers/pmdomain/qcom/cpr-common.h
+> @@ -0,0 +1,103 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
 > +
->  	return dev_pm_opp_xlate_performance_state(genpd->opp_table,
->  						  parent->opp_table,
->  						  pstate);
+> +#include <linux/clk.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm_opp.h>
+> +#include <linux/regulator/consumer.h>
+> +
+> +enum voltage_change_dir {
 
-[Severity: High]
-Will this flood dmesg with unratelimited dev_err() messages on subdomains
-that have no OPP table?
+[Severity: Low]
+Should cpr-common.h have #ifndef/#define/#endif include guards?  Without
+them, including the header more than once in a translation unit causes
+redefinition errors for enum voltage_change_dir and the struct definitions.
 
-Pass-through subdomains without set_performance_state, such as Qualcomm
-GDSCs under rpmhpd, never register an OPP table on &genpd->dev and leave
-genpd->opp_table NULL.
+[ ... ]
 
-When a consumer drops its vote via genpd_runtime_suspend() ->
-genpd_drop_performance_state(), dev_pm_opp_find_level_exact() reaches
-_find_key(), which logs "OPP table not found (-ENODEV)" via dev_err() on
-every drop.
+> +struct fuse_corner {
+> +	int min_uV;
+> +	int max_uV;
+> +	int uV;
+> +	int quot;
+> +	int step_quot;
+> +	const struct reg_sequence *accs;
+> +	int num_accs;
+> +	unsigned long max_freq;
+> +	u8 ring_osc_idx;
+> +};
 
-Handling if (!pstate) return 0 after the opp_list scan in
-dev_pm_opp_xlate_performance_state() (where commit a5663c9b1e31 ("opp:
-Allow opp-level to be set to 0") removed the !pstate check) would fix the
-OPP core contract directly and keep the !src_table fast path intact.
+[ ... ]
 
-[Severity: Medium]
-Can returning 0 on IS_ERR(opp) here silently drop parent votes for an
-unavailable level-0 OPP?
+> +struct acc_desc {
+> +	unsigned int	enable_reg;
+> +	u32		enable_mask;
+> +
+> +	const struct reg_sequence	*config;
+> +	const struct reg_sequence	*settings;
+> +	int			num_regs_per_fuse;
+> +};
+> +
+> +struct cpr_acc_desc {
+> +	const struct cpr_desc *cpr_desc;
+> +	const struct acc_desc *acc_desc;
+> +};
 
-dev_pm_opp_find_level_exact() filters on temp_opp->available =3D=3D true and
-returns -ERANGE when a level-0 OPP is marked unavailable, whereas
-dev_pm_opp_xlate_performance_state() matches opp->level regardless of
-opp->available.
+[Severity: Low]
+Should struct cpr_acc_desc stay private to cpr.c rather than living in
+cpr-common.h?
 
-Short-circuiting here also skips the is_genpd, lazy_linking_pending()
-(-EBUSY), and required_opp_tables checks in
-dev_pm_opp_xlate_performance_state().
+struct cpr_desc remains private to cpr.c and is never declared in
+cpr-common.h or used in cpr-common.c.  When other CPR drivers include
+cpr-common.h and define their own incompatible struct cpr_desc layouts,
+sharing struct cpr_acc_desc risks LTO and BTF type-deduplication conflicts.
 
-With CONFIG_PM_OPP disabled, dev_pm_opp_find_level_exact() returns
-ERR_PTR(-EOPNOTSUPP), so pstate 0 now returns 0 while non-zero states
-still return -EOPNOTSUPP.
-
-[Severity: Medium]
-Does calling dev_pm_opp_find_level_exact(&genpd->dev, 0) on every drop to
-pstate 0 introduce global lock contention on runtime PM suspend paths?
-
-Previously genpd_xlate_performance_state() used the cached
-genpd->opp_table directly, returning locklessly when NULL.  Now
-_find_opp_table() takes the global opp_table_lock and walks all
-opp_tables, acquiring each opp_table->lock along the way.
-
-On pass-through subdomains with genpd->opp_table =3D=3D NULL, every
-genpd_runtime_suspend() -> genpd_drop_performance_state() now scans all
-OPP tables in the system and contends with concurrent cpufreq or devfreq
-transitions.  When a level-0 OPP exists, this also scans opp_list twice.
+Separately, struct fuse_corner and struct acc_desc reference const struct
+reg_sequence * without including linux/regmap.h or forward-declaring
+struct reg_sequence.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D14
+16-0-34de6f321794@oss.qualcomm.com?part=3D19
