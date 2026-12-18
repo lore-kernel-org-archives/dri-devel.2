@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34C8606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B23606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJvgYDZF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgPyuKnQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 458AF112FD8;
-	Fri, 18 Dec 2026 08:42:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0AD7210E3DA;
+	Fri, 18 Dec 2026 08:42:48 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E3AD910E3DA
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 68F1210E338
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 65AFA62234;
- Fri, 18 Dec 2026 08:42:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957FF1F000E8;
- Fri, 18 Dec 2026 08:42:26 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E009A605D2;
+ Fri, 18 Dec 2026 08:42:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4871F000DA;
+ Fri, 18 Dec 2026 08:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583347;
- bh=L0r66PPJjamy49B+5ABA/C7lxJdVnbIcLXGdrh69Px0=;
+ s=k20260515; t=1797583359;
+ bh=3u2iq+Obems9PiVNeUZr5zhmkzNXns6aQVXIxTcwnzw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=aJvgYDZF/hYbL22EOCq6ULCDBTsldWmT6xr5em5HTtr6ebeScyJ9hBYLTZhsxLle3
- koELqdVEgBnonmn0x49MBb+H1F+T3mok4W+8uiq2OccN4PzYUtXDkZ25f/eVH30QKL
- sydfKxX/OVlvklN3rV4uQUOlNG9P2renNswxcgfyoBkBtHdC8bif15Rjgikv381yOb
- jr02/1XCwJqcV5YINP5RWohK6ZE1TT4rMdaq57BRmblwJRKH/Xmhm4WaTwBsRM4V5v
- FdK0XEBa1jJqXqt9ZtEPEXy58T+MBdykMbTtOD4k/EXjxiFRl/viESv2m/pmjgEguB
- 6UVgUToZ3rrkQ==
+ b=JgPyuKnQB+SFBLPoN2LXBEr9SpRsxuiTCd3M45zIGzhs7vtg80DaHK4puXoILLUuy
+ sICI0x4DlRUPQ1n3RQUmsLCfhgjyubhHJXiYYPleTTXpe9rOjVuMcuJXSFpdyzSoxV
+ WdlOyz/JHxNMMSA2+xEbYURKKXunqy1fbEePwdnG8uGPPpQt7RjZAWdxvovjvlfvLX
+ zA5Kd5uIvT1oFHAud7FiTQim0qcrpCtWHtAIEMkh5rUGEOIX8HdqhElWSQKwL6/T+o
+ qPeYjdEQQ7dsjtjkkN8ky3LuqA1urUOSdhO+rG9ZwXSCqilL+XfHyw78dycZbV3ls/
+ y74P/pVFG3ZVg==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:41:47 +0100
-Subject: [PATCH v12 04/29] drm/atomic_sro: Create documentation
+Date: Fri, 18 Dec 2026 09:41:51 +0100
+Subject: [PATCH v12 08/29] drm/mode-config: Introduce hw_reset hook
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-4-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-8-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -48,12 +48,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3965; i=mripard@kernel.org;
- h=from:subject:message-id; bh=K5UjmZADs/XwpVN0xs3KwpAuNYUoxRAvbSsDVIj/Xcc=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH2/cc50WpnkqffUl++fLX7/7/JNfUnOP4YqY+8oRK
- usXrhCv6pjKwiDMySArpsjyRCbs9PL2xVUO9it/wMxhZQIZwsDFKQAT2S7L2HDTf/OWDaUtjJ/d
- 0y47G4svYth89NOmWO2QmGPPfRdHG3+Wa7t5b5pabfclfmHOSZ97lRir2d20t0n3Rt5Srt+5+mL
- eabHyJLk3b/g3Pp20+8YB7butb1wCA5dwOnou/rr5pNnLpZFBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5491; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=OhQSPuXWALnWIjrJGI2sWDXKnIo4l+KYazBBVcAz7RU=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH289/H+i0+zzP5835vu7v0Sun8TbHHn/UspZqw1VH
+ 1NXi7rldUxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJzHVnbFgqE6Mf9tCRu35b
+ 0I2P9spOSZ8vnc6YNz1v4YeGrVxSfqUtXOu/sDDcu5Ch8nx1psuzqYwNp92n8bl+iby3x49L+kh
+ uRPf/wqBFgg6JHB9E6steLZ5acWHBocs88T7J9R6TgqcYq80CAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -74,104 +74,131 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SRO infrastructure has grown to span multiple files and hooks
-but lacks an overview section explaining the overall design and how
-drivers should integrate with it.
+drm_mode_config_create_initial_state() tries to read out the current
+hardware state to build the initial atomic state. If state readout is
+disabled or fails, it falls back to creating pristine software state
+using the objects' atomic_create_state callbacks.
 
-Add a DOC: overview section to drm_atomic_state_readout.c describing the
-various SRO phases and how drivers wire up the callbacks.
+However, creating pristine state without resetting the hardware leaves
+the hardware and software states out of sync. drm_mode_config_reset()
+handles this by resetting the hardware through the CRTC hw_reset and
+encoder reset hooks while it creates the new states, but it always
+resets the hardware, ignores the private objects, and has no notion of
+state readout.
+
+Introduce a new hw_reset hook in drm_mode_config_funcs that only
+performs the hardware reset, without allocating any software state. Call
+it in drm_mode_config_create_initial_state() after state readout fails,
+right before falling back to drm_mode_config_create_state(). This
+separates the hardware reset from state creation, allowing drivers that
+implement state readout to share their reset logic with the fallback
+path.
 
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- Documentation/gpu/drm-kms-helpers.rst      | 17 ++++++++++++++
- drivers/gpu/drm/drm_atomic_state_readout.c | 37 ++++++++++++++++++++++++++++++
- 2 files changed, 54 insertions(+)
+ drivers/gpu/drm/drm_mode_config.c | 13 ++++++++++---
+ include/drm/drm_mode_config.h     | 37 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/gpu/drm-kms-helpers.rst b/Documentation/gpu/drm-kms-helpers.rst
-index d64f941d34f5..b75bde712faf 100644
---- a/Documentation/gpu/drm-kms-helpers.rst
-+++ b/Documentation/gpu/drm-kms-helpers.rst
-@@ -80,10 +80,27 @@ Atomic State Helper Reference
- -----------------------------
+diff --git a/drivers/gpu/drm/drm_mode_config.c b/drivers/gpu/drm/drm_mode_config.c
+index 727920b63510..aedd2b58dddd 100644
+--- a/drivers/gpu/drm/drm_mode_config.c
++++ b/drivers/gpu/drm/drm_mode_config.c
+@@ -404,20 +404,21 @@ static int drm_mode_config_create_state(struct drm_device *dev)
+  * can use this in e.g. probe to initialize their state.
+  *
+  * It creates the initial state in several steps. It first tries to
+  * read-out the initial state from the hardware for all objects if state
+  * read-out is enabled and the driver supports it. Then, if state
+- * read-out isn't supported or fails, it creates a new, pristine state
++ * read-out isn't supported or fails, it resets the hardware using
++ * &drm_mode_config_funcs.hw_reset() and creates a new, pristine state
+  * using the objects atomic_create_state callback.
+  *
+  * For historical reasons, drm_mode_config_reset() is similar, but
+  * doesn't support state read-out, and will always reset the hardware.
+  * It will also ignore all &drm_private_obj.
+  *
+  * The function holds all the modeset locks for the duration of the
+- * readout and the state creation, so drivers don't need to guarantee
+- * any kind of exclusivity themselves.
++ * readout, the hardware reset and the state creation, so drivers don't
++ * need to guarantee any kind of exclusivity themselves.
+  *
+  * Returns: 0 on success, negative error value on failure.
+  */
+ int drm_mode_config_create_initial_state(struct drm_device *dev)
+ {
+@@ -441,10 +442,16 @@ int drm_mode_config_create_initial_state(struct drm_device *dev)
+ 			drm_info(dev, "Successfully built atomic state from hardware state.\n");
+ 			goto out;
+ 		}
+ 	}
  
- .. kernel-doc:: drivers/gpu/drm/drm_atomic_state_helper.c
-    :export:
++	/* Reset the hardware first ... */
++	if (dev->mode_config.funcs &&
++	    dev->mode_config.funcs->hw_reset)
++		dev->mode_config.funcs->hw_reset(dev);
++
++	/* ... then allocate a new pristine state */
+ 	ret = drm_mode_config_create_state(dev);
  
-+.. _drm_atomic_sro:
-+
-+Atomic State Read-Out
-+---------------------
-+
-+.. kernel-doc:: drivers/gpu/drm/drm_atomic_state_readout.c
-+   :doc: overview
-+
-+Atomic State Read-Out Reference
-+--------------------------------
-+
-+.. kernel-doc:: include/drm/drm_atomic_state_readout.h
-+   :internal:
-+
-+.. kernel-doc:: drivers/gpu/drm/drm_atomic_state_readout.c
-+   :export:
-+
- GEM Atomic Helper Reference
- ---------------------------
+ out:
+ 	DRM_MODESET_LOCK_ALL_END(dev, ctx, ret);
  
- .. kernel-doc:: drivers/gpu/drm/drm_gem_atomic_helper.c
-    :doc: overview
-diff --git a/drivers/gpu/drm/drm_atomic_state_readout.c b/drivers/gpu/drm/drm_atomic_state_readout.c
-index 5a320f645287..02cb90634cfa 100644
---- a/drivers/gpu/drm/drm_atomic_state_readout.c
-+++ b/drivers/gpu/drm/drm_atomic_state_readout.c
-@@ -14,10 +14,47 @@
- #include <linux/sched/mm.h>
+diff --git a/include/drm/drm_mode_config.h b/include/drm/drm_mode_config.h
+index 721e32a56521..9bf38632cff9 100644
+--- a/include/drm/drm_mode_config.h
++++ b/include/drm/drm_mode_config.h
+@@ -108,10 +108,47 @@ struct drm_mode_config_funcs {
+ 	 * should be checked in the .mode_valid() hook for each specific object.
+ 	 */
+ 	enum drm_mode_status (*mode_valid)(struct drm_device *dev,
+ 					   const struct drm_display_mode *mode);
  
- #include "drm_internal.h"
- #include "drm_crtc_internal.h"
- 
-+/**
-+ * DOC: overview
-+ *
-+ * The atomic State Read-Out (SRO) infrastructure allows drivers to
-+ * initialize the KMS atomic state from the hardware state left by the
-+ * firmware at boot, rather than programming a new state. This enables
-+ * flicker-free boot (also called "fastboot" by i915): if the
-+ * firmware already configured the display, the first userspace
-+ * modeset can be skipped when the requested mode matches.
-+ *
-+ * The SRO lifecycle has two phases. The first phase is the readout
-+ * itself: at driver initialization time, each KMS object (CRTCs,
-+ * planes, connectors, bridges, private objects) has its
-+ * atomic_sro_readout_state hook called to populate a
-+ * &struct drm_atomic_sro_state from hardware registers.
-+ *
-+ * The hardware may have been programmed with a configuration that
-+ * the driver doesn't support. The readout hooks are then expected
-+ * to return a negative error code, and the state initialization
-+ * will fall back to the regular path.
-+ *
-+ * The second phase is the installation. Once all states have been read
-+ * out, &drm_mode_config_helper_funcs.atomic_sro_install_state walks
-+ * through the &struct drm_atomic_sro_state and assigns each readout
-+ * state as the object's current state. Before doing so, it calls the
-+ * optional atomic_sro_install_state hook on each object. This gives
-+ * drivers a chance to acquire the resources needed to keep the hardware
-+ * state active, such as power domains, clocks, or interrupts. This hook
-+ * cannot fail.
-+ *
-+ * Drivers integrate with SRO by implementing the readout hooks in their
-+ * object funcs vtables and setting the
-+ * &drm_mode_config_funcs.atomic_sro_readout_state,
-+ * &drm_mode_config_helper_funcs.atomic_sro_install_state, and
-+ * &drm_mode_config_helper_funcs.atomic_sro_build_state callbacks.
-+ */
++	/**
++	 * @hw_reset:
++	 *
++	 * Optional hook for device-specific hardware reset.
++	 *
++	 * Unlike drm_mode_config_reset(), which creates new software
++	 * state for every object and resets the hardware through the
++	 * &drm_crtc_helper_funcs.hw_reset and &drm_encoder_funcs.reset
++	 * hooks along the way, this hook only resets the hardware to a
++	 * known good state without touching the software state at all.
++	 *
++	 * This hook is called by
++	 * drm_mode_config_create_initial_state() when the hardware
++	 * state readout (atomic_sro_readout_state) is not supported
++	 * or fails. The call sequence is:
++	 *
++	 * 1. Try atomic_sro_readout_state() to read the hardware state
++	 * 2. If that fails, call hw_reset() to put the hardware in a
++	 *    known state
++	 * 3. Create pristine software state via atomic_create_state
++	 *    callbacks
++	 *
++	 * Drivers that need a hardware reset before their initial
++	 * state is created should implement this hook, whether they
++	 * implement state readout or not.
++	 *
++	 * This hook is optional. If not provided, the fallback path
++	 * will create software state without resetting the hardware
++	 * first.
++	 *
++	 * It is called with all the modeset locks held, so it must
++	 * not take any of them, nor &drm_mode_config.mutex. It is
++	 * also called before the software state is created, so it
++	 * can't rely on the state of the objects.
++	 */
++	void (*hw_reset)(struct drm_device *dev);
 +
- unsigned int drm_atomic_sro_status = DRM_ATOMIC_SRO_ENABLED;
- EXPORT_SYMBOL(drm_atomic_sro_status);
- 
- static int drm_atomic_sro_status_set(const char *val,
- 				     const struct kernel_param *kp)
+ 	/**
+ 	 * @atomic_check:
+ 	 *
+ 	 * This is the only hook to validate an atomic modeset update. This
+ 	 * function must reject any modeset and state changes which the hardware
 
 -- 
 2.56.1
