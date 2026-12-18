@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6522606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53AE606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+iPwMm6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVWbf+mf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5461710F0DE;
-	Fri, 18 Dec 2026 10:35:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3BAAE10E0D4;
+	Fri, 18 Dec 2026 10:37:21 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5FBF210F0DE
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:35:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC09D10E0D4
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:37:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 14F1B43CB9;
- Fri, 18 Dec 2026 10:35:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97B61F000D9;
- Fri, 18 Dec 2026 10:35:45 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 909BA41A45
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:37:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601D91F000D9;
+ Fri, 18 Dec 2026 10:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797590146;
- bh=H9XH/MHW3/hICuld4C+RX2DMwN157joqnAHMuuC4Lp8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=I+iPwMm6dk2O0L/LvL5RNHIiM+nMzhrDBNZpcw/WRE5ieOQGfjMxGDx0WH8OOXmvB
- swuwXJhYQE2XXDjp2vJniS2eSYVA5comWstwQ24tJaxFkvqhoveqF/zHe+vhpDFUeo
- jqg8yYu0WCQzuOI1+gMFbyTIa5supvuV+c00UHz1o43YvuA4XnFUfKxi7CxNtl3hZj
- QL4MEsc19KCnwvX5VtwR4DZnZCWHi/OYp2KdR+zliKg2PlkUs5CFJDmsnLLlGyitVY
- tjKqydP3LWei6eUXkjf2UpAdTplq/bEmDSf6vzHyw1dPv7Wn5gvUPYMuJRHYR3/tN4
- e+na9Idh568Cg==
-Message-ID: <sashiko-outbox-277333@kernel.org>
+ s=k20260515; t=1797590234;
+ bh=joBi8usGt06E4usFnOvKOtOqya8q11aS864wpe46Ijw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fVWbf+mfP4dLgidekLraDsTetbJ5vg5CiiZkdyN+0p8GzgMRlsEpBuJkBb58yzQMj
+ Y+EkfDZCGWdpS4ohZ12ktV9VNzYM7MlpHvotSVy/TZMJKwJISNrylJUcL23X0iRrZi
+ YnKjeU8Tehto+CxJa0AH2HsxW5+TTl/4MeIJ5RZZryzUk71tm+Hd05i8Wtdh4jRD3+
+ 90oLCTqnl3QQNUNZS/RY0fqXCcB7czr8TvLmAOcioo9kd8zJm949rrntyU9CElv3FF
+ 4DAiN4IqRSRuICtmDMItWGJwvh1kF9aVSx6N9eZb9htqph/j5/a7ra0q92omBfwZ7l
+ SPDNcUPLHdWVQ==
+Message-ID: <sashiko-outbox-277337@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on reboot
-To: "Jialin Yang" <zeshimengxin71453@gmail.com>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
-References: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
- <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+Subject: Re: [PATCH v15 7/9] drm/msm/dpu1: Carry the mixers over to created
+ CRTC states
+To: "Maxime Ripard" <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218-drm-reset-state-flag-v15-7-3e176d137240@kernel.org>
+References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
+ <20261218-drm-reset-state-flag-v15-7-3e176d137240@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:35:45 +0000
+Date: Fri, 18 Dec 2026 10:37:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,198 +53,205 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] misc: fastrpc: reboot notifier revokes active SDSP reserved
-  memory
-- [High] misc: fastrpc: probe fails on non-power-of-2 shared-dma-pool
-  regions
-- [High] misc: fastrpc: probe exhausts SDSP CMA pool used by non-SMMU
-  RPCs
-- [Medium] misc: fastrpc: audio_init_mem race/reset breaks reboot heap
-  safety
-- [Medium] misc: fastrpc: fastrpc_init_create_static_process() lacks
-  ADSP check
-- [Low] misc: fastrpc: unlocked read of remote_heap fields races with
-  release
+- [High] drm/msm/dpu1: NULL deref in dpu_crtc_atomic_check() for planes
+  outside commit
+- [High] drm/msm/dpu1: DSPP PCC/GC left enabled when created state
+  clears color mgmt
+- [Medium] drm/msm/dpu1: data race reading plane_fetch_bw and plane_clk
+  in atomic check
+- [Medium] drm/msm/dpu1: data race reading crc_frame_skip_count in
+  atomic check
+- [Low] drm/msm/dpu1: commit message omits CRC and plane perf carry-over
+  changes
 --
 
-commit 3a1b6da6409198948c11d27542697e085e68eae0
-Author: Jialin Yang <zeshimengxin71453@gmail.com>
+commit 5b3d9241c1159e717ae51f1205d7025ab392ccec
+Author: Maxime Ripard <mripard@kernel.org>
 
-misc: fastrpc: release unused remote heap on reboot
-
-This commit registers a reboot notifier for channels with a cached
-remote heap so that an unused Audio PD reserved-memory region is
-returned to the HLOS and freed before a warm reset.  It also rechecks
-the cached heap under cctx->lock in fastrpc_init_create_static_process().
-
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index 65ab9b8fcd777..2f1a797068c44 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
-
-[ ... ]
-
-> @@ -1623,6 +1625,11 @@ static int fastrpc_init_create_static_process(stru=
-ct fastrpc_user *fl,
->  	 * initialized memory pool.
->  	 */
->  	spin_lock_irqsave(&cctx->lock, flags);
-> +	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-> +		spin_unlock_irqrestore(&cctx->lock, flags);
-> +		err =3D -ENOMEM;
-> +		goto err_invoke;
-> +	}
->  	if (!cctx->audio_init_mem) {
->  		pages[0].addr =3D cctx->remote_heap_addr;
->  		pages[0].size =3D cctx->remote_heap_size;
-
-[Severity: Medium]
-Should fastrpc_init_create_static_process() also verify
-cctx->domain_id =3D=3D ADSP_DOMAIN_ID?
-
-Previously, fastrpc_init_reserved_mem() only cached remote_heap_addr and
-remote_heap_size for ADSP_DOMAIN_ID, which implicitly rejected this ioctl
-on SDSP channels.  Since commit "misc: fastrpc: allocate reserved DMA
-pool before SCM assign" started caching those fields for SDSP_DOMAIN_ID
-as well, userspace on /dev/fastrpc-sdsp can now invoke
-FASTRPC_IOCTL_INIT_CREATE_STATIC, pass the SDSP reserved pool in an
-ADSP-only RPC, and mutate cctx->audio_init_mem.
+> drm/msm/dpu1: Carry the mixers over to created CRTC states
+>
+> drm_atomic_commit_fill_with_defaults() builds its commits out of
+> states created through atomic_create_state() instead of duplicating
+> the current state. A created CRTC state comes with no mixers, while a
+> duplicated state carries the ones currently assigned, since the
+> duplication copies the whole state.
+>
+> dpu_crtc_atomic_check() only goes through dpu_crtc_assign_resources()
+> when the mode, the connectors or the color management properties
+> changed, so a CRTC that keeps its configuration with a created state
+> runs with no mixers at all.
+>
+> Copy the mixers of the current state over when the new state has
+> none, like a duplicated state would have carried them. This is a
+> no-op for duplicated states, which already have them.
+>
+> Only do so for a CRTC that stays enabled. dpu_crtc_assign_resources()
+> returns right after dpu_rm_release() for a disabled one, leaving the
+> mixers it just released behind in the state it was given, and those
+> must not be handed over to a new state where the consumers that don't
+> check the CRTC enablement could reach hardware reassigned since.
+>
+> Signed-off-by: Maxime Ripard <mripard@kernel.org>
 
 [Severity: Low]
-Does the initial check at the top of fastrpc_init_create_static_process()
-still have a data race with fastrpc_release_reserved_mem()?
+Should the commit message also describe the CRC state and plane performance
+carry-over changes, or should those be split into separate patches?  The
+subject and body only mention CRTC mixers, while the diff also copies
+crc_source, crc_frame_skip_count, plane_fetch_bw, and plane_clk.
 
-This hunk adds a locked recheck under cctx->lock, but the earlier check
-reads cctx->remote_heap_addr and cctx->remote_heap_size without holding
-cctx->lock while fastrpc_release_reserved_mem() concurrently zeroes them
-during reboot or rpmsg removal.  Dropping the unlocked check or guarding
-it with cctx->lock would avoid KCSAN warnings and torn 64-bit reads on
-32-bit architectures.
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/m=
+sm/disp/dpu1/dpu_crtc.c
+> index 77a2d1f6700d0..121581a19458a 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> @@ -1526,20 +1526,60 @@ static int dpu_crtc_atomic_check(struct drm_crtc =
+*crtc,
 
 [ ... ]
 
-> @@ -2635,6 +2643,10 @@ static void fastrpc_release_reserved_mem(struct fa=
-strpc_channel_ctx *cctx,
->  	u64 size;
-> =20
->  	spin_lock_irqsave(&cctx->lock, flags);
-> +	if (skip_if_used && cctx->audio_init_mem) {
-> +		spin_unlock_irqrestore(&cctx->lock, flags);
-> +		return;
-> +	}
->  	addr =3D cctx->remote_heap_addr;
->  	size =3D cctx->remote_heap_size;
->  	cookie =3D cctx->remote_heap_cookie;
+> +	/*
+> +	 * The CRC source is set on the current state by
+> +	 * dpu_crtc_set_crc_source(), and a duplicated state carries it
+> +	 * over, along with the vblank reference taken for it. A state
+> +	 * created through atomic_create_state() comes with
+> +	 * DPU_CRTC_CRC_SOURCE_NONE, which would stall an ongoing capture
+> +	 * and leak that reference when the capture gets closed, so carry
+> +	 * them over too.
+> +	 */
+> +	cstate->crc_source =3D old_cstate->crc_source;
+> +	cstate->crc_frame_skip_count =3D old_cstate->crc_frame_skip_count;
 
 [Severity: Medium]
-Is cctx->audio_init_mem a reliable indicator that the DSP never received
-the remote heap?
+Can this plain read of old_cstate->crc_frame_skip_count race with the
+vblank interrupt handler?
 
-fastrpc_init_create_static_process() sets cctx->audio_init_mem =3D true
-before calling fastrpc_internal_invoke(), and its err_invoke path
-unconditionally resets cctx->audio_init_mem =3D false on any error.  If
-fastrpc_invoke_send() already delivered remote_heap_addr to the DSP and
-fastrpc_wait_for_response() then returns -ETIMEDOUT, a later reboot sees
-audio_init_mem =3D=3D false and revokes XPU permissions and frees pages the
-live Audio PD may already own.
+dpu_crtc_atomic_check() runs in process context with IRQs enabled and only
+holds crtc->mutex, while dpu_encoder_vblank_callback() runs in hardirq
+context holding only dpu_enc->enc_spinlock and increments
+crc_frame_skip_count on the live crtc->state whenever it is less than 2:
 
-In the opposite direction, a concurrent reboot can observe the
-optimistic audio_init_mem =3D true before a pre-send invoke failure:
+CPU0                              CPU1 (<hardirq>)
+dpu_crtc_atomic_check()
+  cstate->crc_frame_skip_count =3D
+    old_cstate->crc_frame_skip_count
+                                  dpu_encoder_vblank_callback()
+                                    ... -> dpu_crtc_get_crc()
+                                      crtc_state->crc_frame_skip_count++
+                                      <-- data race / lost increment
+drm_atomic_helper_swap_state()
+  crtc->state =3D cstate
 
-CPU0                                  CPU1
-fastrpc_init_create_static_process()
-  cctx->audio_init_mem =3D true
-  spin_unlock_irqrestore(&cctx->lock)
-                                      fastrpc_reboot_notify()
-                                        fastrpc_release_reserved_mem()
-                                          sees audio_init_mem =3D=3D true
-                                          returns without releasing  <--
-  fastrpc_internal_invoke() fails
-  cctx->audio_init_mem =3D false
+Besides the data race, snapshotting crc_frame_skip_count before
+drm_atomic_helper_swap_state() overwrites any vblank increments that occur
+in between, which can drop extra CRC frames or stall capture under
+back-to-back commits.
 
-That leaves the unused XPU-protected region behind across a warm reset.
-
-[ ... ]
-
-> @@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct fa=
-strpc_channel_ctx *cctx,
-
-[ ... ]
-
->  static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
->  				     struct device *rdev, u32 domain_id,
->  				     bool has_dma_pool)
+>  	/* don't reallocate resources if only ACTIVE has beeen changed */
+>  	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
+>  	    crtc_state->color_mgmt_changed) {
+>  		rc =3D dpu_crtc_assign_resources(crtc, crtc_state);
+>  		if (rc < 0)
+>  			return rc;
+> +	} else if (crtc_state->enable && !cstate->num_mixers) {
 
 [Severity: High]
-Does fastrpc_init_reserved_mem() from commit "misc: fastrpc: allocate
-reserved DMA pool before SCM assign" break probe on non-power-of-2
-shared-dma-pool no-map regions?
+Does this leave DSPP PCC and gamma LUT blocks enabled when a created state
+resets color management?
 
-On platforms like arch/arm64/boot/dts/qcom/sm8750.dtsi,
-adsp_rpc_remote_heap_mem is a 12 MiB (0xc00000) shared-dma-pool with
-no-map.  devm_of_reserved_mem_device_init() succeeds on such regions via
-rmem_dma_ops, so has_dma_pool becomes true and dma_alloc_attrs() calls
-__dma_alloc_from_coherent(), which rounds 12 MiB up with get_order() to
-16 MiB (4096 pages) against a 3072-page bitmap and always fails with
--ENOMEM.
+When drm_atomic_commit_fill_with_defaults() clears ctm and gamma_lut, it
+sets color_mgmt_changed =3D true, so execution takes the
+dpu_crtc_assign_resources() branch instead of carrying hw_dspp over.
+Because both ctm and gamma_lut are NULL, topology.num_dspp is 0 and
+cstate->mixers[i].hw_dspp stays NULL on a zero-initialized created state
+(unlike a duplicated state, which retained the old pointer).
 
-[Severity: High]
-Does allocating the entire reserved region in fastrpc_init_reserved_mem()
-from commit "misc: fastrpc: allocate reserved DMA pool before SCM assign"
-exhaust the SDSP CMA pool used by non-SMMU RPCs?
-
-On arch/arm64/boot/dts/qcom/sdm845.dtsi, the SDSP fastrpc node uses a
-16 MiB reusable shared-dma-pool (fastrpc_mem) for its non-SMMU
-compute-cb@0 context bank (sctx->sid =3D=3D 0).  Pinning all 16 MiB at probe
-leaves rdev->cma_area empty, so per-invoke fastrpc_remote_heap_alloc()
-calls fall back in __dma_direct_alloc_pages() to generic system RAM
-outside the SCM-assigned pool, causing DSP DMA or XPU faults.
+During commit, _dpu_crtc_setup_cp_blocks() skips any mixer where hw_dspp is
+NULL, so setup_pcc(dspp, NULL), setup_gc(dspp, NULL), and
+update_pending_flush_dspp() are never called, leaving the previous CTM or
+gamma LUT active in hardware.
 
 [ ... ]
 
-> @@ -2889,6 +2924,16 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device=
- *rpdev)
->  		goto err_depopulate;
->  	}
+> @@ -1582,6 +1622,23 @@ static int dpu_crtc_atomic_check(struct drm_crtc *=
+crtc,
+>  			continue;
 > =20
-> +	if (data->remote_heap_size) {
-> +		data->reboot_nb.notifier_call =3D fastrpc_reboot_notify;
-> +		err =3D register_reboot_notifier(&data->reboot_nb);
-> +		if (err) {
-> +			dev_err(rdev,
-> +				"failed to register reboot notifier: %d\n", err);
-> +			goto err_deregister_fdev;
-> +		}
-> +	}
+>  		dpu_pstate->needs_dirtyfb =3D needs_dirtyfb;
 > +
->  	return 0;
+> +		/*
+> +		 * The bandwidth and clock of a plane are only computed
+> +		 * when it is committed, so the performance check below
+> +		 * relies on a duplicated state carrying the ones of the
+> +		 * current state. A created plane state comes with none,
+> +		 * which would make the check see a CRTC that needs no
+> +		 * bandwidth and lower the interconnect vote at the end of
+> +		 * the commit while the planes keep being scanned out.
+> +		 */
+> +		if (!dpu_pstate->plane_fetch_bw && !dpu_pstate->plane_clk) {
+> +			struct dpu_plane_state *dpu_old_pstate =3D
+> +				to_dpu_plane_state(drm_atomic_get_old_plane_state(state, plane));
+> +
+> +			dpu_pstate->plane_fetch_bw =3D dpu_old_pstate->plane_fetch_bw;
+> +			dpu_pstate->plane_clk =3D dpu_old_pstate->plane_clk;
+> +		}
 
 [Severity: High]
-Does registering reboot_nb whenever data->remote_heap_size is non-zero
-revoke active SDSP reserved memory on every reboot or shutdown?
+Can drm_atomic_get_old_plane_state(state, plane) return NULL here and cause
+a NULL pointer dereference?
 
-fastrpc_init_reserved_mem() populates remote_heap_size for both
-ADSP_DOMAIN_ID and SDSP_DOMAIN_ID, but fastrpc_release_reserved_mem()
-only skips release when cctx->audio_init_mem is true.  On SDSP platforms
-such as arch/arm64/boot/dts/qcom/sdm845.dtsi, normal SDSP operation never
-sets audio_init_mem, and remoteproc drivers like qcom_q6v5_pas do not
-stop the DSPs during reboot notification.
+drm_atomic_crtc_state_for_each_plane_state() iterates every plane in
+crtc_state->plane_mask, falling back to the live const plane->state when a
+plane is not part of state.  For a plane absent from state (such as during
+a CRTC-only DRM_IOCTL_MODE_ATOMIC commit), drm_atomic_get_old_plane_state()
+returns NULL, and to_dpu_plane_state(NULL) evaluates to NULL.
 
-As a result, fastrpc_reboot_notify() revokes remote VMID XPU permissions
-via qcom_scm_assign_mem() and frees the CMA pool while the DSPs are still
-running, risking XPU violations, DMA corruption, or SoC hangs.
-Restricting reboot_nb registration to ADSP_DOMAIN_ID would avoid touching
-SDSP pools.
+Because dpu_plane_sspp_atomic_update() only computes plane_fetch_bw and
+plane_clk in commit_work after state swap (and zeroes them at the start of
+each update), a visible plane from a preceding nonblocking commit can have
+both fields zero while live.  A subsequent CRTC-only commit then enters
+this branch, immediately dereferences NULL dpu_old_pstate, and also casts
+away const to mutate live plane->state without holding plane->mutex.
+
+Checking that the plane is actually present in state (for example checking
+dpu_old_pstate for NULL, or doing the carry-over in
+dpu_plane_atomic_check()) would avoid both issues.
+
+[Severity: Medium]
+Even when the plane is present in state, does reading
+dpu_old_pstate->plane_fetch_bw and plane_clk here race with commit_work of
+the previous nonblocking commit?
+
+dpu_crtc_atomic_check() runs before drm_atomic_helper_swap_state() waits on
+old_plane_state->commit->hw_done, while the prior commit's
+msm_atomic_commit_tail() holds only kms->commit_lock (not crtc->mutex or
+plane->mutex) when updating those fields:
+
+CPU0 (commit N+1)                 kworker (commit N)
+                                  msm_atomic_commit_tail()
+                                    dpu_plane_sspp_atomic_update()
+                                      pstate->plane_fetch_bw =3D 0;
+                                      pstate->plane_clk =3D 0;
+dpu_crtc_atomic_check()
+  read dpu_old_pstate->plane_fetch_bw
+  <-- data race (reads 0 or partial)
+                                      for (...)
+                                        pstate->plane_fetch_bw +=3D ...
+drm_atomic_helper_swap_state()
+  wait_for_completion(...hw_done)
+
+This can copy zero or partial single-pipe values, under-voting interconnect
+bandwidth and causing display underruns, or produce torn 64-bit reads on
+32-bit ARM platforms.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-fastrpc-re=
-usable-cma-v2-0-e7a1a8d46eef@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-drm-reset-=
+state-flag-v15-0-3e176d137240@kernel.org?part=3D7
