@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6355606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DECC606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SINNIflb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5EoDQ9r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E2DE113720;
-	Fri, 18 Dec 2026 14:14:30 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41B60113720
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:14:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9518113742;
+	Fri, 18 Dec 2026 14:16:41 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 470FC11372C
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:16:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AD02461F09;
- Fri, 18 Dec 2026 14:14:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249551F000DB;
- Fri, 18 Dec 2026 14:14:22 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0C09A44759;
+ Fri, 18 Dec 2026 14:16:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E681F000DB;
+ Fri, 18 Dec 2026 14:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797603262;
- bh=w+WZLgqXNoALk+qJUyuuKZj8JF3t0rHDPUUP6EmwdY8=;
+ s=k20260515; t=1797603394;
+ bh=kAv5ennMYnJQosO2aWYWOAecys23BzL4b3tMg1XqWeY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=SINNIflbX6P6+x/kRPKtruLPJ9nEpakTjRph8t57K8fpEpZp0fLFIrFra64a9bIFS
- nD+L7+HICxNa9CpkLEYXugcDiUGG4074VJxLLwtr0R5EnIZ932Z7baMS7WFSZJK/G+
- 8EwY7Wb/7yvtVVIwIP5aTF9WasZZ7q0WcR/3QEaY6WpuSYusbBKUt2GS6OoCT+A3os
- ixKiLdb1LmBUswv8AF7XW5iXPh3UbYQ69WLQZrSGH0Vu62VQhfEGXFFWS42cCOOiR5
- dOQWdBFmt4ytFFTB6AJPdMy/LnQiyZzA/3+hTsQCggLfgfgTzKUDbab3VRtOGz1aTT
- TxQYJH0oqrSEg==
-Message-ID: <sashiko-outbox-277882@kernel.org>
+ b=m5EoDQ9rVU1I4rCEsH+hrq8e/HQGBAoo5UbecQ0uYZ98MEwgB4cNU2E2cUHhY7D89
+ On4vXZYFfbuE8m1uFvZMIvZZAIiWCIr5qC949fSFMWeObHyD5k6L7ejMr7mBe+fhVv
+ 6oBQPW52tq0QaNVD3FWFUcZdwasCV0ccCJoJEWvJ6uDeSUmqv+r0lK5EC6nLNgYe/6
+ W/wuAHHpX9bJQgVQ/Z7fE3mfzAQSzEequ847Jjq/sEVUx5EAyDdHUDiXcIeIn0RA30
+ HDjO9bJDVDrAMxOcHlual/yZnmKZnE1yGZoaoKoEdD/7FsBqJS3ScnxtK+uwIJs88h
+ n8mbhkQkRGVUg==
+Message-ID: <sashiko-outbox-277886@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/20] drm/meson: add video scaler block
+Subject: Re: [PATCH 19/20] drm/meson: integrate VPU pipeline with planes
 To: "Ao Xu" <ao.xu@amlogic.com>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
  neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-16-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-19-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-16-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-19-f693ed1dc1d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:14:21 +0000
+Date: Fri, 18 Dec 2026 14:16:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,288 +61,457 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 18 potential
 issues to consider:
-- [High] drm/meson: divide-by-zero on sub-pixel source in
-  meson_vd_scaler_setup()
-- [High] drm/meson: swapped crop_left and crop_top in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: clipping underflow and off-by-one in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: interlaced clamping underflow in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: always-true AFBC horizontal scope check in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: RDMA deduplication overwrites vertical
-  VPP_SCALE_COEF_IDX
-- [Medium] drm/meson: meson_vd_scaler_setup() leaves stale scaler
-  enabled on zero dst
-- [Medium] drm/meson: meson_vd_scaler_setup() omits VD1_IF0 X1 and Y1
-  window registers
-- [Low] drm/meson: unconditional MIF and AFBC writes in
-  meson_vd_scaler_setup()
-- [Low] drm/meson: VD scaling filter setup omitted from
-  meson_vd_scaler_init()
+- [High] drm/meson: uninitialized osd1_blk0_cfg[0] in
+  meson_osd_mif_setup()
+- [High] drm/meson: g12a_osd_afbc_setup() hardcodes 32-line AFBC height
+  alignment
+- [High] drm/meson: AFBC-to-linear switch leaves OSD1 AFBC active on GXM
+  and G12A
+- [High] drm/meson: missing MESON_VD_AFBC variant caps breaks VD1 AFBC
+  routing
+- [High] drm/meson: commit fails to build and breaks bisectability
+- [High] drm/meson: G12A OSD2 plane broken without pipeline support for
+  plane index 2
+- [High] drm/meson: meson_plane_atomic_check() drops fb->offsets[0] in
+  info->phy_addr
+- [High] drm/meson: g12a_osd_afbc_setup() over-aligns buffer height past
+  GEM bounds
+- [High] drm/meson: VPP postblend reads zero or stale plane_info[0] mode
+  on VD1 commits
+- [High] drm/meson: meson_vpu_pipeline_rebuild_plane_mask() unlocked
+  plane->state UAF
+- [High] drm/meson: plane_info->interlace never set and OSD scaler uses
+  unhalved dst_h
+- [High] drm/meson: dropped GXBB RGB, GXL/GXM reset, GXM AFBC clear, and
+  blend bits
+- [High] drm/meson: uninitialized osd1_blk0_cfg[0] on AFBC in
+  meson_osd_mif_setup()
+- [High] drm/meson: double right-shift of src_y in meson_osd_mif_setup()
+- [High] drm/meson: unclipped/invisible planes bypass check causing
+  scaler div-by-zero
+- [High] drm/meson: AFBC modifiers dropped from IN_FORMATS due to
+  pipeline init order
+- [Medium] drm/meson: meson_vpp_blend_disable() leaves G12A blend
+  sources enabled
+- [Medium] drm/meson: unlocked post-swap mutation of pipe_st in plane
+  update/disable
 --
 
-commit 7ac5a8177904bc8610b2a4d08ee3ac99e9366339
+commit 0a0406f0031d2cd8a17e3173c4a6add428feb57c
 Author: Ao Xu <ao.xu@amlogic.com>
 
-drm/meson: add video scaler block
+drm/meson: integrate VPU pipeline with planes
 
-This commit adds the video scaler VPU block implementation in
-meson_video_scaler.c, providing init, enable, disable, and setup callbacks
-for VD1 scaling and geometry registers.
+This commit switches the Meson primary, OSD2, and video overlay planes from
+updating legacy priv->viu state directly to populating the VPU pipeline
+state and delegating updates, disables, and format modifier queries to the
+pipeline framework.
 
-> diff --git a/drivers/gpu/drm/meson/blocks/meson_video_scaler.c b/drivers/=
-gpu/drm/meson/blocks/meson_video_scaler.c
-> new file mode 100644
-> index 0000000000000..248301ebdb493
-> --- /dev/null
-> +++ b/drivers/gpu/drm/meson/blocks/meson_video_scaler.c
-> @@ -0,0 +1,324 @@
-
-[ ... ]
-
-> +static int meson_vd_scaler_init(struct meson_vpu_block *block,
-> +				 struct meson_vpu_pipeline *pipe)
-> +{
-> +	/* The video scaler has no independent software resources. */
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should meson_vd_scaler_init() load the VD scaling filter coefficients
-instead of leaving them in meson_osd_scaler_init()?
-
-Currently meson_osd_scaler_init() calls
-meson_vpp_write_vd_scaling_filter_coefs() twice into the same pending RDMA
-buffer (vertical then horizontal), and that helper writes
-VPP_SCALE_COEF_IDX via meson_rdma_write_register().  Because
-meson_rdma_write_register() deduplicates by overwriting the existing entry
-in-place, the horizontal index overwrites the vertical index 0, so
-executing the RDMA buffer would write 66 values into the horizontal table
-and leave vertical filter RAM unprogrammed.
-
-This is currently masked by legacy meson_vpp_init(), which still writes
-both tables directly.  Moving VD coefficient loading here and using
-meson_rdma_append_register() for VPP_SCALE_COEF_IDX (and
-VPP_OSD_SCALE_COEF_IDX in meson_osd_scaler.c) would avoid the overwrite.
-
-[Severity: Low]
-Does leaving meson_vd_scaler_init() as a stub contradict the commit
-message?  The commit message says video scaling filter configuration is
-moved into this block, but vpp_filter_coefs_bicubic and
-meson_vpp_write_vd_scaling_filter_coefs() remain in meson_osd_scaler.c,
-keeping VD filter setup coupled to the OSD scaler block.
+> diff --git a/drivers/gpu/drm/meson/meson_overlay.c b/drivers/gpu/drm/meso=
+n/meson_overlay.c
+> index 8a13b4ee33322..dbcf2fae16df6 100644
+> --- a/drivers/gpu/drm/meson/meson_overlay.c
+> +++ b/drivers/gpu/drm/meson/meson_overlay.c
 
 [ ... ]
 
-> +	w_in =3D fixed16_to_int(info->src_w);
-> +	h_in =3D fixed16_to_int(info->src_h);
-> +	crop_top =3D fixed16_to_int(info->src_y);
-> +	crop_left =3D fixed16_to_int(info->src_x);
-> +
-> +	video_top =3D info->dst_y;
-> +	video_left =3D info->dst_x;
-> +	video_width =3D info->dst_w;
-> +	video_height =3D info->dst_h;
-
-[ ... ]
-
-> +	if (!video_width || !video_height)
-> +		return;
-
-[Severity: Medium]
-Does this early return leave stale video scaler state active in hardware
-when userspace commits a plane with zero dst_w or dst_h?
-
-meson_vpu_pipeline_rebuild_plane_mask() keeps a plane in block_mask
-whenever plane_state->crtc and plane_state->fb are set without checking
-plane_state->visible, so meson_vpu_pipeline_atomic_commit() skips
-meson_vd_scaler_disable() and invokes meson_vd_scaler_setup() instead.
-Returning here without clearing the scaler enable bits in VPP_SC_MISC
-leaves the previous frame's scaler configuration latched.
-
-> +	ratio_x =3D (w_in << 18) / video_width;
-> +	ratio_y =3D (h_in << 18) / video_height;
-> +
-> +	if (ratio_x * video_width < (w_in << 18))
-> +		ratio_x++;
-
-[ ... ]
-
-> +	start =3D video_top + video_height / 2 - ((h_in << 17) / ratio_y);
-> +	end =3D (h_in << 18) / ratio_y + start - 1;
+> @@ -181,6 +51,34 @@ static int meson_overlay_atomic_check(struct drm_plan=
+e *plane,
+>  	if (IS_ERR(crtc_state))
+>  		return PTR_ERR(crtc_state);
+> =20
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	pipe_st =3D &meson_crtc_state->pipe_st;
 
 [Severity: High]
-Can a sub-pixel source width or height trigger a divide-by-zero on ratio_y
-(and ratio_x below)?
+Does this commit build and remain bisectable on its own?
 
-drm_atomic_plane_check() allows sub-pixel src_w/src_h (for example 0x8000
-with dst =3D 2, which produces scale 0x4000 and passes
-meson_overlay_atomic_check()), and fixed16_to_int() truncates that to 0.
-That yields ratio_x =3D=3D 0 or ratio_y =3D=3D 0, causing a kernel divide-b=
-y-zero
-oops on 32-bit ARM or under CONFIG_UBSAN_DIV_ZERO, and unsigned underflow
-in h_in - 1, w_in - 1, and (afbc_right / 32) - 1 even on ARM64.
-
-Guarding against !w_in || !h_in || !ratio_x || !ratio_y here, or rejecting
-sub-pixel dimensions in atomic check, would prevent this.
+At this commit, meson_crtc.h does not yet define struct meson_crtc_state or
+to_meson_crtc_state(), struct meson_drm in meson_drv.h has no pipelines or
+num_pipelines fields (used in meson_plane_format_mod_supported()), and the
+Makefile does not build or link meson_pipeline.o, meson_vpu_data.o, or
+blocks/*.o.  meson_crtc.c also still allocates plain struct drm_crtc_state
+objects until commit "drm/meson: integrate VPU pipeline with CRTC".  The
+CRTC state subclassing, device fields, and Makefile plumbing need to
+precede or be combined with the plane conversion.
 
 [ ... ]
 
-> +	if (video_top < 0)
-> +		temp_height =3D min_t(unsigned int,
-> +				    video_top + video_height - 1,
-> +				    crtc_height - 1);
-> +	else
-> +		temp_height =3D min_t(unsigned int,
-> +				    video_top + video_height - 1,
-> +				    crtc_height - 1) - video_top + 1;
-> +
-> +	temp =3D vd_start_lines + (temp_height * ratio_y >> 18);
-> +	vd_end_lines =3D (temp <=3D (h_in - 1)) ? temp : (h_in - 1);
-
-[Severity: Medium]
-Are there off-by-one and signed-to-unsigned wraparound bugs here and in the
-matching horizontal temp_width calculation below?
-
-When video_top < 0 and the plane is partially visible, the if branch omits
-the + 1 from the else branch, clipping the height by one line.
-
-When a plane is completely off-screen (which reaches this function because
-meson_vpu_pipeline_rebuild_plane_mask() does not check
-plane_state->visible), a negative video_top + video_height - 1 wraps to a
-large unsigned value in min_t(unsigned int, ...), and
-video_top >=3D crtc_height produces a negative temp_height that wraps when
-multiplied by unsigned ratio_y.  This leads to inverted bounds and unsigned
-underflow in VPP_LINE_IN_LENGTH, VPP_PREBLEND_H_SIZE, VIU_VD1_FMT_W, and
-the VPP_*SC_REGION* registers.
-
-> +	vd_start_lines +=3D crop_left;
-> +	vd_end_lines +=3D crop_left;
+> +	info->mode_width =3D crtc_state->mode.hdisplay;
+> +	info->mode_height =3D crtc_state->mode.vdisplay;
 
 [Severity: High]
-Are crop_left and crop_top swapped here and in the horizontal path below
-(hd_start_lines +=3D crop_top)?
+What happens in VPP postblend when VD1 is enabled without OSD1?
 
-crop_left comes from info->src_x and crop_top from info->src_y.  Because
-drm_atomic_plane_check() validates src_x against fb->width and src_y
-against fb->height independently, asymmetric cropping corrupts the
-displayed image and in AFBC mode programs out-of-bounds vertical fetch
-ranges into AFBC_MIF_VER_SCOPE and AFBC_PIXEL_VER_SCOPE, causing the AFBC
-DMA engine to read physical memory past the end of the GEM buffer.
+meson_overlay_atomic_check() stores mode_width and mode_height only in
+plane_info[1], while meson_plane_atomic_check() returns early when OSD1 is
+disabled, leaving plane_info[0].mode_width and mode_height at 0 (or stale
+after a modeset).  Both meson_vpp_blend_enable() and meson_vpp_blend_setup()
+unconditionally read mode_width and mode_height from plane_info[0], writing
+0 into VPP_POSTBLEND_H_SIZE and underflowing (mode_width - 1) and
+(mode_height - 1) to 0xffffffff in VPP_OSD1_BLD_H_SCOPE and
+VPP_OSD1_BLD_V_SCOPE.  Storing output mode dimensions in pipeline-level
+state rather than plane_info[0] would avoid this.
 
 [ ... ]
 
-> +	if (interlace_mode) {
-> +		start >>=3D 1;
-> +		end >>=3D 1;
+>  static void meson_overlay_atomic_update(struct drm_plane *plane,
+>  					struct drm_atomic_commit *state)
+>  {
+
+[ ... ]
+
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	meson_vpu_pipeline_plane_update(&meson_crtc_state->pipe_st,
+> +					drm_plane_index(plane));
+>  }
+
+[Severity: High]
+Can Amlogic FBC video playback on VD1 still route to the hardware decoder?
+
+meson_vd_afbc_setup() in drivers/gpu/drm/meson/blocks/meson_video_afbc.c
+gates programming VD1_AFBCD0_MISC_CTRL and VIU_CTRL0_AFBC_TO_VD1 in
+VIU_MISC_CTRL0 on CAP_VPP_BLEND_G12A and CAP_VPP_BLEND_GXBB in
+block->variant->caps.  However, none of gxbb_variant, gxm_variant, or
+g12_variant in meson_vpu_data.c initialize a [MESON_VD_AFBC] entry, so
+block->variant->caps is always 0 and VD1 AFBC routing is never programmed
+on any SoC.
+
+> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/=
+meson_plane.c
+> index e9f3ff3755fb3..be4371ed8820a 100644
+> --- a/drivers/gpu/drm/meson/meson_plane.c
+> +++ b/drivers/gpu/drm/meson/meson_plane.c
+
+[ ... ]
+
+> @@ -95,6 +69,38 @@ static int meson_plane_atomic_check(struct drm_plane *=
+plane,
+>  	if (IS_ERR(crtc_state))
+>  		return PTR_ERR(crtc_state);
+> =20
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	pipe_st =3D &meson_crtc_state->pipe_st;
+> +	info =3D &pipe_st->plane_info[drm_plane_index(plane)];
+> +	info->fb =3D new_plane_state->fb;
+> +	info->enable =3D !!new_plane_state->fb;
+> +	if (new_plane_state->fb) {
+> +		info->fb_w =3D new_plane_state->fb->width;
+> +		info->fb_h =3D new_plane_state->fb->height;
 > +	}
-> +
-> +	vsc_startp =3D max_t(int, start,
-> +			   max_t(int, 0, video_top));
-> +	vsc_endp =3D min_t(int, end,
-> +			 min_t(int, crtc_height - 1,
-> +			       video_top + video_height - 1));
+> +	info->dst_x =3D new_plane_state->crtc_x;
+> +	info->dst_y =3D new_plane_state->crtc_y;
+> +	info->dst_w =3D new_plane_state->crtc_w;
+> +	info->dst_h =3D new_plane_state->crtc_h;
 
-[Severity: Medium]
-Should vsc_startp and vsc_endp be clamped before halving for interlaced
-mode, or clamped against halved bounds?
+[Severity: High]
+Can an invisible or zero-sized plane cause a divide-by-zero in the scaler?
 
-Here start and end are shifted into field coordinates and then clamped
-against unhalved full-frame video_top and crtc_height - 1.  On 1080i with
-video_top =3D 600 and video_height =3D 400, that yields vsc_startp =3D 600 =
-and
-vsc_endp =3D 499, mispositioning the top edge and underflowing
-vsc_endp - vsc_startp in VPP_VSC_REGION34_STARTP and VPP_VSC_REGION4_ENDP.
+Both meson_plane_atomic_check() and meson_overlay_atomic_check() copy raw,
+unclipped signed crtc_x/crtc_y and crtc_w/crtc_h into unsigned plane_info
+fields and set info->enable and pipe_st->plane_mask before calling
+drm_atomic_helper_check_plane_state().  When userspace submits crtc_w =3D=
+=3D 0
+or crtc_h =3D=3D 0, drm_atomic_helper_check_plane_state() sets visible =3D =
+false
+and returns 0, and neither atomic_check nor
+meson_vpu_pipeline_rebuild_plane_mask() checks plane_state->visible.
 
-[ ... ]
+During commit, meson_osd_scaler_setup() divides unconditionally by
+plane_info->dst_w and plane_info->dst_h, causing a divide-by-zero; partially
+off-screen planes also wrap negative crtc_x/crtc_y into unsigned scope
+registers.  Populating plane_info from the clipped new_plane_state->src and
+dst rects after drm_atomic_helper_check_plane_state() and gating enable on
+new_plane_state->visible would prevent this.
 
-> +	if (hd_start_lines > 0 || (hd_end_lines < w_in)) {
-> +		afbc_left =3D 0;
-> +		afbc_right =3D round_up(w_in, 32);
-> +	} else {
-> +		afbc_left =3D round_down(hd_start_lines, 32);
-> +		afbc_right =3D round_up(hd_end_lines + 1, 32);
+> +	info->src_x =3D new_plane_state->src_x >> 16;
+> +	info->src_y =3D new_plane_state->src_y >> 16;
+> +	info->src_w =3D new_plane_state->src_w >> 16;
+> +	info->src_h =3D new_plane_state->src_h >> 16;
+
+[Severity: High]
+Does meson_osd_mif_setup() shift plane_info->src_y right by 16 a second
+time?
+
+meson_plane_atomic_check() converts src_* from 16.16 fixed-point to integer
+pixels (while meson_overlay_atomic_check() leaves them in 16.16), but
+meson_osd_mif_setup() still applies fixed16_to_int() to src_y:
+
+drivers/gpu/drm/meson/blocks/meson_osd_mif.c:meson_osd_mif_setup() {
+    ...
+	osd1_blk0_cfg[2] =3D ((plane_info->src_y +
+				plane_info->src_h) - 1) << 16 |
+				fixed16_to_int(plane_info->src_y);
+    ...
+}
+
+For any non-zero vertical crop or pan, this double shift forces the vertical
+start line in VIU_OSD1_BLK0_CFG_W2 to 0 while keeping y_end at
+src_y + src_h - 1, corrupting OSD1 scanout.
+
+> +	info->mode_width =3D crtc_state->mode.hdisplay;
+> +	info->mode_height =3D crtc_state->mode.vdisplay;
+> +	info->global_alpha =3D new_plane_state->alpha >> 8;
+> +	info->pixel_blend =3D new_plane_state->pixel_blend_mode;
+> +	info->zorder =3D new_plane_state->zpos;
+
+[Severity: High]
+Is info->interlace ever initialized for interlaced display modes?
+
+Neither meson_plane_atomic_check() nor meson_overlay_atomic_check() sets
+info->interlace from crtc_state->mode.flags & DRM_MODE_FLAG_INTERLACE, so
+interlaced modes such as 480i, 576i, and 1080i over CVBS and HDMI are always
+programmed as progressive across the OSD and VD1 pipeline blocks.
+
+Even once info->interlace is set, meson_osd_scaler_setup() halves local
+dst_h when plane_info->interlace is true, but then computes vf_phase_step
+and checks vertical scaler enablement against the unhalved
+plane_info->dst_h, bypassing VSC_PROG_INTERLACE for 1:1 interlaced modes.
+
+> +	if (new_plane_state->fb) {
+> +		gem =3D drm_fb_dma_get_gem_obj(new_plane_state->fb, 0);
+> +		if (!gem)
+> +			return -EINVAL;
+> +		info->phy_addr =3D gem->dma_addr;
+> +		info->enable =3D true;
+> +		pipe_st->plane_mask |=3D BIT(drm_plane_index(plane));
 > +	}
 
-[Severity: Medium]
-Isn't this condition always true for w_in > 0, making the else branch dead
-code and breaking horizontally cropped AFBC frames?
+[Severity: High]
+Does assigning info->phy_addr =3D gem->dma_addr drop fb->offsets[0]?
 
-hd_end_lines is clamped to w_in - 1 before cropping is added, so either the
-crop offset is 0 (hd_end_lines < w_in) or it is positive
-(hd_start_lines > 0).  When horizontal cropping is used, taking the if
-branch caps afbc_right at round_up(w_in, 32) instead of covering
-hd_end_lines + 1, so AFBC_PIXEL_HOR_SCOPE selects pixels outside the
-decoded AFBC_MIF_HOR_SCOPE and AFBC_SIZE_OUT region.
+meson_plane_atomic_check() still validates alignment of
+gem->dma_addr + fb->offsets[0], and all downstream pipeline consumers
+(meson_osd_mif_setup(), gxm_osd_afbc_setup(), and g12a_osd_afbc_setup())
+program DMA registers directly from plane_info->phy_addr.  Omitting
+fb->offsets[0] regresses commit 73a6f441e946 ("drm/meson: honor framebuffer
+offsets for the primary plane") and causes primary-plane framebuffers with
+a non-zero offset to scan out from offset 0 of the GEM object.
+
+[Severity: High]
+Can meson_vpu_pipeline_rebuild_plane_mask() hit a use-after-free when
+reading plane->state without plane->mutex?
+
+When rebuilding pipe_state->plane_mask during atomic check,
+meson_vpu_pipeline_rebuild_plane_mask() iterates all planes in
+mode_config.plane_list and falls back to plane_state =3D plane->state for a=
+ny
+plane not in the current atomic state.  A concurrent commit modifying a
+property on an unbound plane (crtc =3D=3D NULL) acquires only that plane's
+mutex, not crtc->mutex:
+
+CPU0 (commit on primary + crtc)   CPU1 (commit on unbound overlay)
+lock(&primary_plane->mutex)
+lock(&crtc->mutex)
+                                  drm_atomic_get_plane_state(overlay)
+                                    lock(&overlay->mutex)
+                                    /* overlay->state->crtc =3D=3D NULL,
+                                     * so crtc->mutex is not taken */
+meson_vpu_pipeline_rebuild_plane_mask()
+  plane_state =3D overlay->state
+                                  drm_atomic_helper_swap_state()
+                                  unlock(&overlay->mutex)
+                                  drm_atomic_commit_put()
+                                    kfree(old_plane_state)
+  plane_state->crtc =3D=3D crtc  <-- use-after-free
+
+Inspecting crtc_state->plane_mask (protected by crtc->mutex) or locking
+affected planes with drm_atomic_add_affected_planes() would avoid reading
+plane->state unlocked.
 
 [ ... ]
 
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_LUMA_X0,
-> +				  VD_X_START(hd_start_lines) |
-> +				  VD_X_END(hd_end_lines));
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_CHROMA_X0,
-> +				  VD_X_START(hd_start_lines >> 1) |
-> +				  VD_X_END(hd_end_lines >> 1));
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_LUMA_Y0,
-> +				  VD_Y_START(vd_start_lines) |
-> +				  VD_Y_END(vd_end_lines));
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_CHROMA_Y0,
-> +				  VD_Y_START(vd_start_lines >> 1) |
-> +				  VD_Y_END(vd_end_lines >> 1));
+> -		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
+> -			osd->ctrl_stat2 &=3D ~OSD_DPATH_MALI_AFBCD;
+> -	}
+> -
+> -	/* On GXBB, Use the old non-HDR RGB2YUV converter */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
+> -		osd->blk0_cfg[0] |=3D OSD_OUTPUT_COLOR_RGB;
+
+[Severity: High]
+Were these OSD1 hardware workarounds and blend settings intentionally
+dropped when moving to meson_osd_mif_setup()?
+
+Removing this code leaves several regressions across the pipeline:
+
+- GXBB no longer sets OSD_OUTPUT_COLOR_RGB anywhere in the driver, breaking
+  the non-HDR RGB2YUV converter on GXBB.
+- The only caller of meson_viu_osd1_reset() is removed and
+  meson_plane->enabled becomes unused, dropping the GXL/GXM alpha OSD reset
+  workaround on disabled-to-enabled transitions.
+- meson_osd_mif_setup() never clears OSD_DPATH_MALI_AFBCD on the GXM linear
+  path.
+- meson_osd_mif_setup() ignores plane_info->pixel_blend (breaking
+  DRM_MODE_BLEND_PIXEL_NONE) and omits RGB888/RGB565 in its OSD_REPLACE_EN
+  switch, leaving OSD_REPLACE_EN cleared after switching from ARGB8888.
+- plane atomic_update/atomic_disable now only update updated_planes and
+  disabled_planes, which nothing in meson_vpu_pipeline_atomic_commit() or
+  the VPU blocks reads.
+
+[ ... ]
+
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	meson_vpu_pipeline_plane_update(&meson_crtc_state->pipe_st,
+> +					drm_plane_index(plane));
+>  }
+
+[Severity: High]
+Does wiring OSD1 AFBC updates to meson_osd_mif_setup() write uninitialized
+stack memory into VIU_OSD1_BLK0_CFG_W0?
+
+In drivers/gpu/drm/meson/blocks/meson_osd_mif.c, meson_osd_mif_setup()
+declares uint32_t osd1_blk0_cfg[5] on the stack without initializing element
+0.  When osd1_afbcd is true, both the G12A and GXM branches bitwise-OR into
+osd1_blk0_cfg[0] and write the garbage-contaminated word into the RDMA
+buffer and VIU_OSD1_BLK0_CFG_W0; on GXM AFBC, the if (!osd1_afbcd) guard
+also skips programming OSD_BLK_MODE and OSD_COLOR_MATRIX.
+
+[Severity: High]
+In meson_osd_mif_setup(), is osd1_blk0_cfg[0] left uninitialized on both
+the CAP_OSD_AFBCD_G12A and CAP_OSD_AFBCD_GXM AFBC paths?
+
+Because osd1_blk0_cfg[5] is never initialized before the |=3D assignments in
+the osd1_afbcd branch, every AFBC scanout on G12A and GXM triggers
+undefined behavior from reading uninitialized stack data and programs
+corrupted control bits into VIU_OSD1_BLK0_CFG_W0, while also omitting the
+pixel format and color-matrix bits that GXM AFBC requires.
+
+[Severity: High]
+Does g12a_osd_afbc_setup() over-program VPU_MAFBC_BUFFER_HEIGHT_S0 for
+non-32-aligned AFBC buffers?
+
+The deleted legacy code propagated fb_to_afbc_fb(fb)->aligned_height, which
+drm_gem_afbc_min_size() aligns to 16 lines for 16x16 AFBC and 8 lines for
+32x8 AFBC.  g12a_osd_afbc_setup() instead hardcodes ALIGN(fb->height, 32),
+so a standard 1280x720 AFBC buffer (aligned_height 720) is programmed with
+height 736, causing out-of-bounds DMA reads and decode corruption on G12A.
+
+[Severity: High]
+Can g12a_osd_afbc_setup() cause the AFBC decoder to read past the GEM
+buffer bounds validated by meson_fb_create()?
+
+meson_fb_create() only checks that the GEM object covers
+afbc->offset + afbc->afbc_size computed from afbc->aligned_height (8-line
+aligned for 32x8 or 16-line aligned for 16x16), whereas
+g12a_osd_afbc_setup() writes ALIGN(fb->height, 32) to
+VPU_MAFBC_BUFFER_HEIGHT_S0, reading up to 24 rows past the validated GEM
+buffer size for heights such as 712 or 720.
+
+[Severity: High]
+What happens when OSD1 switches from an AFBC framebuffer to a linear
+framebuffer while staying enabled on GXM or G12A?
+
+Because MESON_OSD_AFBC stays in block_mask whenever plane 0 is enabled,
+meson_vpu_pipeline_atomic_commit() runs setup_block() rather than
+disable_block().  On GXM, gxm_osd_afbc_setup() returns early on linear
+buffers without clearing OSD1_AFBCD_ENABLE or pulsing
+VIU_SW_RESET_OSD1_AFBCD, and meson_osd_mif_setup() never clears
+OSD_DPATH_MALI_AFBCD.  On G12A, g12a_osd_afbc_setup() clears
+VPU_MAFBC_SURFACE_CFG and returns without clearing VIU_OSD1_MALI_UNPACK_EN
+or resetting the AFBC arbiter and decoder, breaking linear scanout after
+AFBC use.
+
+[Severity: High]
+Does removing legacy OSD2 programming break the G12A OSD2 overlay plane?
+
+meson_drv_bind_master() still exposes OSD2 on G12A as the third DRM plane
+(drm_plane_index 2), and meson_plane_atomic_update() now delegates it to
+the VPU pipeline.  However, meson_plane_descs[] in meson_vpu_data.c only
+defines entries for plane_index 0 (OSD1) and plane_index 1 (VD1), and the
+OSD MIF and blend blocks hardcode plane_info[0], so OSD2 commits succeed
+silently without programming any hardware.
 
 [Severity: Medium]
-Is it safe to omit VD1_IF0_LUMA_X1, VD1_IF0_CHROMA_X1, VD1_IF0_LUMA_Y1,
-and VD1_IF0_CHROMA_Y1?
+Does mutating meson_crtc_state->pipe_st in plane atomic_update and
+atomic_disable race with concurrent atomic_duplicate_state()?
 
-The legacy path in meson_crtc_irq() mirrors the X0/Y0 values into those
-four X1/Y1 registers on every VD1 commit, and no other block writes them.
-If GX/G12A hardware selects the second field window during interlaced
-scanout or from residual bootloader state, omitting them can cause
-corrupted video readout or out-of-bounds DMA fetches.
+During a DRM_MODE_ATOMIC_NONBLOCK commit, drm_atomic_helper_commit() swaps
+new_crtc_state into crtc->state, queues state->commit_work, and drops
+crtc->mutex.  commit_work then updates pipe_st->updated_planes and
+disabled_planes without holding crtc->mutex while a concurrent TEST_ONLY or
+next atomic commit copies that published pipe_st:
 
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VIU_VD1_FMT_W,
-> +			VD_H_WIDTH(hd_end_lines - hd_start_lines + 1) |
-> +			VD_V_WIDTH(hd_end_lines/2 - hd_start_lines/2 + 1));
+kworker (nonblock commit_work)  CPU1 (next commit or TEST_ONLY)
+/* crtc->mutex not held */
+                                lock(&crtc->mutex)
+                                meson_crtc_atomic_duplicate_state()
+meson_plane_atomic_update()
+  meson_vpu_pipeline_plane_update()
+    pipe_st->updated_planes |=3D ...
+                                  memcpy(&new->pipe_st,
+                                         &old->pipe_st, ...)  <-- data race
+
+This violates DRM atomic state immutability after swap and triggers a data
+race across both meson_plane.c and meson_overlay.c.
+
+[ ... ]
+
+> -	/* Disable OSD1 */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+> -		writel_bits_relaxed(VIU_OSD1_POSTBLD_SRC_OSD1, 0,
+> -				    priv->io_base + _REG(OSD1_BLEND_SRC_CTRL));
+> -	else
+> -		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
+> -				    priv->io_base + _REG(VPP_MISC));
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	meson_vpu_pipeline_plane_disable(&meson_crtc_state->pipe_st,
+> +					 drm_plane_index(plane));
+>  }
+
+[Severity: Medium]
+Does meson_vpp_blend_disable() leave G12A postblend sources enabled when
+all planes are turned off?
+
+When all planes are disabled, MESON_POSTBLEND moves to disable_mask and
+meson_vpu_pipeline_atomic_commit() calls meson_vpp_blend_disable().  Unlike
+the deleted disable paths in meson_plane.c and meson_overlay.c,
+meson_vpp_blend_disable() only handles CAP_VPP_BLEND_GXBB and performs no
+writes for CAP_VPP_BLEND_G12A, leaving OSD1_BLEND_SRC_CTRL and
+VD1_BLEND_SRC_CTRL enabled.
+
+[ ... ]
+
+> @@ -526,10 +218,20 @@ static bool meson_plane_format_mod_supported(struct=
+ drm_plane *plane,
+>  		return false;
+>  	}
+> =20
+> -	if (priv->afbcd.ops && priv->afbcd.ops->supported_fmt)
+> -		return priv->afbcd.ops->supported_fmt(modifier, format);
+> +	if (!priv->num_pipelines)
+> +		return false;
 > +
-> +	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_W,
-> +			AFBC_VD_H_WIDTH(afbc_right - afbc_left) |
-> +			AFBC_VD_V_WIDTH(afbc_right / 2 - afbc_left / 2));
-> +	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_H,
-> +				  AFBC_VD_HEIGHT((afbc_bottom - afbc_top) / 2));
-> +	meson_rdma_write_register(rdma_channel, AFBC_SIZE_IN,
-> +				AFBC_HSIZE_IN(afbc_right - afbc_left) |
-> +				AFBC_VSIZE_IN(afbc_bottom_src - afbc_top_src));
-> +	meson_rdma_write_register(rdma_channel, AFBC_SIZE_OUT,
-> +				AFBC_HSIZE_OUT(afbc_right - afbc_left) |
-> +				AFBC_VSIZE_OUT(afbc_bottom - afbc_top));
-> +	meson_rdma_write_register(rdma_channel, AFBC_MIF_HOR_SCOPE,
-> +				AFBC_MIF_BLK_BGN_H(afbc_left / 32) |
-> +				AFBC_MIF_BLK_END_H((afbc_right / 32) - 1));
-> +	meson_rdma_write_register(rdma_channel, AFBC_MIF_VER_SCOPE,
-> +				AFBC_MIF_BLK_BGN_V(afbc_top / 4) |
-> +				AFBC_MIF_BLK_END_V((afbc_bottom / 4) - 1));
-> +	meson_rdma_write_register(rdma_channel, AFBC_PIXEL_HOR_SCOPE,
-> +				AFBC_DEC_PIXEL_BGN_H(hd_start_lines - afbc_left) |
-> +				AFBC_DEC_PIXEL_END_H(hd_end_lines - afbc_left));
-> +	meson_rdma_write_register(rdma_channel, AFBC_PIXEL_VER_SCOPE,
-> +				AFBC_DEC_PIXEL_BGN_V(vd_start_lines - afbc_top) |
-> +				AFBC_DEC_PIXEL_END_V(vd_end_lines - afbc_top));
+> +	for (i =3D 0; i < priv->num_pipelines; i++) {
+> +		if (!(plane->possible_crtcs & BIT(i)))
+> +			continue;
+> +
+> +		pipe =3D &priv->pipelines[i];
+> +
+> +		if (meson_vpu_pipeline_format_mod_supported(pipe,
+> +							    format, modifier))
+> +			return true;
+> +	}
+> =20
+> -	DRM_DEBUG_KMS("AFBC Unsupported\n");
+>  	return false;
+>  }
 
-[Severity: Low]
-Why does meson_vd_scaler_setup() program five VD1 MIF registers (using
-block->variant->reg_offset) and unconditionally write eight AFBC geometry
-registers on every commit?
+[Severity: High]
+Are all AFBC modifiers permanently dropped from IN_FORMATS because the VPU
+pipeline blocks are not initialized yet when the primary plane is created?
 
-The commit message says video scaling is kept independent from the MIF and
-AFBC blocks, yet this couples the scaler's reg_offset to the G12A MIF VIU
-offset and consumes eight unnecessary RDMA slots on linear non-AFBC frames
-(unlike meson_vd_afbc_setup(), which skips AFBC register writes when AFBC
-is disabled).
+meson_drv_bind_master() calls meson_plane_create(priv, 0) before
+meson_crtc_create(priv), and drm_universal_plane_init() invokes
+meson_plane_format_mod_supported() synchronously via create_in_format_blob()
+to build the immutable IN_FORMATS blob.  Because meson_vpu_pipeline_init()
+does not run until meson_crtc_create(), pipe->num_blocks is still 0 (even
+after commit "drm/meson: integrate VPU pipeline with CRTC"), so
+meson_vpu_pipeline_format_mod_supported() always returns false and strips
+every AFBC modifier on GXM and G12A.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D16
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D19
