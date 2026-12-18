@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428AE606A33B
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36779606A339
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cTPT0BtJ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=E0gU2wEb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 975C41139D0;
-	Fri, 18 Dec 2026 18:33:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 867AE1139CC;
+	Fri, 18 Dec 2026 18:33:24 +0000 (UTC)
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4DBCB1139CA
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:33:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF9E21139CA
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:33:17 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 11DDAC0A2A6;
- Fri, 18 Dec 2026 18:33:28 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id A8A5BC01332;
+ Fri, 18 Dec 2026 18:33:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id EFA186044E;
- Fri, 18 Dec 2026 18:33:09 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 93C3B6044E;
+ Fri, 18 Dec 2026 18:33:16 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 1F109103C1A89; Fri, 18 Dec 2026 19:33:03 +0100 (CET)
+ with ESMTPSA id 8A7AA103C1006; Fri, 18 Dec 2026 19:33:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618788; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618794; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=W3SJPAnk7vrKCsFHUTsYmQSgwjKTuOmG5FGmO4v/YnM=;
- b=cTPT0BtJNLSPNPx1n5D3aJ0d79UeGDkS76MX7H/5NraWSM/Hh5h2F5XMF8aZLNheNK8YLm
- MxtaIwujL7FdHdh5xmPYnmsI718bkWD29W1lWVfuKyQhiUjQooME2HmjSWDsU+ZncNnSAm
- PufuGyZYmXOi/gI0sHrsmp6qYwRSZpFteYB0bPWMK5X3HIKtWVfPHNoZGEkxSkE27DMWtk
- KmWqfIDbnWybV9lMqlY53k02wQYet5CxzbxGw1x9tL9MrZ0vz3S/A2h7oziIoKGUqcRVfi
- lfnVuGGjoPTeJ/s3XHnT3LcvX1/oCv+g7MlEPHxPhSz3rJFE0DIFPLIPokdI4w==
+ bh=r/edPi5ccvUUymFFxA14gDVyoNd6YMw32p4/COiuoW8=;
+ b=E0gU2wEb696n/2v2kIWLPy6pc6veIN91rk9t0hpBTrX/GQL7IKb1/rsRinAyif5RQpfSe1
+ xMz50JJapzqReLtFpoP7vdrw+mhqY68dr89fyNmZ0brvCUFB1DPMvVOqpJNhjc69jpYl9+
+ m9zJD3+bhlGWsw7IH4IYeyo/cJ1J2zga9YGqvgsKDKnGiBaxmZWtOVnHoLG0rTkbzc6Qk2
+ nQI8ufBZ5XRZ94qv1p8KRDZxep6Llvc6/Vu7hzlsaiL6BZrzq9X19B1CCyq5rslKMyGm05
+ Qe+cTwD/i2YOoNVlcnYCxfau/2SY8rSwlMosigdcfUdrvlMh+u5fsz0QlITMHg==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:29 +0100
-Subject: [PATCH v8 40/42] drm/vkms: Introduce configfs for dynamic
- connector creation
+Date: Fri, 18 Dec 2026 19:28:30 +0100
+Subject: [PATCH v8 41/42] drm/vkms: Add connector parent configuration in
+ vkms_config
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-vkms-all-config-v8-40-009c1c59b71a@bootlin.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-41-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -63,21 +63,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=20564;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=38209;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=AmVumlUnXgZYOfWwgBk3v5oJ/TS+6GR3wjDp+2GB7w0=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs7qZ/hHHhRbJyKdXcBusRdIJ6trRMCOgF7a
- qer3+qu0RaJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIcRw//ZQECoh6fclK0HSUidiFXkar2GBzjX8h
- 9vS2KA9u/IJfhkFisdn/wwwXxp9N+OZH/16pFLNgvXWzeby9PzNGAlesbtHDopS/RRPnF7PKhCZ
- mkKwSWYJOwKfbPy7WHXgZ+IssWcW7V0pUJySWZZft8GoS6vBkYcJCDZqhT3GTuDedJ+OXfithJS
- 5Q4/JKTnZoMxF7xWY2yM0INfcqK8pU2sljXXE+iASv3jf04AmsRyCJkReyAS1aPQEwVbgE4S0JQ
- /38UK4oRNjGDn4mzKNiFbIX2sm20W6chNBu7LaBEwHPCgd/JAkkMAE6XSiwd4YOhNGBZfm/eElg
- 83E2RwZJiiIU37rJp7I9dTpB7lRBHi488aYZWbitWIX4Mjqy+orO+MIGT4Ww6LsqnjHP9Q9/gx0
- nTAYZyNBDf9vfq0SCDoE6nG0kcPiRchdT8SC4OBN7Y6hk53z3kw2AP01V5wwpHM3JmoI8oQvRpt
- VljHeAFmto6iHHUSxSieb+Z6pKEEXMwSfudmJt4Tz7DvchFcrd3c1+v7JnwVvzDru7TpmWYK9Ua
- m6yyXyp9j9GuRCQ5Zkm2JbgHaRVUP7VTVcQiHNBNOTCPRwRwWHJvj7ysqpVD7vH68pgvM1014dR
- fhKvF85xiENrL2VRWngWorP6mUWkMLW1O5SwXbRQe5FAs+y4ytYc=
+ bh=zcvTPQo1S5qQwBqb9IK0PVoQs/wDLEo3+pWo8kap9vg=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs7abFvAaT0qCKlxBFwo7OR0LDyBmVW6AVV+
+ mzgmWx02I2JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOLHbBAA1Mv6jNMvuGkXVUil2/BPPLE4CJiPEep
+ CLq1rIRWsynkOrQyaGQ/mMXgr+X7rkV5IH85kUCaO2eG2p14DHymkffRXXNlTaJJiOWuX6KubKB
+ KTvX98FJUFFOuIZSGmmCH2ShdrPvFZHu18fjNSzQQvhoS8I5Vmkx5PYVmddDtI02z7gM/BRMeS7
+ 5evQtarNWoWeRT+QVm4UMW7XRMupskD16z0lvgGNVx5EJjCCzZn5kuUG3YptiAKYNR9zWc0HLx2
+ pSG3c+/hKQsu9lq6OwHhnBgOe2rQean6WE4731Tux4DNzyEgurMZ2FTbnF0OiLXWPBi+gSOU3Lm
+ e6d93VaWZIrbVTVEjPZBQQ1f39TkPKcA+AFEABvu9DskqSg7z4JEOCVeSwbSUZ1LsCwlx1/Ig2c
+ J5Dz8RjBn/HM+fcT2WPp0gKEtJeUXPhVZh9UfjfWlwCGPImwjxq+jhIjrizZ9Ss7DUbTqh1m34N
+ sC7L1+ybxSQu9HBMyRPeUnzqW5q/FsOJZO/O33lOe7aCZl7N18cluKPEVL32MFLMo+4lfICEOW3
+ K42bvGJOTJr63pn3GDJaUP5E5c0qARRndXqt6mdJdwTTGAoTNf564vFGlZyH0iKAGq844IFmZre
+ ksIdrTaQakdNwKhHLDgOTontw33ioj4NQiMUE2UiMYx+HS4aO7DE=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -100,563 +100,1015 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DRM allows the connector to be created after the device. To allow
-emulating this, add two configfs attributes to the connector.
+In order to fully emulate MST connector from the userspace point of view,
+add a way to configure the PATH property.
 
-Using the dynamic attribute you can set if a connector will be dynamic or
-not.
-Using the enabled attribute, you can set at runtime if a dynamic connector
-is present or not.
+Add two things:
+- port_id, to configure the MST port id (used to generate the last
+  -<port-id> in the PATH property)
+- parent, to configure the parent connector (used to
+  generate <connector-id>- or -<port-id>- in the PATH property)
 
-Co-developed-by: José Expósito <jose.exposito89@gmail.com>
-Signed-off-by: José Expósito <jose.exposito89@gmail.com>
+In order to properly populate the PATH property, it should be done after
+all the connector initialization to ensure that the <connector-id> is
+known.
+
+Attaching a parent takes a reference on it; a destroyed parent stays
+allocated while its children hold that reference, and
+vkms_config_connector_get_parent() then reports NULL for it.
+vkms_config_destroy_connector() detaches the connector from its own
+parent and drops the initial reference; each release drops the
+reference its children took on it, and the parent release chains
+from there.
+
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
-
-Fixes: e822da2d6a205b79429509e111415a0a04864c05 ("drm/vkms: Add dev_lock to protect creation/deletion of vkms devices")
 ---
- Documentation/ABI/testing/configfs-vkms |  33 +++-
- Documentation/gpu/vkms.rst              |   6 +-
- drivers/gpu/drm/vkms/vkms_config.c      |   5 +-
- drivers/gpu/drm/vkms/vkms_configfs.c    | 320 +++++++++++++++++++++++++++++---
- 4 files changed, 333 insertions(+), 31 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_config_test.c    | 364 ++++++++++++++++++++++-
+ drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c |   2 +-
+ drivers/gpu/drm/vkms/vkms_config.c               | 125 +++++++-
+ drivers/gpu/drm/vkms/vkms_config.h               |  99 +++++-
+ drivers/gpu/drm/vkms/vkms_configfs.c             |   2 +-
+ drivers/gpu/drm/vkms/vkms_connector.c            | 114 ++++++-
+ drivers/gpu/drm/vkms/vkms_connector.h            |   9 +
+ drivers/gpu/drm/vkms/vkms_output.c               |  45 ++-
+ 8 files changed, 731 insertions(+), 29 deletions(-)
 
-diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-index 2e16053d518c..eb0f7369186c 100644
---- a/Documentation/ABI/testing/configfs-vkms
-+++ b/Documentation/ABI/testing/configfs-vkms
-@@ -26,7 +26,10 @@ Date:		Nov 2025
- Contact:	dri-devel@lists.freedesktop.org
- Description:
- 	This group contains attributes corresponding to the
--	connector <connector> of the VKMS device <device>.
-+	connector <connector> of the VKMS device <device>. If the
-+	directory is created while the device is enabled, the new
-+	connector is automatically marked dynamic and disabled,
-+	ready to be hot-added through the enabled attribute.
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+index afa77e947d06..0b0714e7bd6f 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+@@ -454,7 +454,7 @@ static void vkms_config_test_get_connectors(struct kunit *test)
+ 	KUNIT_ASSERT_EQ(test, n_connectors, 2);
+ 	n_connectors = 0;
  
- What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/status
- Date:		Nov 2025
-@@ -35,7 +38,7 @@ Description:
- 	Connection status of the connector. Possible values:
- 	1 - connected, 2 - disconnected, 3 - unknown. Changing
- 	the status triggers a connector hotplug if the device is
--	enabled.
-+	enabled and the connector is enabled.
+-	vkms_config_destroy_connector(connector_cfg2);
++	vkms_config_destroy_connector(config, connector_cfg2);
+ 	scoped_guard(rcu) {
+ 		vkms_config_for_each_connector(config, connector_cfg) {
+ 			n_connectors++;
+@@ -1006,7 +1006,7 @@ static void vkms_config_test_invalid_connector_number(struct kunit *test)
  
- What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/type
- Date:		Nov 2025
-@@ -83,12 +86,36 @@ Description:
- 	is only used to generate connector modes when edid_enabled
- 	is set.
- 
-+What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/dynamic
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Set to 1 to create a dynamic connector (emulates DP MST).
-+	Value: 1 - dynamic, 0 - static. Cannot be changed while
-+	the device is enabled (-EBUSY).
-+
-+What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/enabled
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	For dynamic connectors, set to 1 to create the connector,
-+	0 to remove it. Value: 1 - enabled, 0 - disabled. While
-+	the device is enabled, only dynamic connectors can be
-+	changed (-EBUSY for static connectors), enabling validates
-+	the whole device configuration (-EINVAL if invalid), and
-+	toggling actually creates or removes the connector. While
-+	the device is disabled, the value is only stored and takes
-+	effect when the device is enabled.
-+
- What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/possible_encoders
- Date:		Nov 2025
- Contact:	dri-devel@lists.freedesktop.org
- Description:
- 	This group contains symbolic links to possible encoders
--	for this connector.
-+	for this connector. While the device is enabled and the
-+	connector is enabled, linking an encoder into a dynamic
-+	connector attaches it immediately, and linking into a
-+	static connector fails with -EBUSY.
- 
- What:		/sys/kernel/config/vkms/<device>/crtcs
- Date:		Nov 2025
-diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-index 2a3e175bf67b..31569421d8f5 100644
---- a/Documentation/gpu/vkms.rst
-+++ b/Documentation/gpu/vkms.rst
-@@ -137,7 +137,7 @@ Last but not least, create one or more connectors::
- 
-   sudo mkdir /config/vkms/my-vkms/connectors/connector0
- 
--Connectors have 5 configurable attribute:
-+Connectors have 7 configurable attribute:
- 
- - status: Connection status: 1 connected, 2 disconnected, 3 unknown (same values
-   as those exposed by the "status" property of a connector)
-@@ -149,7 +149,9 @@ Connectors have 5 configurable attribute:
- - edid_enabled: Enable or not EDID for this connector. Some connectors may not have an
-   EDID but just a list of modes, this attribute allows to disable EDID property.
- - edid: Content of the EDID. Ignored if edid_enabled is not set
--
-+- dynamic: Set to 1 while configuring the device to create a dynamic connector. A dynamic
-+  connector can be used to emulate DP MST connectors.
-+- enabled: For dynamic connector, set it to 1 to create the connector, 0 to remove it.
- 
- To finish the configuration, link the different pipeline items::
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index a238405a7c9c..bc9542b60932 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -462,9 +462,10 @@ static bool valid_connector_possible_encoders(const struct vkms_config *config)
- 	struct vkms_config_connector *connector_cfg;
- 
- 	vkms_config_for_each_connector(config, connector_cfg) {
--		if (xa_empty(&connector_cfg->possible_encoders)) {
-+		if (vkms_config_connector_is_enabled(connector_cfg) &&
-+			xa_empty(&connector_cfg->possible_encoders)) {
- 			drm_info(dev,
--				 "All connectors must have at least one possible encoder\n");
-+				 "Enabled connectors must have at least one possible encoder\n");
- 			return false;
- 		}
+ 	/* Invalid: No connectors */
+ 	connector_cfg = get_first_connector(config);
+-	vkms_config_destroy_connector(connector_cfg);
++	vkms_config_destroy_connector(config, connector_cfg);
+ 	scoped_guard(rcu) {
+ 		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
  	}
-diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
-index 1d55930a9f94..fd818345a927 100644
---- a/drivers/gpu/drm/vkms/vkms_configfs.c
-+++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-@@ -1065,11 +1065,19 @@ static ssize_t connector_status_show(struct config_item *item, char *page)
- 	return sprintf(page, "%u\n", status);
+@@ -1403,6 +1403,361 @@ static void vkms_config_test_connector_status(struct kunit *test)
+ 	vkms_config_destroy(config);
  }
  
-+static bool connector_is_enabled(struct vkms_config_connector *connector_cfg)
++static void vkms_config_test_connector_dynamic_status(struct kunit *test)
 +{
-+	return !connector_cfg->dynamic ||
-+	       (connector_cfg->dynamic && connector_cfg->enabled);
-+}
-+
- static ssize_t connector_status_store(struct config_item *item,
- 				      const char *page, size_t count)
- {
- 	struct vkms_configfs_connector *connector;
-+	struct vkms_device *vkmsdev;
- 	enum drm_connector_status status;
-+	bool trigger_hotplug;
- 
- 	connector = connector_item_to_vkms_configfs_connector(item);
- 
-@@ -1081,11 +1089,21 @@ static ssize_t connector_status_store(struct config_item *item,
- 	    status != connector_status_unknown)
- 		return -EINVAL;
- 
--	scoped_guard(mutex, &connector->dev->config->lock) {
--		vkms_config_connector_set_status(connector->config, status);
-+	scoped_guard(mutex, &connector->dev->config->dev_lock) {
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			vkms_config_connector_set_status(connector->config, status);
- 
--		if (connector->dev->enabled)
--			vkms_trigger_connector_hotplug(connector->dev->config->dev);
-+			trigger_hotplug = connector->dev->enabled &&
-+					  connector_is_enabled(connector->config);
-+			vkmsdev = connector->dev->config->dev;
-+		}
-+
-+		if (trigger_hotplug) {
-+			if (!vkmsdev)
-+				return -ENODEV;
-+
-+			vkms_trigger_connector_hotplug(vkmsdev);
-+		}
- 	}
- 
- 	return (ssize_t)count;
-@@ -1145,7 +1163,7 @@ static ssize_t connector_type_store(struct config_item *item,
- 	}
- 
- 	scoped_guard(mutex, &connector->dev->config->lock) {
--		if (connector->dev->enabled)
-+		if (connector->dev->enabled && connector_is_enabled(connector->config))
- 			return -EBUSY;
- 
- 		vkms_config_connector_set_type(connector->config, val);
-@@ -1263,6 +1281,7 @@ static ssize_t connector_edid_store(struct config_item *item,
- 				return ret;
- 
- 			trigger_hotplug = connector->dev->enabled &&
-+					  connector_is_enabled(connector->config) &&
- 					  vkms_config_connector_get_status(connector->config) !=
- 					  connector_status_disconnected;
- 			vkmsdev = connector->dev->config->dev;
-@@ -1279,11 +1298,161 @@ static ssize_t connector_edid_store(struct config_item *item,
- 	return count;
- }
- 
-+static ssize_t connector_enabled_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_connector *connector;
-+	bool enabled;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+
-+	scoped_guard(mutex, &connector->dev->config->lock)
-+		enabled = vkms_config_connector_is_enabled(connector->config);
-+
-+	return sprintf(page, "%d\n", enabled);
-+}
-+
-+static ssize_t connector_enabled_store(struct config_item *item,
-+				       const char *page, size_t count)
-+{
-+	struct vkms_configfs_connector *connector;
++	struct vkms_config *config;
 +	struct vkms_config_connector *connector_cfg;
-+	struct vkms_device *vkmsdev = NULL;
-+	struct vkms_config_encoder **encoder_cfgs = NULL;
-+	unsigned int num_encoders = 0;
-+	bool enabled, was_enabled;
-+	struct vkms_connector *to_remove = NULL;
++	struct vkms_config_encoder *encoder_cfg;
++	struct vkms_config_crtc *crtc_cfg;
++	struct vkms_config_plane *plane_cfg;
++	enum drm_connector_status status;
++	int err;
 +
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+	connector_cfg = connector->config;
++	config = vkms_config_create("test");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
 +
-+	if (kstrtobool(page, &enabled))
-+		return -EINVAL;
++	/* Create a complete pipeline */
++	crtc_cfg = vkms_config_create_crtc(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg);
 +
-+	scoped_guard(mutex, &connector->dev->config->dev_lock) {
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			if (!connector->dev->enabled) {
-+				vkms_config_connector_set_enabled(connector_cfg, enabled);
-+				return count;
-+			}
++	encoder_cfg = vkms_config_create_encoder(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg);
 +
-+			/* Only dynamic connector can be enabled/disabled at runtime */
-+			if (!connector_cfg->dynamic)
-+				return -EBUSY;
++	connector_cfg = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg);
 +
-+			was_enabled = vkms_config_connector_is_enabled(connector_cfg);
-+			if (was_enabled == enabled)
-+				return count;
++	plane_cfg = vkms_config_create_plane(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_cfg);
 +
-+			vkms_config_connector_set_enabled(connector_cfg, enabled);
++	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_PRIMARY);
++	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
 +
-+			if (!vkms_config_is_valid(connector->dev->config)) {
-+				vkms_config_connector_set_enabled(connector_cfg,
-+								  was_enabled);
-+				return -EINVAL;
-+			}
++	err = vkms_config_encoder_attach_crtc(encoder_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
 +
-+			if (was_enabled && !enabled) {
-+				to_remove = connector_cfg->connector;
-+			} else if (!was_enabled && enabled) {
-+				/*
-+				 * Snapshot the possible encoders while still
-+				 * holding config->lock:
-+				 * vkms_connector_hot_add() runs without the
-+				 * lock (it takes mode_config.mutex) and must
-+				 * not walk the possible_encoders xarray
-+				 * unlocked, as the configfs link callbacks
-+				 * mutate it under config->lock.
-+				 */
-+				encoder_cfgs = vkms_connector_snapshot_possible_encoders(connector_cfg,
-+										  &num_encoders);
-+				if (IS_ERR(encoder_cfgs)) {
-+					vkms_config_connector_set_enabled(connector_cfg,
-+									  was_enabled);
-+					return PTR_ERR(encoder_cfgs);
-+				}
-+			}
++	err = vkms_config_connector_attach_encoder(connector_cfg, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
 +
-+			vkmsdev = connector->dev->config->dev;
-+		}
++	/* Test dynamic status changes */
++	status = vkms_config_connector_get_status(connector_cfg);
++	KUNIT_EXPECT_EQ(test, status, connector_status_connected);
 +
-+		if (to_remove) {
-+			if (!vkmsdev)
-+				return -ENODEV;
++	vkms_config_connector_set_status(connector_cfg, connector_status_disconnected);
++	status = vkms_config_connector_get_status(connector_cfg);
++	KUNIT_EXPECT_EQ(test, status, connector_status_disconnected);
 +
-+			vkms_connector_hot_remove(to_remove);
-+		} else if (!was_enabled && enabled) {
-+			struct vkms_connector *conn;
-+
-+			if (!vkmsdev) {
-+				scoped_guard(mutex, &connector->dev->config->lock)
-+					vkms_config_connector_set_enabled(connector_cfg,
-+									  was_enabled);
-+				kfree(encoder_cfgs);
-+				return -ENODEV;
-+			}
-+
-+			conn = vkms_connector_hot_add(vkmsdev, connector_cfg,
-+						      encoder_cfgs, num_encoders);
-+			kfree(encoder_cfgs);
-+			if (IS_ERR(conn)) {
-+				scoped_guard(mutex, &connector->dev->config->lock)
-+					vkms_config_connector_set_enabled(connector_cfg,
-+									  was_enabled);
-+				return PTR_ERR(conn);
-+			}
-+			scoped_guard(mutex, &connector->dev->config->lock)
-+				connector_cfg->connector = conn;
-+		}
++	/* Configuration should still be valid regardless of connector status */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
 +	}
 +
-+	return count;
++	vkms_config_connector_set_status(connector_cfg, connector_status_connected);
++	status = vkms_config_connector_get_status(connector_cfg);
++	KUNIT_EXPECT_EQ(test, status, connector_status_connected);
++
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Test with unknown status */
++	vkms_config_connector_set_status(connector_cfg, connector_status_unknown);
++	status = vkms_config_connector_get_status(connector_cfg);
++	KUNIT_EXPECT_EQ(test, status, connector_status_unknown);
++
++	/* Configuration should still be valid */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	vkms_config_destroy(config);
 +}
 +
-+static ssize_t connector_dynamic_show(struct config_item *item, char *page)
++static void vkms_config_test_dynamic_connector_validity(struct kunit *test)
 +{
-+	struct vkms_configfs_connector *connector;
-+	bool enabled;
++	struct vkms_config *config;
++	struct vkms_config_connector *connector_cfg1, *connector_cfg2;
++	struct vkms_config_encoder *encoder_cfg;
++	struct vkms_config_crtc *crtc_cfg;
++	struct vkms_config_plane *plane_cfg;
++	int err;
 +
-+	connector = connector_item_to_vkms_configfs_connector(item);
++	config = vkms_config_create("test");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
 +
-+	scoped_guard(mutex, &connector->dev->config->lock) {
-+		enabled = vkms_config_connector_is_dynamic(connector->config);
++	/* Create a complete pipeline */
++	crtc_cfg = vkms_config_create_crtc(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg);
++
++	encoder_cfg = vkms_config_create_encoder(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg);
++
++	connector_cfg1 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg1);
++
++	plane_cfg = vkms_config_create_plane(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_cfg);
++
++	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_PRIMARY);
++	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	err = vkms_config_encoder_attach_crtc(encoder_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	err = vkms_config_connector_attach_encoder(connector_cfg1, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	/* Valid: Non-dynamic connector */
++	vkms_config_connector_set_dynamic(connector_cfg1, false);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
 +	}
 +
-+	return sprintf(page, "%d\n", enabled);
++	/* Valid: Dynamic connector */
++	vkms_config_connector_set_dynamic(connector_cfg1, true);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Valid: Multiple dynamic connectors */
++	connector_cfg2 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg2);
++	vkms_config_connector_set_dynamic(connector_cfg2, true);
++	err = vkms_config_connector_attach_encoder(connector_cfg2, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	vkms_config_destroy(config);
 +}
 +
-+static ssize_t connector_dynamic_store(struct config_item *item,
-+				       const char *page, size_t count)
++static void vkms_config_test_dynamic_connector_parent_validity(struct kunit *test)
 +{
-+	struct vkms_configfs_connector *connector;
-+	struct vkms_config_connector *connector_cfg;
-+	bool dynamic;
++	struct vkms_config *config;
++	struct vkms_config_connector *connector_cfg1, *connector_cfg2, *connector_cfg3;
++	struct vkms_config_encoder *encoder_cfg;
++	struct vkms_config_crtc *crtc_cfg;
++	struct vkms_config_plane *plane_cfg;
++	int err;
 +
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+	connector_cfg = connector->config;
++	config = vkms_config_create("test");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
 +
-+	if (kstrtobool(page, &dynamic))
-+		return -EINVAL;
++	/* Create a complete pipeline */
++	crtc_cfg = vkms_config_create_crtc(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg);
 +
-+	scoped_guard(mutex, &connector->dev->config->lock) {
-+		// Can't change the dynamic status when the device is activated
-+		if (connector->dev->enabled)
-+			return -EBUSY;
++	encoder_cfg = vkms_config_create_encoder(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg);
 +
-+		vkms_config_connector_set_dynamic(connector_cfg, dynamic);
++	connector_cfg1 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg1);
++
++	plane_cfg = vkms_config_create_plane(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_cfg);
++
++	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_PRIMARY);
++	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	err = vkms_config_encoder_attach_crtc(encoder_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	err = vkms_config_connector_attach_encoder(connector_cfg1, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	/* Valid: Non-dynamic connector with no parent */
++	vkms_config_connector_set_dynamic(connector_cfg1, false);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
 +	}
 +
-+	return count;
++	/* Valid: Dynamic connector with no parent */
++	vkms_config_connector_set_dynamic(connector_cfg1, true);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Valid: Dynamic connector with dynamic parent */
++	connector_cfg2 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg2);
++	vkms_config_connector_set_dynamic(connector_cfg2, true);
++	err = vkms_config_connector_attach_encoder(connector_cfg2, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	vkms_config_connector_attach_parent(connector_cfg2, connector_cfg1);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Valid: Dynamic connector with non-dynamic parent */
++	vkms_config_connector_set_dynamic(connector_cfg1, false);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Valid: Non-dynamic connector with no parent */
++	vkms_config_connector_attach_parent(connector_cfg2, NULL);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Valid: Multiple levels of dynamic parent-child relationships */
++	vkms_config_connector_set_dynamic(connector_cfg1, true);
++	vkms_config_connector_attach_parent(connector_cfg2, connector_cfg1);
++	connector_cfg3 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg3);
++	vkms_config_connector_set_dynamic(connector_cfg3, true);
++	err = vkms_config_connector_attach_encoder(connector_cfg3, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	vkms_config_connector_attach_parent(connector_cfg3, connector_cfg2);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	vkms_config_destroy(config);
 +}
 +
- CONFIGFS_ATTR(connector_, status);
- CONFIGFS_ATTR(connector_, type);
- CONFIGFS_ATTR_RO(connector_, supported_colorspaces);
- CONFIGFS_ATTR(connector_, edid_enabled);
- CONFIGFS_ATTR(connector_, edid);
-+CONFIGFS_ATTR(connector_, dynamic);
-+CONFIGFS_ATTR(connector_, enabled);
- 
- static struct configfs_attribute *connector_item_attrs[] = {
- 	&connector_attr_status,
-@@ -1291,20 +1460,43 @@ static struct configfs_attribute *connector_item_attrs[] = {
- 	&connector_attr_supported_colorspaces,
- 	&connector_attr_edid_enabled,
- 	&connector_attr_edid,
-+	&connector_attr_dynamic,
-+	&connector_attr_enabled,
- 	NULL,
++static void vkms_config_test_dynamic_connector_parent_loop(struct kunit *test)
++{
++	struct vkms_config *config;
++	struct vkms_config_connector *connector_cfg1, *connector_cfg2, *connector_cfg3;
++	struct vkms_config_encoder *encoder_cfg;
++	struct vkms_config_crtc *crtc_cfg;
++	struct vkms_config_plane *plane_cfg;
++	int err;
++
++	config = vkms_config_create("test");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++
++	/* Create a complete pipeline */
++	crtc_cfg = vkms_config_create_crtc(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg);
++
++	encoder_cfg = vkms_config_create_encoder(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg);
++
++	connector_cfg1 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg1);
++
++	plane_cfg = vkms_config_create_plane(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_cfg);
++
++	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_PRIMARY);
++	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	err = vkms_config_encoder_attach_crtc(encoder_cfg, crtc_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	err = vkms_config_connector_attach_encoder(connector_cfg1, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++
++	/* Valid: Single dynamic connector with no parent */
++	vkms_config_connector_set_dynamic(connector_cfg1, true);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Valid: Two dynamic connectors in a chain */
++	connector_cfg2 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg2);
++	vkms_config_connector_set_dynamic(connector_cfg2, true);
++	err = vkms_config_connector_attach_encoder(connector_cfg2, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	vkms_config_connector_attach_parent(connector_cfg2, connector_cfg1);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Invalid: Create a loop - connector2 -> connector1 -> connector2 */
++	vkms_config_connector_attach_parent(connector_cfg1, connector_cfg2);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
++
++	/* Fix the loop */
++	vkms_config_connector_attach_parent(connector_cfg1, NULL);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
++
++	/* Invalid: Create a longer loop - connector1 -> connector2 -> connector3 -> connector1 */
++	connector_cfg3 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg3);
++	vkms_config_connector_set_dynamic(connector_cfg3, true);
++	err = vkms_config_connector_attach_encoder(connector_cfg3, encoder_cfg);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	vkms_config_connector_attach_parent(connector_cfg3, connector_cfg2);
++	vkms_config_connector_attach_parent(connector_cfg1, connector_cfg3);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
++
++	vkms_config_destroy(config);
++}
++
++static void vkms_config_test_connector_parent_cycle_rejected(struct kunit *test)
++{
++	struct vkms_config *config;
++	struct vkms_config_connector *connector_cfg1, *connector_cfg2, *connector_cfg3;
++
++	config = vkms_config_create("test");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++
++	connector_cfg1 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg1);
++	connector_cfg2 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg2);
++	connector_cfg3 = vkms_config_create_connector(config);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg3);
++
++	/* Detaching (NULL parent) never loops */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test,
++				  vkms_config_connector_parent_cycle(connector_cfg1, NULL));
++	}
++
++	/* Self-link is rejected */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test,
++				  vkms_config_connector_parent_cycle(connector_cfg1, connector_cfg1));
++	}
++
++	/* Attaching a connector with no ancestors is fine */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test,
++				  vkms_config_connector_parent_cycle(connector_cfg2, connector_cfg1));
++	}
++	vkms_config_connector_attach_parent(connector_cfg2, connector_cfg1);
++
++	/* A -> B -> A would loop: rejected */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test,
++				  vkms_config_connector_parent_cycle(connector_cfg1, connector_cfg2));
++	}
++
++	/* A longer acyclic chain C -> B -> A is fine */
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test,
++				  vkms_config_connector_parent_cycle(connector_cfg3, connector_cfg2));
++	}
++
++	/*
++	 * If a loop already exists (created before this check was in place),
++	 * attaching into it must be rejected too, and the walk must terminate.
++	 */
++	vkms_config_connector_attach_parent(connector_cfg1, connector_cfg2);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++		KUNIT_EXPECT_TRUE(test,
++				  vkms_config_connector_parent_cycle(connector_cfg3, connector_cfg1));
++	}
++
++	vkms_config_destroy(config);
++}
++
+ static struct kunit_case vkms_config_test_cases[] = {
+ 	KUNIT_CASE(vkms_config_test_empty_config),
+ 	KUNIT_CASE_PARAM(vkms_config_test_default_config,
+@@ -1429,6 +1784,11 @@ static struct kunit_case vkms_config_test_cases[] = {
+ 	KUNIT_CASE(vkms_config_test_encoder_get_possible_crtcs),
+ 	KUNIT_CASE(vkms_config_test_connector_get_possible_encoders),
+ 	KUNIT_CASE(vkms_config_test_connector_status),
++	KUNIT_CASE(vkms_config_test_connector_dynamic_status),
++	KUNIT_CASE(vkms_config_test_dynamic_connector_validity),
++	KUNIT_CASE(vkms_config_test_dynamic_connector_parent_validity),
++	KUNIT_CASE(vkms_config_test_dynamic_connector_parent_loop),
++	KUNIT_CASE(vkms_config_test_connector_parent_cycle_rejected),
+ 	{}
  };
  
- static void connector_release(struct config_item *item)
- {
- 	struct vkms_configfs_connector *connector;
-+	struct vkms_config_connector *connector_cfg;
-+	struct vkms_connector *to_remove = NULL;
- 	struct mutex *lock;
-+	struct mutex *dev_lock;
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
+index acfee0a6361f..01d8d96fa825 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
+@@ -227,7 +227,7 @@ static void vkms_lifecycle_test_connector_ref_outlives_config(struct kunit *test
  
- 	connector = connector_item_to_vkms_configfs_connector(item);
-+	connector_cfg = connector->config;
- 	lock = &connector->dev->config->lock;
-+	dev_lock = &connector->dev->config->dev_lock;
-+
-+	/*
-+	 * Hold dev_lock while hot-removing the connector: vkms_destroy() also
-+	 * takes dev_lock, so the device cannot be torn down (and config->dev
-+	 * freed) between the check and vkms_connector_hot_remove(). The
-+	 * hot-remove call stays outside config->lock (it takes
-+	 * mode_config.mutex). Lock order: dev_lock -> lock.
-+	 */
-+	scoped_guard(mutex, dev_lock) {
-+		scoped_guard(mutex, lock) {
-+			if (connector->dev->enabled && connector_cfg->dynamic && connector_cfg->enabled)
-+				to_remove = connector_cfg->connector;
-+
-+			vkms_config_destroy_connector(connector->config);
+ 	/* Simulate the rmdir while DRM hold the device */
+ 	vkms_config_connector_get(connector_cfg);
+-	vkms_config_destroy_connector(connector_cfg);
++	vkms_config_destroy_connector(config, connector_cfg);
+ 	vkms_config_destroy(config);
  
--	scoped_guard(mutex, lock) {
--		vkms_config_destroy_connector(connector->config);
--		kfree(connector);
-+			kfree(connector);
-+		}
-+
-+		if (to_remove)
-+			vkms_connector_hot_remove(to_remove);
- 	}
- }
+ 	/* The connector must survive, detached from the configuration. */
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index bc9542b60932..73c634c9da7d 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -180,7 +180,17 @@ static void vkms_config_release(struct kref *ref)
+ 			vkms_config_destroy_encoder(config, encoder_cfg);
  
-@@ -1322,24 +1514,82 @@ static int connector_possible_encoders_allow_link(struct config_item *src,
- 						  struct config_item *target)
- {
- 	struct vkms_configfs_connector *connector;
-+	struct vkms_config_connector *connector_cfg;
- 	struct vkms_configfs_encoder *encoder;
-+	struct vkms_connector *vkms_conn = NULL;
-+	struct drm_encoder *drm_encoder = NULL;
- 	int ret;
- 
- 	if (target->ci_type != &encoder_item_type)
- 		return -EINVAL;
- 
- 	connector = connector_possible_encoders_item_to_vkms_configfs_connector(src);
-+	connector_cfg = connector->config;
- 	encoder = encoder_item_to_vkms_configfs_encoder(target);
- 
--	scoped_guard(mutex, &connector->dev->config->lock) {
--		if (connector->dev->enabled)
--			return -EBUSY;
-+	/*
-+	 * Take dev_lock around the whole section (mandatory lock order:
-+	 * dev_lock -> mode_config.mutex -> config->lock, see struct
-+	 * vkms_config). connector_cfg->connector is only assigned by
-+	 * connector_enabled_store() after the hot-add, while holding
-+	 * dev_lock, so holding dev_lock here closes the window where the
-+	 * connector is enabled but connector->config->connector is still
-+	 * NULL, and it keeps the connector and the device from being torn
-+	 * down while the DRM-core attach below runs.
-+	 */
-+	scoped_guard(mutex, &connector->dev->config->dev_lock) {
-+		/* Config-level work: xarray mutation under config->lock. */
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			ret = vkms_config_connector_attach_encoder(connector->config,
-+								   encoder->config);
-+			if (ret)
-+				return ret;
+ 		list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link) {
+-			/* The config is dying: drop the list's reference on each connector */
++			/*
++			 * The config is dying: break the parent chain first so parent
++			 * cycles are reclaimable, then drop the list's reference on
++			 * each connector.
++			 */
++			if (connector_cfg->parent) {
++				struct vkms_config_connector *parent = connector_cfg->parent;
 +
-+			if (connector->dev->enabled && connector_cfg->enabled) {
-+				if (!connector_cfg->dynamic) {
-+					vkms_config_connector_detach_encoder(connector->config,
-+									     encoder->config);
-+					return -EBUSY;
-+				}
-+
-+				/*
-+				 * Defensive: connector->config->connector can be NULL
-+				 * during the hot-add window of connector_enabled_store()
-+				 * (that path holds dev_lock, so this cannot happen
-+				 * here, but never dereference it unchecked).
-+				 */
-+				if (!connector->config->connector) {
-+					vkms_config_connector_detach_encoder(connector->config,
-+									     encoder->config);
-+					return -EBUSY;
-+				}
-+
-+				vkms_conn = connector->config->connector;
-+				drm_encoder = encoder->config->encoder;
++				connector_cfg->parent = NULL;
++				vkms_config_connector_put(parent);
 +			}
-+		}
- 
--		ret = vkms_config_connector_attach_encoder(connector->config,
--							   encoder->config);
-+		/*
-+		 * config->lock is released: run the DRM-core attach under
-+		 * mode_config.mutex (taken by vkms_connector_hot_attach_encoder())
-+		 * so that connector->encoder/possible_encoders are accessed
-+		 * under the same lock as the atomic path. dev_lock stays held,
-+		 * so the connector cannot be hot-removed in between; on failure
-+		 * roll back the config-level attach under config->lock (no other
-+		 * configfs operation can interleave while dev_lock is held).
-+		 */
-+		if (vkms_conn) {
-+			ret = vkms_connector_hot_attach_encoder(vkms_conn, drm_encoder);
-+			if (ret) {
-+				scoped_guard(mutex, &connector->dev->config->lock)
-+					vkms_config_connector_detach_encoder(connector->config,
-+									     encoder->config);
-+				return ret;
-+			}
-+		}
- 	}
- 
--	return ret;
-+	return 0;
- }
- 
- static void connector_possible_encoders_drop_link(struct config_item *src,
-@@ -1347,18 +1597,40 @@ static void connector_possible_encoders_drop_link(struct config_item *src,
- {
- 	struct vkms_configfs_connector *connector;
- 	struct vkms_configfs_encoder *encoder;
-+	struct vkms_connector *vkms_conn = NULL;
-+	struct drm_encoder *drm_encoder = NULL;
- 
- 	connector = connector_possible_encoders_item_to_vkms_configfs_connector(src);
- 	encoder = encoder_item_to_vkms_configfs_encoder(target);
- 
--	scoped_guard(mutex, &connector->dev->config->lock) {
--		if (connector->dev->enabled && connector->config->dynamic &&
--		    connector->config->enabled && connector->config->connector)
--			vkms_connector_hot_detach_encoder(connector->config->connector,
--							  encoder->config->encoder);
-+	/*
-+	 * Take dev_lock as well (mandatory lock order: dev_lock ->
-+	 * mode_config.mutex -> config->lock) so the enabled/connector reads
-+	 * below cannot race the hot-add/hot-remove window of
-+	 * connector_enabled_store(), and so the connector and the device
-+	 * cannot be torn down while the DRM-core detach below runs.
-+	 */
-+	scoped_guard(mutex, &connector->dev->config->dev_lock) {
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			if (connector->dev->enabled && connector->config->dynamic &&
-+			    connector->config->enabled && connector->config->connector) {
-+				vkms_conn = connector->config->connector;
-+				drm_encoder = encoder->config->encoder;
-+			}
- 
--		vkms_config_connector_detach_encoder(connector->config,
--						     encoder->config);
-+			vkms_config_connector_detach_encoder(connector->config,
-+							     encoder->config);
-+		}
-+
-+		/*
-+		 * config->lock is released: run the DRM-core detach under
-+		 * mode_config.mutex (taken by vkms_connector_hot_detach_encoder())
-+		 * so that connector->encoder/possible_encoders are accessed
-+		 * under the same lock as the atomic path. dev_lock stays held,
-+		 * so the connector cannot be hot-removed in between.
-+		 */
-+		if (vkms_conn)
-+			vkms_connector_hot_detach_encoder(vkms_conn, drm_encoder);
- 	}
- }
- 
-@@ -1382,9 +1654,6 @@ static struct config_group *make_connector_group(struct config_group *group,
- 	dev = child_group_to_vkms_configfs_device(group);
- 
- 	scoped_guard(mutex, &dev->config->lock) {
--		if (dev->enabled)
--			return ERR_PTR(-EBUSY);
--
- 		connector = kzalloc_obj(*connector);
- 		if (!connector)
- 			return ERR_PTR(-ENOMEM);
-@@ -1398,6 +1667,9 @@ static struct config_group *make_connector_group(struct config_group *group,
- 			return ERR_PTR(ret);
+ 			vkms_config_connector_put(connector_cfg);
  		}
+ 	}
+@@ -509,6 +519,43 @@ static bool valid_connector_colorspaces(const struct vkms_config *config)
+ 	return true;
+ }
  
-+		vkms_config_connector_set_dynamic(connector->config, connector->dev->enabled);
-+		vkms_config_connector_set_enabled(connector->config, !connector->dev->enabled);
++static bool valid_connector_parents(const struct vkms_config *config)
++{
++	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
 +
- 		config_group_init_type_name(&connector->group, name,
- 					    &connector_item_type);
++	struct vkms_config_connector *connector_cfg;
++	const struct vkms_config_connector *parent;
++	size_t num_connectors = 0;
++	size_t depth;
++
++	vkms_config_for_each_connector(config, connector_cfg)
++		num_connectors++;
++
++	vkms_config_for_each_connector(config, connector_cfg) {
++		bool expected_status = !connector_cfg->dynamic || connector_cfg->enabled;
++
++		parent = connector_cfg;
++		for (depth = 0; parent; depth++) {
++			/* A loop in the parent chain is walked more than
++			 * num_connectors times.
++			 */
++			if (depth > num_connectors) {
++				drm_info(dev, "Parents of connector should not form a loop\n");
++				return false;
++			}
++
++			if (expected_status && (!parent->dynamic || parent->enabled) != expected_status) {
++				drm_info(dev, "All parents of an enabled connector must be enabled\n");
++				return false;
++			}
++
++			parent = vkms_config_connector_get_parent(parent);
++		}
++	}
++
++	return true;
++}
++
+ bool vkms_config_is_valid(const struct vkms_config *config)
+ {
+ 	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
+@@ -589,6 +636,9 @@ bool vkms_config_is_valid(const struct vkms_config *config)
+ 	if (!valid_connector_colorspaces(config))
+ 		return false;
  
++	if (!valid_connector_parents(config))
++		return false;
++
+ 	return true;
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_is_valid);
+@@ -1100,6 +1150,8 @@ static void vkms_config_connector_release(struct kref *ref)
+ 	if (!connector_cfg->unlinked)
+ 		list_del_init(&connector_cfg->link);
+ 	vkms_config_put(connector_cfg->config);
++	if (connector_cfg->parent)
++		vkms_config_connector_put(connector_cfg->parent);
+ 	if (connector_cfg->edid)
+ 		call_rcu(&rcu_dereference_protected(connector_cfg->edid, true)->rcu, vkms_config_edid_rcu_cb);
+ 	kfree_rcu(connector_cfg, rcu);
+@@ -1186,7 +1238,8 @@ int vkms_config_connector_set_edid(struct vkms_config_connector *connector_cfg,
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_set_edid);
+ 
+-void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
++void vkms_config_destroy_connector(struct vkms_config *config,
++				   struct vkms_config_connector *connector_cfg)
+ {
+ 	/*
+ 	 * Pin the config, then unlink and drop the list's reference. If this
+@@ -1195,13 +1248,79 @@ void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
+ 	 * nor free the config (pinned). list_del_rcu() because a concurrent
+ 	 * dump may still be walking this connector.
+ 	 */
+-	vkms_config_get(connector_cfg->config);
++	vkms_config_get(config);
+ 	list_del_rcu(&connector_cfg->link);
+ 	connector_cfg->unlinked = true;
++	/*
++	 * The connector is logically destroyed but stays allocated
++	 * while its children still hold a reference on it; detach it
++	 * from its own parent now. Without this, a parent cycle
++	 * (accepted at link time, rejected when enabling the device)
++	 * would keep every member of the cycle alive forever, as
++	 * plain krefs cannot be reclaimed in a loop.
++	 */
++	if (connector_cfg->parent) {
++		struct vkms_config_connector *parent = connector_cfg->parent;
++
++		connector_cfg->parent = NULL;
++		vkms_config_connector_put(parent);
++	}
++
+ 	vkms_config_connector_put(connector_cfg);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_connector);
+ 
++void vkms_config_connector_attach_parent(struct vkms_config_connector *connector_cfg,
++					 struct vkms_config_connector *parent)
++{
++	if (parent)
++		vkms_config_connector_get(parent);
++
++	if (connector_cfg->parent)
++		vkms_config_connector_put(connector_cfg->parent);
++
++	connector_cfg->parent = parent;
++}
++EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_attach_parent);
++
++bool vkms_config_connector_parent_cycle(const struct vkms_config_connector *connector_cfg,
++					const struct vkms_config_connector *parent_cfg)
++{
++	const struct vkms_config_connector *ancestor = parent_cfg;
++	struct vkms_config_connector *iter;
++	size_t num_connectors = 0;
++	size_t depth;
++
++	if (!parent_cfg)
++		return false;
++
++	/* Self-link */
++	if (parent_cfg == connector_cfg)
++		return true;
++
++	vkms_config_for_each_connector(connector_cfg->config, iter)
++		num_connectors++;
++
++	/*
++	 * Walk the ancestors of the prospective parent: the new chain of
++	 * @connector_cfg loops if it reaches @connector_cfg, or if it is walked
++	 * more than num_connectors times, which can only happen when a loop
++	 * already exists (same bound as valid_connector_parents()).
++	 */
++	for (depth = 0; ancestor; depth++) {
++		if (ancestor == connector_cfg)
++			return true;
++
++		if (depth > num_connectors)
++			return true;
++
++		ancestor = vkms_config_connector_get_parent(ancestor);
++	}
++
++	return false;
++}
++EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_parent_cycle);
++
+ int __must_check vkms_config_connector_attach_encoder(struct vkms_config_connector *connector_cfg,
+ 						      struct vkms_config_encoder *encoder_cfg)
+ {
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index 3e9fc95de681..ab8887b9b4b8 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -190,6 +190,13 @@ struct vkms_config_edid {
+  * @possible_encoders: Array of encoders that can be used with this connector
+  * @unlinked: Set when the connector was unlinked from config->connectors
+  *            by vkms_config_destroy_connector()
++ * @parent: To emulate MST connector, pointer to the parent connector. Attaching
++ *          a parent takes a reference on it; the parent then stays allocated
++ *          until the child detaches or is released, even if the parent itself
++ *          is destroyed (it then stays logically detached: vkms_config_connector_get_parent()
++ *          reports NULL for it)
++ * @port_id: To emulate MST connector, this contains the physical port id. Used to
++ *           generate the PATH property.
+  * @connector: Internal usage. This pointer should never be considered as valid.
+  *             It can be used to store a temporary reference to a VKMS connector
+  *             during device creation. This pointer is not managed by the
+@@ -211,6 +218,8 @@ struct vkms_config_connector {
+ 	struct vkms_config_edid __rcu *edid;
+ 	struct xarray possible_encoders;
+ 	bool unlinked;
++	struct vkms_config_connector *parent;
++	u8 port_id;
+ 
+ 	/* Internal usage */
+ 	struct vkms_connector *connector;
+@@ -440,6 +449,92 @@ static inline void vkms_config_edid_put(struct vkms_config_edid *edid)
+ 	if (edid)
+ 		kref_put(&edid->refcount, vkms_config_edid_release);
+ }
++/**
++ * vkms_config_connector_attach_parent - Attach a connector to a parent connector
++ * @connector_cfg: Connector to attach
++ * @parent: Parent connector to attach @connector_cfg to. Can be NULL to detach
++ *          the current parent.
++ *
++ * Attaching takes a reference on @parent, detached or replaced parents are
++ * released. Must be called with the configuration lock held, as the release
++ * of a replaced parent can free it.
++ */
++void vkms_config_connector_attach_parent(struct vkms_config_connector *connector_cfg,
++					 struct vkms_config_connector *parent);
++
++/**
++ * vkms_config_connector_parent_cycle - Check whether attaching a parent would loop
++ * @connector_cfg: Connector that would get @parent_cfg as its parent
++ * @parent_cfg: Prospective parent connector, may be NULL
++ *
++ * Must be called with the configuration lock held.
++ *
++ * Walks the ancestor chain of @parent_cfg: attaching it to @connector_cfg
++ * makes the parent chain of @connector_cfg loop if the chain reaches
++ * @connector_cfg itself (this includes the self-link @parent_cfg ==
++ * @connector_cfg), or if the chain is longer than the number of connectors
++ * in the configuration, which can only happen if a loop already exists.
++ *
++ * Returns: true if attaching @parent_cfg to @connector_cfg would make the
++ * parent chain loop, false otherwise.
++ */
++bool vkms_config_connector_parent_cycle(const struct vkms_config_connector *connector_cfg,
++					const struct vkms_config_connector *parent_cfg);
++
++/**
++ * vkms_config_connector_get_parent - Get the parent connector of a connector
++ * @connector_cfg: Connector to get the parent from
++ *
++ * Returns:
++ * The parent connector of @connector_cfg, or NULL if none is assigned or if
++ * the parent was destroyed: a destroyed parent stays allocated while its
++ * children hold a reference on it, but is logically detached, and its
++ * children then behave as if they had no parent.
++ */
++static inline struct vkms_config_connector*
++vkms_config_connector_get_parent(const struct vkms_config_connector *connector_cfg)
++{
++	struct vkms_config_connector *parent = connector_cfg->parent;
++
++	/*
++	 * A destroyed parent is unlinked from config->connectors but stays
++	 * allocated while its children hold a reference on it. list_del_rcu()
++	 * leaves link.next pointing at the old neighbor, so list_empty() is
++	 * false for it; use the unlinked flag (set by
++	 * vkms_config_destroy_connector()) instead, plus list_empty() for the
++	 * list_del_init() done by the release path.
++	 */
++	if (parent && (parent->unlinked || list_empty(&parent->link)))
++		return NULL;
++
++	return parent;
++}
++
++/**
++ * vkms_config_connector_get_port_id() - Get the port ID for a connector
++ * @connector_cfg: Connector configuration to query
++ *
++ * Returns:
++ * The port ID for this connector.
++ */
++static inline u8
++vkms_config_connector_get_port_id(const struct vkms_config_connector *connector_cfg)
++{
++	return connector_cfg->port_id;
++}
++
++/**
++ * vkms_config_connector_set_port_id() - Set the port ID for a connector
++ * @connector_cfg: Connector configuration to modify
++ * @port_id: New port ID for this connector
++ */
++static inline void
++vkms_config_connector_set_port_id(struct vkms_config_connector *connector_cfg,
++				  u8 port_id)
++{
++	connector_cfg->port_id = port_id;
++}
++
+ 
+ int vkms_config_connector_set_edid(struct vkms_config_connector *connector_cfg,
+ 				   const u8 *edid, unsigned int len);
+@@ -1104,9 +1199,11 @@ void vkms_config_connector_put(struct vkms_config_connector *connector_cfg);
+ 
+ /**
+  * vkms_config_destroy_connector() - Remove and free a connector configuration
++ * @config: Configuration to remove the connector from
+  * @connector_cfg: Connector configuration to destroy
+  */
+-void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg);
++void vkms_config_destroy_connector(struct vkms_config *config,
++				   struct vkms_config_connector *connector_cfg);
+ 
+ /**
+  * vkms_config_connector_attach_encoder - Attach a connector to an encoder
+diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
+index fd818345a927..363dc662e07e 100644
+--- a/drivers/gpu/drm/vkms/vkms_configfs.c
++++ b/drivers/gpu/drm/vkms/vkms_configfs.c
+@@ -1490,7 +1490,7 @@ static void connector_release(struct config_item *item)
+ 			if (connector->dev->enabled && connector_cfg->dynamic && connector_cfg->enabled)
+ 				to_remove = connector_cfg->connector;
+ 
+-			vkms_config_destroy_connector(connector->config);
++			vkms_config_destroy_connector(connector->dev->config, connector->config);
+ 
+ 			kfree(connector);
+ 		}
+diff --git a/drivers/gpu/drm/vkms/vkms_connector.c b/drivers/gpu/drm/vkms/vkms_connector.c
+index ccc76efd8047..4282dfc79724 100644
+--- a/drivers/gpu/drm/vkms/vkms_connector.c
++++ b/drivers/gpu/drm/vkms/vkms_connector.c
+@@ -3,11 +3,94 @@
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_managed.h>
++#include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+ 
+ #include "vkms_config.h"
+ #include "vkms_connector.h"
+ 
++/**
++ * vkms_connector_build_path_property() - Build the PATH property string for MST connectors
++ * @connector: The connector to build the PATH property for
++ * @connector_cfg: The connector configuration
++ *
++ * The PATH property format is:
++ *     mst:<drm object ID of root connector>-<dash-separated list of port_id>
++ * For nested MST connectors, this builds the full path like mst:45-2-3-4-2
++ */
++static void vkms_connector_build_path_property(struct vkms_connector *connector,
++						       const struct vkms_config_connector *connector_cfg)
++{
++	const struct vkms_config_connector *current_cfg = connector_cfg;
++	const struct vkms_config_connector *root_cfg = NULL;
++	struct vkms_connector *root_connector = NULL;
++	char path[128]; /* Increased size for nested MST paths */
++	int len = 0;
++	u8 port_ids[16]; /* Max 16 levels of nesting */
++	int port_count = 0;
++	int i;
++
++	if (!vkms_config_connector_get_parent(connector_cfg))
++		return;
++
++	while (current_cfg) {
++		if (!vkms_config_connector_get_parent(current_cfg)) {
++			root_cfg = current_cfg;
++			break;
++		}
++
++		/*
++		 * Hard cap on the chain depth: parent links are validated when
++		 * the configuration is checked, but this walk can run while
++		 * the parent links are being modified concurrently (hot-add runs
++		 * outside config->lock), so a loop would spin forever here.
++		 * 16 levels matches the MST nesting limit of port_ids[].
++		 */
++		if (port_count >= ARRAY_SIZE(port_ids)) {
++			DRM_ERROR("vkms: connector parent chain deeper than %zu levels, possible loop\n",
++				  ARRAY_SIZE(port_ids));
++			return;
++		}
++
++		port_ids[port_count++] = current_cfg->port_id;
++
++		current_cfg = vkms_config_connector_get_parent(current_cfg);
++	}
++
++	if (!root_cfg || !root_cfg->connector)
++		return;
++
++	root_connector = root_cfg->connector;
++
++	len = snprintf(path, sizeof(path), "mst:%d", root_connector->base.base.id);
++
++	for (i = port_count - 1; i >= 0; i--) {
++		int added = snprintf(path + len, sizeof(path) - len,
++				     "-%u", port_ids[i]);
++		if (added < 0 || len + added >= sizeof(path))
++			return;
++		len += added;
++	}
++
++	drm_connector_set_path_property(&connector->base, path);
++}
++
++/**
++ * vkms_connector_update_path_properties() - Update PATH properties for all connectors
++ * @vkmsdev: VKMS device
++ *
++ * This should be called after all connectors are created to ensure parent connectors
++ * have valid DRM object IDs.
++ */
++void vkms_connector_update_path_properties(struct vkms_device *vkmsdev)
++{
++	struct vkms_config_connector *connector_cfg;
++
++	vkms_config_for_each_connector(vkmsdev->config, connector_cfg)
++		if (connector_cfg->connector)
++			vkms_connector_build_path_property(connector_cfg->connector, connector_cfg);
++}
++
+ static enum drm_connector_status vkms_connector_detect(struct drm_connector *connector,
+ 						       bool force)
+ {
+@@ -118,13 +201,6 @@ static const struct drm_connector_helper_funcs vkms_conn_helper_funcs = {
+ 	.best_encoder = vkms_conn_best_encoder,
+ };
+ 
+-static void vkms_connector_static_cfg_release(struct drm_device *dev, void *res)
+-{
+-	struct vkms_connector *connector = res;
+-
+-	vkms_config_connector_put(connector->cfg);
+-}
+-
+ /**
+  * vkms_connector_init - Common initialization for all vkms connectors
+  * @connector: Already allocated connector
+@@ -165,9 +241,25 @@ static int __must_check vkms_connector_init(struct vkms_connector *connector,
+ 	if (connector_cfg->type == DRM_MODE_CONNECTOR_VIRTUAL)
+ 		drm_connector_attach_edid_property(&connector->base);
+ 
++	if (vkms_config_connector_get_parent(connector_cfg))
++		drm_object_attach_property(&connector->base.base,
++					   connector->base.dev->mode_config.path_property, 0);
++
+ 	return 0;
+ }
+ 
++static void vkms_connector_static_cfg_release(struct drm_device *dev, void *res)
++{
++	struct vkms_connector *connector = res;
++
++	if (connector->cfg) {
++		scoped_guard(mutex, &connector->cfg->config->lock)
++			connector->cfg->connector = NULL;
++		vkms_config_connector_put(connector->cfg);
++		connector->cfg = NULL;
++	}
++}
++
+ struct vkms_connector *vkms_connector_init_static(struct vkms_device *vkmsdev,
+ 						  struct vkms_config_connector *connector_cfg)
+ {
+@@ -194,8 +286,12 @@ struct vkms_connector *vkms_connector_init_static(struct vkms_device *vkmsdev,
+ 	vkms_config_connector_get(connector_cfg);
+ 	ret = drmm_add_action_or_reset(dev, vkms_connector_static_cfg_release,
+ 				       connector);
+-	if (ret)
++	if (ret) {
++		/* The release action was not registered: drop the kref here */
++		connector->cfg = NULL;
++		vkms_config_connector_put(connector_cfg);
+ 		return ERR_PTR(ret);
++	}
+ 
+ 	return connector;
+ }
+@@ -287,6 +383,8 @@ struct vkms_connector *vkms_connector_hot_add(struct vkms_device *vkmsdev,
+ 		return ERR_PTR(ret);
+ 	}
+ 
++	vkms_connector_build_path_property(connector, connector_cfg);
++
+ 	/*
+ 	 * Attach the configuration before registration and serialize the
+ 	 * registration with in-flight probes: drm_mode_getconnector() holds
+diff --git a/drivers/gpu/drm/vkms/vkms_connector.h b/drivers/gpu/drm/vkms/vkms_connector.h
+index 4c09574faacf..de0431f579de 100644
+--- a/drivers/gpu/drm/vkms/vkms_connector.h
++++ b/drivers/gpu/drm/vkms/vkms_connector.h
+@@ -147,4 +147,13 @@ int vkms_connector_hot_attach_encoder(struct vkms_connector *connector,
+ int vkms_connector_hot_detach_encoder(struct vkms_connector *connector,
+ 				      struct drm_encoder *encoder);
+ 
++/**
++ * vkms_connector_update_path_properties() - Update PATH properties for all connectors
++ * @vkmsdev: VKMS device
++ *
++ * This should be called after all connectors are created to ensure parent connectors
++ * have valid DRM object IDs.
++ */
++void vkms_connector_update_path_properties(struct vkms_device *vkmsdev);
++
+ #endif /* _VKMS_CONNECTOR_H_ */
+diff --git a/drivers/gpu/drm/vkms/vkms_output.c b/drivers/gpu/drm/vkms/vkms_output.c
+index bd490ff81eab..a199b18f683f 100644
+--- a/drivers/gpu/drm/vkms/vkms_output.c
++++ b/drivers/gpu/drm/vkms/vkms_output.c
+@@ -100,20 +100,37 @@ int vkms_output_init(struct vkms_device *vkmsdev)
+ 			struct vkms_config_encoder *possible_encoder;
+ 			unsigned long idx = 0;
+ 
+-			connector_cfg->connector = vkms_connector_init_static(vkmsdev, connector_cfg);
+-			if (IS_ERR(connector_cfg->connector)) {
+-				DRM_ERROR("Failed to init connector\n");
+-				return PTR_ERR(connector_cfg->connector);
+-			}
++			if (connector_cfg->enabled) {
++				struct vkms_connector *conn;
+ 
+-			vkms_config_connector_for_each_possible_encoder(connector_cfg,
+-									idx,
+-									possible_encoder) {
+-				ret = drm_connector_attach_encoder(&connector_cfg->connector->base,
+-								   possible_encoder->encoder);
+-				if (ret) {
+-					DRM_ERROR("Failed to attach connector to encoder\n");
+-					return ret;
++				conn = vkms_connector_init_static(vkmsdev, connector_cfg);
++				if (IS_ERR(conn)) {
++					DRM_ERROR("Failed to init connector\n");
++					return PTR_ERR(conn);
++				}
++
++				connector_cfg->connector = conn;
++
++				vkms_config_connector_for_each_possible_encoder(connector_cfg,
++										idx,
++										possible_encoder) {
++					/*
++					 * Device creation time: the device is not registered
++					 * yet, so no modeset can be in flight and no other
++					 * thread can hold mode_config.mutex on this device
++					 * (dev_lock serializes configfs against this path).
++					 * Taking it here keeps the connector->encoder
++					 * accesses under the same lock as the atomic path,
++					 * uniformly with the runtime attach paths.
++					 */
++					scoped_guard(mutex, &dev->mode_config.mutex)
++						ret = drm_connector_attach_encoder(
++							&connector_cfg->connector->base,
++							possible_encoder->encoder);
++					if (ret) {
++						DRM_ERROR("Failed to attach connector to encoder\n");
++						return ret;
++					}
+ 				}
+ 			}
+ 		}
+@@ -153,6 +170,8 @@ int vkms_output_init(struct vkms_device *vkmsdev)
+ 				connector_cfg->connector = conn;
+ 			}
+ 		}
++
++		vkms_connector_update_path_properties(vkmsdev);
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.56.0
