@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F050606A684
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27802606A33E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zvbu/tcG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ykc1uJSO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71E281138D3;
-	Fri, 18 Dec 2026 16:50:56 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 74BFE1138D0;
- Fri, 18 Dec 2026 16:48:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F92F1138D7;
+	Fri, 18 Dec 2026 16:50:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 029751138C5;
+ Fri, 18 Dec 2026 16:47:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 30246404E5;
- Fri, 18 Dec 2026 16:48:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F721F000DB;
- Fri, 18 Dec 2026 16:48:19 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2C3E062A17;
+ Fri, 18 Dec 2026 16:47:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AEE41F000DD;
+ Fri, 18 Dec 2026 16:47:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797612501;
- bh=5fPju60xqpKRcn+QP2mht9TfVM1oU/FlMD53bne9iy0=;
+ s=k20260515; t=1797612470;
+ bh=QfrPEtQKavTvjZ6L2kUT/Cs1LmZUvawU6zdn4ydFHIg=;
  h=From:To:Cc:Subject:Date;
- b=Zvbu/tcGkV0/tQoUiv6X4d4sp5j4qM6dRI+ZY94fU5YyQ56S0ULzJS4z61vbjO/QR
- u2anTdbQLOFR7sjX1/+hMLMmolzuiZyoE1c96ZBIJOSU6iDQPFislRteDvbgdDEMmS
- eth0xNrulxTm+u/LWhJUKVKNlOgJVrNq2wddN65DmnApcxzuX15rJcUh8VEJiEkAUE
- 1bfIBXfyY+owX+r81H6EbIb2wmIRYWqx6gQEGCYasZatIxaQq+YYOD9j+Sb2aQCbHp
- 9wFh35dQoi6aN4Sf0AUA6hGMFgv6Y0Ko9g7IIK+xx74o8ik5kkRY3Kw7m9v6UtK0XB
- A9THj0t77z9lQ==
+ b=Ykc1uJSOTTH9ZPv/IjXr7Yxt6QKvvXf4elmdEFUmuaXs88EbsZO9y3WbHRtWbohNc
+ +1xycoByuriRTKJa+up2ByIYQMeIGjER30s2DdepgH3aqWD5+iH5tIqhstdejHAa3n
+ p/3r0Io+4FEdjT26LfOuO14MGIS4GeRl3GnoYrNjnVV/78OBSJpG7kErogaLNdjd9Y
+ eKPMFGRF3tbWQq0sItAUMGTegZNdvs7+srweAR9AaXgJY8t6nQ0cji3mowUFpu9YlT
+ vo72E16chb/mqxV8rqeQ3qC9rLZEHbiMbH9PtLweW07VHVD9ymYiFiq7eCgs2AxRFs
+ OBM1BSWQbEDJQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, Uma Shankar <uma.shankar@intel.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
 Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
- John Harrison <John.C.Harrison@Intel.com>, intel-gfx@lists.freedesktop.org,
+ Vitaly Prosyak <vitaly.prosyak@amd.com>,
+ Tom St Denis <tom.stdenis@amd.com>, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/i915/guc: Don't unpin contexts under the context_lookup
- lock
-Date: Fri, 18 Dec 2026 11:48:18 -0500
-Message-ID: <20261218164818.3544517-1-sashal@kernel.org>
+Subject: [PATCH 1/2] drm/amdgpu/gfx7: take srbm_mutex before grbm_idx_mutex in
+ gfx_v7_0_constants_init()
+Date: Fri, 18 Dec 2026 11:47:47 -0500
+Message-ID: <20261218164748.3544072-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -62,51 +61,75 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_guc_submission_print_context_info() holds the context_lookup
-xa_lock for the whole walk, and guc_log_context() pins and unpins each
-active context. If the other pins are dropped in between, that unpin
-can end up in unpin_guc_id(), which takes submission_state.lock.
-release_guc_id() and guc_context_destroy() take the same two locks in
-the opposite order, so reading guc_registered_contexts can deadlock
-against context teardown.
+gfx_v7_0_constants_init() takes srbm_mutex while holding grbm_idx_mutex,
+once directly and once in gfx_v7_0_init_compute_vmid(). That's the
+reverse of the srbm_mutex -> grbm_idx_mutex order amdgpu_lockdep_init()
+records at module load, so with lockdep enabled gfx hw_init on a CIK
+GPU triggers a circular locking report.
 
-Take a reference on each context and drop the xa_lock while printing
-it, as the other context_lookup walks in this file do. Contexts that
-are already being destroyed are skipped.
+Take srbm_mutex before grbm_idx_mutex for the whole section and drop
+the nested srbm_mutex lock/unlock pairs. The register writes don't
+change.
 
-Found with slockdep.
+Found while reviewing a fix for a slockdep report.
 
-Fixes: 579652698963 ("drm/i915/guc: Debug print LRC state entries only if the context is pinned")
+Fixes: 1d0f5838b126 ("drm/amdgpu: Add lockdep annotations for lock ordering validation")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-index 6234ba4b69b03..481d4fcfb5adc 100644
---- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-+++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-@@ -5597,6 +5597,11 @@ void intel_guc_submission_print_context_info(struct intel_guc *guc,
- 	xa_for_each(&guc->context_lookup, index, ce) {
- 		GEM_BUG_ON(intel_context_is_child(ce));
- 
-+		if (!kref_get_unless_zero(&ce->ref))
-+			continue;
-+
-+		xa_unlock(&guc->context_lookup);
-+
- 		guc_log_context(p, ce);
- 		guc_log_context_priority(p, ce);
- 
-@@ -5629,6 +5634,9 @@ void intel_guc_submission_print_context_info(struct intel_guc *guc,
- 			for_each_child(ce, child)
- 				guc_log_context(p, child);
- 		}
-+
-+		intel_context_put(ce);
-+		xa_lock(&guc->context_lookup);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
+index 3c9e478d5f6e7..2c8b80eeee870 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c
+@@ -1836,7 +1836,6 @@ static void gfx_v7_0_init_compute_vmid(struct amdgpu_device *adev)
+ 	sh_mem_config = SH_MEM_ALIGNMENT_MODE_UNALIGNED <<
+ 			SH_MEM_CONFIG__ALIGNMENT_MODE__SHIFT;
+ 	sh_mem_config |= MTYPE_NONCACHED << SH_MEM_CONFIG__DEFAULT_MTYPE__SHIFT;
+-	mutex_lock(&adev->srbm_mutex);
+ 	for_each_uq_gfx_vmid(i, adev) {
+ 		cik_srbm_select(adev, 0, 0, 0, i);
+ 		/* CP and shaders */
+@@ -1846,7 +1845,6 @@ static void gfx_v7_0_init_compute_vmid(struct amdgpu_device *adev)
+ 		WREG32(mmSH_MEM_BASES, sh_mem_bases);
  	}
- 	xa_unlock_irqrestore(&guc->context_lookup, flags);
+ 	cik_srbm_select(adev, 0, 0, 0, 0);
+-	mutex_unlock(&adev->srbm_mutex);
+ 
+ 	/* Initialize all compute VMIDs to have no GDS, GWS, or OA
+ 	   access. These should be enabled by FW for target VMIDs. */
+@@ -1912,6 +1910,7 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
+ 	       (0x30 << CP_MEQ_THRESHOLDS__MEQ1_START__SHIFT) |
+ 	       (0x60 << CP_MEQ_THRESHOLDS__MEQ2_START__SHIFT));
+ 
++	mutex_lock(&adev->srbm_mutex);
+ 	mutex_lock(&adev->grbm_idx_mutex);
+ 	/*
+ 	 * making sure that the following register writes will be broadcasted
+@@ -1937,7 +1936,6 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
+ 				   INDEX_STRIDE, 3);
+ 	WREG32(mmSH_STATIC_MEM_CONFIG, sh_static_mem_cfg);
+ 
+-	mutex_lock(&adev->srbm_mutex);
+ 	for_each_vmid_and_zero(i, adev, 0) {
+ 		if (i == 0)
+ 			sh_mem_base = 0;
+@@ -1951,7 +1949,6 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
+ 		WREG32(mmSH_MEM_BASES, sh_mem_base);
+ 	}
+ 	cik_srbm_select(adev, 0, 0, 0, 0);
+-	mutex_unlock(&adev->srbm_mutex);
+ 
+ 	gfx_v7_0_init_compute_vmid(adev);
+ 	gfx_v7_0_init_gds_vmid(adev);
+@@ -2017,6 +2014,7 @@ static void gfx_v7_0_constants_init(struct amdgpu_device *adev)
+ 	WREG32(mmSPI_ARB_PRIORITY, tmp);
+ 
+ 	mutex_unlock(&adev->grbm_idx_mutex);
++	mutex_unlock(&adev->srbm_mutex);
+ 
+ 	udelay(50);
  }
 -- 
 2.53.0
