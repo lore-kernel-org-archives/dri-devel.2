@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635B6606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B755D606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:11:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUXNEEBr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNMhxsJo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BDCE9113825;
-	Fri, 18 Dec 2026 19:08:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D700113825
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:08:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 204F2113A05;
+	Fri, 18 Dec 2026 19:11:16 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB27F113848
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:11:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8699E45578;
- Fri, 18 Dec 2026 19:08:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57B7C1F000DC;
- Fri, 18 Dec 2026 19:08:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D47ED600F9;
+ Fri, 18 Dec 2026 19:11:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7999D1F000D9;
+ Fri, 18 Dec 2026 19:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797620913;
- bh=fR5DXDl/KaDK2puO5f8vPAu/fdtp4oP2PGBSgA3pCEI=;
+ s=k20260515; t=1797621068;
+ bh=D5FiCky8R4CsAXHFvLxXSF2hsN3lxEDJeP0EZDax46Y=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=YUXNEEBrHk2IKMn1Omw0KUJ3xIzfJSJ1Kd4tWuiBwDDyr6xu3KejTk5UGhbgWx/ey
- 2JICLoQP2pY7zRJzwP/buhGC9Bx89roJG3akF1JK0eyTYnhyOZqgpdcIrnYTv4wgAB
- 0vW+egB6MUscuZ/HVEIaOXuSpsIw0PX2/8J9JDV5Y89gW1mu+jV4nrb+GBplwCYZuG
- +mmtM6IZo7YX0UXOMB6SCd/QWOswtW5i9tE5PIk7uyFNtZdNbQkVl1JhbIt2w7KIuh
- BC5y2ZEfGvxIOV8T9aQBVgLD1xerb3hjHOMPFO3RdXyvNB4debbifoiOcXO3aokiCp
- MAkEMgDtVaXUA==
-Message-ID: <sashiko-outbox-278479@kernel.org>
+ b=hNMhxsJoFgPORedXBUPILdcr0ZNnqYecH0e4UCy3LnPTJtgxTkMLCQWLYXRWVy7TF
+ IyvQ/sHEQy1BfwyekhyCtAUb6ZOpSL8hd9JWLHTO4VLzi5ecMj1uNnZaoQ+ZQ+TGTC
+ egq997X5rSkb9V0uZu42XsUOIhb8g8dHwtUbTrePvDwsTJYVqYtNrXuAKpXLQIK99r
+ 96jrxxM1Ha1AlBJMwtE/HmxVS8dSR6L+YKirpN2xfL+Sweq/mQg8BmxEPyR7k+FgyD
+ OPtEwJYOrRTNsx7qvbwh+IvrvUvYUZA6Pvd6opbCwtpAUxIlpBLawU9bFFO2b8hjKm
+ qqZBiqvybwU4g==
+Message-ID: <sashiko-outbox-278483@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 24/42] drm/vkms: Introduce configfs for plane format
+Subject: Re: [PATCH v8 26/42] drm/vkms: Introduce config for plane zpos
+ property
 To: "Louis Chauvet" <louis.chauvet@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-vkms-all-config-v8-24-009c1c59b71a@bootlin.com>
+In-Reply-To: <20261218-vkms-all-config-v8-26-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <20261218-vkms-all-config-v8-24-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-26-009c1c59b71a@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:08:31 +0000
+Date: Fri, 18 Dec 2026 19:11:08 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,121 +62,132 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/vkms: UAF on supported_formats in
-  plane_supported_formats_store()
-- [Low] drm/vkms: plane_supported_formats_store() casts away const and
-  ignores strim()
+- [Medium] drm/vkms: unbounded zpos values overflow
+  drm_atomic_commit_zpos_cmp()
+- [Medium] drm/vkms: UAF and data races in vkms_config_show() under RCU
 --
 
-commit 52abd29894fd29be2b7d929489b4fd8ddc63f84b
+commit 51b9cfa78e541ca2b0e96de2be466e7a0d09d228
 Author: Louis Chauvet <louis.chauvet@bootlin.com>
 
-drm/vkms: Introduce configfs for plane format
+drm/vkms: Introduce config for plane zpos property
 
-This commit adds a supported_formats configfs attribute for VKMS planes,
-allowing userspace to add or remove individual fourcc formats or enable
-and disable all supported formats.
+This commit adds configuration fields, accessors, validation, debugfs
+output, and kunit tests for the plane zpos property, and creates mutable
+or immutable zpos properties in vkms_plane_init().
 
-> diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/=
-vkms_configfs.c
-> index fb9d543749f75..d4dfe7680bb60 100644
-> --- a/drivers/gpu/drm/vkms/vkms_configfs.c
-> +++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-
-[ ... ]
-
-> @@ -574,6 +577,88 @@ static ssize_t plane_default_color_encoding_store(st=
-ruct config_item *item,
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vk=
+ms_config.c
+> index 6d50c73a36d48..6f32fab309daa 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.c
+> +++ b/drivers/gpu/drm/vkms/vkms_config.c
 
 [ ... ]
 
-> +static ssize_t plane_supported_formats_store(struct config_item *item,
-> +					     const char *page, size_t count)
+> @@ -287,6 +290,34 @@ bool vkms_config_valid_plane_color_range(const struc=
+t vkms_config *config,
+>  }
+>  EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_color_range);
+> =20
+> +VISIBLE_IF_KUNIT
+> +bool vkms_config_valid_plane_zpos(const struct vkms_config *config,
+> +				  const struct vkms_config_plane *plane_cfg)
 > +{
-> +	struct vkms_configfs_plane *plane;
-> +	ssize_t ret_count =3D count;
-> +	int ret =3D 0;
+> +	struct drm_device *dev =3D config->dev ? &config->dev->drm : NULL;
 > +
-> +	plane =3D plane_item_to_vkms_configfs_plane(item);
+> +	if (!vkms_config_plane_get_zpos_enabled(plane_cfg) ||
+> +	    !vkms_config_plane_get_zpos_mutable(plane_cfg))
+> +		return true;
 > +
-> +	count =3D strlen(strim((char *)page));
+> +	if (vkms_config_plane_get_zpos_initial(plane_cfg) >
+> +	    vkms_config_plane_get_zpos_max(plane_cfg)) {
+> +		drm_info(dev, "Configured initial zpos value bigger than zpos max\n");
+> +		return false;
+> +	}
 > +
-> +	if (count < 2 || count > 5)
-> +		return -EINVAL;
+> +	if (vkms_config_plane_get_zpos_max(plane_cfg) <
+> +	    vkms_config_plane_get_zpos_min(plane_cfg) ||
+> +	    vkms_config_plane_get_zpos_initial(plane_cfg) <
+> +	    vkms_config_plane_get_zpos_min(plane_cfg)) {
+> +		drm_info(dev, "Configured zpos value outside (zpos min; zpos max)\n");
+> +		return false;
+> +	}
 > +
-> +	if (page[0] !=3D '+' && page[0] !=3D '-')
-> +		return -EINVAL;
-
-[Severity: Low]
-Should plane_supported_formats_store() avoid casting away const on page
-and discarding the pointer returned by strim()?
-
-strim() writes a NUL byte in place to trim trailing whitespace, which
-breaks the const char * contract of configfs_attribute.store even though
-configfs currently backs page with a writable kmalloc buffer.  It also
-strips leading whitespace by returning skip_spaces(s) without shifting the
-buffer, so discarding its return value leaves page[0] and &page[1]
-indexing the original pointer while count reflects the trimmed length.
-
-Parsing a const char * pointer via skip_spaces() and decrementing the
-length from the end for trailing whitespace would avoid both issues.
-
-[ ... ]
-
-> +	scoped_guard(mutex, &plane->dev->config->lock) {
-> +		if (plane->dev->enabled)
-> +			return -EBUSY;
-> +
-> +		char fmt[4] =3D { ' ', ' ', ' ', ' ' };
-> +		u32 fourcc;
-> +
-> +		memcpy(fmt, &page[1], min(count - 1, 4));
-> +
-> +		fourcc =3D fourcc_code(fmt[0], fmt[1], fmt[2], fmt[3]);
-> +
-> +		if (page[0] =3D=3D '+' && page[1] =3D=3D '*')
-> +			ret =3D vkms_config_plane_add_all_formats(plane->config);
-> +		else if (page[0] =3D=3D '-' && page[1] =3D=3D '*')
-> +			vkms_config_plane_remove_all_formats(plane->config);
-> +		else if (page[0] =3D=3D '+')
-> +			ret =3D vkms_config_plane_add_format(plane->config, fourcc);
-> +		else if (page[0] =3D=3D '-')
-> +			vkms_config_plane_remove_format(plane->config, fourcc);
+> +	return true;
+> +}
+> +EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_zpos);
 
 [Severity: Medium]
-Can plane_supported_formats_store() trigger a use-after-free on
-supported_formats when racing with device disablement and debugfs reads?
+Can unbounded zpos values overflow the comparator in
+drm_atomic_commit_zpos_cmp()?
 
-device_enabled_store() clears dev->enabled and drops dev->config->lock
-before vkms_destroy_locked() calls drm_dev_unregister() to remove debugfs
-and drain vkms_config_show().  vkms_config_show() only holds
-rcu_read_lock() while show_formats() iterates plane_cfg->supported_formats.
+vkms_config_valid_plane_zpos() accepts values up to UINT_MAX (including
+when zpos_mutable is false), and vkms_plane_init() exposes them as DRM
+zpos properties.  Because vkms_modeset_init() sets normalize_zpos, atomic
+commits sort planes via drm_atomic_commit_zpos_cmp():
 
-CPU0                     CPU1                      CPU2
-device_enabled_store()                             vkms_config_show()
-  lock(dev_lock)                                     rcu_read_lock()
-  lock(config->lock)                                 show_formats(...)
-  dev->enabled =3D false
-  unlock(config->lock)
-  vkms_destroy_locked()
-    drm_dev_unregister() plane_supported_formats_store()
-      ...                  lock(config->lock)
-                           dev->enabled =3D=3D false
-                           vkms_config_plane_remove_all_formats()
-                             kfree(supported_formats)
-                                                     &formats[i]
-                                                       <-- use-after-free
+drivers/gpu/drm/drm_blend.c:drm_atomic_commit_zpos_cmp() {
+	...
+	if (sa->zpos !=3D sb->zpos)
+		return sa->zpos - sb->zpos;
+	...
+}
 
-vkms_config_plane_remove_all_formats() frees supported_formats immediately
-with kfree() and sets it to NULL without an RCU grace period, and
-vkms_config_plane_add_format() / vkms_config_plane_add_all_formats() use
-krealloc_array(), which can also free the old array synchronously.  This
-leaves show_formats() exposed to a use-after-free, NULL pointer
-dereference, or out-of-bounds read.
+When two active planes differ in zpos by more than INT_MAX (for example 0
+and 0x80000001U), the signed int conversion overflows and inverts the
+order, corrupting plane stacking.  Capping zpos values at INT_MAX in
+vkms_config_valid_plane_zpos() for both mutable and immutable planes would
+prevent the overflow.
 
-Holding dev->config->dev_lock here (or updating supported_formats under
-RCU) would close the race.
+[ ... ]
+
+> @@ -573,6 +620,16 @@ static int vkms_config_show(struct seq_file *m, void=
+ *data)
+>  			show_formats(m, vkms_config_plane_get_supported_formats(plane_cfg),
+>  				     vkms_config_plane_get_supported_formats_count(plane_cfg));
+>  			seq_puts(m, "\n");
+> +			seq_printf(m, "\tzpos_enabled=3D%s\n",
+> +				   str_true_false(vkms_config_plane_get_zpos_enabled(plane_cfg)));
+> +			seq_printf(m, "\tzpos_mutable=3D%s\n",
+> +				   str_true_false(vkms_config_plane_get_zpos_mutable(plane_cfg)));
+> +			seq_printf(m, "\tzpos_min=3D%u\n",
+> +				   vkms_config_plane_get_zpos_min(plane_cfg));
+> +			seq_printf(m, "\tzpos_initial=3D%u\n",
+> +				   vkms_config_plane_get_zpos_initial(plane_cfg));
+> +			seq_printf(m, "\tzpos_max=3D%u\n",
+> +				   vkms_config_plane_get_zpos_max(plane_cfg));
+>  		}
+
+[Severity: Medium]
+Can vkms_config_show() hit a use-after-free on supported_formats or data
+races on the new zpos fields because it runs under RCU without
+config->lock?
+
+In vkms_configfs.c, device_enabled_store() clears dev->enabled and drops
+config->lock before vkms_destroy_locked() calls drm_dev_unregister().
+While drm_dev_unregister() waits for an active debugfs reader, configfs
+writers can acquire config->lock and mutate the plane configuration:
+
+CPU0                               CPU1
+vkms_config_show()
+  scoped_guard(rcu)
+  formats =3D
+    plane_cfg->supported_formats
+                                   plane_supported_formats_store()
+                                     lock(&config->lock)
+                                     vkms_config_plane_remove_all_formats()
+                                       kfree(plane_cfg->supported_formats)
+  show_formats(..., formats, ...)
+    seq_printf(..., &formats[i])  <-- use-after-free
+
+Because vkms_config_plane_remove_all_formats() frees supported_formats
+without RCU deferral, show_formats() can dereference freed memory or a
+NULL pointer.  The plain loads of the new zpos_* fields here also have
+data races against concurrent configfs updates.
+
+Holding config->lock in vkms_config_show() would serialize it against
+configfs mutations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-vkms-all-c=
-onfig-v8-0-009c1c59b71a@bootlin.com?part=3D24
+onfig-v8-0-009c1c59b71a@bootlin.com?part=3D26
