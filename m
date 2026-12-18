@@ -2,47 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A536606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8092606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPdXu0I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwGUVFy+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E97E113BAE;
-	Fri, 18 Dec 2026 23:41:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23A3F10F2CE;
+	Fri, 18 Dec 2026 23:41:57 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A246C113BAF
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:41:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 737D0113BAC
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:41:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8C18D40B21;
- Fri, 18 Dec 2026 23:41:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1D21F000DB;
+ by sea.source.kernel.org (Postfix) with ESMTP id 5C4864572D;
+ Fri, 18 Dec 2026 23:41:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52391F000E4;
  Fri, 18 Dec 2026 23:41:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797637299;
- bh=dU3yC2Y0eN00uanXo4xt5EzdFikU+WKrPcWpxpphvT8=;
+ s=k20260515; t=1797637300;
+ bh=we8l8CqZ7TjrNdWvZ5+0VxnHNdEiPm8q8Yjeyf8WKpk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=cNPdXu0IZjZ3Qeu3mefNPAnAN8ZGE/mZwd/0cOO0nrX/ht6rVLstiOIRsimXDpbPT
- 7OGVpS874DjQTU4rLWJLfv7tnc2/1RdmouuZxZ1SSMmtbkcH8HRue8p+WJ4ejK5y66
- xy6v4iGJotRLbuDg4wSn9k2qzXkGA4rIZYoAxvssAiFdDLCEDmHiNOOmDvRkj3+b5Q
- hRKFz0p2sCLIxI15NbL3AgHedM7sB7xr44VUd3Dk4JkDy+sK7oxhhPWQOXvvdh1uI7
- NWj2QGrjwYA25voya1A7f85duJ8ImhJrP08cyR36+KgjDsVh2xclzolmeqlFiv2q2e
- TVhP3tlcGRXPg==
-Message-ID: <sashiko-outbox-278822@kernel.org>
+ b=EwGUVFy+Tlljiw3j38JE3D7GZ4LhrB53d96H6K2qYLlSCGYkmLYMsJCWuoVLuii6G
+ I5qBdspvDj2frjJrGSq8E7pQtT3SKnTDVwZvAy6pgzpnS2QMCnvfBX62JkjNV3Hbs6
+ Ko1iWeHXDUQmhNJMRlZQNxfprmF+/32V0GGBZ06c5BT6uPJcIgXGt4gNoOw5DtS903
+ NmbxlwlzShfw2LYhzFLeTL/Hskt0vp/20Magv8tJS+0q1ywtEMlU56d1mFEY3845HS
+ EWah3am0eml+4Wh3k5lkng1a7tHhv9i9tpp6kikipERkW/YPcnoCAX6eV1FDvLVOHt
+ lhv4Tz8C3tECw==
+Message-ID: <sashiko-outbox-278823@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 60/70] arm64: dts: qcom: msm8996: scale the CPU rail
- through the CPR3
+Subject: Re: [PATCH v16 63/70] arm64: dts: qcom: msm8998: Configure CPRh
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-60-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-63-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-60-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-63-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:41:38 +0000
+Date: Fri, 18 Dec 2026 23:41:39 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,158 +63,177 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: overlapping QFPROM bits for
-  cpr_hmss_qoff3_pwrcl_redun
-- [Medium] arm64: dts: qcom: missing qcom,saw-slave s9/s10 nodes on
-  IFC6640 and MTP
-- [Medium] arm64: dts: qcom: maxcpus=3D2 blocks apcc_cpr voting on Sony
-  Xperia Tone
-- [Medium] arm64: dts: qcom: apcc_cpr failure breaks CBF and cpufreq
-  probe on msm8996
-- [Low] arm64: dts: qcom: duplicate unit-addresses on msm8996 qfprom
+- [High] arm64: dts: qcom: msm8998 speed bin 3 OPP masks mismatch cprh.c
+  Fmax
+- [Medium] pmdomain: qcom: cprh: leak cdata devres buffer on
+  cprh_corner_init() errors
+- [Low] arm64: dts: qcom: duplicate unit-addresses on msm8998 qfprom
   cells
+- [Low] arm64: dts: qcom: inaccurate opp-shared on msm8998
+  cprh_opp_table
+- [Low] arm64: dts: qcom: oversized 8-byte reg size on msm8998 speedbin
+  cell
 --
 
-commit 785045ab2d1ad6eefb9a41a179a0b6bdd49588c7
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 4a5327964b68148330b205f3fecb662f4327f7d4
+Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.or=
+g>
 
-arm64: dts: qcom: msm8996: scale the CPU rail through the CPR3
+arm64: dts: qcom: msm8998: Configure CPRh
 
-This commit adds the MSM8996 CPU CPR3 controller, its QFPROM fuses, the
-cluster LDOs, and the CPU and CBF OPP and power-domain wiring, while keeping
-them disabled on MSM8996Pro.  It also wires VDD_APCC (PM8994 S11) across the
-MSM8996 and APQ8096 board devicetrees.
+This commit adds the CPRh power controller, QFPROM fuse cells, and
+per-cluster CPU OPP tables to the MSM8998 device tree.
 
-> diff --git a/arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts b/arch/arm64/bo=
-ot/dts/qcom/apq8096-ifc6640.dts
-> index 970177a3d8eb6..a40984d26f9a5 100644
-> --- a/arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts
-> +++ b/arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts
+> diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/=
+qcom/msm8998.dtsi
+> index bd8b69e323e12..42be63704f19d 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
 
 [ ... ]
 
-> @@ -132,6 +144,22 @@ cd-pins {
+> @@ -318,6 +344,491 @@ scm {
+>  		};
 >  	};
->  };
 > =20
-> +&pm8994_spmi_regulators {
-> +	qcom,saw-reg =3D <&saw3>;
-> +	vdd_s11-supply =3D <&vph_pwr>;
-> +
-> +	vdd_apcc: s11 {
-> +		qcom,saw-leader;
-> +		regulator-name =3D "VDD_APCC";
+> +	cprh_opp_table: opp-table-cprh {
+> +		compatible =3D "operating-points-v2";
+> +		opp-shared;
 
-[Severity: Medium]
-Should s9 and s10 also be declared with qcom,saw-slave here and in
-msm8996-mtp.dts?
+[Severity: Low]
+Should opp-shared be omitted from cprh_opp_table?
 
-In qcom_spmi_regulator_probe(), PM8994 gang-slave phases are skipped only
-when their DT child nodes carry qcom,saw-slave.  Without those nodes, s9
-and s10 are probed and registered as standalone SPMI regulators instead of
-being skipped as SAW-controlled slave phases of s11.
+opp-v2-base.yaml defines opp-shared for devices that switch DVFS state
+together, whereas apc_cprh exposes two independent controllers with
+separate voltage rails.  Setting it causes _managed_opp() to merge both
+genpd devices onto one struct opp_table, unlike qcom,cpr3.yaml.
 
 [ ... ]
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi b/arc=
-h/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi
-> index 0a78f45034ceb..dcd9afb53568b 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi
-> @@ -187,6 +187,10 @@ &hsusb_phy1 {
->  	status =3D "okay";
->  };
+> +		opp-2457600000 {
+> +			opp-hz =3D /bits/ 64 <2457600000>;
+> +			required-opps =3D <&cprh_opp30>;
+> +			opp-supported-hw =3D <0x1>;
+> +		};
+> +
+> +		opp-2419200000 {
+> +			opp-hz =3D /bits/ 64 <2419200000>;
+> +			required-opps =3D <&cprh_opp29>;
+> +			opp-supported-hw =3D <0x1>;
+> +		};
+> +
+> +		opp-2361600000 {
+> +			opp-hz =3D /bits/ 64 <2361600000>;
+> +			required-opps =3D <&cprh_opp30>;
+> +			opp-supported-hw =3D <0xc>;
+> +		};
+> +
+> +		opp-2342400000 {
+> +			opp-hz =3D /bits/ 64 <2342400000>;
+> +			required-opps =3D <&cprh_opp29>;
+> +			opp-supported-hw =3D <0xc>;
+> +		};
+> +
+> +		opp-2342400000-1 {
+> +			opp-hz =3D /bits/ 64 <2342400000>;
+> +			required-opps =3D <&cprh_opp28>;
+> +			opp-supported-hw =3D <0x1>;
+> +		};
+> +
+> +		opp-2323200000 {
+> +			opp-hz =3D /bits/ 64 <2323200000>;
+> +			required-opps =3D <&cprh_opp28>;
+> +			opp-supported-hw =3D <0xc>;
+> +		};
+
+[Severity: High]
+Do the opp-supported-hw masks for speed bin 3 in cpu4_opp_table mismatch
+the Fmax table in drivers/pmdomain/qcom/cprh.c?
+
+drivers/pmdomain/qcom/cprh.c:msm8998_gold_speed_bins[] {
+	{ .bins =3D BIT(0), .fmax_khz =3D { 806400, 1132800, 1728000, 2496000 } },
+	{ .bins =3D BIT(1), .fmax_khz =3D { 806400, 1132800, 1728000, 2208000 } },
+	{ .bins =3D BIT(2), .fmax_khz =3D { 806400, 1132800, 1728000, 2361600 } },
+	{ .bins =3D BIT(3), .fmax_khz =3D { 806400, 1132800, 1728000, 2457600 } },
+}
+
+Because qcom_osm_set_supported_hw() filters cpu4_opp_table with
+BIT(speed_bin), a speed bin 3 part drops opp-2342400000-1, opp-2419200000,
+and opp-2457600000 (0x1) and picks the 2323.2/2342.4/2361.6 MHz entries
+(0xc) instead.
+
+This caps the performance cluster at 2361.6 MHz instead of 2457.6 MHz, and
+cprh_corner_init() linearly interpolates fuse corner 3 open-loop voltages
+and target quotients against the 2457.6 MHz endpoint, under-volting levels
+21 through 30 and risking CPU instability.
+
+Should opp-2342400000-1, opp-2419200000, and opp-2457600000 use <0x9> and
+opp-2323200000, opp-2342400000, and opp-2361600000 use <0x4> (or should
+msm8998_gold_speed_bins be updated if bin 3 really caps at 2361.6 MHz)?
+
+[ ... ]
+
+> @@ -853,10 +1364,188 @@ qfprom: qfprom@784000 {
+>  			#address-cells =3D <1>;
+>  			#size-cells =3D <1>;
 > =20
-> +&apcc_cpr {
-> +	vdd-supply =3D <&pm8994_s11>;
-> +};
-
-[Severity: Medium]
-Will apcc_cpr ever scale VDD_APCC below the boot voltage or run aging
-calibration on Sony Xperia Tone boards while chosen keeps bootargs =3D
-"maxcpus=3D2"?
-
-With maxcpus=3D2, cpu2 and cpu3 remain offline so cpufreq_add_dev() never
-onlines cluster 1 and domain 1 never votes.  In cpr3_cpu_update(),
-cpr3_cpu_all_voted() then stays false, pinning the floor at drv->boot_uV,
-keeping closed-loop CPR disabled at or below boot_uV, and preventing
-cpr3_cpu_aging_ready() from ever returning true.
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8996.dtsi
-> index 161056122fc94..23aedd4f237d1 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
-
-[ ... ]
-
-> @@ -816,6 +869,316 @@ cpr_gfx_offset_voltage4: gfx-offset-voltage4@207 {
->  				reg =3D <0x207 0x1>;
->  				bits =3D <2 4>;
->  			};
-> +
-> +			cpr_hmss_fuse_revision: hmss-fuse-revision@13e {
-> +				reg =3D <0x13e 0x1>;
-> +				bits =3D <3 3>;
-> +			};
-> +
-> +			cpr_hmss_partial_binning: hmss-partial-binning@13e {
-> +				reg =3D <0x13e 0x2>;
-> +				bits =3D <7 5>;
+> +			cpr_efuse_speedbin: speedbin@133 {
+> +				reg =3D <0x133 0x8>;
+> +				bits =3D <5 3>;
 > +			};
 
 [Severity: Low]
-Will these byte-only unit-addresses trigger dtc
-unique_unit_address_if_enabled warnings on W=3D1 DTB builds?
+Should cpr_efuse_speedbin use reg =3D <0x133 0x1> instead of <0x133 0x8>?
 
-Fifteen newly added qfprom cells share unit-addresses with existing or
-sibling cells (@13e, @24f, @221, @218, @215, @214, @20a, @207, @206, @265,
-@264, @263, @257, @256, and @255).  Appending the ,bit suffix permitted by
-nvmem-deprecated-cells.yaml (such as @13e,3 and @13e,7) avoids the warning.
+With bits =3D <5 3>, the cell fits entirely within byte 0x133; an 8-byte
+length claims seven unrelated bytes across the 64-bit QFPROM row boundary
+at 0x138.  The equivalent speedbin@133 cell in msm8996.dtsi uses 0x1.
 
 [ ... ]
 
-> +			cpr_hmss_qoff3_pwrcl_redun: hmss-qoff3-pwrcl-redun@221 {
-> +				reg =3D <0x221 0x2>;
-> +				bits =3D <3 8>;
+> +			/* CPR Ring Oscillator: Power Cluster */
+> +			cpr_ro_sel3_pwrcl: rosel3-pwrcl@218 {
+> +				reg =3D <0x218 0x1>;
+> +				bits =3D <0 4>;
+> +			};
+> +
+> +			cpr_ro_sel2_pwrcl: rosel2-pwrcl@218 {
+> +				reg =3D <0x218 0x1>;
+> +				bits =3D <4 4>;
 > +			};
 
-[Severity: Medium]
-Is reg =3D <0x221 0x2> with bits =3D <3 8> the right fuse location for
-cpr_hmss_qoff3_pwrcl_redun?
+[Severity: Low]
+Will these duplicate unit-addresses under qfprom@784000 trigger dtc
+unique_unit_address_if_enabled warnings under make W=3D1 dtbs?
 
-That range (0x221[7:3] and 0x222[2:0]) overlaps both cpr_hmss_qoff3_pwrcl
-(0x220[7:6] and 0x221[5:0]) and cpr_hmss_aging_quot_diff (0x221[7:6] and
-0x222[3:0]), whereas all other pwrcl_redun cells sit contiguously at
-0x263..0x26f.  Since cpr3_cpu_probe() reads both
-cpr0_quotient_offset3_redun and cpr_aging_quot_diff on redundant-fused
-parts (cpr_redundant =3D=3D 1), this corrupts the SVS quotient offset and
-closed-loop target quotients for thread 0 (power cluster and CBF).
+This patch introduces seven colliding pairs (@218, @219, @21a, @227, @22a,
+@22b, and qoff1-perfcl-msb@23a colliding with hstx-trim@23a).  Appending
+the bit offset as permitted by nvmem-deprecated-cells.yaml (for example
+@218,0 and @218,4) keeps the unit-addresses unique.
 
 [ ... ]
 
-> @@ -3934,6 +4595,127 @@ cbf: clock-controller@9a11000 {
->  			clocks =3D <&rpmcc RPM_SMD_XO_A_CLK_SRC>, <&apcs_glb>;
->  			#clock-cells =3D <0>;
->  			#interconnect-cells =3D <1>;
-> +			power-domains =3D <&apcc_cpr 2>;
-> +			nvmem-cells =3D <&speedbin_efuse>;
-> +			operating-points-v2 =3D <&cbf_opp_table>;
+> @@ -3356,6 +4045,91 @@ frame@17928000 {
+>  			};
+>  		};
+> =20
+> +		apc_cprh: power-controller@179c8000 {
+> +			compatible =3D "qcom,msm8998-cprh";
 
 [Severity: Medium]
-Can wiring power-domains to apcc_cpr here and on cpu0..cpu3 break CBF and
-cpufreq probe on older MSM8996 silicon?
+Can cprh_corner_init() leak the temporary cdata buffer when this node
+instantiates drivers/pmdomain/qcom/cprh.c (added in commit "pmdomain:
+qcom: Add a driver for CPR-Hardened")?
 
-In cpr3_cpu_check_soc_version(), msm8996_cpu_desc rejects silicon older
-than v3.0 with -ENODEV before registering the apcc_cpr genpd provider (and
-the same happens if CONFIG_QCOM_CPR3_CPU is disabled).  Without a provider,
-platform_probe() fails dev_pm_domain_attach() for cbf after the deferred
-probe timeout, and the presence of power-domain-names on cpu0..cpu3 causes
-qcom_cpufreq_probe() to fail attaching despite pd_optional, leaving both
-CBF and CPU frequency scaling unavailable.
+When qcom_cpufreq_osm_setup_cluster() calls cprh_init_corners() ->
+cprh_corner_init(), cdata is allocated with devm_kcalloc(drv->dev, ...)
+and only freed with devm_kfree() on the success path.
+
+Any early error return leaves cdata attached to drv->dev, and because
+cprh_driver sets suppress_bind_attrs =3D true with no remove callback, it is
+never reclaimed and accumulates if consumer probing retries.  Using
+kcalloc() with __free(kfree), like quot_low and quot_high, avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D60
+16-0-34de6f321794@oss.qualcomm.com?part=3D63
