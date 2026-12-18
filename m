@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B40606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819BC606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9qhg55M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdLZqko
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 511841134C5;
-	Fri, 18 Dec 2026 09:02:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0501F10EB39
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:02:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C174F11348A;
+	Fri, 18 Dec 2026 09:02:23 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B0895112967
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:02:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7D05162333;
- Fri, 18 Dec 2026 09:02:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6F81F000D9;
- Fri, 18 Dec 2026 09:02:01 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9880E44147;
+ Fri, 18 Dec 2026 09:02:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008901F000DA;
+ Fri, 18 Dec 2026 09:02:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797584522;
- bh=MmJsjSZG27VYBtV3ydwmsiNuBhNkS0HJpMXcgDgKqVg=;
+ s=k20260515; t=1797584531;
+ bh=I8Oo6IA0SUHQqHhM5EGcqSNWakct0n8wRPXLMR2ownw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=m9qhg55MeWhG3Q6GnN9kYWz9NiKRL+Ti1KShtnrkcp/dQHpUX2Jbjm7kHnc6qL8ap
- HBEhJBefOLFM9W8P4uexV1N/n/FmEoJ6HWZERKY32+YeV/TaS7yH4BuO30fOkDTYUQ
- RSChQFPsHaDtzOzvuQyZ7TS2+MyIbOiUovWXn2m5pXxhFGnCcl2460XQ8aAJ1QcK+B
- PQcT3K/+ghY4WWEv6sWslQ/TF7hvsnsueAbRe1nQJPDSN1NRIjIS6NhgYo0CyQ15Le
- 9hPmOIvkNmzGL/k77wBhZd6HKnZezo2a4n5NT2CKjVYVzvIMadDd2NqGAGOkMWuGbr
- nqXts5+tpp/Dg==
+ b=UmdLZqko+BYh9ppjgbBJMlBJkHr7rycwB9xKuCdW8JXfguG8Yltuo+VOrrLuV7uDu
+ v+a5x8jqbNrpRFIsXwlcaizB6KNx3SPigfdi9qn4RlxfJ/nP/+K7I9HeS26xOgJsDk
+ oLKyW1KO50dKHEXcZAYn3IA3X6wpzDOUT5Gv4THV8soTjNKV8VogWIFWWV1HbUSJsn
+ Xt7iaeYUhc/z8FmNMGu7SHnRMF4LzzO75qZRSg8B0xr7v05nKPNzUjnqVzFWm5eFPY
+ 2dXso9DPjua0Yen5Hzk9qBpr33O1bFf6CIZItX9+5TWRNiUfCWqzveRivjtzOIHJ30
+ KSfADBcMufVmw==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 10:01:38 +0100
-Subject: [PATCH v15 6/9] drm/vc4: Carry the HVS channel over to created
- CRTC states
+Date: Fri, 18 Dec 2026 10:01:41 +0100
+Subject: [PATCH v15 9/9] drm/vkms: Add driver-specific plane property for
+ testing
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-drm-reset-state-flag-v15-6-3e176d137240@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-drm-reset-state-flag-v15-9-3e176d137240@kernel.org>
 References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 In-Reply-To: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -53,16 +53,14 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Victoria Brekenfeld <victoria@system76.com>, 
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
+ Oarora Etimis <oaroraetimis@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6843; i=mripard@kernel.org;
- h=from:subject:message-id; bh=b0N6JYc47z6D0r/NW4wnFEhUPZiqon+qo3DuSj8go74=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34oalhx4rXbulss0Jnte4+dsxrMeF5pff2Q8g6cn+
- 9WJlI1TOqayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBEUqcwVjE7vzr1OmbjXl63
- A3t5L03MrlE/c/ZG+gJl4aj3fU8Sds1prpbwbtY/arqL7dK6p+wW5xjrnffOtJf0e3Hhfs2+Wo8
- VIjFNu4rO8TbZzM51XDn/b/qk7CdHN5nM+8LTdf3qt6d1BX0RAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6691; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=7IrYpX0emiz8TfjAVaU8Rh/JzDFdGNdXYFINrcRZKU8=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34qfhHZn+WqyLOW6NW9tQtz8z51zJ7/5N+HDw6ayf
+ YJPVD8odkxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJSMsy1tedLVm+4h0HxzM7
+ Ru0DghN/J2SaMNjsEbKbdWznw7j0QzKaqy8X8HVIzH/lxHv/UsX+S4z1YZd/OfT+WlZ5/oq0jdM
+ idgW79+9/pXYaxCxq5f4rXBi5vZZxmfaigoaqdXv01jqVSDwCAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -83,196 +81,195 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_atomic_commit_fill_with_defaults() builds its commits out of
-states created through atomic_create_state() instead of duplicating
-the current state. A created CRTC state comes with its
-assigned_channel left to VC4_HVS_CHANNEL_DISABLED, while a duplicated
-state carries the channel currently in use.
+The DRM_MODE_ATOMIC_RESET flag allows userspace to reset all object
+states to their defaults before applying new property values. Testing
+that this mechanism works correctly requires a property that the test
+can set to a non-default value and then verify is properly reset.
 
-vc4_pv_muxing_atomic_check() skips the CRTCs whose enablement doesn't
-change, so a CRTC that stays enabled with a created state keeps its
-channel unset, and vc4_core_clock_atomic_check() then indexes
-hvs_new_state->fifo_state[] with VC4_HVS_CHANNEL_DISABLED (-1U), far
-outside of the array.
+Using a standard property for this is problematic: compositors like
+Mutter enumerate and track all known properties, making it difficult
+to isolate the reset behavior from the compositor's own property
+management.
 
-Copy the channel of the current state over in the skip branch, like a
-duplicated state would have carried it. This is a no-op for duplicated
-states, which already have the channel set.
+Add a "vkms-test-do-not-use-in-prod" range property to vkms planes.
+The property is stored in vkms_plane_state, duplicated across state
+copies, and initialized from its registered default in
+atomic_create_state via drm_object_property_get_default_value().
 
-Add a KUnit test that enables an output, fills a state with defaults
-and re-applies the same configuration, and checks that the CRTC kept
-its channel.
-
-Acked-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Reviewed-by: Daniel Stone <daniels@collabora.com>
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
+ drivers/gpu/drm/vkms/vkms_drv.h   |  3 ++
+ drivers/gpu/drm/vkms/vkms_plane.c | 63 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 64 insertions(+), 2 deletions(-)
 
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-To: Maíra Canal <mcanal@igalia.com>
-Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
----
- drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c | 105 +++++++++++++++++++++++++
- drivers/gpu/drm/vc4/vc4_kms.c                  |  16 +++-
- 2 files changed, 119 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c b/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c
-index 7a54f46acff9..c868d2cd1b3d 100644
---- a/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c
-+++ b/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c
-@@ -1119,14 +1119,119 @@ drm_test_vc5_pv_muxing_bugs_subsequent_crtc_enable_too_many_crtc_state(struct ku
- 
- 	drm_modeset_drop_locks(&ctx);
- 	drm_modeset_acquire_fini(&ctx);
- }
- 
-+/*
-+ * Test that a CRTC that stays enabled with a state created through
-+ * atomic_create_state(), like the ones drm_atomic_commit_fill_with_defaults()
-+ * builds for a reset, keeps the HVS channel it was assigned:
-+ * vc4_pv_muxing_atomic_check() skips the CRTCs whose enablement doesn't
-+ * change, so their new state has to carry the channel over from the
-+ * current state, the way a duplicated state would, for
-+ * vc4_core_clock_atomic_check() to see a valid channel.
-+ */
-+static void
-+drm_test_vc5_pv_muxing_bugs_created_state_keeps_channel(struct kunit *test)
-+{
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_atomic_commit *state;
-+	struct vc4_crtc_state *new_vc4_crtc_state;
-+	struct drm_device *drm;
-+	struct vc4_dev *vc4;
-+	unsigned int old_channel;
-+	int ret;
-+
-+	vc4 = vc5_mock_device(test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vc4);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+	drm = &vc4->base;
-+retry_first:
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+
-+	ret = vc4_mock_atomic_add_output(test, state, VC4_ENCODER_TYPE_HDMI0);
-+	if (ret == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_first;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	ret = drm_atomic_check_only(state);
-+	if (ret == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_first;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	new_vc4_crtc_state = get_vc4_crtc_state_for_encoder(test, state,
-+							    VC4_ENCODER_TYPE_HDMI0);
-+	KUNIT_ASSERT_NOT_NULL(test, new_vc4_crtc_state);
-+
-+	old_channel = new_vc4_crtc_state->assigned_channel;
-+	KUNIT_ASSERT_NE(test, old_channel, VC4_HVS_CHANNEL_DISABLED);
-+
-+	/* Make the enabled state the current one */
-+	ret = drm_atomic_helper_swap_state(state, false);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+retry_second:
-+	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
-+
-+	/*
-+	 * Fill the state with defaults, like a DRM_MODE_ATOMIC_RESET
-+	 * commit would, then re-apply the exact same configuration.
-+	 */
-+	ret = drm_atomic_commit_fill_with_defaults(NULL, state);
-+	if (ret == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_second;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	ret = vc4_mock_atomic_add_output(test, state, VC4_ENCODER_TYPE_HDMI0);
-+	if (ret == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_second;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	ret = drm_atomic_check_only(state);
-+	if (ret == -EDEADLK) {
-+		drm_atomic_commit_clear(state);
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_second;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	new_vc4_crtc_state = get_vc4_crtc_state_for_encoder(test, state,
-+							    VC4_ENCODER_TYPE_HDMI0);
-+	KUNIT_ASSERT_NOT_NULL(test, new_vc4_crtc_state);
-+
-+	KUNIT_EXPECT_EQ(test, new_vc4_crtc_state->assigned_channel, old_channel);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
- static struct kunit_case vc5_pv_muxing_bugs_tests[] = {
- 	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_subsequent_crtc_enable),
- 	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_subsequent_crtc_enable_too_many_crtc_state),
- 	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_stable_fifo),
-+	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_created_state_keeps_channel),
- 	{}
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
+index 2df905159abd..60581ffda477 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.h
++++ b/drivers/gpu/drm/vkms/vkms_drv.h
+@@ -144,20 +144,23 @@ struct conversion_matrix {
+  * @base: base plane state
+  * @frame_info: data required for composing computation
+  * @pixel_read_line: function to read a pixel line in this plane. The creator of a
+  *		     struct vkms_plane_state must ensure that this pointer is valid
+  * @conversion_matrix: matrix used for yuv formats to convert to rgb
++ * @vkms_test_do_not_use_value: driver-specific property for testing only
+  */
+ struct vkms_plane_state {
+ 	struct drm_shadow_plane_state base;
+ 	struct vkms_frame_info frame_info;
+ 	pixel_read_line_t pixel_read_line;
+ 	struct conversion_matrix conversion_matrix;
++	unsigned int vkms_test_do_not_use_value;
  };
  
- static struct kunit_suite vc5_pv_muxing_bugs_test_suite = {
- 	.name = "vc5-pv-muxing-bugs",
-diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
-index e43d59cff4df..41ddc19c3b45 100644
---- a/drivers/gpu/drm/vc4/vc4_kms.c
-+++ b/drivers/gpu/drm/vc4/vc4_kms.c
-@@ -973,15 +973,27 @@ static int vc4_pv_muxing_atomic_check(struct drm_device *dev,
+ struct vkms_plane {
+ 	struct drm_plane base;
++	struct drm_property *vkms_test_do_not_use_property;
+ };
  
- 		drm_dbg(dev, "%s: Trying to find a channel.\n", crtc->name);
+ /**
+  * struct vkms_color_lut - Driver specific color LUT representation
+  * @x: LUT x-values, must be non-decreasing and may be non-uniformly spaced.
+diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
+index fd3d34dcf0fe..42513cb462ac 100644
+--- a/drivers/gpu/drm/vkms/vkms_plane.c
++++ b/drivers/gpu/drm/vkms/vkms_plane.c
+@@ -9,14 +9,18 @@
+ #include <drm/drm_colorop.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_gem_atomic_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_print.h>
++#include <drm/drm_property.h>
  
- 		/* Nothing to do here, let's skip it */
- 		if (old_crtc_state->enable == new_crtc_state->enable) {
--			if (new_crtc_state->enable)
-+			/*
-+			 * A CRTC that stays enabled keeps its channel. A
-+			 * duplicated state carries it over, but a state
-+			 * created through atomic_create_state() comes with
-+			 * the channel unset, so copy it from the current
-+			 * state to make sure the core clock check and the
-+			 * commit see the channel in use.
-+			 */
-+			if (new_crtc_state->enable) {
-+				new_vc4_crtc_state->assigned_channel =
-+					old_vc4_crtc_state->assigned_channel;
+ #include "vkms_drv.h"
+ #include "vkms_formats.h"
+ 
++#define to_vkms_plane(target) \
++	container_of_const(target, struct vkms_plane, base)
 +
- 				drm_dbg(dev, "%s: Already enabled, reusing channel %d.\n",
- 					crtc->name, new_vc4_crtc_state->assigned_channel);
--			else
-+			} else {
- 				drm_dbg(dev, "%s: Disabled, ignoring.\n", crtc->name);
-+			}
+ static const u32 vkms_formats[] = {
+ 	DRM_FORMAT_ARGB8888,
+ 	DRM_FORMAT_ABGR8888,
+ 	DRM_FORMAT_BGRA8888,
+ 	DRM_FORMAT_RGBA8888,
+@@ -52,16 +56,19 @@ static const u32 vkms_formats[] = {
+ };
  
- 			continue;
- 		}
+ static struct drm_plane_state *
+ vkms_plane_duplicate_state(struct drm_plane *plane)
+ {
++	struct vkms_plane_state *old_state = to_vkms_plane_state(plane->state);
+ 	struct vkms_plane_state *vkms_state;
  
- 		/* Muxing will need to be modified, mark it as such */
+ 	vkms_state = kzalloc_obj(*vkms_state);
+ 	if (!vkms_state)
+ 		return NULL;
+ 
++	vkms_state->vkms_test_do_not_use_value = old_state->vkms_test_do_not_use_value;
++
+ 	__drm_gem_duplicate_shadow_plane_state(plane, &vkms_state->base);
+ 
+ 	return &vkms_state->base.base;
+ }
+ 
+@@ -83,28 +90,69 @@ static void vkms_plane_destroy_state(struct drm_plane *plane,
+ 	kfree(vkms_state);
+ }
+ 
+ static struct drm_plane_state *vkms_plane_create_state(struct drm_plane *plane)
+ {
++	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
+ 	struct vkms_plane_state *vkms_state;
++	u64 val;
+ 
+ 	vkms_state = kzalloc_obj(*vkms_state);
+ 	if (!vkms_state) {
+ 		DRM_ERROR("Cannot allocate vkms_plane_state\n");
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+ 	__drm_gem_shadow_plane_state_init(plane, &vkms_state->base);
+ 
++	if (!drm_object_property_get_default_value(&plane->base,
++						   vkms_plane->vkms_test_do_not_use_property,
++						   &val))
++		vkms_state->vkms_test_do_not_use_value = val;
++
+ 	return &(&vkms_state->base)->base;
+ }
+ 
++static int vkms_plane_atomic_set_property(struct drm_plane *plane,
++					  struct drm_plane_state *state,
++					  struct drm_property *property,
++					  uint64_t val)
++{
++	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
++	struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
++
++	if (property == vkms_plane->vkms_test_do_not_use_property) {
++		vkms_state->vkms_test_do_not_use_value = val;
++		return 0;
++	}
++
++	return -EINVAL;
++}
++
++static int vkms_plane_atomic_get_property(struct drm_plane *plane,
++					  const struct drm_plane_state *state,
++					  struct drm_property *property,
++					  uint64_t *val)
++{
++	const struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
++	const struct vkms_plane *vkms_plane = to_vkms_plane(plane);
++
++	if (property == vkms_plane->vkms_test_do_not_use_property) {
++		*val = vkms_state->vkms_test_do_not_use_value;
++		return 0;
++	}
++
++	return -EINVAL;
++}
++
+ static const struct drm_plane_funcs vkms_plane_funcs = {
+ 	.update_plane		= drm_atomic_helper_update_plane,
+ 	.disable_plane		= drm_atomic_helper_disable_plane,
+-	.atomic_create_state = vkms_plane_create_state,
+-	.atomic_duplicate_state = vkms_plane_duplicate_state,
++	.atomic_set_property	= vkms_plane_atomic_set_property,
++	.atomic_get_property	= vkms_plane_atomic_get_property,
++	.atomic_create_state	= vkms_plane_create_state,
++	.atomic_duplicate_state	= vkms_plane_duplicate_state,
+ 	.atomic_destroy_state	= vkms_plane_destroy_state,
+ };
+ 
+ static void vkms_plane_atomic_update(struct drm_plane *plane,
+ 				     struct drm_atomic_commit *state)
+@@ -281,10 +329,21 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
+ 					  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
+ 					  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
+ 					  DRM_COLOR_YCBCR_BT601,
+ 					  DRM_COLOR_YCBCR_FULL_RANGE);
+ 
++	plane->vkms_test_do_not_use_property =
++		drm_property_create_range(dev, 0,
++					  "vkms-test-do-not-use-in-prod",
++					  0, U32_MAX);
++	if (!plane->vkms_test_do_not_use_property)
++		return ERR_PTR(-ENOMEM);
++
++	drm_object_attach_property(&plane->base.base,
++				   plane->vkms_test_do_not_use_property,
++				   0);
++
+ 	if (vkms_config_plane_get_default_pipeline(plane_cfg))
+ 		vkms_initialize_colorops(&plane->base);
+ 
+ 	return plane;
+ }
 
 -- 
 2.56.1
