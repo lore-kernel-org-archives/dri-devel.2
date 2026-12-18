@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B58606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4345606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWYf88sf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCZFGEy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4354F10E6BB;
-	Fri, 18 Dec 2026 18:54:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2FD7610E6BB
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:54:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4E2C210E725;
+	Fri, 18 Dec 2026 18:55:23 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1627510E725
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:55:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1673A43EE1;
- Fri, 18 Dec 2026 18:54:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB23F1F000D9;
- Fri, 18 Dec 2026 18:54:11 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3F93D61859;
+ Fri, 18 Dec 2026 18:55:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6C31F000D9;
+ Fri, 18 Dec 2026 18:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797620052;
- bh=onVPGMzrXYBDQpNq3wn1/g4Fv54Hpdf4DJeVMHnt/K4=;
+ s=k20260515; t=1797620116;
+ bh=QRE9FE8PPJRZspcDb4g2BmpSIBjL6RaDUZ9FawtH8x8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FWYf88sfpOI42sxGt4ymhQake6o2E0X6LMyLk5G0vMOH+18bDQj9unluBFSKMhYbu
- pLhMCQX5tN8YgBntelMkbC+CHkrFzv3tcU4F+PAgs9WENWtvUPVZ7A+7qfkFWUxc0Z
- 6IPwmXpkZ/TgRsRF83Hvj3uQGvjnu4epKGL+rotiq3NBkaOrs/w8UY6j0mXtlDo1pf
- yagksquHD6gP6PDi9Uz3P4784NHtRBMHGF1jAA7yYd8pM3Vk9aPwbjR8uKJy92IZjc
- JmGRs4Oo4AAAxIDCDcDxnWYvrwWosdpNT7FRmJH36jirbcxmHJGkB7uQgLrB66zFXn
- xV6ebd7UF9D/Q==
-Message-ID: <sashiko-outbox-278455@kernel.org>
+ b=HRCZFGEyFhxOZ/Uiv3VyDGJ7rwhnUK1G46fo8ezlQ9fZ83nORw7mb5ZOq/EY3H3xU
+ AnrX+GPPW2e/m9t9dWXTyHOMkJwsprpeC4XNwBKZTyndTgH35NEPFQqMJ7FJFfF/1X
+ Xy5rFVdyGfhQdrPdfS0KA85U0F4v21ecwCJhUosUG4Ddw34mIegxU5Ty61s/Si0xBp
+ /CvrrMFoHfuARt3cQ+SaKOIKY/uyrslLLe14lW8zU3rP62FvGAPSBEEDRqY0D5Y3Qd
+ axF7rxTo1IKhABAAIed+6JeLXQS7oVnFNCzK4XMActqXCTCMjX1Qi0WZvyZTX79IKN
+ kqMrc3X+ZSY2A==
+Message-ID: <sashiko-outbox-278458@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 15/42] drm/vkms: Introduce config for plane name
+Subject: Re: [PATCH v8 13/42] drm/vkms: Add KUnit test for device lifecycle
 To: "Louis Chauvet" <louis.chauvet@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com>
+In-Reply-To: <20261218-vkms-all-config-v8-13-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-13-009c1c59b71a@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:54:11 +0000
+Date: Fri, 18 Dec 2026 18:55:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,179 +59,359 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] drm/vkms: missing rcu_barrier() on vkms_init() error paths
-  after call_rcu()
-- [Medium] drm/vkms: vkms_exit() skips rcu_barrier() when default_config
-  is NULL
-- [Medium] drm/vkms: RCU race in vkms_config_plane_set_name() and
-  vkms_config_show()
-- [Medium] drm/vkms: plane name RCU race and undocumented
-  locking/lifetime API contract
+- [High] drm/vkms: connector refcount cycle and extra get leak
+  vkms_config
+- [Medium] drm/vkms: missing vkms_destroy() in uncreated-device KUnit
+  test
+- [Medium] drm/vkms: missing second vkms_destroy() in double-destroy
+  KUnit test
+- [Medium] drm/vkms: missing config refcount check in connector lifetime
+  KUnit test
+- [Medium] drm/vkms: KUNIT_ASSERT failures leak live devices in
+  vkms_lifecycle_test
+- [Medium] drm/vkms: slow lifecycle stress tests registered as
+  KUNIT_SPEED_NORMAL
+- [Medium] drm/vkms: vkms_config refcount leak on __vkms_create() error
+  paths
+- [Low] drm/vkms: duplicated create/destroy loop across six lifecycle
+  KUnit tests
+- [Low] drm/vkms: trailing line-continuation backslash in tests/Makefile
+- [Low] drm/vkms: direct mutation of config->dev_name and wrong errno
+  comment
+- [Low] drm/vkms: misplaced EXPORT_SYMBOL_IF_KUNIT macros and include in
+  vkms_drv.c
 --
 
-commit 3d059c826c6a18ec2b32557e1c9ae121369bc5fb
+commit 31143a76196e9b85e9ae5528284e1d4fc9092e76
 Author: Louis Chauvet <louis.chauvet@bootlin.com>
 
-drm/vkms: Introduce config for plane name
+drm/vkms: Add KUnit test for device lifecycle
 
-This commit adds a configurable plane name field to vkms_config_plane,
-exposes it in debugfs, and passes it to drmm_universal_plane_alloc()
-during plane initialization.
+This commit adds a KUnit test suite exercising VKMS device creation,
+destruction, and connector configuration lifetimes, and exports
+vkms_create() and vkms_destroy() for KUnit.
 
-> diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vk=
-ms_config.c
-> index 84574bfef38de..f7ef79368f771 100644
-> --- a/drivers/gpu/drm/vkms/vkms_config.c
-> +++ b/drivers/gpu/drm/vkms/vkms_config.c
+> diff --git a/drivers/gpu/drm/vkms/tests/Makefile b/drivers/gpu/drm/vkms/t=
+ests/Makefile
+> index d4d9ba8d4c541..a7810a12c9c82 100644
+> --- a/drivers/gpu/drm/vkms/tests/Makefile
+> +++ b/drivers/gpu/drm/vkms/tests/Makefile
+> @@ -3,6 +3,7 @@
+>  vkms-kunit-tests-y :=3D \
+>  	vkms_config_test.o \
+>  	vkms_format_test.o \
+> -	vkms_color_test.o
+> +	vkms_color_test.o \
+> +	vkms_lifecycle_test.o \
+> =20
+>  obj-$(CONFIG_DRM_VKMS_KUNIT_TEST) +=3D vkms-kunit-tests.o
+
+[Severity: Low]
+Should the trailing backslash on vkms_lifecycle_test.o be dropped?  It is
+currently harmless because of the blank line below it, but removing that
+blank line later would merge obj-$(CONFIG_DRM_VKMS_KUNIT_TEST) into
+vkms-kunit-tests-y.
+
+> diff --git a/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c b/drivers/g=
+pu/drm/vkms/tests/vkms_lifecycle_test.c
+> new file mode 100644
+> index 0000000000000..acfee0a6361f5
+> --- /dev/null
+> +++ b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
 
 [ ... ]
 
-> +static void vkms_config_plane_rcu_free(struct rcu_head *head)
+> +/*
+> + * vkms_init() may already have registered a device named DEFAULT_DEVICE=
+_NAME,
+> + * so give each test configuration its own name: vkms_create() fails with
+> + * -EEXIST otherwise.
+> + */
+> +static void vkms_lifecycle_test_set_unique_name(struct kunit *test,
+> +						struct vkms_config *config,
+> +						const char *name)
 > +{
-> +	struct vkms_config_plane *plane_cfg =3D
-> +		container_of(head, struct vkms_config_plane, rcu);
+> +	const char *new_name =3D kstrdup_const(name, GFP_KERNEL);
 > +
-> +	kfree(plane_cfg->name);
-> +	kfree(plane_cfg);
+> +	KUNIT_ASSERT_NOT_NULL(test, new_name);
+> +	kfree_const(config->dev_name);
+> +	config->dev_name =3D new_name;
 > +}
+
+[Severity: Low]
+Should this go through a vkms_config helper instead of freeing and
+overwriting config->dev_name directly?  Outside vkms_config.c, dev_name is
+treated as an internal field read via vkms_config_get_device_name().
+
+Also, the comment says vkms_create() fails with -EEXIST on a duplicate
+name, but __vkms_create() returns -ENODEV when faux_device_create()
+returns NULL.
+
+> +static void vkms_lifecycle_test_create_destroy_default(struct kunit *tes=
+t)
+> +{
+> +	struct vkms_config *config;
+> +	int ret, i;
 > +
->  void vkms_config_destroy_plane(struct vkms_config_plane *plane_cfg)
->  {
->  	xa_destroy(&plane_cfg->possible_crtcs);
->  	list_del_rcu(&plane_cfg->link);
-> -	kfree_rcu(plane_cfg, rcu);
-> +	call_rcu(&plane_cfg->rcu, vkms_config_plane_rcu_free);
+> +	for (i =3D 0; i < LIFECYCLE_ITERATIONS; i++) {
+> +		config =3D vkms_config_default_create(true, true, false, false);
+> +		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +		vkms_lifecycle_test_set_unique_name(test, config, test->name);
+> +
+> +		ret =3D vkms_create(config);
+> +		KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +		vkms_destroy(config);
+> +		vkms_config_destroy(config);
+> +	}
+> +}
+
+[ ... ]
+
+> +static void vkms_lifecycle_test_stress_many_cycles(struct kunit *test)
+> +{
+> +	struct vkms_config *config;
+> +	int ret, i;
+> +
+> +	for (i =3D 0; i < STRESS_ITERATIONS; i++) {
+> +		config =3D vkms_config_default_create(true, true, true, false);
+> +		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +		vkms_lifecycle_test_set_unique_name(test, config, test->name);
+> +
+> +		ret =3D vkms_create(config);
+> +		KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +		vkms_destroy(config);
+> +		vkms_config_destroy(config);
+> +	}
+> +}
+
+[Severity: Low]
+Could these six create/destroy test functions be collapsed into a shared
+helper or a parameterized table like default_config_cases in
+vkms_config_test.c?  They repeat the same loop and differ only in the
+vkms_config_default_create() flags and iteration count.
+
+> +static void vkms_lifecycle_test_interleaved_create_destroy(struct kunit =
+*test)
+> +{
+> +	struct vkms_config *configs[5];
+> +	char name[64];
+> +	int ret, i, j;
+> +
+> +	for (j =3D 0; j < 20; j++) {
+> +		for (i =3D 0; i < 5; i++) {
+> +			configs[i] =3D vkms_config_default_create(i & 1, i & 2, i & 4, false);
+> +			KUNIT_ASSERT_NOT_ERR_OR_NULL(test, configs[i]);
+> +
+> +			snprintf(name, sizeof(name), "%s-%d", test->name, i);
+> +			vkms_lifecycle_test_set_unique_name(test, configs[i], name);
+> +
+> +			ret =3D vkms_create(configs[i]);
+> +			KUNIT_ASSERT_EQ(test, ret, 0);
+> +		}
+> +
+> +		for (i =3D 4; i >=3D 0; i--) {
+> +			vkms_destroy(configs[i]);
+> +			vkms_config_destroy(configs[i]);
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Can an assertion failure here leave live VKMS devices registered?
+
+KUNIT_ASSERT_* aborts the test immediately without running the teardown
+loop, so if vkms_create() or vkms_lifecycle_test_set_unique_name() fails
+for i > 0, configs[0..i] are leaked and configs[0..i-1] remain registered
+as live faux_device and DRM devices.  Because vkms_exit() only destroys
+default_config, unloading vkms.ko would leave those devices behind with
+dangling driver pointers.  The same leak of config occurs on mid-test
+assertion failures in the other tests; registering cleanup via
+kunit_add_action_or_reset() would avoid it.
+
+> +static void vkms_lifecycle_test_destroy_uncreated_device(struct kunit *t=
+est)
+> +{
+> +	struct vkms_config *config;
+> +
+> +	config =3D vkms_config_default_create(true, true, false, false);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +
+> +	KUNIT_ASSERT_NULL(test, config->dev);
+> +
+> +	vkms_config_destroy(config);
+> +}
+
+[Severity: Medium]
+Is a vkms_destroy(config) call missing here?  As written, this test only
+checks config->dev and destroys the config, so it never exercises the
+NULL-device early return in __vkms_destroy().
+
+> +static void vkms_lifecycle_test_double_destroy(struct kunit *test)
+> +{
+> +	struct vkms_config *config;
+> +	int ret;
+> +
+> +	config =3D vkms_config_default_create(true, true, false, false);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +	vkms_lifecycle_test_set_unique_name(test, config, test->name);
+> +
+> +	ret =3D vkms_create(config);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +	vkms_destroy(config);
+> +	KUNIT_ASSERT_NULL(test, config->dev);
+> +
+> +	vkms_config_destroy(config);
+> +}
+
+[Severity: Medium]
+Should this call vkms_destroy(config) a second time after checking
+config->dev?  Right now it only destroys the device once and never tests
+double destruction.
+
+[ ... ]
+
+> +static void vkms_lifecycle_test_connector_ref_outlives_config(struct kun=
+it *test)
+> +{
+> +	struct vkms_config_connector *connector_cfg;
+> +	struct vkms_config *config;
+> +
+> +	config =3D vkms_config_default_create(false, false, false, false);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +	KUNIT_ASSERT_FALSE(test, list_empty(&config->connectors));
+> +
+> +	connector_cfg =3D list_first_entry(&config->connectors,
+> +					 struct vkms_config_connector, link);
+> +
+> +	/* Simulate the rmdir while DRM hold the device */
+> +	vkms_config_connector_get(connector_cfg);
+> +	vkms_config_destroy_connector(connector_cfg);
+> +	vkms_config_destroy(config);
+
+[Severity: High]
+Does every configuration with a connector permanently leak struct
+vkms_config?
+
+In commit "drm/vkms: Reference-count vkms_config and
+vkms_config_connector", vkms_config_create_connector() takes a reference
+on config while config->connectors owns the connector's initial reference:
+
+drivers/gpu/drm/vkms/vkms_config.c:vkms_config_create_connector() {
+    ...
+	kref_init(&connector_cfg->refcnt);
+
+	vkms_config_get(config);
+	list_add_tail_rcu(&connector_cfg->link, &config->connectors);
+    ...
+}
+
+On normal teardown via vkms_config_destroy(config), config->refcnt drops
+from 2 to 1 and vkms_config_release() never runs, leaking config and all
+attached objects on every test cycle.  Even when a connector is unlinked
+explicitly, vkms_config_destroy_connector() calls vkms_config_get() a
+second time while vkms_config_connector_release() only calls
+vkms_config_put() once, still leaving config->refcnt at 1 after the final
+vkms_config_connector_put().
+
+> +
+> +	/* The connector must survive, detached from the configuration. */
+> +	KUNIT_EXPECT_EQ(test, kref_read(&connector_cfg->refcnt), 1);
+> +	KUNIT_EXPECT_TRUE(test, connector_cfg->unlinked);
+> +
+> +	/* Last reference: connector and configuration are freed here. */
+> +	vkms_config_connector_put(connector_cfg);
+> +}
+
+[Severity: Medium]
+Should this test also assert kref_read(&config->refcnt) =3D=3D 1 before the
+final vkms_config_connector_put()?  Without that check, the test passes
+silently even though config->refcnt is 2 here and config is leaked rather
+than freed as the comment claims.
+
+> +static struct kunit_case vkms_lifecycle_test_cases[] =3D {
+> +	KUNIT_CASE(vkms_lifecycle_test_create_destroy_default),
+> +	KUNIT_CASE(vkms_lifecycle_test_create_destroy_with_overlay),
+> +	KUNIT_CASE(vkms_lifecycle_test_create_destroy_with_pipeline),
+> +	KUNIT_CASE(vkms_lifecycle_test_create_destroy_minimal),
+> +	KUNIT_CASE(vkms_lifecycle_test_create_destroy_writeback),
+> +	KUNIT_CASE(vkms_lifecycle_test_stress_many_cycles),
+> +	KUNIT_CASE(vkms_lifecycle_test_interleaved_create_destroy),
+> +	KUNIT_CASE(vkms_lifecycle_test_destroy_uncreated_device),
+> +	KUNIT_CASE(vkms_lifecycle_test_double_destroy),
+> +	KUNIT_CASE(vkms_lifecycle_test_create_after_destroy),
+> +	KUNIT_CASE(vkms_lifecycle_test_connector_ref_outlives_config),
+> +	{}
+> +};
+
+[Severity: Medium]
+Should the multi-cycle and 500-iteration stress tests use KUNIT_CASE_SLOW()
+instead of KUNIT_CASE()?
+
+CONFIG_DRM_VKMS_KUNIT_TEST defaults to KUNIT_ALL_TESTS, and this suite
+runs 891 full vkms_create()/vkms_destroy() cycles (each registering a
+faux_device, allocating a 384 KiB gamma LUT table and ordered workqueue,
+and running drm_client_setup()).  Registering them at normal speed stalls
+KUNIT_ALL_TESTS runs under UML/QEMU/KASAN and prevents speed filtering from
+skipping them.
+
+> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_=
+drv.c
+> index 7e4ae3ac0841b..acce852305449 100644
+> --- a/drivers/gpu/drm/vkms/vkms_drv.c
+> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
+> @@ -18,6 +18,7 @@
+>  #include <drm/drm_atomic.h>
+>  #include <drm/drm_atomic_helper.h>
+>  #include <drm/drm_colorop.h>
+> +#include <kunit/visibility.h>
+>  #include <drm/drm_drv.h>
+>  #include <drm/drm_fbdev_shmem.h>
+>  #include <drm/drm_file.h>
+> @@ -225,6 +226,7 @@ static int __vkms_create(struct vkms_config *config)
+>  	faux_device_destroy(fdev);
+>  	return ret;
 >  }
+> +EXPORT_SYMBOL_IF_KUNIT(vkms_create);
+> =20
+>  int vkms_create(struct vkms_config *config)
+>  {
 
 [Severity: Medium]
-Can module init failure leave vkms_config_plane_rcu_free() queued after
-vkms.ko is unloaded?
+Does __vkms_create() leak the config reference on its out_devres error
+paths?
 
-If vkms_create() fails in vkms_init() (or vkms_config_default_create()
-fails after creating a plane), vkms_config_destroy() calls
-vkms_config_destroy_plane() and queues vkms_config_plane_rcu_free() in
-module text via call_rcu().  vkms_init() returns without rcu_barrier(),
-and vkms_exit() does not run on init failure.
+In commit "drm/vkms: Reference-count vkms_config and
+vkms_config_connector", __vkms_create() calls no_free_ptr(cfg) when
+assigning vkms_device->config, disarming __free(vkms_config_put) before
+dma_coerce_mask_and_coherent(), vkms_modeset_init(), drm_vblank_init(),
+and drm_dev_register().  If any of those fail (for example,
+vkms_modeset_init() returning -EINVAL on an invalid configfs device),
+out_devres returns without calling vkms_config_put(config).  Deferring
+no_free_ptr(cfg) until right before return 0 would prevent the leak.
 
-Because free_module() calls synchronize_rcu() rather than rcu_barrier(),
-vkms.ko text can be unmapped before the callback executes, causing a
-page fault.  Calling rcu_barrier() on the vkms_init() error paths would
-drain pending callbacks before unload.
+> @@ -289,6 +291,7 @@ static void __vkms_destroy(struct vkms_config *config)
+> =20
+>  	vkms_config_put(config);
+>  }
+> +EXPORT_SYMBOL_IF_KUNIT(vkms_destroy);
+> =20
+>  void vkms_destroy(struct vkms_config *config)
+>  {
 
-[Severity: Medium]
-As reported by Oarora Etimis on v7 [1], can vkms_exit() skip
-rcu_barrier() when default_config is NULL?
+[Severity: Low]
+Should EXPORT_SYMBOL_IF_KUNIT(vkms_create) and
+EXPORT_SYMBOL_IF_KUNIT(vkms_destroy) be moved immediately after
+vkms_create() and vkms_destroy() rather than after the static helpers
+__vkms_create() and __vkms_destroy()?
 
-When the module is loaded with create_default_dev=3D0, removing a ConfigFS
-plane calls plane_release() -> vkms_config_destroy_plane() and queues
-vkms_config_plane_rcu_free() via call_rcu().  On unload, vkms_exit()
-returns early on "if (!default_config)" before reaching rcu_barrier(),
-leaving the callback able to execute in unmapped module text.
-
-Calling rcu_barrier() unconditionally before returning from vkms_exit()
-would avoid this.
-
-> +int __must_check vkms_config_plane_set_name(struct vkms_config_plane *pl=
-ane_cfg,
-> +					    const char *name, size_t name_len)
-> +{
-> +	char *new_name;
-> +
-> +	new_name =3D kmemdup_nul(name, name_len, GFP_KERNEL);
-> +	if (name && !new_name)
-> +		return -ENOMEM;
-> +
-> +	kfree(plane_cfg->name);
-> +	plane_cfg->name =3D new_name;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can vkms_config_plane_set_name() race with RCU readers in
-vkms_config_show()?
-
-vkms_config_show() walks config->planes under scoped_guard(rcu) without
-config->lock and evaluates vkms_config_plane_get_name() twice.
-vkms_config_plane_set_name() frees the old name synchronously before
-updating plane_cfg->name with a plain store:
-
-CPU0 (debugfs)                    CPU1 (ConfigFS)
-                                  device_enabled_store(0)
-                                    dev->enabled =3D false
-                                    unlock(&config->lock)
-vkms_config_show()
-  rcu_read_lock()
-                                  make_plane_group()
-                                    lock(&config->lock)
-                                    vkms_config_create_plane()
-                                      list_add_tail_rcu(...)
-                                    vkms_config_plane_set_name()
-                                      kfree(plane_cfg->name)
-                                      plane_cfg->name =3D new_name
-  seq_printf(...,
-    vkms_config_plane_get_name(), <-- data race / use-after-free
-    vkms_config_plane_get_name())
-
-Because device_enabled_store(0) drops config->lock before
-drm_dev_unregister() removes debugfs, a concurrent reader can observe
-new_name without release/acquire ordering (risking uninitialized or
-unterminated reads on weakly ordered CPUs).  Replacing a non-NULL name
-also causes a use-after-free and double-read TOCTOU in seq_printf().
-
-Annotating plane_cfg->name with __rcu (using rcu_assign_pointer(),
-deferred RCU free of the old name, and a single rcu_dereference() into a
-local variable in vkms_config_show()) or taking config->lock in
-vkms_config_show() would close this race.
-
-> diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vk=
-ms_config.h
-> index 86e7bd6a268ff..ca0deac09ca59 100644
-> --- a/drivers/gpu/drm/vkms/vkms_config.h
-> +++ b/drivers/gpu/drm/vkms/vkms_config.h
-
-[ ... ]
-
-> +/**
-> + * vkms_config_plane_set_name() - Set the plane name
-> + * @plane_cfg: Plane to set the name to
-> + * @name: New plane name. The name is copied.
-> + * @name_len: Lenght of the name
-> + *
-> + * Returns: -ENOMEM if the memory allocation failed, 0 in case of success
-> + */
-> +int __must_check vkms_config_plane_set_name(struct vkms_config_plane *pl=
-ane_cfg,
-> +					    const char *name, size_t name_len);
-> +
-> +/**
-> + * vkms_config_plane_get_name - Get the plane name
-> + * @plane_cfg: Plane to get the name from
-> + */
-> +static inline const char *
-> +vkms_config_plane_get_name(const struct vkms_config_plane *plane_cfg)
-> +{
-> +	return plane_cfg->name;
-> +}
-
-[Severity: Medium]
-Should the locking and lifetime contract for vkms_config_plane_set_name()
-and vkms_config_plane_get_name() be documented and enforced?
-
-vkms_config_plane_get_name() returns a raw borrowed pointer to a mutable
-heap string without stating whether callers must hold config->lock or an
-RCU read lock, how long the pointer remains valid, or that passing NULL
-to vkms_config_plane_set_name() clears the name.
-
-That missing contract already shows up in this patch, where
-vkms_config_show() calls vkms_config_plane_get_name() under RCU without
-rcu_dereference() while vkms_config_plane_set_name() updates and frees
-the string without RCU synchronization.
-
-[1] https://lore.kernel.org/r/awlqNR4-W6a8w6QN@Oarora
+Also, #include <kunit/visibility.h> above is placed in the middle of the
+<drm/...> include block instead of after it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-vkms-all-c=
-onfig-v8-0-009c1c59b71a@bootlin.com?part=3D15
+onfig-v8-0-009c1c59b71a@bootlin.com?part=3D13
