@@ -2,46 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845F9606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DBA606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL4MfzMf
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WU/6d4xp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC12111360A;
-	Fri, 18 Dec 2026 11:50:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 759F811360A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:50:13 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A05CE62627;
- Fri, 18 Dec 2026 11:50:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CF251F000D9;
- Fri, 18 Dec 2026 11:50:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797594612;
- bh=HrbHVcHC4HFJEUyWgN2P9gDFP4hRTrnx7TDOwvVWjx0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=lL4MfzMfW8QrszxcZt9qo+0P+5Uwu27lNYmETIv4p0k7IF4EOGW4iZpmk6T8JYf+o
- jdxNxBkLOy8HwvDvE5P7FxO8PWNeNyil2RsdT3EXix7pXukF6Mk/pCMJWp+ecGqoyS
- QzIYi06V3GDUXWWsauRjj3vVv3OVKZVZIXgopaOkD3/sav8W9mJlx1Uzo/Hs1dC/4W
- Cc2i4nStfq57htnoKlUTVvUYg9GZQoTfX+maZvC0apY2wHVWpWSE5Jacy8CS/uj5EU
- Usl2mE+yTrmhU/0CVQrYG76DDEKWytO5YTy1Ttaem/LO8czte+vEKeYgQ6iiMKClfq
- O4ZJ1WWkxjpxQ==
-Message-ID: <sashiko-outbox-277512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU
- instances in one DRM device
-To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 390BC11360B;
+	Fri, 18 Dec 2026 11:50:55 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7041111360E
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:50:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=B7Ku5aOMUa+1vWmZT/1EUAGiZfrZ1jQcUQ8WZGdx9oY=; t=1797594648; x=2112954648; 
+ b=WU/6d4xpQLSDordyBGLF9u/bs/QjhzNfRaE64Qqt4cjBKigU8bL5eGaI1uc4SviYJnv07/OkhZ4
+ iopha4z19IW0rMnntSm24OQsdA8B6LUEiHiwUkR3Lfz8GhcHEK6Va1pNux0CK+fNtVe3uh4KoJoXD
+ irujBo3vGX6zYoQmEETsa3tV+wH/8btEybFIAidfs3a59pSR/FKXdpLMRfufav7bhvJNsCHuGucNy
+ TS0dcaYMFsXewzAvEw4DFXpPNmtc3dFCZm2zOfSaZFF9gzfml+XhSeZfXi6RxvlneR2U0X1aDpVTN
+ VVCCtyk5tZGDyIDmQKSilowZuR/YVcz0IICQ==;
+Received: from [179.105.94.163] (helo=[192.168.0.4])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <mcanal@igalia.com>) id 1xeWU0-00000007kCF-1JPY;
+ Fri, 18 Dec 2026 12:50:44 +0100
+Message-ID: <5022956c-719c-416d-ba28-91dca1861944@igalia.com>
+Date: Fri, 18 Dec 2026 08:50:40 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:50:11 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/v3d: Release out-syncs when extension parsing fails
+To: Xuanzhe Yu <xuanzheyu6@gmail.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>, Melissa Wen <mwen@igalia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261208051021.17816-1-yigejiang86@gmail.com>
+ <61150b23-cf93-4575-a7ad-2d7467eddfa8@igalia.com>
+ <CAKW5h4U3ZK49CdiRJNYiDHCHeL0QwzEZLwsgBUp_0jx95z+uyw@mail.gmail.com>
+From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Content-Language: en-US
+Autocrypt: addr=mcanal@igalia.com; keydata=
+ xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
+ /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
+ gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
+ SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
+ G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
+ AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
+ dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
+ P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
+ O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
+ GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
+ 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
+ FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
+ TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
+ Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
+ 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
+ LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
+ T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
+ wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
+ zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
+ it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
+ Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
+ uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
+ raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
+In-Reply-To: <CAKW5h4U3ZK49CdiRJNYiDHCHeL0QwzEZLwsgBUp_0jx95z+uyw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,212 +81,107 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm: renesas: rz-du: missing PM and shutdown device links for
-  component DUs
-- [Medium] drm: renesas: rz-du: UAF racing rzg2l_du_shutdown() with
-  slave unbind
-- [Medium] drm/renesas/rz-du: UAF via TOCTOU in
-  rzg2l_du_instance_remove()
-- [Medium] drm/renesas/rz-du: overbroad encoder possible_clones across
-  disjoint CRTCs
---
+Hi,
 
-commit ddb3d4d07aab6e65d87718978a5f09967acb4f1e
-Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+The patch LGTM, but I'm unable to apply it.
 
-drm: renesas: rz-du: Support several DU instances in one DRM device
+error: drivers/gpu/drm/v3d/v3d_submit.c: patch does not apply
 
-This commit adds the RZG2L_DU_FEATURE_COMPONENT flag and uses the component
-framework so multiple DU instances can share a single DRM device, with the
-first available DU instance acting as the master.
+Please, send v2 in the canonical patch format [1]. That is, send v2 in a
+separate thread with the subject "[PATCH v2]".
 
-> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/d=
-rm/renesas/rz-du/rzg2l_du_drv.c
-> index 1cc1fc9d0bec3..68f30aaf2f35a 100644
-> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+[1] 
+https://docs.kernel.org/process/submitting-patches.html#the-canonical-patch-format
 
-[ ... ]
+Best regards,
+- Maíra
 
-> @@ -178,9 +182,28 @@ static int rzg2l_du_instance_init(struct device *dev=
-, struct drm_device *ddev)
->  	if (IS_ERR(rcdu->mmio))
->  		return PTR_ERR(rcdu->mmio);
-> =20
-> -	return rzg2l_du_modeset_init_du(rcdu);
-> +	rcdu->index =3D ddev->mode_config.num_crtc;
+On 16/12/26 05:17, Xuanzhe Yu wrote:
+> A MULTI_SYNC extension can allocate an output syncobj array and take a
+> reference to each syncobj in it. If parsing a later extension fails, the
+> CL, TFU and CSD submission ioctls return without freeing the array or
+> dropping the references.
+> 
+> Release the output dependencies when v3d_get_extensions() fails. Clear
+> the array pointer and count so the CPU submission ioctl can still run
+> its existing cleanup path without releasing the same resources twice.
+> 
+> Fixes: e4165ae8304e ("drm/v3d: add multiple syncobjs support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xuanzhe Yu <xuanzheyu6@gmail.com>
+> ---
+> 
+> Notes:
+>      Changes in v2
+>      - Move out-sync cleanup into v3d_get_extensions(), as suggested by
+>        Maíra Canal. Clear the pointer and count for the CPU error path.
+>      - Move the discovery and testing details below the commit message.
+>      - v1: https://lore.kernel.org/r/20261208051021.17816-1-yigejiang86@gmail.com
+> 
+>      The LLM-assisted refchecker static analyzer flagged the TFU path.
+>      Source inspection found the same cleanup issue in CL and CSD. OpenAI
+>      Codex used the v1 patch and review feedback to check the ownership
+>      paths and draft the v2 patch and commit message.
+> 
+>      The v1 report confirmed the TFU leak under arm64 QEMU with kmemleak on
+>      v7.4-rc6 and reported no leak with v1 applied. For v2, v3d_submit.o
+>      built with Clang 21.1.8, x86_64 allmodconfig and W=1 on v7.4-rc6.
+>      Sparse reported no diagnostics for v3d_submit.c. The QEMU test was
+>      not repeated for v2. No V3D hardware was tested.
+> 
+>   drivers/gpu/drm/v3d/v3d_submit.c | 15 ++++++++++++---
+>   1 file changed, 12 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
+> index fc85ad4..f8fb48a 100644
+> --- a/drivers/gpu/drm/v3d/v3d_submit.c
+> +++ b/drivers/gpu/drm/v3d/v3d_submit.c
+> @@ -1025,7 +1025,8 @@ v3d_get_extensions(struct drm_file *file_priv,
+> 
+>    if (copy_from_user(&ext, user_ext, sizeof(ext))) {
+>    drm_dbg(&v3d->drm, "Failed to copy submit extension\n");
+> - return -EFAULT;
+> + ret = -EFAULT;
+> + goto fail;
+>    }
+> 
+>    switch (ext.id) {
+> @@ -1052,16 +1053,24 @@ v3d_get_extensions(struct drm_file *file_priv,
+>    break;
+>    default:
+>    drm_dbg(&v3d->drm, "Unknown V3D extension ID: %d\n", ext.id);
+> - return -EINVAL;
+> + ret = -EINVAL;
+> + goto fail;
+>    }
+> 
+>    if (ret)
+> - return ret;
+> + goto fail;
+> 
+>    user_ext = u64_to_user_ptr(ext.next);
+>    }
+> 
+>    return 0;
 > +
-> +	ret =3D rzg2l_du_modeset_init_du(rcdu);
-> +	if (ret < 0)
-> +		return ret;
+> +fail:
+> + v3d_submit_put_post_deps(NULL, se);
+> + se->out_syncs = NULL;
+> + se->out_sync_count = 0;
 > +
-> +	if (WARN_ON(drm_crtc_index(&rcdu->crtcs[0].crtc) !=3D rcdu->index))
-> +		return -EINVAL;
-> +
-> +	return 0;
->  }
+> + return ret;
+>   }
+> 
+>   /**
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
-[Severity: Medium]
-Does rzg2l_du_modeset_init_finish() now advertise invalid possible_clones
-masks when multiple DU instances share a DRM device?
-
-drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c:rzg2l_du_modeset_init_finish()=
- {
-	...
-		encoder->possible_crtcs |=3D route->possible_outputs << rcdu->index;
-		encoder->possible_clones =3D (1 << num_encoders) - 1;
-	...
-}
-
-With distinct rcdu->index values per DU instance, encoders belonging to
-different DU instances have disjoint possible_crtcs masks, yet every encoder
-still gets all encoder bits set in possible_clones.  This violates the DRM
-encoder contract and tells userspace KMS clients that encoders sharing no
-CRTC can clone a CRTC together, causing cloned modesets to fail with -EINVA=
-L.
-Restricting possible_clones to encoders with overlapping possible_crtcs wou=
-ld
-avoid this.
-
-> +static int rzg2l_du_instance_bind(struct device *dev, struct device *mas=
-ter,
-> +				  void *data)
-> +{
-> +	return rzg2l_du_instance_init(dev, data);
-> +}
-
-[Severity: High]
-Can system suspend, resume, and shutdown run out of order for component DU
-pipelines because no device link makes master a consumer of dev?
-
-Only the master DU sets its drvdata to ddev, so rzg2l_du_pm_suspend(),
-rzg2l_du_pm_resume(), and rzg2l_du_shutdown() are no-ops on component DU
-devices and the master drives PM and shutdown for all CRTCs and VSPs.  The
-component framework does not create device links between master and compone=
-nt
-devices, and rzg2l_du_vsp_init() still passes rcdu->dev instead of
-rcdu->ddev->dev to device_link_add().
-
-If a component DU's VSP suspends before the master DU, vsp1_pm_suspend()
-force-suspends it and asserts reset while the secondary CRTC is still activ=
-e,
-causing the master's subsequent drm_mode_config_helper_suspend() to write V=
-SP
-MMIO registers in reset.  If the master resumes before the VSP,
-vsp1_du_enable() fails with -EACCES, which void rzg2l_du_vsp_enable()
-ignores, leaving the secondary CRTC non-functional after resume.
-
-Adding a stateless device link with master as consumer of dev in
-rzg2l_du_instance_bind() (and deleting it on unbind) would enforce the
-required PM and shutdown ordering.
-
-[ ... ]
-
-> @@ -243,13 +274,106 @@ static int rzg2l_du_drm_init(struct device *dev)
->  	return ret;
->  }
-> =20
-> -static void rzg2l_du_drm_fini(struct device *dev)
-> +static void rzg2l_du_drm_fini(struct device *dev, bool has_components)
->  {
->  	struct drm_device *ddev =3D dev_get_drvdata(dev);
-> =20
->  	drm_dev_unregister(ddev);
->  	drm_atomic_helper_shutdown(ddev);
->  	drm_kms_helper_poll_fini(ddev);
-> +
-> +	if (has_components)
-> +		component_unbind_all(dev, ddev);
-> +
-> +	dev_set_drvdata(dev, NULL);
->  }
-
-[Severity: Medium]
-Can rzg2l_du_shutdown() on the master DU race with unbinding a component DU
-and hit a use-after-free on ddev?
-
-Previously rzg2l_du_drm_fini() only ran from rzg2l_du_remove(master) under
-device_lock(master), serializing it against device_shutdown().  When a
-component DU is unbound via sysfs, component_del() invokes
-rzg2l_du_master_unbind() under device_lock(slave) and component_mutex witho=
-ut
-holding device_lock(master):
-
-CPU0                              CPU1
-device_shutdown(master)           unbind_store(slave)
-  device_lock(master)               device_lock(slave)
-  rzg2l_du_shutdown(master)         rzg2l_du_remove(slave)
-    ddev =3D platform_get_drvdata()     component_del(slave, ...)
-                                        lock(&component_mutex)
-                                        take_down_aggregate_device()
-                                          rzg2l_du_master_unbind(master)
-                                            rzg2l_du_drm_fini(master, true)
-                                              component_unbind_all(...)
-                                              dev_set_drvdata(master, NULL)
-                                          devres_release_group(master, ...)
-                                            drm_dev_put(ddev) /* frees */
-    drm_atomic_helper_shutdown(ddev)
-      <-- use-after-free
-
-Because platform_get_drvdata() does not pin ddev and takes no lock shared
-with component_del(), CPU0 can call drm_atomic_helper_shutdown() on a freed
-drm_device (or after component_unbind_all() has released the component's
-devres resources).  Note that rzg2l_du_master_unbind() cannot take
-device_lock(master) under component_mutex without creating an ABBA deadlock
-against rzg2l_du_remove(master), so a dedicated lock protecting drvdata and
-teardown/shutdown (or taking a drm_device reference under such a lock) is
-needed.
-
-[ ... ]
-
-> +static void rzg2l_du_instance_remove(struct device *dev)
-> +{
-> +	const struct rzg2l_du_device_info *info =3D of_device_get_match_data(de=
-v);
-> +
-> +	if (info->features & RZG2L_DU_FEATURE_COMPONENT) {
-> +		if (!rzg2l_du_is_master(dev, NULL)) {
-> +			component_del(dev, &rzg2l_du_instance_ops);
-> +			return;
-> +		}
-> +
-> +		component_master_del(dev, &rzg2l_du_master_ops);
-> +	}
-> +
-> +	if (dev_get_drvdata(dev))
-> +		rzg2l_du_drm_fini(dev, false);
->  }
-
-[Severity: Medium]
-Can recomputing rzg2l_du_is_master() from live DT state here skip master
-teardown and cause a use-after-free when a DT node is removed dynamically?
-
-Under CONFIG_OF_DYNAMIC, __of_changeset_apply() marks a node disabled or
-detaches it before of_platform_notify() destroys the platform device and
-calls rzg2l_du_remove().  When rzg2l_du_instance_remove() then calls
-rzg2l_du_is_master(dev, NULL), for_each_available_child_of_node_scoped() no
-longer finds dev->of_node as the first available matching child and returns
-false.
-
-The master then takes the component branch, hitting WARN_ON(!component) in
-component_del() and returning without calling component_master_del() or
-rzg2l_du_drm_fini().  Subsequent devres teardown frees the devm-allocated
-component_match and drops the drm_device reference while the DRM device is
-still registered and the aggregate_device stays on the global list.
-Recording the probe-time role in per-device state instead of re-querying DT
-on remove would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797591758.gi=
-t.tommaso.merciai.xr@bp.renesas.com?part=3D11
