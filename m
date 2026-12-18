@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06EA606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9A8606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNeQgpC5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJRFl2/F
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 32EE9113B78;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 61542113B6D;
 	Fri, 18 Dec 2026 23:14:11 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9DB0B113AE3;
- Fri, 18 Dec 2026 23:12:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0DCBC113AE3;
+ Fri, 18 Dec 2026 23:12:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 957CA46036;
- Fri, 18 Dec 2026 23:12:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id F1FF940C2A;
+ Fri, 18 Dec 2026 23:12:44 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797635556;
- b=tOzAG1fbdwaerXAMEJ/+a9m50xMt3Bl18G3mU079cDZfSSr2g5JlJa1BHp4tDTl1H+uW
- Qvx+BfJPn9zm18WmAP8vI90dmzGSliyz4zUWnUEPO8n+OUGL4FFAnKSaVZR88Snnzc/Og
- SoVjPZ9aUOyidM8wmkJ8el0PqBa2Ru4AXNRNHq6e1H3Vq2aanCxXe0xjPSRzruHEMLq/q
- 2M0+yAtAMbcTCxV1dgv4NnlmHJvU5TLCLEXATMAI1608rsnMpXo0JY9DYDmhhGBV2GdCx
- coNu/5mplHStLHiZTqVdSsLd9qQIY9Dgru4OtpbyXF/CYn/Zdt2bvvIsJOwi3HV4dog==
+ t=1797635564;
+ b=PIRO/OIzZFMxBBpMd8AueVU6zKgapmYwHbMsXjiNx8k0gFEOHG+kYKZ9ihGGgo6/0+0W
+ gsj4ZS7rsBqyHgYeycNxwyslNlI0RBn3OuIH6CXDD/PD+VxHiEa+NTnqvJOG7XCDM38gr
+ ROzeFXy4NiUbWDaSV6pYm7A64Iwg5A4Cko5iQtkKjk+A2FEjvDg5i8epM6HS1vieAG9/X
+ sgxUOS/lZFWUnYLpT/DboQgtwqSerikOaRKki7A5QFFW4xEN1ewEf17wTZZv1x36DdrD2
+ OHhsRdKEywRt7jPA1wcmD98fLAoBs21nJmgBy32cymYNXxjxDu06MRFyV0Fozni1ZTQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797635556;
+ c=relaxed/relaxed; t=1797635564;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=6Hr5GZZwyD6ofAhnn5++7WiPtlipqhAyhIle01gc8ZE=;
- b=OXI+9DIRcFJNPW8+jg5HBRCSWhgAPyo0c3MywyQokkNjASTDn3f5Yq02zqZCYXjZ4KPf
- 21x/kPY0/mQWtvwQRb69iYV4fEJxt8M5VGyYXvDMutOt0qiNUxAeg0gI1oNli4BApp6n7
- Zm++dVzipJMBJndwnsJ6kAMjoWnfGqguYm2du1CZ/GPr/ZjOeuRkAwjQWB4rQEUPm8Nnq
- +Z5dAuuuyTABuCIQFjy4f+Z/89cuzEtid7lV+SQVWxAb2meArmz7U+aClzHH5fy7diG1k
- PwNmyhuz666I9+yRlZtVjdSRpiOEUuwxOmQ/uej6kypcWJNF0uN76qoVB/cFQqJ30DQ==
+ bh=G76Pz0OwxQ71ubUr47lRRhITL+PaM60XgHfsZmOu+as=;
+ b=juI7Q1SkWYvU/iISsrDhj7FeJikyyvg9dQEOSxP9sepPQQc0oQwCMyT9fG+4H02bW4ED
+ D4Ez8Dhk8uUqx1n0mbaG0qPVZJNr4gk8eJa8Y2o8dL9WLqIYbkIMqY90YxFbgS6RH7vmi
+ HZzQ/n1AFfWgMyuEG/nh+O2q+aX/uGiX47HNOedw2FEivoo09acCjwMPf1Osr/OLpZxOo
+ kDk9HJ7jighM3qEmuArxDAtpom5x1rQLt3NNMcy1DOnqX2TIguXhe6x/Qj1AqNmLxKMHp
+ c5K9IgrFeJ6N7z224TFYim8IkgEzF0e6vHPiTa5Yh3RcslGYXK83Cf0c9ubu2RjNyEQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 11D981F00AEA;
- Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 888CE1F011D2;
+ Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635556;
- bh=6Hr5GZZwyD6ofAhnn5++7WiPtlipqhAyhIle01gc8ZE=;
+ s=k20260515; t=1797635564;
+ bh=G76Pz0OwxQ71ubUr47lRRhITL+PaM60XgHfsZmOu+as=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=FNeQgpC5AuYTj/sfghQwNUE9FTXvUHO0VCICFd3A5/aIGGxdgobq+HDaIYASblZrz
- m+gYtV8pEFLyZq8ey3VURIzerLdzY0+eChDP9OaEWF5FyucYjQjQNsI7U7VjhbDew6
- g9cSL7Ab1utC0EtrhGGeGJrRuJcUlUT6SIjjMHkpTXFCJ0GfdJ/BU7Mal4LIdntv+V
- ejMWm7XIZ4EvVMubiz+IILcoA4ZfVRPE4l5VECFMiQ+rdo/AhsdAaWazFtmWjIT73o
- 084ISNH/smYz4rWBLJbyynh1qr/az4cEzVnhu2APObvlyPMwz4KB8OfWY2QhrU/7qv
- lNnqk2myOYYTw==
+ b=OJRFl2/FLbvHijF+UygRaLymatIOZjBQBZ5CvaNw3tF3uxxn1dYvubxq4duC7rzWq
+ 7kBAxWvRqp41pynKmgjV75VwYQpOU/wYM77QfFFWMHqhQ+XSUAss80qIdFUiDTIcxm
+ /8ZW3NSVstNLQbftbhqtO1wbqvsmNMQF//HtEiQt1VDovUL5klu3uejIv04evDn5TU
+ YxR8Sr/N6sewqxIcSihctx+hPiXCOYKlkrxwWIIZHLAfmXA99a0394cuCcRfawncrB
+ GHUptN4JzerPwVrtusY9kXu2H8ZxQWS4+cG/f0obHsBO7NDj3mRiJHugTJUoW83au2
+ BYdrJ7ggZF4Jg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 2200655574;
- Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 6D345555A8;
+ Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:43 +0200
-Subject: [PATCH v16 17/70] dt-bindings: soc: qcom: cpr3: add the MSM8996
- CPU CPR3 controller
+Date: Sat, 19 Dec 2026 01:11:57 +0200
+Subject: [PATCH v16 31/70] pmdomain: qcom: cpr-common: add the CPR3 aging
+ measurement
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-17-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-31-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -97,16 +97,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8217;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10774;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=jvZ+yQ4ZAOKRwoi7kztlSzBAK9MMP93IeLrgMc7hiao=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2s0iK5st9o6VJ5UZxgLb90UDisV6UbGdcZK
- 7SrgjApCN+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9rAAKCRCLPIo+Aiko
- 1YT4B/9bRHYaglvPfdidveqOqGFASvlpVoVA0cNxixUV+Y5t0ZwHu9BurcuwSQ+A1Rha5Qw+Ywj
- O07ZOTIy3mAetax94yYgbPftTJCrn9apLs5H26TpDL8zJNUFLSia/UASEChe4wbJ//m+79NDvjg
- RekdTH1LSSr8Tw2rJUFNoEk+kNl3DLi10/KInGki6iLUeotbUbBEnwHMxPaZOjrURB0ab8H0Mja
- 1C5FS2RghL1LX8YgcvtH4SoqI8Dppma/vIaeEPmfiygf4neKrsYgE3/bAZJJh3WvIL8pWOODROT
- 3ml7HPJjloejvzO4eo9vXXkzICwySOgKT0Q61tSAyk1CITid
+ bh=GDljfCEv+bDdffP0nkc5YL7ZaMo9HBCNV2T+9fUQPnk=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb20YEV3/RE+gyCoWg8KqHCMsFg2qHKOHVtlo
+ +eWcVGK6TCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9tAAKCRCLPIo+Aiko
+ 1SFuB/4o9IYDzh7x4+wGpD2za2ti+J/yqhLuBo8J226mWFyNa71IE/ZWQMcPg649L8DTZMITQLz
+ 6q8FDHajB93r2VMcOu1HSPTgV9asUiuqHP2t8py/xvwXCtdaGfKb+5sOiH+n7T6KDR2tYWuUUDA
+ cWLHQADQNpr16hVF7oQN6yUxHNwTC8tpovbCBPhC4t2Q5vK9BoO+XAAtxTw28rkDYhow7FB+7hy
+ C0e1KYNxSVu2QvN4GQp3gOSEMjVORmDcg5lxZ4/jT8dRp/0CTRRAhSNxM10TLv5/ipKlNLSfsBB
+ kW9rgXmWyQbl0nkxKCsizuTPO7QNLYruyKAiXgXsxLOTkKzb
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -134,238 +134,307 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-On MSM8996 a two-thread CPR3 controller measures both CPU clusters and
-the CPU bus fabric, which share one rail, VDD_APCC, in a software closed
-loop. It switches the array power mux and the memory accelerator in the
-APCC global block, and each cluster can run from its own LDO instead of
-from the rail. Each thread fuses the ring oscillators, initial voltages,
-target quotients and quotient offsets of five fuse corners, which some
-parts carry at a redundant location, and the initial difference of the
-aging sensor is fused too.
+Silicon slows down as it ages, and the CPR ring oscillators do not age
+like the critical paths, so the closed loop gradually loses margin.
+CPR3 controllers carry an aging sensor to measure it.
 
-MSM8996Pro has the same controller with its own corner tables, and also
-fuses voltage offsets for the CPU bus fabric, split over several fuse
-rows, so it gets its own compatible and more cells.
-
-Describe both. The LDO supplies are optional, as a cluster can always
-stay on the rail.
+Add the measurement the vendor driver does, for the GFX and CPU CPR3
+drivers that follow: route the aging sensor alone to thread 0, run
+sixteen measurements in the aging count mode at a scaled gate count,
+drop the three lowest and three highest results and average the rest,
+then restore the loop configuration. The quotient difference is scaled
+back to the gate count of the fused value.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    | 166 ++++++++++++++++++++-
- 1 file changed, 164 insertions(+), 2 deletions(-)
+ drivers/pmdomain/qcom/cpr-common.c | 191 +++++++++++++++++++++++++++++++++++++
+ drivers/pmdomain/qcom/cpr-common.h |  19 ++++
+ drivers/pmdomain/qcom/cpr3-regs.h  |   4 +
+ 3 files changed, 214 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-index 0c5462898a12..d678c3f6a313 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-@@ -23,6 +23,8 @@ properties:
-       - enum:
-           - qcom,msm8996-cpr3-gfx
-           - qcom,msm8996pro-cpr3-gfx
-+          - qcom,msm8996-cpr3-cpu
-+          - qcom,msm8996pro-cpr3-cpu
-           - qcom,msm8998-cpr4-gfx
-           - qcom,sdm630-cpr4-gfx
-           - qcom,msm8998-cprh
-@@ -59,14 +61,21 @@ properties:
-     $ref: /schemas/types.yaml#/definitions/phandle
-     description: phandle to syscon for writing ACC settings
+diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
+index d028dadabef7..107bc3fe3c40 100644
+--- a/drivers/pmdomain/qcom/cpr-common.c
++++ b/drivers/pmdomain/qcom/cpr-common.c
+@@ -12,6 +12,7 @@
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/kernel.h>
+ #include <linux/list.h>
+ #include <linux/mfd/syscon.h>
+@@ -25,6 +26,7 @@
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/slab.h>
++#include <linux/sort.h>
+ #include <linux/string.h>
  
-+  pwrcl-ldo-supply:
-+    description: LDO which can supply the power CPU cluster from the CPU rail
-+
-+  perfcl-ldo-supply:
-+    description:
-+      LDO which can supply the performance CPU cluster from the CPU rail
-+
-   nvmem-cells:
-     description: Cells containing the fuse corners and revision data
-     minItems: 6
--    maxItems: 40
-+    maxItems: 88
+ #include "cpr-common.h"
+@@ -446,6 +448,7 @@ void cpr3_loop_init(struct cpr3_loop *loop, void __iomem *base,
+ 	/* GCNT == 0 means one reference clock cycle */
+ 	temp = (u64)desc->clock_rate * desc->sensor_time;
+ 	gcnt = DIV_ROUND_UP_ULL(temp, NSEC_PER_SEC) - 1;
++	loop->gcnt = gcnt;
+ 	for (i = 0; i < CPR3_RO_COUNT; i++)
+ 		if (ro_used & BIT(i))
+ 			cpr3_write(loop, CPR3_REG_GCNT(i), gcnt);
+@@ -628,5 +631,193 @@ void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
+ }
+ EXPORT_SYMBOL_GPL(cpr3_loop_ack);
  
-   nvmem-cell-names:
-     minItems: 6
--    maxItems: 40
-+    maxItems: 88
++#define CPR3_AGING_ITERATIONS		16
++#define CPR3_AGING_FILTER		3
++#define CPR3_AGING_TIMEOUT_US		5000
++
++static int cpr3_loop_wait_idle(struct cpr3_loop *loop)
++{
++	u32 sts;
++
++	return read_poll_timeout(readl, sts, !(sts & CPR3_CPR_STATUS_BUSY),
++				 100, CPR3_AGING_TIMEOUT_US, true,
++				 loop->base + CPR3_REG_CPR_STATUS);
++}
++
++static int cpr3_cmp_int(const void *a, const void *b)
++{
++	return *(const int *)a - *(const int *)b;
++}
++
++static unsigned int cpr3_loop_num_sensors(const struct cpr3_loop_desc *desc)
++{
++	unsigned int t, n = 0;
++
++	for (t = 0; t < desc->num_threads; t++)
++		n = max_t(unsigned int, n, desc->threads[t].sensor_last + 1);
++
++	return n;
++}
++
++static unsigned int cpr3_loop_sensor_owner(const struct cpr3_loop_desc *desc,
++					   unsigned int sensor)
++{
++	unsigned int t;
++
++	for (t = 0; t < desc->num_threads; t++)
++		if (sensor >= desc->threads[t].sensor_first &&
++		    sensor <= desc->threads[t].sensor_last)
++			return t;
++
++	return 0;
++}
++
++/**
++ * cpr3_loop_measure_aging() - measure the aging of the silicon
++ * @loop:      loop state, with the loop stopped
++ * @aging:     aging sensor parameters
++ * @quot_diff: measured quotient difference of the aging sensor ROs
++ *
++ * The aging sensor compares a stressed RO with a reference one. Each
++ * CONT_CMD NACK runs one measurement on thread 0 with only the aging sensor
++ * left, and the extremes of the results are dropped before averaging them,
++ * like the vendor driver does. The rail must be at the aging reference
++ * voltage. The loop is left stopped, with its configuration restored.
++ *
++ * Return: 0 on success, -EAGAIN if the sensor is masked, -EBUSY if too few
++ * measurements completed, or another negative error code
++ */
++int cpr3_loop_measure_aging(struct cpr3_loop *loop,
++			    const struct cpr3_aging_desc *aging, int *quot_diff)
++{
++	const struct cpr3_loop_desc *desc = loop->desc;
++	unsigned int bank = aging->sensor / 32, nbanks, i, count = 0;
++	unsigned int sensors = cpr3_loop_num_sensors(desc);
++	int results[CPR3_AGING_ITERATIONS];
++	u32 gcnt, gcnt_restore[2], val;
++	int sum = 0, ret;
++
++	if (cpr3_read(loop, CPR3_REG_SENSOR_MASK_READ(bank)) &
++	    BIT(aging->sensor % 32))
++		return -EAGAIN;
++
++	nbanks = DIV_ROUND_UP(sensors, 32);
++	gcnt = loop->gcnt * aging->gcnt_scale / 1000;
++	gcnt_restore[0] = cpr3_read(loop, CPR3_REG_GCNT(0));
++	gcnt_restore[1] = cpr3_read(loop, CPR3_REG_GCNT(1));
++
++	cpr3_write(loop, CPR3_REG_IRQ_EN,
++		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
++	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor), 0);
++	cpr3_write(loop, CPR3_REG_GCNT(0), gcnt);
++	cpr3_write(loop, CPR3_REG_GCNT(1), gcnt);
++	cpr3_write(loop, CPR3_REG_RO_MASK(0), 0);
++
++	for (i = 0; i < nbanks; i++) {
++		u32 mask = GENMASK(min(31U, sensors - 1 - i * 32), 0);
++
++		if (i == bank)
++			mask &= ~BIT(aging->sensor % 32);
++		cpr3_write(loop, CPR3_REG_SENSOR_MASK_WRITE(i), mask);
++		cpr3_write(loop, CPR3_REG_SENSOR_BYPASS_WRITE(i),
++			   i < CPR3_AGING_BANKS ? aging->bypass_mask[i] : 0);
++	}
++
++	if (desc->up_down_delay) {
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, 0);
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT, 0);
++	} else {
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, 0);
++	}
++
++	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
++	val &= ~(CPR3_CPR_CTL_COUNT_MODE | CPR3_CPR_CTL_COUNT_REPEAT);
++	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE,
++			  CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN);
++	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
++	cpr3_loop_enable(loop, true);
++
++	ret = cpr3_loop_wait_idle(loop);
++	if (ret)
++		goto restore;
++
++	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
++	val &= ~CPR3_CPR_CTL_COUNT_MODE;
++	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE,
++			  CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_AGE);
++	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
++
++	for (i = 0; i < CPR3_AGING_ITERATIONS; i++) {
++		u32 res, qmin, qmax;
++
++		cpr3_write(loop, CPR3_REG_CONT_CMD, CPR3_CONT_CMD_NACK);
++		ret = cpr3_loop_wait_idle(loop);
++		if (ret)
++			goto restore;
++
++		if (!(cpr3_read(loop, CPR3_REG_CPR_STATUS) &
++		      CPR3_CPR_STATUS_PAGE_IS_AGE))
++			continue;
++
++		/* Scale the quotients to the gate count of the fused value */
++		res = cpr3_read(loop, CPR3_REG_RESULT1(0));
++		qmin = FIELD_GET(CPR3_RESULT1_QUOT_MIN, res) *
++		       (loop->gcnt + 1) / (gcnt + 1);
++		qmax = FIELD_GET(CPR3_RESULT1_QUOT_MAX, res) *
++		       (loop->gcnt + 1) / (gcnt + 1);
++
++		if (FIELD_GET(CPR3_RESULT1_RO_MAX, res) == 1)
++			results[count++] = qmax - qmin;
++		else
++			results[count++] = qmin - qmax;
++	}
++
++	if (count <= 2 * CPR3_AGING_FILTER) {
++		ret = -EBUSY;
++		goto restore;
++	}
++
++	sort(results, count, sizeof(*results), cpr3_cmp_int, NULL);
++	for (i = CPR3_AGING_FILTER; i < count - CPR3_AGING_FILTER; i++)
++		sum += results[i];
++	*quot_diff = sum / (int)(count - 2 * CPR3_AGING_FILTER);
++
++restore:
++	cpr3_loop_enable(loop, false);
++	cpr3_write(loop, CPR3_REG_IRQ_EN, loop->irq_en);
++	cpr3_write(loop, CPR3_REG_RO_MASK(0), loop->ro_mask[0]);
++	cpr3_write(loop, CPR3_REG_GCNT(0), gcnt_restore[0]);
++	cpr3_write(loop, CPR3_REG_GCNT(1), gcnt_restore[1]);
++
++	val = div_u64((u64)desc->clock_rate * desc->loop_time, NSEC_PER_SEC);
++	if (desc->up_down_delay) {
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, val);
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT,
++			   div_u64((u64)desc->clock_rate * desc->up_down_delay,
++				   NSEC_PER_SEC));
++	} else {
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, val);
++	}
++
++	for (i = 0; i < nbanks; i++) {
++		cpr3_write(loop, CPR3_REG_SENSOR_MASK_WRITE(i), 0);
++		cpr3_write(loop, CPR3_REG_SENSOR_BYPASS_WRITE(i), 0);
++	}
++
++	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
++	val &= ~(CPR3_CPR_CTL_COUNT_MODE | CPR3_CPR_CTL_COUNT_REPEAT);
++	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE, desc->count_mode) |
++	       FIELD_PREP(CPR3_CPR_CTL_COUNT_REPEAT, desc->count_repeat);
++	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
++
++	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor),
++		   cpr3_loop_sensor_owner(desc, aging->sensor));
++	cpr3_write(loop, CPR3_REG_IRQ_CLEAR,
++		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_measure_aging);
++
+ MODULE_DESCRIPTION("Core Power Reduction (CPR) common");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
+index f01bf0dd8358..7ec82b9a099b 100644
+--- a/drivers/pmdomain/qcom/cpr-common.h
++++ b/drivers/pmdomain/qcom/cpr-common.h
+@@ -206,10 +206,12 @@ struct cpr3_loop_desc {
+  * @irq_en:  armed step requests
+  * @ro_mask: per thread programmed RO mask
+  * @quot:    per thread programmed target quotients
++ * @gcnt:    gate count of the measurements
+  */
+ struct cpr3_loop {
+ 	void __iomem *base;
+ 	const struct cpr3_loop_desc *desc;
++	u32 gcnt;
+ 	bool on;
+ 	u32 irq_en;
+ 	u32 ro_mask[CPR3_LOOP_MAX_THREADS];
+@@ -231,3 +233,20 @@ void cpr3_loop_arm(struct cpr3_loop *loop, bool can_up, bool can_down);
+ enum cpr3_loop_request cpr3_loop_request(struct cpr3_loop *loop);
+ void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
+ 		   bool can_up, bool can_down);
++
++#define CPR3_AGING_BANKS	2
++
++/**
++ * struct cpr3_aging_desc - CPR3 aging sensor parameters
++ * @sensor:      the aging sensor
++ * @bypass_mask: per bank sensors to bypass while measuring
++ * @gcnt_scale:  per mille scaling of the gate count while measuring
++ */
++struct cpr3_aging_desc {
++	unsigned int sensor;
++	u32 bypass_mask[CPR3_AGING_BANKS];
++	unsigned int gcnt_scale;
++};
++
++int cpr3_loop_measure_aging(struct cpr3_loop *loop,
++			    const struct cpr3_aging_desc *aging, int *quot_diff);
+diff --git a/drivers/pmdomain/qcom/cpr3-regs.h b/drivers/pmdomain/qcom/cpr3-regs.h
+index 0ae220076af1..bdd9c0c1af4a 100644
+--- a/drivers/pmdomain/qcom/cpr3-regs.h
++++ b/drivers/pmdomain/qcom/cpr3-regs.h
+@@ -25,6 +25,7 @@
  
-   operating-points-v2: true
+ #define CPR3_REG_CPR_STATUS			0x8
+ #define CPR3_CPR_STATUS_BUSY			BIT(0)
++#define CPR3_CPR_STATUS_PAGE_IS_AGE		BIT(1)
  
-@@ -106,6 +115,18 @@ allOf:
-       properties:
-         '#power-domain-cells':
-           const: 1
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              enum:
-+                - qcom,msm8996-cpr3-cpu
-+                - qcom,msm8996pro-cpr3-cpu
-+    then:
-+      properties:
-+        pwrcl-ldo-supply: false
-+        perfcl-ldo-supply: false
-   - if:
-       properties:
-         compatible:
-@@ -113,6 +134,8 @@ allOf:
-             enum:
-               - qcom,msm8996-cpr3-gfx
-               - qcom,msm8996pro-cpr3-gfx
-+              - qcom,msm8996-cpr3-cpu
-+              - qcom,msm8996pro-cpr3-cpu
-               - qcom,msm8998-cpr4-gfx
-               - qcom,sdm630-cpr4-gfx
-     then:
-@@ -161,6 +184,145 @@ allOf:
-         - interrupts
-         - vdd-supply
-         - acc-syscon
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,msm8996-cpr3-cpu
-+              - qcom,msm8996pro-cpr3-cpu
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: CPR core reference clock
-+        clock-names:
-+          items:
-+            - const: core
-+        acc-syscon:
-+          description:
-+            the APCC global block holding the memory accelerator and the
-+            array power mux selectors
-+        nvmem-cell-names:
-+          minItems: 78
-+          items:
-+            - const: cpr_speed_bin
-+            - const: cpr_fuse_revision
-+            - const: cpr_limitation
-+            - const: cpr_partial_binning
-+            - const: cpr_redundant
-+            - const: cpr0_quotient1
-+            - const: cpr0_quotient2
-+            - const: cpr0_quotient3
-+            - const: cpr0_quotient4
-+            - const: cpr0_quotient5
-+            - const: cpr0_quotient_offset3
-+            - const: cpr0_quotient_offset4
-+            - const: cpr0_quotient_offset5
-+            - const: cpr0_init_voltage1
-+            - const: cpr0_init_voltage2
-+            - const: cpr0_init_voltage3
-+            - const: cpr0_init_voltage4
-+            - const: cpr0_init_voltage5
-+            - const: cpr0_ring_osc1
-+            - const: cpr0_ring_osc2
-+            - const: cpr0_ring_osc3
-+            - const: cpr0_ring_osc4
-+            - const: cpr0_ring_osc5
-+            - const: cpr1_quotient1
-+            - const: cpr1_quotient2
-+            - const: cpr1_quotient3
-+            - const: cpr1_quotient4
-+            - const: cpr1_quotient5
-+            - const: cpr1_quotient_offset3
-+            - const: cpr1_quotient_offset4
-+            - const: cpr1_quotient_offset5
-+            - const: cpr1_init_voltage1
-+            - const: cpr1_init_voltage2
-+            - const: cpr1_init_voltage3
-+            - const: cpr1_init_voltage4
-+            - const: cpr1_init_voltage5
-+            - const: cpr1_ring_osc1
-+            - const: cpr1_ring_osc2
-+            - const: cpr1_ring_osc3
-+            - const: cpr1_ring_osc4
-+            - const: cpr1_ring_osc5
-+            - const: cpr0_quotient1_redun
-+            - const: cpr0_quotient2_redun
-+            - const: cpr0_quotient3_redun
-+            - const: cpr0_quotient4_redun
-+            - const: cpr0_quotient5_redun
-+            - const: cpr0_quotient_offset3_redun
-+            - const: cpr0_quotient_offset4_redun
-+            - const: cpr0_quotient_offset5_redun
-+            - const: cpr0_init_voltage1_redun
-+            - const: cpr0_init_voltage2_redun
-+            - const: cpr0_init_voltage3_redun
-+            - const: cpr0_init_voltage4_redun
-+            - const: cpr0_init_voltage5_redun
-+            - const: cpr0_ring_osc1_redun
-+            - const: cpr0_ring_osc2_redun
-+            - const: cpr0_ring_osc3_redun
-+            - const: cpr0_ring_osc4_redun
-+            - const: cpr0_ring_osc5_redun
-+            - const: cpr1_quotient1_redun
-+            - const: cpr1_quotient2_redun
-+            - const: cpr1_quotient3_redun
-+            - const: cpr1_quotient4_redun
-+            - const: cpr1_quotient5_redun
-+            - const: cpr1_quotient_offset3_redun
-+            - const: cpr1_quotient_offset4_redun
-+            - const: cpr1_quotient_offset5_redun
-+            - const: cpr1_init_voltage1_redun
-+            - const: cpr1_init_voltage2_redun
-+            - const: cpr1_init_voltage3_redun
-+            - const: cpr1_init_voltage4_redun
-+            - const: cpr1_init_voltage5_redun
-+            - const: cpr1_ring_osc1_redun
-+            - const: cpr1_ring_osc2_redun
-+            - const: cpr1_ring_osc3_redun
-+            - const: cpr1_ring_osc4_redun
-+            - const: cpr1_ring_osc5_redun
-+            - const: cpr_aging_quot_diff
-+            - const: cpr_voltage_offset1_0
-+            - const: cpr_voltage_offset1_1
-+            - const: cpr_voltage_offset2_0
-+            - const: cpr_voltage_offset2_1
-+            - const: cpr_voltage_offset2_2
-+            - const: cpr_voltage_offset3_0
-+            - const: cpr_voltage_offset3_1
-+            - const: cpr_voltage_offset4_0
-+            - const: cpr_voltage_offset4_1
-+            - const: cpr_voltage_offset5_0
-+      required:
-+        - interrupts
-+        - vdd-supply
-+        - acc-syscon
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,msm8996-cpr3-cpu
-+    then:
-+      properties:
-+        nvmem-cells:
-+          maxItems: 78
-+        nvmem-cell-names:
-+          maxItems: 78
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,msm8996pro-cpr3-cpu
-+    then:
-+      properties:
-+        nvmem-cells:
-+          minItems: 88
-+        nvmem-cell-names:
-+          minItems: 88
-+
-   - if:
-       properties:
-         compatible:
+ /* Absent on controllers supporting HW closed loop, but for CPR4 APSS */
+ #define CPR3_REG_CPR_TIMER_AUTO_CONT		0xc
+@@ -34,7 +35,10 @@
+ #define CPR3_CPR_STEP_QUOT_MAX			GENMASK(11, 6)
+ 
+ #define CPR3_REG_GCNT(ro)			(0xa0 + 0x4 * (ro))
++#define CPR3_REG_SENSOR_BYPASS_WRITE(bank)	(0xe0 + 0x4 * (bank))
+ #define CPR3_REG_PD_THROTTLE			0xe8
++#define CPR3_REG_SENSOR_MASK_WRITE(bank)	(0x120 + 0x4 * (bank))
++#define CPR3_REG_SENSOR_MASK_READ(bank)		(0x140 + 0x4 * (bank))
+ #define CPR3_REG_SENSOR_OWNER(sensor)		(0x200 + 0x4 * (sensor))
+ 
+ #define CPR3_REG_LAST_MEASUREMENT		0x7f8
 
 -- 
 2.47.3
