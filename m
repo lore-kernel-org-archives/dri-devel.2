@@ -2,74 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA5A606A68D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E441606A6A7
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm/H+8aN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6533D1138C9;
-	Fri, 18 Dec 2026 16:47:35 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id D947C1138CE
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
- Fri, 18 Dec 2026 08:47:25 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
- Fri, 18 Dec 2026 08:47:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
- 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
- q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
-Date: Fri, 18 Dec 2026 16:47:20 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
- linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B87941138CB;
+	Fri, 18 Dec 2026 16:47:36 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E1E491138C7;
+ Fri, 18 Dec 2026 16:47:30 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B13934426A;
+ Fri, 18 Dec 2026 16:47:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB1E1F000DB;
+ Fri, 18 Dec 2026 16:47:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797612450;
+ bh=+5OBU6x7j0VP39CbUdzjzrPabQX/hV5I7kSlTG67auE=;
+ h=From:To:Cc:Subject:Date;
+ b=dm/H+8aNW+IIlfWhsfIuzeJ1YlcqhuGY+bgURXvxHtQ+lKZL9R0m+Qnh/EXthZSTK
+ 08O2wbIS0ay6sL9gud+WftHH77WTxC3fNHupsc+uhzH3TFtyZgfikaHbxZ7UPZ2PRX
+ FWoPnABu3hA6vOoYdiADZo9M3s24FlqotV8JHLA5ag76MDBZ/GRNyYVO75kNIwXfdI
+ Fc8HLX/NPiuqH3flp36ISND12wVv5ikBZ94sOd6hQrqlAm1DHSn37J0bQBq32LjmdZ
+ N+YHRLiWYoen7j77eqhoB7Qi/nlr2sAMiXEMgr1Q4/MNqdo13Y8kZWzSdjkCsaEqv5
+ lVf2KzI4L2FYg==
+From: Sasha Levin <sashal@kernel.org>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Subject: [PATCH v2] drm/amdgpu: release the reset lock when PCI error recovery
+ fails
+Date: Fri, 18 Dec 2026 11:47:28 -0500
+Message-ID: <20261218164728.3543810-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,67 +51,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
-> Borislav Petkov <bp@alien8.de> writes:
-> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
-> >> I meant the CoCo firmware stack. As you can see from the existing x86
-> >> callers that need zeroed memory, they do memset() after a
-> >> private-to-shared conversion because the conversion can modify the
-> >> contents.
-> >
-> > What CoCo firmware stack and what does that have to do with zeroed memory?
-> 
-> By “CoCo firmware stack”, I meant the entity that assists with the
-> private-to-shared conversion. The connection to zeroing is that the
-> contents seen through the shared mapping need not match what the guest
-> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
-> the allocator needs to return zero-filled memory, we need an explicit
-> memset() after conversion to shared, right? Clearing the private page
-> before conversion doesn't guarantee that the resulting shared mapping
-> contains zeros.
+When PCI error recovery fails and neither amdgpu_pci_slot_reset() nor
+amdgpu_pci_resume() releases the reset domain lock taken in the frozen
+case, for example because the GPU's HDMI audio function has no error
+handler, the perm_failure case returns with the lock still held. GPU
+recovery, the next frozen PCI error and readers of the lock then block.
 
-Correct, we can't guarantee it universally. The approach here was to
-ensure this happens in the arch backend but I agree with the others that
-it overcomplicates the series with a premature optimisation.
+Set no_hw_access and release the lock there, since the config space of
+the device may not have been restored.
 
-> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
-> and split the series into two parts:
-> 
-> 1. Add the shared-memory allocator and convert its direct users,
->    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
-> 
-> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
->    pool allocation sizes, and sharing-granule alignment.
-> 
-> Optimizing away multiple clears can be handled in a future series.
+Found while reviewing a fix for a report from slockdep.
 
-Indeed. I think the split goes in the right direction.
+Fixes: c9a6b82f45e2 ("drm/amdgpu: Implement DPC recovery")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+v2: set no_hw_access before releasing the lock; shorter message.
+v1: https://lore.kernel.org/all/20261218011022.1678642-1-sashal@kernel.org/
 
-As you already mentioned, on pKVM and s390, sharing preserves the
-contents, so the memory must be cleared before the host can access it.
-These should, however, be fixed separately as per your patch 4 for s390
-and Fuad's pKVM (which needs cache maintenance as well):
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
-
-Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
-masks the flag before sharing, so we already expose stale data to the
-host on pKVM and s390.
-
-With those fixes in place, the allocator does not need to pass
-__GFP_ZERO to alloc_pages() when memory encryption is active. It can
-mask the flag and clear the shared mapping after the conversion as per
-Boris' email.
-
-If we want to optimise the double clearing later, a backend can tell the
-allocator whether sharing preserves the zeros. But that's for another
-series.
-
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 487961995ae95..51edffc308f99 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -6303,6 +6303,15 @@ pci_ers_result_t amdgpu_pci_error_detected(struct pci_dev *pdev, pci_channel_sta
+ 	case pci_channel_io_perm_failure:
+ 		/* Permanent error, prepare for device removal */
+ 		dev_info(adev->dev, "pci_channel_io_perm_failure: state(%d)!!\n", state);
++		/*
++		 * Still set if the recovery failed and neither slot_reset() nor
++		 * resume() released the reset lock taken in the frozen case.
++		 */
++		if (adev->pcie_reset_ctx.reset_prepared) {
++			adev->no_hw_access = true;
++			amdgpu_device_unlock_reset_domain(adev->reset_domain);
++			adev->pcie_reset_ctx.reset_prepared = false;
++		}
+ 		return PCI_ERS_RESULT_DISCONNECT;
+ 	}
+ 
 -- 
-Catalin
+2.53.0
+
