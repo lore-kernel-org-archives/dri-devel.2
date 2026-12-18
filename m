@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25E6606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE19606A333
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCv/Sb0u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuftvfDj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04113113B50;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 971A2113B58;
 	Fri, 18 Dec 2026 23:14:13 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 661AF113B05;
- Fri, 18 Dec 2026 23:13:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 40ADA113B07;
+ Fri, 18 Dec 2026 23:13:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5EEFB45FF2;
- Fri, 18 Dec 2026 23:13:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A85A046158;
+ Fri, 18 Dec 2026 23:13:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797635585;
- b=EVerdrTQqoa1WQKUZ2pHrfPrpz1bCMoanlfY4D03o5/m6xOwp7JIYHDBPH7bm0aWVNY7
- mjVGF6fMqRfnw/sbyFIMnF7jWzJ4lYv0PSsbRsATUm39nKFcFGlllChXwDz8LA7eJNLH+
- by9Glv18C8oOzJbZQ3SmQnHs+KSN89AAAO8S+5nE7lSskEuqFCuhwYo5dOT1LrpmTTpLP
- oE84JuA2X/hWjA+i+T20ETlivZw5AGkTdYzt/6Fp+W/fyLwwreGASN8CVuK2NXRjqp/rT
- 0OFTAcqmV6gTRPFP1tjMeXmumssUY0wWVSPj0y9vca7AMR13HqqXQRwRFD1ZWio8RUQ==
+ t=1797635589;
+ b=Llt9c07WppKpCmZjLjSOEHwpiCKHUQF/4jXpt5n7+iAwtOJIC2T1Y3xT55UyBpPWK5aw
+ 1ngdGea1SXMTp86bXoT3IK7ZmhLsRKSJ+rkTuwz11uepA39VlOcmwFYiyD3bu4PcLSh2P
+ GYm9MtLP1EwIMmqEDkSCIHWipLLGlFvd0bMPY7kZbvhrnA4dnqQcbqk9HWbkmv8Ab74yG
+ gdxMJ5TODuudl7WIPS9CmmMYgxgGzlVm6kYQZPaNBse9rWidmbDUhNKwZb1e4HtXlprnI
+ Yt/I/rB2w/lrS8ShBbDNMtv/JeDvNJFjdcMiGUOa0fonNAm41anTvh4VYcCPbGXG0Rw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797635585;
+ c=relaxed/relaxed; t=1797635589;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
- b=FHJgcV4zHhbW6wdfymuzqONtctGC7sP0NO5M4SKn2HBMos1KA+BjTu/wlucu1XFWfWR/
- 9EkmArDgOzZSi8ajcVSJbOSO0uOuG9F0y8cB9PyaYLyPDUal2UD6BLg++GXAKY32uC+Xi
- MWDSoPX7+1RXPLSizuvlEZqGLAhdPvXPgTFM7JSYkmvMncy/thGFF6BWIUSdSlZSkuE/T
- YlO/13KdVkBHmueF1E7fW7JY30FylJqZ+hxdMZBA8mSSkgmqa05FtPpD9f0PFdVeDsLlD
- 4ySv66S4R0miohVYtQm7+PWb9AXNi2ng6Fq5byzL3OLHIV7pJAi5g7OKq4tcTSsJjrA==
+ bh=pgYB/xBpPBOh+a+vZ8WlwUXRjwA4yY5SbcaraGQlkQo=;
+ b=SpqjACC++Opl0QseDuSYFR1gnlCkTme3aepCR2/pk2+RkUYtABsISQwISEVjoZQTH0q5
+ dhi59qRcBlRFdmFxumzRorjSpERFYAeDJENiWeVeqYDlpyopcfSb6OPZD0SuVUw/0xi2P
+ NMyiAzRbHKJzLGUxHmttg0gqVpxtR7osVMLEWbZYzFKg5RXBhiMIeBjzlCF4r+rDaBsgL
+ 06ad4JxSQWb92dTWJm4w/GkAgqmFzXABZWxI3lr6y25mf8CmQzMkeFylB+PmO+4gzqz/j
+ 46Br5CRf2yOhpwbCGEBVPsL+Plplsz8d4XYZN5kdqnuBVDiYxLfSgpcg/3HZDvKcPCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id E167E1F008B0;
- Fri, 18 Dec 2026 23:12:46 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 48A481F00AF4;
+ Fri, 18 Dec 2026 23:12:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635585;
- bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
+ s=k20260515; t=1797635589;
+ bh=pgYB/xBpPBOh+a+vZ8WlwUXRjwA4yY5SbcaraGQlkQo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=WCv/Sb0uz50iaZMJz5v5qMgSkgWw0J3eNDInDgApRIrE41PQR1FhaJKdKEXmKhOhs
- I8+UG3uyu/alOGLCR/a9ekfDTsAZ50QiRSk34pLzfUqo0FQQN4n4ZokjLM0fmh6qfI
- d8mKdT6kRPwb0vw6OuuUhbCVn5tAORTwtz2xxDOmCzVBWaoK7Rxx3xK5SHrOVIZukV
- TZwxPBjwx6RLaEDuBfQJixqigt4Lwur/IN+XO9ecLnzEofMtHBIYXdxumbyzFZd32y
- okk/kmrC0V/lXEzyh9C9lUEE3GmCz+cBNHs+vEQly07iGVSGpSCpnfhUbKCJIyUkGq
- l3zf9fP5ILuxw==
+ b=kuftvfDjBdtVemfGeEyKzzfgnxmpjMHOs2luW4OWe+qxF+YCH/S1XvMNIayqUKKbp
+ jbzg3F4lKVrhmjXf/dfkQkVNHaqDzUmmip8p8rPhdcSaZg9imtbNS/3tPmo2K4l7dO
+ UuvC+gVoiBZEUkOrRucml7VODWqiEymSFJGX7RC2UqkuOUXrrXh561hwm4AtFRqrga
+ hARAU0QscjX4Qi7QA9yD6rsshtJIPbGNNVvRjLYtiSP/XGRRSKCGC0b3tavoSflJbI
+ FSZp1gznTWJhzNuvv+pQtv9RFoJAcpHb3akvw/cdK2TmnlmJfLO4HAqXiLKyXm7wJy
+ f8D8iCpyvS2lg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 727855560D;
- Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 782C25563D;
+ Fri, 18 Dec 2026 23:12:30 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:23 +0200
-Subject: [PATCH v16 57/70] arm64: dts: qcom: sdm660: use the SDM660 GPU
- bandwidth
+Date: Sat, 19 Dec 2026 01:12:36 +0200
+Subject: [PATCH v16 70/70] arm64: dts: qcom: sdm630: scale the GPU rail
+ through the GFX CPR
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-57-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -97,16 +97,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2715;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13369;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=dsst+E1wj1Y4hX9HzY82VNREA0JhKYvqv62SCU1iafc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3C/RVS/L9U2MznYnzuLORjp2c9EDNP5eR00
- 7PJvi0WDtOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9wgAKCRCLPIo+Aiko
- 1XCCB/4ok3FHF+Mqn7z0VmRDs7w7E5+TLZLDpezcLb8y+fuWJAJ/Xy8HjLmjOxhPOl0JiVkWzBL
- oiLtvKJtwU8YpxWbFmF8icz8u0+yaGKz3ZF/LpxV9U5bh7DAfgPyDhyKRMk1uOuk5/6fRPsXxGS
- 4v++cA/lUdZDHmllkN01aKwHkxRuzr0o/xzTqudJ39j0yNo4FiVK3YXYjLCpRYrTTziqDI2EY6U
- ILPjivwEySJJlEEoq374WGiP6HOoTlZ0czPCVbopT9ce1Jq7j/zQhYwrHh04MBqzlraWAP/TCnQ
- FG6ttk49wBPcZMKTrz3XWCjhgnas1GiE2RbfYx436uU6u9+j
+ bh=T/sTDT9KhhV6fowIPxqnRSae3MMacsHHdZUv0KuAc3M=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3J5CgH5Bf3UQGBmVyIQpDBazPtHljsacUOD
+ HoGZ7HrFSOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9yQAKCRCLPIo+Aiko
+ 1XvHCACJSRPet3A6cI2O3AArBsYj4/kgk15uIQo8h+Td0+sQYxhivwPZwz4PIOJ4HgOFQug+2CQ
+ NAAsNNcAvopCRiwItlvMdJlhJ6MSDjENzaUSyV5DkuyQeBS7rRQxfqNsMehBYBT/Hm9YfJTUxw+
+ ekZtnBmC4Ia3U7m12L03HMpWDZqxvXdn4MZdlny3tzhV/puVP3TgLg22fc4WynILAcm+Wimi2wG
+ oT1jR7Yzr55MhYEIJzVKYVArJyavWiIjIYoY6MD5Ma16Dmlyi4smFzTJTfxoIWgowYAj5LCDIWr
+ VN9/57glqqzGdJqXZIEYIwBh/TUzGuiKA5ie3MV6JMbX+vJu
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -134,92 +134,473 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The SDM660 GPU OPP table carries the DDR bandwidth of the SDM630 GPU,
-which sits on a slower bus table: at 266 and 160 MHz the vendor kernel
-votes 2.2 and 1.6 GB/s, but the table asks for 1.6 and 1.2 GB/s. The
-commented-out levels above them carry the SDM630 values too, up to
-5.4 GB/s where the vendor top level votes 7.2 GB/s.
+The GPU votes for MX only, so CX, which supplies the GPU through a head
+switch, stays at whatever level other devices leave it, and the GFX
+memory accelerator is never switched. The MX levels it votes are higher
+than the vendor ones too: the vendor kernel holds MX at SVS_L1 for the
+GPU PLL whatever the frequency. With the rail unmanaged, the SDM660
+OPPs above 266 MHz have been commented out to keep the GPU from hanging
+under load.
 
-Use the bus-max of each level from the vendor SDM660 table, for the
-commented-out levels too.
+Add the GFX CPR4 controller with its fuses, the TCSR holding the
+accelerator selector, and a corner table requiring the vendor CX level of
+each corner. Make the GPU vote GX, the CPR corner and MX, with the vendor
+corner of each frequency and MX at SVS_L1, on SDM630 and SDM660, which
+SDM636 inherits.
 
-Fixes: 05aa0eb325c9 ("arm64: dts: qcom: sdm660: Make the DTS an overlay on top of 630")
+Bring back the SDM660 OPPs and mask every OPP with the GPU speed bins
+that support it, following the vendor frequency plan: 775 and 750 MHz
+only on the top bin, the new SDM630 700 MHz on the top two, and the
+585 and 430 MHz tops of the slower SDM660 bins. Where a bin votes a
+different bandwidth at the same frequency, give it its own OPP: the
+647 MHz SDM660 bin votes 7.2 GB/s there, and the 430 and 370 MHz bins
+vote 5.4 GB/s at 370 MHz. The SDM660 masks use the A509/A512 bin bits
+of the driver, 2 to 4 for the fast bins and 8 to 10 for the slow ones.
+Bin 0, an unknown fuse, only gets the OPPs every bin runs.
+
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/sdm660.dtsi | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ arch/arm64/boot/dts/qcom/sdm630.dtsi | 221 ++++++++++++++++++++++++++++++++---
+ arch/arm64/boot/dts/qcom/sdm660.dtsi |  87 +++++++++-----
+ 2 files changed, 266 insertions(+), 42 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-index c171739c3210..42e6495fbc60 100644
---- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-@@ -57,7 +57,7 @@ gpu_sdm660_opp_table: opp-table {
- 		opp-750000000 {
- 			opp-hz = /bits/ 64 <750000000>;
- 			opp-level = <RPM_SMD_LEVEL_TURBO>;
--			opp-peak-kBps = <5412000>;
-+			opp-peak-kBps = <7216000>;
- 			opp-supported-hw = <0xCHECKME>;
+diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+index 90ff3753b6f0..a1cddff7c218 100644
+--- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+@@ -821,6 +821,41 @@ gpu_speed_bin: gpu-speed-bin@41a0 {
+ 				bits = <5 8>;
+ 			};
+ 
++			cpr_gfx_init_voltage5: ivolt5-gfx@420b {
++				reg = <0x420b 0x2>;
++				bits = <5 5>;
++			};
++
++			cpr_gfx_init_voltage6: ivolt6-gfx@420b {
++				reg = <0x420b 0x1>;
++				bits = <0 5>;
++			};
++
++			cpr_gfx_init_voltage1: ivolt1-gfx@420c {
++				reg = <0x420c 0x2>;
++				bits = <7 5>;
++			};
++
++			cpr_gfx_init_voltage3: ivolt3-gfx@420c {
++				reg = <0x420c 0x1>;
++				bits = <2 5>;
++			};
++
++			cpr_gfx_offset_voltage6: voff6-gfx@420d {
++				reg = <0x420d 0x1>;
++				bits = <4 4>;
++			};
++
++			cpr_gfx_offset_voltage4: voff4-gfx@420e {
++				reg = <0x420e 0x1>;
++				bits = <4 4>;
++			};
++
++			cpr_gfx_offset_voltage5: voff5-gfx@420e {
++				reg = <0x420e 0x1>;
++				bits = <0 4>;
++			};
++
+ 			cpr_ro_sel2_pwrcl: rosel2-pwrcl@420f {
+ 				reg = <0x420f 0x1>;
+ 				bits = <0 4>;
+@@ -1015,6 +1050,46 @@ cpr_fuse_revision: cpr-fusing-rev@423b {
+ 				reg = <0x423b 0x1>;
+ 				bits = <4 3>;
+ 			};
++
++			cpr_gfx_fuse_revision: fusing-rev-gfx@423c {
++				reg = <0x423c 0x1>;
++				bits = <2 3>;
++			};
++
++			cpr_gfx_ldo_cl_enable: ldo-cl-gfx@423c {
++				reg = <0x423c 0x1>;
++				bits = <6 1>;
++			};
++
++			cpr_gfx_ldo_enable1: ldo-en1-gfx@424f {
++				reg = <0x424f 0x1>;
++				bits = <6 1>;
++			};
++
++			cpr_gfx_ldo_enable2: ldo-en2-gfx@424f {
++				reg = <0x424f 0x1>;
++				bits = <5 1>;
++			};
++
++			cpr_gfx_ldo_enable3: ldo-en3-gfx@424f {
++				reg = <0x424f 0x1>;
++				bits = <4 1>;
++			};
++
++			cpr_gfx_ldo_enable4: ldo-en4-gfx@424f {
++				reg = <0x424f 0x1>;
++				bits = <3 1>;
++			};
++
++			cpr_gfx_ldo_enable5: ldo-en5-gfx@424f {
++				reg = <0x424f 0x1>;
++				bits = <2 1>;
++			};
++
++			cpr_gfx_ldo_enable6: ldo-en6-gfx@424f {
++				reg = <0x424f 0x1>;
++				bits = <1 1>;
++			};
  		};
  
-@@ -68,35 +68,35 @@ opp-750000000 {
+ 		rng: rng@793000 {
+@@ -1134,6 +1209,11 @@ tcsr_regs_1: syscon@1f60000 {
+ 			reg = <0x01f60000 0x20000>;
+ 		};
+ 
++		tcsr_regs_2: syscon@1fc0000 {
++			compatible = "qcom,sdm630-tcsr", "syscon";
++			reg = <0x01fc0000 0x26000>;
++		};
++
+ 		tlmm: pinctrl@3100000 {
+ 			compatible = "qcom,sdm630-pinctrl";
+ 			reg = <0x03100000 0x400000>,
+@@ -1524,7 +1604,9 @@ adreno_gpu: gpu@5000000 {
+ 				"rbcpr",
+ 				"core";
+ 
+-			power-domains = <&rpmpd RPMPD_VDDMX>;
++			power-domains = <&gpucc GPU_GX_GDSC>, <&gfx_cpr>,
++					<&rpmpd RPMPD_VDDMX>;
++			power-domain-names = "gx", "cpr", "mx";
+ 			iommus = <&kgsl_smmu 0>;
+ 
+ 			nvmem-cells = <&gpu_speed_bin>;
+@@ -1540,47 +1622,69 @@ adreno_gpu: gpu@5000000 {
+ 
+ 			gpu_sdm630_opp_table: opp-table {
+ 				compatible = "operating-points-v2";
++
+ 				opp-775000000 {
+ 					opp-hz = /bits/ 64 <775000000>;
+-					opp-level = <RPM_SMD_LEVEL_TURBO>;
++					required-opps = <&gfx_cpr_opp7>,
++							<&rpmpd_opp_svs_plus>;
++					opp-peak-kBps = <5412000>;
++					opp-supported-hw = <0x2>;
++				};
++
++				opp-700000000 {
++					opp-hz = /bits/ 64 <700000000>;
++					required-opps = <&gfx_cpr_opp7>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <5412000>;
+-					opp-supported-hw = <0xa2>;
++					opp-supported-hw = <0x6>;
+ 				};
++
+ 				opp-647000000 {
+ 					opp-hz = /bits/ 64 <647000000>;
+-					opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
++					required-opps = <&gfx_cpr_opp6>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <4068000>;
+-					opp-supported-hw = <0xff>;
++					opp-supported-hw = <0xf>;
+ 				};
++
+ 				opp-588000000 {
+ 					opp-hz = /bits/ 64 <588000000>;
+-					opp-level = <RPM_SMD_LEVEL_NOM>;
++					required-opps = <&gfx_cpr_opp5>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <3072000>;
+-					opp-supported-hw = <0xff>;
++					opp-supported-hw = <0xf>;
+ 				};
++
+ 				opp-465000000 {
+ 					opp-hz = /bits/ 64 <465000000>;
+-					opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
++					required-opps = <&gfx_cpr_opp4>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <2724000>;
+-					opp-supported-hw = <0xff>;
++					opp-supported-hw = <0xf>;
+ 				};
++
+ 				opp-370000000 {
+ 					opp-hz = /bits/ 64 <370000000>;
+-					opp-level = <RPM_SMD_LEVEL_SVS>;
++					required-opps = <&gfx_cpr_opp3>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <2188000>;
+-					opp-supported-hw = <0xff>;
++					opp-supported-hw = <0xf>;
+ 				};
++
+ 				opp-240000000 {
+ 					opp-hz = /bits/ 64 <240000000>;
+-					opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
++					required-opps = <&gfx_cpr_opp2>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <1648000>;
+-					opp-supported-hw = <0xff>;
++					opp-supported-hw = <0xf>;
+ 				};
++
+ 				opp-160000000 {
+ 					opp-hz = /bits/ 64 <160000000>;
+-					opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
++					required-opps = <&gfx_cpr_opp1>,
++							<&rpmpd_opp_svs_plus>;
+ 					opp-peak-kBps = <1200000>;
+-					opp-supported-hw = <0xff>;
++					opp-supported-hw = <0xf>;
+ 				};
+ 			};
+ 
+@@ -1625,6 +1729,93 @@ kgsl_smmu: iommu@5040000 {
+ 				<GIC_SPI 350 IRQ_TYPE_LEVEL_HIGH>;
+ 		};
+ 
++		gfx_cpr: power-controller@5061000 {
++			compatible = "qcom,sdm630-cpr4-gfx";
++			reg = <0x05061000 0x4000>;
++			interrupts = <GIC_SPI 285 IRQ_TYPE_EDGE_RISING>;
++			clocks = <&gpucc GPUCC_RBCPR_CLK>;
++			clock-names = "core";
++			power-domains = <&rpmpd RPMPD_VDDCX>;
++			#power-domain-cells = <0>;
++			operating-points-v2 = <&gfx_cpr_opp_table>;
++
++			acc-syscon = <&tcsr_regs_2>;
++
++			nvmem-cells = <&cpr_gfx_fuse_revision>,
++				      <&cpr_gfx_ldo_cl_enable>,
++				      <&cpr_gfx_init_voltage1>,
++				      <&cpr_gfx_init_voltage1>,
++				      <&cpr_gfx_init_voltage3>,
++				      <&cpr_gfx_init_voltage3>,
++				      <&cpr_gfx_init_voltage5>,
++				      <&cpr_gfx_init_voltage6>,
++				      <&cpr_gfx_offset_voltage4>,
++				      <&cpr_gfx_offset_voltage5>,
++				      <&cpr_gfx_offset_voltage6>,
++				      <&cpr_gfx_ldo_enable1>,
++				      <&cpr_gfx_ldo_enable2>,
++				      <&cpr_gfx_ldo_enable3>,
++				      <&cpr_gfx_ldo_enable4>,
++				      <&cpr_gfx_ldo_enable5>,
++				      <&cpr_gfx_ldo_enable6>;
++			nvmem-cell-names = "cpr_fuse_revision",
++					   "cpr_ldo_closed_loop_enable",
++					   "cpr_init_voltage1",
++					   "cpr_init_voltage2",
++					   "cpr_init_voltage3",
++					   "cpr_init_voltage4",
++					   "cpr_init_voltage5",
++					   "cpr_init_voltage6",
++					   "cpr_offset_voltage4",
++					   "cpr_offset_voltage5",
++					   "cpr_offset_voltage6",
++					   "cpr_ldo_enable1",
++					   "cpr_ldo_enable2",
++					   "cpr_ldo_enable3",
++					   "cpr_ldo_enable4",
++					   "cpr_ldo_enable5",
++					   "cpr_ldo_enable6";
++
++			gfx_cpr_opp_table: opp-table-cpr {
++				compatible = "operating-points-v2";
++
++				gfx_cpr_opp1: opp1 {
++					opp-level = <1>;
++					required-opps = <&rpmpd_opp_low_svs>;
++				};
++
++				gfx_cpr_opp2: opp2 {
++					opp-level = <2>;
++					required-opps = <&rpmpd_opp_low_svs>;
++				};
++
++				gfx_cpr_opp3: opp3 {
++					opp-level = <3>;
++					required-opps = <&rpmpd_opp_svs>;
++				};
++
++				gfx_cpr_opp4: opp4 {
++					opp-level = <4>;
++					required-opps = <&rpmpd_opp_svs_plus>;
++				};
++
++				gfx_cpr_opp5: opp5 {
++					opp-level = <5>;
++					required-opps = <&rpmpd_opp_nom>;
++				};
++
++				gfx_cpr_opp6: opp6 {
++					opp-level = <6>;
++					required-opps = <&rpmpd_opp_nom_plus>;
++				};
++
++				gfx_cpr_opp7: opp7 {
++					opp-level = <7>;
++					required-opps = <&rpmpd_opp_turbo>;
++				};
++			};
++		};
++
+ 		gpucc: clock-controller@5065000 {
+ 			compatible = "qcom,gpucc-sdm630";
+ 			#clock-cells = <1>;
+diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
+index 8054469135e5..c4e03dda75db 100644
+--- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
+@@ -206,71 +206,100 @@ &adreno_gpu {
+ 	gpu_sdm660_opp_table: opp-table {
+ 		compatible = "operating-points-v2";
+ 
+-		/*
+-		 * 775MHz is only available on the highest speed bin
+-		 * Though it cannot be used for now due to interconnect
+-		 * framework not supporting multiple frequencies
+-		 * at the same opp-level
+-
+ 		opp-750000000 {
+ 			opp-hz = /bits/ 64 <750000000>;
+-			opp-level = <RPM_SMD_LEVEL_TURBO>;
++			required-opps = <&gfx_cpr_opp7>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <7216000>;
+-			opp-supported-hw = <0xCHECKME>;
++			opp-supported-hw = <0x4>;
+ 		};
+ 
+-		* These OPPs are correct, but we are lacking support for the
+-		* GPU regulator. Hence, disable them for now to prevent the
+-		* platform from hanging on high graphics loads.
+-
  		opp-700000000 {
  			opp-hz = /bits/ 64 <700000000>;
- 			opp-level = <RPM_SMD_LEVEL_TURBO>;
--			opp-peak-kBps = <5184000>;
-+			opp-peak-kBps = <7216000>;
- 			opp-supported-hw = <0xff>;
+-			opp-level = <RPM_SMD_LEVEL_TURBO>;
++			required-opps = <&gfx_cpr_opp7>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <7216000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0xc>;
  		};
  
  		opp-647000000 {
  			opp-hz = /bits/ 64 <647000000>;
- 			opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
--			opp-peak-kBps = <4068000>;
-+			opp-peak-kBps = <6220000>;
- 			opp-supported-hw = <0xff>;
+-			opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
++			required-opps = <&gfx_cpr_opp6>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <6220000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0xc>;
++		};
++
++		opp-647000000-1 {
++			opp-hz = /bits/ 64 <647000000>;
++			required-opps = <&gfx_cpr_opp6>,
++					<&rpmpd_opp_svs_plus>;
++			opp-peak-kBps = <7216000>;
++			opp-supported-hw = <0x10>;
  		};
  
  		opp-588000000 {
  			opp-hz = /bits/ 64 <588000000>;
- 			opp-level = <RPM_SMD_LEVEL_NOM>;
--			opp-peak-kBps = <3072000>;
+-			opp-level = <RPM_SMD_LEVEL_NOM>;
++			required-opps = <&gfx_cpr_opp5>,
++					<&rpmpd_opp_svs_plus>;
 +			opp-peak-kBps = <6220000>;
- 			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x1c>;
++		};
++
++		opp-585000000 {
++			opp-hz = /bits/ 64 <585000000>;
++			required-opps = <&gfx_cpr_opp5>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <6220000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x100>;
  		};
  
  		opp-465000000 {
  			opp-hz = /bits/ 64 <465000000>;
- 			opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
--			opp-peak-kBps = <2724000>;
+-			opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
++			required-opps = <&gfx_cpr_opp4>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <5412000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x11c>;
++		};
++
++		opp-430000000 {
++			opp-hz = /bits/ 64 <430000000>;
++			required-opps = <&gfx_cpr_opp4>,
++					<&rpmpd_opp_svs_plus>;
 +			opp-peak-kBps = <5412000>;
- 			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x200>;
  		};
  
  		opp-370000000 {
  			opp-hz = /bits/ 64 <370000000>;
- 			opp-level = <RPM_SMD_LEVEL_SVS>;
--			opp-peak-kBps = <2188000>;
-+			opp-peak-kBps = <4068000>;
- 			opp-supported-hw = <0xff>;
+-			opp-level = <RPM_SMD_LEVEL_SVS>;
++			required-opps = <&gfx_cpr_opp3>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <4068000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x11c>;
++		};
++
++		opp-370000000-1 {
++			opp-hz = /bits/ 64 <370000000>;
++			required-opps = <&gfx_cpr_opp3>,
++					<&rpmpd_opp_svs_plus>;
++			opp-peak-kBps = <5412000>;
++			opp-supported-hw = <0x600>;
  		};
- 		*/
-@@ -104,14 +104,14 @@ opp-370000000 {
+-		*/
+ 
  		opp-266000000 {
  			opp-hz = /bits/ 64 <266000000>;
- 			opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
--			opp-peak-kBps = <1648000>;
-+			opp-peak-kBps = <2188000>;
- 			opp-supported-hw = <0xff>;
+-			opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
++			required-opps = <&gfx_cpr_opp2>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <2188000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x71d>;
  		};
  
  		opp-160000000 {
  			opp-hz = /bits/ 64 <160000000>;
- 			opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
--			opp-peak-kBps = <1200000>;
-+			opp-peak-kBps = <1648000>;
- 			opp-supported-hw = <0xff>;
+-			opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
++			required-opps = <&gfx_cpr_opp1>,
++					<&rpmpd_opp_svs_plus>;
+ 			opp-peak-kBps = <1648000>;
+-			opp-supported-hw = <0xff>;
++			opp-supported-hw = <0x71d>;
  		};
  	};
+ };
+@@ -407,6 +436,10 @@ &gcc {
+ 	compatible = "qcom,gcc-sdm660";
+ };
+ 
++&gfx_cpr {
++	compatible = "qcom,sdm660-cpr4-gfx", "qcom,sdm630-cpr4-gfx";
++};
++
+ &gpucc {
+ 	compatible = "qcom,gpucc-sdm660";
+ };
 
 -- 
 2.47.3
