@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0C1606A686
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F6A606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fbtT0ilU
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=l+KFv1jg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E02310E7A5;
-	Fri, 18 Dec 2026 18:31:57 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BF1761139C5
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:31:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C342A1139BC;
+	Fri, 18 Dec 2026 18:32:08 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D5F21139BC
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:31:55 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 8A837C0A2A6;
- Fri, 18 Dec 2026 18:32:00 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 4FA2E1A1B3C;
+ Fri, 18 Dec 2026 18:31:54 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 71A8B6044E;
- Fri, 18 Dec 2026 18:31:42 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 1BD9E6044E;
+ Fri, 18 Dec 2026 18:31:54 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 106BD103C1006; Fri, 18 Dec 2026 19:31:36 +0100 (CET)
+ with ESMTPSA id 8103C103C1ACF; Fri, 18 Dec 2026 19:31:46 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618711; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=VfU+YFvmRMaV9DUgYh3X0i+BIqrBHog6z869NNhqyJY=;
- b=fbtT0ilUS4Ve/s7834g21jxzqGdRP1wHWaz3SWTwoAImkNf9vsfGM5tqCf8H6VtIET7QXw
- siK4vZjBKWCgkb7LX3ospkdhBLmD7DH7yh7YyUKetjPX9lJKiRSzGr/207E1NoKxTOyih8
- B1k+09A3TrxB+Uc+YFeQpItggu4VeRrjotl5bya1fb3PaZNJmouNDrQcINtvp91jLxaDiC
- FQv4U4LmoVeti5z86BdTj/jHhgrQPGKmrWuFfMP49DNK80ACw2D7pm3Dv0uDwXhg1BYNyJ
- V6es08ciwjKC6CyWw6ET+rLGk+f/RYEa3HG25iRbKufTYZVgo/GREhS6rbhlkw==
+ bh=0cY7v4KYJFpJ0GuGklrHJHYfRwro4+/reu4jGXMpI+Q=;
+ b=l+KFv1jgQLbIHzO/ZvxA07jBnpcs/rEBHWHnIAbJ1gqsxGW6R77+0mqyS2iomCOh7xNDaJ
+ daHEjZZZ1ISgLFZ6CaAOgK7EdCjHScJey1fqYO+ZFOHs8i3gxwQHKuMpXm35eujCUBqJ54
+ EwBwjSogfBL2mKeENZ+xasT0TWeQlZviJHa2GXsYI8SvZSJu3VKy8voHP7Au9fhae3uSzb
+ D7qiDJMwJZM5eVa25nEzP4EJxXaQbPZGXfuUJRV9KB3kymNuNkVpCM5U0msL01gNVk1gxx
+ oYMD2oUO8QFKwX1rLxC4QgYPwhxintkWoVc4h/Wnfw/6928/sTn+wMphi7dh4A==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:16 +0100
-Subject: [PATCH v8 27/42] drm/vkms: Introduce configfs for plane zpos property
+Date: Fri, 18 Dec 2026 19:28:18 +0100
+Subject: [PATCH v8 29/42] drm/vkms: Introduce connector type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-27-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-29-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -62,21 +62,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11075;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4906;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=rN1fPBAltVts4F4PB0rejlYNbI19oQINFMtTPYDwXoY=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs5hQg2Q8I3RmmiL2XqICvBCQR0D7HHHjR5U
- Sj4mHo5ykeJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7ORsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOL14hAAitXTtoQSvIiPaGw6XfURMcJEKt5DFY0
- Y472ZKx3l0HmeTU3FQSzR8ViprwpHJZowXVty+sbc0ShlYrvLSVUJGtKS59YvpP0iek3bcgxV1y
- f3ww9sT6XMHS+j1zmWcyC5mfnBg6b8JgZYxTiuSoKy2Gz5fGGMB9s4fh04bL3+CN2pTnSgJgV21
- BBK6pnxA3Yo/YNI/jQR+/+5z4CeZ2z/eaZV1+FkTnrujM1qCpsfdUdVSIvnc2bTFyKoikIOMv/8
- tua84VFSRnvWAYg9FcEGHI0Kl+XAJ76eZQ6+0cRAB+h0VLbyPdfNELUsN8odiXhRxoH6zC09Csv
- uuxY3xswWgdpHOumT+Wc/ZrJ9jOoy0z/awC3Yw69vu/+FggnCUm4AqudQGMtmpddC5J3ym5v4Ch
- H1w6kNEQkJKc+EbaqK/iudqjC89sRsy2agbksQUxJ6ue69TU6JQXi0I0lWwZFlof+B5NM9e6gLV
- p7u9tKGl6EDUBANYrXM6752x9AjTUBzWQ1SRBF4aLgwmDpJHyn8J/3RSzLY4gjdR1FvishnrU2o
- iIgPzmlBUi2W57GJSb8GE0iFmPYMGYZRh/B2HPqwb4t2hpmRlFZIenBB7ka/2K4KK6OeCrK9fL9
- gjzL+Jr9AnxnPRPkDb49hlVckp31KsHREQpfxHeYXCc9YZFRr7Ns=
+ bh=61srsubCFEzMAcFqpHPc5eG9dmBPiUwL0VCNEi32f4Y=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs5VIRbRyQF9P7i6JdwPkYy1p4+I8vV3ZrzC
+ slrJ3vG6nOJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7ORsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKC6RAAqVWjCz8+MjYBMm/4CxQKVhGh/BM0ZSm
+ Ox+5014lJ0qrzIAoD3N24eXYokiBdnONjxxlFqtSVolj49hBy31fxjpgknaOn2Y4fUcSyU2Y3nW
+ nIcFwMxuYpU42sSJyO4skeraZVMXnceg6V5R9MuI0g/5vX6cD1XZY7xJrej+SOO2oMGykJdTkWK
+ Y2xY1byk5h/JRckuQ7IvIM7NWyNbm+hauXgpvvvHd8I7blkhUxyJ9j2HMqdreNvSKTyoODBiLS6
+ 4Y62MzPPQgwN+OBM9XPf9cI9TN6B8V77uYxmLRh8QFkDbqWRBNLOdX4nMph5OLNeOnQyfdpCJ2o
+ QzTd30/7++SvGe/BNJR9cJnJYS2cQgyZ8kFUX0lDYtecrz21UBx8b9F2WAnnEd/WO3fXKJ+QMho
+ pQiBuWiN0OteBk5VEnEzFzVhV8IQmdbfLZee9m6jdX0EGOPqKTSkpEvM7OIW2EifCfWPjDQjk+7
+ QDduL12u71eY39XGzGXYb04xdaWtZj1SQrein6EU8OolBuE00yEokCDt0+FXaBWYVmthXaOEhY0
+ ZmN2s5yKWSvIapZrlvBftEyD0IsA0Agh+ItSuLu3IBUUTP1ZCwkSMD8ReYXE52Owk2XG2Kz39Xi
+ zO/V6tQOIAuelksMe+hLioYWjXGO9Zd1RWvFNxLFTw2TRGGpVgnM=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -99,345 +99,125 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Modern compositor rely on zpos management to offload some processing to
-deticated hardware. In order to test multiple configurations, add zpos
-configuration to configFS.
+In order to emulate connector-specific behavior, add the connector type
+to the connector configuration.
 
-Introduce multiple attributes to configure zpos:
-- zpos_enabled - Create or not the zpos property. If not created, the zpos
-  is undefined.
-- zpos_mutable - If the zpos property is created, allow or not the
-  userspace to modify it
-- zpos_initial - Initial value for zpos property. Must be between zpos_min
-  and zpos_max
-- zpos_min - Minimum zpos value for this plane. Must be <= zpos_max
-- zpos_max - Maximum zpos value for this plane. Must be >= zpos_min
-
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- Documentation/ABI/testing/configfs-vkms |  36 +++++++
- Documentation/gpu/vkms.rst              |   9 +-
- drivers/gpu/drm/vkms/vkms_configfs.c    | 180 ++++++++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_plane.c       |  19 ++--
- 4 files changed, 237 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_config_test.c |  7 +++++++
+ drivers/gpu/drm/vkms/vkms_config.c            |  3 +++
+ drivers/gpu/drm/vkms/vkms_config.h            | 24 ++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_connector.c         |  2 +-
+ 4 files changed, 35 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-index 312631d12985..2db0c950adc4 100644
---- a/Documentation/ABI/testing/configfs-vkms
-+++ b/Documentation/ABI/testing/configfs-vkms
-@@ -174,6 +174,42 @@ Description:
- 	the driver, '-*' to remove all. Reading returns the
- 	supported formats, one fourcc code per line.
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+index 837a6dc266ff..656135973fac 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+@@ -155,6 +155,7 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 	struct vkms_config *config;
+ 	struct vkms_config_plane *plane_cfg;
+ 	struct vkms_config_crtc *crtc_cfg;
++	struct vkms_config_connector *connector_cfg;
+ 	int n_primaries = 0;
+ 	int n_cursors = 0;
+ 	int n_overlays = 0;
+@@ -233,6 +234,12 @@ static void vkms_config_test_default_config(struct kunit *test)
  
-+What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_enabled
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Enable or disable the zpos property. Value: 1 - enabled,
-+	0 - disabled.
-+
-+What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_mutable
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Create the zpos property as mutable or immutable.
-+	Value: 1 - mutable, 0 - immutable. No effect if
-+	zpos_enabled is not set.
-+
-+What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_initial
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Set the initial zpos value. Must be between zpos_min
-+	and zpos_max. No effect if zpos_enabled is not set.
-+
-+What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_min
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Set the minimal zpos value. No effect if zpos_enabled
-+	is not set.
-+
-+What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_max
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Set the maximal zpos value. No effect if zpos_enabled
-+	is not set.
-+
- What:		/sys/kernel/config/vkms/<device>/planes/<plane>/possible_crtcs
- Date:		Nov 2025
- Contact:	dri-devel@lists.freedesktop.org
-diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-index e5280a99eee8..b58e96a3c273 100644
---- a/Documentation/gpu/vkms.rst
-+++ b/Documentation/gpu/vkms.rst
-@@ -87,7 +87,7 @@ Start by creating one or more planes::
- 
-   sudo mkdir /config/vkms/my-vkms/planes/plane0
- 
--Planes have 8 configurable attributes:
-+Planes have 13 configurable attributes:
- 
- - type: Plane type: 0 overlay, 1 primary, 2 cursor (same values as those
-   exposed by the "type" property of a plane)
-@@ -113,6 +113,13 @@ Planes have 8 configurable attributes:
-   To remove a format, use a minus and its fourcc: -XR24
-   To add all formats use +*
-   To remove all formats, use -*
-+- zpos_enabled: Enable or not the zpos property: 1 enable, 0 disable
-+- zpos_mutable: Create the zpos property as a mutable or imutable property: 1 mutable,
-+  0 immutable. No effect if zpos_enabled is not set.
-+- zpos_initial: Set the initial zpos value. Must be between zpos_min and zpos_max. No
-+  effect if zpos_enabled is not set.
-+- zpos_min: Set the minimum zpos value. No effect if zpos_enabled is not set.
-+- zpos_max: Set the maximum zpos value. No effect if zpos_enabled is not set.
- 
- Continue by creating one or more CRTCs::
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
-index d4dfe7680bb6..fe91168f888d 100644
---- a/drivers/gpu/drm/vkms/vkms_configfs.c
-+++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-@@ -659,6 +659,176 @@ static ssize_t plane_supported_formats_store(struct config_item *item,
- 	return (ssize_t)ret_count;
- }
- 
-+static ssize_t plane_zpos_enabled_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_plane *plane;
-+	bool enabled;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	scoped_guard(mutex, &plane->dev->config->lock)
-+		enabled = vkms_config_plane_get_zpos_enabled(plane->config);
-+
-+	return sprintf(page, "%d\n", enabled);
-+}
-+
-+static ssize_t plane_zpos_enabled_store(struct config_item *item, const char *page,
-+					size_t count)
-+{
-+	struct vkms_configfs_plane *plane;
-+	bool enabled;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	if (kstrtobool(page, &enabled))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &plane->dev->config->lock) {
-+		if (plane->dev->enabled)
-+			return -EBUSY;
-+
-+		vkms_config_plane_set_zpos_enabled(plane->config, enabled);
+ 	/* Connectors */
+ 	KUNIT_EXPECT_EQ(test, vkms_config_get_num_connectors(config), 1);
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg) {
++			KUNIT_EXPECT_EQ(test, vkms_config_connector_get_type(connector_cfg),
++					DRM_MODE_CONNECTOR_VIRTUAL);
++		}
 +	}
-+
-+	return (ssize_t)count;
-+}
-+
-+static ssize_t plane_zpos_mutable_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_plane *plane;
-+	bool mutable;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	scoped_guard(mutex, &plane->dev->config->lock)
-+		mutable = vkms_config_plane_get_zpos_mutable(plane->config);
-+
-+	return sprintf(page, "%d\n", mutable);
-+}
-+
-+static ssize_t plane_zpos_mutable_store(struct config_item *item, const char *page,
-+					size_t count)
-+{
-+	struct vkms_configfs_plane *plane;
-+	bool mutable;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	if (kstrtobool(page, &mutable))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &plane->dev->config->lock) {
-+		if (plane->dev->enabled)
-+			return -EBUSY;
-+
-+		vkms_config_plane_set_zpos_mutable(plane->config, mutable);
-+	}
-+
-+	return (ssize_t)count;
-+}
-+
-+static ssize_t plane_zpos_initial_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_plane *plane;
-+	unsigned int initial;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	scoped_guard(mutex, &plane->dev->config->lock)
-+		initial = vkms_config_plane_get_zpos_initial(plane->config);
-+
-+	return sprintf(page, "%u\n", initial);
-+}
-+
-+static ssize_t plane_zpos_initial_store(struct config_item *item, const char *page,
-+					size_t count)
-+{
-+	struct vkms_configfs_plane *plane;
-+	unsigned int initial;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	if (kstrtouint(page, 10, &initial))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &plane->dev->config->lock) {
-+		if (plane->dev->enabled)
-+			return -EBUSY;
-+
-+		vkms_config_plane_set_zpos_initial(plane->config, initial);
-+	}
-+
-+	return (ssize_t)count;
-+}
-+
-+static ssize_t plane_zpos_min_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_plane *plane;
-+	unsigned int min;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	scoped_guard(mutex, &plane->dev->config->lock)
-+		min = vkms_config_plane_get_zpos_min(plane->config);
-+
-+	return sprintf(page, "%u\n", min);
-+}
-+
-+static ssize_t plane_zpos_min_store(struct config_item *item, const char *page,
-+				    size_t count)
-+{
-+	struct vkms_configfs_plane *plane;
-+	unsigned int min;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	if (kstrtouint(page, 10, &min))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &plane->dev->config->lock) {
-+		if (plane->dev->enabled)
-+			return -EBUSY;
-+
-+		vkms_config_plane_set_zpos_min(plane->config, min);
-+	}
-+
-+	return (ssize_t)count;
-+}
-+
-+static ssize_t plane_zpos_max_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_plane *plane;
-+	unsigned int max;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	scoped_guard(mutex, &plane->dev->config->lock)
-+		max = vkms_config_plane_get_zpos_max(plane->config);
-+
-+	return sprintf(page, "%u\n", max);
-+}
-+
-+static ssize_t plane_zpos_max_store(struct config_item *item, const char *page,
-+				    size_t count)
-+{
-+	struct vkms_configfs_plane *plane;
-+	unsigned int max;
-+
-+	plane = plane_item_to_vkms_configfs_plane(item);
-+
-+	if (kstrtouint(page, 10, &max))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &plane->dev->config->lock) {
-+		if (plane->dev->enabled)
-+			return -EBUSY;
-+
-+		vkms_config_plane_set_zpos_max(plane->config, max);
-+	}
-+
-+	return (ssize_t)count;
-+}
-+
- CONFIGFS_ATTR(plane_, type);
- CONFIGFS_ATTR(plane_, supported_rotations);
- CONFIGFS_ATTR(plane_, default_rotation);
-@@ -667,6 +837,11 @@ CONFIGFS_ATTR(plane_, default_color_range);
- CONFIGFS_ATTR(plane_, supported_color_encodings);
- CONFIGFS_ATTR(plane_, default_color_encoding);
- CONFIGFS_ATTR(plane_, supported_formats);
-+CONFIGFS_ATTR(plane_, zpos_enabled);
-+CONFIGFS_ATTR(plane_, zpos_mutable);
-+CONFIGFS_ATTR(plane_, zpos_initial);
-+CONFIGFS_ATTR(plane_, zpos_min);
-+CONFIGFS_ATTR(plane_, zpos_max);
  
- static struct configfs_attribute *plane_item_attrs[] = {
- 	&plane_attr_type,
-@@ -677,6 +852,11 @@ static struct configfs_attribute *plane_item_attrs[] = {
- 	&plane_attr_supported_color_encodings,
- 	&plane_attr_default_color_encoding,
- 	&plane_attr_supported_formats,
-+	&plane_attr_zpos_enabled,
-+	&plane_attr_zpos_mutable,
-+	&plane_attr_zpos_initial,
-+	&plane_attr_zpos_min,
-+	&plane_attr_zpos_max,
- 	NULL,
- };
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index 3d06638b5bff..568a5052fb3f 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -224,6 +224,7 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- {
- 	struct drm_device *dev = &vkmsdev->drm;
- 	struct vkms_plane *plane;
-+	int ret;
- 
- 	/*
- 	 * Keep the default "plane-%d" name from the DRM core when no name is
-@@ -257,13 +258,19 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 		vkms_initialize_colorops(&plane->base);
- 	if (vkms_config_plane_get_zpos_enabled(plane_cfg)) {
- 		if (vkms_config_plane_get_zpos_mutable(plane_cfg)) {
--			drm_plane_create_zpos_property(&plane->base,
--						       vkms_config_plane_get_zpos_initial(plane_cfg),
--						       vkms_config_plane_get_zpos_min(plane_cfg),
--						       vkms_config_plane_get_zpos_max(plane_cfg));
-+			ret = drm_plane_create_zpos_property(
-+				&plane->base,
-+				vkms_config_plane_get_zpos_initial(plane_cfg),
-+				vkms_config_plane_get_zpos_min(plane_cfg),
-+				vkms_config_plane_get_zpos_max(plane_cfg));
-+			if (ret)
-+				return ERR_PTR(ret);
- 		} else {
--			drm_plane_create_zpos_immutable_property(&plane->base,
--								 vkms_config_plane_get_zpos_initial(plane_cfg));
-+			ret = drm_plane_create_zpos_immutable_property(
-+				&plane->base,
-+				vkms_config_plane_get_zpos_initial(plane_cfg));
-+			if (ret)
-+				return ERR_PTR(ret);
+ 	scoped_guard(rcu) {
+ 		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index 6f32fab309da..41e69d6502b1 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -645,6 +645,8 @@ static int vkms_config_show(struct seq_file *m, void *data)
+ 			seq_puts(m, "connector:\n");
+ 			seq_printf(m, "\tstatus=%s\n",
+ 				   drm_get_connector_status_name(vkms_config_connector_get_status(connector_cfg)));
++			seq_printf(m, "\ttype=%s\n",
++				   drm_get_connector_type_name(vkms_config_connector_get_type(connector_cfg)));
  		}
  	}
+ 
+@@ -1003,6 +1005,7 @@ struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *c
+ 
+ 	connector_cfg->config = config;
+ 	connector_cfg->status = connector_status_connected;
++	vkms_config_connector_set_type(connector_cfg, DRM_MODE_CONNECTOR_VIRTUAL);
+ 	xa_init_flags(&connector_cfg->possible_encoders, XA_FLAGS_ALLOC);
+ 	/* refcnt starts at 1: this reference is owned by config->connectors */
+ 	kref_init(&connector_cfg->refcnt);
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index 8231d61c3574..9cf643875820 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -152,6 +152,7 @@ struct vkms_config_encoder {
+  *
+  * @link: Link to the others connector in vkms_config
+  * @rcu: RCU head for deferred freeing of this object
++ * @type: Store the type of connector using DRM_MODE_CONNECTOR_* values
+  * @config: The vkms_config this connector belongs to
+  * @status: Status (connected, disconnected...) of the connector
+  * @possible_encoders: Array of encoders that can be used with this connector
+@@ -169,6 +170,7 @@ struct vkms_config_connector {
+ 	struct rcu_head rcu;
+ 	struct vkms_config *config;
+ 
++	int type;
+ 	enum drm_connector_status status;
+ 	struct xarray possible_encoders;
+ 	bool unlinked;
+@@ -395,6 +397,28 @@ vkms_config_plane_set_default_pipeline(struct vkms_config_plane *plane_cfg,
+ }
+ 
+ /**
++ * vkms_config_connector_get_type() - Return the connector type
++ * @connector_cfg: Connector to get the type from
++ */
++static inline int
++vkms_config_connector_get_type(const struct vkms_config_connector *connector_cfg)
++{
++	return connector_cfg->type;
++}
++
++/**
++ * vkms_config_connector_set_type() - Set the connector type
++ * @connector_cfg: Connector to set the type to
++ * @type: New connector type
++ */
++static inline void
++vkms_config_connector_set_type(struct vkms_config_connector *connector_cfg,
++			       int type)
++{
++	connector_cfg->type = type;
++}
++
++/*
+  * vkms_config_plane_get_default_rotation() - Get the default rotation for a plane
+  * @plane_cfg: Plane to get the default rotation from
+  *
+diff --git a/drivers/gpu/drm/vkms/vkms_connector.c b/drivers/gpu/drm/vkms/vkms_connector.c
+index bb023b5af4e4..84c49915ed44 100644
+--- a/drivers/gpu/drm/vkms/vkms_connector.c
++++ b/drivers/gpu/drm/vkms/vkms_connector.c
+@@ -89,7 +89,7 @@ struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev,
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	ret = drmm_connector_init(dev, &connector->base, &vkms_connector_funcs,
+-				  DRM_MODE_CONNECTOR_VIRTUAL, NULL);
++				  vkms_config_connector_get_type(connector_cfg), NULL);
+ 	if (ret)
+ 		return ERR_PTR(ret);
  
 
 -- 
