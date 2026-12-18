@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19DE606A6A3
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A5E606A33D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fv18WP+8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bULobCy6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C86F1134BA;
-	Fri, 18 Dec 2026 08:43:58 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 94CEB11330A
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DDAF71134C0;
+	Fri, 18 Dec 2026 08:44:01 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3B645113393
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1683A605D2;
- Fri, 18 Dec 2026 08:43:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4380B1F000D9;
- Fri, 18 Dec 2026 08:43:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2506240417;
+ Fri, 18 Dec 2026 08:43:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FA861F000D9;
+ Fri, 18 Dec 2026 08:43:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583413;
- bh=aWJTeL7Ozo2HzQmve/WDsHjc8kKWq2KB+ZW9fpBdCR4=;
+ s=k20260515; t=1797583423;
+ bh=Q/zkqa6mE186i6wqRWQ8CCh7X39VboXYHA0NZcFLMJ4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=Fv18WP+8/zqxuZmaCUeBvZ/Ocw3Fs56Q5Ra0Lk2bm2HB132uaBwyvN1LA7IbUXYLN
- yHRuhUkm5R7gF4qUxciJUu0/V4O8cLWb+xPIVotr/Qy59U3cKhBSmKU+UFKjABoJUa
- kCtezXzVHe3YKTSPN3wDgCdmoDYfvirv00Vd1jsfgaeIGKhRcNx/IO4hOYcir3FQwj
- TpA4OuJE3bVM38Sg10Nd2PehU5yfZ5kWVJkKRDPD/FX+DrMdmSqHUIw5sbdmxS/aIy
- jw1y9y9Fs9MPhu/qIoIt14NTAxBGrHhn86Fu0OvFDcfAjATBRMsf36mWeImkVgTIxi
- 0CxQJfJ89A0eQ==
+ b=bULobCy6Auii/WovLFv3o5yPrv7XN6Era2QmWK9CRQJUmseD15E1H7q5Ky7akIpmm
+ BAmSKb8lu2Z7UV41Jaoh2Qv01gBCWruQwIpr3g33wZ0KlYnXsK8NL26eM3JzfxYKJo
+ CLgO8qGxmsWawnLj9lZL5fNT/t+H6QbyI+XZ3SiTWiDwKgw3FJAQtjtU8TJnhowhYo
+ 9i51sIjv4/M4zJdMPzr8w3DWprETK49IibgPwzJTC9x8451GZ3hiulioFyVN/RBnxP
+ P1XCPoAw/VcUlFH9dLePctWoBfNGddx3s0pB+hqrmX3037RlKw8vbe5MAxUx+TXPOP
+ 1rGQ65915lEuw==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:42:08 +0100
-Subject: [PATCH v12 25/29] drm/tidss: encoder: Implement
- atomic_sro_get_current_crtc
+Date: Fri, 18 Dec 2026 09:42:11 +0100
+Subject: [PATCH DO NOT MERGE v12 28/29] fixup! drm/tidss: dispc: Add
+ hardware state readout helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-25-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-28-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -49,12 +49,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1828; i=mripard@kernel.org;
- h=from:subject:message-id; bh=u9MwwmlPLYCzfzQbhmdbR9mEber98RiZwNegxR5zeaU=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqHx/WLbj/4NqTM+48pySusu7sfFGTYrHQ88Edd95J+
- 1zN+ndndkxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJ6Ogz1kotrulqmHFPfLpO
- ysFjK5PX6NkeW7vW4tZNq+IDhuEtM1jzqyLLTno4teqb+pj/+OX/nbGheckhnUeNaR97NJS6N8w
- sCeX9emXFNMZlMWftNmXxiX98eI3xxbnv7RWOXjantTIWVEcAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2240; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=kmkSngoOK97sN1eN1JPm6pkB5SQJACD7jXsX8VsNsRg=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqHx/5WclwzNU04Z1W/b7khWSO9/1tHYnRHlcaA1NDS
+ wLulp/umMrCIMzJICumyPJEJuz08vbFVQ72K3/AzGFlAhnCwMUpABOR4WOs4bDZ9UHxg8Hr6e5i
+ 23o63xzb+lXr+545k8+9su12PrDL7saDNQa6wf8KFWz/rw38qSr8jLFh1nLFHw7rpv9RVMlcFn5
+ 13UfJd9a/IxpWTuY08/Pd8HZRcyPzpfdWhTMn/3MQ1Is7wX4cAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,54 +75,59 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tidss driver doesn't really implement anything with encoders, it
-just relies on simple encoders, bridges and drm_bridge_connector.
+The state readout of the OLDI transmitters needs to know how the
+firmware configured them, but the dispc helpers only allow to program
+the OLDI configuration register of a video port with
+tidss_configure_oldi() and to clear it with tidss_disable_oldi().
 
-In order to figure out the CRTC -> connector association from the
-hardware state, we do need encoder support though, through the
-get_current_crtc callback.
+Add tidss_get_oldi_config() to read that register back.
 
-Since the tidss encoders are always connected to a single CRTC, we don't
-really need to read the hardware state though, we can simply return the
-one we know we are always connected to.
+This is only needed by the OLDI state readout, which hasn't been tested
+yet, and should be folded into the dispc readout helpers if that one
+gets merged.
 
-Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tidss/tidss_encoder.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/gpu/drm/tidss/tidss_dispc.c | 5 +++++
+ drivers/gpu/drm/tidss/tidss_dispc.h | 1 +
+ 2 files changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_encoder.c b/drivers/gpu/drm/tidss/tidss_encoder.c
-index 5034e601ac86..1ca054a3cd87 100644
---- a/drivers/gpu/drm/tidss/tidss_encoder.c
-+++ b/drivers/gpu/drm/tidss/tidss_encoder.c
-@@ -121,11 +121,26 @@ static const struct drm_bridge_funcs tidss_bridge_funcs = {
- 	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
- 	.atomic_sro_readout_state	= tidss_readout_state,
- 	.atomic_sro_compare_state	= drm_atomic_helper_bridge_compare_state,
- };
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index da580537a3f5..17c742049353 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -495,10 +495,15 @@ int tidss_configure_oldi(struct tidss_device *tidss, u32 hw_videoport,
+ void tidss_disable_oldi(struct tidss_device *tidss, u32 hw_videoport)
+ {
+ 	dispc_vp_write(tidss->dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, 0);
+ }
  
-+static struct drm_crtc *tidss_encoder_get_current_crtc(struct drm_encoder *encoder)
++u32 tidss_get_oldi_config(struct tidss_device *tidss, u32 hw_videoport)
 +{
-+	struct drm_crtc *crtc;
-+
-+	WARN_ON(hweight32(encoder->possible_crtcs) > 1);
-+
-+	drm_for_each_crtc(crtc, encoder->dev) {
-+		if (encoder->possible_crtcs == (1 << drm_crtc_index(crtc)))
-+			return crtc;
-+	}
-+
-+	return NULL;
++	return dispc_vp_read(tidss->dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG);
 +}
 +
- static const struct drm_encoder_funcs tidss_encoder_funcs = {
-+	.atomic_sro_get_current_crtc = tidss_encoder_get_current_crtc,
- 	.destroy = drm_encoder_cleanup,
- };
+ /*
+  * TRM gives bitfields as start:end, where start is the higher bit
+  * number. For example 7:0
+  */
  
- int tidss_encoder_create(struct tidss_device *tidss,
- 			 struct drm_bridge *next_bridge,
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.h b/drivers/gpu/drm/tidss/tidss_dispc.h
+index a78e8109d300..4303d5b8dd15 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.h
++++ b/drivers/gpu/drm/tidss/tidss_dispc.h
+@@ -100,10 +100,11 @@ extern const struct dispc_features dispc_am65x_feats;
+ extern const struct dispc_features dispc_j721e_feats;
+ 
+ int tidss_configure_oldi(struct tidss_device *tidss, u32 hw_videoport,
+ 			 u32 oldi_cfg);
+ void tidss_disable_oldi(struct tidss_device *tidss, u32 hw_videoport);
++u32 tidss_get_oldi_config(struct tidss_device *tidss, u32 hw_videoport);
+ unsigned int dispc_pclk_diff(unsigned long rate, unsigned long real_rate);
+ 
+ void dispc_set_irqenable(struct dispc_device *dispc, dispc_irq_t mask);
+ dispc_irq_t dispc_read_and_clear_irqstatus(struct dispc_device *dispc);
+ 
 
 -- 
 2.56.1
