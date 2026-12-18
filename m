@@ -2,53 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55A0606A68A
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E98D606A6A2
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV8hIu4q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhXugEFf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 485FC10E564;
-	Fri, 18 Dec 2026 12:47:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 95B2D113686;
+	Fri, 18 Dec 2026 12:47:54 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C695E10E5EB
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:47:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 90EAC10E5EB
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:47:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 99A5D40C07;
- Fri, 18 Dec 2026 12:47:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D0B1F000D9;
- Fri, 18 Dec 2026 12:47:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 79BEC44885;
+ Fri, 18 Dec 2026 12:47:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030321F000D9;
+ Fri, 18 Dec 2026 12:47:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797598052;
- bh=njj7PifwEkPJ3wX531pqMX4L/0jHEaAl9HBowVv85cM=;
+ s=k20260515; t=1797598068;
+ bh=0AF8j3BTkdGdgsOGrQrfJtBBKgIJpSBVjz95+l79SrQ=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nV8hIu4qUXSseCEkhMdLrZLqwRiZGSrPMyoUgFVVya5abK0v7Irg6j9B1hCXdysUC
- YcN78u0jUyMRg9q9i0g7pH+72jf0BHZqtIBmcpaTfMaSmHDUYB5d89whydA8mownZD
- 8mBF4dtcZH0UjOl6stozBlHE0wEwVsUoo45ea7Yjg89+EHeFl7jvRL8IWojmTOUQjz
- VVnVIsMYK1beHWE0cAmB4QzsT6S21T02GVYQtWJiml5Jzz2uthSqoFImd8cZyGN4dN
- fcxEMzUjsOlbvkLB3DeBJdTQ+syPfsHBREcHI5y0cP6nLS/f1IA2mVD02AB01NtTPu
- j2r2LE0Kx2mcA==
-Message-ID: <sashiko-outbox-277660@kernel.org>
+ b=dhXugEFf3VauZ5ESyrYSHcT3VILZ6vYAvXKxnvK9zGh0PdzBE1UrIncb8hYH8gQqd
+ lyPszWHGNdzVxk0APH1K4EzHu5ChYXvY3o7YktDaB5uoXkFloTgAGUkQt+sGR37n1N
+ cqeKZu2D7tHZR+5BPTZ1GALnuyAHHknJej7/d3o//6fG2lufmZtWXLCYHnnGQUiTuN
+ Jk/yBOHpRGtgkm2pp2ze/79oxjiux663QdZhqpj1KJa7HLF3VPYR3uBEYT8uFy0iQW
+ Fp0pvN/Ypa2OdIc+T4I5Zl5E2haL+Fp+sqCjLF7+CLu+HwxrRScTeCSkSxR9EDppjQ
+ HSb7+chBOpt0A==
+Message-ID: <sashiko-outbox-277663@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/8] gpu: nova-core: gsp: match GSP RPC replies by
- sequence, not just function
-To: "Alexandre Courbot" <acourbot@nvidia.com>,
- "Danilo Krummrich" <dakr@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Benno Lossin" <lossin@kernel.org>,
- "Gary Guo" <gary@garyguo.net>
-Cc: "John Hubbard" <jhubbard@nvidia.com>,
- "Alistair Popple" <apopple@nvidia.com>, "Timur
- Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
- Wang" <zhiw@nvidia.com>, nova-gpu@lists.linux.dev,
- dri-devel@lists.freedesktop.org, ojeda@kernel.org
-In-Reply-To: <20261218-r000-followups-v2-4-208594460e07@nvidia.com>
-References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
- <20261218-r000-followups-v2-4-208594460e07@nvidia.com>
+Subject: Re: [PATCH v6 04/10] dt-bindings: display/msm: Document Nord MDSS
+To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261218-nord-drv-dt-v6-4-ee40272a9c80@oss.qualcomm.com>
+References: <20261218-nord-drv-dt-v6-0-ee40272a9c80@oss.qualcomm.com>
+ <20261218-nord-drv-dt-v6-4-ee40272a9c80@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:47:31 +0000
+Date: Fri, 18 Dec 2026 12:47:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,54 +63,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] gpu: nova-core: stale function-only RPC match description in
-  interrupts.rst
+- [Low] dt-bindings: display/msm: non-canonical property order in Nord
+  MDSS example
 --
 
-commit dddc725b0ed1b36f4b0d072e9a2ff76cbcbfe803
-Author: John Hubbard <jhubbard@nvidia.com>
+commit d37e86cd2a0f77cb17e7b5e72d5730c299f10c62
+Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-gpu: nova-core: gsp: match GSP RPC replies by sequence, not just function
+dt-bindings: display/msm: Document Nord MDSS
 
-This commit writes the sequence number into RPC command headers and
-updates CmdqInner::await_rpc_msg() to match RPC replies on both function
-code and sequence number, logging and dropping stale replies.
+This commit adds the Device Tree binding schema for the Qualcomm Nord
+display subsystem (MDSS), including an example covering the MDSS, DPU,
+DisplayPort controllers, and PHYs.
 
-> diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/g=
-pu/nova/core/interrupts.rst
-> index 27fa21f4b10fc..505a51cdf6a1a 100644
-> --- a/Documentation/gpu/nova/core/interrupts.rst
-> +++ b/Documentation/gpu/nova/core/interrupts.rst
-> @@ -583,7 +583,8 @@ GMC replies match on command ID and sequence number, =
-and GMC events arriving
->  during a wait go to the caller's handler; unclaimed replies and unknown =
-command
->  IDs are logged at warning level, and other GMC events are dropped.
-> =20
-> -The RPC sequence number takes no part in the match.
-> +RPC replies match on function code and sequence number, whereas unsolici=
-ted
-> +events match on function code alone.
-> =20
->  The read pointer advances past every valid element, whether it matched o=
-r was
->  an event. An element that fails framing or message-header validation, or
+> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss=
+.yaml b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
+> new file mode 100644
+> index 0000000000000..db4379008c58a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
+> @@ -0,0 +1,409 @@
+
+[ ... ]
+
+> +    display-subsystem@ae00000 {
+> +        compatible =3D "qcom,nord-mdss";
+> +        reg =3D <0x0ae00000 0x1000>;
+> +        reg-names =3D "mdss";
+
+[ ... ]
+
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <1>;
+> +        ranges;
+> +
+> +        display-controller@ae01000 {
+> +            compatible =3D "qcom,nord-dpu";
+> +            reg =3D <0x0ae01000 0x8f000>,
+> +                  <0x0aeb0000 0x3000>;
+> +            reg-names =3D "mdp", "vbif";
+> +
+> +            interrupt-parent =3D <&mdss>;
+> +            interrupts =3D <0>;
+> +
+> +            clocks =3D <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
+> +                     <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
+> +                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_LUT_CLK>,
+> +                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>,
+> +                     <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
+> +            clock-names =3D "nrt_bus", "iface", "lut", "core", "vsync";
+> +
+> +            assigned-clocks =3D <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
+> +            assigned-clock-rates =3D <19200000>;
+> +
+> +            operating-points-v2 =3D <&mdp_opp_table>;
+> +            power-domains =3D <&rpmhpd RPMHPD_MMCX>;
 
 [Severity: Low]
-Should the bullet list earlier in the "Draining the GSP-to-CPU queue"
-section be updated to match?
+Should interrupt-parent and interrupts in display-controller@ae01000 be
+moved after clocks, clock-names, assigned-clocks, and
+assigned-clock-rates (and before power-domains) to match the canonical
+DT property ordering?
 
-Documentation/gpu/nova/core/interrupts.rst:
-  * A function code that matches the awaited reply: the message is decoded =
-and
-    returned to the caller that sent the command.
-  * Anything else is an event.
-
-This contradicts the updated paragraph below it and omits that
-CmdqInner::await_rpc_msg() logs a matching function code with a stale
-sequence number at warning level and drops it rather than treating it as
-an event.
+Also, in display-subsystem@ae00000, ranges should be placed right after
+reg and reg-names rather than after the standard properties, per
+Documentation/devicetree/bindings/dts-coding-style.rst.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-r000-follo=
-wups-v2-0-208594460e07@nvidia.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nord-drv-d=
+t-v6-0-ee40272a9c80@oss.qualcomm.com?part=3D4
