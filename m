@@ -2,44 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB19606A339
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 04:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25666606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 04:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebiUEVkT
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MG30KXvL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F3D110ED73;
-	Fri, 18 Dec 2026 04:17:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8775C10EE0D;
- Fri, 18 Dec 2026 04:17:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 41979453D3;
- Fri, 18 Dec 2026 04:17:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0840B1F000DA;
- Fri, 18 Dec 2026 04:17:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797567454;
- bh=MQVF7M7RuZpi8/BXvqkp6d7En4EOvwLIL5EDLNj2U3g=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ebiUEVkTFd6enBE/ysE4pqvq/dRT/jil6WoNsWTpX/XFQGvtwNtvIPD/P3j+GYcTd
- aMkwdm1/HdSSnZEg2cRvz5qZWy2XRTkFF13E4ye3C0lhwkWuE6/sJgwbfuD4pD3ysr
- 9ezNSpOg5kYJ9I362gSROA6BWQTVpWiUaZRHBlvA5LHmXCrGi1EBb6kg1VEKjjTjLE
- QBAYqVWtkU9ulPPt+audwN5i4ZMtfWOeUiRkMojVmVnZ4GBMEvCpOWZaX7OlVkVV7v
- 0tj83onMZnotZyzvgz16eJqMzRHlJBnyW81IfUW7JcYE9EgDTqiY6lGE6RmlWZQlyb
- CgGVO0ETnseWg==
-Message-ID: <sashiko-outbox-276691@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/xe/gsc: reload GSC FW after S3 when proxy init
- failed
-To: "Ward Vandewege" <ward@jhvc.com>, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218035631.6263-1-ward@jhvc.com>
-References: <20261218035631.6263-1-ward@jhvc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84AF010E174;
+	Fri, 18 Dec 2026 04:32:51 +0000 (UTC)
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 5ED2D10E174;
+ Fri, 18 Dec 2026 04:32:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+ Message-ID:MIME-Version:Content-Transfer-Encoding; bh=9GmU9iWgZk
+ 5dtK0nUOiKKo5Ils+/1qqRfJcnDMl3os8=; b=MG30KXvLVzdPwjbHqofNCbtL/h
+ J9afkcaCd6lV5/Q8UucpDKu6WjNB5KurlpJ09nJzAjIyJ4+OkZCcHiWlfk5QxR8L
+ T7nPSy7s0dahUEtveDK2iHkGli659MOcsUVY0TMAkmxsPGhPzJoxB01QzvxgiFJ6
+ Jlq6WgN2oI5qKiRN8=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
+ by mailimap2024 (Coremail) with SMTP id 3pYKCgCH+CxotyRrBax2AQ--.2371S2;
+ Fri, 18 Dec 2026 12:32:40 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ konradybcio@kernel.org, lumag@kernel.org, abelvesa@kernel.org,
+ Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH v8 0/3] drm/msm/mdss: reset all block resets described in DT
+Date: Fri, 18 Dec 2026 12:32:37 +0800
+Message-ID: <20261218043240.1908744-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:17:33 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: 3pYKCgCH+CxotyRrBax2AQ--.2371S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kWr17Cw47Gry5KrW3Wrg_yoW5KFWfp3
+ 4xCF1DX3WjvFy2g3yvgFy8urWUXwnYya4xJFs8Z34xta15Aw43K34agryDXF4UAFWxZa40
+ qF47W3yYv3yktr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+ A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+ jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+ 8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+ 64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+ Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+ wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+ 0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+ 17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+ C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+ 6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+ 73UjIFyTuYvjxU2X_-DUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREFB2skcKUIDQAXsa
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,203 +67,69 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/xe/gsc: gsc_work() leaks or mis-clears reload_in_progress
-  and reload_done
-- [Medium] drm/xe/gsc: xe_gsc_stop_prepare() 1000 ms timeout can abort
-  post-S3 reload
-- [Medium] drm/xe/gsc: unlocked gsc->fw status race desynchronizes
-  proxy.init_failed
---
+*** AI-assistance disclosure ***
+This cover letter and the three patches were prepared with the help of an
+LLM coding assistant.  The author reviewed every line, checked every
+statement against the tree and his own logs, and takes full responsibility
+for the content.
 
-commit 603ed72cfb60fced0f0e2311de45f590f16f7b8e
-Author: Ward Vandewege <ward@jhvc.com>
+This is v8 of the MDSS block-reset series.  It supersedes v7
+(<20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>) and changes only
+1/3.  The shared mdss-common schema now describes one or two resets, and
+every platform schema states its own bound: the other 28 consumers set
+maxItems: 1 and SM8750 sets minItems: 2, so only SM8750 accepts the second
+reset.
 
-drm/xe/gsc: reload GSC FW after S3 when proxy init failed
+2/3 and 3/3 are unchanged from v7; 3/3 keeps its three Reviewed-by tags.
 
-This commit tracks GSC proxy initialization failure separately so that
-xe_gsc_load_start() reloads GSC firmware without proxy after an S3 cycle
-resets the hardware, keeping gsc->fw in XE_UC_FIRMWARE_LOAD_FAIL while
-tracking the reload with reload_in_progress and reload_done.
+Qianhui Xu (3):
+  dt-bindings: display: msm: mdss-common: describe additional block
+    resets
+  drm/msm/mdss: reset all block resets described in DT
+  arm64: dts: qcom: sm8750: describe the second MDSS block reset
 
-> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-> index 8edb8cee3cbd8..567a7fc940632 100644
-> --- a/drivers/gpu/drm/xe/xe_gsc.c
-> +++ b/drivers/gpu/drm/xe/xe_gsc.c
+  Documentation/devicetree/bindings/display/msm/mdss-common.yaml      | 4 +++-
+  Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml  | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml | 3 +++
+  .../devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml        | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml  | 3 +++
+  .../devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml          | 3 +++
+  .../devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml          | 3 +++
+  .../devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml          | 3 +++
+  .../devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml          | 3 +++
+  .../devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml         | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml | 3 +++
+  .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml          | 3 +++
+  .../devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml         | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml | 3 +++
+  Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml | 6 +++++-
+  .../devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml         | 3 +++
+  arch/arm64/boot/dts/qcom/sm8750.dtsi                                | 3 ++-
+  drivers/gpu/drm/msm/msm_mdss.c                                      | 4 +---
+  32 files changed, 95 insertions(+), 6 deletions(-)
 
-[ ... ]
+-- 
+2.53.0
 
-> @@ -372,10 +405,27 @@ static void gsc_work(struct work_struct *work)
-> =20
->  	if (actions & GSC_ACTION_FW_LOAD) {
->  		ret =3D gsc_upload_and_init(gsc);
-> -		if (ret && ret !=3D -EEXIST)
-> -			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
-> -		else
-> +		if (ret && ret !=3D -EEXIST) {
-> +			if (!xe_uc_fw_is_in_error_state(&gsc->fw))
-> +				xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
-> +		} else {
->  			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_RUNNING);
-> +		}
-> +
-> +		spin_lock_irq(&gsc->lock);
-> +		if (gsc->proxy.reload_in_progress) {
-> +			gsc->proxy.reload_in_progress =3D false;
-> +			complete_all(&gsc->proxy.reload_done);
-> +			spin_unlock_irq(&gsc->lock);
-> +
-> +			/*
-> +			 * Restore WA_22019338487 freq cap once the post-S3
-> +			 * reload has finished (whether it succeeded or failed).
-> +			 */
-> +			xe_gt_sanitize_freq(gt);
-> +		} else {
-> +			spin_unlock_irq(&gsc->lock);
-> +		}
->  	}
-
-[Severity: Medium]
-Can gsc_work() leave gsc->proxy.reload_in_progress set and reload_done
-unsignaled if gsc_er_complete() returns an error?
-
-Earlier in gsc_work(), work_actions is cleared and a non-zero return from
-gsc_er_complete() returns early before GSC_ACTION_FW_LOAD runs.  If
-GSC_ACTION_ER_COMPLETE coalesces with a post-S3 reload, reload_in_progress
-stays true, reload_done never completes, and future reloads are blocked.
-
-Separately, because gsc_work() does not check whether this invocation owns
-the reload, a finishing initial load that just failed proxy init can clear
-reload_in_progress and complete reload_done for a newly queued reload if
-xe_gsc_load_start() runs before gsc_work() takes gsc->lock here.
-
-Snapshotting reload ownership when draining gsc->work_actions and cleaning
-it up on all exit paths would cover both cases.
-
-[ ... ]
-
-> @@ -518,15 +580,37 @@ void xe_gsc_load_start(struct xe_gsc *gsc)
->  		return;
-> =20
->  	/*
-> -	 * The GSC HW is only reset by driver FLR or D3cold entry. We don't
-> -	 * support the former at runtime, while the latter is only supported on
-> -	 * DGFX, for which we don't support GSC. Therefore, if GSC failed to
-> -	 * load previously there is no need to try again because the HW is
-> -	 * stuck in the error state.
-> +	 * On iGPUs, the GSC HW survives GT resets and D3hot, and at runtime is
-> +	 * only reset by driver FLR or ACPI S3 (D3cold is only supported on DGF=
-X,
-> +	 * for which we don't support GSC). If GSC failed to load previously,
-> +	 * only retry when it failed solely at proxy init and the HW is back in
-> +	 * reset (e.g., after S3 resume) so media GT can re-enter MC6.
->  	 */
->  	xe_assert(xe, !IS_DGFX(xe));
-> -	if (xe_uc_fw_is_in_error_state(&gsc->fw))
-> +	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
-> +		bool proxy_failed;
-> +
-> +		spin_lock_irq(&gsc->lock);
-> +		proxy_failed =3D gsc->proxy.init_failed &&
-> +			       !gsc->proxy.reload_in_progress;
-> +		spin_unlock_irq(&gsc->lock);
-> +
-> +		if (!proxy_failed || !gsc_fw_is_in_reset(gt))
-> +			return;
-> +
-> +		spin_lock_irq(&gsc->lock);
-> +		if (!gsc->proxy.init_failed || gsc->proxy.reload_in_progress) {
-> +			spin_unlock_irq(&gsc->lock);
-> +			return;
-> +		}
-> +		gsc->proxy.reload_in_progress =3D true;
-> +		reinit_completion(&gsc->proxy.reload_done);
-> +		gsc->work_actions |=3D GSC_ACTION_FW_LOAD;
-> +		spin_unlock_irq(&gsc->lock);
-> +
-> +		queue_work(gsc->wq, &gsc->work);
->  		return;
-> +	}
-> =20
->  	/* GSC FW survives GT reset and D3Hot */
->  	if (gsc_fw_is_loaded(gt)) {
-
-[Severity: Medium]
-Can a concurrent GT reset during initial proxy init desynchronize
-gsc->fw status from gsc->proxy.init_failed?
-
-During initial boot load, xe_gsc_proxy_start() can wait up to 20 s for
-component bind while xe_gsc_stop_prepare() times out after 1000 ms in
-xe_gsc_wait_for_proxy_init_done().  Because gsc->fw status is read and
-updated without gsc->lock, gt_reset_worker() can race with gsc_work():
-
-CPU0 (gt_reset_worker)                CPU1 (gsc_work)
-xe_gsc_stop_prepare()
-  xe_gsc_wait_for_proxy_init_done()
-    times out after 1000 ms
-...
-xe_gsc_load_start()
-  xe_uc_fw_is_in_error_state() =3D=3D false
-  gsc_fw_is_loaded() =3D=3D true
-                                      xe_gsc_proxy_start() fails
-                                      gsc->proxy.init_failed =3D true
-                                      xe_uc_fw_change_status(LOAD_FAIL)
-  xe_uc_fw_change_status(TRANSFERRED) <-- overwrites LOAD_FAIL
-
-That leaves gsc->proxy.init_failed true while gsc->fw is no longer in an
-error state, so PXP stops returning -EIO and the next S3 resume bypasses
-the error-state branch without setting reload_in_progress or reload_done.
-
-[ ... ]
-
-> @@ -569,8 +659,24 @@ void xe_gsc_stop_prepare(struct xe_gsc *gsc)
->  	struct xe_gt *gt =3D gsc_to_gt(gsc);
->  	int ret;
-> =20
-> -	if (!xe_uc_fw_is_loadable(&gsc->fw) || xe_uc_fw_is_in_error_state(&gsc-=
->fw))
-> +	if (!xe_uc_fw_is_loadable(&gsc->fw))
-> +		return;
-> +
-> +	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
-> +		if (!xe_gsc_reload_in_progress(gsc))
-> +			return;
-> +
-> +		/*
-> +		 * Wait for an in-flight proxy-failed post-S3 reload (FW upload
-> +		 * and HuC auth) before stopping the GT so we neither reset
-> +		 * mid-load nor stall waiting for proxy init that is skipped.
-> +		 */
-> +		if (!wait_for_completion_timeout(&gsc->proxy.reload_done,
-> +						 msecs_to_jiffies(1000)))
-> +			xe_gt_err(gt,
-> +				  "failed to wait for GSC FW reload before uc stop\n");
->  		return;
-> +	}
-
-[Severity: Medium]
-Is a 1000 ms timeout enough for a full post-S3 GSC reload here?
-
-gsc_work() only completes reload_done after gsc_upload() and xe_huc_auth()
-finish, whose sequential timeouts easily exceed 1000 ms (emit_gsc_upload()
-and query_compatibility_version() each allow HZ, gsc_fw_wait() up to
-500 ms, plus huc_auth_via_gsccs() retries).
-
-If a GT reset arrives during a reload exceeding 1000 ms, gt_reset_worker()
-can reset the GT mid-upload.  The aborted gsc_upload() then causes
-gsc_upload_and_init() to clear gsc->proxy.init_failed, permanently
-disabling post-S3 GSC reload and MC6 recovery on future S3 cycles.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218035631.6263=
--1-ward@jhvc.com?part=3D1
