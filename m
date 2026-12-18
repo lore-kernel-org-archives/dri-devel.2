@@ -2,55 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9700606A6A9
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:45:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468DD606A68A
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=c0br7jAV
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eIsNUesi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C082710F149;
-	Fri, 18 Dec 2026 12:45:19 +0000 (UTC)
-X-Greylist: delayed 422 seconds by postgrey-1.36 at gabe;
- Fri, 18 Dec 2026 12:45:13 UTC
-Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8821310F149
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:45:13 +0000 (UTC)
-Received: from localhost.localdomain ([87.6.138.161])
- by Aruba SMTP with ESMTPSA
- id eXDrxiFkMV5J9eXDsxBBLI; Fri, 18 Dec 2026 13:38:08 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797597489; bh=9MRTB6A0sAoIpOw1FkqyXREzhghKFOuZtFVfHHtVzcI=;
- h=From:To:Subject:Date:MIME-Version;
- b=c0br7jAVe8oB2YGmyGL/d+h2fFjoSSZAr/M2ntHfTF2UO7zCxzTCpNeLG78gZgAjk
- 0TkNn7VyLuJYaYRy2lZoHo1oQVwe/YnTHKKQ3mfbZ+SxYT9mN8j39Osh602bfh/ehv
- jBrYh+naMkCACTcyz2txer8UZJopQ5ZNVshr4Ez9qNilc5W+hvfCs91dKnSN05sIUq
- /8GJbNjLiN/BvRz+yoBSWL4Igv9BSdRL0xXbEkHuyy9DMxDQsEfeipgzvyW/MA/mkW
- Ks+Y2T/9eHChzEoKAnZh6+3/XhBiIqnjVfq9EmFX9LroJnWCt4TrcQd66PH58YwiRa
- bhPHxu4X+Iujw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
- Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>,
- =?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/panfrost: keep the GPU at its lowest OPP while runtime
- suspended on PX30
-Date: Fri, 18 Dec 2026 13:38:07 +0100
-Message-ID: <20261218123807.1359684-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD44811367D;
+	Fri, 18 Dec 2026 12:46:15 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012039.outbound.protection.outlook.com [52.101.43.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1094C11367D;
+ Fri, 18 Dec 2026 12:46:10 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=T6WwDzJm5nZu6WvSvoDGa/+5PhpBeFDXZ4ATuICSSLdpO6gKhyWbACZzdERveNk/ZRLHrr4+tNBwtYgNDnip0HDB9Ymx8mYSYsVPodm5KiftH4ch6xzPqdU2o58xdILgCP12/7zT8Ia7SfRR33x0mG1HqGARhQIZm6k8KDbN9AMeQUAxFd0MtCtEpGH9k7OyTrnOf23Qmev47wngGecEEFny27yw5WFPvwj20ADZh/+4mBBG4l9gsM9p9/1eG81Sz8tBErFIks+E+QgsgkvP77ZTjCv2QAHCFpiOElEeFI3RHqIMS9g/Trf6PfdTNLkiic3wjuhIdqY5XQgIjn3TwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lGMiA1qUjT4qdd/ZFgtkWi0m4TdzRDjlU3sU0n2KIJ4=;
+ b=DMltCv1IXiBtG2T715drauwuMV3IqZnqOlswhZfxRM83j5kE3g/WgPm3GRvglkbwLHrKer9Vh2hC7dhRyNVSP5U/bMTMBE/NYaCXqwz3+J2mzXj4nhgiVEs3L++lwbNLAGOYnm2WlRI8sK3/BAWjCdYJ74agYObolt7NK0/qcxjuCcQXaDFm6tXp4iqpjvxzF0h6S+1H+x59bdGwhUsodqcge5eRuV+XIzp/ajdIJcSCgOpdF0m3sHzMGjY/GT3ATcy9hznLXQkinKNQQsGvOLNB1+grzxkKzkKmpNZNMh1yX9ZSNqKvxuChuqKY1WU4RFjmIlJuOCphB83afSmN1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lGMiA1qUjT4qdd/ZFgtkWi0m4TdzRDjlU3sU0n2KIJ4=;
+ b=eIsNUesiI+XGKtT9+/+CPtQhtvWCBNlzRG3bbKm3hi9mWmUsdov50CBZ9UxByZRYn2pNBxRwSzbkhi0Zzq2/osKmmmQVh7mCJ9l26IeLBYcUMoASHISG3Mc7xcvttxkRvVqj8Carc+kD8R8gCOsuRiQfheSCdvyeLU1KrL/ONDw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CH3PR12MB8210.namprd12.prod.outlook.com (2603:10b6:610:129::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 12:46:07 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 12:46:07 +0000
+Message-ID: <657fd9a3-bcff-421f-a08d-725e09124855@amd.com>
+Date: Fri, 18 Dec 2026 13:46:01 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] drm/sa: Stop reclaiming once the allocation fits
+To: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+ dri-devel@lists.freedesktop.org, thomas.hellstrom@linux.intel.com
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ amd-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+References: <20261218123037.170216-1-mikhail.v.gavrilov@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261218123037.170216-1-mikhail.v.gavrilov@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR5P281CA0024.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f1::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfAlIYFaSR9d2viwjhkk/++t8jjO6wHilGGfk8ylKxk4d8fSp/htQ7/KcKCivdQD//MCrCpDgdcmJ1rvsete7vOD6keXiHdfEdCFtc7NBMi0ds7KYGSWg
- 0Q6o1AeDNKfjVKag/mtujWtBiJQHUz+YkHzg0lDlcFArCgBMjyUFjtXJ+S/CK9a8AUX6P9a7SMyAeAPa28PISdMJB4rqkqydfPMXBmf4Z9RIJ1bFJwSRJneQ
- RH0f0JtL0O1yhXeiaZYn6yGzxSj0V/ZVcdYiS4ANYboyEYn3dLG/d61qIXiLt/kqnHPk6dMubnijKUep/jxx6a57KDpKLTU5X8d5TmmhT+nCK/XD0k1NE2zr
- DRMH0Rx1QzCn0KUyz9wSxJ5NNWNpe9iMwoG/mqhAfFQ/uXJ9ecD6TV9P+C0lwGhvsRcQwpDydpJLcmTIUFk4lKoNOTulGLF4jq6BH9jAFKLMFsj+RQVJQ8/u
- FmwerayTn+Oqobyllm6G0+6yWIPKlyqDis5PZ8rJkNUS94EhDhQwiY9sJ5VO9It1zkqRvFmriwjtoy3tMynbgt/H1QW/YbHMUN/bgalVbm7cgWn3ICqBEhqX
- c006t5WXF11uD/N+lwVsxEy586kKXnSy99FktceXkxKQ6VRxCegUTBSg1Vw5N9p1aqpQPCllH7mVF+Gc29k3PIbEC1W6b+TdTUiKXaurSWwxpaUJ3d6eSI79
- 8TGTW7DssSo=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CH3PR12MB8210:EE_
+X-MS-Office365-Filtering-Correlation-Id: dfc5f39b-833a-4c1d-e28f-08df5d04e1ff
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|23010399003|7416014|376014|18002099003|22082099003|261022105027099003|261021121427099003|261022075727099003|261102123227099003|10067099003|260925022911599003|260925021311599003|261009223027099003|261021135927099003|261026121527099003|261021123027099003|261028144727099003|261026140227099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: TMAaRxXE0+5VaF/sCr2PHmwsvi4jkgnUZ4cA2AAIArPuelcwBvEPDcKYxTUYSg+baxurjhjLv8yRj0o/8SHUVtjBQMuiaHe2lkCGCbFFkylByANSrlbnmbLuK1Q9MlBZKdV/BvP/3yp6CLiZLwxzG90KCZbPnp4LXn6gwstDRrRlpJdaX313w2pHsXOTSLCrfLmMYZvfweF0WxXUwY7AvFwZEaCckdoU1JLVZuyhfYuuP79LNY9j/EcVjRA1yBQZL0m3WbGac5e5K1eYADk3eSDMdeET4ALGCwjZGkpd3Ab6QMeMN29WutInCEy9gnymPPxXVW+FPLeoogHC59T8mBmAT69Qd09RVFjJlJT+nXgC4ry/B8OVdaYeQLt1fLnCUygo1Ee5/Qfmni3IEiaDl/ftrysHmUWugLUkmrlMiY3sI6JxWk/h8nMwbkRaSELdp2jGIxFupVvlH2AiG5SvNI5OSehstY0hReqNy3N3ARdtAhCG6FGj4aCumo8m5TFnalxnqDVhbIcwD74fRVSny4Tg4+NpnDBj4Nt9oviBGPczvWWyO1ioedYBO3UlwXSk8WJc2kMkkQJxeJJwGTWhdl1aEbta295086Kx4ICYIkxtC+8Q66SePE8tcLwNEDgGb/9+w+FDYttr4BSkJ1Q7Ovnw0NW2Mhad7KtdG3i9DcY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(18002099003)(22082099003)(261022105027099003)(261021121427099003)(261022075727099003)(261102123227099003)(10067099003)(260925022911599003)(260925021311599003)(261009223027099003)(261021135927099003)(261026121527099003)(261021123027099003)(261028144727099003)(261026140227099003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K0tvUlhjUDN6NEZIWVJwSjhTV0tZdnhxdnJ1YzNmR3RaaXdkS0RhaVRWZ0JB?=
+ =?utf-8?B?WWN3REJQSU9vMUpaVytwNkltbC9nbjZzZnBYM3p1Y2tFMG8ybEk1WTUzQ3JJ?=
+ =?utf-8?B?N3hPMTBwNGlNTU1DSVY4U1hLVWFsMExUTTZINDVXQjNYWXR1MXNHcGs5WkRM?=
+ =?utf-8?B?QkpMTk05VHp5Mk9MenVXbWtmcWtjK2RJKzBna1VpMW05UGlQL0hsSGVvODdh?=
+ =?utf-8?B?Rzh4RHNJSU8wWnU3UlkwOE9oS255cXVGOGRxcmVTdGRPOTlmYURkV0xPVDA1?=
+ =?utf-8?B?YVRIVG9nS1lPK3lCRndGdFl3S1JYZTY3dDE2czUvcmlyZXNIT095Z2kwSko1?=
+ =?utf-8?B?WFE0YnhhcnNWL3pPNlVoVkJVMk5iZjhqZEFlNm1WMkxYUWxXU0hTZGpPZHpp?=
+ =?utf-8?B?dzVrNnVmUDNkZFRKb1dSTlBpQ1IxOEVCMXQxdTJBTmpORzJoYzBad2c4ZENL?=
+ =?utf-8?B?elVkSVNDSTB0S3VEM01melhtWVV1NTNBYjE4N3pNMmlTR1ZGY0xTK2VxN3VF?=
+ =?utf-8?B?N1Y3c3pQMDJLODdBdnJVUmlMTUc4eHFjcnRzQ3JudGdqL1lNYnYwS0l4VUU2?=
+ =?utf-8?B?aXEvK0pRa2NPUXZNdy81RHRhdHdqVkFhVXJzSFEyTnNpbjZCeXZ6WkVCamh3?=
+ =?utf-8?B?WW5SMnlVcldJOFkyTFM3UTVlb21KRkd2K0M5Sjh0YnFPLy9nQlZXOEZITlFr?=
+ =?utf-8?B?ZzEwL0wxcS9XMmZ2bDZXL2VuNmxQREpTVFhZYnlXK0RSVm5XOHE0ZnJKZlJi?=
+ =?utf-8?B?eWUwbzlxaERRRE1zZ25nVUR0K3JsMUp1a2JYWEZuL2RCSlZQR2dHTms5NWNt?=
+ =?utf-8?B?QXhCYnY1U2pSZWxpRW54MzdMS2Q2TGVPdEdSTVpVVTVPOGZtK01tRklDajVh?=
+ =?utf-8?B?bkx5TUV3SmN5Y0RYNlMweHo5UC9BK0xYRCtCbEJDMm1xUDliSnN1akpKOXda?=
+ =?utf-8?B?NHl3Q0dnOXptN2E4eDNvYlh2dEJGeTZmczRiWmEycDZsVlk0dFJSaitKbVlL?=
+ =?utf-8?B?NTJvUStuMVROQlpRNzJpSGJDcm5TeTQ3akhVMFMvdys2L2ZydmlOZk9lcGJl?=
+ =?utf-8?B?MzRIMGZISjZOOW5XVUg2MWJJRWZwcTlmQXBmZ0w1WkdGMnpmMVBROTUzczJ0?=
+ =?utf-8?B?VjFMVE5jc1daT0ZRaVlIMG1xWmJJVHZhbG5vVTNKbGIrMWthZXE0UHEwUVJ4?=
+ =?utf-8?B?NzNlMEdRMWVDOTMxNmVYaHVyNjVLN0VnME5yUVBNbVNHUkxDMExrMHJKT3h1?=
+ =?utf-8?B?TW9ZQU1HbkpTVmlybG43YnVvL0gySFI0RlNNZjZTNkJ3RXJLYjFQMXRiMm1G?=
+ =?utf-8?B?aG9EaGx5a0tOTXNpbzV5K3lwTHgrS0M0NVI1UnZIY1E3cjE2WmlUemd0Tm8x?=
+ =?utf-8?B?bGdZTFE0ZG5qTHFSN001ZWNyU0hCTmVPKzJ1bDB4VU5RU1hrbUx6MU5SeTh3?=
+ =?utf-8?B?dUZ0NnR0Nk9QS21TNmF3ZXJkYUZYa3JGa2pUMjEvSHJUQ0VBM3Nud2RLc3JD?=
+ =?utf-8?B?VEJQN0htOGFXd0NZYjhJOWVwb3FJM2NEZGhBbXNwNmJqYkNVRGtCbUh0RFdD?=
+ =?utf-8?B?d21zb1ZNUWEzM3JncHFwdDRleXpwY3NlK3R6RVNwMmFzSmlTWG5wRFdObkFI?=
+ =?utf-8?B?Zi9iamVnSVdlc0E5UHhNS0lGd2ZFR3NlNUFSTFdZWjhKMC9Nb1ZTL2V1WmdH?=
+ =?utf-8?B?Ri9BRzc2cFpVbmNFUnNtem1XSURGMHNrWVIxdnBURm1LZTNINHFRMkdFK3Jy?=
+ =?utf-8?B?WTI1NWdBYWs1VmdkTnV6TVV4WkhzQUgvaUs5MkhJdTZwNWVtRTJFNjJoT0NE?=
+ =?utf-8?B?c0lpRGJvM1lNYkpqSUFDWmRjSzN6MUNzalVEWU51UVlyL3Z6a0xpMmtaRUpY?=
+ =?utf-8?B?THFwQTR6WUN5Z2dFOXpTRTVNdEJ2bHBzWm9Hd3BlUElSRC9FQmRrSlVRWFdU?=
+ =?utf-8?B?SlhzcE5lc0ZPWTRkcFEvWkh4UUtTWUplQUFOSWg5RHc2WGNNcjVjamlmbVhR?=
+ =?utf-8?B?dVlPTFhNZ2lja2dxSGttS3lQZ202WUR1Z25KS0xVR1NKa2s1cnRkd3NhQ2tw?=
+ =?utf-8?B?SDh6RmljdWQ4OEhzakF3Rkt6MVJEK2Z5WnFFa3BpcHppNjc3OGhabitZMGhP?=
+ =?utf-8?B?NlI2YUhnZXYwTDUrZlZyQ3J1RjdQMVA3Rm4rOHZzMDhFM05ZV0ZUdEF3d2NU?=
+ =?utf-8?B?eGJZNWdYT3VheWFDZFZvaFF0SlU2cnhJY0t3ZUk2OXAvSVNPcXZmdjYxSm9j?=
+ =?utf-8?B?Q0dvUnhqenpqajBJUUdtUi9qRTNNeVVvWGk1ZXJMWTh0dnMxaEJRL3lMMXlX?=
+ =?utf-8?Q?ZjX2x9ugsg2rPEJwnz?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dfc5f39b-833a-4c1d-e28f-08df5d04e1ff
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:46:06.7641 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Cq9O4oZ5/uH7wACv+Z9XGeFuOFPljwPnZaxQZrAYNMDXnVMLu37i3AQtzCwSQBBv
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8210
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,292 +131,155 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The power domain of the GPU is switched off and on by the generic power
-domain core around the runtime PM callbacks of panfrost, with the GPU
-clock at its last rate. On the Rockchip PX30, when devfreq keeps the
-clock at the highest operating point (480 MHz, as with the userspace or
-performance governors), powering the domain up fails:
+On 12/18/26 13:30, Mikhail Gavrilov wrote:
+> drm_suballoc_try_free() reclaims an entire run of suballocations
+> with signaled fences before drm_suballoc_insert() checks for space.
+> When the allocator wraps around, even a small request can end up
+> dropping hundreds of fence references and freeing as many objects
+> under sa_manager->wq.lock. On non-RT kernels this delays preemption.
 
-  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
+Yeah and that was completely intentional because it helps with cache locality.
 
-and the next GPU register access ends with an SError and a kernel panic.
-At 200 MHz the domain powers up fine.
+> For example, on a Radeon RX 7900 XTX with KASAN enabled, a 1 KiB
+> request reclaimed 1027 entries from a 1 MiB pool. The loop spent
+> 21.3 ms freeing the last 954 entries after need_resched() was first
+> observed to be set.
 
-So add a GPU_PM_RT_LOW_OPP power management feature, enabled for the
-PX30: put the GPU at its lowest operating point through the OPP core in
-runtime suspend, only record the rate devfreq asks for while the GPU is
-suspended, and set it at runtime resume, once the power domain is on and
-the clocks are enabled.
+That is not a valid test case. KASAN is a debugging only feature, slows things down massively and make the cache locality advantage disappear.
 
-Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
-GPU clock pinned at 480 MHz with the userspace governor: without this
-patch the board panics at the first runtime resume, with it glmark2
-runs repeatedly.
+> Stop reclaiming as soon as the aligned request fits before the next
+> entry. Removing entries after the hole leaves its start unchanged,
+> so compute the aligned start once per hole. Check the next offset
+> before subtracting to avoid underflow within the alignment padding.
+> Pass the full pool size at teardown to keep the existing drain.
+> 
+> This spreads the work over more calls and can keep references to
+> signaled fences alive longer. Large requests may still need a long
+> scan. In the same instrumented KASAN test with repeated AMDGPU VA
+> updates, the longest observed lock hold fell from 22.599 ms to
+> 1.618 ms.
 
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-V1->V2, addressing the review by sashiko-bot and the kernel test robot
-reports on V1:
-https://lore.kernel.org/all/20261217215543.3502753-1-giulio.benetti@benettiengineering.com/
+As long as this doesn't result in an improvement without KASAN I'm pretty sure that it is a bad idea.
 
-* only for the PX30, through a new GPU_PM_RT_LOW_OPP pm_features flag
-  with its own compatible data, so other SoCs are not affected
-* use the OPP core (dev_pm_opp_set_opp()/dev_pm_opp_set_rate()) instead
-  of clk_set_rate(), so the OPP state and the regulator stay consistent
-  and the voltage is lowered too
-* don't read dev->power.runtime_status, that broke CONFIG_PM=n builds
-  (reported by the kernel test robot on s390 with clang and on alpha
-  with gcc) and was racy: track the runtime suspended state under a new
-  mutex, also taken by panfrost_devfreq_target(), that only records the
-  rate while suspended
-* propagate errors from runtime suspend and resume
-* set the rate at runtime resume after the GPU_PM_RT reset and clock
-  enable, and undo them if that fails
-* tested again on the PX30 EVB as described above
----
- drivers/gpu/drm/panfrost/panfrost_devfreq.c | 67 ++++++++++++++++++++-
- drivers/gpu/drm/panfrost/panfrost_devfreq.h | 11 ++++
- drivers/gpu/drm/panfrost/panfrost_device.c  | 19 ++++++
- drivers/gpu/drm/panfrost/panfrost_device.h  |  6 +-
- drivers/gpu/drm/panfrost/panfrost_drv.c     |  8 +++
- 5 files changed, 107 insertions(+), 4 deletions(-)
+Cleaning up as much as possible in one call was totally intentional because it avoids bouncing the cache lines between different CPU cores who use the SA at the same time.
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-index 0fe81d259274..9b88b2243be2 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-@@ -32,17 +32,22 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 				   u32 flags)
- {
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
- 	struct dev_pm_opp *opp;
--	int err;
-+	int err = 0;
- 
- 	opp = devfreq_recommended_opp(dev, freq, flags);
- 	if (IS_ERR(opp))
- 		return PTR_ERR(opp);
- 	dev_pm_opp_put(opp);
- 
--	err = dev_pm_opp_set_rate(dev, *freq);
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	/* At the lowest OPP while runtime suspended: set at runtime resume */
-+	if (!pfdevfreq->rt_low_opp)
-+		err = dev_pm_opp_set_rate(dev, *freq);
- 	if (!err)
--		pfdev->pfdevfreq.current_frequency = *freq;
-+		pfdevfreq->current_frequency = *freq;
-+	mutex_unlock(&pfdevfreq->rt_lock);
- 
- 	return err;
- }
-@@ -127,6 +132,10 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
- 	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
- 	unsigned long freq = ULONG_MAX;
- 
-+	ret = devm_mutex_init(dev, &pfdevfreq->rt_lock);
-+	if (ret)
-+		return ret;
-+
- 	if (pfdev->comp->num_supplies > 1) {
- 		/*
- 		 * GPUs with more than 1 supply require platform-specific handling:
-@@ -255,6 +264,58 @@ void panfrost_devfreq_suspend(struct panfrost_device *pfdev)
- 	devfreq_suspend_device(pfdevfreq->devfreq);
- }
- 
-+/*
-+ * The power domain of the GPU is switched off and on around the runtime PM
-+ * callbacks, with the GPU clock at its current rate, and some SoCs fail to
-+ * power the domain up when that rate is high: the Rockchip PX30 reports
-+ * "failed to get ack on domain 'gpu'" and the next GPU register access ends
-+ * with an SError. On them, put the GPU at its lowest operating point while it
-+ * is runtime suspended.
-+ */
-+int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	struct device *dev = pfdev->base.dev;
-+	unsigned long freq = 0;
-+	struct dev_pm_opp *opp;
-+	int ret;
-+
-+	if (!pfdevfreq->devfreq ||
-+	    !(pfdev->comp->pm_features & BIT(GPU_PM_RT_LOW_OPP)))
-+		return 0;
-+
-+	opp = dev_pm_opp_find_freq_ceil(dev, &freq);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	ret = dev_pm_opp_set_opp(dev, opp);
-+	if (!ret)
-+		pfdevfreq->rt_low_opp = true;
-+	mutex_unlock(&pfdevfreq->rt_lock);
-+
-+	dev_pm_opp_put(opp);
-+
-+	return ret;
-+}
-+
-+int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	int ret = 0;
-+
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	if (pfdevfreq->rt_low_opp) {
-+		ret = dev_pm_opp_set_rate(pfdev->base.dev,
-+					  pfdevfreq->current_frequency);
-+		if (!ret)
-+			pfdevfreq->rt_low_opp = false;
-+	}
-+	mutex_unlock(&pfdevfreq->rt_lock);
-+
-+	return ret;
-+}
-+
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *pfdevfreq)
- {
- 	unsigned long irqflags;
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-index 48dbe185f206..a4ccb553657d 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-@@ -5,6 +5,7 @@
- #define __PANFROST_DEVFREQ_H__
- 
- #include <linux/devfreq.h>
-+#include <linux/mutex.h>
- #include <linux/spinlock.h>
- #include <linux/ktime.h>
- 
-@@ -22,6 +23,14 @@ struct panfrost_devfreq {
- 	unsigned long current_frequency;
- 	unsigned long fast_rate;
- 
-+	/*
-+	 * Protect current_frequency and rt_low_opp: while the GPU is runtime
-+	 * suspended at its lowest operating point (rt_low_opp), the rate
-+	 * requested by devfreq is only recorded, and set at runtime resume.
-+	 */
-+	struct mutex rt_lock;
-+	bool rt_low_opp;
-+
- 	ktime_t busy_time;
- 	ktime_t idle_time;
- 	ktime_t time_last_update;
-@@ -38,6 +47,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_resume(struct panfrost_device *pfdev);
- void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
-+int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev);
-+int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
- void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
-index 40eda3612f84..99906c8a4f49 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.c
-@@ -540,6 +540,16 @@ static int panfrost_device_runtime_resume(struct device *dev)
- 		}
- 	}
- 
-+	ret = panfrost_devfreq_runtime_resume(pfdev);
-+	if (ret) {
-+		dev_err(dev, "Failed to restore the GPU operating point: %d\n", ret);
-+		if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
-+			panfrost_clks_disable(pfdev, true);
-+			reset_control_assert(pfdev->rstc);
-+		}
-+		return ret;
-+	}
-+
- 	panfrost_device_reset(pfdev, true);
- 	panfrost_devfreq_resume(pfdev);
- 
-@@ -549,11 +559,20 @@ static int panfrost_device_runtime_resume(struct device *dev)
- static int panfrost_device_runtime_suspend(struct device *dev)
- {
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
-+	int ret;
- 
- 	if (!panfrost_jm_is_idle(pfdev))
- 		return -EBUSY;
- 
- 	panfrost_devfreq_suspend(pfdev);
-+
-+	ret = panfrost_devfreq_runtime_suspend(pfdev);
-+	if (ret) {
-+		dev_err(dev, "Failed to set the GPU suspend operating point: %d\n", ret);
-+		panfrost_devfreq_resume(pfdev);
-+		return ret;
-+	}
-+
- 	panfrost_jm_suspend_irq(pfdev);
- 	panfrost_mmu_suspend_irq(pfdev);
- 	panfrost_gpu_suspend_irq(pfdev);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.h b/drivers/gpu/drm/panfrost/panfrost_device.h
-index 63452febb1cf..54209804241d 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.h
-@@ -43,11 +43,15 @@ enum panfrost_drv_comp_bits {
-  * @GPU_PM_VREG_OFF: Allow turning off regulators during system suspend
-  * @GPU_PM_RT: Allow disabling clocks and asserting the reset control during
-  *  system runtime suspend
-+ * @GPU_PM_RT_LOW_OPP: Keep the GPU at its lowest operating point while it is
-+ *  runtime suspended, for SoCs that fail to power the GPU domain up when the
-+ *  GPU clock is at a higher one
-  */
- enum panfrost_gpu_pm {
- 	GPU_PM_CLK_DIS,
- 	GPU_PM_VREG_OFF,
--	GPU_PM_RT
-+	GPU_PM_RT,
-+	GPU_PM_RT_LOW_OPP
- };
- 
- /**
-diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
-index 91acfa13ef42..3a5dccab5c64 100644
---- a/drivers/gpu/drm/panfrost/panfrost_drv.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
-@@ -908,6 +908,13 @@ static const struct panfrost_compatible default_pm_rt_data = {
- 	.pm_features = BIT(GPU_PM_RT),
- };
- 
-+static const struct panfrost_compatible rockchip_px30_data = {
-+	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
-+	.supply_names = default_supplies,
-+	.num_pm_domains = 1,
-+	.pm_features = BIT(GPU_PM_RT_LOW_OPP),
-+};
-+
- static const struct panfrost_compatible amlogic_data = {
- 	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
- 	.supply_names = default_supplies,
-@@ -983,6 +990,7 @@ static const struct of_device_id dt_match[] = {
- 	  .data = &amlogic_data, },
- 	{ .compatible = "renesas,r9a08g046-mali", .data = &default_pm_rt_data },
- 	{ .compatible = "renesas,r9a09g047-mali", .data = &default_pm_rt_data },
-+	{ .compatible = "rockchip,px30-mali", .data = &rockchip_px30_data },
- 	{ .compatible = "rockchip,rk3399-mali", .data = &default_pm_rt_data },
- 	{ .compatible = "arm,mali-t604", .data = &default_data, },
- 	{ .compatible = "arm,mali-t624", .data = &default_data, },
+Regards,
+Christian.
 
-base-commit: a6ac56fcde885c92659d3d5061b3eecb5d284af8
--- 
-2.47.3
+> 
+> Signed-off-by: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+> ---
+> 
+> Notes:
+>     Is it acceptable to retain references to later signaled fences until
+>     another allocation needs the space? I tested on AMDGPU and would
+>     particularly appreciate feedback from Xe users.
+>     
+>     I used local builds based on db76e4b3b62c on a Ryzen 9 7950X. The
+>     worker alternates MAP (read/write) and UNMAP at the same address
+>     on one 4 KiB GTT buffer via amdgpu_bo_va_op_raw(). It submits no
+>     command buffers and sleeps for 2 ms every 128 calls. Six trials
+>     alternate the order of direct updates and a control phase that
+>     sets AMDGPU_VM_DELAY_UPDATE.
+>     
+>     For the latency test, a SCHED_OTHER observer shares a logical CPU
+>     with the worker (nice +8). It measures how late it returns from a
+>     1 ms sleep, including both timer and scheduling delays.
+>     
+>     Direct updates, no tracing, 2048 pairs per trial, 24576 calls total
+>     
+>                                   KASAN off           KASAN on
+>                                before    after     before    after
+>     VA wall median (us)            11       14         60       77
+>     VA wall p99 (us)               40       37        492      761
+>     VA wall max (ms)            2.465    1.087     37.638    2.535
+>     Observer lateness max (ms)  3.513    3.567     37.484    3.749
+>     Observer late >= 10 ms          0        0         24        0
+>     
+>     In separate instrumented KASAN runs, the maximum number of entries
+>     reclaimed per lock hold fell from 1189 to 4. Of 24600 lock holds
+>     per build, 24 lasted at least 10 ms before the change and none did
+>     afterwards.
+>     
+>     I also timed 8192 pairs per trial without KASAN or the observer.
+>     These are sums of elapsed times for 768 blocks of 128 calls per
+>     mode, including Python and libdrm overhead but excluding pauses.
+>     
+>                                 Direct (ms)          Control (ms)
+>                                before     after     before    after
+>     Default boot             1200.141  1333.909    424.352  440.088
+>     With no_debug_objects    1049.903  1019.395    433.564  405.884
+>     
+>     The first run shows a throughput cost of about 10%. With
+>     no_debug_objects the median direct block took 1.317 ms instead
+>     of 1.242 ms, while p99 fell from 2.441 ms to 1.835 ms. The control
+>     also got faster in that comparison. With only one session per
+>     build and boot setting, I would not infer a throughput gain.
+> 
+>  drivers/gpu/drm/drm_suballoc.c | 16 ++++++++++++----
+>  1 file changed, 12 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_suballoc.c b/drivers/gpu/drm/drm_suballoc.c
+> index b74277bbc14bf83f40f57f27ff042e313ad40f35..50371b2c48e7c014416a6cf0468f5ca84172eebc 100644
+> --- a/drivers/gpu/drm/drm_suballoc.c
+> +++ b/drivers/gpu/drm/drm_suballoc.c
+> @@ -50,7 +50,8 @@
+>  #include <linux/dma-fence.h>
+>  
+>  static void drm_suballoc_remove_locked(struct drm_suballoc *sa);
+> -static void drm_suballoc_try_free(struct drm_suballoc_manager *sa_manager);
+> +static void drm_suballoc_try_free(struct drm_suballoc_manager *sa_manager,
+> +				  size_t start, size_t size);
+>  
+>  /**
+>   * drm_suballoc_manager_init() - Initialise the drm_suballoc_manager
+> @@ -101,7 +102,7 @@ void drm_suballoc_manager_fini(struct drm_suballoc_manager *sa_manager)
+>  
+>  	if (!list_empty(&sa_manager->olist)) {
+>  		sa_manager->hole = &sa_manager->olist;
+> -		drm_suballoc_try_free(sa_manager);
+> +		drm_suballoc_try_free(sa_manager, 0, sa_manager->size);
+>  		if (!list_empty(&sa_manager->olist))
+>  			DRM_ERROR("sa_manager is not empty, clearing anyway\n");
+>  	}
+> @@ -126,7 +127,8 @@ static void drm_suballoc_remove_locked(struct drm_suballoc *sa)
+>  	kfree(sa);
+>  }
+>  
+> -static void drm_suballoc_try_free(struct drm_suballoc_manager *sa_manager)
+> +static void drm_suballoc_try_free(struct drm_suballoc_manager *sa_manager,
+> +				  size_t start, size_t size)
+>  {
+>  	struct drm_suballoc *sa, *tmp;
+>  
+> @@ -135,6 +137,10 @@ static void drm_suballoc_try_free(struct drm_suballoc_manager *sa_manager)
+>  
+>  	sa = list_entry(sa_manager->hole->next, struct drm_suballoc, olist);
+>  	list_for_each_entry_safe_from(sa, tmp, &sa_manager->olist, olist) {
+> +		/* Leave later entries for the next request once this one fits. */
+> +		if (sa->soffset >= start && sa->soffset - start >= size)
+> +			return;
+> +
+>  		if (!sa->fence || !dma_fence_is_signaled(sa->fence))
+>  			return;
+>  
+> @@ -364,7 +370,9 @@ int drm_suballoc_insert(struct drm_suballoc_manager *sa_manager,
+>  			tries[i] = 0;
+>  
+>  		do {
+> -			drm_suballoc_try_free(sa_manager);
+> +			size_t start = round_up(drm_suballoc_hole_soffset(sa_manager), align);
+> +
+> +			drm_suballoc_try_free(sa_manager, start, size);
+>  
+>  			if (drm_suballoc_try_alloc(sa_manager, sa,
+>  						   size, align)) {
 
