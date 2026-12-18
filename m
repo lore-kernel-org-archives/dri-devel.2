@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD0F606A33E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7096F606A333
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:28:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=j2BvbLX9
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DJ/kIGiz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C5AE11398E;
-	Fri, 18 Dec 2026 18:28:47 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21C5E11398D
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:28:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB9C3113984;
+	Fri, 18 Dec 2026 18:28:53 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 72C11113991
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:28:47 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 5C5CF1A1B38;
- Fri, 18 Dec 2026 18:28:39 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 352B94E41A26;
+ Fri, 18 Dec 2026 18:28:46 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 303626044E;
- Fri, 18 Dec 2026 18:28:39 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 02B1F6044E;
+ Fri, 18 Dec 2026 18:28:46 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id C24D9103C1455; Fri, 18 Dec 2026 19:28:30 +0100 (CET)
+ with ESMTPSA id 50E14103C1945; Fri, 18 Dec 2026 19:28:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618516; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618523; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=KvYgNG5FzsixBy2ONnYdC2M1b9BsClO4aJzzUn8Pca4=;
- b=j2BvbLX9klIPqy8OejIRFzt029t1hl+5w9kCE6ZOLzIr1sAt9qmmSfGOfAGCGato4wW37T
- swRQKj8ZR5+OAJEvGyAXqg5dESR+rQd2DvcuNp1vrcptRp91uvj1cH3cOhceTiYXriKiCb
- v4SOvFZZlH23RzmmybsuHNEwyl91QC6y349L6ya2qHFr4LRQoxF0aVNF6TORCAUBxCEtGX
- WvisaRsin3XiHHDVOHx+UL0dvlxtxpqIWiOd/RDNBFto6TynG3IqanBFlxoBPi4or86S2H
- LYnzrdJxCa+gjsX6BbuQR/rOha0vWH3qdDbB2wIVUZR997kMp4HpOJ9lhNZzmw==
+ bh=6eJSj6sEkQ4K6u4sbkTlit+OEk8h+tarULigwmyoEfM=;
+ b=DJ/kIGizxylsK+4iQe5xiAxCyhQ+ks1a1pTcI9PyjWg37+C/aD+pINmoXghpKkZFo6+9ey
+ N8vporvfhfrXbIGn5LA8qsftQ4QMIrPIh8cpwDoAZk98tiI5C/5bKJvJC5qrI21twer+93
+ GDzPU2O3zT1vWHIMj5nYSyUTKat+Ku9XRQfTtsNrW8xL18eYDLJGbSKupNjRUeG3YRZ69a
+ vjQT19pH8nPQtVs2sso5S2Mp0tlqT1ss5vJx7zJlBOYp5VYc2pGqYTkO8Qr1v+BqAHNL6p
+ txxDQK4r9MqcuTqJty7GZttukyPn5EekVUUQ9BbU9cXsmjtZiJebpOVsxsWYpQ==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:27:51 +0100
-Subject: [PATCH v8 02/42] drm/vkms: Add dev_lock to protect
- creation/deletion of vkms devices
+Date: Fri, 18 Dec 2026 19:27:52 +0100
+Subject: [PATCH v8 03/42] drm/vkms: Protect configurations lists under RCU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-2-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-3-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -63,21 +62,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14359;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=38192;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=MsIQ13jFAtmOG0KhTbfW2kp3JaOJZRoZ/Ba4ZHfQFp4=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs1MStmac0hgmTeALbKbDyM2YSGrKcKwo3IH
- auUcH4ig5CJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJzuRAAtHNPPSNdjVHULekafUva1mKGx02Q5eS
- tJF58v7OM7CjhIV5tgKvs9vurru+oYJ9Sh3pn/++rxn4/UxAxwHMiJw8MfMFE6Dgoi1jP/N+cDn
- gPKOxS55dMuF6bZN6zDoJbL6uNLcHkSAphJPW2ul7RxGVCBJ3JOkYA9pco3j6or8wcxiEi+QWJD
- d50ShBLJwcVUAGAmjqPjRtdyUCGyaNbCCJn2225z55OGPAaPJ1KC50jrmHQAjP23Afy9ixRATbH
- d5LCK2RB8QTuvdmIpVZHkb3djL59dThsDmU8IqmKToulDMjHM6vyD8acnyXS813OrZSbjW9lYoR
- FUvmrccsn8omy6ykaFAcpP3bDlxnHtyPVK9o+0qnYu3fAMiqBe964Flxppgr9RxR///JAdQzEse
- P0Qd+ukBXKPsEKBM9UjavdpwM1hG2luwyvJpooKycKWruiRduiOjAJ6Jxo5CDKab1UNTKZMJpMG
- i7TqK47Jy8uIZlB3mUjfLcMtHjKd4aibEGh4zpPc2EQrVW79i/RTrkGQgWY6RDB7+fmf0Tvzg6N
- G6SBlxaBGnph7nO9H6HlnzC56iPnxlwLsk3cY5MckwnogN9GVwWk4k10mS6CMwrQI8YY1a6mMop
- yLl44MDOz7kN2qFeK+IjQp2lC1s48VV34NYbtMRZKQw/JZxViQ7c=
+ bh=a3H7YIaCLBIq74tdYIzoGjRElvdAuUoKnExFmwCiOys=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs1/021J7qsj/i+peqWr+5R865gDEQch9jWn
+ hyvg9sZfbGJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJO3Q/+KAeLRr/YU7aKLkKORFGRIppw2ldoaHI
+ y97plpDKd4XBKvIs70n+q68F+PRzQWPXdeEFFVrzVs86A1CJWzYZUkekPVGinTIui/r6o+UPyVi
+ uu9NWBgHvB+mJXhid9Y6mK3eZZj6gg4RPzzBuYcUoENH54Et2PIV5iC3Ycgvr+oXh2us/55sKEq
+ pHKfuMaQ+QF/NvAF36Hx73U35NN1WzbpkD6RDbPf10T96GU9t/CJjZUEuNCODKs2brn0crHNhhZ
+ 98u2BzboYP4cdQ36HkB0TU24dVEvJNdMSS1HzmpWutLiZ+DBihoCYAN9MbuVaEsT+vcseNuExmu
+ Ahw9hpjICVjCvvpx6MDlOiukTOExqw1F2B70uTtZERnbMab5FSqUUdGlFSa4aqHRsqwLzDqmr2p
+ wSKC7UGBHARQxVkOLpoTfRf3FoKw7PS5x3H3RyVF5B51BPc6bPxvYe/+vcc4RWpxDkUujooBAVJ
+ 1CADJOGqftYHmHXmh+rXpAKaPlZPXvy8GaWJUajOKWPHTYk4Owg3uPrrQjbeQH8AMncXVrmn6VV
+ Q3rcqn5NPh9ajc1105NgzlnEigvmlrp/RusGQyftsnxc0kUeYTTEJBegwtQxSqFQEStjD9TPCTu
+ QK92hu3aE4fRJwjTWzkj2fIwpVPQumGQNSUvsBo6TB3cLxNaI8lY=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -100,411 +99,1052 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add protection on creation/deletion to avoid concurrency issues between
-vkms_create() and vkms_destroy() racing via the configfs enabled attribute.
+Add protection on the configuration lists to avoid concurrency issues
+(use-after-free, invalid pointers) between the configfs store/rmdir
+callbacks and the debugfs config dump readers.
+
+Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
 
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
-
-Fixes: edec45ca409ae0ee990ad7e7fa2537597642c6e2 ("drm/vkms: Protect configurations lists under RCU")
 ---
- drivers/gpu/drm/vkms/vkms_config.c   |   2 +
- drivers/gpu/drm/vkms/vkms_config.h   |   3 +
- drivers/gpu/drm/vkms/vkms_configfs.c |  26 ++++--
- drivers/gpu/drm/vkms/vkms_drv.c      |  33 +++++++-
- drivers/gpu/drm/vkms/vkms_drv.h      |  24 ++++++
- drivers/gpu/drm/vkms/vkms_output.c   | 156 ++++++++++++++++++-----------------
- 6 files changed, 155 insertions(+), 89 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_config_test.c | 423 ++++++++++++++++----------
+ drivers/gpu/drm/vkms/vkms_config.c            |  80 ++---
+ drivers/gpu/drm/vkms/vkms_config.h            |  21 +-
+ drivers/gpu/drm/vkms/vkms_connector.c         |   6 +-
+ drivers/gpu/drm/vkms/vkms_drv.c               |   1 +
+ 5 files changed, 329 insertions(+), 202 deletions(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index 3b177331e94b..cf24a76e3e11 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -28,6 +28,7 @@ struct vkms_config *vkms_config_create(const char *dev_name)
- 	INIT_LIST_HEAD(&config->encoders);
- 	INIT_LIST_HEAD(&config->connectors);
- 	mutex_init(&config->lock);
-+	mutex_init(&config->dev_lock);
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+index 1e4ea1863420..5229d653f5fa 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+@@ -1,6 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0+
  
- 	return config;
+ #include <kunit/test.h>
++#include <linux/cleanup.h>
++#include <linux/rcupdate.h>
+ 
+ #include "../vkms_config.h"
+ 
+@@ -11,8 +13,10 @@ static size_t vkms_config_get_num_planes(struct vkms_config *config)
+ 	struct vkms_config_plane *plane_cfg;
+ 	size_t count = 0;
+ 
+-	vkms_config_for_each_plane(config, plane_cfg)
+-		count++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg)
++			count++;
++	}
+ 
+ 	return count;
  }
-@@ -132,6 +133,7 @@ void vkms_config_destroy(struct vkms_config *config)
- 		vkms_config_destroy_connector(connector_cfg);
+@@ -22,8 +26,10 @@ static size_t vkms_config_get_num_encoders(struct vkms_config *config)
+ 	struct vkms_config_encoder *encoder_cfg;
+ 	size_t count = 0;
  
- 	mutex_destroy(&config->lock);
-+	mutex_destroy(&config->dev_lock);
- 	kfree_const(config->dev_name);
- 	kfree(config);
+-	vkms_config_for_each_encoder(config, encoder_cfg)
+-		count++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_encoder(config, encoder_cfg)
++			count++;
++	}
+ 
+ 	return count;
  }
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index 3a5ee1929525..170a6c22a255 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -22,6 +22,8 @@
-  * @connectors: List of connectors configured for the device
-  * @lock: Protects the whole configuration (lists and item fields) against
-  *        concurrent access from the configfs, debugfs and DRM paths
-+ * @dev_lock: Serializes vkms_create and vkms_destroy without locking the whole
-+ *            configuration. Mandatory lock order: @dev_lock then @lock.
-  * @dev: Used to store the current VKMS device. Only set when the device is instantiated.
-  */
- struct vkms_config {
-@@ -31,6 +33,7 @@ struct vkms_config {
- 	struct list_head encoders;
- 	struct list_head connectors;
- 	struct mutex lock;
-+	struct mutex dev_lock;
- 	struct vkms_device *dev;
- };
+@@ -33,8 +39,10 @@ static size_t vkms_config_get_num_connectors(struct vkms_config *config)
+ 	struct vkms_config_connector *connector_cfg;
+ 	size_t count = 0;
  
-diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
-index a7ddcfd4e86e..73b43acb3a5b 100644
---- a/drivers/gpu/drm/vkms/vkms_configfs.c
-+++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-@@ -705,19 +705,27 @@ static ssize_t device_enabled_store(struct config_item *item, const char *page,
- 	if (kstrtobool(page, &enabled))
- 		return -EINVAL;
+-	vkms_config_for_each_connector(config, connector_cfg)
+-		count++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg)
++			count++;
++	}
  
--	scoped_guard(mutex, &dev->config->lock) {
--		if (!dev->enabled && enabled) {
--			if (!vkms_config_is_valid(dev->config))
-+	scoped_guard(mutex, &dev->config->dev_lock) {
-+		scoped_guard(mutex, &dev->config->lock) {
-+			if (dev->enabled == enabled)
-+				return (ssize_t)count;
-+
-+			if (!dev->enabled && !vkms_config_is_valid(dev->config))
- 				return -EINVAL;
+ 	return count;
+ }
+@@ -43,8 +51,10 @@ static struct vkms_config_plane *get_first_plane(struct vkms_config *config)
+ {
+ 	struct vkms_config_plane *plane_cfg;
  
--			ret = vkms_create(dev->config);
--			if (ret)
--				return ret;
--		} else if (dev->enabled && !enabled) {
--			vkms_destroy(dev->config);
-+			dev->enabled = enabled;
- 		}
+-	vkms_config_for_each_plane(config, plane_cfg)
+-		return plane_cfg;
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg)
++			return plane_cfg;
++	}
  
--		dev->enabled = enabled;
-+		if (enabled) {
-+			ret = vkms_create_locked(dev->config);
-+			if (ret) {
-+				scoped_guard(mutex, &dev->config->lock)
-+					dev->enabled = false;
-+				return ret;
+ 	return NULL;
+ }
+@@ -53,8 +63,10 @@ static struct vkms_config_crtc *get_first_crtc(struct vkms_config *config)
+ {
+ 	struct vkms_config_crtc *crtc_cfg;
+ 
+-	vkms_config_for_each_crtc(config, crtc_cfg)
+-		return crtc_cfg;
++	scoped_guard(rcu) {
++		vkms_config_for_each_crtc(config, crtc_cfg)
++			return crtc_cfg;
++	}
+ 
+ 	return NULL;
+ }
+@@ -63,8 +75,10 @@ static struct vkms_config_encoder *get_first_encoder(struct vkms_config *config)
+ {
+ 	struct vkms_config_encoder *encoder_cfg;
+ 
+-	vkms_config_for_each_encoder(config, encoder_cfg)
+-		return encoder_cfg;
++	scoped_guard(rcu) {
++		vkms_config_for_each_encoder(config, encoder_cfg)
++			return encoder_cfg;
++	}
+ 
+ 	return NULL;
+ }
+@@ -73,8 +87,10 @@ static struct vkms_config_connector *get_first_connector(struct vkms_config *con
+ {
+ 	struct vkms_config_connector *connector_cfg;
+ 
+-	vkms_config_for_each_connector(config, connector_cfg)
+-		return connector_cfg;
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg)
++			return connector_cfg;
++	}
+ 
+ 	return NULL;
+ }
+@@ -103,7 +119,9 @@ static void vkms_config_test_empty_config(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, vkms_config_get_num_encoders(config), 0);
+ 	KUNIT_EXPECT_EQ(test, vkms_config_get_num_connectors(config), 0);
+ 
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -146,22 +164,24 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+ 
+ 	/* Planes */
+-	vkms_config_for_each_plane(config, plane_cfg) {
+-		KUNIT_EXPECT_EQ(test,
+-				vkms_config_plane_get_default_pipeline(plane_cfg),
+-				params->enable_plane_pipeline);
+-		switch (vkms_config_plane_get_type(plane_cfg)) {
+-		case DRM_PLANE_TYPE_PRIMARY:
+-			n_primaries++;
+-			break;
+-		case DRM_PLANE_TYPE_CURSOR:
+-			n_cursors++;
+-			break;
+-		case DRM_PLANE_TYPE_OVERLAY:
+-			n_overlays++;
+-			break;
+-		default:
+-			KUNIT_FAIL_AND_ABORT(test, "Unknown plane type");
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg) {
++			KUNIT_EXPECT_EQ(test,
++					vkms_config_plane_get_default_pipeline(plane_cfg),
++					params->enable_plane_pipeline);
++			switch (vkms_config_plane_get_type(plane_cfg)) {
++			case DRM_PLANE_TYPE_PRIMARY:
++				n_primaries++;
++				break;
++			case DRM_PLANE_TYPE_CURSOR:
++				n_cursors++;
++				break;
++			case DRM_PLANE_TYPE_OVERLAY:
++				n_overlays++;
++				break;
++			default:
++				KUNIT_FAIL_AND_ABORT(test, "Unknown plane type");
 +			}
-+		} else {
-+			vkms_destroy_locked(dev->config);
+ 		}
+ 	}
+ 	KUNIT_EXPECT_EQ(test, n_primaries, 1);
+@@ -175,16 +195,18 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, vkms_config_crtc_get_writeback(crtc_cfg),
+ 			params->enable_writeback);
+ 
+-	vkms_config_for_each_plane(config, plane_cfg) {
+-		struct vkms_config_crtc *possible_crtc;
+-		int n_possible_crtcs = 0;
+-		unsigned long idx = 0;
+-
+-		vkms_config_plane_for_each_possible_crtc(plane_cfg, idx, possible_crtc) {
+-			KUNIT_EXPECT_PTR_EQ(test, crtc_cfg, possible_crtc);
+-			n_possible_crtcs++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg) {
++			struct vkms_config_crtc *possible_crtc;
++			int n_possible_crtcs = 0;
++			unsigned long idx = 0;
++
++			vkms_config_plane_for_each_possible_crtc(plane_cfg, idx, possible_crtc) {
++				KUNIT_EXPECT_PTR_EQ(test, crtc_cfg, possible_crtc);
++				n_possible_crtcs++;
++			}
++			KUNIT_EXPECT_EQ(test, n_possible_crtcs, 1);
+ 		}
+-		KUNIT_EXPECT_EQ(test, n_possible_crtcs, 1);
+ 	}
+ 
+ 	/* Encoders */
+@@ -193,7 +215,9 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 	/* Connectors */
+ 	KUNIT_EXPECT_EQ(test, vkms_config_get_num_connectors(config), 1);
+ 
+-	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -208,35 +232,43 @@ static void vkms_config_test_get_planes(struct kunit *test)
+ 	config = vkms_config_create("test");
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+ 
+-	vkms_config_for_each_plane(config, plane_cfg)
+-		n_planes++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg)
++			n_planes++;
++	}
+ 	KUNIT_ASSERT_EQ(test, n_planes, 0);
+ 
+ 	plane_cfg1 = vkms_config_create_plane(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_cfg1);
+-	vkms_config_for_each_plane(config, plane_cfg) {
+-		n_planes++;
+-		if (plane_cfg != plane_cfg1)
+-			KUNIT_FAIL(test, "Unexpected plane");
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg) {
++			n_planes++;
++			if (plane_cfg != plane_cfg1)
++				KUNIT_FAIL(test, "Unexpected plane");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_planes, 1);
+ 	n_planes = 0;
+ 
+ 	plane_cfg2 = vkms_config_create_plane(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, plane_cfg2);
+-	vkms_config_for_each_plane(config, plane_cfg) {
+-		n_planes++;
+-		if (plane_cfg != plane_cfg1 && plane_cfg != plane_cfg2)
+-			KUNIT_FAIL(test, "Unexpected plane");
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg) {
++			n_planes++;
++			if (plane_cfg != plane_cfg1 && plane_cfg != plane_cfg2)
++				KUNIT_FAIL(test, "Unexpected plane");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_planes, 2);
+ 	n_planes = 0;
+ 
+ 	vkms_config_destroy_plane(plane_cfg1);
+-	vkms_config_for_each_plane(config, plane_cfg) {
+-		n_planes++;
+-		if (plane_cfg != plane_cfg2)
+-			KUNIT_FAIL(test, "Unexpected plane");
++	scoped_guard(rcu) {
++		vkms_config_for_each_plane(config, plane_cfg) {
++			n_planes++;
++			if (plane_cfg != plane_cfg2)
++				KUNIT_FAIL(test, "Unexpected plane");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_planes, 1);
+ 
+@@ -253,30 +285,39 @@ static void vkms_config_test_get_crtcs(struct kunit *test)
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+ 
+ 	KUNIT_ASSERT_EQ(test, vkms_config_get_num_crtcs(config), 0);
+-	vkms_config_for_each_crtc(config, crtc_cfg)
+-		KUNIT_FAIL(test, "Unexpected CRTC");
++	scoped_guard(rcu) {
++		vkms_config_for_each_crtc(config, crtc_cfg)
++			KUNIT_FAIL(test, "Unexpected CRTC");
++	}
+ 
+ 	crtc_cfg1 = vkms_config_create_crtc(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg1);
+ 	KUNIT_ASSERT_EQ(test, vkms_config_get_num_crtcs(config), 1);
+-	vkms_config_for_each_crtc(config, crtc_cfg) {
+-		if (crtc_cfg != crtc_cfg1)
+-			KUNIT_FAIL(test, "Unexpected CRTC");
++	scoped_guard(rcu) {
++		vkms_config_for_each_crtc(config, crtc_cfg) {
++			if (crtc_cfg != crtc_cfg1)
++				KUNIT_FAIL(test, "Unexpected CRTC");
 +		}
  	}
  
- 	return (ssize_t)count;
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index f851cef4ffa6..e73f390d9c2e 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.c
-+++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -153,12 +153,13 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
- 	return vkms_output_init(vkmsdev);
- }
+ 	crtc_cfg2 = vkms_config_create_crtc(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg2);
+ 	KUNIT_ASSERT_EQ(test, vkms_config_get_num_crtcs(config), 2);
+-	vkms_config_for_each_crtc(config, crtc_cfg) {
+-		if (crtc_cfg != crtc_cfg1 && crtc_cfg != crtc_cfg2)
+-			KUNIT_FAIL(test, "Unexpected CRTC");
++	scoped_guard(rcu) {
++		vkms_config_for_each_crtc(config, crtc_cfg) {
++			if (crtc_cfg != crtc_cfg1 && crtc_cfg != crtc_cfg2)
++				KUNIT_FAIL(test, "Unexpected CRTC");
++		}
+ 	}
  
--int vkms_create(struct vkms_config *config)
-+static int __vkms_create(struct vkms_config *config)
- {
- 	int ret;
- 	struct faux_device *fdev;
- 	struct vkms_device *vkms_device;
- 	const char *dev_name;
-+	size_t num_crtcs;
- 
- 	dev_name = vkms_config_get_device_name(config);
- 	fdev = faux_device_create(dev_name, NULL, NULL);
-@@ -192,8 +193,10 @@ int vkms_create(struct vkms_config *config)
- 	if (ret)
- 		goto out_devres;
- 
--	ret = drm_vblank_init(&vkms_device->drm,
--			      vkms_config_get_num_crtcs(config));
+-	vkms_config_destroy_crtc(config, crtc_cfg2);
 +	scoped_guard(mutex, &config->lock)
-+		num_crtcs = vkms_config_get_num_crtcs(vkms_device->config);
-+
-+	ret = drm_vblank_init(&vkms_device->drm, num_crtcs);
- 	if (ret) {
- 		DRM_ERROR("Failed to vblank\n");
- 		goto out_devres;
-@@ -217,6 +220,17 @@ int vkms_create(struct vkms_config *config)
- 	return ret;
++		vkms_config_destroy_crtc(config, crtc_cfg2);
+ 	KUNIT_ASSERT_EQ(test, vkms_config_get_num_crtcs(config), 1);
+-	vkms_config_for_each_crtc(config, crtc_cfg) {
+-		if (crtc_cfg != crtc_cfg1)
+-			KUNIT_FAIL(test, "Unexpected CRTC");
++	scoped_guard(rcu) {
++		vkms_config_for_each_crtc(config, crtc_cfg) {
++			if (crtc_cfg != crtc_cfg1)
++				KUNIT_FAIL(test, "Unexpected CRTC");
++		}
+ 	}
+ 
+ 	vkms_config_destroy(config);
+@@ -292,35 +333,44 @@ static void vkms_config_test_get_encoders(struct kunit *test)
+ 	config = vkms_config_create("test");
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+ 
+-	vkms_config_for_each_encoder(config, encoder_cfg)
+-		n_encoders++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_encoder(config, encoder_cfg)
++			n_encoders++;
++	}
+ 	KUNIT_ASSERT_EQ(test, n_encoders, 0);
+ 
+ 	encoder_cfg1 = vkms_config_create_encoder(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg1);
+-	vkms_config_for_each_encoder(config, encoder_cfg) {
+-		n_encoders++;
+-		if (encoder_cfg != encoder_cfg1)
+-			KUNIT_FAIL(test, "Unexpected encoder");
++	scoped_guard(rcu) {
++		vkms_config_for_each_encoder(config, encoder_cfg) {
++			n_encoders++;
++			if (encoder_cfg != encoder_cfg1)
++				KUNIT_FAIL(test, "Unexpected encoder");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_encoders, 1);
+ 	n_encoders = 0;
+ 
+ 	encoder_cfg2 = vkms_config_create_encoder(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg2);
+-	vkms_config_for_each_encoder(config, encoder_cfg) {
+-		n_encoders++;
+-		if (encoder_cfg != encoder_cfg1 && encoder_cfg != encoder_cfg2)
+-			KUNIT_FAIL(test, "Unexpected encoder");
++	scoped_guard(rcu) {
++		vkms_config_for_each_encoder(config, encoder_cfg) {
++			n_encoders++;
++			if (encoder_cfg != encoder_cfg1 && encoder_cfg != encoder_cfg2)
++				KUNIT_FAIL(test, "Unexpected encoder");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_encoders, 2);
+ 	n_encoders = 0;
+ 
+-	vkms_config_destroy_encoder(config, encoder_cfg2);
+-	vkms_config_for_each_encoder(config, encoder_cfg) {
+-		n_encoders++;
+-		if (encoder_cfg != encoder_cfg1)
+-			KUNIT_FAIL(test, "Unexpected encoder");
++	scoped_guard(mutex, &config->lock)
++		vkms_config_destroy_encoder(config, encoder_cfg2);
++	scoped_guard(rcu) {
++		vkms_config_for_each_encoder(config, encoder_cfg) {
++			n_encoders++;
++			if (encoder_cfg != encoder_cfg1)
++				KUNIT_FAIL(test, "Unexpected encoder");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_encoders, 1);
+ 	n_encoders = 0;
+@@ -338,36 +388,44 @@ static void vkms_config_test_get_connectors(struct kunit *test)
+ 	config = vkms_config_create("test");
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+ 
+-	vkms_config_for_each_connector(config, connector_cfg)
+-		n_connectors++;
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg)
++			n_connectors++;
++	}
+ 	KUNIT_ASSERT_EQ(test, n_connectors, 0);
+ 
+ 	connector_cfg1 = vkms_config_create_connector(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg1);
+-	vkms_config_for_each_connector(config, connector_cfg) {
+-		n_connectors++;
+-		if (connector_cfg != connector_cfg1)
+-			KUNIT_FAIL(test, "Unexpected connector");
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg) {
++			n_connectors++;
++			if (connector_cfg != connector_cfg1)
++				KUNIT_FAIL(test, "Unexpected connector");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_connectors, 1);
+ 	n_connectors = 0;
+ 
+ 	connector_cfg2 = vkms_config_create_connector(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, connector_cfg2);
+-	vkms_config_for_each_connector(config, connector_cfg) {
+-		n_connectors++;
+-		if (connector_cfg != connector_cfg1 &&
+-		    connector_cfg != connector_cfg2)
+-			KUNIT_FAIL(test, "Unexpected connector");
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg) {
++			n_connectors++;
++			if (connector_cfg != connector_cfg1 &&
++			    connector_cfg != connector_cfg2)
++				KUNIT_FAIL(test, "Unexpected connector");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_connectors, 2);
+ 	n_connectors = 0;
+ 
+ 	vkms_config_destroy_connector(connector_cfg2);
+-	vkms_config_for_each_connector(config, connector_cfg) {
+-		n_connectors++;
+-		if (connector_cfg != connector_cfg1)
+-			KUNIT_FAIL(test, "Unexpected connector");
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg) {
++			n_connectors++;
++			if (connector_cfg != connector_cfg1)
++				KUNIT_FAIL(test, "Unexpected connector");
++		}
+ 	}
+ 	KUNIT_ASSERT_EQ(test, n_connectors, 1);
+ 	n_connectors = 0;
+@@ -387,13 +445,17 @@ static void vkms_config_test_invalid_plane_number(struct kunit *test)
+ 	/* Invalid: No planes */
+ 	plane_cfg = get_first_plane(config);
+ 	vkms_config_destroy_plane(plane_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Invalid: Too many planes */
+ 	for (n = 0; n <= 32; n++)
+ 		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vkms_config_create_plane(config));
+ 
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
  }
+@@ -420,7 +482,9 @@ static void vkms_config_test_valid_plane_type(struct kunit *test)
+ 	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_OVERLAY);
+ 	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
+ 	KUNIT_EXPECT_EQ(test, err, 0);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
  
-+int vkms_create(struct vkms_config *config)
-+{
-+	scoped_guard(mutex, &config->dev_lock)
-+		return __vkms_create(config);
-+}
-+
-+int vkms_create_locked(struct vkms_config *config)
-+{
-+	return __vkms_create(config);
-+}
-+
- static int __init vkms_init(void)
- {
- 	int ret;
-@@ -245,7 +259,7 @@ static int __init vkms_init(void)
- 	return 0;
+ 	/* Invalid: Multiple primary planes */
+ 	plane_cfg = vkms_config_create_plane(config);
+@@ -435,11 +499,15 @@ static void vkms_config_test_valid_plane_type(struct kunit *test)
+ 	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
+ 	KUNIT_EXPECT_EQ(test, err, 0);
+ 
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Valid: One primary plane */
+ 	vkms_config_destroy_plane(plane_cfg);
+-	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Invalid: Multiple cursor planes */
+ 	plane_cfg = vkms_config_create_plane(config);
+@@ -454,11 +522,15 @@ static void vkms_config_test_valid_plane_type(struct kunit *test)
+ 	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
+ 	KUNIT_EXPECT_EQ(test, err, 0);
+ 
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Valid: One primary and one cursor plane */
+ 	vkms_config_destroy_plane(plane_cfg);
+-	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Invalid: Second CRTC without primary plane */
+ 	crtc_cfg = vkms_config_create_crtc(config);
+@@ -468,7 +540,9 @@ static void vkms_config_test_valid_plane_type(struct kunit *test)
+ 
+ 	err = vkms_config_encoder_attach_crtc(encoder_cfg, crtc_cfg);
+ 	KUNIT_EXPECT_EQ(test, err, 0);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Valid: Second CRTC with a primary plane */
+ 	plane_cfg = vkms_config_create_plane(config);
+@@ -476,7 +550,9 @@ static void vkms_config_test_valid_plane_type(struct kunit *test)
+ 	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_PRIMARY);
+ 	err = vkms_config_plane_attach_crtc(plane_cfg, crtc_cfg);
+ 	KUNIT_EXPECT_EQ(test, err, 0);
+-	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
  }
+@@ -495,7 +571,9 @@ static void vkms_config_test_valid_plane_possible_crtcs(struct kunit *test)
  
--void vkms_destroy(struct vkms_config *config)
-+static void __vkms_destroy(struct vkms_config *config)
- {
- 	struct faux_device *fdev;
+ 	/* Invalid: Primary plane without a possible CRTC */
+ 	vkms_config_plane_detach_crtc(plane_cfg, crtc_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
  
-@@ -264,6 +278,17 @@ void vkms_destroy(struct vkms_config *config)
- 	config->dev = NULL;
+ 	vkms_config_destroy(config);
  }
+@@ -511,14 +589,19 @@ static void vkms_config_test_invalid_crtc_number(struct kunit *test)
  
-+void vkms_destroy(struct vkms_config *config)
-+{
-+	scoped_guard(mutex, &config->dev_lock)
-+		__vkms_destroy(config);
-+}
-+
-+void vkms_destroy_locked(struct vkms_config *config)
-+{
-+	__vkms_destroy(config);
-+}
-+
- static void __exit vkms_exit(void)
- {
- 	vkms_configfs_unregister();
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 2df905159abd..a14266529526 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -294,6 +294,30 @@ int vkms_create(struct vkms_config *config);
-  */
- void vkms_destroy(struct vkms_config *config);
+ 	/* Invalid: No CRTCs */
+ 	crtc_cfg = get_first_crtc(config);
+-	vkms_config_destroy_crtc(config, crtc_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(mutex, &config->lock)
++		vkms_config_destroy_crtc(config, crtc_cfg);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
  
-+/**
-+ * vkms_create_locked() - Create a device from a configuration, dev_lock held
-+ * @config: Config used to configure the new device
-+ *
-+ * Same as vkms_create(), but the caller must hold @config->dev_lock for the
-+ * whole duration of the call. This lets configfs attribute stores serialize
-+ * their read of @config->dev against device creation, so they can never
-+ * observe @dev->enabled == true while @config->dev is still NULL.
-+ *
-+ * Returns:
-+ * 0 on success or an error.
-+ */
-+int vkms_create_locked(struct vkms_config *config);
-+
-+/**
-+ * vkms_destroy_locked() - Destroy a device, dev_lock held
-+ * @config: Config from which the device was created
-+ *
-+ * Same as vkms_destroy(), but the caller must hold @config->dev_lock for the
-+ * whole duration of the call, so that configfs attribute stores holding
-+ * @config->dev_lock cannot use a device that is being torn down.
-+ */
-+void vkms_destroy_locked(struct vkms_config *config);
-+
- /**
-  * vkms_crtc_init() - Initialize a CRTC for VKMS
-  * @dev: DRM device associated with the VKMS buffer
-diff --git a/drivers/gpu/drm/vkms/vkms_output.c b/drivers/gpu/drm/vkms/vkms_output.c
-index 982c6cd5fcc7..13e13f563e42 100644
---- a/drivers/gpu/drm/vkms/vkms_output.c
-+++ b/drivers/gpu/drm/vkms/vkms_output.c
-@@ -9,6 +9,8 @@
- int vkms_output_init(struct vkms_device *vkmsdev)
- {
- 	struct drm_device *dev = &vkmsdev->drm;
-+	/* vkms_device::config is const, but the lock must be taken non-const */
-+	struct vkms_config *config = (struct vkms_config *)vkmsdev->config;
- 	struct vkms_config_plane *plane_cfg;
- 	struct vkms_config_crtc *crtc_cfg;
- 	struct vkms_config_encoder *encoder_cfg;
-@@ -16,104 +18,106 @@ int vkms_output_init(struct vkms_device *vkmsdev)
- 	int ret;
- 	int writeback;
+ 	/* Invalid: Too many CRTCs */
+ 	for (n = 0; n <= 32; n++)
+ 		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vkms_config_create_crtc(config));
  
--	if (!vkms_config_is_valid(vkmsdev->config))
--		return -EINVAL;
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -534,14 +617,19 @@ static void vkms_config_test_invalid_encoder_number(struct kunit *test)
+ 
+ 	/* Invalid: No encoders */
+ 	encoder_cfg = get_first_encoder(config);
+-	vkms_config_destroy_encoder(config, encoder_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(mutex, &config->lock)
++		vkms_config_destroy_encoder(config, encoder_cfg);
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Invalid: Too many encoders */
+ 	for (n = 0; n <= 32; n++)
+ 		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vkms_config_create_encoder(config));
+ 
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -562,7 +650,9 @@ static void vkms_config_test_valid_encoder_possible_crtcs(struct kunit *test)
+ 	/* Invalid: Encoder without a possible CRTC */
+ 	encoder_cfg = vkms_config_create_encoder(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, encoder_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Valid: Second CRTC with shared encoder */
+ 	crtc_cfg2 = vkms_config_create_crtc(config);
+@@ -580,16 +670,24 @@ static void vkms_config_test_valid_encoder_possible_crtcs(struct kunit *test)
+ 	err = vkms_config_encoder_attach_crtc(encoder_cfg, crtc_cfg2);
+ 	KUNIT_EXPECT_EQ(test, err, 0);
+ 
+-	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Invalid: Second CRTC without encoders */
+ 	vkms_config_encoder_detach_crtc(encoder_cfg, crtc_cfg2);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Valid: First CRTC with 2 possible encoder */
+-	vkms_config_destroy_plane(plane_cfg);
+-	vkms_config_destroy_crtc(config, crtc_cfg2);
+-	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
 +	scoped_guard(mutex, &config->lock) {
-+		if (!vkms_config_is_valid(vkmsdev->config))
-+			return -EINVAL;
++		vkms_config_destroy_plane(plane_cfg);
++		vkms_config_destroy_crtc(config, crtc_cfg2);
++	}
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -606,13 +704,17 @@ static void vkms_config_test_invalid_connector_number(struct kunit *test)
+ 	/* Invalid: No connectors */
+ 	connector_cfg = get_first_connector(config);
+ 	vkms_config_destroy_connector(connector_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	/* Invalid: Too many connectors */
+ 	for (n = 0; n <= 32; n++)
+ 		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vkms_config_create_connector(config));
+ 
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -631,7 +733,9 @@ static void vkms_config_test_valid_connector_possible_encoders(struct kunit *tes
+ 
+ 	/* Invalid: Connector without a possible encoder */
+ 	vkms_config_connector_detach_encoder(connector_cfg, encoder_cfg);
+-	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	scoped_guard(rcu) {
++		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+@@ -716,42 +820,45 @@ static void vkms_config_test_plane_attach_crtc(struct kunit *test)
+ 	crtc_cfg = vkms_config_create_crtc(config);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_cfg);
+ 
+-	/* No primary or cursor planes */
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_primary_plane(config, crtc_cfg));
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
+-
+-	/* Overlay plane, but no primary or cursor planes */
+-	err = vkms_config_plane_attach_crtc(overlay_cfg, crtc_cfg);
+-	KUNIT_EXPECT_EQ(test, err, 0);
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_primary_plane(config, crtc_cfg));
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
+-
+-	/* Primary plane, attaching it twice must fail */
+-	err = vkms_config_plane_attach_crtc(primary_cfg, crtc_cfg);
+-	KUNIT_EXPECT_EQ(test, err, 0);
+-	err = vkms_config_plane_attach_crtc(primary_cfg, crtc_cfg);
+-	KUNIT_EXPECT_NE(test, err, 0);
+-	KUNIT_EXPECT_PTR_EQ(test,
+-			    vkms_config_crtc_primary_plane(config, crtc_cfg),
+-			    primary_cfg);
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
+-
+-	/* Primary and cursor planes */
+-	err = vkms_config_plane_attach_crtc(cursor_cfg, crtc_cfg);
+-	KUNIT_EXPECT_EQ(test, err, 0);
+-	KUNIT_EXPECT_PTR_EQ(test,
+-			    vkms_config_crtc_primary_plane(config, crtc_cfg),
+-			    primary_cfg);
+-	KUNIT_EXPECT_PTR_EQ(test,
+-			    vkms_config_crtc_cursor_plane(config, crtc_cfg),
+-			    cursor_cfg);
+-
+-	/* Detach primary and destroy cursor plane */
+-	vkms_config_plane_detach_crtc(overlay_cfg, crtc_cfg);
+-	vkms_config_plane_detach_crtc(primary_cfg, crtc_cfg);
+-	vkms_config_destroy_plane(cursor_cfg);
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_primary_plane(config, crtc_cfg));
+-	KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
++	/* The helpers below walk the RCU-protected plane list: hold config->lock */
++	scoped_guard(mutex, &config->lock) {
++		/* No primary or cursor planes */
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_primary_plane(config, crtc_cfg));
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
++
++		/* Overlay plane, but no primary or cursor planes */
++		err = vkms_config_plane_attach_crtc(overlay_cfg, crtc_cfg);
++		KUNIT_EXPECT_EQ(test, err, 0);
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_primary_plane(config, crtc_cfg));
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
++
++		/* Primary plane, attaching it twice must fail */
++		err = vkms_config_plane_attach_crtc(primary_cfg, crtc_cfg);
++		KUNIT_EXPECT_EQ(test, err, 0);
++		err = vkms_config_plane_attach_crtc(primary_cfg, crtc_cfg);
++		KUNIT_EXPECT_NE(test, err, 0);
++		KUNIT_EXPECT_PTR_EQ(test,
++				    vkms_config_crtc_primary_plane(config, crtc_cfg),
++				    primary_cfg);
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
++
++		/* Primary and cursor planes */
++		err = vkms_config_plane_attach_crtc(cursor_cfg, crtc_cfg);
++		KUNIT_EXPECT_EQ(test, err, 0);
++		KUNIT_EXPECT_PTR_EQ(test,
++				    vkms_config_crtc_primary_plane(config, crtc_cfg),
++				    primary_cfg);
++		KUNIT_EXPECT_PTR_EQ(test,
++				    vkms_config_crtc_cursor_plane(config, crtc_cfg),
++				    cursor_cfg);
++
++		/* Detach primary and destroy cursor plane */
++		vkms_config_plane_detach_crtc(overlay_cfg, crtc_cfg);
++		vkms_config_plane_detach_crtc(primary_cfg, crtc_cfg);
++		vkms_config_destroy_plane(cursor_cfg);
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_primary_plane(config, crtc_cfg));
++		KUNIT_EXPECT_NULL(test, vkms_config_crtc_cursor_plane(config, crtc_cfg));
++	}
+ 
+ 	vkms_config_destroy(config);
+ }
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index cf24a76e3e11..31671dc09223 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -120,17 +120,19 @@ void vkms_config_destroy(struct vkms_config *config)
+ 	struct vkms_config_encoder *encoder_cfg, *encoder_tmp;
+ 	struct vkms_config_connector *connector_cfg, *connector_tmp;
+ 
+-	list_for_each_entry_safe(plane_cfg, plane_tmp, &config->planes, link)
+-		vkms_config_destroy_plane(plane_cfg);
++	scoped_guard(mutex, &config->lock) {
++		list_for_each_entry_safe(plane_cfg, plane_tmp, &config->planes, link)
++			vkms_config_destroy_plane(plane_cfg);
+ 
+-	list_for_each_entry_safe(crtc_cfg, crtc_tmp, &config->crtcs, link)
+-		vkms_config_destroy_crtc(config, crtc_cfg);
++		list_for_each_entry_safe(crtc_cfg, crtc_tmp, &config->crtcs, link)
++			vkms_config_destroy_crtc(config, crtc_cfg);
+ 
+-	list_for_each_entry_safe(encoder_cfg, encoder_tmp, &config->encoders, link)
+-		vkms_config_destroy_encoder(config, encoder_cfg);
++		list_for_each_entry_safe(encoder_cfg, encoder_tmp, &config->encoders, link)
++			vkms_config_destroy_encoder(config, encoder_cfg);
+ 
+-	list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link)
+-		vkms_config_destroy_connector(connector_cfg);
++		list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link)
++			vkms_config_destroy_connector(connector_cfg);
++	}
+ 
+ 	mutex_destroy(&config->lock);
+ 	mutex_destroy(&config->dev_lock);
+@@ -352,28 +354,30 @@ static int vkms_config_show(struct seq_file *m, void *data)
+ 	struct vkms_config_encoder *encoder_cfg;
+ 	struct vkms_config_connector *connector_cfg;
+ 
+-	dev_name = vkms_config_get_device_name((struct vkms_config *)vkmsdev->config);
+-	seq_printf(m, "dev_name=%s\n", dev_name);
++	scoped_guard(rcu) {
++		dev_name = vkms_config_get_device_name((struct vkms_config *)vkmsdev->config);
++		seq_printf(m, "dev_name=%s\n", dev_name);
  
 -	vkms_config_for_each_plane(vkmsdev->config, plane_cfg) {
--		plane_cfg->plane = vkms_plane_init(vkmsdev, plane_cfg);
--		if (IS_ERR(plane_cfg->plane)) {
--			DRM_DEV_ERROR(dev->dev, "Failed to init vkms plane\n");
--			return PTR_ERR(plane_cfg->plane);
-+		vkms_config_for_each_plane(vkmsdev->config, plane_cfg) {
-+			plane_cfg->plane = vkms_plane_init(vkmsdev, plane_cfg);
-+			if (IS_ERR(plane_cfg->plane)) {
-+				DRM_DEV_ERROR(dev->dev, "Failed to init vkms plane\n");
-+				return PTR_ERR(plane_cfg->plane);
-+			}
- 		}
+-		seq_puts(m, "plane:\n");
+-		seq_printf(m, "\ttype=%s\n",
+-			   drm_get_plane_type_name(vkms_config_plane_get_type(plane_cfg)));
 -	}
++		vkms_config_for_each_plane(vkmsdev->config, plane_cfg) {
++			seq_puts(m, "plane:\n");
++			seq_printf(m, "\ttype=%s\n",
++				   drm_get_plane_type_name(vkms_config_plane_get_type(plane_cfg)));
++		}
  
 -	vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
--		struct vkms_config_plane *primary, *cursor;
+-		seq_puts(m, "crtc:\n");
+-		seq_printf(m, "\twriteback=%s\n",
+-			   str_enabled_disabled(vkms_config_crtc_get_writeback(crtc_cfg)));
+-	}
 +		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
-+			struct vkms_config_plane *primary, *cursor;
++			seq_puts(m, "crtc:\n");
++			seq_printf(m, "\twriteback=%s\n",
++				   str_enabled_disabled(vkms_config_crtc_get_writeback(crtc_cfg)));
++		}
  
--		primary = vkms_config_crtc_primary_plane(vkmsdev->config, crtc_cfg);
--		cursor = vkms_config_crtc_cursor_plane(vkmsdev->config, crtc_cfg);
-+			primary = vkms_config_crtc_primary_plane(vkmsdev->config, crtc_cfg);
-+			cursor = vkms_config_crtc_cursor_plane(vkmsdev->config, crtc_cfg);
- 
--		crtc_cfg->crtc = vkms_crtc_init(dev, &primary->plane->base,
--						cursor ? &cursor->plane->base : NULL);
--		if (IS_ERR(crtc_cfg->crtc)) {
--			DRM_ERROR("Failed to allocate CRTC\n");
--			return PTR_ERR(crtc_cfg->crtc);
--		}
-+			crtc_cfg->crtc = vkms_crtc_init(dev, &primary->plane->base,
-+							cursor ? &cursor->plane->base : NULL);
-+			if (IS_ERR(crtc_cfg->crtc)) {
-+				DRM_ERROR("Failed to allocate CRTC\n");
-+				return PTR_ERR(crtc_cfg->crtc);
-+			}
- 
--		/* Initialize the writeback component */
--		if (vkms_config_crtc_get_writeback(crtc_cfg)) {
--			writeback = vkms_enable_writeback_connector(vkmsdev, crtc_cfg->crtc);
--			if (writeback)
--				DRM_ERROR("Failed to init writeback connector\n");
-+			/* Initialize the writeback component */
-+			if (vkms_config_crtc_get_writeback(crtc_cfg)) {
-+				writeback = vkms_enable_writeback_connector(vkmsdev, crtc_cfg->crtc);
-+				if (writeback)
-+					DRM_ERROR("Failed to init writeback connector\n");
-+			}
- 		}
--	}
- 
--	vkms_config_for_each_plane(vkmsdev->config, plane_cfg) {
--		struct vkms_config_crtc *possible_crtc;
--		unsigned long idx = 0;
-+		vkms_config_for_each_plane(vkmsdev->config, plane_cfg) {
-+			struct vkms_config_crtc *possible_crtc;
-+			unsigned long idx = 0;
- 
--		vkms_config_plane_for_each_possible_crtc(plane_cfg, idx, possible_crtc) {
--			plane_cfg->plane->base.possible_crtcs |=
--				drm_crtc_mask(&possible_crtc->crtc->crtc);
-+			vkms_config_plane_for_each_possible_crtc(plane_cfg, idx, possible_crtc) {
-+				plane_cfg->plane->base.possible_crtcs |=
-+					drm_crtc_mask(&possible_crtc->crtc->crtc);
-+			}
- 		}
--	}
- 
--	vkms_config_for_each_encoder(vkmsdev->config, encoder_cfg) {
--		struct vkms_config_crtc *possible_crtc;
--		unsigned long idx = 0;
-+		vkms_config_for_each_encoder(vkmsdev->config, encoder_cfg) {
-+			struct vkms_config_crtc *possible_crtc;
-+			unsigned long idx = 0;
- 
--		encoder_cfg->encoder = drmm_kzalloc(dev, sizeof(*encoder_cfg->encoder), GFP_KERNEL);
--		if (!encoder_cfg->encoder) {
--			DRM_ERROR("Failed to allocate encoder\n");
--			return -ENOMEM;
--		}
--		ret = drmm_encoder_init(dev, encoder_cfg->encoder, NULL,
--					DRM_MODE_ENCODER_VIRTUAL, NULL);
--		if (ret) {
--			DRM_ERROR("Failed to init encoder\n");
--			return ret;
--		}
-+			encoder_cfg->encoder = drmm_kzalloc(dev, sizeof(*encoder_cfg->encoder), GFP_KERNEL);
-+			if (!encoder_cfg->encoder) {
-+				DRM_ERROR("Failed to allocate encoder\n");
-+				return -ENOMEM;
-+			}
-+			ret = drmm_encoder_init(dev, encoder_cfg->encoder, NULL,
-+						DRM_MODE_ENCODER_VIRTUAL, NULL);
-+			if (ret) {
-+				DRM_ERROR("Failed to init encoder\n");
-+				return ret;
-+			}
- 
--		encoder_cfg->encoder->possible_clones |=
--			drm_encoder_mask(encoder_cfg->encoder);
-+			encoder_cfg->encoder->possible_clones |=
-+				drm_encoder_mask(encoder_cfg->encoder);
- 
--		vkms_config_encoder_for_each_possible_crtc(encoder_cfg, idx, possible_crtc) {
--			encoder_cfg->encoder->possible_crtcs |=
--				drm_crtc_mask(&possible_crtc->crtc->crtc);
-+			vkms_config_encoder_for_each_possible_crtc(encoder_cfg, idx, possible_crtc) {
-+				encoder_cfg->encoder->possible_crtcs |=
-+					drm_crtc_mask(&possible_crtc->crtc->crtc);
- 
--			if (vkms_config_crtc_get_writeback(possible_crtc)) {
--				struct drm_encoder *wb_encoder =
--					&possible_crtc->crtc->wb_encoder;
-+				if (vkms_config_crtc_get_writeback(possible_crtc)) {
-+					struct drm_encoder *wb_encoder =
-+						&possible_crtc->crtc->wb_encoder;
- 
--				encoder_cfg->encoder->possible_clones |=
--					drm_encoder_mask(wb_encoder);
--				wb_encoder->possible_clones |=
--					drm_encoder_mask(encoder_cfg->encoder);
-+					encoder_cfg->encoder->possible_clones |=
-+						drm_encoder_mask(wb_encoder);
-+					wb_encoder->possible_clones |=
-+						drm_encoder_mask(encoder_cfg->encoder);
-+				}
- 			}
- 		}
--	}
+-	vkms_config_for_each_encoder(vkmsdev->config, encoder_cfg)
+-		seq_puts(m, "encoder\n");
++		vkms_config_for_each_encoder(vkmsdev->config, encoder_cfg)
++			seq_puts(m, "encoder\n");
  
 -	vkms_config_for_each_connector(vkmsdev->config, connector_cfg) {
--		struct vkms_config_encoder *possible_encoder;
--		unsigned long idx = 0;
+-		seq_puts(m, "connector:\n");
+-		seq_printf(m, "\tstatus=%s\n",
+-			   drm_get_connector_status_name(vkms_config_connector_get_status(connector_cfg)));
 +		vkms_config_for_each_connector(vkmsdev->config, connector_cfg) {
-+			struct vkms_config_encoder *possible_encoder;
-+			unsigned long idx = 0;
++			seq_puts(m, "connector:\n");
++			seq_printf(m, "\tstatus=%s\n",
++				   drm_get_connector_status_name(vkms_config_connector_get_status(connector_cfg)));
++		}
+ 	}
  
--		connector_cfg->connector = vkms_connector_init(vkmsdev);
--		if (IS_ERR(connector_cfg->connector)) {
--			DRM_ERROR("Failed to init connector\n");
--			return PTR_ERR(connector_cfg->connector);
--		}
-+			connector_cfg->connector = vkms_connector_init(vkmsdev);
-+			if (IS_ERR(connector_cfg->connector)) {
-+				DRM_ERROR("Failed to init connector\n");
-+				return PTR_ERR(connector_cfg->connector);
-+			}
+ 	return 0;
+@@ -405,7 +409,7 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
+ 	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_OVERLAY);
+ 	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
  
--		vkms_config_connector_for_each_possible_encoder(connector_cfg,
--								idx,
--								possible_encoder) {
--			ret = drm_connector_attach_encoder(&connector_cfg->connector->base,
--							   possible_encoder->encoder);
--			if (ret) {
--				DRM_ERROR("Failed to attach connector to encoder\n");
--				return ret;
-+			vkms_config_connector_for_each_possible_encoder(connector_cfg,
-+									idx,
-+									possible_encoder) {
-+				ret = drm_connector_attach_encoder(&connector_cfg->connector->base,
-+								   possible_encoder->encoder);
-+				if (ret) {
-+					DRM_ERROR("Failed to attach connector to encoder\n");
-+					return ret;
-+				}
- 			}
- 		}
--	}
+-	list_add_tail(&plane_cfg->link, &config->planes);
++	list_add_tail_rcu(&plane_cfg->link, &config->planes);
  
--	return drm_mode_config_create_initial_state(dev);
-+		return drm_mode_config_create_initial_state(dev);
-+	}
+ 	return plane_cfg;
+ 
+@@ -417,8 +421,8 @@ EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_plane);
+ void vkms_config_destroy_plane(struct vkms_config_plane *plane_cfg)
+ {
+ 	xa_destroy(&plane_cfg->possible_crtcs);
+-	list_del(&plane_cfg->link);
+-	kfree(plane_cfg);
++	list_del_rcu(&plane_cfg->link);
++	kfree_rcu(plane_cfg, rcu);
  }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_plane);
+ 
+@@ -466,7 +470,7 @@ struct vkms_config_crtc *vkms_config_create_crtc(struct vkms_config *config)
+ 	crtc_cfg->config = config;
+ 	vkms_config_crtc_set_writeback(crtc_cfg, false);
+ 
+-	list_add_tail(&crtc_cfg->link, &config->crtcs);
++	list_add_tail_rcu(&crtc_cfg->link, &config->crtcs);
+ 
+ 	return crtc_cfg;
+ }
+@@ -484,8 +488,8 @@ void vkms_config_destroy_crtc(struct vkms_config *config,
+ 	vkms_config_for_each_encoder(config, encoder_cfg)
+ 		vkms_config_encoder_detach_crtc(encoder_cfg, crtc_cfg);
+ 
+-	list_del(&crtc_cfg->link);
+-	kfree(crtc_cfg);
++	list_del_rcu(&crtc_cfg->link);
++	kfree_rcu(crtc_cfg, rcu);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_crtc);
+ 
+@@ -545,7 +549,7 @@ struct vkms_config_encoder *vkms_config_create_encoder(struct vkms_config *confi
+ 	encoder_cfg->config = config;
+ 	xa_init_flags(&encoder_cfg->possible_crtcs, XA_FLAGS_ALLOC);
+ 
+-	list_add_tail(&encoder_cfg->link, &config->encoders);
++	list_add_tail_rcu(&encoder_cfg->link, &config->encoders);
+ 
+ 	return encoder_cfg;
+ }
+@@ -560,8 +564,8 @@ void vkms_config_destroy_encoder(struct vkms_config *config,
+ 		vkms_config_connector_detach_encoder(connector_cfg, encoder_cfg);
+ 
+ 	xa_destroy(&encoder_cfg->possible_crtcs);
+-	list_del(&encoder_cfg->link);
+-	kfree(encoder_cfg);
++	list_del_rcu(&encoder_cfg->link);
++	kfree_rcu(encoder_cfg, rcu);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_encoder);
+ 
+@@ -610,7 +614,7 @@ struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *c
+ 	connector_cfg->status = connector_status_connected;
+ 	xa_init_flags(&connector_cfg->possible_encoders, XA_FLAGS_ALLOC);
+ 
+-	list_add_tail(&connector_cfg->link, &config->connectors);
++	list_add_tail_rcu(&connector_cfg->link, &config->connectors);
+ 
+ 	return connector_cfg;
+ }
+@@ -619,8 +623,8 @@ EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_connector);
+ void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
+ {
+ 	xa_destroy(&connector_cfg->possible_encoders);
+-	list_del(&connector_cfg->link);
+-	kfree(connector_cfg);
++	list_del_rcu(&connector_cfg->link);
++	kfree_rcu(connector_cfg, rcu);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_connector);
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index 170a6c22a255..bd74a8e27917 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -4,6 +4,7 @@
+ #define _VKMS_CONFIG_H_
+ 
+ #include <linux/list.h>
++#include <linux/rculist.h>
+ #include <linux/mutex.h>
+ #include <linux/types.h>
+ #include <linux/xarray.h>
+@@ -41,6 +42,7 @@ struct vkms_config {
+  * struct vkms_config_plane
+  *
+  * @link: Link to the others planes in vkms_config
++ * @rcu: RCU head for deferred freeing of this object
+  * @config: The vkms_config this plane belongs to
+  * @type: Type of the plane. The creator of configuration needs to ensures that
+  *        at least one primary plane is present.
+@@ -52,6 +54,7 @@ struct vkms_config {
+  */
+ struct vkms_config_plane {
+ 	struct list_head link;
++	struct rcu_head rcu;
+ 	struct vkms_config *config;
+ 
+ 	enum drm_plane_type type;
+@@ -66,6 +69,7 @@ struct vkms_config_plane {
+  * struct vkms_config_crtc
+  *
+  * @link: Link to the others CRTCs in vkms_config
++ * @rcu: RCU head for deferred freeing of this object
+  * @config: The vkms_config this CRTC belongs to
+  * @writeback: If true, a writeback buffer can be attached to the CRTC
+  * @crtc: Internal usage. This pointer should never be considered as valid.
+@@ -75,6 +79,7 @@ struct vkms_config_plane {
+  */
+ struct vkms_config_crtc {
+ 	struct list_head link;
++	struct rcu_head rcu;
+ 	struct vkms_config *config;
+ 
+ 	bool writeback;
+@@ -87,6 +92,7 @@ struct vkms_config_crtc {
+  * struct vkms_config_encoder
+  *
+  * @link: Link to the others encoders in vkms_config
++ * @rcu: RCU head for deferred freeing of this object
+  * @config: The vkms_config this CRTC belongs to
+  * @possible_crtcs: Array of CRTCs that can be used with this encoder
+  * @encoder: Internal usage. This pointer should never be considered as valid.
+@@ -96,6 +102,7 @@ struct vkms_config_crtc {
+  */
+ struct vkms_config_encoder {
+ 	struct list_head link;
++	struct rcu_head rcu;
+ 	struct vkms_config *config;
+ 
+ 	struct xarray possible_crtcs;
+@@ -108,6 +115,7 @@ struct vkms_config_encoder {
+  * struct vkms_config_connector
+  *
+  * @link: Link to the others connector in vkms_config
++ * @rcu: RCU head for deferred freeing of this object
+  * @config: The vkms_config this connector belongs to
+  * @status: Status (connected, disconnected...) of the connector
+  * @possible_encoders: Array of encoders that can be used with this connector
+@@ -118,6 +126,7 @@ struct vkms_config_encoder {
+  */
+ struct vkms_config_connector {
+ 	struct list_head link;
++	struct rcu_head rcu;
+ 	struct vkms_config *config;
+ 
+ 	enum drm_connector_status status;
+@@ -133,7 +142,8 @@ struct vkms_config_connector {
+  * @plane_cfg: &struct vkms_config_plane pointer used as cursor
+  */
+ #define vkms_config_for_each_plane(config, plane_cfg) \
+-	list_for_each_entry((plane_cfg), &(config)->planes, link)
++	list_for_each_entry_rcu((plane_cfg), &(config)->planes, link, \
++				      lockdep_is_held(&(config)->lock))
+ 
+ /**
+  * vkms_config_for_each_crtc - Iterate over the vkms_config CRTCs
+@@ -141,7 +151,8 @@ struct vkms_config_connector {
+  * @crtc_cfg: &struct vkms_config_crtc pointer used as cursor
+  */
+ #define vkms_config_for_each_crtc(config, crtc_cfg) \
+-	list_for_each_entry((crtc_cfg), &(config)->crtcs, link)
++	list_for_each_entry_rcu((crtc_cfg), &(config)->crtcs, link, \
++				      lockdep_is_held(&(config)->lock))
+ 
+ /**
+  * vkms_config_for_each_encoder - Iterate over the vkms_config encoders
+@@ -149,7 +160,8 @@ struct vkms_config_connector {
+  * @encoder_cfg: &struct vkms_config_encoder pointer used as cursor
+  */
+ #define vkms_config_for_each_encoder(config, encoder_cfg) \
+-	list_for_each_entry((encoder_cfg), &(config)->encoders, link)
++	list_for_each_entry_rcu((encoder_cfg), &(config)->encoders, link, \
++				      lockdep_is_held(&(config)->lock))
+ 
+ /**
+  * vkms_config_for_each_connector - Iterate over the vkms_config connectors
+@@ -157,7 +169,8 @@ struct vkms_config_connector {
+  * @connector_cfg: &struct vkms_config_connector pointer used as cursor
+  */
+ #define vkms_config_for_each_connector(config, connector_cfg) \
+-	list_for_each_entry((connector_cfg), &(config)->connectors, link)
++	list_for_each_entry_rcu((connector_cfg), &(config)->connectors, link, \
++				      lockdep_is_held(&(config)->lock))
+ 
+ /**
+  * vkms_config_plane_for_each_possible_crtc - Iterate over the vkms_config_plane
+diff --git a/drivers/gpu/drm/vkms/vkms_connector.c b/drivers/gpu/drm/vkms/vkms_connector.c
+index 57138027966f..080a0240d5e9 100644
+--- a/drivers/gpu/drm/vkms/vkms_connector.c
++++ b/drivers/gpu/drm/vkms/vkms_connector.c
+@@ -27,8 +27,10 @@ static enum drm_connector_status vkms_connector_detect(struct drm_connector *con
+ 	status = connector->status;
+ 
+ 	vkms_config_for_each_connector(vkmsdev->config, connector_cfg) {
+-		if (connector_cfg->connector == vkms_connector)
+-			status = vkms_config_connector_get_status(connector_cfg);
++		if (connector_cfg->connector == vkms_connector) {
++			scoped_guard(mutex, &vkmsdev->config->lock)
++				status = vkms_config_connector_get_status(connector_cfg);
++		}
+ 	}
+ 
+ 	return status;
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+index e73f390d9c2e..d25fb0d63bbf 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.c
++++ b/drivers/gpu/drm/vkms/vkms_drv.c
+@@ -298,6 +298,7 @@ static void __exit vkms_exit(void)
+ 
+ 	vkms_destroy(default_config);
+ 	vkms_config_destroy(default_config);
++	rcu_barrier();
+ }
+ 
+ module_init(vkms_init);
 
 -- 
 2.56.0
