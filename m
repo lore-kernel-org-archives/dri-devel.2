@@ -2,39 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A93606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF152606A32E
 	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhWgyG7m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwspsB5p
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E04FA112A1C;
-	Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B24D6113393
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 319951133C6;
+	Fri, 18 Dec 2026 08:43:31 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A3155112A1C
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 22C10605D2;
- Fri, 18 Dec 2026 08:43:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 488561F000DA;
- Fri, 18 Dec 2026 08:43:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 84B9245479;
+ Fri, 18 Dec 2026 08:43:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89D11F000D9;
+ Fri, 18 Dec 2026 08:43:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583397;
- bh=IEyvbZWTocMyV7Q5dE1jWAy9djDvtJN+4VW3oh+yBAY=;
+ s=k20260515; t=1797583385;
+ bh=bxFlCzoccI5t5W6rAQ0yHTdzqJy60nCA11A+fJd3JrY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=NhWgyG7mVRQ8aXePBmRzPiORn1zCJxuWi2SknV5eadtlnmojmKLFtH/50th4w7X3r
- c+Z1htq4dEwNMWoRpJVg41MAQpUuxohs/X5abiZLd0CzoPFknFSwTezT8d0aNRFgzD
- Qz4qvsLdI9riaiX/qMKFJtqa8OGfenCGplTKkobDswcElfqb7akcA9hZynzH8ZrP4C
- BPXLbLSgRnEN+9yRhP40i2hoXSz82Zo9MD+8DRPAVgPdOKEL31KLd7p93q1cAMOSw5
- vmpMzL7g/9bRxqSXREYUPOUiJI2DvjHjSez1RKX17DUREe+eDuBVpJxmC6Hj9046Lc
- XaueY063mlT3A==
+ b=bwspsB5pOTIvKW+Z2/hZorSI+L1XLPsie0P7z1Wg5PDFzDpehHAat5f8qVPYWAWKs
+ p1txo/sRh501yM3tmqBGZjjnHdc2J7Pe+/zPZXzQDlDbOgPcXZwpddSmGMpOvTsVn1
+ Njix+4uuEcsqZN6+cby+KpdIisftmODM7x0QVDd7Q1tK3xGf78rMdH6fMueiW+sPBe
+ 3FeVYT+w6Oa/9OT9d0VvtZJiO6CWCkvElQU+p3FsJlpObVRD1xYSrB4aGQbESscXGm
+ iQnU5N93lyDco14JFidsvgLPaY27OujOwWi2w5aT+Biy4AO2kBXH0GUGzkE31RxydX
+ nK8wZ+OtyQzPQ==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:42:03 +0100
-Subject: [PATCH v12 20/29] drm/tidss: dispc: Add hardware state readout helpers
+Date: Fri, 18 Dec 2026 09:41:59 +0100
+Subject: [PATCH v12 16/29] drm/bridge: display-connector: Implement readout
+ support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-20-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-16-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -48,12 +49,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=19801; i=mripard@kernel.org;
- h=from:subject:message-id; bh=qsP6e7H6UWjotlYndnogv50cDoH8ia1Gx+VheHmVkG4=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH+8vM3UX4/lmd+VhgNXytfOOv3Z3sPy+U/XCZparD
- 92rFA/2dkxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJlH5hbPh5ZfeS3Dk/b7s0
- mUlufnl3/veIxzuN/NflX1sizLbIXdqmI37JtrRk1+MLIpOyv00o3cfYMH3ByeNJD/5Nun4uRmt
- FsKPI4hk7OcT+lx7L+MVx9uGvunBr8+CDSi1VPvzPFfsVjJmNAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5230; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=UNIXZlNCeReRX8Zsj9MuNwThQv5JhdCD7kr4m3a6Puc=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH+9mzBHRDIgQLCpd//TLHJ7FVpwKTYqXpntXF1n5f
+ xR/tPFdx1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZhI70/Ghrk79s4+UxSxXCBd
+ kn3N3/UxF1eoTjytmiKr9m1Oq7fliuK3xfnLPiWwlU/re5Xx/P2XnYw1XP3tvwSnR3m6lvx/x/W
+ hOjNH7PZs3uP2C/3O6LpYhtz6lbOrPTPxzr+KwIkM4bx7E04AAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -74,569 +75,135 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The state readout of the tidss CRTCs, planes and OLDI transmitters has
-to decode what the firmware programmed in the DISPC registers back into
-KMS state. However, the driver only has helpers to program those
-registers.
+The display-connector bridge is the last bridge in the chain on
+platforms using drm_bridge_connector, and is responsible for the
+physical connector interface.
 
-Add helpers to read out the video ports: whether one is enabled, its
-display mode, its bus format and its bus flags. The timing registers
-don't hold the refresh rate, so dispc_vp_readout_mode() derives it from
-the video port clock rate with
-drm_atomic_helper_sro_find_refresh_rate_with_tolerance(), and fails
-if the rate isn't within 5% of a standard one, like
-dispc_vp_set_clk_rate(). The bus format is decoded from the DATALINES
-field, along with the OLDI mapping on the AM65x video ports that drive
-an OLDI transmitter.
+Implement the atomic_sro_readout_state hook and wire up the default
+drm_atomic_helper_bridge_compare_state() as the compare hook.
 
-Add helpers to read out the planes: whether one is enabled, the video
-port, overlay layer and position it is routed to with
-dispc_ovr_get_plane(), its picture and output sizes, its format, global
-alpha and blend mode, its pixel and row increments, and the DMA address
-it fetches from.
-
-dispc_vp_init() also disables DPIENABLE for every video port, which
-would shut down a pipeline the firmware left running. Skip the ones
-that are enabled, so that their output keeps running until it is read
-out.
-
-Finally, split dispc_vp_set_dpi_output() out of dispc_vp_setup(), so
-that the CRTC can record the DPI output state of a video port it takes
-over without going through a full setup.
-
+Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tidss/tidss_dispc.c | 356 +++++++++++++++++++++++++++++++++++-
- drivers/gpu/drm/tidss/tidss_dispc.h |  23 +++
- 2 files changed, 375 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/bridge/display-connector.c | 78 ++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
-index 36aeab0b1789..da580537a3f5 100644
---- a/drivers/gpu/drm/tidss/tidss_dispc.c
-+++ b/drivers/gpu/drm/tidss/tidss_dispc.c
-@@ -18,10 +18,11 @@
+diff --git a/drivers/gpu/drm/bridge/display-connector.c b/drivers/gpu/drm/bridge/display-connector.c
+index eb3412ec30a0..e23d069eca55 100644
+--- a/drivers/gpu/drm/bridge/display-connector.c
++++ b/drivers/gpu/drm/bridge/display-connector.c
+@@ -12,11 +12,14 @@
  #include <linux/of.h>
  #include <linux/platform_device.h>
- #include <linux/regmap.h>
- #include <linux/sys_soc.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/workqueue.h>
  
++#include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
++#include <drm/drm_atomic_state_readout.h>
 +#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_blend.h>
- #include <drm/drm_fourcc.h>
- #include <drm/drm_fb_dma_helper.h>
- #include <drm/drm_framebuffer.h>
- #include <drm/drm_gem_dma_helper.h>
-@@ -1148,10 +1149,16 @@ void dispc_vp_enable(struct dispc_device *dispc, u32 hw_videoport)
- {
- 	VP_REG_FLD_MOD(dispc, hw_videoport, DISPC_VP_CONTROL, 1,
- 		       DISPC_VP_CONTROL_ENABLE_MASK);
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_edid.h>
+ 
+ struct display_connector {
+ 	struct drm_bridge	bridge;
+@@ -211,10 +214,83 @@ static u32 *display_connector_get_input_bus_fmts(struct drm_bridge *bridge,
+ 	return prev_bridge->funcs->atomic_get_input_bus_fmts(prev_bridge, prev_bridge_state,
+ 							     crtc_state, conn_state, output_fmt,
+ 							     num_input_fmts);
  }
  
-+bool dispc_vp_is_enabled(struct dispc_device *dispc, u32 hw_videoport)
++/*
++ * Reconstruct the bridge bus configuration from the previous bridge's
++ * readout state and the connector's display_info.
++ *
++ * During normal atomic check, drm_atomic_bridge_chain_select_bus_fmts()
++ * and drm_atomic_bridge_propagate_bus_flags() walk the bridge chain to
++ * negotiate formats and propagate flags. During SRO readout, those
++ * functions do not run, so each bridge must reconstruct its own state.
++ *
++ * The SRO infrastructure traverses bridges from first to last, so the
++ * previous bridge's state is already available. The input bus format
++ * is taken from the previous bridge's output. The output
++ * bus format comes from the connector's display_info, since this bridge
++ * is the last in the chain and acts as a passthrough to the connector.
++ * Bus flags are also taken from display_info, matching the default
++ * propagation behavior of drm_atomic_bridge_propagate_bus_flags().
++ */
++static int
++display_connector_readout_state(struct drm_bridge *bridge,
++				struct drm_atomic_sro_state *state,
++				struct drm_bridge_state *bridge_state,
++				struct drm_crtc_state *crtc_state,
++				struct drm_connector_state *conn_state)
 +{
-+	return FIELD_GET(DISPC_VP_CONTROL_ENABLE_MASK,
-+			 dispc_vp_read(dispc, hw_videoport, DISPC_VP_CONTROL));
-+}
-+
- void dispc_vp_disable(struct dispc_device *dispc, u32 hw_videoport)
- {
- 	VP_REG_FLD_MOD(dispc, hw_videoport, DISPC_VP_CONTROL, 0,
- 		       DISPC_VP_CONTROL_ENABLE_MASK);
- }
-@@ -1398,10 +1405,155 @@ int dispc_vp_set_clk_rate(struct dispc_device *dispc, u32 hw_videoport,
- 		hw_videoport, clk_get_rate(dispc->vp_clk[hw_videoport]), rate);
- 
- 	return 0;
- }
- 
-+int dispc_vp_readout_mode(struct dispc_device *dispc,
-+			  u32 hw_videoport,
-+			  struct drm_display_mode *mode)
-+{
-+	struct tidss_device *tidss = dispc->tidss;
-+	struct drm_device *dev = &tidss->ddev;
-+	struct clk *clk = dispc->vp_clk[hw_videoport];
-+	unsigned long pixel_clock;
-+	unsigned int refresh;
-+	u16 hdisplay, hfp, hsw, hbp;
-+	u16 vdisplay, vfp, vsw, vbp;
-+	u32 val;
-+
-+	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_SIZE_SCREEN);
-+	hdisplay = FIELD_GET(DISPC_VP_SIZE_SCREEN_HDISPLAY_MASK, val) + 1;
-+	vdisplay = FIELD_GET(DISPC_VP_SIZE_SCREEN_VDISPLAY_MASK, val) + 1;
-+
-+	mode->hdisplay = hdisplay;
-+	mode->vdisplay = vdisplay;
-+
-+	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_TIMING_H);
-+	hsw = FIELD_GET(DISPC_VP_TIMING_H_SYNC_PULSE_MASK, val) + 1;
-+	hfp = FIELD_GET(DISPC_VP_TIMING_H_FRONT_PORCH_MASK, val) + 1;
-+	hbp = FIELD_GET(DISPC_VP_TIMING_H_BACK_PORCH_MASK, val) + 1;
-+
-+	mode->hsync_start = hdisplay + hfp;
-+	mode->hsync_end = hdisplay + hfp + hsw;
-+	mode->htotal = hdisplay + hfp + hsw + hbp;
-+
-+	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_TIMING_V);
-+	vsw = FIELD_GET(DISPC_VP_TIMING_V_SYNC_PULSE_MASK, val) + 1;
-+	vfp = FIELD_GET(DISPC_VP_TIMING_V_FRONT_PORCH_MASK, val);
-+	vbp = FIELD_GET(DISPC_VP_TIMING_V_BACK_PORCH_MASK, val);
-+
-+	mode->vsync_start = vdisplay + vfp;
-+	mode->vsync_end = vdisplay + vfp + vsw;
-+	mode->vtotal = vdisplay + vfp + vsw + vbp;
++	struct drm_display_info *di = &conn_state->connector->display_info;
++	struct drm_bridge *prev_bridge __free(drm_bridge_put) =
++		drm_bridge_get_prev_bridge(bridge);
 +
 +	/*
-+	 * Tolerate the same 5% difference that dispc_vp_set_clk_rate()
-+	 * accepts when programming the clock.
++	 * A previous bridge without readout support still gets a
++	 * pristine state in the SRO state, which doesn't hold any
++	 * meaningful bus configuration. Only use the state of bridges
++	 * that were actually read out.
 +	 */
-+	refresh = drm_atomic_helper_sro_find_refresh_rate_with_tolerance(dev,
-+									     clk,
-+									     mode->htotal,
-+									     mode->vtotal,
-+									     50,
-+									     &pixel_clock);
-+	if (!refresh)
-+		return -EINVAL;
++	if (prev_bridge && prev_bridge->funcs->atomic_sro_readout_state) {
++		struct drm_private_state *prev_priv_state =
++			drm_atomic_sro_get_private_obj_state(state,
++							     &prev_bridge->base);
 +
-+	mode->clock = DIV_ROUND_CLOSEST(pixel_clock, 1000);
++		if (prev_priv_state) {
++			struct drm_bridge_state *prev_bridge_state =
++				drm_priv_to_bridge_state(prev_priv_state);
 +
-+	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_POL_FREQ);
-+	if (FIELD_GET(DISPC_VP_POL_FREQ_IVS_MASK, val))
-+		mode->flags |= DRM_MODE_FLAG_NVSYNC;
++			bridge_state->input_bus_cfg.format =
++				prev_bridge_state->output_bus_cfg.format;
++			goto out_input;
++		}
++	}
++
++	/*
++	 * The previous bridge might not have readout support, so we
++	 * can't treat a missing state as an error.
++	 */
++	bridge_state->input_bus_cfg.format = MEDIA_BUS_FMT_FIXED;
++
++out_input:
++
++	if (di->num_bus_formats && di->bus_formats)
++		bridge_state->output_bus_cfg.format = di->bus_formats[0];
 +	else
-+		mode->flags |= DRM_MODE_FLAG_PVSYNC;
++		bridge_state->output_bus_cfg.format = MEDIA_BUS_FMT_FIXED;
 +
-+	if (FIELD_GET(DISPC_VP_POL_FREQ_IHS_MASK, val))
-+		mode->flags |= DRM_MODE_FLAG_NHSYNC;
-+	else
-+		mode->flags |= DRM_MODE_FLAG_PHSYNC;
-+
-+	mode->type |= DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(mode);
-+	drm_mode_set_crtcinfo(mode, 0);
++	/*
++	 * drm_atomic_bridge_propagate_bus_flags() sets both the input
++	 * and output flags of the last bridge to the display_info ones,
++	 * and this bridge has no atomic_check to alter them.
++	 */
++	bridge_state->input_bus_cfg.flags = di->bus_flags;
++	bridge_state->output_bus_cfg.flags = di->bus_flags;
 +
 +	return 0;
 +}
 +
-+int dispc_vp_get_bus_format(struct dispc_device *dispc, u32 hw_videoport,
-+			    u32 *bus_fmt)
-+{
-+	static const u32 datalines_to_width[] = { 12, 16, 18, 24, 30, 36 };
-+	struct tidss_device *tidss = dispc->tidss;
-+	struct drm_device *dev = &tidss->ddev;
-+	u32 datalines, data_width;
-+	unsigned int i;
-+
-+	datalines = VP_REG_GET(dispc, hw_videoport, DISPC_VP_CONTROL,
-+			       DISPC_VP_CONTROL_DATALINES_MASK);
-+
-+	if (datalines < ARRAY_SIZE(datalines_to_width)) {
-+		data_width = datalines_to_width[datalines];
-+	} else {
-+		drm_dbg(dev, "Unknown DATALINES encoding %u on %s\n",
-+			datalines, dispc->feat->vp_name[hw_videoport]);
-+		return -EINVAL;
-+	}
-+
-+	if (dispc_vp_is_am65x_oldi(dispc->feat, hw_videoport)) {
-+		u32 oldi_cfg = dispc_vp_read(dispc, hw_videoport,
-+					     DISPC_VP_DSS_OLDI_CFG);
-+		u32 map = FIELD_GET(DISPC_VP_DSS_OLDI_CFG_MAP_MASK, oldi_cfg);
-+
-+		for (i = 0; i < ARRAY_SIZE(dispc_bus_formats); i++) {
-+			if (dispc_bus_formats[i].is_oldi_fmt &&
-+			    dispc_bus_formats[i].data_width == data_width &&
-+			    dispc_bus_formats[i].am65x_oldi_mode_reg_val == map) {
-+				*bus_fmt = dispc_bus_formats[i].bus_fmt;
-+				return 0;
-+			}
-+		}
-+
-+		drm_dbg(dev, "Unknown OLDI mapping %u on %s\n", map,
-+			dispc->feat->vp_name[hw_videoport]);
-+		return -EINVAL;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(dispc_bus_formats); i++) {
-+		if (!dispc_bus_formats[i].is_oldi_fmt &&
-+		    dispc_bus_formats[i].data_width == data_width) {
-+			*bus_fmt = dispc_bus_formats[i].bus_fmt;
-+			return 0;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+u32 dispc_vp_get_bus_flags(struct dispc_device *dispc, u32 hw_videoport)
-+{
-+	u32 flags = 0;
-+	u32 val;
-+
-+	val = dispc_vp_read(dispc, hw_videoport, DISPC_VP_POL_FREQ);
-+	if (FIELD_GET(DISPC_VP_POL_FREQ_IPC_MASK, val))
-+		flags |= DRM_BUS_FLAG_PIXDATA_DRIVE_NEGEDGE;
-+	else
-+		flags |= DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE;
-+
-+	if (FIELD_GET(DISPC_VP_POL_FREQ_IEO_MASK, val))
-+		flags |= DRM_BUS_FLAG_DE_LOW;
-+	else
-+		flags |= DRM_BUS_FLAG_DE_HIGH;
-+
-+	if (FIELD_GET(DISPC_VP_POL_FREQ_RF_MASK, val))
-+		flags |= DRM_BUS_FLAG_SYNC_DRIVE_POSEDGE;
-+	else
-+		flags |= DRM_BUS_FLAG_SYNC_DRIVE_NEGEDGE;
-+
-+	return flags;
-+}
-+
- /* OVR */
- static void dispc_k2g_ovr_set_plane(struct dispc_device *dispc,
- 				    u32 hw_plane, u32 hw_videoport,
- 				    u32 x, u32 y, u32 layer)
- {
-@@ -1470,10 +1622,96 @@ void dispc_ovr_enable_layer(struct dispc_device *dispc,
- 
- 	OVR_REG_FLD_MOD(dispc, hw_videoport, DISPC_OVR_ATTRIBUTES(layer),
- 			!!enable, DISPC_OVR_ATTRIBUTES_ENABLE_MASK);
- }
- 
-+/**
-+ * dispc_ovr_get_plane - find the overlay layer a plane is routed to
-+ * @dispc: the dispc
-+ * @hw_plane: the plane to look for
-+ * @hw_videoport: returned video port the plane is routed to
-+ * @x: returned X position of the plane
-+ * @y: returned Y position of the plane
-+ * @layer: returned overlay layer index the plane is routed to
-+ *
-+ * Reads the overlay manager registers to find which video port, at
-+ * which position and in which layer, a plane is currently routed to.
-+ * The layer index matches the normalized zpos the plane was committed
-+ * with, as that is what dispc_ovr_set_plane() uses as the layer index.
-+ *
-+ * The CHANNELIN field of a disabled layer keeps its stale value, so
-+ * only the enabled layers are considered.
-+ *
-+ * RETURNS:
-+ * 0 on success, -ENODEV if the plane is not routed to any enabled
-+ * overlay layer.
-+ */
-+int dispc_ovr_get_plane(struct dispc_device *dispc, u32 hw_plane,
-+			u32 *hw_videoport, int *x, int *y, u32 *layer)
-+{
-+	u32 vp, l;
-+
-+	switch (dispc->feat->subrev) {
-+	case DISPC_K2G: {
-+		u32 val;
-+
-+		/*
-+		 * On K2G there is only one plane and no overlay
-+		 * manager: the position is programmed in the VID
-+		 * pipeline registers.
-+		 */
-+		val = dispc_vid_read(dispc, hw_plane, DISPC_VID_K2G_POSITION);
-+		*hw_videoport = 0;
-+		*layer = 0;
-+		*x = val & 0xffff;
-+		*y = val >> 16;
-+		return 0;
-+	}
-+	case DISPC_AM625:
-+	case DISPC_AM62L:
-+	case DISPC_AM65X:
-+	case DISPC_J721E:
-+		for (vp = 0; vp < dispc->feat->num_vps; vp++) {
-+			for (l = 0; l < dispc->feat->num_vids; l++) {
-+				u32 attrs = dispc_ovr_read(dispc, vp,
-+							   DISPC_OVR_ATTRIBUTES(l));
-+
-+				if (!(attrs & DISPC_OVR_ATTRIBUTES_ENABLE_MASK))
-+					continue;
-+
-+				if (FIELD_GET(DISPC_OVR_ATTRIBUTES_CHANNELIN_MASK,
-+					      attrs) != dispc->feat->vid_info[hw_plane].hw_id)
-+					continue;
-+
-+				*hw_videoport = vp;
-+				*layer = l;
-+
-+				if (dispc->feat->subrev == DISPC_J721E) {
-+					u32 attrs2 = dispc_ovr_read(dispc, vp,
-+								    DISPC_OVR_ATTRIBUTES2(l));
-+
-+					*x = FIELD_GET(DISPC_OVR_ATTRIBUTES2_POSX_MASK,
-+						       attrs2);
-+					*y = FIELD_GET(DISPC_OVR_ATTRIBUTES2_POSY_MASK,
-+						       attrs2);
-+				} else {
-+					*x = FIELD_GET(DISPC_OVR_ATTRIBUTES_POSX_MASK,
-+						       attrs);
-+					*y = FIELD_GET(DISPC_OVR_ATTRIBUTES_POSY_MASK,
-+						       attrs);
-+				}
-+
-+				return 0;
-+			}
-+		}
-+
-+		return -ENODEV;
-+	default:
-+		return -ENODEV;
-+	}
-+}
-+
- /* CSC */
- enum csc_ctm {
- 	CSC_RR, CSC_RG, CSC_RB,
- 	CSC_GR, CSC_GG, CSC_GB,
- 	CSC_BR, CSC_BG, CSC_BB,
-@@ -2042,10 +2280,21 @@ static const struct {
- 	{ DRM_FORMAT_UYVY, 0x3f, },
- 
- 	{ DRM_FORMAT_NV12, 0x3d, },
+ static const struct drm_bridge_funcs display_connector_bridge_funcs = {
+ 	.attach = display_connector_attach,
+ 	.destroy = display_connector_destroy,
+ 	.detect = display_connector_bridge_detect,
+ 	.hpd_enable = display_connector_hpd_enable,
+@@ -223,10 +299,12 @@ static const struct drm_bridge_funcs display_connector_bridge_funcs = {
+ 	.atomic_get_output_bus_fmts = display_connector_get_output_bus_fmts,
+ 	.atomic_get_input_bus_fmts = display_connector_get_input_bus_fmts,
+ 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+ 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+ 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
++	.atomic_sro_readout_state	= display_connector_readout_state,
++	.atomic_sro_compare_state	= drm_atomic_helper_bridge_compare_state,
  };
  
-+static u32 dispc_plane_find_fourcc_by_dss_code(u8 code)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dispc_color_formats); ++i)
-+		if (dispc_color_formats[i].dss_code == code)
-+			return dispc_color_formats[i].fourcc;
-+
-+	return 0;
-+}
-+
- static void dispc_plane_set_pixel_format(struct dispc_device *dispc,
- 					 u32 hw_plane, u32 fourcc)
+ static irqreturn_t display_connector_hpd_irq(int irq, void *arg)
  {
- 	unsigned int i;
- 
-@@ -2207,16 +2456,105 @@ void dispc_plane_setup(struct dispc_device *dispc, u32 hw_plane,
- 	else
- 		VID_REG_FLD_MOD(dispc, hw_plane, DISPC_VID_ATTRIBUTES, 0,
- 				DISPC_VID_ATTRIBUTES_PREMULTIPLYALPHA_MASK);
- }
- 
-+void dispc_plane_get_picture_size(struct dispc_device *dispc, u32 hw_plane,
-+				  unsigned int *width, unsigned int *height)
-+{
-+	u32 val;
-+	u16 w, h;
-+
-+	val = dispc_vid_read(dispc, hw_plane, DISPC_VID_PICTURE_SIZE);
-+	w = FIELD_GET(DISPC_VID_PICTURE_SIZE_MEMSIZEX_MASK, val);
-+	h = FIELD_GET(DISPC_VID_PICTURE_SIZE_MEMSIZEY_MASK, val);
-+
-+	*width = w + 1;
-+	*height = h + 1;
-+}
-+
-+void dispc_plane_get_size(struct dispc_device *dispc, u32 hw_plane,
-+			  unsigned int *width, unsigned int *height)
-+{
-+	bool lite = dispc->feat->vid_info[hw_plane].is_lite;
-+
-+	if (!lite) {
-+		u32 val = dispc_vid_read(dispc, hw_plane, DISPC_VID_SIZE);
-+		*width = FIELD_GET(DISPC_VID_SIZE_SIZEX_MASK, val) + 1;
-+		*height = FIELD_GET(DISPC_VID_SIZE_SIZEY_MASK, val) + 1;
-+	} else {
-+		dispc_plane_get_picture_size(dispc, hw_plane, width, height);
-+	}
-+}
-+
-+const struct drm_format_info *
-+dispc_plane_get_current_format(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	const struct drm_format_info *info;
-+	u32 fourcc;
-+	u32 val;
-+
-+	val = dispc_vid_read(dispc, hw_plane, DISPC_VID_ATTRIBUTES);
-+	fourcc = dispc_plane_find_fourcc_by_dss_code(
-+		FIELD_GET(DISPC_VID_ATTRIBUTES_FORMAT_MASK, val));
-+	if (!fourcc)
-+		return ERR_PTR(-EINVAL);
-+
-+	info = drm_format_info(fourcc);
-+	if (!info)
-+		return ERR_PTR(-EINVAL);
-+
-+	return info;
-+}
-+
-+u8 dispc_plane_get_global_alpha(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	return FIELD_GET(DISPC_VID_GLOBAL_ALPHA_GLOBALALPHA_MASK,
-+			 dispc_vid_read(dispc, hw_plane,
-+					DISPC_VID_GLOBAL_ALPHA));
-+}
-+
-+dma_addr_t dispc_plane_get_dma_addr(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	u64 lo = dispc_vid_read(dispc, hw_plane, DISPC_VID_BA_0);
-+	u64 hi = dispc_vid_read(dispc, hw_plane, DISPC_VID_BA_EXT_0);
-+
-+	return (hi << 32) | lo;
-+}
-+
-+u32 dispc_plane_get_pixel_inc(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	return dispc_vid_read(dispc, hw_plane, DISPC_VID_PIXEL_INC);
-+}
-+
-+s32 dispc_plane_get_row_inc(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	return dispc_vid_read(dispc, hw_plane, DISPC_VID_ROW_INC);
-+}
-+
-+u16 dispc_plane_get_blend_mode(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	u32 val = dispc_vid_read(dispc, hw_plane, DISPC_VID_ATTRIBUTES);
-+
-+	if (FIELD_GET(DISPC_VID_ATTRIBUTES_PREMULTIPLYALPHA_MASK, val))
-+		return DRM_MODE_BLEND_PREMULTI;
-+	else
-+		return DRM_MODE_BLEND_COVERAGE;
-+}
-+
- void dispc_plane_enable(struct dispc_device *dispc, u32 hw_plane, bool enable)
- {
- 	VID_REG_FLD_MOD(dispc, hw_plane, DISPC_VID_ATTRIBUTES, !!enable,
- 			DISPC_VID_ATTRIBUTES_ENABLE_MASK);
- }
- 
-+bool dispc_plane_is_enabled(struct dispc_device *dispc, u32 hw_plane)
-+{
-+	return FIELD_GET(DISPC_VID_ATTRIBUTES_ENABLE_MASK,
-+			 dispc_vid_read(dispc, hw_plane, DISPC_VID_ATTRIBUTES));
-+}
-+
- static u32 dispc_vid_get_fifo_size(struct dispc_device *dispc, u32 hw_plane)
- {
- 	return VID_REG_GET(dispc, hw_plane, DISPC_VID_BUF_SIZE_STATUS,
- 			   DISPC_VID_BUF_SIZE_STATUS_BUFSIZE_MASK);
- }
-@@ -2370,15 +2708,19 @@ static void dispc_vp_init(struct dispc_device *dispc)
- 	for (i = 0; i < dispc->feat->num_vps; i++) {
- 		/* Enable the gamma Shadow bit-field for all VPs*/
- 		VP_REG_FLD_MOD(dispc, i, DISPC_VP_CONFIG, 1,
- 			       DISPC_VP_CONFIG_GAMMAENABLE_MASK);
- 
--		if (dispc->feat->has_vp_control_dpienable) {
--			/* Disable DPIENABLE for all VPs */
-+		/*
-+		 * Disable DPIENABLE for all VPs, but the ones left
-+		 * enabled, by the firmware for example, so that their
-+		 * output keeps running and can be read out.
-+		 */
-+		if (dispc->feat->has_vp_control_dpienable &&
-+		    !dispc_vp_is_enabled(dispc, i))
- 			VP_REG_FLD_MOD(dispc, i, DISPC_VP_CONTROL, 0,
- 				       DISPC_VP_CONTROL_DPIENABLE_MASK);
--		}
- 	}
- }
- 
- static void dispc_initial_config(struct dispc_device *dispc)
- {
-@@ -2705,15 +3047,21 @@ static void dispc_vp_set_color_mgmt(struct dispc_device *dispc,
- 		dispc_k2g_vp_set_ctm(dispc, hw_videoport, ctm);
- 	else
- 		dispc_k3_vp_set_ctm(dispc, hw_videoport, ctm);
- }
- 
-+void dispc_vp_set_dpi_output(struct dispc_device *dispc, u32 hw_videoport,
-+			     bool dpi_output)
-+{
-+	dispc->vp_data[hw_videoport].dpi_output = dpi_output;
-+}
-+
- void dispc_vp_setup(struct dispc_device *dispc, u32 hw_videoport,
- 		    const struct drm_crtc_state *state, bool newmodeset,
- 		    bool dpi_output)
- {
--	dispc->vp_data[hw_videoport].dpi_output = dpi_output;
-+	dispc_vp_set_dpi_output(dispc, hw_videoport, dpi_output);
- 	dispc_vp_set_default_color(dispc, hw_videoport, 0);
- 	dispc_vp_set_color_mgmt(dispc, hw_videoport, state, newmodeset);
- }
- 
- int dispc_runtime_suspend(struct dispc_device *dispc)
-diff --git a/drivers/gpu/drm/tidss/tidss_dispc.h b/drivers/gpu/drm/tidss/tidss_dispc.h
-index dcd4d3b18ef4..a78e8109d300 100644
---- a/drivers/gpu/drm/tidss/tidss_dispc.h
-+++ b/drivers/gpu/drm/tidss/tidss_dispc.h
-@@ -109,14 +109,17 @@ dispc_irq_t dispc_read_and_clear_irqstatus(struct dispc_device *dispc);
- 
- void dispc_ovr_set_plane(struct dispc_device *dispc, u32 hw_plane,
- 			 u32 hw_videoport, u32 x, u32 y, u32 layer);
- void dispc_ovr_enable_layer(struct dispc_device *dispc,
- 			    u32 hw_videoport, u32 layer, bool enable);
-+int dispc_ovr_get_plane(struct dispc_device *dispc, u32 hw_plane,
-+			u32 *hw_videoport, int *x, int *y, u32 *layer);
- 
- void dispc_vp_prepare(struct dispc_device *dispc, u32 hw_videoport,
- 		      const struct drm_crtc_state *state);
- void dispc_vp_enable(struct dispc_device *dispc, u32 hw_videoport);
-+bool dispc_vp_is_enabled(struct dispc_device *dispc, u32 hw_videoport);
- void dispc_vp_disable(struct dispc_device *dispc, u32 hw_videoport);
- void dispc_vp_unprepare(struct dispc_device *dispc, u32 hw_videoport);
- bool dispc_vp_go_busy(struct dispc_device *dispc, u32 hw_videoport);
- void dispc_vp_go(struct dispc_device *dispc, u32 hw_videoport);
- int dispc_vp_bus_check(struct dispc_device *dispc, u32 hw_videoport,
-@@ -126,24 +129,44 @@ enum drm_mode_status dispc_vp_mode_valid(struct dispc_device *dispc,
- 					 const struct drm_display_mode *mode);
- int dispc_vp_enable_clk(struct dispc_device *dispc, u32 hw_videoport);
- void dispc_vp_disable_clk(struct dispc_device *dispc, u32 hw_videoport);
- int dispc_vp_set_clk_rate(struct dispc_device *dispc, u32 hw_videoport,
- 			  unsigned long rate);
-+void dispc_vp_set_dpi_output(struct dispc_device *dispc, u32 hw_videoport,
-+			     bool dpi_output);
- void dispc_vp_setup(struct dispc_device *dispc, u32 hw_videoport,
- 		    const struct drm_crtc_state *state, bool newmodeset,
- 		    bool dpi_output);
-+int dispc_vp_readout_mode(struct dispc_device *dispc,
-+			  u32 hw_videoport,
-+			  struct drm_display_mode *mode);
-+int dispc_vp_get_bus_format(struct dispc_device *dispc, u32 hw_videoport,
-+			    u32 *bus_fmt);
-+u32 dispc_vp_get_bus_flags(struct dispc_device *dispc, u32 hw_videoport);
- 
- int dispc_runtime_suspend(struct dispc_device *dispc);
- int dispc_runtime_resume(struct dispc_device *dispc);
- 
- int dispc_plane_check(struct dispc_device *dispc, u32 hw_plane,
- 		      const struct drm_plane_state *state,
- 		      u32 hw_videoport);
- void dispc_plane_setup(struct dispc_device *dispc, u32 hw_plane,
- 		       struct drm_plane_state *state,
- 		       u32 hw_videoport);
-+void dispc_plane_get_picture_size(struct dispc_device *dispc, u32 hw_plane,
-+				  unsigned int *width, unsigned int *height);
-+void dispc_plane_get_size(struct dispc_device *dispc, u32 hw_plane,
-+			  unsigned int *width, unsigned int *height);
-+const struct drm_format_info *
-+dispc_plane_get_current_format(struct dispc_device *dispc, u32 hw_plane);
-+u8 dispc_plane_get_global_alpha(struct dispc_device *dispc, u32 hw_plane);
-+dma_addr_t dispc_plane_get_dma_addr(struct dispc_device *dispc, u32 hw_plane);
-+u32 dispc_plane_get_pixel_inc(struct dispc_device *dispc, u32 hw_plane);
-+s32 dispc_plane_get_row_inc(struct dispc_device *dispc, u32 hw_plane);
-+u16 dispc_plane_get_blend_mode(struct dispc_device *dispc, u32 hw_plane);
- void dispc_plane_enable(struct dispc_device *dispc, u32 hw_plane, bool enable);
-+bool dispc_plane_is_enabled(struct dispc_device *dispc, u32 hw_plane);
- const u32 *dispc_plane_formats(struct dispc_device *dispc, unsigned int *len);
- 
- int dispc_reset_hw(struct dispc_device *dispc);
- int dispc_init(struct tidss_device *tidss);
- void dispc_remove(struct tidss_device *tidss);
+ 	struct display_connector *conn = arg;
 
 -- 
 2.56.1
