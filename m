@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3320E606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AFD606A31D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQHNCvY+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeJMd8WH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2613F10EAA2;
-	Fri, 18 Dec 2026 01:21:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D05FA10EAA2;
- Fri, 18 Dec 2026 01:21:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B446F10F1B4;
+	Fri, 18 Dec 2026 01:23:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8704110F1B1;
+ Fri, 18 Dec 2026 01:23:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7F74360145;
- Fri, 18 Dec 2026 01:21:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2F51F000D9;
- Fri, 18 Dec 2026 01:21:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id F3353400A7;
+ Fri, 18 Dec 2026 01:23:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3031C1F000D9;
+ Fri, 18 Dec 2026 01:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797556891;
- bh=SIjlo18lsfSfrTIW/IoWsjK8FGVw8Q9twIP4ApAv4HI=;
+ s=k20260515; t=1797557024;
+ bh=E5gc68hf6pbeTbOi4q3F3bdSh/iwcIGXG98PfRZlz1M=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JQHNCvY+ee4qpwOkH6wf7JBU6GEzlCxeBqjAXIuhbYtVwHprl889rb8TNr0Wl0GVQ
- C+A6Kkny84azsR7OOAl3FvU1GOG0GQu3yaX5nI/MSMP9cUYktFJDlHlFrUbdT2cO5F
- 9kMvNo4io6Fc43gjTuWiVGATTnfoX3YR9HAm07PeTKOHev01nUyeTwQqLuGVrpaPYJ
- 05P7iemiHOwVApwfk8jb7W4SA4UDXhgWfkCfu1mWsGszDi+u1JWs7xwf3d95B64AJy
- eGz73uZBH+z2fWRTKgVlYuvqgZEKHcGPZPQDuD+ueNu9dM4OFIX6dqzzXb+IQ7d6kn
- Vk2qBJDUdrOqQ==
-Message-ID: <sashiko-outbox-276509@kernel.org>
+ b=OeJMd8WHceNWP5UE9wY9FDpDs/+SsZE0cf46B3RSIV015uQ32RmIa9b2goh7NtR82
+ AMQ+c44Q9Ti7Z9DG4iPLmzzscmT0jO55EFLK6zI4FPxjZAdyrqjvP9FeB52bLXewuU
+ a4RaTR//LDt2gtwzAj1TmsEWk1mr3w321/fcIjSmDd91X20HLvVmCFo4xl4Rr49tlC
+ i+ruIeBtNjjpqm6CeAckmvm6oKDMpUfl4T1VTnijptAlSLTC8uRm1N0jP8RSclB1xK
+ AgRLtEIBJDt21nUY37mVuOY6/NOkkeRfaqGWNMhJ0H3t7acevTJnB3nDdfnxpL+bdL
+ lj3ALR7n6bQ/Q==
+Message-ID: <sashiko-outbox-276512@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amd/display: Embed the DP test timing in the connector
+Subject: Re: [PATCH] drm/amdgpu: release the reset lock when PCI error
+ recovery fails
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218011027.1679037-1-sashal@kernel.org>
-References: <20261218011027.1679037-1-sashal@kernel.org>
+In-Reply-To: <20261218011022.1678642-1-sashal@kernel.org>
+References: <20261218011022.1678642-1-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 01:21:30 +0000
+Date: Fri, 18 Dec 2026 01:23:43 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,83 +52,95 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amd/display: unsynchronized access to timing_changed and
-  timing_requested
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/amdgpu: undefined reset_prepared field breaks build and
+  lock tracking
+- [Medium] drm/amdgpu: perm_failure unlocks reset_domain without setting
+  no_hw_access
+- [Medium] drm/amdgpu: perm_failure leaves stale mp1_state and
+  occurs_dpc set
 --
 
-commit 4f80988346b4f1a069c033aba4834cfd50ea7613
+commit 9292cbc8f3742767e0219753db7a228c9e862333
 Author: Sasha Levin <sashal@kernel.org>
 
-drm/amd/display: Embed the DP test timing in the connector
+drm/amdgpu: release the reset lock when PCI error recovery fails
 
-This commit embeds struct dc_crtc_timing timing_requested directly in
-struct amdgpu_dm_connector instead of allocating it dynamically on sink
-detection, clears timing_changed on disconnect in
-amdgpu_dm_update_connector_after_detect(), and updates the KUnit tests.
+This commit updates amdgpu_pci_error_detected() to unlock the reset domain
+and clear pcie_reset_ctx.reset_prepared when handling
+pci_channel_io_perm_failure.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index b12da3d50be9d..f38e6c44936e2 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> @@ -6356,6 +6356,14 @@ pci_ers_result_t amdgpu_pci_error_detected(struct =
+pci_dev *pdev, pci_channel_sta
+>  	case pci_channel_io_perm_failure:
+>  		/* Permanent error, prepare for device removal */
+>  		dev_info(adev->dev, "pci_channel_io_perm_failure: state(%d)!!\n", stat=
+e);
+> +		/*
+> +		 * Still set if the recovery failed and neither slot_reset() nor
+> +		 * resume() released the reset lock taken in the frozen case.
+> +		 */
+> +		if (adev->pcie_reset_ctx.reset_prepared) {
+> +			amdgpu_device_unlock_reset_domain(adev->reset_domain);
+> +			adev->pcie_reset_ctx.reset_prepared =3D false;
+> +		}
+>  		return PCI_ERS_RESULT_DISCONNECT;
+>  	}
+
+[Severity: High]
+Does this compile?  struct amdgpu_pcie_reset_ctx in
+drivers/gpu/drm/amd/amdgpu/amdgpu.h has no reset_prepared member, and
+these two lines are the only references to it in the tree.
+
+Even with the field added, the pci_channel_io_frozen branch never sets
+reset_prepared, and neither the failure path in amdgpu_pci_slot_reset()
+nor amdgpu_pci_resume() clears it.  If reset_prepared is set on frozen
+without being cleared when slot_reset() fails and unlocks,
+pcie_do_recovery() subsequently calls error_detected() with
+pci_channel_io_perm_failure and would double-unlock
+adev->reset_domain->sem.
 
 [Severity: Medium]
-Can concurrent access to aconnector->timing_changed and
-aconnector->timing_requested still race across disjoint locks?
+Should this set adev->no_hw_access =3D true before unlocking
+adev->reset_domain?
 
-All four paths touching these fields hold different locks:
+On a non-hive GPU with an HDMI audio sibling lacking error_detected(),
+pcie_do_recovery() resets the bridge with PCI_RESET_NO_RESTORE, skips
+slot_reset(), and calls error_detected(pci_channel_io_perm_failure).  If
+the link was still up during frozen, no_hw_access is still false.
 
-- dm_handle_hpd_rx_offload_work() -> dc_link_dp_handle_automated_test() ->
-  dm_helpers_dp_handle_test_pattern_request()
-  (drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c, lines
-  1689-1691) sets timing_changed =3D true before copying
-  pipe_ctx->stream->timing into timing_requested, holding only dc_lock.
-- create_stream_for_sink()
-  (drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c, lines
-  1652-1658) reads timing_changed and copies timing_requested without
-  dc_lock (under mode_config.mutex from amdgpu_dm_connector_mode_valid(),
-  or atomic ww_mutexes from amdgpu_dm_atomic_check()).
-- amdgpu_dm_update_connector_after_detect()
-  (drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c, line 636)
-  now clears timing_changed =3D false under mode_config.mutex without
-  dc_lock.
-- handle_hpd_irq_helper()
-  (drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c, line 1400)
-  clears timing_changed =3D false under aconnector->hpd_lock only.
+Since amdgpu_device_skip_hw_access() ignores adev->pci_channel_state,
+releasing reset_domain->sem wakes waiters like AMDGPU_INFO_READ_MMR_REG
+in amdgpu_info_ioctl() to issue MMIO and SMU accesses against the
+unconfigured device, causing PCIe timeouts or stalls on 0xffffffff reads.
 
-Because timing_changed is set before copying struct dc_crtc_timing and
-there is no shared lock, a concurrent reader can copy stale or torn timing
-data:
+[Severity: Medium]
+Can releasing the reset lock here leave stale mp1_state and
+pcie_reset_ctx.occurs_dpc behind?
 
-CPU0 (HPD RX offload work)           CPU1 (modeset / atomic check)
-lock(&dm->dc_lock)
-dm_helpers_dp_handle_test_pattern_request()
-  aconnector->timing_changed =3D true
-                                     create_stream_for_sink()
-                                       if (aconnector->timing_changed)
-                                         stream->timing =3D
-                                           aconnector->timing_requested
-                                           <-- stale or torn copy
-  aconnector->timing_requested =3D
-    pipe_ctx->stream->timing
+The frozen path sets occurs_dpc and calls amdgpu_device_halt_activities(),
+which sets mp1_state on adev and its XGMI hive peers.  Unlike the failure
+path in amdgpu_pci_slot_reset(), this branch does not call
+amdgpu_device_unset_mp1_state() or clear occurs_dpc before unlocking.
 
-Since embedding timing_requested no longer re-zeroes it on disconnect,
-that stale read can also carry over a previous sink's timing.
-
-Separately, because the new clear in
-amdgpu_dm_update_connector_after_detect() runs without dc_lock, an
-in-flight dm_handle_hpd_rx_offload_work() can set timing_changed =3D true
-after disconnect clears it, leaving it stuck true across reconnect; or a
-disconnect clear can race before dm_handle_hpd_rx_offload_work() checks
-timing_changed (amdgpu_dm_irq.c, line 1182) and skip the forced reconnect.
-
-Protecting timing_changed and timing_requested with a dedicated spinlock
-in struct amdgpu_dm_connector (and writing timing_requested before setting
-timing_changed) would serialize all four paths.
+A later suspend of a healthy hive peer passes that stale mp1_state to
+MP1 firmware in amdgpu_device_ip_suspend_phase2().  A later recovery on
+the unlocked reset domain sees amdgpu_reset_in_dpc(adev) as true and
+skips amdgpu_dpm_link_reset() and VCN VCPU BO saving.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218011027.1679=
-037-1-sashal@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218011022.1678=
+642-1-sashal@kernel.org?part=3D1
