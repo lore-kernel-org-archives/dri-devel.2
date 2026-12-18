@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1D4606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37AC606A32E
 	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fe59O8yG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=othzaLVh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 80F001134A2;
-	Fri, 18 Dec 2026 09:02:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 150211134C3;
+	Fri, 18 Dec 2026 09:02:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 73ECE11348A;
- Fri, 18 Dec 2026 09:02:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F76F112967;
+ Fri, 18 Dec 2026 09:01:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5BB934178C;
- Fri, 18 Dec 2026 09:02:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6F31F000DA;
- Fri, 18 Dec 2026 09:02:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 273B64572D;
+ Fri, 18 Dec 2026 09:01:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C281F000DA;
+ Fri, 18 Dec 2026 09:01:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797584525;
- bh=smujn7xb5YBPn8n2srzutRXTVMvQ2GeBe+/NL91/Q24=;
+ s=k20260515; t=1797584519;
+ bh=gR+QPMKxV023CWMnZywp1hkfIFeGivbJLoYgLRQ2It4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=Fe59O8yGLtsDL0oFF/TejcmBFxrkU/mJOtKAj9s9+6pfh8jISUCTiYmdx8ceb5d1F
- dRqbpP0XhBA11duqzXVvEjkDm87j4Lt1qMyAJaQ80CLEs/iA1pL4ygxgZx26rPjS7j
- Owhy/ZUnq1V2LgDv/szEZI4gHrkZu+wangB/UiZIepJBGdNfFcPw8bPCOHqzC96qqR
- QLcipc+HpBnynolp295L05SIVt7/95VLCPfGdBK8Mfze3dH53pygOMx+v5judTzQiq
- trxsyeby/FkJr2wDYXWhyrCmqx3P/8dvt6CnBiEXzju58rUKIeUFsaiYrhDSBdc1Vf
- M9INNUN4CGqoA==
+ b=othzaLVhTbJtuwxius/uubXjr1Un5WrctKPOMHZKs1sVaXdnP1PLoN8B09Q197Q8O
+ /8fysGnQsNm1SQ2sfzrhXMwbh5jvC14dfmiyC3QL8CrgJ2lvNlzU9+idB6aFMwbNZf
+ x5AL7nBgPBZ3rpEE+85Vayn3q5urrGyxzMR5BdUR7lnxNjNPQGI2tyRbFE5qd3Riy2
+ xeeyVCdT2mJ+ekAhlo8WKPxVIlS722wchi71yghXFp7Ewz0Q2i1oBMg0S9edjhU0Fi
+ SuWfLsY5YgSq/WXIPJ1vvOBv/cLHaAek1qRctfR174lfOexxc0lWb42aP6U21YNiDG
+ +HlR978jyrUtA==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 10:01:39 +0100
-Subject: [PATCH v15 7/9] drm/msm/dpu1: Carry the mixers over to created
- CRTC states
+Date: Fri, 18 Dec 2026 10:01:37 +0100
+Subject: [PATCH v15 5/9] drm/amd/display: Take over the current stream and
+ dc_state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-reset-state-flag-v15-7-3e176d137240@kernel.org>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-drm-reset-state-flag-v15-5-3e176d137240@kernel.org>
 References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 In-Reply-To: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -53,17 +53,17 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Victoria Brekenfeld <victoria@system76.com>, 
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, freedreno@lists.freedesktop.org
+ Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ amd-gfx@lists.freedesktop.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5457; i=mripard@kernel.org;
- h=from:subject:message-id; bh=D7xaEpmQUUDeRHkOS8PfEvxyrTClRtLzKze0x+NEGyA=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34pSryi9ld96YY3kDtvvB674bW/Xd569dPqV+kmcz
- juPTl54sWMqC4MwJ4OsmCLLE5mw08vbF1c52K/8ATOHlQlkCAMXpwBM5GMwY8M55jIG7WCzo+G/
- VTmjfFe+YPDx6TmpvMs5PmQRS5dSnNGRD06/Pwm92LHyeNSOkAlXWBnrq3fOqhaNmq/Lf2D64QW
- /Yx8kTfTSUb/QbLptCu9iGbWgl37n3VbmPAz8GVFQfOl27t0zAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6412; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=7ozyri6vCxaA05CaVm4o34YdFelAzXIfB26V5wJhifg=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34oer58yfbnKz6Ry46lr508+UXzlZEaigPyCt9nBc
+ 9ZEXw736pjKwiDMySArpsjyRCbs9PL2xVUO9it/wMxhZQIZwsDFKQATSXrGWF+abRue9vaCb7J9
+ h81cmWmqzydbHE2sq1pYtrF86lRHtWfNUxxEY/3zpzharXuV6iB6jLGhn6eAJc3zopmy7rH5PQf
+ WL2o3jd4yoVB9h7rX0qdMF5/FbPZIkJ/ipa7aEeC3n/XXbE4A
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -80,140 +80,145 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 drm_atomic_commit_fill_with_defaults() builds its commits out of
 states created through atomic_create_state() instead of duplicating
-the current state. A created CRTC state comes with no mixers, while a
-duplicated state carries the ones currently assigned, since the
-duplication copies the whole state.
+the current state. A created state comes with no stream nor dc_state,
+while a duplicated state carries the ones in use, with their
+reference.
 
-dpu_crtc_atomic_check() only goes through dpu_crtc_assign_resources()
-when the mode, the connectors or the color management properties
-changed, so a CRTC that keeps its configuration with a created state
-runs with no mixers at all.
+The update passes of amdgpu_dm_atomic_check() release the stream and
+dc_state in use and clear the pointer of the new state, on top of the
+reference the current state drops when it gets destroyed. Those
+releases are only balanced if the new state brought a reference of
+its own, so a commit that disables or reconfigures a live CRTC or
+plane through a created state over-releases and frees the stream
+early, leading to a use-after-free when the current state gets
+destroyed. The paths that keep a CRTC or a plane enabled without a
+modeset also work on the stream and dc_state through the new state,
+and hit BUG_ON(dm_new_crtc_state->stream == NULL) since it never had
+one.
 
-Copy the mixers of the current state over when the new state has
-none, like a duplicated state would have carried them. This is a
-no-op for duplicated states, which already have them.
+Take the stream and dc_state of the current state over, with a
+reference, at the beginning of amdgpu_dm_atomic_check(), like a
+duplicated state would have carried them. This has to happen before
+the update passes clear the stream of the new states: past that
+point, a state whose stream was cleared can't be told apart from a
+created one.
 
-Only do so for a CRTC that stays enabled. dpu_crtc_assign_resources()
-returns right after dpu_rm_release() for a disabled one, leaving the
-mixers it just released behind in the state it was given, and those
-must not be handed over to a new state where the consumers that don't
-check the CRTC enablement could reach hardware reassigned since.
-
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
 
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>
-Cc: freedreno@lists.freedesktop.org
+To: Harry Wentland <harry.wentland@amd.com>
+To: Leo Li <sunpeng.li@amd.com>
+To: Rodrigo Siqueira <siqueira@igalia.com>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 57 ++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 80 +++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 77a2d1f6700d..121581a19458 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1524,24 +1524,64 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- {
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state,
- 									  crtc);
- 	struct dpu_crtc *dpu_crtc = to_dpu_crtc(crtc);
- 	struct dpu_crtc_state *cstate = to_dpu_crtc_state(crtc_state);
-+	struct dpu_crtc_state *old_cstate =
-+		to_dpu_crtc_state(drm_atomic_get_old_crtc_state(state, crtc));
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index db626c08edf4..628f00015cf7 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -6280,10 +6280,90 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct drm_device *dev,
+ 	struct drm_dp_mst_topology_state *mst_state;
+ 	struct dsc_mst_fairness_vars vars[MAX_PIPES] = {0};
  
- 	const struct drm_plane_state *pstate;
- 	struct drm_plane *plane;
- 
- 	int rc = 0;
-+	int i;
- 
- 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
+ 	trace_amdgpu_dm_atomic_check_begin(state);
  
 +	/*
-+	 * The CRC source is set on the current state by
-+	 * dpu_crtc_set_crc_source(), and a duplicated state carries it
-+	 * over, along with the vblank reference taken for it. A state
-+	 * created through atomic_create_state() comes with
-+	 * DPU_CRTC_CRC_SOURCE_NONE, which would stall an ongoing capture
-+	 * and leak that reference when the capture gets closed, so carry
-+	 * them over too.
++	 * A CRTC or a plane that stays enabled keeps its stream and
++	 * dc_state: a duplicated state carries them over, with their
++	 * reference, but a state created through atomic_create_state()
++	 * comes with neither. Take them over from the current state,
++	 * with a reference, like a duplicated state would.
++	 *
++	 * The reference is needed when the update passes below
++	 * reconfigure the CRTC or plane: they release the stream and
++	 * dc_state in use and clear the pointer of the new state then,
++	 * on top of the reference the current state drops when it gets
++	 * destroyed, so that release is only balanced if the new state
++	 * brought a reference of its own. The pointer is needed when
++	 * they don't: the paths that keep a CRTC or a plane enabled
++	 * without a modeset work on the stream and dc_state through
++	 * the new state.
++	 *
++	 * A stream or a dc_state in the current state means the CRTC
++	 * or the plane is enabled, since they are cleared when it gets
++	 * disabled, so the conditions below already single out the
++	 * live objects. They deliberately don't check whether this
++	 * commit keeps them enabled on top of that: the update passes
++	 * release the stream and dc_state of the CRTC or plane being
++	 * disabled too, so their new state has to bring the reference
++	 * just the same.
++	 *
++	 * This has to run before the update passes below clear the
++	 * stream of the new states: past that point, a state whose
++	 * stream was cleared can't be told apart from a created one.
 +	 */
-+	cstate->crc_source = old_cstate->crc_source;
-+	cstate->crc_frame_skip_count = old_cstate->crc_frame_skip_count;
++	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
++		dm_old_crtc_state = to_dm_crtc_state(old_crtc_state);
++		dm_new_crtc_state = to_dm_crtc_state(new_crtc_state);
 +
- 	/* don't reallocate resources if only ACTIVE has beeen changed */
- 	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
- 	    crtc_state->color_mgmt_changed) {
- 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
- 		if (rc < 0)
- 			return rc;
-+	} else if (crtc_state->enable && !cstate->num_mixers) {
-+		/*
-+		 * A CRTC that keeps its configuration keeps its mixers.
-+		 * A duplicated state carries them over, but a state
-+		 * created through atomic_create_state() comes with
-+		 * none, so copy them from the current state like a
-+		 * duplicated state would, to make sure the checks and
-+		 * the commit see the mixers in use.
-+		 *
-+		 * Only do so for a CRTC that stays enabled:
-+		 * dpu_crtc_assign_resources() returns right after
-+		 * dpu_rm_release() for a disabled one, leaving the mixers
-+		 * it just released behind in the state it was given.
-+		 *
-+		 * mixer_op_mode isn't copied: _dpu_crtc_blend_setup()
-+		 * zeroes it before use, and it can be doing so on the
-+		 * current state from the commit tail of a previous
-+		 * nonblocking commit while we get here.
-+		 */
-+		for (i = 0; i < old_cstate->num_mixers; i++) {
-+			cstate->mixers[i].hw_lm = old_cstate->mixers[i].hw_lm;
-+			cstate->mixers[i].lm_ctl = old_cstate->mixers[i].lm_ctl;
-+			cstate->mixers[i].hw_dspp = old_cstate->mixers[i].hw_dspp;
++		if (!dm_new_crtc_state->stream && dm_old_crtc_state->stream) {
++			dm_new_crtc_state->stream = dm_old_crtc_state->stream;
++			dc_stream_retain(dm_new_crtc_state->stream);
 +		}
-+		cstate->num_mixers = old_cstate->num_mixers;
- 	}
- 
- 	if (crtc_state->planes_changed || crtc_state->zpos_changed) {
- 		if (dpu_use_virtual_planes)
- 			rc = dpu_crtc_reassign_planes(crtc, crtc_state);
-@@ -1580,10 +1620,27 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- 
- 		if (!pstate->visible)
- 			continue;
- 
- 		dpu_pstate->needs_dirtyfb = needs_dirtyfb;
 +
 +		/*
-+		 * The bandwidth and clock of a plane are only computed
-+		 * when it is committed, so the performance check below
-+		 * relies on a duplicated state carrying the ones of the
-+		 * current state. A created plane state comes with none,
-+		 * which would make the check see a CRTC that needs no
-+		 * bandwidth and lower the interconnect vote at the end of
-+		 * the commit while the planes keep being scanned out.
++		 * Like the stream, the runtime state below is carried over
++		 * by amdgpu_dm_crtc_duplicate_state(), isn't a property
++		 * userspace can set, and isn't recomputed when a commit
++		 * keeps the CRTC as it is. A created state comes with it
++		 * zeroed, which would disable FreeSync Video Mode, make
++		 * the CRC capture drop frames, and skip the MPO dirty
++		 * rectangles and the PSR-SU handling.
 +		 */
-+		if (!dpu_pstate->plane_fetch_bw && !dpu_pstate->plane_clk) {
-+			struct dpu_plane_state *dpu_old_pstate =
-+				to_dpu_plane_state(drm_atomic_get_old_plane_state(state, plane));
++		dm_new_crtc_state->mpo_requested = dm_old_crtc_state->mpo_requested;
++		dm_new_crtc_state->freesync_config = dm_old_crtc_state->freesync_config;
++		dm_new_crtc_state->crc_skip_count = dm_old_crtc_state->crc_skip_count;
++	}
 +
-+			dpu_pstate->plane_fetch_bw = dpu_old_pstate->plane_fetch_bw;
-+			dpu_pstate->plane_clk = dpu_old_pstate->plane_clk;
++	/*
++	 * The same goes for the connector state: the FreeSync capability
++	 * comes from the sink EDID, and the MST allocation is only
++	 * recomputed by dm_encoder_helper_atomic_check() when the connector
++	 * or the mode changed. Both are carried over by
++	 * amdgpu_dm_connector_atomic_duplicate_state(), but zeroed in a
++	 * created state.
++	 */
++	for_each_oldnew_connector_in_state(state, connector, old_con_state, new_con_state, i) {
++		struct dm_connector_state *dm_old_con_state = to_dm_connector_state(old_con_state);
++		struct dm_connector_state *dm_new_con_state = to_dm_connector_state(new_con_state);
++
++		dm_new_con_state->freesync_capable = dm_old_con_state->freesync_capable;
++		dm_new_con_state->vcpi_slots = dm_old_con_state->vcpi_slots;
++		dm_new_con_state->pbn = dm_old_con_state->pbn;
++	}
++
++	for_each_oldnew_plane_in_state(state, plane, old_plane_state, new_plane_state, i) {
++		struct dm_plane_state *dm_old_plane_state = to_dm_plane_state(old_plane_state);
++		struct dm_plane_state *dm_new_plane_state = to_dm_plane_state(new_plane_state);
++
++		if (!dm_new_plane_state->dc_state && dm_old_plane_state->dc_state) {
++			dm_new_plane_state->dc_state = dm_old_plane_state->dc_state;
++			dc_plane_state_retain(dm_new_plane_state->dc_state);
 +		}
++	}
++
+ 	ret = drm_atomic_helper_check_modeset(dev, state);
+ 	if (ret) {
+ 		drm_dbg_atomic(dev, "drm_atomic_helper_check_modeset() failed: %pe\n", ERR_PTR(ret));
+ 		goto fail;
  	}
- 
- 	atomic_inc(&_dpu_crtc_get_kms(crtc)->bandwidth_ref);
- 
- 	rc = dpu_core_perf_crtc_check(crtc, crtc_state);
 
 -- 
 2.56.1
