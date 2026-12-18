@@ -2,44 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32BD606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421D0606A32F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdQNZ/Ay
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mwa/P90n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 148EE113812;
-	Fri, 18 Dec 2026 15:36:06 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 26BD111382C
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 15:36:00 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D623643E9A;
- Fri, 18 Dec 2026 15:35:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A624E1F000DB;
- Fri, 18 Dec 2026 15:35:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797608159;
- bh=hHxxTqIE1jdEigkbyJKywqUxyQuL5CNR1nizMlUczGE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=OdQNZ/AycUwUdZ7L57L3QfjGQFFp90kmC3t8RsTjO6+cVJRJN0CSLIqQSDbJ1w7GI
- gNKa1E1R3HQCjY/MJ/EMlN2cHFgflqQSkz7dhb+DO3MaT6EAxdALEmG08tOAnwQSH9
- Ywipfk4DVBvkGe9FT1AkXBqeXuOU6hPluSqlulz2KzIY99mPWZ+msVUKtAIpYJ0kCO
- Rwe0t4Nj9Nlv/ISmazzaXhDmtYMH4DktnUdIeGnVVR7oFqx6jPiHjF/A2dQc6GvKuK
- yPCWdhxsPBjAsYXJLCXfWed8yw3p01RKs+C91r7eSot8F8u5gWVx4TZVOiDhsPDvzw
- zkfON8PdmAe4w==
-Message-ID: <sashiko-outbox-278056@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/6] drm/imagination: Save metadata from firmware
-To: "Alexandru Dadu" <alexandru.dadu@imgtec.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-b4-commonize-fw-segment-loading-v8-3-bbb8791b2dfb@imgtec.com>
-References: <20261218-b4-commonize-fw-segment-loading-v8-0-bbb8791b2dfb@imgtec.com>
- <20261218-b4-commonize-fw-segment-loading-v8-3-bbb8791b2dfb@imgtec.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92CF8113803;
+	Fri, 18 Dec 2026 15:36:33 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 694D81137FC;
+ Fri, 18 Dec 2026 15:36:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797608186; x=1829144186;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
+ b=Mwa/P90nMuNjB2ME/m74J/fs/YAQeEDAJ56Mz/IUDLDoweF1ETJj1vp7
+ B2LN2pSBaHd2dY1fvNahJFy0iQPYp+j5EZ3RIXLb2EXYJNPw6+mny9jIN
+ E/KOKFBNUt33boJ9JutSK670ooBKJmKmauwoksgyJN9W5r6umteCzhhNp
+ S/HEu9v0ELuBxnKBUOL+KJKFNJubNyDoGtza7GokdMHZEsRxqY5KSoN83
+ fcfb0kMvttfdA1dTfDc/8dYfpsiK0n9SGBsVxfBsbsWc7+I+KGw+88JFk
+ 34u81IHX/OvDXbOIX2gFcQmJJRXozFqcaOrJltVGipCneROTQQgRYL6RK w==;
+X-CSE-ConnectionGUID: 5xoZTih2SRaJNvS9YPvJdA==
+X-CSE-MsgGUID: 3a2fwa18S6GYrfo4sx/kCw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654824"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6654824"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 07:36:08 -0800
+X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
+X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="20002046"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993)
+ ([10.211.93.152])
+ by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xea00-000000004dt-1QHO;
+ Fri, 18 Dec 2026 15:36:00 +0000
+Date: Fri, 18 Dec 2026 16:35:27 +0100
+From: kernel test robot <lkp@intel.com>
+To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
+Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <helgaas@kernel.org>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, David Matlack <dmatlack@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+ Josh Hilke <jrhilke@google.com>,
+ Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
+ "Martin K. Petersen" <mkp@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Oliver O'Halloran <oohall@gmail.com>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Samiullah Khawaja <skhawaja@google.com>,
+ Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
+ pci_saved_state
+Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
+References: <20261215215406.985352-21-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:35:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,143 +83,48 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/imagination: metadata UAF and NULL deref in
-  pvr_fw_info_get()
-- [Low] drm/imagination: cast discards const qualifier in
-  pvr_fw_get_device_info()
-- [Low] drm/imagination: unused pvr_fw_info.h include left in
-  pvr_fw_meta.c
---
+Hi David,
 
-commit 751128d5cb13fcac837a02201e12f549bfedc81d
-Author: Alexandru Dadu <alexandru.dadu@imgtec.com>
+kernel test robot noticed the following build warnings:
 
-drm/imagination: Save metadata from firmware
+[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
 
-This commit extracts firmware version and section layout metadata into a
-dynamically allocated kernel-internal structure in pvr_fw_info.c, and
-updates the driver to use it instead of keeping pointers into the raw
-firmware image.
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
+base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
+patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagi=
-nation/pvr_fw.c
-> index d620141b5df03..29b84e72488b1 100644
-> --- a/drivers/gpu/drm/imagination/pvr_fw.c
-> +++ b/drivers/gpu/drm/imagination/pvr_fw.c
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
 
-[ ... ]
+All warnings (new ones prefixed by >>):
 
-> @@ -1548,8 +1386,8 @@ pvr_fw_info_get(const struct pvr_device *pvr_dev,
->  	if (fw_info._padding_4)
->  		return -EINVAL;
-> =20
-> -	fw_info.major_version =3D pvr_dev->fw_version.major;
-> -	fw_info.minor_version =3D pvr_dev->fw_version.minor;
-> +	fw_info.major_version =3D pvr_dev->fw_dev.metadata->version.major;
-> +	fw_info.minor_version =3D pvr_dev->fw_dev.metadata->version.minor;
-> =20
->  	err =3D PVR_UOBJ_SET(args->pointer, args->size, fw_info);
->  	if (err < 0)
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Using alabaster theme
+>> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
 
-[Severity: High]
-Can pvr_fw_info_get() race with device removal and hit a use-after-free
-or NULL pointer dereference on pvr_dev->fw_dev.metadata?
-
-Previously, pvr_fw_info_get() read pvr_dev->fw_version inline from struct
-pvr_device.  Now it dereferences pvr_dev->fw_dev.metadata, which
-pvr_device_gpu_fini() frees before pvr_remove() calls drm_dev_unplug(), so
-drm_dev_enter() in pvr_ioctl_dev_query() does not guard against it:
-
-CPU0                                CPU1
-pvr_ioctl_dev_query()
-  drm_dev_enter()
-  pvr_fw_info_get()
-    PVR_UOBJ_GET()
-                                    pvr_remove()
-                                      pvr_device_fini()
-                                        ...
-                                        kfree(pvr_dev->fw_dev.metadata)
-    pvr_dev->fw_dev.metadata->version
-      <-- use-after-free
-                                        pvr_dev->fw_dev.metadata =3D NULL
-                                      drm_dev_unplug()
-
-If metadata is already cleared before CPU0 reads it, CPU0 hits a NULL
-pointer dereference instead; otherwise it can copy freed slab memory to
-userspace.  Keeping the metadata alive until drm_dev_unplug() completes
-(for example via a drmm release action) would avoid this race.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/=
-imagination/pvr_fw_info.c
-> new file mode 100644
-> index 0000000000000..176e27a53101b
-> --- /dev/null
-> +++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
-
-[ ... ]
-
-> +static int
-> +pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_in=
-fo_ptr)
-> +{
-> +	const struct pvr_fw_device_info_header *header =3D device_info_ptr;
-> +	const u64 *dev_info =3D (u64 *)(header + 1);
-
-[Severity: Low]
-Should this cast be (const u64 *)(header + 1)?  Casting header + 1 to
-(u64 *) discards the const qualifier and triggers -Wcast-qual warnings.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/=
-imagination/pvr_fw_meta.c
-> index 7b29c2f4257ed..7d2396dfc8fdb 100644
-> --- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-> +++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-> @@ -359,32 +359,26 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u3=
-2 seg_limit, u32 seg_id,
->  static void
->  configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
->  {
-> -	const struct pvr_fw_layout_entry *layout_entries =3D pvr_dev->fw_dev.la=
-yout_entries;
-> -	u32 num_layout_entries =3D pvr_dev->fw_dev.header->layout_entry_num;
-> -	u64 seg_out_addr_top;
-> -
-> -	seg_out_addr_top =3D
-> +	u64 seg_out_addr_top =3D
->  		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
->  					      PVR_FW_SEGMMU_META_BIFDM_ID);
-> =20
-> -	for (u32 i =3D 0; i < num_layout_entries; i++) {
-> +	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
->  		/*
->  		 * FW code is using the bootloader segment which is already
->  		 * configured on boot. FW coremem code and data don't use the
->  		 * segment MMU. Only the FW data segment needs to be configured.
->  		 */
-> -		if (layout_entries[i].type =3D=3D FW_DATA) {
-> +		if (desc->segment =3D=3D PVR_FW_SEGMENT_DATA) {
-
-[Severity: Low]
-Can the #include "pvr_fw_info.h" at the top of pvr_fw_meta.c be removed
-now?  With configure_seg_mmu() migrated to the internal section
-descriptors, pvr_fw_meta.c no longer uses anything from pvr_fw_info.h,
-matching the cleanup done in pvr_fw.c and pvr_fw_riscv.c.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-commoni=
-ze-fw-segment-loading-v8-0-bbb8791b2dfb@imgtec.com?part=3D3
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
