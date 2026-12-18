@@ -2,126 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845E1606A332
-	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9C5606A335
+	for <dri-devel@archiver.kernel.org>; Sun, 20 Dec 2026 11:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=bFhWbF0t
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BkLrDlwi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AEDE110E391;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A3D8A10E2D4;
 	Sun, 20 Dec 2026 11:04:06 +0000 (UTC)
-Received: from TYDPR03CU002.outbound.protection.outlook.com
- (mail-japaneastazon11023108.outbound.protection.outlook.com [52.101.127.108])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C24E113671
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:41:16 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ga+szhVEyOypR8dFcTutKn5EzVofyJQ5zw+5e6+Bh/OxjuJXFhnsMdRRpIHsRNLjpJg9KMPYSgoAgkDpZ9cw4QDpys21o0jDKwvPZ4/hx+r/pXvT1LClDoazdC+4i6vHx+vzXfUL0pcA20L88Zx5ODKvIL3gB3lOXL8xpQpw0J+q1dsw45bv7lq+zkil1Rm2+3hYPq78Bo9gIdaHu5vXOmiwEuPFTDRjbL/n/JjOnM412ezNTdQeFyQE4W8Wg5IcdiZWq4QyfhYI6Zh6nBPOfRxIfU1FEo8QNYehvkuaY2LbcBt67quamcUK66993GzwhXu1DXxPXeCgOyFwbrusKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Bm9OXERr441yIJupS5vKlB1JTrIp2r0DORZcd1kZn8s=;
- b=mQHrNai25ic3p/piwQzgnjLBMtV0NdU1E3xB462jYUF8O8aGsJbRPmtTfjnnePC36EIAaL0Ns5HwR7xwWA9o3/ydgKAR6BJT/5IYuhFT38aJVlevKpqepBfjOGSWv/nrSBITwIwRwjde4WX9RBp5B70DRJU8jifje3kUJMHmAUxIUU9rL2hPGQGtEml7HzXg04Lok+fablDalv2PlRFftqcthbrXA8PCIAD/1DIWkKDZcKLRvieuKB5D4GzhAy97iy62vOsoMUdFjKDcdloZaa7SmPBX1ru4ipifamVdH0Ko9NIpJtVNdsTirgeldGLqN6r9wqjh/T+yma4k0hInRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Bm9OXERr441yIJupS5vKlB1JTrIp2r0DORZcd1kZn8s=;
- b=bFhWbF0tLLFXkiQJi2YpC2e9Hqfn5WOQcxeOw7qM76aDVfcNDbg34siAi/98UIC2Dzojpq7AfNsmzQ66NiNo7hZU5XoCcRvV+q1zMRWJLOu4n/iFqFFdco7ctbeq5B6L4EXUQCFjfDto50Ykmnxj3BIF872/qlhG6dYY07AxNL0UESpPtRvi9U+HNdGoQJtgZHDX1rxxCXtJlJRphdDwKb0J68R818oqjHCU7tjl8JPhdHQFzAC7ka3MHhn2kYQQXcS3u0wekb7LDLu0dHUWzk3PBpNj6MslBPGPhBY19Ojdhc5Q4kFVIqQrnFyIu/GS2Iz/T4c1jFABaF68uyYSIA==
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com (2603:1096:400:426::11)
- by SG2PR03MB6610.apcprd03.prod.outlook.com with HTTP via P2P;
- Fri, 18 Dec 2026 12:41:11 +0000
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0]) by TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 12:41:10 +0000
-Message-ID: <1aac87a1-3852-4f86-8a7c-73d0ce66bc84@amlogic.com>
-Date: Fri, 18 Dec 2026 20:41:05 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] drm/meson: Add RDMA channel support
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
-From: Ao Xu <ao.xu@amlogic.com>
-In-Reply-To: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TPYP295CA0060.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:8::19) To TYZPR03MB7396.apcprd03.prod.outlook.com
- (2603:1096:400:426::11)
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com
+ [209.85.222.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3644810E154
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 20:22:47 +0000 (UTC)
+Received: by mail-qk1-f173.google.com with SMTP id
+ af79cd13be357-94a7abed56aso236670485a.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 12:22:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797625366; x=1798230166; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=EWtUFvsZVoSJnnfdIioq7mweFVtgrvdG4W/Rw1c1kvc=;
+ b=BkLrDlwiSxopZycWx6538DbuGwWOw6384753ee58vYxjN4I/dYuksihhrU8Vwo279v
+ jlPVW0+zlMgq9wIntNjcjPLduVEGs6OKjyp0YyX6GflCQlBq0keyBpB8WmFlj4hgSWYs
+ Do5Rial3ta7HetpFVCn6YdqKN/Y470WRIyr+yNQTouWJbEZyLcUGeS1QLIRwJDV04jF4
+ 3AWi/p17NHvbqQ3c0PHgXWRuNIqgY6s+RHUixFkW6QDKqwAgqG3sMKPOlvHX6880nB0E
+ S+V2ZZVpEtbSj+5Ny6jcrqYTz5iGeaR0GOf9UfGTMj+wcN49LSjcapyw35+ETY+YIheS
+ Z+qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797625366; x=1798230166;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=EWtUFvsZVoSJnnfdIioq7mweFVtgrvdG4W/Rw1c1kvc=;
+ b=dEikJZDoxOtinUn7iPYAh9MPjHQEYKm20Mm8jIJPTV2Uaktoi5qLQzCo/RMknLXbXT
+ s982tZDhF3+WNcde455G/7fvhYfFtQgsxzobS16PSe31UQHi44GiHrWgL6aHJKZi9XIO
+ l1JBh7MAcBVTO4LTnL6Frj6FwU/CQ7q+jq7dzE4L8ryVNubvtotlu2xY0tVEo+YAYc76
+ cHc4R0+/GWiWIV22+JfIrCB71JG/Oc7ljiqoFxLbjyPySqxAqUmo+ql1Pon6Q+VpEBTw
+ WUODVtf85p8uT9GDDDd5m//C+9nfyisPlIxUfRNJ05yU+fgcVWUObk6mTJik2TF4TNlv
+ 7kwQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEYEm3RCLKvTMdrYeQNV2j8pA9YZ0cuTmb6p+bJoAN2W3si2u7YH9RscJD5SNNN4Mk33BRzoguem6Y=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGGqAg6kCQ2QsSC8wvLIy/ijycAtObbou3e0Ztnf7PzLXL4rvOP
+ r8WHg/58wSEZlvEkd8bL5sz5UOg7E4nZK7yu9TTHH65suXGmOoxvhNoj
+X-Gm-Gg: AZFdTZf9r346DR1hhc0oKUvqDanVom58RyR1I87njdn8IjYiwrveX/Z/ZICOkEol6IG
+ Z4vN97X86KZapuY+XX58SVhWR9+BqDIjo7fOqufYojSI6y4JAJYjUcQUVuCsAFRKbJeO3Bt1dgD
+ LmVjZy2Z4Bxut9L5CbVzYOD6LOIEE4DcwI2youIlfZuF9EDwka0UIWd85QFKDKwyRJqmD4Ymha6
+ qnYoRIhxw59uWSdYaEvPA130WngSlyRf5itt0EkSAWuj+90YrOK/W7Y5xWXGalQIYDCZf4TKXPs
+ Tsi17UHRneo+u5tqb7g4VwlOfUa5VEfl2bfiz2VqDnf+RiYnlM+Y2TdAYv6prTUy5ObuGMfzq4m
+ ZSiWQuY66wzCO4UMUBobbu67AgZsqetFVpco0K7a0OLDmGo9pq41jpYZJrwF727loJX4Oz5DbR2
+ JzO5ebJ5c14jMtdbeZDZuvNTX/HWb083PvoQWximdzm5w/1EhkWPOm+5QFQnY2qiF0O5AvvrZsu
+ oeaG+Inr3ZvlGHkVONqrFh5scAqfCJP/aU1KpidkpNzjPU5PfmZdArLG8mcU+d6UFF3ZnbD7net
+ x552eHcqsQS9wcSIQa4hhrg1hY8pIi1v0Cr5IgQVo/mJTKRbSbWm17ET5G8LTLydv/6ZZc/7zFx
+ oVRQQQWFNZSdrhWANxRVuEWsMsQYutzynsBPoj1D/jBRLiTaxjU5ncmpBFdFwpIUL4AoB1kqBiP
+ RbklGQ8J5VNUp+pVo=
+X-Received: by 2002:a05:620a:4556:b0:93e:49eb:a274 with SMTP id
+ af79cd13be357-94f11ff6c8emr1294102685a.23.1797625365816; 
+ Fri, 18 Dec 2026 12:22:45 -0800 (PST)
+Received: from server01.dyck.services
+ (hlfxns016cw-156-57-141-101.dhcp-dynamic.fibreop.ns.bellaliant.net.
+ [156.57.141.101]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94d3df63e14sm741566485a.13.2026.12.18.12.22.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 12:22:45 -0800 (PST)
+From: Aaron Dyck <aaron.p.dyck@gmail.com>
+To: alexander.deucher@amd.com, christian.koenig@amd.com,
+ amd-gfx@lists.freedesktop.org
+Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
+ matthew.brost@intel.com, phasta@kernel.org, dakr@kernel.org,
+ dri-devel@lists.freedesktop.org, Aaron Dyck <aaron.p.dyck@gmail.com>
+Subject: [RFC PATCH v2 0/5] drm/amdgpu: fix the state left behind by a failed
+ GPU recovery
+Date: Fri, 18 Dec 2026 16:22:27 -0400
+Message-ID: <20261218202232.1584120-1-aaron.p.dyck@gmail.com>
+X-Mailer: git-send-email 2.52.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB7396:EE_|SG2PR03MB6610:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: e7a7eb45-77a1-49f8-b14c-5ac067d06931
-request-id: 99d40f32-5da0-4db1-8e91-08df5d0431c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|7416014|42112799006|1800799024|11063799006|56012099006|261009223027099003|6133799003|921020|22082099003|18002099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003|261022075727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: RE0R0gzzLFYP+YRrNE92S83VTUGJ/sxUCPffertVZLH/Hb2VQLS1574paUck5BOluXT1/oUJ6sTLyd5wyWohNxxLseqviP+scyhEh2K+2+sDzH9XiOGA5tivCeT5UQwpWm8UTy6/CPL0F5/Ap2Px7cGlW0OfntJeyXMMsN9LiVPEH5l7l+8FFEyzaYWkXP0z+oZoJugqoJ9Y7ygRJRWDiHlPcK+PWFgVtQQdXOSnxAqkeihL/KWPrEYMAU28clIdjsfflbdQn3i1ZiDkLZoLifi2j5ZwV4MvXnWCQmWbq4MQA3hH0e53Nb1WjC9JRPT742ZkSY9pbBPnxnmcIUBnyazeI4ZaDny8lJ98yKnjVHuv9zb3km+SOYrt5aIwpWp/18zcoGyOqbR6HroadebPn2ted3f/6X+5nOS0SpZ0WdxmGrszZNOp+I82KtYaqeP3Q3B8kVVTG1l5kGJUkOfO0PA+EZwahtmzqaoQCiDS/Eh/uAQJ2bxyawa4eVvi+KcFLAigGiY2yXzLYINgQowv+kCMpss9D2QYQt2B+cbXUmIlZpcA5OxxsYb1mg0MWIPj4JBOdbEX4z8J4ofqef+5foyV/R5LoieID26xa+Lulc23G5BGPjizrkQ8gHlRhvb/G6AXESeJ19Nh9y2Ru2wKY6iZuQq99pz2D+wLEPEbtboof0NCzHsPZX9G4voijEy9Ii9CTqKUuGbli8kPMhty/w==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(7416014)(42112799006)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(921020)(22082099003)(18002099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261022075727099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y1BxMlhiekhtaXZ2YjRoSnY4OUlNSTZrWWtuY3BBcGtXMnBMWjI3WFl4Z1R2?=
- =?utf-8?B?UGVkTndUTzAzN0NtcnUyTVM1OUR1eUxPbGh0ZzUzdVUrYmdtcEtMQThwcmFm?=
- =?utf-8?B?VERoK2F4cEswMStOZld4cFQyNGdLZ2RwU2ZMMXoyWFAvVE91VkNQcVZETStE?=
- =?utf-8?B?Z1NQZ2l4dzVISGc2dG9tZEQ1NXFaYkIzaC9IUjB4Q2NiYklNUzFrLzNyYlZF?=
- =?utf-8?B?bDBHYmhXRkRNdnVLUGwrOUZSUk9UWDlNM0NINXU1Vmd6RjIyLzVma0ZURjg1?=
- =?utf-8?B?ck05WE1VaVlNcFpIZ0Qrc1hJa0FocmJDMkZmamEwNjl5WENqeDRDb1FCTkt1?=
- =?utf-8?B?MEZQOTZ1UkpsWXhlNy80ZEZQOVdLMzVMRURyUVNnaXNnQnlBVDlQdkdTRlUr?=
- =?utf-8?B?ZWZDUnIyamxpa2lJZHVWS2JianNyMXk4M3kxcDN4b2pnNHA5Tjc2cEdCOTB2?=
- =?utf-8?B?WVJsdU9NL08vcytuaTlCYmJmUTl3cTJnS2duNFRIV0EvSGh1bVo2UGhLTHpm?=
- =?utf-8?B?MHFJTnhWK3phTHRpekEvRzdoazF5NUtPdVh6M2psUnJlMk9uK1JSM01iNW9N?=
- =?utf-8?B?ZmdLYzJVaW9XMk5rSUVSY2xMckl2ZGlRckg2a3d5OTVVMWtxaDJJNzRhbUxn?=
- =?utf-8?B?blpyc21mZWxPUGZlbWhKUFYvcy9Wd3lJTDIwSFdPWVJCRXhpMzBoNDVtUCtR?=
- =?utf-8?B?ZE1VaDhxaFpUOWh1TTJDQmh2VHcyYkY2TmJCL2xaUlNBWnErdmk2MlBYMnhk?=
- =?utf-8?B?dEtTN1dBMndqbXhBOGU5WWV5MjU1eUZSVS92VHd2bGdPYkt6Z3VzaXl3WWpR?=
- =?utf-8?B?S0VsK1FTT2lDNnRsYlJVZWZqY2g4VzJpbWc4TEltUHJCUFhSV09ycjlSQlN0?=
- =?utf-8?B?VW03VC9yVllWNkNEL21QSmVDQXpLMFhrYlNvdUlBSGJHVnhpQjJ0eFVhRHM2?=
- =?utf-8?B?aDFxNVpmd2YxSHJDY0Q0YmRqVnMzUmpwbTJRQkE1c2xabStDQU5HVVdURnhx?=
- =?utf-8?B?azhLdEg3aldYN1ZzaGJvKzUwNVpObVpTdUh2d01pWWo5ZCs3NmRjd0JYdDRw?=
- =?utf-8?B?V3FyM1Axdk9XZkQxWTc1NFJ3c3lGd0xlZnZ1dUNHdXVTTlZRVTMrYmsvQzBV?=
- =?utf-8?B?ZWFabGliaU5qMFBiekU2YWJVSTFYeWt2Wmd6TU9PNFF0MTlqWjZRNVh5Uk41?=
- =?utf-8?B?SG5yMEhZY1owOHNlZkY5cElRVGFxeTdEcHozUzVybmxSZkRmMnJRcnN6RXo5?=
- =?utf-8?B?TXh4RC9EWktnSW1sSFdhUkxqaTRpVmdmVHNqSWNKN1p0Z0pCUW40TmNZY2Ju?=
- =?utf-8?B?ZHBON2ZoakN5dXcwdHNCYm1LRzY4N2k4TVZBMVMrUmxObk9TODVmZmRzSDha?=
- =?utf-8?B?amwvWGFUZEFuV2ZPL2RnL3Q3OEFHeENkT201Yi85M3FuN0E2Rnk3SEpVUGVi?=
- =?utf-8?B?cDJQWEVHOWRlM3JLYVY3Q2F4M1VZQlRhbTN2THR0eVJvaHg5YzlMdFI3amhG?=
- =?utf-8?B?M2dCeDhFek5HLzZIL1VaK29TSTJhaUw3bVhHSDVGc1NUaDA2aDVhdlhNUWZq?=
- =?utf-8?B?K2U0UE1xSUxFTUJkVjhMZnZYVnFMR0xJNnJFT01JWHZUQ1NGVzd6OWJycmpv?=
- =?utf-8?B?dHU3VWtPUmQzcXIxTTNzS3g0ZndTVEs0c3QwOUljYURUWjN3VGgxejhwZGV1?=
- =?utf-8?B?LzVpaVZqdGdCOGRvVG9ieHJ0QzBjNUhNOWpsb2hkam9uclJCV2VCNU9ZZ1Vs?=
- =?utf-8?B?MFNBUzBQZ1dZMTRva2JFcGV6eGFiL01WR0V6aVIrRUo1a0laQ2JlcHZDZHVm?=
- =?utf-8?B?UTFTbTdLOVpLR2J3OW5oQzI0V3pmbEJ4aDV0bW1lajhrZThORWRSb2ZxMVgx?=
- =?utf-8?B?N3BlQm81N2JlbVg1cEJmMXEzWkZQUUpWYmV1RnVZTnlwbUNhS2FYUzRaOG0v?=
- =?utf-8?B?SXVCSXBtTllmZ1poOXI5RXFJRml0dmhWRmdwbHl5UER6ZC9aaXVFMmJ3dEdz?=
- =?utf-8?B?eWVJUVY2Q0ttd1dLYVhucG5QUXJmTzdrZm9NbDNZdzBNRm9hemYyUWtyOER5?=
- =?utf-8?B?UlZiN0pVWFUyQjJJdUVEYmtneXFUbU10L1JqcFhkRlBoUFNvOTJPSkVhdWVm?=
- =?utf-8?B?eVFvYmdhelhoU0ZwUVlIL1hYemh2SS84UFc4RTBISC9QeGlvdDNsYnN4akJL?=
- =?utf-8?B?TW1OeTRZY21yc1RIMk53WVM4U2laL2NkZFJLQ0tGcTNZdmowUTl0aU9sSFF6?=
- =?utf-8?B?b3JGaHFmamVtbzVjNTYzay9lUk5mNVlGbmw4V1JJWC9NZ2prcjJqMG1lcFlC?=
- =?utf-8?B?MzZJU2VROXlFWnpGZTZGblNydUNmdVNRb0xjRnhzbU12TEhQenpWUT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 99d40f32-5da0-4db1-8e91-08df5d0431c3
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB7396.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:41:10.7609 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4Py0NyQ6Keoh4DL7pTp/+P2ri8rxsT8ZB1T4yfEPsiOlP6VlgepBb4wrN7x5PTOeqFr5y2U68GbsvxTRQ9p5KA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PR03MB6610
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sun, 20 Dec 2026 11:04:04 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -134,54 +90,287 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry, please ignore this patch series. The subsequent RDMA and VPU 
-pipeline refactoring will be combined into a single patch series.
+This series changes what amdgpu does after a GPU recovery fails. A failed
+recovery leaves the following state in place:
 
-在 2026/12/18 16:09, Ao Xu via B4 Relay 写道:
-> [ EXTERNAL EMAIL ]
->
-> Hi all,
->
-> This series adds RDMA (Register DMA) channel management support for the
-> Amlogic Meson VPU driver, along with the necessary device tree bindings
-> and DTS updates.
->
-> The Amlogic VPU embeds a Register DMA engine that can replay register
-> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
-> is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
-> interrupt (SPI 3). The current binding restricts the VPU node to a single
-> interrupt, and the driver has no infrastructure to manage RDMA channels.
->
-> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
-> ---
-> Ao Xu (5):
->        dt-bindings: display: meson-vpu: allow RDMA interrupt
->        drm/meson: Add RDMA channel management
->        drm/meson: Add RDMA register buffer management
->        drm/meson: Add RDMA channel hardware configuration
->        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
->
->   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
->   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
->   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
->   drivers/gpu/drm/meson/meson_drv.h                  |   2 +
->   drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
->   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
->   6 files changed, 652 insertions(+), 4 deletions(-)
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261218-meson-rdma-f12131ce35b1
->
-> Best regards,
-> --
-> Ao Xu <ao.xu@amlogic.com>
->
->
+ - asic_reset_res keeps the error of the failed reset, and the next
+   successful recovery reports it as a failure.
+ - dc_lock, taken by dm_suspend(), stays held when dm_resume() does not
+   run. The next recovery and display commits on the device block on it.
+ - The schedulers stopped for the recovery stay stopped. Queued jobs never
+   run and their fences never signal, the timed-out job is never freed,
+   and the job timeout fires again and starts a ring reset on the failed
+   engine.
+
+ 1. Clear asic_reset_res on the failure path, and log it.
+ 2. Release dc_lock on the failure path, keep the saved display state for
+    the next reset, and cover the PCI error recovery.
+ 3. Do not fail a recovery for an error before the ASIC reset, when the
+    reset itself succeeds. Without this, patch 4 would reject user work
+    on a device that works.
+ 4. Keep user work off a device whose last recovery failed: reject
+    submissions, complete queued user jobs with -ENODEV, start no reset
+    from a job timeout, send a wedged uevent. Kernel jobs still run.
+ 5. Restart the stopped schedulers on the failure path, except the
+    memory management rings (TTM buffer functions, VM page table
+    updates) that are not ready; those stay stopped.
+
+Patch 5 depends on patch 4: without it, the restarted schedulers would
+run user jobs on hardware that did not come back. Patch 5 carries the
+Fixes tag of the refactor that removed the restart, but neither patch
+applies to kernels up to v7.0 as is (see below).
+
+Patch 2 carries Cc: trailers for the display maintainers, patches 4 and
+5 for the scheduler maintainers.
+
+Why not only drm_dev_wedged_event() after a failed recovery: the event
+tells userspace that the device needs a rebind or a bus reset, but it
+does not change the kernel side. The stopped schedulers, the held
+dc_lock and the reset attempts from job timeouts stay. Patch 4 sends the
+event with the rebind method, and for a dGPU also bus reset; an APU
+gets no bus reset, because its bus is shared with other functions of
+the SoC (audio, PSP/CCP, USB). The prerequisites in
+Documentation/gpu/drm-uapi.rst are not all met: fences of kernel jobs
+are not all signaled, kernel jobs still run, and only command
+submission is rejected. This is on purpose: a later recovery can still
+bring the device back. The series does not mark the device unplugged
+(drm_dev_unplug()): that would also end the display and the buffer
+object handling of the device, and a later recovery through debugfs
+could no longer clear the state.
+
+Changes since v1:
+
+v1: https://lore.kernel.org/amd-gfx/20261216135849.1115262-1-aaron.p.dyck@gmail.com/
+v1 received an automated review from sashiko-bot, which prompted most
+of these changes.
+
+ - Rebased onto amd-staging-drm-next: the restart uses
+   drm_sched_wqueue_start(), because the recovery now stops the
+   schedulers with drm_sched_wqueue_stop() and force-completes the
+   hardware fences. v1 patch 3 is split into patches 4 and 5.
+ - Patch 1: Fixes tag; the error report is shared with
+   amdgpu_device_sched_resume().
+ - Patch 2: the saved DC state is kept for the next reset and released
+   when a modeset makes it stale, on a full resume and in dm_sw_fini().
+   dm_resume() returns -EINVAL in a reset without a completed
+   dm_suspend(). The ISM work is enabled again on every exit that skips
+   dm_resume(). amdgpu_pci_slot_reset() releases the lock too. The retry
+   deadlock reported on v1 is not reachable on this base, where
+   dm_suspend() already unlocks when the zero-stream commit fails.
+ - Patch 3: new.
+ - Patch 4: only user jobs are skipped; kernel jobs run.
+   amdgpu_cs_ioctl() returns -ENODEV, amdgpu_job_timedout() starts no
+   reset, a wedged uevent is sent, and reset_res is stored before the
+   reset lock is released.
+ - Patch 5: a per-ring flag records the stopped schedulers; not-ready
+   TTM and VM page table rings stay stopped; smp_wmb() before the
+   restart.
+ - Tested on hardware with a display on the iGPU (below). Link,
+   Closes and Cc trailers added.
+
+Testing:
+
+Tested as a backport to RHEL 9 (5.14.0-741.29.1.el9_9), not on mainline
+or amd-staging, on a Ryzen 5 7600X with the Raphael iGPU (VCN 3.1.2)
+driving a 1080p HDMI display and an RX 5700 XT as second GPU. The
+display was checked visually. The cases under "Results" ran once each;
+the patch combinations at the end of this section ran three times each.
+
+The backport differs where 5.14 requires it: the restart uses
+drm_sched_start(sched, -ENODEV) with a guard that keeps stop and start
+paired, jobs that were on the hardware of a ring kept stopped stay
+pending instead of being force-completed, there is no ISM, and
+amdgpu_job_timedout() sets DRM_GPU_SCHED_STAT_NO_HANG explicitly.
+
+Two kinds of failure were used:
+ - Injected: a test-only patch fails the reinitialization with
+   -ETIMEDOUT after phase 2, before the display resume, optionally after
+   marking vcn_dec_0 or sdma0 not ready.
+ - Real: a test-only patch skips the per-ring reset after a VCN job
+   timeout, and the full MODE2 reset then fails on the hardware
+   (vcn_dec_0 ring test, -110).
+
+Results (details in the patches):
+ - Three successful recoveries: the picture came back each time.
+ - Injected failure: dc_lock released once, display dark, command
+   submission -ENODEV, one WEDGED=rebind uevent. The next successful
+   recovery restored the same picture for the same KMS client, showed
+   the new mode after a modeset while failed, and did not restore the
+   mode of a client that closed while failed.
+ - vcn_dec_0 not ready: decoding worked after the next successful
+   recoveries. sdma0 not ready: no job ran on it or completed without
+   running until a recovery succeeded.
+ - Suspend error reported by a test-only patch, MODE2 reset successful:
+   encodes kept working. With patch 4 and without patch 3, they were
+   rejected until another recovery ran.
+ - sdma0 stalled by a test-only patch, ring still ready: no reset
+   started in 60 s.
+ - Real failure: one recovery, no second ring reset, no lockup; a manual
+   recovery returned -110 within 1 s; encodes rejected; a cleared VRAM
+   allocation read back as zero and data survived an eviction. A reboot
+   from the failed state worked. After S3 the display came back,
+   command submission still returned -ENODEV, and the next recovery
+   succeeded.
+
+All 32 combinations of the five patches, including none, were also run
+three times each (96 runs, all valid). Each run had three parts, the
+last on a fresh boot of its own:
+ - A test-only patch makes the suspend step of a recovery report -EIO
+   while the MODE2 reset itself succeeds. Then a new encode is started.
+ - A test-only patch makes a recovery report -ETIMEDOUT after the display
+   resume. Then another recovery is run.
+ - The real failure described above, with a new encode, a manual
+   recovery and, where the display recovery allowed it, a suspend to
+   RAM and a recovery after it.
+All three runs of every combination had the same outcome, and each
+patch decided the following (48 combination runs with it, 48 without):
+ - Patch 1: the recovery after the reported failure returned 0 in all 48
+   with it and -110 in all 48 without it.
+ - Patch 2: a later manual recovery returned -110 and the machine stayed
+   up in all 48 with it. In all 48 without it, a task was blocked for
+   over 120 s and the hung-task check panicked the machine
+   (panic_on_hung_task is set on the test machine). dm_suspend(), which
+   takes dc_lock, was in the blocked trace in 35 of the 48.
+ - Patch 3: the recovery with the suspend error returned 0 in all 48
+   with it and -5 in all 48 without it. With patch 4 and without
+   patch 3, a new encode was refused after it in all 24 runs; with both,
+   in none.
+ - Patch 4: no automatic reset followed the real failure in all 48 with
+   it; one did in all 48 without it.
+ - Patch 5: the client that hit the failure exited in all 48 with it
+   and was stuck in all 48 without it.
+ - Patches 4 and 5 together: a new encode was refused and exited in all
+   24 runs. In the other 72 it hung.
+ - Patches 2, 4 and 5 together (12 runs): the suspend and resume worked,
+   the display scanned out the same 1920x1080 mode afterwards, and the
+   first recovery after the resume returned 0 with patch 1 and -110
+   without it (the second returned 0). An encode worked afterwards.
+
+Not tested: mainline and amd-staging, the drm_sched_wqueue_start()
+restart and the force-completed fences, ISM, a failed PCI slot reset,
+XGMI, user queues, weakly ordered CPUs. The v1 runs, including control
+runs without the patches, are described in the v1 posting.
+
+Build: on amd-staging-drm-next, each patch compiles without warnings
+with W=1 for the touched objects, with DRM_AMD_DC on and off (x86_64,
+gcc 11.5.0), and drivers/gpu/drm/amd/amdgpu/ builds and links in both
+configurations at the end of the series. checkpatch --strict is clean,
+and kernel-doc reports no new warnings.
+
+Known limits:
+
+ - Stable: up to v7.0 the recovery uses drm_sched_stop() and
+   drm_sched_start(). Patch 5 does not apply there and needs a different
+   restart (drm_sched_start() with an error for the detached jobs).
+   Patch 5 must not be taken without patch 4, and patch 4 not without
+   patch 3. Patch 2's Fixes tag reaches back to v5.8, where the failure
+   path differs.
+ - amdgpu_cs_ioctl() returns -ENODEV after a failed recovery, which is
+   new to userspace. How radeonsi and RADV report it (device lost or an
+   unknown error) was not checked.
+ - A suspend to RAM does not clear reset_res. After a failed recovery the
+   device rejects user work until a recovery succeeds or the driver is
+   reloaded.
+ - Kernel jobs run on the failed device. If the engine they use failed
+   while its ring is still marked ready (SDMA keeps sched.ready over a
+   suspend), they time out. No reset is started then, and the jobs stay
+   pending. If the SDMA ring is not ready, patch 5 keeps it stopped and
+   its jobs stay pending as well. Processes that wait for them, such as
+   amdgpu_vm_fini() at exit, wait until a recovery succeeds or the
+   machine reboots. This avoids a reset loop at the cost of hung
+   waiters. A later successful recovery force-completes the pending
+   jobs, as every recovery does, so the moves, clears and page table
+   updates they carried are taken as done without having run. The
+   memory state is not consistent after that recovery either; this is
+   the existing reset behavior. Counting a failed recovery as VRAM lost
+   would invalidate the old VMs, and is not done here. In testing, an
+   encode client blocked with sdma0 not ready until a recovery
+   succeeded, and with a kernel job pending on sdma0 a CPU move of a BO
+   waited 15 s in ttm_bo_wait_free_node(), returned -EBUSY and hit the
+   WARN_ON(ret) in ttm_bo_move_sync_cleanup().
+ - After a failure, TTM delayed-delete workers waited about 15-25 s for
+   queued work of a client to drain.
+ - Until a later reset succeeds, the displays of the failed device are
+   off. A dm_suspend() failure in a recovery whose display was already
+   suspended fails that recovery in phase 3, even if the ASIC reset
+   worked. The mode2 reset handlers (sienna_cichlid, smu_v13_0_10) do
+   not resume the display: after a failed full reset, a later mode2
+   recovery leaves it off. Display commits are not rejected in
+   atomic_check: rejecting them would also fail the commits that turn
+   displays off, including the one at unload. Commits that update a
+   stream can trigger WARN_ON(!status) in amdgpu_dm_atomic_commit_tail()
+   and DC asserts. Page flips and commits time out, so closing a
+   page-flipping KMS client took 25-35 s in testing (3 s with a static
+   mode). DMCUB logs diagnostic errors while the display is not resumed.
+ - The PCI error recovery releases dc_lock on failure but does not
+   restart the schedulers or clear asic_reset_res. The device is
+   reported as disconnected.
+ - Syncobj waits do not report fence errors. Jobs already queued when the
+   recovery failed complete with -ENODEV and look completed to such
+   waiters. New submissions fail in amdgpu_cs_ioctl().
+ - User queues are not covered. Their hang detection still starts full
+   recoveries against a failed device, so with user queues enabled
+   (GFX12) the reset loop that patch 4 stops for job timeouts remains.
+ - A failed health check stores reset_res before the reset lock is
+   taken. Recoveries from the reset workqueue are serialized; the hang
+   detection of user queues is not, and could overwrite the result of a
+   recovery that succeeded in the meantime.
+ - Not covered: KFD (amdgpu_amdkfd_post_reset() does not run after a
+   failed reset; kfd_locked is a global count, so KFD opens fail with
+   -EBUSY on every GPU in the system, also after a later successful
+   recovery), HDMI audio (suspended
+   before the reset and not resumed), RAS error queries against the
+   failed device, and mp1_state, which keeps the value set for the
+   reset. amdgpu_device_gpu_resume() handles these and does not run
+   after a failed reset; it accesses the hardware, so it is not called
+   on the failure path.
+ - After a failed recovery, the next recovery prints a WARNING from
+   amdgpu_irq_put() for each interrupt reference taken in late_init. This
+   is existing behavior that was not reachable before patch 2. A possible
+   fix is to drop those references in amdgpu_device_halt_activities()
+   and take them again only in late_init, so that hw_fini does not put
+   references that a failed recovery did not take; this series does not
+   do that.
+ - XGMI: amdgpu_do_asic_reset() stops waiting at the first node whose
+   reset failed, so the reset work of other nodes can still run after
+   the failure path. Waiting for every node is not safe: when BACO entry
+   fails on one node, amdgpu_device_xgmi_reset_func() skips
+   task_barrier_exit() and the other nodes block in the barrier. This
+   series does not change the XGMI path.
+ - Rings that a per-ring or engine reset leaves stopped and not ready,
+   outside a full recovery, stay stopped after a failed recovery.
+
+This RFC asks for review of the approach in patches 4 and 5, in
+particular of the job timeout check and of leaving kernel jobs pending
+on a failed engine.
+
+Aaron Dyck (5):
+  drm/amdgpu: clear asic_reset_res when a GPU reset fails
+  drm/amdgpu: release the display lock when a GPU recovery fails
+  drm/amdgpu: do not fail a GPU recovery for an error before the ASIC
+    reset
+  drm/amdgpu: keep user work off a device whose GPU recovery failed
+  drm/amdgpu: restart the schedulers of a failed GPU recovery
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c        |   5 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    | 230 ++++++++++++++++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.c       |  23 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.h       |   2 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h      |   8 +
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 150 +++++++++++-
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  11 +
+ 7 files changed, 393 insertions(+), 36 deletions(-)
+
+
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+-- 
+2.52.1
+
