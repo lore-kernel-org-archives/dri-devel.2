@@ -2,65 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07386606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87B4606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E0qVOtoq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0ME5SVm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4FE2110E7DD;
-	Fri, 18 Dec 2026 19:12:10 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D17610E0DC;
- Fri, 18 Dec 2026 19:11:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797621119; x=1829157119;
- h=message-id:date:mime-version:from:to:cc:subject:
- content-transfer-encoding;
- bh=DOcoEXvDy6TVXShY4YOUZUVmrNC6t3UZz9F21qRk+rc=;
- b=E0qVOtoq58ulFwnxrNFjwPLKoA4VYjOoo8o7vbGu8SvqogVs1Q+xfKmW
- TeyN9Iwao70W11ZxHUMqxld17dwL/fI3eB06WPpg6gkpEIU0CxJUT1X9B
- z4c4MgQqhkAIuGMNQh/dFrpXEVQGvMx/NZorC3MBf8JfswrFjcYWLxTgN
- CT0N9+KCcr9zS4rF0b2r8Dzrk7qytMEyith4Xp67ghUK4lFsFn3KYGFZq
- /ByiifKO8IMHE4cajJpo2rAJ26ssuknhIP5WyCsVKkXf6/txMBt1IZfOc
- 5rBkMMYcd6WZQYN2qtTI2iUSMbSL/8QWMNpzOTmw2qE1K4ijeiHokMN/8 A==;
-X-CSE-ConnectionGUID: Rkz59h/TSGePA1xU7jDHmg==
-X-CSE-MsgGUID: LRXQ0zKLTDCeZ7vPOLbghA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6800516"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6800516"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 11:11:59 -0800
-X-CSE-ConnectionGUID: tjWJJExDTISCk56p3/tElA==
-X-CSE-MsgGUID: jZl7TvoBRHKSK8mk1MN40w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18586374"
-Received: from amilburn-desk.amilburn-desk (HELO [10.245.244.239])
- ([10.245.244.239])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 11:11:55 -0800
-Message-ID: <bd4b7cdd-a788-4240-bad8-4f5e3f0ad8b6@linux.intel.com>
-Date: Fri, 18 Dec 2026 20:11:42 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 53C8A10E79C;
+	Fri, 18 Dec 2026 19:12:21 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C33C10E7DD
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:12:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6DA02403BB;
+ Fri, 18 Dec 2026 19:12:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8861F000D9;
+ Fri, 18 Dec 2026 19:12:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797621122;
+ bh=GnuM8oHrDDdTqBS0ax4jLREMriCupmS5E8JxkbmOoqQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=R0ME5SVm0EDHbUkuQnhcwmIXAcJiewgZPl2XDtGE+MHRw//1yFg04US77kqhRPT0l
+ TLfr+REV8y7kFQiOgnmqNFU1LRbWqwbwIVX+CHMOKscBEaM9tjUJaR7rdNTmnjiIpy
+ HaFCyOnbZc9qJR0nlJvNHcGKsYxM4aXoSJVM4lb/H15/PCL0Gf/Nlw40CeiKoEUneu
+ nZVGUg4Zas3rV0gf44GcMnbR38twdPMi0Wxg0rJMKP5YaLniXTHn5hc/DD15KJyPmu
+ EQnsvGy3SYO/dbs6hAS9ZezTggRWWMFoD+/VsxodvlgIUpl2mxdRhYvD++rVsZJkvz
+ AdzShliTfrHiw==
+Message-ID: <sashiko-outbox-278484@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 27/42] drm/vkms: Introduce configfs for plane zpos
+ property
+To: "Louis Chauvet" <louis.chauvet@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261218-vkms-all-config-v8-27-009c1c59b71a@bootlin.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-27-009c1c59b71a@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Simona Vetter <simona.vetter@ffwll.ch>, Dave Airlie <airlied@gmail.com>
-Cc: dim-tools@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Oded Gabbay <ogabbay@kernel.org>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Jani Nikula <jani.nikula@linux.intel.com>
-Subject: [PULL] drm-misc-next
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 19:12:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,217 +51,267 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dave, Sima,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] drm/vkms: unbounded configfs zpos values overflow
+  drm_atomic_commit_zpos_cmp()
+- [Medium] drm/vkms: vkms_config refcount leak on __vkms_create() error
+  paths
+- [Low] drm/vkms: zpos ABI docs contradict immutable plane checks and
+  omit device rule
+- [Low] drm/vkms: data race between plane_zpos_*_store() and
+  vkms_config_show()
+- [Low] drm/vkms: undisclosed zpos error-handling change in
+  vkms_plane_init()
+--
 
-Likely final pull request for drm-misc-next.
+commit be6f6e7f57aafaeb06837d85e900053f8ed24f07
+Author: Louis Chauvet <louis.chauvet@bootlin.com>
 
-Kind regards,
-~Maarten Lankhorst
+drm/vkms: Introduce configfs for plane zpos property
 
-drm-misc-next-2026-12-18:
-drm-misc-next for v7.5:
+This commit exposes five configfs attributes to configure plane zpos
+properties and updates vkms_plane_init() to return errors from zpos
+property creation.
 
-UAPI Changes:
-- Describe Qualcomm UBWC layout.
+> diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/=
+testing/configfs-vkms
+> index 312631d129850..2db0c950adc41 100644
+> --- a/Documentation/ABI/testing/configfs-vkms
+> +++ b/Documentation/ABI/testing/configfs-vkms
+> @@ -174,6 +174,42 @@ Description:
+>  	the driver, '-*' to remove all. Reading returns the
+>  	supported formats, one fourcc code per line.
+> =20
+> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_enabled
+> +Date:		Nov 2025
+> +Contact:	dri-devel@lists.freedesktop.org
+> +Description:
+> +	Enable or disable the zpos property. Value: 1 - enabled,
+> +	0 - disabled.
+> +
+> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_mutable
+> +Date:		Nov 2025
+> +Contact:	dri-devel@lists.freedesktop.org
+> +Description:
+> +	Create the zpos property as mutable or immutable.
+> +	Value: 1 - mutable, 0 - immutable. No effect if
+> +	zpos_enabled is not set.
+> +
+> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_initial
+> +Date:		Nov 2025
+> +Contact:	dri-devel@lists.freedesktop.org
+> +Description:
+> +	Set the initial zpos value. Must be between zpos_min
+> +	and zpos_max. No effect if zpos_enabled is not set.
+> +
+> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_min
+> +Date:		Nov 2025
+> +Contact:	dri-devel@lists.freedesktop.org
+> +Description:
+> +	Set the minimal zpos value. No effect if zpos_enabled
+> +	is not set.
+> +
+> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/zpos_max
+> +Date:		Nov 2025
+> +Contact:	dri-devel@lists.freedesktop.org
+> +Description:
+> +	Set the maximal zpos value. No effect if zpos_enabled
+> +	is not set.
 
-Cross-subsystem Changes:
-- Remove inactive qualcomm reviewers.
-- Fix some dma-buf selftests.
-- Add scope guards to dma_fence_unwrap_for_each()
+[Severity: Low]
+Does this ABI documentation match the validation enforced by vkms_config?
 
-Core Changes:
-- Kernel-doc fixes.
-- Populate monitor_range from a DisplayID v2 timing block.
-- Optimize drm/fixed msbset slightly.
+vkms_config_valid_plane_zpos() returns true immediately when zpos_mutable
+is 0, and vkms_plane_init() creates an immutable zpos property using only
+zpos_initial.  So zpos_min and zpos_max have no effect when zpos_mutable
+is 0, and zpos_initial is only required to lie between them when both
+zpos_enabled and zpos_mutable are set.
 
-Driver Changes:
-- Assorted fixes and updates to panel/synaptics-r63353,
-  bridge/analogix-dp, panel/novatek-nt37705, panel/raydium-rm69920,
-  panel/novatek-nt36672a, nouveau, ivpu, imagination, panthor.
-- Add Mi Pad Pro 5G panel.
-- Fix omapdrm and vc4 to use the dma-engine calls.
-- Fixes for nouveau on iMac G4.
-- Add RGB565, RGB332, BGR233 writeback to vkms.
-- Add GPU support for Sky1 Orion 06 to panthor.
-The following changes since commit a2ed11ba63f14b369c5d52b524e83a796338218f:
+Also, vkms_config_is_valid() rejects enabling a device with -EINVAL unless
+all planes on that device have zpos_enabled set identically, which is not
+documented here or in Documentation/gpu/vkms.rst.
 
-  dt-bindings: gpu: v3d: Remove BCM7268 and BCM7278 (2026-12-11 11:36:28 -0300)
+[ ... ]
 
-are available in the Git repository at:
+> diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/=
+vkms_configfs.c
+> index d4dfe7680bb60..fe91168f888d2 100644
+> --- a/drivers/gpu/drm/vkms/vkms_configfs.c
+> +++ b/drivers/gpu/drm/vkms/vkms_configfs.c
+> @@ -659,6 +659,176 @@ static ssize_t plane_supported_formats_store(struct=
+ config_item *item,
+>  	return (ssize_t)ret_count;
+>  }
+> =20
+> +static ssize_t plane_zpos_enabled_show(struct config_item *item, char *p=
+age)
 
-  https://gitlab.freedesktop.org/drm/misc/kernel.git tags/drm-misc-next-2026-12-18
+[ ... ]
 
-for you to fetch changes up to 078561e859fc2ad49dd792a5e8a96606664dd236:
+> +static ssize_t plane_zpos_enabled_store(struct config_item *item, const =
+char *page,
+> +					size_t count)
+> +{
+> +	struct vkms_configfs_plane *plane;
+> +	bool enabled;
+> +
+> +	plane =3D plane_item_to_vkms_configfs_plane(item);
+> +
+> +	if (kstrtobool(page, &enabled))
+> +		return -EINVAL;
+> +
+> +	scoped_guard(mutex, &plane->dev->config->lock) {
+> +		if (plane->dev->enabled)
+> +			return -EBUSY;
+> +
+> +		vkms_config_plane_set_zpos_enabled(plane->config, enabled);
+> +	}
+> +
+> +	return (ssize_t)count;
+> +}
 
-  arm64: dts: cix: Add GPU support for Sky1 Orion O6 (2026-12-18 12:53:02 +0000)
+[Severity: Low]
+Can the new plane_zpos_*_store() handlers race with vkms_config_show()
+during device teardown?
 
-----------------------------------------------------------------
-drm-misc-next for v7.5:
+device_enabled_store() clears dev->enabled and drops config->lock before
+calling vkms_destroy_locked(), while debugfs stays registered until
+__vkms_destroy() calls drm_dev_unregister().  vkms_config_show() reads the
+zpos fields under only rcu_read_lock(), without config->lock:
 
-UAPI Changes:
-- Describe Qualcomm UBWC layout.
+CPU0                     CPU1                        CPU2
+device_enabled_store(0)
+  dev->enabled =3D false
+  unlock(&config->lock)
+  vkms_destroy_locked()
+                         plane_zpos_enabled_store()  vkms_config_show()
+                           lock(&config->lock)         rcu_read_lock()
+                           set_zpos_enabled()          get_zpos_enabled()
+                                                         <-- data race
+  drm_dev_unregister()
 
-Cross-subsystem Changes:
-- Remove inactive qualcomm reviewers.
-- Fix some dma-buf selftests.
-- Add scope guards to dma_fence_unwrap_for_each()
+This causes KCSAN data races on the five zpos fields and can produce
+inconsistent debugfs snapshots.  Clearing dev->enabled under config->lock
+after vkms_destroy_locked() completes would close this window.
 
-Core Changes:
-- Kernel-doc fixes.
-- Populate monitor_range from a DisplayID v2 timing block.
-- Optimize drm/fixed msbset slightly.
+[ ... ]
 
-Driver Changes:
-- Assorted fixes and updates to panel/synaptics-r63353,
-  bridge/analogix-dp, panel/novatek-nt37705, panel/raydium-rm69920,
-  panel/novatek-nt36672a, nouveau, ivpu, imagination, panthor.
-- Add Mi Pad Pro 5G panel.
-- Fix omapdrm and vc4 to use the dma-engine calls.
-- Fixes for nouveau on iMac G4.
-- Add RGB565, RGB332, BGR233 writeback to vkms.
-- Add GPU support for Sky1 Orion 06 to panthor.
+> +static ssize_t plane_zpos_initial_store(struct config_item *item, const =
+char *page,
+> +					size_t count)
+> +{
+> +	struct vkms_configfs_plane *plane;
+> +	unsigned int initial;
+> +
+> +	plane =3D plane_item_to_vkms_configfs_plane(item);
+> +
+> +	if (kstrtouint(page, 10, &initial))
+> +		return -EINVAL;
+> +
+> +	scoped_guard(mutex, &plane->dev->config->lock) {
+> +		if (plane->dev->enabled)
+> +			return -EBUSY;
+> +
+> +		vkms_config_plane_set_zpos_initial(plane->config, initial);
+> +	}
+> +
+> +	return (ssize_t)count;
+> +}
 
-----------------------------------------------------------------
-Adriano Vero (1):
-      drm/edid: populate monitor_range from DisplayID v2r0 Dynamic Video Timing block
+[Severity: Medium]
+Can unbounded zpos values accepted here (and in plane_zpos_min_store() and
+plane_zpos_max_store()) overflow the zpos sort comparator during atomic
+commits?
 
-Alexey Minnekhanov (1):
-      drm/panel: novatek-nt36672a: Make use of prepare_prev_first
+vkms_config_valid_plane_zpos() enforces no upper bound such as INT_MAX, and
+vkms_modeset_init() enables normalize_zpos, so atomic commits sort planes
+with drm_atomic_commit_zpos_cmp():
 
-Christian König (1):
-      dma-buf: improve robustness of dma_fence_unwrap_for_each v2
+drivers/gpu/drm/drm_blend.c:drm_atomic_commit_zpos_cmp() {
+	...
+	if (sa->zpos !=3D sb->zpos)
+		return sa->zpos - sb->zpos;
+	...
+}
 
-Cunyuan Liu (5):
-      drm/panthor: Add optional external reset support
-      drm/panthor: Support disabling system cache allocation
-      dt-bindings: gpu: Add CIX Sky1 Mali support
-      drm/panthor: Add CIX Sky1 compatible
-      arm64: dts: cix: Add GPU support for Sky1 Orion O6
+When two planes on the same CRTC differ in zpos by more than INT_MAX (for
+example 0 and 3000000000), the unsigned subtraction wraps when converted to
+signed int and inverts or breaks the ordering, corrupting normalized_zpos
+and plane stacking order.  Either cap zpos values to INT_MAX in VKMS or
+make drm_atomic_commit_zpos_cmp() use a relational comparison.
 
-Damon Ding (1):
-      drm/bridge: analogix_dp: Drop the redundant plat_data NULL checks
+[ ... ]
 
-Dario Binacchi (1):
-      drm/panel: synaptics-r63353: Fix the reset GPIO polarity
+> diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkm=
+s_plane.c
+> index 3d06638b5bfff..568a5052fb3f6 100644
+> --- a/drivers/gpu/drm/vkms/vkms_plane.c
+> +++ b/drivers/gpu/drm/vkms/vkms_plane.c
+> @@ -224,6 +224,7 @@ struct vkms_plane *vkms_plane_init(struct vkms_device=
+ *vkmsdev,
+>  {
+>  	struct drm_device *dev =3D &vkmsdev->drm;
+>  	struct vkms_plane *plane;
+> +	int ret;
 
-Dawid Wróbel (1):
-      dt-bindings: display: panel: novatek,nt36523: add the Mi Pad 5 Pro 5G panel
+[ ... ]
 
-Dmitry Baryshkov (1):
-      drm/fourcc: describe the Qualcomm UBWC layout
+> @@ -257,13 +258,19 @@ struct vkms_plane *vkms_plane_init(struct vkms_devi=
+ce *vkmsdev,
+>  		vkms_initialize_colorops(&plane->base);
+>  	if (vkms_config_plane_get_zpos_enabled(plane_cfg)) {
+>  		if (vkms_config_plane_get_zpos_mutable(plane_cfg)) {
+> -			drm_plane_create_zpos_property(&plane->base,
+> -						       vkms_config_plane_get_zpos_initial(plane_cfg),
+> -						       vkms_config_plane_get_zpos_min(plane_cfg),
+> -						       vkms_config_plane_get_zpos_max(plane_cfg));
+> +			ret =3D drm_plane_create_zpos_property(
+> +				&plane->base,
+> +				vkms_config_plane_get_zpos_initial(plane_cfg),
+> +				vkms_config_plane_get_zpos_min(plane_cfg),
+> +				vkms_config_plane_get_zpos_max(plane_cfg));
+> +			if (ret)
+> +				return ERR_PTR(ret);
+>  		} else {
+> -			drm_plane_create_zpos_immutable_property(&plane->base,
+> -								 vkms_config_plane_get_zpos_initial(plane_cfg));
+> +			ret =3D drm_plane_create_zpos_immutable_property(
+> +				&plane->base,
+> +				vkms_config_plane_get_zpos_initial(plane_cfg));
+> +			if (ret)
+> +				return ERR_PTR(ret);
+>  		}
+>  	}
 
-Frank Li (1):
-      drm: use dmaengine API instead of raw function pointers
+[Severity: Medium]
+Does returning an error here leak the vkms_config reference acquired in
+__vkms_create()?
 
-Guillaume La Roque (1):
-      drm/imagination: drop redundant zeroing of new GEM objects
+__vkms_create() takes a reference on cfg with __free(vkms_config_put), then
+clears cfg with no_free_ptr(cfg) when assigning vkms_device->config before
+calling vkms_modeset_init().  If drm_plane_create_zpos_property() or
+drm_plane_create_zpos_immutable_property() fails, __vkms_create() unwinds
+via out_devres without calling vkms_config_put(), permanently leaking the
+struct vkms_config and its child objects.  Keeping cfg armed until
+__vkms_create() succeeds avoids the leak.
 
-Haoxiang Li (1):
-      accel/ivpu: Unmap partially mapped pages on error
+[Severity: Low]
+This change to propagate errors from drm_plane_create_zpos_property() and
+drm_plane_create_zpos_immutable_property() is not mentioned in the commit
+message and is unrelated to configfs.  Should it be folded into commit
+"drm/vkms: Introduce config for plane zpos property" or described in the
+commit message?
 
-Hsieh Hung-En (3):
-      drm/panel: novatek-nt37705: Fix prepare error cleanup
-      drm/panel: novatek-nt37705: Use mipi_dsi_*_multi() in prepare()
-      drm/panel: raydium-rm69220: Use mipi_dsi_*_multi() in prepare()
-
-Jani Nikula (1):
-      drm: fix kernel-doc issues in include/drm
-
-Konrad Dybcio (1):
-      MAINTAINERS: Move inactive qcom driver reviewers to CREDITS
-
-Liu Zhenlong (1):
-      accel/ivpu: Drop redundant XArray lookup in ivpu_job_signal()
-
-Liviu Dudau (1):
-      drm/panthor: Don't disclose the fault physical address.
-
-Mary Guillemard (3):
-      drm/nouveau/chan: Store channel allocation details in nouveau_channel
-      drm/nouveau: Unify GPFIFO ring buffer max count query
-      drm/nouveau: Increase GPFIFO ring buffer size on Maxwell+
-
-Matheus Alves de Almeida (5):
-      drm/vkms: make argb_u16_to_RGB565 round resulting values
-      drm/vkms: support BGR565 writeback
-      drm/vkms: add a helper for channel to argb_u16 conversion
-      drm/vkms: add support for RGB332
-      drm/vkms: add support for BGR233
-
-Matt Turner (2):
-      drm/nouveau/dispnv04: Restore Apple backlight PWM on resume
-      drm/nouveau/dispnv04: Allow PMU sleep on iMac G4 with NV34M
-
-Oarora Etimis (1):
-      drm/fixed: use fls64() in drm_fixp_msbset()
-
-WenTao Liang (1):
-      dma-buf/selftests: fix dma_fence_get_stub reference leak v2
-
-Wentao Liang (1):
-      dma-buf: Release input fences in the unwrap merge order test
-
-Xiangwu Lai (1):
-      drm/bridge: analogix_dp: Drop dead error check for analogix_dp_init_analog_func()
-
- CREDITS                                            |   8 ++
- .../bindings/display/panel/novatek,nt36523.yaml    |   4 +
- .../bindings/gpu/arm,mali-valhall-csf.yaml         |  51 ++++++++
- MAINTAINERS                                        |   3 -
- arch/arm64/boot/dts/cix/sky1-orion-o6.dts          |   4 +
- arch/arm64/boot/dts/cix/sky1.dtsi                  |  16 +++
- drivers/accel/ivpu/ivpu_job.c                      |   4 +-
- drivers/accel/ivpu/ivpu_mmu_context.c              |  24 ++--
- drivers/dma-buf/dma-buf.c                          |   5 +-
- drivers/dma-buf/dma-fence-unwrap.c                 |  47 +++----
- drivers/dma-buf/st-dma-fence-unwrap.c              |  35 ++---
- drivers/dma-buf/sync_file.c                        |   5 +-
- drivers/gpio/gpiolib-of.c                          |   8 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c    |   6 +-
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c |   4 +-
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.h |   2 +-
- drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c  |  21 ++-
- drivers/gpu/drm/drm_displayid_internal.h           |  14 ++
- drivers/gpu/drm/drm_edid.c                         |  67 +++++++++-
- drivers/gpu/drm/imagination/pvr_gem.c              |  34 -----
- drivers/gpu/drm/imagination/pvr_sync.c             |  14 +-
- drivers/gpu/drm/nouveau/dispnv04/dfp.c             |   6 +-
- drivers/gpu/drm/nouveau/dispnv04/disp.c            |  41 ++++++
- drivers/gpu/drm/nouveau/dispnv04/disp.h            |   2 +
- drivers/gpu/drm/nouveau/nouveau_abi16.c            |  37 +++++-
- drivers/gpu/drm/nouveau/nouveau_chan.c             |  23 ++--
- drivers/gpu/drm/nouveau/nouveau_chan.h             |  19 +++
- drivers/gpu/drm/nouveau/nouveau_dma.h              |   3 -
- drivers/gpu/drm/omapdrm/omap_dmm_tiler.c           |   2 +-
- drivers/gpu/drm/panel/panel-novatek-nt36672a.c     |   2 +
- drivers/gpu/drm/panel/panel-novatek-nt37705.c      |  28 ++--
- drivers/gpu/drm/panel/panel-raydium-rm69220.c      |  21 +--
- drivers/gpu/drm/panel/panel-synaptics-r63353.c     |   8 +-
- drivers/gpu/drm/panthor/panthor_device.c           |  11 ++
- drivers/gpu/drm/panthor/panthor_device.h           |  11 ++
- drivers/gpu/drm/panthor/panthor_drv.c              |   6 +
- drivers/gpu/drm/panthor/panthor_gpu.c              |  33 ++++-
- drivers/gpu/drm/panthor/panthor_gpu_regs.h         |  12 ++
- drivers/gpu/drm/panthor/panthor_hw.h               |  23 ++++
- drivers/gpu/drm/tegra/submit.c                     |  21 +--
- drivers/gpu/drm/vc4/vc4_dsi.c                      |   8 +-
- drivers/gpu/drm/virtio/virtgpu_submit.c            |   7 +-
- drivers/gpu/drm/vkms/vkms_formats.c                | 142 ++++++++++++++++-----
- drivers/gpu/drm/vkms/vkms_plane.c                  |   2 +
- drivers/gpu/drm/vkms/vkms_writeback.c              |   5 +-
- include/drm/drm_connector.h                        |   4 +-
- include/drm/drm_fixed.h                            |   9 +-
- include/drm/drm_pagemap_util.h                     |   1 -
- include/drm/drm_ras.h                              |   4 +-
- include/linux/dma-fence-unwrap.h                   |  54 +++++---
- include/uapi/drm/drm_fourcc.h                      |  62 ++++++++-
- 51 files changed, 697 insertions(+), 286 deletions(-)
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-vkms-all-c=
+onfig-v8-0-009c1c59b71a@bootlin.com?part=3D27
