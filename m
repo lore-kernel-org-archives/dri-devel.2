@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4313606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6522606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:35:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHZ38ikO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+iPwMm6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CAAD10E4B8;
-	Fri, 18 Dec 2026 10:35:42 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8AF6D10E4B8
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:35:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5461710F0DE;
+	Fri, 18 Dec 2026 10:35:52 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5FBF210F0DE
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:35:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A880D61412;
- Fri, 18 Dec 2026 10:35:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502401F000D9;
- Fri, 18 Dec 2026 10:35:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 14F1B43CB9;
+ Fri, 18 Dec 2026 10:35:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97B61F000D9;
+ Fri, 18 Dec 2026 10:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797590135;
- bh=4JJOQzLvYDGr7uMdcN9ueD0qh0ywcZy0SXa6KdAHqnw=;
+ s=k20260515; t=1797590146;
+ bh=H9XH/MHW3/hICuld4C+RX2DMwN157joqnAHMuuC4Lp8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=OHZ38ikOw2iCCm1kGq7GjBsNQOYCdGftz50r6MwhfV5bWhS4rxtPHQGJq/Y4Nxxpm
- JZSoAbFOfqBcuj6M9VcG/DciuV9cKbRrbruF4zT5NWrHNHkcjdrC2dZb7WyPBYy4Nu
- qNCasvu9MnPW964s2nMFwjIilXGj9i2UckTCoTJeFj4erfvR8aD6MA6xykWPW9WvYa
- xACxJxVWCClWseDjzywI5duDBayjaYGAR7cdSbbQHWccEG6uCGjMlIvfelDaZVr1Um
- wwoy1NoffqDHJdJ1b5vEQrMLDAFBWJW5pj30GMeluOJlU/0wVrqvaI+rO/ZbpSoyHk
- ZiUixDp6lW8kQ==
-Message-ID: <sashiko-outbox-277332@kernel.org>
+ b=I+iPwMm6dk2O0L/LvL5RNHIiM+nMzhrDBNZpcw/WRE5ieOQGfjMxGDx0WH8OOXmvB
+ swuwXJhYQE2XXDjp2vJniS2eSYVA5comWstwQ24tJaxFkvqhoveqF/zHe+vhpDFUeo
+ jqg8yYu0WCQzuOI1+gMFbyTIa5supvuV+c00UHz1o43YvuA4XnFUfKxi7CxNtl3hZj
+ QL4MEsc19KCnwvX5VtwR4DZnZCWHi/OYp2KdR+zliKg2PlkUs5CFJDmsnLLlGyitVY
+ tjKqydP3LWei6eUXkjf2UpAdTplq/bEmDSf6vzHyw1dPv7Wn5gvUPYMuJRHYR3/tN4
+ e+na9Idh568Cg==
+Message-ID: <sashiko-outbox-277333@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] misc: fastrpc: allocate reserved DMA pool before
- SCM assign
+Subject: Re: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on reboot
 To: "Jialin Yang" <zeshimengxin71453@gmail.com>,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-fastrpc-reusable-cma-v2-1-e7a1a8d46eef@gmail.com>
+In-Reply-To: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
 References: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
- <20261218-fastrpc-reusable-cma-v2-1-e7a1a8d46eef@gmail.com>
+ <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:35:34 +0000
+Date: Fri, 18 Dec 2026 10:35:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,283 +59,191 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] misc: fastrpc: no-map shared-dma-pool breaks probe on
-  non-power-of-two regions
-- [High] misc: fastrpc: full-region DMA alloc starves sid =3D=3D 0 SDSP
-  invocations
-- [Medium] misc: fastrpc: caching SDSP heap exposes static PD init ioctl
-  on SDSP
-- [Medium] misc: fastrpc: SDSP remove reassigns shared reserved region
-  to HLOS-only
-- [Medium] misc: fastrpc: swallowing reserved-mem init errors
-  SCM-assigns free CMA pages
-- [Medium] misc: fastrpc: DMA_ATTR_NO_KERNEL_MAPPING leaks unzeroed CMA
-  pages to DSP
-- [Low] misc: fastrpc: full-region CMA alloc fails if
-  CONFIG_CMA_ALIGNMENT exceeds DT
-- [Low] misc: fastrpc: unlocked read and TOCTOU on remote_heap fields in
-  static init
+- [High] misc: fastrpc: reboot notifier revokes active SDSP reserved
+  memory
+- [High] misc: fastrpc: probe fails on non-power-of-2 shared-dma-pool
+  regions
+- [High] misc: fastrpc: probe exhausts SDSP CMA pool used by non-SMMU
+  RPCs
+- [Medium] misc: fastrpc: audio_init_mem race/reset breaks reboot heap
+  safety
+- [Medium] misc: fastrpc: fastrpc_init_create_static_process() lacks
+  ADSP check
+- [Low] misc: fastrpc: unlocked read of remote_heap fields races with
+  release
 --
 
-commit 615140e3d170c2626b49d672ac42e97d8ba68c23
+commit 3a1b6da6409198948c11d27542697e085e68eae0
 Author: Jialin Yang <zeshimengxin71453@gmail.com>
 
-misc: fastrpc: allocate reserved DMA pool before SCM assign
+misc: fastrpc: release unused remote heap on reboot
 
-This commit allocates a reserved-memory region backed by a DMA pool via
-dma_alloc_attrs() before assigning it to the DSP with qcom_scm_assign_mem(),
-and caches the region and DMA cookie for release on probe error or remove.
+This commit registers a reboot notifier for channels with a cached
+remote heap so that an unused Audio PD reserved-memory region is
+returned to the HLOS and freed before a warm reset.  It also rechecks
+the cached heap under cctx->lock in fastrpc_init_create_static_process().
 
 > diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index ca5af64f39315..65ab9b8fcd777 100644
+> index 65ab9b8fcd777..2f1a797068c44 100644
 > --- a/drivers/misc/fastrpc.c
 > +++ b/drivers/misc/fastrpc.c
 
 [ ... ]
 
-> @@ -2625,11 +2626,63 @@ static const struct of_device_id fastrpc_poll_sup=
-ported_machines[] __maybe_unuse
->  	{},
->  };
-> =20
-> +static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cct=
-x,
-> +					 struct device *rdev)
-> +{
-> +	unsigned long flags;
-> +	void *cookie;
-> +	phys_addr_t addr;
-> +	u64 size;
-> +
-> +	spin_lock_irqsave(&cctx->lock, flags);
-> +	addr =3D cctx->remote_heap_addr;
-> +	size =3D cctx->remote_heap_size;
-> +	cookie =3D cctx->remote_heap_cookie;
-> +	cctx->remote_heap_addr =3D 0;
-> +	cctx->remote_heap_size =3D 0;
-> +	cctx->remote_heap_cookie =3D NULL;
-> +	spin_unlock_irqrestore(&cctx->lock, flags);
+> @@ -1623,6 +1625,11 @@ static int fastrpc_init_create_static_process(stru=
+ct fastrpc_user *fl,
+>  	 * initialized memory pool.
+>  	 */
+>  	spin_lock_irqsave(&cctx->lock, flags);
+> +	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
+> +		spin_unlock_irqrestore(&cctx->lock, flags);
+> +		err =3D -ENOMEM;
+> +		goto err_invoke;
+> +	}
+>  	if (!cctx->audio_init_mem) {
+>  		pages[0].addr =3D cctx->remote_heap_addr;
+>  		pages[0].size =3D cctx->remote_heap_size;
+
+[Severity: Medium]
+Should fastrpc_init_create_static_process() also verify
+cctx->domain_id =3D=3D ADSP_DOMAIN_ID?
+
+Previously, fastrpc_init_reserved_mem() only cached remote_heap_addr and
+remote_heap_size for ADSP_DOMAIN_ID, which implicitly rejected this ioctl
+on SDSP channels.  Since commit "misc: fastrpc: allocate reserved DMA
+pool before SCM assign" started caching those fields for SDSP_DOMAIN_ID
+as well, userspace on /dev/fastrpc-sdsp can now invoke
+FASTRPC_IOCTL_INIT_CREATE_STATIC, pass the SDSP reserved pool in an
+ADSP-only RPC, and mutate cctx->audio_init_mem.
 
 [Severity: Low]
-Does clearing cctx->remote_heap_addr and cctx->remote_heap_size here race
-with fastrpc_init_create_static_process()?
+Does the initial check at the top of fastrpc_init_create_static_process()
+still have a data race with fastrpc_release_reserved_mem()?
 
-misc_deregister() only prevents new opens, so an existing file descriptor c=
-an
-still invoke FASTRPC_IOCTL_INIT_CREATE_STATIC while fastrpc_rpmsg_remove()
-runs:
-
-CPU0                                CPU1
-fastrpc_rpmsg_remove()              fastrpc_init_create_static_process()
-  ...                                 if (!cctx->remote_heap_addr ||
-                                          !cctx->remote_heap_size)
-  fastrpc_release_reserved_mem()        <-- unlocked read (data race)
-    spin_lock_irqsave(&cctx->lock)
-    cctx->remote_heap_addr =3D 0;
-    cctx->remote_heap_size =3D 0;
-    spin_unlock_irqrestore(...)
-                                      spin_lock_irqsave(&cctx->lock)
-                                      pages[0].addr =3D cctx->remote_heap_a=
-ddr;
-                                      cctx->audio_init_mem =3D true;  <-- 0=
-/0
-
-This creates a KCSAN data race (and possible torn 64-bit load on 32-bit
-platforms) on the initial unlocked check, and lets the locked section copy
-0/0 into pages[0] before fastrpc_internal_invoke() fails with -EPIPE and
-rolls back audio_init_mem.  Note that commit "misc: fastrpc: release unused
-remote heap on reboot" later in the series adds the locked re-check, but the
-initial unlocked read remains.
+This hunk adds a locked recheck under cctx->lock, but the earlier check
+reads cctx->remote_heap_addr and cctx->remote_heap_size without holding
+cctx->lock while fastrpc_release_reserved_mem() concurrently zeroes them
+during reboot or rpmsg removal.  Dropping the unlocked check or guarding
+it with cctx->lock would avoid KCSAN warnings and torn 64-bit reads on
+32-bit architectures.
 
 [ ... ]
 
-> @@ -2647,21 +2700,58 @@ static int fastrpc_init_reserved_mem(struct fastr=
-pc_channel_ctx *cctx,
->  	}
+> @@ -2635,6 +2643,10 @@ static void fastrpc_release_reserved_mem(struct fa=
+strpc_channel_ctx *cctx,
+>  	u64 size;
 > =20
->  	/*
-> -	 * Audio PD (ADSP) is a static PD: cache the region so its lifetime
-> -	 * is tied to the rpmsg channel instead of being controlled by
-> -	 * userspace.
-> +	 * If the region is backed by a DMA pool, allocate it before assigning
-> +	 * it to remote processors. Reusable CMA pages are still in the buddy
-> +	 * allocator as MIGRATE_CMA until allocated, so assigning them to
-> +	 * another VMID while they remain allocatable lets the HLOS touch
-> +	 * memory owned by the DSP and hangs the CPU.
->  	 */
-> -	if (domain_id =3D=3D ADSP_DOMAIN_ID) {
-> -		cctx->remote_heap_addr =3D res.start;
-> -		cctx->remote_heap_size =3D resource_size(&res);
-> +	if (has_dma_pool) {
-> +		dma_addr_t dma_addr;
-> +
-> +		cookie =3D dma_alloc_attrs(rdev, resource_size(&res), &dma_addr,
-> +					 GFP_KERNEL,
-> +					 DMA_ATTR_NO_KERNEL_MAPPING);
-> +		if (!cookie) {
-> +			dev_err(rdev, "failed to allocate reserved heap %pR\n",
-> +				&res);
-> +			return -ENOMEM;
-> +		}
-> +
-> +		if (dma_addr !=3D res.start) {
-> +			dev_err(rdev,
-> +				"reserved heap allocated at %pad, expected %pa\n",
-> +				&dma_addr, &res.start);
-> +			dma_free_attrs(rdev, resource_size(&res), cookie,
-> +				       dma_addr, DMA_ATTR_NO_KERNEL_MAPPING);
-> +			return -ENOMEM;
-> +		}
->  	}
+>  	spin_lock_irqsave(&cctx->lock, flags);
+> +	if (skip_if_used && cctx->audio_init_mem) {
+> +		spin_unlock_irqrestore(&cctx->lock, flags);
+> +		return;
+> +	}
+>  	addr =3D cctx->remote_heap_addr;
+>  	size =3D cctx->remote_heap_size;
+>  	cookie =3D cctx->remote_heap_cookie;
+
+[Severity: Medium]
+Is cctx->audio_init_mem a reliable indicator that the DSP never received
+the remote heap?
+
+fastrpc_init_create_static_process() sets cctx->audio_init_mem =3D true
+before calling fastrpc_internal_invoke(), and its err_invoke path
+unconditionally resets cctx->audio_init_mem =3D false on any error.  If
+fastrpc_invoke_send() already delivered remote_heap_addr to the DSP and
+fastrpc_wait_for_response() then returns -ETIMEDOUT, a later reboot sees
+audio_init_mem =3D=3D false and revokes XPU permissions and frees pages the
+live Audio PD may already own.
+
+In the opposite direction, a concurrent reboot can observe the
+optimistic audio_init_mem =3D true before a pre-send invoke failure:
+
+CPU0                                  CPU1
+fastrpc_init_create_static_process()
+  cctx->audio_init_mem =3D true
+  spin_unlock_irqrestore(&cctx->lock)
+                                      fastrpc_reboot_notify()
+                                        fastrpc_release_reserved_mem()
+                                          sees audio_init_mem =3D=3D true
+                                          returns without releasing  <--
+  fastrpc_internal_invoke() fails
+  cctx->audio_init_mem =3D false
+
+That leaves the unused XPU-protected region behind across a warm reset.
+
+[ ... ]
+
+> @@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct fa=
+strpc_channel_ctx *cctx,
+
+[ ... ]
+
+>  static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+>  				     struct device *rdev, u32 domain_id,
+>  				     bool has_dma_pool)
 
 [Severity: High]
-Won't allocating the entire reserved DMA pool at probe time starve SDSP
-invocations on sessions with sctx->sid =3D=3D 0?
+Does fastrpc_init_reserved_mem() from commit "misc: fastrpc: allocate
+reserved DMA pool before SCM assign" break probe on non-power-of-2
+shared-dma-pool no-map regions?
 
-On SDM845 (arch/arm64/boot/dts/qcom/sdm845.dtsi), the SDSP fastrpc node
-attaches a 16 MiB reusable fastrpc_mem pool and defines compute-cb@0 with
-sess->sid =3D=3D 0.  Every invocation on that session calls fastrpc_get_arg=
-s()
--> fastrpc_remote_heap_alloc() -> dma_alloc_coherent(rdev, ...) to allocate
-packet buffers from rdev's CMA pool.
+On platforms like arch/arm64/boot/dts/qcom/sm8750.dtsi,
+adsp_rpc_remote_heap_mem is a 12 MiB (0xc00000) shared-dma-pool with
+no-map.  devm_of_reserved_mem_device_init() succeeds on such regions via
+rmem_dma_ops, so has_dma_pool becomes true and dma_alloc_attrs() calls
+__dma_alloc_from_coherent(), which rounds 12 MiB up with get_order() to
+16 MiB (4096 pages) against a 3072-page bitmap and always fails with
+-ENOMEM.
 
-Once fastrpc_init_reserved_mem() pins 100% of rdev->cma_area at probe time,
-those per-invocation allocations fail dma_alloc_contiguous() and silently
-fall back in __dma_direct_alloc_pages() to general HLOS buddy pages outside
-fastrpc_mem that were never SCM-assigned to the DSP VMIDs, causing XPU
-access faults or RPC failures.
+[Severity: High]
+Does allocating the entire reserved region in fastrpc_init_reserved_mem()
+from commit "misc: fastrpc: allocate reserved DMA pool before SCM assign"
+exhaust the SDSP CMA pool used by non-SMMU RPCs?
 
-[Severity: Low]
-Can this full-region CMA allocation fail with -ENOMEM when
-CONFIG_CMA_ALIGNMENT exceeds the DT reserved-memory alignment?
+On arch/arm64/boot/dts/qcom/sdm845.dtsi, the SDSP fastrpc node uses a
+16 MiB reusable shared-dma-pool (fastrpc_mem) for its non-SMMU
+compute-cb@0 context bank (sctx->sid =3D=3D 0).  Pinning all 16 MiB at probe
+leaves rdev->cma_area empty, so per-invoke fastrpc_remote_heap_alloc()
+calls fall back in __dma_direct_alloc_pages() to generic system RAM
+outside the SCM-assigned pool, causing DSP DMA or XPU faults.
 
-Both in-tree reusable regions (sdm630.dtsi at 8 MiB and sdm845.dtsi at
-16 MiB) specify a 4 MiB (order 10) alignment, while dma_alloc_attrs() calls
-cma_alloc_aligned() with align =3D min(get_order(size), CONFIG_CMA_ALIGNMEN=
-T).
-If CONFIG_CMA_ALIGNMENT is 11 or 12 and memblock places the region at a
-4 MiB boundary not aligned to 8 MiB or 16 MiB, cma_range_alloc() sees a
-non-zero alignment offset and cannot fit a full-region allocation in the
-CMA bitmap, failing probe.
+[ ... ]
 
-> -	if (!cctx->vmcount)
-> -		return 0;
-> +	if (cctx->vmcount) {
-> +		src_perms =3D BIT(QCOM_SCM_VMID_HLOS);
-> +		err =3D qcom_scm_assign_mem(res.start, resource_size(&res),
-> +					  &src_perms, cctx->vmperms,
-> +					  cctx->vmcount);
+> @@ -2889,6 +2924,16 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device=
+ *rpdev)
+>  		goto err_depopulate;
+>  	}
+> =20
+> +	if (data->remote_heap_size) {
+> +		data->reboot_nb.notifier_call =3D fastrpc_reboot_notify;
+> +		err =3D register_reboot_notifier(&data->reboot_nb);
 > +		if (err) {
-> +			if (cookie)
-> +				dma_free_attrs(rdev, resource_size(&res),
-> +					       cookie, res.start,
-> +					       DMA_ATTR_NO_KERNEL_MAPPING);
-> +			return err;
+> +			dev_err(rdev,
+> +				"failed to register reboot notifier: %d\n", err);
+> +			goto err_deregister_fdev;
 > +		}
 > +	}
-
-[Severity: Medium]
-Does passing DMA_ATTR_NO_KERNEL_MAPPING leak unzeroed CMA pages to the DSP
-VMIDs?
-
-For reusable CMA regions on arm64, dma_alloc_attrs() enters
-dma_direct_alloc_no_mapping(), which strips __GFP_ZERO, skips memset(), and
-only cleans dirty cache lines via arch_dma_prep_coherent()
-(dcache_clean_poc()).  qcom_scm_assign_mem() then transfers up to 8-16 MiB
-of stale HLOS userspace or page-cache data across the VMID boundary to the
-remote processors.
-
-> +	/*
-> +	 * Cache the region so its lifetime is tied to the rpmsg channel
-> +	 * instead of being controlled by userspace. Both ADSP and SDSP
-> +	 * regions are cached for teardown.
-> +	 */
-> +	cctx->remote_heap_addr =3D res.start;
-> +	cctx->remote_heap_size =3D resource_size(&res);
-> +	cctx->remote_heap_cookie =3D cookie;
-
-[Severity: Medium]
-Removing the ADSP_DOMAIN_ID check populates cctx->remote_heap_addr and
-cctx->remote_heap_size for SDSP as well; does that expose
-FASTRPC_IOCTL_INIT_CREATE_STATIC on /dev/fastrpc-sdsp?
-
-fastrpc_init_create_static_process() does not check cctx->domain_id and
-gates solely on (!cctx->remote_heap_addr || !cctx->remote_heap_size).  On
-SDSP platforms with a memory-region (such as sdm845.dtsi), userspace on
-/dev/fastrpc-sdsp can now pass that check, set cctx->audio_init_mem, and
-issue the kernel-mode FASTRPC_INIT_HANDLE static-process init RPC with
-SDSP's reserved range instead of getting -ENOMEM.  This behavior change is
-also not mentioned in the commit message.
-
-[Severity: Medium]
-Caching remote_heap_addr and remote_heap_size for SDSP also makes
-fastrpc_rpmsg_remove() -> fastrpc_release_reserved_mem() call
-qcom_scm_assign_mem() on SDSP teardown.  Is it safe to reassign SDSP's
-reserved region exclusively back to QCOM_SCM_VMID_HLOS?
-
-On SDM845 (sdm845.dtsi), SDSP's fastrpc_mem is shared with HLOS, MSS_MSA,
-SSC_Q6, and ADSP_Q6.  Reassigning it to HLOS-only when SDSP unbinds or
-restarts revokes XPU permissions from other active subsystems (such as the
-modem and ADSP), risking XPU access faults, and this teardown change is not
-disclosed in the commit message.
-
-[ ... ]
-
-> @@ -2727,6 +2815,22 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device=
- *rpdev)
->  	if (!data)
->  		return -ENOMEM;
-> =20
-> +	rdev->dma_mask =3D &data->dma_mask;
-> +	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
-> +	spin_lock_init(&data->lock);
 > +
-> +	err =3D devm_of_reserved_mem_device_init(rdev);
-> +	if (err)
-> +		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
-> +
-> +	/*
-> +	 * A successful init means the region has usable reserved-memory
-> +	 * DMA pool ops; no-map or unsupported regions fail with an error.
-> +	 * A disabled memory-region is rejected later when looking up the
-> +	 * resource.
-> +	 */
-> +	has_dma_pool =3D !err;
+>  	return 0;
 
 [Severity: High]
-Does devm_of_reserved_mem_device_init() really fail for no-map regions, or
-will this break probe on shared-dma-pool no-map platforms like SM8750?
+Does registering reboot_nb whenever data->remote_heap_size is non-zero
+revoke active SDSP reserved memory on every reboot or shutdown?
 
-In kernel/dma/coherent.c, RESERVEDMEM_OF_DECLARE(dma, "shared-dma-pool",
-&rmem_dma_ops) matches shared-dma-pool regions without reusable, including
-those with no-map, so rmem_dma_device_init() succeeds and sets
-has_dma_pool =3D true (contradicting the comment and commit message).
+fastrpc_init_reserved_mem() populates remote_heap_size for both
+ADSP_DOMAIN_ID and SDSP_DOMAIN_ID, but fastrpc_release_reserved_mem()
+only skips release when cctx->audio_init_mem is true.  On SDSP platforms
+such as arch/arm64/boot/dts/qcom/sdm845.dtsi, normal SDSP operation never
+sets audio_init_mem, and remoteproc drivers like qcom_q6v5_pas do not
+stop the DSPs during reboot notification.
 
-On SM8750 (arch/arm64/boot/dts/qcom/sm8750.dtsi), adsp_rpc_remote_heap_mem
-is a 12 MiB (3072-page) shared-dma-pool with no-map.  dma_alloc_attrs()
-enters __dma_alloc_from_coherent(), which rounds up to get_order(0xc00000)
-=3D 12 (4096 pages) and unconditionally fails bitmap_find_free_region(),
-breaking ADSP probe with -ENOMEM.
-
-Even on power-of-two shared-dma-pool no-map SoCs (such as sm8250.dtsi),
-no-map memory is already out of the buddy allocator, yet
-__dma_alloc_from_coherent() ignores DMA_ATTR_NO_KERNEL_MAPPING and zeroes
-the MEMREMAP_WC mapping with memset().
-
-[Severity: Medium]
-Can swallowing transient errors from devm_of_reserved_mem_device_init()
-cause qcom_scm_assign_mem() to run on unallocated CMA pages?
-
-In drivers/of/of_reserved_mem.c, devres_alloc() or
-kmalloc_obj(struct rmem_assigned_device) can return -ENOMEM even for a valid
-reusable CMA region.  Treating that error as has_dma_pool =3D false skips
-dma_alloc_attrs() and transfers unallocated MIGRATE_CMA buddy pages to the
-DSP, reintroducing the CPU hang this patch fixes.  Probe should fail on
-unexpected errors such as -ENOMEM rather than continuing with
-has_dma_pool =3D false.
+As a result, fastrpc_reboot_notify() revokes remote VMID XPU permissions
+via qcom_scm_assign_mem() and frees the CMA pool while the DSPs are still
+running, risking XPU violations, DMA corruption, or SoC hangs.
+Restricting reboot_nb registration to ADSP_DOMAIN_ID would avoid touching
+SDSP pools.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-fastrpc-re=
-usable-cma-v2-0-e7a1a8d46eef@gmail.com?part=3D1
+usable-cma-v2-0-e7a1a8d46eef@gmail.com?part=3D2
