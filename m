@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EFC606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409CD606A333
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:31:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ikhvfyMT
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HttfzJlm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E70131139AC;
-	Fri, 18 Dec 2026 18:30:39 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E74AE11399F
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:30:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A6361139B4;
+	Fri, 18 Dec 2026 18:30:54 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F5D911399E
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:30:42 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id B8D891A1B3C;
- Fri, 18 Dec 2026 18:30:18 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 4AB164E41A28;
+ Fri, 18 Dec 2026 18:30:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 854646044E;
- Fri, 18 Dec 2026 18:30:18 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 1EA916044E;
+ Fri, 18 Dec 2026 18:30:41 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 33A28103C1006; Fri, 18 Dec 2026 19:30:11 +0100 (CET)
+ with ESMTPSA id 96291103C1945; Fri, 18 Dec 2026 19:30:29 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=RhzZv+fZ5uMdhd5otGsM900rSC3EEEGtsx3VJDMwUOo=;
- b=ikhvfyMT6WgaAJ9lnmgOD8bD5OakJaRpTlKVzQXtbMhhoDUhQWVkTVPQU3gLWzlHBI381x
- /WJPGtglD3Lct2EVNlnrHNYjS2+GVdkMjQyBHPBcdY5dqr/rJxaXx54V6PBPTAkQlOX7Ox
- 4b8xMzmQhY3QNVrJOFoXu9q2zUoVLO5OZK33p8Yi0Lx2L1wIUVsbgbbiFQWs8ePWGyPWcV
- 0mZKCGabv/IEqM5t6Iu/CD7ZsrMPhOr1wMn8rxw8N4xZw7+xa7tcYvyf6Rh/1fk8lnDJQ3
- ssLvkipMTw/Tn0itq/FBWdc/ELd8S/EukT0icN8F8xox9e4kUXbT2Zzt9X7W3Q==
+ bh=tEx8Tbq+LDg0mYY7ppVsLl9/ICul3MkTmcPOCYLTvQg=;
+ b=HttfzJlm8IFZxj8NnYntrpFbDMry7N4vNBsQcOy4dtDfqvZ6gU0mjhCFsKRGfdd8KvpaTQ
+ zWL2PcK5iKgPBIynLzOKKYBLobD7KTFzmgwt6GyZLG2FtnAxdUPrm9EXh0lqGQgorf5MoU
+ d5zWQFR/E4iu3M9dzMGgDvkymDYKuvBjUjg1JO56FHUvQ/mc+NU23fV0t0bFH22B5wwmjA
+ zVCq0zXgUcMlVPdaCLfe9JQAGHJoz5FGwYVvo8/g+mKchadmqjTHT+DStnsHyTSfJ+SbWb
+ WWbJ1d8WNE8P6IEhJv6EMb/GmF3dDKvPl+jdm17x2xdNrkZhUM9cmux7M2Nb2w==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:04 +0100
-Subject: [PATCH v8 15/42] drm/vkms: Introduce config for plane name
+Date: Fri, 18 Dec 2026 19:28:07 +0100
+Subject: [PATCH v8 18/42] drm/vkms: Introduce configfs for plane rotation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-vkms-all-config-v8-18-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -62,21 +62,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5726;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5947;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=/WhCTY0XMW9wihtFGtL+hG4N4rYXihr2iU4dSmlCnEg=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3JFwJRNJiJX2JLa1Ess63eJYHzX2rw0mGz
- VlVEl/NgV6JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJhqQ/9H8UkBqFcv1mZcoBk6sVCJAU+O/JwlOS
- JRFFcMy70CiLknC1fj1TnLHCTeXl/p39T1KTcTXBsHoPV6gPf0fOohQ6kRGK3xT3/MqytkSN1/n
- HonRTY/9zUyEhxFyq2EyIzQ108WfYI60mP1B+IC7Gmsi4a79pCtr5VM2U8KNz+EA8vSF5Bf+J2e
- YgVe7LZw78t9ZGipKh92nVL3M5MYGBK1JLIqYthRP726OwvWxETN9agY0l7FTQfaM40F5ItvZxw
- 3GQqCEUyk3oNjuP2Gpuq/TnQAzClaXb8VHYGCzt+E6U1Tg8KGu5mPUjoYZNDJE3MOPyprhlAm15
- BRgEcF9owlcCMBGzogbUDVWlaOD+5g5bGDtx5ACTOmBCe1TKs7mxHPbTjUWkMLwblXKGbsusn+N
- JqMGutSiGp5JeeTvXpBLGQy4U79kRumdmYbFN8L2OWk4kAGPzra/o4zuV6WvfPzuOe9JBCm0/qW
- v+bmqCKjbPoaYrG+PtlrllRRdZ8O3Of9t9Yxw7aq5fc+XyTAvMJDY1K2Akt1fw1J8qsWq08AKjy
- 9XA3QXSryVgRQ2MCnfAoyh3XFykA0LjtJSkwol9chRupewFPY32YHK0ksWHC0o/fWptPzodc18N
- Q68THj2FPiEnk/nMbxmVQepNc6zjb0izM795kbmBB6P3NciZFnuc=
+ bh=3+yzmdvHjtd1KYjnJzJHwBMGlHR3FemKuVijtHBadVY=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs4VNbzXnSa3FqYu8xICBZGROZo1GE5ThmsX
+ 9B+lxAWns2JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOImyBAAiZiFsPbh2dhwArmiginsVeclsSowrMX
+ wIHzLKhZ1LJTkhyprq+FUVgeSpFNZBSGG2KkJEfoG+x8+fNTvxM/wXZlNs+5G0WR3QiGVJKIRo3
+ Zaqarj5xXnMSWMCKMHvf0/vrp2//RftmBa+d1+Rvm31kG9X/a6Ykr4EttCZ+C9VTG5cJpEWijcS
+ oE1FIInKNAy3lWDG9GP2D3dz/NrPYRlIgDlysWJJ4+5WhOWriq0DRTtQuUiMt7sg7zvmhf+vQ9J
+ xRrNPtNJFfzMsoo0IqEsAP1w5ZHlAV4DRnBJKTYV8UAYswQhbJyscHIN2k6UpXmWzTMEP6EUrit
+ qccq24ZQ4c3grijhQrNyZXOGGfe/FaJ7WCpKa9FmrEjBuWK8PF+JN4GWyhigxj/+Js2jFQblvFF
+ pzCQ+QkF3e5n5YW2UmobwZxQpvO7FXV26bGEnf6QDZbyEfKXTnQVGqwAHbRXjH/mjlceM0mY9Yj
+ WCQ0Lw0S7RImPeUFaYu89zNb+xiS28xj0Sth4yEHbbEvMkrjlgXV7vH1OTYGw88rmWercPatibT
+ bKcOb3aZgzj2SZ1d4C1Eb0YxIvN8GWOAD+axw0eL0Zup6t3InAjDIbOPkJF0SOw8Ukdvlysaa47
+ NrV9/FYlDktuUTRy1uuETZ7Cy0L0xZjeTD2hL+FdmKRAB3GGuoXA=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -99,173 +99,172 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-As planes can have a name in DRM, prepare VKMS to configure it using
-ConfigFS.
+To allows the userspace to test many hardware configurations, introduce a
+new interface to configure the available rotation per planes. VKMS
+supports any rotation and reflection, so the userspace can choose any
+combination.
 
+The supported rotations are configured by writing a rotation bitmask to
+the file `supported_rotations` and the default rotation is chosen by
+writing a rotation bitmask to `default_rotation`.
+
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/vkms/vkms_config.c | 37 ++++++++++++++++++++++++++++++++++++-
- drivers/gpu/drm/vkms/vkms_config.h | 23 +++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_plane.c  |  9 +++++++--
- 3 files changed, 66 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/configfs-vkms | 19 ++++++++
+ Documentation/gpu/vkms.rst              |  7 ++-
+ drivers/gpu/drm/vkms/vkms_configfs.c    | 84 +++++++++++++++++++++++++++++++++
+ 3 files changed, 109 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index 84574bfef38d..f7ef79368f77 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -386,6 +386,9 @@ static int vkms_config_show(struct seq_file *m, void *data)
- 			seq_puts(m, "plane:\n");
- 			seq_printf(m, "\ttype=%s\n",
- 				   drm_get_plane_type_name(vkms_config_plane_get_type(plane_cfg)));
-+			seq_printf(m, "\tname=%s\n",
-+				   vkms_config_plane_get_name(plane_cfg) ?
-+				   vkms_config_plane_get_name(plane_cfg) : "(null)");
- 		}
+diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
+index 55e4183046ec..07ebb797617d 100644
+--- a/Documentation/ABI/testing/configfs-vkms
++++ b/Documentation/ABI/testing/configfs-vkms
+@@ -108,6 +108,25 @@ Description:
+ 	Plane type. Possible values: 0 - overlay, 1 - primary,
+ 	2 - cursor.
  
- 		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
-@@ -431,25 +434,57 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
- 	plane_cfg->config = config;
- 	plane_cfg->default_pipeline = false;
- 	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_OVERLAY);
++What:		/sys/kernel/config/vkms/<device>/planes/<plane>/supported_rotations
++Date:		Nov 2025
++Contact:	dri-devel@lists.freedesktop.org
++Description:
++	Available rotations for the plane, as a bitmask:
++	0x01 - no rotation, 0x02 - rotate 90°, 0x04 - rotate 180°,
++	0x08 - rotate 270°, 0x10 - reflect x, 0x20 - reflect y.
++	The value may be written in decimal or hexadecimal (with
++	a 0x prefix) and is read back as a decimal number.
 +
-+	ret = vkms_config_plane_set_name(plane_cfg, NULL, 0);
++What:		/sys/kernel/config/vkms/<device>/planes/<plane>/default_rotation
++Date:		Nov 2025
++Contact:	dri-devel@lists.freedesktop.org
++Description:
++	Default rotation presented to userspace, using the same
++	bit values as supported_rotations. The value must contain
++	exactly one rotation bit; reflection bits may be set in
++	addition.
++
+ What:		/sys/kernel/config/vkms/<device>/planes/<plane>/possible_crtcs
+ Date:		Nov 2025
+ Contact:	dri-devel@lists.freedesktop.org
+diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
+index 1e79e62a6bc4..610305483716 100644
+--- a/Documentation/gpu/vkms.rst
++++ b/Documentation/gpu/vkms.rst
+@@ -87,10 +87,15 @@ Start by creating one or more planes::
+ 
+   sudo mkdir /config/vkms/my-vkms/planes/plane0
+ 
+-Planes have 1 configurable attribute:
++Planes have 3 configurable attributes:
+ 
+ - type: Plane type: 0 overlay, 1 primary, 2 cursor (same values as those
+   exposed by the "type" property of a plane)
++- supported_rotations: Available rotation for a plane, as a bitmask: 0x01 no rotation,
++  0x02 rotate 90°, 0x04 rotate 180°, 0x08 rotate 270°, 0x10 reflect x, 0x20 reflect y
++  (same values as those exposed by the "rotation" property of a plane)
++- default_rotation: Default rotation presented to the userspace, same values as
++  supported_rotations.
+ 
+ Continue by creating one or more CRTCs::
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
+index 858038768830..0844084cd584 100644
+--- a/drivers/gpu/drm/vkms/vkms_configfs.c
++++ b/drivers/gpu/drm/vkms/vkms_configfs.c
+@@ -322,10 +322,94 @@ static ssize_t plane_type_store(struct config_item *item, const char *page,
+ 	return (ssize_t)count;
+ }
+ 
++static ssize_t plane_supported_rotations_show(struct config_item *item, char *page)
++{
++	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
++	unsigned int plane_supported_rotations;
++
++	scoped_guard(mutex, &plane->dev->config->lock)
++		plane_supported_rotations = vkms_config_plane_get_supported_rotations(plane->config);
++
++	return sprintf(page, "%u\n", plane_supported_rotations);
++}
++
++static ssize_t plane_supported_rotations_store(struct config_item *item,
++					       const char *page, size_t count)
++{
++	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
++	int ret;
++	unsigned int val = 0;
++
++	ret = kstrtouint(page, 0, &val);
 +	if (ret)
-+		goto cleanup_plane_cfg;
++		return ret;
 +
- 	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
- 
- 	list_add_tail_rcu(&plane_cfg->link, &config->planes);
- 
- 	return plane_cfg;
- 
-+cleanup_plane_cfg:
-+	kfree(plane_cfg);
- fail:
- 	return ERR_PTR(ret);
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_plane);
- 
-+static void vkms_config_plane_rcu_free(struct rcu_head *head)
-+{
-+	struct vkms_config_plane *plane_cfg =
-+		container_of(head, struct vkms_config_plane, rcu);
++	/* Should be a supported value */
++	if (val & ~(DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK))
++		return -EINVAL;
++	/* Should at least provide one rotation */
++	if (!(val & DRM_MODE_ROTATE_MASK))
++		return -EINVAL;
 +
-+	kfree(plane_cfg->name);
-+	kfree(plane_cfg);
++	scoped_guard(mutex, &plane->dev->config->lock) {
++		if (plane->dev->enabled)
++			return -EBUSY;
++
++		vkms_config_plane_set_supported_rotations(plane->config, val);
++	}
++
++	return count;
 +}
 +
- void vkms_config_destroy_plane(struct vkms_config_plane *plane_cfg)
- {
- 	xa_destroy(&plane_cfg->possible_crtcs);
- 	list_del_rcu(&plane_cfg->link);
--	kfree_rcu(plane_cfg, rcu);
-+	call_rcu(&plane_cfg->rcu, vkms_config_plane_rcu_free);
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_plane);
- 
-+int __must_check vkms_config_plane_set_name(struct vkms_config_plane *plane_cfg,
-+					    const char *name, size_t name_len)
++static ssize_t plane_default_rotation_show(struct config_item *item, char *page)
 +{
-+	char *new_name;
++	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
++	unsigned int plane_default_rotation;
 +
-+	new_name = kmemdup_nul(name, name_len, GFP_KERNEL);
-+	if (name && !new_name)
-+		return -ENOMEM;
++	scoped_guard(mutex, &plane->dev->config->lock) {
++		plane_default_rotation = vkms_config_plane_get_default_rotation(plane->config);
++	}
 +
-+	kfree(plane_cfg->name);
-+	plane_cfg->name = new_name;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_plane_set_name);
-+
- int __must_check vkms_config_plane_attach_crtc(struct vkms_config_plane *plane_cfg,
- 					       struct vkms_config_crtc *crtc_cfg)
- {
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index 86e7bd6a268f..ca0deac09ca5 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -52,6 +52,7 @@ struct vkms_config {
-  * @link: Link to the others planes in vkms_config
-  * @rcu: RCU head for deferred freeing of this object
-  * @config: The vkms_config this plane belongs to
-+ * @name: Name of the plane
-  * @type: Type of the plane. The creator of configuration needs to ensures that
-  *        at least one primary plane is present.
-  * @possible_crtcs: Array of CRTCs that can be used with this plane
-@@ -65,6 +66,7 @@ struct vkms_config_plane {
- 	struct rcu_head rcu;
- 	struct vkms_config *config;
- 
-+	const char *name;
- 	enum drm_plane_type type;
- 	struct xarray possible_crtcs;
- 	bool default_pipeline;
-@@ -366,6 +368,27 @@ vkms_config_plane_set_default_pipeline(struct vkms_config_plane *plane_cfg,
- 	plane_cfg->default_pipeline = default_pipeline;
- }
- 
-+/**
-+ * vkms_config_plane_set_name() - Set the plane name
-+ * @plane_cfg: Plane to set the name to
-+ * @name: New plane name. The name is copied.
-+ * @name_len: Lenght of the name
-+ *
-+ * Returns: -ENOMEM if the memory allocation failed, 0 in case of success
-+ */
-+int __must_check vkms_config_plane_set_name(struct vkms_config_plane *plane_cfg,
-+					    const char *name, size_t name_len);
-+
-+/**
-+ * vkms_config_plane_get_name - Get the plane name
-+ * @plane_cfg: Plane to get the name from
-+ */
-+static inline const char *
-+vkms_config_plane_get_name(const struct vkms_config_plane *plane_cfg)
-+{
-+	return plane_cfg->name;
++	return sprintf(page, "%u\n", plane_default_rotation);
 +}
 +
- /**
-  * vkms_config_plane_attach_crtc - Attach a plane to a CRTC
-  * @plane_cfg: Plane to attach
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index 737aa08413f0..69030c204206 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -1,6 +1,5 @@
- // SPDX-License-Identifier: GPL-2.0+
++static ssize_t plane_default_rotation_store(struct config_item *item,
++					    const char *page, size_t count)
++{
++	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
++	int ret;
++	unsigned int val = 0;
++
++	ret = kstrtouint(page, 0, &val);
++	if (ret)
++		return ret;
++
++	/* Should be a supported value */
++	if (val & ~(DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK))
++		return -EINVAL;
++
++	/* Should contain exactly one rotation */
++	if (!is_power_of_2(val & DRM_MODE_ROTATE_MASK))
++		return -EINVAL;
++
++	scoped_guard(mutex, &plane->dev->config->lock) {
++		if (plane->dev->enabled)
++			return -EBUSY;
++
++		vkms_config_plane_set_default_rotation(plane->config, val);
++	}
++
++	return count;
++}
++
+ CONFIGFS_ATTR(plane_, type);
++CONFIGFS_ATTR(plane_, supported_rotations);
++CONFIGFS_ATTR(plane_, default_rotation);
  
--#include "vkms_config.h"
- #include <linux/iosys-map.h>
- 
- #include <drm/drm_atomic.h>
-@@ -12,6 +11,7 @@
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_print.h>
- 
-+#include "vkms_config.h"
- #include "vkms_drv.h"
- #include "vkms_formats.h"
- 
-@@ -263,11 +263,16 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 	struct drm_device *dev = &vkmsdev->drm;
- 	struct vkms_plane *plane;
- 
-+	/*
-+	 * Keep the default "plane-%d" name from the DRM core when no name is
-+	 * configured, instead of passing a NULL string to "%s".
-+	 */
- 	plane = drmm_universal_plane_alloc(dev, struct vkms_plane, base, 0,
- 					   &vkms_plane_funcs,
- 					   vkms_formats, ARRAY_SIZE(vkms_formats),
- 					   NULL, vkms_config_plane_get_type(plane_cfg),
--					   NULL);
-+					   vkms_config_plane_get_name(plane_cfg) ? "%s" : NULL,
-+					   vkms_config_plane_get_name(plane_cfg));
- 	if (IS_ERR(plane))
- 		return plane;
+ static struct configfs_attribute *plane_item_attrs[] = {
+ 	&plane_attr_type,
++	&plane_attr_supported_rotations,
++	&plane_attr_default_rotation,
+ 	NULL,
+ };
  
 
 -- 
