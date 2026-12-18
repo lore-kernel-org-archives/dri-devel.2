@@ -2,26 +2,26 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DB2606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBF0606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=lrmbRYhS
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hP8TVi3J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B58E01135FD;
-	Fri, 18 Dec 2026 11:33:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B3DA51135FB;
+	Fri, 18 Dec 2026 11:33:28 +0000 (UTC)
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A11B1135E8
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:33:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BFF6A1135FB
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:33:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
- s=smtp-int; t=1797593698;
- bh=+6cMhUeFD5153mBhdrzF0plMRL0FL4b3WbFka7s/EtE=;
+ s=smtp-int; t=1797593699;
+ bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=lrmbRYhSuG6QSazN3daCoY5IX/eWdRv8HfWtR/4rAUPCuP838apJJbRXr14TryTym
- zalKTE4xdODBw5nNbcOvT4RSZHlZztE3vqXBhdlrT/2jq+eEbbfc3Y97jPyFRlmcP9
- qAgX5QKA1vtYOu4CgpuhMrZhVkw7eVnfdwCiR8Ubx2A5TOzR9e1wMKlrHHv8Vajvhe
- aSVsidrKrxQmNsFkmKfqe9xJ9AecFsyy3d/z4IqIxFvPsCyjOJMqUkbrAZdg4wlN4A
- yeE1ccLje00hure4XHUYlV1ZmMF+MRgQLSdyxEwYQU0JpuGuYPzS1L5EaTSIOTyUjb
- IkIFjstjKmitg==
+ b=hP8TVi3JGE7NxT6lePVJNWVptfOdALU7mzJdkNh5Q7N53JxOI7cTMrDAgF2r2wHiQ
+ z1qruFGM6enh6c8fu98A+vxSdP+B49NkQbrn80PSwW+zewmk7WfuSBKxt+IaFMr2ZE
+ RM6ADuQKz/WqivMWJZwl+tgW9BqWpOQB5xoL5OupnINnACxchDiFvilc0pv1pcnqGa
+ O419kd6+4A84VmECMvRg8INGsdL07TBIp771OQNJzd5SNfcWGcRrjyrGC2z23l8cIq
+ uFmm6e/IHFjL/pF6Xs4ol5JZCHLYpsQU20SWtRLLP3wR2XoKYaU5y1+KFUQOZOMNLf
+ LifksVXLCKB9A==
 From: Cunyuan Liu <cunyuan.liu@cixtech.com>
 To: boris.brezillon@collabora.com, steven.price@arm.com, liviu.dudau@arm.com,
  robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
@@ -34,9 +34,9 @@ Cc: akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
  cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com,
  cunyuan.liu@cixtech.com
-Subject: [PATCH v6 2/5] drm/panthor: Support disabling system cache allocation
-Date: Fri, 18 Dec 2026 19:32:42 +0800
-Message-ID: <20261218113245.3008548-3-cunyuan.liu@cixtech.com>
+Subject: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+Date: Fri, 18 Dec 2026 19:32:45 +0800
+Message-ID: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
 References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
@@ -62,146 +62,59 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On some SoCs, the display controller or other devices cannot access the
-system-level cache (SLC). When the GPU renders into buffers shared with
-these devices, GPU accesses must not allocate into the SLC, while still
-using the GPU L2 cache.
+Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
+external reset and GPU power domain.
 
-Add a sysc_never_alloc flag to struct panthor_soc_data. SYSC_ALLOC
-registers are available from GPU architecture 11.0.3 onwards; since this
-implementation configures them before L2 power-on in
-panthor_gpu_l2_power_on(), it currently supports architecture 11.0.3 to
-13.x. When sysc_never_alloc is set, program all SYSC_ALLOC registers
-to NEVER_ALLOC for both reads and writes.
+Keep the node disabled in the SoC file and enable it on Orion O6.
 
 Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 ---
- drivers/gpu/drm/panthor/panthor_device.h   |  6 ++++++
- drivers/gpu/drm/panthor/panthor_gpu.c      | 15 ++++++++++++++
- drivers/gpu/drm/panthor/panthor_gpu_regs.h | 12 +++++++++++
- drivers/gpu/drm/panthor/panthor_hw.h       | 23 ++++++++++++++++++++++
- 4 files changed, 56 insertions(+)
+ arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
+ arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-index 562606be9093..9640b54b8eb8 100644
---- a/drivers/gpu/drm/panthor/panthor_device.h
-+++ b/drivers/gpu/drm/panthor/panthor_device.h
-@@ -50,6 +50,12 @@ struct panthor_soc_data {
- 
- 	/** @devfreq_disabled: True if devfreq is handled external to Panthor */
- 	bool devfreq_disabled;
-+
-+	/**
-+	 * @sysc_never_alloc: True if GPU accesses must not allocate into the
-+	 * system-level cache.
-+	 */
-+	bool sysc_never_alloc;
+diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+index e39c87774c12..853c9c6f202c 100644
+--- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
++++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+@@ -52,6 +52,10 @@ &fch_gpio3 {
+ 	status = "okay";
  };
  
- /**
-diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-index 2e1b00e86cde..f3eb51bae750 100644
---- a/drivers/gpu/drm/panthor/panthor_gpu.c
-+++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-@@ -13,6 +13,7 @@
- #include <linux/iopoll.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/wordpart.h>
++&gpu {
++	status = "okay";
++};
++
+ &iomuxc {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_hog>;
+diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
+index 0a820f45feb9..d5d347964ad7 100644
+--- a/arch/arm64/boot/dts/cix/sky1.dtsi
++++ b/arch/arm64/boot/dts/cix/sky1.dtsi
+@@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
+ 			};
+ 		};
  
- #include <drm/drm_drv.h>
- #include <drm/drm_managed.h>
-@@ -64,6 +65,19 @@ static void panthor_gpu_coherency_set(struct panthor_device *ptdev)
- 		  ptdev->gpu_info.selected_coherency);
- }
- 
-+static void panthor_gpu_sysc_alloc_set(struct panthor_device *ptdev)
-+{
-+	u32 val = REPEAT_BYTE_U32(GPU_SYSC_ALLOC_POLICY(GPU_SYSC_ALLOC_NEVER_ALLOC,
-+							GPU_SYSC_ALLOC_NEVER_ALLOC));
-+	unsigned int i;
++		gpu: gpu@15010000 {
++			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
++			reg = <0x0 0x15010000 0x0 0x480000>;
++			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
++			interrupt-names = "job", "mmu", "gpu";
++			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
++				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
++			clock-names = "core", "stacks";
++			resets = <&s5_syscon SKY1_GPU_RESET_N>;
++			power-domains = <&smc_devpd SKY1_PD_GPU>;
 +
-+	if (!panthor_hw_sysc_never_alloc(ptdev))
-+		return;
++			status = "disabled";
++		};
 +
-+	for (i = 0; i < GPU_SYSC_ALLOC_COUNT; i++)
-+		gpu_write(ptdev->gpu->iomem, GPU_SYSC_ALLOC(i), val);
-+}
-+
- static void panthor_gpu_l2_config_set(struct panthor_device *ptdev)
- {
- 	struct panthor_gpu *gpu = ptdev->gpu;
-@@ -320,6 +334,7 @@ int panthor_gpu_l2_power_on(struct panthor_device *ptdev)
- 	/* Set the desired coherency mode and L2 config before the power up of L2 */
- 	panthor_gpu_coherency_set(ptdev);
- 	panthor_gpu_l2_config_set(ptdev);
-+	panthor_gpu_sysc_alloc_set(ptdev);
- 
- 	return panthor_gpu_power_on(ptdev, L2, 1, 20000);
- }
-diff --git a/drivers/gpu/drm/panthor/panthor_gpu_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-index 60819c4ace42..0ce94120baaf 100644
---- a/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-+++ b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-@@ -4,6 +4,9 @@
- #ifndef __PANTHOR_GPU_REGS_H__
- #define __PANTHOR_GPU_REGS_H__
- 
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+
- #define GPU_ID						0x0
- #define   GPU_ARCH_MAJOR(x)				((x) >> 28)
- #define   GPU_ARCH_MINOR(x)				(((x) & GENMASK(27, 24)) >> 24)
-@@ -115,4 +118,13 @@
- #define   GPU_COHERENCY_ACE				1
- #define   GPU_COHERENCY_NONE				31
- 
-+#define GPU_SYSC_ALLOC_COUNT				8
-+#define GPU_SYSC_ALLOC(n)				(0x340 + ((n) * 4))
-+#define   GPU_SYSC_ALLOC_READ_POLICY			GENMASK(3, 0)
-+#define   GPU_SYSC_ALLOC_WRITE_POLICY			GENMASK(7, 4)
-+#define   GPU_SYSC_ALLOC_POLICY(read, write) \
-+	(FIELD_PREP(GPU_SYSC_ALLOC_READ_POLICY, (read)) | \
-+	 FIELD_PREP(GPU_SYSC_ALLOC_WRITE_POLICY, (write)))
-+#define   GPU_SYSC_ALLOC_NEVER_ALLOC			2
-+
- #endif /* __PANTHOR_GPU_REGS_H__ */
-diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-index 8d61a1099aa5..fb1de2d9d624 100644
---- a/drivers/gpu/drm/panthor/panthor_hw.h
-+++ b/drivers/gpu/drm/panthor/panthor_hw.h
-@@ -105,6 +105,29 @@ static inline bool panthor_hw_is_devfreq_disabled(struct panthor_device *ptdev)
- 	return data->devfreq_disabled;
- }
- 
-+static inline bool panthor_hw_has_sysc_alloc(struct panthor_device *ptdev)
-+{
-+	const struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
-+
-+	/*
-+	 * SYSC_ALLOC is available from arch 11.0.3 onwards, and is currently
-+	 * only programmed by panthor_gpu_l2_power_on() (arch < 14).
-+	 */
-+	return (gpu_id->arch_major >= 12 && gpu_id->arch_major < 14) ||
-+	       (gpu_id->arch_major == 11 &&
-+		(gpu_id->arch_minor > 0 || gpu_id->arch_rev >= 3));
-+}
-+
-+static inline bool panthor_hw_sysc_never_alloc(struct panthor_device *ptdev)
-+{
-+	const struct panthor_soc_data *data = ptdev->soc_data;
-+
-+	if (!data || !data->sysc_never_alloc)
-+		return false;
-+
-+	return panthor_hw_has_sysc_alloc(ptdev);
-+}
-+
- static inline bool panthor_hw_has_gpu_discover(struct panthor_device *ptdev)
- {
- 	return ptdev->gpu_id.arch_major >= 15;
+ 		s5_syscon: syscon@16000000 {
+ 			compatible = "cix,sky1-s5-system-control", "syscon";
+ 			reg = <0x0 0x16000000 0x0 0x1000>;
 -- 
 2.53.0
 
