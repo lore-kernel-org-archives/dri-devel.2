@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41ABB606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:29:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E7A606A332
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nCmWHfp6
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nI7PFH6W
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9CECD113999;
-	Fri, 18 Dec 2026 18:29:38 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3472C113999
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:29:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29981113991;
+	Fri, 18 Dec 2026 18:29:48 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 30026113991
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 18:29:42 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id F41A4C0A2A6;
- Fri, 18 Dec 2026 18:29:48 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 01D611A1B38;
+ Fri, 18 Dec 2026 18:29:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id E0EB76044E;
- Fri, 18 Dec 2026 18:29:30 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id C1D016044E;
+ Fri, 18 Dec 2026 18:29:40 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 45581103C1945; Fri, 18 Dec 2026 19:29:19 +0100 (CET)
+ with ESMTPSA id 325B1103C1ACF; Fri, 18 Dec 2026 19:29:29 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797618564; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797618574; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=S0F01oKQlokKIS/TDepIlDEvNv6YynhZXJ/ynQCSvIA=;
- b=nCmWHfp65InBpTgSPX3uzgjyelZG49pj7HCNORVDvnV+Fe2DELlfrOH81yMeo+xgaK7yr3
- w8Pg6FLdWpJOZU7OucVVAU7RqAb1t4pS4OwfCNgTrLzBPgoCV8OvLc1sjo0bT8TjCkHzqU
- mwEg75tyt3xNofdxvXeELnqIuJHxciNvYhzLMirV3m7aUazwAyk/ozupZfvinCjz+gG9H6
- 89x+0wHLuH+fdzRe44F40w7lvkpQSdFnglAhU9oe6hhRRYlgIOrLX9Le5a6Ds/zYTcsE6K
- 3CxA1LuSP3QrkJ7clgQSDjV9PNSz7WlZhbgPFGMJyPuYoIg4K9dgHWbzds/Jyw==
+ bh=dRhXxxdJADV5F3ldwlDbVdIhGeBllfJJOjxTAFOTlY8=;
+ b=nI7PFH6WVaWgB+mASCFFZdOA6wusi+ViGrcR8o7LJPU3sI+6fuSJtSQedjVeCNr1EXCz/Y
+ yQ5zLLq0/txoWUjXNLglekPpW5XuvE6g3bri6/g+S4nr0anGXy0KR783nYHpr5MxizcdTj
+ Umc+GzzLmRpzBMMmuoqRZuiyq7fuD3zZiVyktCqL/rBPh63Y/bJus+KSNLTN8eVfH8gvud
+ c85V/ZQ5s41BE3UAXYUqch1I9JgXZJcdKdwGY5yBGllLoaC1oXXJn9ehcxBdNaqYCHfeJ8
+ uFPiTvXMiSja5yvA9MCHKuYo4WnMdJEYkZnzF60XAQv+OIGpaHmplH23TzzkdQ==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:27:58 +0100
-Subject: [PATCH v8 09/42] drm/atomic-state-helper: Properly load default
- value for rotation
+Date: Fri, 18 Dec 2026 19:27:59 +0100
+Subject: [PATCH v8 10/42] list: Pass const pointer to list_count_node
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-vkms-all-config-v8-9-009c1c59b71a@bootlin.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-10-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -63,21 +62,21 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1609;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=736;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=PWcsvgfY7blF51X066Foj9Iqw6OImhREfC9UTC//yrg=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs2JnY/lAnfbjbC9M61X1d9IxrN/T2OGs04M
- iHTFwxlxICJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKVMQ//aDST5yNSR3HMR62MZD+2JN2UPuLkSSI
- nXRHP9G6Fp4TaIJqTo+U5Xf1vh1+V+P6wcoDcNx8z+5R5gFvQNdLuGsU/SAwV16mNGQ6mCnrRjc
- u0PqGEj3c9w7/zi+v036epj7AdCFpm3yIrXnTMJoQRb4UQGgApAC3GPqWbe1KT72IXZwJc4anBW
- A+mpljsFjasB+QUysYJL0gs4BRgxmlubrxuVYvMPh4QQAmNGg6BZOq2D5Kq/8KPivdnsKkbBmhx
- qgQId32fCPaUewUl6EL6HiQuKqaqYP5mEvvtOF0sH9sO3FpGVdXICq0sPJ7oeiYC9bxWB1gdwY0
- PC/nu/mtBDMok1dmu90HFFkc0Xm7WYre/9kSlmitZZK9fyOW/t/BlMinHsvzn3xzTRFkburUsOn
- Sclnd3cUU3ZNdgThE7AJlkMmDdJmAUCglytY9OJZBpXeneBbYwLE1aXobu4xdqFsa0mI1mExSJE
- lzCpEXBMvBVhzqLGFputUAPBybqrWEi/sCyVX4roK6gFz9CXbum6pPOmX8E9ATzTkHRJ5DdrdRc
- M5vdBMR4G8D9OWbvaIqt7HgXTu4bGPnwaTSfYJ2JSjkfIT/WyHXADtF/+G385YkC2N0qh2rirpl
- eALCkTQPBY1gLq23RgBztBFFhy0nAqZFgNEe/lvZnad7vqOACCYI=
+ bh=p0X5HOV0pVegTPSMZ87ck1Idzxjpxrc8Mt5hz6dAJK4=;
+ b=kA0DAAgBIK0uxlsQLOIByyZiAGslezah7ZhcReTm0E2ieDyfz6x8+IE0rQgU2c4oBJEa3SuMk
+ 4kCTwQAAQgAORYhBE+PuD++eDwxDFBZBCCtLsZbECziBQJrJXs2GxSAAAAAAAQADm1hbnUyLDIu
+ NSsxLjEyLDIsMgAKCRAgrS7GWxAs4v3wEADJih+i79O4cQ4c4SZFyFTnalFihpixgTMU4v7u/zI
+ KSENqKG23oLE8Hi9U+mcYmRRJfToJLAfLExRcuYDO38R2q+jdf+jky+J6d4RF6l/KbXv42anqAC
+ y04D5OX15FaRyqu6l8QjZmMu2xBf94DGKQlBYSy61uk74eIMKlpGSCbGkiIaGm0B8T+m5pRrwRg
+ qkMOxeivGut2jzLNaBgsFsZ9jCCorWLaaCklypXDr3igCpvL1r+50A7FN9TD6sZ5JVfP8jqMpp2
+ EQbN8+o6rUHRsYer6fPzCNgbih7RIYhM5jSp5rC9AvpLUWnl8eJbOvommF14jslkWVsLQONl2lh
+ nXwyzOoG9N/SbM/2tS9U/ocUjFr/5g+O+hbljNTKWm9AszN1e7/rkzblDgZnixlqxfzs2cnBQG9
+ qUJWIRErwcbQUya5Rihg5Jk4eTLi3Ojc9ItafhJ09bZDZOqTAOFVNg6aLRSaFQwZrw7xUBDn6iS
+ JEeJb6H+LXje9qm83ei2YrtcyrZrJNo+dZ7Zc1r9vpvIYlH5NXJ9LcGTbFAn410944Hxboaj2UF
+ GH5tL+7xiHkYzKv+ASmqjzE+US27n2wFGAsVJxcqnpUQJRHL4gRYrcNjhXoyLKoLNpdo4jFvEZf
+ doy+9ZCA2kYGoRuJCkoo+pkTTBxKKaXJvb8o0l/l6nA==
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
@@ -100,45 +99,26 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, the default rotation is always DRM_MODE_ROTATE_0 for all planes.
-Some planes may have a rotation property, and the property may specify a
-different default value and supported values.
+There is no need for a non-const pointer in this function.
 
-This is not an issue for "fixed" configurations, but with the introduction
-of VKMS configuration, some plane may only support 90° and 180°
-rotations, so the reset state of the plane was wrong (forced to 0°).
-
-Fixes: ab2dd990f4ab ("drm: Add __drm_atomic_helper_crtc_state_reset() & co.")
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/drm_atomic_state_helper.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ include/linux/list.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_atomic_state_helper.c b/drivers/gpu/drm/drm_atomic_state_helper.c
-index 267f44330629..13e848abb33c 100644
---- a/drivers/gpu/drm/drm_atomic_state_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_state_helper.c
-@@ -32,6 +32,7 @@
- #include <drm/drm_crtc.h>
- #include <drm/drm_device.h>
- #include <drm/drm_framebuffer.h>
-+#include <drm/drm_mode_object.h>
- #include <drm/drm_plane.h>
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
-@@ -231,6 +232,11 @@ void __drm_atomic_helper_plane_state_init(struct drm_plane_state *plane_state,
- 
- 	plane_state->plane = plane;
- 	plane_state->rotation = DRM_MODE_ROTATE_0;
-+	if (plane->rotation_property &&
-+	    !drm_object_property_get_default_value(&plane->base,
-+						   plane->rotation_property,
-+						   &val))
-+		plane_state->rotation = val;
- 
- 	plane_state->alpha = DRM_BLEND_ALPHA_OPAQUE;
- 
+diff --git a/include/linux/list.h b/include/linux/list.h
+index e3753695e76c..8448d34b6242 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -805,7 +805,7 @@ static inline void list_splice_tail_init(struct list_head *list,
+  * list_count_nodes - count nodes in the list
+  * @head:	the head for your list.
+  */
+-static inline size_t list_count_nodes(struct list_head *head)
++static inline size_t list_count_nodes(const struct list_head *head)
+ {
+ 	struct list_head *pos;
+ 	size_t count = 0;
 
 -- 
 2.56.0
