@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7888606A332
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01623606A6A4
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GU80nu84
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=lxuqJLeA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 14B531135F7;
-	Fri, 18 Dec 2026 11:32:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 50C831135F6;
+	Fri, 18 Dec 2026 11:32:58 +0000 (UTC)
 Received: from TY3P286CU002.outbound.protection.outlook.com
  (mail-japaneastazon11010039.outbound.protection.outlook.com [52.101.229.39])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1FE41135E9
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:32:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F4DF1135E8
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:32:50 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ctjFAkPzKuSN82hlR27d3bXK/fvZ9edT+KFZvuhDuKtaLA2/7Q5h/mq/uDruu42YMiRQyfeofq/k2KziiRnwN1J8ap2OD4yR30XiU5F8RflUrs3yhFDwC275s/7ObZ9j6vgahRQsUQgomWlR1j5ggh92ruNvzR9d9mPT1Y84a2ngNDrzLLLurABKwViFz+DCcLx8KquTTECDO6WoJktqHIKOZf7rZURDXLwmlsAzjhoAjQBghvKtLhH75e0TSOtKzcN4iGrqRVzLhfdWkEt8FCDYwL/rCAu140TQzMJrMm1eo9MNEHA3lJS+rDoUkCmuCuaIXxPGoaisCP0F29WnEg==
+ b=uRD+sMyLKlQVLtRiffqnhthJGAGG5aqZOAyDm1fylyqgo1XcH4mC+eDASIjujci3GBew7CjXaDpXGzx4+Dqi/I9sqALyuMkRXqlpW2O3Ud3AYGfcvu9D22qOQnjm67tlqLXq/k68lZtPyDbNadSDeAAQOZZxyBXJ68McECE+ltMLQTQKcrZMijQxU43K//ezxRoR+P0rSNR3wt4AL7VxYmZrrgbqd43h8GBE3z9jqGPiLTFGp/R0CYvEwo1RQ7NpW13GXtOq37b4wHH6InKGDQrEKPssdjDklatC8Jxsod4i2KvN9J4dLeCxLNM3Je6VgXT5Fcqq12+prxIjNUEIuA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=igmgdKLKFpoZ73wF1qvnAWq2gVlR+FknuVSHr0wNa8E=;
- b=jlDkamrAEXd+cbnBo24BJ8/vW9gL3RvBHTPxmpzvVqBxLqINNVEBigIKXbhojHlUQdDBwlOdC0iJ5vwyo2aep0+pEQmSLPf64iWk2yvkfOS4Gu1th+ZWqSCDPsyu8vA5NwcU7eCyLDFy8t/5bPoMIzZuxsTuhYzJGaTJDjQNKB3Hm9Hq2+wlDAx+3TR0WSPzt5FIHKQ+9bRLU+XtXih6Bu2WWhmaY0vyD8uA3yA+FSssG17u8XtB0eEeiTwTQvWB9gba5ppEBYCyA7AooU/6UgPEFJi4HB5FSLQNyOhZqNY+TMUhyW1mqmb9/oOgG4CkPJh1Th0Z+1+HKGEuXCOkIw==
+ bh=h0iksSiG9DwsemOX1DBXlYwXZjirHOqz7UU9H2JpuX8=;
+ b=R8FAxIalkOMq68RZdUUCbp9BzjxRElgIIagL5f0zPy/nnberHXgPEcQbyiJSPxRdzDAIeW7VZhofI+bQAoIqvfXo0uJ58ZWqZ45H8dQv3EfFN3t6yJiac3GigQocg+7/hWG+vgCz9ImOnf8mW45kzPDnu4XQSMF46oXecLgAIZgh+U0GnBGDKhYylx2Ve+nfNXb2/8NPCfSb8dBCPDzqloR5rWdvh9PKch1fvbR7q3XxU5TMg46wnkIhjwQGLenzx3qP+n3a0xQ1UHoRadzkFNQl8IGx+M+BUq0x4NrbdaC07pOapHtvpahF5D/0hq/2gGteZoAGjndJZTvnMgl6PQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
  header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=igmgdKLKFpoZ73wF1qvnAWq2gVlR+FknuVSHr0wNa8E=;
- b=GU80nu84DWxYIHggMl+kyZATxTguDaskv7MesslyVlZJqqwBdjyNaXXBmrv61YJ/X3V8Li51KcL5D1c84jCG3wKASuKatjrieSpPWTDAD/edGA75+SSKyaxiaaDxPsGAMDGN+mxNlKbL+eL75T1J0YF82RVYwAEllAqdXXgJof4=
+ bh=h0iksSiG9DwsemOX1DBXlYwXZjirHOqz7UU9H2JpuX8=;
+ b=lxuqJLeAg++sjBjRLJLULlWYJrw1gZiUlmjBGqL840XAxuJhHyk19uKLdqmtm3eA3fg9KDal6Aw2DMPjlNvTeEB3GWy5gO1eqt6O9+myFVxk1FbaUHbCuYkH3JNa3zMw1kilxIz5AiN7DxERrGucxoLCiYufJbmieNN9MAWTilk=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=bp.renesas.com;
 Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
  (2603:1096:604:521::15) by TY4PR01MB14449.jpnprd01.prod.outlook.com
  (2603:1096:405:235::13) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 11:32:41 +0000
+ 2026 11:32:47 +0000
 Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
  ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
  ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 11:32:41 +0000
+ 11:32:47 +0000
 From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 To: tomm.merciai@gmail.com,
 	prabhakar.mahadev-lad.rj@bp.renesas.com
@@ -55,10 +55,10 @@ Cc: linux-renesas-soc@vger.kernel.org, biju.das.jz@bp.renesas.com,
  Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU instances
- in one DRM device
-Date: Fri, 18 Dec 2026 12:30:25 +0100
-Message-ID: <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Subject: [PATCH v11 12/13] drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU
+ support
+Date: Fri, 18 Dec 2026 12:30:26 +0100
+Message-ID: <6a92828d491a41055f5f8a1ca049a2c8ff8041f9.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
 References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
@@ -71,57 +71,57 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY4PR01MB14449:EE_
-X-MS-Office365-Filtering-Correlation-Id: f57b58e6-a931-4dc2-d207-08df5cfaa03c
+X-MS-Office365-Filtering-Correlation-Id: fe0a6ecc-a18d-4bcc-39a3-08df5cfaa41b
 X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|52116014|7416014|1800799024|376014|38350700014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261022105027099003|261009223327099003|261028144727099003|261026140227099003|261022075727099003|261009221727099003|261009223027099003|261009220027099003|261009221227099003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: Zzn8CFXho5BMRrGl4pE2LCn5V40M06mH0vkXaZKRcpTa3ZfEFAxTtPOudf9cgEAOg62cUwPOgitdP2Brg4NYv8nQqeM62/80mNJYR4zJSFbKrjFEbGV10gKRbo2maiOcUFG7WZAn+4m48W2IIrPrejl1gWimebyz6M95EDSbnNLW3CqtNJ0iW4CpBIJX8ExFUSCThVozerU28p76zFeU7JmDQsMvpVKd86hBjdX7KAsHNkSgSnUJzjkgyTsRw/40hIz609N+DoSnRx2aKAQta6U1shpf7b8C9XGwU1AxBM9nPzSiHPWlHQHO8zPTEZKz3hs7yhNbMmCycCmJyQr34VmmC6ubUWHfhoenmCWMxF5y3Hu85R3YhkL19T3Al/O8B3lO3zKYTpr82jrg2YSxdwxEk+K2eN3c9rCL5Rc/Nxb9XVy//hN5ySziB8BlcyQzmeuMNqvCLL87JuLNPDViec0sNBUOrS0mMvwqKiH0/KYNv0BnmQfEbnXjQFvjLDnbJ4UHk/yUzytTAumPwtn6F632aEe2bl1DLWyPqGG2HwStQdysIlqKHNEgFyl2BCF1tKdEpttKrqPMQS23MJliNqG2ok4CthvvqG0Z9J/vSUhZfbIUSRgVvUAI1IyNOwdZMEHMStouJntAkOS/l82l9XUI7RIZRSOFgsyQN+4JSX+3388kaIjYAEwymizDhm6zKkLC6KeWJfCXm82ZxbL2gO6U3Wt+H+aYi0gYtMYDehs=
+ ARA:13230040|366016|23010399003|52116014|7416014|1800799024|376014|38350700014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261022075727099003|261009223027099003|6133799003|5023799004|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: Itg964h0FkWYJPvc/h43ueXIfd4dDxW+wdC/e21/y7ITia89iTFhsuEEeb2L012MYko+TbG53wQQ8n2tErKng/Zn7/biaj+3LyPODQpdBqS9m5p3sXP7VfYZbNCkhvozATKuB4vQKe0j9740ARvtmKCYt0WKedNhtT/SnL3I2sdxEAOmJf/PLaKMEyi/Hfg4u8UTaUyVbg2V84hQnndTCamhw2ASIIBrZCR0mw7CLdoj3XMGkXrbktmZ8jxgfW8giLEGByg792UnYYhUTafCzpMltrtA58dxxb4mkgaqTQ3ao7PcK34lj5y0eT+FUceRgUUzGqepz6VJVaDL50aoTdREPJLe7VSKTIJ0kgdqVL08A2xuXMYzhl93f6dya/uyUFEZtQf1od2y29XlYq4K9/O0cIOLYjTB7iQ1Woqba3MmyiD2IhzIan6XoWX3Ya16ewBYBbOwIcn6ISML4OlhILvnEFjOg1vfbKR40EkPrFQqfvuyz2sA/ezeBpFUwQQP+yZXjzVYEOmpwm7RaN95J8iadkPMQPALcnHRvfpGdzQnH6ajdmJoRH4V0zzl1t9q2+7MUcf3MMNaUZ3CgMNzmlLnaS9AxtwKzsjCemlE0va/bDhQCh0lomk10L0nxvLiyXJ1cRxnMtnAMAmLNHLeoKkM8DKX48g7GDEeZmmjlgY=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:OSOPR01MB295138.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(52116014)(7416014)(1800799024)(376014)(38350700014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261022105027099003)(261009223327099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(56012099006)(11063799006)(3023799007);
+ SFS:(13230040)(366016)(23010399003)(52116014)(7416014)(1800799024)(376014)(38350700014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009223027099003)(6133799003)(5023799004)(56012099006)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9MrptzZJmOKD8WRTXpxA92vPVcPHLGFilzNX86aXcWTMdAst6Pf+GrD7mpG+?=
- =?us-ascii?Q?g2f47zy7HA/OQW7iyhIStFgnstMm/r/1kI8wOluwzpL6sQ7DIQyXOXMzb9n4?=
- =?us-ascii?Q?xk1t6jdjnJe3m26vlMHOU+pMublYgzVwKD5yPPUiOaXdtQRJszFib+NBYaqB?=
- =?us-ascii?Q?tn6Bb54lF0S6kYf3SMOnXVja6G/dA3uzK0ux8TvdgMzsUT7I33Nhy3vXWYkK?=
- =?us-ascii?Q?NIqfAzHlSavV9fZgXl0G/VftdAGQUu1W2EGJYME2af2sNtUUHXrFURoIHKE8?=
- =?us-ascii?Q?InvsLHIn29t+5EEnOKiDum5iE3JYN9VL0U1M7K1W11LXEPrrl1NXcYZSUAZp?=
- =?us-ascii?Q?MjoJ6OOYj1pf5GDwB0+zhUugybK6K03+jyPnG2WEE/SCLsytuj8KTquxmtTx?=
- =?us-ascii?Q?GM2SR9WPkFFhVh2bzFPQ3glGCxk1zI+mjt/0Rn32aNpFU9jvQvpJ4jP+Axys?=
- =?us-ascii?Q?g32A19VMryDDWmvKnz9xfh04EpTGfkjao2ng6w/81MHLEEv1VlpgJjkwa9Ns?=
- =?us-ascii?Q?wNqsVpHye6G05A2hygyI7+7g0tIE8t+vhKNdjB3Incd2BTRBTiPvJNYpvJc2?=
- =?us-ascii?Q?aUoNWNGKFr0tzv00BGeHlmGl+khiOOv/61Y0SjBy+au2nXbVa9RKPEMM1iDe?=
- =?us-ascii?Q?TNWKy+ez6Wlg/FCpONSGR00M8lfrBonVU7STjvIuTimFTPYvRTuoJ/1jGMR1?=
- =?us-ascii?Q?36xXlh0qfmrsfbrFZWsTqXbTwW23GAMxbQLIrs/X0SPrhv01klbXvMkEaGiK?=
- =?us-ascii?Q?Nf4vhE/9jFqZPdLavjEx6xB0Vgx4y2vjYKoDFp9JhScL8Pgx6LZgRk78AGSG?=
- =?us-ascii?Q?if2J+8gmzz0u/XLVgE08wgzomACzUIzTBg7xJltClTchcpkpjPEh2EldjOmW?=
- =?us-ascii?Q?IuXz61VVbjJe1gOKgxypO2qFHorRR507G1xb7rialSJtphc+AgDbeCNwBylB?=
- =?us-ascii?Q?WHxr/J7BjT2krnJhOp5v3Z66K9Q/tF2zZuN7gi/qPfV973Ygr9uLquw2La5f?=
- =?us-ascii?Q?rf4t+cR2A6aAxEV5kt7K/78UVYJx7cgA/cgllP3HQ/WDTsSKIEUuEZH9qhLS?=
- =?us-ascii?Q?x/QoiLZdopNeIl/STzhfKjGFryuBVWt/2LL0L8jyr0AIT9lgQwWLvG0Wgf29?=
- =?us-ascii?Q?O0NrFfdo/0VWwI8EVV8VjUPQ4O+qfl97Qk2hTUbGYpnSQqi35bKTv62GfXmk?=
- =?us-ascii?Q?0m4gWmz/IVy2QWF0HJmaY9w6Nnv0dPSLIi20f29NA3V45Y9d3VafeHNzzMXG?=
- =?us-ascii?Q?sJRjFnYH9XMamW80hB/Tr3xVWpQjwt8DN/EI5CvZQ0jfNE0rN/T3cJITlm7R?=
- =?us-ascii?Q?+fvuQ3DPmv1fHs3j74cVuY2koKqRlkYYdmNHvYegFa+NABOu8O/5ZWR1zFFc?=
- =?us-ascii?Q?s67aOWV7DS1We7OXoYhBjeu9kf+6E+5++PUbpuaRT9O+xo45OJP3MSUb/a/Y?=
- =?us-ascii?Q?MX5Fwh1q8OrgcLzCPS6tYWVvoFmOUZVwDGoIIrVniw2CI4JFu6EdFJAwOf89?=
- =?us-ascii?Q?YcT/nP5gEEJQWDClQNCkHcMcAzBW2iGWq9hOX6i+0WRuSNDvAK+TLliSD8W4?=
- =?us-ascii?Q?Kglu1iu+t7lqmsumV6j+vqg7c42aGdOjmGG+YF7IX2PJ/7p+0Vj0s8EWLsYq?=
- =?us-ascii?Q?TNGOsG58AhsUfnnuHpKIi7de6jyUSnMUGXjxqM0JsfXID8er3K3qq4H7sWEZ?=
- =?us-ascii?Q?KVj9uGBChNp8EpEqLzCfcQzbxjFD7/0R8ziip5s5R9BN2VZ17K6CiG1n7tCx?=
- =?us-ascii?Q?bRmulWxiikn5/+Wa5i1NJoQEy9JMLO+oL81B14GhcWmjIcKSWBe5?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?MSus8LsMORKKuw678CjvYZQ14WFq9RISMqcUZZaJauTxpy0wI1Zc19gYVJae?=
+ =?us-ascii?Q?ihkBziLImT0+GzuBI5ABuAZJuy7vEz6FhbimlAhWFjNz/kgawV/+JKTdZVBJ?=
+ =?us-ascii?Q?/a47nnhFbCh1mwRM98LQR+/ziC8xMe1gNJQ0V5aJnEg8zP2S0HsXxX6LEyCT?=
+ =?us-ascii?Q?PGlcZfqH+aK1ry8QP6x8caRqstiFj6Y6bi++LdNJDGOCkb2yqpIZXVhjQfCh?=
+ =?us-ascii?Q?zjAEMz7thcFBFrQVQwn0XAZZMK8X/arElFvKGphnwCYxz/jwLdK45LR5EC7/?=
+ =?us-ascii?Q?PziV5hIOefCs5QadUcL6fm6d6jkbaCfWTPt8uXVLK3ByTwnKwXN42uiw7NkH?=
+ =?us-ascii?Q?cN39x4F8Jiq6rKn1Dxsi9CW2W+Txs/3mB/nLrT4aNGuTOt2k/8x1c1wWyx7u?=
+ =?us-ascii?Q?SkRLRbHifhtoqIDsePYeoZAVpSC7XZrINTS3Qp+b2bQ0tTRo5O9fbAurA7qB?=
+ =?us-ascii?Q?e5MPAGE9ytlIEGCjLNnA2d/2nusfw0xvMeJRb8IaF/kXLQYvZI5uIEkV519J?=
+ =?us-ascii?Q?j7etVO5nEyMfrZGFI4l9Zrz/BYGow2LhmqxyH9d5YqbnacPi+iolIDsJOmDt?=
+ =?us-ascii?Q?MdX484KSjw/d9YbFyJXG7oErTRy3GGWAZ5qyeQmsspA8wXfctj/BAqzm74Z+?=
+ =?us-ascii?Q?XCIIWCMBpp7ga8KQpMjff7EfGH4Zo5xRuRRNJv2i9BVA0wKwzz3CcYNPIBLm?=
+ =?us-ascii?Q?RCeHHI80EuwGGLnSHeHo84A0TUv8RkRVz/nT5u9bEmnCHavBGWWEecg+/t8y?=
+ =?us-ascii?Q?2OBbtxqacB7eoVsMtXczeVS0V3J4J5eMB3sH5kvk6moqVHzvQV4f2PeolIow?=
+ =?us-ascii?Q?nRZculr8lLoG+dngdlCl9OZTg4eWtNkF91XfggQOmOk1EiVTZeFExgx2BvEl?=
+ =?us-ascii?Q?Yy8ZD42CIgQfBT6pXJWwSJegXn3NTptgF5Xwazy57VPSwntHdj+f+20qY99i?=
+ =?us-ascii?Q?vvi6pNaEMpVXIQ1AcVJ8g70syW/LZ4nCBvlomoeAunWvXAyPT38qdLQ+AYsD?=
+ =?us-ascii?Q?8piGRa0CT82Wamv0tr2J6VXhhVqDxbxMRh8HLguNv29BnS69kBDYbVNmQrkf?=
+ =?us-ascii?Q?6TD0KXK5cljPWENn0yNlaRSz9mmLn5kBX9NmBZyPQfBFBEZOLZcMdq4VSiR7?=
+ =?us-ascii?Q?sr9T/hpleQgKueryUoY0t+D62mqJ5wDgX1dilThiutplmGh6HCUC5Ucc8Q1O?=
+ =?us-ascii?Q?qRiDM40VqYEF35TYDmYND+5ISXmZY+IbuxYzH6WldVIhbFEpA53o5MyxXntm?=
+ =?us-ascii?Q?ixCBVSYdoF7KbzBDd6wkPVb/K7Jun5oLtxeLDySkvijTx53VlX8Ig2lHFwV7?=
+ =?us-ascii?Q?NSyyI5RQxmgT0UoLscEcdcWEnsRzA/AVZRvKSC1FkZw+Eh+uYz5c48ctnShE?=
+ =?us-ascii?Q?Lk+J2KPJVz8K0rSTl/54Jz1LBGuKtT4DJYf2F5QoMfQwE8FZtUIyCgOOUDno?=
+ =?us-ascii?Q?OblGeeYkZaF1wkFzx2bMmmU5/m1KJqP77Qj5bEypdSyg4MNRzcVUcznaCKGF?=
+ =?us-ascii?Q?QQx7QPQwPeh+rBd8tb6fQZ4eChzI2kAtBObBX3VganjJJucaG5fZQawqyEKH?=
+ =?us-ascii?Q?zBHBn27hR4Pj4CCIr03TlEjoOnRMjFDq6xIU/CKPo9x+YTCFl0Lhx+0f7boN?=
+ =?us-ascii?Q?L2hhN5hEFgY0iaa9MbDCP8zb6t5150sq6mV0KtuQPcZPdwX/MEUTO7Kkn+Nx?=
+ =?us-ascii?Q?RrYITpM86s2J7CRz7kPFL0It9CO0HJMsZ3OovlyRzqzZfoHzyLNOum7c/VZc?=
+ =?us-ascii?Q?oRdP+XDB584J0mM13iL2E5HSlxHhIy+HmfsNIV0giL4kQyug7wKW?=
 X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f57b58e6-a931-4dc2-d207-08df5cfaa03c
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe0a6ecc-a18d-4bcc-39a3-08df5cfaa41b
 X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:32:41.2579 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:32:47.5607 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lkLvEr9I12gyqgkayMsHXAJn/B9LgJOxrIwTJwq4G2Zyb0S7O1y5AiJG6SjM9Z8u6icn+0SegoVXodCwRQqOS/ur4bKVBc9Q01oC1B8o3spVpXMhLh1sVqeyRk5Q1naj
+X-MS-Exchange-CrossTenant-UserPrincipalName: aQZhgwWSaHyQxtni6J/i2vIdLF/mFEFHSyTC9ZTYXcLnoWfjf2Ar6UXhHfILN58y1aKSwT5ini4uT7PtE9kfcEjlTGhFLgx27tnx8idztc2+P2driFZt3Zus4qTCDfoJ
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB14449
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -142,271 +142,158 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RZ/G3E has two DU instances that share a single DRM device.
+The RZ/G3E (R9A09G047) has two DU instances which can both drive the
+DSI encoder and channel 1 of the LVDS encoder. Expose them through a
+single DRM device.
 
-Add an RZG2L_DU_FEATURE_COMPONENT flag and use the component framework
-for it. The first available DU instance is the master and creates the
-DRM device, the other one binds to it as a component.
-
-If only one DU instance is available, it creates the DRM device directly
-at probe time, as on SoCs without the flag.
-
-Set the index of each instance to the number of CRTCs already created.
+Request the LVDS duty cycle for the new LVDS channel 1 output as well.
 
 Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 ---
 v10->v11:
- - Dropped is_master from rzg2l_du_device. Added rzg2l_du_is_master()
-   to check from DT whether the instance is the master, on probe and
-   remove.
- - Stop adding component matches on drm_of_component_match_add()
-   failure.
- - rzg2l_du_instance_probe() and rzg2l_du_instance_remove() now take
-   the struct device, rzg2l_du_instance_bind() passes it to
-   rzg2l_du_instance_init().
- - Check the DRM device in driver data instead of du->ddev, and clear it
-   with dev_set_drvdata(dev, NULL) in rzg2l_du_drm_fini().
- - Check info->features directly instead of rzg2l_du_has().
+ - No changes.
 
 v9->v10:
- - New patch.
+ - Dropped rzg2l_du_subsystem.c and the separate DU instance platform
+   driver. All SoCs now go through the same probe path and the first
+   available RZ/G3E DU instance acts as component master.
+ - Split the driver preparation into separate patches.
+ - Reworked commit body.
 
- drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c | 134 ++++++++++++++++++-
- drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h |   1 +
- 2 files changed, 130 insertions(+), 5 deletions(-)
+v8->v9:
+ - Added newly architetture support creating an ad hoc component
+   driver for RZ/G3E display subsystem that embed the 2 du instances
+   into single drm device.
+
+v7->v8:
+ - Modelled using ports/port instead of port/ep.
+ - Rebased on top of RZ/G3L du support [1]
+   [1] https://lore.kernel.org/all/20260826174854.199139-1-biju.das.jz@bp.renesas.com/
+ - Added mode_clock_min, mode_clock_max for parallel output.
+ - Improved commit msg and commit body.
+
+v6->v7:
+ - Removed feature flag usage, rebased on top of T2H/N2H LCDC series [1]
+   [1] https://patchwork.global.renesas.com/project/spl2-reviews/list/?series=694&state=%2A&archive=both
+ - Reworked commit body as now outputs routing is based on endpoint id
+   instead of port number.
+ - Fixed rzg2l_du_r9a09g047_info instead of rzg2l_du_r9a09g047_du_info.
+ - Added bump of RZG2L_DU_MAX_CRTCS and RZG2L_DU_MAX_VSPS to 2.
+
+v5->v6:
+ - Aligned ports numbering with the bindings changes.
+
+v4->v5:
+ - Fixed RG2L_DU_FEATURE_SMUX2_DSI_CLK to RZG2L_DU_FEATURE_SMUX2_DSI_CLK,
+   update commit body accordingly.
+ - Added features field documentation.
+
+v3->v4:
+ - No changes.
+
+v2->v3:
+ - No changes.
+
+v1->v2:
+ - Instead of using clk-provider API to select the right parent clock,
+   based on the outputs. Just set the correct duty cycle based on the
+   output, this reflects at CPG lvl to select the right parent.
+ - Updated commit message accordingly.
+
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c  | 29 ++++++++++++++++++-
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h  |  3 +-
+ .../gpu/drm/renesas/rz-du/rzg2l_du_encoder.c  |  3 +-
+ 3 files changed, 32 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-index 1cc1fc9d0bec..68f30aaf2f35 100644
+index 68f30aaf2f35..6b3fb2833d03 100644
 --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
 +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-@@ -7,6 +7,7 @@
-  * Based on rcar_du_drv.c
-  */
- 
-+#include <linux/component.h>
- #include <linux/dma-mapping.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -14,10 +15,12 @@
- 
- #include <drm/clients/drm_client_setup.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_crtc.h>
- #include <drm/drm_drv.h>
- #include <drm/drm_fbdev_dma.h>
- #include <drm/drm_gem_dma_helper.h>
- #include <drm/drm_managed.h>
-+#include <drm/drm_of.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
- 
-@@ -165,6 +168,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(rzg2l_du_pm_ops,
- static int rzg2l_du_instance_init(struct device *dev, struct drm_device *ddev)
- {
- 	struct rzg2l_du_device *rcdu;
-+	int ret;
- 
- 	rcdu = drmm_kzalloc(ddev, sizeof(*rcdu), GFP_KERNEL);
- 	if (!rcdu)
-@@ -178,9 +182,28 @@ static int rzg2l_du_instance_init(struct device *dev, struct drm_device *ddev)
- 	if (IS_ERR(rcdu->mmio))
- 		return PTR_ERR(rcdu->mmio);
- 
--	return rzg2l_du_modeset_init_du(rcdu);
-+	rcdu->index = ddev->mode_config.num_crtc;
-+
-+	ret = rzg2l_du_modeset_init_du(rcdu);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (WARN_ON(drm_crtc_index(&rcdu->crtcs[0].crtc) != rcdu->index))
-+		return -EINVAL;
-+
-+	return 0;
- }
- 
-+static int rzg2l_du_instance_bind(struct device *dev, struct device *master,
-+				  void *data)
-+{
-+	return rzg2l_du_instance_init(dev, data);
-+}
-+
-+static const struct component_ops rzg2l_du_instance_ops = {
-+	.bind = rzg2l_du_instance_bind,
-+};
-+
- /* -----------------------------------------------------------------------------
-  * DRM device
-  */
-@@ -189,7 +212,7 @@ struct rzg2l_du_drm {
- 	struct drm_device ddev;
+@@ -79,6 +79,31 @@ static const struct rzg2l_du_device_info rzg2l_du_r9a08g046_info = {
+ 	.mode_clock_max = 87000,
  };
  
--static int rzg2l_du_drm_init(struct device *dev)
-+static int rzg2l_du_drm_init(struct device *dev, bool has_components)
- {
- 	struct rzg2l_du_drm *rzgdrm;
- 	struct drm_device *ddev;
-@@ -210,6 +233,12 @@ static int rzg2l_du_drm_init(struct device *dev)
- 	if (ret < 0)
- 		goto error;
- 
-+	if (has_components) {
-+		ret = component_bind_all(dev, ddev);
-+		if (ret < 0)
-+			goto error;
-+	}
-+
- 	ret = rzg2l_du_modeset_init_finish(ddev);
- 	if (ret < 0)
- 		goto error_fini;
-@@ -232,6 +261,8 @@ static int rzg2l_du_drm_init(struct device *dev)
- 
- error_fini:
- 	drm_kms_helper_poll_fini(ddev);
-+	if (has_components)
-+		component_unbind_all(dev, ddev);
- error:
- 	/*
- 	 * Don't use dev_err_probe(), as it would overwrite the probe deferral
-@@ -243,13 +274,106 @@ static int rzg2l_du_drm_init(struct device *dev)
- 	return ret;
- }
- 
--static void rzg2l_du_drm_fini(struct device *dev)
-+static void rzg2l_du_drm_fini(struct device *dev, bool has_components)
- {
- 	struct drm_device *ddev = dev_get_drvdata(dev);
- 
- 	drm_dev_unregister(ddev);
- 	drm_atomic_helper_shutdown(ddev);
- 	drm_kms_helper_poll_fini(ddev);
-+
-+	if (has_components)
-+		component_unbind_all(dev, ddev);
-+
-+	dev_set_drvdata(dev, NULL);
-+}
-+
-+/* -----------------------------------------------------------------------------
-+ * Component master
-+ */
-+
-+static int rzg2l_du_master_bind(struct device *dev)
-+{
-+	return rzg2l_du_drm_init(dev, true);
-+}
-+
-+static void rzg2l_du_master_unbind(struct device *dev)
-+{
-+	rzg2l_du_drm_fini(dev, true);
-+}
-+
-+static const struct component_master_ops rzg2l_du_master_ops = {
-+	.bind = rzg2l_du_master_bind,
-+	.unbind = rzg2l_du_master_unbind,
++static const struct rzg2l_du_device_info rzg2l_du_r9a09g047_info = {
++	.channels_mask = BIT(0),
++	.routes = {
++		[RZG2L_DU_OUTPUT_DSI0] = {
++			.possible_outputs = BIT(0),
++			.port = 0,
++		},
++		[RZG2L_DU_OUTPUT_DPAD0] = {
++			.possible_outputs = BIT(0),
++			.port = 1,
++		},
++		[RZG2L_DU_OUTPUT_LVDS0] = {
++			.possible_outputs = BIT(0),
++			.port = 2,
++		},
++		[RZG2L_DU_OUTPUT_LVDS1] = {
++			.possible_outputs = BIT(0),
++			.port = 3,
++		},
++	},
++	.features = RZG2L_DU_FEATURE_COMPONENT,
++	.mode_clock_min = 5400,
++	.mode_clock_max = 87000,
 +};
 +
-+static bool rzg2l_du_is_master(struct device *dev,
-+			       struct component_match **match)
-+{
-+	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
-+	const struct of_device_id *of_id;
-+	bool is_master = false;
-+
-+	/* first available matching DU instance is the master */
-+	for_each_available_child_of_node_scoped(dev->of_node->parent, np) {
-+		of_id = of_match_node(dev->driver->of_match_table, np);
-+		if (!of_id || of_id->data != info)
-+			continue;
-+
-+		if (!is_master) {
-+			if (np != dev->of_node)
-+				return false;
-+
-+			is_master = true;
-+			if (!match)
-+				break;
-+
-+			continue;
-+		}
-+
-+		drm_of_component_match_add(dev, match, component_compare_of, np);
-+		if (IS_ERR(*match))
-+			break;
-+	}
-+
-+	return is_master;
-+}
-+
-+static int rzg2l_du_instance_probe(struct device *dev)
-+{
-+	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
-+	struct component_match *match = NULL;
-+
-+	if (!(info->features & RZG2L_DU_FEATURE_COMPONENT))
-+		return rzg2l_du_drm_init(dev, false);
-+
-+	if (!rzg2l_du_is_master(dev, &match))
-+		return component_add(dev, &rzg2l_du_instance_ops);
-+
-+	if (IS_ERR(match))
-+		return PTR_ERR(match);
-+
-+	if (!match)
-+		return rzg2l_du_drm_init(dev, false);
-+
-+	return component_master_add_with_match(dev, &rzg2l_du_master_ops, match);
-+}
-+
-+static void rzg2l_du_instance_remove(struct device *dev)
-+{
-+	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
-+
-+	if (info->features & RZG2L_DU_FEATURE_COMPONENT) {
-+		if (!rzg2l_du_is_master(dev, NULL)) {
-+			component_del(dev, &rzg2l_du_instance_ops);
-+			return;
-+		}
-+
-+		component_master_del(dev, &rzg2l_du_master_ops);
-+	}
-+
-+	if (dev_get_drvdata(dev))
-+		rzg2l_du_drm_fini(dev, false);
- }
+ static const struct rzg2l_du_device_info rzg2l_du_r9a09g057_info = {
+ 	.channels_mask = BIT(0),
+ 	.routes = {
+@@ -106,6 +131,7 @@ static const struct of_device_id rzg2l_du_of_table[] = {
+ 	{ .compatible = "renesas,r9a07g043u-du", .data = &rzg2l_du_r9a07g043u_info },
+ 	{ .compatible = "renesas,r9a07g044-du", .data = &rzg2l_du_r9a07g044_info },
+ 	{ .compatible = "renesas,r9a08g046-du", .data = &rzg2l_du_r9a08g046_info },
++	{ .compatible = "renesas,r9a09g047-du", .data = &rzg2l_du_r9a09g047_info },
+ 	{ .compatible = "renesas,r9a09g057-du", .data = &rzg2l_du_r9a09g057_info },
+ 	{ .compatible = "renesas,r9a09g077-du", .data = &rzg2l_du_r9a09g077_info },
+ 	{ /* sentinel */ }
+@@ -118,7 +144,8 @@ const char *rzg2l_du_output_name(enum rzg2l_du_output output)
+ 	static const char * const names[] = {
+ 		[RZG2L_DU_OUTPUT_DSI0] = "DSI0",
+ 		[RZG2L_DU_OUTPUT_DPAD0] = "DPAD0",
+-		[RZG2L_DU_OUTPUT_LVDS0] = "LVDS0"
++		[RZG2L_DU_OUTPUT_LVDS0] = "LVDS0",
++		[RZG2L_DU_OUTPUT_LVDS1] = "LVDS1"
+ 	};
  
- /* -----------------------------------------------------------------------------
-@@ -258,7 +382,7 @@ static void rzg2l_du_drm_fini(struct device *dev)
- 
- static void rzg2l_du_remove(struct platform_device *pdev)
- {
--	rzg2l_du_drm_fini(&pdev->dev);
-+	rzg2l_du_instance_remove(&pdev->dev);
- }
- 
- static void rzg2l_du_shutdown(struct platform_device *pdev)
-@@ -277,7 +401,7 @@ static int rzg2l_du_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	return rzg2l_du_drm_init(&pdev->dev);
-+	return rzg2l_du_instance_probe(&pdev->dev);
- }
- 
- static struct platform_driver rzg2l_du_platform_driver = {
+ 	if (output >= ARRAY_SIZE(names))
 diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h
-index 2952c9d7348b..a53d96427c0b 100644
+index a53d96427c0b..0a44d3ee8b4c 100644
 --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h
 +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h
-@@ -21,6 +21,7 @@ struct device;
- struct drm_property;
- 
- #define RZG2L_DU_FEATURE_DPIO_OE	BIT(0)	/* Has DPIO output enable control */
-+#define RZG2L_DU_FEATURE_COMPONENT	BIT(1)	/* Has several DU instances in one DRM device */
- 
- enum rzg2l_du_output {
+@@ -27,6 +27,7 @@ enum rzg2l_du_output {
  	RZG2L_DU_OUTPUT_DSI0,
+ 	RZG2L_DU_OUTPUT_DPAD0,
+ 	RZG2L_DU_OUTPUT_LVDS0,
++	RZG2L_DU_OUTPUT_LVDS1,
+ 	RZG2L_DU_OUTPUT_MAX,
+ };
+ 
+@@ -35,7 +36,7 @@ enum rzg2l_du_output {
+  * @possible_outputs: bitmask of possible outputs
+  * @port: device tree port number corresponding to this output route
+  *
+- * The DU has 3 possible outputs (DPAD0, DSI0, LVDS0). Output routing data
++ * The DU has 4 possible outputs (DPAD0, DSI0, LVDS0/1). Output routing data
+  * specify the valid SoC outputs, which CRTC can drive the output, and the type
+  * of in-SoC encoder for the output.
+  */
+diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+index e147db784785..320b1634e15c 100644
+--- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
++++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+@@ -81,7 +81,8 @@ static void rzg2l_du_encoder_atomic_mode_set(struct drm_encoder *encoder,
+ 	 * - LVDS path has DUTY H/L=4/3, 4/7 duty cycle.
+ 	 * - DSI/RGB path has symmetric 50% duty cycle.
+ 	 */
+-	if (renc->output == RZG2L_DU_OUTPUT_LVDS0)
++	if (renc->output == RZG2L_DU_OUTPUT_LVDS0 ||
++	    renc->output == RZG2L_DU_OUTPUT_LVDS1)
+ 		clk_set_duty_cycle(clk_parent, 4, 7);
+ 	else
+ 		clk_set_duty_cycle(clk_parent, 1, 2);
 -- 
 2.54.0
 
