@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FD7606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D36A606A33F
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:42:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX+A2m9U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5bQmtMO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 398EE112C94;
-	Fri, 18 Dec 2026 08:42:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5277E112EDA;
+	Fri, 18 Dec 2026 08:42:38 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D27C310E3DA
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F13CB10E338
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:42:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5507860E1A;
- Fri, 18 Dec 2026 08:42:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9A71F000DC;
- Fri, 18 Dec 2026 08:42:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 65D06611D8;
+ Fri, 18 Dec 2026 08:42:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946D11F000DA;
+ Fri, 18 Dec 2026 08:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583341;
- bh=AgryjH5MtWKo5aY+drllXj4776pUFB/gHjP6LR5QIT8=;
+ s=k20260515; t=1797583344;
+ bh=Eu8GlnFGBLB8wdwLT1DiRop3AxYvTHO5vU8ZMeJaIhI=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=AX+A2m9UpODASk86L3kw//M5HF/UZJZlYeqRHAekt0GMv2yIziN/muBVp0kwVpA2g
- WoaC2WvBw6GFH9133Ze5cnbcc4ksQL6PYaA99kTY2dKMGDzd1s3YdJj7CG232uQbrc
- mGBOmJ5Lk4+g79PFJARE4ZcVpzFdrsxK4tLtKb8zuKjrzDLbsJaV4Ob2Otj3MoGRpn
- 3YDbPA+UxTOEhh3/hnkoyJ1Cmyo/Waj5SKKH1e2XDD/IdzjFbyaDmsKrVS8R9f1WZb
- Ai8ug7oGBxxZAPjtxMNBNMOQ5eoIMxRK0LZXrIcZUD5jC93EQNrlhOb3KRL/I9z4Mx
- Kf9m/awjhFENw==
+ b=i5bQmtMOP1646v3BtQiGnl78Iyi3vVBZ/IWMMCw/FQXBySeBZTA+qgE+BnHpG/qnx
+ i7D+hv7+EHb1T+hipo54ujsasYtmsoEjLR/m/AZnMCO6pdGvd6I0+J9xFiedYMqYKw
+ cKXkWoChZEddSce3SpwODCz6b3PisvIK4tPo5H1lf/2KaB5Ic6xG2OFXgcKJiYBzBh
+ VJLoZBkO9iAfFs76nQwfDb8e69pGtxCP7jHaLR8nNASm7zfB/EF2M1TK/LP/mpXcfN
+ QbT91cOXE/851hlu65cxtzoy2ZGZYLVpTzcFN8yO8BbgNc8t54YyWXXpAW5fmHl9EW
+ 2Q2BUjud+FE8w==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:41:45 +0100
-Subject: [PATCH v12 02/29] drm/atomic_sro: Create kernel parameter to force
- or disable readout
+Date: Fri, 18 Dec 2026 09:41:46 +0100
+Subject: [PATCH v12 03/29] drm/atomic_sro: Add atomic state readout
+ infrastructure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-2-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-3-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -47,14 +47,14 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Jyri Sarha <jyri.sarha@iki.fi>, 
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona.vetter@ffwll.ch>
+ Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5281; i=mripard@kernel.org;
- h=from:subject:message-id; bh=fMWfJ43wgwd4ujLCgUsMiFfIZC9YxcdSsEvYj/31Olk=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH69XM+9Yadq587WDy/+LlTHRWdq9P6Lsv+nnRm57f
- bBiwWaOjqksDMKcDLJiiixPZMJOL29fXOVgv/IHzBxWJpAhDFycAjCRxbmM9RGm05UFNP+KHt52
- r8F4QaOwsLSY06OOLy0GosW2kukTnkdM+VEuE9pX5inQ9EC3+kgtY535NYkbT3g2d/6onGP7c7l
- /y/Flqh+STneJiDXHTTWb95ztr0hC5CWLjYorFI2a4toXqgAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=23094; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=/rIqD6aT3JY/pJwGiZ/1jI3T2lY7QYo8orzDJDpniBM=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH6/rl8a8LP15PPqpwF92PY51S6qVpeXPz5ox5fq5T
+ p5N320XdUxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJiFcx1ulNvqDj8lFn0+pc
+ OxefRTKzl3zP8e3ttVW5PLf+6bSuZsGTVSklT82y3z5fW/Knq7dpDWN9RI1K3vrvnC1Z0cI+dxq
+ Ud3uqrFzd9LBiRbCTzaVNx5ZM3LlEuN50+V/O46Hv//WVSUwBAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -75,150 +75,631 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The hardware state readout is useful, but might need to be disabled
-in case of bugs, or its checks relaxed during development when not
-all hooks are implemented yet.
+In order to enable drivers to read their initial state from the
+hardware, each KMS object needs a hook to fill a pre-allocated state
+from the hardware registers.
 
-Add a module parameter to control the readout behavior: it can be
-disabled entirely, the check for missing compare hooks can be
-skipped, or the checks for both missing readout and compare hooks can
-be skipped. Values outside of that range are rejected.
+Introduce the atomic_sro_readout_state hook in every KMS object funcs
+vtable: drm_crtc_funcs, drm_plane_funcs, drm_connector_funcs,
+drm_bridge_funcs, and drm_private_state_funcs.
 
-Suggested-by: Simona Vetter <simona@ffwll.ch>
-Reviewed-by: Simona Vetter <simona.vetter@ffwll.ch>
+Also introduce the drm_mode_config_funcs.atomic_sro_readout_state and
+drm_mode_config_helper_funcs.atomic_sro_build_state hooks, which are the
+top-level entry points for drivers and helpers respectively.
+
+The states read out aren't the current states of the objects yet, so
+they also need to be installed. Introduce the
+drm_mode_config_helper_funcs.atomic_sro_install_state hook to install a
+whole drm_atomic_sro_state, and an optional atomic_sro_install_state
+hook in drm_crtc_funcs, drm_plane_funcs, drm_connector_funcs and
+drm_private_state_funcs. The latter is called before the state of an
+object is replaced, so that drivers can acquire the resources needed to
+keep the hardware state active.
+
+Finally, add drm_atomic_sro_can_readout() to verify that all objects on
+a device implement the readout hook, and wire it into
+drm_atomic_sro_device_can_readout().
+
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- Documentation/admin-guide/kernel-parameters.txt | 12 +++++++
- drivers/gpu/drm/drm_atomic_state_readout.c      | 43 +++++++++++++++++++++++++
- include/drm/drm_atomic_state_readout.h          | 13 ++++++++
- 3 files changed, 68 insertions(+)
+ drivers/gpu/drm/drm_atomic_state_readout.c | 65 ++++++++++++++++++++++++++++++
+ include/drm/drm_atomic.h                   | 49 ++++++++++++++++++++++
+ include/drm/drm_bridge.h                   | 47 +++++++++++++++++++++
+ include/drm/drm_connector.h                | 50 +++++++++++++++++++++++
+ include/drm/drm_crtc.h                     | 65 ++++++++++++++++++++++++++++++
+ include/drm/drm_mode_config.h              | 22 ++++++++++
+ include/drm/drm_modeset_helper_vtables.h   | 58 ++++++++++++++++++++++++++
+ include/drm/drm_plane.h                    | 50 +++++++++++++++++++++++
+ 8 files changed, 406 insertions(+)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd9..a8b27add740c 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1363,10 +1363,22 @@ Kernel parameters
- 			matches with all driver names. If * is specified, the
- 			rest of the listed driver names are those that will NOT
- 			match the *.
- 			Format: <driver_name1>,<driver_name2>...
- 
-+	drm.atomic_readout=	[DRM]
-+			Control the KMS atomic hardware state readout
-+			(SRO), used to initialize the atomic state from
-+			the state the firmware left the hardware in at
-+			boot instead of programming a new one.
-+			0: disable the state readout entirely,
-+			1: enable it (default),
-+			2: ignore the objects missing a comparison
-+			   implementation,
-+			3: ignore the objects missing a readout or
-+			   comparison implementation.
-+
- 	drm.edid_firmware=[<connector>:]<file>[,[<connector>:]<file>]
- 			Broken monitors, graphic adapters, KVMs and EDIDless
- 			panels may send no or incorrect EDID data sets.
- 			This parameter allows to specify an EDID data sets
- 			in the /lib/firmware directory that are used instead.
 diff --git a/drivers/gpu/drm/drm_atomic_state_readout.c b/drivers/gpu/drm/drm_atomic_state_readout.c
-index 549bae1ce9a3..8ad04aaa9900 100644
+index 8ad04aaa9900..5a320f645287 100644
 --- a/drivers/gpu/drm/drm_atomic_state_readout.c
 +++ b/drivers/gpu/drm/drm_atomic_state_readout.c
-@@ -12,10 +12,53 @@
+@@ -4,12 +4,14 @@
+ #include <drm/drm_atomic_state_readout.h>
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_drv.h>
++#include <drm/drm_modeset_helper_vtables.h>
+ #include <drm/drm_plane.h>
+ #include <drm/drm_print.h>
++#include <drm/drm_vblank.h>
+ #include <linux/module.h>
  #include <linux/sched/mm.h>
  
  #include "drm_internal.h"
  #include "drm_crtc_internal.h"
+@@ -32,10 +34,67 @@ static const struct kernel_param_ops drm_atomic_sro_status_ops = {
+ module_param_cb_unsafe(atomic_readout, &drm_atomic_sro_status_ops,
+ 		       &drm_atomic_sro_status, 0400);
+ MODULE_PARM_DESC(atomic_readout,
+ 		 "Enable Hardware State Readout (0 = disabled, 1 = enabled, 2 = ignore missing compares, 3 = ignore missing readouts and compares, default = 1)");
  
-+unsigned int drm_atomic_sro_status = DRM_ATOMIC_SRO_ENABLED;
-+EXPORT_SYMBOL(drm_atomic_sro_status);
-+
-+static int drm_atomic_sro_status_set(const char *val,
-+				     const struct kernel_param *kp)
++static bool drm_atomic_sro_can_readout(struct drm_device *dev)
 +{
-+	return param_set_uint_minmax(val, kp, DRM_ATOMIC_SRO_DISABLED,
-+				     DRM_ATOMIC_SRO_SKIP_MISSING_READOUT);
-+}
++	struct drm_crtc *crtc;
++	struct drm_plane *plane;
++	struct drm_connector *connector;
++	struct drm_private_obj *privobj;
++	struct drm_connector_list_iter conn_iter;
 +
-+static const struct kernel_param_ops drm_atomic_sro_status_ops = {
-+	.set = drm_atomic_sro_status_set,
-+	.get = param_get_uint,
-+};
-+
-+module_param_cb_unsafe(atomic_readout, &drm_atomic_sro_status_ops,
-+		       &drm_atomic_sro_status, 0400);
-+MODULE_PARM_DESC(atomic_readout,
-+		 "Enable Hardware State Readout (0 = disabled, 1 = enabled, 2 = ignore missing compares, 3 = ignore missing readouts and compares, default = 1)");
-+
-+/**
-+ * drm_atomic_sro_device_can_readout - check if a device supports hardware state readout
-+ * @dev: DRM device to check
-+ *
-+ * Verifies that the device is an atomic driver, that readout is
-+ * enabled, and that all KMS objects implement the relevant hooks.
-+ *
-+ * RETURNS:
-+ * True if the device supports full hardware state readout, false
-+ * otherwise.
-+ */
-+bool drm_atomic_sro_device_can_readout(struct drm_device *dev)
-+{
-+	if (!drm_drv_uses_atomic_modeset(dev))
++	if (!dev->mode_config.helper_private ||
++	    !dev->mode_config.helper_private->atomic_sro_build_state)
 +		return false;
 +
-+	if (drm_atomic_sro_status == DRM_ATOMIC_SRO_DISABLED)
++	if (drm_atomic_sro_status == DRM_ATOMIC_SRO_SKIP_MISSING_READOUT)
++		return true;
++
++	if (!dev->mode_config.funcs->atomic_sro_readout_state)
 +		return false;
++
++	drm_for_each_privobj(privobj, dev) {
++		if (!privobj->funcs->atomic_sro_readout_state) {
++			drm_dbg_atomic(dev,
++				       "Private object %s missing readout callback\n",
++				       privobj->name);
++			return false;
++		}
++	}
++
++	drm_for_each_plane(plane, dev) {
++		if (!plane->funcs->atomic_sro_readout_state) {
++			drm_dbg_atomic(dev, "Plane %s missing readout callback\n",
++				       plane->name);
++			return false;
++		}
++	}
++
++	drm_for_each_crtc(crtc, dev) {
++		if (!crtc->funcs->atomic_sro_readout_state) {
++			drm_dbg_atomic(dev, "CRTC %s missing readout callback\n",
++				       crtc->name);
++			return false;
++		}
++	}
++
++	drm_connector_list_iter_begin(dev, &conn_iter);
++	drm_for_each_connector_iter(connector, &conn_iter) {
++		if (!connector->funcs->atomic_sro_readout_state) {
++			drm_dbg_atomic(dev, "Connector %s missing readout callback\n",
++				       connector->name);
++			drm_connector_list_iter_end(&conn_iter);
++			return false;
++		}
++	}
++	drm_connector_list_iter_end(&conn_iter);
 +
 +	return true;
 +}
-+EXPORT_SYMBOL(drm_atomic_sro_device_can_readout);
-+
- static unsigned int max_connector_index(struct drm_device *dev)
- {
- 	struct drm_connector_list_iter conn_iter;
- 	struct drm_connector *connector;
- 	unsigned int max = 0;
-diff --git a/include/drm/drm_atomic_state_readout.h b/include/drm/drm_atomic_state_readout.h
-index 4b1a92291cc1..bbed8e8dccf0 100644
---- a/include/drm/drm_atomic_state_readout.h
-+++ b/include/drm/drm_atomic_state_readout.h
-@@ -1,10 +1,12 @@
- /* SPDX-License-Identifier: GPL-2.0-or-later */
- 
- #ifndef DRM_ATOMIC_SRO_H_
- #define DRM_ATOMIC_SRO_H_
- 
-+#include <linux/types.h>
-+
- struct drm_connector;
- struct drm_connector_state;
- struct drm_crtc;
- struct drm_crtc_state;
- struct drm_device;
-@@ -12,10 +14,21 @@ struct drm_plane;
- struct drm_plane_state;
- struct drm_printer;
- struct drm_private_obj;
- struct drm_private_state;
- 
-+enum drm_atomic_sro_status_values {
-+	DRM_ATOMIC_SRO_DISABLED = 0,
-+	DRM_ATOMIC_SRO_ENABLED,
-+	DRM_ATOMIC_SRO_SKIP_MISSING_COMPARE,
-+	DRM_ATOMIC_SRO_SKIP_MISSING_READOUT,
-+};
-+
-+extern unsigned int drm_atomic_sro_status;
-+
-+bool drm_atomic_sro_device_can_readout(struct drm_device *dev);
 +
  /**
-  * struct __drm_atomic_sro_plane - plane entry of a &struct drm_atomic_sro_state
+  * drm_atomic_sro_device_can_readout - check if a device supports hardware state readout
+  * @dev: DRM device to check
+  *
+  * Verifies that the device is an atomic driver, that readout is
+@@ -45,16 +104,22 @@ MODULE_PARM_DESC(atomic_readout,
+  * True if the device supports full hardware state readout, false
+  * otherwise.
   */
- struct __drm_atomic_sro_plane {
+ bool drm_atomic_sro_device_can_readout(struct drm_device *dev)
+ {
++	bool ret;
++
+ 	if (!drm_drv_uses_atomic_modeset(dev))
+ 		return false;
+ 
+ 	if (drm_atomic_sro_status == DRM_ATOMIC_SRO_DISABLED)
+ 		return false;
+ 
++	ret = drm_atomic_sro_can_readout(dev);
++	if (!ret)
++		return false;
++
+ 	return true;
+ }
+ EXPORT_SYMBOL(drm_atomic_sro_device_can_readout);
+ 
+ static unsigned int max_connector_index(struct drm_device *dev)
+diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
+index 6babffaa7733..65c7b488ae58 100644
+--- a/include/drm/drm_atomic.h
++++ b/include/drm/drm_atomic.h
+@@ -312,10 +312,59 @@ struct drm_private_state_funcs {
+ 	 * Frees the private object state created with @atomic_duplicate_state.
+ 	 */
+ 	void (*atomic_destroy_state)(struct drm_private_obj *obj,
+ 				     struct drm_private_state *state);
+ 
++	/**
++	 * @atomic_sro_readout_state:
++	 *
++	 * Initializes @obj_state to reflect the current hardware state
++	 * of the private object.
++	 *
++	 * It is meant to be used by drivers that want to implement
++	 * flicker-free boot (also called fastboot by i915) and allows
++	 * to initialize the atomic state from the hardware state left
++	 * by the firmware.
++	 *
++	 * It is used at initialization time, so drivers must make sure
++	 * that the power state is sensible when accessing the hardware.
++	 *
++	 * Drivers are expected to return a negative error code if the
++	 * hardware was programmed with a configuration they don't
++	 * support. The framework will then abort the readout and fall
++	 * back to the regular initialization path.
++	 *
++	 * This hook is mandatory for drivers implementing SRO, but can
++	 * be left unassigned otherwise.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*atomic_sro_readout_state)(struct drm_private_obj *obj,
++					struct drm_atomic_sro_state *state,
++					struct drm_private_state *obj_state);
++
++	/**
++	 * @atomic_sro_install_state:
++	 *
++	 * This optional hook is called right after a state read out
++	 * from hardware has been installed as the private object's
++	 * current state.
++	 *
++	 * It allows drivers to acquire the resources needed to keep
++	 * the current hardware state active, such as power domains,
++	 * clocks, or interrupts.
++	 *
++	 * This hook cannot fail. It is called by the
++	 * &drm_mode_config_helper_funcs.atomic_sro_install_state
++	 * implementation, which is part of the hardware state readout
++	 * initialization sequence.
++	 */
++	void (*atomic_sro_install_state)(struct drm_private_obj *obj,
++					 struct drm_private_state *obj_state);
++
  	/**
+ 	 * @atomic_print_state:
+ 	 *
+ 	 * If driver subclasses &struct drm_private_state, it should implement
+ 	 * this optional hook for printing additional driver specific state.
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index a22a0bdf3251..ab0a6c03c8dd 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -278,10 +278,57 @@ struct drm_bridge_funcs {
+ 	 * The @atomic_post_disable callback is optional.
+ 	 */
+ 	void (*atomic_post_disable)(struct drm_bridge *bridge,
+ 				    struct drm_atomic_commit *state);
+ 
++	/**
++	 * @atomic_sro_readout_state:
++	 *
++	 * Initializes @bridge_state to reflect the current hardware
++	 * state of the bridge.
++	 *
++	 * It is meant to be used by drivers that want to implement
++	 * flicker-free boot (also called fastboot by i915) and allows
++	 * to initialize the atomic state from the hardware state left
++	 * by the firmware.
++	 *
++	 * It is used at initialization time, so drivers must make sure
++	 * that the power state is sensible when accessing the hardware.
++	 *
++	 * The @crtc_state and @conn_state parameters point to the CRTC
++	 * and connector states for the pipeline this bridge is part
++	 * of.
++	 *
++	 * The bridges of a chain are read out from the first one to the
++	 * last one, so the state of the previous bridge, including its
++	 * &drm_bridge_state.output_bus_cfg, is available, but the state
++	 * of the next one isn't. This is the opposite of the order used
++	 * by the bus format negotiation and the bus flags propagation
++	 * during an atomic check. Implementations are expected to
++	 * reconstruct @bridge_state.input_bus_cfg and
++	 * @bridge_state.output_bus_cfg so that they match what the atomic
++	 * check would have computed. See
++	 * drm_atomic_helper_bridge_compare_state() for the details.
++	 *
++	 * Drivers are expected to return a negative error code if the
++	 * hardware was programmed with a configuration they don't
++	 * support. The framework will then abort the readout and fall
++	 * back to the regular initialization path.
++	 *
++	 * This hook is mandatory for drivers implementing SRO, but can
++	 * be left unassigned otherwise.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*atomic_sro_readout_state)(struct drm_bridge *bridge,
++					struct drm_atomic_sro_state *state,
++					struct drm_bridge_state *bridge_state,
++					struct drm_crtc_state *crtc_state,
++					struct drm_connector_state *conn_state);
++
+ 	/**
+ 	 * @atomic_duplicate_state:
+ 	 *
+ 	 * Duplicate the current bridge state object (which is guaranteed to be
+ 	 * non-NULL).
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index 2f9dd780809f..678c8aecd041 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -33,10 +33,11 @@
+ #include <drm/drm_util.h>
+ #include <drm/drm_property.h>
+ 
+ #include <uapi/drm/drm_mode.h>
+ 
++struct drm_atomic_sro_state;
+ struct drm_connector_helper_funcs;
+ struct drm_modeset_acquire_ctx;
+ struct drm_device;
+ struct drm_crtc;
+ struct drm_display_mode;
+@@ -1811,10 +1812,59 @@ struct drm_connector_funcs {
+ 	 * A new, pristine, connector state instance or an error pointer
+ 	 * on failure.
+ 	 */
+ 	struct drm_connector_state *(*atomic_create_state)(struct drm_connector *connector);
+ 
++	/**
++	 * @atomic_sro_readout_state:
++	 *
++	 * Initializes @conn_state to reflect the current hardware
++	 * state of the connector.
++	 *
++	 * It is meant to be used by drivers that want to implement
++	 * flicker-free boot (also called fastboot by i915) and allows
++	 * to initialize the atomic state from the hardware state left
++	 * by the firmware.
++	 *
++	 * It is used at initialization time, so drivers must make sure
++	 * that the power state is sensible when accessing the hardware.
++	 *
++	 * Drivers are expected to return a negative error code if the
++	 * hardware was programmed with a configuration they don't
++	 * support. The framework will then abort the readout and fall
++	 * back to the regular initialization path.
++	 *
++	 * This hook is mandatory for drivers implementing SRO, but can
++	 * be left unassigned otherwise.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*atomic_sro_readout_state)(struct drm_connector *connector,
++					struct drm_atomic_sro_state *state,
++					struct drm_connector_state *conn_state);
++
++	/**
++	 * @atomic_sro_install_state:
++	 *
++	 * This optional hook is called right after a state read out
++	 * from hardware has been installed as the connector's current
++	 * state.
++	 *
++	 * It allows drivers to acquire the resources needed to keep
++	 * the current hardware state active, such as power domains,
++	 * clocks, or interrupts.
++	 *
++	 * This hook cannot fail. It is called by the
++	 * &drm_mode_config_helper_funcs.atomic_sro_install_state
++	 * implementation, which is part of the hardware state readout
++	 * initialization sequence.
++	 */
++	void (*atomic_sro_install_state)(struct drm_connector *conn,
++					 struct drm_connector_state *conn_state);
++
+ 	/**
+ 	 * @atomic_duplicate_state:
+ 	 *
+ 	 * Duplicate the current atomic state for this connector and return it.
+ 	 * The core and helpers guarantee that any atomic state duplicated with
+diff --git a/include/drm/drm_crtc.h b/include/drm/drm_crtc.h
+index be5dca538d87..d008e8c1f3cc 100644
+--- a/include/drm/drm_crtc.h
++++ b/include/drm/drm_crtc.h
+@@ -33,10 +33,11 @@
+ #include <drm/drm_device.h>
+ #include <drm/drm_plane.h>
+ #include <drm/drm_debugfs_crc.h>
+ #include <drm/drm_mode_config.h>
+ 
++struct drm_atomic_sro_state;
+ struct drm_connector;
+ struct drm_device;
+ struct drm_framebuffer;
+ struct drm_mode_set;
+ struct drm_file;
+@@ -640,10 +641,74 @@ struct drm_crtc_funcs {
+ 	 * A new, pristine, CRTC state instance or an error pointer
+ 	 * on failure.
+ 	 */
+ 	struct drm_crtc_state *(*atomic_create_state)(struct drm_crtc *crtc);
+ 
++	/**
++	 * @atomic_sro_readout_state:
++	 *
++	 * Initializes @crtc_state to reflect the current hardware
++	 * state of the CRTC.
++	 *
++	 * It is meant to be used by drivers that want to implement
++	 * flicker-free boot (also called fastboot by i915) and allows
++	 * to initialize the atomic state from the hardware state left
++	 * by the firmware.
++	 *
++	 * It is used at initialization time, so drivers must make sure
++	 * that the power state is sensible when accessing the hardware.
++	 *
++	 * If the CRTC is enabled, @crtc_state.adjusted_mode must be
++	 * filled with the timings the hardware runs. The following
++	 * fields can be left empty, and are then derived from it by the
++	 * caller:
++	 *
++	 * - the crtc_* timings of @crtc_state.adjusted_mode;
++	 * - @crtc_state.mode and @crtc_state.mode_blob.
++	 *
++	 * Drivers are expected to return a negative error code if the
++	 * hardware was programmed with a configuration they don't
++	 * support. The framework will then abort the readout and fall
++	 * back to the regular initialization path.
++	 *
++	 * This hook is mandatory for drivers implementing SRO, but can
++	 * be left unassigned otherwise.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*atomic_sro_readout_state)(struct drm_crtc *crtc,
++					struct drm_atomic_sro_state *state,
++					struct drm_crtc_state *crtc_state);
++
++	/**
++	 * @atomic_sro_install_state:
++	 *
++	 * This optional hook is called right after a state read out
++	 * from hardware has been installed as the CRTC's current
++	 * state.
++	 *
++	 * It allows drivers to acquire the resources needed to keep
++	 * the current hardware state active, such as power domains,
++	 * clocks, or interrupts.
++	 *
++	 * The vblank state of the CRTC has already been reset with
++	 * drm_crtc_vblank_reset(), and the CRTC timestamping constants
++	 * computed from &drm_crtc_state.adjusted_mode if it is enabled.
++	 *
++	 * Drivers supporting vblank should call drm_crtc_vblank_on() if
++	 * the CRTC they take over for is active.
++	 *
++	 * This hook cannot fail. It is called by the
++	 * &drm_mode_config_helper_funcs.atomic_sro_install_state
++	 * implementation, which is part of the hardware state readout
++	 * initialization sequence.
++	 */
++	void (*atomic_sro_install_state)(struct drm_crtc *crtc,
++					 struct drm_crtc_state *crtc_state);
++
+ 	/**
+ 	 * @atomic_duplicate_state:
+ 	 *
+ 	 * Duplicate the current atomic state for this CRTC and return it.
+ 	 * The core and helpers guarantee that any atomic state duplicated with
+diff --git a/include/drm/drm_mode_config.h b/include/drm/drm_mode_config.h
+index 545a5b684acc..d9bdccf724ef 100644
+--- a/include/drm/drm_mode_config.h
++++ b/include/drm/drm_mode_config.h
+@@ -320,10 +320,32 @@ struct drm_mode_config_funcs {
+ 	 *
+ 	 * Subclassing of &drm_atomic_commit is deprecated in favour of using
+ 	 * &drm_private_state and &drm_private_obj.
+ 	 */
+ 	void (*atomic_state_free)(struct drm_atomic_commit *state);
++
++	/**
++	 * @atomic_sro_readout_state:
++	 *
++	 * This optional hook is called at initialization time to read
++	 * out the hardware state and initialize the DRM objects' atomic
++	 * states from it.
++	 *
++	 * When implemented, the framework will prefer hardware state
++	 * readout over creating pristine default states, enabling the
++	 * first modeset to be skipped if the firmware already set up
++	 * the display (flicker-free boot).
++	 *
++	 * If the readout fails, for example because the hardware was
++	 * programmed with a configuration the driver doesn't support,
++	 * the state initialization will fall back to the regular path.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	 int (*atomic_sro_readout_state)(struct drm_device *dev);
+ };
+ 
+ /**
+  * struct drm_mode_config - Mode configuration control structure
+  * @min_width: minimum fb pixel width on this device
+diff --git a/include/drm/drm_modeset_helper_vtables.h b/include/drm/drm_modeset_helper_vtables.h
+index 0fdba3eded28..a2d97afb7659 100644
+--- a/include/drm/drm_modeset_helper_vtables.h
++++ b/include/drm/drm_modeset_helper_vtables.h
+@@ -1595,8 +1595,66 @@ struct drm_mode_config_helper_funcs {
+ 	 * how one should implement this.
+ 	 *
+ 	 * This hook is optional.
+ 	 */
+ 	int (*atomic_commit_setup)(struct drm_atomic_commit *state);
++
++	/**
++	 * @atomic_sro_build_state:
++	 *
++	 * Builds a &struct drm_atomic_sro_state from the current hardware
++	 * state by calling the atomic_sro_readout_state hooks on the KMS
++	 * objects to read out.
++	 *
++	 * This hook is called both at initialization time, to create the
++	 * initial state from what the firmware programmed, and after
++	 * blocking commits, to read back the hardware state and compare it
++	 * to what was committed.
++	 *
++	 * When @commit is NULL, the state of every object in the device is
++	 * read out, and the caller must hold all the modeset locks, as
++	 * drm_mode_config_create_initial_state() does.
++	 *
++	 * When @commit is not NULL, only the objects that have a state in
++	 * @commit are read out. The caller must hold the locks of the
++	 * objects in @commit through its acquire context, and the readout
++	 * hooks must not access the state of any object outside of the
++	 * commit, since its locks aren't held.
++	 *
++	 * RETURNS:
++	 *
++	 * A &struct drm_atomic_sro_state on success, an error pointer
++	 * otherwise.
++	 */
++	struct drm_atomic_sro_state *
++	(*atomic_sro_build_state)(struct drm_device *dev,
++				  struct drm_atomic_commit *commit);
++
++	/**
++	 * @atomic_sro_install_state:
++	 *
++	 * Installs the states of a &struct drm_atomic_sro_state, built
++	 * by @atomic_sro_build_state, as the current state of the KMS
++	 * objects (&drm_crtc.state, &drm_plane.state,
++	 * &drm_connector.state and &drm_private_obj.state).
++	 *
++	 * The implementation takes ownership of the object states it
++	 * installs, and must clear them from @state so that they aren't
++	 * destroyed when @state is freed. It must destroy the state
++	 * previously held by the object, if any, using the
++	 * corresponding atomic_destroy_state hook. Objects without a
++	 * state in @state must be left untouched.
++	 *
++	 * Right after replacing the state of an object, the
++	 * implementation is expected to call its
++	 * atomic_sro_install_state hook, so that drivers can acquire
++	 * the resources needed to keep the hardware state active.
++	 *
++	 * This hook cannot fail.
++	 *
++	 * This hook is mandatory for drivers implementing SRO, since
++	 * the read out states are dropped without it.
++	 */
++	void (*atomic_sro_install_state)(struct drm_atomic_sro_state *state);
+ };
+ 
+ #endif
+diff --git a/include/drm/drm_plane.h b/include/drm/drm_plane.h
+index 410d7b02b77a..61e9a6ab4d87 100644
+--- a/include/drm/drm_plane.h
++++ b/include/drm/drm_plane.h
+@@ -32,10 +32,11 @@
+ #include <drm/drm_modeset_lock.h>
+ #include <drm/drm_util.h>
+ 
+ enum drm_panic_type;
+ 
++struct drm_atomic_sro_state;
+ struct drm_crtc;
+ struct drm_plane_size_hint;
+ struct drm_printer;
+ struct drm_modeset_acquire_ctx;
+ 
+@@ -392,10 +393,59 @@ struct drm_plane_funcs {
+ 	 * A new, pristine, plane state instance or an error pointer
+ 	 * on failure.
+ 	 */
+ 	struct drm_plane_state *(*atomic_create_state)(struct drm_plane *plane);
+ 
++	/**
++	 * @atomic_sro_readout_state:
++	 *
++	 * Initializes @plane_state to reflect the current hardware
++	 * state of the plane.
++	 *
++	 * It is meant to be used by drivers that want to implement
++	 * flicker-free boot (also called fastboot by i915) and allows
++	 * to initialize the atomic state from the hardware state left
++	 * by the firmware.
++	 *
++	 * It is used at initialization time, so drivers must make sure
++	 * that the power state is sensible when accessing the hardware.
++	 *
++	 * Drivers are expected to return a negative error code if the
++	 * hardware was programmed with a configuration they don't
++	 * support. The framework will then abort the readout and fall
++	 * back to the regular initialization path.
++	 *
++	 * This hook is mandatory for drivers implementing SRO, but can
++	 * be left unassigned otherwise.
++	 *
++	 * RETURNS:
++	 *
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*atomic_sro_readout_state)(struct drm_plane *plane,
++					struct drm_atomic_sro_state *state,
++					struct drm_plane_state *plane_state);
++
++	/**
++	 * @atomic_sro_install_state:
++	 *
++	 * This optional hook is called right after a state read out
++	 * from hardware has been installed as the plane's current
++	 * state.
++	 *
++	 * It allows drivers to acquire the resources needed to keep
++	 * the current hardware state active, such as power domains,
++	 * clocks, or interrupts.
++	 *
++	 * This hook cannot fail. It is called by the
++	 * &drm_mode_config_helper_funcs.atomic_sro_install_state
++	 * implementation, which is part of the hardware state readout
++	 * initialization sequence.
++	 */
++	void (*atomic_sro_install_state)(struct drm_plane *plane,
++					 struct drm_plane_state *plane_state);
++
+ 	/**
+ 	 * @atomic_duplicate_state:
+ 	 *
+ 	 * Duplicate the current atomic state for this plane and return it.
+ 	 * The core and helpers guarantee that any atomic state duplicated with
 
 -- 
 2.56.1
