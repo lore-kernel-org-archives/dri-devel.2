@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C1606A32F
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:17:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7216C606A333
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pqBlqJde
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AUAXQHvW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 13F5410E7E3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB4CC10E7A7;
 	Fri, 18 Dec 2026 19:17:20 +0000 (UTC)
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com
- [209.85.219.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B18EA10E7A9
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:17:02 +0000 (UTC)
-Received: by mail-qv1-f45.google.com with SMTP id
- 6a1803df08f44-9244003a207so15756426d6.3
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:17:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621422; cv=none;
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com
+ [209.85.160.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A5A2510E7A7
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 19:17:14 +0000 (UTC)
+Received: by mail-qt1-f178.google.com with SMTP id
+ d75a77b69052e-5365f9a04c5so27038271cf.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 11:17:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621434; cv=none;
  d=google.com; s=arc-20260327;
- b=rBd4StQMP80PPKcseE8/h/OgFPHWXL7GBDojFfRTR0kvLtY2EQkhE9tCLpoXRGiaGT
- UpOLW7N/pB/hXo3upGytw7R0EW7f8K6h4pqWR9lhvIVdGiub8CVvz1999EnqzctOxPy0
- bg2Uqxnr8RnqsNNUOnkL5s6HJ4EXl4RHD9OqH920qcKT6Ehzx4UGFUzVHCPIP13qHiNe
- AKrypA0KznWKjjHDYtrlphNEU8poF7EIE5qDAuoUPhcDTEhC3+RstV6YjG7SkDN/FwI1
- V0GPMPe4t2ryoTiMg+BdofvD+mgqzDy4Eezl/2dGHBdvqyYS8PfojBJyDivhExXHKBA2
- NMJg==
+ b=OQ2dONimuHTs4f6rjxlgN484mIpeloBtEEQtaIae2TVAWdsnb5gIke3AER7KYiTMJ3
+ Vr5+vMnANdqBDXOsqt0BR10HBX3auTd4t32ZUwvs0s9pRO24J59laEl9ResVMuG0aIu0
+ L96Vdt+Rz5YWOgOKnDcZ2s7Gb9rSDYjj35fsEE0jYWJRFzP7B88hZKIJbcXdZDm3BHII
+ 34bYt7bEeWHa/k2c6wGnQzUJ2WKEoeVNZ7iumlcoKrED60AhEYEnY4sdtZmk0V1GxwH5
+ z7zd/Y/ri71Zx5P8vlaCEuprUyAw9uO0n1UfRii/NQBhLRIcvtWcehs4cCSDOZN4xp8n
+ 2CXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:references
  :in-reply-to:dkim-signature;
- bh=gjrPtc7T9PAT/U0iH4SWEIY8KXC3rlb1ymWkBEZFNwg=;
- fh=YgE7EnHkdLz73u1dUpg5x1X9hBNtbQnXWNGURDMoDqg=;
- b=kzJm63e7dqwV2nw5nXKXgAaAR4V/F5bJYNcU8zK/6JNJXQJt8JZWLmfSDG7gjHt1oM
- I5J6+qcmtrnB5RQfxOEN8jM2HpmEzn6PWubp/b6NSBbE71uqypdeonbjPmueXi3beIjb
- juan1mq9TfghbNYugHAswKvi1F5BgR2zBz8KaNX10OlAALzyeMbMhu6uJiwGta7FeQmz
- tdkbJC/84EN3M0AcqDiq/xh4niYqIk6Am0cXLSGvLUAo7r1I7VRfGkT5BRF4OrVYR4mS
- J+XQRI6Q4e4RhBg6Nf1eFxdirkt0w2WoYKAF3HUFAY4ihDvZluqt9N+kTx39s52COa39
- w6Kw==; darn=lists.freedesktop.org
+ bh=HXxH/A6ptD+8A1QQGammAgEjLfbiZuNd/Sx7OJu/cbk=;
+ fh=wCDP3XJA3U7V0mQreecmABaGu0S9shOVD3RRwBjkcDA=;
+ b=l+RdQZ3j5P6BSyGWamwmqpFE9Tm6AI6sLVz9KkJcenO3INryzr4/IAV1vldXBG5dRW
+ ohWxfeQOQceC3+YpKSCxIwj42PXp/R1FLxpZ/fDZ5rlzWdYCJ9GFzzTiZQL+mjyNo9gU
+ oR7XkhmTzgMUbNCNeaBGgcZguLseLAjSwa9GQVTJgu8pMk3ffnEeJE66kCCAcEOEE+K+
+ /sevNePWd7sew7LiDUuj2C65vinLmA974anfTocvx41TCu7HJ/hJ6cOGZfX+0d/c3f7S
+ 0ei4afPFyzbq2UYqPecQJH0KAUX5xHLpHLQErHtOKFnqXcblTcnm4/mjH/Y9RguUBjSF
+ 5udw==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797621422; x=1798226222;
+ d=google.com; s=20260707; t=1797621434; x=1798226234;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=gjrPtc7T9PAT/U0iH4SWEIY8KXC3rlb1ymWkBEZFNwg=;
- b=pqBlqJde/+YvzYPsSLLUM4hoEafkXmUJ4lL54t7k8paUcpVIhqpH4eTKW937PqMfa8
- gG+ye+IHeK9QQ5w2d4q89NKEXd6igSaaVsd140W/fnjRABossY/CqBDHDs1/Wipu31UH
- F+UJ+gZ+d88yypsLJJyAS2dFpGYzqFgYzyRMxyWg+dnoJfkNiDztn2JazU9kfhD75aek
- 1is0ti+sBfnNGsq/tNCXW7BcqzfVrONrXyENkzpGoU7ag1TqxRdg9d5WgP91d+KkNsx/
- +Dqi4+KRtIhqlQ8k/BkYyktQCBtw5VEWtuTT083IhYGUFxj5lUnqZz+/hA6ciB9rVpFd
- hRzg==
+ :content-type; bh=HXxH/A6ptD+8A1QQGammAgEjLfbiZuNd/Sx7OJu/cbk=;
+ b=AUAXQHvWCplwY6o6ewi9fACrOzwcBUbejoJcyT2R/dSd3kNRz9MXS/srcDsTdQunJT
+ dtoUCUw10BmOIb38pDUu2nk+rkFCAZE7LltnKAF0m2y12DqkiEY//y7eIOUnLd9cq1xP
+ GWyII74grB1oksZ/9Ep3xL4TXk+fWSvew62kXvVbLZo0tG0Q6oG1rau7nGR3OSYIC+00
+ GQfVZLOgY8XhE26p0ZJZ5w3QQB2RTH2UZYYJ4Kw6jA8R7bz8xWiwgqOOqf9pIQeSPwn5
+ r0woUWqLIT6R6IgYRnPvbfR1Y15Fe1xEh2ngwpN9hsG3jZl8SWcCK4LqE2jzCoseHyKc
+ b/fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797621422; x=1798226222;
+ d=1e100.net; s=20260707; t=1797621434; x=1798226234;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=gjrPtc7T9PAT/U0iH4SWEIY8KXC3rlb1ymWkBEZFNwg=;
- b=mryeXPKf3FVc32WOtZB2G4BS6tA2yuNyNVC9LGUZ2tcR8+6KsjWS4muMW9UMTkiXn8
- eY5WgnHHWdNVC0dVIIfJY8D0gXGqlHTyXniiJ1BjS5IhH1gXetO0dlEOgsaoadHqQ9We
- Lv3UdEolKS68CJUvKJXoLCInFUqwSBAmdaXYyFfhVrkAQN3O1LE+E83jpCxpCppm5u7J
- BnA+zCg5cF2IkfEOPMGvpjWksr6HB/V/Tv3oFjrYqHAssGbHg9aTa1m6G0r4Qa9DPBqI
- PxSL4izeQPk4WXCrf5vCWBn4nne4WKlMSXjyqG7cIENZwmtWCphLbM7jlDUOqJEErQ6U
- VSXg==
+ bh=HXxH/A6ptD+8A1QQGammAgEjLfbiZuNd/Sx7OJu/cbk=;
+ b=DykuONr5eMyM2TdsQ71OPUh7T/sY4+BBpbwKgy1DahgAOIXO7GuT/SC77m7cd8oeej
+ q72/uYPTx19TpYdSrsRcrk+GaSrNa50ZDHVxqBTjdDl1HMu/Llakfk6be41VKyb3+WgT
+ GhNsnucoU8AsO12gTrxTltFY3rVaaEUU85X2dhhdpZhjZNyHRjagv4zAolsU0KQRj3wJ
+ QdCDfDIVpHe5+SgIsyyeUwyevPifCUnu333rEocLrlR6w7Vo1yfVD2J1l7R/X0wIG/74
+ 3hcMMoj8wLZR13QpESJ38clLmZLee57KVnoYrDD4jTywm+00ukW3S6NGstVmHWdggPMo
+ 1WSA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFk4k4al50dJhqx2Ucnb3smREoq1NaNOChdzsOrhlne3P6pWRAa7pabYd7voCPjUYCRZi9hzRgCcQw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHjZ8YAgWbpACuTNTykhcb7IceAOM7VT7f+7B0qDf+4YQN47QfC
- qDuS6/oeBd44ir9C2rE69Z2Vp6GF9REtaON+W2X17bQOTJgLjPz/J8P1kDSPndqrNhj9WwLlBv9
- CbOXJnNIkk9tRI4v9DKlzh0h/AmXFKJ7zusmvSq9u
-X-Gm-Gg: AZFdTZfXsSK6YbVU+fh8b0/RWQXeFU+il9VQnD8wMUpUcnqHtPKluHCiB50vNewvOKC
- nI5PomFvw5bKD+UMB3k92jRK5V0BFqJexm+3kPxx6eYz1Kt1bfXrbk0y+Hda4wXUtbXjdUJdCAK
- YJk5T91riDUiY1s3VfIBcYEeXTYE7b4gjwS6bTdqx0KCauov67PQJ7FYcf1A9vORJiE6Ko68Unj
- gOaNTLIzz2AWeQbiAeyS7iUPiGQs20500c4ProOumiNe4a1qutPe/0XFSOOmPA6445d7DDdDQYX
- BvU/KGlZ71BFOujaVPMergf1lxdGSL3nVgmZhVx4bqUur2xCdZ/Q9AwPAhnkrJfCfRmKC/aOvHD
- hQIxMVALQL1kbkN7J7+YCqzeTroJfBTqWAlwP4WdxOc7YCEmtjFqe8sKZeqkrFvg6g5QkUgfHqw
- 3g/V8OVcrCmw==
-X-Received: by 2002:a05:620a:5414:20b0:949:7270:b95 with SMTP id
- af79cd13be357-94f122e6a56mr875994785a.32.1797621421201; Fri, 18 Dec 2026
- 11:17:01 -0800 (PST)
+ AL+hErGxbXqpKG29gr1PmZf+3FtHi9xuypxiZykqmJYXwYnFKXdFoQ8Z7bUDkvfTx2gGgnXBJP06sh4m0BU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHMwf1OKo/TJjgzxfC4bcJKi9YCE2A1QOEz869yHYcYGeXA/gP9
+ 4gleTsFrHG5byyJC7y57epanf6mwLCaUgNuK4tHRs0NH+cHjVH7K33i54lRp8yvv8/vJ1sLlW7Q
+ kSw1FZOFr6USKj1uZqNxhjAAr6/FGrbTMlS0j8DPe
+X-Gm-Gg: AZFdTZc3gvhoMPEMtCHu+j+rKxeUJy6P9QxE/vWech5kbnq8gZrp/4W375aaOzYbVN/
+ dL0N55JwZBArpNBeHS8lp8DIfFCV0L/ULjO4qkZko056+eR1/CqeDC9Ekby1ktjoL8cVvdY1B7F
+ hqCvrpgPp3scG2gYlxKTA91+ogx2p+EbqFlY/h+fosWlNPXnr2rmDMDhWfJdaDgfqkySXE3IV+0
+ TMgXw3MBGQo28qpOBTdqQj3Ido7VKaXIU7BVt4nY+8GiyTWdhij9PZe8pj5XjBmQ9UYaJuPdN/u
+ lg/zSC9p3FyuJKBLzrLX/AGAecc9P0l9aKCluQxWAEfS/9iWRnHEOfyjB+TeNeEZQBZVfsIt6wc
+ 57k98X6EWM82Ccb+XfD25/jjrr9psXlBu0svNt/J1CMKCydUPQ0aRso02Ubg0eYgpJrd2b8Oygq
+ O96VQcNcIn3cxZCRWdb3N94rBMdHOBG0U=
+X-Received: by 2002:ac8:5e0d:0:b0:560:52f3:4896 with SMTP id
+ d75a77b69052e-56052f362a9mr105899581cf.18.1797621432621; Fri, 18 Dec 2026
+ 11:17:12 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:17:00 -0800
-In-Reply-To: <20261218-vkms-all-config-v8-18-009c1c59b71a@bootlin.com>
+ HTTPREST; Fri, 18 Dec 2026 11:17:11 -0800
+In-Reply-To: <20261218-vkms-all-config-v8-21-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
- <20261218-vkms-all-config-v8-18-009c1c59b71a@bootlin.com>
+ <20261218-vkms-all-config-v8-21-009c1c59b71a@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Mark Yacoub <markyacoub@google.com>
-Date: Fri, 18 Dec 2026 11:17:00 -0800
-X-Gm-Features: Aa3M54ok61vrUZG0-zPqZjv7vzkn1FqbfAKwTe1vK4tMr5U1kjrmdnaFNZr33dU
-Message-ID: <CAC0gqY6TGavF34DOXcN=aEruRKak6juW-3w2w20rEBpeEUcWnA@mail.gmail.com>
-Subject: Re: [PATCH v8 18/42] drm/vkms: Introduce configfs for plane rotation
+Date: Fri, 18 Dec 2026 11:17:11 -0800
+X-Gm-Features: Aa3M54rJEtOxIORyELmpfY8SqH-C-cRbSkeI_4ZF9M14r4zukzxQcJYQW_bv62A
+Message-ID: <CAC0gqY6bKx1cKgLnsAi70yi-uAaPZFvMook-wSoW=3G4na8qvQ@mail.gmail.com>
+Subject: Re: [PATCH v8 21/42] drm/vkms: Introduce config for plane color range
 To: Louis Chauvet <louis.chauvet@bootlin.com>
 Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Melissa Wen <melissa.srw@gmail.com>, 
@@ -131,18 +131,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Louis,
 
-On Fri, Dec 18, 2026 at 19:28:07 +0100 Louis Chauvet
+On Fri, Dec 18, 2026 at 19:28:10 +0100 Louis Chauvet
 <louis.chauvet@bootlin.com> wrote:
-> +	ret = kstrtouint(page, 0, &val);
+> +bool vkms_config_valid_plane_color_range(const struct vkms_config *config,
+> +					 const struct vkms_config_plane *plane_cfg)
+> +{
+> +	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
+> +
+> +	if (vkms_config_plane_get_supported_color_ranges(plane_cfg)) {
+> +		if ((BIT(vkms_config_plane_get_default_color_range(plane_cfg)) &
+> +		     vkms_config_plane_get_supported_color_ranges(plane_cfg)) !=
+> +		    BIT(vkms_config_plane_get_default_color_range(plane_cfg))) {
 
-Because base 0 accepts leading-zero octal (for instance, `"010"` -> 8)
-while Documentation/ABI/testing/configfs-vkms says decimal or 0x hex, it
-is worth either mentioning base 0 in the ABI doc or handling decimal vs
-`0x` explicitly. Also, configfs-vkms documents decimal read-back for
-`supported_rotations` and could state the same for `default_rotation`.
+Same validation and error-handling points as on patch 19: reject unknown
+upper bits and check `default_color_range < DRM_COLOR_RANGE_MAX` before
+`BIT(...)`, and check the return value of drm_plane_create_color_properties()
+in vkms_plane_init().
 
-Nit: the `*_show()` callbacks here (and in patches 20, 22, 27, 30, 34, 36,
-40, 42) use `sprintf()`, while the v4 changelog mentions `sysfs_emit()`.
+Also, could we assert the default color range values in
+vkms_config_test_default_config() alongside color encoding and rotation?
+
+Nit: the four new getters/setters in vkms_config.h are missing kerneldoc
+comments.
 
 Thanks,
 Mark
