@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2036D606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70587606A684
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYHa09U4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAV1imEW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7EB8110F1F2;
-	Fri, 18 Dec 2026 14:04:07 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF84610F1F2
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:04:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CBC25113715;
+	Fri, 18 Dec 2026 14:05:04 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4406C113715
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 14:04:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6237361EAE;
- Fri, 18 Dec 2026 14:04:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D5B1F000DB;
- Fri, 18 Dec 2026 14:03:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 10C15416CB;
+ Fri, 18 Dec 2026 14:04:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8571F000DB;
+ Fri, 18 Dec 2026 14:04:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797602640;
- bh=pIcZYE2yGtEqzwECihwplscL6jmHroLm4LgcRhI+NiI=;
+ s=k20260515; t=1797602697;
+ bh=YUGs0ZaNfCH0VNCVul5FpJftPTuLRppdKbdTmRyGY9g=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JYHa09U4DXLp2pPKepHlXeH4Ke2GmDClKKDEOIvIPeCZbeazprBkBzjN44gfUSiPe
- z4ZzPCWRGQMCz7at4Cyz6Q7JQ4k62D7jHaj2Uke4tUtwfiIwV85n8SdTnA62yR2G/j
- FzHbg7pwzb3jAmuZnyAZee7qZVBSUvC7+FgHCo9j9BQcKMPwfkIkIPFfTsCMEpaGKp
- 0HNnY1w6lerOIkhGONqKl0v3EP6uWitoz6ndzuLSjzO3WK4EwP3RtqQVMzEWMvf+Ro
- ivoR/d+Q7hTkZE9HkTQvTVDMMTk1svBJhpSyUv5sOQBUdr11qZoHEV1wIj76YSfJ8V
- DQ56NlAAKGrsQ==
-Message-ID: <sashiko-outbox-277853@kernel.org>
+ b=dAV1imEWTw1IJOUFh9dRHgLnSm8gSqJRNHs5PIxJEcIARypYzGF91wRyoGTLy+ziP
+ 6IY7Jebr55PhMzglqUwKT/Ez/QMCeeP4h+K3OrJrEV2DzhAaNQ3YgOD3HdZ7OTbNKJ
+ tEeywrW+CRT91Bpgigrp46L7unUDdHZ/PXdgxZbM/EDc5aazU9L7JpcokoD4TQqc+X
+ +MoZS8blUCaj52hDs+YFYQb7ZuH7M4uHKj+1bsAvNghIKfm1pMSUhZvMPkcY3b/IIP
+ A33+t99wiQQ3ozC1IBbixlG1HcBEoTS39YYbeYdhxFh7KWX0+TuqFSCLVJbOlilwik
+ y2qDENeyM2lzg==
+Message-ID: <sashiko-outbox-277854@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/20] drm/meson: Add RDMA channel hardware configuration
+Subject: Re: [PATCH 11/20] drm/meson: add OSD AFBC block
 To: "Ao Xu" <ao.xu@amlogic.com>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
  neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-4-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-11-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-4-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-11-f693ed1dc1d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:03:59 +0000
+Date: Fri, 18 Dec 2026 14:04:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,267 +61,216 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] drm/meson: raw trigger enum written as bitmask in
-  meson_rdma_channel_config()
-- [Medium] drm/meson: stale IRQ race across meson_rdma_irq() and channel
-  stop/config
-- [Medium] drm/meson: channel UAF in meson_rdma_irq() during channel
-  unregister
-- [Medium] drm/meson: meson_rdma_channel_stop() does not drain in-flight
-  hardware DMA
-- [Medium] drm/meson: unacknowledged IRQ status bits in meson_rdma_irq()
-- [Medium] drm/meson: xa_destroy() on uninitialized reg_map in register
-  error path
+- [High] drm/meson: broken linear/AFBC transitions in OSD AFBC
+  setup_block()
+- [High] drm/meson: hardcoded 32-line height alignment in
+  g12a_osd_afbc_setup()
+- [High] drm/meson: dropped RDMA writes and reset pulse in OSD AFBC
+  init_block()
+- [High] drm/meson: missing GXM VIU_MISC_CTRL1 setup in meson_osd_afbc
+- [High] drm/meson: missing VIU_SW_RESET and VSYNC replay in
+  meson_osd_afbc
+- [Medium] drm/meson: RDMA coalescing drops VIU_SW_RESET pulse in
+  g12a_osd_afbc_init()
+- [Medium] drm/meson: missing fini_block teardown in meson_osd_afbc_ops
+- [Low] drm/meson: duplicated VPU_MAFBC enable/swap writes in
+  g12a_osd_afbc_setup()
 --
 
-commit 171f871c318884292d541b529a86b3f63ceb2a59
+commit 1135566513658e063b6fcb618a471af609e0ee84
 Author: Ao Xu <ao.xu@amlogic.com>
 
-drm/meson: Add RDMA channel hardware configuration
+drm/meson: add OSD AFBC block
 
-This commit adds channel group register descriptions and helpers to
-configure trigger sources, transfer direction, address type, and DMA
-buffer address registers for individual Meson RDMA channels, and
-implements meson_rdma_channel_config() and meson_rdma_channel_stop().
+This commit adds the OSD AFBC decoder block, moving the GXM and G12A AFBC
+initialization, format configuration, and hardware control operations into
+a common block operation interface.
 
-> diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/m=
-eson_rdma.c
-> index 1227ea4dc7ef4..915971659333b 100644
-> --- a/drivers/gpu/drm/meson/meson_rdma.c
-> +++ b/drivers/gpu/drm/meson/meson_rdma.c
-
-[ ... ]
-
-> @@ -347,6 +411,9 @@ int meson_rdma_manager_init(struct meson_drm *priv)
->  		return ret;
->  	rdma_dev->irq =3D ret;
-> =20
-> +	rdma_dev->groups =3D rdma_groups;
-> +	rdma_dev->num_groups =3D ARRAY_SIZE(rdma_groups);
-
-[Severity: Medium]
-In commit "drm/meson: Add RDMA channel management", can
-meson_rdma_channel_register() call xa_destroy() on an uninitialized
-reg_map?
-
-drivers/gpu/drm/meson/meson_rdma.c:meson_rdma_channel_register() {
-    ...
-	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
-		xa_init(&ch->buf[i].reg_map);
-		ch->buf[i].entry =3D dma_alloc_coherent(rdma_dev->dev,
-						      RDMA_BUFFER_SIZE,
-						      &ch->buf[i].dma_addr,
-						      GFP_KERNEL);
-		if (!ch->buf[i].entry)
-			goto err;
-    ...
-err:
-	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
-		if (ch->buf[i].entry)
-			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-					  ch->buf[i].entry,
-					  ch->buf[i].dma_addr);
-		xa_destroy(&ch->buf[i].reg_map);
-	}
-    ...
-}
-
-When dma_alloc_coherent() fails on i =3D=3D 0, the error path calls
-xa_destroy(&ch->buf[1].reg_map) before xa_init() has initialized its
-xa_lock, which triggers spinlock bad-magic or lockdep failures during
-probe unwind.  Destroying only the buffers initialized up to the failing
-index would avoid this.
+> diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_afbc.c b/drivers/gpu/=
+drm/meson/blocks/meson_osd_afbc.c
+> new file mode 100644
+> index 0000000000000..4d6fc4e5a048f
+> --- /dev/null
+> +++ b/drivers/gpu/drm/meson/blocks/meson_osd_afbc.c
 
 [ ... ]
 
-> +static void meson_rdma_set_trigger(struct meson_rdma_dev *rdma,
-> +			     struct meson_rdma_channel *ch, u32 trig)
+> +static void gxm_osd_afbc_init(struct meson_vpu_block *block,
+> +			      struct meson_vpu_pipeline *pipe)
 > +{
-> +	const struct meson_rdma_channel_group *g;
-> +	u32 idx, shift, mask, val;
-> +
-> +	g =3D meson_rdma_find_group(rdma, ch, true, false, false);
-> +	if (!g)
-> +		return;
-> +
-> +	idx =3D ch->id - g->first_chan;
-> +
-> +	shift =3D g->trig_shift + idx * g->trig_stride;
-> +	mask =3D GENMASK(shift + g->trig_width - 1, shift);
-> +
-> +	val =3D readl(rdma->base + _REG(g->reg));
-> +	val &=3D ~mask;
-> +	val |=3D (trig << shift) & mask;
-> +
-> +	writel(val, rdma->base + _REG(g->reg));
-> +}
-
-[ ... ]
-
-> +int meson_rdma_channel_config(struct meson_rdma_channel *ch,
-> +			      enum meson_rdma_trigger_type trig,
-> +			      bool write, bool addr_type)
-> +{
-> +	struct meson_rdma_dev *rdma_dev =3D ch->rdma_dev;
-> +	struct meson_rdma_buf *buf;
-> +	unsigned long flags, reg_flags;
-> +	int ret =3D 0;
-> +
-> +	spin_lock_irqsave(&ch->lock, flags);
-> +	if (ch->state !=3D RDMA_PENDING) {
-> +		ret =3D -EBUSY;
-> +		goto unlock;
-> +	}
-> +
-> +	buf =3D &ch->buf[ch->pending];
-> +	if (!buf->write_ptr) {
-> +		ret =3D -EINVAL;
-> +		goto unlock;
-> +	}
-> +
-> +	/* Make coherent DMA descriptor stores visible before arming RDMA. */
-> +	dma_wmb();
-> +
-> +	spin_lock_irqsave(&rdma_dev->reg_lock, reg_flags);
-> +	meson_rdma_set_trigger(rdma_dev, ch, RDMA_ACCESS_TRIGGER_STOP);
-> +	meson_rdma_set_rw(rdma_dev, ch, write);
-> +	meson_rdma_set_addr_type(rdma_dev, ch, addr_type);
-> +	meson_rdma_set_addr_reg(rdma_dev, ch, buf);
-> +
-> +	/* Publish buffer ownership and state before hardware can complete. */
-> +	swap(ch->active, ch->pending);
-> +	ch->state =3D RDMA_RUNNING;
-> +	meson_rdma_set_trigger(rdma_dev, ch, trig);
-> +	spin_unlock_irqrestore(&rdma_dev->reg_lock, reg_flags);
-> +
-> +unlock:
-> +	spin_unlock_irqrestore(&ch->lock, flags);
-> +	return ret;
+> +	meson_rdma_write_register(pipe->rdma_handle, OSD1_AFBCD_ENABLE, 0);
 > +}
 
 [Severity: High]
-Does meson_rdma_channel_config() write the raw enum meson_rdma_trigger_type
-index into a hardware bitmask field?
+Are the register writes queued by gxm_osd_afbc_init() and
+g12a_osd_afbc_init() ever flushed to hardware?
 
-enum meson_rdma_trigger_type defines 0-based indices 0..7
-(MESON_RDMA_TRIGGER_VIU1_VSYNC is 0, MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ is
-5), whereas RDMA_ACCESS_AUTO and RDMA_ACCESS_AUTO3 take a one-hot bitmask
-(RDMA_ACCESS_TRIGGER_STOP is 0, RDMA_ACCESS_TRIGGER_VSYNC is 1,
-RDMA_ACCESS_TRIGGER_LINE is 32).
+meson_vpu_pipeline_init_block() calls init_block() directly without
+starting or submitting an RDMA transfer.  On the first atomic commit,
+meson_vpu_pipeline_atomic_commit() calls meson_rdma_start(), which resets
+the pending RDMA buffer and discards all writes queued during
+init_block().
 
-Passing MESON_RDMA_TRIGGER_VIU1_VSYNC writes RDMA_ACCESS_TRIGGER_STOP while
-leaving ch->state set to RDMA_RUNNING, so hardware never runs the transfer
-or raises a completion IRQ, and every later meson_rdma_start() fails with
--EBUSY.  Other enum values program wrong or multiple trigger bits, and trig
-is not range-checked.  Validating trig and passing BIT(trig) (or encoding
-the enum values as bitmasks) would match the hardware register layout.
+As a result, none of the probe-time AFBC initialization writes (including
+MALI_AFBCD_MANUAL_RESET in MALI_AFBCD_TOP_CTRL and the reset/disable
+writes) reach the hardware.
 
-[Severity: Medium]
-Can a stale RDMA_STATUS bit or an in-flight meson_rdma_irq() abort a newly
-armed transfer?
+[ ... ]
 
-meson_rdma_irq() snapshots RDMA_STATUS outside ch->lock and rdma->reg_lock,
-then acquires ch->lock and unconditionally stops and completes the channel
-without re-checking RDMA_STATUS or a transfer generation:
-
-CPU0                                CPU1
-meson_rdma_irq()
-  readl(RDMA_STATUS) -> ch_mask
-                                    meson_rdma_channel_stop(ch)
-                                      ch->state =3D RDMA_IDLE
-                                    meson_rdma_start(ch)
-                                    meson_rdma_channel_config(ch, ...)
-                                      ch->state =3D RDMA_RUNNING
-                                      arm transfer 2
-  spin_lock_irqsave(&ch->lock)
-  meson_rdma_channel_stop_locked(ch)  <-- aborts transfer 2
-  ch->state =3D RDMA_IDLE
-  done_cb(cb_data)
-
-Independently, meson_rdma_channel_config() disables the trigger with
-RDMA_ACCESS_TRIGGER_STOP but never clears BIT(24 + ch->id) in RDMA_CTRL
-before arming, so a late completion bit latched after
-meson_rdma_channel_stop() will immediately trigger meson_rdma_irq() against
-the new transfer.  Either case drops the queued VPU register writes and
-invokes done_cb() prematurely.
-
-> +static void meson_rdma_channel_stop_locked(struct meson_rdma_channel *ch)
+> +static void gxm_osd_afbc_setup(struct meson_vpu_block *block,
+> +			       struct meson_vpu_pipeline_state *pipe_st)
 > +{
-> +	struct meson_rdma_dev *rdma_dev =3D ch->rdma_dev;
-> +	unsigned long flags;
+> +	u32 conv_lbuf_len, mode;
+> +	struct meson_rdma_channel *channel;
+> +	struct meson_vpu_plane_info *plane_info =3D &pipe_st->plane_info[0];
+> +	struct drm_framebuffer *fb =3D plane_info->fb;
 > +
-> +	spin_lock_irqsave(&rdma_dev->reg_lock, flags);
-> +	meson_rdma_set_trigger(rdma_dev, ch, RDMA_ACCESS_TRIGGER_STOP);
-> +	writel_bits_relaxed(BIT(24 + ch->id), BIT(24 + ch->id),
-> +			    rdma_dev->base + _REG(RDMA_CTRL));
-> +	spin_unlock_irqrestore(&rdma_dev->reg_lock, flags);
-> +}
+> +	if (!(fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
+> +	    || !plane_info->enable)
+> +		return;
+
+[Severity: High]
+Can switching an active OSD1 plane between linear and AFBC framebuffers
+leave the AFBC decoder in the wrong state?
+
+meson_vpu_pipeline_build_block_mask() includes MESON_OSD_AFBC whenever
+plane 0 is enabled, regardless of fb->modifier.  When OSD1 stays enabled
+across a linear/AFBC switch, MESON_OSD_AFBC stays set in both old and new
+block masks, so meson_vpu_pipeline_atomic_commit() skips enable_block()
+and disable_block() and only calls setup_block().
+
+On GXM, gxm_osd_afbc_setup() never sets OSD1_AFBCD_ENABLE on a
+linear-to-AFBC switch, and returns early here without clearing
+OSD1_AFBCD_ENABLE on an AFBC-to-linear switch.  On G12A,
+g12a_osd_afbc_setup() clears VPU_MAFBC_SURFACE_CFG on an AFBC-to-linear
+switch, but leaves VIU_OSD1_MALI_UNPACK_EN enabled in
+VIU_OSD1_MALI_UNPACK_CTRL during subsequent linear scanout.
+
+[ ... ]
+
+> +	/* Enable Mali AFBC Unpack */
+> +	meson_rdma_write_register(channel, OSD1_AFBCD_MODE, mode);
+
+[Severity: High]
+Does GXM AFBC setup omit programming MALI_AFBC_MISC in VIU_MISC_CTRL1?
+
+On GXM, routing OSD1 through the AFBC decoder requires setting
+FIELD_PREP(MALI_AFBC_MISC, 0x90) in VIU_MISC_CTRL1 when enabling AFBC and
+clearing it to 0x00 when disabling, as meson_viu_gxm_enable_osd1_afbc()
+and meson_viu_gxm_disable_osd1_afbc() do.  Neither gxm_osd_afbc_setup()
+nor gxm_osd_afbc_disable() (or any other pipeline block) writes
+VIU_MISC_CTRL1, leaving the GXM AFBC data path unconfigured.
+
+[ ... ]
+
+> +static void g12a_osd_afbc_init(struct meson_vpu_block *block,
+> +			       struct meson_vpu_pipeline *pipe)
+> +{
+> +	struct meson_rdma_channel *rdma_channel;
 > +
->  void meson_rdma_channel_stop(struct meson_rdma_channel *ch)
->  {
-> +	unsigned long flags;
+> +	rdma_channel =3D pipe->rdma_handle;
 > +
-> +	spin_lock_irqsave(&ch->lock, flags);
-> +	meson_rdma_channel_stop_locked(ch);
-> +	ch->state =3D RDMA_IDLE;
-> +	spin_unlock_irqrestore(&ch->lock, flags);
->  }
+> +	meson_rdma_write_register_bits(rdma_channel,
+> +				       MALI_AFBCD_MANUAL_RESET,
+> +				       MALI_AFBCD_MANUAL_RESET,
+> +				       MALI_AFBCD_TOP_CTRL);
+
+[Severity: High]
+With MALI_AFBCD_MANUAL_RESET enabled on G12A, does AFBC scanout break
+without per-frame VIU_SW_RESET pulses and per-VSYNC replay?
+
+In manual reset mode, G12A MAFBC requires pulsing
+VIU_SW_RESET_G12A_AFBC_ARB | VIU_SW_RESET_G12A_OSD1_AFBCD before every
+AFBC setup and on disable, as well as replaying the reset, surface
+configuration, and VPU_MAFBC_DIRECT_SWAP on every VSYNC even for a static
+framebuffer.  Neither g12a_osd_afbc_setup() nor g12a_osd_afbc_disable()
+pulses VIU_SW_RESET, and meson_rdma_irq() stops the RDMA channel after a
+single VSYNC trigger while VPU_MAFBC_SURFACE_CFG does not enable
+continuous decoding.
+
+Similarly, gxm_osd_afbc_setup() and gxm_osd_afbc_disable() omit the
+VIU_SW_RESET_OSD1_AFBCD reset pulse that meson_gxm_afbcd_reset() performs
+on GXM.
+
+[ ... ]
+
+> +	meson_rdma_write_register(rdma_channel, VIU_SW_RESET,
+> +				  VIU_SW_RESET_G12A_AFBC_ARB |
+> +				  VIU_SW_RESET_G12A_OSD1_AFBCD);
+> +	meson_rdma_write_register(rdma_channel, VIU_SW_RESET, 0);
 
 [Severity: Medium]
-Can meson_rdma_channel_stop() return while an already-triggered hardware
-DMA burst is still running?
+Does meson_rdma_write_register() coalesce these two VIU_SW_RESET writes
+and drop the reset pulse?
 
-meson_rdma_channel_stop_locked() blocks future triggers and clears any
-currently latched IRQ status bit, but it does not wait for an active AHB
-DMA burst on channel ch to finish.  When meson_rdma_channel_unregister()
-calls meson_rdma_channel_stop() followed by synchronize_irq() and
-dma_free_coherent(), the coherent descriptor buffers can be freed while the
-RDMA engine is still reading from them.
+meson_rdma_write_register() looks up reg in buf->reg_map and overwrites
+entry->val in place when an entry already exists, so the second write
+replaces the reset assertion with 0 instead of appending a second RDMA
+descriptor.  Pulsing a register over RDMA requires
+meson_rdma_append_register() (or direct MMIO writes during init).
+
+[ ... ]
+
+> +	meson_rdma_write_register(rdma_channel,
+> +				  VPU_MAFBC_BUFFER_HEIGHT_S0,
+> +				  ALIGN(fb->height, 32));
+
+[Severity: High]
+Should VPU_MAFBC_BUFFER_HEIGHT_S0 use fb_to_afbc_fb(fb)->aligned_height
+instead of hardcoding ALIGN(fb->height, 32)?
+
+drm_gem_fb_afbc_init() aligns height to the superblock height (16 for
+16x16, 8 for 32x8, or 128/64 when AFBC_FORMAT_MOD_TILED is set) and
+validates the GEM buffer size against that value.  For a 1280x720 untiled
+16x16 framebuffer, ALIGN(720, 32) programs 736 instead of 720, causing
+out-of-bounds DMA reads past the validated buffer and display corruption;
+for tiled AFBC framebuffers it under-aligns the required 64- or 128-line
+height.
+
+[ ... ]
+
+> +	meson_rdma_write_register(rdma_channel, VPU_MAFBC_IRQ_MASK,
+> +				  VPU_MAFBC_IRQ_SURFACES_COMPLETED |
+> +				  VPU_MAFBC_IRQ_CONFIGURATION_SWAPPED |
+> +				  VPU_MAFBC_IRQ_DECODE_ERROR |
+> +				  VPU_MAFBC_IRQ_DETILING_ERROR);
+> +	meson_rdma_write_register(rdma_channel, VPU_MAFBC_SURFACE_CFG,
+> +				  VPU_MAFBC_S0_ENABLE);
+> +	meson_rdma_write_register(rdma_channel, VPU_MAFBC_COMMAND, 1);
+
+[Severity: Low]
+Why does g12a_osd_afbc_setup() duplicate the VPU_MAFBC enable and
+direct-swap writes from g12a_osd_afbc_enable()?
+
+Besides using the raw literal 1 instead of VPU_MAFBC_DIRECT_SWAP,
+meson_rdma_write_register() updates existing entries in place at their
+first insertion slot.  Queueing these writes during setup_block() pins
+them ahead of the downstream scaler and blender writes in the RDMA
+stream, and makes g12a_osd_afbc_enable() redundant.
+
+[ ... ]
+
+> +const struct meson_vpu_block_ops meson_osd_afbc_ops =3D {
+> +	.init_block =3D meson_osd_afbc_init,
+> +	.enable_block =3D meson_osd_afbc_enable,
+> +	.disable_block =3D meson_osd_afbc_disable,
+> +	.setup_block =3D meson_osd_afbc_setup,
+> +	.format_mod_supported =3D meson_osd_afbc_format_mod_supported,
+> +};
 
 [Severity: Medium]
-In commit "drm/meson: Add RDMA channel management", can
-meson_rdma_channel_unregister() free ch while meson_rdma_irq() is still
-using it?
+Should meson_osd_afbc_ops implement .fini_block to reset the AFBC
+hardware on teardown?
 
-meson_rdma_channel_unregister() calls synchronize_irq() before clearing
-rdma_dev->channels[ch->id] and channel_bitmap, with no further IRQ
-synchronization before kfree(ch).  Because meson_rdma_irq() is registered
-with IRQF_SHARED and reads rdma->channels[id] locklessly, an interrupt
-arriving in that window can still dereference ch:
-
-CPU0                                CPU1
-meson_rdma_channel_unregister(ch)
-  meson_rdma_channel_stop(ch)
-  synchronize_irq(rdma_dev->irq)
-                                    meson_rdma_irq()
-                                      test_bit(id, channel_bitmap)
-                                      ch =3D rdma->channels[id]
-  rdma_dev->channels[ch->id] =3D NULL
-  clear_bit(ch->id, channel_bitmap)
-  kfree(ch)
-                                      spin_lock_irqsave(&ch->lock)
-                                        <-- use-after-free
-
-Clearing rdma_dev->channels[ch->id] with WRITE_ONCE() before
-synchronize_irq(), paired with READ_ONCE() in meson_rdma_irq(), would close
-this window.
-
-[Severity: Medium]
-In commit "drm/meson: Add RDMA channel management", does meson_rdma_irq()
-leave RDMA_STATUS bits latched for channel 0 or unregistered channels while
-returning IRQ_HANDLED?
-
-When !test_bit(id, rdma->channel_bitmap) or !rdma->channels[id] (which
-covers reserved channel 0 as well as a channel unregistered while a burst
-was in flight), meson_rdma_irq() skips the iteration without clearing
-BIT(24 + id) in RDMA_CTRL and still returns IRQ_HANDLED at the end.  On an
-edge-triggered combined RDMA interrupt, a permanently latched status bit
-can prevent further rising edges and stall completion interrupts for other
-channels, while returning IRQ_HANDLED suppresses spurious-IRQ detection on
-the IRQF_SHARED line.
+meson_vpu_pipeline_destroy() and the init rollback path in
+meson_vpu_pipeline_init_block() call block->ops->fini_block() to tear
+down initialized blocks.  Without it, the GXM and G12A AFBC decoders are
+left unreset on driver unbind or probe error rollback, regressing the
+teardown previously done by meson_gxm_afbcd_exit() and
+meson_g12a_afbcd_exit().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D4
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D11
