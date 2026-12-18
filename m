@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9365606A333
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3300C606A33A
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEyqjP8w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMgd3mI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 584FE113393;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A9161133DD;
 	Fri, 18 Dec 2026 08:43:54 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0F5E113393
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B1457112C52
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C882243DC8;
- Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287F41F000DA;
- Fri, 18 Dec 2026 08:43:29 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8CF48611A4;
+ Fri, 18 Dec 2026 08:43:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDB91F000D9;
+ Fri, 18 Dec 2026 08:43:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797583410;
- bh=EuYGqNImxLj65w6+1sMz//l5SboYaR0ZKsE5MYeZleY=;
+ s=k20260515; t=1797583382;
+ bh=U1rqvkQVtsgsMp934/FRW6e6o9aamSAl0Apu5t7pg2w=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=nEyqjP8wic06TjPC0Dvl5bd6G6CYJDNFVfN1Ac9feUmkcn9hbOeurui+HYtgqZGSg
- 71L6q7HttvAl2RrTtQ65TdZaZFn0fuM00kGFBgj+fQpqyZemfzxtQ430ZahgovHoyo
- 8JQBNhO+DxsaQzTCR07aFNChB98QpMyVhOznN7WpuqsOL8SBwJwIyew0pnf8KlMYgj
- n5eoCTAahpWDaEEh9j7brI0kmFXxV/MdvJuBOqdEWsB74WFIf3Roskv5zNbeI+Tza8
- 3GRiimZxG6O1AVPvGXa5gRISVTvyoMBgBzn/sV+emZISfBVU0B/ScbrifYKVCJE5x3
- WCSq3uZIYJzfA==
+ b=NcMgd3mIQQ1hfMFlJuMzr5CxmX0rA0R5IiDgqOI8BFyc5ALVVDXeVClDbyDlLV1hL
+ eefZn75VD19BJ90+Ik5F4XwEk28rdLgb9qlzjrEFz4c+B4resbXXaRlo5BuIzd7dsa
+ NdtBKBzDZJF/v4mwsjm9KnCqGCjLy4gEqmTPYEe8c2jSFkmLbsvAthQ0w0wTztnqjf
+ csgTLxl879ynzQl4awOUQrGEdopgLmSUsQdXkprqlvtHHYhnlevbRLOKTa82k9sFEj
+ HGkkMav5E2lUO8P1Nn08I3hM6EDkZcm/3nwqoF1lCHErqOyUtXtJkNjVpjomjqvjpJ
+ v5ap8RL9EWhyg==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 09:42:07 +0100
-Subject: [PATCH v12 24/29] drm/tidss: plane: Implement hardware state readout
+Date: Fri, 18 Dec 2026 09:41:58 +0100
+Subject: [PATCH v12 15/29] drm/encoder: Create atomic_sro_get_current_crtc hook
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-state-readout-v12-24-fa96143f4e5b@kernel.org>
+Message-Id: <20261218-drm-state-readout-v12-15-fa96143f4e5b@kernel.org>
 References: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 In-Reply-To: <20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -48,12 +48,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10594; i=mripard@kernel.org;
- h=from:subject:message-id; bh=4LdfJ2gheQPBI9vFp4it7Q6BZJ6msi7xeMQCbxwe5w8=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqHx+azQtW2aql6x7OuqywZuWOqTazFjZJWG/SFz1w+
- vmKH5qVHVNZGIQ5GWTFFFmeyISdXt6+uMrBfuUPmDmsTCBDGLg4BWAiusaM9ZVf1gt9Ez4+u8Rw
- n2wVk9CbTeIFMaKqG6Zt4Zr5ZMdU3X9SW1clyi6Tm54iGivdtsHLjLGhkVPkRNT5XF1jTaea3Pl
- LzVNWMSZcTCnimvkwkTk38vL2lDrXlRaahx1CPs/myvllvxEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2428; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=47rmrgGzzwrZ/eNdnqxWD9sHBkXjtWTxWxdoQ1YDNiE=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkqH+96uJyQ28UU0uDM+e3Fx43v15hPXbtb6hi7Ymupx
+ v+n77U0O6ayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBEPuxjrE/VPW505lFZ0ZHF
+ N4qC/k/mlGP9ecvndd+kgzJXFs/Rz915M7Z+euTU7kPciw/OXDP12AvG+nCdAP7XYQvFzZY8qdz
+ Xt8uG6YfTrVXuBw9xcX0SmtMUwb5Z709DvP7TI3t3ys8zY9+YAgA=
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -74,327 +74,68 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the firmware leaves a video port running, the planes feeding it
-have to be read out too, otherwise the first commit sees them as
-disabled and has to reprogram the whole pipeline.
+In order for drivers to implement drm_connectors
+atomic_sro_readout_state hooks, they need to query the hardware and
+lookup the CRTC to set drm_connector_state.crtc.
 
-Implement the atomic_sro_readout_state hook for the tidss planes. A
-plane is read out as disabled if its VID pipeline isn't enabled, if
-it isn't routed to an overlay layer, or if its CRTC is inactive. The
-latter two matter because tidss_crtc_atomic_disable() and a disabled
-video port leave the VID pipeline of their planes enabled.
+It should be easy enough for drivers that are tightly integrated from
+the CRTC to the connectors, but if the driver uses bridges, there's no
+coupling between the CRTC and encoder, and the bridge driver.
 
-Otherwise, the CRTC, source and destination rectangles, zpos, alpha and
-blend mode are read from the registers. The zpos is the index of the
-overlay layer the plane is routed to, which is the normalized zpos it
-was committed with. The alpha is the 8-bit global alpha replicated in
-both bytes of the 16-bit property, the only inverse that maps full
-opacity back to 0xffff.
+The only thing the bridge has access to is the encoder, but the
+relationship between a CRTC and an encoder isn't a fixed mapping at the
+framework level, and thus the bridge can't deduce which CRTC is feeding
+its encoder.
 
-The framebuffer is reconstructed from the format, picture size and
-increments. It can only be rebuilt when the planes aren't YUV, aren't
-multiplanar and don't use horizontal decimation, and the readout fails
-otherwise so that the core falls back to the regular initialization.
-The offset into the buffer, and thus the source origin, isn't recovered
-yet.
+Create a new hook for encoders to implement to return the
+CRTC they are currently connected to.
 
-Since the firmware allocated the buffer, its GEM object is created with
-drm_atomic_helper_sro_create_gem_dma_object() from the DMA address the
-plane fetches from. The buffer is thus never accessible from the CPU,
-but the framebuffer can go through the regular framebuffer helpers, and
-dispc_plane_setup() keeps programming the address that
-drm_fb_dma_get_gem_addr() returns.
-
-Use drm_atomic_helper_plane_compare_state() to compare the readout
-state with the committed one.
-
+Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tidss/tidss_plane.c | 245 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 245 insertions(+)
+ include/drm/drm_encoder.h | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_plane.c b/drivers/gpu/drm/tidss/tidss_plane.c
-index b0d5d6959b88..a9b4005d1d60 100644
---- a/drivers/gpu/drm/tidss/tidss_plane.c
-+++ b/drivers/gpu/drm/tidss/tidss_plane.c
-@@ -4,16 +4,20 @@
-  * Author: Tomi Valkeinen <tomi.valkeinen@ti.com>
-  */
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_blend.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_fb_dma_helper.h>
- #include <drm/drm_fourcc.h>
- #include <drm/drm_framebuffer.h>
- #include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_panic_helper.h>
- 
- #include "tidss_crtc.h"
- #include "tidss_dispc.h"
- #include "tidss_drv.h"
-@@ -174,15 +178,256 @@ static const struct drm_plane_helper_funcs tidss_primary_plane_helper_funcs = {
- 	.atomic_enable = tidss_plane_atomic_enable,
- 	.atomic_disable = tidss_plane_atomic_disable,
- 	.get_scanout_buffer = drm_fb_dma_get_scanout_buffer,
+diff --git a/include/drm/drm_encoder.h b/include/drm/drm_encoder.h
+index eded7c34481a..51361c727875 100644
+--- a/include/drm/drm_encoder.h
++++ b/include/drm/drm_encoder.h
+@@ -87,10 +87,35 @@ struct drm_encoder_funcs {
+ 	 * @debugfs_init:
+ 	 *
+ 	 * Allows encoders to create encoder-specific debugfs files.
+ 	 */
+ 	void (*debugfs_init)(struct drm_encoder *encoder, struct dentry *root);
++
++	/**
++	 * @atomic_sro_get_current_crtc:
++	 *
++	 * This optional hook is called during hardware state readout
++	 * to determine which CRTC is currently driving this encoder.
++	 *
++	 * It is needed by the bridge connector readout code to
++	 * establish the CRTC-encoder-connector association from the
++	 * hardware state, since the relationship between a CRTC and
++	 * an encoder is not a fixed mapping at the framework level.
++	 *
++	 * Like the other readout hooks, implementations are expected to
++	 * return an error pointer if the hardware can't be read, or was
++	 * programmed with a configuration they don't support. The
++	 * readout is then aborted, and the initialization falls back to
++	 * the regular path.
++	 *
++	 * RETURNS:
++	 *
++	 * The CRTC currently associated with the encoder if enabled,
++	 * NULL if the encoder is disabled, or an error pointer on
++	 * failure.
++	 */
++	struct drm_crtc *(*atomic_sro_get_current_crtc)(struct drm_encoder *encoder);
  };
  
-+static const struct drm_framebuffer_funcs tidss_plane_readout_fb_funcs = {
-+	.destroy	= drm_gem_fb_destroy,
-+};
-+
-+static struct drm_framebuffer *tidss_plane_readout_fb(struct drm_plane *plane)
-+{
-+	struct drm_device *ddev = plane->dev;
-+	struct tidss_device *tidss = to_tidss(ddev);
-+	struct dispc_device *dispc = tidss->dispc;
-+	struct tidss_plane *tplane = to_tidss_plane(plane);
-+	const struct drm_format_info *info;
-+	struct drm_gem_dma_object *dma_obj;
-+	struct drm_framebuffer *fb;
-+	dma_addr_t dma_addr;
-+	size_t size;
-+	int ret;
-+
-+	fb = kzalloc_obj(*fb);
-+	if (!fb)
-+		return ERR_PTR(-ENOMEM);
-+
-+	fb->dev = plane->dev;
-+
-+	info = dispc_plane_get_current_format(dispc, tplane->hw_plane_id);
-+	if (IS_ERR(info)) {
-+		ret = PTR_ERR(info);
-+		goto err_free_fb;
-+	}
-+
-+	// TODO: Figure out YUV and multiplanar formats, along with
-+	// the color encoding and range
-+	if (info->is_yuv) {
-+		ret = -EINVAL;
-+		goto err_free_fb;
-+	}
-+
-+	fb->format = info;
-+
-+	dispc_plane_get_picture_size(dispc, tplane->hw_plane_id, &fb->width,
-+				     &fb->height);
-+
-+	/*
-+	 * A pixel increment of 1 means that the DMA engine fetches every
-+	 * pixel of the source buffer. Any other value means that
-+	 * horizontal decimation is enabled, and the buffer geometry
-+	 * cannot be reconstructed from the registers.
-+	 */
-+	if (dispc_plane_get_pixel_inc(dispc, tplane->hw_plane_id) != 1) {
-+		ret = -EINVAL;
-+		goto err_free_fb;
-+	}
-+
-+	/*
-+	 * The row increment register holds the extra bytes between the
-+	 * end of a row of the picture and the beginning of the next one,
-+	 * which includes any padding the firmware might have programmed.
-+	 */
-+	fb->pitches[0] = fb->width * (drm_format_info_bpp(info, 0) / 8) +
-+			 dispc_plane_get_row_inc(dispc, tplane->hw_plane_id) - 1;
-+
-+	/*
-+	 * TODO: The DMA base address has the offsets baked in, and there
-+	 * is no backing buffer to recover them from.
-+	 */
-+	fb->offsets[0] = 0;
-+
-+	/*
-+	 * The firmware allocated the buffer, so the best we can do is
-+	 * to wrap the region the DMA engine fetches from, starting at
-+	 * its base address.
-+	 */
-+	dma_addr = dispc_plane_get_dma_addr(dispc, tplane->hw_plane_id);
-+	size = (size_t)fb->pitches[0] * (fb->height - 1) +
-+	       drm_format_info_min_pitch(info, 0, fb->width);
-+	dma_obj = drm_atomic_helper_sro_create_gem_dma_object(ddev, dma_addr,
-+							      size);
-+	if (IS_ERR(dma_obj)) {
-+		ret = PTR_ERR(dma_obj);
-+		goto err_free_fb;
-+	}
-+
-+	fb->obj[0] = &dma_obj->base;
-+
-+	ret = drm_framebuffer_init(plane->dev, fb, &tidss_plane_readout_fb_funcs);
-+	if (ret)
-+		goto err_put_obj;
-+
-+	return fb;
-+
-+err_put_obj:
-+	drm_gem_object_put(fb->obj[0]);
-+err_free_fb:
-+	kfree(fb);
-+	return ERR_PTR(ret);
-+}
-+
-+static struct drm_crtc *tidss_plane_readout_crtc(struct drm_plane *plane,
-+						 int *crtc_x, int *crtc_y,
-+						 u32 *normalized_zpos)
-+{
-+	struct drm_device *dev = plane->dev;
-+	struct tidss_device *tidss = to_tidss(dev);
-+	struct tidss_plane *tplane = to_tidss_plane(plane);
-+	struct drm_crtc *crtc;
-+	u32 hw_videoport, layer;
-+	int ret;
-+
-+	ret = dispc_ovr_get_plane(tidss->dispc, tplane->hw_plane_id,
-+				  &hw_videoport, crtc_x, crtc_y, &layer);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	*normalized_zpos = layer;
-+
-+	drm_for_each_crtc(crtc, dev) {
-+		if (to_tidss_crtc(crtc)->hw_videoport == hw_videoport)
-+			return crtc;
-+	}
-+
-+	return ERR_PTR(-ENODEV);
-+}
-+
-+static int tidss_plane_atomic_readout_state(struct drm_plane *plane,
-+					    struct drm_atomic_sro_state *state,
-+					    struct drm_plane_state *plane_state)
-+{
-+	struct drm_device *ddev = plane->dev;
-+	struct tidss_device *tidss = to_tidss(ddev);
-+	struct dispc_device *dispc = tidss->dispc;
-+	struct tidss_plane *tplane = to_tidss_plane(plane);
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_framebuffer *fb;
-+	struct drm_crtc *crtc;
-+	unsigned int in_w, in_h;
-+	int crtc_x, crtc_y;
-+	u32 normalized_zpos;
-+	int ret;
-+
-+	ret = tidss_runtime_get(tidss);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (!dispc_plane_is_enabled(dispc, tplane->hw_plane_id))
-+		goto out;
-+
-+	crtc = tidss_plane_readout_crtc(plane, &crtc_x, &crtc_y,
-+					&normalized_zpos);
-+	if (IS_ERR(crtc)) {
-+		ret = PTR_ERR(crtc);
-+
-+		/*
-+		 * tidss_crtc_atomic_disable() disables the overlay layers of
-+		 * the video port, but the planes on a CRTC being disabled
-+		 * aren't disabled in the VID pipeline. A plane that isn't
-+		 * routed to any layer is thus disabled.
-+		 */
-+		if (ret == -ENODEV)
-+			goto out;
-+
-+		goto err_runtime_pm;
-+	}
-+
-+	crtc_state = drm_atomic_sro_get_crtc_state(state, crtc);
-+	if (!crtc_state) {
-+		ret = -ENODEV;
-+		goto err_runtime_pm;
-+	}
-+
-+	/*
-+	 * K2G has no overlay manager to tell us whether the plane is
-+	 * routed, and the planes of a disabled video port are left
-+	 * enabled: a plane on an inactive CRTC isn't scanned out.
-+	 */
-+	if (!crtc_state->active)
-+		goto out;
-+
-+	fb = tidss_plane_readout_fb(plane);
-+	if (IS_ERR(fb)) {
-+		ret = PTR_ERR(fb);
-+		goto err_runtime_pm;
-+	}
-+
-+	plane_state->fb = fb;
-+	plane_state->crtc = crtc;
-+	plane_state->visible = true;
-+
-+	dispc_plane_get_picture_size(dispc, tplane->hw_plane_id, &in_w, &in_h);
-+	plane_state->src_w = in_w << 16;
-+	plane_state->src_h = in_h << 16;
-+
-+	dispc_plane_get_size(dispc, tplane->hw_plane_id, &plane_state->crtc_w,
-+			     &plane_state->crtc_h);
-+
-+	plane_state->crtc_x = crtc_x;
-+	plane_state->crtc_y = crtc_y;
-+
-+	/*
-+	 * The overlay layer index a plane is routed to is its
-+	 * normalized zpos, as that is what the atomic update uses as
-+	 * the layer index. The raw zpos property userspace set
-+	 * cannot be recovered from the hardware.
-+	 */
-+	plane_state->normalized_zpos = normalized_zpos;
-+	plane_state->zpos = normalized_zpos;
-+
-+	// TODO: Handle src_x/src_y, see DISPC_VID_BA_0
-+
-+	plane_state->src.x1 = 0;
-+	plane_state->src.x2 = plane_state->src_w;
-+	plane_state->src.y1 = 0;
-+	plane_state->src.y2 = plane_state->src_h;
-+	plane_state->dst.x1 = crtc_x;
-+	plane_state->dst.x2 = crtc_x + plane_state->crtc_w;
-+	plane_state->dst.y1 = crtc_y;
-+	plane_state->dst.y2 = crtc_y + plane_state->crtc_h;
-+
-+	/*
-+	 * The global alpha register is 8 bits wide and is programmed
-+	 * from the high byte of the 16 bits alpha property.
-+	 * Replicating the byte is the only inverse that preserves the
-+	 * fraction of full opacity (0x00 -> 0x0000, 0xff -> 0xffff)
-+	 * and round-trips through a program-then-readout cycle.
-+	 */
-+	plane_state->alpha =
-+		dispc_plane_get_global_alpha(dispc, tplane->hw_plane_id) * 0x0101;
-+	plane_state->pixel_blend_mode =
-+		dispc_plane_get_blend_mode(dispc, tplane->hw_plane_id);
-+
-+	crtc_state->plane_mask |= drm_plane_mask(plane);
-+
-+out:
-+	tidss_runtime_put(tidss);
-+	return 0;
-+
-+err_runtime_pm:
-+	tidss_runtime_put(tidss);
-+	return ret;
-+}
-+
- static const struct drm_plane_funcs tidss_plane_funcs = {
- 	.update_plane = drm_atomic_helper_update_plane,
- 	.disable_plane = drm_atomic_helper_disable_plane,
- 	.destroy = drm_plane_destroy,
- 	.atomic_create_state = drm_atomic_helper_plane_create_state,
-+	.atomic_sro_readout_state = tidss_plane_atomic_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
- 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
- 	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
- 	DRM_PANIC_PLANE_FUNCS,
- };
- 
+ /**
+  * struct drm_encoder - central DRM encoder structure
+  * @dev: parent DRM device
 
 -- 
 2.56.1
