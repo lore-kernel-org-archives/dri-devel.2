@@ -2,43 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AF5606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56085606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQpZaZCF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CC+GC35i
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 29353113577;
-	Fri, 18 Dec 2026 10:25:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A179C113577
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 10:25:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6A88C42E58;
- Fri, 18 Dec 2026 10:25:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ACC21F000D9;
- Fri, 18 Dec 2026 10:25:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797589519;
- bh=3J3rGCMMRFeJcZ7DkekNNGpeW+FPDTrbk7EEctSUE7A=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=hQpZaZCFVByMzAEdI+db0voZ9LmDHE2PHvuT48CJWlDksHrGzBL10KzQiTyVRC4W6
- gI0JSCeu/LfdjZK7uL6C9tplV0fiylmrNczJtF1eWQHJnvALxgn/zX93BDgHxs1InJ
- 6u2XSTrgDwpHs+/g9sTg9EjJtXfWvEOvrpjB5sELGHQQVeucP9ONnQ+DpBCBI6IH+y
- ZMXjTgNTpgakj0OWTRxR5FYZEXMBKujhFFaDlUFcEvaEbjW6QSRnAIJz6zYlu3y6/j
- 7WoySUq6wHvHGuWyjpz51UxvcuvFR0BFqsFQDEFzx/v99I+LNABWFTsNCCQncgSKaD
- 0VP4RCwDPE4ng==
-Message-ID: <sashiko-outbox-277308@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/vkms: fix CPU lockup when a commit spans two CRTCs
-To: "Oarora Etimis" <oaroraetimis@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com>
-References: <20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C17D110F0DB;
+	Fri, 18 Dec 2026 10:27:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4592F10E540;
+ Fri, 18 Dec 2026 10:27:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797589644; x=1829125644;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version;
+ bh=8H1zBcMToABF/wXIeNirdDk1pFHw3s5FNCOyOjvaxXY=;
+ b=CC+GC35iljSd4YI5SKNg6Ug6wyfkGwKviRObzC+BfJHGcCyGu+PnxJZX
+ J1MYqOZindlndhowkR0eN8NU1v7WFNThcQOs2s/Bg9pkDND0tM4uDJbHn
+ YhKUhh6IvjfZN6Tq7UKtt+zYQRN5AzYa5q1ARYE67qtXE3kiSvkBl8yyl
+ 1mvqFzmsbvUh8f8FJtVKVefrPXv6+c2r2PMvR+XpIRdWyURer/YijUXuy
+ 43vxZMe4cggzLfE7wqNejhTzZPGLA/Z7s3t4R0GDBogm/n4A0cUYmxasM
+ OoHLOh1h1wKClv1KQFYeW46zHpaw9IF1a634cQfnoi1LbLtfE7+LM64pv w==;
+X-CSE-ConnectionGUID: dbP6FW+RTWaPLG4LYGroHA==
+X-CSE-MsgGUID: 7Ne08T8XQseMVVjfcCRYgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6878656"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6878656"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 02:27:24 -0800
+X-CSE-ConnectionGUID: ZqFWElyAQwWEcbPEbOPB6A==
+X-CSE-MsgGUID: ohBtI1Y4QiKpSadZj5ClTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9488746"
+Received: from smoticic-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.124])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 02:27:21 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: Jef ibens <jef.ibens@telenet.be>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com,
+ dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>
+Subject: Re: [RFC] drm/i915/display: Allow per-connector HDMI SPD source
+ identification
+In-Reply-To: <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
+ <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
+Date: Fri, 18 Dec 2026 12:27:18 +0200
+Message-ID: <54ff52e7d90fbdfe43038177907c4946ef331222@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:25:18 +0000
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,115 +70,59 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/vkms: non-atomic flush in vkms_crtc_atomic_flush() causes
-  state UAF
---
+On Fri, 18 Dec 2026, Jef ibens <jef.ibens@telenet.be> wrote:
+> I would particularly appreciate feedback on whether the maintainers would be open to an upstream solution that:
+>
+> Preserves the existing PC identification by default.
+> Allows an explicit opt-in to UNKNOWN identification.
+> Supports configuration before the first HDMI activation at boot.
+> Leaves AVI content-type signalling and all other HDMI metadata unchanged.
+> The submitted one-line change is intended only as a reproducer. I am primarily seeking feedback on the preferred upstream approach before pursuing a complete implementation.
 
-commit e52c82bdb7d0dc787f9b2681b1c867d4f8c0ec82
-Author: Oarora Etimis <oaroraetimis@gmail.com>
+There are a number of factors here.
 
-drm/vkms: fix CPU lockup when a commit spans two CRTCs
+I think any configuration of this should be a DRM subsystem wide
+interface, not driver specific. It should be bolted to the generic code,
+so it can be made to work with any driver.
 
-This commit removes vkms_crtc_atomic_begin() and moves vkms_output->lock
-to wrap only the composer_state assignment in vkms_crtc_atomic_flush(),
-switching event_lock to spin_lock_irq()/spin_unlock_irq().
+The configuration should not be, say, a module parameter. You should be
+able to have two displays with different identification.
 
-Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk=
-9E5V8jMf5Q@mail.gmail.com/
+Preserving the state across boots is something the kernel alone can't
+handle. (Unless the option is provided through a module parameter, which
+I've already said shouldn't be done.) Which means the kernel should
+provide the mechanism, and userspace should provide the policy.
 
-> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms=
-_crtc.c
-> index ab8ef23d93c40..3aa6d4f59bdac 100644
-> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
-> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-[ ... ]
->  static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
->  				   struct drm_atomic_commit *state)
-> -	__releases(&vkms_output->lock)
->  {
->  	struct vkms_output *vkms_output =3D drm_crtc_to_vkms_output(crtc);
-> =20
->  	if (crtc->state->event) {
-> -		spin_lock(&crtc->dev->event_lock);
-> +		spin_lock_irq(&crtc->dev->event_lock);
-> =20
->  		if (drm_crtc_vblank_get(crtc) !=3D 0)
->  			drm_crtc_send_vblank_event(crtc, crtc->state->event);
->  		else
->  			drm_crtc_arm_vblank_event(crtc, crtc->state->event);
-> =20
-> -		spin_unlock(&crtc->dev->event_lock);
-> +		spin_unlock_irq(&crtc->dev->event_lock);
-> =20
->  		crtc->state->event =3D NULL;
->  	}
-> =20
-> +	/* Publish composer_state under the same lock the vblank timer takes. */
-> +	spin_lock_irq(&vkms_output->lock);
->  	vkms_output->composer_state =3D to_vkms_crtc_state(crtc->state);
-> -
->  	spin_unlock_irq(&vkms_output->lock);
->  }
+"Configuration before the first HDMI activation at boot" is
+interesting. It's a pre-existing problem to provide/change options for a
+driver during module probe or device bind. Module parameters can handle
+this driver wide, but it's not device nor connector specific. They can
+also be cumbersome for users to change. Feels like there should be a
+mechanism for userspace to provide configuration like this during
+probe/bind after the connector shows up but before there's a modeset.
 
-[Severity: High]
-Can releasing crtc->dev->event_lock before updating
-vkms_output->composer_state cause a use-after-free of the old
-vkms_crtc_state?
+What if the BIOS/GOP or whatever pre-os already enabled the output with
+whatever infoframes? Does it require a full modeset to change the
+identification? What happens if the identification is changed sometime
+after boot? If that is possible, it would be the easiest, and dodge all
+the cumbersome parts about "before the first HDMI activation". Mind you,
+it still requires both kernel and userspace changes.
 
-When the composer is enabled (such as during a writeback job or CRC
-capture), vkms_crtc_handle_vblank_timeout() can fire in the
-interrupt-enabled window between spin_unlock_irq(&crtc->dev->event_lock)
-and spin_lock_irq(&vkms_output->lock):
+Cc drm-misc maintainers for input.
 
-CPU0 (commit)                   CPU1 (vblank hrtimer)
-vkms_crtc_atomic_flush()
-  spin_lock_irq(&event_lock)
-  drm_crtc_arm_vblank_event()
-  spin_unlock_irq(&event_lock)
-                                vkms_crtc_handle_vblank_timeout()
-                                  spin_lock(&output->lock)
-                                  drm_crtc_handle_vblank()
-                                    /* completes flip_done */
-                                  state =3D output->composer_state /* old */
-                                  spin_unlock(&output->lock)
-  spin_lock_irq(&output->lock)
-  output->composer_state =3D new
-  spin_unlock_irq(&output->lock)
-vkms_atomic_commit_tail()
-  wait_for_flip_done()
-  flush_work(&old->composer_work)
-  cleanup_planes()
-  ...
-  vkms_atomic_crtc_destroy_state()
-    kfree(old)
-                                  state->frame_end =3D frame
-                                    <-- use-after-free
-                                  queue_work(..., &state->composer_work)
 
-Because flip_done is already signalled, vkms_atomic_commit_tail() can
-complete wait_for_flip_done() and flush_work() before queue_work() runs,
-unmapping the old framebuffers and freeing the old vkms_crtc_state while
-the hrtimer still writes to it and queues composer_work.
+BR,
+Jani.
 
-Even without the use-after-free, the hrtimer composes the old state for
-the new commit's vblank, attributing a stale CRC to the post-flip frame.
 
-Acquiring spin_lock_irq(&vkms_output->lock) at the start of
-vkms_crtc_atomic_flush() across both the event block (using plain
-spin_lock()/spin_unlock() for event_lock) and the composer_state update
-preserves atomicity while still holding only one output lock at a time.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-vkms-lock-=
-scope-v1-1-f01390694a12@gmail.com?part=3D1
+-- 
+Jani Nikula, Intel
