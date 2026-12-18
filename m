@@ -2,46 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00092606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626BB606A68A
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFO6hzeK
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E+nCxeW6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 52E4510EDF1;
-	Fri, 18 Dec 2026 08:23:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 090F61128A8
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 08:23:05 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E736A43BAB;
- Fri, 18 Dec 2026 08:23:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82F331F000DA;
- Fri, 18 Dec 2026 08:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797582184;
- bh=eudCgZ/6Lk3QJZvavIByUFaI4ge8hBNWakAHQwYRwrk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=WFO6hzeKvN5nMLGEabRJs4RpvrCXVY0gopDvJxUvHM3RvO3oQHKaFPhAfRxmHDs59
- ea6XX0hPWk7jKSqxKivy7VH1QNoGaGlfKPjEiN9VD8gfj91HBRWEzCbWmZDl3TMdoD
- vJUvFWaRSAiix98wtdxF937HtHJOseUB0ULPqMcj5aXJ/fNZ/AZFyIWPJXqJk2ROO3
- WfxJQoHG/zO1tI//KojOByb3ZKb6fHG4ocjFh1qJrwYfruNrc2a8zgRMDBiLVqIKh1
- jFjU8HN8rINvT1YU1mGphy0p1tO9MZY6ELW1VBGBCzjVMSQMnI4oIJRC3o7kGeNjHy
- fg6OlmiYz4+5Q==
-Message-ID: <sashiko-outbox-276985@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] drm/meson: Add RDMA channel hardware configuration
-To: "Ao Xu" <ao.xu@amlogic.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-rdma-v1-4-274311e2dcf7@amlogic.com>
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
- <20261218-meson-rdma-v1-4-274311e2dcf7@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFF30112736;
+	Fri, 18 Dec 2026 08:29:10 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012005.outbound.protection.outlook.com
+ [40.107.200.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8953610EB60;
+ Fri, 18 Dec 2026 08:29:04 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JLh7rZ+28RK7ZaJGMFrUiaA7Juj+clVViNIyYrQPZkplr8Smoam+SZYgmA4xRswaBibtcdeUEiYathn7Wf2iT7O3B7SA5cl5VXIfG8ESKHv2OaUSIFCxVTv/NtUMtcaJDSpEV55NgTS81jGvIbY18uOhoI4RKbsXT17GwRId6KRia0Ph3GfCDIXtK3UXTlI+PEibKuNWCwkOb9rH0PwuEueUl/MSVzatRjnOaTWgmqVZfUIWEDHbGCbYYV75aV5pNhQWub4uNC1vAdmVUeJUZVylrAn+CMp4AJwmcXQJg9yPlowtM1l9DNuNxjPPLU+29NPP6mmREL+DK4tHHuKz1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EgKLRDo43AlLrkuGuJOrjbMGrlnRgIXDLISAmk2SljY=;
+ b=e5KpsUX3NF+WMc4K9LKLPmjn4js5sHB4xH3blSXX83vCWzPa0Hr4XbIT5Z/7alDdxD8uBuRFWoAaV5KoStwAYT4dhGfY8DqG6ubfESPhX6s0PP3ZI7o3epx6jgAmw/XVUlTm3ewA3LU5t7dMAWKsIc3gwiR+fd8Ava0JwTuCpV50vdqYerGd7+nH/Xv12bc8N3PVx9KpI0Ju4i/DKcsf8TtI3rXcCDtHeXh29Kb/a1wCu92n7k3kS1BQRDOuSZEg8JLye3gjm55lBD9DpDaosb5cmBvTMdOd2qOhNSQkXK5hESQ+EUIjy6rbi0Lbg++GkasqEPizZugTPn5zgh6vfA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EgKLRDo43AlLrkuGuJOrjbMGrlnRgIXDLISAmk2SljY=;
+ b=E+nCxeW6yTBKCD9ihfnrWM2oQ49z49lnbUYPt28svGfEe32EOfsq+kJ93ovFcI/8i+QQhmowDbz8E8pQy5XMdFqI0F8V2EU3uwljDmQMxj9N6Vjrq92B7vThVOcSX76VoqAcfTeo+QFn1PrcEz/p4dZmMaqjLZ4iGLjTruqCdXs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SN7PR12MB7225.namprd12.prod.outlook.com (2603:10b6:806:2a8::12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 08:29:01 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 08:29:01 +0000
+Message-ID: <ee0c099f-a75b-4a78-b3d1-28559e64b957@amd.com>
+Date: Fri, 18 Dec 2026 09:28:57 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdgpu: keep GTT-fallback per-VM BOs on evicted list
+To: Kyle Bowers <kyle@eski.dev>, Alex Deucher <alexander.deucher@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261217-amdgpu-vm-gtt-fallback-v1-1-14dad87f7155@eski.dev>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261217-amdgpu-vm-gtt-fallback-v1-1-14dad87f7155@eski.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0443.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c6::17) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:23:04 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SN7PR12MB7225:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8616c95f-b4b6-447f-e6b8-08df5ce0f7c2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|23010399003|11063799006|56012099006|3023799007|22082099003|18002099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261009221227099003|261026121527099003|261022113327099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: MqQU+aguXyw/FJrtzt1zFJNfYqmkoV/DrwtwQv5iGP6gT55VANkNww1C5hjxiAyz01Nz9Z/sThAoVRmzeedyY+zUzrXpvnr5m8lS7IODG4tYUV3Y9jd8UHRW9QcyApCVDkMJiaLnXj2Ft8Twkf1JeZtcdfdgZ3eqqsacNR7NvE9p7wcMxMKa2mtKNjphVRWMt7CwGuDZJ+tmT/4yLJdHsmUGSUBfkoWzAauv2EG8/SiUnif4d/skmZ5YkItfsNvdzgtOFxjviVSJ12a52Ga1/oQnUy+0fq1wcWWg8sCJFxKlzcR1XWYfMtqjA4QOhJjP/8bcbW2mHOqZKNfVEVOn9R3oI5u9i/MkVWxAYZuxvQky2JjjEEckH59Z4bJKVIyRkDJhid0cYX9+mvm/NgHdfLhqOzkyfuh9NsfqRsIXKiV5cbBhLgsHO/BRmjjnRSCpo7MFLAL3ANAaeTPhy2mL5FS8G8xcVsuS+ksPnSNECItxmHTmIUV4a040l7T143DleWnOjR/omXBrslwnSNUvNuwl3vJhF1gfBhIGia0PAQHdqQhVmk6DDC67GAivONHtOJdPTqnJZbKKNCvCmMZPYpLvIsKljJ5DXwXqk92QAFYkIOLqKHof5dYYi05TnZD03+VVAYMYBX0gTroTkhz5Lh7tluk9Lfy2TDFe6c6T5lE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(11063799006)(56012099006)(3023799007)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261009221227099003)(261026121527099003)(261022113327099003)(261009223027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UUN2ZnNXdWd3SVNYZVdFVDNUYUhuaFRXNmFmOWxBeUFBOXd2Ym1mUTBLNm1U?=
+ =?utf-8?B?SitENWxQQ1JoMUpBZEFZbk40K0Ryd3dCSTNxemlJZFpkYjczVUJBTkRvbnJX?=
+ =?utf-8?B?ZEFaWWU1V0xHZ0UxOU9kWXduZGhrM0gwL3lObXVPM05HVHhHSzFvZ0U4WmRH?=
+ =?utf-8?B?d2srcXhJOC9PNHFqVGVCeGZmZ2o1OFFjZHE2eU1MeDhzVFBRL0NTeGVqY2lD?=
+ =?utf-8?B?Q2dXRTM0Nm5NWFEycXRqc01zZHRWdElieEZobWVLSG9mc1hPVnNLOVJzL1RM?=
+ =?utf-8?B?ZUl2UElQYVVxa1lzZkFLMnFDTWFJcCtvVDR6RFgrNXA0NEhseE91TWtlUEUx?=
+ =?utf-8?B?RDRXZ1dsTWJ3RmF3T2xJcTQ4TFpuaHlFbmtORldlQzI4MUUvS0hYc0xQeHJw?=
+ =?utf-8?B?UUdBWXUyYnpQcDRBOC9BT3YwaTU1RVFCd2pUbUJ0Tmd3QXNtMlFNaWdGS2RZ?=
+ =?utf-8?B?UHF5K3NTR2s5T1R2Y1JJaDhUeEIrODVmWm1KZStIMHFMeHIvSDY2Rnluam9x?=
+ =?utf-8?B?NHdqeTFlcDVWL3RXSS91dTNQemdSWVVZaVdlWTYvYkN1eHZkM0YvTTJUYm9O?=
+ =?utf-8?B?M2NaSG40bk9IcUx5b1VYREVxSG90K2crNERYTDhVWXB1M0NmS0p5a1l3bjQ2?=
+ =?utf-8?B?Yk5zeW04bTk1T2VtblBsc3hSR1Z2OUswaXJqaHFkMmVFT0tJNVUra0FIR0ZJ?=
+ =?utf-8?B?bHkzTlIvdHJWK05uQUVkbnlXTksvR3BBYkE0cTBhRXRmSUQ4TWZYQVlrdkx1?=
+ =?utf-8?B?WnJWQTd2NG8wRUNEU3pJbDNpV0hmcXhGcGdud2xqQlJ2ZUdPczlkZXRpYUZ2?=
+ =?utf-8?B?QTFrVDFzRjR0eURRaWJ2bC8vWE12R1R5MEt5VllCb2FWUXJvVVlOVWpDSE1a?=
+ =?utf-8?B?WWg0ZTc5cG5sMXFDQTVVSTkxL2lBbUdPY2ZLTmhSOUJuRGw2K0hUQ25mekE0?=
+ =?utf-8?B?WG1mNk1SWE8xTmtaTXpBN3dySjM1bTM2Rm8xOVNEaDhnbU43a2g3V3h0emp2?=
+ =?utf-8?B?aENqL2ZTd290eHdPcFVERnRRTVpmZnVSQTFsSG85bWp0aHBhYVR3RWd5RXds?=
+ =?utf-8?B?WjBYMkhwb2NnaFl4dGFheXE4VmdPZDNYNjF0bTZPOVR4NG1UeDVEUXRRYWky?=
+ =?utf-8?B?RlY3K1FDMnlLVld6REx1aXA2QWR6bTJGcjJMMFU2RWhrcTFoUlFrQkRuN3ht?=
+ =?utf-8?B?QnNJSlFiNUJvWmZWMngwUVFmSmhWanJpZUtkTzRpM0M5ZHdhVjdwZm9vKzl6?=
+ =?utf-8?B?dGtiZG5VUllVWTl3eThGeXgyT1k2T3B2OXZseklsNWZpaDhaM2U3Vk1RM2NM?=
+ =?utf-8?B?M0FQR2VpUmNNK3ROVlhwcTBhRkpDcDBCR0FXRkFFS3VYd3dabWRFaUtDczdi?=
+ =?utf-8?B?clFqcWtkNzhrYkJNanVidXIxT1hObzF0V1lPY3pFcFArMGJVS05hRnlHNTR0?=
+ =?utf-8?B?VzRaYmZxMGp0OENxdHZPUjJPR2cxdDA4clZuVFFRd09FbDFCWFNGLzQyakla?=
+ =?utf-8?B?aVlWbEV6SEtxZnRkV0g2bmFQRkw3bmt5eFpBVFlLNy9kOHRCcnM5KzBMZzFk?=
+ =?utf-8?B?OVZGZm9WQld1Ukk2aVROOUFTRkFRSkpnVTVScEROSEdHaGNaYXU0RzJBLzRN?=
+ =?utf-8?B?UUNXTDB5NjErUTFDMG8yRzRmVTEzY3c5eEcrNk9YZSs1KzhtZ3lqRFJpTXhN?=
+ =?utf-8?B?Smg2b25WVzZody96NjgwL2p0NUN4bWkxZGRhYmhvN2lNWDZqZUxPTnhIVm5M?=
+ =?utf-8?B?ellWSWJFRWVMWnJ2WGZseGI3T0ZOc25SeThHY251WDdDVnIwQ3JFU2owekYx?=
+ =?utf-8?B?bGxHTytZTnFERjRoMUdOa1g3d0thOEZCdjhxeU5uWUtiMkFMcFVHNWFUbU9Y?=
+ =?utf-8?B?SUlFZkFVNmx2VEtvRXZ6UEpnMmVOOEZNcEVoV3RIREdESDlHQ1ZvOHR6QXJ2?=
+ =?utf-8?B?ZE1SUFhWMDJpdGllTTlBYnlkSncxOWN1RzhmaVRCMHJkNEVtYVBuVnZCYVRu?=
+ =?utf-8?B?VXNWT0l4RTlVYjF2Wmk1QUg2eVN6am1udER4bFpYTklCSEZhdWM5MFFodUho?=
+ =?utf-8?B?eDMxZDMrdi8yZm1FK0FCdDRhSXR6SnFGQ2J1V0xzdWpJalNmb3gxMnh3Y1Vo?=
+ =?utf-8?B?d1ZPbkEvUzNPMU90MEpLKzB3Y2xZOUxQQ0FyZnZCdlNxZ29rUVROaW8rUkNn?=
+ =?utf-8?B?NDAwTFIxUkpRclVYb3ZjUlVvUC96RnZnSm1lWXNpeDZKNXdvcVpqbVZmQ2xC?=
+ =?utf-8?B?aTFGUkcyV0U5YURwLzAyY3F5d0YwZGIvb1ZOZkZ5YXFrTnlncUZ0alpLb3RM?=
+ =?utf-8?Q?NoBIqtJViw92DULct0?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8616c95f-b4b6-447f-e6b8-08df5ce0f7c2
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:29:01.1237 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NCIZ9cH07zRbS/OKKURwlrZjv5bDyXZgHS5SCrzRitq/30tLDfsltnCIP58VyGI9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7225
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,273 +130,132 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/meson: meson_rdma_channel_config() writes trigger indices
-  as bitmasks
-- [Medium] drm/meson: meson_rdma_channel_config() leaves stale channel
-  IRQ pending
-- [Medium] drm/meson: TOCTOU race in meson_rdma_irq() aborts newly armed
-  transfers
-- [Medium] drm/meson: meson_rdma_channel_stop() fails to quiesce
-  in-flight DMA
-- [Medium] drm/meson: UAF of channel in meson_rdma_irq() during channel
-  unregister
-- [Medium] drm/meson: meson_rdma_channel_register() destroys
-  uninitialized xarray
-- [Medium] drm/meson: HARDIRQ-safe to unsafe lock inversion on
-  buf->reg_map.xa_lock
-- [Low] drm/meson: missing release/acquire ordering on channels[id]
-  publication
---
+On 12/17/26 17:56, Kyle Bowers wrote:
+> On discrete GPUs, GTT is only a fallback for VRAM|GTT BOs. New
+> allocations may spill to GTT under VRAM pressure, while existing BOs
+> mark GTT with TTM_PL_FLAG_FALLBACK in amdgpu_bo_placement_from_domain()
+> so later validations move them back to VRAM.
+> 
+> amdgpu_vm_bo_base_init() and amdgpu_vm_bo_update() test
+> bo->preferred_domains against amdgpu_mem_type_to_domain() of the current
+> resource, which is non-zero for a VRAM|GTT BO residing in GTT. For
+> per-VM BOs (AMDGPU_GEM_CREATE_VM_ALWAYS_VALID), that places the BO on
+> vm->always_valid.needs_update at init and vm->always_valid.idle after
+> page-table updates instead of vm->always_valid.evicted. Because per-VM
+> BOs are omitted from submission BO lists and are only re-validated from
+> vm->always_valid.evicted by amdgpu_vm_validate(), they stay in GTT until
+> the process exits.
+> 
+> Add amdgpu_vm_bo_in_preferred_domain() to treat GTT as a fallback when
+> VRAM is also preferred on discrete GPUs, keeping GTT-resident VRAM|GTT
+> per-VM BOs on vm->always_valid.evicted until they can move to VRAM.
 
-commit f0ddb5b29225c33096c58c2e1619efce61ed71d8
-Author: Ao Xu <ao.xu@amlogic.com>
+Always valid BOs intentionally doesn't move back to VRAM because that causes to much overhead on each CS when there is VRAM pressure.
 
-drm/meson: Add RDMA channel hardware configuration
+So that here is not a bug but completely intentional behavior.
 
-This commit adds channel group register descriptions and hardware
-configuration helpers for individual Meson RDMA channels, along with
-APIs to arm and stop channel transfers.
+Regards,
+Christian.
 
-> diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/m=
-eson_rdma.c
-> index 1227ea4dc7ef4..915971659333b 100644
-> --- a/drivers/gpu/drm/meson/meson_rdma.c
-> +++ b/drivers/gpu/drm/meson/meson_rdma.c
-> @@ -72,8 +72,72 @@ struct meson_rdma_dev {
-[ ... ]
-> +static void meson_rdma_channel_stop_locked(struct meson_rdma_channel *ch=
-);
-> +
->  static void meson_rdma_buf_reset(struct meson_rdma_buf *buf)
-
-[Severity: Medium]
-In commit "drm/meson: Add RDMA register buffer management", does calling
-meson_rdma_buf_reset() under ch->lock create a hardirq lock inversion on
-buf->reg_map.xa_lock?
-
-meson_rdma_irq() acquires ch->lock in hardirq context, while
-meson_rdma_start() calls meson_rdma_buf_reset() -> xa_destroy() under
-ch->lock, establishing ch->lock -> buf->reg_map.xa_lock.  Meanwhile
-meson_rdma_append_register() calls xa_store(), which takes xa_lock with
-IRQs enabled.
-
-Once a channel cycles through a buffer swap, lockdep will report an
-inconsistent {IN-HARDIRQ-W} -> {HARDIRQ-ON-W} usage, and any IRQ-context
-caller of meson_rdma_start() (such as done_cb) can self-deadlock against
-an interrupted xa_store().  Either move meson_rdma_buf_reset() outside
-ch->lock, or initialize reg_map with XA_FLAGS_LOCK_IRQ and update it via
-xa_lock_irqsave() and __xa_store().
-
-[ ... ]
-
-> @@ -347,6 +411,9 @@ int meson_rdma_manager_init(struct meson_drm *priv)
->  		return ret;
->  	rdma_dev->irq =3D ret;
-> =20
-> +	rdma_dev->groups =3D rdma_groups;
-> +	rdma_dev->num_groups =3D ARRAY_SIZE(rdma_groups);
-
-[Severity: Medium]
-In commit "drm/meson: Add RDMA channel management", can
-meson_rdma_channel_register() call xa_destroy() on an uninitialized
-xarray if the first dma_alloc_coherent() fails?
-
-xa_init(&ch->buf[i].reg_map) runs inside the allocation loop, so a
-failure on i =3D=3D 0 jumps to err: before ch->buf[1].reg_map is initialize=
-d,
-and the error loop calls xa_destroy() on all RDMA_BUFFER_NUM entries.
-Because xa_destroy() locks xa->xa_lock, this triggers spinlock debug and
-lockdep errors (and can corrupt state on PREEMPT_RT).  Initializing all
-reg_map xarrays before the allocation loop, or only destroying entries
-that were initialized, avoids this.
-
-[Severity: Low]
-In commit "drm/meson: Add RDMA channel management", does
-meson_rdma_channel_register() need release/acquire ordering when
-publishing rdma_dev->channels[id]?
-
-meson_rdma_manager_init() registers meson_rdma_irq() before channels are
-allocated, and meson_rdma_channel_register() writes
-rdma_dev->channels[id] =3D ch with a plain store while meson_rdma_irq()
-reads it without synchronization before taking ch->lock.  On weakly
-ordered ARM64 SoCs, the IRQ handler could observe ch before ch->lock,
-ch->id, and ch->rdma_dev are visible; pairing smp_store_release() with
-smp_load_acquire() prevents that.
-
-[ ... ]
-
-> @@ -379,8 +446,180 @@ void meson_rdma_manager_remove(struct meson_drm *pr=
-iv)
->  	priv->rdma_dev =3D NULL;
+> 
+> Fixes: 216c1282dde3 ("drm/amdgpu: use GTT only as fallback for VRAM|GTT")
+> Signed-off-by: Kyle Bowers <kyle@eski.dev>
+> ---
+> Per Documentation/process/generated-content.rst, diagnosis, this patch,
+> and a standalone Vulkan reproducer were developed with local open-weight
+> models and an LLM coding assistant. The resulting patch was reviewed and
+> tested on Radeon AI PRO R9700 (gfx1201, Linux 7.0, Mesa RADV).
+> 
+> Testing used two 256 MiB RADV device-local, host-visible buffers
+> (VRAM|GTT with AMDGPU_GEM_CREATE_VM_ALWAYS_VALID) under 31.7 GiB of
+> competing VRAM load across allocation-time GTT spill, runtime-PM
+> suspend/resume, and manual VRAM eviction via debugfs amdgpu_evict_vram.
+> Without this patch, debugfs amdgpu_vm_info listed both GTT-resident BOs
+> under Idle BOs, freeing VRAM moved 0 bytes on subsequent submissions,
+> and vkCmdCopyBuffer device-copy throughput stayed at 25.6 GB/s. With
+> this patch, both BOs remained under Evicted BOs while in GTT (0 bytes
+> moved across 10 submissions while VRAM stayed full), migrated 512 MiB to
+> VRAM on the first submission after freeing VRAM (restoring 598 GB/s
+> device-copy throughput), and then moved to Idle BOs.
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 34 +++++++++++++++++++++++++++++-----
+>  1 file changed, 29 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> index 592a018598ba..0321b00a71e3 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> @@ -389,6 +389,33 @@ void amdgpu_vm_update_stats(struct amdgpu_vm_bo_base *base,
+>         spin_unlock(&vm->stats_lock);
 >  }
-
-[Severity: Medium]
-In commit "drm/meson: Add RDMA channel management", can meson_rdma_irq()
-hit a use-after-free on ch during meson_rdma_channel_unregister()?
-
-meson_rdma_manager_remove() unregisters all channels before
-devm_free_irq(), so the shared IRQ handler remains active while
-meson_rdma_channel_unregister() runs synchronize_irq() before clearing
-rdma_dev->channels[ch->id]:
-
-CPU0                              CPU1
-meson_rdma_channel_unregister()
-  meson_rdma_channel_stop(ch)
-  synchronize_irq(rdma_dev->irq)
-                                  meson_rdma_irq()
-                                    ch =3D rdma->channels[id]
-  rdma_dev->channels[ch->id] =3D NULL
-  kfree(ch)
-                                    spin_lock_irqsave(&ch->lock, ...)
-                                      <-- use-after-free
-
-Unpublishing rdma_dev->channels[ch->id] before synchronize_irq() ensures
-no IRQ handler still holds ch when it is freed.
-
-[ ... ]
-
-> +int meson_rdma_channel_config(struct meson_rdma_channel *ch,
-> +			      enum meson_rdma_trigger_type trig,
-> +			      bool write, bool addr_type)
+> 
+> +/**
+> + * amdgpu_vm_bo_in_preferred_domain - check if BO is in a preferred domain
+> + * @bo: BO to check
+> + *
+> + * On discrete GPUs, GTT is only a fallback when VRAM is also preferred
+> + * (see amdgpu_bo_placement_from_domain()), so a GTT-resident VRAM|GTT BO
+> + * is not in a preferred domain.
+> + *
+> + * Return: true if @bo is in a preferred domain, false otherwise.
+> + */
+> +static bool amdgpu_vm_bo_in_preferred_domain(struct amdgpu_bo *bo)
 > +{
-> +	struct meson_rdma_dev *rdma_dev =3D ch->rdma_dev;
-> +	struct meson_rdma_buf *buf;
-> +	unsigned long flags, reg_flags;
-> +	int ret =3D 0;
+> +       struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
+> +       u32 domain;
 > +
-> +	spin_lock_irqsave(&ch->lock, flags);
-> +	if (ch->state !=3D RDMA_PENDING) {
-> +		ret =3D -EBUSY;
-> +		goto unlock;
-> +	}
+> +       if (!bo->tbo.resource)
+> +               return false;
 > +
-> +	buf =3D &ch->buf[ch->pending];
-> +	if (!buf->write_ptr) {
-> +		ret =3D -EINVAL;
-> +		goto unlock;
-> +	}
+> +       domain = amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type);
+> +       if (!(adev->flags & AMD_IS_APU) &&
+> +           (bo->preferred_domains & AMDGPU_GEM_DOMAIN_VRAM) &&
+> +           domain == AMDGPU_GEM_DOMAIN_GTT)
+> +               return false;
 > +
-> +	/* Make coherent DMA descriptor stores visible before arming RDMA. */
-> +	dma_wmb();
-> +
-> +	spin_lock_irqsave(&rdma_dev->reg_lock, reg_flags);
-> +	meson_rdma_set_trigger(rdma_dev, ch, RDMA_ACCESS_TRIGGER_STOP);
-> +	meson_rdma_set_rw(rdma_dev, ch, write);
-> +	meson_rdma_set_addr_type(rdma_dev, ch, addr_type);
-> +	meson_rdma_set_addr_reg(rdma_dev, ch, buf);
-
-[Severity: Medium]
-Should meson_rdma_channel_config() also clear any stale pending IRQ bit
-for ch in RDMA_CTRL before arming the new transfer?
-
-If a previously stopped transfer finished in hardware and latched its
-status bit in RDMA_STATUS before meson_rdma_irq() ran, leaving
-BIT(24 + ch->id) pending lets meson_rdma_irq() immediately abort the
-newly armed transfer, reset ch->state to RDMA_IDLE, and spuriously call
-done_cb().
-
-> +
-> +	/* Publish buffer ownership and state before hardware can complete. */
-> +	swap(ch->active, ch->pending);
-> +	ch->state =3D RDMA_RUNNING;
-> +	meson_rdma_set_trigger(rdma_dev, ch, trig);
-> +	spin_unlock_irqrestore(&rdma_dev->reg_lock, reg_flags);
-> +
-> +unlock:
-> +	spin_unlock_irqrestore(&ch->lock, flags);
-> +	return ret;
+> +       return (bo->preferred_domains & domain) != 0;
 > +}
-
-[Severity: High]
-Does this pass an enum index where meson_rdma_set_trigger() expects a
-hardware trigger bitmask?
-
-In meson_registers.h, the 8-bit trigger field uses a one-hot mask
-(RDMA_ACCESS_TRIGGER_STOP is 0, RDMA_ACCESS_TRIGGER_VSYNC is 1,
-RDMA_ACCESS_TRIGGER_LINE is 32), whereas enum meson_rdma_trigger_type
-defines sequential indices 0..7 starting with
-MESON_RDMA_TRIGGER_VIU1_VSYNC =3D 0.  Passing MESON_RDMA_TRIGGER_VIU1_VSYNC
-writes 0 (STOP) after setting ch->state =3D RDMA_RUNNING, permanently
-wedging the channel so it never completes and later meson_rdma_start()
-calls fail with -EBUSY.
-
-Either encode the hardware bitmasks directly in
-enum meson_rdma_trigger_type, or validate that trig is in 0..7 and pass
-BIT(trig) to meson_rdma_set_trigger().
-
 > +
-> +static void meson_rdma_channel_stop_locked(struct meson_rdma_channel *ch)
-> +{
-> +	struct meson_rdma_dev *rdma_dev =3D ch->rdma_dev;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&rdma_dev->reg_lock, flags);
-> +	meson_rdma_set_trigger(rdma_dev, ch, RDMA_ACCESS_TRIGGER_STOP);
-> +	writel_bits_relaxed(BIT(24 + ch->id), BIT(24 + ch->id),
-> +			    rdma_dev->base + _REG(RDMA_CTRL));
-> +	spin_unlock_irqrestore(&rdma_dev->reg_lock, flags);
-> +}
+>  /**
+>   * amdgpu_vm_bo_base_init - Adds bo to the list of bos associated with the vm
+>   *
+> @@ -430,8 +457,7 @@ void amdgpu_vm_bo_base_init(struct amdgpu_vm_bo_base *base,
+>          * When a per VM isn't in the desired domain put it into the evicted
+>          * state to make sure that it gets validated on the next best occasion.
+>          */
+> -       if (bo->preferred_domains &
+> -           amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type))
+> +       if (amdgpu_vm_bo_in_preferred_domain(bo))
+>                 amdgpu_vm_bo_needs_update(base);
+>         else
+>                 amdgpu_vm_bo_evicted(base);
+> @@ -1459,9 +1485,7 @@ int amdgpu_vm_bo_update(struct amdgpu_device *adev, struct amdgpu_bo_va *bo_va,
+>          * next command submission.
+>          */
+>         if (amdgpu_vm_is_bo_always_valid(vm, bo)) {
+> -               if (bo->tbo.resource &&
+> -                   !(bo->preferred_domains &
+> -                     amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type)))
+> +               if (bo->tbo.resource && !amdgpu_vm_bo_in_preferred_domain(bo))
+>                         amdgpu_vm_bo_evicted(&bo_va->base);
+>                 else
+>                         amdgpu_vm_bo_idle(&bo_va->base);
+> 
+> ---
+> base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+> change-id: 20261217-amdgpu-vm-gtt-fallback-f24bca9bd7aa
+> 
+> Best regards,
+> --
+> Kyle Bowers <kyle@eski.dev>
+> 
 
-[Severity: Medium]
-Does meson_rdma_channel_stop_locked() fail to wait for an already-started
-RDMA DMA burst to finish?
-
-Writing RDMA_ACCESS_TRIGGER_STOP only prevents future triggers from
-starting a transfer, and meson_rdma_channel_stop() returns immediately
-with ch->state =3D RDMA_IDLE.  When meson_rdma_channel_unregister() then
-calls synchronize_irq() and dma_free_coherent(), an in-flight AHB DMA
-burst can still access ch->buf[ch->active].dma_addr, causing a DMA
-use-after-free; when that burst later finishes, meson_rdma_irq() also
-skips clearing BIT(24 + id) because rdma_dev->channels[ch->id] is already
-NULL.
-
-> +
->  void meson_rdma_channel_stop(struct meson_rdma_channel *ch)
->  {
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&ch->lock, flags);
-> +	meson_rdma_channel_stop_locked(ch);
-> +	ch->state =3D RDMA_IDLE;
-> +	spin_unlock_irqrestore(&ch->lock, flags);
->  }
-
-[Severity: Medium]
-Can a delayed meson_rdma_irq() abort a newly armed transfer because
-RDMA_STATUS is read outside ch->lock?
-
-CPU0                              CPU1
-                                  meson_rdma_irq()
-                                    status =3D readl(RDMA_STATUS)
-                                    /* bit for ch->id set from xfer 1 */
-meson_rdma_channel_stop(ch)
-meson_rdma_start(ch)
-...
-meson_rdma_channel_config(ch, ...)
-  ch->state =3D RDMA_RUNNING
-  meson_rdma_set_trigger(...)
-                                    spin_lock_irqsave(&ch->lock, ...)
-                                    meson_rdma_channel_stop_locked(ch)
-                                      <-- aborts xfer 2
-                                    ch->state =3D RDMA_IDLE
-                                    done_cb(cb_data)
-
-Because meson_rdma_irq() never re-checks RDMA_STATUS under ch->lock and
-rdma_dev->reg_lock, it acts on the stale snapshot, drops transfer 2, and
-spuriously invokes done_cb().  Re-checking the channel's status bit under
-lock (or tracking a transfer generation counter) would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-rdma=
--v1-0-274311e2dcf7@amlogic.com?part=3D4
