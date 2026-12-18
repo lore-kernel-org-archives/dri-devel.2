@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819BC606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0181B606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdLZqko
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqx61Kqn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C174F11348A;
-	Fri, 18 Dec 2026 09:02:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B0895112967
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:02:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E5F6112967;
+	Fri, 18 Dec 2026 09:02:37 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 29039112F47
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 09:02:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9880E44147;
- Fri, 18 Dec 2026 09:02:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008901F000DA;
- Fri, 18 Dec 2026 09:02:10 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A028261367;
+ Fri, 18 Dec 2026 09:02:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21B71F008B4;
+ Fri, 18 Dec 2026 09:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797584531;
- bh=I8Oo6IA0SUHQqHhM5EGcqSNWakct0n8wRPXLMR2ownw=;
+ s=k20260515; t=1797584528;
+ bh=6gVoXYkca4lTnRqhgNMN2XR6JBEGnqklfLrUTk1kWsk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=UmdLZqko+BYh9ppjgbBJMlBJkHr7rycwB9xKuCdW8JXfguG8Yltuo+VOrrLuV7uDu
- v+a5x8jqbNrpRFIsXwlcaizB6KNx3SPigfdi9qn4RlxfJ/nP/+K7I9HeS26xOgJsDk
- oLKyW1KO50dKHEXcZAYn3IA3X6wpzDOUT5Gv4THV8soTjNKV8VogWIFWWV1HbUSJsn
- Xt7iaeYUhc/z8FmNMGu7SHnRMF4LzzO75qZRSg8B0xr7v05nKPNzUjnqVzFWm5eFPY
- 2dXso9DPjua0Yen5Hzk9qBpr33O1bFf6CIZItX9+5TWRNiUfCWqzveRivjtzOIHJ30
- KSfADBcMufVmw==
+ b=kqx61KqniNUisoQ7/T7tR+BVtXC9mOmRvVdKS+RJZBgE8WrIq9Na856gG6XXvg164
+ ZiClDnLvOsVSZ6iHXz9wdaQxBfoZYfoIwiKm9k3uUgEufhi7jk+SQ5TX1yJWk4HraR
+ 5yQ3AmX6qNAumti3uxSu3FURBjqeKuJIJrBXf4u91pafPaWqjtAZ90EaEGxi7PrZGx
+ 2jfJsL1A4LA+1p4UzEaBZvZNQl1+kbY5Vy2qmSiilW9pmLYqkrjS+3wjNtgVZrgCuB
+ SikWdQkQlbNWGWfwq5rOUoGLvQUWIxta9/yg2KGc0ZOGOuILxfG+CJT6RUoFeV9j7H
+ zanz3Yv1uZb9w==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 10:01:41 +0100
-Subject: [PATCH v15 9/9] drm/vkms: Add driver-specific plane property for
- testing
+Date: Fri, 18 Dec 2026 10:01:40 +0100
+Subject: [PATCH v15 8/9] drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-reset-state-flag-v15-9-3e176d137240@kernel.org>
+Message-Id: <20261218-drm-reset-state-flag-v15-8-3e176d137240@kernel.org>
 References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 In-Reply-To: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -52,15 +51,14 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
  Victoria Brekenfeld <victoria@system76.com>, 
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Oarora Etimis <oaroraetimis@gmail.com>
+ linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6691; i=mripard@kernel.org;
- h=from:subject:message-id; bh=7IrYpX0emiz8TfjAVaU8Rh/JzDFdGNdXYFINrcRZKU8=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34qfhHZn+WqyLOW6NW9tQtz8z51zJ7/5N+HDw6ayf
- YJPVD8odkxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJSMsy1tedLVm+4h0HxzM7
- Ru0DghN/J2SaMNjsEbKbdWznw7j0QzKaqy8X8HVIzH/lxHv/UsX+S4z1YZd/OfT+WlZ5/oq0jdM
- idgW79+9/pXYaxCxq5f4rXBi5vZZxmfaigoaqdXv01jqVSDwCAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9390; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=JxLWmA7Q6zcKOg+z9VmpGdZ6sLhed9f4Dzz7lSGP4h4=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34rd7xyb96k9cXXjvWdVMT0mWTmf5O/F6R4JnNAW2
+ m3H/ORax1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZhItBpjw6WbK1xn3JlR/vjy
+ FJn7V/LXd3J/D5Y4zbX872SlkufTzIxtzoUvuzm7KNFfyvbIpks/RRlr5Y782cjJkJy9Y+fsulP
+ Z7TpzjctsD4dOdPHMvhEQXsq3ezP7trUSWp+1mv7Zqj2b+zgFAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -81,195 +79,269 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DRM_MODE_ATOMIC_RESET flag allows userspace to reset all object
-states to their defaults before applying new property values. Testing
-that this mechanism works correctly requires a property that the test
-can set to a non-default value and then verify is properly reset.
+From: Sebastian Wick <sebastian.wick@redhat.com>
 
-Using a standard property for this is problematic: compositors like
-Mutter enumerate and track all known properties, making it difficult
-to isolate the reset behavior from the compositor's own property
-management.
+Userspace currently has no atomic way to reset all KMS object states
+to their defaults. To bring a display pipeline to a known state, a
+compositor must explicitly set every property on every object, which
+requires tracking which properties exist and what their defaults are.
 
-Add a "vkms-test-do-not-use-in-prod" range property to vkms planes.
-The property is stored in vkms_plane_state, duplicated across state
-copies, and initialized from its registered default in
-atomic_create_state via drm_object_property_get_default_value().
+Introduce DRM_MODE_ATOMIC_RESET (0x0800) which, when passed to the
+atomic ioctl, fills the commit with default states for all KMS
+objects before applying the properties supplied in the request.
+Properties not explicitly included in the commit remain at their
+defaults (CRTCs inactive, planes disabled, connectors unbound, and
+so on).
 
-Reviewed-by: Daniel Stone <daniels@collabora.com>
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+The flag cannot be combined with DRM_MODE_PAGE_FLIP_ASYNC, since a
+full state reset is incompatible with an async flip.
+
+Since the commit contains every CRTC of the device or lease, including
+the ones that are disabled before and after it, no page flip event is
+attached to those: they can't report a flip, and drm_atomic_crtc_check()
+would reject the whole commit. Such a CRTC doesn't count towards the
+CRTCs that can signal either, so a commit that leaves them all disabled
+while asking for an event is still rejected instead of waiting for an
+event that would never come.
+
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Signed-off-by: Sebastian Wick <sebastian.wick@redhat.com>
+Co-developed-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/vkms/vkms_drv.h   |  3 ++
- drivers/gpu/drm/vkms/vkms_plane.c | 63 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 64 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/drm_atomic.c      |  3 +++
+ drivers/gpu/drm/drm_atomic_uapi.c | 44 ++++++++++++++++++++++++++++++++++++---
+ drivers/gpu/drm/drm_ioctl.c       |  5 +++++
+ include/uapi/drm/drm.h            | 10 +++++++++
+ include/uapi/drm/drm_mode.h       | 22 +++++++++++++++++++-
+ 5 files changed, 80 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 2df905159abd..60581ffda477 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -144,20 +144,23 @@ struct conversion_matrix {
-  * @base: base plane state
-  * @frame_info: data required for composing computation
-  * @pixel_read_line: function to read a pixel line in this plane. The creator of a
-  *		     struct vkms_plane_state must ensure that this pointer is valid
-  * @conversion_matrix: matrix used for yuv formats to convert to rgb
-+ * @vkms_test_do_not_use_value: driver-specific property for testing only
+diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+index d2a3c4104960..7f6905787e06 100644
+--- a/drivers/gpu/drm/drm_atomic.c
++++ b/drivers/gpu/drm/drm_atomic.c
+@@ -1683,10 +1683,13 @@ EXPORT_SYMBOL(drm_atomic_get_new_bridge_state);
+  * the current state.
+  *
+  * Color operations are not checked because they always use
+  * drm_atomic_helper_colorop_create_state() and do not have a per-driver hook.
+  *
++ * This is used to report the %DRM_CAP_ATOMIC_RESET capability to userspace,
++ * and as a precondition in drm_atomic_commit_fill_with_defaults().
++ *
+  * Returns:
+  * True if all objects implement atomic_create_state, false otherwise.
   */
- struct vkms_plane_state {
- 	struct drm_shadow_plane_state base;
- 	struct vkms_frame_info frame_info;
- 	pixel_read_line_t pixel_read_line;
- 	struct conversion_matrix conversion_matrix;
-+	unsigned int vkms_test_do_not_use_value;
- };
- 
- struct vkms_plane {
- 	struct drm_plane base;
-+	struct drm_property *vkms_test_do_not_use_property;
- };
- 
- /**
-  * struct vkms_color_lut - Driver specific color LUT representation
-  * @x: LUT x-values, must be non-decreasing and may be non-uniformly spaced.
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index fd3d34dcf0fe..42513cb462ac 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -9,14 +9,18 @@
- #include <drm/drm_colorop.h>
- #include <drm/drm_fourcc.h>
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_print.h>
-+#include <drm/drm_property.h>
- 
- #include "vkms_drv.h"
- #include "vkms_formats.h"
- 
-+#define to_vkms_plane(target) \
-+	container_of_const(target, struct vkms_plane, base)
-+
- static const u32 vkms_formats[] = {
- 	DRM_FORMAT_ARGB8888,
- 	DRM_FORMAT_ABGR8888,
- 	DRM_FORMAT_BGRA8888,
- 	DRM_FORMAT_RGBA8888,
-@@ -52,16 +56,19 @@ static const u32 vkms_formats[] = {
- };
- 
- static struct drm_plane_state *
- vkms_plane_duplicate_state(struct drm_plane *plane)
+ bool drm_atomic_implements_create_state(struct drm_device *dev)
  {
-+	struct vkms_plane_state *old_state = to_vkms_plane_state(plane->state);
- 	struct vkms_plane_state *vkms_state;
+diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
+index 139210b093e8..cdfcc551cb5c 100644
+--- a/drivers/gpu/drm/drm_atomic_uapi.c
++++ b/drivers/gpu/drm/drm_atomic_uapi.c
+@@ -1438,24 +1438,43 @@ static int prepare_signaling(struct drm_device *dev,
+ 	if (arg->flags & DRM_MODE_ATOMIC_TEST_ONLY)
+ 		return 0;
  
- 	vkms_state = kzalloc_obj(*vkms_state);
- 	if (!vkms_state)
- 		return NULL;
+ 	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
+ 		s32 __user *fence_ptr;
++		bool page_flip_event;
  
-+	vkms_state->vkms_test_do_not_use_value = old_state->vkms_test_do_not_use_value;
+ 		fence_ptr = get_out_fence_for_crtc(crtc_state->state, crtc);
+ 
+-		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT || fence_ptr) {
++		page_flip_event = arg->flags & DRM_MODE_PAGE_FLIP_EVENT;
 +
- 	__drm_gem_duplicate_shadow_plane_state(plane, &vkms_state->base);
++		/*
++		 * A commit with the DRM_MODE_ATOMIC_RESET flag contains
++		 * every CRTC of the device or lease, even the ones that are
++		 * disabled before and after the commit. Those can't report
++		 * a page flip, and drm_atomic_crtc_check() would reject the
++		 * whole commit, so don't attach any event to them.
++		 */
++		if (page_flip_event && !fence_ptr &&
++		    (arg->flags & DRM_MODE_ATOMIC_RESET) &&
++		    !crtc_state->active) {
++			struct drm_crtc_state *old_crtc_state;
++
++			old_crtc_state = drm_atomic_get_old_crtc_state(state, crtc);
++			page_flip_event = old_crtc_state->active;
++		}
++
++		if (page_flip_event || fence_ptr) {
+ 			struct drm_pending_vblank_event *e;
  
- 	return &vkms_state->base.base;
- }
+ 			e = create_vblank_event(crtc, arg->user_data);
+ 			if (!e)
+ 				return -ENOMEM;
  
-@@ -83,28 +90,69 @@ static void vkms_plane_destroy_state(struct drm_plane *plane,
- 	kfree(vkms_state);
- }
+ 			crtc_state->event = e;
+ 		}
  
- static struct drm_plane_state *vkms_plane_create_state(struct drm_plane *plane)
- {
-+	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
- 	struct vkms_plane_state *vkms_state;
-+	u64 val;
+-		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT) {
++		if (page_flip_event) {
+ 			struct drm_pending_vblank_event *e = crtc_state->event;
  
- 	vkms_state = kzalloc_obj(*vkms_state);
- 	if (!vkms_state) {
- 		DRM_ERROR("Cannot allocate vkms_plane_state\n");
- 		return ERR_PTR(-ENOMEM);
+ 			ret = drm_event_reserve_init(dev, file_priv, &e->base,
+ 						     &e->event.base);
+ 			if (ret) {
+@@ -1492,11 +1511,12 @@ static int prepare_signaling(struct drm_device *dev,
+ 			}
+ 
+ 			crtc_state->event->base.fence = fence;
+ 		}
+ 
+-		c++;
++		if (page_flip_event)
++			c++;
  	}
  
- 	__drm_gem_shadow_plane_state_init(plane, &vkms_state->base);
+ 	for_each_new_connector_in_state(state, conn, conn_state, i) {
+ 		struct drm_out_fence_state *f;
+ 		struct dma_fence *fence;
+@@ -1669,10 +1689,17 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
+ 		drm_dbg_atomic(dev,
+ 			       "commit failed: page-flip event requested with test-only commit\n");
+ 		return -EINVAL;
+ 	}
  
-+	if (!drm_object_property_get_default_value(&plane->base,
-+						   vkms_plane->vkms_test_do_not_use_property,
-+						   &val))
-+		vkms_state->vkms_test_do_not_use_value = val;
++	if ((arg->flags & DRM_MODE_ATOMIC_RESET) &&
++	    (arg->flags & DRM_MODE_PAGE_FLIP_ASYNC)) {
++		drm_dbg_atomic(dev,
++			       "commit failed: reset cannot be combined with async flip\n");
++		return -EINVAL;
++	}
 +
- 	return &(&vkms_state->base)->base;
+ 	state = drm_atomic_commit_alloc(dev);
+ 	if (!state)
+ 		return -ENOMEM;
+ 
+ 	drm_modeset_acquire_init(&ctx, DRM_MODESET_ACQUIRE_INTERRUPTIBLE);
+@@ -1684,10 +1711,21 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
+ 	copied_objs = 0;
+ 	copied_props = 0;
+ 	fence_state = NULL;
+ 	num_fences = 0;
+ 
++	if (arg->flags & DRM_MODE_ATOMIC_RESET) {
++		if (!drm_atomic_implements_create_state(dev)) {
++			ret = -EOPNOTSUPP;
++			goto out;
++		}
++
++		ret = drm_atomic_commit_fill_with_defaults(file_priv, state);
++		if (ret)
++			goto out;
++	}
++
+ 	for (i = 0; i < arg->count_objs; i++) {
+ 		uint32_t obj_id, count_props;
+ 		struct drm_mode_object *obj;
+ 
+ 		if (get_user(obj_id, objs_ptr + copied_objs)) {
+diff --git a/drivers/gpu/drm/drm_ioctl.c b/drivers/gpu/drm/drm_ioctl.c
+index 9039a39c4324..f666a13da6bf 100644
+--- a/drivers/gpu/drm/drm_ioctl.c
++++ b/drivers/gpu/drm/drm_ioctl.c
+@@ -31,10 +31,11 @@
+ #include <linux/export.h>
+ #include <linux/nospec.h>
+ #include <linux/pci.h>
+ #include <linux/uaccess.h>
+ 
++#include <drm/drm_atomic.h>
+ #include <drm/drm_auth.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
+ #include <drm/drm_ioctl.h>
+@@ -302,10 +303,14 @@ static int drm_getcap(struct drm_device *dev, void *data, struct drm_file *file_
+ 		break;
+ 	case DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP:
+ 		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
+ 			     dev->mode_config.async_page_flip;
+ 		break;
++	case DRM_CAP_ATOMIC_RESET:
++		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
++			     drm_atomic_implements_create_state(dev);
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+ 	return 0;
  }
+diff --git a/include/uapi/drm/drm.h b/include/uapi/drm/drm.h
+index bc7ef7684099..b6e2f2edd122 100644
+--- a/include/uapi/drm/drm.h
++++ b/include/uapi/drm/drm.h
+@@ -793,10 +793,20 @@ struct drm_gem_change_handle {
+  * If set to 1, the driver supports &DRM_MODE_PAGE_FLIP_ASYNC for atomic
+  * commits.
+  */
+ #define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP	0x15
  
-+static int vkms_plane_atomic_set_property(struct drm_plane *plane,
-+					  struct drm_plane_state *state,
-+					  struct drm_property *property,
-+					  uint64_t val)
-+{
-+	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
-+	struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
++/**
++ * DRM_CAP_ATOMIC_RESET
++ *
++ * If set to 1, the driver supports the &DRM_MODE_ATOMIC_RESET flag in
++ * &DRM_IOCTL_MODE_ATOMIC commits. When supported, userspace can pass that
++ * flag to reset all KMS object states to their defaults before applying
++ * property changes.
++ */
++#define DRM_CAP_ATOMIC_RESET	0x16
 +
-+	if (property == vkms_plane->vkms_test_do_not_use_property) {
-+		vkms_state->vkms_test_do_not_use_value = val;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int vkms_plane_atomic_get_property(struct drm_plane *plane,
-+					  const struct drm_plane_state *state,
-+					  struct drm_property *property,
-+					  uint64_t *val)
-+{
-+	const struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
-+	const struct vkms_plane *vkms_plane = to_vkms_plane(plane);
-+
-+	if (property == vkms_plane->vkms_test_do_not_use_property) {
-+		*val = vkms_state->vkms_test_do_not_use_value;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
- static const struct drm_plane_funcs vkms_plane_funcs = {
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
--	.atomic_create_state = vkms_plane_create_state,
--	.atomic_duplicate_state = vkms_plane_duplicate_state,
-+	.atomic_set_property	= vkms_plane_atomic_set_property,
-+	.atomic_get_property	= vkms_plane_atomic_get_property,
-+	.atomic_create_state	= vkms_plane_create_state,
-+	.atomic_duplicate_state	= vkms_plane_duplicate_state,
- 	.atomic_destroy_state	= vkms_plane_destroy_state,
+ /* DRM_IOCTL_GET_CAP ioctl argument type */
+ struct drm_get_cap {
+ 	__u64 capability;
+ 	__u64 value;
  };
+diff --git a/include/uapi/drm/drm_mode.h b/include/uapi/drm/drm_mode.h
+index ed1a660a3dfd..ef55f75d7bd4 100644
+--- a/include/uapi/drm/drm_mode.h
++++ b/include/uapi/drm/drm_mode.h
+@@ -1326,10 +1326,29 @@ struct drm_mode_destroy_dumb {
+  * To the best of the driver's knowledge, visual artifacts are guaranteed to
+  * not appear when this flag is not set. Some sinks might display visual
+  * artifacts outside of the driver's control.
+  */
+ #define DRM_MODE_ATOMIC_ALLOW_MODESET 0x0400
++/**
++ * DRM_MODE_ATOMIC_RESET
++ *
++ * Reset all KMS object states (CRTCs, planes, connectors, color operations)
++ * to their default values before applying the properties in this commit.
++ * Properties not explicitly included in the commit will remain at their
++ * defaults (CRTCs inactive, planes disabled, connectors unbound, etc.).
++ *
++ * CRTCs that are disabled before and after the commit won't send any
++ * &DRM_MODE_PAGE_FLIP_EVENT.
++ *
++ * On a lease, only the objects part of that lease are reset. Partial
++ * pipelines aren't supported: if one of the leased planes or connectors
++ * is bound to a CRTC that isn't leased, or if a leased CRTC drives a
++ * plane or a connector that isn't, the commit fails with -EACCES.
++ *
++ * This flag cannot be combined with &DRM_MODE_PAGE_FLIP_ASYNC.
++ */
++#define DRM_MODE_ATOMIC_RESET 0x0800
  
- static void vkms_plane_atomic_update(struct drm_plane *plane,
- 				     struct drm_atomic_commit *state)
-@@ -281,10 +329,21 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 					  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
- 					  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
- 					  DRM_COLOR_YCBCR_BT601,
- 					  DRM_COLOR_YCBCR_FULL_RANGE);
+ /**
+  * DRM_MODE_ATOMIC_FLAGS
+  *
+  * Bitfield of flags accepted by the &DRM_IOCTL_MODE_ATOMIC IOCTL in
+@@ -1338,11 +1357,12 @@ struct drm_mode_destroy_dumb {
+ #define DRM_MODE_ATOMIC_FLAGS (\
+ 		DRM_MODE_PAGE_FLIP_EVENT |\
+ 		DRM_MODE_PAGE_FLIP_ASYNC |\
+ 		DRM_MODE_ATOMIC_TEST_ONLY |\
+ 		DRM_MODE_ATOMIC_NONBLOCK |\
+-		DRM_MODE_ATOMIC_ALLOW_MODESET)
++		DRM_MODE_ATOMIC_ALLOW_MODESET |\
++		DRM_MODE_ATOMIC_RESET)
  
-+	plane->vkms_test_do_not_use_property =
-+		drm_property_create_range(dev, 0,
-+					  "vkms-test-do-not-use-in-prod",
-+					  0, U32_MAX);
-+	if (!plane->vkms_test_do_not_use_property)
-+		return ERR_PTR(-ENOMEM);
-+
-+	drm_object_attach_property(&plane->base.base,
-+				   plane->vkms_test_do_not_use_property,
-+				   0);
-+
- 	if (vkms_config_plane_get_default_pipeline(plane_cfg))
- 		vkms_initialize_colorops(&plane->base);
- 
- 	return plane;
- }
+ struct drm_mode_atomic {
+ 	__u32 flags;
+ 	__u32 count_objs;
+ 	__u64 objs_ptr;
 
 -- 
 2.56.1
