@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8AC606A334
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42457606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPxLxbE3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAxgraq7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 28022113B87;
-	Fri, 18 Dec 2026 23:26:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 868F310EB94;
+	Fri, 18 Dec 2026 23:26:51 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13CD0113B87
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:26:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8120113B88
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:26:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F0DF944929;
- Fri, 18 Dec 2026 23:26:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815F51F000D9;
- Fri, 18 Dec 2026 23:26:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8F874403A3;
+ Fri, 18 Dec 2026 23:26:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21ADF1F000DA;
+ Fri, 18 Dec 2026 23:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797636393;
- bh=qhnuhbQjzhd/OnrHuCfaG/23bepTVMZX6D3soUG8+tA=;
+ s=k20260515; t=1797636405;
+ bh=z52oCxj6YJMr/6BFXwjEXtmNr+nXSUY8iKqRpHgl8Ws=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KPxLxbE3xenpipZOiHO+WVhuegOcWKFkrG0qF5kWLjRwGuVtw4XABKzgvgIcu8dsg
- FXngQT0ZLT+5GnWJGGR7q9psQubdQvavYNFvGn1V8qh61jETUc4a+5ZMIDVsv/PPGe
- UQXZslj8Hc89APHeh4+5IW1keRmNg8cGYZ84EGIt1Cf2mOn4s3AYc38DeKPdt08Ye7
- oQyzBdlktBYLHxlO/cfe30DE3LBfQgYWzV4PardK/7HGdoQjv8rFG7NKm/gZr1lmzK
- B1ra0HSMLuSVbK7eLx6iyN9vZLA1hh7Clu3lrqnE0BzwF7sIaCIH53hcXZjAdhOmpE
- 4ParE+3f9V1Vg==
-Message-ID: <sashiko-outbox-278776@kernel.org>
+ b=PAxgraq7R32w0L4zlK6VMut3mO82MdjCxxPaHe/SDvfNHA50XmjPnZQN9Y4uVVmAU
+ dL3L5klm+emFtPwaUULrQTodXscPxhVsnCkz6fnScfhEpnE7T0mYsmsXP+Rcwd3MAC
+ u2B+OBFvAxWSOSvsxx+XDUoR1R7BGP9wGoKsHhx/sEGU1RLsg8+MKukw4CoEojXQ2w
+ wJNaQ1YFWNjTVP4ayUarKjBA7XqDIQhnKpjocIEuZ6MTMYbJivZwDQxj1wlADHwwHe
+ cWP9QF6LRtq+U5MvtagVV5YqIIv5P1ZiqgS+tbz4TYIeZeqecfAIvkSrerUW1VskKQ
+ ukitpmnzkKoqA==
+Message-ID: <sashiko-outbox-278778@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 29/70] pmdomain: qcom: cpr-common: add the CPR3
- software closed loop
+Subject: Re: [PATCH v16 09/70] regulator: add a driver for the MSM8996 Kryo
+ CPU cluster LDO
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-29-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-9-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-29-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-9-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:26:33 +0000
+Date: Fri, 18 Dec 2026 23:26:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,102 +62,117 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] pmdomain: qcom: inverted BUSY poll condition in
-  cpr3_loop_request()
-- [Low] pmdomain: qcom: unconditional quot cache update in
-  cpr3_loop_set_targets()
-- [Low] pmdomain: qcom: cpr3_loop_* APIs omit locking and sleep-context
-  docs
+- [Medium] regulator: qcom-kryo-ldo: kryo_ldo_set_bypass() inverts mode
+  on error
+- [Low] regulator: qcom-kryo-ldo: duplicate
+  regulator_get_bypass_regmap() helper
 --
 
-commit 128a7fe079ac8badf82f7181c83ce21695905846
+commit 4092cbaaed93b10ca287ce814b23b8ed297d9964
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-pmdomain: qcom: cpr-common: add the CPR3 software closed loop
+regulator: add a driver for the MSM8996 Kryo CPU cluster LDO
 
-This commit adds shared CPR3 software closed-loop helpers to cpr-common for
-controller initialization, target programming, interrupt arming, and
-request/ack handshakes.
+This commit adds a regulator driver for the Qualcomm MSM8996 Kryo CPU
+cluster LDOs, supporting linear voltage selection and switching between
+the LDO and the block head switch (BHS) bypass path to the CPU rail.
 
-> diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/c=
-pr-common.c
-> index 7bb5457683dca..7a44cd6ee00ae 100644
-> --- a/drivers/pmdomain/qcom/cpr-common.c
-> +++ b/drivers/pmdomain/qcom/cpr-common.c
+> diff --git a/drivers/regulator/qcom-kryo-ldo.c b/drivers/regulator/qcom-k=
+ryo-ldo.c
+> new file mode 100644
+> index 0000000000000..bc6ce45e203a6
+> --- /dev/null
+> +++ b/drivers/regulator/qcom-kryo-ldo.c
+> @@ -0,0 +1,213 @@
 
 [ ... ]
 
-> +void cpr3_loop_set_targets(struct cpr3_loop *loop, unsigned int thread,
-> +			   u32 ro_mask, const u32 *quot)
+> +/* Bypassing the LDO closes the block head switch (BHS) to the CPU rail =
+*/
+> +static int kryo_ldo_switch(struct regmap *map, bool bhs)
 > +{
-> +	unsigned int i;
+> +	u32 sts;
+> +	int ret;
 > +
-> +	for (i =3D 0; i < CPR3_RO_COUNT; i++) {
-> +		if (!(ro_mask & BIT(i)) && quot[i] !=3D loop->quot[thread][i])
-> +			cpr3_write(loop, CPR3_REG_TARGET_QUOT(thread, i),
-> +				   quot[i]);
-> +		loop->quot[thread][i] =3D quot[i];
+> +	ret =3D regmap_update_bits(map, APC_PWR_GATE_MODE, APC_PWR_GATE_MODE_BH=
+S,
+> +				 bhs ? APC_PWR_GATE_MODE_BHS : 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_read_poll_timeout_atomic(map, APC_PGSCTL_STS, sts,
+> +					       !(sts & APC_PGSCTL_STS_FSM), 1,
+> +					       APC_PGS_SWITCH_TIMEOUT_US);
+> +}
+> +
+> +static int kryo_ldo_set_bypass(struct regulator_dev *rdev, bool enable)
+> +{
+> +	struct regmap *map =3D rdev_get_regmap(rdev);
+> +	int ret;
+> +
+> +	ret =3D kryo_ldo_switch(map, enable);
+> +	if (ret) {
+> +		dev_err(&rdev->dev, "switch to %s failed: %d\n",
+> +			enable ? "BHS" : "LDO", ret);
+> +		kryo_ldo_switch(map, !enable);
 > +	}
-
-[Severity: Low]
-Should loop->quot[thread][i] only be updated inside the if block?  When
-ro_mask & BIT(i) is set, the register write is skipped, so overwriting the
-cache desynchronizes it from CPR3_REG_TARGET_QUOT(thread, i) and can skip
-programming the hardware when that RO is later unmasked with the same value.
-
-[ ... ]
-
-> +	status =3D cpr3_read(loop, CPR3_REG_IRQ_STATUS);
-> +	if (!(status & (CPR3_IRQ_UP | CPR3_IRQ_DOWN))) {
-> +		cpr3_loop_enable(loop, false);
-> +		readl_poll_timeout(loop->base + CPR3_REG_CPR_STATUS, status,
-> +				   status & CPR3_CPR_STATUS_BUSY, 10,
-> +				   CPR3_LOOP_TOGGLE_TIMEOUT_US);
-> +		cpr3_write(loop, CPR3_REG_IRQ_CLEAR,
-> +			   CPR3_IRQ_UP | CPR3_IRQ_DOWN);
-> +		readl_poll_timeout(loop->base + CPR3_REG_IRQ_STATUS, status,
-> +				   !(status & (CPR3_IRQ_UP | CPR3_IRQ_DOWN)),
-> +				   10, CPR3_LOOP_TOGGLE_TIMEOUT_US);
-> +		cpr3_loop_enable(loop, true);
-> +		return CPR3_LOOP_NONE;
-> +	}
+> +
+> +	return ret;
+> +}
 
 [Severity: Medium]
-Is the poll condition on CPR3_REG_CPR_STATUS inverted?  readl_poll_timeout()
-exits when its condition becomes true, so status & CPR3_CPR_STATUS_BUSY
-returns immediately while the controller is still busy instead of waiting
-for it to go idle, and stalls for the full 200 us timeout when already idle.
+Can kryo_ldo_set_bypass() switch a live cluster off the CPU rail onto an
+unconfigured LDO when an already-matching bypass request fails?
 
-[ ... ]
+kryo_ldo_probe() leaves the cluster in BHS bypass mode with
+APC_PWR_GATE_MODE_BHS set.  When the first consumer calls
+regulator_allow_bypass(ldo, true), regulator core still invokes
+kryo_ldo_set_bypass(rdev, true) because bypass_count starts at zero.
 
-> diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/c=
-pr-common.h
-> index 575d4409e89ec..1e410803bcadf 100644
-> --- a/drivers/pmdomain/qcom/cpr-common.h
-> +++ b/drivers/pmdomain/qcom/cpr-common.h
+In kryo_ldo_switch(), regmap_update_bits() skips the write when the bit
+is already set, yet it still polls APC_PGSCTL_STS_FSM.  If that times
+out, the error path calls kryo_ldo_switch(map, false), switching the
+cluster onto the LDO and risking undervolting or hanging it.
 
-[ ... ]
+Using regmap_update_bits_check() to check whether APC_PWR_GATE_MODE_BHS
+changed would avoid polling or rolling back when the mode already
+matches.
 
-> +struct cpr3_loop {
-> +	void __iomem *base;
-> +	const struct cpr3_loop_desc *desc;
-> +	bool on;
-> +	u32 irq_en;
-> +	u32 ro_mask[CPR3_LOOP_MAX_THREADS];
-> +	u32 quot[CPR3_LOOP_MAX_THREADS][CPR3_RO_COUNT];
+> +
+> +static int kryo_ldo_get_bypass(struct regulator_dev *rdev, bool *enable)
+> +{
+> +	u32 val;
+> +	int ret;
+> +
+> +	ret =3D regmap_read(rdev_get_regmap(rdev), APC_PWR_GATE_MODE, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*enable =3D val & APC_PWR_GATE_MODE_BHS;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct regulator_ops kryo_ldo_ops =3D {
+> +	.list_voltage =3D regulator_list_voltage_linear,
+> +	.map_voltage =3D regulator_map_voltage_linear,
+> +	.set_voltage_sel =3D regulator_set_voltage_sel_regmap,
+> +	.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
+> +	.set_bypass =3D kryo_ldo_set_bypass,
+> +	.get_bypass =3D kryo_ldo_get_bypass,
 > +};
 
 [Severity: Low]
-Should struct cpr3_loop and the exported cpr3_loop_*() helpers document
-their locking and calling-context expectations?
+Can this use regulator_get_bypass_regmap() instead of open-coding
+kryo_ldo_get_bypass()?
 
-struct cpr3_loop has no internal lock, so callers must serialize all
-cpr3_loop_*() operations externally.  In addition, cpr3_loop_request()
-describes interrupt handling in its kernel-doc but calls sleeping
-readl_poll_timeout(), so it requires a sleepable context and lock.
+Setting desc->bypass_reg to APC_PWR_GATE_MODE and desc->bypass_mask to
+APC_PWR_GATE_MODE_BHS lets kryo_ldo_ops reuse
+regulator_get_bypass_regmap() directly, matching the regmap voltage
+helpers already used here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D29
+16-0-34de6f321794@oss.qualcomm.com?part=3D9
