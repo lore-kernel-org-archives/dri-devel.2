@@ -2,46 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB8F606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFDE606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5pzSO3+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfBfk7GN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFC991138DC;
-	Fri, 18 Dec 2026 16:56:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0C6210E753;
+	Fri, 18 Dec 2026 16:57:35 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B9F9C1138DC
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 16:56:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C76101138DE;
+ Fri, 18 Dec 2026 16:57:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B8825618E8;
- Fri, 18 Dec 2026 16:56:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DDED1F000DB;
- Fri, 18 Dec 2026 16:56:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DE5AC61F7E;
+ Fri, 18 Dec 2026 16:57:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAAA21F000E7;
+ Fri, 18 Dec 2026 16:57:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797612965;
- bh=0MxFFzMBjDlFnKOut5xctJ1YXGhVC6XUkbZfKPSoPSc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=I5pzSO3+E/ZwOi5xBzFKVSWXmPMFWEnerHKg4NLidHXbY53a7lQB/ojRdujhHtyoK
- loVIzut75W18mwk4iJ9bZAwohxlNkWge7wwtWcpSFElJn7quQZazMQnk6WECQt/EY9
- ZARRPmH8nHt7WGxuNSWB7hlh5uA7xrvPEmIRn99udzdAoKOgdOwYcjHIJZV5e5/qZB
- RQxg0eeNO+yPkx+5h1UKEp7xQN8ffApK/2iVJuuxzBsX5DrwkOr5vVRA4LNXe2MTqd
- cFGL7DUysGUP8X1si7vQOezjxuIvA/TJ+S9UWznwgCAi9sSkt3T3wymZ+Yl0gy+gOm
- ANVfPQgJVGR2A==
-Message-ID: <sashiko-outbox-278213@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
-To: "Luca Weiss" <luca.weiss@fairphone.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
- lee@kernel.org
-In-Reply-To: <20261218-px8618-v1-5-ec6569ea3b1c@fairphone.com>
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-5-ec6569ea3b1c@fairphone.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797613048;
+ bh=h+O132wYUxNTIsQqqPfYf9VUCsstNSCqeqpLZ7MCa0A=;
+ h=Date:From:To:Cc:Subject;
+ b=HfBfk7GNqLXlfm3UeHbPQ1Lr3s45vuM8WUunEMoC+EqM1PS1Cu5NoW8vj+oawkCEK
+ UnH+3NvO4sifgFvB3FTvmKRzMCka0FoPF+POCUwqwrE6anQ4GHLJHepiywwDkg0tRn
+ CD6rWVHMzotnUPryMUg6X6NkRr4d2KKBDWNcnM1xzY4ATopPYgk/gU/xRER9bClUnf
+ dI/XNblW9i3Px2+iZhVON8RAgefWksr44G8HnnFszerVnPDyH2YtcyM62/S8WwQE3X
+ mw2/6ZaFlreVzDOu8AuQrXzrs5AkYN/eWZYP+QO5CTjNvD8aF9tsbuRASl9KzkRESs
+ WjAvoe/2QMJWg==
+Date: Fri, 18 Dec 2026 16:57:24 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ DRM XE List <intel-xe@lists.freedesktop.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
+ DRI <dri-devel@lists.freedesktop.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Soham Purkait <soham.purkait@intel.com>
+Subject: linux-next: manual merge of the drm-xe tree with the drm-tip tree
+Message-ID: <ayVl9N0g0vZWv2zt@sirena.org.uk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:56:04 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="aSfk3PCaez7QW+u3"
+Content-Disposition: inline
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,7 +54,6 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -61,187 +62,79 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/bridge: px8618 UAF of devm resources on unbind while bridge
-  is attached
-- [Medium] drm/bridge: px8618 unbalanced clk and regulator disables on
-  pre_enable failure
-- [Medium] drm/bridge: px8618 leaks regulator and clk enable counts on
-  active unbind
-- [Medium] drm/bridge: px8618 missing reset assertion before power-up in
-  atomic_pre_enable
-- [Low] drm/bridge: px8618 gpiod_set_value_cansleep() fails on
-  GPIOD_ASIS reset_gpio
-- [Low] drm/bridge: px8618 readx_poll_timeout() masks negative
-  ready_gpio errors
---
 
-commit 6a574ab6a58bb671eeaf4dd98fbab9211066d9ab
-Author: Luca Weiss <luca.weiss@fairphone.com>
+--aSfk3PCaez7QW+u3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-drm/bridge: Add Pixelworks PX8618 bridge driver
+Hi all,
 
-This commit adds a basic DRM bridge driver for the Pixelworks PX8618 DSI
-bridge chip, managing its power, clock, and reset sequencing so the chip
-can be powered down when the panel is off while remaining in Analog Bypass
-mode when enabled.
+Today's linux-next merge of the drm-xe tree got a conflict in:
 
-> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/drm=
-/bridge/pixelworks-px8618.c
-> new file mode 100644
-> index 0000000000000..eaed9daf24160
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
+  drivers/gpu/drm/xe/xe_ras.c
 
-[ ... ]
+between commit:
 
-> +static void px8618_bridge_atomic_pre_enable(struct drm_bridge *bridge,
-> +					    struct drm_atomic_commit *state)
-> +{
-> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
-> +	int ready_asserted;
-> +	int ret;
-> +
-> +	ret =3D regulator_enable(px->vdd);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to enable regulator: %d\n", ret);
-> +
-> +	ret =3D clk_prepare_enable(px->xin_clk);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to enable xin clk: %d\n", ret);
+  364c28ac3339f ("drm/xe/ras: Skip page offline processing if page offline =
+policy is disabled")
 
-[Severity: Medium]
-Can a failure in regulator_enable(px->vdd) or clk_prepare_enable(px->xin_cl=
-k)
-leave the enable counts out of balance with atomic_post_disable()?
+=66rom the drm-tip tree and commits:
 
-Because atomic_pre_enable() returns void, px8618_bridge_atomic_post_disable=
-()
-still runs on disable and unconditionally disables xin_clk and vdd, trigger=
-ing
-WARN splats in clk_core_disable(), clk_core_unprepare(), and
-_regulator_disable().
+  a9da8a6d742ed ("drm/xe/ras: Skip page offline processing if page offline =
+policy is disabled")
+  aafec03208f05 ("drm/xe/ras: Fail probe if page offline list is full")
 
-Rolling back on error and tracking the enabled state so atomic_post_disable=
-()
-only disables active resources would also avoid driving reset_gpio and poll=
-ing
-ready_gpio on an unpowered or unclocked chip.
+=66rom the drm-xe tree.
 
-> +
-> +	fsleep(3000);
-> +
-> +	ret =3D gpiod_direction_output(px->reset_gpio, 0);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to de-assert reset GPIO: %d\n", ret);
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-[Severity: Medium]
-Does the first atomic_pre_enable() after probe skip asserting reset_gpio?
+diff --cc drivers/gpu/drm/xe/xe_ras.c
+index e1a25b2c0e00b,b759fb11de6df..0000000000000
+--- a/drivers/gpu/drm/xe/xe_ras.c
++++ b/drivers/gpu/drm/xe/xe_ras.c
+@@@ -1544,11 -1594,16 +1594,18 @@@ int xe_ras_init(struct xe_device *xe
+  		return ret;
+ =20
+  	/* Fetch the offline list before queue to avoid duplication */
+- 	get_offline_list(xe);
+- 	get_offline_queue(xe);
++ 	ret =3D get_offline_list(xe);
++ 	if (ret)
++ 		return ret;
++=20
++ 	ret =3D get_offline_queue(xe);
++ 	if (ret)
++ 		return ret;
++=20
++ 	xe_drm_ras_register_retired_pages(xe);
+ =20
+ +	xe_drm_ras_register_retired_pages(xe);
+ +
+  	/*
+  	 * During probe, process and log any errors detected by firmware while t=
+he driver was not
+  	 * loaded. Critical errors such as Punit and CSC are reported through Pc=
+ode init failure,
 
-px8618_bridge_probe() acquires px->reset_gpio with GPIOD_ASIS, so on the fi=
-rst
-enable reset is never asserted before vdd, xin_clk, and the 3ms delay.  If
-firmware left reset unasserted or the chip outside Analog Bypass mode, it
-misses its power-on reset pulse until a full disable/re-enable cycle occurs.
+--aSfk3PCaez7QW+u3
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Asserting reset with gpiod_direction_output(px->reset_gpio, 1) at the start=
- of
-px8618_bridge_atomic_pre_enable() would preserve splash during probe while
-ensuring a reset pulse on the first enable.
+-----BEGIN PGP SIGNATURE-----
 
-> +
-> +	ret =3D readx_poll_timeout(gpiod_get_value_cansleep,
-> +				 px->ready_gpio, ready_asserted,
-> +				 ready_asserted > 0, 500, 20000);
-> +	if (ret)
-> +		dev_err(px->dev, "Waiting for ready_gpio assertion failed: %d\n", ret);
-> +}
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslZfMACgkQJNaLcl1U
+h9AGuQf+NruCH4vzO99u52qKv8dpFwla10Gc9fYIraFBGmVjYW7uGARP5skIV6Ws
+7Hulv7b2i4ymMDy9MR8hLLB3Tu3y5khdMYzb0/xD9g4aNp2Ho8cfFWLw6W9d3Q7Q
+IbshaVvTBgPTFK5Kn7tI+PR3H9zorWwJ5ex/SbbWANW/fGbH0xfJcXdPip5oSRAo
+ewMRGjx+HKvktrsJ0/+zghtnxJ+AfVeqVnvMvFiF6dk+3obNUQjJdMEumwdj9KLP
+p2BfV7pEC2IDzJhFuQ2hI1d4xG1W/XZ2DAiRAz8HuO6d5YUY+nypASKjMCvOcCnc
+3aK6fp+w6Bxn+jUCiXEN9m9rsQ+CYw==
+=uUv0
+-----END PGP SIGNATURE-----
 
-[Severity: Low]
-Will readx_poll_timeout() mask negative errors from gpiod_get_value_canslee=
-p()?
-
-gpiod_get_value_cansleep() returns a negative errno on read failure, which
-fails ready_asserted > 0 and stalls for the full 20ms timeout before logging
--ETIMEDOUT.  Breaking on ready_asserted !=3D 0 and checking ready_asserted =
-< 0
-afterward would exit immediately and log the real error.
-
-> +
-> +static void px8618_bridge_atomic_post_disable(struct drm_bridge *bridge,
-> +					      struct drm_atomic_commit *state)
-> +{
-> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
-> +	int ret;
-> +
-> +	ret =3D gpiod_set_value_cansleep(px->reset_gpio, 1);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to assert reset GPIO: %d\n", ret);
-
-[Severity: Low]
-Can gpiod_set_value_cansleep(px->reset_gpio, 1) fail with -EPERM here?
-
-Because px->reset_gpio is requested with GPIOD_ASIS, GPIOD_FLAG_IS_OUT is n=
-ot
-guaranteed to be set if gpiod_direction_output() in atomic_pre_enable() fai=
-led
-or if atomic_post_disable() runs first.  gpiod_set_raw_value_commit() then
-returns -EPERM and leaves reset unasserted before xin_clk and vdd are cut.
-
-Using gpiod_direction_output(px->reset_gpio, 1) here would guarantee the li=
-ne
-is configured as an output.
-
-[ ... ]
-
-> +	px->bridge.of_node =3D dev->of_node;
-> +	px->bridge.pre_enable_prev_first =3D true;
-> +
-> +	return devm_drm_bridge_add(dev, &px->bridge);
-> +}
-
-[Severity: High]
-Can unbinding the I2C device while the bridge is attached cause a
-use-after-free on px->vdd and px->xin_clk?
-
-Bidirectional OF graph links between the DSI host and bridge are marked
-DL_FLAG_CYCLE, so fw_devlink does not unbind the display consumer before the
-PX8618 I2C device.  On unbind, devm_drm_bridge_add() only calls
-drm_bridge_remove(), which leaves px->bridge on encoder->bridge_chain.
-
-devres then runs devm_regulator_release() and devm_clk_release(), freeing
-px->vdd and px->xin_clk, and releases the GPIO descriptors.  Any subsequent
-px8618_bridge_atomic_pre_enable() or px8618_bridge_atomic_post_disable()
-dereferences those freed pointers and released GPIOs.
-
-Implementing .remove to call drm_bridge_unplug(&px->bridge) and guarding
-bridge callbacks with drm_bridge_enter()/drm_bridge_exit() (as in
-ti-sn65dsi83.c) would prevent callback access after unbind.
-
-[ ... ]
-
-> +static struct i2c_driver px8618_bridge_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "pixelworks-px8618",
-> +		.of_match_table =3D px8618_bridge_of_ids,
-> +	},
-> +	.probe =3D px8618_bridge_probe,
-> +};
-
-[Severity: Medium]
-Does unbinding the I2C device while the bridge is enabled leak the vdd
-regulator and xin_clk enable counts?
-
-Because there is no .remove teardown or devm action registered on enable,
-unbinding before px8618_bridge_atomic_post_disable() runs leaves px->vdd and
-px->xin_clk enabled when devres releases them.  _regulator_put() then hits
-WARN_ON(regulator->enable_count), leaving both the supply and clock enabled.
-
-Registering a devm cleanup action on enable (released on disable) or tearing
-down active resources in .remove would keep enable counts balanced on unbin=
-d.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
-0-ec6569ea3b1c@fairphone.com?part=3D5
+--aSfk3PCaez7QW+u3--
