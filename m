@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A95606A32E
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:28:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B4B606A32E
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPgn5IAF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCiMHjgt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C968D113B8C;
-	Fri, 18 Dec 2026 23:28:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 49250113B89
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:28:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E70FD113B8D;
+	Fri, 18 Dec 2026 23:29:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3AC75113B8D
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:29:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3231F45177;
- Fri, 18 Dec 2026 23:28:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD2D1F000DB;
- Fri, 18 Dec 2026 23:28:00 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7B35B61C91;
+ Fri, 18 Dec 2026 23:29:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D494B1F000DA;
+ Fri, 18 Dec 2026 23:29:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797636481;
- bh=w9Rn6DjyrnqBevUyCDdEJF27QYNF6Fgai1pncjDQ2Jo=;
+ s=k20260515; t=1797636573;
+ bh=c022L06p5+lWFglA0ldJ7CorTTnip/k3dAh80B2WHlU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HPgn5IAFR/0+MCjpc5JkLUGlSIenadMB6hlThLydkbNRlX4cf5Q+9/frDQWgZHuuN
- DIVY92qX5YYIZ3IDWDpG0slseMGkaHAMNGtYj6/zz5xSNqRCKc8KqwghUxmdK+kAUN
- Mg71y9PgYoaf6hbY86+PlzE6VfTE9agGjpscMJTcpQDaAmDDyfECWE4oqm86GJiAB5
- jJeQMYjTRWyv/kbyGZOstfjcktZXrKToLGtH5Acdd3dD6cTZLDZrY3iqq2YNiiki6y
- ogURV/2OMBrrwB/4VWEuFlEH8nO3bynWPU/dlIRFWKy03avFiqkPS+eRNvgNIE62we
- +oYJMQzvjUMHQ==
-Message-ID: <sashiko-outbox-278785@kernel.org>
+ b=ZCiMHjgtc6RLrhnuVz6MsQIEQUjcymIjg4Jndf1+Ygx1x61wJeyevYSCTCOW8Wr1Z
+ GvHsl23MupBpGip6N1DD16Tw4yJX1cdJPgWTQOhsKhJgFF9jurvynjifPVDocLMib8
+ wR+M02wg7ViWGEusNoubCbGc10DYlKlgkTmDYUYMyNxJmuGyJ+K1sY6SqqZHgyzc4+
+ 9WI1kZeTLWEZpkXR/hB95Y+5nxII5/9K0E6iibcZ/Hch51J1WCtE9crkprd2M0N9LE
+ fAb61+rSRN4+xh4gLnmtet8pF82x+5zcg74baqllvAZblg4oyLG2l4+gSv/FclxZui
+ 2WoqkH4vnXEkQ==
+Message-ID: <sashiko-outbox-278786@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 31/70] pmdomain: qcom: cpr-common: add the CPR3
- aging measurement
+Subject: Re: [PATCH v16 14/70] pmdomain: core: don't translate a dropped
+ vote to the parent
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-31-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-14-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-31-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-14-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:28:00 +0000
+Date: Fri, 18 Dec 2026 23:29:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,139 +64,93 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] pmdomain: qcom: cpr3_loop_measure_aging() restores IRQ_EN
-  before IRQ_CLEAR
-- [Medium] pmdomain: qcom: cpr3_loop_measure_aging() unmasks IRQs
-  without disabling IRQ
-- [Medium] pmdomain: qcom: cpr3_loop_request() polls inverted
-  CPR_STATUS_BUSY condition
+- [High] pmdomain: unratelimited dev_err() spam on pstate 0 without OPP
+  table
+- [Medium] pmdomain: pstate 0 OPP lookup skips disabled OPPs and
+  validation checks
+- [Medium] pmdomain: pstate 0 triggers global opp_table_lock and O(N)
+  table walk
 --
 
-commit 7749aa5374e28791322cf24893de24530f118a13
+commit b767798a8c864a1f335c57543b0fead3836d8306
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-pmdomain: qcom: cpr-common: add the CPR3 aging measurement
+pmdomain: core: don't translate a dropped vote to the parent
 
-This commit adds cpr3_loop_measure_aging() to measure silicon aging on
-CPR3 controllers using the aging sensor in thread 0, filtering extreme
-samples and scaling the averaged quotient difference back to the fused
-gate count.
+This commit short-circuits genpd_xlate_performance_state() to return 0
+when pstate is 0 and no level-0 OPP is found on the subdomain.
 
-> diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/c=
-pr-common.c
-> index d028dadabef7e..107bc3fe3c40c 100644
-> --- a/drivers/pmdomain/qcom/cpr-common.c
-> +++ b/drivers/pmdomain/qcom/cpr-common.c
-
-[ ... ]
-
-> @@ -628,5 +631,193 @@ void cpr3_loop_ack(struct cpr3_loop *loop, bool up,=
- bool stepped,
->  }
->  EXPORT_SYMBOL_GPL(cpr3_loop_ack);
+> diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
+> index 9c362b4faa430..0545d5c68e1d1 100644
+> --- a/drivers/pmdomain/core.c
+> +++ b/drivers/pmdomain/core.c
+> @@ -453,6 +453,15 @@ static int genpd_xlate_performance_state(struct gene=
+ric_pm_domain *genpd,
+>  	if (!parent->set_performance_state)
+>  		return pstate;
 > =20
-> +#define CPR3_AGING_ITERATIONS		16
-> +#define CPR3_AGING_FILTER		3
-> +#define CPR3_AGING_TIMEOUT_US		5000
+> +	/* Without an OPP at level 0, state 0 is no vote on the parent either */
+> +	if (!pstate) {
+> +		struct dev_pm_opp *opp __free(put_opp) =3D
+> +			dev_pm_opp_find_level_exact(&genpd->dev, 0);
 > +
-> +static int cpr3_loop_wait_idle(struct cpr3_loop *loop)
-> +{
-> +	u32 sts;
+> +		if (IS_ERR(opp))
+> +			return 0;
+> +	}
 > +
-> +	return read_poll_timeout(readl, sts, !(sts & CPR3_CPR_STATUS_BUSY),
-> +				 100, CPR3_AGING_TIMEOUT_US, true,
-> +				 loop->base + CPR3_REG_CPR_STATUS);
-> +}
+>  	return dev_pm_opp_xlate_performance_state(genpd->opp_table,
+>  						  parent->opp_table,
+>  						  pstate);
+
+[Severity: High]
+Will this flood dmesg with unratelimited dev_err() messages on subdomains
+that have no OPP table?
+
+Pass-through subdomains without set_performance_state, such as Qualcomm
+GDSCs under rpmhpd, never register an OPP table on &genpd->dev and leave
+genpd->opp_table NULL.
+
+When a consumer drops its vote via genpd_runtime_suspend() ->
+genpd_drop_performance_state(), dev_pm_opp_find_level_exact() reaches
+_find_key(), which logs "OPP table not found (-ENODEV)" via dev_err() on
+every drop.
+
+Handling if (!pstate) return 0 after the opp_list scan in
+dev_pm_opp_xlate_performance_state() (where commit a5663c9b1e31 ("opp:
+Allow opp-level to be set to 0") removed the !pstate check) would fix the
+OPP core contract directly and keep the !src_table fast path intact.
 
 [Severity: Medium]
-Is the CPR3_CPR_STATUS_BUSY poll condition in cpr3_loop_request()
-inverted compared to cpr3_loop_wait_idle() here?
+Can returning 0 on IS_ERR(opp) here silently drop parent votes for an
+unavailable level-0 OPP?
 
-In commit "pmdomain: qcom: cpr-common: add the CPR3 software closed
-loop", the out-of-sync recovery path polls for CPR3_CPR_STATUS_BUSY to
-be set instead of cleared:
+dev_pm_opp_find_level_exact() filters on temp_opp->available =3D=3D true and
+returns -ERANGE when a level-0 OPP is marked unavailable, whereas
+dev_pm_opp_xlate_performance_state() matches opp->level regardless of
+opp->available.
 
-drivers/pmdomain/qcom/cpr-common.c:cpr3_loop_request() {
-    ...
-		cpr3_loop_enable(loop, false);
-		readl_poll_timeout(loop->base + CPR3_REG_CPR_STATUS, status,
-				   status & CPR3_CPR_STATUS_BUSY, 10,
-				   CPR3_LOOP_TOGGLE_TIMEOUT_US);
-    ...
-}
+Short-circuiting here also skips the is_genpd, lazy_linking_pending()
+(-EBUSY), and required_opp_tables checks in
+dev_pm_opp_xlate_performance_state().
 
-Because readl_poll_timeout() stops when the condition is true, this
-exits immediately while the controller is still busy (clearing IRQs and
-re-enabling before reaching idle), or spins for the full 200 us timeout
-while holding the driver mutex when the controller is already idle.
-
-[ ... ]
-
-> +	cpr3_write(loop, CPR3_REG_IRQ_EN,
-> +		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
-
-[ ... ]
-
-> +	cpr3_loop_enable(loop, true);
+With CONFIG_PM_OPP disabled, dev_pm_opp_find_level_exact() returns
+ERR_PTR(-EOPNOTSUPP), so pstate 0 now returns 0 while non-zero states
+still return -EOPNOTSUPP.
 
 [Severity: Medium]
-Can unmasking CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID and enabling
-the loop here wake a spurious CPR3 interrupt handler?
+Does calling dev_pm_opp_find_level_exact(&genpd->dev, 0) on every drop to
+pstate 0 introduce global lock contention on runtime PM suspend paths?
 
-Because those three bits cover every measurement outcome, the first
-aging measurement asserts the interrupt line unless the caller has
-disabled the IRQ.  Later callers in this series (cpr3_cpu_aging() and
-cpr_gfx_aging()) hold their mutex across aging without calling
-disable_irq():
+Previously genpd_xlate_performance_state() used the cached
+genpd->opp_table directly, returning locklessly when NULL.  Now
+_find_opp_table() takes the global opp_table_lock and walks all
+opp_tables, acquiring each opp_table->lock along the way.
 
-CPU0                             cpr3_irq_handler()
-mutex_lock(&drv->lock)
-cpr3_loop_measure_aging()
-  cpr3_write(..., IRQ_EN, ...)
-  cpr3_loop_enable(loop, true)
-  ...                            <hardirq wakes thread>
-  cpr3_write(..., IRQ_CLEAR, ...)
-  ...                            mutex_lock(&drv->lock)  (blocks)
-mutex_unlock(&drv->lock)
-                                 cpr3_loop_request()  <-- status is 0
-
-When the queued handler runs with CPR3_REG_IRQ_STATUS cleared, it enters
-the out-of-sync loop-toggle recovery path (or issues an unsolicited
-CPR3_CONT_CMD_NACK if the loop stayed stopped).  The kernel-doc for this
-exported helper also omits its locking, sleepable-context, and
-IRQ-disabled preconditions, and cpr3_loop_enable() sets loop->on =3D true
-during polled aging.
-
-[ ... ]
-
-> +restore:
-> +	cpr3_loop_enable(loop, false);
-> +	cpr3_write(loop, CPR3_REG_IRQ_EN, loop->irq_en);
-> +	cpr3_write(loop, CPR3_REG_RO_MASK(0), loop->ro_mask[0]);
-
-[ ... ]
-
-> +	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor),
-> +		   cpr3_loop_sensor_owner(desc, aging->sensor));
-> +	cpr3_write(loop, CPR3_REG_IRQ_CLEAR,
-> +		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
-
-[Severity: Medium]
-Should CPR3_REG_IRQ_CLEAR run before restoring CPR3_REG_IRQ_EN to
-loop->irq_en?
-
-Aging measurements latch status bits in CPR3_REG_IRQ_STATUS without
-clearing them, and a cpr3_loop_wait_idle() timeout can jump to restore
-while a measurement is still in flight.  Writing loop->irq_en first,
-when non-zero from an earlier cpr3_loop_arm(), leaves those stale aging
-interrupts armed across register restoration and can trigger a spurious
-interrupt before the controller is back in closed-loop state.
-
-Masking CPR3_REG_IRQ_EN to 0 first, restoring the controller registers,
-clearing CPR3_REG_IRQ_CLEAR, and restoring CPR3_REG_IRQ_EN last would
-match the clear-before-enable ordering used in cpr3_loop_init() and
-cpr3_loop_arm().
+On pass-through subdomains with genpd->opp_table =3D=3D NULL, every
+genpd_runtime_suspend() -> genpd_drop_performance_state() now scans all
+OPP tables in the system and contends with concurrent cpufreq or devfreq
+transitions.  When a level-0 OPP exists, this also scans opp_list twice.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D31
+16-0-34de6f321794@oss.qualcomm.com?part=3D14
