@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8092606A32D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F7E606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwGUVFy+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBd3pNmt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 23A3F10F2CE;
-	Fri, 18 Dec 2026 23:41:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73B4E113BB1;
+	Fri, 18 Dec 2026 23:43:45 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 737D0113BAC
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:41:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C44DF113BB1
+ for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 23:43:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5C4864572D;
- Fri, 18 Dec 2026 23:41:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52391F000E4;
- Fri, 18 Dec 2026 23:41:39 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6BB404512D;
+ Fri, 18 Dec 2026 23:43:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C660D1F000DA;
+ Fri, 18 Dec 2026 23:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797637300;
- bh=we8l8CqZ7TjrNdWvZ5+0VxnHNdEiPm8q8Yjeyf8WKpk=;
+ s=k20260515; t=1797637419;
+ bh=IGbiXviMbNsicJJTgPdr7abvcVU10Zg06sjIogIkzkU=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=EwGUVFy+Tlljiw3j38JE3D7GZ4LhrB53d96H6K2qYLlSCGYkmLYMsJCWuoVLuii6G
- I5qBdspvDj2frjJrGSq8E7pQtT3SKnTDVwZvAy6pgzpnS2QMCnvfBX62JkjNV3Hbs6
- Ko1iWeHXDUQmhNJMRlZQNxfprmF+/32V0GGBZ06c5BT6uPJcIgXGt4gNoOw5DtS903
- NmbxlwlzShfw2LYhzFLeTL/Hskt0vp/20Magv8tJS+0q1ywtEMlU56d1mFEY3845HS
- EWah3am0eml+4Wh3k5lkng1a7tHhv9i9tpp6kikipERkW/YPcnoCAX6eV1FDvLVOHt
- lhv4Tz8C3tECw==
-Message-ID: <sashiko-outbox-278823@kernel.org>
+ b=WBd3pNmtoTHuvtTd5lo+Cu/u3xUl+H7Nd9Jjo9S7jQuzAMtKCKGqbUxCDJ0kr1/G5
+ TtNL/r4JD2tVWruEKw42BVwINPy6Kz2Nm1plv1d+XH3a0MnyIngbLHGBMezNOj8xlE
+ RRzUV+u+ZXPHynFTUtfaXMqOwVPVJ1lO/dptp1ANaiXaftZNd4LNr0MGcaeq5VSKna
+ 9lcWx0Eu0aEcDkQ13W2/KeytaEzuTye9QTuIYMyyCgcytGy8KONrm2DIjsg7qvaeoN
+ oQ5O89iAFxN04b5qxaiCLMrNl0ntWGRXqqf3Ai9AQn+R5XSVyhxjcqa5KCAwoaP7LK
+ B0JJMsMRo9mWg==
+Message-ID: <sashiko-outbox-278824@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 63/70] arm64: dts: qcom: msm8998: Configure CPRh
+Subject: Re: [PATCH v16 66/70] arm64: dts: qcom: msm8998: wire up the GFX CPR
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-63-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-66-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-63-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-66-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:41:39 +0000
+Date: Fri, 18 Dec 2026 23:43:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,179 +61,153 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] arm64: dts: qcom: msm8998 speed bin 3 OPP masks mismatch cprh.c
-  Fmax
-- [Medium] pmdomain: qcom: cprh: leak cdata devres buffer on
-  cprh_corner_init() errors
-- [Low] arm64: dts: qcom: duplicate unit-addresses on msm8998 qfprom
-  cells
-- [Low] arm64: dts: qcom: inaccurate opp-shared on msm8998
-  cprh_opp_table
-- [Low] arm64: dts: qcom: oversized 8-byte reg size on msm8998 speedbin
-  cell
+- [High] pmdomain: qcom: cpr3-gfx: cpr_gfx_binning_override() skips
+  corner and mem-acc
+- [Medium] arm64: dts: qcom: msm8998: adreno_smmu still votes
+  GPU_GX_GDSC instead of CX
+- [Medium] drm/msm/a5xx: mis-sequenced GX GDSC and CPR4 closed-loop
+  across suspend/resume
+- [Medium] pmdomain: qcom: cpr3-gfx: cpr_probe() leaves last_uV 0,
+  breaking ACC order
 --
 
-commit 4a5327964b68148330b205f3fecb662f4327f7d4
-Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.or=
-g>
+commit c06e23c7578477d32b44b784cee7bf12d635debe
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-arm64: dts: qcom: msm8998: Configure CPRh
+arm64: dts: qcom: msm8998: wire up the GFX CPR
 
-This commit adds the CPRh power controller, QFPROM fuse cells, and
-per-cluster CPU OPP tables to the MSM8998 device tree.
+This commit adds the GFX CPR4 controller, fuse cells, and OPP table for
+MSM8998, wires adreno_gpu to the GX, CPR, and MX power domains with an
+additional 180 MHz OPP, and supplies gfx_cpr from PM8005 S1 on all
+MSM8998 boards.
 
 > diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/=
 qcom/msm8998.dtsi
-> index bd8b69e323e12..42be63704f19d 100644
+> index 9ebf2b9c151fc..6117062bac79b 100644
 > --- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
 > +++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
 
 [ ... ]
 
-> @@ -318,6 +344,491 @@ scm {
->  		};
->  	};
-> =20
-> +	cprh_opp_table: opp-table-cprh {
-> +		compatible =3D "operating-points-v2";
-> +		opp-shared;
-
-[Severity: Low]
-Should opp-shared be omitted from cprh_opp_table?
-
-opp-v2-base.yaml defines opp-shared for devices that switch DVFS state
-together, whereas apc_cprh exposes two independent controllers with
-separate voltage rails.  Setting it causes _managed_opp() to merge both
-genpd devices onto one struct opp_table, unlike qcom,cpr3.yaml.
-
-[ ... ]
-
-> +		opp-2457600000 {
-> +			opp-hz =3D /bits/ 64 <2457600000>;
-> +			required-opps =3D <&cprh_opp30>;
-> +			opp-supported-hw =3D <0x1>;
-> +		};
-> +
-> +		opp-2419200000 {
-> +			opp-hz =3D /bits/ 64 <2419200000>;
-> +			required-opps =3D <&cprh_opp29>;
-> +			opp-supported-hw =3D <0x1>;
-> +		};
-> +
-> +		opp-2361600000 {
-> +			opp-hz =3D /bits/ 64 <2361600000>;
-> +			required-opps =3D <&cprh_opp30>;
-> +			opp-supported-hw =3D <0xc>;
-> +		};
-> +
-> +		opp-2342400000 {
-> +			opp-hz =3D /bits/ 64 <2342400000>;
-> +			required-opps =3D <&cprh_opp29>;
-> +			opp-supported-hw =3D <0xc>;
-> +		};
-> +
-> +		opp-2342400000-1 {
-> +			opp-hz =3D /bits/ 64 <2342400000>;
-> +			required-opps =3D <&cprh_opp28>;
-> +			opp-supported-hw =3D <0x1>;
-> +		};
-> +
-> +		opp-2323200000 {
-> +			opp-hz =3D /bits/ 64 <2323200000>;
-> +			required-opps =3D <&cprh_opp28>;
-> +			opp-supported-hw =3D <0xc>;
-> +		};
-
-[Severity: High]
-Do the opp-supported-hw masks for speed bin 3 in cpu4_opp_table mismatch
-the Fmax table in drivers/pmdomain/qcom/cprh.c?
-
-drivers/pmdomain/qcom/cprh.c:msm8998_gold_speed_bins[] {
-	{ .bins =3D BIT(0), .fmax_khz =3D { 806400, 1132800, 1728000, 2496000 } },
-	{ .bins =3D BIT(1), .fmax_khz =3D { 806400, 1132800, 1728000, 2208000 } },
-	{ .bins =3D BIT(2), .fmax_khz =3D { 806400, 1132800, 1728000, 2361600 } },
-	{ .bins =3D BIT(3), .fmax_khz =3D { 806400, 1132800, 1728000, 2457600 } },
-}
-
-Because qcom_osm_set_supported_hw() filters cpu4_opp_table with
-BIT(speed_bin), a speed bin 3 part drops opp-2342400000-1, opp-2419200000,
-and opp-2457600000 (0x1) and picks the 2323.2/2342.4/2361.6 MHz entries
-(0xc) instead.
-
-This caps the performance cluster at 2361.6 MHz instead of 2457.6 MHz, and
-cprh_corner_init() linearly interpolates fuse corner 3 open-loop voltages
-and target quotients against the 2457.6 MHz endpoint, under-volting levels
-21 through 30 and risking CPU instability.
-
-Should opp-2342400000-1, opp-2419200000, and opp-2457600000 use <0x9> and
-opp-2323200000, opp-2342400000, and opp-2361600000 use <0x4> (or should
-msm8998_gold_speed_bins be updated if bin 3 really caps at 2361.6 MHz)?
-
-[ ... ]
-
-> @@ -853,10 +1364,188 @@ qfprom: qfprom@784000 {
->  			#address-cells =3D <1>;
->  			#size-cells =3D <1>;
-> =20
-> +			cpr_efuse_speedbin: speedbin@133 {
-> +				reg =3D <0x133 0x8>;
-> +				bits =3D <5 3>;
-> +			};
-
-[Severity: Low]
-Should cpr_efuse_speedbin use reg =3D <0x133 0x1> instead of <0x133 0x8>?
-
-With bits =3D <5 3>, the cell fits entirely within byte 0x133; an 8-byte
-length claims seven unrelated bytes across the 64-bit QFPROM row boundary
-at 0x138.  The equivalent speedbin@133 cell in msm8996.dtsi uses 0x1.
-
-[ ... ]
-
-> +			/* CPR Ring Oscillator: Power Cluster */
-> +			cpr_ro_sel3_pwrcl: rosel3-pwrcl@218 {
-> +				reg =3D <0x218 0x1>;
-> +				bits =3D <0 4>;
-> +			};
-> +
-> +			cpr_ro_sel2_pwrcl: rosel2-pwrcl@218 {
-> +				reg =3D <0x218 0x1>;
-> +				bits =3D <4 4>;
-> +			};
-
-[Severity: Low]
-Will these duplicate unit-addresses under qfprom@784000 trigger dtc
-unique_unit_address_if_enabled warnings under make W=3D1 dtbs?
-
-This patch introduces seven colliding pairs (@218, @219, @21a, @227, @22a,
-@22b, and qoff1-perfcl-msb@23a colliding with hstx-trim@23a).  Appending
-the bit offset as permitted by nvmem-deprecated-cells.yaml (for example
-@218,0 and @218,4) keeps the unit-addresses unique.
-
-[ ... ]
-
-> @@ -3356,6 +4045,91 @@ frame@17928000 {
->  			};
->  		};
-> =20
-> +		apc_cprh: power-controller@179c8000 {
-> +			compatible =3D "qcom,msm8998-cprh";
+> @@ -2330,50 +2380,60 @@ adreno_gpu: gpu@5000000 {
+>  			interrupts =3D <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
+>  			iommus =3D <&adreno_smmu 0>;
+>  			operating-points-v2 =3D <&gpu_opp_table>;
+> -			power-domains =3D <&rpmpd RPMPD_VDDMX>;
+> +			power-domains =3D <&gpucc GPU_GX_GDSC>,
+> +					<&gfx_cpr>,
+> +					<&rpmpd RPMPD_VDDMX>;
+> +			power-domain-names =3D "gx", "cpr", "mx";
+>  			status =3D "disabled";
 
 [Severity: Medium]
-Can cprh_corner_init() leak the temporary cdata buffer when this node
-instantiates drivers/pmdomain/qcom/cprh.c (added in commit "pmdomain:
-qcom: Add a driver for CPR-Hardened")?
+Should adreno_smmu also be switched from GPU_GX_GDSC to GPU_CX_GDSC now
+that adreno_gpu manages GPU_GX_GDSC directly?
 
-When qcom_cpufreq_osm_setup_cluster() calls cprh_init_corners() ->
-cprh_corner_init(), cdata is allocated with devm_kcalloc(drv->dev, ...)
-and only freed with devm_kfree() on the success path.
+arm_smmu_probe_device() adds a DL_FLAG_PM_RUNTIME device link from
+adreno_gpu to adreno_smmu, so adreno_smmu stays runtime-active as long as
+adreno_gpu does.  During GPU hang recovery, recover_worker() holds
+adreno_gpu active across a5xx_pm_suspend() -> pm_runtime_put_sync(gxpd),
+so adreno_smmu's remaining vote on GPU_GX_GDSC prevents gpu_gx_gdsc from
+collapsing and asserting its GPU_GX_BCR reset.
 
-Any early error return leaves cdata attached to drv->dev, and because
-cprh_driver sets suppress_bind_attrs =3D true with no remove callback, it is
-never reclaimed and accumulates if consumer probing retries.  Using
-kcalloc() with __free(kfree), like quot_low and quot_high, avoids this.
+An independent SMMU wake while the GPU is idle will also power on
+GPU_GX_GDSC without adreno_gpu or gfx_cpr votes.  Moving adreno_smmu to
+<&gpucc GPU_CX_GDSC> and removing its obsolete workaround comment would
+avoid this.
+
+[Severity: Medium]
+Does wiring gx, cpr, and mx on adreno_gpu mis-sequence GPU_GX_GDSC and
+the CPR4 closed loop across runtime PM and recovery?
+
+On runtime suspend, a5xx_pm_suspend() -> disable_clk() calls
+dev_pm_opp_set_rate() with 27000000 Hz, which selects opp-180000000
+(gfx_cpr_opp1, state 1) instead of dropping the performance state to 0.
+a5xx_pm_suspend() then puts a5xx_gpu->gxpd and collapses GPU_GX_GDSC
+while cpr_set_performance_state() still has the CPR4 closed loop enabled,
+and only afterward does rpm_suspend_suppliers() save rpm_pstate =3D 1 and
+drop CPR to state 0.
+
+On the next runtime resume, rpm_get_suppliers() runs before
+a5xx_pm_resume(), so genpd_runtime_resume() restores state 1 and restarts
+the CPR4 closed loop before GPU_GX_GDSC is powered back on.  This can
+cause unpowered-sensor CPR interrupts and perturb settled voltages.
+
+On the first runtime resume (rpm_pstate =3D=3D 0), a5xx_pm_resume() also
+enables gxpd before msm_gpu_pm_resume() votes any CPR or MX OPP.  In
+adreno_recover() (and pm_runtime_force_suspend() when
+pm_runtime_need_not_resume() is false, since cpr3-gfx has no system PM
+ops), genpd_runtime_suspend() never runs on the cpr domain, leaving the
+CPR4 loop active across GX collapse and system suspend.
+
+[ ... ]
+
+> @@ -2404,6 +2464,77 @@ adreno_smmu: iommu@5040000 {
+>  			power-domains =3D <&gpucc GPU_GX_GDSC>;
+>  		};
+> =20
+> +		gfx_cpr: power-controller@5061000 {
+> +			compatible =3D "qcom,msm8998-cpr4-gfx";
+> +			reg =3D <0x05061000 0x4000>;
+> +			interrupts =3D <GIC_SPI 285 IRQ_TYPE_EDGE_RISING>;
+> +			clocks =3D <&gpucc RBCPR_CLK>;
+> +			clock-names =3D "core";
+> +			#power-domain-cells =3D <0>;
+> +			operating-points-v2 =3D <&gfx_cpr_opp_table>;
+> +
+> +			acc-syscon =3D <&tcsr_regs_2>;
+
+[Severity: High]
+Can enabling qcom,msm8998-cpr4-gfx leave opp-257000000 severely
+undervolted on partially binned MSM8998 silicon?
+
+msm8998_gfx_cpr_desc is the only partial_binning =3D true user in
+cpr3-gfx.c, with msm8998_gfx_level_fuse_corner =3D {0, 1, 1, 2, 2, 3, 3, 3}
+giving fmax =3D {0, 2, 4, 7}.  When fuse corner 1 is partially binned,
+cpr_fuse_corner_init() drops fuse_corners[1].fused_uV to the minimum
+encodable voltage and relies on cpr_gfx_binning_override() to override its
+corners:
+
+drivers/pmdomain/qcom/cpr3-gfx.c:cpr_gfx_binning_override() {
+	...
+	low =3D f ? fmax[f] : 0;
+	high =3D fmax[f + 1] - 1;
+	...
+	for (c =3D low; c <=3D high; c++) {
+		cpr_gfx_copy_corner(&corners[c], &corners[fmax[src]]);
+		corners[c].corner.uV =3D corners[fmax[safe]].corner.uV;
+	...
+}
+
+For f =3D 1, low evaluates to fmax[1] (2) instead of fmax[0] + 1 (1), so
+corner 1 (257 MHz, gfx_cpr_opp2) is skipped and keeps the artificially
+lowered voltage (as low as 524 mV), which can cause GPU SRAM instability
+or hangs during DVFS.
+
+In addition, when init_fuse[0] uses CPR_GFX_BINNING_NEXT_CORNER (src =3D 1)
+and fuse corner 1 is also partially binned (safe =3D 2),
+cpr_gfx_copy_corner() copies corner.fuse_corner from fmax[1] while
+overwriting only the voltages from fmax[2], leaving corners 0 and 1 with
+fuse corner 1's TCSR mem-acc setting (0xf004 =3D 0x1) instead of fuse
+corner 2's (0xf004 =3D 0x0).
+
+[Severity: Medium]
+Does cpr_probe() leaving drv->last_uV at 0 break voltage and TCSR mem-acc
+ordering on the first GPU voltage transition after boot?
+
+cpr_gfx_set_vdd() determines the transition direction via
+new_uV < drv->last_uV ? DOWN : UP, so with drv->last_uV uninitialized at
+0, the first transition is always treated as UP.  If the bootloader left
+PM8005 S1 at a higher voltage with TCSR 0xf004 =3D 0 and the first GPU OPP
+steps down to fuse corner 0 or 1, cpr_pre_voltage() skips setting
+0xf004 =3D 1 and regulator_set_voltage() drops VDD_GFX before mem-acc is
+updated, transiently violating GPU SRAM margins.
+
+Initializing drv->last_uV from regulator_get_voltage(drv->vreg) in
+cpr_probe() (matching cpr3-cpu.c) would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D63
+16-0-34de6f321794@oss.qualcomm.com?part=3D66
