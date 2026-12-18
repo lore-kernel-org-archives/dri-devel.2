@@ -2,99 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2272E606A31D
-	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 05:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22955606A32D
+	for <dri-devel@archiver.kernel.org>; Fri, 18 Dec 2026 05:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=edY1XNiB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xs0NlI4R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6222010E72B;
-	Fri, 18 Dec 2026 05:35:12 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A07AB10E9CD
- for <dri-devel@lists.freedesktop.org>; Fri, 18 Dec 2026 05:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797572105;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=HbtzgrQMBAv/AVuG2yMRrGxz+DQZqp74/ylzLoJn8lU=;
- b=edY1XNiBROGDzyioXcCCgwSlKVCpOBisPVVdSIoMVEoIhA03Dh9061BIwdCwpFOHerfjKR
- 27ZD9FQjZcj7ffzlHygTQcY11rzfLltkzw5dTUjv+Gtn1WKqm9WdgSbfVKuzO1MsJNNzlF
- 3CMZR/7277zYZKara1qVuOiYfWzBuhM=
-Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com
- [209.85.167.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-668-y76g_T8_MOurz93FJYenoA-1; Fri, 18 Dec 2026 05:35:03 +0000
-X-MC-Unique: y76g_T8_MOurz93FJYenoA-1
-X-Mimecast-MFC-AGG-ID: y76g_T8_MOurz93FJYenoA_1797572102
-Received: by mail-lf1-f72.google.com with SMTP id
- 2adb3069b0e04-5c157b6cb9fso57738e87.0
- for <dri-devel@lists.freedesktop.org>; Thu, 17 Dec 2026 21:35:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797572102; x=1798176902;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HbtzgrQMBAv/AVuG2yMRrGxz+DQZqp74/ylzLoJn8lU=;
- b=MyeQvXc3U54Rh5yox/B34uidPTdDRbE0e+pJMH5Taeuv2FKMwiNVUZIiYC8GeQMd+X
- +7BoidumF88HelQntXNWvhMHzC2KOXX6SHEeQHytXhrEaHRtUi3n+4pzaqmTmG9GGe+d
- tglVG4Qg7/lQ419y+fABWxIQMSrNNaTykv1kA9DWaeIE2Pa/LcE0Vc2F6yO9QVcS3fBS
- tpspteDYVcVrVeUdbeEf/e7fkk78T11HrxKWrje3ZcbYbTbnvohWPTwmWt9M3EmHqSGk
- Bqx8d3LY8RpPgFVJNpGbzFK0Tl50Hcy4x8AlTDKTv5pS5Tiyr9Q/NiwU59WE7sT5Li2X
- vebg==
-X-Gm-Message-State: AB4q+uEqK867xqh8D86Ndq+1CzLHEemXaLXWJXqB5ws/Tl5URPhJR4hR
- QqrwWYkM4l0WQZH2ii9QblKIrmelZSD85xxOBgwyAI79HQULQC5GDZh6cVu9orU9y4lrZLP7Fxt
- PdgkEHDoPustrGjPtRFhIJ3VO9rX9cUT6LksREq4H9gAsiUS6ysVAWUxKpyT9ZIa2DSa4
-X-Gm-Gg: AZFdTZfJlJVAM/8qme8GSe06IwMu8xWie5ySE+jLuficjYj8nBfIIBpZXB4kox9YuLn
- Xt4IegWINyo+XjVXMC55oCiTttJOcIrS1XxDo4sTcsMYanM34QMXB9eqZb2XHG+1tGzEXuBTa57
- wL3XGtT5rxfZHLSlZCv7cAbO0q/Oin2GOx2dfGfWe+pyQPjlhWsRmi30Ge02bJUGXS2NTcB2kOk
- ch3amvnHIRo82Z9zPq8T8z3yho0apI6OhNCf1zYBDU3ZFtWja30TnAxDlOZ4nW1ttSfR4wwfd0z
- OO9O68j7m9P/VBch2czN0L07cKU4tS4hRHS7SiIKe3tK30stR4296PqVKwaOgUZUeVZt8E4Kln7
- IkUdk1+2gmYs9Wk2siMhBnvb9VSOVQ9JXRHv9RTGe9iXvlghf2HU13rMau5//XiP3pwmUrCYJwI
- m3EhABs25xSBvov0o=
-X-Received: by 2002:a05:6512:400a:b0:5c3:384d:e2c4 with SMTP id
- 2adb3069b0e04-5c55ad8e6d6mr1203695e87.61.1797572102035; 
- Thu, 17 Dec 2026 21:35:02 -0800 (PST)
-X-Received: by 2002:a05:6512:400a:b0:5c3:384d:e2c4 with SMTP id
- 2adb3069b0e04-5c55ad8e6d6mr1203668e87.61.1797572101523; 
- Thu, 17 Dec 2026 21:35:01 -0800 (PST)
-Received: from [192.168.1.86] (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c540400246sm2202059e87.37.2026.12.17.21.35.00
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 17 Dec 2026 21:35:00 -0800 (PST)
-Message-ID: <92d6b7fb-2777-475d-a576-8619212d6cc8@redhat.com>
-Date: Fri, 18 Dec 2026 07:34:59 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C97A10F561;
+	Fri, 18 Dec 2026 05:35:25 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 50AE110F00C;
+ Fri, 18 Dec 2026 05:35:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797572120; x=1829108120;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=F1HwgE12cNnQDpjj41hS0Bsld+GKrERG3fnHCcGaFeg=;
+ b=Xs0NlI4R3msoiBnkuUGyUiHhSWopl+I9pveos4+qJBNTmz78iGYfNTDb
+ 3o08DZq/IDHnlnJlm7Z43QlFf02pG51iP+MrhD7rqW7fUefAunuLEu7K/
+ 201ZQEGVcL+jEKi/yf6k6qntlXMIPuRGbGkZumK3KlRIawBPp6PKi8r4c
+ 5wRne4WQjSweRdywmK7yac90nFOtXPIJcPHEQhFiD6mdZtoDRn+NonDAA
+ 9cnDGyZZDVWhehRK+joWLf5QIpIEfT2Q0Ih3OOUef/WM4d9b84/r4UH4n
+ 35ZADwN7R5kr5eS6Xl2AhG5VovywLATS2aBqoz6J5VCfXmZzG7HrsE4A3 A==;
+X-CSE-ConnectionGUID: pCGi16w8TMaTpPy2OxBgqg==
+X-CSE-MsgGUID: NyJBzqjjSsm2bpqYAadVOw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6636488"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6636488"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 21:35:19 -0800
+X-CSE-ConnectionGUID: VvXIWcYoTBOtddzfnx7bDQ==
+X-CSE-MsgGUID: ZkcVBpHFTd+mExp0/MZYlQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18053945"
+Received: from linux.intel.com ([10.54.29.200])
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 21:35:19 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+ by linux.intel.com (Postfix) with ESMTP id D864720B8CEE;
+ Thu, 17 Dec 2026 21:35:15 -0800 (PST)
+Message-ID: <1895b8c5-263f-4ce0-aa92-41316e840a90@linux.intel.com>
+Date: Fri, 18 Dec 2026 13:35:14 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own MIGRATE
- invalidations
-To: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- David Hildenbrand <david@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
- Leon Romanovsky <leonro@nvidia.com>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>
-References: <20261217044208.3464597-1-mpenttil@redhat.com>
- <20261217044208.3464597-12-mpenttil@redhat.com>
- <sashiko-outbox-276723@kernel.org>
-From: =?UTF-8?Q?Mika_Penttil=C3=A4?= <mpenttil@redhat.com>
-In-Reply-To: <sashiko-outbox-276723@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 6VHooMN6VezApPThERLmQUOlGulAd1mVaxFF_TcxTtg_1797572102
-X-Mimecast-Originator: redhat.com
+Subject: Re: [PATCH] drm/xe: Fix NULL sg table dereference when binding a
+ DONTNEED VMA
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
+ himal.prasad.ghimiray@intel.com, arvind.yadav@intel.com,
+ matthew.auld@intel.com, airlied@gmail.com, simona@ffwll.ch,
+ stable@vger.kernel.org
+References: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+ <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
 Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -107,108 +74,245 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+On 12/18/2026 8:34 AM, Matthew Brost wrote:
+> On Thu, Dec 17, 2026 at 09:32:24AM +0800, Baoli Zhang wrote:
+>> Syzkaller hit a WARNING followed by a NULL pointer dereference in
+>> xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
+>> by binding a system memory BO, running the shrinker with
+>> "echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
+>> with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+>>
+>>    WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
+>>    ...
+>>    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+>>    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>>    RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+>>    Call Trace:
+>>     bind_op_prepare+0x345/0xae0 [xe]
+>>     op_prepare+0x941/0xab0 [xe]
+>>     xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+>>     ops_execute.part.0+0x2cf/0x1cc0 [xe]
+>>     ops_execute+0x2f0/0x470 [xe]
+>>     vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+>>     xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+>>
+> Can we get an IGT for this?
+Sure， will have that.
+>   
+>> The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
+>> its sg table. The partial unbind is a remap, and the new prev and next
+>> VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
+>> ("drm/xe/madvise: Track purgeability with BO-local counters"),
+>> vma_lock_and_validate() doesn't validate the BO of a VMA that is not
+>> WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
+>> xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
+>> the NULL sg table to xe_res_first_sg().
+>>
+>> vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
+>> state, so this also happens when another VMA keeps the BO itself
+>> WILLNEED.
+>>
+>> Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
+>> not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
+>> purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
+>> evicted, so these VMAs are rebound to its pages once it is validated
+>> again. Scratch PTEs can't be used instead: pte_encode_vma() sets
+>> XE_PTE_NULL only for a purged BO.
+>>
+>> Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+>> Cc: stable@vger.kernel.org # v7.2+
+>> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+>> ---
+>> Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
+>> kernel: without this patch, the reproducer below hits the WARNING and
+>> the oops above every time. A variant that also maps the BO at a second
+>> address and leaves that VMA WILLNEED, so that the BO itself stays
+>> WILLNEED, hits them too. With this patch, both pass three runs each, and
+>> so does the reproducer on a fault-mode VM.
+>>
+>> Also with this patch: a test that marks the remnants WILLNEED again
+>> after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
+>> value at the right offset in the BO, so the cleared range is rebound to
+>> the BO's pages on the next exec. 960 runs of the reproducers and that
+>> test in 4 parallel loops passed with nothing in dmesg. The IGT
+>> xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
+>> xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
+>> all; xe_evict skips on this GPU) give the same results with and without
+>> this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+>>
+>> Reproducer, run as root (error handling trimmed):
+>>
+>> 	int fd = open("/dev/dri/renderD128", O_RDWR);
+>> 	struct drm_xe_vm_create vc = {};
+>> 	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+>>
+>> 	struct drm_xe_gem_create gc = {
+>> 		.size = 0x10000,
+>> 		.placement = 1 << 0,		/* system memory */
+>> 		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
+>> 	};
+>> 	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+>>
+>> 	struct drm_xe_vm_bind b = {
+>> 		.vm_id = vc.vm_id, .num_binds = 1,
+>> 		.bind = { .obj = gc.handle, .range = 0x10000,
+>> 			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
+>> 	};
+>> 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+>>
+>> 	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
+>> 	sleep(1);
+>> 	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
+>> 	write(dc, "2", 1);
+>>
+>> 	__u32 retained = 0;
+>> 	struct drm_xe_madvise ma = {
+>> 		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
+>> 		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
+>> 		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
+>> 		.purge_state_val.retained_ptr = (uintptr_t)&retained,
+>> 	};
+>> 	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+>>
+>> 	/* Unbind the middle: the prev/next remnants get bound */
+>> 	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
+>> 		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
+>> 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> Please convert this into an IGT.
+Yes, copy that.
+>>   drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
+>>   1 file changed, 13 insertions(+)
+>>
+>> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+>> index aeeac0f1ab83e..fc1b36f49f55c 100644
+>> --- a/drivers/gpu/drm/xe/xe_pt.c
+>> +++ b/drivers/gpu/drm/xe/xe_pt.c
+>> @@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+>>   
+>>   	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
+>>   	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
+> Shouldn't we just treat this like if the BO is purged, either way the BO
+> isn't validated...
+>
+> e.g., rough patch (I'd make is_purged_or_dontneed a proper helper in
+> xe_bo.h though).
+>
+I tried that today, but it keys off the BO's state, and the bug depends 
+on something else: whether the VMA skipped  the validation, and whether 
+the BO has pages:
 
-On 12/18/26 06:44, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] lib/test_hmm: uninterruptible ioctl_mutex held across copies
->   and uffd
-> --
-> 
-> commit 91351e489d4b90819a907122f344974d2d2dfbfe
-> Author: Mika Penttilä <mpenttil@redhat.com>
-> 
-> lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
-> 
-> This commit records the task running a migration in struct dmirror so
-> that only that dmirror's own MMU_NOTIFY_MIGRATE invalidations are
-> skipped, serializes ioctls per dmirror with a new ioctl_mutex, and maps
-> the backing page for device private pages in dmirror_do_fault().
-> 
->> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
->> index 545e4d39e6214..914dc212f53e2 100644
->> --- a/lib/test_hmm.c
->> +++ b/lib/test_hmm.c
-> 
-> [ ... ]
-> 
->> @@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
->>  	cmd.cpages = 0;
->>  	cmd.faults = 0;
->>  
->> +	mutex_lock(&dmirror->ioctl_mutex);
->>  	switch (command) {
->>  	case HMM_DMIRROR_READ:
->>  		ret = dmirror_read(dmirror, &cmd);
->> @@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
->>  		ret = dmirror_read_unlocked(dmirror, &cmd, 0);
->>  		break;
->>  	default:
->> -		return -EINVAL;
->> +		ret = -EINVAL;
->>  	}
->> +	mutex_unlock(&dmirror->ioctl_mutex);
->>  	if (ret)
->>  		return ret;
-> 
-> [Severity: Medium]
-> Can holding an uninterruptible dmirror->ioctl_mutex across the entire
-> ioctl switch cause unkillable hangs or a deadlock?
-> 
-> dmirror_read_unlocked() passes a zero timeout to
-> hmm_range_fault_unlocked_timeout(), which can wait indefinitely on a
-> userfaultfd handler, and copy_from_user()/copy_to_user() in other ioctls
-> can similarly stall on userfaultfd-backed memory.
-> 
-> While that thread holds dmirror->ioctl_mutex, any other thread calling an
-> ioctl on the same fd blocks in uninterruptible sleep, cannot be killed,
-> and can trigger hung-task warnings.  If the userfaultfd handler itself
-> issues an ioctl on that fd, it deadlocks permanently.
-> 
-> Since only dmirror_migrate_to_device() sets dmirror->migrating, an
-> exclusive mutex around the whole switch also unnecessarily serializes
-> concurrent non-migrating ioctls on the same fd.  Using a killable
-> rw_semaphore (write-locked only for migrations) or keeping the lock out
-> of user copies and unbounded waits would avoid both issues.
-> 
+1. vma_locak_and_validate() skips validation based on the VMA's 
+purgeable_state. If the BO is also mapped at another address that stays 
+WILLNEED, the BO itself is WILLNEED, xe_bo_madv_is_dontneed() is false, 
+and we still call xe_res_first_sg() with a NULL sg table.
 
+2.A DONTNEED BO that is still in TT has its pages. Treating it as purged 
+clears the remnant PTEs (or, on a scratch  VM, writes PRESENT PTEs to 
+address 0, since pte_encode_vma() sets XE_PTE_NULL onlyuu for purged 
+BOs). Nothing  rebinds them: madvise(WILLNEED) does not, and the BO was 
+never evicted. so after WILLNEED returns retained with 1, GPU access to 
+the remnants faults.
 
-The mutex makes the skip safe: the invalidation of the one migrating
-task is skipped without a sequence bump, so a concurrent migration
-would overwrite the record, and a concurrent READ/WRITE could map a
-page that is being migrated away and freed.
+I tested my patch and  your proposals with the new xe_madvise subteste:
 
-Waiters would still good to be killable, yes.
-The migration ioctls fault with mmap_lock held and without
-FAULT_FLAG_ALLOW_RETRY, so they never block on a userfaultfd handler.
+   subtest                      stock       v1         your diff
+   rebind                       pass         pass       FAIL: page 
+fault, CAT error [18]
+   rebind-scratch         pass         pass       FAIL: CAT error [33]
+   shrunk                       oops        pass       pass
+   shrunk-mixed           oops        pass       oops (same WARN + KASAN 
+null-ptr-deref)
 
-A plain mutex keeps it simple; this test module doesn't need concurrent
-ioctls on one fd.
+this patch checks the VMA's state, like vma_lock_and_validate(), plus 
+XE_PL_SYSTEM, so it only clears PTEs that have no pages behind them. The 
+move to SYSTEM marked the BO evicted, so the next exec rebinds them.
 
-Folded into patch 11:
+Welcome more comments, thanks Matt.
 
-diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-index c25fc6ded0c0..88fb231e41d4 100644
---- a/lib/test_hmm.c
-+++ b/lib/test_hmm.c
-@@ -1866,7 +1866,8 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
-        cmd.cpages = 0;
-        cmd.faults = 0;
-
--       mutex_lock(&dmirror->ioctl_mutex);
-+       if (mutex_lock_killable(&dmirror->ioctl_mutex))
-+               return -EINTR;
-        switch (command) {
-        case HMM_DMIRROR_READ:
-                ret = dmirror_read(dmirror, &cmd);
-
-
+> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> index 42b3fb544861..a2b14b581075 100644
+> --- a/drivers/gpu/drm/xe/xe_pt.c
+> +++ b/drivers/gpu/drm/xe/xe_pt.c
+> @@ -445,6 +445,11 @@ xe_pt_insert_entry(struct xe_pt_stage_bind_walk *xe_walk, struct xe_pt *parent,
+>          return 0;
+>   }
+>
+> +static bool is_purged_or_dontneed(struct xe_bo *bo)
+> +{
+> +       return bo && (xe_bo_is_purged(bo) || xe_bo_madv_is_dontneed(bo));
+> +}
+> +
+>   static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+>                                     struct xe_pt_stage_bind_walk *xe_walk)
+>   {
+> @@ -459,7 +464,7 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+>                  return false;
+>
+>          /* null VMA's and purged BO's do not have dma addresses */
+> -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+>                  return true;
+>
+>          /* if we are clearing page table, no dma addresses*/
+> @@ -494,7 +499,7 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+>                  return false;
+>
+>          /* null VMA's and purged BO's do not have dma addresses */
+> -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+>                  return true;
+>
+>          xe_res_next(&curs, addr - xe_walk->va_curs_start);
+> @@ -594,7 +599,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+>                  struct xe_res_cursor *curs = xe_walk->curs;
+>                  struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+>                  bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+> -                                        (bo && xe_bo_is_purged(bo));
+> +                                        is_purged_or_dontneed(bo);
+>                  bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
+>
+>                  XE_WARN_ON(xe_walk->va_curs_start != addr);
+> @@ -818,7 +823,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+>           * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+>           * zero instead of creating a PRESENT mapping to physical address 0.
+>           */
+> -       if (bo && xe_bo_is_purged(bo)) {
+> +       if (is_purged_or_dontneed(bo)) {
+>                  is_purged = true;
+>
+>                  /*
+>
+> Matt
+>
+>> +
+>> +	/*
+>> +	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
+>> +	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
+>> +	 * eviction moved the BO to system memory, it has no pages to map:
+>> +	 * clear the PTEs.
+>> +	 */
+>> +	if (bo && !is_purged &&
+>> +	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
+>> +	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
+>> +		clear_pt = true;
+>> +
+>>   	if (clear_pt) {
+>>   		xe_assert(xe, !range);
+>> +		xe_walk.clear_pt = true;
+>>   		curs.size = xe_vma_size(vma);
+>>   		goto walk_pt;
+>>   	}
+>>
+>> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+>> -- 
+>> 2.43.0
+>>
